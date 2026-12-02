@@ -86,7 +86,7 @@ test('apertura: 2 créditos, congela aperturas, elige los 2 de mayor EV > 0 y ma
   for (const t of enviados) {
     assert.match(t, /^🏀 NBA · (Más|Menos) de \d+(,5)? puntos en .+–.+ \(.+ hora España\)|^🏀 NBA · .+ [+-]?\d/);
     assert.match(t, /Entra si Bet365 ofrece .+ o mejor .+cuota ≥ 1,87/);
-    assert.match(t, /Stake: 1 unidad \(prueba en papel\)/);
+    assert.match(t, /Apuesta: 2 € \(banca 400 €, plan del comité\)/);
     assert.match(t, /Motivo: el modelo prevé/);
   }
   assert.equal(ctx.estado.picks.length, r.picks.length);

@@ -1,0 +1,239 @@
+<title>La Cima del Comité</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Cuaderno de laboratorio: columna única de lectura, bloques de datos a sangre, tinta azul pizarra */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --ink:#15202b; --muted:#5b6b7a; --line:#d8dee5;
+  --accent:#1f5fa8; --accent-soft:#e3edf8;
+  --win:#1f8a4c; --win-soft:#cfe9d9; --win-2:#8fcfa8; --loss:#c23b31; --loss-soft:#f4d3cf; --loss-2:#e48c84; --empty:#e9edf1;
+  --f-disp:"Sora",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --panel:#16202a; --ink:#e4eaf0; --muted:#93a3b3; --line:#2a3744;
+  --accent:#6ea8ea; --accent-soft:#1b2c40;
+  --win:#4cc27e; --win-soft:#173b29; --win-2:#2a7a4d; --loss:#f0766b; --loss-soft:#47201d; --loss-2:#9a3d36; --empty:#1d2833; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --panel:#16202a; --ink:#e4eaf0; --muted:#93a3b3; --line:#2a3744;
+  --accent:#6ea8ea; --accent-soft:#1b2c40;
+  --win:#4cc27e; --win-soft:#173b29; --win-2:#2a7a4d; --loss:#f0766b; --loss-soft:#47201d; --loss-2:#9a3d36; --empty:#1d2833; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.01em}
+h2{font-size:23px}
+h3{font-size:16px}
+p{margin:0;max-width:68ch}
+.eyebrow{font:600 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.sec{display:flex;flex-direction:column;gap:14px}
+.muted{color:var(--muted)}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.pos{color:var(--win)} .neg{color:var(--loss)}
+.hero{display:flex;flex-direction:column;gap:16px}
+.answer{border-left:4px solid var(--accent);padding:4px 0 4px 16px;font-size:17px;max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font:600 22px var(--f-num)} .kpi span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tab:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{text-align:left;white-space:normal;min-width:220px}
+td.n{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:500 12px var(--f-body);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mes h4{margin:0 0 6px;font:600 13px var(--f-body);display:flex;justify-content:space-between}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.d{aspect-ratio:1;border-radius:3px;background:var(--empty);max-width:100%}
+.d.w1{background:var(--win-2)} .d.w2{background:var(--win)} .d.l1{background:var(--loss-2)} .d.l2{background:var(--loss)} .d.z{background:var(--line)} .d.pad{background:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+svg text{fill:var(--muted);font:11px var(--f-body)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.voz{display:flex;flex-direction:column;gap:8px}
+.voz h3{display:flex;gap:10px;align-items:baseline}
+.voz h3 small{font:500 12px var(--f-body);color:var(--muted)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.steps li::before{content:counter(s);font:600 13px var(--f-num);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.d{transition:transform .1s}.d:hover{transform:scale(1.3)}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">Comité · búsqueda exhaustiva · 100 € por apuesta</span>
+  <h1>Dónde está la cima de ganancias</h1>
+  <p class="answer" id="answer"></p>
+  <div class="kpis" id="kpis"></div>
+  <p class="note">Prueba a ciegas de agosto de 2025 a noviembre de 2026: los modelos no vieron estos partidos al entrenarse. "Real" es lo que pasó. "Esperado" es lo que el matemático del comité cree que se repetiría a la larga, quitando la suerte.</p>
+</header>
+
+<section class="sec">
+  <span class="eyebrow">Cómo se buscó</span>
+  <h2 id="hBusqueda"></h2>
+  <p>Se cruzaron las 13 estrategias que pasaron los filtros (NBA, empates, hándicap, favoritos, NHL, tenis, esports y los picks gratis) en 9 bloques. En cada combinación se cuenta una sola apuesta por partido y mercado, la de más valor, para no apostar dos veces a lo mismo. Para cada una se midió el beneficio real, el esperado, los días verdes, los meses verdes, los días vacíos, la peor racha sin apuesta y el peor bache. A las 300 mejores además se les hizo un Monte Carlo de 1.000 simulaciones con la ventaja realista.</p>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">Las cuatro finalistas</span>
+  <h2>Elige una para ver su calendario</h2>
+  <div class="tabs" role="tablist" id="tabsC"></div>
+  <div class="panel" id="detalle"></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">El límite</span>
+  <h2>Más días con apuesta cuesta ventaja por apuesta</h2>
+  <p>Cada punto es una combinación. A la izquierda, casi ningún día vacío; arriba, más beneficio esperado. El color indica la ventaja por apuesta: cuanto más oscuro, más fina es cada apuesta. Por debajo de unos 3 días vacíos al mes solo se llega añadiendo estrategias de ventaja muy pequeña.</p>
+  <div class="panel scroll"><svg id="nube" viewBox="0 0 720 320" style="width:100%;min-width:520px;height:auto"></svg></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">Clasificaciones</span>
+  <h2>Las mejores según cada objetivo</h2>
+  <div class="tabs" role="tablist" id="tabsR"></div>
+  <div class="panel scroll" id="ranking"></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">Pieza a pieza</span>
+  <h2>Cada estrategia por separado</h2>
+  <div class="panel scroll" id="solas"></div>
+  <p class="note">Ventaja esperada = ventaja encogida por el matemático (empirical Bayes). Un ROI real alto con ventaja esperada baja indica sobre todo suerte. Los empates del mercado normal (F_EMPATE) llevan además 7 años de histórico con ventaja estable.</p>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">La ley que manda</span>
+  <h2>Probabilidad de acabar un mes en verde</h2>
+  <p>Depende solo de dos cosas: la ventaja por apuesta y cuántas apuestas haces al mes. Ni los parámetros ni la selección pueden saltarse esta tabla. Con un 0,5 % de ventaja, el mes verde es casi una moneda al aire; hace falta un 3-5 % para pasar del 65-70 %.</p>
+  <div class="panel scroll" id="ley"></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">Conclusiones del comité</span>
+  <h2>Qué dicen los matemáticos, los físicos y los resultadistas</h2>
+  <div class="grid2" id="voces"></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">Qué hacer</span>
+  <h2>El plan para mantenerlo en el tiempo</h2>
+  <ol class="steps">
+    <li><span><b>Empieza con lo gratis que ya funciona:</b> los picks de empates sin API llegan solos por Telegram. Apunta cada uno en papel 3-4 semanas.</span></li>
+    <li><span><b>Activa la NBA (gratis):</b> pon la clave de The Odds API. Es la pieza con más ventaja por apuesta (+1,6 %) y la que rellena las noches de octubre a junio.</span></li>
+    <li><span><b>Mide el CLV, no el acierto:</b> si tu cuota es mejor que la de cierre de forma sostenida, ganas a la larga aunque el mes salga rojo.</span></li>
+    <li><span><b>Ajusta el dinero a la banca:</b> con 400 € la apuesta prudente es de 2 a 8 €. Los 100 € por apuesta de estos cálculos piden una banca de unos 20.000 €, porque el bache normal ronda los 4.500-7.300 €.</span></li>
+    <li><span><b>Reinvierte por escalones:</b> sube la apuesta solo cuando la banca crezca un 25 %, y nunca por encima de un cuarto de Kelly.</span></li>
+  </ol>
+</section>
+</div>
+
+<script>
+const D = __DATOS__;
+const NOM = {NBA2_K2:"NBA 2 diarias (modelo de movimiento)",NBA2_K1:"NBA 1 diaria",NBA2_K3:"NBA 3 diarias",NBA1:"NBA modelo 1",F_EMPATE:"Empates con valor",GRATIS_EMPATE:"Empates gratis sin API",F_R:"Fútbol 1X2 resto",F_AH:"Fútbol hándicap asiático",F_FAV:"Fútbol favoritos",NHL_R1:"NHL regla 1",NHL_R2:"NHL regla 2",NHL_R3:"NHL regla 3",TENIS_CLV:"Tenis",ESPORTS_ELO:"Esports"};
+const miles = v => { const s=String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+(?!\d))/g,"."); return (v<0?"−":"")+s; };
+const eur = v => (v>0?"+":"") + miles(v) + " €";
+const pct = (v,d=1) => (v==null?"—":Number(v).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d})+" %");
+const cls = v => v>0?"pos":v<0?"neg":"";
+const chips = c => '<div class="chips">'+c.split("+").map(x=>`<span class="chip">${NOM[x]||x}</span>`).join("")+'</div>';
+const C = D.combos, cima = C.cima, f = cima.fila, m = cima.mc;
+
+document.getElementById("answer").innerHTML = `La combinación que más gana manteniéndose en el tiempo junta <b>9 estrategias de 5 deportes</b>. En 16 meses a ciegas habría dado <b class="pos">${eur(f.real)}</b>, con apuesta casi todos los días (${pct(f.vacios_mes).replace(" %","")} días vacíos al mes de media, nunca más de ${f.max_vacio} seguidos). Pero la parte que se puede esperar de verdad es mucho menor: <b>${eur(f.esperado)}</b> en el mismo periodo, y la probabilidad de cerrar un mes en verde es del <b>${pct(m.p_mes_verde)}</b>. Ninguna de las ${miles(D.n_comb)} combinaciones pasa del 55 %.`;
+document.getElementById("hBusqueda").textContent = `${miles(D.n_comb)} combinaciones probadas, todas a ciegas`;
+const k = [[eur(f.real),"beneficio real en 16 meses"],[eur(f.esperado),"beneficio esperado (sin suerte)"],[miles(f.apuestas),`apuestas · ${String(f.ap_dia).replace(".",",")} por día`],[pct(f.pct_verde_real),"de días con apuesta en verde"],[`${f.meses_verdes_real} de ${f.meses}`,"meses en verde (real)"],[pct(m.p_mes_verde),"probabilidad de mes verde"]];
+document.getElementById("kpis").innerHTML = k.map(([b,s])=>`<div class="kpi"><b class="num">${b}</b><span>${s}</span></div>`).join("");
+
+// --- finalistas
+const orden = ["cima","eficiente","verdes","gratis"];
+const corto = {cima:"La cima",eficiente:"La eficiente",verdes:"Más días verdes",gratis:"Solo gratis hoy"};
+const tc = document.getElementById("tabsC");
+orden.forEach((key,i)=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.id="tc-"+key;b.textContent=corto[key];b.setAttribute("aria-selected",i==0);b.onclick=()=>{tc.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));pintaCombo(key)};tc.appendChild(b)});
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function pintaCombo(key){
+  const c=C[key], f=c.fila, m=c.mc;
+  const filas=[["Apuestas",miles(f.apuestas)],["Beneficio real",`<span class="${cls(f.real)}">${eur(f.real)}</span> (${pct(f.roi_real,2)})`],["Beneficio esperado",`${eur(f.esperado)} (${pct(f.roi_esp,2)} por apuesta)`],["Días vacíos al mes",`${pct(f.vacios_mes).replace(" %","")} · máx. ${f.max_vacio} seguidos`],["Días verdes (real)",pct(f.pct_verde_real)],["Meses verdes (real)",`${f.meses_verdes_real} de ${f.meses}`],["Peor bache (real)",eur(-f.bache)],["Monte Carlo: mes verde",pct(m.p_mes_verde)],["Monte Carlo: 16 meses en verde",pct(m.p_periodo_verde)],["Monte Carlo: rango 16 meses (5-50-95 %)",`${eur(m.p5)} · ${eur(m.p50)} · ${eur(m.p95)}`],["Monte Carlo: bache típico",eur(-m.bache_p50)]];
+  let h=`<h3>${c.nombre}</h3>${chips(c.comb)}<div class="grid2"><div class="scroll"><table>${filas.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join("")}</table></div><div><svg id="barras" viewBox="0 0 420 220" style="width:100%;height:auto"></svg><div class="legend"><span><i style="background:var(--win)"></i>Mes real en verde</span><span><i style="background:var(--loss)"></i>Mes real en rojo</span><span><i style="background:var(--accent)"></i>Esperado</span></div></div></div>`;
+  h+=`<div class="legend"><span><i style="background:var(--win)"></i>Día verde fuerte (≥ +200 €)</span><span><i style="background:var(--win-2)"></i>Verde</span><span><i style="background:var(--loss-2)"></i>Rojo</span><span><i style="background:var(--loss)"></i>Rojo fuerte (≤ −200 €)</span><span><i style="background:var(--empty)"></i>Sin apuesta</span></div><div class="cal" id="cal"></div>`;
+  h+=`<div class="scroll"><table><tr><th>Estrategia dentro de esta cartera</th><th>Apuestas</th><th>Real</th><th>ROI real</th><th>Ventaja esperada</th></tr>${Object.entries(c.por).sort((a,b)=>b[1].n-a[1].n).map(([e,v])=>`<tr><td>${NOM[e]||e}</td><td class="n">${v.n}</td><td class="n ${cls(v.real)}">${eur(v.real)}</td><td class="n">${pct(v.roi)}</td><td class="n">${pct(v.edge,2)}</td></tr>`).join("")}</table></div>`;
+  document.getElementById("detalle").innerHTML=h;
+  // calendario
+  const meses={}; Object.keys(c.meses).forEach(k=>meses[k]=[]);
+  let cal="";
+  Object.entries(c.meses).forEach(([ym,[re,es,n]])=>{
+    const [y,mo]=ym.split("-").map(Number); const first=new Date(Date.UTC(y,mo-1,1)); const nd=new Date(Date.UTC(y,mo,0)).getUTCDate();
+    let pad=(first.getUTCDay()+6)%7; let cells="".padStart(0);
+    for(let i=0;i<pad;i++)cells+='<div class="d pad"></div>';
+    for(let d=1;d<=nd;d++){const key=`${ym}-${String(d).padStart(2,"0")}`;const v=c.d[key];let k="";let t=`${d} ${MESES[mo-1]}: sin apuesta`;
+      if(v){const e=v[2];k=e>=200?"w2":e>0?"w1":e<=-200?"l2":e<0?"l1":"z";t=`${d} ${MESES[mo-1]}: ${v[0]} apuestas, ${v[1]} ganadas, ${eur(e)}`}
+      cells+=`<div class="d ${k}" title="${t}"></div>`}
+    cal+=`<div class="mes"><h4><span>${MESES[mo-1]} ${y}</span><span class="num ${cls(re)}">${eur(re)}</span></h4><div class="dias">${cells}</div></div>`});
+  document.getElementById("cal").innerHTML=cal;
+  // barras mensuales
+  const ent=Object.entries(c.meses); const W=420,H=220,L=44,B=24,T=10; const mx=Math.max(...ent.map(e=>Math.abs(e[1][0])),...ent.map(e=>Math.abs(e[1][1])),1);
+  const y0=T+(H-T-B)/2, sc=(H-T-B)/2/mx, bw=(W-L-6)/ent.length;
+  let s=`<line x1="${L}" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--line)"/>`;
+  const tick=Math.pow(10,Math.floor(Math.log10(mx)));const st=mx/tick>4?tick*2:tick;
+  for(let v=-Math.floor(mx/st)*st;v<=mx;v+=st){const yy=y0-v*sc;s+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${L-4}" y="${yy+3}" text-anchor="end">${(v/1000).toLocaleString("es-ES")}k</text>`}
+  ent.forEach(([ym,[re,es]],i)=>{const x=L+i*bw+2;const h=Math.abs(re)*sc;s+=`<rect x="${x}" y="${re>=0?y0-h:y0}" width="${bw-4}" height="${Math.max(h,1)}" fill="${re>=0?"var(--win)":"var(--loss)"}" rx="2"><title>${ym}: real ${eur(re)}, esperado ${eur(es)}</title></rect><rect x="${x+bw/2-4}" y="${y0-es*sc-1.5}" width="6" height="3" fill="var(--accent)"/>`;
+    if(i%3==0){const [y,mo]=ym.split("-");s+=`<text x="${x+(bw-4)/2}" y="${H-6}" text-anchor="middle">${MESES[mo-1]} ${y.slice(2)}</text>`}});
+  document.getElementById("barras").innerHTML=s;
+}
+pintaCombo("cima");
+
+// --- nube / frontera
+(function(){const S=document.getElementById("nube");const W=720,H=320,L=56,B=40,T=14,R=14;const P=D.nube;const xm=31,ymin=Math.min(...P.map(p=>p[1]),0),ymax=Math.max(...P.map(p=>p[1]));
+ const X=v=>L+(v/xm)*(W-L-R),Y=v=>T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);
+ let s="";for(let v=0;v<=30;v+=5)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v}</text>`;
+ const st=500;for(let v=Math.ceil(ymin/st)*st;v<=ymax;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString("es-ES")} €</text>`;
+ s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">días vacíos al mes</text>`;
+ P.forEach(([x,y,r])=>{const o=Math.max(.15,Math.min(1,r/1.6));s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="2.6" fill="var(--accent)" fill-opacity="${o}"/>`});
+ const pts=[["cima",C.cima.fila],["eficiente",C.eficiente.fila],["verdes",C.verdes.fila],["gratis",C.gratis.fila]];
+ pts.forEach(([k,f])=>{s+=`<circle cx="${X(f.vacios_mes)}" cy="${Y(f.esperado)}" r="6" fill="var(--win)" stroke="var(--panel)" stroke-width="2"/><text x="${X(f.vacios_mes)+9}" y="${Y(f.esperado)+4}" style="fill:var(--ink);font-weight:600">${corto[k]}</text>`});
+ S.innerHTML=s})();
+
+// --- rankings
+(function(){const tr=document.getElementById("tabsR"),box=document.getElementById("ranking");const R=D.rankings;
+ const pinta=t=>{const rows=R[t];box.innerHTML=`<table><tr><th>Combinación</th><th>Apuestas</th><th>Real</th><th>Esperado</th><th>Ventaja/apuesta</th><th>Vacíos/mes</th><th>Días verdes</th><th>Meses verdes</th><th>Peor bache</th><th>P(mes verde)</th></tr>${rows.map(r=>`<tr><td>${chips(r.comb)}</td><td class="n">${r.apuestas}</td><td class="n ${cls(r.real)}">${eur(r.real)}</td><td class="n">${eur(r.esperado)}</td><td class="n">${pct(r.roi_esp,2)}</td><td class="n">${pct(r.vacios_mes).replace(" %","")}</td><td class="n">${pct(r.pct_verde_real)}</td><td class="n">${r.meses_verdes_real}/${r.meses}</td><td class="n">${eur(-r.bache)}</td><td class="n">${pct(r.p_mes_verde)}</td></tr>`).join("")}</table>`};
+ Object.keys(R).forEach((t,i)=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.id="tr-"+i;b.textContent=t;b.setAttribute("aria-selected",i==0);b.onclick=()=>{tr.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));pinta(t)};tr.appendChild(b)});pinta(Object.keys(R)[0])})();
+
+// --- solas
+(function(){const S=Object.entries(D.solas).sort((a,b)=>b[1].esp-a[1].esp);document.getElementById("solas").innerHTML=`<table><tr><th>Estrategia</th><th>Apuestas</th><th>Real</th><th>ROI real</th><th>Esperado</th><th>Ventaja esperada</th><th>Días verdes</th><th>Vacíos/mes</th></tr>${S.map(([k,v])=>`<tr><td>${NOM[k]||k}</td><td class="n">${v.n}</td><td class="n ${cls(v.real)}">${eur(v.real)}</td><td class="n">${pct(v.roi_real)}</td><td class="n ${cls(v.esp)}">${eur(v.esp)}</td><td class="n">${pct(v.roi_esp,2)}</td><td class="n">${pct(v.verde)}</td><td class="n">${pct(v.vacios).replace(" %","")}</td></tr>`).join("")}</table>`})();
+
+// --- ley
+(function(){const L=D.ley;document.getElementById("ley").innerHTML=`<table><tr><th>Cuota media · ventaja por apuesta</th><th>30 apuestas/mes</th><th>60/mes</th><th>120/mes</th><th>240/mes</th></tr>${L.map(r=>`<tr><td>Cuota ${String(r.cuota).replace(".",",")} · ventaja ${pct(r.edge)}</td>${["n30","n60","n120","n240"].map(k=>`<td class="n" style="color:${r[k]>=65?"var(--win)":r[k]>=55?"var(--ink)":"var(--muted)"}">${pct(r[k])}</td>`).join("")}</tr>`).join("")}</table>`})();
+
+// --- voces
+const V=[
+ ["Matemáticos","teoría de la probabilidad y estadística",[
+  "Las 5.119 combinaciones se reducen a una sola cuenta: beneficio = ventaja × apuestas. La ventaja realista de la mejor cartera es del 0,4 % por apuesta; la de las piezas más finas (NBA y empates gratis) ronda el 1,2-1,6 %.",
+  "El ROI real del 5-10 % de la prueba es en su mayor parte varianza. Al encoger cada estrategia hacia lo que se puede demostrar (empirical Bayes), queda en torno a una décima parte.",
+  "Ninguna combinación pasa del 55 % de meses verdes esperados. Para un 70 % haría falta un 3-5 % de ventaja con más de 120 apuestas al mes, algo que no aparece en ningún deporte con datos gratis.",
+  "Apostar fijo 100 € está bien para medir; para crecer, un cuarto de Kelly maximiza el crecimiento sin riesgo de ruina."]],
+ ["Físicos","señal, ruido y sistemas",[
+  "La relación señal/ruido de una apuesta a cuota 2 con un 1 % de ventaja es 1 a 100. Hace falta del orden de 10.000 a 40.000 apuestas para que la señal domine sin ambigüedad.",
+  "Añadir deportes no correlacionados suaviza el día a día: pasar de 1 a 9 estrategias sube los días con apuesta del 50 % (solo NBA) al 91 %. Pero no sube la probabilidad de mes verde si las piezas nuevas traen poca ventaja.",
+  "El sistema no es estacionario: Bet365 ajusta márgenes y los picks gratis han bajado a 65 en los últimos 12 meses. Hay que recalibrar cada temporada, como un instrumento que deriva.",
+  "Los días vacíos se pueden eliminar, la incertidumbre no: es la misma que la de lanzar una moneda ligeramente cargada."]],
+ ["Resultadistas","lo que pasó en las pruebas",[
+  "En 16 meses a ciegas la cima ganó 11 de 16 meses y +19.506 € a 100 €/apuesta. La de más días verdes ganó +20.480 €, pero con la mitad de ventaja esperada: más suerte, menos fondo.",
+  "Las piezas que más aportaron de verdad: empates gratis (+26 % ROI en 122 apuestas), NBA modelo 1 (+24 %), tenis (+9 %) y empates con valor (+9 %).",
+  "Los meses rojos llegan en rachas de 2-3. El peor bache real fue de unos 4.100 € y el Monte Carlo dice que lo normal es un bache de 4.500 a 7.300 € a 100 €/apuesta.",
+  "Los favoritos (cuota 1,3) dan un 69 % de días verdes pero restan dinero: compran días verdes al precio de la ventaja."]],
+ ["Analistas de mercado","tipsters y casas",[
+  "Entre el 1 % y el 25 % de los tipsters públicos parecen rentables según el criterio. Los calendarios casi todos verdes que se ven en redes son supervivencia y varianza, o cuotas muy bajas.",
+  "La única prueba de habilidad que no depende de la suerte es ganar a la cuota de cierre (CLV). Nuestros empates gratis la ganan un +2,5 % de media en 425 apuestas.",
+  "Bet365 limita a quien gana a la cuota de cierre. Para durar: apuestas pequeñas, mezclar mercados y no apostar siempre en el primer minuto.",
+  "Pagar un mes de API sirve para recoger datos en directo, no para multiplicar la ventaja."]],
+];
+document.getElementById("voces").innerHTML=V.map(([t,s,l])=>`<div class="panel voz"><h3>${t} <small>${s}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+</script>

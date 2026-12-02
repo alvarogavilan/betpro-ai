@@ -4,6 +4,11 @@ name: Picks gratis (empates, sin API)
 # Solo usa ficheros públicos de football-data.co.uk: no gasta ninguna clave de API.
 on:
   workflow_dispatch:
+    inputs:
+      parte:
+        description: 'Mandar el parte del día aunque ya se haya mandado hoy (si/no)'
+        required: false
+        default: 'no'
   schedule:
     - cron: '7 11,17 * * *'
 
@@ -21,6 +26,8 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      BANCA: ${{ vars.BANCA || '400' }}
+      PARTE: ${{ inputs.parte == 'si' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:

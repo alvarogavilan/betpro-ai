@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { stakeEur, eur as eurPlan, banca } from './plan.mjs';
 const DATOS = new URL('./datos/nba/', import.meta.url);
 export const API = 'https://api.the-odds-api.com';
 export const DEPORTE = 'basketball_nba';
@@ -293,7 +294,7 @@ export function textoPick(s) {
   return `🏀 NBA · ${apuesta} en ${partido} (${hora})\n` +
     `Entra si Bet365 ofrece ${mejor} con cuota ≥ ${num(CUOTA_MINIMA.toFixed(2))}. Si no, no entres.\n` +
     `Motivo: ${motivo} Ventaja estimada ${num((100 * s.ev_prev).toFixed(1))} %.\n` +
-    `Stake: 1 unidad (prueba en papel).`;
+    `Apuesta: ${eurPlan(stakeEur('NBA2_K2'))} (banca ${eurPlan(banca())}, plan del comité).`;
 }
 const u = (x) => `${x >= 0 ? '+' : ''}${num(x.toFixed(2))} u`;
 export function textoBalance(liquidados, picks) {

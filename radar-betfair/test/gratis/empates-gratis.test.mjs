@@ -88,3 +88,32 @@ test("mensaje y no repetir picks ya enviados", async () => {
   assert.equal(nuevos([p], { "2026-12-05|Leeds|Hull": 1 }).length, 0);
   assert.equal(nuevos([p], {}).length, 1);
 });
+
+// ---- plan del comité, liquidación y parte del día
+import { stakeEur, textoParte, PESOS } from "../../src/plan.mjs";
+import { liquidarPicks, mensajePick, hoyMadrid } from "../../src/picks-gratis.mjs";
+test("plan: € por estrategia con banca 400 y 20.000", () => {
+  assert.equal(stakeEur("GRATIS_EMPATE", 400), 1);
+  assert.equal(stakeEur("NBA2_K2", 400), 2);
+  assert.equal(stakeEur("P1T_2GOLES", 400), 3);
+  assert.equal(stakeEur("NBA1", 20000), 150);
+  assert.equal(stakeEur("desconocida", 100), 0.5);
+  assert.ok(Object.values(PESOS).every((w) => w > 0 && w <= 2));
+});
+test("liquidar empates con resultados de football-data", () => {
+  const act = [{ fecha: "2026-12-01", hora: "19:45", local: "Leeds", visitante: "Hull", cuota: 3.4, cuotaMinima: 3.3 },
+    { fecha: "2026-12-01", hora: "20:00", local: "Bolton", visitante: "Wigan", cuota: 3.2, cuotaMinima: 3.1 },
+    { fecha: "2026-12-05", hora: "15:00", local: "A", visitante: "B", cuota: 3.3, cuotaMinima: 3.2 }];
+  const hist = [{ Date: "01/12/2026", HomeTeam: "Leeds", AwayTeam: "Hull", FTHG: "1", FTAG: "1" }, { Date: "01/12/26", HomeTeam: "Bolton", AwayTeam: "Wigan", FTHG: "2", FTAG: "0" }];
+  const { quedan, cerrados } = liquidarPicks(act, hist, "2026-12-03", 1);
+  assert.equal(quedan.length, 1); assert.equal(cerrados.length, 2);
+  assert.deepEqual(cerrados.map((c) => [c.gano, c.pnl]), [[true, 2.4], [false, -1]]);
+});
+test("textos con € y parte del día", () => {
+  const p = { fecha: "2026-12-05", hora: "15:00", liga: "E1", local: "Leeds", visitante: "Hull", cuota: 3.4, cuotaMinima: 3.3, valor: 0.02 };
+  assert.match(mensajePick(p), /Apuesta: <b>1 €<\/b> \(banca 400 €\)/);
+  const t = textoParte({ fecha: "03/12/2026", activos: [p], bal: { ayer: [{ local: "Leeds", visitante: "Hull", goles: "1-1", gano: true, pnl: 2.4 }], n: 3, ganadas: 1, eur: 0.4 }, b: 400 });
+  assert.match(t, /PARTE DEL DÍA/); assert.match(t, /empate ≥ <b>3,30<\/b>/); assert.match(t, /min 20: 1,76/); assert.match(t, /Acumulado: 1\/3/);
+  assert.match(textoParte({ fecha: "x" }), /Hoy no hay empates con valor/);
+  const h = hoyMadrid(new Date("2026-12-02T23:30:00Z")); assert.equal(h.iso, "2026-12-03"); assert.equal(h.hora, 0);
+});

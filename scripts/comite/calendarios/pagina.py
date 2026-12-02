@@ -16,6 +16,7 @@ NOTA = {
  "Solo NBA (2 diarias)": "Las 2 mejores de cada jornada. Más volumen y más ventaja total, pero menos días verdes: con 2 apuestas a 1,91 un 1-1 deja el día en −9 €.",
  "Solo empates con valor": "Empate cuando Bet365, justo antes del partido, paga más que el precio justo de Betfair/Pinnacle.",
  "Todo junto (incluye tenis y esports)": "Añade tenis y esports, que aún no están demostrados (solo para seguir en papel).",
+ "Picks gratis sin API (empates a la apertura)": "Lo que ya funciona solo y gratis: empate en Bet365 con la cuota del martes/viernes cuando el modelo prevé que el precio justo de cierre lo hará valer. Prueba a ciegas ago-2024 a nov-2026 (tiene más meses que el resto). Lo esperable usa la mitad de la ventaja medida contra el cierre, por prudencia.",
  "Empates 2019-2026 (histórico largo)": "Los empates con valor en 7 temporadas (la parte anterior a julio de 2025 no es a ciegas). Sirve para ver la realidad a largo plazo: muchos meses rojos y baches largos.",
 }
 filas = "".join(f"<tr><td>{k}</td><td>{r['apuestas']:,}</td><td>{r['pct_verde']} %</td><td>{r['meses_verdes']}/{r['meses']}</td><td class='{'pos' if r['real']>=0 else 'neg'}'>{r['real']:+,} €</td><td class='{'pos' if r['esperado']>=0 else 'neg'}'>{r['esperado']:+,} €</td><td class='neg'>−{r['peor_bache']:,} €</td></tr>".replace(",", ".") for k, r in R.items())
