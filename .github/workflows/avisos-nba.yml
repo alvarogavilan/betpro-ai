@@ -1,0 +1,60 @@
+name: Avisos NBA (The Odds API gratis)
+
+on:
+  # 07:20 UTC = 08:20 en España (invierno): resultados de anoche + picks del día (las líneas NBA ya han abierto).
+  # GitHub puede no ejecutar los horarios de este repositorio: también se lanza desde fuera (workflow_dispatch).
+  schedule:
+    - cron: '20 7 * * *'
+    # Foto de cierre para CLV e historial (2 créditos/día más, ~60/mes). Desactivada por defecto; para activarla quita
+    # el «#» de la línea siguiente (23:45 UTC ≈ 15 min antes de los primeros partidos de la noche europea):
+    - cron: '45 23 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'apertura | resultados | ambos | cierre'
+        required: false
+        default: 'ambos'
+      prueba:
+        description: 'Solo comprobar la clave y mandar un Telegram de prueba (si/no). No gasta créditos.'
+        required: false
+        default: 'no'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avisos-nba
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
+      # Programado a las 23:45 UTC -> cierre; resto de horarios o sin modo -> ambos
+      MODO: ${{ inputs.modo || (github.event.schedule == '45 23 * * *' && 'cierre') || 'ambos' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar estado (aperturas, historial nuevo, picks)
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-nba.json
+          key: avisos-nba-${{ github.run_id }}
+          restore-keys: avisos-nba-
+      - name: Avisos NBA
+        run: node radar-betfair/src/nba-avisos.mjs "$MODO" estado-nba.json
+      - name: Guardar estado
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado-nba.json
+          key: avisos-nba-${{ github.run_id }}

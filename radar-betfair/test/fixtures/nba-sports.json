@@ -1,0 +1,10 @@
+[
+ {
+  "key": "basketball_nba",
+  "group": "Basketball",
+  "title": "NBA",
+  "description": "US Basketball",
+  "active": true,
+  "has_outrights": false
+ }
+]
