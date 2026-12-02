@@ -1,0 +1,53 @@
+name: Picks gratis (empates, sin API)
+
+# Empate en Bet365 a cuota de apertura cuando el modelo del comité prevé que valdrá a la hora del partido.
+# Solo usa ficheros públicos de football-data.co.uk: no gasta ninguna clave de API.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 11,17 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: picks-gratis
+  cancel-in-progress: false
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar picks ya enviados
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-gratis.json
+          key: picks-gratis-${{ github.run_id }}
+          restore-keys: picks-gratis-
+      - name: Descargar resultados de las últimas temporadas (football-data, gratis)
+        run: |
+          mkdir -p hist
+          for s in 2122 2223 2324 2425 2526 2627; do
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+              curl -sfL -m 30 -o "hist/${s}_${d}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "hist/${s}_${d}.csv"
+            done
+          done
+          ls hist | wc -l
+      - name: Calcular y avisar
+        run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
+      - name: Guardar picks enviados
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado-gratis.json
+          key: picks-gratis-${{ github.run_id }}

@@ -1,0 +1,61 @@
+{
+ "n_configs": 198,
+ "candidatas": [
+  {
+   "modelo": "ridge",
+   "lado": "D",
+   "umbral": 0.0,
+   "n_ciego": 435.0,
+   "n_elegir": 796.0,
+   "n_entrenar": 3728.0,
+   "roi_ciego": 5.423,
+   "roi_elegir": 14.711,
+   "roi_entrenar": 2.899,
+   "z_ciego": 0.666,
+   "z_elegir": 2.456,
+   "z_entrenar": 1.077
+  },
+  {
+   "modelo": "ps",
+   "lado": "D",
+   "umbral": 0.0,
+   "n_ciego": 617.0,
+   "n_elegir": 1003.0,
+   "n_entrenar": 5850.0,
+   "roi_ciego": -6.898,
+   "roi_elegir": 13.08,
+   "roi_entrenar": 0.739,
+   "z_ciego": -1.043,
+   "z_elegir": 2.378,
+   "z_entrenar": 0.335
+  },
+  {
+   "modelo": "ridge",
+   "lado": "U",
+   "umbral": 0.0,
+   "n_ciego": 249.0,
+   "n_elegir": 187.0,
+   "n_entrenar": 155.0,
+   "roi_ciego": -5.53,
+   "roi_elegir": 14.711,
+   "roi_entrenar": 0.161,
+   "z_ciego": -0.83,
+   "z_elegir": 2.127,
+   "z_entrenar": 0.018
+  },
+  {
+   "modelo": "lgb",
+   "lado": "D",
+   "umbral": 0.0,
+   "n_ciego": 425.0,
+   "n_elegir": 887.0,
+   "n_entrenar": 4139.0,
+   "roi_ciego": 12.581,
+   "roi_elegir": 11.805,
+   "roi_entrenar": 3.585,
+   "z_ciego": 1.47,
+   "z_elegir": 2.038,
+   "z_entrenar": 1.367
+  }
+ ]
+}
