@@ -44,6 +44,8 @@ jobs:
       DIAG_TOKEN_VIEJO: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       DIAG: ${{ inputs.diagnostico == 'si' && '1' || '0' }}
       PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
+      # El gol en la 1ª parte queda en modo registro (sin avisos): el comité no encontró ventaja
+      SOLO_REGISTRO: '1'
     steps:
       - uses: actions/checkout@v4
         with:
