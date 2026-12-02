@@ -1,0 +1,356 @@
+{
+ "cartera": "Amplia",
+ "esquema": "kelly",
+ "lam": 0.5,
+ "cap_dia": 0.1,
+ "cap_apuesta": 0.02,
+ "edges_usados": {
+  "F_EMPATE": 0.00664,
+  "F_AH": 0.00225,
+  "NBA2_K2": 0.01585,
+  "NBA1": 0.01201,
+  "NHL_R1": 0.00208,
+  "NHL_R2": 0.00226,
+  "TENIS_CLV": 0.00093,
+  "ESPORTS_ELO": 0.00574
+ },
+ "detalle_edges": {
+  "F_EMPATE": {
+   "n": 4079,
+   "roi": 0.03405,
+   "se_roi": 0.02481,
+   "ev": 0.01804,
+   "se_ev": 0.00027,
+   "delta": 0.01,
+   "x_comb": 0.02028,
+   "se_comb": 0.00928,
+   "pi_prior": 0.175,
+   "tau": 0.0223,
+   "edge": 0.00664,
+   "edge_sd": 0.00995,
+   "p_real": 0.384
+  },
+  "F_AH": {
+   "n": 2119,
+   "roi": 0.00238,
+   "se_roi": 0.01952,
+   "ev": 0.01708,
+   "se_ev": 0.00051,
+   "delta": 0.01,
+   "x_comb": 0.01402,
+   "se_comb": 0.00891,
+   "pi_prior": 0.175,
+   "tau": 0.0223,
+   "edge": 0.00225,
+   "edge_sd": 0.00591,
+   "p_real": 0.186
+  },
+  "NBA2_K2": {
+   "n": 668,
+   "roi": 0.06008,
+   "se_roi": 0.03684,
+   "ev": 0.03407,
+   "se_ev": 0.005,
+   "delta": 0.015,
+   "x_comb": 0.03811,
+   "se_comb": 0.01453,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.01585,
+   "edge_sd": 0.01615,
+   "p_real": 0.592
+  },
+  "NBA1": {
+   "n": 125,
+   "roi": 0.23768,
+   "se_roi": 0.08192,
+   "ev": 0.03708,
+   "se_ev": 0.01474,
+   "delta": 0.015,
+   "x_comb": 0.04949,
+   "se_comb": 0.02037,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.01201,
+   "edge_sd": 0.01675,
+   "p_real": 0.445
+  },
+  "NHL_R1": {
+   "n": 136,
+   "roi": -0.00022,
+   "se_roi": 0.07965,
+   "ev": 0.02263,
+   "se_ev": 0.00556,
+   "delta": 0.02,
+   "x_comb": 0.02118,
+   "se_comb": 0.02009,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.00208,
+   "edge_sd": 0.00772,
+   "p_real": 0.178
+  },
+  "NHL_R2": {
+   "n": 80,
+   "roi": 0.06638,
+   "se_roi": 0.10188,
+   "ev": 0.02158,
+   "se_ev": 0.00882,
+   "delta": 0.02,
+   "x_comb": 0.02355,
+   "se_comb": 0.02137,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.00226,
+   "edge_sd": 0.00816,
+   "p_real": 0.184
+  },
+  "TENIS_CLV": {
+   "n": 497,
+   "roi": 0.09096,
+   "se_roi": 0.05025,
+   "ev": -0.00598,
+   "se_ev": 0.00434,
+   "delta": 0.03,
+   "x_comb": 0.01989,
+   "se_comb": 0.02595,
+   "pi_prior": 0.126,
+   "tau": 0.0223,
+   "edge": 0.00093,
+   "edge_sd": 0.00621,
+   "p_real": 0.11
+  },
+  "ESPORTS_ELO": {
+   "n": 166,
+   "roi": 0.0682,
+   "se_roi": 0.09484,
+   "ev": 0.06662,
+   "se_ev": 0.02206,
+   "delta": 0.04,
+   "x_comb": 0.06692,
+   "se_comb": 0.04116,
+   "pi_prior": 0.338,
+   "tau": 0.0223,
+   "edge": 0.00574,
+   "edge_sd": 0.01413,
+   "p_real": 0.378
+  }
+ },
+ "stake_pct_por_estrategia": {
+  "ESPORTS_ELO": 0.262,
+  "F_AH": 0.111,
+  "F_EMPATE": 0.134,
+  "NBA1": 0.663,
+  "NBA2_K2": 0.867,
+  "NHL_R1": 0.114,
+  "NHL_R2": 0.125,
+  "TENIS_CLV": 0.107
+ },
+ "stake_eur_400_por_estrategia": {
+  "ESPORTS_ELO": 1.05,
+  "F_AH": 0.44,
+  "F_EMPATE": 0.54,
+  "NBA1": 2.65,
+  "NBA2_K2": 3.47,
+  "NHL_R1": 0.46,
+  "NHL_R2": 0.5,
+  "TENIS_CLV": 0.43
+ },
+ "parametrico": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -32.95,
+   -8.1,
+   0.86,
+   11.91,
+   41.21
+  ],
+  "beneficio_mensual_medio_eur": 2.3,
+  "p_mes_verde_pct": 53.1,
+  "p_semana_verde_pct": 51.6,
+  "pct_dias_verdes_medio": 47.6,
+  "capital_final_eur_p5_25_50_75_95": [
+   317.51,
+   371.55,
+   419.74,
+   475.47,
+   565.24
+  ],
+  "p_acabar_en_perdidas_pct": 39.9,
+  "max_drawdown_pct_p50_90_95_99": [
+   16.11,
+   25.88,
+   28.79,
+   35.21
+  ],
+  "p_caer_25pct": 12.62,
+  "p_caer_50pct": 0.0,
+  "meses_verdes_de_12_p10_50_90": [
+   4.0,
+   6.0,
+   9.0
+  ]
+ },
+ "ventaja_nula": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -34.84,
+   -9.73,
+   -0.18,
+   9.19,
+   36.63
+  ],
+  "beneficio_mensual_medio_eur": 0.11,
+  "p_mes_verde_pct": 49.4,
+  "p_semana_verde_pct": 49.9,
+  "pct_dias_verdes_medio": 46.9,
+  "capital_final_eur_p5_25_50_75_95": [
+   298.82,
+   348.33,
+   394.44,
+   444.98,
+   530.34
+  ],
+  "p_acabar_en_perdidas_pct": 53.1,
+  "max_drawdown_pct_p50_90_95_99": [
+   18.11,
+   28.76,
+   31.91,
+   38.27
+  ],
+  "p_caer_25pct": 20.65,
+  "p_caer_50pct": 0.0,
+  "meses_verdes_de_12_p10_50_90": [
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "solo_margen_menos2pct": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -38.13,
+   -13.11,
+   -2.36,
+   5.38,
+   29.82
+  ],
+  "beneficio_mensual_medio_eur": -3.51,
+  "p_mes_verde_pct": 41.2,
+  "p_semana_verde_pct": 45.7,
+  "pct_dias_verdes_medio": 45.2,
+  "capital_final_eur_p5_25_50_75_95": [
+   265.3,
+   309.86,
+   351.58,
+   396.92,
+   475.03
+  ],
+  "p_acabar_en_perdidas_pct": 76.4,
+  "max_drawdown_pct_p50_90_95_99": [
+   22.76,
+   34.69,
+   37.83,
+   43.56
+  ],
+  "p_caer_25pct": 40.77,
+  "p_caer_50pct": 0.03,
+  "meses_verdes_de_12_p10_50_90": [
+   3.0,
+   5.0,
+   7.0
+  ]
+ },
+ "edges_moderados_pi05": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -31.87,
+   -7.25,
+   1.51,
+   13.46,
+   43.45
+  ],
+  "beneficio_mensual_medio_eur": 3.49,
+  "p_mes_verde_pct": 55.2,
+  "p_semana_verde_pct": 52.6,
+  "pct_dias_verdes_medio": 48.0,
+  "capital_final_eur_p5_25_50_75_95": [
+   328.69,
+   383.41,
+   433.38,
+   492.06,
+   582.82
+  ],
+  "p_acabar_en_perdidas_pct": 33.2,
+  "max_drawdown_pct_p50_90_95_99": [
+   15.13,
+   24.52,
+   27.31,
+   33.71
+  ],
+  "p_caer_25pct": 9.03,
+  "p_caer_50pct": 0.0,
+  "meses_verdes_de_12_p10_50_90": [
+   4.0,
+   7.0,
+   9.0
+  ]
+ },
+ "bootstrap_semanas": {
+  "sims": 4000,
+  "meses": 13,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -31.72,
+   -9.2,
+   1.59,
+   14.66,
+   40.64
+  ],
+  "beneficio_mensual_medio_eur": 2.98,
+  "p_mes_verde_pct": 54.0,
+  "p_semana_verde_pct": 44.2,
+  "pct_dias_verdes_medio": 48.5,
+  "capital_final_eur_p5_25_50_75_95": [
+   319.88,
+   381.05,
+   430.59,
+   489.98,
+   586.55
+  ],
+  "p_acabar_en_perdidas_pct": 34.0,
+  "max_drawdown_pct_p50_90_95_99": [
+   15.05,
+   25.31,
+   29.14,
+   36.05
+  ],
+  "p_caer_25pct": 10.55,
+  "p_caer_50pct": 0.0,
+  "meses_verdes_de_12_p10_50_90": [
+   5.0,
+   7.0,
+   9.0
+  ]
+ },
+ "apuestas_mes": 143.1,
+ "stake_medio_pct": 0.331,
+ "exposicion_media_dia_pct": 1.68,
+ "ruina_kelly_fraccional": {
+  "c=0.25": {
+   "tocar_75pct": 13.35,
+   "tocar_50pct": 0.78
+  },
+  "c=0.5": {
+   "tocar_75pct": 42.19,
+   "tocar_50pct": 12.5
+  },
+  "c=1.0": {
+   "tocar_75pct": 75.0,
+   "tocar_50pct": 50.0
+  }
+ }
+}
