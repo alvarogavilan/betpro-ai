@@ -1,0 +1,82 @@
+date,game_id,match,market,pick,line,odds,win,push,pnl,clv,ev_imp,pnl_alt,sport,config
+2025-07-20,vcxoNL2l,San Francisco Giants @ Toronto Blue Jays,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.5,-0.08912927163009182,-1.0,mlb,B2c_total
+2025-07-20,ERQ5Yje4,Kansas City Royals @ Miami Marlins,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.0895990119511153,-1.0,mlb,B2c_total
+2025-07-20,r7IMU8fT,Boston Red Sox @ Chicago Cubs,Total apertura,Under,7.5,1.91,1,0,0.9099999999999999,1.0,0.15811828480847545,0.95,mlb,B2c_total
+2025-07-21,SEA2jPGk,Boston Red Sox @ Philadelphia Phillies,Total apertura,Under,8.5,1.91,1,0,0.9099999999999999,0.5,0.06750286824405705,0.95,mlb,B2c_total
+2025-07-21,8jHxhxhf,Kansas City Royals @ Chicago Cubs,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.08560722503558776,-1.0,mlb,B2c_total
+2025-07-22,OdpJHMWo,San Diego Padres @ Miami Marlins,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.0066798247897676966,0.95,mlb,B2c_total
+2025-07-23,6s7XIQD7,San Diego Padres @ Miami Marlins,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.021178354297563318,0.95,mlb,B2c_total
+2025-07-23,pSIOKnqe,Chicago White Sox @ Tampa Bay Rays,Total apertura,Under,9.0,1.91,0,0,-1.0,-0.0,-0.0023747670268862153,-1.0,mlb,B2c_total
+2025-07-25,zF8YChnA,Miami Marlins @ Milwaukee Brewers,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.02935781805309251,0.95,mlb,B2c_total
+2025-07-25,v9SE0Odm,Los Angeles Dodgers @ Boston Red Sox,Total apertura,Under,10.0,1.91,1,0,0.9099999999999999,0.5,0.021676553943561383,0.95,mlb,B2c_total
+2025-07-26,AicfI8um,Miami Marlins @ Milwaukee Brewers,Total apertura,Under,8.5,1.91,0,0,-1.0,-0.0,-0.07040299999999805,-1.0,mlb,B2c_total
+2025-07-26,f1nTWnwq,San Diego Padres @ St.Louis Cardinals,Total apertura,Under,9.0,1.91,1,0,0.9099999999999999,-0.0,-0.07999290368723067,0.95,mlb,B2c_total
+2025-07-28,WE5S817c,Los Angeles Dodgers @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,B2c_total
+2025-07-28,MVYbalz1,New York Mets @ San Diego Padres,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.0,-0.034034092808650884,-1.0,mlb,B2c_total
+2025-08-02,vLhFPa6d,Baltimore Orioles @ Chicago Cubs,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.10800206551962721,0.95,mlb,B2c_total
+2025-08-04,0ADeogjU,Kansas City Royals @ Boston Red Sox,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.00469899999999579,-1.0,mlb,B2c_total
+2025-08-04,GMm55dyn,Cleveland Guardians @ New York Mets,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.0,-0.040790264376483976,-1.0,mlb,B2c_total
+2025-08-04,WWjxfNY1,St.Louis Cardinals @ Los Angeles Dodgers,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.04529546972899223,0.95,mlb,B2c_total
+2025-08-05,xUwOHQQ8,Kansas City Royals @ Boston Red Sox,Total apertura,Under,8.0,1.91,0,1,0.0,0.5,0.01810210390151462,0.0,mlb,B2c_total
+2025-08-05,fTONevX1,Toronto Blue Jays @ Colorado Rockies,Total apertura,Over,11.5,1.91,1,0,0.9099999999999999,0.0,-0.029911000000000243,0.95,mlb,B2c_total
+2025-08-06,QkxOm1UI,Cincinnati Reds @ Chicago Cubs,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.09415773441125225,0.95,mlb,B2c_total
+2025-08-06,dAp7iqVg,Houston Astros @ Miami Marlins,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.5,-0.08501620842165591,-1.0,mlb,B2c_total
+2025-08-06,z15t6rpm,San Diego Padres @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.016922999999999966,0.95,mlb,B2c_total
+2025-08-08,bepGqkY8,Boston Red Sox @ San Diego Padres,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.5,-0.09137175938230074,-1.0,mlb,B2c_total
+2025-08-10,bD7gE0w0,Los Angeles Angels @ Detroit Tigers,Total apertura,Under,9.0,1.91,0,0,-1.0,-0.5,-0.10893928158336763,-1.0,mlb,B2c_total
+2025-08-10,CbE969yi,Philadelphia Phillies @ Texas Rangers,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.09225869715026885,0.95,mlb,B2c_total
+2025-08-11,xKAqPx9F,Philadelphia Phillies @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.06505499999999848,0.95,mlb,B2c_total
+2025-08-11,GYD5UXpe,Pittsburgh Pirates @ Milwaukee Brewers,Total apertura,Under,8.0,1.91,0,1,0.0,-1.0,-0.1996376516161218,0.0,mlb,B2c_total
+2025-08-11,GAVIwxO8,Colorado Rockies @ St.Louis Cardinals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.14218417964113406,0.95,mlb,B2c_total
+2025-08-12,bkiPBMZi,Tampa Bay Rays @ Athletics,Total apertura,Under,10.0,1.91,1,0,0.9099999999999999,0.5,0.04697108210217521,0.95,mlb,B2c_total
+2025-08-13,IX0m292e,Colorado Rockies @ St.Louis Cardinals,Total apertura,Under,9.0,1.91,0,0,-1.0,1.0,0.10499371655428513,-1.0,mlb,B2c_total
+2025-08-13,Qc4e0mX7,Arizona Diamondbacks @ Texas Rangers,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.0,-0.021565814921127413,-1.0,mlb,B2c_total
+2025-08-13,tzEwDQGD,Tampa Bay Rays @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,-0.0028519041148921676,-1.0,mlb,B2c_total
+2025-08-14,fDrcXFJP,Arizona Diamondbacks @ Colorado Rockies,Total apertura,Under,12.0,1.91,1,0,0.9099999999999999,-1.0,-0.18370779194672576,0.95,mlb,B2c_total
+2025-08-17,pv1jL3RN,New York Yankees @ St.Louis Cardinals,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.07581692101563864,-1.0,mlb,B2c_total
+2025-08-17,GMiMFsko,Arizona Diamondbacks @ Colorado Rockies,Total apertura,Under,12.5,1.91,1,0,0.9099999999999999,-0.0,0.005233000000002486,0.95,mlb,B2c_total
+2025-08-17,2FXGyPB4,San Diego Padres @ Los Angeles Dodgers,Total apertura,Under,8.5,1.91,0,0,-1.0,-0.0,-0.0707849999999976,-1.0,mlb,B2c_total
+2025-08-18,W2k4FXSr,Milwaukee Brewers @ Chicago Cubs,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.022604626669101124,0.95,mlb,B2c_total
+2025-08-19,xAqoubId,Milwaukee Brewers @ Chicago Cubs,Total apertura,Under,9.0,1.91,0,0,-1.0,2.5,0.35825266817629386,-1.0,mlb,B2c_total
+2025-08-20,4KV6PfZ8,San Francisco Giants @ San Diego Padres,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.0,-0.040790264376483976,-1.0,mlb,B2c_total
+2025-08-21,h4SyTTu1,San Francisco Giants @ San Diego Padres,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.01136733627618508,-1.0,mlb,B2c_total
+2025-08-22,dbQRw6BG,Athletics @ Seattle Mariners,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.5,-0.07790621262111275,0.95,mlb,B2c_total
+2025-08-24,xKxY3dQE,Los Angeles Dodgers @ San Diego Padres,Total apertura,Under,7.5,1.91,0,0,-1.0,-0.5,-0.11642596685352913,-1.0,mlb,B2c_total
+2025-08-25,UHHCdEIl,Boston Red Sox @ Baltimore Orioles,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,B2c_total
+2025-08-26,KnCFo9Rp,Boston Red Sox @ Baltimore Orioles,Total apertura,Under,9.0,1.91,1,0,0.9099999999999999,0.5,-0.0016615707650619593,0.95,mlb,B2c_total
+2025-08-27,ncn6PO9k,Boston Red Sox @ Baltimore Orioles,Total apertura,Under,9.0,1.91,1,0,0.9099999999999999,-0.0,-0.008835137655151593,0.95,mlb,B2c_total
+2025-08-28,rH7bjhE5,Boston Red Sox @ Baltimore Orioles,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.04650856641214823,0.95,mlb,B2c_total
+2025-08-28,4We7lWrI,Atlanta Braves @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.5,-0.10989878490784694,-1.0,mlb,B2c_total
+2025-08-29,GUm7Jjrh,Pittsburgh Pirates @ Boston Red Sox,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.014468195944216111,0.95,mlb,B2c_total
+2025-08-30,0rcJ43jD,Pittsburgh Pirates @ Boston Red Sox,Total apertura,Under,9.0,1.91,0,0,-1.0,-0.0,-0.04115437460241822,-1.0,mlb,B2c_total
+2025-08-30,ELw2pu45,Texas Rangers @ Athletics,Total apertura,Under,10.5,1.91,0,0,-1.0,0.5,0.011405972570501188,-1.0,mlb,B2c_total
+2025-08-31,GnkfB88L,Texas Rangers @ Athletics,Total apertura,Under,10.0,1.91,0,0,-1.0,0.5,0.09159118279330747,-1.0,mlb,B2c_total
+2025-09-01,xx6rKxig,San Francisco Giants @ Colorado Rockies,Total apertura,Under,11.5,1.91,1,0,0.9099999999999999,-0.0,-0.018642000000000825,0.95,mlb,B2c_total
+2025-09-02,p0fpKc8j,San Francisco Giants @ Colorado Rockies,Total apertura,Under,10.5,1.91,0,0,-1.0,-0.0,-0.004316999999999849,-1.0,mlb,B2c_total
+2025-09-03,8vPmvJaM,Cleveland Guardians @ Boston Red Sox,Total apertura,Under,9.0,1.91,0,1,0.0,0.5,-0.011884929741111327,0.0,mlb,B2c_total
+2025-09-06,AqccUdll,Milwaukee Brewers @ Pittsburgh Pirates,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.015852974848730772,0.95,mlb,B2c_total
+2025-09-07,h0hGtRwB,Cleveland Guardians @ Tampa Bay Rays,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.5,-0.0917454387390132,0.95,mlb,B2c_total
+2025-09-08,WlnCbaad,Kansas City Royals @ Cleveland Guardians,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.03557736488430996,-1.0,mlb,B2c_total
+2025-09-09,GbFfzpIU,Boston Red Sox @ Athletics,Total apertura,Under,10.5,1.91,1,0,0.9099999999999999,0.5,0.011405972570501188,0.95,mlb,B2c_total
+2025-09-10,CxyEJFgC,Boston Red Sox @ Athletics,Total apertura,Under,10.5,1.91,1,0,0.9099999999999999,-0.0,-0.08243600000000034,0.95,mlb,B2c_total
+2025-09-10,neoaqNfo,Kansas City Royals @ Cleveland Guardians,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.04650856641214823,0.95,mlb,B2c_total
+2025-09-13,fJcg6Kyn,Detroit Tigers @ Miami Marlins,Total apertura,Over,9.0,1.91,1,0,0.9099999999999999,-0.5,-0.08830408294338754,0.95,mlb,B2c_total
+2025-09-13,Q3NqnHjU,Chicago White Sox @ Cleveland Guardians,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.022523720505015554,0.95,mlb,B2c_total
+2025-09-14,OY5JTEZ9,Kansas City Royals @ Philadelphia Phillies,Total apertura,Under,9.0,1.91,0,0,-1.0,0.5,0.026035963296709153,-1.0,mlb,B2c_total
+2025-09-16,4pRP1aog,Cleveland Guardians @ Detroit Tigers,Total apertura,Under,8.0,1.91,0,0,-1.0,-0.0,-0.052055035594669896,-1.0,mlb,B2c_total
+2025-09-17,0x4f5g9r,Chicago Cubs @ Pittsburgh Pirates,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.02924604720623658,-1.0,mlb,B2c_total
+2025-09-17,bm6EGLH8,Toronto Blue Jays @ Tampa Bay Rays,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.09168886605770532,0.95,mlb,B2c_total
+2025-09-18,Gp4oYrqn,Cleveland Guardians @ Detroit Tigers,Total apertura,Under,7.5,1.91,1,0,0.9099999999999999,0.5,0.05376371139737013,0.95,mlb,B2c_total
+2025-09-21,hAsA5e97,Toronto Blue Jays @ Kansas City Royals,Total apertura,Under,9.0,1.91,0,0,-1.0,0.5,0.021043579685638747,-1.0,mlb,B2c_total
+2025-09-25,bHahU91f,Pittsburgh Pirates @ Cincinnati Reds,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.010982265636864053,0.95,mlb,B2c_total
+2025-09-25,jidpWVWs,Detroit Tigers @ Cleveland Guardians,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.07190053019463927,0.95,mlb,B2c_total
+2025-09-26,vsQSMsMi,Cincinnati Reds @ Milwaukee Brewers,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.0,-0.022604626669101124,0.95,mlb,B2c_total
+2025-09-26,nDCqJaLG,Kansas City Royals @ Athletics,Total apertura,Under,10.0,1.91,1,0,0.9099999999999999,-0.5,-0.08407337352093458,0.95,mlb,B2c_total
+2025-09-27,hneQRT3l,Baltimore Orioles @ New York Yankees,Total apertura,Under,9.0,1.91,1,0,0.9099999999999999,-0.0,-0.04115437460241822,0.95,mlb,B2c_total
+2025-09-27,Odn8B8J7,Pittsburgh Pirates @ Atlanta Braves,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,-0.5,-0.08688607742184495,0.95,mlb,B2c_total
+2025-09-27,WxGatTIs,Kansas City Royals @ Athletics,Total apertura,Under,10.0,1.91,1,0,0.9099999999999999,-0.0,-0.059953576418178,0.95,mlb,B2c_total
+2025-09-28,U9qQhc84,Baltimore Orioles @ New York Yankees,Total apertura,Under,9.0,1.91,1,0,0.9099999999999999,0.5,-0.0014688278410459055,0.95,mlb,B2c_total
+2025-09-28,MRUsg62m,Texas Rangers @ Cleveland Guardians,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.049367980919459764,-1.0,mlb,B2c_total
+2025-09-28,j7MbkO1C,Pittsburgh Pirates @ Atlanta Braves,Total apertura,Under,7.5,1.91,1,0,0.9099999999999999,-0.0,-0.06505500000000031,0.95,mlb,B2c_total
+2025-10-04,KOZoRNgU,Chicago Cubs @ Milwaukee Brewers,Total apertura,Under,8.0,1.91,0,0,-1.0,0.5,0.02924604720623658,-1.0,mlb,B2c_total
+2025-10-17,8W2lXuCj,Milwaukee Brewers @ Los Angeles Dodgers,Total apertura,Under,8.0,1.91,1,0,0.9099999999999999,0.5,0.006744870402485448,0.95,mlb,B2c_total

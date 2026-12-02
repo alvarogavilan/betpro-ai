@@ -1,0 +1,216 @@
+{
+ "R1_over_forma10_u0.75": {
+  "test_ciego_2025_26": {
+   "n": 86,
+   "hit": 53.8,
+   "odds": 1.91,
+   "roi": 2.58,
+   "se": 9.84,
+   "z": 0.26,
+   "units": 2.22,
+   "clv_mean": 0.174,
+   "clv_pos": 34.9,
+   "roi_imp": 2.71,
+   "roi_margen25": 4.53,
+   "dias_con_partidos": 104,
+   "dias_con_apuesta": 50,
+   "apuestas_por_dia": 0.83,
+   "pct_dias_con_apuesta": 48.1,
+   "max_hueco_dias": 41,
+   "meses_verdes": "2/5",
+   "por_mes": {
+    "2026-01": -2.09,
+    "2026-02": -2.45,
+    "2026-03": 5.2,
+    "2026-04": 2.56,
+    "2026-05": -1.0
+   },
+   "max_drawdown_u": 7.81
+  },
+  "extra_2026_27": {
+   "n": 50,
+   "hit": 50.0,
+   "odds": 1.91,
+   "roi": -4.5,
+   "se": 13.64,
+   "z": -0.33,
+   "units": -2.25,
+   "clv_mean": 0.08,
+   "clv_pos": 22.0,
+   "roi_imp": 1.5,
+   "roi_margen25": -2.5,
+   "dias_con_partidos": 54,
+   "dias_con_apuesta": 28,
+   "apuestas_por_dia": 0.93,
+   "pct_dias_con_apuesta": 51.9,
+   "max_hueco_dias": 4,
+   "meses_verdes": "1/2",
+   "por_mes": {
+    "2026-10": -8.99,
+    "2026-11": 6.74
+   },
+   "max_drawdown_u": 10.45
+  },
+  "pct_over_test": 100.0
+ },
+ "R2_B2c_lgbm_clf_p0.5": {
+  "test_ciego_2025_26": {
+   "n": 51,
+   "hit": 58.7,
+   "odds": 1.91,
+   "roi": 10.92,
+   "se": 12.64,
+   "z": 0.86,
+   "units": 5.57,
+   "clv_mean": 0.196,
+   "clv_pos": 43.1,
+   "roi_imp": 2.26,
+   "roi_margen25": 13.04,
+   "dias_con_partidos": 104,
+   "dias_con_apuesta": 34,
+   "apuestas_por_dia": 0.49,
+   "pct_dias_con_apuesta": 32.7,
+   "max_hueco_dias": 56,
+   "meses_verdes": "3/4",
+   "por_mes": {
+    "2026-01": 0.73,
+    "2026-02": -0.63,
+    "2026-03": 4.74,
+    "2026-04": 0.73
+   },
+   "max_drawdown_u": 5.45
+  },
+  "extra_2026_27": {
+   "n": 29,
+   "hit": 51.9,
+   "odds": 1.91,
+   "roi": -0.9,
+   "se": 17.4,
+   "z": -0.05,
+   "units": -0.26,
+   "clv_mean": 0.207,
+   "clv_pos": 48.3,
+   "roi_imp": 1.98,
+   "roi_margen25": 1.03,
+   "dias_con_partidos": 54,
+   "dias_con_apuesta": 17,
+   "apuestas_por_dia": 0.54,
+   "pct_dias_con_apuesta": 31.5,
+   "max_hueco_dias": 10,
+   "meses_verdes": "1/2",
+   "por_mes": {
+    "2026-10": -1.81,
+    "2026-11": 1.55
+   },
+   "max_drawdown_u": 7.54
+  },
+  "pct_over_test": 74.5
+ },
+ "R3_B2_lgbm_reg_q0.8": {
+  "test_ciego_2025_26": {
+   "n": 144,
+   "hit": 55.0,
+   "odds": 1.91,
+   "roi": 4.59,
+   "se": 7.52,
+   "z": 0.61,
+   "units": 6.61,
+   "clv_mean": 0.135,
+   "clv_pos": 31.2,
+   "roi_imp": 0.9,
+   "roi_margen25": 6.56,
+   "dias_con_partidos": 104,
+   "dias_con_apuesta": 63,
+   "apuestas_por_dia": 1.38,
+   "pct_dias_con_apuesta": 60.6,
+   "max_hueco_dias": 23,
+   "meses_verdes": "2/5",
+   "por_mes": {
+    "2026-01": -2.27,
+    "2026-02": -4.72,
+    "2026-03": 11.12,
+    "2026-04": 4.66,
+    "2026-05": -2.18
+   },
+   "max_drawdown_u": 11.35
+  },
+  "extra_2026_27": {
+   "n": 55,
+   "hit": 51.9,
+   "odds": 1.91,
+   "roi": -0.78,
+   "se": 12.63,
+   "z": -0.06,
+   "units": -0.43,
+   "clv_mean": 0.173,
+   "clv_pos": 32.7,
+   "roi_imp": 2.91,
+   "roi_margen25": 1.18,
+   "dias_con_partidos": 54,
+   "dias_con_apuesta": 29,
+   "apuestas_por_dia": 1.02,
+   "pct_dias_con_apuesta": 53.7,
+   "max_hueco_dias": 6,
+   "meses_verdes": "1/2",
+   "por_mes": {
+    "2026-10": -7.99,
+    "2026-11": 7.56
+   },
+   "max_drawdown_u": 11.54
+  },
+  "pct_over_test": 81.9
+ },
+ "CARTERA_R1+R2": {
+  "test_ciego_2025_26": {
+   "n": 111,
+   "hit": 54.9,
+   "odds": 1.91,
+   "roi": 4.47,
+   "se": 8.69,
+   "z": 0.51,
+   "units": 4.96,
+   "clv_mean": 0.162,
+   "clv_pos": 34.2,
+   "roi_imp": 2.13,
+   "roi_margen25": 6.49,
+   "dias_con_partidos": 104,
+   "dias_con_apuesta": 54,
+   "apuestas_por_dia": 1.07,
+   "pct_dias_con_apuesta": 51.9,
+   "max_hueco_dias": 41,
+   "meses_verdes": "2/5",
+   "por_mes": {
+    "2026-01": -0.36,
+    "2026-02": -2.72,
+    "2026-03": 7.48,
+    "2026-04": 1.56,
+    "2026-05": -1.0
+   },
+   "max_drawdown_u": 10.08
+  },
+  "extra_2026_27": {
+   "n": 70,
+   "hit": 50.0,
+   "odds": 1.91,
+   "roi": -4.37,
+   "se": 11.33,
+   "z": -0.39,
+   "units": -3.06,
+   "clv_mean": 0.114,
+   "clv_pos": 28.6,
+   "roi_imp": 1.56,
+   "roi_margen25": -2.43,
+   "dias_con_partidos": 54,
+   "dias_con_apuesta": 31,
+   "apuestas_por_dia": 1.3,
+   "pct_dias_con_apuesta": 57.4,
+   "max_hueco_dias": 4,
+   "meses_verdes": "1/2",
+   "por_mes": {
+    "2026-10": -10.44,
+    "2026-11": 7.38
+   },
+   "max_drawdown_u": 13.99
+  }
+ }
+}

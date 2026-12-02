@@ -1,0 +1,31 @@
+           n                 desde                 hasta
+esport                                                  
+cs2       40  2026-11-25T08:30:00Z  2026-11-28T13:42:21Z
+lol       40  2026-10-30T20:00:00Z  2026-11-14T20:00:00Z
+valorant  40  2026-11-25T18:30:00Z  2026-11-28T20:00:00Z
+market
+series_h2h    80
+map_h2h_2     18
+map_h2h_1     17
+map_h2h_3      4
+map_h2h_4      1
+Name: count, dtype: int64 best_of
+Bo3    81
+Bo5    26
+Bo1    13
+Name: count, dtype: int64
+Overround open/close: {'count': 120.0, 'mean': 1.44, 'std': 2.85, 'min': -0.28, '25%': -0.02, '50%': 0.0, '75%': 0.13, 'max': 8.39} {'count': 120.0, 'mean': 1.44, 'std': 2.85, 'min': -0.3, '25%': -0.03, '50%': 0.02, '75%': 0.16, 'max': 8.4}
+CLV shift |dp|: {'count': 120.0, 'mean': 0.064, 'std': 0.081, 'min': 0.0, '25%': 0.009, '50%': 0.037, '75%': 0.093, 'max': 0.46}
+esport
+cs2         0.137
+lol         0.024
+valorant    0.032
+Name: team1_clv_prob_shift, dtype: float64
+open_team1_vigfree_prob Brier 0.2106
+close_team1_vigfree_prob Brier 0.2058
+Oraculo CLV (lado que se acorta, precio open): n=74 ROI=+5.4% SE=12.0
+Favorito a open: n=120 ROI=+16.1% SE=6.9
+Favorito a close: n=120 ROI=+4.0% SE=6.6
+Underdog a close: n=120 ROI=-3.5% SE=17.5
+Lado que se acorta gana: 0.554 (n=74) vs prob close media de ese lado 0.586
+Overround negativo (datos sospechosos): 43 de 120
