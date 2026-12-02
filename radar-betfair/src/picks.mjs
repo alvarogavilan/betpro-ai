@@ -164,26 +164,6 @@ export function evaluarValor(valor = [], rows) {
   return valor;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] === '--evaluar') {
-  const file = process.argv[3];
-  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  resultadosTemporada(new Date(data.picks[0]?.inicio || data.seguras?.[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); evaluarSeguras(data.seguras, rows); evaluarValor(data.valor, rows); for (const v of data.valor || []) console.log(`VALOR ${v.partido} · ${v.apuesta}: ${v.acierto == null ? 'sin resultado' : (v.acierto ? 'GANADA' : 'perdida')} (${v.beneficio ?? 0} €)`); for (const s of data.seguras || []) console.log(`SEGURA ${s.partido} · ${s.mercado}: ${s.acierto_real == null ? 'sin resultado' : (s.acierto_real ? 'CUMPLIDA' : 'FALLADA')}`); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
-} else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
-  const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
-  const horas = Number(process.argv[4] || 36);
-  fetch(FIXTURES_URL).then((r) => r.text()).then(async (t) => {
-    const todos = buildPicks(parseCsv(t), lib, { horas, max: 1000 });
-    const fx = parseCsv(t);
-    const picks = await marcarMetodo(todos, fx);
-    const seguras = buildSeguras(fx, { horas });
-    const valor = buildValor(fx, { horas });
-    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras, valor };
-    for (const v of valor) console.log(`VALOR · ${v.partido} · ${v.apuesta} @${v.cuotaBet365} (justa ${v.cuotaJusta}, +${v.ventaja} %)`);
-    for (const s of seguras) console.log(`SEGURA · ${s.partido} · ${s.mercado} · ${s.acierto} % (fallos ${s.fallosHistoricos}) · gana si la cuota es > ${s.cuotaMinima}`);
-    fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
-    for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.50 hacia min ${p.minutoCuota150 ?? '—'} · 1.60 hacia min ${p.minutoCuota160 ?? '—'}${p.apta ? ' · APTA (75 %+)' : ''}`);
-  });
-}
 
 // ---------- Comprobar picks pasados con el resultado al descanso ----------
 export const DIVS = Object.keys(LIGAS);
@@ -234,4 +214,27 @@ export async function resultadosTemporada(fecha = new Date(), fetchImpl = global
     if (res.ok) rows.push(...parseCsv(await res.text()));
   }
   return rows;
+}
+
+
+// ---------- Uso por línea de comandos (al final: así DIVS y LIGAS ya están definidos) ----------
+if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] === '--evaluar') {
+  const file = process.argv[3];
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  resultadosTemporada(new Date(data.picks[0]?.inicio || data.seguras?.[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); evaluarSeguras(data.seguras, rows); evaluarValor(data.valor, rows); for (const v of data.valor || []) console.log(`VALOR ${v.partido} · ${v.apuesta}: ${v.acierto == null ? 'sin resultado' : (v.acierto ? 'GANADA' : 'perdida')} (${v.beneficio ?? 0} €)`); for (const s of data.seguras || []) console.log(`SEGURA ${s.partido} · ${s.mercado}: ${s.acierto_real == null ? 'sin resultado' : (s.acierto_real ? 'CUMPLIDA' : 'FALLADA')}`); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
+} else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
+  const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
+  const horas = Number(process.argv[4] || 36);
+  fetch(FIXTURES_URL).then((r) => r.text()).then(async (t) => {
+    const todos = buildPicks(parseCsv(t), lib, { horas, max: 1000 });
+    const fx = parseCsv(t);
+    const picks = await marcarMetodo(todos, fx);
+    const seguras = buildSeguras(fx, { horas });
+    const valor = buildValor(fx, { horas });
+    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras, valor };
+    for (const v of valor) console.log(`VALOR · ${v.partido} · ${v.apuesta} @${v.cuotaBet365} (justa ${v.cuotaJusta}, +${v.ventaja} %)`);
+    for (const s of seguras) console.log(`SEGURA · ${s.partido} · ${s.mercado} · ${s.acierto} % (fallos ${s.fallosHistoricos}) · gana si la cuota es > ${s.cuotaMinima}`);
+    fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
+    for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.50 hacia min ${p.minutoCuota150 ?? '—'} · 1.60 hacia min ${p.minutoCuota160 ?? '—'}${p.apta ? ' · APTA (75 %+)' : ''}`);
+  });
 }
