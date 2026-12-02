@@ -21,7 +21,8 @@ for c in ['starts_at', 'first_seen_at', 'close_timestamp']:
 t = t[(t.market == 'h2h')].copy(); t['captured_at'] = pd.to_datetime(t.captured_at, utc=True, format='mixed')
 t = t.sort_values('captured_at')
 h['y'] = (h.winner_side == 'team1').astype(int)
-h['match_id'] = h.match_id.astype(str); t['match_id'] = t.match_id.astype(str)
+h['match_id'] = h.game + ':' + h.match_id.astype(str); t['match_id'] = t.game + ':' + t.match_id.astype(str)
+h = h.drop_duplicates('match_id', keep='last')
 st = h.set_index('match_id').starts_at
 t['st'] = t.match_id.map(st)
 tp = t[(t.in_play == 'f') & (t.captured_at < t.st) & t.team1_implied_prob.between(0.01, 0.99)]
@@ -188,4 +189,20 @@ fav = np.where(x2.po >= .5, 1, -1); clvf = fav * x2.mov
 P(f'  Favorito de apertura: CLV medio={clvf.mean()*100:+.2f}pp SE={clvf.std(ddof=1)/math.sqrt(len(x2))*100:.2f}pp n={len(x2)} (positivo => el mercado acorta al favorito)')
 
 d.to_csv(f'{OUT}/poly_h2h_clean.csv', index=False)
+open(f'{OUT}/odds_salida.txt', 'w').write('\n'.join(L))
+
+P('\n=== 6) Estabilidad del CLV Elo-vs-apertura por tercios cronologicos (regla fija |Elo-apertura|>0.05, sin optimizar) ===')
+x = d[d.po.notna() & d.pe.notna()].sort_values('start').reset_index(drop=True)
+x['mov'] = x.pc - x.po; x['e'] = x.pe - x.po
+s = x[x.e.abs() > 0.05].copy(); s['side'] = np.where(s.e > 0, 1, -1); s['clv'] = s.side * s.mov
+for k, idx in enumerate(np.array_split(np.arange(len(s)), 3)):
+    g = s.iloc[idx]
+    pr = settle(g, 'side', 'po'); pr7 = settle(g, 'side', 'po', MARGIN)
+    P(f'  tercio {k+1} {g.start.min().date()}..{g.start.max().date()} n={len(g)} CLV={g.clv.mean()*100:+.2f}pp (SE {g.clv.std(ddof=1)/math.sqrt(len(g))*100:.2f}) ROI justo={pr.mean()*100:+.1f}% ROI m7%={pr7.mean()*100:+.1f}%')
+for k, g in s.groupby('game'):
+    P(f'  {k}: n={len(g)} CLV={g.clv.mean()*100:+.2f}pp SE={g.clv.std(ddof=1)/math.sqrt(len(g))*100:.2f}')
+# ROI si se apostara con precio de cierre para el mismo lado (estimacion conservadora: sin ventaja de apertura)
+pr = settle(s, 'side', 'pc'); P(f'  Mismo lado pero a precio de CIERRE: n={len(s)} ROI={pr.mean()*100:+.1f}% SE={pr.std(ddof=1)/math.sqrt(len(s))*100:.1f}')
+pr = settle(s, 'side', 'po'); P(f'  A precio de APERTURA (justo): ROI={pr.mean()*100:+.1f}% SE={pr.std(ddof=1)/math.sqrt(len(s))*100:.1f}; m7%: {settle(s,"side","po",MARGIN).mean()*100:+.1f}%')
+summ('  Regla Elo-apertura>0.05 (m7%)', s, settle(s, 'side', 'po', MARGIN))
 open(f'{OUT}/odds_salida.txt', 'w').write('\n'.join(L))
