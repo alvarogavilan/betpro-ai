@@ -1,0 +1,744 @@
+{
+ "n_configuraciones_evaluadas": 354,
+ "sigma_total": 17.6,
+ "sigma_spread": 13.88,
+ "seleccion": {
+  "T_base_ridge_K1_forzado": {
+   "VAL": {
+    "n": 116,
+    "apuestas_por_dia_con_partidos": 1.0,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 3.94,
+    "se": 8.89,
+    "z": 0.44,
+    "unidades": 4.6,
+    "roi_clv": 5.01,
+    "se_clv": 1.34,
+    "z_clv": 3.76,
+    "clv_pos": 67.2,
+    "clv_neg": 25.9,
+    "meses_verdes": "2/5",
+    "meses_verdes_clv": "4/5",
+    "max_dd_u": 8.9,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 116
+    },
+    "se_roi_bootstrap_dia": 8.79,
+    "se_clv_bootstrap_dia": 1.3,
+    "por_mes": {
+     "2025-02": {
+      "n": 23,
+      "unidades": -0.03,
+      "roi_clv": 9.88
+     },
+     "2025-03": {
+      "n": 31,
+      "unidades": 3.45,
+      "roi_clv": 7.93
+     },
+     "2025-04": {
+      "n": 27,
+      "unidades": -4.03,
+      "roi_clv": 2.77
+     },
+     "2025-05": {
+      "n": 28,
+      "unidades": 8.36,
+      "roi_clv": 2.44
+     },
+     "2025-06": {
+      "n": 7,
+      "unidades": -3.17,
+      "roi_clv": -4.93
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 3.94,
+      "roi_clv": 2.76
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": 3.16,
+      "roi_clv": 0.44
+     }
+    }
+   },
+   "2025-26": {
+    "n": 208,
+    "apuestas_por_dia_con_partidos": 1.0,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 7.66,
+    "se": 6.6,
+    "z": 1.16,
+    "unidades": 15.9,
+    "roi_clv": 3.97,
+    "se_clv": 0.92,
+    "z_clv": 4.31,
+    "clv_pos": 70.7,
+    "clv_neg": 20.7,
+    "meses_verdes": "6/9",
+    "meses_verdes_clv": "7/9",
+    "max_dd_u": 8.3,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 208
+    },
+    "se_roi_bootstrap_dia": 6.64,
+    "se_clv_bootstrap_dia": 0.91,
+    "por_mes": {
+     "2025-10": {
+      "n": 11,
+      "unidades": 2.4,
+      "roi_clv": 8.55
+     },
+     "2025-11": {
+      "n": 29,
+      "unidades": -4.12,
+      "roi_clv": 3.06
+     },
+     "2025-12": {
+      "n": 26,
+      "unidades": 6.54,
+      "roi_clv": 8.83
+     },
+     "2026-01": {
+      "n": 31,
+      "unidades": 3.45,
+      "roi_clv": 1.18
+     },
+     "2026-02": {
+      "n": 22,
+      "unidades": 2.88,
+      "roi_clv": 8.69
+     },
+     "2026-03": {
+      "n": 31,
+      "unidades": 1.54,
+      "roi_clv": 7.12
+     },
+     "2026-04": {
+      "n": 27,
+      "unidades": -4.03,
+      "roi_clv": 1.75
+     },
+     "2026-05": {
+      "n": 26,
+      "unidades": 10.36,
+      "roi_clv": -2.48
+     },
+     "2026-06": {
+      "n": 5,
+      "unidades": -3.09,
+      "roi_clv": -3.47
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 0.82,
+      "roi_clv": 1.97
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": -0.63,
+      "roi_clv": -0.09
+     }
+    },
+    "p_mes_verde_teorica": 58.0,
+    "apuestas_mes": 23.1
+   },
+   "2026-27": {
+    "n": 33,
+    "apuestas_por_dia_con_partidos": 1.0,
+    "pct_dias_cubiertos": 100.0,
+    "roi": -18.81,
+    "se": 16.72,
+    "z": -1.12,
+    "unidades": -6.2,
+    "roi_clv": -0.42,
+    "se_clv": 2.15,
+    "z_clv": -0.2,
+    "clv_pos": 57.6,
+    "clv_neg": 33.3,
+    "meses_verdes": "1/2",
+    "meses_verdes_clv": "1/2",
+    "max_dd_u": 13.5,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 33
+    },
+    "se_roi_bootstrap_dia": 16.72,
+    "se_clv_bootstrap_dia": 2.09,
+    "por_mes": {
+     "2026-10": {
+      "n": 12,
+      "unidades": 3.31,
+      "roi_clv": 3.18
+     },
+     "2026-11": {
+      "n": 21,
+      "unidades": -9.52,
+      "roi_clv": -2.48
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": -18.81,
+      "roi_clv": -1.37
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": -18.81,
+      "roi_clv": -2.34
+     }
+    },
+    "p_mes_verde_teorica": 49.3,
+    "apuestas_mes": 16.5
+   }
+  },
+  "T+S_base_ridge_K2_forzado": {
+   "VAL": {
+    "n": 207,
+    "apuestas_por_dia_con_partidos": 1.78,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 12.8,
+    "se": 6.56,
+    "z": 1.95,
+    "unidades": 26.5,
+    "roi_clv": 4.0,
+    "se_clv": 0.98,
+    "z_clv": 4.09,
+    "clv_pos": 65.7,
+    "clv_neg": 24.2,
+    "meses_verdes": "4/5",
+    "meses_verdes_clv": "4/5",
+    "max_dd_u": 7.4,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 191,
+     "spread": 16
+    },
+    "se_roi_bootstrap_dia": 6.22,
+    "se_clv_bootstrap_dia": 1.04,
+    "por_mes": {
+     "2025-02": {
+      "n": 45,
+      "unidades": 8.59,
+      "roi_clv": 7.83
+     },
+     "2025-03": {
+      "n": 62,
+      "unidades": 8.81,
+      "roi_clv": 6.77
+     },
+     "2025-04": {
+      "n": 54,
+      "unidades": 1.5,
+      "roi_clv": 0.63
+     },
+     "2025-05": {
+      "n": 39,
+      "unidades": 12.67,
+      "roi_clv": 1.03
+     },
+     "2025-06": {
+      "n": 7,
+      "unidades": -5.09,
+      "roi_clv": -2.57
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 12.8,
+      "roi_clv": 1.99
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": 10.99,
+      "roi_clv": -0.08
+     }
+    }
+   },
+   "2025-26": {
+    "n": 395,
+    "apuestas_por_dia_con_partidos": 1.9,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 5.14,
+    "se": 4.8,
+    "z": 1.07,
+    "unidades": 20.3,
+    "roi_clv": 3.26,
+    "se_clv": 0.64,
+    "z_clv": 5.11,
+    "clv_pos": 66.8,
+    "clv_neg": 21.0,
+    "meses_verdes": "4/9",
+    "meses_verdes_clv": "7/9",
+    "max_dd_u": 13.3,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 330,
+     "spread": 65
+    },
+    "se_roi_bootstrap_dia": 4.44,
+    "se_clv_bootstrap_dia": 0.67,
+    "por_mes": {
+     "2025-10": {
+      "n": 22,
+      "unidades": 0.97,
+      "roi_clv": 5.82
+     },
+     "2025-11": {
+      "n": 57,
+      "unidades": -1.5,
+      "roi_clv": 2.71
+     },
+     "2025-12": {
+      "n": 52,
+      "unidades": 11.16,
+      "roi_clv": 5.08
+     },
+     "2026-01": {
+      "n": 62,
+      "unidades": -0.76,
+      "roi_clv": 2.15
+     },
+     "2026-02": {
+      "n": 44,
+      "unidades": -5.72,
+      "roi_clv": 5.79
+     },
+     "2026-03": {
+      "n": 62,
+      "unidades": 10.73,
+      "roi_clv": 5.1
+     },
+     "2026-04": {
+      "n": 54,
+      "unidades": -2.33,
+      "roi_clv": 2.82
+     },
+     "2026-05": {
+      "n": 37,
+      "unidades": 10.85,
+      "roi_clv": -2.67
+     },
+     "2026-06": {
+      "n": 5,
+      "unidades": -3.09,
+      "roi_clv": -3.47
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 1.79,
+      "roi_clv": 1.42
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": -0.65,
+      "roi_clv": -0.46
+     }
+    },
+    "p_mes_verde_teorica": 59.0,
+    "apuestas_mes": 43.9
+   },
+   "2026-27": {
+    "n": 66,
+    "apuestas_por_dia_con_partidos": 2.0,
+    "pct_dias_cubiertos": 100.0,
+    "roi": -10.11,
+    "se": 11.85,
+    "z": -0.85,
+    "unidades": -6.7,
+    "roi_clv": 2.43,
+    "se_clv": 1.29,
+    "z_clv": 1.89,
+    "clv_pos": 68.2,
+    "clv_neg": 21.2,
+    "meses_verdes": "1/2",
+    "meses_verdes_clv": "2/2",
+    "max_dd_u": 14.0,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 41,
+     "spread": 25
+    },
+    "se_roi_bootstrap_dia": 12.25,
+    "se_clv_bootstrap_dia": 1.38,
+    "por_mes": {
+     "2026-10": {
+      "n": 24,
+      "unidades": 4.71,
+      "roi_clv": 4.52
+     },
+     "2026-11": {
+      "n": 42,
+      "unidades": -11.38,
+      "roi_clv": 1.23
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": -13.01,
+      "roi_clv": 0.77
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": -13.01,
+      "roi_clv": -0.91
+     }
+    },
+    "p_mes_verde_teorica": 55.8,
+    "apuestas_mes": 33.0
+   }
+  },
+  "T+S_base_ridge_K3_forzado": {
+   "VAL": {
+    "n": 280,
+    "apuestas_por_dia_con_partidos": 2.41,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 8.0,
+    "se": 5.68,
+    "z": 1.41,
+    "unidades": 22.4,
+    "roi_clv": 2.4,
+    "se_clv": 0.91,
+    "z_clv": 2.62,
+    "clv_pos": 61.8,
+    "clv_neg": 28.6,
+    "meses_verdes": "4/5",
+    "meses_verdes_clv": "4/5",
+    "max_dd_u": 8.7,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 252,
+     "spread": 28
+    },
+    "se_roi_bootstrap_dia": 4.85,
+    "se_clv_bootstrap_dia": 1.04,
+    "por_mes": {
+     "2025-02": {
+      "n": 67,
+      "unidades": 3.81,
+      "roi_clv": 4.25
+     },
+     "2025-03": {
+      "n": 93,
+      "unidades": 4.61,
+      "roi_clv": 3.66
+     },
+     "2025-04": {
+      "n": 74,
+      "unidades": 6.38,
+      "roi_clv": 0.33
+     },
+     "2025-05": {
+      "n": 39,
+      "unidades": 12.67,
+      "roi_clv": 1.03
+     },
+     "2025-06": {
+      "n": 7,
+      "unidades": -5.09,
+      "roi_clv": -2.57
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 7.31,
+      "roi_clv": 0.77
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": 6.01,
+      "roi_clv": -0.89
+     }
+    }
+   },
+   "2025-26": {
+    "n": 565,
+    "apuestas_por_dia_con_partidos": 2.72,
+    "pct_dias_cubiertos": 100.0,
+    "roi": 7.04,
+    "se": 4.0,
+    "z": 1.76,
+    "unidades": 39.8,
+    "roi_clv": 1.93,
+    "se_clv": 0.53,
+    "z_clv": 3.67,
+    "clv_pos": 63.0,
+    "clv_neg": 23.4,
+    "meses_verdes": "5/9",
+    "meses_verdes_clv": "7/9",
+    "max_dd_u": 15.4,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 455,
+     "spread": 110
+    },
+    "se_roi_bootstrap_dia": 3.75,
+    "se_clv_bootstrap_dia": 0.56,
+    "por_mes": {
+     "2025-10": {
+      "n": 31,
+      "unidades": 3.45,
+      "roi_clv": 4.1
+     },
+     "2025-11": {
+      "n": 85,
+      "unidades": -0.79,
+      "roi_clv": 0.3
+     },
+     "2025-12": {
+      "n": 77,
+      "unidades": 12.95,
+      "roi_clv": 3.4
+     },
+     "2026-01": {
+      "n": 93,
+      "unidades": -3.05,
+      "roi_clv": 1.38
+     },
+     "2026-02": {
+      "n": 66,
+      "unidades": 0.99,
+      "roi_clv": 3.03
+     },
+     "2026-03": {
+      "n": 93,
+      "unidades": 21.83,
+      "roi_clv": 3.8
+     },
+     "2026-04": {
+      "n": 77,
+      "unidades": -4.27,
+      "roi_clv": 1.57
+     },
+     "2026-05": {
+      "n": 38,
+      "unidades": 11.76,
+      "roi_clv": -2.83
+     },
+     "2026-06": {
+      "n": 5,
+      "unidades": -3.09,
+      "roi_clv": -3.47
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": 4.22,
+      "roi_clv": 0.41
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": 1.99,
+      "roi_clv": -1.14
+     }
+    },
+    "p_mes_verde_teorica": 56.4,
+    "apuestas_mes": 62.8
+   },
+   "2026-27": {
+    "n": 97,
+    "apuestas_por_dia_con_partidos": 2.94,
+    "pct_dias_cubiertos": 100.0,
+    "roi": -7.27,
+    "se": 9.76,
+    "z": -0.74,
+    "unidades": -7.0,
+    "roi_clv": 1.67,
+    "se_clv": 1.06,
+    "z_clv": 1.58,
+    "clv_pos": 67.0,
+    "clv_neg": 21.6,
+    "meses_verdes": "1/2",
+    "meses_verdes_clv": "2/2",
+    "max_dd_u": 15.8,
+    "cuota_media": 1.914,
+    "mix": {
+     "total": 62,
+     "spread": 35
+    },
+    "se_roi_bootstrap_dia": 10.06,
+    "se_clv_bootstrap_dia": 1.31,
+    "por_mes": {
+     "2026-10": {
+      "n": 35,
+      "unidades": 5.19,
+      "roi_clv": 3.04
+     },
+     "2026-11": {
+      "n": 62,
+      "unidades": -12.24,
+      "roi_clv": 0.9
+     }
+    },
+    "ejecucion_tardia": {
+     "captura_25pct_del_movimiento": {
+      "roi": -9.24,
+      "roi_clv": 0.2
+     },
+     "captura_50pct_del_movimiento": {
+      "roi": -9.24,
+      "roi_clv": -1.29
+     }
+    },
+    "p_mes_verde_teorica": 54.8,
+    "apuestas_mes": 48.5
+   }
+  }
+ },
+ "frontera_TS_slim": [
+  {
+   "K": 1,
+   "umbral_ev": "forzado",
+   "2025-26_n": 208,
+   "2025-26_apuestas_por_dia_con_partidos": 1.0,
+   "2025-26_pct_dias_cubiertos": 100.0,
+   "2025-26_roi": 9.5,
+   "2025-26_se": 6.58,
+   "2025-26_roi_clv": 3.68,
+   "2025-26_se_clv": 0.93,
+   "2025-26_clv_pos": 70.2,
+   "2025-26_meses_verdes": "6/9",
+   "2025-26_meses_verdes_clv": "8/9",
+   "2025-26_max_dd_u": 9.2,
+   "2026-27_n": 33,
+   "2026-27_apuestas_por_dia_con_partidos": 1.0,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -30.4,
+   "2026-27_se": 16.28,
+   "2026-27_roi_clv": 0.52,
+   "2026-27_se_clv": 1.97,
+   "2026-27_clv_pos": 60.6,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "1/2",
+   "2026-27_max_dd_u": 13.6
+  },
+  {
+   "K": 1,
+   "umbral_ev": 0.0,
+   "2025-26_n": 198,
+   "2025-26_apuestas_por_dia_con_partidos": 0.95,
+   "2025-26_pct_dias_cubiertos": 95.2,
+   "2025-26_roi": 10.19,
+   "2025-26_se": 6.74,
+   "2025-26_roi_clv": 3.94,
+   "2025-26_se_clv": 0.96,
+   "2025-26_clv_pos": 70.7,
+   "2025-26_meses_verdes": "6/9",
+   "2025-26_meses_verdes_clv": "7/9",
+   "2025-26_max_dd_u": 9.2,
+   "2026-27_n": 33,
+   "2026-27_apuestas_por_dia_con_partidos": 1.0,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -30.4,
+   "2026-27_se": 16.28,
+   "2026-27_roi_clv": 0.52,
+   "2026-27_se_clv": 1.97,
+   "2026-27_clv_pos": 60.6,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "1/2",
+   "2026-27_max_dd_u": 13.6
+  },
+  {
+   "K": 2,
+   "umbral_ev": "forzado",
+   "2025-26_n": 395,
+   "2025-26_apuestas_por_dia_con_partidos": 1.9,
+   "2025-26_pct_dias_cubiertos": 100.0,
+   "2025-26_roi": 7.08,
+   "2025-26_se": 4.79,
+   "2025-26_roi_clv": 3.08,
+   "2025-26_se_clv": 0.66,
+   "2025-26_clv_pos": 67.6,
+   "2025-26_meses_verdes": "7/9",
+   "2025-26_meses_verdes_clv": "8/9",
+   "2025-26_max_dd_u": 10.8,
+   "2026-27_n": 66,
+   "2026-27_apuestas_por_dia_con_partidos": 2.0,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -15.91,
+   "2026-27_se": 11.78,
+   "2026-27_roi_clv": 1.32,
+   "2026-27_se_clv": 1.31,
+   "2026-27_clv_pos": 62.1,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "2/2",
+   "2026-27_max_dd_u": 14.6
+  },
+  {
+   "K": 2,
+   "umbral_ev": 0.0,
+   "2025-26_n": 361,
+   "2025-26_apuestas_por_dia_con_partidos": 1.74,
+   "2025-26_pct_dias_cubiertos": 95.2,
+   "2025-26_roi": 8.15,
+   "2025-26_se": 5.0,
+   "2025-26_roi_clv": 3.35,
+   "2025-26_se_clv": 0.7,
+   "2025-26_clv_pos": 67.9,
+   "2025-26_meses_verdes": "6/9",
+   "2025-26_meses_verdes_clv": "7/9",
+   "2025-26_max_dd_u": 10.8,
+   "2026-27_n": 61,
+   "2026-27_apuestas_por_dia_con_partidos": 1.85,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -15.29,
+   "2026-27_se": 12.27,
+   "2026-27_roi_clv": 1.79,
+   "2026-27_se_clv": 1.36,
+   "2026-27_clv_pos": 65.6,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "2/2",
+   "2026-27_max_dd_u": 13.0
+  },
+  {
+   "K": 3,
+   "umbral_ev": "forzado",
+   "2025-26_n": 565,
+   "2025-26_apuestas_por_dia_con_partidos": 2.72,
+   "2025-26_pct_dias_cubiertos": 100.0,
+   "2025-26_roi": 8.4,
+   "2025-26_se": 3.99,
+   "2025-26_roi_clv": 2.04,
+   "2025-26_se_clv": 0.54,
+   "2025-26_clv_pos": 63.0,
+   "2025-26_meses_verdes": "6/9",
+   "2025-26_meses_verdes_clv": "7/9",
+   "2025-26_max_dd_u": 15.6,
+   "2026-27_n": 97,
+   "2026-27_apuestas_por_dia_con_partidos": 2.94,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -5.29,
+   "2026-27_se": 9.77,
+   "2026-27_roi_clv": 1.33,
+   "2026-27_se_clv": 1.07,
+   "2026-27_clv_pos": 64.9,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "1/2",
+   "2026-27_max_dd_u": 13.1
+  },
+  {
+   "K": 3,
+   "umbral_ev": 0.0,
+   "2025-26_n": 500,
+   "2025-26_apuestas_por_dia_con_partidos": 2.4,
+   "2025-26_pct_dias_cubiertos": 95.2,
+   "2025-26_roi": 10.24,
+   "2025-26_se": 4.23,
+   "2025-26_roi_clv": 2.49,
+   "2025-26_se_clv": 0.59,
+   "2025-26_clv_pos": 64.2,
+   "2025-26_meses_verdes": "6/9",
+   "2025-26_meses_verdes_clv": "7/9",
+   "2025-26_max_dd_u": 16.2,
+   "2026-27_n": 82,
+   "2026-27_apuestas_por_dia_con_partidos": 2.48,
+   "2026-27_pct_dias_cubiertos": 100.0,
+   "2026-27_roi": -11.31,
+   "2026-27_se": 10.6,
+   "2026-27_roi_clv": 2.17,
+   "2026-27_se_clv": 1.16,
+   "2026-27_clv_pos": 68.3,
+   "2026-27_meses_verdes": "1/2",
+   "2026-27_meses_verdes_clv": "2/2",
+   "2026-27_max_dd_u": 16.2
+  }
+ ]
+}
