@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+// Resumen único de la mañana: TODAS las apuestas que hay que hacer hoy, en un solo mensaje y con los pasos exactos en Bet365.
+// Lo usa .github/workflows/resumen-del-dia.yml después de correr nba-avisos.mjs y picks-gratis.mjs con BUZON=<fichero>.
+// Uso: node src/resumen.mjs buzon.json estado-nba.json <inicioISO>
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { stakeEur, eur, banca, DIRECTO_1T } from './plan.mjs';
+import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
+import { NOMBRE } from './picks-gratis.mjs';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
+const num = (x) => String(x).replace('.', ',');
+const signo = (x) => (x === 0 ? '0' : x > 0 ? `+${num(x)}` : num(x));
+const ICON = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+
+/** Hora UK (football-data) → hora España (siempre +1 h; ambos países cambian de hora el mismo día). */
+export function ukAEspana(fecha, hora) {
+  const [d, m, y] = String(fecha).includes('/') ? fecha.split('/') : String(fecha).split('-').reverse();
+  const [h, mi] = String(hora || '00:00').split(':').map(Number);
+  const t = new Date(Date.UTC(Number(y.length === 2 ? '20' + y : y), Number(m) - 1, Number(d), h + 1, mi));
+  const dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  return `${dias[t.getUTCDay()]} ${String(t.getUTCDate()).padStart(2, '0')}/${String(t.getUTCMonth() + 1).padStart(2, '0')} ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}`;
+}
+
+/** Bloque de una apuesta NBA (pick guardado por nba-avisos en estado.picks). */
+export function bloqueNba(p, i, b = banca()) {
+  const partido = `${esc(p.home_team)} – ${esc(p.away_team)}`;
+  let mercado, elige, vale;
+  if (p.mercado === 'total') {
+    const mas = p.lado === 'OVER';
+    mercado = 'Total de puntos'; elige = `${mas ? 'Más' : 'Menos'} de ${num(p.linea)}`;
+    vale = mas ? `${num(p.linea - 0.5)} o menos también vale` : `${num(p.linea + 0.5)} o más también vale`;
+  } else {
+    const local = p.lado === 'LOCAL', eq = local ? p.home_team : p.away_team, lin = local ? p.linea : -p.linea;
+    mercado = 'Hándicap'; elige = `${esc(eq)} ${signo(lin)}`; vale = `${signo(lin + 0.5)} o más también vale`;
+  }
+  return `${ICON[i] || `${i + 1}.`} 🏀 <b>NBA</b> · ${horaEspana(p.start_time_utc)} (España)\n<b>${partido}</b>\n` +
+    `Bet365 → Baloncesto → NBA → partido → <b>${mercado}</b>\nElige: <b>${elige}</b> (${vale})\n` +
+    `Cuota mínima <b>${c2(CUOTA_MINIMA)}</b> · Importe <b>${eur(stakeEur('NBA2_K2', b))}</b>`;
+}
+/** Bloque de un empate (pick de picks-gratis). */
+export function bloqueEmpate(p, i, b = banca()) {
+  return `${ICON[i] || `${i + 1}.`} ⚽ <b>Empate</b> · ${ukAEspana(p.fecha, p.hora)} (España) · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
+    `Bet365 → lupa → «${esc(p.local)}» → <b>Resultado final</b> → <b>X</b>\n` +
+    `Cuota mínima <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · Importe <b>${eur(stakeEur('GRATIS_EMPATE', b))}</b>`;
+}
+
+export function textoResumen({ fecha, nba = [], empates = [], parte = null, avisosNba = [], sinClaveNba = false, b = banca() }) {
+  const total = nba.length * stakeEur('NBA2_K2', b) + empates.length * stakeEur('GRATIS_EMPATE', b);
+  const l = [`📋 <b>APUESTAS DE HOY</b> · ${fecha} · banca ${eur(b)}`, ''];
+  const n = nba.length + empates.length;
+  if (n) {
+    l.push(`Haz estas <b>${n}</b> apuesta${n > 1 ? 's' : ''} <b>ahora, por la mañana</b> (total ${eur(total)}). Son todas <b>antes del partido</b>: el precio empeora con las horas.`, '');
+    let i = 0;
+    for (const p of nba) l.push(bloqueNba(p, i++, b), '');
+    for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
+    l.push('✔️ Antes de pulsar «Apostar»: cuota ≥ mínima · importe exacto · mercado correcto. Si la cuota está por debajo, <b>sáltala</b>.');
+  } else {
+    l.push('Hoy <b>no hay apuestas antes del partido</b> con ventaja. No apuestes nada salvo el directo de abajo si se da.');
+  }
+  if (sinClaveNba) l.push('', '🏀 NBA apagada: falta la clave BETPRO_ODDS_API_KEY (paso 1 de la guía).');
+  for (const t of avisosNba) l.push('', esc(t));
+  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeEur('P1T_2GOLES', b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
+  l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + ' (ligas goleadoras: ' + DIRECTO_1T.map((r) => c2(r.goleadora)).join(' / ') + ')');
+  if (parte) {
+    const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
+    if (enJuego) l.push('', `⚽ Empates ya apostados que siguen en juego: ${enJuego}.`);
+    if ((bal.ayer || []).length) {
+      l.push('', '📊 <b>Liquidados</b>');
+      for (const x of bal.ayer) l.push(`${x.gano ? '✅' : '❌'} ${esc(x.local)} ${x.goles} ${esc(x.visitante)} · ${x.pnl >= 0 ? '+' : ''}${eur(x.pnl)}`);
+    }
+    if (bal.n) l.push(`Acumulado empates: ${bal.ganadas}/${bal.n} · ${bal.eur >= 0 ? '+' : ''}${eur(Math.round(bal.eur * 100) / 100)}`);
+    if (a && a.n) l.push(`🧠 Aprendizaje (${a.n} empates vs cierre): ${(100 * a.media).toFixed(1).replace('.', ',')} % → ${a.pausa ? '<b>EN PAUSA</b> (sigue en papel)' : 'activo'}` +
+      (a.ligasFuera.length ? ` · ligas apartadas: ${a.ligasFuera.map((x) => esc(NOMBRE[x] || x)).join(', ')}` : ''));
+  }
+  l.push('', `Tope del día: ${eur(Math.round(b * 0.1))}. No subas importes para recuperar.`);
+  return l.join('\n');
+}
+
+async function main() {
+  const [buzonF, nbaF, inicio = new Date(Date.now() - 3600_000).toISOString()] = process.argv.slice(2);
+  let buzon = []; try { buzon = JSON.parse(fs.readFileSync(buzonF, 'utf8')); } catch {}
+  let estNba = {}; try { estNba = JSON.parse(fs.readFileSync(nbaF, 'utf8')); } catch {}
+  const nba = (estNba.picks || []).filter((p) => p.enviado >= inicio).sort((a, b) => a.start_time_utc.localeCompare(b.start_time_utc));
+  const empates = buzon.filter((x) => x.tipo === 'empate').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  const parte = buzon.find((x) => x.tipo === 'parte') || null;
+  // del NBA solo se añaden los avisos que no son picks (balance de anoche, créditos…); los picks ya van en bloques
+  const avisosNba = buzon.filter((x) => x.tipo === 'nba-texto' && !x.texto.startsWith('🏀 NBA ·')).map((x) => x.texto);
+  const fecha = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: '2-digit', month: '2-digit' }).format(new Date());
+  const texto = textoResumen({ fecha, nba, empates, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  console.log(texto.replace(/<[^>]+>/g, ''));
+  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').replace(/\s+/g, '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
+  const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
+  if (!(tok && chat)) { console.log('Falta Telegram: no se envía'); return; }
+  // Telegram admite 4096 caracteres: se parte por bloques si hiciera falta
+  const trozos = []; let cur = '';
+  for (const bl of texto.split('\n\n')) { if ((cur + '\n\n' + bl).length > 3900 && cur) { trozos.push(cur); cur = bl; } else cur = cur ? cur + '\n\n' + bl : bl; }
+  if (cur) trozos.push(cur);
+  for (const t of trozos) {
+    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: t, parse_mode: 'HTML', disable_web_page_preview: true }) });
+    const j = await r.json().catch(() => ({}));
+    console.log(j.ok ? 'Telegram: enviado' : `Telegram: ERROR ${j.error_code || r.status} ${j.description || ''}`);
+    if (!j.ok) process.exitCode = 1;
+  }
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });

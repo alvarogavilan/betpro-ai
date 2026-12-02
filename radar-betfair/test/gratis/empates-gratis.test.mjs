@@ -130,3 +130,22 @@ test("CLV frente al cierre de Pinnacle (o Betfair) y aprendizaje", () => {
   assert.match(textoParte({ fecha: "x", aprendizaje: a }), /EN PAUSA/);
   assert.match(textoParte({ fecha: "x", aprendizaje: b }), /→ activo/);
 });
+
+test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e importe', async () => {
+  const { textoResumen, ukAEspana } = await import('../../src/resumen.mjs');
+  assert.equal(ukAEspana('05/12/2026', '15:00'), 'sáb 05/12 16:00');
+  const t = textoResumen({ fecha: 'mié 02/12', b: 400,
+    nba: [{ home_team: 'Lakers', away_team: 'Suns', start_time_utc: '2026-12-03T03:00:00Z', mercado: 'spread', lado: 'VISITANTE', linea: -4.5 }],
+    empates: [{ fecha: '05/12/2026', hora: '15:00', liga: 'E1', local: 'Hull', visitante: 'Millwall', cuota: 3.5, cuotaMinima: 3.3 }],
+    parte: { enJuego: 2, bal: { ayer: [], n: 0 }, aprendizaje: { n: 40, media: 0.02, pausa: false, ligasFuera: [] } } });
+  assert.match(t, /Haz estas <b>2<\/b> apuestas/);
+  assert.match(t, /total 3 €/);
+  assert.match(t, /Suns \+4,5/);
+  assert.match(t, /Hull – Millwall/);
+  assert.match(t, /Cuota mínima <b>3,30<\/b>/);
+  assert.match(t, /Championship/);
+  assert.match(t, /→ activo/);
+  const v = textoResumen({ fecha: 'x', b: 400, sinClaveNba: true });
+  assert.match(v, /no hay apuestas antes del partido/);
+  assert.match(v, /falta la clave/);
+});

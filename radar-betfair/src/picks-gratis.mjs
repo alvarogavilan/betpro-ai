@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-empates.mjs';
 import { stakeEur, eur, banca, textoParte } from './plan.mjs';
 
-const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
+export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
   F2: 'Ligue 2', N1: 'Eredivisie', B1: 'Bélgica', P1: 'Portugal', T1: 'Turquía', G1: 'Grecia' };
 
@@ -90,10 +90,12 @@ async function main() {
   };
   st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 }; st.historial ||= [];
   const ap = aprender(st.historial);
+  // BUZON: modo «resumen del día» → en vez de mandar cada mensaje, se apunta para un único resumen de la mañana
+  const buzon = process.env.BUZON, apuntar = (x) => { let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {} b.push(x); fs.writeFileSync(buzon, JSON.stringify(b)); };
   for (const p of nv) {
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
     const papel = ap.pausa || ap.ligasFuera.includes(p.liga);
-    if (!papel) await enviar(mensajePick(p)); else console.log(`(papel) ${p.local} – ${p.visitante}`);
+    if (!papel) { if (buzon) apuntar({ tipo: 'empate', ...p }); else await enviar(mensajePick(p)); } else console.log(`(papel) ${p.local} – ${p.visitante}`);
     st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
     st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(papel ? { papel: true } : {}) });
   }
@@ -111,7 +113,8 @@ async function main() {
   const apr = aprender(st.historial);
   if ((hora >= 9 && st.parte !== hoy) || process.env.PARTE === '1') {
     const activosHoy = st.activos.filter((p) => p.fecha >= hoy && !p.papel);
-    await enviar(textoParte({ fecha: hoy.split('-').reverse().join('/'), activos: activosHoy, bal: { ayer: st.porLiquidar, ...st.balance }, aprendizaje: apr }));
+    if (buzon) apuntar({ tipo: 'parte', enJuego: activosHoy.length, bal: { ayer: st.porLiquidar, ...st.balance }, aprendizaje: apr });
+    else await enviar(textoParte({ fecha: hoy.split('-').reverse().join('/'), activos: activosHoy, bal: { ayer: st.porLiquidar, ...st.balance }, aprendizaje: apr }));
     st.parte = hoy; st.porLiquidar = [];
   }
   for (const [k, v] of Object.entries(st.enviados)) if (Date.now() - v > 20 * 86400_000) delete st.enviados[k];
