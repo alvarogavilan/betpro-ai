@@ -1,0 +1,88 @@
+
+===== counterstrike  rows=240946  (configs tried=90)
+Top-5 configs en SELECCION (2024-01..2025-06, ambos equipos >=5 partidos):
+ K  boost  init  decay     n  logloss  brier    acc
+32      2  1300    0.0 25516   0.6270 0.2184 0.6507
+32      2  1500    0.0 25516   0.6270 0.2184 0.6507
+32      2  1400    0.0 25516   0.6270 0.2184 0.6507
+24      2  1500    0.0 25516   0.6272 0.2187 0.6509
+24      2  1400    0.0 25516   0.6272 0.2187 0.6509
+Peor config: {'K': 16.0, 'boost': 0.0, 'init': 1400.0, 'decay': 0.1, 'n': 25516.0, 'logloss': 0.6464, 'brier': 0.2275, 'acc': 0.6298}
+Pendiente de calibracion (en seleccion) a=0.847
+TEST ciego 2025-07..2026-09 raw : {'n': 17892, 'logloss': np.float64(0.6261), 'brier': np.float64(0.2178), 'acc': np.float64(0.6502)}
+TEST ciego calibrado            : {'n': 17892, 'logloss': np.float64(0.625), 'brier': np.float64(0.2176), 'acc': np.float64(0.6502)}
+Base 0.5 logloss=0.6931; frecuencia comp1 gana en test=0.563
+Calibracion TEST (favorito del modelo):
+               n  p_media   gana
+bin                             
+(0.5, 0.6]  7292    0.549  0.552
+(0.6, 0.7]  5638    0.647  0.664
+(0.7, 0.8]  3433    0.745  0.753
+(0.8, 0.9]  1312    0.840  0.837
+(0.9, 1.0]   217    0.925  0.857
+
+===== dota2  rows=87188  (configs tried=90)
+Top-5 configs en SELECCION (2024-01..2025-06, ambos equipos >=5 partidos):
+ K  boost  init  decay    n  logloss  brier    acc
+48      2  1400    0.0 6544   0.5966 0.2054 0.6829
+48      2  1300    0.0 6544   0.5966 0.2054 0.6829
+48      2  1500    0.0 6544   0.5966 0.2054 0.6829
+48      1  1500    0.0 6544   0.5984 0.2061 0.6803
+48      1  1300    0.0 6544   0.5984 0.2061 0.6803
+Peor config: {'K': 16.0, 'boost': 0.0, 'init': 1400.0, 'decay': 0.1, 'n': 6544.0, 'logloss': 0.6499, 'brier': 0.2289, 'acc': 0.6464}
+Pendiente de calibracion (en seleccion) a=0.900
+TEST ciego 2025-07..2026-09 raw : {'n': 4924, 'logloss': np.float64(0.625), 'brier': np.float64(0.2166), 'acc': np.float64(0.6568)}
+TEST ciego calibrado            : {'n': 4924, 'logloss': np.float64(0.6215), 'brier': np.float64(0.2157), 'acc': np.float64(0.6568)}
+Base 0.5 logloss=0.6931; frecuencia comp1 gana en test=0.564
+Calibracion TEST (favorito del modelo):
+               n  p_media   gana
+bin                             
+(0.5, 0.6]  1637    0.550  0.553
+(0.6, 0.7]  1397    0.649  0.633
+(0.7, 0.8]  1057    0.747  0.728
+(0.8, 0.9]   636    0.846  0.783
+(0.9, 1.0]   197    0.930  0.898
+
+===== league_of_legends  rows=163653  (configs tried=90)
+Top-5 configs en SELECCION (2024-01..2025-06, ambos equipos >=5 partidos):
+ K  boost  init  decay     n  logloss  brier    acc
+48      1  1500    0.0 17909   0.6110 0.2114 0.6673
+48      1  1400    0.0 17909   0.6110 0.2114 0.6673
+48      1  1300    0.0 17909   0.6110 0.2114 0.6673
+64      1  1500    0.1 17909   0.6121 0.2121 0.6629
+64      1  1400    0.1 17909   0.6121 0.2121 0.6629
+Peor config: {'K': 16.0, 'boost': 0.0, 'init': 1400.0, 'decay': 0.1, 'n': 17909.0, 'logloss': 0.6436, 'brier': 0.226, 'acc': 0.6542}
+Pendiente de calibracion (en seleccion) a=0.849
+TEST ciego 2025-07..2026-09 raw : {'n': 12015, 'logloss': np.float64(0.6222), 'brier': np.float64(0.2153), 'acc': np.float64(0.6589)}
+TEST ciego calibrado            : {'n': 12015, 'logloss': np.float64(0.6193), 'brier': np.float64(0.2147), 'acc': np.float64(0.6589)}
+Base 0.5 logloss=0.6931; frecuencia comp1 gana en test=0.555
+Calibracion TEST (favorito del modelo):
+               n  p_media   gana
+bin                             
+(0.5, 0.6]  4335    0.550  0.545
+(0.6, 0.7]  3607    0.647  0.669
+(0.7, 0.8]  2561    0.746  0.736
+(0.8, 0.9]  1260    0.842  0.827
+(0.9, 1.0]   252    0.924  0.849
+
+===== valorant  rows=95463  (configs tried=90)
+Top-5 configs en SELECCION (2024-01..2025-06, ambos equipos >=5 partidos):
+ K  boost  init  decay     n  logloss  brier    acc
+48      1  1500    0.0 10359   0.6166 0.2137 0.6607
+48      1  1400    0.0 10359   0.6166 0.2137 0.6607
+48      1  1300    0.0 10359   0.6166 0.2137 0.6607
+32      2  1500    0.0 10359   0.6181 0.2146 0.6578
+32      2  1300    0.0 10359   0.6181 0.2146 0.6578
+Peor config: {'K': 16.0, 'boost': 0.0, 'init': 1400.0, 'decay': 0.1, 'n': 10359.0, 'logloss': 0.6528, 'brier': 0.2303, 'acc': 0.6441}
+Pendiente de calibracion (en seleccion) a=0.866
+TEST ciego 2025-07..2026-09 raw : {'n': 8222, 'logloss': np.float64(0.6397), 'brier': np.float64(0.2233), 'acc': np.float64(0.6389)}
+TEST ciego calibrado            : {'n': 8222, 'logloss': np.float64(0.6364), 'brier': np.float64(0.2224), 'acc': np.float64(0.6389)}
+Base 0.5 logloss=0.6931; frecuencia comp1 gana en test=0.554
+Calibracion TEST (favorito del modelo):
+               n  p_media   gana
+bin                             
+(0.5, 0.6]  3202    0.549  0.549
+(0.6, 0.7]  2561    0.647  0.636
+(0.7, 0.8]  1613    0.743  0.740
+(0.8, 0.9]   727    0.840  0.792
+(0.9, 1.0]   119    0.924  0.815

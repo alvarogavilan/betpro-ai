@@ -1,0 +1,30 @@
+{
+ "counterstrike": {
+  "K": 32,
+  "boost": 2.0,
+  "init": 1300.0,
+  "decay": 0.0,
+  "calib_a": 0.8474485943812035
+ },
+ "dota2": {
+  "K": 48,
+  "boost": 2.0,
+  "init": 1400.0,
+  "decay": 0.0,
+  "calib_a": 0.8996174546955469
+ },
+ "league_of_legends": {
+  "K": 48,
+  "boost": 1.0,
+  "init": 1500.0,
+  "decay": 0.0,
+  "calib_a": 0.8492680691438984
+ },
+ "valorant": {
+  "K": 48,
+  "boost": 1.0,
+  "init": 1500.0,
+  "decay": 0.0,
+  "calib_a": 0.8662950105806366
+ }
+}

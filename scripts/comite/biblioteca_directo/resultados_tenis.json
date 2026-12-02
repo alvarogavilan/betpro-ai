@@ -1,0 +1,90 @@
+{
+ "atp": {
+  "partidos_train": 1273,
+  "partidos_test": 1777,
+  "logloss_test": {
+   "cierre prepartido (sin set)": 0.6138,
+   "cierre + 1er set": 0.4726,
+   "cierre + 1er set + margen/tiebreak": 0.4728,
+   "cierre + 1er set + margen + biblioteca saque/resto": 0.4738,
+   "biblioteca + 1er set (sin cuota)": 0.49
+  },
+  "remontadas_test": {
+   "favorito ≥65 % pierde 1er set": {
+    "n": 255,
+    "favorito_gana": 40.0,
+    "modelo_sin_biblioteca": 40.4,
+    "cuota_justa": 2.5
+   },
+   "… y además domina en biblioteca (tercio alto saque+resto)": {
+    "n": 117,
+    "favorito_gana": 48.7,
+    "modelo_sin_biblioteca": 43.7,
+    "cuota_justa": 2.05
+   },
+   "favorito ≥65 % gana 1er set": {
+    "n": 598,
+    "favorito_gana": 90.3,
+    "modelo_sin_biblioteca": 90.6,
+    "cuota_justa": 1.11
+   }
+  },
+  "total_juegos": {
+   "media": 23.83,
+   "corr_residuo_vs_saque_combinado": 0.144,
+   "por_tercio_saque": {
+    "bajo": 22.98,
+    "medio": 24.17,
+    "alto": 24.67
+   },
+   "pct_mas_de_22.5_por_tercio": {
+    "bajo": 41.8,
+    "alto": 54.1
+   }
+  }
+ },
+ "wta": {
+  "partidos_train": 1375,
+  "partidos_test": 2014,
+  "logloss_test": {
+   "cierre prepartido (sin set)": 0.5828,
+   "cierre + 1er set": 0.4284,
+   "cierre + 1er set + margen/tiebreak": 0.4293,
+   "cierre + 1er set + margen + biblioteca saque/resto": 0.4293,
+   "biblioteca + 1er set (sin cuota)": 0.4559
+  },
+  "remontadas_test": {
+   "favorito ≥65 % pierde 1er set": {
+    "n": 302,
+    "favorito_gana": 42.4,
+    "modelo_sin_biblioteca": 37.2,
+    "cuota_justa": 2.36
+   },
+   "… y además domina en biblioteca (tercio alto saque+resto)": {
+    "n": 149,
+    "favorito_gana": 48.3,
+    "modelo_sin_biblioteca": 40.7,
+    "cuota_justa": 2.07
+   },
+   "favorito ≥65 % gana 1er set": {
+    "n": 740,
+    "favorito_gana": 92.6,
+    "modelo_sin_biblioteca": 91.4,
+    "cuota_justa": 1.08
+   }
+  },
+  "total_juegos": {
+   "media": 22.14,
+   "corr_residuo_vs_saque_combinado": 0.058,
+   "por_tercio_saque": {
+    "bajo": 22.21,
+    "medio": 22.0,
+    "alto": 22.28
+   },
+   "pct_mas_de_22.5_por_tercio": {
+    "bajo": 40.8,
+    "alto": 39.6
+   }
+  }
+ }
+}

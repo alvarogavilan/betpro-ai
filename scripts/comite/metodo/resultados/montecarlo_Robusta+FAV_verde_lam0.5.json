@@ -1,0 +1,338 @@
+{
+ "cartera": "Robusta+FAV",
+ "esquema": "verde",
+ "lam": 0.5,
+ "cap_dia": 0.1,
+ "cap_apuesta": 0.02,
+ "edges_usados": {
+  "F_EMPATE": 0.00664,
+  "F_AH": 0.00225,
+  "NBA2_K2": 0.01585,
+  "NBA1": 0.01201,
+  "NHL_R1": 0.00208,
+  "NHL_R2": 0.00226,
+  "F_FAV": -0.01041956689700786
+ },
+ "detalle_edges": {
+  "F_EMPATE": {
+   "n": 4079,
+   "roi": 0.03405,
+   "se_roi": 0.02481,
+   "ev": 0.01804,
+   "se_ev": 0.00027,
+   "delta": 0.01,
+   "x_comb": 0.02028,
+   "se_comb": 0.00928,
+   "pi_prior": 0.175,
+   "tau": 0.0223,
+   "edge": 0.00664,
+   "edge_sd": 0.00995,
+   "p_real": 0.384
+  },
+  "F_AH": {
+   "n": 2119,
+   "roi": 0.00238,
+   "se_roi": 0.01952,
+   "ev": 0.01708,
+   "se_ev": 0.00051,
+   "delta": 0.01,
+   "x_comb": 0.01402,
+   "se_comb": 0.00891,
+   "pi_prior": 0.175,
+   "tau": 0.0223,
+   "edge": 0.00225,
+   "edge_sd": 0.00591,
+   "p_real": 0.186
+  },
+  "NBA2_K2": {
+   "n": 668,
+   "roi": 0.06008,
+   "se_roi": 0.03684,
+   "ev": 0.03407,
+   "se_ev": 0.005,
+   "delta": 0.015,
+   "x_comb": 0.03811,
+   "se_comb": 0.01453,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.01585,
+   "edge_sd": 0.01615,
+   "p_real": 0.592
+  },
+  "NBA1": {
+   "n": 125,
+   "roi": 0.23768,
+   "se_roi": 0.08192,
+   "ev": 0.03708,
+   "se_ev": 0.01474,
+   "delta": 0.015,
+   "x_comb": 0.04949,
+   "se_comb": 0.02037,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.01201,
+   "edge_sd": 0.01675,
+   "p_real": 0.445
+  },
+  "NHL_R1": {
+   "n": 136,
+   "roi": -0.00022,
+   "se_roi": 0.07965,
+   "ev": 0.02263,
+   "se_ev": 0.00556,
+   "delta": 0.02,
+   "x_comb": 0.02118,
+   "se_comb": 0.02009,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.00208,
+   "edge_sd": 0.00772,
+   "p_real": 0.178
+  },
+  "NHL_R2": {
+   "n": 80,
+   "roi": 0.06638,
+   "se_roi": 0.10188,
+   "ev": 0.02158,
+   "se_ev": 0.00882,
+   "delta": 0.02,
+   "x_comb": 0.02355,
+   "se_comb": 0.02137,
+   "pi_prior": 0.192,
+   "tau": 0.0223,
+   "edge": 0.00226,
+   "edge_sd": 0.00816,
+   "p_real": 0.184
+  },
+  "F_FAV": {
+   "n": 831,
+   "roi": -0.00392,
+   "se_roi": 0.01911,
+   "ev": -0.01042,
+   "se_ev": 0.00038,
+   "delta": 0.01,
+   "x_comb": -0.00902,
+   "se_comb": 0.00886,
+   "pi_prior": 0.175,
+   "tau": 0.0223,
+   "edge": -0.00085,
+   "edge_sd": 0.00365,
+   "p_real": 0.109
+  }
+ },
+ "stake_pct_por_estrategia": {
+  "F_AH": 0.116,
+  "F_EMPATE": 0.135,
+  "F_FAV": 2.0,
+  "NBA1": 0.662,
+  "NBA2_K2": 0.866,
+  "NHL_R1": 0.117,
+  "NHL_R2": 0.12
+ },
+ "stake_eur_400_por_estrategia": {
+  "F_AH": 0.47,
+  "F_EMPATE": 0.54,
+  "F_FAV": 8.0,
+  "NBA1": 2.65,
+  "NBA2_K2": 3.47,
+  "NHL_R1": 0.47,
+  "NHL_R2": 0.48
+ },
+ "parametrico": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -41.8,
+   -12.61,
+   1.52,
+   13.85,
+   47.36
+  ],
+  "beneficio_mensual_medio_eur": 1.25,
+  "p_mes_verde_pct": 53.4,
+  "p_semana_verde_pct": 52.9,
+  "pct_dias_verdes_medio": 46.5,
+  "capital_final_eur_p5_25_50_75_95": [
+   282.07,
+   348.92,
+   404.28,
+   467.64,
+   579.97
+  ],
+  "p_acabar_en_perdidas_pct": 47.9,
+  "max_drawdown_pct_p50_90_95_99": [
+   20.71,
+   33.5,
+   37.15,
+   44.15
+  ],
+  "p_caer_25pct": 31.57,
+  "p_caer_50pct": 0.3,
+  "meses_verdes_de_12_p10_50_90": [
+   4.0,
+   6.0,
+   9.0
+  ]
+ },
+ "ventaja_nula": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -42.38,
+   -13.32,
+   0.72,
+   12.46,
+   44.37
+  ],
+  "beneficio_mensual_medio_eur": 0.12,
+  "p_mes_verde_pct": 52.2,
+  "p_semana_verde_pct": 52.2,
+  "pct_dias_verdes_medio": 46.1,
+  "capital_final_eur_p5_25_50_75_95": [
+   274.06,
+   337.53,
+   390.91,
+   455.08,
+   561.4
+  ],
+  "p_acabar_en_perdidas_pct": 53.9,
+  "max_drawdown_pct_p50_90_95_99": [
+   21.63,
+   34.85,
+   38.54,
+   45.94
+  ],
+  "p_caer_25pct": 36.38,
+  "p_caer_50pct": 0.3,
+  "meses_verdes_de_12_p10_50_90": [
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "solo_margen_menos2pct": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -46.31,
+   -16.99,
+   -2.89,
+   7.69,
+   35.3
+  ],
+  "beneficio_mensual_medio_eur": -4.27,
+  "p_mes_verde_pct": 45.3,
+  "p_semana_verde_pct": 48.6,
+  "pct_dias_verdes_medio": 44.5,
+  "capital_final_eur_p5_25_50_75_95": [
+   236.35,
+   292.78,
+   340.55,
+   394.27,
+   490.6
+  ],
+  "p_acabar_en_perdidas_pct": 77.2,
+  "max_drawdown_pct_p50_90_95_99": [
+   26.98,
+   41.57,
+   45.62,
+   51.98
+  ],
+  "p_caer_25pct": 57.88,
+  "p_caer_50pct": 1.73,
+  "meses_verdes_de_12_p10_50_90": [
+   3.0,
+   5.0,
+   8.0
+  ]
+ },
+ "edges_moderados_pi05": {
+  "sims": 4000,
+  "meses": 12,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -40.5,
+   -11.46,
+   2.24,
+   16.05,
+   50.5
+  ],
+  "beneficio_mensual_medio_eur": 2.99,
+  "p_mes_verde_pct": 55.9,
+  "p_semana_verde_pct": 54.1,
+  "pct_dias_verdes_medio": 47.0,
+  "capital_final_eur_p5_25_50_75_95": [
+   298.64,
+   367.77,
+   424.3,
+   491.57,
+   610.63
+  ],
+  "p_acabar_en_perdidas_pct": 38.5,
+  "max_drawdown_pct_p50_90_95_99": [
+   19.17,
+   31.21,
+   34.84,
+   42.06
+  ],
+  "p_caer_25pct": 25.22,
+  "p_caer_50pct": 0.15,
+  "meses_verdes_de_12_p10_50_90": [
+   5.0,
+   7.0,
+   9.0
+  ]
+ },
+ "bootstrap_semanas": {
+  "sims": 4000,
+  "meses": 13,
+  "beneficio_mensual_eur_p5_25_50_75_95": [
+   -36.59,
+   -12.52,
+   1.31,
+   16.38,
+   45.34
+  ],
+  "beneficio_mensual_medio_eur": 2.48,
+  "p_mes_verde_pct": 53.4,
+  "p_semana_verde_pct": 53.3,
+  "pct_dias_verdes_medio": 48.2,
+  "capital_final_eur_p5_25_50_75_95": [
+   299.32,
+   365.42,
+   422.2,
+   486.97,
+   594.72
+  ],
+  "p_acabar_en_perdidas_pct": 39.4,
+  "max_drawdown_pct_p50_90_95_99": [
+   18.31,
+   30.3,
+   33.78,
+   41.33
+  ],
+  "p_caer_25pct": 21.68,
+  "p_caer_50pct": 0.1,
+  "meses_verdes_de_12_p10_50_90": [
+   5.0,
+   7.0,
+   9.0
+  ]
+ },
+ "apuestas_mes": 100.1,
+ "stake_medio_pct": 0.583,
+ "exposicion_media_dia_pct": 2.61,
+ "ruina_kelly_fraccional": {
+  "c=0.25": {
+   "tocar_75pct": 13.35,
+   "tocar_50pct": 0.78
+  },
+  "c=0.5": {
+   "tocar_75pct": 42.19,
+   "tocar_50pct": 12.5
+  },
+  "c=1.0": {
+   "tocar_75pct": 75.0,
+   "tocar_50pct": 50.0
+  }
+ }
+}

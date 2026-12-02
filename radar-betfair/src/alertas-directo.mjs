@@ -227,7 +227,8 @@ async function main() {
     let rem = null;
     if (n++ === 0) try { const st = await get(`/fixtures/statistics?fixture=${a.id}`); const v = (k) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === k)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
     const txt = mensaje(a, rem, cuota); console.log(txt.replace(/<[^>]+>/g, ''));
-    await enviar(txt);
+    // Modo registro: el comité no encontró ventaja en el gol en la 1ª parte; se apunta pero no se avisa
+    if (process.env.SOLO_REGISTRO === '1') console.log('(modo registro: no se envía)'); else await enviar(txt);
     enviados[a.id] = Date.now(); delete vig[a.id];
   }
   const limite = Date.now() - 6 * 3600_000; for (const k of Object.keys(enviados)) if (typeof enviados[k] === 'number' && k !== '_mercados' && enviados[k] < limite) delete enviados[k];

@@ -1,0 +1,78 @@
+Partidos h2h completados: 931 | con cierre pre-partido limpio: 629 {'file': 465, '': 302, 'ticks': 164} | con apertura real (no 2.0/2.0): 528
+Bo detectado por marcador: {'Bo3': 802, 'Bo1': 78, 'Bo5': 49, 'other': 2} | por juego: {'cs2': 487, 'dota2': 239, 'valorant': 193, 'lol': 12}
+Brier cierre pre-partido limpio: 0.2048 (n=627); vendor anunciaba 0.161 mezclando precios in-play
+Elo emparejado (ambos equipos >=10 partidos historicos): 409 de 627 {'cs2': 325, 'valorant': 55, 'dota2': 29}
+  Brier Elo=0.2270  Brier cierre=0.2098  Brier apertura=0.2291 (n=409, apertura n=236)
+  corr(Elo, cierre)=0.621
+
+=== 1) Favorito / underdog a precio justo (margen 0) y con margen tipo Bet365 7% ===
+Favorito a apertura (justo)                                n= 333 ROI=  +1.8% SE=  4.4 z=+0.40 | apuestas/dia=10.7 dias_con_apuesta=97% semanas_verdes=3/5
+Favorito a apertura (margen 7%)                            n= 333 ROI=  -4.9% SE=  4.1 z=-1.20 | apuestas/dia=10.7 dias_con_apuesta=97% semanas_verdes=2/5
+Underdog a apertura (justo)                                n= 333 ROI=  +3.5% SE=  9.4 z=+0.38 | apuestas/dia=10.7 dias_con_apuesta=97% semanas_verdes=2/5
+Favorito a cierre (justo)                                  n= 627 ROI=  +5.9% SE=  3.0 z=+2.00 | apuestas/dia=20.2 dias_con_apuesta=100% semanas_verdes=3/5
+Favorito a cierre (margen 7%)                              n= 627 ROI=  -1.0% SE=  2.8 z=-0.36 | apuestas/dia=20.2 dias_con_apuesta=100% semanas_verdes=3/5
+Underdog a cierre (justo)                                  n= 627 ROI=  -6.0% SE=  7.3 z=-0.81 | apuestas/dia=20.2 dias_con_apuesta=100% semanas_verdes=3/5
+
+=== 2) Sesgo favorito-longshot: ROI justo por tramo de prob. de cierre (lado respaldado) ===
+  prob cierre (0.0, 0.2]                                   n=  83 ROI= +46.1% SE= 42.2 z=+1.09 | apuestas/dia=2.7 dias_con_apuesta=90% semanas_verdes=2/5
+  prob cierre (0.2, 0.35]                                  n= 207 ROI= -24.4% SE= 10.1 z=-2.41 | apuestas/dia=6.7 dias_con_apuesta=100% semanas_verdes=1/5
+  prob cierre (0.35, 0.5]                                  n= 360 ROI=  -4.5% SE=  6.0 z=-0.75 | apuestas/dia=11.6 dias_con_apuesta=97% semanas_verdes=2/5
+  prob cierre (0.5, 0.65]                                  n= 316 ROI=  +3.4% SE=  4.9 z=+0.70 | apuestas/dia=10.2 dias_con_apuesta=97% semanas_verdes=3/5
+  prob cierre (0.65, 0.8]                                  n= 206 ROI= +10.2% SE=  4.0 z=+2.55 | apuestas/dia=6.6 dias_con_apuesta=100% semanas_verdes=4/5
+  prob cierre (0.8, 1.0]                                   n=  82 ROI=  -4.5% SE=  4.9 z=-0.92 | apuestas/dia=2.6 dias_con_apuesta=90% semanas_verdes=3/5
+
+=== 3) Por juego y formato (favorito a cierre, justo) ===
+  fav cierre cs2                                           n= 433 ROI=  +3.6% SE=  3.6 z=+0.99 | apuestas/dia=14.0 dias_con_apuesta=97% semanas_verdes=3/5
+  fav cierre dota2                                         n=  57 ROI=  +2.9% SE=  9.4 z=+0.31 | apuestas/dia=1.8 dias_con_apuesta=65% semanas_verdes=4/5
+  fav cierre lol                                           n=  12 ROI= +18.5% SE= 18.2 z=+1.01 | apuestas/dia=0.4 dias_con_apuesta=35% semanas_verdes=1/2
+  fav cierre valorant                                      n= 125 ROI= +14.2% SE=  6.6 z=+2.14 | apuestas/dia=4.0 dias_con_apuesta=74% semanas_verdes=3/5
+  fav cierre Bo1                                           n=  64 ROI= +21.8% SE=  9.7 z=+2.25 | apuestas/dia=2.1 dias_con_apuesta=61% semanas_verdes=5/5
+  fav cierre Bo3                                           n= 538 ROI=  +4.0% SE=  3.2 z=+1.25 | apuestas/dia=17.4 dias_con_apuesta=100% semanas_verdes=3/5
+  fav cierre Bo5                                           n=  25 ROI=  +6.8% SE= 13.1 z=+0.52 | apuestas/dia=0.8 dias_con_apuesta=58% semanas_verdes=2/4
+  fav apertura Bo1                                         n=  41 ROI=  -2.4% SE= 12.6 z=-0.19 | apuestas/dia=1.3 dias_con_apuesta=39% semanas_verdes=2/4
+  fav apertura Bo3                                         n= 273 ROI=  +2.1% SE=  4.9 z=+0.43 | apuestas/dia=8.8 dias_con_apuesta=97% semanas_verdes=3/5
+  fav apertura Bo5                                         n=  19 ROI=  +5.7% SE= 15.9 z=+0.36 | apuestas/dia=0.6 dias_con_apuesta=52% semanas_verdes=2/4
+  fav apertura cs2                                         n= 242 ROI=  +3.6% SE=  5.2 z=+0.69 | apuestas/dia=7.8 dias_con_apuesta=97% semanas_verdes=2/5
+  fav apertura dota2                                       n=  46 ROI=  -7.2% SE= 11.4 z=-0.63 | apuestas/dia=1.5 dias_con_apuesta=58% semanas_verdes=1/4
+  fav apertura lol                                         n=  12 ROI=  +5.3% SE= 20.1 z=+0.26 | apuestas/dia=0.4 dias_con_apuesta=35% semanas_verdes=1/2
+  fav apertura valorant                                    n=  33 ROI=  -0.6% SE= 13.6 z=-0.04 | apuestas/dia=1.1 dias_con_apuesta=23% semanas_verdes=1/2
+
+=== 4) Walk-forward Elo vs precio (40% train / 30% seleccion / 30% test ciego, cronologico) ===
+  fechas: {'train': ('2026-11-02', '2026-11-13', 163), 'sel': ('2026-11-13', '2026-11-22', 123), 'test': ('2026-11-22', '2026-12-01', 123)}
+price  thr  maxp  train_n  train_roi  sel_n  sel_roi
+   pc 0.03   1.0      134      -16.1     97     27.9
+   pc 0.03   0.6      118      -19.6     82     33.7
+   pc 0.05   1.0      116      -13.9     88     30.1
+   pc 0.05   0.6      102      -16.7     76     37.4
+   pc 0.08   1.0       84      -19.9     77     21.1
+   pc 0.08   0.6       75      -22.2     66     27.7
+   pc 0.12   1.0       60      -13.1     53     41.0
+   pc 0.12   0.6       53      -12.9     45     46.0
+   po 0.03   1.0       76        2.8     54     16.3
+   po 0.03   0.6       67        1.9     45     21.7
+   po 0.05   1.0       65        6.9     47     26.8
+   po 0.05   0.6       58        7.7     40     32.2
+   po 0.08   1.0       50       -0.7     36     17.3
+   po 0.08   0.6       47        2.8     31     23.8
+   po 0.12   1.0       37        7.1     22     26.3
+   po 0.12   0.6       35        9.5     18     32.9
+  Config elegida (mejor min(train,sel)): {'price': 'po', 'thr': 0.12, 'maxp': 0.6}
+  TEST ciego Elo-value (justo)                             n=  30 ROI= +11.0% SE= 25.6 z=+0.43 | apuestas/dia=1.0 dias_con_apuesta=29% semanas_verdes=2/3
+  TEST ciego Elo-value (margen 7%)                         n=  30 ROI=  +3.7% SE= 23.9 z=+0.16 | apuestas/dia=1.0 dias_con_apuesta=29% semanas_verdes=2/3
+
+=== 5) CLV: predice el Elo el movimiento apertura->cierre? ===
+  n=236 corr(Elo-apertura, cierre-apertura)=0.405
+  |Elo-apertura|>0.05: n=166 CLV medio en prob=+5.60pp SE=0.91pp  %positivo=62%
+  |Elo-apertura|>0.1: n=113 CLV medio en prob=+6.02pp SE=1.15pp  %positivo=60%
+  Favorito de apertura: CLV medio=-0.76pp SE=0.70pp n=333 (positivo => el mercado acorta al favorito)
+
+=== 6) Estabilidad del CLV Elo-vs-apertura por tercios cronologicos (regla fija |Elo-apertura|>0.05, sin optimizar) ===
+  tercio 1 2026-11-02..2026-11-12 n=56 CLV=+7.26pp (SE 1.57) ROI justo=+11.0% ROI m7%=+3.7%
+  tercio 2 2026-11-12..2026-11-21 n=55 CLV=+5.85pp (SE 1.66) ROI justo=+19.1% ROI m7%=+11.3%
+  tercio 3 2026-11-22..2026-12-01 n=55 CLV=+3.67pp (SE 1.51) ROI justo=+12.8% ROI m7%=+5.5%
+  cs2: n=135 CLV=+6.44pp SE=1.04
+  dota2: n=18 CLV=+2.64pp SE=2.80
+  valorant: n=13 CLV=+0.99pp SE=1.53
+  Mismo lado pero a precio de CIERRE: n=166 ROI=+2.1% SE=10.7
+  A precio de APERTURA (justo): ROI=+14.3% SE=10.1; m7%: +6.8%
+  Regla Elo-apertura>0.05 (m7%)                            n= 166 ROI=  +6.8% SE=  9.5 z=+0.72 | apuestas/dia=5.4 dias_con_apuesta=97% semanas_verdes=3/5

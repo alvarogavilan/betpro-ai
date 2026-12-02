@@ -98,6 +98,20 @@ td.r,th.r{text-align:right}
 
   <nav class="tabs" id="tabs" aria-label="Deporte"><button id="tabFutbol" aria-pressed="true">⚽ Fútbol</button><button id="tabOtros" aria-pressed="false">🎾🏀 Otros deportes</button></nav>
 
+  <section class="panel" id="calcValor" style="border:2px solid var(--good,#1a7f37)">
+    <h2>🧮 ¿Tiene valor? Bet365 contra Betfair (gratis, 1 hora antes del partido)</h2>
+    <p class="note">Abre el partido en <a href="https://www.betfair.es/exchange/plus/football" target="_blank" rel="noopener">Betfair Exchange</a> (se ve gratis) y en Bet365. Copia las cuotas azules «A favor» de Betfair del 1, X y 2, y la cuota de Bet365 del resultado que quieras. Es la regla que el comité comprobó en 7 temporadas: el empate es lo más fiable.</p>
+    <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">
+      <label>Betfair 1<input id="cvH" type="number" step="0.01" inputmode="decimal" value="2.50"></label>
+      <label>Betfair X<input id="cvD" type="number" step="0.01" inputmode="decimal" value="3.30"></label>
+      <label>Betfair 2<input id="cvA" type="number" step="0.01" inputmode="decimal" value="3.10"></label>
+      <label>Apuesta<select id="cvLado"><option value="D">Empate (X)</option><option value="H">Local (1)</option><option value="A">Visitante (2)</option></select></label>
+      <label>Cuota Bet365<input id="cvB" type="number" step="0.01" inputmode="decimal" value="3.50"></label>
+      <label>Tu banca (€)<input id="cvBanca" type="number" step="10" inputmode="decimal" value="400"></label>
+    </div>
+    <div id="cvOut" class="note" style="font-size:1.05rem;margin-top:10px"></div>
+  </section>
+
   <section class="panel" id="escaner">
     <h2>🔎 Escanear el directo</h2>
     <p class="note">En Bet365 abre <b>Directo → Tenis</b> o <b>Directo → Fútbol</b>, haz <b>una captura de la lista</b> de partidos y súbela. La app lee todos los partidos de la pantalla, cruza cada 0-0 (hasta el minuto 30) con el histórico de sus dos equipos y su liga (266 ligas) y te ordena los que más probabilidad tienen de gol en la 1ª parte. Sin escribir nada: luego haz captura de las Estadísticas del que te marque «Míralo ya».</p>
@@ -1631,5 +1645,26 @@ Responde SOLO con JSON: {"veredicto": "ENTRA"|"ESPERA"|"NO", "apuesta": texto, "
       renderBets();
     }, () => { clearTimeout(timer); $('db-note').textContent = 'No se ha podido cargar el registro. Recarga la página.'; });
   })();
+})();
+
+// Calculadora de valor Bet365 vs Betfair (el comité: empate ≥ 0 %, local ≥ 4 %, visitante no; ¼ Kelly con ventaja encogida, tope 2 %)
+(function(){
+  const $=(id)=>document.getElementById(id);
+  function calc(){
+    const H=+$("cvH").value, D=+$("cvD").value, A=+$("cvA").value, B=+$("cvB").value, lado=$("cvLado").value, banca=+$("cvBanca").value||0;
+    const out=$("cvOut"); if(!(H>1&&D>1&&A>1&&B>1)){out.textContent="Pon las cuatro cuotas.";return}
+    const s=1/H+1/D+1/A, p=({H:1/H,D:1/D,A:1/A})[lado]/s, justa=1/p, v=B*p-1;
+    const minimo=lado==="D"?0:lado==="H"?0.04:null, rango=lado==="D"?(B>=2&&B<4.5):(B>=1.5&&B<4.5);
+    const encogida={D:0.0066,H:0.0022,A:0}[lado];
+    let stake=0; if(minimo!==null&&v>=minimo&&rango) stake=Math.min(0.02*banca, Math.max(0.1, 0.25*Math.max(encogida, Math.min(v,0.05)*0.25)/(B-1)*banca));
+    const ok=minimo!==null&&v>=minimo&&rango;
+    out.innerHTML=`Precio justo: <b>${justa.toFixed(2)}</b> · Bet365 paga <b>${B.toFixed(2)}</b> → ventaja <b>${(v*100).toFixed(1)} %</b><br>`+
+      (ok?`✅ <b>ENTRA</b> · apuesta sugerida <b>${stake.toFixed(2)} €</b> (¼ Kelly con la ventaja real estimada; máximo 2 % de la banca)`:
+       lado==="A"?`❌ No: el visitante con valor no aguantó la prueba a ciegas.`:
+       !rango?`❌ No: cuota fuera del tramo probado (${lado==="D"?"2,00–4,50":"1,50–4,50"}).`:
+       `❌ No entres: Bet365 tendría que pagar al menos <b>${(justa*(1+minimo)).toFixed(2)}</b>.`);
+  }
+  ["cvH","cvD","cvA","cvB","cvBanca","cvLado"].forEach(id=>{const e=$(id); if(e){e.addEventListener("input",calc);e.addEventListener("change",calc)}});
+  calc();
 })();
 </script>

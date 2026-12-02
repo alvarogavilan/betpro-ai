@@ -1,0 +1,184 @@
+{
+ "evaluables": 111689,
+ "test": 61518,
+ "coeficientes": [
+  0.587,
+  -0.02,
+  0.073,
+  0.199,
+  0.099
+ ],
+ "auc_test": {
+  "solo_liga": 0.559,
+  "liga_mas_equipos": 0.561
+ },
+ "logloss_test": {
+  "solo_liga": 0.6087,
+  "liga_mas_equipos": 0.6082
+ },
+ "calibracion_prepartido_test": [
+  {
+   "tramo": "0-60",
+   "n": 292,
+   "predicho": 59.2,
+   "real": 58.2,
+   "cuota_justa": 1.72
+  },
+  {
+   "tramo": "60-65",
+   "n": 7148,
+   "predicho": 63.4,
+   "real": 61.7,
+   "cuota_justa": 1.62
+  },
+  {
+   "tramo": "65-70",
+   "n": 29859,
+   "predicho": 67.8,
+   "real": 68.3,
+   "cuota_justa": 1.46
+  },
+  {
+   "tramo": "70-75",
+   "n": 22125,
+   "predicho": 71.9,
+   "real": 73.7,
+   "cuota_justa": 1.36
+  },
+  {
+   "tramo": "75-80",
+   "n": 2093,
+   "predicho": 76.0,
+   "real": 79.6,
+   "cuota_justa": 1.26
+  }
+ ],
+ "top_biblioteca_test": {
+  "top20%": {
+   "n": 12304,
+   "predicho": 73.6,
+   "real_1T": 76.1,
+   "0-0_min10": {
+    "n": 6109,
+    "real": 63.1,
+    "cuota_justa": 1.59
+   },
+   "0-0_min15": {
+    "n": 5284,
+    "real": 57.3,
+    "cuota_justa": 1.75
+   },
+   "0-0_min20": {
+    "n": 4595,
+    "real": 50.9,
+    "cuota_justa": 1.96
+   }
+  },
+  "top10%": {
+   "n": 6152,
+   "predicho": 74.7,
+   "real_1T": 77.6,
+   "0-0_min10": {
+    "n": 2972,
+    "real": 64.5,
+    "cuota_justa": 1.55
+   },
+   "0-0_min15": {
+    "n": 2530,
+    "real": 58.3,
+    "cuota_justa": 1.72
+   },
+   "0-0_min20": {
+    "n": 2197,
+    "real": 52.0,
+    "cuota_justa": 1.92
+   }
+  },
+  "top5%": {
+   "n": 3076,
+   "predicho": 75.6,
+   "real_1T": 79.0,
+   "0-0_min10": {
+    "n": 1418,
+    "real": 65.7,
+    "cuota_justa": 1.52
+   },
+   "0-0_min15": {
+    "n": 1190,
+    "real": 59.1,
+    "cuota_justa": 1.69
+   },
+   "0-0_min20": {
+    "n": 1019,
+    "real": 52.2,
+    "cuota_justa": 1.92
+   }
+  },
+  "top1%": {
+   "n": 616,
+   "predicho": 77.0,
+   "real_1T": 79.4,
+   "0-0_min10": {
+    "n": 273,
+    "real": 64.5,
+    "cuota_justa": 1.55
+   },
+   "0-0_min15": {
+    "n": 238,
+    "real": 59.2,
+    "cuota_justa": 1.69
+   },
+   "0-0_min20": {
+    "n": 205,
+    "real": 52.7,
+    "cuota_justa": 1.9
+   }
+  }
+ },
+ "ingenuo_temporada_test": [
+  {
+   "tramo_bruto": "50-60",
+   "n": 7103,
+   "real": 65.2,
+   "liga": 64.7
+  },
+  {
+   "tramo_bruto": "60-70",
+   "n": 18294,
+   "real": 67.9,
+   "liga": 67.9
+  },
+  {
+   "tramo_bruto": "70-80",
+   "n": 19136,
+   "real": 71.5,
+   "liga": 71.1
+  },
+  {
+   "tramo_bruto": "80-90",
+   "n": 6476,
+   "real": 74.6,
+   "liga": 73.9
+  },
+  {
+   "tramo_bruto": "90-100",
+   "n": 1221,
+   "real": 76.2,
+   "liga": 75.3
+  }
+ ],
+ "base_0-0_test": {
+  "min10": {
+   "n": 27966,
+   "real": 58.1
+  },
+  "min15": {
+   "n": 24779,
+   "real": 52.7
+  },
+  "min20": {
+   "n": 21994,
+   "real": 46.7
+  }
+ }
+}

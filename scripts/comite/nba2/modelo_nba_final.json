@@ -1,0 +1,226 @@
+{
+ "version": "nba2-2026-12-02",
+ "descripcion": "Predice el movimiento apertura->cierre del total (puntos) y del hándicap (puntos a favor del local). Se apuesta en la apertura en la dirección prevista. Cada día: por partido el mercado de mayor EV previsto; se envían los 2 mejores.",
+ "mercados": {
+  "total": {
+   "objetivo": "mv_total",
+   "intercepto": -13.492989323640755,
+   "coef": {
+    "tgap_mk": 0.19221388742311843,
+    "tgap_pf": 0.11795713333375853,
+    "tgap_r10": 0.028907900336062345,
+    "b2b_any": -0.2835392049137522,
+    "h_rest": 0.05545162715704655,
+    "a_rest": 0.1350114255326985,
+    "mvt_r10_s": 0.3347629648709492,
+    "totm_r10_s": 0.04379221979617913,
+    "h_travel": 1.9195134979565964e-06,
+    "a_travel": 5.863184508304432e-05,
+    "three_in_four_d": 0.04856938128063878,
+    "day_of_season": -0.004504273666467063,
+    "open_total": 0.05803909449430033
+   },
+   "n_entreno": 2726
+  },
+  "spread": {
+   "objetivo": "mv_spread_h",
+   "intercepto": -0.1909374003006056,
+   "coef": {
+    "gap_mk": -0.05276127197889224,
+    "gap_pf": -0.02179472289470824,
+    "gap_elo": -0.03012461801413288,
+    "gap_mo": 0.22947133732409364,
+    "rest_d": 0.06930651418085136,
+    "b2b_d": -0.6356987813128434,
+    "three_in_four_d": -0.0778601005981672,
+    "g7_d": -0.10295897418184298,
+    "travel_d": -8.69930326394818e-05,
+    "tz_shift_d": 0.03276096703548486,
+    "road_trip_d": 0.005823163578200146,
+    "mar_r10_d": 0.031064394440934243,
+    "ats_close_r10_d": -0.019820036025041135,
+    "mvf_r10_d": 0.24592048038455366,
+    "mvf_r30_d": -0.1861562616038153,
+    "abs_open": -0.007281017228044975,
+    "day_of_season": 0.001619141714597797
+   },
+   "n_entreno": 2726
+  }
+ },
+ "sigma_total": 17.59687006744737,
+ "sigma_spread": 13.88109602177024,
+ "margen_supuesto": 0.04499999999999993,
+ "cuota_supuesta": 1.9138755980861246,
+ "top_k_por_dia": 2,
+ "ev_minimo_alerta": 0.0,
+ "cuota_minima_bet365": 1.87,
+ "max_mov_ya_producido_pts": 1.0,
+ "hiper": {
+  "vida_media_dias": 45.0,
+  "peso_temporada_previa": 0.5,
+  "lam_mercado": 2.0,
+  "lam_rendimiento": 8.0,
+  "elo_k": 20,
+  "elo_ventaja_local": 70,
+  "elo_regresion": 0.75,
+  "elo_div_puntos": 28,
+  "rolling_n": 10,
+  "rolling_min": 3,
+  "mvf_r30_min": 5,
+  "descanso_max": 7,
+  "ridge_alpha": 50.0,
+  "min_partidos_pasados": 150
+ },
+ "geo": {
+  "Atlanta Hawks": [
+   33.76,
+   -84.4,
+   -5
+  ],
+  "Boston Celtics": [
+   42.37,
+   -71.06,
+   -5
+  ],
+  "Brooklyn Nets": [
+   40.68,
+   -73.97,
+   -5
+  ],
+  "Charlotte Hornets": [
+   35.23,
+   -80.84,
+   -5
+  ],
+  "Chicago Bulls": [
+   41.88,
+   -87.67,
+   -6
+  ],
+  "Cleveland Cavaliers": [
+   41.5,
+   -81.69,
+   -5
+  ],
+  "Dallas Mavericks": [
+   32.79,
+   -96.81,
+   -6
+  ],
+  "Denver Nuggets": [
+   39.75,
+   -105.01,
+   -7
+  ],
+  "Detroit Pistons": [
+   42.34,
+   -83.06,
+   -5
+  ],
+  "Golden State Warriors": [
+   37.77,
+   -122.39,
+   -8
+  ],
+  "Houston Rockets": [
+   29.75,
+   -95.36,
+   -6
+  ],
+  "Indiana Pacers": [
+   39.76,
+   -86.16,
+   -5
+  ],
+  "Los Angeles Clippers": [
+   33.94,
+   -118.34,
+   -8
+  ],
+  "Los Angeles Lakers": [
+   34.04,
+   -118.27,
+   -8
+  ],
+  "Memphis Grizzlies": [
+   35.14,
+   -90.05,
+   -6
+  ],
+  "Miami Heat": [
+   25.78,
+   -80.19,
+   -5
+  ],
+  "Milwaukee Bucks": [
+   43.04,
+   -87.92,
+   -6
+  ],
+  "Minnesota Timberwolves": [
+   44.98,
+   -93.28,
+   -6
+  ],
+  "New Orleans Pelicans": [
+   29.95,
+   -90.08,
+   -6
+  ],
+  "New York Knicks": [
+   40.75,
+   -73.99,
+   -5
+  ],
+  "Oklahoma City Thunder": [
+   35.46,
+   -97.52,
+   -6
+  ],
+  "Orlando Magic": [
+   28.54,
+   -81.38,
+   -5
+  ],
+  "Philadelphia 76ers": [
+   39.9,
+   -75.17,
+   -5
+  ],
+  "Phoenix Suns": [
+   33.45,
+   -112.07,
+   -7
+  ],
+  "Portland Trail Blazers": [
+   45.53,
+   -122.67,
+   -8
+  ],
+  "Sacramento Kings": [
+   38.58,
+   -121.5,
+   -8
+  ],
+  "San Antonio Spurs": [
+   29.43,
+   -98.44,
+   -6
+  ],
+  "Toronto Raptors": [
+   43.64,
+   -79.38,
+   -5
+  ],
+  "Utah Jazz": [
+   40.77,
+   -111.9,
+   -7
+  ],
+  "Washington Wizards": [
+   38.9,
+   -77.02,
+   -5
+  ]
+ }
+}
