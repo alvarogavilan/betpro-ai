@@ -117,3 +117,16 @@ test("textos con € y parte del día", () => {
   assert.match(textoParte({ fecha: "x" }), /Hoy no hay empates con valor/);
   const h = hoyMadrid(new Date("2026-12-02T23:30:00Z")); assert.equal(h.iso, "2026-12-03"); assert.equal(h.hora, 0);
 });
+import { aprender, clvCierre } from "../../src/picks-gratis.mjs";
+test("CLV frente al cierre de Pinnacle (o Betfair) y aprendizaje", () => {
+  assert.equal(clvCierre(3.7, { PSCH: "2.0", PSCD: "3.4", PSCA: "4.0" }) > 0, true);
+  assert.equal(clvCierre(3.4, { PSCH: "2.0", PSCD: "3.4", PSCA: "4.0" }) < 0, true);
+  assert.equal(clvCierre(3.5, { BFECH: "2.1", BFECD: "3.6", BFECA: "3.9" }) != null, true);
+  assert.equal(clvCierre(3.5, {}), null);
+  const malo = Array.from({ length: 40 }, (_, i) => ({ liga: i % 2 ? "E1" : "SP2", clv: -0.03 + (i % 3) * 0.001 }));
+  const a = aprender(malo); assert.equal(a.pausa, true); assert.deepEqual(a.ligasFuera, ["E1", "SP2"]);
+  const bueno = Array.from({ length: 40 }, (_, i) => ({ liga: "E1", clv: i % 2 ? 0.04 : -0.01 }));
+  const b = aprender(bueno); assert.equal(b.pausa, false); assert.deepEqual(b.ligasFuera, []);
+  assert.match(textoParte({ fecha: "x", aprendizaje: a }), /EN PAUSA/);
+  assert.match(textoParte({ fecha: "x", aprendizaje: b }), /→ activo/);
+});

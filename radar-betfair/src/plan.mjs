@@ -20,7 +20,7 @@ export const DIRECTO_1T = [
 ];
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 /** Texto del parte del día. activos: picks de empates pendientes; bal: {ayer:[...], n, eur} */
-export function textoParte({ fecha, activos = [], bal = { ayer: [], n: 0, eur: 0, ganadas: 0 }, b = banca() }) {
+export function textoParte({ fecha, activos = [], bal = { ayer: [], n: 0, eur: 0, ganadas: 0 }, aprendizaje = null, b = banca() }) {
   const l = [`📋 <b>PARTE DEL DÍA</b> · ${fecha} · banca ${eur(b)}`, ''];
   l.push(`⚽ <b>Empates gratis</b> (${eur(stakeEur('GRATIS_EMPATE', b))} cada uno):`);
   if (activos.length) for (const p of activos) l.push(`• ${p.fecha} ${p.hora} (UK) · ${p.local} – ${p.visitante} · empate ≥ <b>${c2(p.cuotaMinima)}</b>`);
@@ -33,6 +33,12 @@ export function textoParte({ fecha, activos = [], bal = { ayer: [], n: 0, eur: 0
     l.push('', '📊 <b>Empates gratis liquidados</b>');
     for (const x of bal.ayer) l.push(`${x.gano ? '✅' : '❌'} ${x.local} ${x.goles} ${x.visitante} · ${x.pnl >= 0 ? '+' : ''}${eur(x.pnl)}`);
     l.push(`Acumulado: ${bal.ganadas}/${bal.n} acertadas · ${bal.eur >= 0 ? '+' : ''}${eur(Math.round(bal.eur * 100) / 100)}`);
+  }
+  if (aprendizaje && aprendizaje.n) {
+    const a = aprendizaje, pc = (x) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1).replace('.', ',')} %`;
+    l.push('', `🧠 <b>Aprendizaje</b> (últimos ${a.n} empates frente a la cuota de cierre): ${pc(a.media)}` +
+      (a.pausa ? ' → <b>EN PAUSA</b>: el método ha dejado de ganar al cierre; sigo midiendo en papel y vuelve solo cuando mejore.' : ' → activo.') +
+      (a.ligasFuera.length ? `\nLigas apartadas por perder al cierre: ${a.ligasFuera.join(', ')}.` : ''));
   }
   l.push('', 'Reglas: si la cuota ha bajado del mínimo, no entres. Tope diario: 10 % de la banca.');
   return l.join('\n');
