@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-empates.mjs';
+import { stakeEur, eur, banca, textoParte } from './plan.mjs';
 
 const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
@@ -15,7 +16,31 @@ const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'Leagu
 export function mensajePick(p) {
   return `🎯 <b>EMPATE (picks gratis)</b> · <i>prueba</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
     `Bet365 empate <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
-    `El modelo prevé que el empate bajará antes del partido: apuesta cuanto antes.`;
+    `El modelo prevé que el empate bajará antes del partido: apuesta cuanto antes.\n` +
+    `Apuesta: <b>${eur(stakeEur('GRATIS_EMPATE'))}</b> (banca ${eur(banca())}).`;
+}
+/** Liquida picks pasados con los resultados de football-data (Date dd/mm/aaaa, HomeTeam, FTHG, FTAG). */
+export function liquidarPicks(activos, hist, hoyIso, stake = stakeEur('GRATIS_EMPATE')) {
+  const idx = new Map();
+  for (const r of hist) {
+    const [d, m, y] = String(r.Date || '').split('/'); if (!y) continue;
+    const iso = `${y.length === 2 ? '20' + y : y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    idx.set(`${iso}|${r.HomeTeam}|${r.AwayTeam}`, r);
+  }
+  const quedan = [], cerrados = [];
+  for (const p of activos) {
+    const r = idx.get(`${p.fecha}|${p.local}|${p.visitante}`);
+    if (r && r.FTHG !== '' && r.FTAG !== '' && r.FTHG != null) {
+      const gano = Number(r.FTHG) === Number(r.FTAG);
+      cerrados.push({ ...p, gano, goles: `${r.FTHG}-${r.FTAG}`, pnl: gano ? Math.round(stake * (p.cuota - 1) * 100) / 100 : -stake });
+    } else if (p.fecha >= addDias(hoyIso, -10)) quedan.push(p);
+  }
+  return { quedan, cerrados };
+}
+export function addDias(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+export function hoyMadrid(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { iso: `${p.year}-${p.month}-${p.day}`, hora: Number(p.hour) % 24 };
 }
 export function nuevos(picks, enviados) { return picks.filter((p) => !enviados[`${p.fecha}|${p.local}|${p.visitante}`]); }
 
@@ -36,13 +61,28 @@ async function main() {
   const picks = seleccionarPicks(fixtures, E, modelo, {});
   const nv = nuevos(picks, st.enviados);
   console.log(`fixtures ${fixtures.length} · historial ${hist.length} · picks ${picks.length} · nuevos ${nv.length}`);
+  const enviar = async (txt) => {
+    console.log(txt.replace(/<[^>]+>/g, ''));
+    if (!(tok && chat)) return;
+    const t = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML' }) });
+    console.log((await t.json().catch(() => ({}))).ok ? 'Telegram: enviado' : 'Telegram: ERROR');
+  };
+  st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 };
   for (const p of nv) {
-    const txt = mensajePick(p); console.log(txt.replace(/<[^>]+>/g, ''));
-    if (tok && chat) {
-      const t = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML' }) });
-      console.log((await t.json().catch(() => ({}))).ok ? 'Telegram: enviado' : 'Telegram: ERROR');
-    }
+    await enviar(mensajePick(p));
     st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
+    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima });
+  }
+  // liquidar los ya jugados y mandar el parte del día (una vez al día, desde las 9:00 de España)
+  const { iso: hoy, hora } = hoyMadrid();
+  const { quedan, cerrados } = liquidarPicks(st.activos, hist, hoy);
+  st.activos = quedan;
+  for (const c of cerrados) { st.balance.n += 1; st.balance.ganadas += c.gano ? 1 : 0; st.balance.eur += c.pnl; }
+  st.porLiquidar = [...(st.porLiquidar || []), ...cerrados];
+  if ((hora >= 9 && st.parte !== hoy) || process.env.PARTE === '1') {
+    const activosHoy = st.activos.filter((p) => p.fecha >= hoy);
+    await enviar(textoParte({ fecha: hoy.split('-').reverse().join('/'), activos: activosHoy, bal: { ayer: st.porLiquidar, ...st.balance } }));
+    st.parte = hoy; st.porLiquidar = [];
   }
   for (const [k, v] of Object.entries(st.enviados)) if (Date.now() - v > 20 * 86400_000) delete st.enviados[k];
   fs.writeFileSync(file, JSON.stringify(st));

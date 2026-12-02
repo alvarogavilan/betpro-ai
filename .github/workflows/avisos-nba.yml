@@ -34,6 +34,7 @@ jobs:
       THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      BANCA: ${{ vars.BANCA || '400' }}
       PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
       # Programado a las 23:45 UTC -> cierre; resto de horarios o sin modo -> ambos
       MODO: ${{ inputs.modo || (github.event.schedule == '45 23 * * *' && 'cierre') || 'ambos' }}
