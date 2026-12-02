@@ -13,15 +13,20 @@ jobs:
     env:
       KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
     steps:
-      - name: Casas disponibles y cuotas 1X2 de hoy
+      - name: Mercados de Bet365 y Pinnacle en un partido de hoy (hándicap asiático y empate no válido)
         run: |
           set -u
           d=$(date -u +%F)
-          for b in 8 4 3; do
-            curl -s -m 30 -D h.txt -H "x-apisports-key: $(echo "$KEY" | tr -d '[:space:]')" "https://v3.football.api-sports.io/odds?date=$d&bookmaker=$b&bet=1" -o o$b.json
-            grep -i "x-ratelimit-requests-remaining" h.txt || true
-            node -e '
-              const j=JSON.parse(require("fs").readFileSync("o'$b'.json","utf8"));
-              console.log("casa '$b': errores", JSON.stringify(j.errors), "partidos", j.results, "páginas", JSON.stringify(j.paging));
-              for (const r of (j.response||[]).slice(0,3)) { const bk=r.bookmakers?.[0]; console.log("  ", r.fixture?.id, r.league?.name, bk?.name, JSON.stringify(bk?.bets?.[0]?.values), r.update); }'
-          done
+          curl -s -m 30 -H "x-apisports-key: $(echo "$KEY" | tr -d '[:space:]')" "https://v3.football.api-sports.io/odds?date=$d&bookmaker=4" -o p.json
+          node -e '
+            const j=JSON.parse(require("fs").readFileSync("p.json","utf8"));
+            console.log("errores", JSON.stringify(j.errors), "partidos con Pinnacle", j.results);
+            const r=(j.response||[])[0]; if(!r){process.exit(0)}
+            require("fs").writeFileSync("id.txt", String(r.fixture.id));
+            for (const b of r.bookmakers[0].bets) console.log("PIN", b.id, b.name, JSON.stringify(b.values).slice(0,300));'
+          id=$(cat id.txt 2>/dev/null) || exit 0
+          curl -s -m 30 -H "x-apisports-key: $(echo "$KEY" | tr -d '[:space:]')" "https://v3.football.api-sports.io/odds?fixture=$id" -o f.json
+          node -e '
+            const j=JSON.parse(require("fs").readFileSync("f.json","utf8"));
+            const bks=(j.response||[])[0]?.bookmakers||[]; console.log("casas", bks.map(b=>b.id+":"+b.name).join(", "));
+            for (const bk of bks.filter(b=>b.id===8||b.id===4)) for (const b of bk.bets) if (/handicap|home\/away|draw no bet|winner/i.test(b.name)) console.log(bk.name, b.id, b.name, JSON.stringify(b.values).slice(0,400));'
