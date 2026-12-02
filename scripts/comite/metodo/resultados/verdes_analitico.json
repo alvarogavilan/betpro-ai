@@ -1,0 +1,377 @@
+{
+ "tabla": [
+  {
+   "cuota": 1.25,
+   "edge_pct": -3.0,
+   "p_gana_pct": 77.6,
+   "sigma": 0.52,
+   "verde_dia_1ap_pct": 77.6,
+   "verde_dia_2ap_pct": 60.2,
+   "verde_dia_3ap_pct": 46.7,
+   "verde_dia_8ap_pct": 43.5,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 32.8
+  },
+  {
+   "cuota": 1.25,
+   "edge_pct": 0.0,
+   "p_gana_pct": 80.0,
+   "sigma": 0.5,
+   "verde_dia_1ap_pct": 80.0,
+   "verde_dia_2ap_pct": 64.0,
+   "verde_dia_3ap_pct": 51.2,
+   "verde_dia_8ap_pct": 50.3,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 50.0
+  },
+  {
+   "cuota": 1.25,
+   "edge_pct": 2.0,
+   "p_gana_pct": 81.6,
+   "sigma": 0.48,
+   "verde_dia_1ap_pct": 81.6,
+   "verde_dia_2ap_pct": 66.6,
+   "verde_dia_3ap_pct": 54.3,
+   "verde_dia_8ap_pct": 55.1,
+   "kelly_1_4_pct": 2.0,
+   "crec_por_apuesta_bp_1_4K": 3.525,
+   "verde_mes_60ap_pct": 62.5
+  },
+  {
+   "cuota": 1.25,
+   "edge_pct": 4.0,
+   "p_gana_pct": 83.2,
+   "sigma": 0.47,
+   "verde_dia_1ap_pct": 83.2,
+   "verde_dia_2ap_pct": 69.2,
+   "verde_dia_3ap_pct": 57.6,
+   "verde_dia_8ap_pct": 60.1,
+   "kelly_1_4_pct": 4.0,
+   "crec_por_apuesta_bp_1_4K": 14.206,
+   "verde_mes_60ap_pct": 74.6
+  },
+  {
+   "cuota": 1.5,
+   "edge_pct": -3.0,
+   "p_gana_pct": 64.7,
+   "sigma": 0.72,
+   "verde_dia_1ap_pct": 64.7,
+   "verde_dia_2ap_pct": 41.8,
+   "verde_dia_3ap_pct": 27.0,
+   "verde_dia_8ap_pct": 42.0,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 37.3
+  },
+  {
+   "cuota": 1.5,
+   "edge_pct": 0.0,
+   "p_gana_pct": 66.7,
+   "sigma": 0.71,
+   "verde_dia_1ap_pct": 66.7,
+   "verde_dia_2ap_pct": 44.4,
+   "verde_dia_3ap_pct": 29.6,
+   "verde_dia_8ap_pct": 46.8,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 50.0
+  },
+  {
+   "cuota": 1.5,
+   "edge_pct": 2.0,
+   "p_gana_pct": 68.0,
+   "sigma": 0.7,
+   "verde_dia_1ap_pct": 68.0,
+   "verde_dia_2ap_pct": 46.2,
+   "verde_dia_3ap_pct": 31.4,
+   "verde_dia_8ap_pct": 50.1,
+   "kelly_1_4_pct": 1.0,
+   "crec_por_apuesta_bp_1_4K": 1.754,
+   "verde_mes_60ap_pct": 58.8
+  },
+  {
+   "cuota": 1.5,
+   "edge_pct": 4.0,
+   "p_gana_pct": 69.3,
+   "sigma": 0.69,
+   "verde_dia_1ap_pct": 69.3,
+   "verde_dia_2ap_pct": 48.1,
+   "verde_dia_3ap_pct": 33.3,
+   "verde_dia_8ap_pct": 53.5,
+   "kelly_1_4_pct": 2.0,
+   "crec_por_apuesta_bp_1_4K": 7.034,
+   "verde_mes_60ap_pct": 67.3
+  },
+  {
+   "cuota": 1.91,
+   "edge_pct": -3.0,
+   "p_gana_pct": 50.8,
+   "sigma": 0.95,
+   "verde_dia_1ap_pct": 50.8,
+   "verde_dia_2ap_pct": 25.8,
+   "verde_dia_3ap_pct": 51.2,
+   "verde_dia_8ap_pct": 38.1,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 40.4
+  },
+  {
+   "cuota": 1.91,
+   "edge_pct": 0.0,
+   "p_gana_pct": 52.4,
+   "sigma": 0.95,
+   "verde_dia_1ap_pct": 52.4,
+   "verde_dia_2ap_pct": 27.4,
+   "verde_dia_3ap_pct": 53.5,
+   "verde_dia_8ap_pct": 41.6,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 50.0
+  },
+  {
+   "cuota": 1.91,
+   "edge_pct": 2.0,
+   "p_gana_pct": 53.4,
+   "sigma": 0.95,
+   "verde_dia_1ap_pct": 53.4,
+   "verde_dia_2ap_pct": 28.5,
+   "verde_dia_3ap_pct": 55.1,
+   "verde_dia_8ap_pct": 44.0,
+   "kelly_1_4_pct": 0.55,
+   "crec_por_apuesta_bp_1_4K": 0.962,
+   "verde_mes_60ap_pct": 56.5
+  },
+  {
+   "cuota": 1.91,
+   "edge_pct": 4.0,
+   "p_gana_pct": 54.5,
+   "sigma": 0.95,
+   "verde_dia_1ap_pct": 54.5,
+   "verde_dia_2ap_pct": 29.6,
+   "verde_dia_3ap_pct": 56.7,
+   "verde_dia_8ap_pct": 46.4,
+   "kelly_1_4_pct": 1.1,
+   "crec_por_apuesta_bp_1_4K": 3.848,
+   "verde_mes_60ap_pct": 62.8
+  },
+  {
+   "cuota": 2.5,
+   "edge_pct": -3.0,
+   "p_gana_pct": 38.8,
+   "sigma": 1.22,
+   "verde_dia_1ap_pct": 38.8,
+   "verde_dia_2ap_pct": 62.5,
+   "verde_dia_3ap_pct": 33.5,
+   "verde_dia_8ap_pct": 37.8,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 42.4
+  },
+  {
+   "cuota": 2.5,
+   "edge_pct": 0.0,
+   "p_gana_pct": 40.0,
+   "sigma": 1.22,
+   "verde_dia_1ap_pct": 40.0,
+   "verde_dia_2ap_pct": 64.0,
+   "verde_dia_3ap_pct": 35.2,
+   "verde_dia_8ap_pct": 40.6,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 50.0
+  },
+  {
+   "cuota": 2.5,
+   "edge_pct": 2.0,
+   "p_gana_pct": 40.8,
+   "sigma": 1.23,
+   "verde_dia_1ap_pct": 40.8,
+   "verde_dia_2ap_pct": 65.0,
+   "verde_dia_3ap_pct": 36.4,
+   "verde_dia_8ap_pct": 42.5,
+   "kelly_1_4_pct": 0.33,
+   "crec_por_apuesta_bp_1_4K": 0.583,
+   "verde_mes_60ap_pct": 55.0
+  },
+  {
+   "cuota": 2.5,
+   "edge_pct": 4.0,
+   "p_gana_pct": 41.6,
+   "sigma": 1.23,
+   "verde_dia_1ap_pct": 41.6,
+   "verde_dia_2ap_pct": 65.9,
+   "verde_dia_3ap_pct": 37.5,
+   "verde_dia_8ap_pct": 44.3,
+   "kelly_1_4_pct": 0.67,
+   "crec_por_apuesta_bp_1_4K": 2.33,
+   "verde_mes_60ap_pct": 59.9
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": -3.0,
+   "p_gana_pct": 27.7,
+   "sigma": 1.57,
+   "verde_dia_1ap_pct": 27.7,
+   "verde_dia_2ap_pct": 47.7,
+   "verde_dia_3ap_pct": 62.2,
+   "verde_dia_8ap_pct": 39.0,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 44.1
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": 0.0,
+   "p_gana_pct": 28.6,
+   "sigma": 1.58,
+   "verde_dia_1ap_pct": 28.6,
+   "verde_dia_2ap_pct": 49.0,
+   "verde_dia_3ap_pct": 63.6,
+   "verde_dia_8ap_pct": 41.2,
+   "kelly_1_4_pct": 0.0,
+   "crec_por_apuesta_bp_1_4K": 0.0,
+   "verde_mes_60ap_pct": 50.0
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": 2.0,
+   "p_gana_pct": 29.1,
+   "sigma": 1.59,
+   "verde_dia_1ap_pct": 29.1,
+   "verde_dia_2ap_pct": 49.8,
+   "verde_dia_3ap_pct": 64.4,
+   "verde_dia_8ap_pct": 42.6,
+   "kelly_1_4_pct": 0.2,
+   "crec_por_apuesta_bp_1_4K": 0.35,
+   "verde_mes_60ap_pct": 53.9
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": 4.0,
+   "p_gana_pct": 29.7,
+   "sigma": 1.6,
+   "verde_dia_1ap_pct": 29.7,
+   "verde_dia_2ap_pct": 50.6,
+   "verde_dia_3ap_pct": 65.3,
+   "verde_dia_8ap_pct": 44.1,
+   "kelly_1_4_pct": 0.4,
+   "crec_por_apuesta_bp_1_4K": 1.396,
+   "verde_mes_60ap_pct": 57.7
+  }
+ ],
+ "patas_verdes": [
+  {
+   "patas_favorito": 0,
+   "p_dia_verde_pct": 53.6,
+   "crec_log_dia_bp": 3.704,
+   "ev_dia_bp": 4.234
+  },
+  {
+   "patas_favorito": 1,
+   "p_dia_verde_pct": 60.4,
+   "crec_log_dia_bp": 1.026,
+   "ev_dia_bp": 2.234
+  },
+  {
+   "patas_favorito": 2,
+   "p_dia_verde_pct": 54.9,
+   "crec_log_dia_bp": -1.654,
+   "ev_dia_bp": 0.234
+  },
+  {
+   "patas_favorito": 3,
+   "p_dia_verde_pct": 55.3,
+   "crec_log_dia_bp": -4.335,
+   "ev_dia_bp": -1.766
+  }
+ ],
+ "direccion_kelly": {
+  "barrido": [
+   {
+    "peso_empate": 0.0,
+    "p_mes_verde_pct": 57.9
+   },
+   {
+    "peso_empate": 0.1,
+    "p_mes_verde_pct": 58.2
+   },
+   {
+    "peso_empate": 0.2,
+    "p_mes_verde_pct": 58.3
+   },
+   {
+    "peso_empate": 0.3,
+    "p_mes_verde_pct": 58.1
+   },
+   {
+    "peso_empate": 0.4,
+    "p_mes_verde_pct": 57.6
+   },
+   {
+    "peso_empate": 0.5,
+    "p_mes_verde_pct": 56.7
+   },
+   {
+    "peso_empate": 0.6,
+    "p_mes_verde_pct": 55.8
+   },
+   {
+    "peso_empate": 0.7,
+    "p_mes_verde_pct": 54.9
+   },
+   {
+    "peso_empate": 0.8,
+    "p_mes_verde_pct": 54.1
+   },
+   {
+    "peso_empate": 0.9,
+    "p_mes_verde_pct": 53.3
+   },
+   {
+    "peso_empate": 1.0,
+    "p_mes_verde_pct": 52.7
+   }
+  ],
+  "peso_empate_kelly": 0.193,
+  "p_mes_verde_kelly_pct": 58.4
+ },
+ "volumen_necesario": [
+  {
+   "cuota": 1.91,
+   "edge_pct": 1.5,
+   "apuestas_mes_para_60pct_meses_verdes": 259,
+   "apuestas_mes_para_70pct_meses_verdes": 1110,
+   "apuestas_mes_para_80pct_meses_verdes": 2860
+  },
+  {
+   "cuota": 1.91,
+   "edge_pct": 3.0,
+   "apuestas_mes_para_60pct_meses_verdes": 65,
+   "apuestas_mes_para_70pct_meses_verdes": 277,
+   "apuestas_mes_para_80pct_meses_verdes": 713
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": 0.7000000000000001,
+   "apuestas_mes_para_60pct_meses_verdes": 3288,
+   "apuestas_mes_para_70pct_meses_verdes": 14089,
+   "apuestas_mes_para_80pct_meses_verdes": 36290
+  },
+  {
+   "cuota": 3.5,
+   "edge_pct": 1.5,
+   "apuestas_mes_para_60pct_meses_verdes": 720,
+   "apuestas_mes_para_70pct_meses_verdes": 3083,
+   "apuestas_mes_para_80pct_meses_verdes": 7940
+  },
+  {
+   "cuota": 2.0,
+   "edge_pct": 1.0,
+   "apuestas_mes_para_60pct_meses_verdes": 642,
+   "apuestas_mes_para_70pct_meses_verdes": 2750,
+   "apuestas_mes_para_80pct_meses_verdes": 7083
+  }
+ ]
+}

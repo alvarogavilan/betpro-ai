@@ -19,8 +19,11 @@ import pandas as pd
 from scipy.stats import norm
 
 # error sistemático del proxy de EV (no se reduce con n)
-DELTA_EV = {"valor_vs_cierre_sharp": 0.015, "clv_linea_a_prob": 0.02, "clv_implicito": 0.025,
-            "cuota_x_prob_cierre": 0.03}
+DELTA_EV = {"valor_vs_cierre_sharp": 0.010,   # Bet365 vs cierre Betfair/Pinnacle sin margen (referencia muy eficiente)
+            "clv_linea_a_prob": 0.015,        # CLV en puntos NBA -> prob. con sigma estimada
+            "clv_implicito": 0.020,           # NHL: CLV implícito con modelo propio
+            "cuota_x_prob_cierre": 0.030,     # tenis: cuota Bet365 SINTÉTICA (apertura x0.95) vs cierre justo
+            "cuota_x_prob_cierre_sintetica": 0.040}  # esports: precios Polymarket + margen 7 % supuesto
 TAU_DEF = 0.03
 
 

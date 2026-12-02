@@ -136,7 +136,7 @@ def cargar_esports(umbral: float = 0.05, margen: float = 0.07) -> pd.DataFrame:
     f = pd.to_datetime(e.start, utc=True, format="ISO8601").dt.tz_localize(None).dt.normalize()
     return _fmt(pd.DataFrame(dict(
         fecha=f, deporte="Esports", estrategia="ESPORTS_ELO", mercado="ganador_serie", clave="ESP|" + e.match_id,
-        cuota=odds, p_modelo=p_ci, ev=odds * p_ci - 1, ev_tipo="cuota_x_prob_cierre",
+        cuota=odds, p_modelo=p_ci, ev=odds * p_ci - 1, ev_tipo="cuota_x_prob_cierre_sintetica",
         gano=win.astype(float), pnl=np.where(win, odds - 1, -1.0), fase="ciego")))
 
 
