@@ -1,0 +1,20 @@
+== football-data ligas principales: 164945 filas; 2005-07-29 .. 2026-11-30
+  duplicados (Div,Date,Home,Away): 0 | fechas nulas: 0 | HT>FT: 0
+  overround B365: n=164541 mediana=1.065 fuera[0.98,1.25]=0.00%
+  overround PS: n=101875 mediana=1.030 fuera[0.98,1.25]=0.00%
+  overround PSC: n=101470 mediana=1.028 fuera[0.98,1.25]=0.00%
+  overround B365C: n=56122 mediana=1.062 fuera[0.98,1.25]=0.00%
+== football-data ligas extra: 64265 filas; 2012-03-02 .. 2026-11-30 | dup: 0
+  overround PSC: n=59399 mediana=1.030 fuera=0.00%
+== StatsBomb: 3961 partidos; goles eventos==marcador: 99.5% (difiere en partidos con prorroga/penaltis)
+== Football Charts: 76989 partidos, 92 ligas; 2023-02-17 .. 2026-07-05; dup: 0 | con minutos de gol completos: 99.8%
+== openfootball: 89706 partidos, 44 ligas; 2010-07-12 .. 2026-09-20
+== Internacional: 50093 partidos 1872-11-30 .. 2026-11-17; goles con minuto: 47914 (1916-07-02 .. 2026-07-19)
+== NBA cuartos: 36668 partidos temporadas 1996..2024; suma cuartos==final: 100.0%; con fecha (cruce NBA-elo): 99.2%; dup game_id: 0
+== NHL: 17593 partidos 2013-10-01 .. 2026-12-01; suma periodos==final (REG): 100.0%; dup: 0
+== ATP cuadro principal: 112768 partidos 1990-12-31 .. 2026-05-25; con estadisticas de saque: 90.4%
+== ATP qualys + Challenger: 191363 partidos 2000-01-17 .. 2026-06-01; con estadisticas de saque: 69.7%
+== WTA cuadro principal: 97614 partidos 1990-12-31 .. 2026-05-25; con estadisticas de saque: 49.0%
+== WTA qualys + ITF: 361814 partidos 2010-01-04 .. 2026-06-02; con estadisticas de saque: 14.6%
+== Cuotas tenis 2025-26: 11455; prob apertura y cierre en (0,1): 100.0%
+== Cierre vs resultado 14 ligas: 16937; prob no-vig en (0,1): 100.0%
