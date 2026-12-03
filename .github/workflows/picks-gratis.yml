@@ -60,3 +60,6 @@ jobs:
         with:
           path: estado-gratis.json
           key: picks-gratis-${{ github.run_id }}
+      - name: Avisar por Telegram si algo ha fallado
+        if: failure()
+        run: node radar-betfair/src/avisar-fallo.mjs "los picks de empates"

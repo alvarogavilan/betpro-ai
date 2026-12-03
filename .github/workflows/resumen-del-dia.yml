@@ -62,15 +62,20 @@ jobs:
           done
           echo "INICIO=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
       - name: NBA (resultados de anoche + picks de hoy)
+        id: nba
         continue-on-error: true
         run: node radar-betfair/src/nba-avisos.mjs ambos estado-nba.json
       - name: Empates
+        id: empates
         continue-on-error: true
         run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
       - name: Esports (Elo + precios públicos de Polymarket)
+        id: esports
         continue-on-error: true
         run: node radar-betfair/src/esports.mjs estado-esports.json
       - name: Mandar el resumen único
+        env:
+          FALLOS: ${{ steps.nba.outcome == 'failure' && 'NBA,' || '' }}${{ steps.empates.outcome == 'failure' && 'empates,' || '' }}${{ steps.esports.outcome == 'failure' && 'esports' || '' }}
         run: node radar-betfair/src/resumen.mjs buzon.json estado-nba.json "$INICIO"
       - name: Guardar estado NBA
         if: always()
@@ -90,3 +95,6 @@ jobs:
         with:
           path: estado-gratis.json
           key: picks-gratis-${{ github.run_id }}
+      - name: Avisar por Telegram si algo ha fallado
+        if: failure()
+        run: node radar-betfair/src/avisar-fallo.mjs "el resumen de la mañana"

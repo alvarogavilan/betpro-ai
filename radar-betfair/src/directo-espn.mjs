@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS } from './espn.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
 import { fichaDirecto } from './ficha.mjs';
+import { enviarTelegram, credenciales } from './envio.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -36,11 +37,10 @@ export function textoAviso(p, b) {
 async function main() {
   const file = process.argv[2] || 'enviados-directo.json';
   let env = {}; try { env = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
-  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').replace(/\s+/g, '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
-  const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
+  if (!credenciales().ok && process.env.SIN_TELEGRAM !== '1') { console.error('Faltan TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID: sin ellos no llegan avisos'); process.exitCode = 1; return; }
   const fin = Date.now() + 60000 * Number(process.env.DURACION_MIN || 1), paso = 1000 * Number(process.env.INTERVALO_S || 90);
   const b = Number(process.env.BANCA || 400);
-  let vuelta = 0;
+  let vuelta = 0, fallosSeguidos = 0;
   do {
     vuelta++;
     const { partidos, errores } = await partidosFutbolEnJuego();
@@ -50,11 +50,9 @@ async function main() {
     if (process.env.MUESTRA === '1') for (const p of partidos.slice(0, 15)) console.log(`  ${p.nombreLiga}: ${p.local} ${p.gl}-${p.gv} ${p.visitante} · parte ${p.parte} · min ${p.minuto}`);
     for (const p of nuevos) {
       const t = textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
-      if (tok && chat && process.env.SIN_TELEGRAM !== '1') {
-        const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: t, parse_mode: 'HTML' }) });
-        console.log((await r.json().catch(() => ({}))).ok ? 'Telegram: enviado' : 'Telegram: ERROR');
-      }
-      env[p.id] = Date.now();
+      // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
+      if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) env[p.id] = Date.now();
+      else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }
     for (const [k, v] of Object.entries(env)) if (Date.now() - v > 2 * 86400000) delete env[k];
     fs.writeFileSync(file, JSON.stringify(env));

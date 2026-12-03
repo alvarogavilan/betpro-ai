@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-empates.mjs';
 import { stakeEur, stakeValor, eur, banca, textoParte } from './plan.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
+import { enviarTelegram } from './envio.mjs';
 
 export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
@@ -84,12 +85,7 @@ async function main() {
   const picks = seleccionarPicks(fixtures, E, modelo, {});
   const nv = nuevos(picks, st.enviados);
   console.log(`fixtures ${fixtures.length} · historial ${hist.length} · picks ${picks.length} · nuevos ${nv.length}`);
-  const enviar = async (txt) => {
-    console.log(txt.replace(/<[^>]+>/g, ''));
-    if (!(tok && chat)) return;
-    const t = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML' }) });
-    console.log((await t.json().catch(() => ({}))).ok ? 'Telegram: enviado' : 'Telegram: ERROR');
-  };
+  const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); if (tok && chat) await enviarTelegram(txt); };
   st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 }; st.historial ||= [];
   const ap = aprender(st.historial);
   // BUZON: modo «resumen del día» → en vez de mandar cada mensaje, se apunta para un único resumen de la mañana
