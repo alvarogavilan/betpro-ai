@@ -1,0 +1,74 @@
+name: Biblioteca viva (crece sola cada día)
+
+# Guarda gratis lo que pasa cada día: fútbol de ~50 ligas (minuto de cada gol, descanso, rojas, estadísticas y cuotas),
+# NBA, WNBA, NHL, MLB, NFL, tenis ATP/WTA y esports (precios de Polymarket varias veces al día y resultados).
+# Todo va a la rama «biblioteca-viva» (carpeta datos/), en JSON Lines por mes. Los lunes, además, la temporada en curso
+# de football-data (22 ligas europeas + 16 extra) con estadísticas y cuotas de apertura y cierre.
+on:
+  schedule:
+    - cron: '17 5 * * *'    # 06:17 España: resultados de ayer y cuotas de hoy
+    - cron: '47 13 * * *'   # 14:47: foto de precios de esports y cuotas de la tarde
+    - cron: '27 20 * * *'   # 21:27: foto de la noche (esports y América)
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: 'Días hacia atrás a recoger (2 normal; hasta 30 para rellenar huecos)'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: biblioteca-viva
+  cancel-in-progress: false
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Traer la rama de datos (o crearla)
+        run: |
+          if git ls-remote --exit-code --heads origin biblioteca-viva >/dev/null; then
+            git clone --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          else
+            mkdir vivo && cd vivo && git init -q -b biblioteca-viva && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '# Biblioteca viva\n\nDatos que el sistema recoge solo cada día (ver .github/workflows/biblioteca-viva.yml en main).\n' > README.md
+          fi
+      - name: Recoger el día
+        run: node radar-betfair/src/recolector.mjs vivo/datos "${{ inputs.dias || '2' }}"
+      - name: Temporada en curso de football-data (lunes)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * *'
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mkdir -p vivo/datos/football_data
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+              curl -sfL -m 30 -o "vivo/datos/football_data/2627_${d}.csv" "https://www.football-data.co.uk/mmz4281/2627/${d}.csv" || true
+            done
+            for c in ARG AUT BRA CHN DNK FIN IRL JPN MEX NOR POL ROU RUS SWE SWZ USA; do
+              curl -sfL -m 30 -o "vivo/datos/football_data/new_${c}.csv" "https://www.football-data.co.uk/new/${c}.csv" || true
+            done
+            ls vivo/datos/football_data | wc -l
+          fi
+      - name: Guardar en la rama biblioteca-viva
+        run: |
+          cd vivo
+          git config user.name "biblioteca-viva[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -qm "Biblioteca viva $(date -u +%Y-%m-%dT%H:%M)Z"
+          for i in 1 2 3; do git push -q origin biblioteca-viva && break; sleep $((i*5)); git pull -q --rebase origin biblioteca-viva || true; done
+          echo "Ficheros: $(find datos -name '*.jsonl' | wc -l) · líneas: $(cat $(find datos -name '*.jsonl') | wc -l)"
+      - name: Avisar por Telegram si algo ha fallado
+        if: failure()
+        run: node radar-betfair/src/avisar-fallo.mjs "la biblioteca viva"
