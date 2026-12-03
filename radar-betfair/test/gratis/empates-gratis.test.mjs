@@ -149,3 +149,13 @@ test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e imp
   assert.match(v, /no hay apuestas antes del partido/);
   assert.match(v, /falta la clave/);
 });
+
+test('el resumen se queda solo con las mejores apuestas por euros esperados', async () => {
+  const { elegirMejores } = await import('../../src/resumen.mjs');
+  const nba = [{ ev_prev: 0.05 }, { ev_prev: 0.01 }];
+  const emp = [{ valor: 0.12 }, { valor: 0.02 }, { valor: 0.2 }];
+  const r = elegirMejores(nba, emp, 3, 400);   // € esperados: nba 0,10 / 0,02 ; empates 0,12 / 0,02 / 0,20
+  assert.deepEqual(r.empates.map((p) => p.valor), [0.2, 0.12]);
+  assert.deepEqual(r.nba.map((p) => p.ev_prev), [0.05]);
+  assert.equal(r.descartadas, 2);
+});
