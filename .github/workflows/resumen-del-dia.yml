@@ -23,9 +23,9 @@ jobs:
       SIN_CLAVE_NBA: ${{ (secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY) == '' && '1' || '0' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-      BANCA: ${{ vars.BANCA || '400' }}
-      APUESTA_MIN: ${{ vars.APUESTA_MIN }}
-      APUESTA_MAX: ${{ vars.APUESTA_MAX }}
+      BANCA: ${{ vars.BANCA || '10000' }}
+      APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
+      APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
       BUZON: buzon.json
       PARTE: '1'
     steps:

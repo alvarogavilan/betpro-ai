@@ -36,9 +36,9 @@ jobs:
       REGISTRO: registro
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-      BANCA: ${{ vars.BANCA || '400' }}
-      APUESTA_MIN: ${{ vars.APUESTA_MIN }}
-      APUESTA_MAX: ${{ vars.APUESTA_MAX }}
+      BANCA: ${{ vars.BANCA || '10000' }}
+      APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
+      APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
       DURACION_MIN: ${{ inputs.duracion || '350' }}
       INTERVALO_S: '90'
       MUESTRA: ${{ inputs.prueba == 'si' && '1' || '0' }}

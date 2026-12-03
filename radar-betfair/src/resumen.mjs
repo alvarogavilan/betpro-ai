@@ -75,7 +75,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], espo
   const l = [`📋 <b>APUESTAS DE HOY</b> · ${fecha} · banca ${eur(b)}`, ''];
   const n = nba.length + empates.length + esports.length;
   if (n) {
-    l.push(`Haz estas <b>${n}</b> apuesta${n > 1 ? 's' : ''} <b>ahora, por la mañana</b> (total ${eur(total)}). Son todas <b>antes del partido</b>: el precio empeora con las horas.`, '');
+    l.push(`${n > 1 ? `Haz estas <b>${n}</b> apuestas` : 'Haz esta <b>apuesta</b>'} <b>ahora, por la mañana</b> (total ${eur(total)}). ${n > 1 ? 'Son todas' : 'Es'} <b>antes del partido</b>: el precio empeora con las horas.`, '');
     let i = 0;
     for (const p of nba) l.push(bloqueNba(p, i++, b), '');
     for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
@@ -87,7 +87,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], espo
   }
   if (sinClaveNba) l.push('', '🏀 NBA con líneas públicas de ESPN (gratis): la cuota exacta compruébala en Bet365.');
   for (const t of avisosNba) l.push('', esc(t));
-  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeDirecto(b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
+  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeDirecto(b))}): de 11:50 a 05:20 te llega un aviso cuando un partido va con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
   l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + '. Cada aviso trae la cuota ajustada a su liga (más baja en las goleadoras, más alta en las cerradas).');
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
@@ -128,7 +128,13 @@ async function main() {
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   const final = fallos.length ? `${texto}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : texto;
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
-  let ok = true; for (const t of trocear(final)) if (!(await enviarTelegram(t))) { ok = false; process.exitCode = 1; }
+  // el mensaje de la mañana es el más importante: si Telegram falla, se reintenta cada minuto durante 10 minutos
+  const trozos = trocear(final), hechos = new Set();
+  for (let intento = 0; intento < 10 && hechos.size < trozos.length; intento++) {
+    if (intento) { console.log(`Telegram no respondió; reintento ${intento} en 60 s`); await new Promise((r) => setTimeout(r, 60000)); }
+    for (let i = 0; i < trozos.length; i++) if (!hechos.has(i) && (await enviarTelegram(trozos[i]))) hechos.add(i);
+  }
+  const ok = hechos.size === trozos.length; if (!ok) process.exitCode = 1;
   // libro de picks: lo enviado se apunta para avisar del resultado al terminar cada evento y para el resumen de la noche
   const REG = process.env.REGISTRO;
   if (REG && ok) {
