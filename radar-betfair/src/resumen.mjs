@@ -86,7 +86,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], espo
   if (sinClaveNba) l.push('', '🏀 NBA con líneas públicas de ESPN (gratis): la cuota exacta compruébala en Bet365.');
   for (const t of avisosNba) l.push('', esc(t));
   l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeDirecto(b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
-  l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + ' (ligas goleadoras: ' + DIRECTO_1T.map((r) => c2(r.goleadora)).join(' / ') + ')');
+  l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + '. Cada aviso trae la cuota ajustada a su liga (más baja en las goleadoras, más alta en las cerradas).');
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
     if (enJuego) l.push('', `⚽ Empates ya apostados que siguen en juego: ${enJuego}.`);
