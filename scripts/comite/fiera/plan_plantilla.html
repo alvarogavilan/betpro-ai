@@ -1,0 +1,262 @@
+<title>Tu plan de apuestas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; numbered steps (a real sequence), then money, calendar and daily routine */
+:root{
+  --bg:#f3f5f2; --surface:#fff; --fg:#17201b; --muted:#56635b; --line:#d6ddd7;
+  --accent:#1f6b4a; --accent-soft:#e1efe7; --warn:#9a5a00; --warn-soft:#fbefdc; --red:#b03a2e; --red-soft:#f6e1de;
+  --g1:#cfe8d9; --g2:#8fcaa8; --g3:#3f9a6b; --r1:#f2d3ce; --r2:#e09a90; --r3:#c0473a; --zero:#e6e9e6;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201b; --fg:#e6ece7; --muted:#9aa89f; --line:#2b3630; --accent:#6fcf9f; --accent-soft:#1d3428;
+  --warn:#f0b35a; --warn-soft:#352812; --red:#f08a80; --red-soft:#3a1f1c;
+  --g1:#1f3a2b; --g2:#2f6b4a; --g3:#4fb37f; --r1:#3a2220; --r2:#7a3a32; --r3:#d0584a; --zero:#222b26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201b; --fg:#e6ece7; --muted:#9aa89f; --line:#2b3630; --accent:#6fcf9f; --accent-soft:#1d3428;
+  --warn:#f0b35a; --warn-soft:#352812; --red:#f08a80; --red-soft:#3a1f1c;
+  --g1:#1f3a2b; --g2:#2f6b4a; --g3:#4fb37f; --r1:#3a2220; --r2:#7a3a32; --r3:#d0584a; --zero:#222b26; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:2.3rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,7vw,2.7rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.45rem;font-weight:800;display:flex;gap:.6rem;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:.95rem;color:var(--accent);font-weight:500}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0} section{display:grid;gap:.9rem}
+.lead{color:var(--muted);font-size:1.05rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+a{color:var(--accent);font-weight:600;word-break:break-word}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:.05em .35em;border-radius:4px;word-break:break-all}
+ol,ul{margin:0;padding-left:1.3rem;display:grid;gap:.5rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;display:grid;gap:.75rem}
+.note{background:var(--warn-soft);border-radius:10px;padding:.85rem 1rem} .note b{color:var(--warn)}
+.stop{background:var(--red-soft);border-radius:10px;padding:.85rem 1rem} .stop b{color:var(--red)}
+.ok{background:var(--accent-soft);border-radius:10px;padding:.85rem 1rem}
+.check{display:flex;gap:.7rem;align-items:flex-start}
+.check input{width:1.3rem;height:1.3rem;margin-top:.15rem;accent-color:var(--accent);flex:none}
+.check label{min-width:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right} td.n{font-family:var(--mono)}
+tr.best td{background:var(--accent-soft);font-weight:600}
+.pos{color:var(--accent)} .neg{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;display:grid;gap:.15rem}
+.kpi b{font-family:var(--display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.85rem;line-height:1.35}
+.bars{display:grid;gap:.35rem}
+.bar{display:grid;grid-template-columns:3.2rem 1fr 4.6rem;gap:.6rem;align-items:center;font-size:.88rem}
+.bar .t{height:.9rem;border-radius:3px;background:var(--zero);position:relative;overflow:hidden}
+.bar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.bar .v{font-family:var(--mono);text-align:right}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.9rem}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem;display:grid;gap:.45rem;min-width:0}
+.month header{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.month header b{font-family:var(--display)} .month header span{font-family:var(--mono);font-size:.82rem}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.grid7 i{aspect-ratio:1;border-radius:3px;font-style:normal;font-size:.6rem;display:grid;place-items:center;color:var(--muted)}
+.grid7 i.d{background:var(--zero)} .grid7 .h{aspect-ratio:auto}
+.legend{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
+.legend i{width:.9rem;height:.9rem;border-radius:3px;display:inline-block}
+.time{display:grid;grid-template-columns:4.4rem 1fr;gap:.4rem .9rem} .time dt{font-family:var(--mono);color:var(--accent)} .time dd{margin:0}
+.msg{font-family:var(--mono);font-size:.8rem;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:.8rem .9rem;white-space:pre-wrap;overflow-x:auto}
+footer{color:var(--muted);font-size:.85rem}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:.8rem">
+  <p class="eyebrow">Guía única · paso a paso · apuestas de 50 a 100 €</p>
+  <h1>Tu plan de apuestas, de principio a fin</h1>
+  <p class="lead">Primero haces 4 pasos una sola vez (unos 15 minutos). Después, cada día te llega por Telegram qué apostar, a qué cuota mínima y cuánto. Marca cada casilla al terminar; se guarda en este móvil.</p>
+</header>
+
+<section>
+  <div class="stop"><b>Antes de nada, el dinero.</b> Con apuestas de 50 a 100 € necesitas tener apartados <b>al menos 5.000 €</b> solo para esto. Con 400 € te quedarías sin dinero en 92 de cada 100 casos, aunque el método gane a la larga: las rachas malas normales llegan a −2.000 €. Lo tienes calculado en el paso 6.</div>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Comprueba el token de tu bot de Telegram</h2>
+  <p><b>Qué es:</b> el bot que te manda los avisos tiene una «contraseña» llamada <i>token</i>. Es un texto que empieza por números, dos puntos y letras, por ejemplo <code>1234567890:ABCdef…</code>. Quien la tenga puede mandar mensajes como tu bot.</p>
+  <p><b>Por qué lo miramos:</b> en el historial del proyecto hay un token de prueba que empieza por <code>7738219045:</code>. Casi seguro que es inventado, pero como el proyecto va a ser público, hay que asegurarse de que no es el tuyo.</p>
+  <div class="box">
+    <div class="check"><input type="checkbox" id="p1"><label for="p1"><h3>Mirar los números de tu token (2 minutos)</h3></label></div>
+    <ol>
+      <li>Abre <b>Telegram</b> en el iPhone.</li>
+      <li>En el buscador escribe <code>BotFather</code> y entra en el que tiene la <b>marca azul</b> de verificado.</li>
+      <li>Escribe <code>/mybots</code> y envíalo.</li>
+      <li>Te salen botones con tus bots. Pulsa el que te manda los avisos de apuestas.</li>
+      <li>Pulsa <b>API Token</b>. Aparece tu token.</li>
+      <li>Mira <b>solo los números antes de los dos puntos</b>.</li>
+    </ol>
+    <div class="ok"><b>Si NO son 7738219045:</b> perfecto, no hagas nada más. Pasa al paso 2.</div>
+    <div class="note"><b>Si SÍ son 7738219045:</b> haz esto para cambiar la contraseña:
+      <ol style="margin-top:.5rem">
+        <li>En ese mismo menú de BotFather pulsa <b>Revoke current token</b> y confirma. Te da un token nuevo.</li>
+        <li>Mantén el dedo sobre el token nuevo y pulsa <b>Copiar</b>.</li>
+        <li>Abre <a href="https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions" target="_blank" rel="noopener">esta página de GitHub</a>.</li>
+        <li>En la lista busca <code>BETPRO_ALERT_BOT_TOKEN</code> (o <code>TELEGRAM_BOT_TOKEN</code> si es el que aparece), pulsa el <b>lápiz</b>, pega el token nuevo y pulsa <b>Update secret</b>.</li>
+        <li>No pegues nunca el token en ningún chat, tampoco aquí.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Haz público el proyecto</h2>
+  <p>Así GitHub no cobra los minutos y puede vigilar los partidos en directo cada 90 segundos. Tus claves siguen ocultas: lo único que se verá es el código del método.</p>
+  <div class="box">
+    <div class="check"><input type="checkbox" id="p2"><label for="p2"><h3>Cambiar a público (1 minuto)</h3></label></div>
+    <ol>
+      <li>Abre <a href="https://github.com/alvarogavilan/betpro-ai/settings" target="_blank" rel="noopener">los ajustes del proyecto</a>. Si en el iPhone se ve rara, pulsa <b>aA</b> en Safari y luego <b>Solicitar sitio web de escritorio</b>.</li>
+      <li>Baja del todo hasta el recuadro rojo <b>Danger Zone</b>.</li>
+      <li>Pulsa <b>Change visibility</b> y después <b>Change to public</b>.</li>
+      <li>GitHub te hace confirmar varias veces: acepta los avisos y escribe el nombre que te pida (<code>alvarogavilan/betpro-ai</code>).</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Dile al sistema tu banca y tus importes</h2>
+  <div class="box">
+    <div class="check"><input type="checkbox" id="p3"><label for="p3"><h3>Crear 3 variables (3 minutos)</h3></label></div>
+    <p>Abre <a href="https://github.com/alvarogavilan/betpro-ai/settings/variables/actions/new" target="_blank" rel="noopener">esta página</a> tres veces, una por variable. Rellena <b>Name</b> y <b>Value</b> y pulsa <b>Add variable</b>:</p>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Value</th><th>Qué es</th></tr></thead><tbody>
+      <tr><td><code>APUESTA_MIN</code></td><td><code>50</code></td><td>La apuesta más pequeña</td></tr>
+      <tr><td><code>APUESTA_MAX</code></td><td><code>100</code></td><td>La apuesta más grande</td></tr>
+      <tr><td><code>BANCA</code></td><td>tu dinero real, sin puntos ni €</td><td>Por ejemplo <code>5000</code></td></tr>
+    </tbody></table></div>
+    <p>Si <code>BANCA</code> ya existe, pulsa el lápiz que tiene al lado en <a href="https://github.com/alvarogavilan/betpro-ai/settings/variables/actions" target="_blank" rel="noopener">la lista de variables</a> y cámbiala. Si pones menos de 5.000 €, el mensaje de cada mañana te lo recordará.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Avísame</h2>
+  <div class="box">
+    <div class="check"><input type="checkbox" id="p4"><label for="p4"><h3>Escríbeme «ya es público»</h3></label></div>
+    <p>Compruebo que todo funciona, programo el directo en tres turnos (de 11:50 a 05:20) y te mando un mensaje de prueba.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Tu día a día</h2>
+  <dl class="time">
+    <dt>08:30</dt><dd><b>📋 APUESTAS DE HOY</b>: un mensaje con todas las apuestas del día que tienen ventaja, de mejor a peor. Cada una lleva el camino en Bet365, la cuota mínima y el importe (entre 50 y 100 €). Hazlas en ese momento.</dd>
+    <dt>11:50–05:20</dt><dd><b>⚽ DIRECTO 1ª PARTE</b>: cuando un partido va con 2 goles hacia el minuto 17–26, te llega un aviso. Entras solo si Bet365 paga la cuota mínima del aviso.</dd>
+    <dt>00:45</dt><dd>Revisión de la NBA para medir si las líneas se movieron como preveía el modelo.</dd>
+  </dl>
+  <p>Así es un aviso de la mañana:</p>
+  <div class="msg">1️⃣ 🏀 NBA · vie 04/12 01:30 (España)
+Miami Heat – Washington Wizards
+Bet365 → Baloncesto → NBA → partido → Total de puntos
+Elige: Más de 230,5 (230 o menos también vale)
+Cuota mínima 1,87 · Importe 80 €</div>
+  <ol>
+    <li>Busca el partido en Bet365 y entra en el mercado que dice el aviso.</li>
+    <li>Comprueba que la cuota es <b>igual o mayor</b> que la mínima. Si es menor, <b>no apuestes</b>.</li>
+    <li>Escribe el importe exacto y pulsa <b>Apostar</b>.</li>
+  </ol>
+  <div class="note"><b>Reglas de oro:</b> nunca por debajo de la cuota mínima · nunca subas el importe para recuperar · nada de combinadas · tope del 10 % de la banca al día · juzga el método por meses, no por días.</div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Las cuentas con 50 a 100 € por apuesta</h2>
+  <p>He comparado 4 maneras de repartir apuestas de 50 a 100 €, sobre 16 meses de partidos reales que el modelo no había visto y con 2.000 simulaciones. La mejor es <b>la escala por ventaja</b>: 50 € en las apuestas con menos ventaja y hasta 100 € en las más claras.</p>
+  <div class="kpis" id="kpis"></div>
+  <h3>¿Cuánta banca hace falta?</h3>
+  <p>Probabilidad de quedarte sin dinero en 16 meses según con cuánto empieces:</p>
+  <div class="bars" id="ruina"></div>
+  <h3>Las 4 maneras comparadas (con banca de 5.000 €)</h3>
+  <div class="tablewrap"><table id="var"><thead><tr><th>Importes</th><th class="n">Media</th><th class="n">Días verdes</th><th class="n">Meses verdes</th><th class="n">€/mes</th><th class="n">Ruina</th></tr></thead><tbody></tbody></table></div>
+  <div class="note"><b>Qué no se puede:</b> verde casi todos los días. Con ventajas reales del 1 al 2,5 %, el máximo encontrado ronda 53 de cada 100 días y 55 de cada 100 meses. La ganancia está en el año.</div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Calendario de los próximos 12 meses</h2>
+  <p>Lo que se espera ganar cada mes con 50 a 100 € por apuesta, y la probabilidad de cerrarlo en verde. La NBA manda de octubre a mayo; en verano casi solo hay directo de fútbol y se gana poco.</p>
+  <div class="tablewrap"><table id="prox"><thead><tr><th>Mes</th><th class="n">Ganancia media</th><th class="n">Prob. verde</th><th class="n">Mes malo (1 de 10)</th><th class="n">Mes bueno (1 de 10)</th></tr></thead><tbody></tbody></table></div>
+  <p id="anual"></p>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Así habría ido de verdad, día a día</h2>
+  <p>Prueba a ciegas de agosto de 2025 a noviembre de 2026 con 50 a 100 € por apuesta. Es dinero real que habría salido, con su suerte incluida.</p>
+  <div class="kpis" id="real"></div>
+  <div class="legend"><span>Perdido</span><i style="background:var(--r3)"></i><i style="background:var(--r2)"></i><i style="background:var(--r1)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><span>Ganado</span></div>
+  <div class="months" id="months"></div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Juego responsable</h2>
+  <p>Es un método con una ventaja pequeña y real, no dinero seguro. Apuesta solo dinero que puedas perder entero. Si notas que te cuesta parar o que apuestas para recuperar, para y pide ayuda en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>. Solo mayores de 18 años.</p>
+</section>
+
+<footer>Cálculos: scripts/comite/fiera/seleccion_diaria.py y banca_grande.py. Actualizado el 3 de diciembre de 2026.</footer>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(function(){
+  document.querySelectorAll('.check input').forEach(function(c){
+    try{ c.checked = localStorage.getItem('plan-'+c.id) === '1'; }catch(e){}
+    c.addEventListener('change', function(){ try{ localStorage.setItem('plan-'+c.id, c.checked ? '1' : '0'); }catch(e){} });
+  });
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var el = function(t, c, x){ var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  var eu = function(x){ return (x >= 0 ? '+' : '−') + Math.abs(Math.round(x)).toLocaleString('es-ES') + ' €'; };
+  var pc = function(x){ return (Math.round(x*10)/10).toFixed(1).replace('.', ',') + ' %'; };
+  var esc = D.tabla.filter(function(r){ return r.importes.indexOf('escala') === 0; });
+  var b5 = esc.filter(function(r){ return r.banca === 5000; })[0];
+  [[eu(b5.esperado_mes), 'de ganancia media al mes (unos ' + Math.round(b5.esperado_mes*12).toLocaleString('es-ES') + ' € al año)'],
+   [pc(b5.dias_verdes), 'de los días con apuestas en verde'], [pc(b5.meses_verdes), 'de los meses en verde'],
+   [pc(b5.p_ganar), 'de probabilidad de ir ganando a los 16 meses'], [Math.round(b5.apuesta_media) + ' €', 'apuesta media · ' + b5.apuestas_dia.toFixed(1).replace('.', ',') + ' apuestas por día de juego'],
+   [eu(-b5.bache_p50), 'bache normal desde el mejor momento (1 de cada 10 veces llega a ' + eu(-b5.bache_p90) + ')']]
+  .forEach(function(k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); document.getElementById('kpis').appendChild(d); });
+  var rb = document.getElementById('ruina');
+  esc.forEach(function(r){
+    var row = el('div', 'bar'); row.appendChild(el('span', null, r.banca.toLocaleString('es-ES') + ' €'));
+    var t = el('div', 't'), i = el('i'); i.style.width = Math.max(r.ruina, 0.5) + '%'; if (r.ruina > 10) i.style.background = 'var(--red)'; t.appendChild(i); row.appendChild(t);
+    row.appendChild(el('span', 'v ' + (r.ruina > 10 ? 'neg' : 'pos'), pc(r.ruina))); rb.appendChild(row);
+  });
+  var NOMV = {'escala': 'Escala por ventaja (50 → 100 €)', 'plano 50': 'Siempre 50 €', 'plano 100': 'Siempre 100 €', 'proporcional': 'Proporcional (12,5 → 100 €)'};
+  var tb = document.querySelector('#var tbody');
+  D.tabla.filter(function(r){ return r.banca === 5000; }).forEach(function(r){
+    var k = Object.keys(NOMV).filter(function(x){ return r.importes.indexOf(x) === 0; })[0];
+    var tr = el('tr', k === 'escala' ? 'best' : null);
+    [[NOMV[k], ''], [Math.round(r.apuesta_media) + ' €', 'n'], [pc(r.dias_verdes), 'n'], [pc(r.meses_verdes), 'n'], [eu(r.esperado_mes), 'n'], [pc(r.ruina), 'n']]
+      .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); tb.appendChild(tr);
+  });
+  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var porMes = {}; D.calendario.forEach(function(c){ var m = +c.mes.slice(5); (porMes[m] = porMes[m] || []).push(c); });
+  var avg = function(a, f){ return a.reduce(function(s, x){ return s + x[f]; }, 0) / a.length; };
+  var pb = document.querySelector('#prox tbody'), total = 0;
+  for (var k = 0; k < 12; k++){
+    var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = porMes[m], med = avg(a, 'media'); total += med;
+    var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med), 'n ' + (med >= 0 ? 'pos' : 'neg')], [Math.round(avg(a, 'p_verde')) + ' %', 'n'], [eu(avg(a, 'p10')), 'n neg'], [eu(avg(a, 'p90')), 'n pos']]
+      .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); pb.appendChild(tr);
+  }
+  document.getElementById('anual').textContent = 'En total, de diciembre de 2026 a noviembre de 2027: unos ' + eu(total) + ' de media. Un año normal puede quedar bastante por encima o por debajo: lo que cuenta es mantener el método muchos meses.';
+  var R = D.real;
+  [[eu(R.total), 'ganados en los 16 meses de la prueba'], [pc(R.dias_verdes), 'de días en verde'], [R.meses_verdes + ' de 16', 'meses en verde'], [eu(R.peor_mes), 'el peor mes'], [eu(R.peor_dia), 'el peor día'], [eu(R.mejor_dia), 'el mejor día']]
+    .forEach(function(k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); document.getElementById('real').appendChild(d); });
+  var col = function(v){ if (v > 150) return 'var(--g3)'; if (v > 50) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v > -50) return 'var(--r1)'; if (v > -150) return 'var(--r2)'; return 'var(--r3)'; };
+  var box = document.getElementById('months'), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  D.calendario.forEach(function(c){
+    var y = +c.mes.slice(0,4), mm = +c.mes.slice(5), card = el('div', 'month'), h = el('header'), tot = 0, v = 0, n = 0;
+    var dim = new Date(Date.UTC(y, mm, 0)).getUTCDate(), first = (new Date(Date.UTC(y, mm-1, 1)).getUTCDay() + 6) % 7, g = el('div', 'grid7');
+    ['L','M','X','J','V','S','D'].forEach(function(x){ g.appendChild(el('i', 'h', x)); });
+    for (var q = 0; q < first; q++) g.appendChild(el('i'));
+    for (var d = 1; d <= dim; d++){
+      var key = y + '-' + String(mm).padStart(2,'0') + '-' + String(d).padStart(2,'0'), x = D.dias[key], cell = el('i', x ? 'd' : null, String(d));
+      if (x){ cell.style.background = col(x[0]); cell.title = key + ': ' + eu(x[0]); tot += x[0]; n++; if (x[0] > 0) v++; if (Math.abs(x[0]) > 50) cell.style.color = 'var(--bg)'; }
+      g.appendChild(cell);
+    }
+    h.appendChild(el('b', null, MC[mm-1] + ' ' + y)); h.appendChild(el('span', tot >= 0 ? 'pos' : 'neg', eu(tot) + ' · ' + v + '/' + n + ' días'));
+    card.appendChild(h); card.appendChild(g); box.appendChild(card);
+  });
+})();
+</script>

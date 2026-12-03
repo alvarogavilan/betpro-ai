@@ -13,14 +13,29 @@ export function stakeEur(estrategia, b = banca()) {
 /** Importe según la ventaja del pick (política definitiva del comité: «amplia con importe según ventaja», Kelly fraccional).
  *  ventaja = ventaja a posteriori de la estrategia × (valor del pick / valor medio de la estrategia); importe ∝ ventaja / (cuota − 1). */
 export const VENTAJA = { NBA2_K2: [0.0158, 0.0314], GRATIS_EMPATE: [0.012, 0.0161], P1T_2GOLES: [0.010, 0.0456], NBA1: [0.012, 0.0371] };
-export function stakeValor(estrategia, valor, cuota, b = banca()) {
+/** Importe «base» en la escala de una banca de 400 € (0,5–8 €): mide cuánta ventaja tiene el pick. Menos de 1 € = no se juega. */
+export function importeBase(estrategia, valor, cuota) {
   const [mu, vm] = VENTAJA[estrategia] || [0, 1];
-  if (!(cuota > 1) || !(mu > 0)) return stakeEur(estrategia, b);
+  if (!(cuota > 1) || !(mu > 0)) return stakeEur(estrategia, 400);
   const r = valor > 0 ? Math.min(2.5, Math.max(0.25, valor / vm)) : 1;
-  const kelly = (mu * r) / (cuota - 1), k = b / 400;
-  const x = Math.round((kelly / 0.005687) * 1.4987 * k * 2) / 2;
-  return Math.min(8 * k, Math.max(0.5, x));
+  const x = Math.round((((mu * r) / (cuota - 1)) / 0.005687) * 1.4987 * 2) / 2;
+  return Math.min(8, Math.max(0.5, x));
 }
+/** Horquilla elegida por el usuario (variables APUESTA_MIN / APUESTA_MAX, p. ej. 50 y 100). null si no hay. */
+export function horquilla(env = process.env) {
+  const a = Number(env.APUESTA_MIN), z = Number(env.APUESTA_MAX);
+  return a > 0 && z >= a ? [a, z] : null;
+}
+/** € a apostar: base 1 € → mínimo de la horquilla, base 8 € → máximo (redondeado a 5 €). Sin horquilla: proporcional a la banca. */
+export function deBase(x, b = banca(), h = horquilla()) {
+  if (h) { const [a, z] = h; return Math.round((a + ((Math.min(8, Math.max(1, x)) - 1) / 7) * (z - a)) / 5) * 5; }
+  const k = b / 400; return Math.min(8 * k, Math.max(0.5, Math.round(x * k * 2) / 2));
+}
+export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) { return deBase(importeBase(estrategia, valor, cuota), b, h); }
+/** Importe del directo de la 1ª parte (base 3 € con banca 400). */
+export function stakeDirecto(b = banca(), h = horquilla()) { return deBase(stakeEur('P1T_2GOLES', 400), b, h); }
+/** Banca mínima recomendada para la horquilla (ruina < 2 % en 16 meses según banca_grande.py: 5.000 € para 50-100 €). */
+export function bancaMinima(h = horquilla()) { return h ? Math.round(h[1] * 50 / 500) * 500 : null; }
 export const eur = (x) => `${Number.isInteger(x) ? x : x.toFixed(2).replace('.', ',')} €`;
 /** Directo 1ª parte con 2 goles: cuota mínima para «otro gol antes del descanso» (5 % sobre la justa; estable 2022-24 y 2025-26). */
 export const DIRECTO_1T = [
