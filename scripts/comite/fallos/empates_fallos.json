@@ -1,0 +1,254 @@
+{
+ "comparacion": {
+  "perdidos": {
+   "liga_e": 0.2786,
+   "liga_e3": 0.267,
+   "liga_g": 2.5732,
+   "e_eq": 0.2872,
+   "e6": 0.2812,
+   "goles_eq": 2.4149,
+   "g6": 2.3873,
+   "sot": 7.9949,
+   "dif_forma": 0.6937,
+   "dif_ataque": 0.4587,
+   "h2h_e": 0.2734,
+   "p_menos25": 0.5462,
+   "desequilibrio": 0.2371,
+   "cuota": 3.8297,
+   "valor": 0.015,
+   "clv_pct": 2.1785
+  },
+  "ganados": {
+   "liga_e": 0.2781,
+   "liga_e3": 0.268,
+   "liga_g": 2.571,
+   "e_eq": 0.29,
+   "e6": 0.2862,
+   "goles_eq": 2.381,
+   "g6": 2.4012,
+   "sot": 7.8427,
+   "dif_forma": 0.6613,
+   "dif_ataque": 0.4285,
+   "h2h_e": 0.2933,
+   "p_menos25": 0.5624,
+   "desequilibrio": 0.2212,
+   "cuota": 3.7091,
+   "valor": 0.0136,
+   "clv_pct": 3.0825
+  }
+ },
+ "reglas": [
+  {
+   "regla": "quitar valor > 0.015",
+   "n_tr": 203,
+   "roi_tr": 0.0992,
+   "n_te": 73,
+   "roi_te": -0.0047
+  },
+  {
+   "regla": "quitar dif_forma > 0.833",
+   "n_tr": 212,
+   "roi_tr": 0.0887,
+   "n_te": 78,
+   "roi_te": -0.1778
+  },
+  {
+   "regla": "quitar goles_eq > 2.500",
+   "n_tr": 208,
+   "roi_tr": 0.075,
+   "n_te": 77,
+   "roi_te": -0.1037
+  },
+  {
+   "regla": "quitar desequilibrio < 0.088",
+   "n_tr": 203,
+   "roi_tr": 0.0735,
+   "n_te": 94,
+   "roi_te": 0.0918
+  },
+  {
+   "regla": "quitar p_menos25 < 0.545",
+   "n_tr": 203,
+   "roi_tr": 0.0612,
+   "n_te": 58,
+   "roi_te": -0.0801
+  },
+  {
+   "regla": "quitar h2h_e > 0.333",
+   "n_tr": 227,
+   "roi_tr": 0.053,
+   "n_te": 92,
+   "roi_te": -0.0635
+  },
+  {
+   "regla": "quitar dif_ataque > 0.456",
+   "n_tr": 202,
+   "roi_tr": 0.0456,
+   "n_te": 69,
+   "roi_te": -0.227
+  },
+  {
+   "regla": "quitar h2h_e < 0.167",
+   "n_tr": 248,
+   "roi_tr": 0.0365,
+   "n_te": 89,
+   "roi_te": 0.1245
+  },
+  {
+   "regla": "quitar g6 < 2.167",
+   "n_tr": 204,
+   "roi_tr": 0.0327,
+   "n_te": 91,
+   "roi_te": -0.048
+  },
+  {
+   "regla": "quitar valor < 0.006",
+   "n_tr": 202,
+   "roi_tr": 0.0281,
+   "n_te": 81,
+   "roi_te": -0.1052
+  },
+  {
+   "regla": "quitar liga_e3 > 0.272",
+   "n_tr": 220,
+   "roi_tr": 0.0242,
+   "n_te": 85,
+   "roi_te": -0.1036
+  },
+  {
+   "regla": "quitar liga_g < 2.468",
+   "n_tr": 205,
+   "roi_tr": 0.0203,
+   "n_te": 93,
+   "roi_te": -0.1262
+  },
+  {
+   "regla": "quitar dif_ataque < 0.177",
+   "n_tr": 202,
+   "roi_tr": 0.0198,
+   "n_te": 94,
+   "roi_te": 0.0487
+  },
+  {
+   "regla": "quitar liga_e < 0.259",
+   "n_tr": 205,
+   "roi_tr": 0.0186,
+   "n_te": 81,
+   "roi_te": -0.007
+  },
+  {
+   "regla": "quitar goles_eq < 2.216",
+   "n_tr": 202,
+   "roi_tr": 0.0177,
+   "n_te": 93,
+   "roi_te": -0.2441
+  },
+  {
+   "regla": "quitar sot > 8.347",
+   "n_tr": 205,
+   "roi_tr": 0.0096,
+   "n_te": 90,
+   "roi_te": 0.0757
+  },
+  {
+   "regla": "quitar liga_g > 2.586",
+   "n_tr": 205,
+   "roi_tr": 0.0058,
+   "n_te": 78,
+   "roi_te": -0.0061
+  },
+  {
+   "regla": "quitar cuota > 3.600",
+   "n_tr": 216,
+   "roi_tr": 0.0031,
+   "n_te": 63,
+   "roi_te": -0.1432
+  },
+  {
+   "regla": "quitar liga_e3 < 0.252",
+   "n_tr": 228,
+   "roi_tr": 0.003,
+   "n_te": 90,
+   "roi_te": -0.0662
+  },
+  {
+   "regla": "quitar dif_forma < 0.333",
+   "n_tr": 207,
+   "roi_tr": 0.0015,
+   "n_te": 84,
+   "roi_te": -0.0821
+  },
+  {
+   "regla": "quitar e_eq < 0.250",
+   "n_tr": 215,
+   "roi_tr": -0.0029,
+   "n_te": 73,
+   "roi_te": -0.151
+  },
+  {
+   "regla": "quitar desequilibrio > 0.234",
+   "n_tr": 202,
+   "roi_tr": -0.003,
+   "n_te": 54,
+   "roi_te": -0.1367
+  },
+  {
+   "regla": "quitar cuota < 3.300",
+   "n_tr": 217,
+   "roi_tr": -0.0268,
+   "n_te": 104,
+   "roi_te": 0.0354
+  },
+  {
+   "regla": "quitar g6 > 2.500",
+   "n_tr": 211,
+   "roi_tr": -0.0281,
+   "n_te": 75,
+   "roi_te": -0.2441
+  },
+  {
+   "regla": "quitar p_menos25 > 0.593",
+   "n_tr": 203,
+   "roi_tr": -0.0293,
+   "n_te": 102,
+   "roi_te": 0.027
+  },
+  {
+   "regla": "quitar liga_e > 0.295",
+   "n_tr": 205,
+   "roi_tr": -0.0389,
+   "n_te": 93,
+   "roi_te": -0.0124
+  },
+  {
+   "regla": "quitar e_eq > 0.315",
+   "n_tr": 202,
+   "roi_tr": -0.0475,
+   "n_te": 84,
+   "roi_te": -0.0686
+  },
+  {
+   "regla": "quitar e6 < 0.250",
+   "n_tr": 205,
+   "roi_tr": -0.0601,
+   "n_te": 82,
+   "roi_te": 0.0051
+  },
+  {
+   "regla": "quitar e6 > 0.333",
+   "n_tr": 228,
+   "roi_tr": -0.0639,
+   "n_te": 86,
+   "roi_te": 0.0256
+  },
+  {
+   "regla": "quitar sot < 7.500",
+   "n_tr": 206,
+   "roi_tr": -0.084,
+   "n_te": 78,
+   "roi_te": -0.1964
+  }
+ ],
+ "n_tr": 303,
+ "n_te": 122
+}

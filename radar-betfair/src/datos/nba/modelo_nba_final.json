@@ -52,7 +52,7 @@
  "margen_supuesto": 0.04499999999999993,
  "cuota_supuesta": 1.9138755980861246,
  "top_k_por_dia": 2,
- "ev_minimo_alerta": 0.0,
+ "ev_minimo_alerta": 0.044,
  "cuota_minima_bet365": 1.87,
  "max_mov_ya_producido_pts": 1.0,
  "hiper": {
@@ -222,5 +222,6 @@
    -77.02,
    -5
   ]
- }
+ },
+ "nota_ev_minimo": "Estudio de fallos (dic-2026): con ventaja prevista < 4,4 % los picks perdían; umbral elegido en la 1ª mitad de la prueba ciega y comprobado en la 2ª (+18,9 % frente a +3,1 %)."
 }

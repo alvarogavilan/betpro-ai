@@ -3,7 +3,7 @@ Misma selección definitiva (todo con ventaja, fuera lo que no llega a 1 € en 
 import json, numpy as np, pandas as pd
 src = open("seleccion_diaria.py").read().split("RES, DET = [], {}")[0].replace("S = 2000", "S = 2000")
 exec(src)
-sel, k = POL["10 · Amplia por ventaja, solo importes ≥ 1 €"]; sel = np.asarray(sel, bool)
+sel, k = POL["12 · Política 10 sin NBA de ventaja prevista < 4,4 %"]; sel = np.asarray(sel, bool)
 k = np.where(sel, k, 0.0)
 VAR = {}
 for nombre, f in {

@@ -80,6 +80,10 @@ k8 = POL["8 · Amplia con importe según ventaja"][1]; s8 = POL["8 · Amplia con
 POL["9 · Amplia por ventaja, sin 1X2 ni tenis (casi sin ventaja)"] = (s8 & ~B.estrategia.isin(["F_R", "TENIS_CLV"]).values, k8)
 POL["10 · Amplia por ventaja, solo importes ≥ 1 €"] = (s8 & (k8 >= 1), k8)
 POL["11 · Amplia por ventaja, ≥ 1 € y máx. 6 al día"] = (s8 & (k8 >= 1) & (B.assign(v=B.edge_pick.values * k8).groupby("i").v.rank(ascending=False, method="first").values <= 6), k8)
+# 12: estudio de fallos (scripts/comite/fallos): los NBA perdidos se concentran en ventaja prevista baja. Umbral elegido
+# en la 1ª mitad de la prueba ciega (mediana 0,044) y comprobado en la 2ª: +18,9 % (103 picks) frente a +3,1 % de todos.
+nba_flojo = (B.estrategia.values == "NBA2_K2") & (B.ev.values < 0.044)
+POL["12 · Política 10 sin NBA de ventaja prevista < 4,4 %"] = (s8 & (k8 >= 1) & ~nba_flojo, k8)
 RES, DET = [], {}
 for k, (sel, st) in POL.items():
     o, d = politica(k, sel, st); RES.append(o); DET[k] = d; print({a: (round(b, 1) if isinstance(b, float) else b) for a, b in o.items()})
