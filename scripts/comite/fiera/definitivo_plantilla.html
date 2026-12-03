@@ -1,0 +1,173 @@
+<title>Cálculo definitivo BetPro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; verdict first, then policy table, monthly calendar, daily heat calendar, weekly plan */
+:root{
+  --bg:#f3f5f2; --surface:#fff; --fg:#17201b; --muted:#56635b; --line:#d6ddd7;
+  --accent:#1f6b4a; --accent-soft:#e1efe7; --red:#b03a2e; --red-soft:#f6e1de; --amber:#9a5a00; --amber-soft:#fbefdc;
+  --g1:#cfe8d9; --g2:#8fcaa8; --g3:#3f9a6b; --r1:#f2d3ce; --r2:#e09a90; --r3:#c0473a; --zero:#e6e9e6;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201b; --fg:#e6ece7; --muted:#9aa89f; --line:#2b3630; --accent:#6fcf9f; --accent-soft:#1d3428;
+  --red:#f08a80; --red-soft:#3a1f1c; --amber:#f0b35a; --amber-soft:#352812;
+  --g1:#1f3a2b; --g2:#2f6b4a; --g3:#4fb37f; --r1:#3a2220; --r2:#7a3a32; --r3:#d0584a; --zero:#222b26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201b; --fg:#e6ece7; --muted:#9aa89f; --line:#2b3630; --accent:#6fcf9f; --accent-soft:#1d3428;
+  --red:#f08a80; --red-soft:#3a1f1c; --amber:#f0b35a; --amber-soft:#352812;
+  --g1:#1f3a2b; --g2:#2f6b4a; --g3:#4fb37f; --r1:#3a2220; --r2:#7a3a32; --r3:#d0584a; --zero:#222b26; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:52rem;margin:0 auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:2.4rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.45rem;font-weight:800} h3{font-size:1.05rem;font-weight:600}
+p{margin:0} section{display:grid;gap:.9rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{color:var(--muted);font-size:1.05rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;display:grid;gap:.15rem}
+.kpi b{font-family:var(--display);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.85rem;line-height:1.35}
+.note{background:var(--amber-soft);border-radius:10px;padding:.85rem 1rem}
+.ok{background:var(--accent-soft);border-radius:10px;padding:.85rem 1rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-family:var(--mono);text-align:right} th.n{text-align:right}
+tr.best td{background:var(--accent-soft);font-weight:600}
+td.pol{white-space:normal;min-width:14rem}
+.pos{color:var(--accent)} .neg{color:var(--red)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem;display:grid;gap:.45rem;min-width:0}
+.month header{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.month header b{font-family:var(--display)} .month header span{font-family:var(--mono);font-size:.85rem}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.grid7 i{aspect-ratio:1;border-radius:3px;background:transparent;font-style:normal;font-size:.62rem;display:grid;place-items:center;color:var(--muted);max-width:100%}
+.grid7 i.d{background:var(--zero)}
+.grid7 .h{font-size:.6rem;aspect-ratio:auto;color:var(--muted)}
+.legend{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
+.legend i{width:.9rem;height:.9rem;border-radius:3px;display:inline-block}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
+.plan .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;display:grid;gap:.4rem}
+ul{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+footer{color:var(--muted);font-size:.85rem}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:.8rem">
+  <p class="eyebrow">Comité BetPro · cálculo definitivo · banca 400 €</p>
+  <h1>Cómo acabar en verde el máximo de días</h1>
+  <p class="lead">Hemos comparado 11 formas de elegir las apuestas de cada día, sobre 16 meses de partidos reales que el modelo no había visto, con 2.000 simulaciones que incluyen la duda sobre cuánta ventaja hay de verdad.</p>
+</header>
+
+<section>
+  <h2>El veredicto</h2>
+  <div class="ok"><b id="best"></b></div>
+  <div class="kpis" id="kpis"></div>
+  <p class="note"><b>Lo que la matemática no permite:</b> «verde casi todos los días». Con ventajas reales del 1 al 2,5 % por apuesta, el máximo que hemos encontrado ronda <b>53 de cada 100 días</b> y <b>56 de cada 100 meses</b>. La ganancia se nota en meses y en el año, no en el día. Cualquiera que prometa más días verdes está vendiendo suerte.</p>
+</section>
+
+<section>
+  <h2>Las 11 formas de elegir</h2>
+  <p>Cada fila es una política de selección aplicada a los mismos días. Los importes van en euros con banca de 400 €. «Sin suerte» es lo que se espera al quitar la suerte; «Real a ciegas» es lo que habría salido de verdad en esos 16 meses, con su suerte incluida.</p>
+  <div class="tablewrap"><table id="pol"><thead><tr>
+    <th>Política</th><th class="n">Apuestas/día</th><th class="n">€/día</th><th class="n">Días verdes</th><th class="n">Meses verdes</th><th class="n">Sin suerte €/mes</th><th class="n">Mes malo (1 de 10)</th><th class="n">Prob. ganar 16 meses</th><th class="n">Real a ciegas</th>
+  </tr></thead><tbody></tbody></table></div>
+  <ul>
+    <li><b>Poner un tope de 4 al día empeora todo</b>: menos días verdes (46,5 %) y menos ganancia.</li>
+    <li><b>Lo que más sube los días verdes es el importe según la ventaja</b>: más dinero en las apuestas claras y nada en las que apenas tienen ventaja.</li>
+    <li><b>Quitar las apuestas de menos de 1 €</b>, que son las que casi no tienen ventaja, deja unas 3–4 apuestas por día de juego y da el máximo de días verdes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Calendario mes a mes</h2>
+  <p>Para cada mes del año: ganancia esperada sin suerte, probabilidad de cerrarlo en verde y lo que salió de verdad en la prueba a ciegas. La NBA manda de octubre a mayo; en verano solo queda el directo de fútbol.</p>
+  <div class="tablewrap"><table id="cal"><thead><tr><th>Mes</th><th class="n">Sin suerte</th><th class="n">Prob. verde</th><th class="n">Rango normal (1 de 10 – 9 de 10)</th><th class="n">Real a ciegas</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>Día a día en la prueba a ciegas</h2>
+  <p>Cada cuadro es un día con apuestas: verde si se ganó y rojo si se perdió, más intenso cuanto mayor fue la cantidad. Los días en blanco no tenían ninguna apuesta con ventaja.</p>
+  <div class="legend"><span>Perdido</span><i style="background:var(--r3)"></i><i style="background:var(--r2)"></i><i style="background:var(--r1)"></i><i style="background:var(--zero)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><span>Ganado</span></div>
+  <div class="months" id="months"></div>
+</section>
+
+<section>
+  <h2>Tu semana tipo</h2>
+  <p>Apuestas medias y euros esperados por día de la semana con la política definitiva.</p>
+  <div class="tablewrap"><table id="sem"><thead><tr><th>Día</th><th class="n">Apuestas</th><th class="n">€ esperados</th><th>De dónde salen</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>Qué te llega y cómo, sin pagar nada</h2>
+  <div class="plan">
+    <div class="box"><h3>08:30 · Apuestas de hoy</h3><p>Un solo mensaje con todas las apuestas del día que tienen ventaja y un importe de 1 € o más, ordenadas de mejor a peor. Cada una lleva el camino en Bet365, la cuota mínima y el importe según su ventaja (de 1 a 8 €).</p></div>
+    <div class="box"><h3>NBA sin clave</h3><p>Las líneas salen de ESPN, que es gratis y no tiene límite al mes. Es una base muy cercana a la de Bet365; tú compruebas la cuota exacta. Es el 62 % de la ganancia esperada.</p></div>
+    <div class="box"><h3>Directo 1ª parte</h3><p>Los marcadores de unas 50 ligas se revisan cada 90 segundos. Si un partido va con 2 goles entre los minutos 17 y 26, te llega un aviso con la cuota mínima. Es el 26 % de la ganancia. Arranca en cuanto el repositorio sea público.</p></div>
+  </div>
+</section>
+
+<footer>Datos: prueba a ciegas de agosto de 2025 a noviembre de 2026; 2.000 simulaciones con la duda sobre la ventaja. Script: scripts/comite/fiera/seleccion_diaria.py.</footer>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var e2 = function(x){ return (Math.round(x*100)/100).toFixed(2).replace('.', ','); };
+  var e0 = function(x){ return (x>=0?'+':'') + Math.round(x).toLocaleString('es-ES') + ' €'; };
+  var e1 = function(x){ return (x>=0?'+':'') + (Math.round(x*10)/10).toFixed(1).replace('.', ',') + ' €'; };
+  var pc = function(x){ return (Math.round(x*10)/10).toFixed(1).replace('.', ',') + ' %'; };
+  var el = function(t, c, txt){ var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
+  var best = D.politicas.filter(function(p){ return p.politica === D.definitivo; })[0];
+  document.getElementById('best').textContent = 'Definitiva: «' + D.definitivo.replace(/^\d+ · /, '') + '». Entran todas las apuestas con ventaja, cada una con un importe según cuánta ventaja tiene, y fuera las que no llegan a 1 €.';
+  var K = [[pc(best.dias_verdes), 'de los días con apuestas en verde'], [pc(best.meses_verdes), 'de los meses en verde'],
+           [pc(best.p_ganar_16m), 'de probabilidad de ir ganando a los 16 meses'], [e1(best.esperado_mes), 'al mes de media sin suerte (unos ' + Math.round(best.esperado_mes*12) + ' € al año)'],
+           [e2(best.apuestas_dia).replace(/,?0+$/, ''), 'apuestas por día de juego'], [e0(best.real_total), 'reales en la prueba a ciegas (con suerte incluida)']];
+  var kp = document.getElementById('kpis');
+  K.forEach(function(k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); kp.appendChild(d); });
+  var tb = document.querySelector('#pol tbody');
+  D.politicas.forEach(function(p){
+    var tr = el('tr', p.politica === D.definitivo ? 'best' : null);
+    var cells = [[p.politica.replace(/^\d+ · /, ''), 'pol'], [e2(p.apuestas_dia), 'n'], [e2(p.stake_dia), 'n'], [pc(p.dias_verdes), 'n'], [pc(p.meses_verdes), 'n'],
+                 [e1(p.esperado_mes), 'n'], [e1(p.mes_p10), 'n neg'], [pc(p.p_ganar_16m), 'n'], [e0(p.real_total), 'n']];
+    cells.forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); tb.appendChild(tr);
+  });
+  var MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var cb = document.querySelector('#cal tbody');
+  D.calendario.slice().sort(function(a, b){ return a.mes.slice(5) - b.mes.slice(5) || a.mes.localeCompare(b.mes); })
+   .filter(function(m, i, arr){ return arr.findIndex(function(x){ return x.mes.slice(5) === m.mes.slice(5); }) === i || true; })
+   .forEach(function(m){
+    var tr = el('tr'); var y = m.mes.slice(0,4), mm = +m.mes.slice(5);
+    [[MES[mm-1] + ' ' + y, ''], [e1(m.esperado), 'n'], [m.p_verde + ' %', 'n'], [e1(m.p10) + ' … ' + e1(m.p90), 'n'], [e1(m.real), 'n ' + (m.real >= 0 ? 'pos' : 'neg')]]
+      .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); cb.appendChild(tr);
+  });
+  var col = function(v){ if (v > 15) return 'var(--g3)'; if (v > 5) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v === 0) return 'var(--zero)'; if (v > -5) return 'var(--r1)'; if (v > -15) return 'var(--r2)'; return 'var(--r3)'; };
+  var box = document.getElementById('months');
+  D.calendario.forEach(function(m){
+    var y = +m.mes.slice(0,4), mm = +m.mes.slice(5), card = el('div', 'month'), h = el('header');
+    var tot = 0, verdes = 0, n = 0;
+    var dim = new Date(Date.UTC(y, mm, 0)).getUTCDate(), first = (new Date(Date.UTC(y, mm-1, 1)).getUTCDay() + 6) % 7;
+    var g = el('div', 'grid7'); ['L','M','X','J','V','S','D'].forEach(function(x){ g.appendChild(el('i', 'h', x)); });
+    for (var k = 0; k < first; k++) g.appendChild(el('i'));
+    for (var d = 1; d <= dim; d++){
+      var key = y + '-' + String(mm).padStart(2,'0') + '-' + String(d).padStart(2,'0'), v = D.dias[key], c = el('i', v ? 'd' : null, String(d));
+      if (v){ c.style.background = col(v[0]); c.title = key + ': ' + e1(v[0]); tot += v[0]; n++; if (v[0] > 0) verdes++; if (Math.abs(v[0]) > 5) c.style.color = 'var(--bg)'; }
+      g.appendChild(c);
+    }
+    h.appendChild(el('b', null, MES[mm-1] + ' ' + y)); var s = el('span', tot >= 0 ? 'pos' : 'neg', e1(tot) + ' · ' + verdes + '/' + n + ' días'); h.appendChild(s);
+    card.appendChild(h); card.appendChild(g); box.appendChild(card);
+  });
+  var NOM = {NBA2_K2:'NBA', NBA1:'NBA', P1T_2GOLES:'Directo 1ª parte', GRATIS_EMPATE:'Empates', F_EMPATE:'Empates', ESPORTS_ELO:'eSports', NHL_R1:'NHL', NHL_R2:'NHL', TENIS_CLV:'Tenis', F_AH:'Fútbol hándicap', F_R:'Fútbol 1X2'};
+  var DS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], sb = document.querySelector('#sem tbody');
+  for (var w = 0; w < 7; w++){
+    var x = D.semana[String(w)] || {}, n2 = 0, eu = 0, src = {};
+    Object.keys(x).forEach(function(k){ n2 += x[k][0]; eu += x[k][1]; var nm = NOM[k] || k; src[nm] = (src[nm] || 0) + x[k][1]; });
+    var orden = Object.keys(src).sort(function(a, b){ return src[b] - src[a]; }).filter(function(k){ return src[k] > 0.005; }).slice(0, 3).join(', ');
+    var tr = el('tr'); [[DS[w], ''], [e2(n2), 'n'], [e2(eu) + ' €', 'n'], [orden || '—', '']].forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); sb.appendChild(tr);
+  }
+})();
+</script>

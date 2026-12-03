@@ -168,3 +168,9 @@ test('importe según ventaja: más ventaja y menos cuota → más euros, con top
   assert.equal(stakeValor('GRATIS_EMPATE', 0.001, 5, 400), 0.5);    // mínimo
   assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 800), 9);          // escala con la banca
 });
+
+test('política definitiva: fuera los picks cuyo importe según ventaja no llega a 1 €', async () => {
+  const { elegirMejores } = await import('../../src/resumen.mjs');
+  const r = elegirMejores([], [{ valor: 0.002, cuota: 4.5 }, { valor: 0.03, cuota: 3.3 }], 99, 400);
+  assert.equal(r.empates.length, 1); assert.equal(r.empates[0].valor, 0.03);
+});

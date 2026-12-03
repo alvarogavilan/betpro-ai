@@ -76,6 +76,10 @@ POL = {
   "7 · Amplia: todo lo que tiene ventaja": (B.estrategia.isin(AMPLIA).values, base_st),
   "8 · Amplia con importe según ventaja": (B.estrategia.isin(AMPLIA).values & pos, np.clip(np.round(kelly / kelly[fiera_sel].mean() * fiera_st.mean() * 2) / 2, 0.5, 8) * (kelly > 0)),
 }
+k8 = POL["8 · Amplia con importe según ventaja"][1]; s8 = POL["8 · Amplia con importe según ventaja"][0]
+POL["9 · Amplia por ventaja, sin 1X2 ni tenis (casi sin ventaja)"] = (s8 & ~B.estrategia.isin(["F_R", "TENIS_CLV"]).values, k8)
+POL["10 · Amplia por ventaja, solo importes ≥ 1 €"] = (s8 & (k8 >= 1), k8)
+POL["11 · Amplia por ventaja, ≥ 1 € y máx. 6 al día"] = (s8 & (k8 >= 1) & (B.assign(v=B.edge_pick.values * k8).groupby("i").v.rank(ascending=False, method="first").values <= 6), k8)
 RES, DET = [], {}
 for k, (sel, st) in POL.items():
     o, d = politica(k, sel, st); RES.append(o); DET[k] = d; print({a: (round(b, 1) if isinstance(b, float) else b) for a, b in o.items()})
