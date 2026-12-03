@@ -4,7 +4,7 @@
 // Uso: node src/resumen.mjs buzon.json estado-nba.json <inicioISO>
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stakeEur, eur, banca, DIRECTO_1T } from './plan.mjs';
+import { stakeEur, stakeValor, eur, banca, DIRECTO_1T } from './plan.mjs';
 import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 
@@ -37,25 +37,26 @@ export function bloqueNba(p, i, b = banca()) {
   }
   return `${ICON[i] || `${i + 1}.`} 🏀 <b>NBA</b> · ${horaEspana(p.start_time_utc)} (España)\n<b>${partido}</b>\n` +
     `Bet365 → Baloncesto → NBA → partido → <b>${mercado}</b>\nElige: <b>${elige}</b> (${vale})\n` +
-    `Cuota mínima <b>${c2(CUOTA_MINIMA)}</b> · Importe <b>${eur(stakeEur('NBA2_K2', b))}</b>`;
+    `Cuota mínima <b>${c2(CUOTA_MINIMA)}</b> · Importe <b>${eur(stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b))}</b>`;
 }
 /** Bloque de un empate (pick de picks-gratis). */
 export function bloqueEmpate(p, i, b = banca()) {
   return `${ICON[i] || `${i + 1}.`} ⚽ <b>Empate</b> · ${ukAEspana(p.fecha, p.hora)} (España) · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
     `Bet365 → lupa → «${esc(p.local)}» → <b>Resultado final</b> → <b>X</b>\n` +
-    `Cuota mínima <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · Importe <b>${eur(stakeEur('GRATIS_EMPATE', b))}</b>`;
+    `Cuota mínima <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · Importe <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b))}</b>`;
 }
 
 /** Selección del comité: de todo lo que tiene ventaja, solo las MAX mejores por euros esperados (ventaja × importe). */
-export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 4), b = banca()) {
-  const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeEur('NBA2_K2', b) })),
-    ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeEur('GRATIS_EMPATE', b) }))].sort((x, y) => y.e - x.e);
+export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 99), b = banca()) {
+  // sin tope fijo: entra todo lo que tiene ventaja (el cálculo definitivo da más días y meses verdes así); se ordena por € esperados
+  const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b) })),
+    ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b) }))].sort((x, y) => y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p), descartadas: c.length - top.length };
 }
 
 export function textoResumen({ fecha, nba = [], empates = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
-  const total = nba.length * stakeEur('NBA2_K2', b) + empates.length * stakeEur('GRATIS_EMPATE', b);
+  const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0);
   const l = [`📋 <b>APUESTAS DE HOY</b> · ${fecha} · banca ${eur(b)}`, ''];
   const n = nba.length + empates.length;
   if (n) {
@@ -63,12 +64,12 @@ export function textoResumen({ fecha, nba = [], empates = [], parte = null, avis
     let i = 0;
     for (const p of nba) l.push(bloqueNba(p, i++, b), '');
     for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
-    if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; el comité se queda solo con las mejores.)`, '');
+    if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
     l.push('✔️ Antes de pulsar «Apostar»: cuota ≥ mínima · importe exacto · mercado correcto. Si la cuota está por debajo, <b>sáltala</b>.');
   } else {
     l.push('Hoy <b>no hay apuestas antes del partido</b> con ventaja. No apuestes nada salvo el directo de abajo si se da.');
   }
-  if (sinClaveNba) l.push('', '🏀 NBA apagada: falta la clave BETPRO_ODDS_API_KEY (paso 1 de la guía).');
+  if (sinClaveNba) l.push('', '🏀 NBA con líneas públicas de ESPN (gratis): la cuota exacta compruébala en Bet365.');
   for (const t of avisosNba) l.push('', esc(t));
   l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeEur('P1T_2GOLES', b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
   l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + ' (ligas goleadoras: ' + DIRECTO_1T.map((r) => c2(r.goleadora)).join(' / ') + ')');

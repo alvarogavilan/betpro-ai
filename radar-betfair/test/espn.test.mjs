@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { eventoOddsApi, spreadLocal, enJuego, crearApiEspn } from '../src/espn.mjs';
+import { cuotaMinima, candidatos, textoAviso } from '../src/directo-espn.mjs';
+import { parsearOdds } from '../src/nba-avisos.mjs';
+
+const evNba = { id: '401', date: '2026-12-04T00:30Z', competitions: [{ status: { type: { completed: false } },
+  competitors: [{ homeAway: 'home', score: '0', team: { displayName: 'Boston Celtics', abbreviation: 'BOS' } }, { homeAway: 'away', score: '0', team: { displayName: 'New York Knicks', abbreviation: 'NY' } }],
+  odds: [{ details: 'BOS -5.5', overUnder: 224.5 }] }] };
+
+test('ESPN NBA → formato The Odds API que entiende el modelo', () => {
+  const e = eventoOddsApi(evNba);
+  assert.equal(spreadLocal({ details: 'NY -3' }, evNba.competitions[0].competitors[0], evNba.competitions[0].competitors[1]), 3);
+  const [c] = parsearOdds([e]);
+  assert.equal(c.total, 224.5); assert.equal(c.spread_home, -5.5);
+});
+test('API ESPN simulada: /odds y /scores', async () => {
+  const fin = structuredClone(evNba); fin.competitions[0].status.type.completed = true; fin.competitions[0].competitors[0].score = '110'; fin.competitions[0].competitors[1].score = '101';
+  const f = async (u) => ({ ok: true, json: async () => ({ events: u.includes('20261203') ? [fin] : [evNba] }) });
+  const api = crearApiEspn(f, () => new Date('2026-12-03T10:00:00Z'));
+  const o = await api('/v4/sports/basketball_nba/odds'); assert.equal(o.ok, true); assert.equal(o.data.length, 1);
+  const s = await api('/v4/sports/basketball_nba/scores'); assert.equal(s.data.find((x) => x.completed).scores[0].score, '110');
+});
+test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () => {
+  const ev = (min, gl, gv, per = 1) => ({ id: `x${min}${gl}${gv}${per}`, competitions: [{ status: { period: per, displayClock: `${min}'`, type: { state: 'in' } },
+    competitors: [{ homeAway: 'home', score: String(gl), team: { displayName: 'Ajax' } }, { homeAway: 'away', score: String(gv), team: { displayName: 'PSV' } }] }] });
+  const ps = [enJuego(ev(20, 1, 1), 'ned.1'), enJuego(ev(20, 2, 1), 'ned.1'), enJuego(ev(30, 1, 1), 'ned.1'), enJuego(ev(20, 1, 1, 2), 'ned.1')];
+  const c = candidatos(ps); assert.equal(c.length, 1);
+  assert.equal(cuotaMinima(20, false), 1.85); assert.equal(cuotaMinima(21, false), 1.89); assert.equal(cuotaMinima(30, false), null);
+  assert.match(textoAviso(c[0], 400), /≥ 1,85/); assert.match(textoAviso(c[0], 400), /3 €/);
+  assert.equal(candidatos(ps, { [c[0].id]: 1 }).length, 0);
+});

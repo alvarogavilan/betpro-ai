@@ -10,6 +10,17 @@ export function stakeEur(estrategia, b = banca()) {
   const u = b * 0.005 * (PESOS[estrategia] ?? 0.5);
   return Math.max(0.5, Math.round(u * 2) / 2);
 }
+/** Importe según la ventaja del pick (política definitiva del comité: «amplia con importe según ventaja», Kelly fraccional).
+ *  ventaja = ventaja a posteriori de la estrategia × (valor del pick / valor medio de la estrategia); importe ∝ ventaja / (cuota − 1). */
+export const VENTAJA = { NBA2_K2: [0.0158, 0.0314], GRATIS_EMPATE: [0.012, 0.0161], P1T_2GOLES: [0.010, 0.0456], NBA1: [0.012, 0.0371] };
+export function stakeValor(estrategia, valor, cuota, b = banca()) {
+  const [mu, vm] = VENTAJA[estrategia] || [0, 1];
+  if (!(cuota > 1) || !(mu > 0)) return stakeEur(estrategia, b);
+  const r = valor > 0 ? Math.min(2.5, Math.max(0.25, valor / vm)) : 1;
+  const kelly = (mu * r) / (cuota - 1), k = b / 400;
+  const x = Math.round((kelly / 0.005687) * 1.4987 * k * 2) / 2;
+  return Math.min(8 * k, Math.max(0.5, x));
+}
 export const eur = (x) => `${Number.isInteger(x) ? x : x.toFixed(2).replace('.', ',')} €`;
 /** Directo 1ª parte con 2 goles: cuota mínima para «otro gol antes del descanso» (5 % sobre la justa; estable 2022-24 y 2025-26). */
 export const DIRECTO_1T = [
