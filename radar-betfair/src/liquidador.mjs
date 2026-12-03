@@ -109,7 +109,7 @@ export function textoResultado(r) {
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
     `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(r.cuota)}`;
 }
-export function textoDia(dia, recs, mes = []) {
+export function textoDia(dia, recs, mes = [], total = []) {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
   const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}`, ''];
   if (dia === ARRANQUE) l.push('<i>El libro de resultados empezó hoy por la tarde: los picks de la mañana no están incluidos.</i>', '');
@@ -131,9 +131,35 @@ export function textoDia(dia, recs, mes = []) {
   const cm = mes.filter((r) => r.estado !== 'pendiente');
   if (cm.length) {
     const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => r.estado === 'ganada').length;
-    l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %`);
+    l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas${am ? ` · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %` : ''}`);
+  }
+  const ct = total.filter((r) => r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula');
+  if (ct.length > cm.length) {
+    const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => r.estado === 'ganada').length;
+    l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
   }
   l.push('', '<i>Cálculo a la cuota mínima de cada pick. Si te dieron más, ganaste algo más: apúntalo en la app (Mis apuestas).</i>');
+  return l.join('\n');
+}
+
+// ------------------------------------------------------------------ historial público (README de la rama registro-picks)
+const md = (x) => String(x ?? '').replace(/\|/g, '/').replace(/[\r\n]+/g, ' ');
+const eur = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(2).replace('.', ',')} €`;
+/** Tabla con todos los picks enviados y su resultado, el balance por tipo y por mes. Sirve de prueba pública y comprobable. */
+export function libroMd(recs, ahora = new Date()) {
+  const cer = recs.filter((r) => ['ganada', 'perdida', 'nula'].includes(r.estado));
+  const tot = (xs) => { const b = xs.reduce((s, r) => s + beneficio(r), 0), a = xs.reduce((s, r) => s + r.importe, 0), g = xs.filter((r) => r.estado === 'ganada').length;
+    return `${xs.length} | ${g} | ${xs.filter((r) => r.estado === 'perdida').length} | ${Math.round(a)} € | ${eur(b)} | ${a ? (100 * b / a).toFixed(1).replace('.', ',') : '0'} %`; };
+  const l = ['# Libro de picks', '', `Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: ${ahora.toISOString().slice(0, 16).replace('T', ' ')} UTC.`, '',
+    '## Balance', '', '| | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |', '|---|---|---|---|---|---|---|', `| **Total** | ${tot(cer)} |`];
+  for (const t of [...new Set(cer.map((r) => r.tipo))].sort()) l.push(`| ${md(t)} | ${tot(cer.filter((r) => r.tipo === t))} |`);
+  for (const m of [...new Set(cer.map((r) => diaMadrid(r.enviado).slice(0, 7)))].sort().reverse()) l.push(`| ${m} | ${tot(cer.filter((r) => diaMadrid(r.enviado).startsWith(m)))} |`);
+  l.push('', '## Picks', '', '| Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |', '|---|---|---|---|---|---|---|---|');
+  let acum = 0;
+  const filas = [...recs].filter((r) => r.estado !== 'sin_resultado').sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)))
+    .map((r) => { acum += beneficio(r); const est = { ganada: '✅', perdida: '❌', nula: '↩️' }[r.estado] || '⏳';
+      return `| ${diaMadrid(r.enviado)} | ${md(r.tipo)} | ${md(r.partido)} | ${md(r.seleccion)} | ${c2(r.cuota)} | ${Math.round(r.importe)} € | ${est} ${md(r.marcador || '')} | ${r.estado === 'pendiente' ? '' : eur(beneficio(r))} |`; });
+  l.push(...filas.reverse(), '');
   return l.join('\n');
 }
 
@@ -148,13 +174,14 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
     if (!res) { if (ahora - ini > 4 * 86400000) { r.estado = 'sin_resultado'; guardar(r); } continue; }
     Object.assign(r, res, { liquidado: ahora.toISOString() }); nuevos.push(r);
   }
-  // un mensaje por pick (si hay muchos a la vez, se juntan para no saturar)
-  if (nuevos.length) {
-    const texto = nuevos.map(textoResultado).join('\n\n');
-    for (const t of trocear(texto)) if (!(await enviar(t))) { log('liquidador: Telegram no respondió; se reintentará'); return { liquidados: 0, resumen: false }; }
-    for (const r of nuevos) { r.avisado = ahora.toISOString(); guardar(r); }
-    log(`liquidador: ${nuevos.length} resultados enviados`);
+  // un mensaje por pick; cada uno se guarda en cuanto llega (si Telegram falla a mitad, los que faltan se reintentan sin repetir los ya enviados)
+  const avisados = [];
+  for (const r of nuevos) {
+    if (!(await enviar(textoResultado(r)))) { log('liquidador: Telegram no respondió; se reintentará'); break; }
+    r.avisado = ahora.toISOString(); guardar(r); avisados.push(r);
   }
+  if (avisados.length) log(`liquidador: ${avisados.length} resultados enviados`);
+  if (avisados.length < nuevos.length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
   // resumen del día: a partir de las 23:45, o de madrugada si el de ayer no salió
   let resumen = false;
   const hoy = diaMadrid(ahora), min = horaMadrid(ahora);
@@ -163,11 +190,14 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   if (dia && !fs.existsSync(fr)) {
     const delDia = leer(dir, 40).filter((r) => diaMadrid(r.enviado) === dia && r.estado !== 'sin_resultado');
     const delMes = leer(dir, 40).filter((r) => diaMadrid(r.enviado).slice(0, 7) === dia.slice(0, 7) && diaMadrid(r.enviado) <= dia);
-    const t = textoDia(dia, delDia, delMes);
+    const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia));
     let ok = true; for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
     if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length }) + '\n'); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
   }
-  if (nuevos.length || resumen) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`);
+  if (nuevos.length || resumen) {
+    try { fs.writeFileSync(path.join(dir, 'README.md'), libroMd(leer(dir), ahora)); } catch (e) { log(`liquidador: README no actualizado (${e.message})`); }
+    sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`);
+  }
   return { liquidados: nuevos.length, resumen };
 }
 

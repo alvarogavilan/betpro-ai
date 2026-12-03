@@ -64,3 +64,13 @@ test('textos: resultado y día sin picks', () => {
   assert.match(textoResultado({ tipo: 'empate', estado: 'perdida', partido: 'A – B', seleccion: 'Empate (X)', marcador: '2-1', detalle: '', importe: 100, cuota: 3.4 }), /PERDIDA[\s\S]*−100 €/);
   assert.match(textoDia('2026-12-04', []), /no se mandó ningún pick/);
 });
+
+test('libroMd: balance total, por tipo y tabla de picks', async () => {
+  const { libroMd } = await import('../src/liquidador.mjs');
+  const base = { enviado: '2026-12-03T17:00:00Z', importe: 100, cuota: 2, partido: 'A – B', seleccion: 'Empate (X)' };
+  const t = libroMd([{ ...base, id: 1, tipo: 'empate', estado: 'ganada', marcador: '1-1' }, { ...base, id: 2, tipo: 'nba', estado: 'perdida', marcador: '100-90' },
+    { ...base, id: 3, tipo: 'directo', estado: 'pendiente' }], new Date('2026-12-04T00:00:00Z'));
+  assert.match(t, /\| \*\*Total\*\* \| 2 \| 1 \| 1 \| 200 € \| 0,00 € \| 0,0 % \|/);
+  assert.match(t, /\| empate \| 1 \| 1 \| 0 \| 100 € \| \+100,00 €/);
+  assert.match(t, /⏳/);
+});
