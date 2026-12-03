@@ -153,4 +153,7 @@ async function main() {
   if (st.hist.length > 500) st.hist = st.hist.slice(-500);
   fs.writeFileSync(file, JSON.stringify(st));
 }
-if (process.argv[1] && process.argv[1].endsWith('empates.mjs')) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+if (process.argv[1] && process.argv[1].endsWith('empates.mjs')) main().catch((e) => {
+  if (/suspend/i.test(e.message)) { console.log('API-Football suspendida: piloto en pausa (los empates van por picks-gratis)'); return; }
+  console.error(e.message); process.exitCode = 1;
+});

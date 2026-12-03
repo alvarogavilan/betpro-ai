@@ -235,4 +235,8 @@ async function main() {
   for (const [k, v] of Object.entries(vig)) if (v.desde < limite) delete vig[k];
   fs.writeFileSync(fileSent, JSON.stringify(enviados));
 }
-if (process.argv[1] && process.argv[1].endsWith('alertas-directo.mjs')) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+if (process.argv[1] && process.argv[1].endsWith('alertas-directo.mjs')) main().catch((e) => {
+  // API-Football suspendida: este flujo está en modo registro (sin avisos), así que no es un fallo que deba alarmar
+  if (/suspend/i.test(e.message) && process.env.SOLO_REGISTRO === '1') { console.log('API-Football suspendida: registro en pausa (los avisos van por ESPN en directo-futbol.yml)'); return; }
+  console.error(e.message); process.exitCode = 1;
+});
