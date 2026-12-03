@@ -34,9 +34,9 @@ export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fet
   const lim = Date.parse(desde), partidos = [];
   for (const [j, s] of Object.entries(SERIES)) {
     let n = 0;
-    for (let off = 0; off < 60000; off += 500) {
+    for (let off = 0; off < 60000; off += 100) {
       let evs;
-      try { evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=true&limit=500&offset=${off}&order=startDate&ascending=false`); }
+      try { evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=true&limit=100&offset=${off}&order=startDate&ascending=false`); }
       catch (e) { log(`${j} offset ${off}: ${e.message}`); break; }
       let viejos = 0;
       for (const ev of evs) {
@@ -46,7 +46,7 @@ export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fet
         const tok = arr(m?.clobTokenIds); if (tok.length !== 2) continue;
         partidos.push({ ...p, tok: tok[0], volumen: Number(m.volumeNum ?? m.volume) || null }); n++;
       }
-      if (evs.length < 500 || viejos === evs.length) break;
+      if (!evs.length || viejos === evs.length) break;   // la API da como mucho 100 por página
     }
     log(`${j}: ${n} partidos cerrados con resultado desde ${desde}`);
   }

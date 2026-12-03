@@ -106,21 +106,22 @@ async function json(fetchFn, url) {
 export async function abiertos(fetchFn = globalThis.fetch) {
   const out = [], errores = [];
   for (const [j, s] of Object.entries(SERIES)) {
-    try { for (const ev of await json(fetchFn, `${API}/events?series_id=${s}&closed=false&limit=500`)) { const p = partido(ev, j); if (p) out.push(p); } }
+    // la API da como mucho 100 eventos por página
+    try { for (let off = 0; off < 2000; off += 100) { const evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=false&limit=100&offset=${off}`); for (const ev of evs) { const p = partido(ev, j); if (p) out.push(p); } if (evs.length < 100) break; } }
     catch (e) { errores.push(`${j}: ${e.message}`); }
   }
   return { partidos: out, errores };
 }
 /** Resultados nuevos (desde `desde`, ms) para actualizar el Elo. */
-export async function cerrados(desde, fetchFn = globalThis.fetch, paginas = 12) {
+export async function cerrados(desde, fetchFn = globalThis.fetch, paginas = 60) {
   const out = [], errores = [];
   for (const [j, s] of Object.entries(SERIES)) {
     try {
       for (let pg = 0; pg < paginas; pg++) {
-        const evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=true&limit=500&offset=${500 * pg}&order=endDate&ascending=false`);
+        const evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=true&limit=100&offset=${100 * pg}&order=endDate&ascending=false`);
         let viejo = false;
         for (const ev of evs) { const p = partido(ev, j); if (!p) continue; if (p.inicio < desde) { viejo = true; continue; } if (p.ganador != null) out.push(p); }
-        if (viejo || evs.length < 500) break;
+        if (viejo || evs.length < 100) break;
       }
     } catch (e) { errores.push(`${j}: ${e.message}`); }
   }
