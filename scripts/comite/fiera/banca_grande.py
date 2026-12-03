@@ -14,7 +14,7 @@ for nombre, f in {
 }.items():
     VAR[nombre] = f(k)
 orden = np.argsort(B.i.values, kind="stable"); iv = B.i.values[orden]
-res = []
+res = []; CALS = {}
 for nombre, st in VAR.items():
     st = st[orden]; selo = st > 0; cu = B.cuota.values[orden]; Wo = WIN[:, orden]
     pnl = np.where(Wo, cu - 1, -1.0) * st[None, :]
@@ -35,13 +35,14 @@ for nombre, st in VAR.items():
                         apuesta_media=float(st[selo].mean()), apuestas_dia=float(selo.sum() / act.sum()), dinero_dia=float(apuesta_dia[act].mean()),
                         bache_p50=float(np.median((np.maximum.accumulate(np.cumsum(day, 1), 1) - np.cumsum(day, 1)).max(1))),
                         bache_p90=float(np.percentile((np.maximum.accumulate(np.cumsum(day, 1), 1) - np.cumsum(day, 1)).max(1), 90))))
-    if nombre.startswith("escala"):
+    if nombre.startswith("escala") or nombre.startswith("plano 100"):
         real = np.bincount(iv, B.pnl.values[orden] * st, D)
         CAL = [dict(mes=str(m), esperado=round(float(np.median(Mm[:, j]))), media=round(float(Mm[:, j].mean())), p_verde=round(100 * float((Mm[:, j] > 0).mean())),
                     p10=round(float(np.percentile(Mm[:, j], 10))), p90=round(float(np.percentile(Mm[:, j], 90))), real=round(float(np.bincount(mi, real, NM)[j]))) for j, m in enumerate(MU)]
         DIAS = {str(dias[i].date()): [round(float(real[i])), round(100 * float((day[:, i] > 0).mean()))] for i in range(D) if act[i]}
         REAL = dict(total=float(real.sum()), dias_verdes=100 * float((real[act] > 0).mean()), meses_verdes=int((np.bincount(mi, real, NM) > 0).sum()),
                     peor_dia=float(real.min()), mejor_dia=float(real.max()), peor_mes=float(np.bincount(mi, real, NM).min()))
+        CALS["escala" if nombre.startswith("escala") else "plano100"] = dict(calendario=CAL, dias=DIAS, real=REAL)
 R = pd.DataFrame(res); pd.set_option("display.width", 260); print(R.round(1).to_string())
-json.dump(dict(tabla=R.round(1).to_dict("records"), calendario=CAL, dias=DIAS, real=REAL), open("banca_grande.json", "w"), ensure_ascii=False)
+json.dump(dict(tabla=R.round(1).to_dict("records"), **CALS["escala"], variantes=CALS), open("banca_grande.json", "w"), ensure_ascii=False)
 print(REAL); print(pd.DataFrame(CAL).to_string())

@@ -64,6 +64,9 @@ tr.best td{background:var(--accent-soft);font-weight:600}
 .legend{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
 .legend i{width:.9rem;height:.9rem;border-radius:3px;display:inline-block}
 .time{display:grid;grid-template-columns:4.4rem 1fr;gap:.4rem .9rem} .time dt{font-family:var(--mono);color:var(--accent)} .time dd{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:3px;justify-self:start}
+.seg button{font:600 .9rem var(--body);border:0;border-radius:999px;padding:.45rem .9rem;background:transparent;color:var(--muted);cursor:pointer;min-height:2.4rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .msg{font-family:var(--mono);font-size:.8rem;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:.8rem .9rem;white-space:pre-wrap;overflow-x:auto}
 footer{color:var(--muted);font-size:.85rem}
 </style>
@@ -76,7 +79,7 @@ footer{color:var(--muted);font-size:.85rem}
 </header>
 
 <section>
-  <div class="stop"><b>Antes de nada, el dinero.</b> Con apuestas de 50 a 100 € necesitas tener apartados <b>al menos 5.000 €</b> solo para esto. Con 400 € te quedarías sin dinero en 92 de cada 100 casos, aunque el método gane a la larga: las rachas malas normales llegan a −2.000 €. Lo tienes calculado en el paso 6.</div>
+  <div class="stop"><b>Antes de nada, el dinero.</b> Con 100 € fijos por apuesta necesitas tener apartados <b>al menos 10.000 €</b> solo para esto (con 50 a 100 €, al menos 5.000 €). Con menos, una racha mala normal (−2.000 a −3.300 €) te puede dejar sin dinero aunque el método gane a la larga. Lo tienes calculado en el paso 6.</div>
 </section>
 
 <section>
@@ -164,27 +167,28 @@ Cuota mínima 1,87 · Importe 80 €</div>
 </section>
 
 <section>
-  <h2><span class="n">6</span>Las cuentas con 50 a 100 € por apuesta</h2>
-  <p>He comparado 4 maneras de repartir apuestas de 50 a 100 €, sobre 16 meses de partidos reales que el modelo no había visto y con 2.000 simulaciones. La mejor es <b>la escala por ventaja</b>: 50 € en las apuestas con menos ventaja y hasta 100 € en las más claras.</p>
+  <h2><span class="n">6</span>Las cuentas según tu importe</h2>
+  <div class="seg" role="group" aria-label="Importe por apuesta"><button type="button" data-v="plano100" aria-pressed="true">100 € fijos</button><button type="button" data-v="escala" aria-pressed="false">De 50 a 100 €</button></div>
+  <p>He comparado 4 maneras de repartir apuestas de 50 a 100 €, sobre 16 meses de partidos reales que el modelo no había visto y con 2.000 simulaciones. Elige arriba tu importe y todo lo de abajo (cuentas, banca, calendario y días) se recalcula. Con <b>100 € fijos</b> se gana más al mes, pero los baches son más grandes y hace falta más banca.</p>
   <div class="kpis" id="kpis"></div>
   <h3>¿Cuánta banca hace falta?</h3>
   <p>Probabilidad de quedarte sin dinero en 16 meses según con cuánto empieces:</p>
   <div class="bars" id="ruina"></div>
-  <h3>Las 4 maneras comparadas (con banca de 5.000 €)</h3>
+  <h3>Las 4 maneras comparadas (con banca de 10.000 €)</h3>
   <div class="tablewrap"><table id="var"><thead><tr><th>Importes</th><th class="n">Media</th><th class="n">Días verdes</th><th class="n">Meses verdes</th><th class="n">€/mes</th><th class="n">Ruina</th></tr></thead><tbody></tbody></table></div>
   <div class="note"><b>Qué no se puede:</b> verde casi todos los días. Con ventajas reales del 1 al 2,5 %, el máximo encontrado ronda 53 de cada 100 días y 55 de cada 100 meses. La ganancia está en el año.</div>
 </section>
 
 <section>
   <h2><span class="n">7</span>Calendario de los próximos 12 meses</h2>
-  <p>Lo que se espera ganar cada mes con 50 a 100 € por apuesta, y la probabilidad de cerrarlo en verde. La NBA manda de octubre a mayo; en verano casi solo hay directo de fútbol y se gana poco.</p>
-  <div class="tablewrap"><table id="prox"><thead><tr><th>Mes</th><th class="n">Ganancia media</th><th class="n">Prob. verde</th><th class="n">Mes malo (1 de 10)</th><th class="n">Mes bueno (1 de 10)</th></tr></thead><tbody></tbody></table></div>
+  <p>Lo que se espera ganar cada mes con <span class="vtxt">100 € fijos</span>, y la probabilidad de cerrarlo en verde. La NBA manda de octubre a mayo; en verano casi solo hay directo de fútbol y se gana poco.</p>
+  <div class="tablewrap"><table id="prox"><thead><tr><th>Mes</th><th class="n">Ganancia media</th><th class="n">Prob. verde</th><th class="n">Mes malo (1 de 10)</th><th class="n">Mes bueno (1 de 10)</th></tr></thead><tbody id="proxb"></tbody></table></div>
   <p id="anual"></p>
 </section>
 
 <section>
   <h2><span class="n">8</span>Así habría ido de verdad, día a día</h2>
-  <p>Prueba a ciegas de agosto de 2025 a noviembre de 2026 con 50 a 100 € por apuesta. Es dinero real que habría salido, con su suerte incluida.</p>
+  <p>Prueba a ciegas de agosto de 2025 a noviembre de 2026 con <span class="vtxt">100 € fijos</span> por apuesta. Es dinero real que habría salido, con su suerte incluida.</p>
   <div class="kpis" id="real"></div>
   <div class="legend"><span>Perdido</span><i style="background:var(--r3)"></i><i style="background:var(--r2)"></i><i style="background:var(--r1)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><span>Ganado</span></div>
   <div class="months" id="months"></div>
@@ -195,7 +199,7 @@ Cuota mínima 1,87 · Importe 80 €</div>
   <p>Es un método con una ventaja pequeña y real, no dinero seguro. Apuesta solo dinero que puedas perder entero. Si notas que te cuesta parar o que apuestas para recuperar, para y pide ayuda en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>. Solo mayores de 18 años.</p>
 </section>
 
-<footer>Cálculos: scripts/comite/fiera/seleccion_diaria.py y banca_grande.py. Actualizado el 3 de diciembre de 2026.</footer>
+<footer>Cálculos: scripts/comite/fiera/seleccion_diaria.py y banca_grande.py. Actualizado el 3 de diciembre de 2026 (100 € fijos, esports y fichas de análisis).</footer>
 </div>
 
 <script id="data" type="application/json">/*DATA*/</script>
@@ -209,54 +213,64 @@ Cuota mínima 1,87 · Importe 80 €</div>
   var el = function(t, c, x){ var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
   var eu = function(x){ return (x >= 0 ? '+' : '−') + Math.abs(Math.round(x)).toLocaleString('es-ES') + ' €'; };
   var pc = function(x){ return (Math.round(x*10)/10).toFixed(1).replace('.', ',') + ' %'; };
-  var esc = D.tabla.filter(function(r){ return r.importes.indexOf('escala') === 0; });
-  var b5 = esc.filter(function(r){ return r.banca === 5000; })[0];
-  [[eu(b5.esperado_mes), 'de ganancia media al mes (unos ' + Math.round(b5.esperado_mes*12).toLocaleString('es-ES') + ' € al año)'],
-   [pc(b5.dias_verdes), 'de los días con apuestas en verde'], [pc(b5.meses_verdes), 'de los meses en verde'],
-   [pc(b5.p_ganar), 'de probabilidad de ir ganando a los 16 meses'], [Math.round(b5.apuesta_media) + ' €', 'apuesta media · ' + b5.apuestas_dia.toFixed(1).replace('.', ',') + ' apuestas por día de juego'],
-   [eu(-b5.bache_p50), 'bache normal desde el mejor momento (1 de cada 10 veces llega a ' + eu(-b5.bache_p90) + ')']]
-  .forEach(function(k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); document.getElementById('kpis').appendChild(d); });
-  var rb = document.getElementById('ruina');
-  esc.forEach(function(r){
-    var row = el('div', 'bar'); row.appendChild(el('span', null, r.banca.toLocaleString('es-ES') + ' €'));
-    var t = el('div', 't'), i = el('i'); i.style.width = Math.max(r.ruina, 0.5) + '%'; if (r.ruina > 10) i.style.background = 'var(--red)'; t.appendChild(i); row.appendChild(t);
-    row.appendChild(el('span', 'v ' + (r.ruina > 10 ? 'neg' : 'pos'), pc(r.ruina))); rb.appendChild(row);
-  });
+  var clear = function(id){ var n = document.getElementById(id); while (n.firstChild) n.removeChild(n.firstChild); return n; };
+  var kpi = function(box, k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); box.appendChild(d); };
+  var PREF = {plano100: 'plano 100', escala: 'escala'}, BREF = {plano100: 10000, escala: 5000}, NOMB = {plano100: '100 € fijos', escala: '50 a 100 €'};
   var NOMV = {'escala': 'Escala por ventaja (50 → 100 €)', 'plano 50': 'Siempre 50 €', 'plano 100': 'Siempre 100 €', 'proporcional': 'Proporcional (12,5 → 100 €)'};
+  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var col = function(v, k){ if (v > 150*k) return 'var(--g3)'; if (v > 50*k) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v > -50*k) return 'var(--r1)'; if (v > -150*k) return 'var(--r2)'; return 'var(--r3)'; };
+  function render(v){
+    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+    document.querySelectorAll('.vtxt').forEach(function(n){ n.textContent = NOMB[v]; });
+    var rows = D.tabla.filter(function(r){ return r.importes.indexOf(PREF[v]) === 0; });
+    var b0 = rows.filter(function(r){ return r.banca === BREF[v]; })[0], V = D.variantes[v];
+    var kb = clear('kpis');
+    [[eu(b0.esperado_mes), 'de ganancia media al mes (unos ' + Math.round(b0.esperado_mes*12).toLocaleString('es-ES') + ' € al año)'],
+     [pc(b0.dias_verdes), 'de los días con apuestas en verde'], [pc(b0.meses_verdes), 'de los meses en verde'],
+     [pc(b0.p_ganar), 'de probabilidad de ir ganando a los 16 meses'], [Math.round(b0.apuesta_media) + ' €', 'apuesta media · ' + b0.apuestas_dia.toFixed(1).replace('.', ',') + ' apuestas por día de juego'],
+     [eu(-b0.bache_p50), 'bache normal desde el mejor momento (1 de cada 10 veces llega a ' + eu(-b0.bache_p90) + ')']].forEach(function(k){ kpi(kb, k); });
+    var rb = clear('ruina');
+    rows.forEach(function(r){
+      var row = el('div', 'bar'); row.appendChild(el('span', null, r.banca.toLocaleString('es-ES') + ' €'));
+      var t = el('div', 't'), i = el('i'); i.style.width = Math.max(r.ruina, 0.5) + '%'; if (r.ruina > 10) i.style.background = 'var(--red)'; t.appendChild(i); row.appendChild(t);
+      row.appendChild(el('span', 'v ' + (r.ruina > 10 ? 'neg' : 'pos'), pc(r.ruina))); rb.appendChild(row);
+    });
+    var porMes = {}; V.calendario.forEach(function(c){ var m = +c.mes.slice(5); (porMes[m] = porMes[m] || []).push(c); });
+    var avg = function(a, f){ return a.reduce(function(s, x){ return s + x[f]; }, 0) / a.length; };
+    var pb = clear('proxb'), total = 0;
+    for (var k = 0; k < 12; k++){
+      var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = porMes[m], med = avg(a, 'media'); total += med;
+      var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med), 'n ' + (med >= 0 ? 'pos' : 'neg')], [Math.round(avg(a, 'p_verde')) + ' %', 'n'], [eu(avg(a, 'p10')), 'n neg'], [eu(avg(a, 'p90')), 'n pos']]
+        .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); pb.appendChild(tr);
+    }
+    document.getElementById('anual').textContent = 'En total, de diciembre de 2026 a noviembre de 2027: unos ' + eu(total) + ' de media con ' + NOMB[v] + '. Un año normal puede quedar bastante por encima o por debajo: lo que cuenta es mantener el método muchos meses. Los esports no están sumados aquí: llevan solo un mes de prueba y se medirán en vivo.';
+    var R = V.real, rk = clear('real');
+    [[eu(R.total), 'ganados en los 16 meses de la prueba'], [pc(R.dias_verdes), 'de días en verde'], [R.meses_verdes + ' de 16', 'meses en verde'], [eu(R.peor_mes), 'el peor mes'], [eu(R.peor_dia), 'el peor día'], [eu(R.mejor_dia), 'el mejor día']].forEach(function(k){ kpi(rk, k); });
+    var box = clear('months'), esc = v === 'plano100' ? 1.5 : 1;
+    V.calendario.forEach(function(c){
+      var yy = +c.mes.slice(0,4), mm = +c.mes.slice(5), card = el('div', 'month'), h = el('header'), tot = 0, w = 0, n = 0;
+      var dim = new Date(Date.UTC(yy, mm, 0)).getUTCDate(), first = (new Date(Date.UTC(yy, mm-1, 1)).getUTCDay() + 6) % 7, g = el('div', 'grid7');
+      ['L','M','X','J','V','S','D'].forEach(function(x){ g.appendChild(el('i', 'h', x)); });
+      for (var q = 0; q < first; q++) g.appendChild(el('i'));
+      for (var d = 1; d <= dim; d++){
+        var key = yy + '-' + String(mm).padStart(2,'0') + '-' + String(d).padStart(2,'0'), x = V.dias[key], cell = el('i', x ? 'd' : null, String(d));
+        if (x){ cell.style.background = col(x[0], esc); cell.title = key + ': ' + eu(x[0]); tot += x[0]; n++; if (x[0] > 0) w++; if (Math.abs(x[0]) > 50*esc) cell.style.color = 'var(--bg)'; }
+        g.appendChild(cell);
+      }
+      h.appendChild(el('b', null, MC[mm-1] + ' ' + yy)); h.appendChild(el('span', tot >= 0 ? 'pos' : 'neg', eu(tot) + ' · ' + w + '/' + n + ' días'));
+      card.appendChild(h); card.appendChild(g); box.appendChild(card);
+    });
+    try{ localStorage.setItem('plan-importe', v); }catch(e){}
+  }
   var tb = document.querySelector('#var tbody');
-  D.tabla.filter(function(r){ return r.banca === 5000; }).forEach(function(r){
+  D.tabla.filter(function(r){ return r.banca === 10000; }).forEach(function(r){
     var k = Object.keys(NOMV).filter(function(x){ return r.importes.indexOf(x) === 0; })[0];
-    var tr = el('tr', k === 'escala' ? 'best' : null);
+    var tr = el('tr', k === 'plano 100' ? 'best' : null);
     [[NOMV[k], ''], [Math.round(r.apuesta_media) + ' €', 'n'], [pc(r.dias_verdes), 'n'], [pc(r.meses_verdes), 'n'], [eu(r.esperado_mes), 'n'], [pc(r.ruina), 'n']]
       .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); tb.appendChild(tr);
   });
-  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  var porMes = {}; D.calendario.forEach(function(c){ var m = +c.mes.slice(5); (porMes[m] = porMes[m] || []).push(c); });
-  var avg = function(a, f){ return a.reduce(function(s, x){ return s + x[f]; }, 0) / a.length; };
-  var pb = document.querySelector('#prox tbody'), total = 0;
-  for (var k = 0; k < 12; k++){
-    var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = porMes[m], med = avg(a, 'media'); total += med;
-    var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med), 'n ' + (med >= 0 ? 'pos' : 'neg')], [Math.round(avg(a, 'p_verde')) + ' %', 'n'], [eu(avg(a, 'p10')), 'n neg'], [eu(avg(a, 'p90')), 'n pos']]
-      .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); pb.appendChild(tr);
-  }
-  document.getElementById('anual').textContent = 'En total, de diciembre de 2026 a noviembre de 2027: unos ' + eu(total) + ' de media. Un año normal puede quedar bastante por encima o por debajo: lo que cuenta es mantener el método muchos meses.';
-  var R = D.real;
-  [[eu(R.total), 'ganados en los 16 meses de la prueba'], [pc(R.dias_verdes), 'de días en verde'], [R.meses_verdes + ' de 16', 'meses en verde'], [eu(R.peor_mes), 'el peor mes'], [eu(R.peor_dia), 'el peor día'], [eu(R.mejor_dia), 'el mejor día']]
-    .forEach(function(k){ var d = el('div', 'kpi'); d.appendChild(el('b', null, k[0])); d.appendChild(el('span', null, k[1])); document.getElementById('real').appendChild(d); });
-  var col = function(v){ if (v > 150) return 'var(--g3)'; if (v > 50) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v > -50) return 'var(--r1)'; if (v > -150) return 'var(--r2)'; return 'var(--r3)'; };
-  var box = document.getElementById('months'), MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  D.calendario.forEach(function(c){
-    var y = +c.mes.slice(0,4), mm = +c.mes.slice(5), card = el('div', 'month'), h = el('header'), tot = 0, v = 0, n = 0;
-    var dim = new Date(Date.UTC(y, mm, 0)).getUTCDate(), first = (new Date(Date.UTC(y, mm-1, 1)).getUTCDay() + 6) % 7, g = el('div', 'grid7');
-    ['L','M','X','J','V','S','D'].forEach(function(x){ g.appendChild(el('i', 'h', x)); });
-    for (var q = 0; q < first; q++) g.appendChild(el('i'));
-    for (var d = 1; d <= dim; d++){
-      var key = y + '-' + String(mm).padStart(2,'0') + '-' + String(d).padStart(2,'0'), x = D.dias[key], cell = el('i', x ? 'd' : null, String(d));
-      if (x){ cell.style.background = col(x[0]); cell.title = key + ': ' + eu(x[0]); tot += x[0]; n++; if (x[0] > 0) v++; if (Math.abs(x[0]) > 50) cell.style.color = 'var(--bg)'; }
-      g.appendChild(cell);
-    }
-    h.appendChild(el('b', null, MC[mm-1] + ' ' + y)); h.appendChild(el('span', tot >= 0 ? 'pos' : 'neg', eu(tot) + ' · ' + v + '/' + n + ' días'));
-    card.appendChild(h); card.appendChild(g); box.appendChild(card);
-  });
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ render(b.dataset.v); }); });
+  var ini = 'plano100'; try{ var s0 = localStorage.getItem('plan-importe'); if (s0 === 'escala') ini = s0; }catch(e){}
+  render(ini);
 })();
 </script>
