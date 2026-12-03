@@ -1,0 +1,25 @@
+name: Prueba esports (Polymarket, solo lectura)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mercados de esports abiertos y cerrados (API pública, sin clave)
+        run: |
+          G=https://gamma-api.polymarket.com
+          curl -s -m 30 "$G/sports" | jq -c '.[] | select((.sport|tostring)|test("cs|lol|dota|val|esport";"i")) | {sport,tags,series}' | head -20
+          for t in esports counter-strike cs2 league-of-legends dota-2 valorant; do
+            echo "== tag $t"
+            curl -s -m 30 "$G/events?tag_slug=$t&closed=false&limit=5&order=startDate&ascending=true" | jq -c '.[]? | {title,slug,startDate,endDate,seriesSlug:(.series[0].slug//null),tags:[.tags[]?.slug],markets:[.markets[]? | {question,sportsMarketType,gameStartTime,outcomes,outcomePrices,closed,umaResolutionStatus}][0:3]}' | head -5
+          done
+          echo "== cerrados cs2"
+          curl -s -m 30 "$G/events?tag_slug=counter-strike&closed=true&limit=3&order=endDate&ascending=false" | jq -c '.[]? | {title,startDate,markets:[.markets[]? | {question,sportsMarketType,outcomes,outcomePrices,closed}][0:2]}'
+          echo "== conteo abiertos por tag"
+          for t in counter-strike league-of-legends dota-2 valorant; do echo "$t $(curl -s -m 30 "$G/events?tag_slug=$t&closed=false&limit=500" | jq 'length')"; done
