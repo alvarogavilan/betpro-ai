@@ -140,6 +140,16 @@ Contiene 75.685 partidos (1946-47 a 2024-25) con fecha, equipos, marcador, Elo a
 
 ---
 
+## 5 bis. Esports (CS2, LoL, Dota 2, Valorant)
+- **Ratings Elo del comité**: `scripts/comite/esports/ratings_final_*.csv` (EsportsBench, resultados hasta sep-2026, 81.000 equipos) y el resumen que usan los avisos, `radar-betfair/src/datos/esports_elo.json` (equipos con 5+ partidos y activos desde 2025, 8.900 equipos). Test ciego 2025-07..2026-09: 8.222 partidos, acierto 63,9 %, bien calibrado.
+- **Precios y resultados al día**: API pública de Polymarket (`gamma-api.polymarket.com`, sin clave; desde GitHub Actions). Los avisos actualizan el Elo con cada resultado nuevo y guardan la forma (últimos 5) de cada equipo.
+- **Regla**: Elo ≥ 5 puntos por encima del precio → el precio se movió hacia el Elo el 62 % de las veces (+5,6 puntos, 236 partidos, estable en 3 tercios). ROI a ciegas con margen 7 %: +6,8 % (aún no significativo).
+
+## 5 ter. Fichas de análisis de los avisos
+- `radar-betfair/src/datos/directo_1t_ligas.json` (`scripts/comite/ficha/directo_ligas.py`): por liga y minuto (17-26), cuántos partidos con 2 goles acabaron la 1ª parte con 3 o más (Football Charts, 76.820 partidos).
+- Empates: forma, casa/fuera, cara a cara y % de empates de la liga, calculados al momento con los CSV de football-data.
+- NBA: rasgos del modelo (ratings de mercado y de puntos, últimos 10, descanso, viajes).
+
 ## 6. Controles de calidad (`calidad.py` → `calidad.txt`)
 - **football-data principales**: 0 duplicados (Div, Fecha, Local, Visitante), 0 fechas nulas y 0 casos de descanso mayor que el final. La mediana del overround es 1,065 en B365, 1,030 en PS y 1,028 en PSC. No hay ningún overround fuera de [0,98; 1,25].
 - **football-data extra**: 0 duplicados. Overround mediano de PSC: 1,030.
