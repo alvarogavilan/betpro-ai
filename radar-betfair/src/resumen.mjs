@@ -50,7 +50,10 @@ export function bloqueEmpate(p, i, b = banca()) {
 export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 99), b = banca()) {
   // sin tope fijo: entra todo lo que tiene ventaja (el cálculo definitivo da más días y meses verdes así); se ordena por € esperados
   const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b) })),
-    ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b) }))].sort((x, y) => y.e - x.e);
+    ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b) }))]
+    // cálculo definitivo (política 10): fuera los picks cuyo importe según ventaja no llega a 1 € (ventaja demasiado pequeña)
+    .filter((x) => (x.t === 'nba' ? stakeValor('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA, b) : stakeValor('GRATIS_EMPATE', x.p.valor, x.p.cuota, b)) >= 1 * (b / 400))
+    .sort((x, y) => y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p), descartadas: c.length - top.length };
 }
