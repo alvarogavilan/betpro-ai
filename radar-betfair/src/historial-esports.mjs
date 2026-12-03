@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// Historial completo de esports con precios de antes del partido (gratis, sin clave): todos los partidos cerrados de
+// Polymarket (CS2, LoL, Dota 2, Valorant) + la serie de precios de cada uno (API pública CLOB prices-history).
+// Para cada partido guarda: equipos, inicio, al mejor de, torneo, ganador y el precio del equipo 1 a la apertura,
+// 24 h, 6 h y 1 h antes y justo antes de empezar. Sirve para probar a ciegas la regla Elo-vs-precio con meses de datos.
+// Uso: node src/historial-esports.mjs <salida.jsonl> [desde AAAA-MM-DD]
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { API, SERIES, partido } from './esports.mjs';
+
+export const CLOB = 'https://clob.polymarket.com';
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+async function json(fetchFn, url, intentos = 4) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } });
+      if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.final = true; throw e; }
+      return await r.json();
+    } catch (e) { if (e.final || i >= intentos - 1) throw e; await espera(1500 * 2 ** i); }
+  }
+}
+const arr = (x) => { try { return Array.isArray(x) ? x : JSON.parse(x); } catch { return []; } };
+
+/** Serie de precios [[t, p], …] → precios clave antes del inicio (segundos). */
+export function preciosClave(hist, inicio) {
+  const h = (hist || []).map((x) => [Number(x.t), Number(x.p)]).filter(([t, p]) => t < inicio && p > 0 && p < 1).sort((a, b) => a[0] - b[0]);
+  if (!h.length) return null;
+  const antes = (s) => { let v = null; for (const [t, p] of h) { if (t <= inicio - s) v = p; else break; } return v; };
+  return { apertura: h[0][1], t_apertura: h[0][0], p24: antes(86400), p6: antes(21600), p1: antes(3600), cierre: h[h.length - 1][1], t_cierre: h[h.length - 1][0], n: h.length };
+}
+
+export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fetch, log = console.log, paralelo = 6 } = {}) {
+  const lim = Date.parse(desde), partidos = [];
+  for (const [j, s] of Object.entries(SERIES)) {
+    let n = 0;
+    for (let off = 0; off < 60000; off += 500) {
+      let evs;
+      try { evs = await json(fetchFn, `${API}/events?series_id=${s}&closed=true&limit=500&offset=${off}&order=startDate&ascending=false`); }
+      catch (e) { log(`${j} offset ${off}: ${e.message}`); break; }
+      let viejos = 0;
+      for (const ev of evs) {
+        const p = partido(ev, j); if (!p || p.ganador == null || !Number.isFinite(p.inicio)) continue;
+        if (p.inicio < lim) { viejos++; continue; }
+        const m = (ev.markets || []).find((x) => x.sportsMarketType === 'moneyline');
+        const tok = arr(m?.clobTokenIds); if (tok.length !== 2) continue;
+        partidos.push({ ...p, tok: tok[0], volumen: Number(m.volumeNum ?? m.volume) || null }); n++;
+      }
+      if (evs.length < 500 || viejos === evs.length) break;
+    }
+    log(`${j}: ${n} partidos cerrados con resultado desde ${desde}`);
+  }
+  // series de precios (de 7 días antes hasta el inicio, puntos cada hora; si no da nada, todo el historial)
+  let hechos = 0, sinPrecio = 0;
+  const out = new Array(partidos.length);
+  let i = 0;
+  async function trabajador() {
+    while (i < partidos.length) {
+      const k = i++, p = partidos[k], ini = Math.floor(p.inicio / 1000);
+      let pc = null;
+      for (const q of [`startTs=${ini - 7 * 86400}&endTs=${ini}&fidelity=60`, `interval=max&fidelity=60`, `interval=max&fidelity=720`]) {
+        try { pc = preciosClave((await json(fetchFn, `${CLOB}/prices-history?market=${p.tok}&${q}`)).history, ini); } catch { pc = null; }
+        if (pc) break;
+      }
+      if (!pc) sinPrecio++;
+      out[k] = { id: `${p.juego}:${p.id}`, juego: p.juego, inicio: new Date(p.inicio).toISOString(), equipos: p.eq, bo: p.bo, torneo: p.torneo,
+        ganador: p.ganador, volumen: p.volumen, precio_eq1: pc };
+      if (++hechos % 500 === 0) log(`  precios: ${hechos}/${partidos.length} (sin precio ${sinPrecio})`);
+    }
+  }
+  await Promise.all(Array.from({ length: paralelo }, trabajador));
+  log(`Total: ${out.length} partidos · con precio antes de empezar: ${out.length - sinPrecio}`);
+  return out.sort((a, b) => a.inicio.localeCompare(b.inicio));
+}
+
+async function main() {
+  const f = process.argv[2] || 'polymarket_esports_historial.jsonl', desde = process.argv[3] || '2024-01-01';
+  const regs = await historial({ desde });
+  fs.writeFileSync(f, regs.map((r) => JSON.stringify(r)).join('\n') + '\n');
+  if (!regs.some((r) => r.precio_eq1)) { console.error('Ningún partido con precio: revisar la API'); process.exitCode = 1; }
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
