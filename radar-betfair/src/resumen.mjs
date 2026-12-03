@@ -46,7 +46,15 @@ export function bloqueEmpate(p, i, b = banca()) {
     `Cuota mínima <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · Importe <b>${eur(stakeEur('GRATIS_EMPATE', b))}</b>`;
 }
 
-export function textoResumen({ fecha, nba = [], empates = [], parte = null, avisosNba = [], sinClaveNba = false, b = banca() }) {
+/** Selección del comité: de todo lo que tiene ventaja, solo las MAX mejores por euros esperados (ventaja × importe). */
+export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 4), b = banca()) {
+  const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeEur('NBA2_K2', b) })),
+    ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeEur('GRATIS_EMPATE', b) }))].sort((x, y) => y.e - x.e);
+  const top = c.slice(0, Math.max(0, max));
+  return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p), descartadas: c.length - top.length };
+}
+
+export function textoResumen({ fecha, nba = [], empates = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
   const total = nba.length * stakeEur('NBA2_K2', b) + empates.length * stakeEur('GRATIS_EMPATE', b);
   const l = [`📋 <b>APUESTAS DE HOY</b> · ${fecha} · banca ${eur(b)}`, ''];
   const n = nba.length + empates.length;
@@ -55,6 +63,7 @@ export function textoResumen({ fecha, nba = [], empates = [], parte = null, avis
     let i = 0;
     for (const p of nba) l.push(bloqueNba(p, i++, b), '');
     for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
+    if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; el comité se queda solo con las mejores.)`, '');
     l.push('✔️ Antes de pulsar «Apostar»: cuota ≥ mínima · importe exacto · mercado correcto. Si la cuota está por debajo, <b>sáltala</b>.');
   } else {
     l.push('Hoy <b>no hay apuestas antes del partido</b> con ventaja. No apuestes nada salvo el directo de abajo si se da.');
@@ -88,7 +97,8 @@ async function main() {
   // del NBA solo se añaden los avisos que no son picks (balance de anoche, créditos…); los picks ya van en bloques
   const avisosNba = buzon.filter((x) => x.tipo === 'nba-texto' && !x.texto.startsWith('🏀 NBA ·')).map((x) => x.texto);
   const fecha = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: '2-digit', month: '2-digit' }).format(new Date());
-  const texto = textoResumen({ fecha, nba, empates, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  const sel = elegirMejores(nba, empates);
+  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').replace(/\s+/g, '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
   const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
