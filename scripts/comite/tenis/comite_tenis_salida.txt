@@ -1,0 +1,28 @@
+Partidos: 49745 · 2012-10-01..2023-08-13 · ATP 25715 WTA 24030
+Tramos: entrenar < 2019-01-01 · elegir < 2021-07-01 · ciego ≥ 2021-07-01
+Selecciones: {'tr': 58740, 'se': 19749, 'te': 20623}
+Reglas: 78 · correlación entrenar→elegir -0.29 · elegir→ciego -0.46
+
+Mejor de cada familia → CIEGO 2023-hoy:
+  A tramo de cuota     | WTA cuota 2.0-3.0                          | tr -4.5% se -5.5% → CIEGO -4.7% n=2443 z=-2.03 años 0/3
+  B Bet365 vs Pinnacle | ATP valor vs Pinnacle ≥0.02                | tr -4.8% se +37.8% → CIEGO -3.9% n=450 z=-0.56 años 1/3
+  C Bet365 vs media    | ATP valor vs media ≥0.02                   | tr -15.5% se +13.3% → CIEGO -17.3% n=419 z=-1.70 años 0/3
+  D Elo superficie     | WTA Elo−Bet365 ≥0.1 (≥20 partidos)         | tr -5.5% se -8.0% → CIEGO -14.3% n=1172 z=-3.71 años 0/3
+  E ranking            | ATP mejor ranking y cuota 2.5-4.0          | tr -6.6% se -21.3% → CIEGO -12.8% n=346 z=-1.78 años 0/3
+  F Elo + Pinnacle     | ATP valor Pinnacle ≥0 y Elo−Pinnacle ≥0.1  | tr +18.9% se +15.6% → CIEGO -25.4% n=152 z=-2.43 años 1/3
+
+Top 12 por consistencia:
+  ATP valor Pinnacle ≥0 y Elo−Pinnacle ≥0.1      tr +18.9% (z +1.7) se +15.6% (z +1.2) → ciego -25.4% n=152 z=-2.43
+  * valor Pinnacle ≥0 y Elo−Pinnacle ≥0.1        tr +20.6% (z +2.6) se +5.7% (z +0.6) → ciego -14.6% n=296 z=-1.84
+  ATP valor Pinnacle ≥0 y Elo−Pinnacle ≥0.06     tr +22.2% (z +2.4) se +3.6% (z +0.3) → ciego -20.0% n=219 z=-2.25
+  ATP valor Pinnacle ≥0 y Elo−Pinnacle ≥0.03     tr +11.7% (z +1.5) se +2.4% (z +0.3) → ciego -10.7% n=287 z=-1.24
+  * valor Pinnacle ≥0 y Elo−Pinnacle ≥0.15       tr +15.5% (z +1.5) se +1.9% (z +0.2) → ciego -24.1% n=184 z=-2.60
+  * valor Pinnacle ≥0 y Elo−Pinnacle ≥0.06       tr +19.7% (z +3.0) se -1.3% (z -0.2) → ciego -10.9% n=417 z=-1.62
+  WTA valor Pinnacle ≥0 y Elo−Pinnacle ≥0.1      tr +22.4% (z +2.0) se -3.0% (z -0.2) → ciego -3.2% n=144 z=-0.27
+  * valor Pinnacle ≥0 y Elo−Pinnacle ≥0.03       tr +10.2% (z +1.9) se -1.7% (z -0.3) → ciego -6.0% n=533 z=-0.97
+  WTA valor Pinnacle ≥0 y Elo−Pinnacle ≥0.06     tr +16.9% (z +1.9) se -6.1% (z -0.6) → ciego -0.9% n=198 z=-0.09
+  WTA valor Pinnacle ≥0 y Elo−Pinnacle ≥0.03     tr +8.6% (z +1.1) se -6.3% (z -0.7) → ciego -0.6% n=246 z=-0.06
+  ATP valor vs Pinnacle ≥0.02                    tr -4.8% (z -0.8) se +37.8% (z +2.0) → ciego -3.9% n=450 z=-0.56
+  ATP valor vs Pinnacle ≥0.0                     tr -3.3% (z -0.9) se +22.5% (z +2.3) → ciego -5.5% n=934 z=-1.23
+
+APRUEBAN: ninguna

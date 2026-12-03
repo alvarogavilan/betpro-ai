@@ -1,7 +1,8 @@
 """Comité de tenis: ATP y WTA de tennis-data.co.uk (2012-2026) con cuotas de Bet365, Pinnacle, máxima y media.
 Familias: A tramos de cuota · B Bet365 vs Pinnacle · C Bet365 vs media · D Elo por superficie vs Bet365 · E ranking vs Bet365 ·
 F Elo + Pinnacle. Tramos: ENTRENAR (≤2019) · ELEGIR (2020-2022) · CIEGO (2023-hoy). Se liquida a la cuota de Bet365.
-Uso: python3 comite_tenis.py <dir con *.xlsx> <salida.txt>
+Datos: tennis-data.co.uk vía Hugging Face (shalevt/Tennis_Betting_Correlation, 2012-2023); la web original bloquea las descargas automáticas.
+Uso: python3 comite_tenis.py <dir con *.xlsx> <salida.txt> [corte1 corte2]
 """
 import sys, os, glob, math
 import numpy as np, pandas as pd
@@ -15,6 +16,8 @@ for f in sorted(glob.glob(os.path.join(DIR, '*.xls*'))):
     except Exception as e: P('no se pudo leer', f, e); continue
     d['circuito'] = 'WTA' if 'w' in os.path.basename(f) else 'ATP'; dfs.append(d)
 D = pd.concat(dfs, ignore_index=True)
+if 'Tour' in D.columns: D['circuito'] = D.Tour.fillna(D.circuito)
+C1, C2 = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else ('2020-01-01', '2023-01-01')
 for c in ['B365W', 'B365L', 'PSW', 'PSL', 'AvgW', 'AvgL', 'MaxW', 'MaxL', 'WRank', 'LRank']:
     D[c] = pd.to_numeric(D.get(c), errors='coerce')
 D['f'] = pd.to_datetime(D.Date, errors='coerce')
@@ -41,7 +44,8 @@ def lado(d, gana):
         p_elo=d.pe_w if gana else 1 - d.pe_w, n_min=np.minimum(d.nw, d.nl), rank_mejor=(rk < ro).astype(float)))
 X = pd.concat([lado(D, True), lado(D, False)], ignore_index=True)
 X = X[(X.cuota > 1.01)]
-S = {'tr': X[X.f < '2020-01-01'], 'se': X[(X.f >= '2020-01-01') & (X.f < '2023-01-01')], 'te': X[X.f >= '2023-01-01']}
+S = {'tr': X[X.f < C1], 'se': X[(X.f >= C1) & (X.f < C2)], 'te': X[X.f >= C2]}
+P(f'Tramos: entrenar < {C1} · elegir < {C2} · ciego ≥ {C2}')
 P('Selecciones:', {k: len(v) for k, v in S.items()})
 reglas = []
 for c in ['ATP', 'WTA', '*']:
@@ -71,7 +75,7 @@ R_ = pd.DataFrame(filas); R_['punt'] = R_[['tr_z', 'se_z']].min(axis=1)
 v = R_.dropna(subset=['tr_roi', 'se_roi', 'te_roi'])
 P(f'Reglas: {len(R_)} · correlación entrenar→elegir {v[["tr_roi","se_roi"]].corr().iloc[0,1]:+.2f} · elegir→ciego {v[["se_roi","te_roi"]].corr().iloc[0,1]:+.2f}')
 ok = R_[(R_.tr_n >= 150) & (R_.se_n >= 100)]
-P('\nMejor de cada familia → CIEGO 2023-hoy:')
+P('\nMejor de cada familia → CIEGO:')
 for fam, g in ok.groupby('fam'):
     b = g.sort_values('punt', ascending=False).iloc[0]
     P(f"  {fam:20s} | {b.regla:42s} | tr {b.tr_roi:+.1%} se {b.se_roi:+.1%} → CIEGO {b.te_roi:+.1%} n={b.te_n} z={b.te_z:+.2f} años {b.get('te_años','')}")
