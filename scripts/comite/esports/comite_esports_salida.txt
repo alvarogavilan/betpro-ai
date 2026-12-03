@@ -1,0 +1,25 @@
+Partidos 7285: entrenar 2026-03-16..2026-08-06 (3248) · elegir ..2026-10-20 (1839) · ciego 2026-10-21..2026-12-03 (2198)
+Modelo combinado (pesos: precio, Elo, forma, constante): {'p_p6': [1.04, 0.018, 0.033, -0.013], 'p_p1': [1.1, -0.04, 0.049, -0.028]}
+
+Reglas probadas: 80
+Correlación de ROI entre tramos (si es ~0, lo que se ve es suerte): entrenar→elegir 0.48 · elegir→ciego 0.09
+
+Mejor de cada familia (elegida con ENTRENAR+ELEGIR; mínimo 40 apuestas en cada tramo) y su resultado CIEGO:
+  A tramo de precio    | p_p6 lado con precio 0.40-0.50                   | entrenar -4.3% (n 873) · elegir -3.3% (n 541) → CIEGO +1.6% (n 809, z +0.44)
+  B movimiento         | p_p6→p_p1 ≥0.15 contra                           | entrenar +0.1% (n 70) · elegir -8.4% (n 52) → CIEGO -13.9% (n 85, z -0.92)
+  C Elo+movimiento     | Elo−p_p1 ≥0.03 y apertura→p_p1 ≥0.05 mismo lado  | entrenar -1.7% (n 531) · elegir +6.5% (n 194) → CIEGO -1.4% (n 229, z -0.26)
+  E poco volumen       | p_p6 volumen < 10000 y Elo−precio ≥0.1           | entrenar -14.7% (n 264) · elegir -20.3% (n 129) → CIEGO -6.9% (n 247, z -0.98)
+
+Top 10 reglas por consistencia (min z entrenar/elegir):
+  p_p6→p_p1 ≥0.15 contra                                  tr +0.1% se -8.4% → ciego -13.9% (n 85, z -0.92)
+  Elo−p_p1 ≥0.03 y apertura→p_p1 ≥0.05 mismo lado         tr -1.7% se +6.5% → ciego -1.4% (n 229, z -0.26)
+  Elo−p_p1 ≥0.05 y apertura→p_p1 ≥0.05 mismo lado         tr -2.2% se +7.1% → ciego -7.0% (n 181, z -1.11)
+  Elo−p_p6 ≥0.03 y apertura→p_p6 ≥0.05 mismo lado         tr -2.3% se +5.7% → ciego +0.3% (n 222, z +0.05)
+  Elo−p_p6 ≥0.05 y apertura→p_p6 ≥0.05 mismo lado         tr -2.8% se +5.4% → ciego +1.9% (n 174, z +0.29)
+  p_p24→p_p1 ≥0.15 sigue                                  tr -1.5% se -4.8% → ciego -3.2% (n 80, z -0.47)
+  p_p6→p_p1 ≥0.03 sigue                                   tr +2.6% se -3.2% → ciego -4.6% (n 708, z -1.37)
+  Elo−p_p6 ≥0.08 y apertura→p_p6 ≥0.05 mismo lado         tr -4.0% se +9.9% → ciego -3.0% (n 118, z -0.40)
+  Elo−p_p1 ≥0.08 y apertura→p_p1 ≥0.05 mismo lado         tr -4.4% se +5.8% → ciego -5.4% (n 111, z -0.67)
+  Elo−p_p6 ≥0.08 y apertura→p_p6 ≥0.02 mismo lado         tr -4.6% se +1.9% → ciego -12.0% (n 208, z -2.04)
+
+VEREDICTO: Ninguna familia supera el examen ciego con garantías (ROI > 0 y z > 1,65 tras elegir con z > 1 en los dos tramos previos).
