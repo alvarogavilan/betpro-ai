@@ -64,6 +64,12 @@ jobs:
             done
             ls vivo/datos/football_data | wc -l
           fi
+      - name: CLV de los empates enviados (cuota de cierre de Pinnacle)
+        run: |
+          if [ -d vivo/datos/football_data ] && git ls-remote --exit-code --heads origin registro-picks >/dev/null; then
+            git clone -q --depth 1 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+            node radar-betfair/src/clv.mjs registro vivo/datos/football_data || true
+          fi
       - name: Historial completo de esports con precios de antes del partido (lunes o a mano)
         run: |
           # una vez por semana: el primer turno del lunes (antes de las 12 UTC), o cuando se pide a mano
