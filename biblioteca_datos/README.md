@@ -150,6 +150,16 @@ Contiene 75.685 partidos (1946-47 a 2024-25) con fecha, equipos, marcador, Elo a
 - Empates: forma, casa/fuera, cara a cara y % de empates de la liga, calculados al momento con los CSV de football-data.
 - NBA: rasgos del modelo (ratings de mercado y de puntos, últimos 10, descanso, viajes).
 
+## 5 quater. Biblioteca viva (crece sola cada día)
+- **Workflow** `.github/workflows/biblioteca-viva.yml` (06:17, 14:47 y 21:27 de España) con `radar-betfair/src/recolector.mjs`. Gratis y sin clave.
+- **Dónde**: rama `biblioteca-viva`, carpeta `datos/<fuente>/<AAAA-MM>.jsonl` (una línea por partido; si vuelve con más datos se actualiza, no se duplica).
+- **Qué guarda**:
+  - `espn_futbol`: ~50 ligas, minuto de cada gol (penalti, en propia), marcador al descanso, rojas, estadísticas del partido y cuotas previas (1X2, total). Sustituye a Football Charts, que se queda en jul-2026.
+  - `espn_nba`, `espn_wnba`, `espn_nhl`, `espn_mlb`, `espn_nfl`: resultado, parciales por periodo y línea/total previos.
+  - `espn_tenis_atp`, `espn_tenis_wta`: torneo, ronda, jugadores, sets y ganador.
+  - `polymarket_esports`: CS2, LoL, Dota 2 y Valorant con la **serie de precios** (varias fotos al día: apertura, movimiento y cierre) y el ganador. Es la pieza que faltaba para validar los esports con más de un mes de datos.
+  - `football_data` (lunes): temporada en curso de las 22 ligas europeas y las 16 extra, con estadísticas y cuotas de apertura y cierre.
+
 ## 6. Controles de calidad (`calidad.py` → `calidad.txt`)
 - **football-data principales**: 0 duplicados (Div, Fecha, Local, Visitante), 0 fechas nulas y 0 casos de descanso mayor que el final. La mediana del overround es 1,065 en B365, 1,030 en PS y 1,028 en PSC. No hay ningún overround fuera de [0,98; 1,25].
 - **football-data extra**: 0 duplicados. Overround mediano de PSC: 1,030.
