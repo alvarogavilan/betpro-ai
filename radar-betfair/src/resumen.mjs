@@ -9,6 +9,8 @@ import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
+import { anotar, deNba, deEmpate, deEsports, sincronizar } from './registro.mjs';
+import { ciclo as liquidar } from './liquidador.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
@@ -126,6 +128,13 @@ async function main() {
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   const final = fallos.length ? `${texto}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : texto;
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
-  for (const t of trocear(final)) if (!(await enviarTelegram(t))) process.exitCode = 1;
+  let ok = true; for (const t of trocear(final)) if (!(await enviarTelegram(t))) { ok = false; process.exitCode = 1; }
+  // libro de picks: lo enviado se apunta para avisar del resultado al terminar cada evento y para el resumen de la noche
+  const REG = process.env.REGISTRO;
+  if (REG && ok) {
+    const n = anotar(REG, [...sel.nba.map((p) => deNba(p)), ...sel.empates.map((p) => deEmpate(p)), ...sel.esports.map((p) => deEsports(p))]);
+    console.log(`registro: ${n} picks apuntados`); sincronizar(REG, `Picks de la mañana ${new Date().toISOString().slice(0, 10)}`);
+  }
+  if (REG) { try { const r = await liquidar(REG); console.log(`liquidador: ${r.liquidados} resultados`); } catch (e) { console.log(`liquidador: ${e.message}`); } }
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });

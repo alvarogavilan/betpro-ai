@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS } from './espn.mjs';
+import { anotar, deDirecto, sincronizar } from './registro.mjs';
+import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
 import { fichaDirecto, tablaDirecto } from './ficha.mjs';
 import { enviarTelegram, credenciales } from './envio.mjs';
@@ -46,9 +48,15 @@ async function main() {
   if (!credenciales().ok && process.env.SIN_TELEGRAM !== '1') { console.error('Faltan TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID: sin ellos no llegan avisos'); process.exitCode = 1; return; }
   const fin = Date.now() + 60000 * Number(process.env.DURACION_MIN || 1), paso = 1000 * Number(process.env.INTERVALO_S || 90);
   const b = Number(process.env.BANCA || 400);
-  let vuelta = 0, fallosSeguidos = 0;
+  let vuelta = 0, fallosSeguidos = 0, ultimoLiq = 0;
+  const REG = process.env.REGISTRO || null;
   do {
     vuelta++;
+    // resultados de los picks enviados (todos los tipos) y resumen del día: cada 10 minutos
+    if (REG && process.env.SIN_TELEGRAM !== '1' && Date.now() - ultimoLiq > 10 * 60000) {
+      ultimoLiq = Date.now();
+      try { await liquidar(REG); } catch (e) { console.log(`liquidador: ${e.message}`); }
+    }
     const { partidos, errores } = await partidosFutbolEnJuego();
     const nuevos = candidatos(partidos, env);
     console.log(`${new Date().toISOString()} · en juego ${partidos.length} · avisos ${nuevos.length}${errores.length ? ` · ligas sin datos ${errores.length}` : ''}`);
@@ -57,7 +65,10 @@ async function main() {
     for (const p of nuevos) {
       const t = textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
-      if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) env[p.id] = Date.now();
+      if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
+        env[p.id] = Date.now();
+        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga), b)]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
+      }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }
     for (const [k, v] of Object.entries(env)) if (Date.now() - v > 2 * 86400000) delete env[k];

@@ -81,6 +81,7 @@ for j, g in GAMES.items():
         i = k2
 D = pd.DataFrame(rows).sort_values('fecha').reset_index(drop=True)
 P('Partidos con Elo de ambos equipos:', len(D), D.juego.value_counts().to_dict())
+D.to_pickle(OUT + '.pkl')
 
 def apuestas(d, precio, thr, maxd=0.25, minn=5, maxdias=120, margen=0.0, mezcla=True):
     pm = d[f'p_{precio}']

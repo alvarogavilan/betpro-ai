@@ -10,6 +10,7 @@ import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-emp
 import { stakeEur, stakeValor, eur, banca, textoParte } from './plan.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
 import { enviarTelegram } from './envio.mjs';
+import { anotar, deEmpate, sincronizar } from './registro.mjs';
 
 export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
@@ -85,7 +86,8 @@ async function main() {
   const picks = seleccionarPicks(fixtures, E, modelo, {});
   const nv = nuevos(picks, st.enviados);
   console.log(`fixtures ${fixtures.length} · historial ${hist.length} · picks ${picks.length} · nuevos ${nv.length}`);
-  const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); if (tok && chat) await enviarTelegram(txt); };
+  const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); return tok && chat ? enviarTelegram(txt) : false; };
+  const anotarTarde = [];
   st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 }; st.historial ||= [];
   const ap = aprender(st.historial);
   // BUZON: modo «resumen del día» → en vez de mandar cada mensaje, se apunta para un único resumen de la mañana
@@ -95,10 +97,11 @@ async function main() {
     try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
     const papel = ap.pausa || ap.ligasFuera.includes(p.liga);
-    if (!papel) { if (buzon) apuntar({ tipo: 'empate', ...p }); else await enviar(mensajePick(p)); } else console.log(`(papel) ${p.local} – ${p.visitante}`);
+    if (!papel) { if (buzon) apuntar({ tipo: 'empate', ...p }); else if (await enviar(mensajePick(p)) && process.env.REGISTRO) anotarTarde.push(deEmpate(p)); } else console.log(`(papel) ${p.local} – ${p.visitante}`);
     st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
     st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(papel ? { papel: true } : {}) });
   }
+  if (anotarTarde.length) { console.log(`registro: ${anotar(process.env.REGISTRO, anotarTarde)} picks apuntados`); sincronizar(process.env.REGISTRO, 'Picks de la tarde'); }
   // liquidar los ya jugados y mandar el parte del día (una vez al día, desde las 9:00 de España)
   const { iso: hoy, hora } = hoyMadrid();
   const { quedan, cerrados } = liquidarPicks(st.activos, hist, hoy);
