@@ -1,0 +1,16 @@
+{
+ "id": "dir-par.1-401888642",
+ "tipo": "directo",
+ "enviado": "2026-12-03T22:25:18.742Z",
+ "inicio": "2026-12-03T22:25:18.742Z",
+ "partido": "Rubio Ñú – Cerro Porteño",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 24)",
+ "cuota": 2.05,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "par.1",
+  "evento": "401888642",
+  "dia": "2026-12-03"
+ }
+}
