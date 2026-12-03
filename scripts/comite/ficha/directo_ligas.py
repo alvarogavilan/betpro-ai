@@ -26,7 +26,21 @@ def ficha(df):
             o['por_minuto'][m] = [int(len(c)), round(100 * float((c.ht >= 3).mean()), 1)]
     return o
 
-res = {'fuente': 'Football Charts (CC BY 4.0) 2023-2026', 'todas': ficha(d), 'ligas': {}}
+import numpy as np
+# desplazamiento logit de cada liga sobre la tasa global por minuto, encogido con k=200 (validado a ciegas en
+# directo_por_liga.py: las ligas que sube aciertan 59,7 % frente a 53,5 % global; las que baja, 51,8 %)
+est = []
+for r in d.itertuples():
+    for m in range(17, 27):
+        if sum(1 for t in r.m1 if t <= m) == 2: est.append((r.league, m, int(r.ht >= 3))); break
+E = pd.DataFrame(est, columns=['liga', 'min', 'y']); g = E.groupby('min').y.mean(); E['b'] = E['min'].map(g)
+lg = lambda p: np.log(p / (1 - p))
+A = E.groupby('liga').agg(n=('y', 'size'), y=('y', 'mean'), b=('b', 'mean'))
+OFF = ((A.n / (A.n + 200)) * (lg(A.y.clip(.02, .98)) - lg(A.b))).to_dict()
+res = {'fuente': 'Football Charts (CC BY 4.0) 2023-2026', 'todas': ficha(d), 'ligas': {}, 'desplazamiento': {}}
+for k, ls in ESPN.items():
+    w = E[E.liga.isin(ls)]
+    if len(w): res['desplazamiento'][k] = round(float(np.mean([OFF[x] for x in w.liga])), 3)
 for k, ls in ESPN.items():
     s = d[d.league.isin(ls)]
     if len(s) >= 200:

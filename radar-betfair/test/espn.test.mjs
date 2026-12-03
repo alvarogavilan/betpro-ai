@@ -27,6 +27,7 @@ test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () =>
   const ps = [enJuego(ev(20, 1, 1), 'ned.1'), enJuego(ev(20, 2, 1), 'ned.1'), enJuego(ev(30, 1, 1), 'ned.1'), enJuego(ev(20, 1, 1, 2), 'ned.1')];
   const c = candidatos(ps); assert.equal(c.length, 1);
   assert.equal(cuotaMinima(20, false), 1.85); assert.equal(cuotaMinima(21, false), 1.89); assert.equal(cuotaMinima(30, false), null);
-  assert.match(textoAviso(c[0], 400), /≥ 1,85/); assert.match(textoAviso(c[0], 400), /3 €/);
+  assert.equal(cuotaMinima(20, false, 'ned.1'), 1.94, 'Eredivisie: liga algo menos goleadora, pide más'); assert.ok(cuotaMinima(20, false, 'swe.1') < 1.85);
+  assert.match(textoAviso(c[0], 400), /≥ 1,94/); assert.match(textoAviso(c[0], 400), /3 €/);
   assert.equal(candidatos(ps, { [c[0].id]: 1 }).length, 0);
 });

@@ -6,13 +6,19 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS } from './espn.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
-import { fichaDirecto } from './ficha.mjs';
+import { fichaDirecto, tablaDirecto } from './ficha.mjs';
 import { enviarTelegram, credenciales } from './envio.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Cuota mínima para el minuto (interpolada en la tabla; fuera de 17-26 no hay aviso). */
-export function cuotaMinima(min, goleadora) {
+export function cuotaMinima(min, goleadora, liga) {
+  const q = cuotaMinimaGlobal(min, goleadora); if (!q || !liga) return q;
+  // ajuste por liga (validado a ciegas, ver scripts/comite/ficha/directo_por_liga.py): ligas goleadoras piden menos cuota
+  const off = tablaDirecto().desplazamiento?.[liga] || 0, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
+  return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * 100) / 100;
+}
+function cuotaMinimaGlobal(min, goleadora) {
   const T = DIRECTO_1T, col = goleadora ? 'goleadora' : 'normal';
   if (!(min >= 17 && min <= 26)) return null;
   if (min <= T[0].minuto) return T[0][col];
@@ -23,10 +29,10 @@ export function cuotaMinima(min, goleadora) {
   return Math.round((T.at(-1)[col] + 0.07 * (min - T.at(-1).minuto)) * 100) / 100;
 }
 export function candidatos(partidos, enviados = {}) {
-  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga)) && !enviados[p.id]);
+  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga) && !enviados[p.id]);
 }
 export function textoAviso(p, b) {
-  const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga));
+  const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga);
   return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
