@@ -60,11 +60,13 @@ export function guardar(dir, fuente, regs) {
   for (const [m, rs] of porMes) {
     const f = path.join(dir, fuente, `${m}.jsonl`); fs.mkdirSync(path.dirname(f), { recursive: true });
     const prev = new Map(); try { for (const l of fs.readFileSync(f, 'utf8').split('\n')) if (l.trim()) { const o = JSON.parse(l); prev.set(o.id, o); } } catch {}
-    for (const r of rs) { const o = prev.get(r.id); if (!o || JSON.stringify(o) !== JSON.stringify({ ...o, ...r })) n++; prev.set(r.id, o ? { ...o, ...r, ...(o.precios && r.precios ? { precios: mezclarPrecios(o.precios, r.precios) } : {}) } : r); }
+    for (const r of rs) { const o = prev.get(r.id); if (!o || JSON.stringify(o) !== JSON.stringify({ ...o, ...r })) n++; prev.set(r.id, o ? { ...o, ...sinVacios(r), ...(o.precios && r.precios ? { precios: mezclarPrecios(o.precios, r.precios) } : {}) } : r); }
     fs.writeFileSync(f, [...prev.values()].sort((a, b) => String(a.fecha || a.inicio).localeCompare(String(b.fecha || b.inicio))).map((o) => JSON.stringify(o)).join('\n') + '\n');
   }
   return n;
 }
+// un dato que ya teníamos (p. ej. las cuotas de antes del partido) no se borra cuando ESPN deja de mandarlo
+const sinVacios = (r) => Object.fromEntries(Object.entries(r).filter(([, v]) => v != null));
 // esports: se guarda la serie de precios (cada foto con su hora) para tener apertura, movimiento y cierre
 function mezclarPrecios(a, b) { const m = new Map([...a, ...b].map((x) => [x[0], x])); return [...m.values()].sort((x, y) => x[0] - y[0]).slice(-200); }
 

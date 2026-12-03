@@ -35,4 +35,9 @@ test('recolector: guarda por mes sin duplicar y acumula precios de esports', asy
   assert.equal(fut.length, 1);
   const e = JSON.parse(fs.readFileSync(path.join(dir, 'polymarket_esports', '2026-12.jsonl'), 'utf8').trim());
   assert.equal(e.precios.length, 2, 'dos fotos de precio (mañana y noche)');
+  // ESPN quita las cuotas cuando el partido acaba: no deben borrarse las guardadas antes
+  const sinCuotas = JSON.parse(JSON.stringify(futbol)); delete sinCuotas.competitions[0].odds;
+  const f2 = async (url) => ({ ok: true, json: async () => (url.includes('polymarket') ? [] : url.includes('soccer/eng.1/') && url.includes('20261202') ? { events: [sinCuotas] } : { events: [] }) });
+  await recoger(dir, 2, f2, new Date('2026-12-03T21:00:00Z'));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'espn_futbol', '2026-12.jsonl'), 'utf8').trim()).cuotas.local, 1.833);
 });
