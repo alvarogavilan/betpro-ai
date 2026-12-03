@@ -15,6 +15,10 @@ on:
         description: 'Días hacia atrás a recoger (2 normal; hasta 30 para rellenar huecos)'
         required: false
         default: '2'
+      historial_esports:
+        description: 'Descargar el historial completo de esports con precios (si/no; los lunes se hace solo)'
+        required: false
+        default: 'no'
 
 permissions:
   contents: write
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   recoger:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
@@ -59,6 +63,13 @@ jobs:
               curl -sfL -m 30 -o "vivo/datos/football_data/new_${c}.csv" "https://www.football-data.co.uk/new/${c}.csv" || true
             done
             ls vivo/datos/football_data | wc -l
+          fi
+      - name: Historial completo de esports con precios de antes del partido (lunes o a mano)
+        run: |
+          # una vez por semana: el primer turno del lunes (antes de las 12 UTC), o cuando se pide a mano
+          if [ "${{ inputs.historial_esports }}" = "si" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 12 ]; }; then
+            node radar-betfair/src/historial-esports.mjs vivo/datos/polymarket_esports_historial.jsonl 2024-01-01
+            wc -l vivo/datos/polymarket_esports_historial.jsonl
           fi
       - name: Guardar en la rama biblioteca-viva
         run: |
