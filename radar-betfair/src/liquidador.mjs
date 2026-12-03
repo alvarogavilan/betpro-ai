@@ -91,7 +91,17 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const pasoDescanso = terminado(ev) || Number(st?.period) >= 2 || /half/i.test(st?.type?.name || '');
     if (!pasoDescanso || !x?.descanso) return null;
     const ht = x.descanso[0] + x.descanso[1];
-    return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle: `${ht} goles en la 1ª parte` };
+    // minutos de los goles de la 1ª parte, para cotejar con el minuto del aviso
+    const g1 = (x.goles || []).filter((g) => g.min != null && (g.min <= 45 || /^45'?\+/.test(g.txt || '')));
+    const mins = g1.map((g) => (g.txt || `${g.min}'`).replace(/'$/, '').replace(/'\+/, '+')).map((t) => `${t}'`);
+    const minAviso = Number(R.minuto ?? (String(r.seleccion).match(/min (\d+)/) || [])[1]);
+    const tercero = g1[2];
+    let detalle = `${ht} goles en la 1ª parte${mins.length ? ` (min ${mins.join(', ')})` : ''}${Number.isFinite(minAviso) ? ` · aviso en el min ${minAviso}` : ''}`;
+    // si el 3.er gol llegó ANTES del minuto del aviso (retraso del marcador), esa apuesta no se podía hacer a esa cuota: nula
+    if (ht >= 3 && tercero && Number.isFinite(minAviso) && tercero.min < minAviso) {
+      return { estado: 'nula', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle: `${detalle} · el 3.er gol fue antes del aviso: no se podía apostar a esa cuota` };
+    }
+    return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle };
   }
   if (r.tipo === 'esports') {
     let ev; try { ev = await json(fetchFn, `${POLY}/events/${R.evento}`); } catch { return null; }
