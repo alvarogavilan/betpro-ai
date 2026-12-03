@@ -16,6 +16,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleString('es-ES')} €`;
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
+const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
 const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', directo: '⏱️ Directo', esports: '🎮 Esports' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
@@ -111,6 +112,7 @@ export function textoResultado(r) {
 export function textoDia(dia, recs, mes = []) {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
   const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}`, ''];
+  if (dia === ARRANQUE) l.push('<i>El libro de resultados empezó hoy por la tarde: los picks de la mañana no están incluidos.</i>', '');
   if (!recs.length) l.push('Hoy no se mandó ningún pick: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
   const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
   for (const r of [...recs].sort((a, b) => orden[a.estado] - orden[b.estado] || String(a.inicio).localeCompare(String(b.inicio)))) {
