@@ -23,6 +23,8 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
       BANCA: ${{ vars.BANCA || '400' }}
+      APUESTA_MIN: ${{ vars.APUESTA_MIN }}
+      APUESTA_MAX: ${{ vars.APUESTA_MAX }}
       BUZON: buzon.json
       PARTE: '1'
     steps:

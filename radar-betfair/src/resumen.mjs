@@ -4,7 +4,7 @@
 // Uso: node src/resumen.mjs buzon.json estado-nba.json <inicioISO>
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stakeEur, stakeValor, eur, banca, DIRECTO_1T } from './plan.mjs';
+import { stakeEur, stakeValor, importeBase, stakeDirecto, bancaMinima, eur, banca, DIRECTO_1T } from './plan.mjs';
 import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 
@@ -52,7 +52,7 @@ export function elegirMejores(nba = [], empates = [], max = Number(process.env.M
   const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b) })),
     ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b) }))]
     // cálculo definitivo (política 10): fuera los picks cuyo importe según ventaja no llega a 1 € (ventaja demasiado pequeña)
-    .filter((x) => (x.t === 'nba' ? stakeValor('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA, b) : stakeValor('GRATIS_EMPATE', x.p.valor, x.p.cuota, b)) >= 1 * (b / 400))
+    .filter((x) => (x.t === 'nba' ? importeBase('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA) : importeBase('GRATIS_EMPATE', x.p.valor, x.p.cuota)) >= 1)
     .sort((x, y) => y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p), descartadas: c.length - top.length };
@@ -74,7 +74,7 @@ export function textoResumen({ fecha, nba = [], empates = [], parte = null, avis
   }
   if (sinClaveNba) l.push('', '🏀 NBA con líneas públicas de ESPN (gratis): la cuota exacta compruébala en Bet365.');
   for (const t of avisosNba) l.push('', esc(t));
-  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeEur('P1T_2GOLES', b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
+  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeDirecto(b))}), solo si lo ves tú: partido con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
   l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + ' (ligas goleadoras: ' + DIRECTO_1T.map((r) => c2(r.goleadora)).join(' / ') + ')');
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
@@ -88,6 +88,7 @@ export function textoResumen({ fecha, nba = [], empates = [], parte = null, avis
       (a.ligasFuera.length ? ` · ligas apartadas: ${a.ligasFuera.map((x) => esc(NOMBRE[x] || x)).join(', ')}` : ''));
   }
   l.push('', `Tope del día: ${eur(Math.round(b * 0.1))}. No subas importes para recuperar.`);
+  const bm = bancaMinima(); if (bm && b < bm) l.push(`⚠️ Con apuestas de este tamaño hace falta una banca de al menos ${eur(bm)} (ahora ${eur(b)}): el riesgo de quedarte sin dinero es alto.`);
   return l.join('\n');
 }
 

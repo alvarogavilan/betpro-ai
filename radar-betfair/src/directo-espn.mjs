@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS } from './espn.mjs';
-import { DIRECTO_1T, stakeEur, eur } from './plan.mjs';
+import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -27,7 +27,7 @@ export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga));
   return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
-    `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeEur('P1T_2GOLES', b))}</b>\n` +
+    `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
     `Si ya paga menos o el minuto pasa del 26, déjalo. Apunta la cuota que te den.`;
 }
 
