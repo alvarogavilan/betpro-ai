@@ -1,10 +1,8 @@
 name: Avisos gol 1ª parte (método probado)
 
 on:
-  # Cada 15 minutos de 09:00 a 22:45 UTC (10:00-23:45 en España). Claves: BETPRO_API_FOOTBALL_KEY,
+  # Sin horario desde el 03/12/2026: API-Football suspendida y el método en modo registro. Antes: cada 15 minutos de 09:00 a 22:45 UTC (10:00-23:45 en España). Claves: BETPRO_API_FOOTBALL_KEY,
   # BETPRO_ALERT_BOT_TOKEN y BETPRO_ALERT_CHAT_ID (puestas por el usuario el 01/12/2026; se limpian espacios).
-  schedule:
-    - cron: '7,22,37,52 9-22 * * *'
   # También lo lanza cada 15 minutos un servicio externo (cron-job.org), porque GitHub no ejecuta los horarios de este repositorio
   workflow_dispatch:
     inputs:

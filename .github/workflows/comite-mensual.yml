@@ -1,0 +1,60 @@
+name: Comité mensual de fútbol (examen ciego con los datos nuevos)
+
+# Repite cada mes el comité de 197 reglas sobre todas las temporadas de football-data (incluida la que está en juego),
+# guarda el resultado en la rama biblioteca-viva y manda un parte corto a Telegram. Una regla que apruebe NO se activa
+# sola: el parte avisa para revisarla. Lo lanza una tarea programada el día 1 de cada mes (los horarios de GitHub
+# casi nunca se ejecutan en este repositorio).
+on:
+  workflow_dispatch:
+    inputs:
+      telegram:
+        description: 'Mandar el parte a Telegram (si/no)'
+        required: false
+        default: 'si'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comite-mensual
+  cancel-in-progress: false
+
+jobs:
+  comite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            radar-betfair
+            scripts/comite/futbol
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy
+      - name: Descargar todas las temporadas (2012-13 a la actual)
+        run: |
+          mkdir -p fd
+          for s in 1213 1314 1415 1516 1617 1718 1819 1920 2021 2122 2223 2324 2425 2526 2627; do
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+              curl -sfL -m 30 --retry 2 -o "fd/${d}_${s}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "fd/${d}_${s}.csv"
+            done
+          done
+          n=$(ls fd | wc -l); echo "ficheros: $n"; [ "$n" -ge 250 ] || { echo "Faltan demasiados ficheros"; exit 1; }
+      - name: Comité (197 reglas, examen ciego)
+        run: python3 -I scripts/comite/futbol/comite_futbol.py fd comite.json > comite.txt && tail -25 comite.txt
+      - name: Guardar el resultado en la rama biblioteca-viva
+        run: |
+          git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          mkdir -p vivo/comite && cp comite.txt "vivo/comite/futbol_$(date -u +%Y-%m).txt"
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Comité mensual de fútbol $(date -u +%Y-%m)" && git push -q origin HEAD:biblioteca-viva || echo "sin cambios o no se pudo subir"
+      - name: Parte a Telegram
+        if: inputs.telegram != 'no'
+        run: node radar-betfair/src/aviso-comite.mjs comite.json
