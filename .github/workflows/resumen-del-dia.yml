@@ -17,8 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY }}
-      SIN_CLAVE_NBA: ${{ secrets.BETPRO_ODDS_API_KEY == '' && '1' || '0' }}
+      THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY }}
+      DIAG_CLAVES: secreto BETPRO_ODDS_API_KEY=${{ secrets.BETPRO_ODDS_API_KEY != '' }} THE_ODDS_API_KEY=${{ secrets.THE_ODDS_API_KEY != '' }} ODDS_API_KEY=${{ secrets.ODDS_API_KEY != '' }} variable BETPRO_ODDS_API_KEY=${{ vars.BETPRO_ODDS_API_KEY != '' }}
+      SIN_CLAVE_NBA: ${{ (secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY) == '' && '1' || '0' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
       BANCA: ${{ vars.BANCA || '400' }}
