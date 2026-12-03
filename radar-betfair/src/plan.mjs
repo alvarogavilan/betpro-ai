@@ -1,9 +1,9 @@
 // Plan de apuestas del comité («cartera fiera»): cuánto apostar en cada estrategia según la banca.
 // Base del estudio: 100 € por apuesta con una banca de 20.000 €  →  una unidad = 0,5 % de la banca.
 // Pesos elegidos por el optimizador (14.295 repartos, Monte Carlo con incertidumbre de la ventaja, revalidado).
-export const PESOS = { NBA1: 1.5, P1T_2GOLES: 1.5, NBA2_K2: 1, GRATIS_EMPATE: 0.5, F_R: 0.5, TENIS_CLV: 0.5, NHL_R1: 0.5 };
+export const PESOS = { NBA1: 1.5, P1T_2GOLES: 1.5, NBA2_K2: 1, GRATIS_EMPATE: 0.5, F_R: 0.5, TENIS_CLV: 0.5, NHL_R1: 0.5, ESPORTS: 0.5 };
 export const NOMBRES = { NBA1: 'NBA modelo 1', P1T_2GOLES: '1ª parte: 2 goles hacia el min 20', NBA2_K2: 'NBA (línea que se moverá)',
-  GRATIS_EMPATE: 'Empates gratis', F_R: 'Fútbol 1X2', TENIS_CLV: 'Tenis', NHL_R1: 'NHL' };
+  GRATIS_EMPATE: 'Empates gratis', F_R: 'Fútbol 1X2', TENIS_CLV: 'Tenis', NHL_R1: 'NHL', ESPORTS: 'Esports (Elo vs precio)' };
 export function banca() { const b = Number(process.env.BANCA || 400); return Number.isFinite(b) && b > 0 ? b : 400; }
 /** € a apostar (redondeado a 0,50 €, mínimo 0,50 €). */
 export function stakeEur(estrategia, b = banca()) {
@@ -12,7 +12,7 @@ export function stakeEur(estrategia, b = banca()) {
 }
 /** Importe según la ventaja del pick (política definitiva del comité: «amplia con importe según ventaja», Kelly fraccional).
  *  ventaja = ventaja a posteriori de la estrategia × (valor del pick / valor medio de la estrategia); importe ∝ ventaja / (cuota − 1). */
-export const VENTAJA = { NBA2_K2: [0.0158, 0.0314], GRATIS_EMPATE: [0.012, 0.0161], P1T_2GOLES: [0.010, 0.0456], NBA1: [0.012, 0.0371] };
+export const VENTAJA = { NBA2_K2: [0.0158, 0.0314], GRATIS_EMPATE: [0.012, 0.0161], P1T_2GOLES: [0.010, 0.0456], NBA1: [0.012, 0.0371], ESPORTS: [0.02, 0.06] };
 /** Importe «base» en la escala de una banca de 400 € (0,5–8 €): mide cuánta ventaja tiene el pick. Menos de 1 € = no se juega. */
 export function importeBase(estrategia, valor, cuota) {
   const [mu, vm] = VENTAJA[estrategia] || [0, 1];
