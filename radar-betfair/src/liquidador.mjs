@@ -154,6 +154,8 @@ export function libroMd(recs, ahora = new Date()) {
     '## Balance', '', '| | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |', '|---|---|---|---|---|---|---|', `| **Total** | ${tot(cer)} |`];
   for (const t of [...new Set(cer.map((r) => r.tipo))].sort()) l.push(`| ${md(t)} | ${tot(cer.filter((r) => r.tipo === t))} |`);
   for (const m of [...new Set(cer.map((r) => diaMadrid(r.enviado).slice(0, 7)))].sort().reverse()) l.push(`| ${m} | ${tot(cer.filter((r) => diaMadrid(r.enviado).startsWith(m)))} |`);
+  const cv = recs.filter((r) => Number.isFinite(r.clv));
+  if (cv.length) l.push('', `**CLV de los empates** (cuota del pick frente a la cuota justa de cierre de Pinnacle): ${(100 * cv.reduce((s, r) => s + r.clv, 0) / cv.length).toFixed(1).replace('.', ',')} % de media en ${cv.length} picks · ${cv.filter((r) => r.clv > 0).length} mejores que el cierre. Positivo sostenido = ventaja real.`);
   l.push('', '## Picks', '', '| Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |', '|---|---|---|---|---|---|---|---|');
   let acum = 0;
   const filas = [...recs].filter((r) => r.estado !== 'sin_resultado').sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)))
