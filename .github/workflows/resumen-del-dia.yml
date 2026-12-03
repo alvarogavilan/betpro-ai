@@ -40,6 +40,12 @@ jobs:
           path: estado-nba.json
           key: avisos-nba-${{ github.run_id }}
           restore-keys: avisos-nba-
+      - name: Recuperar estado esports
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-esports.json
+          key: esports-${{ github.run_id }}
+          restore-keys: esports-
       - name: Recuperar estado empates
         uses: actions/cache/restore@v4
         with:
@@ -61,6 +67,9 @@ jobs:
       - name: Empates
         continue-on-error: true
         run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
+      - name: Esports (Elo + precios públicos de Polymarket)
+        continue-on-error: true
+        run: node radar-betfair/src/esports.mjs estado-esports.json
       - name: Mandar el resumen único
         run: node radar-betfair/src/resumen.mjs buzon.json estado-nba.json "$INICIO"
       - name: Guardar estado NBA
@@ -69,6 +78,12 @@ jobs:
         with:
           path: estado-nba.json
           key: avisos-nba-${{ github.run_id }}
+      - name: Guardar estado esports
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado-esports.json
+          key: esports-${{ github.run_id }}
       - name: Guardar estado empates
         if: always()
         uses: actions/cache/save@v4

@@ -14,6 +14,7 @@
 // Entorno: THE_ODDS_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (se limpian espacios y texto pegado de más).
 
 import fs from 'node:fs';
+import { fichaNba } from './ficha.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { stakeEur, stakeValor, eur as eurPlan, banca } from './plan.mjs';
@@ -128,6 +129,8 @@ export function calcularFeatures(g, hist, modelo) {
   };
   for (const c of ['mar_r10', 'ats_close_r10', 'mvf_r10', 'mvf_r30', 'travel', 'tz_shift', 'road_trip', 'g7', 'three_in_four', 'b2b', 'rest'])
     f[`${c}_d`] = z(E[c] - A[c]);
+  // detalle para la ficha del pick (no enumerable: no cambia los rasgos del modelo)
+  Object.defineProperty(f, 'det', { value: { E, A, tk_sum, tp_sum, mk_diff, pf_diff, elo_diff }, enumerable: false });
   return f;
 }
 export function predecir(f, m) { return m.intercepto + Object.entries(m.coef).reduce((s, [k, c]) => s + c * f[k], 0); }
@@ -136,7 +139,9 @@ export function predecir(f, m) { return m.intercepto + Object.entries(m.coef).re
 export function candidato(g, f, modelo) {
   const pt = predecir(f, modelo.mercados.total), ps = predecir(f, modelo.mercados.spread), q = modelo.cuota_supuesta;
   const evT = normCdf(Math.abs(pt) / modelo.sigma_total) * q - 1, evS = normCdf(Math.abs(ps) / modelo.sigma_spread) * q - 1;
-  const base = { game: g, pred_total: pt, pred_spread: ps };
+  const aporte = (m) => Object.fromEntries(Object.entries(m.coef).map(([k, c]) => [k, c * f[k]]));
+  const base = { game: g, pred_total: pt, pred_spread: ps, det: f.det };
+  base.contrib = evT >= evS ? aporte(modelo.mercados.total) : aporte(modelo.mercados.spread);
   if (evT >= evS) return { ...base, mercado: 'total', lado: pt >= 0 ? 'OVER' : 'UNDER', linea_ref: g.open_total, mov_previsto: pt, cierre_previsto: g.open_total + pt, ev_prev: evT };
   // ps > 0: el local se hará más favorito (su hándicap baja) -> LOCAL a la apertura
   return { ...base, mercado: 'spread', lado: ps >= 0 ? 'LOCAL' : 'VISITANTE', linea_ref: g.open_spread_home, mov_previsto: ps, cierre_previsto: g.open_spread_home - ps, ev_prev: evS };
@@ -411,7 +416,7 @@ export async function modoApertura(ctx) {
     estado.picks.push({ id: s.game.game_id, date_et: hoy, start_time_utc: s.game.start_time_utc, home_team: s.game.home_team, away_team: s.game.away_team,
       mercado: s.mercado, lado: s.lado, linea: s.linea_ref, mov_previsto: +s.mov_previsto.toFixed(3), ev_prev: +s.ev_prev.toFixed(4),
       apuesta: s.mercado === 'total' ? `${s.lado === 'OVER' ? 'Más' : 'Menos'} ${num(s.linea_ref)}` : `${s.lado === 'LOCAL' ? s.game.home_team : s.game.away_team} ${signo(s.lado === 'LOCAL' ? s.linea_ref : -s.linea_ref)}`,
-      estado: 'pendiente', enviado: ahora.toISOString() });
+      estado: 'pendiente', enviado: ahora.toISOString(), analisis: fichaNba(s) });
     mensajes.push({ texto, enviado: false });
   }
   for (const m of mensajes) { log(m.texto); m.enviado = await enviar(m.texto); }
