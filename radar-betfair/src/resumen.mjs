@@ -8,6 +8,7 @@ import { stakeEur, stakeValor, importeBase, stakeDirecto, bancaMinima, eur, banc
 import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
+import { enviarTelegram, trocear, credenciales } from './envio.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
@@ -122,18 +123,9 @@ async function main() {
   const sel = elegirMejores(nba, empates, undefined, undefined, esp);
   const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, esportsParte, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
-  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').replace(/\s+/g, '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
-  const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
-  if (!(tok && chat)) { console.log('Falta Telegram: no se envía'); return; }
-  // Telegram admite 4096 caracteres: se parte por bloques si hiciera falta
-  const trozos = []; let cur = '';
-  for (const bl of texto.split('\n\n')) { if ((cur + '\n\n' + bl).length > 3900 && cur) { trozos.push(cur); cur = bl; } else cur = cur ? cur + '\n\n' + bl : bl; }
-  if (cur) trozos.push(cur);
-  for (const t of trozos) {
-    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: t, parse_mode: 'HTML', disable_web_page_preview: true }) });
-    const j = await r.json().catch(() => ({}));
-    console.log(j.ok ? 'Telegram: enviado' : `Telegram: ERROR ${j.error_code || r.status} ${j.description || ''}`);
-    if (!j.ok) process.exitCode = 1;
-  }
+  const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const final = fallos.length ? `${texto}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : texto;
+  if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
+  for (const t of trocear(final)) if (!(await enviarTelegram(t))) process.exitCode = 1;
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });

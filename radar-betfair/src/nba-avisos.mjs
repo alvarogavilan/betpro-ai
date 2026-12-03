@@ -15,6 +15,7 @@
 
 import fs from 'node:fs';
 import { fichaNba } from './ficha.mjs';
+import { enviarTelegram } from './envio.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { stakeEur, stakeValor, eur as eurPlan, banca } from './plan.mjs';
@@ -530,10 +531,7 @@ async function main() {
       b.push({ tipo: 'nba-texto', texto: txt }); fs.writeFileSync(buzon, JSON.stringify(b)); return true;
     }
     if (!tok || !chat) { console.log('Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID: no se envía'); return false; }
-    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, disable_web_page_preview: true }) });
-    const j = await r.json().catch(() => ({}));
-    console.log(j.ok ? 'Telegram: enviado' : `Telegram: ERROR ${j.error_code || r.status} ${j.description || ''}`);
-    return !!j.ok;
+    return enviarTelegram(txt, { html: false });
   };
   // Sin clave (o con FUENTE_NBA=espn): líneas y resultados públicos de ESPN, gratis y sin límite mensual
   const usarEspn = !key || process.env.FUENTE_NBA === 'espn';

@@ -63,3 +63,6 @@ jobs:
         with:
           path: enviados-directo.json
           key: directo-futbol-${{ github.run_id }}
+      - name: Avisar por Telegram si algo ha fallado
+        if: failure()
+        run: node radar-betfair/src/avisar-fallo.mjs "el vigilante del directo"
