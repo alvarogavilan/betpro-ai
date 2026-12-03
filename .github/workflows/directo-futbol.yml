@@ -20,7 +20,7 @@ on:
     - cron: '30 22 * * *'   # 23:30-05:20 (América de noche)
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: directo-futbol
@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 358
     env:
+      REGISTRO: registro
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
       BANCA: ${{ vars.BANCA || '400' }}
@@ -49,6 +50,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Traer el libro de picks (rama registro-picks)
+        run: |
+          if git ls-remote --exit-code --heads origin registro-picks >/dev/null; then
+            git clone -q --depth 20 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+          else
+            mkdir registro && cd registro && git init -q -b registro-picks && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '# Libro de picks\n\nCada pick enviado a Telegram (picks/<día>/) con su resultado, y los resúmenes diarios. Lo escribe el sistema solo.\n' > README.md
+          fi
       - name: Recuperar avisos ya enviados
         uses: actions/cache/restore@v4
         with:

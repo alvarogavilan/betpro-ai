@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// Liquidador: mira los picks pendientes del libro (registro.mjs), comprueba con fuentes gratis si el evento ha terminado
+// (ESPN para NBA y fútbol, Polymarket para esports), manda a Telegram ✅/❌ con el marcador y, a partir de las 23:45
+// (hora de España), el resumen detallado del día. Lo llaman el vigilante del directo (cada 10 min) y el resumen de la mañana.
+// Uso: node src/liquidador.mjs <dir registro>
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { leer, guardar, sincronizar, diaMadrid, horaMadrid } from './registro.mjs';
+import { registro as regEspn } from './recolector.mjs';
+import { API as POLY, partido as partidoPoly, normEq } from './esports.mjs';
+import { enviarTelegram, trocear } from './envio.mjs';
+
+const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleString('es-ES')} €`;
+const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
+const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
+const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', directo: '⏱️ Directo', esports: '🎮 Esports' };
+async function json(fetchFn, url) {
+  const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
+}
+// football-data (Div) → ESPN
+export const DIV_ESPN = { E0: 'eng.1', E1: 'eng.2', E2: 'eng.3', E3: 'eng.4', EC: 'eng.5', SC0: 'sco.1', SC1: 'sco.2', SC2: 'sco.3', SC3: 'sco.4',
+  D1: 'ger.1', D2: 'ger.2', SP1: 'esp.1', SP2: 'esp.2', I1: 'ita.1', I2: 'ita.2', F1: 'fra.1', F2: 'fra.2', N1: 'ned.1', P1: 'por.1', B1: 'bel.1', T1: 'tur.1', G1: 'gre.1' };
+
+// ------------------------------------------------------------------ nombres
+const ALIAS = { man: 'manchester', utd: 'united', 'nott m': 'nottingham', nottm: 'nottingham', ath: 'athletic', sp: 'sporting', wolves: 'wolverhampton',
+  qpr: 'queens park rangers', mgladbach: 'monchengladbach', "m gladbach": 'monchengladbach', psg: 'paris saint germain', inter: 'internazionale', fc: '', sd: '', cf: '', ac: '', afc: '', sc: '', ud: '', cd: '', rcd: '' };
+const tokens = (s) => normEq(s).split(' ').map((t) => (ALIAS[t] ?? t)).join(' ').split(' ').filter((t) => t.length >= 2);
+/** Parecido de dos nombres de equipo (0-1): palabras iguales o una empieza por la otra (≥ 3 letras). */
+export function parecido(a, b) {
+  const A = tokens(a), B = tokens(b); if (!A.length || !B.length) return 0;
+  const ok = (x, y) => x === y || (x.length >= 3 && y.length >= 3 && (x.startsWith(y) || y.startsWith(x)));
+  const n = A.filter((x) => B.some((y) => ok(x, y))).length;
+  return n / Math.min(A.length, B.length);
+}
+/** Evento de ESPN que mejor encaja con local/visitante (o null si ninguno encaja en los dos). */
+export function buscarEvento(evs, local, visitante) {
+  let mejor = null, pm = 0;
+  for (const ev of evs) {
+    const c = ev.competitions?.[0], h = c?.competitors?.find((x) => x.homeAway === 'home'), a = c?.competitors?.find((x) => x.homeAway === 'away');
+    if (!h || !a) continue;
+    const s1 = parecido(local, h.team?.displayName) , s2 = parecido(visitante, a.team?.displayName);
+    const s = Math.min(Math.max(s1, parecido(local, h.team?.shortDisplayName || '')), Math.max(s2, parecido(visitante, a.team?.shortDisplayName || '')));
+    if (s > pm) { pm = s; mejor = ev; }
+  }
+  return pm >= 0.5 ? mejor : null;
+}
+
+// ------------------------------------------------------------------ resultado de cada tipo
+async function eventosDia(fetchFn, ruta, t) {
+  const out = [];
+  for (const d of [t - 86400000, t, t + 86400000]) { try { out.push(...((await json(fetchFn, `${ESPN}/${ruta}/scoreboard?dates=${ymd(d)}`)).events || [])); } catch {} }
+  return out;
+}
+const terminado = (ev) => !!(ev.competitions?.[0]?.status?.type?.completed || ev.status?.type?.completed);
+const goles = (ev) => { const c = ev.competitions[0], h = c.competitors.find((x) => x.homeAway === 'home'), a = c.competitors.find((x) => x.homeAway === 'away'); return [Number(h.score), Number(a.score)]; };
+
+/** Devuelve {estado: 'ganada'|'perdida'|'nula', marcador, detalle} o null si aún no ha terminado / no se encuentra. */
+export async function resultado(r, fetchFn = globalThis.fetch) {
+  const R = r.resolver || {}, t = Date.parse(r.inicio || r.enviado);
+  if (r.tipo === 'nba') {
+    const evs = await eventosDia(fetchFn, 'basketball/nba', t - 5 * 3600000);
+    // en la NBA el apodo (última palabra) es único: «Clippers», «Lakers», «76ers»…
+    const apodo = (s) => normEq(s).split(' ').pop();
+    const ev = evs.find((e) => { const c = e.competitions?.[0]; const h = c?.competitors?.find((x) => x.homeAway === 'home'), a = c?.competitors?.find((x) => x.homeAway === 'away');
+      return h && a && apodo(h.team?.displayName) === apodo(R.home) && apodo(a.team?.displayName) === apodo(R.away) && Math.abs(Date.parse(e.date) - t) < 36 * 3600000; });
+    if (!ev || !terminado(ev)) return null;
+    const [hs, as] = goles(ev), tot = hs + as, mar = hs - as;
+    const d = R.mercado === 'total' ? (R.lado === 'OVER' ? tot - R.linea : R.linea - tot) : (R.lado === 'LOCAL' ? mar + R.linea : -mar - R.linea);
+    return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: R.mercado === 'total' ? `${tot} puntos` : `diferencia ${mar > 0 ? '+' : ''}${mar} para el local` };
+  }
+  if (r.tipo === 'empate') {
+    const lg = DIV_ESPN[R.div]; if (!lg) return null;
+    const ev = buscarEvento(await eventosDia(fetchFn, `soccer/${lg}`, t), R.local, R.visitante);
+    if (!ev || !terminado(ev)) return null;
+    const [hs, as] = goles(ev);
+    return { estado: hs === as ? 'ganada' : 'perdida', marcador: `${hs}-${as}`, detalle: hs === as ? 'empate' : hs > as ? 'ganó el local' : 'ganó el visitante' };
+  }
+  if (r.tipo === 'directo') {
+    let ev = null;
+    for (const d of [Date.parse(R.dia), Date.parse(R.dia) + 86400000]) {
+      try { ev = ((await json(fetchFn, `${ESPN}/soccer/${R.liga}/scoreboard?dates=${ymd(d)}`)).events || []).find((e) => String(e.id) === R.evento); } catch {}
+      if (ev) break;
+    }
+    if (!ev) return null;
+    const st = ev.competitions?.[0]?.status || ev.status, x = regEspn(ev, 'futbol', R.liga);
+    const pasoDescanso = terminado(ev) || Number(st?.period) >= 2 || /half/i.test(st?.type?.name || '');
+    if (!pasoDescanso || !x?.descanso) return null;
+    const ht = x.descanso[0] + x.descanso[1];
+    return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle: `${ht} goles en la 1ª parte` };
+  }
+  if (r.tipo === 'esports') {
+    let ev; try { ev = await json(fetchFn, `${POLY}/events/${R.evento}`); } catch { return null; }
+    const p = partidoPoly(ev, R.juego); if (!p || p.ganador == null) return null;
+    return { estado: p.ganador === R.lado ? 'ganada' : 'perdida', marcador: `ganó ${p.eq[p.ganador]}`, detalle: '' };
+  }
+  return null;
+}
+export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (r.cuota - 1) : r.estado === 'perdida' ? -r.importe : 0);
+
+// ------------------------------------------------------------------ mensajes
+export function textoResultado(r) {
+  const cab = r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)';
+  return `${cab} · ${ICONO[r.tipo] || r.tipo}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
+    `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
+    `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(r.cuota)}`;
+}
+export function textoDia(dia, recs, mes = []) {
+  const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
+  const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}`, ''];
+  if (!recs.length) l.push('Hoy no se mandó ningún pick: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
+  const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
+  for (const r of [...recs].sort((a, b) => orden[a.estado] - orden[b.estado] || String(a.inicio).localeCompare(String(b.inicio)))) {
+    const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
+    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(r.cuota)} · ${Math.round(r.importe)} €` +
+      (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`));
+  }
+  const cer = recs.filter((r) => r.estado !== 'pendiente'), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
+  const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
+  if (recs.length) {
+    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${recs.length - cer.length ? ` · ${recs.length - cer.length} pendientes` : ''}`);
+    l.push(`<b>Balance del día:</b> ${eu(bal)}${ap ? ` sobre ${Math.round(ap).toLocaleString('es-ES')} € apostados (${(100 * bal / ap).toFixed(1).replace('.', ',')} %)` : ''}`);
+    const porTipo = {}; for (const r of cer) { const k = r.tipo; porTipo[k] = (porTipo[k] || 0) + beneficio(r); }
+    if (Object.keys(porTipo).length > 1) l.push(`Por tipo: ${Object.entries(porTipo).map(([k, v]) => `${ICONO[k] || k} ${eu(v)}`).join(' · ')}`);
+  }
+  const cm = mes.filter((r) => r.estado !== 'pendiente');
+  if (cm.length) {
+    const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => r.estado === 'ganada').length;
+    l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %`);
+  }
+  l.push('', '<i>Cálculo a la cuota mínima de cada pick. Si te dieron más, ganaste algo más: apúntalo en la app (Mis apuestas).</i>');
+  return l.join('\n');
+}
+
+// ------------------------------------------------------------------ ciclo
+/** Liquida lo pendiente, manda los resultados y, si toca, el resumen del día. Devuelve {liquidados, resumen}. */
+export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTelegram, ahora = new Date(), log = console.log } = {}) {
+  const recs = leer(dir, 40), nuevos = [];
+  for (const r of recs.filter((x) => x.estado === 'pendiente')) {
+    const ini = Date.parse(r.inicio || r.enviado);
+    if (Number.isFinite(ini) && ahora - ini < (r.tipo === 'directo' ? 30 * 60000 : 100 * 60000)) continue;   // aún no puede haber acabado
+    let res = null; try { res = await resultado(r, fetchFn); } catch (e) { log(`liquidador ${r.id}: ${e.message}`); }
+    if (!res) { if (ahora - ini > 4 * 86400000) { r.estado = 'sin_resultado'; guardar(r); } continue; }
+    Object.assign(r, res, { liquidado: ahora.toISOString() }); nuevos.push(r);
+  }
+  // un mensaje por pick (si hay muchos a la vez, se juntan para no saturar)
+  if (nuevos.length) {
+    const texto = nuevos.map(textoResultado).join('\n\n');
+    for (const t of trocear(texto)) if (!(await enviar(t))) { log('liquidador: Telegram no respondió; se reintentará'); return { liquidados: 0, resumen: false }; }
+    for (const r of nuevos) { r.avisado = ahora.toISOString(); guardar(r); }
+    log(`liquidador: ${nuevos.length} resultados enviados`);
+  }
+  // resumen del día: a partir de las 23:45, o de madrugada si el de ayer no salió
+  let resumen = false;
+  const hoy = diaMadrid(ahora), min = horaMadrid(ahora);
+  const dia = min >= 23 * 60 + 45 ? hoy : min < 6 * 60 ? diaMadrid(new Date(ahora - 86400000)) : null;
+  const fr = dia && path.join(dir, 'resumenes', `${dia}.json`);
+  if (dia && !fs.existsSync(fr)) {
+    const delDia = leer(dir, 40).filter((r) => diaMadrid(r.enviado) === dia && r.estado !== 'sin_resultado');
+    const delMes = leer(dir, 40).filter((r) => diaMadrid(r.enviado).slice(0, 7) === dia.slice(0, 7) && diaMadrid(r.enviado) <= dia);
+    const t = textoDia(dia, delDia, delMes);
+    let ok = true; for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
+    if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length }) + '\n'); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
+  }
+  if (nuevos.length || resumen) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`);
+  return { liquidados: nuevos.length, resumen };
+}
+
+async function main() {
+  const dir = process.argv[2] || 'registro';
+  const r = await ciclo(dir);
+  console.log(`liquidador: ${r.liquidados} liquidados${r.resumen ? ' · resumen del día enviado' : ''}`);
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });

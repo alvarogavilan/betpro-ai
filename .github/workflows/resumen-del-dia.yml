@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: resumen-del-dia
@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      REGISTRO: registro
       THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY }}
       DIAG_CLAVES: secreto BETPRO_ODDS_API_KEY=${{ secrets.BETPRO_ODDS_API_KEY != '' }} THE_ODDS_API_KEY=${{ secrets.THE_ODDS_API_KEY != '' }} ODDS_API_KEY=${{ secrets.ODDS_API_KEY != '' }} variable BETPRO_ODDS_API_KEY=${{ vars.BETPRO_ODDS_API_KEY != '' }}
       SIN_CLAVE_NBA: ${{ (secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY) == '' && '1' || '0' }}
@@ -34,6 +35,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Traer el libro de picks (rama registro-picks)
+        run: |
+          if git ls-remote --exit-code --heads origin registro-picks >/dev/null; then
+            git clone -q --depth 20 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+          else
+            mkdir registro && cd registro && git init -q -b registro-picks && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '# Libro de picks\n\nCada pick enviado a Telegram (picks/<día>/) con su resultado, y los resúmenes diarios. Lo escribe el sistema solo.\n' > README.md
+          fi
       - name: Recuperar estado NBA
         uses: actions/cache/restore@v4
         with:

@@ -169,7 +169,9 @@ async function main() {
   const buzon = process.env.BUZON, apuntar = (x) => { let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {} b.push(x); fs.writeFileSync(buzon, JSON.stringify(b)); };
   for (const p of picks) {
     console.log(texto(p).replace(/<[^>]+>/g, '') + '\n  ' + p.analisis.join('\n  '));
-    if (buzon) apuntar({ tipo: 'esports', ...p });
+    // EN PAPEL desde el 03/12/2026: con 7.285 partidos (historial_test.py) la regla pierde contra los precios a los que se
+    // puede apostar (−4 % a −11 %); solo «ganaba» contra el primer precio de Polymarket. Se siguen midiendo sin mandarlos.
+    if (buzon && process.env.ESPORTS_ACTIVO === '1') apuntar({ tipo: 'esports', ...p });
     estado.picks.push({ id: p.id, juego: p.juego, equipo: p.equipo, lado: p.lado, local: p.local, visitante: p.visitante, inicio: p.inicio, cuotaMinima: p.cuotaMinima, estado: 'pendiente' });
   }
   if (buzon && liq.length) apuntar({ tipo: 'esports-liq', liq });
