@@ -43,6 +43,11 @@ test('resultado empate y directo (goles de la 1ª parte)', async () => {
   const f2 = fetchDe({ 'soccer/swe.1': { events: [ev('77', 'A', 'B', 3, 1, true, { details: det })] } });
   const x = await resultado(d, f2);
   assert.equal(x.estado, 'ganada'); assert.equal(x.marcador, '2-1 al descanso');
+  assert.match(x.detalle, /min 10', 19', 45\+2'/); assert.match(x.detalle, /aviso en el min 20/);
+  const tarde = { ...d, resolver: { ...d.resolver, minuto: 46 } };   // el 3.er gol (45+2, min 47 de reloj) ya había llegado
+  const f3 = fetchDe({ 'soccer/swe.1': { events: [ev('77', 'A', 'B', 3, 1, true, { details: det.map((g, i) => (i === 2 ? { ...g, clock: { value: 1300, displayValue: "22'" } } : g)) })] } });
+  const y = await resultado({ ...tarde, resolver: { ...d.resolver, minuto: 24 } }, f3);
+  assert.equal(y.estado, 'nula'); assert.match(y.detalle, /antes del aviso/);
 });
 
 test('ciclo: liquida, avisa una sola vez y manda el resumen del día a las 23:45', async () => {

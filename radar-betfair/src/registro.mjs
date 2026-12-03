@@ -43,7 +43,7 @@ export function deEsports(p, b = banca(), ahora = new Date()) {
 export function deDirecto(p, cuota, b = banca(), ahora = new Date()) {
   return { id: `dir-${p.liga}-${p.id}`, tipo: 'directo', enviado: ahora.toISOString(), inicio: ahora.toISOString(), partido: `${p.local} – ${p.visitante}`,
     seleccion: `Más de 2,5 goles en la 1ª parte (iba ${p.gl}-${p.gv}, min ${p.minuto})`, cuota, importe: stakeDirecto(b), estado: 'pendiente',
-    resolver: { liga: p.liga, evento: String(p.id), dia: ahora.toISOString().slice(0, 10) } };
+    resolver: { liga: p.liga, evento: String(p.id), dia: ahora.toISOString().slice(0, 10), minuto: p.minuto } };
 }
 
 // ------------------------------------------------------------------ ficheros

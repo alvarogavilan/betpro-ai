@@ -30,8 +30,13 @@ function cuotaMinimaGlobal(min, goleadora) {
   }
   return Math.round((T.at(-1)[col] + 0.07 * (min - T.at(-1).minuto)) * 100) / 100;
 }
+/** Solo ligas con historia propia en la base (34 ligas, 2023-26). En las demás (Sudamérica salvo Brasil, MLS, México,
+ *  copas europeas) no hay datos para saber cuántas veces llega el 3.er gol: el método no está probado ahí y no se avisa.
+ *  Ejemplo: Paraguay no está en la base y la única liga sudamericana que sí está (Brasil) convierte el 44,5 % al min 24
+ *  frente al 50,5 % de la media: avisar allí con la cuota de la media es apostar sin ventaja. */
+export const conDatos = (liga) => !!tablaDirecto().ligas?.[liga];
 export function candidatos(partidos, enviados = {}) {
-  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga) && !enviados[p.id]);
+  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga) && !enviados[p.id]);
 }
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga);
