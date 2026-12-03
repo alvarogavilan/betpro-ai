@@ -1,0 +1,38 @@
+name: Ampliar ligas del directo (historial ESPN desde 2023)
+
+# Descarga de ESPN (gratis) todos los partidos desde 2023 de las ligas que no están en Football Charts, con el minuto
+# de cada gol, y amplía la tabla del directo (src/datos/directo_1t_ligas.json). El resultado se deja en la rama
+# biblioteca-viva (directo/) para revisarlo y llevarlo a main.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (AAAA-MM-DD)'
+        required: false
+        default: '2023-01-01'
+
+permissions:
+  contents: write
+
+jobs:
+  ampliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar el historial de ESPN
+        run: node radar-betfair/src/historial-directo.mjs historial_directo.jsonl "${{ inputs.desde || '2023-01-01' }}"
+      - name: Ampliar la tabla del directo
+        run: |
+          cp radar-betfair/src/datos/directo_1t_ligas.json tabla.json
+          node radar-betfair/src/historial-directo.mjs --ampliar historial_directo.jsonl tabla.json | tee informe.json
+      - name: Guardar en la rama biblioteca-viva
+        run: |
+          git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          mkdir -p vivo/directo && cp historial_directo.jsonl tabla.json informe.json vivo/directo/
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Directo: historial ESPN de ligas nuevas" && git push -q origin HEAD:biblioteca-viva
