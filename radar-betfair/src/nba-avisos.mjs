@@ -16,7 +16,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { stakeEur, eur as eurPlan, banca } from './plan.mjs';
+import { stakeEur, stakeValor, eur as eurPlan, banca } from './plan.mjs';
+import { crearApiEspn } from './espn.mjs';
 const DATOS = new URL('./datos/nba/', import.meta.url);
 export const API = 'https://api.the-odds-api.com';
 export const DEPORTE = 'basketball_nba';
@@ -294,7 +295,7 @@ export function textoPick(s) {
   return `🏀 NBA · ${apuesta} en ${partido} (${hora})\n` +
     `Entra si Bet365 ofrece ${mejor} con cuota ≥ ${num(CUOTA_MINIMA.toFixed(2))}. Si no, no entres.\n` +
     `Motivo: ${motivo} Ventaja estimada ${num((100 * s.ev_prev).toFixed(1))} %.\n` +
-    `Apuesta: ${eurPlan(stakeEur('NBA2_K2'))} (banca ${eurPlan(banca())}, plan del comité).`;
+    `Apuesta: ${eurPlan(stakeValor('NBA2_K2', s.ev_prev, CUOTA_MINIMA))} (banca ${eurPlan(banca())}, plan del comité).`;
 }
 const u = (x) => `${x >= 0 ? '+' : ''}${num(x.toFixed(2))} u`;
 export function textoBalance(liquidados, picks) {
@@ -529,12 +530,10 @@ async function main() {
     console.log(j.ok ? 'Telegram: enviado' : `Telegram: ERROR ${j.error_code || r.status} ${j.description || ''}`);
     return !!j.ok;
   };
-  if (!key) {
-    console.log('Falta THE_ODDS_API_KEY (secreto BETPRO_ODDS_API_KEY). Ver GUIA_NBA_GRATIS.md');
-    if (modo === 'prueba') await enviar('❌ Avisos NBA: falta la clave de The Odds API. Añade el secreto BETPRO_ODDS_API_KEY en GitHub (ver GUIA_NBA_GRATIS.md).');
-    fs.writeFileSync(fichero, JSON.stringify(estado)); return;
-  }
-  const ctx = { api: crearApi(key), estado, modelo, semilla, ahora: new Date(), enviar, log: (t) => console.log(t) };
+  // Sin clave (o con FUENTE_NBA=espn): líneas y resultados públicos de ESPN, gratis y sin límite mensual
+  const usarEspn = !key || process.env.FUENTE_NBA === 'espn';
+  if (usarEspn) console.log('Fuente NBA: ESPN (gratis, sin clave)');
+  const ctx = { api: usarEspn ? crearApiEspn() : crearApi(key), estado, modelo, semilla, ahora: new Date(), enviar, log: (t) => console.log(t) };
   try { await ejecutar(modo, ctx); }
   finally { fs.writeFileSync(fichero, JSON.stringify(estado)); }
 }

@@ -2,6 +2,6 @@
   "name": "betpro-radar-betfair",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node src/radar.mjs", "test": "node --test test/radar.test.mjs test/live.test.mjs test/centro-europa.test.mjs test/reino-unido.test.mjs test/europa-resto.test.mjs test/minutos.test.mjs test/america.test.mjs test/biblioteca-completa.test.mjs test/tenis.test.mjs test/nba.test.mjs test/picks.test.mjs test/alertas.test.mjs test/biblioteca.test.mjs test/empates.test.mjs test/nba-avisos.test.mjs test/gratis/empates-gratis.test.mjs" },
+  "scripts": { "start": "node src/radar.mjs", "test": "node --test test/radar.test.mjs test/live.test.mjs test/centro-europa.test.mjs test/reino-unido.test.mjs test/europa-resto.test.mjs test/minutos.test.mjs test/america.test.mjs test/biblioteca-completa.test.mjs test/tenis.test.mjs test/nba.test.mjs test/picks.test.mjs test/alertas.test.mjs test/biblioteca.test.mjs test/empates.test.mjs test/nba-avisos.test.mjs test/gratis/empates-gratis.test.mjs test/espn.test.mjs" },
   "engines": { "node": ">=20" }
 }

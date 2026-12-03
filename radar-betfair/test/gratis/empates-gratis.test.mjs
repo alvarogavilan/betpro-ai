@@ -111,7 +111,7 @@ test("liquidar empates con resultados de football-data", () => {
 });
 test("textos con € y parte del día", () => {
   const p = { fecha: "2026-12-05", hora: "15:00", liga: "E1", local: "Leeds", visitante: "Hull", cuota: 3.4, cuotaMinima: 3.3, valor: 0.02 };
-  assert.match(mensajePick(p), /Apuesta: <b>1 €<\/b> \(banca 400 €\)/);
+  assert.match(mensajePick(p), /Apuesta: <b>1,50 €<\/b> \(banca 400 €\)/);
   const t = textoParte({ fecha: "03/12/2026", activos: [p], bal: { ayer: [{ local: "Leeds", visitante: "Hull", goles: "1-1", gano: true, pnl: 2.4 }], n: 3, ganadas: 1, eur: 0.4 }, b: 400 });
   assert.match(t, /PARTE DEL DÍA/); assert.match(t, /empate ≥ <b>3,30<\/b>/); assert.match(t, /min 20: 1,76/); assert.match(t, /Acumulado: 1\/3/);
   assert.match(textoParte({ fecha: "x" }), /Hoy no hay empates con valor/);
@@ -139,7 +139,7 @@ test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e imp
     empates: [{ fecha: '05/12/2026', hora: '15:00', liga: 'E1', local: 'Hull', visitante: 'Millwall', cuota: 3.5, cuotaMinima: 3.3 }],
     parte: { enJuego: 2, bal: { ayer: [], n: 0 }, aprendizaje: { n: 40, media: 0.02, pausa: false, ligasFuera: [] } } });
   assert.match(t, /Haz estas <b>2<\/b> apuestas/);
-  assert.match(t, /total 3 €/);
+  assert.match(t, /total 6,50 €/);
   assert.match(t, /Suns \+4,5/);
   assert.match(t, /Hull – Millwall/);
   assert.match(t, /Cuota mínima <b>3,30<\/b>/);
@@ -147,7 +147,7 @@ test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e imp
   assert.match(t, /→ activo/);
   const v = textoResumen({ fecha: 'x', b: 400, sinClaveNba: true });
   assert.match(v, /no hay apuestas antes del partido/);
-  assert.match(v, /falta la clave/);
+  assert.match(v, /líneas públicas de ESPN/);
 });
 
 test('el resumen se queda solo con las mejores apuestas por euros esperados', async () => {
@@ -158,4 +158,13 @@ test('el resumen se queda solo con las mejores apuestas por euros esperados', as
   assert.deepEqual(r.empates.map((p) => p.valor), [0.2, 0.12]);
   assert.deepEqual(r.nba.map((p) => p.ev_prev), [0.05]);
   assert.equal(r.descartadas, 2);
+});
+
+test('importe según ventaja: más ventaja y menos cuota → más euros, con tope y mínimo', async () => {
+  const { stakeValor } = await import('../../src/plan.mjs');
+  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 400), 4.5);
+  assert.equal(stakeValor('NBA2_K2', 0.2, 1.87, 400), 8);          // tope 2 % de la banca
+  assert.equal(stakeValor('GRATIS_EMPATE', 0.016, 3.6, 400), 1);
+  assert.equal(stakeValor('GRATIS_EMPATE', 0.001, 5, 400), 0.5);    // mínimo
+  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 800), 9);          // escala con la banca
 });

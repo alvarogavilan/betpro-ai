@@ -1,0 +1,63 @@
+name: Directo fútbol 1ª parte (marcadores ESPN gratis)
+
+# Vigila cada 90 s los marcadores de ~50 ligas y avisa por Telegram cuando un partido va con 2 goles hacia el minuto 17-26
+# de la 1ª parte, con la cuota mínima que debe pagar Bet365. Cada ejecución vigila hasta 5 h 50 min.
+# Con el repositorio PÚBLICO los minutos de GitHub son gratis: entonces se activan los horarios de abajo.
+on:
+  workflow_dispatch:
+    inputs:
+      duracion:
+        description: 'Minutos vigilando (máx. 350)'
+        required: false
+        default: '350'
+      prueba:
+        description: 'Prueba: solo enseña los partidos en juego, sin Telegram (si/no)'
+        required: false
+        default: 'no'
+  schedule:
+    - cron: '50 10 * * *'   # 11:50-17:40 España (invierno)
+    - cron: '40 16 * * *'   # 17:40-23:30
+    - cron: '30 22 * * *'   # 23:30-05:20 (América de noche)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: directo-futbol
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    # los horarios solo corren si el repositorio es público (minutos gratis); a mano siempre
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      BANCA: ${{ vars.BANCA || '400' }}
+      DURACION_MIN: ${{ inputs.duracion || '350' }}
+      INTERVALO_S: '90'
+      MUESTRA: ${{ inputs.prueba == 'si' && '1' || '0' }}
+      SIN_TELEGRAM: ${{ inputs.prueba == 'si' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar avisos ya enviados
+        uses: actions/cache/restore@v4
+        with:
+          path: enviados-directo.json
+          key: directo-futbol-${{ github.run_id }}
+          restore-keys: directo-futbol-
+      - name: Vigilar marcadores
+        run: node radar-betfair/src/directo-espn.mjs enviados-directo.json
+      - name: Guardar avisos enviados
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: enviados-directo.json
+          key: directo-futbol-${{ github.run_id }}

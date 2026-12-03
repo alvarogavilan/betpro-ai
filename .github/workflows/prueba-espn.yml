@@ -1,0 +1,29 @@
+name: Prueba fuente ESPN (sin Telegram)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: NBA (líneas de hoy y resultados) y fútbol en juego
+        working-directory: radar-betfair
+        run: |
+          node -e "
+          const { crearApiEspn, partidosFutbolEnJuego } = await import('./src/espn.mjs');
+          const { parsearOdds, parsearScores } = await import('./src/nba-avisos.mjs');
+          const api = crearApiEspn();
+          const o = await api('/v4/sports/basketball_nba/odds'); console.log('NBA odds', o.status, (o.data||[]).length, 'partidos');
+          for (const c of parsearOdds(o.data).slice(0, 6)) console.log(' ', c.home_team, '-', c.away_team, c.commence_time, 'total', c.total, 'hándicap local', c.spread_home);
+          const s = await api('/v4/sports/basketball_nba/scores'); console.log('NBA resultados', s.status, parsearScores(s.data).length);
+          const f = await partidosFutbolEnJuego(); console.log('Fútbol en juego', f.partidos.length, 'ligas con error', f.errores.length); console.log(f.errores.slice(0,4).join('\n'));
+          for (const p of f.partidos.slice(0, 8)) console.log(' ', p.nombreLiga, p.local, p.gl + '-' + p.gv, p.visitante, 'parte', p.parte, 'min', p.minuto);
+          " --input-type=module
