@@ -20,9 +20,9 @@ jobs:
       - name: Picks de esports de hoy (no manda nada a Telegram)
         env:
           BUZON: buzon-prueba.json
-          APUESTA_MIN: ${{ vars.APUESTA_MIN }}
-          APUESTA_MAX: ${{ vars.APUESTA_MAX }}
-          BANCA: ${{ vars.BANCA || '400' }}
+          APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
+          APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
+          BANCA: ${{ vars.BANCA || '10000' }}
         run: |
           node radar-betfair/src/esports.mjs estado-prueba.json
           node -e "const e=require('./estado-prueba.json');for(const j of Object.keys(e.elo||{}))console.log(j,Object.keys(e.elo[j]).length,'equipos actualizados');console.log('resultados aplicados',Object.keys(e.hechos||{}).length)"

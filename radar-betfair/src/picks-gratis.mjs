@@ -97,7 +97,12 @@ async function main() {
     try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
     const papel = ap.pausa || ap.ligasFuera.includes(p.liga);
-    if (!papel) { if (buzon) apuntar({ tipo: 'empate', ...p }); else if (await enviar(mensajePick(p)) && process.env.REGISTRO) anotarTarde.push(deEmpate(p)); } else console.log(`(papel) ${p.local} – ${p.visitante}`);
+    if (!papel) {
+      if (buzon) apuntar({ tipo: 'empate', ...p });
+      else if (await enviar(mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push(deEmpate(p)); }
+      // si Telegram no lo entregó, NO se da por enviado: la próxima ejecución lo vuelve a intentar
+      else { console.log(`Telegram no entregó ${p.local} – ${p.visitante}: se reintentará`); process.exitCode = 1; continue; }
+    } else console.log(`(papel) ${p.local} – ${p.visitante}`);
     st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
     st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(papel ? { papel: true } : {}) });
   }
