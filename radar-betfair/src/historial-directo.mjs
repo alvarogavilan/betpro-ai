@@ -16,7 +16,7 @@ export const NUEVAS = ['arg.1', 'arg.2', 'col.1', 'chi.1', 'per.1', 'uru.1', 'ec
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, url) {
   for (let i = 0; ; i++) {
-    try { const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); }
+    try { const r = await fetchFn(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); }
     catch (e) { if (i >= 3) throw e; await espera(1500 * 2 ** i); }
   }
 }

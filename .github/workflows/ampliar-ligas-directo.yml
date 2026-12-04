@@ -1,8 +1,9 @@
 name: Ampliar ligas del directo (historial ESPN desde 2023)
 
 # Descarga de ESPN (gratis) todos los partidos desde 2023 de las ligas que no están en Football Charts, con el minuto
-# de cada gol, y amplía la tabla del directo (src/datos/directo_1t_ligas.json). El resultado se deja en la rama
-# biblioteca-viva (directo/) para revisarlo y llevarlo a main.
+# de cada gol, y amplía la tabla del directo (src/datos/directo_1t_ligas.json). Una tarea por liga en paralelo (con
+# tiempo máximo por petición) y una final que junta todo. El resultado se deja en la rama biblioteca-viva (directo/)
+# para revisarlo y llevarlo a main.
 on:
   workflow_dispatch:
     inputs:
@@ -15,9 +16,15 @@ permissions:
   contents: write
 
 jobs:
-  ampliar:
+  descargar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        liga: [arg.1, arg.2, col.1, chi.1, per.1, uru.1, ecu.1, par.1, bol.1, ven.1, usa.1, usa.usl.1, mex.1, mex.2,
+               uefa.champions, uefa.europa, uefa.europa.conf, conmebol.libertadores, conmebol.sudamericana]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,10 +32,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Descargar el historial de ESPN
-        run: node radar-betfair/src/historial-directo.mjs historial_directo.jsonl "${{ inputs.desde || '2023-01-01' }}"
+      - name: Descargar ${{ matrix.liga }}
+        run: node radar-betfair/src/historial-directo.mjs "h_${{ matrix.liga }}.jsonl" "${{ inputs.desde || '2023-01-01' }}" "${{ matrix.liga }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h_${{ matrix.liga }}
+          path: h_${{ matrix.liga }}.jsonl
+          retention-days: 7
+
+  ampliar:
+    needs: descargar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: h_*
+          merge-multiple: true
+          path: partes
       - name: Ampliar la tabla del directo
         run: |
+          cat partes/*.jsonl | grep -v '^$' > historial_directo.jsonl
+          wc -l historial_directo.jsonl
           cp radar-betfair/src/datos/directo_1t_ligas.json tabla.json
           node radar-betfair/src/historial-directo.mjs --ampliar historial_directo.jsonl tabla.json | tee informe.json
       - name: Guardar en la rama biblioteca-viva
