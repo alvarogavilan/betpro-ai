@@ -18,7 +18,10 @@ export function cuotaMinima(min, goleadora, liga) {
   const q = cuotaMinimaGlobal(min, goleadora); if (!q || !liga) return q;
   // ajuste por liga (validado a ciegas, ver scripts/comite/ficha/directo_por_liga.py): ligas goleadoras piden menos cuota
   const off = tablaDirecto().desplazamiento?.[liga] || 0, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
-  return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * 100) / 100;
+  // ligas con historia solo de ESPN (Sudamérica, MLS, copas…): la prueba a ciegas (entreno 2023-25, prueba 2026, 493 casos)
+  // da ≈ 0 % a la cuota mínima justa, sin el +4 % de las ligas europeas: se pide un 5 % más para recuperar ese colchón
+  const colchon = tablaDirecto().ligas?.[liga]?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
+  return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * colchon * 100) / 100;
 }
 function cuotaMinimaGlobal(min, goleadora) {
   const T = DIRECTO_1T, col = goleadora ? 'goleadora' : 'normal';
