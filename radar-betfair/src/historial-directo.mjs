@@ -33,9 +33,13 @@ export function fila(r) {
   // ESPN a veces no trae el detalle de los goles (o lo trae incompleto): solo vale si cuadra con el marcador final
   if (r.gl == null || r.gv == null || r.goles.length !== r.gl + r.gv) return null;
   const ht = r.descanso[0] + r.descanso[1];
-  const m1 = r.goles.filter((g) => g.min != null && (g.min <= 45 || /^45'?\+/.test(g.txt || ''))).map((g) => Math.min(g.min, 45)).sort((a, b) => a - b);
-  if (m1.length !== ht) return null;
-  return { liga: r.liga, fecha: String(r.fecha).slice(0, 10), m1, ht };
+  const g1 = r.goles.filter((g) => g.min != null && (g.min <= 45 || /^45'?\+/.test(g.txt || ''))).map((g) => ({ m: Math.min(g.min, 45), e: g.equipo })).sort((a, b) => a.m - b.m);
+  if (g1.length !== ht) return null;
+  const m1 = g1.map((g) => g.m);
+  // quién marcó cada gol de la 1ª parte (l/v, en orden) y rojas de la 1ª parte [minuto, l/v]: para estudiar 1-1 frente a 2-0 y las expulsiones
+  const e1 = g1.map((g) => g.e).join('');
+  const r1 = (r.rojas || []).map((x) => [parseInt(String(x.txt || ''), 10), x.equipo]).filter(([m]) => Number.isFinite(m) && m <= 45);
+  return { liga: r.liga, fecha: String(r.fecha).slice(0, 10), m1, ht, ...(e1 && /^[lv]+$/.test(e1) ? { e1 } : {}), ...(r1.length ? { r1 } : {}) };
 }
 
 export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn = globalThis.fetch, log = console.log } = {}) {

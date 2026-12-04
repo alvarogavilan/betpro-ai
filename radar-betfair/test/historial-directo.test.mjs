@@ -63,3 +63,10 @@ test('sondeo: una liga existe si ESPN responde con esa misma liga', async () => 
     return { ok: false, status: 400 }; };
   assert.deepEqual(await sondear(f, ['nzl', 'kor', 'xxx'], () => {}, 0), ['nzl.1']);
 });
+
+test('fila: guarda quién marcó cada gol de la 1ª parte y las rojas de la 1ª parte', () => {
+  const r = { liga: 'aut.1', fecha: '2026-12-04T18:30Z', terminado: true, descanso: [1, 2], gl: 1, gv: 4,
+    goles: [{ min: 19, equipo: 'v' }, { min: 3, equipo: 'v' }, { min: 9, equipo: 'l' }, { min: 60, equipo: 'v' }, { min: 75, equipo: 'v' }],
+    rojas: [{ txt: "34'", equipo: 'l' }, { txt: "80'", equipo: 'v' }] };
+  assert.deepEqual(fila(r), { liga: 'aut.1', fecha: '2026-12-04', m1: [3, 9, 19], ht: 3, e1: 'vlv', r1: [[34, 'l']] });
+});
