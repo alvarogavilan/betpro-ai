@@ -36,3 +36,22 @@ test('descargar: si ESPN rechaza el rango mensual con 400, baja a semanas y lueg
   assert.ok(logs.some((l) => /paso a días/.test(l)));
   assert.ok(urls.some((u) => /dates=20230110$/.test(u)));
 });
+
+test('catálogo de ESPN: fuera amistosos y categorías de edad; reparto en grupos', async () => {
+  const { listar, grupos } = await import('../src/historial-directo.mjs');
+  const items = ['nzl.1', 'eng.1', 'club.friendly', 'fifa.friendly', 'uefa.euro.u21', 'fifa.u20.world', 'fifa.world', 'usa.nwsl', 'nzl.1']
+    .map((s) => ({ $ref: `http://sports.core.api.espn.com/v2/sports/soccer/leagues/${s}?lang=en&region=us` }));
+  const ls = await listar(async () => ({ ok: true, json: async () => ({ items }) }));
+  assert.deepEqual(ls, ['eng.1', 'fifa.world', 'nzl.1', 'usa.nwsl']);
+  assert.deepEqual(grupos(['a', 'b', 'c', 'd', 'e'], 2), ['a,c,e', 'b,d']);
+});
+test('ampliar: guarda el nombre de ESPN y quita una liga que ya no llega al mínimo', async () => {
+  const base = {}; for (let m = 17; m <= 26; m++) base[m] = 0.5;
+  const t = { base_estado: base, ligas: { 'uru.1': { partidos: 999, fuente_espn: true } }, desplazamiento: { 'uru.1': -0.1 } };
+  const filas = [{ liga: 'nzl.1', fecha: '2025-01-01', m1: [5, 20], ht: 3, nombre: 'New Zealand National League' }];
+  for (let i = 0; i < 299; i++) filas.push({ liga: 'nzl.1', fecha: '2025-01-01', m1: [5, 20], ht: 2 + (i % 2) });
+  for (let i = 0; i < 250; i++) filas.push({ liga: 'uru.1', fecha: '2025-01-01', m1: [], ht: 0 });
+  ampliar(t, filas);
+  assert.equal(t.ligas['nzl.1'].nombre, 'New Zealand National League');
+  assert.equal(t.ligas['uru.1'], undefined); assert.equal(t.desplazamiento['uru.1'], undefined);
+});
