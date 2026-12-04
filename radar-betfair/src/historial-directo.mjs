@@ -3,7 +3,7 @@
 // europeas…): descarga de ESPN (gratis, sin clave) todos los partidos terminados desde 2023 con el minuto de cada gol,
 // y amplía src/datos/directo_1t_ligas.json con la ficha por minuto y el desplazamiento de cada liga, con el mismo
 // método que las 34 ligas ya validadas (scripts/comite/ficha/directo_ligas.py: tasa por minuto y desplazamiento logit
-// sobre la tasa global encogido con k = 200). Solo entra una liga con 200 partidos o más.
+// sobre la tasa global encogido con k = 200). Solo entra una liga con 200 partidos válidos y 50 casos o más.
 // Uso: node src/historial-directo.mjs <salida.jsonl> [desde AAAA-MM-DD] [ligas separadas por comas]
 //      node src/historial-directo.mjs --ampliar <entrada.jsonl> <directo_1t_ligas.json>
 import fs from 'node:fs';
@@ -69,7 +69,7 @@ export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn 
 
 const lgt = (p) => Math.log(p / (1 - p));
 /** Ficha y desplazamiento de cada liga nueva, con la tasa global por estado («base_estado») de las 34 ligas validadas. */
-export function ampliar(tabla, filas, { minPartidos = 200, k = 200 } = {}) {
+export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 200 } = {}) {
   const g = tabla.base_estado; if (!g) throw new Error('falta base_estado en la tabla');
   const porLiga = {};
   for (const f of filas) (porLiga[f.liga] ||= []).push(f);
@@ -86,7 +86,7 @@ export function ampliar(tabla, filas, { minPartidos = 200, k = 200 } = {}) {
     // estados: primer minuto 17-26 con exactamente 2 goles (igual que directo_ligas.py)
     let n = 0, y = 0, b = 0;
     for (const f of fs_) for (let m = 17; m <= 26; m++) if (f.m1.filter((t) => t <= m).length === 2) { n++; y += f.ht >= 3 ? 1 : 0; b += g[m]; break; }
-    if (!n) continue;
+    if (n < minEstados) { nuevas[lg] = { partidos: fs_.length, estados: n, fuera: `menos de ${minEstados} casos de 2 goles en el min 17-26` }; continue; }
     const off = (n / (n + k)) * (lgt(Math.min(0.98, Math.max(0.02, y / n))) - lgt(b / n));
     tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.round(off * 1000) / 1000;
     nuevas[lg] = { partidos: fs_.length, estados: n, tasa: +(100 * y / n).toFixed(1), esperado: +(100 * b / n).toFixed(1), desplazamiento: tabla.desplazamiento[lg] };
