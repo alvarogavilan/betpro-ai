@@ -30,6 +30,8 @@ const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 /** Registro de ESPN → fila compacta: minutos de los goles de la 1ª parte y total al descanso. */
 export function fila(r) {
   if (!r?.terminado || !r.descanso || !Array.isArray(r.goles)) return null;
+  // ESPN a veces no trae el detalle de los goles (o lo trae incompleto): solo vale si cuadra con el marcador final
+  if (r.gl == null || r.gv == null || r.goles.length !== r.gl + r.gv) return null;
   const ht = r.descanso[0] + r.descanso[1];
   const m1 = r.goles.filter((g) => g.min != null && (g.min <= 45 || /^45'?\+/.test(g.txt || ''))).map((g) => Math.min(g.min, 45)).sort((a, b) => a - b);
   if (m1.length !== ht) return null;
