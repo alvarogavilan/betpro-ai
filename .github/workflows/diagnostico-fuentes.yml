@@ -1,0 +1,25 @@
+name: Diagnóstico de fuentes (qué responde desde GitHub)
+
+# Prueba una lista de URLs y enseña el código HTTP, el tamaño y la redirección final. Sin claves.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs separadas por espacios'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          for u in $URLS; do
+            r=$(curl -sL -m 60 -A 'Mozilla/5.0 (X11; Linux x86_64) betpro-biblioteca' -o /tmp/b -w '%{http_code} %{size_download} %{url_effective}' "$u" 2>&1)
+            echo "$r ← $u"; head -c 300 /tmp/b | tr -d '\0' | tr '\n' ' ' | cut -c1-300; echo
+          done
