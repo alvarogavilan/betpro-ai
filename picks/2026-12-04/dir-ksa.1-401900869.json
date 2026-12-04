@@ -1,0 +1,17 @@
+{
+ "id": "dir-ksa.1-401900869",
+ "tipo": "directo",
+ "enviado": "2026-12-04T15:41:40.745Z",
+ "inicio": "2026-12-04T15:41:40.745Z",
+ "partido": "Al Ahli – Al Faisaly",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.1,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900869",
+  "dia": "2026-12-04",
+  "minuto": 26
+ }
+}
