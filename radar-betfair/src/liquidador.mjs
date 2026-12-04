@@ -119,9 +119,10 @@ export function textoResultado(r) {
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
     `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(r.cuota)}`;
 }
-export function textoDia(dia, recs, mes = [], total = []) {
+export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
-  const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}`, ''];
+  const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}${corregido ? ' · <b>CORREGIDO</b>' : ''}`, ''];
+  if (corregido) l.push('<i>El primer resumen se dejó fuera algunos avisos del directo que no se guardaron a tiempo. Este es el bueno.</i>', '');
   if (dia === ARRANQUE) l.push('<i>El libro de resultados empezó hoy por la tarde: los picks de la mañana no están incluidos.</i>', '');
   if (!recs.length) l.push('Hoy no se mandó ningún pick: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
   const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
@@ -178,6 +179,8 @@ export function libroMd(recs, ahora = new Date()) {
 // ------------------------------------------------------------------ ciclo
 /** Liquida lo pendiente, manda los resultados y, si toca, el resumen del día. Devuelve {liquidados, resumen}. */
 export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTelegram, ahora = new Date(), log = console.log } = {}) {
+  // primero se trae lo que hayan apuntado otros procesos (picks de la mañana, de la tarde, del directo…) y se sube lo pendiente
+  sincronizar(dir, `Libro ${ahora.toISOString().slice(0, 16)}Z`, log);
   const recs = leer(dir, 40), nuevos = [];
   for (const r of recs.filter((x) => x.estado === 'pendiente')) {
     const ini = Date.parse(r.inicio || r.enviado);
@@ -202,9 +205,10 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   if (dia && !fs.existsSync(fr)) {
     const delDia = leer(dir, 40).filter((r) => diaMadrid(r.enviado) === dia && r.estado !== 'sin_resultado');
     const delMes = leer(dir, 40).filter((r) => diaMadrid(r.enviado).slice(0, 7) === dia.slice(0, 7) && diaMadrid(r.enviado) <= dia);
-    const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia));
+    const fc = path.join(dir, 'resumenes', `${dia}.corregir`), corregido = fs.existsSync(fc);
+    const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia), corregido);
     let ok = true; for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
-    if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length }) + '\n'); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
+    if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length, corregido }) + '\n'); if (corregido) fs.rmSync(fc, { force: true }); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
   }
   if (nuevos.length || resumen) {
     try { fs.writeFileSync(path.join(dir, 'README.md'), libroMd(leer(dir), ahora)); } catch (e) { log(`liquidador: README no actualizado (${e.message})`); }

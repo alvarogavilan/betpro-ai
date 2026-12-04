@@ -70,18 +70,35 @@ export function leer(dir, dias = null) {
 }
 export function guardar(r) { const { _f, ...x } = r; fs.writeFileSync(_f, JSON.stringify(x, null, 1) + '\n'); }
 
-/** Sube los cambios a la rama del registro (reintenta si otro proceso subió antes). No falla nunca: devuelve true/false. */
-export function sincronizar(dir, mensaje = 'Registro de picks') {
+// Identidad de git en TODAS las órdenes: sin ella el «pull --rebase» falla en GitHub Actions («Please tell me who you are»)
+// y el libro se quedaba sin subir en cuanto otro proceso había subido antes (así se perdieron 3 avisos del 04/12/2026).
+const ID_GIT = ['-c', 'user.name=registro-picks[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
+/** Junta el libro local con la rama «registro-picks» y sube lo que falte (también commits que quedaron sin subir antes).
+ *  Se llama tras apuntar un pick y al empezar cada liquidación (así cada proceso ve los picks de los demás).
+ *  No falla nunca: devuelve true/false y, si no puede, lo dice en el log. */
+export function sincronizar(dir, mensaje = 'Registro de picks', log = console.log) {
   if (!fs.existsSync(path.join(dir, '.git'))) return false;
-  const git = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+  const git = (...a) => execFileSync('git', ['-C', dir, ...ID_GIT, ...a], { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+  const corto = (e) => String(e?.stderr || e?.message || e).trim().split('\n').pop();
+  let ultimo = '';
   try {
     git('add', '-A');
-    try { git('diff', '--cached', '--quiet'); return true; } catch {}   // sin cambios
-    git('-c', 'user.name=registro-picks[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-qm', mensaje);
-    for (let i = 0; i < 4; i++) {
-      try { git('push', '-q', 'origin', 'HEAD:registro-picks'); return true; }
-      catch { try { git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'registro-picks'); } catch { try { git('rebase', '--abort'); } catch {} } }
+    try { git('diff', '--cached', '--quiet'); } catch { git('commit', '-qm', mensaje); }
+    let remoto = true; try { git('ls-remote', '--exit-code', '--heads', 'origin', 'registro-picks'); } catch { remoto = false; }
+    for (let i = 0; i < 5; i++) {
+      if (remoto) {
+        try { git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'registro-picks'); }
+        catch (e) {
+          ultimo = corto(e); try { git('rebase', '--abort'); } catch {}
+          // si el rebase no puede, se junta con merge (gana lo local en caso de choque)
+          try { git('pull', '-q', '--no-rebase', '--no-edit', '-X', 'ours', 'origin', 'registro-picks'); } catch (e2) { ultimo = corto(e2); try { git('merge', '--abort'); } catch {} }
+        }
+        try { if (git('rev-list', '--count', 'FETCH_HEAD..HEAD').trim() === '0') return true; } catch {}   // nada que subir
+      }
+      try { git('push', '-q', 'origin', 'HEAD:registro-picks'); return true; } catch (e) { ultimo = corto(e); remoto = true; }
+      try { execFileSync('sleep', [String(2 * (i + 1))]); } catch {}
     }
-  } catch (e) { console.log(`registro: no se pudo subir (${String(e.message).split('\n')[0]})`); }
+  } catch (e) { ultimo = corto(e); }
+  log(`registro: NO se pudo subir el libro (${ultimo}); se reintenta en la próxima vuelta`);
   return false;
 }
