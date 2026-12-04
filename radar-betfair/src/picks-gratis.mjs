@@ -20,7 +20,7 @@ export function mensajePick(p) {
   return `🎯 <b>EMPATE (picks gratis)</b> · <i>prueba</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
     `Bet365 empate <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
     `El modelo prevé que el empate bajará antes del partido: apuesta cuanto antes.\n` +
-    `Apuesta: <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota))}</b> (banca ${eur(banca())}).` +
+    `Apuesta: <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota))}</b>.` +
     ((p.analisis || []).length ? `\n🔎 ${p.analisis.join('\n🔎 ')}` : '');
 }
 /** Liquida picks pasados con los resultados de football-data (Date dd/mm/aaaa, HomeTeam, FTHG, FTAG). */

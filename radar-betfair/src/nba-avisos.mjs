@@ -301,7 +301,7 @@ export function textoPick(s) {
   return `🏀 NBA · ${apuesta} en ${partido} (${hora})\n` +
     `Entra si Bet365 ofrece ${mejor} con cuota ≥ ${num(CUOTA_MINIMA.toFixed(2))}. Si no, no entres.\n` +
     `Motivo: ${motivo} Ventaja estimada ${num((100 * s.ev_prev).toFixed(1))} %.\n` +
-    `Apuesta: ${eurPlan(stakeValor('NBA2_K2', s.ev_prev, CUOTA_MINIMA))} (banca ${eurPlan(banca())}, plan del comité).`;
+    `Apuesta: ${eurPlan(stakeValor('NBA2_K2', s.ev_prev, CUOTA_MINIMA))}.`;
 }
 const u = (x) => `${x >= 0 ? '+' : ''}${num(x.toFixed(2))} u`;
 export function textoBalance(liquidados, picks) {
