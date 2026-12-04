@@ -1,20 +1,20 @@
-name: Biblioteca de todos los deportes (esports, caballos, galgos, cricket, UFC, F1, rugby…)
+name: Biblioteca de todos los deportes (esports, caballos, cricket, UFC, F1, rugby…)
 
 # Fuentes gratuitas y abiertas que solo responden desde GitHub Actions. Los ficheros grandes van a la release
 # «biblioteca-datos» del repositorio (hasta 2 GB por fichero); el catálogo, a la rama biblioteca-viva (historico/CATALOGO.md).
 #  - Esports: OpenDota (todos los partidos profesionales de Dota 2), Oracle's Elixir LoL, LoL esports (gptilt),
 #    EsportsBench, cuotas de CS2 / Dota / Valorant / Polymarket (aidancoit9203, CC BY 4.0).
-#  - Caballos y galgos: precios BSP de Betfair (gratis: Reino Unido e Irlanda, ganador y colocado, con el resultado)
-#    y carreras de Francia 2014-2026 (PMU: carreras, participantes y dividendos).
+#  - Caballos: carreras de Francia (PMU) 2010-2026 con participantes, cuotas y dividendos (dos fuentes).
+#    Betfair BSP (Reino Unido e Irlanda) responde 403 desde GitHub: no se usa.
 #  - Cricket (Cricsheet, bola a bola), UFC (estadísticas y cuotas), F1 1999-2026, tenis de mesa (Elo), tenis (cierres).
 #  - ESPN: AFL, NRL y rugby (Super Rugby, Premiership, URC, Top 14, Seis Naciones, Rugby Championship).
 on:
   workflow_dispatch:
     inputs:
-      bsp_desde:
-        description: 'Betfair BSP desde el año'
+      solo:
+        description: 'Solo estos bloques (separados por comas; vacío = todos). Ej.: caballos_pmu,esports_mercados'
         required: false
-        default: '2016'
+        default: ''
 
 permissions:
   contents: write
@@ -46,12 +46,15 @@ jobs:
           - { nombre: cricket, repos: "amarharolikar/ipl-international-cricket-ball-by-ball" }
           - { nombre: ufc, repos: "aidancoit9203/ufc-dataset aidancoit9203/ufc-betting-odds-props-dataset nightlydata/ufc-analytics-open-data" }
           - { nombre: f1_tenismesa_tenis, repos: "3amthoughts/formula-1-detailed-1999-2026 lathise/table-tennis-pre-match-elo-ratings aidancoit9203/tennis-betting-odds-closing-lines-dataset" }
+          - { nombre: caballos_pmu, repos: "PMU-AI/PMU-COURSES-DATASET PMU-AI/PMU-REUNIONS-DATASET" }
+          - { nombre: mercados_prediccion, repos: "aidancoit9203/polymarket-tennis-ufc-odds-dataset aidancoit9203/kalshi-sports-esports-odds-dataset odds-api-io/historical-closing-odds-sample" }
     steps:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -q huggingface_hub
       - name: Descargar ${{ matrix.nombre }}
+        if: inputs.solo == '' || contains(format(',{0},', inputs.solo), format(',{0},', matrix.nombre))
         run: |
           mkdir -p d
           for r in ${{ matrix.repos }}; do
@@ -67,6 +70,7 @@ jobs:
           done
           du -sh d/* || true
       - name: Subir al almacén
+        if: inputs.solo == '' || contains(format(',{0},', inputs.solo), format(',{0},', matrix.nombre))
         run: |
           cd d && for x in */; do x=${x%/}; zip -qr9 "../${{ matrix.nombre }}__$x.zip" "$x"; done; cd ..
           for z in *.zip; do
@@ -75,37 +79,9 @@ jobs:
           done
           ls -la *.zip* ; gh release upload "$REL" *.zip* -R "${{ github.repository }}" --clobber
 
-  betfair_bsp:
-    needs: preparar
-    runs-on: ubuntu-latest
-    timeout-minutes: 330
-    steps:
-      - name: Precios BSP de Betfair (caballos y galgos, Reino Unido e Irlanda)
-        run: |
-          mkdir -p bsp
-          for tipo in dwbfpricesukwin dwbfpricesukplace dwbfpricesirewin dwbfpricesireplace dwbfgreyhoundwin dwbfgreyhoundplace; do
-            for y in $(seq ${{ inputs.bsp_desde || '2016' }} $(date -u +%Y)); do
-              out="bsp/${tipo}_$y.csv"; n=0
-              for d in $(seq 0 365); do
-                f=$(date -u -d "$y-01-01 + $d day" +%d%m%Y 2>/dev/null) || continue
-                [ "$(date -u -d "$y-01-01 + $d day" +%Y)" = "$y" ] || continue
-                [ "$(date -u -d "$y-01-01 + $d day" +%s)" -lt "$(date -u +%s)" ] || continue
-                if curl -sfL -m 30 "https://promo.betfair.com/betfairsp/prices/$tipo$f.csv" -o t.csv && [ -s t.csv ]; then
-                  if [ -s "$out" ]; then tail -n +2 t.csv >> "$out"; else cat t.csv > "$out"; fi; n=$((n+1))
-                fi
-              done
-              echo "$tipo $y: $n días"
-              [ -s "$out" ] && gzip -9 "$out"
-            done
-          done
-          du -sh bsp
-      - name: Subir al almacén
-        run: |
-          cd bsp && zip -q0 ../caballos_galgos__betfair_bsp.zip *.gz && cd ..
-          gh release upload "$REL" caballos_galgos__betfair_bsp.zip -R "${{ github.repository }}" --clobber
-
   opendota_cricsheet:
     needs: preparar
+    if: inputs.solo == '' || contains(inputs.solo, 'opendota')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -141,6 +117,7 @@ jobs:
           gh release upload "$REL" esports_dota2__opendota_pro.jsonl.gz $(ls cricket__*.zip 2>/dev/null) -R "${{ github.repository }}" --clobber
 
   espn_otros:
+    if: inputs.solo == '' || contains(inputs.solo, 'espn')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
@@ -164,7 +141,7 @@ jobs:
           retention-days: 7
 
   catalogo:
-    needs: [huggingface, betfair_bsp, opendota_cricsheet, espn_otros]
+    needs: [huggingface, opendota_cricsheet, espn_otros]
     if: always()
     runs-on: ubuntu-latest
     steps:
