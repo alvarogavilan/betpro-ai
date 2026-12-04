@@ -810,5 +810,52 @@
  "isr.1": {
   "partidos": 45,
   "fuera": "menos de 200 partidos"
+ },
+ "wal.1": {
+  "partidos": 470,
+  "estados": 73,
+  "tasa": 49.3,
+  "esperado": 54,
+  "desplazamiento": -0.05
+ },
+ "zam.1": {
+  "partidos": 129,
+  "fuera": "menos de 200 partidos"
+ },
+ "uga.1": {
+  "partidos": 104,
+  "fuera": "menos de 200 partidos"
+ },
+ "rou.1": {
+  "partidos": 868,
+  "estados": 98,
+  "tasa": 54.1,
+  "esperado": 54.4,
+  "desplazamiento": -0.004
+ },
+ "tha.1": {
+  "partidos": 57,
+  "fuera": "menos de 200 partidos"
+ },
+ "cyp.1": {
+  "partidos": 218,
+  "estados": 28,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "mlt.1": {
+  "partidos": 39,
+  "fuera": "menos de 200 partidos"
+ },
+ "zim.1": {
+  "partidos": 152,
+  "fuera": "menos de 200 partidos"
+ },
+ "sgp.1": {
+  "partidos": 6,
+  "fuera": "menos de 200 partidos"
+ },
+ "rsa.2": {
+  "partidos": 98,
+  "fuera": "menos de 200 partidos"
  }
 }
