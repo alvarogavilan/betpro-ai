@@ -1,0 +1,38 @@
+name: Recuperar avisos no guardados en el libro
+
+# Mete en el libro (rama registro-picks) avisos del directo que llegaron a Telegram pero no se guardaron, los liquida sin
+# volver a mandar el resultado y reenvía el resumen de ese día marcado como CORREGIDO (si aún es antes de las 6:00 en España).
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: 'JSON: [{"liga","local","visitante","gl","gv","minuto","cuota","enviado"}]'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registro-picks-recuperar
+  cancel-in-progress: false
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      LISTA: ${{ inputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git clone -q --depth 50 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+      - name: Recuperar
+        run: node radar-betfair/src/recuperar-picks.mjs registro "$LISTA"
+      - name: Liquidar y reenviar el resumen corregido
+        run: node radar-betfair/src/liquidador.mjs registro
