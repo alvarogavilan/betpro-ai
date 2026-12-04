@@ -1,0 +1,190 @@
+name: Biblioteca de todos los deportes (esports, caballos, galgos, cricket, UFC, F1, rugby…)
+
+# Fuentes gratuitas y abiertas que solo responden desde GitHub Actions. Los ficheros grandes van a la release
+# «biblioteca-datos» del repositorio (hasta 2 GB por fichero); el catálogo, a la rama biblioteca-viva (historico/CATALOGO.md).
+#  - Esports: OpenDota (todos los partidos profesionales de Dota 2), Oracle's Elixir LoL, LoL esports (gptilt),
+#    EsportsBench, cuotas de CS2 / Dota / Valorant / Polymarket (aidancoit9203, CC BY 4.0).
+#  - Caballos y galgos: precios BSP de Betfair (gratis: Reino Unido e Irlanda, ganador y colocado, con el resultado)
+#    y carreras de Francia 2014-2026 (PMU: carreras, participantes y dividendos).
+#  - Cricket (Cricsheet, bola a bola), UFC (estadísticas y cuotas), F1 1999-2026, tenis de mesa (Elo), tenis (cierres).
+#  - ESPN: AFL, NRL y rugby (Super Rugby, Premiership, URC, Top 14, Seis Naciones, Rugby Championship).
+on:
+  workflow_dispatch:
+    inputs:
+      bsp_desde:
+        description: 'Betfair BSP desde el año'
+        required: false
+        default: '2016'
+
+permissions:
+  contents: write
+
+env:
+  REL: biblioteca-datos
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear la release del almacén si no existe
+        run: |
+          gh release view "$REL" -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$REL" -R "${{ github.repository }}" --title "Biblioteca de datos" --notes "Almacén de la biblioteca histórica (ficheros grandes). Catálogo en la rama biblioteca-viva, historico/CATALOGO.md."
+
+  huggingface:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: esports_cuotas, repos: "aidancoit9203/esports-betting-odds-dataset aidancoit9203/cs2-betting-odds-dataset aidancoit9203/dota-2-esports-odds-drafts-dataset aidancoit9203/valorant-betting-odds-acs-dataset aidancoit9203/polymarket-esports-odds-history-dataset aidancoit9203/valorant-esports-dataset" }
+          - { nombre: esports_lol, repos: "gptilt/lol-esports-matches eligrayy/OE-LoL-Esports-Dataset" }
+          - { nombre: esports_bench, repos: "EsportsBench/EsportsBench" }
+          - { nombre: caballos_francia, repos: "annaelmoussa/horse-racing-france Warzi/pmu-horse-racing-aggregates" }
+          - { nombre: cricket, repos: "amarharolikar/ipl-international-cricket-ball-by-ball" }
+          - { nombre: ufc, repos: "aidancoit9203/ufc-dataset aidancoit9203/ufc-betting-odds-props-dataset nightlydata/ufc-analytics-open-data" }
+          - { nombre: f1_tenismesa_tenis, repos: "3amthoughts/formula-1-detailed-1999-2026 lathise/table-tennis-pre-match-elo-ratings aidancoit9203/tennis-betting-odds-closing-lines-dataset" }
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q huggingface_hub
+      - name: Descargar ${{ matrix.nombre }}
+        run: |
+          mkdir -p d
+          for r in ${{ matrix.repos }}; do
+            python3 - "$r" <<'PY' || echo "FALLO $r"
+          import sys
+          from huggingface_hub import snapshot_download
+          r = sys.argv[1]
+          # solo datos (parquet primero; csv/jsonl/json si no hay parquet del mismo fichero), sin vídeos ni imágenes
+          snapshot_download(repo_id=r, repo_type='dataset', local_dir=f"d/{r.replace('/', '__')}",
+                            allow_patterns=['*.parquet', '*.csv', '*.jsonl', '*.json', 'README.md', '*.md'])
+          print('ok', r)
+          PY
+          done
+          du -sh d/* || true
+      - name: Subir al almacén
+        run: |
+          cd d && for x in */; do x=${x%/}; zip -qr9 "../${{ matrix.nombre }}__$x.zip" "$x"; done; cd ..
+          for z in *.zip; do
+            s=$(stat -c %s "$z")
+            if [ "$s" -gt 1900000000 ]; then split -b 1900m -d "$z" "$z.parte"; rm "$z"; fi
+          done
+          ls -la *.zip* ; gh release upload "$REL" *.zip* -R "${{ github.repository }}" --clobber
+
+  betfair_bsp:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Precios BSP de Betfair (caballos y galgos, Reino Unido e Irlanda)
+        run: |
+          mkdir -p bsp
+          for tipo in dwbfpricesukwin dwbfpricesukplace dwbfpricesirewin dwbfpricesireplace dwbfgreyhoundwin dwbfgreyhoundplace; do
+            for y in $(seq ${{ inputs.bsp_desde || '2016' }} $(date -u +%Y)); do
+              out="bsp/${tipo}_$y.csv"; n=0
+              for d in $(seq 0 365); do
+                f=$(date -u -d "$y-01-01 + $d day" +%d%m%Y 2>/dev/null) || continue
+                [ "$(date -u -d "$y-01-01 + $d day" +%Y)" = "$y" ] || continue
+                [ "$(date -u -d "$y-01-01 + $d day" +%s)" -lt "$(date -u +%s)" ] || continue
+                if curl -sfL -m 30 "https://promo.betfair.com/betfairsp/prices/$tipo$f.csv" -o t.csv && [ -s t.csv ]; then
+                  if [ -s "$out" ]; then tail -n +2 t.csv >> "$out"; else cat t.csv > "$out"; fi; n=$((n+1))
+                fi
+              done
+              echo "$tipo $y: $n días"
+              [ -s "$out" ] && gzip -9 "$out"
+            done
+          done
+          du -sh bsp
+      - name: Subir al almacén
+        run: |
+          cd bsp && zip -q0 ../caballos_galgos__betfair_bsp.zip *.gz && cd ..
+          gh release upload "$REL" caballos_galgos__betfair_bsp.zip -R "${{ github.repository }}" --clobber
+
+  opendota_cricsheet:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: OpenDota (todos los partidos profesionales de Dota 2)
+        run: |
+          python3 - <<'PY'
+          import json, time, gzip, urllib.request
+          out, menor, n, vacios = gzip.open('esports_dota2__opendota_pro.jsonl.gz', 'wt'), None, 0, 0
+          while True:
+              url = 'https://api.opendota.com/api/proMatches' + (f'?less_than_match_id={menor}' if menor else '')
+              for i in range(5):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'betpro-biblioteca'}), timeout=60) as r: lote = json.load(r); break
+                  except Exception as e:
+                      print('reintento', i, e); time.sleep(10 * (i + 1))
+              else: break
+              if not lote: break
+              for m in lote: out.write(json.dumps(m) + '\n')
+              n += len(lote); menor = min(m['match_id'] for m in lote)
+              if n % 10000 < 100: print(n, 'partidos', time.strftime('%Y-%m-%d', time.gmtime(lote[-1]['start_time'])), flush=True)
+              time.sleep(1.1)   # límite gratuito: 60 por minuto
+          out.close(); print('total', n)
+          PY
+      - name: Cricsheet (cricket bola a bola, todos los partidos)
+        run: |
+          curl -sfL -m 600 -A 'betpro-biblioteca' -o cricket__cricsheet_all_json.zip https://cricsheet.org/downloads/all_json.zip || echo "Cricsheet no responde"
+          ls -la *.gz *.zip 2>/dev/null
+      - name: Subir al almacén
+        run: |
+          gh release upload "$REL" esports_dota2__opendota_pro.jsonl.gz $(ls cricket__*.zip 2>/dev/null) -R "${{ github.repository }}" --clobber
+
+  espn_otros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        deporte: [afl, nrl, super_rugby, premiership_rugby, urc, top14, seis_naciones, rugby_championship]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node radar-betfair/src/biblioteca-historica.mjs espn ${{ matrix.deporte }} 2015-01-01 hist 2>&1 | tee "log_${{ matrix.deporte }}.txt" || true
+          mkdir -p hist && cp "log_${{ matrix.deporte }}.txt" hist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: espn_${{ matrix.deporte }}
+          path: hist
+          retention-days: 7
+
+  catalogo:
+    needs: [huggingface, betfair_bsp, opendota_cricsheet, espn_otros]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: espn_*
+          path: partes
+      - name: Catálogo y datos de ESPN a biblioteca-viva
+        run: |
+          git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          mkdir -p vivo/historico
+          for d in partes/espn_*; do [ -d "$d" ] && cp -r "$d"/. vivo/historico/; done
+          find vivo/historico -name '*.jsonl' -exec gzip -9f {} +
+          {
+            echo "# Catálogo de la biblioteca ($(date -u +%F))"; echo
+            echo "Ficheros grandes: release **$REL** del repositorio (Assets). Datos de ESPN: carpetas hist_espn_* de esta rama."; echo
+            echo "## Almacén (release $REL)"
+            gh release view "$REL" -R "${{ github.repository }}" --json assets --jq '.assets[] | "- \(.name) · \((.size/1048576*10|floor)/10) MB"'
+            echo; echo "## ESPN otros deportes"; cat vivo/historico/log_*.txt 2>/dev/null | grep -E 'partidos terminados' | sed 's/^/- /'
+          } > vivo/historico/CATALOGO.md
+          cat vivo/historico/CATALOGO.md
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Biblioteca: catálogo de todos los deportes" && \
+          for i in 1 2 3; do git push -q origin HEAD:biblioteca-viva && break; sleep $((i*10)); git pull -q --rebase origin biblioteca-viva || true; done
