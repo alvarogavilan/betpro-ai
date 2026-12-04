@@ -61,5 +61,5 @@ test('sondeo: una liga existe si ESPN responde con esa misma liga', async () => 
     if (c === 'nzl.1') return { ok: true, json: async () => ({ leagues: [{ slug: 'nzl.1' }] }) };
     if (c === 'kor.2') return { ok: true, json: async () => ({ leagues: [{ slug: 'kor.1' }] }) };
     return { ok: false, status: 400 }; };
-  assert.deepEqual(await sondear(f, ['nzl', 'kor', 'xxx']), ['nzl.1']);
+  assert.deepEqual(await sondear(f, ['nzl', 'kor', 'xxx'], () => {}, 0), ['nzl.1']);
 });

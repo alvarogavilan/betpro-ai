@@ -85,14 +85,25 @@ export const PAISES = ('afg alb alg and ang aia atg arg arm aru aus aut aze bah 
   + 'sle sgp svk svn sol som rsa ssd esp sri sdn sur swe sui syr tah tjk tan tha tls tog tga tri tun tur tkm tca uga ukr uae usa uru vir uzb '
   + 'van ven vie wal yem zam zim').split(/\s+/).filter(Boolean);
 /** Sondea <país>.1, .2 y .w.1 en el marcador de ESPN: existe si responde con esa misma liga. */
-export async function sondear(fetchFn = globalThis.fetch, paises = PAISES, log = () => {}) {
-  const cand = paises.flatMap((c) => [`${c}.1`, `${c}.2`, `${c}.w.1`]), ok = [];
-  for (let i = 0; i < cand.length; i += 10) {
-    await Promise.all(cand.slice(i, i + 10).map(async (c) => {
-      try { const js = await json(fetchFn, `${ESPN}/${c}/scoreboard`); if ((js.leagues || []).some((l) => l.slug === c)) ok.push(c); } catch {}
-    }));
+export async function sondear(fetchFn = globalThis.fetch, paises = PAISES, log = () => {}, pausa = 400) {
+  const cand = paises.flatMap((c) => [`${c}.1`, `${c}.2`, `${c}.w.1`]), ok = [], dudosas = [];
+  // de 3 en 3 y con pausa: a ritmo alto ESPN deja de responder y el sondeo se queda a medias
+  const probar = async (c) => {
+    for (let i = 0; i < 4; i++) {
+      try { const r = await fetchFn(`${ESPN}/${c}/scoreboard`, { signal: AbortSignal.timeout(20000), headers: { accept: 'application/json' } });
+        if (r.status === 400 || r.status === 404) return false;
+        if (r.ok) { const js = await r.json(); return (js.leagues || []).some((l) => l.slug === c); }
+      } catch {}
+      if (pausa) await espera(3000 * (i + 1));
+    }
+    dudosas.push(c); return false;
+  };
+  for (let i = 0; i < cand.length; i += 3) {
+    const r = await Promise.all(cand.slice(i, i + 3).map(probar));
+    cand.slice(i, i + 3).forEach((c, j) => r[j] && ok.push(c));
+    if (pausa) await espera(pausa);
   }
-  log(`sondeo: ${ok.length} ligas responden (${ok.join(', ')})`);
+  log(`sondeo: ${ok.length} ligas responden (${ok.join(', ')})${dudosas.length ? ` · sin respuesta: ${dudosas.join(', ')}` : ''}`);
   return ok.sort();
 }
 /** Reparte las ligas en g grupos (para descargarlas en paralelo). */
