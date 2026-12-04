@@ -19,3 +19,18 @@ test('ampliar: liga nueva con 200+ partidos entra con su desplazamiento; con men
   assert.equal(t.ligas['bol.1'], undefined); assert.match(r['bol.1'].fuera, /200/);
   assert.equal(t.ligas['par.1'].por_minuto[20][0], 300);
 });
+
+test('descargar: si ESPN rechaza el rango mensual con 400, baja a semanas y luego a días', async () => {
+  const { descargar } = await import('../src/historial-directo.mjs');
+  const ev = { id: '1', date: '2023-01-10T20:00Z', competitions: [{ status: { type: { completed: true, state: 'post' } },
+    competitors: [{ homeAway: 'home', score: '1', team: { id: 'a' } }, { homeAway: 'away', score: '0', team: { id: 'b' } }],
+    details: [{ scoringPlay: true, clock: { value: 600 }, team: { id: 'a' } }] }] };
+  const urls = [], logs = [];
+  const f = async (u) => { urls.push(u); const q = u.match(/dates=([\d-]+)/)[1];
+    if (q.includes('-')) return { ok: false, status: 400 };
+    return { ok: true, json: async () => ({ events: q === '20230110' ? [ev] : [] }) }; };
+  const filas = await descargar({ desde: '2023-01-01', ligas: ['par.1'], fetchFn: f, log: (x) => logs.push(x) });
+  assert.equal(filas.length, 1); assert.deepEqual(filas[0].m1, [11]);
+  assert.ok(logs.some((l) => /paso a días/.test(l)));
+  assert.ok(urls.some((u) => /dates=20230110$/.test(u)));
+});

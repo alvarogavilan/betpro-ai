@@ -16,8 +16,13 @@ export const NUEVAS = ['arg.1', 'arg.2', 'col.1', 'chi.1', 'per.1', 'uru.1', 'ec
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, url) {
   for (let i = 0; ; i++) {
-    try { const r = await fetchFn(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); }
-    catch (e) { if (i >= 3) throw e; await espera(1500 * 2 ** i); }
+    let r;
+    try { r = await fetchFn(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); }
+    catch (e) { if (i >= 3) throw e; await espera(1500 * 2 ** i); continue; }
+    if (r.ok) return await r.json();
+    const err = Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
+    if (r.status < 500 && r.status !== 429) throw err;   // 4xx: la consulta no vale, no se reintenta igual
+    if (i >= 3) throw err; await espera(1500 * 2 ** i);
   }
 }
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
@@ -34,13 +39,26 @@ export function fila(r) {
 export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn = globalThis.fetch, log = console.log } = {}) {
   const out = [], hoy = new Date();
   for (const lg of ligas) {
-    let n = 0;
+    let n = 0; const vistos = new Set();
+    let modo = 0;   // 0: mes entero; 1: semanas; 2: día a día (ESPN rechaza con 400 algunos rangos largos)
+    const tramos = (d, fin) => {
+      if (modo === 0) return [[d, fin, '&limit=1000']];
+      const paso = modo === 1 ? 7 : 1, t = [];
+      for (let a = d; a <= fin; a = new Date(a.getTime() + paso * 864e5)) { const b = new Date(Math.min(fin.getTime(), a.getTime() + (paso - 1) * 864e5)); t.push([a, b, modo === 1 ? '&limit=200' : '']); }
+      return t;
+    };
     for (let d = new Date(`${desde}T00:00:00Z`); d < hoy; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
       const fin = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0));
-      try {
-        const evs = (await json(fetchFn, `${ESPN}/${lg}/scoreboard?dates=${ymd(d)}-${ymd(fin)}&limit=1000`)).events || [];
-        for (const ev of evs) { const f = fila(registro(ev, 'futbol', lg)); if (f) { out.push(f); n++; } }
-      } catch (e) { log(`${lg} ${ymd(d)}: ${e.message}`); }
+      for (const [a, b, extra] of tramos(d, fin)) {
+        const q = modo === 2 ? ymd(a) : `${ymd(a)}-${ymd(b)}`;
+        try {
+          const evs = (await json(fetchFn, `${ESPN}/${lg}/scoreboard?dates=${q}${extra}`)).events || [];
+          for (const ev of evs) { if (vistos.has(ev.id)) continue; const f = fila(registro(ev, 'futbol', lg)); if (f) { vistos.add(ev.id); out.push(f); n++; } }
+        } catch (e) {
+          if (e.status === 400 && modo < 2) { modo++; log(`${lg} ${q}: HTTP 400, paso a ${modo === 1 ? 'semanas' : 'días'}`); d = new Date(d.getTime() - 1); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)); break; }
+          log(`${lg} ${q}: ${e.message}`);
+        }
+      }
     }
     log(`${lg}: ${n} partidos con minutos completos`);
   }
