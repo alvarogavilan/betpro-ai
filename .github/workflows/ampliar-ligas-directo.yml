@@ -1,9 +1,9 @@
 name: Ampliar ligas del directo (historial ESPN desde 2023)
 
-# Descarga de ESPN (gratis) todos los partidos desde 2023 de las ligas que no están en Football Charts, con el minuto
-# de cada gol, y amplía la tabla del directo (src/datos/directo_1t_ligas.json). Una tarea por liga en paralelo (con
-# tiempo máximo por petición) y una final que junta todo. El resultado se deja en la rama biblioteca-viva (directo/)
-# para revisarlo y llevarlo a main.
+# Descarga de ESPN (gratis) todos los partidos desde 2023 de TODAS las ligas de fútbol de su catálogo que no están en
+# Football Charts (sin amistosos ni categorías de edad), con el minuto de cada gol, y amplía la tabla del directo
+# (src/datos/directo_1t_ligas.json). Entra una liga con 200 partidos válidos y 50 casos de 2 goles en el min 17-26.
+# El resultado se deja en la rama biblioteca-viva (directo/) para revisarlo y llevarlo a main.
 on:
   workflow_dispatch:
     inputs:
@@ -11,20 +11,20 @@ on:
         description: 'Desde (AAAA-MM-DD)'
         required: false
         default: '2023-01-01'
+      ligas:
+        description: 'Solo estas ligas (separadas por comas; vacío = todo el catálogo de ESPN)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
-  descargar:
+  listar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        liga: [arg.1, arg.2, col.1, chi.1, per.1, uru.1, ecu.1, par.1, bol.1, ven.1, usa.1, usa.usl.1, mex.1, mex.2,
-               uefa.champions, uefa.europa, uefa.europa.conf, conmebol.libertadores, conmebol.sudamericana]
+    timeout-minutes: 10
+    outputs:
+      grupos: ${{ steps.l.outputs.grupos }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,13 +32,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Descargar ${{ matrix.liga }}
-        run: node radar-betfair/src/historial-directo.mjs "h_${{ matrix.liga }}.jsonl" "${{ inputs.desde || '2023-01-01' }}" "${{ matrix.liga }}"
+      - id: l
+        env:
+          SOLO: ${{ inputs.ligas }}
+        run: |
+          # las ligas de Football Charts ya tienen su historia: no se descargan
+          FC=$(node -e "const t=require('./radar-betfair/src/datos/directo_1t_ligas.json');console.log(Object.entries(t.ligas).filter(([,v])=>!v.fuente_espn).map(([k])=>k).join(','))")
+          if [ -n "$SOLO" ]; then
+            G=$(node -e "console.log(JSON.stringify(process.argv[1].split(',').filter(Boolean)))" "$SOLO")
+          else
+            G=$(node radar-betfair/src/historial-directo.mjs --listar 40 "$FC")
+          fi
+          echo "$G"
+          echo "grupos=$G" >> "$GITHUB_OUTPUT"
+
+  descargar:
+    needs: listar
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        grupo: ${{ fromJSON(needs.listar.outputs.grupos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: n
+        run: echo "n=$(echo '${{ matrix.grupo }}' | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
+      - name: Descargar ${{ matrix.grupo }}
+        run: node radar-betfair/src/historial-directo.mjs "h_${{ steps.n.outputs.n }}.jsonl" "${{ inputs.desde || '2023-01-01' }}" "${{ matrix.grupo }}" || true
       - uses: actions/upload-artifact@v4
         with:
-          name: h_${{ matrix.liga }}
-          path: h_${{ matrix.liga }}.jsonl
+          name: h_${{ steps.n.outputs.n }}
+          path: h_${{ steps.n.outputs.n }}.jsonl
           retention-days: 7
+          if-no-files-found: ignore
 
   ampliar:
     needs: descargar
@@ -67,4 +100,4 @@ jobs:
         run: |
           git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
           mkdir -p vivo/directo && cp historial_directo.jsonl tabla.json informe.json vivo/directo/
-          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Directo: historial ESPN de ligas nuevas" && git push -q origin HEAD:biblioteca-viva
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Directo: historial ESPN de todas las ligas" && git push -q origin HEAD:biblioteca-viva

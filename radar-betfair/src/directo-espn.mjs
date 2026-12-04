@@ -4,7 +4,7 @@
 // Uso: node src/directo-espn.mjs enviados.json   (env DURACION_MIN, INTERVALO_S, BANCA, TELEGRAM_*)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { partidosFutbolEnJuego, GOLEADORAS } from './espn.mjs';
+import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
@@ -35,6 +35,11 @@ function cuotaMinimaGlobal(min, goleadora) {
  *  Ejemplo: Paraguay no está en la base y la única liga sudamericana que sí está (Brasil) convierte el 44,5 % al min 24
  *  frente al 50,5 % de la media: avisar allí con la cuota de la media es apostar sin ventaja. */
 export const conDatos = (liga) => !!tablaDirecto().ligas?.[liga];
+/** Ligas que se vigilan: todas las que tienen historia en la tabla (las de ESPN añadidas traen su nombre). */
+export function ligasVigiladas() {
+  for (const [k, v] of Object.entries(tablaDirecto().ligas || {})) if (!LIGAS[k]) LIGAS[k] = v.nombre || k;
+  return Object.keys(LIGAS).filter(conDatos);
+}
 export function candidatos(partidos, enviados = {}) {
   return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga) && !enviados[p.id]);
 }
@@ -62,7 +67,7 @@ async function main() {
       ultimoLiq = Date.now();
       try { await liquidar(REG); } catch (e) { console.log(`liquidador: ${e.message}`); }
     }
-    const { partidos, errores } = await partidosFutbolEnJuego();
+    const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
     const nuevos = candidatos(partidos, env);
     console.log(`${new Date().toISOString()} · en juego ${partidos.length} · avisos ${nuevos.length}${errores.length ? ` · ligas sin datos ${errores.length}` : ''}`);
     if (vuelta === 1 && errores.length) console.log(errores.slice(0, 5).join('\n'));

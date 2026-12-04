@@ -41,7 +41,7 @@ export function fila(r) {
 export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn = globalThis.fetch, log = console.log } = {}) {
   const out = [], hoy = new Date();
   for (const lg of ligas) {
-    let n = 0; const vistos = new Set();
+    let n = 0, nombre = null; const vistos = new Set(), desdeAqui = out.length;
     let modo = 0;   // 0: mes entero; 1: semanas; 2: día a día (ESPN rechaza con 400 algunos rangos largos)
     const tramos = (d, fin) => {
       if (modo === 0) return [[d, fin, '&limit=1000']];
@@ -54,7 +54,8 @@ export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn 
       for (const [a, b, extra] of tramos(d, fin)) {
         const q = modo === 2 ? ymd(a) : `${ymd(a)}-${ymd(b)}`;
         try {
-          const evs = (await json(fetchFn, `${ESPN}/${lg}/scoreboard?dates=${q}${extra}`)).events || [];
+          const js = await json(fetchFn, `${ESPN}/${lg}/scoreboard?dates=${q}${extra}`), evs = js.events || [];
+          if (!nombre && js.leagues?.[0]?.name) nombre = js.leagues[0].name;
           for (const ev of evs) { if (vistos.has(ev.id)) continue; const f = fila(registro(ev, 'futbol', lg)); if (f) { vistos.add(ev.id); out.push(f); n++; } }
         } catch (e) {
           if (e.status === 400 && modo < 2) { modo++; log(`${lg} ${q}: HTTP 400, paso a ${modo === 1 ? 'semanas' : 'días'}`); d = new Date(d.getTime() - 1); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)); break; }
@@ -62,10 +63,21 @@ export async function descargar({ desde = '2023-01-01', ligas = NUEVAS, fetchFn 
         }
       }
     }
-    log(`${lg}: ${n} partidos con minutos completos`);
+    if (nombre && out.length > desdeAqui) out[desdeAqui].nombre = nombre;
+    log(`${lg}${nombre ? ` (${nombre})` : ''}: ${n} partidos con minutos completos`);
   }
   return out;
 }
+
+/** Todas las ligas de fútbol del catálogo de ESPN (sin amistosos ni categorías inferiores de edad). */
+export const FUERA_CATALOGO = /friendly|amistos|\bu-?1\d\b|\bu-?2[0-3]\b|\.u\d\d|youth|olympic|club\.friendly|\.trial|esports|beach/i;
+export async function listar(fetchFn = globalThis.fetch) {
+  const js = await json(fetchFn, 'https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000');
+  const slugs = (js.items || []).map((x) => (String(x.$ref || '').match(/\/leagues\/([^/?]+)/) || [])[1]).filter(Boolean);
+  return [...new Set(slugs)].filter((s) => !FUERA_CATALOGO.test(s)).sort();
+}
+/** Reparte las ligas en g grupos (para descargarlas en paralelo). */
+export const grupos = (ligas, g) => Array.from({ length: Math.min(g, ligas.length) }, (_, i) => ligas.filter((_, j) => j % g === i).join(','));
 
 const lgt = (p) => Math.log(p / (1 - p));
 /** Ficha y desplazamiento de cada liga nueva, con la tasa global por estado («base_estado») de las 34 ligas validadas. */
@@ -76,9 +88,11 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
   const nuevas = {};
   for (const [lg, fs_] of Object.entries(porLiga)) {
     if (tabla.ligas[lg] && !tabla.ligas[lg].fuente_espn) continue;   // las de Football Charts no se tocan
-    if (fs_.length < minPartidos) { nuevas[lg] = { partidos: fs_.length, fuera: 'menos de 200 partidos' }; continue; }
+    const quitar = () => { delete tabla.ligas[lg]; delete tabla.desplazamiento[lg]; };
+    if (fs_.length < minPartidos) { quitar(); nuevas[lg] = { partidos: fs_.length, fuera: 'menos de 200 partidos' }; continue; }
     const ficha = { partidos: fs_.length, goles_1t: +(fs_.reduce((s, f) => s + f.ht, 0) / fs_.length).toFixed(2),
       pct_1t_3mas: +(100 * fs_.filter((f) => f.ht >= 3).length / fs_.length).toFixed(1), por_minuto: {}, fuente_espn: true };
+    const nom = fs_.find((f) => f.nombre)?.nombre; if (nom) ficha.nombre = nom;
     for (let m = 17; m <= 26; m++) {
       const c = fs_.filter((f) => f.m1.filter((t) => t <= m).length === 2);
       if (c.length) ficha.por_minuto[m] = [c.length, +(100 * c.filter((f) => f.ht >= 3).length / c.length).toFixed(1)];
@@ -86,7 +100,7 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
     // estados: primer minuto 17-26 con exactamente 2 goles (igual que directo_ligas.py)
     let n = 0, y = 0, b = 0;
     for (const f of fs_) for (let m = 17; m <= 26; m++) if (f.m1.filter((t) => t <= m).length === 2) { n++; y += f.ht >= 3 ? 1 : 0; b += g[m]; break; }
-    if (n < minEstados) { nuevas[lg] = { partidos: fs_.length, estados: n, fuera: `menos de ${minEstados} casos de 2 goles en el min 17-26` }; continue; }
+    if (n < minEstados) { quitar(); nuevas[lg] = { partidos: fs_.length, estados: n, fuera: `menos de ${minEstados} casos de 2 goles en el min 17-26` }; continue; }
     const off = (n / (n + k)) * (lgt(Math.min(0.98, Math.max(0.02, y / n))) - lgt(b / n));
     tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.round(off * 1000) / 1000;
     nuevas[lg] = { partidos: fs_.length, estados: n, tasa: +(100 * y / n).toFixed(1), esperado: +(100 * b / n).toFixed(1), desplazamiento: tabla.desplazamiento[lg] };
@@ -95,6 +109,11 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
 }
 
 async function main() {
+  if (process.argv[2] === '--listar') {   // salida: JSON con los grupos de ligas para la matriz de GitHub Actions
+    const g = Number(process.argv[3] || 30), sobra = new Set(String(process.argv[4] || '').split(',').filter(Boolean));
+    const ls = (await listar()).filter((x) => !sobra.has(x));
+    console.error(`${ls.length} ligas en el catálogo de ESPN`); console.log(JSON.stringify(grupos(ls, g))); return;
+  }
   if (process.argv[2] === '--ampliar') {
     const [, , , ent, tf] = process.argv;
     const filas = fs.readFileSync(ent, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
