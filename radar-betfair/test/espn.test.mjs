@@ -30,6 +30,8 @@ test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () =>
   assert.equal(cuotaMinima(20, false, 'ned.1'), 1.94, 'Eredivisie: liga algo menos goleadora, pide más'); assert.ok(cuotaMinima(20, false, 'swe.1') < 1.85);
   assert.match(textoAviso(c[0], 400), /≥ 1,94/); assert.match(textoAviso(c[0], 400), /3 €/);
   assert.equal(candidatos(ps, { [c[0].id]: 1 }).length, 0);
-  assert.equal(candidatos([enJuego(ev(24, 0, 2), 'par.1')]).length, 0, 'Paraguay: liga sin historia propia en la base, no se avisa');
+  assert.equal(candidatos([enJuego(ev(24, 0, 2), 'uru.1')]).length, 0, 'Uruguay: sin historia suficiente (ESPN sin minutos hasta 2026), no se avisa');
+  assert.equal(candidatos([enJuego(ev(24, 0, 2), 'par.1')]).length, 1, 'Paraguay ya tiene historia propia (ESPN)');
+  assert.ok(cuotaMinima(24, false, 'par.1') > cuotaMinima(24, false), 'Paraguay convierte menos: pide más cuota');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'bra.1')]).length, 1);
 });

@@ -69,7 +69,8 @@ export const LIGAS = {
   'usa.1': 'MLS', 'usa.usl.1': 'USL Championship', 'mex.1': 'Liga MX', 'mex.2': 'Liga Expansión MX', 'bra.1': 'Brasileirão', 'bra.2': 'Brasil Serie B',
   'arg.1': 'Argentina', 'col.1': 'Colombia', 'chi.1': 'Chile', 'per.1': 'Perú', 'uru.1': 'Uruguay', 'ecu.1': 'Ecuador', 'par.1': 'Paraguay',
   'jpn.1': 'Japón', 'aus.1': 'A-League', 'ksa.1': 'Arabia Saudí', 'chn.1': 'China',
-  'uefa.champions': 'Champions League', 'uefa.europa': 'Europa League', 'uefa.europa.conf': 'Conference League',
+  'arg.2': 'Argentina Primera Nacional', 'uefa.champions': 'Champions League', 'uefa.europa': 'Europa League', 'uefa.europa.conf': 'Conference League',
+  'conmebol.libertadores': 'Copa Libertadores', 'conmebol.sudamericana': 'Copa Sudamericana',
 };
 // Se usa siempre la columna exigente («resto de ligas») de la tabla: más segura; vacía a propósito.
 export const GOLEADORAS = new Set();
