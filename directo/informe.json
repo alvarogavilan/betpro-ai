@@ -782,5 +782,33 @@
  "uefa.wchampions_qual": {
   "partidos": 73,
   "fuera": "menos de 200 partidos"
+ },
+ "gha.1": {
+  "partidos": 150,
+  "fuera": "menos de 200 partidos"
+ },
+ "nir.1": {
+  "partidos": 41,
+  "fuera": "menos de 200 partidos"
+ },
+ "nga.1": {
+  "partidos": 136,
+  "fuera": "menos de 200 partidos"
+ },
+ "idn.1": {
+  "partidos": 76,
+  "fuera": "menos de 200 partidos"
+ },
+ "ken.1": {
+  "partidos": 163,
+  "fuera": "menos de 200 partidos"
+ },
+ "col.2": {
+  "partidos": 85,
+  "fuera": "menos de 200 partidos"
+ },
+ "isr.1": {
+  "partidos": 45,
+  "fuera": "menos de 200 partidos"
  }
 }
