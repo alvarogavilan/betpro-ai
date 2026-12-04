@@ -31,6 +31,9 @@ export function inicioFd(fecha, hora) {
 }
 export function deEmpate(p, b = banca(), ahora = new Date()) {
   const ini = inicioFd(p.fecha, p.hora);
+  if (p.lado === 'H' || p.lado === 'A') return { id: `val-${p.liga}-${seguro(p.local)}-${seguro(p.visitante)}-${p.lado}-${(ini || '').slice(0, 10)}`, tipo: 'valor', enviado: ahora.toISOString(), inicio: ini,
+    partido: `${p.local} – ${p.visitante}`, seleccion: `Gana ${p.equipo} (${p.lado === 'H' ? '1' : '2'})`, cuota: p.cuotaMinima, importe: stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), estado: 'pendiente',
+    resolver: { div: p.liga, local: p.local, visitante: p.visitante, lado: p.lado } };
   return { id: `emp-${p.liga}-${seguro(p.local)}-${seguro(p.visitante)}-${(ini || '').slice(0, 10)}`, tipo: 'empate', enviado: ahora.toISOString(), inicio: ini,
     partido: `${p.local} – ${p.visitante}`, seleccion: 'Empate (X)', cuota: p.cuotaMinima, importe: stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), estado: 'pendiente',
     resolver: { div: p.liga, local: p.local, visitante: p.visitante } };

@@ -17,7 +17,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', directo: '⏱️ Directo', esports: '🎮 Esports' };
+const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -72,6 +72,13 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const [hs, as] = goles(ev), tot = hs + as, mar = hs - as;
     const d = R.mercado === 'total' ? (R.lado === 'OVER' ? tot - R.linea : R.linea - tot) : (R.lado === 'LOCAL' ? mar + R.linea : -mar - R.linea);
     return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: R.mercado === 'total' ? `${tot} puntos` : `diferencia ${mar > 0 ? '+' : ''}${mar} para el local` };
+  }
+  if (r.tipo === 'valor') {
+    const lg = DIV_ESPN[R.div]; if (!lg) return null;
+    const ev = buscarEvento(await eventosDia(fetchFn, `soccer/${lg}`, t), R.local, R.visitante);
+    if (!ev || !terminado(ev)) return null;
+    const [hs, as] = goles(ev), ok = R.lado === 'H' ? hs > as : as > hs;
+    return { estado: ok ? 'ganada' : 'perdida', marcador: `${hs}-${as}`, detalle: hs === as ? 'empate' : hs > as ? 'ganó el local' : 'ganó el visitante' };
   }
   if (r.tipo === 'empate') {
     const lg = DIV_ESPN[R.div]; if (!lg) return null;

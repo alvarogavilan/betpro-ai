@@ -47,6 +47,9 @@ export function bloqueNba(p, i, b = banca()) {
 export const analisis = (p) => ((p.analisis || []).length ? `\n<i>Análisis</i>\n🔎 ${p.analisis.join('\n🔎 ')}` : '');
 /** Bloque de un empate (pick de picks-gratis). */
 export function bloqueEmpate(p, i, b = banca()) {
+  if (p.lado === 'H' || p.lado === 'A') return `${ICON[i] || `${i + 1}.`} 💶 <b>Valor</b> · ${ukAEspana(p.fecha, p.hora)} · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
+    `👉 <b>Gana ${esc(p.equipo)} (${p.lado === 'H' ? '1' : '2'})</b> · cuota ≥ <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b))}</b>\n` +
+    `<i>Bet365 → lupa → «${esc(p.local)}» → Resultado final → ${p.lado === 'H' ? '1' : '2'}</i>` + analisis(p);
   return `${ICON[i] || `${i + 1}.`} ⚽ <b>Empate</b> · ${ukAEspana(p.fecha, p.hora)} · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
     `👉 <b>Empate (X)</b> · cuota ≥ <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b))}</b>\n` +
     `<i>Bet365 → lupa → «${esc(p.local)}» → Resultado final → X</i>` + analisis(p);

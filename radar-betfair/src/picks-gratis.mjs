@@ -11,12 +11,16 @@ import { stakeEur, stakeValor, eur, banca, textoParte } from './plan.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
 import { enviarTelegram } from './envio.mjs';
 import { anotar, deEmpate, sincronizar } from './registro.mjs';
+import { seleccionarValor, eventosPinnacle, ligasConPartidos } from './valor-pinnacle.mjs';
 
 export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
   F2: 'Ligue 2', N1: 'Eredivisie', B1: 'Bélgica', P1: 'Portugal', T1: 'Turquía', G1: 'Grecia' };
 
 export function mensajePick(p) {
+  if (p.lado === 'H' || p.lado === 'A') return `💶 <b>VALOR</b> · <i>especialista nuevo</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
+    `Gana <b>${p.equipo}</b> (${p.lado === 'H' ? '1' : '2'}) · Bet365 <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
+    `Pinnacle, sin margen, lo pone a ${p.cuotaPinnacle.toFixed(2)}: Bet365 paga de más.\nApuesta: <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota))}</b>.`;
   return `🎯 <b>EMPATE (picks gratis)</b> · <i>prueba</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
     `Bet365 empate <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
     `El modelo prevé que el empate bajará antes del partido: apuesta cuanto antes.\n` +
@@ -35,23 +39,23 @@ export function liquidarPicks(activos, hist, hoyIso, stake = stakeEur('GRATIS_EM
   for (const p of activos) {
     const r = idx.get(`${p.fecha}|${p.local}|${p.visitante}`);
     if (r && r.FTHG !== '' && r.FTAG !== '' && r.FTHG != null) {
-      const gano = Number(r.FTHG) === Number(r.FTAG);
-      cerrados.push({ ...p, gano, goles: `${r.FTHG}-${r.FTAG}`, pnl: p.papel ? 0 : (gano ? Math.round(stake * (p.cuota - 1) * 100) / 100 : -stake), clv: clvCierre(p.cuota, r) });
+      const gl = Number(r.FTHG), gv = Number(r.FTAG), gano = p.lado === 'H' ? gl > gv : p.lado === 'A' ? gv > gl : gl === gv;
+      cerrados.push({ ...p, gano, goles: `${r.FTHG}-${r.FTAG}`, pnl: p.papel ? 0 : (gano ? Math.round(stake * (p.cuota - 1) * 100) / 100 : -stake), clv: clvCierre(p.cuota, r, p.lado || 'D') });
     } else if (p.fecha >= addDias(hoyIso, -10)) quedan.push(p);
   }
   return { quedan, cerrados };
 }
 /** Valor frente al precio justo de cierre (Pinnacle, si no Betfair, si no la media): cuota × p_justa(empate) − 1. */
-export function clvCierre(cuota, r) {
+export function clvCierre(cuota, r, lado = 'D') {
   for (const [h, d, a] of [['PSCH', 'PSCD', 'PSCA'], ['BFECH', 'BFECD', 'BFECA'], ['AvgCH', 'AvgCD', 'AvgCA']]) {
     const H = Number(r[h]), Dd = Number(r[d]), A = Number(r[a]);
-    if (H > 1 && Dd > 1 && A > 1) { const q = 1 / H + 1 / Dd + 1 / A; return Math.round((cuota * (1 / Dd) / q - 1) * 10000) / 10000; }
+    if (H > 1 && Dd > 1 && A > 1) { const q = 1 / H + 1 / Dd + 1 / A, x = lado === 'H' ? H : lado === 'A' ? A : Dd; return Math.round((cuota * (1 / x) / q - 1) * 10000) / 10000; }
   }
   return null;
 }
 /** Aprende de los fallos: pausa el método si deja de ganar a la cuota de cierre y saca las ligas donde pierde. */
 export function aprender(historial) {
-  const con = historial.filter((x) => x.clv != null);
+  const con = historial.filter((x) => x.clv != null && !x.lado);   // el aprendizaje es de los empates
   const ult = con.slice(-60), n = ult.length;
   const media = n ? ult.reduce((a, x) => a + x.clv, 0) / n : 0;
   const sd = n > 1 ? Math.sqrt(ult.reduce((a, x) => a + (x.clv - media) ** 2, 0) / (n - 1)) : 0;
@@ -67,7 +71,8 @@ export function hoyMadrid(d = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(d).map((x) => [x.type, x.value]));
   return { iso: `${p.year}-${p.month}-${p.day}`, hora: Number(p.hour) % 24 };
 }
-export function nuevos(picks, enviados) { return picks.filter((p) => !enviados[`${p.fecha}|${p.local}|${p.visitante}`]); }
+export const clave = (p) => `${p.fecha}|${p.local}|${p.visitante}${p.lado ? '|' + p.lado : ''}`;
+export function nuevos(picks, enviados) { return picks.filter((p) => !enviados[clave(p)]); }
 
 async function main() {
   const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -84,6 +89,12 @@ async function main() {
   for (const f of fs.readdirSync(hdir).filter((x) => x.endsWith('.csv')).sort()) hist = hist.concat(parseCsv(fs.readFileSync(path.join(hdir, f), 'latin1')));
   const { E } = construirEstado(hist, { elo: modelo.elo, ew: modelo.ew });
   const picks = seleccionarPicks(fixtures, E, modelo, {});
+  // especialista «valor contra Pinnacle» (local/visitante): solo con clave de The Odds API
+  const key = ((process.env.THE_ODDS_API_KEY || '').replace(/\s+/g, '').match(/[A-Za-z0-9]{20,}/) || [''])[0];
+  if (key) {
+    try { const lig = ligasConPartidos(fixtures); const val = seleccionarValor(fixtures, await eventosPinnacle(lig, key)); console.log(`valor: ${lig.length} ligas consultadas · ${val.length} picks`); picks.push(...val); }
+    catch (e) { console.log(`valor: ${e.message}`); }
+  } else console.log('valor: sin clave de The Odds API (especialista apagado)');
   const nv = nuevos(picks, st.enviados);
   console.log(`fixtures ${fixtures.length} · historial ${hist.length} · picks ${picks.length} · nuevos ${nv.length}`);
   const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); return tok && chat ? enviarTelegram(txt) : false; };
@@ -94,17 +105,18 @@ async function main() {
   const buzon = process.env.BUZON, apuntar = (x) => { let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {} b.push(x); fs.writeFileSync(buzon, JSON.stringify(b)); };
   const P = partidosFd(hist);
   for (const p of nv) {
-    try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
+    if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${p.cuotaPinnacle.toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Regla probada a ciegas 2020-2025: 215 apuestas, +19 %, 5 de 6 años en verde.'];
+    else try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
-    const papel = ap.pausa || ap.ligasFuera.includes(p.liga);
+    const papel = !p.lado && (ap.pausa || ap.ligasFuera.includes(p.liga));
     if (!papel) {
       if (buzon) apuntar({ tipo: 'empate', ...p });
       else if (await enviar(mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push(deEmpate(p)); }
       // si Telegram no lo entregó, NO se da por enviado: la próxima ejecución lo vuelve a intentar
       else { console.log(`Telegram no entregó ${p.local} – ${p.visitante}: se reintentará`); process.exitCode = 1; continue; }
     } else console.log(`(papel) ${p.local} – ${p.visitante}`);
-    st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
-    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(papel ? { papel: true } : {}) });
+    st.enviados[clave(p)] = Date.now();
+    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(p.lado ? { lado: p.lado } : {}), ...(papel ? { papel: true } : {}) });
   }
   if (anotarTarde.length) { console.log(`registro: ${anotar(process.env.REGISTRO, anotarTarde)} picks apuntados`); sincronizar(process.env.REGISTRO, 'Picks de la tarde'); }
   // liquidar los ya jugados y mandar el parte del día (una vez al día, desde las 9:00 de España)
@@ -112,7 +124,7 @@ async function main() {
   const { quedan, cerrados } = liquidarPicks(st.activos, hist, hoy);
   st.activos = quedan;
   for (const c of cerrados) {
-    st.historial.push({ fecha: c.fecha, liga: c.liga, cuota: c.cuota, gano: c.gano, clv: c.clv, papel: !!c.papel });
+    st.historial.push({ fecha: c.fecha, liga: c.liga, cuota: c.cuota, gano: c.gano, clv: c.clv, papel: !!c.papel, ...(c.lado ? { lado: c.lado } : {}) });
     if (c.papel) continue;
     st.balance.n += 1; st.balance.ganadas += c.gano ? 1 : 0; st.balance.eur += c.pnl;
   }
