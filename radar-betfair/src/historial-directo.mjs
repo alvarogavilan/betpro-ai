@@ -124,6 +124,8 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
     tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.round(off * 1000) / 1000;
     nuevas[lg] = { partidos: fs_.length, estados: n, tasa: +(100 * y / n).toFixed(1), esperado: +(100 * b / n).toFixed(1), desplazamiento: tabla.desplazamiento[lg] };
   }
+  // ligas que la biblioteca diaria debe seguir recogiendo (las que juegan de verdad, aunque aún no lleguen al mínimo)
+  tabla.recoger = [...new Set([...(tabla.recoger || []), ...Object.entries(porLiga).filter(([, x]) => x.length >= 30).map(([k]) => k)])].sort();
   return nuevas;
 }
 

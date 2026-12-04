@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LIGAS } from './espn.mjs';
+import { tablaDirecto } from './ficha.mjs';
+import { NUEVAS } from './historial-directo.mjs';
 import { API as POLY, SERIES, partido } from './esports.mjs';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
@@ -74,7 +76,9 @@ export async function recoger(dir, dias = 2, fetchFn = globalThis.fetch, ahora =
   const resumen = {}, errores = [];
   const fechas = Array.from({ length: dias + 2 }, (_, k) => new Date(ahora.getTime() - (dias - k) * 86400000));   // de -dias a +1 (cuotas de mañana)
   const futbol = [];
-  for (const lg of Object.keys(LIGAS)) for (const d of fechas) {
+  // todas las ligas con historia en la tabla del directo y las que aún no llegan al mínimo (para que vayan sumando datos)
+  const T = tablaDirecto(), ligas = [...new Set([...Object.keys(LIGAS), ...Object.keys(T.ligas || {}), ...(T.recoger || []), ...NUEVAS])];
+  for (const lg of ligas) for (const d of fechas) {
     try { for (const ev of (await json(fetchFn, `${ESPN}/soccer/${lg}/scoreboard?dates=${ymd(d)}`)).events || []) { const r = registro(ev, 'futbol', lg); if (r) futbol.push(r); } }
     catch (e) { errores.push(`futbol ${lg}: ${e.message}`); }
   }
