@@ -15,6 +15,10 @@ export const DEPORTES_HIST = {
   ncaaw: ['baloncesto', 'basketball/womens-college-basketball', '&groups=50&limit=500'],
   nhl: ['hockey', 'hockey/nhl', ''], mlb: ['beisbol', 'baseball/mlb', ''],
   nfl: ['futbol_americano', 'football/nfl', ''], ncaaf: ['futbol_americano', 'football/college-football', '&groups=80&limit=300'],
+  // Oceanía y rugby (Bet365 los cubre todos): AFL, NRL, Super Rugby, Premiership, URC, Top 14, Seis Naciones, Rugby Championship
+  afl: ['futbol_australiano', 'australian-football/afl', ''], nrl: ['rugby_league', 'rugby-league/3', ''],
+  super_rugby: ['rugby', 'rugby/242041', ''], premiership_rugby: ['rugby', 'rugby/267979', ''], urc: ['rugby', 'rugby/270557', ''],
+  top14: ['rugby', 'rugby/270559', ''], seis_naciones: ['rugby', 'rugby/180659', ''], rugby_championship: ['rugby', 'rugby/244293', ''],
 };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, url) {
