@@ -1,0 +1,16 @@
+{
+ "id": "emp-E1-Stoke-QPR-2026-12-05",
+ "tipo": "empate",
+ "enviado": "2026-12-04T17:10:43.341Z",
+ "inicio": "2026-12-05T15:00:00.000Z",
+ "partido": "Stoke – QPR",
+ "seleccion": "Empate (X)",
+ "cuota": 3.22,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "div": "E1",
+  "local": "Stoke",
+  "visitante": "QPR"
+ }
+}
