@@ -55,3 +55,11 @@ test('ampliar: guarda el nombre de ESPN y quita una liga que ya no llega al mín
   assert.equal(t.ligas['nzl.1'].nombre, 'New Zealand National League');
   assert.equal(t.ligas['uru.1'], undefined); assert.equal(t.desplazamiento['uru.1'], undefined);
 });
+test('sondeo: una liga existe si ESPN responde con esa misma liga', async () => {
+  const { sondear } = await import('../src/historial-directo.mjs');
+  const f = async (u) => { const c = u.match(/soccer\/([^/]+)\/scoreboard/)[1];
+    if (c === 'nzl.1') return { ok: true, json: async () => ({ leagues: [{ slug: 'nzl.1' }] }) };
+    if (c === 'kor.2') return { ok: true, json: async () => ({ leagues: [{ slug: 'kor.1' }] }) };
+    return { ok: false, status: 400 }; };
+  assert.deepEqual(await sondear(f, ['nzl', 'kor', 'xxx']), ['nzl.1']);
+});
