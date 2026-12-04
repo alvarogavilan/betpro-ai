@@ -1,0 +1,22 @@
+{
+ "id": "dir-aut.1-401881732",
+ "tipo": "directo",
+ "enviado": "2026-12-04T18:48:49.000Z",
+ "inicio": "2026-12-04T18:48:49.000Z",
+ "partido": "SC Rheindorf Altach – RB Salzburg",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 18)",
+ "cuota": 1.92,
+ "importe": 100,
+ "estado": "ganada",
+ "resolver": {
+  "liga": "aut.1",
+  "evento": "401881732",
+  "dia": "2026-12-04",
+  "minuto": 18
+ },
+ "recuperado": true,
+ "marcador": "1-4 al descanso",
+ "detalle": "5 goles en la 1ª parte (min 3', 9', 19', 23', 37') · aviso en el min 18",
+ "liquidado": "2026-12-04T23:27:47.316Z",
+ "avisado": "ya enviado en su momento"
+}

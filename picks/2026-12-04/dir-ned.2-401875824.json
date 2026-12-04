@@ -1,0 +1,22 @@
+{
+ "id": "dir-ned.2-401875824",
+ "tipo": "directo",
+ "enviado": "2026-12-04T19:19:45.000Z",
+ "inicio": "2026-12-04T19:19:45.000Z",
+ "partido": "MVV Maastricht – FC Dordrecht",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 17)",
+ "cuota": 1.8,
+ "importe": 100,
+ "estado": "perdida",
+ "resolver": {
+  "liga": "ned.2",
+  "evento": "401875824",
+  "dia": "2026-12-04",
+  "minuto": 17
+ },
+ "recuperado": true,
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 5', 9') · aviso en el min 17",
+ "liquidado": "2026-12-04T23:27:47.508Z",
+ "avisado": "ya enviado en su momento"
+}

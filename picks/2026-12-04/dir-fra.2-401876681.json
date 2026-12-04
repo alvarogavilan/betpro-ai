@@ -1,0 +1,22 @@
+{
+ "id": "dir-fra.2-401876681",
+ "tipo": "directo",
+ "enviado": "2026-12-04T19:16:40.000Z",
+ "inicio": "2026-12-04T19:16:40.000Z",
+ "partido": "Boulogne – Pau",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
+ "cuota": 1.81,
+ "importe": 100,
+ "estado": "ganada",
+ "resolver": {
+  "liga": "fra.2",
+  "evento": "401876681",
+  "dia": "2026-12-04",
+  "minuto": 17
+ },
+ "recuperado": true,
+ "marcador": "3-2 al descanso",
+ "detalle": "5 goles en la 1ª parte (min 3', 7', 17', 38', 45+2') · aviso en el min 17",
+ "liquidado": "2026-12-04T23:27:47.404Z",
+ "avisado": "ya enviado en su momento"
+}
