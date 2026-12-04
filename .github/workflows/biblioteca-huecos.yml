@@ -1,0 +1,121 @@
+name: Biblioteca histórica (rellenar huecos)
+
+# Rellena los huecos de biblioteca_datos/README.md (sección 8) que desde el contenedor dan 403 pero desde GitHub Actions
+# suelen responder. Todo gratis y sin clave. Se guarda en la rama biblioteca-viva, carpeta historico/:
+#  - ESPN día a día desde 2015 (NBA, WNBA, NHL, MLB, NFL, NCAA baloncesto y fútbol americano) con la línea de apuestas.
+#  - Cuotas de tenis de tennis-data.co.uk (ATP 2001+, WTA 2007+: B365, Pinnacle, máximas y medias).
+#  - Archivo de cuotas de sportsbookreviewsonline (NBA, NHL, MLB, NFL, NCAA): líneas de apertura y cierre.
+#  - football-data de 1993-94 a 2004-05 (lo anterior a lo que ya hay).
+# Al final deja historico/INFORME.md con qué se consiguió y qué no.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'ESPN desde (AAAA-MM-DD)'
+        required: false
+        default: '2015-01-01'
+
+permissions:
+  contents: write
+
+jobs:
+  espn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        deporte: [nba, wnba, ncaab, ncaaw, nhl, mlb, nfl, ncaaf]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ESPN ${{ matrix.deporte }}
+        run: |
+          node radar-betfair/src/biblioteca-historica.mjs espn ${{ matrix.deporte }} "${{ inputs.desde || '2015-01-01' }}" hist 2>&1 | tee "log_${{ matrix.deporte }}.txt" || true
+          mkdir -p hist && cp "log_${{ matrix.deporte }}.txt" hist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: espn_${{ matrix.deporte }}
+          path: hist
+          retention-days: 7
+          if-no-files-found: ignore
+
+  archivos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cuotas de tenis (tennis-data.co.uk)
+        run: |
+          mkdir -p arch/tenis_cuotas
+          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
+          for y in $(seq 2001 2026); do
+            for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/$y/$y.$e" "arch/tenis_cuotas/atp_$y.$e" | grep -q '^ok' && break; done
+            if [ "$y" -ge 2007 ]; then for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/${y}w/$y.$e" "arch/tenis_cuotas/wta_$y.$e" | grep -q '^ok' && break; done; fi
+          done
+          ls arch/tenis_cuotas | wc -l
+      - name: Archivo de cuotas de sportsbookreviewsonline
+        run: |
+          mkdir -p arch/sbr
+          B=https://www.sportsbookreviewsonline.com/scoresoddsarchives
+          node radar-betfair/src/biblioteca-historica.mjs enlaces \
+            $B/nba/nbaoddsarchives.htm $B/nhl/nhloddsarchives.htm $B/mlb/mlboddsarchives.htm $B/nfl/nfloddsarchives.htm \
+            $B/ncaafootball/ncaafootballoddsarchives.htm $B/ncaabasketball/ncaabasketballoddsarchives.htm $B/wnba/wnbaoddsarchives.htm \
+            $B/nba-odds-archives/ $B/nhl-odds-archives/ $B/mlb-odds-archives/ $B/nfl-odds-archives/ \
+            $B/ncaa-football-odds-archives/ $B/ncaa-basketball-odds-archives/ > sbr_enlaces.txt 2> sbr_errores.txt || true
+          cat sbr_errores.txt; sort -u sbr_enlaces.txt > s.txt; wc -l < s.txt
+          while read -r u; do f="arch/sbr/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$f" "$u" || rm -f "$f"; done < s.txt
+          cp sbr_errores.txt arch/sbr/_errores.txt; ls arch/sbr | wc -l
+      - name: football-data 1993-94 a 2004-05
+        run: |
+          mkdir -p arch/football_data_antiguo
+          for s in 9394 9495 9596 9697 9798 9899 9900 0001 0102 0203 0304 0405; do
+            for d in E0 E1 E2 E3 EC SC0 SC1 SC2 SC3 D1 D2 I1 I2 SP1 SP2 F1 F2 N1 B1 P1 T1 G1; do
+              curl -sfL -m 60 -o "arch/football_data_antiguo/${s}_${d}.csv" "https://www.football-data.co.uk/mmz4281/$s/$d.csv" || rm -f "arch/football_data_antiguo/${s}_${d}.csv"
+            done
+          done
+          find arch/football_data_antiguo -size -200c -delete; ls arch/football_data_antiguo | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archivos
+          path: arch
+          retention-days: 7
+
+  guardar:
+    needs: [espn, archivos]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: partes
+      - name: Juntar e informe
+        run: |
+          mkdir -p historico
+          for d in partes/espn_*; do [ -d "$d" ] && cp -r "$d"/. historico/; done
+          [ -d partes/archivos ] && cp -r partes/archivos/. historico/
+          find historico -name '*.jsonl' -exec gzip -9 {} +
+          {
+            echo "# Biblioteca histórica: huecos rellenados ($(date -u +%F))"; echo
+            echo "## ESPN (desde ${{ inputs.desde || '2015-01-01' }})"; cat historico/log_*.txt 2>/dev/null | grep -E 'partidos terminados' | sed 's/^/- /'
+            echo; echo "## Ficheros"
+            for d in historico/*/; do echo "- $(basename "$d"): $(find "$d" -type f | wc -l) ficheros, $(du -sh "$d" | cut -f1)"; done
+            echo; echo "## Errores de sportsbookreviewsonline"; sed 's/^/- /' historico/sbr/_errores.txt 2>/dev/null
+          } > historico/INFORME.md
+          cat historico/INFORME.md
+      - name: Guardar en la rama biblioteca-viva
+        run: |
+          git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          mkdir -p vivo/historico && cp -r historico/. vivo/historico/
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Biblioteca histórica: huecos rellenados" && \
+          for i in 1 2 3; do git push -q origin HEAD:biblioteca-viva && break; sleep $((i*10)); git pull -q --rebase origin biblioteca-viva || true; done
