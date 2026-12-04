@@ -4,7 +4,7 @@
 // Uso: node src/resumen.mjs buzon.json estado-nba.json <inicioISO>
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stakeEur, stakeValor, importeBase, stakeDirecto, bancaMinima, eur, banca, DIRECTO_1T } from './plan.mjs';
+import { stakeValor, importeBase, eur, banca } from './plan.mjs';
 import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
@@ -39,17 +39,17 @@ export function bloqueNba(p, i, b = banca()) {
     const local = p.lado === 'LOCAL', eq = local ? p.home_team : p.away_team, lin = local ? p.linea : -p.linea;
     mercado = 'Hándicap'; elige = `${esc(eq)} ${signo(lin)}`; vale = `${signo(lin + 0.5)} o más también vale`;
   }
-  return `${ICON[i] || `${i + 1}.`} 🏀 <b>NBA</b> · ${horaEspana(p.start_time_utc)} (España)\n<b>${partido}</b>\n` +
-    `Bet365 → Baloncesto → NBA → partido → <b>${mercado}</b>\nElige: <b>${elige}</b> (${vale})\n` +
-    `Cuota mínima <b>${c2(CUOTA_MINIMA)}</b> · Importe <b>${eur(stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b))}</b>` + analisis(p);
+  return `${ICON[i] || `${i + 1}.`} 🏀 <b>NBA</b> · ${horaEspana(p.start_time_utc)}\n<b>${partido}</b>\n` +
+    `👉 <b>${elige}</b> · cuota ≥ <b>${c2(CUOTA_MINIMA)}</b> · <b>${eur(stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b))}</b>\n` +
+    `<i>Bet365 → Baloncesto → NBA → partido → ${mercado} (${vale})</i>` + analisis(p);
 }
 /** Análisis detallado del pick (líneas ya escapadas en ficha.mjs). */
 export const analisis = (p) => ((p.analisis || []).length ? `\n<i>Análisis</i>\n🔎 ${p.analisis.join('\n🔎 ')}` : '');
 /** Bloque de un empate (pick de picks-gratis). */
 export function bloqueEmpate(p, i, b = banca()) {
-  return `${ICON[i] || `${i + 1}.`} ⚽ <b>Empate</b> · ${ukAEspana(p.fecha, p.hora)} (España) · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
-    `Bet365 → lupa → «${esc(p.local)}» → <b>Resultado final</b> → <b>X</b>\n` +
-    `Cuota mínima <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · Importe <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b))}</b>` + analisis(p);
+  return `${ICON[i] || `${i + 1}.`} ⚽ <b>Empate</b> · ${ukAEspana(p.fecha, p.hora)} · ${esc(NOMBRE[p.liga] || p.liga)}\n<b>${esc(p.local)} – ${esc(p.visitante)}</b>\n` +
+    `👉 <b>Empate (X)</b> · cuota ≥ <b>${c2(p.cuotaMinima)}</b> (ahora ${c2(p.cuota)}) · <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b))}</b>\n` +
+    `<i>Bet365 → lupa → «${esc(p.local)}» → Resultado final → X</i>` + analisis(p);
 }
 
 /** Bloque de un pick de esports (esports.mjs). */
@@ -72,23 +72,22 @@ export function elegirMejores(nba = [], empates = [], max = Number(process.env.M
 export function textoResumen({ fecha, nba = [], empates = [], esports = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
     esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0);
-  const l = [`📋 <b>APUESTAS DE HOY</b> · ${fecha} · banca ${eur(b)}`, ''];
   const n = nba.length + empates.length + esports.length;
+  const l = [`📋 <b>HOY</b> · ${fecha}${n ? ` — <b>${n} ${n > 1 ? 'apuestas' : 'apuesta'}</b> (${eur(total)} en total)` : ''}`, ''];
   if (n) {
-    l.push(`${n > 1 ? `Haz estas <b>${n}</b> apuestas` : 'Haz esta <b>apuesta</b>'} <b>ahora, por la mañana</b> (total ${eur(total)}). ${n > 1 ? 'Son todas' : 'Es'} <b>antes del partido</b>: el precio empeora con las horas.`, '');
+    l.push(`Hazlas <b>por la mañana</b>: el precio empeora con las horas. Horas de España.`, '');
     let i = 0;
     for (const p of nba) l.push(bloqueNba(p, i++, b), '');
     for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
     for (const p of esports) l.push(bloqueEsports(p, i++, b), '');
     if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
-    l.push('✔️ Antes de pulsar «Apostar»: cuota ≥ mínima · importe exacto · mercado correcto. Si la cuota está por debajo, <b>sáltala</b>.');
+    if (sinClaveNba && nba.length) l.push('🏀 La línea de la NBA es la pública de ESPN: comprueba en Bet365 que la cuota llega al mínimo.', '');
+    l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
   } else {
-    l.push('Hoy <b>no hay apuestas antes del partido</b> con ventaja. No apuestes nada salvo el directo de abajo si se da.');
+    l.push('Hoy <b>no hay apuestas antes del partido</b>: ninguna tiene ventaja suficiente.');
   }
-  if (sinClaveNba) l.push('', '🏀 NBA con líneas públicas de ESPN (gratis): la cuota exacta compruébala en Bet365.');
+  l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
   for (const t of avisosNba) l.push('', esc(t));
-  l.push('', `⏱️ <b>Directo 1ª parte</b> (${eur(stakeDirecto(b))}): de 11:50 a 05:20 te llega un aviso cuando un partido va con <b>2 goles</b> antes del descanso → «1ª parte Más de 2,5» si Bet365 paga al menos:`);
-  l.push(DIRECTO_1T.map((r) => `min ${r.minuto}: ${c2(r.normal)}`).join(' · ') + '. Cada aviso trae la cuota ajustada a su liga (más baja en las goleadoras, más alta en las cerradas).');
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
     if (enJuego) l.push('', `⚽ Empates ya apostados que siguen en juego: ${enJuego}.`);
@@ -105,8 +104,6 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], espo
     if (liq.length) { l.push('', '🎮 <b>Esports liquidados</b>'); for (const x of liq) l.push(`${x.estado === 'ganado' ? '✅' : '❌'} ${esc(x.equipo)} (${esc(x.local)} – ${esc(x.visitante)})`); }
     if (bal && bal.n) l.push(`Acumulado esports: ${bal.ganadas}/${bal.n} acertados.`);
   }
-  l.push('', `Tope del día: ${eur(Math.round(b * 0.1))}. No subas importes para recuperar.`);
-  const bm = bancaMinima(); if (bm && b < bm) l.push(`⚠️ Con apuestas de este tamaño hace falta una banca de al menos ${eur(bm)} (ahora ${eur(b)}): el riesgo de quedarte sin dinero es alto.`);
   return l.join('\n');
 }
 

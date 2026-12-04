@@ -111,9 +111,9 @@ test("liquidar empates con resultados de football-data", () => {
 });
 test("textos con € y parte del día", () => {
   const p = { fecha: "2026-12-05", hora: "15:00", liga: "E1", local: "Leeds", visitante: "Hull", cuota: 3.4, cuotaMinima: 3.3, valor: 0.02 };
-  assert.match(mensajePick(p), /Apuesta: <b>1,50 €<\/b> \(banca 400 €\)/);
+  assert.match(mensajePick(p), /Apuesta: <b>1,50 €<\/b>\./); assert.doesNotMatch(mensajePick(p), /banca/);
   const t = textoParte({ fecha: "03/12/2026", activos: [p], bal: { ayer: [{ local: "Leeds", visitante: "Hull", goles: "1-1", gano: true, pnl: 2.4 }], n: 3, ganadas: 1, eur: 0.4 }, b: 400 });
-  assert.match(t, /PARTE DEL DÍA/); assert.match(t, /empate ≥ <b>3,30<\/b>/); assert.match(t, /min 20: 1,76/); assert.match(t, /Acumulado: 1\/3/);
+  assert.match(t, /PARTE DEL DÍA/); assert.match(t, /empate ≥ <b>3,30<\/b>/); assert.doesNotMatch(t, /banca|min 20/); assert.match(t, /Acumulado: 1\/3/);
   assert.match(textoParte({ fecha: "x" }), /Hoy no hay empates con valor/);
   const h = hoyMadrid(new Date("2026-12-02T23:30:00Z")); assert.equal(h.iso, "2026-12-03"); assert.equal(h.hora, 0);
 });
@@ -138,16 +138,16 @@ test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e imp
     nba: [{ home_team: 'Lakers', away_team: 'Suns', start_time_utc: '2026-12-03T03:00:00Z', mercado: 'spread', lado: 'VISITANTE', linea: -4.5 }],
     empates: [{ fecha: '05/12/2026', hora: '15:00', liga: 'E1', local: 'Hull', visitante: 'Millwall', cuota: 3.5, cuotaMinima: 3.3 }],
     parte: { enJuego: 2, bal: { ayer: [], n: 0 }, aprendizaje: { n: 40, media: 0.02, pausa: false, ligasFuera: [] } } });
-  assert.match(t, /Haz estas <b>2<\/b> apuestas/);
-  assert.match(t, /total 6,50 €/);
+  assert.match(t, /<b>2 apuestas<\/b> \(6,50 € en total\)/);
+  assert.doesNotMatch(t, /banca|Tope|min 20/);
   assert.match(t, /Suns \+4,5/);
   assert.match(t, /Hull – Millwall/);
-  assert.match(t, /Cuota mínima <b>3,30<\/b>/);
+  assert.match(t, /cuota ≥ <b>3,30<\/b>/);
   assert.match(t, /Championship/);
   assert.match(t, /→ activo/);
   const v = textoResumen({ fecha: 'x', b: 400, sinClaveNba: true });
   assert.match(v, /no hay apuestas antes del partido/);
-  assert.match(v, /líneas públicas de ESPN/);
+  assert.doesNotMatch(v, /ESPN|banca/, 'sin picks de NBA no hace falta la nota de la línea pública');
 });
 
 test('el resumen se queda solo con las mejores apuestas por euros esperados', async () => {
