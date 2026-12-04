@@ -26,7 +26,7 @@ permissions:
 jobs:
   listar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     outputs:
       grupos: ${{ steps.l.outputs.grupos }}
     steps:
