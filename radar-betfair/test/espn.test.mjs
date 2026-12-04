@@ -33,5 +33,6 @@ test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () =>
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'uru.1')]).length, 0, 'Uruguay: sin historia suficiente (ESPN sin minutos hasta 2026), no se avisa');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'par.1')]).length, 1, 'Paraguay ya tiene historia propia (ESPN)');
   assert.ok(cuotaMinima(24, false, 'par.1') > cuotaMinima(24, false), 'Paraguay convierte menos: pide más cuota');
+  assert.ok(cuotaMinima(20, false, 'usa.1') >= 1.80, 'liga de ESPN: colchón del 5 % aunque sea goleadora');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'bra.1')]).length, 1);
 });
