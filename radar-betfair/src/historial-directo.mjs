@@ -76,6 +76,25 @@ export async function listar(fetchFn = globalThis.fetch) {
   const slugs = (js.items || []).map((x) => (String(x.$ref || '').match(/\/leagues\/([^/?]+)/) || [])[1]).filter(Boolean);
   return [...new Set(slugs)].filter((s) => !FUERA_CATALOGO.test(s)).sort();
 }
+/** Códigos de país (estilo FIFA, como los usa ESPN) para sondear ligas que el catálogo no lista: <país>.1, .2 y .w.1. */
+export const PAISES = ('afg alb alg and ang aia atg arg arm aru aus aut aze bah bhr ban brb blr bel blz ben ber bhu bol bih bot bra vgb bru bul bfa bdi '
+  + 'cam cmr can cpv cay cta cha chi chn tpe col com cog cok crc cro cub cuw cyp cze den dji dma dom cod ecu egy slv eng eqg eri est swz eth '
+  + 'fro fij fin fra gab gam geo ger gha gib gre grn gua gui gnb guy hai hon hkg hun isl ind idn irn irq isr ita civ jam jpn jor kaz ken kor '
+  + 'prk kos kuw kgz lao lva lbn les lbr lby lie ltu lux mac mad mwi mas mdv mli mlt mtn mri mex mda mng mne msr mar moz mya nam nep ned ncl '
+  + 'nzl nca nig nga mkd nir nor oma pak ple pan png par per phi pol por pur qat irl rou rus rwa skn lca vin sam smr stp ksa sco sen srb sey '
+  + 'sle sgp svk svn sol som rsa ssd esp sri sdn sur swe sui syr tah tjk tan tha tls tog tga tri tun tur tkm tca uga ukr uae usa uru vir uzb '
+  + 'van ven vie wal yem zam zim').split(/\s+/).filter(Boolean);
+/** Sondea <país>.1, .2 y .w.1 en el marcador de ESPN: existe si responde con esa misma liga. */
+export async function sondear(fetchFn = globalThis.fetch, paises = PAISES, log = () => {}) {
+  const cand = paises.flatMap((c) => [`${c}.1`, `${c}.2`, `${c}.w.1`]), ok = [];
+  for (let i = 0; i < cand.length; i += 10) {
+    await Promise.all(cand.slice(i, i + 10).map(async (c) => {
+      try { const js = await json(fetchFn, `${ESPN}/${c}/scoreboard`); if ((js.leagues || []).some((l) => l.slug === c)) ok.push(c); } catch {}
+    }));
+  }
+  log(`sondeo: ${ok.length} ligas responden (${ok.join(', ')})`);
+  return ok.sort();
+}
 /** Reparte las ligas en g grupos (para descargarlas en paralelo). */
 export const grupos = (ligas, g) => Array.from({ length: Math.min(g, ligas.length) }, (_, i) => ligas.filter((_, j) => j % g === i).join(','));
 
@@ -111,7 +130,9 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
 async function main() {
   if (process.argv[2] === '--listar') {   // salida: JSON con los grupos de ligas para la matriz de GitHub Actions
     const g = Number(process.argv[3] || 30), sobra = new Set(String(process.argv[4] || '').split(',').filter(Boolean));
-    const ls = (await listar()).filter((x) => !sobra.has(x));
+    let cat = []; try { cat = await listar(); } catch (e) { console.error(`catálogo: ${e.message}`); }
+    const son = await sondear(globalThis.fetch, PAISES, (m) => console.error(m));
+    const ls = [...new Set([...cat, ...son])].sort().filter((x) => !sobra.has(x));
     console.error(`${ls.length} ligas en el catálogo de ESPN`); console.log(JSON.stringify(grupos(ls, g))); return;
   }
   if (process.argv[2] === '--ampliar') {

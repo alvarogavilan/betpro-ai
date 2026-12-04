@@ -12,9 +12,13 @@ on:
         required: false
         default: '2023-01-01'
       ligas:
-        description: 'Solo estas ligas (separadas por comas; vacío = todo el catálogo de ESPN)'
+        description: 'Solo estas ligas (separadas por comas; vacío = todo el catálogo de ESPN + sondeo por país)'
         required: false
         default: ''
+      solo_nuevas:
+        description: 'Solo ligas que aún no están en el historial guardado (si/no)'
+        required: false
+        default: 'si'
 
 permissions:
   contents: write
@@ -38,6 +42,11 @@ jobs:
         run: |
           # las ligas de Football Charts ya tienen su historia: no se descargan
           FC=$(node -e "const t=require('./radar-betfair/src/datos/directo_1t_ligas.json');console.log(Object.entries(t.ligas).filter(([,v])=>!v.fuente_espn).map(([k])=>k).join(','))")
+          if [ "${{ inputs.solo_nuevas || 'si' }}" = "si" ]; then
+            # las que ya están en el historial guardado tampoco (se conservan sus filas al ampliar)
+            curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/biblioteca-viva/directo/historial_directo.jsonl" -o previo.jsonl || true
+            [ -s previo.jsonl ] && FC="$FC,$(node -e "const s=new Set(require('fs').readFileSync('previo.jsonl','utf8').split('\\n').filter(Boolean).map(l=>JSON.parse(l).liga));console.log([...s].join(','))")"
+          fi
           if [ -n "$SOLO" ]; then
             G=$(node -e "console.log(JSON.stringify(process.argv[1].split(',').filter(Boolean)))" "$SOLO")
           else
@@ -92,7 +101,14 @@ jobs:
           path: partes
       - name: Ampliar la tabla del directo
         run: |
-          cat partes/*.jsonl | grep -v '^$' > historial_directo.jsonl
+          cat partes/*.jsonl 2>/dev/null | grep -v '^$' > nuevo.jsonl || true
+          # se conservan las filas guardadas de las ligas que no se han vuelto a descargar
+          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/biblioteca-viva/directo/historial_directo.jsonl" -o previo.jsonl || true
+          node -e "
+            const fs=require('fs'),L=(f)=>fs.existsSync(f)?fs.readFileSync(f,'utf8').split('\n').filter(Boolean):[];
+            const nuevo=L('nuevo.jsonl'),hay=new Set(nuevo.map(l=>JSON.parse(l).liga));
+            const viejo=L('previo.jsonl').filter(l=>!hay.has(JSON.parse(l).liga));
+            fs.writeFileSync('historial_directo.jsonl',[...viejo,...nuevo].join('\n')+'\n');"
           wc -l historial_directo.jsonl
           cp radar-betfair/src/datos/directo_1t_ligas.json tabla.json
           node radar-betfair/src/historial-directo.mjs --ampliar historial_directo.jsonl tabla.json | tee informe.json
