@@ -1,0 +1,17 @@
+{
+ "id": "dir-ksa.1-401900866",
+ "tipo": "directo",
+ "enviado": "2026-12-04T13:14:00.009Z",
+ "inicio": "2026-12-04T13:14:00.009Z",
+ "partido": "Al Khaleej – Al Ittihad",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 19)",
+ "cuota": 1.77,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900866",
+  "dia": "2026-12-04",
+  "minuto": 19
+ }
+}
