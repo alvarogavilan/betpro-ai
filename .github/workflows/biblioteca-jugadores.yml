@@ -1,0 +1,80 @@
+name: Biblioteca de jugadores y fuentes abiertas de GitHub
+
+# Datos por JUGADOR (y repositorios abiertos con cuotas) que se bajan desde GitHub Actions y van a la release
+# «biblioteca-datos». Todo gratis y sin clave. Licencias (importan si algún día se vende el producto):
+#  - futbol_transfermarkt: jugadores, valores, alineaciones y apariciones de todas las grandes ligas (CC0).
+#  - futbol_statsbomb: eventos jugada a jugada con jugador (uso con atribución a StatsBomb).
+#  - futbol_openfootball: calendarios y resultados de muchas ligas (CC0).
+#  - sportsdataverse: boxscores por jugador y equipo de NBA, WNBA, NCAA, NHL, NFL… (ESPN, MIT/CC).
+#  - nflverse: estadísticas por jugador, plantillas, snaps, lesiones y calendario con líneas (CC BY 4.0).
+#  - beisbol: Lahman (CC BY-SA) y Retrosheet (uso libre citando Retrosheet).
+#  - tenis_jugadores: Jeff Sackmann ATP/WTA partido a partido con estadísticas y punto a punto (CC BY-NC-SA: no comercial).
+#  - tenis_cuotas_github: copias públicas de cuotas de tenis 2020-2026 (gmalbert/tennis-predictions, GPL-3).
+#  - tenis_mesa: partidos y jugadores de tenis de mesa (gmalbert/table-tennis, sin licencia: solo estudio interno).
+#  - cricket_personas: registro de jugadores de Cricsheet.
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: 'Solo estos bloques (separados por comas; vacío = todos)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+env:
+  REL: biblioteca-datos
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  bloque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        nombre: [futbol_transfermarkt, futbol_statsbomb, futbol_openfootball, sportsdataverse, nflverse, beisbol, tenis_jugadores, tenis_cuotas_github, tenis_mesa, cricket_personas]
+    steps:
+      - name: Descargar ${{ matrix.nombre }}
+        if: inputs.solo == '' || contains(format(',{0},', inputs.solo), format(',{0},', matrix.nombre))
+        run: |
+          set +e
+          mkdir -p d && cd d
+          clonar() { git clone -q --depth 1 "https://github.com/$1.git" "$(echo "$1" | tr / _)" && rm -rf "$(echo "$1" | tr / _)/.git" && echo "ok $1" || echo "FALLO $1"; }
+          rel() {  # todos los ficheros de datos de una release de un repositorio público
+            mkdir -p "$1/$2" && gh release download "$2" -R "$1" -D "$1/$2" -p '*.parquet' --skip-existing \
+              || gh release download "$2" -R "$1" -D "$1/$2" -p '*.csv*' --skip-existing || echo "FALLO $1 $2"; }
+          case "${{ matrix.nombre }}" in
+            futbol_transfermarkt)
+              curl -sfL -m 1800 -o transfermarkt-datasets.zip https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfermarkt-datasets.zip || echo "FALLO transfermarkt" ;;
+            futbol_statsbomb)   clonar statsbomb/open-data ;;
+            futbol_openfootball)
+              for r in openfootball/football.json openfootball/worldcup.json openfootball/europe openfootball/south-america openfootball/world; do clonar $r; done ;;
+            sportsdataverse)
+              for t in $(gh api repos/sportsdataverse/sportsdataverse-data/releases --paginate --jq '.[].tag_name' | grep -E 'player_box|team_box|schedule|roster|game_rosters|draft' ); do rel sportsdataverse/sportsdataverse-data "$t"; done ;;
+            nflverse)
+              for t in player_stats stats_player stats_team rosters weekly_rosters snap_counts injuries depth_charts schedules nextgen_stats pfr_advstats ftn_charting contracts draft_picks combine players; do rel nflverse/nflverse-data "$t"; done ;;
+            beisbol)            clonar chadwickbureau/baseballdatabank; clonar chadwickbureau/retrosheet ;;
+            tenis_jugadores)
+              for r in JeffSackmann/tennis_atp JeffSackmann/tennis_wta JeffSackmann/tennis_MatchChartingProject JeffSackmann/tennis_slam_pointbypoint JeffSackmann/tennis_pointbypoint; do clonar $r; done ;;
+            tenis_cuotas_github) clonar gmalbert/tennis-predictions; clonar pietroschiona/trading_alpha_tennis ;;
+            tenis_mesa)         clonar gmalbert/table-tennis ;;
+            cricket_personas)
+              curl -sfL -m 300 -A 'betpro-biblioteca' -o people.csv https://cricsheet.org/register/people.csv || echo "FALLO cricsheet people"
+              curl -sfL -m 300 -A 'betpro-biblioteca' -o names.csv https://cricsheet.org/register/names.csv || true ;;
+          esac
+          cd .. && du -sh d && du -sh d/* 2>/dev/null | sort -h | tail -20
+      - name: Subir al almacén
+        if: inputs.solo == '' || contains(format(',{0},', inputs.solo), format(',{0},', matrix.nombre))
+        run: |
+          [ -n "$(ls -A d)" ] || { echo "nada que subir"; exit 1; }
+          if [ "${{ matrix.nombre }}" = futbol_transfermarkt ] && [ -f d/transfermarkt-datasets.zip ]; then mv d/transfermarkt-datasets.zip futbol_transfermarkt.zip
+          else (cd d && zip -qr9 "../${{ matrix.nombre }}.zip" .); fi
+          rm -rf d
+          s=$(stat -c %s "${{ matrix.nombre }}.zip")
+          if [ "$s" -gt 1900000000 ]; then split -b 1900m -d "${{ matrix.nombre }}.zip" "jugadores__${{ matrix.nombre }}.zip.parte"; rm "${{ matrix.nombre }}.zip"
+          else mv "${{ matrix.nombre }}.zip" "jugadores__${{ matrix.nombre }}.zip"; fi
+          ls -la jugadores__*
+          gh release view "$REL" -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$REL" -R "${{ github.repository }}" --title "Biblioteca de datos" --notes "Almacén de la biblioteca histórica."
+          gh release upload "$REL" jugadores__* -R "${{ github.repository }}" --clobber
