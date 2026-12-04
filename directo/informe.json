@@ -1,132 +1,132 @@
 {
  "arg.1": {
-  "partidos": 1773,
+  "partidos": 1762,
   "estados": 133,
   "tasa": 43.6,
   "esperado": 54.7,
   "desplazamiento": -0.177
  },
  "arg.2": {
-  "partidos": 2710,
+  "partidos": 2706,
   "estados": 165,
   "tasa": 40,
   "esperado": 54.6,
   "desplazamiento": -0.266
  },
  "bol.1": {
-  "partidos": 1143,
+  "partidos": 238,
   "estados": 22,
   "tasa": 63.6,
   "esperado": 54,
   "desplazamiento": 0.04
  },
  "chi.1": {
-  "partidos": 952,
-  "estados": 105,
-  "tasa": 61,
-  "esperado": 54.7,
-  "desplazamiento": 0.088
+  "partidos": 947,
+  "estados": 103,
+  "tasa": 62.1,
+  "esperado": 54.6,
+  "desplazamiento": 0.105
  },
  "col.1": {
-  "partidos": 1745,
+  "partidos": 1738,
   "estados": 181,
   "tasa": 51.9,
   "esperado": 54.3,
   "desplazamiento": -0.044
  },
  "conmebol.libertadores": {
-  "partidos": 619,
-  "estados": 59,
-  "tasa": 50.8,
-  "esperado": 54.7,
-  "desplazamiento": -0.035
+  "partidos": 588,
+  "estados": 54,
+  "tasa": 53.7,
+  "esperado": 54.5,
+  "desplazamiento": -0.007
  },
  "conmebol.sudamericana": {
-  "partidos": 627,
-  "estados": 67,
-  "tasa": 65.7,
-  "esperado": 54.8,
-  "desplazamiento": 0.114
+  "partidos": 587,
+  "estados": 64,
+  "tasa": 64.1,
+  "esperado": 54.7,
+  "desplazamiento": 0.094
  },
  "ecu.1": {
-  "partidos": 1096,
-  "estados": 97,
-  "tasa": 53.6,
-  "esperado": 54.8,
+  "partidos": 1090,
+  "estados": 95,
+  "tasa": 53.7,
+  "esperado": 54.9,
   "desplazamiento": -0.016
  },
  "mex.1": {
-  "partidos": 1350,
-  "estados": 179,
-  "tasa": 55.3,
+  "partidos": 1342,
+  "estados": 178,
+  "tasa": 55.6,
   "esperado": 55.1,
-  "desplazamiento": 0.004
+  "desplazamiento": 0.01
  },
  "mex.2": {
-  "partidos": 1033,
+  "partidos": 201,
   "estados": 19,
   "tasa": 52.6,
   "esperado": 55.4,
   "desplazamiento": -0.01
  },
  "par.1": {
-  "partidos": 1052,
+  "partidos": 650,
   "estados": 54,
   "tasa": 44.4,
   "esperado": 54.2,
   "desplazamiento": -0.083
  },
  "per.1": {
-  "partidos": 1289,
-  "estados": 166,
-  "tasa": 54.2,
-  "esperado": 53.6,
-  "desplazamiento": 0.011
+  "partidos": 1274,
+  "estados": 164,
+  "tasa": 54.3,
+  "esperado": 53.5,
+  "desplazamiento": 0.013
  },
  "uefa.champions": {
-  "partidos": 622,
+  "partidos": 616,
   "estados": 93,
   "tasa": 65.6,
   "esperado": 55.3,
   "desplazamiento": 0.137
  },
  "uefa.europa.conf": {
-  "partidos": 564,
-  "estados": 74,
-  "tasa": 63.5,
-  "esperado": 54.7,
-  "desplazamiento": 0.099
+  "partidos": 553,
+  "estados": 72,
+  "tasa": 65.3,
+  "esperado": 54.5,
+  "desplazamiento": 0.119
  },
  "uefa.europa": {
-  "partidos": 654,
-  "estados": 94,
+  "partidos": 644,
+  "estados": 92,
   "tasa": 54.3,
   "esperado": 54.7,
-  "desplazamiento": -0.006
+  "desplazamiento": -0.004
  },
  "uru.1": {
-  "partidos": 1196,
+  "partidos": 244,
   "estados": 11,
   "tasa": 27.3,
   "esperado": 55.1,
   "desplazamiento": -0.062
  },
  "usa.1": {
-  "partidos": 2118,
-  "estados": 317,
-  "tasa": 61.2,
+  "partidos": 2095,
+  "estados": 315,
+  "tasa": 61.3,
   "esperado": 54.2,
-  "desplazamiento": 0.176
+  "desplazamiento": 0.178
  },
  "usa.usl.1": {
-  "partidos": 1611,
-  "estados": 210,
+  "partidos": 1596,
+  "estados": 208,
   "tasa": 52.4,
-  "esperado": 54.6,
-  "desplazamiento": -0.045
+  "esperado": 54.5,
+  "desplazamiento": -0.044
  },
  "ven.1": {
-  "partidos": 915,
+  "partidos": 201,
   "estados": 21,
   "tasa": 28.6,
   "esperado": 53.3,
