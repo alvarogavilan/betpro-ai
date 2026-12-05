@@ -1,0 +1,17 @@
+{
+ "id": "dir-por.1-401885379",
+ "tipo": "directo",
+ "enviado": "2026-12-05T15:53:55.837Z",
+ "inicio": "2026-12-05T15:53:55.837Z",
+ "partido": "C.D. Nacional – Benfica",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 22)",
+ "cuota": 1.92,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885379",
+  "dia": "2026-12-05",
+  "minuto": 22
+ }
+}
