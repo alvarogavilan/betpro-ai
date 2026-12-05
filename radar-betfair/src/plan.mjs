@@ -31,9 +31,16 @@ export function deBase(x, b = banca(), h = horquilla()) {
   if (h) { const [a, z] = h; return Math.round((a + ((Math.min(8, Math.max(1, x)) - 1) / 7) * (z - a)) / 5) * 5; }
   const k = b / 400; return Math.min(8 * k, Math.max(0.5, Math.round(x * k * 2) / 2));
 }
-export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) { return deBase(importeBase(estrategia, valor, cuota), b, h); }
+/** Reparto de la cartera (cálculo total 5/12/2026: 32.767 combinaciones y 3.124 repartos con ventaja encogida y Monte Carlo,
+ *  scripts/comite/calculo_total). Sobre la base de 100 €: el directo, que es el más fiable, va a 150 €; el resto a 50 €.
+ *  Frente a todo a 100 €: +24 % de beneficio esperado, más probabilidad de acabar en verde (71 % frente a 68 %) y menos bache.
+ *  CARTERA_PLANA=1 vuelve a 100 € en todo. */
+export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5 };
+export function pesoCartera(estrategia, h = horquilla(), env = process.env) { return h && env.CARTERA_PLANA !== '1' ? (CARTERA[estrategia] ?? 1) : 1; }
+const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ? x : Math.max(5, Math.round((x * k) / 5) * 5); };
+export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) { return conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h); }
 /** Importe del directo de la 1ª parte (base 3 € con banca 400). */
-export function stakeDirecto(b = banca(), h = horquilla()) { return deBase(stakeEur('P1T_2GOLES', 400), b, h); }
+export function stakeDirecto(b = banca(), h = horquilla()) { return conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h); }
 /** Banca mínima recomendada para la horquilla (ruina < 2 % en 16 meses según banca_grande.py: 5.000 € para 50-100 €). */
 export function bancaMinima(h = horquilla()) { return h ? Math.round(h[1] * 50 / 500) * 500 : null; }
 export const eur = (x) => `${Number.isInteger(x) ? x : x.toFixed(2).replace('.', ',')} €`;

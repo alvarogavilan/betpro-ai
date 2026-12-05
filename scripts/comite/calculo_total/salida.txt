@@ -1,0 +1,58 @@
+tau (dispersión real de ventajas entre estrategias) = 5.00 %
+  ESPORTS_ELO    n=  166 ROI real  +6.82 % → ventaja encogida +1.00 % (P real 0.25)
+  F_AH           n=  306 ROI real  +5.66 % → ventaja encogida +0.75 % (P real 0.35)
+  F_EMPATE       n=  498 ROI real  +9.47 % → ventaja encogida +0.25 % (P real 0.16)
+  F_FAV          n=  224 ROI real  +2.22 % → ventaja encogida -0.06 % (P real 0.07)
+  F_R            n= 2103 ROI real  +3.59 % → ventaja encogida +0.05 % (P real 0.06)
+  GRATIS_EMPATE  n=  425 ROI real +12.58 % → ventaja encogida +0.22 % (P real 0.14)
+  NBA1           n=  125 ROI real +23.77 % → ventaja encogida +2.25 % (P real 0.53)
+  NBA2_K1        n=  241 ROI real  +4.03 % → ventaja encogida +1.03 % (P real 0.34)
+  NBA2_K2        n=  461 ROI real  +2.96 % → ventaja encogida +0.93 % (P real 0.33)
+  NBA2_K3        n=  662 ROI real  +4.95 % → ventaja encogida +0.40 % (P real 0.18)
+  NHL_R1         n=  136 ROI real  -0.02 % → ventaja encogida +0.23 % (P real 0.12)
+  NHL_R2         n=   80 ROI real  +6.64 % → ventaja encogida +0.27 % (P real 0.14)
+  NHL_R3         n=  199 ROI real  +3.11 % → ventaja encogida +0.14 % (P real 0.10)
+  P1T_2GOLES     n=  533 ROI real  +6.78 % → ventaja encogida +2.11 % (P real 0.48)
+  TENIS_ATP      n=  201 ROI real +24.86 % → ventaja encogida +1.49 % (P real 0.27)
+  TENIS_CLV      n=  497 ROI real  +9.10 % → ventaja encogida +0.19 % (P real 0.12)
+  VALOR_PINN     n=  484 ROI real +10.27 % → ventaja encogida +0.35 % (P real 0.17)
+estrategias en la ventana: ESPORTS_ELO (159), F_AH (161), F_EMPATE (244), F_FAV (224), F_R (1698), GRATIS_EMPATE (122), NBA1 (36), NBA2_K1 (87), NBA2_K2 (193), NBA2_K3 (397), NHL_R1 (88), NHL_R2 (30), NHL_R3 (146), P1T_2GOLES (515), TENIS_ATP (109), TENIS_CLV (497), VALOR_PINN (34)
+
+1) 32767 combinaciones medidas (cálculo exacto de media y varianza)
+  mejores (todas) por P(periodo verde) y beneficio esperado:
+    NBA1+P1T_2GOLES                                                          551 ap · esp  +1166 € (+2.12 %) · P mes verde 54.6 % · P 16 meses verde 71.2 % · días con apuesta 38.0 %
+    NBA2_K1+NBA1+P1T_2GOLES                                                  638 ap · esp  +1256 € (+1.97 %) · P mes verde 54.6 % · P 16 meses verde 71.0 % · días con apuesta 47.0 %
+    NBA2_K2+NBA1+P1T_2GOLES                                                  744 ap · esp  +1346 € (+1.81 %) · P mes verde 54.6 % · P 16 meses verde 70.7 % · días con apuesta 51.5 %
+    NBA1+NHL_R2+P1T_2GOLES                                                   581 ap · esp  +1174 € (+2.02 %) · P mes verde 54.5 % · P 16 meses verde 70.7 % · días con apuesta 40.7 %
+    NBA2_K1+NBA1+NHL_R2+P1T_2GOLES                                           668 ap · esp  +1264 € (+1.89 %) · P mes verde 54.5 % · P 16 meses verde 70.6 % · días con apuesta 49.3 %
+    P1T_2GOLES                                                               515 ap · esp  +1085 € (+2.11 %) · P mes verde 54.3 % · P 16 meses verde 70.6 % · días con apuesta 35.5 %
+    NBA2_K1+NBA1+P1T_2GOLES+TENIS_ATP                                        747 ap · esp  +1418 € (+1.90 %) · P mes verde 54.9 % · P 16 meses verde 70.5 % · días con apuesta 56.3 %
+    NBA2_K2+NBA1+P1T_2GOLES+TENIS_ATP                                        853 ap · esp  +1508 € (+1.77 %) · P mes verde 54.9 % · P 16 meses verde 70.4 % · días con apuesta 60.6 %
+  mejores (implementables hoy) por P(periodo verde) y beneficio esperado:
+    P1T_2GOLES                                                               515 ap · esp  +1085 € (+2.11 %) · P mes verde 54.3 % · P 16 meses verde 70.6 % · días con apuesta 35.5 %
+    NBA2_K2+P1T_2GOLES                                                       708 ap · esp  +1265 € (+1.79 %) · P mes verde 54.4 % · P 16 meses verde 70.0 % · días con apuesta 50.7 %
+    NBA2_K2+P1T_2GOLES+TENIS_ATP                                             817 ap · esp  +1427 € (+1.75 %) · P mes verde 54.7 % · P 16 meses verde 69.8 % · días con apuesta 59.8 %
+    P1T_2GOLES+TENIS_ATP                                                     624 ap · esp  +1247 € (+2.00 %) · P mes verde 54.6 % · P 16 meses verde 69.7 % · días con apuesta 46.2 %
+    NBA2_K2+P1T_2GOLES+VALOR_PINN+TENIS_ATP                                  851 ap · esp  +1439 € (+1.69 %) · P mes verde 54.4 % · P 16 meses verde 68.4 % · días con apuesta 61.6 %
+    NBA2_K2+P1T_2GOLES+VALOR_PINN                                            742 ap · esp  +1277 € (+1.72 %) · P mes verde 54.1 % · P 16 meses verde 68.3 % · días con apuesta 52.8 %
+    P1T_2GOLES+VALOR_PINN                                                    549 ap · esp  +1097 € (+2.00 %) · P mes verde 54.0 % · P 16 meses verde 68.1 % · días con apuesta 37.6 %
+    P1T_2GOLES+VALOR_PINN+TENIS_ATP                                          658 ap · esp  +1259 € (+1.91 %) · P mes verde 54.3 % · P 16 meses verde 68.0 % · días con apuesta 48.0 %
+
+2) 628 repartos de importe medidos (cálculo exacto)
+  CARTERA implementable: NBA2_K2+P1T_2GOLES+VALOR_PINN+TENIS_ATP pesos {'NBA2_K2': 2, 'P1T_2GOLES': 2, 'VALOR_PINN': 2, 'TENIS_ATP': 2} → esp 2878 € · P verde 65.5 % · P mes verde 52.5 % · días verdes 46.5 % · bache 5366.0 € · real 8851 €
+  CARTERA teórica (con estrategias sin fuente diaria): NBA2_K2+P1T_2GOLES+VALOR_PINN+TENIS_ATP pesos {'NBA2_K2': 2, 'P1T_2GOLES': 2, 'VALOR_PINN': 2, 'TENIS_ATP': 2} → esp 2878 € · P verde 65.5 % · P mes verde 52.5 % · días verdes 46.5 % · bache 5366.0 € · real 8851 €
+
+3) 3124 repartos de las estrategias vivas
+  ÓPTIMO: {'GRATIS_EMPATE': 0, 'NBA2_K2': 0.5, 'P1T_2GOLES': 1.5, 'TENIS_ATP': 0.5, 'VALOR_PINN': 0} → {'apuestas': 817, 'apostado': 92350, 'real': 5269, 'esperado': 1799, 'rend_esperado': np.float64(1.95), 'dias_con': np.float64(59.8), 'dias_verdes': 50.1, 'p_mes_verde': 54.2, 'meses_verdes': 8.7, 'meses': 16, 'p_periodo_verde': 71.2, 'p5': -3130, 'p50': 1917, 'p95': 6689, 'bache': 2702}
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 0.5, 'P1T_2GOLES': 1.5, 'TENIS_ATP': 0.5, 'VALOR_PINN': 0} esp 1799 € · P verde 71.6 % · P mes verde 55.0 % · apostado 92350 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 1, 'P1T_2GOLES': 2, 'TENIS_ATP': 0.5, 'VALOR_PINN': 0} esp 2431 € · P verde 71.5 % · P mes verde 55.0 % · apostado 127750 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 0.5, 'P1T_2GOLES': 2, 'TENIS_ATP': 0.5, 'VALOR_PINN': 0} esp 2341 € · P verde 71.5 % · P mes verde 55.0 % · apostado 118100 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 1, 'P1T_2GOLES': 2, 'TENIS_ATP': 1, 'VALOR_PINN': 0} esp 2512 € · P verde 71.4 % · P mes verde 55.0 % · apostado 133200 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 0.5, 'P1T_2GOLES': 2, 'TENIS_ATP': 1, 'VALOR_PINN': 0} esp 2422 € · P verde 71.4 % · P mes verde 55.0 % · apostado 123550 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 1, 'P1T_2GOLES': 2, 'TENIS_ATP': 1, 'VALOR_PINN': 0.5} esp 2518 € · P verde 71.3 % · P mes verde 54.9 % · apostado 134900 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 1, 'P1T_2GOLES': 2, 'TENIS_ATP': 0.5, 'VALOR_PINN': 0.5} esp 2437 € · P verde 71.3 % · P mes verde 54.9 % · apostado 129450 €
+    {'GRATIS_EMPATE': 0, 'NBA2_K2': 0.5, 'P1T_2GOLES': 2, 'TENIS_ATP': 1, 'VALOR_PINN': 0.5} esp 2428 € · P verde 71.3 % · P mes verde 54.9 % · apostado 125250 €
+  ACTUAL (todo lo vivo a 100 €): {'apuestas': 973, 'apostado': 97300, 'real': 7664, 'esperado': 1466, 'rend_esperado': np.float64(1.51), 'dias_con': np.float64(63.7), 'dias_verdes': 45.5, 'p_mes_verde': 52.7, 'meses_verdes': 8.4, 'meses': 16, 'p_periodo_verde': 67.6, 'p5': -4427, 'p50': 1407, 'p95': 7639, 'bache': 3241}
+  variante {'P1T_2GOLES': 1.5, 'NBA2_K2': 0.5, 'TENIS_ATP': 0.5, 'GRATIS_EMPATE': 0.5, 'VALOR_PINN': 0.5} {'apuestas': 973, 'apostado': 100150, 'real': 6417, 'esperado': 1818, 'rend_esperado': np.float64(1.82), 'dias_con': np.float64(63.7), 'p_mes_verde': 54.7, 'meses_verdes': 8.8, 'meses': 16, 'p_periodo_verde': 70.6, 'p5': -3708, 'p95': 7344}
+  variante {'P1T_2GOLES': 1.5, 'NBA2_K2': 0.5, 'TENIS_ATP': 0.5, 'GRATIS_EMPATE': 0.25, 'VALOR_PINN': 0.25} {'apuestas': 973, 'apostado': 96250, 'real': 5843, 'esperado': 1808, 'rend_esperado': np.float64(1.88), 'dias_con': np.float64(63.7), 'p_mes_verde': 54.9, 'meses_verdes': 8.8, 'meses': 16, 'p_periodo_verde': 71.3, 'p5': -3469, 'p95': 7086}
+  variante {'P1T_2GOLES': 1.5, 'NBA2_K2': 0.5, 'TENIS_ATP': 0.5} {'apuestas': 817, 'apostado': 92350, 'real': 5269, 'esperado': 1799, 'rend_esperado': np.float64(1.95), 'dias_con': np.float64(59.8), 'p_mes_verde': 55.0, 'meses_verdes': 8.8, 'meses': 16, 'p_periodo_verde': 71.6, 'p5': -3394, 'p95': 6991}
