@@ -16,9 +16,14 @@ test('ampliar: liga nueva con 200+ partidos entra con su desplazamiento; con men
   const filas = [];
   for (let i = 0; i < 300; i++) filas.push({ liga: 'par.1', fecha: '2025-01-01', m1: [5, 20], ht: i % 3 === 0 ? 3 : 2 });   // 33 % llega a 3+
   for (let i = 0; i < 50; i++) filas.push({ liga: 'bol.1', fecha: '2025-01-01', m1: [5, 20], ht: 3 });
+  for (let i = 0; i < 20; i++) filas.push({ liga: 'mex.3', fecha: '2025-01-01', m1: [5, 20], ht: 3 });
+  for (let i = 0; i < 60; i++) filas.push({ liga: 'zam.1', fecha: '2025-01-01', m1: [], ht: 0 });
   const r = ampliar(t, filas);
   assert.ok(t.ligas['par.1'] && t.desplazamiento['par.1'] < -0.3, 'Paraguay convierte menos: desplazamiento negativo');
-  assert.equal(t.ligas['bol.1'], undefined); assert.match(r['bol.1'].fuera, /200/);
+  assert.equal(t.ligas['bol.1'].menor, true, 'liga menor (50 partidos): entra con colchón del 10 %');
+  assert.ok(t.desplazamiento['bol.1'] > 0, 'muchos goles en la 1ª parte: pide menos cuota');
+  assert.equal(t.ligas['mex.3'], undefined); assert.match(r['mex.3'].fuera, /30/);
+  assert.equal(t.ligas['zam.1'], undefined); assert.match(r['zam.1'].fuera, /minutos de gol/);
   assert.equal(t.ligas['par.1'].por_minuto[20][0], 300);
 });
 

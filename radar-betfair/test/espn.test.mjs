@@ -80,3 +80,13 @@ test('directo: no avisa de competiciones que Bet365 no ofrece (NCAA)', async () 
   const { conDatos } = await import('../src/directo-espn.mjs');
   assert.equal(conDatos('usa.ncaa.w.1'), false); assert.equal(conDatos('eng.1'), true);
 });
+
+test('colchón del 10 % en ligas menores', async () => {
+  const { cuotaMinima } = await import('../src/directo-espn.mjs');
+  const { tablaDirecto } = await import('../src/ficha.mjs');
+  const T = tablaDirecto(); T.ligas['zz.menor'] = { menor: true, fuente_espn: true }; T.ligas['zz.espn'] = { fuente_espn: true };
+  T.desplazamiento['zz.menor'] = 0; T.desplazamiento['zz.espn'] = 0;
+  const a = cuotaMinima(25, false, 'zz.menor', 0), b = cuotaMinima(25, false, 'zz.espn', 0);
+  assert.ok(Math.abs(a / b - 1.10 / 1.05) < 0.01, `${a} frente a ${b}`);
+  delete T.ligas['zz.menor']; delete T.ligas['zz.espn'];
+});

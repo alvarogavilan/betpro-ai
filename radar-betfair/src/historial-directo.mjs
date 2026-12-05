@@ -115,15 +115,40 @@ export const grupos = (ligas, g) => Array.from({ length: Math.min(g, ligas.lengt
 
 const lgt = (p) => Math.log(p / (1 - p));
 /** Ficha y desplazamiento de cada liga nueva, con la tasa global por estado («base_estado») de las 34 ligas validadas. */
+/** Ligas menores (6/12/2026, scripts/comite/catalogo/ligas_sin_historia.py): con menos de 200 partidos o 50 casos de
+ *  «2 goles», la tasa de goles de la 1ª parte de la liga (se aprende con TODOS sus partidos) predice el 3.er gol:
+ *  desplazamiento = BETA · ln(goles 1ªP de la liga, encogidos con 20 partidos / media). Examen a ciegas (aprender hasta
+ *  junio 2025, examinar después): mejora la predicción en todos los grupos; en las ligas que estaban fuera, con un colchón
+ *  del 10 % (el doble que las de ESPN) quedan en positivo a la cuota mínima. Se exige ≥ 30 partidos y minutos de gol
+ *  fiables (media de goles al descanso ≥ 0,78: ESPN no los da en Zambia, Kenia, Nigeria…, que salen con 0-0,5). */
+export const MENOR = { minPartidos: 30, beta: 1.1, k1t: 20, colchon: 1.10, minGoles1t: 0.78 };
 export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 200 } = {}) {
   const g = tabla.base_estado; if (!g) throw new Error('falta base_estado en la tabla');
   const porLiga = {};
   for (const f of filas) (porLiga[f.liga] ||= []).push(f);
+  const g1 = (fs_) => fs_.reduce((s, f) => s + f.ht, 0) / fs_.length;
+  const fiables = Object.values(porLiga).filter((fs_) => g1(fs_) >= MENOR.minGoles1t).flat();
+  const media1t = fiables.length ? g1(fiables) : 1.2;
+  tabla.prior_1t = { media: +media1t.toFixed(3), beta: MENOR.beta, k: MENOR.k1t }; tabla.colchon_menor = MENOR.colchon;
   const nuevas = {};
+  const menor = (lg, fs_) => {   // liga menor: desplazamiento por goles de la 1ª parte + lo propio (encogido), colchón 10 %
+    let n = 0, y = 0, b = 0;
+    for (const f of fs_) for (let m = 17; m <= 26; m++) if (f.m1.filter((t) => t <= m).length === 2) { n++; y += f.ht >= 3 ? 1 : 0; b += g[m]; break; }
+    const tasa = (fs_.reduce((s, f) => s + f.ht, 0) + MENOR.k1t * media1t) / (fs_.length + MENOR.k1t);
+    const off = MENOR.beta * Math.log(tasa / media1t) + (n ? (n / (n + k)) * (lgt(Math.min(0.98, Math.max(0.02, y / n))) - lgt(b / n)) : 0);
+    const ficha = { partidos: fs_.length, goles_1t: +(fs_.reduce((s, f) => s + f.ht, 0) / fs_.length).toFixed(2), por_minuto: {}, fuente_espn: true, menor: true };
+    const nom = fs_.find((f) => f.nombre)?.nombre; if (nom) ficha.nombre = nom;
+    tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.max(-0.5, Math.min(0.5, Math.round(off * 1000) / 1000));
+    nuevas[lg] = { partidos: fs_.length, estados: n, menor: true, desplazamiento: tabla.desplazamiento[lg] };
+  };
   for (const [lg, fs_] of Object.entries(porLiga)) {
     if (tabla.ligas[lg] && !tabla.ligas[lg].fuente_espn) continue;   // las de Football Charts no se tocan
     const quitar = () => { delete tabla.ligas[lg]; delete tabla.desplazamiento[lg]; };
-    if (fs_.length < minPartidos) { quitar(); nuevas[lg] = { partidos: fs_.length, fuera: 'menos de 200 partidos' }; continue; }
+    if (g1(fs_) < MENOR.minGoles1t) { quitar(); nuevas[lg] = { partidos: fs_.length, fuera: 'ESPN no da los minutos de gol' }; continue; }
+    if (fs_.length < minPartidos) {
+      if (fs_.length < MENOR.minPartidos) { quitar(); nuevas[lg] = { partidos: fs_.length, fuera: `menos de ${MENOR.minPartidos} partidos` }; continue; }
+      menor(lg, fs_); continue;
+    }
     const ficha = { partidos: fs_.length, goles_1t: +(fs_.reduce((s, f) => s + f.ht, 0) / fs_.length).toFixed(2),
       pct_1t_3mas: +(100 * fs_.filter((f) => f.ht >= 3).length / fs_.length).toFixed(1), por_minuto: {}, fuente_espn: true };
     const nom = fs_.find((f) => f.nombre)?.nombre; if (nom) ficha.nombre = nom;
@@ -134,7 +159,7 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
     // estados: primer minuto 17-26 con exactamente 2 goles (igual que directo_ligas.py)
     let n = 0, y = 0, b = 0;
     for (const f of fs_) for (let m = 17; m <= 26; m++) if (f.m1.filter((t) => t <= m).length === 2) { n++; y += f.ht >= 3 ? 1 : 0; b += g[m]; break; }
-    if (n < minEstados) { quitar(); nuevas[lg] = { partidos: fs_.length, estados: n, fuera: `menos de ${minEstados} casos de 2 goles en el min 17-26` }; continue; }
+    if (n < minEstados) { menor(lg, fs_); continue; }
     const off = (n / (n + k)) * (lgt(Math.min(0.98, Math.max(0.02, y / n))) - lgt(b / n));
     tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.round(off * 1000) / 1000;
     nuevas[lg] = { partidos: fs_.length, estados: n, tasa: +(100 * y / n).toFixed(1), esperado: +(100 * b / n).toFixed(1), desplazamiento: tabla.desplazamiento[lg] };
