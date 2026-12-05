@@ -64,8 +64,18 @@ jobs:
           path: enviados-directo.json
           key: directo-futbol-${{ github.run_id }}
           restore-keys: directo-futbol-
-      - name: Vigilar marcadores
-        run: node radar-betfair/src/directo-espn.mjs enviados-directo.json
+      - name: Vigilar marcadores (se recarga solo si se publica código nuevo)
+        env:
+          AUTO_ACTUALIZAR: '1'
+        run: |
+          fin=$(( $(date +%s) + 60 * DURACION_MIN ))
+          while :; do
+            rm -f actualizar
+            DURACION_MIN=$(( (fin - $(date +%s)) / 60 )) node radar-betfair/src/directo-espn.mjs enviados-directo.json
+            [ -f actualizar ] || break
+            git checkout -q FETCH_HEAD -- radar-betfair && echo "recargado: $(cat actualizar | cut -c1-8)"
+            [ $(( fin - $(date +%s) )) -gt 300 ] || break
+          done
       - name: Guardar avisos enviados
         if: always()
         uses: actions/cache/save@v4
