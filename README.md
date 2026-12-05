@@ -1,20 +1,22 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 17:57 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 20:35 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 25 | 14 | 11 | 2500 € | +178,00 € | 7,1 % |
-| directo | 24 | 14 | 10 | 2400 € | +278,00 € | 11,6 % |
+| **Total** | 26 | 14 | 12 | 2650 € | +59,00 € | 2,2 % |
+| directo | 25 | 14 | 11 | 2550 € | +159,00 € | 6,2 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 25 | 14 | 11 | 2500 € | +178,00 € | 7,1 % |
+| 2026-12 | 26 | 14 | 12 | 2650 € | +59,00 € | 2,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-05 | directo | Tenerife – Eldense | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,39 | 150 € | ⏳  |  |
+| 2026-12-05 | directo | Hannover 96 – Hertha Berlin | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,99 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-05 | directo | Frosinone – Internazionale | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,02 | 100 € | ✅ 4-1 al descanso | +102,00 € |
 | 2026-12-05 | directo | Manchester United – Coventry City | Más de 2,5 goles en la 1ª parte (iba 2-0, min 18) | 1,77 | 100 € | ✅ 3-0 al descanso | +77,00 € |
 | 2026-12-05 | directo | Mamelodi Sundowns – Polokwane City FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 17) | 1,90 | 100 € | ❌ 2-0 al descanso | −100,00 € |
@@ -29,7 +31,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-05 | directo | 1. FC Union Berlin – Hamburg SV | Más de 2,5 goles en la 1ª parte (iba 1-1, min 21) | 1,88 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | RB Leipzig – Mainz | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,79 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Mantova – Ascoli | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 2,03 | 100 € | ✅ 2-2 al descanso | +103,00 € |
-| 2026-12-05 | directo | Milford FC – Kaizer Chiefs | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,05 | 100 € | ✅ 1-2 al descanso | +105,00 € |
+| 2026-12-05 | directo | Milford FC – Kaizer Chiefs | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,36 | 100 € | ✅ 1-2 al descanso | +136,00 € |
 | 2026-12-05 | directo | Amed SFK – Alanyaspor | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,23 | 100 € | ❌ 0-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Bristol City – Swansea City | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,91 | 100 € | ✅ 1-2 al descanso | +91,00 € |
 | 2026-12-05 | directo | Rodina Moscow – CSKA Moscow | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,97 | 100 € | ✅ 2-2 al descanso | +97,00 € |
