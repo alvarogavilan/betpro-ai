@@ -9,7 +9,7 @@ import sys, os, json, math, itertools
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(AQUI)
-OUT = sys.argv[3]; SIMPLE = os.environ.get('ARBITRO_SIMPLE') == '1'  # sin rasgos del día (para usarlo en vivo)
+OUT = sys.argv[3]; SIMPLE = os.environ.get('ARBITRO_SIMPLE') == '1'; MODELO = os.environ.get('ARBITRO_MODELO', 'log')  # sin rasgos del día (para usarlo en vivo)
 # cargar los mismos libros que el cálculo total (todas las estrategias, fase pre + ciego)
 src = open(os.path.join(BASE, 'calculo_total/calculo_total.py')).read()
 src = src.split("# configuraciones probadas")[0].replace("L = L[L.fase == 'ciego']", "")
@@ -43,8 +43,17 @@ for q in sorted(T.tri.unique()):
     if q < pd.Period('2023Q1'): continue
     tr, te = T[T.tri < q], T.tri == q
     if len(tr) < 3000 or te.sum() == 0: continue
-    m = LogisticRegression(C=0.2, max_iter=4000).fit(X(tr), tr.gano.astype(int))
-    T.loc[te, 'p_arb'] = m.predict_proba(X(T[te]))[:, 1]
+    if MODELO == 'gb':  # árbol potenciado sobre el residuo del logístico (aprende interacciones: especialista × cuota × valor)
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        Xg = lambda d: np.column_stack([lg(d.imp), d.ev, np.log(d.cuota), d.estrategia.map({e: i for i, e in enumerate(EST)}).values])
+        m = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=200, l2_regularization=1.0,
+                                           categorical_features=[3], random_state=0).fit(Xg(tr), tr.gano.astype(int))
+        pg = m.predict_proba(Xg(T[te]))[:, 1]
+        ml = LogisticRegression(C=0.2, max_iter=4000).fit(X(tr), tr.gano.astype(int)); pl = ml.predict_proba(X(T[te]))[:, 1]
+        T.loc[te, 'p_arb'] = 0.5 * pg + 0.5 * pl  # mezcla: más estable que cualquiera de los dos solos
+    else:
+        m = LogisticRegression(C=0.2, max_iter=4000).fit(X(tr), tr.gano.astype(int))
+        T.loc[te, 'p_arb'] = m.predict_proba(X(T[te]))[:, 1]
 T['ev_arb'] = T.p_arb * T.cuota - 1
 E = T[(T.fecha >= '2025-01-01') & T.p_arb.notna()].copy()
 mitad = E.fecha.quantile(0.5); E['fase'] = np.where(E.fecha < mitad, 'elegir', 'ciego')
@@ -82,6 +91,20 @@ for col, bins in (('cuota', [1, 1.5, 1.8, 2.2, 3, 5, 30]), ('n_dia', [0, 3, 6, 1
 g = E.groupby('estrategia').agg(n=('res', 'size'), residuo_pp=('res', lambda x: round(100 * x.mean(), 2)), acierto=('gano', 'mean'), roi=('pnl', 'mean'))
 P('  por especialista:\n' + g.round(3).to_string())
 json.dump(dict(politicas=R, elegida=mejor[0], log=LOG), open(OUT, 'w'), ensure_ascii=False, indent=1, default=str)
+if MODELO == 'gb':  # modelo final con todo el histórico, exportado como tabla cuota × valor por especialista (el JS interpola)
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    Xg = lambda d: np.column_stack([lg(d.imp), d.ev, np.log(d.cuota), d.estrategia.map({e: i for i, e in enumerate(EST)}).values])
+    gb = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=200, l2_regularization=1.0,
+                                        categorical_features=[3], random_state=0).fit(Xg(T), T.gano.astype(int))
+    lo_ = LogisticRegression(C=0.2, max_iter=4000).fit(X(T), T.gano.astype(int))
+    QS = [round(x, 3) for x in np.exp(np.linspace(np.log(1.2), np.log(10), 40))]; VS = [round(x, 3) for x in np.linspace(-0.2, 0.6, 33)]
+    tab = dict(cuotas=QS, valores=VS, est={})
+    for e in ['P1T_2GOLES', 'GRATIS_EMPATE', 'NBA2_K2', 'TENIS_ATP', 'ESPORTS_ELO', 'VALOR_PINN']:
+        g = pd.DataFrame([(q, v) for q in QS for v in VS], columns=['cuota', 'ev']); g['imp'] = 1 / g.cuota; g['estrategia'] = e
+        g['n_dia'] = 5; g['pct_dia'] = 0.5
+        p = 0.5 * gb.predict_proba(Xg(g))[:, 1] + 0.5 * lo_.predict_proba(X(g))[:, 1]
+        tab['est'][e] = [[round(float(x), 4) for x in p[i * len(VS):(i + 1) * len(VS)]] for i in range(len(QS))]
+    json.dump(tab, open(os.path.join(AQUI, 'tabla_gb.json'), 'w')); P('tabla del árbitro potenciado guardada')
 if SIMPLE:  # coeficientes finales (todo el histórico) para el envío diario
     m = LogisticRegression(C=0.2, max_iter=4000).fit(X(T), T.gano.astype(int)); w = m.coef_[0]
     co = dict(intercepto=float(m.intercept_[0]), logit_imp=float(w[0]), ev=float(w[1]), log_cuota=float(w[2]), est={})

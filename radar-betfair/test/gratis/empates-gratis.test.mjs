@@ -159,7 +159,7 @@ test('el resumen se queda solo con las mejores apuestas por euros esperados', as
   const r = elegirMejores(nba, emp, 3, 400);   // € esperados: nba 0,10 / 0,02 ; empates 0,12 / 0,02 / 0,20
   assert.deepEqual(r.empates.map((p) => p.valor), [0.2, 0.12]);
   assert.deepEqual(r.nba.map((p) => p.ev_prev), [0.05]);
-  assert.equal(r.descartadas, 2);
+  assert.equal(r.descartadas, 1);   // la NBA de 0,01 ya la quita el árbitro (sin valor real): solo queda 1 fuera por el tope
 });
 
 test('importe según ventaja: más ventaja y menos cuota → más euros, con tope y mínimo', async () => {
