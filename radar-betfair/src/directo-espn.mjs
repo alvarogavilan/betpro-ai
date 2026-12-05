@@ -52,6 +52,18 @@ export function ligasVigiladas() {
 export function candidatos(partidos, enviados = {}) {
   return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
 }
+/** Confirmación antes de avisar: el marcador con 2 goles tiene que seguir igual al menos `espera` segundos
+ *  (el VAR revisa y anula goles en 1-3 minutos: el 5/12 se avisó un 1-1 de Amed – Alanyaspor y el gol se anuló, era 0-1).
+ *  `vistos` guarda {marcador, desde} por partido; devuelve solo los candidatos confirmados. */
+export function confirmados(cands, vistos, ahora = Date.now(), espera = Number(process.env.CONFIRMA_S || 180)) {
+  const ok = [];
+  for (const p of cands) {
+    const m = `${p.gl}-${p.gv}`, v = vistos[p.id];
+    if (!v || v.marcador !== m) { vistos[p.id] = { marcador: m, desde: ahora }; continue; }
+    if (ahora - v.desde >= espera * 1000) ok.push(p);
+  }
+  return ok;
+}
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
   return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
@@ -69,7 +81,7 @@ async function main() {
   if (!credenciales().ok && process.env.SIN_TELEGRAM !== '1') { console.error('Faltan TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID: sin ellos no llegan avisos'); process.exitCode = 1; return; }
   const fin = Date.now() + 60000 * Number(process.env.DURACION_MIN || 1), paso = 1000 * Number(process.env.INTERVALO_S || 90);
   const b = Number(process.env.BANCA || 400);
-  let vuelta = 0, fallosSeguidos = 0, ultimoLiq = 0;
+  let vuelta = 0, fallosSeguidos = 0, ultimoLiq = 0; const vistos = {};
   const REG = process.env.REGISTRO || null;
   do {
     vuelta++;
@@ -79,7 +91,10 @@ async function main() {
       try { await liquidar(REG); } catch (e) { console.log(`liquidador: ${e.message}`); }
     }
     const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
-    const nuevos = candidatos(partidos, env);
+    // se olvida el marcador visto de los partidos que ya no son candidatos (gol anulado, 3.er gol, descanso…)
+    const cand = candidatos(partidos, env), ids = new Set(cand.map((p) => p.id));
+    for (const k of Object.keys(vistos)) if (!ids.has(k)) delete vistos[k];
+    const nuevos = confirmados(cand, vistos);
     console.log(`${new Date().toISOString()} · en juego ${partidos.length} · avisos ${nuevos.length}${errores.length ? ` · ligas sin datos ${errores.length}` : ''}`);
     if (vuelta === 1 && errores.length) console.log(errores.slice(0, 5).join('\n'));
     if (process.env.MUESTRA === '1') for (const p of partidos.slice(0, 15)) console.log(`  ${p.nombreLiga}: ${p.local} ${p.gl}-${p.gv} ${p.visitante} · parte ${p.parte} · min ${p.minuto}`);
