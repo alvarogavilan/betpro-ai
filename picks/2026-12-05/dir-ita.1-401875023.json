@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
  "cuota": 2.02,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ita.1",
   "evento": "401875023",
   "dia": "2026-12-05",
   "minuto": 17
- }
+ },
+ "marcador": "4-1 al descanso",
+ "detalle": "5 goles en la 1ª parte (min 2', 9', 23', 30', 45+2') · aviso en el min 17",
+ "liquidado": "2026-12-05T17:57:07.369Z",
+ "avisado": "2026-12-05T17:57:07.369Z"
 }
