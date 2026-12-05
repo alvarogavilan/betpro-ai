@@ -1,17 +1,19 @@
-"""Calendario final con la política activa (⭐ del árbitro ×2, resto ×1, sin valor fuera), base 100 €, solo lo que el sistema envía.
+"""Calendario final con la política activa (⭐ ×1,5 · ⭐⭐ ×2,5 · resto ×1 · sin valor fuera), base 100 €, solo lo que el sistema envía.
 Compara con «antes» (todo a 100 €) sobre los mismos días. Salida: JSON por día y por mes para la página del calendario."""
 import sys, json, numpy as np, pandas as pd
 E = pd.read_csv(sys.argv[1], parse_dates=['fecha']); E['dia'] = E.fecha.dt.strftime('%Y-%m-%d')
 DEP = {'P1T_2GOLES': 'Fútbol directo', 'GRATIS_EMPATE': 'Fútbol empates', 'NBA2_K2': 'NBA', 'TENIS_ATP': 'Tenis ATP', 'ESPORTS_ELO': 'Esports'}
 E = E[E.estrategia.isin(DEP)].copy(); E['dep'] = E.estrategia.map(DEP)
 E['r'] = np.where(E.gano == 1, E.cuota - 1, -1.0)
-E['k'] = np.where(E.ev_arb >= 0.06, 2.0, np.where(E.ev_arb >= 0, 1.0, 0.0))
+E['k'] = np.where(E.ev_arb >= 0.12, 2.5, np.where(E.ev_arb >= 0.04, 1.5, np.where(E.ev_arb >= 0, 1.0, 0.0)))
+# el directo se envía en vivo sin cuota real del mercado: el árbitro no puede puntuarlo, así que va a importe fijo (como en el sistema)
+E.loc[E.estrategia == 'P1T_2GOLES', 'k'] = 1.0
 E['pnl'] = 100 * E.k * E.r; E['pnl_antes'] = 100 * E.r
 S = E[E.k > 0]
 dias = []
 for d, g in S.groupby('dia'):
     a = E[E.dia == d]
-    dias.append(dict(d=d, n=int(len(g)), est=int((g.k == 2).sum()), ac=int(g.gano.sum()), pnl=round(float(g.pnl.sum())), ap=round(float(100 * g.k.sum())),
+    dias.append(dict(d=d, n=int(len(g)), est=int((g.k > 1).sum()), ac=int(g.gano.sum()), pnl=round(float(g.pnl.sum())), ap=round(float(100 * g.k.sum())),
                      antes=round(float(a.pnl_antes.sum())), dep={k: int(v) for k, v in g.dep.value_counts().items()}, fase=g.fase.iloc[0]))
 D = pd.DataFrame(dias); D['mes'] = D.d.str[:7]
 meses = D.groupby('mes').agg(n=('n', 'sum'), dias=('d', 'size'), verdes=('pnl', lambda x: int((x > 0).sum())), pnl=('pnl', 'sum'), antes=('antes', 'sum'), ap=('ap', 'sum')).reset_index()
