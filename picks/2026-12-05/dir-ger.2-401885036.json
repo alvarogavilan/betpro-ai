@@ -1,0 +1,17 @@
+{
+ "id": "dir-ger.2-401885036",
+ "tipo": "directo",
+ "enviado": "2026-12-05T19:55:41.056Z",
+ "inicio": "2026-12-05T19:55:41.056Z",
+ "partido": "Hannover 96 – Hertha Berlin",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.99,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.2",
+  "evento": "401885036",
+  "dia": "2026-12-05",
+  "minuto": 25
+ }
+}
