@@ -1,21 +1,22 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 14:55 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 15:17 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 11 | 7 | 4 | 1100 € | +274,00 € | 24,9 % |
-| directo | 11 | 7 | 4 | 1100 € | +274,00 € | 24,9 % |
-| 2026-12 | 11 | 7 | 4 | 1100 € | +274,00 € | 24,9 % |
+| **Total** | 12 | 7 | 5 | 1200 € | +174,00 € | 14,5 % |
+| directo | 12 | 7 | 5 | 1200 € | +174,00 € | 14,5 % |
+| 2026-12 | 12 | 7 | 5 | 1200 € | +174,00 € | 14,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-05 | directo | Al Riyadh – Al Hazem | Más de 2,5 goles en la 1ª parte (iba 0-2, min 18) | 1,69 | 100 € | ⏳  |  |
 | 2026-12-05 | directo | 1. FC Union Berlin – Hamburg SV | Más de 2,5 goles en la 1ª parte (iba 1-1, min 21) | 1,88 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | RB Leipzig – Mainz | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,79 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | RB Leipzig – Mainz | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,79 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Mantova – Ascoli | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 2,03 | 100 € | ✅ 2-2 al descanso | +103,00 € |
 | 2026-12-05 | directo | Milford FC – Kaizer Chiefs | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,05 | 100 € | ✅ 1-2 al descanso | +105,00 € |
 | 2026-12-05 | directo | Amed SFK – Alanyaspor | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,23 | 100 € | ❌ 0-1 al descanso | −100,00 € |
