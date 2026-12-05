@@ -1,0 +1,17 @@
+{
+ "id": "dir-ksa.1-401900865",
+ "tipo": "directo",
+ "enviado": "2026-12-05T15:00:29.189Z",
+ "inicio": "2026-12-05T15:00:29.189Z",
+ "partido": "Al Riyadh – Al Hazem",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 18)",
+ "cuota": 1.69,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900865",
+  "dia": "2026-12-05",
+  "minuto": 18
+ }
+}
