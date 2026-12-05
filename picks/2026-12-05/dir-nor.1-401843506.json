@@ -1,0 +1,17 @@
+{
+ "id": "dir-nor.1-401843506",
+ "tipo": "directo",
+ "enviado": "2026-12-05T15:17:14.422Z",
+ "inicio": "2026-12-05T15:17:14.422Z",
+ "partido": "Aalesund – Bodo/Glimt",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
+ "cuota": 1.77,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "nor.1",
+  "evento": "401843506",
+  "dia": "2026-12-05",
+  "minuto": 17
+ }
+}
