@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.2-401880123",
+ "tipo": "directo",
+ "enviado": "2026-12-05T12:48:17.948Z",
+ "inicio": "2026-12-05T12:48:17.948Z",
+ "partido": "Bristol City – Swansea City",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 18)",
+ "cuota": 1.91,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880123",
+  "dia": "2026-12-05",
+  "minuto": 18
+ }
+}
