@@ -14,10 +14,16 @@ import { enviarTelegram, credenciales } from './envio.mjs';
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Cuota mínima para el minuto (interpolada en la tabla; fuera de 17-26 no hay aviso). */
-export function cuotaMinima(min, goleadora, liga) {
-  const q = cuotaMinimaGlobal(min, goleadora); if (!q || !liga) return q;
+/** Ajuste por cómo van los 2 goles (diferencia del marcador): con 2-0 / 0-2 el 3.er gol llega más que con 1-1.
+ *  Prueba a ciegas con ESPN 2018-2026 (10.292 casos, 183 ligas): entrenado hasta 2023, en 2024-26 el 2-0 acertó 59,6 %
+ *  y el 1-1 53,5 %; mejora la predicción en los tres cortes probados (2023, 2024 y 2025). En logit: 1-1 −0,09, 2-0 +0,08. */
+export const ESTADO = { 0: -0.09, 2: 0.08 };
+export function cuotaMinima(min, goleadora, liga, dif) {
+  const q = cuotaMinimaGlobal(min, goleadora); if (!q) return q;
+  const est = ESTADO[Math.abs(dif)] || 0;
+  if (!liga) { if (!est) return q; const pg = 1.04 / q, pe = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + est))); return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pe)) * 100) / 100; }
   // ajuste por liga (validado a ciegas, ver scripts/comite/ficha/directo_por_liga.py): ligas goleadoras piden menos cuota
-  const off = tablaDirecto().desplazamiento?.[liga] || 0, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
+  const off = (tablaDirecto().desplazamiento?.[liga] || 0) + est, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
   // ligas con historia solo de ESPN (Sudamérica, MLS, copas…): la prueba a ciegas (entreno 2023-25, prueba 2026, 493 casos)
   // da ≈ 0 % a la cuota mínima justa, sin el +4 % de las ligas europeas: se pide un 5 % más para recuperar ese colchón
   const colchon = tablaDirecto().ligas?.[liga]?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
@@ -44,15 +50,17 @@ export function ligasVigiladas() {
   return Object.keys(LIGAS).filter(conDatos);
 }
 export function candidatos(partidos, enviados = {}) {
-  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga) && !enviados[p.id]);
+  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
 }
 export function textoAviso(p, b) {
-  const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga);
+  const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
   return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
     `Si ya paga menos o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
-    fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('');
+    fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('') +
+    (Math.abs(p.gl - p.gv) === 2 ? '\n🔎 Va 2-0: el 3.er gol llega más que con 1-1 (59,6 % frente a 53,5 % en 2024-26); la cuota mínima ya lo tiene en cuenta.'
+      : '\n🔎 Va 1-1: el 3.er gol llega menos que con 2-0 (53,5 % frente a 59,6 % en 2024-26); por eso se pide algo más de cuota.');
 }
 
 async function main() {
@@ -80,7 +88,7 @@ async function main() {
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
         env[p.id] = Date.now();
-        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga), b)]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
+        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b)]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }
