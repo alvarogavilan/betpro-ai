@@ -1,0 +1,1722 @@
+{
+ "resultados": {
+  "esports": {
+   "n": 13655,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "4145",
+     "gana": "0.5377563329312425",
+     "precio": "0.5449330518697225"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "3380",
+     "gana": "0.6568047337278107",
+     "precio": "0.6510371301775149"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "2755",
+     "gana": "0.7607985480943739",
+     "precio": "0.7482268602540836"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "1780",
+     "gana": "0.8634831460674157",
+     "precio": "0.8485070224719101"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "702",
+     "gana": "0.9558404558404558",
+     "precio": "0.9353034188034187"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.06,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 212,
+      "roi": 20.4,
+      "z": 2.83
+     },
+     "ciego": {
+      "n": 319,
+      "roi": 16.1,
+      "z": 2.84
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 2.0,
+     "elegir": {
+      "n": 177,
+      "roi": 22.1,
+      "z": 3.4
+     },
+     "ciego": {
+      "n": 247,
+      "roi": 13.0,
+      "z": 2.29
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 1439,
+      "roi": -3.0,
+      "z": -2.48
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 1439,
+      "roi": -19.3,
+      "z": -3.82
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 600,
+      "roi": -11.4,
+      "z": -3.92
+     }
+    }
+   }
+  },
+  "tenis": {
+   "n": 6019,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "1502",
+     "gana": "0.5565912117177098",
+     "precio": "0.5504893475366178"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "1384",
+     "gana": "0.6307803468208093",
+     "precio": "0.6484981936416185"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "1122",
+     "gana": "0.7424242424242424",
+     "precio": "0.7494206773618538"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "858",
+     "gana": "0.8601398601398601",
+     "precio": "0.8494009324009323"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "637",
+     "gana": "0.957613814756672",
+     "precio": "0.9386860282574568"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 152,
+      "roi": -12.8,
+      "z": -1.13
+     },
+     "ciego": {
+      "n": 640,
+      "roi": -4.7,
+      "z": -1.05
+     }
+    },
+    "Elo": {
+     "umbral": 0.06,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 356,
+      "roi": -4.0,
+      "z": -0.63
+     },
+     "ciego": {
+      "n": 362,
+      "roi": -7.7,
+      "z": -1.23
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 748,
+      "roi": -5.8,
+      "z": -3.79
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 748,
+      "roi": -12.6,
+      "z": -1.47
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 71,
+      "roi": -19.7,
+      "z": -2.17
+     }
+    }
+   }
+  },
+  "tenis de mesa": {
+   "n": 8495,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "2084",
+     "gana": "0.5508637236084453",
+     "precio": "0.5442137715930901"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "1500",
+     "gana": "0.6053333333333333",
+     "precio": "0.6498346666666667"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "817",
+     "gana": "0.7270501835985312",
+     "precio": "0.740640146878825"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "154",
+     "gana": "0.7987012987012987",
+     "precio": "0.8443181818181819"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "86",
+     "gana": "0.9651162790697675",
+     "precio": "0.952843023255814"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.08,
+     "lado": "ambos",
+     "cuota_max": 2.0,
+     "elegir": {
+      "n": 352,
+      "roi": 7.5,
+      "z": 1.57
+     },
+     "ciego": {
+      "n": 368,
+      "roi": 16.9,
+      "z": 3.71
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 901,
+      "roi": 8.4,
+      "z": 1.98
+     },
+     "ciego": {
+      "n": 1435,
+      "roi": 10.3,
+      "z": 2.98
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 406,
+      "roi": -10.6,
+      "z": -3.82
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 406,
+      "roi": 13.8,
+      "z": 1.45
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "tenis · atp": {
+   "n": 1998,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "554",
+     "gana": "0.5342960288808665",
+     "precio": "0.5536832129963899"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "560",
+     "gana": "0.6464285714285715",
+     "precio": "0.6488955357142857"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "418",
+     "gana": "0.7440191387559809",
+     "precio": "0.7476148325358851"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "285",
+     "gana": "0.8456140350877193",
+     "precio": "0.8450157894736842"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "176",
+     "gana": "0.9545454545454546",
+     "precio": "0.9400994318181819"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 114,
+      "roi": 2.9,
+      "z": 0.32
+     },
+     "ciego": {
+      "n": 178,
+      "roi": 1.5,
+      "z": 0.21
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 108,
+      "roi": -4.9,
+      "z": -0.43
+     },
+     "ciego": {
+      "n": 160,
+      "roi": -8.0,
+      "z": -0.83
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 301,
+      "roi": -3.1,
+      "z": -1.24
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 301,
+      "roi": -17.2,
+      "z": -1.36
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 30,
+      "roi": -11.7,
+      "z": -0.86
+     }
+    }
+   }
+  },
+  "esports · cs2": {
+   "n": 1723,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "692",
+     "gana": "0.5317919075144508",
+     "precio": "0.5502377167630058"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "495",
+     "gana": "0.6282828282828283",
+     "precio": "0.6472929292929294"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "294",
+     "gana": "0.7687074829931972",
+     "precio": "0.7459268707482993"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "165",
+     "gana": "0.8545454545454545",
+     "precio": "0.8446666666666667"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "49",
+     "gana": "1.0",
+     "precio": "0.9309183673469388"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.06,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 95,
+      "roi": 1.3,
+      "z": 0.12
+     },
+     "ciego": {
+      "n": 175,
+      "roi": -2.5,
+      "z": -0.35
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "nofav",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 98,
+      "roi": 10.2,
+      "z": 0.83
+     },
+     "ciego": {
+      "n": 141,
+      "roi": -10.9,
+      "z": -1.09
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 158,
+      "roi": -3.5,
+      "z": -0.93
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 158,
+      "roi": -21.7,
+      "z": -1.64
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 93,
+      "roi": -7.4,
+      "z": -0.98
+     }
+    }
+   }
+  },
+  "esports · dota2": {
+   "n": 1740,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "499",
+     "gana": "0.5470941883767535",
+     "precio": "0.5516803607214429"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "500",
+     "gana": "0.678",
+     "precio": "0.64847"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "387",
+     "gana": "0.7751937984496124",
+     "precio": "0.7481459948320414"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "268",
+     "gana": "0.8843283582089553",
+     "precio": "0.844151119402985"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "65",
+     "gana": "0.9384615384615385",
+     "precio": "0.9284615384615384"
+    }
+   ],
+   "familias": {
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "nofav",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 88,
+      "roi": -6.8,
+      "z": -0.52
+     },
+     "ciego": {
+      "n": 100,
+      "roi": -19.2,
+      "z": -1.65
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 236,
+      "roi": -7.0,
+      "z": -2.26
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 236,
+      "roi": -1.9,
+      "z": -0.13
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 47,
+      "roi": -16.6,
+      "z": -1.49
+     }
+    }
+   }
+  },
+  "esports · hok": {
+   "n": 1160,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "378",
+     "gana": "0.5132275132275133",
+     "precio": "0.5361428571428571"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "297",
+     "gana": "0.6363636363636364",
+     "precio": "0.6527777777777778"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "221",
+     "gana": "0.7149321266968326",
+     "precio": "0.7449411764705882"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "67",
+     "gana": "0.8955223880597015",
+     "precio": "0.8497835820895522"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "26",
+     "gana": "1.0",
+     "precio": "0.9474615384615385"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.04,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 116,
+      "roi": 10.9,
+      "z": 1.16
+     },
+     "ciego": {
+      "n": 209,
+      "roi": 8.3,
+      "z": 1.36
+     }
+    },
+    "Elo": {
+     "umbral": 0.06,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 97,
+      "roi": 18.3,
+      "z": 1.59
+     },
+     "ciego": {
+      "n": 153,
+      "roi": 19.8,
+      "z": 2.49
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 100,
+      "roi": -3.3,
+      "z": -0.68
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 100,
+      "roi": -22.9,
+      "z": -1.45
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 53,
+      "roi": -16.0,
+      "z": -1.73
+     }
+    }
+   }
+  },
+  "tenis · itf": {
+   "n": 2008,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "375",
+     "gana": "0.584",
+     "precio": "0.5464706666666667"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "283",
+     "gana": "0.6254416961130742",
+     "precio": "0.6506537102473497"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "285",
+     "gana": "0.7333333333333333",
+     "precio": "0.753859649122807"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "322",
+     "gana": "0.8664596273291926",
+     "precio": "0.8530590062111801"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "295",
+     "gana": "0.9525423728813559",
+     "precio": "0.9369915254237289"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.04,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 89,
+      "roi": 14.1,
+      "z": 1.26
+     },
+     "ciego": {
+      "n": 190,
+      "roi": -16.4,
+      "z": -2.21
+     }
+    },
+    "Elo": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 82,
+      "roi": 12.9,
+      "z": 0.97
+     },
+     "ciego": {
+      "n": 179,
+      "roi": -20.8,
+      "z": -2.45
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 344,
+      "roi": -9.8,
+      "z": -4.07
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 344,
+      "roi": 2.5,
+      "z": 0.18
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 14,
+      "roi": 19.8,
+      "z": 1.13
+     }
+    }
+   }
+  },
+  "esports · lol": {
+   "n": 2027,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "481",
+     "gana": "0.5509355509355509",
+     "precio": "0.5511642411642412"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "472",
+     "gana": "0.6504237288135594",
+     "precio": "0.651875"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "470",
+     "gana": "0.7489361702127659",
+     "precio": "0.7483606382978724"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "397",
+     "gana": "0.8488664987405542",
+     "precio": "0.8497544080604534"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "205",
+     "gana": "0.9658536585365853",
+     "precio": "0.9364536585365855"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 125,
+      "roi": 19.0,
+      "z": 1.55
+     },
+     "ciego": {
+      "n": 194,
+      "roi": -10.1,
+      "z": -1.13
+     }
+    },
+    "Elo": {
+     "umbral": 0.06,
+     "lado": "nofav",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 87,
+      "roi": -5.2,
+      "z": -0.4
+     },
+     "ciego": {
+      "n": 147,
+      "roi": -6.5,
+      "z": -0.64
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 320,
+      "roi": -6.1,
+      "z": -2.42
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 320,
+      "roi": -10.5,
+      "z": -0.87
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 103,
+      "roi": -9.3,
+      "z": -1.41
+     }
+    }
+   }
+  },
+  "esports · mlbb": {
+   "n": 1033,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "266",
+     "gana": "0.5451127819548872",
+     "precio": "0.5429887218045113"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "234",
+     "gana": "0.6837606837606838",
+     "precio": "0.6544230769230769"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "222",
+     "gana": "0.7117117117117117",
+     "precio": "0.7506599099099099"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "141",
+     "gana": "0.8723404255319149",
+     "precio": "0.8462056737588652"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "27",
+     "gana": "0.8888888888888888",
+     "precio": "0.9332777777777778"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.04,
+     "lado": "fav",
+     "cuota_max": 2.0,
+     "elegir": {
+      "n": 90,
+      "roi": 1.6,
+      "z": 0.18
+     },
+     "ciego": {
+      "n": 132,
+      "roi": 11.7,
+      "z": 1.63
+     }
+    },
+    "Elo": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 90,
+      "roi": -5.3,
+      "z": -0.47
+     },
+     "ciego": {
+      "n": 158,
+      "roi": 20.0,
+      "z": 2.65
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 92,
+      "roi": -5.7,
+      "z": -1.11
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 92,
+      "roi": -18.5,
+      "z": -1.09
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 42,
+      "roi": -6.4,
+      "z": -0.66
+     }
+    }
+   }
+  },
+  "esports · ow": {
+   "n": 608,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "124",
+     "gana": "0.5483870967741935",
+     "precio": "0.5318145161290323"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "87",
+     "gana": "0.7586206896551724",
+     "precio": "0.6601609195402298"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "105",
+     "gana": "0.8571428571428571",
+     "precio": "0.7522857142857142"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "108",
+     "gana": "0.8611111111111112",
+     "precio": "0.8544305555555555"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "146",
+     "gana": "0.952054794520548",
+     "precio": "0.944458904109589"
+    }
+   ],
+   "familias": {
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 116,
+      "roi": -7.2,
+      "z": -1.78
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 116,
+      "roi": 7.6,
+      "z": 0.31
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 26,
+      "roi": -35.6,
+      "z": -2.93
+     }
+    }
+   }
+  },
+  "esports · r6siege": {
+   "n": 1118,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "337",
+     "gana": "0.5103857566765578",
+     "precio": "0.5394510385756677"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "282",
+     "gana": "0.6773049645390071",
+     "precio": "0.6541312056737589"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "250",
+     "gana": "0.82",
+     "precio": "0.7513"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "153",
+     "gana": "0.8300653594771242",
+     "precio": "0.8514052287581698"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "36",
+     "gana": "0.8888888888888888",
+     "precio": "0.9235416666666667"
+    }
+   ],
+   "familias": {
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 107,
+      "roi": -25.9,
+      "z": -2.06
+     },
+     "ciego": {
+      "n": 131,
+      "roi": -32.1,
+      "z": -2.63
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 143,
+      "roi": -1.3,
+      "z": -0.35
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 143,
+      "roi": -17.6,
+      "z": -1.07
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 42,
+      "roi": 15.4,
+      "z": 1.24
+     }
+    }
+   }
+  },
+  "tenis de mesa · setkamecz": {
+   "n": 1899,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "776",
+     "gana": "0.5592783505154639",
+     "precio": "0.5508762886597939"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "440",
+     "gana": "0.5772727272727273",
+     "precio": "0.6405227272727272"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "43",
+     "gana": "0.5813953488372093",
+     "precio": "0.7352325581395348"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "2",
+     "gana": "0.0",
+     "precio": "0.8175"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 143,
+      "roi": 5.5,
+      "z": 0.57
+     },
+     "ciego": {
+      "n": 180,
+      "roi": 3.9,
+      "z": 0.44
+     }
+    },
+    "Elo": {
+     "umbral": 0.06,
+     "lado": "nofav",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 161,
+      "roi": -5.9,
+      "z": -0.64
+     },
+     "ciego": {
+      "n": 182,
+      "roi": -5.7,
+      "z": -0.66
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 18,
+      "roi": -28.5,
+      "z": -1.84
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 18,
+      "roi": 62.9,
+      "z": 1.41
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "tenis de mesa · setkamemd": {
+   "n": 1881,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "136",
+     "gana": "0.5073529411764706",
+     "precio": "0.5425367647058823"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "343",
+     "gana": "0.5626822157434402",
+     "precio": "0.6578571428571429"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "207",
+     "gana": "0.6135265700483091",
+     "precio": "0.7382125603864734"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "13",
+     "gana": "0.6923076923076923",
+     "precio": "0.8346153846153845"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 161,
+      "roi": 25.6,
+      "z": 2.63
+     },
+     "ciego": {
+      "n": 308,
+      "roi": 29.7,
+      "z": 3.53
+     }
+    },
+    "Elo": {
+     "umbral": 0.08,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 246,
+      "roi": 17.4,
+      "z": 2.35
+     },
+     "ciego": {
+      "n": 410,
+      "roi": 22.8,
+      "z": 3.26
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 123,
+      "roi": -24.8,
+      "z": -4.39
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 123,
+      "roi": 56.3,
+      "z": 3.25
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "tenis de mesa · setkameua": {
+   "n": 2047,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "759",
+     "gana": "0.538866930171278",
+     "precio": "0.5496376811594204"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "529",
+     "gana": "0.6559546313799622",
+     "precio": "0.6489224952741021"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "266",
+     "gana": "0.7443609022556391",
+     "precio": "0.7464661654135338"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "78",
+     "gana": "0.7564102564102564",
+     "precio": "0.8421794871794871"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "6",
+     "gana": "1.0",
+     "precio": "0.9116666666666667"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 134,
+      "roi": -1.2,
+      "z": -0.13
+     },
+     "ciego": {
+      "n": 331,
+      "roi": 12.5,
+      "z": 2.27
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "nofav",
+     "cuota_max": 3.0,
+     "elegir": {
+      "n": 111,
+      "roi": -2.9,
+      "z": -0.25
+     },
+     "ciego": {
+      "n": 56,
+      "roi": 52.4,
+      "z": 3.13
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 98,
+      "roi": -21.7,
+      "z": -3.73
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 98,
+      "roi": 50.6,
+      "z": 2.26
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "tenis de mesa · setkawoua": {
+   "n": 1206,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "122",
+     "gana": "0.5163934426229508",
+     "precio": "0.5220901639344262"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "125",
+     "gana": "0.552",
+     "precio": "0.6606000000000001"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "102",
+     "gana": "0.7843137254901961",
+     "precio": "0.7337745098039216"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "21",
+     "gana": "0.9047619047619048",
+     "precio": "0.8450000000000001"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "5",
+     "gana": "1.0",
+     "precio": "0.95"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.06,
+     "lado": "ambos",
+     "cuota_max": 2.0,
+     "elegir": {
+      "n": 85,
+      "roi": 19.3,
+      "z": 2.07
+     },
+     "ciego": {
+      "n": 157,
+      "roi": 30.2,
+      "z": 4.46
+     }
+    },
+    "Elo": {
+     "umbral": 0.08,
+     "lado": "ambos",
+     "cuota_max": 2.0,
+     "elegir": {
+      "n": 84,
+      "roi": 24.5,
+      "z": 2.63
+     },
+     "ciego": {
+      "n": 183,
+      "roi": 22.0,
+      "z": 3.41
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 58,
+      "roi": -3.5,
+      "z": -0.51
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 58,
+      "roi": -11.1,
+      "z": -0.49
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "esports · val": {
+   "n": 1948,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "668",
+     "gana": "0.5479041916167665",
+     "precio": "0.5504416167664671"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "582",
+     "gana": "0.6529209621993127",
+     "precio": "0.6495618556701032"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "377",
+     "gana": "0.7506631299734748",
+     "precio": "0.7472679045092839"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "227",
+     "gana": "0.8502202643171806",
+     "precio": "0.8477511013215859"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "38",
+     "gana": "0.9210526315789473",
+     "precio": "0.9238815789473684"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 118,
+      "roi": -0.6,
+      "z": -0.05
+     },
+     "ciego": {
+      "n": 113,
+      "roi": -31.9,
+      "z": -3.02
+     }
+    },
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 202,
+      "roi": 9.8,
+      "z": 0.91
+     },
+     "ciego": {
+      "n": 300,
+      "roi": -8.4,
+      "z": -1.04
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 181,
+      "roi": -0.1,
+      "z": -0.03
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 181,
+      "roi": -22.6,
+      "z": -1.66
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 68,
+      "roi": -16.4,
+      "z": -1.72
+     }
+    }
+   }
+  },
+  "esports · wimbledon": {
+   "n": 779,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "215",
+     "gana": "0.5255813953488372",
+     "precio": "0.5475232558139534"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "164",
+     "gana": "0.6707317073170732",
+     "precio": "0.6493170731707317"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "134",
+     "gana": "0.7388059701492538",
+     "precio": "0.7474776119402986"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "102",
+     "gana": "0.9019607843137255",
+     "precio": "0.8429313725490196"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "35",
+     "gana": "1.0",
+     "precio": "0.9368714285714286"
+    }
+   ],
+   "familias": {
+    "Elo": {
+     "umbral": 0.12,
+     "lado": "ambos",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 86,
+      "roi": -1.7,
+      "z": -0.11
+     },
+     "ciego": {
+      "n": 54,
+      "roi": 2.0,
+      "z": 0.1
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 27,
+      "roi": -11.0,
+      "z": -1.06
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 27,
+      "roi": 23.0,
+      "z": 0.52
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 14,
+      "roi": -36.1,
+      "z": -1.75
+     }
+    }
+   }
+  },
+  "tenis · wta": {
+   "n": 2013,
+   "calibracion": [
+    {
+     "b": "(0.5, 0.6]",
+     "n": "573",
+     "gana": "0.5602094240837696",
+     "precio": "0.5500314136125655"
+    },
+    {
+     "b": "(0.6, 0.7]",
+     "n": "541",
+     "gana": "0.6173752310536045",
+     "precio": "0.6469593345656193"
+    },
+    {
+     "b": "(0.7, 0.8]",
+     "n": "419",
+     "gana": "0.747016706443914",
+     "precio": "0.7482028639618139"
+    },
+    {
+     "b": "(0.8, 0.9]",
+     "n": "251",
+     "gana": "0.8685258964143426",
+     "precio": "0.8496872509960159"
+    },
+    {
+     "b": "(0.9, 0.98]",
+     "n": "166",
+     "gana": "0.9698795180722891",
+     "precio": "0.9401987951807229"
+    }
+   ],
+   "familias": {
+    "M1": {
+     "umbral": 0.02,
+     "lado": "nofav",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 87,
+      "roi": 40.5,
+      "z": 2.3
+     },
+     "ciego": {
+      "n": 135,
+      "roi": -2.5,
+      "z": -0.21
+     }
+    },
+    "Elo": {
+     "umbral": 0.02,
+     "lado": "nofav",
+     "cuota_max": 6.0,
+     "elegir": {
+      "n": 246,
+      "roi": 12.5,
+      "z": 1.26
+     },
+     "ciego": {
+      "n": 332,
+      "roi": -7.3,
+      "z": -0.94
+     }
+    },
+    "siempre favorito ≥70 %": {
+     "ciego": {
+      "n": 241,
+      "roi": -4.0,
+      "z": -1.41
+     }
+    },
+    "siempre no favorito ≤30 %": {
+     "ciego": {
+      "n": 241,
+      "roi": -20.8,
+      "z": -1.65
+     }
+    },
+    "seguir movimiento 24h→1h ≥5pp": {
+     "ciego": {
+      "n": 40,
+      "roi": -9.1,
+      "z": -0.74
+     }
+    }
+   }
+  }
+ },
+ "aprueban": [
+  "esports M1",
+  "esports Elo",
+  "tenis de mesa M1",
+  "tenis de mesa Elo",
+  "esports · hok Elo",
+  "tenis de mesa · setkamemd M1",
+  "tenis de mesa · setkamemd Elo",
+  "tenis de mesa · setkawoua M1",
+  "tenis de mesa · setkawoua Elo"
+ ],
+ "log": [
+  "mercados con precio por deporte:\ngrupo          dep      \nesports        codmw         315\n               cs2          1773\n               daviscup       25\n               dota2        1794\n               hok          1179\n               lec            62\n               lol          2035\n               lpl            23\n               mlbb         1042\n               ow            618\n               r6siege      1140\n               rl            243\n               sc2           509\n               utr           398\n               val          1974\n               wimbledon     779\ntenis          atp          2007\n               itf          2032\n               wta          2017\ntenis de mesa  setkamecz    1905\n               setkamemd    1882\n               setkameua    2047\n               setkawoua    1207\n               ttelite         1\n               wtt           547\n               wttmen        505\n               wttwom        439",
+  "\n=== esports: 13655 partidos (2025-10-24..2026-12-05) · ciego desde 2026-09-29 ===",
+  "calibración (favorito, precio 1 h antes):\n                n   gana  precio  dif_pp\nb                                       \n(0.5, 0.6]   4145  0.538   0.545    -0.7\n(0.6, 0.7]   3380  0.657   0.651     0.6\n(0.7, 0.8]   2755  0.761   0.748     1.3\n(0.8, 0.9]   1780  0.863   0.849     1.5\n(0.9, 0.98]   702  0.956   0.935     2.1",
+  "  M1   EV≥0.06 ambos cuota≤3.0: elegir +20.4% z +2.83 n=212 → CIEGO +16.1% z +2.84 n=319",
+  "  Elo  EV≥0.12 ambos cuota≤2.0: elegir +22.1% z +3.40 n=177 → CIEGO +13.0% z +2.29 n=247",
+  "  siempre favorito ≥70 %: CIEGO {'n': 1439, 'roi': np.float64(-3.0), 'z': np.float64(-2.48)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 1439, 'roi': np.float64(-19.3), 'z': np.float64(-3.82)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 600, 'roi': np.float64(-11.4), 'z': np.float64(-3.92)}",
+  "\n=== tenis: 6019 partidos (2026-08-02..2026-12-05) · ciego desde 2026-11-29 ===",
+  "calibración (favorito, precio 1 h antes):\n                n   gana  precio  dif_pp\nb                                       \n(0.5, 0.6]   1502  0.557   0.550     0.6\n(0.6, 0.7]   1384  0.631   0.648    -1.8\n(0.7, 0.8]   1122  0.742   0.749    -0.7\n(0.8, 0.9]    858  0.860   0.849     1.1\n(0.9, 0.98]   637  0.958   0.939     1.9",
+  "  M1   EV≥0.02 ambos cuota≤6.0: elegir -12.8% z -1.13 n=152 → CIEGO -4.7% z -1.05 n=640",
+  "  Elo  EV≥0.06 ambos cuota≤3.0: elegir -4.0% z -0.63 n=356 → CIEGO -7.7% z -1.23 n=362",
+  "  siempre favorito ≥70 %: CIEGO {'n': 748, 'roi': np.float64(-5.8), 'z': np.float64(-3.79)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 748, 'roi': np.float64(-12.6), 'z': np.float64(-1.47)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 71, 'roi': np.float64(-19.7), 'z': np.float64(-2.17)}",
+  "\n=== tenis de mesa: 8495 partidos (2026-02-15..2026-12-05) · ciego desde 2026-11-27 ===",
+  "calibración (favorito, precio 1 h antes):\n                n   gana  precio  dif_pp\nb                                       \n(0.5, 0.6]   2084  0.551   0.544     0.7\n(0.6, 0.7]   1500  0.605   0.650    -4.5\n(0.7, 0.8]    817  0.727   0.741    -1.4\n(0.8, 0.9]    154  0.799   0.844    -4.6\n(0.9, 0.98]    86  0.965   0.953     1.2",
+  "  M1   EV≥0.08 ambos cuota≤2.0: elegir +7.5% z +1.57 n=352 → CIEGO +16.9% z +3.71 n=368",
+  "  Elo  EV≥0.12 ambos cuota≤6.0: elegir +8.4% z +1.98 n=901 → CIEGO +10.3% z +2.98 n=1435",
+  "  siempre favorito ≥70 %: CIEGO {'n': 406, 'roi': np.float64(-10.6), 'z': np.float64(-3.82)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 406, 'roi': np.float64(13.8), 'z': np.float64(1.45)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 0}",
+  "\n=== tenis · atp: 1998 partidos (2026-10-23..2026-12-05) · ciego desde 2026-11-21 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   554  0.534   0.554    -1.9\n(0.6, 0.7]   560  0.646   0.649    -0.2\n(0.7, 0.8]   418  0.744   0.748    -0.4\n(0.8, 0.9]   285  0.846   0.845     0.1\n(0.9, 0.98]  176  0.955   0.940     1.4",
+  "  M1   EV≥0.02 ambos cuota≤3.0: elegir +2.9% z +0.32 n=114 → CIEGO +1.5% z +0.21 n=178",
+  "  Elo  EV≥0.12 ambos cuota≤3.0: elegir -4.9% z -0.43 n=108 → CIEGO -8.0% z -0.83 n=160",
+  "  siempre favorito ≥70 %: CIEGO {'n': 301, 'roi': np.float64(-3.1), 'z': np.float64(-1.24)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 301, 'roi': np.float64(-17.2), 'z': np.float64(-1.36)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 30, 'roi': np.float64(-11.7), 'z': np.float64(-0.86)}",
+  "\n=== esports · cs2: 1723 partidos (2026-10-16..2026-12-05) · ciego desde 2026-11-19 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   692  0.532   0.550    -1.8\n(0.6, 0.7]   495  0.628   0.647    -1.9\n(0.7, 0.8]   294  0.769   0.746     2.3\n(0.8, 0.9]   165  0.855   0.845     1.0\n(0.9, 0.98]   49  1.000   0.931     6.9",
+  "  M1   EV≥0.06 ambos cuota≤3.0: elegir +1.3% z +0.12 n=95 → CIEGO -2.5% z -0.35 n=175",
+  "  Elo  EV≥0.12 nofav cuota≤3.0: elegir +10.2% z +0.83 n=98 → CIEGO -10.9% z -1.09 n=141",
+  "  siempre favorito ≥70 %: CIEGO {'n': 158, 'roi': np.float64(-3.5), 'z': np.float64(-0.93)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 158, 'roi': np.float64(-21.7), 'z': np.float64(-1.64)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 93, 'roi': np.float64(-7.4), 'z': np.float64(-0.98)}",
+  "\n=== esports · dota2: 1740 partidos (2026-04-12..2026-12-04) · ciego desde 2026-10-13 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   499  0.547   0.552    -0.5\n(0.6, 0.7]   500  0.678   0.648     3.0\n(0.7, 0.8]   387  0.775   0.748     2.7\n(0.8, 0.9]   268  0.884   0.844     4.0\n(0.9, 0.98]   65  0.938   0.928     1.0",
+  "  Elo  EV≥0.12 nofav cuota≤3.0: elegir -6.8% z -0.52 n=88 → CIEGO -19.2% z -1.65 n=100",
+  "  siempre favorito ≥70 %: CIEGO {'n': 236, 'roi': np.float64(-7.0), 'z': np.float64(-2.26)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 236, 'roi': np.float64(-1.9), 'z': np.float64(-0.13)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 47, 'roi': np.float64(-16.6), 'z': np.float64(-1.49)}",
+  "\n=== esports · hok: 1160 partidos (2025-11-20..2026-12-05) · ciego desde 2026-08-18 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   378  0.513   0.536    -2.3\n(0.6, 0.7]   297  0.636   0.653    -1.6\n(0.7, 0.8]   221  0.715   0.745    -3.0\n(0.8, 0.9]    67  0.896   0.850     4.6\n(0.9, 0.98]   26  1.000   0.947     5.3",
+  "  M1   EV≥0.04 ambos cuota≤3.0: elegir +10.9% z +1.16 n=116 → CIEGO +8.3% z +1.36 n=209",
+  "  Elo  EV≥0.06 ambos cuota≤3.0: elegir +18.3% z +1.59 n=97 → CIEGO +19.8% z +2.49 n=153",
+  "  siempre favorito ≥70 %: CIEGO {'n': 100, 'roi': np.float64(-3.3), 'z': np.float64(-0.68)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 100, 'roi': np.float64(-22.9), 'z': np.float64(-1.45)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 53, 'roi': np.float64(-16.0), 'z': np.float64(-1.73)}",
+  "\n=== tenis · itf: 2008 partidos (2026-11-23..2026-12-05) · ciego desde 2026-12-02 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   375  0.584   0.546     3.8\n(0.6, 0.7]   283  0.625   0.651    -2.5\n(0.7, 0.8]   285  0.733   0.754    -2.1\n(0.8, 0.9]   322  0.866   0.853     1.3\n(0.9, 0.98]  295  0.953   0.937     1.6",
+  "  M1   EV≥0.04 ambos cuota≤6.0: elegir +14.1% z +1.26 n=89 → CIEGO -16.4% z -2.21 n=190",
+  "  Elo  EV≥0.02 ambos cuota≤3.0: elegir +12.9% z +0.97 n=82 → CIEGO -20.8% z -2.45 n=179",
+  "  siempre favorito ≥70 %: CIEGO {'n': 344, 'roi': np.float64(-9.8), 'z': np.float64(-4.07)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 344, 'roi': np.float64(2.5), 'z': np.float64(0.18)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 14, 'roi': np.float64(19.8), 'z': np.float64(1.13)}",
+  "\n=== esports · lol: 2027 partidos (2026-04-21..2026-11-14) · ciego desde 2026-08-21 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   481  0.551   0.551    -0.0\n(0.6, 0.7]   472  0.650   0.652    -0.1\n(0.7, 0.8]   470  0.749   0.748     0.1\n(0.8, 0.9]   397  0.849   0.850    -0.1\n(0.9, 0.98]  205  0.966   0.936     2.9",
+  "  M1   EV≥0.02 ambos cuota≤6.0: elegir +19.0% z +1.55 n=125 → CIEGO -10.1% z -1.13 n=194",
+  "  Elo  EV≥0.06 nofav cuota≤3.0: elegir -5.2% z -0.40 n=87 → CIEGO -6.5% z -0.64 n=147",
+  "  siempre favorito ≥70 %: CIEGO {'n': 320, 'roi': np.float64(-6.1), 'z': np.float64(-2.42)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 320, 'roi': np.float64(-10.5), 'z': np.float64(-0.87)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 103, 'roi': np.float64(-9.3), 'z': np.float64(-1.41)}",
+  "\n=== esports · mlbb: 1033 partidos (2025-10-24..2026-11-15) · ciego desde 2026-09-12 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   266  0.545   0.543     0.2\n(0.6, 0.7]   234  0.684   0.654     2.9\n(0.7, 0.8]   222  0.712   0.751    -3.9\n(0.8, 0.9]   141  0.872   0.846     2.6\n(0.9, 0.98]   27  0.889   0.933    -4.4",
+  "  M1   EV≥0.04 fav   cuota≤2.0: elegir +1.6% z +0.18 n=90 → CIEGO +11.7% z +1.63 n=132",
+  "  Elo  EV≥0.02 ambos cuota≤3.0: elegir -5.3% z -0.47 n=90 → CIEGO +20.0% z +2.65 n=158",
+  "  siempre favorito ≥70 %: CIEGO {'n': 92, 'roi': np.float64(-5.7), 'z': np.float64(-1.11)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 92, 'roi': np.float64(-18.5), 'z': np.float64(-1.09)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 42, 'roi': np.float64(-6.4), 'z': np.float64(-0.66)}",
+  "\n=== esports · ow: 608 partidos (2025-10-24..2026-12-05) · ciego desde 2026-10-04 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   124  0.548   0.532     1.7\n(0.6, 0.7]    87  0.759   0.660     9.8\n(0.7, 0.8]   105  0.857   0.752    10.5\n(0.8, 0.9]   108  0.861   0.854     0.7\n(0.9, 0.98]  146  0.952   0.944     0.8",
+  "  siempre favorito ≥70 %: CIEGO {'n': 116, 'roi': np.float64(-7.2), 'z': np.float64(-1.78)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 116, 'roi': np.float64(7.6), 'z': np.float64(0.31)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 26, 'roi': np.float64(-35.6), 'z': np.float64(-2.93)}",
+  "\n=== esports · r6siege: 1118 partidos (2025-11-29..2026-11-27) · ciego desde 2026-09-07 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   337  0.510   0.539    -2.9\n(0.6, 0.7]   282  0.677   0.654     2.3\n(0.7, 0.8]   250  0.820   0.751     6.9\n(0.8, 0.9]   153  0.830   0.851    -2.1\n(0.9, 0.98]   36  0.889   0.924    -3.5",
+  "  Elo  EV≥0.12 ambos cuota≤6.0: elegir -25.9% z -2.06 n=107 → CIEGO -32.1% z -2.63 n=131",
+  "  siempre favorito ≥70 %: CIEGO {'n': 143, 'roi': np.float64(-1.3), 'z': np.float64(-0.35)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 143, 'roi': np.float64(-17.6), 'z': np.float64(-1.07)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 42, 'roi': np.float64(15.4), 'z': np.float64(1.24)}",
+  "\n=== tenis de mesa · setkamecz: 1899 partidos (2026-10-26..2026-12-05) · ciego desde 2026-11-23 ===",
+  "calibración (favorito, precio 1 h antes):\n              n   gana  precio  dif_pp\nb                                     \n(0.5, 0.6]  776  0.559   0.551     0.8\n(0.6, 0.7]  440  0.577   0.641    -6.3\n(0.7, 0.8]   43  0.581   0.735   -15.4\n(0.8, 0.9]    2  0.000   0.818   -81.8",
+  "  M1   EV≥0.12 ambos cuota≤3.0: elegir +5.5% z +0.57 n=143 → CIEGO +3.9% z +0.44 n=180",
+  "  Elo  EV≥0.06 nofav cuota≤3.0: elegir -5.9% z -0.64 n=161 → CIEGO -5.7% z -0.66 n=182",
+  "  siempre favorito ≥70 %: CIEGO {'n': 18, 'roi': np.float64(-28.5), 'z': np.float64(-1.84)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 18, 'roi': np.float64(62.9), 'z': np.float64(1.41)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 0}",
+  "\n=== tenis de mesa · setkamemd: 1881 partidos (2026-10-13..2026-12-05) · ciego desde 2026-11-19 ===",
+  "calibración (favorito, precio 1 h antes):\n              n   gana  precio  dif_pp\nb                                     \n(0.5, 0.6]  136  0.507   0.543    -3.5\n(0.6, 0.7]  343  0.563   0.658    -9.5\n(0.7, 0.8]  207  0.614   0.738   -12.5\n(0.8, 0.9]   13  0.692   0.835   -14.2",
+  "  M1   EV≥0.02 ambos cuota≤6.0: elegir +25.6% z +2.63 n=161 → CIEGO +29.7% z +3.53 n=308",
+  "  Elo  EV≥0.08 ambos cuota≤6.0: elegir +17.4% z +2.35 n=246 → CIEGO +22.8% z +3.26 n=410",
+  "  siempre favorito ≥70 %: CIEGO {'n': 123, 'roi': np.float64(-24.8), 'z': np.float64(-4.39)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 123, 'roi': np.float64(56.3), 'z': np.float64(3.25)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 0}",
+  "\n=== tenis de mesa · setkameua: 2047 partidos (2026-11-26..2026-12-05) · ciego desde 2026-12-02 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   759  0.539   0.550    -1.1\n(0.6, 0.7]   529  0.656   0.649     0.7\n(0.7, 0.8]   266  0.744   0.746    -0.2\n(0.8, 0.9]    78  0.756   0.842    -8.6\n(0.9, 0.98]    6  1.000   0.912     8.8",
+  "  M1   EV≥0.02 ambos cuota≤3.0: elegir -1.2% z -0.13 n=134 → CIEGO +12.5% z +2.27 n=331",
+  "  Elo  EV≥0.12 nofav cuota≤3.0: elegir -2.9% z -0.25 n=111 → CIEGO +52.4% z +3.13 n=56",
+  "  siempre favorito ≥70 %: CIEGO {'n': 98, 'roi': np.float64(-21.7), 'z': np.float64(-3.73)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 98, 'roi': np.float64(50.6), 'z': np.float64(2.26)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 0}",
+  "\n=== tenis de mesa · setkawoua: 1206 partidos (2026-07-23..2026-12-04) · ciego desde 2026-10-28 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   122  0.516   0.522    -0.6\n(0.6, 0.7]   125  0.552   0.661   -10.9\n(0.7, 0.8]   102  0.784   0.734     5.1\n(0.8, 0.9]    21  0.905   0.845     6.0\n(0.9, 0.98]    5  1.000   0.950     5.0",
+  "  M1   EV≥0.06 ambos cuota≤2.0: elegir +19.3% z +2.07 n=85 → CIEGO +30.2% z +4.46 n=157",
+  "  Elo  EV≥0.08 ambos cuota≤2.0: elegir +24.5% z +2.63 n=84 → CIEGO +22.0% z +3.41 n=183",
+  "  siempre favorito ≥70 %: CIEGO {'n': 58, 'roi': np.float64(-3.5), 'z': np.float64(-0.51)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 58, 'roi': np.float64(-11.1), 'z': np.float64(-0.49)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 0}",
+  "\n=== esports · val: 1948 partidos (2026-03-18..2026-12-05) · ciego desde 2026-08-23 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   668  0.548   0.550    -0.3\n(0.6, 0.7]   582  0.653   0.650     0.3\n(0.7, 0.8]   377  0.751   0.747     0.3\n(0.8, 0.9]   227  0.850   0.848     0.2\n(0.9, 0.98]   38  0.921   0.924    -0.3",
+  "  M1   EV≥0.02 ambos cuota≤6.0: elegir -0.6% z -0.05 n=118 → CIEGO -31.9% z -3.02 n=113",
+  "  Elo  EV≥0.12 ambos cuota≤6.0: elegir +9.8% z +0.91 n=202 → CIEGO -8.4% z -1.04 n=300",
+  "  siempre favorito ≥70 %: CIEGO {'n': 181, 'roi': np.float64(-0.1), 'z': np.float64(-0.03)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 181, 'roi': np.float64(-22.6), 'z': np.float64(-1.66)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 68, 'roi': np.float64(-16.4), 'z': np.float64(-1.72)}",
+  "\n=== esports · wimbledon: 779 partidos (2026-06-22..2026-07-12) · ciego desde 2026-07-04 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   215  0.526   0.548    -2.2\n(0.6, 0.7]   164  0.671   0.649     2.1\n(0.7, 0.8]   134  0.739   0.747    -0.9\n(0.8, 0.9]   102  0.902   0.843     5.9\n(0.9, 0.98]   35  1.000   0.937     6.3",
+  "  Elo  EV≥0.12 ambos cuota≤6.0: elegir -1.7% z -0.11 n=86 → CIEGO +2.0% z +0.10 n=54",
+  "  siempre favorito ≥70 %: CIEGO {'n': 27, 'roi': np.float64(-11.0), 'z': np.float64(-1.06)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 27, 'roi': np.float64(23.0), 'z': np.float64(0.52)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 14, 'roi': np.float64(-36.1), 'z': np.float64(-1.75)}",
+  "\n=== tenis · wta: 2013 partidos (2026-08-02..2026-12-04) · ciego desde 2026-10-16 ===",
+  "calibración (favorito, precio 1 h antes):\n               n   gana  precio  dif_pp\nb                                      \n(0.5, 0.6]   573  0.560   0.550     1.0\n(0.6, 0.7]   541  0.617   0.647    -3.0\n(0.7, 0.8]   419  0.747   0.748    -0.1\n(0.8, 0.9]   251  0.869   0.850     1.9\n(0.9, 0.98]  166  0.970   0.940     3.0",
+  "  M1   EV≥0.02 nofav cuota≤6.0: elegir +40.5% z +2.30 n=87 → CIEGO -2.5% z -0.21 n=135",
+  "  Elo  EV≥0.02 nofav cuota≤6.0: elegir +12.5% z +1.26 n=246 → CIEGO -7.3% z -0.94 n=332",
+  "  siempre favorito ≥70 %: CIEGO {'n': 241, 'roi': np.float64(-4.0), 'z': np.float64(-1.41)}",
+  "  siempre no favorito ≤30 %: CIEGO {'n': 241, 'roi': np.float64(-20.8), 'z': np.float64(-1.65)}",
+  "  seguir movimiento ≥5 pp: CIEGO {'n': 40, 'roi': np.float64(-9.1), 'z': np.float64(-0.74)}",
+  "\nAPRUEBAN: ['esports M1', 'esports Elo', 'tenis de mesa M1', 'tenis de mesa Elo', 'esports · hok Elo', 'tenis de mesa · setkamemd M1', 'tenis de mesa · setkamemd Elo', 'tenis de mesa · setkawoua M1', 'tenis de mesa · setkawoua Elo']"
+ ]
+}
