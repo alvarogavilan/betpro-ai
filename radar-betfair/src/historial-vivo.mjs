@@ -50,13 +50,17 @@ export function compactar(js, liga, id) {
   if (!h || !a || !comp.status?.type?.completed) return null;
   const lado = (team) => { const n = String(team?.displayName || team?.name || ''), i = String(team?.id || '');
     return i && i === String(h.team?.id) ? 'l' : i && i === String(a.team?.id) ? 'v' : n && n === h.team?.displayName ? 'l' : n && n === a.team?.displayName ? 'v' : ''; };
-  const ev = [];
+  const ev = [], vistos = new Set();
   for (const c of js.commentary || []) {
-    const p = c.play || {}; const t = tipo(p.type?.text, c.text); if (!t || t === 'S') continue;
+    const p = c.play || {}; if (p.id) { if (vistos.has(p.id)) continue; vistos.add(p.id); }
+    const t = tipo(p.type?.text, c.text); if (!t || t === 'S') continue;
     const m = minuto(c.time?.displayValue || p.clock?.displayValue); if (m == null) continue;
     let e = lado(p.team);
     if (!e && c.text) { const tx = c.text; if (h.team?.displayName && tx.includes(`(${h.team.displayName})`)) e = 'l'; else if (a.team?.displayName && tx.includes(`(${a.team.displayName})`)) e = 'v'; }
-    ev.push([m, t, e]);
+    // período (1/2) y, en tiros y goles, la posición en el campo (para estimar la calidad de la ocasión)
+    const per = p.period?.number || (m <= 45.15 ? 1 : 2);
+    if (/^(G|T|TP|TF|TB|P)$/.test(t) && p.fieldPositionX != null) ev.push([m, t, e, per, Math.round(p.fieldPositionX), Math.round(p.fieldPositionY)]);
+    else ev.push([m, t, e, per]);
   }
   for (const k of js.keyEvents || []) {      // por si el comentario no trae goles/rojas
     const t = tipo(k.type?.text, k.text); if (t !== 'G' && t !== 'R') continue;
