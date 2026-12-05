@@ -3,6 +3,9 @@
 // (especialista, cuota y valor estimado) y su valor «corregido». Se exporta como tabla cuota × valor por especialista; aquí se interpola.
 // Escalones (rejilla.py, criterio fijado antes: máximo Sharpe diario en ELEGIR sin bajar €/día), a ciegas dic 2025 – dic 2026:
 // ⭐ valor ≥ 8 % ×1,5 · ⭐⭐ ≥ 12 % ×4 · resto ×1 · sin valor fuera → 62 €/día, 61 % de días verdes, bache 2.904 € (base 100 €).
+// ⚠️ APAGADO el 5/12/2026 (solo se enciende con ARBITRO=1). Revisión: en los libros de NBA, NHL y esports el «valor» se
+// calculó con la línea/cuota de CIERRE, que no se conoce al apostar; el árbitro aprendió de esa fuga. Sin ella, a ciegas,
+// no mejora el rendimiento por euro (+4,5 % frente a +4,6 % mandando todo): no se usa ni para quitar picks ni para el importe.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

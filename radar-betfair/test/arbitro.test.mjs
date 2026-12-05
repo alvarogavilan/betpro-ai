@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+process.env.ARBITRO = '1'; // el árbitro está apagado por defecto; aquí se prueba su lógica
 import { juicio, ESTRELLA } from '../src/arbitro.mjs';
 import { elegirMejores } from '../src/resumen.mjs';
 test('árbitro: más valor del especialista → más valor corregido; cuota inválida → null', () => {
@@ -15,7 +16,11 @@ test('elegirMejores: quita lo que el árbitro ve sin valor y pone las ⭐ primer
 });
 test('importe: ⭐⭐ del árbitro a ×4; sin estrella, igual', async () => {
   const { stakeValor, factorArbitro } = await import('../src/plan.mjs');
-  const e = {};
+  const e = { ARBITRO: '1' };
   assert.equal(factorArbitro('GRATIS_EMPATE', 0.2, 4, e), 4); assert.equal(factorArbitro('ESPORTS', -0.1, 1.5, e), 1);
   assert.ok(stakeValor('GRATIS_EMPATE', 0.2, 4, 400, null) > 0);
+});
+test('apagado por defecto: sin ARBITRO=1 no cambia importes', async () => {
+  const { factorArbitro } = await import('../src/plan.mjs');
+  assert.equal(factorArbitro('GRATIS_EMPATE', 0.2, 4, {}), 1);
 });

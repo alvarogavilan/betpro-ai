@@ -82,9 +82,9 @@ export function elegirMejores(nba = [], empates = [], max = Number(process.env.M
     // árbitro final: valor corregido con todo el histórico; fuera lo que no aporta (valor < 0), ⭐ a lo mejor (≥ 6 %)
     .map((x) => { const [est, v, q] = x.t === 'nba' ? ['NBA2_K2', x.p.ev_prev, CUOTA_MINIMA] : x.t === 'esports' ? ['ESPORTS_ELO', x.p.valor, x.p.cuotaMinima]
       : x.t === 'tenis' ? ['TENIS_ATP', x.p.valor, x.p.cuotaMinima] : ['GRATIS_EMPATE', x.p.valor, x.p.cuota];
-      const j = juicio(est, v, q); if (j) { x.p.arbitro = j; x.p.estrella = j.estrella; } return x; })
-    .filter((x) => !x.p.arbitro || x.p.arbitro.valor >= 0)
-    .filter((x) => process.env.SOLO_ESTRELLAS !== '1' || x.p.estrella)
+      const j = process.env.ARBITRO === '1' ? juicio(est, v, q) : null; if (j) { x.p.arbitro = j; x.p.estrella = j.estrella; } return x; })
+    .filter((x) => process.env.ARBITRO !== '1' || !x.p.arbitro || x.p.arbitro.valor >= 0)
+    .filter((x) => process.env.ARBITRO !== '1' || process.env.SOLO_ESTRELLAS !== '1' || x.p.estrella)
     .sort((x, y) => (y.p.estrella ? 1 : 0) - (x.p.estrella ? 1 : 0) || y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p),
