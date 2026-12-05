@@ -92,11 +92,13 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: '22'
       - name: Polymarket (tenis, tenis de mesa, todos los esports) con precios antes del partido
-        run: python3 scripts/biblioteca/polymarket_todo.py polymarket__raqueta_esports.jsonl.gz 2023-01-01
+        env:
+          SERIES_JSON: '{"atp": 10365, "wta": 10366, "itf": 11634, "utr": 13263, "wimbledon": 12012, "daviscup": 12826, "bjkcup": 12827, "setkamemd": 12330, "setkawoua": 12332, "setkameua": 12329, "setkamecz": 12331, "czechligapro": 12325, "ttelite": 12324, "ttcup": 12326, "ttchallenger": 12327, "wtt": 12951, "wttmen": 11198, "wttwom": 11199, "ttbl": 11919, "ttcl": 11917, "ttworlds": 11915, "ttworldcup": 11914, "tteuropecup": 11918, "cs2": 10310, "lol": 10311, "dota2": 10309, "val": 10369, "r6siege": 10432, "rl": 10433, "rlchallenge": 12583, "ow": 10430, "codmw": 10427, "mlbb": 10426, "hok": 10434, "pubg": 10431, "sc2": 10435, "sc": 10436, "lol-wild-rift": 10429, "lpl": 10448, "lec": 11449}'
+        run: node radar-betfair/src/historial-esports.mjs polymarket__raqueta_esports.jsonl 2023-01-01 && gzip -9 polymarket__raqueta_esports.jsonl
       - name: Subir
         if: always()
-        run: ls -la polymarket__* && gh release upload "$REL" polymarket__raqueta_esports.jsonl.gz polymarket__raqueta_esports.jsonl.gz.sports.json -R "${{ github.repository }}" --clobber
+        run: ls -la polymarket__* && gh release upload "$REL" polymarket__raqueta_esports.jsonl.gz -R "${{ github.repository }}" --clobber

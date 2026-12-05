@@ -12,10 +12,12 @@ IN, OUT = sys.argv[1:3]; L = []
 def P(*a):
     s = ' '.join(str(x) for x in a); L.append(s); print(s, flush=True)
 lg = lambda p: np.log(np.clip(p, 1e-3, 1 - 1e-3) / (1 - np.clip(p, 1e-3, 1 - 1e-3)))
-F = [json.loads(l) for l in gzip.open(IN, 'rt')]
-D = pd.DataFrame([dict(dep=f['deporte'], ini=f['inicio'], a=str(f['lados'][0]).strip(), b=str(f['lados'][1]).strip(), y=1 - f['ganador'], vol=f['volumen'],
-                       **{k: (f.get('p') or {}).get(k) for k in ('apertura', 'p24', 'p6', 'p1', 'cierre', 'n')}) for f in F])
-D = D[~D.a.str.lower().isin(['yes', 'no', 'over', 'under'])].dropna(subset=['cierre']).sort_values('ini').reset_index(drop=True)
+op = gzip.open if IN.endswith('.gz') else open
+F = [json.loads(l) for l in op(IN, 'rt') if l.strip()]
+D = pd.DataFrame([dict(dep=f['juego'], ini=pd.Timestamp(f['inicio']).timestamp(), a=str(f['equipos'][0]).strip(), b=str(f['equipos'][1]).strip(),
+                       y=1 if f['ganador'] == 0 else 0, vol=f.get('volumen') or 0, **{k: (f.get('precio_eq1') or {}).get(k) for k in ('apertura', 'p24', 'p6', 'p1', 'cierre', 'n')})
+                  for f in F if f.get('ganador') in (0, 1)])
+D = D.dropna(subset=['cierre']).sort_values('ini').reset_index(drop=True)
 D['f'] = pd.to_datetime(D.ini, unit='s')
 GRUPO = lambda d: 'tenis' if re.search(r'atp|wta|tennis|itf|chall', d, re.I) and not re.search(r'table', d, re.I) else ('tenis de mesa' if re.search(r'table|tt|pong|setka', d, re.I) else 'esports')
 D['grupo'] = D.dep.map(GRUPO)

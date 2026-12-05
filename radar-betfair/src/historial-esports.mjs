@@ -30,9 +30,9 @@ export function preciosClave(hist, inicio) {
   return { apertura: h[0][1], t_apertura: h[0][0], p24: antes(86400), p6: antes(21600), p1: antes(3600), cierre: h[h.length - 1][1], t_cierre: h[h.length - 1][0], n: h.length };
 }
 
-export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fetch, log = console.log, paralelo = 6 } = {}) {
+export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fetch, log = console.log, paralelo = 6, series = SERIES } = {}) {
   const lim = Date.parse(desde), partidos = [];
-  for (const [j, s] of Object.entries(SERIES)) {
+  for (const [j, s] of Object.entries(series)) {
     let n = 0;
     for (let off = 0; off < 60000; off += 100) {
       let evs;
@@ -75,7 +75,8 @@ export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fet
 
 async function main() {
   const f = process.argv[2] || 'polymarket_esports_historial.jsonl', desde = process.argv[3] || '2024-01-01';
-  const regs = await historial({ desde });
+  // SERIES_JSON = {"atp": 10365, …}: cualquier deporte de Polymarket (tenis, tenis de mesa, más esports)
+  const regs = await historial({ desde, series: process.env.SERIES_JSON ? JSON.parse(process.env.SERIES_JSON) : SERIES });
   fs.writeFileSync(f, regs.map((r) => JSON.stringify(r)).join('\n') + '\n');
   if (!regs.some((r) => r.precio_eq1)) { console.error('Ningún partido con precio: revisar la API'); process.exitCode = 1; }
 }
