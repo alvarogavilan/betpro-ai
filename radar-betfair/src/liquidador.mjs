@@ -146,14 +146,16 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
   }
   return null;
 }
-export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (r.cuota - 1) : r.estado === 'perdida' ? -r.importe : 0);
+/** Si apuntaste la cuota que cogiste de verdad (cuotaTomada), el beneficio se calcula con ella. */
+export const cuotaReal = (r) => r.cuotaTomada || r.cuota;
+export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (cuotaReal(r) - 1) : r.estado === 'perdida' ? -r.importe : 0);
 
 // ------------------------------------------------------------------ mensajes
 export function textoResultado(r) {
   const cab = r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)';
   return `${cab} · ${ICONO[r.tipo] || r.tipo}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
-    `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(r.cuota)}`;
+    `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}`;
 }
 export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
@@ -164,7 +166,7 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
   for (const r of [...recs].sort((a, b) => orden[a.estado] - orden[b.estado] || String(a.inicio).localeCompare(String(b.inicio)))) {
     const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
-    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(r.cuota)} · ${Math.round(r.importe)} €` +
+    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${Math.round(r.importe)} €` +
       (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`));
   }
   const cer = recs.filter((r) => r.estado !== 'pendiente'), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
@@ -207,7 +209,7 @@ export function libroMd(recs, ahora = new Date()) {
   let acum = 0;
   const filas = [...recs].filter((r) => r.estado !== 'sin_resultado').sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)))
     .map((r) => { acum += beneficio(r); const est = { ganada: '✅', perdida: '❌', nula: '↩️' }[r.estado] || '⏳';
-      return `| ${diaMadrid(r.enviado)} | ${md(r.tipo)} | ${md(r.partido)} | ${md(r.seleccion)} | ${c2(r.cuota)} | ${Math.round(r.importe)} € | ${est} ${md(r.marcador || '')} | ${r.estado === 'pendiente' ? '' : eur(beneficio(r))} |`; });
+      return `| ${diaMadrid(r.enviado)} | ${md(r.tipo)} | ${md(r.partido)} | ${md(r.seleccion)} | ${c2(cuotaReal(r))} | ${Math.round(r.importe)} € | ${est} ${md(r.marcador || '')} | ${r.estado === 'pendiente' ? '' : eur(beneficio(r))} |`; });
   l.push(...filas.reverse(), '');
   return l.join('\n');
 }
