@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.2-401880113",
+ "tipo": "directo",
+ "enviado": "2026-12-05T15:26:29.802Z",
+ "inicio": "2026-12-05T15:26:29.802Z",
+ "partido": "Wolverhampton Wanderers – Southampton",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.08,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880113",
+  "dia": "2026-12-05",
+  "minuto": 25
+ }
+}
