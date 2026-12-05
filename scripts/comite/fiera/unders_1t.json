@@ -1,0 +1,445 @@
+{
+ "liga": {
+  "celdas": 396,
+  "pasan": 14,
+  "ciego_positivas": "6",
+  "ciego_roi_medio": -0.01,
+  "top": [
+   {
+    "m": 10,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 3756,
+     "roi": 1.26,
+     "acierto": 39.2
+    },
+    "valid": {
+     "n": 1164,
+     "roi": 3.39,
+     "acierto": 39.7
+    },
+    "test": {
+     "n": 2285,
+     "roi": 8.2,
+     "acierto": 41.6
+    }
+   },
+   {
+    "m": 12,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 3422,
+     "roi": 1.01,
+     "acierto": 40.9
+    },
+    "valid": {
+     "n": 1066,
+     "roi": 3.93,
+     "acierto": 41.8
+    },
+    "test": {
+     "n": 2078,
+     "roi": 8.86,
+     "acierto": 43.8
+    }
+   },
+   {
+    "m": 22,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.1,
+    "train": {
+     "n": 334,
+     "roi": 4.35,
+     "acierto": 53.3
+    },
+    "valid": {
+     "n": 84,
+     "roi": 7.8,
+     "acierto": 54.8
+    },
+    "test": {
+     "n": 109,
+     "roi": -6.49,
+     "acierto": 47.7
+    }
+   },
+   {
+    "m": 22,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0.1,
+    "train": {
+     "n": 333,
+     "roi": 3.76,
+     "acierto": 53.2
+    },
+    "valid": {
+     "n": 84,
+     "roi": 7.8,
+     "acierto": 54.8
+    },
+    "test": {
+     "n": 109,
+     "roi": -6.49,
+     "acierto": 47.7
+    }
+   },
+   {
+    "m": 18,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 1897,
+     "roi": 0.76,
+     "acierto": 47.7
+    },
+    "valid": {
+     "n": 562,
+     "roi": 4.12,
+     "acierto": 48.6
+    },
+    "test": {
+     "n": 1037,
+     "roi": 3.9,
+     "acierto": 48.9
+    }
+   },
+   {
+    "m": 22,
+    "g": 0,
+    "pmax": 0.5,
+    "v": 0.1,
+    "train": {
+     "n": 310,
+     "roi": 2.3,
+     "acierto": 53.2
+    },
+    "valid": {
+     "n": 83,
+     "roi": 9.1,
+     "acierto": 55.4
+    },
+    "test": {
+     "n": 104,
+     "roi": -2.0,
+     "acierto": 50.0
+    }
+   },
+   {
+    "m": 18,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0.06,
+    "train": {
+     "n": 1868,
+     "roi": 0.04,
+     "acierto": 47.6
+    },
+    "valid": {
+     "n": 562,
+     "roi": 4.12,
+     "acierto": 48.6
+    },
+    "test": {
+     "n": 1036,
+     "roi": 3.73,
+     "acierto": 48.8
+    }
+   },
+   {
+    "m": 25,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0.1,
+    "train": {
+     "n": 139,
+     "roi": 1.28,
+     "acierto": 55.4
+    },
+    "valid": {
+     "n": 40,
+     "roi": 10.81,
+     "acierto": 60.0
+    },
+    "test": {
+     "n": 37,
+     "roi": 9.33,
+     "acierto": 59.5
+    }
+   },
+   {
+    "m": 25,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.1,
+    "train": {
+     "n": 139,
+     "roi": 1.28,
+     "acierto": 55.4
+    },
+    "valid": {
+     "n": 40,
+     "roi": 10.81,
+     "acierto": 60.0
+    },
+    "test": {
+     "n": 37,
+     "roi": 9.33,
+     "acierto": 59.5
+    }
+   },
+   {
+    "m": 28,
+    "g": 0,
+    "pmax": 0.4,
+    "v": 0.06,
+    "train": {
+     "n": 256,
+     "roi": 1.35,
+     "acierto": 62.5
+    },
+    "valid": {
+     "n": 78,
+     "roi": 6.29,
+     "acierto": 64.1
+    },
+    "test": {
+     "n": 86,
+     "roi": -5.46,
+     "acierto": 58.1
+    }
+   }
+  ]
+ },
+ "opt": {
+  "celdas": 179,
+  "pasan": 13,
+  "ciego_positivas": "4",
+  "ciego_roi_medio": -0.7,
+  "top": [
+   {
+    "m": 20,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.03,
+    "train": {
+     "n": 182,
+     "roi": 4.32,
+     "acierto": 47.3
+    },
+    "valid": {
+     "n": 161,
+     "roi": 11.98,
+     "acierto": 52.8
+    },
+    "test": {
+     "n": 317,
+     "roi": -1.94,
+     "acierto": 47.3
+    }
+   },
+   {
+    "m": 20,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0.03,
+    "train": {
+     "n": 169,
+     "roi": 3.61,
+     "acierto": 47.9
+    },
+    "valid": {
+     "n": 154,
+     "roi": 13.1,
+     "acierto": 53.9
+    },
+    "test": {
+     "n": 315,
+     "roi": -1.31,
+     "acierto": 47.6
+    }
+   },
+   {
+    "m": 16,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 93,
+     "roi": 12.52,
+     "acierto": 44.1
+    },
+    "valid": {
+     "n": 91,
+     "roi": 5.64,
+     "acierto": 42.9
+    },
+    "test": {
+     "n": 150,
+     "roi": -9.93,
+     "acierto": 38.7
+    }
+   },
+   {
+    "m": 14,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 143,
+     "roi": 0.31,
+     "acierto": 37.1
+    },
+    "valid": {
+     "n": 122,
+     "roi": 14.24,
+     "acierto": 44.3
+    },
+    "test": {
+     "n": 248,
+     "roi": -4.15,
+     "acierto": 38.7
+    }
+   },
+   {
+    "m": 22,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.03,
+    "train": {
+     "n": 125,
+     "roi": 0.51,
+     "acierto": 48.0
+    },
+    "valid": {
+     "n": 108,
+     "roi": 12.81,
+     "acierto": 55.6
+    },
+    "test": {
+     "n": 219,
+     "roi": -3.39,
+     "acierto": 48.9
+    }
+   },
+   {
+    "m": 12,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 280,
+     "roi": 0.37,
+     "acierto": 35.4
+    },
+    "valid": {
+     "n": 223,
+     "roi": 8.46,
+     "acierto": 40.4
+    },
+    "test": {
+     "n": 418,
+     "roi": 7.12,
+     "acierto": 40.9
+    }
+   },
+   {
+    "m": 22,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0.03,
+    "train": {
+     "n": 119,
+     "roi": 0.64,
+     "acierto": 48.7
+    },
+    "valid": {
+     "n": 104,
+     "roi": 11.74,
+     "acierto": 55.8
+    },
+    "test": {
+     "n": 219,
+     "roi": -3.39,
+     "acierto": 48.9
+    }
+   },
+   {
+    "m": 10,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.06,
+    "train": {
+     "n": 318,
+     "roi": 1.28,
+     "acierto": 34.3
+    },
+    "valid": {
+     "n": 257,
+     "roi": 5.82,
+     "acierto": 37.4
+    },
+    "test": {
+     "n": 485,
+     "roi": 7.94,
+     "acierto": 39.6
+    }
+   },
+   {
+    "m": 18,
+    "g": 0,
+    "pmax": 0.8,
+    "v": 0.03,
+    "train": {
+     "n": 336,
+     "roi": 0.77,
+     "acierto": 43.5
+    },
+    "valid": {
+     "n": 256,
+     "roi": 4.2,
+     "acierto": 46.5
+    },
+    "test": {
+     "n": 509,
+     "roi": 1.98,
+     "acierto": 46.8
+    }
+   },
+   {
+    "m": 28,
+    "g": 0,
+    "pmax": 0.6,
+    "v": 0,
+    "train": {
+     "n": 207,
+     "roi": 2.27,
+     "acierto": 59.4
+    },
+    "valid": {
+     "n": 170,
+     "roi": 2.26,
+     "acierto": 60.6
+    },
+    "test": {
+     "n": 362,
+     "roi": -1.19,
+     "acierto": 59.7
+    }
+   }
+  ]
+ },
+ "dura": {
+  "celdas": 130,
+  "pasan": 0,
+  "ciego_positivas": 0,
+  "ciego_roi_medio": null,
+  "top": []
+ }
+}

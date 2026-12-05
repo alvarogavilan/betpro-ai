@@ -21,6 +21,7 @@ test('API ESPN simulada: /odds y /scores', async () => {
   const o = await api('/v4/sports/basketball_nba/odds'); assert.equal(o.ok, true); assert.equal(o.data.length, 1);
   const s = await api('/v4/sports/basketball_nba/scores'); assert.equal(s.data.find((x) => x.completed).scores[0].score, '110');
 });
+process.env.DIRECTO_DESDE = '17';   // las pruebas antiguas usan la ventana 17-26; la nueva por defecto (22-26) se prueba abajo
 test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () => {
   const ev = (min, gl, gv, per = 1) => ({ id: `x${min}${gl}${gv}${per}`, competitions: [{ status: { period: per, displayClock: `${min}'`, type: { state: 'in' } },
     competitors: [{ homeAway: 'home', score: String(gl), team: { displayName: 'Ajax' } }, { homeAway: 'away', score: String(gv), team: { displayName: 'PSV' } }] }] });
@@ -66,4 +67,11 @@ test('directo aprende de los picks reales: dos fallos en la Bundesliga suben su 
   aprenderDeResultados(Array.from({ length: 12 }, () => pk('perdida', 1.85)));
   assert.ok(cuotaMinima(19, true, 'ger.1', 0) > despues * 1.05, 'una racha larga pesa mucho más');
   aprenderDeResultados([]); assert.equal(cuotaMinima(19, true, 'ger.1', 0), antes);
+});
+
+test('directo: por defecto solo avisa del minuto 22 al 26 (revisión del 5/12)', () => {
+  delete process.env.DIRECTO_DESDE;
+  assert.equal(cuotaMinima(17, false), null); assert.equal(cuotaMinima(21, false), null);
+  assert.ok(cuotaMinima(22, false) > 1.85); assert.ok(cuotaMinima(26, false) > 0); assert.equal(cuotaMinima(27, false), null);
+  process.env.DIRECTO_DESDE = '17';
 });

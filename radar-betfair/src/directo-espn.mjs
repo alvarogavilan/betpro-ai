@@ -14,7 +14,7 @@ import { enviarTelegram, credenciales } from './envio.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** Cuota mínima para el minuto (interpolada en la tabla; fuera de 17-26 no hay aviso). */
+/** Cuota mínima para el minuto (interpolada en la tabla; fuera de 22-26 no hay aviso). */
 /** Ajuste por cómo van los 2 goles (diferencia del marcador): con 2-0 / 0-2 el 3.er gol llega más que con 1-1.
  *  Prueba a ciegas con ESPN 2018-2026 (10.292 casos, 183 ligas): entrenado hasta 2023, en 2024-26 el 2-0 acertó 59,6 %
  *  y el 1-1 53,5 %; mejora la predicción en los tres cortes probados (2023, 2024 y 2025). En logit: 1-1 −0,09, 2-0 +0,08. */
@@ -53,9 +53,13 @@ export function cuotaMinima(min, goleadora, liga, dif) {
   const colchon = tablaDirecto().ligas?.[liga]?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
   return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * colchon * 100) / 100;
 }
+/** Desde qué minuto se avisa. Revisión del 5/12 (scripts/comite/fiera/unders_1t.py, 245 ligas minuto a minuto, 2022-2026):
+ *  con 2 goles, el «más goles» en el min 17-20 queda en ≈ +1 % si la casa conoce a los equipos (y negativo si es lista),
+ *  mientras que del 22 al 30 gana en entrenamiento, validación y prueba a ciegas (+3 a +6 %). Antes se avisaba desde el 17. */
+export const DESDE_MIN = () => Number(process.env.DIRECTO_DESDE || 22);
 function cuotaMinimaGlobal(min, goleadora) {
   const T = DIRECTO_1T, col = goleadora ? 'goleadora' : 'normal';
-  if (!(min >= 17 && min <= 26)) return null;
+  if (!(min >= DESDE_MIN() && min <= 26)) return null;
   if (min <= T[0].minuto) return T[0][col];
   for (let i = 1; i < T.length; i++) if (min <= T[i].minuto) {
     const a = T[i - 1], b = T[i], f = (min - a.minuto) / (b.minuto - a.minuto);
