@@ -1,0 +1,17 @@
+{
+ "id": "dir-rsa.1-401901995",
+ "tipo": "directo",
+ "enviado": "2026-12-05T13:47:28.690Z",
+ "inicio": "2026-12-05T13:47:28.690Z",
+ "partido": "Milford FC – Kaizer Chiefs",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
+ "cuota": 2.05,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rsa.1",
+  "evento": "401901995",
+  "dia": "2026-12-05",
+  "minuto": 17
+ }
+}
