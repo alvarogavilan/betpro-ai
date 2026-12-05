@@ -175,12 +175,16 @@ test('política definitiva: fuera los picks cuyo importe según ventaja no llega
   assert.equal(r.empates.length, 1); assert.equal(r.empates[0].valor, 0.03);
 });
 
-test('horquilla 50-100 €: base 1 € → 50, base 8 € → 100, directo 65, aviso de banca mínima', async () => {
+test('horquilla 50-100 €: base 1 € → 50, base 8 € → 100, reparto de la cartera, aviso de banca mínima', async () => {
   const { deBase, stakeValor, stakeDirecto, bancaMinima } = await import('../../src/plan.mjs');
   const h = [50, 100];
   assert.equal(deBase(1, 5000, h), 50); assert.equal(deBase(8, 5000, h), 100); assert.equal(deBase(4.5, 5000, h), 75);
-  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 5000, h), 75);
-  assert.equal(stakeDirecto(5000, h), 65);
+  // reparto de la cartera (cálculo total): NBA a la mitad, directo ×1,5; CARTERA_PLANA=1 lo desactiva
+  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 5000, h), 40);
+  assert.equal(stakeDirecto(5000, h), 100);
+  process.env.CARTERA_PLANA = '1';
+  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 5000, h), 75); assert.equal(stakeDirecto(5000, h), 65);
+  delete process.env.CARTERA_PLANA;
   assert.equal(bancaMinima(h), 5000); assert.equal(bancaMinima(null), null);
   assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 400, null), 4.5);   // sin horquilla, como antes
 });
