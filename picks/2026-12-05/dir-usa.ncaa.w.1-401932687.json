@@ -1,0 +1,17 @@
+{
+ "id": "dir-usa.ncaa.w.1-401932687",
+ "tipo": "directo",
+ "enviado": "2026-12-05T19:34:25.337Z",
+ "inicio": "2026-12-05T19:34:25.337Z",
+ "partido": "Duke – Stanford",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.09,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "usa.ncaa.w.1",
+  "evento": "401932687",
+  "dia": "2026-12-05",
+  "minuto": 25
+ }
+}
