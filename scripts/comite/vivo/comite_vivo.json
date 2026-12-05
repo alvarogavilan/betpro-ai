@@ -1,0 +1,1173 @@
+{
+ "R": {
+  "situaciones": {},
+  "reglas": {
+   "0": [
+    {
+     "g": 0,
+     "ventana": "25-30",
+     "u": 0.06,
+     "cmin": 1.6,
+     "validar": {
+      "n": 465,
+      "roi": 35.23,
+      "z": 4.84,
+      "acierto": 49.0,
+      "cuota": 2.79,
+      "dias": 198,
+      "dias_verdes": 57.1
+     },
+     "ciego_est": {
+      "n": 1140,
+      "roi": 23.7,
+      "z": 5.35,
+      "acierto": 44.5,
+      "cuota": 2.84,
+      "dias": 263,
+      "dias_verdes": 59.7
+     },
+     "ciego_lista": {
+      "n": 1140,
+      "roi": -2.03,
+      "z": -0.59,
+      "acierto": 44.5,
+      "cuota": 2.26,
+      "dias": 263,
+      "dias_verdes": 47.1
+     }
+    },
+    {
+     "g": 0,
+     "ventana": "25-30",
+     "u": 0.06,
+     "cmin": 1.3,
+     "validar": {
+      "n": 467,
+      "roi": 34.97,
+      "z": 4.82,
+      "acierto": 49.0,
+      "cuota": 2.78,
+      "dias": 198,
+      "dias_verdes": 57.1
+     },
+     "ciego_est": {
+      "n": 1144,
+      "roi": 23.64,
+      "z": 5.36,
+      "acierto": 44.6,
+      "cuota": 2.84,
+      "dias": 263,
+      "dias_verdes": 59.7
+     },
+     "ciego_lista": {
+      "n": 1144,
+      "roi": -2.03,
+      "z": -0.59,
+      "acierto": 44.6,
+      "cuota": 2.26,
+      "dias": 263,
+      "dias_verdes": 47.1
+     }
+    },
+    {
+     "g": 0,
+     "ventana": "25-30",
+     "u": 0.1,
+     "cmin": 1.6,
+     "validar": {
+      "n": 345,
+      "roi": 43.84,
+      "z": 4.8,
+      "acierto": 48.4,
+      "cuota": 2.97,
+      "dias": 177,
+      "dias_verdes": 56.5
+     },
+     "ciego_est": {
+      "n": 935,
+      "roi": 28.33,
+      "z": 5.61,
+      "acierto": 44.6,
+      "cuota": 2.94,
+      "dias": 254,
+      "dias_verdes": 57.5
+     },
+     "ciego_lista": {
+      "n": 935,
+      "roi": -1.63,
+      "z": -0.43,
+      "acierto": 44.6,
+      "cuota": 2.27,
+      "dias": 254,
+      "dias_verdes": 46.5
+     }
+    },
+    {
+     "g": 0,
+     "ventana": "25-30",
+     "u": 0.03,
+     "cmin": 1.6,
+     "validar": {
+      "n": 657,
+      "roi": 27.42,
+      "z": 4.79,
+      "acierto": 48.7,
+      "cuota": 2.66,
+      "dias": 220,
+      "dias_verdes": 59.5
+     },
+     "ciego_est": {
+      "n": 1307,
+      "roi": 21.35,
+      "z": 5.28,
+      "acierto": 44.6,
+      "cuota": 2.76,
+      "dias": 273,
+      "dias_verdes": 61.5
+     },
+     "ciego_lista": {
+      "n": 1307,
+      "roi": -1.58,
+      "z": -0.49,
+      "acierto": 44.6,
+      "cuota": 2.25,
+      "dias": 273,
+      "dias_verdes": 48.7
+     }
+    },
+    {
+     "g": 0,
+     "ventana": "25-30",
+     "u": 0.1,
+     "cmin": 1.3,
+     "validar": {
+      "n": 346,
+      "roi": 43.42,
+      "z": 4.76,
+      "acierto": 48.3,
+      "cuota": 2.96,
+      "dias": 178,
+      "dias_verdes": 56.2
+     },
+     "ciego_est": {
+      "n": 937,
+      "roi": 28.2,
+      "z": 5.59,
+      "acierto": 44.6,
+      "cuota": 2.94,
+      "dias": 254,
+      "dias_verdes": 57.5
+     },
+     "ciego_lista": {
+      "n": 937,
+      "roi": -1.71,
+      "z": -0.45,
+      "acierto": 44.6,
+      "cuota": 2.27,
+      "dias": 254,
+      "dias_verdes": 46.5
+     }
+    }
+   ],
+   "1": [
+    {
+     "g": 1,
+     "ventana": "15-35",
+     "u": 0.15,
+     "cmin": 1.3,
+     "validar": {
+      "n": 238,
+      "roi": 51.25,
+      "z": 4.69,
+      "acierto": 52.9,
+      "cuota": 2.89,
+      "dias": 140,
+      "dias_verdes": 52.9
+     },
+     "ciego_est": {
+      "n": 786,
+      "roi": 33.42,
+      "z": 6.43,
+      "acierto": 50.0,
+      "cuota": 2.79,
+      "dias": 237,
+      "dias_verdes": 60.3
+     },
+     "ciego_lista": {
+      "n": 786,
+      "roi": 0.66,
+      "z": 0.17,
+      "acierto": 50.0,
+      "cuota": 2.11,
+      "dias": 237,
+      "dias_verdes": 46.4
+     }
+    },
+    {
+     "g": 1,
+     "ventana": "15-35",
+     "u": 0.15,
+     "cmin": 1.6,
+     "validar": {
+      "n": 238,
+      "roi": 51.31,
+      "z": 4.69,
+      "acierto": 52.9,
+      "cuota": 2.89,
+      "dias": 140,
+      "dias_verdes": 52.9
+     },
+     "ciego_est": {
+      "n": 786,
+      "roi": 33.44,
+      "z": 6.44,
+      "acierto": 50.0,
+      "cuota": 2.79,
+      "dias": 237,
+      "dias_verdes": 60.3
+     },
+     "ciego_lista": {
+      "n": 786,
+      "roi": 0.66,
+      "z": 0.17,
+      "acierto": 50.0,
+      "cuota": 2.11,
+      "dias": 237,
+      "dias_verdes": 46.4
+     }
+    },
+    {
+     "g": 1,
+     "ventana": "15-35",
+     "u": 0.15,
+     "cmin": 2.0,
+     "validar": {
+      "n": 226,
+      "roi": 52.07,
+      "z": 4.52,
+      "acierto": 50.9,
+      "cuota": 2.98,
+      "dias": 139,
+      "dias_verdes": 54.7
+     },
+     "ciego_est": {
+      "n": 763,
+      "roi": 35.46,
+      "z": 6.6,
+      "acierto": 49.3,
+      "cuota": 2.86,
+      "dias": 234,
+      "dias_verdes": 60.7
+     },
+     "ciego_lista": {
+      "n": 763,
+      "roi": 1.7,
+      "z": 0.43,
+      "acierto": 49.3,
+      "cuota": 2.15,
+      "dias": 234,
+      "dias_verdes": 45.7
+     }
+    },
+    {
+     "g": 1,
+     "ventana": "15-35",
+     "u": 0.1,
+     "cmin": 2.0,
+     "validar": {
+      "n": 321,
+      "roi": 39.63,
+      "z": 4.39,
+      "acierto": 49.2,
+      "cuota": 2.81,
+      "dias": 168,
+      "dias_verdes": 55.4
+     },
+     "ciego_est": {
+      "n": 960,
+      "roi": 28.86,
+      "z": 6.32,
+      "acierto": 48.8,
+      "cuota": 2.74,
+      "dias": 248,
+      "dias_verdes": 62.9
+     },
+     "ciego_lista": {
+      "n": 960,
+      "roi": 0.3,
+      "z": 0.09,
+      "acierto": 48.8,
+      "cuota": 2.15,
+      "dias": 248,
+      "dias_verdes": 46.4
+     }
+    },
+    {
+     "g": 1,
+     "ventana": "15-35",
+     "u": 0.1,
+     "cmin": 1.6,
+     "validar": {
+      "n": 349,
+      "roi": 36.03,
+      "z": 4.34,
+      "acierto": 51.3,
+      "cuota": 2.67,
+      "dias": 171,
+      "dias_verdes": 53.8
+     },
+     "ciego_est": {
+      "n": 1021,
+      "roi": 27.06,
+      "z": 6.32,
+      "acierto": 50.6,
+      "cuota": 2.63,
+      "dias": 251,
+      "dias_verdes": 62.9
+     },
+     "ciego_lista": {
+      "n": 1021,
+      "roi": -0.11,
+      "z": -0.03,
+      "acierto": 50.6,
+      "cuota": 2.08,
+      "dias": 251,
+      "dias_verdes": 49.0
+     }
+    }
+   ],
+   "2": [
+    {
+     "g": 2,
+     "ventana": "25-30",
+     "u": 0.15,
+     "cmin": 1.3,
+     "validar": {
+      "n": 60,
+      "roi": 80.37,
+      "z": 3.81,
+      "acierto": 66.7,
+      "cuota": 2.59,
+      "dias": 51,
+      "dias_verdes": 70.6
+     },
+     "ciego_est": {
+      "n": 192,
+      "roi": 38.49,
+      "z": 3.33,
+      "acierto": 49.5,
+      "cuota": 2.89,
+      "dias": 123,
+      "dias_verdes": 57.7
+     },
+     "ciego_lista": {
+      "n": 192,
+      "roi": -3.11,
+      "z": -0.42,
+      "acierto": 49.5,
+      "cuota": 2.07,
+      "dias": 123,
+      "dias_verdes": 47.2
+     }
+    },
+    {
+     "g": 2,
+     "ventana": "25-30",
+     "u": 0.15,
+     "cmin": 1.6,
+     "validar": {
+      "n": 60,
+      "roi": 80.37,
+      "z": 3.81,
+      "acierto": 66.7,
+      "cuota": 2.59,
+      "dias": 51,
+      "dias_verdes": 70.6
+     },
+     "ciego_est": {
+      "n": 191,
+      "roi": 38.43,
+      "z": 3.31,
+      "acierto": 49.2,
+      "cuota": 2.89,
+      "dias": 123,
+      "dias_verdes": 57.7
+     },
+     "ciego_lista": {
+      "n": 191,
+      "roi": -3.23,
+      "z": -0.44,
+      "acierto": 49.2,
+      "cuota": 2.07,
+      "dias": 123,
+      "dias_verdes": 47.2
+     }
+    },
+    {
+     "g": 2,
+     "ventana": "25-30",
+     "u": 0.1,
+     "cmin": 2.0,
+     "validar": {
+      "n": 63,
+      "roi": 83.86,
+      "z": 3.66,
+      "acierto": 61.9,
+      "cuota": 2.77,
+      "dias": 51,
+      "dias_verdes": 68.6
+     },
+     "ciego_est": {
+      "n": 226,
+      "roi": 36.23,
+      "z": 3.46,
+      "acierto": 48.2,
+      "cuota": 2.86,
+      "dias": 135,
+      "dias_verdes": 56.3
+     },
+     "ciego_lista": {
+      "n": 226,
+      "roi": -0.88,
+      "z": -0.12,
+      "acierto": 48.2,
+      "cuota": 2.12,
+      "dias": 135,
+      "dias_verdes": 46.7
+     }
+    },
+    {
+     "g": 2,
+     "ventana": "25-30",
+     "u": 0.1,
+     "cmin": 1.3,
+     "validar": {
+      "n": 87,
+      "roi": 58.7,
+      "z": 3.3,
+      "acierto": 59.8,
+      "cuota": 2.48,
+      "dias": 69,
+      "dias_verdes": 65.2
+     },
+     "ciego_est": {
+      "n": 247,
+      "roi": 34.94,
+      "z": 3.6,
+      "acierto": 50.2,
+      "cuota": 2.76,
+      "dias": 142,
+      "dias_verdes": 57.7
+     },
+     "ciego_lista": {
+      "n": 247,
+      "roi": -0.87,
+      "z": -0.13,
+      "acierto": 50.2,
+      "cuota": 2.06,
+      "dias": 142,
+      "dias_verdes": 48.6
+     }
+    },
+    {
+     "g": 2,
+     "ventana": "25-30",
+     "u": 0.1,
+     "cmin": 1.6,
+     "validar": {
+      "n": 87,
+      "roi": 58.7,
+      "z": 3.3,
+      "acierto": 59.8,
+      "cuota": 2.48,
+      "dias": 69,
+      "dias_verdes": 65.2
+     },
+     "ciego_est": {
+      "n": 243,
+      "roi": 35.35,
+      "z": 3.59,
+      "acierto": 49.8,
+      "cuota": 2.78,
+      "dias": 140,
+      "dias_verdes": 57.1
+     },
+     "ciego_lista": {
+      "n": 243,
+      "roi": -0.79,
+      "z": -0.12,
+      "acierto": 49.8,
+      "cuota": 2.08,
+      "dias": 140,
+      "dias_verdes": 47.9
+     }
+    }
+   ]
+  },
+  "topk": {
+   "0.03|validar|1": {
+    "est": {
+     "n": 271,
+     "roi": 58.44,
+     "z": 4.63,
+     "acierto": 43.9,
+     "cuota": 3.61,
+     "dias": 271,
+     "dias_verdes": 43.9
+    },
+    "lista": {
+     "n": 271,
+     "roi": 1.99,
+     "z": 0.26,
+     "acierto": 43.9,
+     "cuota": 2.4,
+     "dias": 271,
+     "dias_verdes": 43.9
+    }
+   },
+   "0.03|validar|2": {
+    "est": {
+     "n": 502,
+     "roi": 51.9,
+     "z": 6.27,
+     "acierto": 46.8,
+     "cuota": 3.29,
+     "dias": 271,
+     "dias_verdes": 63.1
+    },
+    "lista": {
+     "n": 502,
+     "roi": 6.45,
+     "z": 1.19,
+     "acierto": 46.8,
+     "cuota": 2.34,
+     "dias": 271,
+     "dias_verdes": 53.5
+    }
+   },
+   "0.03|validar|3": {
+    "est": {
+     "n": 698,
+     "roi": 40.17,
+     "z": 6.14,
+     "acierto": 46.0,
+     "cuota": 3.12,
+     "dias": 271,
+     "dias_verdes": 55.7
+    },
+    "lista": {
+     "n": 698,
+     "roi": 2.29,
+     "z": 0.51,
+     "acierto": 46.0,
+     "cuota": 2.31,
+     "dias": 271,
+     "dias_verdes": 46.9
+    }
+   },
+   "0.03|validar|5": {
+    "est": {
+     "n": 978,
+     "roi": 33.15,
+     "z": 6.36,
+     "acierto": 46.2,
+     "cuota": 2.98,
+     "dias": 271,
+     "dias_verdes": 61.3
+    },
+    "lista": {
+     "n": 978,
+     "roi": 1.04,
+     "z": 0.28,
+     "acierto": 46.2,
+     "cuota": 2.29,
+     "dias": 271,
+     "dias_verdes": 49.1
+    }
+   },
+   "0.03|validar|999": {
+    "est": {
+     "n": 1786,
+     "roi": 20.21,
+     "z": 5.8,
+     "acierto": 45.1,
+     "cuota": 2.77,
+     "dias": 271,
+     "dias_verdes": 60.9
+    },
+    "lista": {
+     "n": 1786,
+     "roi": -2.25,
+     "z": -0.83,
+     "acierto": 45.1,
+     "cuota": 2.28,
+     "dias": 271,
+     "dias_verdes": 46.9
+    }
+   },
+   "0.03|ciego|1": {
+    "est": {
+     "n": 309,
+     "roi": 71.82,
+     "z": 5.88,
+     "acierto": 44.3,
+     "cuota": 3.95,
+     "dias": 309,
+     "dias_verdes": 44.3
+    },
+    "lista": {
+     "n": 309,
+     "roi": 0.86,
+     "z": 0.13,
+     "acierto": 44.3,
+     "cuota": 2.37,
+     "dias": 309,
+     "dias_verdes": 44.3
+    }
+   },
+   "0.03|ciego|2": {
+    "est": {
+     "n": 588,
+     "roi": 53.24,
+     "z": 6.62,
+     "acierto": 43.0,
+     "cuota": 3.7,
+     "dias": 309,
+     "dias_verdes": 65.4
+    },
+    "lista": {
+     "n": 588,
+     "roi": -4.3,
+     "z": -0.89,
+     "acierto": 43.0,
+     "cuota": 2.35,
+     "dias": 309,
+     "dias_verdes": 49.5
+    }
+   },
+   "0.03|ciego|3": {
+    "est": {
+     "n": 847,
+     "roi": 52.46,
+     "z": 8.05,
+     "acierto": 44.7,
+     "cuota": 3.55,
+     "dias": 309,
+     "dias_verdes": 61.5
+    },
+    "lista": {
+     "n": 847,
+     "roi": -0.98,
+     "z": -0.24,
+     "acierto": 44.7,
+     "cuota": 2.34,
+     "dias": 309,
+     "dias_verdes": 46.3
+    }
+   },
+   "0.03|ciego|5": {
+    "est": {
+     "n": 1288,
+     "roi": 48.18,
+     "z": 9.56,
+     "acierto": 45.4,
+     "cuota": 3.4,
+     "dias": 309,
+     "dias_verdes": 65.7
+    },
+    "lista": {
+     "n": 1288,
+     "roi": 1.41,
+     "z": 0.43,
+     "acierto": 45.4,
+     "cuota": 2.34,
+     "dias": 309,
+     "dias_verdes": 49.2
+    }
+   },
+   "0.03|ciego|999": {
+    "est": {
+     "n": 3309,
+     "roi": 29.07,
+     "z": 10.71,
+     "acierto": 45.6,
+     "cuota": 2.98,
+     "dias": 309,
+     "dias_verdes": 68.0
+    },
+    "lista": {
+     "n": 3309,
+     "roi": -0.89,
+     "z": -0.44,
+     "acierto": 45.6,
+     "cuota": 2.29,
+     "dias": 309,
+     "dias_verdes": 48.2
+    }
+   },
+   "0.06|validar|1": {
+    "est": {
+     "n": 257,
+     "roi": 64.38,
+     "z": 4.9,
+     "acierto": 45.1,
+     "cuota": 3.67,
+     "dias": 257,
+     "dias_verdes": 45.1
+    },
+    "lista": {
+     "n": 257,
+     "roi": 5.08,
+     "z": 0.65,
+     "acierto": 45.1,
+     "cuota": 2.4,
+     "dias": 257,
+     "dias_verdes": 45.1
+    }
+   },
+   "0.06|validar|2": {
+    "est": {
+     "n": 465,
+     "roi": 54.48,
+     "z": 6.22,
+     "acierto": 46.7,
+     "cuota": 3.35,
+     "dias": 257,
+     "dias_verdes": 62.6
+    },
+    "lista": {
+     "n": 465,
+     "roi": 6.13,
+     "z": 1.09,
+     "acierto": 46.7,
+     "cuota": 2.34,
+     "dias": 257,
+     "dias_verdes": 53.3
+    }
+   },
+   "0.06|validar|3": {
+    "est": {
+     "n": 623,
+     "roi": 44.32,
+     "z": 6.23,
+     "acierto": 46.1,
+     "cuota": 3.19,
+     "dias": 257,
+     "dias_verdes": 55.6
+    },
+    "lista": {
+     "n": 623,
+     "roi": 2.87,
+     "z": 0.6,
+     "acierto": 46.1,
+     "cuota": 2.31,
+     "dias": 257,
+     "dias_verdes": 47.1
+    }
+   },
+   "0.06|validar|5": {
+    "est": {
+     "n": 835,
+     "roi": 40.38,
+     "z": 6.91,
+     "acierto": 47.2,
+     "cuota": 3.07,
+     "dias": 257,
+     "dias_verdes": 60.3
+    },
+    "lista": {
+     "n": 835,
+     "roi": 3.95,
+     "z": 0.97,
+     "acierto": 47.2,
+     "cuota": 2.3,
+     "dias": 257,
+     "dias_verdes": 48.2
+    }
+   },
+   "0.06|validar|999": {
+    "est": {
+     "n": 1270,
+     "roi": 28.89,
+     "z": 6.56,
+     "acierto": 45.7,
+     "cuota": 2.9,
+     "dias": 257,
+     "dias_verdes": 61.1
+    },
+    "lista": {
+     "n": 1270,
+     "roi": 0.32,
+     "z": 0.1,
+     "acierto": 45.7,
+     "cuota": 2.28,
+     "dias": 257,
+     "dias_verdes": 45.9
+    }
+   },
+   "0.06|ciego|1": {
+    "est": {
+     "n": 304,
+     "roi": 72.41,
+     "z": 5.85,
+     "acierto": 44.1,
+     "cuota": 3.98,
+     "dias": 304,
+     "dias_verdes": 44.1
+    },
+    "lista": {
+     "n": 304,
+     "roi": 0.44,
+     "z": 0.06,
+     "acierto": 44.1,
+     "cuota": 2.37,
+     "dias": 304,
+     "dias_verdes": 44.1
+    }
+   },
+   "0.06|ciego|2": {
+    "est": {
+     "n": 572,
+     "roi": 54.31,
+     "z": 6.61,
+     "acierto": 42.8,
+     "cuota": 3.74,
+     "dias": 304,
+     "dias_verdes": 64.8
+    },
+    "lista": {
+     "n": 572,
+     "roi": -4.6,
+     "z": -0.94,
+     "acierto": 42.8,
+     "cuota": 2.35,
+     "dias": 304,
+     "dias_verdes": 49.0
+    }
+   },
+   "0.06|ciego|3": {
+    "est": {
+     "n": 814,
+     "roi": 54.44,
+     "z": 8.1,
+     "acierto": 44.6,
+     "cuota": 3.61,
+     "dias": 304,
+     "dias_verdes": 60.9
+    },
+    "lista": {
+     "n": 814,
+     "roi": -0.85,
+     "z": -0.2,
+     "acierto": 44.6,
+     "cuota": 2.35,
+     "dias": 304,
+     "dias_verdes": 45.7
+    }
+   },
+   "0.06|ciego|5": {
+    "est": {
+     "n": 1228,
+     "roi": 50.44,
+     "z": 9.65,
+     "acierto": 45.4,
+     "cuota": 3.45,
+     "dias": 304,
+     "dias_verdes": 65.1
+    },
+    "lista": {
+     "n": 1228,
+     "roi": 1.77,
+     "z": 0.52,
+     "acierto": 45.4,
+     "cuota": 2.35,
+     "dias": 304,
+     "dias_verdes": 48.4
+    }
+   },
+   "0.06|ciego|999": {
+    "est": {
+     "n": 2878,
+     "roi": 32.53,
+     "z": 10.89,
+     "acierto": 45.6,
+     "cuota": 3.07,
+     "dias": 304,
+     "dias_verdes": 68.8
+    },
+    "lista": {
+     "n": 2878,
+     "roi": -0.74,
+     "z": -0.34,
+     "acierto": 45.6,
+     "cuota": 2.31,
+     "dias": 304,
+     "dias_verdes": 46.7
+    }
+   },
+   "0.1|validar|1": {
+    "est": {
+     "n": 236,
+     "roi": 70.32,
+     "z": 5.02,
+     "acierto": 45.8,
+     "cuota": 3.78,
+     "dias": 236,
+     "dias_verdes": 45.8
+    },
+    "lista": {
+     "n": 236,
+     "roi": 6.64,
+     "z": 0.81,
+     "acierto": 45.8,
+     "cuota": 2.42,
+     "dias": 236,
+     "dias_verdes": 45.8
+    }
+   },
+   "0.1|validar|2": {
+    "est": {
+     "n": 415,
+     "roi": 60.32,
+     "z": 6.32,
+     "acierto": 47.0,
+     "cuota": 3.45,
+     "dias": 236,
+     "dias_verdes": 63.1
+    },
+    "lista": {
+     "n": 415,
+     "roi": 7.47,
+     "z": 1.24,
+     "acierto": 47.0,
+     "cuota": 2.36,
+     "dias": 236,
+     "dias_verdes": 53.8
+    }
+   },
+   "0.1|validar|3": {
+    "est": {
+     "n": 534,
+     "roi": 50.16,
+     "z": 6.31,
+     "acierto": 46.4,
+     "cuota": 3.31,
+     "dias": 236,
+     "dias_verdes": 57.2
+    },
+    "lista": {
+     "n": 534,
+     "roi": 3.66,
+     "z": 0.71,
+     "acierto": 46.4,
+     "cuota": 2.32,
+     "dias": 236,
+     "dias_verdes": 48.7
+    }
+   },
+   "0.1|validar|5": {
+    "est": {
+     "n": 693,
+     "roi": 47.38,
+     "z": 7.11,
+     "acierto": 47.8,
+     "cuota": 3.19,
+     "dias": 236,
+     "dias_verdes": 61.0
+    },
+    "lista": {
+     "n": 693,
+     "roi": 5.74,
+     "z": 1.27,
+     "acierto": 47.8,
+     "cuota": 2.31,
+     "dias": 236,
+     "dias_verdes": 50.4
+    }
+   },
+   "0.1|validar|999": {
+    "est": {
+     "n": 872,
+     "roi": 39.11,
+     "z": 6.83,
+     "acierto": 46.1,
+     "cuota": 3.09,
+     "dias": 236,
+     "dias_verdes": 61.9
+    },
+    "lista": {
+     "n": 872,
+     "roi": 2.5,
+     "z": 0.62,
+     "acierto": 46.1,
+     "cuota": 2.3,
+     "dias": 236,
+     "dias_verdes": 49.6
+    }
+   },
+   "0.1|ciego|1": {
+    "est": {
+     "n": 299,
+     "roi": 72.38,
+     "z": 5.78,
+     "acierto": 43.8,
+     "cuota": 4.0,
+     "dias": 299,
+     "dias_verdes": 43.8
+    },
+    "lista": {
+     "n": 299,
+     "roi": -0.49,
+     "z": -0.07,
+     "acierto": 43.8,
+     "cuota": 2.37,
+     "dias": 299,
+     "dias_verdes": 43.8
+    }
+   },
+   "0.1|ciego|2": {
+    "est": {
+     "n": 559,
+     "roi": 54.74,
+     "z": 6.55,
+     "acierto": 42.6,
+     "cuota": 3.77,
+     "dias": 299,
+     "dias_verdes": 64.5
+    },
+    "lista": {
+     "n": 559,
+     "roi": -5.2,
+     "z": -1.06,
+     "acierto": 42.6,
+     "cuota": 2.35,
+     "dias": 299,
+     "dias_verdes": 48.5
+    }
+   },
+   "0.1|ciego|3": {
+    "est": {
+     "n": 784,
+     "roi": 56.52,
+     "z": 8.17,
+     "acierto": 44.6,
+     "cuota": 3.65,
+     "dias": 299,
+     "dias_verdes": 61.2
+    },
+    "lista": {
+     "n": 784,
+     "roi": -0.47,
+     "z": -0.11,
+     "acierto": 44.6,
+     "cuota": 2.35,
+     "dias": 299,
+     "dias_verdes": 45.5
+    }
+   },
+   "0.1|ciego|5": {
+    "est": {
+     "n": 1141,
+     "roi": 52.96,
+     "z": 9.61,
+     "acierto": 45.3,
+     "cuota": 3.52,
+     "dias": 299,
+     "dias_verdes": 64.2
+    },
+    "lista": {
+     "n": 1141,
+     "roi": 1.53,
+     "z": 0.43,
+     "acierto": 45.3,
+     "cuota": 2.35,
+     "dias": 299,
+     "dias_verdes": 48.5
+    }
+   },
+   "0.1|ciego|999": {
+    "est": {
+     "n": 2403,
+     "roi": 36.14,
+     "z": 10.71,
+     "acierto": 45.1,
+     "cuota": 3.19,
+     "dias": 299,
+     "dias_verdes": 67.9
+    },
+    "lista": {
+     "n": 2403,
+     "roi": -1.35,
+     "z": -0.57,
+     "acierto": 45.1,
+     "cuota": 2.32,
+     "dias": 299,
+     "dias_verdes": 44.1
+    }
+   }
+  }
+ },
+ "log": [
+  "partidos con comentario jugada a jugada: 25966 (sin él: 30962) · situaciones: 228289 · ligas: 59",
+  "fechas 2023-07-01..2026-12-05",
+  "entrenar < 2025-03-08 ≤ validar < 2026-01-04 ≤ ciego · situaciones {'entrenar': 125394, 'ciego': 57251, 'validar': 45644}",
+  "validar: log-loss base 0.6759 · vivo 0.6709 · AUC base 0.609 · vivo 0.618",
+  "ciego: log-loss base 0.6893 · vivo 0.6812 · AUC base 0.593 · vivo 0.602",
+  "  0 goles · validar: situaciones 26328, gol antes del descanso 47.8 %",
+  "  0 goles · ciego: situaciones 32321, gol antes del descanso 48.2 %",
+  "  1 goles · validar: situaciones 15255, gol antes del descanso 45.9 %",
+  "  1 goles · ciego: situaciones 18897, gol antes del descanso 49.5 %",
+  "  2 goles · validar: situaciones 4061, gol antes del descanso 47.4 %",
+  "  2 goles · ciego: situaciones 6033, gol antes del descanso 45.4 %",
+  "\n=== 0 goles: mejores reglas elegidas en VALIDAR (casa estándar) → CIEGO ===",
+  "  min 25-30 valor≥0.06 cuota≥1.6: validar +35.2% z +4.84 n=465 → CIEGO casa estándar +23.7% z +5.35 n=1140 días verdes 59.7 · casa lista -2.0%",
+  "  min 25-30 valor≥0.06 cuota≥1.3: validar +35.0% z +4.82 n=467 → CIEGO casa estándar +23.6% z +5.36 n=1144 días verdes 59.7 · casa lista -2.0%",
+  "  min 25-30 valor≥0.1 cuota≥1.6: validar +43.8% z +4.80 n=345 → CIEGO casa estándar +28.3% z +5.61 n=935 días verdes 57.5 · casa lista -1.6%",
+  "  min 25-30 valor≥0.03 cuota≥1.6: validar +27.4% z +4.79 n=657 → CIEGO casa estándar +21.4% z +5.28 n=1307 días verdes 61.5 · casa lista -1.6%",
+  "  min 25-30 valor≥0.1 cuota≥1.3: validar +43.4% z +4.76 n=346 → CIEGO casa estándar +28.2% z +5.59 n=937 días verdes 57.5 · casa lista -1.7%",
+  "\n=== 1 goles: mejores reglas elegidas en VALIDAR (casa estándar) → CIEGO ===",
+  "  min 15-35 valor≥0.15 cuota≥1.3: validar +51.2% z +4.69 n=238 → CIEGO casa estándar +33.4% z +6.43 n=786 días verdes 60.3 · casa lista +0.7%",
+  "  min 15-35 valor≥0.15 cuota≥1.6: validar +51.3% z +4.69 n=238 → CIEGO casa estándar +33.4% z +6.44 n=786 días verdes 60.3 · casa lista +0.7%",
+  "  min 15-35 valor≥0.15 cuota≥2.0: validar +52.1% z +4.52 n=226 → CIEGO casa estándar +35.5% z +6.60 n=763 días verdes 60.7 · casa lista +1.7%",
+  "  min 15-35 valor≥0.1 cuota≥2.0: validar +39.6% z +4.39 n=321 → CIEGO casa estándar +28.9% z +6.32 n=960 días verdes 62.9 · casa lista +0.3%",
+  "  min 15-35 valor≥0.1 cuota≥1.6: validar +36.0% z +4.34 n=349 → CIEGO casa estándar +27.1% z +6.32 n=1021 días verdes 62.9 · casa lista -0.1%",
+  "\n=== 2 goles: mejores reglas elegidas en VALIDAR (casa estándar) → CIEGO ===",
+  "  min 25-30 valor≥0.15 cuota≥1.3: validar +80.4% z +3.81 n=60 → CIEGO casa estándar +38.5% z +3.33 n=192 días verdes 57.7 · casa lista -3.1%",
+  "  min 25-30 valor≥0.15 cuota≥1.6: validar +80.4% z +3.81 n=60 → CIEGO casa estándar +38.4% z +3.31 n=191 días verdes 57.7 · casa lista -3.2%",
+  "  min 25-30 valor≥0.1 cuota≥2.0: validar +83.9% z +3.66 n=63 → CIEGO casa estándar +36.2% z +3.46 n=226 días verdes 56.3 · casa lista -0.9%",
+  "  min 25-30 valor≥0.1 cuota≥1.3: validar +58.7% z +3.30 n=87 → CIEGO casa estándar +34.9% z +3.60 n=247 días verdes 57.7 · casa lista -0.9%",
+  "  min 25-30 valor≥0.1 cuota≥1.6: validar +58.7% z +3.30 n=87 → CIEGO casa estándar +35.4% z +3.59 n=243 días verdes 57.1 · casa lista -0.8%",
+  "\n=== Selección diaria: los K mejores del día (0, 1 y 2 goles juntos, valor ≥ u) ===",
+  "  valor≥0.03 validar K=    1: casa estándar +58.4% (n=271, z +4.63, días verdes 43.9) · casa lista +2.0%",
+  "  valor≥0.03 validar K=    2: casa estándar +51.9% (n=502, z +6.27, días verdes 63.1) · casa lista +6.5%",
+  "  valor≥0.03 validar K=    3: casa estándar +40.2% (n=698, z +6.14, días verdes 55.7) · casa lista +2.3%",
+  "  valor≥0.03 validar K=    5: casa estándar +33.1% (n=978, z +6.36, días verdes 61.3) · casa lista +1.0%",
+  "  valor≥0.03 validar K=todos: casa estándar +20.2% (n=1786, z +5.80, días verdes 60.9) · casa lista -2.2%",
+  "  valor≥0.03 ciego   K=    1: casa estándar +71.8% (n=309, z +5.88, días verdes 44.3) · casa lista +0.9%",
+  "  valor≥0.03 ciego   K=    2: casa estándar +53.2% (n=588, z +6.62, días verdes 65.4) · casa lista -4.3%",
+  "  valor≥0.03 ciego   K=    3: casa estándar +52.5% (n=847, z +8.05, días verdes 61.5) · casa lista -1.0%",
+  "  valor≥0.03 ciego   K=    5: casa estándar +48.2% (n=1288, z +9.56, días verdes 65.7) · casa lista +1.4%",
+  "  valor≥0.03 ciego   K=todos: casa estándar +29.1% (n=3309, z +10.71, días verdes 68.0) · casa lista -0.9%",
+  "  valor≥0.06 validar K=    1: casa estándar +64.4% (n=257, z +4.90, días verdes 45.1) · casa lista +5.1%",
+  "  valor≥0.06 validar K=    2: casa estándar +54.5% (n=465, z +6.22, días verdes 62.6) · casa lista +6.1%",
+  "  valor≥0.06 validar K=    3: casa estándar +44.3% (n=623, z +6.23, días verdes 55.6) · casa lista +2.9%",
+  "  valor≥0.06 validar K=    5: casa estándar +40.4% (n=835, z +6.91, días verdes 60.3) · casa lista +4.0%",
+  "  valor≥0.06 validar K=todos: casa estándar +28.9% (n=1270, z +6.56, días verdes 61.1) · casa lista +0.3%",
+  "  valor≥0.06 ciego   K=    1: casa estándar +72.4% (n=304, z +5.85, días verdes 44.1) · casa lista +0.4%",
+  "  valor≥0.06 ciego   K=    2: casa estándar +54.3% (n=572, z +6.61, días verdes 64.8) · casa lista -4.6%",
+  "  valor≥0.06 ciego   K=    3: casa estándar +54.4% (n=814, z +8.10, días verdes 60.9) · casa lista -0.8%",
+  "  valor≥0.06 ciego   K=    5: casa estándar +50.4% (n=1228, z +9.65, días verdes 65.1) · casa lista +1.8%",
+  "  valor≥0.06 ciego   K=todos: casa estándar +32.5% (n=2878, z +10.89, días verdes 68.8) · casa lista -0.7%",
+  "  valor≥0.1 validar K=    1: casa estándar +70.3% (n=236, z +5.02, días verdes 45.8) · casa lista +6.6%",
+  "  valor≥0.1 validar K=    2: casa estándar +60.3% (n=415, z +6.32, días verdes 63.1) · casa lista +7.5%",
+  "  valor≥0.1 validar K=    3: casa estándar +50.2% (n=534, z +6.31, días verdes 57.2) · casa lista +3.7%",
+  "  valor≥0.1 validar K=    5: casa estándar +47.4% (n=693, z +7.11, días verdes 61.0) · casa lista +5.7%",
+  "  valor≥0.1 validar K=todos: casa estándar +39.1% (n=872, z +6.83, días verdes 61.9) · casa lista +2.5%",
+  "  valor≥0.1 ciego   K=    1: casa estándar +72.4% (n=299, z +5.78, días verdes 43.8) · casa lista -0.5%",
+  "  valor≥0.1 ciego   K=    2: casa estándar +54.7% (n=559, z +6.55, días verdes 64.5) · casa lista -5.2%",
+  "  valor≥0.1 ciego   K=    3: casa estándar +56.5% (n=784, z +8.17, días verdes 61.2) · casa lista -0.5%",
+  "  valor≥0.1 ciego   K=    5: casa estándar +53.0% (n=1141, z +9.61, días verdes 64.2) · casa lista +1.5%",
+  "  valor≥0.1 ciego   K=todos: casa estándar +36.1% (n=2403, z +10.71, días verdes 67.9) · casa lista -1.4%",
+  "\n0-0 en el min 25 (ciego), por quintil de probabilidad con presión:\n                   n    gol  tiros  puerta   base\nq                                                \n(0.0506, 0.373]  710  0.407  4.797   1.030  0.354\n(0.373, 0.428]   709  0.464  5.107   1.176  0.415\n(0.428, 0.474]   709  0.485  5.599   1.413  0.463\n(0.474, 0.528]   709  0.467  5.721   1.522  0.506\n(0.528, 0.947]   709  0.556  6.262   1.717  0.582"
+ ]
+}
