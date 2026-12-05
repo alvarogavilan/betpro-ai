@@ -1,0 +1,62 @@
+name: Historial en vivo (tiros, córners, tarjetas minuto a minuto de ESPN)
+
+# Para el directo «combina lo mejor»: 0-0, 1 gol y 2 goles con la presión del partido (tiros, a puerta, córners…) minuto a minuto.
+# Todas las ligas de la tabla del directo, desde 2023-07. Cada grupo sube su fichero a la release biblioteca-datos.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (AAAA-MM-DD)'
+        required: false
+        default: '2023-07-01'
+      grupos:
+        description: 'Número de grupos en paralelo'
+        required: false
+        default: '12'
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    outputs:
+      grupos: ${{ steps.l.outputs.grupos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Muestra de la estructura del resumen (diagnóstico)
+        run: node radar-betfair/src/historial-vivo.mjs x 2026-11-01 eng.1 1 --muestra || true
+      - id: l
+        run: |
+          G=$(node -e "const t=require('./radar-betfair/src/datos/directo_1t_ligas.json');const l=Object.keys(t.ligas);const g=Number('${{ inputs.grupos || 12 }}');const o=Array.from({length:g},(_,i)=>l.filter((_,j)=>j%g===i).join(','));console.log(JSON.stringify(o))")
+          echo "grupos=$G" >> "$GITHUB_OUTPUT"; echo "$G"
+  descargar:
+    needs: listar
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        ligas: ${{ fromJson(needs.listar.outputs.grupos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar ${{ matrix.ligas }}
+        run: node radar-betfair/src/historial-vivo.mjs vivo.jsonl "${{ inputs.desde || '2023-07-01' }}" "${{ matrix.ligas }}" 6
+      - name: Subir
+        if: always()
+        run: |
+          N=$(echo "${{ matrix.ligas }}" | md5sum | cut -c1-8); gzip -9 vivo.jsonl; mv vivo.jsonl.gz "vivo__$N.jsonl.gz"; ls -la vivo__*
+          gh release upload biblioteca-datos "vivo__$N.jsonl.gz" -R "${{ github.repository }}" --clobber
