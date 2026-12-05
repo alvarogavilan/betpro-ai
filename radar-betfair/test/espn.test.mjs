@@ -38,3 +38,13 @@ test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () =>
   assert.ok(cuotaMinima(20, false, 'usa.1') >= 1.80, 'liga de ESPN: colchón del 5 % aunque sea goleadora');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'bra.1')]).length, 1);
 });
+
+test('directo: no avisa hasta que el marcador de 2 goles aguanta 3 minutos (goles anulados por el VAR)', async () => {
+  const { confirmados } = await import('../src/directo-espn.mjs');
+  const v = {}, p = { id: 'e1', gl: 1, gv: 1 }, t0 = 1_000_000;
+  assert.equal(confirmados([p], v, t0, 180).length, 0, 'primera vez: solo se apunta');
+  assert.equal(confirmados([p], v, t0 + 90_000, 180).length, 0, 'a los 90 s aún no');
+  assert.equal(confirmados([{ ...p, gl: 0 }], v, t0 + 120_000, 180).length, 0, 'gol anulado: vuelve a empezar');
+  assert.equal(confirmados([p], v, t0 + 150_000, 180).length, 0, 'vuelve el 1-1: cuenta desde cero');
+  assert.equal(confirmados([p], v, t0 + 340_000, 180).length, 1, 'tras 3 minutos estable: avisa');
+});
