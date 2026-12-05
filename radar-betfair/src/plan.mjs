@@ -40,12 +40,12 @@ export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_E
 export function pesoCartera(estrategia, h = horquilla(), env = process.env) { return h && env.CARTERA_PLANA !== '1' ? (CARTERA[estrategia] ?? 1) : 1; }
 const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ? x : Math.max(5, Math.round((x * k) / 5) * 5); };
 /** Política final (scripts/comite/arbitro/politica_final.py, a ciegas dic 2025–dic 2026, picks que se envían hoy):
- *  ⭐ (valor ≥ 4 %) ×1,5 · ⭐⭐ (≥ 12 %) ×2,5 · resto ×1 · sin valor fuera → 39 €/día y 59 % de días verdes con base 100 €,
+ *  ⭐ (valor ≥ 8 %) ×1,5 · ⭐⭐ (≥ 12 %) ×4 · resto ×1 · sin valor fuera → 62 €/día y 61 % de días verdes con base 100 €,
  *  frente a 11 €/día y 52 % mandando todo igual. ESTRELLA_X / DOBLE_X cambian los multiplicadores (1 = sin árbitro). */
 const ARB = { ESPORTS: 'ESPORTS_ELO' };
 export const factorArbitro = (estrategia, valor, cuota, env = process.env) => {
   const j = juicio(ARB[estrategia] || estrategia, valor, cuota); if (!j || !j.nivel) return 1;
-  return j.nivel === 2 ? Number(env.DOBLE_X || 2.5) : Number(env.ESTRELLA_X || 1.5);
+  return j.nivel === 2 ? Number(env.DOBLE_X || 4) : Number(env.ESTRELLA_X || 1.5);
 };
 export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {
   const x = conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h), k = factorArbitro(estrategia, valor, cuota);

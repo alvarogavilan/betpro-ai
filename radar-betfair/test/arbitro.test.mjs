@@ -13,9 +13,9 @@ test('elegirMejores: quita lo que el árbitro ve sin valor y pone las ⭐ primer
   assert.ok(r.empates.length >= 1 && r.empates[0].estrella);
   for (const p of r.empates) assert.ok(p.arbitro.valor >= 0);
 });
-test('importe: ⭐⭐ del árbitro a ×2,5; sin estrella, igual', async () => {
+test('importe: ⭐⭐ del árbitro a ×4; sin estrella, igual', async () => {
   const { stakeValor, factorArbitro } = await import('../src/plan.mjs');
   const e = {};
-  assert.equal(factorArbitro('GRATIS_EMPATE', 0.2, 4, e), 2.5); assert.equal(factorArbitro('ESPORTS', -0.1, 1.5, e), 1);
+  assert.equal(factorArbitro('GRATIS_EMPATE', 0.2, 4, e), 4); assert.equal(factorArbitro('ESPORTS', -0.1, 1.5, e), 1);
   assert.ok(stakeValor('GRATIS_EMPATE', 0.2, 4, 400, null) > 0);
 });
