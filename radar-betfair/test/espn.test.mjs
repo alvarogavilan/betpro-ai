@@ -54,3 +54,16 @@ test('beneficio usa la cuota tomada de verdad si está apuntada', async () => {
   assert.equal(Math.round(beneficio({ estado: 'ganada', importe: 100, cuota: 2.05, cuotaTomada: 2.36 })), 136);
   assert.equal(Math.round(beneficio({ estado: 'ganada', importe: 100, cuota: 2.05 })), 105);
 });
+
+test('directo aprende de los picks reales: dos fallos en la Bundesliga suben su cuota mínima un poco, no a lo loco', async () => {
+  const { aprenderDeResultados, cuotaMinima, VIVO } = await import('../src/directo-espn.mjs');
+  const antes = cuotaMinima(19, true, 'ger.1', 0);
+  const pk = (estado, cuota) => ({ tipo: 'directo', estado, cuota, resolver: { liga: 'ger.1' } });
+  aprenderDeResultados([pk('perdida', 1.88), pk('perdida', 1.79), pk('pendiente', 2), pk('ganada', 2, ), { ...pk('perdida', 2), resolver: { liga: 'ita.1' } }].slice(0, 2));
+  assert.ok(VIVO['ger.1'] < 0 && VIVO['ger.1'] > -0.1, `Δ ${VIVO['ger.1']}`);
+  const despues = cuotaMinima(19, true, 'ger.1', 0);
+  assert.ok(despues > antes && despues < antes * 1.05, `${antes} → ${despues}`);
+  aprenderDeResultados(Array.from({ length: 12 }, () => pk('perdida', 1.85)));
+  assert.ok(cuotaMinima(19, true, 'ger.1', 0) > despues * 1.05, 'una racha larga pesa mucho más');
+  aprenderDeResultados([]); assert.equal(cuotaMinima(19, true, 'ger.1', 0), antes);
+});
