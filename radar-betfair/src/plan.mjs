@@ -44,6 +44,7 @@ const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ?
  *  frente a 11 €/día y 52 % mandando todo igual. ESTRELLA_X / DOBLE_X cambian los multiplicadores (1 = sin árbitro). */
 const ARB = { ESPORTS: 'ESPORTS_ELO' };
 export const factorArbitro = (estrategia, valor, cuota, env = process.env) => {
+  if (env.ARBITRO !== '1') return 1; // APAGADO (5/12/2026): ver arbitro.mjs
   const j = juicio(ARB[estrategia] || estrategia, valor, cuota); if (!j || !j.nivel) return 1;
   return j.nivel === 2 ? Number(env.DOBLE_X || 4) : Number(env.ESTRELLA_X || 1.5);
 };

@@ -24,6 +24,15 @@ T = TODO.copy()
 T['mercado'] = T.get('mercado', pd.Series(index=T.index, dtype=object)).fillna(T.estrategia)
 T = T.dropna(subset=['cuota', 'gano']); T = T[(T.cuota > 1.01) & (T.cuota < 30)]
 T['ev'] = pd.to_numeric(T.ev, errors='coerce').fillna(0).clip(-0.5, 1)
+# CORRECCIÓN 5/12/2026: en algunos libros el «valor» se calculó con la cuota/línea de CIERRE (se conoce después de apostar).
+# El árbitro no puede usarlo: para esos especialistas el valor se pone a 0 (solo cuenta especialista + cuota), igual que en vivo
+# no se le da al árbitro información del cierre.
+FUGA = {'clv_linea_a_prob', 'cuota_x_prob_cierre_sintetica', 'clv_implicito'}  # (TENIS_CLV también usa el cierre: no se envía en vivo, se anula igual)
+T.loc[T.estrategia == 'TENIS_CLV', 'ev_tipo'] = 'clv_implicito'
+T['fuga'] = T.ev_tipo.isin(FUGA) if 'ev_tipo' in T else False
+P('correlación valor–acierto por especialista (alta = el valor sabe el resultado):\n' + T.groupby('estrategia').apply(lambda g: round(float(g.ev.corr(g.gano)), 3), include_groups=False).to_string())
+T.loc[T.fuga, 'ev'] = 0.0
+P(f'especialistas con valor de cierre (anulado): {sorted(T[T.fuga].estrategia.unique())}')
 T = T.sort_values(['fecha', 'ev'], ascending=[True, False]).drop_duplicates('clave').reset_index(drop=True)
 T['dia'] = T.fecha.dt.normalize()
 T['n_dia'] = T.groupby('dia').clave.transform('size'); T['puesto'] = T.groupby('dia').ev.rank(ascending=False, method='first')

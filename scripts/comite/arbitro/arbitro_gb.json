@@ -8,7 +8,7 @@
     "cuota": 2.5,
     "roi": 5.51,
     "z": 2.5,
-    "beneficio_100": 17554,
+    "beneficio_100": 17552,
     "dias_verdes": 53.1
    },
    "ciego": {
@@ -16,417 +16,419 @@
     "por_dia": 8.9,
     "acierto": 50.3,
     "cuota": 2.36,
-    "roi": 5.02,
+    "roi": 5.01,
     "z": 2.37,
-    "beneficio_100": 16130,
+    "beneficio_100": 16108,
     "dias_verdes": 53.4
    }
   },
   "valor árbitro ≥ 0": {
    "elegir": {
-    "n": 1876,
-    "por_dia": 5.53,
-    "acierto": 44.9,
-    "cuota": 2.72,
-    "roi": 8.68,
-    "z": 2.81,
-    "beneficio_100": 16288,
-    "dias_verdes": 52.3
+    "n": 1946,
+    "por_dia": 5.74,
+    "acierto": 45.4,
+    "cuota": 2.63,
+    "roi": 6.73,
+    "z": 2.28,
+    "beneficio_100": 13104,
+    "dias_verdes": 52.2
    },
    "ciego": {
-    "n": 2067,
-    "por_dia": 5.73,
-    "acierto": 48.2,
-    "cuota": 2.54,
-    "roi": 9.33,
-    "z": 3.29,
-    "beneficio_100": 19284,
-    "dias_verdes": 57.6
+    "n": 2507,
+    "por_dia": 6.94,
+    "acierto": 48.9,
+    "cuota": 2.4,
+    "roi": 6.79,
+    "z": 2.77,
+    "beneficio_100": 17025,
+    "dias_verdes": 52.8
    }
   },
   "valor árbitro ≥ 0.02": {
    "elegir": {
-    "n": 1386,
-    "por_dia": 4.09,
-    "acierto": 40.3,
-    "cuota": 2.88,
-    "roi": 4.86,
-    "z": 1.3,
-    "beneficio_100": 6741,
-    "dias_verdes": 48.5
+    "n": 1410,
+    "por_dia": 4.16,
+    "acierto": 41.8,
+    "cuota": 2.79,
+    "roi": 5.66,
+    "z": 1.55,
+    "beneficio_100": 7986,
+    "dias_verdes": 47.5
    },
    "ciego": {
-    "n": 1529,
-    "por_dia": 4.24,
-    "acierto": 47.0,
-    "cuota": 2.66,
-    "roi": 12.1,
-    "z": 3.51,
-    "beneficio_100": 18498,
-    "dias_verdes": 53.9
+    "n": 1948,
+    "por_dia": 5.4,
+    "acierto": 48.1,
+    "cuota": 2.47,
+    "roi": 8.86,
+    "z": 3.08,
+    "beneficio_100": 17255,
+    "dias_verdes": 53.1
    }
   },
   "valor árbitro ≥ 0.04": {
    "elegir": {
-    "n": 979,
-    "por_dia": 2.89,
-    "acierto": 42.3,
-    "cuota": 2.95,
+    "n": 879,
+    "por_dia": 2.59,
+    "acierto": 41.6,
+    "cuota": 2.98,
     "roi": 13.4,
-    "z": 2.88,
-    "beneficio_100": 13120,
-    "dias_verdes": 51.8
+    "z": 2.7,
+    "beneficio_100": 11779,
+    "dias_verdes": 51.6
    },
    "ciego": {
-    "n": 1165,
-    "por_dia": 3.23,
-    "acierto": 48.3,
-    "cuota": 2.72,
-    "roi": 17.94,
-    "z": 4.38,
-    "beneficio_100": 20905,
-    "dias_verdes": 55.7
+    "n": 1183,
+    "por_dia": 3.28,
+    "acierto": 45.1,
+    "cuota": 2.69,
+    "roi": 10.59,
+    "z": 2.61,
+    "beneficio_100": 12522,
+    "dias_verdes": 53.7
    }
   },
   "valor árbitro ≥ 0.06": {
    "elegir": {
-    "n": 677,
-    "por_dia": 2.0,
-    "acierto": 43.4,
-    "cuota": 2.92,
-    "roi": 13.9,
-    "z": 2.5,
-    "beneficio_100": 9410,
-    "dias_verdes": 52.8
+    "n": 567,
+    "por_dia": 1.67,
+    "acierto": 39.7,
+    "cuota": 3.12,
+    "roi": 13.77,
+    "z": 2.14,
+    "beneficio_100": 7809,
+    "dias_verdes": 50.5
    },
    "ciego": {
-    "n": 872,
-    "por_dia": 2.42,
-    "acierto": 50.6,
-    "cuota": 2.72,
-    "roi": 22.15,
-    "z": 4.65,
-    "beneficio_100": 19314,
-    "dias_verdes": 55.3
+    "n": 742,
+    "por_dia": 2.06,
+    "acierto": 43.9,
+    "cuota": 2.87,
+    "roi": 13.79,
+    "z": 2.52,
+    "beneficio_100": 10234,
+    "dias_verdes": 53.7
    }
   },
   "valor árbitro ≥ 0.08": {
    "elegir": {
-    "n": 453,
-    "por_dia": 1.34,
-    "acierto": 44.6,
-    "cuota": 2.96,
-    "roi": 18.5,
-    "z": 2.64,
-    "beneficio_100": 8381,
-    "dias_verdes": 53.0
+    "n": 414,
+    "por_dia": 1.22,
+    "acierto": 41.3,
+    "cuota": 3.09,
+    "roi": 16.32,
+    "z": 2.15,
+    "beneficio_100": 6758,
+    "dias_verdes": 47.4
    },
    "ciego": {
-    "n": 648,
-    "por_dia": 1.8,
-    "acierto": 54.0,
-    "cuota": 2.66,
-    "roi": 26.75,
-    "z": 4.87,
-    "beneficio_100": 17331,
-    "dias_verdes": 55.0
+    "n": 517,
+    "por_dia": 1.43,
+    "acierto": 46.2,
+    "cuota": 2.95,
+    "roi": 21.74,
+    "z": 3.17,
+    "beneficio_100": 11241,
+    "dias_verdes": 52.7
    }
   },
   "valor árbitro ≥ 0.1": {
    "elegir": {
-    "n": 298,
-    "por_dia": 0.88,
-    "acierto": 44.0,
-    "cuota": 3.1,
-    "roi": 22.36,
-    "z": 2.46,
-    "beneficio_100": 6663,
-    "dias_verdes": 50.0
+    "n": 303,
+    "por_dia": 0.89,
+    "acierto": 44.9,
+    "cuota": 3.03,
+    "roi": 23.04,
+    "z": 2.57,
+    "beneficio_100": 6982,
+    "dias_verdes": 48.9
    },
    "ciego": {
-    "n": 488,
-    "por_dia": 1.35,
-    "acierto": 55.9,
-    "cuota": 2.69,
-    "roi": 31.09,
-    "z": 4.83,
-    "beneficio_100": 15170,
-    "dias_verdes": 54.5
+    "n": 360,
+    "por_dia": 1.0,
+    "acierto": 45.0,
+    "cuota": 3.08,
+    "roi": 21.37,
+    "z": 2.49,
+    "beneficio_100": 7693,
+    "dias_verdes": 49.7
    }
   },
   "valor árbitro ≥ 0.15": {
    "elegir": {
     "n": 125,
-    "por_dia": 0.38,
-    "acierto": 48.0,
-    "cuota": 3.35,
-    "roi": 36.26,
-    "z": 2.43,
-    "beneficio_100": 4533,
-    "dias_verdes": 50.5
+    "por_dia": 0.37,
+    "acierto": 43.2,
+    "cuota": 3.18,
+    "roi": 26.3,
+    "z": 1.77,
+    "beneficio_100": 3287,
+    "dias_verdes": 46.0
    },
    "ciego": {
-    "n": 247,
-    "por_dia": 0.69,
-    "acierto": 53.0,
-    "cuota": 3.11,
-    "roi": 34.85,
-    "z": 3.36,
-    "beneficio_100": 8608,
-    "dias_verdes": 57.9
+    "n": 139,
+    "por_dia": 0.39,
+    "acierto": 42.4,
+    "cuota": 3.98,
+    "roi": 35.93,
+    "z": 2.09,
+    "beneficio_100": 4994,
+    "dias_verdes": 45.8
    }
   },
   "mejor 25 % del día": {
    "elegir": {
     "n": 695,
     "por_dia": 2.05,
-    "acierto": 40.9,
-    "cuota": 3.01,
-    "roi": 11.28,
-    "z": 2.02,
-    "beneficio_100": 7839,
-    "dias_verdes": 49.7
+    "acierto": 41.3,
+    "cuota": 3.03,
+    "roi": 14.32,
+    "z": 2.52,
+    "beneficio_100": 9953,
+    "dias_verdes": 53.4
    },
    "ciego": {
     "n": 672,
     "por_dia": 1.86,
-    "acierto": 48.2,
-    "cuota": 2.77,
-    "roi": 16.67,
-    "z": 3.07,
-    "beneficio_100": 11205,
-    "dias_verdes": 54.4
+    "acierto": 45.7,
+    "cuota": 2.83,
+    "roi": 15.77,
+    "z": 2.78,
+    "beneficio_100": 10595,
+    "dias_verdes": 53.0
    }
   },
   "mejor 33 % del día": {
    "elegir": {
     "n": 887,
     "por_dia": 2.62,
-    "acierto": 40.1,
-    "cuota": 2.98,
-    "roi": 8.53,
-    "z": 1.75,
-    "beneficio_100": 7564,
-    "dias_verdes": 48.1
+    "acierto": 41.5,
+    "cuota": 2.95,
+    "roi": 12.21,
+    "z": 2.48,
+    "beneficio_100": 10834,
+    "dias_verdes": 50.3
    },
    "ciego": {
     "n": 837,
     "por_dia": 2.32,
-    "acierto": 47.7,
-    "cuota": 2.76,
-    "roi": 16.45,
-    "z": 3.38,
-    "beneficio_100": 13771,
-    "dias_verdes": 54.1
+    "acierto": 44.8,
+    "cuota": 2.78,
+    "roi": 12.29,
+    "z": 2.48,
+    "beneficio_100": 10283,
+    "dias_verdes": 51.5
    }
   },
   "mejor 50 % del día": {
    "elegir": {
     "n": 1519,
     "por_dia": 4.48,
-    "acierto": 43.1,
-    "cuota": 2.78,
-    "roi": 7.44,
-    "z": 2.12,
-    "beneficio_100": 11300,
-    "dias_verdes": 49.0
+    "acierto": 44.4,
+    "cuota": 2.72,
+    "roi": 8.31,
+    "z": 2.4,
+    "beneficio_100": 12627,
+    "dias_verdes": 48.6
    },
    "ciego": {
     "n": 1511,
     "por_dia": 4.19,
-    "acierto": 49.6,
-    "cuota": 2.61,
-    "roi": 15.52,
-    "z": 4.51,
-    "beneficio_100": 23458,
-    "dias_verdes": 57.4
+    "acierto": 47.2,
+    "cuota": 2.56,
+    "roi": 10.04,
+    "z": 2.94,
+    "beneficio_100": 15178,
+    "dias_verdes": 53.2
    }
   },
   "prob. ≥ 0.5": {
    "elegir": {
-    "n": 1596,
-    "por_dia": 4.71,
-    "acierto": 59.9,
+    "n": 1640,
+    "por_dia": 4.84,
+    "acierto": 59.5,
     "cuota": 1.8,
-    "roi": 5.47,
-    "z": 2.46,
-    "beneficio_100": 8727,
-    "dias_verdes": 55.0
+    "roi": 4.92,
+    "z": 2.24,
+    "beneficio_100": 8065,
+    "dias_verdes": 56.5
    },
    "ciego": {
-    "n": 1834,
-    "por_dia": 5.08,
-    "acierto": 61.1,
-    "cuota": 1.74,
-    "roi": 3.98,
-    "z": 1.98,
-    "beneficio_100": 7291,
+    "n": 2024,
+    "por_dia": 5.61,
+    "acierto": 59.7,
+    "cuota": 1.75,
+    "roi": 2.38,
+    "z": 1.23,
+    "beneficio_100": 4816,
     "dias_verdes": 53.7
    }
   },
   "prob. ≥ 0.6": {
    "elegir": {
-    "n": 389,
-    "por_dia": 1.16,
-    "acierto": 74.3,
-    "cuota": 1.45,
-    "roi": 5.98,
-    "z": 1.8,
-    "beneficio_100": 2325,
-    "dias_verdes": 65.1
+    "n": 354,
+    "por_dia": 1.05,
+    "acierto": 73.2,
+    "cuota": 1.42,
+    "roi": 1.49,
+    "z": 0.44,
+    "beneficio_100": 528,
+    "dias_verdes": 59.7
    },
    "ciego": {
-    "n": 711,
-    "por_dia": 1.97,
-    "acierto": 70.3,
-    "cuota": 1.5,
-    "roi": 3.38,
-    "z": 1.26,
-    "beneficio_100": 2400,
-    "dias_verdes": 58.5
+    "n": 655,
+    "por_dia": 1.81,
+    "acierto": 69.6,
+    "cuota": 1.45,
+    "roi": -1.44,
+    "z": -0.54,
+    "beneficio_100": -945,
+    "dias_verdes": 56.2
    }
   },
   "prob. ≥ 0.7": {
    "elegir": {
-    "n": 177,
-    "por_dia": 0.53,
-    "acierto": 83.1,
+    "n": 181,
+    "por_dia": 0.54,
+    "acierto": 83.4,
     "cuota": 1.25,
-    "roi": 3.67,
-    "z": 1.03,
-    "beneficio_100": 649,
-    "dias_verdes": 71.4
+    "roi": 4.46,
+    "z": 1.27,
+    "beneficio_100": 807,
+    "dias_verdes": 71.7
    },
    "ciego": {
-    "n": 319,
-    "por_dia": 0.88,
-    "acierto": 78.7,
+    "n": 329,
+    "por_dia": 0.91,
+    "acierto": 78.1,
     "cuota": 1.25,
-    "roi": -2.76,
-    "z": -0.96,
-    "beneficio_100": -880,
-    "dias_verdes": 64.8
+    "roi": -3.19,
+    "z": -1.11,
+    "beneficio_100": -1048,
+    "dias_verdes": 66.3
    }
   },
   "prob. ≥ 0.5 y valor ≥ 0.02": {
    "elegir": {
-    "n": 522,
-    "por_dia": 1.55,
-    "acierto": 56.3,
-    "cuota": 1.89,
-    "roi": 5.02,
-    "z": 1.22,
-    "beneficio_100": 2620,
-    "dias_verdes": 53.0
+    "n": 589,
+    "por_dia": 1.75,
+    "acierto": 55.9,
+    "cuota": 1.88,
+    "roi": 3.26,
+    "z": 0.85,
+    "beneficio_100": 1923,
+    "dias_verdes": 51.5
    },
    "ciego": {
-    "n": 808,
-    "por_dia": 2.24,
-    "acierto": 58.9,
+    "n": 1242,
+    "por_dia": 3.45,
+    "acierto": 55.1,
     "cuota": 1.87,
-    "roi": 10.29,
-    "z": 3.15,
-    "beneficio_100": 8317,
-    "dias_verdes": 53.9
+    "roi": 3.14,
+    "z": 1.18,
+    "beneficio_100": 3895,
+    "dias_verdes": 51.5
    }
   },
   "prob. ≥ 0.5 y valor ≥ 0.05": {
    "elegir": {
-    "n": 299,
-    "por_dia": 1.02,
-    "acierto": 59.2,
-    "cuota": 1.91,
-    "roi": 12.0,
-    "z": 2.2,
-    "beneficio_100": 3588,
-    "dias_verdes": 56.6
+    "n": 205,
+    "por_dia": 0.7,
+    "acierto": 57.6,
+    "cuota": 1.93,
+    "roi": 10.09,
+    "z": 1.51,
+    "beneficio_100": 2069,
+    "dias_verdes": 55.0
    },
    "ciego": {
-    "n": 532,
-    "por_dia": 1.48,
-    "acierto": 61.3,
-    "cuota": 1.89,
-    "roi": 15.66,
-    "z": 3.9,
-    "beneficio_100": 8331,
-    "dias_verdes": 55.7
+    "n": 436,
+    "por_dia": 1.22,
+    "acierto": 54.6,
+    "cuota": 1.87,
+    "roi": 1.54,
+    "z": 0.34,
+    "beneficio_100": 670,
+    "dias_verdes": 48.3
    }
   },
   "prob. ≥ 0.6 y valor ≥ 0.02": {
    "elegir": {
-    "n": 140,
-    "por_dia": 0.43,
-    "acierto": 68.6,
-    "cuota": 1.69,
-    "roi": 14.57,
-    "z": 2.16,
-    "beneficio_100": 2040,
-    "dias_verdes": 68.2
+    "n": 109,
+    "por_dia": 0.33,
+    "acierto": 64.2,
+    "cuota": 1.66,
+    "roi": 2.49,
+    "z": 0.33,
+    "beneficio_100": 272,
+    "dias_verdes": 60.0
    },
    "ciego": {
-    "n": 284,
-    "por_dia": 0.79,
-    "acierto": 64.8,
-    "cuota": 1.78,
-    "roi": 15.77,
-    "z": 3.08,
-    "beneficio_100": 4479,
-    "dias_verdes": 58.7
+    "n": 212,
+    "por_dia": 0.59,
+    "acierto": 56.6,
+    "cuota": 1.72,
+    "roi": -1.88,
+    "z": -0.31,
+    "beneficio_100": -398,
+    "dias_verdes": 50.4
    }
   },
   "prob. ≥ 0.6 y valor ≥ 0.05": {
    "elegir": {
-    "n": 107,
-    "por_dia": 0.43,
-    "acierto": 65.4,
-    "cuota": 1.78,
-    "roi": 16.32,
-    "z": 1.98,
-    "beneficio_100": 1746,
-    "dias_verdes": 67.1
+    "n": 69,
+    "por_dia": 0.3,
+    "acierto": 55.1,
+    "cuota": 1.81,
+    "roi": -1.74,
+    "z": -0.16,
+    "beneficio_100": -120,
+    "dias_verdes": 52.9
    },
    "ciego": {
-    "n": 236,
-    "por_dia": 0.66,
-    "acierto": 66.1,
-    "cuota": 1.83,
-    "roi": 21.26,
-    "z": 3.74,
-    "beneficio_100": 5017,
-    "dias_verdes": 61.0
+    "n": 163,
+    "por_dia": 0.46,
+    "acierto": 58.9,
+    "cuota": 1.78,
+    "roi": 5.45,
+    "z": 0.78,
+    "beneficio_100": 888,
+    "dias_verdes": 54.4
    }
   }
  },
  "elegida": "todos",
  "log": [
+  "correlación valor–acierto por especialista (alta = el valor sabe el resultado):\nestrategia\nESPORTS_ELO      0.201\nF_AH             0.029\nF_EMPATE        -0.005\nF_FAV            0.086\nF_R             -0.033\nGRATIS_EMPATE   -0.048\nNBA1             0.190\nNBA2_K1          0.106\nNBA2_K2          0.152\nNBA2_K3          0.188\nNHL_R1           0.219\nNHL_R2           0.132\nNHL_R3           0.099\nP1T_2GOLES      -0.006\nTENIS_ATP        0.087\nTENIS_CLV       -0.047\nVALOR_PINN       0.014",
+  "especialistas con valor de cierre (anulado): ['ESPORTS_ELO', 'NBA1', 'NBA2_K1', 'NBA2_K2', 'NBA2_K3', 'NHL_R1', 'NHL_R2', 'NHL_R3', 'TENIS_CLV']",
   "picks: 19025 · 17 especialistas · 2016-08-15..2026-12-01",
-  "                  n  acierto  cuota    roi\nestrategia                                \nESPORTS_ELO     166    0.494  2.361  0.068\nF_AH           1957    0.506  1.980  0.003\nF_EMPATE       4040    0.300  3.473  0.030\nF_FAV           831    0.771  1.302 -0.004\nF_R            8661    0.389  2.845  0.013\nGRATIS_EMPATE   425    0.304  3.793  0.126\nNBA1             36    0.556  1.910  0.061\nNBA2_K1         357    0.543  1.914  0.040\nNBA2_K2         341    0.551  1.914  0.055\nNBA2_K3         266    0.560  1.914  0.072\nNHL_R1          128    0.523  1.910 -0.000\nNHL_R2           42    0.548  1.910  0.046\nNHL_R3           73    0.534  1.910  0.020\nP1T_2GOLES      533    0.598  1.788  0.068\nTENIS_ATP       201    0.498  2.603  0.249\nTENIS_CLV       497    0.660  1.842  0.091\nVALOR_PINN      471    0.214  5.421  0.104",
+  "                  n  acierto  cuota    roi\nestrategia                                \nESPORTS_ELO     166    0.494  2.361  0.068\nF_AH           1957    0.506  1.980  0.003\nF_EMPATE       4040    0.300  3.473  0.030\nF_FAV           831    0.771  1.302 -0.004\nF_R            8661    0.389  2.845  0.013\nGRATIS_EMPATE   425    0.304  3.793  0.126\nNBA1            125    0.648  1.910  0.238\nNBA2_K1         306    0.536  1.914  0.026\nNBA2_K2         319    0.539  1.914  0.032\nNBA2_K3         250    0.536  1.914  0.026\nNHL_R1          128    0.523  1.910 -0.000\nNHL_R2           42    0.548  1.910  0.046\nNHL_R3           73    0.534  1.910  0.020\nP1T_2GOLES      533    0.598  1.788  0.068\nTENIS_ATP       201    0.498  2.603  0.249\nTENIS_CLV       497    0.660  1.842  0.091\nVALOR_PINN      471    0.214  5.421  0.104",
   "\nperiodo de examen: 2025-01-01..2026-12-01 · elegir hasta 2025-12-06 · ciego después · picks {'ciego': 3213, 'elegir': 3187}",
   "\npolítica                         |                     ELEGIR                     |                     CIEGO                     ",
-  "todos                            |  9.40/día ac  47.4% ROI   +5.5%  +17554€ |  8.90/día ac  50.3% ROI   +5.0%  +16130€",
-  "valor árbitro ≥ 0                |  5.53/día ac  44.9% ROI   +8.7%  +16288€ |  5.73/día ac  48.2% ROI   +9.3%  +19284€",
-  "valor árbitro ≥ 0.02             |  4.09/día ac  40.3% ROI   +4.9%   +6741€ |  4.24/día ac  47.0% ROI  +12.1%  +18498€",
-  "valor árbitro ≥ 0.04             |  2.89/día ac  42.3% ROI  +13.4%  +13120€ |  3.23/día ac  48.3% ROI  +17.9%  +20905€",
-  "valor árbitro ≥ 0.06             |  2.00/día ac  43.4% ROI  +13.9%   +9410€ |  2.42/día ac  50.6% ROI  +22.1%  +19314€",
-  "valor árbitro ≥ 0.08             |  1.34/día ac  44.6% ROI  +18.5%   +8381€ |  1.80/día ac  54.0% ROI  +26.8%  +17331€",
-  "valor árbitro ≥ 0.1              |  0.88/día ac  44.0% ROI  +22.4%   +6663€ |  1.35/día ac  55.9% ROI  +31.1%  +15170€",
-  "valor árbitro ≥ 0.15             |  0.38/día ac  48.0% ROI  +36.3%   +4533€ |  0.69/día ac  53.0% ROI  +34.9%   +8608€",
-  "mejor 25 % del día               |  2.05/día ac  40.9% ROI  +11.3%   +7839€ |  1.86/día ac  48.2% ROI  +16.7%  +11205€",
-  "mejor 33 % del día               |  2.62/día ac  40.1% ROI   +8.5%   +7564€ |  2.32/día ac  47.7% ROI  +16.4%  +13771€",
-  "mejor 50 % del día               |  4.48/día ac  43.1% ROI   +7.4%  +11300€ |  4.19/día ac  49.6% ROI  +15.5%  +23458€",
-  "prob. ≥ 0.5                      |  4.71/día ac  59.9% ROI   +5.5%   +8727€ |  5.08/día ac  61.1% ROI   +4.0%   +7291€",
-  "prob. ≥ 0.6                      |  1.16/día ac  74.3% ROI   +6.0%   +2325€ |  1.97/día ac  70.3% ROI   +3.4%   +2400€",
-  "prob. ≥ 0.7                      |  0.53/día ac  83.1% ROI   +3.7%    +649€ |  0.88/día ac  78.7% ROI   -2.8%    -880€",
-  "prob. ≥ 0.5 y valor ≥ 0.02       |  1.55/día ac  56.3% ROI   +5.0%   +2620€ |  2.24/día ac  58.9% ROI  +10.3%   +8317€",
-  "prob. ≥ 0.5 y valor ≥ 0.05       |  1.02/día ac  59.2% ROI  +12.0%   +3588€ |  1.48/día ac  61.3% ROI  +15.7%   +8331€",
-  "prob. ≥ 0.6 y valor ≥ 0.02       |  0.43/día ac  68.6% ROI  +14.6%   +2040€ |  0.79/día ac  64.8% ROI  +15.8%   +4479€",
-  "prob. ≥ 0.6 y valor ≥ 0.05       |  0.43/día ac  65.4% ROI  +16.3%   +1746€ |  0.66/día ac  66.1% ROI  +21.3%   +5017€",
-  "\nELEGIDA en la 1.ª mitad: «todos» → CIEGO: {'n': 3213, 'por_dia': 8.9, 'acierto': 50.3, 'cuota': 2.36, 'roi': np.float64(5.02), 'z': np.float64(2.37), 'beneficio_100': 16130, 'dias_verdes': 53.4}",
-  "Comparación en CIEGO con mandar todo: {'n': 3213, 'por_dia': 8.9, 'acierto': 50.3, 'cuota': 2.36, 'roi': np.float64(5.02), 'z': np.float64(2.37), 'beneficio_100': 16130, 'dias_verdes': 53.4}",
+  "todos                            |  9.40/día ac  47.4% ROI   +5.5%  +17552€ |  8.90/día ac  50.3% ROI   +5.0%  +16108€",
+  "valor árbitro ≥ 0                |  5.74/día ac  45.4% ROI   +6.7%  +13104€ |  6.94/día ac  48.9% ROI   +6.8%  +17025€",
+  "valor árbitro ≥ 0.02             |  4.16/día ac  41.8% ROI   +5.7%   +7986€ |  5.40/día ac  48.1% ROI   +8.9%  +17255€",
+  "valor árbitro ≥ 0.04             |  2.59/día ac  41.6% ROI  +13.4%  +11779€ |  3.28/día ac  45.1% ROI  +10.6%  +12522€",
+  "valor árbitro ≥ 0.06             |  1.67/día ac  39.7% ROI  +13.8%   +7809€ |  2.06/día ac  43.9% ROI  +13.8%  +10234€",
+  "valor árbitro ≥ 0.08             |  1.22/día ac  41.3% ROI  +16.3%   +6758€ |  1.43/día ac  46.2% ROI  +21.7%  +11241€",
+  "valor árbitro ≥ 0.1              |  0.89/día ac  44.9% ROI  +23.0%   +6982€ |  1.00/día ac  45.0% ROI  +21.4%   +7693€",
+  "valor árbitro ≥ 0.15             |  0.37/día ac  43.2% ROI  +26.3%   +3287€ |  0.39/día ac  42.4% ROI  +35.9%   +4994€",
+  "mejor 25 % del día               |  2.05/día ac  41.3% ROI  +14.3%   +9953€ |  1.86/día ac  45.7% ROI  +15.8%  +10595€",
+  "mejor 33 % del día               |  2.62/día ac  41.5% ROI  +12.2%  +10834€ |  2.32/día ac  44.8% ROI  +12.3%  +10283€",
+  "mejor 50 % del día               |  4.48/día ac  44.4% ROI   +8.3%  +12627€ |  4.19/día ac  47.2% ROI  +10.0%  +15178€",
+  "prob. ≥ 0.5                      |  4.84/día ac  59.5% ROI   +4.9%   +8065€ |  5.61/día ac  59.7% ROI   +2.4%   +4816€",
+  "prob. ≥ 0.6                      |  1.05/día ac  73.2% ROI   +1.5%    +528€ |  1.81/día ac  69.6% ROI   -1.4%    -945€",
+  "prob. ≥ 0.7                      |  0.54/día ac  83.4% ROI   +4.5%    +807€ |  0.91/día ac  78.1% ROI   -3.2%   -1048€",
+  "prob. ≥ 0.5 y valor ≥ 0.02       |  1.75/día ac  55.9% ROI   +3.3%   +1923€ |  3.45/día ac  55.1% ROI   +3.1%   +3895€",
+  "prob. ≥ 0.5 y valor ≥ 0.05       |  0.70/día ac  57.6% ROI  +10.1%   +2069€ |  1.22/día ac  54.6% ROI   +1.5%    +670€",
+  "prob. ≥ 0.6 y valor ≥ 0.02       |  0.33/día ac  64.2% ROI   +2.5%    +272€ |  0.59/día ac  56.6% ROI   -1.9%    -398€",
+  "prob. ≥ 0.6 y valor ≥ 0.05       |  0.30/día ac  55.1% ROI   -1.7%    -120€ |  0.46/día ac  58.9% ROI   +5.5%    +888€",
+  "\nELEGIDA en la 1.ª mitad: «todos» → CIEGO: {'n': 3213, 'por_dia': 8.9, 'acierto': 50.3, 'cuota': 2.36, 'roi': np.float64(5.01), 'z': np.float64(2.37), 'beneficio_100': 16108, 'dias_verdes': 53.4}",
+  "Comparación en CIEGO con mandar todo: {'n': 3213, 'por_dia': 8.9, 'acierto': 50.3, 'cuota': 2.36, 'roi': np.float64(5.01), 'z': np.float64(2.37), 'beneficio_100': 16108, 'dias_verdes': 53.4}",
   "\nEstudio de fallos (gana real − esperado por el árbitro, en puntos; positivo = gana más de lo esperado):",
-  "  por cuota:\n                n  residuo_pp  acierto\ncuota                                 \n(1.0, 1.5]    696        1.43    0.767\n(1.5, 1.8]    568        0.36    0.597\n(1.8, 2.2]   2815        1.13    0.537\n(2.2, 3.0]    383        2.45    0.433\n(3.0, 5.0]   1866        0.66    0.299\n(5.0, 30.0]    72        1.10    0.222",
-  "  por n_dia:\n               n  residuo_pp  acierto\nn_dia                                \n(0, 3]       359       -0.66    0.521\n(3, 6]       718        1.20    0.522\n(6, 10]      918        5.77    0.569\n(10, 20]    1526        0.71    0.488\n(20, 1000]  2879       -0.13    0.451",
-  "  por pct_dia:\n                  n  residuo_pp  acierto\npct_dia                                 \n(-0.01, 0.25]  2001        2.47    0.509\n(0.25, 0.5]    1663        0.34    0.453\n(0.5, 0.75]    1520        0.26    0.468\n(0.75, 1.01]   1216        0.59    0.530",
-  "  por especialista:\n                  n  residuo_pp  acierto    roi\nestrategia                                     \nESPORTS_ELO     166       -0.85    0.494  0.068\nF_AH            506        2.29    0.522  0.027\nF_EMPATE        720        1.46    0.312  0.086\nF_FAV           393        2.03    0.766  0.002\nF_R            1932        0.39    0.407  0.018\nGRATIS_EMPATE   272        0.60    0.301  0.133\nNBA1             36        4.73    0.556  0.061\nNBA2_K1         357        1.03    0.543  0.040\nNBA2_K2         341       -1.11    0.551  0.055\nNBA2_K3         266        3.38    0.560  0.072\nNHL_R1          128       -0.76    0.523 -0.000\nNHL_R2           42        1.40    0.548  0.046\nNHL_R3           73        0.54    0.534  0.020\nP1T_2GOLES      533        1.38    0.598  0.068\nTENIS_ATP        93        5.82    0.538  0.388\nTENIS_CLV       497        1.46    0.660  0.091\nVALOR_PINN       45       -4.60    0.200 -0.026"
+  "  por cuota:\n                n  residuo_pp  acierto\ncuota                                 \n(1.0, 1.5]    696        0.74    0.767\n(1.5, 1.8]    568       -0.20    0.597\n(1.8, 2.2]   2815        0.86    0.537\n(2.2, 3.0]    383        2.77    0.433\n(3.0, 5.0]   1866        0.81    0.299\n(5.0, 30.0]    72        1.37    0.222",
+  "  por n_dia:\n               n  residuo_pp  acierto\nn_dia                                \n(0, 3]       359       -0.85    0.521\n(3, 6]       718        1.16    0.522\n(6, 10]      918        5.31    0.569\n(10, 20]    1526        0.52    0.488\n(20, 1000]  2879       -0.25    0.451",
+  "  por pct_dia:\n                  n  residuo_pp  acierto\npct_dia                                 \n(-0.01, 0.25]  2001        2.19    0.478\n(0.25, 0.5]    1663       -0.72    0.472\n(0.5, 0.75]    1520       -0.07    0.486\n(0.75, 1.01]   1216        2.00    0.531",
+  "  por especialista:\n                  n  residuo_pp  acierto    roi\nestrategia                                     \nESPORTS_ELO     166       -0.65    0.494  0.068\nF_AH            506        2.08    0.522  0.027\nF_EMPATE        720        1.54    0.312  0.086\nF_FAV           393        1.57    0.766  0.002\nF_R            1932        0.44    0.407  0.018\nGRATIS_EMPATE   272        0.66    0.301  0.133\nNBA1            125        8.96    0.648  0.238\nNBA2_K1         306        0.31    0.536  0.026\nNBA2_K2         319       -2.71    0.539  0.032\nNBA2_K3         250        0.97    0.536  0.026\nNHL_R1          128       -1.33    0.523 -0.000\nNHL_R2           42        0.39    0.548  0.046\nNHL_R3           73       -0.74    0.534  0.020\nP1T_2GOLES      533        1.26    0.598  0.068\nTENIS_ATP        93        6.49    0.538  0.388\nTENIS_CLV       497        0.68    0.660  0.091\nVALOR_PINN       45       -4.36    0.200 -0.026"
  ]
 }
