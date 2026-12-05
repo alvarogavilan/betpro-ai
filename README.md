@@ -1,20 +1,22 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 16:53 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 17:25 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 23 | 12 | 11 | 2300 € | −1,00 € | -0,0 % |
-| directo | 22 | 12 | 10 | 2200 € | +99,00 € | 4,5 % |
+| **Total** | 24 | 13 | 11 | 2400 € | +76,00 € | 3,2 % |
+| directo | 23 | 13 | 10 | 2300 € | +176,00 € | 7,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 23 | 12 | 11 | 2300 € | −1,00 € | -0,0 % |
+| 2026-12 | 24 | 13 | 11 | 2400 € | +76,00 € | 3,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-05 | directo | Frosinone – Internazionale | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,02 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Manchester United – Coventry City | Más de 2,5 goles en la 1ª parte (iba 2-0, min 18) | 1,77 | 100 € | ✅ 3-0 al descanso | +77,00 € |
 | 2026-12-05 | directo | Mamelodi Sundowns – Polokwane City FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 17) | 1,90 | 100 € | ❌ 2-0 al descanso | −100,00 € |
 | 2026-12-05 | directo | C.D. Nacional – Benfica | Más de 2,5 goles en la 1ª parte (iba 0-2, min 22) | 1,92 | 100 € | ❌ 0-2 al descanso | −100,00 € |
 | 2026-12-05 | directo | Wolverhampton Wanderers – Southampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 100 € | ❌ 2-0 al descanso | −100,00 € |
