@@ -9,7 +9,7 @@ import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
-import { anotar, deNba, deEmpate, deEsports, sincronizar } from './registro.mjs';
+import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -55,27 +55,39 @@ export function bloqueEmpate(p, i, b = banca()) {
     `<i>Bet365 → lupa → «${esc(p.local)}» → Resultado final → X</i>` + analisis(p);
 }
 
+/** Bloque de un pick de tenis ATP (py/tenis_vivo.py, gran cálculo). */
+export function bloqueTenis(p, i, b = banca()) {
+  const h = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(p.inicio));
+  return `${ICON[i] || `${i + 1}.`} 🎾 <b>Tenis ATP</b> · ${h} · ${esc(p.torneo)}\n<b>${esc(p.jugador)} – ${esc(p.rival)}</b>\n` +
+    `👉 <b>Gana ${esc(p.jugador)}</b> · cuota ≥ <b>${c2(p.cuotaMinima)}</b> · <b>${eur(stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b))}</b>\n` +
+    `<i>Bet365 → Tenis → ${esc(p.torneo)} → partido → Ganador del partido</i>` +
+    `\n<i>Análisis</i>\n🔎 El modelo le da ${(100 * p.p).toFixed(1).replace('.', ',')} % frente al ${(100 * p.pPinnacle).toFixed(1).replace('.', ',')} % de Pinnacle (cuota justa ${c2(p.cuotaPinnacle)}).` +
+    `\n🔎 ${p.rank ? `Ranking ${Math.round(p.rank)} contra ${p.rankRival ? Math.round(p.rankRival) : '¿?'}` : 'Sin ranking'} · ${p.partidos} partidos en el circuito · Elo ${p.elo >= 0 ? '+' : ''}${p.elo} · ${esc(p.superficie === 'Clay' ? 'tierra' : p.superficie === 'Grass' ? 'hierba' : 'pista dura')}.` +
+    `\n🔎 Probado a ciegas 2024-26: +25 % en 204 apuestas, 3 de 3 temporadas en verde. Si el partido no se termina, Bet365 la anula.`;
+}
+
 /** Bloque de un pick de esports (esports.mjs). */
 export function bloqueEsports(p, i, b = banca()) { return `${ICON[i] || `${i + 1}.`} ${textoEsports(p, b)}` + analisis(p); }
 
 /** Selección del comité: de todo lo que tiene ventaja, solo las MAX mejores por euros esperados (ventaja × importe). */
-export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 99), b = banca(), esports = []) {
+export function elegirMejores(nba = [], empates = [], max = Number(process.env.MAX_APUESTAS || 99), b = banca(), esports = [], tenis = []) {
   // sin tope fijo: entra todo lo que tiene ventaja (el cálculo definitivo da más días y meses verdes así); se ordena por € esperados
   const c = [...nba.map((p) => ({ t: 'nba', p, e: (p.ev_prev || 0) * stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b) })),
     ...empates.map((p) => ({ t: 'empate', p, e: (p.valor || 0) * stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b) })),
-    ...esports.map((p) => ({ t: 'esports', p, e: (p.valor || 0) * stakeValor('ESPORTS', p.valor, p.cuotaMinima, b) }))]
+    ...esports.map((p) => ({ t: 'esports', p, e: (p.valor || 0) * stakeValor('ESPORTS', p.valor, p.cuotaMinima, b) })),
+    ...tenis.map((p) => ({ t: 'tenis', p, e: (p.valor || 0) * stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b) }))]
     // cálculo definitivo (política 10): fuera los picks cuyo importe según ventaja no llega a 1 € (ventaja demasiado pequeña)
-    .filter((x) => (x.t === 'nba' ? importeBase('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA) : x.t === 'esports' ? importeBase('ESPORTS', x.p.valor, x.p.cuotaMinima) : importeBase('GRATIS_EMPATE', x.p.valor, x.p.cuota)) >= 1)
+    .filter((x) => (x.t === 'nba' ? importeBase('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA) : x.t === 'esports' ? importeBase('ESPORTS', x.p.valor, x.p.cuotaMinima) : x.t === 'tenis' ? importeBase('TENIS_ATP', x.p.valor, x.p.cuotaMinima) : importeBase('GRATIS_EMPATE', x.p.valor, x.p.cuota)) >= 1)
     .sort((x, y) => y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p),
-    esports: top.filter((x) => x.t === 'esports').map((x) => x.p), descartadas: c.length - top.length };
+    esports: top.filter((x) => x.t === 'esports').map((x) => x.p), tenis: top.filter((x) => x.t === 'tenis').map((x) => x.p), descartadas: c.length - top.length };
 }
 
-export function textoResumen({ fecha, nba = [], empates = [], esports = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
+export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
-    esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0);
-  const n = nba.length + empates.length + esports.length;
+    esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0) + tenis.reduce((s, p) => s + stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b), 0);
+  const n = nba.length + empates.length + esports.length + tenis.length;
   const l = [`📋 <b>HOY</b> · ${fecha}${n ? ` — <b>${n} ${n > 1 ? 'apuestas' : 'apuesta'}</b> (${eur(total)} en total)` : ''}`, ''];
   if (n) {
     l.push(`Hazlas <b>por la mañana</b>: el precio empeora con las horas. Horas de España.`, '');
@@ -83,6 +95,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], espo
     for (const p of nba) l.push(bloqueNba(p, i++, b), '');
     for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
     for (const p of esports) l.push(bloqueEsports(p, i++, b), '');
+    for (const p of tenis) l.push(bloqueTenis(p, i++, b), '');
     if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
     if (sinClaveNba && nba.length) l.push('🏀 La línea de la NBA es la pública de ESPN: comprueba en Bet365 que la cuota llega al mínimo.', '');
     l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
@@ -122,8 +135,9 @@ async function main() {
   const fecha = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: '2-digit', month: '2-digit' }).format(new Date());
   const esp = buzon.filter((x) => x.tipo === 'esports').sort((a, b) => a.inicio.localeCompare(b.inicio));
   const esportsParte = { liq: buzon.filter((x) => x.tipo === 'esports-liq').flatMap((x) => x.liq), bal: buzon.find((x) => x.tipo === 'esports-bal') || null };
-  const sel = elegirMejores(nba, empates, undefined, undefined, esp);
-  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, esportsParte, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  const ten = buzon.filter((x) => x.tipo === 'tenis').sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const sel = elegirMejores(nba, empates, undefined, undefined, esp, ten);
+  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, esportsParte, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   const final = fallos.length ? `${texto}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : texto;
@@ -138,7 +152,7 @@ async function main() {
   // libro de picks: lo enviado se apunta para avisar del resultado al terminar cada evento y para el resumen de la noche
   const REG = process.env.REGISTRO;
   if (REG && ok) {
-    const n = anotar(REG, [...sel.nba.map((p) => deNba(p)), ...sel.empates.map((p) => deEmpate(p)), ...sel.esports.map((p) => deEsports(p))]);
+    const n = anotar(REG, [...sel.nba.map((p) => deNba(p)), ...sel.empates.map((p) => deEmpate(p)), ...sel.esports.map((p) => deEsports(p)), ...sel.tenis.map((p) => deTenis(p))]);
     console.log(`registro: ${n} picks apuntados`); sincronizar(REG, `Picks de la mañana ${new Date().toISOString().slice(0, 10)}`);
   }
   if (REG) { try { const r = await liquidar(REG); console.log(`liquidador: ${r.liquidados} resultados`); } catch (e) { console.log(`liquidador: ${e.message}`); } }

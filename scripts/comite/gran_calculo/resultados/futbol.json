@@ -1,0 +1,1060 @@
+{
+ "familias": {
+  "apertura|1x2|A|M0": {
+   "umbral": 0.06,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 342,
+    "roi": 15.11,
+    "z": 1.31,
+    "cuota": 5.17,
+    "acierto": 24.0,
+    "dias_verdes": 30.6,
+    "dias": 229,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 5166
+   },
+   "ciego": {
+    "n": 126,
+    "roi": 25.64,
+    "z": 1.19,
+    "cuota": 5.62,
+    "acierto": 22.2,
+    "dias_verdes": 24.8,
+    "dias": 105,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 3231
+   }
+  },
+  "apertura|1x2|A|M1": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 502,
+    "roi": 8.58,
+    "z": 1.23,
+    "cuota": 3.32,
+    "acierto": 33.7,
+    "dias_verdes": 39.5,
+    "dias": 258,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 4308
+   },
+   "ciego": {
+    "n": 79,
+    "roi": -0.43,
+    "z": -0.03,
+    "cuota": 3.33,
+    "acierto": 31.6,
+    "dias_verdes": 35.4,
+    "dias": 65,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -34
+   }
+  },
+  "apertura|1x2|A|M2": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 561,
+    "roi": 1.57,
+    "z": 0.37,
+    "cuota": 2.03,
+    "acierto": 51.2,
+    "dias_verdes": 53.1,
+    "dias": 352,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 880
+   },
+   "ciego": {
+    "n": 522,
+    "roi": -1.22,
+    "z": -0.33,
+    "cuota": 1.73,
+    "acierto": 59.4,
+    "dias_verdes": 54.5,
+    "dias": 336,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -636
+   }
+  },
+  "apertura|1x2|D|M0": {
+   "umbral": 0.04,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 453,
+    "roi": 7.01,
+    "z": 0.84,
+    "cuota": 4.02,
+    "acierto": 28.0,
+    "dias_verdes": 33.9,
+    "dias": 289,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 3174
+   },
+   "ciego": {
+    "n": 221,
+    "roi": 1.03,
+    "z": 0.08,
+    "cuota": 4.23,
+    "acierto": 24.9,
+    "dias_verdes": 32.7,
+    "dias": 159,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 228
+   }
+  },
+  "apertura|1x2|D|M1": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 7091,
+    "roi": 1.52,
+    "z": 0.84,
+    "cuota": 3.3,
+    "acierto": 31.0,
+    "dias_verdes": 46.6,
+    "dias": 1073,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 10743
+   },
+   "ciego": {
+    "n": 3846,
+    "roi": 2.53,
+    "z": 1.02,
+    "cuota": 3.32,
+    "acierto": 31.1,
+    "dias_verdes": 46.5,
+    "dias": 764,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 9721
+   }
+  },
+  "apertura|1x2|D|M2": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 8217,
+    "roi": 0.86,
+    "z": 0.51,
+    "cuota": 3.33,
+    "acierto": 30.5,
+    "dias_verdes": 45.7,
+    "dias": 1109,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 7096
+   },
+   "ciego": {
+    "n": 5386,
+    "roi": 0.32,
+    "z": 0.15,
+    "cuota": 3.35,
+    "acierto": 30.2,
+    "dias_verdes": 42.7,
+    "dias": 872,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 1711
+   }
+  },
+  "apertura|1x2|H|M0": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 279,
+    "roi": 5.08,
+    "z": 0.56,
+    "cuota": 3.27,
+    "acierto": 33.3,
+    "dias_verdes": 38.2,
+    "dias": 207,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 1418
+   },
+   "ciego": {
+    "n": 64,
+    "roi": 13.31,
+    "z": 0.68,
+    "cuota": 3.33,
+    "acierto": 35.9,
+    "dias_verdes": 39.3,
+    "dias": 56,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 852
+   }
+  },
+  "apertura|1x2|H|M1": {
+   "umbral": 0.04,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 939,
+    "roi": 12.39,
+    "z": 2.02,
+    "cuota": 4.32,
+    "acierto": 30.5,
+    "dias_verdes": 37.5,
+    "dias": 477,
+    "temporadas_verdes": "5/5",
+    "beneficio_100": 11633
+   },
+   "ciego": {
+    "n": 233,
+    "roi": -14.34,
+    "z": -1.29,
+    "cuota": 4.38,
+    "acierto": 24.0,
+    "dias_verdes": 28.7,
+    "dias": 174,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -3341
+   }
+  },
+  "apertura|1x2|H|M2": {
+   "umbral": 0.08,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 1716,
+    "roi": 1.38,
+    "z": 0.3,
+    "cuota": 4.49,
+    "acierto": 25.3,
+    "dias_verdes": 36.0,
+    "dias": 681,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 2372
+   },
+   "ciego": {
+    "n": 601,
+    "roi": -17.6,
+    "z": -2.47,
+    "cuota": 4.49,
+    "acierto": 19.8,
+    "dias_verdes": 26.4,
+    "dias": 360,
+    "temporadas_verdes": "0/5",
+    "beneficio_100": -10580
+   }
+  },
+  "apertura|ou|O|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 158,
+    "roi": -1.63,
+    "z": -0.21,
+    "cuota": 1.97,
+    "acierto": 50.6,
+    "dias_verdes": 51.2,
+    "dias": 86,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -257
+   },
+   "ciego": {
+    "n": 126,
+    "roi": -19.5,
+    "z": -2.29,
+    "cuota": 1.96,
+    "acierto": 42.1,
+    "dias_verdes": 39.2,
+    "dias": 79,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -2457
+   }
+  },
+  "apertura|ou|O|M1": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 1069,
+    "roi": 4.05,
+    "z": 1.34,
+    "cuota": 1.96,
+    "acierto": 53.9,
+    "dias_verdes": 50.0,
+    "dias": 350,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 4334
+   },
+   "ciego": {
+    "n": 1303,
+    "roi": -0.24,
+    "z": -0.1,
+    "cuota": 1.81,
+    "acierto": 56.5,
+    "dias_verdes": 51.4,
+    "dias": 525,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": -312
+   }
+  },
+  "apertura|ou|O|M2": {
+   "umbral": 0.04,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 2683,
+    "roi": -4.93,
+    "z": -2.55,
+    "cuota": 2.0,
+    "acierto": 48.8,
+    "dias_verdes": 43.1,
+    "dias": 422,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -13219
+   },
+   "ciego": {
+    "n": 779,
+    "roi": -3.48,
+    "z": -0.89,
+    "cuota": 2.24,
+    "acierto": 45.6,
+    "dias_verdes": 47.1,
+    "dias": 416,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": -2708
+   }
+  },
+  "apertura|ou|U|M0": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 185,
+    "roi": 0.41,
+    "z": 0.05,
+    "cuota": 2.47,
+    "acierto": 43.2,
+    "dias_verdes": 39.6,
+    "dias": 96,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 76
+   },
+   "ciego": {
+    "n": 289,
+    "roi": 4.04,
+    "z": 0.53,
+    "cuota": 2.6,
+    "acierto": 42.9,
+    "dias_verdes": 40.0,
+    "dias": 190,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 1168
+   }
+  },
+  "apertura|ou|U|M1": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 151,
+    "roi": 6.85,
+    "z": 0.73,
+    "cuota": 2.24,
+    "acierto": 49.7,
+    "dias_verdes": 48.8,
+    "dias": 84,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 1035
+   },
+   "ciego": {
+    "n": 120,
+    "roi": 10.79,
+    "z": 1.03,
+    "cuota": 2.18,
+    "acierto": 52.5,
+    "dias_verdes": 47.2,
+    "dias": 72,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 1295
+   }
+  },
+  "apertura|ou|U|M2": {
+   "umbral": 0.1,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 1421,
+    "roi": -4.29,
+    "z": -1.6,
+    "cuota": 2.02,
+    "acierto": 49.1,
+    "dias_verdes": 45.5,
+    "dias": 332,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -6100
+   },
+   "ciego": {
+    "n": 290,
+    "roi": 0.6,
+    "z": 0.07,
+    "cuota": 2.97,
+    "acierto": 36.9,
+    "dias_verdes": 39.2,
+    "dias": 209,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 174
+   }
+  },
+  "cierre|1x2|A|M0": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 287,
+    "roi": 6.99,
+    "z": 0.77,
+    "cuota": 3.34,
+    "acierto": 34.1,
+    "dias_verdes": 41.8,
+    "dias": 158,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 2007
+   },
+   "ciego": {
+    "n": 400,
+    "roi": -6.57,
+    "z": -0.9,
+    "cuota": 3.25,
+    "acierto": 30.5,
+    "dias_verdes": 38.4,
+    "dias": 219,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -2629
+   }
+  },
+  "cierre|1x2|A|M1": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 181,
+    "roi": 13.28,
+    "z": 1.84,
+    "cuota": 1.95,
+    "acierto": 60.8,
+    "dias_verdes": 54.0,
+    "dias": 100,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 2404
+   },
+   "ciego": {
+    "n": 1227,
+    "roi": 2.76,
+    "z": 1.12,
+    "cuota": 1.74,
+    "acierto": 61.6,
+    "dias_verdes": 55.6,
+    "dias": 491,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 3382
+   }
+  },
+  "cierre|1x2|A|M2": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 1168,
+    "roi": 0.21,
+    "z": 0.07,
+    "cuota": 2.02,
+    "acierto": 51.2,
+    "dias_verdes": 49.4,
+    "dias": 338,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 246
+   },
+   "ciego": {
+    "n": 1668,
+    "roi": -2.65,
+    "z": -1.09,
+    "cuota": 1.97,
+    "acierto": 50.9,
+    "dias_verdes": 50.5,
+    "dias": 592,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -4423
+   }
+  },
+  "cierre|1x2|D|M0": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 433,
+    "roi": 4.9,
+    "z": 0.65,
+    "cuota": 3.44,
+    "acierto": 31.2,
+    "dias_verdes": 43.2,
+    "dias": 213,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 2122
+   },
+   "ciego": {
+    "n": 526,
+    "roi": 5.85,
+    "z": 0.85,
+    "cuota": 3.42,
+    "acierto": 31.2,
+    "dias_verdes": 41.8,
+    "dias": 256,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": 3077
+   }
+  },
+  "cierre|1x2|D|M1": {
+   "umbral": 0.15,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 399,
+    "roi": 5.61,
+    "z": 0.7,
+    "cuota": 3.45,
+    "acierto": 30.8,
+    "dias_verdes": 42.2,
+    "dias": 187,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 2240
+   },
+   "ciego": {
+    "n": 30,
+    "roi": -16.17,
+    "z": -0.57,
+    "cuota": 3.49,
+    "acierto": 23.3,
+    "dias_verdes": 29.2,
+    "dias": 24,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -485
+   }
+  },
+  "cierre|1x2|D|M2": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 3589,
+    "roi": -2.02,
+    "z": -0.79,
+    "cuota": 3.39,
+    "acierto": 29.1,
+    "dias_verdes": 48.1,
+    "dias": 451,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -7260
+   },
+   "ciego": {
+    "n": 2647,
+    "roi": 5.94,
+    "z": 1.93,
+    "cuota": 3.43,
+    "acierto": 31.1,
+    "dias_verdes": 44.4,
+    "dias": 692,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 15732
+   }
+  },
+  "cierre|1x2|H|M0": {
+   "umbral": 0.02,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 195,
+    "roi": 15.63,
+    "z": 1.09,
+    "cuota": 4.69,
+    "acierto": 26.7,
+    "dias_verdes": 35.5,
+    "dias": 138,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 3048
+   },
+   "ciego": {
+    "n": 267,
+    "roi": -2.56,
+    "z": -0.26,
+    "cuota": 3.76,
+    "acierto": 30.7,
+    "dias_verdes": 32.2,
+    "dias": 146,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -684
+   }
+  },
+  "cierre|1x2|H|M1": {
+   "umbral": 0.1,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 367,
+    "roi": 24.12,
+    "z": 2.14,
+    "cuota": 5.04,
+    "acierto": 27.0,
+    "dias_verdes": 39.2,
+    "dias": 189,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 8852
+   },
+   "ciego": {
+    "n": 96,
+    "roi": -6.05,
+    "z": -0.37,
+    "cuota": 3.62,
+    "acierto": 31.2,
+    "dias_verdes": 32.4,
+    "dias": 71,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -581
+   }
+  },
+  "cierre|1x2|H|M2": {
+   "umbral": 0.15,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 1467,
+    "roi": -2.94,
+    "z": -0.7,
+    "cuota": 3.56,
+    "acierto": 32.2,
+    "dias_verdes": 39.6,
+    "dias": 361,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -4318
+   },
+   "ciego": {
+    "n": 384,
+    "roi": -6.46,
+    "z": -0.72,
+    "cuota": 4.37,
+    "acierto": 23.4,
+    "dias_verdes": 29.7,
+    "dias": 266,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -2479
+   }
+  },
+  "cierre|ou|O|M0": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 169,
+    "roi": -9.98,
+    "z": -1.03,
+    "cuota": 2.52,
+    "acierto": 36.1,
+    "dias_verdes": 34.2,
+    "dias": 111,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -1687
+   },
+   "ciego": {
+    "n": 372,
+    "roi": 5.68,
+    "z": 0.95,
+    "cuota": 2.27,
+    "acierto": 48.4,
+    "dias_verdes": 48.9,
+    "dias": 178,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": 2112
+   }
+  },
+  "cierre|ou|O|M1": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 1729,
+    "roi": -1.77,
+    "z": -0.74,
+    "cuota": 1.98,
+    "acierto": 51.0,
+    "dias_verdes": 46.4,
+    "dias": 414,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -3055
+   },
+   "ciego": {
+    "n": 1945,
+    "roi": 3.62,
+    "z": 1.67,
+    "cuota": 1.89,
+    "acierto": 55.5,
+    "dias_verdes": 53.8,
+    "dias": 546,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": 7036
+   }
+  },
+  "cierre|ou|O|M2": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 2166,
+    "roi": -5.86,
+    "z": -2.64,
+    "cuota": 2.07,
+    "acierto": 47.2,
+    "dias_verdes": 44.1,
+    "dias": 388,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -12686
+   },
+   "ciego": {
+    "n": 674,
+    "roi": -0.63,
+    "z": -0.13,
+    "cuota": 2.46,
+    "acierto": 42.0,
+    "dias_verdes": 44.8,
+    "dias": 364,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -422
+   }
+  },
+  "cierre|ou|U|M0": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 193,
+    "roi": 6.95,
+    "z": 0.75,
+    "cuota": 2.66,
+    "acierto": 44.6,
+    "dias_verdes": 45.7,
+    "dias": 105,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 1341
+   },
+   "ciego": {
+    "n": 436,
+    "roi": -7.84,
+    "z": -1.34,
+    "cuota": 2.57,
+    "acierto": 39.4,
+    "dias_verdes": 35.1,
+    "dias": 222,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -3417
+   }
+  },
+  "cierre|ou|U|M1": {
+   "umbral": 0.04,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 368,
+    "roi": 5.48,
+    "z": 1.06,
+    "cuota": 1.96,
+    "acierto": 54.1,
+    "dias_verdes": 52.3,
+    "dias": 195,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 2017
+   },
+   "ciego": {
+    "n": 282,
+    "roi": -1.0,
+    "z": -0.17,
+    "cuota": 1.96,
+    "acierto": 51.4,
+    "dias_verdes": 48.4,
+    "dias": 161,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -283
+   }
+  },
+  "cierre|ou|U|M2": {
+   "umbral": 0.1,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 1259,
+    "roi": -4.45,
+    "z": -1.46,
+    "cuota": 2.15,
+    "acierto": 46.5,
+    "dias_verdes": 45.8,
+    "dias": 306,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -5606
+   },
+   "ciego": {
+    "n": 282,
+    "roi": -10.62,
+    "z": -1.36,
+    "cuota": 2.84,
+    "acierto": 34.0,
+    "dias_verdes": 39.1,
+    "dias": 184,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -2994
+   }
+  }
+ },
+ "valor_por_temporada": {
+  "apertura": {
+   "2016": {
+    "n": 31,
+    "roi": 42.74,
+    "z": 0.95,
+    "cuota": 5.85,
+    "acierto": 25.8,
+    "dias_verdes": 34.8,
+    "dias": 23,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 1325
+   },
+   "2017": {
+    "n": 44,
+    "roi": 5.23,
+    "z": 0.16,
+    "cuota": 5.37,
+    "acierto": 20.5,
+    "dias_verdes": 27.3,
+    "dias": 33,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 230
+   },
+   "2018": {
+    "n": 126,
+    "roi": 6.29,
+    "z": 0.32,
+    "cuota": 5.32,
+    "acierto": 19.8,
+    "dias_verdes": 29.2,
+    "dias": 72,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 793
+   },
+   "2019": {
+    "n": 69,
+    "roi": -28.07,
+    "z": -1.36,
+    "cuota": 5.27,
+    "acierto": 15.9,
+    "dias_verdes": 18.4,
+    "dias": 49,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -1937
+   },
+   "2020": {
+    "n": 46,
+    "roi": -4.57,
+    "z": -0.14,
+    "cuota": 5.55,
+    "acierto": 17.4,
+    "dias_verdes": 20.0,
+    "dias": 40,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -210
+   },
+   "2021": {
+    "n": 47,
+    "roi": 62.57,
+    "z": 1.85,
+    "cuota": 4.93,
+    "acierto": 36.2,
+    "dias_verdes": 42.5,
+    "dias": 40,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 2941
+   },
+   "2022": {
+    "n": 30,
+    "roi": -0.83,
+    "z": -0.02,
+    "cuota": 5.87,
+    "acierto": 16.7,
+    "dias_verdes": 19.2,
+    "dias": 26,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -25
+   },
+   "2023": {
+    "n": 34,
+    "roi": 55.74,
+    "z": 1.2,
+    "cuota": 5.85,
+    "acierto": 26.5,
+    "dias_verdes": 27.6,
+    "dias": 29,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 1895
+   },
+   "2024": {
+    "n": 22,
+    "roi": 45.45,
+    "z": 0.78,
+    "cuota": 5.86,
+    "acierto": 22.7,
+    "dias_verdes": 23.8,
+    "dias": 21,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 1000
+   },
+   "2025": {
+    "n": 24,
+    "roi": 2.42,
+    "z": 0.06,
+    "cuota": 4.49,
+    "acierto": 25.0,
+    "dias_verdes": 31.6,
+    "dias": 19,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 58
+   },
+   "2026": {
+    "n": 11,
+    "roi": -100.0,
+    "z": -Infinity,
+    "cuota": 6.61,
+    "acierto": 0.0,
+    "dias_verdes": 0.0,
+    "dias": 10,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -1100
+   }
+  },
+  "cierre": {
+   "2020": {
+    "n": 62,
+    "roi": 1.77,
+    "z": 0.07,
+    "cuota": 5.6,
+    "acierto": 19.4,
+    "dias_verdes": 27.3,
+    "dias": 44,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 110
+   },
+   "2021": {
+    "n": 47,
+    "roi": 2.06,
+    "z": 0.07,
+    "cuota": 5.34,
+    "acierto": 23.4,
+    "dias_verdes": 27.8,
+    "dias": 36,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 97
+   },
+   "2022": {
+    "n": 12,
+    "roi": -100.0,
+    "z": -Infinity,
+    "cuota": 5.4,
+    "acierto": 0.0,
+    "dias_verdes": 0.0,
+    "dias": 11,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -1200
+   },
+   "2023": {
+    "n": 16,
+    "roi": 99.25,
+    "z": 1.39,
+    "cuota": 5.22,
+    "acierto": 37.5,
+    "dias_verdes": 38.5,
+    "dias": 13,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 1588
+   },
+   "2024": {
+    "n": 5,
+    "roi": 155.0,
+    "z": 1.2,
+    "cuota": 4.17,
+    "acierto": 60.0,
+    "dias_verdes": 60.0,
+    "dias": 5,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 775
+   },
+   "2025": {
+    "n": 125,
+    "roi": 3.21,
+    "z": 0.19,
+    "cuota": 4.03,
+    "acierto": 28.0,
+    "dias_verdes": 36.7,
+    "dias": 49,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 401
+   },
+   "2026": {
+    "n": 7,
+    "roi": -100.0,
+    "z": -Infinity,
+    "cuota": 5.87,
+    "acierto": 0.0,
+    "dias_verdes": 0.0,
+    "dias": 7,
+    "temporadas_verdes": "0/1",
+    "beneficio_100": -700
+   }
+  }
+ },
+ "aprueban": {},
+ "log": [
+  "== apertura · 1x2",
+  "  apertura 1x2 temporada 2016-2017: entreno 31185, prueba 7807",
+  "  apertura 1x2 temporada 2017-2018: entreno 38992, prueba 7796",
+  "  apertura 1x2 temporada 2018-2019: entreno 46788, prueba 7660",
+  "  apertura 1x2 temporada 2019-2020: entreno 54448, prueba 6343",
+  "  apertura 1x2 temporada 2020-2021: entreno 60791, prueba 8152",
+  "  apertura 1x2 temporada 2021-2022: entreno 68943, prueba 7806",
+  "  apertura 1x2 temporada 2022-2023: entreno 76749, prueba 7790",
+  "  apertura 1x2 temporada 2023-2024: entreno 84539, prueba 7791",
+  "  apertura 1x2 temporada 2024-2025: entreno 92330, prueba 7678",
+  "  apertura 1x2 temporada 2025-2026: entreno 100008, prueba 7622",
+  "  apertura 1x2 temporada 2026-2027: entreno 107630, prueba 2894",
+  "  apertura|1x2|A|M0            EV≥0.06 cuota≤7    elegir ROI +15.1% z +1.31 n=342 → CIEGO ROI +25.6% z +1.19 n=126 días verdes 24.8% temporadas 4/5",
+  "  apertura|1x2|A|M1            EV≥0.06 cuota≤4    elegir ROI +8.6% z +1.23 n=502 → CIEGO ROI -0.4% z -0.03 n=79 días verdes 35.4% temporadas 1/5",
+  "  apertura|1x2|A|M2            EV≥0.02 cuota≤2.5  elegir ROI +1.6% z +0.37 n=561 → CIEGO ROI -1.2% z -0.33 n=522 días verdes 54.5% temporadas 3/5",
+  "  apertura|1x2|D|M0            EV≥0.04 cuota≤7    elegir ROI +7.0% z +0.84 n=453 → CIEGO ROI +1.0% z +0.08 n=221 días verdes 32.7% temporadas 3/5",
+  "  apertura|1x2|D|M1            EV≥0.00 cuota≤4    elegir ROI +1.5% z +0.84 n=7091 → CIEGO ROI +2.5% z +1.02 n=3846 días verdes 46.5% temporadas 2/5",
+  "  apertura|1x2|D|M2            EV≥0.00 cuota≤4    elegir ROI +0.9% z +0.51 n=8217 → CIEGO ROI +0.3% z +0.15 n=5386 días verdes 42.7% temporadas 3/5",
+  "  apertura|1x2|H|M0            EV≥0.02 cuota≤4    elegir ROI +5.1% z +0.56 n=279 → CIEGO ROI +13.3% z +0.68 n=64 días verdes 39.3% temporadas 3/5",
+  "  apertura|1x2|H|M1            EV≥0.04 cuota≤7    elegir ROI +12.4% z +2.02 n=939 → CIEGO ROI -14.3% z -1.29 n=233 días verdes 28.7% temporadas 1/5",
+  "  apertura|1x2|H|M2            EV≥0.08 cuota≤7    elegir ROI +1.4% z +0.30 n=1716 → CIEGO ROI -17.6% z -2.47 n=601 días verdes 26.4% temporadas 0/5",
+  "  valor ≥7 % (local/visitante) por temporada, apertura: 2016: +42.7% n=31 · 2017: +5.2% n=44 · 2018: +6.3% n=126 · 2019: -28.1% n=69 · 2020: -4.6% n=46 · 2021: +62.6% n=47 · 2022: -0.8% n=30 · 2023: +55.7% n=34 · 2024: +45.5% n=22 · 2025: +2.4% n=24 · 2026: -100.0% n=11",
+  "== apertura · ou",
+  "  apertura ou temporada 2020-2021: entreno 6343, prueba 8142",
+  "  apertura ou temporada 2021-2022: entreno 14485, prueba 7801",
+  "  apertura ou temporada 2022-2023: entreno 22286, prueba 7790",
+  "  apertura ou temporada 2023-2024: entreno 30076, prueba 7790",
+  "  apertura ou temporada 2024-2025: entreno 37866, prueba 7676",
+  "  apertura ou temporada 2025-2026: entreno 45542, prueba 7622",
+  "  apertura ou temporada 2026-2027: entreno 53164, prueba 2894",
+  "  apertura|ou|O|M0             EV≥0.00 cuota≤2.5  elegir ROI -1.6% z -0.21 n=158 → CIEGO ROI -19.5% z -2.29 n=126 días verdes 39.2% temporadas 1/5",
+  "  apertura|ou|O|M1             EV≥0.00 cuota≤4    elegir ROI +4.0% z +1.34 n=1069 → CIEGO ROI -0.2% z -0.10 n=1303 días verdes 51.4% temporadas 4/5",
+  "  apertura|ou|O|M2             EV≥0.04 cuota≤4    elegir ROI -4.9% z -2.55 n=2683 → CIEGO ROI -3.5% z -0.89 n=779 días verdes 47.1% temporadas 4/5",
+  "  apertura|ou|U|M0             EV≥0.00 cuota≤4    elegir ROI +0.4% z +0.05 n=185 → CIEGO ROI +4.0% z +0.53 n=289 días verdes 40.0% temporadas 3/5",
+  "  apertura|ou|U|M1             EV≥0.06 cuota≤4    elegir ROI +6.8% z +0.73 n=151 → CIEGO ROI +10.8% z +1.03 n=120 días verdes 47.2% temporadas 4/5",
+  "  apertura|ou|U|M2             EV≥0.10 cuota≤4    elegir ROI -4.3% z -1.60 n=1421 → CIEGO ROI +0.6% z +0.07 n=290 días verdes 39.2% temporadas 3/5",
+  "== cierre · 1x2",
+  "  cierre 1x2 temporada 2020-2021: entreno 6343, prueba 8130",
+  "  cierre 1x2 temporada 2021-2022: entreno 14473, prueba 7806",
+  "  cierre 1x2 temporada 2022-2023: entreno 22279, prueba 7789",
+  "  cierre 1x2 temporada 2023-2024: entreno 30068, prueba 7791",
+  "  cierre 1x2 temporada 2024-2025: entreno 37859, prueba 7678",
+  "  cierre 1x2 temporada 2025-2026: entreno 45537, prueba 7622",
+  "  cierre 1x2 temporada 2026-2027: entreno 53159, prueba 2894",
+  "  cierre|1x2|A|M0              EV≥0.00 cuota≤4    elegir ROI +7.0% z +0.77 n=287 → CIEGO ROI -6.6% z -0.90 n=400 días verdes 38.4% temporadas 3/5",
+  "  cierre|1x2|A|M1              EV≥0.00 cuota≤2.5  elegir ROI +13.3% z +1.84 n=181 → CIEGO ROI +2.8% z +1.12 n=1227 días verdes 55.6% temporadas 4/5",
+  "  cierre|1x2|A|M2              EV≥0.02 cuota≤2.5  elegir ROI +0.2% z +0.07 n=1168 → CIEGO ROI -2.6% z -1.09 n=1668 días verdes 50.5% temporadas 3/5",
+  "  cierre|1x2|D|M0              EV≥0.02 cuota≤4    elegir ROI +4.9% z +0.65 n=433 → CIEGO ROI +5.8% z +0.85 n=526 días verdes 41.8% temporadas 2/4",
+  "  cierre|1x2|D|M1              EV≥0.15 cuota≤4    elegir ROI +5.6% z +0.70 n=399 → CIEGO ROI -16.2% z -0.57 n=30 días verdes 29.2% temporadas 2/4",
+  "  cierre|1x2|D|M2              EV≥0.06 cuota≤4    elegir ROI -2.0% z -0.79 n=3589 → CIEGO ROI +5.9% z +1.93 n=2647 días verdes 44.4% temporadas 4/5",
+  "  cierre|1x2|H|M0              EV≥0.02 cuota≤7    elegir ROI +15.6% z +1.09 n=195 → CIEGO ROI -2.6% z -0.26 n=267 días verdes 32.2% temporadas 2/5",
+  "  cierre|1x2|H|M1              EV≥0.10 cuota≤7    elegir ROI +24.1% z +2.14 n=367 → CIEGO ROI -6.0% z -0.37 n=96 días verdes 32.4% temporadas 1/4",
+  "  cierre|1x2|H|M2              EV≥0.15 cuota≤7    elegir ROI -2.9% z -0.70 n=1467 → CIEGO ROI -6.5% z -0.72 n=384 días verdes 29.7% temporadas 1/5",
+  "  valor ≥7 % (local/visitante) por temporada, cierre: 2020: +1.8% n=62 · 2021: +2.1% n=47 · 2022: -100.0% n=12 · 2023: +99.2% n=16 · 2024: +155.0% n=5 · 2025: +3.2% n=125 · 2026: -100.0% n=7",
+  "== cierre · ou",
+  "  cierre ou temporada 2020-2021: entreno 6340, prueba 8108",
+  "  cierre ou temporada 2021-2022: entreno 14448, prueba 7800",
+  "  cierre ou temporada 2022-2023: entreno 22248, prueba 7775",
+  "  cierre ou temporada 2023-2024: entreno 30023, prueba 7760",
+  "  cierre ou temporada 2024-2025: entreno 37783, prueba 7660",
+  "  cierre ou temporada 2025-2026: entreno 45443, prueba 2943",
+  "  cierre|ou|O|M0               EV≥0.00 cuota≤4    elegir ROI -10.0% z -1.03 n=169 → CIEGO ROI +5.7% z +0.95 n=372 días verdes 48.9% temporadas 3/4",
+  "  cierre|ou|O|M1               EV≥0.00 cuota≤4    elegir ROI -1.8% z -0.74 n=1729 → CIEGO ROI +3.6% z +1.67 n=1945 días verdes 53.8% temporadas 3/4",
+  "  cierre|ou|O|M2               EV≥0.06 cuota≤4    elegir ROI -5.9% z -2.64 n=2166 → CIEGO ROI -0.6% z -0.13 n=674 días verdes 44.8% temporadas 2/4",
+  "  cierre|ou|U|M0               EV≥0.00 cuota≤4    elegir ROI +7.0% z +0.75 n=193 → CIEGO ROI -7.8% z -1.34 n=436 días verdes 35.1% temporadas 1/4",
+  "  cierre|ou|U|M1               EV≥0.04 cuota≤2.5  elegir ROI +5.5% z +1.06 n=368 → CIEGO ROI -1.0% z -0.17 n=282 días verdes 48.4% temporadas 2/4",
+  "  cierre|ou|U|M2               EV≥0.10 cuota≤4    elegir ROI -4.5% z -1.46 n=1259 → CIEGO ROI -10.6% z -1.36 n=282 días verdes 39.1% temporadas 1/4",
+  "\nAPRUEBAN (elegir z ≥ 1,5 · ciego z ≥ 2, n ≥ 100, mayoría de temporadas en verde):",
+  "  Ninguna."
+ ]
+}

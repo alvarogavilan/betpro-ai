@@ -1,0 +1,316 @@
+{
+ "familias": {
+  "mlb apertura|L|M1": {
+   "umbral": 0.0,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 189,
+    "roi": 4.02,
+    "z": 0.78,
+    "cuota": 1.53,
+    "acierto": 68.3,
+    "dias_verdes": 66.1,
+    "dias": 165,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 760
+   },
+   "ciego": {
+    "n": 32,
+    "roi": -5.39,
+    "z": -0.41,
+    "cuota": 1.51,
+    "acierto": 62.5,
+    "dias_verdes": 59.3,
+    "dias": 27,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -173
+   }
+  },
+  "mlb apertura|L|M2": {
+   "umbral": 0.08,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 863,
+    "roi": -0.26,
+    "z": -0.08,
+    "cuota": 1.96,
+    "acierto": 52.4,
+    "dias_verdes": 47.9,
+    "dias": 461,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -225
+   },
+   "ciego": {
+    "n": 198,
+    "roi": 18.24,
+    "z": 2.29,
+    "cuota": 2.23,
+    "acierto": 53.0,
+    "dias_verdes": 53.7,
+    "dias": 177,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": 3611
+   }
+  },
+  "mlb apertura|V|M1": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 355,
+    "roi": 3.48,
+    "z": 0.61,
+    "cuota": 2.12,
+    "acierto": 49.3,
+    "dias_verdes": 48.5,
+    "dias": 272,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 1234
+   },
+   "ciego": {
+    "n": 241,
+    "roi": -5.72,
+    "z": -0.89,
+    "cuota": 2.0,
+    "acierto": 48.1,
+    "dias_verdes": 43.3,
+    "dias": 150,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -1377
+   }
+  },
+  "mlb apertura|V|M2": {
+   "umbral": 0.15,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 257,
+    "roi": -3.32,
+    "z": -0.5,
+    "cuota": 2.14,
+    "acierto": 45.5,
+    "dias_verdes": 43.2,
+    "dias": 185,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -854
+   },
+   "ciego": {
+    "n": 0
+   }
+  },
+  "mlb cierre|L|M1": {
+   "umbral": 0.0,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 380,
+    "roi": 0.57,
+    "z": 0.16,
+    "cuota": 1.5,
+    "acierto": 67.1,
+    "dias_verdes": 63.3,
+    "dias": 297,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 217
+   },
+   "ciego": {
+    "n": 182,
+    "roi": -2.6,
+    "z": -0.48,
+    "cuota": 1.52,
+    "acierto": 64.3,
+    "dias_verdes": 60.4,
+    "dias": 154,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -473
+   }
+  },
+  "mlb cierre|L|M2": {
+   "umbral": 0.15,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 210,
+    "roi": 0.99,
+    "z": 0.15,
+    "cuota": 1.89,
+    "acierto": 54.8,
+    "dias_verdes": 52.7,
+    "dias": 165,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 208
+   },
+   "ciego": {
+    "n": 2,
+    "roi": 1.0,
+    "z": 0.01,
+    "cuota": 2.07,
+    "acierto": 50.0,
+    "dias_verdes": 50.0,
+    "dias": 2,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 2
+   }
+  },
+  "mlb cierre|V|M1": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 1170,
+    "roi": -1.1,
+    "z": -0.37,
+    "cuota": 2.0,
+    "acierto": 50.3,
+    "dias_verdes": 50.2,
+    "dias": 656,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -1283
+   },
+   "ciego": {
+    "n": 840,
+    "roi": -3.46,
+    "z": -0.95,
+    "cuota": 2.14,
+    "acierto": 47.5,
+    "dias_verdes": 45.4,
+    "dias": 434,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -2909
+   }
+  },
+  "mlb cierre|V|M2": {
+   "umbral": 0.15,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 240,
+    "roi": -2.63,
+    "z": -0.4,
+    "cuota": 2.04,
+    "acierto": 48.3,
+    "dias_verdes": 49.2,
+    "dias": 177,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -631
+   },
+   "ciego": {
+    "n": 4,
+    "roi": 14.25,
+    "z": 0.22,
+    "cuota": 2.32,
+    "acierto": 50.0,
+    "dias_verdes": 50.0,
+    "dias": 4,
+    "temporadas_verdes": "1/1",
+    "beneficio_100": 57
+   }
+  },
+  "ncaa-basketball cierre|L|M1": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 279,
+    "roi": 1.89,
+    "z": 0.48,
+    "cuota": 1.43,
+    "acierto": 72.4,
+    "dias_verdes": 62.8,
+    "dias": 137,
+    "temporadas_verdes": "4/6",
+    "beneficio_100": 527
+   },
+   "ciego": {
+    "n": 25,
+    "roi": 8.9,
+    "z": 0.64,
+    "cuota": 1.5,
+    "acierto": 72.0,
+    "dias_verdes": 69.6,
+    "dias": 23,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 222
+   }
+  },
+  "ncaa-basketball cierre|V|M1": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 4487,
+    "roi": -0.28,
+    "z": -0.24,
+    "cuota": 1.58,
+    "acierto": 66.1,
+    "dias_verdes": 53.5,
+    "dias": 721,
+    "temporadas_verdes": "3/6",
+    "beneficio_100": -1234
+   },
+   "ciego": {
+    "n": 1809,
+    "roi": -4.73,
+    "z": -2.71,
+    "cuota": 1.53,
+    "acierto": 64.0,
+    "dias_verdes": 48.9,
+    "dias": 466,
+    "temporadas_verdes": "0/5",
+    "beneficio_100": -8559
+   }
+  }
+ },
+ "aprueban": {},
+ "log": [
+  "== mlb · apertura: 28038 partidos 2010-04-04..2021-11-02",
+  "  mlb apertura temporada 2013: entreno 7392 · prueba 2469",
+  "  mlb apertura temporada 2014: entreno 9859 · prueba 2462",
+  "  mlb apertura temporada 2015: entreno 12317 · prueba 2465",
+  "  mlb apertura temporada 2016: entreno 14779 · prueba 2461",
+  "  mlb apertura temporada 2017: entreno 17236 · prueba 2467",
+  "  mlb apertura temporada 2018: entreno 19703 · prueba 2464",
+  "  mlb apertura temporada 2019: entreno 22165 · prueba 2459",
+  "  mlb apertura temporada 2020: entreno 24624 · prueba 934",
+  "  mlb apertura temporada 2021: entreno 25558 · prueba 2461",
+  "  elegir 2013-2017 · ciego 2018-2021",
+  "  mlb apertura|L|M1                  EV≥0.00 cuota≤1.6  elegir +4.0% z +0.78 n=189 → CIEGO -5.4% z -0.41 n=32 días verdes 59.3% temp. 2/4",
+  "  mlb apertura|L|M2                  EV≥0.08 cuota≤2.5  elegir -0.3% z -0.08 n=863 → CIEGO +18.2% z +2.29 n=198 días verdes 53.7% temp. 3/4",
+  "  mlb apertura|V|M1                  EV≥0.00 cuota≤2.5  elegir +3.5% z +0.61 n=355 → CIEGO -5.7% z -0.89 n=241 días verdes 43.3% temp. 1/4",
+  "  mlb apertura|V|M2                  EV≥0.15 cuota≤2.5  elegir -3.3% z -0.50 n=257 → CIEGO +0.0% z +0.00 n=0 días verdes 0% temp. -",
+  "== mlb · cierre: 28044 partidos 2010-04-04..2021-11-02",
+  "  mlb cierre temporada 2013: entreno 7392 · prueba 2469",
+  "  mlb cierre temporada 2014: entreno 9859 · prueba 2462",
+  "  mlb cierre temporada 2015: entreno 12317 · prueba 2465",
+  "  mlb cierre temporada 2016: entreno 14779 · prueba 2461",
+  "  mlb cierre temporada 2017: entreno 17236 · prueba 2467",
+  "  mlb cierre temporada 2018: entreno 19703 · prueba 2464",
+  "  mlb cierre temporada 2019: entreno 22165 · prueba 2464",
+  "  mlb cierre temporada 2020: entreno 24629 · prueba 934",
+  "  mlb cierre temporada 2021: entreno 25563 · prueba 2462",
+  "  elegir 2013-2017 · ciego 2018-2021",
+  "  mlb cierre|L|M1                    EV≥0.00 cuota≤1.6  elegir +0.6% z +0.16 n=380 → CIEGO -2.6% z -0.48 n=182 días verdes 60.4% temp. 1/4",
+  "  mlb cierre|L|M2                    EV≥0.15 cuota≤2.5  elegir +1.0% z +0.15 n=210 → CIEGO +1.0% z +0.01 n=2 días verdes 50.0% temp. 1/1",
+  "  mlb cierre|V|M1                    EV≥0.00 cuota≤4    elegir -1.1% z -0.37 n=1170 → CIEGO -3.5% z -0.95 n=840 días verdes 45.4% temp. 1/4",
+  "  mlb cierre|V|M2                    EV≥0.15 cuota≤2.5  elegir -2.6% z -0.40 n=240 → CIEGO +14.2% z +0.22 n=4 días verdes 50.0% temp. 1/1",
+  "== ncaa-basketball · cierre: 54411 partidos 2007-11-05..2021-04-05",
+  "  ncaa-basketball cierre 2010: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2010: entreno 10547 · prueba 3749",
+  "  ncaa-basketball cierre 2011: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2011: entreno 14296 · prueba 3734",
+  "  ncaa-basketball cierre 2012: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2012: entreno 18030 · prueba 2219",
+  "  ncaa-basketball cierre 2013: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2013: entreno 20240 · prueba 3862",
+  "  ncaa-basketball cierre 2014: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2014: entreno 24102 · prueba 3885",
+  "  ncaa-basketball cierre 2015: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2015: entreno 27987 · prueba 3911",
+  "  ncaa-basketball cierre 2016: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2016: entreno 31898 · prueba 3884",
+  "  ncaa-basketball cierre 2017: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2017: entreno 35782 · prueba 3922",
+  "  ncaa-basketball cierre 2018: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2018: entreno 39704 · prueba 5570",
+  "  ncaa-basketball cierre 2019: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2019: entreno 45274 · prueba 5320",
+  "  ncaa-basketball cierre 2020: window shape cannot be larger than input array shape",
+  "  ncaa-basketball cierre temporada 2020: entreno 50592 · prueba 3808",
+  "  elegir 2010-2015 · ciego 2016-2020",
+  "  ncaa-basketball cierre|L|M1        EV≥0.02 cuota≤4    elegir +1.9% z +0.48 n=279 → CIEGO +8.9% z +0.64 n=25 días verdes 69.6% temp. 4/5",
+  "  ncaa-basketball cierre|V|M1        EV≥0.00 cuota≤4    elegir -0.3% z -0.24 n=4487 → CIEGO -4.7% z -2.71 n=1809 días verdes 48.9% temp. 0/5",
+  "APRUEBAN: ninguna"
+ ]
+}

@@ -17,7 +17,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports' };
+const ICONO = { nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -60,6 +60,25 @@ const terminado = (ev) => !!(ev.competitions?.[0]?.status?.type?.completed || ev
 const goles = (ev) => { const c = ev.competitions[0], h = c.competitors.find((x) => x.homeAway === 'home'), a = c.competitors.find((x) => x.homeAway === 'away'); return [Number(h.score), Number(a.score)]; };
 
 /** Devuelve {estado: 'ganada'|'perdida'|'nula', marcador, detalle} o null si aún no ha terminado / no se encuentra. */
+// Tenis: resultados de TML (copia diaria y gratuita en GitHub, mismo origen que los datos del modelo)
+export const TML = 'https://raw.githubusercontent.com/gmalbert/tennis-predictions/main/tml-data';
+export const claveTenis = (nombre) => { const q = String(nombre).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/\s+/).filter(Boolean);
+  return q.length > 1 ? q.slice(1).join('').replace(/[^a-z]/g, '') + '_' + q[0][0] : q.join('').replace(/[^a-z]/g, ''); };
+export function csvFilas(txt) {
+  const campos = (l) => { const o = []; let c = '', q = false;
+    for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; }
+      else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; }
+    o.push(c); return o; };
+  const lin = txt.split(/\r?\n/).filter(Boolean), cab = campos(lin[0]);
+  return lin.slice(1).map((l) => { const c = campos(l); return Object.fromEntries(cab.map((h, i) => [h, c[i] ?? ''])); });
+}
+const cacheTml = new Map();
+async function tmlAno(fetchFn, ano) {
+  if (!cacheTml.has(ano)) cacheTml.set(ano, (async () => { let f = [];
+    for (const n of [`${ano}.csv`, `${ano}_challenger.csv`]) { try { const r = await fetchFn(`${TML}/${n}`, { signal: AbortSignal.timeout(30000) }); if (r.ok) f = f.concat(csvFilas(await r.text())); } catch {} }
+    return f; })());
+  return cacheTml.get(ano);
+}
 export async function resultado(r, fetchFn = globalThis.fetch) {
   const R = r.resolver || {}, t = Date.parse(r.inicio || r.enviado);
   if (r.tipo === 'nba') {
@@ -109,6 +128,16 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
       return { estado: 'nula', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle: `${detalle} · el 3.er gol fue antes del aviso: no se podía apostar a esa cuota` };
     }
     return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle };
+  }
+  if (r.tipo === 'tenis') {
+    const filas = await tmlAno(fetchFn, new Date(t).getUTCFullYear());
+    const k = (x) => claveTenis(x), j = k(R.jugador), v = k(R.rival);
+    const fila = filas.find((x) => { const d = Date.parse(`${x.tourney_date.slice(0, 4)}-${x.tourney_date.slice(4, 6)}-${x.tourney_date.slice(6, 8)}T00:00:00Z`);
+      return d <= t + 86400000 && t - d < 20 * 86400000 && ((k(x.winner_name) === j && k(x.loser_name) === v) || (k(x.winner_name) === v && k(x.loser_name) === j)); });
+    if (!fila) return null;
+    if (/RET|W\/O|DEF|ABN|unfinished/i.test(fila.score || '')) return { estado: 'nula', marcador: fila.score, detalle: 'el partido no se terminó: Bet365 anula la apuesta' };
+    const gano = k(fila.winner_name) === j;
+    return { estado: gano ? 'ganada' : 'perdida', marcador: fila.score, detalle: `ganó ${fila.winner_name}` };
   }
   if (r.tipo === 'esports') {
     let ev; try { ev = await json(fetchFn, `${POLY}/events/${R.evento}`); } catch { return null; }

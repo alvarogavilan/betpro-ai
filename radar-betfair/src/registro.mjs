@@ -43,6 +43,11 @@ export function deEsports(p, b = banca(), ahora = new Date()) {
     seleccion: `Gana ${p.equipo}`, cuota: p.cuotaMinima, importe: stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), estado: 'pendiente',
     resolver: { evento: p.id, lado: p.lado, juego: p.juego } };
 }
+export function deTenis(p, b = banca(), ahora = new Date()) {
+  return { id: `ten-${seguro(String(p.id))}-${seguro(p.jugador)}`, tipo: 'tenis', enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.jugador} – ${p.rival}`,
+    seleccion: `Gana ${p.jugador}`, cuota: p.cuotaMinima, importe: stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b), estado: 'pendiente',
+    resolver: { jugador: p.jugador, rival: p.rival, torneo: p.torneo } };
+}
 export function deDirecto(p, cuota, b = banca(), ahora = new Date()) {
   return { id: `dir-${p.liga}-${p.id}`, tipo: 'directo', enviado: ahora.toISOString(), inicio: ahora.toISOString(), partido: `${p.local} – ${p.visitante}`,
     seleccion: `Más de 2,5 goles en la 1ª parte (iba ${p.gl}-${p.gv}, min ${p.minuto})`, cuota, importe: stakeDirecto(b), estado: 'pendiente',

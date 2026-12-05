@@ -24,6 +24,8 @@ for f in fs:
     if not temp.isdigit() or int(temp[:2]) < 12: continue   # Pinnacle desde 2012-13
     try: d = pd.read_csv(f, encoding='latin1', on_bad_lines='skip')
     except Exception: continue
+    d.columns = [str(c).replace('\ufeff', '').replace('ï»¿', '').strip() for c in d.columns]
+    d['Div'] = b.split('_')[0]   # desde 2024-25 los CSV traen BOM y la columna Div se perdía
     for c in cols:
         if c not in d.columns: d[c] = np.nan
     dfs.append(d[cols])
