@@ -82,9 +82,19 @@ jobs:
         id: esports
         continue-on-error: true
         run: node radar-betfair/src/esports.mjs estado-esports.json
+      - name: Tenis ATP (gran cálculo · estadísticas de jugador + Pinnacle)
+        id: tenis
+        continue-on-error: true
+        run: |
+          mkdir -p tml
+          for y in $(seq 2005 $(date -u +%Y)); do for s in "" _challenger; do
+            curl -sfL -m 60 -o "tml/${y}${s}.csv" "https://raw.githubusercontent.com/gmalbert/tennis-predictions/main/tml-data/${y}${s}.csv" || rm -f "tml/${y}${s}.csv"
+          done; done
+          echo "TML: $(ls tml | wc -l) ficheros"
+          python3 radar-betfair/py/tenis_vivo.py tml radar-betfair/src/datos/tenis_modelo.json buzon.json
       - name: Mandar el resumen único
         env:
-          FALLOS: ${{ steps.nba.outcome == 'failure' && 'NBA,' || '' }}${{ steps.empates.outcome == 'failure' && 'empates,' || '' }}${{ steps.esports.outcome == 'failure' && 'esports' || '' }}
+          FALLOS: ${{ steps.nba.outcome == 'failure' && 'NBA,' || '' }}${{ steps.empates.outcome == 'failure' && 'empates,' || '' }}${{ steps.esports.outcome == 'failure' && 'esports,' || '' }}${{ steps.tenis.outcome == 'failure' && 'tenis' || '' }}
         run: node radar-betfair/src/resumen.mjs buzon.json estado-nba.json "$INICIO"
       - name: Guardar estado NBA
         if: always()

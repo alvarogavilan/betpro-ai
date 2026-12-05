@@ -18,7 +18,9 @@ def futbol_data(d):
     for f in sorted(glob.glob(os.path.join(d, '*.csv'))):
         try: x = pd.read_csv(f, encoding='latin1', on_bad_lines='skip')
         except Exception: continue
-        x = x.reindex(columns=COLS); x['temporada'] = os.path.basename(f).split('_')[1][:4]; dfs.append(x)
+        x.columns = [str(c).replace('\ufeff', '').replace('ï»¿', '').strip() for c in x.columns]
+        x = x.reindex(columns=COLS); x['Div'] = os.path.basename(f).split('_')[0]   # el BOM de 2024+ borraba la columna Div
+        x['temporada'] = os.path.basename(f).split('_')[1][:4]; dfs.append(x)
     D = pd.concat(dfs, ignore_index=True)
     D['f'] = pd.to_datetime(D.Date, dayfirst=True, errors='coerce', format='mixed')
     for c in COLS[4:]: D[c] = pd.to_numeric(D[c], errors='coerce')

@@ -105,7 +105,7 @@ async function main() {
   const buzon = process.env.BUZON, apuntar = (x) => { let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {} b.push(x); fs.writeFileSync(buzon, JSON.stringify(b)); };
   const P = partidosFd(hist);
   for (const p of nv) {
-    if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${p.cuotaPinnacle.toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Regla probada a ciegas 2020-2025: 215 apuestas, +19 %, 5 de 6 años en verde.'];
+    if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${p.cuotaPinnacle.toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Gran cálculo 2016-2026: 484 apuestas, +10 %, 7 de 11 temporadas en verde; cuota media alta (5,4): muchos días en rojo y pocos aciertos grandes.'];
     else try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
     const papel = !p.lado && (ap.pausa || ap.ligasFuera.includes(p.liga));
