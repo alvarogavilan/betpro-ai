@@ -75,3 +75,8 @@ test('directo: por defecto solo avisa del minuto 22 al 26 (revisión del 5/12)',
   assert.ok(cuotaMinima(22, false) > 1.85); assert.ok(cuotaMinima(26, false) > 0); assert.equal(cuotaMinima(27, false), null);
   process.env.DIRECTO_DESDE = '17';
 });
+
+test('directo: no avisa de competiciones que Bet365 no ofrece (NCAA)', async () => {
+  const { conDatos } = await import('../src/directo-espn.mjs');
+  assert.equal(conDatos('usa.ncaa.w.1'), false); assert.equal(conDatos('eng.1'), true);
+});
