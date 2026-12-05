@@ -1,23 +1,24 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 15:49 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 16:00 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
-| directo | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
-| 2026-12 | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
+| **Total** | 20 | 12 | 8 | 2000 € | +299,00 € | 14,9 % |
+| directo | 20 | 12 | 8 | 2000 € | +299,00 € | 14,9 % |
+| 2026-12 | 20 | 12 | 8 | 2000 € | +299,00 € | 14,9 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | directo | Wolverhampton Wanderers – Southampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | Exeter City – Stevenage | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,16 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | York City – Carlisle United | Más de 2,5 goles en la 1ª parte (iba 2-0, min 19) | 1,75 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | Queen's Park – Arbroath | Más de 2,5 goles en la 1ª parte (iba 0-2, min 19) | 1,82 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | C.D. Nacional – Benfica | Más de 2,5 goles en la 1ª parte (iba 0-2, min 22) | 1,92 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Wolverhampton Wanderers – Southampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 100 € | ❌ 2-0 al descanso | −100,00 € |
+| 2026-12-05 | directo | Exeter City – Stevenage | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,16 | 100 € | ✅ 2-1 al descanso | +116,00 € |
+| 2026-12-05 | directo | York City – Carlisle United | Más de 2,5 goles en la 1ª parte (iba 2-0, min 19) | 1,75 | 100 € | ✅ 3-0 al descanso | +75,00 € |
+| 2026-12-05 | directo | Queen's Park – Arbroath | Más de 2,5 goles en la 1ª parte (iba 0-2, min 19) | 1,82 | 100 € | ✅ 0-3 al descanso | +82,00 € |
 | 2026-12-05 | directo | Aldershot Town – Forest Green Rovers | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,83 | 100 € | ✅ 2-2 al descanso | +83,00 € |
 | 2026-12-05 | directo | Aalesund – Bodo/Glimt | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,77 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Al Riyadh – Al Hazem | Más de 2,5 goles en la 1ª parte (iba 0-2, min 18) | 1,69 | 100 € | ✅ 2-3 al descanso | +69,00 € |
