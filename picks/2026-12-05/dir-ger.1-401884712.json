@@ -1,0 +1,17 @@
+{
+ "id": "dir-ger.1-401884712",
+ "tipo": "directo",
+ "enviado": "2026-12-05T14:51:19.139Z",
+ "inicio": "2026-12-05T14:51:19.139Z",
+ "partido": "1. FC Union Berlin – Hamburg SV",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 21)",
+ "cuota": 1.88,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.1",
+  "evento": "401884712",
+  "dia": "2026-12-05",
+  "minuto": 21
+ }
+}
