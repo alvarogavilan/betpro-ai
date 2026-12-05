@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.5-401889166",
+ "tipo": "directo",
+ "enviado": "2026-12-05T15:18:47.351Z",
+ "inicio": "2026-12-05T15:18:47.351Z",
+ "partido": "Aldershot Town – Forest Green Rovers",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 18)",
+ "cuota": 1.83,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.5",
+  "evento": "401889166",
+  "dia": "2026-12-05",
+  "minuto": 18
+ }
+}
