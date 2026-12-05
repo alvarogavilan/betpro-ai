@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 21)",
  "cuota": 1.88,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ger.1",
   "evento": "401884712",
   "dia": "2026-12-05",
   "minuto": 21
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 17', 20') · aviso en el min 21",
+ "liquidado": "2026-12-05T15:28:01.673Z",
+ "avisado": "2026-12-05T15:28:01.673Z"
 }
