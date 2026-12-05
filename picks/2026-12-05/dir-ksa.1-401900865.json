@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 18)",
  "cuota": 1.69,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ksa.1",
   "evento": "401900865",
   "dia": "2026-12-05",
   "minuto": 18
- }
+ },
+ "marcador": "2-3 al descanso",
+ "detalle": "5 goles en la 1ª parte (min 5', 17', 30', 42', 45+2') · aviso en el min 18",
+ "liquidado": "2026-12-05T15:38:39.661Z",
+ "avisado": "2026-12-05T15:38:39.661Z"
 }
