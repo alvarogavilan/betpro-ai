@@ -30,15 +30,16 @@ jobs:
           d = json.load(open('d.json')); st = d.get('Stages', [])
           print('competiciones del día:', len(st), '· partidos:', sum(len(s.get('Events', [])) for s in st))
           print('países:', len(set(s.get('Cnm') for s in st)))
+          print('LISTA:', ' ; '.join(sorted(f"{s.get('Cnm')}: {s.get('Snm')} ({len(s.get('Events', []))})" for s in st)))
           for s in st:
               if os.environ['P'].lower() in (s.get('Cnm', '') + s.get('Snm', '')).lower():
                   print(s.get('Cnm'), '|', s.get('Snm'), '|', s.get('CompN'), '|', len(s.get('Events', [])), 'partidos')
                   for e in s.get('Events', [])[:3]:
                       print('   ', e.get('Eid'), e.get('T1', [{}])[0].get('Nm'), e.get('Tr1'), '-', e.get('Tr2'), e.get('T2', [{}])[0].get('Nm'), 'descanso', e.get('Trh1'), e.get('Trh2'), e.get('Eps'))
-          ej = next((e['Eid'] for s in st if os.environ['P'].lower() in s.get('Cnm', '').lower() for e in s.get('Events', []) if e.get('Tr1')), None)
+          ej = next((e['Eid'] for s in st if os.environ['P'].lower() in s.get('Cnm', '').lower() for e in s.get('Events', []) if e.get('Tr1')), None) or next((e['Eid'] for s in st for e in s.get('Events', []) if e.get('Tr1')), None)
           open('eid', 'w').write(str(ej or ''))
           PY
           E=$(cat eid); echo "partido de ejemplo: $E"
-          for p in "scoreboard/soccer/$E?MD=1" "incidents/soccer/$E?MD=1"; do
+          for p in "scoreboard/soccer/$E?MD=1" "incidents/soccer/$E?MD=1" "scoreboard/soccer/$E" "../v1/api/app/scoreboard/soccer/$E"; do
             echo "== $p"; curl -s -m 60 "$B/$p" | head -c 1500; echo
           done
