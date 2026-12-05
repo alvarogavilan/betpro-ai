@@ -48,3 +48,9 @@ test('directo: no avisa hasta que el marcador de 2 goles aguanta 3 minutos (gole
   assert.equal(confirmados([p], v, t0 + 150_000, 180).length, 0, 'vuelve el 1-1: cuenta desde cero');
   assert.equal(confirmados([p], v, t0 + 340_000, 180).length, 1, 'tras 3 minutos estable: avisa');
 });
+
+test('beneficio usa la cuota tomada de verdad si está apuntada', async () => {
+  const { beneficio } = await import('../src/liquidador.mjs');
+  assert.equal(Math.round(beneficio({ estado: 'ganada', importe: 100, cuota: 2.05, cuotaTomada: 2.36 })), 136);
+  assert.equal(Math.round(beneficio({ estado: 'ganada', importe: 100, cuota: 2.05 })), 105);
+});
