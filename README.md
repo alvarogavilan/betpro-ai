@@ -1,20 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 16:31 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 16:53 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 21 | 12 | 9 | 2100 € | +199,00 € | 9,5 % |
-| directo | 21 | 12 | 9 | 2100 € | +199,00 € | 9,5 % |
-| 2026-12 | 21 | 12 | 9 | 2100 € | +199,00 € | 9,5 % |
+| **Total** | 23 | 12 | 11 | 2300 € | −1,00 € | -0,0 % |
+| directo | 22 | 12 | 10 | 2200 € | +99,00 € | 4,5 % |
+| empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
+| 2026-12 | 23 | 12 | 11 | 2300 € | −1,00 € | -0,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | directo | Mamelodi Sundowns – Polokwane City FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 17) | 1,90 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Mamelodi Sundowns – Polokwane City FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 17) | 1,90 | 100 € | ❌ 2-0 al descanso | −100,00 € |
 | 2026-12-05 | directo | C.D. Nacional – Benfica | Más de 2,5 goles en la 1ª parte (iba 0-2, min 22) | 1,92 | 100 € | ❌ 0-2 al descanso | −100,00 € |
 | 2026-12-05 | directo | Wolverhampton Wanderers – Southampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 100 € | ❌ 2-0 al descanso | −100,00 € |
 | 2026-12-05 | directo | Exeter City – Stevenage | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,16 | 100 € | ✅ 2-1 al descanso | +116,00 € |
@@ -33,7 +34,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-04 | directo | MVV Maastricht – FC Dordrecht | Más de 2,5 goles en la 1ª parte (iba 0-2, min 17) | 1,80 | 100 € | ❌ 0-2 al descanso | −100,00 € |
 | 2026-12-04 | directo | Boulogne – Pau | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,81 | 100 € | ✅ 3-2 al descanso | +81,00 € |
 | 2026-12-04 | directo | SC Rheindorf Altach – RB Salzburg | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,92 | 100 € | ✅ 1-4 al descanso | +92,00 € |
-| 2026-12-04 | empate | Stoke – QPR | Empate (X) | 3,22 | 100 € | ⏳  |  |
+| 2026-12-04 | empate | Stoke – QPR | Empate (X) | 3,22 | 100 € | ❌ 1-0 | −100,00 € |
 | 2026-12-04 | directo | Al Ahli – Al Faisaly | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,10 | 100 € | ❌ 2-0 al descanso | −100,00 € |
 | 2026-12-04 | directo | Al Khaleej – Al Ittihad | Más de 2,5 goles en la 1ª parte (iba 1-1, min 19) | 1,77 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-03 | directo | Rubio Ñú – Cerro Porteño | Más de 2,5 goles en la 1ª parte (iba 0-2, min 24) | 2,05 | 100 € | ✅ 1-2 al descanso | +105,00 € |

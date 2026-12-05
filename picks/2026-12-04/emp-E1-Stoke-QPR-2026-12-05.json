@@ -7,10 +7,14 @@
  "seleccion": "Empate (X)",
  "cuota": 3.22,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "div": "E1",
   "local": "Stoke",
   "visitante": "QPR"
- }
+ },
+ "marcador": "1-0",
+ "detalle": "ganó el local",
+ "liquidado": "2026-12-05T16:53:13.625Z",
+ "avisado": "2026-12-05T16:53:13.625Z"
 }
