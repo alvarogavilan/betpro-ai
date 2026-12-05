@@ -51,7 +51,7 @@ export function cuotaMinima(min, goleadora, liga, dif) {
   const off = (tablaDirecto().desplazamiento?.[liga] || 0) + (VIVO[liga] || 0) + est, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
   // ligas con historia solo de ESPN (Sudamérica, MLS, copas…): la prueba a ciegas (entreno 2023-25, prueba 2026, 493 casos)
   // da ≈ 0 % a la cuota mínima justa, sin el +4 % de las ligas europeas: se pide un 5 % más para recuperar ese colchón
-  const colchon = tablaDirecto().ligas?.[liga]?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
+  const fl = tablaDirecto().ligas?.[liga], colchon = fl?.menor ? (tablaDirecto().colchon_menor || 1.10) : fl?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
   return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * colchon * 100) / 100;
 }
 /** Desde qué minuto se avisa. Revisión del 5/12 (scripts/comite/fiera/unders_1t.py, 245 ligas minuto a minuto, 2022-2026):
