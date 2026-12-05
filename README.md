@@ -1,14 +1,14 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 15:38 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 15:49 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 14 | 8 | 6 | 1400 € | +143,00 € | 10,2 % |
-| directo | 14 | 8 | 6 | 1400 € | +143,00 € | 10,2 % |
-| 2026-12 | 14 | 8 | 6 | 1400 € | +143,00 € | 10,2 % |
+| **Total** | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
+| directo | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
+| 2026-12 | 16 | 9 | 7 | 1600 € | +126,00 € | 7,9 % |
 
 ## Picks
 
@@ -18,8 +18,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-05 | directo | Exeter City – Stevenage | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,16 | 100 € | ⏳  |  |
 | 2026-12-05 | directo | York City – Carlisle United | Más de 2,5 goles en la 1ª parte (iba 2-0, min 19) | 1,75 | 100 € | ⏳  |  |
 | 2026-12-05 | directo | Queen's Park – Arbroath | Más de 2,5 goles en la 1ª parte (iba 0-2, min 19) | 1,82 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | Aldershot Town – Forest Green Rovers | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,83 | 100 € | ⏳  |  |
-| 2026-12-05 | directo | Aalesund – Bodo/Glimt | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,77 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Aldershot Town – Forest Green Rovers | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,83 | 100 € | ✅ 2-2 al descanso | +83,00 € |
+| 2026-12-05 | directo | Aalesund – Bodo/Glimt | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,77 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Al Riyadh – Al Hazem | Más de 2,5 goles en la 1ª parte (iba 0-2, min 18) | 1,69 | 100 € | ✅ 2-3 al descanso | +69,00 € |
 | 2026-12-05 | directo | 1. FC Union Berlin – Hamburg SV | Más de 2,5 goles en la 1ª parte (iba 1-1, min 21) | 1,88 | 100 € | ❌ 1-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | RB Leipzig – Mainz | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,79 | 100 € | ❌ 1-1 al descanso | −100,00 € |
