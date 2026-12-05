@@ -28,10 +28,12 @@ test('directo: aviso solo con 2 goles, 1ª parte y minuto 17-26, una vez', () =>
   const c = candidatos(ps); assert.equal(c.length, 1);
   assert.equal(cuotaMinima(20, false), 1.85); assert.equal(cuotaMinima(21, false), 1.89); assert.equal(cuotaMinima(30, false), null);
   assert.equal(cuotaMinima(20, false, 'ned.1'), 1.94, 'Eredivisie: liga algo menos goleadora, pide más'); assert.ok(cuotaMinima(20, false, 'swe.1') < 1.85);
-  assert.match(textoAviso(c[0], 400), /≥ 1,94/); assert.match(textoAviso(c[0], 400), /3 €/);
+  assert.match(textoAviso(c[0], 400), /≥ 2,02/); assert.match(textoAviso(c[0], 400), /3 €/);
   assert.equal(candidatos(ps, { [c[0].id]: 1 }).length, 0);
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'uru.1')]).length, 0, 'Uruguay: sin historia suficiente (ESPN sin minutos hasta 2026), no se avisa');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'par.1')]).length, 1, 'Paraguay ya tiene historia propia (ESPN)');
+  assert.ok(cuotaMinima(20, false, undefined, 2) < 1.85 && cuotaMinima(20, false, undefined, 0) > 1.85, '2-0 pide menos cuota que 1-1');
+  assert.ok(cuotaMinima(20, false, 'eng.1', -2) < cuotaMinima(20, false, 'eng.1', 0), '0-2 igual que 2-0');
   assert.ok(cuotaMinima(24, false, 'par.1') > cuotaMinima(24, false), 'Paraguay convierte menos: pide más cuota');
   assert.ok(cuotaMinima(20, false, 'usa.1') >= 1.80, 'liga de ESPN: colchón del 5 % aunque sea goleadora');
   assert.equal(candidatos([enJuego(ev(24, 0, 2), 'bra.1')]).length, 1);
