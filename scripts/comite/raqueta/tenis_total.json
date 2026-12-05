@@ -1,0 +1,1216 @@
+{
+ "familias": {
+  "tenis todo|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 910,
+    "roi": 7.15,
+    "z": 2.3,
+    "cuota": 1.87,
+    "acierto": 59.7,
+    "dias_verdes": 56.0,
+    "dias": 452,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 6508
+   },
+   "ciego": {
+    "n": 1058,
+    "roi": 0.98,
+    "z": 0.33,
+    "cuota": 1.96,
+    "acierto": 53.6,
+    "dias_verdes": 51.8,
+    "dias": 550,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 1039
+   }
+  },
+  "tenis todo|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 1201,
+    "roi": 6.64,
+    "z": 2.64,
+    "cuota": 1.77,
+    "acierto": 62.9,
+    "dias_verdes": 57.7,
+    "dias": 506,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 7969
+   },
+   "ciego": {
+    "n": 3378,
+    "roi": 1.19,
+    "z": 0.8,
+    "cuota": 1.75,
+    "acierto": 60.5,
+    "dias_verdes": 52.8,
+    "dias": 919,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 4020
+   }
+  },
+  "tenis todo|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 660,
+    "roi": 8.08,
+    "z": 2.0,
+    "cuota": 2.08,
+    "acierto": 53.9,
+    "dias_verdes": 54.7,
+    "dias": 406,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 5333
+   },
+   "ciego": {
+    "n": 1687,
+    "roi": -1.19,
+    "z": -0.48,
+    "cuota": 2.04,
+    "acierto": 49.8,
+    "dias_verdes": 49.7,
+    "dias": 662,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -2013
+   }
+  },
+  "ATP|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 503,
+    "roi": 4.89,
+    "z": 1.18,
+    "cuota": 1.86,
+    "acierto": 59.0,
+    "dias_verdes": 56.2,
+    "dias": 249,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2458
+   },
+   "ciego": {
+    "n": 746,
+    "roi": -0.87,
+    "z": -0.24,
+    "cuota": 1.98,
+    "acierto": 52.1,
+    "dias_verdes": 50.9,
+    "dias": 391,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -652
+   }
+  },
+  "ATP|jugador|M1": {
+   "umbral": 0.04,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 270,
+    "roi": 12.3,
+    "z": 2.18,
+    "cuota": 1.85,
+    "acierto": 62.2,
+    "dias_verdes": 59.5,
+    "dias": 168,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 3320
+   },
+   "ciego": {
+    "n": 459,
+    "roi": 8.82,
+    "z": 1.93,
+    "cuota": 1.94,
+    "acierto": 57.3,
+    "dias_verdes": 54.0,
+    "dias": 302,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 4049
+   }
+  },
+  "ATP|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 347,
+    "roi": 8.0,
+    "z": 1.43,
+    "cuota": 2.08,
+    "acierto": 53.9,
+    "dias_verdes": 53.8,
+    "dias": 210,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2776
+   },
+   "ciego": {
+    "n": 514,
+    "roi": -1.14,
+    "z": -0.24,
+    "cuota": 2.18,
+    "acierto": 46.1,
+    "dias_verdes": 50.6,
+    "dias": 346,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -584
+   }
+  },
+  "WTA|jugador|M0": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 319,
+    "roi": 17.14,
+    "z": 2.3,
+    "cuota": 2.71,
+    "acierto": 47.0,
+    "dias_verdes": 51.2,
+    "dias": 166,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 5468
+   },
+   "ciego": {
+    "n": 244,
+    "roi": -0.19,
+    "z": -0.02,
+    "cuota": 2.83,
+    "acierto": 37.7,
+    "dias_verdes": 44.1,
+    "dias": 127,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": -47
+   }
+  },
+  "WTA|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 562,
+    "roi": 7.66,
+    "z": 2.07,
+    "cuota": 1.78,
+    "acierto": 63.2,
+    "dias_verdes": 58.3,
+    "dias": 228,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 4303
+   },
+   "ciego": {
+    "n": 2381,
+    "roi": -0.12,
+    "z": -0.07,
+    "cuota": 1.71,
+    "acierto": 61.3,
+    "dias_verdes": 52.4,
+    "dias": 538,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -287
+   }
+  },
+  "WTA|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 313,
+    "roi": 8.17,
+    "z": 1.39,
+    "cuota": 2.08,
+    "acierto": 54.0,
+    "dias_verdes": 55.6,
+    "dias": 196,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2557
+   },
+   "ciego": {
+    "n": 1173,
+    "roi": -1.22,
+    "z": -0.42,
+    "cuota": 1.97,
+    "acierto": 51.4,
+    "dias_verdes": 48.4,
+    "dias": 395,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -1429
+   }
+  },
+  "ATP Hard|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 102,
+    "roi": 0.32,
+    "z": 0.05,
+    "cuota": 1.37,
+    "acierto": 74.5,
+    "dias_verdes": 68.5,
+    "dias": 73,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 33
+   },
+   "ciego": {
+    "n": 74,
+    "roi": 0.92,
+    "z": 0.13,
+    "cuota": 1.39,
+    "acierto": 73.0,
+    "dias_verdes": 68.3,
+    "dias": 60,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 68
+   }
+  },
+  "ATP Hard|jugador|M1": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 89,
+    "roi": 22.98,
+    "z": 1.77,
+    "cuota": 2.34,
+    "acierto": 55.1,
+    "dias_verdes": 54.8,
+    "dias": 73,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2045
+   },
+   "ciego": {
+    "n": 185,
+    "roi": 15.77,
+    "z": 1.69,
+    "cuota": 2.52,
+    "acierto": 49.2,
+    "dias_verdes": 49.0,
+    "dias": 145,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 2917
+   }
+  },
+  "ATP Hard|jugador|M2": {
+   "umbral": 0.1,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 149,
+    "roi": 19.89,
+    "z": 1.57,
+    "cuota": 3.07,
+    "acierto": 42.3,
+    "dias_verdes": 46.3,
+    "dias": 108,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2963
+   },
+   "ciego": {
+    "n": 252,
+    "roi": 1.77,
+    "z": 0.18,
+    "cuota": 3.32,
+    "acierto": 34.9,
+    "dias_verdes": 40.2,
+    "dias": 189,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": 446
+   }
+  },
+  "WTA Hard|jugador|M0": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 96,
+    "roi": 22.78,
+    "z": 2.2,
+    "cuota": 2.04,
+    "acierto": 61.5,
+    "dias_verdes": 59.1,
+    "dias": 66,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2187
+   },
+   "ciego": {
+    "n": 51,
+    "roi": -12.24,
+    "z": -0.85,
+    "cuota": 2.12,
+    "acierto": 43.1,
+    "dias_verdes": 43.6,
+    "dias": 39,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -624
+   }
+  },
+  "WTA Hard|jugador|M1": {
+   "umbral": 0.0,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 873,
+    "roi": 7.4,
+    "z": 2.11,
+    "cuota": 2.02,
+    "acierto": 60.7,
+    "dias_verdes": 54.7,
+    "dias": 172,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 6456
+   },
+   "ciego": {
+    "n": 2525,
+    "roi": 0.45,
+    "z": 0.21,
+    "cuota": 2.11,
+    "acierto": 55.8,
+    "dias_verdes": 50.5,
+    "dias": 400,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 1129
+   }
+  },
+  "WTA Hard|jugador|M2": {
+   "umbral": 0.02,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 188,
+    "roi": 2.69,
+    "z": 0.63,
+    "cuota": 1.37,
+    "acierto": 76.1,
+    "dias_verdes": 63.7,
+    "dias": 91,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 506
+   },
+   "ciego": {
+    "n": 443,
+    "roi": -0.5,
+    "z": -0.17,
+    "cuota": 1.39,
+    "acierto": 72.2,
+    "dias_verdes": 60.1,
+    "dias": 218,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -224
+   }
+  },
+  "ATP Clay|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 139,
+    "roi": 12.11,
+    "z": 1.52,
+    "cuota": 1.88,
+    "acierto": 61.9,
+    "dias_verdes": 61.8,
+    "dias": 68,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 1683
+   },
+   "ciego": {
+    "n": 218,
+    "roi": -2.72,
+    "z": -0.41,
+    "cuota": 1.98,
+    "acierto": 51.4,
+    "dias_verdes": 47.1,
+    "dias": 119,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -593
+   }
+  },
+  "ATP Clay|jugador|M1": {
+   "umbral": 0.04,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 88,
+    "roi": 19.73,
+    "z": 1.93,
+    "cuota": 1.91,
+    "acierto": 63.6,
+    "dias_verdes": 61.8,
+    "dias": 55,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 1736
+   },
+   "ciego": {
+    "n": 144,
+    "roi": 4.68,
+    "z": 0.57,
+    "cuota": 1.95,
+    "acierto": 55.6,
+    "dias_verdes": 53.2,
+    "dias": 94,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": 674
+   }
+  },
+  "ATP Clay|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 103,
+    "roi": 7.41,
+    "z": 0.71,
+    "cuota": 2.11,
+    "acierto": 52.4,
+    "dias_verdes": 57.4,
+    "dias": 61,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 763
+   },
+   "ciego": {
+    "n": 150,
+    "roi": -6.01,
+    "z": -0.68,
+    "cuota": 2.17,
+    "acierto": 44.0,
+    "dias_verdes": 50.0,
+    "dias": 100,
+    "temporadas_verdes": "1/5",
+    "beneficio_100": -901
+   }
+  },
+  "WTA Clay|jugador|M0": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 107,
+    "roi": 22.05,
+    "z": 1.65,
+    "cuota": 2.75,
+    "acierto": 46.7,
+    "dias_verdes": 48.1,
+    "dias": 54,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2359
+   },
+   "ciego": {
+    "n": 80,
+    "roi": 6.49,
+    "z": 0.44,
+    "cuota": 2.76,
+    "acierto": 41.2,
+    "dias_verdes": 52.5,
+    "dias": 40,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 519
+   }
+  },
+  "WTA Clay|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 184,
+    "roi": 13.65,
+    "z": 2.04,
+    "cuota": 1.82,
+    "acierto": 64.1,
+    "dias_verdes": 61.8,
+    "dias": 76,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2512
+   },
+   "ciego": {
+    "n": 583,
+    "roi": -0.58,
+    "z": -0.16,
+    "cuota": 1.73,
+    "acierto": 60.0,
+    "dias_verdes": 53.1,
+    "dias": 143,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -336
+   }
+  },
+  "WTA Clay|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 109,
+    "roi": 16.54,
+    "z": 1.59,
+    "cuota": 2.14,
+    "acierto": 55.0,
+    "dias_verdes": 62.3,
+    "dias": 69,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 1803
+   },
+   "ciego": {
+    "n": 265,
+    "roi": 7.87,
+    "z": 1.25,
+    "cuota": 2.02,
+    "acierto": 54.0,
+    "dias_verdes": 57.0,
+    "dias": 100,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": 2086
+   }
+  },
+  "ATP Grass|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 95,
+    "roi": -5.82,
+    "z": -0.52,
+    "cuota": 2.41,
+    "acierto": 46.3,
+    "dias_verdes": 52.2,
+    "dias": 23,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -553
+   },
+   "ciego": {
+    "n": 160,
+    "roi": -3.94,
+    "z": -0.42,
+    "cuota": 2.42,
+    "acierto": 43.8,
+    "dias_verdes": 46.3,
+    "dias": 54,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -630
+   }
+  },
+  "ATP Grass|jugador|M1": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 160,
+    "roi": 7.21,
+    "z": 1.1,
+    "cuota": 1.67,
+    "acierto": 66.2,
+    "dias_verdes": 55.2,
+    "dias": 29,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 1154
+   },
+   "ciego": {
+    "n": 282,
+    "roi": -1.61,
+    "z": -0.31,
+    "cuota": 1.75,
+    "acierto": 59.2,
+    "dias_verdes": 45.0,
+    "dias": 80,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -453
+   }
+  },
+  "ATP Grass|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 86,
+    "roi": 3.57,
+    "z": 0.28,
+    "cuota": 2.59,
+    "acierto": 46.5,
+    "dias_verdes": 51.9,
+    "dias": 27,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 307
+   },
+   "ciego": {
+    "n": 108,
+    "roi": -14.5,
+    "z": -1.18,
+    "cuota": 2.9,
+    "acierto": 33.3,
+    "dias_verdes": 37.3,
+    "dias": 51,
+    "temporadas_verdes": "1/4",
+    "beneficio_100": -1566
+   }
+  },
+  "WTA Grass|jugador|M1": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 87,
+    "roi": 3.72,
+    "z": 0.46,
+    "cuota": 1.59,
+    "acierto": 69.0,
+    "dias_verdes": 48.0,
+    "dias": 25,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 324
+   },
+   "ciego": {
+    "n": 324,
+    "roi": 1.18,
+    "z": 0.25,
+    "cuota": 1.68,
+    "acierto": 63.0,
+    "dias_verdes": 55.4,
+    "dias": 56,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": 381
+   }
+  },
+  "WTA Grass|jugador|M2": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 131,
+    "roi": 7.6,
+    "z": 0.98,
+    "cuota": 1.78,
+    "acierto": 64.1,
+    "dias_verdes": 60.0,
+    "dias": 25,
+    "temporadas_verdes": "2/2",
+    "beneficio_100": 995
+   },
+   "ciego": {
+    "n": 368,
+    "roi": 6.61,
+    "z": 1.43,
+    "cuota": 1.78,
+    "acierto": 63.0,
+    "dias_verdes": 60.5,
+    "dias": 81,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": 2434
+   }
+  },
+  "ATP Grand Slam|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 189,
+    "roi": 0.54,
+    "z": 0.06,
+    "cuota": 2.74,
+    "acierto": 44.4,
+    "dias_verdes": 37.5,
+    "dias": 40,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 102
+   },
+   "ciego": {
+    "n": 282,
+    "roi": -5.24,
+    "z": -0.64,
+    "cuota": 3.17,
+    "acierto": 38.3,
+    "dias_verdes": 50.0,
+    "dias": 90,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": -1477
+   }
+  },
+  "ATP Grand Slam|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 66,
+    "roi": 15.85,
+    "z": 2.53,
+    "cuota": 1.37,
+    "acierto": 84.8,
+    "dias_verdes": 86.7,
+    "dias": 30,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 1046
+   },
+   "ciego": {
+    "n": 87,
+    "roi": 4.48,
+    "z": 0.72,
+    "cuota": 1.38,
+    "acierto": 77.0,
+    "dias_verdes": 70.0,
+    "dias": 50,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": 390
+   }
+  },
+  "ATP Grand Slam|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 69,
+    "roi": 16.91,
+    "z": 1.4,
+    "cuota": 1.97,
+    "acierto": 60.9,
+    "dias_verdes": 65.6,
+    "dias": 32,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 1167
+   },
+   "ciego": {
+    "n": 64,
+    "roi": 2.41,
+    "z": 0.18,
+    "cuota": 2.12,
+    "acierto": 50.0,
+    "dias_verdes": 52.4,
+    "dias": 42,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 154
+   }
+  },
+  "ATP favorito|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 164,
+    "roi": 2.11,
+    "z": 0.45,
+    "cuota": 1.38,
+    "acierto": 75.0,
+    "dias_verdes": 69.4,
+    "dias": 121,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 346
+   },
+   "ciego": {
+    "n": 129,
+    "roi": 1.84,
+    "z": 0.34,
+    "cuota": 1.39,
+    "acierto": 73.6,
+    "dias_verdes": 70.0,
+    "dias": 110,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 238
+   }
+  },
+  "ATP favorito|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 280,
+    "roi": 3.76,
+    "z": 1.03,
+    "cuota": 1.4,
+    "acierto": 75.0,
+    "dias_verdes": 67.2,
+    "dias": 174,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 1052
+   },
+   "ciego": {
+    "n": 298,
+    "roi": 0.79,
+    "z": 0.22,
+    "cuota": 1.4,
+    "acierto": 72.8,
+    "dias_verdes": 66.2,
+    "dias": 213,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 234
+   }
+  },
+  "ATP favorito|jugador|M2": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 439,
+    "roi": 6.07,
+    "z": 1.89,
+    "cuota": 1.47,
+    "acierto": 72.9,
+    "dias_verdes": 60.8,
+    "dias": 227,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2663
+   },
+   "ciego": {
+    "n": 518,
+    "roi": 3.14,
+    "z": 1.0,
+    "cuota": 1.52,
+    "acierto": 69.3,
+    "dias_verdes": 63.0,
+    "dias": 343,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 1628
+   }
+  },
+  "ATP no favorito|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 229,
+    "roi": 10.89,
+    "z": 1.46,
+    "cuota": 2.25,
+    "acierto": 49.3,
+    "dias_verdes": 55.4,
+    "dias": 157,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 2493
+   },
+   "ciego": {
+    "n": 418,
+    "roi": 0.52,
+    "z": 0.09,
+    "cuota": 2.26,
+    "acierto": 44.7,
+    "dias_verdes": 50.4,
+    "dias": 270,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 218
+   }
+  },
+  "ATP no favorito|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 211,
+    "roi": 10.63,
+    "z": 1.37,
+    "cuota": 2.24,
+    "acierto": 49.3,
+    "dias_verdes": 51.9,
+    "dias": 156,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2243
+   },
+   "ciego": {
+    "n": 409,
+    "roi": 7.64,
+    "z": 1.38,
+    "cuota": 2.23,
+    "acierto": 48.4,
+    "dias_verdes": 51.7,
+    "dias": 292,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": 3124
+   }
+  },
+  "ATP no favorito|jugador|M2": {
+   "umbral": 0.08,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 170,
+    "roi": 12.01,
+    "z": 1.36,
+    "cuota": 2.29,
+    "acierto": 48.8,
+    "dias_verdes": 53.4,
+    "dias": 131,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2042
+   },
+   "ciego": {
+    "n": 262,
+    "roi": -0.29,
+    "z": -0.04,
+    "cuota": 2.28,
+    "acierto": 43.9,
+    "dias_verdes": 49.3,
+    "dias": 209,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": -77
+   }
+  },
+  "WTA Grand Slam|jugador|M0": {
+   "umbral": 0.02,
+   "cuota_max": 7,
+   "elegir": {
+    "n": 122,
+    "roi": 16.38,
+    "z": 1.16,
+    "cuota": 3.36,
+    "acierto": 41.0,
+    "dias_verdes": 46.5,
+    "dias": 43,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 1998
+   },
+   "ciego": {
+    "n": 48,
+    "roi": -18.96,
+    "z": -0.95,
+    "cuota": 3.51,
+    "acierto": 29.2,
+    "dias_verdes": 33.3,
+    "dias": 18,
+    "temporadas_verdes": "0/2",
+    "beneficio_100": -910
+   }
+  },
+  "WTA Grand Slam|jugador|M1": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 70,
+    "roi": 9.6,
+    "z": 0.67,
+    "cuota": 2.41,
+    "acierto": 50.0,
+    "dias_verdes": 52.5,
+    "dias": 40,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 672
+   },
+   "ciego": {
+    "n": 358,
+    "roi": -3.61,
+    "z": -0.68,
+    "cuota": 2.05,
+    "acierto": 53.6,
+    "dias_verdes": 43.3,
+    "dias": 67,
+    "temporadas_verdes": "2/4",
+    "beneficio_100": -1291
+   }
+  },
+  "WTA Grand Slam|jugador|M2": {
+   "umbral": 0.06,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 132,
+    "roi": 4.97,
+    "z": 0.49,
+    "cuota": 2.35,
+    "acierto": 50.0,
+    "dias_verdes": 49.0,
+    "dias": 51,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 656
+   },
+   "ciego": {
+    "n": 271,
+    "roi": -2.68,
+    "z": -0.39,
+    "cuota": 2.37,
+    "acierto": 45.8,
+    "dias_verdes": 43.8,
+    "dias": 73,
+    "temporadas_verdes": "3/4",
+    "beneficio_100": -725
+   }
+  },
+  "WTA favorito|jugador|M0": {
+   "umbral": 0.0,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 213,
+    "roi": 2.97,
+    "z": 0.58,
+    "cuota": 1.57,
+    "acierto": 67.1,
+    "dias_verdes": 60.2,
+    "dias": 133,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 632
+   },
+   "ciego": {
+    "n": 161,
+    "roi": 3.19,
+    "z": 0.52,
+    "cuota": 1.6,
+    "acierto": 65.2,
+    "dias_verdes": 60.2,
+    "dias": 108,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 513
+   }
+  },
+  "WTA favorito|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 356,
+    "roi": 7.18,
+    "z": 1.93,
+    "cuota": 1.53,
+    "acierto": 71.3,
+    "dias_verdes": 67.6,
+    "dias": 185,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 2556
+   },
+   "ciego": {
+    "n": 1765,
+    "roi": -1.15,
+    "z": -0.66,
+    "cuota": 1.52,
+    "acierto": 66.6,
+    "dias_verdes": 53.4,
+    "dias": 485,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -2024
+   }
+  },
+  "WTA favorito|jugador|M2": {
+   "umbral": 0.02,
+   "cuota_max": 1.6,
+   "elegir": {
+    "n": 314,
+    "roi": -0.34,
+    "z": -0.1,
+    "cuota": 1.36,
+    "acierto": 73.6,
+    "dias_verdes": 61.2,
+    "dias": 165,
+    "temporadas_verdes": "1/3",
+    "beneficio_100": -108
+   },
+   "ciego": {
+    "n": 744,
+    "roi": -1.05,
+    "z": -0.46,
+    "cuota": 1.39,
+    "acierto": 72.0,
+    "dias_verdes": 58.1,
+    "dias": 358,
+    "temporadas_verdes": "2/5",
+    "beneficio_100": -780
+   }
+  },
+  "WTA no favorito|jugador|M0": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 270,
+    "roi": 19.89,
+    "z": 2.33,
+    "cuota": 2.9,
+    "acierto": 44.1,
+    "dias_verdes": 50.0,
+    "dias": 158,
+    "temporadas_verdes": "3/3",
+    "beneficio_100": 5369
+   },
+   "ciego": {
+    "n": 221,
+    "roi": 1.0,
+    "z": 0.11,
+    "cuota": 2.94,
+    "acierto": 36.2,
+    "dias_verdes": 45.0,
+    "dias": 120,
+    "temporadas_verdes": "1/2",
+    "beneficio_100": 220
+   }
+  },
+  "WTA no favorito|jugador|M1": {
+   "umbral": 0.02,
+   "cuota_max": 4,
+   "elegir": {
+    "n": 375,
+    "roi": 8.26,
+    "z": 1.24,
+    "cuota": 2.65,
+    "acierto": 42.9,
+    "dias_verdes": 51.3,
+    "dias": 193,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 3099
+   },
+   "ciego": {
+    "n": 1322,
+    "roi": 1.04,
+    "z": 0.29,
+    "cuota": 2.71,
+    "acierto": 38.9,
+    "dias_verdes": 48.3,
+    "dias": 447,
+    "temporadas_verdes": "3/5",
+    "beneficio_100": 1374
+   }
+  },
+  "WTA no favorito|jugador|M2": {
+   "umbral": 0.02,
+   "cuota_max": 2.5,
+   "elegir": {
+    "n": 453,
+    "roi": 7.56,
+    "z": 1.43,
+    "cuota": 2.26,
+    "acierto": 47.9,
+    "dias_verdes": 58.5,
+    "dias": 234,
+    "temporadas_verdes": "2/3",
+    "beneficio_100": 3426
+   },
+   "ciego": {
+    "n": 897,
+    "roi": 3.4,
+    "z": 0.91,
+    "cuota": 2.26,
+    "acierto": 46.0,
+    "dias_verdes": 54.6,
+    "dias": 452,
+    "temporadas_verdes": "4/5",
+    "beneficio_100": 3049
+   }
+  }
+ },
+ "aprueban": {},
+ "log": [
+  "cuotas por circuito y año:\nTour   ATP   WTA\nDate            \n2012    74    37\n2013  2483  2377\n2014  2437  2331\n2015  2522  2411\n2016  2525  2429\n2017  2525  2412\n2018  2558  2391\n2019  2500  2327\n2020  1232  1028\n2021  2389  2319\n2022  2538  2241\n2023  2612  1727\n2024  2627    54\n2025  2481  2687\n2026   698  2624",
+  "ATP: Sackmann 304131 partidos 1990-12-31..2026-06-01",
+  "WTA: Sackmann 459428 partidos 1990-12-31..2026-06-02",
+  "partidos con cuotas: 61438 · con rasgos ATP 28786 WTA 24230",
+  "  tenis temporada 2015: entreno 9616 · prueba 4930",
+  "  tenis temporada 2016: entreno 14546 · prueba 4951",
+  "  tenis temporada 2017: entreno 19497 · prueba 4937",
+  "  tenis temporada 2018: entreno 24434 · prueba 4949",
+  "  tenis temporada 2019: entreno 29383 · prueba 4827",
+  "  tenis temporada 2020: entreno 34210 · prueba 2256",
+  "  tenis temporada 2021: entreno 36466 · prueba 4703",
+  "  tenis temporada 2022: entreno 41169 · prueba 4779",
+  "  tenis temporada 2023: entreno 45948 · prueba 4338",
+  "  tenis temporada 2024: entreno 50286 · prueba 2680",
+  "  tenis temporada 2025: entreno 52966 · prueba 5165",
+  "  tenis temporada 2026: entreno 58131 · prueba 3307",
+  "\n=== Todo junto (ATP + WTA) ===",
+  "  tenis todo|jugador|M0              EV≥0.00 cuota≤2.5  elegir +7.2% z +2.30 n=910 → CIEGO +1.0% z +0.33 n=1058 días verdes 51.8% temp. 4/5",
+  "  tenis todo|jugador|M1              EV≥0.02 cuota≤2.5  elegir +6.6% z +2.64 n=1201 → CIEGO +1.2% z +0.80 n=3378 días verdes 52.8% temp. 3/5",
+  "  tenis todo|jugador|M2              EV≥0.06 cuota≤2.5  elegir +8.1% z +2.00 n=660 → CIEGO -1.2% z -0.48 n=1687 días verdes 49.7% temp. 1/5",
+  "\n=== ATP ===",
+  "  ATP|jugador|M0                     EV≥0.00 cuota≤2.5  elegir +4.9% z +1.18 n=503 → CIEGO -0.9% z -0.24 n=746 días verdes 50.9% temp. 3/5",
+  "  ATP|jugador|M1                     EV≥0.04 cuota≤2.5  elegir +12.3% z +2.18 n=270 → CIEGO +8.8% z +1.93 n=459 días verdes 54.0% temp. 4/5",
+  "  ATP|jugador|M2                     EV≥0.06 cuota≤2.5  elegir +8.0% z +1.43 n=347 → CIEGO -1.1% z -0.24 n=514 días verdes 50.6% temp. 1/5",
+  "\n=== WTA ===",
+  "  WTA|jugador|M0                     EV≥0.02 cuota≤4    elegir +17.1% z +2.30 n=319 → CIEGO -0.2% z -0.02 n=244 días verdes 44.1% temp. 1/2",
+  "  WTA|jugador|M1                     EV≥0.02 cuota≤2.5  elegir +7.7% z +2.07 n=562 → CIEGO -0.1% z -0.07 n=2381 días verdes 52.4% temp. 2/5",
+  "  WTA|jugador|M2                     EV≥0.06 cuota≤2.5  elegir +8.2% z +1.39 n=313 → CIEGO -1.2% z -0.42 n=1173 días verdes 48.4% temp. 1/5",
+  "  ATP Hard|jugador|M0                EV≥0.00 cuota≤1.6  elegir +0.3% z +0.05 n=102 → CIEGO +0.9% z +0.13 n=74 días verdes 68.3% temp. 3/5",
+  "  ATP Hard|jugador|M1                EV≥0.06 cuota≤4    elegir +23.0% z +1.77 n=89 → CIEGO +15.8% z +1.69 n=185 días verdes 49.0% temp. 4/5",
+  "  ATP Hard|jugador|M2                EV≥0.10 cuota≤7    elegir +19.9% z +1.57 n=149 → CIEGO +1.8% z +0.18 n=252 días verdes 40.2% temp. 1/5",
+  "  WTA Hard|jugador|M0                EV≥0.02 cuota≤2.5  elegir +22.8% z +2.20 n=96 → CIEGO -12.2% z -0.85 n=51 días verdes 43.6% temp. 0/2",
+  "  WTA Hard|jugador|M1                EV≥0.00 cuota≤7    elegir +7.4% z +2.11 n=873 → CIEGO +0.5% z +0.21 n=2525 días verdes 50.5% temp. 4/5",
+  "  WTA Hard|jugador|M2                EV≥0.02 cuota≤1.6  elegir +2.7% z +0.63 n=188 → CIEGO -0.5% z -0.17 n=443 días verdes 60.1% temp. 2/5",
+  "  ATP Clay|jugador|M0                EV≥0.00 cuota≤2.5  elegir +12.1% z +1.52 n=139 → CIEGO -2.7% z -0.41 n=218 días verdes 47.1% temp. 2/4",
+  "  ATP Clay|jugador|M1                EV≥0.04 cuota≤2.5  elegir +19.7% z +1.93 n=88 → CIEGO +4.7% z +0.57 n=144 días verdes 53.2% temp. 2/4",
+  "  ATP Clay|jugador|M2                EV≥0.06 cuota≤2.5  elegir +7.4% z +0.71 n=103 → CIEGO -6.0% z -0.68 n=150 días verdes 50.0% temp. 1/5",
+  "  WTA Clay|jugador|M0                EV≥0.02 cuota≤4    elegir +22.1% z +1.65 n=107 → CIEGO +6.5% z +0.44 n=80 días verdes 52.5% temp. 2/2",
+  "  WTA Clay|jugador|M1                EV≥0.02 cuota≤2.5  elegir +13.7% z +2.04 n=184 → CIEGO -0.6% z -0.16 n=583 días verdes 53.1% temp. 2/4",
+  "  WTA Clay|jugador|M2                EV≥0.06 cuota≤2.5  elegir +16.5% z +1.59 n=109 → CIEGO +7.9% z +1.25 n=265 días verdes 57.0% temp. 2/4",
+  "  ATP Grass|jugador|M0               EV≥0.00 cuota≤4    elegir -5.8% z -0.52 n=95 → CIEGO -3.9% z -0.42 n=160 días verdes 46.3% temp. 2/4",
+  "  ATP Grass|jugador|M1               EV≥0.00 cuota≤2.5  elegir +7.2% z +1.10 n=160 → CIEGO -1.6% z -0.31 n=282 días verdes 45.0% temp. 1/4",
+  "  ATP Grass|jugador|M2               EV≥0.06 cuota≤7    elegir +3.6% z +0.28 n=86 → CIEGO -14.5% z -1.18 n=108 días verdes 37.3% temp. 1/4",
+  "  WTA Grass|jugador|M1               EV≥0.00 cuota≤2.5  elegir +3.7% z +0.46 n=87 → CIEGO +1.2% z +0.25 n=324 días verdes 55.4% temp. 3/4",
+  "  WTA Grass|jugador|M2               EV≥0.00 cuota≤2.5  elegir +7.6% z +0.98 n=131 → CIEGO +6.6% z +1.43 n=368 días verdes 60.5% temp. 3/4",
+  "  ATP Grand Slam|jugador|M0          EV≥0.00 cuota≤7    elegir +0.5% z +0.06 n=189 → CIEGO -5.2% z -0.64 n=282 días verdes 50.0% temp. 3/5",
+  "  ATP Grand Slam|jugador|M1          EV≥0.02 cuota≤1.6  elegir +15.8% z +2.53 n=66 → CIEGO +4.5% z +0.72 n=87 días verdes 70.0% temp. 2/4",
+  "  ATP Grand Slam|jugador|M2          EV≥0.06 cuota≤2.5  elegir +16.9% z +1.40 n=69 → CIEGO +2.4% z +0.18 n=64 días verdes 52.4% temp. 3/5",
+  "  ATP favorito|jugador|M0            EV≥0.00 cuota≤1.6  elegir +2.1% z +0.45 n=164 → CIEGO +1.8% z +0.34 n=129 días verdes 70.0% temp. 3/5",
+  "  ATP favorito|jugador|M1            EV≥0.02 cuota≤1.6  elegir +3.8% z +1.03 n=280 → CIEGO +0.8% z +0.22 n=298 días verdes 66.2% temp. 3/5",
+  "  ATP favorito|jugador|M2            EV≥0.02 cuota≤2.5  elegir +6.1% z +1.89 n=439 → CIEGO +3.1% z +1.00 n=518 días verdes 63.0% temp. 3/5",
+  "  ATP no favorito|jugador|M0         EV≥0.00 cuota≤2.5  elegir +10.9% z +1.46 n=229 → CIEGO +0.5% z +0.09 n=418 días verdes 50.4% temp. 4/5",
+  "  ATP no favorito|jugador|M1         EV≥0.02 cuota≤2.5  elegir +10.6% z +1.37 n=211 → CIEGO +7.6% z +1.38 n=409 días verdes 51.7% temp. 2/5",
+  "  ATP no favorito|jugador|M2         EV≥0.08 cuota≤2.5  elegir +12.0% z +1.36 n=170 → CIEGO -0.3% z -0.04 n=262 días verdes 49.3% temp. 4/5",
+  "  WTA Grand Slam|jugador|M0          EV≥0.02 cuota≤7    elegir +16.4% z +1.16 n=122 → CIEGO -19.0% z -0.95 n=48 días verdes 33.3% temp. 0/2",
+  "  WTA Grand Slam|jugador|M1          EV≥0.06 cuota≤4    elegir +9.6% z +0.67 n=70 → CIEGO -3.6% z -0.68 n=358 días verdes 43.3% temp. 2/4",
+  "  WTA Grand Slam|jugador|M2          EV≥0.06 cuota≤4    elegir +5.0% z +0.49 n=132 → CIEGO -2.7% z -0.39 n=271 días verdes 43.8% temp. 3/4",
+  "  WTA favorito|jugador|M0            EV≥0.00 cuota≤2.5  elegir +3.0% z +0.58 n=213 → CIEGO +3.2% z +0.52 n=161 días verdes 60.2% temp. 1/2",
+  "  WTA favorito|jugador|M1            EV≥0.02 cuota≤2.5  elegir +7.2% z +1.93 n=356 → CIEGO -1.1% z -0.66 n=1765 días verdes 53.4% temp. 2/5",
+  "  WTA favorito|jugador|M2            EV≥0.02 cuota≤1.6  elegir -0.3% z -0.10 n=314 → CIEGO -1.1% z -0.46 n=744 días verdes 58.1% temp. 2/5",
+  "  WTA no favorito|jugador|M0         EV≥0.02 cuota≤4    elegir +19.9% z +2.33 n=270 → CIEGO +1.0% z +0.11 n=221 días verdes 45.0% temp. 1/2",
+  "  WTA no favorito|jugador|M1         EV≥0.02 cuota≤4    elegir +8.3% z +1.24 n=375 → CIEGO +1.0% z +0.29 n=1322 días verdes 48.3% temp. 3/5",
+  "  WTA no favorito|jugador|M2         EV≥0.02 cuota≤2.5  elegir +7.6% z +1.43 n=453 → CIEGO +3.4% z +0.91 n=897 días verdes 54.6% temp. 4/5",
+  "\nAPRUEBAN (ciego z≥2, elegir z≥1,5, mayoría de temporadas verdes): ninguna",
+  "combinaciones examinadas: 44 · z que exigiría Bonferroni al 5 %: 3.05"
+ ]
+}

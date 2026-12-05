@@ -1,0 +1,74 @@
+cuotas por circuito y año:
+Tour   ATP   WTA
+Date            
+2012    74    37
+2013  2483  2377
+2014  2437  2331
+2015  2522  2411
+2016  2525  2429
+2017  2525  2412
+2018  2558  2391
+2019  2500  2327
+2020  1232  1028
+2021  2389  2319
+2022  2538  2241
+2023  2612  1727
+2024  2627    54
+2025  2481  2687
+2026   698  2624
+ATP: Sackmann 304131 partidos 1990-12-31..2026-06-01
+WTA: Sackmann 459428 partidos 1990-12-31..2026-06-02
+partidos con cuotas: 61438 · con rasgos ATP 28786 WTA 24230
+
+=== Todo junto (ATP + WTA) ===
+  tenis todo|jugador|M0              EV≥0.00 cuota≤2.5  elegir +7.2% z +2.30 n=910 → CIEGO +1.0% z +0.33 n=1058 días verdes 51.8% temp. 4/5
+  tenis todo|jugador|M1              EV≥0.02 cuota≤2.5  elegir +6.6% z +2.64 n=1201 → CIEGO +1.2% z +0.80 n=3378 días verdes 52.8% temp. 3/5
+  tenis todo|jugador|M2              EV≥0.06 cuota≤2.5  elegir +8.1% z +2.00 n=660 → CIEGO -1.2% z -0.48 n=1687 días verdes 49.7% temp. 1/5
+
+=== ATP ===
+  ATP|jugador|M0                     EV≥0.00 cuota≤2.5  elegir +4.9% z +1.18 n=503 → CIEGO -0.9% z -0.24 n=746 días verdes 50.9% temp. 3/5
+  ATP|jugador|M1                     EV≥0.04 cuota≤2.5  elegir +12.3% z +2.18 n=270 → CIEGO +8.8% z +1.93 n=459 días verdes 54.0% temp. 4/5
+  ATP|jugador|M2                     EV≥0.06 cuota≤2.5  elegir +8.0% z +1.43 n=347 → CIEGO -1.1% z -0.24 n=514 días verdes 50.6% temp. 1/5
+
+=== WTA ===
+  WTA|jugador|M0                     EV≥0.02 cuota≤4    elegir +17.1% z +2.30 n=319 → CIEGO -0.2% z -0.02 n=244 días verdes 44.1% temp. 1/2
+  WTA|jugador|M1                     EV≥0.02 cuota≤2.5  elegir +7.7% z +2.07 n=562 → CIEGO -0.1% z -0.07 n=2381 días verdes 52.4% temp. 2/5
+  WTA|jugador|M2                     EV≥0.06 cuota≤2.5  elegir +8.2% z +1.39 n=313 → CIEGO -1.2% z -0.42 n=1173 días verdes 48.4% temp. 1/5
+  ATP Hard|jugador|M0                EV≥0.00 cuota≤1.6  elegir +0.3% z +0.05 n=102 → CIEGO +0.9% z +0.13 n=74 días verdes 68.3% temp. 3/5
+  ATP Hard|jugador|M1                EV≥0.06 cuota≤4    elegir +23.0% z +1.77 n=89 → CIEGO +15.8% z +1.69 n=185 días verdes 49.0% temp. 4/5
+  ATP Hard|jugador|M2                EV≥0.10 cuota≤7    elegir +19.9% z +1.57 n=149 → CIEGO +1.8% z +0.18 n=252 días verdes 40.2% temp. 1/5
+  WTA Hard|jugador|M0                EV≥0.02 cuota≤2.5  elegir +22.8% z +2.20 n=96 → CIEGO -12.2% z -0.85 n=51 días verdes 43.6% temp. 0/2
+  WTA Hard|jugador|M1                EV≥0.00 cuota≤7    elegir +7.4% z +2.11 n=873 → CIEGO +0.5% z +0.21 n=2525 días verdes 50.5% temp. 4/5
+  WTA Hard|jugador|M2                EV≥0.02 cuota≤1.6  elegir +2.7% z +0.63 n=188 → CIEGO -0.5% z -0.17 n=443 días verdes 60.1% temp. 2/5
+  ATP Clay|jugador|M0                EV≥0.00 cuota≤2.5  elegir +12.1% z +1.52 n=139 → CIEGO -2.7% z -0.41 n=218 días verdes 47.1% temp. 2/4
+  ATP Clay|jugador|M1                EV≥0.04 cuota≤2.5  elegir +19.7% z +1.93 n=88 → CIEGO +4.7% z +0.57 n=144 días verdes 53.2% temp. 2/4
+  ATP Clay|jugador|M2                EV≥0.06 cuota≤2.5  elegir +7.4% z +0.71 n=103 → CIEGO -6.0% z -0.68 n=150 días verdes 50.0% temp. 1/5
+  WTA Clay|jugador|M0                EV≥0.02 cuota≤4    elegir +22.1% z +1.65 n=107 → CIEGO +6.5% z +0.44 n=80 días verdes 52.5% temp. 2/2
+  WTA Clay|jugador|M1                EV≥0.02 cuota≤2.5  elegir +13.7% z +2.04 n=184 → CIEGO -0.6% z -0.16 n=583 días verdes 53.1% temp. 2/4
+  WTA Clay|jugador|M2                EV≥0.06 cuota≤2.5  elegir +16.5% z +1.59 n=109 → CIEGO +7.9% z +1.25 n=265 días verdes 57.0% temp. 2/4
+  ATP Grass|jugador|M0               EV≥0.00 cuota≤4    elegir -5.8% z -0.52 n=95 → CIEGO -3.9% z -0.42 n=160 días verdes 46.3% temp. 2/4
+  ATP Grass|jugador|M1               EV≥0.00 cuota≤2.5  elegir +7.2% z +1.10 n=160 → CIEGO -1.6% z -0.31 n=282 días verdes 45.0% temp. 1/4
+  ATP Grass|jugador|M2               EV≥0.06 cuota≤7    elegir +3.6% z +0.28 n=86 → CIEGO -14.5% z -1.18 n=108 días verdes 37.3% temp. 1/4
+  WTA Grass|jugador|M1               EV≥0.00 cuota≤2.5  elegir +3.7% z +0.46 n=87 → CIEGO +1.2% z +0.25 n=324 días verdes 55.4% temp. 3/4
+  WTA Grass|jugador|M2               EV≥0.00 cuota≤2.5  elegir +7.6% z +0.98 n=131 → CIEGO +6.6% z +1.43 n=368 días verdes 60.5% temp. 3/4
+  ATP Grand Slam|jugador|M0          EV≥0.00 cuota≤7    elegir +0.5% z +0.06 n=189 → CIEGO -5.2% z -0.64 n=282 días verdes 50.0% temp. 3/5
+  ATP Grand Slam|jugador|M1          EV≥0.02 cuota≤1.6  elegir +15.8% z +2.53 n=66 → CIEGO +4.5% z +0.72 n=87 días verdes 70.0% temp. 2/4
+  ATP Grand Slam|jugador|M2          EV≥0.06 cuota≤2.5  elegir +16.9% z +1.40 n=69 → CIEGO +2.4% z +0.18 n=64 días verdes 52.4% temp. 3/5
+  ATP favorito|jugador|M0            EV≥0.00 cuota≤1.6  elegir +2.1% z +0.45 n=164 → CIEGO +1.8% z +0.34 n=129 días verdes 70.0% temp. 3/5
+  ATP favorito|jugador|M1            EV≥0.02 cuota≤1.6  elegir +3.8% z +1.03 n=280 → CIEGO +0.8% z +0.22 n=298 días verdes 66.2% temp. 3/5
+  ATP favorito|jugador|M2            EV≥0.02 cuota≤2.5  elegir +6.1% z +1.89 n=439 → CIEGO +3.1% z +1.00 n=518 días verdes 63.0% temp. 3/5
+  ATP no favorito|jugador|M0         EV≥0.00 cuota≤2.5  elegir +10.9% z +1.46 n=229 → CIEGO +0.5% z +0.09 n=418 días verdes 50.4% temp. 4/5
+  ATP no favorito|jugador|M1         EV≥0.02 cuota≤2.5  elegir +10.6% z +1.37 n=211 → CIEGO +7.6% z +1.38 n=409 días verdes 51.7% temp. 2/5
+  ATP no favorito|jugador|M2         EV≥0.08 cuota≤2.5  elegir +12.0% z +1.36 n=170 → CIEGO -0.3% z -0.04 n=262 días verdes 49.3% temp. 4/5
+  WTA Grand Slam|jugador|M0          EV≥0.02 cuota≤7    elegir +16.4% z +1.16 n=122 → CIEGO -19.0% z -0.95 n=48 días verdes 33.3% temp. 0/2
+  WTA Grand Slam|jugador|M1          EV≥0.06 cuota≤4    elegir +9.6% z +0.67 n=70 → CIEGO -3.6% z -0.68 n=358 días verdes 43.3% temp. 2/4
+  WTA Grand Slam|jugador|M2          EV≥0.06 cuota≤4    elegir +5.0% z +0.49 n=132 → CIEGO -2.7% z -0.39 n=271 días verdes 43.8% temp. 3/4
+  WTA favorito|jugador|M0            EV≥0.00 cuota≤2.5  elegir +3.0% z +0.58 n=213 → CIEGO +3.2% z +0.52 n=161 días verdes 60.2% temp. 1/2
+  WTA favorito|jugador|M1            EV≥0.02 cuota≤2.5  elegir +7.2% z +1.93 n=356 → CIEGO -1.1% z -0.66 n=1765 días verdes 53.4% temp. 2/5
+  WTA favorito|jugador|M2            EV≥0.02 cuota≤1.6  elegir -0.3% z -0.10 n=314 → CIEGO -1.1% z -0.46 n=744 días verdes 58.1% temp. 2/5
+  WTA no favorito|jugador|M0         EV≥0.02 cuota≤4    elegir +19.9% z +2.33 n=270 → CIEGO +1.0% z +0.11 n=221 días verdes 45.0% temp. 1/2
+  WTA no favorito|jugador|M1         EV≥0.02 cuota≤4    elegir +8.3% z +1.24 n=375 → CIEGO +1.0% z +0.29 n=1322 días verdes 48.3% temp. 3/5
+  WTA no favorito|jugador|M2         EV≥0.02 cuota≤2.5  elegir +7.6% z +1.43 n=453 → CIEGO +3.4% z +0.91 n=897 días verdes 54.6% temp. 4/5
+
+APRUEBAN (ciego z≥2, elegir z≥1,5, mayoría de temporadas verdes): ninguna
+combinaciones examinadas: 44 · z que exigiría Bonferroni al 5 %: 3.05
