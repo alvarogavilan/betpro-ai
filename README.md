@@ -1,19 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-04 23:27 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 13:09 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 6 | 3 | 3 | 600 € | −22,00 € | -3,7 % |
-| directo | 6 | 3 | 3 | 600 € | −22,00 € | -3,7 % |
-| 2026-12 | 6 | 3 | 3 | 600 € | −22,00 € | -3,7 % |
+| **Total** | 7 | 4 | 3 | 700 € | +75,00 € | 10,7 % |
+| directo | 7 | 4 | 3 | 700 € | +75,00 € | 10,7 % |
+| 2026-12 | 7 | 4 | 3 | 700 € | +75,00 € | 10,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-05 | directo | Bristol City – Swansea City | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,91 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Rodina Moscow – CSKA Moscow | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,97 | 100 € | ✅ 2-2 al descanso | +97,00 € |
 | 2026-12-04 | directo | MVV Maastricht – FC Dordrecht | Más de 2,5 goles en la 1ª parte (iba 0-2, min 17) | 1,80 | 100 € | ❌ 0-2 al descanso | −100,00 € |
 | 2026-12-04 | directo | Boulogne – Pau | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 1,81 | 100 € | ✅ 3-2 al descanso | +81,00 € |
 | 2026-12-04 | directo | SC Rheindorf Altach – RB Salzburg | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,92 | 100 € | ✅ 1-4 al descanso | +92,00 € |

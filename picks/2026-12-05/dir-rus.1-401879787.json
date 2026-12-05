@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 18)",
  "cuota": 1.97,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "rus.1",
   "evento": "401879787",
   "dia": "2026-12-05",
   "minuto": 18
- }
+ },
+ "marcador": "2-2 al descanso",
+ "detalle": "4 goles en la 1ª parte (min 12', 14', 40', 45') · aviso en el min 18",
+ "liquidado": "2026-12-05T13:09:30.087Z",
+ "avisado": "2026-12-05T13:09:30.087Z"
 }
