@@ -1,0 +1,44 @@
+name: Prueba LiveScore (marcadores públicos, sin clave)
+
+# Comprueba qué competiciones cubre el JSON público de livescore.com y si trae los minutos de gol.
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Día AAAAMMDD'
+        required: true
+      pais:
+        description: 'Texto del país a filtrar'
+        default: 'Mexico'
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          F: ${{ inputs.fecha }}
+          P: ${{ inputs.pais }}
+        run: |
+          B=https://prod-public-api.livescore.com/v1/api/app
+          curl -sf -m 60 "$B/date/soccer/$F/0?MD=1" -o d.json
+          python3 - <<'PY'
+          import json, os, collections
+          d = json.load(open('d.json')); st = d.get('Stages', [])
+          print('competiciones del día:', len(st), '· partidos:', sum(len(s.get('Events', [])) for s in st))
+          print('países:', len(set(s.get('Cnm') for s in st)))
+          for s in st:
+              if os.environ['P'].lower() in (s.get('Cnm', '') + s.get('Snm', '')).lower():
+                  print(s.get('Cnm'), '|', s.get('Snm'), '|', s.get('CompN'), '|', len(s.get('Events', [])), 'partidos')
+                  for e in s.get('Events', [])[:3]:
+                      print('   ', e.get('Eid'), e.get('T1', [{}])[0].get('Nm'), e.get('Tr1'), '-', e.get('Tr2'), e.get('T2', [{}])[0].get('Nm'), 'descanso', e.get('Trh1'), e.get('Trh2'), e.get('Eps'))
+          ej = next((e['Eid'] for s in st if os.environ['P'].lower() in s.get('Cnm', '').lower() for e in s.get('Events', []) if e.get('Tr1')), None)
+          open('eid', 'w').write(str(ej or ''))
+          PY
+          E=$(cat eid); echo "partido de ejemplo: $E"
+          for p in "scoreboard/soccer/$E?MD=1" "incidents/soccer/$E?MD=1"; do
+            echo "== $p"; curl -s -m 60 "$B/$p" | head -c 1500; echo
+          done
