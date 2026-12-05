@@ -76,8 +76,11 @@ export async function descargar(desde, ligas, paralelo = 6, log = console.log, s
     const ids = new Set();
     for (let d = new Date(`${desde}T00:00:00Z`); d < hoy; d = new Date(d.getTime() + 7 * 864e5)) {
       const b = new Date(Math.min(hoy.getTime(), d.getTime() + 6 * 864e5));
-      try { const js = await json(`${ESPN}/${lg}/scoreboard?dates=${ymd(d)}-${ymd(b)}&limit=300`);
-        for (const e of js.events || []) if (e.status?.type?.completed) ids.add(e.id); } catch (e) { if (e.status !== 400) log(`${lg} ${ymd(d)}: ${e.message}`); }
+      const meter = (js) => { for (const e of js.events || []) if (e.status?.type?.completed) ids.add(e.id); };
+      try { meter(await json(`${ESPN}/${lg}/scoreboard?dates=${ymd(d)}-${ymd(b)}`)); }
+      catch (e) {   // ESPN rechaza algunos rangos con 400: día a día
+        for (let x = d; x <= b; x = new Date(x.getTime() + 864e5)) { try { meter(await json(`${ESPN}/${lg}/scoreboard?dates=${ymd(x)}`)); } catch (e2) { if (e2.status !== 400) log(`${lg} ${ymd(x)}: ${e2.message}`); } }
+      }
     }
     const lista = [...ids]; let i = 0, n = 0, conCom = 0;
     const out = [];
@@ -96,8 +99,8 @@ export async function descargar(desde, ligas, paralelo = 6, log = console.log, s
 async function main() {
   const [salida, desde = '2023-07-01', ligas = 'eng.1', paralelo = '6'] = process.argv.slice(2);
   if (process.argv.includes('--muestra')) {   // diagnóstico: estructura del resumen de un partido
-    const lg = ligas.split(',')[0], js = await json(`${ESPN}/${lg}/scoreboard?dates=${ymd(new Date(Date.now() - 3 * 864e5))}-${ymd(new Date())}`);
-    const e = (js.events || []).find((x) => x.status?.type?.completed); const s = await json(`${ESPN}/${lg}/summary?event=${e.id}`);
+    const lg = ligas.split(',')[0]; let e = null;
+    for (let k = 1; k <= 10 && !e; k++) { try { const js = await json(`${ESPN}/${lg}/scoreboard?dates=${ymd(new Date(Date.now() - k * 864e5))}`); e = (js.events || []).find((x) => x.status?.type?.completed); } catch (x) { console.log(k, x.message); } } const s = await json(`${ESPN}/${lg}/summary?event=${e.id}`);
     console.log(Object.keys(s)); console.log(JSON.stringify((s.commentary || []).slice(0, 6), null, 1).slice(0, 4000));
     console.log(JSON.stringify((s.keyEvents || []).slice(0, 3), null, 1).slice(0, 2000)); console.log(JSON.stringify(s.pickcenter?.[0] || s.odds?.[0] || null).slice(0, 1500));
     console.log(JSON.stringify(compactar(s, lg, e.id)).slice(0, 3000)); return;
