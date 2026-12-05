@@ -1,0 +1,17 @@
+{
+ "id": "dir-rsa.1-401901997",
+ "tipo": "directo",
+ "enviado": "2026-12-05T16:18:15.614Z",
+ "inicio": "2026-12-05T16:18:15.614Z",
+ "partido": "Mamelodi Sundowns – Polokwane City FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 17)",
+ "cuota": 1.9,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rsa.1",
+  "evento": "401901997",
+  "dia": "2026-12-05",
+  "minuto": 17
+ }
+}
