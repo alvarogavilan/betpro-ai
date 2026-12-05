@@ -1,20 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 14:02 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 14:23 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 9 | 5 | 4 | 900 € | +66,00 € | 7,3 % |
-| directo | 9 | 5 | 4 | 900 € | +66,00 € | 7,3 % |
-| 2026-12 | 9 | 5 | 4 | 900 € | +66,00 € | 7,3 % |
+| **Total** | 10 | 6 | 4 | 1000 € | +171,00 € | 17,1 % |
+| directo | 10 | 6 | 4 | 1000 € | +171,00 € | 17,1 % |
+| 2026-12 | 10 | 6 | 4 | 1000 € | +171,00 € | 17,1 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | directo | Milford FC – Kaizer Chiefs | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,05 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Mantova – Ascoli | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 2,03 | 100 € | ⏳  |  |
+| 2026-12-05 | directo | Milford FC – Kaizer Chiefs | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,05 | 100 € | ✅ 1-2 al descanso | +105,00 € |
 | 2026-12-05 | directo | Amed SFK – Alanyaspor | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,23 | 100 € | ❌ 0-1 al descanso | −100,00 € |
 | 2026-12-05 | directo | Bristol City – Swansea City | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,91 | 100 € | ✅ 1-2 al descanso | +91,00 € |
 | 2026-12-05 | directo | Rodina Moscow – CSKA Moscow | Más de 2,5 goles en la 1ª parte (iba 1-1, min 18) | 1,97 | 100 € | ✅ 2-2 al descanso | +97,00 € |

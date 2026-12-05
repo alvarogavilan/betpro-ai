@@ -7,12 +7,16 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
  "cuota": 2.05,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "rsa.1",
   "evento": "401901995",
   "dia": "2026-12-05",
   "minuto": 17
  },
- "cuotaTomada": 2.36
+ "cuotaTomada": 2.36,
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 6', 13', 28') · aviso en el min 17",
+ "liquidado": "2026-12-05T14:23:57.858Z",
+ "avisado": "2026-12-05T14:23:57.858Z"
 }
