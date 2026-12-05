@@ -1,21 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 20:35 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-05 20:56 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 26 | 14 | 12 | 2650 € | +59,00 € | 2,2 % |
-| directo | 25 | 14 | 11 | 2550 € | +159,00 € | 6,2 % |
+| **Total** | 27 | 14 | 13 | 2800 € | −91,00 € | -3,3 % |
+| directo | 26 | 14 | 12 | 2700 € | +9,00 € | 0,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 26 | 14 | 12 | 2650 € | +59,00 € | 2,2 % |
+| 2026-12 | 27 | 14 | 13 | 2800 € | −91,00 € | -3,3 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | directo | Tenerife – Eldense | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,39 | 150 € | ⏳  |  |
+| 2026-12-05 | directo | Tenerife – Eldense | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,39 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-05 | directo | Hannover 96 – Hertha Berlin | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,99 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-05 | directo | Frosinone – Internazionale | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,02 | 100 € | ✅ 4-1 al descanso | +102,00 € |
 | 2026-12-05 | directo | Manchester United – Coventry City | Más de 2,5 goles en la 1ª parte (iba 2-0, min 18) | 1,77 | 100 € | ✅ 3-0 al descanso | +77,00 € |
