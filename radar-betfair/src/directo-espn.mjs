@@ -3,6 +3,7 @@
 // Solo usa marcadores gratis de ESPN; la cuota la comprueba el usuario en Bet365 con la cuota mínima del aviso.
 // Uso: node src/directo-espn.mjs enviados.json   (env DURACION_MIN, INTERVALO_S, BANCA, TELEGRAM_*)
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
@@ -18,12 +19,35 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
  *  Prueba a ciegas con ESPN 2018-2026 (10.292 casos, 183 ligas): entrenado hasta 2023, en 2024-26 el 2-0 acertó 59,6 %
  *  y el 1-1 53,5 %; mejora la predicción en los tres cortes probados (2023, 2024 y 2025). En logit: 1-1 −0,09, 2-0 +0,08. */
 export const ESTADO = { 0: -0.09, 2: 0.08 };
+/** Aprendizaje con los picks reales: cada aviso liquidado se suma a la historia de su liga como un partido más.
+ *  Δlogit = Σ(resultado − prob. del aviso) / ((partidos históricos de la liga + avisos) · p̄(1−p̄)), con tope ±0,3.
+ *  Ej.: dos fallos seguidos en la Bundesliga (85 casos de historia) suben su cuota mínima ≈ 2-3 %; si siguen fallando, sube más. */
+export const VIVO = {};
+export function aprenderDeResultados(picks, tabla = tablaDirecto()) {
+  const por = {};
+  for (const r of picks) {
+    const liga = r?.resolver?.liga; if (!liga || r.tipo !== 'directo' || !['ganada', 'perdida'].includes(r.estado) || !(r.cuota > 1)) continue;
+    const p = Math.min(0.9, Math.max(0.2, 1.04 / r.cuota)); (por[liga] ||= []).push([r.estado === 'ganada' ? 1 : 0, p]);
+  }
+  for (const k of Object.keys(VIVO)) delete VIVO[k];
+  for (const [liga, xs] of Object.entries(por)) {
+    const n0 = tabla.ligas?.[liga]?.por_minuto?.['21']?.[0] || 60, pb = xs.reduce((a, x) => a + x[1], 0) / xs.length;
+    const d = xs.reduce((a, [y, p]) => a + y - p, 0) / ((n0 + xs.length) * pb * (1 - pb));
+    VIVO[liga] = Math.max(-0.3, Math.min(0.3, Math.round(d * 1000) / 1000));
+  }
+  return VIVO;
+}
+export function picksDirecto(reg) {
+  const out = []; const base = path.join(reg, 'picks');
+  try { for (const dia of fs.readdirSync(base)) for (const f of fs.readdirSync(path.join(base, dia))) if (f.startsWith('dir-')) { try { out.push(JSON.parse(fs.readFileSync(path.join(base, dia, f), 'utf8'))); } catch {} } } catch {}
+  return out;
+}
 export function cuotaMinima(min, goleadora, liga, dif) {
   const q = cuotaMinimaGlobal(min, goleadora); if (!q) return q;
   const est = ESTADO[Math.abs(dif)] || 0;
   if (!liga) { if (!est) return q; const pg = 1.04 / q, pe = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + est))); return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pe)) * 100) / 100; }
   // ajuste por liga (validado a ciegas, ver scripts/comite/ficha/directo_por_liga.py): ligas goleadoras piden menos cuota
-  const off = (tablaDirecto().desplazamiento?.[liga] || 0) + est, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
+  const off = (tablaDirecto().desplazamiento?.[liga] || 0) + (VIVO[liga] || 0) + est, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
   // ligas con historia solo de ESPN (Sudamérica, MLS, copas…): la prueba a ciegas (entreno 2023-25, prueba 2026, 493 casos)
   // da ≈ 0 % a la cuota mínima justa, sin el +4 % de las ligas europeas: se pide un 5 % más para recuperar ese colchón
   const colchon = tablaDirecto().ligas?.[liga]?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
@@ -89,6 +113,7 @@ async function main() {
     if (REG && process.env.SIN_TELEGRAM !== '1' && Date.now() - ultimoLiq > 10 * 60000) {
       ultimoLiq = Date.now();
       try { await liquidar(REG); } catch (e) { console.log(`liquidador: ${e.message}`); }
+      try { const v = aprenderDeResultados(picksDirecto(REG)); console.log(`aprendido de los picks reales (Δlogit por liga): ${JSON.stringify(v)}`); } catch (e) { console.log(`aprendizaje: ${e.message}`); }
     }
     const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
     // se olvida el marcador visto de los partidos que ya no son candidatos (gol anulado, 3.er gol, descanso…)
