@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.1-401879210",
+ "tipo": "directo",
+ "enviado": "2026-12-05T16:54:49.096Z",
+ "inicio": "2026-12-05T16:54:49.096Z",
+ "partido": "Manchester United – Coventry City",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 18)",
+ "cuota": 1.77,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.1",
+  "evento": "401879210",
+  "dia": "2026-12-05",
+  "minuto": 18
+ }
+}
