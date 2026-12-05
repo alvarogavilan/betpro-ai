@@ -1,0 +1,254 @@
+{
+ "lo que se envía hoy · todo a 1": {
+  "elegir": {
+   "eur_dia": 29.1,
+   "total": 9866,
+   "verdes": 58.7,
+   "bache": 1174,
+   "roi": 14.6,
+   "apostado_dia": 200
+  },
+  "ciego": {
+   "eur_dia": 11.1,
+   "total": 3993,
+   "verdes": 52.4,
+   "bache": 2065,
+   "roi": 5.5,
+   "apostado_dia": 202
+  }
+ },
+ "lo que se envía hoy · quitar valor<0, todo a 1": {
+  "elegir": {
+   "eur_dia": 28.8,
+   "total": 9757,
+   "verdes": 59.5,
+   "bache": 1325,
+   "roi": 15.4,
+   "apostado_dia": 186
+  },
+  "ciego": {
+   "eur_dia": 16.0,
+   "total": 5769,
+   "verdes": 55.5,
+   "bache": 1874,
+   "roi": 8.8,
+   "apostado_dia": 181
+  }
+ },
+ "lo que se envía hoy · solo ⭐": {
+  "elegir": {
+   "eur_dia": 18.0,
+   "total": 6113,
+   "verdes": 52.1,
+   "bache": 1741,
+   "roi": 16.3,
+   "apostado_dia": 111
+  },
+  "ciego": {
+   "eur_dia": 20.3,
+   "total": 7312,
+   "verdes": 57.4,
+   "bache": 1492,
+   "roi": 15.4,
+   "apostado_dia": 132
+  }
+ },
+ "lo que se envía hoy · ⭐ a 2, resto a 1, fuera <0": {
+  "elegir": {
+   "eur_dia": 46.8,
+   "total": 15871,
+   "verdes": 55.9,
+   "bache": 2799,
+   "roi": 15.7,
+   "apostado_dia": 297
+  },
+  "ciego": {
+   "eur_dia": 36.2,
+   "total": 13081,
+   "verdes": 58.4,
+   "bache": 3367,
+   "roi": 11.6,
+   "apostado_dia": 313
+  }
+ },
+ "lo que se envía hoy · ⭐ a 3, resto a 1, fuera <0": {
+  "elegir": {
+   "eur_dia": 64.9,
+   "total": 21985,
+   "verdes": 56.4,
+   "bache": 4514,
+   "roi": 15.9,
+   "apostado_dia": 408
+  },
+  "ciego": {
+   "eur_dia": 56.5,
+   "total": 20393,
+   "verdes": 59.8,
+   "bache": 4860,
+   "roi": 12.7,
+   "apostado_dia": 445
+  }
+ },
+ "lo que se envía hoy · importe según valor (Kelly, tope 3)": {
+  "elegir": {
+   "eur_dia": 40.6,
+   "total": 13776,
+   "verdes": 56.4,
+   "bache": 2466,
+   "roi": 15.0,
+   "apostado_dia": 270
+  },
+  "ciego": {
+   "eur_dia": 46.5,
+   "total": 16775,
+   "verdes": 60.8,
+   "bache": 3316,
+   "roi": 12.0,
+   "apostado_dia": 388
+  }
+ },
+ "lo que se envía hoy · importe según valor (Kelly, tope 2)": {
+  "elegir": {
+   "eur_dia": 32.9,
+   "total": 11150,
+   "verdes": 57.7,
+   "bache": 1584,
+   "roi": 14.6,
+   "apostado_dia": 226
+  },
+  "ciego": {
+   "eur_dia": 30.2,
+   "total": 10915,
+   "verdes": 60.8,
+   "bache": 2888,
+   "roi": 9.9,
+   "apostado_dia": 304
+  }
+ },
+ "todos los especialistas · todo a 1": {
+  "elegir": {
+   "eur_dia": 51.8,
+   "total": 17553,
+   "verdes": 53.1,
+   "bache": 3849,
+   "roi": 5.5,
+   "apostado_dia": 940
+  },
+  "ciego": {
+   "eur_dia": 44.7,
+   "total": 16129,
+   "verdes": 53.4,
+   "bache": 4181,
+   "roi": 5.0,
+   "apostado_dia": 890
+  }
+ },
+ "todos los especialistas · quitar valor<0, todo a 1": {
+  "elegir": {
+   "eur_dia": 46.9,
+   "total": 15909,
+   "verdes": 53.2,
+   "bache": 2946,
+   "roi": 7.0,
+   "apostado_dia": 667
+  },
+  "ciego": {
+   "eur_dia": 45.2,
+   "total": 16318,
+   "verdes": 55.1,
+   "bache": 2355,
+   "roi": 7.4,
+   "apostado_dia": 610
+  }
+ },
+ "todos los especialistas · solo ⭐": {
+  "elegir": {
+   "eur_dia": 20.0,
+   "total": 6792,
+   "verdes": 49.2,
+   "bache": 1289,
+   "roi": 15.7,
+   "apostado_dia": 128
+  },
+  "ciego": {
+   "eur_dia": 33.3,
+   "total": 12014,
+   "verdes": 52.3,
+   "bache": 1867,
+   "roi": 15.2,
+   "apostado_dia": 219
+  }
+ },
+ "todos los especialistas · ⭐ a 2, resto a 1, fuera <0": {
+  "elegir": {
+   "eur_dia": 67.0,
+   "total": 22701,
+   "verdes": 51.7,
+   "bache": 3876,
+   "roi": 8.4,
+   "apostado_dia": 794
+  },
+  "ciego": {
+   "eur_dia": 78.5,
+   "total": 28332,
+   "verdes": 55.7,
+   "bache": 3387,
+   "roi": 9.5,
+   "apostado_dia": 829
+  }
+ },
+ "todos los especialistas · ⭐ a 3, resto a 1, fuera <0": {
+  "elegir": {
+   "eur_dia": 87.0,
+   "total": 29494,
+   "verdes": 52.1,
+   "bache": 4806,
+   "roi": 9.4,
+   "apostado_dia": 922
+  },
+  "ciego": {
+   "eur_dia": 111.8,
+   "total": 40347,
+   "verdes": 55.4,
+   "bache": 4805,
+   "roi": 10.7,
+   "apostado_dia": 1047
+  }
+ },
+ "todos los especialistas · importe según valor (Kelly, tope 3)": {
+  "elegir": {
+   "eur_dia": 49.5,
+   "total": 16782,
+   "verdes": 55.1,
+   "bache": 2616,
+   "roi": 10.1,
+   "apostado_dia": 491
+  },
+  "ciego": {
+   "eur_dia": 86.2,
+   "total": 31107,
+   "verdes": 56.6,
+   "bache": 4265,
+   "roi": 11.1,
+   "apostado_dia": 773
+  }
+ },
+ "todos los especialistas · importe según valor (Kelly, tope 2)": {
+  "elegir": {
+   "eur_dia": 41.9,
+   "total": 14211,
+   "verdes": 53.9,
+   "bache": 1754,
+   "roi": 9.5,
+   "apostado_dia": 440
+  },
+  "ciego": {
+   "eur_dia": 61.2,
+   "total": 22110,
+   "verdes": 55.7,
+   "bache": 3503,
+   "roi": 9.5,
+   "apostado_dia": 647
+  }
+ }
+}

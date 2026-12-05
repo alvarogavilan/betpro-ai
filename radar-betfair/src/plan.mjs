@@ -1,3 +1,4 @@
+import { juicio } from './arbitro.mjs';
 // Plan de apuestas del comité («cartera fiera»): cuánto apostar en cada estrategia según la banca.
 // Base del estudio: 100 € por apuesta con una banca de 20.000 €  →  una unidad = 0,5 % de la banca.
 // Pesos elegidos por el optimizador (14.295 repartos, Monte Carlo con incertidumbre de la ventaja, revalidado).
@@ -38,7 +39,17 @@ export function deBase(x, b = banca(), h = horquilla()) {
 export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5 };
 export function pesoCartera(estrategia, h = horquilla(), env = process.env) { return h && env.CARTERA_PLANA !== '1' ? (CARTERA[estrategia] ?? 1) : 1; }
 const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ? x : Math.max(5, Math.round((x * k) / 5) * 5); };
-export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) { return conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h); }
+/** Política final (scripts/comite/arbitro/politica_final.py, a ciegas dic 2025–dic 2026, picks que se envían hoy):
+ *  ⭐ del árbitro a doble importe, resto normal, sin valor fuera → 36 €/día y 58 % de días verdes con base 100 €,
+ *  frente a 11 €/día y 52 % mandando todo igual. ESTRELLA_X cambia el multiplicador (1 = sin árbitro en el importe). */
+const ARB = { ESPORTS: 'ESPORTS_ELO' };
+export const factorArbitro = (estrategia, valor, cuota, env = process.env) => {
+  const j = juicio(ARB[estrategia] || estrategia, valor, cuota); return j && j.estrella ? Number(env.ESTRELLA_X || 2) : 1;
+};
+export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {
+  const x = conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h), k = factorArbitro(estrategia, valor, cuota);
+  return k === 1 ? x : h ? Math.round((x * k) / 5) * 5 : Math.round(x * k * 2) / 2;
+}
 /** Importe del directo de la 1ª parte (base 3 € con banca 400). */
 export function stakeDirecto(b = banca(), h = horquilla()) { return conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h); }
 /** Banca mínima recomendada para la horquilla (ruina < 2 % en 16 meses según banca_grande.py: 5.000 € para 50-100 €). */

@@ -1,3 +1,5 @@
+// estos tests miden el importe base del especialista; el multiplicador del árbitro se prueba en arbitro.test.mjs
+process.env.ESTRELLA_X = "1";
 // node --test picks_gratis_borrador.test.mjs   (sin red)
 import test from "node:test";
 import assert from "node:assert/strict";
