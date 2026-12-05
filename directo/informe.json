@@ -1,518 +1,4 @@
 {
- "concacaf.w.gold": {
-  "partidos": 24,
-  "fuera": "menos de 200 partidos"
- },
- "fra.coupe_de_france": {
-  "partidos": 201,
-  "estados": 30,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "rus.1.promotion.relegation": {
-  "partidos": 8,
-  "fuera": "menos de 200 partidos"
- },
- "bra.camp.paulista": {
-  "partidos": 378,
-  "estados": 42,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.fa_qual": {
-  "partidos": 26,
-  "fuera": "menos de 200 partidos"
- },
- "global.pinatar_cup": {
-  "partidos": 16,
-  "fuera": "menos de 200 partidos"
- },
- "bol.1": {
-  "partidos": 239,
-  "estados": 22,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "conmebol.recopa": {
-  "partidos": 7,
-  "fuera": "menos de 200 partidos"
- },
- "ger.playoff.relegation": {
-  "partidos": 7,
-  "fuera": "menos de 200 partidos"
- },
- "bra.supercopa_do_brazil": {
-  "partidos": 3,
-  "fuera": "menos de 200 partidos"
- },
- "eng.trophy": {
-  "partidos": 461,
-  "estados": 89,
-  "tasa": 61.8,
-  "esperado": 54.5,
-  "desplazamiento": 0.092
- },
- "gua.1": {
-  "partidos": 216,
-  "estados": 12,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "caf.nations_qual": {
-  "partidos": 331,
-  "estados": 30,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "uefa.nations": {
-  "partidos": 343,
-  "estados": 49,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "bol.copa": {
-  "partidos": 75,
-  "fuera": "menos de 200 partidos"
- },
- "conmebol.sudamericana": {
-  "partidos": 587,
-  "estados": 64,
-  "tasa": 64.1,
-  "esperado": 54.7,
-  "desplazamiento": 0.094
- },
- "ger.super_cup": {
-  "partidos": 4,
-  "fuera": "menos de 200 partidos"
- },
- "par.1": {
-  "partidos": 650,
-  "estados": 54,
-  "tasa": 44.4,
-  "esperado": 54.2,
-  "desplazamiento": -0.083
- },
- "usa.open": {
-  "partidos": 316,
-  "estados": 39,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "caf.confed": {
-  "partidos": 256,
-  "estados": 24,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.w.league_cup": {
-  "partidos": 55,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.europa.conf_qual": {
-  "partidos": 1021,
-  "estados": 117,
-  "tasa": 47.9,
-  "esperado": 54.3,
-  "desplazamiento": -0.094
- },
- "col.1": {
-  "partidos": 1738,
-  "estados": 181,
-  "tasa": 51.9,
-  "esperado": 54.3,
-  "desplazamiento": -0.044
- },
- "ned.supercup": {
-  "partidos": 4,
-  "fuera": "menos de 200 partidos"
- },
- "usa.1": {
-  "partidos": 2095,
-  "estados": 315,
-  "tasa": 61.3,
-  "esperado": 54.2,
-  "desplazamiento": 0.178
- },
- "bra.camp.carioca": {
-  "partidos": 260,
-  "estados": 15,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "ecu.1": {
-  "partidos": 1090,
-  "estados": 95,
-  "tasa": 53.7,
-  "esperado": 54.9,
-  "desplazamiento": -0.016
- },
- "caf.nations": {
-  "partidos": 96,
-  "fuera": "menos de 200 partidos"
- },
- "esp.copa_de_la_reina": {
-  "partidos": 101,
-  "fuera": "menos de 200 partidos"
- },
- "ita.super_cup": {
-  "partidos": 10,
-  "fuera": "menos de 200 partidos"
- },
- "bra.copa_do_brazil": {
-  "partidos": 269,
-  "estados": 22,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.league_cup": {
-  "partidos": 296,
-  "estados": 50,
-  "tasa": 52,
-  "esperado": 53.6,
-  "desplazamiento": -0.013
- },
- "aus.w.1": {
-  "partidos": 496,
-  "estados": 81,
-  "tasa": 53.1,
-  "esperado": 55.2,
-  "desplazamiento": -0.025
- },
- "conmebol.america.femenina": {
-  "partidos": 22,
-  "fuera": "menos de 200 partidos"
- },
- "ger.2.promotion.relegation": {
-  "partidos": 8,
-  "fuera": "menos de 200 partidos"
- },
- "sco.challenge": {
-  "partidos": 366,
-  "estados": 86,
-  "tasa": 64,
-  "esperado": 53.2,
-  "desplazamiento": 0.134
- },
- "fifa.wwc": {
-  "partidos": 61,
-  "fuera": "menos de 200 partidos"
- },
- "por.1.promotion.relegation": {
-  "partidos": 2,
-  "fuera": "menos de 200 partidos"
- },
- "usa.usl.l1.cup": {
-  "partidos": 181,
-  "fuera": "menos de 200 partidos"
- },
- "uru.1": {
-  "partidos": 244,
-  "estados": 11,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "campeones.cup": {
-  "partidos": 3,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.w.europa": {
-  "partidos": 152,
-  "fuera": "menos de 200 partidos"
- },
- "afc.cup_qual": {
-  "partidos": 3,
-  "fuera": "menos de 200 partidos"
- },
- "usa.ncaa.w.1": {
-  "partidos": 821,
-  "estados": 52,
-  "tasa": 61.5,
-  "esperado": 55.4,
-  "desplazamiento": 0.052
- },
- "conmebol.libertadores": {
-  "partidos": 588,
-  "estados": 54,
-  "tasa": 53.7,
-  "esperado": 54.5,
-  "desplazamiento": -0.007
- },
- "ger.dfb_pokal": {
-  "partidos": 235,
-  "estados": 42,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "bra.camp.mineiro": {
-  "partidos": 242,
-  "estados": 24,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.fa": {
-  "partidos": 484,
-  "estados": 72,
-  "tasa": 68.1,
-  "esperado": 55.1,
-  "desplazamiento": 0.146
- },
- "global.gulf_cup": {
-  "partidos": 1,
-  "fuera": "menos de 200 partidos"
- },
- "usa.nwsl": {
-  "partidos": 758,
-  "estados": 113,
-  "tasa": 44.2,
-  "esperado": 54.8,
-  "desplazamiento": -0.153
- },
- "fra.w.1": {
-  "partidos": 523,
-  "estados": 83,
-  "tasa": 57.8,
-  "esperado": 54,
-  "desplazamiento": 0.046
- },
- "sco.2.promotion.relegation": {
-  "partidos": 23,
-  "fuera": "menos de 200 partidos"
- },
- "nor.1.promotion.relegation": {
-  "partidos": 8,
-  "fuera": "menos de 200 partidos"
- },
- "usa.nwsl.cup": {
-  "partidos": 41,
-  "fuera": "menos de 200 partidos"
- },
- "caf.champions": {
-  "partidos": 266,
-  "estados": 14,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.w.1": {
-  "partidos": 549,
-  "estados": 92,
-  "tasa": 64.1,
-  "esperado": 55.2,
-  "desplazamiento": 0.117
- },
- "hon.1": {
-  "partidos": 148,
-  "fuera": "menos de 200 partidos"
- },
- "crc.1": {
-  "partidos": 162,
-  "fuera": "menos de 200 partidos"
- },
- "global.arnold.clark_cup": {
-  "partidos": 6,
-  "fuera": "menos de 200 partidos"
- },
- "slv.1": {
-  "partidos": 225,
-  "estados": 11,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "concacaf.w.champions_cup": {
-  "partidos": 48,
-  "fuera": "menos de 200 partidos"
- },
- "fra.1.promotion.relegation": {
-  "partidos": 9,
-  "fuera": "menos de 200 partidos"
- },
- "rus.1": {
-  "partidos": 947,
-  "estados": 103,
-  "tasa": 54.4,
-  "esperado": 54.4,
-  "desplazamiento": 0
- },
- "can.w.nsl": {
-  "partidos": 157,
-  "fuera": "menos de 200 partidos"
- },
- "esp.w.1": {
-  "partidos": 953,
-  "estados": 121,
-  "tasa": 61.2,
-  "esperado": 53.2,
-  "desplazamiento": 0.123
- },
- "uefa.w.nations": {
-  "partidos": 170,
-  "fuera": "menos de 200 partidos"
- },
- "afc.cup": {
-  "partidos": 438,
-  "estados": 54,
-  "tasa": 61.1,
-  "esperado": 55.1,
-  "desplazamiento": 0.053
- },
- "usa.ncaa.m.1": {
-  "partidos": 333,
-  "estados": 4,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "fra.super_cup": {
-  "partidos": 4,
-  "fuera": "menos de 200 partidos"
- },
- "sco.1.promotion.relegation": {
-  "partidos": 24,
-  "fuera": "menos de 200 partidos"
- },
- "par.1.supercopa": {
-  "partidos": 1,
-  "fuera": "menos de 200 partidos"
- },
- "usa.usl.1": {
-  "partidos": 1596,
-  "estados": 208,
-  "tasa": 52.4,
-  "esperado": 54.5,
-  "desplazamiento": -0.044
- },
- "por.taca.portugal": {
-  "partidos": 213,
-  "estados": 22,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "caf.cosafa": {
-  "partidos": 43,
-  "fuera": "menos de 200 partidos"
- },
- "ita.coppa_italia": {
-  "partidos": 146,
-  "fuera": "menos de 200 partidos"
- },
- "caf.championship": {
-  "partidos": 34,
-  "fuera": "menos de 200 partidos"
- },
- "eng.w.fa": {
-  "partidos": 148,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.europa.conf": {
-  "partidos": 553,
-  "estados": 72,
-  "tasa": 65.3,
-  "esperado": 54.5,
-  "desplazamiento": 0.119
- },
- "chi.1": {
-  "partidos": 947,
-  "estados": 103,
-  "tasa": 62.1,
-  "esperado": 54.6,
-  "desplazamiento": 0.105
- },
- "fifa.cwc": {
-  "partidos": 77,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.wchampions": {
-  "partidos": 254,
-  "estados": 42,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "bra.camp.gaucho": {
-  "partidos": 242,
-  "estados": 18,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "eng.charity": {
-  "partidos": 3,
-  "fuera": "menos de 200 partidos"
- },
- "fifa.worldq.uefa": {
-  "partidos": 200,
-  "estados": 36,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "per.1": {
-  "partidos": 1274,
-  "estados": 164,
-  "tasa": 54.3,
-  "esperado": 53.5,
-  "desplazamiento": 0.013
- },
- "usa.usl.l1": {
-  "partidos": 825,
-  "estados": 115,
-  "tasa": 56.5,
-  "esperado": 55.1,
-  "desplazamiento": 0.02
- },
- "ned.playoff.relegation": {
-  "partidos": 45,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.weuro": {
-  "partidos": 28,
-  "fuera": "menos de 200 partidos"
- },
- "rsa.1": {
-  "partidos": 903,
-  "estados": 59,
-  "tasa": 44.1,
-  "esperado": 53.8,
-  "desplazamiento": -0.089
- },
- "caf.w.nations": {
-  "partidos": 54,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.super_cup": {
-  "partidos": 3,
-  "fuera": "menos de 200 partidos"
- },
- "uefa.wchampions_qual": {
-  "partidos": 73,
-  "fuera": "menos de 200 partidos"
- },
- "gha.1": {
-  "partidos": 150,
-  "fuera": "menos de 200 partidos"
- },
- "nir.1": {
-  "partidos": 41,
-  "fuera": "menos de 200 partidos"
- },
- "nga.1": {
-  "partidos": 136,
-  "fuera": "menos de 200 partidos"
- },
- "idn.1": {
-  "partidos": 76,
-  "fuera": "menos de 200 partidos"
- },
- "wal.1": {
-  "partidos": 470,
-  "estados": 73,
-  "tasa": 49.3,
-  "esperado": 54,
-  "desplazamiento": -0.05
- },
- "zam.1": {
-  "partidos": 129,
-  "fuera": "menos de 200 partidos"
- },
- "uga.1": {
-  "partidos": 104,
-  "fuera": "menos de 200 partidos"
- },
- "rou.1": {
-  "partidos": 868,
-  "estados": 98,
-  "tasa": 54.1,
-  "esperado": 54.4,
-  "desplazamiento": -0.004
- },
- "cyp.1": {
-  "partidos": 218,
-  "estados": 28,
-  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
- },
- "sgp.1": {
-  "partidos": 6,
-  "fuera": "menos de 200 partidos"
- },
- "rsa.2": {
-  "partidos": 98,
-  "fuera": "menos de 200 partidos"
- },
  "afc.champions": {
   "partidos": 1065,
   "estados": 141,
@@ -594,6 +80,76 @@
   "estados": 15,
   "fuera": "menos de 50 casos de 2 goles en el min 17-26"
  },
+ "arg.trofeo_de_la_campeones": {
+  "partidos": 1,
+  "fuera": "menos de 200 partidos"
+ },
+ "concacaf.w.champions_cup": {
+  "partidos": 48,
+  "fuera": "menos de 200 partidos"
+ },
+ "fifa.worldq.uefa": {
+  "partidos": 458,
+  "estados": 71,
+  "tasa": 64.8,
+  "esperado": 54.8,
+  "desplazamiento": 0.109
+ },
+ "ned.playoff.relegation": {
+  "partidos": 93,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.europa.conf": {
+  "partidos": 785,
+  "estados": 113,
+  "tasa": 60.2,
+  "esperado": 54.1,
+  "desplazamiento": 0.089
+ },
+ "chi.1": {
+  "partidos": 2196,
+  "estados": 236,
+  "tasa": 56.8,
+  "esperado": 54.3,
+  "desplazamiento": 0.053
+ },
+ "hon.1": {
+  "partidos": 220,
+  "estados": 16,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "sco.2.promotion.relegation": {
+  "partidos": 35,
+  "fuera": "menos de 200 partidos"
+ },
+ "usa.usl.l1.cup": {
+  "partidos": 181,
+  "fuera": "menos de 200 partidos"
+ },
+ "caf.championship": {
+  "partidos": 96,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.charity": {
+  "partidos": 6,
+  "fuera": "menos de 200 partidos"
+ },
+ "gha.1": {
+  "partidos": 249,
+  "estados": 0,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "por.1.promotion.relegation": {
+  "partidos": 4,
+  "fuera": "menos de 200 partidos"
+ },
+ "usa.1": {
+  "partidos": 4194,
+  "estados": 605,
+  "tasa": 58,
+  "esperado": 54.3,
+  "desplazamiento": 0.113
+ },
  "arg.supercopa.internacional": {
   "partidos": 3,
   "fuera": "menos de 200 partidos"
@@ -622,6 +178,61 @@
   "tasa": 56.2,
   "esperado": 54.7,
   "desplazamiento": 0.033
+ },
+ "caf.w.nations": {
+  "partidos": 54,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.w.1": {
+  "partidos": 826,
+  "estados": 126,
+  "tasa": 63.5,
+  "esperado": 54.9,
+  "desplazamiento": 0.138
+ },
+ "global.pinatar_cup": {
+  "partidos": 28,
+  "fuera": "menos de 200 partidos"
+ },
+ "rus.1": {
+  "partidos": 2125,
+  "estados": 211,
+  "tasa": 48.8,
+  "esperado": 53.9,
+  "desplazamiento": -0.104
+ },
+ "usa.open": {
+  "partidos": 529,
+  "estados": 75,
+  "tasa": 60,
+  "esperado": 54.8,
+  "desplazamiento": 0.058
+ },
+ "aus.w.1": {
+  "partidos": 715,
+  "estados": 120,
+  "tasa": 55.8,
+  "esperado": 54.8,
+  "desplazamiento": 0.015
+ },
+ "concacaf.w.gold": {
+  "partidos": 24,
+  "fuera": "menos de 200 partidos"
+ },
+ "fifa.wwc": {
+  "partidos": 112,
+  "fuera": "menos de 200 partidos"
+ },
+ "ned.supercup": {
+  "partidos": 8,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.europa.conf_qual": {
+  "partidos": 1567,
+  "estados": 170,
+  "tasa": 52.4,
+  "esperado": 53.9,
+  "desplazamiento": -0.028
  },
  "afc.cupq": {
   "partidos": 73,
@@ -659,6 +270,140 @@
  },
  "swe.1.promotion.relegation": {
   "partidos": 15,
+  "fuera": "menos de 200 partidos"
+ },
+ "caf.nations": {
+  "partidos": 190,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.league_cup": {
+  "partidos": 640,
+  "estados": 93,
+  "tasa": 53.8,
+  "esperado": 54.1,
+  "desplazamiento": -0.005
+ },
+ "global.finalissima": {
+  "partidos": 1,
+  "fuera": "menos de 200 partidos"
+ },
+ "rsa.1": {
+  "partidos": 2093,
+  "estados": 149,
+  "tasa": 43.6,
+  "esperado": 53.7,
+  "desplazamiento": -0.173
+ },
+ "usa.nwsl": {
+  "partidos": 1137,
+  "estados": 164,
+  "tasa": 44.5,
+  "esperado": 54.8,
+  "desplazamiento": -0.186
+ },
+ "afc.cup_qual": {
+  "partidos": 3,
+  "fuera": "menos de 200 partidos"
+ },
+ "col.1": {
+  "partidos": 3660,
+  "estados": 371,
+  "tasa": 50.4,
+  "esperado": 54.7,
+  "desplazamiento": -0.112
+ },
+ "fifa.cwc": {
+  "partidos": 103,
+  "fuera": "menos de 200 partidos"
+ },
+ "ita.super_cup": {
+  "partidos": 14,
+  "fuera": "menos de 200 partidos"
+ },
+ "slv.1": {
+  "partidos": 352,
+  "estados": 11,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "zam.1": {
+  "partidos": 373,
+  "estados": 0,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "can.w.nsl": {
+  "partidos": 157,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.w.league_cup": {
+  "partidos": 55,
+  "fuera": "menos de 200 partidos"
+ },
+ "gua.1": {
+  "partidos": 359,
+  "estados": 12,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "sco.1.promotion.relegation": {
+  "partidos": 36,
+  "fuera": "menos de 200 partidos"
+ },
+ "usa.usl.l1": {
+  "partidos": 1183,
+  "estados": 157,
+  "tasa": 56.1,
+  "esperado": 54.8,
+  "desplazamiento": 0.022
+ },
+ "chi.1.promotion.relegation": {
+  "partidos": 2,
+  "fuera": "menos de 200 partidos"
+ },
+ "esp.copa_de_la_reina": {
+  "partidos": 135,
+  "fuera": "menos de 200 partidos"
+ },
+ "idn.1": {
+  "partidos": 165,
+  "fuera": "menos de 200 partidos"
+ },
+ "sco.challenge": {
+  "partidos": 568,
+  "estados": 118,
+  "tasa": 61,
+  "esperado": 53.5,
+  "desplazamiento": 0.114
+ },
+ "bra.copa_do_brazil": {
+  "partidos": 576,
+  "estados": 47,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "ger.dfb_pokal": {
+  "partidos": 503,
+  "estados": 105,
+  "tasa": 70.5,
+  "esperado": 55.9,
+  "desplazamiento": 0.217
+ },
+ "uga.1": {
+  "partidos": 243,
+  "estados": 0,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "conmebol.recopa": {
+  "partidos": 15,
+  "fuera": "menos de 200 partidos"
+ },
+ "fra.1.promotion.relegation": {
+  "partidos": 15,
+  "fuera": "menos de 200 partidos"
+ },
+ "nonfifa": {
+  "partidos": 3,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.w.europa": {
+  "partidos": 152,
   "fuera": "menos de 200 partidos"
  },
  "arg.copa_de_la_superliga": {
@@ -705,6 +450,74 @@
   "esperado": 54.7,
   "desplazamiento": -0.051
  },
+ "caf.cosafa": {
+  "partidos": 83,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.fa_qual": {
+  "partidos": 26,
+  "fuera": "menos de 200 partidos"
+ },
+ "rou.1": {
+  "partidos": 2310,
+  "estados": 220,
+  "tasa": 53.6,
+  "esperado": 54.6,
+  "desplazamiento": -0.02
+ },
+ "usa.ncaa.w.1": {
+  "partidos": 1930,
+  "estados": 205,
+  "tasa": 58,
+  "esperado": 54.6,
+  "desplazamiento": 0.072
+ },
+ "bra.supercopa_do_brazil": {
+  "partidos": 4,
+  "fuera": "menos de 200 partidos"
+ },
+ "ecu.1": {
+  "partidos": 1624,
+  "estados": 136,
+  "tasa": 57.4,
+  "esperado": 54.9,
+  "desplazamiento": 0.041
+ },
+ "ger.playoff.relegation": {
+  "partidos": 17,
+  "fuera": "menos de 200 partidos"
+ },
+ "per.1": {
+  "partidos": 2373,
+  "estados": 267,
+  "tasa": 52.4,
+  "esperado": 53.8,
+  "desplazamiento": -0.032
+ },
+ "uru.1": {
+  "partidos": 399,
+  "estados": 11,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "campeones.cup": {
+  "partidos": 7,
+  "fuera": "menos de 200 partidos"
+ },
+ "eng.w.fa": {
+  "partidos": 191,
+  "fuera": "menos de 200 partidos"
+ },
+ "rus.1.promotion.relegation": {
+  "partidos": 12,
+  "fuera": "menos de 200 partidos"
+ },
+ "usa.usl.1": {
+  "partidos": 4054,
+  "estados": 578,
+  "tasa": 54.8,
+  "esperado": 54.2,
+  "desplazamiento": 0.02
+ },
  "afc.w.asian.cup": {
   "partidos": 27,
   "fuera": "menos de 200 partidos"
@@ -721,6 +534,127 @@
   "partidos": 344,
   "estados": 0,
   "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "bra.camp.carioca": {
+  "partidos": 520,
+  "estados": 32,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "conmebol.sudamericana": {
+  "partidos": 1183,
+  "estados": 122,
+  "tasa": 58.2,
+  "esperado": 54.2,
+  "desplazamiento": 0.062
+ },
+ "fra.coupe_de_france": {
+  "partidos": 491,
+  "estados": 67,
+  "tasa": 62.7,
+  "esperado": 55.2,
+  "desplazamiento": 0.078
+ },
+ "nor.1.promotion.relegation": {
+  "partidos": 12,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.w.nations": {
+  "partidos": 170,
+  "fuera": "menos de 200 partidos"
+ },
+ "bra.camp.mineiro": {
+  "partidos": 618,
+  "estados": 53,
+  "tasa": 56.6,
+  "esperado": 54.3,
+  "desplazamiento": 0.02
+ },
+ "cyp.1": {
+  "partidos": 218,
+  "estados": 28,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "fra.w.1": {
+  "partidos": 586,
+  "estados": 95,
+  "tasa": 56.8,
+  "esperado": 54.1,
+  "desplazamiento": 0.036
+ },
+ "par.1": {
+  "partidos": 1426,
+  "estados": 125,
+  "tasa": 48,
+  "esperado": 54.1,
+  "desplazamiento": -0.094
+ },
+ "uefa.wchampions_qual": {
+  "partidos": 73,
+  "fuera": "menos de 200 partidos"
+ },
+ "afc.cup": {
+  "partidos": 543,
+  "estados": 67,
+  "tasa": 59.7,
+  "esperado": 55,
+  "desplazamiento": 0.048
+ },
+ "chn.1.promotion.relegation": {
+  "partidos": 6,
+  "fuera": "menos de 200 partidos"
+ },
+ "esp.w.1": {
+  "partidos": 1054,
+  "estados": 130,
+  "tasa": 60.8,
+  "esperado": 53.3,
+  "desplazamiento": 0.121
+ },
+ "ita.coppa_italia": {
+  "partidos": 445,
+  "estados": 64,
+  "tasa": 64.1,
+  "esperado": 54.1,
+  "desplazamiento": 0.101
+ },
+ "sgp.1": {
+  "partidos": 20,
+  "fuera": "menos de 200 partidos"
+ },
+ "wal.1": {
+  "partidos": 1396,
+  "estados": 193,
+  "tasa": 58,
+  "esperado": 54.2,
+  "desplazamiento": 0.077
+ },
+ "bra.camp.paulista": {
+  "partidos": 898,
+  "estados": 82,
+  "tasa": 57.3,
+  "esperado": 53.8,
+  "desplazamiento": 0.042
+ },
+ "ger.2.promotion.relegation": {
+  "partidos": 14,
+  "fuera": "menos de 200 partidos"
+ },
+ "par.1.supercopa": {
+  "partidos": 2,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.weuro": {
+  "partidos": 59,
+  "fuera": "menos de 200 partidos"
+ },
+ "caf.champions": {
+  "partidos": 567,
+  "estados": 40,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "ger.super_cup": {
+  "partidos": 9,
+  "fuera": "menos de 200 partidos"
  },
  "afc.champions_qual": {
   "partidos": 4,
@@ -766,6 +700,95 @@
   "tasa": 54.7,
   "esperado": 54.3,
   "desplazamiento": 0.006
+ },
+ "caf.nations_qual": {
+  "partidos": 634,
+  "estados": 58,
+  "tasa": 55.2,
+  "esperado": 53.7,
+  "desplazamiento": 0.014
+ },
+ "eng.trophy": {
+  "partidos": 1097,
+  "estados": 174,
+  "tasa": 56.3,
+  "esperado": 54.4,
+  "desplazamiento": 0.036
+ },
+ "global.gulf_cup": {
+  "partidos": 1,
+  "fuera": "menos de 200 partidos"
+ },
+ "rsa.2": {
+  "partidos": 262,
+  "estados": 0,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "usa.nwsl.cup": {
+  "partidos": 141,
+  "fuera": "menos de 200 partidos"
+ },
+ "bra.camp.gaucho": {
+  "partidos": 426,
+  "estados": 30,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "crc.1": {
+  "partidos": 254,
+  "estados": 12,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "fra.super_cup": {
+  "partidos": 9,
+  "fuera": "menos de 200 partidos"
+ },
+ "uefa.wchampions": {
+  "partidos": 474,
+  "estados": 88,
+  "tasa": 59.1,
+  "esperado": 54,
+  "desplazamiento": 0.063
+ },
+ "bol.copa": {
+  "partidos": 75,
+  "fuera": "menos de 200 partidos"
+ },
+ "conmebol.libertadores": {
+  "partidos": 1343,
+  "estados": 136,
+  "tasa": 51.5,
+  "esperado": 54.6,
+  "desplazamiento": -0.052
+ },
+ "nir.1": {
+  "partidos": 250,
+  "estados": 24,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "uefa.super_cup": {
+  "partidos": 6,
+  "fuera": "menos de 200 partidos"
+ },
+ "bol.1": {
+  "partidos": 370,
+  "estados": 29,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "conmebol.america.femenina": {
+  "partidos": 47,
+  "fuera": "menos de 200 partidos"
+ },
+ "nga.1": {
+  "partidos": 323,
+  "estados": 0,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "uefa.nations": {
+  "partidos": 807,
+  "estados": 93,
+  "tasa": 49.5,
+  "esperado": 53.7,
+  "desplazamiento": -0.054
  },
  "concacaf.womens.championship": {
   "partidos": 30,
@@ -834,6 +857,34 @@
  "uefa.euro": {
   "partidos": 95,
   "fuera": "menos de 200 partidos"
+ },
+ "caf.confed": {
+  "partidos": 560,
+  "estados": 58,
+  "tasa": 32.8,
+  "esperado": 54.7,
+  "desplazamiento": -0.204
+ },
+ "eng.fa": {
+  "partidos": 1178,
+  "estados": 159,
+  "tasa": 61,
+  "esperado": 54.7,
+  "desplazamiento": 0.114
+ },
+ "global.arnold.clark_cup": {
+  "partidos": 12,
+  "fuera": "menos de 200 partidos"
+ },
+ "por.taca.portugal": {
+  "partidos": 218,
+  "estados": 24,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
+ },
+ "usa.ncaa.m.1": {
+  "partidos": 681,
+  "estados": 36,
+  "fuera": "menos de 50 casos de 2 goles en el min 17-26"
  },
  "afc.asian.cup": {
   "partidos": 96,
