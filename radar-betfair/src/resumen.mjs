@@ -11,6 +11,7 @@ import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
 import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
+import { juicio } from './arbitro.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
@@ -78,7 +79,13 @@ export function elegirMejores(nba = [], empates = [], max = Number(process.env.M
     ...tenis.map((p) => ({ t: 'tenis', p, e: (p.valor || 0) * stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b) }))]
     // cálculo definitivo (política 10): fuera los picks cuyo importe según ventaja no llega a 1 € (ventaja demasiado pequeña)
     .filter((x) => (x.t === 'nba' ? importeBase('NBA2_K2', x.p.ev_prev, CUOTA_MINIMA) : x.t === 'esports' ? importeBase('ESPORTS', x.p.valor, x.p.cuotaMinima) : x.t === 'tenis' ? importeBase('TENIS_ATP', x.p.valor, x.p.cuotaMinima) : importeBase('GRATIS_EMPATE', x.p.valor, x.p.cuota)) >= 1)
-    .sort((x, y) => y.e - x.e);
+    // árbitro final: valor corregido con todo el histórico; fuera lo que no aporta (valor < 0), ⭐ a lo mejor (≥ 6 %)
+    .map((x) => { const [est, v, q] = x.t === 'nba' ? ['NBA2_K2', x.p.ev_prev, CUOTA_MINIMA] : x.t === 'esports' ? ['ESPORTS_ELO', x.p.valor, x.p.cuotaMinima]
+      : x.t === 'tenis' ? ['TENIS_ATP', x.p.valor, x.p.cuotaMinima] : ['GRATIS_EMPATE', x.p.valor, x.p.cuota];
+      const j = juicio(est, v, q); if (j) { x.p.arbitro = j; x.p.estrella = j.estrella; } return x; })
+    .filter((x) => !x.p.arbitro || x.p.arbitro.valor >= 0)
+    .filter((x) => process.env.SOLO_ESTRELLAS !== '1' || x.p.estrella)
+    .sort((x, y) => (y.p.estrella ? 1 : 0) - (x.p.estrella ? 1 : 0) || y.e - x.e);
   const top = c.slice(0, Math.max(0, max));
   return { nba: top.filter((x) => x.t === 'nba').map((x) => x.p), empates: top.filter((x) => x.t === 'empate').map((x) => x.p),
     esports: top.filter((x) => x.t === 'esports').map((x) => x.p), tenis: top.filter((x) => x.t === 'tenis').map((x) => x.p), descartadas: c.length - top.length };
@@ -91,11 +98,13 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
   const l = [`📋 <b>HOY</b> · ${fecha}${n ? ` — <b>${n} ${n > 1 ? 'apuestas' : 'apuesta'}</b> (${eur(total)} en total)` : ''}`, ''];
   if (n) {
     l.push(`Hazlas <b>por la mañana</b>: el precio empeora con las horas. Horas de España.`, '');
-    let i = 0;
-    for (const p of nba) l.push(bloqueNba(p, i++, b), '');
-    for (const p of empates) l.push(bloqueEmpate(p, i++, b), '');
-    for (const p of esports) l.push(bloqueEsports(p, i++, b), '');
-    for (const p of tenis) l.push(bloqueTenis(p, i++, b), '');
+    let i = 0; const est = [...nba, ...empates, ...esports, ...tenis].filter((p) => p.estrella).length;
+    if (est) l.push(`⭐ = <b>selección del árbitro</b> (${est}): las de más valor real. A ciegas ganan +15 % por euro; el resto, +3-5 %.`, '');
+    const m = (t, p) => (p.estrella ? `⭐ ${t}` : t);
+    for (const p of nba) l.push(m(bloqueNba(p, i++, b), p), '');
+    for (const p of empates) l.push(m(bloqueEmpate(p, i++, b), p), '');
+    for (const p of esports) l.push(m(bloqueEsports(p, i++, b), p), '');
+    for (const p of tenis) l.push(m(bloqueTenis(p, i++, b), p), '');
     if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
     if (sinClaveNba && nba.length) l.push('🏀 La línea de la NBA es la pública de ESPN: comprueba en Bet365 que la cuota llega al mínimo.', '');
     l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
