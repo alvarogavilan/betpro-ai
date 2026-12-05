@@ -1,0 +1,325 @@
+{
+ "meses": [
+  {
+   "mes": "2026-12",
+   "apuestas": {
+    "directo": 4.14,
+    "nba": 0.55,
+    "tenis": 0.0,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 128,
+    "nba": 17,
+    "tenis": 0,
+    "empates": 8
+   },
+   "media": 413,
+   "p_verde": 59,
+   "p10": -1822,
+   "p90": 2648,
+   "apostado": 20450,
+   "p_dia_verde": 55,
+   "p_dia_sin": 1,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-01",
+   "apuestas": {
+    "directo": 4.35,
+    "nba": 0.55,
+    "tenis": 0.29,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 17,
+    "tenis": 9,
+    "empates": 8
+   },
+   "media": 446,
+   "p_verde": 60,
+   "p10": -1853,
+   "p90": 2754,
+   "apostado": 21950,
+   "p_dia_verde": 54,
+   "p_dia_sin": 0,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-02",
+   "apuestas": {
+    "directo": 4.82,
+    "nba": 0.61,
+    "tenis": 0.27,
+    "empates": 0.29
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 17,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 444,
+   "p_verde": 60,
+   "p10": -1849,
+   "p90": 2732,
+   "apostado": 21900,
+   "p_dia_verde": 54,
+   "p_dia_sin": 0,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-03",
+   "apuestas": {
+    "directo": 4.35,
+    "nba": 0.55,
+    "tenis": 0.24,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 17,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 442,
+   "p_verde": 60,
+   "p10": -1850,
+   "p90": 2737,
+   "apostado": 21900,
+   "p_dia_verde": 54,
+   "p_dia_sin": 0,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-04",
+   "apuestas": {
+    "directo": 4.5,
+    "nba": 0.57,
+    "tenis": 0.25,
+    "empates": 0.27
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 17,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 439,
+   "p_verde": 60,
+   "p10": -1856,
+   "p90": 2734,
+   "apostado": 21900,
+   "p_dia_verde": 55,
+   "p_dia_sin": 0,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-05",
+   "apuestas": {
+    "directo": 4.35,
+    "nba": 0.27,
+    "tenis": 0.24,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 8,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 443,
+   "p_verde": 60,
+   "p10": -1835,
+   "p90": 2737,
+   "apostado": 21450,
+   "p_dia_verde": 55,
+   "p_dia_sin": 1,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-06",
+   "apuestas": {
+    "directo": 2.48,
+    "nba": 0.06,
+    "tenis": 0.25,
+    "empates": 0.07
+   },
+   "mes_apuestas": {
+    "directo": 74,
+    "nba": 2,
+    "tenis": 8,
+    "empates": 2
+   },
+   "media": 244,
+   "p_verde": 57,
+   "p10": -1445,
+   "p90": 1943,
+   "apostado": 11700,
+   "p_dia_verde": 54,
+   "p_dia_sin": 6,
+   "p_sabado_verde": 56,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-07",
+   "apuestas": {
+    "directo": 2.61,
+    "nba": 0.0,
+    "tenis": 0.24,
+    "empates": 0.06
+   },
+   "mes_apuestas": {
+    "directo": 81,
+    "nba": 0,
+    "tenis": 8,
+    "empates": 2
+   },
+   "media": 265,
+   "p_verde": 58,
+   "p10": -1497,
+   "p90": 2023,
+   "apostado": 12650,
+   "p_dia_verde": 55,
+   "p_dia_sin": 5,
+   "p_sabado_verde": 57,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-08",
+   "apuestas": {
+    "directo": 3.92,
+    "nba": 0.0,
+    "tenis": 0.24,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 122,
+    "nba": 0,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 389,
+   "p_verde": 59,
+   "p10": -1779,
+   "p90": 2574,
+   "apostado": 19100,
+   "p_dia_verde": 56,
+   "p_dia_sin": 1,
+   "p_sabado_verde": 55,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-09",
+   "apuestas": {
+    "directo": 4.5,
+    "nba": 0.0,
+    "tenis": 0.25,
+    "empates": 0.27
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 0,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 440,
+   "p_verde": 60,
+   "p10": -1844,
+   "p90": 2713,
+   "apostado": 21050,
+   "p_dia_verde": 55,
+   "p_dia_sin": 1,
+   "p_sabado_verde": 55,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-10",
+   "apuestas": {
+    "directo": 4.35,
+    "nba": 0.33,
+    "tenis": 0.24,
+    "empates": 0.26
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 10,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 441,
+   "p_verde": 60,
+   "p10": -1829,
+   "p90": 2722,
+   "apostado": 21550,
+   "p_dia_verde": 55,
+   "p_dia_sin": 1,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  },
+  {
+   "mes": "2027-11",
+   "apuestas": {
+    "directo": 4.5,
+    "nba": 0.57,
+    "tenis": 0.25,
+    "empates": 0.27
+   },
+   "mes_apuestas": {
+    "directo": 135,
+    "nba": 17,
+    "tenis": 8,
+    "empates": 8
+   },
+   "media": 445,
+   "p_verde": 60,
+   "p10": -1854,
+   "p90": 2743,
+   "apostado": 21900,
+   "p_dia_verde": 54,
+   "p_dia_sin": 0,
+   "p_sabado_verde": 54,
+   "p_sabado_sin": 0
+  }
+ ],
+ "supuestos": {
+  "directo": {
+   "importe": 150,
+   "cuota": 2.02,
+   "ventaja": 0.0211,
+   "por_mes": 135
+  },
+  "nba": {
+   "importe": 50,
+   "cuota": 1.91,
+   "ventaja": 0.0093,
+   "por_mes": 17
+  },
+  "tenis": {
+   "importe": 50,
+   "cuota": 2.2,
+   "ventaja": 0.0149,
+   "por_mes": 7.5
+  },
+  "empates": {
+   "importe": 50,
+   "cuota": 3.3,
+   "ventaja": 0.0022,
+   "por_mes": 8
+  }
+ },
+ "anual": {
+  "media": 4850,
+  "p_verde": 79,
+  "p10": -2748,
+  "p90": 12472,
+  "apostado": 237500
+ }
+}

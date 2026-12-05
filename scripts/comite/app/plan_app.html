@@ -255,7 +255,7 @@ Cuota mínima 1,87 · Importe 100 €
     <p class="small muted">Todo recalculado con <b class="stxt">100 €</b> por apuesta (<span class="vtxt">importe fijo</span>). Con importe fijo las ganancias y las pérdidas crecen en proporción: el doble de importe, el doble de todo, también de los baches.</p>
   </section>
   <section id="c-prox">
-    <p>Ganancia media esperada de cada mes y probabilidad de cerrarlo en verde. La NBA manda de octubre a mayo; en verano casi solo hay directo de fútbol.</p>
+    <p>Ganancia media esperada de cada mes y probabilidad de cerrarlo en verde. Corregido el 5/12/2026 con el volumen real: unos 135 avisos de directo al mes (71 ligas), 17 de NBA (oct-may), 8 de tenis (sin tenis en diciembre) y 8 empates. Directo a 1,5× tu importe; el resto a la mitad.</p>
     <div class="tablewrap"><table><thead><tr><th>Mes</th><th class="n">Media</th><th class="n">Prob. verde</th><th class="n">Mes malo (1 de 10)</th><th class="n">Mes bueno (1 de 10)</th><th class="n">Tú</th></tr></thead><tbody id="proxb"></tbody></table></div>
     <p id="anual"></p>
   </section>
@@ -425,6 +425,7 @@ Cuota mínima 1,87 · Importe 100 €
   });
 
   // ---------------------------------------------------------------- cuentas + calendario
+  var PROX27 = {"12": {"media": 413, "p_verde": 59, "p10": -1822, "p90": 2648}, "1": {"media": 446, "p_verde": 60, "p10": -1853, "p90": 2754}, "2": {"media": 444, "p_verde": 60, "p10": -1849, "p90": 2732}, "3": {"media": 442, "p_verde": 60, "p10": -1850, "p90": 2737}, "4": {"media": 439, "p_verde": 60, "p10": -1856, "p90": 2734}, "5": {"media": 443, "p_verde": 60, "p10": -1835, "p90": 2737}, "6": {"media": 244, "p_verde": 57, "p10": -1445, "p90": 1943}, "7": {"media": 265, "p_verde": 58, "p10": -1497, "p90": 2023}, "8": {"media": 389, "p_verde": 59, "p10": -1779, "p90": 2574}, "9": {"media": 440, "p_verde": 60, "p10": -1844, "p90": 2713}, "10": {"media": 441, "p_verde": 60, "p10": -1829, "p90": 2722}, "11": {"media": 445, "p_verde": 60, "p10": -1854, "p90": 2743}};
   var PREF = {plano100: 'plano 100', escala: 'escala'}, BREF = {plano100: 10000, escala: 5000}, NOMB = {plano100: 'importe fijo', escala: 'importe según ventaja, de la mitad al total'};
   var NOMV = {'escala': 'Escala por ventaja (50 → 100 €)', 'plano 50': 'Siempre 50 €', 'plano 100': 'Siempre 100 €', 'proporcional': 'Proporcional (12,5 → 100 €)'};
   var col = function(v, k){ if (v > 150*k) return 'var(--g3)'; if (v > 50*k) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v > -50*k) return 'var(--r1)'; if (v > -150*k) return 'var(--r2)'; return 'var(--r3)'; };
@@ -461,13 +462,13 @@ Cuota mínima 1,87 · Importe 100 €
     var avg = function(a, f){ return a.reduce(function(s, x){ return s + x[f]; }, 0) / a.length; };
     var pb = clear('proxb'), total = 0, mis = porMesMis();
     for (var k = 0; k < 12; k++){
-      var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = porMes[m], med = avg(a, 'media'); total += med;
+      var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = [PROX27[m]], med = avg(a, 'media'); total += med;
       var key = y + '-' + String(m).padStart(2, '0'), tu = mis[key];
       var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med*f), 'n ' + (med >= 0 ? 'pos' : 'neg')], [Math.round(avg(a, 'p_verde')) + ' %', 'n'], [eu(avg(a, 'p10')*f), 'n neg'], [eu(avg(a, 'p90')*f), 'n pos'],
         [tu == null ? '—' : eu(tu), 'n ' + (tu == null ? 'muted' : tu >= 0 ? 'pos' : 'neg')]]
         .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); pb.appendChild(tr);
     }
-    $('anual').textContent = 'De diciembre de 2026 a noviembre de 2027: unos ' + eu(total*f) + ' de media con ' + eu0(stake) + ' por apuesta (' + NOMB[v] + ')' + '. Un año normal puede quedar bastante por encima o por debajo. «Tú» es lo que llevas apuntado en Mis apuestas. Los esports no están sumados: no pasaron la prueba con el historial completo y están en pausa.';
+    $('anual').textContent = 'De diciembre de 2026 a noviembre de 2027: unos ' + eu(total*f) + ' de media con ' + eu0(stake) + ' de base (directo 1,5×, resto ½)' + '. 8 de cada 10 años acaban en verde; uno malo (1 de 10) pierde unos ' + eu(-2750*f) + '. Un año normal puede quedar bastante por encima o por debajo. «Tú» es lo que llevas apuntado en Mis apuestas. Los esports no están sumados: no pasaron la prueba con el historial completo y están en pausa.';
     var R = V.real, rk = clear('real');
     [[eu(R.total*f), 'ganados en los 16 meses de la prueba', 'pos'], [pc(R.dias_verdes), 'de días en verde'], [R.meses_verdes + ' de 16', 'meses en verde'], [eu(R.peor_mes*f), 'el peor mes', 'neg'], [eu(R.peor_dia*f), 'el peor día', 'neg'], [eu(R.mejor_dia*f), 'el mejor día', 'pos']].forEach(function(k){ kpi(rk, k); });
     var box = clear('months'), esc = (v === 'plano100' ? 1.5 : 1) * f;
