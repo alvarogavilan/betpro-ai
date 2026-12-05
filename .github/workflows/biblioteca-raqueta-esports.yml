@@ -1,0 +1,102 @@
+name: Biblioteca tenis, tenis de mesa y esports (máximo de datos)
+
+# Todo gratis y público, descargado desde GitHub Actions (desde la sesión de trabajo estas webs responden 403).
+#  - Tenis: tennis-data.co.uk ATP 2001-2026 y WTA 2007-2026 (cuotas Bet365/Pinnacle/máxima/media),
+#    Sackmann tennis_atp y tennis_wta (circuito, challengers, ITF, estadísticas), HF con cuotas ATP/WTA 2025-26.
+#  - Tenis de mesa: repositorios públicos con resultados (Setka Cup, TT Elite Series, Czech Liga Pro, WTT…) y sus releases.
+#  - Polymarket completo: tenis, tenis de mesa y todos los esports con precios antes del partido.
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: 'Solo estos bloques (tenis,tenismesa,polymarket; vacío = todos)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+env:
+  REL: biblioteca-datos
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  tenis:
+    if: inputs.solo == '' || contains(inputs.solo, 'tenis')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: tennis-data.co.uk (ATP y WTA con cuotas)
+        run: |
+          mkdir -p td
+          for y in $(seq 2001 2026); do
+            for v in "$y/$y.xlsx" "$y/$y.xls" "${y}w/$y.xlsx" "${y}w/$y.xls"; do
+              f="td/$(echo $v | tr / _)"
+              curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$f" "http://www.tennis-data.co.uk/$v" || rm -f "$f"
+            done
+          done
+          ls -la td | head -80; zip -qr9 tenis__tennis_data_atp_wta.zip td
+      - name: Sackmann ATP y WTA (circuito, challengers, ITF)
+        run: |
+          for r in tennis_atp tennis_wta tennis_slam_pointbypoint tennis_pointbypoint; do
+            git clone -q --depth 1 https://github.com/JeffSackmann/$r.git "s/$r" || echo "FALLO $r"
+          done
+          du -sh s/* || true
+          cd s && zip -qr9 ../tenis__sackmann.zip . -x '*/.git/*'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hugging Face (cuotas ATP/WTA 2025-26)
+        run: |
+          pip install -q huggingface_hub
+          python3 - <<'PY'
+          from huggingface_hub import snapshot_download
+          for r in ['minmaxxxer/atp-wta-matches-with-odds', 'minmaxxxer/atp-wta-closing-odds-2025', 'aidancoit9203/atp-wta-historical-odds-dataset',
+                    'sportsdatahq/tennis-atp-wta-2025', 'luavelarr5/wta-matches-2015-2019', 'aidancoit9203/wta-tennis-matches-stats-dataset']:
+              try: snapshot_download(repo_id=r, repo_type='dataset', local_dir='hf/' + r.replace('/', '__'), allow_patterns=['*.parquet', '*.csv', '*.md']); print('ok', r)
+              except Exception as e: print('FALLO', r, e)
+          PY
+          cd hf && zip -qr9 ../tenis__hf_cuotas.zip .
+      - name: Subir
+        run: ls -la *.zip && gh release upload "$REL" *.zip -R "${{ github.repository }}" --clobber
+
+  tenismesa:
+    if: inputs.solo == '' || contains(inputs.solo, 'tenismesa')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Repositorios públicos de tenis de mesa y sus releases
+        run: |
+          mkdir -p tt
+          for r in gmalbert/table-tennis ztee71638-bot/Table_Tennis_Sim josephas02/setka-cup-predictor andydiaz122/cpr-table-tennis-website \
+                   lathise2025/table-tennis-elo-dataset mauroiossa03-hash/TT-Market-Inefficiency-Model ahartness/table-tennis-bet-analyzer \
+                   iuceddierodriguez-hub/TT-ELITE-SERIES zlbrown423-afk/tt_elite_scraper AlexCannonUSF/ttl-elite-series-app nikito4kv/podvalchik_bot \
+                   gepstein23/TableTennisEliteTournamentPredictor Mehraty/Tennis_project_teamwork ehipluto/deucelab; do
+            d="tt/$(echo $r | tr / _)"
+            git clone -q --depth 1 "https://github.com/$r.git" "$d" || { echo "FALLO $r"; continue; }
+            rm -rf "$d/.git"
+            # ficheros de datos de sus releases (bases SQLite, CSV…), hasta 1,5 GB por repo
+            gh release download -R "$r" -D "$d/_release" -p '*.db' -p '*.sqlite' -p '*.csv' -p '*.gz' -p '*.zip' -p '*.parquet' -p '*.json' 2>/dev/null || true
+            du -sh "$d"
+          done
+          find tt -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.gif' -o -name '*.mp4' \) -delete
+          zip -qr9 tenismesa__repos.zip tt; ls -la tenismesa__repos.zip
+      - name: Subir
+        run: |
+          s=$(stat -c %s tenismesa__repos.zip); if [ "$s" -gt 1900000000 ]; then split -b 1900m -d tenismesa__repos.zip tenismesa__repos.zip.parte; rm tenismesa__repos.zip; fi
+          gh release upload "$REL" tenismesa__repos.zip* -R "${{ github.repository }}" --clobber
+
+  polymarket:
+    if: inputs.solo == '' || contains(inputs.solo, 'polymarket')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Polymarket (tenis, tenis de mesa, todos los esports) con precios antes del partido
+        run: python3 scripts/biblioteca/polymarket_todo.py polymarket__raqueta_esports.jsonl.gz 2023-01-01
+      - name: Subir
+        if: always()
+        run: ls -la polymarket__* && gh release upload "$REL" polymarket__raqueta_esports.jsonl.gz polymarket__raqueta_esports.jsonl.gz.sports.json -R "${{ github.repository }}" --clobber
