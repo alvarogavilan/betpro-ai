@@ -1,0 +1,17 @@
+{
+ "id": "dir-esp.2-401883095",
+ "tipo": "directo",
+ "enviado": "2026-12-05T20:26:01.797Z",
+ "inicio": "2026-12-05T20:26:01.797Z",
+ "partido": "Tenerife – Eldense",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.39,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.2",
+  "evento": "401883095",
+  "dia": "2026-12-05",
+  "minuto": 25
+ }
+}
