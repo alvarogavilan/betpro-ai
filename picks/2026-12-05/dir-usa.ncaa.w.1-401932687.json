@@ -7,11 +7,12 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 2.09,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "liga": "usa.ncaa.w.1",
   "evento": "401932687",
   "dia": "2026-12-05",
   "minuto": 25
- }
+ },
+ "nota": "No disponible en Bet365 (NCAA): no cuenta"
 }
