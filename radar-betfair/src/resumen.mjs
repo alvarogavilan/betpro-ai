@@ -99,8 +99,8 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
   if (n) {
     l.push(`Hazlas <b>por la mañana</b>: el precio empeora con las horas. Horas de España.`, '');
     let i = 0; const est = [...nba, ...empates, ...esports, ...tenis].filter((p) => p.estrella).length;
-    if (est) l.push(`⭐ = <b>selección del árbitro</b> (${est}): las de más valor real, ya con <b>doble importe</b>. A ciegas ganan +15 % por euro; el resto, +3-5 %.`, '');
-    const m = (t, p) => (p.estrella ? `⭐ ${t}` : t);
+    if (est) l.push(`⭐ = <b>selección del árbitro</b> (${est}): las de más valor real, con importe ×1,5; ⭐⭐ = las mejores, ×2,5 (ya incluido en el importe).`, '');
+    const m = (t, p) => (p.estrella ? `${p.arbitro && p.arbitro.nivel === 2 ? '⭐⭐' : '⭐'} ${t}` : t);
     for (const p of nba) l.push(m(bloqueNba(p, i++, b), p), '');
     for (const p of empates) l.push(m(bloqueEmpate(p, i++, b), p), '');
     for (const p of esports) l.push(m(bloqueEsports(p, i++, b), p), '');
