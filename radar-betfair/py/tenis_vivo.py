@@ -86,6 +86,30 @@ def odds_api(path, key, **q):
     u = f'https://api.the-odds-api.com/v4/{path}?' + urllib.parse.urlencode({'apiKey': key, **q})
     with urllib.request.urlopen(u, timeout=30) as r: return json.load(r), r.headers.get('x-requests-remaining')
 
+POLY = 'https://gamma-api.polymarket.com'
+def polymarket_eventos(serie=10365, fetch=None):
+    """Partidos ATP abiertos de Polymarket (gratis, sin clave) con el mismo formato que The Odds API: el precio de Polymarket
+    hace de «precio justo» (comprobado con oct-dic 2026: scripts/comite/tenis_poly). La cuota de Bet365 se comprueba a mano."""
+    def get(u):
+        if fetch: return fetch(u)
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r: return json.load(r)
+    out = []
+    for off in range(0, 1000, 100):
+        evs = get(f'{POLY}/events?series_id={serie}&closed=false&limit=100&offset={off}')
+        for ev in evs:
+            m = next((x for x in ev.get('markets', []) if x.get('sportsMarketType') == 'moneyline'), None)
+            if not m: continue
+            try: eq, pr = json.loads(m['outcomes']) if isinstance(m['outcomes'], str) else m['outcomes'], [float(x) for x in (json.loads(m['outcomePrices']) if isinstance(m['outcomePrices'], str) else m['outcomePrices'])]
+            except Exception: continue
+            ini = m.get('gameStartTime') or ev.get('startTime') or ev.get('startDate')
+            if len(eq) != 2 or len(pr) != 2 or not ini or not all(0.03 < x < 0.97 for x in pr): continue
+            ini = str(ini).replace(' ', 'T'); ini = ini if ini.endswith('Z') or '+' in ini[10:] else ini + 'Z'
+            out.append(dict(id='poly' + str(ev.get('id')), commence_time=ini.replace('+00:00', 'Z').replace('+00', 'Z'), home_team=eq[0], away_team=eq[1],
+                            sport_title=(ev.get('title') or '').split(' - ', 1)[-1] or 'ATP', ref='Polymarket',
+                            bookmakers=[dict(key='pinnacle', markets=[dict(key='h2h', outcomes=[dict(name=eq[0], price=1 / pr[0]), dict(name=eq[1], price=1 / pr[1])])])]))
+        if len(evs) < 100: break
+    return out
+
 def picks(E, eventos, modelo, ahora):
     out = []
     for ev in eventos:
@@ -108,14 +132,21 @@ def picks(E, eventos, modelo, ahora):
                 r = E.rasgos(jug, riv, sup, f)
                 out.append(dict(tipo='tenis', id=ev['id'], torneo=ev.get('sport_title', 'ATP'), inicio=ev['commence_time'], jugador=nom, rival=riv,
                                 cuotaMinima=qmin, p=round(pj, 4), pPinnacle=round(pp, 4), cuotaPinnacle=round(1 / pp, 2), valor=round(pj / pp - 1, 4),
-                                superficie=sup, elo=round(r['elo']), partidos=E.NJ[jug], rank=E.RANK.get(jug), rankRival=E.RANK.get(riv)))
+                                superficie=sup, elo=round(r['elo']), partidos=E.NJ[jug], rank=E.RANK.get(jug), rankRival=E.RANK.get(riv), ref=ev.get('ref', 'Pinnacle')))
     return out
 
 def main():
     dir_tml, fmod, buzon = sys.argv[1:4]
     key = os.environ.get('THE_ODDS_API_KEY', '')
-    if not key: print('tenis: sin clave de The Odds API (especialista apagado)'); return
     modelo = json.load(open(fmod)); E, filas = cargar(dir_tml); print(f'tenis: {len(filas)} partidos de TML, {len(E.NJ)} jugadores')
+    if not key:  # gratis y sin clave: precio de Polymarket como referencia
+        try: eventos = polymarket_eventos()
+        except Exception as e: print(f'tenis Polymarket: {e}'); eventos = []
+        ps = picks(E, eventos, modelo, datetime.now(timezone.utc))
+        print(f'tenis (Polymarket, sin clave): {len(eventos)} partidos ATP abiertos, {len(ps)} picks')
+        try: b = json.load(open(buzon))
+        except Exception: b = []
+        json.dump(b + ps, open(buzon, 'w'), ensure_ascii=False); return
     deportes, _ = odds_api('sports', key)   # gratis: no gasta créditos
     activos = [d['key'] for d in deportes if d['key'].startswith('tennis_atp') and d.get('active')]
     eventos = []
