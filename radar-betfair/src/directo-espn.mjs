@@ -4,6 +4,7 @@
 // Uso: node src/directo-espn.mjs enviados.json   (env DURACION_MIN, INTERVALO_S, BANCA, TELEGRAM_*)
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
@@ -109,7 +110,11 @@ async function main() {
   if (!credenciales().ok && process.env.SIN_TELEGRAM !== '1') { console.error('Faltan TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID: sin ellos no llegan avisos'); process.exitCode = 1; return; }
   const fin = Date.now() + 60000 * Number(process.env.DURACION_MIN || 1), paso = 1000 * Number(process.env.INTERVALO_S || 90);
   const b = Number(process.env.BANCA || 400);
-  let vuelta = 0, fallosSeguidos = 0, ultimoLiq = 0; const vistos = {};
+  let vuelta = 0, fallosSeguidos = 0, ultimoLiq = 0, ultimaVersion = Date.now(); const vistos = {};
+  // autoactualización (5/12/2026): cada vuelta dura ~6 h; si mientras tanto se publica código nuevo del directo, se sale
+  // limpiamente para que el workflow lo cargue y siga (antes una vuelta empezada con la versión vieja seguía 6 h con ella)
+  const version = () => { try { return execSync('git rev-parse HEAD:radar-betfair 2>/dev/null', { encoding: 'utf8' }).trim(); } catch { return null; } };
+  const inicial = process.env.AUTO_ACTUALIZAR === '1' ? version() : null;
   const REG = process.env.REGISTRO || null;
   do {
     vuelta++;
@@ -139,6 +144,14 @@ async function main() {
     for (const [k, v] of Object.entries(env)) if (Date.now() - v > 2 * 86400000) delete env[k];
     fs.writeFileSync(file, JSON.stringify(env));
     if (Date.now() + paso >= fin) break;
+    if (inicial && Date.now() - ultimaVersion > 10 * 60000) {
+      ultimaVersion = Date.now();
+      try {
+        execSync('git fetch -q --depth 1 origin main', { stdio: 'ignore', timeout: 60000 });
+        const nueva = execSync('git rev-parse FETCH_HEAD:radar-betfair', { encoding: 'utf8' }).trim();
+        if (nueva && nueva !== inicial) { console.log(`código nuevo del directo (${nueva.slice(0, 8)}): se recarga`); fs.writeFileSync('actualizar', nueva); break; }
+      } catch (e) { console.log(`comprobar versión: ${e.message.split('\n')[0]}`); }
+    }
     await new Promise((r) => setTimeout(r, paso));
   } while (true);
 }
