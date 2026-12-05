@@ -1,0 +1,17 @@
+{
+ "id": "dir-ger.1-401884717",
+ "tipo": "directo",
+ "enviado": "2026-12-05T14:46:44.569Z",
+ "inicio": "2026-12-05T14:46:44.569Z",
+ "partido": "RB Leipzig – Mainz",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 17)",
+ "cuota": 1.79,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.1",
+  "evento": "401884717",
+  "dia": "2026-12-05",
+  "minuto": 17
+ }
+}
