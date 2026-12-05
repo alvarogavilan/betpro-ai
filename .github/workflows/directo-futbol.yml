@@ -1,6 +1,6 @@
 name: Directo fútbol 1ª parte (marcadores ESPN gratis)
 
-# Vigila cada 90 s los marcadores de ~50 ligas y avisa por Telegram cuando un partido va con 2 goles hacia el minuto 17-26
+# Vigila cada 90 s los marcadores de ~50 ligas y avisa por Telegram cuando un partido va con 2 goles entre el minuto 22 y el 26
 # de la 1ª parte, con la cuota mínima que debe pagar Bet365. Cada ejecución vigila hasta 5 h 50 min.
 # Con el repositorio PÚBLICO los minutos de GitHub son gratis: entonces se activan los horarios de abajo.
 on:
