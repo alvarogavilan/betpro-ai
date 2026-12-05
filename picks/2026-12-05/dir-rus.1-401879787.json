@@ -1,0 +1,17 @@
+{
+ "id": "dir-rus.1-401879787",
+ "tipo": "directo",
+ "enviado": "2026-12-05T12:34:22.990Z",
+ "inicio": "2026-12-05T12:34:22.990Z",
+ "partido": "Rodina Moscow – CSKA Moscow",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 18)",
+ "cuota": 1.97,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rus.1",
+  "evento": "401879787",
+  "dia": "2026-12-05",
+  "minuto": 18
+ }
+}
