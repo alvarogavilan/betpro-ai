@@ -1,0 +1,17 @@
+{
+ "id": "dir-aus.1-401892131",
+ "tipo": "directo",
+ "enviado": "2026-12-06T02:26:25.226Z",
+ "inicio": "2026-12-06T02:26:25.226Z",
+ "partido": "Wellington Phoenix – Adelaide United FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.13,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.1",
+  "evento": "401892131",
+  "dia": "2026-12-06",
+  "minuto": 26
+ }
+}
