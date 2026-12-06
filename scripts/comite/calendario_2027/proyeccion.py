@@ -13,6 +13,10 @@ def vol(m, base, perfil): return base * perfil.get(m, 1.0)
 FUT = {6: 0.55, 7: 0.6, 8: 0.9, 12: 0.95}
 EST = {  # nombre: (importe, cuota media, ventaja encogida, base/mes, perfil estacional)
     'directo':  (150, 2.02, 0.0211, 135, FUT),
+    # LiveScore (6/12): 311 ligas menores más; la prueba a ciegas da ~300 casos/mes (215 en verano, 426 en otoño) y +16 %
+    # a la cuota mínima exacta, pero esa cuota pide un 10 % de colchón: se supone que Bet365 ofrece el mercado y paga
+    # la mínima solo en 1 de cada 5 casos (60/mes) y se usa la MISMA ventaja encogida del directo, no el +16 %.
+    'directo_ls': (150, 2.15, 0.0211, 60, FUT),
     'nba':      (50, 1.91, 0.0093, 17, {5: 0.5, 6: 0.1, 7: 0, 8: 0, 9: 0, 10: 0.6}),
     'tenis':    (50, 2.20, 0.0149, 7.5, {12: 0, 1: 1.2}),
     'empates':  (50, 3.30, 0.0022, 8, {6: 0.25, 7: 0.25}),
@@ -35,7 +39,7 @@ for s in MES:
     for tag, f in (('dia', 1.0), ('sabado', 3.0)):
         d = np.zeros(N)
         for k, (imp, q, e, base, perf) in EST.items():
-            lam = vol(m, base, perf) / dias * (f if k == 'directo' else 1); p = (1 + e) / q
+            lam = vol(m, base, perf) / dias * (f if k.startswith('directo') else 1); p = (1 + e) / q
             n = rng.poisson(lam, N); d += imp * (rng.binomial(n, p) * q - n)
         fila[f'p_{tag}_verde'] = round(100 * float((d > 0).mean())); fila[f'p_{tag}_sin'] = round(100 * float((d == 0).mean()))
     out['meses'].append(fila)
