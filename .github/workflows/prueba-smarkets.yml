@@ -34,7 +34,10 @@ jobs:
           if live:
               mk = g(f"/events/{','.join(e['id'] for e in live[:5])}/markets/")['markets']
               print('   mercados en directo:', ' · '.join(sorted({m['name'] for m in mk}))[:1500])
-              m1 = [m for m in mk if 'half' in m['name'].lower()][:3]
+              print('   NOMBRES con half/1st:', sorted({m['name'] for m in mk if 'half' in m['name'].lower() or '1st' in m['name'].lower()})[:60])
+              print('   ligas en directo (todas):', sorted({e['full_slug'].split('/')[3] for e in g('/events/?type=football_match&state=live&limit=200')['events']}))
+              m1 = [m for m in mk if 'half' in m['name'].lower() and 'over/under 2.5' in m['name'].lower()][:2] or [m for m in mk if 'half' in m['name'].lower()][:2]
+              print('   elegidos:', [(m['name'], m['id']) for m in m1])
               if m1:
                   q = g(f"/markets/{','.join(m['id'] for m in m1)}/quotes/"); print('   cotizaciones 1ª parte:', json.dumps(q)[:800])
                   c = g(f"/markets/{','.join(m['id'] for m in m1)}/contracts/"); print('   contratos:', json.dumps(c)[:800])
