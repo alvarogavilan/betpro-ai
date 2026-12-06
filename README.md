@@ -1,21 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 22:50 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 23:01 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 33 | 17 | 16 | 3700 € | +77,00 € | 2,1 % |
-| directo | 32 | 17 | 15 | 3600 € | +177,00 € | 4,9 % |
+| **Total** | 34 | 17 | 17 | 3850 € | −73,00 € | -1,9 % |
+| directo | 33 | 17 | 16 | 3750 € | +27,00 € | 0,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 33 | 17 | 16 | 3700 € | +77,00 € | 2,1 % |
+| 2026-12 | 34 | 17 | 17 | 3850 € | −73,00 € | -1,9 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ⏳  |  |
+| 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | Guabirá – ABB | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,66 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | SV Elversberg – VfB Stuttgart | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,05 | 150 € | ✅ 3-0 al descanso | +157,50 € |
 | 2026-12-06 | directo | Tromso – IK Start | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ❌ 2-0 al descanso | −150,00 € |

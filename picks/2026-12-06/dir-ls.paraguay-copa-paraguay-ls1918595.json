@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 2.06,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.paraguay-copa-paraguay",
   "evento": "ls1918595",
@@ -19,5 +19,9 @@
   "cuota": 2.16,
   "cuotaNeta": 2.14,
   "importe": 168
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 1', 18') · aviso en el min 26",
+ "liquidado": "2026-12-06T23:01:51.820Z",
+ "avisado": "2026-12-06T23:01:51.820Z"
 }
