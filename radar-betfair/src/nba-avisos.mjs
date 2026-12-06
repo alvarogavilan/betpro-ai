@@ -385,9 +385,50 @@ async function pedirOdds(ctx) {
   return parsearOdds(res.data);
 }
 
+async function reevaluar(ctx, jor, hoy) {
+  const { estado, modelo, ahora, enviar, log } = ctx;
+  const juegos = await pedirOdds(ctx);
+  congelarAperturas(estado, juegos, ahora.toISOString());
+  const vistos = new Set(jor.evaluados || jor.picks.map((x) => x.split(':')[0])), hist = historialCompleto(ctx.semilla, estado), cands = [];
+  for (const j of juegos) {
+    if (j.date_et !== hoy || Date.parse(j.commence_time) <= ahora.getTime() + 30 * 60000 || vistos.has(j.id)) continue;
+    const a = estado.aperturas[j.id]; if (!fin(a?.open_total) || !fin(a?.open_spread_home)) continue;
+    const g = { game_id: j.id, home_team: j.home_team, away_team: j.away_team, start_time_utc: new Date(j.commence_time).toISOString(), date_et: j.date_et,
+      season: temporada(j.date_et), open_total: a.open_total, open_spread_home: a.open_spread_home };
+    const c = candidato(g, calcularFeatures(g, hist, modelo), modelo); cands.push(c);
+    log(`· (nuevo) ${g.home_team}–${g.away_team}: total ${g.open_total} · hándicap local ${g.open_spread_home} → ${c.mercado} ${c.lado} EV ${(100 * c.ev_prev).toFixed(1)}%`);
+  }
+  jor.evaluados = [...vistos, ...cands.map((c) => c.game.game_id)];
+  const libres = (modelo.top_k_por_dia ?? 2) - jor.picks.length;
+  const top = seleccionarTop(cands, { ...modelo, top_k_por_dia: libres }, Object.fromEntries(juegos.map((j) => [j.id, j])));
+  for (const s of top) {
+    const texto = textoPick(s);
+    estado.picks.push({ id: s.game.game_id, date_et: hoy, start_time_utc: s.game.start_time_utc, home_team: s.game.home_team, away_team: s.game.away_team,
+      mercado: s.mercado, lado: s.lado, linea: s.linea_ref, mov_previsto: +s.mov_previsto.toFixed(3), ev_prev: +s.ev_prev.toFixed(4),
+      apuesta: s.mercado === 'total' ? `${s.lado === 'OVER' ? 'Más' : 'Menos'} ${num(s.linea_ref)}` : `${s.lado === 'LOCAL' ? s.game.home_team : s.game.away_team} ${signo(s.lado === 'LOCAL' ? s.linea_ref : -s.linea_ref)}`,
+      estado: 'pendiente', enviado: ahora.toISOString(), analisis: fichaNba(s) });
+    const m = { texto, enviado: false }; jor.mensajes = [...(jor.mensajes || []), m]; jor.picks.push(`${s.game.game_id}:${s.mercado}`);
+    log(texto); m.enviado = await enviar(texto);
+    // el repaso va fuera del resumen de la mañana: se apunta aquí en el libro para que se liquide y cuente
+    if (m.enviado && process.env.REGISTRO && process.env.PRUEBA !== '1') {
+      try { const R = await import('./registro.mjs'); R.anotar(process.env.REGISTRO, [R.deNba(estado.picks.at(-1))]); R.sincronizar(process.env.REGISTRO, `Pick NBA ${s.game.home_team}-${s.game.away_team}`); }
+      catch (e) { log(`registro: ${e.message}`); }
+    }
+  }
+  log(`apertura ${hoy} (repaso): ${cands.length} partidos nuevos evaluados, ${top.length} picks nuevos`);
+  return { repaso: true, picks: top, candidatos: cands };
+}
+
 export async function modoApertura(ctx) {
   const { estado, modelo, ahora, enviar, log } = ctx, hoy = fechaET(ahora.toISOString());
   const jor = estado.jornadas[hoy];
+  // Con la fuente gratis (ESPN) no se gastan créditos: si ya se hizo la apertura pero quedan picks libres, se vuelve a mirar
+  // por si han salido líneas nuevas. 4-6/12: a las 07:25 ESPN solo tenía líneas de 2 de los 7 partidos y el resto no se
+  // evaluaba en todo el día. Cada partido se evalúa UNA sola vez (con su primera línea), como en la prueba a ciegas.
+  if (jor && ctx.gratis && (jor.picks || []).length < (modelo.top_k_por_dia ?? 2)) {
+    for (const m of (jor.mensajes || []).filter((x) => !x.enviado)) m.enviado = await enviar(m.texto);
+    return reevaluar(ctx, jor, hoy);
+  }
   if (jor) {   // ya se hizo hoy: no se gasta crédito; solo se reintenta el envío si falló Telegram
     const pend = (jor.mensajes || []).filter((m) => !m.enviado);
     for (const m of pend) m.enviado = await enviar(m.texto);
@@ -421,8 +462,8 @@ export async function modoApertura(ctx) {
     mensajes.push({ texto, enviado: false });
   }
   for (const m of mensajes) { log(m.texto); m.enviado = await enviar(m.texto); }
-  estado.jornadas[hoy] = { hecha: ahora.toISOString(), partidos: cands.length, picks: top.map((s) => `${s.game.game_id}:${s.mercado}`), mensajes };
-  log(`apertura ${hoy}: ${juegos.length} partidos con cuotas, ${cands.length} de hoy evaluados, ${top.length} picks con EV > 0`);
+  estado.jornadas[hoy] = { hecha: ahora.toISOString(), partidos: cands.length, picks: top.map((s) => `${s.game.game_id}:${s.mercado}`), mensajes, evaluados: cands.map((c) => c.game.game_id) };
+  log(`apertura ${hoy}: ${juegos.length} partidos con cuotas, ${cands.length} de hoy evaluados, ${top.length} picks con ventaja prevista ≥ ${(100 * (modelo.ev_minimo_alerta ?? 0)).toFixed(1)} %`);
   return { picks: top, candidatos: cands, mensajes };
 }
 
@@ -536,7 +577,7 @@ async function main() {
   // Sin clave (o con FUENTE_NBA=espn): líneas y resultados públicos de ESPN, gratis y sin límite mensual
   const usarEspn = !key || process.env.FUENTE_NBA === 'espn';
   if (usarEspn) console.log('Fuente NBA: ESPN (gratis, sin clave)');
-  const ctx = { api: usarEspn ? crearApiEspn() : crearApi(key), estado, modelo, semilla, ahora: new Date(), enviar, log: (t) => console.log(t) };
+  const ctx = { api: usarEspn ? crearApiEspn() : crearApi(key), gratis: usarEspn, estado, modelo, semilla, ahora: new Date(), enviar, log: (t) => console.log(t) };
   try { await ejecutar(modo, ctx); }
   finally { fs.writeFileSync(fichero, JSON.stringify(estado)); }
 }

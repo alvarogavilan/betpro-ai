@@ -106,11 +106,17 @@ export function confirmados(cands, vistos, ahora = Date.now(), espera = Number(p
   }
   return ok;
 }
+/** Betfair Exchange cobra comisión sobre lo ganado: para ganar lo mismo que en Bet365 a la cuota q hace falta
+ *  1 + (q − 1)/(1 − comisión). Comisión de Betfair España: 5 % por defecto (COMISION_BETFAIR para cambiarla). */
+export const COMISION_BETFAIR = () => Number(process.env.COMISION_BETFAIR || 0.05);
+export const cuotaBetfair = (q) => Math.ceil((1 + (q - 1) / (1 - COMISION_BETFAIR())) * 100) / 100;
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
   return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
+    `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(q))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
+    (String(p.liga).startsWith('ls.') ? `Liga menor: si Bet365 no la tiene en directo, mírala en Betfair; si no está en ninguna, déjala.\n` : '') +
     `Si ya paga menos o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
     fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('') +
     (Math.abs(p.gl - p.gv) === 2 ? '\n🔎 Va 2-0: el 3.er gol llega más que con 1-1 (59,6 % frente a 53,5 % en 2024-26); la cuota mínima ya lo tiene en cuenta.'
