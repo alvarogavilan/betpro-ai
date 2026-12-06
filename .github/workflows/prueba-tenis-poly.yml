@@ -1,0 +1,21 @@
+name: Prueba tenis Polymarket (sin enviar nada)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - run: |
+          cd radar-betfair/py && python3 -c "
+          import tenis_vivo as t
+          ev = t.polymarket_eventos()
+          print('partidos ATP abiertos en Polymarket:', len(ev))
+          for e in ev[:5]: print(e['commence_time'], e['home_team'], '-', e['away_team'], e['sport_title'])"
