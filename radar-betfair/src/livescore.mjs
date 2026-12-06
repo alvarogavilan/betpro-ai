@@ -18,7 +18,9 @@ async function json(fetchFn, u, intentos = 3) {
 // el CompId de algunas ligas cada temporada y así la historia de una liga no se parte en trozos.
 export const sinTemporada = (x) => String(x || '').replace(/\s+(\d{2}\/\d{2}|\d{4}\/\d{2,4}|\d{4})$/, '').trim();
 export const slugLS = (n) => n.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-export const nombreLS = (s) => `${s.Cnm}: ${sinTemporada(s.CompN || s.Snm)}`;
+// fases de una misma liga (grupos, Apertura/Clausura, play-off…) se juntan: más historia por liga
+export const sinFase = (x) => String(x || '').replace(/:\s*(Group|Grupo|Girone|Apertura|Clausura|Torneo|Playoffs?|Play-offs?|Championship Round|Relegation Round|Regular Season|Round|Stage|Phase|Zone)\b.*$/i, '').trim();
+export const nombreLS = (s) => `${s.Cnm}: ${sinFase(sinTemporada(s.CompN || s.Snm))}`;
 export const claveLS = (s) => `ls.${slugLS(nombreLS(s))}`;
 /** «23'» → 23 · «45+2'» → 45 · «HT»/«FT»/«NS» → null */
 export function minutoLS(eps) { const m = String(eps ?? '').match(/^(\d+)(?:\+\d+)?'$/); return m ? Number(m[1]) : null; }
@@ -72,9 +74,21 @@ export async function diaLS(fecha, fetchFn = globalThis.fetch, pausa = 150) {
   return out;
 }
 
+/** Vuelve a calcular la clave de una fila guardada a partir de su nombre (por si cambia la forma de agrupar ligas). */
+export function reclave(f) { const [c, ...r] = String(f.nombre).split(': '); const nombre = `${c}: ${sinFase(sinTemporada(r.join(': ')))}`; return { ...f, nombre, liga: `ls.${slugLS(nombre)}` }; }
+
 async function main() {
   const [, , modo, desde, hasta, salida] = process.argv;
-  if (modo !== 'historial') { console.error('uso: node src/livescore.mjs historial AAAA-MM-DD AAAA-MM-DD salida.jsonl'); process.exitCode = 1; return; }
+  if (modo === 'anadir') {   // node src/livescore.mjs anadir historial.jsonl DIAS: añade los últimos DIAS días que falten
+    const f = desde, dias = Number(hasta || 3), filas = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => reclave(JSON.parse(l))) : [];
+    const hay = new Set(filas.map((x) => x.fecha)); let n = 0;
+    for (let k = dias; k >= 1; k--) {
+      const dia = new Date(Date.now() - k * 86400000).toISOString().slice(0, 10); if (hay.has(dia)) continue;
+      try { const nuevas = (await diaLS(dia)).map(reclave); filas.push(...nuevas); n += nuevas.length; } catch (e) { console.error(`${dia}: ${e.message}`); }
+    }
+    fs.writeFileSync(f, filas.map((x) => JSON.stringify(x)).join('\n') + '\n'); console.error(`LiveScore: +${n} partidos (total ${filas.length})`); return;
+  }
+  if (modo !== 'historial') { console.error('uso: node src/livescore.mjs historial AAAA-MM-DD AAAA-MM-DD salida.jsonl | anadir historial.jsonl DIAS'); process.exitCode = 1; return; }
   const out = fs.createWriteStream(salida || 'historial_livescore.jsonl'); let n = 0, dias = 0;
   for (let t = Date.parse(desde); t <= Date.parse(hasta); t += 86400000) {
     const dia = new Date(t).toISOString().slice(0, 10);
