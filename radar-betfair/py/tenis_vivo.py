@@ -92,7 +92,7 @@ def polymarket_eventos(serie=10365, fetch=None):
     hace de «precio justo» (comprobado con oct-dic 2026: scripts/comite/tenis_poly). La cuota de Bet365 se comprueba a mano."""
     def get(u):
         if fetch: return fetch(u)
-        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r: return json.load(r)
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (betpro-biblioteca)', 'Accept': 'application/json'}), timeout=30) as r: return json.load(r)   # sin Accept, Polymarket responde 406 (6/12/2026)
     out = []
     for off in range(0, 1000, 100):
         evs = get(f'{POLY}/events?series_id={serie}&closed=false&limit=100&offset={off}')
