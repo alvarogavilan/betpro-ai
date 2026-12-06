@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 21:00 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 22:50 UTC.
 
 ## Balance
 
@@ -15,6 +15,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ⏳  |  |
 | 2026-12-06 | directo | Guabirá – ABB | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,66 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | SV Elversberg – VfB Stuttgart | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,05 | 150 € | ✅ 3-0 al descanso | +157,50 € |
 | 2026-12-06 | directo | Tromso – IK Start | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ❌ 2-0 al descanso | −150,00 € |
