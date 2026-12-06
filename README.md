@@ -1,20 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 14:57 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 16:34 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 28 | 14 | 14 | 2950 € | −241,00 € | -8,2 % |
-| directo | 27 | 14 | 13 | 2850 € | −141,00 € | -4,9 % |
+| **Total** | 29 | 15 | 14 | 3100 € | −14,50 € | -0,5 % |
+| directo | 28 | 15 | 13 | 3000 € | +85,50 € | 2,8 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 28 | 14 | 14 | 2950 € | −241,00 € | -8,2 % |
+| 2026-12 | 29 | 15 | 14 | 3100 € | −14,50 € | -0,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-06 | directo | Tromso – IK Start | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ⏳  |  |
+| 2026-12-06 | directo | Réal Bamako – Club Sportif Sfaxien | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,56 | 150 € | ⏳  |  |
+| 2026-12-06 | directo | Rio Ave – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |
 | 2026-12-06 | directo | Everton – Fulham | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,33 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-06 | directo | Wellington Phoenix – Adelaide United FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,13 | 150 € | ⏳  |  |
 | 2026-12-06 | directo | Deportivo Cali – América de Cali | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,48 | 150 € | ⏳  |  |
