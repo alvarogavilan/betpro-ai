@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.1-401879212",
+ "tipo": "directo",
+ "enviado": "2026-12-06T14:26:45.165Z",
+ "inicio": "2026-12-06T14:26:45.165Z",
+ "partido": "Everton – Fulham",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.33,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.1",
+  "evento": "401879212",
+  "dia": "2026-12-06",
+  "minuto": 26
+ }
+}
