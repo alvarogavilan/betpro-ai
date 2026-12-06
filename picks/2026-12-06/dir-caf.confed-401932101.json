@@ -1,0 +1,17 @@
+{
+ "id": "dir-caf.confed-401932101",
+ "tipo": "directo",
+ "enviado": "2026-12-06T16:25:19.276Z",
+ "inicio": "2026-12-06T16:25:19.276Z",
+ "partido": "Réal Bamako – Club Sportif Sfaxien",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.56,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.confed",
+  "evento": "401932101",
+  "dia": "2026-12-06",
+  "minuto": 25
+ }
+}
