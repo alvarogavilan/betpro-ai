@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { minutoLS, enJuegoLS, mismoPartido, diaLS } from '../src/livescore.mjs';
+
+test('minuto de LiveScore', () => {
+  assert.equal(minutoLS("23'"), 23); assert.equal(minutoLS("45+2'"), 45); assert.equal(minutoLS('HT'), null); assert.equal(minutoLS('FT'), null);
+});
+test('partido en juego con el formato de ESPN', () => {
+  const p = enJuegoLS({ CompId: '77', Cnm: 'Spain', CompN: 'Segunda Federacion' }, { Eid: '9', Eps: "24'", T1: [{ Nm: 'Ourense' }], T2: [{ Nm: 'Arenteiro' }], Tr1: '2', Tr2: '0' });
+  assert.deepEqual([p.liga, p.parte, p.minuto, p.gl, p.gv, p.id], ['ls.77', 1, 24, 2, 0, 'ls9']);
+  assert.equal(enJuegoLS({ CompId: '1' }, { Eps: "61'", T1: [{ Nm: 'a' }], T2: [{ Nm: 'b' }] }).parte, 2);
+});
+test('mismo partido en ESPN y LiveScore', () => {
+  assert.ok(mismoPartido({ local: 'Real Sociedad B', visitante: 'CD Lugo', gl: 1, gv: 1 }, { local: 'Sociedad B', visitante: 'Lugo', gl: 1, gv: 1 }));
+  assert.ok(!mismoPartido({ local: 'Lugo', visitante: 'Ourense', gl: 1, gv: 1 }, { local: 'Lugo', visitante: 'Ourense', gl: 2, gv: 1 }));
+});
+test('historia de un día: minutos y lado de los goles de la 1ª parte', async () => {
+  const fake = async (u) => ({ ok: true, json: async () => u.includes('/date/') ? { Stages: [{ CompId: '5', Cnm: 'Italy', CompN: 'Serie D', Events: [
+    { Eid: '1', Eps: 'FT', Trh1: '1', Trh2: '1' }, { Eid: '2', Eps: 'FT', Trh1: '0', Trh2: '1' }, { Eid: '3', Eps: 'NS' }] }] }
+    : { Incs: { '1': [{ Min: 30, Sc: [1, 1] }, { Min: 12, Sc: [1, 0] }, { Min: 20, IT: 43 }] } } });
+  const f = await diaLS('2026-03-01', fake, 0);
+  assert.equal(f.length, 2);
+  assert.deepEqual(f[0], { liga: 'ls.5', nombre: 'Italy: Serie D', fecha: '2026-03-01', ht: 2, m1: [12, 30], e1: 'lv' });
+  assert.equal(f[1].ht, 1);
+});

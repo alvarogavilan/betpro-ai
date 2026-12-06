@@ -1,0 +1,80 @@
+name: Historial LiveScore (ligas que ESPN no tiene)
+
+# Descarga de livescore.com (JSON público, gratis, solo marcadores) los goles al descanso de todos los partidos
+# desde diciembre de 2025 y, en los de 2+ goles en la 1ª parte, el minuto de cada gol. Sirve para ampliar el directo
+# a 1.ª/2.ª RFEF, Serie C/D, Regionalligas, inferiores inglesas, etc. Resultado: rama biblioteca-viva (directo/).
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (AAAA-MM-DD)'
+        required: false
+        default: '2025-12-01'
+
+permissions:
+  contents: write
+
+jobs:
+  tramos:
+    runs-on: ubuntu-latest
+    outputs:
+      t: ${{ steps.t.outputs.t }}
+    steps:
+      - id: t
+        run: |
+          T=$(python3 -c "
+          import datetime as d,json,sys
+          a=d.date.fromisoformat('${{ inputs.desde || '2025-12-01' }}'); b=d.date.today()-d.timedelta(days=1); out=[]
+          while a<=b:
+              c=min(a+d.timedelta(days=13),b); out.append(f'{a}_{c}'); a=c+d.timedelta(days=1)
+          print(json.dumps(out))")
+          echo "$T"; echo "t=$T" >> "$GITHUB_OUTPUT"
+
+  descargar:
+    needs: tramos
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        tramo: ${{ fromJSON(needs.tramos.outputs.t) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar ${{ matrix.tramo }}
+        run: |
+          IFS=_ read A B <<< "${{ matrix.tramo }}"
+          node radar-betfair/src/livescore.mjs historial "$A" "$B" "ls_${{ matrix.tramo }}.jsonl" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ls_${{ matrix.tramo }}
+          path: ls_${{ matrix.tramo }}.jsonl
+          retention-days: 7
+          if-no-files-found: ignore
+
+  juntar:
+    needs: descargar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ls_*
+          merge-multiple: true
+          path: partes
+      - name: Guardar en la rama biblioteca-viva
+        run: |
+          cat partes/*.jsonl | grep -v '^$' > historial_livescore.jsonl
+          wc -l historial_livescore.jsonl
+          python3 -c "
+          import json,collections
+          c=collections.Counter(json.loads(l)['liga'] for l in open('historial_livescore.jsonl'))
+          print(len(c),'competiciones;',sum(1 for v in c.values() if v>=30),'con 30+ partidos')"
+          git clone -q --depth 1 --branch biblioteca-viva "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vivo
+          mkdir -p vivo/directo && gzip -c historial_livescore.jsonl > vivo/directo/historial_livescore.jsonl.gz
+          cd vivo && git add -A && git -c user.name=biblioteca-viva[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Directo: historial LiveScore" && git push -q origin HEAD:biblioteca-viva
