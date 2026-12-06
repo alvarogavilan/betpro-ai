@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { partidosLS, mismoPartido } from './livescore.mjs';
+import { over25Primera } from './smarkets.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
@@ -117,6 +118,7 @@ export function textoAviso(p, b) {
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
     `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(q))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
     (String(p.liga).startsWith('ls.') ? `Liga menor: si Bet365 no la tiene en directo, mírala en Betfair; si no está en ninguna, déjala.\n` : '') +
+    (p.smarkets?.cuota ? `📈 Precio de mercado ahora (exchange Smarkets, solo de referencia): <b>${c2(p.smarkets.cuota)}</b>${p.smarkets.cuota >= q ? ' ✅ por encima de la mínima: es fácil que Bet365/Betfair la paguen' : ' ⚠️ por debajo de la mínima: probablemente no se pueda'}.\n` : '') +
     `Si ya paga menos o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
     fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('') +
     (Math.abs(p.gl - p.gv) === 2 ? '\n🔎 Va 2-0: el 3.er gol llega más que con 1-1 (59,6 % frente a 53,5 % en 2024-26); la cuota mínima ya lo tiene en cuenta.'
@@ -154,6 +156,7 @@ async function main() {
     if (vuelta === 1 && errores.length) console.log(errores.slice(0, 5).join('\n'));
     if (process.env.MUESTRA === '1') for (const p of partidos.slice(0, 15)) console.log(`  ${p.nombreLiga}: ${p.local} ${p.gl}-${p.gv} ${p.visitante} · parte ${p.parte} · min ${p.minuto}`);
     for (const p of nuevos) {
+      try { p.smarkets = await over25Primera(p.local, p.visitante); } catch (e) { console.log(`smarkets: ${e.message}`); }
       const t = textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
