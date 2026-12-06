@@ -1,0 +1,17 @@
+{
+ "id": "dir-bol.1-401936943",
+ "tipo": "directo",
+ "enviado": "2026-12-06T20:24:11.164Z",
+ "inicio": "2026-12-06T20:24:11.164Z",
+ "partido": "Guabirá – ABB",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.66,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "bol.1",
+  "evento": "401936943",
+  "dia": "2026-12-06",
+  "minuto": 25
+ }
+}
