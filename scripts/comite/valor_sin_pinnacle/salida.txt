@@ -1,0 +1,29 @@
+filas 41458
+HA pinnacle       umbral 0.07 | ajuste +41.4% (109) | A CIEGAS +34.4% (38) IC90 [-26.2,+100.9] | 2425:+45.5 2526:+19.2 2627:+nan
+HA media          umbral 0.07 | ajuste +34.1% (164) | A CIEGAS -3.1% (32) IC90 [-62.5,+70.3] | 2425:+155.0 2526:-54.2 2627:-100.0
+HA betfair_ex sin apuestas suficientes
+HA media+betfair sin apuestas suficientes
+HDA pinnacle       umbral 0.07 | ajuste +33.1% (145) | A CIEGAS +20.8% (68) IC90 [-22.7,+68.2] | 2425:+33.4 2526:-4.0 2627:+nan
+HDA media          umbral 0.07 | ajuste +24.8% (181) | A CIEGAS +18.9% (41) IC90 [-40.2,+84.1] | 2425:+96.2 2526:+36.8 2627:-100.0
+HDA betfair_ex sin apuestas suficientes
+HDA media+betfair sin apuestas suficientes
+
+Todos los umbrales (sin elegir), a ciegas 2024-2027, Bet365 frente a la media del mercado:
+  HA  ≥0.00: ajuste -4.8% (2354) · a ciegas -6.2% (935) IC90 (-16.6, 4.0)
+  HA  ≥0.02: ajuste +1.4% (1119) · a ciegas -2.6% (382) IC90 (-19.3, 14.7)
+  HA  ≥0.03: ajuste +4.1% (757) · a ciegas -7.3% (249) IC90 (-28.4, 14.5)
+  HA  ≥0.04: ajuste +10.7% (525) · a ciegas -4.5% (171) IC90 (-30.8, 23.2)
+  HA  ≥0.05: ajuste +11.8% (349) · a ciegas -10.3% (106) IC90 (-43.2, 24.5)
+  HA  ≥0.07: ajuste +34.1% (164) · a ciegas -3.1% (32) IC90 (-63.3, 63.3)
+  HDA ≥0.00: ajuste -2.7% (3003) · a ciegas -2.8% (1278) IC90 (-12.0, 6.0)
+  HDA ≥0.02: ajuste +2.2% (1306) · a ciegas -2.1% (488) IC90 (-17.3, 13.6)
+  HDA ≥0.03: ajuste +3.0% (865) · a ciegas -4.0% (320) IC90 (-22.7, 15.8)
+  HDA ≥0.04: ajuste +8.5% (586) · a ciegas -2.6% (220) IC90 (-26.6, 22.7)
+  HDA ≥0.05: ajuste +7.2% (390) · a ciegas +4.5% (133) IC90 (-26.6, 39.4)
+  HDA ≥0.07: ajuste +24.8% (181) · a ciegas +18.9% (41) IC90 (-42.1, 82.3)
+  D   ≥0.00: ajuste +5.0% (649) · a ciegas +6.4% (343) IC90 (-11.5, 24.2)
+  D   ≥0.02: ajuste +7.1% (187) · a ciegas -0.3% (106) IC90 (-34.2, 33.4)
+  D   ≥0.03: ajuste -4.9% (108) · a ciegas +7.9% (71) IC90 (-34.9, 55.1)
+  D   ≥0.04: ajuste -10.0% (61) · a ciegas +3.8% (49) IC90 (-45.9, 57.4)
+  D   ≥0.05: ajuste -31.7% (41) · a ciegas +62.4% (27) IC90 (-17.8, 147.2)
+  D   ≥0.07: ajuste -64.7% (17) · a ciegas +97.2% (9) IC90 (nan, nan)
