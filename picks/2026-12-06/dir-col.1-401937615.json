@@ -1,0 +1,17 @@
+{
+ "id": "dir-col.1-401937615",
+ "tipo": "directo",
+ "enviado": "2026-12-06T00:26:30.894Z",
+ "inicio": "2026-12-06T00:26:30.894Z",
+ "partido": "Deportivo Cali – América de Cali",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.48,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "col.1",
+  "evento": "401937615",
+  "dia": "2026-12-06",
+  "minuto": 25
+ }
+}
