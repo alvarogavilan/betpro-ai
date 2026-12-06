@@ -7,10 +7,11 @@
  "seleccion": "Gana Luca Potenza",
  "cuota": 1.15,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Luca Potenza",
   "rival": "Isaac Nortey",
   "torneo": "Monastir 3: Luca Potenza vs Isaac Nortey"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

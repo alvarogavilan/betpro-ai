@@ -7,10 +7,11 @@
  "seleccion": "Gana Radu David Turcanu",
  "cuota": 1.67,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Radu David Turcanu",
   "rival": "Luis Carlos Alvarez",
   "torneo": "La Paz: Luis Carlos Alvarez vs Radu David Turcanu"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

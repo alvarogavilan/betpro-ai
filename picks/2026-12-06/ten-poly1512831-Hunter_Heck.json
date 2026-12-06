@@ -7,10 +7,11 @@
  "seleccion": "Gana Hunter Heck",
  "cuota": 1.81,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Hunter Heck",
   "rival": "Ben Jones",
   "torneo": "Copenhagen: Hunter Heck vs Ben Jones"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

@@ -7,10 +7,11 @@
  "seleccion": "Gana Oliver Bonding",
  "cuota": 1.56,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Oliver Bonding",
   "rival": "Oliver Okonkwo",
   "torneo": "Copenhagen: Oliver Bonding vs Oliver Okonkwo"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

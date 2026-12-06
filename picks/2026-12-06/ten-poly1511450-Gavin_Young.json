@@ -7,10 +7,11 @@
  "seleccion": "Gana Gavin Young",
  "cuota": 2.26,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Gavin Young",
   "rival": "Lui Maxted",
   "torneo": "Trnava: Gavin Young vs Lui Maxted"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

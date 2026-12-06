@@ -7,10 +7,11 @@
  "seleccion": "Gana Moerani Bouzige",
  "cuota": 2.5,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Moerani Bouzige",
   "rival": "Karan Singh",
   "torneo": "Nonthaburi 3: Karan Singh vs Moerani Bouzige"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

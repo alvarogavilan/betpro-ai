@@ -7,10 +7,11 @@
  "seleccion": "Gana Nikolai Barsukov",
  "cuota": 1.83,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Nikolai Barsukov",
   "rival": "Aleksandr Braynin",
   "torneo": "Trnava 2: Nikolai Barsukov vs Aleksandr Braynin"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

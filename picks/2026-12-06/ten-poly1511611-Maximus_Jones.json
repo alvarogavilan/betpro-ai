@@ -7,10 +7,11 @@
  "seleccion": "Gana Maximus Jones",
  "cuota": 1.82,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Maximus Jones",
   "rival": "Thijs Boogaard",
   "torneo": "Nonthaburi 3: Thijs Boogaard vs Maximus Jones"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

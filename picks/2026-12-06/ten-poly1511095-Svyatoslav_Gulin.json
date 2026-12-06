@@ -7,10 +7,11 @@
  "seleccion": "Gana Svyatoslav Gulin",
  "cuota": 2.81,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Svyatoslav Gulin",
   "rival": "Filip Misolic",
   "torneo": "Soma Bay 2: Svyatoslav Gulin vs Filip Misolic"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

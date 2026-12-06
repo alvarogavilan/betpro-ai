@@ -7,10 +7,11 @@
  "seleccion": "Gana Keshav Chopra",
  "cuota": 1.64,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Keshav Chopra",
   "rival": "Boris Arias",
   "torneo": "La Paz: Keshav Chopra vs Boris Arias"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

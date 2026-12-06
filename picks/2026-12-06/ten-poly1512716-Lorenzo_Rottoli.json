@@ -7,10 +7,11 @@
  "seleccion": "Gana Lorenzo Rottoli",
  "cuota": 1.53,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Lorenzo Rottoli",
   "rival": "Andrea Colombo",
   "torneo": "Trnava 2: Lorenzo Rottoli vs Andrea Colombo"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

@@ -7,10 +7,11 @@
  "seleccion": "Gana Nicolas Jarry",
  "cuota": 1.31,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Nicolas Jarry",
   "rival": "Lorenzo Claverie",
   "torneo": "La Paz: Nicolas Jarry vs Lorenzo Claverie"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

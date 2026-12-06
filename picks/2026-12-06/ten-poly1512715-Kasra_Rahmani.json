@@ -7,10 +7,11 @@
  "seleccion": "Gana Kasra Rahmani",
  "cuota": 1.91,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Kasra Rahmani",
   "rival": "Alberto Barroso Campos",
   "torneo": "Monastir 3: Alberto Barroso Campos vs Kasra Rahmani"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

@@ -7,10 +7,11 @@
  "seleccion": "Gana Fermin Tenti",
  "cuota": 1.28,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Fermin Tenti",
   "rival": "Tsz Fu Wong",
   "torneo": "Rio de Janeiro: Fermin Tenti vs Tsz Fu Wong"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

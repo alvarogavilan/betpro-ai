@@ -7,10 +7,11 @@
  "seleccion": "Gana Julian Cundom",
  "cuota": 1.23,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Julian Cundom",
   "rival": "Enrique Bogo",
   "torneo": "Rio de Janeiro: Enrique Bogo vs Julian Cundom"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

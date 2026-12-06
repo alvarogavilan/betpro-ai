@@ -7,10 +7,11 @@
  "seleccion": "Gana Miguel Damas",
  "cuota": 1.92,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Miguel Damas",
   "rival": "Pedro Sakamoto",
   "torneo": "Rio de Janeiro: Miguel Damas vs Pedro Sakamoto"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

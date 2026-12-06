@@ -7,10 +7,11 @@
  "seleccion": "Gana Valerio Aboian",
  "cuota": 1.69,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Valerio Aboian",
   "rival": "Murkel Dellien",
   "torneo": "La Paz: Valerio Aboian vs Murkel Dellien"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

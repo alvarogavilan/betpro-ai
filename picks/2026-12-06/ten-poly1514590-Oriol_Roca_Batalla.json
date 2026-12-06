@@ -7,10 +7,11 @@
  "seleccion": "Gana Oriol Roca Batalla",
  "cuota": 1.23,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Oriol Roca Batalla",
   "rival": "Daniel Dutra da Silva",
   "torneo": "Rio de Janeiro: Oriol Roca Batalla vs Daniel Dutra da Silva"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

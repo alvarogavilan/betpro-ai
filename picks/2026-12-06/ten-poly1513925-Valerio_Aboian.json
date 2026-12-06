@@ -7,10 +7,11 @@
  "seleccion": "Gana Valerio Aboian",
  "cuota": 3.04,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Valerio Aboian",
   "rival": "Stefan Kozlov",
   "torneo": "Bogota 2: Valerio Aboian vs Stefan Kozlov"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

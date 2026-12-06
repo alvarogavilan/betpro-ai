@@ -7,10 +7,11 @@
  "seleccion": "Gana Mees Rottgering",
  "cuota": 1.53,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Mees Rottgering",
   "rival": "Ryan Peniston",
   "torneo": "Hersonissos 5: Ryan Peniston vs Mees Rottgering"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

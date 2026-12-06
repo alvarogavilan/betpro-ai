@@ -7,10 +7,11 @@
  "seleccion": "Gana Conor Gannon",
  "cuota": 1.99,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Conor Gannon",
   "rival": "Joshua Charlton",
   "torneo": "Copenhagen: Joshua Charlton vs Conor Gannon"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }

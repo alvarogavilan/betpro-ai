@@ -7,10 +7,11 @@
  "seleccion": "Gana Robin Catry",
  "cuota": 1.5,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "jugador": "Robin Catry",
   "rival": "Jelle Sels",
   "torneo": "Trnava 2: Robin Catry vs Jelle Sels"
- }
+ },
+ "nota": "Retirado: Bet365 no podía pagar la cuota mínima (error del filtro, corregido)"
 }
