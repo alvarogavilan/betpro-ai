@@ -53,3 +53,12 @@ test('ligas de LiveScore: colchón del 3 %', async () => {
   assert.ok(a < b && Math.abs(a / b - 1.03 / 1.10) < 0.02);
   delete T.ligas['ls.prueba']; delete T.ligas['ls.prueba2'];
 });
+test('aviso del directo: cuota de Betfair con comisión y nota de liga menor', async () => {
+  const { cuotaBetfair, textoAviso } = await import('../src/directo-espn.mjs');
+  assert.equal(cuotaBetfair(2.0), 2.06);
+  const { tablaDirecto } = await import('../src/ficha.mjs'); const T = tablaDirecto();
+  T.ligas['ls.prueba'] = { fuente: 'livescore', menor: true, por_minuto: {} };
+  const t = textoAviso({ liga: 'ls.prueba', nombreLiga: 'Italy: Serie D', local: 'A', visitante: 'B', gl: 1, gv: 1, minuto: 24, parte: 1 }, 100);
+  assert.match(t, /Betfair Exchange/); assert.match(t, /Liga menor/);
+  delete T.ligas['ls.prueba'];
+});

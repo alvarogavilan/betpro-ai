@@ -20,7 +20,7 @@ on:
         default: 'no'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: avisos-nba
@@ -39,6 +39,7 @@ jobs:
       APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
       APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
       PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
+      REGISTRO: registro
       # Programado a las 23:45 UTC -> cierre; resto de horarios o sin modo -> ambos
       MODO: ${{ inputs.modo || (github.event.schedule == '45 23 * * *' && 'cierre') || 'ambos' }}
     steps:
@@ -54,6 +55,8 @@ jobs:
           path: estado-nba.json
           key: avisos-nba-${{ github.run_id }}
           restore-keys: avisos-nba-
+      - name: Traer el libro de picks (rama registro-picks)
+        run: git clone -q --depth 20 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro || true
       - name: Avisos NBA
         run: echo "$DIAG_CLAVES"; node radar-betfair/src/nba-avisos.mjs "$MODO" estado-nba.json
       - name: Guardar estado
