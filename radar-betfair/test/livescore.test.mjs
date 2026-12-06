@@ -23,3 +23,12 @@ test('historia de un día: minutos y lado de los goles de la 1ª parte', async (
   assert.deepEqual(f[0], { liga: 'ls.5', nombre: 'Italy: Serie D', fecha: '2026-03-01', ht: 2, m1: [12, 30], e1: 'lv' });
   assert.equal(f[1].ht, 1);
 });
+test('liquidación de un aviso de LiveScore', async () => {
+  const { resultado } = await import('../src/liquidador.mjs');
+  const fake = async () => ({ ok: true, json: async () => ({ Trh1: '2', Trh2: '1', Incs: { '1': [{ Min: 10, Sc: [1, 0] }, { Min: 20, Sc: [1, 1] }, { Min: 40, Sc: [2, 1] }] } }) });
+  const r = { tipo: 'directo', seleccion: 'min 24', resolver: { liga: 'ls.5', evento: 'ls99', dia: '2026-12-06', minuto: 24 } };
+  const x = await resultado(r, fake);
+  assert.equal(x.estado, 'ganada'); assert.match(x.detalle, /min 10', 20', 40'/);
+  const y = await resultado({ ...r, resolver: { ...r.resolver, minuto: 42 } }, fake);
+  assert.equal(y.estado, 'nula');
+});

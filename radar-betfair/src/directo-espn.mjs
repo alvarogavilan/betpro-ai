@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
+import { partidosLS, mismoPartido } from './livescore.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
@@ -81,6 +82,13 @@ export function ligasVigiladas() {
   for (const [k, v] of Object.entries(tablaDirecto().ligas || {})) if (!LIGAS[k]) LIGAS[k] = v.nombre || k;
   return Object.keys(LIGAS).filter(conDatos);
 }
+/** Partidos de LiveScore de las ligas ls.* con historia, sin los que ya vigila ESPN. */
+export async function partidosDeLiveScore(deEspn, fetchFn = globalThis.fetch) {
+  const ls = new Set(Object.keys(tablaDirecto().ligas || {}).filter((k) => k.startsWith('ls.') && conDatos(k)));
+  if (!ls.size) return [];
+  for (const k of ls) if (!LIGAS[k]) LIGAS[k] = tablaDirecto().ligas[k].nombre || k;
+  return (await partidosLS(fetchFn, ls)).filter((p) => !deEspn.some((q) => mismoPartido(p, q)));
+}
 export function candidatos(partidos, enviados = {}) {
   return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
 }
@@ -128,6 +136,8 @@ async function main() {
       try { const v = aprenderDeResultados(picksDirecto(REG)); console.log(`aprendido de los picks reales (Δlogit por liga): ${JSON.stringify(v)}`); } catch (e) { console.log(`aprendizaje: ${e.message}`); }
     }
     const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
+    // ligas menores con historia en LiveScore (ls.*): una sola llamada; se descartan los partidos que ya da ESPN
+    try { partidos.push(...await partidosDeLiveScore(partidos)); } catch (e) { errores.push(`livescore: ${e.message}`); }
     // se olvida el marcador visto de los partidos que ya no son candidatos (gol anulado, 3.er gol, descanso…)
     const cand = candidatos(partidos, env), ids = new Set(cand.map((p) => p.id));
     for (const k of Object.keys(vistos)) if (!ids.has(k)) delete vistos[k];
