@@ -1,0 +1,17 @@
+{
+ "id": "dir-nor.1-401843499",
+ "tipo": "directo",
+ "enviado": "2026-12-06T16:27:08.880Z",
+ "inicio": "2026-12-06T16:27:08.880Z",
+ "partido": "Tromso – IK Start",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "nor.1",
+  "evento": "401843499",
+  "dia": "2026-12-06",
+  "minuto": 26
+ }
+}
