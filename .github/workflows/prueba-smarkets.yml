@@ -1,0 +1,41 @@
+name: Prueba Smarkets (exchange, API pública sin clave)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mercados de partidos de fútbol y tenis
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, collections
+          B = 'https://api.smarkets.com/v3'
+          def g(u): return json.load(urllib.request.urlopen(urllib.request.Request(B + u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))
+          for tipo in ('football_match', 'tennis_match', 'basketball_match'):
+              evs, url = [], f'/events/?type={tipo}&state=upcoming&limit=100&sort=start_datetime,id'
+              for _ in range(5):
+                  d = g(url); evs += d['events']; nxt = d.get('pagination', {}).get('next_page')
+                  if not nxt: break
+                  url = '/events/' + nxt
+              comp = collections.Counter(e['full_slug'].split('/')[3] for e in evs)
+              print(f'== {tipo}: {len(evs)} próximos · competiciones {len(comp)}'); print('  ', comp.most_common(25))
+              ids = ','.join(e['id'] for e in evs[:3])
+              if ids:
+                  mk = g(f'/events/{ids}/markets/')['markets']
+                  print('   mercados de 3 partidos:', len(mk), '|', ' · '.join(sorted({m['name'] for m in mk}))[:1500])
+          live = g('/events/?type=football_match&state=live&limit=50')['events']
+          print('== en directo', len(live), [e['full_slug'].split('/')[3] for e in live][:20])
+          if live:
+              mk = g(f"/events/{','.join(e['id'] for e in live[:5])}/markets/")['markets']
+              print('   mercados en directo:', ' · '.join(sorted({m['name'] for m in mk}))[:1500])
+              m1 = [m for m in mk if 'half' in m['name'].lower()][:3]
+              if m1:
+                  q = g(f"/markets/{','.join(m['id'] for m in m1)}/quotes/"); print('   cotizaciones 1ª parte:', json.dumps(q)[:800])
+                  c = g(f"/markets/{','.join(m['id'] for m in m1)}/contracts/"); print('   contratos:', json.dumps(c)[:800])
+          PY
