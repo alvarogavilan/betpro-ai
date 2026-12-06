@@ -1,0 +1,27 @@
+name: Aviso manual a Telegram (correcciones)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mensaje:
+        description: 'Texto del aviso (HTML de Telegram)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          MENSAJE: ${{ inputs.mensaje }}
+        run: |
+          cd radar-betfair && node -e "import('./src/envio.mjs').then(async (m) => { const ok = await m.enviarTelegram(process.env.MENSAJE); if (!ok) process.exit(1); })"
