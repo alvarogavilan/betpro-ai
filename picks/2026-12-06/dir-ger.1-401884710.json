@@ -1,0 +1,17 @@
+{
+ "id": "dir-ger.1-401884710",
+ "tipo": "directo",
+ "enviado": "2026-12-06T16:56:33.811Z",
+ "inicio": "2026-12-06T16:56:33.811Z",
+ "partido": "SV Elversberg – VfB Stuttgart",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.05,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.1",
+  "evento": "401884710",
+  "dia": "2026-12-06",
+  "minuto": 26
+ }
+}
