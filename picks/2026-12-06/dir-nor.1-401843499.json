@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 2,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "nor.1",
   "evento": "401843499",
   "dia": "2026-12-06",
   "minuto": 26
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 10', 15') · aviso en el min 26",
+ "liquidado": "2026-12-06T17:07:22.668Z",
+ "avisado": "2026-12-06T17:07:22.668Z"
 }
