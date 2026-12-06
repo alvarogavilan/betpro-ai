@@ -5,7 +5,7 @@ superficie, experiencia, % de puntos ganados al saque y al resto (12 meses), ran
 Pinnacle (The Odds API, plan gratuito); la logística exportada (src/datos/tenis_modelo.json) da la probabilidad real.
 Pick si la cuota mínima (1,06 / p) es ≤ 4 y no supera en más de un 8 % la cuota justa de Pinnacle (Bet365 puede pagarla).
 Solo biblioteca estándar de Python. Uso: python3 tenis_vivo.py <dir_tml> <modelo.json> <buzon.json>   (env THE_ODDS_API_KEY)"""
-import sys, os, csv, json, math, re, unicodedata, glob, urllib.request, urllib.parse
+import sys, os, csv, json, math, re, unicodedata, glob, urllib.request, urllib.parse, gzip
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 
