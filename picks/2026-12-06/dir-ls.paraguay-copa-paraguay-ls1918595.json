@@ -1,0 +1,23 @@
+{
+ "id": "dir-ls.paraguay-copa-paraguay-ls1918595",
+ "tipo": "directo",
+ "enviado": "2026-12-06T22:25:46.200Z",
+ "inicio": "2026-12-06T22:25:46.200Z",
+ "partido": "Sol de America – CD Recoleta",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.06,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.paraguay-copa-paraguay",
+  "evento": "ls1918595",
+  "dia": "2026-12-06",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Club Sol de América vs Recoleta FC",
+  "cuota": 2.16,
+  "cuotaNeta": 2.14,
+  "importe": 168
+ }
+}
