@@ -130,7 +130,10 @@ def picks(E, eventos, modelo, ahora):
         p = (p1 + p2) / 2
         for jug, riv, pj, pp, nom in ((a, b, p, pA, A), (b, a, 1 - p, 1 - pA, B)):
             qmin = math.ceil((1 + modelo['umbral']) / pj * 100) / 100
-            if qmin <= modelo['cuota_max'] and qmin <= modelo['ratio_max_pinnacle'] / pp:
+            # Regla probada (scripts/comite/tenis_poly): solo si Bet365, que suele pagar ≈ 6 % menos que el precio justo de
+            # referencia, llega a la cuota mínima. Sin esto salían decenas de picks imposibles de cobrar (6/12/2026: 52, ninguno válido).
+            margen = float(os.environ.get('TENIS_MARGEN_CASA', '0.06'))
+            if qmin <= modelo['cuota_max'] and qmin <= modelo['ratio_max_pinnacle'] / pp and (1 - margen) / pp >= qmin:
                 r = E.rasgos(jug, riv, sup, f)
                 out.append(dict(tipo='tenis', id=ev['id'], torneo=ev.get('sport_title', 'ATP'), inicio=ev['commence_time'], jugador=nom, rival=riv,
                                 cuotaMinima=qmin, p=round(pj, 4), pPinnacle=round(pp, 4), cuotaPinnacle=round(1 / pp, 2), valor=round(pj / pp - 1, 4),

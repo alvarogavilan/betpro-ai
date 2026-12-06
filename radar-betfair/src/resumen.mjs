@@ -64,7 +64,7 @@ export function bloqueTenis(p, i, b = banca()) {
     `<i>Bet365 → Tenis → ${esc(p.torneo)} → partido → Ganador del partido</i>` +
     `\n<i>Análisis</i>\n🔎 El modelo le da ${(100 * p.p).toFixed(1).replace('.', ',')} % frente al ${(100 * p.pPinnacle).toFixed(1).replace('.', ',')} % de ${p.ref === 'Polymarket' ? 'Polymarket' : 'Pinnacle'} (cuota justa ${c2(p.cuotaPinnacle)}).` +
     `\n🔎 ${p.rank ? `Ranking ${Math.round(p.rank)} contra ${p.rankRival ? Math.round(p.rankRival) : '¿?'}` : 'Sin ranking'} · ${p.partidos} partidos en el circuito · Elo ${p.elo >= 0 ? '+' : ''}${p.elo} · ${esc(p.superficie === 'Clay' ? 'tierra' : p.superficie === 'Grass' ? 'hierba' : 'pista dura')}.` +
-    `\n🔎 Probado a ciegas 2024-26: +25 % en 204 apuestas, 3 de 3 temporadas en verde${p.ref === 'Polymarket' ? '; con precio de Polymarket (gratis), +50 % en 70 apuestas de oct-dic 2026 si Bet365 paga la mínima' : ''}. Si el partido no se termina, Bet365 la anula.`;
+    `\n🔎 Probado a ciegas 2024-26: +25 % en 204 apuestas, 3 de 3 temporadas en verde${p.ref === 'Polymarket' ? '. Precio de referencia: Polymarket (gratis); solo vale si Bet365 paga la cuota mínima o más' : ''}. Si el partido no se termina, Bet365 la anula.`;
 }
 
 /** Bloque de un pick de esports (esports.mjs). */
