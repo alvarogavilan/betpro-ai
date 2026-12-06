@@ -1,21 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 17:07 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 17:29 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 31 | 16 | 15 | 3400 € | +69,50 € | 2,0 % |
-| directo | 30 | 16 | 14 | 3300 € | +169,50 € | 5,1 % |
+| **Total** | 32 | 17 | 15 | 3550 € | +227,00 € | 6,4 % |
+| directo | 31 | 17 | 14 | 3450 € | +327,00 € | 9,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 31 | 16 | 15 | 3400 € | +69,50 € | 2,0 % |
+| 2026-12 | 32 | 17 | 15 | 3550 € | +227,00 € | 6,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | directo | SV Elversberg – VfB Stuttgart | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,05 | 150 € | ⏳  |  |
+| 2026-12-06 | directo | SV Elversberg – VfB Stuttgart | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,05 | 150 € | ✅ 3-0 al descanso | +157,50 € |
 | 2026-12-06 | directo | Tromso – IK Start | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | Réal Bamako – Club Sportif Sfaxien | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,56 | 150 € | ✅ 1-2 al descanso | +234,00 € |
 | 2026-12-06 | directo | Rio Ave – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |
