@@ -1,0 +1,17 @@
+{
+ "id": "dir-por.1-401885378",
+ "tipo": "directo",
+ "enviado": "2026-12-06T16:00:38.389Z",
+ "inicio": "2026-12-06T16:00:38.389Z",
+ "partido": "Rio Ave – Casa Pia",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.51,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885378",
+  "dia": "2026-12-06",
+  "minuto": 26
+ }
+}
