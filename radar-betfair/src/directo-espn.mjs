@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
+import { partidosLS, mismoPartido } from './livescore.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
@@ -51,7 +52,7 @@ export function cuotaMinima(min, goleadora, liga, dif) {
   const off = (tablaDirecto().desplazamiento?.[liga] || 0) + (VIVO[liga] || 0) + est, pg = 1.04 / q, pl = 1 / (1 + Math.exp(-(Math.log(pg / (1 - pg)) + off)));
   // ligas con historia solo de ESPN (Sudamérica, MLS, copas…): la prueba a ciegas (entreno 2023-25, prueba 2026, 493 casos)
   // da ≈ 0 % a la cuota mínima justa, sin el +4 % de las ligas europeas: se pide un 5 % más para recuperar ese colchón
-  const fl = tablaDirecto().ligas?.[liga], colchon = fl?.menor ? (tablaDirecto().colchon_menor || 1.10) : fl?.fuente_espn ? (tablaDirecto().colchon_espn || 1.05) : 1;
+  const fl = tablaDirecto().ligas?.[liga], colchon = fl?.menor ? (tablaDirecto().colchon_menor || 1.10) : (fl?.fuente_espn || fl?.fuente === 'livescore') ? (tablaDirecto().colchon_espn || 1.05) : 1;
   return Math.round(q * Math.min(1.15, Math.max(0.88, pg / pl)) * colchon * 100) / 100;
 }
 /** Desde qué minuto se avisa. Revisión del 5/12 (scripts/comite/fiera/unders_1t.py, 245 ligas minuto a minuto, 2022-2026):
@@ -79,7 +80,14 @@ export const conDatos = (liga) => !SIN_BET365.has(liga) && !!tablaDirecto().liga
 /** Ligas que se vigilan: todas las que tienen historia en la tabla (las de ESPN añadidas traen su nombre). */
 export function ligasVigiladas() {
   for (const [k, v] of Object.entries(tablaDirecto().ligas || {})) if (!LIGAS[k]) LIGAS[k] = v.nombre || k;
-  return Object.keys(LIGAS).filter(conDatos);
+  return Object.keys(LIGAS).filter((k) => !k.startsWith('ls.') && conDatos(k));
+}
+/** Partidos de LiveScore de las ligas ls.* con historia, sin los que ya vigila ESPN. */
+export async function partidosDeLiveScore(deEspn, fetchFn = globalThis.fetch) {
+  const ls = new Set(Object.keys(tablaDirecto().ligas || {}).filter((k) => k.startsWith('ls.') && conDatos(k)));
+  if (!ls.size) return [];
+  for (const k of ls) if (!LIGAS[k]) LIGAS[k] = tablaDirecto().ligas[k].nombre || k;
+  return (await partidosLS(fetchFn, ls)).filter((p) => !deEspn.some((q) => mismoPartido(p, q)));
 }
 export function candidatos(partidos, enviados = {}) {
   return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
@@ -128,6 +136,8 @@ async function main() {
       try { const v = aprenderDeResultados(picksDirecto(REG)); console.log(`aprendido de los picks reales (Δlogit por liga): ${JSON.stringify(v)}`); } catch (e) { console.log(`aprendizaje: ${e.message}`); }
     }
     const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
+    // ligas menores con historia en LiveScore (ls.*): una sola llamada; se descartan los partidos que ya da ESPN
+    try { partidos.push(...await partidosDeLiveScore(partidos)); } catch (e) { errores.push(`livescore: ${e.message}`); }
     // se olvida el marcador visto de los partidos que ya no son candidatos (gol anulado, 3.er gol, descanso…)
     const cand = candidatos(partidos, env), ids = new Set(cand.map((p) => p.id));
     for (const k of Object.keys(vistos)) if (!ids.has(k)) delete vistos[k];

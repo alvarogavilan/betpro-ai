@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leer, guardar, sincronizar, diaMadrid, horaMadrid } from './registro.mjs';
 import { registro as regEspn } from './recolector.mjs';
+import { golesLS } from './livescore.mjs';
 import { API as POLY, partido as partidoPoly, normEq } from './esports.mjs';
 import { enviarTelegram, trocear } from './envio.mjs';
 
@@ -79,6 +80,19 @@ async function tmlAno(fetchFn, ano) {
     return f; })());
   return cacheTml.get(ano);
 }
+/** Resultado de un aviso del directo con el marcador al descanso y los goles de la 1ª parte ({min, txt?}). */
+export function veredictoDirecto(descanso, g1, R, r) {
+  const ht = descanso[0] + descanso[1], marcador = `${descanso[0]}-${descanso[1]} al descanso`;
+  const mins = g1.map((g) => (g.txt || `${g.min}'`).replace(/'$/, '').replace(/'\+/, '+')).map((t) => `${t}'`);
+  const minAviso = Number(R.minuto ?? (String(r.seleccion).match(/min (\d+)/) || [])[1]);
+  const tercero = g1[2];
+  const detalle = `${ht} goles en la 1ª parte${mins.length ? ` (min ${mins.join(', ')})` : ''}${Number.isFinite(minAviso) ? ` · aviso en el min ${minAviso}` : ''}`;
+  // si el 3.er gol llegó ANTES del minuto del aviso (retraso del marcador), esa apuesta no se podía hacer a esa cuota: nula
+  if (ht >= 3 && tercero && Number.isFinite(minAviso) && tercero.min < minAviso) {
+    return { estado: 'nula', marcador, detalle: `${detalle} · el 3.er gol fue antes del aviso: no se podía apostar a esa cuota` };
+  }
+  return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador, detalle };
+}
 export async function resultado(r, fetchFn = globalThis.fetch) {
   const R = r.resolver || {}, t = Date.parse(r.inicio || r.enviado);
   if (r.tipo === 'nba') {
@@ -106,6 +120,11 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const [hs, as] = goles(ev);
     return { estado: hs === as ? 'ganada' : 'perdida', marcador: `${hs}-${as}`, detalle: hs === as ? 'empate' : hs > as ? 'ganó el local' : 'ganó el visitante' };
   }
+  if (r.tipo === 'directo' && String(R.liga).startsWith('ls.')) {
+    let g; try { g = await golesLS(String(R.evento).replace(/^ls/, ''), fetchFn); } catch { return null; }
+    if (!g?.descanso) return null;
+    return veredictoDirecto(g.descanso, g.goles.map((x) => ({ min: x.min })), R, r);
+  }
   if (r.tipo === 'directo') {
     let ev = null;
     for (const d of [Date.parse(R.dia), Date.parse(R.dia) + 86400000]) {
@@ -116,18 +135,8 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const st = ev.competitions?.[0]?.status || ev.status, x = regEspn(ev, 'futbol', R.liga);
     const pasoDescanso = terminado(ev) || Number(st?.period) >= 2 || /half/i.test(st?.type?.name || '');
     if (!pasoDescanso || !x?.descanso) return null;
-    const ht = x.descanso[0] + x.descanso[1];
-    // minutos de los goles de la 1ª parte, para cotejar con el minuto del aviso
     const g1 = (x.goles || []).filter((g) => g.min != null && (g.min <= 45 || /^45'?\+/.test(g.txt || '')));
-    const mins = g1.map((g) => (g.txt || `${g.min}'`).replace(/'$/, '').replace(/'\+/, '+')).map((t) => `${t}'`);
-    const minAviso = Number(R.minuto ?? (String(r.seleccion).match(/min (\d+)/) || [])[1]);
-    const tercero = g1[2];
-    let detalle = `${ht} goles en la 1ª parte${mins.length ? ` (min ${mins.join(', ')})` : ''}${Number.isFinite(minAviso) ? ` · aviso en el min ${minAviso}` : ''}`;
-    // si el 3.er gol llegó ANTES del minuto del aviso (retraso del marcador), esa apuesta no se podía hacer a esa cuota: nula
-    if (ht >= 3 && tercero && Number.isFinite(minAviso) && tercero.min < minAviso) {
-      return { estado: 'nula', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle: `${detalle} · el 3.er gol fue antes del aviso: no se podía apostar a esa cuota` };
-    }
-    return { estado: ht >= 3 ? 'ganada' : 'perdida', marcador: `${x.descanso[0]}-${x.descanso[1]} al descanso`, detalle };
+    return veredictoDirecto(x.descanso, g1, R, r);
   }
   if (r.tipo === 'tenis') {
     const filas = await tmlAno(fetchFn, new Date(t).getUTCFullYear());

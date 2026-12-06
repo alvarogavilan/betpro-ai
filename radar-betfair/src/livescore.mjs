@@ -14,8 +14,12 @@ async function json(fetchFn, u, intentos = 3) {
     catch (e) { if (i + 1 >= intentos) throw e; await espera(2000 * (i + 1)); }
   }
 }
-export const claveLS = (s) => `ls.${s.CompId}`;
-export const nombreLS = (s) => `${s.Cnm}: ${s.CompN || s.Snm}`;
+// La clave sale del país y el nombre de la competición sin la temporada («Serie A 25/26» → «serie-a»): LiveScore cambia
+// el CompId de algunas ligas cada temporada y así la historia de una liga no se parte en trozos.
+export const sinTemporada = (x) => String(x || '').replace(/\s+(\d{2}\/\d{2}|\d{4}\/\d{2,4}|\d{4})$/, '').trim();
+export const slugLS = (n) => n.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const nombreLS = (s) => `${s.Cnm}: ${sinTemporada(s.CompN || s.Snm)}`;
+export const claveLS = (s) => `ls.${slugLS(nombreLS(s))}`;
 /** «23'» → 23 · «45+2'» → 45 · «HT»/«FT»/«NS» → null */
 export function minutoLS(eps) { const m = String(eps ?? '').match(/^(\d+)(?:\+\d+)?'$/); return m ? Number(m[1]) : null; }
 /** Partido en juego en el formato de espn.mjs (parte 1 si el minuto es ≤ 45 y no ha llegado el descanso). */

@@ -138,11 +138,12 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
     const off = MENOR.beta * Math.log(tasa / media1t) + (n ? (n / (n + k)) * (lgt(Math.min(0.98, Math.max(0.02, y / n))) - lgt(b / n)) : 0);
     const ficha = { partidos: fs_.length, goles_1t: +(fs_.reduce((s, f) => s + f.ht, 0) / fs_.length).toFixed(2), por_minuto: {}, fuente_espn: true, menor: true };
     const nom = fs_.find((f) => f.nombre)?.nombre; if (nom) ficha.nombre = nom;
+    if (lg.startsWith('ls.')) { delete ficha.fuente_espn; ficha.fuente = 'livescore'; }
     tabla.ligas[lg] = ficha; tabla.desplazamiento[lg] = Math.max(-0.5, Math.min(0.5, Math.round(off * 1000) / 1000));
     nuevas[lg] = { partidos: fs_.length, estados: n, menor: true, desplazamiento: tabla.desplazamiento[lg] };
   };
   for (const [lg, fs_] of Object.entries(porLiga)) {
-    if (tabla.ligas[lg] && !tabla.ligas[lg].fuente_espn) continue;   // las de Football Charts no se tocan
+    if (tabla.ligas[lg] && !tabla.ligas[lg].fuente_espn && !tabla.ligas[lg].fuente) continue;   // las de Football Charts no se tocan
     const quitar = () => { delete tabla.ligas[lg]; delete tabla.desplazamiento[lg]; };
     if (g1(fs_) < MENOR.minGoles1t) { quitar(); nuevas[lg] = { partidos: fs_.length, fuera: 'ESPN no da los minutos de gol' }; continue; }
     if (fs_.length < minPartidos) {
@@ -152,6 +153,7 @@ export function ampliar(tabla, filas, { minPartidos = 200, minEstados = 50, k = 
     const ficha = { partidos: fs_.length, goles_1t: +(fs_.reduce((s, f) => s + f.ht, 0) / fs_.length).toFixed(2),
       pct_1t_3mas: +(100 * fs_.filter((f) => f.ht >= 3).length / fs_.length).toFixed(1), por_minuto: {}, fuente_espn: true };
     const nom = fs_.find((f) => f.nombre)?.nombre; if (nom) ficha.nombre = nom;
+    if (lg.startsWith('ls.')) { delete ficha.fuente_espn; ficha.fuente = 'livescore'; }
     for (let m = 17; m <= 26; m++) {
       const c = fs_.filter((f) => f.m1.filter((t) => t <= m).length === 2);
       if (c.length) ficha.por_minuto[m] = [c.length, +(100 * c.filter((f) => f.ht >= 3).length / c.length).toFixed(1)];

@@ -1,0 +1,579 @@
+{
+ "corte": "2026-07-01",
+ "filas_entreno": 18706,
+ "filas_prueba": 35957,
+ "ligas_nuevas": 136,
+ "menores": 136,
+ "total": {
+  "casos": 1290,
+  "aciertos": 54.7,
+  "cuota_media": 2.15,
+  "roi_a_cuota_minima": 16.4
+ },
+ "solo_menores": {
+  "casos": 1290,
+  "aciertos": 54.7,
+  "cuota_media": 2.15,
+  "roi_a_cuota_minima": 16.4
+ },
+ "completas": null,
+ "avisos_por_mes": 215,
+ "roi_ic90": [
+  11.3,
+  21
+ ],
+ "casos_por_liga": {
+  "USA: MLS": {
+   "casos": 43,
+   "aciertos": 60.5,
+   "cuota_media": 1.94,
+   "roi_a_cuota_minima": 15.7
+  },
+  "USA: MLS Next Pro": {
+   "casos": 37,
+   "aciertos": 51.4,
+   "cuota_media": 1.99,
+   "roi_a_cuota_minima": 2.1
+  },
+  "Norway: 1. Division": {
+   "casos": 28,
+   "aciertos": 78.6,
+   "cuota_media": 1.92,
+   "roi_a_cuota_minima": 50.6
+  },
+  "Norway: Eliteserien": {
+   "casos": 28,
+   "aciertos": 42.9,
+   "cuota_media": 2,
+   "roi_a_cuota_minima": -15.2
+  },
+  "Sweden: Allsvenskan": {
+   "casos": 26,
+   "aciertos": 57.7,
+   "cuota_media": 1.99,
+   "roi_a_cuota_minima": 14.2
+  },
+  "USA: USL Championship": {
+   "casos": 25,
+   "aciertos": 44,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": -0.2
+  },
+  "Peru: Liga 1": {
+   "casos": 25,
+   "aciertos": 64,
+   "cuota_media": 2.31,
+   "roi_a_cuota_minima": 47.2
+  },
+  "Mexico: Liga MX": {
+   "casos": 25,
+   "aciertos": 40,
+   "cuota_media": 2.06,
+   "roi_a_cuota_minima": -19
+  },
+  "Wales: Cymru Premier": {
+   "casos": 25,
+   "aciertos": 76,
+   "cuota_media": 2.34,
+   "roi_a_cuota_minima": 80.2
+  },
+  "Japan: J2 League": {
+   "casos": 25,
+   "aciertos": 44,
+   "cuota_media": 2.16,
+   "roi_a_cuota_minima": -6.2
+  },
+  "England: Premier League 2": {
+   "casos": 24,
+   "aciertos": 70.8,
+   "cuota_media": 1.92,
+   "roi_a_cuota_minima": 36.3
+  },
+  "USA: National Women's Soccer League": {
+   "casos": 23,
+   "aciertos": 26.1,
+   "cuota_media": 2.21,
+   "roi_a_cuota_minima": -41.7
+  },
+  "Argentina: Primera Division": {
+   "casos": 23,
+   "aciertos": 26.1,
+   "cuota_media": 2.5,
+   "roi_a_cuota_minima": -36.4
+  },
+  "Luxembourg: National Division": {
+   "casos": 23,
+   "aciertos": 73.9,
+   "cuota_media": 2.23,
+   "roi_a_cuota_minima": 62
+  },
+  "Finland: Ykkonen": {
+   "casos": 21,
+   "aciertos": 42.9,
+   "cuota_media": 1.98,
+   "roi_a_cuota_minima": -15
+  },
+  "Bolivia: Primera Division": {
+   "casos": 21,
+   "aciertos": 61.9,
+   "cuota_media": 2.28,
+   "roi_a_cuota_minima": 38.8
+  },
+  "Spain: LaLiga": {
+   "casos": 21,
+   "aciertos": 57.1,
+   "cuota_media": 2.18,
+   "roi_a_cuota_minima": 25.1
+  },
+  "Belarus: Premier League": {
+   "casos": 20,
+   "aciertos": 60,
+   "cuota_media": 2.23,
+   "roi_a_cuota_minima": 32.4
+  },
+  "Argentina: Primera Nacional": {
+   "casos": 20,
+   "aciertos": 30,
+   "cuota_media": 2.49,
+   "roi_a_cuota_minima": -25.5
+  },
+  "England: Premier League": {
+   "casos": 20,
+   "aciertos": 45,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": 0.3
+  },
+  "Iceland: 2. Deild": {
+   "casos": 19,
+   "aciertos": 63.2,
+   "cuota_media": 1.94,
+   "roi_a_cuota_minima": 20.1
+  },
+  "USA: USL League One": {
+   "casos": 19,
+   "aciertos": 63.2,
+   "cuota_media": 2.15,
+   "roi_a_cuota_minima": 32.6
+  },
+  "Brazil: Serie A": {
+   "casos": 19,
+   "aciertos": 52.6,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": 17.2
+  },
+  "Sweden: Women's Allsvenskan": {
+   "casos": 19,
+   "aciertos": 36.8,
+   "cuota_media": 2.04,
+   "roi_a_cuota_minima": -24.8
+  },
+  "Ireland: Women's Premier Division": {
+   "casos": 18,
+   "aciertos": 61.1,
+   "cuota_media": 2.09,
+   "roi_a_cuota_minima": 27
+  },
+  "Romania: Liga 1": {
+   "casos": 18,
+   "aciertos": 50,
+   "cuota_media": 2.41,
+   "roi_a_cuota_minima": 22.6
+  },
+  "Denmark: 1st Division": {
+   "casos": 18,
+   "aciertos": 38.9,
+   "cuota_media": 2.08,
+   "roi_a_cuota_minima": -19.1
+  },
+  "Switzerland: Super League": {
+   "casos": 18,
+   "aciertos": 61.1,
+   "cuota_media": 2.18,
+   "roi_a_cuota_minima": 33.1
+  },
+  "Denmark: 3rd Division": {
+   "casos": 18,
+   "aciertos": 44.4,
+   "cuota_media": 2.21,
+   "roi_a_cuota_minima": 1.8
+  },
+  "China: League One": {
+   "casos": 17,
+   "aciertos": 41.2,
+   "cuota_media": 2.1,
+   "roi_a_cuota_minima": -11.9
+  },
+  "Brazil: Serie B": {
+   "casos": 17,
+   "aciertos": 47.1,
+   "cuota_media": 2.45,
+   "roi_a_cuota_minima": 14.3
+  },
+  "Sweden: Superettan": {
+   "casos": 17,
+   "aciertos": 52.9,
+   "cuota_media": 2.04,
+   "roi_a_cuota_minima": 6.9
+  },
+  "Slovakia: Super Liga": {
+   "casos": 17,
+   "aciertos": 52.9,
+   "cuota_media": 2.07,
+   "roi_a_cuota_minima": 9.4
+  },
+  "Iceland: 1. Deild": {
+   "casos": 16,
+   "aciertos": 62.5,
+   "cuota_media": 2.06,
+   "roi_a_cuota_minima": 25.7
+  },
+  "Argentina: Primera B Metropolitana": {
+   "casos": 16,
+   "aciertos": 18.8,
+   "cuota_media": 2.46,
+   "roi_a_cuota_minima": -54.6
+  },
+  "Sweden: Division 1: South": {
+   "casos": 16,
+   "aciertos": 75,
+   "cuota_media": 1.98,
+   "roi_a_cuota_minima": 47.6
+  },
+  "Germany: Bundesliga": {
+   "casos": 16,
+   "aciertos": 62.5,
+   "cuota_media": 2.02,
+   "roi_a_cuota_minima": 25.2
+  },
+  "Sweden: Women's Elitettan": {
+   "casos": 15,
+   "aciertos": 46.7,
+   "cuota_media": 2.1,
+   "roi_a_cuota_minima": -0.4
+  },
+  "Czech Republic: 1st League": {
+   "casos": 15,
+   "aciertos": 66.7,
+   "cuota_media": 2.14,
+   "roi_a_cuota_minima": 46
+  },
+  "Sweden: Division 1: North": {
+   "casos": 15,
+   "aciertos": 53.3,
+   "cuota_media": 2.05,
+   "roi_a_cuota_minima": 8.1
+  },
+  "Austria: Bundesliga": {
+   "casos": 15,
+   "aciertos": 53.3,
+   "cuota_media": 2.14,
+   "roi_a_cuota_minima": 14.1
+  },
+  "France: Ligue 1": {
+   "casos": 15,
+   "aciertos": 46.7,
+   "cuota_media": 2.25,
+   "roi_a_cuota_minima": 5.9
+  },
+  "Italy: Serie A": {
+   "casos": 15,
+   "aciertos": 66.7,
+   "cuota_media": 2.3,
+   "roi_a_cuota_minima": 55.2
+  },
+  "Champions League: Champions League": {
+   "casos": 15,
+   "aciertos": 40,
+   "cuota_media": 1.92,
+   "roi_a_cuota_minima": -23.1
+  },
+  "Canada: Premier League": {
+   "casos": 14,
+   "aciertos": 85.7,
+   "cuota_media": 2.44,
+   "roi_a_cuota_minima": 109.6
+  },
+  "Norway: 2. Division: Group 2": {
+   "casos": 14,
+   "aciertos": 85.7,
+   "cuota_media": 1.93,
+   "roi_a_cuota_minima": 66
+  },
+  "Belgium: Challenger Pro League": {
+   "casos": 14,
+   "aciertos": 64.3,
+   "cuota_media": 2.17,
+   "roi_a_cuota_minima": 39.3
+  },
+  "China: Super League": {
+   "casos": 13,
+   "aciertos": 61.5,
+   "cuota_media": 2.1,
+   "roi_a_cuota_minima": 28.5
+  },
+  "Republic of Korea: K League 2": {
+   "casos": 13,
+   "aciertos": 46.2,
+   "cuota_media": 2.19,
+   "roi_a_cuota_minima": -0.1
+  },
+  "Scotland: Premiership": {
+   "casos": 13,
+   "aciertos": 69.2,
+   "cuota_media": 2.06,
+   "roi_a_cuota_minima": 42.3
+  },
+  "Denmark: Superliga": {
+   "casos": 13,
+   "aciertos": 53.8,
+   "cuota_media": 2.14,
+   "roi_a_cuota_minima": 16.5
+  },
+  "Norway: 2. division: group 1": {
+   "casos": 12,
+   "aciertos": 66.7,
+   "cuota_media": 2.01,
+   "roi_a_cuota_minima": 32.2
+  },
+  "Chile: Primera Division": {
+   "casos": 12,
+   "aciertos": 58.3,
+   "cuota_media": 2.1,
+   "roi_a_cuota_minima": 23.4
+  },
+  "Belgium: Belgian Pro League": {
+   "casos": 12,
+   "aciertos": 58.3,
+   "cuota_media": 2.21,
+   "roi_a_cuota_minima": 27.8
+  },
+  "Estonia: Meistriliiga": {
+   "casos": 11,
+   "aciertos": 63.6,
+   "cuota_media": 2.11,
+   "roi_a_cuota_minima": 33.5
+  },
+  "Finland: Ykkosliiga": {
+   "casos": 11,
+   "aciertos": 54.5,
+   "cuota_media": 2.38,
+   "roi_a_cuota_minima": 29.3
+  },
+  "Georgia: Erovnuli Liga": {
+   "casos": 11,
+   "aciertos": 72.7,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": 60.1
+  },
+  "Ireland: 1st Division": {
+   "casos": 10,
+   "aciertos": 70,
+   "cuota_media": 2.41,
+   "roi_a_cuota_minima": 64.7
+  },
+  "Republic of Korea: K3 League": {
+   "casos": 10,
+   "aciertos": 70,
+   "cuota_media": 2.23,
+   "roi_a_cuota_minima": 54.3
+  },
+  "Republic of Korea: K League 1": {
+   "casos": 10,
+   "aciertos": 40,
+   "cuota_media": 2.46,
+   "roi_a_cuota_minima": -5
+  },
+  "Kazakhstan: Premier League": {
+   "casos": 10,
+   "aciertos": 100,
+   "cuota_media": 2.45,
+   "roi_a_cuota_minima": 145.2
+  },
+  "Denmark: 2nd Division": {
+   "casos": 10,
+   "aciertos": 80,
+   "cuota_media": 1.96,
+   "roi_a_cuota_minima": 53.9
+  },
+  "Norway: Women's Toppserien": {
+   "casos": 10,
+   "aciertos": 70,
+   "cuota_media": 1.97,
+   "roi_a_cuota_minima": 38.2
+  },
+  "Europa League: Europa League": {
+   "casos": 10,
+   "aciertos": 40,
+   "cuota_media": 1.96,
+   "roi_a_cuota_minima": -20.3
+  },
+  "Iceland: Besta deildin": {
+   "casos": 9,
+   "aciertos": 66.7,
+   "cuota_media": 1.89,
+   "roi_a_cuota_minima": 25.3
+  },
+  "Uruguay: Segunda División": {
+   "casos": 9,
+   "aciertos": 44.4,
+   "cuota_media": 2.38,
+   "roi_a_cuota_minima": 3.4
+  },
+  "Ecuador: Serie A": {
+   "casos": 9,
+   "aciertos": 33.3,
+   "cuota_media": 2.42,
+   "roi_a_cuota_minima": -21.2
+  },
+  "Bulgaria: Parva Liga": {
+   "casos": 9,
+   "aciertos": 33.3,
+   "cuota_media": 2.4,
+   "roi_a_cuota_minima": -20
+  },
+  "Georgia: Erovnuli Liga 2": {
+   "casos": 9,
+   "aciertos": 22.2,
+   "cuota_media": 2.4,
+   "roi_a_cuota_minima": -47.3
+  },
+  "Chile: Primera B": {
+   "casos": 9,
+   "aciertos": 55.6,
+   "cuota_media": 1.99,
+   "roi_a_cuota_minima": 13.2
+  },
+  "Conference League: Conference League": {
+   "casos": 9,
+   "aciertos": 66.7,
+   "cuota_media": 2.21,
+   "roi_a_cuota_minima": 48.1
+  },
+  "Greece: Super League": {
+   "casos": 8,
+   "aciertos": 62.5,
+   "cuota_media": 2.15,
+   "roi_a_cuota_minima": 35.3
+  },
+  "Malaysia: Super League": {
+   "casos": 8,
+   "aciertos": 37.5,
+   "cuota_media": 1.99,
+   "roi_a_cuota_minima": -28.7
+  },
+  "Women's World Cup Qualification: Women's UEFA World Cup Qualification": {
+   "casos": 8,
+   "aciertos": 87.5,
+   "cuota_media": 1.9,
+   "roi_a_cuota_minima": 64
+  },
+  "Faroe Islands: Premier League": {
+   "casos": 7,
+   "aciertos": 42.9,
+   "cuota_media": 2.14,
+   "roi_a_cuota_minima": -7.6
+  },
+  "Estonia: Esiliiga": {
+   "casos": 6,
+   "aciertos": 50,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": 6.8
+  },
+  "Brazil: Serie C": {
+   "casos": 6,
+   "aciertos": 16.7,
+   "cuota_media": 2.38,
+   "roi_a_cuota_minima": -61.3
+  },
+  "Sweden: Svenska Cupen: Qualification": {
+   "casos": 6,
+   "aciertos": 50,
+   "cuota_media": 2.01,
+   "roi_a_cuota_minima": -1
+  },
+  "Ireland: League of Ireland Premier Division": {
+   "casos": 5,
+   "aciertos": 100,
+   "cuota_media": 2.17,
+   "roi_a_cuota_minima": 117
+  },
+  "Finland: Women's Kansallinen Liiga": {
+   "casos": 5,
+   "aciertos": 40,
+   "cuota_media": 1.92,
+   "roi_a_cuota_minima": -23.8
+  },
+  "Latvia: Virsliga": {
+   "casos": 5,
+   "aciertos": 80,
+   "cuota_media": 2.03,
+   "roi_a_cuota_minima": 56.8
+  },
+  "Egypt: Premier League": {
+   "casos": 5,
+   "aciertos": 40,
+   "cuota_media": 2.39,
+   "roi_a_cuota_minima": -4.6
+  },
+  "Cyprus: 2nd Division": {
+   "casos": 5,
+   "aciertos": 20,
+   "cuota_media": 2.24,
+   "roi_a_cuota_minima": -56.2
+  },
+  "Lithuania: A Lyga": {
+   "casos": 4,
+   "aciertos": 0,
+   "cuota_media": 2.19,
+   "roi_a_cuota_minima": -100
+  },
+  "China: FA Cup": {
+   "casos": 2,
+   "aciertos": 50,
+   "cuota_media": 2.1,
+   "roi_a_cuota_minima": 12.5
+  },
+  "Copa Sudamericana: Copa Sudamericana": {
+   "casos": 2,
+   "aciertos": 100,
+   "cuota_media": 2.2,
+   "roi_a_cuota_minima": 120
+  },
+  "Argentina: Federal A: Group B": {
+   "casos": 1,
+   "aciertos": 0,
+   "cuota_media": 2.29,
+   "roi_a_cuota_minima": -100
+  },
+  "World Cup 2026: World Cup": {
+   "casos": 1,
+   "aciertos": 100,
+   "cuota_media": 2.01,
+   "roi_a_cuota_minima": 101
+  },
+  "Argentina: Copa Argentina": {
+   "casos": 1,
+   "aciertos": 0,
+   "cuota_media": 2.09,
+   "roi_a_cuota_minima": -100
+  },
+  "Brazil: Copa do Brasil": {
+   "casos": 1,
+   "aciertos": 0,
+   "cuota_media": 2.26,
+   "roi_a_cuota_minima": -100
+  },
+  "Copa Libertadores: Copa Libertadores": {
+   "casos": 1,
+   "aciertos": 0,
+   "cuota_media": 2.43,
+   "roi_a_cuota_minima": -100
+  },
+  "South Africa: Cup": {
+   "casos": 1,
+   "aciertos": 100,
+   "cuota_media": 2.22,
+   "roi_a_cuota_minima": 122
+  }
+ }
+}
