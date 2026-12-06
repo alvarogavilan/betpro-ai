@@ -43,3 +43,16 @@ jobs:
           for p in "scoreboard/soccer/$E?MD=1" "incidents/soccer/$E?MD=1" "scoreboard/soccer/$E" "../v1/api/app/scoreboard/soccer/$E"; do
             echo "== $p"; curl -s -m 60 "$B/$p" | head -c 1500; echo
           done
+      - run: |
+          B=https://prod-public-api.livescore.com/v1/api/app
+          curl -sf -m 60 "$B/live/soccer/0?MD=1" -o v.json || echo "sin directo"
+          python3 - <<'PY'
+          import json
+          d = json.load(open('v.json')); st = d.get('Stages', [])
+          print('EN JUEGO: competiciones', len(st), 'partidos', sum(len(s.get('Events', [])) for s in st))
+          n = 0
+          for s in st:
+              for e in s.get('Events', []):
+                  if n < 6: print('EV', s.get('CompId'), s.get('Cnm'), s.get('CompN'), s.get('Snm'), '|', {k: e.get(k) for k in ('Eid', 'Eps', 'Esid', 'Tr1', 'Tr2', 'Trh1', 'Trh2', 'Esd', 'Epr', 'ErnInf')}, e.get('T1', [{}])[0].get('Nm'), '-', e.get('T2', [{}])[0].get('Nm'))
+                  n += 1
+          PY
