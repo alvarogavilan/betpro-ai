@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512785-Giorgio_Tabacco",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T10:00:00Z",
+ "partido": "Giorgio Tabacco – Adrien Burdet",
+ "seleccion": "Gana Giorgio Tabacco",
+ "cuota": 1.12,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Giorgio Tabacco",
+  "rival": "Adrien Burdet",
+  "torneo": "Monastir 3: Giorgio Tabacco vs Adrien Burdet"
+ }
+}

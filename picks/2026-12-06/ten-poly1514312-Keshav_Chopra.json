@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514312-Keshav_Chopra",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Keshav Chopra – Boris Arias",
+ "seleccion": "Gana Keshav Chopra",
+ "cuota": 1.64,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Keshav Chopra",
+  "rival": "Boris Arias",
+  "torneo": "La Paz: Keshav Chopra vs Boris Arias"
+ }
+}

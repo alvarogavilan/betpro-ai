@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512711-Luca_Potenza",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T12:20:00Z",
+ "partido": "Luca Potenza – Isaac Nortey",
+ "seleccion": "Gana Luca Potenza",
+ "cuota": 1.15,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Luca Potenza",
+  "rival": "Isaac Nortey",
+  "torneo": "Monastir 3: Luca Potenza vs Isaac Nortey"
+ }
+}

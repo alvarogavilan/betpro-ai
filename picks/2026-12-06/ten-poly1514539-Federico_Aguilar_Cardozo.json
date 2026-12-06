@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514539-Federico_Aguilar_Cardozo",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T15:20:00Z",
+ "partido": "Federico Aguilar Cardozo – Bruno Malacarne",
+ "seleccion": "Gana Federico Aguilar Cardozo",
+ "cuota": 1.15,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Federico Aguilar Cardozo",
+  "rival": "Bruno Malacarne",
+  "torneo": "Rio de Janeiro: Bruno Malacarne vs Federico Aguilar Cardozo"
+ }
+}

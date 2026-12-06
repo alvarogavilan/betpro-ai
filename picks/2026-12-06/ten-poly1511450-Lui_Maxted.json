@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1511450-Lui_Maxted",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T10:00:00Z",
+ "partido": "Lui Maxted – Gavin Young",
+ "seleccion": "Gana Lui Maxted",
+ "cuota": 2,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Lui Maxted",
+  "rival": "Gavin Young",
+  "torneo": "Trnava: Gavin Young vs Lui Maxted"
+ }
+}

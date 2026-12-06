@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512830-Oliver_Bonding",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T13:00:00Z",
+ "partido": "Oliver Bonding – Oliver Okonkwo",
+ "seleccion": "Gana Oliver Bonding",
+ "cuota": 1.56,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Oliver Bonding",
+  "rival": "Oliver Okonkwo",
+  "torneo": "Copenhagen: Oliver Bonding vs Oliver Okonkwo"
+ }
+}

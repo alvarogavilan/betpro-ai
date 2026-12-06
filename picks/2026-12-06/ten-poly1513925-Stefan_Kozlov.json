@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1513925-Stefan_Kozlov",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T19:00:00Z",
+ "partido": "Stefan Kozlov – Valerio Aboian",
+ "seleccion": "Gana Stefan Kozlov",
+ "cuota": 1.63,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Stefan Kozlov",
+  "rival": "Valerio Aboian",
+  "torneo": "Bogota 2: Valerio Aboian vs Stefan Kozlov"
+ }
+}

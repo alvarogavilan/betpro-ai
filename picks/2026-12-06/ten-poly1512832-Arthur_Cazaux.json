@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512832-Arthur_Cazaux",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T09:00:00Z",
+ "partido": "Arthur Cazaux – Vladislav Melnic",
+ "seleccion": "Gana Arthur Cazaux",
+ "cuota": 1.16,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Arthur Cazaux",
+  "rival": "Vladislav Melnic",
+  "torneo": "Copenhagen: Arthur Cazaux vs Vladislav Melnic"
+ }
+}

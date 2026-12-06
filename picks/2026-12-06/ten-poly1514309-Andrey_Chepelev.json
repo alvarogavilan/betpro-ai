@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514309-Andrey_Chepelev",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Andrey Chepelev – Matteo Covato",
+ "seleccion": "Gana Andrey Chepelev",
+ "cuota": 1.27,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Andrey Chepelev",
+  "rival": "Matteo Covato",
+  "torneo": "La Paz: Matteo Covato vs Andrey Chepelev"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1511606-Moerani_Bouzige",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T06:00:00Z",
+ "partido": "Moerani Bouzige – Karan Singh",
+ "seleccion": "Gana Moerani Bouzige",
+ "cuota": 2.5,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Moerani Bouzige",
+  "rival": "Karan Singh",
+  "torneo": "Nonthaburi 3: Karan Singh vs Moerani Bouzige"
+ }
+}

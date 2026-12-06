@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512716-Lorenzo_Rottoli",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T13:40:00Z",
+ "partido": "Lorenzo Rottoli – Andrea Colombo",
+ "seleccion": "Gana Lorenzo Rottoli",
+ "cuota": 1.53,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Lorenzo Rottoli",
+  "rival": "Andrea Colombo",
+  "torneo": "Trnava 2: Lorenzo Rottoli vs Andrea Colombo"
+ }
+}

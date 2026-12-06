@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514599-Vladyslav_Orlov",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T13:00:00Z",
+ "partido": "Vladyslav Orlov – Franco Ribero",
+ "seleccion": "Gana Vladyslav Orlov",
+ "cuota": 1.52,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Vladyslav Orlov",
+  "rival": "Franco Ribero",
+  "torneo": "Rio de Janeiro: Vladyslav Orlov vs Franco Ribero"
+ }
+}

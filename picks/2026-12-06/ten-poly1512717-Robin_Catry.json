@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512717-Robin_Catry",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T13:50:00Z",
+ "partido": "Robin Catry – Jelle Sels",
+ "seleccion": "Gana Robin Catry",
+ "cuota": 1.5,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Robin Catry",
+  "rival": "Jelle Sels",
+  "torneo": "Trnava 2: Robin Catry vs Jelle Sels"
+ }
+}

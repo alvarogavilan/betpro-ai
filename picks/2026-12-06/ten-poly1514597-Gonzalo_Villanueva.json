@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514597-Gonzalo_Villanueva",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T13:00:00Z",
+ "partido": "Gonzalo Villanueva – Conner Huertas del Pino",
+ "seleccion": "Gana Gonzalo Villanueva",
+ "cuota": 1.38,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Gonzalo Villanueva",
+  "rival": "Conner Huertas del Pino",
+  "torneo": "Rio de Janeiro: Conner Huertas Del Pino vs Gonzalo Villanueva"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1513654-Joshua_Charlton",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T11:20:00Z",
+ "partido": "Joshua Charlton – Conor Gannon",
+ "seleccion": "Gana Joshua Charlton",
+ "cuota": 2.28,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Joshua Charlton",
+  "rival": "Conor Gannon",
+  "torneo": "Copenhagen: Joshua Charlton vs Conor Gannon"
+ }
+}

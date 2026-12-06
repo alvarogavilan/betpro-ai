@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514310-Alan_Magadan",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Alan Magadan – Juan Sebastian Gomez",
+ "seleccion": "Gana Alan Magadan",
+ "cuota": 1.38,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Alan Magadan",
+  "rival": "Juan Sebastian Gomez",
+  "torneo": "La Paz: Alan Magadan vs Juan Sebastian Gomez"
+ }
+}

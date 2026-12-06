@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514479-Julian_Cundom",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T16:30:00Z",
+ "partido": "Julian Cundom – Enrique Bogo",
+ "seleccion": "Gana Julian Cundom",
+ "cuota": 1.23,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Julian Cundom",
+  "rival": "Enrique Bogo",
+  "torneo": "Rio de Janeiro: Enrique Bogo vs Julian Cundom"
+ }
+}

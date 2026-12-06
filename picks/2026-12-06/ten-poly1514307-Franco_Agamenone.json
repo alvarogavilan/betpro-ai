@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514307-Franco_Agamenone",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Franco Agamenone – Ryan Dickerson",
+ "seleccion": "Gana Franco Agamenone",
+ "cuota": 1.36,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Franco Agamenone",
+  "rival": "Ryan Dickerson",
+  "torneo": "La Paz: Ryan Dickerson vs Franco Agamenone"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514594-Lorenzo_Joaquin_Rodriguez",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T13:00:00Z",
+ "partido": "Lorenzo Joaquin Rodriguez – Federico Coria",
+ "seleccion": "Gana Lorenzo Joaquin Rodriguez",
+ "cuota": 2.29,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Lorenzo Joaquin Rodriguez",
+  "rival": "Federico Coria",
+  "torneo": "Rio de Janeiro: Lorenzo Joaquin Rodriguez vs Federico Coria"
+ }
+}

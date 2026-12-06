@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512786-Lorenzo_Carboni",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T11:10:00Z",
+ "partido": "Lorenzo Carboni – Pietro Marino",
+ "seleccion": "Gana Lorenzo Carboni",
+ "cuota": 1.32,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Lorenzo Carboni",
+  "rival": "Pietro Marino",
+  "torneo": "Monastir 3: Lorenzo Carboni vs Pietro Marino"
+ }
+}

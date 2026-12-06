@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514305-Luis_Carlos_Alvarez",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Luis Carlos Alvarez – Radu David Turcanu",
+ "seleccion": "Gana Luis Carlos Alvarez",
+ "cuota": 2.92,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Luis Carlos Alvarez",
+  "rival": "Radu David Turcanu",
+  "torneo": "La Paz: Luis Carlos Alvarez vs Radu David Turcanu"
+ }
+}

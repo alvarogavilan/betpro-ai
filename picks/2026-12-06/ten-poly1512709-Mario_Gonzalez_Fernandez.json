@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512709-Mario_Gonzalez_Fernandez",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T11:20:00Z",
+ "partido": "Mario Gonzalez Fernandez – Iiro Vasa",
+ "seleccion": "Gana Mario Gonzalez Fernandez",
+ "cuota": 1.65,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Mario Gonzalez Fernandez",
+  "rival": "Iiro Vasa",
+  "torneo": "Trnava 2: Iiro Vasa vs Mario Gonzalez Fernandez"
+ }
+}

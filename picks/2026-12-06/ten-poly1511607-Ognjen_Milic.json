@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1511607-Ognjen_Milic",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T06:00:00Z",
+ "partido": "Ognjen Milic – Robert Strombachs",
+ "seleccion": "Gana Ognjen Milic",
+ "cuota": 1.8,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Ognjen Milic",
+  "rival": "Robert Strombachs",
+  "torneo": "Nonthaburi 3: Ognjen Milic vs Robert Strombachs"
+ }
+}

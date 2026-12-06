@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512705-Michal_Krajci",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T09:00:00Z",
+ "partido": "Michal Krajci – George Lazarov",
+ "seleccion": "Gana Michal Krajci",
+ "cuota": 1.71,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Michal Krajci",
+  "rival": "George Lazarov",
+  "torneo": "Trnava 2: Michal Krajci vs George Lazarov"
+ }
+}

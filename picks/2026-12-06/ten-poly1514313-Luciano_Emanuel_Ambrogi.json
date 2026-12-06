@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514313-Luciano_Emanuel_Ambrogi",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Luciano Emanuel Ambrogi – Alex Hernandez",
+ "seleccion": "Gana Luciano Emanuel Ambrogi",
+ "cuota": 1.8,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Luciano Emanuel Ambrogi",
+  "rival": "Alex Hernandez",
+  "torneo": "La Paz: Alex Hernandez vs Luciano Emanuel Ambrogi"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514306-Samuel_Heredia",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Samuel Heredia – Juan Sebastian Osorio",
+ "seleccion": "Gana Samuel Heredia",
+ "cuota": 2.02,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Samuel Heredia",
+  "rival": "Juan Sebastian Osorio",
+  "torneo": "La Paz: Samuel Heredia vs Juan Sebastian Osorio"
+ }
+}

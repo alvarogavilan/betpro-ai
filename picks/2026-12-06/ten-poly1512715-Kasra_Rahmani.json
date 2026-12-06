@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512715-Kasra_Rahmani",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T13:30:00Z",
+ "partido": "Kasra Rahmani – Alberto Barroso Campos",
+ "seleccion": "Gana Kasra Rahmani",
+ "cuota": 1.91,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Kasra Rahmani",
+  "rival": "Alberto Barroso Campos",
+  "torneo": "Monastir 3: Alberto Barroso Campos vs Kasra Rahmani"
+ }
+}

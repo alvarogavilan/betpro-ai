@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1513655-Giulio_Perego",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T12:20:00Z",
+ "partido": "Giulio Perego – Billy Blaydes",
+ "seleccion": "Gana Giulio Perego",
+ "cuota": 1.76,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Giulio Perego",
+  "rival": "Billy Blaydes",
+  "torneo": "Monastir 3: Billy Blaydes vs Giulio Perego"
+ }
+}

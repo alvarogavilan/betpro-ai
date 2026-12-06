@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514600-Joaquin_Aguilar",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T13:00:00Z",
+ "partido": "Joaquin Aguilar – Javier Barranco Cosano",
+ "seleccion": "Gana Joaquin Aguilar",
+ "cuota": 1.58,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Joaquin Aguilar",
+  "rival": "Javier Barranco Cosano",
+  "torneo": "Rio de Janeiro: Javier Barranco Cosano vs Joaquin Aguilar"
+ }
+}

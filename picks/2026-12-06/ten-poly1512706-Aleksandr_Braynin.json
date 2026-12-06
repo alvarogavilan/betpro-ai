@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512706-Aleksandr_Braynin",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T10:10:00Z",
+ "partido": "Aleksandr Braynin – Nikolai Barsukov",
+ "seleccion": "Gana Aleksandr Braynin",
+ "cuota": 2.54,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Aleksandr Braynin",
+  "rival": "Nikolai Barsukov",
+  "torneo": "Trnava 2: Nikolai Barsukov vs Aleksandr Braynin"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512831-Hunter_Heck",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T11:20:00Z",
+ "partido": "Hunter Heck – Ben Jones",
+ "seleccion": "Gana Hunter Heck",
+ "cuota": 1.81,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Hunter Heck",
+  "rival": "Ben Jones",
+  "torneo": "Copenhagen: Hunter Heck vs Ben Jones"
+ }
+}

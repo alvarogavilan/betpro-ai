@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1514303-Valerio_Aboian",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-07T14:00:00Z",
+ "partido": "Valerio Aboian – Murkel Dellien",
+ "seleccion": "Gana Valerio Aboian",
+ "cuota": 1.69,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Valerio Aboian",
+  "rival": "Murkel Dellien",
+  "torneo": "La Paz: Valerio Aboian vs Murkel Dellien"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ten-poly1512714-Aidan_McHugh",
+ "tipo": "tenis",
+ "enviado": "2026-12-06T07:35:54.926Z",
+ "inicio": "2026-12-06T12:30:00Z",
+ "partido": "Aidan McHugh – Filippo Moroni",
+ "seleccion": "Gana Aidan McHugh",
+ "cuota": 2.07,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "jugador": "Aidan McHugh",
+  "rival": "Filippo Moroni",
+  "torneo": "Trnava 2: Filippo Moroni vs Aidan McHugh"
+ }
+}
