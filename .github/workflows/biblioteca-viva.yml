@@ -70,6 +70,19 @@ jobs:
             git clone -q --depth 1 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
             node radar-betfair/src/clv.mjs registro vivo/datos/football_data || true
           fi
+      - name: Directo — historia de LiveScore (cada mañana) y tabla de sus ligas (lunes)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * *'
+        run: |
+          mkdir -p vivo/directo
+          [ -f vivo/directo/historial_livescore.jsonl.gz ] && gunzip -c vivo/directo/historial_livescore.jsonl.gz > ls.jsonl || true
+          node radar-betfair/src/livescore.mjs anadir ls.jsonl 3 || true
+          [ -s ls.jsonl ] && gzip -c ls.jsonl > vivo/directo/historial_livescore.jsonl.gz
+          # los lunes: la tabla del directo recalculada con toda la historia (para llevarla a main en la revisión mensual)
+          if [ -s ls.jsonl ] && { [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; }; then
+            grep -viE 'friendl|amistos|simulated|esoccer|virtual' ls.jsonl > lsf.jsonl || true
+            cp radar-betfair/src/datos/directo_1t_ligas.json vivo/directo/tabla_con_livescore.json
+            node radar-betfair/src/historial-directo.mjs --ampliar lsf.jsonl vivo/directo/tabla_con_livescore.json > vivo/directo/informe_livescore.json || true
+          fi
       - name: Historial completo de esports con precios de antes del partido (lunes o a mano)
         run: |
           # una vez por semana: el primer turno del lunes (antes de las 12 UTC), o cuando se pide a mano

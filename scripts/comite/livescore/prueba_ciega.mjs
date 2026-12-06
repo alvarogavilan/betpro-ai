@@ -10,9 +10,14 @@ import { cuotaMinima } from '../../../radar-betfair/src/directo-espn.mjs';
 const [, , ent, corte = '2026-07-01', sal] = process.argv;
 const NO = /friendl|amistos|club friendlies|simulated|esoccer|virtual/i;
 const filas = fs.readFileSync(ent, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((f) => !NO.test(f.nombre));
-const tr = filas.filter((f) => f.fecha < corte), te = filas.filter((f) => f.fecha >= corte);
-const T = tablaDirecto(), antes = new Set(Object.keys(T.ligas));
+const FIN = process.env.FIN || '9999';
+const tr = filas.filter((f) => f.fecha < corte), te = filas.filter((f) => f.fecha >= corte && f.fecha < FIN);
+const T = tablaDirecto();
+// la prueba parte de la tabla SIN ligas de LiveScore (si no, las ya metidas con toda la historia contaminarían la prueba)
+for (const k of Object.keys(T.ligas)) if (k.startsWith('ls.')) { delete T.ligas[k]; delete T.desplazamiento[k]; }
+const antes = new Set(Object.keys(T.ligas));
 const inf = ampliar(T, tr);
+if (process.env.COLCHON) T.colchon_menor = Number(process.env.COLCHON);
 const nuevas = Object.keys(inf).filter((k) => T.ligas[k] && !antes.has(k));
 const casos = [];
 for (const f of te) {

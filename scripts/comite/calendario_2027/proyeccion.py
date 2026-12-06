@@ -13,10 +13,11 @@ def vol(m, base, perfil): return base * perfil.get(m, 1.0)
 FUT = {6: 0.55, 7: 0.6, 8: 0.9, 12: 0.95}
 EST = {  # nombre: (importe, cuota media, ventaja encogida, base/mes, perfil estacional)
     'directo':  (150, 2.02, 0.0211, 135, FUT),
-    # LiveScore (6/12): 311 ligas menores más; la prueba a ciegas da ~300 casos/mes (215 en verano, 426 en otoño) y +16 %
-    # a la cuota mínima exacta, pero esa cuota pide un 10 % de colchón: se supone que Bet365 ofrece el mercado y paga
-    # la mínima solo en 1 de cada 5 casos (60/mes) y se usa la MISMA ventaja encogida del directo, no el +16 %.
-    'directo_ls': (150, 2.15, 0.0211, 60, FUT),
+    # LiveScore (6/12, revisado): 296 ligas menores (fases de cada liga juntas); prueba a ciegas sep-dic: 441 casos/mes
+    # (255 de media jul-dic) y +8,8 % a la cuota mínima con colchón del 3 % (cuota media 2,02). Se supone que Bet365
+    # ofrece el mercado y paga la mínima en ~1 de cada 3,5 casos (100/mes) y se usa la MISMA ventaja encogida del
+    # directo (+2,1 %), no el +8,8 %.
+    'directo_ls': (150, 2.02, 0.0211, 100, FUT),
     'nba':      (50, 1.91, 0.0093, 17, {5: 0.5, 6: 0.1, 7: 0, 8: 0, 9: 0, 10: 0.6}),
     'tenis':    (50, 2.20, 0.0149, 7.5, {12: 0, 1: 1.2}),
     'empates':  (50, 3.30, 0.0022, 8, {6: 0.25, 7: 0.25}),

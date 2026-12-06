@@ -37,3 +37,19 @@ test('liquidación de un aviso de LiveScore', async () => {
   const y = await resultado({ ...r, resolver: { ...r.resolver, minuto: 42 } }, fake);
   assert.equal(y.estado, 'nula');
 });
+test('las fases de una liga se juntan (grupos, Apertura/Clausura, play-off)', async () => {
+  const { claveLS, reclave } = await import('../src/livescore.mjs');
+  assert.equal(claveLS({ Cnm: 'Italy', CompN: 'Serie D: Group E' }), 'ls.italy-serie-d');
+  assert.equal(claveLS({ Cnm: 'Bolivia', CompN: 'Primera División: Apertura' }), 'ls.bolivia-primera-division');
+  assert.equal(claveLS({ Cnm: 'Sweden', CompN: 'Division 1: North' }), 'ls.sweden-division-1-north');
+  assert.equal(reclave({ liga: 'ls.9', nombre: 'Italy: Serie D: Group B 25/26', ht: 0 }).liga, 'ls.italy-serie-d');
+});
+test('ligas de LiveScore: colchón del 3 %', async () => {
+  const { cuotaMinima } = await import('../src/directo-espn.mjs');
+  const { tablaDirecto } = await import('../src/ficha.mjs');
+  const T = tablaDirecto(); T.ligas['ls.prueba'] = { fuente: 'livescore', menor: true, por_minuto: {} }; T.desplazamiento['ls.prueba'] = 0;
+  T.ligas['ls.prueba2'] = { fuente_espn: true, menor: true, por_minuto: {} }; T.desplazamiento['ls.prueba2'] = 0;
+  const a = cuotaMinima(24, false, 'ls.prueba', 0), b = cuotaMinima(24, false, 'ls.prueba2', 0);
+  assert.ok(a < b && Math.abs(a / b - 1.03 / 1.10) < 0.02);
+  delete T.ligas['ls.prueba']; delete T.ligas['ls.prueba2'];
+});
