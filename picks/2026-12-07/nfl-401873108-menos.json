@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873108-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-07T20:36:57.996Z",
+ "inicio": "2026-12-08T01:15:00.000Z",
+ "partido": "Dallas Cowboys @ Seattle Seahawks",
+ "seleccion": "Menos de 51,5 puntos (viento 13 mph)",
+ "cuota": 1.87,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873108",
+  "linea": 51.5,
+  "lado": "UNDER"
+ }
+}
