@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.cyprus-1st-division-ls1848452",
+ "tipo": "directo",
+ "enviado": "2026-12-07T18:26:55.354Z",
+ "inicio": "2026-12-07T18:26:55.354Z",
+ "partido": "Omonia 29 Maiou – Omonia Nicosia",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 2.08,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.cyprus-1st-division",
+  "evento": "ls1848452",
+  "dia": "2026-12-07",
+  "minuto": 25
+ }
+}
