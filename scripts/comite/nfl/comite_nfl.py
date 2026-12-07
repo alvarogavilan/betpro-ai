@@ -50,6 +50,10 @@ fam('Viento → menos', [(f'viento ≥{w} → menos', (lambda w: lambda r: ('U' 
 fam('Frío → menos', [(f'≤{t}°F → menos', (lambda t: lambda r: ('U' if r['roof'] in ('outdoors', 'open') and fnum(r['temp'], 99) <= t else None, 't'))(t)) for t in (20, 25, 32)])
 fam('Total alto → menos', [(f'total ≥{t} → menos', (lambda t: lambda r: ('U' if fnum(r['total_line'], 0) >= t else None, 't'))(t)) for t in (48, 50, 52, 54)])
 fam('Total bajo → más', [(f'total ≤{t} → más', (lambda t: lambda r: ('O' if 0 < fnum(r['total_line'], 0) <= t else None, 't'))(t)) for t in (37, 39, 41)])
+# 7/12 (2.ª ronda del comité): combinaciones con el viento
+fam('Viento → no favorito', [(f'viento ≥{w} → no favorito', (lambda w: lambda r: (('A' if fnum(r['spread_line']) > 0 else 'H') if r['roof'] in ('outdoors', 'open') and fnum(r['wind'], 0) >= w and fnum(r['spread_line']) != 0 else None, 's'))(w)) for w in (10, 13, 15)])
+fam('Viento + total alto → menos', [(f'viento ≥{w} y total ≥{t} → menos', (lambda w, t: lambda r: ('U' if r['roof'] in ('outdoors', 'open') and fnum(r['wind'], 0) >= w and fnum(r['total_line'], 0) >= t else None, 't'))(w, t)) for w in (8, 10) for t in (42, 45)])
+fam('Equipo de cúpula fuera con frío/viento', [(f'visitante de cúpula, viento ≥{w} → menos', (lambda w: lambda r: ('U' if r['roof'] in ('outdoors', 'open') and r['away_team'] in ('DET', 'MIN', 'NO', 'ATL', 'LV', 'ARI', 'HOU', 'IND', 'DAL', 'LA', 'LAC') and fnum(r['wind'], 0) >= w else None, 't'))(w)) for w in (8, 10)])
 fam('Playoffs', [('playoffs no favorito', lambda r: (('A' if fnum(r['spread_line']) > 0 else 'H') if r['game_type'] != 'REG' else None, 's')), ('playoffs menos', lambda r: ('U' if r['game_type'] != 'REG' else None, 't'))])
 def evaluar(regla, s0, s1):
     a = []

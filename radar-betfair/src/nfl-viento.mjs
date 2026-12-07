@@ -2,7 +2,8 @@
 // Comité NFL 7/12/2026 (scripts/comite/nfl): regla elegida con 2006-2020 y examinada a ciegas en 2021-2025 contra el total
 // de CIERRE: +13,6 % en 284 partidos (z 2,43); todos los umbrales de 8 a 18 mph salen positivos a ciegas y gana más cuanto
 // más viento. Ojo: la historia usa el viento medido en el partido; aquí se usa la PREVISIÓN (Open-Meteo, gratis, sin clave)
-// para la hora del saque, que tiene error: por eso el calendario usa una ventaja muy encogida, no el +13,6 %.
+// para la hora del saque. Importe ×1,5 con 15+ mph: el efecto crece con el viento en entreno (+4,6 % con 10, +11,2 % con 15)
+// y se confirmó a ciegas (+13,6 % con 10, +17,5 % con 15), que tiene error: por eso el calendario usa una ventaja muy encogida, no el +13,6 %.
 // Fuentes: calendario y total de ESPN (gratis), previsión de Open-Meteo. Uso: node src/nfl-viento.mjs
 import { fileURLToPath } from 'node:url';
 import { enviarTelegram } from './envio.mjs';
@@ -51,7 +52,7 @@ export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);
     let v = null; try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); }
     console.log(`· ${c.visitante} @ ${c.local}: total ${c.total} · viento previsto ${v ?? '?'} mph`);
-    if (v != null && v >= REGLA.vientoMin) out.push({ ...c, viento: v, cuotaMin: REGLA.cuotaMin, importe: stakeValor('NFL_VIENTO', 0, 1.91) });
+    if (v != null && v >= REGLA.vientoMin) out.push({ ...c, viento: v, cuotaMin: REGLA.cuotaMin, importe: Math.round(stakeValor('NFL_VIENTO', 0, 1.91) * (v >= 15 ? 1.5 : 1) / 5) * 5 || stakeValor('NFL_VIENTO', 0, 1.91) });
   }
   return out;
 }

@@ -32,6 +32,7 @@ jobs:
           sparse-checkout: |
             radar-betfair
             scripts/comite/futbol
+            scripts/comite/nfl
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -58,3 +59,16 @@ jobs:
       - name: Parte a Telegram
         if: inputs.telegram != 'no'
         run: node radar-betfair/src/aviso-comite.mjs comite.json
+      - name: Comité NFL (12 familias, examen ciego con la temporada nueva)
+        continue-on-error: true
+        run: |
+          curl -sfL -m 60 -o games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          python3 -I scripts/comite/nfl/comite_nfl.py games.csv > nfl.txt; grep -E "→ elegida|APRUEBAN" nfl.txt
+          if [ "${{ inputs.telegram }}" != "no" ]; then
+            node -e "const t=require('fs').readFileSync('nfl.txt','utf8');const a=(t.match(/APRUEBAN: (.*)/)||[])[1]||'?';const v=/Viento → menos/.test(a);import('./radar-betfair/src/envio.mjs').then(m=>m.enviarTelegram('🏈 <b>Comité NFL</b>: '+(v?'la regla del viento sigue aprobando a ciegas.':'⚠️ la regla del viento ya NO aprueba a ciegas: hay que revisarla.')))"
+          fi
+      - name: Auditoría de los picks reales (últimos 30 días, con el precio de mercado de Smarkets)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 50 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+          node radar-betfair/src/auditoria-real.mjs registro 30 ${{ inputs.telegram == 'no' && 'sin-telegram' || '' }}

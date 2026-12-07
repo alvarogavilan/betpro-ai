@@ -55,12 +55,30 @@ partidos 5623 (2006-2025)
    total ≤41 → más                entreno  +4.7% (n 849, z +1.41) · elegir  +0.9% (n 199, z +0.13)
    → ninguna variante pasa entreno y elegir
 
+== Viento → no favorito
+   viento ≥10 → no favorito       entreno  -0.4% (n 709, z -0.10) · elegir  -0.6% (n 311, z -0.12)
+   viento ≥13 → no favorito       entreno  -0.4% (n 371, z -0.08) · elegir  -7.9% (n 158, z -1.02)
+   viento ≥15 → no favorito       entreno  +4.5% (n 254, z +0.73) · elegir  -6.4% (n 106, z -0.67)
+   → ninguna variante pasa entreno y elegir
+
+== Viento + total alto → menos
+   viento ≥8 y total ≥42 → menos  entreno  +5.3% (n 574, z +1.28) · elegir +10.8% (n 349, z +2.07)
+   viento ≥8 y total ≥45 → menos  entreno  +6.1% (n 318, z +1.10) · elegir  +9.6% (n 233, z +1.51)
+   viento ≥10 y total ≥42 → menos entreno  +6.2% (n 380, z +1.24) · elegir +13.5% (n 241, z +2.17)
+   viento ≥10 y total ≥45 → menos entreno +10.5% (n 211, z +1.56) · elegir +11.5% (n 154, z +1.48)
+   → elegida «viento ≥10 y total ≥42 → menos»: CIEGO 2021-25 +12.5% (n 188, z +1.80)
+
+== Equipo de cúpula fuera con frío/viento
+   visitante de cúpula, viento ≥8 → menos entreno  +3.2% (n 244, z +0.50) · elegir  +9.2% (n 134, z +1.09)
+   visitante de cúpula, viento ≥10 → menos entreno  +0.2% (n 161, z +0.03) · elegir +10.3% (n 92, z +1.01)
+   → ninguna variante pasa entreno y elegir
+
 == Playoffs
    playoffs no favorito           entreno  +7.3% (n 106, z +0.76) · elegir  +6.5% (n 57, z +0.49)
    playoffs menos                 entreno  -0.5% (n 107, z -0.05) · elegir  -4.3% (n 57, z -0.33)
    → ninguna variante pasa entreno y elegir
 
-APRUEBAN: [('Viento → menos', 'viento ≥10 → menos', (284, 13.64462569771337, 2.429402799981333))]
+APRUEBAN: [('Viento → menos', 'viento ≥10 → menos', (284, 13.64462569771337, 2.429402799981333)), ('Viento + total alto → menos', 'viento ≥10 y total ≥42 → menos', (188, 12.48962649477277, 1.8019856307265107))]
 
 Robustez del viento (todos los umbrales a ciegas 2021-25, y por temporada con ≥10 mph):
    ≥ 8 mph: ciego +6.4% (n 426) · todo 2006-25 +5.0% (n 1900)
