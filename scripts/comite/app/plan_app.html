@@ -130,6 +130,11 @@ details[open]{display:grid;gap:.7rem}
 .pk .x{grid-column:2/-1;font-size:.8rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .pill{font-size:.74rem;font-weight:600;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
 .pill.g{background:var(--accent-soft);color:var(--accent)} .pill.p{background:var(--red-soft);color:var(--red)} .pill.w{background:var(--warn-soft);color:var(--warn)}
+.chk{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem .3rem .5rem;min-height:2.4rem;cursor:pointer;background:var(--bg)}
+.chk input{width:1.35rem;height:1.35rem;min-height:0;margin:0;accent-color:var(--accent)}
+.chk.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.mio{background:var(--accent-soft);border-radius:8px;padding:.45rem .55rem;align-items:flex-end}
+.mini-f{display:grid;gap:.1rem;font-size:.72rem;font-weight:600;color:var(--muted)} .mini-f input{min-height:2.3rem;padding:.25rem .45rem;width:6rem;font-size:.95rem}
 footer{color:var(--muted);font-size:.82rem}
 </style>
 
@@ -231,6 +236,8 @@ Cuota mínima 1,87 · Importe 100 €
     <div class="dsync"><i id="d-dot"></i><span id="d-estado">Cargando…</span></div>
     <div class="form" style="max-width:26rem"><label class="f">Tu importe base (€) · el directo va a 1,5× y el resto a ½<input class="stake" id="stake-dia" inputmode="decimal" value="100"></label></div>
   </section>
+  <div class="seg" role="group" aria-label="Qué contar" id="d-vista"><button type="button" data-v="todos" aria-pressed="true">Todos los picks</button><button type="button" data-v="mios" aria-pressed="false">Solo los que metí ✓</button></div>
+  <p class="ok small" id="d-mios-vacio" hidden>Aún no has marcado ningún pick. En cada apuesta pulsa <b>«La metí»</b> y, si quieres, pon tu cuota y tu importe reales: aquí verás tu calendario y tu cálculo personal.</p>
   <section class="hero" id="d-hero"></section>
   <section class="kpis" id="d-k"></section>
   <section id="d-vivo-box" hidden>
@@ -258,8 +265,8 @@ Cuota mínima 1,87 · Importe 100 €
     <p class="small muted">«Previsto» es la media del calendario para ese mes con tu importe. Un mes concreto puede quedar muy por encima o por debajo: lo que cuenta es el año.</p>
   </section>
   <details class="box" id="mis-det">
-    <summary>Tus apuestas reales (con la cuota que te dieron)</summary>
-    <p class="small">Opcional. En cada pick del día puedes pulsar <b>«La aposté»</b> para copiarlo aquí y poner tu cuota real. Así sabes si consigues mejores cuotas que la mínima.</p>
+    <summary>Otras apuestas apuntadas a mano</summary>
+    <p class="small">Para apuestas que no vienen de los avisos. Las de los avisos se marcan con <b>«La metí»</b> en el propio pick.</p>
     <p class="small muted" id="mis-alm"></p>
     <div class="kpis" id="mis-k"></div>
     <div class="chart" id="mis-chart-box" hidden><div id="mis-chart"></div></div>
@@ -563,6 +570,22 @@ Cuota mínima 1,87 · Importe 100 €
     if (cambio) pintarDiario();
   }
   var fx = function(){ return stake / 100; };
+  // picks que el usuario marca como metidos (con su cuota y su importe si los pone)
+  var MET = {}, vista = store.get('plan-vista') === 'mios' ? 'mios' : 'todos';
+  try { MET = JSON.parse(store.get('plan-metidas') || '{}') || {}; } catch(e){ MET = {}; }
+  var impMio = function(p){ var m = MET[p.id]; return m && +m.imp > 0 ? +m.imp : +p.imp * fx(); };
+  var ganMia = function(p){ var m = MET[p.id]; if (!m) return null; var q = +m.cuota > 1 ? +m.cuota : +p.cuota, imp = impMio(p);
+    return p.estado === 'ganada' ? imp * (q - 1) : p.estado === 'perdida' ? -imp : p.estado === 'nula' ? 0 : null; };
+  var incl = function(p){ return vista === 'todos' || !!MET[p.id]; };
+  var ganV = function(p){ return vista === 'mios' ? ganMia(p) : ganP(p); };
+  var impV = function(p){ return vista === 'mios' ? impMio(p) : +p.imp * fx(); };
+  function guardarMet(id, val){
+    if (val) MET[id] = val; else delete MET[id];
+    store.set('plan-metidas', JSON.stringify(MET));
+    if (DB){ var d = DB.doc('metidas/' + id); (val ? d.set(val) : d.delete()).catch(function(e){ alert('No se pudo guardar: ' + (e && e.message || e)); }); }
+    setTimeout(pintarDiario, 0);   // fuera del evento: el campo que se está dejando no se borra a medias
+  }
+  document.querySelectorAll('#d-vista button').forEach(function(b){ b.addEventListener('click', function(){ vista = b.dataset.v; store.set('plan-vista', vista); pintarDiario(); }); });
   var ganP = function(p){ var imp = +p.imp * fx(); return p.estado === 'ganada' ? imp * (+p.cuota - 1) : p.estado === 'perdida' ? -imp : p.estado === 'nula' ? 0 : null; };
   var corto = function(x){ var a = Math.abs(x), s = x >= 0 ? '+' : '−'; return a >= 9500 ? s + Math.round(a / 1000) + 'k' : a >= 1000 ? s + (a / 1000).toFixed(1).replace('.', ',') + 'k' : s + Math.round(a); };
   var colDia = function(v){ var k = fx(); if (v > 300*k) return ['var(--g3)', 1]; if (v > 100*k) return ['var(--g2)', 0]; if (v > 0) return ['var(--g1)', 0]; if (v === 0) return ['var(--zero)', 0]; if (v > -100*k) return ['var(--r1)', 0]; if (v > -300*k) return ['var(--r2)', 0]; return ['var(--r3)', 1]; };
@@ -570,8 +593,8 @@ Cuota mínima 1,87 · Importe 100 €
   var hora = function(iso){ if (!iso) return ''; try { return new Intl.DateTimeFormat('es-ES', {hour: '2-digit', minute: '2-digit'}).format(new Date(iso)); } catch(e){ return ''; } };
   function porDias(){
     var dias = {};
-    Object.keys(PK).forEach(function(id){ var p = PK[id], d = dias[p.dia] || (dias[p.dia] = {picks: [], g: 0, n: 0, w: 0, l: 0, pend: 0, ap: 0});
-      d.picks.push(p); var x = ganP(p); if (x == null){ if (p.estado === 'pendiente') d.pend++; } else { d.g += x; d.n++; d.ap += +p.imp * fx(); if (p.estado === 'ganada') d.w++; if (p.estado === 'perdida') d.l++; } });
+    Object.keys(PK).forEach(function(id){ var p = PK[id]; if (!incl(p)) return; var d = dias[p.dia] || (dias[p.dia] = {picks: [], g: 0, n: 0, w: 0, l: 0, pend: 0, ap: 0});
+      d.picks.push(p); var x = ganV(p); if (x == null){ if (p.estado === 'pendiente') d.pend++; } else { d.g += x; d.n++; d.ap += impV(p); if (p.estado === 'ganada') d.w++; if (p.estado === 'perdida') d.l++; } });
     Object.keys(dias).forEach(function(k){ dias[k].picks.sort(function(a, b){ return String(a.enviado).localeCompare(String(b.enviado)); }); });
     return dias;
   }
@@ -586,9 +609,19 @@ Cuota mínima 1,87 · Importe 100 €
     izq.appendChild(pill);
     izq.appendChild(document.createTextNode(' ' + (NOMT[p.tipo] || p.tipo) + ' · cuota mín. ' + c2(p.cuota) + ' · ' + eu0(+p.imp * fx()) + (hora(p.enviado) ? ' · aviso ' + hora(p.enviado) : '') + (p.sm ? ' · Smarkets ' + c2(p.sm) : '')));
     b.appendChild(izq);
-    var ap = el('button', 'btn sec mini', 'La aposté'); ap.type = 'button';
-    ap.addEventListener('click', function(){ apuntarDesde(p); });
-    b.appendChild(ap); c.appendChild(b);
+    var met = MET[p.id], lab = el('label', 'chk' + (met ? ' on' : '')), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!met;
+    lab.appendChild(cb); lab.appendChild(el('span', null, met ? 'La metí ✓' : 'La metí'));
+    cb.addEventListener('change', function(){ guardarMet(p.id, cb.checked ? {dia: p.dia, cuota: null, imp: null, t: Date.now()} : null); });
+    b.appendChild(lab); c.appendChild(b);
+    if (met){
+      var mio = el('div', 'x mio'), campo = function(nombre, clave, ph){ var l = el('label', 'mini-f'), i = el('input'); i.inputMode = 'decimal'; i.placeholder = ph;
+        if (+met[clave] > 0) i.value = String(met[clave]).replace('.', ',');
+        i.addEventListener('change', function(){ var v = num(i.value), o = Object.assign({}, MET[p.id]); o[clave] = v > 0 ? v : null; guardarMet(p.id, o); });
+        l.appendChild(el('span', null, nombre)); l.appendChild(i); return l; };
+      mio.appendChild(campo('Tu cuota', 'cuota', c2(p.cuota))); mio.appendChild(campo('Tu importe €', 'imp', String(Math.round(+p.imp * fx())))); 
+      var xm = ganMia(p); mio.appendChild(el('b', xm == null ? 'muted' : xm >= 0 ? 'pos' : 'neg', xm == null ? 'tú: —' : 'tú: ' + eu(xm)));
+      c.appendChild(mio);
+    }
     if (p.marcador || p.detalle) c.appendChild(el('div', 'x muted', [p.marcador, p.detalle].filter(Boolean).join(' · ')));
     return c;
   }
@@ -601,9 +634,11 @@ Cuota mínima 1,87 · Importe 100 €
   }
   function pintarDiario(){
     if (!$('d-cal')) return;
+    document.querySelectorAll('#d-vista button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === vista ? 'true' : 'false'); });
+    $('d-mios-vacio').hidden = !(vista === 'mios' && !Object.keys(MET).length);
     var dias = porDias(), claves = Object.keys(dias).sort(), hoy = hoyISO(), f = fx();
-    var cer = [], pend = []; Object.keys(PK).forEach(function(id){ var p = PK[id]; if (ganP(p) != null) cer.push(p); else if (p.estado === 'pendiente') pend.push(p); });
-    var tot = cer.reduce(function(s, p){ return s + ganP(p); }, 0), ap = cer.reduce(function(s, p){ return s + +p.imp * f; }, 0);
+    var cer = [], pend = []; Object.keys(PK).forEach(function(id){ var p = PK[id]; if (!incl(p)) return; if (ganV(p) != null) cer.push(p); else if (p.estado === 'pendiente') pend.push(p); });
+    var tot = cer.reduce(function(s, p){ return s + ganV(p); }, 0), ap = cer.reduce(function(s, p){ return s + impV(p); }, 0);
     var suma = function(pred){ return claves.filter(pred).reduce(function(s, k){ return s + dias[k].g; }, 0); };
     var lunes = (function(){ var d = new Date(hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); })();
     var dHoy = dias[hoy] || {g: 0, n: 0, w: 0, l: 0, pend: 0};
@@ -612,7 +647,7 @@ Cuota mínima 1,87 · Importe 100 €
     [['Hoy', dHoy.g, dHoy.n || dHoy.pend ? dHoy.w + ' ganadas · ' + dHoy.l + ' perdidas' + (dHoy.pend ? ' · ' + dHoy.pend + ' en juego' : '') : 'sin picks cerrados aún'],
      ['Esta semana', suma(function(k){ return k >= lunes && k <= hoy; }), 'desde el lunes'],
      ['Este mes', suma(function(k){ return k.slice(0, 7) === hoy.slice(0, 7); }), MES[+hoy.slice(5, 7) - 1]],
-     ['Total', tot, cer.length + ' picks cerrados']].forEach(function(x){
+     ['Total', tot, cer.length + ' picks cerrados']].concat(vista === 'todos' && Object.keys(MET).length ? [(function(){ var g = 0, n = 0; Object.keys(PK).forEach(function(id){ var x = ganMia(PK[id]); if (x != null){ g += x; n++; } }); return ['Tú (los que metiste)', g, n + ' cerrados de ' + Object.keys(MET).length + ' marcados']; })()] : []).forEach(function(x){
       var c = el('div', 'hcard ' + (x[1] > 0 ? 'pos' : x[1] < 0 ? 'neg' : '')); c.appendChild(el('span', 'hl', x[0])); c.appendChild(el('b', null, eu(x[1]))); c.appendChild(el('span', 'hs', x[2])); h.appendChild(c); });
     // indicadores
     var gd = claves.filter(function(k){ return dias[k].n; }), mejor = null, peor = null, verdes = 0;
@@ -681,7 +716,7 @@ Cuota mínima 1,87 · Importe 100 €
       clear('d-chart').appendChild(svg);
     }
     // por tipo
-    var tipos = {}; cer.forEach(function(p){ var t = tipos[p.tipo] || (tipos[p.tipo] = {n: 0, w: 0, j: 0, ap: 0, g: 0}); t.n++; if (p.estado === 'ganada') t.w++; if (p.estado !== 'nula') t.j++; t.ap += +p.imp * f; t.g += ganP(p); });
+    var tipos = {}; cer.forEach(function(p){ var t = tipos[p.tipo] || (tipos[p.tipo] = {n: 0, w: 0, j: 0, ap: 0, g: 0}); t.n++; if (p.estado === 'ganada') t.w++; if (p.estado !== 'nula') t.j++; t.ap += impV(p); t.g += ganV(p); });
     var tt2 = clear('d-tipos');
     Object.keys(tipos).sort(function(a, b){ return tipos[b].n - tipos[a].n; }).forEach(function(t){ var r = tipos[t], tr = el('tr');
       [[(ICO[t] || '') + ' ' + (NOMT[t] || t), ''], [String(r.n), 'n'], [r.j ? Math.round(r.w / r.j * 100) + ' %' : '—', 'n'], [eu0(r.ap), 'n'], [eu(r.g), 'n ' + (r.g >= 0 ? 'pos' : 'neg')], [r.ap ? pc(r.g / r.ap * 100) : '—', 'n']].forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); });
@@ -801,6 +836,12 @@ Cuota mínima 1,87 · Importe 100 €
     window.claude.use('db').then(function(db){
       if (!db){ clearTimeout(t0); $('mis-alm').textContent = 'Guardadas solo en este móvil.'; return; }
       DB = db; diag();
+      var metPrimera = true;
+      db.collection('metidas').onSnapshot(function(snap){
+        var nuevo = {}; snap.docs.forEach(function(d){ nuevo[d.id] = d.data(); });
+        if (metPrimera && !snap.metadata.fromCache){ metPrimera = false; Object.keys(MET).forEach(function(id){ if (!nuevo[id]){ nuevo[id] = MET[id]; db.doc('metidas/' + id).set(MET[id]).catch(function(){}); } }); }
+        MET = nuevo; store.set('plan-metidas', JSON.stringify(MET)); pintarDiario();
+      }, function(){});
       db.doc('libro/actual').onSnapshot(function(d){ var m = d && d.exists && d.data(); if (m && m.picks) meter(m.picks, 'tu cuenta', m.actualizado); }, function(){});
       var col = db.collection('apuestas');
       back = {
