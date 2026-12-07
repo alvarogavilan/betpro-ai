@@ -127,7 +127,8 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
   }
   if (r.tipo === 'directo') {
     let ev = null;
-    for (const d of [Date.parse(R.dia), Date.parse(R.dia) + 86400000]) {
+    // el día guardado es UTC y ESPN agrupa por fecha local de América: un partido de las 00:26 UTC del 6 está en el 5
+    for (const d of [Date.parse(R.dia), Date.parse(R.dia) - 86400000, Date.parse(R.dia) + 86400000]) {
       try { ev = ((await json(fetchFn, `${ESPN}/soccer/${R.liga}/scoreboard?dates=${ymd(d)}`)).events || []).find((e) => String(e.id) === R.evento); } catch {}
       if (ev) break;
     }
