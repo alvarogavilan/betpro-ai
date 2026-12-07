@@ -5,6 +5,7 @@
    "apuestas": {
     "directo": 4.14,
     "directo_ls": 3.06,
+    "nfl": 0.35,
     "nba": 0.55,
     "tenis": 0.0,
     "empates": 0.26
@@ -12,15 +13,16 @@
    "mes_apuestas": {
     "directo": 128,
     "directo_ls": 95,
+    "nfl": 11,
     "nba": 17,
     "tenis": 0,
     "empates": 8
    },
-   "media": 717,
-   "p_verde": 62,
-   "p10": -2226,
-   "p90": 3660,
-   "apostado": 34700,
+   "media": 733,
+   "p_verde": 63,
+   "p10": -2209,
+   "p90": 3672,
+   "apostado": 35250,
    "p_dia_verde": 55,
    "p_dia_sin": 0,
    "p_sabado_verde": 54,
@@ -31,6 +33,7 @@
    "apuestas": {
     "directo": 4.35,
     "directo_ls": 3.23,
+    "nfl": 0.35,
     "nba": 0.55,
     "tenis": 0.29,
     "empates": 0.26
@@ -38,15 +41,16 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 11,
     "nba": 17,
     "tenis": 9,
     "empates": 8
    },
-   "media": 754,
+   "media": 770,
    "p_verde": 63,
    "p10": -2237,
-   "p90": 3775,
-   "apostado": 36950,
+   "p90": 3789,
+   "apostado": 37500,
    "p_dia_verde": 54,
    "p_dia_sin": 0,
    "p_sabado_verde": 54,
@@ -57,6 +61,7 @@
    "apuestas": {
     "directo": 4.82,
     "directo_ls": 3.57,
+    "nfl": 0.12,
     "nba": 0.61,
     "tenis": 0.27,
     "empates": 0.29
@@ -64,15 +69,16 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 3,
     "nba": 17,
     "tenis": 8,
     "empates": 8
    },
-   "media": 751,
+   "media": 767,
    "p_verde": 63,
-   "p10": -2252,
-   "p90": 3761,
-   "apostado": 36900,
+   "p10": -2231,
+   "p90": 3778,
+   "apostado": 37050,
    "p_dia_verde": 54,
    "p_dia_sin": 0,
    "p_sabado_verde": 54,
@@ -83,6 +89,7 @@
    "apuestas": {
     "directo": 4.35,
     "directo_ls": 3.23,
+    "nfl": 0.0,
     "nba": 0.55,
     "tenis": 0.24,
     "empates": 0.26
@@ -90,14 +97,15 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 0,
     "nba": 17,
     "tenis": 8,
     "empates": 8
    },
-   "media": 756,
-   "p_verde": 63,
-   "p10": -2238,
-   "p90": 3774,
+   "media": 749,
+   "p_verde": 62,
+   "p10": -2259,
+   "p90": 3754,
    "apostado": 36900,
    "p_dia_verde": 54,
    "p_dia_sin": 0,
@@ -109,6 +117,7 @@
    "apuestas": {
     "directo": 4.5,
     "directo_ls": 3.33,
+    "nfl": 0.0,
     "nba": 0.57,
     "tenis": 0.25,
     "empates": 0.27
@@ -116,14 +125,15 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 0,
     "nba": 17,
     "tenis": 8,
     "empates": 8
    },
-   "media": 768,
+   "media": 765,
    "p_verde": 63,
-   "p10": -2238,
-   "p90": 3800,
+   "p10": -2222,
+   "p90": 3765,
    "apostado": 36900,
    "p_dia_verde": 54,
    "p_dia_sin": 0,
@@ -135,6 +145,7 @@
    "apuestas": {
     "directo": 4.35,
     "directo_ls": 3.23,
+    "nfl": 0.0,
     "nba": 0.27,
     "tenis": 0.24,
     "empates": 0.26
@@ -142,14 +153,15 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 0,
     "nba": 8,
     "tenis": 8,
     "empates": 8
    },
-   "media": 759,
+   "media": 769,
    "p_verde": 63,
-   "p10": -2234,
-   "p90": 3779,
+   "p10": -2227,
+   "p90": 3757,
    "apostado": 36450,
    "p_dia_verde": 55,
    "p_dia_sin": 0,
@@ -161,6 +173,7 @@
    "apuestas": {
     "directo": 2.48,
     "directo_ls": 1.83,
+    "nfl": 0.0,
     "nba": 0.06,
     "tenis": 0.25,
     "empates": 0.07
@@ -168,16 +181,17 @@
    "mes_apuestas": {
     "directo": 74,
     "directo_ls": 55,
+    "nfl": 0,
     "nba": 2,
     "tenis": 8,
     "empates": 2
    },
-   "media": 404,
+   "media": 415,
    "p_verde": 59,
-   "p10": -1824,
-   "p90": 2626,
+   "p10": -1811,
+   "p90": 2656,
    "apostado": 19950,
-   "p_dia_verde": 56,
+   "p_dia_verde": 57,
    "p_dia_sin": 1,
    "p_sabado_verde": 55,
    "p_sabado_sin": 0
@@ -187,6 +201,7 @@
    "apuestas": {
     "directo": 2.61,
     "directo_ls": 1.94,
+    "nfl": 0.0,
     "nba": 0.0,
     "tenis": 0.24,
     "empates": 0.06
@@ -194,18 +209,19 @@
    "mes_apuestas": {
     "directo": 81,
     "directo_ls": 60,
+    "nfl": 0,
     "nba": 0,
     "tenis": 8,
     "empates": 2
    },
-   "media": 458,
+   "media": 450,
    "p_verde": 60,
    "p10": -1863,
-   "p90": 2790,
+   "p90": 2760,
    "apostado": 21650,
    "p_dia_verde": 57,
    "p_dia_sin": 1,
-   "p_sabado_verde": 55,
+   "p_sabado_verde": 56,
    "p_sabado_sin": 0
   },
   {
@@ -213,6 +229,7 @@
    "apuestas": {
     "directo": 3.92,
     "directo_ls": 2.9,
+    "nfl": 0.0,
     "nba": 0.0,
     "tenis": 0.24,
     "empates": 0.26
@@ -220,18 +237,19 @@
    "mes_apuestas": {
     "directo": 122,
     "directo_ls": 90,
+    "nfl": 0,
     "nba": 0,
     "tenis": 8,
     "empates": 8
    },
-   "media": 670,
+   "media": 676,
    "p_verde": 62,
-   "p10": -2160,
-   "p90": 3493,
+   "p10": -2176,
+   "p90": 3531,
    "apostado": 32600,
-   "p_dia_verde": 56,
+   "p_dia_verde": 55,
    "p_dia_sin": 0,
-   "p_sabado_verde": 54,
+   "p_sabado_verde": 55,
    "p_sabado_sin": 0
   },
   {
@@ -239,6 +257,7 @@
    "apuestas": {
     "directo": 4.5,
     "directo_ls": 3.33,
+    "nfl": 0.37,
     "nba": 0.0,
     "tenis": 0.25,
     "empates": 0.27
@@ -246,15 +265,16 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 11,
     "nba": 0,
     "tenis": 8,
     "empates": 8
    },
-   "media": 753,
+   "media": 770,
    "p_verde": 63,
-   "p10": -2241,
-   "p90": 3733,
-   "apostado": 36050,
+   "p10": -2246,
+   "p90": 3786,
+   "apostado": 36600,
    "p_dia_verde": 55,
    "p_dia_sin": 0,
    "p_sabado_verde": 55,
@@ -265,6 +285,7 @@
    "apuestas": {
     "directo": 4.35,
     "directo_ls": 3.23,
+    "nfl": 0.35,
     "nba": 0.33,
     "tenis": 0.24,
     "empates": 0.26
@@ -272,16 +293,17 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 11,
     "nba": 10,
     "tenis": 8,
     "empates": 8
    },
-   "media": 752,
+   "media": 769,
    "p_verde": 63,
-   "p10": -2233,
-   "p90": 3745,
-   "apostado": 36550,
-   "p_dia_verde": 55,
+   "p10": -2223,
+   "p90": 3774,
+   "apostado": 37100,
+   "p_dia_verde": 54,
    "p_dia_sin": 0,
    "p_sabado_verde": 54,
    "p_sabado_sin": 0
@@ -291,6 +313,7 @@
    "apuestas": {
     "directo": 4.5,
     "directo_ls": 3.33,
+    "nfl": 0.37,
     "nba": 0.57,
     "tenis": 0.25,
     "empates": 0.27
@@ -298,15 +321,16 @@
    "mes_apuestas": {
     "directo": 135,
     "directo_ls": 100,
+    "nfl": 11,
     "nba": 17,
     "tenis": 8,
     "empates": 8
    },
-   "media": 759,
+   "media": 773,
    "p_verde": 63,
-   "p10": -2235,
-   "p90": 3752,
-   "apostado": 36900,
+   "p10": -2236,
+   "p90": 3776,
+   "apostado": 37450,
    "p_dia_verde": 54,
    "p_dia_sin": 0,
    "p_sabado_verde": 54,
@@ -325,6 +349,12 @@
    "cuota": 2.02,
    "ventaja": 0.0211,
    "por_mes": 100
+  },
+  "nfl": {
+   "importe": 50,
+   "cuota": 1.91,
+   "ventaja": 0.03,
+   "por_mes": 11
   },
   "nba": {
    "importe": 50,
@@ -346,10 +376,10 @@
   }
  },
  "anual": {
-  "media": 8299,
+  "media": 8405,
   "p_verde": 86,
-  "p10": -1676,
-  "p90": 18268,
-  "apostado": 402500
+  "p10": -1515,
+  "p90": 18310,
+  "apostado": 405400
  }
 }
