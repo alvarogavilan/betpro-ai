@@ -1,20 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 10:53 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 12:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 37 | 19 | 18 | 4300 € | +189,50 € | 4,4 % |
-| directo | 36 | 19 | 17 | 4200 € | +289,50 € | 6,9 % |
+| **Total** | 38 | 20 | 18 | 4450 € | +408,50 € | 9,2 % |
+| directo | 37 | 20 | 17 | 4350 € | +508,50 € | 11,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 37 | 19 | 18 | 4300 € | +189,50 € | 4,4 % |
+| 2026-12 | 38 | 20 | 18 | 4450 € | +408,50 € | 9,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-07 | directo | Veres Rivne – Livyi Bereg | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,46 | 150 € | ✅ 3-0 al descanso | +219,00 € |
 | 2026-12-07 | nba | Chicago Bulls – Brooklyn Nets | Más de 230,5 puntos | 1,87 | 50 € | ⏳  |  |
 | 2026-12-07 | directo | Vancouver Whitecaps – San Jose Earthquakes | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,27 | 150 € | ✅ 1-2 al descanso | +190,50 € |
 | 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ❌ 2-0 al descanso | −150,00 € |

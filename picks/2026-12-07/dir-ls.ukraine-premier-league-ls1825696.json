@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 2.46,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.ukraine-premier-league",
   "evento": "ls1825696",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "NK Veres Rivne vs Livyi Bereh",
   "sinOferta": true
- }
+ },
+ "marcador": "3-0 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 13', 19', 42') · aviso en el min 26",
+ "liquidado": "2026-12-07T12:05:02.723Z",
+ "avisado": "2026-12-07T12:05:02.723Z"
 }
