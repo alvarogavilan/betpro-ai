@@ -1,0 +1,23 @@
+{
+ "id": "dir-esp.1-401882778",
+ "tipo": "directo",
+ "enviado": "2026-12-07T20:28:11.504Z",
+ "inicio": "2026-12-07T20:28:11.504Z",
+ "partido": "Sevilla – Málaga",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 24)",
+ "cuota": 2.21,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.1",
+  "evento": "401882778",
+  "dia": "2026-12-07",
+  "minuto": 24
+ },
+ "smarkets": {
+  "evento": "Sevilla vs Málaga",
+  "cuota": 2,
+  "cuotaNeta": 1.98,
+  "importe": 5
+ }
+}
