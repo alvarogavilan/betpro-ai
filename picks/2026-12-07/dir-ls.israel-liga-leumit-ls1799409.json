@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.israel-liga-leumit-ls1799409",
+ "tipo": "directo",
+ "enviado": "2026-12-07T17:26:40.902Z",
+ "inicio": "2026-12-07T17:26:40.902Z",
+ "partido": "SC Kfar Kasem – Maccabi Bnei Reineh",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.3,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-liga-leumit",
+  "evento": "ls1799409",
+  "dia": "2026-12-07",
+  "minuto": 26
+ }
+}
