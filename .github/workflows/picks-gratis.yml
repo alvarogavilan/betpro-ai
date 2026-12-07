@@ -63,6 +63,9 @@ jobs:
           ls hist | wc -l
       - name: Calcular y avisar
         run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
+      - name: NFL — «menos» con viento (estadios al aire libre, previsión Open-Meteo)
+        continue-on-error: true
+        run: node radar-betfair/src/nfl-viento.mjs
       - name: Guardar picks enviados
         if: always()
         uses: actions/cache/save@v4
