@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 2.08,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.cyprus-1st-division",
   "evento": "ls1848452",
   "dia": "2026-12-07",
   "minuto": 25
- }
+ },
+ "marcador": "0-3 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 5', 11', 36') · aviso en el min 25",
+ "liquidado": "2026-12-07T19:07:13.831Z",
+ "avisado": "2026-12-07T19:07:13.831Z"
 }
