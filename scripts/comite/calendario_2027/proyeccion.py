@@ -18,6 +18,9 @@ EST = {  # nombre: (importe, cuota media, ventaja encogida, base/mes, perfil est
     # ofrece el mercado y paga la mínima en ~1 de cada 3,5 casos (100/mes) y se usa la MISMA ventaja encogida del
     # directo (+2,1 %), no el +8,8 %.
     'directo_ls': (150, 2.02, 0.0211, 100, FUT),
+    # NFL viento (7/12): a ciegas 2021-25 +13,6 % con el viento medido; aquí se usa la previsión, así que se encoge a +3 %.
+    # ~57 partidos por temporada con 10+ mph (sep-ene, ~11/mes; febrero solo playoffs).
+    'nfl':      (50, 1.91, 0.03, 11, {2: 0.3, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0}),
     'nba':      (50, 1.91, 0.0093, 17, {5: 0.5, 6: 0.1, 7: 0, 8: 0, 9: 0, 10: 0.6}),
     'tenis':    (50, 2.20, 0.0149, 7.5, {12: 0, 1: 1.2}),
     'empates':  (50, 3.30, 0.0022, 8, {6: 0.25, 7: 0.25}),
