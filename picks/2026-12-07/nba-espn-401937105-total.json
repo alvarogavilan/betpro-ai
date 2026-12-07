@@ -1,0 +1,18 @@
+{
+ "id": "nba-espn-401937105-total",
+ "tipo": "nba",
+ "enviado": "2026-12-07T07:28:47.877Z",
+ "inicio": "2026-12-08T01:00:00.000Z",
+ "partido": "Chicago Bulls – Brooklyn Nets",
+ "seleccion": "Más de 230,5 puntos",
+ "cuota": 1.87,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Chicago Bulls",
+  "away": "Brooklyn Nets",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 230.5
+ }
+}
