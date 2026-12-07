@@ -1,0 +1,23 @@
+{
+ "id": "dir-usa.1-401937447",
+ "tipo": "directo",
+ "enviado": "2026-12-07T00:06:53.036Z",
+ "inicio": "2026-12-07T00:06:53.036Z",
+ "partido": "Vancouver Whitecaps – San Jose Earthquakes",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.27,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "usa.1",
+  "evento": "401937447",
+  "dia": "2026-12-07",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Vancouver Whitecaps vs SJ Earthquakes",
+  "cuota": 1.79,
+  "cuotaNeta": 1.77,
+  "importe": 136
+ }
+}
