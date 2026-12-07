@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.27,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "usa.1",
   "evento": "401937447",
@@ -19,5 +19,9 @@
   "cuota": 1.79,
   "cuotaNeta": 1.77,
   "importe": 136
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 12', 18', 39') · aviso en el min 26",
+ "liquidado": "2026-12-07T10:53:46.090Z",
+ "avisado": "2026-12-07T10:53:46.090Z"
 }

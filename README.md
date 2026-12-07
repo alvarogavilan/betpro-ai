@@ -1,20 +1,22 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-06 23:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 10:53 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 34 | 17 | 17 | 3850 € | −73,00 € | -1,9 % |
-| directo | 33 | 17 | 16 | 3750 € | +27,00 € | 0,7 % |
+| **Total** | 37 | 19 | 18 | 4300 € | +189,50 € | 4,4 % |
+| directo | 36 | 19 | 17 | 4200 € | +289,50 € | 6,9 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 34 | 17 | 17 | 3850 € | −73,00 € | -1,9 % |
+| 2026-12 | 37 | 19 | 18 | 4300 € | +189,50 € | 4,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-07 | nba | Chicago Bulls – Brooklyn Nets | Más de 230,5 puntos | 1,87 | 50 € | ⏳  |  |
+| 2026-12-07 | directo | Vancouver Whitecaps – San Jose Earthquakes | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,27 | 150 € | ✅ 1-2 al descanso | +190,50 € |
 | 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | Guabirá – ABB | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,66 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | SV Elversberg – VfB Stuttgart | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,05 | 150 € | ✅ 3-0 al descanso | +157,50 € |
@@ -22,8 +24,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-06 | directo | Réal Bamako – Club Sportif Sfaxien | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,56 | 150 € | ✅ 1-2 al descanso | +234,00 € |
 | 2026-12-06 | directo | Rio Ave – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |
 | 2026-12-06 | directo | Everton – Fulham | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,33 | 150 € | ❌ 1-1 al descanso | −150,00 € |
-| 2026-12-06 | directo | Wellington Phoenix – Adelaide United FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,13 | 150 € | ⏳  |  |
-| 2026-12-06 | directo | Deportivo Cali – América de Cali | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,48 | 150 € | ⏳  |  |
+| 2026-12-06 | directo | Wellington Phoenix – Adelaide United FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,13 | 150 € | ❌ 1-1 al descanso | −150,00 € |
+| 2026-12-06 | directo | Deportivo Cali – América de Cali | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,48 | 150 € | ✅ 2-1 al descanso | +222,00 € |
 | 2026-12-05 | directo | Tenerife – Eldense | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,39 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-05 | directo | Hannover 96 – Hertha Berlin | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,99 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-05 | directo | Frosinone – Internazionale | Más de 2,5 goles en la 1ª parte (iba 1-1, min 17) | 2,02 | 100 € | ✅ 4-1 al descanso | +102,00 € |
