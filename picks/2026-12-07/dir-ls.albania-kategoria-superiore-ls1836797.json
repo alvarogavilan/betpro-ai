@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.albania-kategoria-superiore-ls1836797",
+ "tipo": "directo",
+ "enviado": "2026-12-07T12:54:24.215Z",
+ "inicio": "2026-12-07T12:54:24.215Z",
+ "partido": "Vora – AF Elbasani",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.48,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.albania-kategoria-superiore",
+  "evento": "ls1836797",
+  "dia": "2026-12-07",
+  "minuto": 25
+ }
+}
