@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.england-baller-league-uk-ls1925045",
+ "tipo": "directo",
+ "enviado": "2026-12-07T21:50:10.584Z",
+ "inicio": "2026-12-07T21:50:10.584Z",
+ "partido": "Wembley Rangers – P17 FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 1.92,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-baller-league-uk",
+  "evento": "ls1925045",
+  "dia": "2026-12-07",
+  "minuto": 25
+ }
+}
