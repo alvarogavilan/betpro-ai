@@ -1,20 +1,21 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 21:07 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 22:24 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 42 | 22 | 20 | 5050 € | +452,00 € | 9,0 % |
-| directo | 41 | 22 | 19 | 4950 € | +552,00 € | 11,2 % |
+| **Total** | 43 | 22 | 21 | 5200 € | +302,00 € | 5,8 % |
+| directo | 42 | 22 | 20 | 5100 € | +402,00 € | 7,9 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 42 | 22 | 20 | 5050 € | +452,00 € | 9,0 % |
+| 2026-12 | 43 | 22 | 21 | 5200 € | +302,00 € | 5,8 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-07 | directo | Wembley Rangers – P17 FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 1,92 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-07 | nfl | Dallas Cowboys @ Seattle Seahawks | Menos de 51,5 puntos (viento 13 mph) | 1,87 | 50 € | ⏳  |  |
 | 2026-12-07 | directo | Sevilla – Málaga | Más de 2,5 goles en la 1ª parte (iba 1-1, min 24) | 2,21 | 150 € | ✅ 2-1 al descanso | +181,50 € |
 | 2026-12-07 | directo | Omonia 29 Maiou – Omonia Nicosia | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 2,08 | 150 € | ✅ 0-3 al descanso | +162,00 € |
