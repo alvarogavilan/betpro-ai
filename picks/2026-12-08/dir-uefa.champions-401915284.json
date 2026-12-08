@@ -1,0 +1,25 @@
+{
+ "id": "dir-uefa.champions-401915284",
+ "tipo": "directo",
+ "enviado": "2026-12-08T20:26:27.234Z",
+ "inicio": "2026-12-08T20:26:27.234Z",
+ "partido": "Bayern Munich – Slavia Prague",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.17,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.champions",
+  "evento": "401915284",
+  "dia": "2026-12-08",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Bayern Munich vs Slavia Prague",
+  "cuota": 1.55,
+  "cuotaNeta": 1.54,
+  "importe": 254,
+  "cuotaMenos": 2.64,
+  "cuotaMenosNeta": 2.61
+ }
+}
