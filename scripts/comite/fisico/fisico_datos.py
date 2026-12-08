@@ -37,12 +37,15 @@ def puntua(fd, wk):
     return hit / len(a) - 0.05 * max(0, len(b) - len(a))
 PAIS = {'E': ('Q145', 'GB'), 'SC': ('Q145', 'GB'), 'SP': ('Q29', 'ES'), 'D': ('Q183', 'DE'), 'I': ('Q38', 'IT'), 'F': ('Q142', 'FR'), 'N': ('Q55', 'NL'),
         'P': ('Q45', 'PT'), 'B': ('Q31', 'BE'), 'T': ('Q43', 'TR'), 'G': ('Q41', 'GR')}
-def pais(div): return PAIS.get(div[:2] if div[:2] in PAIS else div[:1])
+def pais(div):
+    div = str(div) if isinstance(div, str) else ''
+    return PAIS.get(div[:2] if div[:2] in PAIS else div[:1])
 # ---------------------------------------------------------------- fútbol
 F = []
 for f in sorted(glob.glob(os.path.join(FD, '*.csv'))):
     try: d = pd.read_csv(f, encoding='latin-1', on_bad_lines='skip')
     except Exception: continue
+    d['Div'] = os.path.basename(f).split('_')[0]   # la división sale del nombre del fichero (algunas filas vienen sin Div)
     F.append(d)
 F = pd.concat(F, ignore_index=True).dropna(subset=['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG'])
 F['fecha'] = pd.to_datetime(F.Date, dayfirst=True, errors='coerce'); F = F.dropna(subset=['fecha'])
@@ -57,7 +60,11 @@ clubes = {}
 for cod, (q, cc) in {v[0]: v for v in PAIS.values()}.items():
     sp = f'''SELECT ?club ?nombre ?alias ?coord WHERE {{ ?club wdt:P31 wd:Q476028; wdt:P17 wd:{cod}; wdt:P115 ?est. ?est wdt:P625 ?coord.
       ?club rdfs:label ?nombre FILTER(lang(?nombre) IN ("en","es","de","it","fr","nl","pt")) OPTIONAL {{ ?club skos:altLabel ?alias FILTER(lang(?alias)="en") }} }}'''
-    d = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(sp), cab={'accept': 'application/sparql-results+json'})
+    d = None
+    for _ in range(4):   # Wikidata limita a 1 consulta por minuto
+        time.sleep(65)
+        d = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(sp), intentos=1, cab={'accept': 'application/sparql-results+json'})
+        if d: break
     n = 0
     for b in (d or {}).get('results', {}).get('bindings', []):
         m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', b['coord']['value'])
