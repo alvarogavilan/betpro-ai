@@ -1,0 +1,38 @@
+name: Registro de todos los mercados (Smarkets, fútbol)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+    - cron: '51 5 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'fotos o resultados'
+        default: 'fotos'
+permissions:
+  contents: write
+concurrency:
+  group: mercados-registro
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/registro_mercados }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Traer el registro (rama mercados-registro)
+        run: |
+          git clone -q --depth 3 --branch mercados-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b mercados-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Registrar
+        run: |
+          MODO="${{ inputs.modo }}"
+          if [ -z "$MODO" ]; then if [ "${{ github.event.schedule }}" = "51 5 * * *" ]; then MODO=resultados; else MODO=fotos; fi; fi
+          node scripts/comite/registro_mercados/smarkets_registro.mjs reg "$MODO"
+      - name: Guardar
+        run: |
+          cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || git commit -qm "registro $(date -u +%FT%H:%M)")
+          for i in 1 2 3; do git push -q origin HEAD:mercados-registro && break; git pull -q --rebase origin mercados-registro || true; sleep 5; done
