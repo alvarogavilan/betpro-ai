@@ -1,0 +1,30 @@
+name: Sondeo AFL/NRL/rugby (aussportsbetting)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas openpyxl
+      - run: |
+          mkdir -p aus
+          for l in afl nrl super_rugby nfl nba nhl; do curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o aus/$l.xlsx https://www.aussportsbetting.com/historical_data/$l.xlsx && echo "ok $l $(stat -c %s aus/$l.xlsx)" || echo "NO $l"; done
+          python3 - <<'PY'
+          import pandas as pd, glob
+          for f in sorted(glob.glob('aus/*.xlsx')):
+              try: d = pd.read_excel(f, header=1)
+              except Exception as e: print(f, e); continue
+              print('=====', f, d.shape); print(list(d.columns)); print(d.head(2).to_string()[:1500])
+              if 'Venue' in d: print(d.Venue.value_counts().head(60).to_string())
+              if 'Date' in d: print('fechas', d.Date.min(), d.Date.max())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aus
+          path: aus/
