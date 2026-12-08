@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.22,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.england-national-league-south",
   "evento": "ls1824217",
@@ -21,5 +21,9 @@
   "importe": 112,
   "cuotaMenos": 1.88,
   "cuotaMenosNeta": 1.86
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 16') · aviso en el min 25",
+ "liquidado": "2026-12-08T20:43:44.437Z",
+ "avisado": "2026-12-08T20:43:44.437Z"
 }
