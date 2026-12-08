@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.29,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "eng.trophy",
   "evento": "401936561",
@@ -19,5 +19,9 @@
   "cuota": 1.6,
   "cuotaNeta": 1.59,
   "importe": 45
- }
+ },
+ "marcador": "3-1 al descanso",
+ "detalle": "4 goles en la 1ª parte (min 4', 15', 31', 40') · aviso en el min 25",
+ "liquidado": "2026-12-08T19:59:20.508Z",
+ "avisado": "2026-12-08T19:59:20.508Z"
 }
