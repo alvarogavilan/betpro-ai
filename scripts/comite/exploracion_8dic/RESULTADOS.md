@@ -35,3 +35,9 @@ Kaunitz «B365 vs media del mercado» fútbol (temprano y cierre) y tenis, steam
 - Galgos/carreras ANZ, AFL/NRL/A-League/NBL Betfair, deportes minoritarios → 0 (back@100 en directo: no verificable).
 - Literatura académica (17 familias, 181 variantes: Wheatcroft, ascendidos, Levitt, FLB, empate, Moskowitz, rachas ATS, prime time…) → 0. Seguimiento sin dinero: under en prime time NFL.
 - Comité vigilante de virtuales (scripts/comite/virtuales): registra cada 10 min líneas y cuotas públicas de esoccer, liquida en papel, explora una rejilla y solo aprueba con partidos posteriores al registro de cada regla.
+
+## Mapa deporte × mercado (9/12) y pruebas nuevas
+436 variantes nuevas en 15 familias (fútbol AH por línea/liga/movimiento, más/menos 2,5 por liga/cuota/movimiento, rachas; MLB run line; NCAAF Bet365 vs Pinnacle) → 0 aprobadas (1 pasó TRAIN+CHOOSE y falló en BLIND).
+Aviso de método: un cruce de nombres mal hecho en NCAAF dio una falsa «aprobada» (+30 %); cualquier cruce de nombres debe verificarse contra la fuente de resultados.
+Huecos sin datos gratis con cuotas: ambos marcan, córners/tarjetas, marcador exacto, descanso/final, goleadores, totales por equipo, otras líneas de goles; sets/juegos en tenis; 1.ª parte/cuartos NBA, F5 MLB, puck line NHL; snooker, balonmano, voleibol, golf, F1, boxeo, rugby union. Vía posible: datos históricos BASIC de Betfair (descarga del usuario) o registro propio hacia delante.
+Scripts: scripts/comite/mercados_9dic/.
