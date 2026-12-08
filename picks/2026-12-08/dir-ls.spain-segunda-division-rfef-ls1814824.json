@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.spain-segunda-division-rfef-ls1814824",
+ "tipo": "directo",
+ "enviado": "2026-12-08T16:25:17.319Z",
+ "inicio": "2026-12-08T16:25:17.319Z",
+ "partido": "Espanyol B – Naxara CD",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.25,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1814824",
+  "dia": "2026-12-08",
+  "minuto": 25
+ }
+}
