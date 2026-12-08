@@ -60,9 +60,11 @@ async function cotizaciones(mids) {
 async function fotos() {
   const ahora = Date.now(), hasta = new Date(ahora + 80 * 60000).toISOString().slice(0, 19) + 'Z';
   const evs = [];
-  let url = `/events/?type=football_match&state=upcoming&start_datetime_max=${hasta}&limit=200&sort=start_datetime,id`;
+  let url = `/events/?type=football_match&state=upcoming&start_datetime_max=${hasta}&limit=200`;
   for (let k = 0; k < 10 && url; k++) {
-    const r = await j(url); if (!r?.events) break;
+    let r = await j(url);
+    if (!r?.events && k === 0) { url = '/events/?type=football_match&state=upcoming&limit=200'; r = await j(url); console.log('reintento sin filtro de hora:', r?.events?.length ?? 'null'); }
+    if (!r?.events) break;
     evs.push(...r.events);
     url = r.pagination?.next_page ? `/events/${r.pagination.next_page}` : null;
   }
