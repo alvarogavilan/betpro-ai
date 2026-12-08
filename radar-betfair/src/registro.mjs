@@ -85,13 +85,20 @@ const ID_GIT = ['-c', 'user.name=registro-picks[bot]', '-c', 'user.email=4189828
 /** Junta el libro local con la rama «registro-picks» y sube lo que falte (también commits que quedaron sin subir antes).
  *  Se llama tras apuntar un pick y al empezar cada liquidación (así cada proceso ve los picks de los demás).
  *  No falla nunca: devuelve true/false y, si no puede, lo dice en el log. */
+/** Competición del pick para el desglose de la app (código de liga, torneo o juego). */
+export function ligaDe(r) {
+  const x = r.resolver || {};
+  return x.liga || x.torneo || x.juego || (r.tipo === 'nba' ? 'NBA' : r.tipo === 'nfl' ? 'NFL' : '') || '';
+}
 /** Copia compacta del libro para la app (app/libro.json): un objeto por pick, sin los retirados. */
 export function libroApp(recs) {
   return recs.filter((r) => !(r.estado === 'sin_resultado' && /retirad/i.test(r.nota || ''))).map((r) => ({
     id: r.id, dia: path.basename(path.dirname(r._f || '')) || String(r.enviado || '').slice(0, 10), tipo: r.tipo, partido: r.partido, sel: r.seleccion,
     cuota: r.cuotaTomada || r.cuota, imp: r.importe, estado: r.estado, marcador: r.marcador || '', detalle: r.detalle || '',
     enviado: r.enviado || null, inicio: r.inicio || null, liq: r.liquidado || null,
-    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}) })).sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)));
+    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}),
+    ...(ligaDe(r) ? { liga: ligaDe(r) } : {}),
+    ...(Number.isFinite(r.clv) ? { clv: r.clv } : {}), ...(r.cierre?.justa ? { cierre: r.cierre.justa } : {}) })).sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)));
 }
 export function sincronizar(dir, mensaje = 'Registro de picks', log = console.log) {
   if (!fs.existsSync(path.join(dir, '.git'))) return false;
