@@ -11,20 +11,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q pandas openpyxl
+      - run: pip install -q beautifulsoup4
       - run: |
-          mkdir -p aus
-          for l in afl nrl super_rugby nfl nba nhl; do curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o aus/$l.xlsx https://www.aussportsbetting.com/historical_data/$l.xlsx && echo "ok $l $(stat -c %s aus/$l.xlsx)" || echo "NO $l"; done
+          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o /dev/null -w "aussportsbetting afl %{http_code}\n" https://www.aussportsbetting.com/historical_data/afl.xlsx || true
+          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o fw.html -w "footywire %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2015" || true
+          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o fw24.html -w "footywire 2024 %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2024" || true
           python3 - <<'PY'
-          import pandas as pd, glob
-          for f in sorted(glob.glob('aus/*.xlsx')):
-              try: d = pd.read_excel(f, header=1)
+          from bs4 import BeautifulSoup
+          for f in ('fw.html', 'fw24.html'):
+              try: s = BeautifulSoup(open(f, encoding='latin-1').read(), 'html.parser')
               except Exception as e: print(f, e); continue
-              print('=====', f, d.shape); print(list(d.columns)); print(d.head(2).to_string()[:1500])
-              if 'Venue' in d: print(d.Venue.value_counts().head(60).to_string())
-              if 'Date' in d: print('fechas', d.Date.min(), d.Date.max())
+              print('=====', f, 'años:', [o.text.strip() for o in s.select('option')][:30])
+              rows = s.select('form table table table tr'); print('filas', len(rows))
+              for r in rows[:14]: print([td.get_text(' ', strip=True) for td in r.find_all('td')])
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: aus
-          path: aus/
