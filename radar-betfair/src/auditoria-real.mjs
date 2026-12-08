@@ -36,6 +36,9 @@ export function auditoria(picks, dias = 30, ahora = Date.now()) {
       l.push('', `📈 Precio de mercado (Smarkets) en ${sm.length} avisos: el mercado pagaba la cuota mínima en <b>${ap.length}</b> (${Math.round(100 * ap.length / sm.length)} %).`,
         ap.length ? `Esos avisos «apostables»: ${pc(roi(ap))} a la cuota mínima y ${pc(roi(ap, (r) => r.smarkets.cuotaNeta))} al precio de mercado.` : '',
         'Esta proporción sustituye a la suposición del calendario (1 de cada 3,5) cuando haya 50 avisos o más.');
+      // Papel: ¿el mercado se pasa con el 3.er gol? Si «Menos de 2,5» al precio de mercado gana a ciegas, el comité lo verá aquí.
+      const um = sm.filter((r) => r.smarkets.cuotaMenosNeta);
+      if (um.length) l.push(`🧪 Papel (sin dinero): Más de 2,5 al precio de mercado ${pc(roi(sm, (r) => r.smarkets.cuotaNeta))} (${sm.length}) · Menos de 2,5 al precio de mercado ${pc(roi(um.map((r) => ({ ...r, estado: r.estado === 'ganada' ? 'perdida' : r.estado === 'perdida' ? 'ganada' : r.estado })), (r) => r.smarkets.cuotaMenosNeta))} (${um.length}). Se decide con 80 o más.`);
     } else l.push('', 'Todavía no hay avisos con precio de mercado guardado (empezó el 6/12).');
   }
   return l.filter((x) => x !== '').join('\n');

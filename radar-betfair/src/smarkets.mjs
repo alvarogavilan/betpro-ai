@@ -25,10 +25,15 @@ export async function over25Primera(local, visitante, fetchFn = globalThis.fetch
   const ev = buscarSm(evs, local, visitante); if (!ev) return null;
   const mk = ((await j(fetchFn, `/events/${ev.id}/markets/`)).markets || []).find((m) => /^first half over\/under 2\.5$/i.test(m.name));
   if (!mk) return { evento: ev.name, sinMercado: true };
-  const over = ((await j(fetchFn, `/markets/${mk.id}/contracts/`)).contracts || []).find((c) => c.slug === 'over'); if (!over) return null;
-  const q = (await j(fetchFn, `/markets/${mk.id}/quotes/`))[over.id] || {};
-  const of = (q.offers || []).sort((a, b) => a.price - b.price)[0];   // para apostar a favor se toma la oferta más barata
-  if (!of) return { evento: ev.name, sinOferta: true };
+  const cs = (await j(fetchFn, `/markets/${mk.id}/contracts/`)).contracts || [];
+  const over = cs.find((c) => c.slug === 'over'), under = cs.find((c) => c.slug === 'under'); if (!over) return null;
+  const Q = await j(fetchFn, `/markets/${mk.id}/quotes/`);
+  const oferta = (c) => ((Q[c?.id] || {}).offers || []).slice().sort((a, b) => a.price - b.price)[0];   // para apostar a favor: la oferta más barata
+  const neta = (c) => Math.round((1 + (c - 1) * (1 - COMISION_SMARKETS)) * 100) / 100;
+  const of = oferta(over), ou = under ? oferta(under) : null;
+  // «Menos de 2,5» se guarda también: sirve para medir en papel si el mercado sobrevalora el 3.er gol en estos avisos
+  const menos = ou ? { cuotaMenos: cuotaDe(ou.price), cuotaMenosNeta: neta(cuotaDe(ou.price)) } : {};
+  if (!of) return { evento: ev.name, sinOferta: true, ...menos };
   const cuota = cuotaDe(of.price);
-  return { evento: ev.name, cuota, cuotaNeta: Math.round((1 + (cuota - 1) * (1 - COMISION_SMARKETS)) * 100) / 100, importe: Math.round(of.quantity / 10000) };
+  return { evento: ev.name, cuota, cuotaNeta: neta(cuota), importe: Math.round(of.quantity / 10000), ...menos };
 }

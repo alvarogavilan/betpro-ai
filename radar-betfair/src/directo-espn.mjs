@@ -113,7 +113,9 @@ export const COMISION_BETFAIR = () => Number(process.env.COMISION_BETFAIR || 0.0
 export const cuotaBetfair = (q) => Math.ceil((1 + (q - 1) / (1 - COMISION_BETFAIR())) * 100) / 100;
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
-  return `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
+  const bajo = p.smarkets?.cuota && p.smarkets.cuota < q;
+  return (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(p.smarkets.cuota)} y hace falta ≥ ${c2(q)}. A ${c2(p.smarkets.cuota)} pierde dinero aunque a veces salga.\n` : '') +
+    `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
     `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(q))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
