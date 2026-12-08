@@ -55,13 +55,65 @@ fam('Viento → no favorito', [(f'viento ≥{w} → no favorito', (lambda w: lam
 fam('Viento + total alto → menos', [(f'viento ≥{w} y total ≥{t} → menos', (lambda w, t: lambda r: ('U' if r['roof'] in ('outdoors', 'open') and fnum(r['wind'], 0) >= w and fnum(r['total_line'], 0) >= t else None, 't'))(w, t)) for w in (8, 10) for t in (42, 45)])
 fam('Equipo de cúpula fuera con frío/viento', [(f'visitante de cúpula, viento ≥{w} → menos', (lambda w: lambda r: ('U' if r['roof'] in ('outdoors', 'open') and r['away_team'] in ('DET', 'MIN', 'NO', 'ATL', 'LV', 'ARI', 'HOU', 'IND', 'DAL', 'LA', 'LAC') and fnum(r['wind'], 0) >= w else None, 't'))(w)) for w in (8, 10)])
 fam('Playoffs', [('playoffs no favorito', lambda r: (('A' if fnum(r['spread_line']) > 0 else 'H') if r['game_type'] != 'REG' else None, 's')), ('playoffs menos', lambda r: ('U' if r['game_type'] != 'REG' else None, 't'))])
+# 8/12 (3.ª ronda: «muchos especialistas»): rasgos calculados solo con partidos ANTERIORES (sin mirar el futuro)
+ult_marg, ult_ats, racha_cub, qb_starts, qb_prev, ref_rec, pts = {}, {}, defaultdict(int), defaultdict(int), {}, defaultdict(lambda: [0, 0]), {}
+EMA = 0.25
+for r in G:
+    h, a = r['home_team'], r['away_team']
+    for t, lado in ((h, 'h'), (a, 'a')):
+        r[f'{lado}_ult'] = ult_marg.get(t); r[f'{lado}_racha'] = racha_cub[t]
+        q = r[f'{"home" if lado == "h" else "away"}_qb_id']
+        r[f'{lado}_qbnuevo'] = (qb_starts[q] if q not in ('', 'NA') else 99) if qb_prev.get(t) not in (None, q) else 99
+    rr = ref_rec[r['referee']]; r['ref_n'] = rr[1]; r['ref_over'] = rr[0] / rr[1] if rr[1] else None
+    ph, pa = pts.get(h), pts.get(a)
+    r['modelo_total'] = (ph[0] + pa[1]) / 2 + (pa[0] + ph[1]) / 2 if ph and pa else None
+    # actualizar con el resultado
+    res, sp = fnum(r['result']), fnum(r['spread_line']); hs, as_ = fnum(r['home_score']), fnum(r['away_score'])
+    ult_marg[h], ult_marg[a] = res, -res
+    cub_h = res - sp
+    racha_cub[h] = racha_cub[h] + 1 if cub_h > 0 else 0; racha_cub[a] = racha_cub[a] + 1 if cub_h < 0 else 0
+    for t, q in ((h, r['home_qb_id']), (a, r['away_qb_id'])):
+        if q not in ('', 'NA'): qb_starts[q] += 1; qb_prev[t] = q
+    t_, tl_ = fnum(r['total']), fnum(r['total_line'])
+    if t_ is not None and tl_ and t_ != tl_: rr[0] += 1 if t_ > tl_ else 0; rr[1] += 1
+    for t, f_, c_ in ((h, hs, as_), (a, as_, hs)):
+        o = pts.get(t); pts[t] = [f_, c_] if o is None else [o[0] + EMA * (f_ - o[0]), o[1] + EMA * (c_ - o[1])]
+def ap_ml(r, lado):
+    res = fnum(r['result']); q = dec(r['home_moneyline'] if lado == 'H' else r['away_moneyline'])
+    if res == 0 or fnum(r['home_moneyline']) is None: return None
+    return q - 1 if (res > 0) == (lado == 'H') else -1
+OESTE = {'SF', 'SEA', 'LA', 'LAC', 'LV', 'OAK', 'SD', 'STL'}
+fam('Jueves → menos', [('jueves → menos', lambda r: ('U' if r['weekday'] == 'Thursday' and r['game_type'] == 'REG' else None, 't'))])
+fam('Horario estelar → menos', [(f'empieza ≥{h}h (EE. UU.) → menos', (lambda h: lambda r: ('U' if r['gametime'] >= h else None, 't'))(h)) for h in ('19:00', '20:00')])
+fam('Costa oeste a la 1 de la tarde', [('visitante del Pacífico a las 13h → local', lambda r: ('H' if r['away_team'] in OESTE and r['gametime'] <= '13:05' else None, 's'))])
+fam('Favorito tras semana libre', [(f'descansa ≥{d} días y es favorito', (lambda d: lambda r: ('H' if fnum(r['home_rest'], 7) >= d and fnum(r['spread_line']) > 0 else 'A' if fnum(r['away_rest'], 7) >= d and fnum(r['spread_line']) < 0 else None, 's'))(d)) for d in (12, 13)])
+fam('Gran favorito → no favorito', [(f'hándicap ≥{u} → no favorito', (lambda u: lambda r: ('A' if fnum(r['spread_line']) >= u else 'H' if -fnum(r['spread_line']) >= u else None, 's'))(u)) for u in (7, 10, 13)])
+fam('Paliza la semana pasada → rebote', [(f'perdió por ≥{m} → a favor', (lambda m: lambda r: ('H' if (r['h_ult'] or 0) <= -m and int(r['week']) > 1 else 'A' if (r['a_ult'] or 0) <= -m and int(r['week']) > 1 else None, 's'))(m)) for m in (14, 20, 28)])
+fam('Gran victoria → en contra', [(f'ganó por ≥{m} → en contra', (lambda m: lambda r: ('A' if (r['h_ult'] or 0) >= m and int(r['week']) > 1 else 'H' if (r['a_ult'] or 0) >= m and int(r['week']) > 1 else None, 's'))(m)) for m in (14, 20, 28)])
+fam('Racha de coberturas → en contra', [(f'cubrió {k}+ seguidas → en contra', (lambda k: lambda r: ('A' if r['h_racha'] >= k else 'H' if r['a_racha'] >= k else None, 's'))(k)) for k in (3, 4, 5)])
+fam('Quarterback nuevo', [(f'QB nuevo con ≤{n} partidos → en contra', (lambda n: lambda r: ('A' if r['h_qbnuevo'] <= n else 'H' if r['a_qbnuevo'] <= n else None, 's'))(n)) for n in (0, 1, 3)])
+fam('Árbitro de más / de menos', [(f'árbitro con ≥{int(p*100)} % de «más» → más', (lambda p: lambda r: (('O' if r['ref_over'] >= p else 'U' if r['ref_over'] <= 1 - p else None) if r['ref_n'] >= 30 and r['ref_over'] is not None else None, 't'))(p)) for p in (0.54, 0.57, 0.60)])
+fam('Modelo de puntos vs total', [(f'modelo − línea ≥{d}', (lambda d: lambda r: (('O' if r['modelo_total'] - fnum(r['total_line']) >= d else 'U' if fnum(r['total_line']) - r['modelo_total'] >= d else None) if r['modelo_total'] and fnum(r['total_line']) and int(r['week']) > 3 else None, 't'))(d)) for d in (3, 5, 7)])
+fam('Cúpula → más', [(f'cúpula y total ≤{t} → más', (lambda t: lambda r: ('O' if r['roof'] in ('dome', 'closed') and 0 < fnum(r['total_line'], 0) <= t else None, 't'))(t)) for t in (44, 47, 60)])
+fam('Calor → más', [(f'≥{t}°F → más', (lambda t: lambda r: ('O' if r['roof'] in ('outdoors', 'open') and fnum(r['temp'], 0) >= t else None, 't'))(t)) for t in (80, 85)])
+fam('División a final de temporada → menos', [(f'división desde la semana {w} → menos', (lambda w: lambda r: ('U' if r['div_game'] == '1' and r['game_type'] == 'REG' and int(r['week']) >= w else None, 't'))(w)) for w in (12, 15)])
+fam('Semana 1 → menos', [('semana 1 → menos', lambda r: ('U' if r['game_type'] == 'REG' and r['week'] == '1' else None, 't'))])
+fam('Favorito claro a ganador', [(f'favorito con cuota ≤{q:.2f} → gana', (lambda q: lambda r: (('H' if dec(r['home_moneyline']) <= q else 'A' if dec(r['away_moneyline']) <= q else None) if fnum(r['home_moneyline']) is not None else None, 'm'))(q)) for q in (1.20, 1.25, 1.33)])
+def elo_ml(e):
+    def f(r):
+        if fnum(r['home_moneyline']) is None: return (None, 'm')
+        pe = 1 / (1 + 10 ** (-r['elo_margen'] * 25 / 400)); ph, pa = 1 / dec(r['home_moneyline']), 1 / dec(r['away_moneyline'])
+        return ('H' if pe - ph >= e / 100 else 'A' if (1 - pe) - pa >= e / 100 else None, 'm')
+    return f
+fam('Elo a ganador (valor)', [(f'Elo da ≥{e} pts de prob. más que la cuota', elo_ml(e)) for e in (5, 8, 12)])
+fam('Denver en casa', [('Denver local', lambda r: ('H' if r['home_team'] == 'DEN' else None, 's'))])
 def evaluar(regla, s0, s1):
     a = []
     for r in G:
         if not (s0 <= int(r['season']) <= s1): continue
         lado, m = regla(r)
         if not lado: continue
-        x = ap_spread(r, lado) if m == 's' else ap_total(r, 'O' if lado == 'O' else 'U')
+        x = ap_spread(r, lado) if m == 's' else ap_ml(r, lado) if m == 'm' else ap_total(r, 'O' if lado == 'O' else 'U')
         if x is not None: a.append(x)
     if len(a) < 30: return (len(a), float('nan'), 0)
     mu = sum(a) / len(a); sd = (sum((x - mu) ** 2 for x in a) / (len(a) - 1)) ** .5

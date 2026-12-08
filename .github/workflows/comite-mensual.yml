@@ -33,6 +33,7 @@ jobs:
             radar-betfair
             scripts/comite/futbol
             scripts/comite/nfl
+            scripts/comite/ufc
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -59,13 +60,21 @@ jobs:
       - name: Parte a Telegram
         if: inputs.telegram != 'no'
         run: node radar-betfair/src/aviso-comite.mjs comite.json
-      - name: Comité NFL (12 familias, examen ciego con la temporada nueva)
+      - name: Comité NFL (31 familias, examen ciego con la temporada nueva)
         continue-on-error: true
         run: |
           curl -sfL -m 60 -o games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
           python3 -I scripts/comite/nfl/comite_nfl.py games.csv > nfl.txt; grep -E "→ elegida|APRUEBAN" nfl.txt
           if [ "${{ inputs.telegram }}" != "no" ]; then
             node -e "const t=require('fs').readFileSync('nfl.txt','utf8');const a=(t.match(/APRUEBAN: (.*)/)||[])[1]||'?';const v=/Viento → menos/.test(a);import('./radar-betfair/src/envio.mjs').then(m=>m.enviarTelegram('🏈 <b>Comité NFL</b>: '+(v?'la regla del viento sigue aprobando a ciegas.':'⚠️ la regla del viento ya NO aprueba a ciegas: hay que revisarla.')))"
+          fi
+      - name: Comité UFC (18 familias, 40 variantes; avisa solo si algo aprueba)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/nlbair/ufc-data.git ufcdata
+          python3 -I scripts/comite/ufc/comite_ufc.py ufcdata/data/ufc_all_fights_wide.csv > ufc.txt; grep -E "→ elegida|APRUEBAN" ufc.txt
+          if [ "${{ inputs.telegram }}" != "no" ] && ! grep -q "APRUEBAN: ninguna" ufc.txt; then
+            node -e "const a=(require('fs').readFileSync('ufc.txt','utf8').match(/APRUEBAN: (.*)/)||[])[1]||'?';import('./radar-betfair/src/envio.mjs').then(m=>m.enviarTelegram('🥊 <b>Comité UFC</b>: aprueba a ciegas '+a+'. Lo reviso antes de activarlo.'))"
           fi
       - name: Auditoría de los picks reales (últimos 30 días, con el precio de mercado de Smarkets)
         continue-on-error: true

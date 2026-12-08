@@ -1,0 +1,97 @@
+combates con cuota 6580 (2013-2026) · 18 familias, 40 variantes
+
+== Favorito claro
+   favorito a ≤1.2                            entreno  +2.1% (n 278, z +0.97) · elegir  +4.2% (n 97, z +1.22)
+   favorito a ≤1.3                            entreno  +1.7% (n 678, z +1.02) · elegir  +3.2% (n 241, z +1.16)
+   favorito a ≤1.4                            entreno  -0.0% (n 1116, z -0.02) · elegir  +0.0% (n 461, z +0.01)
+   favorito a ≤1.55                           entreno  -1.6% (n 1759, z -1.14) · elegir  -0.9% (n 828, z -0.41)
+   → elegida «favorito a ≤1.3»: CIEGO 2023-26 +0.6% (n 533, z +0.33) · a la peor cuota -1.2%
+
+== No favorito grande
+   no favorito a ≥2.5                         entreno -10.5% (n 1925, z -2.96) · elegir -13.5% (n 864, z -2.70)
+   no favorito a ≥3.0                         entreno -15.2% (n 1254, z -3.22) · elegir -19.6% (n 498, z -2.74)
+   no favorito a ≥4.0                         entreno -24.4% (n 571, z -3.18) · elegir -41.8% (n 184, z -3.33)
+   → ninguna variante pasa entreno y elegir
+
+== Movimiento de la línea (a favor)
+   su prob. sube ≥4 pts de apertura a cierre  entreno  -2.8% (n 1432, z -1.31) · elegir  -4.6% (n 932, z -1.75)
+   su prob. sube ≥7 pts de apertura a cierre  entreno  -1.4% (n 795, z -0.52) · elegir  -6.1% (n 597, z -1.88)
+   su prob. sube ≥10 pts de apertura a cierre entreno  -1.7% (n 389, z -0.44) · elegir  -7.0% (n 359, z -1.72)
+   → ninguna variante pasa entreno y elegir
+
+== Movimiento de la línea (en contra)
+   su prob. baja ≥4 pts → apostar por él      entreno  -6.9% (n 2423, z -2.52) · elegir  -7.0% (n 927, z -1.66)
+   su prob. baja ≥7 pts → apostar por él      entreno  -5.5% (n 1512, z -1.52) · elegir -10.3% (n 586, z -1.98)
+   su prob. baja ≥10 pts → apostar por él     entreno  -6.8% (n 824, z -1.37) · elegir -15.8% (n 353, z -2.41)
+   → ninguna variante pasa entreno y elegir
+
+== Más joven
+   ≥4 años más joven                          entreno  +2.1% (n 1431, z +0.83) · elegir  -2.5% (n 646, z -0.74)
+   ≥6 años más joven                          entreno  +4.0% (n 798, z +1.20) · elegir  -3.0% (n 374, z -0.70)
+   ≥8 años más joven                          entreno  +5.3% (n 409, z +1.21) · elegir  -0.1% (n 190, z -0.02)
+   → ninguna variante pasa entreno y elegir
+
+== Veterano ≥35 en contra
+   rival con ≥35 años                         entreno  +4.2% (n 629, z +1.10) · elegir  +1.6% (n 379, z +0.36)
+   rival con ≥37 años                         entreno  +8.7% (n 306, z +1.71) · elegir  -3.4% (n 192, z -0.56)
+   → ninguna variante pasa entreno y elegir
+
+== Envergadura
+   ≥8 cm más de envergadura                   entreno  -0.8% (n 773, z -0.21) · elegir  -1.2% (n 375, z -0.22)
+   ≥12 cm más de envergadura                  entreno  +1.5% (n 480, z +0.32) · elegir  +1.7% (n 226, z +0.26)
+   ≥15 cm más de envergadura                  entreno  +1.5% (n 269, z +0.24) · elegir  +4.3% (n 125, z +0.52)
+   → ninguna variante pasa entreno y elegir
+
+== Zurdo contra diestro
+   zurdo vs diestro → zurdo                   entreno  -0.4% (n 933, z -0.11) · elegir  -5.7% (n 381, z -1.08)
+   → ninguna variante pasa entreno y elegir
+
+== Debutante en contra
+   rival debuta y él tiene ≥3 combates        entreno -10.8% (n 282, z -1.87) · elegir  -3.7% (n 145, z -0.50)
+   → ninguna variante pasa entreno y elegir
+
+== Inactividad en contra
+   rival lleva ≥365 días sin pelear           entreno  +5.7% (n 289, z +0.97) · elegir  +0.1% (n 221, z +0.01)
+   rival lleva ≥500 días sin pelear           entreno +10.9% (n 111, z +1.10) · elegir  +2.6% (n 92, z +0.26)
+   rival lleva ≥730 días sin pelear           entreno -26.6% (n 43, z -1.84) · elegir  -5.1% (n 36, z -0.34)
+   → ninguna variante pasa entreno y elegir
+
+== KO en el último combate
+   rival viene de perder por KO               entreno  +6.2% (n 590, z +1.34) · elegir  -5.0% (n 292, z -0.94)
+   → ninguna variante pasa entreno y elegir
+
+== Racha de victorias
+   racha ≥3 y rival sin racha                 entreno  -0.6% (n 152, z -0.09) · elegir  +0.4% (n 124, z +0.05)
+   racha ≥4 y rival sin racha                 entreno  +6.0% (n 79, z +0.60) · elegir  +5.2% (n 63, z +0.46)
+   racha ≥5 y rival sin racha                 entreno +14.3% (n 37, z +0.96) · elegir  +0.9% (n 36, z +0.06)
+   → ninguna variante pasa entreno y elegir
+
+== Elo contra la cuota
+   Elo da ≥5 pts más que la cuota             entreno  -5.0% (n 854, z -1.01) · elegir -10.9% (n 602, z -1.97)
+   Elo da ≥10 pts más que la cuota            entreno  -7.1% (n 622, z -1.16) · elegir -10.7% (n 441, z -1.56)
+   Elo da ≥15 pts más que la cuota            entreno -14.6% (n 410, z -1.84) · elegir -12.4% (n 276, z -1.35)
+   → ninguna variante pasa entreno y elegir
+
+== Mujeres: favorito
+   división femenina, favorito ≤1.5           entreno  +2.0% (n 179, z +0.49) · elegir  -2.0% (n 127, z -0.38)
+   división femenina, favorito ≤1.8           entreno  -5.7% (n 320, z -1.50) · elegir  -3.3% (n 234, z -0.73)
+   → ninguna variante pasa entreno y elegir
+
+== Pesos pesados: no favorito
+   pesado, no favorito ≥2.0                   entreno  -7.5% (n 210, z -0.77) · elegir -17.7% (n 112, z -1.40)
+   pesado, no favorito ≥2.5                   entreno  -7.3% (n 136, z -0.55) · elegir -15.9% (n 70, z -0.90)
+   → ninguna variante pasa entreno y elegir
+
+== Título: no favorito
+   combate por el título → no favorito        entreno  +3.6% (n 129, z +0.25) · elegir  -3.7% (n 53, z -0.18)
+   → ninguna variante pasa entreno y elegir
+
+== Con ranking contra sin ranking
+   con ranking vs sin ranking                 entreno  +1.9% (n 439, z +0.46) · elegir  +4.7% (n 135, z +0.63)
+   → ninguna variante pasa entreno y elegir
+
+== Combate a 5 asaltos: favorito
+   5 asaltos → favorito                       entreno -11.3% (n 298, z -2.77) · elegir  -8.7% (n 147, z -1.47)
+   → ninguna variante pasa entreno y elegir
+
+APRUEBAN: ninguna
