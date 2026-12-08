@@ -78,6 +78,102 @@ partidos 5623 (2006-2025)
    playoffs menos                 entreno  -0.5% (n 107, z -0.05) · elegir  -4.3% (n 57, z -0.33)
    → ninguna variante pasa entreno y elegir
 
+== Jueves → menos
+   jueves → menos                 entreno  -1.0% (n 119, z -0.11) · elegir  -8.1% (n 83, z -0.75)
+   → ninguna variante pasa entreno y elegir
+
+== Horario estelar → menos
+   empieza ≥19:00h (EE. UU.) → menos entreno  -3.1% (n 466, z -0.68) · elegir  +2.9% (n 268, z +0.48)
+   empieza ≥20:00h (EE. UU.) → menos entreno  -2.5% (n 451, z -0.53) · elegir  +4.1% (n 261, z +0.68)
+   → ninguna variante pasa entreno y elegir
+
+== Costa oeste a la 1 de la tarde
+   visitante del Pacífico a las 13h → local entreno  +3.6% (n 214, z +0.53) · elegir  -9.8% (n 84, z -0.92)
+   → ninguna variante pasa entreno y elegir
+
+== Favorito tras semana libre
+   descansa ≥12 días y es favorito entreno  +3.7% (n 210, z +0.54) · elegir  +2.7% (n 107, z +0.28)
+   descansa ≥13 días y es favorito entreno  +3.7% (n 210, z +0.54) · elegir  +2.7% (n 107, z +0.28)
+   → ninguna variante pasa entreno y elegir
+
+== Gran favorito → no favorito
+   hándicap ≥7 → no favorito      entreno  -0.6% (n 841, z -0.17) · elegir  -6.1% (n 386, z -1.26)
+   hándicap ≥10 → no favorito     entreno  +5.3% (n 361, z +1.05) · elegir  -1.2% (n 164, z -0.16)
+   hándicap ≥13 → no favorito     entreno  +1.5% (n 140, z +0.18) · elegir  +1.1% (n 72, z +0.10)
+   → ninguna variante pasa entreno y elegir
+
+== Paliza la semana pasada → rebote
+   perdió por ≥14 → a favor       entreno  +1.0% (n 793, z +0.28) · elegir  -2.5% (n 380, z -0.49)
+   perdió por ≥20 → a favor       entreno  +5.8% (n 493, z +1.33) · elegir  +4.7% (n 196, z +0.68)
+   perdió por ≥28 → a favor       entreno +13.5% (n 196, z +1.95) · elegir -12.9% (n 75, z -1.16)
+   → ninguna variante pasa entreno y elegir
+
+== Gran victoria → en contra
+   ganó por ≥14 → en contra       entreno  +1.8% (n 834, z +0.53) · elegir  -3.6% (n 393, z -0.74)
+   ganó por ≥20 → en contra       entreno  +4.5% (n 524, z +1.04) · elegir  -5.6% (n 212, z -0.84)
+   ganó por ≥28 → en contra       entreno  +3.9% (n 216, z +0.59) · elegir  -1.4% (n 79, z -0.13)
+   → ninguna variante pasa entreno y elegir
+
+== Racha de coberturas → en contra
+   cubrió 3+ seguidas → en contra entreno  +0.2% (n 538, z +0.05) · elegir  -1.5% (n 281, z -0.26)
+   cubrió 4+ seguidas → en contra entreno  +3.7% (n 260, z +0.61) · elegir  -2.8% (n 143, z -0.34)
+   cubrió 5+ seguidas → en contra entreno +10.3% (n 122, z +1.17) · elegir  -7.5% (n 69, z -0.64)
+   → ninguna variante pasa entreno y elegir
+
+== Quarterback nuevo
+   QB nuevo con ≤0 partidos → en contra entreno  +5.7% (n 118, z +0.62) · elegir -14.4% (n 55, z -1.09)
+   QB nuevo con ≤1 partidos → en contra entreno  -3.9% (n 142, z -0.47) · elegir -24.6% (n 65, z -2.06)
+   QB nuevo con ≤3 partidos → en contra entreno  +0.5% (n 173, z +0.06) · elegir -12.7% (n 79, z -1.15)
+   → ninguna variante pasa entreno y elegir
+
+== Árbitro de más / de menos
+   árbitro con ≥54 % de «más» → más entreno  -3.0% (n 798, z -0.88) · elegir  +7.3% (n 514, z +1.71)
+   árbitro con ≥56 % de «más» → más entreno  -4.7% (n 352, z -0.90) · elegir  -5.8% (n 159, z -0.74)
+   árbitro con ≥60 % de «más» → más entreno -17.1% (n 108, z -1.83) · elegir -21.5% (n 47, z -1.53)
+   → ninguna variante pasa entreno y elegir
+
+== Modelo de puntos vs total
+   modelo − línea ≥3              entreno  +1.9% (n 728, z +0.53) · elegir  -4.2% (n 407, z -0.86)
+   modelo − línea ≥5              entreno  +5.3% (n 252, z +0.86) · elegir -12.9% (n 148, z -1.61)
+   modelo − línea ≥7              entreno  -1.1% (n 77, z -0.09) · elegir -28.8% (n 44, z -2.00)
+   → ninguna variante pasa entreno y elegir
+
+== Cúpula → más
+   cúpula y total ≤44 → más       entreno  +8.7% (n 275, z +1.48) · elegir  -8.3% (n 93, z -0.82)
+   cúpula y total ≤47 → más       entreno  +7.8% (n 441, z +1.69) · elegir -10.0% (n 173, z -1.35)
+   cúpula y total ≤60 → más       entreno  +3.5% (n 638, z +0.90) · elegir  -1.3% (n 345, z -0.24)
+   → ninguna variante pasa entreno y elegir
+
+== Calor → más
+   ≥80°F → más                    entreno  +3.1% (n 181, z +0.43) · elegir  +7.1% (n 136, z +0.86)
+   ≥85°F → más                    entreno  -6.6% (n 79, z -0.60) · elegir  -1.4% (n 65, z -0.11)
+   → ninguna variante pasa entreno y elegir
+
+== División a final de temporada → menos
+   división desde la semana 12 → menos entreno +12.3% (n 419, z +2.60) · elegir  -0.9% (n 224, z -0.14)
+   división desde la semana 15 → menos entreno +14.7% (n 233, z +2.33) · elegir  -9.1% (n 139, z -1.10)
+   → ninguna variante pasa entreno y elegir
+
+== Semana 1 → menos
+   semana 1 → menos               entreno  +4.4% (n 158, z +0.57) · elegir  -5.5% (n 79, z -0.50)
+   → ninguna variante pasa entreno y elegir
+
+== Favorito claro a ganador
+   favorito con cuota ≤1.20 → gana entreno  -0.9% (n 285, z -0.37) · elegir  +0.9% (n 100, z +0.25)
+   favorito con cuota ≤1.25 → gana entreno  -1.3% (n 451, z -0.65) · elegir  -0.3% (n 179, z -0.11)
+   favorito con cuota ≤1.33 → gana entreno  -1.7% (n 725, z -0.92) · elegir  +0.1% (n 346, z +0.06)
+   → ninguna variante pasa entreno y elegir
+
+== Elo a ganador (valor)
+   Elo da ≥5 pts de prob. más que la cuota entreno  +4.5% (n 1273, z +1.10) · elegir  -3.3% (n 667, z -0.64)
+   Elo da ≥8 pts de prob. más que la cuota entreno  +4.5% (n 808, z +0.87) · elegir  -0.7% (n 433, z -0.10)
+   Elo da ≥12 pts de prob. más que la cuota entreno  +1.6% (n 412, z +0.21) · elegir  +4.0% (n 235, z +0.43)
+   → ninguna variante pasa entreno y elegir
+
+== Denver en casa
+   Denver local                   entreno -21.5% (n 85, z -2.04) · elegir  -3.0% (n 38, z -0.19)
+   → ninguna variante pasa entreno y elegir
+
 APRUEBAN: [('Viento → menos', 'viento ≥10 → menos', (284, 13.64462569771337, 2.429402799981333)), ('Viento + total alto → menos', 'viento ≥10 y total ≥42 → menos', (188, 12.48962649477277, 1.8019856307265107))]
 
 Robustez del viento (todos los umbrales a ciegas 2021-25, y por temporada con ≥10 mph):
