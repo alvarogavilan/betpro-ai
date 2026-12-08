@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.italy-serie-b-ls1845189",
+ "tipo": "directo",
+ "enviado": "2026-12-08T14:26:36.655Z",
+ "inicio": "2026-12-08T14:26:36.655Z",
+ "partido": "L.R. Vicenza – Mantova",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 2.19,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.italy-serie-b",
+  "evento": "ls1845189",
+  "dia": "2026-12-08",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Vicenza vs Mantova",
+  "sinOferta": true
+ }
+}
