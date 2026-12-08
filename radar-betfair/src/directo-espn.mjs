@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
-import { partidosLS, mismoPartido } from './livescore.mjs';
+import { partidosLS, mismoPartido, JUVENIL } from './livescore.mjs';
 import { over25Primera } from './smarkets.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
@@ -93,7 +93,7 @@ export async function partidosDeLiveScore(deEspn, fetchFn = globalThis.fetch) {
   return (await partidosLS(fetchFn, ls)).filter((p) => !deEspn.some((q) => mismoPartido(p, q)));
 }
 export function candidatos(partidos, enviados = {}) {
-  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
+  return partidos.filter((p) => p.parte === 1 && p.gl + p.gv === 2 && conDatos(p.liga) && !JUVENIL.test(`${p.liga} ${p.nombreLiga || ''}`) && cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv) && !enviados[p.id]);
 }
 /** Confirmación antes de avisar: el marcador con 2 goles tiene que seguir igual al menos `espera` segundos
  *  (el VAR revisa y anula goles en 1-3 minutos: el 5/12 se avisó un 1-1 de Amed – Alanyaspor y el gol se anuló, era 0-1).
@@ -137,6 +137,7 @@ async function main() {
   const version = () => { try { return execSync('git rev-parse HEAD:radar-betfair 2>/dev/null', { encoding: 'utf8' }).trim(); } catch { return null; } };
   const inicial = process.env.AUTO_ACTUALIZAR === '1' ? version() : null;
   const REG = process.env.REGISTRO || null;
+  const mandados = [];   // partidos ya avisados en esta ejecución (para no repetir con otra fuente)
   do {
     vuelta++;
     // resultados de los picks enviados (todos los tipos) y resumen del día: cada 10 minutos
@@ -156,11 +157,13 @@ async function main() {
     if (vuelta === 1 && errores.length) console.log(errores.slice(0, 5).join('\n'));
     if (process.env.MUESTRA === '1') for (const p of partidos.slice(0, 15)) console.log(`  ${p.nombreLiga}: ${p.local} ${p.gl}-${p.gv} ${p.visitante} · parte ${p.parte} · min ${p.minuto}`);
     for (const p of nuevos) {
+      // el mismo partido puede llegar por ESPN y por LiveScore con nombres distintos: un solo aviso
+      if (mandados.some((q) => mismoPartido(p, q))) { env[p.id] = Date.now(); console.log(`repetido (ya avisado por otra fuente): ${p.local}-${p.visitante}`); continue; }
       try { p.smarkets = await over25Primera(p.local, p.visitante); } catch (e) { console.log(`smarkets: ${e.message}`); }
       const t = textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
-        env[p.id] = Date.now();
+        env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
         if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b)]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
