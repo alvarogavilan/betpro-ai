@@ -7,12 +7,16 @@
  "seleccion": "Más de 230,5 puntos",
  "cuota": 1.87,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "home": "Chicago Bulls",
   "away": "Brooklyn Nets",
   "mercado": "total",
   "lado": "OVER",
   "linea": 230.5
- }
+ },
+ "marcador": "91-118",
+ "detalle": "209 puntos",
+ "liquidado": "2026-12-08T03:25:19.586Z",
+ "avisado": "2026-12-08T03:25:19.586Z"
 }

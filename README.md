@@ -1,15 +1,16 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-07 22:46 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 03:25 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 43 | 22 | 21 | 5200 € | +302,00 € | 5,8 % |
+| **Total** | 44 | 22 | 22 | 5250 € | +252,00 € | 4,8 % |
 | directo | 42 | 22 | 20 | 5100 € | +402,00 € | 7,9 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| 2026-12 | 43 | 22 | 21 | 5200 € | +302,00 € | 5,8 % |
+| nba | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
+| 2026-12 | 44 | 22 | 22 | 5250 € | +252,00 € | 4,8 % |
 
 ## Picks
 
@@ -22,7 +23,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-07 | directo | SC Kfar Kasem – Maccabi Bnei Reineh | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,30 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-07 | directo | Vora – AF Elbasani | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,48 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-07 | directo | Veres Rivne – Livyi Bereg | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,46 | 150 € | ✅ 3-0 al descanso | +219,00 € |
-| 2026-12-07 | nba | Chicago Bulls – Brooklyn Nets | Más de 230,5 puntos | 1,87 | 50 € | ⏳  |  |
+| 2026-12-07 | nba | Chicago Bulls – Brooklyn Nets | Más de 230,5 puntos | 1,87 | 50 € | ❌ 91-118 | −50,00 € |
 | 2026-12-07 | directo | Vancouver Whitecaps – San Jose Earthquakes | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,27 | 150 € | ✅ 1-2 al descanso | +190,50 € |
 | 2026-12-06 | directo | Sol de America – CD Recoleta | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-06 | directo | Guabirá – ABB | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,66 | 150 € | ❌ 2-0 al descanso | −150,00 € |
