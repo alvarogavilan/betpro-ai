@@ -20,7 +20,10 @@ EST = {  # nombre: (importe, cuota media, ventaja encogida, base/mes, perfil est
     'directo_ls': (150, 2.02, 0.0211, 100, FUT),
     # NFL viento (7/12): a ciegas 2021-25 +13,6 % con el viento medido; aquí se usa la previsión, así que se encoge a +3 %.
     # ~57 partidos por temporada con 10+ mph (sep-ene, ~11/mes; febrero solo playoffs).
-    'nfl':      (50, 1.91, 0.03, 11, {2: 0.3, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0}),
+    # 8/12: con previsiones ARCHIVADAS 2022-25 (lo que de verdad se usa): +14,3 % a cuota 1,87 en 162 partidos, ~41 por
+    # temporada (~7,7/mes sep-ene). Ventaja encogida a +7 % (entre el +5,7 % del historial medido 2006-25 a 1,87 y el
+    # +14,3 % previsto). Importe 1× la base (100 €), sin el ×1,5 de 15+ mph.
+    'nfl':      (100, 1.87, 0.07, 7.7, {2: 0.3, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0}),
     'nba':      (50, 1.91, 0.0093, 17, {5: 0.5, 6: 0.1, 7: 0, 8: 0, 9: 0, 10: 0.6}),
     'tenis':    (50, 2.20, 0.0149, 7.5, {12: 0, 1: 1.2}),
     'empates':  (50, 3.30, 0.0022, 8, {6: 0.25, 7: 0.25}),

@@ -36,7 +36,7 @@ export function deBase(x, b = banca(), h = horquilla()) {
  *  scripts/comite/calculo_total). Sobre la base de 100 €: el directo, que es el más fiable, va a 150 €; el resto a 50 €.
  *  Frente a todo a 100 €: +24 % de beneficio esperado, más probabilidad de acabar en verde (71 % frente a 68 %) y menos bache.
  *  CARTERA_PLANA=1 vuelve a 100 € en todo. */
-export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5, NFL_VIENTO: 0.5 };
+export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5, NFL_VIENTO: 1 };
 export function pesoCartera(estrategia, h = horquilla(), env = process.env) { return h && env.CARTERA_PLANA !== '1' ? (CARTERA[estrategia] ?? 1) : 1; }
 const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ? x : Math.max(5, Math.round((x * k) / 5) * 5); };
 /** Política final (scripts/comite/arbitro/politica_final.py, a ciegas dic 2025–dic 2026, picks que se envían hoy):

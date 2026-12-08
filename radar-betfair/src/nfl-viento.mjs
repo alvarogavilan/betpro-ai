@@ -2,7 +2,9 @@
 // Comité NFL 7/12/2026 (scripts/comite/nfl): regla elegida con 2006-2020 y examinada a ciegas en 2021-2025 contra el total
 // de CIERRE: +13,6 % en 284 partidos (z 2,43); todos los umbrales de 8 a 18 mph salen positivos a ciegas y gana más cuanto
 // más viento. Ojo: la historia usa el viento medido en el partido; aquí se usa la PREVISIÓN (Open-Meteo, gratis, sin clave)
-// para la hora del saque. Importe ×1,5 con 15+ mph: el efecto crece con el viento en entreno (+4,6 % con 10, +11,2 % con 15)
+// para la hora del saque. 8/12: probado con previsiones ARCHIVADAS de 2022-25 (lo que de verdad se usa): +14,3 % a 1,87 en
+// 162 partidos (z 2,3; 3 de 4 temporadas en verde); con 15+ mph previstos no gana más (n 31), así que se quita el ×1,5
+// y el importe sube a 1× la base (ventaja encogida ~7 %, mayor que la del directo). Antes: importe ×1,5 con 15+ mph: el efecto crece con el viento en entreno (+4,6 % con 10, +11,2 % con 15)
 // y se confirmó a ciegas (+13,6 % con 10, +17,5 % con 15), que tiene error: por eso el calendario usa una ventaja muy encogida, no el +13,6 %.
 // Fuentes: calendario y total de ESPN (gratis), previsión de Open-Meteo. Uso: node src/nfl-viento.mjs
 import { fileURLToPath } from 'node:url';
@@ -43,7 +45,7 @@ export function textoPick(p) {
   return `🏈 <b>NFL · Menos de ${String(p.total).replace('.', ',')} puntos</b>\n${p.visitante} @ ${p.local} · ${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} (hora España)\n` +
     `Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre).\n` +
     `Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${String(p.total).replace('.', ',')}</b> (o una línea más alta) a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>. Importe <b>${eur(p.importe)}</b>.\n` +
-    `🔎 A ciegas 2021-25: con 10+ mph el «menos» ganó +13,6 % (284 partidos). Si la línea ya ha bajado más de 3 puntos, déjalo.`;
+    `🔎 Con el viento PREVISTO (como este aviso), 2022-25: +14,3 % a cuota 1,87 en 162 partidos. Si la línea ya ha bajado más de 3 puntos, déjalo.`;
 }
 export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   const evs = []; for (const d of [ahora, ahora + 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
@@ -52,7 +54,7 @@ export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);
     let v = null; try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); }
     console.log(`· ${c.visitante} @ ${c.local}: total ${c.total} · viento previsto ${v ?? '?'} mph`);
-    if (v != null && v >= REGLA.vientoMin) out.push({ ...c, viento: v, cuotaMin: REGLA.cuotaMin, importe: Math.round(stakeValor('NFL_VIENTO', 0, 1.91) * (v >= 15 ? 1.5 : 1) / 5) * 5 || stakeValor('NFL_VIENTO', 0, 1.91) });
+    if (v != null && v >= REGLA.vientoMin) out.push({ ...c, viento: v, cuotaMin: REGLA.cuotaMin, importe: stakeValor('NFL_VIENTO', 0, 1.91) });
   }
   return out;
 }
