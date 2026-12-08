@@ -13,3 +13,5 @@ jobs:
       - run: |
           curl -sfL -m 60 -o games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
           python3 -I scripts/comite/nfl/viento_previsto.py games.csv
+          echo; echo '===== OTROS FACTORES DE TIEMPO ====='
+          python3 -I scripts/comite/nfl/tiempo_previsto.py games.csv
