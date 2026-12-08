@@ -1,0 +1,21 @@
+{
+ "id": "dir-ita.2-401899502",
+ "tipo": "directo",
+ "enviado": "2026-12-08T14:26:33.822Z",
+ "inicio": "2026-12-08T14:26:33.822Z",
+ "partido": "Vicenza – Mantova",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.27,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ita.2",
+  "evento": "401899502",
+  "dia": "2026-12-08",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Vicenza vs Mantova",
+  "sinOferta": true
+ }
+}
