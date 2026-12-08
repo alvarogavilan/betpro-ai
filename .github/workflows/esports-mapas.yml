@@ -1,0 +1,20 @@
+name: Esports mapas (todos los mercados de Polymarket)
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (AAAA-MM-DD)'
+        default: '2025-06-01'
+permissions:
+  contents: read
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p salida && python3 scripts/comite/esports/mapas_poly.py salida/esports_mapas.jsonl.gz "${{ inputs.desde }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esports-mapas
+          path: salida/
