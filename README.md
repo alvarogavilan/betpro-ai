@@ -1,23 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 20:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 21:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 50 | 25 | 25 | 6050 € | +229,50 € | 3,8 % |
-| directo | 47 | 24 | 23 | 5850 € | +336,00 € | 5,7 % |
+| **Total** | 51 | 26 | 25 | 6200 € | +405,00 € | 6,5 % |
+| directo | 48 | 25 | 23 | 6000 € | +511,50 € | 8,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 50 | 25 | 25 | 6050 € | +229,50 € | 3,8 % |
+| 2026-12 | 51 | 26 | 25 | 6200 € | +405,00 € | 6,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-08 | directo | Bayern Munich – Slavia Prague | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,17 | 150 € | ⏳  |  |
+| 2026-12-08 | directo | Bayern Munich – Slavia Prague | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,17 | 150 € | ✅ 1-3 al descanso | +175,50 € |
 | 2026-12-08 | directo | Horsham – Torquay United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-08 | directo | Milton Keynes Dons – Chelsea U21 | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,29 | 150 € | ✅ 3-1 al descanso | +193,50 € |
 | 2026-12-08 | directo | Ascoli – Juve Stabia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,46 | 150 € | ❌ 1-1 al descanso | −150,00 € |
