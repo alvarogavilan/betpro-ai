@@ -60,10 +60,11 @@ async function cotizaciones(mids) {
 async function fotos() {
   const ahora = Date.now(), hasta = new Date(ahora + 80 * 60000).toISOString().slice(0, 19) + 'Z';
   const evs = [];
-  let url = `/events/?type=football_match&state=upcoming&start_datetime_max=${hasta}&limit=200`;
-  for (let k = 0; k < 10 && url; k++) {
-    let r = await j(url);
-    if (!r?.events && k === 0) { url = '/events/?type=football_match&state=upcoming&limit=200'; r = await j(url); console.log('reintento sin filtro de hora:', r?.events?.length ?? 'null'); }
+  // sin filtro de hora en la consulta (con él la API devolvía 0): se pagina y se filtra aquí
+  let url = `/events/?type=football_match&state=upcoming&limit=500`;
+  for (let k = 0; k < 20 && url; k++) {
+    const r = await j(url);
+    if (k === 0) console.log('primera página:', r?.events?.length ?? 'null', r?.events?.[0]?.start_datetime || '', hasta);
     if (!r?.events) break;
     evs.push(...r.events);
     url = r.pagination?.next_page ? `/events/${r.pagination.next_page}` : null;
