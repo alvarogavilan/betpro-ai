@@ -1,23 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 17:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 17:12 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 47 | 24 | 23 | 5600 € | +336,00 € | 6,0 % |
-| directo | 44 | 23 | 21 | 5400 € | +442,50 € | 8,2 % |
+| **Total** | 48 | 24 | 24 | 5750 € | +186,00 € | 3,2 % |
+| directo | 45 | 23 | 22 | 5550 € | +292,50 € | 5,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 47 | 24 | 23 | 5600 € | +336,00 € | 6,0 % |
+| 2026-12 | 48 | 24 | 24 | 5750 € | +186,00 € | 3,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-08 | directo | Ascoli – Juve Stabia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,46 | 150 € | ⏳  |  |
+| 2026-12-08 | directo | Ascoli – Juve Stabia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,46 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-08 | directo | Espanyol B – Naxara CD | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-08 | directo | Vicenza – Mantova | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,27 | 150 € | ✅ 0-4 al descanso | +190,50 € |
 | 2026-12-08 | nba | Memphis Grizzlies – San Antonio Spurs | Más de 220,5 puntos | 1,87 | 50 € | ⏳  |  |
