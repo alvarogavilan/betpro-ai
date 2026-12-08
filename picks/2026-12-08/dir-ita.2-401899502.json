@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
  "cuota": 2.27,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ita.2",
   "evento": "401899502",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Vicenza vs Mantova",
   "sinOferta": true
- }
+ },
+ "marcador": "0-4 al descanso",
+ "detalle": "4 goles en la 1ª parte (min 13', 21', 32', 45+1') · aviso en el min 26",
+ "liquidado": "2026-12-08T14:59:44.289Z",
+ "avisado": "2026-12-08T14:59:44.289Z"
 }
