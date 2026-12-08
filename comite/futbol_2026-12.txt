@@ -1,17 +1,17 @@
-Partidos: 110524 · 2012-07-27..2026-12-03 · ligas 22
-Entrenar 60791 · elegir 23748 · ciego 25985 (desde 2023-07-01)
-Selecciones candidatas: {'tr': 207661, 'se': 165884, 'te': 181753}
+Partidos: 110687 · 2012-07-27..2026-12-07 · ligas 22
+Entrenar 60791 · elegir 23748 · ciego 26148 (desde 2023-07-01)
+Selecciones candidatas: {'tr': 207661, 'se': 165884, 'te': 182894}
 Modelo de cierre (pesos logit: Pinnacle, media, Bet365, Elo, constante): {'1X2': [0.576, 0.428, 0.021, -0.012, 0.013], 'OU': [0.919, -0.177, 0.273, 0.0, -0.033], 'AH': [0.289, 0.062, 0.102, 0.0, -0.007]}
 
 Reglas probadas: 197
-Correlación de ROI entre tramos: entrenar→elegir 0.01 · elegir→ciego 0.17
+Correlación de ROI entre tramos: entrenar→elegir 0.01 · elegir→ciego 0.19
 
 Mejor de cada familia (elegida SOLO con entrenar+elegir) → examen CIEGO 2023-2026:
-  A tramo de cuota       | 1X2 D cuota 2.2-3.2                            | tr +1.2% (z +0.8) se +0.6% (z +0.2) → CIEGO -4.2% n=2522 z=-1.51
+  A tramo de cuota       | 1X2 D cuota 2.2-3.2                            | tr +1.2% (z +0.8) se +0.6% (z +0.2) → CIEGO -4.1% n=2531 z=-1.46
   B Bet365 vs Pinnacle   | 1X2 A valor vs Pinnacle ≥0.06                  | tr +7.5% (z +0.8) se +12.2% (z +0.7) → CIEGO -18.4% n=231 z=-1.10
-  C Bet365 vs media      | 1X2 * valor vs media ≥0.04                     | tr +26.5% (z +1.8) se -0.4% (z -0.1) → CIEGO -16.7% n=720 z=-1.99
-  D Elo vs Bet365        | 1X2 A Elo−Bet365 ≥0.1                          | tr -7.8% (z -9.6) se -8.3% (z -6.6) → CIEGO -9.4% n=13764 z=-7.84
-  D forma                | 1X2 H forma (dif. goles últimos 6) ≥1.5        | tr -3.6% (z -3.6) se -3.7% (z -2.4) → CIEGO -6.1% n=2830 z=-4.26
+  C Bet365 vs media      | 1X2 * valor vs media ≥0.04                     | tr +26.5% (z +1.8) se -0.4% (z -0.1) → CIEGO -17.2% n=725 z=-2.07
+  D Elo vs Bet365        | 1X2 A Elo−Bet365 ≥0.1                          | tr -7.8% (z -9.6) se -8.3% (z -6.6) → CIEGO -9.5% n=13843 z=-7.99
+  D forma                | 1X2 H forma (dif. goles últimos 6) ≥1.5        | tr -3.6% (z -3.6) se -3.7% (z -2.4) → CIEGO -6.3% n=2853 z=-4.43
   E modelo de cierre     | * valor al cierre previsto ≥0.03               | tr +9.3% (z +0.8) se +2.5% (z +0.3) → CIEGO -3.1% n=568 z=-0.32
   F Pinnacle + Elo       | 1X2 * valor Pinnacle ≥0 y Elo−Pinnacle ≥0.03   | tr +1.4% (z +0.6) se +0.3% (z +0.0) → CIEGO +2.6% n=959 z=+0.38
 
@@ -22,7 +22,7 @@ Top 15 reglas por consistencia (z mínima en entrenar y elegir) y su examen cieg
   * valor al cierre previsto ≥0.03                     tr +9.3% se +2.5% → ciego -3.1% n=568 z=-0.32 días verdes 29% temporadas 2/4
   1X2 A valor vs Pinnacle ≥0.04                        tr +2.1% se +11.7% → ciego -6.4% n=371 z=-0.47 días verdes 22% temporadas 1/4
   1X2 valor al cierre previsto ≥0.03                   tr +7.9% se +2.4% → ciego -2.7% n=508 z=-0.25 días verdes 29% temporadas 2/4
-  1X2 D cuota 2.2-3.2                                  tr +1.2% se +0.6% → ciego -4.2% n=2522 z=-1.51 días verdes 43% temporadas 0/4
+  1X2 D cuota 2.2-3.2                                  tr +1.2% se +0.6% → ciego -4.1% n=2531 z=-1.46 días verdes 43% temporadas 0/4
   1X2 * valor vs Pinnacle ≥0.06                        tr +8.4% se +2.7% → ciego -11.8% n=381 z=-0.93 días verdes 20% temporadas 1/4
   * valor al cierre previsto ≥0.05                     tr +5.4% se +2.2% → ciego -13.7% n=266 z=-0.96 días verdes 19% temporadas 1/4
   1X2 D valor vs Pinnacle ≥0.06                        tr +17.2% se +2.7% → ciego -10.0% n=76 z=-0.47 días verdes 26% temporadas 2/4
