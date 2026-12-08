@@ -62,3 +62,12 @@ test('aviso del directo: cuota de Betfair con comisión y nota de liga menor', a
   assert.match(t, /Betfair Exchange/); assert.match(t, /Liga menor/);
   delete T.ligas['ls.prueba'];
 });
+
+test('mismo partido con nombres distintos en ESPN y LiveScore (aviso repetido del 8/12)', async () => {
+  const { mismoPartido, JUVENIL } = await import('../src/livescore.mjs');
+  const p = (l, v) => ({ local: l, visitante: v, gl: 0, gv: 2 });
+  assert.ok(mismoPartido(p('L.R. Vicenza', 'Mantova'), p('Vicenza', 'Mantova')));
+  assert.ok(!mismoPartido(p('Real Madrid', 'Getafe'), p('Real Betis', 'Getafe')));
+  assert.ok(JUVENIL.test('ls.uefa-youth-league-uefa-youth-league') && JUVENIL.test('ls.england-premier-league-u18'));
+  assert.ok(!JUVENIL.test('ls.euro-u21-2027-qualification') && !JUVENIL.test('esp.1'));
+});

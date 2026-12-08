@@ -42,11 +42,23 @@ export async function partidosLS(fetchFn = globalThis.fetch, ligas = null) {
   return out;
 }
 const norm = (x) => String(x || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(fc|cf|cd|ud|sd|ad|sc|ac|afc|club|de|la|el|real|the|u\d+|ii|b)\b/g, ' ').replace(/[^a-z0-9]+/g, '');
-/** Mismo partido en ESPN y LiveScore: mismos equipos (primeras letras normalizadas) y mismo marcador. */
-export function mismoPartido(a, b) {
-  const k = (s) => norm(s).slice(0, 5);
-  return a.gl === b.gl && a.gv === b.gv && k(a.local) === k(b.local) && k(a.visitante) === k(b.visitante);
+// palabras de un nombre de equipo sin siglas ni relleno («L.R. Vicenza» → [vicenza])
+const palabras = (x) => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/)
+  .filter((w) => w.length >= 3 && !/^(fc|cf|cd|ud|sd|ad|sc|ac|afc|club|the|real|u\d+|calcio|sporting|athletic|atletico|deportivo|united|city)$/.test(w));
+/** ¿Es el mismo equipo con otro nombre? Mismas 5 primeras letras, uno contiene al otro o comparten una palabra de 4+ letras. */
+export function mismoEquipo(x, y) {
+  const a = norm(x), b = norm(y);
+  if (!a || !b) return false;
+  if (a.slice(0, 5) === b.slice(0, 5) || a.includes(b) || b.includes(a)) return true;
+  const pb = new Set(palabras(y).filter((w) => w.length >= 4));
+  return palabras(x).some((w) => w.length >= 4 && pb.has(w));
 }
+/** Mismo partido en ESPN y LiveScore (o en dos avisos): mismo marcador y los dos equipos iguales. */
+export function mismoPartido(a, b) {
+  return a.gl === b.gl && a.gv === b.gv && mismoEquipo(a.local, b.local) && mismoEquipo(a.visitante, b.visitante);
+}
+/** Competiciones de juveniles (U17-U19, Youth League, Primavera, reservas): Bet365 y Betfair no las dan en directo. */
+export const JUVENIL = /youth|(^|[^a-z0-9])u-?1[5-9]([^0-9]|$)|primavera|reserve|junior|juvenil|academy/i;
 /** Goles de la 1ª parte de un partido (minuto y equipo) y marcador al descanso. */
 export async function golesLS(eid, fetchFn = globalThis.fetch) {
   const d = await json(fetchFn, `${LS}/incidents/soccer/${eid}?MD=1`);
