@@ -1,0 +1,47 @@
+name: Comité físico (tiempo y descanso)
+# Cruza football-data y tennis-data con el tiempo real del día (Open-Meteo) y el descanso, y examina cientos de especialistas
+# «tipo viento NFL» con entreno / elegir / examen a ciegas. Solo informa: no cambia nada del sistema.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fisico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/comite/fisico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy openpyxl xlrd
+      - name: football-data 2012-13 a hoy
+        run: |
+          mkdir -p fd
+          for s in 1213 1314 1415 1516 1617 1718 1819 1920 2021 2122 2223 2324 2425 2526 2627; do
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+              curl -sfL -m 30 --retry 2 -o "fd/${d}_${s}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "fd/${d}_${s}.csv"
+            done
+          done
+          ls fd | wc -l
+      - name: tennis-data 2012 a hoy
+        run: |
+          mkdir -p tenis
+          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
+          for y in $(seq 2012 2026); do
+            for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/$y/$y.$e" "tenis/atp_$y.$e" | grep -q '^ok' && break; done
+            for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/${y}w/$y.$e" "tenis/wta_$y.$e" | grep -q '^ok' && break; done
+          done
+          ls tenis
+      - name: Tiempo de cada partido
+        run: python3 -I scripts/comite/fisico/fisico_datos.py fd tenis salida
+      - name: Comité
+        run: python3 -I scripts/comite/fisico/comite_fisico.py salida | tee salida/comite.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fisico
+          path: salida/
