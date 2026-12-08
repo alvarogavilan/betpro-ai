@@ -127,3 +127,29 @@ export function sincronizar(dir, mensaje = 'Registro de picks', log = console.lo
   log(`registro: NO se pudo subir el libro (${ultimo}); se reintenta en la próxima vuelta`);
   return false;
 }
+
+/** Alarma de racha mala (sin anotar nada: usa el libro de picks enviados y liquidados).
+ *  Caída = lo perdido desde el máximo de ganancia acumulada; se mide también en «importes medios».
+ *  Avisa si la caída llega a 10 importes medios o hay 8 fallos seguidos (los métodos aprobados aguantan eso con normalidad;
+ *  más allá conviene bajar importes a la mitad hasta recuperar la mitad de la caída). */
+export function rachaMala(recs, umbralImportes = 10, umbralSeguidos = 8) {
+  const cerr = recs.filter((r) => r.estado === 'ganada' || r.estado === 'perdida')
+    .sort((a, b) => String(a.liquidado || a.enviado).localeCompare(String(b.liquidado || b.enviado)));
+  if (cerr.length < 5) return null;
+  let acc = 0, max = 0, seguidos = 0, desde = 0;
+  cerr.forEach((r, i) => {
+    const imp = +r.importe || 0, q = +(r.cuotaTomada || r.cuota) || 0;
+    acc += r.estado === 'ganada' ? imp * (q - 1) : -imp;
+    if (acc >= max) { max = acc; desde = i + 1; }
+    seguidos = r.estado === 'perdida' ? seguidos + 1 : 0;
+  });
+  const medio = cerr.reduce((s, r) => s + (+r.importe || 0), 0) / cerr.length;
+  const caida = Math.round((max - acc) * 100) / 100, enImportes = medio > 0 ? caida / medio : 0;
+  return { caida, enImportes, seguidos, apuestas: cerr.length - desde, alarma: enImportes >= umbralImportes || seguidos >= umbralSeguidos, acumulado: Math.round(acc * 100) / 100 };
+}
+export function textoRacha(r) {
+  if (!r || !r.alarma) return '';
+  const n = (x) => x.toFixed(2).replace('.', ',').replace(',00', '');
+  return `⚠️ <b>Racha mala</b>: −${n(r.caida)} € desde el mejor momento (${r.apuestas} apuestas${r.seguidos >= 3 ? `, ${r.seguidos} fallos seguidos` : ''}, unos ${Math.round(r.enImportes)} importes). ` +
+    'Es una racha que puede pasar, pero por prudencia <b>apuesta la mitad</b> de lo que dice cada pick hasta recuperar la mitad de lo perdido.';
+}

@@ -9,7 +9,7 @@ import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
-import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar } from './registro.mjs';
+import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, rachaMala, textoRacha } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { juicio } from './arbitro.mjs';
 
@@ -149,7 +149,9 @@ async function main() {
   const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, esportsParte, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
-  const final = fallos.length ? `${texto}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : texto;
+  let racha = ''; try { if (process.env.REGISTRO) racha = textoRacha(rachaMala(leer(process.env.REGISTRO))); } catch {}
+  const final0 = racha ? `${texto}\n\n${racha}` : texto;
+  const final = fallos.length ? `${final0}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : final0;
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
   // el mensaje de la mañana es el más importante: si Telegram falla, se reintenta cada minuto durante 10 minutos
   const trozos = trocear(final), hechos = new Set();
