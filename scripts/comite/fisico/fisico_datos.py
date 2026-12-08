@@ -57,7 +57,7 @@ for r in F.itertuples():
     ult[r.HomeTeam] = ult[r.AwayTeam] = r.fecha
 F['desc_l'], F['desc_v'] = dl, dv
 clubes = {}
-for cod, (q, cc) in {v[0]: v for v in PAIS.values()}.items():
+for cod, (q, cc) in ({v[0]: v for v in PAIS.values()}.items() if os.environ.get('WIKIDATA') else []):   # Wikidata limita a 1/min y devolvía 429 (3 h perdidas): por defecto, ciudad
     sp = f'''SELECT ?club ?nombre ?alias ?coord WHERE {{ ?club wdt:P31 wd:Q476028; wdt:P17 wd:{cod}; wdt:P115 ?est. ?est wdt:P625 ?coord.
       ?club rdfs:label ?nombre FILTER(lang(?nombre) IN ("en","es","de","it","fr","nl","pt")) OPTIONAL {{ ?club skos:altLabel ?alias FILTER(lang(?alias)="en") }} }}'''
     d = None
@@ -90,10 +90,12 @@ for div, eq in equipos.itertuples(index=False):
 print(f'fútbol: equipos con estadio {sum(1 for v in coord.values() if v[2] == "wikidata")}, por ciudad {sum(1 for v in coord.values() if v[2] == "ciudad")}, sin sitio {len(sin)}: {sin[:30]}')
 # ---------------------------------------------------------------- tenis
 T = []
-for f in sorted(glob.glob(os.path.join(TEN, '*.xls*'))):
+for f in sorted(glob.glob(os.path.join(TEN, '**', '*.xls*'), recursive=True)):
     try: d = pd.read_excel(f)
     except Exception as e: print('tenis no leído', f, e); continue
-    d['circuito'] = 'WTA' if os.path.basename(f).startswith('wta') else 'ATP'; T.append(d)
+    if 'Location' not in d.columns or 'Date' not in d.columns: continue
+    d['circuito'] = 'WTA' if ('wta' in f.lower() or re.search(r'\d{4}w', f)) else 'ATP'; T.append(d)
+if not T: print('tenis: SIN DATOS (ningún xls de tennis-data)'); T = [pd.DataFrame(columns=['Date', 'Location'])]
 T = pd.concat(T, ignore_index=True); T['fecha'] = pd.to_datetime(T.Date, errors='coerce'); T = T.dropna(subset=['fecha'])
 print('tenis: partidos', len(T))
 lugares = {}

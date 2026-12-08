@@ -35,7 +35,13 @@ jobs:
             for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/$y/$y.$e" "tenis/atp_$y.$e" | grep -q '^ok' && break; done
             for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/${y}w/$y.$e" "tenis/wta_$y.$e" | grep -q '^ok' && break; done
           done
-          ls tenis
+          if ! ls tenis | grep -q xls; then
+            echo "tennis-data no respondió: uso la copia de la biblioteca (release)"
+            gh release download biblioteca-datos -R ${{ github.repository }} -p 'jugadores__tenis_cuotas_github.zip' -D /tmp && unzip -q -o /tmp/jugadores__tenis_cuotas_github.zip -d tenis/copia || true
+          fi
+          find tenis -name '*.xls*' | head -50
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Tiempo de cada partido
         run: python3 -I scripts/comite/fisico/fisico_datos.py fd tenis salida
       - name: Comité

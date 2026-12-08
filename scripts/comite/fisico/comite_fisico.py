@@ -46,9 +46,9 @@ pag = {
     'no favorito': lambda df: np.where(df.b365h.notna(), np.where(df.b365h > df.b365a, np.where(F.gl > F.gv, df.b365h - 1, -1.0), np.where(F.gl < F.gv, df.b365a - 1, -1.0)), np.nan),
 }
 def limpia(fn): return lambda df: np.nan_to_num(fn(df), nan=np.nan)
-GR = {'todas': F.div.notna(), 'primeras': F.div.isin(['E0', 'SP1', 'D1', 'I1', 'F1', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0']),
-      'segundas y menores': ~F.div.isin(['E0', 'SP1', 'D1', 'I1', 'F1', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0']),
-      'Inglaterra/Escocia': F.div.str.startswith(('E', 'SC'))}
+GR = {'todas': F['div'].notna(), 'primeras': F['div'].isin(['E0', 'SP1', 'D1', 'I1', 'F1', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0']),
+      'segundas y menores': ~F['div'].isin(['E0', 'SP1', 'D1', 'I1', 'F1', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0']),
+      'Inglaterra/Escocia': F['div'].str.startswith(('E', 'SC'))}
 FACT = {
     'lluvia ≥': ('lluvia', [3, 8, 15, 25], 'ge'), 'viento máx ≥': ('viento', [25, 32, 40, 50], 'ge'), 'rachas ≥': ('rachas', [50, 65, 80], 'ge'),
     'calor ≥': ('tmax', [27, 30, 33], 'ge'), 'frío ≤ (máx)': ('tmax', [5, 2, 0], 'le'), 'helada ≤ (mín)': ('tmin', [0, -3, -6], 'le'),
@@ -69,7 +69,10 @@ for g, gm in GR.items():
         comite(f'⚽ descanso · local descansado · {g}', F, [(f'visitante ≤{corto} d, local ≥{largo} d', cv)], pag['local'])
         comite(f'⚽ descanso · menos goles si alguno cansado · {g}', F, [(f'alguno ≤{corto} d', gm & ((F.desc_l <= corto) | (F.desc_v <= corto)))], pag['menos de 2,5'])
 # ------------------------------------------------------------------ tenis
-T = pd.read_csv(os.path.join(D, 'tenis_tiempo.csv'))
+try: T = pd.read_csv(os.path.join(D, 'tenis_tiempo.csv'))
+except Exception: T = pd.DataFrame()
+SIN_TENIS = T.empty or 'fecha' not in T.columns
+if SIN_TENIS: print('tenis: sin datos, se omite'); T = pd.DataFrame({k: [None] for k in ('b365w', 'b365l', 'comentario', 'pista', 'circuito', 'superficie')} | {'fecha': ['2000-01-01']})
 T['f'] = pd.to_datetime(T.fecha)
 for c in ('b365w', 'b365l', 'psw', 'psl', 'lluvia', 'viento', 'rachas', 'tmax', 'tmin', 'altitud', 'wrank', 'lrank'): T[c] = pd.to_numeric(T.get(c), errors='coerce')
 T = T[T.b365w.notna() & T.b365l.notna() & T.comentario.fillna('Completed').astype(str).str.startswith('Compl')].reset_index(drop=True)
@@ -83,7 +86,7 @@ GT = {'todos (exterior)': fuera, 'ATP (exterior)': fuera & T.circuito.eq('ATP'),
 FT = {'viento máx ≥': ('viento', [20, 28, 35, 45], 'ge'), 'rachas ≥': ('rachas', [45, 55, 70], 'ge'), 'calor ≥': ('tmax', [30, 33, 36, 39], 'ge'),
       'frío ≤': ('tmax', [14, 10, 6], 'le'), 'lluvia ≥': ('lluvia', [2, 6, 12], 'ge'), 'altitud ≥': ('altitud', [500, 900, 1500], 'ge')}
 print(f'\nTENIS: {len(T)} partidos con tiempo ({T.f.min().date()}..{T.f.max().date()})')
-for fn, (col, umb, op) in FT.items():
+for fn, (col, umb, op) in ({} if SIN_TENIS else FT).items():
     for g, gm in GT.items():
         for mk, pf in pt.items():
             vs = [(f'{fn} {u}', gm & ((T[col] >= u) if op == 'ge' else (T[col] <= u))) for u in umb]
