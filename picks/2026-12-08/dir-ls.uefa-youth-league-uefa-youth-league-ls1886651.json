@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.uefa-youth-league-uefa-youth-league-ls1886651",
+ "tipo": "directo",
+ "enviado": "2026-12-08T11:26:31.130Z",
+ "inicio": "2026-12-08T11:26:31.130Z",
+ "partido": "Barcelona U19 – Manchester City U19",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.92,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.uefa-youth-league-uefa-youth-league",
+  "evento": "ls1886651",
+  "dia": "2026-12-08",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "FC Barcelona U19 vs Manchester City U19",
+  "sinOferta": true
+ }
+}
