@@ -1,22 +1,24 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 04:10 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-08 12:03 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 45 | 23 | 22 | 5300 € | +295,50 € | 5,6 % |
-| directo | 42 | 22 | 20 | 5100 € | +402,00 € | 7,9 % |
+| **Total** | 46 | 24 | 22 | 5450 € | +433,50 € | 8,0 % |
+| directo | 43 | 23 | 20 | 5250 € | +540,00 € | 10,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 45 | 23 | 22 | 5300 € | +295,50 € | 5,6 % |
+| 2026-12 | 46 | 24 | 22 | 5450 € | +433,50 € | 8,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-08 | directo | Barcelona U19 – Manchester City U19 | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,92 | 150 € | ✅ 1-3 al descanso | +138,00 € |
+| 2026-12-08 | nba | Memphis Grizzlies – San Antonio Spurs | Más de 220,5 puntos | 1,87 | 50 € | ⏳  |  |
 | 2026-12-07 | directo | Wembley Rangers – P17 FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 1,92 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-07 | nfl | Dallas Cowboys @ Seattle Seahawks | Menos de 51,5 puntos (viento 13 mph) | 1,87 | 50 € | ✅ 36-10 | +43,50 € |
 | 2026-12-07 | directo | Sevilla – Málaga | Más de 2,5 goles en la 1ª parte (iba 1-1, min 24) | 2,21 | 150 € | ✅ 2-1 al descanso | +181,50 € |
