@@ -1,0 +1,23 @@
+{
+ "id": "dir-eng.trophy-401936561",
+ "tipo": "directo",
+ "enviado": "2026-12-08T19:26:12.826Z",
+ "inicio": "2026-12-08T19:26:12.826Z",
+ "partido": "Milton Keynes Dons – Chelsea U21",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.29,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.trophy",
+  "evento": "401936561",
+  "dia": "2026-12-08",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "MK Dons vs Chelsea U21",
+  "cuota": 1.6,
+  "cuotaNeta": 1.59,
+  "importe": 45
+ }
+}
