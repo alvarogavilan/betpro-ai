@@ -24,3 +24,14 @@ Lo más cercano: «viento ≥10 o lluvia ≥2 mm → menos» ciego +11,1 % (n 12
 Regla vigente (viento previsto ≥10 → menos): 2022-25 +17,1 % (n 162); 2024-26 +6,6 % (n 111, z 0,73); 2026 en curso +13,5 %. Se mantiene a stake 1×; vigilar.
 
 ## Subagentes (8/12): NFL EPA/ritmo/viajes (13 fam., 80 var.), MLB bullpen/abridores (18 fam., 57 var.), tenis Elo/superficie (18 fam., 173 var.), fútbol modelos de tiros/Dixon-Coles (8 fam., 168 var.) → 0 aprobadas. NHL SBR 2011-22 prueba rápida (9 var.) → 0.
+
+## Proyectos abiertos replicados (8/12, scripts en ../opensource_8dic/)
+Kaunitz «B365 vs media del mercado» fútbol (temprano y cierre) y tenis, steam apertura→cierre (fútbol 1X2, MLB dinero/totales, NCAAB hándicap/totales), sesgo favorito-longshot (fútbol y tenis), equipos «empatadores», pi-ratings + mercado. 66 variantes → 0 aprobadas. Solo pasaron TRAIN y CHOOSE: ninguna (Kaunitz tenis α 0,03 falló en TRAIN; ciego +6,0 % n 307 z 0,82).
+
+## Ronda de la tarde (8/12): esports, virtuales y literatura
+- Esports clásicos (Polymarket 7.392 partidos + Leaguepedia): 15 familias, 236 variantes → 0. Pendiente: mercados de mapas (workflow esports-mapas).
+- Esoccer (Battle 8', GT 12'): 247k resultados + 4.500 con cuotas, ~480 variantes → 0. El «rebote» no existe (inercia mínima, r=0,007).
+- eBasketball (Battle/GT): 78 variantes → 0. Pista sin aprobar: directo tras el 1.er cuarto (depende de la línea en vivo).
+- Galgos/carreras ANZ, AFL/NRL/A-League/NBL Betfair, deportes minoritarios → 0 (back@100 en directo: no verificable).
+- Literatura académica (17 familias, 181 variantes: Wheatcroft, ascendidos, Levitt, FLB, empate, Moskowitz, rachas ATS, prime time…) → 0. Seguimiento sin dinero: under en prime time NFL.
+- Comité vigilante de virtuales (scripts/comite/virtuales): registra cada 10 min líneas y cuotas públicas de esoccer, liquida en papel, explora una rejilla y solo aprueba con partidos posteriores al registro de cada regla.

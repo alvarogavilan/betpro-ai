@@ -1,0 +1,27 @@
+name: Virtuales · vigía (fotos de líneas y resultados)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: virtuales-registro
+  cancel-in-progress: false
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/virtuales }
+      - name: Traer el registro (rama virtuales-registro)
+        run: |
+          git clone -q --depth 5 --branch virtuales-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b virtuales-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - run: python3 -I scripts/comite/virtuales/vigia.py reg
+      - name: Guardar
+        run: |
+          cd reg && git config user.name "betpro-vigia" && git config user.email "actions@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || git commit -qm "vigía $(date -u +%FT%H:%M)") 
+          for i in 1 2 3; do git push -q origin HEAD:virtuales-registro && break; git pull -q --rebase origin virtuales-registro || true; sleep 5; done
