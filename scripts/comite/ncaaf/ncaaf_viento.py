@@ -65,18 +65,21 @@ for (la, lo, te), g in P[P.temp <= 2021].groupby([P.lat.round(2), P.lon.round(2)
         try: W[str(r.gid)] = {'v': pa['WS10M'][h] * 2.237, 'tc': pa['T2M'][h], 'll': pa['PRECTOTCORR'][h], 'f': 'medido'}
         except Exception: pass
 print('viento medido', sum(1 for v in W.values() if v['f'] == 'medido'), flush=True)
-n = 0
-for r in P[P.temp >= 2022].itertuples():
-    if str(r.gid) in W: continue
-    dia = r.t.strftime('%Y-%m-%d')
-    d = get(f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={r.lat}&longitude={r.lon}&start_date={dia}&end_date={dia}'
+# previsión: UNA petición por estadio y temporada (agosto-enero), no una por partido (eso tardaba > 5 h)
+fc, n = {}, 0
+for (lat, lon, te), g in P[P.temp >= 2022].groupby(['lat', 'lon', 'temp']):
+    if all(str(x) in W for x in g.gid): continue
+    d = get(f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={te}-08-01&end_date={min(f"{te + 1}-01-31", time.strftime("%Y-%m-%d"))}'
             '&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,precipitation&wind_speed_unit=mph&timezone=UTC')
-    try:
-        i = d['hourly']['time'].index(r.t.floor('h').strftime('%Y-%m-%dT%H:00'))
-        W[str(r.gid)] = {'v': d['hourly']['wind_speed_10m'][i], 'r': d['hourly']['wind_gusts_10m'][i], 'tc': d['hourly']['temperature_2m'][i], 'll': d['hourly']['precipitation'][i], 'f': 'previsto'}
-    except Exception: pass
-    n += 1; time.sleep(0.7)
-    if n % 500 == 0: print('previsto', n, flush=True); json.dump(W, open(WF, 'w'))
+    if d and 'hourly' in d:
+        ix = {t: i for i, t in enumerate(d['hourly']['time'])}
+        for r in g.itertuples():
+            i = ix.get(r.t.floor('h').strftime('%Y-%m-%dT%H:00'))
+            if i is None or d['hourly']['wind_speed_10m'][i] is None: continue
+            W[str(r.gid)] = {'v': d['hourly']['wind_speed_10m'][i], 'r': d['hourly']['wind_gusts_10m'][i], 'tc': d['hourly']['temperature_2m'][i], 'll': d['hourly']['precipitation'][i], 'f': 'previsto'}
+    n += 1; time.sleep(1.0)
+    if n % 100 == 0: print('previsto: estadios-temporada', n, '· partidos', sum(1 for v in W.values() if v['f'] == 'previsto'), flush=True); json.dump(W, open(WF, 'w'))
+print('viento previsto', sum(1 for v in W.values() if v['f'] == 'previsto'), flush=True)
 json.dump(W, open(WF, 'w'))
 P['viento'] = P.gid.map(lambda g: (W.get(str(g)) or {}).get('v')); P['tc'] = P.gid.map(lambda g: (W.get(str(g)) or {}).get('tc'))
 P['ll'] = P.gid.map(lambda g: (W.get(str(g)) or {}).get('ll'))
