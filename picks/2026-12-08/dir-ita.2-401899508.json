@@ -1,0 +1,23 @@
+{
+ "id": "dir-ita.2-401899508",
+ "tipo": "directo",
+ "enviado": "2026-12-08T16:42:48.511Z",
+ "inicio": "2026-12-08T16:42:48.511Z",
+ "partido": "Ascoli – Juve Stabia",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.46,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ita.2",
+  "evento": "401899508",
+  "dia": "2026-12-08",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Ascoli vs Juve Stabia",
+  "cuota": 1.89,
+  "cuotaNeta": 1.87,
+  "importe": 36
+ }
+}
