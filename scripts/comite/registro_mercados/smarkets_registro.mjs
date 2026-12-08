@@ -62,7 +62,7 @@ async function fotos() {
   const evs = [];
   // sin filtro de hora en la consulta (con él la API devolvía 0): se pagina y se filtra aquí
   let url = `/events/?type=football_match&state=upcoming&limit=500`;
-  for (let k = 0; k < 20 && url; k++) {
+  for (let k = 0; k < 80 && url; k++) {
     const r = await j(url);
     if (k === 0) console.log('primera página:', r?.events?.length ?? 'null', r?.events?.[0]?.start_datetime || '', hasta);
     if (!r?.events) break;
@@ -70,7 +70,8 @@ async function fotos() {
     url = r.pagination?.next_page ? `/events/${r.pagination.next_page}` : null;
   }
   const prox = evs.filter((e) => { const t = Date.parse(e.start_datetime); return t > ahora - 60000 && t < ahora + 80 * 60000; });
-  console.log('partidos próximos', prox.length, 'de', evs.length);
+  const pri = evs.map((e) => e.start_datetime).filter((t) => Date.parse(t) > ahora).sort()[0];
+  console.log('partidos próximos', prox.length, 'de', evs.length, '· el siguiente empieza', pri);
   if (!prox.length) return;
   const ms = await mercadosDe(prox.map((e) => e.id));
   const cs = await contratosDe(ms.map((m) => m.id));
