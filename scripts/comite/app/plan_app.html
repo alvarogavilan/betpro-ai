@@ -135,6 +135,7 @@ details[open]{display:grid;gap:.7rem}
 .chk.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .mio{background:var(--accent-soft);border-radius:8px;padding:.45rem .55rem;align-items:flex-end}
 .mini-f{display:grid;gap:.1rem;font-size:.72rem;font-weight:600;color:var(--muted)} .mini-f input{min-height:2.3rem;padding:.25rem .45rem;width:6rem;font-size:.95rem}
+.dwrap{display:grid;gap:2rem}
 footer{color:var(--muted);font-size:.82rem}
 </style>
 
@@ -143,7 +144,8 @@ footer{color:var(--muted);font-size:.82rem}
     <div class="brand"><b>Tu plan de apuestas</b><span id="hoyfecha"></span></div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button role="tab" id="t-hoy" aria-controls="hoy" aria-selected="true">Hoy</button>
-      <button role="tab" id="t-mis" aria-controls="mis" aria-selected="false">Diario</button>
+      <button role="tab" id="t-mis" aria-controls="mis" aria-selected="false">Todos los picks</button>
+      <button role="tab" id="t-mias" aria-controls="mias" aria-selected="false">Mis apuestas ✓</button>
       <button role="tab" id="t-cuotas" aria-controls="cuotas" aria-selected="false">Cuotas</button>
       <button role="tab" id="t-cuentas" aria-controls="cuentas" aria-selected="false">Cuentas</button>
       <button role="tab" id="t-cal" aria-controls="cal" aria-selected="false">Calendario</button>
@@ -230,13 +232,13 @@ Cuota mínima 1,87 · Importe 100 €
 
 <!-- ============================== DIARIO (picks del sistema + tus apuestas) -->
 <div role="tabpanel" id="mis" aria-labelledby="t-mis" hidden>
+<div id="d-wrap" class="dwrap">
   <section>
-    <h1>Diario de picks</h1>
-    <p class="lead">Cada pick que te llega por Telegram, con su resultado en cuanto termina el partido. Verde gana, rojo pierde. Pulsa un día para ver sus apuestas.</p>
+    <h1 id="d-tit">Todos los picks</h1>
+    <p class="lead" id="d-lead">Cada pick que te llega por Telegram, con su resultado en cuanto termina el partido. Verde gana, rojo pierde. Pulsa un día para ver sus apuestas.</p>
     <div class="dsync"><i id="d-dot"></i><span id="d-estado">Cargando…</span></div>
     <div class="form" style="max-width:26rem"><label class="f">Tu importe base (€) · el directo va a 1,5×, la NFL a 1× y el resto a ½<input class="stake" id="stake-dia" inputmode="decimal" value="100"></label></div>
   </section>
-  <div class="seg" role="group" aria-label="Qué contar" id="d-vista"><button type="button" data-v="todos" aria-pressed="true">Todos los picks</button><button type="button" data-v="mios" aria-pressed="false">Solo los que metí ✓</button></div>
   <p class="ok small" id="d-mios-vacio" hidden>Aún no has marcado ningún pick. En cada apuesta pulsa <b>«La metí»</b> y, si quieres, pon tu cuota y tu importe reales: aquí verás tu calendario y tu cálculo personal.</p>
   <section class="hero" id="d-hero"></section>
   <section class="kpis" id="d-k"></section>
@@ -286,6 +288,8 @@ Cuota mínima 1,87 · Importe 100 €
     <p class="small muted" id="mis-vacio">Aún no has apuntado ninguna apuesta real.</p>
   </details>
 </div>
+</div>
+<div role="tabpanel" id="mias" aria-labelledby="t-mias" hidden></div>
 
 <!-- ============================== CUENTAS -->
 <div role="tabpanel" id="cuentas" aria-labelledby="t-cuentas" hidden>
@@ -416,6 +420,7 @@ Cuota mínima 1,87 · Importe 100 €
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function abrir(id, foco){
     tabs.forEach(function(t){ var on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; if (on && foco) t.focus(); if (on) t.scrollIntoView({block:'nearest', inline:'nearest'}); });
+    alAbrirTab(id);
     store.set('plan-tab', id); if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
     window.scrollTo(0, 0);
   }
@@ -571,7 +576,7 @@ Cuota mínima 1,87 · Importe 100 €
   }
   var fx = function(){ return stake / 100; };
   // picks que el usuario marca como metidos (con su cuota y su importe si los pone)
-  var MET = {}, vista = store.get('plan-vista') === 'mios' ? 'mios' : 'todos';
+  var MET = {}, vista = 'todos';
   try { MET = JSON.parse(store.get('plan-metidas') || '{}') || {}; } catch(e){ MET = {}; }
   var impMio = function(p){ var m = MET[p.id]; return m && +m.imp > 0 ? +m.imp : +p.imp * fx(); };
   var ganMia = function(p){ var m = MET[p.id]; if (!m) return null; var q = +m.cuota > 1 ? +m.cuota : +p.cuota, imp = impMio(p);
@@ -585,7 +590,7 @@ Cuota mínima 1,87 · Importe 100 €
     if (DB){ var d = DB.doc('metidas/' + id); (val ? d.set(val) : d.delete()).catch(function(e){ alert('No se pudo guardar: ' + (e && e.message || e)); }); }
     setTimeout(pintarDiario, 0);   // fuera del evento: el campo que se está dejando no se borra a medias
   }
-  document.querySelectorAll('#d-vista button').forEach(function(b){ b.addEventListener('click', function(){ vista = b.dataset.v; store.set('plan-vista', vista); pintarDiario(); }); });
+
   var ganP = function(p){ var imp = +p.imp * fx(); return p.estado === 'ganada' ? imp * (+p.cuota - 1) : p.estado === 'perdida' ? -imp : p.estado === 'nula' ? 0 : null; };
   var corto = function(x){ var a = Math.abs(x), s = x >= 0 ? '+' : '−'; return a >= 9500 ? s + Math.round(a / 1000) + 'k' : a >= 1000 ? s + (a / 1000).toFixed(1).replace('.', ',') + 'k' : s + Math.round(a); };
   var colDia = function(v){ var k = fx(); if (v > 300*k) return ['var(--g3)', 1]; if (v > 100*k) return ['var(--g2)', 0]; if (v > 0) return ['var(--g1)', 0]; if (v === 0) return ['var(--zero)', 0]; if (v > -100*k) return ['var(--r1)', 0]; if (v > -300*k) return ['var(--r2)', 0]; return ['var(--r3)', 1]; };
@@ -634,7 +639,8 @@ Cuota mínima 1,87 · Importe 100 €
   }
   function pintarDiario(){
     if (!$('d-cal')) return;
-    document.querySelectorAll('#d-vista button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === vista ? 'true' : 'false'); });
+    $('d-tit').textContent = vista === 'mios' ? 'Mis apuestas' : 'Todos los picks';
+    $('d-lead').textContent = vista === 'mios' ? 'Solo los picks que marcaste con «La metí», con tu cuota y tu importe si los pusiste. Compáralo con la pestaña «Todos los picks» para ver lo que se te pasó.' : 'Cada pick que te llega por Telegram, con su resultado en cuanto termina el partido. Verde gana, rojo pierde. Pulsa un día para ver sus apuestas y marca «La metí» en las que hayas apostado.';
     $('d-mios-vacio').hidden = !(vista === 'mios' && !Object.keys(MET).length);
     var dias = porDias(), claves = Object.keys(dias).sort(), hoy = hoyISO(), f = fx();
     var cer = [], pend = []; Object.keys(PK).forEach(function(id){ var p = PK[id]; if (!incl(p)) return; if (ganV(p) != null) cer.push(p); else if (p.estado === 'pendiente') pend.push(p); });
@@ -647,7 +653,7 @@ Cuota mínima 1,87 · Importe 100 €
     [['Hoy', dHoy.g, dHoy.n || dHoy.pend ? dHoy.w + ' ganadas · ' + dHoy.l + ' perdidas' + (dHoy.pend ? ' · ' + dHoy.pend + ' en juego' : '') : 'sin picks cerrados aún'],
      ['Esta semana', suma(function(k){ return k >= lunes && k <= hoy; }), 'desde el lunes'],
      ['Este mes', suma(function(k){ return k.slice(0, 7) === hoy.slice(0, 7); }), MES[+hoy.slice(5, 7) - 1]],
-     ['Total', tot, cer.length + ' picks cerrados']].concat(vista === 'todos' && Object.keys(MET).length ? [(function(){ var g = 0, n = 0; Object.keys(PK).forEach(function(id){ var x = ganMia(PK[id]); if (x != null){ g += x; n++; } }); return ['Tú (los que metiste)', g, n + ' cerrados de ' + Object.keys(MET).length + ' marcados']; })()] : []).forEach(function(x){
+     ['Total', tot, cer.length + ' picks cerrados']].concat(vista === 'mios' ? [(function(){ var g = 0, n = 0, perd = 0; Object.keys(PK).forEach(function(id){ var x = ganP(PK[id]); if (x != null){ g += x; n++; if (!MET[id]) perd += x; } }); return ['Todos los picks (sistema)', g, n + ' cerrados · los que no metiste: ' + eu(perd)]; })()] : []).concat(vista === 'todos' && Object.keys(MET).length ? [(function(){ var g = 0, n = 0; Object.keys(PK).forEach(function(id){ var x = ganMia(PK[id]); if (x != null){ g += x; n++; } }); return ['Tú (los que metiste)', g, n + ' cerrados de ' + Object.keys(MET).length + ' marcados']; })()] : []).forEach(function(x){
       var c = el('div', 'hcard ' + (x[1] > 0 ? 'pos' : x[1] < 0 ? 'neg' : '')); c.appendChild(el('span', 'hl', x[0])); c.appendChild(el('b', null, eu(x[1]))); c.appendChild(el('span', 'hs', x[2])); h.appendChild(c); });
     // indicadores
     var gd = claves.filter(function(k){ return dias[k].n; }), mejor = null, peor = null, verdes = 0;
@@ -755,6 +761,12 @@ Cuota mínima 1,87 · Importe 100 €
   traer(); setInterval(function(){ if (!document.hidden && fetchOk !== false) traer(); }, 120000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) traer(); });
 
+  function alAbrirTab(id){
+    if (!PK || (id !== 'mis' && id !== 'mias')) return;
+    var w = $('d-wrap'), dest = $(id); if (w.parentNode !== dest) dest.appendChild(w);
+    vista = id === 'mias' ? 'mios' : 'todos'; pintarDiario();
+  }
+  alAbrirTab(store.get('plan-tab') === 'mias' || location.hash === '#mias' ? 'mias' : 'mis');
   // ---------------------------------------------------------------- mis apuestas (reales, apuntadas a mano)
   function res(a){ var imp = +a.importe, q = +a.cuota; if (a.resultado === 'ganada') return imp * (q - 1); if (a.resultado === 'perdida') return -imp; if (a.resultado === 'nula') return 0; return null; }
   var filtro = 'todas', back = null;
