@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 2.19,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "liga": "ls.italy-serie-b",
   "evento": "ls1845189",
@@ -17,5 +17,6 @@
  "smarkets": {
   "evento": "Vicenza vs Mantova",
   "sinOferta": true
- }
+ },
+ "nota": "Retirado: aviso repetido (mismo partido que el de ESPN, Vicenza – Mantova)"
 }

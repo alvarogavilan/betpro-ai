@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 1.92,
  "importe": 150,
- "estado": "ganada",
+ "estado": "sin_resultado",
  "resolver": {
   "liga": "ls.uefa-youth-league-uefa-youth-league",
   "evento": "ls1886651",
@@ -21,5 +21,6 @@
  "marcador": "1-3 al descanso",
  "detalle": "4 goles en la 1ª parte (min 2', 6', 34', 39') · aviso en el min 25",
  "liquidado": "2026-12-08T12:03:54.576Z",
- "avisado": "2026-12-08T12:03:54.576Z"
+ "avisado": "2026-12-08T12:03:54.576Z",
+ "nota": "Retirado: la Youth League no está en Bet365 ni Betfair (liga juvenil, ya excluida)"
 }
