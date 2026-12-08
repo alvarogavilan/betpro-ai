@@ -13,7 +13,8 @@ def get(url, n=5):
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'}), timeout=60) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in (400, 404): return None
+            if i == 0: print('HTTP', e.code, url[:120], flush=True)
+            if e.code in (400, 404, 422): return None
             time.sleep(2 * 2 ** i)
         except Exception:
             time.sleep(2 * 2 ** i)
@@ -22,6 +23,15 @@ arr = lambda x: x if isinstance(x, list) else (json.loads(x) if isinstance(x, st
 def ts(s):
     try: return datetime.fromisoformat(str(s).replace('Z', '+00:00').replace(' ', 'T')).timestamp()
     except Exception: return None
+import re
+sports = get(f'{API}/sports') or []
+ES = re.compile(r'^(cs2|csgo|counter|lol|league|dota|val|valorant|r6|rainbow|ow|overwatch|cod|rl|rocket|mlbb|hok|pubg|apex|sc2|starcraft|kog|esports?)', re.I)
+SER = {}
+for sp in sports:
+    if ES.search(str(sp.get('sport', ''))) and sp.get('series'):
+        for x in str(sp['series']).split(','): SER[x.strip()] = str(sp['sport'])
+print('series de esports en /sports:', SER, flush=True)
+SERIES = {v + '_' + k: k for k, v in SER.items()} or SERIES
 eventos = []
 for juego, serie in SERIES.items():
     n = 0

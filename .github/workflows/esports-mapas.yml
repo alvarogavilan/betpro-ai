@@ -10,10 +10,11 @@ permissions:
 jobs:
   descarga:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p salida && python3 scripts/comite/esports/mapas_poly.py salida/esports_mapas.jsonl.gz "${{ inputs.desde }}"
+      - run: python3 scripts/comite/esports/comite_mapas.py salida/esports_mapas.jsonl.gz | tee salida/comite_mapas.txt
       - uses: actions/upload-artifact@v4
         with:
           name: esports-mapas
