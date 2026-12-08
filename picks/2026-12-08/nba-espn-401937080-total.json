@@ -1,0 +1,18 @@
+{
+ "id": "nba-espn-401937080-total",
+ "tipo": "nba",
+ "enviado": "2026-12-08T07:28:09.910Z",
+ "inicio": "2026-12-09T02:30:00.000Z",
+ "partido": "Memphis Grizzlies – San Antonio Spurs",
+ "seleccion": "Más de 220,5 puntos",
+ "cuota": 1.87,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Memphis Grizzlies",
+  "away": "San Antonio Spurs",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 220.5
+ }
+}
