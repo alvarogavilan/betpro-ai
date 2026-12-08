@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.england-national-league-south-ls1824217",
+ "tipo": "directo",
+ "enviado": "2026-12-08T20:10:35.099Z",
+ "inicio": "2026-12-08T20:10:35.099Z",
+ "partido": "Horsham – Torquay United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.22,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-national-league-south",
+  "evento": "ls1824217",
+  "dia": "2026-12-08",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Horsham vs Torquay United",
+  "cuota": 1.83,
+  "cuotaNeta": 1.81,
+  "importe": 112,
+  "cuotaMenos": 1.88,
+  "cuotaMenosNeta": 1.86
+ }
+}
