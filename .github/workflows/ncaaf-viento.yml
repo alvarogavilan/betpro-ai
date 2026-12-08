@@ -1,0 +1,32 @@
+name: NCAAF viento (prueba del especialista NFL en universitario)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ncaaf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/ncaaf
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteca-viva
+          path: viva
+          sparse-checkout: historico/hist_espn_ncaaf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy
+      - run: curl -sfL -m 120 -o lineas.csv.gz https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/betting/csv/cfb_line_odds.csv.gz && ls -la lineas.csv.gz
+      - name: Prueba
+        run: python3 -I scripts/comite/ncaaf/ncaaf_viento.py viva/historico/hist_espn_ncaaf lineas.csv.gz salida 2>&1 | tee salida_log.txt
+      - if: always()
+        run: mkdir -p salida && cp salida_log.txt salida/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncaaf
+          path: salida/
