@@ -12,9 +12,10 @@ OUT = sys.argv[1]
 DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2024-01-01') + 'T00:00:00+00:00').timestamp()
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '270'))
 VOL_MIN = float(os.environ.get('VOL_MIN', '500'))   # mercados sin dinero no tienen precio ejecutable
-CABECERAS = [{'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'},
-             {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)'},
-             {}]
+# dic-2026: gamma responde 406 {"error":"gzip_required"} a /events y /events/keyset con limit>50 si no se pide gzip
+CABECERAS = [{'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'},
+             {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'},
+             {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)', 'Accept-Encoding': 'gzip'}]
 CAB = CABECERAS[0]
 ESPORTS = re.compile(r'^(cs2|csgo|counter|lol|league-of|dota|val|valorant|r6|rainbow|ow|owq|overwatch|cod|rl|rocket|mlbb|hok|pubg|apex|sc2|starcraft|kog|esports?|fortnite|smite|wild|fifa|efootball|nba2k|halo|marvel|deadlock|lol-wild)', re.I)
 
@@ -24,7 +25,9 @@ def http(url, cab=None, n=1):
     for i in range(n):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=CAB if cab is None else cab), timeout=60) as r:
-                return r.status, r.headers.get('content-type', ''), r.read()
+                cuerpo = r.read()
+                if r.headers.get('content-encoding', '').lower() == 'gzip' or cuerpo[:2] == b'\x1f\x8b': cuerpo = gzip.decompress(cuerpo)
+                return r.status, r.headers.get('content-type', ''), cuerpo
         except urllib.error.HTTPError as e:
             cod, cuerpo = e.code, (e.read() or b'')[:400]
             if cod in (429, 500, 502, 503, 504) and i < n - 1: time.sleep(2 * 2 ** i); continue
@@ -139,7 +142,7 @@ if not buenas and dudosas:
 if not buenas:
     print('NINGUNA variante devuelve eventos de la serie; abortando', flush=True); sys.exit(2)
 # preferencia: keyset (la documentada para paginar a fondo) y después offset
-buenas.sort(key=lambda b: (not b[3], b[0] != 'keyset', b[0] != 'offset_orden', b[0] != 'offset'))
+buenas.sort(key=lambda b: (not b[3], b[0] != 'keyset_orden', b[0] != 'keyset', b[0] != 'offset_orden', b[0] != 'offset'))
 NOMBRE, PLANTILLA, ICAB, KEYSET = buenas[0]
 CAB = CABECERAS[ICAB]
 print(f'CONSULTA ELEGIDA: {NOMBRE} · {PLANTILLA} · cabecera {ICAB} · keyset {KEYSET}\n', flush=True)
