@@ -164,11 +164,11 @@ def eventos_serie(serie):
         nuevos = [e for e in evs if e.get('id') not in vistos and (not series_de(e) or serie in series_de(e))]
         if not evs or (not nuevos and not KEYSET): return
         for e in nuevos: vistos.add(e.get('id')); yield e
+        if 'order=startDate' in PLANTILLA and 'ascending=false' in PLANTILLA and all((ts(e.get('startDate')) or 0) < DESDE - 86400 * 30 for e in evs): return
         if KEYSET:
             if not cursor: return
         else:
             off += len(evs)
-            if 'order=startDate' in PLANTILLA and all((ts(e.get('startDate')) or 0) < DESDE - 86400 * 30 for e in evs): return
 
 
 def mercado(m):
@@ -185,20 +185,27 @@ def mercado(m):
 
 
 # ---------------------------------------------------------------- 3) eventos de partidos (por serie)
-eventos, ids = [], set()
-for serie, dep in SER.items():
-    n = nm = 0
+def listar(item):
+    serie, dep = item
+    res, nm = [], 0
     for ev in eventos_serie(serie):
-        if time.time() > T0 + 3600 * 1.5: break
+        if time.time() > T0 + 3600 * 1.75: break
         ini = ts(ev.get('startTime') or ev.get('startDate'))
-        if not ini or ini < DESDE or ev.get('id') in ids: continue
+        if not ini or ini < DESDE: continue
         ms = [x for x in map(mercado, ev.get('markets') or []) if x and max(x['final']) >= 0.99 or (x and x['final'] == [0.5, 0.5])]
         if not ms: continue
         ini = min([m['inicio'] for m in ms if m['inicio']] or [ini])
-        ids.add(ev.get('id'))
-        eventos.append(dict(clase='partido', deporte=dep, serie=serie, id=ev.get('id'), titulo=ev.get('title'), inicio=ini, mercados=ms))
-        n += 1; nm += len(ms)
-    print(f'{dep} ({serie}): {n} eventos, {nm} mercados', flush=True)
+        res.append(dict(clase='partido', deporte=dep, serie=serie, id=ev.get('id'), titulo=ev.get('title'), inicio=ini, mercados=ms))
+        nm += len(ms)
+    print(f'{dep} ({serie}): {len(res)} eventos, {nm} mercados', flush=True)
+    return res
+
+
+eventos, ids = [], set()
+with cf.ThreadPoolExecutor(6) as ex:
+    for res in ex.map(listar, list(SER.items())):
+        for e in res:
+            if e['id'] not in ids: ids.add(e['id']); eventos.append(e)
 print('eventos de partidos:', len(eventos), '· minutos', round((time.time() - T0) / 60, 1), flush=True)
 
 # ---------------------------------------------------------------- 4) futuros (etiqueta Sports, fuera de las series de partidos)
