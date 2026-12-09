@@ -1,0 +1,49 @@
+name: Polymarket · libro real del empate en directo (fútbol)
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'fotos (bucle), prueba (una foto de lo que está en juego, sin guardar) o evaluar'
+        default: 'fotos'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: poly-empate-libro${{ (inputs.modo == 'prueba' || inputs.modo == 'evaluar') && format('-{0}', inputs.modo) || '' }}
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/poly_empate_libro }
+      - name: Prueba (una foto del libro de todo lo que está en juego, sin guardar)
+        if: inputs.modo == 'prueba'
+        run: python3 -I scripts/comite/poly_empate_libro/registro.py prueba_reg prueba
+      - name: Traer el registro (rama poly-empate-libro-registro)
+        if: inputs.modo != 'prueba'
+        run: |
+          git clone -q --depth 3 --branch poly-empate-libro-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b poly-empate-libro-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Evaluar las reglas con el ask real
+        if: inputs.modo == 'evaluar'
+        run: python3 -I scripts/comite/poly_empate_libro/evaluar.py reg
+      - name: Registrar en bucle (~5 h 40 min, vuelta cada 5 min; fotos a +30/+45/+60/+75 min y resultados)
+        if: inputs.modo != 'prueba' && inputs.modo != 'evaluar'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com" && cd ..
+          FIN=$(( $(date +%s) + 340*60 ))
+          while [ $(date +%s) -lt $FIN ]; do
+            T0=$(date +%s)
+            python3 -I scripts/comite/poly_empate_libro/registro.py reg fotos || echo "registro falló esta vuelta"
+            ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "libro empate $(date -u +%FT%H:%M)")
+              for i in 1 2 3; do git push -q origin HEAD:poly-empate-libro-registro && break; git pull -q --rebase origin poly-empate-libro-registro || true; sleep 5; done ) || true
+            ESP=$(( 300 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
+          done
+          python3 -I scripts/comite/poly_empate_libro/evaluar.py reg || true
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/poly-empate-libro.yml/dispatches -f ref=main || true
