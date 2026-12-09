@@ -42,6 +42,7 @@ def log(*a):
 # ------------------------------------------------------------------ HTTP con límite de ritmo y reintentos
 _lock = threading.Lock()
 _next = [0.0]
+_int = [1.0 / RPS]   # intervalo entre peticiones: sube ×1,5 con cada 429 y baja poco a poco con cada éxito
 STATS = Counter()
 
 
@@ -51,16 +52,19 @@ def get(path, params=None, intentos=6):
         with _lock:
             ahora = time.time()
             espera = _next[0] - ahora
-            _next[0] = max(ahora, _next[0]) + 1.0 / RPS
+            _next[0] = max(ahora, _next[0]) + _int[0]
         if espera > 0:
             time.sleep(espera)
         try:
             req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'comite-investigacion/1.0'})
             with urllib.request.urlopen(req, timeout=40) as r:
                 STATS['ok'] += 1
+                _int[0] = max(1.0 / RPS, _int[0] * 0.995)
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             STATS[f'http{e.code}'] += 1
+            if e.code == 429:
+                _int[0] = min(2.0, _int[0] * 1.5)
             if e.code == 429 or e.code >= 500:
                 time.sleep(min(60, 2 ** i + random.random()))
                 continue
@@ -179,6 +183,8 @@ def tipo_base(serie_t, serie_tit, m):
         return 'total_equipo'
     if 'TOTAL' in s or 'OVERUNDER' in s or re.search(r'\b(over|under)\b', mt) and 'points' in mt and 'player' not in mt:
         return 'total'
+    if re.search(r'WINS(-|$|\s)|ADVANCE|RELEGAT|PROMOT|QUALIF|TOPSCORER|GOLDENBOOT', s):
+        return 'futuro'
     if re.search(r'CHAMP|MVP|ROY\b|DPOY|SEASONWINS|WINTOTAL|PLAYOFF|DIVISION|CONFERENCE|SUPERBOWL|WORLDSERIES|STANLEYCUP|FINALS|DRAFT|'
                  r'AWARD|COACH|TRADE|HEISMAN|PENNANT|SEED|RECORD|CUTLINE|ALLSTAR|HALLOF', s):
         return 'futuro'
@@ -226,9 +232,15 @@ CAMPOS = ['ticker', 'event_ticker', 'market_type', 'title', 'subtitle', 'yes_sub
 mercados = {}
 
 
+LISTA_MAX = float(os.environ.get('LISTA_MAX_MIN', '90')) * 60
+
+
 def bajar_serie(s):
     st = s['ticker']
     filas = []
+    if time.time() - T0 > LISTA_MAX:
+        STATS['series_sin_listar_por_tiempo'] += 1
+        return s, filas
     for path, params in (('/markets', {'series_ticker': st, 'status': 'settled', 'mve_filter': 'exclude', 'limit': 1000}),
                          ('/historical/markets', {'series_ticker': st, 'limit': 1000})):
         for m in paginar(path, params, 'markets', max_pag=3 if SONDA else 100000):
@@ -240,6 +252,8 @@ def bajar_serie(s):
     return s, filas
 
 
+random.seed(3)
+random.shuffle(series)
 lim_series = series[:25] if SONDA else series
 with ThreadPoolExecutor(HILOS) as ex:
     futs = [ex.submit(bajar_serie, s) for s in lim_series]
@@ -374,6 +388,7 @@ for r in mercados.values():
     st = ts(r.get('settlement_ts'))
     if st and st < r['start']:
         sin_inicio['liquidado_antes_de_inicio'] += 1
+        sin_inicio['liq_antes_' + r['sport'] + '_' + r['start_src']] += 1
         continue
     usables.append(r)
 log('Mercados con volumen ≥', VOL_MIN, 'y hora de inicio:', len(usables), '| descartados:', dict(sin_inicio))
@@ -438,11 +453,12 @@ def extraer(r, velas):
             p = ult_trade[0]
         bid = precio_campo(ult.get('yes_bid'), 'close')
         ask = precio_campo(ult.get('yes_ask'), 'close')
-        if p is None and bid is not None and ask is not None and 0 < bid < ask < 1:
-            p = (bid + ask) / 2
+        fuente = 'trade'
+        if p is None and bid is not None and ask is not None and 0 < bid < ask < 1 and ask - bid <= 0.10:
+            p, fuente = (bid + ask) / 2, 'medio'
         if p is None:
             continue
-        res[nombre] = {'p': round(p, 4), 'bid': bid, 'ask': ask, 'ts': ult['end_period_ts'], 'vol_hasta': round(vol_ac, 2)}
+        res[nombre] = {'p': round(p, 4), 'src': fuente, 'bid': bid, 'ask': ask, 'ts': ult['end_period_ts'], 'vol_hasta': round(vol_ac, 2)}
     return res
 
 
@@ -524,18 +540,32 @@ with ThreadPoolExecutor(HILOS) as ex:
         if i % 200 == 0:
             log(f'lotes {i + 1}/{len(lotes)} · {dict(hechos)} · http {dict(STATS)}')
 log('Lotes terminados. Fallidos a reintentar uno a uno:', len(fallidos))
-# históricos: orden aleatorio pero equilibrado por serie (para cubrir todos los deportes si se acaba el tiempo)
-porserie = defaultdict(list)
+# históricos: orden aleatorio pero equilibrado — por turnos entre series y, dentro de cada serie, primero un mercado de cada
+# evento (partido) y luego los demás; así, si se acaba el tiempo, quedan cubiertos todos los deportes y el máximo de partidos.
+porserie = defaultdict(lambda: defaultdict(list))
 for r in hist + fallidos:
-    porserie[r['series']].append(r)
-for v in porserie.values():
-    random.shuffle(v)
+    porserie[r['series']][r['event_ticker']].append(r)
+colas_s = {}
+for s_, evs in porserie.items():
+    evs = list(evs.values())
+    for v in evs:
+        random.shuffle(v)
+    random.shuffle(evs)
+    orden = []
+    k = 0
+    while True:
+        capa = [v[k] for v in evs if len(v) > k]
+        if not capa:
+            break
+        orden += capa
+        k += 1
+    colas_s[s_] = orden[::-1]
 cola = []
-while porserie:
-    for s in list(porserie):
-        cola.append(porserie[s].pop())
-        if not porserie[s]:
-            del porserie[s]
+while colas_s:
+    for s_ in list(colas_s):
+        cola.append(colas_s[s_].pop())
+        if not colas_s[s_]:
+            del colas_s[s_]
 cortado = 0
 with ThreadPoolExecutor(HILOS) as ex:
     futs = {}
