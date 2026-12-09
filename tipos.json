@@ -1,28 +1,28 @@
 {
  "table_tennis_match": {
-  "eventos": 753,
+  "eventos": 767,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "greyhound_racing_race": {
-  "eventos": 721,
+  "eventos": 744,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "tennis_match": {
-  "eventos": 276,
+  "eventos": 284,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "horse_racing_race": {
-  "eventos": 436,
+  "eventos": 449,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "ice_hockey_match": {
-  "eventos": 24,
+  "eventos": 25,
   "registrado": true,
-  "ultimo": "2026-12-09T11:21:55Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "basketball_match": {
   "eventos": 135,
@@ -30,14 +30,14 @@
   "ultimo": "2026-12-09T12:52:05Z"
  },
  "football_match": {
-  "eventos": 219,
+  "eventos": 222,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "cricket_match": {
-  "eventos": 110,
+  "eventos": 112,
   "registrado": true,
-  "ultimo": "2026-12-09T13:32:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "csgo_match": {
   "eventos": 20,
@@ -50,28 +50,28 @@
   "ultimo": "2026-12-09T13:12:05Z"
  },
  "dota_2_match": {
-  "eventos": 6,
+  "eventos": 7,
   "registrado": true,
-  "ultimo": "2026-12-09T13:32:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "generic": {
-  "eventos": 9,
+  "eventos": 11,
   "registrado": false,
-  "ultimo": "2026-12-09T11:41:56Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "snooker_match": {
-  "eventos": 25,
+  "eventos": 30,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "volleyball_match": {
-  "eventos": 9,
+  "eventos": 10,
   "registrado": true,
-  "ultimo": "2026-12-09T13:52:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  },
  "handball_match": {
-  "eventos": 1,
+  "eventos": 2,
   "registrado": true,
-  "ultimo": "2026-12-09T13:32:05Z"
+  "ultimo": "2026-12-09T14:02:05Z"
  }
 }
