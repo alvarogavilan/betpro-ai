@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.egypt-premier-league-ls1857572",
+ "tipo": "directo",
+ "enviado": "2026-12-09T18:27:53.368Z",
+ "inicio": "2026-12-09T18:27:53.368Z",
+ "partido": "El Zamalek – Al Masry",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.59,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.egypt-premier-league",
+  "evento": "ls1857572",
+  "dia": "2026-12-09",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Zamalek vs El-Masry",
+  "cuota": 2.52,
+  "cuotaNeta": 2.49,
+  "importe": 130,
+  "cuotaMenos": 1.6,
+  "cuotaMenosNeta": 1.59
+ }
+}
