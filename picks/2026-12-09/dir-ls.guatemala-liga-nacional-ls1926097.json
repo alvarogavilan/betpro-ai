@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.guatemala-liga-nacional-ls1926097",
+ "tipo": "directo",
+ "enviado": "2026-12-09T17:28:54.810Z",
+ "inicio": "2026-12-09T17:28:54.810Z",
+ "partido": "Mixco – CSD Municipal",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.51,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.guatemala-liga-nacional",
+  "evento": "ls1926097",
+  "dia": "2026-12-09",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Deportivo Mixco vs Municipal",
+  "sinOferta": true
+ }
+}
