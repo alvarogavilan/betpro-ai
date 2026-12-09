@@ -71,3 +71,12 @@ Scripts: scripts/comite/mercados_9dic/.
   - Baloncesto, ganador que bajó >5 pts en 24 h, precio <0,40: +21,6 % (n 137, z 1,66).
 - Lectura: hándicap y totales de la línea principal están bien calibrados (desvío ≤3 pts); el único patrón ancho y repetido es el **empate infravalorado en fútbol** (previo y directo). Precios de prices-history = último/medio, no libro ejecutable: antes de dinero real, registro hacia delante del libro de órdenes del empate en directo.
 - Scripts: scripts/comite/polymarket_deportes/ (poly_datos.py, comite_poly.py); el workflow puede reutilizar los datos de un run con `reusar_run`.
+
+## NCAAF con viento (9/12/2026)
+
+11.279 partidos ESPN 2014-2026 con líneas; viento medido en 5.397 y previsto (archivo de previsiones) en 3.593 del examen a ciegas. Cuota -110.
+
+- Viento previsto → menos: ≥8 mph −2,7 % (n 1.150), ≥10 mph −1,9 % (n 651), ≥12 mph −2,7 % (n 317), ≥15 mph +7,7 % (n 102, z 0,82). La elegida (≥15) falla a ciegas.
+- Con línea alta (≥55) tampoco pasa.
+- Contraste «viento → más» pierde siempre (−6 % a −17 %), coherente con que el viento sí baja algo los puntos, pero la línea universitaria ya lo descuenta.
+- La regla NFL tal cual en universitario: −1,9 % a ciegas. **No aprueba nada.** La regla de viento se queda solo en NFL.
