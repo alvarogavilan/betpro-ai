@@ -41,3 +41,8 @@ Kaunitz «B365 vs media del mercado» fútbol (temprano y cierre) y tenis, steam
 Aviso de método: un cruce de nombres mal hecho en NCAAF dio una falsa «aprobada» (+30 %); cualquier cruce de nombres debe verificarse contra la fuente de resultados.
 Huecos sin datos gratis con cuotas: ambos marcan, córners/tarjetas, marcador exacto, descanso/final, goleadores, totales por equipo, otras líneas de goles; sets/juegos en tenis; 1.ª parte/cuartos NBA, F5 MLB, puck line NHL; snooker, balonmano, voleibol, golf, F1, boxeo, rugby union. Vía posible: datos históricos BASIC de Betfair (descarga del usuario) o registro propio hacia delante.
 Scripts: scripts/comite/mercados_9dic/.
+
+## Comité físico (tiempo del día y descanso) — 9/12/2026
+- Fútbol: 75.827 partidos con tiempo real (2012-2026, 22 ligas); tenis: 14.210 partidos ATP/WTA (2020-2026).
+- 304 familias (viento, rachas, lluvia, calor, frío, altitud, descanso corto × más/menos, favorito/no favorito): **ninguna pasa entreno + elegir**; aprobadas 0 (por azar ~0,4).
+- Conclusión: en fútbol y tenis el tiempo del día ya está en la cuota; el viento solo funciona en la NFL.
