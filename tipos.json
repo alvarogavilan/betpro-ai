@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 885,
+  "eventos": 902,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "greyhound_racing_race": {
-  "eventos": 849,
+  "eventos": 869,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "tennis_match": {
-  "eventos": 349,
+  "eventos": 354,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "horse_racing_race": {
-  "eventos": 499,
+  "eventos": 508,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "ice_hockey_match": {
-  "eventos": 34,
+  "eventos": 40,
   "registrado": true,
-  "ultimo": "2026-12-09T15:32:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "basketball_match": {
-  "eventos": 149,
+  "eventos": 164,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "football_match": {
-  "eventos": 261,
+  "eventos": 267,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "cricket_match": {
   "eventos": 117,
@@ -40,9 +40,9 @@
   "ultimo": "2026-12-09T14:52:06Z"
  },
  "csgo_match": {
-  "eventos": 20,
+  "eventos": 21,
   "registrado": true,
-  "ultimo": "2026-12-09T10:01:55Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "darts_match": {
   "eventos": 56,
@@ -55,23 +55,23 @@
   "ultimo": "2026-12-09T14:22:05Z"
  },
  "generic": {
-  "eventos": 25,
+  "eventos": 27,
   "registrado": false,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "snooker_match": {
-  "eventos": 48,
+  "eventos": 51,
   "registrado": true,
-  "ultimo": "2026-12-09T15:32:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "volleyball_match": {
-  "eventos": 23,
+  "eventos": 28,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  },
  "handball_match": {
-  "eventos": 12,
+  "eventos": 18,
   "registrado": true,
-  "ultimo": "2026-12-09T15:52:06Z"
+  "ultimo": "2026-12-09T16:02:06Z"
  }
 }
