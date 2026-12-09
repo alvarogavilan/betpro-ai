@@ -46,3 +46,9 @@ Scripts: scripts/comite/mercados_9dic/.
 - Fútbol: 75.827 partidos con tiempo real (2012-2026, 22 ligas); tenis: 14.210 partidos ATP/WTA (2020-2026).
 - 304 familias (viento, rachas, lluvia, calor, frío, altitud, descanso corto × más/menos, favorito/no favorito): **ninguna pasa entreno + elegir**; aprobadas 0 (por azar ~0,4).
 - Conclusión: en fútbol y tenis el tiempo del día ya está en la cuota; el viento solo funciona en la NFL.
+
+## Esports: todos los mercados de Polymarket (LoL, Dota 2, HoK) — 9/12/2026
+- 5.407 eventos (LoL 2.100, Dota 2 2.100, HoK 1.207; CS2/Valorant 0 por la consulta de la API), 195.815 precios mercado × momento.
+- Sin filtros salieron «aprobadas» con +90 % (pentakill, rampage, inhibidores): **falsas**, precios de 0,50 sin operaciones. Lección: exigir volumen y precio vivo.
+- Con filtros (volumen ≥ 2.000 $, precio que se mueve antes de la apuesta, mercado no cerrado): 23.198 filas, 2.465 variantes, 7 pasan entreno+elegir.
+- Pasan el examen ciego 2 (LoL ganador de serie en directo a los 60 min, favorito ≥0,75, n=95, +8,1 %, z=2,08; LoL total de mapas en directo a los 60 min, lado 2, n=226, +13,7 %, z=1,81), pero por azar se esperaban ~3,2 → **no se dan por buenas**; quedan en vigilancia en papel.
