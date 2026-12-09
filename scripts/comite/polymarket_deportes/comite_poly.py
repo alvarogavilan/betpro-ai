@@ -12,7 +12,7 @@ from collections import defaultdict, Counter
 
 TRAMOS = [0.03, 0.15, 0.30, 0.45, 0.55, 0.70, 0.85, 0.97]
 COSTE = 0.01
-TASA_FEE = float(os.environ.get('FEE_TASA', '0.02'))   # si el mercado tiene comisión pero no dice cuánta
+TASA_FEE = float(os.environ.get('FEE_TASA', '0.05'))   # si el mercado tiene comisión pero no trae feeSchedule
 N_MIN_TOTAL = 320
 
 
@@ -49,15 +49,14 @@ def precio_en(serie, t, viejo, tiempos=None):
 
 
 def tasa_fee(m):
+    """(tasa, exponente) de la comisión de taker. Polymarket cobra en deportes desde 2026 (feeType sports_fees_v3,
+    feeSchedule rate 0,05, exponente 1, solo taker). Se usa la versión prudente: comisión por acción = tasa × (p(1−p))^exp
+    (1,25 céntimos a p=0,5). Mercados sin feesEnabled: 0."""
     f = m.get('fee') or {}
-    activo = any(str(v).lower() in ('true', '1') for k, v in f.items() if 'enabled' in k.lower())
-    if not activo: return 0.0
-    for k in ('takerBaseFee', 'taker_base_fee', 'takerFee'):
-        try:
-            b = float(f.get(k) or 0)
-            if b > 0: return b / 10000
-        except Exception: pass
-    return TASA_FEE
+    if str(f.get('feesEnabled')).lower() not in ('true', '1'): return (0.0, 1.0)
+    sch = f.get('feeSchedule') or {}
+    try: return (float(sch.get('rate')), float(sch.get('exponent') or 1))
+    except Exception: return (TASA_FEE, 1.0)
 
 
 def apuestas(e):
@@ -89,7 +88,7 @@ def apuestas(e):
                 else:
                     if abs(p - 0.5) < 1e-9: continue
                     lado = 'favorito' if p > 0.5 else 'nofavorito'
-                c = p + COSTE + r * min(p, 1 - p)
+                c = p + COSTE + r[0] * (p * (1 - p)) ** r[1]
                 roi = (pago[i] - c) / c
                 out[(tipo, lado, tramo, mom)].append(roi)
                 if mom == 'previo' and p24 is not None:
@@ -115,7 +114,9 @@ def main(ruta):
             e = json.loads(linea)
             dep = e['deporte']; gr = grupo(dep)
             eventos[(gr, dep)] += 1
-            for m in e['mercados']: cuenta[(gr, tipo_de(e, m))] += 1
+            for m in e['mercados']:
+                cuenta[(gr, tipo_de(e, m))] += 1
+                if tasa_fee(m)[0] > 0: cuenta[('_con_comision', '-')] += 1
             for k, roi in apuestas(e).items():
                 for nivel in {f'liga:{dep}', f'grupo:{gr}', 'todos'}:
                     t, r = fam[(nivel,) + k]; t.append(e['inicio']); r.append(roi)

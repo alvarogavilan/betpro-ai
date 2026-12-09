@@ -17,6 +17,7 @@ CABECERAS = [{'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json
              {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'},
              {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)', 'Accept-Encoding': 'gzip'}]
 CAB = CABECERAS[0]
+BASICOS = {'moneyline', 'child_moneyline', 'spreads', 'totals', 'both_teams_to_score', 'draw', 'first_half_moneyline', 'first_half_spreads', 'first_half_totals'}
 ESPORTS = re.compile(r'^(cs2|csgo|counter|lol|league-of|dota|val|valorant|r6|rainbow|ow|owq|overwatch|cod|rl|rocket|mlbb|hok|pubg|apex|sc2|starcraft|kog|esports?|fortnite|smite|wild|fifa|efootball|nba2k|halo|marvel|deadlock|lol-wild)', re.I)
 
 
@@ -193,6 +194,7 @@ def listar(item):
         ini = ts(ev.get('startTime') or ev.get('startDate'))
         if not ini or ini < DESDE: continue
         ms = [x for x in map(mercado, ev.get('markets') or []) if x and max(x['final']) >= 0.99 or (x and x['final'] == [0.5, 0.5])]
+        ms = [m for m in ms if m['volumen'] >= VOL_MIN * (1 if m['tipo'] in BASICOS or not m['tipo'] else 4)]   # props: solo los de más dinero
         if not ms: continue
         ini = min([m['inicio'] for m in ms if m['inicio']] or [ini])
         res.append(dict(clase='partido', deporte=dep, serie=serie, id=ev.get('id'), titulo=ev.get('title'), inicio=ini, mercados=ms))
@@ -278,7 +280,7 @@ def precios(e):
 
 
 hechos = nm = 0
-with gzip.open(OUT, 'wt') as o, cf.ThreadPoolExecutor(int(os.environ.get('HILOS', '12'))) as ex:
+with gzip.open(OUT, 'wt') as o, cf.ThreadPoolExecutor(int(os.environ.get('HILOS', '24'))) as ex:
     for k, e in enumerate(ex.map(precios, eventos)):
         if e and e['mercados']:
             o.write(json.dumps(e, ensure_ascii=False, separators=(',', ':')) + '\n'); hechos += 1; nm += len(e['mercados'])
