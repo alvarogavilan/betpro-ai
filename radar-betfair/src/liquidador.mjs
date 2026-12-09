@@ -30,7 +30,7 @@ export const DIV_ESPN = { E0: 'eng.1', E1: 'eng.2', E2: 'eng.3', E3: 'eng.4', EC
 // ------------------------------------------------------------------ nombres
 const ALIAS = { man: 'manchester', utd: 'united', 'nott m': 'nottingham', nottm: 'nottingham', ath: 'athletic', sp: 'sporting', wolves: 'wolverhampton',
   qpr: 'queens park rangers', mgladbach: 'monchengladbach', "m gladbach": 'monchengladbach', psg: 'paris saint germain', inter: 'internazionale', fc: '', sd: '', cf: '', ac: '', afc: '', sc: '', ud: '', cd: '', rcd: '' };
-const tokens = (s) => normEq(s).split(' ').map((t) => (ALIAS[t] ?? t)).join(' ').split(' ').filter((t) => t.length >= 2);
+export const tokens = (s) => normEq(s).split(' ').map((t) => (ALIAS[t] ?? t)).join(' ').split(' ').filter((t) => t.length >= 2);
 /** Parecido de dos nombres de equipo (0-1): palabras iguales o una empieza por la otra (≥ 3 letras). */
 export function parecido(a, b) {
   const A = tokens(a), B = tokens(b); if (!A.length || !B.length) return 0;

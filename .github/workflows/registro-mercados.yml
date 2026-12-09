@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'fotos, resultados o diagnostico'
+        description: 'fotos, resultados o prueba (una foto sin guardar)'
         default: 'fotos'
 permissions:
   contents: write
   actions: write
 concurrency:
-  # el diagnóstico no espera al bucle (no guarda nada)
-  group: mercados-registro${{ inputs.modo == 'diagnostico' && '-diag' || '' }}
+  # la prueba no espera al bucle (no guarda nada)
+  group: mercados-registro${{ inputs.modo == 'prueba' && '-prueba' || '' }}
   cancel-in-progress: false
 jobs:
   registro:
@@ -24,16 +24,19 @@ jobs:
         with: { sparse-checkout: "scripts/comite/registro_mercados\nradar-betfair/src" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Diagnóstico de la API (no guarda nada)
-        if: inputs.modo == 'diagnostico'
-        run: node scripts/comite/registro_mercados/smarkets_registro.mjs reg diagnostico
+      - name: Prueba (una foto de todo lo de ≤ 80 min y otra de ≤ 20 min, sin guardar nada)
+        if: inputs.modo == 'prueba'
+        run: |
+          node scripts/comite/registro_mercados/smarkets_registro.mjs prueba fotos 80
+          node scripts/comite/registro_mercados/smarkets_registro.mjs prueba fotos 20
+          cat prueba/tipos.json
       - name: Traer el registro (rama mercados-registro)
-        if: inputs.modo != 'diagnostico'
+        if: inputs.modo != 'prueba'
         run: |
           git clone -q --depth 3 --branch mercados-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
             || { mkdir reg && cd reg && git init -q -b mercados-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
       - name: Registrar en bucle (~5 h 40 min; vuelta cada 10 min, todo lo de ≤ 80 min cada 30 min; resultados y cierre de los picks una vez al día)
-        if: inputs.modo != 'diagnostico'
+        if: inputs.modo != 'prueba'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

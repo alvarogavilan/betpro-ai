@@ -1,0 +1,21 @@
+name: Comité del registro de mercados (Smarkets)
+# Cada lunes examina el registro propio de Smarkets (rama mercados-registro): deporte × mercado × lado × tramo de cuota ×
+# favorito, con la cuota back de cierre menos el 2 % de comisión, y la prueba ENTRENO 50 % → ELEGIR 25 % → CIEGAS 25 %.
+# Mientras no haya datos, dice cuántas apuestas faltan por familia. El informe sale en el log.
+on:
+  schedule:
+    - cron: '13 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/registro_mercados }
+      - name: Traer el registro (rama mercados-registro)
+        run: git clone -q --depth 1 --branch mercados-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg || mkdir -p reg
+      - name: Informe del comité
+        run: python3 scripts/comite/registro_mercados/comite_registro.py reg --top 40
