@@ -19,6 +19,7 @@ N_MIN = (100, 40, 80)
 Z_MIN = (1.0, 1.0, 1.65)
 TASA = 0.07
 C_ORDEN = 100
+VOL_PRE = 10   # contratos negociados en las 24 h anteriores al momento (dato conocido en ese momento)
 
 
 def comision(c, mult=1.0):
@@ -71,6 +72,8 @@ def apuestas(filas, usar_ask=False):
             q = r.get(mom)
             if not q or q.get('p') is None:
                 continue
+            if q.get('vol_hasta') is not None and q['vol_hasta'] < VOL_PRE:
+                continue   # sin trades en las 24 h previas: precio poco fiable
             for lado_si in (True, False):
                 if usar_ask:
                     if lado_si:
