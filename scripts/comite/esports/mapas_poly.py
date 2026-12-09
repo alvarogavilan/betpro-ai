@@ -14,7 +14,7 @@ def get(url, n=5):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if i == 0: print('HTTP', e.code, url[:120], flush=True)
-            if e.code in (400, 404, 422): return None
+            if e.code in (400, 404, 406, 422): return None
             time.sleep(2 * 2 ** i)
         except Exception:
             time.sleep(2 * 2 ** i)
@@ -32,11 +32,23 @@ for sp in sports:
         for x in str(sp['series']).split(','): SER[x.strip()] = str(sp['sport'])
 print('series de esports en /sports:', SER, flush=True)
 SERIES = {v + '_' + k: k for k, v in SER.items()} or SERIES
+# Polymarket devolvió 406 a la consulta ordenada (dic 2026): se prueban variantes y se queda la primera que responde
+PLANTILLAS = ['{API}/events?series_id={serie}&closed=true&limit=100&offset={off}&order=startDate&ascending=false',
+              '{API}/events?series_id={serie}&closed=true&limit=100&offset={off}',
+              '{API}/events?series_id={serie}&limit=100&offset={off}',
+              '{API}/events/pagination?series_id={serie}&closed=true&limit=100&offset={off}',
+              '{API}/markets?series_id={serie}&closed=true&limit=100&offset={off}']
 eventos = []
 for juego, serie in SERIES.items():
     n = 0
     for off in range(0, 100000, 100):
-        evs = get(f'{API}/events?series_id={serie}&closed=true&limit=100&offset={off}&order=startDate&ascending=false')
+        evs = None
+        for plantilla in PLANTILLAS:
+            evs = get(plantilla.format(API=API, serie=serie, off=off), n=2)
+            if isinstance(evs, dict): evs = evs.get('data') or evs.get('events')
+            if evs:
+                if PLANTILLAS[0] != plantilla: PLANTILLAS.remove(plantilla); PLANTILLAS.insert(0, plantilla); print('consulta que funciona:', plantilla, flush=True)
+                break
         if not evs: break
         viejos = 0
         for ev in evs:
@@ -53,7 +65,7 @@ for juego, serie in SERIES.items():
             if not ms or not ini: continue
             if ini < DESDE: viejos += 1; continue
             eventos.append(dict(juego=juego, id=ev.get('id'), titulo=ev.get('title'), inicio=ini, mercados=ms)); n += 1
-        if viejos >= len(evs) * 0.9: break
+        if viejos >= len(evs) * 0.9 and 'order=' in PLANTILLAS[0]: break
     print(juego, n, 'eventos', flush=True)
 tipos = {}
 for e in eventos:
