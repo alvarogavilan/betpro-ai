@@ -7,6 +7,7 @@ Uso: python3 -I ncaaf_viento.py <dir hist_espn_ncaaf> <cfb_line_odds.csv.gz> <sa
 import sys, os, glob, gzip, json, math, time, urllib.request, urllib.parse
 import numpy as np, pandas as pd
 H, L, OUT = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
+T0 = time.time(); PRESUPUESTO = float(os.environ.get('PRESUPUESTO_MIN', 1e9)) * 60   # al pasarlo se guarda lo hecho y se sigue en otra vuelta
 def get(u, n=4):
     for i in range(n):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'betpro-comite/1.0'}), timeout=90))
@@ -55,6 +56,7 @@ WF = os.path.join(OUT, 'viento.json'); W = json.load(open(WF)) if os.path.exists
 med = {}
 for (la, lo, te), g in P[P.temp <= 2021].groupby([P.lat.round(2), P.lon.round(2), 'temp']):
     k = f'{la},{lo},{te}'
+    if all(str(x) in W for x in g.gid): continue
     if k not in med:
         d = get(f'https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,T2M,PRECTOTCORR&community=RE&latitude={la}&longitude={lo}'
                 f'&start={te}0801&end={te + 1}0131&format=JSON&time-standard=UTC')
@@ -69,6 +71,9 @@ print('viento medido', sum(1 for v in W.values() if v['f'] == 'medido'), flush=T
 fc, n = {}, 0
 for (lat, lon, te), g in P[P.temp >= 2022].groupby(['lat', 'lon', 'temp']):
     if all(str(x) in W for x in g.gid): continue
+    if time.time() - T0 > PRESUPUESTO:
+        json.dump(W, open(WF, 'w')); open(os.path.join(OUT, 'INCOMPLETO'), 'w').write('1')
+        print('INCOMPLETO: presupuesto de tiempo agotado; viento guardado', len(W), '· se sigue en otra vuelta', flush=True); sys.exit(0)
     d = get(f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={te}-08-01&end_date={min(f"{te + 1}-01-31", time.strftime("%Y-%m-%d"))}'
             '&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,precipitation&wind_speed_unit=mph&timezone=UTC')
     if d and 'hourly' in d:
@@ -79,6 +84,7 @@ for (lat, lon, te), g in P[P.temp >= 2022].groupby(['lat', 'lon', 'temp']):
             W[str(r.gid)] = {'v': d['hourly']['wind_speed_10m'][i], 'r': d['hourly']['wind_gusts_10m'][i], 'tc': d['hourly']['temperature_2m'][i], 'll': d['hourly']['precipitation'][i], 'f': 'previsto'}
     n += 1; time.sleep(1.0)
     if n % 100 == 0: print('previsto: estadios-temporada', n, '· partidos', sum(1 for v in W.values() if v['f'] == 'previsto'), flush=True); json.dump(W, open(WF, 'w'))
+json.dump(W, open(WF, 'w'))
 print('viento previsto', sum(1 for v in W.values() if v['f'] == 'previsto'), flush=True)
 json.dump(W, open(WF, 'w'))
 P['viento'] = P.gid.map(lambda g: (W.get(str(g)) or {}).get('v')); P['tc'] = P.gid.map(lambda g: (W.get(str(g)) or {}).get('tc'))
