@@ -1,0 +1,25 @@
+{
+ "id": "dir-ita.2-401899501",
+ "tipo": "directo",
+ "enviado": "2026-12-09T19:27:53.142Z",
+ "inicio": "2026-12-09T19:27:53.142Z",
+ "partido": "Palermo – Cremonese",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.49,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ita.2",
+  "evento": "401899501",
+  "dia": "2026-12-09",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Palermo vs Cremonese",
+  "cuota": 1.99,
+  "cuotaNeta": 1.97,
+  "importe": 59,
+  "cuotaMenos": 1.91,
+  "cuotaMenosNeta": 1.89
+ }
+}
