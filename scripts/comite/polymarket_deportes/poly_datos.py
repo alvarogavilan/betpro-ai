@@ -7,7 +7,7 @@ Gratis y sin clave. Empieza con un SONDEO que imprime el código HTTP de cada va
 Uso: python3 poly_datos.py <salida.jsonl.gz> [desde AAAA-MM-DD]   (env MINUTOS = minutos máximos, por defecto 270)"""
 import sys, os, json, gzip, re, time, random, urllib.request, urllib.error, urllib.parse, concurrent.futures as cf, threading
 from datetime import datetime
-API, CLOB = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
+API = os.environ.get('POLY_API', 'https://gamma-api.polymarket.com'); CLOB = os.environ.get('POLY_CLOB', 'https://clob.polymarket.com')
 OUT = sys.argv[1]
 DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2024-01-01') + 'T00:00:00+00:00').timestamp()
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '270'))
