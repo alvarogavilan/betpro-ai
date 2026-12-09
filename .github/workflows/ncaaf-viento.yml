@@ -1,12 +1,15 @@
 name: NCAAF viento (prueba del especialista NFL en universitario)
+# El viento previsto se descarga despacio (una petición por estadio y temporada): se guarda en la caché de Actions
+# y, si no da tiempo, el job se relanza solo y sigue donde lo dejó.
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
 jobs:
   ncaaf:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,9 +23,29 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q pandas numpy
+      - uses: actions/cache/restore@v4
+        with:
+          path: salida/viento.json
+          key: ncaaf-viento-${{ github.run_id }}
+          restore-keys: ncaaf-viento-
       - run: curl -sfL -m 120 -o lineas.csv.gz https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/betting/csv/cfb_line_odds.csv.gz && ls -la lineas.csv.gz
       - name: Prueba
-        run: python3 -I scripts/comite/ncaaf/ncaaf_viento.py viva/historico/hist_espn_ncaaf lineas.csv.gz salida 2>&1 | tee salida_log.txt
+        env:
+          PRESUPUESTO_MIN: '270'
+        run: |
+          mkdir -p salida; ls -la salida || true
+          python3 -I scripts/comite/ncaaf/ncaaf_viento.py viva/historico/hist_espn_ncaaf lineas.csv.gz salida 2>&1 | tee salida_log.txt
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: salida/viento.json
+          key: ncaaf-viento-${{ github.run_id }}
+      - name: Seguir en otra vuelta si no dio tiempo
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f salida/INCOMPLETO ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/ncaaf-viento.yml/dispatches -f ref=main && echo "relanzado"; fi
       - if: always()
         run: mkdir -p salida && cp salida_log.txt salida/ || true
       - uses: actions/upload-artifact@v4
@@ -30,3 +53,4 @@ jobs:
         with:
           name: ncaaf
           path: salida/
+          overwrite: true
