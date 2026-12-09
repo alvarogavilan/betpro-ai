@@ -1,0 +1,43 @@
+name: Kalshi · comité a ciegas de mercados deportivos
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'completo (descarga todo) o sonda (prueba rápida de la API)'
+        required: false
+        default: 'completo'
+      presupuesto_min:
+        description: 'minutos máximos de descarga de velas'
+        required: false
+        default: '255'
+permissions:
+  contents: read
+concurrency:
+  group: kalshi-comite
+  cancel-in-progress: false
+jobs:
+  comite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Prueba de la lógica del comité con datos sintéticos
+        run: python3 -I scripts/comite/kalshi/comite_kalshi.py --sintetico
+      - name: Descarga de mercados liquidados de Kalshi
+        env:
+          PRESUPUESTO_MIN: ${{ github.event.inputs.presupuesto_min || '255' }}
+        run: |
+          if [ "${{ github.event.inputs.modo }}" = "sonda" ]; then EXTRA=--sonda; else EXTRA=; fi
+          python3 -I scripts/comite/kalshi/kalshi_datos.py "$RUNNER_TEMP/kalshi" $EXTRA
+      - name: Comité (informe en el log)
+        if: always()
+        run: python3 -I scripts/comite/kalshi/comite_kalshi.py "$RUNNER_TEMP/kalshi/kalshi_mercados.jsonl.gz" "$RUNNER_TEMP/kalshi/informe_comite.md"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kalshi-comite
+          path: ${{ runner.temp }}/kalshi/
+          if-no-files-found: warn
+          retention-days: 14
