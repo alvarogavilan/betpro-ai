@@ -143,6 +143,12 @@ buenas.sort(key=lambda b: (not b[3], b[0] != 'keyset', b[0] != 'offset_orden', b
 NOMBRE, PLANTILLA, ICAB, KEYSET = buenas[0]
 CAB = CABECERAS[ICAB]
 print(f'CONSULTA ELEGIDA: {NOMBRE} · {PLANTILLA} · cabecera {ICAB} · keyset {KEYSET}\n', flush=True)
+if os.environ.get('SOLO_SONDEO') == '1':
+    evs, _ = lista(get(PLANTILLA.format(API=API, s=prueba, off=0)))
+    ms = [m for e in evs for m in e.get('markets') or []]
+    print('primera página:', len(evs), 'eventos ·', len(ms), 'mercados · tipos', dict(__import__('collections').Counter(m.get('sportsMarketType') for m in ms)), flush=True)
+    if ms: print('claves de un mercado:', sorted(ms[0])[:80], flush=True); print('campos fee:', {k: ms[0][k] for k in ms[0] if 'fee' in k.lower()}, flush=True)
+    sys.exit(0)
 
 
 def eventos_serie(serie):
