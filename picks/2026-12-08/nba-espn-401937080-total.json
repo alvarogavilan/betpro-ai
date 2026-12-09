@@ -14,5 +14,15 @@
   "mercado": "total",
   "lado": "OVER",
   "linea": 220.5
+ },
+ "cierre_sm": 2.16,
+ "clv_sm": -0.1343,
+ "sm": {
+  "evento": "San Antonio Spurs at Memphis Grizzlies",
+  "inicio": "2026-12-09T02:30:00Z",
+  "mercado": "Over/under 220.5 (including overtime)",
+  "contrato": "Over 220.5 points",
+  "foto": "2026-12-09T02:21:44.962Z",
+  "faltan": 8
  }
 }
