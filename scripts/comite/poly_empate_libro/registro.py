@@ -28,7 +28,7 @@ HORIZONTE = (-150 * 60, 100 * 60)   # partidos con inicio entre hace 2,5 h y den
 ESPORTS = re.compile(r'^(cs2|csgo|counter|lol|league-of|dota|val|valorant|r6|rainbow|ow|owq|overwatch|cod|rl|rocket|mlbb|hok|pubg|apex|sc2|starcraft|kog|esports?|fortnite|smite|wild|fifa|efootball|nba2k|halo|marvel|deadlock)', re.I)
 NO_FUTBOL = re.compile(r'nba|wnba|ncaab|cbb|bkn|basket|euroleague|acb|bbl|kbl|nbl|cba|wcbb|nfl|ncaaf|cfb|cfl|ufl|xfl|mlb|kbo|npb|baseball|wbc|'
                        r'nhl|khl|shl|hockey|ahl|liiga|atp|wta|tennis|itf|challenger|ufc|mma|box|pfl|bellator|^f1|formula|nascar|indy|motogp|'
-                       r'golf|pga|liv|lpga|cric|ipl|t20|odi|test|psl|cpl|rugby|nrl|six|afl|^del$', re.I)
+                       r'golf|pga|liv|lpga|cri|ipl|t20|odi|test|psl|cpl|rugby|nrl|six|afl|^del$', re.I)
 
 
 def http(url, n=4):
@@ -110,6 +110,7 @@ def partido(ev, serie, liga):
         elif t in ('moneyline', 'child_moneyline', ''): gan.append(d)
     if not emp or len(gan) != 2: return None
     tit = str(ev.get('title') or '')
+    if re.search(r"\btest\b|cricket|\bt20\b|\bodi\b", tit, re.I): return None   # críquet (también tiene «draw»)
     eq = [norm(x) for x in re.split(r'\s+vs\.?\s+', tit, flags=re.I)]
     loc = vis = None
     if len(eq) == 2:
@@ -247,6 +248,7 @@ def main():
     reg, modo = sys.argv[1], sys.argv[2]
     os.makedirs(reg, exist_ok=True)
     cat = cargar(f'{reg}/partidos.json', {})
+    cat = {k: v for k, v in cat.items() if k.startswith('_') or not re.search(r"\btest\b|cricket", v.get('titulo', ''), re.I)}
     if modo == 'prueba':
         cat = catalogo({}, forzar=True)
         fotos(reg, cat, prueba=True); return
