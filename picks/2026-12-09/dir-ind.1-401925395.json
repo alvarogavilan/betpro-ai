@@ -1,0 +1,21 @@
+{
+ "id": "dir-ind.1-401925395",
+ "tipo": "directo",
+ "enviado": "2026-12-09T11:57:07.737Z",
+ "inicio": "2026-12-09T11:57:07.737Z",
+ "partido": "Odisha FC – FC GOA",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.29,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ind.1",
+  "evento": "401925395",
+  "dia": "2026-12-09",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Odisha FC vs FC Goa",
+  "sinMercado": true
+ }
+}
