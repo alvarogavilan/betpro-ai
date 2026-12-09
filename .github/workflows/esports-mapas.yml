@@ -5,17 +5,35 @@ on:
       desde:
         description: 'Desde (AAAA-MM-DD)'
         default: '2025-06-01'
+      reusar_run:
+        description: 'Id de un run anterior: reutiliza sus datos y solo repite el comité'
+        default: ''
+      vol_min:
+        description: 'Volumen mínimo del mercado (USD)'
+        default: '2000'
 permissions:
   contents: read
+  actions: read
 jobs:
   descarga:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p salida && python3 scripts/comite/esports/mapas_poly.py salida/esports_mapas.jsonl.gz "${{ inputs.desde }}"
+      - if: ${{ inputs.reusar_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: esports-mapas
+          path: salida
+          run-id: ${{ inputs.reusar_run }}
+          github-token: ${{ github.token }}
+      - if: ${{ inputs.reusar_run == '' }}
+        run: mkdir -p salida && python3 scripts/comite/esports/mapas_poly.py salida/esports_mapas.jsonl.gz "${{ inputs.desde }}"
       - run: python3 scripts/comite/esports/comite_mapas.py salida/esports_mapas.jsonl.gz | tee salida/comite_mapas.txt
+        env:
+          VOL_MIN: ${{ inputs.vol_min }}
       - uses: actions/upload-artifact@v4
         with:
           name: esports-mapas
           path: salida/
+          overwrite: true
