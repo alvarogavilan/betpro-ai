@@ -7,7 +7,7 @@
  "seleccion": "Más de 220,5 puntos",
  "cuota": 1.87,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "home": "Memphis Grizzlies",
   "away": "San Antonio Spurs",
@@ -24,5 +24,9 @@
   "contrato": "Over 220.5 points",
   "foto": "2026-12-09T02:21:44.962Z",
   "faltan": 8
- }
+ },
+ "marcador": "91-109",
+ "detalle": "200 puntos",
+ "liquidado": "2026-12-09T05:29:30.199Z",
+ "avisado": "2026-12-09T05:29:30.199Z"
 }
