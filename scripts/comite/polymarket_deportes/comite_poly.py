@@ -14,7 +14,9 @@ TRAMOS = [0.03, 0.15, 0.30, 0.45, 0.55, 0.70, 0.85, 0.97]
 COSTE = 0.01
 TASA_FEE = float(os.environ.get('FEE_TASA', '0.05'))   # si el mercado tiene comisión pero no trae feeSchedule
 N_MIN_TOTAL = 320
-VOL_MIN = float(os.environ.get('VOL_MIN', '2000'))
+VOL_MIN = float(os.environ.get('VOL_MIN', '10000'))   # 2.000 $ no bastó: los mercados de 2-10 k$ dan precios fantasma
+CON_LINEA = ('spreads', 'totals', 'first_half_spreads', 'first_half_totals', 'soccer_team_totals', 'team_totals')
+CALIB = defaultdict(lambda: [0, 0.0, 0.0])   # (tipo, tramo del lado 0) -> n, suma precio, suma gana
 SOSPECHA = 0.30   # ROI a ciegas >30 %: casi siempre precio no ejecutable (lección de Kalshi/esports)
 
 
@@ -64,9 +66,23 @@ def tasa_fee(m):
 def apuestas(e):
     """Genera (familia sin nivel, roi) para un evento."""
     out = defaultdict(list)
+    # solo la línea principal de hándicaps y totales (la de precio más cercano a 0,5 una hora antes): las líneas
+    # alternativas de Polymarket apenas se negocian y su «precio» es un punto medio sin libro detrás
+    principal = {}
+    for m in e['mercados']:
+        t = tipo_de(e, m)
+        if t not in CON_LINEA or not m.get('serie') or e['clase'] == 'futuro': continue
+        pr = precio_en(m['serie'], -60, 240)
+        if pr is None: continue
+        k = (t, m.get('grupo') if 'team' in t else '')
+        if k not in principal or abs(pr - 0.5) < principal[k][0]: principal[k] = (abs(pr - 0.5), m.get('id') or id(m))
     for m in e['mercados']:
         serie, g = m.get('serie') or [], m['final']
         if not serie or float(m.get('volumen') or 0) < VOL_MIN: continue
+        t_ = tipo_de(e, m)
+        if t_ in CON_LINEA and e['clase'] != 'futuro':
+            k = (t_, m.get('grupo') if 'team' in t_ else '')
+            if k not in principal or principal[k][1] != (m.get('id') or id(m)): continue
         if max(g) >= 0.99: pago = [1.0 if x >= 0.99 else 0.0 for x in g]
         elif abs(g[0] - 0.5) < 0.02 and abs(g[1] - 0.5) < 0.02: pago = [0.5, 0.5]
         else: continue
@@ -85,9 +101,12 @@ def apuestas(e):
                 # el mercado sigue abierto en el momento de apostar (cierre al menos 5 min después)
                 if m.get('cierre') and m['cierre'] < e['inicio'] + 60 * t + 300: continue
                 # el precio se ha movido antes de apostar (si no, es un «último precio» viejo de un mercado sin vida)
-                lo, hi = bisect.bisect_left(tiempos, t - 60 if t > 0 else -1440), bisect.bisect_right(tiempos, t)
+                # previo: ≥6 precios distintos en las 6 h anteriores; directo: ≥4 distintos en los 30 min anteriores
+                lo, hi = bisect.bisect_left(tiempos, t - 30 if t > 0 else -360), bisect.bisect_right(tiempos, t)
                 ventana = [x[1] for x in serie[lo:hi]]
-                if len(set(ventana)) < (3 if t > 0 else 2): continue
+                if len(set(ventana)) < (4 if t > 0 else 6): continue
+            if mom == 'previo':
+                c_ = CALIB[(tipo, int(p0 * 10))]; c_[0] += 1; c_[1] += p0; c_[2] += pago[0]
             for i in (0, 1):
                 p = p0 if i == 0 else 1 - p0
                 if not (TRAMOS[0] <= p <= TRAMOS[-1]): continue
@@ -160,6 +179,9 @@ def main(ruta):
     for x in sorted(rob, key=lambda x: -min(x[1][2], x[2][2], x[3][2]))[:20]: print(' ', nom(x[0]), '|', fmt(x[1]), '|', fmt(x[2]), '|', fmt(x[3]))
     print('\n=== 10 MEJORES A CIEGAS SIN FILTRO (solo informativo: elegirlas así sería trampa) ===')
     for x in sorted([x for x in res if x[3][0] >= 80], key=lambda x: -x[3][2])[:10]: print(' ', nom(x[0]), '|', fmt(x[1]), '|', fmt(x[2]), '| CIEGO', fmt(x[3]))
+    print('\n=== CALIBRACIÓN PREVIA (lado 0, mercados que pasan los filtros): precio medio vs frecuencia real ===')
+    for (tp, b), (n, sp, sg) in sorted(CALIB.items()):
+        if n >= 200: print(f'  {tp:24s} {b/10:.1f}-{(b+1)/10:.1f} n {n:6d} precio {sp/n:.3f} real {sg/n:.3f} dif {100*(sg-sp)/n:+5.1f} pts')
     print('\n=== RESUMEN POR TIPO Y MOMENTO (nivel todos, todos los lados y tramos juntos; ROI medio por apuesta) ===')
     agg = defaultdict(list)
     for (nivel, tipo, lado, tramo, mom), (t, r) in fam.items():
