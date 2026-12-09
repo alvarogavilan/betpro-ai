@@ -39,9 +39,21 @@ PLANTILLAS = ['{API}/events?series_id={serie}&closed=true&limit=100&offset={off}
               '{API}/events?series_id={serie}&limit=100&offset={off}',
               '{API}/events/pagination?series_id={serie}&closed=true&limit=100&offset={off}',
               '{API}/markets?series_id={serie}&closed=true&limit=100&offset={off}']
-eventos = []
-for juego, serie in SERIES.items():
-    n = 0
+def paginas(serie):
+    # keyset con cursor: sin el tope de offset (422 a partir de 2100)
+    cur, vistos, k = None, set(), 0
+    while True:
+        u = f'{API}/events/keyset?series_id={serie}&closed=true&limit=100&order=startDate&ascending=false' + (f'&after_cursor={cur}' if cur else '')
+        r = get(u, n=3)
+        evs = (r or {}).get('events') if isinstance(r, dict) else None
+        if not evs: break
+        nuevos = [e for e in evs if e.get('id') not in vistos]
+        if not nuevos: break
+        vistos.update(e.get('id') for e in nuevos); k += 1
+        yield nuevos
+        cur = r.get('next_cursor')
+        if not cur: break
+    if k: return
     for off in range(0, 100000, 100):
         evs = None
         for plantilla in PLANTILLAS:
@@ -50,7 +62,12 @@ for juego, serie in SERIES.items():
             if evs:
                 if PLANTILLAS[0] != plantilla: PLANTILLAS.remove(plantilla); PLANTILLAS.insert(0, plantilla); print('consulta que funciona:', plantilla, flush=True)
                 break
-        if not evs: break
+        if not evs: return
+        yield evs
+eventos = []
+for juego, serie in SERIES.items():
+    n = 0
+    for evs in paginas(serie):
         viejos = 0
         for ev in evs:
             ms = []
@@ -66,8 +83,11 @@ for juego, serie in SERIES.items():
             if not ms or not ini: continue
             if ini < DESDE: viejos += 1; continue
             eventos.append(dict(juego=juego, id=ev.get('id'), titulo=ev.get('title'), inicio=ini, mercados=ms)); n += 1
-        if viejos >= len(evs) * 0.9 and 'order=' in PLANTILLAS[0]: break
+        if viejos >= len(evs) * 0.9: break
     print(juego, n, 'eventos', flush=True)
+    if n == 0:
+        info = get(f'{API}/series/{serie}', n=1)
+        if isinstance(info, dict): print('  serie', serie, info.get('title'), '· eventos en la serie:', len(info.get('events') or []), flush=True)
 tipos = {}
 for e in eventos:
     for m in e['mercados']: tipos[m['tipo']] = tipos.get(m['tipo'], 0) + 1
