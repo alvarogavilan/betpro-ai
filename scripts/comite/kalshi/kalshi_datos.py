@@ -29,9 +29,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'kalshi_out'
 SONDA = '--sonda' in sys.argv
 T0 = time.time()
 PRESUPUESTO = float(os.environ.get('PRESUPUESTO_MIN', '260')) * 60
-VOL_MIN = float(os.environ.get('VOL_MIN', '100'))
-RPS = float(os.environ.get('RPS', '12'))
-HILOS = int(os.environ.get('HILOS', '8'))
+VOL_MIN = float(os.environ.get('VOL_MIN', '1'))   # solo quita mercados sin ningún trade (el volumen total depende del resultado: no filtrar más aquí)
+RPS = float(os.environ.get('RPS', '9'))
+HILOS = int(os.environ.get('HILOS', '6'))
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -163,6 +163,14 @@ def deporte_de(serie):
 
 
 def tipo_de(serie_t, serie_tit, m):
+    t = tipo_base(serie_t, serie_tit, m)
+    s = (serie_t or '').upper()
+    if t in ('ganador', 'spread', 'total', 'total_equipo') and re.search(r'1H|2H|1Q|2Q|3Q|4Q|F5|1P|2P|3P|HALF|QUARTER|PERIOD|INNING|SET\d|1ST|FIRST5', s):
+        t += '_parcial'
+    return t
+
+
+def tipo_base(serie_t, serie_tit, m):
     s = (serie_t or '').upper() + ' ' + re.sub(r'[^A-Z0-9 ]', '', (serie_tit or '').upper())
     mt = ((m.get('title') or '') + ' ' + (m.get('yes_sub_title') or '')).lower()
     if 'SPREAD' in s or 'wins by' in mt or 'spread' in mt:
@@ -222,7 +230,7 @@ def bajar_serie(s):
     st = s['ticker']
     filas = []
     for path, params in (('/markets', {'series_ticker': st, 'status': 'settled', 'mve_filter': 'exclude', 'limit': 1000}),
-                         ('/historical/markets', {'series_ticker': st, 'mve_filter': 'exclude', 'limit': 1000})):
+                         ('/historical/markets', {'series_ticker': st, 'limit': 1000})):
         for m in paginar(path, params, 'markets', max_pag=3 if SONDA else 100000):
             if m.get('mve_collection_ticker'):
                 continue
@@ -271,11 +279,11 @@ for s, n in top_series:
 inicio = {}
 t_ms = time.time()
 lim = 500
-prim = get('/milestones', {'category': 'Sports', 'limit': lim, 'minimum_start_date': '2021-01-01T00:00:00Z'})
+prim = get('/milestones', {'category': 'Sports', 'limit': lim, 'minimum_start_date': '2023-06-01T00:00:00Z'})
 if prim is None:
     lim = 100
 cnt = 0
-for ms in paginar('/milestones', {'category': 'Sports', 'limit': lim, 'minimum_start_date': '2021-01-01T00:00:00Z'},
+for ms in paginar('/milestones', {'category': 'Sports', 'limit': lim, 'minimum_start_date': '2023-06-01T00:00:00Z'},
                   'milestones', max_pag=2 if SONDA else 100000):
     cnt += 1
     if SONDA and cnt <= 2:
@@ -291,14 +299,51 @@ for ms in paginar('/milestones', {'category': 'Sports', 'limit': lim, 'minimum_s
         break
 log('Milestones leídos:', cnt, '| eventos con hora de inicio:', len(inicio))
 
+# hora de inicio codificada en el ticker del evento: SERIE-26NOV171430... = 17-nov-2026 14:30 hora de Nueva York
+try:
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo('America/New_York')
+except Exception:
+    NY = None
+MESES = {m: i + 1 for i, m in enumerate(['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'])}
+_ht = {}
+
+
+def hora_ticker(e):
+    if e in _ht:
+        return _ht[e]
+    v = None
+    m = re.search(r'-(\d{2})([A-Z]{3})(\d{2})(\d{4})', e or '')
+    if m and m.group(2) in MESES:
+        try:
+            hh, mi = int(m.group(4)[:2]), int(m.group(4)[2:])
+            dt = datetime(2000 + int(m.group(1)), MESES[m.group(2)], int(m.group(3)), hh, mi,
+                          tzinfo=NY or timezone.utc)
+            v = dt.timestamp() + (0 if NY else 5 * 3600)
+        except Exception:
+            v = None
+    _ht[e] = v
+    return v
+
+
+# comprobación: hora del ticker frente al milestone
+dif = [(hora_ticker(e) - inicio[e][0]) / 3600 for e in inicio if hora_ticker(e)]
+if dif:
+    dif.sort()
+    log(f'Hora del ticker − milestone: n {len(dif)} · mediana {dif[len(dif) // 2]:+.2f} h · p10 {dif[len(dif) // 10]:+.2f} · '
+        f'p90 {dif[9 * len(dif) // 10]:+.2f} · |dif| ≤ 0,25 h: {sum(abs(x) <= 0.25 for x in dif) / len(dif):.0%}')
+ej = [e for e in {r['event_ticker'] for r in list(mercados.values())[:20000]} if hora_ticker(e)][:3]
+log('Ejemplos de hora en ticker:', [(e, datetime.fromtimestamp(hora_ticker(e), timezone.utc).isoformat()) for e in ej])
+
 # desfase expected_expiration − inicio por deporte (calibración)
 desf = defaultdict(list)
 for r in mercados.values():
     e = r['event_ticker']
-    if e in inicio and r['tipo'] != 'futuro':
+    st0 = inicio[e][0] if e in inicio else hora_ticker(e)
+    if st0 and r['tipo'] != 'futuro':
         x = ts(r.get('expected_expiration_time'))
         if x:
-            desf[r['sport']].append((x - inicio[e][0]) / 3600)
+            desf[r['sport']].append((x - st0) / 3600)
 DESF = {}
 for dep, v in desf.items():
     v = [x for x in v if -2 < x < 48]
@@ -316,6 +361,8 @@ for r in mercados.values():
     e = r['event_ticker']
     if e in inicio:
         r['start'], r['start_src'] = inicio[e][0], 'milestone'
+    elif hora_ticker(e):
+        r['start'], r['start_src'] = hora_ticker(e), 'ticker'
     else:
         x = ts(r.get('expected_expiration_time'))
         o, c = ts(r.get('open_time')), ts(r.get('close_time'))
