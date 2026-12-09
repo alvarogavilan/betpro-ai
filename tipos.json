@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 937,
+  "eventos": 945,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "greyhound_racing_race": {
-  "eventos": 898,
+  "eventos": 902,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "tennis_match": {
-  "eventos": 363,
+  "eventos": 365,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "horse_racing_race": {
-  "eventos": 521,
+  "eventos": 524,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "ice_hockey_match": {
   "eventos": 52,
@@ -25,14 +25,14 @@
   "ultimo": "2026-12-09T16:22:06Z"
  },
  "basketball_match": {
-  "eventos": 182,
+  "eventos": 196,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "football_match": {
-  "eventos": 277,
+  "eventos": 283,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "cricket_match": {
   "eventos": 117,
@@ -40,9 +40,9 @@
   "ultimo": "2026-12-09T14:52:06Z"
  },
  "csgo_match": {
-  "eventos": 22,
+  "eventos": 23,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "darts_match": {
   "eventos": 56,
@@ -55,23 +55,23 @@
   "ultimo": "2026-12-09T14:22:05Z"
  },
  "generic": {
-  "eventos": 29,
+  "eventos": 31,
   "registrado": false,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "snooker_match": {
-  "eventos": 54,
+  "eventos": 55,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "volleyball_match": {
-  "eventos": 36,
+  "eventos": 39,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  },
  "handball_match": {
-  "eventos": 26,
+  "eventos": 31,
   "registrado": true,
-  "ultimo": "2026-12-09T16:32:06Z"
+  "ultimo": "2026-12-09T16:42:06Z"
  }
 }
