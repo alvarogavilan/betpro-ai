@@ -11,7 +11,7 @@ API = os.environ.get('POLY_API', 'https://gamma-api.polymarket.com'); CLOB = os.
 OUT = sys.argv[1]
 DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2024-01-01') + 'T00:00:00+00:00').timestamp()
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '270'))
-VOL_MIN = float(os.environ.get('VOL_MIN', '500'))   # mercados sin dinero no tienen precio ejecutable
+VOL_MIN = float(os.environ.get('VOL_MIN', '2000'))   # mercados sin dinero no tienen precio ejecutable
 # dic-2026: gamma responde 406 {"error":"gzip_required"} a /events y /events/keyset con limit>50 si no se pide gzip
 CABECERAS = [{'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'},
              {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'},
@@ -265,24 +265,37 @@ lock = threading.Lock()
 
 
 def precios(e):
-    if time.time() > LIMITE: return None
+    """Devuelve la línea JSON del evento con sus series; no guarda nada en memoria (el run anterior murió sin memoria)."""
+    if time.time() > LIMITE: return None, 0
     ini = int(e['inicio'])
-    ms = [m for m in e['mercados'] if m['volumen'] >= VOL_MIN]
-    for m in ms:
+    ms = []
+    for m in e['mercados']:
+        if m['volumen'] < VOL_MIN: continue
         if e['clase'] == 'futuro':
             q = f"{CLOB}/prices-history?market={m['tok']}&startTs={ini - 60 * 86400}&endTs={ini}&fidelity=720"
         else:
             q = f"{CLOB}/prices-history?market={m['tok']}&startTs={ini - 86400}&endTs={ini + 8 * 3600}&fidelity=5"
         h = get(q, n=4)
-        m['serie'] = [[round((int(x['t']) - ini) / 60), round(float(x['p']), 4)] for x in sorted((h or {}).get('history', []), key=lambda x: x['t'])]
-    e['mercados'] = [m for m in ms if m.get('serie')]
-    return e
+        serie = [[round((int(x['t']) - ini) / 60), round(float(x['p']), 4)] for x in sorted((h or {}).get('history', []), key=lambda x: x['t'])]
+        if serie: ms.append(dict(m, serie=serie))
+    if not ms: return None, 0
+    return json.dumps(dict(e, mercados=ms), ensure_ascii=False, separators=(',', ':')), len(ms)
+
+
+def rss_mb():
+    try:
+        import resource; return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+    except Exception: return -1
 
 
 hechos = nm = 0
+TOTAL = len(eventos)
 with gzip.open(OUT, 'wt') as o, cf.ThreadPoolExecutor(int(os.environ.get('HILOS', '24'))) as ex:
-    for k, e in enumerate(ex.map(precios, eventos)):
-        if e and e['mercados']:
-            o.write(json.dumps(e, ensure_ascii=False, separators=(',', ':')) + '\n'); hechos += 1; nm += len(e['mercados'])
-        if k % 2000 == 0: print('precios', k, '/', len(eventos), '· con precio', hechos, '· mercados', nm, '· min', round((time.time() - T0) / 60), flush=True)
-print(f'hecho {OUT}: {hechos} eventos con precio de {len(eventos)} ({nm} mercados) · {"CORTADO por tiempo" if time.time() > LIMITE else "completo"}', flush=True)
+    for ini_lote in range(0, TOTAL, 1000):
+        if time.time() > LIMITE: break
+        lote = eventos[ini_lote:ini_lote + 1000]
+        for linea, k in ex.map(precios, lote):
+            if linea: o.write(linea + '\n'); hechos += 1; nm += k
+        for i in range(ini_lote, min(TOTAL, ini_lote + 1000)): eventos[i] = None   # liberar memoria
+        print('precios', ini_lote + len(lote), '/', TOTAL, '· con precio', hechos, '· mercados', nm, '· min', round((time.time() - T0) / 60), '· MB', rss_mb(), flush=True)
+print(f'hecho {OUT}: {hechos} eventos con precio de {TOTAL} ({nm} mercados) · {"CORTADO por tiempo" if time.time() > LIMITE else "completo"}', flush=True)
