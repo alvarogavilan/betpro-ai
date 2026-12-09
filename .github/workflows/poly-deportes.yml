@@ -11,6 +11,19 @@ on:
 permissions:
   contents: read
 jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sondeo de consultas (código HTTP de cada variante)
+        env:
+          SOLO_SONDEO: '1'
+          PYTHONUNBUFFERED: '1'
+        run: mkdir -p salida && python scripts/comite/polymarket_deportes/poly_datos.py salida/sondeo.jsonl.gz
   comite:
     runs-on: ubuntu-latest
     timeout-minutes: 350
