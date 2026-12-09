@@ -58,3 +58,16 @@ Scripts: scripts/comite/mercados_9dic/.
 - Antes del partido, todos los tramos de precio pierden tras comisión (de −23 % en 0,02-0,10 a −1 % en 0,90-0,98): sesgo favorito/no favorito clásico, sin hueco.
 - Con el «último precio» salen 39 «aprobadas», todas a mitad de partido y del lado «no» (props): **falsas**. Con el precio real al que se podía comprar (ask de la vela) + comisión: **0 aprobadas** (solo 4 pasan entreno+elegir).
 - Conclusión: en Kalshi no hay ventaja ejecutable con reglas simples. Lección: en directo, probar siempre con el ask real, nunca con el último precio.
+
+## Polymarket: todos los deportes salvo esports (9/12/2026, workflow poly-deportes)
+- Consulta que funciona: gamma exige `Accept-Encoding: gzip` en /events y /events/keyset con limit>50 (sin ella: 406 `{"error":"gzip_required"}`). Con gzip funcionan `/events?series_id=X&closed=true&limit=100&offset=N&order=startDate&ascending=false` y `/events/keyset?series_id=X&closed=true&limit=100&order=startDate&ascending=false` (+ `&after_cursor=<next_cursor>`). Sin gzip solo responden `limit=50` y `/events/pagination`. Arreglo de mapas_poly.py: añadir esa cabecera y descomprimir.
+- Comisión: Polymarket cobra en deportes (`feesEnabled`, `sports_fees_v3`, rate 0,05, exponente 1, solo taker): el 77 % de los mercados con precio la tienen. Coste usado: precio + 1 céntimo + 0,05·p(1−p).
+- Datos (desde 2024, volumen ≥2.000 $): 101.080 eventos y 294.051 mercados con precios de −24 h a +8 h. Fútbol 165k, baloncesto 43k (NBA, NCAAB), tenis 34k (ATP, WTA, ITF), MLB 23k, fútbol americano 17k, NHL 8k, UFC/boxeo 1,6k, cricket 1k, golf 0,5k. F1 sin eventos; futuros sin serie de precios (prices-history no devolvió la ventana de 60 días).
+- 1.ª pasada (todas las líneas): 54 familias con ROI ciego >30 % → precios fantasma de líneas alternativas, marcador exacto y «partido completado» a 0,50. Descartada.
+- Pasada válida (solo línea principal, volumen ≥10.000 $, precio vivo antes de apostar, mercado abierto): 896 familias; 38 pasan entreno+elegir (por azar ~23); 10 aprueban (5 distintas; por azar ~1,9) y 10 sospechosas (ROI ciego >30 %, casi todas ITF).
+  - Empate en directo (fútbol): «sí» 0,30-0,45 a +60 min ciego +11,9 % (n 685, z 2,36); 0,30-0,45 a +30 min +17,0 % (n 475, z 2,66); 0,15-0,30 a +60 min +28,4 % (n 513, z 3,42). Coherente con la calibración previa (empate a 0,25 sale el 35 %, n 234).
+  - Marcador exacto «no» 0,70-0,85 a +30 min: +16,9 % (n 90, z 4,61).
+  - No favorito 0,15-0,30 previo (todos los deportes): +24,8 % (n 662, z 3,29), arrastrado por ITF (sospechoso).
+  - Baloncesto, ganador que bajó >5 pts en 24 h, precio <0,40: +21,6 % (n 137, z 1,66).
+- Lectura: hándicap y totales de la línea principal están bien calibrados (desvío ≤3 pts); el único patrón ancho y repetido es el **empate infravalorado en fútbol** (previo y directo). Precios de prices-history = último/medio, no libro ejecutable: antes de dinero real, registro hacia delante del libro de órdenes del empate en directo.
+- Scripts: scripts/comite/polymarket_deportes/ (poly_datos.py, comite_poly.py); el workflow puede reutilizar los datos de un run con `reusar_run`.
