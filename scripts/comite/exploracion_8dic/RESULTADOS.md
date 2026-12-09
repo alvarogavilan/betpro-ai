@@ -80,3 +80,10 @@ Scripts: scripts/comite/mercados_9dic/.
 - Con línea alta (≥55) tampoco pasa.
 - Contraste «viento → más» pierde siempre (−6 % a −17 %), coherente con que el viento sí baja algo los puntos, pero la línea universitaria ya lo descuenta.
 - La regla NFL tal cual en universitario: −1,9 % a ciegas. **No aprueba nada.** La regla de viento se queda solo en NFL.
+
+## Esports Polymarket con historial completo (9/12/2026)
+
+Paginación keyset (sin el tope de 2.100) y gzip: 29.840 partidos (CS2 13.948, LoL 3.634, Dota 2 3.645, Valorant 3.093, R6 1.211, HoK 1.207, MLBB 1.057, OW 663, SC2 573, CoD 396, RL 413). Mercados: ganador de mapa, hándicap de mapas y rondas, totales de rondas y kills, par/impar, primera sangre, props de LoL/Dota.
+
+- 6.333 familias; aprueban 2 (Dota 2 totales no favorito previo; CS2 hándicap de mapas no favorito previo) y por azar se esperaban ~8,2. **Ninguna ventaja.**
+- Las 2 reglas de LoL en directo al minuto 60 que pasaron con 5.407 partidos ya no pasan: eran azar.
