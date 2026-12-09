@@ -1,0 +1,34 @@
+name: Polymarket deportes (comité de todos los mercados, sin esports)
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde (AAAA-MM-DD)'
+        default: '2024-01-01'
+      minutos:
+        description: 'Minutos máximos de descarga'
+        default: '270'
+permissions:
+  contents: read
+jobs:
+  comite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descarga (sondeo de consultas + eventos + precios)
+        env:
+          MINUTOS: ${{ inputs.minutos || '270' }}
+          PYTHONUNBUFFERED: '1'
+        run: mkdir -p salida && python scripts/comite/polymarket_deportes/poly_datos.py salida/poly_deportes.jsonl.gz "${{ inputs.desde || '2024-01-01' }}"
+      - name: Comité
+        if: always()
+        run: test -s salida/poly_deportes.jsonl.gz && python scripts/comite/polymarket_deportes/comite_poly.py salida/poly_deportes.jsonl.gz | tee salida/comite_poly.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: poly-deportes
+          path: salida/
