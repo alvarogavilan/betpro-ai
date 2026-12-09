@@ -1,4 +1,4 @@
-name: Registro de todos los mercados (Smarkets, fútbol)
+name: Registro de todos los mercados (Smarkets, todos los deportes)
 on:
   schedule:
     - cron: '7 */3 * * *'
@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'fotos o resultados'
+        description: 'fotos, resultados o diagnostico'
         default: 'fotos'
 permissions:
   contents: write
   actions: write
 concurrency:
-  group: mercados-registro
+  # el diagnóstico no espera al bucle (no guarda nada)
+  group: mercados-registro${{ inputs.modo == 'diagnostico' && '-diag' || '' }}
   cancel-in-progress: false
 jobs:
   registro:
@@ -20,30 +21,41 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: scripts/comite/registro_mercados }
+        with: { sparse-checkout: "scripts/comite/registro_mercados\nradar-betfair/src" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Diagnóstico de la API (no guarda nada)
+        if: inputs.modo == 'diagnostico'
+        run: node scripts/comite/registro_mercados/smarkets_registro.mjs reg diagnostico
       - name: Traer el registro (rama mercados-registro)
+        if: inputs.modo != 'diagnostico'
         run: |
           git clone -q --depth 3 --branch mercados-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
             || { mkdir reg && cd reg && git init -q -b mercados-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
-      - name: Registrar en bucle (~5 h 40 min, foto cada 30 min; resultados una vez al día)
+      - name: Registrar en bucle (~5 h 40 min; vuelta cada 10 min, todo lo de ≤ 80 min cada 30 min; resultados y cierre de los picks una vez al día)
+        if: inputs.modo != 'diagnostico'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com" && cd ..
           guardar() { ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "registro $(date -u +%FT%H:%M)")
             for i in 1 2 3; do git push -q origin HEAD:mercados-registro && break; git pull -q --rebase origin mercados-registro || true; sleep 5; done ) || true; }
-          if [ "${{ inputs.modo }}" = "resultados" ]; then node scripts/comite/registro_mercados/smarkets_registro.mjs reg resultados; guardar; exit 0; fi
-          FIN=$(( $(date +%s) + 340*60 ))
+          # precio de cierre de Smarkets para los picks enviados (rama registro-picks): cierre_sm y clv_sm
+          cierre() { rm -rf picks && git clone -q --depth 30 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" picks \
+            && node radar-betfair/src/cierre-smarkets.mjs picks reg || echo "cierre de los picks falló esta vez"; }
+          if [ "${{ inputs.modo }}" = "resultados" ]; then node scripts/comite/registro_mercados/smarkets_registro.mjs reg resultados; guardar; cierre; exit 0; fi
+          FIN=$(( $(date +%s) + 340*60 )); V=0
           while [ $(date +%s) -lt $FIN ]; do
             T0=$(date +%s)
             DIA=$(date -u +%F)
-            if [ $(date -u +%H) -ge 5 ] && [ ! -f "reg/.res_$DIA" ] && ! grep -qs "$DIA" reg/ultimo_resultados.txt; then
+            if [ $(date -u +%H) -ge 5 ] && ! grep -qs "$DIA" reg/ultimo_resultados.txt; then
               node scripts/comite/registro_mercados/smarkets_registro.mjs reg resultados && echo "$DIA" > reg/ultimo_resultados.txt || true
+              guardar; cierre
             fi
-            node scripts/comite/registro_mercados/smarkets_registro.mjs reg fotos || echo "fotos falló esta vuelta"
-            guardar
-            ESP=$(( 1800 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
+            # cada 30 min todo lo que empieza en ≤ 80 min; en las vueltas intermedias solo lo de ≤ 20 min (foto de cierre)
+            if [ $((V % 3)) -eq 0 ]; then VENT=80; else VENT=20; fi
+            node scripts/comite/registro_mercados/smarkets_registro.mjs reg fotos $VENT || echo "fotos falló esta vuelta"
+            guardar; V=$((V + 1))
+            ESP=$(( 600 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
           done
           gh api -X POST repos/${{ github.repository }}/actions/workflows/registro-mercados.yml/dispatches -f ref=main || true
