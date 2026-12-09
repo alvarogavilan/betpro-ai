@@ -7,7 +7,7 @@ on:
         default: '2024-01-01'
       minutos:
         description: 'Minutos máximos de descarga'
-        default: '270'
+        default: '240'
       solo_sondeo:
         description: 'Solo el sondeo de consultas (sin descarga ni comité)'
         default: 'no'
@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
       - name: Descarga (sondeo de consultas + eventos + precios)
         env:
-          MINUTOS: ${{ inputs.minutos || '270' }}
+          MINUTOS: ${{ inputs.minutos || '240' }}
           PYTHONUNBUFFERED: '1'
         run: mkdir -p salida && python scripts/comite/polymarket_deportes/poly_datos.py salida/poly_deportes.jsonl.gz "${{ inputs.desde || '2024-01-01' }}"
       - name: Comité

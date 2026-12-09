@@ -14,6 +14,8 @@ TRAMOS = [0.03, 0.15, 0.30, 0.45, 0.55, 0.70, 0.85, 0.97]
 COSTE = 0.01
 TASA_FEE = float(os.environ.get('FEE_TASA', '0.05'))   # si el mercado tiene comisión pero no trae feeSchedule
 N_MIN_TOTAL = 320
+VOL_MIN = float(os.environ.get('VOL_MIN', '2000'))
+SOSPECHA = 0.30   # ROI a ciegas >30 %: casi siempre precio no ejecutable (lección de Kalshi/esports)
 
 
 def grupo(dep):
@@ -64,7 +66,7 @@ def apuestas(e):
     out = defaultdict(list)
     for m in e['mercados']:
         serie, g = m.get('serie') or [], m['final']
-        if not serie: continue
+        if not serie or float(m.get('volumen') or 0) < VOL_MIN: continue
         if max(g) >= 0.99: pago = [1.0 if x >= 0.99 else 0.0 for x in g]
         elif abs(g[0] - 0.5) < 0.02 and abs(g[1] - 0.5) < 0.02: pago = [0.5, 0.5]
         else: continue
@@ -79,6 +81,13 @@ def apuestas(e):
         for mom, t, viejo in momentos:
             p0 = precio_en(serie, t, viejo, tiempos)
             if p0 is None: continue
+            if e['clase'] != 'futuro':
+                # el mercado sigue abierto en el momento de apostar (cierre al menos 5 min después)
+                if m.get('cierre') and m['cierre'] < e['inicio'] + 60 * t + 300: continue
+                # el precio se ha movido antes de apostar (si no, es un «último precio» viejo de un mercado sin vida)
+                lo, hi = bisect.bisect_left(tiempos, t - 60 if t > 0 else -1440), bisect.bisect_right(tiempos, t)
+                ventana = [x[1] for x in serie[lo:hi]]
+                if len(set(ventana)) < (3 if t > 0 else 2): continue
             for i in (0, 1):
                 p = p0 if i == 0 else 1 - p0
                 if not (TRAMOS[0] <= p <= TRAMOS[-1]): continue
@@ -131,7 +140,7 @@ def main(ruta):
         a, b = n // 2, n // 2 + n // 4
         tr, ch, bl = estad(v[:a]), estad(v[a:b]), estad(v[b:])
         pasa = tr[0] >= 100 and tr[2] > 1 and ch[0] >= 40 and ch[2] > 1
-        aprueba = pasa and bl[1] > 0 and bl[2] > 1.65 and bl[0] >= 80
+        aprueba = pasa and bl[1] > 0 and bl[2] > 1.65 and bl[0] >= 80 and bl[1] <= SOSPECHA
         res.append((k, tr, ch, bl, pasa, aprueba))
     nf = len(res); cand = [x for x in res if x[4]]; apr = [x for x in res if x[5]]
     fmt = lambda s: f'n {s[0]:5d} ROI {100*s[1]:+6.1f}% z {s[2]:+5.2f}'
@@ -139,9 +148,12 @@ def main(ruta):
     print(f'\n=== FAMILIAS ===\nfamilias con n≥{N_MIN_TOTAL}: {nf}')
     print(f'pasan ENTRENO+ELEGIR: {len(cand)} (por azar ~{nf * 0.1587 ** 2:.1f})')
     print(f'APRUEBAN el examen a ciegas: {len(apr)} (por azar ~{len(cand) * 0.05:.2f} de las candidatas; ~{nf * 0.1587 ** 2 * 0.05:.2f} del total)')
+    sos = [x for x in res if x[4] and x[3][1] > SOSPECHA and x[3][2] > 1.65 and x[3][0] >= 80]
+    print(f'SOSPECHOSAS (pasarían pero con ROI a ciegas >{100*SOSPECHA:.0f} %, no se aprueban): {len(sos)}')
+    for x in sos: print('  SOSPECHOSA', nom(x[0]), '| entreno', fmt(x[1]), '| elegir', fmt(x[2]), '| CIEGO', fmt(x[3]))
     for x in apr: print('  APRUEBA', nom(x[0]), '| entreno', fmt(x[1]), '| elegir', fmt(x[2]), '| CIEGO', fmt(x[3]))
     print('\n=== 10 MEJORES A CIEGAS ENTRE LAS CANDIDATAS (pasaron entreno+elegir) ===')
-    for x in sorted(cand, key=lambda x: -x[3][2])[:10]: print(' ', nom(x[0]), '| entreno', fmt(x[1]), '| elegir', fmt(x[2]), '| CIEGO', fmt(x[3]), '| APRUEBA' if x[5] else '')
+    for x in sorted(cand, key=lambda x: -x[3][2])[:10]: print(' ', nom(x[0]), '| entreno', fmt(x[1]), '| elegir', fmt(x[2]), '| CIEGO', fmt(x[3]), '| APRUEBA' if x[5] else ('| SOSPECHOSA' if x[3][1] > SOSPECHA else ''))
     print('\n=== PATRONES ROBUSTOS (ROI>0 en los tres tramos, sin exigir z; informativo) ===')
     rob = [x for x in res if x[1][1] > 0 and x[2][1] > 0 and x[3][1] > 0]
     print('número:', len(rob), f'(por azar ~{nf * 0.125:.0f} si el ROI real fuera 0; menos con coste)')
