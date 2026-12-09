@@ -52,3 +52,9 @@ Scripts: scripts/comite/mercados_9dic/.
 - Sin filtros salieron «aprobadas» con +90 % (pentakill, rampage, inhibidores): **falsas**, precios de 0,50 sin operaciones. Lección: exigir volumen y precio vivo.
 - Con filtros (volumen ≥ 2.000 $, precio que se mueve antes de la apuesta, mercado no cerrado): 23.198 filas, 2.465 variantes, 7 pasan entreno+elegir.
 - Pasan el examen ciego 2 (LoL ganador de serie en directo a los 60 min, favorito ≥0,75, n=95, +8,1 %, z=2,08; LoL total de mapas en directo a los 60 min, lado 2, n=226, +13,7 %, z=1,81), pero por azar se esperaban ~3,2 → **no se dan por buenas**; quedan en vigilancia en papel.
+
+## Kalshi: todos los mercados deportivos (9/12/2026, workflow kalshi-comite, run 48197331632)
+- 3.970.511 mercados liquidados (MLB, NFL, NBA, NHL, NCAA, fútbol, tenis, golf, UFC, esports…; ganador, spread, totales, props de jugador, parciales); 1.277.624 con velas de precio.
+- Antes del partido, todos los tramos de precio pierden tras comisión (de −23 % en 0,02-0,10 a −1 % en 0,90-0,98): sesgo favorito/no favorito clásico, sin hueco.
+- Con el «último precio» salen 39 «aprobadas», todas a mitad de partido y del lado «no» (props): **falsas**. Con el precio real al que se podía comprar (ask de la vela) + comisión: **0 aprobadas** (solo 4 pasan entreno+elegir).
+- Conclusión: en Kalshi no hay ventaja ejecutable con reglas simples. Lección: en directo, probar siempre con el ask real, nunca con el último precio.
