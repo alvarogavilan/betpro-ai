@@ -1,22 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-09 18:08 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-09 19:04 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 54 | 27 | 26 | 6550 € | +581,50 € | 8,9 % |
-| directo | 50 | 26 | 23 | 6300 € | +738,00 € | 11,7 % |
+| **Total** | 55 | 27 | 27 | 6700 € | +431,50 € | 6,4 % |
+| directo | 51 | 26 | 24 | 6450 € | +588,00 € | 9,1 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 2 | 0 | 2 | 100 € | −100,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 54 | 27 | 26 | 6550 € | +581,50 € | 8,9 % |
+| 2026-12 | 55 | 27 | 27 | 6700 € | +431,50 € | 6,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 | directo | El Zamalek – Al Masry | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-09 | directo | Mixco – CSD Municipal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |
 | 2026-12-09 | directo | Odisha FC – FC GOA | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,29 | 150 € | ↩️ 1-3 al descanso | 0,00 € |
 | 2026-12-08 | directo | Bayern Munich – Slavia Prague | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,17 | 150 € | ✅ 1-3 al descanso | +175,50 € |
