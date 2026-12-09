@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.51,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.guatemala-liga-nacional",
   "evento": "ls1926097",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Deportivo Mixco vs Municipal",
   "sinOferta": true
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 9', 18', 44') · aviso en el min 25",
+ "liquidado": "2026-12-09T18:08:53.394Z",
+ "avisado": "2026-12-09T18:08:53.394Z"
 }
