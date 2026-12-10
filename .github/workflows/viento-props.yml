@@ -1,0 +1,23 @@
+name: Viento → menos en props NFL/NCAAF (Kalshi y Polymarket)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'sonda, historico (descarga+comité, informe en el log) o registro (bucle hacia delante)'
+        default: 'sonda'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: viento-props-${{ inputs.modo || 'registro' }}
+  cancel-in-progress: false
+jobs:
+  trabajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/viento_props }
+      - name: Sonda de mercados
+        if: inputs.modo == 'sonda'
+        run: python3 -I scripts/comite/viento_props/sonda.py
