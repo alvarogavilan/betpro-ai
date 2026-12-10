@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 2022,
+  "eventos": 2043,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "greyhound_racing_race": {
-  "eventos": 1632,
+  "eventos": 1668,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "tennis_match": {
-  "eventos": 733,
+  "eventos": 740,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "horse_racing_race": {
-  "eventos": 976,
+  "eventos": 984,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "ice_hockey_match": {
   "eventos": 141,
@@ -25,24 +25,24 @@
   "ultimo": "2026-12-10T02:55:22Z"
  },
  "basketball_match": {
-  "eventos": 640,
+  "eventos": 642,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "football_match": {
-  "eventos": 491,
+  "eventos": 496,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "cricket_match": {
-  "eventos": 166,
+  "eventos": 167,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "csgo_match": {
-  "eventos": 36,
+  "eventos": 37,
   "registrado": true,
-  "ultimo": "2026-12-10T08:55:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "darts_match": {
   "eventos": 56,
@@ -50,14 +50,14 @@
   "ultimo": "2026-12-09T13:12:05Z"
  },
  "dota_2_match": {
-  "eventos": 15,
+  "eventos": 16,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "generic": {
-  "eventos": 47,
+  "eventos": 48,
   "registrado": false,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "snooker_match": {
   "eventos": 125,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-09T23:25:21Z"
  },
  "handball_match": {
-  "eventos": 99,
+  "eventos": 100,
   "registrado": true,
-  "ultimo": "2026-12-10T10:35:37Z"
+  "ultimo": "2026-12-10T10:45:48Z"
  },
  "current_affairs": {
   "eventos": 5,
