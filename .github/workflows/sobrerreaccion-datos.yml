@@ -1,0 +1,28 @@
+# Descarga las páginas de temporada del archivo de cuotas de sportsbookreviewsonline (NBA, NHL, NFL, NCAAF; tablas HTML)
+# y las sube a la release biblioteca-datos como sbr__html.zip (comité de sobrerreacción, scripts/comite/sobrerreaccion).
+name: sobrerreaccion-datos
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/sobrerreaccion-datos]
+permissions:
+  contents: write
+jobs:
+  sbr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Descargar páginas de temporada
+        run: |
+          mkdir -p sbr_html; S=https://www.sportsbookreviewsonline.com; B=$S/scoresoddsarchives; A='Mozilla/5.0 (X11; Linux x86_64)'
+          for p in nba/nbaoddsarchives.htm nhl/nhloddsarchives.htm nfl/nfloddsarchives.htm ncaafootball/ncaafootballoddsarchives.htm; do
+            curl -sL -m 60 -A "$A" "$B/$p" | grep -oiE 'href="/scoresoddsarchives/[a-z-]+-odds-[0-9-]+"' | sed 's/href="//; s/"$//' >> paginas.txt
+          done
+          sort -u paginas.txt > p.txt; wc -l p.txt; cat p.txt
+          while read -r u; do f="sbr_html/$(basename "$u").html"; curl -sfL -m 120 -A "$A" -o "$f" "$S$u" && echo "ok $u $(wc -c < "$f")" || { rm -f "$f"; echo "NO $u"; }; sleep 1; done < p.txt
+      - name: Subir a la release
+        run: |
+          zip -qr sbr__html.zip sbr_html; ls -la sbr__html.zip
+          gh release upload biblioteca-datos sbr__html.zip -R "${{ github.repository }}" --clobber
