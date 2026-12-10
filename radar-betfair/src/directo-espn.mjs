@@ -112,18 +112,25 @@ export function confirmados(cands, vistos, ahora = Date.now(), espera = Number(p
  *  1 + (q − 1)/(1 − comisión). Comisión de Betfair España: 5 % por defecto (COMISION_BETFAIR para cambiarla). */
 export const COMISION_BETFAIR = () => Number(process.env.COMISION_BETFAIR || 0.05);
 export const cuotaBetfair = (q) => Math.ceil((1 + (q - 1) / (1 - COMISION_BETFAIR())) * 100) / 100;
+/** Tolerancia (10/12/2026): la cuota mínima ya lleva colchón (≈ +4 % en ligas europeas, +5 % en las de ESPN, +3 % en LiveScore),
+ *  así que un poco por debajo la apuesta sigue teniendo valor. Hasta un 1,5 % por debajo → importe entero (p. ej. 2,02 con mínima 2,05);
+ *  del 1,5 % al 3 % por debajo → medio importe; más abajo, no. */
+export const cuotaMedio = (q) => Math.ceil(q * 0.985 * 100) / 100;
+export const cuotaAceptable = (q) => Math.ceil(q * 0.97 * 100) / 100;
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
-  const bajo = p.smarkets?.cuota && p.smarkets.cuota < q;
+  const qa = cuotaAceptable(q), qm = cuotaMedio(q), sm = p.smarkets?.cuota;
+  const bajo = sm && sm < qa;
   return (enPausa('P1T_2GOLES') ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b>. El vigilante ha visto que este método pierde con los resultados reales; se sigue midiendo y vuelve solo cuando mejore.\n' : '') +
-    (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(p.smarkets.cuota)} y hace falta ≥ ${c2(q)}. A ${c2(p.smarkets.cuota)} pierde dinero aunque a veces salga.\n` : '') +
+    (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(sm)} y hace falta ≥ ${c2(qa)}. Por debajo de ${c2(qa)} la ventaja desaparece.\n` : '') +
     `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
-    `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
-    `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(q))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
+    `Entra si paga <b>≥ ${c2(qm)}</b> · Importe <b>${eur(stakeDirecto(b))}</b> (ideal ≥ ${c2(q)})\n` +
+    `Entre ${c2(qa)} y ${c2(qm)} también vale, con <b>medio importe</b> (${eur(stakeDirecto(b) / 2)}): la ventaja es menor pero sigue siendo positiva.\n` +
+    `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(qm))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
     (String(p.liga).startsWith('ls.') ? `Liga menor: si Bet365 no la tiene en directo, mírala en Betfair; si no está en ninguna, déjala.\n` : '') +
-    (p.smarkets?.cuota ? `📈 Precio de mercado ahora (exchange Smarkets, solo de referencia): <b>${c2(p.smarkets.cuota)}</b>${p.smarkets.cuota >= q ? ' ✅ por encima de la mínima: es fácil que Bet365/Betfair la paguen' : ' ⚠️ por debajo de la mínima: probablemente no se pueda'}.\n` : '') +
-    `Si ya paga menos o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
+    (p.smarkets?.cuota ? `📈 Precio de mercado ahora (exchange Smarkets, solo de referencia): <b>${c2(p.smarkets.cuota)}</b>${sm >= qm ? ' ✅ vale: es fácil que Bet365/Betfair la paguen' : sm >= qa ? ' 🟡 un poco por debajo de la ideal: se puede con medio importe' : ' ⚠️ por debajo de la aceptable: probablemente no se pueda'}.\n` : '') +
+    `Si paga menos de ${c2(qa)} o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
     fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('') +
     (Math.abs(p.gl - p.gv) === 2 ? '\n🔎 Va 2-0: el 3.er gol llega más que con 1-1 (59,6 % frente a 53,5 % en 2024-26); la cuota mínima ya lo tiene en cuenta.'
       : '\n🔎 Va 1-1: el 3.er gol llega menos que con 2-0 (53,5 % frente a 59,6 % en 2024-26); por eso se pide algo más de cuota.');
