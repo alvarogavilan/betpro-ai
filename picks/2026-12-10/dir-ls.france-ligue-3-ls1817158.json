@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.france-ligue-3-ls1817158",
+ "tipo": "directo",
+ "enviado": "2026-12-10T20:10:37.607Z",
+ "inicio": "2026-12-10T20:10:37.607Z",
+ "partido": "Orleans – Caen",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.51,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.france-ligue-3",
+  "evento": "ls1817158",
+  "dia": "2026-12-10",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Orleans vs SM Caen",
+  "cuota": 2.12,
+  "cuotaNeta": 2.1,
+  "importe": 51,
+  "cuotaMenos": 1.8,
+  "cuotaMenosNeta": 1.78
+ }
+}
