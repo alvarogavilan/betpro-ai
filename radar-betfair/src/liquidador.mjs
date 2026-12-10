@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leer, guardar, sincronizar, diaMadrid, horaMadrid } from './registro.mjs';
 import { registro as regEspn } from './recolector.mjs';
+import { veredictoLab } from './laboratorio-directo.mjs';
 import { golesLS } from './livescore.mjs';
 import { API as POLY, partido as partidoPoly, normEq } from './esports.mjs';
 import { enviarTelegram, trocear } from './envio.mjs';
@@ -131,6 +132,21 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     if (!g?.descanso) return null;
     return veredictoDirecto(g.descanso, g.goles.map((x) => ({ min: x.min })), R, r);
   }
+  if (r.tipo === 'directo_lab') {
+    let ev = null;
+    for (const d of [Date.parse(R.dia), Date.parse(R.dia) - 86400000, Date.parse(R.dia) + 86400000]) {
+      try { ev = ((await json(fetchFn, `${ESPN}/soccer/${R.liga}/scoreboard?dates=${ymd(d)}`)).events || []).find((e) => String(e.id) === R.evento); } catch {}
+      if (ev) break;
+    }
+    if (!ev) return null;
+    const st = ev.competitions?.[0]?.status || ev.status, x = regEspn(ev, 'futbol', R.liga);
+    if (R.mercado === 'ht') {
+      if (!(terminado(ev) || Number(st?.period) >= 2 || /half/i.test(st?.type?.name || '')) || !x?.descanso) return null;
+      return veredictoLab(R, null, x.descanso);
+    }
+    if (!terminado(ev)) return null;
+    return veredictoLab(R, goles(ev), null);
+  }
   if (r.tipo === 'directo') {
     let ev = null;
     // el día guardado es UTC y ESPN agrupa por fecha local de América: un partido de las 00:26 UTC del 6 está en el 5
@@ -247,11 +263,12 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   // un mensaje por pick; cada uno se guarda en cuanto llega (si Telegram falla a mitad, los que faltan se reintentan sin repetir los ya enviados)
   const avisados = [];
   for (const r of nuevos) {
+    if (r.tipo === 'directo_lab') { guardar(r); continue; }   // laboratorio en papel: se liquida sin mensaje
     if (!(await enviar(textoResultado(r)))) { log('liquidador: Telegram no respondió; se reintentará'); break; }
     r.avisado = ahora.toISOString(); guardar(r); avisados.push(r);
   }
   if (avisados.length) log(`liquidador: ${avisados.length} resultados enviados`);
-  if (avisados.length < nuevos.length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
+  if (avisados.length < nuevos.filter((r) => r.tipo !== 'directo_lab').length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
   // resumen del día: a partir de las 23:45, o de madrugada si el de ayer no salió
   let resumen = false;
   const hoy = diaMadrid(ahora), min = horaMadrid(ahora);

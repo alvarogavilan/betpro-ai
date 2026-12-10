@@ -1,0 +1,42 @@
+partidos 101968 · con previa (1X2 + Más/Menos 2,5) 38166
+
+=== CALIBRACIÓN fuera de muestra · A con previa · ajuste < 2025-07-01 (28449 partidos) · prueba ≥ (9717) ===
+  2h0.5   n  39398 prob. media 0.626 real 0.647 dif +2.0 pts · log-loss 0.6110
+  2h1.5   n  59162 prob. media 0.373 real 0.385 dif +1.1 pts · log-loss 0.5873
+  2h2.5   n  61702 prob. media 0.190 real 0.184 dif -0.6 pts · log-loss 0.4005
+  btts    n  90477 prob. media 0.401 real 0.414 dif +1.3 pts · log-loss 0.6092
+  ft0.5   n  38839 prob. media 0.792 real 0.802 dif +1.0 pts · log-loss 0.4361
+  ft1.5   n  74015 prob. media 0.616 real 0.629 dif +1.4 pts · log-loss 0.5552
+  ft2.5   n  94698 prob. media 0.429 real 0.442 dif +1.4 pts · log-loss 0.5629
+  ft3.5   n  99530 prob. media 0.274 real 0.272 dif -0.3 pts · log-loss 0.4779
+  ft4.5   n  88331 prob. media 0.167 real 0.156 dif -1.1 pts · log-loss 0.3528
+  ft5.5   n  61000 prob. media 0.107 real 0.096 dif -1.1 pts · log-loss 0.2570
+  ht0.5   n  27094 prob. media 0.474 real 0.480 dif +0.5 pts · log-loss 0.6520
+  ht1.5   n  42432 prob. media 0.256 real 0.255 dif -0.1 pts · log-loss 0.4839
+  ht2.5   n  37888 prob. media 0.129 real 0.123 dif -0.6 pts · log-loss 0.3041
+  ht3.5   n  17224 prob. media 0.081 real 0.074 dif -0.6 pts · log-loss 0.2232
+  por tramos (todas las líneas): 0.0: n 185871 0.054→0.048 · 0.1: n 129071 0.146→0.139 · 0.2: n 97277 0.247→0.247 · 0.3: n 90575 0.352→0.359 · 0.4: n 87164 0.449→0.463 · 0.5: n 74524 0.549→0.565 · 0.6: n 67675 0.648→0.661 · 0.7: n 44331 0.746→0.761 · 0.8: n 38802 0.853→0.860 · 0.9: n 16500 0.924→0.927
+
+=== CALIBRACIÓN fuera de muestra · B sin previa · ajuste < 2025-07-01 (77760 partidos) · prueba ≥ (24208) ===
+  2h0.5   n  98824 prob. media 0.619 real 0.643 dif +2.4 pts · log-loss 0.6169
+  2h1.5   n 147685 prob. media 0.366 real 0.379 dif +1.3 pts · log-loss 0.5876
+  2h2.5   n 153014 prob. media 0.184 real 0.187 dif +0.2 pts · log-loss 0.4036
+  btts    n 226347 prob. media 0.400 real 0.399 dif -0.0 pts · log-loss 0.6136
+  ft0.5   n  97945 prob. media 0.782 real 0.795 dif +1.3 pts · log-loss 0.4475
+  ft1.5   n 185100 prob. media 0.603 real 0.616 dif +1.3 pts · log-loss 0.5608
+  ft2.5   n 234587 prob. media 0.418 real 0.437 dif +1.9 pts · log-loss 0.5643
+  ft3.5   n 246330 prob. media 0.267 real 0.272 dif +0.5 pts · log-loss 0.4778
+  ft4.5   n 217558 prob. media 0.163 real 0.169 dif +0.5 pts · log-loss 0.3666
+  ft5.5   n 146182 prob. media 0.109 real 0.111 dif +0.2 pts · log-loss 0.2840
+  ht0.5   n  67813 prob. media 0.460 real 0.474 dif +1.4 pts · log-loss 0.6548
+  ht1.5   n 105396 prob. media 0.245 real 0.257 dif +1.2 pts · log-loss 0.4866
+  ht2.5   n  95219 prob. media 0.122 real 0.126 dif +0.4 pts · log-loss 0.3115
+  ht3.5   n  39660 prob. media 0.084 real 0.087 dif +0.3 pts · log-loss 0.2481
+  por tramos (todas las líneas): 0.0: n 479437 0.055→0.054 · 0.1: n 315872 0.148→0.152 · 0.2: n 237351 0.247→0.257 · 0.3: n 228582 0.354→0.369 · 0.4: n 217755 0.451→0.467 · 0.5: n 174354 0.549→0.567 · 0.6: n 179905 0.647→0.661 · 0.7: n 102100 0.745→0.757 · 0.8: n 89833 0.855→0.865 · 0.9: n 36471 0.920→0.922
+ajustado A pliegue 0 19112
+ajustado A pliegue 1 19054
+ajustado A todo
+ajustado B pliegue 0 51020
+ajustado B pliegue 1 50948
+ajustado B todo
+guardado modelo_goles.json

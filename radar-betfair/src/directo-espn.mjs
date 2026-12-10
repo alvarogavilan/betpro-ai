@@ -15,6 +15,7 @@ import { DIRECTO_1T, stakeDirecto, eur, enPausa } from './plan.mjs';
 import { cargarSalud } from './vigilante.mjs';
 import { fichaDirecto, tablaDirecto } from './ficha.mjs';
 import { enviarTelegram, credenciales } from './envio.mjs';
+import { candidatosLab, deLaboratorio, textoLab } from './laboratorio-directo.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -149,6 +150,7 @@ async function main() {
   const inicial = process.env.AUTO_ACTUALIZAR === '1' ? version() : null;
   const REG = process.env.REGISTRO || null;
   const mandados = [];   // partidos ya avisados en esta ejecución (para no repetir con otra fuente)
+  const vistosLab = {};   // laboratorio en directo (solo papel): confirmación del marcador como en P1T
   do {
     vuelta++;
     // resultados de los picks enviados (todos los tipos) y resumen del día: cada 10 minutos
@@ -179,6 +181,15 @@ async function main() {
         if (REG && process.env.SIN_TELEGRAM !== '1') { const r = deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b); anotar(REG, [enPausa('P1T_2GOLES') ? { ...r, papel: true, importe: 0 } : r]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
+    }
+    // laboratorio en directo: estados aprobados con precios reales de Polymarket, SOLO EN PAPEL (sin Telegram ni importe)
+    if (process.env.LAB_DIRECTO !== '0') {
+      const cl = candidatosLab(partidos, env, GOLEADORAS), il = new Set(cl.map((p) => p.id));
+      for (const k of Object.keys(vistosLab)) if (!il.has(k)) delete vistosLab[k];
+      for (const p of confirmados(cl, vistosLab)) {
+        env[`lab-${p.lab.especialista}-${p.id}`] = Date.now(); console.log(textoLab(p));
+        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deLaboratorio(p)]); sincronizar(REG, `Laboratorio (papel) ${p.local}-${p.visitante}`); }
+      }
     }
     for (const [k, v] of Object.entries(env)) if (Date.now() - v > 2 * 86400000) delete env[k];
     fs.writeFileSync(file, JSON.stringify(env));

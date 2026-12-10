@@ -1,0 +1,715 @@
+previas: football-data 48542 · ESPN casados 16772
+=== COMPROBACIONES ===
+  eventos: 24381
+  sin ESPN: 7609
+  mercados: 145596
+  partidos válidos: 15555
+  goles ESPN incoherentes: 1187
+  partidos con resolución ≠ ESPN: 30
+  mercados con resolución ≠ ESPN: 124
+  retraso del gol frente al saque programado (min): mediana +3.0 · p10 +0.0 · p90 +9.0 (n 21294)
+  fotos 7625044 · partidos 15545 · con λ previa 7609198
+
+=== SESGO por mercado × ventana × goles: precio medio, justo A (con previa), justo B (sin previa), real (una foto por partido) ===
+  ROI «conservador»: comprar Más al máximo de los minutos t−2..t y Menos a 1 − el mínimo
+  (solo fotos con mercado VIVO: ≥ 3 cambios de precio en los 15 min previos y el último hace ≤ 5 min)
+  fotos vivas 6752304 de 7625044
+  ft0.5  min  0-4  goles 0    n  7632 precio 0.906 A 0.933 B 0.932 real 0.927 | Más (último precio) ROI +2.1% | conservador: Más n  7632 ROI   +0.3% z +0.88 | Menos n  7632 ROI  -25.5% z -7.55
+  ft0.5  min  5-9  goles 0    n  7494 precio 0.911 A 0.927 B 0.926 real 0.920 | Más (último precio) ROI +0.3% | conservador: Más n  7494 ROI   -1.3% z -3.65 | Menos n  7494 ROI  -19.8% z -5.73
+  ft0.5  min 10-14 goles 0    n  6699 precio 0.909 A 0.917 B 0.915 real 0.911 | Más (último precio) ROI -0.7% | conservador: Más n  6699 ROI   -2.1% z -5.41 | Menos n  6699 ROI  -16.0% z -4.48
+  ft0.5  min 15-19 goles 0    n  5908 precio 0.902 A 0.905 B 0.902 real 0.900 | Más (último precio) ROI -1.4% | conservador: Más n  5908 ROI   -3.0% z -6.86 | Menos n  5908 ROI  -12.7% z -3.41
+  ft0.5  min 20-24 goles 0    n  5249 precio 0.892 A 0.892 B 0.888 real 0.887 | Más (último precio) ROI -2.0% | conservador: Más n  5249 ROI   -3.5% z -7.15 | Menos n  5249 ROI  -11.9% z -3.20
+  ft0.5  min 25-29 goles 0    n  4614 precio 0.878 A 0.876 B 0.871 real 0.871 | Más (último precio) ROI -2.3% | conservador: Más n  4614 ROI   -4.0% z -7.28 | Menos n  4614 ROI  -10.2% z -2.72
+  ft0.5  min 30-34 goles 0    n  4063 precio 0.863 A 0.858 B 0.851 real 0.854 | Más (último precio) ROI -2.8% | conservador: Más n  4063 ROI   -4.7% z -7.38 | Menos n  4063 ROI   -9.2% z -2.45
+  ft0.5  min 35-39 goles 0    n  3608 precio 0.844 A 0.837 B 0.829 real 0.833 | Más (último precio) ROI -3.0% | conservador: Más n  3608 ROI   -5.3% z -7.37 | Menos n  3608 ROI   -9.1% z -2.48
+  ft0.5  min 40-44 goles 0    n  3141 precio 0.821 A 0.812 B 0.805 real 0.808 | Más (último precio) ROI -3.5% | conservador: Más n  3141 ROI   -6.0% z -7.26 | Menos n  3141 ROI   -6.4% z -1.72
+  ft0.5  min 45-49 goles 0    n  2789 precio 0.789 A 0.781 B 0.773 real 0.782 | Más (último precio) ROI -3.1% | conservador: Más n  2789 ROI   -6.0% z -6.22 | Menos n  2789 ROI   -8.0% z -2.25
+  ft0.5  min 50-54 goles 0    n  2242 precio 0.756 A 0.728 B 0.720 real 0.737 | Más (último precio) ROI -4.8% | conservador: Más n  2242 ROI   -7.4% z -6.23 | Menos n  2242 ROI   -4.5% z -1.27
+  ft0.5  min 55-59 goles 0    n  1982 precio 0.724 A 0.679 B 0.671 real 0.694 | Más (último precio) ROI -6.7% | conservador: Más n  1982 ROI  -10.2% z -7.48 | Menos n  1982 ROI   -0.2% z -0.06
+  ft0.5  min 60-64 goles 0    n  1701 precio 0.680 A 0.625 B 0.616 real 0.647 | Más (último precio) ROI -7.3% | conservador: Más n  1701 ROI  -11.6% z -7.15 | Menos n  1701 ROI   +1.3% z +0.36
+  ft0.5  min 65-69 goles 0    n  1481 precio 0.632 A 0.569 B 0.558 real 0.592 | Más (último precio) ROI -9.2% | conservador: Más n  1481 ROI  -14.0% z -7.33 | Menos n  1481 ROI   +1.9% z +0.57
+  ft0.5  min 70-74 goles 0    n  1276 precio 0.578 A 0.501 B 0.493 real 0.524 | Más (último precio) ROI -11.7% | conservador: Más n  1276 ROI  -18.1% z -8.02 | Menos n  1276 ROI   +4.8% z +1.45
+  ft0.5  min 75-79 goles 0    n  1109 precio 0.513 A 0.427 B 0.418 real 0.454 | Más (último precio) ROI -14.2% | conservador: Más n  1109 ROI  -20.8% z -7.69 | Menos n  1109 ROI   +4.1% z +1.36
+  ft0.5  min 80-84 goles 0    n   939 precio 0.438 A 0.349 B 0.337 real 0.358 | Más (último precio) ROI -19.7% | conservador: Más n   939 ROI  -29.4% z -9.06 | Menos n   939 ROI   +8.2% z +2.85
+  ft0.5  min 85-89 goles 0    n   818 precio 0.356 A 0.250 B 0.242 real 0.260 | Más (último precio) ROI -27.0% | conservador: Más n   818 ROI  -39.4% z -10.20 | Menos n   818 ROI   +8.8% z +3.46
+  ft0.5  min 90-94 goles 0    n   666 precio 0.285 A nan B nan real 0.150 | Más (último precio) ROI -41.0% | conservador: Más n   666 ROI  -56.9% z -12.85 | Menos n   666 ROI  +14.9% z +5.16
+  ft0.5  min 95-99 goles 0    n   282 precio 0.281 A nan B nan real 0.050 | Más (último precio) ROI -83.1% | conservador: Más n   282 ROI  -85.5% z -19.74 | Menos n   282 ROI  +30.1% z +7.28
+  ft1.5  min  0-4  goles 0    n 13758 precio 0.758 A 0.758 B 0.757 real 0.760 | Más (último precio) ROI -1.5% | conservador: Más n 13758 ROI   -3.9% z -8.13 | Menos n 13758 ROI  -12.5% z -8.62
+  ft1.5  min  5-9  goles 0    n 13050 precio 0.749 A 0.743 B 0.741 real 0.745 | Más (último precio) ROI -2.5% | conservador: Más n 13050 ROI   -5.1% z -10.22 | Menos n 13050 ROI   -9.1% z -6.16
+  ft1.5  min  5-9  goles 1    n  1554 precio 0.895 A 0.930 B 0.933 real 0.932 | Más (último precio) ROI +3.9% | conservador: Más n  1554 ROI   +2.1% z +2.69 | Menos n  1554 ROI  -34.2% z -4.93
+  ft1.5  min 10-14 goles 0    n 11500 precio 0.730 A 0.716 B 0.713 real 0.720 | Más (último precio) ROI -3.7% | conservador: Más n 11500 ROI   -6.2% z -11.09 | Menos n 11500 ROI   -6.4% z -4.22
+  ft1.5  min 10-14 goles 1    n  2902 precio 0.897 A 0.923 B 0.926 real 0.924 | Más (último precio) ROI +2.6% | conservador: Más n  2902 ROI   +0.6% z +1.02 | Menos n  2902 ROI  -29.7% z -5.78
+  ft1.5  min 15-19 goles 0    n 10034 precio 0.704 A 0.686 B 0.681 real 0.690 | Más (último precio) ROI -4.5% | conservador: Más n 10034 ROI   -7.3% z -11.40 | Menos n 10034 ROI   -5.1% z -3.35
+  ft1.5  min 15-19 goles 1    n  3829 precio 0.895 A 0.913 B 0.916 real 0.915 | Más (último precio) ROI +1.6% | conservador: Más n  3829 ROI   -0.2% z -0.35 | Menos n  3829 ROI  -22.7% z -4.96
+  ft1.5  min 20-24 goles 0    n  8789 precio 0.675 A 0.654 B 0.648 real 0.656 | Más (último precio) ROI -5.5% | conservador: Más n  8789 ROI   -8.5% z -11.70 | Menos n  8789 ROI   -3.8% z -2.50
+  ft1.5  min 20-24 goles 1    n  4510 precio 0.889 A 0.900 B 0.903 real 0.910 | Más (último precio) ROI +1.5% | conservador: Más n  4510 ROI   -0.3% z -0.53 | Menos n  4510 ROI  -24.6% z -6.22
+  ft1.5  min 25-29 goles 0    n  7689 precio 0.644 A 0.620 B 0.612 real 0.621 | Más (último precio) ROI -6.4% | conservador: Más n  7689 ROI   -9.8% z -11.75 | Menos n  7689 ROI   -2.7% z -1.76
+  ft1.5  min 25-29 goles 1    n  4927 precio 0.879 A 0.886 B 0.888 real 0.895 | Más (último precio) ROI +0.8% | conservador: Más n  4927 ROI   -1.1% z -2.22 | Menos n  4927 ROI  -19.9% z -5.42
+  ft1.5  min 30-34 goles 0    n  6742 precio 0.608 A 0.582 B 0.573 real 0.585 | Más (último precio) ROI -6.7% | conservador: Más n  6742 ROI  -10.5% z -10.96 | Menos n  6742 ROI   -2.6% z -1.76
+  ft1.5  min 30-34 goles 1    n  5212 precio 0.865 A 0.870 B 0.871 real 0.880 | Más (último precio) ROI +0.5% | conservador: Más n  5212 ROI   -1.4% z -2.60 | Menos n  5212 ROI  -19.2% z -5.78
+  ft1.5  min 35-39 goles 0    n  5926 precio 0.571 A 0.542 B 0.533 real 0.545 | Más (último precio) ROI -7.6% | conservador: Más n  5926 ROI  -11.9% z -10.91 | Menos n  5926 ROI   -2.0% z -1.36
+  ft1.5  min 35-39 goles 1    n  5342 precio 0.853 A 0.850 B 0.850 real 0.864 | Más (último precio) ROI +0.2% | conservador: Más n  5342 ROI   -1.7% z -3.07 | Menos n  5342 ROI  -17.6% z -5.74
+  ft1.5  min 40-44 goles 0    n  5179 precio 0.531 A 0.500 B 0.490 real 0.502 | Más (último precio) ROI -8.7% | conservador: Más n  5179 ROI  -13.8% z -11.04 | Menos n  5179 ROI   -1.2% z -0.81
+  ft1.5  min 40-44 goles 1    n  5358 precio 0.834 A 0.826 B 0.826 real 0.845 | Más (último precio) ROI -0.1% | conservador: Más n  5358 ROI   -2.3% z -3.97 | Menos n  5358 ROI  -15.8% z -5.48
+  ft1.5  min 45-49 goles 0    n  4559 precio 0.479 A 0.448 B 0.442 real 0.455 | Más (último precio) ROI -8.3% | conservador: Más n  4559 ROI  -14.1% z -9.67 | Menos n  4559 ROI   -0.9% z -0.60
+  ft1.5  min 45-49 goles 1    n  5496 precio 0.807 A 0.803 B 0.801 real 0.820 | Más (último precio) ROI +0.0% | conservador: Más n  5496 ROI   -2.4% z -3.80 | Menos n  5496 ROI  -13.8% z -5.21
+  ft1.5  min 50-54 goles 0    n  3620 precio 0.423 A 0.374 B 0.367 real 0.377 | Más (último precio) ROI -14.1% | conservador: Más n  3620 ROI  -19.4% z -10.73 | Menos n  3620 ROI   +1.9% z +1.39
+  ft1.5  min 50-54 goles 1    n  4789 precio 0.770 A 0.752 B 0.750 real 0.773 | Más (último precio) ROI -0.8% | conservador: Más n  4789 ROI   -3.4% z -4.31 | Menos n  4789 ROI   -8.6% z -3.31
+  ft1.5  min 55-59 goles 0    n  3178 precio 0.376 A 0.315 B 0.308 real 0.317 | Más (último precio) ROI -18.8% | conservador: Más n  3178 ROI  -25.8% z -12.68 | Menos n  3178 ROI   +4.7% z +3.50
+  ft1.5  min 55-59 goles 1    n  4696 precio 0.738 A 0.710 B 0.706 real 0.731 | Más (último precio) ROI -2.2% | conservador: Más n  4696 ROI   -5.5% z -6.35 | Menos n  4696 ROI   -4.4% z -1.80
+  ft1.5  min 60-64 goles 0    n  2735 precio 0.328 A 0.258 B 0.251 real 0.259 | Más (último precio) ROI -23.7% | conservador: Más n  2735 ROI  -32.2% z -13.76 | Menos n  2735 ROI   +5.2% z +4.07
+  ft1.5  min 60-64 goles 1    n  4420 precio 0.695 A 0.656 B 0.654 real 0.679 | Más (último precio) ROI -3.4% | conservador: Más n  4420 ROI   -7.1% z -7.08 | Menos n  4420 ROI   -1.2% z -0.50
+  ft1.5  min 65-69 goles 0    n  2385 precio 0.276 A 0.206 B 0.199 real 0.211 | Más (último precio) ROI -25.1% | conservador: Más n  2385 ROI  -34.6% z -12.33 | Menos n  2385 ROI   +4.6% z +3.85
+  ft1.5  min 65-69 goles 1    n  4158 precio 0.645 A 0.600 B 0.596 real 0.624 | Más (último precio) ROI -4.4% | conservador: Más n  4158 ROI   -9.1% z -7.94 | Menos n  4158 ROI   -0.8% z -0.39
+  ft1.5  min 70-74 goles 0    n  2071 precio 0.231 A 0.154 B 0.150 real 0.163 | Más (último precio) ROI -27.6% | conservador: Más n  2071 ROI  -38.6% z -11.61 | Menos n  2071 ROI   +4.8% z +4.28
+  ft1.5  min 70-74 goles 1    n  3852 precio 0.593 A 0.539 B 0.532 real 0.560 | Más (último precio) ROI -7.1% | conservador: Más n  3852 ROI  -12.4% z -9.50 | Menos n  3852 ROI   +1.2% z +0.60
+  ft1.5  min 75-79 goles 0    n  1782 precio 0.191 A 0.108 B 0.103 real 0.119 | Más (último precio) ROI -35.2% | conservador: Más n  1782 ROI  -45.6% z -11.69 | Menos n  1782 ROI   +5.2% z +4.94
+  ft1.5  min 75-79 goles 1    n  3566 precio 0.529 A 0.471 B 0.458 real 0.487 | Más (último precio) ROI -9.0% | conservador: Más n  3566 ROI  -15.8% z -10.39 | Menos n  3566 ROI   +2.8% z +1.56
+  ft1.5  min 80-84 goles 0    n  1503 precio 0.154 A 0.069 B 0.064 real 0.077 | Más (último precio) ROI -43.7% | conservador: Más n  1503 ROI  -56.2% z -12.10 | Menos n  1503 ROI   +5.6% z +5.84
+  ft1.5  min 80-84 goles 1    n  3303 precio 0.457 A 0.386 B 0.372 real 0.397 | Más (último precio) ROI -12.3% | conservador: Más n  3303 ROI  -21.5% z -11.76 | Menos n  3303 ROI   +5.4% z +3.37
+  ft1.5  min 85-89 goles 0    n  1187 precio 0.145 A 0.033 B 0.031 real 0.036 | Más (último precio) ROI -67.4% | conservador: Más n  1187 ROI  -73.4% z -14.83 | Menos n  1187 ROI   +7.5% z +8.67
+  ft1.5  min 85-89 goles 1    n  3037 precio 0.366 A 0.291 B 0.272 real 0.299 | Más (último precio) ROI -17.8% | conservador: Más n  3037 ROI  -30.2% z -14.27 | Menos n  3037 ROI   +6.1% z +4.43
+  ft1.5  min 90-94 goles 0    n   770 precio 0.160 A nan B nan real 0.017 | Más (último precio) ROI -86.6% | conservador: Más n   770 ROI  -89.8% z -26.70 | Menos n   770 ROI  +11.8% z +11.63
+  ft1.5  min 90-94 goles 1    n  2702 precio 0.286 A nan B nan real 0.176 | Más (último precio) ROI -34.7% | conservador: Más n  2702 ROI  -48.9% z -20.71 | Menos n  2702 ROI  +10.3% z +8.77
+  ft1.5  min 95-99 goles 0    n   326 precio 0.197 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   326 ROI -100.0% z -18055470085.27 | Menos n   326 ROI  +18.9% z +11.90
+  ft1.5  min 95-99 goles 1    n  1478 precio 0.251 A nan B nan real 0.068 | Más (último precio) ROI -66.8% | conservador: Más n  1478 ROI  -76.4% z -26.88 | Menos n  1478 ROI  +20.7% z +16.16
+  ft2.5  min  0-4  goles 0    n 14304 precio 0.538 A 0.526 B 0.519 real 0.529 | Más (último precio) ROI -5.0% | conservador: Más n 14304 ROI   -8.7% z -11.51 | Menos n 14304 ROI   -6.4% z -7.33
+  ft2.5  min  0-4  goles 1    n   175 precio 0.757 A 0.769 B 0.767 real 0.771 | Más (último precio) ROI +1.1% | conservador: Más n   175 ROI   -0.6% z -0.14 | Menos n   175 ROI  -15.6% z -1.24
+  ft2.5  min  5-9  goles 0    n 13408 precio 0.521 A 0.505 B 0.496 real 0.506 | Más (último precio) ROI -6.4% | conservador: Más n 13408 ROI  -10.3% z -12.78 | Menos n 13408 ROI   -4.5% z -5.13
+  ft2.5  min  5-9  goles 1    n  1722 precio 0.740 A 0.758 B 0.756 real 0.765 | Más (último precio) ROI +2.0% | conservador: Más n  1722 ROI   -0.4% z -0.28 | Menos n  1722 ROI  -19.6% z -5.18
+  ft2.5  min 10-14 goles 0    n 11804 precio 0.493 A 0.470 B 0.460 real 0.471 | Más (último precio) ROI -7.9% | conservador: Más n 11804 ROI  -12.2% z -13.51 | Menos n 11804 ROI   -2.8% z -3.16
+  ft2.5  min 10-14 goles 1    n  3143 precio 0.729 A 0.738 B 0.736 real 0.743 | Más (último precio) ROI -0.1% | conservador: Más n  3143 ROI   -2.8% z -2.64 | Menos n  3143 ROI  -14.2% z -5.00
+  ft2.5  min 10-14 goles 2    n   307 precio 0.884 A 0.926 B 0.931 real 0.938 | Más (último precio) ROI +6.3% | conservador: Más n   307 ROI   +4.4% z +2.49 | Menos n   307 ROI  -37.6% z -2.40
+  ft2.5  min 15-19 goles 0    n 10288 precio 0.459 A 0.433 B 0.421 real 0.435 | Más (último precio) ROI -8.8% | conservador: Más n 10288 ROI  -13.8% z -13.38 | Menos n 10288 ROI   -2.4% z -2.67
+  ft2.5  min 15-19 goles 1    n  4125 precio 0.711 A 0.711 B 0.710 real 0.714 | Más (último precio) ROI -1.7% | conservador: Más n  4125 ROI   -4.3% z -4.45 | Menos n  4125 ROI  -11.2% z -4.77
+  ft2.5  min 15-19 goles 2    n   699 precio 0.892 A 0.915 B 0.919 real 0.931 | Más (último precio) ROI +4.1% | conservador: Más n   699 ROI   +2.6% z +2.19 | Menos n   699 ROI  -35.3% z -3.56
+  ft2.5  min 20-24 goles 0    n  8994 precio 0.422 A 0.395 B 0.382 real 0.393 | Más (último precio) ROI -10.8% | conservador: Más n  8994 ROI  -16.1% z -13.79 | Menos n  8994 ROI   -1.3% z -1.46
+  ft2.5  min 20-24 goles 1    n  4835 precio 0.686 A 0.681 B 0.681 real 0.695 | Más (último precio) ROI -0.5% | conservador: Más n  4835 ROI   -3.6% z -3.79 | Menos n  4835 ROI  -12.2% z -5.98
+  ft2.5  min 20-24 goles 2    n  1149 precio 0.880 A 0.905 B 0.907 real 0.912 | Más (último precio) ROI +3.7% | conservador: Más n  1149 ROI   +1.6% z +1.52 | Menos n  1149 ROI  -20.5% z -2.44
+  ft2.5  min 25-29 goles 0    n  7863 precio 0.387 A 0.358 B 0.345 real 0.354 | Más (último precio) ROI -12.6% | conservador: Más n  7863 ROI  -18.5% z -13.91 | Menos n  7863 ROI   -0.8% z -0.90
+  ft2.5  min 25-29 goles 1    n  5226 precio 0.657 A 0.648 B 0.646 real 0.661 | Más (último precio) ROI -1.5% | conservador: Más n  5226 ROI   -4.7% z -4.84 | Menos n  5226 ROI   -9.8% z -5.28
+  ft2.5  min 25-29 goles 2    n  1648 precio 0.875 A 0.893 B 0.895 real 0.905 | Más (último precio) ROI +3.3% | conservador: Más n  1648 ROI   +1.6% z +1.81 | Menos n  1648 ROI  -23.7% z -3.70
+  ft2.5  min 30-34 goles 0    n  6869 precio 0.350 A 0.320 B 0.305 real 0.316 | Más (último precio) ROI -13.3% | conservador: Más n  6869 ROI  -19.8% z -12.92 | Menos n  6869 ROI   -0.4% z -0.44
+  ft2.5  min 30-34 goles 1    n  5493 precio 0.626 A 0.613 B 0.609 real 0.626 | Más (último precio) ROI -2.3% | conservador: Más n  5493 ROI   -5.8% z -5.72 | Menos n  5493 ROI   -8.4% z -4.99
+  ft2.5  min 30-34 goles 2    n  2086 precio 0.863 A 0.876 B 0.879 real 0.884 | Más (último precio) ROI +2.1% | conservador: Más n  2086 ROI   -0.0% z -0.01 | Menos n  2086 ROI  -17.2% z -3.17
+  ft2.5  min 35-39 goles 0    n  6031 precio 0.314 A 0.281 B 0.267 real 0.277 | Más (último precio) ROI -15.6% | conservador: Más n  6031 ROI  -23.1% z -13.32 | Menos n  6031 ROI   +0.0% z +0.01
+  ft2.5  min 35-39 goles 1    n  5585 precio 0.593 A 0.573 B 0.568 real 0.592 | Más (último precio) ROI -2.5% | conservador: Más n  5585 ROI   -6.4% z -5.91 | Menos n  5585 ROI   -7.2% z -4.54
+  ft2.5  min 35-39 goles 2    n  2508 precio 0.849 A 0.860 B 0.860 real 0.870 | Más (último precio) ROI +1.8% | conservador: Más n  2508 ROI   -0.2% z -0.29 | Menos n  2508 ROI  -18.3% z -3.98
+  ft2.5  min 40-44 goles 0    n  5252 precio 0.278 A 0.243 B 0.231 real 0.236 | Más (último precio) ROI -19.5% | conservador: Más n  5252 ROI  -27.6% z -14.04 | Menos n  5252 ROI   +0.6% z +0.72
+  ft2.5  min 40-44 goles 1    n  5582 precio 0.555 A 0.530 B 0.525 real 0.546 | Más (último precio) ROI -4.1% | conservador: Más n  5582 ROI   -8.8% z -7.58 | Menos n  5582 ROI   -5.1% z -3.51
+  ft2.5  min 40-44 goles 2    n  2880 precio 0.832 A 0.838 B 0.836 real 0.855 | Más (último precio) ROI +1.9% | conservador: Más n  2880 ROI   -0.3% z -0.31 | Menos n  2880 ROI  -19.5% z -4.96
+  ft2.5  min 45-49 goles 0    n  4626 precio 0.233 A 0.201 B 0.192 real 0.196 | Más (último precio) ROI -18.7% | conservador: Más n  4626 ROI  -27.7% z -11.67 | Menos n  4626 ROI   +1.2% z +1.52
+  ft2.5  min 45-49 goles 1    n  5695 precio 0.508 A 0.489 B 0.481 real 0.499 | Más (último precio) ROI -5.0% | conservador: Más n  5695 ROI   -9.9% z -7.93 | Menos n  5695 ROI   -4.4% z -3.33
+  ft2.5  min 45-49 goles 2    n  3496 precio 0.807 A 0.808 B 0.806 real 0.827 | Más (último precio) ROI +1.4% | conservador: Más n  3496 ROI   -1.0% z -1.26 | Menos n  3496 ROI  -16.8% z -5.12
+  ft2.5  min 50-54 goles 0    n  3561 precio 0.191 A 0.147 B 0.140 real 0.138 | Más (último precio) ROI -30.3% | conservador: Más n  3561 ROI  -39.2% z -13.79 | Menos n  3561 ROI   +2.3% z +3.19
+  ft2.5  min 50-54 goles 1    n  4984 precio 0.451 A 0.413 B 0.405 real 0.420 | Más (último precio) ROI -8.8% | conservador: Más n  4984 ROI  -14.4% z -9.49 | Menos n  4984 ROI   -1.0% z -0.79
+  ft2.5  min 50-54 goles 2    n  3472 precio 0.767 A 0.758 B 0.756 real 0.779 | Más (último precio) ROI +1.3% | conservador: Más n  3472 ROI   -1.4% z -1.46 | Menos n  3472 ROI  -11.6% z -3.84
+  ft2.5  min 55-59 goles 0    n  3182 precio 0.163 A 0.110 B 0.104 real 0.099 | Más (último precio) ROI -38.0% | conservador: Más n  3182 ROI  -46.9% z -14.70 | Menos n  3182 ROI   +4.1% z +6.18
+  ft2.5  min 55-59 goles 1    n  4834 precio 0.405 A 0.356 B 0.348 real 0.361 | Más (último precio) ROI -12.2% | conservador: Más n  4834 ROI  -19.0% z -11.36 | Menos n  4834 ROI   +1.6% z +1.41
+  ft2.5  min 55-59 goles 2    n  3854 precio 0.729 A 0.716 B 0.713 real 0.737 | Más (último precio) ROI +0.9% | conservador: Más n  3854 ROI   -2.5% z -2.43 | Menos n  3854 ROI   -8.3% z -3.12
+  ft2.5  min 60-64 goles 0    n  2754 precio 0.137 A 0.079 B 0.074 real 0.072 | Más (último precio) ROI -42.9% | conservador: Más n  2754 ROI  -55.2% z -15.59 | Menos n  2754 ROI   +4.1% z +6.64
+  ft2.5  min 60-64 goles 1    n  4529 precio 0.349 A 0.294 B 0.288 real 0.296 | Más (último precio) ROI -17.2% | conservador: Más n  4529 ROI  -25.1% z -13.69 | Menos n  4529 ROI   +2.9% z +2.79
+  ft2.5  min 60-64 goles 2    n  3989 precio 0.687 A 0.669 B 0.663 real 0.687 | Más (último precio) ROI -0.5% | conservador: Más n  3989 ROI   -4.3% z -3.97 | Menos n  3989 ROI   -5.4% z -2.29
+  ft2.5  min 65-69 goles 0    n  2346 precio 0.121 A 0.055 B 0.051 real 0.052 | Más (último precio) ROI -44.4% | conservador: Más n  2346 ROI  -56.4% z -12.71 | Menos n  2346 ROI   +4.5% z +7.57
+  ft2.5  min 65-69 goles 1    n  4258 precio 0.294 A 0.237 B 0.231 real 0.238 | Más (último precio) ROI -18.8% | conservador: Más n  4258 ROI  -28.2% z -13.00 | Menos n  4258 ROI   +3.5% z +3.73
+  ft2.5  min 65-69 goles 2    n  4108 precio 0.641 A 0.611 B 0.606 real 0.634 | Más (último precio) ROI -2.1% | conservador: Más n  4108 ROI   -6.8% z -5.74 | Menos n  4108 ROI   -4.7% z -2.26
+  ft2.5  min 70-74 goles 0    n  1863 precio 0.123 A 0.035 B 0.032 real 0.035 | Más (último precio) ROI -58.8% | conservador: Más n  1863 ROI  -67.7% z -14.49 | Menos n  1863 ROI   +6.4% z +10.01
+  ft2.5  min 70-74 goles 1    n  3931 precio 0.247 A 0.185 B 0.177 real 0.178 | Más (último precio) ROI -26.6% | conservador: Más n  3931 ROI  -37.0% z -15.46 | Menos n  3931 ROI   +4.5% z +5.41
+  ft2.5  min 70-74 goles 2    n  4072 precio 0.586 A 0.547 B 0.541 real 0.572 | Más (último precio) ROI -3.5% | conservador: Más n  4072 ROI   -9.0% z -6.86 | Menos n  4072 ROI   -3.1% z -1.67
+  ft2.5  min 75-79 goles 0    n  1317 precio 0.129 A 0.020 B 0.017 real 0.024 | Más (último precio) ROI -71.5% | conservador: Más n  1317 ROI  -74.5% z -14.65 | Menos n  1317 ROI   +6.8% z +9.62
+  ft2.5  min 75-79 goles 1    n  3625 precio 0.202 A 0.136 B 0.126 real 0.127 | Más (último precio) ROI -31.4% | conservador: Más n  3625 ROI  -43.7% z -15.89 | Menos n  3625 ROI   +5.9% z +7.92
+  ft2.5  min 75-79 goles 2    n  4001 precio 0.525 A 0.466 B 0.463 real 0.492 | Más (último precio) ROI -7.4% | conservador: Más n  4001 ROI  -14.0% z -9.62 | Menos n  4001 ROI   +0.6% z +0.39
+  ft2.5  min 80-84 goles 0    n   895 precio 0.146 A 0.009 B 0.008 real 0.016 | Más (último precio) ROI -85.1% | conservador: Más n   895 ROI  -86.8% z -22.64 | Menos n   895 ROI   +7.8% z +9.60
+  ft2.5  min 80-84 goles 1    n  3306 precio 0.158 A 0.088 B 0.080 real 0.078 | Más (último precio) ROI -42.4% | conservador: Más n  3306 ROI  -55.4% z -17.78 | Menos n  3306 ROI   +6.2% z +9.78
+  ft2.5  min 80-84 goles 2    n  3895 precio 0.450 A 0.382 B 0.375 real 0.397 | Más (último precio) ROI -12.5% | conservador: Más n  3895 ROI  -21.6% z -13.04 | Menos n  3895 ROI   +3.4% z +2.37
+  ft2.5  min 85-89 goles 0    n   599 precio 0.162 A 0.003 B 0.002 real 0.002 | Más (último precio) ROI -98.0% | conservador: Más n   599 ROI  -98.1% z -52.31 | Menos n   599 ROI   +9.3% z +11.25
+  ft2.5  min 85-89 goles 1    n  2853 precio 0.134 A 0.047 B 0.040 real 0.038 | Más (último precio) ROI -65.6% | conservador: Más n  2853 ROI  -72.7% z -23.53 | Menos n  2853 ROI   +7.0% z +13.28
+  ft2.5  min 85-89 goles 2    n  3761 precio 0.358 A 0.284 B 0.272 real 0.292 | Más (último precio) ROI -16.3% | conservador: Más n  3761 ROI  -28.8% z -14.02 | Menos n  3761 ROI   +4.9% z +4.17
+  ft2.5  min 90-94 goles 0    n   385 precio 0.186 A nan B nan real 0.003 | Más (último precio) ROI -98.2% | conservador: Más n   385 ROI  -99.5% z -200.35 | Menos n   385 ROI  +13.4% z +10.74
+  ft2.5  min 90-94 goles 1    n  1958 precio 0.161 A nan B nan real 0.012 | Más (último precio) ROI -87.4% | conservador: Más n  1958 ROI  -90.9% z -36.52 | Menos n  1958 ROI  +11.3% z +19.57
+  ft2.5  min 90-94 goles 2    n  3519 precio 0.268 A nan B nan real 0.167 | Más (último precio) ROI -30.2% | conservador: Más n  3519 ROI  -47.8% z -20.80 | Menos n  3519 ROI   +8.5% z +8.88
+  ft2.5  min 95-99 goles 0    n   154 precio 0.243 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   154 ROI -100.0% z -12409673645.99 | Menos n   154 ROI  +21.4% z +8.61
+  ft2.5  min 95-99 goles 1    n   822 precio 0.204 A nan B nan real 0.002 | Más (último precio) ROI -98.9% | conservador: Más n   822 ROI  -99.0% z -135.23 | Menos n   822 ROI  +18.6% z +18.18
+  ft2.5  min 95-99 goles 2    n  1677 precio 0.238 A nan B nan real 0.070 | Más (último precio) ROI -61.1% | conservador: Más n  1677 ROI  -75.3% z -27.98 | Menos n  1677 ROI  +16.8% z +15.04
+  ft3.5  min  0-4  goles 0    n 14085 precio 0.337 A 0.316 B 0.300 real 0.306 | Más (último precio) ROI -13.3% | conservador: Más n 14085 ROI  -19.8% z -17.78 | Menos n 14085 ROI   -1.3% z -2.18
+  ft3.5  min  0-4  goles 1    n   175 precio 0.550 A 0.543 B 0.531 real 0.577 | Más (último precio) ROI +2.7% | conservador: Más n   175 ROI   -2.2% z -0.32 | Menos n   175 ROI  -15.4% z -1.93
+  ft3.5  min  5-9  goles 0    n 13171 precio 0.320 A 0.295 B 0.279 real 0.283 | Más (último precio) ROI -15.4% | conservador: Más n 13171 ROI  -21.9% z -18.43 | Menos n 13171 ROI   -0.2% z -0.41
+  ft3.5  min  5-9  goles 1    n  1703 precio 0.524 A 0.527 B 0.515 real 0.528 | Más (último precio) ROI -2.0% | conservador: Más n  1703 ROI   -6.7% z -2.95 | Menos n  1703 ROI   -9.8% z -3.97
+  ft3.5  min 10-14 goles 0    n 11563 precio 0.294 A 0.264 B 0.248 real 0.253 | Más (último precio) ROI -17.6% | conservador: Más n 11563 ROI  -24.7% z -18.57 | Menos n 11563 ROI   +0.4% z +0.73
+  ft3.5  min 10-14 goles 1    n  3101 precio 0.504 A 0.500 B 0.489 real 0.487 | Más (último precio) ROI -6.4% | conservador: Más n  3101 ROI  -10.7% z -6.16 | Menos n  3101 ROI   -4.3% z -2.39
+  ft3.5  min 10-14 goles 2    n   331 precio 0.730 A 0.749 B 0.752 real 0.792 | Más (último precio) ROI +8.3% | conservador: Más n   331 ROI   +4.7% z +1.46 | Menos n   331 ROI  -26.8% z -3.17
+  ft3.5  min 15-19 goles 0    n 10059 precio 0.263 A 0.233 B 0.216 real 0.224 | Más (último precio) ROI -18.8% | conservador: Más n 10059 ROI  -26.7% z -17.63 | Menos n 10059 ROI   +0.3% z +0.48
+  ft3.5  min 15-19 goles 1    n  4052 precio 0.477 A 0.465 B 0.456 real 0.454 | Más (último precio) ROI -7.2% | conservador: Más n  4052 ROI  -12.3% z -7.62 | Menos n  4052 ROI   -2.5% z -1.70
+  ft3.5  min 15-19 goles 2    n   732 precio 0.724 A 0.720 B 0.720 real 0.740 | Más (último precio) ROI +1.3% | conservador: Más n   732 ROI   -1.4% z -0.60 | Menos n   732 ROI  -15.4% z -2.73
+  ft3.5  min 20-24 goles 0    n  8796 precio 0.233 A 0.202 B 0.186 real 0.192 | Más (último precio) ROI -21.9% | conservador: Más n  8796 ROI  -29.8% z -17.33 | Menos n  8796 ROI   +0.8% z +1.44
+  ft3.5  min 20-24 goles 1    n  4742 precio 0.443 A 0.429 B 0.420 real 0.425 | Más (último precio) ROI -6.9% | conservador: Más n  4742 ROI  -12.6% z -7.93 | Menos n  4742 ROI   -3.3% z -2.62
+  ft3.5  min 20-24 goles 2    n  1184 precio 0.691 A 0.693 B 0.688 real 0.714 | Más (último precio) ROI +2.9% | conservador: Más n  1184 ROI   -0.7% z -0.37 | Menos n  1184 ROI  -13.7% z -3.25
+  ft3.5  min 20-24 goles 3    n   175 precio 0.896 A 0.925 B 0.925 real 0.897 | Más (último precio) ROI +0.1% | conservador: Más n   175 ROI   -1.3% z -0.46 | Menos n   175 ROI   +5.0% z +0.19
+  ft3.5  min 25-29 goles 0    n  7678 precio 0.206 A 0.174 B 0.159 real 0.163 | Más (último precio) ROI -24.9% | conservador: Más n  7678 ROI  -33.6% z -17.38 | Menos n  7678 ROI   +0.9% z +1.72
+  ft3.5  min 25-29 goles 1    n  5127 precio 0.409 A 0.390 B 0.380 real 0.377 | Más (último precio) ROI -10.9% | conservador: Más n  5127 ROI  -16.5% z -10.35 | Menos n  5127 ROI   -1.0% z -0.85
+  ft3.5  min 25-29 goles 2    n  1696 precio 0.667 A 0.666 B 0.661 real 0.686 | Más (último precio) ROI +2.2% | conservador: Más n  1696 ROI   -1.6% z -0.90 | Menos n  1696 ROI  -13.1% z -3.97
+  ft3.5  min 25-29 goles 3    n   318 precio 0.884 A 0.909 B 0.907 real 0.906 | Más (último precio) ROI +2.6% | conservador: Más n   318 ROI   +0.2% z +0.08 | Menos n   318 ROI  -17.1% z -1.09
+  ft3.5  min 30-34 goles 0    n  6718 precio 0.181 A 0.146 B 0.132 real 0.138 | Más (último precio) ROI -26.3% | conservador: Más n  6718 ROI  -34.8% z -15.36 | Menos n  6718 ROI   +1.3% z +2.47
+  ft3.5  min 30-34 goles 1    n  5378 precio 0.374 A 0.352 B 0.340 real 0.334 | Más (último precio) ROI -13.5% | conservador: Más n  5378 ROI  -19.8% z -12.00 | Menos n  5378 ROI   +0.2% z +0.19
+  ft3.5  min 30-34 goles 2    n  2121 precio 0.638 A 0.628 B 0.627 real 0.645 | Más (último precio) ROI -0.6% | conservador: Más n  2121 ROI   -4.4% z -2.73 | Menos n  2121 ROI   -9.8% z -3.50
+  ft3.5  min 30-34 goles 3    n   476 precio 0.876 A 0.886 B 0.890 real 0.893 | Más (último precio) ROI +1.6% | conservador: Más n   476 ROI   -0.3% z -0.18 | Menos n   476 ROI  -15.8% z -1.30
+  ft3.5  min 35-39 goles 0    n  5905 precio 0.158 A 0.121 B 0.108 real 0.113 | Más (último precio) ROI -31.2% | conservador: Más n  5905 ROI  -39.8% z -15.78 | Menos n  5905 ROI   +1.4% z +2.72
+  ft3.5  min 35-39 goles 1    n  5479 precio 0.339 A 0.311 B 0.300 real 0.301 | Más (último precio) ROI -13.6% | conservador: Más n  5479 ROI  -20.9% z -11.92 | Menos n  5479 ROI   +0.1% z +0.09
+  ft3.5  min 35-39 goles 2    n  2521 precio 0.606 A 0.596 B 0.588 real 0.603 | Más (último precio) ROI -2.6% | conservador: Más n  2521 ROI   -6.9% z -4.37 | Menos n  2521 ROI   -7.1% z -2.97
+  ft3.5  min 35-39 goles 3    n   686 precio 0.856 A 0.863 B 0.871 real 0.878 | Más (último precio) ROI +2.7% | conservador: Más n   686 ROI   +0.7% z +0.43 | Menos n   686 ROI  -16.7% z -1.80
+  ft3.5  min 40-44 goles 0    n  5112 precio 0.139 A 0.098 B 0.087 real 0.090 | Más (último precio) ROI -36.5% | conservador: Más n  5112 ROI  -46.1% z -16.76 | Menos n  5112 ROI   +2.0% z +4.09
+  ft3.5  min 40-44 goles 1    n  5457 precio 0.301 A 0.271 B 0.260 real 0.261 | Más (último precio) ROI -16.2% | conservador: Más n  5457 ROI  -24.0% z -12.86 | Menos n  5457 ROI   +0.5% z +0.56
+  ft3.5  min 40-44 goles 2    n  2894 precio 0.569 A 0.553 B 0.542 real 0.558 | Más (último precio) ROI -4.4% | conservador: Más n  2894 ROI   -8.9% z -5.62 | Menos n  2894 ROI   -5.4% z -2.59
+  ft3.5  min 40-44 goles 3    n   951 precio 0.840 A 0.844 B 0.850 real 0.840 | Más (último precio) ROI -0.1% | conservador: Más n   951 ROI   -2.3% z -1.55 | Menos n   951 ROI   -6.9% z -0.92
+  ft3.5  min 45-49 goles 0    n  4448 precio 0.119 A 0.074 B 0.067 real 0.068 | Más (último precio) ROI -37.6% | conservador: Más n  4448 ROI  -48.8% z -14.83 | Menos n  4448 ROI   +2.9% z +6.14
+  ft3.5  min 45-49 goles 1    n  5558 precio 0.258 A 0.235 B 0.223 real 0.228 | Más (último precio) ROI -14.7% | conservador: Más n  5558 ROI  -23.1% z -11.18 | Menos n  5558 ROI   -0.4% z -0.55
+  ft3.5  min 45-49 goles 2    n  3521 precio 0.519 A 0.500 B 0.491 real 0.501 | Más (último precio) ROI -5.8% | conservador: Más n  3521 ROI  -10.3% z -6.46 | Menos n  3521 ROI   -2.9% z -1.67
+  ft3.5  min 45-49 goles 3    n  1377 precio 0.819 A 0.822 B 0.822 real 0.818 | Más (último precio) ROI -0.7% | conservador: Más n  1377 ROI   -2.6% z -1.97 | Menos n  1377 ROI   -6.8% z -1.17
+  ft3.5  min 50-54 goles 0    n  3130 precio 0.114 A 0.048 B 0.042 real 0.042 | Más (último precio) ROI -51.8% | conservador: Más n  3130 ROI  -60.7% z -15.86 | Menos n  3130 ROI   +4.1% z +8.72
+  ft3.5  min 50-54 goles 1    n  4825 precio 0.213 A 0.175 B 0.165 real 0.161 | Más (último precio) ROI -25.2% | conservador: Más n  4825 ROI  -33.7% z -14.13 | Menos n  4825 ROI   +2.1% z +3.14
+  ft3.5  min 50-54 goles 2    n  3508 precio 0.458 A 0.424 B 0.414 real 0.425 | Más (último precio) ROI -7.8% | conservador: Más n  3508 ROI  -13.2% z -6.93 | Menos n  3508 ROI   +0.2% z +0.10
+  ft3.5  min 50-54 goles 3    n  1616 precio 0.774 A 0.767 B 0.771 real 0.772 | Más (último precio) ROI -0.2% | conservador: Más n  1616 ROI   -2.5% z -1.75 | Menos n  1616 ROI   -7.1% z -1.53
+  ft3.5  min 55-59 goles 0    n  2593 precio 0.118 A 0.033 B 0.027 real 0.029 | Más (último precio) ROI -63.6% | conservador: Más n  2593 ROI  -70.7% z -18.05 | Menos n  2593 ROI   +5.9% z +11.93
+  ft3.5  min 55-59 goles 1    n  4689 precio 0.179 A 0.136 B 0.128 real 0.120 | Más (último precio) ROI -33.2% | conservador: Más n  4689 ROI  -43.0% z -17.02 | Menos n  4689 ROI   +3.3% z +5.55
+  ft3.5  min 55-59 goles 2    n  3829 precio 0.407 A 0.366 B 0.356 real 0.365 | Más (último precio) ROI -9.5% | conservador: Más n  3829 ROI  -17.1% z -8.71 | Menos n  3829 ROI   +1.3% z +0.98
+  ft3.5  min 55-59 goles 3    n  2030 precio 0.733 A 0.727 B 0.727 real 0.728 | Más (último precio) ROI +1.2% | conservador: Más n  2030 ROI   -2.4% z -1.59 | Menos n  2030 ROI   -4.3% z -1.14
+  ft3.5  min 60-64 goles 0    n  1937 precio 0.134 A 0.020 B 0.017 real 0.021 | Más (último precio) ROI -72.9% | conservador: Más n  1937 ROI  -77.6% z -18.81 | Menos n  1937 ROI   +7.2% z +12.60
+  ft3.5  min 60-64 goles 1    n  4392 precio 0.148 A 0.099 B 0.093 real 0.086 | Más (último precio) ROI -40.1% | conservador: Más n  4392 ROI  -50.1% z -18.11 | Menos n  4392 ROI   +3.5% z +6.70
+  ft3.5  min 60-64 goles 2    n  3928 precio 0.350 A 0.309 B 0.298 real 0.305 | Más (último precio) ROI -11.9% | conservador: Más n  3928 ROI  -20.6% z -9.73 | Menos n  3928 ROI   +1.8% z +1.62
+  ft3.5  min 60-64 goles 3    n  2304 precio 0.694 A 0.676 B 0.676 real 0.672 | Más (último precio) ROI -2.5% | conservador: Más n  2304 ROI   -6.5% z -4.25 | Menos n  2304 ROI   +0.8% z +0.25
+  ft3.5  min 65-69 goles 0    n  1421 precio 0.145 A 0.012 B 0.009 real 0.010 | Más (último precio) ROI -87.8% | conservador: Más n  1421 ROI  -88.7% z -24.67 | Menos n  1421 ROI   +9.2% z +14.29
+  ft3.5  min 65-69 goles 1    n  4069 precio 0.120 A 0.070 B 0.065 real 0.064 | Más (último precio) ROI -39.8% | conservador: Más n  4069 ROI  -51.1% z -15.36 | Menos n  4069 ROI   +3.0% z +6.34
+  ft3.5  min 65-69 goles 2    n  4034 precio 0.294 A 0.249 B 0.240 real 0.248 | Más (último precio) ROI -15.6% | conservador: Más n  4034 ROI  -25.8% z -11.45 | Menos n  4034 ROI   +1.8% z +1.89
+  ft3.5  min 65-69 goles 3    n  2540 precio 0.651 A 0.620 B 0.619 real 0.617 | Más (último precio) ROI -3.7% | conservador: Más n  2540 ROI   -8.3% z -5.06 | Menos n  2540 ROI   +3.3% z +1.19
+  ft3.5  min 70-74 goles 0    n  1023 precio 0.155 A 0.006 B 0.005 real 0.005 | Más (último precio) ROI -92.6% | conservador: Más n  1023 ROI  -92.7% z -26.46 | Menos n  1023 ROI  +10.1% z +13.80
+  ft3.5  min 70-74 goles 1    n  3573 precio 0.114 A 0.047 B 0.042 real 0.036 | Más (último precio) ROI -56.8% | conservador: Más n  3573 ROI  -64.8% z -18.26 | Menos n  3573 ROI   +5.0% z +11.68
+  ft3.5  min 70-74 goles 2    n  3990 precio 0.244 A 0.192 B 0.184 real 0.191 | Más (último precio) ROI -20.4% | conservador: Más n  3990 ROI  -32.0% z -13.09 | Menos n  3990 ROI   +2.0% z +2.44
+  ft3.5  min 70-74 goles 3    n  2760 precio 0.594 A 0.555 B 0.551 real 0.555 | Más (último precio) ROI -6.4% | conservador: Más n  2760 ROI  -11.8% z -7.03 | Menos n  2760 ROI   +2.5% z +1.10
+  ft3.5  min 75-79 goles 0    n   695 precio 0.167 A 0.003 B 0.002 real 0.001 | Más (último precio) ROI -98.7% | conservador: Más n   695 ROI  -98.7% z -78.58 | Menos n   695 ROI   +9.3% z +12.45
+  ft3.5  min 75-79 goles 1    n  2748 precio 0.120 A 0.029 B 0.024 real 0.018 | Más (último precio) ROI -78.1% | conservador: Más n  2748 ROI  -81.2% z -26.66 | Menos n  2748 ROI   +6.1% z +14.47
+  ft3.5  min 75-79 goles 2    n  3903 precio 0.196 A 0.134 B 0.130 real 0.131 | Más (último precio) ROI -31.2% | conservador: Más n  3903 ROI  -42.4% z -16.14 | Menos n  3903 ROI   +3.9% z +5.66
+  ft3.5  min 75-79 goles 3    n  2975 precio 0.530 A 0.482 B 0.473 real 0.486 | Más (último precio) ROI -7.9% | conservador: Más n  2975 ROI  -14.9% z -8.26 | Menos n  2975 ROI   +2.6% z +1.36
+  ft3.5  min 80-84 goles 0    n   468 precio 0.173 A 0.001 B 0.001 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   468 ROI -100.0% z -21633307652.78 | Menos n   468 ROI  +11.6% z +11.94
+  ft3.5  min 80-84 goles 1    n  1988 precio 0.141 A 0.013 B 0.011 real 0.010 | Más (último precio) ROI -89.8% | conservador: Más n  1988 ROI  -90.1% z -34.34 | Menos n  1988 ROI   +6.9% z +14.91
+  ft3.5  min 80-84 goles 2    n  3748 precio 0.155 A 0.086 B 0.081 real 0.079 | Más (último precio) ROI -44.6% | conservador: Más n  3748 ROI  -54.3% z -18.67 | Menos n  3748 ROI   +4.8% z +8.54
+  ft3.5  min 80-84 goles 3    n  3125 precio 0.452 A 0.391 B 0.380 real 0.393 | Más (último precio) ROI -13.2% | conservador: Más n  3125 ROI  -21.3% z -11.07 | Menos n  3125 ROI   +4.3% z +2.72
+  ft3.5  min 85-89 goles 0    n   328 precio 0.199 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   328 ROI -100.0% z -18110770276.27 | Menos n   328 ROI  +12.1% z +9.79
+  ft3.5  min 85-89 goles 1    n  1408 precio 0.163 A 0.005 B 0.004 real 0.001 | Más (último precio) ROI -99.9% | conservador: Más n  1408 ROI  -99.9% z -734.68 | Menos n  1408 ROI   +8.3% z +16.49
+  ft3.5  min 85-89 goles 2    n  3395 precio 0.129 A 0.045 B 0.041 real 0.041 | Más (último precio) ROI -59.5% | conservador: Más n  3395 ROI  -68.8% z -22.81 | Menos n  3395 ROI   +5.4% z +11.52
+  ft3.5  min 85-89 goles 3    n  3237 precio 0.355 A 0.284 B 0.274 real 0.285 | Más (último precio) ROI -20.5% | conservador: Más n  3237 ROI  -32.2% z -15.55 | Menos n  3237 ROI   +5.1% z +4.09
+  ft3.5  min 90-94 goles 0    n   250 precio 0.257 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   250 ROI -100.0% z -15811388300.84 | Menos n   250 ROI  +19.7% z +10.82
+  ft3.5  min 90-94 goles 1    n   940 precio 0.216 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   940 ROI -100.0% z -30659419433.51 | Menos n   940 ROI  +13.7% z +17.24
+  ft3.5  min 90-94 goles 2    n  2349 precio 0.166 A nan B nan real 0.017 | Más (último precio) ROI -80.9% | conservador: Más n  2349 ROI  -85.7% z -30.33 | Menos n  2349 ROI  +10.5% z +19.37
+  ft3.5  min 90-94 goles 3    n  3163 precio 0.266 A nan B nan real 0.167 | Más (último precio) ROI -34.1% | conservador: Más n  3163 ROI  -49.8% z -21.54 | Menos n  3163 ROI   +7.0% z +7.28
+  ft3.5  min 95-99 goles 1    n   439 precio 0.253 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   439 ROI -100.0% z -20952326839.76 | Menos n   439 ROI  +24.2% z +15.65
+  ft3.5  min 95-99 goles 2    n   846 precio 0.203 A nan B nan real 0.005 | Más (último precio) ROI -93.7% | conservador: Más n   846 ROI  -94.1% z -28.76 | Menos n   846 ROI  +18.2% z +17.97
+  ft3.5  min 95-99 goles 3    n  1472 precio 0.235 A nan B nan real 0.073 | Más (último precio) ROI -64.2% | conservador: Más n  1472 ROI  -75.1% z -25.12 | Menos n  1472 ROI  +14.7% z +13.38
+  ft4.5  min  0-4  goles 0    n 13329 precio 0.198 A 0.166 B 0.148 real 0.160 | Más (último precio) ROI -20.8% | conservador: Más n 13329 ROI  -30.2% z -18.81 | Menos n 13329 ROI   +0.2% z +0.40
+  ft4.5  min  0-4  goles 1    n   170 precio 0.344 A 0.328 B 0.313 real 0.353 | Más (último precio) ROI +6.5% | conservador: Más n   170 ROI   -5.6% z -0.51 | Menos n   170 ROI   -5.7% z -1.00
+  ft4.5  min  5-9  goles 0    n 12618 precio 0.181 A 0.151 B 0.133 real 0.142 | Más (último precio) ROI -22.7% | conservador: Más n 12618 ROI  -32.1% z -18.69 | Menos n 12618 ROI   +0.3% z +0.80
+  ft4.5  min  5-9  goles 1    n  1648 precio 0.324 A 0.315 B 0.296 real 0.312 | Más (último precio) ROI -6.8% | conservador: Más n  1648 ROI  -14.8% z -4.32 | Menos n  1648 ROI   -5.3% z -3.23
+  ft4.5  min 10-14 goles 0    n 11066 precio 0.166 A 0.129 B 0.113 real 0.124 | Más (último precio) ROI -23.8% | conservador: Más n 11066 ROI  -34.2% z -17.64 | Menos n 11066 ROI   +0.9% z +2.32
+  ft4.5  min 10-14 goles 1    n  2991 precio 0.303 A 0.289 B 0.272 real 0.271 | Más (último precio) ROI -13.5% | conservador: Más n  2991 ROI  -20.9% z -7.98 | Menos n  2991 ROI   -1.6% z -1.39
+  ft4.5  min 10-14 goles 2    n   317 precio 0.521 A 0.516 B 0.510 real 0.546 | Más (último precio) ROI +2.6% | conservador: Más n   317 ROI   -3.5% z -0.65 | Menos n   317 ROI  -14.9% z -2.68
+  ft4.5  min 15-19 goles 0    n  9557 precio 0.149 A 0.109 B 0.093 real 0.104 | Más (último precio) ROI -27.8% | conservador: Más n  9557 ROI  -38.0% z -17.49 | Menos n  9557 ROI   +1.1% z +2.84
+  ft4.5  min 15-19 goles 1    n  3913 precio 0.277 A 0.259 B 0.243 real 0.246 | Más (último precio) ROI -14.1% | conservador: Más n  3913 ROI  -23.3% z -9.78 | Menos n  3913 ROI   -1.3% z -1.35
+  ft4.5  min 15-19 goles 2    n   705 precio 0.495 A 0.478 B 0.468 real 0.487 | Más (último precio) ROI -5.5% | conservador: Más n   705 ROI   -9.0% z -2.40 | Menos n   705 ROI   -8.2% z -2.31
+  ft4.5  min 20-24 goles 0    n  8254 precio 0.133 A 0.090 B 0.076 real 0.086 | Más (último precio) ROI -31.9% | conservador: Más n  8254 ROI  -40.9% z -16.48 | Menos n  8254 ROI   +1.7% z +4.57
+  ft4.5  min 20-24 goles 1    n  4568 precio 0.250 A 0.228 B 0.214 real 0.222 | Más (último precio) ROI -13.1% | conservador: Más n  4568 ROI  -22.6% z -9.39 | Menos n  4568 ROI   -1.5% z -1.81
+  ft4.5  min 20-24 goles 2    n  1133 precio 0.454 A 0.442 B 0.428 real 0.442 | Más (último precio) ROI -5.8% | conservador: Más n  1133 ROI  -11.4% z -3.57 | Menos n  1133 ROI   -5.7% z -2.18
+  ft4.5  min 20-24 goles 3    n   172 precio 0.723 A 0.741 B 0.734 real 0.721 | Más (último precio) ROI -1.0% | conservador: Más n   172 ROI   -3.8% z -0.76 | Menos n   172 ROI   -8.9% z -0.75
+  ft4.5  min 25-29 goles 0    n  7080 precio 0.125 A 0.074 B 0.062 real 0.070 | Más (último precio) ROI -38.1% | conservador: Más n  7080 ROI  -47.1% z -17.54 | Menos n  7080 ROI   +2.4% z +6.44
+  ft4.5  min 25-29 goles 1    n  4929 precio 0.222 A 0.196 B 0.183 real 0.184 | Más (último precio) ROI -18.6% | conservador: Más n  4929 ROI  -28.1% z -11.62 | Menos n  4929 ROI   +0.0% z +0.01
+  ft4.5  min 25-29 goles 2    n  1638 precio 0.420 A 0.411 B 0.396 real 0.409 | Más (último precio) ROI -5.5% | conservador: Más n  1638 ROI  -11.6% z -4.06 | Menos n  1638 ROI   -5.2% z -2.54
+  ft4.5  min 25-29 goles 3    n   312 precio 0.706 A 0.699 B 0.687 real 0.683 | Más (último precio) ROI -4.2% | conservador: Más n   312 ROI   -7.3% z -1.85 | Menos n   312 ROI   -6.2% z -0.74
+  ft4.5  min 30-34 goles 0    n  5985 precio 0.117 A 0.060 B 0.048 real 0.056 | Más (último precio) ROI -44.1% | conservador: Más n  5985 ROI  -53.0% z -18.34 | Menos n  5985 ROI   +3.0% z +7.89
+  ft4.5  min 30-34 goles 1    n  5153 precio 0.195 A 0.168 B 0.155 real 0.158 | Más (último precio) ROI -19.9% | conservador: Más n  5153 ROI  -30.2% z -12.01 | Menos n  5153 ROI   +0.1% z +0.15
+  ft4.5  min 30-34 goles 2    n  2042 precio 0.384 A 0.368 B 0.359 real 0.372 | Más (último precio) ROI -6.4% | conservador: Más n  2042 ROI  -13.6% z -5.06 | Menos n  2042 ROI   -4.5% z -2.62
+  ft4.5  min 30-34 goles 3    n   482 precio 0.664 A 0.652 B 0.649 real 0.647 | Más (último precio) ROI -4.7% | conservador: Más n   482 ROI   -8.1% z -2.45 | Menos n   482 ROI   -6.7% z -1.09
+  ft4.5  min 35-39 goles 0    n  4948 precio 0.116 A 0.047 B 0.037 real 0.042 | Más (último precio) ROI -53.9% | conservador: Más n  4948 ROI  -61.5% z -20.29 | Menos n  4948 ROI   +4.1% z +10.67
+  ft4.5  min 35-39 goles 1    n  5262 precio 0.173 A 0.140 B 0.128 real 0.137 | Más (último precio) ROI -19.5% | conservador: Más n  5262 ROI  -30.6% z -11.11 | Menos n  5262 ROI   -0.1% z -0.19
+  ft4.5  min 35-39 goles 2    n  2434 precio 0.350 A 0.332 B 0.318 real 0.328 | Más (último precio) ROI -9.7% | conservador: Más n  2434 ROI  -17.0% z -6.56 | Menos n  2434 ROI   -2.7% z -1.90
+  ft4.5  min 35-39 goles 3    n   676 precio 0.630 A 0.601 B 0.609 real 0.614 | Más (último precio) ROI -3.8% | conservador: Más n   676 ROI   -7.1% z -2.25 | Menos n   676 ROI   -4.6% z -0.92
+  ft4.5  min 35-39 goles 4    n   151 precio 0.877 A 0.889 B 0.882 real 0.887 | Más (último precio) ROI -0.1% | conservador: Más n   151 ROI   -1.2% z -0.40 | Menos n   151 ROI  -15.3% z -0.73
+  ft4.5  min 40-44 goles 0    n  3954 precio 0.118 A 0.036 B 0.027 real 0.032 | Más (último precio) ROI -63.2% | conservador: Más n  3954 ROI  -68.4% z -21.15 | Menos n  3954 ROI   +4.9% z +11.95
+  ft4.5  min 40-44 goles 1    n  5231 precio 0.148 A 0.114 B 0.103 real 0.111 | Más (último precio) ROI -24.2% | conservador: Más n  5231 ROI  -35.1% z -12.01 | Menos n  5231 ROI   +0.3% z +0.53
+  ft4.5  min 40-44 goles 2    n  2786 precio 0.312 A 0.291 B 0.275 real 0.289 | Más (último precio) ROI -10.1% | conservador: Más n  2786 ROI  -18.1% z -6.69 | Menos n  2786 ROI   -2.5% z -2.07
+  ft4.5  min 40-44 goles 3    n   927 precio 0.587 A 0.563 B 0.566 real 0.574 | Más (último precio) ROI -2.4% | conservador: Más n   927 ROI   -7.2% z -2.53 | Menos n   927 ROI   -4.4% z -1.14
+  ft4.5  min 40-44 goles 4    n   247 precio 0.851 A 0.869 B 0.861 real 0.846 | Más (último precio) ROI +0.0% | conservador: Más n   247 ROI   -1.6% z -0.44 | Menos n   247 ROI   -8.7% z -0.58
+  ft4.5  min 45-49 goles 0    n  3024 precio 0.127 A 0.025 B 0.018 real 0.022 | Más (último precio) ROI -71.8% | conservador: Más n  3024 ROI  -77.1% z -23.63 | Menos n  3024 ROI   +6.8% z +15.14
+  ft4.5  min 45-49 goles 1    n  5324 precio 0.124 A 0.093 B 0.083 real 0.090 | Más (último precio) ROI -25.7% | conservador: Más n  5324 ROI  -36.0% z -11.20 | Menos n  5324 ROI   +0.6% z +1.38
+  ft4.5  min 45-49 goles 2    n  3375 precio 0.267 A 0.243 B 0.230 real 0.242 | Más (último precio) ROI -12.2% | conservador: Más n  3375 ROI  -20.1% z -7.54 | Menos n  3375 ROI   -1.2% z -1.21
+  ft4.5  min 45-49 goles 3    n  1366 precio 0.544 A 0.523 B 0.516 real 0.535 | Más (último precio) ROI -3.2% | conservador: Más n  1366 ROI   -7.3% z -2.93 | Menos n  1366 ROI   -4.5% z -1.55
+  ft4.5  min 45-49 goles 4    n   430 precio 0.824 A 0.835 B 0.830 real 0.830 | Más (último precio) ROI +1.6% | conservador: Más n   430 ROI   -2.4% z -1.05 | Menos n   430 ROI  -10.6% z -0.98
+  ft4.5  min 50-54 goles 0    n  1868 precio 0.145 A 0.014 B 0.010 real 0.008 | Más (último precio) ROI -89.6% | conservador: Más n  1868 ROI  -90.4% z -32.89 | Menos n  1868 ROI   +7.9% z +15.51
+  ft4.5  min 50-54 goles 1    n  4326 precio 0.113 A 0.061 B 0.053 real 0.056 | Más (último precio) ROI -43.8% | conservador: Más n  4326 ROI  -52.5% z -15.61 | Menos n  4326 ROI   +2.8% z +6.47
+  ft4.5  min 50-54 goles 2    n  3362 precio 0.220 A 0.183 B 0.172 real 0.174 | Más (último precio) ROI -20.4% | conservador: Más n  3362 ROI  -29.0% z -9.59 | Menos n  3362 ROI   +1.2% z +1.40
+  ft4.5  min 50-54 goles 3    n  1574 precio 0.479 A 0.436 B 0.435 real 0.445 | Más (último precio) ROI -7.2% | conservador: Más n  1574 ROI  -11.8% z -4.15 | Menos n  1574 ROI   -0.7% z -0.30
+  ft4.5  min 50-54 goles 4    n   568 precio 0.784 A 0.785 B 0.784 real 0.810 | Más (último precio) ROI +3.2% | conservador: Más n   568 ROI   +0.9% z +0.42 | Menos n   568 ROI  -17.4% z -2.24
+  ft4.5  min 55-59 goles 0    n  1484 precio 0.161 A 0.008 B 0.006 real 0.003 | Más (último precio) ROI -96.8% | conservador: Más n  1484 ROI  -96.8% z -49.20 | Menos n  1484 ROI  +10.3% z +17.37
+  ft4.5  min 55-59 goles 1    n  4034 precio 0.112 A 0.043 B 0.037 real 0.036 | Más (último precio) ROI -60.8% | conservador: Más n  4034 ROI  -68.4% z -22.99 | Menos n  4034 ROI   +4.6% z +11.44
+  ft4.5  min 55-59 goles 2    n  3683 precio 0.183 A 0.142 B 0.132 real 0.136 | Más (último precio) ROI -22.8% | conservador: Más n  3683 ROI  -34.0% z -10.82 | Menos n  3683 ROI   +1.6% z +2.35
+  ft4.5  min 55-59 goles 3    n  1958 precio 0.419 A 0.379 B 0.374 real 0.384 | Más (último precio) ROI -5.0% | conservador: Más n  1958 ROI  -12.7% z -4.18 | Menos n  1958 ROI   +0.3% z +0.18
+  ft4.5  min 55-59 goles 4    n   775 precio 0.740 A 0.740 B 0.739 real 0.754 | Más (último precio) ROI +2.5% | conservador: Más n   775 ROI   -1.5% z -0.66 | Menos n   775 ROI  -11.5% z -1.89
+  ft4.5  min 60-64 goles 0    n  1047 precio 0.178 A 0.004 B 0.003 real 0.001 | Más (último precio) ROI -99.8% | conservador: Más n  1047 ROI  -99.8% z -551.29 | Menos n  1047 ROI  +11.9% z +16.27
+  ft4.5  min 60-64 goles 1    n  3347 precio 0.117 A 0.028 B 0.023 real 0.020 | Más (último precio) ROI -75.1% | conservador: Más n  3347 ROI  -80.8% z -29.04 | Menos n  3347 ROI   +6.1% z +15.51
+  ft4.5  min 60-64 goles 2    n  3752 precio 0.149 A 0.107 B 0.098 real 0.103 | Más (último precio) ROI -22.8% | conservador: Más n  3752 ROI  -36.8% z -10.54 | Menos n  3752 ROI   +1.5% z +2.55
+  ft4.5  min 60-64 goles 3    n  2209 precio 0.364 A 0.317 B 0.312 real 0.318 | Más (último precio) ROI -11.4% | conservador: Más n  2209 ROI  -20.8% z -7.52 | Menos n  2209 ROI   +1.3% z +0.85
+  ft4.5  min 60-64 goles 4    n  1001 precio 0.695 A 0.688 B 0.689 real 0.708 | Más (último precio) ROI +9.7% | conservador: Más n  1001 ROI   +2.9% z +0.81 | Menos n  1001 ROI   -8.9% z -1.83
+  ft4.5  min 65-69 goles 0    n   760 precio 0.186 A 0.002 B 0.001 real 0.001 | Más (último precio) ROI -99.1% | conservador: Más n   760 ROI  -99.3% z -149.01 | Menos n   760 ROI  +14.5% z +15.62
+  ft4.5  min 65-69 goles 1    n  2621 precio 0.132 A 0.016 B 0.013 real 0.010 | Más (último precio) ROI -89.4% | conservador: Más n  2621 ROI  -90.3% z -39.99 | Menos n  2621 ROI   +7.6% z +18.00
+  ft4.5  min 65-69 goles 2    n  3818 precio 0.122 A 0.075 B 0.069 real 0.074 | Más (último precio) ROI -32.3% | conservador: Más n  3818 ROI  -45.5% z -12.70 | Menos n  3818 ROI   +1.8% z +3.58
+  ft4.5  min 65-69 goles 3    n  2433 precio 0.311 A 0.257 B 0.252 real 0.261 | Más (último precio) ROI -11.6% | conservador: Más n  2433 ROI  -22.9% z -7.39 | Menos n  2433 ROI   +1.8% z +1.40
+  ft4.5  min 65-69 goles 4    n  1178 precio 0.651 A 0.627 B 0.632 real 0.650 | Más (último precio) ROI +7.1% | conservador: Más n  1178 ROI   +1.2% z +0.33 | Menos n  1178 ROI   -4.6% z -1.13
+  ft4.5  min 70-74 goles 0    n   540 precio 0.199 A 0.001 B 0.001 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   540 ROI -100.0% z -23237900077.24 | Menos n   540 ROI  +18.0% z +15.19
+  ft4.5  min 70-74 goles 1    n  1933 precio 0.145 A 0.009 B 0.007 real 0.005 | Más (último precio) ROI -96.1% | conservador: Más n  1933 ROI  -96.3% z -65.06 | Menos n  1933 ROI   +8.0% z +17.25
+  ft4.5  min 70-74 goles 2    n  3606 precio 0.111 A 0.050 B 0.045 real 0.045 | Más (último precio) ROI -52.3% | conservador: Más n  3606 ROI  -63.2% z -19.27 | Menos n  3606 ROI   +3.3% z +7.66
+  ft4.5  min 70-74 goles 3    n  2650 precio 0.256 A 0.198 B 0.192 real 0.208 | Más (último precio) ROI -16.9% | conservador: Más n  2650 ROI  -28.1% z -9.07 | Menos n  2650 ROI   +1.4% z +1.28
+  ft4.5  min 70-74 goles 4    n  1355 precio 0.599 A 0.560 B 0.566 real 0.590 | Más (último precio) ROI +2.4% | conservador: Más n  1355 ROI   -4.0% z -1.51 | Menos n  1355 ROI   -4.6% z -1.40
+  ft4.5  min 75-79 goles 0    n   385 precio 0.198 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   385 ROI -100.0% z -19621416870.35 | Menos n   385 ROI  +17.6% z +13.18
+  ft4.5  min 75-79 goles 1    n  1466 precio 0.160 A 0.004 B 0.003 real 0.001 | Más (último precio) ROI -99.6% | conservador: Más n  1466 ROI  -99.6% z -234.56 | Menos n  1466 ROI   +9.0% z +17.64
+  ft4.5  min 75-79 goles 2    n  2995 precio 0.119 A 0.028 B 0.025 real 0.027 | Más (último precio) ROI -64.2% | conservador: Más n  2995 ROI  -70.0% z -18.47 | Menos n  2995 ROI   +5.8% z +12.63
+  ft4.5  min 75-79 goles 3    n  2844 precio 0.207 A 0.144 B 0.136 real 0.148 | Más (último precio) ROI -25.5% | conservador: Más n  2844 ROI  -37.0% z -11.51 | Menos n  2844 ROI   +2.6% z +3.03
+  ft4.5  min 75-79 goles 4    n  1525 precio 0.534 A 0.488 B 0.487 real 0.517 | Más (último precio) ROI +0.4% | conservador: Más n  1525 ROI   -7.8% z -2.78 | Menos n  1525 ROI   -1.9% z -0.71
+  ft4.5  min 80-84 goles 0    n   257 precio 0.202 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   257 ROI -100.0% z -16031219541.88 | Menos n   257 ROI  +18.0% z +11.15
+  ft4.5  min 80-84 goles 1    n  1049 precio 0.171 A 0.002 B 0.001 real 0.001 | Más (último precio) ROI -99.4% | conservador: Más n  1049 ROI  -99.4% z -172.98 | Menos n  1049 ROI  +11.2% z +16.64
+  ft4.5  min 80-84 goles 2    n  2324 precio 0.135 A 0.013 B 0.011 real 0.012 | Más (último precio) ROI -85.0% | conservador: Más n  2324 ROI  -86.1% z -28.20 | Menos n  2324 ROI   +6.9% z +15.22
+  ft4.5  min 80-84 goles 3    n  2947 precio 0.158 A 0.091 B 0.084 real 0.090 | Más (último precio) ROI -37.7% | conservador: Más n  2947 ROI  -48.6% z -14.00 | Menos n  2947 ROI   +4.0% z +6.02
+  ft4.5  min 80-84 goles 4    n  1737 precio 0.454 A 0.395 B 0.394 real 0.436 | Más (último precio) ROI +1.5% | conservador: Más n  1737 ROI   -9.0% z -2.77 | Menos n  1737 ROI   -2.5% z -1.14
+  ft4.5  min 85-89 goles 0    n   224 precio 0.222 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   224 ROI -100.0% z -14966629547.10 | Menos n   224 ROI  +15.6% z +8.99
+  ft4.5  min 85-89 goles 1    n   768 precio 0.199 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   768 ROI -100.0% z -27712812921.10 | Menos n   768 ROI  +12.5% z +15.02
+  ft4.5  min 85-89 goles 2    n  1650 precio 0.158 A 0.004 B 0.004 real 0.004 | Más (último precio) ROI -95.2% | conservador: Más n  1650 ROI  -96.0% z -58.69 | Menos n  1650 ROI   +8.4% z +16.56
+  ft4.5  min 85-89 goles 3    n  2889 precio 0.131 A 0.046 B 0.042 real 0.043 | Más (último precio) ROI -58.7% | conservador: Más n  2889 ROI  -68.1% z -20.82 | Menos n  2889 ROI   +5.7% z +10.87
+  ft4.5  min 85-89 goles 4    n  1895 precio 0.353 A 0.287 B 0.284 real 0.327 | Más (último precio) ROI -4.2% | conservador: Más n  1895 ROI  -19.9% z -6.32 | Menos n  1895 ROI   -1.3% z -0.79
+  ft4.5  min 90-94 goles 0    n   216 precio 0.258 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   216 ROI -100.0% z -14696938456.70 | Menos n   216 ROI  +19.5% z +9.97
+  ft4.5  min 90-94 goles 1    n   630 precio 0.240 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   630 ROI -100.0% z -25099800796.02 | Menos n   630 ROI  +16.4% z +15.47
+  ft4.5  min 90-94 goles 2    n  1238 precio 0.209 A nan B nan real 0.001 | Más (último precio) ROI -99.8% | conservador: Más n  1238 ROI  -99.8% z -627.27 | Menos n  1238 ROI  +14.4% z +20.04
+  ft4.5  min 90-94 goles 3    n  2187 precio 0.159 A nan B nan real 0.017 | Más (último precio) ROI -83.3% | conservador: Más n  2187 ROI  -85.8% z -31.61 | Menos n  2187 ROI   +9.0% z +17.27
+  ft4.5  min 90-94 goles 4    n  1911 precio 0.257 A nan B nan real 0.187 | Más (último precio) ROI -16.7% | conservador: Más n  1911 ROI  -39.6% z -12.23 | Menos n  1911 ROI   +3.3% z +2.70
+  ft4.5  min 95-99 goles 1    n   315 precio 0.269 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   315 ROI -100.0% z -17748239349.30 | Menos n   315 ROI  +24.3% z +13.24
+  ft4.5  min 95-99 goles 2    n   449 precio 0.254 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   449 ROI -100.0% z -21189620100.42 | Menos n   449 ROI  +25.7% z +15.97
+  ft4.5  min 95-99 goles 3    n   732 precio 0.197 A nan B nan real 0.005 | Más (último precio) ROI -95.6% | conservador: Más n   732 ROI  -97.9% z -80.91 | Menos n   732 ROI  +17.0% z +15.76
+  ft4.5  min 95-99 goles 4    n   801 precio 0.225 A nan B nan real 0.087 | Más (último precio) ROI -65.3% | conservador: Más n   801 ROI  -73.9% z -20.75 | Menos n   801 ROI  +11.8% z +7.80
+  ft5.5  min  0-4  goles 0    n  8300 precio 0.149 A 0.084 B 0.063 real 0.075 | Más (último precio) ROI -41.1% | conservador: Más n  8300 ROI  -50.6% z -21.81 | Menos n  8300 ROI   +4.1% z +10.55
+  ft5.5  min  5-9  goles 0    n  7783 precio 0.136 A 0.075 B 0.055 real 0.065 | Más (último precio) ROI -44.6% | conservador: Más n  7783 ROI  -54.6% z -23.85 | Menos n  7783 ROI   +3.0% z +8.33
+  ft5.5  min  5-9  goles 1    n  1066 precio 0.200 A 0.173 B 0.144 real 0.170 | Más (último precio) ROI -13.9% | conservador: Más n  1066 ROI  -23.9% z -4.01 | Menos n  1066 ROI   -2.0% z -1.40
+  ft5.5  min 10-14 goles 0    n  6648 precio 0.131 A 0.063 B 0.045 real 0.054 | Más (último precio) ROI -49.3% | conservador: Más n  6648 ROI  -58.6% z -23.25 | Menos n  6648 ROI   +3.7% z +9.99
+  ft5.5  min 10-14 goles 1    n  1975 precio 0.183 A 0.154 B 0.128 real 0.135 | Más (último precio) ROI -27.4% | conservador: Más n  1975 ROI  -36.6% z -8.78 | Menos n  1975 ROI   +0.7% z +0.68
+  ft5.5  min 10-14 goles 2    n   228 precio 0.331 A 0.310 B 0.290 real 0.329 | Más (último precio) ROI -7.1% | conservador: Más n   228 ROI  -16.2% z -1.89 | Menos n   228 ROI   -8.6% z -1.95
+  ft5.5  min 15-19 goles 0    n  5499 precio 0.129 A 0.052 B 0.035 real 0.045 | Más (último precio) ROI -53.9% | conservador: Más n  5499 ROI  -60.9% z -21.13 | Menos n  5499 ROI   +3.8% z +10.13
+  ft5.5  min 15-19 goles 1    n  2569 precio 0.163 A 0.133 B 0.110 real 0.123 | Más (último precio) ROI -25.9% | conservador: Más n  2569 ROI  -36.0% z -9.15 | Menos n  2569 ROI   +0.1% z +0.10
+  ft5.5  min 15-19 goles 2    n   471 precio 0.307 A 0.280 B 0.253 real 0.280 | Más (último precio) ROI -15.7% | conservador: Más n   471 ROI  -22.6% z -3.58 | Menos n   471 ROI   -3.3% z -1.12
+  ft5.5  min 20-24 goles 0    n  4522 precio 0.133 A 0.041 B 0.027 real 0.035 | Más (último precio) ROI -60.8% | conservador: Más n  4522 ROI  -67.8% z -22.86 | Menos n  4522 ROI   +4.5% z +11.55
+  ft5.5  min 20-24 goles 1    n  2965 precio 0.151 A 0.111 B 0.092 real 0.102 | Más (último precio) ROI -30.0% | conservador: Más n  2965 ROI  -40.7% z -10.63 | Menos n  2965 ROI   +1.1% z +1.64
+  ft5.5  min 20-24 goles 2    n   756 precio 0.272 A 0.249 B 0.220 real 0.233 | Más (último precio) ROI -21.1% | conservador: Más n   756 ROI  -30.5% z -5.86 | Menos n   756 ROI   -0.8% z -0.36
+  ft5.5  min 25-29 goles 0    n  3646 precio 0.137 A 0.032 B 0.020 real 0.029 | Más (último precio) ROI -66.1% | conservador: Más n  3646 ROI  -73.8% z -24.44 | Menos n  3646 ROI   +4.9% z +11.64
+  ft5.5  min 25-29 goles 1    n  3166 precio 0.136 A 0.091 B 0.075 real 0.084 | Más (último precio) ROI -31.2% | conservador: Más n  3166 ROI  -44.3% z -11.59 | Menos n  3166 ROI   +1.7% z +2.74
+  ft5.5  min 25-29 goles 2    n  1088 precio 0.245 A 0.224 B 0.195 real 0.197 | Más (último precio) ROI -23.3% | conservador: Más n  1088 ROI  -32.9% z -6.74 | Menos n  1088 ROI   +0.5% z +0.31
+  ft5.5  min 25-29 goles 3    n   234 precio 0.481 A 0.456 B 0.428 real 0.470 | Más (último precio) ROI -2.4% | conservador: Más n   234 ROI   -8.3% z -1.13 | Menos n   234 ROI   -6.8% z -1.13
+  ft5.5  min 30-34 goles 0    n  2905 precio 0.140 A 0.024 B 0.015 real 0.022 | Más (último precio) ROI -75.1% | conservador: Más n  2905 ROI  -78.4% z -25.24 | Menos n  2905 ROI   +5.6% z +12.59
+  ft5.5  min 30-34 goles 1    n  3262 precio 0.127 A 0.075 B 0.059 real 0.067 | Más (último precio) ROI -38.7% | conservador: Más n  3262 ROI  -49.4% z -12.87 | Menos n  3262 ROI   +2.0% z +3.73
+  ft5.5  min 30-34 goles 2    n  1337 precio 0.214 A 0.188 B 0.167 real 0.177 | Más (último precio) ROI -20.4% | conservador: Más n  1337 ROI  -32.1% z -6.93 | Menos n  1337 ROI   -0.7% z -0.51
+  ft5.5  min 30-34 goles 3    n   337 precio 0.432 A 0.402 B 0.382 real 0.401 | Más (último precio) ROI -12.6% | conservador: Más n   337 ROI  -17.7% z -3.02 | Menos n   337 ROI   -3.2% z -0.71
+  ft5.5  min 35-39 goles 0    n  2328 precio 0.149 A 0.017 B 0.010 real 0.014 | Más (último precio) ROI -82.5% | conservador: Más n  2328 ROI  -84.4% z -26.35 | Menos n  2328 ROI   +6.9% z +14.52
+  ft5.5  min 35-39 goles 1    n  3237 precio 0.121 A 0.059 B 0.046 real 0.053 | Más (último precio) ROI -45.5% | conservador: Más n  3237 ROI  -54.9% z -14.08 | Menos n  3237 ROI   +2.6% z +5.23
+  ft5.5  min 35-39 goles 2    n  1606 precio 0.187 A 0.160 B 0.139 real 0.149 | Más (último precio) ROI -22.4% | conservador: Más n  1606 ROI  -34.1% z -7.74 | Menos n  1606 ROI   -0.4% z -0.41
+  ft5.5  min 35-39 goles 3    n   475 precio 0.390 A 0.345 B 0.339 real 0.339 | Más (último precio) ROI -18.2% | conservador: Más n   475 ROI  -25.2% z -4.55 | Menos n   475 ROI   -0.9% z -0.26
+  ft5.5  min 40-44 goles 0    n  1741 precio 0.156 A 0.012 B 0.007 real 0.009 | Más (último precio) ROI -89.8% | conservador: Más n  1741 ROI  -90.2% z -30.17 | Menos n  1741 ROI   +7.6% z +14.37
+  ft5.5  min 40-44 goles 1    n  3000 precio 0.121 A 0.046 B 0.034 real 0.040 | Más (último precio) ROI -53.9% | conservador: Más n  3000 ROI  -62.6% z -16.20 | Menos n  3000 ROI   +3.6% z +7.59
+  ft5.5  min 40-44 goles 2    n  1827 precio 0.164 A 0.133 B 0.113 real 0.116 | Más (último precio) ROI -30.6% | conservador: Más n  1827 ROI  -41.9% z -9.96 | Menos n  1827 ROI   +0.7% z +0.77
+  ft5.5  min 40-44 goles 3    n   647 precio 0.340 A 0.307 B 0.296 real 0.304 | Más (último precio) ROI -14.4% | conservador: Más n   647 ROI  -22.5% z -4.40 | Menos n   647 ROI   -1.8% z -0.67
+  ft5.5  min 40-44 goles 4    n   173 precio 0.635 A 0.618 B 0.587 real 0.590 | Más (último precio) ROI -6.6% | conservador: Más n   173 ROI  -11.4% z -1.81 | Menos n   173 ROI   +2.5% z +0.25
+  ft5.5  min 45-49 goles 0    n  1218 precio 0.178 A 0.007 B 0.004 real 0.005 | Más (último precio) ROI -95.8% | conservador: Más n  1218 ROI  -97.8% z -101.27 | Menos n  1218 ROI  +11.5% z +16.67
+  ft5.5  min 45-49 goles 1    n  2733 precio 0.123 A 0.035 B 0.025 real 0.030 | Más (último precio) ROI -62.1% | conservador: Más n  2733 ROI  -69.4% z -17.88 | Menos n  2733 ROI   +5.0% z +10.37
+  ft5.5  min 45-49 goles 2    n  2201 precio 0.132 A 0.102 B 0.087 real 0.094 | Más (último precio) ROI -28.4% | conservador: Más n  2201 ROI  -39.9% z -8.83 | Menos n  2201 ROI   +0.7% z +0.92
+  ft5.5  min 45-49 goles 3    n   944 precio 0.296 A 0.272 B 0.252 real 0.264 | Más (último precio) ROI -12.1% | conservador: Más n   944 ROI  -20.1% z -3.88 | Menos n   944 ROI   -0.8% z -0.38
+  ft5.5  min 45-49 goles 4    n   320 precio 0.570 A 0.553 B 0.528 real 0.544 | Más (último precio) ROI -7.2% | conservador: Más n   320 ROI  -11.0% z -2.18 | Menos n   320 ROI   -4.4% z -0.71
+  ft5.5  min 50-54 goles 0    n   728 precio 0.202 A 0.003 B 0.002 real 0.001 | Más (último precio) ROI -97.1% | conservador: Más n   728 ROI  -97.1% z -32.99 | Menos n   728 ROI  +14.4% z +14.99
+  ft5.5  min 50-54 goles 1    n  1987 precio 0.138 A 0.020 B 0.014 real 0.016 | Más (último precio) ROI -80.2% | conservador: Más n  1987 ROI  -82.0% z -21.88 | Menos n  1987 ROI   +5.2% z +10.73
+  ft5.5  min 50-54 goles 2    n  2117 precio 0.117 A 0.068 B 0.056 real 0.055 | Más (último precio) ROI -50.1% | conservador: Más n  2117 ROI  -58.8% z -13.60 | Menos n  2117 ROI   +2.8% z +4.68
+  ft5.5  min 50-54 goles 3    n  1071 precio 0.241 A 0.197 B 0.186 real 0.190 | Más (último precio) ROI -19.8% | conservador: Más n  1071 ROI  -27.6% z -5.23 | Menos n  1071 ROI   +1.5% z +0.95
+  ft5.5  min 50-54 goles 4    n   404 precio 0.497 A 0.469 B 0.456 real 0.475 | Más (último precio) ROI -2.5% | conservador: Más n   404 ROI   -9.6% z -1.84 | Menos n   404 ROI   -1.8% z -0.36
+  ft5.5  min 55-59 goles 0    n   585 precio 0.212 A 0.002 B 0.001 real 0.002 | Más (último precio) ROI -95.9% | conservador: Más n   585 ROI  -95.9% z -23.25 | Menos n   585 ROI  +16.7% z +14.95
+  ft5.5  min 55-59 goles 1    n  1709 precio 0.155 A 0.012 B 0.008 real 0.009 | Más (último precio) ROI -91.1% | conservador: Más n  1709 ROI  -91.8% z -37.21 | Menos n  1709 ROI   +6.7% z +13.04
+  ft5.5  min 55-59 goles 2    n  2151 precio 0.114 A 0.049 B 0.039 real 0.041 | Más (último precio) ROI -57.5% | conservador: Más n  2151 ROI  -63.6% z -14.40 | Menos n  2151 ROI   +3.6% z +6.37
+  ft5.5  min 55-59 goles 3    n  1309 precio 0.206 A 0.156 B 0.144 real 0.143 | Más (último precio) ROI -25.1% | conservador: Más n  1309 ROI  -35.9% z -7.00 | Menos n  1309 ROI   +3.1% z +2.53
+  ft5.5  min 55-59 goles 4    n   553 precio 0.448 A 0.403 B 0.390 real 0.400 | Más (último precio) ROI -11.8% | conservador: Más n   553 ROI  -18.5% z -3.96 | Menos n   553 ROI   +1.2% z +0.32
+  ft5.5  min 55-59 goles 5    n   169 precio 0.760 A 0.769 B 0.747 real 0.811 | Más (último precio) ROI +9.0% | conservador: Más n   169 ROI   +5.9% z +1.27 | Menos n   169 ROI  -24.8% z -1.91
+  ft5.5  min 60-64 goles 0    n   426 precio 0.225 A 0.001 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   426 ROI -100.0% z -20639767440.55 | Menos n   426 ROI  +22.1% z +15.59
+  ft5.5  min 60-64 goles 1    n  1319 precio 0.178 A 0.006 B 0.005 real 0.005 | Más (último precio) ROI -95.1% | conservador: Más n  1319 ROI  -95.2% z -39.78 | Menos n  1319 ROI   +9.2% z +14.74
+  ft5.5  min 60-64 goles 2    n  1974 precio 0.123 A 0.033 B 0.025 real 0.023 | Más (último precio) ROI -67.3% | conservador: Más n  1974 ROI  -74.3% z -17.20 | Menos n  1974 ROI   +5.1% z +9.88
+  ft5.5  min 60-64 goles 3    n  1454 precio 0.165 A 0.116 B 0.106 real 0.097 | Más (último precio) ROI -42.5% | conservador: Más n  1454 ROI  -52.2% z -11.82 | Menos n  1454 ROI   +3.3% z +3.48
+  ft5.5  min 60-64 goles 4    n   704 precio 0.382 A 0.338 B 0.327 real 0.347 | Más (último precio) ROI -2.5% | conservador: Más n   704 ROI  -15.3% z -2.98 | Menos n   704 ROI   -0.3% z -0.09
+  ft5.5  min 60-64 goles 5    n   213 precio 0.720 A 0.725 B 0.700 real 0.737 | Más (último precio) ROI +7.3% | conservador: Más n   213 ROI   +2.4% z +0.43 | Menos n   213 ROI  -12.6% z -1.19
+  ft5.5  min 65-69 goles 0    n   307 precio 0.235 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   307 ROI -100.0% z -17521415467.94 | Menos n   307 ROI  +22.9% z +13.79
+  ft5.5  min 65-69 goles 1    n   947 precio 0.189 A 0.003 B 0.002 real 0.001 | Más (último precio) ROI -99.2% | conservador: Más n   947 ROI  -99.2% z -117.28 | Menos n   947 ROI  +12.5% z +15.64
+  ft5.5  min 65-69 goles 2    n  1721 precio 0.131 A 0.019 B 0.015 real 0.017 | Más (último precio) ROI -79.4% | conservador: Más n  1721 ROI  -83.1% z -23.24 | Menos n  1721 ROI   +4.8% z +9.41
+  ft5.5  min 65-69 goles 3    n  1578 precio 0.141 A 0.082 B 0.074 real 0.069 | Más (último precio) ROI -48.4% | conservador: Más n  1578 ROI  -57.5% z -12.62 | Menos n  1578 ROI   +3.6% z +4.61
+  ft5.5  min 65-69 goles 4    n   840 precio 0.323 A 0.271 B 0.264 real 0.269 | Más (último precio) ROI -7.4% | conservador: Más n   840 ROI  -19.7% z -3.58 | Menos n   840 ROI   +2.3% z +1.02
+  ft5.5  min 65-69 goles 5    n   299 precio 0.675 A 0.661 B 0.641 real 0.686 | Más (último precio) ROI +2.4% | conservador: Más n   299 ROI   -3.7% z -0.90 | Menos n   299 ROI  -11.1% z -1.39
+  ft5.5  min 70-74 goles 0    n   240 precio 0.236 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   240 ROI -100.0% z -15491933384.83 | Menos n   240 ROI  +24.7% z +12.53
+  ft5.5  min 70-74 goles 1    n   631 precio 0.209 A 0.002 B 0.001 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   631 ROI -100.0% z -25119713374.16 | Menos n   631 ROI  +16.6% z +15.65
+  ft5.5  min 70-74 goles 2    n  1375 precio 0.147 A 0.010 B 0.008 real 0.008 | Más (último precio) ROI -92.8% | conservador: Más n  1375 ROI  -93.1% z -35.99 | Menos n  1375 ROI   +6.5% z +12.23
+  ft5.5  min 70-74 goles 3    n  1634 precio 0.114 A 0.055 B 0.048 real 0.051 | Más (último precio) ROI -48.6% | conservador: Más n  1634 ROI  -61.9% z -13.51 | Menos n  1634 ROI   +3.0% z +4.42
+  ft5.5  min 70-74 goles 4    n   930 precio 0.268 A 0.207 B 0.204 real 0.195 | Más (último precio) ROI -23.9% | conservador: Más n   930 ROI  -36.3% z -7.85 | Menos n   930 ROI   +3.9% z +2.22
+  ft5.5  min 70-74 goles 5    n   385 precio 0.615 A 0.592 B 0.576 real 0.584 | Más (último precio) ROI -2.8% | conservador: Más n   385 ROI   -7.8% z -1.62 | Menos n   385 ROI   +1.5% z +0.23
+  ft5.5  min 75-79 goles 0    n   169 precio 0.239 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   169 ROI -100.0% z -13000000000.00 | Menos n   169 ROI  +22.7% z +10.43
+  ft5.5  min 75-79 goles 1    n   452 precio 0.221 A 0.001 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   452 ROI -100.0% z -21260291625.47 | Menos n   452 ROI  +19.1% z +14.46
+  ft5.5  min 75-79 goles 2    n  1077 precio 0.161 A 0.004 B 0.004 real 0.001 | Más (último precio) ROI -98.7% | conservador: Más n  1077 ROI  -98.7% z -75.18 | Menos n  1077 ROI   +7.8% z +14.42
+  ft5.5  min 75-79 goles 3    n  1518 precio 0.122 A 0.033 B 0.027 real 0.030 | Más (último precio) ROI -66.5% | conservador: Más n  1518 ROI  -73.1% z -15.70 | Menos n  1518 ROI   +4.3% z +7.01
+  ft5.5  min 75-79 goles 4    n  1045 precio 0.202 A 0.151 B 0.145 real 0.134 | Más (último precio) ROI -33.6% | conservador: Más n  1045 ROI  -47.0% z -10.01 | Menos n  1045 ROI   +3.3% z +2.48
+  ft5.5  min 75-79 goles 5    n   480 precio 0.545 A 0.513 B 0.498 real 0.512 | Más (último precio) ROI -4.4% | conservador: Más n   480 ROI  -12.2% z -2.71 | Menos n   480 ROI   +1.2% z +0.24
+  ft5.5  min 80-84 goles 1    n   358 precio 0.241 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   358 ROI -100.0% z -18920887928.42 | Menos n   358 ROI  +20.1% z +13.41
+  ft5.5  min 80-84 goles 2    n   776 precio 0.185 A 0.002 B 0.001 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   776 ROI -100.0% z -27856776554.37 | Menos n   776 ROI  +10.5% z +13.90
+  ft5.5  min 80-84 goles 3    n  1295 precio 0.141 A 0.015 B 0.012 real 0.015 | Más (último precio) ROI -80.7% | conservador: Más n  1295 ROI  -82.9% z -18.44 | Menos n  1295 ROI   +6.4% z +10.40
+  ft5.5  min 80-84 goles 4    n  1162 precio 0.153 A 0.095 B 0.091 real 0.090 | Más (último precio) ROI -36.0% | conservador: Más n  1162 ROI  -50.2% z -9.47 | Menos n  1162 ROI   +2.5% z +2.44
+  ft5.5  min 80-84 goles 5    n   573 precio 0.462 A 0.415 B 0.404 real 0.401 | Más (último precio) ROI -7.2% | conservador: Más n   573 ROI  -17.3% z -2.87 | Menos n   573 ROI   +5.5% z +1.45
+  ft5.5  min 85-89 goles 1    n   384 precio 0.229 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   384 ROI -100.0% z -19595917942.27 | Menos n   384 ROI  +15.8% z +11.73
+  ft5.5  min 85-89 goles 2    n   642 precio 0.222 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   642 ROI -100.0% z -25337718918.64 | Menos n   642 ROI  +12.6% z +13.05
+  ft5.5  min 85-89 goles 3    n  1055 precio 0.165 A 0.005 B 0.004 real 0.006 | Más (último precio) ROI -96.8% | conservador: Más n  1055 ROI  -97.0% z -72.25 | Menos n  1055 ROI   +7.6% z +12.23
+  ft5.5  min 85-89 goles 4    n  1180 precio 0.127 A 0.049 B 0.045 real 0.044 | Más (último precio) ROI -55.4% | conservador: Más n  1180 ROI  -68.1% z -13.58 | Menos n  1180 ROI   +3.9% z +5.04
+  ft5.5  min 85-89 goles 5    n   687 precio 0.366 A 0.309 B 0.291 real 0.304 | Más (último precio) ROI -13.3% | conservador: Más n   687 ROI  -28.9% z -5.50 | Menos n   687 ROI   +3.1% z +1.11
+  ft5.5  min 90-94 goles 1    n   396 precio 0.282 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   396 ROI -100.0% z -19899748742.13 | Menos n   396 ROI  +19.4% z +13.09
+  ft5.5  min 90-94 goles 2    n   605 precio 0.271 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   605 ROI -100.0% z -24596747752.50 | Menos n   605 ROI  +17.7% z +15.23
+  ft5.5  min 90-94 goles 3    n   787 precio 0.229 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   787 ROI -100.0% z -28053520278.21 | Menos n   787 ROI  +15.5% z +16.80
+  ft5.5  min 90-94 goles 4    n   883 precio 0.170 A nan B nan real 0.016 | Más (último precio) ROI -84.9% | conservador: Más n   883 ROI  -86.3% z -20.98 | Menos n   883 ROI   +7.8% z +10.16
+  ft5.5  min 90-94 goles 5    n   720 precio 0.259 A nan B nan real 0.158 | Más (último precio) ROI -37.9% | conservador: Más n   720 ROI  -49.7% z -9.00 | Menos n   720 ROI   +7.3% z +3.71
+  ft5.5  min 95-99 goles 1    n   166 precio 0.330 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   166 ROI -100.0% z -12884098726.73 | Menos n   166 ROI  +34.5% z +12.33
+  ft5.5  min 95-99 goles 2    n   215 precio 0.320 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   215 ROI -100.0% z -14662878298.62 | Menos n   215 ROI  +35.7% z +13.87
+  ft5.5  min 95-99 goles 3    n   267 precio 0.306 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   267 ROI -100.0% z -16340134638.37 | Menos n   267 ROI  +30.2% z +13.87
+  ft5.5  min 95-99 goles 4    n   247 precio 0.206 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   247 ROI -100.0% z -15716233645.50 | Menos n   247 ROI  +17.5% z +9.99
+  ft5.5  min 95-99 goles 5    n   288 precio 0.253 A nan B nan real 0.080 | Más (último precio) ROI -65.5% | conservador: Más n   288 ROI  -75.0% z -11.98 | Menos n   288 ROI  +14.3% z +5.55
+  ht0.5  min  0-4  goles 0    n  8058 precio 0.713 A 0.713 B 0.700 real 0.699 | Más (último precio) ROI -3.7% | conservador: Más n  8058 ROI   -7.9% z -11.34 | Menos n  8058 ROI   -9.1% z -5.61
+  ht0.5  min  5-9  goles 0    n  7487 precio 0.700 A 0.685 B 0.671 real 0.667 | Más (último precio) ROI -6.7% | conservador: Más n  7487 ROI  -11.7% z -15.90 | Menos n  7487 ROI   -3.2% z -1.95
+  ht0.5  min 10-14 goles 0    n  6579 precio 0.670 A 0.639 B 0.624 real 0.620 | Más (último precio) ROI -9.6% | conservador: Más n  6579 ROI  -15.1% z -18.11 | Menos n  6579 ROI   +2.5% z +1.45
+  ht0.5  min 15-19 goles 0    n  5720 precio 0.633 A 0.586 B 0.568 real 0.564 | Más (último precio) ROI -12.9% | conservador: Más n  5720 ROI  -19.6% z -20.45 | Menos n  5720 ROI   +5.0% z +3.02
+  ht0.5  min 20-24 goles 0    n  5017 precio 0.585 A 0.526 B 0.507 real 0.502 | Más (último precio) ROI -15.9% | conservador: Más n  5017 ROI  -23.9% z -21.71 | Menos n  5017 ROI   +7.2% z +4.48
+  ht0.5  min 25-29 goles 0    n  4367 precio 0.528 A 0.460 B 0.439 real 0.429 | Más (último precio) ROI -20.3% | conservador: Más n  4367 ROI  -29.3% z -22.89 | Menos n  4367 ROI   +8.9% z +5.84
+  ht0.5  min 30-34 goles 0    n  3853 precio 0.465 A 0.381 B 0.359 real 0.351 | Más (último precio) ROI -24.6% | conservador: Más n  3853 ROI  -35.3% z -23.56 | Menos n  3853 ROI  +10.9% z +7.50
+  ht0.5  min 35-39 goles 0    n  3404 precio 0.397 A 0.288 B 0.271 real 0.264 | Más (último precio) ROI -31.2% | conservador: Más n  3404 ROI  -44.5% z -25.98 | Menos n  3404 ROI  +12.4% z +9.38
+  ht0.5  min 40-44 goles 0    n  2953 precio 0.336 A 0.184 B 0.172 real 0.153 | Más (último precio) ROI -46.3% | conservador: Más n  2953 ROI  -61.3% z -31.89 | Menos n  2953 ROI  +19.7% z +16.83
+  ht0.5  min 45-49 goles 0    n  1345 precio 0.353 A nan B nan real 0.069 | Más (último precio) ROI -75.2% | conservador: Más n  1345 ROI  -81.5% z -35.07 | Menos n  1345 ROI  +36.5% z +23.54
+  ht1.5  min  0-4  goles 0    n  8191 precio 0.428 A 0.365 B 0.341 real 0.354 | Más (último precio) ROI -18.4% | conservador: Más n  8191 ROI  -27.7% z -24.02 | Menos n  8191 ROI   +1.3% z +1.53
+  ht1.5  min  5-9  goles 0    n  7584 precio 0.403 A 0.331 B 0.307 real 0.317 | Más (último precio) ROI -21.2% | conservador: Más n  7584 ROI  -32.0% z -25.94 | Menos n  7584 ROI   +3.0% z +3.56
+  ht1.5  min  5-9  goles 1    n   964 precio 0.678 A 0.692 B 0.677 real 0.669 | Más (último precio) ROI -0.8% | conservador: Más n   964 ROI   -6.1% z -2.66 | Menos n   964 ROI   -7.3% z -1.62
+  ht1.5  min 10-14 goles 0    n  6690 precio 0.365 A 0.280 B 0.258 real 0.264 | Más (último precio) ROI -27.5% | conservador: Más n  6690 ROI  -38.7% z -28.20 | Menos n  6690 ROI   +6.0% z +7.11
+  ht1.5  min 10-14 goles 1    n  1806 precio 0.660 A 0.654 B 0.639 real 0.647 | Más (último precio) ROI -2.5% | conservador: Más n  1806 ROI   -8.6% z -5.18 | Menos n  1806 ROI   -8.2% z -2.69
+  ht1.5  min 15-19 goles 0    n  5822 precio 0.319 A 0.228 B 0.206 real 0.212 | Más (último precio) ROI -31.7% | conservador: Más n  5822 ROI  -44.2% z -28.21 | Menos n  5822 ROI   +6.3% z +7.91
+  ht1.5  min 15-19 goles 1    n  2365 precio 0.630 A 0.604 B 0.591 real 0.597 | Más (último precio) ROI -6.1% | conservador: Más n  2365 ROI  -13.3% z -8.71 | Menos n  2365 ROI   -2.6% z -1.01
+  ht1.5  min 20-24 goles 0    n  5076 precio 0.271 A 0.177 B 0.159 real 0.158 | Más (último precio) ROI -38.8% | conservador: Más n  5076 ROI  -52.0% z -29.47 | Menos n  5076 ROI   +6.9% z +9.51
+  ht1.5  min 20-24 goles 1    n  2734 precio 0.591 A 0.543 B 0.529 real 0.540 | Más (último precio) ROI -9.7% | conservador: Más n  2734 ROI  -17.3% z -11.29 | Menos n  2734 ROI   +1.4% z +0.63
+  ht1.5  min 25-29 goles 0    n  4395 precio 0.228 A 0.131 B 0.115 real 0.113 | Más (último precio) ROI -44.0% | conservador: Más n  4395 ROI  -58.5% z -28.38 | Menos n  4395 ROI   +6.9% z +10.46
+  ht1.5  min 25-29 goles 1    n  2963 precio 0.538 A 0.472 B 0.456 real 0.457 | Más (último precio) ROI -15.8% | conservador: Más n  2963 ROI  -24.8% z -15.62 | Menos n  2963 ROI   +5.1% z +2.72
+  ht1.5  min 30-34 goles 0    n  3833 precio 0.199 A 0.087 B 0.074 real 0.068 | Más (último precio) ROI -51.8% | conservador: Más n  3833 ROI  -67.3% z -27.05 | Menos n  3833 ROI   +9.0% z +14.80
+  ht1.5  min 30-34 goles 1    n  3127 precio 0.477 A 0.389 B 0.374 real 0.380 | Más (último precio) ROI -18.4% | conservador: Más n  3127 ROI  -30.4% z -17.91 | Menos n  3127 ROI   +7.6% z +4.72
+  ht1.5  min 35-39 goles 0    n  3271 precio 0.218 A 0.047 B 0.040 real 0.034 | Más (último precio) ROI -71.1% | conservador: Más n  3271 ROI  -80.2% z -33.24 | Menos n  3271 ROI  +13.7% z +22.93
+  ht1.5  min 35-39 goles 1    n  3164 precio 0.407 A 0.299 B 0.284 real 0.293 | Más (último precio) ROI -24.1% | conservador: Más n  3164 ROI  -39.0% z -21.26 | Menos n  3164 ROI   +9.0% z +6.58
+  ht1.5  min 40-44 goles 0    n  2613 precio 0.295 A 0.017 B 0.015 real 0.011 | Más (último precio) ROI -92.7% | conservador: Más n  2613 ROI  -94.5% z -74.14 | Menos n  2613 ROI  +23.0% z +33.71
+  ht1.5  min 40-44 goles 1    n  3120 precio 0.341 A 0.189 B 0.179 real 0.174 | Más (último precio) ROI -40.0% | conservador: Más n  3120 ROI  -55.9% z -28.61 | Menos n  3120 ROI  +16.3% z +14.02
+  ht1.5  min 45-49 goles 0    n  1022 precio 0.349 A nan B nan real 0.003 | Más (último precio) ROI -99.0% | conservador: Más n  1022 ROI  -99.0% z -162.00 | Menos n  1022 ROI  +43.5% z +35.63
+  ht1.5  min 45-49 goles 1    n  1966 precio 0.350 A nan B nan real 0.086 | Más (último precio) ROI -66.9% | conservador: Más n  1966 ROI  -75.1% z -32.37 | Menos n  1966 ROI  +30.3% z +23.00
+  ht2.5  min  0-4  goles 0    n  8092 precio 0.236 A 0.143 B 0.124 real 0.130 | Más (último precio) ROI -36.1% | conservador: Más n  8092 ROI  -49.7% z -28.78 | Menos n  8092 ROI   +6.0% z +11.44
+  ht2.5  min  5-9  goles 0    n  7504 precio 0.218 A 0.122 B 0.104 real 0.107 | Más (último precio) ROI -40.4% | conservador: Más n  7504 ROI  -55.9% z -31.65 | Menos n  7504 ROI   +6.2% z +12.70
+  ht2.5  min  5-9  goles 1    n   976 precio 0.394 A 0.336 B 0.313 real 0.311 | Más (último precio) ROI -20.4% | conservador: Más n   976 ROI  -31.5% z -8.71 | Menos n   976 ROI   +1.0% z +0.45
+  ht2.5  min 10-14 goles 0    n  6577 precio 0.203 A 0.092 B 0.078 real 0.079 | Más (último precio) ROI -49.4% | conservador: Más n  6577 ROI  -63.9% z -33.98 | Menos n  6577 ROI   +8.7% z +17.85
+  ht2.5  min 10-14 goles 1    n  1839 precio 0.364 A 0.295 B 0.272 real 0.277 | Más (último precio) ROI -21.8% | conservador: Más n  1839 ROI  -35.0% z -12.84 | Menos n  1839 ROI   +1.8% z +1.14
+  ht2.5  min 10-14 goles 2    n   204 precio 0.656 A 0.657 B 0.657 real 0.676 | Más (último precio) ROI +6.7% | conservador: Más n   204 ROI   -0.9% z -0.16 | Menos n   204 ROI  -13.2% z -1.41
+  ht2.5  min 15-19 goles 0    n  5646 precio 0.204 A 0.066 B 0.054 real 0.053 | Más (último precio) ROI -59.9% | conservador: Más n  5646 ROI  -73.7% z -39.06 | Menos n  5646 ROI  +11.2% z +23.27
+  ht2.5  min 15-19 goles 1    n  2382 precio 0.324 A 0.245 B 0.226 real 0.235 | Más (último precio) ROI -23.5% | conservador: Más n  2382 ROI  -38.1% z -14.79 | Menos n  2382 ROI   +3.4% z +2.73
+  ht2.5  min 15-19 goles 2    n   420 precio 0.635 A 0.603 B 0.598 real 0.614 | Más (último precio) ROI -1.5% | conservador: Más n   420 ROI   -8.4% z -2.04 | Menos n   420 ROI   -7.6% z -1.27
+  ht2.5  min 20-24 goles 0    n  4802 precio 0.216 A 0.044 B 0.035 real 0.033 | Más (último precio) ROI -75.2% | conservador: Más n  4802 ROI  -81.6% z -42.92 | Menos n  4802 ROI  +15.2% z +30.54
+  ht2.5  min 20-24 goles 1    n  2766 precio 0.287 A 0.191 B 0.175 real 0.186 | Más (último precio) ROI -32.3% | conservador: Más n  2766 ROI  -46.9% z -19.40 | Menos n  2766 ROI   +4.6% z +4.42
+  ht2.5  min 20-24 goles 2    n   681 precio 0.581 A 0.548 B 0.540 real 0.536 | Más (último precio) ROI -8.3% | conservador: Más n   681 ROI  -16.4% z -4.91 | Menos n   681 ROI   -1.3% z -0.31
+  ht2.5  min 25-29 goles 0    n  3921 precio 0.239 A 0.027 B 0.020 real 0.019 | Más (último precio) ROI -89.0% | conservador: Más n  3921 ROI  -90.6% z -69.81 | Menos n  3921 ROI  +19.2% z +35.75
+  ht2.5  min 25-29 goles 1    n  2969 precio 0.239 A 0.139 B 0.125 real 0.126 | Más (último precio) ROI -40.4% | conservador: Más n  2969 ROI  -57.1% z -23.54 | Menos n  2969 ROI   +6.4% z +7.59
+  ht2.5  min 25-29 goles 2    n   996 precio 0.532 A 0.487 B 0.475 real 0.477 | Más (último precio) ROI -11.3% | conservador: Más n   996 ROI  -20.8% z -7.39 | Menos n   996 ROI   +1.0% z +0.30
+  ht2.5  min 30-34 goles 0    n  3215 precio 0.258 A 0.014 B 0.010 real 0.009 | Más (último precio) ROI -95.3% | conservador: Más n  3215 ROI  -96.6% z -139.47 | Menos n  3215 ROI  +24.3% z +41.08
+  ht2.5  min 30-34 goles 1    n  3105 precio 0.207 A 0.090 B 0.081 real 0.079 | Más (último precio) ROI -50.7% | conservador: Más n  3105 ROI  -66.3% z -25.68 | Menos n  3105 ROI   +7.9% z +11.49
+  ht2.5  min 30-34 goles 2    n  1241 precio 0.476 A 0.407 B 0.398 real 0.393 | Más (último precio) ROI -16.8% | conservador: Más n  1241 ROI  -29.5% z -11.29 | Menos n  1241 ROI   +4.3% z +1.69
+  ht2.5  min 35-39 goles 0    n  2541 precio 0.270 A 0.005 B 0.004 real 0.002 | Más (último precio) ROI -99.4% | conservador: Más n  2541 ROI  -99.4% z -352.05 | Menos n  2541 ROI  +29.2% z +45.39
+  ht2.5  min 35-39 goles 1    n  3041 precio 0.219 A 0.051 B 0.045 real 0.045 | Más (último precio) ROI -63.7% | conservador: Más n  3041 ROI  -75.8% z -29.18 | Menos n  3041 ROI  +12.9% z +19.96
+  ht2.5  min 35-39 goles 2    n  1485 precio 0.398 A 0.310 B 0.301 real 0.308 | Más (último precio) ROI -21.7% | conservador: Más n  1485 ROI  -37.1% z -14.19 | Menos n  1485 ROI   +5.2% z +2.66
+  ht2.5  min 40-44 goles 0    n  1802 precio 0.340 A 0.001 B 0.001 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n  1802 ROI -100.0% z -42449970553.58 | Menos n  1802 ROI  +36.2% z +46.04
+  ht2.5  min 40-44 goles 1    n  2738 precio 0.300 A 0.018 B 0.016 real 0.014 | Más (último precio) ROI -92.0% | conservador: Más n  2738 ROI  -93.8% z -67.12 | Menos n  2738 ROI  +23.3% z +34.43
+  ht2.5  min 40-44 goles 2    n  1653 precio 0.338 A 0.204 B 0.191 real 0.179 | Más (último precio) ROI -38.1% | conservador: Más n  1653 ROI  -55.5% z -21.00 | Menos n  1653 ROI  +14.3% z +9.42
+  ht2.5  min 45-49 goles 0    n   677 precio 0.395 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   677 ROI -100.0% z -26019223662.52 | Menos n   677 ROI  +53.5% z +37.74
+  ht2.5  min 45-49 goles 1    n  1525 precio 0.359 A nan B nan real 0.003 | Más (último precio) ROI -98.4% | conservador: Más n  1525 ROI  -98.7% z -122.70 | Menos n  1525 ROI  +44.9% z +43.79
+  ht2.5  min 45-49 goles 2    n  1188 precio 0.338 A nan B nan real 0.079 | Más (último precio) ROI -69.4% | conservador: Más n  1188 ROI  -77.7% z -29.33 | Menos n  1188 ROI  +29.4% z +19.40
+  ht3.5  min  0-4  goles 0    n  4334 precio 0.244 A 0.049 B 0.036 real 0.041 | Más (último precio) ROI -72.6% | conservador: Más n  4334 ROI  -82.0% z -43.91 | Menos n  4334 ROI  +18.6% z +34.06
+  ht3.5  min  5-9  goles 0    n  3958 precio 0.231 A 0.039 B 0.027 real 0.028 | Más (último precio) ROI -86.7% | conservador: Más n  3958 ROI  -88.3% z -64.37 | Menos n  3958 ROI  +15.9% z +35.66
+  ht3.5  min  5-9  goles 1    n   555 precio 0.217 A 0.127 B 0.108 real 0.119 | Más (último precio) ROI -42.5% | conservador: Más n   555 ROI  -55.1% z -9.04 | Menos n   555 ROI   +3.1% z +1.75
+  ht3.5  min 10-14 goles 0    n  3396 precio 0.231 A 0.026 B 0.018 real 0.019 | Más (último precio) ROI -89.2% | conservador: Más n  3396 ROI  -92.4% z -77.61 | Menos n  3396 ROI  +16.9% z +39.50
+  ht3.5  min 10-14 goles 1    n  1056 precio 0.209 A 0.103 B 0.086 real 0.090 | Más (último precio) ROI -46.2% | conservador: Más n  1056 ROI  -63.9% z -14.67 | Menos n  1056 ROI   +4.9% z +4.31
+  ht3.5  min 15-19 goles 0    n  2899 precio 0.248 A 0.016 B 0.011 real 0.010 | Más (último precio) ROI -94.6% | conservador: Más n  2899 ROI  -95.4% z -92.96 | Menos n  2899 ROI  +19.3% z +44.46
+  ht3.5  min 15-19 goles 1    n  1358 precio 0.208 A 0.077 B 0.063 real 0.069 | Más (último precio) ROI -54.5% | conservador: Más n  1358 ROI  -66.5% z -15.77 | Menos n  1358 ROI   +8.7% z +9.16
+  ht3.5  min 15-19 goles 2    n   250 precio 0.346 A 0.250 B 0.236 real 0.264 | Más (último precio) ROI -20.7% | conservador: Más n   250 ROI  -32.0% z -4.03 | Menos n   250 ROI   -0.1% z -0.03
+  ht3.5  min 20-24 goles 0    n  2549 precio 0.245 A 0.009 B 0.006 real 0.005 | Más (último precio) ROI -97.5% | conservador: Más n  2549 ROI  -97.9% z -150.53 | Menos n  2549 ROI  +21.7% z +48.86
+  ht3.5  min 20-24 goles 1    n  1519 precio 0.221 A 0.052 B 0.042 real 0.042 | Más (último precio) ROI -72.4% | conservador: Más n  1519 ROI  -81.2% z -27.88 | Menos n  1519 ROI  +14.1% z +17.06
+  ht3.5  min 20-24 goles 2    n   398 precio 0.286 A 0.201 B 0.186 real 0.214 | Más (último precio) ROI -26.4% | conservador: Más n   398 ROI  -41.1% z -6.37 | Menos n   398 ROI   +0.4% z +0.16
+  ht3.5  min 25-29 goles 0    n  2167 precio 0.240 A 0.005 B 0.003 real 0.003 | Más (último precio) ROI -98.6% | conservador: Más n  2167 ROI  -99.0% z -230.39 | Menos n  2167 ROI  +24.2% z +55.37
+  ht3.5  min 25-29 goles 1    n  1547 precio 0.239 A 0.031 B 0.024 real 0.025 | Más (último precio) ROI -86.2% | conservador: Más n  1547 ROI  -89.0% z -42.81 | Menos n  1547 ROI  +17.6% z +24.02
+  ht3.5  min 25-29 goles 2    n   575 precio 0.248 A 0.151 B 0.138 real 0.136 | Más (último precio) ROI -38.9% | conservador: Más n   575 ROI  -52.0% z -8.98 | Menos n   575 ROI   +5.5% z +2.89
+  ht3.5  min 30-34 goles 0    n  1768 precio 0.240 A 0.002 B 0.001 real 0.001 | Más (último precio) ROI -99.2% | conservador: Más n  1768 ROI  -99.6% z -374.85 | Menos n  1768 ROI  +24.6% z +57.85
+  ht3.5  min 30-34 goles 1    n  1581 precio 0.253 A 0.015 B 0.012 real 0.013 | Más (último precio) ROI -93.3% | conservador: Más n  1581 ROI  -95.2% z -81.97 | Menos n  1581 ROI  +19.4% z +30.91
+  ht3.5  min 30-34 goles 2    n   712 precio 0.215 A 0.102 B 0.093 real 0.091 | Más (último precio) ROI -48.8% | conservador: Más n   712 ROI  -64.5% z -12.64 | Menos n   712 ROI   +6.8% z +4.63
+  ht3.5  min 30-34 goles 3    n   182 precio 0.507 A 0.432 B 0.418 real 0.407 | Más (último precio) ROI -23.3% | conservador: Más n   182 ROI  -31.8% z -5.02 | Menos n   182 ROI   +6.5% z +0.93
+  ht3.5  min 35-39 goles 0    n  1515 precio 0.244 A 0.001 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n  1515 ROI -100.0% z -38923000912.06 | Menos n  1515 ROI  +24.7% z +56.63
+  ht3.5  min 35-39 goles 1    n  1606 precio 0.259 A 0.006 B 0.005 real 0.004 | Más (último precio) ROI -98.7% | conservador: Más n  1606 ROI  -98.8% z -190.39 | Menos n  1606 ROI  +22.3% z +41.19
+  ht3.5  min 35-39 goles 2    n   840 precio 0.223 A 0.056 B 0.051 real 0.058 | Más (último precio) ROI -58.9% | conservador: Más n   840 ROI  -73.6% z -15.25 | Menos n   840 ROI  +10.0% z +8.60
+  ht3.5  min 35-39 goles 3    n   245 precio 0.439 A 0.331 B 0.320 real 0.310 | Más (último precio) ROI -27.9% | conservador: Más n   245 ROI  -38.1% z -6.04 | Menos n   245 ROI   +9.4% z +1.86
+  ht3.5  min 40-44 goles 0    n  1262 precio 0.321 A 0.000 B 0.000 real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n  1262 ROI -100.0% z -35524639336.66 | Menos n  1262 ROI  +32.7% z +44.37
+  ht3.5  min 40-44 goles 1    n  1456 precio 0.334 A 0.001 B 0.001 real 0.001 | Más (último precio) ROI -99.9% | conservador: Más n  1456 ROI  -99.9% z -759.76 | Menos n  1456 ROI  +31.8% z +42.41
+  ht3.5  min 40-44 goles 2    n   905 precio 0.330 A 0.022 B 0.019 real 0.020 | Más (último precio) ROI -91.0% | conservador: Más n   905 ROI  -94.1% z -62.46 | Menos n   905 ROI  +24.7% z +21.56
+  ht3.5  min 40-44 goles 3    n   339 precio 0.377 A 0.215 B 0.201 real 0.218 | Más (último precio) ROI -25.1% | conservador: Más n   339 ROI  -46.5% z -7.39 | Menos n   339 ROI  +15.1% z +4.01
+  ht3.5  min 45-49 goles 0    n   463 precio 0.409 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   463 ROI -100.0% z -21517434791.35 | Menos n   463 ROI  +54.2% z +33.48
+  ht3.5  min 45-49 goles 1    n   779 precio 0.415 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   779 ROI -100.0% z -27910571473.91 | Menos n   779 ROI  +58.2% z +45.04
+  ht3.5  min 45-49 goles 2    n   571 precio 0.395 A nan B nan real 0.000 | Más (último precio) ROI -100.0% | conservador: Más n   571 ROI -100.0% z -23895606290.70 | Menos n   571 ROI  +52.2% z +33.89
+  ht3.5  min 45-49 goles 3    n   259 precio 0.391 A nan B nan real 0.124 | Más (último precio) ROI -64.5% | conservador: Más n   259 ROI  -70.5% z -10.48 | Menos n   259 ROI  +33.1% z +8.51
+
+  Precio de las familias: CONSERVADOR (comprar «Más» al máximo de los minutos t−2..t; «Menos» a 1 − el mínimo).
+
+=== FAMILIAS (n ≥ 320 partidos) === 7428 · pasan ENTRENO+ELEGIR 3495 (por azar ~187.1) · APRUEBAN 2208 (por azar ~9.35) · sospechosas (ROI ciego > 30 %) 431
+  (las familias se solapan mucho —filtros y ventanas anidados—: el «por azar» supone independencia y es una cota burda)
+  APRUEBA ht3.5 · menos · 31-35 · 0 · A>coste+3 · vivo | entreno n   817 ROI  +27.8% z +43.30 | elegir n   408 ROI  +26.2% z +29.77 | CIEGO n   410 ROI  +27.5% z +39.09
+  APRUEBA ht3.5 · menos · 31-35 · 0 · B>coste+3 · vivo | entreno n   817 ROI  +27.8% z +43.20 | elegir n   408 ROI  +26.2% z +29.77 | CIEGO n   410 ROI  +27.5% z +39.09
+  APRUEBA ht3.5 · menos · 26-30 · 0 · A>coste+3 · vivo | entreno n   959 ROI  +28.0% z +43.75 | elegir n   479 ROI  +25.0% z +30.39 | CIEGO n   480 ROI  +28.2% z +38.62
+  APRUEBA ht3.5 · menos · 26-30 · 0 · B>coste+3 · vivo | entreno n   963 ROI  +27.8% z +43.52 | elegir n   481 ROI  +24.9% z +30.32 | CIEGO n   482 ROI  +28.0% z +38.28
+  APRUEBA ht3.5 · menos · 31-35 · 0 · sin filtro · vivo | entreno n   836 ROI  +26.8% z +41.47 | elegir n   418 ROI  +25.4% z +28.69 | CIEGO n   419 ROI  +26.9% z +37.66
+  APRUEBA ht3.5 · menos · 31-35 · 0 · A>coste · vivo | entreno n   836 ROI  +26.8% z +41.47 | elegir n   418 ROI  +25.4% z +28.69 | CIEGO n   419 ROI  +26.9% z +37.66
+  APRUEBA ht3.5 · menos · 31-35 · 0 · B>coste · vivo | entreno n   836 ROI  +26.8% z +41.47 | elegir n   418 ROI  +25.4% z +28.69 | CIEGO n   419 ROI  +26.9% z +37.66
+  APRUEBA ht3.5 · menos · 26-30 · 0 · sin filtro · vivo | entreno n   991 ROI  +26.6% z +41.78 | elegir n   495 ROI  +24.1% z +29.33 | CIEGO n   496 ROI  +27.3% z +37.07
+  APRUEBA ht3.5 · menos · 26-30 · 0 · A>coste · vivo | entreno n   991 ROI  +26.6% z +41.78 | elegir n   495 ROI  +24.1% z +29.33 | CIEGO n   496 ROI  +27.3% z +37.07
+  APRUEBA ht3.5 · menos · 26-30 · 0 · B>coste · vivo | entreno n   991 ROI  +26.6% z +41.78 | elegir n   495 ROI  +24.1% z +29.33 | CIEGO n   496 ROI  +27.3% z +37.07
+  APRUEBA ht3.5 · menos · 36-40 · 0 · A>coste+3 · vivo | entreno n   681 ROI  +29.4% z +44.40 | elegir n   340 ROI  +27.8% z +37.95 | CIEGO n   341 ROI  +26.2% z +34.39
+  APRUEBA ht3.5 · menos · 36-40 · 0 · B>coste+3 · vivo | entreno n   681 ROI  +29.4% z +44.40 | elegir n   340 ROI  +27.8% z +37.95 | CIEGO n   341 ROI  +26.2% z +34.39
+  APRUEBA ht3.5 · menos · 36-40 · 0 · sin filtro · vivo | entreno n   704 ROI  +27.1% z +40.55 | elegir n   352 ROI  +26.5% z +34.40 | CIEGO n   352 ROI  +25.6% z +33.26
+  APRUEBA ht3.5 · menos · 36-40 · 0 · A>coste · vivo | entreno n   704 ROI  +27.1% z +40.55 | elegir n   352 ROI  +26.5% z +34.40 | CIEGO n   352 ROI  +25.6% z +33.26
+  APRUEBA ht3.5 · menos · 36-40 · 0 · B>coste · vivo | entreno n   704 ROI  +27.1% z +40.55 | elegir n   352 ROI  +26.5% z +34.40 | CIEGO n   352 ROI  +25.6% z +33.26
+  APRUEBA ht3.5 · menos · 16-20 · 0 · sin filtro · vivo | entreno n  1257 ROI  +26.4% z +39.65 | elegir n   628 ROI  +23.0% z +25.75 | CIEGO n   629 ROI  +29.8% z +30.80
+  APRUEBA ht3.5 · menos · 16-20 · 0 · B>coste · vivo | entreno n  1257 ROI  +26.4% z +39.65 | elegir n   628 ROI  +23.0% z +25.75 | CIEGO n   629 ROI  +29.8% z +30.80
+  APRUEBA ht3.5 · menos · 11-15 · 0 · A>coste+3 · vivo | entreno n  1207 ROI  +27.2% z +37.00 | elegir n   603 ROI  +24.7% z +22.72 | CIEGO n   605 ROI  +29.0% z +29.08
+  APRUEBA ht3.5 · menos · 11-15 · 0 · B>coste+3 · vivo | entreno n  1253 ROI  +26.0% z +36.19 | elegir n   626 ROI  +23.5% z +21.85 | CIEGO n   628 ROI  +27.5% z +26.93
+  APRUEBA ht2.5 · menos · 36-40 · 0 · sin filtro · vivo | entreno n  1043 ROI  +46.7% z +42.13 | elegir n   521 ROI  +28.5% z +28.55 | CIEGO n   523 ROI  +28.1% z +26.67
+  APRUEBA ht2.5 · menos · 36-40 · 0 · A>coste · vivo | entreno n  1043 ROI  +46.7% z +42.13 | elegir n   521 ROI  +28.5% z +28.55 | CIEGO n   523 ROI  +28.1% z +26.67
+  APRUEBA ht2.5 · menos · 36-40 · 0 · B>coste · vivo | entreno n  1043 ROI  +46.7% z +42.13 | elegir n   521 ROI  +28.5% z +28.55 | CIEGO n   523 ROI  +28.1% z +26.67
+  APRUEBA ht2.5 · menos · 31-35 · 0 · A>coste · todas | entreno n  1538 ROI  +53.0% z +52.17 | elegir n   769 ROI  +32.0% z +29.10 | CIEGO n   769 ROI  +28.8% z +25.80
+  APRUEBA ht3.5 · menos · 11-15 · 0 · A>coste · vivo | entreno n  1345 ROI  +24.1% z +34.81 | elegir n   672 ROI  +21.0% z +20.70 | CIEGO n   673 ROI  +25.8% z +25.78
+  APRUEBA ht2.5 · menos · 31-35 · 0 · sin filtro · todas | entreno n  1543 ROI  +52.9% z +52.04 | elegir n   771 ROI  +31.8% z +29.00 | CIEGO n   772 ROI  +28.7% z +25.78
+  APRUEBA ht2.5 · menos · 31-35 · 0 · B>coste · todas | entreno n  1543 ROI  +52.9% z +52.04 | elegir n   771 ROI  +31.8% z +29.00 | CIEGO n   772 ROI  +28.7% z +25.78
+  APRUEBA ht3.5 · menos · 41-45 · 0 · A>coste+3 · vivo | entreno n   574 ROI  +48.9% z +36.77 | elegir n   287 ROI  +42.4% z +24.18 | CIEGO n   287 ROI  +29.0% z +25.53
+  APRUEBA ht3.5 · menos · 41-45 · 0 · B>coste+3 · vivo | entreno n   574 ROI  +48.9% z +36.77 | elegir n   287 ROI  +42.4% z +24.18 | CIEGO n   287 ROI  +29.0% z +25.53
+  APRUEBA ht3.5 · menos · 11-15 · 0 · B>coste · todas | entreno n  1650 ROI  +33.1% z +38.70 | elegir n   825 ROI  +27.1% z +23.64 | CIEGO n   825 ROI  +27.1% z +24.76
+  APRUEBA ht3.5 · menos · 6-10 · 0 · A>coste+3 · vivo | entreno n  1350 ROI  +27.5% z +36.51 | elegir n   675 ROI  +23.7% z +20.56 | CIEGO n   675 ROI  +28.5% z +24.60
+  APRUEBA ht3.5 · menos · 41-45 · 0 · A>coste · vivo | entreno n   587 ROI  +47.2% z +35.52 | elegir n   293 ROI  +41.3% z +23.30 | CIEGO n   295 ROI  +27.4% z +24.57
+  APRUEBA ht3.5 · menos · 41-45 · 0 · B>coste · vivo | entreno n   587 ROI  +47.2% z +35.52 | elegir n   293 ROI  +41.3% z +23.30 | CIEGO n   295 ROI  +27.4% z +24.57
+  APRUEBA ht3.5 · menos · 41-45 · 0 · sin filtro · vivo | entreno n   592 ROI  +47.5% z +35.81 | elegir n   296 ROI  +41.6% z +23.46 | CIEGO n   297 ROI  +27.6% z +24.49
+  APRUEBA ht3.5 · menos · 11-15 · 0 · sin filtro · todas | entreno n  1658 ROI  +33.0% z +38.71 | elegir n   829 ROI  +26.7% z +23.59 | CIEGO n   829 ROI  +26.7% z +24.44
+  APRUEBA ht2.5 · menos · 31-35 · 0 · B>coste+3 · vivo | entreno n  1151 ROI  +48.9% z +46.11 | elegir n   575 ROI  +30.4% z +27.06 | CIEGO n   577 ROI  +29.7% z +24.37
+  APRUEBA ht3.5 · menos · 6-10 · 0 · A>coste · vivo | entreno n  1473 ROI  +25.2% z +35.50 | elegir n   736 ROI  +21.6% z +19.73 | CIEGO n   737 ROI  +25.8% z +23.14
+  APRUEBA ht2.5 · menos · 31-35 · 0 · A>coste · vivo | entreno n  1313 ROI  +42.3% z +40.92 | elegir n   656 ROI  +26.7% z +25.31 | CIEGO n   658 ROI  +26.0% z +22.95
+  APRUEBA ht2.5 · menos · 31-35 · 0 · sin filtro · vivo | entreno n  1318 ROI  +42.1% z +40.82 | elegir n   659 ROI  +26.5% z +25.25 | CIEGO n   660 ROI  +25.9% z +22.90
+  APRUEBA ht2.5 · menos · 31-35 · 0 · B>coste · vivo | entreno n  1318 ROI  +42.1% z +40.82 | elegir n   659 ROI  +26.5% z +25.25 | CIEGO n   660 ROI  +25.9% z +22.90
+  APRUEBA ht3.5 · menos · 1-5 · 0 · B>coste · todas | entreno n  2113 ROI  +37.5% z +41.21 | elegir n  1056 ROI  +29.1% z +23.38 | CIEGO n  1058 ROI  +28.8% z +22.81
+  APRUEBA ht2.5 · menos · 26-30 · 0 · A>coste+3 · todas | entreno n  1463 ROI  +57.3% z +57.04 | elegir n   731 ROI  +34.7% z +28.49 | CIEGO n   732 ROI  +29.1% z +22.59
+  APRUEBA ht3.5 · menos · 6-10 · 0 · B>coste+3 · vivo | entreno n  1420 ROI  +26.4% z +35.96 | elegir n   710 ROI  +22.4% z +19.91 | CIEGO n   710 ROI  +25.9% z +22.44
+  APRUEBA ht2.5 · menos · 21-25 · 0 · A>coste+3 · vivo | entreno n  1300 ROI  +46.1% z +42.02 | elegir n   650 ROI  +30.7% z +22.14 | CIEGO n   650 ROI  +28.9% z +21.93
+  APRUEBA ht2.5 · menos · 26-30 · 0 · B>coste+3 · todas | entreno n  1507 ROI  +55.6% z +55.02 | elegir n   753 ROI  +33.6% z +28.19 | CIEGO n   754 ROI  +27.7% z +21.87
+  APRUEBA ht2.5 · menos · 22-26 · 0 · B>coste+3 · todas | entreno n  1569 ROI  +53.2% z +50.72 | elegir n   784 ROI  +33.8% z +25.44 | CIEGO n   785 ROI  +28.3% z +21.48
+  APRUEBA ht3.5 · menos · 11-15 · 0 · B>coste · vivo | entreno n  1424 ROI  +23.1% z +34.90 | elegir n   712 ROI  +21.0% z +21.08 | CIEGO n   713 ROI  +20.9% z +21.22
+  APRUEBA ht3.5 · menos · 6-10 · 0 · B>coste · todas | entreno n  1900 ROI  +32.8% z +39.21 | elegir n   950 ROI  +25.4% z +22.13 | CIEGO n   951 ROI  +24.3% z +21.07
+  APRUEBA ht2.5 · menos · 22-26 · 0 · A>coste+3 · vivo | entreno n  1281 ROI  +47.2% z +43.43 | elegir n   640 ROI  +31.0% z +22.76 | CIEGO n   642 ROI  +28.3% z +21.06
+  APRUEBA ht2.5 · menos · 21-25 · 0 · B>coste+3 · todas | entreno n  1602 ROI  +51.7% z +48.79 | elegir n   801 ROI  +33.4% z +25.26 | CIEGO n   801 ROI  +27.6% z +20.95
+  APRUEBA ht3.5 · menos · 11-15 · 0 · sin filtro · vivo | entreno n  1432 ROI  +22.9% z +35.00 | elegir n   716 ROI  +20.8% z +21.02 | CIEGO n   717 ROI  +20.5% z +20.87
+  APRUEBA ht2.5 · menos · 22-26 · 0 · A>coste · todas | entreno n  1721 ROI  +47.9% z +46.67 | elegir n   860 ROI  +31.3% z +25.17 | CIEGO n   861 ROI  +24.9% z +20.22
+  APRUEBA ht2.5 · menos · 21-25 · 0 · A>coste · todas | entreno n  1743 ROI  +46.7% z +44.87 | elegir n   871 ROI  +30.9% z +24.66 | CIEGO n   872 ROI  +24.5% z +20.04
+  APRUEBA ht2.5 · menos · 26-30 · 0 · A>coste · todas | entreno n  1674 ROI  +49.8% z +49.97 | elegir n   837 ROI  +30.4% z +26.80 | CIEGO n   837 ROI  +23.9% z +19.95
+  APRUEBA ht2.5 · menos · 26-30 · 0 · A>coste+3 · vivo | entreno n  1246 ROI  +48.6% z +47.15 | elegir n   623 ROI  +29.6% z +24.60 | CIEGO n   624 ROI  +25.9% z +19.59
+  APRUEBA ht2.5 · menos · 16-20 · 0 · A>coste+3 · todas | entreno n  1544 ROI  +53.3% z +45.44 | elegir n   772 ROI  +34.4% z +23.50 | CIEGO n   772 ROI  +29.3% z +19.40
+  APRUEBA ht2.5 · menos · 22-26 · 0 · B>coste+3 · vivo | entreno n  1357 ROI  +44.5% z +41.41 | elegir n   678 ROI  +29.6% z +21.61 | CIEGO n   680 ROI  +25.2% z +19.23
+  APRUEBA ht2.5 · menos · 26-30 · 0 · B>coste+3 · vivo | entreno n  1291 ROI  +46.6% z +45.22 | elegir n   645 ROI  +28.7% z +24.49 | CIEGO n   646 ROI  +24.7% z +19.00
+  APRUEBA ht3.5 · menos · 1-5 · 0 · B>coste · vivo | entreno n  1820 ROI  +30.1% z +34.97 | elegir n   910 ROI  +22.4% z +19.22 | CIEGO n   911 ROI  +24.2% z +18.88
+  APRUEBA ht1.5 · menos · 36-40 · 0 · B>coste+3 · vivo | entreno n   957 ROI  +44.7% z +33.79 | elegir n   478 ROI  +30.7% z +18.19 | CIEGO n   480 ROI  +28.8% z +18.68
+  APRUEBA ht3.5 · menos · 6-10 · 0 · sin filtro · todas | entreno n  1989 ROI  +31.3% z +38.49 | elegir n   994 ROI  +25.1% z +22.63 | CIEGO n   996 ROI  +20.5% z +18.67
+  SOSPECHOSA ht3.5 · menos · 1-5 · 0 · B>coste+3 · todas | CIEGO n   912 ROI  +38.2% z +27.87
+  SOSPECHOSA ht3.5 · menos · 1-5 · 0 · B>coste+3 · vivo | CIEGO n   779 ROI  +33.4% z +23.45
+  SOSPECHOSA ht0.5 · menos · 6-10 · 0 · A>coste+3 · todas | CIEGO n   392 ROI  +39.0% z +3.84
+  SOSPECHOSA ht0.5 · menos · 6-10 · 0 · A>coste+3 · vivo | CIEGO n   374 ROI  +42.0% z +3.98
+  SOSPECHOSA ht3.5 · menos · 6-10 · 0 · B>coste+3 · todas | CIEGO n   835 ROI  +33.9% z +26.79
+  SOSPECHOSA ht3.5 · menos · 6-10 · 0 · A>coste · todas | CIEGO n   860 ROI  +33.8% z +27.03
+  SOSPECHOSA ht3.5 · menos · 11-15 · 0 · A>coste · todas | CIEGO n   785 ROI  +32.7% z +28.67
+  SOSPECHOSA ht3.5 · menos · 16-20 · 0 · sin filtro · todas | CIEGO n   734 ROI  +34.4% z +33.43
+  SOSPECHOSA ht3.5 · menos · 16-20 · 0 · B>coste · todas | CIEGO n   734 ROI  +34.4% z +33.43
+  SOSPECHOSA ht0.5 · menos · 26-30 · 0 · A>coste+3 · todas | CIEGO n   448 ROI  +31.9% z +5.41
+
+  Mejores a ciegas entre las que pasan entreno+elegir y NO aprueban:
+    2h2.5 · menos · 86-90 · 0 · B>coste+3 · todas | entreno n   749 ROI  +85.8% z +124.66 | elegir n   374 ROI  +70.5% z +42.98 | CIEGO n   375 ROI  +67.4% z +39.70
+    2h2.5 · menos · 86-90 · 0 · A>coste+3 · todas | entreno n   748 ROI  +85.8% z +123.73 | elegir n   374 ROI  +70.7% z +43.13 | CIEGO n   374 ROI  +67.4% z +39.59
+    2h2.5 · menos · 81-85 · 0 · A>coste+3 · todas | entreno n   884 ROI  +84.0% z +99.49 | elegir n   442 ROI  +65.8% z +38.85 | CIEGO n   443 ROI  +63.1% z +38.54
+    ht3.5 · menos · 16-20 · 0 · A>coste+3 · todas | entreno n  1329 ROI  +40.9% z +46.33 | elegir n   664 ROI  +34.1% z +29.92 | CIEGO n   665 ROI  +38.8% z +38.05
+    2h2.5 · menos · 81-85 · 0 · B>coste+3 · todas | entreno n   888 ROI  +83.9% z +98.62 | elegir n   444 ROI  +65.9% z +39.05 | CIEGO n   444 ROI  +62.5% z +37.91
+    ht3.5 · menos · 16-20 · 0 · B>coste+3 · todas | entreno n  1362 ROI  +40.0% z +45.65 | elegir n   681 ROI  +32.7% z +28.55 | CIEGO n   681 ROI  +37.7% z +36.68
+    ht3.5 · menos · 16-20 · 0 · A>coste+3 · vivo | entreno n  1118 ROI  +30.2% z +43.91 | elegir n   559 ROI  +26.7% z +28.91 | CIEGO n   560 ROI  +34.4% z +36.13
+    ht3.5 · menos · 16-20 · 0 · A>coste · todas | entreno n  1444 ROI  +37.1% z +42.81 | elegir n   722 ROI  +30.0% z +26.87 | CIEGO n   723 ROI  +36.2% z +36.11
+    ht3.5 · menos · 21-25 · 0 · A>coste+3 · todas | entreno n  1294 ROI  +41.2% z +48.44 | elegir n   647 ROI  +34.9% z +31.81 | CIEGO n   648 ROI  +36.1% z +35.49
+    ht3.5 · menos · 21-25 · 0 · B>coste+3 · todas | entreno n  1311 ROI  +40.5% z +47.69 | elegir n   655 ROI  +34.3% z +31.24 | CIEGO n   656 ROI  +35.8% z +35.36
+    ht3.5 · menos · 26-30 · 0 · A>coste+3 · todas | entreno n  1149 ROI  +38.8% z +43.41 | elegir n   574 ROI  +33.2% z +28.87 | CIEGO n   576 ROI  +33.7% z +35.12
+    ht3.5 · menos · 26-30 · 0 · B>coste+3 · todas | entreno n  1153 ROI  +38.6% z +43.26 | elegir n   576 ROI  +33.0% z +28.77 | CIEGO n   578 ROI  +33.5% z +34.90
+    ht3.5 · menos · 22-26 · 0 · A>coste+3 · todas | entreno n  1284 ROI  +40.7% z +47.16 | elegir n   642 ROI  +34.6% z +32.21 | CIEGO n   643 ROI  +35.6% z +34.85
+    ht3.5 · menos · 22-26 · 0 · B>coste+3 · todas | entreno n  1294 ROI  +40.3% z +46.58 | elegir n   647 ROI  +34.5% z +32.14 | CIEGO n   648 ROI  +35.3% z +34.69
+    ht3.5 · menos · 21-25 · 0 · A>coste · todas | entreno n  1375 ROI  +37.9% z +44.67 | elegir n   687 ROI  +32.2% z +29.06 | CIEGO n   688 ROI  +34.5% z +34.60
+
+=== COMPROBACIÓN P1T (1ª parte Más de 2,5, 2 goles, min 22-26) ===
+  sin filtro · todas con el ÚLTIMO precio (sin envolvente): n   861 ROI   -8.9% z -2.63
+  sin filtro · todas n   861 ROI  -16.9% z -5.48 · precio medio 0.564 (cuota 1.77) · real 0.517 · justo A 0.524 · justo B 0.513
+     min 22: n 555 precio 0.586 real 0.542 ROI -16.1%
+     min 23: n 57 precio 0.519 real 0.421 ROI -14.0%
+     min 24: n 73 precio 0.514 real 0.466 ROI -20.3%
+     min 25: n 81 precio 0.534 real 0.481 ROI -19.1%
+     min 26: n 95 precio 0.526 real 0.495 ROI -18.2%
+     1-1: n   407 ROI  -24.6% z -5.93 precio 0.560 real 0.474
+     2-0/0-2: n   454 ROI  -10.0% z -2.22 precio 0.568 real 0.555
+  sin filtro · vivo  con el ÚLTIMO precio (sin envolvente): n   819 ROI  -10.1% z -2.93
+  sin filtro · vivo  n   819 ROI  -18.4% z -5.86 · precio medio 0.568 (cuota 1.76) · real 0.512 · justo A 0.523 · justo B 0.513
+     min 22: n 521 precio 0.590 real 0.528 ROI -19.8%
+     min 23: n 57 precio 0.519 real 0.439 ROI -10.7%
+     min 24: n 72 precio 0.519 real 0.472 ROI -19.2%
+     min 25: n 78 precio 0.544 real 0.500 ROI -16.0%
+     min 26: n 91 precio 0.525 real 0.505 ROI -16.7%
+     1-1: n   390 ROI  -25.2% z -6.00 precio 0.565 real 0.474
+     2-0/0-2: n   429 ROI  -12.3% z -2.65 precio 0.570 real 0.545
+  A>coste · todas    con el ÚLTIMO precio (sin envolvente): n   117 ROI  +24.4% z +1.70
+  A>coste · todas    n   117 ROI  +17.8% z +1.31 · precio medio 0.408 (cuota 2.45) · real 0.504 · justo A 0.554 · justo B 0.509
+  A>coste · vivo     con el ÚLTIMO precio (sin envolvente): n    97 ROI  +23.2% z +1.39
+  A>coste · vivo     n    97 ROI  +16.5% z +1.04 · precio medio 0.401 (cuota 2.49) · real 0.474 · justo A 0.548 · justo B 0.509
+  A>coste+3 · todas  con el ÚLTIMO precio (sin envolvente): n    72 ROI  +42.5% z +1.99
+  A>coste+3 · todas  n    72 ROI  +33.4% z +1.65 · precio medio 0.355 (cuota 2.81) · real 0.500 · justo A 0.560 · justo B 0.513
+  A>coste+3 · vivo   con el ÚLTIMO precio (sin envolvente): n    55 ROI  +46.3% z +1.71
+  A>coste+3 · vivo   n    55 ROI  +36.3% z +1.42 · precio medio 0.333 (cuota 3.00) · real 0.455 · justo A 0.552 · justo B 0.514
+  B>coste · todas    con el ÚLTIMO precio (sin envolvente): n   148 ROI  +10.6% z +0.84
+  B>coste · todas    n   148 ROI   +3.7% z +0.31 · precio medio 0.389 (cuota 2.57) · real 0.419 · justo A 0.485 · justo B 0.506
+  B>coste · vivo     con el ÚLTIMO precio (sin envolvente): n   134 ROI  +12.7% z +0.94
+  B>coste · vivo     n   134 ROI   +5.9% z +0.46 · precio medio 0.387 (cuota 2.59) · real 0.418 · justo A 0.478 · justo B 0.504
+  B>coste+3 · todas  con el ÚLTIMO precio (sin envolvente): n    69 ROI  +44.3% z +1.95
+  B>coste+3 · todas  n    69 ROI  +36.1% z +1.67 · precio medio 0.322 (cuota 3.10) · real 0.464 · justo A 0.500 · justo B 0.507
+  B>coste+3 · vivo   con el ÚLTIMO precio (sin envolvente): n    65 ROI  +53.2% z +2.24
+  B>coste+3 · vivo   n    65 ROI  +44.5% z +1.98 · precio medio 0.328 (cuota 3.05) · real 0.492 · justo A 0.499 · justo B 0.508
+
+=== ROBUSTEZ: ht3.5 · menos · 31-35 · 0 · A>coste+3 · vivo | total n  1635 ROI  +27.3% z +63.99 ===
+    por semestre: 2026-2 n 1635 ROI +27.3%
+    por ligas: resto n 1456 ROI +28.7% · top n 179 ROI +16.3%
+    por tramo de precio: 0.0 n 162 ROI +5.2% · 0.1 n 331 ROI +16.1% · 0.2 n 783 ROI +29.1% · 0.3 n 227 ROI +40.0% · 0.4 n 17 ROI +49.1% · 0.5 n 115 ROI +50.6%
+    por minuto: 31 n 1463 ROI +27.4% · 32 n 86 ROI +27.2% · 33 n 36 ROI +20.8% · 34 n 30 ROI +24.4% · 35 n 20 ROI +35.9%
+    por previa: fd n 502 ROI +24.7% · poly n 1133 ROI +28.5%
+    por marcador: 0-0 n 1635 ROI +27.3%
+    por cambios de precio 15 min: 10+ n 747 ROI +24.3% · 3-9 n 888 ROI +29.9%
+    precio medio del lado 0.751 → cuota media 1.36 · acierto 0.999
+
+=== ROBUSTEZ: ht3.5 · menos · 31-35 · 0 · B>coste+3 · vivo | total n  1635 ROI  +27.3% z +63.92 ===
+    por semestre: 2026-2 n 1635 ROI +27.3%
+    por ligas: resto n 1456 ROI +28.7% · top n 179 ROI +16.3%
+    por tramo de precio: 0.0 n 163 ROI +5.2% · 0.1 n 330 ROI +16.1% · 0.2 n 783 ROI +29.1% · 0.3 n 227 ROI +39.8% · 0.4 n 17 ROI +49.1% · 0.5 n 115 ROI +50.6%
+    por minuto: 31 n 1465 ROI +27.4% · 32 n 85 ROI +27.5% · 33 n 35 ROI +20.2% · 34 n 30 ROI +24.4% · 35 n 20 ROI +35.9%
+    por previa: fd n 502 ROI +24.7% · poly n 1133 ROI +28.5%
+    por marcador: 0-0 n 1635 ROI +27.3%
+    por cambios de precio 15 min: 10+ n 747 ROI +24.3% · 3-9 n 888 ROI +29.9%
+    precio medio del lado 0.751 → cuota media 1.36 · acierto 0.999
+
+=== ROBUSTEZ: ht3.5 · menos · 26-30 · 0 · A>coste+3 · vivo | total n  1918 ROI  +27.3% z +64.56 ===
+    por semestre: 2026-2 n 1918 ROI +27.3%
+    por ligas: resto n 1717 ROI +28.6% · top n 201 ROI +16.1%
+    por tramo de precio: 0.0 n 192 ROI +5.5% · 0.1 n 530 ROI +16.5% · 0.2 n 575 ROI +27.1% · 0.3 n 466 ROI +40.7% · 0.4 n 21 ROI +42.9% · 0.5 n 134 ROI +53.4%
+    por minuto: 26 n 1668 ROI +28.2% · 27 n 101 ROI +25.5% · 28 n 56 ROI +20.2% · 29 n 53 ROI +19.4% · 30 n 40 ROI +16.6%
+    por previa: fd n 583 ROI +23.2% · poly n 1335 ROI +29.1%
+    por marcador: 0-0 n 1918 ROI +27.3%
+    por cambios de precio 15 min: 10+ n 953 ROI +25.2% · 3-9 n 965 ROI +29.4%
+    precio medio del lado 0.752 → cuota media 1.36 · acierto 0.997
+
+=== ROBUSTEZ: ht3.5 · menos · 26-30 · 0 · B>coste+3 · vivo | total n  1926 ROI  +27.1% z +64.25 ===
+    por semestre: 2026-2 n 1926 ROI +27.1%
+    por ligas: resto n 1720 ROI +28.5% · top n 206 ROI +15.7%
+    por tramo de precio: 0.0 n 200 ROI +5.4% · 0.1 n 529 ROI +16.5% · 0.2 n 577 ROI +27.0% · 0.3 n 466 ROI +40.7% · 0.4 n 19 ROI +41.9% · 0.5 n 135 ROI +53.1%
+    por minuto: 26 n 1678 ROI +28.0% · 27 n 106 ROI +24.4% · 28 n 52 ROI +19.5% · 29 n 51 ROI +19.7% · 30 n 39 ROI +16.9%
+    por previa: fd n 586 ROI +23.1% · poly n 1340 ROI +28.9%
+    por marcador: 0-0 n 1926 ROI +27.1%
+    por cambios de precio 15 min: 10+ n 957 ROI +25.1% · 3-9 n 969 ROI +29.2%
+    precio medio del lado 0.753 → cuota media 1.36 · acierto 0.997
+
+=== ROBUSTEZ: ht3.5 · menos · 31-35 · 0 · sin filtro · vivo | total n  1673 ROI  +26.5% z +61.51 ===
+    por semestre: 2026-2 n 1673 ROI +26.5%
+    por ligas: resto n 1484 ROI +27.8% · top n 189 ROI +15.5%
+    por tramo de precio: 0.0 n 208 ROI +4.6% · 0.1 n 327 ROI +16.1% · 0.2 n 779 ROI +28.8% · 0.3 n 227 ROI +39.8% · 0.4 n 17 ROI +47.6% · 0.5 n 115 ROI +49.9%
+    por minuto: 31 n 1519 ROI +26.5% · 32 n 79 ROI +26.8% · 33 n 30 ROI +20.4% · 34 n 26 ROI +23.0% · 35 n 19 ROI +33.5%
+    por previa: fd n 511 ROI +24.2% · poly n 1162 ROI +27.4%
+    por marcador: 0-0 n 1673 ROI +26.5%
+    por cambios de precio 15 min: 10+ n 766 ROI +23.4% · 3-9 n 907 ROI +29.0%
+    precio medio del lado 0.756 → cuota media 1.35 · acierto 0.999
+
+=== ROBUSTEZ: ht3.5 · menos · 31-35 · 0 · A>coste · vivo | total n  1673 ROI  +26.5% z +61.51 ===
+    por semestre: 2026-2 n 1673 ROI +26.5%
+    por ligas: resto n 1484 ROI +27.8% · top n 189 ROI +15.5%
+    por tramo de precio: 0.0 n 208 ROI +4.6% · 0.1 n 327 ROI +16.1% · 0.2 n 779 ROI +28.8% · 0.3 n 227 ROI +39.8% · 0.4 n 17 ROI +47.6% · 0.5 n 115 ROI +49.9%
+    por minuto: 31 n 1519 ROI +26.5% · 32 n 79 ROI +26.8% · 33 n 30 ROI +20.4% · 34 n 26 ROI +23.0% · 35 n 19 ROI +33.5%
+    por previa: fd n 511 ROI +24.2% · poly n 1162 ROI +27.4%
+    por marcador: 0-0 n 1673 ROI +26.5%
+    por cambios de precio 15 min: 10+ n 766 ROI +23.4% · 3-9 n 907 ROI +29.0%
+    precio medio del lado 0.756 → cuota media 1.35 · acierto 0.999
+
+=== ROBUSTEZ: ht3.5 · menos · 31-35 · 0 · B>coste · vivo | total n  1673 ROI  +26.5% z +61.51 ===
+    por semestre: 2026-2 n 1673 ROI +26.5%
+    por ligas: resto n 1484 ROI +27.8% · top n 189 ROI +15.5%
+    por tramo de precio: 0.0 n 208 ROI +4.6% · 0.1 n 327 ROI +16.1% · 0.2 n 779 ROI +28.8% · 0.3 n 227 ROI +39.8% · 0.4 n 17 ROI +47.6% · 0.5 n 115 ROI +49.9%
+    por minuto: 31 n 1519 ROI +26.5% · 32 n 79 ROI +26.8% · 33 n 30 ROI +20.4% · 34 n 26 ROI +23.0% · 35 n 19 ROI +33.5%
+    por previa: fd n 511 ROI +24.2% · poly n 1162 ROI +27.4%
+    por marcador: 0-0 n 1673 ROI +26.5%
+    por cambios de precio 15 min: 10+ n 766 ROI +23.4% · 3-9 n 907 ROI +29.0%
+    precio medio del lado 0.756 → cuota media 1.35 · acierto 0.999
+
+=== ROBUSTEZ: ht3.5 · menos · 26-30 · 0 · sin filtro · vivo | total n  1982 ROI  +26.1% z +61.99 ===
+    por semestre: 2026-2 n 1982 ROI +26.1%
+    por ligas: resto n 1752 ROI +27.8% · top n 230 ROI +13.6%
+    por tramo de precio: 0.0 n 253 ROI +4.5% · 0.1 n 535 ROI +16.2% · 0.2 n 578 ROI +26.8% · 0.3 n 463 ROI +40.5% · 0.4 n 17 ROI +45.2% · 0.5 n 136 ROI +51.1%
+    por minuto: 26 n 1764 ROI +26.8% · 27 n 95 ROI +23.5% · 28 n 48 ROI +19.7% · 29 n 47 ROI +19.3% · 30 n 28 ROI +17.0%
+    por previa: fd n 604 ROI +22.3% · poly n 1378 ROI +27.8%
+    por marcador: 0-0 n 1982 ROI +26.1%
+    por cambios de precio 15 min: 10+ n 988 ROI +23.9% · 3-9 n 994 ROI +28.3%
+    precio medio del lado 0.759 → cuota media 1.35 · acierto 0.997
+
+=== ROBUSTEZ: ht3.5 · menos · 26-30 · 0 · A>coste · vivo | total n  1982 ROI  +26.1% z +61.99 ===
+    por semestre: 2026-2 n 1982 ROI +26.1%
+    por ligas: resto n 1752 ROI +27.8% · top n 230 ROI +13.6%
+    por tramo de precio: 0.0 n 253 ROI +4.5% · 0.1 n 535 ROI +16.2% · 0.2 n 578 ROI +26.8% · 0.3 n 463 ROI +40.5% · 0.4 n 17 ROI +45.2% · 0.5 n 136 ROI +51.1%
+    por minuto: 26 n 1764 ROI +26.8% · 27 n 95 ROI +23.5% · 28 n 48 ROI +19.7% · 29 n 47 ROI +19.3% · 30 n 28 ROI +17.0%
+    por previa: fd n 604 ROI +22.3% · poly n 1378 ROI +27.8%
+    por marcador: 0-0 n 1982 ROI +26.1%
+    por cambios de precio 15 min: 10+ n 988 ROI +23.9% · 3-9 n 994 ROI +28.3%
+    precio medio del lado 0.759 → cuota media 1.35 · acierto 0.997
+
+=== ROBUSTEZ: ht3.5 · menos · 26-30 · 0 · B>coste · vivo | total n  1982 ROI  +26.1% z +61.99 ===
+    por semestre: 2026-2 n 1982 ROI +26.1%
+    por ligas: resto n 1752 ROI +27.8% · top n 230 ROI +13.6%
+    por tramo de precio: 0.0 n 253 ROI +4.5% · 0.1 n 535 ROI +16.2% · 0.2 n 578 ROI +26.8% · 0.3 n 463 ROI +40.5% · 0.4 n 17 ROI +45.2% · 0.5 n 136 ROI +51.1%
+    por minuto: 26 n 1764 ROI +26.8% · 27 n 95 ROI +23.5% · 28 n 48 ROI +19.7% · 29 n 47 ROI +19.3% · 30 n 28 ROI +17.0%
+    por previa: fd n 604 ROI +22.3% · poly n 1378 ROI +27.8%
+    por marcador: 0-0 n 1982 ROI +26.1%
+    por cambios de precio 15 min: 10+ n 988 ROI +23.9% · 3-9 n 994 ROI +28.3%
+    precio medio del lado 0.759 → cuota media 1.35 · acierto 0.997
+
+=== ROBUSTEZ: ht3.5 · menos · 36-40 · 0 · A>coste+3 · vivo | total n  1362 ROI  +28.2% z +66.39 ===
+    por semestre: 2026-2 n 1362 ROI +28.2%
+    por ligas: resto n 1213 ROI +28.8% · top n 149 ROI +23.1%
+    por tramo de precio: 0.0 n 73 ROI +5.2% · 0.1 n 183 ROI +16.6% · 0.2 n 893 ROI +28.0% · 0.3 n 83 ROI +39.1% · 0.4 n 27 ROI +53.8% · 0.5 n 103 ROI +51.4%
+    por minuto: 36 n 1204 ROI +28.0% · 37 n 62 ROI +32.8% · 38 n 34 ROI +23.4% · 39 n 36 ROI +27.3% · 40 n 26 ROI +32.2%
+    por previa: fd n 408 ROI +27.8% · poly n 954 ROI +28.3%
+    por marcador: 0-0 n 1362 ROI +28.2%
+    por cambios de precio 15 min: 10+ n 613 ROI +26.7% · 3-9 n 749 ROI +29.4%
+    precio medio del lado 0.744 → cuota media 1.37 · acierto 1.000
+
+=== ROBUSTEZ: ht3.5 · menos · 36-40 · 0 · B>coste+3 · vivo | total n  1362 ROI  +28.2% z +66.39 ===
+    por semestre: 2026-2 n 1362 ROI +28.2%
+    por ligas: resto n 1213 ROI +28.8% · top n 149 ROI +23.1%
+    por tramo de precio: 0.0 n 73 ROI +5.2% · 0.1 n 183 ROI +16.6% · 0.2 n 893 ROI +28.0% · 0.3 n 83 ROI +39.1% · 0.4 n 27 ROI +53.8% · 0.5 n 103 ROI +51.4%
+    por minuto: 36 n 1204 ROI +28.0% · 37 n 62 ROI +32.8% · 38 n 34 ROI +23.4% · 39 n 36 ROI +27.3% · 40 n 26 ROI +32.2%
+    por previa: fd n 408 ROI +27.8% · poly n 954 ROI +28.3%
+    por marcador: 0-0 n 1362 ROI +28.2%
+    por cambios de precio 15 min: 10+ n 613 ROI +26.7% · 3-9 n 749 ROI +29.4%
+    precio medio del lado 0.744 → cuota media 1.37 · acierto 1.000
