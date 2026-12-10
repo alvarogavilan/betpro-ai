@@ -497,7 +497,7 @@ def comprobar_jugadores(filas):
         real = num(x[c])
         r['real'] = real
         ok[(r['series'], (real > r['floor_strike']) == (r['result'] == 'yes'))] += 1
-    log('Comprobación jugador (nflverse vs resultado Kalshi):', sorted(ok.items()))
+    log('Comprobación jugador (nflverse vs resultado Kalshi):', sorted((str(k), v) for k, v in ok.items()))
 
 
 def guardar(nombre, filas):
