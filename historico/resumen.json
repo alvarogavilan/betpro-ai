@@ -1,0 +1,17 @@
+{
+ "http": {
+  "historical-forecast-api.open-meteo.com ok": 583,
+  "api.elections.kalshi.com ok": 31476,
+  "api.elections.kalshi.com 429": 18645,
+  "site.api.espn.com ok": 392,
+  "geocoding-api.open-meteo.com ok": 261,
+  "historical-forecast-api.open-meteo.com exc": 1,
+  "gamma-api.polymarket.com ok": 30,
+  "clob.polymarket.com 410": 12064
+ },
+ "kalshi_nfl": 86215,
+ "kalshi_cfb": 61225,
+ "poly": 132005,
+ "kalshi_con_precio": 72149,
+ "poly_con_precio": 0
+}
