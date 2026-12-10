@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.serbia-super-liga-ls1799206",
+ "tipo": "directo",
+ "enviado": "2026-12-10T12:26:13.282Z",
+ "inicio": "2026-12-10T12:26:13.282Z",
+ "partido": "FK Radnicki 1923 – Partizan Beograd",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.37,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.serbia-super-liga",
+  "evento": "ls1799206",
+  "dia": "2026-12-10",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "FK Radnicki 1923 vs FK Partizan",
+  "cuota": 1.77,
+  "cuotaNeta": 1.75,
+  "importe": 9,
+  "cuotaMenos": 2.16,
+  "cuotaMenosNeta": 2.14
+ }
+}
