@@ -80,6 +80,13 @@ def eventos(item):
 if os.environ.get('SOLO_SONDEO') == '1':
     serie = next(k for k, v in SER.items() if v == 'epl')
     evs = eventos((serie, 'epl'))[:3]
+    for cab in ({'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'}, {'User-Agent': 'Mozilla/5.0', 'Accept-Encoding': 'gzip'}, {}):
+        m = evs[0]['mercados'][0]
+        for q in (f'{DATA}/trades?market={m["cond"]}&limit=100', f'{DATA}/trades?limit=5', f'{DATA}/trades?market={m["cond"]}'):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(q, headers=cab), timeout=30) as r: print('HTTP', r.status, q[-50:], cab, r.read()[:300], flush=True)
+            except urllib.error.HTTPError as e: print('HTTP', e.code, q[-50:], cab, (e.read() or b'')[:300], flush=True)
+            except Exception as e: print('ERR', repr(e)[:200], flush=True)
     for e in evs:
         for m in e['mercados'][:3]:
             for q in (f'{DATA}/trades?market={m["cond"]}&limit=500', f'{DATA}/trades?market={m["cond"]}&limit=10000&takerOnly=true',
