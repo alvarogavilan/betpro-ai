@@ -1,0 +1,25 @@
+{
+ "id": "dir-uefa.europa-401915488",
+ "tipo": "directo",
+ "enviado": "2026-12-10T20:26:09.012Z",
+ "inicio": "2026-12-10T20:26:09.012Z",
+ "partido": "AFC Bournemouth – Viktoria Plzen",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.35,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa",
+  "evento": "401915488",
+  "dia": "2026-12-10",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Bournemouth vs FC Viktoria Plzen",
+  "cuota": 1.86,
+  "cuotaNeta": 1.84,
+  "importe": 93,
+  "cuotaMenos": 2.06,
+  "cuotaMenosNeta": 2.04
+ }
+}
