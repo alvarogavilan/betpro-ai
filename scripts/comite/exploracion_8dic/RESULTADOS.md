@@ -140,6 +140,7 @@ ROI real con la promo, cuota B365 previa (2005-26):
     - Solo hay 1,5 temporadas de datos.
     - El ciego con umbral −1 % (+19 %) es sospechoso, porque cuotas de B365 por encima del exchange suelen ser errores o desfases.
 - Pinnacle no sirve para el lay (no es un exchange): sale positivo en 3-6/6+, pero solo porque Pinnacle cierra un 4-12 % por debajo de la cuota de Betfair.
+- **Validación hacia delante EN PAPEL** (workflow pago-anticipado-papel, radar-betfair/src/pago-anticipado.mjs, rama `pago-anticipado-registro`): B365 del fixtures.csv de football-data (con la hora del fichero) frente al mejor lay ejecutable de Smarkets y su importe, dos fotos al día; liquidación con los goles de ESPN. El evaluador solo da n hasta 150 candidatos liquidados. La cobertura real de la promo por liga hay que comprobarla en bet365.es.
 
 Conclusión:
 - Apostar a la promo de Bet365 sin cubrir **no es +EV** en ningún deporte: la promo aporta +2 a +13 puntos en fútbol y +0,5 a +3 en EE. UU., pero no supera el margen.

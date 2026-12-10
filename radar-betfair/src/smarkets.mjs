@@ -73,11 +73,11 @@ async function paginas(get, ruta, clave, max = 40) {
 }
 /** Mercado «Full-time result» (1X2) de una lista de mercados. */
 export const es1x2 = (m) => /^(full[- ]?time result|match odds|1x2)$/i.test(String(m?.name || '').trim()) || m?.market_type?.name === 'WINNER_3_WAY';
-/** Mejor back (oferta más barata) y mejor lay (puja más alta) en probabilidad 0-1. */
+/** Mejor back (oferta más barata) y mejor lay (puja más alta) en probabilidad 0-1, con su importe (quantity/10000). */
 export function mejorLibro(q) {
   const of = (q?.offers || []).filter((x) => x.price > 1 && x.price < 9999).sort((a, b) => a.price - b.price)[0];
   const bi = (q?.bids || []).filter((x) => x.price > 1 && x.price < 9999).sort((a, b) => b.price - a.price)[0];
-  return { back: of ? of.price / 10000 : null, lay: bi ? bi.price / 10000 : null, vb: of ? Math.round(of.quantity / 10000) : 0 };
+  return { back: of ? of.price / 10000 : null, lay: bi ? bi.price / 10000 : null, vb: of ? Math.round(of.quantity / 10000) : 0, vl: bi ? Math.round(bi.quantity / 10000) : 0 };
 }
 /** Eventos de Smarkets con 1X2 → formato común {id, home_team, away_team, commence_time, sm: {H, D, A}} (pura). */
 export function eventos1x2(evs, mercados, contratos, cotizaciones) {

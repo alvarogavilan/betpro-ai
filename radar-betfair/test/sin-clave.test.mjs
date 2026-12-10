@@ -55,8 +55,8 @@ test('NBA sin clave: el cierre sale de ESPN (línea actual) y en seco no se mand
 });
 
 test('Smarkets: mejor back/lay sin los precios de relleno (1 y 9999)', () => {
-  assert.deepEqual(mejorLibro(SM.quotes.c1), { back: 0.51, lay: 0.49, vb: 120 });
-  assert.deepEqual(mejorLibro({}), { back: null, lay: null, vb: 0 });
+  assert.deepEqual(mejorLibro(SM.quotes.c1), { back: 0.51, lay: 0.49, vb: 120, vl: 87 });
+  assert.deepEqual(mejorLibro({}), { back: null, lay: null, vb: 0, vl: 0 });
 });
 
 test('Smarkets: 1X2 del partido y precio justo del exchange (punto medio normalizado)', () => {

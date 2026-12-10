@@ -1,0 +1,75 @@
+# Pago anticipado de Bet365 (2 goles de ventaja) + lay en Smarkets: registro EN PAPEL hacia delante (no se apuesta nada).
+# Fotos dos veces al día (mañana, antes del resumen de las ~08:30 España, y ~1 h antes de los partidos principales de
+# Europa: lun-vie 18:30 UTC, sáb-dom 14:00 UTC) + liquidación con ESPN en cada pasada. Datos: rama pago-anticipado-registro.
+# Código: radar-betfair/src/pago-anticipado.mjs. Estudio: scripts/comite/pago_anticipado/ y exploracion_8dic/RESULTADOS.md.
+#
+# En este repo GitHub retrasa o se salta muchos cron (horas). Los cron son el respaldo; el relevo (segundo job) espera a la
+# próxima ventana (máx. 5 h 30) y se relanza a sí mismo, salvo que ya haya otra pasada en cola o en marcha (así no se duplica).
+# El script no repite una ventana ya hecha, así que cron + relevo no hacen fotos dobles.
+name: Pago anticipado 2UP + lay · papel
+on:
+  schedule:
+    - cron: '37 6 * * *'      # mañana
+    - cron: '41 18 * * 1-5'   # previa entre semana
+    - cron: '7 14 * * 0,6'    # previa fin de semana
+    - cron: '17 */4 * * *'    # respaldo (liquidación y ventanas perdidas)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'auto (ventanas), foto (foto ahora), liquidar, evaluar o prueba (foto sin guardar)'
+        default: 'auto'
+      relevo:
+        description: 'relanzarse para la próxima ventana (1) o no (0)'
+        default: '1'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: pago-anticipado-papel-registro, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Prueba (sin guardar)
+        if: inputs.modo == 'prueba'
+        run: node radar-betfair/src/pago-anticipado.mjs prueba_reg prueba
+      - name: Traer el registro (rama pago-anticipado-registro)
+        if: inputs.modo != 'prueba'
+        run: |
+          git clone -q --depth 3 --branch pago-anticipado-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b pago-anticipado-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+                 printf '# Pago anticipado 2UP + lay (papel)\n\nRegistro hacia delante: cuotas B365 de football-data, lay de Smarkets y liquidación con ESPN. Lo escribe radar-betfair/src/pago-anticipado.mjs.\n' > README.md; }
+      - name: Liquidar, foto si toca y evaluar
+        if: inputs.modo != 'prueba'
+        run: |
+          node radar-betfair/src/pago-anticipado.mjs reg "${{ inputs.modo || 'auto' }}"
+          cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || git commit -qm "2UP papel $(date -u +%FT%H:%M)")
+          for i in 1 2 3; do git push -q origin HEAD:pago-anticipado-registro && break; git pull -q --rebase origin pago-anticipado-registro || true; sleep 5; done
+  relevo:
+    needs: registro
+    if: always() && inputs.relevo != '0' && inputs.modo != 'prueba' && inputs.modo != 'evaluar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    concurrency: { group: pago-anticipado-papel-relevo, cancel-in-progress: false }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Esperar a la próxima ventana y relanzarse (si no hay otra pasada en cola)
+        run: |
+          git clone -q --depth 1 --branch pago-anticipado-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg || mkdir -p reg
+          S=$(node radar-betfair/src/pago-anticipado.mjs reg siguiente); S=$(( S > 19800 ? 19800 : S )); S=$(( S < 900 ? 900 : S ))
+          echo "esperando ${S} s"; sleep "$S"
+          W=repos/${{ github.repository }}/actions/workflows/pago-anticipado-papel.yml/runs
+          OTRAS=0; for st in queued pending waiting in_progress; do
+            k=$(gh api "$W?status=$st" --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length" || echo 0); OTRAS=$(( OTRAS + k )); done
+          if [ "$OTRAS" -gt 0 ]; then echo "ya hay $OTRAS pasada(s) en cola o en marcha: no se relanza"; exit 0; fi
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/pago-anticipado-papel.yml/dispatches -f ref=main

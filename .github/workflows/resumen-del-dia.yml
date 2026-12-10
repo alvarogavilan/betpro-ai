@@ -27,6 +27,7 @@ jobs:
       APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
       APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
       BUZON: buzon.json
+      PAGO2UP: pago2up.json
       PARTE: '1'
     steps:
       - uses: actions/checkout@v4
@@ -97,6 +98,12 @@ jobs:
       - name: NFL — «menos» con viento (estadios al aire libre, previsión Open-Meteo)
         continue-on-error: true
         run: node radar-betfair/src/nfl-viento.mjs
+      - name: 2UP + lay en papel (candidatos de hoy, solo informativo)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/hoy.json?ref=pago-anticipado-registro" > pago2up.json || rm -f pago2up.json
       - name: Mandar el resumen único
         env:
           FALLOS: ${{ steps.nba.outcome == 'failure' && 'NBA,' || '' }}${{ steps.empates.outcome == 'failure' && 'empates,' || '' }}${{ steps.esports.outcome == 'failure' && 'esports,' || '' }}${{ steps.tenis.outcome == 'failure' && 'tenis' || '' }}
