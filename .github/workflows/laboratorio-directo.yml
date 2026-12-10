@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'sondeo | todo | cruce (solo el cruce con ESPN de lo ya subido)'
+        description: 'sondeo | todo | cruce (solo el cruce con ESPN de lo ya subido) | sondeo_ops | ops (operaciones reales)'
         default: 'sondeo'
       desde:
         description: 'Partidos desde (AAAA-MM-DD)'
@@ -30,6 +30,37 @@ jobs:
       - name: Sondeo
         env: { SOLO_SONDEO: '1', PYTHONUNBUFFERED: '1' }
         run: python3 scripts/comite/laboratorio_directo/descarga_totales.py x.jsonl.gz
+  sondeo_ops:
+    if: ${{ inputs.modo == 'sondeo_ops' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Sondeo de operaciones
+        env: { SOLO_SONDEO: '1', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/laboratorio_directo/descarga_trades.py x.jsonl.gz 2026-11-01
+  ops:
+    if: ${{ inputs.modo == 'ops' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Operaciones del trozo
+        env: { SHARD: '${{ matrix.shard }}', SHARDS: '6', MINUTOS: '${{ inputs.minutos }}', HILOS: '16', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/laboratorio_directo/descarga_trades.py ops_poly_${{ matrix.shard }}.jsonl.gz ${{ inputs.desde }}
+      - name: Subir trozo
+        if: always()
+        run: |
+          ls -la ops_poly_*.jsonl.gz || exit 0
+          gh release upload laboratorio-directo ops_poly_${{ matrix.shard }}.jsonl.gz -R "${{ github.repository }}" --clobber
   descarga:
     if: ${{ inputs.modo == 'todo' }}
     runs-on: ubuntu-latest
