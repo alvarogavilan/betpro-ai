@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 2.09,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "uefa.europa",
   "evento": "401915491",
@@ -21,5 +21,9 @@
   "importe": 146,
   "cuotaMenos": 3.05,
   "cuotaMenosNeta": 3.01
- }
+ },
+ "marcador": "3-0 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 6', 12', 29') · aviso en el min 25",
+ "liquidado": "2026-12-10T21:05:06.896Z",
+ "avisado": "2026-12-10T21:05:06.896Z"
 }

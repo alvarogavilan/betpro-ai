@@ -1,24 +1,24 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 20:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 21:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 61 | 30 | 30 | 7600 € | +589,00 € | 7,8 % |
-| directo | 57 | 29 | 27 | 7350 € | +745,50 € | 10,1 % |
+| **Total** | 63 | 32 | 30 | 7900 € | +955,00 € | 12,1 % |
+| directo | 59 | 31 | 27 | 7650 € | +1111,50 € | 14,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 2 | 0 | 2 | 100 € | −100,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 61 | 30 | 30 | 7600 € | +589,00 € | 7,8 % |
+| 2026-12 | 63 | 32 | 30 | 7900 € | +955,00 € | 12,1 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-10 | directo | Benfica – OFI Crete | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,09 | 150 € | ⏳  |  |
-| 2026-12-10 | directo | AFC Bournemouth – Viktoria Plzen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,35 | 150 € | ⏳  |  |
+| 2026-12-10 | directo | Benfica – OFI Crete | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,09 | 150 € | ✅ 3-0 al descanso | +163,50 € |
+| 2026-12-10 | directo | AFC Bournemouth – Viktoria Plzen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,35 | 150 € | ✅ 2-1 al descanso | +202,50 € |
 | 2026-12-10 | directo | Orleans – Caen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ✅ 1-2 al descanso | +226,50 € |
 | 2026-12-10 | directo | Ghazl Al Mehalla – Al Ahly | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-10 | directo | Hapoel Be'er – Juventus | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,17 | 150 € | ✅ 0-3 al descanso | +175,50 € |
