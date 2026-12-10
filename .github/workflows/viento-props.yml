@@ -1,7 +1,7 @@
 name: Viento → menos en props NFL/NCAAF (Kalshi y Polymarket)
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7 */4 * * *'   # solo de respaldo: el bucle se relanza solo
   workflow_dispatch:
     inputs:
       modo:
@@ -53,7 +53,7 @@ jobs:
         run: |
           [ -d datos/registro ] && python3 -I scripts/comite/viento_props/registro.py datos/registro evaluar || true
           [ -f datos/historico/kalshi_props.jsonl.gz ] && python3 -I scripts/comite/viento_props/evaluar_props.py datos/historico/kalshi_props.jsonl.gz datos/historico/poly_props.jsonl.gz || true
-      - name: Registro hacia delante (vuelta cada 10 min mientras haya un saque en 3 h; si no, una sola pasada)
+      - name: "Registro hacia delante (bucle de ~5,5 h, vuelta cada 10 min con saque en 3 h y cada 30 min si no; se relanza solo)"
         if: inputs.modo == 'registro' || github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +65,8 @@ jobs:
             python3 -I scripts/comite/viento_props/registro.py datos/registro fotos && RC=0 || RC=$?
             ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "registro props viento $(date -u +%FT%H:%M)")
               for i in 1 2 3; do git push -q origin HEAD:viento-props-datos && break; git pull -q --rebase origin viento-props-datos || true; sleep 5; done ) || true
-            [ $RC -eq 3 ] && break
+            [ $RC -eq 4 ] && break
             if [ $(date +%s) -ge $FIN ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/viento-props.yml/dispatches -f ref=main -f inputs[modo]=registro || true; break; fi
-            ESP=$(( 600 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
+            PASO=600; [ $RC -eq 3 ] && PASO=1800
+            ESP=$(( PASO - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP || true
           done
