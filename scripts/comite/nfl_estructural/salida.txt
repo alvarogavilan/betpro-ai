@@ -1,0 +1,322 @@
+NFL: 7469 partidos 1999-2026 · ENTRENO < 2013-09-15 ≤ ELEGIR < 2020-09-20 ≤ CIEGO
+
+Patas de teaser +6 (todas las temporadas, % ganadas sin empates):
+   perro +1,5/+2,5              entreno  n= 346 p= 73.7%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +1,5/+2,5              elegir   n= 253 p= 75.9%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +1,5/+2,5              ciego    n= 340 p= 77.6%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −7,5/−8,5           entreno  n= 191 p= 72.8%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −7,5/−8,5           elegir   n= 157 p= 74.5%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −7,5/−8,5           ciego    n= 160 p= 71.2%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +3/+6,5 (no Wong)      entreno  n=1872 p= 69.5%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +3/+6,5 (no Wong)      elegir   n= 895 p= 70.9%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +3/+6,5 (no Wong)      ciego    n= 899 p= 71.3%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −1/−6,5 (no Wong)   entreno  n=2457 p= 67.2%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −1/−6,5 (no Wong)   elegir   n=1294 p= 68.4%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   favorito −1/−6,5 (no Wong)   ciego    n=1312 p= 69.4%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +7/+10                 entreno  n= 802 p= 64.8%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +7/+10                 elegir   n= 380 p= 66.6%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+   perro +7/+10                 ciego    n= 351 p= 66.1%  (equilibrio 1,91→72,4 % · 1,83→73,9 % · 1,80→74,5 %)
+
+NCAAF: 14552 partidos con línea 2006-2025 · control: local cubre 48.6% · corr(línea, margen) 0.72
+   ENTRENO < 2017-09-16 ≤ ELEGIR < 2022-09-02 ≤ CIEGO
+
+Empates en números clave (todas las temporadas): 3: 9.1% de empate · 7: 7.0% de empate · 10: 6.4% de empate · 14: 4.4% de empate
+Frecuencia de margen exacto (partidos): 1: 4.1% · 2: 4.1% · 3: 15.2% · 4: 4.9% · 6: 6.0% · 7: 9.0% · 8: 3.8% · 10: 5.5% · 14: 4.9%
+
+=== Todas las variantes (ENTRENO | ELEGIR | CIEGO) ===
+
+[1 Teaser Wong NFL]
+   perro +1,5/+2,5 · todas · @1.91                              +3.7% n  346 z+0.57 |  +10.0% n  253 z+1.31 |  +15.2% n  340 z+2.34 p_ciego=77.6%
+   perro +1,5/+2,5 · total <44 · @1.91                         +13.7% n  245 z+1.78 |  +11.5% n   89 z+0.90 |  +18.8% n  142 z+1.90 p_ciego=78.9%
+   perro +1,5/+2,5 · total <45 · @1.91                          +9.8% n  269 z+1.33 |  +13.0% n  117 z+1.17 |  +20.4% n  165 z+2.23 p_ciego=79.4%
+   perro +1,5/+2,5 · total ≥45 (contraste) · @1.91             -16.2% n   77 z-1.14 |   +7.4% n  136 z+0.71 |  +10.3% n  175 z+1.13 p_ciego=76.0%
+   favorito −7,5/−8,5 · todas · @1.91                           +1.2% n  191 z+0.13 |   +6.1% n  157 z+0.62 |   -3.0% n  160 z-0.31 p_ciego=71.2%
+   favorito −7,5/−8,5 · total <44 · @1.91                       -8.3% n  114 z-0.71 |  -11.7% n   50 z-0.66 |  -13.7% n   61 z-0.86 p_ciego=67.2%
+   favorito −7,5/−8,5 · total <45 · @1.91                       -0.1% n  130 z-0.01 |   -7.2% n   66 z-0.47 |  -15.1% n   75 z-1.05 p_ciego=66.7%
+   favorito −7,5/−8,5 · total ≥45 (contraste) · @1.91           +3.9% n   61 z+0.25 |  +16.3% n   91 z+1.30 |   +8.3% n   85 z+0.63 p_ciego=75.3%
+   patas Wong · todas · @1.91                                   +2.8% n  537 z+0.53 |   +8.5% n  410 z+1.41 |   +9.2% n  500 z+1.69 p_ciego=75.6%
+   patas Wong · total <44 · @1.91                               +6.4% n  359 z+1.00 |   +2.8% n  139 z+0.27 |   +8.5% n  203 z+1.00 p_ciego=75.4%
+   patas Wong · total <45 · @1.91                               +6.5% n  399 z+1.07 |   +5.5% n  183 z+0.61 |   +8.6% n  240 z+1.10 p_ciego=75.4%
+   patas Wong · total ≥45 (contraste) · @1.91                   -7.6% n  138 z-0.71 |  +10.9% n  227 z+1.36 |   +9.7% n  260 z+1.28 p_ciego=75.8%
+   perro local · todas · @1.91                                 +11.5% n  144 z+1.14 |   +9.3% n  115 z+0.82 |  +12.9% n  147 z+1.30 p_ciego=76.9%
+   perro visitante · todas · @1.91                              -2.0% n  201 z-0.23 |  +15.5% n  135 z+1.51 |  +14.8% n  187 z+1.70 p_ciego=77.5%
+   favorito local · todas · @1.91                               +3.1% n  147 z+0.31 |   -1.9% n  120 z-0.17 |   -4.4% n  106 z-0.36 p_ciego=70.8%
+   favorito visitante · todas · @1.91                           -5.2% n   44 z-0.28 |  +34.1% n   37 z+1.89 |   +0.5% n   51 z+0.03 p_ciego=72.5%
+   perro +1,5/+2,5 · todas · @1.83                              -0.6% n  346 z-0.09 |   +5.4% n  253 z+0.73 |  +10.3% n  340 z+1.65 p_ciego=77.6%
+   perro +1,5/+2,5 · total <44 · @1.83                          +8.9% n  245 z+1.20 |   +6.8% n   89 z+0.55 |  +13.8% n  142 z+1.45 p_ciego=78.9%
+   perro +1,5/+2,5 · total <45 · @1.83                          +5.2% n  269 z+0.73 |   +8.3% n  117 z+0.77 |  +15.4% n  165 z+1.74 p_ciego=79.4%
+   perro +1,5/+2,5 · total ≥45 (contraste) · @1.83             -19.7% n   77 z-1.43 |   +2.9% n  136 z+0.29 |   +5.7% n  175 z+0.64 p_ciego=76.0%
+   favorito −7,5/−8,5 · todas · @1.83                           -3.1% n  191 z-0.36 |   +1.6% n  157 z+0.17 |   -7.1% n  160 z-0.75 p_ciego=71.2%
+   favorito −7,5/−8,5 · total <44 · @1.83                      -12.1% n  114 z-1.07 |  -15.4% n   50 z-0.90 |  -17.3% n   61 z-1.12 p_ciego=67.2%
+   favorito −7,5/−8,5 · total <45 · @1.83                       -4.3% n  130 z-0.41 |  -11.1% n   66 z-0.75 |  -18.7% n   75 z-1.33 p_ciego=66.7%
+   favorito −7,5/−8,5 · total ≥45 (contraste) · @1.83           -0.4% n   61 z-0.03 |  +11.4% n   91 z+0.94 |   +3.7% n   85 z+0.29 p_ciego=75.3%
+   patas Wong · todas · @1.83                                   -1.5% n  537 z-0.29 |   +3.9% n  410 z+0.68 |   +4.6% n  500 z+0.87 p_ciego=75.6%
+   patas Wong · total <44 · @1.83                               +2.0% n  359 z+0.32 |   -1.5% n  139 z-0.14 |   +4.0% n  203 z+0.48 p_ciego=75.4%
+   patas Wong · total <45 · @1.83                               +2.1% n  399 z+0.35 |   +1.1% n  183 z+0.12 |   +4.1% n  240 z+0.54 p_ciego=75.4%
+   patas Wong · total ≥45 (contraste) · @1.83                  -11.4% n  138 z-1.11 |   +6.3% n  227 z+0.81 |   +5.1% n  260 z+0.70 p_ciego=75.8%
+   perro local · todas · @1.83                                  +6.8% n  144 z+0.70 |   +4.7% n  115 z+0.43 |   +8.1% n  147 z+0.85 p_ciego=76.9%
+   perro visitante · todas · @1.83                              -6.1% n  201 z-0.72 |  +10.7% n  135 z+1.08 |  +10.0% n  187 z+1.19 p_ciego=77.5%
+   favorito local · todas · @1.83                               -1.2% n  147 z-0.12 |   -6.0% n  120 z-0.55 |   -8.4% n  106 z-0.72 p_ciego=70.8%
+   favorito visitante · todas · @1.83                           -9.2% n   44 z-0.50 |  +28.5% n   37 z+1.63 |   -3.7% n   51 z-0.22 p_ciego=72.5%
+   perro +1,5/+2,5 · todas · @1.8                               -2.2% n  346 z-0.35 |   +3.7% n  253 z+0.50 |   +8.5% n  340 z+1.38 p_ciego=77.6%
+   perro +1,5/+2,5 · total <44 · @1.8                           +7.1% n  245 z+0.97 |   +5.1% n   89 z+0.42 |  +12.0% n  142 z+1.27 p_ciego=78.9%
+   perro +1,5/+2,5 · total <45 · @1.8                           +3.5% n  269 z+0.50 |   +6.5% n  117 z+0.61 |  +13.5% n  165 z+1.54 p_ciego=79.4%
+   perro +1,5/+2,5 · total ≥45 (contraste) · @1.8              -21.0% n   77 z-1.54 |   +1.3% n  136 z+0.13 |   +4.0% n  175 z+0.45 p_ciego=76.0%
+   favorito −7,5/−8,5 · todas · @1.8                            -4.7% n  191 z-0.55 |   -0.0% n  157 z-0.00 |   -8.6% n  160 z-0.92 p_ciego=71.2%
+   favorito −7,5/−8,5 · total <44 · @1.8                       -13.6% n  114 z-1.21 |  -16.8% n   50 z-0.99 |  -18.7% n   61 z-1.22 p_ciego=67.2%
+   favorito −7,5/−8,5 · total <45 · @1.8                        -5.9% n  130 z-0.57 |  -12.6% n   66 z-0.86 |  -20.0% n   75 z-1.45 p_ciego=66.7%
+   favorito −7,5/−8,5 · total ≥45 (contraste) · @1.8            -2.0% n   61 z-0.14 |   +9.6% n   91 z+0.80 |   +2.0% n   85 z+0.16 p_ciego=75.3%
+   patas Wong · todas · @1.8                                    -3.1% n  537 z-0.61 |   +2.2% n  410 z+0.39 |   +2.9% n  500 z+0.55 p_ciego=75.6%
+   patas Wong · total <44 · @1.8                                +0.3% n  359 z+0.05 |   -3.1% n  139 z-0.31 |   +2.2% n  203 z+0.28 p_ciego=75.4%
+   patas Wong · total <45 · @1.8                                +0.4% n  399 z+0.07 |   -0.6% n  183 z-0.07 |   +2.4% n  240 z+0.32 p_ciego=75.4%
+   patas Wong · total ≥45 (contraste) · @1.8                   -12.9% n  138 z-1.27 |   +4.5% n  227 z+0.59 |   +3.3% n  260 z+0.46 p_ciego=75.8%
+   perro local · todas · @1.8                                   +5.0% n  144 z+0.52 |   +3.0% n  115 z+0.28 |   +6.4% n  147 z+0.67 p_ciego=76.9%
+   perro visitante · todas · @1.8                               -7.6% n  201 z-0.91 |   +8.9% n  135 z+0.91 |   +8.2% n  187 z+0.98 p_ciego=77.5%
+   favorito local · todas · @1.8                                -2.8% n  147 z-0.29 |   -7.6% n  120 z-0.70 |   -9.9% n  106 z-0.86 p_ciego=70.8%
+   favorito visitante · todas · @1.8                           -10.7% n   44 z-0.59 |  +26.4% n   37 z+1.53 |   -5.3% n   51 z-0.32 p_ciego=72.5%
+
+[1b Teaser Wong NFL 2015+]
+   perro · @1.91                                               +15.7% n  221 z+1.96 |   +6.4% n  134 z+0.60 |  +22.2% n  175 z+2.53 p_ciego=80.0%
+   favorito · @1.91                                            +11.6% n  140 z+1.13 |   +8.5% n   65 z+0.57 |  -23.6% n   68 z-1.56 p_ciego=63.2%
+   patas Wong · @1.91                                          +14.1% n  361 z+2.23 |   +7.1% n  199 z+0.82 |   +8.3% n  243 z+1.07 p_ciego=75.3%
+   patas Wong · total <45 · @1.91                              +14.6% n  142 z+1.46 |   +5.3% n  101 z+0.44 |   +9.6% n  132 z+0.91 p_ciego=75.8%
+   perro · @1.83                                               +10.8% n  221 z+1.40 |   +1.9% n  134 z+0.19 |  +17.1% n  175 z+2.01 p_ciego=80.0%
+   favorito · @1.83                                             +6.9% n  140 z+0.70 |   +4.0% n   65 z+0.27 |  -26.8% n   68 z-1.83 p_ciego=63.2%
+   patas Wong · @1.83                                           +9.3% n  361 z+1.53 |   +2.6% n  199 z+0.31 |   +3.8% n  243 z+0.50 p_ciego=75.3%
+   patas Wong · total <45 · @1.83                               +9.8% n  142 z+1.01 |   +0.9% n  101 z+0.08 |   +5.0% n  132 z+0.49 p_ciego=75.8%
+   perro · @1.8                                                 +9.0% n  221 z+1.18 |   +0.2% n  134 z+0.02 |  +15.2% n  175 z+1.81 p_ciego=80.0%
+   favorito · @1.8                                              +5.1% n  140 z+0.53 |   +2.3% n   65 z+0.16 |  -28.0% n   68 z-1.93 p_ciego=63.2%
+   patas Wong · @1.8                                            +7.5% n  361 z+1.25 |   +0.9% n  199 z+0.11 |   +2.1% n  243 z+0.28 p_ciego=75.3%
+   patas Wong · total <45 · @1.8                                +8.0% n  142 z+0.84 |   -0.7% n  101 z-0.06 |   +3.3% n  132 z+0.33 p_ciego=75.8%
+
+[1c Teaser Wong NCAAF]
+   perro +1,5/+2,5 · @1.91                                      -2.6% n  514 z-0.48 |   +5.3% n  272 z+0.72 |   -3.0% n  393 z-0.49 p_ciego=71.2%
+   favorito −7,5/−8,5 · @1.91                                   -9.0% n  426 z-1.49 |   +5.4% n  175 z+0.58 |   -7.6% n  207 z-0.87 p_ciego=69.6%
+   patas Wong · @1.91                                           -5.6% n  940 z-1.37 |   +5.4% n  447 z+0.93 |   -4.6% n  600 z-0.91 p_ciego=70.7%
+   perro local · @1.91                                          -9.8% n  243 z-1.22 |   +2.8% n  139 z+0.27 |   -6.2% n  157 z-0.63 p_ciego=70.1%
+   perro +1/+3 · @1.91                                          -2.6% n 1119 z-0.71 |   -4.8% n  541 z-0.89 |   -0.2% n  657 z-0.03 p_ciego=72.3%
+   favorito −7/−9 · @1.91                                       -8.9% n  808 z-2.03 |   -3.3% n  371 z-0.51 |   -7.3% n  369 z-1.13 p_ciego=69.6%
+   perro +1,5/+2,5 · @1.83                                      -6.7% n  514 z-1.26 |   +0.9% n  272 z+0.13 |   -7.1% n  393 z-1.17 p_ciego=71.2%
+   favorito −7,5/−8,5 · @1.83                                  -12.8% n  426 z-2.19 |   +1.0% n  175 z+0.11 |  -11.4% n  207 z-1.36 p_ciego=69.6%
+   patas Wong · @1.83                                           -9.5% n  940 z-2.42 |   +1.0% n  447 z+0.17 |   -8.6% n  600 z-1.75 p_ciego=70.7%
+   perro local · @1.83                                         -13.6% n  243 z-1.75 |   -1.5% n  139 z-0.14 |  -10.2% n  157 z-1.06 p_ciego=70.1%
+   perro +1/+3 · @1.83                                          -6.7% n 1119 z-1.86 |   -8.8% n  541 z-1.69 |   -4.3% n  657 z-0.93 p_ciego=72.3%
+   favorito −7/−9 · @1.83                                      -12.7% n  808 z-2.99 |   -7.3% n  371 z-1.17 |  -11.2% n  369 z-1.79 p_ciego=69.6%
+   perro +1,5/+2,5 · @1.8                                       -8.2% n  514 z-1.57 |   -0.7% n  272 z-0.10 |   -8.6% n  393 z-1.44 p_ciego=71.2%
+   favorito −7,5/−8,5 · @1.8                                   -14.3% n  426 z-2.46 |   -0.7% n  175 z-0.08 |  -12.9% n  207 z-1.55 p_ciego=69.6%
+   patas Wong · @1.8                                           -11.0% n  940 z-2.83 |   -0.7% n  447 z-0.13 |  -10.1% n  600 z-2.08 p_ciego=70.7%
+   perro local · @1.8                                          -15.0% n  243 z-1.95 |   -3.1% n  139 z-0.31 |  -11.6% n  157 z-1.22 p_ciego=70.1%
+   perro +1/+3 · @1.8                                           -8.2% n 1119 z-2.32 |  -10.3% n  541 z-2.00 |   -5.9% n  657 z-1.28 p_ciego=72.3%
+   favorito −7/−9 · @1.8                                       -14.2% n  808 z-3.37 |   -8.9% n  371 z-1.44 |  -12.7% n  369 z-2.04 p_ciego=69.6%
+
+[2 Circadiano]
+   Pacífico vs Este/Centro, noche ≥20h → oeste                 +22.5% n   57 z+1.89 |  +13.0% n   61 z+1.11 |  +10.3% n   97 z+1.08
+   Pacífico vs Este/Centro, noche ≥19h → oeste                 +23.7% n   58 z+2.02 |  +13.0% n   61 z+1.11 |  +10.3% n   97 z+1.08
+   Pacífico vs Este, noche ≥20h → oeste                        +36.1% n   33 z+2.41 |   +nan% n   28 z+0.00 |   +2.7% n   54 z+0.21
+   Pac+Montaña vs Este/Centro, noche → oeste                   +18.7% n   91 z+1.95 |   +0.8% n   93 z+0.08 |   +5.1% n  120 z+0.59
+   Pacífico local de noche vs E/C → oeste                      +43.4% n   40 z+3.40 |   +9.8% n   41 z+0.68 |  +14.3% n   66 z+1.24
+   Pacífico visitante de noche en E/C → oeste                   +nan% n   17 z+0.00 |   +nan% n   20 z+0.00 |   +1.8% n   31 z+0.10
+   lunes noche Pacífico vs E/C → oeste                          +nan% n   11 z+0.00 |   +nan% n   24 z+0.00 |   +7.5% n   40 z+0.50
+   Pacífico a las 13h en el Este → local                        +6.4% n  240 z+1.06 |  -12.4% n  119 z-1.44 |   -5.3% n  122 z-0.61
+   Pac+Montaña a las 13h en E/C → local                         +6.9% n  347 z+1.38 |   -8.3% n  171 z-1.15 |  -11.2% n  172 z-1.54
+   Pacífico a las 13h en el Este, local favorito                -1.0% n  172 z-0.14 |  -11.7% n   78 z-1.10 |   +1.1% n   51 z+0.08
+   Pacífico a las 13h en el Este, local no fav.                +25.9% n   66 z+2.33 |  -14.2% n   39 z-0.94 |   -9.9% n   71 z-0.87
+   Este en el Pacífico a las 16h → local oeste                 -10.9% n  146 z-1.41 |  -17.0% n   76 z-1.58 |  -14.4% n   77 z-1.33
+
+[3 Descanso]
+   descanso ≥3 días más → descansado, no favorito               -0.9% n  266 z-0.15 |   -5.9% n  196 z-0.88 |   +1.3% n  165 z+0.17
+   descanso ≥3 días más → descansado, local                     -3.5% n  274 z-0.60 |  -10.8% n  178 z-1.54 |   -3.0% n  197 z-0.44
+   descanso ≥3 días más → descansado, visitante                 +2.1% n  293 z+0.38 |   -2.8% n  230 z-0.45 |   +1.7% n  201 z+0.25
+   descanso ≥4 días más → descansado, no favorito               -3.9% n  180 z-0.55 |   -7.4% n  100 z-0.77 |   -2.0% n   76 z-0.18
+   descanso ≥4 días más → descansado, local                     -5.8% n  212 z-0.89 |  -12.6% n   92 z-1.30 |   -2.6% n  102 z-0.27
+   descanso ≥4 días más → descansado, visitante                 +3.8% n  186 z+0.55 |   +3.5% n  119 z+0.40 |   -3.5% n   92 z-0.35
+   ambos tras semana libre → local                              +2.8% n   39 z+0.18 |   +nan% n   15 z+0.00 |   +nan% n   18 z+0.00
+   jueves (sem>1) → local                                       -3.4% n   88 z-0.34 |   +0.6% n  115 z+0.06 |   -8.4% n  117 z-0.97
+   jueves (sem>1) → visitante                                   -5.6% n   88 z-0.55 |   -9.4% n  115 z-1.07 |   -0.2% n  117 z-0.03
+   jueves, visitante no favorito                               -19.4% n   51 z-1.47 |  -16.4% n   72 z-1.47 |   +3.4% n   74 z+0.32
+   jugó el lunes (6 días) vs rival ≥7 → rival                   -2.6% n  421 z-0.57 |   +4.8% n  217 z+0.75 |   -7.6% n  218 z-1.17
+   jugó el lunes y viaja vs rival ≥7 → rival local             -10.9% n  179 z-1.54 |   +7.9% n   85 z+0.78 |   -1.6% n   98 z-0.16
+   partido internacional → no favorito                          +nan% n   12 z+0.00 |   +nan% n   26 z+0.00 |   +nan% n   25 z+0.00
+   semana tras internacional sin descanso → rival               +nan% n   10 z+0.00 |   +nan% n   10 z+0.00 |   +nan% n   29 z+0.00
+   semana tras internacional con descanso → equipo              +nan% n   14 z+0.00 |   +4.8% n   42 z+0.33 |   +nan% n   21 z+0.00
+   semana tras internacional (cualquiera) → rival               +nan% n   24 z+0.00 |  -11.7% n   52 z-0.90 |   -8.4% n   50 z-0.61
+   internacional → menos                                        +nan% n   12 z+0.00 |   +nan% n   26 z+0.00 |   +nan% n   25 z+0.00
+   ambos con semana libre → menos                               -0.7% n   50 z-0.05 |   +nan% n   22 z+0.00 |   +nan% n   24 z+0.00
+
+[4 Números clave (hándicap)]
+   no favorito +1 → no favorito                                 -8.1% n  288 z-1.45 |   -6.3% n  164 z-0.84 |   +3.6% n   94 z+0.36
+   favorito −1 → favorito                                       -0.8% n  288 z-0.14 |   -2.8% n  164 z-0.37 |  -12.7% n   94 z-1.28
+   no favorito +1.5 → no favorito                               -1.4% n   91 z-0.14 |   +3.2% n   37 z+0.20 |   -9.6% n   95 z-0.97
+   favorito −1.5 → favorito                                     -7.7% n   91 z-0.76 |  -12.3% n   37 z-0.77 |   +0.5% n   95 z+0.05
+   no favorito +2 → no favorito                                -21.4% n   79 z-2.03 |   -4.4% n   50 z-0.33 |   -2.0% n   40 z-0.14
+   favorito −2 → favorito                                      +12.4% n   79 z+1.18 |   -4.4% n   50 z-0.33 |   -6.8% n   40 z-0.45
+   no favorito +2.5 → no favorito                               +4.0% n  178 z+0.56 |   -1.1% n  168 z-0.15 |   -3.1% n  205 z-0.47
+   favorito −2.5 → favorito                                    -13.1% n  178 z-1.84 |   -8.0% n  168 z-1.08 |   -5.9% n  205 z-0.89
+   no favorito +3 → no favorito                                 -0.6% n  647 z-0.17 |   +0.9% n  267 z+0.17 |   -3.4% n  272 z-0.62
+   favorito −3 → favorito                                       -7.7% n  647 z-2.14 |   -9.1% n  267 z-1.64 |   -4.8% n  272 z-0.88
+   no favorito +3.5 → no favorito                               +0.7% n  330 z+0.13 |   -7.7% n  184 z-1.09 |   -8.5% n  194 z-1.24
+   favorito −3.5 → favorito                                     -9.8% n  330 z-1.86 |   -1.4% n  184 z-0.20 |   -0.6% n  194 z-0.09
+   no favorito +4 → no favorito                                -13.4% n  180 z-1.92 |   -9.4% n   97 z-0.97 |  +13.1% n   65 z+1.13
+   favorito −4 → favorito                                       +4.6% n  180 z+0.66 |   +0.5% n   97 z+0.05 |  -22.1% n   65 z-1.90
+   no favorito +6 → no favorito                                -10.1% n  184 z-1.46 |  +14.7% n   95 z+1.56 |   -9.1% n   82 z-0.87
+   favorito −6 → favorito                                       +1.3% n  184 z+0.19 |  -23.4% n   95 z-2.48 |   +0.2% n   82 z+0.02
+   no favorito +6.5 → no favorito                              +11.6% n  183 z+1.67 |   -9.6% n   76 z-0.87 |  -12.3% n   98 z-1.28
+   favorito −6.5 → favorito                                    -20.7% n  183 z-2.97 |   +0.5% n   76 z+0.04 |   +3.2% n   98 z+0.34
+   no favorito +7 → no favorito                                 -6.3% n  281 z-1.14 |   -6.5% n  120 z-0.78 |   +5.1% n  101 z+0.55
+   favorito −7 → favorito                                       -2.2% n  281 z-0.40 |   -1.7% n  120 z-0.21 |  -13.8% n  101 z-1.49
+   no favorito +7.5 → no favorito                               -2.5% n   94 z-0.25 |  -12.0% n  102 z-1.27 |  +15.3% n  101 z+1.64
+   favorito −7.5 → favorito                                     -6.6% n   94 z-0.66 |   +2.9% n  102 z+0.31 |  -24.4% n  101 z-2.61
+   no favorito +9.5 → no favorito                               +0.3% n   99 z+0.03 |   +nan% n   26 z+0.00 |   -4.5% n   40 z-0.30
+   favorito −9.5 → favorito                                     -9.4% n   99 z-0.97 |   +nan% n   26 z+0.00 |   -4.5% n   40 z-0.30
+   no favorito +10 → no favorito                                -6.0% n  113 z-0.68 |  +26.7% n   62 z+2.45 |   +0.2% n   43 z+0.01
+   favorito −10 → favorito                                      -2.7% n  113 z-0.30 |  -34.9% n   62 z-3.19 |   -8.7% n   43 z-0.61
+   no favorito +10.5 → no favorito                              -9.1% n   63 z-0.75 |   -7.0% n   39 z-0.45 |   -1.8% n   35 z-0.11
+   favorito −10.5 → favorito                                    -0.0% n   63 z-0.00 |   -2.1% n   39 z-0.14 |   -7.3% n   35 z-0.44
+   no favorito +13.5 → no favorito                             +17.9% n   34 z+1.11 |   +nan% n   17 z+0.00 |   +nan% n   15 z+0.00
+   favorito −13.5 → favorito                                   -27.0% n   34 z-1.67 |   +nan% n   17 z+0.00 |   +nan% n   15 z+0.00
+   no favorito +14 → no favorito                                +2.0% n   45 z+0.14 |   +nan% n   18 z+0.00 |   +nan% n   27 z+0.00
+   favorito −14 → favorito                                     -10.7% n   45 z-0.76 |   +nan% n   18 z+0.00 |   +nan% n   27 z+0.00
+
+[4 Números clave (total)]
+   total 36 → menos                                            -13.2% n   88 z-1.30 |   +nan% n    1 z+0.00 |   +nan% n    8 z+0.00
+   total 36 → más                                               +4.1% n   88 z+0.41 |   +nan% n    1 z+0.00 |   +nan% n    8 z+0.00
+   total 36.5 → menos                                           -6.4% n  104 z-0.68 |   +nan% n    6 z+0.00 |   +nan% n   22 z+0.00
+   total 36.5 → más                                             -2.7% n  104 z-0.29 |   +nan% n    6 z+0.00 |   +nan% n   22 z+0.00
+   total 37 → menos                                             +5.5% n  164 z+0.76 |   +nan% n    9 z+0.00 |   +nan% n   12 z+0.00
+   total 37 → más                                              -14.2% n  164 z-1.96 |   +nan% n    9 z+0.00 |   +nan% n   12 z+0.00
+   total 37.5 → menos                                          -10.6% n  158 z-1.39 |   +nan% n   12 z+0.00 |   -4.5% n   32 z-0.27
+   total 37.5 → más                                             +1.5% n  158 z+0.20 |   +nan% n   12 z+0.00 |   -4.5% n   32 z-0.27
+   total 38 → menos                                             -1.8% n  143 z-0.22 |   +nan% n   22 z+0.00 |   +nan% n   16 z+0.00
+   total 38 → más                                               -7.1% n  143 z-0.90 |   +nan% n   22 z+0.00 |   +nan% n   16 z+0.00
+   total 38.5 → menos                                          +10.1% n  104 z+1.09 |   +nan% n   13 z+0.00 |  -12.3% n   37 z-0.77
+   total 38.5 → más                                            -19.2% n  104 z-2.07 |   +nan% n   13 z+0.00 |   +3.2% n   37 z+0.20
+   total 39 → menos                                             -8.1% n  106 z-0.88 |   -7.6% n   31 z-0.44 |   +nan% n   12 z+0.00
+   total 39 → más                                               -0.9% n  106 z-0.10 |   -1.5% n   31 z-0.08 |   +nan% n   12 z+0.00
+   total 39.5 → menos                                           +8.6% n  116 z+0.98 |  -19.9% n   31 z-1.16 |   -2.1% n   39 z-0.14
+   total 39.5 → más                                            -17.7% n  116 z-2.01 |  +10.9% n   31 z+0.63 |   -7.0% n   39 z-0.45
+   total 40 → menos                                             -5.1% n  111 z-0.58 |   +3.3% n   49 z+0.25 |  -47.1% n   38 z-3.41
+   total 40 → más                                               -3.4% n  111 z-0.38 |  -12.2% n   49 z-0.90 |  +38.3% n   38 z+2.78
+   total 40.5 → menos                                           -3.1% n  128 z-0.36 |  -36.4% n   45 z-2.68 |   -9.9% n   53 z-0.75
+   total 40.5 → más                                             -6.0% n  128 z-0.71 |  +27.3% n   45 z+2.01 |   +0.9% n   53 z+0.06
+   total 41 → menos                                             -2.3% n  194 z-0.35 |   +2.2% n   85 z+0.22 |  -20.1% n   43 z-1.38
+   total 41 → más                                               -6.3% n  194 z-0.94 |  -11.2% n   85 z-1.09 |  +11.0% n   43 z+0.76
+   total 41.5 → menos                                           +0.7% n  127 z+0.08 |   +0.3% n   59 z+0.02 |   -2.7% n  102 z-0.28
+   total 41.5 → más                                             -9.8% n  127 z-1.15 |   -9.4% n   59 z-0.75 |   -6.4% n  102 z-0.68
+   total 42 → menos                                             -5.3% n  115 z-0.60 |   -5.6% n   78 z-0.52 |   +1.1% n   51 z+0.08
+   total 42 → más                                               -3.6% n  115 z-0.41 |   -3.1% n   78 z-0.30 |  -10.2% n   51 z-0.75
+   total 42.5 → menos                                          -11.4% n  112 z-1.26 |   -1.3% n   58 z-0.10 |   -4.5% n   70 z-0.40
+   total 42.5 → más                                             +2.3% n  112 z+0.25 |   -7.8% n   58 z-0.62 |   -4.5% n   70 z-0.40
+   total 43 → menos                                            -16.0% n  147 z-2.10 |   +9.4% n   96 z+0.97 |   +7.8% n   63 z+0.66
+   total 43 → más                                               +7.4% n  147 z+0.98 |  -18.5% n   96 z-1.91 |  -16.5% n   63 z-1.40
+   total 43.5 → menos                                          -10.7% n  156 z-1.39 |   -5.7% n   85 z-0.54 |   +3.3% n  109 z+0.36
+   total 43.5 → más                                             +1.6% n  156 z+0.21 |   -3.4% n   85 z-0.33 |  -12.4% n  109 z-1.36
+   total 44 → menos                                            -12.1% n  195 z-1.83 |  -17.8% n  100 z-1.89 |  +11.3% n   67 z+0.99
+   total 44 → más                                               +3.5% n  195 z+0.53 |   +8.9% n  100 z+0.95 |  -20.1% n   67 z-1.76
+   total 44.5 → menos                                           +0.8% n  108 z+0.08 |   +8.2% n   90 z+0.82 |   +1.0% n  121 z+0.11
+   total 44.5 → más                                             -9.8% n  108 z-1.07 |  -17.3% n   90 z-1.72 |  -10.1% n  121 z-1.16
+   total 45 → menos                                            +14.2% n  123 z+1.70 |   -8.9% n   86 z-0.87 |   -7.8% n   56 z-0.62
+   total 45 → más                                              -23.1% n  123 z-2.76 |   +0.0% n   86 z+0.00 |   -1.0% n   56 z-0.08
+   total 45.5 → menos                                           -3.6% n   99 z-0.37 |   +6.6% n   77 z+0.61 |  -13.4% n   86 z-1.30
+   total 45.5 → más                                             -5.5% n   99 z-0.57 |  -15.7% n   77 z-1.44 |   +4.3% n   86 z+0.42
+   total 46 → menos                                             -9.4% n   97 z-0.97 |   -9.7% n   73 z-0.87 |   -7.5% n   64 z-0.63
+   total 46 → más                                               +0.5% n   97 z+0.05 |   +0.7% n   73 z+0.07 |   -1.6% n   64 z-0.13
+   total 46.5 → menos                                          -14.7% n   94 z-1.49 |   +6.6% n   86 z+0.64 |   -7.9% n   85 z-0.76
+   total 46.5 → más                                             +5.6% n   94 z+0.57 |  -15.6% n   86 z-1.52 |   -1.2% n   85 z-0.11
+   total 47 → menos                                             +2.2% n  115 z+0.25 |   +4.8% n   92 z+0.49 |   +9.6% n   55 z+0.77
+   total 47 → más                                              -11.1% n  115 z-1.26 |  -13.8% n   92 z-1.40 |  -18.2% n   55 z-1.46
+   total 47.5 → menos                                          +12.8% n   88 z+1.27 |   +0.9% n   70 z+0.08 |  -15.2% n   90 z-1.51
+   total 47.5 → más                                            -21.9% n   88 z-2.18 |  -10.0% n   70 z-0.87 |   +6.1% n   90 z+0.60
+   total 48 → menos                                             +1.6% n   64 z+0.13 |  -12.7% n   70 z-1.11 |   +9.6% n   54 z+0.74
+   total 48 → más                                              -10.4% n   64 z-0.88 |   +3.6% n   70 z+0.32 |  -18.7% n   54 z-1.44
+   total 48.5 → menos                                           +1.1% n   51 z+0.08 |  -12.3% n   74 z-1.10 |   -7.1% n   74 z-0.64
+   total 48.5 → más                                            -10.2% n   51 z-0.75 |   +3.2% n   74 z+0.29 |   -2.0% n   74 z-0.18
+   total 49 → menos                                            +16.7% n   36 z+1.06 |   -2.8% n   56 z-0.22 |  -11.0% n   43 z-0.77
+   total 49 → más                                              -25.8% n   36 z-1.64 |   -6.2% n   56 z-0.48 |   +2.3% n   43 z+0.16
+   total 49.5 → menos                                          -10.5% n   32 z-0.61 |  +23.0% n   45 z+1.67 |   +4.1% n   66 z+0.35
+   total 49.5 → más                                             +1.4% n   32 z+0.08 |  -32.1% n   45 z-2.33 |  -13.2% n   66 z-1.12
+   total 50 → menos                                             +nan% n   27 z+0.00 |  +40.4% n   34 z+2.75 |   +nan% n   19 z+0.00
+   total 50 → más                                               +nan% n   27 z+0.00 |  -49.5% n   34 z-3.37 |   +nan% n   19 z+0.00
+   total 50.5 → menos                                           -7.6% n   31 z-0.44 |   +nan% n   29 z+0.00 |  -17.4% n   37 z-1.11
+   total 50.5 → más                                             -1.5% n   31 z-0.08 |   +nan% n   29 z+0.00 |   +8.4% n   37 z+0.53
+   total 51 → menos                                            +11.5% n   30 z+0.67 |  -22.0% n   38 z-1.45 |   +nan% n   29 z+0.00
+   total 51 → más                                              -20.3% n   30 z-1.18 |  +13.2% n   38 z+0.87 |   +nan% n   29 z+0.00
+   total 51.5 → menos                                           +nan% n   14 z+0.00 |   +nan% n   16 z+0.00 |  -14.1% n   40 z-0.93
+   total 51.5 → más                                             +nan% n   14 z+0.00 |   +nan% n   16 z+0.00 |   +5.0% n   40 z+0.33
+   total 52 → menos                                             +nan% n   14 z+0.00 |   +nan% n   25 z+0.00 |   +nan% n   15 z+0.00
+   total 52 → más                                               +nan% n   14 z+0.00 |   +nan% n   25 z+0.00 |   +nan% n   15 z+0.00
+
+[5 Motivación]
+   sem≥13: en carrera vs eliminado → en carrera                 -3.9% n  160 z-0.52 |   -9.1% n   83 z-0.87 |   +0.2% n   81 z+0.02
+   sem≥13: eliminado vs en carrera → eliminado                  -5.1% n  160 z-0.67 |   +0.1% n   83 z+0.01 |   -9.2% n   81 z-0.87
+   sem≥13: eliminado no favorito ≥7 → eliminado                 -4.9% n  197 z-0.73 |  -10.3% n   82 z-0.98 |  -12.9% n  102 z-1.37
+   sem≥15: en carrera vs eliminado → en carrera                 -2.6% n  102 z-0.27 |   -4.5% n   51 z-0.33 |   +4.4% n   54 z+0.34
+   sem≥15: eliminado vs en carrera → eliminado                  -6.3% n  102 z-0.67 |   -4.5% n   51 z-0.33 |  -13.3% n   54 z-1.03
+   última semana: rival ≥75 % (descansa) → equipo               -4.4% n   41 z-0.30 |   +nan% n   20 z+0.00 |   +nan% n   28 z+0.00
+   última semana: ≥75 % → ese equipo                            -4.4% n   41 z-0.30 |   +nan% n   20 z+0.00 |   +nan% n   28 z+0.00
+   última semana: en carrera vs eliminado                       +nan% n   25 z+0.00 |   +nan% n   16 z+0.00 |   +nan% n   16 z+0.00
+   última semana: eliminado local                               +8.8% n   36 z+0.56 |   +nan% n   18 z+0.00 |   +nan% n   28 z+0.00
+   última semana → menos                                        -5.8% n  221 z-0.90 |   +1.5% n  112 z+0.16 |  -15.0% n  110 z-1.65
+
+[6 Revancha / sobrerreacción]
+   revancha de división → no favorito                           -1.2% n  720 z-0.35 |   -9.0% n  336 z-1.75 |   +2.5% n  303 z+0.45
+   revancha: no fav. que perdió la ida                          +0.6% n  474 z+0.15 |   -4.4% n  223 z-0.70 |   +4.0% n  193 z+0.58
+   revancha: no fav. que perdió la ida por ≥14                  -3.9% n  177 z-0.55 |  -12.2% n   98 z-1.28 |   -5.7% n   80 z-0.53
+   revancha: no fav. que ganó la ida                            -5.2% n  245 z-0.87 |  -17.4% n  110 z-1.95 |   -2.7% n  107 z-0.29
+   revancha: local no favorito                                  -7.7% n  254 z-1.32 |  -13.5% n  127 z-1.60 |   +8.9% n  114 z+1.01
+   favorito ≥7 tras perder por ≥20 → favorito                   +8.5% n   59 z+0.69 |   +nan% n   24 z+0.00 |   +nan% n   17 z+0.00
+   favorito ≥7 tras ganar por ≥20 → rival                       +0.8% n  219 z+0.12 |  -24.3% n   96 z-2.57 |   -1.5% n   93 z-0.15
+   no favorito tras ganar por ≥20 → equipo                      -8.7% n  242 z-1.45 |   -8.8% n  109 z-0.97 |   +2.4% n  125 z+0.28
+   favorito tras perder por ≥20 → rival                         -4.5% n  233 z-0.72 |   -5.3% n  108 z-0.58 |   -5.4% n   92 z-0.55
+   visitante favorito ≥7.5 → local                             +18.2% n  160 z+2.49 |  -17.2% n   83 z-1.65 |  +19.8% n  118 z+2.34
+   visitante favorito ≥9.5 → local                             +23.1% n   90 z+2.42 |  -26.2% n   44 z-1.85 |  +20.6% n   65 z+1.82
+   visitante favorito ≥7,5 en división → local                 +14.3% n   61 z+1.19 |  -10.9% n   45 z-0.76 |   +6.1% n   45 z+0.42
+
+[7 QB / entrenador]
+   QB suplente → en contra                                      -2.1% n 1216 z-0.79 |   +4.4% n  518 z+1.06 |   -7.6% n  652 z-2.07
+   QB suplente → a favor                                        -6.4% n 1194 z-2.36 |  -13.7% n  508 z-3.27 |   -1.7% n  642 z-0.47
+   QB suplente no favorito ≥3 → a favor                         -1.5% n  727 z-0.44 |   -8.9% n  299 z-1.63 |   -2.9% n  394 z-0.62
+   QB suplente favorito → en contra                             +5.6% n  372 z+1.14 |   +9.5% n  157 z+1.26 |   -5.4% n  182 z-0.78
+   QB debutante con el equipo (sem>1) → a favor                -17.7% n  215 z-2.79 |   -6.1% n  117 z-0.69 |   +0.7% n  150 z+0.10
+   algún QB suplente → menos                                    -6.3% n 1097 z-2.20 |   +1.3% n  475 z+0.31 |   -5.8% n  576 z-1.47
+   algún QB suplente → más                                      -2.6% n 1097 z-0.92 |  -10.3% n  475 z-2.37 |   -3.2% n  576 z-0.80
+   entrenador nuevo, semanas 1-4 → a favor                      +1.0% n  317 z+0.19 |   -5.0% n  190 z-0.72 |  -10.7% n  198 z-1.60
+   entrenador nuevo, semanas 1-4 → en contra                   -10.9% n  265 z-1.89 |   -3.9% n  166 z-0.53 |   +3.6% n  154 z+0.47
+   interino (cambio a mitad), 1.er partido → a favor            +nan% n   23 z+0.00 |   +nan% n    9 z+0.00 |   +nan% n   11 z+0.00
+   interino, partidos 1-3 → a favor                             -0.1% n   65 z-0.01 |   +nan% n   22 z+0.00 |   +7.4% n   32 z+0.43
+
+=== RESUMEN: 239 variantes en 10 familias ===
+Evaluables (n≥30 en entreno y elegir, n≥80 a ciegas): 132
+Pasan ENTRENO+ELEGIR: 4 (por azar ~6.0 sobre todas · ~3.3 sobre evaluables)
+Aprueban a ciegas: 1 (por azar ~0.30 sobre todas · ~0.16 sobre evaluables)
+   ✅ APRUEBA [1 Teaser Wong NFL] perro +1,5/+2,5 · total <45 · @1.91: CIEGO  +20.4% n  165 z+2.23 p_ciego=79.4%
+   ✗ falla   [2 Circadiano] Pacífico vs Este/Centro, noche ≥20h → oeste: CIEGO  +10.3% n   97 z+1.08
+   ✗ falla   [2 Circadiano] Pacífico vs Este/Centro, noche ≥19h → oeste: CIEGO  +10.3% n   97 z+1.08
+   ✗ falla   [7 QB / entrenador] QB suplente favorito → en contra: CIEGO   -5.4% n  182 z-0.78
+
+Top 8 por z a ciegas (entre las que pasan entreno+elegir):
+   [1 Teaser Wong NFL] perro +1,5/+2,5 · total <45 · @1.91:  +20.4% n  165 z+2.23
+   [2 Circadiano] Pacífico vs Este/Centro, noche ≥20h → oeste:  +10.3% n   97 z+1.08
+   [2 Circadiano] Pacífico vs Este/Centro, noche ≥19h → oeste:  +10.3% n   97 z+1.08
+   [7 QB / entrenador] QB suplente favorito → en contra:   -5.4% n  182 z-0.78
+
+Top 8 por z a ciegas (todas, solo informativo, sin filtro previo):
+   [1b Teaser Wong NFL 2015+] perro · @1.91: entreno  +15.7% n  221 z+1.96 | elegir   +6.4% n  134 z+0.60 | CIEGO  +22.2% n  175 z+2.53
+   [6 Revancha / sobrerreacción] visitante favorito ≥7.5 → local: entreno  +18.2% n  160 z+2.49 | elegir  -17.2% n   83 z-1.65 | CIEGO  +19.8% n  118 z+2.34
+   [1 Teaser Wong NFL] perro +1,5/+2,5 · todas · @1.91: entreno   +3.7% n  346 z+0.57 | elegir  +10.0% n  253 z+1.31 | CIEGO  +15.2% n  340 z+2.34
+   [1 Teaser Wong NFL] perro +1,5/+2,5 · total <45 · @1.91: entreno   +9.8% n  269 z+1.33 | elegir  +13.0% n  117 z+1.17 | CIEGO  +20.4% n  165 z+2.23
+   [1b Teaser Wong NFL 2015+] perro · @1.83: entreno  +10.8% n  221 z+1.40 | elegir   +1.9% n  134 z+0.19 | CIEGO  +17.1% n  175 z+2.01
+   [1 Teaser Wong NFL] perro +1,5/+2,5 · total <44 · @1.91: entreno  +13.7% n  245 z+1.78 | elegir  +11.5% n   89 z+0.90 | CIEGO  +18.8% n  142 z+1.90
+   [1b Teaser Wong NFL 2015+] perro · @1.8: entreno   +9.0% n  221 z+1.18 | elegir   +0.2% n  134 z+0.02 | CIEGO  +15.2% n  175 z+1.81
+   [1 Teaser Wong NFL] perro +1,5/+2,5 · total <45 · @1.83: entreno   +5.2% n  269 z+0.73 | elegir   +8.3% n  117 z+0.77 | CIEGO  +15.4% n  165 z+1.74
+
+Detalle «perro +1,5/+2,5 con total <45», pata +6 por temporada (ganadas/jugadas sin empate):
+   1999: 26/31 · 2000: 18/26 · 2001: 27/39 · 2002: 31/35 · 2003: 8/13 · 2004: 15/22 · 2005: 17/23 · 2006: 12/15 · 2007: 7/7 · 2008: 6/12 · 2009: 3/3 · 2010: 15/19 · 2011: 10/13 · 2012: 8/10 · 2013: 13/18 · 2014: 8/12 · 2015: 13/17 · 2016: 14/17 · 2017: 17/22 · 2018: 14/18 · 2019: 10/12 · 2020: 5/5 · 2021: 8/10 · 2022: 18/24 · 2023: 30/38 · 2024: 21/27 · 2025: 30/37 · 2026: 21/26
+   entreno  @1.91: 88 teasers de 2 patas, ROI +18.3% z +1.86
+   entreno  @1.83: 88 teasers de 2 patas, ROI +13.4% z +1.42
+   entreno  @1.8: 88 teasers de 2 patas, ROI +11.6% z +1.24
+   elegir   @1.91: 28 teasers de 2 patas, ROI +5.9% z +0.33
+   elegir   @1.83: 28 teasers de 2 patas, ROI +1.6% z +0.09
+   elegir   @1.8: 28 teasers de 2 patas, ROI +0.0% z +0.00
+   ciego    @1.91: 57 teasers de 2 patas, ROI +27.3% z +2.27
+   ciego    @1.83: 57 teasers de 2 patas, ROI +22.0% z +1.91
+   ciego    @1.8: 57 teasers de 2 patas, ROI +20.0% z +1.76

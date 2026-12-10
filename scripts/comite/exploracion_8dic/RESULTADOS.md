@@ -87,3 +87,14 @@ Paginación keyset (sin el tope de 2.100) y gzip: 29.840 partidos (CS2 13.948, L
 
 - 6.333 familias; aprueban 2 (Dota 2 totales no favorito previo; CS2 hándicap de mapas no favorito previo) y por azar se esperaban ~8,2. **Ninguna ventaja.**
 - Las 2 reglas de LoL en directo al minuto 60 que pasaron con 5.407 partidos ya no pasan: eran azar.
+
+## NFL estructural: teasers de Wong, husos horarios, descanso, números clave, motivación, revancha, QB (10/12/2026)
+Datos: nflverse games.csv (7.469 partidos 1999-2026, líneas de cierre) y NCAAF cfbfastR-data (14.552 partidos 2006-2025: mediana de casas + resultados de schedules/csv). Reparto por fecha: ENTRENO < 15/9/2013 ≤ ELEGIR < 20/9/2020 ≤ CIEGO (NCAAF: < 16/9/2017, < 2/9/2022). Hándicap/totales a −110; teasers de 2 patas a 1,91 / 1,83 / 1,80 (ROI = D·p² − 1).
+- 10 familias, 239 variantes (132 evaluables con n suficiente). Pasan entreno+elegir: 4 (por azar ~6,0; ~3,3 sobre evaluables). **Aprueba 1** (por azar ~0,30; ~0,16).
+- ✅ Teaser Wong, pata «no favorito +1,5/+2,5 con total <45» a 1,91: ciego +20,4 % (n 165 patas, z 2,23; pata gana el 79,4 %; equilibrio 72,4 %). **Con reservas**: (1) solo aprueba a 1,91, precio que hoy casi nadie da en 2 patas a 6 pts; a 1,83 el ciego da +15,4 % (z 1,74) pero no pasa entreno+elegir; a 1,80 +13,5 % (z 1,54); (2) emparejando patas reales de la misma semana salen 57 teasers en el ciego (+22 % a 1,83, z 1,91), por debajo de n 80; (3) la pata de favorito −7,5/−8,5 pierde en todas las eras (ciego 71,2 %; 2015+ 63,2 %). Lectura: el no favorito +1,5/+2,5 cruzando 3 y 7 sigue rindiendo (2022-26: 77-81 %); el favorito de Wong ya no. Pasa a **seguimiento en papel** a ≥1,83, no a dinero.
+- NCAAF teasers: todas negativas (patas Wong 70,7 % a ciegas; los números clave pesan menos en universitario).
+- Circadiano: «Pacífico vs Este/Centro de noche → oeste» pasa entreno+elegir pero falla a ciegas (+10,3 %, n 97, z 1,08). Pacífico a las 13h en el Este: nada (ciego −5 % a −11 %).
+- Descanso (diferencia ≥3/≥4 días, jueves, lunes→domingo, internacional y semana siguiente): nada; internacionales con n < 30 por tramo.
+- Números clave: ninguna línea concreta (±1…±14, totales 36-52) está mal puesta de forma estable; empates: 9,1 % a −3, 7,0 % a −7.
+- Motivación final de temporada (posiciones calculadas de resultados), revancha de división, sobrerreacción tras paliza, visitante favorito ≥7,5 (ciego +19,8 % pero elegir −17 %), QB suplente/debutante, entrenador nuevo/interino: 0.
+- Scripts y salida: scripts/comite/nfl_estructural/.
