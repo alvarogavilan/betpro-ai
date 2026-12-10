@@ -9,7 +9,7 @@
 // Fuentes: calendario y total de ESPN (gratis), previsión de Open-Meteo. Uso: node src/nfl-viento.mjs
 import { fileURLToPath } from 'node:url';
 import { enviarTelegram } from './envio.mjs';
-import { stakeValor, eur } from './plan.mjs';
+import { stakeValor, eur, enPausa } from './plan.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
 // Estadios al aire libre (abreviatura de ESPN del equipo local → lat, lon). Cubiertos y de techo móvil: fuera.
@@ -63,13 +63,15 @@ export const deNfl = (p, ahora = new Date()) => ({ id: `nfl-${p.id}-menos`, tipo
   resolver: { evento: p.id, linea: p.total, lado: 'UNDER' } });
 
 async function main() {
+  if (process.env.REGISTRO) (await import('./vigilante.mjs')).cargarSalud(process.env.REGISTRO);
   const ps = await picks();
   console.log(`NFL viento: ${ps.length} picks`);
   const REG = process.env.REGISTRO;
   const R = REG ? await import('./registro.mjs') : null;
   for (const p of ps) {
-    if (R && R.anotar(REG, [deNfl(p)]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
-    const t = textoPick(p); console.log(t.replace(/<[^>]+>/g, ''));
+    const pausa = enPausa('NFL_VIENTO');
+    if (R && R.anotar(REG, [pausa ? { ...deNfl(p), papel: true, importe: 0 } : deNfl(p)]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
+    const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p); console.log(t.replace(/<[^>]+>/g, ''));
     if (process.env.SIN_TELEGRAM !== '1') await enviarTelegram(t);
   }
   if (R && ps.length) R.sincronizar(REG, 'Picks NFL (viento)');

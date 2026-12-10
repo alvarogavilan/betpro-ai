@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-empates.mjs';
-import { stakeEur, stakeValor, eur, banca, textoParte } from './plan.mjs';
+import { stakeEur, stakeValor, eur, banca, textoParte, enPausa } from './plan.mjs';
+import { cargarSalud } from './vigilante.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
 import { enviarTelegram } from './envio.mjs';
 import { anotar, deEmpate, sincronizar } from './registro.mjs';
@@ -104,12 +105,15 @@ async function main() {
   // BUZON: modo «resumen del día» → en vez de mandar cada mensaje, se apunta para un único resumen de la mañana
   const buzon = process.env.BUZON, apuntar = (x) => { let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {} b.push(x); fs.writeFileSync(buzon, JSON.stringify(b)); };
   const P = partidosFd(hist);
+  // vigilante de la cartera: si el especialista está en pausa por sus resultados reales, el pick se apunta solo en papel
+  if (process.env.REGISTRO && !buzon) cargarSalud(process.env.REGISTRO);
   for (const p of nv) {
     if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${p.cuotaPinnacle.toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Gran cálculo 2016-2026: 484 apuestas, +10 %, 7 de 11 temporadas en verde; cuota media alta (5,4): muchos días en rojo y pocos aciertos grandes.'];
     else try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
     const papel = !p.lado && (ap.pausa || ap.ligasFuera.includes(p.liga));
-    if (!papel) {
+    if (!papel && !buzon && process.env.REGISTRO && enPausa('GRATIS_EMPATE')) { console.log(`(papel, vigilante) ${p.local} – ${p.visitante}`); anotarTarde.push({ ...deEmpate(p), papel: true, importe: 0 }); }
+    else if (!papel) {
       if (buzon) apuntar({ tipo: 'empate', ...p });
       else if (await enviar(mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push(deEmpate(p)); }
       // si Telegram no lo entregó, NO se da por enviado: la próxima ejecución lo vuelve a intentar
