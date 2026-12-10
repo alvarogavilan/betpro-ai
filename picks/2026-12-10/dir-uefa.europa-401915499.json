@@ -1,0 +1,25 @@
+{
+ "id": "dir-uefa.europa-401915499",
+ "tipo": "directo",
+ "enviado": "2026-12-10T18:13:27.100Z",
+ "inicio": "2026-12-10T18:13:27.100Z",
+ "partido": "Hapoel Be'er – Juventus",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.17,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa",
+  "evento": "401915499",
+  "dia": "2026-12-10",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Hapoel Be'er Sheva vs Juventus",
+  "cuota": 1.91,
+  "cuotaNeta": 1.89,
+  "importe": 313,
+  "cuotaMenos": 1.99,
+  "cuotaMenosNeta": 1.97
+ }
+}
