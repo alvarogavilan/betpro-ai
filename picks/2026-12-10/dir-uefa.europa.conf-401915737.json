@@ -1,0 +1,25 @@
+{
+ "id": "dir-uefa.europa.conf-401915737",
+ "tipo": "directo",
+ "enviado": "2026-12-10T15:55:31.078Z",
+ "inicio": "2026-12-10T15:55:31.078Z",
+ "partido": "Kairat Almaty – Universitatea Craiova",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 2.05,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa.conf",
+  "evento": "401915737",
+  "dia": "2026-12-10",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "FC Kairat Almaty vs CS Universitatea Craiova",
+  "cuota": 2.02,
+  "cuotaNeta": 2,
+  "importe": 178,
+  "cuotaMenos": 1.68,
+  "cuotaMenosNeta": 1.67
+ }
+}
