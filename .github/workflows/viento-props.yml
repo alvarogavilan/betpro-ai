@@ -21,3 +21,25 @@ jobs:
       - name: Sonda de mercados
         if: inputs.modo == 'sonda'
         run: python3 -I scripts/comite/viento_props/sonda.py
+      - name: Datos nflverse
+        if: inputs.modo == 'historico' || inputs.modo == 'registro' || inputs.modo == 'evaluar'
+        run: |
+          mkdir -p nfl
+          curl -sfL -m 120 -o nfl/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          for y in 2024 2025 2026; do curl -sfL -m 180 -o nfl/w$y.csv https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_$y.csv || true; done
+          ls -la nfl
+      - name: Traer la rama de datos (viento-props-datos)
+        if: inputs.modo != 'sonda'
+        run: |
+          git clone -q --depth 2 --branch viento-props-datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b viento-props-datos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+          cd datos && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
+      - name: Histórico Kalshi + Polymarket (props con precio previo al saque y viento previsto)
+        if: inputs.modo == 'historico'
+        env:
+          PRESUPUESTO_MIN: '270'
+        run: |
+          mkdir -p datos/historico
+          python3 -I scripts/comite/viento_props/datos_props.py datos/historico nfl/games.csv nfl/w2024.csv nfl/w2025.csv nfl/w2026.csv
+          cd datos && git add -A && (git diff --cached --quiet || git commit -qm "histórico props $(date -u +%FT%H:%M)")
+          for i in 1 2 3; do git push -q origin HEAD:viento-props-datos && break; git pull -q --rebase origin viento-props-datos || true; sleep 5; done
