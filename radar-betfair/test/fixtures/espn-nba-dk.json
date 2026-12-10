@@ -1,0 +1,10 @@
+{"events":[{"id":"401937107","date":"2026-12-11T00:00Z","competitions":[{"status":{"type":{"completed":false}},
+"competitors":[{"homeAway":"home","score":"0","team":{"displayName":"Charlotte Hornets","abbreviation":"CHA"}},{"homeAway":"away","score":"0","team":{"displayName":"New York Knicks","abbreviation":"NY"}}],
+"odds":[{"provider":{"id":"100","name":"DraftKings"},"details":"NY -4.5","overUnder":208.5,"spread":4.5,
+"moneyline":{"home":{"close":{"odds":"+165"},"open":{"odds":"+186"}},"away":{"close":{"odds":"-197"},"open":{"odds":"-224"}}},
+"pointSpread":{"home":{"close":{"line":"+4.5","odds":"-105"},"open":{"line":"+5.5","odds":"-105"}},"away":{"close":{"line":"-4.5","odds":"-115"},"open":{"line":"-5.5","odds":"-115"}}},
+"total":{"over":{"close":{"line":"o208.5","odds":"-110"},"open":{"line":"o211.5","odds":"-110"}},"under":{"close":{"line":"u208.5","odds":"-110"},"open":{"line":"u211.5","odds":"-110"}}}}]}]},
+{"id":"401937108","date":"2026-12-11T00:00Z","competitions":[{"status":{"type":{"completed":false}},
+"competitors":[{"homeAway":"home","score":"0","team":{"displayName":"Orlando Magic","abbreviation":"ORL"}},{"homeAway":"away","score":"0","team":{"displayName":"Chicago Bulls","abbreviation":"CHI"}}],
+"odds":[{"provider":{"id":"100","name":"DraftKings"},"details":"ORL -7.5","overUnder":221.5,
+"pointSpread":{"away":{"close":{"line":"+7.5"},"open":{"line":"PK"}}}}]}]}]}

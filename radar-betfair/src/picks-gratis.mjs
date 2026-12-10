@@ -12,16 +12,22 @@ import { cargarSalud } from './vigilante.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
 import { enviarTelegram } from './envio.mjs';
 import { anotar, deEmpate, sincronizar } from './registro.mjs';
-import { seleccionarValor, eventosPinnacle, ligasConPartidos } from './valor-pinnacle.mjs';
+import { seleccionarValor, eventosPinnacle, ligasConPartidos, eventosSmarkets } from './valor-pinnacle.mjs';
 
 export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
   SC2: 'Escocia 3', SC3: 'Escocia 4', D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1',
   F2: 'Ligue 2', N1: 'Eredivisie', B1: 'Bélgica', P1: 'Portugal', T1: 'Turquía', G1: 'Grecia' };
 
+/** Referencia del pick de valor: «Pinnacle» (con clave) o «Smarkets» (sin clave, solo en papel). */
+export const refValor = (p) => p.ref || 'Pinnacle';
+export const cuotaRefValor = (p) => p.cuotaRef ?? p.cuotaPinnacle;
 export function mensajePick(p) {
+  if ((p.lado === 'H' || p.lado === 'A') && refValor(p) !== 'Pinnacle') return `📝 <b>VALOR vs ${refValor(p)}</b> · <i>solo en papel, no se apuesta</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
+    `Gana <b>${p.equipo}</b> (${p.lado === 'H' ? '1' : '2'}) · Bet365 <b>${p.cuota.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} % frente al precio medio de ${refValor(p)} (${cuotaRefValor(p).toFixed(2)}).\n` +
+    `Referencia sin validar: se apunta en papel para medirla.`;
   if (p.lado === 'H' || p.lado === 'A') return `💶 <b>VALOR</b> · <i>especialista nuevo</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
     `Gana <b>${p.equipo}</b> (${p.lado === 'H' ? '1' : '2'}) · Bet365 <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
-    `Pinnacle, sin margen, lo pone a ${p.cuotaPinnacle.toFixed(2)}: Bet365 paga de más.\nApuesta: <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota))}</b>.`;
+    `Pinnacle, sin margen, lo pone a ${cuotaRefValor(p).toFixed(2)}: Bet365 paga de más.\nApuesta: <b>${eur(stakeValor('GRATIS_EMPATE', p.valor, p.cuota))}</b>.`;
   return `🎯 <b>EMPATE (picks gratis)</b> · <i>prueba</i>\n${NOMBRE[p.liga] || p.liga} · ${p.fecha} ${p.hora} (hora UK)\n<b>${p.local} – ${p.visitante}</b>\n` +
     `Bet365 empate <b>${p.cuota.toFixed(2)}</b> · entra si sigue ≥ <b>${p.cuotaMinima.toFixed(2)}</b> · valor ${(100 * p.valor).toFixed(1)} %\n` +
     `El modelo prevé que el empate bajará antes del partido: apuesta cuanto antes.\n` +
@@ -90,15 +96,20 @@ async function main() {
   for (const f of fs.readdirSync(hdir).filter((x) => x.endsWith('.csv')).sort()) hist = hist.concat(parseCsv(fs.readFileSync(path.join(hdir, f), 'latin1')));
   const { E } = construirEstado(hist, { elo: modelo.elo, ew: modelo.ew });
   const picks = seleccionarPicks(fixtures, E, modelo, {});
-  // especialista «valor contra Pinnacle» (local/visitante): solo con clave de The Odds API
+  // especialista «valor» (local/visitante): con clave de The Odds API, contra Pinnacle (validado); sin clave, contra el
+  // exchange Smarkets (API pública): referencia sin validar → todos esos picks van SOLO EN PAPEL (p.papel = true)
   const key = ((process.env.THE_ODDS_API_KEY || '').replace(/\s+/g, '').match(/[A-Za-z0-9]{20,}/) || [''])[0];
   if (key) {
     try { const lig = ligasConPartidos(fixtures); const val = seleccionarValor(fixtures, await eventosPinnacle(lig, key)); console.log(`valor: ${lig.length} ligas consultadas · ${val.length} picks`); picks.push(...val); }
     catch (e) { console.log(`valor: ${e.message}`); }
-  } else console.log('valor: sin clave de The Odds API (especialista apagado)');
+  } else {
+    try { const val = seleccionarValor(fixtures, await eventosSmarkets(fixtures), { ref: 'Smarkets' }); console.log(`valor (sin clave, contra Smarkets, SOLO EN PAPEL): ${val.length} picks`); picks.push(...val); }
+    catch (e) { console.log(`valor (Smarkets): ${e.message}`); }
+  }
   const nv = nuevos(picks, st.enviados);
   console.log(`fixtures ${fixtures.length} · historial ${hist.length} · picks ${picks.length} · nuevos ${nv.length}`);
-  const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); return tok && chat ? enviarTelegram(txt) : false; };
+  const seco = process.env.SIN_TELEGRAM === '1';   // prueba en seco: enseña lo que mandaría, sin Telegram ni libro
+  const enviar = async (txt) => { console.log(txt.replace(/<[^>]+>/g, '')); return tok && chat && !seco ? enviarTelegram(txt) : false; };
   const anotarTarde = [];
   st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 }; st.historial ||= [];
   const ap = aprender(st.historial);
@@ -108,19 +119,23 @@ async function main() {
   // vigilante de la cartera: si el especialista está en pausa por sus resultados reales, el pick se apunta solo en papel
   if (process.env.REGISTRO && !buzon) cargarSalud(process.env.REGISTRO);
   for (const p of nv) {
-    if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${p.cuotaPinnacle.toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Gran cálculo 2016-2026: 484 apuestas, +10 %, 7 de 11 temporadas en verde; cuota media alta (5,4): muchos días en rojo y pocos aciertos grandes.'];
+    if (p.lado && refValor(p) !== 'Pinnacle') p.analisis = [`Valor vs ${refValor(p)}: el precio medio del exchange (back/lay, sin margen) es ${cuotaRefValor(p).toFixed(2)}; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Referencia sin validar (contra Betfair Exchange la regla perdía): solo en papel.'];
+    else if (p.lado) p.analisis = [`Pinnacle (la casa más afilada) lo pone a ${cuotaRefValor(p).toFixed(2)} sin margen; Bet365 paga ${p.cuota.toFixed(2)}: +${(100 * p.valor).toFixed(1)} %.`, 'Gran cálculo 2016-2026: 484 apuestas, +10 %, 7 de 11 temporadas en verde; cuota media alta (5,4): muchos días en rojo y pocos aciertos grandes.'];
     else try { p.analisis = fichaEmpate(p, P); } catch (e) { p.analisis = []; console.log(`ficha: ${e.message}`); }
     // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
-    const papel = !p.lado && (ap.pausa || ap.ligasFuera.includes(p.liga));
+    // valor contra una referencia sin validar (Smarkets, sin clave): siempre en papel. Se queda en este estado (no en el
+    // libro de picks) para no mezclarlo con los resultados reales del especialista que mira el vigilante
+    const papel = !!p.papel || (!p.lado && (ap.pausa || ap.ligasFuera.includes(p.liga)));
+    if (!papel && seco) { await enviar(mensajePick(p)); console.log(`(en seco: no se manda ni se apunta) ${p.local} – ${p.visitante}`); continue; }
     if (!papel && !buzon && process.env.REGISTRO && enPausa('GRATIS_EMPATE')) { console.log(`(papel, vigilante) ${p.local} – ${p.visitante}`); anotarTarde.push({ ...deEmpate(p), papel: true, importe: 0 }); }
     else if (!papel) {
       if (buzon) apuntar({ tipo: 'empate', ...p });
       else if (await enviar(mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push(deEmpate(p)); }
       // si Telegram no lo entregó, NO se da por enviado: la próxima ejecución lo vuelve a intentar
       else { console.log(`Telegram no entregó ${p.local} – ${p.visitante}: se reintentará`); process.exitCode = 1; continue; }
-    } else console.log(`(papel) ${p.local} – ${p.visitante}`);
+    } else console.log(`(papel) ${p.lado && p.ref ? mensajePick(p).replace(/<[^>]+>/g, '') : `${p.local} – ${p.visitante}`}`);
     st.enviados[clave(p)] = Date.now();
-    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(p.lado ? { lado: p.lado } : {}), ...(papel ? { papel: true } : {}) });
+    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(p.lado ? { lado: p.lado } : {}), ...(p.ref ? { ref: p.ref, cuotaRef: p.cuotaRef } : {}), ...(papel ? { papel: true } : {}) });
   }
   if (anotarTarde.length) { console.log(`registro: ${anotar(process.env.REGISTRO, anotarTarde)} picks apuntados`); sincronizar(process.env.REGISTRO, 'Picks de la tarde'); }
   // liquidar los ya jugados y mandar el parte del día (una vez al día, desde las 9:00 de España)
@@ -128,7 +143,7 @@ async function main() {
   const { quedan, cerrados } = liquidarPicks(st.activos, hist, hoy);
   st.activos = quedan;
   for (const c of cerrados) {
-    st.historial.push({ fecha: c.fecha, liga: c.liga, cuota: c.cuota, gano: c.gano, clv: c.clv, papel: !!c.papel, ...(c.lado ? { lado: c.lado } : {}) });
+    st.historial.push({ fecha: c.fecha, liga: c.liga, cuota: c.cuota, gano: c.gano, clv: c.clv, papel: !!c.papel, ...(c.lado ? { lado: c.lado } : {}), ...(c.ref ? { ref: c.ref } : {}) });
     if (c.papel) continue;
     st.balance.n += 1; st.balance.ganadas += c.gano ? 1 : 0; st.balance.eur += c.pnl;
   }

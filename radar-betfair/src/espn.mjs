@@ -22,7 +22,22 @@ export function spreadLocal(odds, home, away) {
   if (abr === String(away?.team?.abbreviation || '').toUpperCase()) return -lin;
   return null;
 }
-/** Evento de ESPN → evento con el formato de The Odds API v4 (un solo «bookmaker»: espn, cuota 1,91 en ambos lados). */
+/** «-4.5», «+3», «o222.5», «u222.5», «PK», «EVEN» → número (o null). */
+export function numLinea(x) {
+  const t = String(x ?? '').trim(); if (!t) return null;
+  if (/^(pk|pick|even)/i.test(t)) return 0;
+  const v = Number(t.replace(/^[ou]\s*/i, '')); return Number.isFinite(v) ? v : null;
+}
+/** Líneas de APERTURA y actuales de la casa que publica ESPN (DraftKings desde 2026) a partir de odds.pointSpread y
+ *  odds.total ({home|away|over|under: {open|close: {line}}}). «close» antes del partido = la línea de ahora.
+ *  Devuelve {casa, open: {total, spread_home}, close: {total, spread_home}}; null en lo que ESPN no traiga. */
+export function lineasProveedor(o) {
+  const sp = (k) => { const h = numLinea(o?.pointSpread?.home?.[k]?.line); if (h != null) return h; const a = numLinea(o?.pointSpread?.away?.[k]?.line); return a != null ? -a || 0 : null; };
+  const tt = (k) => numLinea(o?.total?.over?.[k]?.line) ?? numLinea(o?.total?.under?.[k]?.line);
+  return { casa: o?.provider?.name || null, open: { total: tt('open'), spread_home: sp('open') }, close: { total: tt('close'), spread_home: sp('close') } };
+}
+/** Evento de ESPN → evento con el formato de The Odds API v4 (un solo «bookmaker»: espn, cuota 1,91 en ambos lados).
+ *  Si ESPN trae la línea de apertura de su casa, va aparte en «apertura» (la regla NBA2 se validó con apertura → cierre). */
 export function eventoOddsApi(ev) {
   const c = ev?.competitions?.[0]; if (!c) return null;
   const home = c.competitors?.find((x) => x.homeAway === 'home'), away = c.competitors?.find((x) => x.homeAway === 'away');
@@ -33,8 +48,10 @@ export function eventoOddsApi(ev) {
   const sl = o ? spreadLocal(o, home, away) : null;
   if (sl != null) markets.push({ key: 'spreads', outcomes: [{ name: H, point: sl, price: 1.91 }, { name: A, point: -sl, price: 1.91 }] });
   const completed = !!c.status?.type?.completed || !!ev.status?.type?.completed;
+  const lp = o ? lineasProveedor(o) : null, casa = lp?.casa || o?.provider?.name || null;
   return { id: `espn-${ev.id}`, sport_key: 'basketball_nba', commence_time: ev.date, home_team: H, away_team: A,
-    bookmakers: markets.length ? [{ key: 'espn', title: 'ESPN', markets }] : [],
+    bookmakers: markets.length ? [{ key: 'espn', title: casa ? `ESPN (${casa})` : 'ESPN', markets }] : [],
+    ...(lp && (lp.open.total != null || lp.open.spread_home != null) ? { apertura: { ...lp.open, casa } } : {}),
     completed, scores: completed ? [{ name: H, score: String(home.score) }, { name: A, score: String(away.score) }] : null };
 }
 export function crearApiEspn(fetchFn = globalThis.fetch, ahora = () => new Date()) {

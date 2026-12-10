@@ -1,4 +1,8 @@
-// nba-avisos.mjs — Avisos NBA gratis por Telegram con The Odds API (plan gratis: 500 créditos/mes).
+// nba-avisos.mjs — Avisos NBA gratis por Telegram. Fuente de líneas y resultados (abstracción ctx.api):
+//   · CON clave THE_ODDS_API_KEY: The Odds API (plan gratis: 500 créditos/mes), consenso Pinnacle/mediana de casas.
+//   · SIN clave (o FUENTE_NBA=espn): ESPN público (site.api.espn.com, sin clave ni límite): línea de la casa que publica
+//     ESPN (DraftKings), con su APERTURA real y la línea actual. Es la más parecida a los datos con que se validó la regla
+//     (aperturas y cierres de casas de EE. UU.). Smarkets/Polymarket tienen NBA, pero solo precio actual, sin apertura.
 //
 // Regla del modelo (scripts/comite/nba2): cada día se eligen los 2 partidos con mayor EV previsto (total u hándicap) y se
 // apuesta a la línea de APERTURA en la dirección del movimiento previsto hasta el cierre.
@@ -9,7 +13,8 @@
 //   ambos       resultados y después apertura (lo que se lanza cada mañana)
 //   cierre      foto de las líneas justo antes de los partidos (2 créditos): CLV de los avisos y línea de cierre para el
 //               historial. Implementado pero NO programado por defecto (ver el informe y el workflow)
-//   prueba      solo comprueba la clave con /v4/sports (gratis) y manda «✅ Avisos NBA conectados»
+//   prueba      solo comprueba la fuente (con clave: /v4/sports, gratis) y manda «✅ Avisos NBA conectados»
+// SIN_TELEGRAM=1: prueba en seco, enseña en el log lo que mandaría y no manda nada ni apunta en el libro.
 //   autotest    sin red: compara features y predicciones con las de Python (referencia_autotest.json)
 // Entorno: THE_ODDS_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (se limpian espacios y texto pegado de más).
 
@@ -225,16 +230,18 @@ export function lineasCasa(bk, home, away) {
 export function consenso(ev) {
   const home = equipoModelo(ev.home_team), away = equipoModelo(ev.away_team);
   if (!home || !away || home === away) return null;
-  const porCasa = (ev.bookmakers || []).map((b) => ({ key: b.key, ...lineasCasa(b, home, away) }));
+  const porCasa = (ev.bookmakers || []).map((b) => ({ key: b.key, title: b.title, ...lineasCasa(b, home, away) }));
   const pin = porCasa.find((c) => c.key === 'pinnacle');
   const elegir = (campo, val) => {
     if (pin?.[campo]) return { valor: val(pin[campo]), fuente: 'Pinnacle' };
-    const vs = porCasa.filter((c) => c[campo]).map((c) => val(c[campo]));
+    const cs = porCasa.filter((c) => c[campo]), vs = cs.map((c) => val(c[campo]));
+    if (cs.length === 1 && cs[0].key === 'espn') return { valor: vs[0], fuente: cs[0].title || 'ESPN' };   // fuente gratis: una sola casa
     return vs.length ? { valor: medioPunto(mediana(vs)), fuente: `mediana de ${vs.length} casa${vs.length > 1 ? 's' : ''}` } : null;
   };
   const t = elegir('total', (x) => x.linea), s = elegir('spread', (x) => x.linea_local);
   return { id: ev.id, home_team: home, away_team: away, commence_time: ev.commence_time, date_et: fechaET(ev.commence_time),
-    total: t?.valor ?? null, spread_home: s?.valor ?? null, fuente_total: t?.fuente ?? null, fuente_spread: s?.fuente ?? null, n_casas: porCasa.length };
+    total: t?.valor ?? null, spread_home: s?.valor ?? null, fuente_total: t?.fuente ?? null, fuente_spread: s?.fuente ?? null, n_casas: porCasa.length,
+    ...(ev.apertura ? { apertura: ev.apertura } : {}) };
 }
 export function parsearOdds(eventos) { return (Array.isArray(eventos) ? eventos : []).map(consenso).filter(Boolean); }
 export function parsearScores(eventos) {
@@ -261,16 +268,20 @@ export function historialCompleto(semilla, estado) {
   const vistos = new Set(semilla.map(claveP)), extra = (estado.historial || []).filter((p) => !vistos.has(claveP(p)));
   return [...semilla, ...extra].sort((a, b) => a.start_time_utc.localeCompare(b.start_time_utc));
 }
-// Congela la primera línea vista de cada mercado (no se sobreescribe nunca; si faltaba un mercado se completa después)
+// Congela la apertura de cada mercado (no se sobreescribe nunca; si faltaba un mercado se completa después).
+// Con The Odds API es la primera línea vista. Con la fuente gratis (ESPN) se usa la línea de APERTURA real que publica
+// la casa de ESPN (j.apertura), que es lo que usó la validación (apertura → cierre de casas de EE. UU.); si no la trae,
+// la primera vista. Así «yaMovido» compara de verdad la línea de ahora con la de apertura.
 export function congelarAperturas(estado, juegos, ahoraIso) {
   let nuevos = 0;
+  const ap = (j, campo, actual, fuente) => (fin(j.apertura?.[campo]) ? { v: j.apertura[campo], f: `${j.apertura.casa || 'ESPN'} (apertura)` } : { v: actual, f: fuente });
   for (const j of juegos) {
-    const a = estado.aperturas[j.id];
+    const a = estado.aperturas[j.id], t = ap(j, 'total', j.total, j.fuente_total), s = ap(j, 'spread_home', j.spread_home, j.fuente_spread);
     if (!a) { estado.aperturas[j.id] = { visto: ahoraIso, home_team: j.home_team, away_team: j.away_team, commence_time: j.commence_time, date_et: j.date_et,
-      open_total: j.total, open_spread_home: j.spread_home, fuente_total: j.fuente_total, fuente_spread: j.fuente_spread }; nuevos++; continue; }
+      open_total: t.v, open_spread_home: s.v, fuente_total: t.f, fuente_spread: s.f }; nuevos++; continue; }
     a.commence_time = j.commence_time; a.date_et = j.date_et;     // por si cambia el horario
-    if (!fin(a.open_total) && fin(j.total)) { a.open_total = j.total; a.fuente_total = j.fuente_total; a.visto_total = ahoraIso; }
-    if (!fin(a.open_spread_home) && fin(j.spread_home)) { a.open_spread_home = j.spread_home; a.fuente_spread = j.fuente_spread; a.visto_spread = ahoraIso; }
+    if (!fin(a.open_total) && fin(t.v)) { a.open_total = t.v; a.fuente_total = t.f; a.visto_total = ahoraIso; }
+    if (!fin(a.open_spread_home) && fin(s.v)) { a.open_spread_home = s.v; a.fuente_spread = s.f; a.visto_spread = ahoraIso; }
   }
   return nuevos;
 }
@@ -369,6 +380,13 @@ async function avisarPresupuesto(ctx, p, modo) {
 
 // ---------------------------------------------------------------- modos
 export async function modoPrueba(ctx) {
+  if (ctx.gratis) {   // sin clave: se comprueba que ESPN responde con líneas de hoy
+    const res = await ctx.api(`/v4/sports/${DEPORTE}/odds`, {});
+    const n = res.ok ? parsearOdds(res.data).length : 0;
+    const ok = await ctx.enviar(res.ok ? `✅ Avisos NBA conectados (fuente pública de ESPN, sin clave) · ${n} partidos con línea ahora. Cada mañana te mando los 2 mejores picks del día y el balance de ayer.`
+      : `❌ Avisos NBA: ESPN responde ${res.status}. Se reintenta en la próxima ejecución.`);
+    return { ok: res.ok && ok, partidos: n };
+  }
   const res = await ctx.api('/v4/sports', {});
   if (!res.ok) { await ctx.enviar(`❌ Avisos NBA: The Odds API responde ${res.status}. Revisa la clave BETPRO_ODDS_API_KEY.`); return { ok: false }; }
   anotarCreditos(ctx.estado, res, ctx.ahora, ctx.log);
@@ -410,7 +428,7 @@ async function reevaluar(ctx, jor, hoy) {
     const m = { texto, enviado: false }; jor.mensajes = [...(jor.mensajes || []), m]; jor.picks.push(`${s.game.game_id}:${s.mercado}`);
     log(texto); m.enviado = await enviar(texto);
     // el repaso va fuera del resumen de la mañana: se apunta aquí en el libro para que se liquide y cuente
-    if (m.enviado && process.env.REGISTRO && process.env.PRUEBA !== '1') {
+    if (m.enviado && process.env.REGISTRO && process.env.PRUEBA !== '1' && process.env.SIN_TELEGRAM !== '1') {
       try { const R = await import('./registro.mjs'); R.anotar(process.env.REGISTRO, [R.deNba(estado.picks.at(-1))]); R.sincronizar(process.env.REGISTRO, `Pick NBA ${s.game.home_team}-${s.game.away_team}`); }
       catch (e) { log(`registro: ${e.message}`); }
     }
@@ -571,12 +589,13 @@ async function main() {
       let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {}
       b.push({ tipo: 'nba-texto', texto: txt }); fs.writeFileSync(buzon, JSON.stringify(b)); return true;
     }
+    if (process.env.SIN_TELEGRAM === '1') { console.log(`(en seco, no se manda) ${txt}`); return false; }
     if (!tok || !chat) { console.log('Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID: no se envía'); return false; }
     return enviarTelegram(txt, { html: false });
   };
   // Sin clave (o con FUENTE_NBA=espn): líneas y resultados públicos de ESPN, gratis y sin límite mensual
   const usarEspn = !key || process.env.FUENTE_NBA === 'espn';
-  if (usarEspn) console.log('Fuente NBA: ESPN (gratis, sin clave)');
+  console.log(usarEspn ? 'Fuente NBA: ESPN (gratis, sin clave): línea de apertura y actual de su casa (DraftKings)' : 'Fuente NBA: The Odds API (con clave)');
   const ctx = { api: usarEspn ? crearApiEspn() : crearApi(key), gratis: usarEspn, estado, modelo, semilla, ahora: new Date(), enviar, log: (t) => console.log(t) };
   try { await ejecutar(modo, ctx); }
   finally { fs.writeFileSync(fichero, JSON.stringify(estado)); }
