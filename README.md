@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 23:17 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 23:28 UTC.
 
 ## Balance
 
@@ -20,14 +20,14 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-10 | directo_lab | Colo Colo – O'Higgins | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-10 | directo_lab | Universidad de Chile – Coquimbo Unido | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-10 | directo_lab | Bayer Leverkusen – Besiktas | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | Lyon – Union St.-Gilloise | Menos de 3,5 goles del partido (iba 2-1, min 82) | 1,59 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | AC Milan – Sunderland | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-10 | directo_lab | Lyon – Union St.-Gilloise | Menos de 3,5 goles del partido (iba 2-1, min 82) | 1,59 | 0 € | ❌ 2-2 | 0,00 € |
+| 2026-12-10 | directo_lab | AC Milan – Sunderland | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-10 | directo_lab | St.Truiden – Ajax | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-10 | directo_lab | Mjaellby – Pafos FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | RB Salzburg – Sparta Prague | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | Sint-Truidense – Ajax Amsterdam | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | Mjällby AIF – Pafos | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | Egnatia – Kauno Zalgiris | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-10 | directo_lab | RB Salzburg – Sparta Prague | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-10 | directo_lab | Sint-Truidense – Ajax Amsterdam | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 2-0 | 0,00 € |
+| 2026-12-10 | directo_lab | Mjällby AIF – Pafos | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
+| 2026-12-10 | directo_lab | Egnatia – Kauno Zalgiris | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-10 | directo_lab | AGF – FC Twente | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-10 | directo_lab | Lech Poznan – Ferencvaros | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-10 | directo_lab | Leicester City – Sheffield Wednesday | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |

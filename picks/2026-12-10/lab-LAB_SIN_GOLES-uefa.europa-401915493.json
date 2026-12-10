@@ -9,7 +9,7 @@
  "partido": "AC Milan – Sunderland",
  "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 79)",
  "cuota": 1.75,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "uefa.europa",
   "evento": "401915493",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "3-0",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-10T23:28:01.356Z"
 }
