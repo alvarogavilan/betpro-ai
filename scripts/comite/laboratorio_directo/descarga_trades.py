@@ -77,29 +77,6 @@ def eventos(item):
     return out
 
 
-if os.environ.get('SOLO_SONDEO') == '1':
-    serie = next(k for k, v in SER.items() if v == 'epl')
-    evs = eventos((serie, 'epl'))[:3]
-    with urllib.request.urlopen(urllib.request.Request('https://data-api.polymarket.com/v2/docs', headers={'User-Agent': 'betpro-biblioteca/1.0'}), timeout=30) as r:
-        html = r.read().decode()
-    spec = json.loads(html[html.index('{"openapi"'):html.index('</script>', html.index('{"openapi"'))])
-    for ruta, ops_ in spec['paths'].items():
-        if 'trade' in ruta: print('RUTA', ruta, json.dumps(ops_)[:3000], flush=True)
-    print('ESQUEMAS', [k for k in spec.get('components', {}).get('schemas', {}) if 'rade' in k], flush=True)
-    for k, v in spec.get('components', {}).get('schemas', {}).items():
-        if 'rade' in k: print('ESQUEMA', k, json.dumps(v)[:2500], flush=True)
-    sys.exit(0)
-    for e in evs:
-        for m in e['mercados'][:3]:
-            for q in (f'{DATA}/trades?market={m["cond"]}&limit=500', f'{DATA}/trades?market={m["cond"]}&limit=10000&takerOnly=true',
-                      f'{DATA}/trades?market={m["cond"]}&limit=500&offset=500'):
-                js = get(q)
-                print(m['clase'], m['linea'], q[-60:], 'tipo', type(js).__name__, 'n', len(js) if isinstance(js, list) else js, flush=True)
-                if isinstance(js, list) and js:
-                    print('   ejemplo', {k: v for k, v in js[0].items() if k not in ('name', 'pseudonym', 'bio', 'profileImage', 'profileImageOptimized', 'proxyWallet', 'transactionHash')}, flush=True)
-                    t = [x['timestamp'] for x in js]; print('   desde', min(t) - e['inicio'], 'hasta', max(t) - e['inicio'], 's respecto al inicio', flush=True)
-    sys.exit(0)
-
 P, ids = [], set()
 with cf.ThreadPoolExecutor(8) as ex:
     for r in ex.map(eventos, list(SER.items())):
@@ -110,30 +87,40 @@ print('trozo', SHARD, '/', SHARDS, '->', len(P), 'partidos · mercados', sum(len
 
 
 def ops(e):
+    """Operaciones del que TOMA (taker_only, por defecto en la v2) de todos los mercados del partido en una consulta
+    (hasta 20 condition ids), página a página (de la más reciente a la más antigua) hasta 30 min antes del inicio."""
     if time.time() > LIMITE: return None
-    ini = e['inicio']; out = []
-    for m in e['mercados']:
-        filas = []; off = 0
-        while off < 20000:
-            js = get(f'{DATA}/trades?market={m["cond"]}&limit=1000&offset={off}&takerOnly=true')
-            if not isinstance(js, list) or not js: break
-            for x in js:
-                try:
-                    t = (int(x['timestamp']) - ini) / 60
-                    if not -30 <= t <= 150: continue
-                    oi = int(x.get('outcomeIndex')) if x.get('outcomeIndex') is not None else (0 if str(x.get('asset')) == str(m['tok'][0]) else 1)
-                    sd = str(x.get('side')).upper(); p = float(x['price']); sz = float(x.get('size') or 0)
-                    # lado COMPRADO por el que toma: BUY del token 0 = Más/Sí; SELL del token 0 = compra de Menos/No a 1 − p
-                    if sd == 'BUY': filas.append([round(t, 2), 'o' if oi == 0 else 'u', round(p, 4), round(sz, 1)])
-                    elif sd == 'SELL': filas.append([round(t, 2), 'u' if oi == 0 else 'o', round(1 - p, 4), round(sz, 1)])
-                except Exception: continue
-            if len(js) < 1000: break
-            if min(int(x['timestamp']) for x in js) < ini - 1800: break   # vienen de más reciente a más antiguo
-            off += 1000
-        filas.sort()
-        out.append(dict(id=m['id'], clase=m['clase'], linea=m['linea'], ops=filas))
+    ini = e['inicio']; por = {m['cond']: m for m in e['mercados']}; filas = {m['cond']: [] for m in e['mercados']}
+    url = f"{DATA}/trades?condition={','.join(por)}&limit=1000"
+    for _ in range(60):
+        js = get(url)
+        if not isinstance(js, dict): break
+        dat = js.get('data') or []
+        for x in dat:
+            try:
+                m = por.get(x['condition_id'])
+                if not m: continue
+                t = (int(x['timestamp']) - ini) / 60
+                if not -30 <= t <= 150: continue
+                oi = 0 if str(x['token_id']) == str(m['tok'][0]) else 1 if str(x['token_id']) == str(m['tok'][1]) else int(x.get('outcome_index'))
+                sd = str(x.get('side')).upper(); p = float(x['price']); sz = float(x.get('size') or 0)
+                # lado que se COMPRA de hecho: BUY del token 0 = Más/Sí a p; SELL del token 0 = Menos/No a 1 − p (y al revés con el token 1)
+                if sd == 'BUY': filas[m['cond']].append([round(t, 2), 'o' if oi == 0 else 'u', round(p, 4), round(sz, 1)])
+                elif sd == 'SELL': filas[m['cond']].append([round(t, 2), 'u' if oi == 0 else 'o', round(1 - p, 4), round(sz, 1)])
+            except Exception: continue
+        cur = (js.get('pagination') or {}).get('next_cursor')
+        if not dat or not cur: break
+        if min(int(x['timestamp']) for x in dat) < ini - 1800: break   # de más reciente a más antigua
+        url = f"{DATA}/trades?condition={','.join(por)}&cursor={urllib.parse.quote(str(cur))}"
+    out = [dict(id=m['id'], clase=m['clase'], linea=m['linea'], ops=sorted(filas[c])) for c, m in por.items()]
     return json.dumps(dict(id=e['id'], inicio=ini, mercados=out), separators=(',', ':'))
 
+
+if os.environ.get('SOLO_SONDEO') == '1':
+    for e in sorted(P, key=lambda e: -e['inicio'])[5:8]:
+        r = json.loads(ops(e))
+        for m in r['mercados']: print(m['clase'], m['linea'], 'ops', len(m['ops']), m['ops'][:3], m['ops'][-3:], flush=True)
+    sys.exit(0)
 
 n = 0
 with gzip.open(OUT, 'wt') as o, cf.ThreadPoolExecutor(int(os.environ.get('HILOS', '16'))) as ex:
