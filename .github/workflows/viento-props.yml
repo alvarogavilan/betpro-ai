@@ -42,7 +42,7 @@ jobs:
       - name: Histórico Kalshi + Polymarket (props con precio previo al saque y viento previsto)
         if: inputs.modo == 'historico'
         env:
-          PRESUPUESTO_MIN: '270'
+          PRESUPUESTO_MIN: '230'
         run: |
           mkdir -p datos/historico
           python3 -I scripts/comite/viento_props/datos_props.py datos/historico nfl/games.csv nfl/w2024.csv nfl/w2025.csv nfl/w2026.csv
