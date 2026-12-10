@@ -13,6 +13,9 @@ on:
       solo_sondeo:
         description: 'si = solo el sondeo de ESPN'
         default: 'no'
+      sin_volumen:
+        description: 'si = descargar de nuevo el empate de fútbol SIN filtro de volumen (en vez de reusar el artefacto)'
+        default: 'no'
 permissions:
   contents: write
   actions: read
@@ -30,18 +33,25 @@ jobs:
       - name: Sondeo ESPN
         env: { SOLO_SONDEO: '1', PYTHONUNBUFFERED: '1' }
         run: python3 scripts/comite/empate_vivo_hist/espn_poly.py x y
+      - name: Descarga sin filtro de volumen
+        if: ${{ inputs.solo_sondeo != 'si' && inputs.sin_volumen == 'si' }}
+        env: { MINUTOS: '150', PYTHONUNBUFFERED: '1' }
+        run: |
+          python3 scripts/comite/empate_vivo_hist/descarga_empate.py empate_poly.jsonl.gz 2025-01-01
+          gh release view empate-vivo-hist -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create empate-vivo-hist -R "${{ github.repository }}" --title "Empate en directo (histórico)" --notes "Datos del estudio empate_vivo_hist"
+          cp empate_poly.jsonl.gz empate_poly_todo.jsonl.gz && gh release upload empate-vivo-hist empate_poly_todo.jsonl.gz -R "${{ github.repository }}" --clobber
       - uses: actions/download-artifact@v4
-        if: ${{ inputs.solo_sondeo != 'si' }}
+        if: ${{ inputs.solo_sondeo != 'si' && inputs.sin_volumen != 'si' }}
         with:
           name: poly-deportes
           path: salida
           run-id: ${{ inputs.reusar_run }}
           github-token: ${{ github.token }}
       - name: Extraer empate de fútbol
-        if: ${{ inputs.solo_sondeo != 'si' }}
+        if: ${{ inputs.solo_sondeo != 'si' && inputs.sin_volumen != 'si' }}
         run: python3 scripts/comite/empate_vivo_hist/extraer.py salida/poly_deportes.jsonl.gz empate_poly.jsonl.gz && ls -la empate_poly.jsonl.gz
       - name: Subir extracción
-        if: ${{ inputs.solo_sondeo != 'si' }}
+        if: ${{ inputs.solo_sondeo != 'si' && inputs.sin_volumen != 'si' }}
         run: |
           gh release view empate-vivo-hist -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create empate-vivo-hist -R "${{ github.repository }}" --title "Empate en directo (histórico)" --notes "Datos del estudio empate_vivo_hist"
           gh release upload empate-vivo-hist empate_poly.jsonl.gz -R "${{ github.repository }}" --clobber
@@ -53,4 +63,6 @@ jobs:
         if: ${{ always() && inputs.solo_sondeo != 'si' }}
         run: |
           ls -la espn_poly.jsonl.gz* || true
-          gh release upload empate-vivo-hist espn_poly.jsonl.gz espn_poly.jsonl.gz.mapa.json -R "${{ github.repository }}" --clobber
+          S=""; [ "${{ inputs.sin_volumen }}" = "si" ] && S="_todo"
+          cp espn_poly.jsonl.gz espn_poly$S.jsonl.gz; cp espn_poly.jsonl.gz.mapa.json espn_poly$S.mapa.json
+          gh release upload empate-vivo-hist espn_poly$S.jsonl.gz espn_poly$S.mapa.json -R "${{ github.repository }}" --clobber

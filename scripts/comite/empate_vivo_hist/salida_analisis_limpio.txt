@@ -1,0 +1,198 @@
+  DESCUADRE Trinidad and Tobago vs. Bermuda Trinidad and Tobago 2 - 2 Bermuda goles [(9, 'l', None), (60, 'v', None), (65, 'v', None), (66, 'l', None)] mercado no Will Trinidad and Tobago vs. Bermuda end in a draw?
+  DESCUADRE FC Hradec Králové vs. Panathinaikós AO FC Hradec Králové 1 - 2 Panathinaikos goles [(72, 'v', None), (90.02, 'l', None), (120.05, 'v', None)] mercado sí Will FC Hradec Králové vs. Panathinaikós AO end in a draw?
+  DESCUADRE FCI Levadia vs. IFK Göteborg FC Levadia Tallinn 1 - 3 IFK Göteborg goles [(57, 'v', None), (120.01, 'l', None)] mercado no Will FCI Levadia vs. IFK Göteborg end in a draw?
+  DESCUADRE Elimai FK vs. Alashkert FA Yelimay 2 - 2 Alashkert FC goles [(4, 'v', None), (11, 'l', None), (120.01, 'v', None)] mercado sí Will Elimai FK vs. Alashkert FA end in a draw?
+  DESCUADRE Al Arabi Doha SC vs. Al-Shamal Al Riyadh 0 - 4 Al Nassr goles [(18, 'v', None), (45.01, 'v', None), (58, 'v', None), (83, 'v', None)] mercado sí Will Al Arabi Doha SC vs. Al-Shamal end in a draw?
+  DESCUADRE Boreham Wood FC vs. Forest Green Rovers FC Boreham Wood 1 - 0 Forest Green Rovers goles [(105.03, 'l', None)] mercado sí Will Boreham Wood FC vs. Forest Green Rovers FC end in a draw?
+  DESCUADRE Brøndby IF vs. FC København Brøndby IF 1 - 3 F.C. København goles [(77, 'v', None), (80, 'l', None), (120.03, 'v', None)] mercado sí Will Brøndby IF vs. FC København end in a draw?
+  DESCUADRE Hallescher FC vs. FC Schalke 04 Hallescher FC 2 - 5 Schalke 04 goles [(45, 'l', None), (62, 'v', None), (81, 'v', None), (90.01, 'l', None), (105.01, 'v', None)] mercado sí Will Hallescher FC vs. FC Schalke 04 end in a draw?
+  DESCUADRE SC Paderborn 07 vs. Bayer 04 Leverkusen SC Paderborn 07 2 - 4 Bayer Leverkusen goles [(60, 'v', None), (90, 'l', None), (105.01, 'v', None), (120.02, 'v', None), (120.04, 'v', None)] mercado sí Will SC Paderborn 07 vs. Bayer 04 Leverkusen end in a draw?
+  DESCUADRE FC St. Pauli 1910 vs. TSG 1899 Hoffenheim St. Pauli 2 - 2 TSG Hoffenheim goles [(1, 'l', None), (47, 'v', None), (120.02, 'l', None)] mercado sí Will FC St. Pauli 1910 vs. TSG 1899 Hoffenheim end in a draw?
+  DESCUADRE Argentina vs. Switzerland Argentina 3 - 1 Switzerland goles [(10, 'l', None), (67, 'v', None), (120.01, 'l', None)] mercado sí Will Argentina vs. Switzerland end in a draw?
+  DESCUADRE Belgium vs. Senegal Belgium 3 - 2 Senegal goles [(24, 'v', None), (51, 'v', None), (86, 'l', None), (89, 'l', None), (120.05, 'l', None)] mercado sí Will Belgium vs. Senegal end in a draw?
+=== COMPROBACIONES ===
+  eventos: 28857
+  sin ESPN: 9121
+  con ESPN y goles: 18432
+  resolución ≠ empate a 90 (ESPN): 46
+  goles ESPN incoherentes: 1304
+  retraso estimado del saque (min): mediana +3.0 · p10 -1.0 · p90 +8.5 (n 16034)
+  fotos 188139 · con precio justo 169182 · previa casas 87716 · previa poly 81466
+
+=== SESGO DE SELECCIÓN: el volumen de gamma es el TOTAL al cierre (incluye el directo) ===
+  Calibración del precio previo (−5 min) del empate por tramo de volumen final: si el filtro de volumen no mirara al futuro, «real» ≈ «precio» en todos.
+  volumen 2-5k     n 17713 precio previo medio 0.262 empates reales 0.217 dif -4.5 pts
+  volumen 5-10k    n  3220 precio previo medio 0.252 empates reales 0.254 dif +0.2 pts
+  volumen 10-25k   n  3688 precio previo medio 0.250 empates reales 0.294 dif +4.4 pts
+  volumen 25-50k   n  1895 precio previo medio 0.246 empates reales 0.330 dif +8.4 pts
+  volumen 50-250k  n  1976 precio previo medio 0.250 empates reales 0.336 dif +8.6 pts
+  volumen >250k    n   341 precio previo medio 0.240 empates reales 0.299 dif +5.9 pts
+  Con el modelo justo (independiente del volumen):
+  fotos vol <10k: n 22958 precio 0.271 justo 0.271 real 0.233
+  fotos vol ≥10k: n 14818 precio 0.268 justo 0.272 real 0.324
+
+fotos con volumen ≥0 $ y precio movido en los 30 min previos: 159294 (17153 partidos)
+
+=== SESGO: precio de Polymarket vs modelo justo vs frecuencia real (precio movido; filtro de volumen VOL_MIN) ===
+  t = min desde el inicio programado; M = minuto de partido medio. ROI = comprar el empate a ese precio con coste.
+  t+30 0-0            n  7063 M 26.2 precio 0.295 justo 0.301 (n 6338) real 0.307 ROI   -2.5% z -1.33
+  t+30 1-1+           n   311 M 27.4 precio 0.286 justo 0.293 (n 274) real 0.277 ROI  -10.1% z -1.18
+  t+30 ±1 gana fav    n  1788 M 27.6 precio 0.180 justo 0.171 (n 1788) real 0.159 ROI  -12.2% z -2.04
+  t+30 ±1 gana nofav  n   981 M 26.7 precio 0.269 justo 0.282 (n 981) real 0.264 ROI   -6.4% z -1.25
+  t+30 ±2+            n   412 M 28.3 precio 0.100 justo 0.074 (n 383) real 0.073 ROI  -43.6% z -3.83
+  t+45 0-0            n  5052 M 40.9 precio 0.340 justo 0.348 (n 4537) real 0.355 ROI   -1.3% z -0.69
+  t+45 1-1+           n   844 M 41.6 precio 0.320 justo 0.332 (n 766) real 0.320 ROI   -5.6% z -1.13
+  t+45 ±1 gana fav    n  2290 M 41.9 precio 0.187 justo 0.177 (n 2290) real 0.165 ROI  -13.1% z -2.68
+  t+45 ±1 gana nofav  n  1299 M 41.1 precio 0.281 justo 0.288 (n 1299) real 0.264 ROI   -9.7% z -2.26
+  t+45 ±2+            n  1102 M 42.4 precio 0.087 justo 0.069 (n 995) real 0.061 ROI  -41.3% z -4.93
+  t+60 0-0            n  3936 M 46.0 precio 0.370 justo 0.372 (n 3521) real 0.379 ROI   -3.7% z -1.85
+  t+60 1-1+           n  1484 M 46.0 precio 0.348 justo 0.349 (n 1338) real 0.333 ROI  -10.4% z -3.06
+  t+60 ±1 gana fav    n  2428 M 46.0 precio 0.183 justo 0.177 (n 2428) real 0.173 ROI  -11.2% z -2.41
+  t+60 ±1 gana nofav  n  1393 M 46.0 precio 0.281 justo 0.289 (n 1393) real 0.290 ROI   -3.1% z -0.76
+  t+60 ±2+            n  1895 M 46.0 precio 0.077 justo 0.063 (n 1677) real 0.055 ROI  -46.6% z -8.00
+  t+75 0-0            n  3131 M 54.0 precio 0.404 justo 0.420 (n 2807) real 0.424 ROI   +0.2% z +0.08
+  t+75 1-1+           n  1304 M 54.2 precio 0.375 justo 0.394 (n 1194) real 0.363 ROI   -9.0% z -2.59
+  t+75 ±1 gana fav    n  1557 M 54.5 precio 0.188 justo 0.180 (n 1557) real 0.182 ROI   -6.8% z -1.18
+  t+75 ±1 gana nofav  n   927 M 53.6 precio 0.287 justo 0.291 (n 927) real 0.283 ROI   -4.9% z -0.92
+  t+75 ±2+            n  1445 M 55.1 precio 0.081 justo 0.049 (n 1283) real 0.048 ROI  -53.4% z -8.01
+
+=== FAMILIAS (n≥320) === 3000 · pasan ENTRENO+ELEGIR 202 (por azar ~75.6) · APRUEBAN 25 (por azar ~3.78) · sospechosas 16
+  (las familias se solapan mucho: el «por azar» supone independencia y es una cota burda)
+  APRUEBA t+90 · nivelado · 0.15-0.45 · justo>coste+3 · todas | entreno n   266 ROI  +25.6% z +2.88 | elegir n   133 ROI  +54.6% z +4.38 | CIEGO n   133 ROI  +26.5% z +2.17
+  APRUEBA t+90 · cualquiera · 0.15-0.45 · justo>coste · todas | entreno n   562 ROI  +13.1% z +1.86 | elegir n   281 ROI  +18.4% z +1.91 | CIEGO n   282 ROI  +20.3% z +2.11
+  APRUEBA t+90 · nivelado · 0.15-0.45 · justo>coste+3 · resto | entreno n   247 ROI  +22.9% z +2.52 | elegir n   123 ROI  +59.8% z +4.66 | CIEGO n   124 ROI  +26.1% z +2.07
+  APRUEBA t+90 · cualquiera · 0.15-0.45 · justo>coste+3 · todas | entreno n   322 ROI  +25.5% z +2.85 | elegir n   161 ROI  +55.4% z +4.30 | CIEGO n   162 ROI  +24.7% z +2.06
+  APRUEBA t+90 · cualquiera · 0.15-0.45 · justo>coste+3 · resto | entreno n   298 ROI  +24.9% z +2.68 | elegir n   149 ROI  +62.8% z +4.66 | CIEGO n   149 ROI  +24.9% z +2.00
+  APRUEBA t+90 · nivelado · 0.15-0.45 · justo>coste · resto | entreno n   296 ROI  +14.7% z +1.83 | elegir n   148 ROI  +50.2% z +4.29 | CIEGO n   148 ROI  +22.2% z +1.98
+  APRUEBA t+75 · 0-0 · 0.15-0.45 · justo>coste · resto | entreno n   407 ROI   +8.0% z +1.18 | elegir n   203 ROI  +17.3% z +1.71 | CIEGO n   204 ROI  +19.0% z +1.95
+  APRUEBA t+50 · cualquiera · 0.10-0.70 · justo>coste+3 · todas | entreno n   327 ROI  +14.3% z +1.31 | elegir n   163 ROI  +21.4% z +1.37 | CIEGO n   164 ROI  +29.4% z +1.94
+  APRUEBA t+85 · cualquiera · 0.30-0.45 · justo>coste+3 · resto | entreno n   239 ROI  +19.3% z +2.41 | elegir n   119 ROI  +26.8% z +2.32 | CIEGO n   121 ROI  +21.7% z +1.88
+  APRUEBA t+85 · nivelado · 0.15-0.45 · justo>coste+3 · resto | entreno n   307 ROI  +18.1% z +2.33 | elegir n   153 ROI  +36.2% z +3.10 | CIEGO n   155 ROI  +20.7% z +1.86
+  APRUEBA t+85 · nivelado · 0.15-0.45 · justo>coste+3 · todas | entreno n   342 ROI  +19.1% z +2.56 | elegir n   171 ROI  +23.5% z +2.15 | CIEGO n   172 ROI  +19.4% z +1.84
+  APRUEBA t+85 · cualquiera · 0.15-0.45 · justo>coste+3 · todas | entreno n   395 ROI  +18.3% z +2.45 | elegir n   197 ROI  +21.5% z +2.00 | CIEGO n   199 ROI  +18.6% z +1.82
+  APRUEBA t+90 · nivelado · 0.15-0.45 · justo>coste · todas | entreno n   325 ROI  +17.6% z +2.28 | elegir n   162 ROI  +43.6% z +3.90 | CIEGO n   164 ROI  +18.9% z +1.77
+  APRUEBA t+80 · 0-0 · 0.15-0.45 · justo>coste · resto | entreno n   359 ROI  +15.7% z +2.22 | elegir n   179 ROI  +18.9% z +1.75 | CIEGO n   180 ROI  +18.7% z +1.76
+  APRUEBA t+80 · 0-0 · 0.15-0.45 · justo>coste+3 · resto | entreno n   232 ROI  +19.2% z +2.06 | elegir n   116 ROI  +40.9% z +2.79 | CIEGO n   117 ROI  +24.8% z +1.76
+  APRUEBA t+85 · nivelado · 0.15-0.45 · justo>coste+6 · resto | entreno n   200 ROI  +26.5% z +2.57 | elegir n   100 ROI  +29.6% z +1.96 | CIEGO n   101 ROI  +25.5% z +1.75
+  APRUEBA t+85 · cualquiera · 0.15-0.45 · justo>coste+3 · resto | entreno n   357 ROI  +20.8% z +2.63 | elegir n   178 ROI  +31.1% z +2.71 | CIEGO n   179 ROI  +18.7% z +1.74
+  APRUEBA t+80 · nivelado · 0.15-0.45 · justo>coste+6 · todas | entreno n   229 ROI  +11.9% z +1.16 | elegir n   114 ROI  +63.5% z +4.10 | CIEGO n   115 ROI  +26.9% z +1.74
+  APRUEBA t+90 · cualquiera · 0.30-0.45 · justo>coste+3 · resto | entreno n   187 ROI  +16.4% z +1.81 | elegir n    93 ROI  +53.1% z +4.11 | CIEGO n    95 ROI  +21.4% z +1.71
+  APRUEBA t+85 · cualquiera · 0.30-0.45 · justo>coste+3 · todas | entreno n   268 ROI  +16.4% z +2.19 | elegir n   134 ROI  +17.2% z +1.57 | CIEGO n   134 ROI  +18.6% z +1.70
+  APRUEBA t+85 · nivelado · 0.30-0.45 · justo>coste+3 · resto | entreno n   238 ROI  +18.5% z +2.32 | elegir n   119 ROI  +27.5% z +2.37 | CIEGO n   120 ROI  +19.6% z +1.70
+  APRUEBA t+90 · cualquiera · 0.30-0.45 · justo>coste · resto | entreno n   247 ROI  +11.9% z +1.52 | elegir n   123 ROI  +34.7% z +3.06 | CIEGO n   125 ROI  +18.5% z +1.70
+  APRUEBA t+85 · cualquiera · 0.15-0.45 · justo>coste · resto | entreno n   650 ROI   +7.7% z +1.29 | elegir n   325 ROI  +14.5% z +1.65 | CIEGO n   325 ROI  +14.1% z +1.69
+  APRUEBA t+90 · nivelado · 0.10-0.70 · justo>coste+3 · resto | entreno n   415 ROI  +25.0% z +3.95 | elegir n   207 ROI  +32.5% z +3.34 | CIEGO n   209 ROI  +15.4% z +1.69
+  APRUEBA t+85 · nivelado · 0.30-0.45 · justo>coste+3 · todas | entreno n   267 ROI  +16.0% z +2.14 | elegir n   133 ROI  +15.9% z +1.46 | CIEGO n   134 ROI  +17.9% z +1.65
+  SOSPECHOSA t+90 · nivelado · 0.15-0.45 · justo>coste+6 · todas | CIEGO n   108 ROI  +38.6% z +2.76
+  SOSPECHOSA t+90 · cualquiera · 0.15-0.45 · justo>coste+6 · todas | CIEGO n   120 ROI  +37.0% z +2.68
+  SOSPECHOSA t+90 · nivelado · 0.10-0.70 · justo>coste+6 · todas | CIEGO n   144 ROI  +36.1% z +3.06
+  SOSPECHOSA t+90 · cualquiera · 0.10-0.70 · justo>coste+6 · todas | CIEGO n   170 ROI  +33.5% z +2.69
+  SOSPECHOSA t+50 · 0-0 · 0.15-0.45 · justo>coste+3 · todas | CIEGO n    91 ROI  +31.2% z +1.73
+  SOSPECHOSA t+90 · 0-0 · 0.10-0.70 · justo>coste+6 · todas | CIEGO n    84 ROI  +43.3% z +2.82
+  SOSPECHOSA t+30 · 0-0 · 0.15-0.30 · justo>coste+3 · resto | CIEGO n   110 ROI  +32.2% z +1.66
+  SOSPECHOSA t+30 · nivelado · 0.15-0.45 · justo>coste+3 · resto | CIEGO n   122 ROI  +31.4% z +1.74
+  SOSPECHOSA t+30 · 0-0 · 0.15-0.45 · justo>coste+3 · resto | CIEGO n   117 ROI  +31.7% z +1.71
+  SOSPECHOSA t+90 · nivelado · 0.15-0.45 · justo>coste+6 · resto | CIEGO n   102 ROI  +43.1% z +3.02
+
+  Mejores a ciegas entre las que pasan entreno+elegir y NO aprueban:
+    t+90 · nivelado · 0.10-0.70 · justo>coste+6 · resto | entreno n   263 ROI  +22.9% z +2.58 | elegir n   131 ROI  +57.2% z +4.37 | CIEGO n   132 ROI  +40.5% z +3.28
+    t+90 · nivelado · 0.10-0.70 · justo>coste+6 · todas | entreno n   287 ROI  +23.5% z +2.74 | elegir n   143 ROI  +50.5% z +4.06 | CIEGO n   144 ROI  +36.1% z +3.06
+    t+90 · nivelado · 0.15-0.45 · justo>coste+6 · resto | entreno n   201 ROI  +22.6% z +2.16 | elegir n   100 ROI  +64.4% z +4.43 | CIEGO n   102 ROI  +43.1% z +3.02
+    t+90 · 0-0 · 0.10-0.70 · justo>coste+6 · todas | entreno n   168 ROI  +33.4% z +2.88 | elegir n    84 ROI  +42.5% z +2.58 | CIEGO n    84 ROI  +43.3% z +2.82
+    t+90 · cualquiera · 0.10-0.70 · justo>coste+6 · resto | entreno n   306 ROI  +16.3% z +1.87 | elegir n   153 ROI  +63.7% z +4.36 | CIEGO n   154 ROI  +36.0% z +2.81
+    t+90 · nivelado · 0.15-0.45 · justo>coste+6 · todas | entreno n   213 ROI  +22.6% z +2.20 | elegir n   106 ROI  +69.3% z +4.90 | CIEGO n   108 ROI  +38.6% z +2.76
+    t+90 · cualquiera · 0.15-0.45 · justo>coste+6 · resto | entreno n   222 ROI  +21.3% z +2.03 | elegir n   111 ROI  +65.4% z +4.39 | CIEGO n   112 ROI  +39.6% z +2.76
+    t+90 · cualquiera · 0.10-0.70 · justo>coste+6 · todas | entreno n   340 ROI  +12.2% z +1.48 | elegir n   170 ROI  +51.9% z +3.93 | CIEGO n   170 ROI  +33.5% z +2.69
+    t+90 · cualquiera · 0.15-0.45 · justo>coste+6 · todas | entreno n   238 ROI  +16.1% z +1.59 | elegir n   119 ROI  +69.7% z +4.84 | CIEGO n   120 ROI  +37.0% z +2.68
+    t+50 · cualquiera · 0.10-0.70 · justo>coste+3 · resto | entreno n   295 ROI  +22.7% z +1.90 | elegir n   147 ROI  +21.4% z +1.33 | CIEGO n   149 ROI  +32.6% z +2.06
+
+  Contraste (lo que NO debería funcionar): estados no nivelados y ±2+, mejores familias
+    t+40 · ±1 · 0.10-0.70 · justo>coste · todas | entreno n   384 ROI   +7.9% z +0.78 | elegir n   192 ROI  -10.6% z -0.79 | CIEGO n   192 ROI  +27.8% z +1.78
+    t+40 · no nivelado · 0.10-0.70 · justo>coste · todas | entreno n   384 ROI   +7.9% z +0.78 | elegir n   192 ROI   -6.0% z -0.43 | CIEGO n   193 ROI  +27.1% z +1.75
+    t+60 · ±1 · 0.15-0.45 · justo>coste · resto | entreno n   271 ROI   -6.2% z -0.56 | elegir n   135 ROI   -3.6% z -0.23 | CIEGO n   136 ROI  +29.4% z +1.72
+    t+60 · no nivelado · 0.15-0.45 · justo>coste · resto | entreno n   271 ROI   -6.2% z -0.56 | elegir n   135 ROI   -3.6% z -0.23 | CIEGO n   136 ROI  +29.4% z +1.72
+    t+40 · ±1 gana fav · 0.10-0.70 · justo>coste · todas | entreno n   181 ROI  +16.8% z +1.01 | elegir n    90 ROI  -17.0% z -0.80 | CIEGO n    92 ROI  +40.5% z +1.59
+
+=== ROBUSTEZ: t+90 · nivelado · 0.15-0.45 · justo>coste+3 · todas ===
+    por año: 2025 n 65 ROI +55.9% · 2026 n 467 ROI +29.9%
+    por semestre: 2025-2 n 65 ROI +55.9% · 2026-1 n 124 ROI +2.9% · 2026-2 n 343 ROI +39.6%
+    por liga (≥15): all n 49 ROI +44.3% · eng.4 n 18 ROI +28.8% · jpn.1 n 15 ROI -10.5% · mex.1 n 21 ROI +36.5% · ned.1 n 20 ROI +56.4% · usa.1 n 60 ROI +28.9% · usa.usl.1 n 30 ROI +42.9%
+    por tramo: 0.15 n 21 ROI +70.2% · 0.20 n 38 ROI +69.9% · 0.25 n 72 ROI +40.4% · 0.30 n 88 ROI +31.9% · 0.35 n 124 ROI +28.8% · 0.40 n 172 ROI +20.6% · 0.45 n 17 ROI +37.0%
+    por liquidez: 10-50k n 468 ROI +31.5% · 50-250k n 53 ROI +46.4%
+    por marcador: 0-0 n 286 ROI +34.3% · 1-1 n 197 ROI +30.2% · 2-2 n 45 ROI +39.0%
+    por previa: casas n 256 ROI +32.0% · poly n 276 ROI +34.0%
+    por pD previa: 0.25-0.29 n 223 ROI +27.2% · <0.25 n 240 ROI +26.7% · ≥0.29 n 69 ROI +74.0%
+    por minuto de partido: 60 n 259 ROI -3.1% · 70 n 266 ROI +69.4%
+
+=== ROBUSTEZ: t+90 · cualquiera · 0.15-0.45 · justo>coste · todas ===
+    por año: 2025 n 165 ROI +15.8% · 2026 n 960 ROI +16.3%
+    por semestre: 2025-2 n 165 ROI +15.8% · 2026-1 n 304 ROI +7.1% · 2026-2 n 656 ROI +20.6%
+    por liga (≥15): all n 86 ROI +32.8% · arg.1 n 48 ROI +77.0% · arg.2 n 32 ROI -6.5% · aut.1 n 16 ROI +17.3% · chi.1 n 15 ROI -48.0% · col.1 n 17 ROI +73.1% · eng.1 n 24 ROI +35.3% · eng.2 n 31 ROI +11.0% · eng.3 n 20 ROI +22.7% · eng.4 n 30 ROI +6.5% · eng.5 n 26 ROI +40.8% · esp.1 n 29 ROI -39.3% · fra.1 n 16 ROI -44.7% · fra.2 n 16 ROI -19.6% · ind.1 n 17 ROI +66.6% · jpn.1 n 28 ROI -44.3% · ksa.1 n 22 ROI +39.3% · mex.1 n 35 ROI +23.6% · ned.1 n 27 ROI +54.5% · por.1 n 19 ROI +6.4% · sco.1 n 17 ROI +31.4% · tur.1 n 20 ROI +35.4% · uefa.europa.conf_qual n 22 ROI -2.3% · uru.1 n 16 ROI +31.0% · usa.1 n 89 ROI +10.0% · usa.nwsl n 34 ROI -15.4% · usa.usl.1 n 41 ROI +24.7%
+    por tramo: 0.15 n 250 ROI +5.2% · 0.20 n 178 ROI +32.0% · 0.25 n 148 ROI +12.6% · 0.30 n 125 ROI +22.8% · 0.35 n 145 ROI +19.0% · 0.40 n 257 ROI +11.0% · 0.45 n 22 ROI +44.3%
+    por liquidez: 10-50k n 1015 ROI +14.6% · 50-250k n 91 ROI +31.7% · >250k n 19 ROI +29.5%
+    por marcador: 0-0 n 333 ROI +25.6% · 1-1 n 250 ROI +22.5% · 2-2 n 63 ROI +24.7% · dif1 n 474 ROI +5.0%
+    por previa: casas n 549 ROI +12.5% · poly n 576 ROI +19.8%
+    por pD previa: 0.25-0.29 n 423 ROI +16.7% · <0.25 n 472 ROI +12.0% · ≥0.29 n 230 ROI +24.2%
+    por minuto de partido: 60 n 555 ROI -0.0% · 70 n 557 ROI +34.0%
+
+=== ROBUSTEZ: t+90 · nivelado · 0.15-0.45 · justo>coste+3 · resto ===
+    por año: 2025 n 50 ROI +45.8% · 2026 n 444 ROI +31.4%
+    por semestre: 2025-2 n 50 ROI +45.8% · 2026-1 n 110 ROI +5.1% · 2026-2 n 334 ROI +40.1%
+    por liga (≥15): all n 49 ROI +44.3% · eng.4 n 18 ROI +28.8% · jpn.1 n 15 ROI -10.5% · mex.1 n 21 ROI +36.5% · ned.1 n 20 ROI +56.4% · usa.1 n 60 ROI +28.9% · usa.usl.1 n 30 ROI +42.9%
+    por tramo: 0.15 n 19 ROI +33.4% · 0.20 n 37 ROI +74.5% · 0.25 n 65 ROI +44.7% · 0.30 n 85 ROI +29.6% · 0.35 n 114 ROI +31.0% · 0.40 n 158 ROI +20.1% · 0.45 n 16 ROI +45.5%
+    por liquidez: 10-50k n 458 ROI +31.7% · 50-250k n 30 ROI +62.3%
+    por marcador: 0-0 n 272 ROI +34.5% · 1-1 n 179 ROI +31.1% · 2-2 n 39 ROI +32.0%
+    por previa: casas n 221 ROI +31.9% · poly n 273 ROI +33.7%
+    por pD previa: 0.25-0.29 n 207 ROI +27.0% · <0.25 n 222 ROI +28.7% · ≥0.29 n 65 ROI +66.1%
+    por minuto de partido: 60 n 236 ROI -8.2% · 70 n 252 ROI +72.1%
+
+=== ROBUSTEZ: t+90 · cualquiera · 0.15-0.45 · justo>coste+3 · todas ===
+    por año: 2025 n 80 ROI +38.1% · 2026 n 565 ROI +32.0%
+    por semestre: 2025-2 n 80 ROI +38.1% · 2026-1 n 153 ROI +13.4% · 2026-2 n 412 ROI +38.9%
+    por liga (≥15): all n 61 ROI +43.8% · arg.1 n 17 ROI +197.8% · eng.4 n 22 ROI +45.3% · eng.5 n 16 ROI +128.9% · ind.1 n 15 ROI +63.6% · jpn.1 n 20 ROI -32.9% · mex.1 n 23 ROI +49.2% · ned.1 n 21 ROI +66.3% · usa.1 n 63 ROI +22.8% · usa.nwsl n 17 ROI +2.9% · usa.usl.1 n 35 ROI +22.5%
+    por tramo: 0.15 n 86 ROI +61.1% · 0.20 n 73 ROI +27.8% · 0.25 n 83 ROI +38.7% · 0.30 n 90 ROI +32.0% · 0.35 n 124 ROI +28.8% · 0.40 n 172 ROI +20.6% · 0.45 n 17 ROI +37.0%
+    por liquidez: 10-50k n 574 ROI +32.2% · 50-250k n 60 ROI +37.2%
+    por marcador: 0-0 n 286 ROI +34.3% · 1-1 n 197 ROI +30.2% · 2-2 n 45 ROI +39.0% · dif1 n 113 ROI +31.3%
+    por previa: casas n 297 ROI +30.5% · poly n 348 ROI +34.6%
+    por pD previa: 0.25-0.29 n 263 ROI +29.7% · <0.25 n 291 ROI +21.4% · ≥0.29 n 91 ROI +77.7%
+    por minuto de partido: 60 n 314 ROI +8.8% · 70 n 323 ROI +57.4%
+
+=== ROBUSTEZ: t+90 · cualquiera · 0.15-0.45 · justo>coste+3 · resto ===
+    por año: 2025 n 60 ROI +36.7% · 2026 n 536 ROI +34.1%
+    por semestre: 2025-2 n 60 ROI +36.7% · 2026-1 n 134 ROI +17.5% · 2026-2 n 402 ROI +39.6%
+    por liga (≥15): all n 61 ROI +43.8% · arg.1 n 17 ROI +197.8% · eng.4 n 22 ROI +45.3% · eng.5 n 16 ROI +128.9% · ind.1 n 15 ROI +63.6% · jpn.1 n 20 ROI -32.9% · mex.1 n 23 ROI +49.2% · ned.1 n 21 ROI +66.3% · usa.1 n 63 ROI +22.8% · usa.nwsl n 17 ROI +2.9% · usa.usl.1 n 35 ROI +22.5%
+    por tramo: 0.15 n 76 ROI +68.6% · 0.20 n 70 ROI +27.6% · 0.25 n 75 ROI +44.1% · 0.30 n 87 ROI +29.9% · 0.35 n 114 ROI +31.0% · 0.40 n 158 ROI +20.1% · 0.45 n 16 ROI +45.5%
+    por liquidez: 10-50k n 557 ROI +33.4% · 50-250k n 33 ROI +61.7%
+    por marcador: 0-0 n 272 ROI +34.5% · 1-1 n 179 ROI +31.1% · 2-2 n 39 ROI +32.0% · dif1 n 102 ROI +41.6%
+    por previa: casas n 255 ROI +33.8% · poly n 341 ROI +34.8%
+    por pD previa: 0.25-0.29 n 241 ROI +31.3% · <0.25 n 269 ROI +24.5% · ≥0.29 n 86 ROI +74.0%
+    por minuto de partido: 60 n 285 ROI +6.4% · 70 n 304 ROI +61.7%
+
+=== ROBUSTEZ: t+90 · nivelado · 0.15-0.45 · justo>coste · resto ===
+    por año: 2025 n 57 ROI +41.0% · 2026 n 535 ROI +23.7%
+    por semestre: 2025-2 n 57 ROI +41.0% · 2026-1 n 147 ROI +0.3% · 2026-2 n 388 ROI +32.6%
+    por liga (≥15): all n 56 ROI +38.0% · eng.3 n 15 ROI +8.7% · eng.4 n 19 ROI +22.0% · jpn.1 n 16 ROI -2.6% · ksa.1 n 16 ROI +26.2% · mex.1 n 29 ROI +29.7% · ned.1 n 25 ROI +52.3% · usa.1 n 79 ROI +9.5% · usa.nwsl n 18 ROI -55.1% · usa.usl.1 n 31 ROI +38.3%
+    por tramo: 0.15 n 19 ROI +33.4% · 0.20 n 37 ROI +74.5% · 0.25 n 65 ROI +44.7% · 0.30 n 91 ROI +24.2% · 0.35 n 131 ROI +19.9% · 0.40 n 228 ROI +12.6% · 0.45 n 21 ROI +51.2%
+    por liquidez: 10-50k n 550 ROI +24.4% · 50-250k n 34 ROI +49.9%
+    por marcador: 0-0 n 309 ROI +27.3% · 1-1 n 226 ROI +23.8% · 2-2 n 52 ROI +20.5%
+    por previa: casas n 273 ROI +21.6% · poly n 319 ROI +28.7%
+    por pD previa: 0.25-0.29 n 226 ROI +20.3% · <0.25 n 301 ROI +20.5% · ≥0.29 n 65 ROI +66.1%
+    por minuto de partido: 60 n 294 ROI -15.4% · 70 n 289 ROI +68.7%
+
+=== ¿A partir de qué cuota (1/precio) es +EV? (modelo justo; fotos con justo, vol ≥10k) ===
+  t+30 0-0            justo medio 0.301 → cuota justa 3.32 | con ventaja del modelo: n  1629 ROI   +4.0% z +0.89 | sin ventaja: n  4709 ROI   -4.1% z -1.94
+  t+30 1-1+           justo medio 0.293 → cuota justa 3.41 | con ventaja del modelo: n    78 ROI  -16.8% z -1.01 | sin ventaja: n   196 ROI   -7.6% z -0.71
+  t+30 ±1 gana nofav  justo medio 0.282 → cuota justa 3.55 | con ventaja del modelo: n   382 ROI   +3.1% z +0.35 | sin ventaja: n   599 ROI  -12.4% z -2.03
+  t+30 ±1 gana fav    justo medio 0.171 → cuota justa 5.83 | con ventaja del modelo: n   414 ROI   +1.1% z +0.06 | sin ventaja: n  1374 ROI  -16.2% z -2.75
+  t+45 0-0            justo medio 0.348 → cuota justa 2.87 | con ventaja del modelo: n  1416 ROI   -0.2% z -0.04 | sin ventaja: n  3121 ROI   -2.5% z -1.07
+  t+45 1-1+           justo medio 0.332 → cuota justa 3.01 | con ventaja del modelo: n   265 ROI  +12.3% z +1.23 | sin ventaja: n   501 ROI  -13.4% z -2.23
+  t+45 ±1 gana nofav  justo medio 0.288 → cuota justa 3.47 | con ventaja del modelo: n   390 ROI   -1.5% z -0.17 | sin ventaja: n   909 ROI  -13.2% z -2.76
+  t+45 ±1 gana fav    justo medio 0.177 → cuota justa 5.64 | con ventaja del modelo: n   554 ROI  +15.3% z +1.05 | sin ventaja: n  1736 ROI  -22.2% z -4.93
+  t+60 0-0            justo medio 0.372 → cuota justa 2.69 | con ventaja del modelo: n   744 ROI   -5.3% z -1.07 | sin ventaja: n  2777 ROI   -4.3% z -1.84
+  t+60 1-1+           justo medio 0.349 → cuota justa 2.86 | con ventaja del modelo: n   284 ROI   +5.9% z +0.71 | sin ventaja: n  1054 ROI  -12.4% z -3.15
+  t+60 ±1 gana nofav  justo medio 0.289 → cuota justa 3.46 | con ventaja del modelo: n   348 ROI   -3.8% z -0.41 | sin ventaja: n  1045 ROI   -2.9% z -0.64
+  t+60 ±1 gana fav    justo medio 0.177 → cuota justa 5.65 | con ventaja del modelo: n   528 ROI   -2.8% z -0.20 | sin ventaja: n  1900 ROI  -13.6% z -3.00
+  t+75 0-0            justo medio 0.420 → cuota justa 2.38 | con ventaja del modelo: n  1034 ROI   +6.9% z +1.64 | sin ventaja: n  1773 ROI   -5.4% z -2.01
+  t+75 1-1+           justo medio 0.394 → cuota justa 2.54 | con ventaja del modelo: n   482 ROI   +0.0% z +0.01 | sin ventaja: n   712 ROI  -12.5% z -2.79
+  t+75 ±1 gana nofav  justo medio 0.291 → cuota justa 3.44 | con ventaja del modelo: n   304 ROI   +2.3% z +0.21 | sin ventaja: n   623 ROI   -8.3% z -1.46
+  t+75 ±1 gana fav    justo medio 0.180 → cuota justa 5.56 | con ventaja del modelo: n   476 ROI   -5.4% z -0.40 | sin ventaja: n  1081 ROI   -7.4% z -1.27
