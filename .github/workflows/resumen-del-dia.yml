@@ -15,7 +15,7 @@ concurrency:
 jobs:
   resumen:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       REGISTRO: registro
       THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY }}
@@ -62,14 +62,16 @@ jobs:
           key: picks-gratis-${{ github.run_id }}
           restore-keys: picks-gratis-
       - name: Descargar resultados (football-data, gratis)
+        # en paralelo y con tope: si la web va lenta, el resumen sale igual con lo que haya
+        timeout-minutes: 4
+        continue-on-error: true
         run: |
           mkdir -p hist
-          for s in 2122 2223 2324 2425 2526 2627; do
-            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
-              curl -sfL -m 30 -o "hist/${s}_${d}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "hist/${s}_${d}.csv"
-            done
-          done
           echo "INICIO=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+          for s in 2122 2223 2324 2425 2526 2627; do
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do echo "$s $d"; done
+          done | xargs -P 16 -n 2 sh -c 'curl -sfL --connect-timeout 10 -m 40 -o "hist/$0_$1.csv" "https://www.football-data.co.uk/mmz4281/$0/$1.csv" || rm -f "hist/$0_$1.csv"'
+          ls hist | wc -l
       - name: NBA (resultados de anoche + picks de hoy)
         id: nba
         continue-on-error: true
