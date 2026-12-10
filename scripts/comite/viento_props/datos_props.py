@@ -147,8 +147,8 @@ def nfl_viento():
 
 
 # ------------------------------------------------------------------ Kalshi
-SER_NFL = ['KXNFLPASSYDS', 'KXNFLPASSCOMP', 'KXNFLPASSATT', 'KXNFLPASSTDS', 'KXNFLRECYDS', 'KXNFLREC', 'KXNFLRSHYDS', 'KXNFLRRYDS',
-           'KXNFLLONGREC', 'KXNFLFG', 'KXNFLTEAMTOTAL', 'KXNFL1HTOTAL', 'KXNFL1HTEAMTOTAL', 'KXNFL2HTOTAL', 'KXNFLTOTAL', 'KXNFLTEAMYDS']
+SER_NFL = ['KXNFLPASSYDS', 'KXNFLPASSCOMP', 'KXNFLPASSATT', 'KXNFLRECYDS', 'KXNFLRSHYDS', 'KXNFLFG', 'KXNFLTEAMTOTAL', 'KXNFL1HTOTAL',
+           'KXNFL1HTEAMTOTAL', 'KXNFL2HTOTAL', 'KXNFLTOTAL', 'KXNFLTEAMYDS']
 SER_CFB = ['KXNCAAFTOTAL', 'KXNCAAF1HTOTAL', 'KXNCAAF2HTOTAL', 'KXNCAAFTEAMTOTAL', 'KXNCAAF1HTEAMTOTAL', 'KXNCAAFTEAMRECYDS',
            'KXNCAAFTEAMRSHYDS']
 CAMPOS = ['ticker', 'event_ticker', 'title', 'yes_sub_title', 'floor_strike', 'strike_type', 'open_time', 'close_time', 'result',
@@ -238,7 +238,7 @@ def kalshi_velas(filas):
 
     def lote(g):
         t1 = int(math.ceil(max(r['ko'] for r in g) / 3600) * 3600)
-        t0 = int((min(r['ko'] for r in g) - 6 * 86400) // 3600 * 3600)
+        t0 = int((min(r['ko'] for r in g) - 3 * 86400) // 3600 * 3600)   # tope de Kalshi: 10.000 velas por petición
         d = get(K + '/markets/candlesticks?' + urllib.parse.urlencode({'market_tickers': ','.join(r['ticker'] for r in g), 'start_ts': t0,
                                                                           'end_ts': t1, 'period_interval': 60,
                                                                           'include_latest_before_start': 'true'}), rps=9)
@@ -251,7 +251,7 @@ def kalshi_velas(filas):
 
     def uno(r):
         t1 = int(math.ceil(r['ko'] / 3600) * 3600)
-        t0 = int((r['ko'] - 6 * 86400) // 3600 * 3600)
+        t0 = int((r['ko'] - 3 * 86400) // 3600 * 3600)
         if r['_hist']:
             d = get(f"{K}/historical/markets/{r['ticker']}/candlesticks?start_ts={t0}&end_ts={t1}&period_interval=60", rps=9)
         else:
@@ -305,6 +305,7 @@ def kalshi_nfl():
 ESPN_CFB = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard'
 CFBG = {}
 _geo = {}
+ESTADOS = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming', 'DC': 'District of Columbia'}
 
 
 def espn_cfb(fechas):
@@ -334,7 +335,8 @@ def geocodifica(ciudad, estado):
         _geo[k] = None
         d = get('https://geocoding-api.open-meteo.com/v1/search?' + urllib.parse.urlencode({'name': ciudad, 'count': 10, 'country': 'US'}), rps=4)
         for x in (d or {}).get('results') or []:
-            if not estado or norm(x.get('admin1')) == norm(estado) or norm(x.get('admin1'))[:4] == norm(estado)[:4]:
+            est = ESTADOS.get(str(estado).upper().strip(), estado)
+            if not estado or norm(x.get('admin1')) == norm(est):
                 _geo[k] = (x['latitude'], x['longitude']); break
     return _geo[k]
 
@@ -442,7 +444,7 @@ def poly(serie, liga):
 
 def poly_precios(filas):
     def uno(f):
-        if not f['ko'] or f['vol'] < 200:
+        if not f['ko'] or f['vol'] < 200 or time.time() - T0 > PRES + 40 * 60:
             return
         T = f['ko'] - ANTES
         d = get(f"{PC}/prices-history?market={f['tok0']}&startTs={int(T - 2 * 86400)}&endTs={int(T)}&fidelity=5", rps=8)
@@ -522,9 +524,16 @@ if __name__ == '__main__':
         r.update(liga='NCAAF', roof='indoor' if g['indoor'] else 'outdoors', wind=g.get('wind'), gust=g.get('gust'), lluvia=g.get('lluvia'),
                  home=g['home'], away=g['away'], neutral=g['neutral'])
     # velas solo para mercados con algún trade y saque conocido
-    todas = [r for r in kn + kc if r.get('vol', 0) > 0 and r.get('ko')]
+    # 1.ª vuelta (6 h no daban para todo): velas solo de partidos con viento previsto ≥ 8 mph al aire libre y de una muestra
+    # de control de 1 de cada 3 partidos (cubiertos o en calma), elegida por el id del partido (no por el resultado)
+    def interesa(r):
+        if r.get('wind') is not None and r['wind'] >= 8 and r.get('roof') in ('outdoors', 'open'):
+            return True
+        return sum(map(ord, str(r['gid']))) % 3 == 0
+    todas = [r for r in kn + kc if r.get('vol', 0) > 0 and r.get('ko') and interesa(r)]
+    log('Mercados para velas (ventosos + control 1/3):', len(todas), 'de', len(kn + kc))
     kalshi_velas(todas)
-    guardar('kalshi_props.jsonl.gz', kn + kc)
+    guardar('kalshi_props.jsonl.gz', [r for r in kn + kc if interesa(r)])
     pf = []
     for serie, liga in (('12185', 'NFL'), ('12756', 'NCAAF')):
         f = poly(serie, liga)

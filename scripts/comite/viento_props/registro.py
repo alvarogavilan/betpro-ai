@@ -126,6 +126,7 @@ def espn(liga, d):
     return out
 
 
+ESTADOS = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming', 'DC': 'District of Columbia'}
 GEO = cargar('geo.json', {})
 
 
@@ -138,7 +139,7 @@ def coords(p):
     if k not in GEO:
         d = get('https://geocoding-api.open-meteo.com/v1/search?' + urllib.parse.urlencode({'name': p['ciudad'], 'count': 10, 'country': 'US'}))
         GEO[k] = next(((x['latitude'], x['longitude']) for x in (d or {}).get('results') or []
-                       if not p['estado'] or norm(x.get('admin1'))[:4] == norm(p['estado'])[:4]), None)
+                       if not p['estado'] or norm(x.get('admin1')) == norm(ESTADOS.get(str(p['estado']).upper().strip(), p['estado']))), None)
     return GEO[k]
 
 
