@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.51,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.france-ligue-3",
   "evento": "ls1817158",
@@ -21,5 +21,9 @@
   "importe": 51,
   "cuotaMenos": 1.8,
   "cuotaMenosNeta": 1.78
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 12', 19', 28') · aviso en el min 25",
+ "liquidado": "2026-12-10T20:43:15.592Z",
+ "avisado": "2026-12-10T20:43:15.592Z"
 }
