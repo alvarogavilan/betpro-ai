@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 2448,
+  "eventos": 2467,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "greyhound_racing_race": {
-  "eventos": 2066,
+  "eventos": 2082,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "tennis_match": {
-  "eventos": 924,
+  "eventos": 936,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "horse_racing_race": {
-  "eventos": 1156,
+  "eventos": 1165,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "ice_hockey_match": {
-  "eventos": 142,
+  "eventos": 144,
   "registrado": true,
-  "ultimo": "2026-12-10T16:56:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "basketball_match": {
-  "eventos": 679,
+  "eventos": 684,
   "registrado": true,
-  "ultimo": "2026-12-10T16:56:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "football_match": {
-  "eventos": 606,
+  "eventos": 629,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "cricket_match": {
   "eventos": 181,
@@ -65,14 +65,14 @@
   "ultimo": "2026-12-10T16:56:01Z"
  },
  "volleyball_match": {
-  "eventos": 128,
+  "eventos": 129,
   "registrado": true,
-  "ultimo": "2026-12-10T16:56:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "handball_match": {
-  "eventos": 108,
+  "eventos": 115,
   "registrado": true,
-  "ultimo": "2026-12-10T17:16:01Z"
+  "ultimo": "2026-12-10T17:26:01Z"
  },
  "current_affairs": {
   "eventos": 5,
