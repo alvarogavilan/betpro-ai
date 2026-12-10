@@ -1,0 +1,18 @@
+{
+ "id": "nba-espn-401938680-total",
+ "tipo": "nba",
+ "enviado": "2026-12-10T07:39:40.434Z",
+ "inicio": "2026-12-11T00:00:00.000Z",
+ "partido": "Philadelphia 76ers – Detroit Pistons",
+ "seleccion": "Más de 214,5 puntos",
+ "cuota": 1.87,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Philadelphia 76ers",
+  "away": "Detroit Pistons",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 214.5
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "nba-espn-401937108-total",
+ "tipo": "nba",
+ "enviado": "2026-12-10T07:39:40.434Z",
+ "inicio": "2026-12-11T00:00:00.000Z",
+ "partido": "Orlando Magic – Chicago Bulls",
+ "seleccion": "Más de 221,5 puntos",
+ "cuota": 1.87,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Orlando Magic",
+  "away": "Chicago Bulls",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 221.5
+ }
+}
