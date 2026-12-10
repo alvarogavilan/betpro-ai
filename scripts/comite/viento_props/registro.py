@@ -402,7 +402,8 @@ def fotos(prueba=False):
     guardar('geo.json', GEO)
     pend = liquidar(partidos)
     print(f'fotos nuevas {len(nuevos)} · partidos en 26 h {proximos} (en 3 h: {cerca}) · pendientes de liquidar {pend}')
-    return 0 if cerca else 3
+    hay_algo = any(p['ko'] and p['ko'] > AHORA for p in cal)
+    return 0 if cerca else (3 if (hay_algo or pend) else 4)
 
 
 if __name__ == '__main__':
