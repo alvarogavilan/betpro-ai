@@ -98,7 +98,7 @@ export function marcadorDe(st) {
   if (Array.isArray(sc) && sc.length === 2 && sc.every((x) => x !== null && x !== '' && !isNaN(+x))) m = sc.map(Number);
   else if (sc && typeof sc === 'object' && 'home' in sc && 'away' in sc) m = [+sc.home, +sc.away];
   return { marcador: m, periodo: st.match_period ?? st.period ?? null, reloj: st.clock?.match_time ?? st.match_time ?? null,
-    reloj_parado: st.clock?.stopped ?? null, estado_ev: st.state ?? null };
+    reloj_parado: st.clock?.stopped ?? null, estado_ev: st.state ?? null, inicio_real: st.actual_start_datetime ?? null };
 }
 async function estados(ids) {
   const out = {};
@@ -130,7 +130,7 @@ async function catalogo(cat, evs) {
     for (const [e, m] of mk) {
       const l = lados(cs.filter((c) => String(c.market_id) === String(m.id)), e.name);
       if (!l) continue;
-      cat[e.id] = { nombre: e.name, comp: e.full_slug || e.parent_id, inicio: e.start_datetime, mercado: m.id, contratos: l, hechos: [] };
+      cat[e.id] = { nombre: e.name, comp: e.full_slug || e.parent_id, inicio: e.start_datetime, inplay: e.inplay_enabled ?? null, mercado: m.id, contratos: l, hechos: [] };
     }
     for (const e of g) if (!cat[e.id]) cat[e.id] = { nombre: e.name, comp: e.full_slug || e.parent_id, inicio: e.start_datetime, sin1x2: true, hechos: [] };
   }
@@ -142,8 +142,10 @@ async function catalogo(cat, evs) {
 export function fila(id, p, M, q, st, vol, ahora) {
   const ini = Date.parse(p.inicio), s = marcadorDe(st);
   const L = (k) => ({ ...libro(q[p.contratos[k].id]), id: p.contratos[k].id, n: p.contratos[k].n });
-  return { ev: id, nombre: p.nombre, comp: p.comp, inicio: p.inicio, min_obj: M, min_real: Math.round((ahora - ini) / 6000) / 10,
-    hora: new Date(ahora).toISOString().slice(0, 19) + 'Z', mercado: p.mercado, ...s,
+  const liga = String(p.comp || '').match(/\/football\/([^/]+)/)?.[1] || null;
+  return { ev: id, nombre: p.nombre, liga, comp: p.comp, inicio: p.inicio, min_obj: M, min_real: Math.round((ahora - ini) / 6000) / 10,
+    hora: new Date(ahora).toISOString().slice(0, 19) + 'Z', mercado: p.mercado, inplay: p.inplay ?? null, ...s,
+    min_desde_real: s.inicio_real ? Math.round((ahora - Date.parse(s.inicio_real)) / 6000) / 10 : null,
     nivelado: s.marcador ? s.marcador[0] === s.marcador[1] : null, ...(vol != null ? { vol_mercado: Math.round(+vol) } : {}),
     empate: L('empate'), local: L('local'), visitante: L('visitante') };
 }
@@ -175,7 +177,7 @@ async function fotos(dir, cat, prueba = false) {
   console.log(`fotos: ${filas.length} (empate con back ${conBack} · con marcador ${conMarc}) · minutos ${[...new Set(tareas.map((x) => x[2]))].sort((a, b) => a - b)} · sin 1X2 ${sin}`);
   for (const f of filas.slice(0, prueba ? 15 : 4)) {
     const e = f.empate;
-    console.log(`  ${String(f.nombre).slice(0, 40).padEnd(40)} ${String(f.comp || '').split('/').slice(-2).join('/').slice(0, 30).padEnd(30)} +${String(f.min_real).padStart(5)}' ` +
+    console.log(`  ${String(f.nombre).slice(0, 40).padEnd(40)} ${String(f.liga || '').slice(0, 30).padEnd(30)} +${String(f.min_real).padStart(5)}' ` +
       `${f.marcador ? f.marcador.join('-') : '¿?'} ${f.periodo || ''} ${f.reloj ?? ''} · X back ${e.back} (${e.vb}) lay ${e.lay} · 1 ${f.local.back}/${f.local.lay} · 2 ${f.visitante.back}/${f.visitante.lay}`);
   }
   if (filas[0]) console.log('fila de muestra:', JSON.stringify(filas[0]));
