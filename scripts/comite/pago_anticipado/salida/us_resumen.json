@@ -1,0 +1,64 @@
+{
+ "nba": {
+  "datos": {
+   "sbr": 19822,
+   "con_jugada_a_jugada": 17946,
+   "signo_ok": 1.0
+  },
+  "n_apuestas": 35836,
+  "desde": "2007-10-30",
+  "hasta": "2023-01-16",
+  "p_dispara_y_no_gana": 0.007366893626520817,
+  "prueba_ciega": {
+   "candidatos": 12,
+   "esperados_eleccion_azar": 0.30222827999999985,
+   "esperados_ciega_azar": 0.015111413999999993,
+   "elegidos": 0,
+   "pasan": 0,
+   "corte_train": "2015-03-30",
+   "corte_choose": "2019-01-20",
+   "fin": "2023-01-16"
+  }
+ },
+ "mlb": {
+  "datos": {
+   "sbr": 28005,
+   "entradas_suman_final": 0.9129798250312444
+  },
+  "n_apuestas": 56010,
+  "desde": "2010-04-04",
+  "hasta": "2021-11-02",
+  "p_dispara_y_no_gana": 0.007177289769683985,
+  "prueba_ciega": {
+   "candidatos": 8,
+   "esperados_eleccion_azar": 0.2014855199999999,
+   "esperados_ciega_azar": 0.010074275999999995,
+   "elegidos": 0,
+   "pasan": 0,
+   "corte_train": "2015-08-11",
+   "corte_choose": "2018-07-04",
+   "fin": "2021-11-02"
+  }
+ },
+ "nhl": {
+  "datos": {
+   "sbr": 19155,
+   "con_minutos_de_gol": 11764,
+   "ganador_coincide": 1.0
+  },
+  "n_apuestas": 23526,
+  "desde": "2013-10-01",
+  "hasta": "2022-11-27",
+  "p_dispara_y_no_gana": 0.006971010796565502,
+  "prueba_ciega": {
+   "candidatos": 7,
+   "esperados_eleccion_azar": 0.1762998299999999,
+   "esperados_ciega_azar": 0.008814991499999996,
+   "elegidos": 0,
+   "pasan": 0,
+   "corte_train": "2018-01-02",
+   "corte_choose": "2020-02-06",
+   "fin": "2022-11-27"
+  }
+ }
+}

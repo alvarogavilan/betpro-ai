@@ -1,0 +1,33 @@
+# Pago anticipado de Bet365 (2 goles de ventaja en fútbol): descarga la cronología de goles de ESPN para las 20 ligas
+# de football-data (2005-2026) y la sube a la release biblioteca-datos (pago_anticipado__espn_<liga>.jsonl.gz).
+# Análisis: scripts/comite/pago_anticipado/.
+name: pago-anticipado-datos
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/pago-anticipado]
+    paths: [.github/workflows/pago-anticipado.yml]
+permissions:
+  contents: write
+jobs:
+  espn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        liga: [eng.1, eng.2, eng.3, eng.4, eng.5, sco.1, sco.2, ger.1, ger.2, ita.1, ita.2, esp.1, esp.2, fra.1, fra.2, ned.1, bel.1, por.1, tur.1, gre.1]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/pago_anticipado
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ESPN ${{ matrix.liga }}
+        run: |
+          node scripts/comite/pago_anticipado/espn_futbol_hist.mjs ${{ matrix.liga }} 2005-07-15 2026-12-09 "espn_${{ matrix.liga }}.jsonl"
+          f="pago_anticipado__espn_${{ matrix.liga }}.jsonl.gz"; gzip -9c "espn_${{ matrix.liga }}.jsonl" > "$f"; ls -la "$f"
+          gh release upload biblioteca-datos "$f" -R "${{ github.repository }}" --clobber

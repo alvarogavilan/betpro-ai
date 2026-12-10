@@ -107,3 +107,43 @@ Familias: 1) resaca de paliza (margen o margen vs hándicap en el 10/5/2,5 % ext
 - Los mejores ciegos sin haber pasado ENTRENO+ELEGIR (no válidos, solo para vigilar): NCAAB racha sin cubrir ≥7 → a favor +25,2 % (n 100, z 2,81); NHL racha de «menos» ≥6 → más +23,2 % (n 87); NFL partido de los Cowboys → más +18,2 % (n 88). Con 278 familias, unas cuantas z>1,65 en ciego son lo esperado por azar.
 - Moskowitz: ni seguir ni ir contra el movimiento funciona en NBA, NHL ni NFL (todas las variantes entre −12 % y +4 % en elegir). Equipos populares: ningún sesgo estable en ninguna liga; el «más» en partidos de populares pierde en NBA/MLB/NCAAB.
 - Conclusión: los mercados de cierre de EE. UU. no sobrerreaccionan a palizas, rachas, prórrogas ni a la popularidad de forma explotable en 2007-23. Nada comparable a la regla de viento NFL.
+
+## Pago anticipado de Bet365 (2 goles fútbol, 20 pts NBA, 5 carreras MLB, 3 goles NHL) — 10/12/2026 (scripts/comite/pago_anticipado/)
+Datos. **Fútbol**: football-data (B365 previa y cierre, Pinnacle cierre, Betfair Exchange cierre 2024-25+) cruzado con el orden de goles de ESPN (workflow pago-anticipado-datos: 20 ligas, 2005-26, 156.794 partidos; release biblioteca-datos `pago_anticipado__espn_*.jsonl.gz`) más la biblioteca viva de nov-2026. Válidos: 145.828 partidos con marcador coincidente y todos los goles (291.172 apuestas local/visitante). El orden de ESPN coincide al 100 % con StatsBomb (380 partidos de la Premier 2015-16). **NBA**: SBR 2007-23 cruzado con el jugada a jugada de stats.nba.com (HF, ventaja máxima exacta): 17.946 partidos. **MLB**: SBR 2010-21 con entradas (ventaja exacta salvo entradas extra): 28.005. **NHL**: SBR 2013-22 cruzado con los minutos de gol de jjerlee: 11.764. Las cuotas de EE. UU. son el cierre de SBR (Bet365 da algo menos; se probó también con un 1,5 % de recorte).
+
+Cuánto vale la promo: en fútbol, el equipo va 2 arriba y no gana en el **1,68 %** de las apuestas (1,3 % en favoritos 1,20-1,50; 1,8 % en 3-6). Eso suma **+1,9 / +2,7 / +4,2 / +7,1 / +13,2 puntos de ROI** en las bandas 1,20-1,50 / 1,50-2 / 2-3 / 3-6 / 6+. En NBA, MLB y NHL salta y no gana el ~0,7 % (aporta +0,5 a +3 puntos).
+
+ROI real con la promo, cuota B365 previa (2005-26):
+
+| Banda | n | Gana % | Sin promo | Con promo | Aporte | z |
+|---|---|---|---|---|---|---|
+| <1,20 | 2.661 | 87,0 | −0,9 % | +0,2 % | +1,1 | 0,32 |
+| 1,20-1,50 | 14.292 | 73,0 | −2,0 % | −0,1 % | +1,9 | −0,17 |
+| 1,50-2,00 | 49.657 | 54,9 | −5,0 % | −2,3 % | +2,7 | −6,0 |
+| 2,00-3,00 | 105.420 | 39,1 | −6,9 % | −2,7 % | +4,2 | −7,4 |
+| 3,00-6,00 | 95.026 | 24,0 | −9,4 % | −2,3 % | +7,1 | −4,2 |
+| 6,00+ | 24.116 | 10,2 | −19,0 % | −5,8 % | +13,2 | −3,3 |
+
+- Por campo: el local favorito 1,20-1,50 da 0,0 %; el visitante, −0,4 %. El resto, entre −1 % y −7 %. Con el cierre de B365 (2019+) los favoritos 1,20-1,50 dan +0,7 % (local) y +1,3 % (visitante), con z < 1. **La afirmación de que «los favoritos a 1,5-2,5 son +EV con 2UP» no se cumple con las cuotas de Bet365**: la promo recupera la mitad del margen (~5 % en 1,5-2), no todo. Las eras 2005-12, 2012-19 y 2019-26 dan lo mismo; no hay ninguna banda positiva fiable.
+- Separando cuota base y promo con la probabilidad justa de Pinnacle: la base es −4,5 % a −8 % y la promo suma +1,8 a +14 puntos. El «total teórico» sale positivo en 3-6 (+1 %) y 6+ (+4 a +6 %), pero el resultado real es −2,3 % y −5,8 %. El reparto proporcional del margen de Pinnacle sobrevalora a los no favoritos (sesgo favorito-longshot), así que el teórico de no favoritos no vale.
+- Prueba ciega (cortes 20-09-2016 / 07-11-2021). Banda × campo: 12 candidatos, 0 elegidos. Liga × banda × campo: 185 candidatos, elegidos 2 (por azar ~4,7) y pasa 1 (por azar ~0,23): **SP1 local 1,20-1,50**, ciego +6,5 % (n 231, z 1,85). Es coherente con el azar (menos elegidos de los esperados) y no se aprueba.
+- Por liga (con promo, favoritos <2): solo I1 (+1,9 %), P1 (+1,2 %), SP2 (+1,2 %), E0 (+0,8 %) y E2 (+0,2 %) quedan por encima de 0, todas con z < 1.
+- **NBA / MLB / NHL**: ninguna banda es positiva de forma estable. Mejores teóricas: NHL local 3-6 +18,9 % (n 178, ruido) y MLB/NHL 1,20-1,50 de +0,3 % a −0,5 %. Prueba ciega: 12 / 8 / 7 candidatos, **0 elegidos**. Con el margen algo mayor de Bet365, todo baja 0,5-1 punto.
+
+**Variante de matched betting (back en Bet365 y lay en Betfair al cierre, 2 % de comisión; datos de 2024-07 a 2026-11)**. Con el lay ajustado, el resultado es una pérdida cualificante fija (≈ el margen de Bet365: −3 % a −10 %) y, si salta la promo y no gana, se cobran las dos patas (+O por unidad: +1,3 a +9 veces el stake).
+- Haciéndolo en todos los partidos se pierde: −1 % a −4 % por unidad en todas las bandas.
+- **Solo cuando la cuota de cierre de B365 está cerca de la de Betfair** (pérdida cualificante ≥ −2 %; un 7 % de las apuestas) sale **+5,3 % por unidad** (n 1.549, z 4,6). Partición train/choose/blind por fecha (cortes 21-09-2025 / 07-03-2026): +4,2 % / +4,8 % / **ciego +9,4 % (n 305, z 2,92)**. Con 1 punto de diferencia back/lay: ciego +17,9 % (n 101). Con pérdida ≥ −3 %: ciego +5,6 % (n 575, z 2,89). Con ≥ −5 %: +1,7 % (n 1.649, z 1,83).
+  - Pasan 6 de las 8 variantes back+lay, que están anidadas (no son independientes). El mismo filtro sin lay no pasa (ciego −2,8 %).
+  - Es la única pieza que aprueba. Es estructural: la ganancia esperada es ≈ 1,9 % × cuota sobre una pérdida casi nula.
+  - Reservas:
+    - BFEC es una foto del cierre, no el precio de lay ejecutable a la vez.
+    - Solo hay 1,5 temporadas de datos.
+    - El ciego con umbral −1 % (+19 %) es sospechoso, porque cuotas de B365 por encima del exchange suelen ser errores o desfases.
+- Pinnacle no sirve para el lay (no es un exchange): sale positivo en 3-6/6+, pero solo porque Pinnacle cierra un 4-12 % por debajo de la cuota de Betfair.
+
+Conclusión:
+- Apostar a la promo de Bet365 sin cubrir **no es +EV** en ningún deporte: la promo aporta +2 a +13 puntos en fútbol y +0,5 a +3 en EE. UU., pero no supera el margen.
+- **Sí es +EV como matched betting**, si se filtra por precio: back en Bet365 solo cuando lay en Betfair/Smarkets deja una pérdida cualificante de ≤ 2-3 %. Pasa a **registro hacia delante en papel**, con las cuotas back/lay tomadas a la vez.
+- Advertencias:
+  - Las ligas con 2UP en bet365.es cambian; hay que comprobarlo partido a partido.
+  - Bet365 limita las cuentas que solo apuestan a promos y a los precios más altos del mercado.
