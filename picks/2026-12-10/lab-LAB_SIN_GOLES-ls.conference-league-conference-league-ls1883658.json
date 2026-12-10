@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.conference-league-conference-league-ls1883658",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-10T21:38:26.728Z",
+ "inicio": "2026-12-10T21:38:26.728Z",
+ "partido": "St.Truiden – Ajax",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.conference-league-conference-league",
+  "evento": "ls1883658",
+  "dia": "2026-12-10",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
