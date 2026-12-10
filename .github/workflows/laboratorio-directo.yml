@@ -1,5 +1,5 @@
 name: Laboratorio en directo · totales/1ª parte/ambos marcan de Polymarket + goles ESPN
-# Descarga SIN filtro de volumen los mercados de goles de fútbol de Polymarket (precio por minuto), en 4 trozos en paralelo,
+# Descarga SIN filtro de volumen los mercados de goles de fútbol de Polymarket (precio por minuto), en 6 trozos en paralelo,
 # y los une con la cronología de goles de ESPN (espn_poly.py). Sube todo a la release laboratorio-directo; el análisis se hace fuera.
 on:
   workflow_dispatch:
@@ -37,13 +37,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Descarga del trozo
-        env: { SHARD: '${{ matrix.shard }}', SHARDS: '4', MINUTOS: '${{ inputs.minutos }}', HILOS: '20', PYTHONUNBUFFERED: '1' }
+        env: { SHARD: '${{ matrix.shard }}', SHARDS: '6', MINUTOS: '${{ inputs.minutos }}', HILOS: '20', PYTHONUNBUFFERED: '1' }
         run: python3 scripts/comite/laboratorio_directo/descarga_totales.py totales_poly_${{ matrix.shard }}.jsonl.gz ${{ inputs.desde }}
       - name: Subir trozo
         if: always()
