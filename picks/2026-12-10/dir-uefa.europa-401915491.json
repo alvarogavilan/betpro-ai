@@ -1,0 +1,25 @@
+{
+ "id": "dir-uefa.europa-401915491",
+ "tipo": "directo",
+ "enviado": "2026-12-10T20:26:12.074Z",
+ "inicio": "2026-12-10T20:26:12.074Z",
+ "partido": "Benfica – OFI Crete",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.09,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa",
+  "evento": "401915491",
+  "dia": "2026-12-10",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Benfica vs OFI Crete",
+  "cuota": 1.42,
+  "cuotaNeta": 1.41,
+  "importe": 146,
+  "cuotaMenos": 3.05,
+  "cuotaMenosNeta": 3.01
+ }
+}
