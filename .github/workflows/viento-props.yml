@@ -1,10 +1,12 @@
 name: Viento → menos en props NFL/NCAAF (Kalshi y Polymarket)
 on:
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       modo:
-        description: 'sonda, historico (descarga+comité, informe en el log) o registro (bucle hacia delante)'
-        default: 'sonda'
+        description: 'registro (fotos hacia delante), prueba (una vuelta sin guardar), evaluar, historico o sonda'
+        default: 'registro'
 permissions:
   contents: write
   actions: write
@@ -22,14 +24,17 @@ jobs:
         if: inputs.modo == 'sonda'
         run: python3 -I scripts/comite/viento_props/sonda.py
       - name: Datos nflverse
-        if: inputs.modo == 'historico' || inputs.modo == 'registro' || inputs.modo == 'evaluar'
+        if: inputs.modo == 'historico'
         run: |
           mkdir -p nfl
           curl -sfL -m 120 -o nfl/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
           for y in 2024 2025 2026; do curl -sfL -m 180 -o nfl/w$y.csv https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_$y.csv || true; done
           ls -la nfl
+      - name: Prueba (una vuelta del registro, sin guardar)
+        if: inputs.modo == 'prueba'
+        run: python3 -I scripts/comite/viento_props/registro.py prueba_reg prueba
       - name: Traer la rama de datos (viento-props-datos)
-        if: inputs.modo != 'sonda'
+        if: inputs.modo != 'sonda' && inputs.modo != 'prueba'
         run: |
           git clone -q --depth 2 --branch viento-props-datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos \
             || { mkdir datos && cd datos && git init -q -b viento-props-datos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
@@ -43,3 +48,24 @@ jobs:
           python3 -I scripts/comite/viento_props/datos_props.py datos/historico nfl/games.csv nfl/w2024.csv nfl/w2025.csv nfl/w2026.csv
           cd datos && git add -A && (git diff --cached --quiet || git commit -qm "histórico props $(date -u +%FT%H:%M)")
           for i in 1 2 3; do git push -q origin HEAD:viento-props-datos && break; git pull -q --rebase origin viento-props-datos || true; sleep 5; done
+      - name: Evaluar el registro y el histórico
+        if: inputs.modo == 'evaluar' || inputs.modo == 'historico'
+        run: |
+          [ -d datos/registro ] && python3 -I scripts/comite/viento_props/registro.py datos/registro evaluar || true
+          [ -f datos/historico/kalshi_props.jsonl.gz ] && python3 -I scripts/comite/viento_props/evaluar_props.py datos/historico/kalshi_props.jsonl.gz datos/historico/poly_props.jsonl.gz || true
+      - name: Registro hacia delante (vuelta cada 10 min mientras haya un saque en 3 h; si no, una sola pasada)
+        if: inputs.modo == 'registro' || github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p datos/registro
+          FIN=$(( $(date +%s) + 330*60 ))
+          while :; do
+            T0=$(date +%s)
+            python3 -I scripts/comite/viento_props/registro.py datos/registro fotos && RC=0 || RC=$?
+            ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "registro props viento $(date -u +%FT%H:%M)")
+              for i in 1 2 3; do git push -q origin HEAD:viento-props-datos && break; git pull -q --rebase origin viento-props-datos || true; sleep 5; done ) || true
+            [ $RC -eq 3 ] && break
+            if [ $(date +%s) -ge $FIN ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/viento-props.yml/dispatches -f ref=main -f inputs[modo]=registro || true; break; fi
+            ESP=$(( 600 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
+          done
