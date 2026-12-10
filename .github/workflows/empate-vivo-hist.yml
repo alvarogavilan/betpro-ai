@@ -1,0 +1,56 @@
+name: Empate en directo · histórico Polymarket + goles ESPN
+# Extrae el empate de fútbol (y ganador) del artefacto poly-deportes de un run anterior, lo une con la cronología de goles
+# de ESPN (minuto y equipo) y sube ambos ficheros a la release empate-vivo-hist (el análisis se hace fuera con esos ficheros).
+on:
+  workflow_dispatch:
+    inputs:
+      reusar_run:
+        description: 'Run de poly-deportes con el artefacto'
+        default: '48242480738'
+      minutos:
+        description: 'Tope de minutos del cruce con ESPN'
+        default: '200'
+      solo_sondeo:
+        description: 'si = solo el sondeo de ESPN'
+        default: 'no'
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sondeo ESPN
+        env: { SOLO_SONDEO: '1', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/empate_vivo_hist/espn_poly.py x y
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.solo_sondeo != 'si' }}
+        with:
+          name: poly-deportes
+          path: salida
+          run-id: ${{ inputs.reusar_run }}
+          github-token: ${{ github.token }}
+      - name: Extraer empate de fútbol
+        if: ${{ inputs.solo_sondeo != 'si' }}
+        run: python3 scripts/comite/empate_vivo_hist/extraer.py salida/poly_deportes.jsonl.gz empate_poly.jsonl.gz && ls -la empate_poly.jsonl.gz
+      - name: Subir extracción
+        if: ${{ inputs.solo_sondeo != 'si' }}
+        run: |
+          gh release view empate-vivo-hist -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create empate-vivo-hist -R "${{ github.repository }}" --title "Empate en directo (histórico)" --notes "Datos del estudio empate_vivo_hist"
+          gh release upload empate-vivo-hist empate_poly.jsonl.gz -R "${{ github.repository }}" --clobber
+      - name: Cruce con ESPN
+        if: ${{ inputs.solo_sondeo != 'si' }}
+        env: { MINUTOS: '${{ inputs.minutos }}', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/empate_vivo_hist/espn_poly.py empate_poly.jsonl.gz espn_poly.jsonl.gz
+      - name: Subir cruce
+        if: ${{ always() && inputs.solo_sondeo != 'si' }}
+        run: |
+          ls -la espn_poly.jsonl.gz* || true
+          gh release upload empate-vivo-hist espn_poly.jsonl.gz espn_poly.jsonl.gz.mapa.json -R "${{ github.repository }}" --clobber
