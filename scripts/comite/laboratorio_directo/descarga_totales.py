@@ -63,9 +63,13 @@ def linea(m):
     return float(x.group(1)) if x else None
 
 
+LINEAS = {'ft': {0.5, 1.5, 2.5, 3.5, 4.5, 5.5}, 'ht': {0.5, 1.5, 2.5, 3.5}, '2h': {0.5, 1.5, 2.5}}   # las demás no se piden (casi siempre 0/1)
+
+
 def mercado(m):
     c = clase_goles(m)
     if not c: return None
+    if c in LINEAS and linea(m) not in LINEAS[c]: return None
     out, pr, tok = arr(m.get('outcomes')), arr(m.get('outcomePrices')), arr(m.get('clobTokenIds'))
     if len(out) != 2 or len(tok) != 2 or len(pr) != 2: return None
     try: g = [float(x) for x in pr]
