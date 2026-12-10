@@ -201,3 +201,27 @@ for b in BANDAS:
         d = np.array([g['total'] - g['tl'] for g in gs]); r = np.array([g['total'] / g['tl'] - 1 for g in gs])
         print(f'  {b:10s} n {len(gs):5d} · total − línea de cierre {d.mean():+5.2f}±{d.std() / math.sqrt(len(d)):.2f} ({100 * r.mean():+5.1f} %) · '
               f'menos {100 * np.mean(d < 0):.1f} % · línea media {np.mean([g["tl"] for g in gs]):.1f}')
+
+
+# ---------------- ¿cuánto ganaría el «menos» contra una línea que NO mire el viento?
+# Línea ciega al viento = mediana condicional de un modelo (media previa + total implícito del equipo) ajustado SOLO con
+# partidos cubiertos o de aire libre < 10 mph; se centra en la mediana de sus residuos (las líneas de props van a la mediana).
+print('\n### «Menos» contra una línea ciega al viento (modelo con media previa + total implícito; % de veces por debajo)')
+print('    52,4 % = equilibrio a −110. Es un techo: las casas sí miran el viento en parte.')
+for nombre, datos, umbral in (('QB yardas de pase', qb, None), ('QB completados', qbc, None), ('WR yardas (previa ≥40)', wr, 40),
+                              ('TE yardas (previa ≥30)', te, 30), ('RB yardas de carrera (contraste)', rb, 40)):
+    ds = [d for d in datos if (umbral is None or d[3] >= umbral) and d[0]['banda'] is not None and d[0]['imp'].get(d[1]) is not None]
+    base = [d for d in ds if d[0]['banda'] in ('cubierto', '0-4', '5-9')]
+    X = np.array([[1, d[3], d[0]['imp'][d[1]]] for d in base]); y = np.array([d[2] for d in base])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    med = np.median(y - X @ beta)
+    lin = []
+    for b in ('5-9', '10-14', '15-19', '20+'):
+        x = [d for d in ds if d[0]['banda'] == b]
+        pr = np.array([[1, d[3], d[0]['imp'][d[1]]] for d in x]) @ beta + med
+        real = np.array([d[2] for d in x])
+        lin.append(f'{b}: {100 * np.mean(real < pr):.1f} % (n {len(x)})')
+    xs = [d for d in ds if d[0]['banda'] in ('10-14', '15-19', '20+')]
+    pr = np.array([[1, d[3], d[0]['imp'][d[1]]] for d in xs]) @ beta + med
+    lin.append(f'≥10: {100 * np.mean(np.array([d[2] for d in xs]) < pr):.1f} % (n {len(xs)})')
+    print(f'  {nombre:32s} ' + ' · '.join(lin))
