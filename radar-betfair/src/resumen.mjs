@@ -13,6 +13,7 @@ import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, rachaMa
 import { ciclo as liquidar } from './liquidador.mjs';
 import { juicio } from './arbitro.mjs';
 import { cargarSalud, textoSalud } from './vigilante.mjs';
+import { candidatosHoy, lineaResumen } from './pago-anticipado.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
@@ -100,7 +101,7 @@ export function apartarPausados(sel) {
   return { sel: out, papel, nPapel: Object.values(papel).reduce((s, x) => s + x.length, 0) };
 }
 
-export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, enPapel = 0, b = banca() }) {
+export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, enPapel = 0, papel2up = [], b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
     esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0) + tenis.reduce((s, p) => s + stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b), 0);
   const n = nba.length + empates.length + esports.length + tenis.length;
@@ -123,6 +124,8 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
     if (enPapel) l.push(`⏸️ ${enPapel} ${enPapel > 1 ? 'picks' : 'pick'} de especialistas en pausa: solo en papel, no se apuestan.`);
   }
   l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
+  // registro en papel del pago anticipado de Bet365 + lay: solo informa (no suma al total, no entra en el libro de picks)
+  const l2up = lineaResumen(papel2up); if (l2up) l.push('', esc(l2up));
   for (const t of avisosNba) l.push('', esc(t));
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
@@ -159,7 +162,9 @@ async function main() {
   // vigilante de la cartera: salud de cada especialista con el libro real → importes ×½ o pausa (antes de calcular importes)
   const salud = cargarSalud(process.env.REGISTRO);
   const { sel, papel, nPapel } = apartarPausados(elegirMejores(nba, empates, undefined, undefined, esp, ten));
-  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, esportsParte, descartadas: sel.descartadas, enPapel: nPapel, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  // 📝 2UP + lay (rama pago-anticipado-registro → hoy.json): informativo; NO se pasa a anotar() ni al vigilante
+  let papel2up = []; try { if (process.env.PAGO2UP) papel2up = candidatosHoy(JSON.parse(fs.readFileSync(process.env.PAGO2UP, 'utf8'))); } catch {}
+  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, esportsParte, descartadas: sel.descartadas, enPapel: nPapel, parte, avisosNba, papel2up, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   let racha = ''; try { if (process.env.REGISTRO) racha = textoRacha(rachaMala(leer(process.env.REGISTRO))); } catch {}
