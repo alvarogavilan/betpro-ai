@@ -1,0 +1,64 @@
+partidos 56643 · con cuotas 32782 · ajuste 33243 · prueba 23400
+
+=== P(empate final) EMPÍRICA por minuto y marcador (todas las ligas ESPN 2023-26) ===
+  min 30: 0-0 0.312 (n 26817) · 1-1 0.293 (n 3627) · 2-2+ 0.312 (n 96) · ±1 0.205 (n 21285) · ±2+ 0.073 (n 4818)
+  min 45+ (descanso): 0-0 0.378 (n 16587) · 1-1 0.344 (n 5978) · 2-2+ 0.311 (n 559) · ±1 0.214 (n 24002) · ±2+ 0.056 (n 9517)
+  min 60: 0-0 0.466 (n 10998) · 1-1 0.425 (n 6953) · 2-2+ 0.398 (n 1200) · ±1 0.211 (n 24126) · ±2+ 0.039 (n 13366)
+  min 75: 0-0 0.605 (n 7318) · 1-1 0.563 (n 7113) · 2-2+ 0.549 (n 2129) · ±1 0.183 (n 23449) · ±2+ 0.017 (n 16634)
+
+=== Por prob. de empate previa (cierre de las casas) ===
+  min 30 0-0 : pD <0.25 0.264 (n 4432) · pD 0.25-0.28 0.325 (n 5373) · pD 0.28-0.31 0.353 (n 4197) · pD ≥0.31 0.385 (n 1378)
+  min 30 1-1 : pD <0.25 0.249 (n 755) · pD 0.25-0.28 0.308 (n 772) · pD 0.28-0.31 0.366 (n 494) · pD ≥0.31 0.431 (n 137)
+  min 30 ±1  : pD <0.25 0.176 (n 4299) · pD 0.25-0.28 0.233 (n 4411) · pD 0.28-0.31 0.261 (n 2950) · pD ≥0.31 0.270 (n 832)
+  min 46 0-0 : pD <0.25 0.334 (n 2491) · pD 0.25-0.28 0.375 (n 3288) · pD 0.28-0.31 0.416 (n 2721) · pD ≥0.31 0.455 (n 945)
+  min 46 1-1 : pD <0.25 0.299 (n 1150) · pD 0.25-0.28 0.365 (n 1289) · pD 0.28-0.31 0.443 (n 839) · pD ≥0.31 0.451 (n 266)
+  min 46 ±1  : pD <0.25 0.187 (n 4593) · pD 0.25-0.28 0.242 (n 4992) · pD 0.28-0.31 0.253 (n 3522) · pD ≥0.31 0.252 (n 999)
+  min 60 0-0 : pD <0.25 0.412 (n 1540) · pD 0.25-0.28 0.457 (n 2143) · pD 0.28-0.31 0.497 (n 1864) · pD ≥0.31 0.540 (n 705)
+  min 60 1-1 : pD <0.25 0.373 (n 1250) · pD 0.25-0.28 0.445 (n 1514) · pD 0.28-0.31 0.499 (n 1056) · pD ≥0.31 0.487 (n 349)
+  min 60 ±1  : pD <0.25 0.201 (n 4419) · pD 0.25-0.28 0.238 (n 5014) · pD 0.28-0.31 0.245 (n 3614) · pD ≥0.31 0.234 (n 1023)
+  min 75 0-0 : pD <0.25 0.548 (n 941) · pD 0.25-0.28 0.600 (n 1381) · pD 0.28-0.31 0.628 (n 1282) · pD ≥0.31 0.682 (n 509)
+  min 75 1-1 : pD <0.25 0.502 (n 1212) · pD 0.25-0.28 0.590 (n 1559) · pD 0.28-0.31 0.625 (n 1191) · pD ≥0.31 0.623 (n 355)
+  min 75 ±1  : pD <0.25 0.188 (n 4135) · pD 0.25-0.28 0.202 (n 4908) · pD 0.28-0.31 0.204 (n 3543) · pD ≥0.31 0.190 (n 1068)
+
+=== ±1: según quién gana ===
+  min 30: favorito gana 0.184 (n 7627) · no favorito gana 0.282 (n 4865)
+  min 46: favorito gana 0.194 (n 8682) · no favorito gana 0.282 (n 5424)
+  min 60: favorito gana 0.198 (n 8705) · no favorito gana 0.277 (n 5365)
+  min 75: no favorito gana 0.242 (n 5178) · favorito gana 0.170 (n 8476)
+
+=== Calibración fuera de muestra (ajuste < 07/2025, prueba ≥ 07/2025) ===
+  min 30 0-0  n  6193 predicho 0.320 real 0.316 · Brier 0.2141 (tasa fija 0.2161)
+  min 30 1-1  n   838 predicho 0.307 real 0.302 · Brier 0.2086 (tasa fija 0.2108)
+  min 30 ±1   n  5035 predicho 0.221 real 0.223 · Brier 0.1696 (tasa fija 0.1731)
+  min 46 0-0  n  3744 predicho 0.382 real 0.378 · Brier 0.2330 (tasa fija 0.2352)
+  min 46 1-1  n  1398 predicho 0.367 real 0.358 · Brier 0.2275 (tasa fija 0.2297)
+  min 46 ±1   n  5658 predicho 0.224 real 0.232 · Brier 0.1745 (tasa fija 0.1779)
+  min 60 0-0  n  2477 predicho 0.472 real 0.456 · Brier 0.2461 (tasa fija 0.2480)
+  min 60 1-1  n  1694 predicho 0.449 real 0.426 · Brier 0.2443 (tasa fija 0.2445)
+  min 60 ±1   n  5570 predicho 0.224 real 0.234 · Brier 0.1762 (tasa fija 0.1790)
+  min 75 0-0  n  1594 predicho 0.614 real 0.594 · Brier 0.2388 (tasa fija 0.2411)
+  min 75 1-1  n  1741 predicho 0.583 real 0.560 · Brier 0.2447 (tasa fija 0.2464)
+  min 75 ±1   n  5503 predicho 0.193 real 0.205 · Brier 0.1605 (tasa fija 0.1630)
+
+modelo guardado ../../../../dat/modelo_justo.json 85 celdas
+
+=== Cuota JUSTA del empate (1/P) con pD previa 0,27 (típica) ===
+  min 30: 0-0 0.328 (3.05) · 1-1 0.327 (3.06) · ±1 igualados 0.242 (4.13) · ±1 gana fav 0.168 (5.95) · ±1 gana nofav 0.301 (3.32)
+  min 46: 0-0 0.385 (2.60) · 1-1 0.379 (2.64) · ±1 igualados 0.243 (4.11) · ±1 gana fav 0.174 (5.76) · ±1 gana nofav 0.308 (3.25)
+  min 55: 0-0 0.436 (2.29) · 1-1 0.422 (2.37) · ±1 igualados 0.243 (4.11) · ±1 gana fav 0.175 (5.70) · ±1 gana nofav 0.314 (3.19)
+  min 60: 0-0 0.470 (2.13) · 1-1 0.453 (2.21) · ±1 igualados 0.242 (4.14) · ±1 gana fav 0.178 (5.61) · ±1 gana nofav 0.308 (3.24)
+  min 65: 0-0 0.508 (1.97) · 1-1 0.491 (2.04) · ±1 igualados 0.233 (4.29) · ±1 gana fav 0.173 (5.78) · ±1 gana nofav 0.302 (3.31)
+  min 70: 0-0 0.553 (1.81) · 1-1 0.539 (1.86) · ±1 igualados 0.222 (4.50) · ±1 gana fav 0.164 (6.11) · ±1 gana nofav 0.293 (3.41)
+  min 75: 0-0 0.609 (1.64) · 1-1 0.585 (1.71) · ±1 igualados 0.208 (4.81) · ±1 gana fav 0.152 (6.57) · ±1 gana nofav 0.280 (3.57)
+  min 80: 0-0 0.677 (1.48) · 1-1 0.645 (1.55) · ±1 igualados 0.185 (5.40) · ±1 gana fav 0.136 (7.36) · ±1 gana nofav 0.252 (3.97)
+
+=== CUOTA MÍNIMA (= 1/P justa) del empate en directo por minuto, marcador y cuota previa del empate ===
+  cuota previa del empate 3,0 / 3,5 / 4,2 (pD ≈ 0,32 / 0,27 / 0,22, sin margen); ±1: «nofav» = va ganando el no favorito
+  min 30: 0-0 2.62/3.05/3.66 · 1-1 2.52/3.06/3.89 · ±1 nofav 3.00/3.41/3.97 · ±1 fav 4.36/5.05/6.00
+  min HT: 0-0 2.29/2.60/3.03 · 1-1 2.25/2.64/3.22 · ±1 nofav 3.14/3.40/3.75 · ±1 fav 4.57/5.02/5.59
+  min 55: 0-0 2.05/2.29/2.64 · 1-1 2.08/2.37/2.81 · ±1 nofav 3.23/3.39/3.59 · ±1 fav 4.76/5.04/5.38
+  min 60: 0-0 1.91/2.13/2.44 · 1-1 1.97/2.21/2.55 · ±1 nofav 3.31/3.45/3.61 · ±1 fav 4.79/5.02/5.29
+  min 65: 0-0 1.78/1.97/2.24 · 1-1 1.83/2.04/2.32 · ±1 nofav 3.50/3.56/3.64 · ±1 fav 5.11/5.22/5.35
+  min 70: 0-0 1.65/1.81/2.03 · 1-1 1.69/1.86/2.09 · ±1 nofav 3.69/3.70/3.72 · ±1 fav 5.51/5.53/5.56
+  min 75: 0-0 1.52/1.64/1.81 · 1-1 1.57/1.71/1.91 · ±1 nofav 3.96/3.92/3.88 · ±1 fav 6.03/5.96/5.89
+  min 80: 0-0 1.40/1.48/1.59 · 1-1 1.43/1.55/1.73 · ±1 nofav 4.50/4.39/4.28 · ±1 fav 6.90/6.72/6.52

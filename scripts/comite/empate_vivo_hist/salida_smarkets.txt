@@ -1,0 +1,55 @@
+fotos 64 · partidos 19 · con resultado 16
+  Guadalajara Women vs Monterrey Women   +30 min 34 0-1 back  6.80 justa  4.11 mínima  4.18 VENTAJA empate
+  Alajuelense vs Deportivo Saprissa      +45 min 45 0-0 back  2.32 justa  2.64 mínima  2.67         no
+  Guadalajara Women vs Monterrey Women   +45 min 49 0-1 back  9.20 justa  4.11 mínima  4.18 VENTAJA empate
+  Alajuelense vs Deportivo Saprissa      +60 min 46 0-0 back  2.22 justa  2.60 mínima  2.63         no
+  Guadalajara Women vs Monterrey Women   +60 min 46 0-1 back  8.20 justa  4.11 mínima  4.17 VENTAJA empate
+  Alajuelense vs Deportivo Saprissa      +75 min 60 0-0 back  1.99 justa  2.13 mínima  2.15         no
+  Guadalajara Women vs Monterrey Women   +75 min 64 0-1 back  9.80 justa  4.26 mínima  4.32 VENTAJA empate
+  Simal FK vs MOIK Baku                  +60 min  1 0-0 back  3.65 justa  3.55 mínima  3.61 VENTAJA no
+  Simal FK vs MOIK Baku                  +30 min 31 0-0 back  2.98 justa  3.03 mínima  3.07         no
+  Simal FK vs MOIK Baku                  +45 min 46 1-0 back  3.40 justa  4.11 mínima  4.17         no
+  Kerala Blasters vs Hyderabad FC        +30 min 31 1-0 back  7.60 justa  4.12 mínima  4.19 VENTAJA empate
+  Lion City Sailors FC vs Persib Bandung +30 min 31 0-0 back  3.25 justa  3.03 mínima  3.07 VENTAJA no
+  Kerala Blasters vs Hyderabad FC        +45 min 46 1-0 back  7.00 justa  4.11 mínima  4.17 VENTAJA empate
+  Lion City Sailors FC vs Persib Bandung +45 min 46 1-0 back  5.40 justa  4.11 mínima  4.17 VENTAJA no
+  Simal FK vs MOIK Baku                  +75 min 61 2-0 back  9.60 justa 20.18 mínima 20.58         no
+  Kerala Blasters vs Hyderabad FC        +60 min 46 1-0 back  6.80 justa  4.11 mínima  4.17 VENTAJA empate
+  Persijap Jepara vs Persita Tangerang   +30 min 31 0-2 back 20.00 justa 10.83 mínima 11.03 VENTAJA no
+  FK Radnicki 1923 vs FK Partizan        +30 min 31 1-1 back  3.30 justa  3.03 mínima  3.07 VENTAJA no
+  Lion City Sailors FC vs Persib Bandung +60 min 46 1-0 back  5.30 justa  4.11 mínima  4.17 VENTAJA no
+  Johor Darul Ta'zim vs Shan United      +30 min 30 1-0 back 28.99 justa  4.13 mínima  4.19 VENTAJA no
+  Kerala Blasters vs Hyderabad FC        +75 min 61 1-0 back  6.20 justa  4.17 mínima  4.23 VENTAJA empate
+  Persijap Jepara vs Persita Tangerang   +45 min 46 0-2 back 25.00 justa 12.94 mínima 13.18 VENTAJA no
+  FK Radnicki 1923 vs FK Partizan        +45 min 46 1-2 back  4.30 justa  4.11 mínima  4.17 VENTAJA no
+  Johor Darul Ta'zim vs Shan United      +45 min 45 1-0 back 32.05 justa  4.11 mínima  4.17 VENTAJA no
+  Persijap Jepara vs Persita Tangerang   +60 min 46 0-2 back 27.03 justa 12.94 mínima 13.18 VENTAJA no
+  Abha vs Al-Riyadh                      +30 min 30 0-0 back  2.92 justa  3.05 mínima  3.09         empate
+  FK Radnicki 1923 vs FK Partizan        +60 min 46 1-2 back  4.20 justa  4.11 mínima  4.17 VENTAJA no
+  Johor Darul Ta'zim vs Shan United      +60 min 46 1-0 back 30.03 justa  4.11 mínima  4.17 VENTAJA no
+  Cong An Ha Noi vs Svay Rieng F.C.      +30 min 32 0-1 back  3.80 justa  4.12 mínima  4.18         empate
+  Ümraniyespor vs Boluspor               +30 min 38 3-2 back  7.60 justa  4.10 mínima  4.16 VENTAJA no
+  FK Radnicki 1923 vs FK Partizan        +75 min 61 1-2 back  4.80 justa  4.17 mínima  4.23 VENTAJA no
+  Johor Darul Ta'zim vs Shan United      +75 min 60 1-0 back 50.00 justa  4.14 mínima  4.20 VENTAJA no
+  Cong An Ha Noi vs Svay Rieng F.C.      +45 min 46 0-1 back  3.40 justa  4.11 mínima  4.17         empate
+  Abha vs Al-Riyadh                      +60 min 46 0-0 back  2.98 justa  2.60 mínima  2.63 VENTAJA empate
+  Cong An Ha Noi vs Svay Rieng F.C.      +60 min 46 0-1 back  3.30 justa  4.11 mínima  4.17         empate
+  FK Jezero vs FK Mornar                 +30 min 31 0-0 back  3.20 justa  3.03 mínima  3.07 VENTAJA empate
+  Navbahor Namangan vs Lokomotiv Tashken +30 min 27 0-0 back  3.10 justa  3.12 mínima  3.16         empate
+  Abha vs Al-Riyadh                      +75 min 60 0-0 back  2.84 justa  2.13 mínima  2.15 VENTAJA empate
+  Cong An Ha Noi vs Svay Rieng F.C.      +75 min 61 0-1 back  2.94 justa  4.17 mínima  4.23         empate
+  FK Jezero vs FK Mornar                 +45 min 46 1-0 back  2.88 justa  4.11 mínima  4.17         empate
+  Navbahor Namangan vs Lokomotiv Tashken +45 min 42 0-0 back  2.64 justa  2.73 mínima  2.77         empate
+  FK Jezero vs FK Mornar                 +60 min 47 1-0 back  2.88 justa  4.11 mínima  4.17         empate
+  Navbahor Namangan vs Lokomotiv Tashken +60 min 46 0-0 back  2.42 justa  2.60 mínima  2.63         empate
+  FK Jezero vs FK Mornar                 +75 min 61 1-0 back  2.76 justa  4.17 mínima  4.23         empate
+  Navbahor Namangan vs Lokomotiv Tashken +75 min 58 0-0 back  2.18 justa  2.19 mínima  2.21         empate
+  Chennaiyin FC vs Churchill Brothers Sp +30 min 32 1-0 back  6.80 justa  4.12 mínima  4.18 VENTAJA 
+  Chennaiyin FC vs Churchill Brothers Sp +45 min 47 2-0 back 20.00 justa 13.22 mínima 13.47 VENTAJA 
+  Chennaiyin FC vs Churchill Brothers Sp +60 min 46 2-0 back 21.98 justa 12.94 mínima 13.18 VENTAJA 
+  Khankhedi vs Ganjabasar FK             +30 min 28 0-0 back  2.86 justa  3.10 mínima  3.14         
+  Al-Faisaly Harmah vs Al-Khaleej Saihat +30 min 32 0-0 back  3.15 justa  3.00 mínima  3.04 VENTAJA 
+  Chennaiyin FC vs Churchill Brothers Sp +75 min 62 3-0 back 200.00 justa 21.00 mínima 21.41 VENTAJA 
+  Khankhedi vs Ganjabasar FK             +45 min 43 0-0 back  2.50 justa  2.70 mínima  2.73         
+ventaja: n 27 beneficio medio por apuesta +1.571
+sin: n 18 beneficio medio por apuesta +0.931

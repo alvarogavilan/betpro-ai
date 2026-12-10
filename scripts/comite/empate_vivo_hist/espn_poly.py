@@ -155,6 +155,7 @@ MANUAL = dict(epl='eng.1', elc='eng.2', el1='eng.3', el2='eng.4', enl='eng.5', e
               fl1='fra.1', fr2='fra.2', cde='fra.coupe_de_france', ere='ned.1', ned2='ned.2', por='por.1', pt2='por.2', bel1='bel.1', tur='tur.1',
               ucl='uefa.champions', uel='uefa.europa', mls='usa.1', mex='mex.1', bra='bra.1', bra2='bra.2', arg='arg.1', j1100='jpn.1',
               kor='kor.1', aus='aus.1', nor='nor.1', swe='swe.1', den='den.1', sui='sui.1', aut='aut.1', gre1='gre.1', rus='rus.1',
+              jap='jpn.1', chi='chn.1', spl='ksa.1', col='uefa.europa.conf', fif='fifa.friendly', scop='sco.1', unl='uefa.nations',
               lib='conmebol.libertadores', sud='conmebol.sudamericana', col1='col.1', chi1='chi.1', sc1='sco.1', uslc='usa.usl.1', nwsl='usa.nwsl')
 
 
