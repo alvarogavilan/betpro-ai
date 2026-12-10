@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 2.05,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "uefa.europa.conf",
   "evento": "401915737",
@@ -21,5 +21,9 @@
   "importe": 178,
   "cuotaMenos": 1.68,
   "cuotaMenosNeta": 1.67
- }
+ },
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 6', 12') · aviso en el min 25",
+ "liquidado": "2026-12-10T16:30:22.022Z",
+ "avisado": "2026-12-10T16:30:22.022Z"
 }
