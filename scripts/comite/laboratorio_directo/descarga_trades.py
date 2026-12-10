@@ -80,15 +80,15 @@ def eventos(item):
 if os.environ.get('SOLO_SONDEO') == '1':
     serie = next(k for k, v in SER.items() if v == 'epl')
     evs = eventos((serie, 'epl'))[:3]
-    m = evs[0]['mercados'][0]
-    for q in (f'{DATA}/trades?market={m["cond"]}&limit=100', f'{DATA}/trades?conditionId={m["cond"]}&limit=100', f'{DATA}/trades?condition_id={m["cond"]}&limit=100',
-              f'{DATA}/trades?market={m["cond"]}&limit=100&takerOnly=true', f'{DATA}/trades?asset={m["tok"][0]}&limit=100', f'{DATA}/trades?limit=3',
-              f'{DATA}/markets/{m["cond"]}/trades?limit=100', 'https://data-api.polymarket.com/v2/', 'https://data-api.polymarket.com/v2/docs'):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(q, headers={'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'}), timeout=30) as r:
-                b_ = r.read(); print('HTTP', r.status, q.replace(m['cond'], 'COND'), len(b_), b_[:700], flush=True)
-        except urllib.error.HTTPError as e: print('HTTP', e.code, q.replace(m['cond'], 'COND'), (e.read() or b'')[:400], flush=True)
-        except Exception as e: print('ERR', repr(e)[:200], flush=True)
+    with urllib.request.urlopen(urllib.request.Request('https://data-api.polymarket.com/v2/docs', headers={'User-Agent': 'betpro-biblioteca/1.0'}), timeout=30) as r:
+        html = r.read().decode()
+    spec = json.loads(html[html.index('{"openapi"'):html.index('</script>', html.index('{"openapi"'))])
+    for ruta, ops_ in spec['paths'].items():
+        if 'trade' in ruta: print('RUTA', ruta, json.dumps(ops_)[:3000], flush=True)
+    print('ESQUEMAS', [k for k in spec.get('components', {}).get('schemas', {}) if 'rade' in k], flush=True)
+    for k, v in spec.get('components', {}).get('schemas', {}).items():
+        if 'rade' in k: print('ESQUEMA', k, json.dumps(v)[:2500], flush=True)
+    sys.exit(0)
     for e in evs:
         for m in e['mercados'][:3]:
             for q in (f'{DATA}/trades?market={m["cond"]}&limit=500', f'{DATA}/trades?market={m["cond"]}&limit=10000&takerOnly=true',
