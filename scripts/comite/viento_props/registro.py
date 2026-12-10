@@ -370,6 +370,8 @@ def fotos(prueba=False):
         proximos += 1
         cerca += falta <= 3 * 3600
         hito = next((h for h, a, b in HITOS if b <= falta <= a), None)
+        if prueba:
+            hito = 'prueba' if proximos <= 4 else None
         st = partidos.setdefault(p['id'], dict(p, hitos=[], control=control(p['id'], p['liga'])))
         if hito is None or hito in st['hitos']:
             continue
@@ -379,7 +381,7 @@ def fotos(prueba=False):
         if w:
             st['wind'], st['gust'], st['lluvia'] = w
         ventoso = w is not None and w[0] >= VIENTO_MIN
-        if not (ventoso or st['control']):
+        if not (ventoso or st['control'] or prueba):
             st['hitos'].append(hito)
             continue
         f = kalshi_foto(p, hito, SER_NFL if p['liga'] == 'NFL' else SER_CFB)

@@ -38,7 +38,7 @@ jobs:
         run: |
           git clone -q --depth 2 --branch viento-props-datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos \
             || { mkdir datos && cd datos && git init -q -b viento-props-datos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
-          cd datos && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
+          cd "$GITHUB_WORKSPACE/datos" && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
       - name: Histórico Kalshi + Polymarket (props con precio previo al saque y viento previsto)
         if: inputs.modo == 'historico'
         env:
