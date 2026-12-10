@@ -1,0 +1,51 @@
+name: Smarkets · libro real del empate en directo (fútbol)
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'fotos (bucle), prueba (una foto de todo lo que está en juego, sin guardar), sondeo (respuestas crudas) o evaluar'
+        default: 'fotos'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: smarkets-empate-vivo${{ (inputs.modo == 'prueba' || inputs.modo == 'sondeo' || inputs.modo == 'evaluar') && format('-{0}', inputs.modo) || '' }}
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts/comite/smarkets_empate_vivo\nradar-betfair/src" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Prueba / sondeo (sin guardar nada)
+        if: inputs.modo == 'prueba' || inputs.modo == 'sondeo'
+        run: node scripts/comite/smarkets_empate_vivo/registro.mjs prueba_reg ${{ inputs.modo }}
+      - name: Traer el registro (rama smarkets-empate-vivo-registro)
+        if: inputs.modo != 'prueba' && inputs.modo != 'sondeo'
+        run: |
+          git clone -q --depth 3 --branch smarkets-empate-vivo-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b smarkets-empate-vivo-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Evaluar las reglas con el back real (2 % de comisión)
+        if: inputs.modo == 'evaluar'
+        run: python3 -I scripts/comite/smarkets_empate_vivo/evaluar.py reg
+      - name: Registrar en bucle (~5 h 40 min, vuelta cada 5 min; fotos a +30/+45/+60/+75 min y resultados)
+        if: inputs.modo != 'prueba' && inputs.modo != 'sondeo' && inputs.modo != 'evaluar'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com" && cd ..
+          FIN=$(( $(date +%s) + 340*60 ))
+          while [ $(date +%s) -lt $FIN ]; do
+            T0=$(date +%s)
+            node scripts/comite/smarkets_empate_vivo/registro.mjs reg fotos || echo "registro falló esta vuelta"
+            ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "empate smarkets $(date -u +%FT%H:%M)")
+              for i in 1 2 3; do git push -q origin HEAD:smarkets-empate-vivo-registro && break; git pull -q --rebase origin smarkets-empate-vivo-registro || true; sleep 5; done ) || true
+            ESP=$(( 300 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP
+          done
+          python3 -I scripts/comite/smarkets_empate_vivo/evaluar.py reg || true
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/smarkets-empate-vivo.yml/dispatches -f ref=main || true
