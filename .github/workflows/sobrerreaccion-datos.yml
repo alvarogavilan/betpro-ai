@@ -24,6 +24,7 @@ jobs:
             grep -oiE 'href="[^"]+\.(xlsx|xls)"' page.html | sed 's/href="//I; s/"$//' | while read -r h; do
               case "$h" in http*) echo "$h";; /*) echo "https://www.sportsbookreviewsonline.com$h";; *) echo "$u$h";; esac; done >> links.txt
           done
+          for p in nba/nbaoddsarchives.htm nba-odds-archives/ nhl/nhloddsarchives.htm; do curl -sL -m 60 -A 'Mozilla/5.0 (X11; Linux x86_64)' "$B/$p" | grep -oiE "href=[\"'][^\"']+[\"']" | grep -iE "nba|nhl|odds|xls|archive" | sort -u | head -80; done
           sort -u links.txt > l.txt; wc -l l.txt; cat l.txt
           while read -r u; do f="sbr/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; curl -sfL -m 120 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o "$f" "$u" || { rm -f "$f"; echo "NO $u"; }; done < l.txt
           ls -la sbr | head -300
