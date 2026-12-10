@@ -1,22 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-09 22:55 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 12:56 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 56 | 27 | 28 | 6850 € | +281,50 € | 4,1 % |
-| directo | 52 | 26 | 25 | 6600 € | +438,00 € | 6,6 % |
+| **Total** | 57 | 28 | 28 | 7000 € | +487,00 € | 7,0 % |
+| directo | 53 | 27 | 25 | 6750 € | +643,50 € | 9,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 2 | 0 | 2 | 100 € | −100,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 56 | 27 | 28 | 6850 € | +281,50 € | 4,1 % |
+| 2026-12 | 57 | 28 | 28 | 7000 € | +487,00 € | 7,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10 | directo | FK Radnicki 1923 – Partizan Beograd | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,37 | 150 € | ✅ 1-2 al descanso | +205,50 € |
+| 2026-12-10 | nba | Philadelphia 76ers – Detroit Pistons | Más de 214,5 puntos | 1,87 | 50 € | ⏳  |  |
+| 2026-12-10 | nba | Orlando Magic – Chicago Bulls | Más de 221,5 puntos | 1,87 | 50 € | ⏳  |  |
 | 2026-12-09 | directo | Palermo – Cremonese | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,49 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-09 | directo | El Zamalek – Al Masry | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-09 | directo | Mixco – CSD Municipal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |

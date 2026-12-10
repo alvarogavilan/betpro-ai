@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.37,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.serbia-super-liga",
   "evento": "ls1799206",
@@ -21,5 +21,9 @@
   "importe": 9,
   "cuotaMenos": 2.16,
   "cuotaMenosNeta": 2.14
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 18', 21', 41') · aviso en el min 26",
+ "liquidado": "2026-12-10T12:56:27.151Z",
+ "avisado": "2026-12-10T12:56:27.151Z"
 }
