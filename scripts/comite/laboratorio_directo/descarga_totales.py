@@ -39,15 +39,19 @@ def ts(s):
     except Exception: return None
 
 
+TIPOS = {'totals': 'ft', 'first_half_totals': 'ht', 'second_half_totals': '2h', 'both_teams_to_score': 'btts'}
+
+
 def clase_goles(m):
-    """'ft' (total a 90'), 'ht' (total 1ª parte), 'btts' o None, a partir de sportsMarketType y la pregunta."""
+    """'ft' (total a 90'), 'ht' (total 1ª parte), '2h' (total 2ª parte), 'btts' o None. Por sportsMarketType; la pregunta
+    solo si no hay tipo (fuera: goles por equipo, córners, tarjetas, ambos marcan por partes)."""
     t = (m.get('sportsMarketType') or '').lower(); q = str(m.get('question') or '').lower()
-    medio = re.search(r'1st half|first half|half[- ]?time|\b1h\b|\bht\b', q) or 'first_half' in t or 'half' in t
-    if 'both_teams' in t or 'both teams' in q or 'btts' in q:
-        return None if medio else 'btts'
-    if 'total' in t or re.search(r'\bo/u\b|over/under|total goals|\bover \d', q):
-        if 'spread' in t or 'corner' in q or 'card' in q: return None
-        return 'ht' if medio else 'ft'
+    if t: return TIPOS.get(t)
+    if re.search(r'corner|card|team total|player', q): return None
+    medio = re.search(r'1st half|first half|half[- ]?time|\b1h\b', q)
+    if re.search(r'2nd half|second half|\b2h\b', q): return None
+    if 'both teams' in q or 'btts' in q: return None if medio else 'btts'
+    if re.search(r'\bo/u\b|over/under|total goals', q): return 'ht' if medio else 'ft'
     return None
 
 
@@ -86,10 +90,11 @@ print('series de fútbol', len(SER), flush=True)
 if os.environ.get('SOLO_SONDEO') == '1':
     from collections import Counter
     for serie in [k for k, v in SER.items() if v in ('epl', 'lal', 'ucl')][:3]:
-        js = get(f'{API}/events/keyset?series_id={serie}&closed=true&limit=20&order=startDate&ascending=false')
+        js = get(f'{API}/events/keyset?series_id={serie}&closed=true&limit=100&order=startDate&ascending=false')
         evs = (js or {}).get('events') or []
-        print('serie', serie, SER[serie], 'eventos', len(evs), flush=True)
-        for ev in evs[:6]:
+        print('serie', serie, SER[serie], 'eventos', len(evs), 'tipos', dict(Counter(m.get('sportsMarketType') for e in evs for m in e.get('markets') or [])), flush=True)
+        evs = [e for e in evs if any(clase_goles(m) for m in e.get('markets') or [])]
+        for ev in evs[:4]:
             ms = ev.get('markets') or []
             print('  ', ev.get('id'), ev.get('title'), '| tipos', dict(Counter(m.get('sportsMarketType') for m in ms)), flush=True)
             for m in ms:
