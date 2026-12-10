@@ -1,0 +1,19 @@
+{
+ "t": "2026-12-10T16:06:56.934Z",
+ "fd_modificado": "2026-12-08T12:20:19.000Z",
+ "candidatos": [
+  {
+   "div": "E2",
+   "liga": "League One",
+   "inicio": "2026-12-10T20:00:00.000Z",
+   "local": "Leicester",
+   "visitante": "Sheffield Weds",
+   "lado": "H",
+   "equipo": "Leicester",
+   "b365": 1.7,
+   "lay": 1.66,
+   "vl": 18,
+   "ql": 0.0159
+  }
+ ]
+}
