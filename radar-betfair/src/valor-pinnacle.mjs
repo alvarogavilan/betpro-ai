@@ -3,8 +3,15 @@
 // (football-data, 22 ligas): 215 apuestas, +19,0 %, 5 de 6 años en verde, CLV +4,5 %. Contra Betfair Exchange la misma
 // regla pierde, así que solo vale con Pinnacle.
 // Fuentes: cuotas de Bet365 del fixtures.csv gratuito de football-data y precio de Pinnacle de The Odds API (plan gratuito,
-// región «eu»). Sin clave de The Odds API no hace nada. Cuida los créditos: solo pide las ligas con partidos en 48 h.
+// región «eu»). Cuida los créditos: solo pide las ligas con partidos en 48 h.
+// SIN clave: la referencia pasa a ser el exchange Smarkets (API pública, sin clave): punto medio entre el mejor back y el
+// mejor lay de local/empate/visitante, normalizado. Es «valor contra Smarkets», NO contra Pinnacle: esa referencia no está
+// validada (la prueba contra Betfair Exchange perdió), así que esos picks van SOLO EN PAPEL (no se mandan ni se apuestan;
+// se apuntan y se liquidan con el cierre de football-data para medirlos a ciegas). La comisión del exchange (2 %) no se
+// resta del precio justo: solo afecta a quien apuesta en el exchange; la cuota neta de Smarkets va aparte como dato.
 import { parecido } from './liquidador.mjs';
+import { encaja } from './cierre-smarkets.mjs';
+import { unoXdosProximos, COMISION_SMARKETS } from './smarkets.mjs';
 
 export const REGLA = { umbral: 0.07, cuotaMax: 7 };
 /** football-data (Div) → clave de deporte de The Odds API */
@@ -28,27 +35,46 @@ export function justoPinnacle(ev) {
   const s = 1 / H + 1 / D + 1 / A; return { H: 1 / H / s, D: 1 / D / s, A: 1 / A / s };
 }
 
+/** Precio justo de un exchange: punto medio back/lay de cada resultado, normalizado. Exige back y lay en los tres y un
+ *  hueco back-lay ≤ `huecoMax` (en probabilidad) para no fiarse de libros vacíos. {H, D, A} o null. */
+export function justoExchange(ev, { huecoMax = 0.04 } = {}) {
+  const sm = ev?.sm; if (!sm) return null;
+  const mid = {};
+  for (const k of ['H', 'D', 'A']) {
+    const x = sm[k]; if (!(x?.back > 0 && x?.lay > 0) || x.back < x.lay || x.back - x.lay > huecoMax) return null;
+    mid[k] = (x.back + x.lay) / 2;
+  }
+  const s = mid.H + mid.D + mid.A; return { H: mid.H / s, D: mid.D / s, A: mid.A / s };
+}
+/** Cruce estricto fixture ↔ evento del exchange: los dos nombres encajan y empiezan a ≤ 3 h. */
+export const cruceEstricto = (fx, e, t) => (Math.abs(Date.parse(e.commence_time) - t) <= 3 * 3600e3 ? Math.min(encaja(fx.HomeTeam, e.home_team), encaja(fx.AwayTeam, e.away_team)) : 0);
+const cruceLaxo = (fx, e, t) => (Math.abs(Date.parse(e.commence_time) - t) < 36 * 3600e3 ? Math.min(parecido(fx.HomeTeam, e.home_team), parecido(fx.AwayTeam, e.away_team)) : 0);
+
 /** Ligas del fixtures.csv con partidos en las próximas `horas` (las únicas que se piden a The Odds API). */
 export function ligasConPartidos(fixtures, ahora = Date.now(), horas = 48) {
   return [...new Set(fixtures.filter((f) => SPORT[f.Div] && (() => { const t = cuando(f.Date, f.Time); return t > ahora && t - ahora < horas * 3600e3; })()).map((f) => f.Div))].sort();
 }
 
-/** Picks de valor: fixtures (Bet365) × eventos de The Odds API por liga ({Div: [eventos]}). */
-export function seleccionarValor(fixtures, eventos, { umbral = REGLA.umbral, cuotaMax = REGLA.cuotaMax, ahora = Date.now() } = {}) {
-  const out = [];
+/** Picks de valor: fixtures (Bet365) × eventos por liga ({Div: [eventos]}; «*» = todas las ligas).
+ *  Por defecto contra Pinnacle (The Odds API); con ref 'Smarkets' contra el exchange (cruce estricto de nombres). */
+export function seleccionarValor(fixtures, eventos, { umbral = REGLA.umbral, cuotaMax = REGLA.cuotaMax, ahora = Date.now(), ref = 'Pinnacle' } = {}) {
+  const out = [], exch = ref !== 'Pinnacle', justo = exch ? justoExchange : justoPinnacle, cruce = exch ? cruceEstricto : cruceLaxo;
   for (const fx of fixtures) {
-    const evs = eventos[fx.Div]; if (!evs?.length) continue;
+    if (exch && !SPORT[fx.Div]) continue;   // mismas ligas que la regla validada
+    const evs = eventos[fx.Div] || eventos['*']; if (!evs?.length) continue;
     const t = cuando(fx.Date, fx.Time); if (!(t > ahora)) continue;
     let ev = null, mejor = 0;
-    for (const e of evs) { const s = Math.min(parecido(fx.HomeTeam, e.home_team), parecido(fx.AwayTeam, e.away_team)); if (s > mejor && Math.abs(Date.parse(e.commence_time) - t) < 36 * 3600e3) { mejor = s; ev = e; } }
+    for (const e of evs) { const s = cruce(fx, e, t); if (s > mejor) { mejor = s; ev = e; } }
     if (!ev || mejor < 0.5) continue;
-    const j = justoPinnacle(ev); if (!j) continue;
+    const j = justo(ev); if (!j) continue;
     for (const [lado, col] of [['H', 'B365H'], ['A', 'B365A']]) {
       const q = num(fx[col]); if (!(q > 1) || q > cuotaMax) continue;
       const valor = q * j[lado] - 1;
       if (valor >= umbral) out.push({ fecha: isoDia(t), hora: fx.Time || '', liga: fx.Div, local: fx.HomeTeam, visitante: fx.AwayTeam, lado,
         equipo: lado === 'H' ? fx.HomeTeam : fx.AwayTeam, cuota: q, cuotaMinima: Math.ceil((1 + umbral) / j[lado] * 100) / 100,
-        pJusta: +j[lado].toFixed(4), valor: +valor.toFixed(4), cuotaPinnacle: +(1 / j[lado]).toFixed(2) });
+        pJusta: +j[lado].toFixed(4), valor: +valor.toFixed(4), ref, cuotaRef: +(1 / j[lado]).toFixed(2),
+        ...(exch ? { papel: true, evento: ev.id, ...(ev.sm?.[lado]?.back ? { cuotaSmNeta: +(1 + (1 / ev.sm[lado].back - 1) * (1 - COMISION_SMARKETS)).toFixed(2) } : {}) }
+          : { cuotaPinnacle: +(1 / j[lado]).toFixed(2) }) });
     }
   }
   return out.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
@@ -68,4 +94,15 @@ export async function eventosPinnacle(ligas, key, { fetchFn = globalThis.fetch, 
     } catch (e) { log(`valor ${div}: ${e.message}`); }
   }
   return out;
+}
+
+/** Sin clave: eventos 1X2 de Smarkets de los partidos del fixtures.csv (ligas de la regla, próximas `horas`), en «*». */
+export async function eventosSmarkets(fixtures, { ahora = Date.now(), horas = 48, log = console.log, fetchFn = globalThis.fetch, get = null } = {}) {
+  const fx = fixtures.filter((f) => SPORT[f.Div] && (() => { const t = cuando(f.Date, f.Time); return t > ahora && t - ahora < horas * 3600e3; })());
+  if (!fx.length) { log('valor (Smarkets): ningún partido de las ligas de la regla en 48 h'); return { '*': [] }; }
+  const interesa = (e) => { const [a, b] = String(e.name).split(/\s+vs\.?\s+/i); return fx.some((f) => encaja(f.HomeTeam, a) >= 0.5 && encaja(f.AwayTeam, b) >= 0.5); };
+  const evs = await unoXdosProximos({ fetchFn, horas, ahora, interesa, log, get });
+  const sin = fx.filter((f) => !evs.some((e) => encaja(f.HomeTeam, e.home_team) >= 0.5 && encaja(f.AwayTeam, e.away_team) >= 0.5));
+  log(`valor (Smarkets): ${fx.length} partidos de las ligas de la regla en ${horas} h · ${fx.length - sin.length} cruzados${sin.length ? ` · sin cruzar: ${sin.slice(0, 8).map((f) => `${f.HomeTeam}-${f.AwayTeam}`).join(', ')}` : ''}`);
+  return { '*': evs };
 }

@@ -1,4 +1,4 @@
-name: Prueba fuente ESPN (sin Telegram)
+name: Prueba fuente ESPN y fuentes sin clave (sin Telegram)
 on:
   workflow_dispatch:
 permissions:
@@ -27,3 +27,17 @@ jobs:
           const f = await partidosFutbolEnJuego(); console.log('Fútbol en juego', f.partidos.length, 'ligas con error', f.errores.length); console.log(f.errores.slice(0,4).join('\n'));
           for (const p of f.partidos.slice(0, 8)) console.log(' ', p.nombreLiga, p.local, p.gl + '-' + p.gv, p.visitante, 'parte', p.parte, 'min', p.minuto);
           " --input-type=module
+      - name: Fuentes sin clave en seco (NBA apertura/cierre con ESPN, valor contra Smarkets en papel); sin secretos
+        env:
+          SIN_TELEGRAM: '1'
+        run: |
+          echo '--- NBA apertura (estado vacío)'; node radar-betfair/src/nba-avisos.mjs apertura /tmp/nba-prueba.json
+          node -e "const e=require('/tmp/nba-prueba.json'); for (const a of Object.values(e.aperturas).slice(0,6)) console.log(' ', a.home_team, '-', a.away_team, 'apertura total', a.open_total, a.fuente_total, '· hándicap local', a.open_spread_home, a.fuente_spread)"
+          echo '--- NBA cierre'; node radar-betfair/src/nba-avisos.mjs cierre /tmp/nba-prueba.json
+          node -e "const e=require('/tmp/nba-prueba.json'); console.log(Object.keys(e.cierres).length, 'fotos de cierre'); for (const [k,c] of Object.entries(e.cierres).slice(0,4)) console.log(' ', k, JSON.stringify(c))"
+          mkdir -p hist
+          for s in 2425 2526 2627; do for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+            curl -sfL -m 30 -o "hist/${s}_${d}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "hist/${s}_${d}.csv"
+          done; done
+          echo '--- Picks gratis + valor contra Smarkets (sin clave, papel)'; node radar-betfair/src/picks-gratis.mjs hist /tmp/gratis-prueba.json || true
+          node -e "const e=require('/tmp/gratis-prueba.json'); const v=(e.activos||[]).filter(x=>x.ref); console.log(v.length, 'picks de valor en papel', JSON.stringify(v.slice(0,5)))"

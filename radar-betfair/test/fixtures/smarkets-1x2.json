@@ -1,0 +1,15 @@
+{"events":{"events":[
+ {"id":"45491769","name":"Stoke City vs Queens Park Rangers","start_datetime":"2026-12-06T15:00:00Z","type":"football_match"},
+ {"id":"45491770","name":"Udon Banjan United FC vs Rayong FC","start_datetime":"2026-12-06T08:00:00Z","type":"football_match"}],
+ "pagination":{"next_page":null}},
+"markets":{"markets":[
+ {"event_id":"45491769","id":"184458962","name":"Full-time result","slug":"winner","market_type":{"name":"WINNER_3_WAY"}},
+ {"event_id":"45491769","id":"184458963","name":"Correct score","slug":"correct-score","market_type":{"name":"CORRECT_SCORE"}}]},
+"contracts":{"contracts":[
+ {"contract_type":{"name":"HOME"},"id":"c1","market_id":"184458962","name":"Stoke City","slug":"home"},
+ {"contract_type":{"name":"DRAW"},"id":"c2","market_id":"184458962","name":"Draw","slug":"draw"},
+ {"contract_type":{"name":"AWAY"},"id":"c3","market_id":"184458962","name":"Queens Park Rangers","slug":"away"}]},
+"quotes":{
+ "c1":{"bids":[{"price":4900,"quantity":872800},{"price":1,"quantity":2147483646}],"offers":[{"price":5100,"quantity":1204093},{"price":9999,"quantity":2147483646}]},
+ "c2":{"bids":[{"price":2800,"quantity":858050}],"offers":[{"price":2950,"quantity":1294163}]},
+ "c3":{"bids":[{"price":2150,"quantity":283167}],"offers":[{"price":2300,"quantity":990405}]}}}

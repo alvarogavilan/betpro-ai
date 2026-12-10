@@ -37,3 +37,76 @@ export async function over25Primera(local, visitante, fetchFn = globalThis.fetch
   const cuota = cuotaDe(of.price);
   return { evento: ev.name, cuota, cuotaNeta: neta(cuota), importe: Math.round(of.quantity / 10000), ...menos };
 }
+
+// ---------------------------------------------------------------- 1X2 antes del partido (referencia gratis sin clave)
+// Para el especialista de valor sin clave de The Odds API: precio «justo» del exchange (punto medio entre el mejor back y
+// el mejor lay de local, empate y visitante, normalizado a 100 %). Ritmo: 1 petición por segundo; un 429 se espera de
+// verdad (30 s, 60 s…) y un 403/404 no se insiste ni se esquiva.
+const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
+const trozos = (a, k) => { const o = []; for (let i = 0; i < a.length; i += k) o.push(a.slice(i, i + k)); return o; };
+/** Cliente con ritmo de 1 petición/s y espera ante 429. Devuelve null si no hay respuesta útil. */
+export function clienteSm(fetchFn = globalThis.fetch, { hueco = 1000, espera = (ms) => new Promise((r) => setTimeout(r, ms)), intentos = 3 } = {}) {
+  let ultima = 0; const estado = { peticiones: 0, http: {} };
+  const get = async (u) => {
+    for (let i = 0; i < intentos; i++) {
+      const w = ultima + hueco - Date.now(); if (w > 0) await espera(w); ultima = Date.now(); estado.peticiones++;
+      try {
+        const r = await fetchFn(SM + u, { headers: CAB, signal: AbortSignal.timeout(20000) });
+        if (r.ok) return await r.json();
+        estado.http[r.status] = (estado.http[r.status] || 0) + 1;
+        if (r.status === 400 || r.status === 403 || r.status === 404) return null;
+        if (r.status === 429) { await espera(30000 * (i + 1)); continue; }
+      } catch { estado.http.red = (estado.http.red || 0) + 1; }
+      await espera(1500 * (i + 1));
+    }
+    return null;
+  };
+  get.estado = estado; return get;
+}
+async function paginas(get, ruta, clave, max = 40) {
+  const out = []; let url = ruta;
+  for (let k = 0; k < max && url; k++) {
+    const r = await get(url); if (!r?.[clave]) break;
+    out.push(...r[clave]); url = r.pagination?.next_page ? ruta.split('?')[0] + r.pagination.next_page : null;
+  }
+  return out;
+}
+/** Mercado «Full-time result» (1X2) de una lista de mercados. */
+export const es1x2 = (m) => /^(full[- ]?time result|match odds|1x2)$/i.test(String(m?.name || '').trim()) || m?.market_type?.name === 'WINNER_3_WAY';
+/** Mejor back (oferta más barata) y mejor lay (puja más alta) en probabilidad 0-1. */
+export function mejorLibro(q) {
+  const of = (q?.offers || []).filter((x) => x.price > 1 && x.price < 9999).sort((a, b) => a.price - b.price)[0];
+  const bi = (q?.bids || []).filter((x) => x.price > 1 && x.price < 9999).sort((a, b) => b.price - a.price)[0];
+  return { back: of ? of.price / 10000 : null, lay: bi ? bi.price / 10000 : null, vb: of ? Math.round(of.quantity / 10000) : 0 };
+}
+/** Eventos de Smarkets con 1X2 → formato común {id, home_team, away_team, commence_time, sm: {H, D, A}} (pura). */
+export function eventos1x2(evs, mercados, contratos, cotizaciones) {
+  const m1 = {}; for (const m of mercados) if (es1x2(m) && !m1[m.event_id]) m1[String(m.event_id)] = m;
+  const porM = {}; for (const c of contratos) (porM[String(c.market_id)] ||= []).push(c);
+  const out = [];
+  for (const e of evs) {
+    const m = m1[String(e.id)]; if (!m) continue;
+    const cs = porM[String(m.id)] || [];
+    const tipo = (c) => String(c.contract_type?.name || c.slug || '').toUpperCase();
+    const H = cs.find((c) => tipo(c) === 'HOME'), D = cs.find((c) => tipo(c) === 'DRAW'), A = cs.find((c) => tipo(c) === 'AWAY');
+    const [a, b] = String(e.name || '').split(/\s+vs\.?\s+/i);
+    if (!H || !D || !A || !b) continue;
+    out.push({ id: `sm-${e.id}`, home_team: H.name || a.trim(), away_team: A.name || b.trim(), commence_time: e.start_datetime, mercado: m.id,
+      sm: { H: mejorLibro(cotizaciones[H.id]), D: mejorLibro(cotizaciones[D.id]), A: mejorLibro(cotizaciones[A.id]) } });
+  }
+  return out;
+}
+/** Partidos de fútbol de Smarkets que empiezan en las próximas `horas` con su 1X2. `interesa(e)` filtra antes de pedir
+ *  mercados (así solo se piden los partidos que están en fixtures.csv). */
+export async function unoXdosProximos({ fetchFn = globalThis.fetch, horas = 48, ahora = Date.now(), interesa = () => true, log = console.log, get = null } = {}) {
+  get ||= clienteSm(fetchFn);
+  const evs = (await paginas(get, `/events/?type=football_match&state=upcoming&start_datetime_min=${iso(ahora)}&start_datetime_max=${iso(ahora + horas * 3600e3)}&sort=start_datetime,id&limit=50`, 'events'))
+    .filter((e) => / vs\.? /i.test(e.name || '') && interesa(e));
+  const ms = []; for (const g of trozos(evs.map((e) => e.id), 10)) ms.push(...await paginas(get, `/events/${g.join(',')}/markets/`, 'markets', 5));
+  const mids = [...new Set(ms.filter(es1x2).map((m) => m.id))];
+  const cs = [], qs = {};
+  for (const g of trozos(mids, 40)) { cs.push(...await paginas(get, `/markets/${g.join(',')}/contracts/`, 'contracts', 5)); Object.assign(qs, (await get(`/markets/${g.join(',')}/quotes/`)) || {}); }
+  const out = eventos1x2(evs, ms, cs, qs);
+  log(`Smarkets 1X2: ${evs.length} partidos que interesan · ${out.length} con 1X2 · ${get.estado?.peticiones ?? '?'} peticiones ${JSON.stringify(get.estado?.http || {})}`);
+  return out;
+}

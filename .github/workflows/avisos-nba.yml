@@ -1,12 +1,12 @@
-name: Avisos NBA (The Odds API gratis)
+name: Avisos NBA (ESPN sin clave, o The Odds API si hay clave)
 
 on:
   # 07:20 UTC = 08:20 en España (invierno): resultados de anoche + picks del día (las líneas NBA ya han abierto).
   # GitHub puede no ejecutar los horarios de este repositorio: también se lanza desde fuera (workflow_dispatch).
   schedule:
     - cron: '20 7 * * *'
-    # Foto de cierre para CLV e historial (2 créditos/día más, ~60/mes). Desactivada por defecto; para activarla quita
-    # el «#» de la línea siguiente (23:45 UTC ≈ 15 min antes de los primeros partidos de la noche europea):
+    # Foto de cierre para CLV e historial (23:45 UTC ≈ 15 min antes de los primeros partidos). Sin clave sale de ESPN
+    # (línea actual de DraftKings, gratis); con clave de The Odds API cuesta 2 créditos/día.
     - cron: '45 23 * * *'
   workflow_dispatch:
     inputs:
@@ -15,7 +15,11 @@ on:
         required: false
         default: 'ambos'
       prueba:
-        description: 'Solo comprobar la clave y mandar un Telegram de prueba (si/no). No gasta créditos.'
+        description: 'Solo comprobar la fuente y mandar un Telegram de prueba (si/no). No gasta créditos.'
+        required: false
+        default: 'no'
+      seco:
+        description: 'Prueba en seco (si/no): calcula y enseña en el log lo que mandaría, SIN Telegram, sin libro y sin guardar estado.'
         required: false
         default: 'no'
 
@@ -33,13 +37,15 @@ jobs:
     env:
       THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY || secrets.BETPRO_ODDS_API_KEY_ || vars.BETPRO_ODDS_API_KEY || vars.THE_ODDS_API_KEY || vars.ODDS_API_KEY }}
       DIAG_CLAVES: secreto BETPRO_ODDS_API_KEY=${{ secrets.BETPRO_ODDS_API_KEY != '' }} THE_ODDS_API_KEY=${{ secrets.THE_ODDS_API_KEY != '' }} ODDS_API_KEY=${{ secrets.ODDS_API_KEY != '' }} variable BETPRO_ODDS_API_KEY=${{ vars.BETPRO_ODDS_API_KEY != '' }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      # en seco no se pasa ni el token de Telegram: es imposible mandar nada
+      TELEGRAM_BOT_TOKEN: ${{ inputs.seco != 'si' && (secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN) || '' }}
+      TELEGRAM_CHAT_ID: ${{ inputs.seco != 'si' && (secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID) || '' }}
+      SIN_TELEGRAM: ${{ inputs.seco == 'si' && '1' || '0' }}
       BANCA: ${{ vars.BANCA || '10000' }}
       APUESTA_MIN: ${{ vars.APUESTA_MIN || '100' }}
       APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
       PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
-      REGISTRO: registro
+      REGISTRO: ${{ inputs.seco != 'si' && 'registro' || '' }}
       # Programado a las 23:45 UTC -> cierre; resto de horarios o sin modo -> ambos
       MODO: ${{ inputs.modo || (github.event.schedule == '45 23 * * *' && 'cierre') || 'ambos' }}
     steps:
@@ -60,7 +66,7 @@ jobs:
       - name: Avisos NBA
         run: echo "$DIAG_CLAVES"; node radar-betfair/src/nba-avisos.mjs "$MODO" estado-nba.json
       - name: Guardar estado
-        if: always()
+        if: always() && inputs.seco != 'si'
         uses: actions/cache/save@v4
         with:
           path: estado-nba.json

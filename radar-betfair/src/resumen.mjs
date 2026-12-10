@@ -116,7 +116,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
     for (const p of tenis) l.push(m(bloqueTenis(p, i++, b), p), '');
     if (enPapel) l.push(`⏸️ ${enPapel} ${enPapel > 1 ? 'picks más' : 'pick más'} de especialistas <b>en pausa</b>: no se apuestan, solo se apuntan en papel.`, '');
     if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
-    if (sinClaveNba && nba.length) l.push('🏀 La línea de la NBA es la pública de ESPN: comprueba en Bet365 que la cuota llega al mínimo.', '');
+    if (sinClaveNba && nba.length) l.push('🏀 Línea NBA: la pública de ESPN (DraftKings, apertura y actual; fuente gratis sin clave). Comprueba en Bet365 que la línea y la cuota llegan al mínimo.', '');
     l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
   } else {
     l.push('Hoy <b>no hay apuestas antes del partido</b>: ninguna tiene ventaja suficiente.');
