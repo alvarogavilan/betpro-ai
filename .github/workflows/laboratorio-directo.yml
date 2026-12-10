@@ -1,0 +1,74 @@
+name: Laboratorio en directo · totales/1ª parte/ambos marcan de Polymarket + goles ESPN
+# Descarga SIN filtro de volumen los mercados de goles de fútbol de Polymarket (precio por minuto), en 4 trozos en paralelo,
+# y los une con la cronología de goles de ESPN (espn_poly.py). Sube todo a la release laboratorio-directo; el análisis se hace fuera.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'sondeo | todo | cruce (solo el cruce con ESPN de lo ya subido)'
+        default: 'sondeo'
+      desde:
+        description: 'Partidos desde (AAAA-MM-DD)'
+        default: '2024-01-01'
+      minutos:
+        description: 'Tope de minutos de cada trozo'
+        default: '320'
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  sondeo:
+    if: ${{ inputs.modo == 'sondeo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Sondeo
+        env: { SOLO_SONDEO: '1', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/laboratorio_directo/descarga_totales.py x.jsonl.gz
+  descarga:
+    if: ${{ inputs.modo == 'todo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Descarga del trozo
+        env: { SHARD: '${{ matrix.shard }}', SHARDS: '4', MINUTOS: '${{ inputs.minutos }}', HILOS: '20', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/laboratorio_directo/descarga_totales.py totales_poly_${{ matrix.shard }}.jsonl.gz ${{ inputs.desde }}
+      - name: Subir trozo
+        if: always()
+        run: |
+          ls -la totales_poly_*.jsonl.gz || exit 0
+          gh release view laboratorio-directo -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create laboratorio-directo -R "${{ github.repository }}" --title "Laboratorio en directo (goles)" --notes "Datos del estudio scripts/comite/laboratorio_directo" || true
+          gh release upload laboratorio-directo totales_poly_${{ matrix.shard }}.jsonl.gz -R "${{ github.repository }}" --clobber
+  cruce:
+    needs: [descarga]
+    if: ${{ always() && (inputs.modo == 'todo' || inputs.modo == 'cruce') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Juntar trozos
+        run: |
+          gh release download laboratorio-directo -R "${{ github.repository }}" -p 'totales_poly_*.jsonl.gz'
+          ls -la; cat totales_poly_*.jsonl.gz > totales_poly.jsonl.gz; zcat totales_poly.jsonl.gz | wc -l
+      - name: Cruce con ESPN
+        env: { MINUTOS: '200', PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/empate_vivo_hist/espn_poly.py totales_poly.jsonl.gz espn_totales.jsonl.gz
+      - name: Subir cruce
+        if: always()
+        run: |
+          cp espn_totales.jsonl.gz.mapa.json espn_totales.mapa.json || true
+          gh release upload laboratorio-directo espn_totales.jsonl.gz espn_totales.mapa.json -R "${{ github.repository }}" --clobber
