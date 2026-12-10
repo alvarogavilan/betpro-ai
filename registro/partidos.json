@@ -1,0 +1,30 @@
+{
+"NFL:401873109":{
+"id":"NFL:401873109",
+"liga":"NFL",
+"ko":1796951700.0,
+"home":"NE",
+"away":"MIN",
+"hn":[
+"New England",
+"New England Patriots",
+"Patriots",
+"Patriots"
+],
+"an":[
+"Minnesota",
+"Minnesota Vikings",
+"Vikings",
+"Vikings"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Foxborough",
+"estado":"MA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+}
+}
