@@ -1,0 +1,66 @@
+T20 con resultado normal 14053 · persigue gana 0.5204 · con tiempo 13082
+
+TASAS BASE: % que gana el que bate segundo
+                                condicion     n  persigue  z_vs_50  resto    dif
+                                   todas 14053     0.520     4.83    NaN    NaN
+                        región con rocío  4547     0.543     5.77  0.510  0.033
+                               sin rocío  9506     0.510     1.89  0.543 -0.033
+                       franquicias noche  3284     0.538     4.36  0.515  0.023
+                       franquicias tarde  1071     0.542     2.72  0.519  0.023
+                    noche + región rocío  1614     0.541     3.29  0.518  0.023
+                    tarde + región rocío   606     0.553     2.60  0.519  0.034
+     noche + sin rocío (BBL, CPL, SA20…)  1670     0.535     2.89  0.518  0.017
+                               IPL noche   911     0.535     2.09  0.519  0.015
+                               IPL tarde   284     0.574     2.49  0.519  0.055
+                               PSL noche   268     0.556     1.83  0.520  0.036
+                               BPL noche   255     0.502     0.06  0.521 -0.019
+                   ILT20 (EAU, invierno)   149     0.604     2.54  0.519  0.085
+       región rocío + invierno (oct-mar)  2882     0.544     4.77  0.514  0.030
+                   región rocío + verano  1665     0.540     3.26  0.518  0.022
+         rocío medido: mín − rocío ≤3 °C  8172     0.518     3.32  0.523 -0.005
+rocío medido: mín − rocío ≤3 °C + región  1791     0.548     4.04  0.516  0.031
+                    rocío medido + noche  1420     0.527     2.07  0.520  0.008
+                   humedad ≥75 % + noche   909     0.515     0.90  0.521 -0.006
+         seco: mín − rocío ≥8 °C + noche   583     0.549     2.36  0.519  0.030
+              el del sorteo eligió campo  8337     0.523     4.22  0.516  0.007
+     eligió campo + noche + región rocío  1185     0.538     2.64  0.519  0.020
+                               masculino 10493     0.525     5.22  0.505  0.020
+                                femenino  3560     0.505     0.64  0.525 -0.020
+
+por año (región rocío, noche): fecha    2008    2010    2011    2012    2013    2014  2015    2016    2017    2018     2019    2020    2021     2022   2023     2024     2025     2026
+size   42.000  42.000  46.000  64.000  73.000  30.000  58.0  70.000  68.000  68.000  105.000  62.000  84.000  119.000  168.0  179.000  185.000  151.000
+mean    0.619   0.429   0.478   0.594   0.466   0.567   0.5   0.629   0.412   0.588    0.562   0.629   0.619    0.471    0.5    0.536    0.573    0.563
+carreras 1.ª entrada (media) noche+rocío vs resto: 167.2 147.5
+
+Polymarket cricket: eventos 2189, con mercado ganador 2065, emparejados con cricsheet 1277, coherentes con el resultado 1251
+n con precio al inicio 1165 · persigue gana 0.537 · precio medio del que persigue 0.514 · movimiento −90→0 del que persigue 0.0179 (n 1162)
+por liga:                 n   gana  precio
+liga                            
+cricwbbl       27  0.556   0.537
+cricnpl        27  0.519   0.528
+crichundredw   28  0.643   0.557
+cricetpl       29  0.621   0.520
+cricmlc        31  0.548   0.528
+craus          32  0.688   0.514
+criccpl        33  0.667   0.557
+cricpsl        34  0.618   0.518
+ipl            37  0.459   0.491
+cricipl        72  0.639   0.516
+crict20blast  110  0.500   0.518
+crint         500  0.516   0.500
+cortes 2026-06-17 2026-08-21
+
+=== CRICKET rocío con precio Polymarket: 1 familias, 26 variantes (26 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.7) · aprueban 0 (azar ~0.03) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+ familia                           variante    n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c    z_c  aprueba
+persigue región rocío + invierno → persigue  215 -0.072  133 -0.149 -1.848    0    NaN    NaN   82  0.054  0.446    False
+persigue            región rocío → persigue  397 -0.030  273 -0.024 -0.412   27 -0.276 -1.440   97  0.023  0.218    False
+persigue      rocío medido ≤3 °C → persigue  721 -0.030  322 -0.016 -0.223  227 -0.058 -0.921  172 -0.019 -0.232    False
+persigue           humedad ≥75 % → persigue  488 -0.064  226  0.008  0.088  133 -0.208 -2.729  129 -0.043 -0.496    False
+persigue                   todas → persigue 1165 -0.033  580 -0.022 -0.464  291 -0.055 -0.991  294 -0.033 -0.528    False
+persigue región rocío + invierno → defiende  215 -0.063  133 -0.011 -0.097    0    NaN    NaN   82 -0.146 -1.209    False
+persigue            región rocío → defiende  397 -0.101  273 -0.108 -1.532   27  0.319  1.521   97 -0.198 -1.862    False
+persigue      rocío medido ≤3 °C → defiende  721 -0.120  322 -0.091 -1.443  227 -0.129 -1.736  172 -0.162 -1.937    False
+persigue           humedad ≥75 % → defiende  488 -0.091  226 -0.103 -1.342  133  0.041  0.386  129 -0.207 -2.461    False
+persigue                   todas → defiende 1165 -0.131  580 -0.103 -2.209  291 -0.130 -2.040  294 -0.187 -2.984    False

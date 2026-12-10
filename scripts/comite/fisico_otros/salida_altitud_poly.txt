@@ -1,0 +1,25 @@
+eventos de fútbol 6866 {'arg': 1091, 'bol1': 301, 'bra': 854, 'chi1': 356, 'col1': 582, 'con': 10, 'ecu1': 260, 'lib': 308, 'mex': 742, 'mls': 1144, 'par1': 95, 'per1': 408, 'sud': 307, 'uru1': 238, 'ven1': 170}
+con precio local 3708 · empate 3236 · más 2,5 2609
+comprobación local primero: gana local 0.462 gana visitante 0.282
+altura desconocida (local) por liga: {'bol1': 49, 'col1': 9, 'ecu1': 15, 'per1': 172} · ejemplos {'CD Los Chankas': 23, 'CA Grau': 23, 'CD San Antonio Bulo Bulo': 22, 'CD Comerciantes Unidos': 22, 'CS Cristal': 21, 'ADC Juan Pablo II College': 21, 'CD Moquegua': 21, 'AD Tarma': 21, 'Sport Boys Association': 20, 'Club ABB': 17, 'Leones Futbol Club': 15, 'CDPJuniorFC': 9, 'CDOriente Petrolero': 6, 'CDT RealOruro': 4}
+cortes 2026-07-30 2026-10-07
+
+TASAS BASE (real vs precio medio −60 min):
+                                            variante   n  local  impl_local  empate  impl_empate  visit  impl_visit  mas25  impl_mas25
+              Andes+Conmebol local ≥1500 m más alto 333  0.526       0.518   0.250        0.258  0.260       0.235  0.436       0.477
+              Andes+Conmebol local ≥2000 m más alto 277  0.554       0.524   0.227        0.255  0.257       0.229  0.455       0.484
+              Andes+Conmebol local ≥2500 m más alto 184  0.604       0.521   0.160        0.252  0.265       0.240  0.531       0.505
+              Andes+Conmebol local ≥3000 m más alto  79  0.660       0.560   0.211        0.253  0.195       0.219  0.538       0.535
+local ≥2500 m vs visitante <1000 m (Andes+Conmebol) 266  0.560       0.521   0.214        0.257  0.246       0.232  0.463       0.483
+            Libertadores/Sudamericana local ≥2500 m 112  0.424       0.474   0.316        0.262  0.237       0.263  0.415       0.459
+                             Ecuador Quito vs costa  53  0.643       0.571   0.111        0.251  0.222       0.176  0.600       0.470
+                 Colombia/Perú local ≥2500 vs <1000  74  0.500       0.482   0.147        0.279  0.357       0.244  0.400       0.487
+                     Liga MX local ≥1500 m más alto  95  0.551       0.571   0.289        0.221  0.151       0.212  0.561       0.575
+    Andes visitante de altura (≥2000 m) en el llano 286  0.484       0.520   0.288        0.251  0.261       0.233  0.400       0.496
+
+=== ALTITUD con precio Polymarket: 3 familias, 38 variantes (29 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.7) · aprueban 0 (azar ~0.04) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+Empty DataFrame
+Columns: [familia, variante, n, roi, n_e, roi_e, z_e, n_l, roi_l, z_l, n_c, roi_c, z_c, aprueba]
+Index: []
