@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-uefa.europa-401915485",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-10T21:41:43.006Z",
+ "inicio": "2026-12-10T21:41:43.006Z",
+ "partido": "Lyon – Union St.-Gilloise",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 82)",
+ "cuota": 1.59,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa",
+  "evento": "401915485",
+  "dia": "2026-12-10",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
