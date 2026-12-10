@@ -168,7 +168,7 @@ export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (cuotaReal(
 
 // ------------------------------------------------------------------ mensajes
 export function textoResultado(r) {
-  const cab = r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)';
+  const cab = (r.papel ? '📝 <i>En papel (especialista en pausa, no se apostó)</i>\n' : '') + (r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)');
   return `${cab} · ${ICONO[r.tipo] || r.tipo}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
     `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}`;
@@ -182,23 +182,24 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
   for (const r of [...recs].sort((a, b) => orden[a.estado] - orden[b.estado] || String(a.inicio).localeCompare(String(b.inicio)))) {
     const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
-    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${Math.round(r.importe)} €` +
+    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${r.papel ? '📝 en papel' : `${Math.round(r.importe)} €`}` +
       (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`));
   }
-  const cer = recs.filter((r) => r.estado !== 'pendiente'), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
+  const cer = recs.filter((r) => r.estado !== 'pendiente' && !r.papel), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
   const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
+  const pend = recs.filter((r) => r.estado === 'pendiente' && !r.papel).length;
   if (recs.length) {
-    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${recs.length - cer.length ? ` · ${recs.length - cer.length} pendientes` : ''}`);
+    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${pend ? ` · ${pend} pendientes` : ''}${recs.length - cer.length - pend ? ` · ${recs.length - cer.length - pend} en papel` : ''}`);
     l.push(`<b>Balance del día:</b> ${eu(bal)}${ap ? ` sobre ${Math.round(ap).toLocaleString('es-ES')} € apostados (${(100 * bal / ap).toFixed(1).replace('.', ',')} %)` : ''}`);
     const porTipo = {}; for (const r of cer) { const k = r.tipo; porTipo[k] = (porTipo[k] || 0) + beneficio(r); }
     if (Object.keys(porTipo).length > 1) l.push(`Por tipo: ${Object.entries(porTipo).map(([k, v]) => `${ICONO[k] || k} ${eu(v)}`).join(' · ')}`);
   }
-  const cm = mes.filter((r) => r.estado !== 'pendiente');
+  const cm = mes.filter((r) => r.estado !== 'pendiente' && !r.papel);
   if (cm.length) {
     const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => r.estado === 'ganada').length;
     l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas${am ? ` · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %` : ''}`);
   }
-  const ct = total.filter((r) => r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula');
+  const ct = total.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula') && !r.papel);
   if (ct.length > cm.length) {
     const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => r.estado === 'ganada').length;
     l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
@@ -212,7 +213,7 @@ const md = (x) => String(x ?? '').replace(/\|/g, '/').replace(/[\r\n]+/g, ' ');
 const eur = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(2).replace('.', ',')} €`;
 /** Tabla con todos los picks enviados y su resultado, el balance por tipo y por mes. Sirve de prueba pública y comprobable. */
 export function libroMd(recs, ahora = new Date()) {
-  const cer = recs.filter((r) => ['ganada', 'perdida', 'nula'].includes(r.estado));
+  const cer = recs.filter((r) => ['ganada', 'perdida', 'nula'].includes(r.estado) && !r.papel);
   const tot = (xs) => { const b = xs.reduce((s, r) => s + beneficio(r), 0), a = xs.reduce((s, r) => s + r.importe, 0), g = xs.filter((r) => r.estado === 'ganada').length;
     return `${xs.length} | ${g} | ${xs.filter((r) => r.estado === 'perdida').length} | ${Math.round(a)} € | ${eur(b)} | ${a ? (100 * b / a).toFixed(1).replace('.', ',') : '0'} %`; };
   const l = ['# Libro de picks', '', `Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: ${ahora.toISOString().slice(0, 16).replace('T', ' ')} UTC.`, '',

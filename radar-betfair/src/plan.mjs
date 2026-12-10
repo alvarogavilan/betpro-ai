@@ -48,12 +48,19 @@ export const factorArbitro = (estrategia, valor, cuota, env = process.env) => {
   const j = juicio(ARB[estrategia] || estrategia, valor, cuota); if (!j || !j.nivel) return 1;
   return j.nivel === 2 ? Number(env.DOBLE_X || 4) : Number(env.ESTRELLA_X || 1.5);
 };
+/** Vigilante de la cartera (vigilante.mjs): multiplicador por especialista según sus resultados reales.
+ *  {ESTRATEGIA: {decision, factor}}: 'reducir' → ×0,5 · 'pausar' → 0 (solo en papel) · resto ×1. Vacío = todo normal. */
+export const SALUD = {};
+export function fijarSalud(s = {}) { for (const k of Object.keys(SALUD)) delete SALUD[k]; Object.assign(SALUD, s); }
+export const factorSalud = (estrategia) => { const f = SALUD[estrategia]?.factor; return Number.isFinite(f) && f >= 0 ? f : 1; };
+export const enPausa = (estrategia) => SALUD[estrategia]?.decision === 'pausar';
+const conSalud = (x, est, h) => { const k = factorSalud(est); return k === 1 ? x : k === 0 ? 0 : h ? Math.max(5, Math.round((x * k) / 5) * 5) : Math.max(0.5, Math.round(x * k * 2) / 2); };
 export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {
   const x = conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h), k = factorArbitro(estrategia, valor, cuota);
-  return k === 1 ? x : h ? Math.round((x * k) / 5) * 5 : Math.round(x * k * 2) / 2;
+  return conSalud(k === 1 ? x : h ? Math.round((x * k) / 5) * 5 : Math.round(x * k * 2) / 2, estrategia, h);
 }
 /** Importe del directo de la 1ª parte (base 3 € con banca 400). */
-export function stakeDirecto(b = banca(), h = horquilla()) { return conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h); }
+export function stakeDirecto(b = banca(), h = horquilla()) { return conSalud(conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h), 'P1T_2GOLES', h); }
 /** Banca mínima recomendada para la horquilla (ruina < 2 % en 16 meses según banca_grande.py: 5.000 € para 50-100 €). */
 export function bancaMinima(h = horquilla()) { return h ? Math.round(h[1] * 50 / 500) * 500 : null; }
 export const eur = (x) => `${Number.isInteger(x) ? x : x.toFixed(2).replace('.', ',')} €`;

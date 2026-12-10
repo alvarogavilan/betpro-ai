@@ -11,7 +11,8 @@ import { partidosLS, mismoPartido, JUVENIL } from './livescore.mjs';
 import { over25Primera } from './smarkets.mjs';
 import { anotar, deDirecto, sincronizar } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
-import { DIRECTO_1T, stakeDirecto, eur } from './plan.mjs';
+import { DIRECTO_1T, stakeDirecto, eur, enPausa } from './plan.mjs';
+import { cargarSalud } from './vigilante.mjs';
 import { fichaDirecto, tablaDirecto } from './ficha.mjs';
 import { enviarTelegram, credenciales } from './envio.mjs';
 
@@ -114,7 +115,8 @@ export const cuotaBetfair = (q) => Math.ceil((1 + (q - 1) / (1 - COMISION_BETFAI
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
   const bajo = p.smarkets?.cuota && p.smarkets.cuota < q;
-  return (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(p.smarkets.cuota)} y hace falta ≥ ${c2(q)}. A ${c2(p.smarkets.cuota)} pierde dinero aunque a veces salga.\n` : '') +
+  return (enPausa('P1T_2GOLES') ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b>. El vigilante ha visto que este método pierde con los resultados reales; se sigue midiendo y vuelve solo cuando mejore.\n' : '') +
+    (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(p.smarkets.cuota)} y hace falta ≥ ${c2(q)}. A ${c2(p.smarkets.cuota)} pierde dinero aunque a veces salga.\n` : '') +
     `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra solo si paga <b>≥ ${c2(q)}</b> · Importe <b>${eur(stakeDirecto(b))}</b>\n` +
@@ -146,6 +148,7 @@ async function main() {
     if (REG && process.env.SIN_TELEGRAM !== '1' && Date.now() - ultimoLiq > 10 * 60000) {
       ultimoLiq = Date.now();
       try { await liquidar(REG); } catch (e) { console.log(`liquidador: ${e.message}`); }
+      cargarSalud(REG);
       try { const v = aprenderDeResultados(picksDirecto(REG)); console.log(`aprendido de los picks reales (Δlogit por liga): ${JSON.stringify(v)}`); } catch (e) { console.log(`aprendizaje: ${e.message}`); }
     }
     const { partidos, errores } = await partidosFutbolEnJuego(globalThis.fetch, ligasVigiladas());
@@ -166,7 +169,7 @@ async function main() {
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
         env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
-        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b)]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
+        if (REG && process.env.SIN_TELEGRAM !== '1') { const r = deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b); anotar(REG, [enPausa('P1T_2GOLES') ? { ...r, papel: true, importe: 0 } : r]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }
