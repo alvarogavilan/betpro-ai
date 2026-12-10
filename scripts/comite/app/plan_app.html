@@ -619,7 +619,8 @@ Cuota mínima 1,87 · Importe 100 €
   var rango = function(p){ return (p.estado === 'pendiente' ? 0 : 1e13) + (Date.parse(p.liq || p.enviado || 0) || 0); };
   function meter(lista, fuente, t){
     var cambio = false;
-    (lista || []).forEach(function(p){ if (!p || !p.id || !p.dia) return; var o = PK[p.id]; if (!o || rango(p) > rango(o)){ PK[p.id] = p; cambio = true; } });
+    (lista || []).forEach(function(p){ if (!p || !p.id || !p.dia || p.papel) return;   // las de papel no son apuestas tuyas: no salen en el Diario
+    var o = PK[p.id]; if (!o || rango(p) > rango(o)){ PK[p.id] = p; cambio = true; } });
     if (t && (!ACT.t || Date.parse(t) >= Date.parse(ACT.t))){ ACT = {t: t, fuente: fuente}; cambio = true; }
     if (cambio) pintarDiario();
   }
