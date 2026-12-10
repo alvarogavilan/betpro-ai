@@ -21,6 +21,9 @@ import modelo_goles as MG  # noqa: E402
 
 TOT, ESP, MOD, BASE, EMP = sys.argv[1:6]
 SAL = sys.argv[6] if len(sys.argv) > 6 else None
+OPS = sys.argv[7] if len(sys.argv) > 7 else None   # operaciones reales (descarga_trades.py)
+PRECIO = os.environ.get('PRECIO', 'ops' if OPS else 'envolvente')   # ops | envolvente | ultimo
+VENT_OP = float(os.environ.get('VENT_OP', '2'))   # la operación tiene que ser de los VENT_OP min anteriores a la foto
 VIEJO = float(os.environ.get('VIEJO', '1')); VENTANA_GOL = float(os.environ.get('VENTANA_GOL', '3'))
 coste = lambda p: p + 0.01 + 0.05 * p * (1 - p)
 TOP = {'eng.1', 'esp.1', 'ger.1', 'ita.1', 'fra.1', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf'}
@@ -57,6 +60,28 @@ for l in gzip.open(EMP, 'rt'):
         if k < 0 or s[k][0] < -65: continue
         pr[(m['tipo'], m.get('grupo') or m.get('pregunta'))] = s[k][1]
     ml_poly[datetime.fromtimestamp(ev['inicio'], timezone.utc).strftime('%Y%m%d')].append((ev['inicio'], ev['titulo'], pr))
+ops = {}
+if OPS:
+    for l in gzip.open(OPS, 'rt'):
+        e = json.loads(l)
+        for m in e['mercados']:
+            d = {}
+            for lado in 'ou':
+                v = [x for x in m['ops'] if x[1] == lado and x[3] >= 1]   # al menos 1 acción
+                d[lado] = ([x[0] for x in v], [x[2] for x in v])
+            ops[str(m['id'])] = d
+    print('operaciones reales: mercados', len(ops), flush=True)
+
+
+def precio_op(mid, lado, t):
+    """precio de la última operación real que COMPRÓ ese lado en (t − VENT_OP, t]; None si no hubo."""
+    d = ops.get(str(mid))
+    if not d: return None
+    ts_, ps = d[lado]; k = bisect.bisect_right(ts_, t) - 1
+    if k < 0 or ts_[k] <= t - VENT_OP: return None
+    return ps[k]
+
+
 print('previas: football-data', len(pre_fd), '· ESPN casados', len(esp), flush=True)
 
 
@@ -196,6 +221,11 @@ for linea in gzip.open(TOT, 'rt'):
             p = precio(m, t)
             if p is None or not 0.03 <= p <= 0.97: continue
             pmin, pmax = envolvente(m, t)
+            if PRECIO == 'ops':
+                qo, qu = precio_op(m['id'], 'o', t), precio_op(m['id'], 'u', t)
+                pmax = qo if qo is not None else -1.0     # precio de COMPRA de Más (−1: no hubo operación)
+                pmin = 1 - qu if qu is not None else 2.0  # 1 − precio de compra de Menos (2: no hubo)
+            elif PRECIO == 'ultimo': pmin = pmax = p
             clave = 'btts' if clase == 'btts' else f'{clase}{L}'
             ya_g = (h + a) if clase == 'ft' else (h1 + a1) if clase == 'ht' else (h - h1 + a - a1) if clase == '2h' else None
             if clase != 'btts' and ya_g > L: continue   # ya resuelto
@@ -222,7 +252,7 @@ fmt = lambda s: f'n {s[0]:5d} ROI {100*s[1]:+6.1f}% z {s[2]:+5.2f}'
 
 # ---------------------------------------------------------------- sesgo por estado (precio vs modelo vs real)
 print('\n=== SESGO por mercado × ventana × goles: precio medio, justo A (con previa), justo B (sin previa), real (una foto por partido) ===')
-print('  ROI «conservador»: comprar Más al máximo de los minutos t−2..t y Menos a 1 − el mínimo')
+print('  ROI «conservador» (columna de la derecha): con el precio de las familias (operación real si hay fichero de operaciones; si no, envolvente)')
 VIVO = lambda f: f[18] >= 3 and f[19] <= 5   # «vivo»: ≥ 3 cambios de precio en los 15 min previos y el último hace ≤ 5 min
 print('  (solo fotos con mercado VIVO: ≥ 3 cambios de precio en los 15 min previos y el último hace ≤ 5 min)')
 print('  fotos vivas', sum(1 for f in fotos if VIVO(f)), 'de', len(fotos))
@@ -239,7 +269,8 @@ for k in sorted(grupo, key=lambda k: (k[0], k[1], k[2], str(k[3]))):
     v = grupo[k]
     if len(v) < 150: continue
     va = [f for f in v if f[14] is not None]
-    ro = estad([(f[13] - coste(f[21])) / coste(f[21]) for f in v]); ru = estad([((1 - f[13]) - coste(1 - f[20])) / coste(1 - f[20]) for f in v])
+    ro = estad([(f[13] - coste(f[21])) / coste(f[21]) for f in v if 0.03 <= f[21] <= 0.97])
+    ru = estad([((1 - f[13]) - coste(1 - f[20])) / coste(1 - f[20]) for f in v if 0.03 <= 1 - f[20] <= 0.97])
     r0 = estad([(f[13] - coste(f[12])) / coste(f[12]) for f in v])
     print(f'  {k[0]}{k[1]:<4} min {k[2]:2d}-{k[2]+4:<2d} goles {str(k[3]):4s} n {len(v):5d} precio {statistics.mean(f[12] for f in v):.3f} '
           f'A {statistics.mean(f[14] for f in va) if va else float("nan"):.3f} B {statistics.mean([f[15] for f in v if f[15] is not None] or [float("nan")]):.3f} '
@@ -280,7 +311,8 @@ for k, d in fam.items():
     res.append(dict(k=k, tr=tr, ch=ch, bl=bl, todo=estad(r), pasa=pasa, aprueba=pasa and bl[1] > 0 and bl[2] > 1.65 and bl[0] >= 80 and bl[1] <= 0.30,
                     sosp=pasa and bl[1] > 0.30 and bl[2] > 1.65 and bl[0] >= 80, filas=v))
 nf = len(res); cand = [x for x in res if x['pasa']]; apr = [x for x in res if x['aprueba']]
-print('\n  Precio de las familias: CONSERVADOR (comprar «Más» al máximo de los minutos t−2..t; «Menos» a 1 − el mínimo).')
+print('\n  Precio de las familias:', {'ops': f'OPERACIÓN REAL: precio de la última compra (taker) de ese lado en los {VENT_OP:.0f} min anteriores a la foto',
+      'envolvente': 'CONSERVADOR (comprar «Más» al máximo de los minutos t−2..t; «Menos» a 1 − el mínimo)', 'ultimo': 'ÚLTIMO precio de la serie'}[PRECIO])
 print(f'\n=== FAMILIAS (n ≥ 320 partidos) === {nf} · pasan ENTRENO+ELEGIR {len(cand)} (por azar ~{nf*0.1587**2:.1f}) · APRUEBAN {len(apr)} '
       f'(por azar ~{nf*0.1587**2*0.05:.2f}) · sospechosas (ROI ciego > 30 %) {sum(x["sosp"] for x in res)}')
 print('  (las familias se solapan mucho —filtros y ventanas anidados—: el «por azar» supone independencia y es una cota burda)')

@@ -18,7 +18,7 @@ import { leer } from './registro.mjs';
 /** Ventaja esperada de cada especialista (ROI por unidad) según el estudio: «ventaja encogida» (bayesiana, con penalización
  *  por búsqueda múltiple) de scripts/comite/calculo_total/resultados.json, que es la que usó el reparto de la cartera.
  *  NFL_VIENTO no está en ese estudio: hipótesis nula 0. */
-export const ROI_ESPERADO = { P1T_2GOLES: 0.0211, NBA2_K2: 0.0093, TENIS_ATP: 0.0149, GRATIS_EMPATE: 0.0022, ESPORTS: 0.01, NFL_VIENTO: 0 };
+export const ROI_ESPERADO = { P1T_2GOLES: 0.0211, NBA2_K2: 0.0093, TENIS_ATP: 0.0149, GRATIS_EMPATE: 0.0022, ESPORTS: 0.01, NFL_VIENTO: 0, LAB_SIN_GOLES: 0.05, LAB_HT_SIN_GOL: 0.05 };
 
 // ------------------------------------------------------------------ umbrales (cambiar aquí)
 /** REDUCIR (importe a la mitad): rinde claramente por debajo de lo que prometía el estudio… */
@@ -40,7 +40,7 @@ export const FACTOR = { normal: 1, subir: 1, reducir: 0.5, pausar: 0 };
 /** Especialista de un pick: campo «especialista» si lo trae; si no, por el tipo de ficha del libro. */
 export const POR_TIPO = { directo: 'P1T_2GOLES', nba: 'NBA2_K2', tenis: 'TENIS_ATP', empate: 'GRATIS_EMPATE', valor: 'GRATIS_EMPATE', esports: 'ESPORTS', nfl: 'NFL_VIENTO' };
 export const especialistaDe = (r) => r?.especialista || POR_TIPO[r?.tipo] || null;
-export const CORTO = { P1T_2GOLES: 'P1T', NBA2_K2: 'NBA', TENIS_ATP: 'Tenis', GRATIS_EMPATE: 'Empates', ESPORTS: 'Esports', NFL_VIENTO: 'NFL' };
+export const CORTO = { P1T_2GOLES: 'P1T', NBA2_K2: 'NBA', TENIS_ATP: 'Tenis', GRATIS_EMPATE: 'Empates', ESPORTS: 'Esports', NFL_VIENTO: 'NFL', LAB_SIN_GOLES: 'Lab sin goles', LAB_HT_SIN_GOL: 'Lab 1T sin gol' };
 /** CLV de un pick: el de Smarkets (mismo contrato) si lo hay; si no, el de Pinnacle de los empates. */
 export const clvDe = (r) => (Number.isFinite(r?.clv_sm) ? r.clv_sm : Number.isFinite(r?.clv) ? r.clv : null);
 
