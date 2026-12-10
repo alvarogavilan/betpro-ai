@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.59,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.egypt-premier-league",
   "evento": "ls1857564",
@@ -21,5 +21,9 @@
   "importe": 54,
   "cuotaMenos": 1.73,
   "cuotaMenosNeta": 1.72
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 11', 15') · aviso en el min 26",
+ "liquidado": "2026-12-10T19:05:20.513Z",
+ "avisado": "2026-12-10T19:05:20.513Z"
 }

@@ -1,23 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 18:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 19:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 59 | 29 | 29 | 7300 € | +512,50 € | 7,0 % |
-| directo | 55 | 28 | 26 | 7050 € | +669,00 € | 9,5 % |
+| **Total** | 60 | 29 | 30 | 7450 € | +362,50 € | 4,9 % |
+| directo | 56 | 28 | 27 | 7200 € | +519,00 € | 7,2 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 2 | 0 | 2 | 100 € | −100,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 59 | 29 | 29 | 7300 € | +512,50 € | 7,0 % |
+| 2026-12 | 60 | 29 | 30 | 7450 € | +362,50 € | 4,9 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-10 | directo | Ghazl Al Mehalla – Al Ahly | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ⏳  |  |
+| 2026-12-10 | directo | Ghazl Al Mehalla – Al Ahly | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-10 | directo | Hapoel Be'er – Juventus | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,17 | 150 € | ✅ 0-3 al descanso | +175,50 € |
 | 2026-12-10 | directo | Kairat Almaty – Universitatea Craiova | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 2,05 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-10 | directo | FK Radnicki 1923 – Partizan Beograd | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,37 | 150 € | ✅ 1-2 al descanso | +205,50 € |
