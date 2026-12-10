@@ -1,0 +1,42 @@
+name: Físico otros deportes (cricket rocío, altitud, calor, viajes)
+# Descarga datos para scripts/comite/fisico_otros y los sube a la release biblioteca-datos (fisico_otros__*). Solo datos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/fisico-otros]
+    paths: [.github/workflows/fisico-otros.yml]
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/fisico_otros
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas
+      - name: cricsheet (release) y football-data new
+        run: |
+          mkdir -p d/cric d/fdnew
+          gh release download biblioteca-datos -R ${{ github.repository }} -p 'cricket__cricsheet_all_json.zip' -D d/cric
+          python3 -I scripts/comite/fisico_otros/cricket_datos.py d/cric/cricket__cricsheet_all_json.zip d/t20.csv
+          for l in BRA MEX USA ARG; do curl -sfL -m 60 -o d/fdnew/$l.csv https://www.football-data.co.uk/new/$l.csv || curl -sfL -m 60 -o d/fdnew/$l.csv https://football-data.co.uk/new/$l.csv; done
+          ls -la d/fdnew
+      - name: Polymarket cricket y fútbol latino
+        run: python3 -I scripts/comite/fisico_otros/poly_fisico.py d/poly_fisico.jsonl.gz
+      - name: Tiempo (NASA POWER)
+        if: always()
+        run: python3 -I scripts/comite/fisico_otros/tiempo_fisico.py d/t20.csv d/fdnew d/tiempo_fisico.json.gz
+      - name: Subir a la release
+        if: always()
+        run: |
+          for f in poly_fisico.jsonl.gz tiempo_fisico.json.gz; do
+            test -s d/$f && cp d/$f fisico_otros__$f && gh release upload biblioteca-datos fisico_otros__$f -R "${{ github.repository }}" --clobber && echo "subido $f"
+          done
