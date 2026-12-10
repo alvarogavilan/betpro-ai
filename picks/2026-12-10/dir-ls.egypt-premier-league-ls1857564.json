@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.egypt-premier-league-ls1857564",
+ "tipo": "directo",
+ "enviado": "2026-12-10T18:26:16.251Z",
+ "inicio": "2026-12-10T18:26:16.251Z",
+ "partido": "Ghazl Al Mehalla – Al Ahly",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.59,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.egypt-premier-league",
+  "evento": "ls1857564",
+  "dia": "2026-12-10",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Ghazl Al-Mehalla vs Al Ahly",
+  "cuota": 2.2,
+  "cuotaNeta": 2.18,
+  "importe": 54,
+  "cuotaMenos": 1.73,
+  "cuotaMenosNeta": 1.72
+ }
+}
