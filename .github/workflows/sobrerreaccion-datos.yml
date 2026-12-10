@@ -1,5 +1,5 @@
-# Descarga el archivo de cuotas de sportsbookreviewsonline (NBA, NHL, NFL, NCAAF, MLB, NCAAB) y lo sube a la release
-# biblioteca-datos como sbr__todos.zip (para el comité de sobrerreacción, scripts/comite/sobrerreaccion).
+# Descarga las páginas de temporada del archivo de cuotas de sportsbookreviewsonline (NBA, NHL, NFL, NCAAF; tablas HTML)
+# y las sube a la release biblioteca-datos como sbr__html.zip (comité de sobrerreacción, scripts/comite/sobrerreaccion).
 name: sobrerreaccion-datos
 on:
   workflow_dispatch:
@@ -14,21 +14,15 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Descargar SBR
+      - name: Descargar páginas de temporada
         run: |
-          mkdir -p sbr; B=https://www.sportsbookreviewsonline.com/scoresoddsarchives
-          for p in nba/nbaoddsarchives.htm nhl/nhloddsarchives.htm nfl/nfloddsarchives.htm ncaafootball/ncaafootballoddsarchives.htm \
-                   mlb/mlboddsarchives.htm ncaabasketball/ncaabasketballoddsarchives.htm \
-                   nba-odds-archives/ nhl-odds-archives/ nfl-odds-archives/ ncaa-football-odds-archives/ mlb-odds-archives/ ncaa-basketball-odds-archives/; do
-            u="$B/$p"; curl -sL -m 60 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o page.html -w "$u %{http_code} %{size_download}\n" "$u" || true
-            grep -oiE 'href="[^"]+\.(xlsx|xls)"' page.html | sed 's/href="//I; s/"$//' | while read -r h; do
-              case "$h" in http*) echo "$h";; /*) echo "https://www.sportsbookreviewsonline.com$h";; *) echo "$u$h";; esac; done >> links.txt
+          mkdir -p sbr_html; S=https://www.sportsbookreviewsonline.com; B=$S/scoresoddsarchives; A='Mozilla/5.0 (X11; Linux x86_64)'
+          for p in nba/nbaoddsarchives.htm nhl/nhloddsarchives.htm nfl/nfloddsarchives.htm ncaafootball/ncaafootballoddsarchives.htm; do
+            curl -sL -m 60 -A "$A" "$B/$p" | grep -oiE 'href="/scoresoddsarchives/[a-z-]+-odds-[0-9-]+"' | sed 's/href="//; s/"$//' >> paginas.txt
           done
-          for p in nba/nbaoddsarchives.htm nba-odds-archives/ nhl/nhloddsarchives.htm; do curl -sL -m 60 -A 'Mozilla/5.0 (X11; Linux x86_64)' "$B/$p" | grep -oiE "href=[\"'][^\"']+[\"']" | grep -iE "nba|nhl|odds|xls|archive" | sort -u | head -80; done
-          sort -u links.txt > l.txt; wc -l l.txt; cat l.txt
-          while read -r u; do f="sbr/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; curl -sfL -m 120 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o "$f" "$u" || { rm -f "$f"; echo "NO $u"; }; done < l.txt
-          ls -la sbr | head -300
+          sort -u paginas.txt > p.txt; wc -l p.txt; cat p.txt
+          while read -r u; do f="sbr_html/$(basename "$u").html"; curl -sfL -m 120 -A "$A" -o "$f" "$S$u" && echo "ok $u $(wc -c < "$f")" || { rm -f "$f"; echo "NO $u"; }; sleep 1; done < p.txt
       - name: Subir a la release
         run: |
-          zip -qr sbr__todos.zip sbr; ls -la sbr__todos.zip
-          gh release upload biblioteca-datos sbr__todos.zip -R "${{ github.repository }}" --clobber
+          zip -qr sbr__html.zip sbr_html; ls -la sbr__html.zip
+          gh release upload biblioteca-datos sbr__html.zip -R "${{ github.repository }}" --clobber
