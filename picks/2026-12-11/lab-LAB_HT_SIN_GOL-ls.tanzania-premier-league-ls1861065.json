@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.tanzania-premier-league-ls1861065",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T11:30:02.045Z",
+ "inicio": "2026-12-11T11:30:02.045Z",
+ "partido": "Pamba SC – Kagera Sugar",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.tanzania-premier-league",
+  "evento": "ls1861065",
+  "dia": "2026-12-11",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
