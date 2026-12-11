@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 3871,
+  "eventos": 3887,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3087,
+  "eventos": 3102,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "tennis_match": {
-  "eventos": 1339,
+  "eventos": 1348,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "horse_racing_race": {
-  "eventos": 1957,
+  "eventos": 1968,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "ice_hockey_match": {
-  "eventos": 215,
+  "eventos": 222,
   "registrado": true,
-  "ultimo": "2026-12-11T15:37:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "basketball_match": {
-  "eventos": 1104,
+  "eventos": 1106,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "football_match": {
-  "eventos": 882,
+  "eventos": 888,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "cricket_match": {
   "eventos": 286,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 203,
+  "eventos": 207,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -60,9 +60,9 @@
   "ultimo": "2026-12-11T13:56:54Z"
  },
  "snooker_match": {
-  "eventos": 313,
+  "eventos": 317,
   "registrado": true,
-  "ultimo": "2026-12-11T15:57:14Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "volleyball_match": {
   "eventos": 151,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-10T23:26:32Z"
  },
  "handball_match": {
-  "eventos": 143,
+  "eventos": 148,
   "registrado": true,
-  "ultimo": "2026-12-11T12:56:54Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "current_affairs": {
   "eventos": 13,
@@ -85,9 +85,9 @@
   "ultimo": "2026-12-10T19:56:21Z"
  },
  "boxing_match": {
-  "eventos": 17,
+  "eventos": 18,
   "registrado": true,
-  "ultimo": "2026-12-10T23:06:32Z"
+  "ultimo": "2026-12-11T16:07:14Z"
  },
  "darts_outright": {
   "eventos": 4,
