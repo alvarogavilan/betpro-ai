@@ -9,7 +9,7 @@
  "partido": "Al Kholood – Al Hilal",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ksa.1",
   "evento": "401900859",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-0 al descanso",
+ "detalle": "1 goles (línea 0,5)",
+ "liquidado": "2026-12-11T17:03:01.463Z"
 }
