@@ -1,0 +1,55 @@
+name: Biblioteca · Smarkets apertura y horas antes (todos los mercados)
+# Fotos de 26 h → 80 min antes de cada partido (cada 3 h) de todos los mercados de Smarkets; el cierre (≤ 80 min) y la
+# liquidación los hace registro-mercados.yml con los mismos ids. Código: scripts/comite/biblioteca_libro/smarkets_apertura.mjs.
+# Datos: rama smarkets-apertura-registro (día en curso) y release biblioteca-libro (smk_<día>.jsonl.gz).
+# El bucle (~5 h 35 min) se relanza solo; el cron es el respaldo.
+on:
+  schedule:
+    - cron: '43 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'fotos (bucle que se relanza solo) o prueba (una foto sin guardar)'
+        default: 'fotos'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: smarkets-apertura${{ inputs.modo == 'prueba' && '-prueba' || '' }}
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts/comite/biblioteca_libro\nscripts/comite/registro_mercados" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Prueba (una foto de 80 min a 6 h, sin guardar)
+        if: inputs.modo == 'prueba'
+        run: node scripts/comite/biblioteca_libro/smarkets_apertura.mjs prueba_reg prueba 80 360
+      - name: Traer el registro (rama smarkets-apertura-registro)
+        if: inputs.modo != 'prueba'
+        run: |
+          git clone -q --depth 1 --branch smarkets-apertura-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b smarkets-apertura-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Fotos en bucle (cada 3 h, de 26 h a 80 min antes; se relanza solo)
+        if: inputs.modo != 'prueba'
+        run: |
+          cd reg && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com" && cd ..
+          guardar() { ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "apertura $(date -u +%FT%H:%M)")
+            for i in 1 2 3; do git push -q origin HEAD:smarkets-apertura-registro && break; git pull -q --rebase origin smarkets-apertura-registro || true; sleep 5; done ) || true; }
+          FIN=$(( $(date +%s) + 335*60 ))
+          while [ $(date +%s) -lt $FIN ]; do
+            T0=$(date +%s)
+            timeout 9000 node scripts/comite/biblioteca_libro/smarkets_apertura.mjs reg fotos 80 1560 || echo "la foto falló esta vuelta"
+            guardar
+            bash scripts/comite/biblioteca_libro/empaquetar.sh reg smarkets-apertura-registro biblioteca-libro smk
+            ESP=$(( 10800 - ($(date +%s) - T0) )); REST=$(( FIN - $(date +%s) ))
+            [ $ESP -gt $REST ] && break
+            [ $ESP -gt 0 ] && sleep $ESP || true
+          done
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/smarkets-apertura.yml/dispatches -f ref=main -f inputs[modo]=fotos || true

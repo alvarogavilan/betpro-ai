@@ -24,9 +24,17 @@ const num = (x) => { const v = Number(x); return Number.isFinite(v) ? v : null; 
 export function cuotas(o) {
   if (!o) return null;
   const dec = (ml) => { const v = num(ml); return v == null ? null : +(v > 0 ? 1 + v / 100 : 1 + 100 / -v).toFixed(3); };
-  return { casa: o.provider?.name || null, linea: o.details || null, total: num(o.overUnder), spread: num(o.spread),
+  const r = { casa: o.provider?.name || null, linea: o.details || null, total: num(o.overUnder), spread: num(o.spread),
     local: dec(o.homeTeamOdds?.moneyLine ?? o.moneyline?.home?.close?.odds), visitante: dec(o.awayTeamOdds?.moneyLine ?? o.moneyline?.away?.close?.odds),
     empate: dec(o.drawOdds?.moneyLine ?? o.moneyline?.draw?.close?.odds) };
+  // línea de APERTURA de la casa (ESPN la manda junto a la actual en moneyline/pointSpread/total → open): así cada partido
+  // guarda apertura y cierre (la foto de la noche anterior/mañana es casi el cierre)
+  const linea = (x) => (x == null || x === '' ? null : num(String(x).replace(/^[ou]/i, '')));
+  const ab = { local: dec(o.moneyline?.home?.open?.odds), visitante: dec(o.moneyline?.away?.open?.odds), empate: dec(o.moneyline?.draw?.open?.odds),
+    spread: linea(o.pointSpread?.home?.open?.line), total: linea(o.total?.over?.open?.line),
+    cuota_spread: dec(o.pointSpread?.home?.open?.odds), cuota_mas: dec(o.total?.over?.open?.odds) };
+  if (Object.values(ab).some((v) => v != null)) r.apertura = Object.fromEntries(Object.entries(ab).filter(([, v]) => v != null));
+  return r;
 }
 /** Evento de ESPN → registro de la biblioteca (vale para todos los deportes de equipo). */
 export function registro(ev, deporte, liga) {

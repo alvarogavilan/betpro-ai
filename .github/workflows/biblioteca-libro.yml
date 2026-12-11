@@ -1,0 +1,52 @@
+name: Biblioteca · libro real de Polymarket y Kalshi (todos los deportes)
+# Fotos del libro (bid/ask ejecutables, no último precio) de TODOS los mercados de deportes de Polymarket y Kalshi:
+# partidos (antes y en directo), futuros, golf, F1, MMA, especiales… + liquidación con el resultado oficial.
+# Código y formato: scripts/comite/biblioteca_libro/libro_prediccion.py · documentación: docs/biblioteca.md.
+# Datos: rama biblioteca-libro-registro (día en curso) y release biblioteca-libro (un fichero por día cerrado).
+# El cron de este repo casi no dispara: el bucle (~5 h 35 min, barrido cada 15 min) se relanza solo; el cron es el respaldo.
+on:
+  schedule:
+    - cron: '29 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'barrido (bucle que se relanza solo) o prueba (un barrido sin guardar)'
+        default: 'barrido'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: biblioteca-libro${{ inputs.modo == 'prueba' && '-prueba' || '' }}
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/biblioteca_libro }
+      - name: Prueba (un barrido de Polymarket y Kalshi, sin guardar)
+        if: inputs.modo == 'prueba'
+        run: python3 -I scripts/comite/biblioteca_libro/libro_prediccion.py prueba_reg prueba
+      - name: Traer el registro (rama biblioteca-libro-registro)
+        if: inputs.modo != 'prueba'
+        run: |
+          git clone -q --depth 1 --branch biblioteca-libro-registro "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reg \
+            || { mkdir reg && cd reg && git init -q -b biblioteca-libro-registro && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Registrar en bucle (barrido cada 15 min; Kalshi cada 30 min; se relanza solo)
+        if: inputs.modo != 'prueba'
+        run: |
+          cd reg && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com" && cd ..
+          guardar() { ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "libro $(date -u +%FT%H:%M)")
+            for i in 1 2 3; do git push -q origin HEAD:biblioteca-libro-registro && break; git pull -q --rebase origin biblioteca-libro-registro || true; sleep 5; done ) || true; }
+          FIN=$(( $(date +%s) + 335*60 ))
+          while [ $(date +%s) -lt $FIN ]; do
+            T0=$(date +%s)
+            timeout 840 python3 -I scripts/comite/biblioteca_libro/libro_prediccion.py reg barrido || echo "el barrido falló esta vuelta"
+            guardar
+            bash scripts/comite/biblioteca_libro/empaquetar.sh reg biblioteca-libro-registro biblioteca-libro libro
+            ESP=$(( 900 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP || true
+          done
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/biblioteca-libro.yml/dispatches -f ref=main -f inputs[modo]=barrido || true

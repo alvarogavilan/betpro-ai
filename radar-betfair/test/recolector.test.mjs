@@ -41,3 +41,11 @@ test('recolector: guarda por mes sin duplicar y acumula precios de esports', asy
   await recoger(dir, 2, f2, new Date('2026-12-03T21:00:00Z'));
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'espn_futbol', '2026-12.jsonl'), 'utf8').trim()).cuotas.local, 1.833);
 });
+
+test('recolector: guarda la línea de apertura de ESPN cuando viene', () => {
+  const c = cuotas({ provider: { name: 'DraftKings' }, details: 'BOS -5.5', overUnder: 228.5, spread: -5.5,
+    moneyline: { home: { open: { odds: '-200' }, close: { odds: '-250' } }, away: { open: { odds: '+170' }, close: { odds: '+205' } } },
+    pointSpread: { home: { open: { line: '-4.5', odds: '-110' } } }, total: { over: { open: { line: 'o226.5', odds: '-105' } } } });
+  assert.equal(c.local, 1.4); assert.deepEqual(c.apertura, { local: 1.5, visitante: 2.7, spread: -4.5, total: 226.5, cuota_spread: 1.909, cuota_mas: 1.952 });
+  assert.equal(cuotas({ details: 'x' }).apertura, undefined);
+});
