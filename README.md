@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 13:04 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 14:09 UTC.
 
 ## Balance
 
@@ -17,11 +17,20 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-11 | directo_lab | Gabala FK – FC Kapaz | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Viettel – Ha Noi FC | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Al Karkh – Al Minaa | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | KF Shkendija – Shkendija Haracine | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Hapoel Kfar Saba – Hapoel Rishon LeZion | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | FC Ashdod – Hapoel Afula | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | SC Kfar Kasem – Hapoel Kfar Shalem | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Maccabi Kiryat Gat – Hapoel Ironi Akko | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Al Qadsiah – Al Fateh | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Gabala FK – FC Kapaz | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Nam Dinh – Song Lam Nghe An | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Hapoel Petah Tikva – Ironi Tiberias | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Al Karkh – Al Minaa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-11 | directo_lab | Perth Glory FC – Melbourne City FC | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-11 | directo_lab | Perth Glory FC – Melbourne City FC | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-11 | directo_lab | Shamakhi FK – Sumqayit | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Pamba SC – Kagera Sugar | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-11 | directo_lab | Perth Glory FC – Melbourne City FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
