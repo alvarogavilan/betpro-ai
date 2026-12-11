@@ -77,8 +77,10 @@ def main():
     out = sys.argv[1]
     y0 = int(sys.argv[2]) if len(sys.argv) > 2 else 2005
     y1 = int(sys.argv[3]) if len(sys.argv) > 3 else 2026
-    vivos = []
-    for s in UEFA + COPAS + LIGAS:
+    import os
+    forzar = [x for x in os.environ.get('SLUGS', '').split(',') if x]
+    vivos = list(forzar)
+    for s in ([] if forzar else UEFA + COPAS + LIGAS):
         n = 0
         for d in ['20190213', '20231004', '20121003', '20191005', '20231007', '20121006', '20070926', '20070929']:
             j = pedir(URL1.format(slug=s, d=d), 2)
@@ -91,7 +93,9 @@ def main():
     fin = min(dt.date(y1, 12, 31), dt.date.today())
     while d <= fin:
         for s in vivos:
-            if s in UEFA and d.month != 6:
+            if s in forzar and d.month != 6:
+                tareas.append((s, d))
+            elif s in UEFA and d.month != 6:
                 tareas.append((s, d))
             elif s in LIGAS and (d.weekday() >= 4 or d.weekday() == 0) and (d.month not in (6, 7) or s in ('rus.1', 'bra.1', 'usa.1')):
                 tareas.append((s, d))
