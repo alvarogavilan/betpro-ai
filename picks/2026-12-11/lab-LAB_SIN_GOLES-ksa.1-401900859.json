@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ksa.1-401900859",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T16:35:13.288Z",
+ "inicio": "2026-12-11T16:35:13.288Z",
+ "partido": "Al Kholood – Al Hilal",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
+ "cuota": 1.66,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900859",
+  "dia": "2026-12-11",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
