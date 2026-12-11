@@ -56,5 +56,33 @@
 "wind":5.5,
 "gust":13.0,
 "lluvia":0.0
+},
+"NCAAF:401862844":{
+"id":"NCAAF:401862844",
+"liga":"NCAAF",
+"ko":1797105600.0,
+"home":"ARMY",
+"away":"NAVY",
+"hn":[
+"Army",
+"Army Black Knights",
+"Army",
+"Black Knights"
+],
+"an":[
+"Navy",
+"Navy Midshipmen",
+"Navy",
+"Midshipmen"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"East Rutherford",
+"estado":"NJ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
