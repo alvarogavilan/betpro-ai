@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-mex.1-401938871",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T03:52:45.571Z",
+ "inicio": "2026-12-11T03:52:45.571Z",
+ "partido": "Cruz Azul – Guadalajara",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "mex.1",
+  "evento": "401938871",
+  "dia": "2026-12-11",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
