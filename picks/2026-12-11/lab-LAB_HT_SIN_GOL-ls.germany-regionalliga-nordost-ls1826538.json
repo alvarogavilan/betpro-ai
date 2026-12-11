@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.germany-regionalliga-nordost-ls1826538",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T17:31:05.562Z",
+ "inicio": "2026-12-11T17:31:05.562Z",
+ "partido": "BFC Dynamo – Erzgebirge Aue",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-regionalliga-nordost",
+  "evento": "ls1826538",
+  "dia": "2026-12-11",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
