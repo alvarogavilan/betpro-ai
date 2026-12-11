@@ -1,0 +1,42 @@
+name: Fútbol estructural · calendarios ESPN
+# Descarga de ESPN (API pública) los calendarios de UEFA, copas nacionales y ligas domésticas 2005-2026 para el
+# estudio scripts/comite/futbol_estructural (acumulación de partidos, eliminación copera, horarios, viajes) y lo sube
+# a la release futbol-estructural. También intenta la tabla pública de partidos de transfermarkt-datasets
+# (entrenador de cada equipo en cada partido). Solo descarga datos: no cambia nada del sistema.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Año inicial'
+        default: '2005'
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/comite/futbol_estructural
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Release
+        run: gh release view futbol-estructural -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create futbol-estructural -R "${{ github.repository }}" --title "Fútbol estructural (datos)" --notes "Calendarios ESPN y entrenadores para scripts/comite/futbol_estructural"
+      - name: Entrenadores (transfermarkt-datasets, público)
+        continue-on-error: true
+        run: |
+          for f in games clubs competitions; do
+            curl -sfL -m 300 --retry 2 -o "tm_$f.csv.gz" "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/$f.csv.gz" && ls -la "tm_$f.csv.gz" || echo "NO $f"
+          done
+          ls tm_*.csv.gz && gh release upload futbol-estructural tm_*.csv.gz -R "${{ github.repository }}" --clobber
+      - name: ESPN
+        env: { PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/futbol_estructural/descargar_espn.py espn_calendario.jsonl.gz ${{ inputs.desde }} 2026
+      - name: Subir
+        if: always()
+        run: ls -la espn_calendario.jsonl.gz && gh release upload futbol-estructural espn_calendario.jsonl.gz -R "${{ github.repository }}" --clobber
