@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.honduras-liga-nacional-ls1926098",
+ "tipo": "directo",
+ "enviado": "2026-12-11T01:56:41.256Z",
+ "inicio": "2026-12-11T01:56:41.256Z",
+ "partido": "CD Motagua – CD Marathon",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.42,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.honduras-liga-nacional",
+  "evento": "ls1926098",
+  "dia": "2026-12-11",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Motagua vs Marathón",
+  "cuota": 2.12,
+  "cuotaNeta": 2.1,
+  "importe": 7,
+  "cuotaMenos": 1.72,
+  "cuotaMenosNeta": 1.71
+ }
+}
