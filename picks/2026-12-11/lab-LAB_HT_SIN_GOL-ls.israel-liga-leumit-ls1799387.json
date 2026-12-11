@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.israel-liga-leumit-ls1799387",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T13:30:54.312Z",
+ "inicio": "2026-12-11T13:30:54.312Z",
+ "partido": "Hapoel Kfar Saba – Hapoel Rishon LeZion",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-liga-leumit",
+  "evento": "ls1799387",
+  "dia": "2026-12-11",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
