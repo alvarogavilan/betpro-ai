@@ -18,5 +18,15 @@
  "marcador": "93-110",
  "detalle": "203 puntos",
  "liquidado": "2026-12-11T02:21:53.581Z",
- "avisado": "2026-12-11T02:21:53.581Z"
+ "avisado": "2026-12-11T02:21:53.581Z",
+ "cierre_sm": 1.98,
+ "clv_sm": -0.0556,
+ "sm": {
+  "evento": "Detroit Pistons at Philadelphia 76ers",
+  "inicio": "2026-12-11T00:00:00Z",
+  "mercado": "Over/under 214.5 (including overtime)",
+  "contrato": "Over 214.5 points",
+  "foto": "2026-12-10T23:56:32.072Z",
+  "faltan": 3
+ }
 }

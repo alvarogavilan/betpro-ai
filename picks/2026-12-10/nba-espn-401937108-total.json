@@ -18,5 +18,15 @@
  "marcador": "101-106",
  "detalle": "207 puntos",
  "liquidado": "2026-12-11T02:43:47.191Z",
- "avisado": "2026-12-11T02:43:47.191Z"
+ "avisado": "2026-12-11T02:43:47.191Z",
+ "cierre_sm": 2.02,
+ "clv_sm": -0.0743,
+ "sm": {
+  "evento": "Chicago Bulls at Orlando Magic",
+  "inicio": "2026-12-11T00:00:00Z",
+  "mercado": "Over/under 221.5 (including overtime)",
+  "contrato": "Over 221.5 points",
+  "foto": "2026-12-10T23:56:32.072Z",
+  "faltan": 3
+ }
 }
