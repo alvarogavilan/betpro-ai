@@ -1,0 +1,59 @@
+name: Tenis y NHL físico (datos)
+# Descarga datos para scripts/comite/tenis_nhl_fisico y los sube a la release biblioteca-datos (tnf__*). Solo datos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/tenis-nhl-fisico]
+    paths: [.github/workflows/tenis-nhl-fisico.yml]
+permissions:
+  contents: write
+jobs:
+  tenis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/tenis_nhl_fisico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas openpyxl xlrd
+      - run: python3 -I scripts/comite/tenis_nhl_fisico/descarga_tenis.py d
+      - name: Subir
+        if: always()
+        run: |
+          for f in tenis_data.csv.gz sedes_tenis.json tiempo_tenis.json.gz; do
+            test -s d/$f && cp d/$f tnf__$f && gh release upload biblioteca-datos tnf__$f -R "${{ github.repository }}" --clobber && echo "subido $f"
+          done
+  nhl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/tenis_nhl_fisico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas
+      - run: python3 -I scripts/comite/tenis_nhl_fisico/descarga_nhl.py d
+      - name: Subir NHL
+        if: always()
+        run: |
+          for f in nhl_porteros.csv.gz nhl_calendario.csv.gz; do
+            test -s d/$f && cp d/$f tnf__$f && gh release upload biblioteca-datos tnf__$f -R "${{ github.repository }}" --clobber && echo "subido $f"
+          done
+      - run: python3 -I scripts/comite/tenis_nhl_fisico/descarga_mercados_nhl.py d/nhl_calendario.csv.gz d
+      - name: Subir mercados
+        if: always()
+        run: |
+          for f in kalshi_nhl.jsonl.gz poly_nhl.jsonl.gz; do
+            test -s d/$f && cp d/$f tnf__$f && gh release upload biblioteca-datos tnf__$f -R "${{ github.repository }}" --clobber && echo "subido $f"
+          done
