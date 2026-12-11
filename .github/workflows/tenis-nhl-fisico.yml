@@ -17,19 +17,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts/comite/tenis_nhl_fisico
+          sparse-checkout: |
+            scripts/comite/tenis_nhl_fisico
+            biblioteca_datos/tenis
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q pandas openpyxl xlrd
-      - run: python3 -I scripts/comite/tenis_nhl_fisico/descarga_tenis.py d
+      - run: pip install -q pandas pyarrow
+      - name: tennis-data (comprobación; si da 403 no se fuerza)
+        run: curl -s -o /dev/null -w '%{http_code}\n' -m 30 http://www.tennis-data.co.uk/2024/2024.xlsx || true
+      - run: mkdir -p d && python3 -I scripts/comite/tenis_nhl_fisico/descarga_tiempo_tenis.py biblioteca_datos/tenis/cuotas_atp_wta_2025_2026.parquet d/tiempo_tenis.json.gz
       - name: Subir
         if: always()
         run: |
-          for f in tenis_data.csv.gz sedes_tenis.json tiempo_tenis.json.gz; do
+          for f in tiempo_tenis.json.gz; do
             test -s d/$f && cp d/$f tnf__$f && gh release upload biblioteca-datos tnf__$f -R "${{ github.repository }}" --clobber && echo "subido $f"
           done
   nhl:
+    if: false   # ya descargado en la ejecución anterior (cámbialo a true para repetir)
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
