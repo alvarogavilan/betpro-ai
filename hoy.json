@@ -1,5 +1,84 @@
 {
- "t": "2026-12-11T06:15:09.851Z",
- "fd_modificado": "2026-12-08T12:20:19.000Z",
- "candidatos": []
+ "t": "2026-12-11T18:30:10.434Z",
+ "fd_modificado": "2026-12-11T13:07:46.000Z",
+ "candidatos": [
+  {
+   "div": "D1",
+   "liga": "Bundesliga",
+   "inicio": "2026-12-12T14:30:00.000Z",
+   "local": "Paderborn",
+   "visitante": "Elversberg",
+   "lado": "A",
+   "equipo": "Elversberg",
+   "b365": 2.88,
+   "lay": 2.9,
+   "vl": 84,
+   "ql": -0.02
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-12T15:00:00.000Z",
+   "local": "Liverpool",
+   "visitante": "Leeds",
+   "lado": "A",
+   "equipo": "Leeds",
+   "b365": 4.1,
+   "lay": 4,
+   "vl": 2519,
+   "ql": 0.0095
+  },
+  {
+   "div": "E3",
+   "liga": "League Two",
+   "inicio": "2026-12-12T15:00:00.000Z",
+   "local": "Shrewsbury",
+   "visitante": "Port Vale",
+   "lado": "A",
+   "equipo": "Port Vale",
+   "b365": 2.5,
+   "lay": 2.48,
+   "vl": 127,
+   "ql": -0.0041
+  },
+  {
+   "div": "I1",
+   "liga": "Serie A",
+   "inicio": "2026-12-12T14:00:00.000Z",
+   "local": "Cagliari",
+   "visitante": "Venezia",
+   "lado": "A",
+   "equipo": "Venezia",
+   "b365": 2.8,
+   "lay": 2.72,
+   "vl": 83,
+   "ql": 0.0163
+  },
+  {
+   "div": "N1",
+   "liga": "Eredivisie",
+   "inicio": "2026-12-12T20:00:00.000Z",
+   "local": "Zwolle",
+   "visitante": "Excelsior",
+   "lado": "H",
+   "equipo": "Zwolle",
+   "b365": 2.5,
+   "lay": 2.34,
+   "vl": 140,
+   "ql": 0.056
+  },
+  {
+   "div": "SP2",
+   "liga": "LaLiga 2",
+   "inicio": "2026-12-12T15:15:00.000Z",
+   "local": "Cadiz",
+   "visitante": "Sabadell",
+   "lado": "H",
+   "equipo": "Cadiz",
+   "b365": 2.8,
+   "lay": 2.78,
+   "vl": 70,
+   "ql": -0.0058
+  }
+ ]
 }
