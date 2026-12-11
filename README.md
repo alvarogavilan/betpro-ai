@@ -1,23 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 02:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 02:32 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 64 | 32 | 31 | 7950 € | +905,00 € | 11,4 % |
-| directo | 59 | 31 | 27 | 7650 € | +1111,50 € | 14,5 % |
+| **Total** | 65 | 33 | 31 | 8100 € | +1118,00 € | 13,8 % |
+| directo | 60 | 32 | 27 | 7800 € | +1324,50 € | 17,0 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 3 | 0 | 3 | 150 € | −150,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 64 | 32 | 31 | 7950 € | +905,00 € | 11,4 % |
+| 2026-12 | 65 | 33 | 31 | 8100 € | +1118,00 € | 13,8 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-11 | directo | CD Motagua – CD Marathon | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,42 | 150 € | ⏳  |  |
+| 2026-12-11 | directo | CD Motagua – CD Marathon | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,42 | 150 € | ✅ 2-1 al descanso | +213,00 € |
 | 2026-12-10 | directo_lab | Colo Colo – O'Higgins | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-10 | directo_lab | Universidad de Chile – Coquimbo Unido | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-10 | directo_lab | Bayer Leverkusen – Besiktas | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ❌ 4-0 | 0,00 € |
