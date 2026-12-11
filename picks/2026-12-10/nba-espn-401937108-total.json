@@ -7,12 +7,16 @@
  "seleccion": "Más de 221,5 puntos",
  "cuota": 1.87,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "home": "Orlando Magic",
   "away": "Chicago Bulls",
   "mercado": "total",
   "lado": "OVER",
   "linea": 221.5
- }
+ },
+ "marcador": "101-106",
+ "detalle": "207 puntos",
+ "liquidado": "2026-12-11T02:43:47.191Z",
+ "avisado": "2026-12-11T02:43:47.191Z"
 }

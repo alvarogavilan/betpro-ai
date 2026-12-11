@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 02:32 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 02:43 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 65 | 33 | 31 | 8100 € | +1118,00 € | 13,8 % |
+| **Total** | 66 | 33 | 32 | 8150 € | +1068,00 € | 13,1 % |
 | directo | 60 | 32 | 27 | 7800 € | +1324,50 € | 17,0 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
-| nba | 3 | 0 | 3 | 150 € | −150,00 € | -100,0 % |
+| nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 65 | 33 | 31 | 8100 € | +1118,00 € | 13,8 % |
+| 2026-12 | 66 | 33 | 32 | 8150 € | +1068,00 € | 13,1 % |
 
 ## Picks
 
@@ -40,7 +40,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-10 | directo | Kairat Almaty – Universitatea Craiova | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 2,05 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-10 | directo | FK Radnicki 1923 – Partizan Beograd | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,37 | 150 € | ✅ 1-2 al descanso | +205,50 € |
 | 2026-12-10 | nba | Philadelphia 76ers – Detroit Pistons | Más de 214,5 puntos | 1,87 | 50 € | ❌ 93-110 | −50,00 € |
-| 2026-12-10 | nba | Orlando Magic – Chicago Bulls | Más de 221,5 puntos | 1,87 | 50 € | ⏳  |  |
+| 2026-12-10 | nba | Orlando Magic – Chicago Bulls | Más de 221,5 puntos | 1,87 | 50 € | ❌ 101-106 | −50,00 € |
 | 2026-12-09 | directo | Palermo – Cremonese | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,49 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-09 | directo | El Zamalek – Al Masry | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-09 | directo | Mixco – CSD Municipal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ✅ 2-1 al descanso | +226,50 € |
