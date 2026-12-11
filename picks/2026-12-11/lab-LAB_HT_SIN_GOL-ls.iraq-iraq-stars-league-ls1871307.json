@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.iraq-iraq-stars-league-ls1871307",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T12:29:07.842Z",
+ "inicio": "2026-12-11T12:29:07.842Z",
+ "partido": "Al Karkh – Al Minaa",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iraq-iraq-stars-league",
+  "evento": "ls1871307",
+  "dia": "2026-12-11",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
