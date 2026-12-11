@@ -7,12 +7,16 @@
  "seleccion": "Más de 214,5 puntos",
  "cuota": 1.87,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "home": "Philadelphia 76ers",
   "away": "Detroit Pistons",
   "mercado": "total",
   "lado": "OVER",
   "linea": 214.5
- }
+ },
+ "marcador": "93-110",
+ "detalle": "203 puntos",
+ "liquidado": "2026-12-11T02:21:53.581Z",
+ "avisado": "2026-12-11T02:21:53.581Z"
 }
