@@ -1,1 +1,30 @@
-{}
+{
+ "E2|2026-12-10|Leicester|Sheffield Weds": {
+  "estado": "final",
+  "marcador": [
+   2,
+   0
+  ],
+  "goles": [
+   [
+    "50'",
+    "l"
+   ],
+   [
+    "68'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "68'",
+   "A": null
+  },
+  "espn": "401880702",
+  "nombres_espn": [
+   "Leicester City",
+   "Sheffield Wednesday"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-11T00:00:40.099Z"
+ }
+}
