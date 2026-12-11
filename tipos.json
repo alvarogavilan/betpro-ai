@@ -1,33 +1,33 @@
 {
  "table_tennis_match": {
-  "eventos": 4279,
+  "eventos": 4293,
   "registrado": true,
-  "ultimo": "2026-12-11T22:39:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3466,
+  "eventos": 3467,
   "registrado": true,
-  "ultimo": "2026-12-11T22:09:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "tennis_match": {
-  "eventos": 1504,
+  "eventos": 1506,
   "registrado": true,
-  "ultimo": "2026-12-11T22:29:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "horse_racing_race": {
-  "eventos": 2298,
+  "eventos": 2310,
   "registrado": true,
-  "ultimo": "2026-12-11T22:39:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "ice_hockey_match": {
-  "eventos": 314,
+  "eventos": 332,
   "registrado": true,
-  "ultimo": "2026-12-11T22:19:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "basketball_match": {
-  "eventos": 1172,
+  "eventos": 1179,
   "registrado": true,
-  "ultimo": "2026-12-11T22:19:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "football_match": {
   "eventos": 1159,
@@ -35,9 +35,9 @@
   "ultimo": "2026-12-11T22:29:43Z"
  },
  "cricket_match": {
-  "eventos": 298,
+  "eventos": 299,
   "registrado": true,
-  "ultimo": "2026-12-11T21:29:44Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "csgo_match": {
   "eventos": 48,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 250,
+  "eventos": 254,
   "registrado": true,
-  "ultimo": "2026-12-11T22:39:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -75,9 +75,9 @@
   "ultimo": "2026-12-11T19:29:32Z"
  },
  "current_affairs": {
-  "eventos": 13,
+  "eventos": 14,
   "registrado": false,
-  "ultimo": "2026-12-11T00:26:32Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "rugby_union_match": {
   "eventos": 44,
@@ -85,9 +85,9 @@
   "ultimo": "2026-12-11T19:59:32Z"
  },
  "boxing_match": {
-  "eventos": 23,
+  "eventos": 25,
   "registrado": true,
-  "ultimo": "2026-12-11T22:19:43Z"
+  "ultimo": "2026-12-11T22:49:43Z"
  },
  "darts_outright": {
   "eventos": 4,
@@ -98,5 +98,10 @@
   "eventos": 9,
   "registrado": true,
   "ultimo": "2026-12-11T01:16:33Z"
+ },
+ "american_football_outright": {
+  "eventos": 1,
+  "registrado": false,
+  "ultimo": "2026-12-11T22:49:43Z"
  }
 }
