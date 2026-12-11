@@ -1,0 +1,25 @@
+[   0.0 min] Open-Meteo previsto: sedes-temporada 164
+/home/runner/work/betpro-ai/betpro-ai/scripts/comite/mlb_fisico/datos_mlb.py:226: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  hoy = datetime.utcnow().strftime('%Y-%m-%d')
+[   0.0 min]   meteo 0 / 164 {'historical-forecast-api.open-meteo.com ok': 1}
+[   2.4 min]   meteo 10 / 164 {'historical-forecast-api.open-meteo.com ok': 11}
+[   6.6 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=32.708&longitude=-117.157&start_date=2025-03-27&end_date=2025-09-28&hourly=temperature_2m,re URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[   6.7 min]   meteo 20 / 164 {'historical-forecast-api.open-meteo.com ok': 21, 'historical-forecast-api.open-meteo.com exc': 1}
+[   7.9 min]   meteo 30 / 164 {'historical-forecast-api.open-meteo.com ok': 31, 'historical-forecast-api.open-meteo.com exc': 1}
+[  12.1 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.891&longitude=-84.468&start_date=2024-04-05&end_date=2024-09-30&hourly=temperature_2m,rel URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[  12.2 min]   meteo 40 / 164 {'historical-forecast-api.open-meteo.com ok': 41, 'historical-forecast-api.open-meteo.com exc': 2}
+[  13.3 min]   meteo 50 / 164 {'historical-forecast-api.open-meteo.com ok': 51, 'historical-forecast-api.open-meteo.com exc': 2}
+[  14.4 min]   meteo 60 / 164 {'historical-forecast-api.open-meteo.com ok': 61, 'historical-forecast-api.open-meteo.com exc': 2}
+[  15.5 min]   meteo 70 / 164 {'historical-forecast-api.open-meteo.com ok': 71, 'historical-forecast-api.open-meteo.com exc': 2}
+[  19.7 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.097&longitude=-84.507&start_date=2026-03-26&end_date=2026-09-20&hourly=temperature_2m,rel URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[  19.8 min]   meteo 80 / 164 {'historical-forecast-api.open-meteo.com ok': 81, 'historical-forecast-api.open-meteo.com exc': 3}
+[  21.0 min]   meteo 90 / 164 {'historical-forecast-api.open-meteo.com ok': 91, 'historical-forecast-api.open-meteo.com exc': 3}
+[  24.1 min]   meteo 100 / 164 {'historical-forecast-api.open-meteo.com ok': 101, 'historical-forecast-api.open-meteo.com exc': 4}
+[  25.2 min]   meteo 110 / 164 {'historical-forecast-api.open-meteo.com ok': 111, 'historical-forecast-api.open-meteo.com exc': 4}
+[  26.3 min]   meteo 120 / 164 {'historical-forecast-api.open-meteo.com ok': 121, 'historical-forecast-api.open-meteo.com exc': 4}
+[  28.6 min]   meteo 130 / 164 {'historical-forecast-api.open-meteo.com ok': 131, 'historical-forecast-api.open-meteo.com exc': 4}
+[  29.7 min]   meteo 140 / 164 {'historical-forecast-api.open-meteo.com ok': 141, 'historical-forecast-api.open-meteo.com exc': 4}
+[  32.1 min]   meteo 150 / 164 {'historical-forecast-api.open-meteo.com ok': 151, 'historical-forecast-api.open-meteo.com exc': 4}
+[  36.4 min]   meteo 160 / 164 {'historical-forecast-api.open-meteo.com ok': 161, 'historical-forecast-api.open-meteo.com exc': 5}
+[  37.0 min] meteo hecho 164
+[  37.0 min] HTTP {'historical-forecast-api.open-meteo.com ok': 164, 'historical-forecast-api.open-meteo.com exc': 5}

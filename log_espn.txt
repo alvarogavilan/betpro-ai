@@ -1,0 +1,13 @@
+[   0.0 min] ESPN: partidos 2019+ 21544
+[   0.0 min]   espn 0 / 21544 {'sports.core.api.espn.com ok': 1}
+[   0.1 min] ejemplo odds: ninguno con odds
+[   6.3 min]   espn 3000 / 21544 {'sports.core.api.espn.com ok': 3001}
+[  12.5 min]   espn 6000 / 21544 {'sports.core.api.espn.com ok': 6001}
+[  18.8 min]   espn 9000 / 21544 {'sports.core.api.espn.com ok': 9001}
+[  25.0 min]   espn 12000 / 21544 {'sports.core.api.espn.com ok': 12001}
+[  31.3 min]   espn 15000 / 21544 {'sports.core.api.espn.com ok': 15001}
+[  37.5 min]   espn 18000 / 21544 {'sports.core.api.espn.com ok': 18001}
+[  43.8 min]   espn 21000 / 21544 {'sports.core.api.espn.com ok': 21001}
+[  45.1 min] escrito espn_odds.jsonl.gz 21544
+[  45.1 min] con odds 20077
+[  45.1 min] HTTP {'sports.core.api.espn.com ok': 21544}

@@ -1,0 +1,19 @@
+[   0.1 min] temporada 2010: 2485 partidos · con tiempo 2401 · con árbitro 2485
+[   0.2 min] temporada 2011: 2522 partidos · con tiempo 2437 · con árbitro 2520
+[   0.3 min] temporada 2012: 2489 partidos · con tiempo 2406 · con árbitro 2489
+[   0.4 min] temporada 2013: 2508 partidos · con tiempo 2425 · con árbitro 2508
+[   0.5 min] temporada 2014: 2504 partidos · con tiempo 2423 · con árbitro 2504
+[   0.6 min] temporada 2015: 2507 partidos · con tiempo 2506 · con árbitro 2506
+[   0.7 min] temporada 2016: 2493 partidos · con tiempo 2490 · con árbitro 2490
+[   0.7 min] temporada 2017: 2508 partidos · con tiempo 2508 · con árbitro 2508
+[   0.8 min] temporada 2018: 2520 partidos · con tiempo 2519 · con árbitro 2519
+[   0.9 min] temporada 2019: 2510 partidos · con tiempo 2508 · con árbitro 2508
+[   1.0 min] temporada 2020: 1027 partidos · con tiempo 1023 · con árbitro 1023
+[   1.1 min] temporada 2021: 2550 partidos · con tiempo 2549 · con árbitro 2549
+[   1.2 min] temporada 2022: 2522 partidos · con tiempo 2521 · con árbitro 2522
+[   1.3 min] temporada 2023: 2517 partidos · con tiempo 2517 · con árbitro 2517
+[   1.4 min] temporada 2024: 2512 partidos · con tiempo 2511 · con árbitro 2511
+[   1.5 min] temporada 2025: 2511 partidos · con tiempo 2511 · con árbitro 2511
+[   1.6 min] temporada 2026: 2500 partidos · con tiempo 2499 · con árbitro 2499
+[   1.6 min] escrito partidos.jsonl.gz 41185
+[   1.6 min] HTTP {'statsapi.mlb.com ok': 170}

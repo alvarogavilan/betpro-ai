@@ -1,0 +1,12 @@
+[   0.0 min] boxscores a pedir 40478
+[   0.0 min]   box 0 / 40478 {'statsapi.mlb.com ok': 7}
+[   4.2 min]   box 5000 / 40478 {'statsapi.mlb.com ok': 5001}
+[   8.3 min]   box 10000 / 40478 {'statsapi.mlb.com ok': 10001}
+[  12.5 min]   box 15000 / 40478 {'statsapi.mlb.com ok': 15001}
+[  16.7 min]   box 20000 / 40478 {'statsapi.mlb.com ok': 20001}
+[  20.9 min]   box 25000 / 40478 {'statsapi.mlb.com ok': 25001}
+[  25.1 min]   box 30000 / 40478 {'statsapi.mlb.com ok': 30002}
+[  29.2 min]   box 35000 / 40478 {'statsapi.mlb.com ok': 35001}
+[  33.5 min]   box 40000 / 40478 {'statsapi.mlb.com ok': 40001}
+[  33.9 min] escrito box.jsonl.gz 40478
+[  33.9 min] HTTP {'statsapi.mlb.com ok': 40478}
