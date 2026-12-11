@@ -16,7 +16,8 @@ COPAS = ['eng.fa', 'eng.league_cup', 'esp.copa_del_rey', 'ger.dfb_pokal', 'ita.c
          'tur.cup', 'bel.cup', 'gre.cup', 'rus.cup', 'bra.copa_do_brazil', 'usa.open', 'eng.trophy', 'ger.super_cup']
 LIGAS = ['eng.1', 'eng.2', 'eng.3', 'eng.4', 'eng.5', 'sco.1', 'sco.2', 'sco.3', 'sco.4', 'esp.1', 'esp.2', 'ger.1', 'ger.2',
          'ita.1', 'ita.2', 'fra.1', 'fra.2', 'ned.1', 'bel.1', 'por.1', 'tur.1', 'gre.1', 'rus.1', 'bra.1', 'usa.1']
-URL = 'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={a}-{b}&limit=900'
+URL = 'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={a}-{b}&limit=300'
+ULTIMO = {}
 
 
 def pedir(url, intentos=4):
@@ -26,10 +27,12 @@ def pedir(url, intentos=4):
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
+            ULTIMO['err'] = f'{e.code} {e.read()[:200]!r}'
             if e.code in (400, 404):
                 return None
             time.sleep(2 + 3 * i)
-        except Exception:
+        except Exception as e:
+            ULTIMO['err'] = repr(e)[:200]
             time.sleep(2 + 3 * i)
     return None
 
@@ -62,7 +65,7 @@ def tramo(arg):
     if j is None:
         return slug, a, b, None
     evs = j.get('events') or []
-    if len(evs) >= 900 and (b - a).days > 1:  # truncado: partir
+    if len(evs) >= 300 and (b - a).days > 1:  # truncado: partir
         m = a + (b - a) / 2
         r1 = tramo((slug, a, m)); r2 = tramo((slug, m + dt.timedelta(days=1), b))
         return slug, a, b, (r1[3] or []) + (r2[3] or [])
@@ -74,14 +77,23 @@ def main():
     y0 = int(sys.argv[2]) if len(sys.argv) > 2 else 2005
     y1 = int(sys.argv[3]) if len(sys.argv) > 3 else 2026
     slugs = UEFA + COPAS + LIGAS
+    # sondeo de formatos
+    for u in ['https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231003',
+              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231001-20231010',
+              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231001-20231010&limit=300',
+              'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20231001-20231031&limit=300',
+              'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20101001-20101031&limit=300',
+              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20071001-20071031&limit=300']:
+        ULTIMO.clear(); j = pedir(u, 2)
+        print('formato', u.split('soccer/')[1], '->', len((j or {}).get('events') or []) if j else None, ULTIMO.get('err', ''), flush=True)
     # sondeo: qué slugs responden
     vivos = []
     for s in slugs:
         n = 0
-        for (a, b) in [('20190101', '20190331'), ('20230801', '20231031'), ('20120901', '20121130')]:
+        for (a, b) in [('20190201', '20190228'), ('20231001', '20231031'), ('20121001', '20121031')]:
             j = pedir(URL.format(slug=s, a=a, b=b))
             n += len((j or {}).get('events') or [])
-        print(f'sondeo {s}: {n} partidos', flush=True)
+        print(f'sondeo {s}: {n} partidos {ULTIMO.get("err", "")}', flush=True)
         if n:
             vivos.append(s)
     tareas = []
