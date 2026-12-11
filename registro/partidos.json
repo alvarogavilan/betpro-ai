@@ -21,9 +21,9 @@
 "neutral":false,
 "ciudad":"Foxborough",
 "estado":"MA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":9.0,
+"as_":10.0,
+"fin":true,
 "hitos":[
 "h6",
 "h2",
