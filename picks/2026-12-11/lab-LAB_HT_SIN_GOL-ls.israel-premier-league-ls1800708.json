@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.israel-premier-league-ls1800708",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-11T12:29:09.931Z",
+ "inicio": "2026-12-11T12:29:09.931Z",
+ "partido": "Hapoel Petah Tikva – Ironi Tiberias",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-premier-league",
+  "evento": "ls1800708",
+  "dia": "2026-12-11",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
