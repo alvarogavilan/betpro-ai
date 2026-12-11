@@ -9,7 +9,7 @@
  "partido": "Western Sydney  – Newcastle Jets ",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "aus.w.1",
   "evento": "401913224",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles (línea 0,5)",
+ "liquidado": "2026-12-11T10:21:08.421Z"
 }
