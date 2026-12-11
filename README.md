@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-10 23:38 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 00:21 UTC.
 
 ## Balance
 
@@ -18,7 +18,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
 | 2026-12-10 | directo_lab | Colo Colo – O'Higgins | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-10 | directo_lab | Universidad de Chile – Coquimbo Unido | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-10 | directo_lab | Universidad de Chile – Coquimbo Unido | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-10 | directo_lab | Bayer Leverkusen – Besiktas | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ❌ 4-0 | 0,00 € |
 | 2026-12-10 | directo_lab | Lyon – Union St.-Gilloise | Menos de 3,5 goles del partido (iba 2-1, min 82) | 1,59 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-10 | directo_lab | AC Milan – Sunderland | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ✅ 3-0 | 0,00 € |
