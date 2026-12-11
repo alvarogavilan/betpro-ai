@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
  "cuota": 2.19,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "aus.w.1",
   "evento": "401913225",
@@ -21,5 +21,9 @@
   "importe": 101,
   "cuotaMenos": 1.85,
   "cuotaMenosNeta": 1.83
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 5', 10', 32') · aviso en el min 26",
+ "liquidado": "2026-12-11T06:55:43.368Z",
+ "avisado": "2026-12-11T06:55:43.368Z"
 }

@@ -1,22 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 05:38 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-11 06:55 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 66 | 33 | 32 | 8150 € | +1068,00 € | 13,1 % |
-| directo | 60 | 32 | 27 | 7800 € | +1324,50 € | 17,0 % |
+| **Total** | 67 | 34 | 32 | 8300 € | +1246,50 € | 15,0 % |
+| directo | 61 | 33 | 27 | 7950 € | +1503,00 € | 18,9 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 66 | 33 | 32 | 8150 € | +1068,00 € | 13,1 % |
+| 2026-12 | 67 | 34 | 32 | 8300 € | +1246,50 € | 15,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-11 | directo | Adelaide United  – Sydney FC  | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,19 | 150 € | ✅ 1-2 al descanso | +178,50 € |
 | 2026-12-11 | directo_lab | Cruz Azul – Guadalajara | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-11 | directo | CD Motagua – CD Marathon | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,42 | 150 € | ✅ 2-1 al descanso | +213,00 € |
 | 2026-12-10 | directo_lab | Colo Colo – O'Higgins | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
