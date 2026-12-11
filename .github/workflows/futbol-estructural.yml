@@ -9,6 +9,12 @@ on:
       desde:
         description: 'Año inicial'
         default: '2005'
+      slugs:
+        description: 'Competiciones ESPN forzadas (coma), todos los días salvo junio; vacío = sondeo'
+        default: ''
+      nombre:
+        description: 'Nombre del fichero de salida'
+        default: 'espn_calendario'
 permissions:
   contents: write
 env:
@@ -28,6 +34,7 @@ jobs:
       - name: Release
         run: gh release view futbol-estructural -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create futbol-estructural -R "${{ github.repository }}" --title "Fútbol estructural (datos)" --notes "Calendarios ESPN y entrenadores para scripts/comite/futbol_estructural"
       - name: Entrenadores (transfermarkt-datasets, público)
+        if: ${{ inputs.slugs == '' }}
         continue-on-error: true
         run: |
           for f in games clubs competitions; do
@@ -35,8 +42,8 @@ jobs:
           done
           ls tm_*.csv.gz && gh release upload futbol-estructural tm_*.csv.gz -R "${{ github.repository }}" --clobber
       - name: ESPN
-        env: { PYTHONUNBUFFERED: '1' }
-        run: python3 scripts/comite/futbol_estructural/descargar_espn.py espn_calendario.jsonl.gz ${{ inputs.desde }} 2026
+        env: { PYTHONUNBUFFERED: '1', SLUGS: '${{ inputs.slugs }}' }
+        run: python3 scripts/comite/futbol_estructural/descargar_espn.py ${{ inputs.nombre }}.jsonl.gz ${{ inputs.desde }} 2026
       - name: Subir
         if: always()
-        run: ls -la espn_calendario.jsonl.gz && gh release upload futbol-estructural espn_calendario.jsonl.gz -R "${{ github.repository }}" --clobber
+        run: ls -la ${{ inputs.nombre }}.jsonl.gz && gh release upload futbol-estructural ${{ inputs.nombre }}.jsonl.gz -R "${{ github.repository }}" --clobber
