@@ -12,7 +12,7 @@
 //   · Unilateral: solo se actúa cuando la evidencia es CLARAMENTE peor (o, para sugerir subir, claramente mejor).
 // Es una medida de todo el histórico del especialista; los picks en pausa se siguen liquidando en papel y cuentan, así que el
 // especialista vuelve solo a «normal» cuando deja de cumplir la condición de pausa.
-import { CARTERA, NOMBRES, fijarSalud } from './plan.mjs';
+import { CARTERA, NOMBRES, fijarSalud, pausaManual } from './plan.mjs';
 import { leer } from './registro.mjs';
 
 /** Ventaja esperada de cada especialista (ROI por unidad) según el estudio: «ventaja encogida» (bayesiana, con penalización
@@ -80,7 +80,7 @@ export function saludEspecialistas(recs = [], cartera = CARTERA, esperado = ROI_
     const clv = cl.length ? cl.reduce((s, x) => s + x, 0) / cl.length : null;
     const rE = esperado[e] ?? 0;
     const z0 = zFrente(picks, 0), zE = zFrente(picks, rE);
-    const d = decidir({ n, z0, zE, clv, nClv: cl.length });
+    const pm = pausaManual(e), d = pm ? { decision: 'pausar', motivo: pm } : decidir({ n, z0, zE, clv, nClv: cl.length });
     out[e] = { especialista: e, unidades: cartera[e] ?? null, n, beneficio: r2(u), roi: n ? r4(u / n) : null, clv: clv == null ? null : r4(clv), nClv: cl.length,
       roiEsperado: rE, z0: r2(z0), zE: r2(zE), ...d, factor: FACTOR[d.decision] };
   }
