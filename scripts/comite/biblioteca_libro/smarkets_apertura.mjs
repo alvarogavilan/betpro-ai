@@ -38,10 +38,10 @@ async function main() {
   const filas = filasFoto(evs, ms, cs, qs, {}, ahora).filter((f) => f.merc.length);
   // solo lo que cambia (la primera foto del relevo va completa)
   let previo = {}; if (MODO !== 'prueba') try { previo = JSON.parse(fs.readFileSync(EST, 'utf8')); } catch {}
-  let nC = 0, nT = 0;
+  let nC = 0, nT = 0; const nuevo = {};   // el estado solo guarda los contratos de la ventana actual
   for (const f of filas) {
     for (const m of f.merc) {
-      m.c = m.c.filter((c) => { nT++; const k = `${c.back}|${c.lay}`; if (previo[c.id] === k) return false; previo[c.id] = k; nC++; return true; });
+      m.c = m.c.filter((c) => { nT++; const k = `${c.back}|${c.lay}`; nuevo[c.id] = k; if (previo[c.id] === k) return false; nC++; return true; });
       for (const c of m.c) delete c.s;
       delete m.s;
     }
@@ -57,6 +57,6 @@ async function main() {
   const f = path.join(DIR, 'fotos', d.slice(0, 10), d.slice(11, 19).replace(/:/g, '') + '.jsonl.gz');
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, zlib.gzipSync([cab, ...salida].map((x) => JSON.stringify(x)).join('\n') + '\n'));
-  fs.writeFileSync(EST, JSON.stringify(previo));
+  fs.writeFileSync(EST, JSON.stringify(nuevo));
 }
 await main();
