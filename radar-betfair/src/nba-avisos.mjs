@@ -426,10 +426,11 @@ async function reevaluar(ctx, jor, hoy) {
       apuesta: s.mercado === 'total' ? `${s.lado === 'OVER' ? 'Más' : 'Menos'} ${num(s.linea_ref)}` : `${s.lado === 'LOCAL' ? s.game.home_team : s.game.away_team} ${signo(s.lado === 'LOCAL' ? s.linea_ref : -s.linea_ref)}`,
       estado: 'pendiente', enviado: ahora.toISOString(), analisis: fichaNba(s) });
     const m = { texto, enviado: false }; jor.mensajes = [...(jor.mensajes || []), m]; jor.picks.push(`${s.game.game_id}:${s.mercado}`);
-    log(texto); m.enviado = await enviar(texto);
+    const pausa = (await import('./plan.mjs')).enPausa('NBA2_K2');
+    if (pausa) { log(`(en papel, no se envía) ${texto}`); m.papel = true; } else { log(texto); m.enviado = await enviar(texto); }
     // el repaso va fuera del resumen de la mañana: se apunta aquí en el libro para que se liquide y cuente
-    if (m.enviado && process.env.REGISTRO && process.env.PRUEBA !== '1' && process.env.SIN_TELEGRAM !== '1') {
-      try { const R = await import('./registro.mjs'); R.anotar(process.env.REGISTRO, [R.deNba(estado.picks.at(-1))]); R.sincronizar(process.env.REGISTRO, `Pick NBA ${s.game.home_team}-${s.game.away_team}`); }
+    if ((m.enviado || m.papel) && process.env.REGISTRO && process.env.PRUEBA !== '1' && process.env.SIN_TELEGRAM !== '1') {
+      try { const R = await import('./registro.mjs'); const r = R.deNba(estado.picks.at(-1)); R.anotar(process.env.REGISTRO, [m.papel ? { ...r, papel: true, importe: 0 } : r]); R.sincronizar(process.env.REGISTRO, `Pick NBA ${s.game.home_team}-${s.game.away_team}`); }
       catch (e) { log(`registro: ${e.message}`); }
     }
   }

@@ -51,9 +51,15 @@ export const factorArbitro = (estrategia, valor, cuota, env = process.env) => {
 /** Vigilante de la cartera (vigilante.mjs): multiplicador por especialista según sus resultados reales.
  *  {ESTRATEGIA: {decision, factor}}: 'reducir' → ×0,5 · 'pausar' → 0 (solo en papel) · resto ×1. Vacío = todo normal. */
 export const SALUD = {};
+/** Pausas decididas a mano tras revisar un especialista (solo en papel, importe 0, sin Telegram), aunque el vigilante aún
+ *  no tenga muestra para pausarlo solo. QUITAR_PAUSA_MANUAL=1 las desactiva todas.
+ *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
+ *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
+export const PAUSA_MANUAL = { NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel' };
+export const pausaManual = (e, env = process.env) => (env.QUITAR_PAUSA_MANUAL === '1' ? null : PAUSA_MANUAL[e] || null);
 export function fijarSalud(s = {}) { for (const k of Object.keys(SALUD)) delete SALUD[k]; Object.assign(SALUD, s); }
-export const factorSalud = (estrategia) => { const f = SALUD[estrategia]?.factor; return Number.isFinite(f) && f >= 0 ? f : 1; };
-export const enPausa = (estrategia) => SALUD[estrategia]?.decision === 'pausar';
+export const factorSalud = (estrategia) => { if (pausaManual(estrategia)) return 0; const f = SALUD[estrategia]?.factor; return Number.isFinite(f) && f >= 0 ? f : 1; };
+export const enPausa = (estrategia) => !!pausaManual(estrategia) || SALUD[estrategia]?.decision === 'pausar';
 const conSalud = (x, est, h) => { const k = factorSalud(est); return k === 1 ? x : k === 0 ? 0 : h ? Math.max(5, Math.round((x * k) / 5) * 5) : Math.max(0.5, Math.round(x * k * 2) / 2); };
 export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {
   const x = conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h), k = factorArbitro(estrategia, valor, cuota);
