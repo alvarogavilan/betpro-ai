@@ -2,7 +2,7 @@
 
 Uso: python3 descargar_espn.py salida.jsonl.gz [año_inicio] [año_fin]
 Para cada competición (UEFA, copas nacionales y ligas domésticas que cubre football-data) pide el
-scoreboard por tramos de 10 días y guarda una fila por partido: fecha UTC, equipos (id y nombre),
+scoreboard día a día y guarda una fila por partido: fecha UTC, equipos (id y nombre),
 marcador, penaltis, ganador, estado, sede (ciudad/país) y notas («X avanza…»).
 Las ligas domésticas sirven para emparejar los ids de ESPN con los nombres de football-data (por fecha y
 marcador) y para tener hora de inicio y sede en todas las temporadas.
@@ -59,55 +59,49 @@ def fila(slug, ev):
             'notas': [n for n in notas if n]}
 
 
-def tramo(arg):
-    slug, a, b = arg
-    j = pedir(URL.format(slug=slug, a=a.strftime('%Y%m%d'), b=b.strftime('%Y%m%d')))
+URL1 = 'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d}&limit=300'
+
+
+def dia(arg):
+    slug, d = arg
+    j = pedir(URL1.format(slug=slug, d=d.strftime('%Y%m%d')))
     if j is None:
-        return slug, a, b, None
-    evs = j.get('events') or []
-    if len(evs) >= 300 and (b - a).days > 1:  # truncado: partir
-        m = a + (b - a) / 2
-        r1 = tramo((slug, a, m)); r2 = tramo((slug, m + dt.timedelta(days=1), b))
-        return slug, a, b, (r1[3] or []) + (r2[3] or [])
-    return slug, a, b, [f for f in (fila(slug, ev) for ev in evs) if f]
+        return slug, d, None
+    return slug, d, [f for f in (fila(slug, ev) for ev in (j.get('events') or [])) if f]
 
 
 def main():
+    # La API de fútbol de ESPN no acepta rangos de fechas (400): se pide día a día.
+    # UEFA: todos los días de julio a mayo. Ligas domésticas: viernes a lunes de agosto a mayo (basta para
+    # emparejar ids de ESPN con nombres de football-data y tener hora y sede de la mayoría de partidos).
     out = sys.argv[1]
     y0 = int(sys.argv[2]) if len(sys.argv) > 2 else 2005
     y1 = int(sys.argv[3]) if len(sys.argv) > 3 else 2026
-    slugs = UEFA + COPAS + LIGAS
-    # sondeo de formatos
-    for u in ['https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231003',
-              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231001-20231010',
-              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20231001-20231010&limit=300',
-              'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20231001-20231031&limit=300',
-              'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20101001-20101031&limit=300',
-              'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20071001-20071031&limit=300']:
-        ULTIMO.clear(); j = pedir(u, 2)
-        print('formato', u.split('soccer/')[1], '->', len((j or {}).get('events') or []) if j else None, ULTIMO.get('err', ''), flush=True)
-    # sondeo: qué slugs responden
     vivos = []
-    for s in slugs:
+    for s in UEFA + COPAS + LIGAS:
         n = 0
-        for (a, b) in [('20190201', '20190228'), ('20231001', '20231031'), ('20121001', '20121031')]:
-            j = pedir(URL.format(slug=s, a=a, b=b))
+        for d in ['20190213', '20231004', '20121003', '20191005', '20231007', '20121006', '20070926', '20070929']:
+            j = pedir(URL1.format(slug=s, d=d), 2)
             n += len((j or {}).get('events') or [])
-        print(f'sondeo {s}: {n} partidos {ULTIMO.get("err", "")}', flush=True)
+        print(f'sondeo {s}: {n} partidos {ULTIMO.get("err", "") if not n else ""}', flush=True)
         if n:
             vivos.append(s)
     tareas = []
     d = dt.date(y0, 7, 1)
     fin = min(dt.date(y1, 12, 31), dt.date.today())
     while d <= fin:
-        b = min(d + dt.timedelta(days=9), fin)
         for s in vivos:
-            tareas.append((s, d, b))
-        d = b + dt.timedelta(days=1)
+            if s in UEFA and d.month != 6:
+                tareas.append((s, d))
+            elif s in LIGAS and (d.weekday() >= 4 or d.weekday() == 0) and (d.month not in (6, 7) or s in ('rus.1', 'bra.1', 'usa.1')):
+                tareas.append((s, d))
+            elif s in COPAS and d.weekday() in (1, 2, 3) and d.month not in (6, 7):
+                tareas.append((s, d))
+        d += dt.timedelta(days=1)
     print(f'{len(tareas)} peticiones', flush=True)
     vistos = set(); n = 0; fallos = 0; cuenta = {}
-    with gzip.open(out, 'wt') as fo, ThreadPoolExecutor(12) as ex:
-        for i, (slug, a, b, filas) in enumerate(ex.map(tramo, tareas)):
+    with gzip.open(out, 'wt') as fo, ThreadPoolExecutor(16) as ex:
+        for i, (slug, d, filas) in enumerate(ex.map(dia, tareas)):
             if filas is None:
                 fallos += 1
                 continue
@@ -117,9 +111,9 @@ def main():
                     continue
                 vistos.add(k); n += 1; cuenta[slug] = cuenta.get(slug, 0) + 1
                 fo.write(json.dumps(f, ensure_ascii=False) + '\n')
-            if i % 2000 == 0:
+            if i % 5000 == 0:
                 print(f'{i}/{len(tareas)} · {n} partidos · {fallos} fallos', flush=True)
-    print(f'TOTAL {n} partidos, {fallos} tramos fallidos')
+    print(f'TOTAL {n} partidos, {fallos} días fallidos')
     for s in sorted(cuenta):
         print(f'  {s}: {cuenta[s]}')
 
