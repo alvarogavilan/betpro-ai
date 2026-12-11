@@ -1,13 +1,13 @@
 {
  "table_tennis_match": {
-  "eventos": 3423,
+  "eventos": 3427,
   "registrado": true,
-  "ultimo": "2026-12-11T08:56:43Z"
+  "ultimo": "2026-12-11T09:06:43Z"
  },
  "greyhound_racing_race": {
-  "eventos": 2629,
+  "eventos": 2633,
   "registrado": true,
-  "ultimo": "2026-12-11T08:56:43Z"
+  "ultimo": "2026-12-11T09:06:43Z"
  },
  "tennis_match": {
   "eventos": 1181,
@@ -15,9 +15,9 @@
   "ultimo": "2026-12-11T08:46:43Z"
  },
  "horse_racing_race": {
-  "eventos": 1738,
+  "eventos": 1740,
   "registrado": true,
-  "ultimo": "2026-12-11T08:56:43Z"
+  "ultimo": "2026-12-11T09:06:43Z"
  },
  "ice_hockey_match": {
   "eventos": 205,
