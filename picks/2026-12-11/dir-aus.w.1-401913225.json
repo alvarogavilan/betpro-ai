@@ -1,0 +1,25 @@
+{
+ "id": "dir-aus.w.1-401913225",
+ "tipo": "directo",
+ "enviado": "2026-12-11T06:18:41.359Z",
+ "inicio": "2026-12-11T06:18:41.359Z",
+ "partido": "Adelaide United  – Sydney FC ",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.19,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.w.1",
+  "evento": "401913225",
+  "dia": "2026-12-11",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Adelaide United Women vs Sydney FC Women",
+  "cuota": 2.06,
+  "cuotaNeta": 2.04,
+  "importe": 101,
+  "cuotaMenos": 1.85,
+  "cuotaMenosNeta": 1.83
+ }
+}
