@@ -41,12 +41,17 @@ jobs:
           cd reg && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com" && cd ..
           guardar() { ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "libro $(date -u +%FT%H:%M)")
             for i in 1 2 3; do git push -q origin HEAD:biblioteca-libro-registro && break; git pull -q --rebase origin biblioteca-libro-registro || true; sleep 5; done ) || true; }
-          FIN=$(( $(date +%s) + 335*60 ))
+          # estado (último precio guardado de cada mercado): se recupera del relevo anterior para guardar solo cambios
+          [ -f reg/estado.json.gz ] && gunzip -c reg/estado.json.gz > "$RUNNER_TEMP/libro_estado.json" || true
+          FIN=$(( $(date +%s) + 335*60 )); V=0
           while [ $(date +%s) -lt $FIN ]; do
             T0=$(date +%s)
             timeout 840 python3 -I scripts/comite/biblioteca_libro/libro_prediccion.py reg barrido || echo "el barrido falló esta vuelta"
+            # el estado se sube cada 2 h y al final (no en cada vuelta: la rama se reinicia sin historia cada día)
+            V=$((V + 1)); [ $((V % 8)) -eq 0 ] && [ -f "$RUNNER_TEMP/libro_estado.json" ] && gzip -c "$RUNNER_TEMP/libro_estado.json" > reg/estado.json.gz
             guardar
             bash scripts/comite/biblioteca_libro/empaquetar.sh reg biblioteca-libro-registro biblioteca-libro libro
             ESP=$(( 900 - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP || true
           done
+          [ -f "$RUNNER_TEMP/libro_estado.json" ] && gzip -c "$RUNNER_TEMP/libro_estado.json" > reg/estado.json.gz && guardar
           gh api -X POST repos/${{ github.repository }}/actions/workflows/biblioteca-libro.yml/dispatches -f ref=main -f inputs[modo]=barrido || true

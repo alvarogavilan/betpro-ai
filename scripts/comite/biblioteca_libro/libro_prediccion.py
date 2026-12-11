@@ -34,7 +34,7 @@ FUENTES = set((sys.argv[3] if len(sys.argv) > 3 else 'poly,kalshi').split(','))
 PG, PC = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
-ESTADO = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'libro_estado.json')
+ESTADO = os.environ.get('LIBRO_ESTADO') or os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'libro_estado.json')
 AHORA = time.time()
 PASO_KALSHI = 30 * 60
 PEND = os.path.join(DIR, 'pendientes.json.gz')
@@ -149,6 +149,7 @@ def poly_barrido(est, salida):
             tok0 = arr(m.get('clobTokenIds'))[0]
             elegidos.append((mid, tok0))
             if nuevo:
+                vistos[mid] = None
                 nuevos_cat.append(dict(tipo='m', f='poly', id=mid, ev=str(ev.get('id')), titulo=ev.get('title'), q=m.get('question'),
                                        slug=m.get('slug'), mt=m.get('sportsMarketType') or None, linea=num(m.get('line')),
                                        grupo=m.get('groupItemTitle') or None, lados=arr(m.get('outcomes')), tok0=tok0,
@@ -217,9 +218,10 @@ def kalshi_barrido(est, salida):
             n_m += 1
             yb = num(m.get('yes_bid_dollars')) if m.get('yes_bid_dollars') is not None else (num(m.get('yes_bid')) or 0) / 100
             ya = num(m.get('yes_ask_dollars')) if m.get('yes_ask_dollars') is not None else (num(m.get('yes_ask')) or 0) / 100
-            last = num(m.get('last_price_dollars')) if m.get('last_price_dollars') is not None else (num(m.get('last_price')) or 0) / 100
+            last = num(m.get('last_price_dollars')) if m.get('last_price_dollars') is not None else (num(m.get('last_price')) / 100 if num(m.get('last_price')) is not None else None)
             vol = num(m.get('volume_fp')) if m.get('volume_fp') is not None else num(m.get('volume'))
             if tk not in vistos:
+                vistos[tk] = None
                 ini = ts(m.get('occurrence_datetime')) or ts(e.get('strike_date'))
                 vence = ts(m.get('expected_expiration_time')) or ts(m.get('close_time'))
                 nuevos_cat.append(dict(tipo='m', f='kalshi', id=tk, ev=e.get('event_ticker'), serie=e.get('series_ticker'), titulo=e.get('title'),
@@ -239,38 +241,60 @@ def kalshi_barrido(est, salida):
 
 
 # ------------------------------------------------------------------ liquidación
-def liquidar(pend, salida, maximo=1500):
-    vencidos = sorted((v, f, i) for (f, i), v in pend.items() if v < AHORA)
+def liquidar(pend, salida, maximo=800):
+    """pend: {(fuente, id): [vence, próximo_intento]}. Lo no resuelto se vuelve a mirar a las 6 h; a los 21 días se abandona."""
+    vencidos = sorted((v[1], f, i) for (f, i), v in pend.items() if v[1] < AHORA)
     hechos = 0
-    lote_k = [i for _, f, i in vencidos if f == 'kalshi'][:maximo]
+    reintento = lambda k: pend[k].__setitem__(1, AHORA + 6 * 3600)
+    lote_k = [i for _, f, i in vencidos if f == 'kalshi'][:maximo * 4]
     for j in range(0, len(lote_k), 100):
-        d = http(K + '/markets?' + urllib.parse.urlencode({'tickers': ','.join(lote_k[j:j + 100]), 'limit': 200}))
-        for m in (d or {}).get('markets') or []:
+        trozo = lote_k[j:j + 100]
+        d = http(K + '/markets?' + urllib.parse.urlencode({'tickers': ','.join(trozo), 'limit': 200}))
+        if d is None:
+            continue
+        ok = set()
+        for m in d.get('markets') or []:
             r = m.get('result')
-            if r in ('yes', 'no', 'void', 'scalar') or m.get('status') in ('finalized', 'settled'):
-                if r in (None, ''):
-                    continue
+            if r not in (None, ''):
                 salida.append(['R', 'kalshi', m['ticker'], r if r != 'scalar' else num(m.get('settlement_value_dollars'))])
                 pend.pop(('kalshi', m['ticker']), None)
+                ok.add(m['ticker'])
                 hechos += 1
-    lote_p = [i for _, f, i in vencidos if f == 'poly'][:maximo]
+        for t in trozo:
+            if t not in ok and ('kalshi', t) in pend:
+                reintento(('kalshi', t))
+    lote_p = [i for _, f, i in vencidos if f == 'poly'][:maximo * 4]
+    mercados = {}
+    for j in range(0, len(lote_p), 50):     # gamma acepta varios id=… en /markets (si no, de uno en uno)
+        trozo = lote_p[j:j + 50]
+        d = http(f'{PG}/markets?' + '&'.join(f'id={i}' for i in trozo) + f'&limit={len(trozo)}')
+        if isinstance(d, list) and d:
+            for m in d:
+                mercados[str(m.get('id'))] = m
+        elif len(mercados) < maximo:
+            for i in trozo:
+                m = http(f'{PG}/markets/{i}')
+                if isinstance(m, dict):
+                    mercados[i] = m
     for i in lote_p:
-        m = http(f'{PG}/markets/{i}')
-        if not isinstance(m, dict):
+        m = mercados.get(i)
+        if m is None:
+            if i in lote_p[:maximo] and ('poly', i) in pend:
+                reintento(('poly', i))
             continue
         pr = [num(x) for x in arr(m.get('outcomePrices'))]
-        if m.get('closed') and pr and pr[0] is not None and (pr[0] >= 0.99 or pr[0] <= 0.01 or (m.get('umaResolutionStatus') == 'resolved')):
+        if m.get('closed') and pr and pr[0] is not None and (pr[0] >= 0.99 or pr[0] <= 0.01 or m.get('umaResolutionStatus') == 'resolved'):
             salida.append(['R', 'poly', i, pr[0]])
             pend.pop(('poly', i), None)
             hechos += 1
-        elif m.get('closed') is False and ts(m.get('endDate')) and ts(m.get('endDate')) > AHORA + 3600:
-            pend[('poly', i)] = ts(m.get('endDate')) + 3 * 3600      # aplazado: se vuelve a mirar después
-    # lo que lleva más de 21 días vencido sin resolverse se abandona (se apunta para saberlo)
+        else:
+            fin = ts(m.get('endDate'))
+            pend[('poly', i)][1] = max(AHORA + 6 * 3600, (fin + 3 * 3600) if fin else 0)
     for (f, i), v in list(pend.items()):
-        if v < AHORA - 21 * 86400:
+        if v[0] < AHORA - 21 * 86400:
             salida.append(['R', f, i, 'sin_resolver'])
             pend.pop((f, i))
-    print(f'liquidados {hechos} · vencidos pendientes {len(vencidos) - hechos} · pendientes totales {len(pend)}')
+    print(f'liquidados {hechos} · vencidos mirados {len(vencidos)} · pendientes totales {len(pend)}')
 
 
 def main():
@@ -287,13 +311,13 @@ def main():
             print('  ', json.dumps(x, ensure_ascii=False)[:300])
         print('filas:', len(salida), '· peticiones', stats['peticiones'], json.dumps(stats['http']))
         return
-    pend = {(f, i): v for f, i, v in cargar_json(PEND, [])}
+    pend = {(x[0], x[1]): [x[2], x[3] if len(x) > 3 else x[2]] for x in cargar_json(PEND, [])}
     for f, i, v in pend_nuevos:
-        pend.setdefault((f, i), v)
+        pend.setdefault((f, i), [v, v])
     liquidar(pend, salida)
     os.makedirs(DIR, exist_ok=True)
     with gzip.open(PEND, 'wt') as fo:
-        json.dump([[f, i, round(v)] for (f, i), v in pend.items()], fo, separators=(',', ':'))
+        json.dump([[f, i, round(v[0]), round(v[1])] for (f, i), v in pend.items()], fo, separators=(',', ':'))
     if salida:
         d = datetime.fromtimestamp(AHORA, timezone.utc)
         p = os.path.join(DIR, 'fotos', d.strftime('%Y-%m-%d'), d.strftime('%H%M%S') + '.jsonl.gz')
@@ -301,6 +325,10 @@ def main():
         with gzip.open(p, 'wt') as fo:
             for x in salida:
                 fo.write(json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '\n')
+    # lo ya liquidado o abandonado sale del estado (ya no está abierto)
+    for clave, f in (('poly_vistos', 'poly'), ('kalshi_vistos', 'kalshi')):
+        if clave in est:
+            est[clave] = {i: v for i, v in est[clave].items() if (f, i) in pend}
     with open(ESTADO, 'w') as fo:
         json.dump(est, fo)
     print('filas guardadas', len(salida), '· peticiones', stats['peticiones'], json.dumps(stats['http']))

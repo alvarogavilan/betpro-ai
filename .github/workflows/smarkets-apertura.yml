@@ -42,10 +42,12 @@ jobs:
           cd reg && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com" && cd ..
           guardar() { ( cd reg && git add -A && (git diff --cached --quiet || git commit -qm "apertura $(date -u +%FT%H:%M)")
             for i in 1 2 3; do git push -q origin HEAD:smarkets-apertura-registro && break; git pull -q --rebase origin smarkets-apertura-registro || true; sleep 5; done ) || true; }
+          [ -f reg/estado.json.gz ] && gunzip -c reg/estado.json.gz > "$RUNNER_TEMP/smk_apertura_estado.json" || true
           FIN=$(( $(date +%s) + 335*60 ))
           while [ $(date +%s) -lt $FIN ]; do
             T0=$(date +%s)
             timeout 9000 node scripts/comite/biblioteca_libro/smarkets_apertura.mjs reg fotos 80 1560 || echo "la foto falló esta vuelta"
+            [ -f "$RUNNER_TEMP/smk_apertura_estado.json" ] && gzip -c "$RUNNER_TEMP/smk_apertura_estado.json" > reg/estado.json.gz
             guardar
             bash scripts/comite/biblioteca_libro/empaquetar.sh reg smarkets-apertura-registro biblioteca-libro smk
             ESP=$(( 10800 - ($(date +%s) - T0) )); REST=$(( FIN - $(date +%s) ))
