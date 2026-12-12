@@ -42,19 +42,6 @@
   },
   "fotos": 2
  },
- "B1|2026-12-11|Genk|Oud-Heverlee Leuven": {
-  "div": "B1",
-  "inicio": "2026-12-11T19:45:00.000Z",
-  "local": "Genk",
-  "visitante": "Oud-Heverlee Leuven",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45477511",
-   "local": "Racing Genk",
-   "visitante": "OH Leuven"
-  },
-  "fotos": 1
- },
  "B1|2026-12-12|Kortrijk|Lommel SK": {
   "div": "B1",
   "inicio": "2026-12-12T15:00:00.000Z",
@@ -106,19 +93,6 @@
    "visitante": "Standard de Liège"
   },
   "fotos": 2
- },
- "D1|2026-12-11|Hamburg|Schalke 04": {
-  "div": "D1",
-  "inicio": "2026-12-11T19:30:00.000Z",
-  "local": "Hamburg",
-  "visitante": "Schalke 04",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473149",
-   "local": "Hamburger SV",
-   "visitante": "Schalke 04"
-  },
-  "fotos": 1
  },
  "D1|2026-12-12|Dortmund|Augsburg": {
   "div": "D1",
@@ -846,19 +820,6 @@
   },
   "fotos": 2
  },
- "F1|2026-12-11|Auxerre|Toulouse": {
-  "div": "F1",
-  "inicio": "2026-12-11T19:45:00.000Z",
-  "local": "Auxerre",
-  "visitante": "Toulouse",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45472970",
-   "local": "Auxerre",
-   "visitante": "Toulouse"
-  },
-  "fotos": 1
- },
  "F1|2026-12-12|Paris SG|Paris FC": {
   "div": "F1",
   "inicio": "2026-12-12T16:15:00.000Z",
@@ -923,71 +884,6 @@
    "visitante": "Lens"
   },
   "fotos": 2
- },
- "F2|2026-12-11|Boulogne|Rodez": {
-  "div": "F2",
-  "inicio": "2026-12-11T19:00:00.000Z",
-  "local": "Boulogne",
-  "visitante": "Rodez",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473086",
-   "local": "US Boulogne",
-   "visitante": "Rodez"
-  },
-  "fotos": 1
- },
- "F2|2026-12-11|Guingamp|Dijon": {
-  "div": "F2",
-  "inicio": "2026-12-11T19:00:00.000Z",
-  "local": "Guingamp",
-  "visitante": "Dijon",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473081",
-   "local": "Guingamp",
-   "visitante": "Dijon"
-  },
-  "fotos": 1
- },
- "F2|2026-12-11|Laval|Dunkerque": {
-  "div": "F2",
-  "inicio": "2026-12-11T19:00:00.000Z",
-  "local": "Laval",
-  "visitante": "Dunkerque",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473083",
-   "local": "Stade Lavallois",
-   "visitante": "USL Dunkerque"
-  },
-  "fotos": 1
- },
- "F2|2026-12-11|Nancy|Clermont": {
-  "div": "F2",
-  "inicio": "2026-12-11T19:00:00.000Z",
-  "local": "Nancy",
-  "visitante": "Clermont",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473123",
-   "local": "AS Nancy",
-   "visitante": "Clermont"
-  },
-  "fotos": 1
- },
- "F2|2026-12-11|Nantes|Annecy": {
-  "div": "F2",
-  "inicio": "2026-12-11T19:00:00.000Z",
-  "local": "Nantes",
-  "visitante": "Annecy",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45473087",
-   "local": "Nantes",
-   "visitante": "Annecy FC"
-  },
-  "fotos": 1
  },
  "F2|2026-12-12|Pau FC|St Etienne": {
   "div": "F2",
@@ -1061,19 +957,6 @@
   "visitante": "Asteras Tripolis",
   "cand": {},
   "fotos": 2
- },
- "I1|2026-12-11|Udinese|Frosinone": {
-  "div": "I1",
-  "inicio": "2026-12-11T19:45:00.000Z",
-  "local": "Udinese",
-  "visitante": "Frosinone",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45472879",
-   "local": "Udinese",
-   "visitante": "Frosinone"
-  },
-  "fotos": 1
  },
  "I1|2026-12-12|Cagliari|Venezia": {
   "div": "I1",
@@ -1573,19 +1456,6 @@
    "visitante": "Racing Santander"
   },
   "fotos": 2
- },
- "SP2|2026-12-11|Almeria|Albacete": {
-  "div": "SP2",
-  "inicio": "2026-12-11T19:30:00.000Z",
-  "local": "Almeria",
-  "visitante": "Albacete",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487548",
-   "local": "Almería",
-   "visitante": "Albacete"
-  },
-  "fotos": 1
  },
  "SP2|2026-12-12|Leganes|Ceuta": {
   "div": "SP2",

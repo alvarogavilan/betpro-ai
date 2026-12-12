@@ -26,5 +26,251 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-11T00:00:40.099Z"
+ },
+ "D1|2026-12-12|Paderborn|Elversberg": {
+  "estado": "final",
+  "marcador": [
+   1,
+   4
+  ],
+  "goles": [
+   [
+    "43'",
+    "v"
+   ],
+   [
+    "45'+1'",
+    "v"
+   ],
+   [
+    "49'",
+    "v"
+   ],
+   [
+    "51'",
+    "v"
+   ],
+   [
+    "81'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "45'+1'"
+  },
+  "espn": "401884701",
+  "nombres_espn": [
+   "SC Paderborn 07",
+   "SV Elversberg"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "E0|2026-12-12|Liverpool|Leeds": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878743",
+  "nombres_espn": [
+   "Liverpool",
+   "Leeds United"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "E3|2026-12-12|Oldham|Gillingham": {
+  "estado": "final",
+  "marcador": [
+   3,
+   1
+  ],
+  "goles": [
+   [
+    "25'",
+    "l"
+   ],
+   [
+    "60'",
+    "l"
+   ],
+   [
+    "81'",
+    "v"
+   ],
+   [
+    "85'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "60'",
+   "A": null
+  },
+  "espn": "401881221",
+  "nombres_espn": [
+   "Oldham Athletic",
+   "Gillingham"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "E3|2026-12-12|Shrewsbury|Port Vale": {
+  "estado": "final",
+  "marcador": [
+   2,
+   3
+  ],
+  "goles": [
+   [
+    "68'",
+    "v"
+   ],
+   [
+    "76'",
+    "v"
+   ],
+   [
+    "86'",
+    "l"
+   ],
+   [
+    "90'+3'",
+    "l"
+   ],
+   [
+    "90'+6'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "76'"
+  },
+  "espn": "401881218",
+  "nombres_espn": [
+   "Shrewsbury Town",
+   "Port Vale"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "I1|2026-12-12|Cagliari|Venezia": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401874820",
+  "nombres_espn": [
+   "Cagliari",
+   "Venezia"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "I1|2026-12-12|Lecce|Sassuolo": {
+  "estado": "final",
+  "marcador": [
+   0,
+   1
+  ],
+  "goles": [
+   [
+    "34'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401874982",
+  "nombres_espn": [
+   "Lecce",
+   "Sassuolo"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "I2|2026-12-12|Juve Stabia|Padova": {
+  "estado": "final",
+  "marcador": [
+   2,
+   1
+  ],
+  "goles": [
+   [
+    "34'",
+    "l"
+   ],
+   [
+    "45'",
+    "v"
+   ],
+   [
+    "83'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401899496",
+  "nombres_espn": [
+   "Juve Stabia",
+   "Padova"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
+ },
+ "SP2|2026-12-12|Cadiz|Sabadell": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "11'",
+    "l"
+   ],
+   [
+    "38'",
+    "l"
+   ],
+   [
+    "54'",
+    "v"
+   ],
+   [
+    "57'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "38'",
+   "A": null
+  },
+  "espn": "401883093",
+  "nombres_espn": [
+   "Cádiz",
+   "CD Sabadell"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T19:49:16.457Z"
  }
 }
