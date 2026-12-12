@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.scotland-league-2-ls1793049",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:30:15.574Z",
+ "inicio": "2026-12-12T15:30:15.574Z",
+ "partido": "Clyde – Elgin City",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.scotland-league-2",
+  "evento": "ls1793049",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
