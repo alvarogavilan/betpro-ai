@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.turkiye-2nd-lig-white-group-ls1831337",
+ "tipo": "directo",
+ "enviado": "2026-12-12T11:27:38.154Z",
+ "inicio": "2026-12-12T11:27:38.154Z",
+ "partido": "Hatayspor – Adana Demirspor",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 22)",
+ "cuota": 1.74,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-2nd-lig-white-group",
+  "evento": "ls1831337",
+  "dia": "2026-12-12",
+  "minuto": 22
+ }
+}
