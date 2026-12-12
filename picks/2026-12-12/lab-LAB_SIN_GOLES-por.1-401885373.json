@@ -9,7 +9,7 @@
  "partido": "Estoril – Santa Clara",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 85)",
  "cuota": 1.42,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "por.1",
   "evento": "401885373",
@@ -17,5 +17,8 @@
   "minuto": 85,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 1,5)",
+ "liquidado": "2026-12-12T19:02:00.800Z"
 }

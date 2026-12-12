@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 18:51 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 19:02 UTC.
 
 ## Balance
 
@@ -17,6 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Sampdoria – Vicenza | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | RAAL La Louvière – Antwerp | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Lexington SC – Sporting Jax | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Vasas Budapest – Ujpest | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 150 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Toulouse – Paris Saint-Germain W | Menos de 1,5 goles del partido (iba 0-1, min 85) | 1,42 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Lecce – Sassuolo | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hradec Kralove – FC Zbrojovka Brno | Menos de 2,5 goles del partido (iba 0-2, min 84) | 1,48 | 0 € | ⏳  |  |
@@ -54,9 +58,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Winterthur – Kriens | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | St. Gallen – FC Vaduz | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Lecce – Sassuolo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Estoril – Santa Clara | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Valencia – Barcelona | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | FC Utrecht – Fortuna Sittard | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Estoril – Santa Clara | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ❌ 2-0 | 0,00 € |
+| 2026-12-12 | directo_lab | Valencia – Barcelona | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ❌ 1-2 | 0,00 € |
+| 2026-12-12 | directo_lab | FC Utrecht – Fortuna Sittard | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-12 | directo_lab | Al-Wasl – Sharjah Cultural Club | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Algeciras – CD Teruel | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Lugo – Leonesa | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
