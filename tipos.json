@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 5286,
+  "eventos": 5295,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3953,
+  "eventos": 3955,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "tennis_match": {
-  "eventos": 1630,
+  "eventos": 1631,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "horse_racing_race": {
-  "eventos": 3233,
+  "eventos": 3235,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "ice_hockey_match": {
-  "eventos": 471,
+  "eventos": 472,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "basketball_match": {
-  "eventos": 1382,
+  "eventos": 1396,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "football_match": {
-  "eventos": 2047,
+  "eventos": 2066,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "cricket_match": {
   "eventos": 355,
@@ -60,19 +60,19 @@
   "ultimo": "2026-12-12T14:41:43Z"
  },
  "snooker_match": {
-  "eventos": 438,
+  "eventos": 439,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "volleyball_match": {
-  "eventos": 177,
+  "eventos": 179,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "handball_match": {
-  "eventos": 345,
+  "eventos": 355,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "current_affairs": {
   "eventos": 17,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 17,
+  "eventos": 19,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T16:49:08Z"
  },
  "american_football_outright": {
   "eventos": 4,
