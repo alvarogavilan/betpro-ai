@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.england-national-league-north-ls1823098",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:25:00.649Z",
+ "inicio": "2026-12-12T15:25:00.649Z",
+ "partido": "Chester FC – Chorley",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.21,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-national-league-north",
+  "evento": "ls1823098",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
