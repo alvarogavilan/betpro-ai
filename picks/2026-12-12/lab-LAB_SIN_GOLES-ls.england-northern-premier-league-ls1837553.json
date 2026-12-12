@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-northern-premier-league-ls1837553",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:47:18.873Z",
+ "inicio": "2026-12-12T16:47:18.873Z",
+ "partido": "Hyde United – Bamber Bridge",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 89)",
+ "cuota": 1.26,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-northern-premier-league",
+  "evento": "ls1837553",
+  "dia": "2026-12-12",
+  "minuto": 89,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
