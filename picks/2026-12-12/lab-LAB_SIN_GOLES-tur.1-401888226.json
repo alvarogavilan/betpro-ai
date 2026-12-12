@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-tur.1-401888226",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:40:31.612Z",
+ "inicio": "2026-12-12T14:40:31.612Z",
+ "partido": "Alanyaspor – Samsunspor",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "tur.1",
+  "evento": "401888226",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
