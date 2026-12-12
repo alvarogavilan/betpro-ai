@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.thailand-thai-league-ls1847115",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:08:22.150Z",
+ "inicio": "2026-12-12T13:08:22.150Z",
+ "partido": "Sukhothai FC – Chiangrai United",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.thailand-thai-league",
+  "evento": "ls1847115",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
