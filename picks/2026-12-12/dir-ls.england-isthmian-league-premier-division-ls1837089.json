@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.england-isthmian-league-premier-division-ls1837089",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:30:13.684Z",
+ "inicio": "2026-12-12T15:30:13.684Z",
+ "partido": "Cheshunt – Whyteleafe",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.92,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-isthmian-league-premier-division",
+  "evento": "ls1837089",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
