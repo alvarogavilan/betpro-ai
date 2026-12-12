@@ -1,43 +1,43 @@
 {
  "table_tennis_match": {
-  "eventos": 5141,
+  "eventos": 5152,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3873,
+  "eventos": 3889,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "tennis_match": {
-  "eventos": 1604,
+  "eventos": 1608,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "horse_racing_race": {
-  "eventos": 3146,
+  "eventos": 3162,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "ice_hockey_match": {
-  "eventos": 446,
+  "eventos": 454,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "basketball_match": {
-  "eventos": 1306,
+  "eventos": 1319,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "football_match": {
-  "eventos": 1662,
+  "eventos": 1791,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "cricket_match": {
-  "eventos": 348,
+  "eventos": 350,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "csgo_match": {
   "eventos": 48,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 284,
+  "eventos": 286,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,24 +55,24 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 70,
+  "eventos": 71,
   "registrado": false,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "snooker_match": {
-  "eventos": 408,
+  "eventos": 413,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "volleyball_match": {
-  "eventos": 163,
+  "eventos": 167,
   "registrado": true,
-  "ultimo": "2026-12-11T18:27:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "handball_match": {
-  "eventos": 291,
+  "eventos": 296,
   "registrado": true,
-  "ultimo": "2026-12-12T13:40:14Z"
+  "ultimo": "2026-12-12T13:52:40Z"
  },
  "current_affairs": {
   "eventos": 17,
