@@ -1,0 +1,25 @@
+{
+ "id": "dir-esp.1-401882771",
+ "tipo": "directo",
+ "enviado": "2026-12-12T13:27:37.233Z",
+ "inicio": "2026-12-12T13:27:37.233Z",
+ "partido": "Levante – Alavés",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.14,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.1",
+  "evento": "401882771",
+  "dia": "2026-12-12",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Levante UD vs Alaves",
+  "cuota": 2.12,
+  "cuotaNeta": 2.1,
+  "importe": 103,
+  "cuotaMenos": 1.81,
+  "cuotaMenosNeta": 1.79
+ }
+}
