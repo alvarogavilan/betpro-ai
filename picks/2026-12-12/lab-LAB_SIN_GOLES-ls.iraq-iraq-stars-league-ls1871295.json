@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.iraq-iraq-stars-league-ls1871295",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:02:33.067Z",
+ "inicio": "2026-12-12T16:02:33.067Z",
+ "partido": "Al-Gharraf – Zakho",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iraq-iraq-stars-league",
+  "evento": "ls1871295",
+  "dia": "2026-12-12",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
