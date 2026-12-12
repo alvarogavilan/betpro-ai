@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 08:27 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 09:22 UTC.
 
 ## Balance
 
@@ -17,9 +17,12 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Pulau Pinang – Johor Darul Ta'zim FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Tai Po – Lee Man FC | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Gamba Osaka – Tokyo Verdy 1969 | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Osaka – SC Sagamihara | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Canberra United FC W – Wellington Phoenix W | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Central Coast Mariners FC – Brisbane Roar FC | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Central Coast Mariners FC – Brisbane Roar FC | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-12 | directo | North District – Eastern District | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ✅ 1-2 al descanso | +238,50 € |
 | 2026-12-12 | directo_lab | FC Osaka – SC Sagamihara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Oita Trinita – Tegevajaro Miyazaki | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
