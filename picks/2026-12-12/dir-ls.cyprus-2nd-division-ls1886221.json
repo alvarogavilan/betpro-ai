@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.46,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.cyprus-2nd-division",
   "evento": "ls1886221",
   "dia": "2026-12-12",
   "minuto": 25
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 8') · aviso en el min 25",
+ "liquidado": "2026-12-12T13:30:47.524Z",
+ "avisado": "2026-12-12T13:30:47.524Z"
 }
