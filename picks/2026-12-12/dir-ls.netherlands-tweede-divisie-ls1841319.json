@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.netherlands-tweede-divisie-ls1841319",
+ "tipo": "directo",
+ "enviado": "2026-12-12T13:57:49.726Z",
+ "inicio": "2026-12-12T13:57:49.726Z",
+ "partido": "GVVV Veenendaal – Jong Sparta Rotterdam",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.18,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.netherlands-tweede-divisie",
+  "evento": "ls1841319",
+  "dia": "2026-12-12",
+  "minuto": 26
+ }
+}
