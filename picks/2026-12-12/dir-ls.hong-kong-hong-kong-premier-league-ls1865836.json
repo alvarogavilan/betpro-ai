@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.hong-kong-hong-kong-premier-league-ls1865836",
+ "tipo": "directo",
+ "enviado": "2026-12-12T07:32:17.723Z",
+ "inicio": "2026-12-12T07:32:17.723Z",
+ "partido": "North District – Eastern District",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.59,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.hong-kong-hong-kong-premier-league",
+  "evento": "ls1865836",
+  "dia": "2026-12-12",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "North District vs Eastern District",
+  "sinMercado": true
+ }
+}
