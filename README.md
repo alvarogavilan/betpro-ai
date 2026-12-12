@@ -1,22 +1,31 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 13:52 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 14:02 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 73 | 37 | 35 | 9200 € | +1284,00 € | 14,0 % |
-| directo | 67 | 36 | 30 | 8850 € | +1540,50 € | 17,4 % |
+| **Total** | 75 | 37 | 37 | 9500 € | +984,00 € | 10,4 % |
+| directo | 69 | 36 | 32 | 9150 € | +1240,50 € | 13,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 73 | 37 | 35 | 9200 € | +1284,00 € | 14,0 % |
+| 2026-12 | 75 | 37 | 37 | 9500 € | +984,00 € | 10,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Cavese – Inter U23 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Forli – Perugia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Atalanta U23 – Pianese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | ASD Pineto – Torres | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | HHC Hardenberg – Hoek | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 1,95 | 150 € | ⏳  |  |
+| 2026-12-12 | directo_lab | AZ Picerno ASD – Casertana | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Lumezzane – Treviso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Rkav Volendam – Katwijk | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | GVVV Veenendaal – Jong Sparta Rotterdam | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,18 | 150 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Reading U18 – Aston Villa U18 | Menos de 3,5 goles del partido (iba 1-2, min 85) | 1,45 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Diyala – Al Shorta | Menos de 2,5 goles del partido (iba 1-1, min 84) | 1,46 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hertha Berlin – SV Darmstadt 98 | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -35,8 +44,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | PSV Eindhoven – Ter Leede | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Alanyaspor – Samsunspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Red Star FC 93 – Grenoble | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo | Levante – Alavés | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,14 | 150 € | ⏳  |  |
-| 2026-12-12 | directo | Hoffenheim W – Hamburger SV | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,16 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Levante – Alavés | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,14 | 150 € | ❌ 2-0 al descanso | −150,00 € |
+| 2026-12-12 | directo | Hoffenheim W – Hamburger SV | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,16 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-12 | directo_lab | Slaven – Rudes | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Neom SC – Al Taawoun | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Sukhothai FC – Chiangrai United | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |

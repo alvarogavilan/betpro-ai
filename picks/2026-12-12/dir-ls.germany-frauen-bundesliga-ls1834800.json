@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 2.16,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.germany-frauen-bundesliga",
   "evento": "ls1834800",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "1899 Hoffenheim Women vs Hamburger SV Women",
   "sinMercado": true
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 19') · aviso en el min 26",
+ "liquidado": "2026-12-12T14:02:47.787Z",
+ "avisado": "2026-12-12T14:02:47.787Z"
 }
