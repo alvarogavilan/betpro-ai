@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.thailand-thai-league-ls1847117",
+ "tipo": "directo",
+ "enviado": "2026-12-12T11:25:45.028Z",
+ "inicio": "2026-12-12T11:25:45.028Z",
+ "partido": "Lamphun Warrior – Prachuap FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.16,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.thailand-thai-league",
+  "evento": "ls1847117",
+  "dia": "2026-12-12",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Lamphun Warrior vs Prachuap FC",
+  "sinMercado": true
+ }
+}
