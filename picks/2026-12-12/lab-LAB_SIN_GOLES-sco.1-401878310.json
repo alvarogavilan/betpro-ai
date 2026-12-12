@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-sco.1-401878310",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:39:26.784Z",
+ "inicio": "2026-12-12T16:39:26.784Z",
+ "partido": "Kilmarnock – Dundee",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 81)",
+ "cuota": 1.64,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.1",
+  "evento": "401878310",
+  "dia": "2026-12-12",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
