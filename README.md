@@ -1,31 +1,56 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 14:02 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 14:35 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 75 | 37 | 37 | 9500 € | +984,00 € | 10,4 % |
-| directo | 69 | 36 | 32 | 9150 € | +1240,50 € | 13,6 % |
+| **Total** | 78 | 40 | 37 | 9950 € | +1453,50 € | 14,6 % |
+| directo | 72 | 39 | 32 | 9600 € | +1710,00 € | 17,8 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 75 | 37 | 37 | 9500 € | +984,00 € | 10,4 % |
+| 2026-12 | 78 | 40 | 37 | 9950 € | +1453,50 € | 14,6 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Rohda Raalte – Jong Almere City FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Esteghlal – Shams Azar Qazvin | Menos de 2,5 goles del partido (iba 2-0, min 84) | 1,48 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Mantova – Benevento | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Juve Stabia – Padova | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | HNK Gorica – NK Istra 1961 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Mlada Boleslav – Pardubice | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Inter Kashi – NorthEast United FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Cagliari – Venezia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Asteras Tripolis B – Marko | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Baniyas – Shabab Al-Ahli Dubai FC | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Norwich City U18 – Crystal Palace U18 | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Quevilly – Aubagne | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Versailles – Concarneau | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Le Puy – Rouen | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Stevenage – Stockport County | Menos de 1,5 goles del partido (iba 0-1, min 85) | 1,42 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Ayutthaya United FC – Buriram United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Halkanoras Idaliou – APEA Akrotiri | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Enosis Paralimni – Ermis Aradippou | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Ayia Napa – MEAP Nisou | Menos de 3,5 goles del partido (iba 0-3, min 85) | 1,42 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Laci – KF Tirana | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Iraklis Gerolakkou – PAEEK | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Miercurea Ciuc – FCV Farul Constanta | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Stoke City – West Bromwich Albion | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Preston North End – Middlesbrough | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | ASIL Lysi – Polemidion | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Cavese – Inter U23 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Forli – Perugia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Atalanta U23 – Pianese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | ASD Pineto – Torres | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo | HHC Hardenberg – Hoek | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 1,95 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | HHC Hardenberg – Hoek | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 1,95 | 150 € | ✅ 3-0 al descanso | +142,50 € |
 | 2026-12-12 | directo_lab | AZ Picerno ASD – Casertana | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Lumezzane – Treviso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo | Rkav Volendam – Katwijk | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ⏳  |  |
-| 2026-12-12 | directo | GVVV Veenendaal – Jong Sparta Rotterdam | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,18 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Rkav Volendam – Katwijk | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,00 | 150 € | ✅ 2-1 al descanso | +150,00 € |
+| 2026-12-12 | directo | GVVV Veenendaal – Jong Sparta Rotterdam | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,18 | 150 € | ✅ 2-1 al descanso | +177,00 € |
 | 2026-12-12 | directo_lab | Reading U18 – Aston Villa U18 | Menos de 3,5 goles del partido (iba 1-2, min 85) | 1,45 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Diyala – Al Shorta | Menos de 2,5 goles del partido (iba 1-1, min 84) | 1,46 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hertha Berlin – SV Darmstadt 98 | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -56,7 +81,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Tranmere Rovers – York City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Chesterfield – Grimsby Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo | Enosis Paralimni – Ermis Aradippou | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,46 | 150 € | ❌ 1-1 al descanso | −150,00 € |
-| 2026-12-12 | directo_lab | Watburgia – ADO Den Haag | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Watburgia – ADO Den Haag | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | FK Vardar Skopje – FK Skopje | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Werder Bremen W – Eintracht Frankfurt W | Menos de 3,5 goles del partido (iba 1-2, min 78) | 1,79 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hai Phong – Bac Ninh | Menos de 3,5 goles del partido (iba 2-1, min 78) | 1,79 | 0 € | ⏳  |  |

@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.18,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.netherlands-tweede-divisie",
   "evento": "ls1841319",
   "dia": "2026-12-12",
   "minuto": 26
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 2', 14', 45') · aviso en el min 26",
+ "liquidado": "2026-12-12T14:35:02.917Z",
+ "avisado": "2026-12-12T14:35:02.917Z"
 }
