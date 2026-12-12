@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.vietnam-v-league-ls1880413",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T11:29:14.338Z",
+ "inicio": "2026-12-12T11:29:14.338Z",
+ "partido": "Hai Phong – Bac Ninh",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.vietnam-v-league",
+  "evento": "ls1880413",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
