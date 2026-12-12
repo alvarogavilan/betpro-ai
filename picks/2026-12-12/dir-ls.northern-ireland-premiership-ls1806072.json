@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.38,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.northern-ireland-premiership",
   "evento": "ls1806072",
   "dia": "2026-12-12",
   "minuto": 26
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 10', 18') · aviso en el min 26",
+ "liquidado": "2026-12-12T15:56:57.088Z",
+ "avisado": "2026-12-12T15:56:57.088Z"
 }

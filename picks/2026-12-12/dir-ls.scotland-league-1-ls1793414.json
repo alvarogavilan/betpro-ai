@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.35,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.scotland-league-1",
   "evento": "ls1793414",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Alloa vs Ross County",
   "sinMercado": true
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 13', 16', 44') · aviso en el min 25",
+ "liquidado": "2026-12-12T15:56:57.088Z",
+ "avisado": "2026-12-12T15:56:57.088Z"
 }
