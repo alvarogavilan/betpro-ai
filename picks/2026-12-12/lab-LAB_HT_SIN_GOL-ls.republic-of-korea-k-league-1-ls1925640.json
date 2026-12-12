@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.republic-of-korea-k-league-1-ls1925640",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T05:30:11.887Z",
+ "inicio": "2026-12-12T05:30:11.887Z",
+ "partido": "Gwangju FC – Seoul E-Land FC",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.republic-of-korea-k-league-1",
+  "evento": "ls1925640",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
