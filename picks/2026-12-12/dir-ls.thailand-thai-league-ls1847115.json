@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.1,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.thailand-thai-league",
   "evento": "ls1847115",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Sukhothai FC vs Chiangrai United",
   "sinMercado": true
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 21') · aviso en el min 25",
+ "liquidado": "2026-12-12T12:33:38.851Z",
+ "avisado": "2026-12-12T12:33:38.851Z"
 }

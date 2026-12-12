@@ -1,28 +1,38 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:12 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:33 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 70 | 36 | 33 | 8750 € | +1446,00 € | 16,5 % |
-| directo | 64 | 35 | 28 | 8400 € | +1702,50 € | 20,3 % |
+| **Total** | 71 | 36 | 34 | 8900 € | +1296,00 € | 14,6 % |
+| directo | 65 | 35 | 29 | 8550 € | +1552,50 € | 18,2 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 70 | 36 | 33 | 8750 € | +1446,00 € | 16,5 % |
+| 2026-12 | 71 | 36 | 34 | 8900 € | +1296,00 € | 14,6 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Stoke City U18 – Leeds United U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Reading U18 – Aston Villa U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | OB Q W – FC Nordsjaelland W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Port FC – Ratchaburi FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Cartagena – Atletico Madrid B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Al-Gharraf – Zakho | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Persija Jakarta – Bali United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | FC Copenhagen W – AGF W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Dynamo Kyiv – Livyi Bereg | Menos de 1,5 goles del partido (iba 1-0, min 87) | 1,34 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | ASA Aarhus W – HB Koege W | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,92 | 150 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Keciorengucu – Mardin Buyuksehir Basakspor | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Sivasspor – Fatih Karagumruk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Erzurumspor FK – Kasımpaşa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Erzurum BB – Kasimpasa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | AC Milan W – Fiorentina W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo | Sukhothai FC – Chiangrai United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,10 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Sukhothai FC – Chiangrai United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,10 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-12 | directo_lab | Feirense – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hai Phong – Bac Ninh | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo | Hatayspor – Adana Demirspor | Más de 2,5 goles en la 1ª parte (iba 2-0, min 22) | 1,74 | 150 € | ✅ 2-1 al descanso | +111,00 € |
