@@ -272,5 +272,137 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-12T19:49:16.457Z"
+ },
+ "N1|2026-12-12|Heerenveen|Go Ahead Eagles": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "56'",
+    "l"
+   ],
+   [
+    "77'",
+    "l"
+   ],
+   [
+    "88'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "77'",
+   "A": null
+  },
+  "espn": "401875513",
+  "nombres_espn": [
+   "Heerenveen",
+   "Go Ahead Eagles"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T22:41:38.887Z"
+ },
+ "N1|2026-12-12|Zwolle|Excelsior": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "2'",
+    "v"
+   ],
+   [
+    "22'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "22'"
+  },
+  "espn": "401875515",
+  "nombres_espn": [
+   "PEC Zwolle",
+   "Excelsior"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T22:41:38.887Z"
+ },
+ "SP1|2026-12-12|Malaga|Barcelona": {
+  "estado": "final",
+  "marcador": [
+   0,
+   6
+  ],
+  "goles": [
+   [
+    "15'",
+    "v"
+   ],
+   [
+    "33'",
+    "v"
+   ],
+   [
+    "45'+4'",
+    "v"
+   ],
+   [
+    "76'",
+    "v"
+   ],
+   [
+    "80'",
+    "v"
+   ],
+   [
+    "85'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "33'"
+  },
+  "espn": "401882770",
+  "nombres_espn": [
+   "Málaga",
+   "Barcelona"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T22:41:38.887Z"
+ },
+ "SP1|2026-12-12|Betis|Santander": {
+  "estado": "final",
+  "marcador": [
+   1,
+   1
+  ],
+  "goles": [
+   [
+    "30'",
+    "v"
+   ],
+   [
+    "66'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401882775",
+  "nombres_espn": [
+   "Real Betis",
+   "Racing Santander"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-12T22:41:38.887Z"
  }
 }

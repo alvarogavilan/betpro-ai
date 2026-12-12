@@ -318,19 +318,6 @@
   },
   "fotos": 2
  },
- "E1|2026-12-11|Bolton|Wrexham": {
-  "div": "E1",
-  "inicio": "2026-12-11T20:00:00.000Z",
-  "local": "Bolton",
-  "visitante": "Wrexham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45483965",
-   "local": "Bolton",
-   "visitante": "Wrexham"
-  },
-  "fotos": 1
- },
  "E1|2026-12-12|Preston|Middlesbrough": {
   "div": "E1",
   "inicio": "2026-12-12T12:30:00.000Z",
@@ -1251,19 +1238,6 @@
   },
   "fotos": 2
  },
- "P1|2026-12-11|Academico Viseu|Arouca": {
-  "div": "P1",
-  "inicio": "2026-12-11T20:15:00.000Z",
-  "local": "Academico Viseu",
-  "visitante": "Arouca",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45484010",
-   "local": "Académico de Viseu",
-   "visitante": "Arouca"
-  },
-  "fotos": 1
- },
  "P1|2026-12-12|Estoril|Santa Clara": {
   "div": "P1",
   "inicio": "2026-12-12T15:30:00.000Z",
@@ -1336,19 +1310,6 @@
    "visitante": "Dundee"
   },
   "fotos": 2
- },
- "SP1|2026-12-11|Elche|Sevilla": {
-  "div": "SP1",
-  "inicio": "2026-12-11T20:00:00.000Z",
-  "local": "Elche",
-  "visitante": "Sevilla",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45472775",
-   "local": "Elche",
-   "visitante": "Sevilla"
-  },
-  "fotos": 1
  },
  "SP1|2026-12-12|Levante|Alaves": {
   "div": "SP1",
