@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 1.92,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.denmark-a-liga-women",
   "evento": "ls1820990",
   "dia": "2026-12-12",
   "minuto": 25
- }
+ },
+ "marcador": "0-3 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 11', 14', 33') · aviso en el min 25",
+ "liquidado": "2026-12-12T12:56:24.307Z",
+ "avisado": "2026-12-12T12:56:24.307Z"
 }

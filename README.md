@@ -1,22 +1,30 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:33 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:56 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 71 | 36 | 34 | 8900 € | +1296,00 € | 14,6 % |
-| directo | 65 | 35 | 29 | 8550 € | +1552,50 € | 18,2 % |
+| **Total** | 72 | 37 | 34 | 9050 € | +1434,00 € | 15,8 % |
+| directo | 66 | 36 | 29 | 8700 € | +1690,50 € | 19,4 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 71 | 36 | 34 | 8900 € | +1296,00 € | 14,6 % |
+| 2026-12 | 72 | 37 | 34 | 9050 € | +1434,00 € | 15,8 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Watburgia – ADO Den Haag | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | FK Vardar Skopje – FK Skopje | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Werder Bremen W – Eintracht Frankfurt W | Menos de 3,5 goles del partido (iba 1-2, min 78) | 1,79 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Hai Phong – Bac Ninh | Menos de 3,5 goles del partido (iba 2-1, min 78) | 1,79 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Cherkasy – Bukovyna Chernivtsi | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Newcastle United U18 – Wolves U18 | Menos de 1,5 goles del partido (iba 1-0, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Everton U18 – Burnley U18 | Menos de 3,5 goles del partido (iba 0-3, min 81) | 1,63 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Urartu FC – BKMA | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Stoke City U18 – Leeds United U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Reading U18 – Aston Villa U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | OB Q W – FC Nordsjaelland W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -26,7 +34,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Persija Jakarta – Bali United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Copenhagen W – AGF W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Dynamo Kyiv – Livyi Bereg | Menos de 1,5 goles del partido (iba 1-0, min 87) | 1,34 | 0 € | ⏳  |  |
-| 2026-12-12 | directo | ASA Aarhus W – HB Koege W | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,92 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | ASA Aarhus W – HB Koege W | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,92 | 150 € | ✅ 0-3 al descanso | +138,00 € |
 | 2026-12-12 | directo_lab | Keciorengucu – Mardin Buyuksehir Basakspor | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Sivasspor – Fatih Karagumruk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Erzurumspor FK – Kasımpaşa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
