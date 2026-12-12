@@ -79,9 +79,9 @@
 "neutral":true,
 "ciudad":"East Rutherford",
 "estado":"NJ",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":27.0,
+"as_":24.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
@@ -586,5 +586,33 @@
 "wind":8.2,
 "gust":15.7,
 "lluvia":1.1
+},
+"NFL:401873122":{
+"id":"NFL:401873122",
+"liga":"NFL",
+"ko":1797211200.0,
+"home":"GB",
+"away":"BUF",
+"hn":[
+"Green Bay",
+"Green Bay Packers",
+"Packers",
+"Packers"
+],
+"an":[
+"Buffalo",
+"Buffalo Bills",
+"Bills",
+"Bills"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Green Bay",
+"estado":"WI",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
