@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.germany-regionalliga-nordost-ls1826532",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T15:31:17.040Z",
+ "inicio": "2026-12-12T15:31:17.040Z",
+ "partido": "Hallescher FC – BSG Chemie Leipzig",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-regionalliga-nordost",
+  "evento": "ls1826532",
+  "dia": "2026-12-12",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
