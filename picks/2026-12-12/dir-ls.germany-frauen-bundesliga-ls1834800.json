@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.germany-frauen-bundesliga-ls1834800",
+ "tipo": "directo",
+ "enviado": "2026-12-12T13:25:59.932Z",
+ "inicio": "2026-12-12T13:25:59.932Z",
+ "partido": "Hoffenheim W – Hamburger SV",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.16,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-frauen-bundesliga",
+  "evento": "ls1834800",
+  "dia": "2026-12-12",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "1899 Hoffenheim Women vs Hamburger SV Women",
+  "sinMercado": true
+ }
+}
