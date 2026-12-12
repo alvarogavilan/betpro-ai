@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.netherlands-tweede-divisie-ls1841334",
+ "tipo": "directo",
+ "enviado": "2026-12-12T14:01:07.108Z",
+ "inicio": "2026-12-12T14:01:07.108Z",
+ "partido": "HHC Hardenberg – Hoek",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 1.95,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.netherlands-tweede-divisie",
+  "evento": "ls1841334",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
