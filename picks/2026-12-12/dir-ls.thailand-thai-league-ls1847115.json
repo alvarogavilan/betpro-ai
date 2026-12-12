@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.thailand-thai-league-ls1847115",
+ "tipo": "directo",
+ "enviado": "2026-12-12T11:54:45.944Z",
+ "inicio": "2026-12-12T11:54:45.944Z",
+ "partido": "Sukhothai FC – Chiangrai United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.1,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.thailand-thai-league",
+  "evento": "ls1847115",
+  "dia": "2026-12-12",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Sukhothai FC vs Chiangrai United",
+  "sinMercado": true
+ }
+}
