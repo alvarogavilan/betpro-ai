@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.england-fa-trophy-ls1918573",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:30:11.508Z",
+ "inicio": "2026-12-12T15:30:11.508Z",
+ "partido": "Boston United – Marine",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.47,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-fa-trophy",
+  "evento": "ls1918573",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
