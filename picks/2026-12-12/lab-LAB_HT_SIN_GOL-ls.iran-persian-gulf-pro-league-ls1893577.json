@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.iran-persian-gulf-pro-league-ls1893577",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:33:02.188Z",
+ "inicio": "2026-12-12T13:33:02.188Z",
+ "partido": "Fajr Sepasi – Tractor FC",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-persian-gulf-pro-league",
+  "evento": "ls1893577",
+  "dia": "2026-12-12",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
