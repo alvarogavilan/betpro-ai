@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.croatia-hnl-ls1787226",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T15:41:40.899Z",
+ "inicio": "2026-12-12T15:41:40.899Z",
+ "partido": "HNK Gorica – NK Istra 1961",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.croatia-hnl",
+  "evento": "ls1787226",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
