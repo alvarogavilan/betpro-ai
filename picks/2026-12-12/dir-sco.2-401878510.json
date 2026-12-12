@@ -1,0 +1,17 @@
+{
+ "id": "dir-sco.2-401878510",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:24:58.249Z",
+ "inicio": "2026-12-12T15:24:58.249Z",
+ "partido": "Ayr United – Livingston",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.14,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.2",
+  "evento": "401878510",
+  "dia": "2026-12-12",
+  "minuto": 26
+ }
+}
