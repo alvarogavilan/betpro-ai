@@ -102,5 +102,257 @@
 "wind":7.4,
 "gust":11.4,
 "lluvia":0.0
+},
+"NFL:401873119":{
+"id":"NFL:401873119",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"CIN",
+"away":"KC",
+"hn":[
+"Cincinnati",
+"Cincinnati Bengals",
+"Bengals",
+"Bengals"
+],
+"an":[
+"Kansas City",
+"Kansas City Chiefs",
+"Chiefs",
+"Chiefs"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Cincinnati",
+"estado":"OH",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873110":{
+"id":"NFL:401873110",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"CLE",
+"away":"ATL",
+"hn":[
+"Cleveland",
+"Cleveland Browns",
+"Browns",
+"Browns"
+],
+"an":[
+"Atlanta",
+"Atlanta Falcons",
+"Falcons",
+"Falcons"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Cleveland",
+"estado":"OH",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873117":{
+"id":"NFL:401873117",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"DET",
+"away":"TEN",
+"hn":[
+"Detroit",
+"Detroit Lions",
+"Lions",
+"Lions"
+],
+"an":[
+"Tennessee",
+"Tennessee Titans",
+"Titans",
+"Titans"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Detroit",
+"estado":"MI",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873111":{
+"id":"NFL:401873111",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"MIA",
+"away":"CHI",
+"hn":[
+"Miami",
+"Miami Dolphins",
+"Dolphins",
+"Dolphins"
+],
+"an":[
+"Chicago",
+"Chicago Bears",
+"Bears",
+"Bears"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Miami Gardens",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873112":{
+"id":"NFL:401873112",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"NYJ",
+"away":"DEN",
+"hn":[
+"New York",
+"New York Jets",
+"Jets",
+"Jets"
+],
+"an":[
+"Denver",
+"Denver Broncos",
+"Broncos",
+"Broncos"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"East Rutherford",
+"estado":"NJ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873114":{
+"id":"NFL:401873114",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"PHI",
+"away":"IND",
+"hn":[
+"Philadelphia",
+"Philadelphia Eagles",
+"Eagles",
+"Eagles"
+],
+"an":[
+"Indianapolis",
+"Indianapolis Colts",
+"Colts",
+"Colts"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Philadelphia",
+"estado":"PA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873113":{
+"id":"NFL:401873113",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"WSH",
+"away":"HOU",
+"hn":[
+"Washington",
+"Washington Commanders",
+"Commanders",
+"Commanders"
+],
+"an":[
+"Houston",
+"Houston Texans",
+"Texans",
+"Texans"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Landover",
+"estado":"MD",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873115":{
+"id":"NFL:401873115",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"CAR",
+"away":"NO",
+"hn":[
+"Carolina",
+"Carolina Panthers",
+"Panthers",
+"Panthers"
+],
+"an":[
+"New Orleans",
+"New Orleans Saints",
+"Saints",
+"Saints"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Charlotte",
+"estado":"NC",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873116":{
+"id":"NFL:401873116",
+"liga":"NFL",
+"ko":1797184800.0,
+"home":"BAL",
+"away":"TB",
+"hn":[
+"Baltimore",
+"Baltimore Ravens",
+"Ravens",
+"Ravens"
+],
+"an":[
+"Tampa Bay",
+"Tampa Bay Buccaneers",
+"Buccaneers",
+"Buccaneers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Baltimore",
+"estado":"MD",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
