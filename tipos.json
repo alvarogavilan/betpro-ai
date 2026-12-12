@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 5394,
+  "eventos": 5414,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "greyhound_racing_race": {
-  "eventos": 4064,
+  "eventos": 4104,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "tennis_match": {
-  "eventos": 1666,
+  "eventos": 1671,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "horse_racing_race": {
-  "eventos": 3332,
+  "eventos": 3348,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "ice_hockey_match": {
-  "eventos": 492,
+  "eventos": 496,
   "registrado": true,
-  "ultimo": "2026-12-12T18:09:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "basketball_match": {
-  "eventos": 1512,
+  "eventos": 1550,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "football_match": {
-  "eventos": 2147,
+  "eventos": 2164,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "cricket_match": {
   "eventos": 355,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 292,
+  "eventos": 294,
   "registrado": true,
-  "ultimo": "2026-12-12T18:09:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -60,19 +60,19 @@
   "ultimo": "2026-12-12T14:41:43Z"
  },
  "snooker_match": {
-  "eventos": 441,
+  "eventos": 445,
   "registrado": true,
-  "ultimo": "2026-12-12T18:09:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "volleyball_match": {
-  "eventos": 210,
+  "eventos": 213,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "handball_match": {
-  "eventos": 410,
+  "eventos": 412,
   "registrado": true,
-  "ultimo": "2026-12-12T18:29:08Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "current_affairs": {
   "eventos": 17,
@@ -85,9 +85,9 @@
   "ultimo": "2026-12-12T17:29:08Z"
  },
  "boxing_match": {
-  "eventos": 49,
+  "eventos": 50,
   "registrado": true,
-  "ultimo": "2026-12-12T16:37:16Z"
+  "ultimo": "2026-12-12T18:39:08Z"
  },
  "darts_outright": {
   "eventos": 4,
