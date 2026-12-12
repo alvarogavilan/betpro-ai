@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
  "cuota": 1.92,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.england-isthmian-league-premier-division",
   "evento": "ls1837089",
   "dia": "2026-12-12",
   "minuto": 25
- }
+ },
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 3') · aviso en el min 25",
+ "liquidado": "2026-12-12T16:07:15.312Z",
+ "avisado": "2026-12-12T16:07:15.312Z"
 }

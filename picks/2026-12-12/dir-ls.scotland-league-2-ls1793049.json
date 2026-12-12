@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.scotland-league-2",
   "evento": "ls1793049",
   "dia": "2026-12-12",
   "minuto": 25
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 4', 24', 32') · aviso en el min 25",
+ "liquidado": "2026-12-12T16:07:15.312Z",
+ "avisado": "2026-12-12T16:07:15.312Z"
 }

@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.47,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.england-fa-trophy",
   "evento": "ls1918573",
   "dia": "2026-12-12",
   "minuto": 25
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 11', 24', 45') · aviso en el min 25",
+ "liquidado": "2026-12-12T16:07:15.312Z",
+ "avisado": "2026-12-12T16:07:15.312Z"
 }
