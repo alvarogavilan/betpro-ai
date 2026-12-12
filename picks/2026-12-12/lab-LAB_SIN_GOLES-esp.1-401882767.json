@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-esp.1-401882767",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:52:44.015Z",
+ "inicio": "2026-12-12T16:52:44.015Z",
+ "partido": "Villarreal – Rayo Vallecano",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.1",
+  "evento": "401882767",
+  "dia": "2026-12-12",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
