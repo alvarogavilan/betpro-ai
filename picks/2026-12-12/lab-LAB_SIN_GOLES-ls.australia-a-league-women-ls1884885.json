@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.australia-a-league-women-ls1884885",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T07:40:02.489Z",
+ "inicio": "2026-12-12T07:40:02.489Z",
+ "partido": "Canberra United FC W – Wellington Phoenix W",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.australia-a-league-women",
+  "evento": "ls1884885",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
