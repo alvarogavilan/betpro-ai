@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.indonesia-super-league-ls1866293",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T12:30:20.377Z",
+ "inicio": "2026-12-12T12:30:20.377Z",
+ "partido": "Persija Jakarta – Bali United",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 28)",
+ "cuota": 1.7,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866293",
+  "dia": "2026-12-12",
+  "minuto": 28,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
