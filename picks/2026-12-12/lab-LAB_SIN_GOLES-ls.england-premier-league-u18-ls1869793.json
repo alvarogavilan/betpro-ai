@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-premier-league-u18-ls1869793",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T12:40:20.603Z",
+ "inicio": "2026-12-12T12:40:20.603Z",
+ "partido": "Newcastle United U18 – Wolves U18",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 81)",
+ "cuota": 1.6,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-u18",
+  "evento": "ls1869793",
+  "dia": "2026-12-12",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
