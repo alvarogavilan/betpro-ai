@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.netherlands-tweede-divisie-ls1841325",
+ "tipo": "directo",
+ "enviado": "2026-12-12T13:57:52.142Z",
+ "inicio": "2026-12-12T13:57:52.142Z",
+ "partido": "Rkav Volendam – Katwijk",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.netherlands-tweede-divisie",
+  "evento": "ls1841325",
+  "dia": "2026-12-12",
+  "minuto": 26
+ }
+}
