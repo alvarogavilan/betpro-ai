@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.netherlands-tweede-divisie-ls1841320",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:42:17.965Z",
+ "inicio": "2026-12-12T14:42:17.965Z",
+ "partido": "Koninklijke HFC – Spakenburg",
+ "seleccion": "Menos de 3,5 goles del partido (iba 0-3, min 82)",
+ "cuota": 1.57,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.netherlands-tweede-divisie",
+  "evento": "ls1841320",
+  "dia": "2026-12-12",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
