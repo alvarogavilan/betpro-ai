@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 20:38 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 20:48 UTC.
 
 ## Balance
 
@@ -17,6 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | CR Belouizdad – Red Arrows | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Metz – Stade de Reims | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | ABB – Nacional Potosí | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Francs Borains – Patro Eisden | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Real Betis – Racing Santander | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | COD Meknes – Raja Casablanca | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -37,10 +41,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Gimnastic – Antequera CF | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Zrinjski Mostar – Sloga Doboj | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Teuta Durres – FC Dinamo City | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Real Oviedo – Real Sociedad II | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Real Oviedo – Real Sociedad II | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-12 | directo_lab | East Kilbride – East Fife | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Sampdoria – Vicenza | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | RAAL La Louvière – Antwerp | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Sampdoria – Vicenza | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-12 | directo_lab | RAAL La Louvière – Antwerp | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-12 | directo_lab | Lexington SC – Sporting Jax | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ❌ 3-3 | 0,00 € |
 | 2026-12-12 | directo | Vasas Budapest – Ujpest | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-12 | directo_lab | Toulouse – Paris Saint-Germain W | Menos de 1,5 goles del partido (iba 0-1, min 85) | 1,42 | 0 € | ⏳  |  |
