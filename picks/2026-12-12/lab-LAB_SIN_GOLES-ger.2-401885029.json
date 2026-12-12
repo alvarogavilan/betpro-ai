@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ger.2-401885029",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:41:31.556Z",
+ "inicio": "2026-12-12T13:41:31.556Z",
+ "partido": "Hertha Berlin – SV Darmstadt 98",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.2",
+  "evento": "401885029",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
