@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.2-401880090",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:43:46.147Z",
+ "inicio": "2026-12-12T16:43:46.147Z",
+ "partido": "West Ham United – Bristol City",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 85)",
+ "cuota": 1.43,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880090",
+  "dia": "2026-12-12",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
