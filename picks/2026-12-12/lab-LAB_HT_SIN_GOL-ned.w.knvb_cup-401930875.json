@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ned.w.knvb_cup-401930875",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T12:48:38.784Z",
+ "inicio": "2026-12-12T12:48:38.784Z",
+ "partido": "Watburgia – ADO Den Haag",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.w.knvb_cup",
+  "evento": "401930875",
+  "dia": "2026-12-12",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
