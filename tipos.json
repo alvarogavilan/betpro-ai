@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 5068,
+  "eventos": 5087,
   "registrado": true,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3801,
+  "eventos": 3820,
   "registrado": true,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "tennis_match": {
-  "eventos": 1590,
+  "eventos": 1592,
   "registrado": true,
-  "ultimo": "2026-12-12T12:10:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "horse_racing_race": {
-  "eventos": 3096,
+  "eventos": 3108,
   "registrado": true,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "ice_hockey_match": {
   "eventos": 442,
@@ -30,9 +30,9 @@
   "ultimo": "2026-12-12T12:30:12Z"
  },
  "football_match": {
-  "eventos": 1505,
+  "eventos": 1542,
   "registrado": true,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "cricket_match": {
   "eventos": 347,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 273,
+  "eventos": 277,
   "registrado": true,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 60,
+  "eventos": 63,
   "registrado": false,
-  "ultimo": "2026-12-12T12:30:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "snooker_match": {
-  "eventos": 388,
+  "eventos": 392,
   "registrado": true,
-  "ultimo": "2026-12-12T12:10:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "volleyball_match": {
   "eventos": 163,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-11T18:27:14Z"
  },
  "handball_match": {
-  "eventos": 275,
+  "eventos": 279,
   "registrado": true,
-  "ultimo": "2026-12-12T12:10:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "current_affairs": {
   "eventos": 17,
@@ -80,9 +80,9 @@
   "ultimo": "2026-12-11T23:59:43Z"
  },
  "rugby_union_match": {
-  "eventos": 66,
+  "eventos": 69,
   "registrado": true,
-  "ultimo": "2026-12-12T12:10:12Z"
+  "ultimo": "2026-12-12T12:40:12Z"
  },
  "boxing_match": {
   "eventos": 46,
