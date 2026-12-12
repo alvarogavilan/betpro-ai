@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.england-premier-league-2-ls1870894",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:25:02.996Z",
+ "inicio": "2026-12-12T15:25:02.996Z",
+ "partido": "Aston Villa U21 – Manchester United U21",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.98,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-2",
+  "evento": "ls1870894",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
