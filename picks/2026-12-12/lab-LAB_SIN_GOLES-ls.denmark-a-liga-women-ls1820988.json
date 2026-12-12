@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.denmark-a-liga-women-ls1820988",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:34:39.422Z",
+ "inicio": "2026-12-12T13:34:39.422Z",
+ "partido": "FC Copenhagen W – AGF W",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.denmark-a-liga-women",
+  "evento": "ls1820988",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
