@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-premier-league-u18-ls1869796",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:21:42.056Z",
+ "inicio": "2026-12-12T14:21:42.056Z",
+ "partido": "Norwich City U18 – Crystal Palace U18",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 85)",
+ "cuota": 1.42,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-u18",
+  "evento": "ls1869796",
+  "dia": "2026-12-12",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
