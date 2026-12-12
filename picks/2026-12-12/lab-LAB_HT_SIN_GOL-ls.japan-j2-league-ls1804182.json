@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.japan-j2-league-ls1804182",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T05:33:16.502Z",
+ "inicio": "2026-12-12T05:33:16.502Z",
+ "partido": "Fujieda MYFC – Tochigi City FC",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-j2-league",
+  "evento": "ls1804182",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
