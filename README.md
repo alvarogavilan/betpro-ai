@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 14:45 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 14:55 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | TRA United – Simba SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | RW Essen – MSV Duisburg | Menos de 3,5 goles del partido (iba 2-1, min 82) | 1,59 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Koninklijke HFC – Spakenburg | Menos de 3,5 goles del partido (iba 0-3, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Pendikspor – Muglaspor | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Wattenscheid – VfB Hilden | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
@@ -82,7 +84,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo | Levante – Alavés | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,14 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-12 | directo | Hoffenheim W – Hamburger SV | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,16 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-12 | directo_lab | Slaven – Rudes | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Neom SC – Al Taawoun | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Neom SC – Al Taawoun | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | Sukhothai FC – Chiangrai United | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | AC Milan W – Fiorentina W | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Norwich City U18 – Crystal Palace U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
