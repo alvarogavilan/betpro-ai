@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-fra.2-401876666",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:29:13.107Z",
+ "inicio": "2026-12-12T13:29:13.107Z",
+ "partido": "Red Star FC 93 – Grenoble",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.2",
+  "evento": "401876666",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
