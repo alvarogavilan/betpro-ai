@@ -9,7 +9,7 @@
  "partido": "PSV Eindhoven – Ter Leede",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ned.w.knvb_cup",
   "evento": "401930877",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles (línea 0,5)",
+ "liquidado": "2026-12-12T15:16:15.002Z"
 }
