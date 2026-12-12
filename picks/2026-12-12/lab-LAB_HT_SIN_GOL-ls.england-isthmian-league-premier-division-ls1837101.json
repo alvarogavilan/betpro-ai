@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-isthmian-league-premier-division-ls1837101",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T15:31:11.909Z",
+ "inicio": "2026-12-12T15:31:11.909Z",
+ "partido": "Whitehawk – Enfield Town",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-isthmian-league-premier-division",
+  "evento": "ls1837101",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
