@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 17:19 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 17:29 UTC.
 
 ## Balance
 
@@ -134,11 +134,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Hapoel Ramat Gan – Maccabi Haifa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Estoril – Santa Clara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Omonia 29 Maiou – Ypsonas | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Juve Stabia – Padova | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Juve Stabia – Padova | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-12 | directo_lab | Rohda Raalte – Jong Almere City FC | Menos de 1,5 goles del partido (iba 1-0, min 78) | 1,74 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Wieczysta Krakow – Radomiak Radom | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | HNK Gorica – NK Istra 1961 | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Inter Kashi – NorthEast United FC | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Inter Kashi – NorthEast United FC | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ❌ 0-4 | 0,00 € |
 | 2026-12-12 | directo_lab | Quick Boys – Kozakken Boys | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Pisa – Ascoli | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-12 | directo_lab | Mantova – Benevento | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 1-1 | 0,00 € |
