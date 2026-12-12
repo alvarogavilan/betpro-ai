@@ -9,7 +9,7 @@
  "partido": "Al Kholood – Al Hilal",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
  "cuota": 1.66,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ksa.1",
   "evento": "401900859",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-2",
+ "detalle": "4 goles (línea 2,5)",
+ "liquidado": "2026-12-12T03:46:27.611Z"
 }
