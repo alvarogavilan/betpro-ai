@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-premier-league-u18-ls1869803",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T13:46:17.620Z",
+ "inicio": "2026-12-12T13:46:17.620Z",
+ "partido": "Reading U18 – Aston Villa U18",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 85)",
+ "cuota": 1.45,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-u18",
+  "evento": "ls1869803",
+  "dia": "2026-12-12",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
