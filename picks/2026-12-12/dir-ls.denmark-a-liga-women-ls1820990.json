@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.denmark-a-liga-women-ls1820990",
+ "tipo": "directo",
+ "enviado": "2026-12-12T12:25:34.004Z",
+ "inicio": "2026-12-12T12:25:34.004Z",
+ "partido": "ASA Aarhus W – HB Koege W",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.92,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.denmark-a-liga-women",
+  "evento": "ls1820990",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
