@@ -495,5 +495,61 @@
 "fin":false,
 "hitos":[],
 "control":true
+},
+"NFL:401873120":{
+"id":"NFL:401873120",
+"liga":"NFL",
+"ko":1797197100.0,
+"home":"SF",
+"away":"LAR",
+"hn":[
+"San Francisco",
+"San Francisco 49ers",
+"49ers",
+"49ers"
+],
+"an":[
+"Los Angeles",
+"Los Angeles Rams",
+"Rams",
+"Rams"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Santa Clara",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873121":{
+"id":"NFL:401873121",
+"liga":"NFL",
+"ko":1797197100.0,
+"home":"SEA",
+"away":"NYG",
+"hn":[
+"Seattle",
+"Seattle Seahawks",
+"Seahawks",
+"Seahawks"
+],
+"an":[
+"New York",
+"New York Giants",
+"Giants",
+"Giants"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Seattle",
+"estado":"WA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
