@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.16,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.thailand-thai-league",
   "evento": "ls1847117",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Lamphun Warrior vs Prachuap FC",
   "sinMercado": true
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 7', 16') · aviso en el min 26",
+ "liquidado": "2026-12-12T12:01:00.305Z",
+ "avisado": "2026-12-12T12:01:00.305Z"
 }

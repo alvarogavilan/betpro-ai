@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 22)",
  "cuota": 1.74,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.turkiye-2nd-lig-white-group",
   "evento": "ls1831337",
   "dia": "2026-12-12",
   "minuto": 22
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 12', 20', 45') · aviso en el min 22",
+ "liquidado": "2026-12-12T12:01:00.305Z",
+ "avisado": "2026-12-12T12:01:00.305Z"
 }

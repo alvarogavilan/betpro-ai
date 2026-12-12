@@ -1,22 +1,28 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 11:16 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:01 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 68 | 35 | 32 | 8450 € | +1485,00 € | 17,6 % |
-| directo | 62 | 34 | 27 | 8100 € | +1741,50 € | 21,5 % |
+| **Total** | 70 | 36 | 33 | 8750 € | +1446,00 € | 16,5 % |
+| directo | 64 | 35 | 28 | 8400 € | +1702,50 € | 20,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 68 | 35 | 32 | 8450 € | +1485,00 € | 17,6 % |
+| 2026-12 | 70 | 36 | 33 | 8750 € | +1446,00 € | 16,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | AC Milan W – Fiorentina W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Sukhothai FC – Chiangrai United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,10 | 150 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Feirense – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Hai Phong – Bac Ninh | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Hatayspor – Adana Demirspor | Más de 2,5 goles en la 1ª parte (iba 2-0, min 22) | 1,74 | 150 € | ✅ 2-1 al descanso | +111,00 € |
+| 2026-12-12 | directo | Lamphun Warrior – Prachuap FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,16 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-12 | directo_lab | Sivasspor – Fatih Karagumruk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Keciorengucu – Mardin Buyuksehir Basakspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Sardarapat – Shirak | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
