@@ -9,7 +9,7 @@
  "partido": "West Ham United – Bristol City",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 85)",
  "cuota": 1.43,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "eng.2",
   "evento": "401880090",
@@ -17,5 +17,8 @@
   "minuto": 85,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-12T18:31:03.399Z"
 }
