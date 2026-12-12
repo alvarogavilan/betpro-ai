@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 19:33 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 19:44 UTC.
 
 ## Balance
 
@@ -17,6 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Difaa El Jadida – Hassania Agadir | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | FCSB – Sepsi OSK | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Maritimo – Rio Ave | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Heerenveen – Go Ahead Eagles | Menos de 2,5 goles del partido (iba 2-0, min 87) | 1,34 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Francs Borains – Patro Eisden | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | ABB – Nacional Potosí | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -53,8 +57,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Levadiakos – Asteras Tripoli | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Foggia – Team Altamura | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Teuta Durres – FC Dinamo City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Paris Saint-Germain – Paris FC | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Cesena – Palermo | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Paris Saint-Germain – Paris FC | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-12 | directo_lab | Cesena – Palermo | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-12 | directo_lab | CE Manresa – SD Logrones | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | US Amal Tiznit – Renaissance Club Zemamra | Menos de 2,5 goles del partido (iba 1-1, min 84) | 1,46 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Gyori ETO – Kisvarda FC | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
