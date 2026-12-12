@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 12:12 UTC.
 
 ## Balance
 
@@ -17,6 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Keciorengucu – Mardin Buyuksehir Basakspor | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Sivasspor – Fatih Karagumruk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Erzurumspor FK – Kasımpaşa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Erzurum BB – Kasimpasa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | AC Milan W – Fiorentina W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo | Sukhothai FC – Chiangrai United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,10 | 150 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Feirense – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -32,7 +36,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | CSM Olimpia Satu Mare – CSL Stefanesti | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | ASA Targu Mures – Popesti Leordeni | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Metalul Buzau – CSM Resita | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Melbourne Victory – Newcastle Jets | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Melbourne Victory – Newcastle Jets | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-12 | directo_lab | Pulau Pinang – Johor Darul Ta'zim FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Madura United – Isenmulang Kalteng | Menos de 1,5 goles del partido (iba 0-1, min 86) | 1,38 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Unirea 2004 Slobozia – Ramnicu Valcea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
