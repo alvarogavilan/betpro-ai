@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.greece-super-league-2-ls1890763",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:37:19.138Z",
+ "inicio": "2026-12-12T14:37:19.138Z",
+ "partido": "Panserraikos FC – Niki Volou",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
+ "cuota": 1.66,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.greece-super-league-2",
+  "evento": "ls1890763",
+  "dia": "2026-12-12",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
