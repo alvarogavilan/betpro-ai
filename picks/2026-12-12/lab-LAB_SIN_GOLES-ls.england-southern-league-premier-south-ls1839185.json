@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-southern-league-premier-south-ls1839185",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T16:41:47.688Z",
+ "inicio": "2026-12-12T16:41:47.688Z",
+ "partido": "Bracknell Town – Bath City",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 81)",
+ "cuota": 1.64,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-southern-league-premier-south",
+  "evento": "ls1839185",
+  "dia": "2026-12-12",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
