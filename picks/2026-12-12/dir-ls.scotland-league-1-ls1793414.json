@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.scotland-league-1-ls1793414",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:23:16.439Z",
+ "inicio": "2026-12-12T15:23:16.439Z",
+ "partido": "Alloa Athletic – Ross County",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.35,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.scotland-league-1",
+  "evento": "ls1793414",
+  "dia": "2026-12-12",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Alloa vs Ross County",
+  "sinMercado": true
+ }
+}
