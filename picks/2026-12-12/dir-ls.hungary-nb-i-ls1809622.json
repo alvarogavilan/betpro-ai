@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.hungary-nb-i-ls1809622",
+ "tipo": "directo",
+ "enviado": "2026-12-12T18:55:38.549Z",
+ "inicio": "2026-12-12T18:55:38.549Z",
+ "partido": "Vasas Budapest – Ujpest",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.12,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.hungary-nb-i",
+  "evento": "ls1809622",
+  "dia": "2026-12-12",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Vasas SC vs Újpest FC",
+  "sinMercado": true
+ }
+}
