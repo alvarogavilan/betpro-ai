@@ -9,7 +9,7 @@
  "partido": "Central Coast Mariners FC – Brisbane Roar FC",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "aus.1",
   "evento": "401892125",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-1 al descanso",
+ "detalle": "1 goles (línea 0,5)",
+ "liquidado": "2026-12-12T08:17:02.179Z"
 }
