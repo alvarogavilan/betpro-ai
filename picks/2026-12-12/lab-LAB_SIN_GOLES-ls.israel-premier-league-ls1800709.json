@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.israel-premier-league-ls1800709",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T17:09:55.231Z",
+ "inicio": "2026-12-12T17:09:55.231Z",
+ "partido": "Hapoel Ramat Gan – Maccabi Haifa",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 78)",
+ "cuota": 1.74,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-premier-league",
+  "evento": "ls1800709",
+  "dia": "2026-12-12",
+  "minuto": 78,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
