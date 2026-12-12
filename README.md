@@ -1,22 +1,37 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 06:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 08:06 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 67 | 34 | 32 | 8300 € | +1246,50 € | 15,0 % |
-| directo | 61 | 33 | 27 | 7950 € | +1503,00 € | 18,9 % |
+| **Total** | 68 | 35 | 32 | 8450 € | +1485,00 € | 17,6 % |
+| directo | 62 | 34 | 27 | 8100 € | +1741,50 € | 21,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 67 | 34 | 32 | 8300 € | +1246,50 € | 15,0 % |
+| 2026-12 | 68 | 35 | 32 | 8450 € | +1485,00 € | 17,6 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Canberra United FC W – Wellington Phoenix W | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Central Coast Mariners FC – Brisbane Roar FC | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | North District – Eastern District | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 150 € | ✅ 1-2 al descanso | +238,50 € |
+| 2026-12-12 | directo_lab | FC Osaka – SC Sagamihara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Oita Trinita – Tegevajaro Miyazaki | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Cerezo Osaka – Machida Zelvia | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Thespakusatsu Gunma – Gainare Tottori | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | MIO Biwako Shiga – Nagano Parceiro | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Giravanz Kitakyushu – Fukushima United | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Sagan Tosu – Yokohama FC | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Gwangju FC – Seoul E-Land FC | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Iwaki FC – Tokushima Vortis | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Consadole Sapporo – Kataller Toyama | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Central Coast Mariners FC – Brisbane Roar FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Canberra United FC W – Wellington Phoenix W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Auckland FC – Sydney FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | MIO Biwako Shiga – Nagano Parceiro | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Fujieda MYFC – Tochigi City FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |

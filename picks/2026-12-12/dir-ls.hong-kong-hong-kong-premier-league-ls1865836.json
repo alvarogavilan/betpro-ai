@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.59,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.hong-kong-hong-kong-premier-league",
   "evento": "ls1865836",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "North District vs Eastern District",
   "sinMercado": true
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 3', 16', 45') · aviso en el min 26",
+ "liquidado": "2026-12-12T08:06:13.277Z",
+ "avisado": "2026-12-12T08:06:13.277Z"
 }
