@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.northern-ireland-premiership-ls1806072",
+ "tipo": "directo",
+ "enviado": "2026-12-12T15:25:05.408Z",
+ "inicio": "2026-12-12T15:25:05.408Z",
+ "partido": "Cliftonville – Coleraine",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.38,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.northern-ireland-premiership",
+  "evento": "ls1806072",
+  "dia": "2026-12-12",
+  "minuto": 26
+ }
+}
