@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
  "cuota": 2.12,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.hungary-nb-i",
   "evento": "ls1809622",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Vasas SC vs Újpest FC",
   "sinMercado": true
- }
+ },
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 20', 22') · aviso en el min 26",
+ "liquidado": "2026-12-12T19:33:51.552Z",
+ "avisado": "2026-12-12T19:33:51.552Z"
 }
