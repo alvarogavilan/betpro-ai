@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.austria-2-liga-ls1812369",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:59:13.413Z",
+ "inicio": "2026-12-12T14:59:13.413Z",
+ "partido": "Sturm Graz II – SV Austria Salzburg",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.austria-2-liga",
+  "evento": "ls1812369",
+  "dia": "2026-12-12",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
