@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.france-ligue-3-ls1817155",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T15:25:07.515Z",
+ "inicio": "2026-12-12T15:25:07.515Z",
+ "partido": "La Roche VF – FC Fleury 91",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.france-ligue-3",
+  "evento": "ls1817155",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
