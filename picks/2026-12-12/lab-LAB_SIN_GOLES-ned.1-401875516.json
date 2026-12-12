@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ned.1-401875516",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T17:13:13.377Z",
+ "inicio": "2026-12-12T17:13:13.377Z",
+ "partido": "FC Utrecht – Fortuna Sittard",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.1",
+  "evento": "401875516",
+  "dia": "2026-12-12",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
