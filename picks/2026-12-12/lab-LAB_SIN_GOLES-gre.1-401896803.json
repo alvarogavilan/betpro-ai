@@ -9,7 +9,7 @@
  "partido": "Iraklis – Aris",
  "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 81)",
  "cuota": 1.64,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "gre.1",
   "evento": "401896803",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-12T18:51:40.597Z"
 }

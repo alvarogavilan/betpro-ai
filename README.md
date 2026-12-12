@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 18:41 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 18:51 UTC.
 
 ## Balance
 
@@ -17,6 +17,12 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Toulouse – Paris Saint-Germain W | Menos de 1,5 goles del partido (iba 0-1, min 85) | 1,42 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Lecce – Sassuolo | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Hradec Kralove – FC Zbrojovka Brno | Menos de 2,5 goles del partido (iba 0-2, min 84) | 1,48 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | APOEL Nicosia – AEK Larnaca | Menos de 1,5 goles del partido (iba 1-0, min 87) | 1,34 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Zeleziarne Podbrezova – Zilina | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Juventus W – Como W | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | St. Gallen – FC Vaduz | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Zurich – Grasshopper | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Montpellier – Strasbourg | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -54,13 +60,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo_lab | Al-Wasl – Sharjah Cultural Club | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Algeciras – CD Teruel | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Lugo – Leonesa | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Feyenoord Rotterdam – NAC Breda | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Feyenoord Rotterdam – NAC Breda | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-12 | directo_lab | Mirandes – RC Deportivo Fabril | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Hapoel Ramat Gan – Maccabi Haifa | Menos de 1,5 goles del partido (iba 0-1, min 78) | 1,74 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Preussen Muenster – Meppen | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Mijas-Las Lagunas – Linares Deportivo | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Atletico Astorga – Coruxo FC | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Iraklis – Aris | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Iraklis – Aris | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-12 | directo_lab | Ostia Mare – Campobasso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Foggia – Team Altamura | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Casarano – Cosenza | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
