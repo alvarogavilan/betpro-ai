@@ -9,7 +9,7 @@
  "partido": "Gamba Osaka – Tokyo Verdy 1969",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
  "cuota": 1.69,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "jpn.1",
   "evento": "401877496",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-12T10:19:49.617Z"
 }
