@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-por.1-401885373",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T17:14:49.675Z",
+ "inicio": "2026-12-12T17:14:49.675Z",
+ "partido": "Estoril – Santa Clara",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 85)",
+ "cuota": 1.42,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885373",
+  "dia": "2026-12-12",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
