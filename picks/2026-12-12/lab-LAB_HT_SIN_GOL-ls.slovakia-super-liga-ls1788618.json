@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.slovakia-super-liga-ls1788618",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T15:02:31.557Z",
+ "inicio": "2026-12-12T15:02:31.557Z",
+ "partido": "Spartak Trnava – Ruzomberok",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 28)",
+ "cuota": 1.7,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.slovakia-super-liga",
+  "evento": "ls1788618",
+  "dia": "2026-12-12",
+  "minuto": 28,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
