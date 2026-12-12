@@ -1,20 +1,7 @@
 {
- "t": "2026-12-11T18:30:10.434Z",
+ "t": "2026-12-12T06:15:08.961Z",
  "fd_modificado": "2026-12-11T13:07:46.000Z",
  "candidatos": [
-  {
-   "div": "D1",
-   "liga": "Bundesliga",
-   "inicio": "2026-12-12T14:30:00.000Z",
-   "local": "Paderborn",
-   "visitante": "Elversberg",
-   "lado": "A",
-   "equipo": "Elversberg",
-   "b365": 2.88,
-   "lay": 2.9,
-   "vl": 84,
-   "ql": -0.02
-  },
   {
    "div": "E0",
    "liga": "Premier League",
@@ -25,8 +12,34 @@
    "equipo": "Leeds",
    "b365": 4.1,
    "lay": 4,
-   "vl": 2519,
+   "vl": 2359,
    "ql": 0.0095
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-13T14:00:00.000Z",
+   "local": "Arsenal",
+   "visitante": "Bournemouth",
+   "lado": "A",
+   "equipo": "Bournemouth",
+   "b365": 6,
+   "lay": 5.8,
+   "vl": 2393,
+   "ql": 0.0173
+  },
+  {
+   "div": "E3",
+   "liga": "League Two",
+   "inicio": "2026-12-12T15:00:00.000Z",
+   "local": "Oldham",
+   "visitante": "Gillingham",
+   "lado": "A",
+   "equipo": "Gillingham",
+   "b365": 4.1,
+   "lay": 4.1,
+   "vl": 197,
+   "ql": -0.0152
   },
   {
    "div": "E3",
@@ -37,9 +50,9 @@
    "lado": "A",
    "equipo": "Port Vale",
    "b365": 2.5,
-   "lay": 2.48,
-   "vl": 127,
-   "ql": -0.0041
+   "lay": 2.52,
+   "vl": 35,
+   "ql": -0.02
   },
   {
    "div": "I1",
@@ -50,22 +63,87 @@
    "lado": "A",
    "equipo": "Venezia",
    "b365": 2.8,
+   "lay": 2.68,
+   "vl": 474,
+   "ql": 0.0316
+  },
+  {
+   "div": "I1",
+   "liga": "Serie A",
+   "inicio": "2026-12-12T17:00:00.000Z",
+   "local": "Lecce",
+   "visitante": "Sassuolo",
+   "lado": "A",
+   "equipo": "Sassuolo",
+   "b365": 2.7,
    "lay": 2.72,
-   "vl": 83,
-   "ql": 0.0163
+   "vl": 747,
+   "ql": -0.02
+  },
+  {
+   "div": "I2",
+   "liga": "Serie B",
+   "inicio": "2026-12-12T14:00:00.000Z",
+   "local": "Juve Stabia",
+   "visitante": "Padova",
+   "lado": "H",
+   "equipo": "Juve Stabia",
+   "b365": 1.9,
+   "lay": 1.92,
+   "vl": 332,
+   "ql": -0.02
   },
   {
    "div": "N1",
    "liga": "Eredivisie",
-   "inicio": "2026-12-12T20:00:00.000Z",
-   "local": "Zwolle",
-   "visitante": "Excelsior",
+   "inicio": "2026-12-12T17:45:00.000Z",
+   "local": "Heerenveen",
+   "visitante": "Go Ahead Eagles",
    "lado": "H",
-   "equipo": "Zwolle",
-   "b365": 2.5,
-   "lay": 2.34,
-   "vl": 140,
-   "ql": 0.056
+   "equipo": "Heerenveen",
+   "b365": 1.7,
+   "lay": 1.7,
+   "vl": 110,
+   "ql": -0.0083
+  },
+  {
+   "div": "N1",
+   "liga": "Eredivisie",
+   "inicio": "2026-12-13T11:15:00.000Z",
+   "local": "PSV Eindhoven",
+   "visitante": "Telstar",
+   "lado": "H",
+   "equipo": "PSV Eindhoven",
+   "b365": 1.13,
+   "lay": 1.14,
+   "vl": 264,
+   "ql": -0.0113
+  },
+  {
+   "div": "SP1",
+   "liga": "LaLiga",
+   "inicio": "2026-12-12T17:30:00.000Z",
+   "local": "Malaga",
+   "visitante": "Barcelona",
+   "lado": "H",
+   "equipo": "Malaga",
+   "b365": 17,
+   "lay": 14.99,
+   "vl": 2417,
+   "ql": 0.1129
+  },
+  {
+   "div": "SP1",
+   "liga": "LaLiga",
+   "inicio": "2026-12-12T20:00:00.000Z",
+   "local": "Betis",
+   "visitante": "Santander",
+   "lado": "A",
+   "equipo": "Santander",
+   "b365": 6.25,
+   "lay": 6.2,
+   "vl": 1525,
+   "ql": -0.0089
   },
   {
    "div": "SP2",
@@ -76,9 +154,22 @@
    "lado": "H",
    "equipo": "Cadiz",
    "b365": 2.8,
-   "lay": 2.78,
-   "vl": 70,
-   "ql": -0.0058
+   "lay": 2.8,
+   "vl": 224,
+   "ql": -0.0129
+  },
+  {
+   "div": "SP2",
+   "liga": "LaLiga 2",
+   "inicio": "2026-12-12T17:30:00.000Z",
+   "local": "Oviedo",
+   "visitante": "Sociedad B",
+   "lado": "A",
+   "equipo": "Sociedad B",
+   "b365": 4.1,
+   "lay": 4.1,
+   "vl": 18,
+   "ql": -0.0152
   }
  ]
 }
