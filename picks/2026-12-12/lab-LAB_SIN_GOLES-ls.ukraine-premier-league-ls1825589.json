@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.ukraine-premier-league-ls1825589",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T12:27:09.310Z",
+ "inicio": "2026-12-12T12:27:09.310Z",
+ "partido": "Dynamo Kyiv – Livyi Bereg",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 87)",
+ "cuota": 1.34,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.ukraine-premier-league",
+  "evento": "ls1825589",
+  "dia": "2026-12-12",
+  "minuto": 87,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
