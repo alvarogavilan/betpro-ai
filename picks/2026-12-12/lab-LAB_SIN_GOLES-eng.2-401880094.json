@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.2-401880094",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T14:08:15.257Z",
+ "inicio": "2026-12-12T14:08:15.257Z",
+ "partido": "Preston North End – Middlesbrough",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880094",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
