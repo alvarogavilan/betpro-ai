@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 10:19 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 11:16 UTC.
 
 ## Balance
 
@@ -17,12 +17,23 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Sivasspor – Fatih Karagumruk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Keciorengucu – Mardin Buyuksehir Basakspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Sardarapat – Shirak | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | FC Metaloglobus Bucuresti – CS Gloria Bistrita | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Comunal Selimbar – FC Bacau | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | FC Unirea 2004 Slobozia – Ramnicu Valcea | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | CSM Olimpia Satu Mare – CSL Stefanesti | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | ASA Targu Mures – Popesti Leordeni | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Metalul Buzau – CSM Resita | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Melbourne Victory – Newcastle Jets | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Pulau Pinang – Johor Darul Ta'zim FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Madura United – Isenmulang Kalteng | Menos de 1,5 goles del partido (iba 0-1, min 86) | 1,38 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Unirea 2004 Slobozia – Ramnicu Valcea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FC Metaloglobus Bucuresti – CS Gloria Bistrita | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | CSM Olimpia Satu Mare – CSL Stefanesti | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | ASA Targu Mures – Popesti Leordeni | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Perth Glory – Melbourne City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Perth Glory – Melbourne City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | Pulau Pinang – Johor Darul Ta'zim FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Tai Po – Lee Man FC | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Gamba Osaka – Tokyo Verdy 1969 | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
