@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.cyprus-2nd-division-ls1886221",
+ "tipo": "directo",
+ "enviado": "2026-12-12T12:56:52.912Z",
+ "inicio": "2026-12-12T12:56:52.912Z",
+ "partido": "Enosis Paralimni – Ermis Aradippou",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.46,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.cyprus-2nd-division",
+  "evento": "ls1886221",
+  "dia": "2026-12-12",
+  "minuto": 25
+ }
+}
