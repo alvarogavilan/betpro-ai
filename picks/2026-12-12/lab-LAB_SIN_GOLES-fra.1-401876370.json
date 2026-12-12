@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-fra.1-401876370",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T17:57:03.865Z",
+ "inicio": "2026-12-12T17:57:03.865Z",
+ "partido": "Paris Saint-Germain – Paris FC",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.1",
+  "evento": "401876370",
+  "dia": "2026-12-12",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
