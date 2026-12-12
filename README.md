@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 15:16 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 15:25 UTC.
 
 ## Balance
 
@@ -17,6 +17,16 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | directo_lab | Quevilly – Aubagne | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | La Roche VF – FC Fleury 91 | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Cliftonville – Coleraine | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,38 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Aston Villa U21 – Manchester United U21 | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,98 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Chester FC – Chorley | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,21 | 150 € | ⏳  |  |
+| 2026-12-12 | directo | Ayr United – Livingston | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,14 | 150 € | ⏳  |  |
+| 2026-12-12 | directo_lab | SC Bastia – Valenciennes | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Le Puy – Rouen | Menos de 1,5 goles del partido (iba 0-1, min 76) | 1,85 | 0 € | ⏳  |  |
+| 2026-12-12 | directo | Alloa Athletic – Ross County | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,35 | 150 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Cannes – Bourg en Bresse Peronnas 01 | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | ASD Pineto – Torres | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Rkav Volendam – Katwijk | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Cavese – Inter U23 | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -78,7 +88,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-12 | directo | GVVV Veenendaal – Jong Sparta Rotterdam | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,18 | 150 € | ✅ 2-1 al descanso | +177,00 € |
 | 2026-12-12 | directo_lab | Reading U18 – Aston Villa U18 | Menos de 3,5 goles del partido (iba 1-2, min 85) | 1,45 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Diyala – Al Shorta | Menos de 2,5 goles del partido (iba 1-1, min 84) | 1,46 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Hertha Berlin – SV Darmstadt 98 | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Hertha Berlin – SV Darmstadt 98 | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-12 | directo_lab | Persija Jakarta – Bali United | Menos de 2,5 goles del partido (iba 2-0, min 77) | 1,83 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Port FC – Ratchaburi FC | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Cartagena – Atletico Madrid B | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
