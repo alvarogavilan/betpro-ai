@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.armenia-premier-league-ls1846833",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-12T12:40:16.128Z",
+ "inicio": "2026-12-12T12:40:16.128Z",
+ "partido": "Urartu FC – BKMA",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.armenia-premier-league",
+  "evento": "ls1846833",
+  "dia": "2026-12-12",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
