@@ -1,22 +1,29 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 06:19 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 07:25 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 87 | 43 | 43 | 11300 € | +1126,50 € | 10,0 % |
-| directo | 81 | 42 | 38 | 10950 € | +1383,00 € | 12,6 % |
+| **Total** | 88 | 44 | 43 | 11450 € | +1330,50 € | 11,6 % |
+| directo | 82 | 43 | 38 | 11100 € | +1587,00 € | 14,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 87 | 43 | 43 | 11300 € | +1126,50 € | 10,0 % |
+| 2026-12 | 88 | 44 | 43 | 11450 € | +1330,50 € | 11,6 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Kyoto Sanga FC – JEF United Chiba | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Kamatamare Sanuki – Ehime FC | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Kagoshima United – Matsumoto Yamaga | Menos de 1,5 goles del partido (iba 0-1, min 78) | 1,74 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Shonan Bellmare – FC Imabari | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Nagoya Grampus Eight – Mito Hollyhock | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Avispa Fukuoka – FC Tokyo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo | Central Coast Mariners – Brisbane Roar | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,36 | 150 € | ✅ 1-2 al descanso | +204,00 € |
 | 2026-12-13 | directo_lab | Montedio Yamagata – Vanraure Hachinohe | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Yokohama F.Marinos – V-Varen Nagasaki | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Roasso Kumamoto – Zweigen Kanazawa | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
