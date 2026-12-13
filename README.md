@@ -1,22 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 13:02 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 13:13 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 92 | 47 | 44 | 12050 € | +1753,50 € | 14,6 % |
-| directo | 86 | 46 | 39 | 11700 € | +2010,00 € | 17,2 % |
+| **Total** | 93 | 47 | 45 | 12200 € | +1603,50 € | 13,1 % |
+| directo | 87 | 46 | 40 | 11850 € | +1860,00 € | 15,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 92 | 47 | 44 | 12050 € | +1753,50 € | 14,6 % |
+| 2026-12 | 93 | 47 | 45 | 12200 € | +1603,50 € | 13,1 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Carpi – Trento | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Uthai Thani FC – BG Pathum United | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Juventus Next Gen – Folgore Caratese | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Mumbai City FC – East Bengal Club | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Heerenveen – AZ Alkmaar | Menos de 2,5 goles del partido (iba 1-1, min 85) | 1,43 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Anderlecht – Royal Charleroi SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | PSV Eindhoven – Telstar | Menos de 3,5 goles del partido (iba 3-0, min 86) | 1,37 | 0 € | ⏳  |  |
@@ -36,7 +40,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | UD Logrones B – Osasuna B | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Athletic Club B – UD Ourense | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Varzim – Pacos de Ferreira | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ⏳  |  |
-| 2026-12-13 | directo | Brunei DPMM – Melaka FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 1,99 | 150 € | ⏳  |  |
+| 2026-12-13 | directo | Brunei DPMM – Melaka FC | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 1,99 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-13 | directo_lab | Veres Rivne – FC Kharkiv | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Polissya Zhytomyr – Chornomorets Odesa | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Numancia – Conquense | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
