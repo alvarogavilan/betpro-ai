@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.italy-serie-c-ls1855416",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T13:09:59.561Z",
+ "inicio": "2026-12-13T13:09:59.561Z",
+ "partido": "Carpi – Trento",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 78)",
+ "cuota": 1.75,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.italy-serie-c",
+  "evento": "ls1855416",
+  "dia": "2026-12-13",
+  "minuto": 78,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
