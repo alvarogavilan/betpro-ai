@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.czech-republic-1st-league-ls1800509",
+ "tipo": "directo",
+ "enviado": "2026-12-13T12:26:32.783Z",
+ "inicio": "2026-12-13T12:26:32.783Z",
+ "partido": "SK Sigma Olomouc – Slovacko",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.18,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.czech-republic-1st-league",
+  "evento": "ls1800509",
+  "dia": "2026-12-13",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "SK Sigma Olomouc vs 1.FC Slovácko",
+  "cuota": 1.93,
+  "cuotaNeta": 1.91,
+  "importe": 105,
+  "cuotaMenos": 1.85,
+  "cuotaMenosNeta": 1.83
+ }
+}
