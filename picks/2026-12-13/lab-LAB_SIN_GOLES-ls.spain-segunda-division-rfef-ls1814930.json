@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.spain-segunda-division-rfef-ls1814930",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T12:42:12.166Z",
+ "inicio": "2026-12-13T12:42:12.166Z",
+ "partido": "UD Logrones B – Osasuna B",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 82)",
+ "cuota": 1.55,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1814930",
+  "dia": "2026-12-13",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
