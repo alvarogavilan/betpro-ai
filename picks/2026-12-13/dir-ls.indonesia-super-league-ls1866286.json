@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.indonesia-super-league-ls1866286",
+ "tipo": "directo",
+ "enviado": "2026-12-13T12:24:57.001Z",
+ "inicio": "2026-12-13T12:24:57.001Z",
+ "partido": "Garudayaksa FC – Dewa United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 2.26,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866286",
+  "dia": "2026-12-13",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Garudayaksa FC vs Dewa United",
+  "cuota": 1.68,
+  "cuotaNeta": 1.67,
+  "importe": 125,
+  "cuotaMenos": 2.02,
+  "cuotaMenosNeta": 2
+ }
+}
