@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.croatia-hnl-ls1787231",
+ "tipo": "directo",
+ "enviado": "2026-12-13T17:29:15.809Z",
+ "inicio": "2026-12-13T17:29:15.809Z",
+ "partido": "Osijek – NK Varazdin",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.21,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.croatia-hnl",
+  "evento": "ls1787231",
+  "dia": "2026-12-13",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "NK Osijek vs NK Varaždin",
+  "sinMercado": true
+ }
+}
