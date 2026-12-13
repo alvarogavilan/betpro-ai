@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.germany-frauen-bundesliga-ls1834807",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T16:37:48.641Z",
+ "inicio": "2026-12-13T16:37:48.641Z",
+ "partido": "SC Freiburg W – Wolfsburg W",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-frauen-bundesliga",
+  "evento": "ls1834807",
+  "dia": "2026-12-13",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
