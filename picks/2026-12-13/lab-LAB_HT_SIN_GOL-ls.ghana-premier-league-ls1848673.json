@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.ghana-premier-league-ls1848673",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T15:32:17.834Z",
+ "inicio": "2026-12-13T15:32:17.834Z",
+ "partido": "Karela United – Debibi",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.ghana-premier-league",
+  "evento": "ls1848673",
+  "dia": "2026-12-13",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
