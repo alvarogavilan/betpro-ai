@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ita.2-401899490",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T15:42:34.893Z",
+ "inicio": "2026-12-13T15:42:34.893Z",
+ "partido": "Virtus Entella – Arezzo",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 84)",
+ "cuota": 1.46,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ita.2",
+  "evento": "401899490",
+  "dia": "2026-12-13",
+  "minuto": 84,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
