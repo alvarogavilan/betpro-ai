@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ger.1-401884707",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T18:07:37.670Z",
+ "inicio": "2026-12-13T18:07:37.670Z",
+ "partido": "TSG Hoffenheim – Bayern Munich",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.1",
+  "evento": "401884707",
+  "dia": "2026-12-13",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
