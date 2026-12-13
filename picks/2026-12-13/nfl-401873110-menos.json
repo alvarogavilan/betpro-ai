@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873110-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-13T02:46:46.470Z",
+ "inicio": "2026-12-13T18:00:00.000Z",
+ "partido": "Atlanta Falcons @ Cleveland Browns",
+ "seleccion": "Menos de 36,5 puntos (viento 11 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873110",
+  "linea": 36.5,
+  "lado": "UNDER"
+ }
+}

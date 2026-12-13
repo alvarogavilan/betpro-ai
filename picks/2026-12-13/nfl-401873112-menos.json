@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873112-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-13T02:46:47.498Z",
+ "inicio": "2026-12-13T18:00:00.000Z",
+ "partido": "Denver Broncos @ New York Jets",
+ "seleccion": "Menos de 42,5 puntos (viento 10 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873112",
+  "linea": 42.5,
+  "lado": "UNDER"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873113-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-13T02:46:47.706Z",
+ "inicio": "2026-12-13T18:00:00.000Z",
+ "partido": "Houston Texans @ Washington Commanders",
+ "seleccion": "Menos de 45,5 puntos (viento 10 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873113",
+  "linea": 45.5,
+  "lado": "UNDER"
+ }
+}
