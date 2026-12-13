@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.germany-regionalliga-west-ls1826844",
+ "tipo": "directo",
+ "enviado": "2026-12-13T13:27:32.265Z",
+ "inicio": "2026-12-13T13:27:32.265Z",
+ "partido": "SC Paderborn 07 II – SV Roedinghausen",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.09,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-regionalliga-west",
+  "evento": "ls1826844",
+  "dia": "2026-12-13",
+  "minuto": 26
+ }
+}
