@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.japan-j3-league-ls1853441",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T05:33:00.830Z",
+ "inicio": "2026-12-13T05:33:00.830Z",
+ "partido": "Kagoshima United – Matsumoto Yamaga",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-j3-league",
+  "evento": "ls1853441",
+  "dia": "2026-12-13",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
