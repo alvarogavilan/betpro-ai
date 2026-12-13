@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:12 UTC.
 
 ## Balance
 
@@ -17,6 +17,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Vis Pesaro – Vado | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | AC Reggiana – Pescara Calcio | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | TSG Hoffenheim – Bayern Munich | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Real Sociedad – Getafe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Córdoba – Castellón | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Dux Logroño – Deportivo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo | PAOK – Panathinaikos | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,19 | 150 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Ourense CF – Deportivo Alaves B | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ⏳  |  |
@@ -79,11 +84,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Bergantinos CF – Marino Luanco | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Lorca Deportiva – UCAM Murcia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Ittihad Tanger – RS Berkane | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Lillestrom – Tromso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Lillestrom – Tromso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | Viking – HamKam | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Viking FK – Hamarkameratene | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Bodo/Glimt – Sarpsborg FK | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | LASK Linz – Austria Vienna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Viking FK – Hamarkameratene | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-13 | directo_lab | Bodo/Glimt – Sarpsborg FK | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-13 | directo_lab | LASK Linz – Austria Vienna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo | Sandefjord – Vaalerenga | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 1,99 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-13 | directo | Sandefjord – Vålerenga | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,03 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-13 | directo_lab | MTK Budapest – Debrecen | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ⏳  |  |
