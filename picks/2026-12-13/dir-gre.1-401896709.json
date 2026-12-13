@@ -1,0 +1,21 @@
+{
+ "id": "dir-gre.1-401896709",
+ "tipo": "directo",
+ "enviado": "2026-12-13T17:57:56.556Z",
+ "inicio": "2026-12-13T17:57:56.556Z",
+ "partido": "PAOK – Panathinaikos",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.19,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "gre.1",
+  "evento": "401896709",
+  "dia": "2026-12-13",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "PAOK vs Panathinaikos",
+  "sinOferta": true
+ }
+}
