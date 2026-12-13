@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.italy-women-s-serie-a-ls1849667",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T12:01:16.611Z",
+ "inicio": "2026-12-13T12:01:16.611Z",
+ "partido": "Sassuolo W – Lazio W",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.italy-women-s-serie-a",
+  "evento": "ls1849667",
+  "dia": "2026-12-13",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
