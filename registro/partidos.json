@@ -894,5 +894,33 @@
 "wind":5.7,
 "gust":14.8,
 "lluvia":0.0
+},
+"NFL:401873123":{
+"id":"NFL:401873123",
+"liga":"NFL",
+"ko":1797297300.0,
+"home":"JAX",
+"away":"PIT",
+"hn":[
+"Jacksonville",
+"Jacksonville Jaguars",
+"Jaguars",
+"Jaguars"
+],
+"an":[
+"Pittsburgh",
+"Pittsburgh Steelers",
+"Steelers",
+"Steelers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Jacksonville",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
