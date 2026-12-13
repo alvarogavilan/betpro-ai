@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.spain-primera-division-rfef-ls1813763",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T15:32:21.271Z",
+ "inicio": "2026-12-13T15:32:21.271Z",
+ "partido": "CD Extremadura 1924 – Arenas Getxo",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-primera-division-rfef",
+  "evento": "ls1813763",
+  "dia": "2026-12-13",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
