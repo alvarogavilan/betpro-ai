@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.montenegro-1-cfl-ls1794022",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T14:28:55.654Z",
+ "inicio": "2026-12-13T14:28:55.654Z",
+ "partido": "Buducnost Podgorica – OFK Mladost Donja Gorica",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.montenegro-1-cfl",
+  "evento": "ls1794022",
+  "dia": "2026-12-13",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
