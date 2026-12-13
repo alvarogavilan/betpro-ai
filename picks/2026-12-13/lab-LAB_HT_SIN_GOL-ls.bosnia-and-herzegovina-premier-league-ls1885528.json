@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.bosnia-and-herzegovina-premier-league-ls1885528",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T14:32:25.391Z",
+ "inicio": "2026-12-13T14:32:25.391Z",
+ "partido": "Zeljeznicar – Radnik Bijeljina",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.bosnia-and-herzegovina-premier-league",
+  "evento": "ls1885528",
+  "dia": "2026-12-13",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
