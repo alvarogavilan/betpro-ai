@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:34 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 101 | 51 | 49 | 13400 € | +1758,00 € | 13,1 % |
-| directo | 95 | 50 | 44 | 13050 € | +2014,50 € | 15,4 % |
+| **Total** | 102 | 51 | 50 | 13550 € | +1608,00 € | 11,9 % |
+| directo | 96 | 50 | 45 | 13200 € | +1864,50 € | 14,1 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 101 | 51 | 49 | 13400 € | +1758,00 € | 13,1 % |
+| 2026-12 | 102 | 51 | 50 | 13550 € | +1608,00 € | 11,9 % |
 
 ## Picks
 
@@ -24,7 +24,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Real Sociedad – Getafe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Córdoba – Castellón | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Dux Logroño – Deportivo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo | PAOK – Panathinaikos | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,19 | 150 € | ⏳  |  |
+| 2026-12-13 | directo | PAOK – Panathinaikos | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,19 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-13 | directo_lab | Ourense CF – Deportivo Alaves B | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | LASK Linz – Austria Vienna | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Terrassa FC – Naxara CD | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
