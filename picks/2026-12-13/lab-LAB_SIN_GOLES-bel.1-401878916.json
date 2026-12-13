@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-bel.1-401878916",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T19:09:56.935Z",
+ "inicio": "2026-12-13T19:09:56.935Z",
+ "partido": "KV Mechelen – Union St.-Gilloise",
+ "seleccion": "Menos de 3,5 goles del partido (iba 0-3, min 81)",
+ "cuota": 1.63,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "bel.1",
+  "evento": "401878916",
+  "dia": "2026-12-13",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
