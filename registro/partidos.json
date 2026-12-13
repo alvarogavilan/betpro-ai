@@ -550,11 +550,13 @@
 "as_":0.0,
 "fin":false,
 "hitos":[
-"h24"
+"h24",
+"h6"
 ],
 "control":true,
 "vientos":{
-"h24":null
+"h24":null,
+"h6":null
 }
 },
 "NFL:401873120":{
