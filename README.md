@@ -1,22 +1,29 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 13:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 13:33 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 93 | 47 | 45 | 12200 € | +1603,50 € | 13,1 % |
-| directo | 87 | 46 | 40 | 11850 € | +1860,00 € | 15,7 % |
+| **Total** | 94 | 48 | 45 | 12350 € | +1804,50 € | 14,6 % |
+| directo | 88 | 47 | 40 | 12000 € | +2061,00 € | 17,2 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 93 | 47 | 45 | 12200 € | +1603,50 € | 13,1 % |
+| 2026-12 | 94 | 48 | 45 | 12350 € | +1804,50 € | 14,6 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Umraniyespor – Batman Petrolspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Xamax – FC Wil 1900 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Union Berlin W – Mainz 05 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 26) | 1,79 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Eibar – Sporting Gijon | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo | SC Paderborn 07 II – SV Roedinghausen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,09 | 150 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Panionios – Hellas Syrou | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Lazio – AS Roma | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Carpi – Trento | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Uthai Thani FC – BG Pathum United | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Juventus Next Gen – Folgore Caratese | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
@@ -27,7 +34,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Sonnenhof Grossaspach – Alemannia Aachen | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Korona Kielce – Jagiellonia Bialystok | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | PSV Eindhoven – Telstar | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
-| 2026-12-13 | directo | VfL Bochum – FC Heidenheim | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,34 | 150 € | ⏳  |  |
+| 2026-12-13 | directo | VfL Bochum – FC Heidenheim | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,34 | 150 € | ✅ 2-1 al descanso | +201,00 € |
 | 2026-12-13 | directo_lab | Atletico Sanluqueno CF – CD Estepona | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | FK Sileks – Arsimi | Menos de 3,5 goles del partido (iba 0-3, min 81) | 1,63 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Pattani FC – Rayong FC | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
