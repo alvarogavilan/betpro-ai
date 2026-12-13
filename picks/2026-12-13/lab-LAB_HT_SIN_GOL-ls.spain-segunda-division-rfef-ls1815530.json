@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.spain-segunda-division-rfef-ls1815530",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T10:58:47.946Z",
+ "inicio": "2026-12-13T10:58:47.946Z",
+ "partido": "Castellonense – SCR Pena Deportiva",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1815530",
+  "dia": "2026-12-13",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
