@@ -1,0 +1,17 @@
+{
+ "id": "dir-eng.w.fa-401934681",
+ "tipo": "directo",
+ "enviado": "2026-12-13T15:29:05.578Z",
+ "inicio": "2026-12-13T15:29:05.578Z",
+ "partido": "Leafield Athletic – Rugby Borough",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.17,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.fa",
+  "evento": "401934681",
+  "dia": "2026-12-13",
+  "minuto": 26
+ }
+}
