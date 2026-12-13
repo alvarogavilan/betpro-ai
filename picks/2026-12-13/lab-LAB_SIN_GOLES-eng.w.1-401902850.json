@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.w.1-401902850",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T13:42:04.861Z",
+ "inicio": "2026-12-13T13:42:04.861Z",
+ "partido": "Manchester United – Brighton & Hove Albion",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 85)",
+ "cuota": 1.43,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.1",
+  "evento": "401902850",
+  "dia": "2026-12-13",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
