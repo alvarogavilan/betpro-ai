@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.switzerland-challenge-league-ls1796157",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T14:41:03.395Z",
+ "inicio": "2026-12-13T14:41:03.395Z",
+ "partido": "Xamax – FC Wil 1900",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 82)",
+ "cuota": 1.55,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.switzerland-challenge-league",
+  "evento": "ls1796157",
+  "dia": "2026-12-13",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
