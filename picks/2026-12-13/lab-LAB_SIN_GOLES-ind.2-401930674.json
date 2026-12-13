@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ind.2-401930674",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T14:39:14.866Z",
+ "inicio": "2026-12-13T14:39:14.866Z",
+ "partido": "Samaleswari SC – Shillong Lajong FC",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ind.2",
+  "evento": "401930674",
+  "dia": "2026-12-13",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
