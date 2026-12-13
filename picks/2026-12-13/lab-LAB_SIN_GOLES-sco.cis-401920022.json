@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-sco.cis-401920022",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T16:42:44.538Z",
+ "inicio": "2026-12-13T16:42:44.538Z",
+ "partido": "Hibernian – Rangers",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 81)",
+ "cuota": 1.64,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.cis",
+  "evento": "401920022",
+  "dia": "2026-12-13",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
