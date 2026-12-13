@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.austria-bundesliga-ls1805920",
+ "tipo": "directo",
+ "enviado": "2026-12-13T13:57:07.835Z",
+ "inicio": "2026-12-13T13:57:07.835Z",
+ "partido": "Grazer AK – Sturm Graz",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.08,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.austria-bundesliga",
+  "evento": "ls1805920",
+  "dia": "2026-12-13",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Grazer AK vs Sturm Graz",
+  "sinMercado": true
+ }
+}
