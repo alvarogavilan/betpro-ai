@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.21,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.croatia-hnl",
   "evento": "ls1787231",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "NK Osijek vs NK Varaždin",
   "sinMercado": true
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 16', 21', 33') · aviso en el min 26",
+ "liquidado": "2026-12-13T18:01:03.543Z",
+ "avisado": "2026-12-13T18:01:03.543Z"
 }
