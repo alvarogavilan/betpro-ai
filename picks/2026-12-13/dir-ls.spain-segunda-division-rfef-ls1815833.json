@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.spain-segunda-division-rfef-ls1815833",
+ "tipo": "directo",
+ "enviado": "2026-12-13T11:30:03.860Z",
+ "inicio": "2026-12-13T11:30:03.860Z",
+ "partido": "Marbella FC – CD Ciudad de Lucena",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.38,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1815833",
+  "dia": "2026-12-13",
+  "minuto": 26
+ }
+}
