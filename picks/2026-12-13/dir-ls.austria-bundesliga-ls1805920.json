@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.08,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.austria-bundesliga",
   "evento": "ls1805920",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "Grazer AK vs Sturm Graz",
   "sinMercado": true
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 4') · aviso en el min 25",
+ "liquidado": "2026-12-13T14:33:57.108Z",
+ "avisado": "2026-12-13T14:33:57.108Z"
 }
