@@ -1,0 +1,25 @@
+{
+ "id": "dir-aus.w.1-401913221",
+ "tipo": "directo",
+ "enviado": "2026-12-13T06:27:42.679Z",
+ "inicio": "2026-12-13T06:27:42.679Z",
+ "partido": "Central Coast Mariners – Brisbane Roar",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.36,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.w.1",
+  "evento": "401913221",
+  "dia": "2026-12-13",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Central Coast Mariners Women vs Brisbane Roar FC Women",
+  "cuota": 1.88,
+  "cuotaNeta": 1.86,
+  "importe": 108,
+  "cuotaMenos": 1.85,
+  "cuotaMenosNeta": 1.83
+ }
+}
