@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.38,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.spain-segunda-division-rfef",
   "evento": "ls1815833",
   "dia": "2026-12-13",
   "minuto": 26
- }
+ },
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 7', 13', 39') · aviso en el min 26",
+ "liquidado": "2026-12-13T12:07:34.833Z",
+ "avisado": "2026-12-13T12:07:34.833Z"
 }

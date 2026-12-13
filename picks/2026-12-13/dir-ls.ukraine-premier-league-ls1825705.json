@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 24)",
  "cuota": 2.25,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.ukraine-premier-league",
   "evento": "ls1825705",
@@ -21,5 +21,9 @@
   "importe": 628,
   "cuotaMenos": 1.63,
   "cuotaMenosNeta": 1.62
- }
+ },
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 7', 22') · aviso en el min 24",
+ "liquidado": "2026-12-13T12:07:34.833Z",
+ "avisado": "2026-12-13T12:07:34.833Z"
 }
