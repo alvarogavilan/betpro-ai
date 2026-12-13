@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 1.99,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.norway-eliteserien",
   "evento": "ls1709331",
   "dia": "2026-12-13",
   "minuto": 26
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 11') · aviso en el min 26",
+ "liquidado": "2026-12-13T17:05:59.659Z",
+ "avisado": "2026-12-13T17:05:59.659Z"
 }
