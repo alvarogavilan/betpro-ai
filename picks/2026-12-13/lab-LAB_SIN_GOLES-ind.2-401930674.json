@@ -9,7 +9,7 @@
  "partido": "Samaleswari SC – Shillong Lajong FC",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
  "cuota": 1.72,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ind.2",
   "evento": "401930674",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "3-0",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2026-12-13T16:21:16.654Z"
 }

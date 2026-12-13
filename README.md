@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 16:10 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 16:21 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | FC Voluntari – Dinamo Bucuresti | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | AZ Alkmaar – NEC Nijmegen | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Arnedo – Girona B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | United FC – Al-Jazira | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Lugano – Thun | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -60,18 +62,18 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Stade Tunisien – Esperance | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Xamax – FC Wil 1900 | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Athens Kallithea – PAOK Thessaloniki FC B | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Durham – Stoke City | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Sheffield United – Burnley | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Portsmouth – Milton Keynes Dons | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Samaleswari SC – Shillong Lajong FC | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Caykur Rizespor – Istanbul Basaksehir | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Durham – Stoke City | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
+| 2026-12-13 | directo_lab | Sheffield United – Burnley | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ✅ 0-1 | 0,00 € |
+| 2026-12-13 | directo_lab | Portsmouth – Milton Keynes Dons | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-13 | directo_lab | Samaleswari SC – Shillong Lajong FC | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ❌ 3-0 | 0,00 € |
+| 2026-12-13 | directo_lab | Caykur Rizespor – Istanbul Basaksehir | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-13 | directo_lab | Zeljeznicar – Radnik Bijeljina | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | AFC Wimbledon – Lewes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | AFC Wimbledon – Lewes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | AGF – Brabrand | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Hajduk Split – Rijeka | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Middlesbrough – Crewe Alexandra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Dulwich Hamlet – Moneyfields | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Virtus Entella – Arezzo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Middlesbrough – Crewe Alexandra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 2-0 al descanso | 0,00 € |
+| 2026-12-13 | directo_lab | Dulwich Hamlet – Moneyfields | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
+| 2026-12-13 | directo_lab | Virtus Entella – Arezzo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | Doma United – Kwara United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Buducnost Podgorica – OFK Mladost Donja Gorica | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Birmingham City – Liverpool | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-4 al descanso | 0,00 € |
