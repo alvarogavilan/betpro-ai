@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-12 20:48 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 02:22 UTC.
 
 ## Balance
 
@@ -17,26 +17,28 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-12 | directo_lab | CR Belouizdad – Red Arrows | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Metz – Stade de Reims | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | ABB – Nacional Potosí | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Dynamo Dresden – Energie Cottbus | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Slask Wroclaw – Gornik Zabrze | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | CR Belouizdad – Red Arrows | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ❌ 4-0 | 0,00 € |
+| 2026-12-12 | directo_lab | Metz – Stade de Reims | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ❌ 1-2 | 0,00 € |
+| 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ❌ 2-1 | 0,00 € |
+| 2026-12-12 | directo_lab | ABB – Nacional Potosí | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-12 | directo_lab | Francs Borains – Patro Eisden | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Real Betis – Racing Santander | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Real Betis – Racing Santander | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | COD Meknes – Raja Casablanca | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Waasland-Beveren – Cercle Brugge KSV | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Brest – Troyes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Como – Bologna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Sampdoria – Vicenza | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Angers – Strasbourg | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Waasland-Beveren – Cercle Brugge KSV | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-12 | directo_lab | Brest – Troyes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-12 | directo_lab | Como – Bologna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
+| 2026-12-12 | directo_lab | Sampdoria – Vicenza | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
+| 2026-12-12 | directo_lab | Angers – Strasbourg | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | Young Boys – Lausanne | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Difaa El Jadida – Hassania Agadir | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | FCSB – Sepsi OSK | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Maritimo – Rio Ave | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Heerenveen – Go Ahead Eagles | Menos de 2,5 goles del partido (iba 2-0, min 87) | 1,34 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Maritimo – Rio Ave | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-2 | 0,00 € |
+| 2026-12-12 | directo_lab | Heerenveen – Go Ahead Eagles | Menos de 2,5 goles del partido (iba 2-0, min 87) | 1,34 | 0 € | ❌ 3-0 | 0,00 € |
 | 2026-12-12 | directo_lab | Francs Borains – Patro Eisden | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-12 | directo_lab | ABB – Nacional Potosí | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-12 | directo_lab | Real Tomayapo – Universitario de Vinto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-12 | directo_lab | ABB – Nacional Potosí | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-12 | directo_lab | CD Coria – Logrones | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Gimnastic – Antequera CF | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-12 | directo_lab | Zrinjski Mostar – Sloga Doboj | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
