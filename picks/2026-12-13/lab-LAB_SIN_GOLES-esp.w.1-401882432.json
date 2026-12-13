@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-esp.w.1-401882432",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T12:37:10.320Z",
+ "inicio": "2026-12-13T12:37:10.320Z",
+ "partido": "Granada – Athletic Club",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 81)",
+ "cuota": 1.6,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.w.1",
+  "evento": "401882432",
+  "dia": "2026-12-13",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
