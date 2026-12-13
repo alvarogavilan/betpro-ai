@@ -404,5 +404,423 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-12T22:41:38.887Z"
+ },
+ "D1|2026-12-13|Hoffenheim|Bayern Munich": {
+  "estado": "final",
+  "marcador": [
+   3,
+   1
+  ],
+  "goles": [
+   [
+    "19'",
+    "l"
+   ],
+   [
+    "29'",
+    "v"
+   ],
+   [
+    "65'",
+    "l"
+   ],
+   [
+    "85'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "85'",
+   "A": null
+  },
+  "espn": "401884707",
+  "nombres_espn": [
+   "TSG Hoffenheim",
+   "Bayern Munich"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "D2|2026-12-13|Greuther Furth|Wolfsburg": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "1'",
+    "v"
+   ],
+   [
+    "65'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "65'"
+  },
+  "espn": "401885022",
+  "nombres_espn": [
+   "SpVgg Greuther Fürth",
+   "VfL Wolfsburg"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "D2|2026-12-13|Osnabruck|St Pauli": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401885021",
+  "nombres_espn": [
+   "VfL Osnabruck",
+   "St. Pauli"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "E0|2026-12-13|Arsenal|Bournemouth": {
+  "estado": "final",
+  "marcador": [
+   4,
+   1
+  ],
+  "goles": [
+   [
+    "9'",
+    "l"
+   ],
+   [
+    "32'",
+    "v"
+   ],
+   [
+    "52'",
+    "l"
+   ],
+   [
+    "56'",
+    "l"
+   ],
+   [
+    "75'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "56'",
+   "A": null
+  },
+  "espn": "401878746",
+  "nombres_espn": [
+   "Arsenal",
+   "AFC Bournemouth"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "E0|2026-12-13|Coventry|Aston Villa": {
+  "estado": "final",
+  "marcador": [
+   0,
+   6
+  ],
+  "goles": [
+   [
+    "13'",
+    "v"
+   ],
+   [
+    "18'",
+    "v"
+   ],
+   [
+    "49'",
+    "v"
+   ],
+   [
+    "78'",
+    "v"
+   ],
+   [
+    "80'",
+    "v"
+   ],
+   [
+    "89'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "18'"
+  },
+  "espn": "401879208",
+  "nombres_espn": [
+   "Coventry City",
+   "Aston Villa"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "I1|2026-12-13|Lazio|Roma": {
+  "estado": "final",
+  "marcador": [
+   2,
+   1
+  ],
+  "goles": [
+   [
+    "4'",
+    "l"
+   ],
+   [
+    "31'",
+    "v"
+   ],
+   [
+    "73'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401875007",
+  "nombres_espn": [
+   "Lazio",
+   "AS Roma"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "N1|2026-12-13|PSV Eindhoven|Telstar": {
+  "estado": "final",
+  "marcador": [
+   4,
+   1
+  ],
+  "goles": [
+   [
+    "26'",
+    "l"
+   ],
+   [
+    "29'",
+    "l"
+   ],
+   [
+    "82'",
+    "l"
+   ],
+   [
+    "90'",
+    "v"
+   ],
+   [
+    "90'+3'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "29'",
+   "A": null
+  },
+  "espn": "401875514",
+  "nombres_espn": [
+   "PSV Eindhoven",
+   "Telstar"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "N1|2026-12-13|Willem II|Den Haag": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401875512",
+  "nombres_espn": [
+   "Willem II",
+   "ADO Den Haag"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "P1|2026-12-13|Moreirense|Famalicao": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "9'",
+    "l"
+   ],
+   [
+    "11'",
+    "v"
+   ],
+   [
+    "45'+2'",
+    "l"
+   ],
+   [
+    "59'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401885370",
+  "nombres_espn": [
+   "Moreirense",
+   "FC Famalicao"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "SC0|2026-12-13|Hearts|Motherwell": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "19'",
+    "l"
+   ],
+   [
+    "43'",
+    "l"
+   ],
+   [
+    "72'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "43'",
+   "A": null
+  },
+  "espn": "401878311",
+  "nombres_espn": [
+   "Heart of Midlothian",
+   "Motherwell"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "SP1|2026-12-13|Ath Madrid|Valencia": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "18'",
+    "l"
+   ],
+   [
+    "29'",
+    "v"
+   ],
+   [
+    "34'",
+    "l"
+   ],
+   [
+    "44'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401882776",
+  "nombres_espn": [
+   "Atlético Madrid",
+   "Valencia"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "SP2|2026-12-13|Mallorca|Burgos": {
+  "estado": "final",
+  "marcador": [
+   1,
+   0
+  ],
+  "goles": [
+   [
+    "22'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401883088",
+  "nombres_espn": [
+   "Mallorca",
+   "Burgos"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
+ },
+ "N1|2026-12-13|Ajax|Cambuur": {
+  "estado": "final",
+  "marcador": [
+   2,
+   1
+  ],
+  "goles": [
+   [
+    "14'",
+    "l"
+   ],
+   [
+    "47'",
+    "v"
+   ],
+   [
+    "79'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401875520",
+  "nombres_espn": [
+   "Ajax Amsterdam",
+   "SC Cambuur"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-13T22:12:17.524Z"
  }
 }
