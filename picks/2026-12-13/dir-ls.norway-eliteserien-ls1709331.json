@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.norway-eliteserien-ls1709331",
+ "tipo": "directo",
+ "enviado": "2026-12-13T16:26:27.676Z",
+ "inicio": "2026-12-13T16:26:27.676Z",
+ "partido": "Sandefjord – Vaalerenga",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 1.99,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.norway-eliteserien",
+  "evento": "ls1709331",
+  "dia": "2026-12-13",
+  "minuto": 26
+ }
+}
