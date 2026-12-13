@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.japan-j1-league-ls1795881",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T06:33:05.659Z",
+ "inicio": "2026-12-13T06:33:05.659Z",
+ "partido": "Avispa Fukuoka – FC Tokyo",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-j1-league",
+  "evento": "ls1795881",
+  "dia": "2026-12-13",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
