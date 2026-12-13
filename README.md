@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 16:32 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 16:55 UTC.
 
 ## Balance
 
@@ -17,6 +17,28 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Plateau United – Barau | Menos de 3,5 goles del partido (iba 1-2, min 85) | 1,45 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Dreams FC – Asante Kotoko SC | Menos de 1,5 goles del partido (iba 1-0, min 89) | 1,26 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Berekum Chelsea – Medeama SC | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Real Murcia – Real Jaen | Menos de 3,5 goles del partido (iba 3-0, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Karela United – Debibi | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | CD Extremadura 1924 – Arenas Getxo | Menos de 2,5 goles del partido (iba 2-0, min 84) | 1,48 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Kun Khalifat – Sporting Lagos | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Enyimba – Enugu Rangers | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Bechem United – Young Apostles | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Hibernian – Rangers | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Heart of Midlothian – Motherwell | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Port City – Aduana Stars | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Holy Stars – Heart of Lions | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Espanyol – Sevilla | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Atromitos – Olympiacos | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | FCV Dender EH – K Lierse S.K. | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Louletano – Caldas | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Vitoria de Guimaraes B – AD Fafe | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Bibiani Gold Stars – Ashanti Gold | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | SC Freiburg W – Wolfsburg W | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Club Brugge – KVC Westerlo | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Bergantinos CF – Marino Luanco | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Lorca Deportiva – UCAM Murcia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Ittihad Tanger – RS Berkane | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Lillestrom – Tromso | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -63,7 +85,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Pergolettese – Desenzano | Menos de 3,5 goles del partido (iba 0-3, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Novara – Union Brescia | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | FC Arzignano Valchiampo – Dolomiti Bellunesi | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Ipswich Town – Southampton | Menos de 2,5 goles del partido (iba 2-0, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Ipswich Town – Southampton | Menos de 2,5 goles del partido (iba 2-0, min 83) | 1,52 | 0 € | ❌ 2-3 | 0,00 € |
 | 2026-12-13 | directo_lab | Potenza – Giugliano | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | CS Afumati – FC Bihor Oradea | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Katsina United – Abia Warriors | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
