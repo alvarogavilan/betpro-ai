@@ -1,0 +1,25 @@
+{
+ "id": "dir-por.1-401885370",
+ "tipo": "directo",
+ "enviado": "2026-12-13T15:55:54.330Z",
+ "inicio": "2026-12-13T15:55:54.330Z",
+ "partido": "Moreirense – FC Famalicao",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.31,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885370",
+  "dia": "2026-12-13",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Moreirense vs Famalicao",
+  "cuota": 2.3,
+  "cuotaNeta": 2.27,
+  "importe": 628,
+  "cuotaMenos": 1.58,
+  "cuotaMenosNeta": 1.57
+ }
+}
