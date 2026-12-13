@@ -441,8 +441,8 @@
 "ciudad":"Philadelphia",
 "estado":"PA",
 "hs":0.0,
-"as_":0.0,
-"fin":false,
+"as_":27.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
