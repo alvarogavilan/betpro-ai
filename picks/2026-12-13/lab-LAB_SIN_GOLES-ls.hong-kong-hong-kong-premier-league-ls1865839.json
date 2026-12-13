@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.hong-kong-hong-kong-premier-league-ls1865839",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T10:15:08.269Z",
+ "inicio": "2026-12-13T10:15:08.269Z",
+ "partido": "Hong Kong FC – Kowloon City",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 85)",
+ "cuota": 1.43,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.hong-kong-hong-kong-premier-league",
+  "evento": "ls1865839",
+  "dia": "2026-12-13",
+  "minuto": 85,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
