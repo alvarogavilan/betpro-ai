@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.germany-2-bundesliga-ls1813422",
+ "tipo": "directo",
+ "enviado": "2026-12-13T12:56:04.983Z",
+ "inicio": "2026-12-13T12:56:04.983Z",
+ "partido": "VfL Bochum – FC Heidenheim",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.34,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-2-bundesliga",
+  "evento": "ls1813422",
+  "dia": "2026-12-13",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Bochum vs Heidenheim",
+  "cuota": 1.84,
+  "cuotaNeta": 1.82,
+  "importe": 80,
+  "cuotaMenos": 2.06,
+  "cuotaMenosNeta": 2.04
+ }
+}
