@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:12 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 18:23 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Murcia B – Valencia B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Vis Pesaro – Vado | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | AC Reggiana – Pescara Calcio | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | TSG Hoffenheim – Bayern Munich | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
@@ -69,18 +70,18 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Kun Khalifat – Sporting Lagos | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Enyimba – Enugu Rangers | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Bechem United – Young Apostles | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Hibernian – Rangers | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Heart of Midlothian – Motherwell | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Hibernian – Rangers | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ❌ 1-3 | 0,00 € |
+| 2026-12-13 | directo_lab | Heart of Midlothian – Motherwell | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-13 | directo_lab | Port City – Aduana Stars | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Holy Stars – Heart of Lions | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Espanyol – Sevilla | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Atromitos – Olympiacos | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Espanyol – Sevilla | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-13 | directo_lab | Atromitos – Olympiacos | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-13 | directo_lab | FCV Dender EH – K Lierse S.K. | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Louletano – Caldas | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Vitoria de Guimaraes B – AD Fafe | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Bibiani Gold Stars – Ashanti Gold | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | SC Freiburg W – Wolfsburg W | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Club Brugge – KVC Westerlo | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Club Brugge – KVC Westerlo | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-13 | directo_lab | Bergantinos CF – Marino Luanco | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Lorca Deportiva – UCAM Murcia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Ittihad Tanger – RS Berkane | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
