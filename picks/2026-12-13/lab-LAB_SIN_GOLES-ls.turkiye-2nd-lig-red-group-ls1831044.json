@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.turkiye-2nd-lig-red-group-ls1831044",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T11:39:31.095Z",
+ "inicio": "2026-12-13T11:39:31.095Z",
+ "partido": "Hekimoglu Trabzon – Beyoglu Yeni Carsi FK",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 76)",
+ "cuota": 1.85,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-2nd-lig-red-group",
+  "evento": "ls1831044",
+  "dia": "2026-12-13",
+  "minuto": 76,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
