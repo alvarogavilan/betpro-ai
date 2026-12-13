@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 14:44 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 15:26 UTC.
 
 ## Balance
 
@@ -17,6 +17,17 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | directo_lab | Polonia Warsaw – Puszcza Niepolomice | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Gubbio – Sambenedettese | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Pergolettese – Desenzano | Menos de 3,5 goles del partido (iba 0-3, min 82) | 1,57 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Novara – Union Brescia | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | FC Arzignano Valchiampo – Dolomiti Bellunesi | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Ipswich Town – Southampton | Menos de 2,5 goles del partido (iba 2-0, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Potenza – Giugliano | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | CS Afumati – FC Bihor Oradea | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Katsina United – Abia Warriors | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Al Zawraa – Newroz | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Umraniyespor – Batman Petrolspor | Menos de 1,5 goles del partido (iba 1-0, min 84) | 1,46 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Stade Tunisien – Esperance | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Xamax – FC Wil 1900 | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Athens Kallithea – PAOK Thessaloniki FC B | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ⏳  |  |
@@ -51,10 +62,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo | Grazer AK – Sturm Graz | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,08 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-13 | directo_lab | Cong An Ha Noi – Hoang Anh Gia Lai | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Al Zawraa – Newroz | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Manchester United – Brighton & Hove Albion | Menos de 2,5 goles del partido (iba 1-1, min 85) | 1,43 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Manchester United – Brighton & Hove Albion | Menos de 2,5 goles del partido (iba 1-1, min 85) | 1,43 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-13 | directo_lab | Arsenal U21 – Newcastle United U21 | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | FK BSK Banja Luka – Borac Banja Luka | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Norwich City – Bristol City | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Norwich City – Bristol City | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-13 | directo_lab | Betis Deportivo Balompie – Puente Genil | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | FK Bregalnica Stip – GFK Tikves Kavadarci | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Qarabag FK – Zira | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
