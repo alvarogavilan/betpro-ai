@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.ukraine-premier-league-ls1825705",
+ "tipo": "directo",
+ "enviado": "2026-12-13T11:30:07.058Z",
+ "inicio": "2026-12-13T11:30:07.058Z",
+ "partido": "FC Kolos Kovalivka – Zorya",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 24)",
+ "cuota": 2.25,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.ukraine-premier-league",
+  "evento": "ls1825705",
+  "dia": "2026-12-13",
+  "minuto": 24
+ },
+ "smarkets": {
+  "evento": "Kolos Kovalyovka vs Zorya Luhansk",
+  "cuota": 2.3,
+  "cuotaNeta": 2.27,
+  "importe": 628,
+  "cuotaMenos": 1.63,
+  "cuotaMenosNeta": 1.62
+ }
+}
