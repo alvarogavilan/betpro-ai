@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.w.fa-401934697",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-13T15:11:52.130Z",
+ "inicio": "2026-12-13T15:11:52.130Z",
+ "partido": "Ipswich Town – Southampton",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 83)",
+ "cuota": 1.52,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.fa",
+  "evento": "401934697",
+  "dia": "2026-12-13",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
