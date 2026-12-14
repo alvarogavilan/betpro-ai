@@ -737,9 +737,9 @@
 "neutral":false,
 "ciudad":"Santa Clara",
 "estado":"CA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":27.0,
+"as_":12.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
@@ -871,7 +871,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
@@ -889,10 +890,15 @@
 5.7,
 14.8,
 0.0
+],
+"m45":[
+4.9,
+12.1,
+0.0
 ]
 },
-"wind":5.7,
-"gust":14.8,
+"wind":4.9,
+"gust":12.1,
 "lluvia":0.0
 },
 "NFL:401873123":{
