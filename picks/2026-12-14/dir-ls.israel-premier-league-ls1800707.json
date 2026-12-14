@@ -1,0 +1,25 @@
+{
+ "id": "dir-ls.israel-premier-league-ls1800707",
+ "tipo": "directo",
+ "enviado": "2026-12-14T18:26:21.498Z",
+ "inicio": "2026-12-14T18:26:21.498Z",
+ "partido": "Hapoel Haifa – Hapoel Beer Sheva",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.27,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-premier-league",
+  "evento": "ls1800707",
+  "dia": "2026-12-14",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Hapoel Haifa vs Hapoel Be'er Sheva",
+  "cuota": 1.89,
+  "cuotaNeta": 1.87,
+  "importe": 42,
+  "cuotaMenos": 2,
+  "cuotaMenosNeta": 1.98
+ }
+}
