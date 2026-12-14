@@ -952,5 +952,33 @@
 "wind":5.3,
 "gust":12.8,
 "lluvia":2.2
+},
+"NCAAF:401874403":{
+"id":"NCAAF:401874403",
+"liga":"NCAAF",
+"ko":1797373800.0,
+"home":"TLSA",
+"away":"KENN",
+"hn":[
+"Tulsa",
+"Tulsa Golden Hurricane",
+"Tulsa",
+"Golden Hurricane"
+],
+"an":[
+"Kennesaw State",
+"Kennesaw State Owls",
+"Kennesaw St",
+"Owls"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Montgomery",
+"estado":"AL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
