@@ -822,5 +822,45 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-13T22:12:17.524Z"
+ },
+ "SP1|2026-12-13|Real Madrid|Osasuna": {
+  "estado": "final",
+  "marcador": [
+   5,
+   0
+  ],
+  "goles": [
+   [
+    "23'",
+    "l"
+   ],
+   [
+    "51'",
+    "l"
+   ],
+   [
+    "69'",
+    "l"
+   ],
+   [
+    "77'",
+    "l"
+   ],
+   [
+    "87'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "51'",
+   "A": null
+  },
+  "espn": "401882769",
+  "nombres_espn": [
+   "Real Madrid",
+   "Osasuna"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-14T03:51:42.293Z"
  }
 }
