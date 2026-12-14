@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-premier-league-2-ls1870878",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-14T19:29:16.784Z",
+ "inicio": "2026-12-14T19:29:16.784Z",
+ "partido": "West Bromwich Albion U21 – Brighton U21",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 28)",
+ "cuota": 1.7,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-2",
+  "evento": "ls1870878",
+  "dia": "2026-12-14",
+  "minuto": 28,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
