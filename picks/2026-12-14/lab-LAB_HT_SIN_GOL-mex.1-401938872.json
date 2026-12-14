@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-mex.1-401938872",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-14T02:43:08.691Z",
+ "inicio": "2026-12-14T02:43:08.691Z",
+ "partido": "Guadalajara – Cruz Azul",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "mex.1",
+  "evento": "401938872",
+  "dia": "2026-12-14",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
