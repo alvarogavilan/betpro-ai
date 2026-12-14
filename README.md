@@ -1,22 +1,29 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 18:05 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 19:01 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 107 | 52 | 54 | 14100 € | +1245,00 € | 8,8 % |
-| directo | 97 | 50 | 46 | 13350 € | +1714,50 € | 12,8 % |
+| **Total** | 108 | 52 | 55 | 14250 € | +1095,00 € | 7,7 % |
+| directo | 98 | 50 | 47 | 13500 € | +1564,50 € | 11,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 107 | 52 | 54 | 14100 € | +1245,00 € | 8,8 % |
+| 2026-12 | 108 | 52 | 55 | 14250 € | +1095,00 € | 7,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-14 | directo_lab | Van Spor Kulubu – Esenler Erokspor | Menos de 2,5 goles del partido (iba 0-2, min 88) | 1,30 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Gaziantep FK – Besiktas | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Maccabi Ahi Nazareth – Hapoel Raanana | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Bayer Leverkusen W – FC Cologne W | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Maccabi Herzliya – Ironi Modiin | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Piast Gliwice – Zaglebie Lubin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-14 | directo | Hapoel Haifa – Hapoel Beer Sheva | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,27 | 150 € | ❌ 0-2 al descanso | −150,00 € |
 | 2026-12-14 | directo_lab | Otelul Galati – Petrolul Ploiesti | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Karpaty – Kryvbas | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Azam FC – Dodoma Jiji FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
