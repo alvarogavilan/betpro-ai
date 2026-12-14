@@ -1,28 +1,28 @@
 {
  "table_tennis_match": {
-  "eventos": 8265,
+  "eventos": 8287,
   "registrado": true,
-  "ultimo": "2026-12-14T18:33:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "greyhound_racing_race": {
-  "eventos": 6015,
+  "eventos": 6034,
   "registrado": true,
-  "ultimo": "2026-12-14T18:33:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "tennis_match": {
-  "eventos": 2397,
+  "eventos": 2411,
   "registrado": true,
-  "ultimo": "2026-12-14T18:33:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "horse_racing_race": {
-  "eventos": 4837,
+  "eventos": 4846,
   "registrado": true,
-  "ultimo": "2026-12-14T18:33:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "ice_hockey_match": {
-  "eventos": 821,
+  "eventos": 822,
   "registrado": true,
-  "ultimo": "2026-12-14T18:13:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "basketball_match": {
   "eventos": 2599,
@@ -30,9 +30,9 @@
   "ultimo": "2026-12-14T18:23:35Z"
  },
  "football_match": {
-  "eventos": 3356,
+  "eventos": 3376,
   "registrado": true,
-  "ultimo": "2026-12-14T18:33:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "cricket_match": {
   "eventos": 549,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 425,
+  "eventos": 428,
   "registrado": true,
-  "ultimo": "2026-12-14T18:13:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 78,
+  "eventos": 80,
   "registrado": false,
-  "ultimo": "2026-12-14T18:13:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "snooker_match": {
-  "eventos": 536,
+  "eventos": 542,
   "registrado": true,
-  "ultimo": "2026-12-14T18:13:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "volleyball_match": {
   "eventos": 272,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-13T22:54:50Z"
  },
  "handball_match": {
-  "eventos": 551,
+  "eventos": 552,
   "registrado": true,
-  "ultimo": "2026-12-14T18:13:35Z"
+  "ultimo": "2026-12-14T18:43:35Z"
  },
  "current_affairs": {
   "eventos": 25,
