@@ -862,5 +862,41 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-14T03:51:42.293Z"
+ },
+ "G1|2026-12-14|Kifisia|OFI Crete": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "9'",
+    "l"
+   ],
+   [
+    "11'",
+    "l"
+   ],
+   [
+    "63'",
+    "v"
+   ],
+   [
+    "72'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "11'",
+   "A": null
+  },
+  "espn": "401896711",
+  "nombres_espn": [
+   "Kifisia",
+   "OFI Crete"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-14T21:09:04.076Z"
  }
 }
