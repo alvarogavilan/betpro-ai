@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-tur.1-401888228",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-14T17:31:51.698Z",
+ "inicio": "2026-12-14T17:31:51.698Z",
+ "partido": "Gaziantep FK – Besiktas",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "tur.1",
+  "evento": "401888228",
+  "dia": "2026-12-14",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
