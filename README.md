@@ -1,22 +1,38 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 13:17 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 18:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 106 | 52 | 53 | 13950 € | +1395,00 € | 10,0 % |
-| directo | 96 | 50 | 45 | 13200 € | +1864,50 € | 14,1 % |
+| **Total** | 107 | 52 | 54 | 14100 € | +1245,00 € | 8,8 % |
+| directo | 97 | 50 | 46 | 13350 € | +1714,50 € | 12,8 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 106 | 52 | 53 | 13950 € | +1395,00 € | 10,0 % |
+| 2026-12 | 107 | 52 | 54 | 14100 € | +1245,00 € | 8,8 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-14 | directo_lab | Otelul Galati – Petrolul Ploiesti | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Karpaty – Kryvbas | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Azam FC – Dodoma Jiji FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Gaziantep FK – Besiktas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Van Spor Kulubu – Esenler Erokspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Chrobry Glogow – Stal Rzeszow | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo | Kifisia – OFI Crete | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,12 | 150 € | ❌ 2-0 al descanso | −150,00 € |
+| 2026-12-14 | directo_lab | FK Neftchi – Imisli FK | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Shooting Stars – Niger Tornadoes | Menos de 1,5 goles del partido (iba 1-0, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Smouha SC – El Zamalek | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Smouha SC – El Zamalek | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Sanat Naft Abadan – Gol Gohar | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Mbeya City – Coastal Union | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Anagennisi Karditsas – Nestos Chrysoupoli FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Mbeya City – Coastal Union | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Anagennisi Karditsas – Nestos Chrysoupoli FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Ararat Armenia – Ararat Yerevan | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Persib Bandung – PSS Sleman | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Rajasthan United FC – Bengaluru United FC | Menos de 2,5 goles del partido (iba 1-1, min 89) | 1,27 | 0 € | ❌ 2-1 | 0,00 € |
