@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-premier-league-2-ls1870912",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-14T19:29:12.124Z",
+ "inicio": "2026-12-14T19:29:12.124Z",
+ "partido": "AFC Bournemouth Academy – Sunderland U21",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-2",
+  "evento": "ls1870912",
+  "dia": "2026-12-14",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
