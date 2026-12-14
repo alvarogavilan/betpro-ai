@@ -1,0 +1,25 @@
+{
+ "id": "dir-gre.1-401896711",
+ "tipo": "directo",
+ "enviado": "2026-12-14T17:27:07.897Z",
+ "inicio": "2026-12-14T17:27:07.897Z",
+ "partido": "Kifisia – OFI Crete",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.12,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "gre.1",
+  "evento": "401896711",
+  "dia": "2026-12-14",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Kifisia FC vs OFI Crete",
+  "cuota": 2.14,
+  "cuotaNeta": 2.12,
+  "importe": 21,
+  "cuotaMenos": 1.78,
+  "cuotaMenosNeta": 1.76
+ }
+}
