@@ -1,30 +1,31 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-13 19:51 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 02:13 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 102 | 51 | 50 | 13550 € | +1608,00 € | 11,9 % |
+| **Total** | 106 | 52 | 53 | 13950 € | +1395,00 € | 10,0 % |
 | directo | 96 | 50 | 45 | 13200 € | +1864,50 € | 14,1 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 1 | 1 | 0 | 50 € | +43,50 € | 87,0 % |
-| 2026-12 | 102 | 51 | 50 | 13550 € | +1608,00 € | 11,9 % |
+| nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
+| 2026-12 | 106 | 52 | 53 | 13950 € | +1395,00 € | 10,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-13 | directo_lab | Vitória de Guimaraes – Alverca | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | KSC Lokeren – Club NXT | Menos de 1,5 goles del partido (iba 1-0, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Vitória de Guimaraes – Alverca | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-13 | directo_lab | Murcia B – Valencia B | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | PAOK – Panathinaikos | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Real Sociedad – Getafe | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Dux Logroño – Deportivo | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | PAOK – Panathinaikos | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
+| 2026-12-13 | directo_lab | Real Sociedad – Getafe | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-13 | directo_lab | Dux Logroño – Deportivo | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-13 | directo_lab | VfB Stuttgart – RB Leipzig W | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | KV Mechelen – Union St.-Gilloise | Menos de 3,5 goles del partido (iba 0-3, min 81) | 1,63 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Mallorca – Burgos | Menos de 1,5 goles del partido (iba 1-0, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | KV Mechelen – Union St.-Gilloise | Menos de 3,5 goles del partido (iba 0-3, min 81) | 1,63 | 0 € | ❌ 0-4 | 0,00 € |
+| 2026-12-13 | directo_lab | Mallorca – Burgos | Menos de 1,5 goles del partido (iba 1-0, min 81) | 1,60 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-13 | directo_lab | Real Aviles Industrial – Merida | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | KSC Lokeren – Club NXT | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Nea Salamis – Olympiakos Nicosia | Menos de 3,5 goles del partido (iba 2-1, min 82) | 1,59 | 0 € | ⏳  |  |
@@ -34,7 +35,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Osijek – NK Varazdin | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Slavia Prague – Slovan Liberec | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Wydad Casablanca – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-13 | directo_lab | Parma – Fiorentina | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-13 | directo_lab | Parma – Fiorentina | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-13 | directo_lab | Murcia B – Valencia B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Vis Pesaro – Vado | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | AC Reggiana – Pescara Calcio | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
@@ -295,10 +296,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-13 | directo_lab | Yokohama F. Marinos – V-Varen Nagasaki | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | Vancouver Whitecaps – St. Louis CITY SC | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-13 | directo_lab | Isidro Metapan – CD FAS | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-13 | nfl | Houston Texans @ Washington Commanders | Menos de 45,5 puntos (viento 10 mph) | 1,87 | 100 € | ⏳  |  |
-| 2026-12-13 | nfl | Denver Broncos @ New York Jets | Menos de 42,5 puntos (viento 10 mph) | 1,87 | 100 € | ⏳  |  |
-| 2026-12-13 | nfl | Chicago Bears @ Miami Dolphins | Menos de 39,5 puntos (viento 16 mph) | 1,87 | 100 € | ⏳  |  |
-| 2026-12-13 | nfl | Atlanta Falcons @ Cleveland Browns | Menos de 36,5 puntos (viento 11 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-13 | nfl | Houston Texans @ Washington Commanders | Menos de 45,5 puntos (viento 10 mph) | 1,87 | 100 € | ✅ 22-19 | +87,00 € |
+| 2026-12-13 | nfl | Denver Broncos @ New York Jets | Menos de 42,5 puntos (viento 10 mph) | 1,87 | 100 € | ❌ 22-24 | −100,00 € |
+| 2026-12-13 | nfl | Chicago Bears @ Miami Dolphins | Menos de 39,5 puntos (viento 16 mph) | 1,87 | 100 € | ❌ 23-29 | −100,00 € |
+| 2026-12-13 | nfl | Atlanta Falcons @ Cleveland Browns | Menos de 36,5 puntos (viento 11 mph) | 1,87 | 100 € | ❌ 27-13 | −100,00 € |
 | 2026-12-13 | directo_lab | Monterrey – Guadalajara | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-13 | directo_lab | CD Olimpia – Real Espana | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Isidro Metapan – CD FAS | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |

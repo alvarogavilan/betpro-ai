@@ -7,10 +7,14 @@
  "seleccion": "Menos de 45,5 puntos (viento 10 mph)",
  "cuota": 1.87,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "evento": "401873113",
   "linea": 45.5,
   "lado": "UNDER"
- }
+ },
+ "marcador": "22-19",
+ "detalle": "41 puntos (línea 45.5)",
+ "liquidado": "2026-12-14T02:13:00.851Z",
+ "avisado": "2026-12-14T02:13:00.851Z"
 }

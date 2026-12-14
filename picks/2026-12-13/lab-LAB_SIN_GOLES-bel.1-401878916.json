@@ -9,7 +9,7 @@
  "partido": "KV Mechelen – Union St.-Gilloise",
  "seleccion": "Menos de 3,5 goles del partido (iba 0-3, min 81)",
  "cuota": 1.63,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "bel.1",
   "evento": "401878916",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "0-4",
+ "detalle": "4 goles (línea 3,5)",
+ "liquidado": "2026-12-14T02:13:00.851Z"
 }
