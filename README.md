@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 02:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 04:31 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-14 | directo_lab | Guadalajara – Cruz Azul | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Guadalajara – Cruz Azul | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | KSC Lokeren – Club NXT | Menos de 1,5 goles del partido (iba 1-0, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-13 | directo_lab | Vitória de Guimaraes – Alverca | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-13 | directo_lab | Murcia B – Valencia B | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
