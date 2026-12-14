@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 05:36 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-14 13:17 UTC.
 
 ## Balance
 
@@ -17,6 +17,12 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-14 | directo_lab | Ararat Armenia – Ararat Yerevan | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Persib Bandung – PSS Sleman | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Rajasthan United FC – Bengaluru United FC | Menos de 2,5 goles del partido (iba 1-1, min 89) | 1,27 | 0 € | ❌ 2-1 | 0,00 € |
+| 2026-12-14 | directo_lab | PSIM Yogyakarta – Arema FC | Menos de 2,5 goles del partido (iba 2-0, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Persita Tangerang – Bhayangkara FC | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-14 | directo_lab | Persita Tangerang – Bhayangkara FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-14 | directo_lab | Guadalajara – Cruz Azul | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-14 | directo_lab | Guadalajara – Cruz Azul | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-13 | directo_lab | KSC Lokeren – Club NXT | Menos de 1,5 goles del partido (iba 1-0, min 82) | 1,55 | 0 € | ⏳  |  |
