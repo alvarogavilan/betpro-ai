@@ -1,0 +1,10 @@
+cajón 1 con el 2 vacío: n 18195 gana 20.7% esperado 21.5%
+cajón 8 con el 7 vacío: n 27877 gana 15.6% esperado 16.5%
+cualquier cajón con los dos vecinos vacíos: n 39121 gana 20.0% esperado 19.7%
+cajón con hueco a la izquierda (hacia la cuerda): n 272474 gana 15.9% esperado 15.9%
+
+=== 4 variantes ===
+Galgos cajón 1 con el 2 vacío                              | ENT n    9261 ROI  -13.2% z -4.03 | ELE n    4691 ROI  -10.0% z -2.22 | CIE n    4243 ROI  -10.8% z -2.27 | -
+Galgos cajón 8 con el 7 vacío                              | ENT n   13474 ROI   -5.9% z -1.52 | ELE n    7015 ROI   -8.6% z -1.39 | CIE n    7388 ROI  -13.1% z -2.60 | -
+Galgos cualquier cajón con los dos vecinos vacíos          | ENT n   17901 ROI   +9.3% z +2.18 | ELE n    9211 ROI   +0.6% z +0.13 | CIE n   12009 ROI   -7.0% z -2.12 | pasa ENTRENO
+Galgos cajón con hueco a la izquierda (hacia la cuerda)    | ENT n  130152 ROI   -3.7% z -2.90 | ELE n   65971 ROI   -7.4% z -4.30 | CIE n   76351 ROI   -8.3% z -5.10 | -

@@ -1,0 +1,54 @@
+PMU: 200721 carreras, 2435347 participantes; cortes 2018-09-04 / 2022-09-19
+  ENTRENO: apostar a todos -28.8%
+  ELEGIR: apostar a todos -28.7%
+  CIEGO: apostar a todos -28.1%
+  primeras orejeras (todas): n 27461, gana 7.4% vs esperado 7.9%
+  primeras orejeras Plat: n 21951, gana 7.3% vs esperado 7.8%
+  primeras orejeras Trot attelé: n 0, gana nan% vs esperado nan%
+  primeras orejeras obstáculos: n 5510, gana 7.6% vs esperado 8.7%
+  pasa a orejeras australianas: n 34615, gana 7.0% vs esperado 7.7%
+  quita las orejeras: n 41762, gana 6.5% vs esperado 6.8%
+
+PMU: ROI por cuota de la mañana y disciplina (dividendo real)
+per                CIEGO  ELEGIR  ENTRENO
+disc        banda                        
+            <3    -100.0    43.3    -28.0
+            3-5      2.9    13.3      7.5
+            5-8     63.3  -100.0    -47.3
+            8-15  -100.0  -100.0     42.4
+            15-30   26.7    60.8     -1.4
+            30+    -12.9  -100.0   -100.0
+Obstacle    <3     -14.1   -16.1    -15.7
+            3-5    -16.0   -15.4    -16.2
+            5-8    -17.8   -21.9    -22.4
+            8-15   -16.3   -21.4    -20.5
+            15-30  -22.0   -18.5    -27.2
+            30+    -36.0   -35.1    -42.2
+Trot attelé <3      -9.6   -11.5    -11.4
+            3-5    -13.6   -14.4    -14.0
+            5-8    -14.5   -15.5    -15.8
+            8-15   -23.4   -23.0    -21.4
+            15-30  -27.5   -28.1    -26.0
+            30+    -49.9   -48.9    -48.2
+Trot monté  <3     -24.1     NaN     60.0
+            3-5    -14.3     NaN   -100.0
+            5-8     42.7     NaN   -100.0
+            8-15   -43.4     NaN     41.4
+            15-30    5.3     NaN   -100.0
+            30+   -100.0     NaN   -100.0
+
+=== 12 variantes ===
+PMU cajón×hipódromo×disc×dist A/E>1.1 n>=300 (29)          | ENT n   12134 ROI  +13.3% z +2.69 | ELE n    8692 ROI  -22.5% z -4.76 | CIE n    8940 ROI  -23.3% z -5.14 | pasa ENTRENO
+PMU cajón×hipódromo×disc×dist A/E>1.2 n>=300 (23)          | ENT n    9533 ROI  +15.9% z +2.81 | ELE n    6928 ROI  -18.9% z -3.40 | CIE n    7109 ROI  -26.9% z -5.39 | pasa ENTRENO
+PMU cajón×hipódromo×disc×dist A/E>1.1 n>=1000 (0)          | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+PMU cajón×hipódromo×disc×dist A/E>1.2 n>=1000 (0)          | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+PMU primeras orejeras (todas)                              | ENT n   14310 ROI  -24.9% z -7.06 | ELE n    6812 ROI  -27.7% z -6.05 | CIE n    6339 ROI  -25.3% z -5.35 | -
+PMU primeras orejeras Plat                                 | ENT n   11214 ROI  -25.2% z -6.56 | ELE n    5580 ROI  -27.4% z -5.33 | CIE n    5157 ROI  -27.5% z -5.22 | -
+PMU primeras orejeras Trot attelé                          | ENT n       0 | ELE n       0 | CIE n       0 | -
+PMU primeras orejeras obstáculos                           | ENT n    3096 ROI  -23.8% z -2.80 | ELE n    1232 ROI  -29.0% z -2.92 | CIE n    1182 ROI  -15.7% z -1.47 | -
+PMU pasa a orejeras australianas                           | ENT n   16978 ROI  -26.2% z -8.21 | ELE n    8706 ROI  -33.4% z -8.64 | CIE n    8931 ROI  -24.4% z -6.10 | -
+PMU quita las orejeras                                     | ENT n   21819 ROI  -31.6% z -12.40 | ELE n   10245 ROI  -28.2% z -7.02 | CIE n    9698 ROI  -28.9% z -7.39 | -
+PMU FLB hipódromo×disc×cuota mañana ROI ENT>0% (0)         | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+PMU FLB hipódromo×disc×cuota mañana ROI ENT>10% (0)        | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+
+Pasan ELEGIR: 0 de 12; aprueban CIEGO: 0 (esperadas por azar ≈ 0.00)
