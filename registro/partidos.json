@@ -1062,12 +1062,14 @@
 "fin":false,
 "hitos":[
 "h24",
-"h6"
+"h6",
+"h2"
 ],
 "control":false,
 "vientos":{
 "h24":null,
-"h6":null
+"h6":null,
+"h2":null
 }
 },
 "NCAAF:401932016":{
