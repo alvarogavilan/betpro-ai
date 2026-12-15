@@ -478,5 +478,69 @@
 "admin1": "Ontario",
 "pais": "Canada",
 "punt": 2.06
+},
+"Grand Baie||Mauritius": {
+"lat": -20.01816,
+"lon": 57.58015,
+"nom": "Grand Baie",
+"admin1": "Rivi\u00e8re du Rempart District",
+"pais": "Mauritius",
+"punt": 2.0
+},
+"Sun City||South Africa": {
+"lat": -25.33997,
+"lon": 27.09738,
+"nom": "Sun City",
+"admin1": "North West",
+"pais": "South Africa",
+"punt": 2.0
+},
+"Melbourne||Australia": {
+"lat": -37.814,
+"lon": 144.96332,
+"nom": "Melbourne",
+"admin1": "Victoria",
+"pais": "Australia",
+"punt": 2.1
+},
+"Sydney||Australia": {
+"lat": -33.86785,
+"lon": 151.20732,
+"nom": "Sydney",
+"admin1": "New South Wales",
+"pais": "Australia",
+"punt": 2.1
+},
+"Dubai||United Arab Emirates": {
+"lat": 25.07725,
+"lon": 55.30927,
+"nom": "Dubai",
+"admin1": "Dubai",
+"pais": "United Arab Emirates",
+"punt": 2.1
+},
+"Abu Dhabi||United Arab Emirates": {
+"lat": 24.45118,
+"lon": 54.39696,
+"nom": "Abu Dhabi",
+"admin1": "Abu Dhabi Emirate",
+"pais": "United Arab Emirates",
+"punt": 2.1
+},
+"Cheonan||South Korea": {
+"lat": 36.8065,
+"lon": 127.1522,
+"nom": "Cheonan",
+"admin1": "Chungcheongnam-do",
+"pais": "South Korea",
+"punt": 2.07
+},
+"New Delhi||India": {
+"lat": 28.62137,
+"lon": 77.2148,
+"nom": "New Delhi",
+"admin1": "National Capital Territory of Delhi",
+"pais": "India",
+"punt": 2.03
 }
 }
