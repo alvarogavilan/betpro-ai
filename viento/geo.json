@@ -190,5 +190,173 @@
 "admin1": "Ontario",
 "pais": "Canada",
 "punt": 2.01
+},
+"Dublin|OH|USA": {
+"lat": 40.09923,
+"lon": -83.11408,
+"nom": "Dublin",
+"admin1": "Ohio",
+"pais": "United States",
+"punt": 5.0
+},
+"Fort Worth|TX|USA": {
+"lat": 32.72541,
+"lon": -97.32085,
+"nom": "Fort Worth",
+"admin1": "Texas",
+"pais": "United States",
+"punt": 5.1
+},
+"McKinney|TX|USA": {
+"lat": 33.19762,
+"lon": -96.61527,
+"nom": "McKinney",
+"admin1": "Texas",
+"pais": "United States",
+"punt": 5.02
+},
+"Newtown Square|PA|USA": {
+"lat": 39.98678,
+"lon": -75.40103,
+"nom": "Newtown Square",
+"admin1": "Pennsylvania",
+"pais": "United States",
+"punt": 5.0
+},
+"Myrtle Beach|SC|USA": {
+"lat": 33.68906,
+"lon": -78.88669,
+"nom": "Myrtle Beach",
+"admin1": "South Carolina",
+"pais": "United States",
+"punt": 5.0
+},
+"Charlotte|NC|USA": {
+"lat": 35.22709,
+"lon": -80.84313,
+"nom": "Charlotte",
+"admin1": "North Carolina",
+"pais": "United States",
+"punt": 5.09
+},
+"Miami|FL|USA": {
+"lat": 25.77427,
+"lon": -80.19366,
+"nom": "Miami",
+"admin1": "Florida",
+"pais": "United States",
+"punt": 5.05
+},
+"Hilton Head Island|SC|USA": {
+"lat": 32.19382,
+"lon": -80.73816,
+"nom": "Hilton Head Island",
+"admin1": "South Carolina",
+"pais": "United States",
+"punt": 5.0
+},
+"Augusta|GA|USA": {
+"lat": 33.47097,
+"lon": -81.97484,
+"nom": "Augusta",
+"admin1": "Georgia",
+"pais": "United States",
+"punt": 5.0
+},
+"San Antonio|TX|USA": {
+"lat": 29.42412,
+"lon": -98.49363,
+"nom": "San Antonio",
+"admin1": "Texas",
+"pais": "United States",
+"punt": 5.1
+},
+"Houston|TX|USA": {
+"lat": 29.76328,
+"lon": -95.36327,
+"nom": "Houston",
+"admin1": "Texas",
+"pais": "United States",
+"punt": 5.1
+},
+"Palm Harbor|FL|USA": {
+"lat": 28.07807,
+"lon": -82.76371,
+"nom": "Palm Harbor",
+"admin1": "Florida",
+"pais": "United States",
+"punt": 5.01
+},
+"Rio Grande||Puerto Rico": {
+"lat": -32.035,
+"lon": -52.09861,
+"nom": "Rio Grande",
+"admin1": "Rio Grande do Sul",
+"pais": "Brazil",
+"punt": 0.02
+},
+"Orlando|FL|USA": {
+"lat": 28.53834,
+"lon": -81.37924,
+"nom": "Orlando",
+"admin1": "Florida",
+"pais": "United States",
+"punt": 5.03
+},
+"Palm Beach Gardens|FL|USA": {
+"lat": 26.82339,
+"lon": -80.13865,
+"nom": "Palm Beach Gardens",
+"admin1": "Florida",
+"pais": "United States",
+"punt": 5.01
+},
+"Pacific Palisades|CA|USA": {
+"lat": 34.04806,
+"lon": -118.52647,
+"nom": "Pacific Palisades",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.0
+},
+"Pebble Beach|CA|USA": {
+"lat": 36.56635,
+"lon": -121.94662,
+"nom": "Pebble Beach",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.0
+},
+"Scottsdale|AZ|USA": {
+"lat": 33.50921,
+"lon": -111.89903,
+"nom": "Scottsdale",
+"admin1": "Arizona",
+"pais": "United States",
+"punt": 5.02
+},
+"La Jolla|CA|USA": {
+"lat": 32.84727,
+"lon": -117.2742,
+"nom": "La Jolla",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.0
+},
+"La Quinta|CA|USA": {
+"lat": 33.66336,
+"lon": -116.31001,
+"nom": "La Quinta",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.0
+},
+"Honolulu|HI|USA": {
+"lat": 21.30694,
+"lon": -157.85834,
+"nom": "Honolulu",
+"admin1": "Hawaii",
+"pais": "United States",
+"punt": 5.04
 }
 }
