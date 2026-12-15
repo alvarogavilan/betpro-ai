@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 9250,
+  "eventos": 9253,
   "registrado": true,
-  "ultimo": "2026-12-15T10:24:19Z"
+  "ultimo": "2026-12-15T10:34:19Z"
  },
  "greyhound_racing_race": {
-  "eventos": 6554,
+  "eventos": 6560,
   "registrado": true,
-  "ultimo": "2026-12-15T10:24:19Z"
+  "ultimo": "2026-12-15T10:34:19Z"
  },
  "tennis_match": {
-  "eventos": 2652,
+  "eventos": 2656,
   "registrado": true,
-  "ultimo": "2026-12-15T10:24:19Z"
+  "ultimo": "2026-12-15T10:34:19Z"
  },
  "horse_racing_race": {
-  "eventos": 5107,
+  "eventos": 5108,
   "registrado": true,
-  "ultimo": "2026-12-15T10:24:19Z"
+  "ultimo": "2026-12-15T10:34:19Z"
  },
  "ice_hockey_match": {
   "eventos": 840,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 468,
+  "eventos": 469,
   "registrado": true,
-  "ultimo": "2026-12-15T10:24:19Z"
+  "ultimo": "2026-12-15T10:34:19Z"
  },
  "dota_2_match": {
   "eventos": 17,
