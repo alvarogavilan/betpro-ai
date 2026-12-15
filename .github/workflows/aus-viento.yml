@@ -3,9 +3,6 @@ name: AUS viento (AFL/NRL/Super Rugby, total y hándicap con tiempo)
 # desde biblioteca-viva) y el tiempo de Open-Meteo en la sede a la hora del partido. Deja los datos en la rama
 # aus-viento-datos. Sondeo de cuotas (15/12/2026): aussportsbetting 403 (Cloudflare), footywire 406, ESPN sin cuotas.
 on:
-  push:
-    branches: [claude/aus-viento]
-    paths: ['scripts/comite/aus_viento/descarga.py', '.github/workflows/aus-viento.yml']
   workflow_dispatch:
 permissions:
   contents: write
