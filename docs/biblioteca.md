@@ -1,6 +1,6 @@
 # Biblioteca: qué datos hay para estudiar cada apuesta de Bet365
 
-Actualizado el 11/12/2026. Solo fuentes gratis y sin registro (ver `scripts/comite/` y las reglas del comité). **Ninguna celda
+Actualizado el 15/12/2026. Solo fuentes gratis y sin registro (ver `scripts/comite/` y las reglas del comité). **Ninguna celda
 usa cuotas sacadas de Bet365**: el histórico con cuotas de Bet365 solo existe en football-data.co.uk (fútbol 1X2, AH y
 más/menos 2,5). Para el resto se estudia con el precio de un mercado de intercambio o de predicción (Smarkets,
 Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con lo que paga Bet365.
@@ -79,8 +79,8 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
 | Registro | Workflow | Rama de datos | Último commit | Estado |
 |---|---|---|---|---|
 | Smarkets cierre + liquidación | registro-mercados.yml | mercados-registro | 11/12 07:26 UTC | vivo (bucle de 10 min; 2.723 eventos liquidados) |
-| Smarkets apertura | smarkets-apertura.yml | smarkets-apertura-registro | ver abajo | nuevo |
-| Libro Polymarket + Kalshi | biblioteca-libro.yml | biblioteca-libro-registro | ver abajo | nuevo |
+| Smarkets apertura | smarkets-apertura.yml | smarkets-apertura-registro | 15/12 06:00 UTC | vivo desde el 11/12 (se relanza solo; ~240 eventos y ~8.000 mercados por foto; días 11-14/12 ya en la release) |
+| Libro Polymarket + Kalshi | biblioteca-libro.yml | biblioteca-libro-registro | 15/12 07:21 UTC | vivo desde el 11/12 (barrido cada 15 min, se relanza solo; ~100-115 MB por día en la release; liquidación en marcha) |
 | Biblioteca viva (ESPN, Polymarket esports, football-data) | biblioteca-viva.yml | biblioteca-viva | 11/12 06:50 UTC | vivo (cron) |
 | Empate en directo (Polymarket) | poly-empate-libro.yml | poly-empate-libro-registro | 11/12 07:26 UTC | vivo |
 | Empate en directo (Smarkets) | smarkets-empate-vivo.yml | smarkets-empate-vivo-registro | 11/12 07:07 UTC | vivo |
