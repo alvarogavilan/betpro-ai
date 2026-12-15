@@ -9,7 +9,7 @@
  "partido": "Shamakhi FK – Sumqayit",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "liga": "ls.azerbaijan-premier-league",
   "evento": "ls1852932",
