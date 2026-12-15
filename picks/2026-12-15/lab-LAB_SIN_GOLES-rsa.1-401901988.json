@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-rsa.1-401901988",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T19:09:20.489Z",
+ "inicio": "2026-12-15T19:09:20.489Z",
+ "partido": "Durban City – Marumo Gallants",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 81)",
+ "cuota": 1.62,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rsa.1",
+  "evento": "401901988",
+  "dia": "2026-12-15",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
