@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 19:17 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 19:39 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | directo_lab | Zamora CF – Real Betis | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Chippa United – AmaZulu | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
@@ -28,7 +29,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Stellenbosch – Milford FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Chippa United – AmaZulu | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | Omonia Aradippou – Omonia Nicosia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | El Gounah – Abo Qir Semad | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Chaves – FC Porto B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
