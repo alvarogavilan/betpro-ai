@@ -125,6 +125,8 @@ if aprob:
     if c[1] is not None:
         print(f'CIEGO: n={c[0]} rondas · coste {c[1]:+.3f} golpes por jugador (ee {c[2]:.3f}) · z {c[3]:+.2f} · '
               f'p≈{norm_sf(c[3]):.4f}')
+    print('(Solo informativo, no se usa para elegir) CIEGO de las demás aprobadas: ' + ' · '.join(
+        f"{v['nom']} ≥{v['thr']}: n {v['ci'][0]} {v['ci'][1]:+.2f} z {v['ci'][3]:+.1f}" for v in aprob if v is not mejor and v['ci'][1] is not None))
     json.dump({'k': mejor['k'], 'thr': mejor['thr'], 'nom': mejor['nom']}, open(os.path.join(D, 'elegida.json'), 'w'))
 else:
     mejor = None

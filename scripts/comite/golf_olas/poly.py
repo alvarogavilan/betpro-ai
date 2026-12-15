@@ -28,20 +28,28 @@ def http(url, n=5):
 
 
 def trades(cid):
-    out, off = [], 0
-    while off <= 9500:
-        d = http(f'{DA}/trades?' + urllib.parse.urlencode({'market': cid, 'limit': 500, 'offset': off, 'takerOnly': 'true'}))
-        if not d:
+    """data-api v2 (la v1 responde 410): /v2/trades?condition=<id> paginado por cursor, de más reciente a más antigua."""
+    out, url = [], f'{DA}/v2/trades?' + urllib.parse.urlencode({'condition': cid, 'limit': 1000})
+    for _ in range(40):
+        js = http(url)
+        if not isinstance(js, dict):
             break
-        out += [[t.get('timestamp'), t.get('price'), t.get('size'), t.get('side'), t.get('outcomeIndex'), t.get('outcome')] for t in d]
-        if len(d) < 500:
+        dat = js.get('data') or []
+        for x in dat:
+            try:
+                out.append([int(x['timestamp']), float(x['price']), float(x.get('size') or 0), str(x.get('side')).upper(),
+                            int(x.get('outcome_index')) if x.get('outcome_index') is not None else None, x.get('token_id')])
+            except Exception:
+                continue
+        cur = (js.get('pagination') or {}).get('next_cursor')
+        if not dat or not cur:
             break
-        off += 500
+        url = f'{DA}/v2/trades?' + urllib.parse.urlencode({'condition': cid, 'cursor': cur})
     return out
 
 
 def main(DIR, extra):
-    d = os.path.join(DIR, 'poly'); os.makedirs(d, exist_ok=True)
+    d = os.path.join(DIR, 'poly2'); os.makedirs(d, exist_ok=True)
     evs, vistos = [], set()
     for slug in ('golf', 'pga-tour', 'pga', 'dp-world-tour', 'liv-golf'):
         off = 0
@@ -56,7 +64,8 @@ def main(DIR, extra):
                 break
             off += 50
         print(slug, len(evs), flush=True)
-    evs = [e for e in evs if (e.get('startDate') or e.get('endDate') or '') >= '2023-01-01']
+    evs = [e for e in evs if (e.get('startDate') or e.get('endDate') or '') >= '2024-01-01'
+           and not any(k in (e.get('title') or '').lower() for k in ('korn ferry', 'lpga', 'liv ', 'liv:', 'champions tour', 'ryder', 'player of the year'))]
     print('eventos de golf cerrados', len(evs), flush=True)
     for e in evs:
         if time.time() - T0 > LIMITE:
@@ -68,7 +77,7 @@ def main(DIR, extra):
         with ThreadPoolExecutor(6) as ex:
             trs = list(ex.map(lambda m: trades(m.get('conditionId')), ms))
         out = {'ev': {k: e.get(k) for k in ('id', 'slug', 'title', 'startDate', 'endDate', 'volume')},
-               'mercados': [dict({k: m.get(k) for k in ('id', 'conditionId', 'question', 'groupItemTitle', 'outcomes',
+               'mercados': [dict({k: m.get(k) for k in ('id', 'conditionId', 'question', 'groupItemTitle', 'outcomes', 'clobTokenIds',
                                                        'outcomePrices', 'startDate', 'endDate', 'closedTime', 'umaResolutionStatus',
                                                        'volume')}, trades=t) for m, t in zip(ms, trs)]}
         with gzip.open(dest, 'wt') as f:

@@ -47,9 +47,9 @@ def sonda():
 os.environ['GOLF_T0'] = str(time.time())
 if ORDEN == 'sonda':
     sonda()
-elif ORDEN == 'todo':
+elif ORDEN in ('todo', 'mercados'):
     import importlib.util
-    for o in ('historico', 'viento', 'kalshi', 'poly'):
+    for o in (('historico', 'viento', 'kalshi', 'poly') if ORDEN == 'todo' else ('kalshi', 'poly')):
         spec = importlib.util.spec_from_file_location(o, os.path.join(AQUI, o + '.py'))
         m = importlib.util.module_from_spec(spec); sys.modules[o] = m; spec.loader.exec_module(m)
         print('=====', o, flush=True)
