@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-esp.copa_del_rey-401938072",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T20:30:08.013Z",
+ "inicio": "2026-12-15T20:30:08.013Z",
+ "partido": "FC Cartagena – Sevilla",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.copa_del_rey",
+  "evento": "401938072",
+  "dia": "2026-12-15",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
