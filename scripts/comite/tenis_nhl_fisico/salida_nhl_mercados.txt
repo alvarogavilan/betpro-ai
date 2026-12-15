@@ -1,0 +1,19 @@
+partidos NHL API 20212022…20262027: 7502 · con hora 3301 · suplente conocido 1.000
+precios: DK 2815 · MMX 1823
+precios Kalshi (lado-partido): 4198
+precios Polymarket (lado-partido): 3480
+
+ROI por regla y fuente de precio (n, ROI, z). Sin selección: es una comprobación descriptiva fuera de muestra.
+                                                   regla  DK_n  DK_roi   DK_z  MMX_n  MMX_roi  MMX_z  KAL_n  KAL_roi  KAL_z  POLY_n  POLY_roi  POLY_z
+            N1 suplente local, rival con nº1 → visitante   383   0.024  0.439    252    0.019  0.295    270   -0.007 -0.119     242    -0.021  -0.332
+            N1 suplente visitante, rival con nº1 → local   523  -0.023 -0.565    327   -0.023 -0.456    350   -0.043 -0.897     304    -0.066  -1.279
+    N2 visitante b2b con viaje, local descansado → local   428   0.064  1.521    257    0.051  0.920    267    0.041  0.778     244     0.034   0.616
+N2 local b2b con viaje, visitante descansado → visitante    84  -0.069 -0.615     50   -0.276 -2.028     50   -0.296 -2.236      45    -0.345  -2.518
+                       N3 visitante ≥2 h al este → local   424  -0.003 -0.072    295   -0.007 -0.132    317   -0.044 -0.869     280    -0.033  -0.617
+                      N3 visitante ≥2 h al oeste → local   483  -0.083 -1.861    282   -0.133 -2.272    305   -0.151 -2.727     273    -0.173  -2.974
+                                    N4 en Denver → local    97  -0.032 -0.423     61   -0.015 -0.166     64   -0.030 -0.344      59    -0.055  -0.611
+                     N4 en Denver, visitante b2b → local    17   0.065  0.436     10    0.282  1.911     10    0.260  1.797      10     0.253   1.762
+              N4 altitud ≥1000 m (COL, CGY, UTA) → local   282  -0.028 -0.531    170    0.001  0.008    179   -0.007 -0.105     113     0.003   0.035
+              N5 cálido, visitante de clima frío → local   486   0.011  0.277    300   -0.017 -0.334    336   -0.024 -0.499     290    -0.058  -1.131
+                           referencia: todos los locales  2806  -0.032 -1.794   1823   -0.051 -2.308   1984   -0.064 -3.081    1742    -0.073  -3.322
+                        referencia: todos los visitantes  2806  -0.057 -2.811   1823    0.003  0.103   1983   -0.030 -1.266    1738    -0.035  -1.417

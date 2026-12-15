@@ -228,3 +228,48 @@ Idea: el viento castiga más el pase y el pateo que la carrera, así que el efec
 - Registros vivos comprobados (último commit de cada rama de datos el 11/12 entre 04:24 y 07:30 UTC): mercados-registro, biblioteca-viva, poly-empate-libro, smarkets-empate-vivo, pago-anticipado, viento-props, virtuales, registro-picks. Ninguno parado.
 - Nuevos: `biblioteca-libro.yml` (libro real bid/ask de Polymarket y Kalshi en todos los deportes, antes, en directo y futuros, liquidación oficial; primera prueba: 8.316 eventos y 100.835 mercados de Polymarket, 6.556 eventos y 90.696 mercados de Kalshi) y `smarkets-apertura.yml` (fotos de 26 h a 80 min antes; prueba: 49 eventos, 1.553 mercados en 80-360 min). ESPN guarda también la línea de apertura.
 - Sin estudio todavía (solo datos): no hay n suficiente; el comité de cada mercado se hará con ENTRENO/ELEGIR/CIEGO cuando el registro lo permita.
+
+## Tenis y NHL: ventajas físicas «tipo viento» (15/12/2026, scripts/comite/tenis_nhl_fisico/)
+Objetivo: buscar en tenis y hockey efectos físicos (altitud, pista, viento, calor, cansancio, viajes) como el del viento en la NFL.
+
+**Fuentes.** **tennis-data.co.uk da 403 también desde GitHub Actions**, y no se ha forzado. Tampoco se han usado las copias de terceros en GitHub (jugadores__tenis_cuotas_github: datos rascados de tennisexplorer). Por eso el tenis se limita a **dic-2024 … nov-2026**: biblioteca_datos/tenis/cuotas_atp_wta_2025_2026.parquet, con 11.237 partidos ATP+WTA, hora de inicio UTC y cierre de unas 21 casas. Hay tres precios:
+- justo, para ver si el efecto existe;
+- **casa media** = justo / (1 + margen del partido), que es el que se usa para aprobar porque se parece al margen de Bet365;
+- máximo del mercado, optimista.
+
+El tiempo es horario a la hora del partido (Open-Meteo ERA5) en 103 sedes; la sede de cada torneo y si es cubierta están en sedes_tenis.py, y la altitud viene de Open-Meteo. La mano y la altura salen del esquema Sackmann.
+
+En la NHL:
+- **Cuotas**: archivo de sportsbookreviewsonline (2007-08 … nov-2022, 19.155 partidos), con la línea de dinero de apertura y de cierre y el total de cierre con su precio real.
+- **Porteros titulares**: NHL API stats (50.102 titularidades, 2007-2026).
+- **Fuera de muestra 2024-27**: DraftKings 2024-25, cierres de minmaxxxer 2025-27 y **operaciones reales** (taker) de Kalshi (KXNHLGAME, 4.198 precios lado-partido) y Polymarket (3.480), tomando la última compra en los 60 min previos con comisión. Descargas: workflow tenis-nhl-fisico, release biblioteca-datos (tnf__*).
+
+**Tenis (salida_tenis.txt).** 10 familias y 103 variantes, de las que 81 son evaluables:
+- T1 altitud ≥500/1000 m;
+- T2 pista cubierta;
+- T3 viento ≥20/25/30 km/h y racha;
+- T4 calor ≥30/33 °C;
+- T5 partido anterior largo;
+- T6 días seguidos jugando;
+- T7 jet lag ≥5 h;
+- T8 campeón o finalista de la semana anterior;
+- T9 zurdo contra diestro por superficie;
+- T10 retirada previa.
+
+Cada una se cruza con favorito/no favorito, más alto/más bajo y más aces/menos aces. **Pasan entreno+elegir 0 (por azar ~2,1). Aprueban 0 (por azar ~0,10).**
+- Algunos efectos existen a cuota justa, pero no cubren el margen: jet lag del rival hacia el oeste +13,6 % justo, +7,4 % a casa media (n 322); rival campeón la semana anterior +12,3 % / +6,3 % (n 153); diestro contra zurdo en hierba +12 % / +5,9 % (n 221). No son estables entre fases y la muestra es corta.
+- Lo «obvio» va al revés: el rival que viene cansado (3-4 días seguidos, +60 juegos en 3 días) **gana más** de lo que dice el precio (−10 a −16 % apostando en su contra), y el finalista de la semana anterior también (−19 %). Pista cubierta, altitud, calor y viento: entre −1 % y −10 % a casa media.
+
+**NHL (salida_nhl.txt).** 5 familias y 94 variantes, de las que 93 son evaluables:
+- N1 portero suplente: nº1 = más titularidades en los 20 partidos previos;
+- N2 segundo partido de back-to-back con viaje;
+- N3 huso ≥2/3 h al este u oeste;
+- N4 altitud (Denver, y COL/CGY/UTA);
+- N5 hielo de clima cálido por meses.
+
+Cada familia se prueba con la línea de dinero del rival al cierre y a la apertura, con el más y con el menos. Cortes: entreno hasta 02-2015, elegir hasta 11-2018, ciego hasta 11-2022. **Pasan 0 (por azar ~2,4). Aprueban 0 (por azar ~0,12).**
+- Frente al cierre, el efecto físico ya está en el precio. Victorias menos probabilidad implícita: suplente −0,4/−0,6 pts; visitante en b2b con viaje −0,6; en Denver −1,1; en Denver con el visitante en b2b −2,8 (n 130). Goles menos línea en Denver: +0,28 frente a +0,18 de media; en Denver con b2b, +0,36 (n 119, ruido).
+- La línea de APERTURA tampoco deja margen con el suplente (−1 %/−2 %): el mercado lo descuenta incluso antes de confirmarse el portero.
+- Fuera de muestra 2024-27, descriptivo y sin elegir nada: «visitante en b2b con viaje, local descansado → local» sale positivo con las cuatro fuentes (DK +6,4 % n 428 z 1,5; MMX +5,1 %; Kalshi real +4,1 % n 267; Polymarket real +3,4 % n 244), pero con SBR 2007-22 fue −2,0 % al cierre (n 3.256). Se considera ruido y queda solo en vigilancia. «Visitante ≥2 h al oeste → local» pierde con todas (−8 % a −17 %).
+
+**Veredicto: tenis 0 aprobadas, NHL 0 aprobadas (por azar ~0,1 en cada uno). No se implanta nada.** Para el tenis, lo único que podría cambiar el veredicto sería tener tennis-data (Bet365/Pinnacle 2001-2026, 25 años) si algún día deja de dar 403. Con solo 2 años, las familias con efecto a cuota justa (jet lag hacia el oeste, campeón previo, zurdo en hierba) no llegan a n suficiente. Los mercados de Bet365 serían «Ganador del partido» en tenis y «Línea de dinero» / «Total de goles» en la NHL.
