@@ -14,7 +14,13 @@ def construir(DIR):
     niv = Nivel()
     filas, jug = [], []
     for e in evs:
-        R = rondas_torneo(e)
+        lon = None
+        if e['tour'] != 'pga':
+            import glob as _g
+            fs = _g.glob(os.path.join(DIR, 'viento', e['tour'], f"{e['id']}_*.json.gz"))
+            if fs:
+                lon = ((json.load(gzip.open(fs[0])).get('geo')) or {}).get('lon')
+        R = rondas_torneo(e, lon)
         if not R:
             continue
         # media de cada ronda y campo

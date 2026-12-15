@@ -107,18 +107,35 @@ class Nivel:
         self.h.setdefault(pid, []).append((t, r))
 
 
-def rondas_torneo(e):
-    """{ronda: [(pid, golpes, salida_ts, campo, tee, hoyos)]} solo rondas completas de 18 hoyos."""
+def corregir_fecha(e, ronda, t, lon):
+    """DP World Tour: ESPN trae bien la hora del día (UTC) pero la fecha a veces corrida. Se rehace la marca de tiempo
+    con la fecha local de la ronda (día de inicio + ronda − 1) y la hora local aproximada (UTC + lon/15)."""
+    off = lon / 15.0 * 3600
+    h_local = ((t % 86400) + off) % 86400
+    d0 = datetime.fromisoformat(e['inicio'][:10]).replace(tzinfo=timezone.utc).timestamp()
+    return d0 + (ronda - 1) * 86400 + h_local - off
+
+
+def rondas_torneo(e, lon=None):
+    """{ronda: [(pid, golpes, salida_ts, campo, tee, hoyos)]} solo rondas completas (18 hoyos; en DP World Tour ESPN no
+    trae hoyos: se acepta un resultado entre 55 y 95)."""
     out = {}
+    eur = e.get('tour') != 'pga'
     for j in e['jug']:
         pid = j[0]
         for r in j[4] or []:
             per, val, tee, st, cid, grp, hoy = (r + [None] * 7)[:7]
-            if per is None or val is None or hoy != 18:
+            if per is None or val is None:
+                continue
+            if not (hoy == 18 or (eur and hoy in (0, None) and 55 <= val <= 95)):
                 continue
             t = ts(tee)
             if t is None:
                 continue
+            if eur:
+                if lon is None:
+                    continue
+                t = corregir_fecha(e, per, t, lon)
             out.setdefault(per, []).append((pid, float(val), t, str(cid), st, grp))
     return out
 
