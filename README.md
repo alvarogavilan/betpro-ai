@@ -1,22 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 20:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 20:46 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 109 | 53 | 55 | 14400 € | +1243,50 € | 8,6 % |
-| directo | 99 | 51 | 47 | 13650 € | +1713,00 € | 12,5 % |
+| **Total** | 110 | 53 | 56 | 14550 € | +1093,50 € | 7,5 % |
+| directo | 100 | 51 | 48 | 13800 € | +1563,00 € | 11,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 109 | 53 | 55 | 14400 € | +1243,50 € | 8,6 % |
+| 2026-12 | 110 | 53 | 56 | 14550 € | +1093,50 € | 7,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | directo_lab | Bologna – Palermo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | FC Cartagena – Sevilla | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo | Real Zaragoza – Barcelona | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,22 | 150 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Real Bedford – Kettering Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Dunfermline Athletic – Greenock Morton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Cray Wanderers – Leatherhead | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -24,7 +27,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Weston Super Mare – Billericay | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Doncaster Rovers – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Barnsley – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-15 | directo | Colchester United – Port Vale | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,07 | 150 € | ⏳  |  |
+| 2026-12-15 | directo | Colchester United – Port Vale | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,07 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-15 | directo_lab | CE Europa – Málaga | Menos de 1,5 goles del partido (iba 1-0, min 87) | 1,34 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Olympic El Qanah FC – Al-Ittihad Alexandria | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |

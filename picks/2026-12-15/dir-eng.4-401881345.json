@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
  "cuota": 2.07,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "eng.4",
   "evento": "401881345",
@@ -21,5 +21,9 @@
   "importe": 47,
   "cuotaMenos": 1.86,
   "cuotaMenosNeta": 1.84
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 12', 14') · aviso en el min 26",
+ "liquidado": "2026-12-15T20:46:01.636Z",
+ "avisado": "2026-12-15T20:46:01.636Z"
 }
