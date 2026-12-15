@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-rsa.1-401901992",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T18:00:49.655Z",
+ "inicio": "2026-12-15T18:00:49.655Z",
+ "partido": "Chippa United – AmaZulu",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rsa.1",
+  "evento": "401901992",
+  "dia": "2026-12-15",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
