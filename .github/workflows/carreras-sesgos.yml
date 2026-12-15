@@ -1,0 +1,92 @@
+name: Carreras - sesgos (datos)
+
+# Estudio de sesgos estructurales en carreras (caballos, trotones y galgos), scripts/comite/carreras_sesgos/.
+#  - Betfair ANZ (Betfair Data Scientists, público): BSP y precios previos de caballos, trotones y galgos 2020-2026 ->
+#    release biblioteca-datos (carreras_anz__<tipo>_<año>.csv.gz).
+#  - Prueba de los BSP del Reino Unido e Irlanda (promo.betfair.com); si responde, se bajan y se suben a la release.
+#  - Tiempo horario de Open-Meteo en cada sede (lluvia, viento, dirección, temperatura) -> release (carreras_tiempo_<n>.json.gz).
+on:
+  workflow_dispatch:
+    inputs:
+      bloques:
+        description: 'anz,bsp,tiempo (separados por comas)'
+        required: false
+        default: 'anz,bsp,tiempo'
+      bsp_desde:
+        description: 'BSP Reino Unido desde el año'
+        required: false
+        default: '2021'
+
+permissions:
+  contents: write
+
+env:
+  REL: biblioteca-datos
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  anz:
+    if: contains(inputs.bloques, 'anz')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Betfair ANZ (Data Scientists) -> release
+        run: |
+          mkdir -p anz && cd anz
+          base=https://raw.githubusercontent.com/betfair-datascientists/betfair-datascientists.github.io/master/docs/data/assets
+          for tipo in Thoroughbreds Greyhounds Harness; do
+            for y in $(seq 2020 $(date -u +%Y)); do
+              out="carreras_anz__${tipo}_${y}.csv"; : > "$out"
+              for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+                if curl -sfL -m 180 "$base/ANZ_${tipo}_${y}_${m}.csv" -o t.csv && [ -s t.csv ]; then
+                  if [ -s "$out" ]; then tail -n +2 t.csv >> "$out"; else cat t.csv > "$out"; fi
+                fi
+              done
+              if [ -s "$out" ]; then gzip -9f "$out"; echo "$tipo $y: $(zcat "$out.gz" | wc -l) filas"; else rm -f "$out"; fi
+            done
+          done
+          gh release upload "$REL" carreras_anz__*.csv.gz -R "${{ github.repository }}" --clobber
+
+  bsp:
+    if: contains(inputs.bloques, 'bsp')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: BSP Reino Unido e Irlanda (promo.betfair.com)
+        run: |
+          mkdir -p bsp && cd bsp
+          d=$(date -u -d '-3 day' +%d%m%Y)
+          code=$(curl -s -m 30 -o prueba.csv -w '%{http_code}' "https://promo.betfair.com/betfairsp/prices/dwbfpricesukwin$d.csv")
+          echo "Prueba BSP: HTTP $code, $(wc -c < prueba.csv) bytes"; head -3 prueba.csv || true
+          if [ "$code" != "200" ]; then echo "BSP no disponible desde Actions (HTTP $code)"; echo "$code" > bsp_estado.txt; exit 0; fi
+          for tipo in dwbfpricesukwin dwbfpricesirewin dwbfgreyhoundwin; do
+            for y in $(seq ${{ inputs.bsp_desde || '2021' }} $(date -u +%Y)); do
+              out="carreras_bsp__${tipo}_$y.csv"; n=0; : > "$out"
+              for k in $(seq 0 365); do
+                f=$(date -u -d "$y-01-01 + $k day" +%d%m%Y); [ "$(date -u -d "$y-01-01 + $k day" +%Y)" = "$y" ] || continue
+                [ "$(date -u -d "$y-01-01 + $k day" +%s)" -lt "$(date -u +%s)" ] || continue
+                if curl -sfL -m 30 "https://promo.betfair.com/betfairsp/prices/$tipo$f.csv" -o t.csv && [ -s t.csv ]; then
+                  if [ -s "$out" ]; then tail -n +2 t.csv >> "$out"; else cat t.csv > "$out"; fi; n=$((n+1))
+                fi
+              done
+              echo "$tipo $y: $n días"; if [ -s "$out" ]; then gzip -9f "$out"; else rm -f "$out"; fi
+            done
+          done
+          ls carreras_bsp__*.gz >/dev/null 2>&1 && gh release upload "$REL" carreras_bsp__*.csv.gz -R "${{ github.repository }}" --clobber || true
+
+  tiempo:
+    if: contains(inputs.bloques, 'tiempo')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/carreras_sesgos
+      - name: Open-Meteo por sede (parte ${{ matrix.parte }})
+        run: |
+          python3 -I scripts/comite/carreras_sesgos/tiempo_sedes.py scripts/comite/carreras_sesgos/sedes.json.gz ${{ matrix.parte }} 10 carreras_tiempo_${{ matrix.parte }}.json.gz 2>&1 | tail -n 400
+          gh release upload "$REL" carreras_tiempo_${{ matrix.parte }}.json.gz -R "${{ github.repository }}" --clobber
