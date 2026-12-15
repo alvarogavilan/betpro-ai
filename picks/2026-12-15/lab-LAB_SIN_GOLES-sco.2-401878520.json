@@ -9,7 +9,7 @@
  "partido": "Dunfermline Athletic – Greenock Morton",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "sco.2",
   "evento": "401878520",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-15T23:13:19.052Z"
 }
