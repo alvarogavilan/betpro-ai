@@ -16,7 +16,7 @@ const CAB = { 'user-agent': 'Mozilla/5.0 (betpro-registro)', accept: 'applicatio
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 // ritmo prudente: como mucho ~3 peticiones por segundo, y si la API pide calma (429) se espera de verdad
 const HUECO = 1000; let ultima = 0; export const estado = { peticiones: 0, http: {} };
-async function j(u, n = 3) {
+export async function j(u, n = 3) {
   for (let i = 0; i < n; i++) {
     const w = ultima + HUECO - Date.now(); if (w > 0) await espera(w); ultima = Date.now(); estado.peticiones++;
     try {
@@ -46,7 +46,7 @@ export const esDeporte = (t) => !!t && !NO_DEPORTE.test(t);
 const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
 
 /** Sigue la paginación de la API (next_page = «?…&pagination_last_id=…» sobre la misma ruta). */
-async function todo(ruta, clave, max = 40) {
+export async function todo(ruta, clave, max = 40) {
   const out = []; let url = ruta, algo = false;
   for (let k = 0; k < max && url; k++) {
     const r = await j(url); if (!r?.[clave]) break;
@@ -67,7 +67,7 @@ async function proximos(ventana, ahora) {
   return evs.filter((e) => esDeporte(e.type));
 }
 
-async function mercadosDe(ids) {
+export async function mercadosDe(ids) {
   // varios ids por petición (separados por comas); si la API no lo acepta, uno a uno
   const out = [];
   for (const g of trozos(ids, 10)) {
@@ -79,7 +79,7 @@ async function mercadosDe(ids) {
 }
 // Los contratos (nombre y tipo de cada selección) no cambian: se guardan en el disco del runner y solo se piden los nuevos
 const CACHE_C = path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'smk_contratos.json');
-async function contratosDe(mids, cache = false) {
+export async function contratosDe(mids, cache = false) {
   let memo = {}; if (cache) try { memo = JSON.parse(fs.readFileSync(CACHE_C, 'utf8')); } catch {}
   const out = [], falta = [];
   for (const m of mids) if (memo[m]) out.push(...memo[m]); else falta.push(m);
@@ -92,7 +92,7 @@ async function contratosDe(mids, cache = false) {
   if (cache) try { fs.writeFileSync(CACHE_C, JSON.stringify(memo)); } catch {}
   return out;
 }
-async function cotizaciones(mids) {
+export async function cotizaciones(mids) {
   const out = {};
   for (const g of trozos(mids, 40)) {
     const r = await j(`/markets/${g.join(',')}/quotes/`);

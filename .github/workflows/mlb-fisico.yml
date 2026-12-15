@@ -1,0 +1,91 @@
+name: MLB físico (viento, tiempo, árbitro, bullpen) — datos
+# Descarga datos para scripts/comite/mlb_fisico y los guarda en la rama de datos mlb-fisico-datos. Solo datos (ninguna apuesta).
+on:
+  workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'etapas a ejecutar (además del calendario), separadas por espacios'
+        default: 'box power meteo espn kalshi'
+permissions:
+  contents: write
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mlb_fisico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p d && python3 -I scripts/comite/mlb_fisico/datos_mlb.py calendario d 2>&1 | tee d/log_calendario.txt || true
+      - run: mkdir -p d && ls -la d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-calendario
+          path: d/
+  etapa:
+    needs: calendario
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        etapa: [box, power, meteo, espn, kalshi]
+    env:
+      PYTHONUNBUFFERED: '1'
+      PRESUPUESTO_MIN: '310'
+    steps:
+      - id: si
+        run: echo "${{ inputs.etapas }}" | grep -qw "${{ matrix.etapa }}" && echo "ok=1" >> $GITHUB_OUTPUT || echo "ok=0" >> $GITHUB_OUTPUT
+      - if: steps.si.outputs.ok == '1'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mlb_fisico
+      - if: steps.si.outputs.ok == '1' && matrix.etapa == 'espn'
+        uses: actions/checkout@v4
+        with:
+          ref: biblioteca-viva
+          path: viva
+          sparse-checkout: historico/hist_espn_mlb
+      - if: steps.si.outputs.ok == '1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: steps.si.outputs.ok == '1'
+        uses: actions/download-artifact@v4
+        with:
+          name: mlb-calendario
+          path: d
+      - if: steps.si.outputs.ok == '1'
+        run: |
+          mkdir -p e && cp d/partidos.jsonl.gz d/estadios.json e/ 2>/dev/null || true
+          python3 -I scripts/comite/mlb_fisico/datos_mlb.py ${{ matrix.etapa }} e viva/historico/hist_espn_mlb 2>&1 | tee e/log_${{ matrix.etapa }}.txt || true
+          rm -f e/partidos.jsonl.gz e/estadios.json; ls -la e
+      - if: steps.si.outputs.ok == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlb-${{ matrix.etapa }}
+          path: e/
+  guardar:
+    needs: [calendario, etapa]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mlb-*
+          path: art
+          merge-multiple: true
+      - name: Subir a la rama mlb-fisico-datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la art
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin mlb-fisico-datos; then git checkout -q -b mlb-fisico-datos FETCH_HEAD; else git checkout -q --orphan mlb-fisico-datos; fi
+          cp -r ../art/* . && git add -A && git commit -qm "datos mlb físico ${{ github.run_id }}" && git push -q origin HEAD:mlb-fisico-datos && echo subido
