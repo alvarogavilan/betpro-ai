@@ -9,7 +9,7 @@
  "partido": "Slovan Bratislava – DAC 1904 Dunajska Streda",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 81)",
  "cuota": 1.62,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.slovakia-super-liga",
   "evento": "ls1788619",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "3-0",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

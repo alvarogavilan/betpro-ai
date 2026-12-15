@@ -9,7 +9,7 @@
  "partido": "Lazio – AS Roma",
  "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 83)",
  "cuota": 1.54,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.italy-serie-a",
   "evento": "ls1785450",
@@ -17,5 +17,8 @@
   "minuto": 83,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "2-1",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

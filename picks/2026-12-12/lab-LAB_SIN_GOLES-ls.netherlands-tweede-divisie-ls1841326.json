@@ -9,7 +9,7 @@
  "partido": "Rohda Raalte – Jong Almere City FC",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 78)",
  "cuota": 1.74,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.netherlands-tweede-divisie",
   "evento": "ls1841326",
@@ -17,5 +17,8 @@
   "minuto": 78,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

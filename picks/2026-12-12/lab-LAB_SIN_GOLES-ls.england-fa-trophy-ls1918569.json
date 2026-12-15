@@ -9,7 +9,7 @@
  "partido": "Dover Athletic – Brackley Town",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 88)",
  "cuota": 1.3,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.england-fa-trophy",
   "evento": "ls1918569",
@@ -17,5 +17,8 @@
   "minuto": 88,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

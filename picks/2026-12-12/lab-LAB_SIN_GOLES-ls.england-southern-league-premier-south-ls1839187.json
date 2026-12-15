@@ -9,7 +9,7 @@
  "partido": "Chippenham Town – Hanwell Town",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 81)",
  "cuota": 1.62,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.england-southern-league-premier-south",
   "evento": "ls1839187",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "0-2",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

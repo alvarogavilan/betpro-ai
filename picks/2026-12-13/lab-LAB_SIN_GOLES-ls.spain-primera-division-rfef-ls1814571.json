@@ -9,7 +9,7 @@
  "partido": "Real Murcia – Real Jaen",
  "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 83)",
  "cuota": 1.52,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.spain-primera-division-rfef",
   "evento": "ls1814571",
@@ -17,5 +17,8 @@
   "minuto": 83,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "3-1",
+ "detalle": "4 goles (línea 3,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }

@@ -9,7 +9,7 @@
  "partido": "Sanliurfaspor – Inegol Kafkas",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 26)",
  "cuota": 1.79,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.turkiye-2nd-lig-white-group",
   "evento": "ls1831331",
@@ -17,5 +17,8 @@
   "minuto": 26,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-0 al descanso",
+ "detalle": "1 goles (línea 0,5)",
+ "liquidado": "2026-12-15T10:58:11.765Z"
 }
