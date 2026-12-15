@@ -1069,5 +1069,33 @@
 "h24":null,
 "h6":null
 }
+},
+"NCAAF:401932016":{
+"id":"NCAAF:401932016",
+"liga":"NCAAF",
+"ko":1797467400.0,
+"home":"FRES",
+"away":"USA",
+"hn":[
+"Fresno State",
+"Fresno State Bulldogs",
+"Fresno St",
+"Bulldogs"
+],
+"an":[
+"South Alabama",
+"South Alabama Jaguars",
+"South Alabama",
+"Jaguars"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"San Juan",
+"estado":null,
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
