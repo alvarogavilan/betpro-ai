@@ -89,7 +89,7 @@ def construir(DIR):
         # posiciones finales y corte (de la tabla final ESPN): orden y nº de rondas jugadas
         fin = {}
         for j in e['jug']:
-            nr = sum(1 for r in (j[4] or []) if r[1] is not None and (r[6] or 0) == 18)
+            nr = sum(1 for r in (j[4] or []) if r[1] is not None and ((r[6] or 0) == 18 or (e['tour'] != 'pga' and not r[6] and 55 <= r[1] <= 95)))
             fin[j[0]] = (j[2], nr, j[3])
         for row in nuevas:
             o, nr, sc = fin.get(row['pid'], (None, None, None))
