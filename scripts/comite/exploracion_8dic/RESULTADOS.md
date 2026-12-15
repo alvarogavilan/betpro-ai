@@ -367,3 +367,34 @@ Línea base: back a todo al BSP −4 a −7 %; lay a todo −0,5 %; PMU apostar 
 rama `carreras-papel`): cada mes que publica Betfair Data Scientists se liquidan las 48 celdas congeladas
 (`celdas_galgos_lay.json`) al BSP con el 5 %. Prueba con oct-nov 2026: 1.538 lays, +1,7 % (z 1,3). Pasar a dinero solo con
 ≥ 12 meses y ROI > 0 con z > 1,65, y solo en Betfair (Bet365: no aplicable).
+
+## AFL / NRL / Super Rugby: viento, lluvia y techo (agente aus-viento, 15/12)
+Scripts: `scripts/comite/aus_viento/` (descarga.py, analisis.py, salida.txt; workflow `aus-viento.yml`). Datos en la rama
+`aus-viento-datos` (6.697 partidos: AFL 3.097 de Squiggle 2012-26, NRL 2.450 y Super Rugby 1.150 de ESPN 2015-26, con
+viento medio, rachas, lluvia y temperatura de Open-Meteo en la sede de la hora de inicio a +2 h; real ERA5 y previsto archivado desde 2022).
+
+**Cuotas**: no hay línea de TOTAL histórica gratuita y legal para AFL/NRL/Super Rugby. aussportsbetting.com da 403
+(Cloudflare) también desde Actions; footywire 406; ESPN core sin cuotas para estas ligas; Polymarket (desde ago-2026) y
+Kalshi solo ganador. Las copias en GitHub de aussportsbetting están prohibidas. Única línea disponible: el hándicap
+implícito del mercado «Punters» de Squiggle (AFL 2019-26), sin precio ejecutable (se supone 1,90).
+
+**1) Efecto físico (residuo frente a medias móviles de los equipos)** — el efecto existe y es grande en AFL:
+| Liga (aire libre) | Viento | Lluvia | Control con techo |
+|---|---|---|---|
+| AFL (n 2.419, total 167) | −0,50 pts/mph (z −3,8); ≥16 mph: −11 pts | −3,5 pts/mm (z −6,3); ≥1 mm: −16,5 pts; ≥3 mm: −28 | Marvel (n 633): viento +0,05 (z 0,2), lluvia +2,0 (z 1,0) → nada, como debe ser |
+| NRL (n 2.360, total 43,5) | nulo (+0,08, z 1,2) | −1,0 pts/mm (z −4,5); ≥1 mm: −5,5 pts | — |
+| Super Rugby (n 982, total 53) | débil (≥15 mph −3,6, z −2,2) | −2,4 pts/mm (z −4,7); ≥1 mm: −8,7 pts | Forsyth Barr (n 66): nada |
+(La temperatura en AFL, +1,3 pts/°C, está confundida con partidos nocturnos y época del año; no se usa.)
+
+**2) Mercado AFL, hándicap «Punters» → tapado con mal tiempo**: 10 familias, 26 variantes, ENTRENO 2019-04/2023 → ELEGIR
+→ CIEGO 2025-26 (413 partidos, tiempo previsto). Aprueban **0** (esperadas por azar ≈ 0,5). Lo mejor a ciegas: frío ≤12 °C
+→ tapado +13,3 % (n 57, z 1,07) sin pasar entreno; rachas ≥30 mph +10,8 % (n 36, z 0,68). Placebo Marvel: −5 % a ciegas.
+
+**3) Total**: no se puede probar el «menos» con viento/lluvia por falta de línea. El efecto que la línea tendría que
+descontar es de −7 pts en AFL con viento ≥12 mph o lluvia ≥1 mm (23,5 % de partidos, z −5,6) y −16,5 pts con lluvia ≥1 mm
+(n 154, z −6,9). Si las casas fijan el total con la previsión, no queda nada; si no, sería la versión AFL del viento NFL.
+
+**Veredicto**: hándicap **no**; total **sin datos** (no se puede usar ni poner en papel sin una línea de total).
+Pendiente: cuando arranque la AFL 2027 (marzo), comprobar si Smarkets o Polymarket/Kalshi abren mercados de total AFL
+(la foto diaria de Smarkets apertura y el libro ya los guardarían solos); con 1-2 temporadas de líneas reales se repetiría
+la prueba con `analisis.py`. Mercado Bet365 correspondiente: «Total de puntos» AFL (más/menos).

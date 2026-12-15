@@ -1,0 +1,100 @@
+====================================================================================================
+AUS VIENTO · partidos por liga: {'afl': 3097, 'super_rugby': 1150, 'nrl': 2450}
+con tiempo real: {'afl': np.int64(3097), 'nrl': np.int64(2408), 'super_rugby': np.int64(1106)} · con previsto (2022+): {'afl': np.int64(1073), 'nrl': np.int64(1057), 'super_rugby': np.int64(409)}
+techo: {'afl': np.int64(643), 'nrl': np.int64(1), 'super_rugby': np.int64(71)}
+
+====================================================================================================
+1) EFECTO FÍSICO: puntos totales reales − esperados (medias móviles), por tramo de tiempo
+
+[AFL] aire libre: n 2419, total medio 167.1, desv. típica del residuo 29.6
+   regresión residuo ~ viento + lluvia + temp: viento -0.50 pts/mph (z -3.8) · lluvia -3.53 pts/mm (z -6.3) · temp +1.26 pts/°C (z +10.3)
+   viento mph       [0, 8): n1303 +0.6 (±1.6) | [8, 12): n635 -1.1 (±2.3) | [12, 16): n322 -5.0 (±3.4) | [16, 20): n120 -11.1 (±5.4) | [20, 99): n39 -10.6 (±8.7)
+   lluvia mm (3 h)  [-1.0, 0.0001): n1847 +1.2 (±1.3) | [0.0001, 1.0): n418 -6.5 (±2.8) | [1.0, 3.0): n111 -13.4 (±6.0) | [3.0, 6.0): n24 -34.3 (±14.7) | [6.0, 999.0): n19 -23.0 (±12.1)
+   temp °C          [-50, 10): n166 -15.7 (±4.3) | [10, 15): n920 -5.1 (±1.8) | [15, 20): n839 +0.6 (±2.0) | [20, 25): n380 +5.7 (±3.0) | [25, 99): n114 +11.9 (±5.3)
+
+[AFL] ESTADIO CON TECHO (control): n 633, total medio 176.5, desv. típica del residuo 28.9
+   regresión residuo ~ viento + lluvia + temp: viento +0.05 pts/mph (z +0.2) · lluvia +2.00 pts/mm (z +1.0) · temp +0.45 pts/°C (z +1.7)
+   viento mph       [0, 8): n325 +5.3 (±3.1) | [8, 12): n171 +7.4 (±4.4) | [12, 16): n88 +0.3 (±5.4) | [16, 20): n40 +5.4 (±9.9) | [20, 99): n9 +21.4 (±25.7)
+   lluvia mm (3 h)  [-1.0, 0.0001): n460 +4.9 (±2.7) | [0.0001, 1.0): n130 +6.5 (±4.9) | [1.0, 3.0): n37 +5.9 (±8.6) | [3.0, 6.0): n6 +20.5 (±27.7)
+   temp °C          [-50, 10): n104 +4.4 (±5.7) | [10, 15): n329 +5.3 (±3.0) | [15, 20): n140 +3.5 (±5.0) | [20, 25): n40 +11.0 (±9.6) | [25, 99): n20 +13.6 (±13.3)
+
+[NRL] aire libre: n 2360, total medio 43.5, desv. típica del residuo 13.1
+   regresión residuo ~ viento + lluvia + temp: viento +0.08 pts/mph (z +1.2) · lluvia -1.02 pts/mm (z -4.5) · temp +0.06 pts/°C (z +1.1)
+   viento mph       [0, 8): n1488 -0.0 (±0.7) | [8, 12): n613 +0.9 (±1.0) | [12, 16): n180 +0.0 (±1.9) | [16, 20): n55 +1.2 (±4.3) | [20, 99): n24 -5.1 (±6.1)
+   lluvia mm (3 h)  [-1.0, 0.0001): n1899 +0.8 (±0.6) | [0.0001, 1.0): n305 -1.0 (±1.5) | [1.0, 3.0): n98 -5.7 (±2.5) | [3.0, 6.0): n33 -1.2 (±3.3) | [6.0, 999.0): n25 -9.2 (±4.5)
+   temp °C          [-50, 10): n155 -1.8 (±1.9) | [10, 15): n791 -0.3 (±0.9) | [15, 20): n825 +1.1 (±0.9) | [20, 25): n473 -0.1 (±1.2) | [25, 99): n116 +0.9 (±2.3)
+
+[SUPER_RUGBY] aire libre: n 982, total medio 53.2, desv. típica del residuo 15.6
+   regresión residuo ~ viento + lluvia + temp: viento -0.10 pts/mph (z -1.0) · lluvia -2.39 pts/mm (z -4.7) · temp +0.04 pts/°C (z +0.5)
+   viento mph       [0, 8): n580 +0.7 (±1.3) | [8, 12): n217 +0.4 (±2.2) | [12, 16): n111 +0.6 (±2.5) | [16, 20): n46 -2.5 (±4.7) | [20, 99): n28 -2.4 (±5.4)
+   lluvia mm (3 h)  [-1.0, 0.0001): n779 +1.6 (±1.1) | [0.0001, 1.0): n135 -2.5 (±2.5) | [1.0, 3.0): n41 -6.9 (±4.0) | [3.0, 6.0): n20 -9.4 (±4.6) | [6.0, 999.0): n7 -14.2 (±4.9)
+   temp °C          [-50, 10): n88 -2.9 (±3.6) | [10, 15): n240 +1.4 (±1.9) | [15, 20): n334 +1.4 (±1.7) | [20, 25): n216 -1.4 (±2.0) | [25, 99): n104 +0.9 (±3.1)
+
+[SUPER_RUGBY] ESTADIO CON TECHO (control): n 66, total medio 54.0, desv. típica del residuo 15.9
+   regresión residuo ~ viento + lluvia + temp: viento -0.40 pts/mph (z -1.0) · lluvia -1.76 pts/mm (z -0.6) · temp -0.15 pts/°C (z -0.3)
+   viento mph       [0, 8): n31 +4.1 (±4.1) | [8, 12): n16 +0.1 (±11.3) | [12, 16): n13 -2.9 (±8.3) | [16, 20): n5 +4.0 (±14.1) | [20, 99): n1 -9.0 (±nan)
+   lluvia mm (3 h)  [-1.0, 0.0001): n51 +1.1 (±4.6) | [0.0001, 1.0): n9 +6.4 (±4.9) | [1.0, 3.0): n5 -4.0 (±17.1) | [3.0, 6.0): n1 +7.0 (±nan)
+   temp °C          [-50, 10): n16 +1.9 (±6.9) | [10, 15): n42 +1.6 (±5.3) | [15, 20): n5 +1.6 (±9.0) | [20, 25): n3 -1.8 (±18.9)
+
+====================================================================================================
+2) MERCADO AFL: hándicap de cierre aproximado (Squiggle «Punters»), cuota supuesta 1,90
+partidos con línea: 1649 (2019-03 … 2026-09) · ENTRENO hasta 2023-04-15 · ELEGIR hasta 2025-03-28 · CIEGO después
+calibración del mercado: error medio |margen−línea| 25.6 pts; local cubre 50.3%; tapado cubre 52.5%
+ciego con tiempo previsto: 413 de 413
+   viento → tapado                      ≥10 mph                entreno   -9.2% n 226 | elegir   +3.8% n  97 z+0.40 | CIEGO   +0.9% n  64 z+0.08
+   viento → tapado                      ≥12 mph                entreno  -11.8% n 140 | elegir   -1.7% n  58 z-0.14 | CIEGO   +2.3% n  39 z+0.15
+   viento → tapado                      ≥15 mph                entreno   -5.0% n  60 | elegir   +nan% n  26 z+0.00 | CIEGO   +nan% n  16 z+0.00
+   viento → tapado                      ≥18 mph                entreno   +nan% n  23 | elegir   +nan% n   8 z+0.00 | CIEGO   +nan% n   4 z+0.00
+   ✗ viento → tapado: no pasa entreno+elegir
+   rachas → tapado                      racha ≥25 mph          entreno  -12.4% n 167 | elegir   -6.5% n  63 z-0.54 | CIEGO   +3.6% n  66 z+0.31
+   rachas → tapado                      racha ≥30 mph          entreno   -9.3% n  88 | elegir  -13.6% n  33 z-0.82 | CIEGO  +10.8% n  36 z+0.68
+   rachas → tapado                      racha ≥35 mph          entreno  -13.1% n  35 | elegir   +nan% n  14 z+0.00 | CIEGO   +nan% n  20 z+0.00
+   ✗ rachas → tapado: no pasa entreno+elegir
+   lluvia → tapado                      ≥0.5 mm                entreno   -8.3% n  87 | elegir  +12.8% n  32 z+0.76 | CIEGO   -5.0% n  34 z-0.30
+   lluvia → tapado                      ≥1 mm                  entreno   -5.0% n  56 | elegir   +nan% n  17 z+0.00 | CIEGO   +nan% n  23 z+0.00
+   lluvia → tapado                      ≥2 mm                  entreno   +nan% n  24 | elegir   +nan% n  10 z+0.00 | CIEGO   +nan% n  17 z+0.00
+   lluvia → tapado                      ≥4 mm                  entreno   +nan% n  13 | elegir   +nan% n   3 z+0.00 | CIEGO   +nan% n   4 z+0.00
+   ✗ lluvia → tapado: no pasa entreno+elegir
+   lluvia previa → tapado               previa ≥1 mm           entreno   +7.1% n  55 | elegir   +nan% n  12 z+0.00 | CIEGO   +nan% n  21 z+0.00
+   lluvia previa → tapado               previa ≥3 mm           entreno   +nan% n  14 | elegir   +nan% n   7 z+0.00 | CIEGO   +nan% n   8 z+0.00
+   ✗ lluvia previa → tapado: no pasa entreno+elegir
+   viento o lluvia → tapado             ≥12 mph o ≥1 mm        entreno  -13.9% n 170 | elegir   +5.9% n  70 z+0.52 | CIEGO   -1.5% n  54 z-0.11
+   viento o lluvia → tapado             ≥15 mph o ≥2 mm        entreno  -14.7% n  78 | elegir  -10.6% n  34 z-0.64 | CIEGO   +nan% n  29 z+0.00
+   ✗ viento o lluvia → tapado: no pasa entreno+elegir
+   frío → tapado                        ≤8 °C                  entreno   +nan% n  13 | elegir   +nan% n   5 z+0.00 | CIEGO   +nan% n   2 z+0.00
+   frío → tapado                        ≤10 °C                 entreno   +4.7% n  49 | elegir  +10.3% n  31 z+0.60 | CIEGO   +nan% n  19 z+0.00
+   frío → tapado                        ≤12 °C                 entreno  -13.9% n 139 | elegir  +13.0% n  74 z+1.19 | CIEGO  +13.3% n  57 z+1.07
+   ✗ frío → tapado: no pasa entreno+elegir
+   mal tiempo y línea grande → tapado   ≥12 mph o ≥1 mm, |línea|≥18 entreno   -3.7% n  71 | elegir   +nan% n  20 z+0.00 | CIEGO   +nan% n  27 z+0.00
+   mal tiempo y línea grande → tapado   ≥12 mph o ≥1 mm, |línea|≥30 entreno   +nan% n  23 | elegir   +nan% n   9 z+0.00 | CIEGO   +nan% n  13 z+0.00
+   ✗ mal tiempo y línea grande → tapado: no pasa entreno+elegir
+   buen tiempo → favorito               <8 mph, seco, ≥15°C    entreno   -2.6% n 163 | elegir   -7.6% n  72 z-0.68 | CIEGO   -5.0% n 106 z-0.54
+   buen tiempo → favorito               <10 mph, seco, ≥18°C   entreno   -1.5% n 138 | elegir  -13.9% n  64 z-1.17 | CIEGO   -5.0% n  70 z-0.44
+   ✗ buen tiempo → favorito: no pasa entreno+elegir
+   viento → favorito (contraste)        ≥12 mph                entreno   +1.8% n 140 | elegir   -8.3% n  58 z-0.66 | CIEGO  -12.3% n  39 z-0.80
+   viento → favorito (contraste)        ≥15 mph                entreno   -5.0% n  60 | elegir   +nan% n  26 z+0.00 | CIEGO   +nan% n  16 z+0.00
+   ✗ viento → favorito (contraste): no pasa entreno+elegir
+   techo (Marvel) → tapado (placebo)    Marvel                 entreno  +12.7% n 150 | elegir   +9.9% n  83 z+0.95 | CIEGO   -5.0% n  84 z-0.48
+   techo (Marvel) → tapado (placebo)    Marvel y fuera ≥12 mph entreno  +13.1% n  42 | elegir   +nan% n  12 z+0.00 | CIEGO   +nan% n   5 z+0.00
+   ✗ techo (Marvel) → tapado (placebo): no pasa entreno+elegir
+
+AFL hándicap: 10 familias, 26 variantes. Esperadas por azar ≈ 0.5 aprobadas (z>1,65 en el ciego con signo correcto, 5 % por familia).
+APRUEBAN: ninguna
+
+====================================================================================================
+3) Tamaño del efecto en el TOTAL que la línea debería descontar (aire libre, previsto si hay)
+   [afl] viento ≥12 mph             n  481 (19.9 % de los partidos) residuo -5.6 pts (z -4.2) · total medio 161.0 vs 167.1
+   [afl] viento ≥15 mph             n  221 ( 9.1 % de los partidos) residuo -8.5 pts (z -4.2) · total medio 158.6 vs 167.1
+   [afl] lluvia ≥1 mm               n  154 ( 6.4 % de los partidos) residuo -16.5 pts (z -6.9) · total medio 148.5 vs 167.1
+   [afl] lluvia ≥3 mm               n   43 ( 1.8 % de los partidos) residuo -27.9 pts (z -6.2) · total medio 138.5 vs 167.1
+   [afl] viento ≥12 o lluvia ≥1     n  568 (23.5 % de los partidos) residuo -7.0 pts (z -5.6) · total medio 159.3 vs 167.1
+   [nrl] viento ≥12 mph             n  259 (11.0 % de los partidos) residuo -0.4 pts (z -0.5) · total medio 42.9 vs 43.5
+   [nrl] viento ≥15 mph             n  105 ( 4.4 % de los partidos) residuo -1.3 pts (z -1.0) · total medio 42.2 vs 43.5
+   [nrl] lluvia ≥1 mm               n  156 ( 6.6 % de los partidos) residuo -5.5 pts (z -5.2) · total medio 38.4 vs 43.5
+   [nrl] lluvia ≥3 mm               n   58 ( 2.5 % de los partidos) residuo -4.9 pts (z -2.8) · total medio 38.6 vs 43.5
+   [nrl] viento ≥12 o lluvia ≥1     n  378 (16.0 % de los partidos) residuo -1.5 pts (z -2.2) · total medio 41.9 vs 43.5
+   [super_rugby] viento ≥12 mph             n  185 (18.8 % de los partidos) residuo -1.0 pts (z -0.9) · total medio 53.0 vs 53.2
+   [super_rugby] viento ≥15 mph             n   90 ( 9.2 % de los partidos) residuo -3.6 pts (z -2.2) · total medio 50.7 vs 53.2
+   [super_rugby] lluvia ≥1 mm               n   68 ( 6.9 % de los partidos) residuo -8.7 pts (z -4.6) · total medio 45.2 vs 53.2
+   [super_rugby] lluvia ≥3 mm               n   27 ( 2.7 % de los partidos) residuo -11.0 pts (z -3.7) · total medio 43.4 vs 53.2
+   [super_rugby] viento ≥12 o lluvia ≥1     n  231 (23.5 % de los partidos) residuo -2.1 pts (z -2.1) · total medio 51.9 vs 53.2
