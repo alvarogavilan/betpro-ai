@@ -41,10 +41,10 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
 | Fútbol | 1.ª y 2.ª parte (resultado y goles) | Parcial: Polymarket 1.ª parte 2024-26; Football Charts 76.989 partidos (minutos de gol, sin precio) | SMK-a, SMK-c, LIBRO | Directo 1.ª parte **uso** |
 | Fútbol | Directo (goles, empate, menos al final) | Sí: Polymarket 2024-26 (28.857 partidos), LiveScore, ESPN | poly-empate-libro, smarkets-empate-vivo, laboratorio-directo, LIBRO (todos los mercados en directo) | 2 goles min 22-26 **uso**; empate y menos al final **vigila** |
 | Fútbol | Pago anticipado 2UP | Sí: football-data 2005-26 | pago-anticipado-papel | **vigila** |
-| Baloncesto | NBA ganador, hándicap, total | Sí: SBR (archivo), minmaxxxer 2024-27 (cierre), edushinka 2021-26 | SMK-a, SMK-c, LIBRO, ESPN (línea apertura y cierre) | **vigila** (pausada) |
+| Baloncesto | NBA ganador, hándicap, total | Sí: SBR (archivo), minmaxxxer 2024-27 (cierre), edushinka 2021-26; ESPN 2007-27 con trío arbitral, TL/faltas y cuotas core 2017-27 (`nbaest__espn_nba_*`) | SMK-a, SMK-c, LIBRO, ESPN (línea apertura y cierre) | **vigila** (pausada); árbitros/calendario/altitud **no** |
 | Baloncesto | NBA 1.ª parte y cuartos | No con precio (marcador por cuartos 1996-2025) | SMK-a, SMK-c, LIBRO | **registra** |
 | Baloncesto | Props de jugadores (puntos, rebotes, asistencias) | No (solo estadísticas sportsdataverse) | SMK-a, SMK-c, LIBRO (Kalshi y Polymarket) | **registra** |
-| Baloncesto | NCAAB, Euroliga y otras ligas | NCAAB: SBR 2007-21; resto no | SMK-a, SMK-c, LIBRO, ESPN | NCAAB **no**; resto **registra** |
+| Baloncesto | NCAAB, Euroliga y otras ligas | NCAAB: SBR 2007-21; ESPN 2007-27 con oficiales, TL/faltas y cierre core 2017-27 (`nbaest__espn_ncaab_*`); resto no | SMK-a, SMK-c, LIBRO, ESPN | NCAAB trío arbitral → menos **vigila** (papel propuesto); resto NCAAB **no**; otras ligas **registra** |
 | Tenis | Ganador del partido | Sí: Sackmann 1968-2026 (resultados), minmaxxxer 2025-26 (apertura y cierre), Polymarket 2024-26 | SMK-a, SMK-c, LIBRO, ESPN (resultados) | ATP Elo **uso** (con la clave); WTA **no** |
 | Tenis | Sets (resultado exacto, ganador del set, algún set a cero) | No con precio (marcadores por set: Sackmann) | SMK-a, SMK-c | **registra** |
 | Tenis | Juegos (más/menos, por jugador) | Parcial: Polymarket 2024-26 | SMK-a, SMK-c, LIBRO | **registra** |

@@ -1,0 +1,209 @@
+ESPN NCAAB 113500 {2007: 5589, 2008: 5726, 2009: 5761, 2010: 5770, 2011: 5662, 2012: 5758, 2013: 5948, 2014: 5932, 2015: 5951, 2016: 5964, 2017: 6002, 2018: 6049, 2019: 5767, 2020: 4285, 2021: 5966, 2022: 6222, 2023: 6243, 2024: 6292, 2025: 6300, 2026: 2313}
+Con cierre: {2007: {'espn': 0, 'sbr': 3422}, 2008: {'espn': 0, 'sbr': 3298}, 2009: {'espn': 0, 'sbr': 3295}, 2010: {'espn': 0, 'sbr': 3568}, 2011: {'espn': 0, 'sbr': 3527}, 2012: {'espn': 0, 'sbr': 2799}, 2013: {'espn': 0, 'sbr': 3387}, 2014: {'espn': 0, 'sbr': 2781}, 2015: {'espn': 0, 'sbr': 3928}, 2016: {'espn': 0, 'sbr': 3930}, 2017: {'espn': 103, 'sbr': 4006}, 2018: {'espn': 256, 'sbr': 5347}, 2019: {'espn': 233, 'sbr': 5097}, 2020: {'espn': 134, 'sbr': 3802}, 2021: {'espn': 5422, 'sbr': 0}, 2022: {'espn': 5814, 'sbr': 0}, 2023: {'espn': 5741, 'sbr': 0}, 2024: {'espn': 5760, 'sbr': 0}, 2025: {'espn': 5749, 'sbr': 0}, 2026: {'espn': 1854, 'sbr': 0}}
+corr(total, puntos) SBR 0.52 · ESPN 0.49
+ENTRENO < 2015-11-24 ≤ ELEGIR < 2018-12-16 ≤ CIEGO < 2021-08-01 ≤ FUERA 2021-27 (con cierre: 30340; 2025-27: 7603)
+Control: más 49.4% · local cubre 48.9%
+Partidos con ≥2 oficiales: 87.6% · árbitros distintos: 3044
+
+Diagnóstico árbitros (correlación por etapa, árbitros con ≥15 partidos previos):
+   r_tot_car → puntos − cierre   : +0.058 (n13185) | +0.035 (n10872) | +0.035 (n10618)
+   r_fta_car → TL − media        : +0.180 (n17399) | +0.180 (n12899) | +0.176 (n10799)
+   r_fta_car → puntos − cierre   : +0.070 (n13185) | +0.046 (n10872) | +0.039 (n10618)
+   r_fou_car → faltas − media    : +0.215 (n17399) | +0.220 (n12899) | +0.223 (n10799)
+   r_tot_car → cierre − apertura : +0.003 (n9046) | +0.011 (n10595) | +0.021 (n9874)
+   r_h_car → ATS local         : +0.020 (n11153) | +0.034 (n9135) | +0.022 (n9504)
+   r_tot_rec → puntos − cierre   : +0.057 (n13185) | +0.027 (n10872) | +0.038 (n10618)
+   r_fta_rec → TL − media        : +0.192 (n17399) | +0.197 (n12899) | +0.199 (n10799)
+   r_fta_rec → puntos − cierre   : +0.069 (n13185) | +0.046 (n10872) | +0.054 (n10618)
+   r_fou_rec → faltas − media    : +0.231 (n17399) | +0.245 (n12899) | +0.257 (n10799)
+   r_tot_rec → cierre − apertura : +0.001 (n9046) | +0.008 (n10595) | +0.020 (n9874)
+   r_h_rec → ATS local         : +0.025 (n11153) | +0.029 (n9135) | +0.012 (n9504)
+
+Trío por tiros libres (carrera): quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego | fuera 2021-27]
+   Q1: -0.92 pts · 45.9% · n12540 | -0.98 pts · 45.9% · n 2035 | -0.92 pts · 45.5% · n 5254
+   Q2: +0.07 pts · 48.3% · n12089 | -0.08 pts · 47.4% · n 2109 | +0.46 pts · 49.3% · n 5024
+   Q3: +0.75 pts · 50.3% · n11913 | +0.28 pts · 49.4% · n 2140 | +1.01 pts · 51.0% · n 5141
+   Q4: +1.33 pts · 52.5% · n11894 | +1.12 pts · 51.7% · n 2159 | +1.64 pts · 53.8% · n 5196
+   Q5: +1.64 pts · 52.4% · n11556 | +0.86 pts · 50.1% · n 2171 | +1.59 pts · 52.5% · n 5203
+
+Trío por puntos − cierre (carrera): quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego | fuera 2021-27]
+   Q1: -0.73 pts · 46.6% · n11808 | -0.93 pts · 46.1% · n 2169 | -0.76 pts · 46.2% · n 5094
+   Q2: +0.21 pts · 48.9% · n12111 | +0.49 pts · 50.0% · n 2159 | +0.40 pts · 49.3% · n 5084
+   Q3: +0.50 pts · 49.7% · n12257 | +0.34 pts · 48.7% · n 2148 | +0.81 pts · 50.9% · n 5183
+   Q4: +1.03 pts · 51.1% · n12200 | +0.08 pts · 48.8% · n 2079 | +1.57 pts · 52.3% · n 5321
+   Q5: +1.77 pts · 52.9% · n11618 | +1.38 pts · 51.3% · n 2060 | +1.71 pts · 53.3% · n 5137
+
+[A1 Trío arbitral → total (puntos−cierre, carrera)]
+   top 10% → más                                                    +5.6% n 1132 z+1.99 |   +0.0% n 1037 z+0.01 | CIEGO   -3.2% n 1013 z-1.08 | FUERA 21-27   +3.8% n 2505 z+2.00
+   bottom 10% → menos                                               +5.1% n 1221 z+1.90 |   -1.2% n  952 z-0.39 | CIEGO   +3.8% n 1072 z+1.32 | FUERA 21-27   +6.5% n 2563 z+3.46
+   top 20% → más                                                    +3.2% n 2321 z+1.64 |   +0.1% n 2109 z+0.03 | CIEGO   -2.1% n 2063 z-1.03 | FUERA 21-27   +1.5% n 5142 z+1.12
+   bottom 20% → menos                                               +3.2% n 2541 z+1.72 |   -2.0% n 2005 z-0.92 | CIEGO   +2.7% n 2170 z+1.35 | FUERA 21-27   +2.4% n 5095 z+1.84
+   top 33% → más                                                    +0.2% n 3949 z+0.15 |   -1.0% n 3553 z-0.64 | CIEGO   -3.3% n 3419 z-2.01 | FUERA 21-27   +0.8% n 8610 z+0.79
+   bottom 33% → menos                                               +2.1% n 4241 z+1.46 |   -1.6% n 3414 z-1.00 | CIEGO   +0.8% n 3562 z+0.49 | FUERA 21-27   +0.2% n 8390 z+0.23
+
+[A3 Trío arbitral → total a la APERTURA (puntos−cierre, carrera)]
+   top 10% → más                                                    +5.2% n  631 z+1.37 |   +1.5% n 1011 z+0.49 | CIEGO   +0.8% n  915 z+0.27 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +7.1% n  894 z+2.25 |   +0.4% n  925 z+0.12 | CIEGO   +3.1% n  993 z+1.03 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +3.0% n 1342 z+1.14 |   +1.8% n 2046 z+0.86 | CIEGO   +0.1% n 1885 z+0.03 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +1.9% n 1875 z+0.89 |   -1.4% n 1953 z-0.67 | CIEGO   +2.7% n 2030 z+1.26 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +1.0% n 2384 z+0.53 |   +0.8% n 3449 z+0.51 | CIEGO   -2.2% n 3138 z-1.32 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +0.8% n 3130 z+0.47 |   -2.1% n 3336 z-1.30 | CIEGO   +0.5% n 3321 z+0.28 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A1 Trío arbitral → total (tiros libres, carrera)]
+   top 10% → más                                                    +3.5% n 1115 z+1.22 |   +3.5% n  976 z+1.16 | CIEGO   -2.8% n 1105 z-0.99 | FUERA 21-27   +1.3% n 2598 z+0.69
+   bottom 10% → menos                                               +4.6% n 1507 z+1.90 |   +1.2% n 1162 z+0.42 | CIEGO   +0.1% n  978 z+0.04 | FUERA 21-27   +6.2% n 2749 z+3.43
+   top 20% → más                                                    +2.0% n 2210 z+1.01 |   +1.4% n 1981 z+0.68 | CIEGO   -4.1% n 2175 z-2.03 | FUERA 21-27   +0.1% n 5209 z+0.07
+   bottom 20% → menos                                               +4.2% n 2927 z+2.43 |   +0.2% n 2325 z+0.10 | CIEGO   +3.3% n 2035 z+1.58 | FUERA 21-27   +3.8% n 5254 z+2.92
+   top 33% → más                                                    +1.2% n 3741 z+0.77 |   -0.1% n 3345 z-0.05 | CIEGO   -3.0% n 3583 z-1.91 | FUERA 21-27   +2.0% n 8601 z+1.97
+   bottom 33% → menos                                               +2.8% n 4701 z+2.04 |   -0.5% n 3800 z-0.32 | CIEGO   +1.1% n 3419 z+0.71 | FUERA 21-27   +1.2% n 8494 z+1.16
+
+[A3 Trío arbitral → total a la APERTURA (tiros libres, carrera)]
+   top 10% → más                                                    +2.6% n  618 z+0.67 |   +5.7% n  945 z+1.86 | CIEGO   -0.3% n 1013 z-0.09 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +1.8% n 1274 z+0.69 |   +0.0% n 1144 z+0.01 | CIEGO   -0.8% n  921 z-0.24 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +3.4% n 1234 z+1.25 |   +4.4% n 1923 z+2.02 | CIEGO   -2.4% n 2008 z-1.13 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +2.0% n 2361 z+1.02 |   -0.6% n 2280 z-0.29 | CIEGO   +3.1% n 1918 z+1.42 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +4.1% n 2147 z+2.02 |   +2.1% n 3251 z+1.29 | CIEGO   -2.1% n 3306 z-1.25 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +0.7% n 3646 z+0.43 |   -1.0% n 3728 z-0.64 | CIEGO   +1.7% n 3219 z+1.00 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A1 Trío arbitral → total (faltas, carrera)]
+   top 10% → más                                                    +4.8% n 1137 z+1.70 |   +2.5% n  964 z+0.83 | CIEGO   -3.1% n 1091 z-1.09 | FUERA 21-27   +5.1% n 2578 z+2.71
+   bottom 10% → menos                                               +5.0% n 1479 z+2.03 |   +2.4% n 1202 z+0.88 | CIEGO   +3.2% n 1052 z+1.09 | FUERA 21-27   +5.1% n 2702 z+2.81
+   top 20% → más                                                    +2.4% n 2285 z+1.23 |   +2.4% n 1920 z+1.12 | CIEGO   -1.9% n 2197 z-0.93 | FUERA 21-27   +2.5% n 5136 z+1.92
+   bottom 20% → menos                                               +4.4% n 2875 z+2.51 |   +0.0% n 2404 z+0.00 | CIEGO   -0.9% n 2047 z-0.42 | FUERA 21-27   +2.8% n 5271 z+2.16
+   top 33% → más                                                    +1.2% n 3786 z+0.81 |   -0.1% n 3211 z-0.04 | CIEGO   -4.4% n 3635 z-2.82 | FUERA 21-27   +2.2% n 8526 z+2.13
+   bottom 33% → menos                                               +3.3% n 4632 z+2.40 |   -2.2% n 3903 z-1.43 | CIEGO   -0.3% n 3391 z-0.21 | FUERA 21-27   +0.3% n 8602 z+0.29
+
+[A3 Trío arbitral → total a la APERTURA (faltas, carrera)]
+   top 10% → más                                                    +7.4% n  598 z+1.93 |   +4.0% n  930 z+1.30 | CIEGO   +0.1% n 1000 z+0.03 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +3.6% n 1214 z+1.34 |   +2.0% n 1180 z+0.73 | CIEGO   +2.8% n  987 z+0.93 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +2.9% n 1231 z+1.06 |   +3.9% n 1864 z+1.79 | CIEGO   -0.4% n 2015 z-0.17 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +1.7% n 2310 z+0.84 |   -0.2% n 2356 z-0.11 | CIEGO   -0.6% n 1925 z-0.29 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +3.9% n 2126 z+1.92 |   +1.6% n 3123 z+0.95 | CIEGO   -3.0% n 3352 z-1.85 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +1.1% n 3622 z+0.70 |   -2.5% n 3825 z-1.62 | CIEGO   +0.1% n 3175 z+0.05 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A2 Trío arbitral → hándicap (sesgo local, carrera)]
+   top 10% → local                                                  -3.8% n  926 z-1.23 |   -1.7% n  987 z-0.56 | CIEGO   -4.1% n  990 z-1.36 | FUERA 21-27   -1.2% n 2143 z-0.60
+   bottom 10% → visitante                                           +3.0% n 1034 z+1.01 |   -1.4% n  805 z-0.41 | CIEGO   -4.7% n  951 z-1.52 | FUERA 21-27   -1.1% n 2217 z-0.54
+   top 20% → local                                                  -2.1% n 1900 z-0.97 |   -2.1% n 1969 z-1.00 | CIEGO   -2.0% n 1990 z-0.93 | FUERA 21-27   -0.3% n 4273 z-0.21
+   bottom 20% → visitante                                           -1.1% n 2123 z-0.53 |   -0.2% n 1588 z-0.07 | CIEGO   -3.9% n 1899 z-1.81 | FUERA 21-27   -2.2% n 4578 z-1.57
+
+[A1 Trío arbitral → total (puntos−cierre, reciente)]
+   top 10% → más                                                    +5.3% n 1181 z+1.91 |   -4.1% n 1037 z-1.40 | CIEGO   +1.2% n 1039 z+0.41 | FUERA 21-27   +3.2% n 2618 z+1.73
+   bottom 10% → menos                                               +3.1% n 1324 z+1.18 |   -2.1% n  951 z-0.68 | CIEGO   +0.7% n 1152 z+0.26 | FUERA 21-27   +2.8% n 2729 z+1.54
+   top 20% → más                                                    +1.9% n 2378 z+0.98 |   -1.6% n 2145 z-0.76 | CIEGO   +1.0% n 2049 z+0.46 | FUERA 21-27   +2.1% n 5221 z+1.60
+   bottom 20% → menos                                               +3.2% n 2628 z+1.72 |   -1.8% n 2021 z-0.85 | CIEGO   +1.8% n 2226 z+0.88 | FUERA 21-27   +1.6% n 5354 z+1.22
+   top 33% → más                                                    +0.7% n 4010 z+0.46 |   -2.8% n 3650 z-1.80 | CIEGO   -2.4% n 3412 z-1.47 | FUERA 21-27   +1.2% n 8575 z+1.21
+   bottom 33% → menos                                               +2.5% n 4307 z+1.77 |   -2.3% n 3447 z-1.41 | CIEGO   +0.3% n 3561 z+0.21 | FUERA 21-27   +0.9% n 8633 z+0.85
+
+[A3 Trío arbitral → total a la APERTURA (puntos−cierre, reciente)]
+   top 10% → más                                                    +7.7% n  671 z+2.12 |   -1.9% n 1007 z-0.65 | CIEGO   +3.3% n  937 z+1.06 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +3.2% n 1020 z+1.08 |   -1.8% n  922 z-0.58 | CIEGO   +1.1% n 1079 z+0.38 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +2.6% n 1429 z+1.06 |   +1.0% n 2081 z+0.46 | CIEGO   +3.0% n 1861 z+1.36 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +2.1% n 1981 z+1.00 |   -1.5% n 1970 z-0.70 | CIEGO   +2.1% n 2092 z+1.03 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +2.3% n 2467 z+1.21 |   -0.6% n 3550 z-0.36 | CIEGO   -1.5% n 3123 z-0.90 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +1.9% n 3199 z+1.13 |   -2.2% n 3368 z-1.38 | CIEGO   +0.8% n 3335 z+0.46 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A1 Trío arbitral → total (tiros libres, reciente)]
+   top 10% → más                                                    +4.9% n 1173 z+1.76 |   +4.5% n 1035 z+1.55 | CIEGO   -0.2% n 1216 z-0.08 | FUERA 21-27   +4.3% n 2766 z+2.40
+   bottom 10% → menos                                               +4.8% n 1557 z+2.01 |   +4.6% n 1122 z+1.63 | CIEGO   +1.3% n  957 z+0.43 | FUERA 21-27   +6.4% n 2835 z+3.59
+   top 20% → más                                                    +2.2% n 2305 z+1.12 |   +0.7% n 2067 z+0.35 | CIEGO   -0.7% n 2339 z-0.34 | FUERA 21-27   +2.7% n 5315 z+2.06
+   bottom 20% → menos                                               +5.0% n 2912 z+2.88 |   +1.5% n 2278 z+0.73 | CIEGO   +5.2% n 1905 z+2.43 | FUERA 21-27   +3.0% n 5307 z+2.30
+   top 33% → más                                                    +1.2% n 3863 z+0.81 |   -1.7% n 3438 z-1.06 | CIEGO   -1.7% n 3785 z-1.12 | FUERA 21-27   +1.4% n 8710 z+1.35
+   bottom 33% → menos                                               +3.9% n 4670 z+2.81 |   -0.5% n 3711 z-0.32 | CIEGO   +3.0% n 3209 z+1.79 | FUERA 21-27   +0.9% n 8528 z+0.88
+
+[A3 Trío arbitral → total a la APERTURA (tiros libres, reciente)]
+   top 10% → más                                                    +6.4% n  665 z+1.74 |   +7.1% n 1003 z+2.40 | CIEGO   +2.0% n 1119 z+0.70 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +2.6% n 1280 z+0.99 |   +2.7% n 1108 z+0.96 | CIEGO   +1.0% n  912 z+0.31 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +4.2% n 1326 z+1.61 |   +2.5% n 2001 z+1.17 | CIEGO   +2.1% n 2152 z+1.02 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +2.0% n 2284 z+1.03 |   +0.9% n 2234 z+0.44 | CIEGO   +4.6% n 1804 z+2.04 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +4.1% n 2329 z+2.08 |   +0.4% n 3337 z+0.27 | CIEGO   +0.2% n 3490 z+0.14 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +1.3% n 3542 z+0.82 |   -0.5% n 3629 z-0.32 | CIEGO   +2.6% n 3035 z+1.53 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A1 Trío arbitral → total (faltas, reciente)]
+   top 10% → más                                                    +4.2% n 1191 z+1.52 |   +4.3% n 1051 z+1.48 | CIEGO   -1.8% n 1209 z-0.66 | FUERA 21-27   +6.0% n 2666 z+3.27
+   bottom 10% → menos                                               +7.3% n 1490 z+2.98 |   -0.8% n 1240 z-0.30 | CIEGO   +3.8% n 1006 z+1.26 | FUERA 21-27   +5.6% n 2702 z+3.09
+   top 20% → más                                                    +2.2% n 2354 z+1.14 |   -2.2% n 2042 z-1.05 | CIEGO   -0.8% n 2422 z-0.44 | FUERA 21-27   +4.8% n 5278 z+3.65
+   bottom 20% → menos                                               +5.3% n 2852 z+2.98 |   +0.8% n 2418 z+0.43 | CIEGO   +4.4% n 1933 z+2.03 | FUERA 21-27   +2.6% n 5168 z+1.94
+   top 33% → más                                                    +2.6% n 3921 z+1.69 |   -1.8% n 3351 z-1.12 | CIEGO   -1.6% n 3945 z-1.09 | FUERA 21-27   +2.4% n 8663 z+2.36
+   bottom 33% → menos                                               +3.2% n 4530 z+2.28 |   -1.2% n 3875 z-0.80 | CIEGO   +2.4% n 3175 z+1.45 | FUERA 21-27   +0.4% n 8399 z+0.39
+
+[A3 Trío arbitral → total a la APERTURA (faltas, reciente)]
+   top 10% → más                                                    +6.3% n  645 z+1.69 |   +7.1% n 1010 z+2.40 | CIEGO   +1.4% n 1106 z+0.49 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 10% → menos                                               +4.8% n 1193 z+1.76 |   -1.8% n 1222 z-0.67 | CIEGO   +2.9% n  962 z+0.94 | FUERA 21-27   +nan% n    0 z+0.00
+   top 20% → más                                                    +4.3% n 1338 z+1.68 |   +0.1% n 1975 z+0.05 | CIEGO   +1.7% n 2213 z+0.86 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 20% → menos                                               +2.8% n 2236 z+1.41 |   +0.8% n 2365 z+0.42 | CIEGO   +3.8% n 1824 z+1.73 | FUERA 21-27   +nan% n    0 z+0.00
+   top 33% → más                                                    +5.4% n 2346 z+2.79 |   +0.2% n 3248 z+0.15 | CIEGO   +0.4% n 3623 z+0.23 | FUERA 21-27   +nan% n    0 z+0.00
+   bottom 33% → menos                                               +0.3% n 3418 z+0.20 |   -1.4% n 3788 z-0.92 | CIEGO   +2.5% n 2985 z+1.43 | FUERA 21-27   +nan% n    0 z+0.00
+
+[A2 Trío arbitral → hándicap (sesgo local, reciente)]
+   top 10% → local                                                  -0.6% n 1005 z-0.19 |   +0.9% n  987 z+0.31 | CIEGO   -2.7% n 1052 z-0.91 | FUERA 21-27   -3.3% n 2042 z-1.55
+   bottom 10% → visitante                                           +0.8% n 1090 z+0.29 |   -0.7% n  784 z-0.20 | CIEGO   -2.5% n  930 z-0.81 | FUERA 21-27   -2.6% n 2442 z-1.36
+   top 20% → local                                                  -1.4% n 2054 z-0.66 |   -2.5% n 2027 z-1.19 | CIEGO   -2.7% n 2024 z-1.27 | FUERA 21-27   -4.1% n 4147 z-2.75
+   bottom 20% → visitante                                           -0.6% n 2193 z-0.30 |   -2.4% n 1572 z-1.00 | CIEGO   -5.4% n 1896 z-2.47 | FUERA 21-27   -2.0% n 4831 z-1.49
+
+[H Husos y hora (NCAAB)]
+   visitante cruza ≥2 husos hacia el este · local · cierre          -8.0% n  431 z-1.76 |   +6.2% n  207 z+0.95 | CIEGO   +1.9% n  120 z+0.22 | FUERA 21-27   -0.3% n  435 z-0.07
+   visitante cruza ≥2 husos hacia el este · local · apertura        +1.8% n  326 z+0.34 |  +11.6% n  203 z+1.77 | CIEGO   +4.9% n  111 z+0.54 | FUERA 21-27   +nan% n    0 z+0.00
+   visitante cruza ≥2 husos hacia el oeste · local · cierre         -3.2% n  499 z-0.74 |   -5.7% n  305 z-1.05 | CIEGO   -0.1% n  216 z-0.01 | FUERA 21-27   -4.8% n  835 z-1.44
+   visitante cruza ≥2 husos hacia el oeste · local · apertura       +2.4% n  373 z+0.50 |   +0.7% n  264 z+0.12 | CIEGO   +2.2% n  185 z+0.31 | FUERA 21-27   +nan% n    0 z+0.00
+   visitante cruza ≥3 husos · local · cierre                        -5.4% n  321 z-1.01 |  +13.1% n  158 z+1.76 | CIEGO   -3.4% n   89 z-0.34 | FUERA 21-27   -7.0% n  390 z-1.45
+   visitante cruza ≥3 husos · local · apertura                      +1.8% n  248 z+0.30 |  +14.5% n  141 z+1.86 | CIEGO   -3.3% n   79 z-0.31 | FUERA 21-27   +nan% n    0 z+0.00
+   visitante del Oeste en el Este, ≤ 10 h de su reloj · local · c   +nan% n   28 z+0.00 |   +nan% n    8 z+0.00 | CIEGO   +nan% n    6 z+0.00 | FUERA 21-27   +nan% n   28 z+0.00
+   visitante del Oeste en el Este, ≤ 10 h de su reloj · local · a   +nan% n   23 z+0.00 |   +nan% n    8 z+0.00 | CIEGO   +nan% n    6 z+0.00 | FUERA 21-27   +nan% n    0 z+0.00
+   visitante del Este en el Oeste, ≥ 21 h de su reloj · local · c   -1.4% n  306 z-0.26 |   -6.5% n  189 z-0.94 | CIEGO   -4.5% n  114 z-0.50 | FUERA 21-27   -3.9% n  464 z-0.88
+   visitante del Este en el Oeste, ≥ 21 h de su reloj · local · a   +5.8% n  233 z+0.93 |   +3.1% n  154 z+0.42 | CIEGO   +0.6% n   93 z+0.06 | FUERA 21-27   +nan% n    0 z+0.00
+
+[H2 Hora del partido → total]
+   partido ≤ 13 h local → menos · cierre                            -5.1% n 2678 z-2.76 |   -8.2% n 1505 z-3.35 | CIEGO   -3.5% n 1530 z-1.44 | FUERA 21-27   -6.9% n 3653 z-4.38
+   partido ≤ 13 h local → más · cierre                              -3.9% n 2678 z-2.14 |   -0.8% n 1505 z-0.34 | CIEGO   -5.5% n 1530 z-2.27 | FUERA 21-27   -2.5% n 3653 z-1.61
+   partido ≤ 13 h local → menos · apertura                          -5.4% n 2195 z-2.65 |   -8.9% n 1467 z-3.60 | CIEGO   -3.6% n 1386 z-1.41 | FUERA 21-27   +nan% n    0 z+0.00
+   partido ≤ 13 h local → más · apertura                            -3.6% n 2195 z-1.79 |   -0.1% n 1467 z-0.02 | CIEGO   -5.4% n 1386 z-2.11 | FUERA 21-27   +nan% n    0 z+0.00
+   partido ≤ 15 h local → menos · cierre                            -4.1% n 5670 z-3.27 |   -7.1% n 3165 z-4.21 | CIEGO   -5.5% n 3489 z-3.40 | FUERA 21-27   -8.1% n 8501 z-7.88
+   partido ≤ 15 h local → más · cierre                              -4.9% n 5670 z-3.86 |   -1.9% n 3165 z-1.13 | CIEGO   -3.5% n 3489 z-2.18 | FUERA 21-27   -1.4% n 8501 z-1.32
+   partido ≤ 15 h local → menos · apertura                          -5.6% n 4362 z-3.92 |   -7.5% n 3083 z-4.39 | CIEGO   -5.8% n 3161 z-3.41 | FUERA 21-27   +nan% n    0 z+0.00
+   partido ≤ 15 h local → más · apertura                            -3.3% n 4362 z-2.33 |   -1.5% n 3083 z-0.86 | CIEGO   -3.2% n 3161 z-1.91 | FUERA 21-27   +nan% n    0 z+0.00
+   partido ≥ 21 h local → menos · cierre                            +4.8% n  954 z+1.58 |   +4.7% n  411 z+1.01 | CIEGO   +1.3% n  283 z+0.22 | FUERA 21-27   +1.7% n  624 z+0.44
+   partido ≥ 21 h local → más · cierre                             -13.8% n  954 z-4.51 |  -13.8% n  411 z-2.95 | CIEGO  -10.2% n  283 z-1.81 | FUERA 21-27  -11.0% n  624 z-2.89
+   partido ≥ 21 h local → menos · apertura                          +2.5% n  872 z+0.79 |   +5.7% n  403 z+1.22 | CIEGO   +3.7% n  267 z+0.64 | FUERA 21-27   +nan% n    0 z+0.00
+   partido ≥ 21 h local → más · apertura                           -11.5% n  872 z-3.59 |  -14.6% n  403 z-3.12 | CIEGO  -12.7% n  267 z-2.19 | FUERA 21-27   +nan% n    0 z+0.00
+
+=== RESUMEN NCAAB: 102 variantes en 16 familias · evaluables 99 ===
+Pasan ENTRENO+ELEGIR: 13 (por azar ~2.6 sobre todas · ~2.5 sobre evaluables)
+Aprueban a ciegas: 0 (por azar ~0.13 · ~0.12 sobre evaluables)
+   falla   [A1 Trío arbitral → total (tiros libres, carrera)] top 10% → más: entreno   +3.5% n 1115 z+1.22 | elegir   +3.5% n  976 z+1.16 | CIEGO   -2.8% n 1105 z-0.99 | FUERA 21-27   +1.3% n 2598 z+0.69
+   falla   [A3 Trío arbitral → total a la APERTURA (tiros libres, carrera)] top 20% → más: entreno   +3.4% n 1234 z+1.25 | elegir   +4.4% n 1923 z+2.02 | CIEGO   -2.4% n 2008 z-1.13 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A3 Trío arbitral → total a la APERTURA (tiros libres, carrera)] top 33% → más: entreno   +4.1% n 2147 z+2.02 | elegir   +2.1% n 3251 z+1.29 | CIEGO   -2.1% n 3306 z-1.25 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A3 Trío arbitral → total a la APERTURA (faltas, carrera)] top 10% → más: entreno   +7.4% n  598 z+1.93 | elegir   +4.0% n  930 z+1.30 | CIEGO   +0.1% n 1000 z+0.03 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A1 Trío arbitral → total (faltas, carrera)] top 20% → más: entreno   +2.4% n 2285 z+1.23 | elegir   +2.4% n 1920 z+1.12 | CIEGO   -1.9% n 2197 z-0.93 | FUERA 21-27   +2.5% n 5136 z+1.92
+   falla   [A3 Trío arbitral → total a la APERTURA (faltas, carrera)] top 20% → más: entreno   +2.9% n 1231 z+1.06 | elegir   +3.9% n 1864 z+1.79 | CIEGO   -0.4% n 2015 z-0.17 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A1 Trío arbitral → total (tiros libres, reciente)] top 10% → más: entreno   +4.9% n 1173 z+1.76 | elegir   +4.5% n 1035 z+1.55 | CIEGO   -0.2% n 1216 z-0.08 | FUERA 21-27   +4.3% n 2766 z+2.40
+   falla   [A1 Trío arbitral → total (tiros libres, reciente)] bottom 10% → menos: entreno   +4.8% n 1557 z+2.01 | elegir   +4.6% n 1122 z+1.63 | CIEGO   +1.3% n  957 z+0.43 | FUERA 21-27   +6.4% n 2835 z+3.59
+   falla   [A3 Trío arbitral → total a la APERTURA (tiros libres, reciente)] top 10% → más: entreno   +6.4% n  665 z+1.74 | elegir   +7.1% n 1003 z+2.40 | CIEGO   +2.0% n 1119 z+0.70 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A3 Trío arbitral → total a la APERTURA (tiros libres, reciente)] top 20% → más: entreno   +4.2% n 1326 z+1.61 | elegir   +2.5% n 2001 z+1.17 | CIEGO   +2.1% n 2152 z+1.02 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [A1 Trío arbitral → total (faltas, reciente)] top 10% → más: entreno   +4.2% n 1191 z+1.52 | elegir   +4.3% n 1051 z+1.48 | CIEGO   -1.8% n 1209 z-0.66 | FUERA 21-27   +6.0% n 2666 z+3.27
+   falla   [A3 Trío arbitral → total a la APERTURA (faltas, reciente)] top 10% → más: entreno   +6.3% n  645 z+1.69 | elegir   +7.1% n 1010 z+2.40 | CIEGO   +1.4% n 1106 z+0.49 | FUERA 21-27   +nan% n    0 z+0.00
+   falla   [H2 Hora del partido → total] partido ≥ 21 h local → menos · cierre: entreno   +4.8% n  954 z+1.58 | elegir   +4.7% n  411 z+1.01 | CIEGO   +1.3% n  283 z+0.22 | FUERA 21-27   +1.7% n  624 z+0.44
+
+Top 8 por z a ciegas (todas, solo informativo):
+   [A1 Trío arbitral → total (tiros libres, reciente)] bottom 20% → menos: entreno   +5.0% n 2912 z+2.88 | elegir   +1.5% n 2278 z+0.73 | CIEGO   +5.2% n 1905 z+2.43
+   [A3 Trío arbitral → total a la APERTURA (tiros libres, reciente)] bottom 20% → menos: entreno   +2.0% n 2284 z+1.03 | elegir   +0.9% n 2234 z+0.44 | CIEGO   +4.6% n 1804 z+2.04
+   [A1 Trío arbitral → total (faltas, reciente)] bottom 20% → menos: entreno   +5.3% n 2852 z+2.98 | elegir   +0.8% n 2418 z+0.43 | CIEGO   +4.4% n 1933 z+2.03
+   [A1 Trío arbitral → total (tiros libres, reciente)] bottom 33% → menos: entreno   +3.9% n 4670 z+2.81 | elegir   -0.5% n 3711 z-0.32 | CIEGO   +3.0% n 3209 z+1.79
+   [A3 Trío arbitral → total a la APERTURA (faltas, reciente)] bottom 20% → menos: entreno   +2.8% n 2236 z+1.41 | elegir   +0.8% n 2365 z+0.42 | CIEGO   +3.8% n 1824 z+1.73
+   [A1 Trío arbitral → total (tiros libres, carrera)] bottom 20% → menos: entreno   +4.2% n 2927 z+2.43 | elegir   +0.2% n 2325 z+0.10 | CIEGO   +3.3% n 2035 z+1.58
+   [A3 Trío arbitral → total a la APERTURA (tiros libres, reciente)] bottom 33% → menos: entreno   +1.3% n 3542 z+0.82 | elegir   -0.5% n 3629 z-0.32 | CIEGO   +2.6% n 3035 z+1.53
+   [A1 Trío arbitral → total (faltas, reciente)] bottom 33% → menos: entreno   +3.2% n 4530 z+2.28 | elegir   -1.2% n 3875 z-0.80 | CIEGO   +2.4% n 3175 z+1.45
+
+Detalle por temporada (ROI % y n) — informativo:
+   TL reciente bottom 10% → menos: 2007: +10% (52) · 2010: +0% (309) · 2011: +8% (323) · 2012: +4% (131) · 2013: +8% (418) · 2014: +4% (285) · 2015: -2% (334) · 2016: +3% (348) · 2017: +7% (412) · 2018: +0% (387) · 2019: +5% (272) · 2020: +2% (359) · 2021: +6% (431) · 2022: +0% (404) · 2023: +2% (656) · 2024: +2% (627) · 2025: +15% (545) · 2026: +25% (172)
+      fuente sbr: ROI +3.7% n 3595
+      fuente espn: ROI +6.5% n 2876
+   faltas reciente bottom 10% → menos: 2007: +2% (60) · 2010: +8% (289) · 2011: +5% (308) · 2012: +17% (118) · 2013: +9% (382) · 2014: +5% (295) · 2015: -3% (394) · 2016: -1% (359) · 2017: -0% (430) · 2018: +5% (426) · 2019: +7% (284) · 2020: -0% (383) · 2021: +6% (452) · 2022: -4% (363) · 2023: +3% (620) · 2024: +4% (591) · 2025: +12% (511) · 2026: +19% (165)
+      fuente sbr: ROI +3.4% n 3690
+      fuente espn: ROI +5.9% n 2748
+   TL reciente top 10% → más: 2007: +16% (90) · 2008: +5% (20) · 2010: -8% (149) · 2011: +3% (254) · 2012: +15% (258) · 2013: -7% (223) · 2014: +13% (160) · 2015: +8% (310) · 2016: +1% (330) · 2017: +5% (285) · 2018: -1% (457) · 2019: +8% (580) · 2020: -11% (308) · 2021: +5% (444) · 2022: +4% (575) · 2023: +9% (548) · 2024: -0% (496) · 2025: +6% (541) · 2026: -3% (162)
+      fuente sbr: ROI +3.1% n 3358
+      fuente espn: ROI +4.1% n 2832
+   faltas reciente top 10% → más: 2007: +6% (91) · 2010: -11% (155) · 2011: +3% (237) · 2012: +17% (300) · 2013: -3% (224) · 2014: +2% (151) · 2015: +13% (266) · 2016: +2% (322) · 2017: -1% (343) · 2018: -2% (460) · 2019: +6% (581) · 2020: -10% (303) · 2021: +7% (510) · 2022: +8% (536) · 2023: +8% (414) · 2024: -1% (550) · 2025: +5% (519) · 2026: +24% (137)
+      fuente sbr: ROI +2.4% n 3368
+      fuente espn: ROI +5.5% n 2749
