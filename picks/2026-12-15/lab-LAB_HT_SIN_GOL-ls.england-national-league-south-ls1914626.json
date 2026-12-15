@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-national-league-south-ls1914626",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T20:15:31.699Z",
+ "inicio": "2026-12-15T20:15:31.699Z",
+ "partido": "Weston Super Mare – Billericay",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-national-league-south",
+  "evento": "ls1914626",
+  "dia": "2026-12-15",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
