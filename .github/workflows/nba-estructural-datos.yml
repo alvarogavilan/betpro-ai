@@ -19,14 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Muestra
         run: |
-          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2008 a.jsonl.gz 30
-          python3 -I scripts/comite/nba_estructural/descarga_espn.py ncaab 2010 b.jsonl.gz 12
-          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2025 c.jsonl.gz 40
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2023 a.jsonl.gz 30
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py ncaab 2022 b.jsonl.gz 6
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2018 c.jsonl.gz 30
           for f in a b c; do echo "== $f"; zcat $f.jsonl.gz | python3 -c "
           import sys,json
           L=[json.loads(x) for x in sys.stdin]
-          print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
-          r=L[-1]; print(json.dumps(r)[:3000])"; done
+          print('core',sum(1 for r in L if r.get('core'))); print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
+          r=L[-1]; print(json.dumps(r.get('core'))[:4000])"; done
   completo:
     if: github.event_name == 'workflow_dispatch' && inputs.modo == 'completo'
     runs-on: ubuntu-latest

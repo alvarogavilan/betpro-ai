@@ -9,6 +9,16 @@ LIGA, Y0, OUT = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 DMAX = int(sys.argv[4]) if len(sys.argv) > 4 else 10 ** 6
 SP = {'nba': 'nba', 'ncaab': 'mens-college-basketball'}[LIGA]
 BASE = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{SP}'
+CORE = f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/{SP}'
+CON_CORE = Y0 >= 2017   # las cuotas históricas del API «core» solo existen en temporadas recientes
+
+
+def limpia(x):
+    if isinstance(x, dict):
+        return {k: limpia(v) for k, v in x.items() if not k.startswith('$') and k not in ('links', 'link', 'propBets', 'logos', 'team')}
+    if isinstance(x, list):
+        return [limpia(v) for v in x]
+    return x
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) research-script'}
 
 
@@ -74,7 +84,11 @@ def resumen(arg):
     for p in j.get('pickcenter', []) or []:
         p = {k: v2 for k, v2 in p.items() if k not in ('links', 'link', 'header')}
         pc.append(p)
-    return dict(id=eid, fecha=c.get('date'), tipo=(h.get('season') or {}).get('type'), temp=(h.get('season') or {}).get('year'),
+    core = None
+    if CON_CORE:
+        o = get(f'{CORE}/events/{eid}/competitions/{eid}/odds', tries=2)
+        if o: core = [limpia(i) for i in o.get('items', [])]
+    return dict(core=core, id=eid, fecha=c.get('date'), tipo=(h.get('season') or {}).get('type'), temp=(h.get('season') or {}).get('year'),
                 neutral=c.get('neutralSite'), conf=c.get('conferenceCompetition'),
                 sede=dict(nom=v.get('fullName'), ciudad=(v.get('address') or {}).get('city'), estado=(v.get('address') or {}).get('state'),
                           id=v.get('id')), publico=gi.get('attendance'),
