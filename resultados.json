@@ -898,5 +898,37 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-14T21:09:04.076Z"
+ },
+ "I1|2026-12-14|Juventus|Monza": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "35'",
+    "l"
+   ],
+   [
+    "77'",
+    "v"
+   ],
+   [
+    "87'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401874783",
+  "nombres_espn": [
+   "Juventus",
+   "Monza"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-15T02:36:42.267Z"
  }
 }
