@@ -331,9 +331,16 @@ def vuelta():
                     estado='a tiempo' if mins is not None and mins <= MAXMIN else 'tarde')
         nuevos_v.append(fila)
         if cumple and mins is not None and mins <= MAXMIN:
-            L = lineas(e['id'], r['pc'])
+            try:
+                L = lineas(e['id'], r['pc'])
+            except Exception as ex:
+                L = {'pre': None, 'vivo': None, 'error': str(ex)[:200]}
+            try:
+                mk = mercados(r)
+            except Exception as ex:
+                mk = [{'error': str(ex)[:200]}]
             nuevos_p.append(dict(fila, regla='trío ≤10 % TL o faltas → Menos', local=r['eq'].get('home'), visitante=r['eq'].get('away'),
-                                 neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mercados(r)))
+                                 neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk))
     anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p)
     print(f'en juego sin ver {en_juego} · a punto {pronto} · evaluados {len(nuevos_v)} · picks nuevos {len(nuevos_p)}')
     # 3) liquidar
