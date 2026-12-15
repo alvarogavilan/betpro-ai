@@ -1215,19 +1215,6 @@
   },
   "fotos": 1
  },
- "I1|2026-12-14|Atalanta|Genoa": {
-  "div": "I1",
-  "inicio": "2026-12-14T17:30:00.000Z",
-  "local": "Atalanta",
-  "visitante": "Genoa",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45472874",
-   "local": "Atalanta",
-   "visitante": "Genoa"
-  },
-  "fotos": 1
- },
  "I1|2026-12-14|Juventus|Monza": {
   "div": "I1",
   "inicio": "2026-12-14T19:45:00.000Z",
@@ -1378,29 +1365,98 @@
   "cand": {},
   "fotos": 1
  },
- "SP2|2026-12-14|Eldense|Andorra": {
-  "div": "SP2",
-  "inicio": "2026-12-14T19:30:00.000Z",
-  "local": "Eldense",
-  "visitante": "Andorra",
+ "E2|2026-12-15|Barnsley|Milton Keynes Dons": {
+  "div": "E2",
+  "inicio": "2026-12-15T19:45:00.000Z",
+  "local": "Barnsley",
+  "visitante": "Milton Keynes Dons",
   "cand": {},
   "sm": {
-   "ev": "sm-45489334",
-   "local": "CD Eldense",
-   "visitante": "Andorra FC"
+   "ev": "sm-45496945",
+   "local": "Barnsley",
+   "visitante": "MK Dons"
   },
   "fotos": 1
  },
- "T1|2026-12-14|Gaziantep|Besiktas": {
-  "div": "T1",
-  "inicio": "2026-12-14T17:00:00.000Z",
-  "local": "Gaziantep",
-  "visitante": "Besiktas",
+ "E2|2026-12-15|Doncaster|Oxford": {
+  "div": "E2",
+  "inicio": "2026-12-15T19:45:00.000Z",
+  "local": "Doncaster",
+  "visitante": "Oxford",
   "cand": {},
   "sm": {
-   "ev": "sm-45474362",
-   "local": "Gaziantep",
-   "visitante": "Besiktas"
+   "ev": "sm-45497253",
+   "local": "Doncaster",
+   "visitante": "Oxford Utd"
+  },
+  "fotos": 1
+ },
+ "E2|2026-12-15|Peterboro|Notts County": {
+  "div": "E2",
+  "inicio": "2026-12-15T19:45:00.000Z",
+  "local": "Peterboro",
+  "visitante": "Notts County",
+  "cand": {
+   "A": {
+    "t": "2026-12-15T19:39:49Z",
+    "fd_modificado": "2026-12-15T12:50:23.000Z",
+    "fd_edad_h": 6.82,
+    "div": "E2",
+    "liga": "League One",
+    "fecha": "2026-12-15",
+    "hora_uk": "19:45",
+    "inicio": "2026-12-15T19:45:00.000Z",
+    "local": "Peterboro",
+    "visitante": "Notts County",
+    "sm_evento": "sm-45496948",
+    "sm_local": "Peterborough",
+    "sm_visitante": "Notts County",
+    "lado": "A",
+    "equipo": "Notts County",
+    "b365": 3,
+    "max": 3,
+    "avg": 2.89,
+    "bfe_fd": 3.1,
+    "lay": 2.74,
+    "vl": 402,
+    "back_sm": 2.66,
+    "lay_stake": 1.1029,
+    "riesgo_lay": 1.9191,
+    "ql": 0.0809,
+    "si_promo": 3.0809,
+    "candidato": true
+   }
+  },
+  "sm": {
+   "ev": "sm-45496948",
+   "local": "Peterborough",
+   "visitante": "Notts County"
+  },
+  "fotos": 1
+ },
+ "E3|2026-12-15|Colchester|Port Vale": {
+  "div": "E3",
+  "inicio": "2026-12-15T19:45:00.000Z",
+  "local": "Colchester",
+  "visitante": "Port Vale",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45497252",
+   "local": "Colchester",
+   "visitante": "Port Vale"
+  },
+  "fotos": 1
+ },
+ "G1|2026-12-16|Atromitos|AEK": {
+  "div": "G1",
+  "inicio": "2026-12-16T17:00:00.000Z",
+  "local": "Atromitos",
+  "visitante": "AEK",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45488963",
+   "local": "Atromitos Athens",
+   "visitante": "AEK Athens"
   },
   "fotos": 1
  }
