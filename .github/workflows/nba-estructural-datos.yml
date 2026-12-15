@@ -28,7 +28,7 @@ jobs:
           print('core',sum(1 for r in L if r.get('core'))); print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
           r=L[-1]; print(json.dumps(r.get('core'))[:4000])"; done
   completo:
-    if: github.event_name == 'push' || inputs.modo == 'completo'
+    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, 'solo:')) || inputs.modo == 'completo'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -45,3 +45,21 @@ jobs:
         run: python3 -I scripts/comite/nba_estructural/descarga_espn.py ${{ matrix.liga }} ${{ matrix.y }} nbaest__espn_${{ matrix.liga }}_${{ matrix.y }}.jsonl.gz
       - name: Subir
         run: gh release upload biblioteca-datos nbaest__espn_${{ matrix.liga }}_${{ matrix.y }}.jsonl.gz -R "${{ github.repository }}" --clobber
+  solo:
+    # relanzar temporadas sueltas: commit con «solo: nba 2016 ncaab 2019 …» en el mensaje
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'solo:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MSG: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y subir
+        run: |
+          set -- $(printf '%s' "$MSG" | grep -o 'solo:.*' | head -1 | sed 's/solo://')
+          while [ $# -ge 2 ]; do
+            f=nbaest__espn_$1_$2.jsonl.gz
+            timeout 3000 python3 -I scripts/comite/nba_estructural/descarga_espn.py $1 $2 $f && gh release upload biblioteca-datos $f -R "${{ github.repository }}" --clobber
+            shift 2
+          done

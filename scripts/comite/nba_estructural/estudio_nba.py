@@ -42,9 +42,22 @@ D = pd.concat([D, T], axis=1)
 nref = D.ofic_s.fillna('').str.split('|').apply(len)
 print(f'Partidos con trío arbitral: {(nref >= 3).mean() * 100:.1f}% · árbitros distintos: {D.ofic_s.fillna("").str.split("|").explode().nunique()}')
 
+
+def tabla_quintiles(nombre, pc):
+    """puntos − cierre y % de «más» por quintil del percentil del trío (todas las etapas juntas y solo el ciego)."""
+    print(f'\n{nombre}: quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego]')
+    for qi in range(5):
+        lo, hi = qi / 5, (qi + 1) / 5
+        cel = []
+        for mk in (np.ones(len(D), bool), et == 2):
+            mm = mk & ~np.isnan(pc) & (pc >= lo) & (pc < hi) & D.r_tot.notna().values
+            r = D.r_tot.values[mm]; w = (r[r != 0] > 0).mean() * 100 if (r != 0).sum() else np.nan
+            cel.append(f'{r.mean():+5.2f} pts · {w:4.1f}% · n{mm.sum():5d}')
+        print(f'   Q{qi + 1}: ' + ' | '.join(cel))
 C = Comite('NBA')
 # percentil de la tendencia del trío entre los 2.000 partidos anteriores (escala estable en el tiempo)
 PC = {c: percentil_previo(D[c].where(D.r_tot_nmin >= 15).values, D.fecha.values) for c in T.columns if not c.endswith('nmin')}
+tabla_quintiles('Trío por tiros libres (carrera)', PC['r_fta_car']); tabla_quintiles('Trío por puntos − cierre (carrera)', PC['r_tot_car'])
 print('\nDiagnóstico árbitros (correlaciones por etapa: tendencia del trío vs lo que pasa en el partido; nmin ≥ 15):')
 exp = (D.r_tot_nmin >= 15).values
 for s in ('car', 'rec'):
@@ -64,6 +77,9 @@ for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
             hi, lo = 1 - q, q
             C.var(f'A1 Trío arbitral → total ({mn}, {sn})', f'top {int(q * 100)}% → más', oc, base & (sc >= hi), et, EX)
             C.var(f'A1 Trío arbitral → total ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', uc, base & (sc <= lo), et, EX)
+            # aproximación a la línea disponible al publicarse el trío (9:00 ET): la de apertura (optimista)
+            C.var(f'A3 Trío arbitral → total a la APERTURA ({mn}, {sn})', f'top {int(q * 100)}% → más', oo, base & (sc >= 1 - q), et, EX)
+            C.var(f'A3 Trío arbitral → total a la APERTURA ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', uo, base & (sc <= q), et, EX)
     sc = PC[f'r_h_{s}']; base = exp & ~np.isnan(sc)
     for q in (0.10, 0.20):
         hi, lo = 1 - q, q

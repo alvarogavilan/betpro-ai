@@ -99,13 +99,29 @@ for s in ('car', 'rec'):
             cs.append(f'{np.corrcoef(D[f"{m}_{s}"][mm], D[y][mm])[0, 1]:+.3f} (n{mm.sum()})' if mm.sum() > 100 else '   —   ')
         print(f'   {m}_{s:3s} → {nom:18s}: ' + ' | '.join(cs))
 
+
+def tabla_quintiles(nombre, pc):
+    """puntos − cierre y % de «más» por quintil del percentil del trío (todas las etapas juntas y solo el ciego)."""
+    print(f'\n{nombre}: quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego]')
+    for qi in range(5):
+        lo, hi = qi / 5, (qi + 1) / 5
+        cel = []
+        for mk in (np.ones(len(D), bool), et == 2):
+            mm = mk & ~np.isnan(pc) & (pc >= lo) & (pc < hi) & D.r_tot.notna().values
+            r = D.r_tot.values[mm]; w = (r[r != 0] > 0).mean() * 100 if (r != 0).sum() else np.nan
+            cel.append(f'{r.mean():+5.2f} pts · {w:4.1f}% · n{mm.sum():5d}')
+        print(f'   Q{qi + 1}: ' + ' | '.join(cel))
 C = Comite('NCAAB')
+tabla_quintiles('Trío por tiros libres (carrera)', PC['r_fta_car']); tabla_quintiles('Trío por puntos − cierre (carrera)', PC['r_tot_car'])
 for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
     for m, mn in (('r_tot', 'puntos−cierre'), ('r_fta', 'tiros libres'), ('r_fou', 'faltas')):
         sc = PC[f'{m}_{s}']; base = exp & ~np.isnan(sc)
         for q in (0.10, 0.20, 0.33):
             C.var(f'A1 Trío arbitral → total ({mn}, {sn})', f'top {int(q * 100)}% → más', oc, base & (sc >= 1 - q), et, EX)
             C.var(f'A1 Trío arbitral → total ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', uc, base & (sc <= q), et, EX)
+            # aproximación a la línea disponible al publicarse el trío (9:00 ET): la de apertura (optimista)
+            C.var(f'A3 Trío arbitral → total a la APERTURA ({mn}, {sn})', f'top {int(q * 100)}% → más', oo, base & (sc >= 1 - q), et, EX)
+            C.var(f'A3 Trío arbitral → total a la APERTURA ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', uo, base & (sc <= q), et, EX)
     sc = PC[f'r_h_{s}']; base = exp & ~np.isnan(sc) & ~D.neutral.values
     for q in (0.10, 0.20):
         C.var(f'A2 Trío arbitral → hándicap (sesgo local, {sn})', f'top {int(q * 100)}% → local', hc, base & (sc >= 1 - q), et, EX)
