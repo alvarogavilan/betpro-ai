@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ksa.1-401900854",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T18:40:54.340Z",
+ "inicio": "2026-12-15T18:40:54.340Z",
+ "partido": "Al Ahli – Al Ettifaq",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900854",
+  "dia": "2026-12-15",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
