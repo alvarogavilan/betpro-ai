@@ -1,0 +1,70 @@
+# Registro EN PAPEL (sin dinero ni Telegram) de «NCAAB: trío arbitral en el 10 % de menos TL o faltas → Menos del total»
+# (comité estructural del 15/12/2026, scripts/comite/nba_estructural/). El trío solo se conoce al empezar: se apunta en
+# directo con ≤4 min jugados. Bucle de ~5,5 h (vuelta cada 5 min con partidos en juego, 10 min si no) solo entre las
+# 16 y las 06 UTC; se relanza solo y el cron es de respaldo. Datos en la rama ncaab-arbitros-papel.
+name: NCAAB árbitros → menos (papel)
+on:
+  schedule:
+    - cron: '23 16,20 * * *'
+    - cron: '23 0,4 * * *'
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'registro | evaluar | prueba (una vuelta sin guardar, a cualquier hora) | rehacer (recalcula el estado)', default: 'registro'}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ncaab-arbitros-papel
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      S: scripts/comite/nba_estructural/papel_ncaab_arbitros.py
+    steps:
+      - name: ¿Horario de partidos (16-06 UTC)?
+        id: hora
+        run: |
+          H=$(date -u +%H); H=$((10#$H))
+          if [ $H -ge 16 ] || [ $H -lt 6 ] || [ "${{ inputs.modo }}" = "evaluar" ] || [ "${{ inputs.modo }}" = "prueba" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "fuera de horario ($H UTC)"; fi
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.ok == '1'
+        with: { sparse-checkout: scripts/comite/nba_estructural }
+      - name: Traer la rama de datos
+        if: steps.hora.outputs.ok == '1'
+        run: |
+          git clone -q --depth 2 --branch ncaab-arbitros-papel "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b ncaab-arbitros-papel && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+          cd "$GITHUB_WORKSPACE/datos" && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
+      - name: Estado inicial de los árbitros (release nbaest__espn_ncaab_*)
+        if: steps.hora.outputs.ok == '1' && (inputs.modo == 'rehacer' || hashFiles('datos/estado.json.gz') == '')
+        run: |
+          mkdir -p rel && gh release download biblioteca-datos -R "${{ github.repository }}" -p 'nbaest__espn_ncaab_*.jsonl.gz' -D rel --clobber
+          python3 -I $S datos inicial rel
+      - name: Evaluar
+        if: steps.hora.outputs.ok == '1' && inputs.modo == 'evaluar'
+        run: python3 -I $S datos evaluar
+      - name: Prueba (una vuelta, sin guardar)
+        if: steps.hora.outputs.ok == '1' && inputs.modo == 'prueba'
+        run: |
+          python3 -I $S datos vuelta || echo "código $?"
+          ls -la datos; for f in datos/*.jsonl; do [ -f "$f" ] && { echo "== $f"; tail -3 "$f" | cut -c1-1500; }; done
+      - name: Bucle de registro
+        if: steps.hora.outputs.ok == '1' && inputs.modo != 'evaluar' && inputs.modo != 'prueba'
+        run: |
+          FIN=$(( $(date +%s) + 330*60 ))
+          guardar() { ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "papel NCAAB árbitros $(date -u +%FT%H:%M)")
+            for i in 1 2 3; do git push -q origin HEAD:ncaab-arbitros-papel && break; git pull -q --rebase origin ncaab-arbitros-papel || true; sleep 5; done ) || true; }
+          while :; do
+            T0=$(date +%s)
+            python3 -I $S datos vuelta && RC=0 || RC=$?
+            guardar
+            [ $RC -eq 4 ] && { echo "sin partidos NCAAB: fin"; break; }
+            H=$((10#$(date -u +%H))); if [ $H -ge 6 ] && [ $H -lt 16 ]; then echo "fuera de horario: fin"; break; fi
+            if [ $(date +%s) -ge $FIN ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/ncaab-arbitros-papel.yml/dispatches -f ref=main -f inputs[modo]=registro || true; break; fi
+            PASO=300; [ $RC -eq 3 ] && PASO=600
+            ESP=$(( PASO - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP || true
+          done
+          python3 -I $S datos evaluar || true
