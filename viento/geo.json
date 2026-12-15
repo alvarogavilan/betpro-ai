@@ -1,0 +1,194 @@
+{
+"Ponte Vedra Beach|FL|USA": {
+"lat": 30.23969,
+"lon": -81.38564,
+"nom": "Ponte Vedra Beach",
+"admin1": "Florida",
+"pais": "United States",
+"punt": 5.0
+},
+"New Providence||Bahamas": {
+"lat": 25.03042,
+"lon": -77.40431,
+"nom": "New Providence",
+"admin1": "New Providence",
+"pais": "Bahamas",
+"punt": 2.0
+},
+"Saint Simons Island|GA|USA": {
+"lat": 31.15051,
+"lon": -81.36954,
+"nom": "Saint Simons Island",
+"admin1": "Georgia",
+"pais": "United States",
+"punt": 5.0
+},
+"Austin|TX|USA": {
+"lat": 30.26715,
+"lon": -97.74306,
+"nom": "Austin",
+"admin1": "Texas",
+"pais": "United States",
+"punt": 5.1
+},
+"Cabo San Lucas||Mexico": {
+"lat": 22.89088,
+"lon": -109.91238,
+"nom": "Cabo San Lucas",
+"admin1": "Baja California Sur",
+"pais": "Mexico",
+"punt": 2.02
+},
+"Nuevo Vallarta||Mexico": {
+"lat": 20.70169,
+"lon": -105.29417,
+"nom": "Nuevo Vallarta",
+"admin1": "Nayarit",
+"pais": "Mexico",
+"punt": 2.0
+},
+"Southampton Parish||Bermuda": {
+"lat": 32.25164,
+"lon": -64.85474,
+"nom": "Southampton Parish",
+"admin1": "Southampton Parish",
+"pais": null,
+"punt": 0.0
+},
+"Yokohama||Japan": {
+"lat": 35.43333,
+"lon": 139.65,
+"nom": "Yokohama",
+"admin1": "Kanagawa",
+"pais": "Japan",
+"punt": 2.1
+},
+"Ivins|UT|USA": {
+"lat": 37.16859,
+"lon": -113.67941,
+"nom": "Ivins",
+"admin1": "Utah",
+"pais": "United States",
+"punt": 5.0
+},
+"Asheville|NC|USA": {
+"lat": 35.60095,
+"lon": -82.55402,
+"nom": "Asheville",
+"admin1": "North Carolina",
+"pais": "United States",
+"punt": 5.01
+},
+"Atlanta|GA|USA": {
+"lat": 33.749,
+"lon": -84.38798,
+"nom": "Atlanta",
+"admin1": "Georgia",
+"pais": "United States",
+"punt": 5.05
+},
+"St. Louis|MO|USA": {
+"lat": 38.62727,
+"lon": -90.19789,
+"nom": "St Louis",
+"admin1": "Missouri",
+"pais": "United States",
+"punt": 5.03
+},
+"Memphis|TN|USA": {
+"lat": 35.14953,
+"lon": -90.04898,
+"nom": "Memphis",
+"admin1": "Tennessee",
+"pais": "United States",
+"punt": 5.06
+},
+"Greensboro|NC|USA": {
+"lat": 36.07264,
+"lon": -79.79198,
+"nom": "Greensboro",
+"admin1": "North Carolina",
+"pais": "United States",
+"punt": 5.03
+},
+"Detroit|MI|USA": {
+"lat": 42.33143,
+"lon": -83.04575,
+"nom": "Detroit",
+"admin1": "Michigan",
+"pais": "United States",
+"punt": 5.06
+},
+"Blaine|MN|USA": {
+"lat": 45.1608,
+"lon": -93.23495,
+"nom": "Blaine",
+"admin1": "Minnesota",
+"pais": "United States",
+"punt": 5.01
+},
+"Punta Cana||Dominican Republic": {
+"lat": 18.58182,
+"lon": -68.40431,
+"nom": "Punta Cana",
+"admin1": "La Altagracia Province",
+"pais": "Dominican Republic",
+"punt": 2.01
+},
+"Southport||England": {
+"lat": 53.64581,
+"lon": -3.01008,
+"nom": "Southport",
+"admin1": "England",
+"pais": "United Kingdom",
+"punt": 2.01
+},
+"Louisville|KY|USA": {
+"lat": 38.25424,
+"lon": -85.75941,
+"nom": "Louisville",
+"admin1": "Kentucky",
+"pais": "United States",
+"punt": 5.06
+},
+"North Berwick||Scotland": {
+"lat": 56.05825,
+"lon": -2.7229,
+"nom": "North Berwick",
+"admin1": "Scotland",
+"pais": "United Kingdom",
+"punt": 2.0
+},
+"Silvis|IL|USA": {
+"lat": 41.51226,
+"lon": -90.41513,
+"nom": "Silvis",
+"admin1": "Illinois",
+"pais": "United States",
+"punt": 5.0
+},
+"Cromwell|CT|USA": {
+"lat": 41.5951,
+"lon": -72.64537,
+"nom": "Cromwell",
+"admin1": "Connecticut",
+"pais": "United States",
+"punt": 5.0
+},
+"Southampton|NY|USA": {
+"lat": 40.88427,
+"lon": -72.38953,
+"nom": "Southampton",
+"admin1": "New York",
+"pais": "United States",
+"punt": 5.0
+},
+"Caledon|ON|Canada": {
+"lat": 43.86544,
+"lon": -79.99322,
+"nom": "Caledon",
+"admin1": "Ontario",
+"pais": "Canada",
+"punt": 2.01
+}
+}
