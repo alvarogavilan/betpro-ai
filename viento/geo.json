@@ -822,5 +822,45 @@
 "admin1": "Mpumalanga",
 "pais": "South Africa",
 "punt": 2.0
+},
+"Andalucia||Spain": {
+"lat": 4.16983,
+"lon": -76.16716,
+"nom": "Andaluc\u00eda",
+"admin1": "Valle del Cauca Department",
+"pais": "Colombia",
+"punt": 0.0
+},
+"Newcastle||Northern Ireland": {
+"lat": 54.21804,
+"lon": -5.88979,
+"nom": "Newcastle",
+"admin1": "Northern Ireland",
+"pais": "United Kingdom",
+"punt": 2.0
+},
+"Aarhus||Denmark": {
+"lat": 56.15674,
+"lon": 10.21076,
+"nom": "Aarhus",
+"admin1": "Central Jutland",
+"pais": "Denmark",
+"punt": 2.03
+},
+"Prague||Czechia": {
+"lat": 50.08804,
+"lon": 14.42076,
+"nom": "Prague",
+"admin1": "Prague",
+"pais": "Czechia",
+"punt": 2.1
+},
+"Ravenna||Italy": {
+"lat": 44.41344,
+"lon": 12.20121,
+"nom": "Ravenna",
+"admin1": "Emilia-Romagna",
+"pais": "Italy",
+"punt": 2.01
 }
 }
