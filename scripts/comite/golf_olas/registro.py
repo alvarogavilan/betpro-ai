@@ -25,6 +25,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 AHORA = time.time()
+PRUEBA = False   # 'prueba': también el torneo de la semana pasada (comprobar olas y previsión), sin guardar papel
 SERIES_R1 = {'KXPGAR1LEAD', 'KXPGAR1TOP5', 'KXPGAR1TOP10', 'KXPGAR1TOP20', 'KXDPWORLDTOURR1LEAD'}
 SERIES_TORNEO = {'KXPGATOUR', 'KXPGATOP5', 'KXPGATOP10', 'KXPGATOP20', 'KXPGATOP40', 'KXPGAMAKECUT', 'KXPGAR2LEAD',
                  'KXPGAR2TOP5', 'KXPGAR2TOP10', 'KXDPWORLDTOUR', 'KXDPWTTOP5', 'KXDPWTTOP10', 'KXDPWTTOP20',
@@ -114,7 +115,7 @@ def salidas(tour, ev, pid):
 def prevision(geo):
     d = http('https://api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode(
         {'latitude': geo['lat'], 'longitude': geo['lon'], 'hourly': 'wind_speed_10m,wind_gusts_10m',
-         'wind_speed_unit': 'mph', 'timezone': 'GMT', 'forecast_days': 7, 'past_days': 1}))
+         'wind_speed_unit': 'mph', 'timezone': 'GMT', 'forecast_days': 7, 'past_days': 10}))
     h = (d or {}).get('hourly')
     if not h:
         return None
@@ -130,7 +131,7 @@ def torneos(DIR, cache):
             t0 = ts(e.get('date')) or 0
             st = ((e.get('status') or {}).get('type') or {}).get('state')
             per = (e.get('status') or {}).get('period') or 0
-            if st == 'post' or t0 - AHORA > 4 * 86400 or (st == 'in' and per > 2):
+            if (st == 'post' or t0 - AHORA > 4 * 86400 or (st == 'in' and per > 2)) and not (PRUEBA and t0 > AHORA - 9 * 86400):
                 continue
             core = http(f'https://sports.core.api.espn.com/v2/sports/golf/leagues/{tour}/events/{e["id"]}') or {}
             cursos = {str(c.get('id')): c for c in core.get('courses') or []}
@@ -337,6 +338,17 @@ def foto(DIR):
 
 
 def main(DIR, extra):
+    global PRUEBA
+    if extra == 'prueba':
+        PRUEBA = True
+        DIR = os.path.join(DIR, 'prueba_registro')
+        os.makedirs(os.path.join(DIR, 'registro'), exist_ok=True)
+        foto(DIR)
+        return
+    main2(DIR, extra)
+
+
+def main2(DIR, extra):
     """Semana de torneo: foto cada hora durante ~5 h y se relanza sola; si no hay torneo cerca, una foto y termina."""
     global AHORA
     t_ini = time.time()
