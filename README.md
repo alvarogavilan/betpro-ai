@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 20:46 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 20:57 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 110 | 53 | 56 | 14550 € | +1093,50 € | 7,5 % |
-| directo | 100 | 51 | 48 | 13800 € | +1563,00 € | 11,3 % |
+| **Total** | 111 | 54 | 56 | 14700 € | +1276,50 € | 8,7 % |
+| directo | 101 | 52 | 48 | 13950 € | +1746,00 € | 12,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 110 | 53 | 56 | 14550 € | +1093,50 € | 7,5 % |
+| 2026-12 | 111 | 54 | 56 | 14700 € | +1276,50 € | 8,7 % |
 
 ## Picks
 
@@ -19,7 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | directo_lab | Bologna – Palermo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | FC Cartagena – Sevilla | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-15 | directo | Real Zaragoza – Barcelona | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,22 | 150 € | ⏳  |  |
+| 2026-12-15 | directo | Real Zaragoza – Barcelona | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,22 | 150 € | ✅ 0-3 al descanso | +183,00 € |
 | 2026-12-15 | directo_lab | Real Bedford – Kettering Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Dunfermline Athletic – Greenock Morton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Cray Wanderers – Leatherhead | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -32,10 +32,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Olympic El Qanah FC – Al-Ittihad Alexandria | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Zamora CF – Real Betis | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Chippa United – AmaZulu | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Durban City – Marumo Gallants | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Chippa United – AmaZulu | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
+| 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-15 | directo_lab | Durban City – Marumo Gallants | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-15 | directo_lab | Concordia Chiajna – Steaua Bucuresti | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Al Ahli – Al Ettifaq | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Zamora CF – Real Betis | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
