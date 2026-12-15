@@ -1,0 +1,73 @@
+====================================================================================================
+GOLF · OLAS DE SALIDA Y VIENTO — comité
+====================================================================================================
+Rondas (torneo×ronda 1-2) con dos olas: 333 · torneos 169 · PGA 185 / DP World 148 · 2023-01-12 → 2026-12-10
+Jugador-ronda en olas: 47189
+
+Sesgo general mañana − tarde (sin mirar el viento): -0.197 golpes (ee 0.047, z -4.17); negativo = la mañana puntúa mejor.
+
+----------------------------------------------------------------------------------------------------
+1. EFECTO FÍSICO con el viento real (ERA5, todas las rondas)
+----------------------------------------------------------------------------------------------------
+viento medio: n=333 rondas · pendiente +0.1602 golpes por mph de diferencia (ee 0.0162, z +9.88) · constante (sesgo mañana) -0.058
+  |Δviento medio| ≥ 0 mph                        n=  333  coste=+0.309 golpes  ee=0.045  z=+6.83
+  |Δviento medio| ≥ 2 mph                        n=  140  coste=+0.581 golpes  ee=0.069  z=+8.38
+  |Δviento medio| ≥ 3 mph                        n=   78  coste=+0.675 golpes  ee=0.098  z=+6.86
+  |Δviento medio| ≥ 4 mph                        n=   45  coste=+0.870 golpes  ee=0.131  z=+6.66
+  |Δviento medio| ≥ 5 mph                        n=   23  coste=+1.066 golpes  ee=0.176  z=+6.05
+  |Δviento medio| ≥ 6 mph                        n=    9  coste=+1.421 golpes  ee=0.274  z=+5.18
+  |Δviento medio| ≥ 8 mph                        n=1
+rachas: n=333 rondas · pendiente +0.0874 golpes por mph de diferencia (ee 0.0091, z +9.63) · constante (sesgo mañana) +0.032
+  |Δrachas| ≥ 0 mph                              n=  333  coste=+0.327 golpes  ee=0.045  z=+7.28
+  |Δrachas| ≥ 2 mph                              n=  248  coste=+0.393 golpes  ee=0.053  z=+7.43
+  |Δrachas| ≥ 3 mph                              n=  199  coste=+0.440 golpes  ee=0.059  z=+7.48
+  |Δrachas| ≥ 4 mph                              n=  154  coste=+0.502 golpes  ee=0.070  z=+7.12
+  |Δrachas| ≥ 5 mph                              n=  121  coste=+0.606 golpes  ee=0.078  z=+7.77
+  |Δrachas| ≥ 6 mph                              n=   87  coste=+0.689 golpes  ee=0.096  z=+7.18
+  |Δrachas| ≥ 8 mph                              n=   43  coste=+0.823 golpes  ee=0.140  z=+5.89
+
+Tramos de diferencia de viento (ERA5, media) y coste por ronda:
+  0–1 mph                                        n=  102  coste=+0.033 golpes  ee=0.071  z=+0.46
+  1–2 mph                                        n=   91  coste=+0.201 golpes  ee=0.087  z=+2.30
+  2–3 mph                                        n=   62  coste=+0.464 golpes  ee=0.095  z=+4.88
+  3–4 mph                                        n=   33  coste=+0.408 golpes  ee=0.138  z=+2.95
+  4–6 mph                                        n=   36  coste=+0.733 golpes  ee=0.141  z=+5.20
+  6–99 mph                                       n=    9  coste=+1.421 golpes  ee=0.274  z=+5.18
+
+----------------------------------------------------------------------------------------------------
+2. PROTOCOLO con la PREVISIÓN (ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 %, por fecha de torneo)
+----------------------------------------------------------------------------------------------------
+previsión 2 días antes, viento: 315 rondas (2024-02-08→2026-12-10) · entreno 159 · elegir 79 · ciego 77
+   umbral 2 mph   ENTRENO n= 77 +0.46 (z +4.3)   ELEGIR n= 32 +0.55 (z +3.2)
+   umbral 3 mph   ENTRENO n= 45 +0.54 (z +3.6)   ELEGIR n= 19 +0.57 (z +2.3)
+   umbral 4 mph   ENTRENO n= 27 +0.66 (z +3.0)   ELEGIR n= 10 +0.70 (z +1.9)
+   umbral 5 mph   ENTRENO n= 16 +0.57 (z +1.7)   ELEGIR n=  7 +0.58 (z +1.1)
+previsión 2 días antes, rachas: 302 rondas (2024-02-08→2026-12-10) · entreno 152 · elegir 75 · ciego 75
+   umbral 2 mph   ENTRENO n=116 +0.41 (z +5.1)   ELEGIR n= 50 +0.23 (z +1.6)
+   umbral 3 mph   ENTRENO n= 87 +0.45 (z +4.6)   ELEGIR n= 39 +0.28 (z +1.7)
+   umbral 4 mph   ENTRENO n= 65 +0.56 (z +5.8)   ELEGIR n= 32 +0.23 (z +1.2)
+   umbral 5 mph   ENTRENO n= 46 +0.56 (z +4.9)   ELEGIR n= 20 +0.30 (z +1.3)
+previsión 1 día antes, viento: 315 rondas (2024-02-08→2026-12-10) · entreno 159 · elegir 79 · ciego 77
+   umbral 2 mph   ENTRENO n= 77 +0.48 (z +4.6)   ELEGIR n= 40 +0.58 (z +3.7)
+   umbral 3 mph   ENTRENO n= 46 +0.55 (z +3.5)   ELEGIR n= 23 +0.60 (z +2.8)
+   umbral 4 mph   ENTRENO n= 32 +0.52 (z +2.5)   ELEGIR n=  9 +0.70 (z +1.6)
+   umbral 5 mph   ENTRENO n= 17 +0.43 (z +1.2)   ELEGIR n=  7 +0.59 (z +1.1)
+previsión 1 día antes, rachas: 313 rondas (2024-02-08→2026-12-10) · entreno 157 · elegir 79 · ciego 77
+   umbral 2 mph   ENTRENO n=115 +0.34 (z +4.4)   ELEGIR n= 54 +0.25 (z +2.0)
+   umbral 3 mph   ENTRENO n= 94 +0.38 (z +4.3)   ELEGIR n= 38 +0.34 (z +2.4)
+   umbral 4 mph   ENTRENO n= 67 +0.44 (z +3.9)   ELEGIR n= 31 +0.40 (z +2.4)
+   umbral 5 mph   ENTRENO n= 48 +0.55 (z +3.9)   ELEGIR n= 27 +0.36 (z +2.0)
+
+Variantes probadas: 16 (fuente × umbral). Aprobadas (z ≥ 2 en ENTRENO y en ELEGIR, n ≥ 8 en ELEGIR): 7 · esperadas por azar ≈ 0.01 (si no hubiera efecto)
+ELEGIDA (máximo z en ELEGIR): previsión 1 día antes, viento, umbral 2 mph
+CIEGO: n=33 rondas · coste +0.554 golpes por jugador (ee 0.139) · z +3.98 · p≈0.0000
+(Solo informativo, no se usa para elegir) CIEGO de las demás aprobadas: previsión 2 días antes, viento ≥2: n 31 +0.46 z +3.0 · previsión 2 días antes, viento ≥3: n 13 +0.62 z +3.0 · previsión 1 día antes, viento ≥3: n 18 +0.76 z +3.5 · previsión 1 día antes, rachas ≥2: n 47 +0.38 z +3.4 · previsión 1 día antes, rachas ≥3: n 35 +0.55 z +4.0 · previsión 1 día antes, rachas ≥4: n 30 +0.62 z +4.6
+
+----------------------------------------------------------------------------------------------------
+3. ¿Cuánto mueve las probabilidades? (empírico; ola tranquila = la de menos viento PREVISTO)
+----------------------------------------------------------------------------------------------------
+R1 top-1 : 73 rondas · ola tranquila esperado por su peso 36.7, real 46.2 → ×1.26 (z +2.23)
+R1 top-5 : 73 rondas · ola tranquila esperado por su peso 183.7, real 218.9 → ×1.19 (z +3.70)
+R1 top-10: 73 rondas · ola tranquila esperado por su peso 367.3, real 430.2 → ×1.17 (z +4.67)
+R1 top-20: 73 rondas · ola tranquila esperado por su peso 734.6, real 853.1 → ×1.16 (z +6.21)
+Pasar el corte (36 hoyos, |Δw36| ≥ 2): 62 torneos · grupo tranquilo 52.4% (n 4477) vs ventoso 48.4% (n 4427) · diferencia +4.0% (z +3.77)

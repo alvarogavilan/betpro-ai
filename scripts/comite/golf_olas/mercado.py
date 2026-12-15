@@ -279,3 +279,13 @@ for fam in ('R1', 'R2_36h', 'TORNEO'):
             g_si = [(x['r'] - x['p'] - 0.07 * x['p'] * (100 - x['p']) / 100) / x['p'] for x in cc]
             print(f'      {nom} (corte {corte}): NO a la ventosa n={len(g_no)} ROI {sum(g_no)/max(1,len(g_no)):+.1%} · '
                   f'SÍ a la tranquila n={len(g_si)} ROI {sum(g_si)/max(1,len(g_si)):+.1%}')
+
+print('\nSOLO POLYMARKET (operaciones reales data-api v2):')
+P = [x for x in filas if x.get('fuente') == 'poly']
+for fam in ('R1', 'TORNEO'):
+    xs = [x for x in P if x['fam'] == fam]
+    con = [x for x in xs if x['d'] is not None and abs(x['d']) >= THR]
+    print(f'{fam}: {len(xs)} mercados · torneos {len(set(x["ev"] for x in xs))}')
+    resumen(xs, 'todos')
+    resumen([x for x in con if x['ola1'] == ('T' if x['d'] > 0 else 'M')], f'ola tranquila (|Δ| ≥ {THR})')
+    resumen([x for x in con if x['ola1'] != ('T' if x['d'] > 0 else 'M')], f'ola ventosa (|Δ| ≥ {THR})')
