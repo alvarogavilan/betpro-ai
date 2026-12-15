@@ -1,0 +1,132 @@
+SBR NHL: 19155 partidos 2007-09-29 … 2022-11-27
+porteros titulares: 50102 (equipo-partido) · 20072008…20262027
+porteros casados: 0.99
+cortes: entreno < 2015-02-19 ≤ elegir < 2018-11-23 ≤ ciego
+ROI de referencia (cierre): local -0.0411 · visitante -0.0253 · más -0.041 · menos -0.0355
+
+=== NHL físico (cierre SBR): 5 familias, 94 variantes (93 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~2.4) · aprueban 0 (azar ~0.12) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+         familia                                                                  variante    n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c   z_c  aprueba
+N2 b2b con viaje        local en b2b con viaje (cualquier rival) · dinero rival (apertura) 1575  0.007  987 -0.029 -0.848  318  0.040  0.673  270  0.098 1.391    False
+N2 b2b con viaje local en b2b con viaje, rival descansado (≥2 d) · dinero rival (apertura)  755  0.054  451  0.050  0.991  169  0.009  0.112  135  0.122 1.225    False
+         N3 huso                      visitante viaja ≥3 h al ESTE · dinero rival (cierre)  911 -0.004  381 -0.040 -0.806  257 -0.006 -0.099  273  0.050 0.950    False
+         N3 huso                     visitante viaja ≥3 h al OESTE · dinero rival (cierre)  915  0.001  393 -0.016 -0.387  258 -0.033 -0.607  264  0.058 0.914    False
+N2 b2b con viaje                     local en b2b con viaje, rival descansado (≥2 d) · más  706 -0.044  419 -0.074 -1.534  158 -0.062 -0.799  129  0.075 0.898    False
+N2 b2b con viaje          local en b2b con viaje (cualquier rival) · dinero rival (cierre) 1575 -0.011  987 -0.041 -1.188  318  0.023  0.384  270  0.055 0.882    False
+N2 b2b con viaje                            local en b2b con viaje (cualquier rival) · más 1455 -0.038  909 -0.048 -1.484  286 -0.086 -1.485  260  0.049 0.821    False
+N2 b2b con viaje   local en b2b con viaje, rival descansado (≥2 d) · dinero rival (cierre)  755  0.021  451  0.022  0.448  169 -0.020 -0.263  135  0.067 0.798    False
+N2 b2b con viaje                 visitante b2b con viaje y portero suplente · dinero rival 1222 -0.021  585 -0.031 -0.874  370 -0.054 -1.203  267  0.045 0.777    False
+         N3 huso                                      visitante viaja ≥2 h al ESTE · menos 2261 -0.006 1020 -0.003 -0.089  593 -0.047 -1.199  648  0.028 0.740    False
+
+Todas las variantes:
+            familia                                                                       variante    n    roi  n_e  roi_e  n_l  roi_l  n_c  roi_c    z_c  pasa  aprueba
+N1 portero suplente                       suplente local, rival con su nº1 · dinero rival (cierre) 2376 -0.025 1141 -0.004  612 -0.073  623 -0.017 -0.381 False    False
+N1 portero suplente                     suplente local, rival con su nº1 · dinero rival (apertura) 2376 -0.012 1141  0.008  612 -0.050  623 -0.011 -0.245 False    False
+N1 portero suplente                                         suplente local, rival con su nº1 · más 2201 -0.057 1047 -0.061  557 -0.057  597 -0.051 -1.294 False    False
+N1 portero suplente                                       suplente local, rival con su nº1 · menos 2201 -0.026 1047 -0.021  557 -0.034  597 -0.028 -0.719 False    False
+N1 portero suplente                      suplente local no en back-to-back · dinero rival (cierre) 1832 -0.044  821  0.011  517 -0.127  494 -0.048 -0.978 False    False
+N1 portero suplente                    suplente local no en back-to-back · dinero rival (apertura) 1832 -0.036  821  0.018  517 -0.109  494 -0.048 -0.970 False    False
+N1 portero suplente                                        suplente local no en back-to-back · más 1692 -0.036  755 -0.026  468 -0.030  469 -0.059 -1.339 False    False
+N1 portero suplente                                      suplente local no en back-to-back · menos 1692 -0.048  755 -0.054  468 -0.067  469 -0.018 -0.407 False    False
+N1 portero suplente                             suplente local y su equipo favorito · dinero rival 1556 -0.038  757 -0.009  402 -0.076  397 -0.054 -0.876 False    False
+N1 portero suplente                      portero con <25 % de titularidades (local) · dinero rival 1218 -0.041  605 -0.031  333 -0.081  280 -0.016 -0.255 False    False
+N1 portero suplente                   suplente visitante, rival con su nº1 · dinero rival (cierre) 3503 -0.022 1694 -0.005  919 -0.047  890 -0.028 -0.864 False    False
+N1 portero suplente                 suplente visitante, rival con su nº1 · dinero rival (apertura) 3502 -0.009 1694  0.006  919 -0.028  889 -0.019 -0.575 False    False
+N1 portero suplente                                     suplente visitante, rival con su nº1 · más 3241 -0.036 1558 -0.038  824 -0.015  859 -0.054 -1.659 False    False
+N1 portero suplente                                   suplente visitante, rival con su nº1 · menos 3241 -0.049 1558 -0.042  824 -0.074  859 -0.036 -1.097 False    False
+N1 portero suplente                  suplente visitante no en back-to-back · dinero rival (cierre) 2146 -0.025  982 -0.009  561 -0.017  603 -0.057 -1.455 False    False
+N1 portero suplente                suplente visitante no en back-to-back · dinero rival (apertura) 2145 -0.019  982 -0.006  561 -0.000  602 -0.059 -1.500 False    False
+N1 portero suplente                                    suplente visitante no en back-to-back · más 1983 -0.038  899 -0.056  504  0.033  580 -0.074 -1.855 False    False
+N1 portero suplente                                  suplente visitante no en back-to-back · menos 1983 -0.048  899 -0.025  504 -0.127  580 -0.016 -0.390 False    False
+N1 portero suplente                         suplente visitante y su equipo favorito · dinero rival  877 -0.019  353  0.042  203 -0.083  321 -0.045 -0.658 False    False
+N1 portero suplente                  portero con <25 % de titularidades (visitante) · dinero rival 1958 -0.054  993 -0.054  520 -0.090  445 -0.012 -0.274 False    False
+   N2 b2b con viaje        local en b2b con viaje, rival descansado (≥2 d) · dinero rival (cierre)  755  0.021  451  0.022  169 -0.020  135  0.067  0.798 False    False
+   N2 b2b con viaje      local en b2b con viaje, rival descansado (≥2 d) · dinero rival (apertura)  755  0.054  451  0.050  169  0.009  135  0.122  1.225 False    False
+   N2 b2b con viaje                          local en b2b con viaje, rival descansado (≥2 d) · más  706 -0.044  419 -0.074  158 -0.062  129  0.075  0.898 False    False
+   N2 b2b con viaje                        local en b2b con viaje, rival descansado (≥2 d) · menos  706 -0.036  419 -0.006  158 -0.006  129 -0.170 -2.029 False    False
+   N2 b2b con viaje               local en b2b con viaje (cualquier rival) · dinero rival (cierre) 1575 -0.011  987 -0.041  318  0.023  270  0.055  0.882 False    False
+   N2 b2b con viaje             local en b2b con viaje (cualquier rival) · dinero rival (apertura) 1575  0.007  987 -0.029  318  0.040  270  0.098  1.391 False    False
+   N2 b2b con viaje                                 local en b2b con viaje (cualquier rival) · más 1455 -0.038  909 -0.048  286 -0.086  260  0.049  0.821 False    False
+   N2 b2b con viaje                               local en b2b con viaje (cualquier rival) · menos 1455 -0.044  909 -0.035  286  0.008  260 -0.135 -2.263 False    False
+   N2 b2b con viaje                          local b2b con viaje y portero suplente · dinero rival  242  0.079  136  0.064   57  0.178   49  0.008  0.060 False    False
+   N2 b2b con viaje    visitante en b2b con viaje, rival descansado (≥2 d) · dinero rival (cierre) 3256 -0.020 1719 -0.034  859 -0.018  678  0.009  0.260 False    False
+   N2 b2b con viaje  visitante en b2b con viaje, rival descansado (≥2 d) · dinero rival (apertura) 3256 -0.005 1719 -0.014  859 -0.004  678  0.017  0.489 False    False
+   N2 b2b con viaje                      visitante en b2b con viaje, rival descansado (≥2 d) · más 3033 -0.042 1598 -0.034  784 -0.066  651 -0.032 -0.849 False    False
+   N2 b2b con viaje                    visitante en b2b con viaje, rival descansado (≥2 d) · menos 3033 -0.039 1598 -0.048  784 -0.009  651 -0.055 -1.456 False    False
+   N2 b2b con viaje           visitante en b2b con viaje (cualquier rival) · dinero rival (cierre) 4482 -0.032 2541 -0.031 1067 -0.042  874 -0.024 -0.769 False    False
+   N2 b2b con viaje         visitante en b2b con viaje (cualquier rival) · dinero rival (apertura) 4482 -0.021 2541 -0.016 1067 -0.031  874 -0.021 -0.683 False    False
+   N2 b2b con viaje                             visitante en b2b con viaje (cualquier rival) · más 4145 -0.049 2339 -0.048  965 -0.080  841 -0.015 -0.468 False    False
+   N2 b2b con viaje                           visitante en b2b con viaje (cualquier rival) · menos 4145 -0.034 2339 -0.037  965  0.002  841 -0.069 -2.093 False    False
+   N2 b2b con viaje visitante b2b con viaje y cambio de huso ≥1 h, rival descansado · dinero rival  791 -0.052  464 -0.032  194 -0.098  133 -0.053 -0.690 False    False
+   N2 b2b con viaje                      visitante b2b con viaje y portero suplente · dinero rival 1222 -0.021  585 -0.031  370 -0.054  267  0.045  0.777 False    False
+   N2 b2b con viaje                                         los dos en b2b · dinero rival (cierre) 1266 -0.037  756 -0.005  211 -0.142  299 -0.046 -0.808 False    False
+   N2 b2b con viaje                                       los dos en b2b · dinero rival (apertura) 1266 -0.034  756 -0.002  211 -0.139  299 -0.040 -0.661 False    False
+   N2 b2b con viaje                                                           los dos en b2b · más 1157 -0.064  684 -0.069  183 -0.138  290 -0.007 -0.120 False    False
+   N2 b2b con viaje                                                         los dos en b2b · menos 1157 -0.022  684 -0.022  183  0.052  290 -0.071 -1.243 False    False
+            N3 huso                           visitante viaja ≥2 h al ESTE · dinero rival (cierre) 2447 -0.025 1115 -0.042  657 -0.013  675 -0.008 -0.231 False    False
+            N3 huso                         visitante viaja ≥2 h al ESTE · dinero rival (apertura) 2447 -0.033 1115 -0.049  657 -0.019  675 -0.022 -0.662 False    False
+            N3 huso                                             visitante viaja ≥2 h al ESTE · más 2261 -0.079 1020 -0.078  593 -0.037  648 -0.117 -3.115 False    False
+            N3 huso                                           visitante viaja ≥2 h al ESTE · menos 2261 -0.006 1020 -0.003  593 -0.047  648  0.028  0.740 False    False
+            N3 huso                          visitante viaja ≥2 h al OESTE · dinero rival (cierre) 2427 -0.031 1128 -0.018  641 -0.048  658 -0.038 -0.994 False    False
+            N3 huso                        visitante viaja ≥2 h al OESTE · dinero rival (apertura) 2427 -0.037 1128 -0.018  641 -0.053  658 -0.056 -1.509 False    False
+            N3 huso                                            visitante viaja ≥2 h al OESTE · más 2252 -0.017 1043  0.006  583  0.005  626 -0.076 -1.980 False    False
+            N3 huso                                          visitante viaja ≥2 h al OESTE · menos 2252 -0.065 1043 -0.086  583 -0.087  626 -0.008 -0.203 False    False
+            N3 huso            visitante cambia ≥2 h desde su último partido (≤2 d) · dinero local  970 -0.032  569 -0.003  180 -0.097  221 -0.054 -0.862 False    False
+            N3 huso                                    visitante ≥2 h al este y b2b · dinero local  556 -0.020  277 -0.037  142 -0.020  137  0.017  0.228 False    False
+            N3 huso                           visitante viaja ≥3 h al ESTE · dinero rival (cierre)  911 -0.004  381 -0.040  257 -0.006  273  0.050  0.950 False    False
+            N3 huso                         visitante viaja ≥3 h al ESTE · dinero rival (apertura)  911 -0.015  381 -0.052  257 -0.014  273  0.035  0.678 False    False
+            N3 huso                                             visitante viaja ≥3 h al ESTE · más  835 -0.089  344 -0.113  227 -0.058  264 -0.085 -1.447 False    False
+            N3 huso                                           visitante viaja ≥3 h al ESTE · menos  835  0.004  344  0.036  227 -0.032  264 -0.007 -0.124 False    False
+            N3 huso                          visitante viaja ≥3 h al OESTE · dinero rival (cierre)  915  0.001  393 -0.016  258 -0.033  264  0.058  0.914 False    False
+            N3 huso                        visitante viaja ≥3 h al OESTE · dinero rival (apertura)  915 -0.005  393 -0.009  258 -0.037  264  0.032  0.518 False    False
+            N3 huso                                            visitante viaja ≥3 h al OESTE · más  846 -0.073  363 -0.054  234 -0.068  249 -0.105 -1.727 False    False
+            N3 huso                                          visitante viaja ≥3 h al OESTE · menos  846 -0.005  363 -0.026  234 -0.004  249  0.026  0.421 False    False
+            N3 huso            visitante cambia ≥3 h desde su último partido (≤2 d) · dinero local  220 -0.074  152 -0.036   21 -0.300   47 -0.095 -0.653 False    False
+            N3 huso                                    visitante ≥3 h al este y b2b · dinero local  212  0.026   95  0.068   54 -0.065   63  0.040  0.390 False    False
+         N4 altitud                                  en Denver (visitante) · dinero rival (cierre)  620 -0.019  312 -0.040  145 -0.025  163  0.025  0.422 False    False
+         N4 altitud                                en Denver (visitante) · dinero rival (apertura)  620 -0.026  312 -0.049  145 -0.028  163  0.021  0.357 False    False
+         N4 altitud                                                    en Denver (visitante) · más  582  0.010  294  0.010  131  0.036  157 -0.010 -0.126 False    False
+         N4 altitud                                                  en Denver (visitante) · menos  582 -0.092  294 -0.087  131 -0.121  157 -0.078 -1.008 False    False
+         N4 altitud                            en Denver, visitante en b2b · dinero rival (cierre)  130 -0.008   79  0.033   29 -0.256   22  0.172  1.358 False    False
+         N4 altitud                          en Denver, visitante en b2b · dinero rival (apertura)  130  0.002   79  0.037   29 -0.235   22  0.192  1.499 False    False
+         N4 altitud                                              en Denver, visitante en b2b · más  119  0.014   72 -0.108   26  0.150   21  0.262  1.309 False    False
+         N4 altitud                                            en Denver, visitante en b2b · menos  119 -0.092   72  0.033   26 -0.226   21 -0.353 -1.725 False    False
+         N4 altitud           en Denver, visitante viene del nivel del mar (≤1,5 d) · dinero local  332 -0.006  181 -0.009   81  0.015   70 -0.022 -0.242 False    False
+         N4 altitud                        altitud ≥1000 m (COL, CGY, UTA) · dinero rival (cierre) 1231 -0.037  619 -0.035  296 -0.043  316 -0.034 -0.762 False    False
+         N4 altitud                      altitud ≥1000 m (COL, CGY, UTA) · dinero rival (apertura) 1231 -0.041  619 -0.041  296 -0.044  316 -0.038 -0.855 False    False
+         N4 altitud                                          altitud ≥1000 m (COL, CGY, UTA) · más 1142  0.011  574 -0.027  271  0.092  297  0.010  0.177 False    False
+         N4 altitud                                        altitud ≥1000 m (COL, CGY, UTA) · menos 1142 -0.092  574 -0.052  271 -0.168  297 -0.099 -1.771 False    False
+         N4 altitud                                    en Denver, local no favorito · dinero local  193 -0.049   90 -0.108   92  0.030   11 -0.227 -0.702 False    False
+         N4 altitud Colorado de visitante a nivel del mar tras jugar en casa (≤1 d) · dinero local   34  0.109   15  0.223    8 -0.200   11  0.179  0.628 False    False
+    N5 hielo cálido                                            cálido estricto · todo el año · más 4274 -0.037 2038 -0.038 1066 -0.049 1170 -0.023 -0.817 False    False
+    N5 hielo cálido                                          cálido estricto · todo el año · menos 4274 -0.042 2038 -0.038 1066 -0.033 1170 -0.059 -2.109 False    False
+    N5 hielo cálido                                          cálido estricto · oct + abr-jun · más 1089 -0.011  485  0.013  291 -0.022  313 -0.040 -0.723 False    False
+    N5 hielo cálido                                        cálido estricto · oct + abr-jun · menos 1089 -0.071  485 -0.093  291 -0.061  313 -0.045 -0.824 False    False
+    N5 hielo cálido                                                cálido estricto · dic-feb · más 1780 -0.031  901 -0.057  397 -0.014  482  0.005  0.105 False    False
+    N5 hielo cálido                                              cálido estricto · dic-feb · menos 1780 -0.047  901 -0.021  397 -0.058  482 -0.089 -2.038 False    False
+    N5 hielo cálido                       cálido estricto · visitante de clima frío · dinero local 3030 -0.038 1430 -0.050  819 -0.014  781 -0.041 -1.248 False    False
+    N5 hielo cálido                                     cálido estricto · playoffs abr-jun · menos  166 -0.031   55  0.003   42 -0.142   69  0.010  0.091 False    False
+    N5 hielo cálido                                              cálido amplio · todo el año · más 5572 -0.047 2751 -0.046 1351 -0.045 1470 -0.050 -1.995 False    False
+    N5 hielo cálido                                            cálido amplio · todo el año · menos 5572 -0.033 2751 -0.031 1351 -0.037 1470 -0.031 -1.259 False    False
+    N5 hielo cálido                                            cálido amplio · oct + abr-jun · más 1409 -0.031  632 -0.008  362 -0.027  415 -0.068 -1.438 False    False
+    N5 hielo cálido                                          cálido amplio · oct + abr-jun · menos 1409 -0.051  632 -0.071  362 -0.058  415 -0.014 -0.309 False    False
+    N5 hielo cálido                                                  cálido amplio · dic-feb · más 2340 -0.047 1224 -0.061  516 -0.033  600 -0.032 -0.820 False    False
+    N5 hielo cálido                                                cálido amplio · dic-feb · menos 2340 -0.033 1224 -0.019  516 -0.043  600 -0.051 -1.310 False    False
+    N5 hielo cálido                         cálido amplio · visitante de clima frío · dinero local 4029 -0.039 1985 -0.050 1061 -0.031  983 -0.025 -0.859 False    False
+    N5 hielo cálido                                       cálido amplio · playoffs abr-jun · menos  213 -0.026   62  0.011   53 -0.145   98  0.015  0.160 False    False
+
+RESUMEN NHL: 94 variantes (93 evaluables) · pasan 0 (azar ~2.4) · aprueban 0 (azar ~0.12)
+
+EFECTO FÍSICO frente al cierre (toda la muestra): goles − total de cierre, y victorias − prob. implícita (sin margen) del equipo afectado
+  todos                                         n 19155 · goles−línea +0.175 · victorias−implícita (local) -0.004
+  suplente local (rival con nº1)                n  2371 · goles−línea +0.166 · victorias−implícita (local) -0.006
+  suplente visitante (rival con nº1)            n  3500 · goles−línea +0.172 · victorias−implícita (visitante) -0.004
+  visitante b2b con viaje, local descansado     n  3256 · goles−línea +0.170 · victorias−implícita (visitante) -0.006
+  local b2b con viaje, visitante descansado     n   755 · goles−línea +0.252 · victorias−implícita (local) -0.031
+  visitante ≥2 h al este                        n  2447 · goles−línea +0.100 · victorias−implícita (visitante) -0.001
+  visitante ≥2 h al oeste                       n  2427 · goles−línea +0.210 · victorias−implícita (visitante) +0.002
+  en Denver (visitante)                         n   620 · goles−línea +0.277 · victorias−implícita (visitante) -0.011
+  en Denver, visitante b2b                      n   130 · goles−línea +0.362 · victorias−implícita (visitante) -0.028
+  pabellón cálido (estricto)                    n  4628 · goles−línea +0.179 · victorias−implícita (local) -0.002
+  pabellón cálido oct+abr-jun                   n  1200 · goles−línea +0.241 · victorias−implícita (local) +0.002
