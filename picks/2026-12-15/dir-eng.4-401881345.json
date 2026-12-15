@@ -1,0 +1,25 @@
+{
+ "id": "dir-eng.4-401881345",
+ "tipo": "directo",
+ "enviado": "2026-12-15T20:10:39.135Z",
+ "inicio": "2026-12-15T20:10:39.135Z",
+ "partido": "Colchester United – Port Vale",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.07,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.4",
+  "evento": "401881345",
+  "dia": "2026-12-15",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Colchester vs Port Vale",
+  "cuota": 2.04,
+  "cuotaNeta": 2.02,
+  "importe": 47,
+  "cuotaMenos": 1.86,
+  "cuotaMenosNeta": 1.84
+ }
+}
