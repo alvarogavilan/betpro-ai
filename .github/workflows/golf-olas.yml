@@ -1,0 +1,52 @@
+name: Golf · olas de salida y viento (histórico, comité y registro en papel)
+# Mide cuánto cuesta salir en la ola (mañana/tarde, rondas 1-2) con más viento previsto y registra cada semana,
+# en papel, la previsión por ola + el precio ejecutable (bid/ask) de Kalshi y Polymarket para el examen a ciegas.
+# Código: scripts/comite/golf_olas/ · datos: rama golf-olas-datos. Solo papel: no avisa ni apuesta.
+# orden: registro (por defecto) | historico | comite | sonda ; rama: de dónde se toma el código (por defecto main).
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'registro | historico | comite | sonda'
+        default: 'registro'
+      rama:
+        description: 'rama del código'
+        default: 'main'
+      extra:
+        description: 'argumento extra'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: golf-olas-${{ inputs.orden || 'registro' }}
+  cancel-in-progress: false
+jobs:
+  golf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rama || 'main' }}
+          sparse-checkout: scripts/comite/golf_olas
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos (golf-olas-datos)
+        run: |
+          git clone -q --depth 1 --branch golf-olas-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b golf-olas-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
+          cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
+      - name: Ejecutar
+        run: python3 -I code/scripts/comite/golf_olas/golf.py "${{ inputs.orden || 'registro' }}" datos "${{ inputs.extra }}"
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "golf ${{ inputs.orden || 'registro' }} $(date -u +%F_%H%M)" && \
+            for i in 1 2 3; do git push -q origin HEAD:golf-olas-datos && break; git pull -q --rebase origin golf-olas-datos || true; sleep 5; done)) && echo ok
