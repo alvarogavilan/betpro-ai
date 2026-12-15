@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.portugal-liga-portugal-2-ls1816815",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T15:43:53.468Z",
+ "inicio": "2026-12-15T15:43:53.468Z",
+ "partido": "Chaves – FC Porto B",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.portugal-liga-portugal-2",
+  "evento": "ls1816815",
+  "dia": "2026-12-15",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
