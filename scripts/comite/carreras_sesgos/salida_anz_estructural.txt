@@ -1,0 +1,101 @@
+Greyhounds: 340232 carreras, 2454647 corredores, cortes 2023-06-17 / 2025-03-10
+  ENTRENO: back a todos -5.8%  lay a todos -0.6%  favorito BSP -3.0%
+  ELEGIR: back a todos -7.0%  lay a todos -0.7%  favorito BSP -1.8%
+  CIEGO: back a todos -5.7%  lay a todos -0.6%  favorito BSP -2.6%
+Harness: 97759 carreras, 877461 corredores, cortes 2023-06-22 / 2025-03-13
+  ENTRENO: back a todos -4.7%  lay a todos -0.6%  favorito BSP -2.6%
+  ELEGIR: back a todos -4.3%  lay a todos -0.6%  favorito BSP -1.9%
+  CIEGO: back a todos -6.5%  lay a todos -0.5%  favorito BSP -1.2%
+Thoroughbreds: 133823 carreras, 1311525 corredores, cortes 2023-06-18 / 2025-03-10
+  ENTRENO: back a todos -7.1%  lay a todos -0.5%  favorito BSP -3.0%
+  ELEGIR: back a todos -6.4%  lay a todos -0.4%  favorito BSP -2.4%
+  CIEGO: back a todos -6.1%  lay a todos -0.5%  favorito BSP -2.7%
+
+Galgos: ROI por banda de BSP (back / lay, comisión 5 %)
+       back                  lay               
+per   CIEGO ELEGIR ENTRENO CIEGO ELEGIR ENTRENO
+banda                                          
+<2     -3.1   -1.7    -2.1  -0.5   -4.1    -3.4
+2-3    -2.3   -2.3    -3.1  -2.4   -2.4    -1.8
+3-5    -4.1   -3.8    -4.1  -1.2   -1.3    -1.1
+5-8    -5.7   -5.5    -4.6  -0.5   -0.6    -0.7
+8-15   -1.4   -5.2    -5.9  -0.8   -0.4    -0.3
+15-30  -6.7   -5.3    -3.9  -0.1   -0.2    -0.3
+30+   -10.0  -15.1    -9.5  -0.0    0.0    -0.1
+
+Galgos: A/E y ROI back por cajón (todas las sedes)
+               ae                  back                
+per         CIEGO ELEGIR ENTRENO  CIEGO  ELEGIR ENTRENO
+TAB_NUMBER                                             
+1           1.011  0.978   0.986 -4.572 -11.281  -8.029
+2           0.988  1.012   0.991 -7.399  -5.846  -6.498
+3           1.020  1.013   1.003 -2.621  -5.188  -4.804
+4           1.002  0.995   1.008 -5.936  -9.079  -2.856
+5           1.017  1.016   1.013 -4.461  -5.083  -4.498
+6           0.999  1.022   1.015 -7.125  -1.852  -4.110
+7           1.001  1.018   1.018 -4.000  -6.068  -4.239
+8           0.971  0.962   0.984 -7.955 -10.969  -9.115
+
+Trotones: ROI por banda de BSP (back / lay, comisión 5 %)
+       back                  lay               
+per   CIEGO ELEGIR ENTRENO CIEGO ELEGIR ENTRENO
+banda                                          
+<2     -2.1   -0.6    -1.9  -2.7   -5.0    -4.5
+2-3    -3.2   -1.3    -2.5  -1.7   -2.8    -2.3
+3-5    -2.7   -4.3    -4.5  -1.8   -1.1    -1.0
+5-8    -3.5   -1.9    -5.3  -0.9   -1.3    -0.6
+8-15   -2.7   -5.9    -4.9  -0.7   -0.4    -0.4
+15-30 -10.9   -8.6    -4.0   0.0   -0.0    -0.3
+30+    -9.0   -3.0    -5.4   0.0   -0.1    -0.0
+
+Caballos: ROI por banda de BSP (back / lay, comisión 5 %)
+       back                  lay               
+per   CIEGO ELEGIR ENTRENO CIEGO ELEGIR ENTRENO
+banda                                          
+<2     -2.4   -3.7    -1.9  -3.3   -0.6    -3.5
+2-3    -3.8   -2.3    -4.1  -1.4   -2.4    -1.3
+3-5    -3.1   -4.0    -3.9  -1.5   -1.3    -1.2
+5-8    -5.6   -5.3    -5.4  -0.6   -0.6    -0.6
+8-15   -4.3   -4.9    -3.1  -0.5   -0.4    -0.6
+15-30  -4.4   -5.5    -5.2  -0.2   -0.2    -0.2
+30+   -10.2   -9.9   -13.4  -0.0   -0.0    -0.0
+
+=== 36 variantes ===
+Galgos cajón×sede×distancia back A/E>1.1 n>=300 (89 celdas) | ENT n   82523 ROI  +18.9% z +8.81 | ELE n   43059 ROI   -6.6% z -2.83 | CIE n   37519 ROI   -3.9% z -1.40 | pasa ENTRENO
+Galgos cajón×sede×distancia back A/E>1.2 n>=300 (21 celdas) | ENT n   16402 ROI  +26.9% z +6.02 | ELE n   10193 ROI   -4.2% z -0.86 | CIE n    9201 ROI   -1.9% z -0.29 | pasa ENTRENO
+Galgos cajón×sede×distancia lay A/E<0.85 n>=300 (48 celdas) | ENT n   40123 ROI   +2.7% z +13.54 | ELE n   21025 ROI   +0.6% z +1.95 | CIE n   18699 ROI   +0.7% z +1.95 | APRUEBA
+Galgos cajón×sede×distancia lay A/E<0.75 n>=300 (4 celdas) | ENT n    2042 ROI   +5.3% z +5.71 | ELE n    1053 ROI   +0.4% z +0.34 | CIE n    1272 ROI   +3.1% z +2.45 | pasa ENTRENO
+Galgos cajón×sede×distancia back A/E>1.1 n>=1000 (26 celdas) | ENT n   42233 ROI  +16.1% z +5.40 | ELE n   21658 ROI   -5.8% z -1.65 | CIE n   19424 ROI   -7.0% z -1.89 | pasa ENTRENO
+Galgos cajón×sede×distancia back A/E>1.2 n>=1000 (3 celdas) | ENT n    4125 ROI  +34.4% z +3.54 | ELE n    2598 ROI   -8.0% z -0.81 | CIE n    2877 ROI   -0.0% z -0.00 | pasa ENTRENO
+Galgos cajón×sede×distancia lay A/E<0.85 n>=1000 (11 celdas) | ENT n   18320 ROI   +2.4% z +8.01 | ELE n    9031 ROI   +0.6% z +1.40 | CIE n    6298 ROI   -0.3% z -0.60 | pasa ELEGIR
+Galgos cajón×sede×distancia lay A/E<0.75 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Galgos FLB sede×banda back A/E>1.05 (38)                   | ENT n  118938 ROI   +7.9% z +3.79 | ELE n   62756 ROI   -4.4% z -1.64 | CIE n   54464 ROI   -4.1% z -1.44 | pasa ENTRENO
+Galgos FLB sede×banda back A/E>1.1 (19)                    | ENT n   62257 ROI  +12.7% z +3.63 | ELE n   31231 ROI   -6.7% z -1.42 | CIE n   26664 ROI   -6.0% z -1.23 | pasa ENTRENO
+Galgos FLB sede×banda lay A/E<0.95 (52)                    | ENT n  203152 ROI   +0.3% z +5.54 | ELE n  107308 ROI   -0.1% z -1.69 | CIE n  102915 ROI   -0.1% z -1.93 | pasa ENTRENO
+Galgos FLB sede×banda lay A/E<0.9 (21)                     | ENT n   85707 ROI   +0.3% z +5.59 | ELE n   47890 ROI   +0.0% z +0.18 | CIE n   49734 ROI   -0.1% z -0.73 | pasa ENTRENO
+Trotones número×sede×distancia back A/E>1.1 n>=300 (52 celdas) | ENT n   42383 ROI  +21.8% z +5.40 | ELE n   21057 ROI   +5.3% z +0.90 | CIE n   20766 ROI   -0.5% z -0.08 | pasa ENTRENO
+Trotones número×sede×distancia back A/E>1.2 n>=300 (14 celdas) | ENT n    7241 ROI  +42.1% z +3.73 | ELE n    3787 ROI   -5.4% z -0.61 | CIE n    3466 ROI   -6.0% z -0.82 | pasa ENTRENO
+Trotones número×sede×distancia lay A/E<0.85 n>=300 (39 celdas) | ENT n   24386 ROI   +2.4% z +9.51 | ELE n   13252 ROI   +0.2% z +0.68 | CIE n   13071 ROI   +0.1% z +0.29 | pasa ENTRENO
+Trotones número×sede×distancia lay A/E<0.75 n>=300 (6 celdas) | ENT n    2558 ROI   +3.6% z +4.68 | ELE n    1252 ROI   -1.2% z -1.17 | CIE n    1117 ROI   +0.3% z +0.30 | pasa ENTRENO
+Trotones número×sede×distancia back A/E>1.1 n>=1000 (11 celdas) | ENT n   21571 ROI  +16.2% z +2.92 | ELE n   10570 ROI   -0.7% z -0.11 | CIE n   10410 ROI   -1.0% z -0.11 | pasa ENTRENO
+Trotones número×sede×distancia back A/E>1.2 n>=1000 (1 celdas) | ENT n    1178 ROI  +33.4% z +1.42 | ELE n     716 ROI   -7.4% z -0.56 | CIE n     746 ROI  +25.5% z +1.50 | pasa ENTRENO
+Trotones número×sede×distancia lay A/E<0.85 n>=1000 (4 celdas) | ENT n    5897 ROI   +2.3% z +4.38 | ELE n    2971 ROI   +0.6% z +0.79 | CIE n    3333 ROI   +2.0% z +2.59 | pasa ENTRENO
+Trotones número×sede×distancia lay A/E<0.75 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Trotones FLB sede×banda back A/E>1.05 (21)                 | ENT n   60681 ROI   +9.8% z +2.68 | ELE n   32942 ROI   -6.2% z -1.49 | CIE n   33502 ROI   -8.5% z -2.28 | pasa ENTRENO
+Trotones FLB sede×banda back A/E>1.1 (10)                  | ENT n   23257 ROI  +18.6% z +3.10 | ELE n   13837 ROI   -1.5% z -0.23 | CIE n   13420 ROI  -15.6% z -3.64 | pasa ENTRENO
+Trotones FLB sede×banda lay A/E<0.95 (29)                  | ENT n  107564 ROI   +0.2% z +2.70 | ELE n   56424 ROI   -0.0% z -0.54 | CIE n   55204 ROI   -0.0% z -0.25 | pasa ENTRENO
+Trotones FLB sede×banda lay A/E<0.9 (11)                   | ENT n   26489 ROI   +0.3% z +3.15 | ELE n   13640 ROI   -0.1% z -0.83 | CIE n   13526 ROI   -0.2% z -1.35 | pasa ENTRENO
+Caballos número(peso)×sede×distancia back A/E>1.1 n>=300 (11 celdas) | ENT n    3663 ROI  +37.7% z +2.80 | ELE n    1561 ROI  +27.6% z +1.39 | CIE n    1555 ROI   +6.9% z +0.40 | pasa ELEGIR
+Caballos número(peso)×sede×distancia back A/E>1.2 n>=300 (8 celdas) | ENT n    2623 ROI  +48.8% z +2.66 | ELE n    1092 ROI  +32.9% z +1.26 | CIE n    1070 ROI   +1.1% z +0.05 | pasa ELEGIR
+Caballos número(peso)×sede×distancia lay A/E<0.85 n>=300 (12 celdas) | ENT n    4127 ROI   +2.9% z +5.03 | ELE n    1788 ROI   -1.7% z -1.77 | CIE n    1797 ROI   +0.0% z +0.04 | pasa ENTRENO
+Caballos número(peso)×sede×distancia lay A/E<0.75 n>=300 (4 celdas) | ENT n    1395 ROI   +4.1% z +4.22 | ELE n     656 ROI   -1.8% z -1.09 | CIE n     641 ROI   +0.7% z +0.41 | pasa ENTRENO
+Caballos número(peso)×sede×distancia back A/E>1.1 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Caballos número(peso)×sede×distancia back A/E>1.2 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Caballos número(peso)×sede×distancia lay A/E<0.85 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Caballos número(peso)×sede×distancia lay A/E<0.75 n>=1000 (0 celdas) | ENT n       0 | ELE n       0 | CIE n       0 | pasa ENTRENO
+Caballos FLB sede×banda back A/E>1.05 (40)                 | ENT n   61217 ROI  +10.9% z +3.47 | ELE n   29584 ROI  -10.3% z -2.89 | CIE n   29175 ROI   -9.6% z -2.77 | pasa ENTRENO
+Caballos FLB sede×banda back A/E>1.1 (24)                  | ENT n   36916 ROI  +15.4% z +3.54 | ELE n   17926 ROI  -10.7% z -2.03 | CIE n   17237 ROI  -12.2% z -2.41 | pasa ENTRENO
+Caballos FLB sede×banda lay A/E<0.95 (61)                  | ENT n  116766 ROI   +0.3% z +5.74 | ELE n   56425 ROI   -0.1% z -1.76 | CIE n   55835 ROI   -0.1% z -1.42 | pasa ENTRENO
+Caballos FLB sede×banda lay A/E<0.9 (41)                   | ENT n   83438 ROI   +0.3% z +6.48 | ELE n   40656 ROI   -0.2% z -1.86 | CIE n   39781 ROI   -0.0% z -0.48 | pasa ENTRENO
+
+Pasan ELEGIR: 4 de 36; aprueban CIEGO: 1 (esperadas por azar entre las que llegan al ciego ≈ 0.20)

@@ -1,0 +1,338 @@
+[
+{
+"sede": "NSW|Bathurst",
+"dist": 310.0,
+"cajon": 2,
+"ae_entreno": 0.841,
+"n_entreno": 802
+},
+{
+"sede": "NSW|Bathurst",
+"dist": 450.0,
+"cajon": 3,
+"ae_entreno": 0.803,
+"n_entreno": 416
+},
+{
+"sede": "NSW|Bathurst",
+"dist": 450.0,
+"cajon": 7,
+"ae_entreno": 0.794,
+"n_entreno": 434
+},
+{
+"sede": "NSW|Bulli",
+"dist": 340.0,
+"cajon": 8,
+"ae_entreno": 0.676,
+"n_entreno": 347
+},
+{
+"sede": "NSW|Casino",
+"dist": 300.0,
+"cajon": 2,
+"ae_entreno": 0.797,
+"n_entreno": 870
+},
+{
+"sede": "NSW|Casino",
+"dist": 300.0,
+"cajon": 5,
+"ae_entreno": 0.826,
+"n_entreno": 747
+},
+{
+"sede": "NSW|Casino",
+"dist": 480.0,
+"cajon": 2,
+"ae_entreno": 0.831,
+"n_entreno": 331
+},
+{
+"sede": "NSW|Dapto",
+"dist": 520.0,
+"cajon": 5,
+"ae_entreno": 0.758,
+"n_entreno": 593
+},
+{
+"sede": "NSW|Dubbo",
+"dist": 320.0,
+"cajon": 3,
+"ae_entreno": 0.802,
+"n_entreno": 854
+},
+{
+"sede": "NSW|Dubbo",
+"dist": 320.0,
+"cajon": 8,
+"ae_entreno": 0.803,
+"n_entreno": 914
+},
+{
+"sede": "NSW|Dubbo",
+"dist": 400.0,
+"cajon": 8,
+"ae_entreno": 0.826,
+"n_entreno": 588
+},
+{
+"sede": "NSW|Goulburn",
+"dist": 440.0,
+"cajon": 3,
+"ae_entreno": 0.832,
+"n_entreno": 644
+},
+{
+"sede": "NSW|Grafton",
+"dist": 450.0,
+"cajon": 4,
+"ae_entreno": 0.843,
+"n_entreno": 519
+},
+{
+"sede": "NSW|Lismore",
+"dist": 260.0,
+"cajon": 3,
+"ae_entreno": 0.823,
+"n_entreno": 306
+},
+{
+"sede": "NSW|Lismore",
+"dist": 420.0,
+"cajon": 2,
+"ae_entreno": 0.774,
+"n_entreno": 524
+},
+{
+"sede": "NSW|Maitland",
+"dist": 450.0,
+"cajon": 6,
+"ae_entreno": 0.755,
+"n_entreno": 300
+},
+{
+"sede": "NSW|Nowra",
+"dist": 520.0,
+"cajon": 8,
+"ae_entreno": 0.779,
+"n_entreno": 347
+},
+{
+"sede": "NSW|Richmond",
+"dist": 540.0,
+"cajon": 6,
+"ae_entreno": 0.714,
+"n_entreno": 305
+},
+{
+"sede": "NSW|Taree",
+"dist": 310.0,
+"cajon": 4,
+"ae_entreno": 0.783,
+"n_entreno": 512
+},
+{
+"sede": "NSW|Taree",
+"dist": 390.0,
+"cajon": 7,
+"ae_entreno": 0.755,
+"n_entreno": 429
+},
+{
+"sede": "NSW|Temora",
+"dist": 330.0,
+"cajon": 4,
+"ae_entreno": 0.729,
+"n_entreno": 695
+},
+{
+"sede": "NSW|The Gardens",
+"dist": 270.0,
+"cajon": 5,
+"ae_entreno": 0.802,
+"n_entreno": 888
+},
+{
+"sede": "NSW|Wagga",
+"dist": 320.0,
+"cajon": 4,
+"ae_entreno": 0.827,
+"n_entreno": 777
+},
+{
+"sede": "NZ|Addington",
+"dist": 520.0,
+"cajon": 7,
+"ae_entreno": 0.811,
+"n_entreno": 1356
+},
+{
+"sede": "NZ|Ascot Park",
+"dist": 390.0,
+"cajon": 3,
+"ae_entreno": 0.843,
+"n_entreno": 541
+},
+{
+"sede": "NZ|Ascot Park",
+"dist": 390.0,
+"cajon": 6,
+"ae_entreno": 0.817,
+"n_entreno": 529
+},
+{
+"sede": "NZ|Cambridge",
+"dist": 380.0,
+"cajon": 6,
+"ae_entreno": 0.829,
+"n_entreno": 775
+},
+{
+"sede": "NZ|Manawatu",
+"dist": 410.0,
+"cajon": 8,
+"ae_entreno": 0.664,
+"n_entreno": 695
+},
+{
+"sede": "NZ|Manukau",
+"dist": 320.0,
+"cajon": 3,
+"ae_entreno": 0.77,
+"n_entreno": 942
+},
+{
+"sede": "QLD|Albion Park",
+"dist": 400.0,
+"cajon": 8,
+"ae_entreno": 0.847,
+"n_entreno": 1977
+},
+{
+"sede": "QLD|Ipswich",
+"dist": 290.0,
+"cajon": 6,
+"ae_entreno": 0.834,
+"n_entreno": 1398
+},
+{
+"sede": "QLD|Ipswich",
+"dist": 520.0,
+"cajon": 2,
+"ae_entreno": 0.83,
+"n_entreno": 1297
+},
+{
+"sede": "QLD|Townsville",
+"dist": 380.0,
+"cajon": 1,
+"ae_entreno": 0.816,
+"n_entreno": 2535
+},
+{
+"sede": "SA|Angle Park",
+"dist": 340.0,
+"cajon": 8,
+"ae_entreno": 0.845,
+"n_entreno": 995
+},
+{
+"sede": "TAS|Hobart",
+"dist": 340.0,
+"cajon": 1,
+"ae_entreno": 0.83,
+"n_entreno": 638
+},
+{
+"sede": "TAS|Launceston",
+"dist": 520.0,
+"cajon": 6,
+"ae_entreno": 0.847,
+"n_entreno": 730
+},
+{
+"sede": "VIC|Ballarat",
+"dist": 540.0,
+"cajon": 4,
+"ae_entreno": 0.769,
+"n_entreno": 413
+},
+{
+"sede": "VIC|Bendigo",
+"dist": 500.0,
+"cajon": 4,
+"ae_entreno": 0.832,
+"n_entreno": 1212
+},
+{
+"sede": "VIC|Cranbourne",
+"dist": 520.0,
+"cajon": 3,
+"ae_entreno": 0.752,
+"n_entreno": 507
+},
+{
+"sede": "VIC|Cranbourne",
+"dist": 520.0,
+"cajon": 5,
+"ae_entreno": 0.774,
+"n_entreno": 398
+},
+{
+"sede": "VIC|Geelong",
+"dist": 460.0,
+"cajon": 2,
+"ae_entreno": 0.85,
+"n_entreno": 1597
+},
+{
+"sede": "VIC|Sandown Park",
+"dist": 600.0,
+"cajon": 5,
+"ae_entreno": 0.77,
+"n_entreno": 505
+},
+{
+"sede": "VIC|Sandown Park",
+"dist": 600.0,
+"cajon": 8,
+"ae_entreno": 0.808,
+"n_entreno": 654
+},
+{
+"sede": "VIC|Shepparton",
+"dist": 380.0,
+"cajon": 5,
+"ae_entreno": 0.839,
+"n_entreno": 2274
+},
+{
+"sede": "VIC|Warrnambool",
+"dist": 450.0,
+"cajon": 3,
+"ae_entreno": 0.829,
+"n_entreno": 1308
+},
+{
+"sede": "WA|Cannington",
+"dist": 600.0,
+"cajon": 1,
+"ae_entreno": 0.786,
+"n_entreno": 339
+},
+{
+"sede": "WA|Mandurah",
+"dist": 300.0,
+"cajon": 3,
+"ae_entreno": 0.823,
+"n_entreno": 1670
+},
+{
+"sede": "WA|Mandurah",
+"dist": 300.0,
+"cajon": 7,
+"ae_entreno": 0.758,
+"n_entreno": 1696
+}
+]

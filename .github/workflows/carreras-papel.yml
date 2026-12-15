@@ -1,0 +1,31 @@
+name: Carreras - registro en papel (galgos lay)
+
+# Liquida cada mes nuevo publicado por Betfair Data Scientists la regla en papel de scripts/comite/carreras_sesgos/
+# (lay a BSP en 48 celdas sede×distancia×cajón de galgos ANZ). Guarda en la rama carreras-papel. Sin dinero.
+on:
+  schedule:
+    - cron: '23 7 9,16,23 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos
+        run: |
+          git fetch -q origin carreras-papel && git worktree add -q reg origin/carreras-papel || { git worktree add -q --detach reg && (cd reg && git checkout -q --orphan carreras-papel && git rm -rqf . || true); }
+      - name: Liquidar meses nuevos
+        run: |
+          pip install -q pandas
+          python3 -I scripts/comite/carreras_sesgos/galgos_lay_papel.py reg/registro 2026-12
+      - name: Guardar
+        run: |
+          cd reg && git add -A && { git diff --cached --quiet || { git -c user.name=github-actions -c user.email=actions@github.com commit -qm "carreras papel $(date -u +%F)" && git push -q origin HEAD:carreras-papel; }; }

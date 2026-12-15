@@ -68,7 +68,7 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
 | Rugby | Union y League: ganador, hándicap, total | Resultados ESPN 2015-26; NRL/AFL cierre edushinka 2022-26; Betfair AU | SMK-a, SMK-c, LIBRO | AFL/NRL **no**; resto **registra** |
 | Críquet | Ganador, mejor bateador, carreras | Sí: cricsheet (bola a bola), edushinka 2023-26, Polymarket 2024-26 | SMK-a, SMK-c, LIBRO | **no** (rocío) |
 | Boxeo / MMA | Ganador, método, asaltos | UFC: 6.580 combates 2013-26 con cuotas (Kaggle), Polymarket 2024-26 | SMK-a, SMK-c (boxeo; MMA si lo ofrece), LIBRO (UFC en Polymarket y Kalshi) | UFC **vigila**; resto **registra** |
-| Carreras | Caballos y galgos: ganador y colocado | Sí: PMU Francia (dataset), Betfair AU/NZ | SMK-c (cierre y liquidación; no apertura) | **no** |
+| Carreras | Caballos, trotones y galgos: ganador y colocado | Sí: Betfair ANZ 2020-2026 (BSP, precio previo y a la salida; release `carreras_anz__*`), PMU Francia 2010-2026 (cajón, orejeras, cuota de la mañana, dividendos), tiempo por sede (`carreras_tiempo_*`); BSP RU/IRL 403 | SMK-c (cierre y liquidación; no apertura), `carreras-papel` (galgos lay, mensual) | **no** (109 variantes, 1 marginal en papel: lay galgos, solo exchange) |
 | Especiales | Campeones, MVP, máximo goleador, Balón de Oro, futuros | Parcial: Kalshi (3,97 M mercados con precio real), Polymarket (sin serie de precios) | LIBRO (cada 6 h, cada hora la última semana) | Kalshi **no**; Polymarket **registra** |
 | Virtuales | Esoccer y fútbol virtual | Registro propio | virtuales-vigia | **vigila** |
 
@@ -87,6 +87,7 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
 | Pago anticipado 2UP (papel) | pago-anticipado-papel.yml | pago-anticipado-registro | 11/12 06:15 UTC | vivo |
 | Props NFL con viento | viento-props.yml | viento-props-datos | 11/12 04:24 UTC | vivo (guarda solo cuando hay partido) |
 | Virtuales | virtuales-vigia.yml | virtuales-registro | 11/12 07:24 UTC | vivo |
+| Galgos lay (papel) | carreras-papel.yml | carreras-papel | — | nuevo (15/12; liquida cada mes publicado por Betfair Data Scientists) |
 | Picks enviados (CLV) | picks-gratis.yml y otros | registro-picks | 11/12 07:30 UTC | vivo |
 
 ## Formato de los registros nuevos

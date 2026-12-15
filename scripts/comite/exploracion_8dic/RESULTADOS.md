@@ -325,3 +325,45 @@ Objetivo: factores conocidos antes del partido que el cierre no descuente en el 
 
 **Veredicto**: NBA **no** (el cierre ya descuenta calendario, altitud y viajes, y el trío arbitral solo deja ~+1,5 pts en los extremos, por debajo del margen). NCAAB **no aprueba** con el protocolo (falla el ciego 2018-21), pero el trío arbitral es la mejor pista estructural encontrada fuera de la NFL: efecto causal medible (faltas → TL → puntos), el mercado no lo mueve y gana fuera de muestra 2021-27 con cuota real. **Propuesta: papel** para «NCAAB, trío de pocos TL/faltas (percentil ≤10 % de su historial reciente) → Menos del total» (Bet365 «Total de puntos»), solo si el trío se conoce antes del salto (ESPN no lo publica de forma fiable antes del partido; ver sondeo `sondeo_oficiales.py`); sin dinero hasta ≥150 apuestas en papel con ROI > 0.
 - Scripts: `descarga_espn.py`, `base_nba.py`, `arbitros.py`, `motor.py`, `estudio_nba.py`, `estudio_ncaab.py`; salidas `salida_nba.txt`, `salida_ncaab.txt`.
+
+## Carreras: sesgos estructurales «tipo viento NFL» (caballos, trotones, galgos) — 15/12/2026 (scripts/comite/carreras_sesgos/)
+**Datos.** Betfair ANZ (Betfair Data Scientists, público y sin registro) ene-2020 → nov-2026: galgos 340.232 carreras /
+2,45 M corredores, trotones 97.759 / 0,88 M, caballos 133.823 / 1,31 M; precio = **BSP con el 5 % de comisión** (back, y lay
+normalizado a responsabilidad 1). Ahora en la release `biblioteca-datos` (`carreras_anz__<tipo>_<año>.csv.gz`, workflow
+`carreras-sesgos`). PMU Francia 2010-2026 (zone-turf, 200.721 carreras, 2,44 M participantes) con cajón, orejeras y cuota
+de la mañana; precio = dividendo real del simple ganador. Tiempo horario Open-Meteo en 387 de 471 sedes (lluvia 24 h,
+lluvia de las 6 h previas sin lluvia en 24-72 h, viento y temperatura a la hora de salida; release `carreras_tiempo_<n>.json.gz`).
+**BSP de Reino Unido e Irlanda (promo.betfair.com): HTTP 403 también desde Actions** → no se usa.
+Cortes por fecha (50/25/25): ANZ 17-06-2023 / 10-03-2025; PMU 04-09-2018 / 19-09-2022. Cajón/número: en galgos el número
+TAB es el cajón; en trotones ANZ es el orden de salida; en caballos ANZ es el orden de peso (no el cajón, que no viene).
+
+Línea base: back a todo al BSP −4 a −7 %; lay a todo −0,5 %; PMU apostar a todo −28 % (retención efectiva).
+
+| Familia | Variantes | Pasan ELEGIR | Aprueban CIEGO |
+|---|---|---|---|
+| Cajón/número × sede × distancia (galgos, trotones, caballos; back y lay; celdas elegidas en ENTRENO) | 24 | 4 | 1 |
+| Favorito-longshot por sede × banda de BSP (back y lay) | 12 | 0 | 0 |
+| Galgos con cajón vecino vacío (retirados) | 4 | 0 | 0 |
+| PMU: cajón × hipódromo × disciplina × distancia | 4 | 0 | 0 |
+| PMU: primeras orejeras / pasa a australianas / las quita | 6 | 0 | 0 |
+| PMU: favorito-longshot por cuota de la mañana | 2 | 0 | 0 |
+| Tiempo: lluvia 24 h, lluvia tardía, viento, calor (galgos, trotones, caballos, PMU) | 57 | 0 | 0 |
+| **Total** | **109** | **4** (azar ≈ 3) | **1** (azar ≈ 0,2) |
+
+- **Única aprobada (marginal): galgos, LAY al BSP en 48 celdas sede×distancia×cajón con A/E < 0,85 en ENTRENO (n ≥ 300).**
+  ENTRENO +2,7 % (n 40.123) · ELEGIR +0,6 % (n 21.025, z 1,95) · **CIEGO +0,7 % sobre la responsabilidad (n 18.699, z 1,95)**.
+  El sesgo existe y persiste (A/E fuera de muestra 0,93-0,94, a −4 errores típicos de 1), pero el margen tras la comisión es
+  diminuto y va a menos (2020-23 ≈ +2,5 %/año; 2024-26 ≈ +0,3-0,7 %). Solo se puede ejecutar en un exchange (lay): **Bet365
+  no tiene mercado equivalente**. Las celdas con A/E alto en ENTRENO vuelven a 1,00 (el lado «back» no sirve).
+- Lo más llamativo que cae: caballos «número(peso)×sede×distancia back» (ENTRENO +38 %, ELEGIR +28 %, CIEGO +6,9 % n 1.555,
+  z 0,40); trotones número 1 con viento ≥35 (ENTRENO +105 %, n 281 → CIEGO −80 %).
+- Tiempo: la lluvia, el viento y el calor ya están en el BSP. Ni la lluvia que cae en las 6 h previas sin lluvia antes («cambia
+  el terreno después de publicar las cuotas») deja nada: el BSP se forma en la salida y ya la incorpora (no hay precio de la
+  mañana en ANZ para medir el retraso). En PMU la retención (16-28 %) se come cualquier sesgo (cajón, orejeras, lluvia).
+- No se pudo estudiar: viento de cara/cola por recta (no hay orientación de rectas), primeros cambios de equipo en ANZ (no
+  vienen), terreno oficial (going) y cuota de la mañana en ANZ.
+
+**Veredicto: NO hay «viento NFL» en carreras.** La regla de galgos lay queda **EN PAPEL** (workflow `carreras-papel`,
+rama `carreras-papel`): cada mes que publica Betfair Data Scientists se liquidan las 48 celdas congeladas
+(`celdas_galgos_lay.json`) al BSP con el 5 %. Prueba con oct-nov 2026: 1.538 lays, +1,7 % (z 1,3). Pasar a dinero solo con
+≥ 12 meses y ROI > 0 con z > 1,65, y solo en Betfair (Bet365: no aplicable).
