@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 22:05 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 22:16 UTC.
 
 ## Balance
 
@@ -31,8 +31,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Dunfermline Athletic – Greenock Morton | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Cove Rangers – East Kilbride | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Barnsley – Milton Keynes Dons | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Bologna – Palermo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | FC Cartagena – Sevilla | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Bologna – Palermo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-15 | directo_lab | FC Cartagena – Sevilla | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-15 | directo | Real Zaragoza – Barcelona | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,22 | 150 € | ✅ 0-3 al descanso | +183,00 € |
 | 2026-12-15 | directo_lab | Real Bedford – Kettering Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | Dunfermline Athletic – Greenock Morton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
