@@ -155,20 +155,23 @@ if os.path.exists(f'{DAT}/tm_games.csv.gz'):
 
 # 2b. ESPN UEFA (y ligas para emparejar)
 ES = None
-if os.path.exists(f'{DAT}/espn_calendario.jsonl.gz') and os.path.getsize(f'{DAT}/espn_calendario.jsonl.gz') > 1000:
+FES = [f'{DAT}/{x}' for x in sorted(os.listdir(DAT)) if x.startswith('espn_') and x.endswith('.jsonl.gz')
+       and os.path.getsize(f'{DAT}/{x}') > 1000]
+if FES:
     filas = []
-    with gzip.open(f'{DAT}/espn_calendario.jsonl.gz', 'rt') as f:
-        for ln in f:
-            r = json.loads(ln)
-            try:
-                gh_, ga_ = int(r['h']['g']), int(r['a']['g'])
-            except (TypeError, ValueError):
-                gh_ = ga_ = None
-            filas.append({'slug': r['slug'], 'fecha_utc': r['fecha'], 'hid': r['h']['id'], 'aid': r['a']['id'],
-                          'hnom': r['h']['nom'], 'anom': r['a']['nom'], 'gh': gh_, 'ga': ga_, 'fin': r.get('fin'),
-                          'pais': r.get('pais'), 'ciudad': r.get('ciudad'), 'hgana': r['h'].get('gana'), 'agana': r['a'].get('gana'),
-                          'notas': ' | '.join(r.get('notas') or [])})
-    ES = pd.DataFrame(filas)
+    for fn in FES:
+        with gzip.open(fn, 'rt') as f:
+            for ln in f:
+                r = json.loads(ln)
+                try:
+                    gh_, ga_ = int(r['h']['g']), int(r['a']['g'])
+                except (TypeError, ValueError):
+                    gh_ = ga_ = None
+                filas.append({'slug': r['slug'], 'fecha_utc': r['fecha'], 'hid': r['h']['id'], 'aid': r['a']['id'],
+                              'hnom': r['h']['nom'], 'anom': r['a']['nom'], 'gh': gh_, 'ga': ga_, 'fin': r.get('fin'),
+                              'pais': r.get('pais'), 'ciudad': r.get('ciudad'), 'hgana': r['h'].get('gana'), 'agana': r['a'].get('gana'),
+                              'notas': ' | '.join(r.get('notas') or [])})
+    ES = pd.DataFrame(filas).drop_duplicates(['slug', 'fecha_utc', 'hid', 'aid'])
     ES['ts'] = pd.to_datetime(ES.fecha_utc, utc=True, errors='coerce')
     ES['date'] = ES.ts.dt.tz_convert('Europe/London').dt.tz_localize(None).dt.normalize()
     SLUG_DIV = {'eng.1': 'E0', 'eng.2': 'E1', 'eng.3': 'E2', 'eng.4': 'E3', 'eng.5': 'EC', 'sco.1': 'SC0', 'sco.2': 'SC1',
@@ -179,7 +182,8 @@ if os.path.exists(f'{DAT}/espn_calendario.jsonl.gz') and os.path.getsize(f'{DAT}
     el['gh'] = el.gh.astype(int); el['ga'] = el.ga.astype(int)
     mapa_es = emparejar(el, 'hid', 'aid', 'date', 'gh', 'ga', 'div')
     ES['h_fd'] = ES.hid.map(mapa_es); ES['a_fd'] = ES.aid.map(mapa_es)
-    ll = ES[ES.slug.isin(SLUG_DIV) & ES.h_fd.notna() & ES.a_fd.notna()]
+    ll = ES[ES.slug.isin(SLUG_DIV) & ES.h_fd.notna() & ES.a_fd.notna() & (ES.fin == True)]  # noqa: E712
+    ll = ll[~ll.slug.isin(['rus.1', 'bra.1', 'usa.1']) | (ll.date >= '2012-07-01')]  # football-data extra empieza en 2012
     claves = set(zip(M.home, M.away, M.date))
     okk = sum(any((h, a, d + pd.Timedelta(days=o)) in claves for o in (0, -1, 1)) for h, a, d in zip(ll.h_fd, ll.a_fd, ll.date))
     P(f'ESPN: {len(ES)} partidos ({", ".join(f"{k} {v}" for k, v in ES.slug.value_counts().items() if k.startswith("uefa"))}); '
@@ -199,16 +203,37 @@ if ES is not None:
         if isinstance(a, str):
             cal.append((a, d, 'uefa', False, pais)); uefa_src['espn'].add((a, d))
 if TM is not None:
+    # país del club local (para la distancia de los viajes UEFA): liga doméstica del club en clubs.csv
+    PAIS_COMP = {'GB1': 'England', 'ES1': 'Spain', 'L1': 'Germany', 'IT1': 'Italy', 'FR1': 'France', 'NL1': 'Netherlands',
+                 'PO1': 'Portugal', 'TR1': 'Turkey', 'BE1': 'Belgium', 'SC1': 'Scotland', 'GR1': 'Greece', 'RU1': 'Russia',
+                 'UKR1': 'Ukraine', 'DK1': 'Denmark', 'A1': 'Austria', 'C1': 'Switzerland', 'PL1': 'Poland', 'RO1': 'Romania',
+                 'SE1': 'Sweden', 'NO1': 'Norway', 'SER1': 'Serbia', 'TS1': 'Czech Republic', 'KR1': 'Croatia'}
+    pais_club = {}
+    if os.path.exists(f'{DAT}/tm_clubs.csv.gz'):
+        cb = pd.read_csv(f'{DAT}/tm_clubs.csv.gz')
+        pais_club = {i: PAIS_COMP.get(c) for i, c in zip(cb.club_id, cb.domestic_competition_id)}
     t = TM[~TM.competition_id.isin(TOP)]
-    for h, a, d, c in zip(t.h_fd, t.a_fd, t.date, t.competition_id):
+    for h, a, d, c, hid in zip(t.h_fd, t.a_fd, t.date, t.competition_id, t.home_club_id):
         tipo = 'uefa' if c in UEFA_TM else 'copa'
         for eq, loc in ((h, True), (a, False)):
             if isinstance(eq, str):
                 if tipo == 'uefa' and any((eq, d + pd.Timedelta(days=o)) in uefa_src['espn'] for o in (0, -1, 1)):
                     continue  # ya está por ESPN
-                cal.append((eq, d, tipo, loc, None))
+                cal.append((eq, d, tipo, loc, pais_club.get(hid) if tipo == 'uefa' else None))
+ESPN_COPAS = ['eng.fa', 'eng.league_cup', 'esp.copa_del_rey', 'ger.dfb_pokal', 'ita.coppa_italia', 'fra.coupe_de_france',
+              'fra.coupe_de_la_ligue', 'ned.cup', 'por.taca.portugal', 'sco.tennents', 'sco.cis', 'bra.copa_do_brazil']
+ECOP = None
+if ES is not None:
+    ECOP = ES[ES.slug.isin(ESPN_COPAS) & (ES.fin == True)]  # noqa: E712
+    for h, a, d in zip(ECOP.h_fd, ECOP.a_fd, ECOP.date):
+        for eq, loc in ((h, True), (a, False)):
+            if isinstance(eq, str):
+                cal.append((eq, d, 'copa', loc, None))
 C = pd.DataFrame(cal, columns=['team', 'date', 'comp', 'local', 'pais']).drop_duplicates(['team', 'date', 'comp'])
-C = C.sort_values(['team', 'date']).reset_index(drop=True)
+C = C.sort_values(['team', 'date', 'comp']).reset_index(drop=True)
+# el mismo partido de copa/UEFA puede venir de dos fuentes con un día de diferencia (hora UTC): se queda uno
+dup = (C.team == C.team.shift(1)) & (C.comp == C.comp.shift(1)) & (C.comp != 'liga') & ((C.date - C.date.shift(1)).dt.days <= 1)
+C = C[~dup].reset_index(drop=True)
 P(f'Calendario: {len(C)} filas equipo-partido; UEFA {int((C.comp == "uefa").sum())} · copas {int((C.comp == "copa").sum())}')
 
 # ───────────────────────── 4. Tabla larga (una fila por equipo y partido) ─────────────────────────
@@ -372,6 +397,12 @@ if TM is not None:
     for c_eq, gf, gc in (('h_fd', 'gh', 'ga'), ('a_fd', 'ga', 'gh')):
         e = t[[c_eq, 'date', 'competition_id', 'season', 'round', gf, gc]].dropna(subset=[c_eq])
         e.columns = ['team', 'date', 'comp', 'season', 'round', 'gf', 'gc']; filas.append(e)
+    if ECOP is not None:  # copas que solo trae ESPN (Copa de la Liga inglesa, Coupe de France, Copa do Brasil…)
+        for c_eq in ('h_fd', 'a_fd'):
+            x = ECOP[[c_eq, 'date', 'slug']].dropna(subset=[c_eq]).copy()
+            x.columns = ['team', 'date', 'comp']
+            x['season'] = np.where((x.date.dt.month >= 7) | (x.comp == 'bra.copa_do_brazil'), x.date.dt.year, x.date.dt.year - 1)
+            filas.append(x)
     e = pd.concat(filas).sort_values('date')
     ult = e.groupby(['team', 'comp', 'season']).tail(1)
     finmax = e.groupby(['comp', 'season']).date.max()
