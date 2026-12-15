@@ -43,8 +43,14 @@ jobs:
           git clone -q --depth 1 --branch golf-olas-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
             || { mkdir datos && cd datos && git init -q -b golf-olas-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
           cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
-      - name: Ejecutar
-        run: python3 -I code/scripts/comite/golf_olas/golf.py "${{ inputs.orden || 'registro' }}" datos "${{ inputs.extra }}"
+      - name: Ejecutar (guarda en la rama de datos cada 15 min)
+        run: |
+          guardar() { ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "golf ${{ inputs.orden || 'registro' }} parcial $(date -u +%F_%H%M)") && \
+            for i in 1 2 3; do git push -q origin HEAD:golf-olas-datos && break; git pull -q --rebase origin golf-olas-datos || true; sleep 5; done ) || true; }
+          ( while sleep 900; do guardar; done ) &
+          SAVER=$!
+          python3 -I code/scripts/comite/golf_olas/golf.py "${{ inputs.orden || 'registro' }}" datos "${{ inputs.extra }}"
+          kill $SAVER || true
       - name: Guardar
         if: always()
         run: |
