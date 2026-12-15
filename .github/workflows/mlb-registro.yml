@@ -1,0 +1,36 @@
+name: MLB registro de líneas (físico, temporada 2027)
+# Fotos de líneas de totales (ESPN, Kalshi, Polymarket) + tiempo previsto por partido; se guardan en mlb-fisico-datos/registro/.
+# Solo papel: no avisa ni apuesta. Fuera de temporada termina sin hacer nada.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */2 * 3-10 *'
+permissions:
+  contents: write
+concurrency:
+  group: mlb-registro
+  cancel-in-progress: false
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mlb_fisico
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --branch mlb-fisico-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git datos
+          cd datos && git config user.name github-actions && git config user.email actions@github.com
+      - run: python3 -I code/scripts/comite/mlb_fisico/registro_mlb.py foto datos || true
+      - run: python3 -I code/scripts/comite/mlb_fisico/registro_mlb.py liquidar datos || true
+      - name: Guardar
+        run: |
+          cd datos && git add -A registro && (git diff --cached --quiet || (git commit -qm "registro mlb $(date -u +%F_%H%M)" && (git push -q origin HEAD:mlb-fisico-datos || (git pull -q --rebase origin mlb-fisico-datos && git push -q origin HEAD:mlb-fisico-datos)))) && echo ok

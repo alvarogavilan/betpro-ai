@@ -405,6 +405,8 @@ def etapa_kalshi():
             r['vela'], r['vol_pre'] = ult['end_period_ts'], round(vol, 1)
 
     def uno(r):
+        if time.time() - T0 > PRES:   # presupuesto: lo pendiente queda sin precio, pero se escribe lo hecho
+            r['sin_velas_tiempo'] = 1; return
         t1 = int(math.ceil(r['ko'] / 3600) * 3600); t0 = int((r['ko'] - 3 * 86400) // 3600 * 3600)
         if r['hist']:
             d = get(f"{K}/historical/markets/{r['ticker']}/candlesticks?start_ts={t0}&end_ts={t1}&period_interval=60", rps=9)
@@ -413,6 +415,7 @@ def etapa_kalshi():
                     '&include_latest_before_start=true', rps=9)
         precio(r, (d or {}).get('candlesticks') or [])
 
+    filas.sort(key=lambda r: -r['ko'])   # primero lo más reciente (2026, luego 2025)
     with ThreadPoolExecutor(6) as ex:
         futs = []
         for r in filas:

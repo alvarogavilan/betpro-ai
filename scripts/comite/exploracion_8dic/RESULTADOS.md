@@ -280,3 +280,31 @@ Familias (10): UEFA entre semana (incl. viaje de vuelta >2.000 km y rotación an
 - Las 2 que pasaron fallan a ciegas: «nada en juego y favorito → empate» −7,6 % (n 322, z −0,78); «ascendido jornadas 1-5 → en contra AH» −3,1 % (n 591, z −0,85).
 - Mejor z a ciegas sin filtro (informativo): favorito claro tras parón +4,5 % (z 1,58, pero entreno −4,8 %); ninguna supera z 1,65.
 - Lectura: el mercado de cierre ya descuenta Europa entre semana, descanso, parones, motivación, entrenador, ascendidos, viajes y horario. Muchas apuestas «en contra» del equipo foco pierden −10/−20 % por el sesgo favorito-longshot (rivales de grandes a cuotas altas), no por el factor. Veredicto: **no** (nada a papel). Limitaciones: Europa League/Conference anteriores a 2012 sin datos (la descarga ESPN forzada fue demasiado lenta y se canceló; no hay cuotas de cierre antes de 2012 de todos modos); entrenadores solo en ligas de transfermarkt (14 primeras divisiones).
+
+## MLB: ¿hay un «viento NFL» en el béisbol? (15/12/2026, scripts/comite/mlb_fisico/)
+Objetivo: un factor físico medible antes del partido (viento hacia fuera/dentro según la orientación del campo, temperatura, densidad del aire, humedad, lluvia, techo, árbitro de home, cansancio del bullpen, día después de noche) que la casa no meta en el total de carreras ni en la F5.
+- **Datos** (workflow `mlb-fisico`, rama de datos `mlb-fisico-datos`): StatsAPI 2010-2026 (41.185 partidos; tiempo OFICIAL a la hora del partido «12 mph, Out To CF», árbitro de home, entradas), 40.478 boxscores (lanzamientos de cada relevista), NASA POWER horario por estadio (T, HR, presión, viento → densidad), Open-Meteo historical-forecast 2022-2026 (tiempo PREVISTO a la hora del partido), líneas de cierre con cuota real de más y de menos: **SBRO 2010-2021** (27.664 partidos, ya en biblioteca-viva/historico/sbr) y **ESPN core odds 2019-2026** (12.394 usados; Bet365 cuando está, si no ESPN BET/DraftKings). 40.058 partidos con línea.
+- **Orientación del campo** deducida de los datos (viento medido + etiqueta oficial): coincide con el azimut de StatsAPI en la mayoría de estadios (Wrigley 39° vs 37°, Fenway 47° vs 45°, Petco 1° vs 0°); en Citi Field, Target Field, Truist y Safeco el azimut de StatsAPI falla 30-45° y se usa la deducida (orientacion_estadios.json). Concordancia viento oficial vs previsto hacia el CF: r 0,64; temperatura r 0,98.
+
+**1) Efecto físico** (salida_comite.txt). El efecto existe y es grande frente a la MEDIA, pero el mercado lo mete casi entero en la línea:
+| Factor | carreras vs media | % de «más» frente a la línea |
+|---|---|---|
+| Temperatura ≥90 °F / <50 °F | +1,23 / −0,27 | 52,2 % / 49,3 % |
+| Densidad del aire p90 alta / p10 baja | −0,56 / +0,44 | 48,0 % / 49,3 % |
+| Viento oficial ≥12 mph hacia fuera / ≤−12 dentro (todos los estadios) | +0,16 / +0,18 | 50,7 % / 53,2 % |
+| **Wrigley** viento ≥10 fuera / ≤−10 dentro (oficial) | **+3,0 / −1,1** | **58,2 % / 46,6 %** |
+| Wrigley viento PREVISTO ≥8 fuera / ≤−8 dentro | +3,4 / −2,7 | 62,3 % (n 64) / 35,9 % (n 67) |
+| Árbitro (historial previo) p90 / p10 | +0,08 / −0,01 | 49,2 % / 49,2 % (sin efecto) |
+| Bullpen muy cansado (≥419 lanzamientos en 3 días) | +0,27 | 50,6 % |
+| Día después de noche | −0,04 | 48,0 % |
+| Techo móvil cerrado / abierto | −0,10 / −0,05 | 49,2 % / 50,0 % |
+- Regresión carreras − línea: viento hacia fuera +0,0095 por mph (t 2,4), temperatura +0,009 por °F (t 4,3), día tras noche −0,20 (t −3,5); árbitro, bullpen y extra innings ≈ 0. Son restos de 0,1-0,2 carreras: muy por debajo del margen (4,6 %).
+- **F5**: no hay líneas F5 históricas gratis. Frente a 0,60·línea, el viento/calor reparten el exceso proporcionalmente (F5 recoge el 20-30 % del efecto), así que la F5 no concentra más el efecto que el partido.
+
+**2) Comité** (cuota real de cierre de la casa, ambos lados de cada variante; ENTRENO < 12/05/2018 ≤ ELEGIR < 27/09/2022 ≤ CIEGO; el ciego usa el tiempo PREVISTO y líneas ESPN/Bet365): **40 familias, 104 variantes · pasan entreno+elegir 0 (azar ~2,7) · aprueban 0 (azar ~0,13)**. Base: más −5,2 %, menos −3,2 %. Lo mejor a ciegas no supera los filtros (viento fuera ≥15 → menos +24 % n 95 pero −9 % en entreno; Wrigley fuera ≥5 → más +22 % n 61). «Día tras noche → más» pierde −8 % en las tres fases (z −4 a −5): la casa infla algo el «más» esos días, pero el «menos» solo llega a −0,9 % (no cubre el margen).
+- **Única pista consistente (post hoc, NO aprobada): Wrigley**. Viento ≥5 mph hacia fuera → más: n 250, +10,3 % (≤2018 +4,9 %, 2019-22 +10,0 %, 2023-26 con viento PREVISTO +21,9 %); viento ≥5 hacia dentro → menos: n 396, +7,2 % (+7,7 / +5,2 / +7,5 %). Positivo en todas las épocas pero n pequeño (z 1,5-1,7 por lado); falla el entreno de «dentro» (z 0,97) y la n del ciego de «fuera». **Papel**.
+- Kalshi (KXMLBTOTAL/KXMLBF5TOTAL/KXMLBRFI 2025-26, ask real): descarga en curso; el primer intento se canceló por tiempo y el segundo se ha acotado a series de carreras con presupuesto de tiempo.
+
+**3) Registro hacia delante 2027** (workflow `mlb-registro`, cada 2 h de marzo a octubre, rama `mlb-fisico-datos/registro/`): para cada partido que empieza en 0,5-8 h guarda estadio, techo, lanzadores, árbitro, previsión Open-Meteo con el viento hacia el CF (orientación deducida), total y cuotas de ESPN, todos los mercados de carreras abiertos de Kalshi (bid/ask) y el libro CLOB de Polymarket; `liquidar` añade el marcador y la F5.
+
+**Veredicto**: **NO** hay un «viento NFL» en la MLB a nivel general: la casa mete viento, temperatura, densidad y techo en el total; árbitro y bullpen no aportan. **Wrigley queda en papel**: regla candidata «Wrigley, viento PREVISTO ≥5 mph hacia fuera → Más del total (Bet365 «Total de carreras»); ≥5 hacia dentro → Menos», a medir con el registro 2027 (pasar a dinero solo con ≥100 picks y ROI > 0 a la cuota de Bet365).
