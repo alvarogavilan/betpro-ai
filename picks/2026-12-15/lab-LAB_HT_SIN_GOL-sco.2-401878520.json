@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-sco.2-401878520",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T20:17:15.376Z",
+ "inicio": "2026-12-15T20:17:15.376Z",
+ "partido": "Dunfermline Athletic – Greenock Morton",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.2",
+  "evento": "401878520",
+  "dia": "2026-12-15",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
