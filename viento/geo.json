@@ -678,5 +678,85 @@
 "admin1": "Antalya",
 "pais": "Republic of T\u00fcrkiye",
 "punt": 2.1
+},
+"Shanghai||China": {
+"lat": 31.22222,
+"lon": 121.45806,
+"nom": "Shanghai",
+"admin1": "Shanghai Municipality",
+"pais": "China",
+"punt": 2.1
+},
+"Hainan||China": {
+"lat": 19.2,
+"lon": 109.7,
+"nom": "Hainan Island",
+"admin1": "Hainan",
+"pais": "China",
+"punt": 2.1
+},
+"Johannesburg||South Africa": {
+"lat": -26.20227,
+"lon": 28.04363,
+"nom": "Johannesburg",
+"admin1": "Gauteng",
+"pais": "South Africa",
+"punt": 2.1
+},
+"Stellenbosch||South Africa": {
+"lat": -33.93462,
+"lon": 18.86676,
+"nom": "Stellenbosch",
+"admin1": "Western Cape",
+"pais": "South Africa",
+"punt": 2.01
+},
+"Nairobi||Kenya": {
+"lat": -1.28333,
+"lon": 36.81667,
+"nom": "Nairobi",
+"admin1": "Nairobi County",
+"pais": "Kenya",
+"punt": 2.1
+},
+"Doha||Qatar": {
+"lat": 25.28545,
+"lon": 51.53096,
+"nom": "Doha",
+"admin1": "Baladiyat ad Dawhah",
+"pais": "Qatar",
+"punt": 2.03
+},
+"Al Mazrowiah||Bahrain": {
+"lat": 60.63024,
+"lon": 8.56071,
+"nom": "\u00c5l",
+"admin1": "Buskerud",
+"pais": "Norway",
+"punt": 0.0
+},
+"Bel Ombre||Mauritius": {
+"lat": -20.50222,
+"lon": 57.40611,
+"nom": "Bel Ombre",
+"admin1": "Savanne District",
+"pais": "Mauritius",
+"punt": 2.0
+},
+"Brisbane||Australia": {
+"lat": -27.46794,
+"lon": 153.02809,
+"nom": "Brisbane",
+"admin1": "Queensland",
+"pais": "Australia",
+"punt": 2.1
+},
+"Hainan Island||China": {
+"lat": 19.2,
+"lon": 109.7,
+"nom": "Hainan Island",
+"admin1": "Hainan",
+"pais": "China",
+"punt": 2.1
 }
 }
