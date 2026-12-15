@@ -13,7 +13,7 @@
 [   1.4 min] temporada 2022: 2522 partidos · con tiempo 2521 · con árbitro 2522
 [   1.5 min] temporada 2023: 2517 partidos · con tiempo 2517 · con árbitro 2517
 [   1.6 min] temporada 2024: 2512 partidos · con tiempo 2511 · con árbitro 2511
-[   1.8 min] temporada 2025: 2511 partidos · con tiempo 2511 · con árbitro 2511
-[   1.9 min] temporada 2026: 2500 partidos · con tiempo 2499 · con árbitro 2499
-[   1.9 min] escrito partidos.jsonl.gz 41185
-[   1.9 min] HTTP {'statsapi.mlb.com ok': 170}
+[   1.7 min] temporada 2025: 2511 partidos · con tiempo 2511 · con árbitro 2511
+[   1.8 min] temporada 2026: 2500 partidos · con tiempo 2499 · con árbitro 2499
+[   1.8 min] escrito partidos.jsonl.gz 41185
+[   1.8 min] HTTP {'statsapi.mlb.com ok': 170}
