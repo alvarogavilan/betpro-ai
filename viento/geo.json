@@ -358,5 +358,61 @@
 "admin1": "Hawaii",
 "pais": "United States",
 "punt": 5.04
+},
+"Jackson|MS|USA": {
+"lat": 32.29876,
+"lon": -90.18481,
+"nom": "Jackson",
+"admin1": "Mississippi",
+"pais": "United States",
+"punt": 5.02
+},
+"Napa|CA|USA": {
+"lat": 38.29714,
+"lon": -122.28553,
+"nom": "Napa",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.01
+},
+"Owings Mills|MD|USA": {
+"lat": 39.41955,
+"lon": -76.78025,
+"nom": "Owings Mills",
+"admin1": "Maryland",
+"pais": "United States",
+"punt": 5.0
+},
+"Truckee|CA|USA": {
+"lat": 39.32796,
+"lon": -120.18325,
+"nom": "Truckee",
+"admin1": "California",
+"pais": "United States",
+"punt": 5.0
+},
+"Portrush||Northern Ireland": {
+"lat": 55.19592,
+"lon": -6.6493,
+"nom": "Portrush",
+"admin1": "Northern Ireland",
+"pais": "United Kingdom",
+"punt": 2.0
+},
+"Oakmont|PA|USA": {
+"lat": 40.52173,
+"lon": -79.84227,
+"nom": "Oakmont",
+"admin1": "Pennsylvania",
+"pais": "United States",
+"punt": 5.0
+},
+"Philadelphia|PA|USA": {
+"lat": 39.95238,
+"lon": -75.16362,
+"nom": "Philadelphia",
+"admin1": "Pennsylvania",
+"pais": "United States",
+"punt": 5.1
 }
 }
