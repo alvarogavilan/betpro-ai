@@ -1,0 +1,47 @@
+# Comité NBA/NCAAB estructural (scripts/comite/nba_estructural): descarga ESPN (oficiales, sedes, marcador, pickcenter)
+# por temporada y lo sube a la release biblioteca-datos como nbaest__espn_<liga>_<año>.jsonl.gz.
+name: nba-estructural-datos
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'prueba | completo', default: 'prueba'}
+  push:
+    branches: [claude/nba-estructural]
+    paths: ['.github/workflows/nba-estructural-datos.yml', 'scripts/comite/nba_estructural/descarga_espn.py']
+permissions:
+  contents: write
+jobs:
+  prueba:
+    if: github.event_name == 'push' || inputs.modo == 'prueba'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Muestra
+        run: |
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2008 a.jsonl.gz 30
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py ncaab 2010 b.jsonl.gz 12
+          python3 -I scripts/comite/nba_estructural/descarga_espn.py nba 2025 c.jsonl.gz 40
+          for f in a b c; do echo "== $f"; zcat $f.jsonl.gz | python3 -c "
+          import sys,json
+          L=[json.loads(x) for x in sys.stdin]
+          print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
+          r=L[-1]; print(json.dumps(r)[:3000])"; done
+  completo:
+    if: github.event_name == 'workflow_dispatch' && inputs.modo == 'completo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        liga: [nba, ncaab]
+        y: [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: python3 -I scripts/comite/nba_estructural/descarga_espn.py ${{ matrix.liga }} ${{ matrix.y }} nbaest__espn_${{ matrix.liga }}_${{ matrix.y }}.jsonl.gz
+      - name: Subir
+        run: gh release upload biblioteca-datos nbaest__espn_${{ matrix.liga }}_${{ matrix.y }}.jsonl.gz -R "${{ github.repository }}" --clobber
