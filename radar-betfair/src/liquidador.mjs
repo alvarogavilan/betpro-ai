@@ -132,6 +132,14 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     if (!g?.descanso) return null;
     return veredictoDirecto(g.descanso, g.goles.map((x) => ({ min: x.min })), R, r);
   }
+  if (r.tipo === 'directo_lab' && String(R.liga).startsWith('ls.')) {
+    // LiveScore no dice en el detalle si el partido terminó: el pick se apunta en la 2.ª parte (o la 1.ª con min 26-30),
+    // así que 3 h después del aviso el partido ya acabó seguro
+    let g; try { g = await golesLS(String(R.evento).replace(/^ls/, ''), fetchFn); } catch { return null; }
+    if (R.mercado === 'ht') return g?.descanso ? veredictoLab(R, null, g.descanso) : null;
+    if (!g?.fin || Date.now() - t < 3 * 3600000) return null;
+    return veredictoLab(R, g.fin, null);
+  }
   if (r.tipo === 'directo_lab') {
     let ev = null;
     for (const d of [Date.parse(R.dia), Date.parse(R.dia) - 86400000, Date.parse(R.dia) + 86400000]) {
