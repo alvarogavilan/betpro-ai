@@ -73,9 +73,10 @@ def construir(DIR):
             filas.append(fila)
         # inversión de olas entre R1 y R2 (control) y filas de jugador
         nuevas = []
+        nombres = {j[0]: j[1] for j in e['jug']}
         for pid, d in info.items():
             if 1 in d:
-                nuevas.append({'ev': e['id'], 'pid': pid, 'fecha': (e.get('inicio') or '')[:10], 'gira': e['tour'],
+                nuevas.append({'ev': e['id'], 'pid': pid, 'nombre': nombres.get(pid, ''), 'salida1': round(d[1][5]), 'fecha': (e.get('inicio') or '')[:10], 'gira': e['tour'],
                             'ola1': d[1][0], 'ola2': d[2][0] if 2 in d else '', 'g1': d[1][3], 'g2': d[2][3] if 2 in d else '',
                             'adj1': round(d[1][2], 3), 'adj2': round(d[2][2], 3) if 2 in d else '',
                             'nivel': round(nivel_pre[pid][0], 3), 'nrondas': nivel_pre[pid][1]})

@@ -83,6 +83,11 @@ def main(DIR, extra):
         if not dias:
             continue
         d0, d1 = min(dias), max(dias)
+        if tour != 'pga' and e.get('inicio'):
+            # DP World Tour: ESPN da bien la hora del día pero no siempre la fecha → ventana amplia alrededor del inicio
+            import datetime as dt
+            i0 = dt.date.fromisoformat(e['inicio'][:10])
+            d0, d1 = (i0 - dt.timedelta(days=1)).isoformat(), (i0 + dt.timedelta(days=2)).isoformat()
         cursos = {str(c['id']): c for c in e['cursos']}
         for cid in campos:
             dest = os.path.join(DIR, 'viento', tour, f"{e['id']}_{cid}.json.gz")
