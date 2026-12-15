@@ -45,15 +45,15 @@ def zr(x):
 
 
 class Comite:
-    def __init__(self, nombre):
-        self.nombre = nombre; self.R = []
+    def __init__(self, nombre, ex_en_ciego=True, ex_nombre='2025-27'):
+        self.nombre = nombre; self.R = []; self.exc = ex_en_ciego; self.exn = ex_nombre
 
     def var(self, fam, nom, y, mask, et, extra_mask=None):
         m = np.asarray(mask, dtype=bool) & ~np.isnan(y)
         out = [zr(y[m & (et == e)]) for e in (0, 1, 2)]
         r = dict(fam=fam, var=nom, tr=out[0], el=out[1], ci=out[2])
         if extra_mask is not None:
-            r['ex'] = zr(y[m & (et == 2) & extra_mask])
+            r['ex'] = zr(y[m & ((et == 2) if self.exc else True) & extra_mask])
         self.R.append(r)
         return r
 
@@ -66,7 +66,7 @@ class Comite:
             pr(f'\n[{fa}]')
             for r in self.R:
                 if r['fam'] != fa: continue
-                ex = f" | 2025-27 {f(r['ex'])}" if 'ex' in r else ''
+                ex = f" | {self.exn} {f(r['ex'])}" if 'ex' in r else ''
                 pr(f"   {r['var'][:62]:62s} {f(r['tr'])} | {f(r['el'])} | CIEGO {f(r['ci'])}{ex}")
         Nv = len(self.R)
         ev = [r for r in self.R if r['tr'][0] >= 30 and r['el'][0] >= 30 and r['ci'][0] >= 80]
@@ -77,7 +77,7 @@ class Comite:
         pr(f'Aprueban a ciegas: {len(apr)} (por azar ~{Nv * PA:.2f} · ~{len(ev) * PA:.2f} sobre evaluables)')
         for r in pasan:
             a = r in apr; sos = a and r['ci'][1] > 30
-            ex = f" | 2025-27 {f(r['ex'])}" if 'ex' in r else ''
+            ex = f" | {self.exn} {f(r['ex'])}" if 'ex' in r else ''
             pr(f"   {'APRUEBA' if a else 'falla  '}{' (SOSPECHOSA >30 %)' if sos else ''} [{r['fam']}] {r['var']}: "
                f"entreno {f(r['tr'])} | elegir {f(r['el'])} | CIEGO {f(r['ci'])}{ex}")
         pr('\nTop 8 por z a ciegas (todas, solo informativo):')

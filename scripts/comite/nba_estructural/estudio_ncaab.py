@@ -67,9 +67,14 @@ print(f'corr(total, puntos) SBR {np.corrcoef(D.to_c[ok & (D.fuente == "sbr")], (
       f'ESPN {np.corrcoef(D.to_c[ok & (D.fuente == "espn")], (D.ph + D.pa)[ok & (D.fuente == "espn")])[0, 1]:.2f}')
 
 D['pts'] = D.ph + D.pa; D['mar'] = D.ph - D.pa
-et, c1, c2 = etapas(D.fecha.values, ok)
-EX = (D.fecha >= '2025-08-01').values
-print(f'ENTRENO < {str(c1)[:10]} ≤ ELEGIR < {str(c2)[:10]} ≤ CIEGO · 2025-27 con cierre: {(ok & EX).sum()}')
+# reparto 50/25/25 SOLO en la era SBR (2007-21, fijado antes de ver 2021-27); 2021-27 (líneas ESPN core con cuota real)
+# es una validación FUERA DE MUESTRA adicional (etapa 3), sin tocar nada.
+F21 = (D.fecha >= '2021-08-01').values
+et, c1, c2 = etapas(D.fecha.values, ok & ~F21)
+et = np.where(F21, 3, et)
+EX = F21
+print(f'ENTRENO < {str(c1)[:10]} ≤ ELEGIR < {str(c2)[:10]} ≤ CIEGO < 2021-08-01 ≤ FUERA 2021-27 (con cierre: {(ok & EX).sum()}; '
+      f'2025-27: {(ok & (D.fecha >= "2025-08-01").values).sum()})')
 oc, uc = res_total(D.pts.values, D.to_c.values, D.q_o.values, D.q_u.values)
 oo, uo = res_total(D.pts.values, D.to_o.values)
 hc, vc = res_hand(D.mar.values, D.sp_c.values)
@@ -102,16 +107,16 @@ for s in ('car', 'rec'):
 
 def tabla_quintiles(nombre, pc):
     """puntos − cierre y % de «más» por quintil del percentil del trío (todas las etapas juntas y solo el ciego)."""
-    print(f'\n{nombre}: quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego]')
+    print(f'\n{nombre}: quintil del trío → puntos − cierre (media) · % más (sin empates) · n   [todo | ciego | fuera 2021-27]')
     for qi in range(5):
         lo, hi = qi / 5, (qi + 1) / 5
         cel = []
-        for mk in (np.ones(len(D), bool), et == 2):
+        for mk in (np.ones(len(D), bool), et == 2, et == 3):
             mm = mk & ~np.isnan(pc) & (pc >= lo) & (pc < hi) & D.r_tot.notna().values
             r = D.r_tot.values[mm]; w = (r[r != 0] > 0).mean() * 100 if (r != 0).sum() else np.nan
             cel.append(f'{r.mean():+5.2f} pts · {w:4.1f}% · n{mm.sum():5d}')
         print(f'   Q{qi + 1}: ' + ' | '.join(cel))
-C = Comite('NCAAB')
+C = Comite('NCAAB', ex_en_ciego=False, ex_nombre='FUERA 21-27')
 tabla_quintiles('Trío por tiros libres (carrera)', PC['r_fta_car']); tabla_quintiles('Trío por puntos − cierre (carrera)', PC['r_tot_car'])
 for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
     for m, mn in (('r_tot', 'puntos−cierre'), ('r_fta', 'tiros libres'), ('r_fou', 'faltas')):
@@ -149,3 +154,19 @@ for nom, cond in (('partido ≤ 13 h local', hl <= 13), ('partido ≤ 15 h local
         C.var('H2 Hora del partido → total', f'{nom} → menos · {lin}', U_, cond, et, EX)
         C.var('H2 Hora del partido → total', f'{nom} → más · {lin}', O_, cond, et, EX)
 C.resumen()
+
+# detalle por temporada de las variantes con mejor fuera de muestra (informativo, NO cambia el veredicto)
+print('\nDetalle por temporada (ROI % y n) — informativo:')
+for nom, pc, lado, cond in (('TL reciente bottom 10% → menos', PC['r_fta_rec'], uc, lambda s: s <= 0.10),
+                            ('faltas reciente bottom 10% → menos', PC['r_fou_rec'], uc, lambda s: s <= 0.10),
+                            ('TL reciente top 10% → más', PC['r_fta_rec'], oc, lambda s: s >= 0.90),
+                            ('faltas reciente top 10% → más', PC['r_fou_rec'], oc, lambda s: s >= 0.90)):
+    m = exp & ~np.isnan(pc) & cond(np.nan_to_num(pc, nan=0.5)) & ~np.isnan(lado)
+    cel = []
+    for t in sorted(D.temp.unique()):
+        y = lado[m & (D.temp.values == t)]
+        if len(y) >= 20: cel.append(f'{t}: {100 * y.mean():+.0f}% ({len(y)})')
+    print(f'   {nom}: ' + ' · '.join(cel))
+    for src in ('sbr', 'espn'):
+        y = lado[m & (D.fuente.values == src)]
+        print(f'      fuente {src}: ROI {100 * y.mean():+.1f}% n {len(y)}')

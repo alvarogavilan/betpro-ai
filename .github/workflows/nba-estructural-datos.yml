@@ -7,7 +7,7 @@ on:
       modo: {description: 'prueba | completo', default: 'prueba'}
   push:
     branches: [claude/nba-estructural]
-    paths: ['.github/workflows/nba-estructural-datos.yml', 'scripts/comite/nba_estructural/descarga_espn.py']
+    paths: ['.github/workflows/nba-estructural-datos.yml', 'scripts/comite/nba_estructural/descarga_espn.py', 'scripts/comite/nba_estructural/sondeo_oficiales.py']
 permissions:
   contents: write
 jobs:
@@ -28,7 +28,7 @@ jobs:
           print('core',sum(1 for r in L if r.get('core'))); print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
           r=L[-1]; print(json.dumps(r.get('core'))[:4000])"; done
   completo:
-    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, 'solo:')) || inputs.modo == 'completo'
+    if: (github.event_name == 'push' && !contains(github.event.head_commit.message, 'solo:') && !contains(github.event.head_commit.message, 'sondeo:')) || inputs.modo == 'completo'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -63,3 +63,13 @@ jobs:
             timeout 3000 python3 -I scripts/comite/nba_estructural/descarga_espn.py $1 $2 $f && gh release upload biblioteca-datos $f -R "${{ github.repository }}" --clobber
             shift 2
           done
+  sondeo:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'sondeo:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -I scripts/comite/nba_estructural/sondeo_oficiales.py
+          curl -s -m 30 -A 'Mozilla/5.0' -o ref.html -w 'official.nba.com %{http_code} %{size_download}\n' https://official.nba.com/referee-assignments/ || true
+          grep -o 'Crew Chief\|Referee\|Umpire' ref.html | sort | uniq -c || true
