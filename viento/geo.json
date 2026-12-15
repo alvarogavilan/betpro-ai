@@ -758,5 +758,29 @@
 "admin1": "Hainan",
 "pais": "China",
 "punt": 2.1
+},
+"Kildare||Ireland": {
+"lat": 53.15611,
+"lon": -6.91444,
+"nom": "Kildare",
+"admin1": "Leinster",
+"pais": "Ireland",
+"punt": 2.0
+},
+"Copenhagen||Denmark": {
+"lat": 55.67594,
+"lon": 12.56553,
+"nom": "Copenhagen",
+"admin1": "Capital Region",
+"pais": "Denmark",
+"punt": 2.1
+},
+"Monte Argentario||Italy": {
+"lat": 42.43452,
+"lon": 11.11954,
+"nom": "Monte Argentario",
+"admin1": "Tuscany",
+"pais": "Italy",
+"punt": 2.0
 }
 }
