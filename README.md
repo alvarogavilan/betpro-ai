@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 22:16 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 22:50 UTC.
 
 ## Balance
 
@@ -43,8 +43,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Barnsley – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-15 | directo | Colchester United – Port Vale | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,07 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-15 | directo_lab | CE Europa – Málaga | Menos de 1,5 goles del partido (iba 1-0, min 87) | 1,34 | 0 € | ✅ 1-0 | 0,00 € |
-| 2026-12-15 | directo_lab | Olympic El Qanah FC – Al-Ittihad Alexandria | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Olympic El Qanah FC – Al-Ittihad Alexandria | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 0-2 | 0,00 € |
+| 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Zamora CF – Real Betis | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-15 | directo_lab | Chippa United – AmaZulu | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ✅ 1-1 | 0,00 € |
