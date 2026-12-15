@@ -5,7 +5,7 @@ Para cada torneo de datos/hist/<gira>/ y cada campo usado en las rondas 1-2. Gua
 import os, json, gzip, time, glob, urllib.request, urllib.error, urllib.parse
 
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
-T0 = time.time(); LIMITE = 320 * 60
+T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 EST = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado',
        'CT': 'Connecticut', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho',
        'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine',

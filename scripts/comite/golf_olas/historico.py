@@ -7,7 +7,7 @@ import os, sys, json, gzip, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
-T0 = time.time(); LIMITE = 320 * 60
+T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 
 
 def http(url, n=4):

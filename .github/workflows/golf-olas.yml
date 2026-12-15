@@ -19,6 +19,7 @@ on:
         default: ''
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: golf-olas-${{ inputs.orden || 'registro' }}
   cancel-in-progress: false
