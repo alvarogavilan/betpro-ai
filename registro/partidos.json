@@ -998,5 +998,33 @@
 "wind":9.7,
 "gust":20.4,
 "lluvia":0.0
+},
+"NCAAF:401874404":{
+"id":"NCAAF:401874404",
+"liga":"NCAAF",
+"ko":1797386400.0,
+"home":"UNT",
+"away":"BUFF",
+"hn":[
+"North Texas",
+"North Texas Mean Green",
+"North Texas",
+"Mean Green"
+],
+"an":[
+"Buffalo",
+"Buffalo Bulls",
+"Buffalo",
+"Bulls"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Frisco",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
