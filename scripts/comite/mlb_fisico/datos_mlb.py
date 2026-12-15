@@ -334,8 +334,7 @@ def etapa_kalshi():
         if not cur or not d:
             break
     log('series MLB de Kalshi:', sers)
-    claves = ('TOTAL', 'RUNS', 'F5', '1H', 'FIRST', 'INNING', 'RFI', 'SPREAD')
-    elegidas = [s for s, t in sers if any(c in s for c in claves) or any(c in (t or '').upper() for c in ('TOTAL', 'RUNS', 'FIRST 5', 'INNING'))]
+    elegidas = [x for x in ('KXMLBTOTAL', 'KXMLBF5TOTAL', 'KXMLBRFI') if x in {t for t, _ in sers}]   # solo carreras
     log('series elegidas:', elegidas)
     filas = []
     for s in elegidas:
