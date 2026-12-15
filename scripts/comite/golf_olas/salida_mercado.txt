@@ -1,0 +1,167 @@
+====================================================================================================
+MERCADO (Kalshi y Polymarket, operaciones reales) · variable pr_v1 · umbral 2.0 mph · precio de compra ≥ 3.0 c
+====================================================================================================
+mercados de jugador emparejados con olas y con operación antes de la 1.ª salida: 9152 · torneos 73 · 2025-02-06 → 2026-12-10
+
+R1: 944 mercados · series ['KXDPWORLDTOURR1LEAD', 'KXPGAR1LEAD', 'KXPGAR1TOP10', 'KXPGAR1TOP5', 'POLY_R1']
+  todos                                    n=  944  Σprecio  135.13  Σresultado   86.85  exceso  -48.28  z -4.72  ROI comprar SÍ -42.0%  ROI comprar NO +13.4%
+  ola tranquila (|Δ| ≥ 2.0)                n=  223  Σprecio   31.41  Σresultado   24.00  exceso   -7.41  z -1.49  ROI comprar SÍ -36.1%  ROI comprar NO +2.1%
+  ola ventosa (|Δ| ≥ 2.0)                  n=  179  Σprecio   22.74  Σresultado    9.00  exceso  -13.74  z -3.25  ROI comprar SÍ -63.7%  ROI comprar NO +25.2%
+  olas parecidas (|Δ| < 2.0)               n=  542  Σprecio   80.98  Σresultado   53.85  exceso  -27.13  z -3.45  ROI comprar SÍ -37.3%  ROI comprar NO +14.2%
+  movimiento del precio desde antes del sorteo de horarios: tranquila +0.75 c (n 33) · ventosa +0.44 c (n 27)
+
+R2_36h: 96 mercados · series ['KXPGAR2LEAD', 'KXPGAR2TOP10']
+  todos                                    n=   96  Σprecio   14.38  Σresultado    8.33  exceso   -6.05  z -2.08  ROI comprar SÍ -44.8%  ROI comprar NO +39.6%
+  ola tranquila (|Δ| ≥ 2.0)                n=   14  Σprecio    2.14  Σresultado    0.00  exceso   -2.14  z -2.07  ROI comprar SÍ -105.9%  ROI comprar NO +80.9%
+  ola ventosa (|Δ| ≥ 2.0)                  n=   13  Σprecio    1.30  Σresultado    0.00  exceso   -1.30  z -1.25  ROI comprar SÍ -106.3%  ROI comprar NO +10.4%
+  olas parecidas (|Δ| < 2.0)               n=   69  Σprecio   10.94  Σresultado    8.33  exceso   -2.61  z -1.04  ROI comprar SÍ -20.8%  ROI comprar NO +36.7%
+
+TORNEO: 8112 mercados · series ['KXDPWORLDTOUR', 'KXDPWORLDTOURMAKECUT', 'KXPGAMAKECUT', 'KXPGATOP10', 'KXPGATOP20', 'KXPGATOP5', 'KXPGATOUR', 'POLY_TORNEO']
+  todos                                    n= 8112  Σprecio 1805.35  Σresultado 1753.00  exceso  -52.35  z -1.63  ROI comprar SÍ -15.6%  ROI comprar NO -1.3%
+  ola tranquila (|Δ| ≥ 2.0)                n= 1675  Σprecio  371.96  Σresultado  354.00  exceso  -17.96  z -1.23  ROI comprar SÍ -11.4%  ROI comprar NO -0.8%
+  ola ventosa (|Δ| ≥ 2.0)                  n= 1595  Σprecio  348.63  Σresultado  316.00  exceso  -32.63  z -2.30  ROI comprar SÍ -24.0%  ROI comprar NO +1.6%
+  olas parecidas (|Δ| < 2.0)               n= 4540  Σprecio  994.16  Σresultado  999.00  exceso   +4.84  z +0.20  ROI comprar SÍ -13.7%  ROI comprar NO -2.7%
+  movimiento del precio desde antes del sorteo de horarios: tranquila +0.68 c (n 842) · ventosa -0.04 c (n 809)
+
+H2H: 0 mercados · series []
+  todos                                    n=0
+  ola tranquila (|Δ| ≥ 2.0)                n=0
+  ola ventosa (|Δ| ≥ 2.0)                  n=0
+  olas parecidas (|Δ| < 2.0)               n=0
+
+CONTRASTE RELATIVO: con el sesgo general de cada familia (Σresultado/Σprecio de todos) como base, ¿la ola
+ventosa rinde menos de lo que su precio dice? z = (obs − esperado)/√Σq(1−q), q = p·razón general.
+  R1      tranquila  n=  223  esperado   20.19  real   24.00  ×1.19  z +0.91
+  R1      ventosa    n=  179  esperado   14.61  real    9.00  ×0.62  z -1.58
+      1.ª mitad (corte 2026-04-30): NO a la ventosa n=63 ROI +7.6% · SÍ a la tranquila n=68 ROI -87.2%
+      2.ª mitad (corte 2026-04-30): NO a la ventosa n=116 ROI +34.8% · SÍ a la tranquila n=155 ROI -13.7%
+  R2_36h  tranquila  n=   14  esperado    1.24  real    0.00  ×0.00  z -1.32
+  R2_36h  ventosa    n=   13  esperado    0.75  real    0.00  ×0.00  z -0.92
+      1.ª mitad (corte 2026-07-02): NO a la ventosa n=5 ROI +4.6% · SÍ a la tranquila n=6 ROI -105.6%
+      2.ª mitad (corte 2026-07-02): NO a la ventosa n=8 ROI +14.0% · SÍ a la tranquila n=8 ROI -106.2%
+  TORNEO  tranquila  n= 1675  esperado  361.17  real  354.00  ×0.98  z -0.49
+  TORNEO  ventosa    n= 1595  esperado  338.52  real  316.00  ×0.93  z -1.59
+      1.ª mitad (corte 2026-03-05): NO a la ventosa n=584 ROI +5.3% · SÍ a la tranquila n=648 ROI -18.4%
+      2.ª mitad (corte 2026-03-05): NO a la ventosa n=1011 ROI -0.5% · SÍ a la tranquila n=1027 ROI -7.0%
+
+SOLO POLYMARKET (operaciones reales data-api v2):
+R1: 12 mercados · torneos 2
+  todos                                    n=   12  Σprecio    3.40  Σresultado    0.00  exceso   -3.40  z -2.37  ROI comprar SÍ -105.0%  ROI comprar NO +43.6%
+  ola tranquila (|Δ| ≥ 2.0)                n=    5  Σprecio    1.54  Σresultado    0.00  exceso   -1.54  z -1.57  ROI comprar SÍ -104.8%  ROI comprar NO +45.8%
+  ola ventosa (|Δ| ≥ 2.0)                  n=    7  Σprecio    1.85  Σresultado    0.00  exceso   -1.85  z -1.77  ROI comprar SÍ -105.1%  ROI comprar NO +42.0%
+TORNEO: 911 mercados · torneos 36
+  todos                                    n=  911  Σprecio  126.64  Σresultado   98.00  exceso  -28.64  z -3.06  ROI comprar SÍ -32.3%  ROI comprar NO +7.1%
+  ola tranquila (|Δ| ≥ 2.0)                n=  213  Σprecio   22.07  Σresultado   16.00  exceso   -6.07  z -1.49  ROI comprar SÍ -32.1%  ROI comprar NO +3.0%
+  ola ventosa (|Δ| ≥ 2.0)                  n=  208  Σprecio   21.60  Σresultado   21.00  exceso   -0.60  z -0.15  ROI comprar SÍ -41.5%  ROI comprar NO -1.9%
+
+====================================================================================================
+MERCADO (Kalshi y Polymarket, operaciones reales) · variable pr_v1 · umbral 3.0 mph · precio de compra ≥ 3.0 c
+====================================================================================================
+mercados de jugador emparejados con olas y con operación antes de la 1.ª salida: 9152 · torneos 73 · 2025-02-06 → 2026-12-10
+
+R1: 944 mercados · series ['KXDPWORLDTOURR1LEAD', 'KXPGAR1LEAD', 'KXPGAR1TOP10', 'KXPGAR1TOP5', 'POLY_R1']
+  todos                                    n=  944  Σprecio  135.13  Σresultado   86.85  exceso  -48.28  z -4.72  ROI comprar SÍ -42.0%  ROI comprar NO +13.4%
+  ola tranquila (|Δ| ≥ 3.0)                n=   88  Σprecio    9.02  Σresultado    7.00  exceso   -2.02  z -0.73  ROI comprar SÍ -47.4%  ROI comprar NO +1.0%
+  ola ventosa (|Δ| ≥ 3.0)                  n=   70  Σprecio    7.74  Σresultado    2.00  exceso   -5.74  z -2.37  ROI comprar SÍ -86.8%  ROI comprar NO +52.0%
+  olas parecidas (|Δ| < 3.0)               n=  786  Σprecio  118.38  Σresultado   77.85  exceso  -40.53  z -4.24  ROI comprar SÍ -37.4%  ROI comprar NO +11.4%
+  movimiento del precio desde antes del sorteo de horarios: tranquila +0.92 c (n 20) · ventosa +1.73 c (n 15)
+
+R2_36h: 96 mercados · series ['KXPGAR2LEAD', 'KXPGAR2TOP10']
+  todos                                    n=   96  Σprecio   14.38  Σresultado    8.33  exceso   -6.05  z -2.08  ROI comprar SÍ -44.8%  ROI comprar NO +39.6%
+  ola tranquila (|Δ| ≥ 3.0)                n=    8  Σprecio    0.96  Σresultado    0.00  exceso   -0.96  z -1.11  ROI comprar SÍ -106.2%  ROI comprar NO +13.4%
+  ola ventosa (|Δ| ≥ 3.0)                  n=    8  Σprecio    1.02  Σresultado    0.00  exceso   -1.02  z -1.13  ROI comprar SÍ -106.1%  ROI comprar NO +14.0%
+  olas parecidas (|Δ| < 3.0)               n=   80  Σprecio   12.40  Σresultado    8.33  exceso   -4.07  z -1.55  ROI comprar SÍ -32.5%  ROI comprar NO +44.7%
+
+TORNEO: 8112 mercados · series ['KXDPWORLDTOUR', 'KXDPWORLDTOURMAKECUT', 'KXPGAMAKECUT', 'KXPGATOP10', 'KXPGATOP20', 'KXPGATOP5', 'KXPGATOUR', 'POLY_TORNEO']
+  todos                                    n= 8112  Σprecio 1805.35  Σresultado 1753.00  exceso  -52.35  z -1.63  ROI comprar SÍ -15.6%  ROI comprar NO -1.3%
+  ola tranquila (|Δ| ≥ 3.0)                n=  704  Σprecio  157.04  Σresultado  145.00  exceso  -12.04  z -1.27  ROI comprar SÍ -18.9%  ROI comprar NO -0.2%
+  ola ventosa (|Δ| ≥ 3.0)                  n=  681  Σprecio  154.63  Σresultado  151.00  exceso   -3.63  z -0.39  ROI comprar SÍ -8.8%  ROI comprar NO -2.4%
+  olas parecidas (|Δ| < 3.0)               n= 6425  Σprecio 1403.06  Σresultado 1373.00  exceso  -30.06  z -1.05  ROI comprar SÍ -15.6%  ROI comprar NO -1.4%
+  movimiento del precio desde antes del sorteo de horarios: tranquila +0.37 c (n 385) · ventosa -0.21 c (n 378)
+
+H2H: 0 mercados · series []
+  todos                                    n=0
+  ola tranquila (|Δ| ≥ 3.0)                n=0
+  ola ventosa (|Δ| ≥ 3.0)                  n=0
+  olas parecidas (|Δ| < 3.0)               n=0
+
+CONTRASTE RELATIVO: con el sesgo general de cada familia (Σresultado/Σprecio de todos) como base, ¿la ola
+ventosa rinde menos de lo que su precio dice? z = (obs − esperado)/√Σq(1−q), q = p·razón general.
+  R1      tranquila  n=   88  esperado    5.80  real    7.00  ×1.21  z +0.53
+  R1      ventosa    n=   70  esperado    4.98  real    2.00  ×0.40  z -1.45
+      1.ª mitad (corte 2026-03-26): NO a la ventosa n=19 ROI +4.3% · SÍ a la tranquila n=21 ROI -106.7%
+      2.ª mitad (corte 2026-03-26): NO a la ventosa n=51 ROI +69.8% · SÍ a la tranquila n=67 ROI -28.8%
+  R2_36h  tranquila  n=    8  esperado    0.56  real    0.00  ×0.00  z -0.80
+  R2_36h  ventosa    n=    8  esperado    0.59  real    0.00  ×0.00  z -0.82
+  TORNEO  tranquila  n=  704  esperado  152.48  real  145.00  ×0.95  z -0.79
+  TORNEO  ventosa    n=  681  esperado  150.15  real  151.00  ×1.01  z +0.09
+      1.ª mitad (corte 2025-08-28): NO a la ventosa n=44 ROI +4.6% · SÍ a la tranquila n=49 ROI +29.4%
+      2.ª mitad (corte 2025-08-28): NO a la ventosa n=637 ROI -2.9% · SÍ a la tranquila n=655 ROI -22.5%
+
+SOLO POLYMARKET (operaciones reales data-api v2):
+R1: 12 mercados · torneos 2
+  todos                                    n=   12  Σprecio    3.40  Σresultado    0.00  exceso   -3.40  z -2.37  ROI comprar SÍ -105.0%  ROI comprar NO +43.6%
+  ola tranquila (|Δ| ≥ 3.0)                n=0
+  ola ventosa (|Δ| ≥ 3.0)                  n=0
+TORNEO: 911 mercados · torneos 36
+  todos                                    n=  911  Σprecio  126.64  Σresultado   98.00  exceso  -28.64  z -3.06  ROI comprar SÍ -32.3%  ROI comprar NO +7.1%
+  ola tranquila (|Δ| ≥ 3.0)                n=   71  Σprecio    7.04  Σresultado    5.00  exceso   -2.04  z -0.88  ROI comprar SÍ -40.2%  ROI comprar NO +2.6%
+  ola ventosa (|Δ| ≥ 3.0)                  n=   66  Σprecio    8.77  Σresultado   10.00  exceso   +1.23  z +0.50  ROI comprar SÍ +5.3%  ROI comprar NO -5.4%
+
+====================================================================================================
+MERCADO (Kalshi y Polymarket, operaciones reales) · variable pr_v2 · umbral 2.0 mph · precio de compra ≥ 3.0 c
+====================================================================================================
+mercados de jugador emparejados con olas y con operación antes de la 1.ª salida: 9152 · torneos 73 · 2025-02-06 → 2026-12-10
+
+R1: 944 mercados · series ['KXDPWORLDTOURR1LEAD', 'KXPGAR1LEAD', 'KXPGAR1TOP10', 'KXPGAR1TOP5', 'POLY_R1']
+  todos                                    n=  944  Σprecio  135.13  Σresultado   86.85  exceso  -48.28  z -4.72  ROI comprar SÍ -42.0%  ROI comprar NO +13.4%
+  ola tranquila (|Δ| ≥ 2.0)                n=  241  Σprecio   34.63  Σresultado   24.25  exceso  -10.38  z -2.01  ROI comprar SÍ -34.6%  ROI comprar NO +17.2%
+  ola ventosa (|Δ| ≥ 2.0)                  n=  211  Σprecio   31.09  Σresultado   16.00  exceso  -15.09  z -3.09  ROI comprar SÍ -53.8%  ROI comprar NO +8.2%
+  olas parecidas (|Δ| < 2.0)               n=  492  Σprecio   69.41  Σresultado   46.60  exceso  -22.81  z -3.10  ROI comprar SÍ -40.6%  ROI comprar NO +13.8%
+  movimiento del precio desde antes del sorteo de horarios: tranquila -1.97 c (n 45) · ventosa +0.06 c (n 33)
+
+R2_36h: 96 mercados · series ['KXPGAR2LEAD', 'KXPGAR2TOP10']
+  todos                                    n=   96  Σprecio   14.38  Σresultado    8.33  exceso   -6.05  z -2.08  ROI comprar SÍ -44.8%  ROI comprar NO +39.6%
+  ola tranquila (|Δ| ≥ 2.0)                n=   31  Σprecio    5.50  Σresultado    4.00  exceso   -1.50  z -0.84  ROI comprar SÍ -43.3%  ROI comprar NO +36.5%
+  ola ventosa (|Δ| ≥ 2.0)                  n=   28  Σprecio    3.40  Σresultado    3.00  exceso   -0.40  z -0.25  ROI comprar SÍ +12.1%  ROI comprar NO +0.8%
+  olas parecidas (|Δ| < 2.0)               n=   37  Σprecio    5.48  Σresultado    1.33  exceso   -4.15  z -2.54  ROI comprar SÍ -89.1%  ROI comprar NO +71.4%
+  movimiento del precio desde antes del sorteo de horarios: tranquila -5.20 c (n 5) · ventosa -7.00 c (n 3)
+
+TORNEO: 8112 mercados · series ['KXDPWORLDTOUR', 'KXDPWORLDTOURMAKECUT', 'KXPGAMAKECUT', 'KXPGATOP10', 'KXPGATOP20', 'KXPGATOP5', 'KXPGATOUR', 'POLY_TORNEO']
+  todos                                    n= 8112  Σprecio 1805.35  Σresultado 1753.00  exceso  -52.35  z -1.63  ROI comprar SÍ -15.6%  ROI comprar NO -1.3%
+  ola tranquila (|Δ| ≥ 2.0)                n= 2208  Σprecio  488.91  Σresultado  458.00  exceso  -30.91  z -1.84  ROI comprar SÍ -24.8%  ROI comprar NO -0.7%
+  ola ventosa (|Δ| ≥ 2.0)                  n= 2193  Σprecio  499.97  Σresultado  526.00  exceso  +26.03  z +1.54  ROI comprar SÍ -1.3%  ROI comprar NO -5.9%
+  olas parecidas (|Δ| < 2.0)               n= 3409  Σprecio  725.85  Σresultado  685.00  exceso  -40.85  z -1.98  ROI comprar SÍ -18.2%  ROI comprar NO +1.0%
+  movimiento del precio desde antes del sorteo de horarios: tranquila +0.32 c (n 1347) · ventosa -0.07 c (n 1375)
+
+H2H: 0 mercados · series []
+  todos                                    n=0
+  ola tranquila (|Δ| ≥ 2.0)                n=0
+  ola ventosa (|Δ| ≥ 2.0)                  n=0
+  olas parecidas (|Δ| < 2.0)               n=0
+
+CONTRASTE RELATIVO: con el sesgo general de cada familia (Σresultado/Σprecio de todos) como base, ¿la ola
+ventosa rinde menos de lo que su precio dice? z = (obs − esperado)/√Σq(1−q), q = p·razón general.
+  R1      tranquila  n=  241  esperado   22.26  real   24.25  ×1.09  z +0.46
+  R1      ventosa    n=  211  esperado   19.98  real   16.00  ×0.80  z -0.97
+      1.ª mitad (corte 2026-05-07): NO a la ventosa n=111 ROI +12.1% · SÍ a la tranquila n=128 ROI -67.7%
+      2.ª mitad (corte 2026-05-07): NO a la ventosa n=100 ROI +3.8% · SÍ a la tranquila n=113 ROI +2.8%
+  R2_36h  tranquila  n=   31  esperado    3.19  real    4.00  ×1.26  z +0.52
+  R2_36h  ventosa    n=   28  esperado    1.97  real    3.00  ×1.52  z +0.79
+      1.ª mitad (corte 2026-05-21): NO a la ventosa n=12 ROI -0.7% · SÍ a la tranquila n=11 ROI -105.3%
+      2.ª mitad (corte 2026-05-21): NO a la ventosa n=16 ROI +2.0% · SÍ a la tranquila n=20 ROI -9.2%
+  TORNEO  tranquila  n= 2208  esperado  474.74  real  458.00  ×0.96  z -1.00
+  TORNEO  ventosa    n= 2193  esperado  485.47  real  526.00  ×1.08  z +2.41
+      1.ª mitad (corte 2026-03-19): NO a la ventosa n=458 ROI -7.4% · SÍ a la tranquila n=487 ROI -30.7%
+      2.ª mitad (corte 2026-03-19): NO a la ventosa n=1735 ROI -5.5% · SÍ a la tranquila n=1721 ROI -23.1%
+
+SOLO POLYMARKET (operaciones reales data-api v2):
+R1: 12 mercados · torneos 2
+  todos                                    n=   12  Σprecio    3.40  Σresultado    0.00  exceso   -3.40  z -2.37  ROI comprar SÍ -105.0%  ROI comprar NO +43.6%
+  ola tranquila (|Δ| ≥ 2.0)                n=0
+  ola ventosa (|Δ| ≥ 2.0)                  n=    2  Σprecio    0.07  Σresultado    0.00  exceso   -0.07  z -0.27  ROI comprar SÍ -106.8%  ROI comprar NO +2.4%
+TORNEO: 911 mercados · torneos 36
+  todos                                    n=  911  Σprecio  126.64  Σresultado   98.00  exceso  -28.64  z -3.06  ROI comprar SÍ -32.3%  ROI comprar NO +7.1%
+  ola tranquila (|Δ| ≥ 2.0)                n=  190  Σprecio   24.87  Σresultado   19.00  exceso   -5.87  z -1.43  ROI comprar SÍ -41.7%  ROI comprar NO +4.9%
+  ola ventosa (|Δ| ≥ 2.0)                  n=  188  Σprecio   25.50  Σresultado   28.00  exceso   +2.50  z +0.60  ROI comprar SÍ -17.6%  ROI comprar NO -5.8%
+
