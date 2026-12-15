@@ -94,8 +94,8 @@ for lo, hi in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 6), (6, 99)):
 # ---------------- 2. PROTOCOLO con PREVISIÓN (lo que se sabe al apostar) ----------------
 print('\n' + '-' * 100 + '\n2. PROTOCOLO con la PREVISIÓN (ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 %, por fecha de torneo)\n' + '-' * 100)
 fuentes = [('pr_v2', 'previsión 2 días antes, viento'), ('pr_r2', 'previsión 2 días antes, rachas'),
-           ('pr_v1', 'previsión 1 día antes, viento'), ('pr_r1', 'previsión 1 día antes, rachas'),
-           ('hf_v', 'previsión archivada (≈0-1 día), viento'), ('hf_r', 'previsión archivada (≈0-1 día), rachas')]
+           ('pr_v1', 'previsión 1 día antes, viento'), ('pr_r1', 'previsión 1 día antes, rachas')]
+# (la «previsión archivada» de Open-Meteo junta las últimas ejecuciones, casi a tiempo real: no se sabe al apostar → fuera)
 UMBR = (2, 3, 4, 5)
 variantes = []
 for k, nom in fuentes:
@@ -115,8 +115,8 @@ for k, nom in fuentes:
         fm = lambda x: f'n={x[0]:>3} {x[1]:+.2f} (z {x[3]:+.1f})' if x[1] is not None else f'n={x[0]:>3}   —'
         print(f'   umbral {thr} mph   ENTRENO {fm(a)}   ELEGIR {fm(b)}')
 nvar = len(variantes)
-aprob = [v for v in variantes if v['tr'][3] and v['tr'][3] >= 2 and v['el'][3] and v['el'][3] >= 2]
-print(f'\nVariantes probadas: {nvar} (fuente × umbral). Aprobadas (z ≥ 2 en ENTRENO y en ELEGIR): {len(aprob)} · '
+aprob = [v for v in variantes if v['tr'][3] and v['tr'][3] >= 2 and v['el'][3] and v['el'][3] >= 2 and v['el'][0] >= 8]
+print(f'\nVariantes probadas: {nvar} (fuente × umbral). Aprobadas (z ≥ 2 en ENTRENO y en ELEGIR, n ≥ 8 en ELEGIR): {len(aprob)} · '
       f'esperadas por azar ≈ {nvar * 0.023 * 0.023:.2f} (si no hubiera efecto)')
 if aprob:
     mejor = max(aprob, key=lambda v: (v['el'][3], v['el'][0]))
@@ -131,7 +131,7 @@ else:
 
 # ---------------- 3. TRADUCCIÓN A MERCADOS (empírico, sin cuotas) ----------------
 print('\n' + '-' * 100 + '\n3. ¿Cuánto mueve las probabilidades? (empírico; ola tranquila = la de menos viento PREVISTO)\n' + '-' * 100)
-kk = mejor['k'] if mejor else 'hf_v'; thr = mejor['thr'] if mejor else 3
+kk = mejor['k'] if mejor else 'pr_v1'; thr = mejor['thr'] if mejor else 3
 por_ev = defaultdict(list)
 for j in J:
     por_ev[j['ev']].append(j)
