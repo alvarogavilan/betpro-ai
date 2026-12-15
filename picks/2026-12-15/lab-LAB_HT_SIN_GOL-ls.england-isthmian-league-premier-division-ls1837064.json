@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-isthmian-league-premier-division-ls1837064",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T20:15:35.274Z",
+ "inicio": "2026-12-15T20:15:35.274Z",
+ "partido": "Cray Wanderers – Leatherhead",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-isthmian-league-premier-division",
+  "evento": "ls1837064",
+  "dia": "2026-12-15",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
