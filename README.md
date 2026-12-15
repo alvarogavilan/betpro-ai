@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 21:30 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 21:42 UTC.
 
 ## Balance
 
@@ -17,6 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | directo_lab | FC Cartagena – Sevilla | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Bologna – Palermo | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Real Zaragoza – Barcelona | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Antequera CF – Villarreal | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Real Bedford – Kettering Town | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Halesowen Town FC – Peterborough Sports | Menos de 3,5 goles del partido (iba 1-2, min 82) | 1,59 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Guiseley – Bamber Bridge | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
@@ -46,7 +50,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Durban City – Marumo Gallants | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ✅ 0-2 | 0,00 € |
-| 2026-12-15 | directo_lab | Concordia Chiajna – Steaua Bucuresti | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Concordia Chiajna – Steaua Bucuresti | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Al Ahli – Al Ettifaq | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Zamora CF – Real Betis | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | CE Europa – Málaga | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
