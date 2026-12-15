@@ -301,7 +301,80 @@ bullpen_cansado→menos           p90  6827 -0.046 1936 -0.076 -3.510 2677 -0.03
     dentro_y_frio→más ≤-8mph y ≤60F   458 -0.098  279 -0.046 -0.803   94 -0.110 -1.118   85 -0.254 -2.477 False    False
   dentro_y_frio→menos ≤-8mph y ≤60F   458  0.007  279 -0.041 -0.715   94  0.011  0.110   85  0.160  1.579 False    False
 
-(sin datos de Kalshi)
+=== 3) Kalshi: mercados MLB liquidados 17286 · por serie {'KXMLBTOTAL': 7473, 'KXMLBF5TOTAL': 7353, 'KXMLBRFI': 2460}
+con bid/ask previo, horquilla ≤0,10 y volumen previo ≥20: 11135 {'KXMLBTOTAL': 5095, 'KXMLBF5TOTAL': 4318, 'KXMLBRFI': 1722}
+
+-- KXMLBF5TOTAL: 1713 partidos · «sí» (más) ROI -0.030 · «no» (menos) ROI -0.069 · títulos ej.: 'First 5 innings: Over 4.5 runs'
+   viento fuera ≥8        compra «si» (teoría) n  165 ROI +0.010 z +0.15
+   viento fuera ≥8        compra «no»           n  165 ROI -0.109 z -1.34
+   viento fuera ≥10       compra «si» (teoría) n   91 ROI +0.047 z +0.50
+   viento fuera ≥10       compra «no»           n   91 ROI -0.152 z -1.39
+   viento dentro ≤−8      compra «si»           n   67 ROI -0.188 z -1.71
+   viento dentro ≤−8      compra «no» (teoría) n   67 ROI +0.049 z +0.41
+   viento dentro ≤−10     compra «si»           n   29 ROI -0.144 z -0.90
+   viento dentro ≤−10     compra «no» (teoría) n   29 ROI -0.087 z -0.48
+   calor ≥85F             compra «si» (teoría) n  310 ROI -0.027 z -0.56
+   calor ≥85F             compra «no»           n  310 ROI -0.058 z -0.88
+   frío ≤55F              compra «si»           n    5 ROI +0.193 z +0.40
+   frío ≤55F              compra «no» (teoría) n    5 ROI -0.216 z -0.45
+   Wrigley fuera ≥5       compra «si» (teoría) n   13 ROI +0.191 z +0.97
+   Wrigley fuera ≥5       compra «no»           n   13 ROI -0.473 z -1.69
+   Wrigley dentro ≤−5     compra «si»           n   15 ROI -0.306 z -1.16
+   Wrigley dentro ≤−5     compra «no» (teoría) n   15 ROI +0.260 z +1.09
+   árbitro alto           compra «si» (teoría) n  194 ROI +0.017 z +0.25
+   árbitro alto           compra «no»           n  194 ROI -0.112 z -1.56
+   árbitro bajo           compra «si»           n  123 ROI -0.154 z -1.88
+   árbitro bajo           compra «no» (teoría) n  123 ROI +0.031 z +0.35
+   día tras noche         compra «si»           n  423 ROI -0.041 z -0.92
+   día tras noche         compra «no» (teoría) n  423 ROI -0.072 z -1.48
+
+-- KXMLBRFI: 1721 partidos · «sí» (más) ROI -0.016 · «no» (menos) ROI -0.084 · títulos ej.: '1st inning: Over 0.5 runs'
+   viento fuera ≥8        compra «si» (teoría) n  167 ROI +0.042 z +0.57
+   viento fuera ≥8        compra «no»           n  167 ROI -0.147 z -1.99
+   viento fuera ≥10       compra «si» (teoría) n   92 ROI +0.137 z +1.39
+   viento fuera ≥10       compra «no»           n   92 ROI -0.242 z -2.48
+   viento dentro ≤−8      compra «si»           n   67 ROI -0.036 z -0.30
+   viento dentro ≤−8      compra «no» (teoría) n   67 ROI -0.085 z -0.76
+   viento dentro ≤−10     compra «si»           n   29 ROI -0.109 z -0.57
+   viento dentro ≤−10     compra «no» (teoría) n   29 ROI +0.011 z +0.06
+   calor ≥85F             compra «si» (teoría) n  315 ROI +0.052 z +1.01
+   calor ≥85F             compra «no»           n  315 ROI -0.160 z -2.89
+   frío ≤55F              compra «si»           n    6 ROI +0.077 z +0.16
+   frío ≤55F              compra «no» (teoría) n    6 ROI -0.161 z -0.43
+   Wrigley fuera ≥5       compra «si» (teoría) n   13 ROI +0.355 z +1.64
+   Wrigley fuera ≥5       compra «no»           n   13 ROI -0.491 z -1.83
+   Wrigley dentro ≤−5     compra «si»           n   15 ROI +0.112 z +0.40
+   Wrigley dentro ≤−5     compra «no» (teoría) n   15 ROI -0.208 z -0.92
+   árbitro alto           compra «si» (teoría) n  196 ROI -0.031 z -0.44
+   árbitro alto           compra «no»           n  196 ROI -0.058 z -0.86
+   árbitro bajo           compra «si»           n  123 ROI +0.121 z +1.38
+   árbitro bajo           compra «no» (teoría) n  123 ROI -0.215 z -2.57
+   día tras noche         compra «si»           n  428 ROI -0.019 z -0.40
+   día tras noche         compra «no» (teoría) n  428 ROI -0.085 z -1.87
+
+-- KXMLBTOTAL: 1715 partidos · «sí» (más) ROI +0.041 · «no» (menos) ROI -0.036 · títulos ej.: 'Over 8.5 runs scored'
+   viento fuera ≥8        compra «si» (teoría) n  166 ROI +0.025 z +0.28
+   viento fuera ≥8        compra «no»           n  166 ROI +0.021 z +0.27
+   viento fuera ≥10       compra «si» (teoría) n   92 ROI +0.017 z +0.14
+   viento fuera ≥10       compra «no»           n   92 ROI +0.013 z +0.13
+   viento dentro ≤−8      compra «si»           n   67 ROI -0.042 z -0.35
+   viento dentro ≤−8      compra «no» (teoría) n   67 ROI -0.011 z -0.09
+   viento dentro ≤−10     compra «si»           n   29 ROI -0.217 z -1.23
+   viento dentro ≤−10     compra «no» (teoría) n   29 ROI +0.151 z +0.82
+   calor ≥85F             compra «si» (teoría) n  312 ROI -0.011 z -0.18
+   calor ≥85F             compra «no»           n  312 ROI -0.008 z -0.15
+   frío ≤55F              compra «si»           n    6 ROI -0.210 z -0.42
+   frío ≤55F              compra «no» (teoría) n    6 ROI +0.346 z +0.81
+   Wrigley fuera ≥5       compra «si» (teoría) n   13 ROI +0.369 z +1.07
+   Wrigley fuera ≥5       compra «no»           n   13 ROI -0.238 z -0.85
+   Wrigley dentro ≤−5     compra «si»           n   15 ROI -0.069 z -0.26
+   Wrigley dentro ≤−5     compra «no» (teoría) n   15 ROI +0.048 z +0.18
+   árbitro alto           compra «si» (teoría) n  193 ROI +0.025 z +0.30
+   árbitro alto           compra «no»           n  193 ROI +0.002 z +0.03
+   árbitro bajo           compra «si»           n  123 ROI +0.104 z +1.09
+   árbitro bajo           compra «no» (teoría) n  123 ROI -0.102 z -1.16
+   día tras noche         compra «si»           n  428 ROI -0.021 z -0.41
+   día tras noche         compra «no» (teoría) n  428 ROI +0.005 z +0.10
 
 === 4) F5 (5 primeras entradas): no hay líneas F5 históricas gratis; efecto frente a 0,53·línea del partido
 proporción media F5/línea: 0.599 (n 40056)
