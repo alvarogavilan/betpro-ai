@@ -35,6 +35,8 @@ if ORDEN == 'sonda':
     sonda()
 else:
     import importlib.util
+    if not os.path.exists(os.path.join(AQUI, ORDEN + '.py')):
+        print('sin', ORDEN); sys.exit(0)
     spec = importlib.util.spec_from_file_location('m', os.path.join(AQUI, ORDEN + '.py'))
     m = importlib.util.module_from_spec(spec); sys.modules['m'] = m; spec.loader.exec_module(m)
     m.main(DIR, EXTRA)
