@@ -9,7 +9,7 @@
  "partido": "St.Truiden – Ajax",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "sin_resultado",
  "resolver": {
   "liga": "ls.conference-league-conference-league",
   "evento": "ls1883658",
