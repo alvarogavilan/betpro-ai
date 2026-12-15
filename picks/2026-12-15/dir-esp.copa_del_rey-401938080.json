@@ -1,0 +1,25 @@
+{
+ "id": "dir-esp.copa_del_rey-401938080",
+ "tipo": "directo",
+ "enviado": "2026-12-15T20:26:57.691Z",
+ "inicio": "2026-12-15T20:26:57.691Z",
+ "partido": "Real Zaragoza – Barcelona",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.22,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.copa_del_rey",
+  "evento": "401938080",
+  "dia": "2026-12-15",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Real Zaragoza vs Barcelona",
+  "cuota": 1.49,
+  "cuotaNeta": 1.48,
+  "importe": 22,
+  "cuotaMenos": 2.82,
+  "cuotaMenosNeta": 2.78
+ }
+}
