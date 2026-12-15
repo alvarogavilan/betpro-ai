@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
-T0 = time.time(); LIMITE = 320 * 60
+T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 SERIES = ('KXPGAR1LEAD KXPGAR1TOP5 KXPGAR1TOP10 KXPGAR1TOP20 KXPGAR2LEAD KXPGAR2TOP5 KXPGAR2TOP10 KXPGAMAKECUT '
           'KXPGATOP5 KXPGATOP10 KXPGATOP20 KXPGATOP40 KXPGATOUR KXGOLF KXGOLFTOURN KXPGAWIN KXPGAH2H KXGOLFH2H '
           'KXPGA3BALL KXPGA5BALL KXPGAGOLFERSCORE KXPGAROUNDSCORE KXPGAUNDERPAR KXPGALOWSCORE KXPGACUTLINE '
@@ -64,9 +64,7 @@ def trades(m):
 
 
 def campos(m):
-    return {k: m.get(k) for k in ('ticker', 'event_ticker', 'title', 'subtitle', 'yes_sub_title', 'no_sub_title',
-                                  'result', 'open_time', 'close_time', 'expiration_time', 'volume', 'status',
-                                  'rules_primary', 'custom_strike', 'floor_strike', 'last_price', '_hist')}
+    return {k: v for k, v in m.items() if k not in ('rules_secondary', 'price_ranges', 'price_level_structure')}
 
 
 def main(DIR, extra):
@@ -74,7 +72,7 @@ def main(DIR, extra):
     for st in series:
         if time.time() - T0 > LIMITE:
             print('tiempo agotado'); return
-        d = os.path.join(DIR, 'kalshi', st); os.makedirs(d, exist_ok=True)
+        d = os.path.join(DIR, 'kalshi2', st); os.makedirs(d, exist_ok=True)
         ms = []
         for path in ('/markets', '/historical/markets'):
             p = {'series_ticker': st, 'limit': 1000}

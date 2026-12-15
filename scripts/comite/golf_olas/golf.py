@@ -44,8 +44,19 @@ def sonda():
             print('evento', e['id'], e['name'], res)
 
 
+os.environ['GOLF_T0'] = str(time.time())
 if ORDEN == 'sonda':
     sonda()
+elif ORDEN == 'todo':
+    import importlib.util
+    for o in ('historico', 'viento', 'kalshi', 'poly'):
+        spec = importlib.util.spec_from_file_location(o, os.path.join(AQUI, o + '.py'))
+        m = importlib.util.module_from_spec(spec); sys.modules[o] = m; spec.loader.exec_module(m)
+        print('=====', o, flush=True)
+        try:
+            m.main(DIR, '')
+        except Exception as e:
+            print(o, 'falló', repr(e))
 else:
     import importlib.util
     if not os.path.exists(os.path.join(AQUI, ORDEN + '.py')):

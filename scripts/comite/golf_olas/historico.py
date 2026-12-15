@@ -7,7 +7,7 @@ import os, sys, json, gzip, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
-T0 = time.time(); LIMITE = 320 * 60
+T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 
 
 def http(url, n=4):
@@ -25,10 +25,14 @@ def http(url, n=4):
             return None
 
 
+NOMBRES = {}
+
+
 def jugador(tour, ev, pid):
     d = http(f'https://site.web.api.espn.com/apis/site/v2/sports/golf/{tour}/leaderboard/{ev}/playersummary?player={pid}')
     if not d:
         return None
+    NOMBRES[pid] = (d.get('profile') or {}).get('displayName')
     rs = []
     for r in d.get('rounds') or []:
         hoyos = len(r.get('linescores') or [])
@@ -44,9 +48,18 @@ def evento(tour, e, dest):
                'yardas': c.get('totalYards')} for c in core.get('courses') or []]
     comp = (e.get('competitions') or [{}])[0].get('competitors') or []
     ids = [(c['id'], (c.get('athlete') or {}).get('displayName'), c.get('order'), c.get('score')) for c in comp]
+    if not comp and e.get('_core'):
+        d = http(f'https://sports.core.api.espn.com/v2/sports/golf/leagues/{tour}/events/{ev}/competitions/{ev}/competitors?limit=300') or {}
+        for i, it in enumerate(d.get('items') or []):
+            ref = it.get('$ref') or ''
+            pid = ref.split('/competitors/')[-1].split('?')[0] if '/competitors/' in ref else None
+            if pid:
+                ids.append((pid, None, i + 1, None))
     with ThreadPoolExecutor(8) as ex:
         rs = list(ex.map(lambda x: jugador(tour, ev, x[0]), ids))
-    jug = [[i[0], i[1], i[2], i[3], r] for i, r in zip(ids, rs)]
+    jug = [[i[0], i[1] or NOMBRES.get(i[0]), i[2], i[3], r] for i, r in zip(ids, rs)]
+    if not jug:
+        return 0, 0
     falt = sum(r is None for r in rs)
     out = {'id': ev, 'tour': tour, 'nombre': e.get('name'), 'inicio': e.get('date'), 'fin': e.get('endDate'),
            'cursos': cursos, 'jug': jug, 'faltan': falt}
@@ -66,6 +79,14 @@ def main(DIR, extra):
                 print('sin scoreboard', tour, anio); continue
             d = os.path.join(DIR, 'hist', tour); os.makedirs(d, exist_ok=True)
             evs = sb.get('events') or []
+            ids = {e['id'] for e in evs}
+            # años antiguos: el scoreboard no trae todos los torneos; se completan con el calendario + API core
+            for c in ((sb.get('leagues') or [{}])[0].get('calendar') or []):
+                cid = str(c.get('id') or '')
+                fin = c.get('endDate') or ''
+                if cid and cid not in ids and fin[:4] == str(anio) and fin < time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(time.time() - 3 * 86400)):
+                    evs.append({'id': cid, 'name': c.get('label'), 'date': c.get('startDate'), 'endDate': fin,
+                                'status': {'type': {'state': 'post'}}, '_core': True})
             print(tour, anio, len(evs), 'torneos', flush=True)
             for e in evs:
                 if time.time() - T0 > LIMITE:

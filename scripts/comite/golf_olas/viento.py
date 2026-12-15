@@ -5,7 +5,7 @@ Para cada torneo de datos/hist/<gira>/ y cada campo usado en las rondas 1-2. Gua
 import os, json, gzip, time, glob, urllib.request, urllib.error, urllib.parse
 
 CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
-T0 = time.time(); LIMITE = 320 * 60
+T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 EST = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado',
        'CT': 'Connecticut', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho',
        'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine',
@@ -83,6 +83,11 @@ def main(DIR, extra):
         if not dias:
             continue
         d0, d1 = min(dias), max(dias)
+        if tour != 'pga' and e.get('inicio'):
+            # DP World Tour: ESPN da bien la hora del día pero no siempre la fecha → ventana amplia alrededor del inicio
+            import datetime as dt
+            i0 = dt.date.fromisoformat(e['inicio'][:10])
+            d0, d1 = (i0 - dt.timedelta(days=1)).isoformat(), (i0 + dt.timedelta(days=2)).isoformat()
         cursos = {str(c['id']): c for c in e['cursos']}
         for cid in campos:
             dest = os.path.join(DIR, 'viento', tour, f"{e['id']}_{cid}.json.gz")
