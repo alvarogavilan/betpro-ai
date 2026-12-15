@@ -9,7 +9,7 @@
  "partido": "FC Cartagena – Sevilla",
  "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 79)",
  "cuota": 1.69,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "esp.copa_del_rey",
   "evento": "401938072",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 1,5)",
+ "liquidado": "2026-12-15T23:24:22.054Z"
 }
