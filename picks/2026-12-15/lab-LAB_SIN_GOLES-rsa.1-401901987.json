@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-rsa.1-401901987",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T19:09:22.748Z",
+ "inicio": "2026-12-15T19:09:22.748Z",
+ "partido": "Kaizer Chiefs – TS Galaxy FC",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 82)",
+ "cuota": 1.55,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "rsa.1",
+  "evento": "401901987",
+  "dia": "2026-12-15",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
