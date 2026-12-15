@@ -542,5 +542,141 @@
 "admin1": "National Capital Territory of Delhi",
 "pais": "India",
 "punt": 2.03
+},
+"Madrid||Spain": {
+"lat": 40.4165,
+"lon": -3.70256,
+"nom": "Madrid",
+"admin1": "Madrid",
+"pais": "Spain",
+"punt": 2.1
+},
+"St. Andrews||Scotland": {
+"lat": 45.0737,
+"lon": -67.05312,
+"nom": "St. Andrews",
+"admin1": "New Brunswick",
+"pais": "Canada",
+"punt": 0.0
+},
+"Carnoustie||Scotland": {
+"lat": 56.50263,
+"lon": -2.7053,
+"nom": "Carnoustie",
+"admin1": "Scotland",
+"pais": "United Kingdom",
+"punt": 2.0
+},
+"Paris||France": {
+"lat": 48.85341,
+"lon": 2.3488,
+"nom": "Paris",
+"admin1": "\u00cele-de-France Region",
+"pais": "France",
+"punt": 2.1
+},
+"Surrey||England": {
+"lat": 49.10635,
+"lon": -122.82509,
+"nom": "Surrey",
+"admin1": "British Columbia",
+"pais": "Canada",
+"punt": 0.06
+},
+"Doonbeg||Ireland": {
+"lat": 52.73065,
+"lon": -9.52206,
+"nom": "Doonbeg",
+"admin1": "Munster",
+"pais": "Ireland",
+"punt": 2.0
+},
+"Crans Montana||Switzerland": {
+"lat": 46.31316,
+"lon": 7.47914,
+"nom": "Crans-Montana",
+"admin1": "Valais",
+"pais": "Switzerland",
+"punt": 2.0
+},
+"Sutton||England": {
+"lat": 51.35,
+"lon": -0.2,
+"nom": "Sutton",
+"admin1": "England",
+"pais": "United Kingdom",
+"punt": 2.02
+},
+"Aberdeen||Scotland": {
+"lat": 57.14369,
+"lon": -2.09814,
+"nom": "Aberdeen",
+"admin1": "Scotland",
+"pais": "United Kingdom",
+"punt": 2.02
+},
+"Kerteminde||Denmark": {
+"lat": 55.44903,
+"lon": 10.65769,
+"nom": "Kerteminde",
+"admin1": "South Denmark",
+"pais": "Denmark",
+"punt": 2.0
+},
+"Munich||Germany": {
+"lat": 48.13743,
+"lon": 11.57549,
+"nom": "Munich",
+"admin1": "Bavaria",
+"pais": "Germany",
+"punt": 2.1
+},
+"Torino||Italy": {
+"lat": 45.07049,
+"lon": 7.68682,
+"nom": "Turin",
+"admin1": "Piedmont",
+"pais": "Italy",
+"punt": 2.08
+},
+"Amsterdam||Netherlands": {
+"lat": 52.37403,
+"lon": 4.88969,
+"nom": "Amsterdam",
+"admin1": "North Holland",
+"pais": "The Netherlands",
+"punt": 2.07
+},
+"Kitzbuhel||Austria": {
+"lat": 47.44637,
+"lon": 12.39215,
+"nom": "Kitzb\u00fchel",
+"admin1": "Tyrol",
+"pais": "Austria",
+"punt": 2.0
+},
+"Antwerp||Belgium": {
+"lat": 51.22047,
+"lon": 4.40026,
+"nom": "Antwerp",
+"admin1": "Flanders",
+"pais": "Belgium",
+"punt": 2.05
+},
+"Barcelona||Spain": {
+"lat": 41.38879,
+"lon": 2.15899,
+"nom": "Barcelona",
+"admin1": "Catalonia",
+"pais": "Spain",
+"punt": 2.1
+},
+"Antalya||T\u00fcrkiye": {
+"lat": 36.90812,
+"lon": 30.69556,
+"nom": "Antalya",
+"admin1": "Antalya",
+"pais": "Republic of T\u00fcrkiye",
+"punt": 2.1
 }
 }
