@@ -782,5 +782,45 @@
 "admin1": "Tuscany",
 "pais": "Italy",
 "punt": 2.0
+},
+"Salzburg||Austria": {
+"lat": 47.79941,
+"lon": 13.04399,
+"nom": "Salzburg",
+"admin1": "State of Salzburg",
+"pais": "Austria",
+"punt": 2.02
+},
+"Singapore||Singapore": {
+"lat": 1.28967,
+"lon": 103.85007,
+"nom": "Singapore",
+"admin1": null,
+"pais": "Singapore",
+"punt": 2.1
+},
+"Durban||South Africa": {
+"lat": -29.8579,
+"lon": 31.0292,
+"nom": "Durban",
+"admin1": "KwaZulu-Natal",
+"pais": "South Africa",
+"punt": 2.1
+},
+"Ras al Khaimah||United Arab Emirates": {
+"lat": 25.78953,
+"lon": 55.9432,
+"nom": "Ras al-Khaimah",
+"admin1": "Emirate of Ras Al Khaimah",
+"pais": "United Arab Emirates",
+"punt": 2.04
+},
+"Malelane||South Africa": {
+"lat": -25.49489,
+"lon": 31.50891,
+"nom": "Malelane",
+"admin1": "Mpumalanga",
+"pais": "South Africa",
+"punt": 2.0
 }
 }
