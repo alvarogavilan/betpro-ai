@@ -1,21 +1,37 @@
 name: AUS viento (AFL/NRL/Super Rugby, total y hándicap con tiempo)
+# Descarga resultados (Squiggle para AFL con la línea implícita del mercado «Punters»; ESPN para NRL y Super Rugby,
+# desde biblioteca-viva) y el tiempo de Open-Meteo en la sede a la hora del partido. Deja los datos en la rama
+# aus-viento-datos. Sondeo de cuotas (15/12/2026): aussportsbetting 403 (Cloudflare), footywire 406, ESPN sin cuotas.
 on:
   push:
     branches: [claude/aus-viento]
-    paths: ['scripts/comite/aus_viento/**', '.github/workflows/aus-viento.yml']
+    paths: ['scripts/comite/aus_viento/descarga.py', '.github/workflows/aus-viento.yml']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  sondeo:
+  descarga:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/comite/aus_viento
-      - env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteca-viva
+          path: viva
+          sparse-checkout: |
+            historico/hist_espn_nrl
+            historico/hist_espn_super_rugby
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -I scripts/comite/aus_viento/descarga.py viva/historico salida 2>&1 | tee salida_log.txt
+      - if: always()
         run: |
-          mkdir -p muestra && gh release download biblioteca-datos -R ${{ github.repository }} -p 'mercados_prediccion__odds-api-io*' -D muestra || true
-          python3 -I scripts/comite/aus_viento/sondeo2.py 2>&1 | tee sondeo2_log.txt
+          cp salida_log.txt salida/ || true
+          cd salida
+          git init -q -b aus-viento-datos && git add -A
+          git -c user.name='github-actions' -c user.email='github-actions@users.noreply.github.com' commit -qm "datos AUS viento ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:aus-viento-datos
