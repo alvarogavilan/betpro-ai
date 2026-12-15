@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ind.2-401930670",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-15T14:39:14.379Z",
+ "inicio": "2026-12-15T14:39:14.379Z",
+ "partido": "Nagaland United SC – Sreenidi Deccan FC",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ind.2",
+  "evento": "401930670",
+  "dia": "2026-12-15",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
