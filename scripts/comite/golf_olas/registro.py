@@ -18,7 +18,7 @@ import os, sys, json, gzip, time, re, unicodedata, urllib.request, urllib.error,
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from base_golf import media_ventana, dividir_olas, ts, media  # noqa
+from base_golf import media_ventana, dividir_olas, ts, media, corregir_fecha  # noqa
 import viento as VI  # geocodificación con caché
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -156,13 +156,18 @@ def analizar(t, cache):
             continue
         cid = max(set(x[2] for x in xs), key=lambda c: sum(1 for x in xs if x[2] == c))
         xs = [x for x in xs if x[2] == cid]
-        corte = dividir_olas([x[1] for x in xs])
-        if corte is None:
-            out['rondas'][r] = {'sin_olas': True}; continue
         if cid not in prev:
             g = VI.geocodificar((t['cursos'].get(cid) or {}).get('dir'), cache)
             prev[cid] = (g, prevision(g) if g else None)
         g, P = prev[cid]
+        if t['tour'] != 'pga':
+            if not g:
+                continue
+            # DP World Tour: ESPN trae bien la hora del día pero no siempre la fecha
+            xs = [(pid, corregir_fecha(t, r, h, g['lon']), c) for pid, h, c in xs]
+        corte = dividir_olas([x[1] for x in xs])
+        if corte is None:
+            out['rondas'][r] = {'sin_olas': True}; continue
         olas = {'M': [], 'T': []}
         for pid, h, _ in xs:
             w = 'M' if h < corte else 'T'
