@@ -64,9 +64,7 @@ def trades(m):
 
 
 def campos(m):
-    return {k: m.get(k) for k in ('ticker', 'event_ticker', 'title', 'subtitle', 'yes_sub_title', 'no_sub_title',
-                                  'result', 'open_time', 'close_time', 'expiration_time', 'volume', 'status',
-                                  'rules_primary', 'custom_strike', 'floor_strike', 'last_price', '_hist')}
+    return {k: v for k, v in m.items() if k not in ('rules_secondary', 'price_ranges', 'price_level_structure')}
 
 
 def main(DIR, extra):
@@ -74,7 +72,7 @@ def main(DIR, extra):
     for st in series:
         if time.time() - T0 > LIMITE:
             print('tiempo agotado'); return
-        d = os.path.join(DIR, 'kalshi', st); os.makedirs(d, exist_ok=True)
+        d = os.path.join(DIR, 'kalshi2', st); os.makedirs(d, exist_ok=True)
         ms = []
         for path in ('/markets', '/historical/markets'):
             p = {'series_ticker': st, 'limit': 1000}
