@@ -389,6 +389,16 @@ def etapa_kalshi():
         r['pk'] = j['pk']; r['ko'] = ts(j['hora'])
     filas = [r for r in filas if r.get('ko')]
     log('Kalshi con partido:', len(filas), dict(sin))
+    # para no agotar el tiempo: por evento, solo las 3 líneas centrales (alrededor de la mediana de strikes)
+    porev = defaultdict(list)
+    for r in filas:
+        porev[r['ev']].append(r)
+    filas = []
+    for ev, rs in porev.items():
+        rs = sorted([r for r in rs if r.get('strike') is not None], key=lambda r: r['strike'])
+        m = len(rs) // 2
+        filas += rs[max(0, m - 1):m + 2]
+    log('Kalshi tras quedarse con las 3 líneas centrales por evento:', len(filas))
 
     def precio(r, velas):
         T = r['ko'] - ANTES
