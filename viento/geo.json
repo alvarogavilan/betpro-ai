@@ -454,5 +454,29 @@
 "admin1": "Colorado",
 "pais": "United States",
 "punt": 5.01
+},
+"Troon||Scotland": {
+"lat": 55.54359,
+"lon": -4.66335,
+"nom": "Troon",
+"admin1": "Scotland",
+"pais": "United Kingdom",
+"punt": 2.0
+},
+"Pinehurst|NC|USA": {
+"lat": 35.19543,
+"lon": -79.46948,
+"nom": "Pinehurst",
+"admin1": "North Carolina",
+"pais": "United States",
+"punt": 5.0
+},
+"Hamilton|ON|Canada": {
+"lat": 43.25011,
+"lon": -79.84963,
+"nom": "Hamilton",
+"admin1": "Ontario",
+"pais": "Canada",
+"punt": 2.06
 }
 }
