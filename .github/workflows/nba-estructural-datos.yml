@@ -12,7 +12,7 @@ permissions:
   contents: write
 jobs:
   prueba:
-    if: github.event_name == 'push' || inputs.modo == 'prueba'
+    if: github.event_name == 'workflow_dispatch' && inputs.modo == 'prueba'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,7 +28,7 @@ jobs:
           print('core',sum(1 for r in L if r.get('core'))); print('n',len(L),'con oficiales',sum(1 for r in L if r['ofic']),'con pc',sum(1 for r in L if r['pc']),'con box',sum(1 for r in L if r['box']))
           r=L[-1]; print(json.dumps(r.get('core'))[:4000])"; done
   completo:
-    if: github.event_name == 'workflow_dispatch' && inputs.modo == 'completo'
+    if: github.event_name == 'push' || inputs.modo == 'completo'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:

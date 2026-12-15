@@ -15,7 +15,8 @@ CON_CORE = Y0 >= 2017   # las cuotas históricas del API «core» solo existen e
 
 def limpia(x):
     if isinstance(x, dict):
-        return {k: limpia(v) for k, v in x.items() if not k.startswith('$') and k not in ('links', 'link', 'propBets', 'logos', 'team')}
+        return {k: limpia(v) for k, v in x.items() if not k.startswith('$') and k not in (
+            'links', 'link', 'propBets', 'logos', 'team', 'displayValue', 'alternateDisplayValue', 'fraction', 'decimal')}
     if isinstance(x, list):
         return [limpia(v) for v in x]
     return x
