@@ -25,10 +25,23 @@ def http(url, n=3):
 def sonda():
     urls = json.load(open(os.path.join(AQUI, 'sonda.json')))
     os.makedirs(os.path.join(DIR, 'sonda'), exist_ok=True)
+    res = {}
     for nombre, u in urls.items():
+        if '{' in u:
+            try:
+                u = u.format(**res)
+            except Exception as e:
+                print('sin formato', nombre, e); continue
         st, b = http(u)
         print(nombre, st, len(b), u)
-        open(os.path.join(DIR, 'sonda', nombre + '.txt'), 'wb').write(b[:3_000_000])
+        gzip.open(os.path.join(DIR, 'sonda', nombre + '.json.gz'), 'wb').write(b[:60_000_000])
+        if nombre == 'sb' and st == 200:
+            d = json.loads(b)
+            ev = [e for e in d.get('events', []) if 'Pebble' in e.get('name', '')] or d['events']
+            e = ev[0]; res['ev'] = e['id']
+            c = e['competitions'][0]['competitors']
+            res['p1'] = c[0]['id']; res['p2'] = c[40]['id'] if len(c) > 40 else c[-1]['id']
+            print('evento', e['id'], e['name'], res)
 
 
 if ORDEN == 'sonda':

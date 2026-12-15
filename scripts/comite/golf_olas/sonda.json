@@ -1,1 +1,17 @@
-{"sb2024": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=2024"}
+{"sb": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard?dates=2024",
+ "lb": "https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard?event={ev}",
+ "ps1": "https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/{ev}/playersummary?player={p1}",
+ "ps2": "https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/leaderboard/{ev}/playersummary?player={p2}",
+ "core_comp": "https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/events/{ev}/competitions/{ev}/competitors?limit=3",
+ "core_c1": "https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/events/{ev}/competitions/{ev}/competitors/{p1}",
+ "core_ls": "https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/events/{ev}/competitions/{ev}/competitors/{p1}/linescores",
+ "core_st": "https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/events/{ev}/competitions/{ev}/competitors/{p1}/status",
+ "core_ev": "https://sports.core.api.espn.com/v2/sports/golf/leagues/pga/events/{ev}",
+ "sb_eur": "https://site.api.espn.com/apis/site/v2/sports/golf/eur/scoreboard?dates=2024",
+ "sb_now": "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard",
+ "sb_eurnow": "https://site.api.espn.com/apis/site/v2/sports/golf/eur/scoreboard",
+ "om_hf": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=36.57&longitude=-121.95&start_date=2024-02-01&end_date=2024-02-02&hourly=wind_speed_10m,wind_gusts_10m&wind_speed_unit=mph&timezone=auto",
+ "om_pf": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=36.57&longitude=-121.95&start_date=2024-02-01&end_date=2024-02-02&hourly=wind_speed_10m,wind_speed_10m_previous_day1,wind_speed_10m_previous_day2&wind_speed_unit=mph&timezone=auto",
+ "om_geo": "https://geocoding-api.open-meteo.com/v1/search?name=Pebble%20Beach&count=3",
+ "kal_golf": "https://api.elections.kalshi.com/trade-api/v2/series?category=Sports&limit=500",
+ "pm_golf": "https://gamma-api.polymarket.com/events?tag_slug=golf&closed=true&limit=100&order=endDate&ascending=false"}
