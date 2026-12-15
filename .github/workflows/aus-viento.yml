@@ -14,4 +14,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: scripts/comite/aus_viento
-      - run: bash scripts/comite/aus_viento/sondeo.sh 2>&1 | tee sondeo_log.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p muestra && gh release download biblioteca-datos -R ${{ github.repository }} -p 'mercados_prediccion__odds-api-io*' -D muestra || true
+          python3 -I scripts/comite/aus_viento/sondeo2.py 2>&1 | tee sondeo2_log.txt
