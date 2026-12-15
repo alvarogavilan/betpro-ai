@@ -414,5 +414,45 @@
 "admin1": "Pennsylvania",
 "pais": "United States",
 "punt": 5.1
+},
+"Kapalua|HI|USA": {
+"lat": 20.99972,
+"lon": -156.65807,
+"nom": "Kapalua",
+"admin1": "Hawaii",
+"pais": "United States",
+"punt": 5.0
+},
+"Chiba||Japan": {
+"lat": 35.6,
+"lon": 140.11667,
+"nom": "Chiba",
+"admin1": "Chiba",
+"pais": "Japan",
+"punt": 2.1
+},
+"Las Vegas|NV|USA": {
+"lat": 36.17497,
+"lon": -115.13722,
+"nom": "Las Vegas",
+"admin1": "Nevada",
+"pais": "United States",
+"punt": 5.06
+},
+"Nicholasville|KY|USA": {
+"lat": 37.88063,
+"lon": -84.573,
+"nom": "Nicholasville",
+"admin1": "Kentucky",
+"pais": "United States",
+"punt": 5.0
+},
+"Castle Rock|CO|USA": {
+"lat": 39.37221,
+"lon": -104.85609,
+"nom": "Castle Rock",
+"admin1": "Colorado",
+"pais": "United States",
+"punt": 5.01
 }
 }
