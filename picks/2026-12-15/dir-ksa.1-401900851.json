@@ -1,0 +1,25 @@
+{
+ "id": "dir-ksa.1-401900851",
+ "tipo": "directo",
+ "enviado": "2026-12-15T15:16:12.736Z",
+ "inicio": "2026-12-15T15:16:12.736Z",
+ "partido": "Al Hazem – Al Qadsiah",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.99,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900851",
+  "dia": "2026-12-15",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Al Hazm vs Al-Qadisiyah",
+  "cuota": 1.67,
+  "cuotaNeta": 1.66,
+  "importe": 11,
+  "cuotaMenos": 2.28,
+  "cuotaMenosNeta": 2.25
+ }
+}
