@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 17:34 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-15 19:17 UTC.
 
 ## Balance
 
@@ -17,7 +17,19 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-15 | directo_lab | Omonia Aradippou – Omonia Nicosia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Chippa United – AmaZulu | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Kruger United – Siwelele | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Durban City – Marumo Gallants | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Concordia Chiajna – Steaua Bucuresti | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Al Ahli – Al Ettifaq | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Zamora CF – Real Betis | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | CE Europa – Málaga | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Wadi Degla FC – Ceramica Cleopatra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Stellenbosch – Milford FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Chippa United – AmaZulu | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Kaizer Chiefs – TS Galaxy FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-15 | directo_lab | Omonia Aradippou – Omonia Nicosia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | El Gounah – Abo Qir Semad | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-15 | directo_lab | Chaves – FC Porto B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-15 | directo | Al Hazem – Al Qadsiah | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,99 | 150 € | ✅ 1-3 al descanso | +148,50 € |
