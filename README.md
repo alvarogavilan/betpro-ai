@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 10:45 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 12:23 UTC.
 
 ## Balance
 
@@ -17,8 +17,18 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-16 | directo_lab | Kashima Antlers – Machida Zelvia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Gamba Osaka – Kashiwa Reysol | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Havadar SC – Naft Gachsaran | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Beasat Kermanshah – Naft Masjed Soleyman FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Ario Islamshahr – Shahin Bandar Ameri | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Chennaiyin FC – Inter Kashi | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-16 | directo | Mes Rafsanjan – Saipa | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Gamba Osaka – Kashiwa Reysol | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Kashima Antlers – Machida Zelvia | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Foolad Novin – Mes Kerman | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Havadar SC – Naft Gachsaran | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Beasat Kermanshah – Naft Masjed Soleyman FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Kashima Antlers – Machida Zelvia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Gamba Osaka – Kashiwa Reysol | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Persija Jakarta – Madura United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | nba | Orlando Magic – Cleveland Cavaliers | Más de 217,5 puntos | 1,87 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | America de Cali – Once Caldas | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
