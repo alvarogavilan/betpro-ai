@@ -1318,32 +1318,6 @@
   },
   "fotos": 1
  },
- "E2|2026-12-15|Barnsley|Milton Keynes Dons": {
-  "div": "E2",
-  "inicio": "2026-12-15T19:45:00.000Z",
-  "local": "Barnsley",
-  "visitante": "Milton Keynes Dons",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45496945",
-   "local": "Barnsley",
-   "visitante": "MK Dons"
-  },
-  "fotos": 1
- },
- "E2|2026-12-15|Doncaster|Oxford": {
-  "div": "E2",
-  "inicio": "2026-12-15T19:45:00.000Z",
-  "local": "Doncaster",
-  "visitante": "Oxford",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45497253",
-   "local": "Doncaster",
-   "visitante": "Oxford Utd"
-  },
-  "fotos": 1
- },
  "E2|2026-12-15|Peterboro|Notts County": {
   "div": "E2",
   "inicio": "2026-12-15T19:45:00.000Z",
@@ -1384,19 +1358,6 @@
    "ev": "sm-45496948",
    "local": "Peterborough",
    "visitante": "Notts County"
-  },
-  "fotos": 1
- },
- "E3|2026-12-15|Colchester|Port Vale": {
-  "div": "E3",
-  "inicio": "2026-12-15T19:45:00.000Z",
-  "local": "Colchester",
-  "visitante": "Port Vale",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45497252",
-   "local": "Colchester",
-   "visitante": "Port Vale"
   },
   "fotos": 1
  },

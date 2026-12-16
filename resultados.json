@@ -970,5 +970,37 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-16T02:37:16.932Z"
+ },
+ "G1|2026-12-16|Atromitos|AEK": {
+  "estado": "final",
+  "marcador": [
+   0,
+   3
+  ],
+  "goles": [
+   [
+    "57'",
+    "v"
+   ],
+   [
+    "62'",
+    "v"
+   ],
+   [
+    "77'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "62'"
+  },
+  "espn": "401896749",
+  "nombres_espn": [
+   "Atromitos",
+   "AEK Athens"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-16T21:13:57.856Z"
  }
 }
