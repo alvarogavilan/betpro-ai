@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-esp.copa_del_rey-401938082",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T18:32:10.053Z",
+ "inicio": "2026-12-16T18:32:10.053Z",
+ "partido": "Reus FC Reddis – Real Sociedad",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.copa_del_rey",
+  "evento": "401938082",
+  "dia": "2026-12-16",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
