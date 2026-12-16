@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 20:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 20:12 UTC.
 
 ## Balance
 
@@ -35,8 +35,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | Tenerife – Alavés | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo | Crystal Palace – Wolverhampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,12 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-16 | directo_lab | Atromitos – AEK Athens | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | ENPPI – El Geish | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | ENPPI – El Geish | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | GVVV – Feyenoord Rotterdam | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Atromitos – AEK Athens | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Al Mokawloon Al Arab – Modern Sport FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ❌ 1-3 | 0,00 € |
