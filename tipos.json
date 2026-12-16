@@ -1,13 +1,13 @@
 {
  "table_tennis_match": {
-  "eventos": 11646,
+  "eventos": 11665,
   "registrado": true,
-  "ultimo": "2026-12-16T23:05:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "greyhound_racing_race": {
-  "eventos": 8211,
+  "eventos": 8214,
   "registrado": true,
-  "ultimo": "2026-12-16T23:05:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "tennis_match": {
   "eventos": 3647,
@@ -15,29 +15,29 @@
   "ultimo": "2026-12-16T22:55:59Z"
  },
  "horse_racing_race": {
-  "eventos": 5848,
+  "eventos": 5856,
   "registrado": true,
-  "ultimo": "2026-12-16T23:05:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "ice_hockey_match": {
-  "eventos": 1112,
+  "eventos": 1116,
   "registrado": true,
-  "ultimo": "2026-12-16T22:45:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "basketball_match": {
-  "eventos": 3476,
+  "eventos": 3536,
   "registrado": true,
-  "ultimo": "2026-12-16T23:05:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "football_match": {
-  "eventos": 3914,
+  "eventos": 3915,
   "registrado": true,
-  "ultimo": "2026-12-16T22:55:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "cricket_match": {
-  "eventos": 702,
+  "eventos": 703,
   "registrado": true,
-  "ultimo": "2026-12-16T22:25:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "csgo_match": {
   "eventos": 48,
@@ -75,9 +75,9 @@
   "ultimo": "2026-12-16T20:55:59Z"
  },
  "current_affairs": {
-  "eventos": 36,
+  "eventos": 38,
   "registrado": false,
-  "ultimo": "2026-12-16T22:45:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "rugby_union_match": {
   "eventos": 143,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 102,
+  "eventos": 103,
   "registrado": true,
-  "ultimo": "2026-12-16T01:54:54Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  },
  "american_football_outright": {
   "eventos": 4,
@@ -110,8 +110,8 @@
   "ultimo": "2026-12-13T04:49:40Z"
  },
  "cricket_outright": {
-  "eventos": 1,
+  "eventos": 2,
   "registrado": false,
-  "ultimo": "2026-12-16T22:45:59Z"
+  "ultimo": "2026-12-16T23:15:59Z"
  }
 }
