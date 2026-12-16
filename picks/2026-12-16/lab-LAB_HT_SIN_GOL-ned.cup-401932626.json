@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ned.cup-401932626",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T18:20:59.724Z",
+ "inicio": "2026-12-16T18:20:59.724Z",
+ "partido": "GVVV – Feyenoord Rotterdam",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.cup",
+  "evento": "401932626",
+  "dia": "2026-12-16",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
