@@ -1,0 +1,25 @@
+{
+ "id": "dir-eng.w.league_cup-401923376",
+ "tipo": "directo",
+ "enviado": "2026-12-16T19:25:16.286Z",
+ "inicio": "2026-12-16T19:25:16.286Z",
+ "partido": "Crystal Palace – Wolverhampton",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.12,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.league_cup",
+  "evento": "401923376",
+  "dia": "2026-12-16",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Crystal Palace (W) vs Wolverhampton Wanderers Women",
+  "cuota": 1.62,
+  "cuotaNeta": 1.61,
+  "importe": 5,
+  "cuotaMenos": 2.44,
+  "cuotaMenosNeta": 2.41
+ }
+}
