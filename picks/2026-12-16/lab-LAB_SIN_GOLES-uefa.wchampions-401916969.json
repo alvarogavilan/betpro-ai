@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-uefa.wchampions-401916969",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T21:39:07.161Z",
+ "inicio": "2026-12-16T21:39:07.161Z",
+ "partido": "Manchester City – Austria Vienna",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.wchampions",
+  "evento": "401916969",
+  "dia": "2026-12-16",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
