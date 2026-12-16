@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.w.league_cup-401923293",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T20:39:49.502Z",
+ "inicio": "2026-12-16T20:39:49.502Z",
+ "partido": "Burnley – Liverpool",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.league_cup",
+  "evento": "401923293",
+  "dia": "2026-12-16",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
