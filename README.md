@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 00:30 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 02:45 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-16 | directo_lab | America de Cali – Once Caldas | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | America de Cali – Once Caldas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-15 | directo_lab | FC Cartagena – Sevilla | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Bologna – Palermo | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-15 | directo_lab | Real Zaragoza – Barcelona | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ✅ 0-3 | 0,00 € |
