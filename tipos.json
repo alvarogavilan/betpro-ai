@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 11457,
+  "eventos": 11480,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "greyhound_racing_race": {
-  "eventos": 8147,
+  "eventos": 8167,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "tennis_match": {
-  "eventos": 3579,
+  "eventos": 3588,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "horse_racing_race": {
-  "eventos": 5824,
+  "eventos": 5826,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "ice_hockey_match": {
   "eventos": 1111,
@@ -25,14 +25,14 @@
   "ultimo": "2026-12-16T19:25:44Z"
  },
  "basketball_match": {
-  "eventos": 3377,
+  "eventos": 3378,
   "registrado": true,
-  "ultimo": "2026-12-16T19:55:44Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "football_match": {
-  "eventos": 3907,
+  "eventos": 3908,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "cricket_match": {
   "eventos": 698,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 665,
+  "eventos": 668,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 132,
+  "eventos": 133,
   "registrado": false,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "snooker_match": {
-  "eventos": 715,
+  "eventos": 717,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "volleyball_match": {
   "eventos": 386,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-16T19:25:44Z"
  },
  "handball_match": {
-  "eventos": 676,
+  "eventos": 678,
   "registrado": true,
-  "ultimo": "2026-12-16T20:05:45Z"
+  "ultimo": "2026-12-16T20:15:59Z"
  },
  "current_affairs": {
   "eventos": 34,
