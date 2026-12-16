@@ -1405,11 +1405,54 @@
   "inicio": "2026-12-16T17:00:00.000Z",
   "local": "Atromitos",
   "visitante": "AEK",
-  "cand": {},
+  "cand": {
+   "A": {
+    "t": "2026-12-16T08:48:14Z",
+    "fd_modificado": "2026-12-15T12:50:23.000Z",
+    "fd_edad_h": 19.96,
+    "div": "G1",
+    "liga": "Super League (Grecia)",
+    "fecha": "2026-12-16",
+    "hora_uk": "17:00",
+    "inicio": "2026-12-16T17:00:00.000Z",
+    "local": "Atromitos",
+    "visitante": "AEK",
+    "sm_evento": "sm-45488963",
+    "sm_local": "Atromitos Athens",
+    "sm_visitante": "AEK Athens",
+    "lado": "A",
+    "equipo": "AEK",
+    "b365": 1.45,
+    "max": 1.51,
+    "avg": 1.46,
+    "bfe_fd": 1.51,
+    "lay": 1.46,
+    "vl": 280,
+    "back_sm": 1.44,
+    "lay_stake": 1.0069,
+    "riesgo_lay": 0.4632,
+    "ql": -0.0132,
+    "si_promo": 1.4368,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45488963",
    "local": "Atromitos Athens",
    "visitante": "AEK Athens"
+  },
+  "fotos": 2
+ },
+ "E3|2026-12-17|Crewe|Salford": {
+  "div": "E3",
+  "inicio": "2026-12-17T20:00:00.000Z",
+  "local": "Crewe",
+  "visitante": "Salford",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45498840",
+   "local": "Crewe",
+   "visitante": "Salford City"
   },
   "fotos": 1
  }

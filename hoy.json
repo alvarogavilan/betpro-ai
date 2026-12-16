@@ -1,19 +1,19 @@
 {
- "t": "2026-12-15T19:39:49.214Z",
+ "t": "2026-12-16T08:48:14.148Z",
  "fd_modificado": "2026-12-15T12:50:23.000Z",
  "candidatos": [
   {
-   "div": "E2",
-   "liga": "League One",
-   "inicio": "2026-12-15T19:45:00.000Z",
-   "local": "Peterboro",
-   "visitante": "Notts County",
+   "div": "G1",
+   "liga": "Super League (Grecia)",
+   "inicio": "2026-12-16T17:00:00.000Z",
+   "local": "Atromitos",
+   "visitante": "AEK",
    "lado": "A",
-   "equipo": "Notts County",
-   "b365": 3,
-   "lay": 2.74,
-   "vl": 402,
-   "ql": 0.0809
+   "equipo": "AEK",
+   "b365": 1.45,
+   "lay": 1.46,
+   "vl": 280,
+   "ql": -0.0132
   }
  ]
 }
