@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 15:16 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 15:37 UTC.
 
 ## Balance
 
@@ -29,7 +29,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | FC Fard – Mes Sungun | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Chennaiyin FC – Inter Kashi | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-16 | directo_lab | Song Lam Nghe An – Da Nang | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Foolad Novin – Mes Kerman | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Foolad Novin – Mes Kerman | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-16 | directo_lab | Havadar SC – Naft Gachsaran | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-16 | directo_lab | Beasat Kermanshah – Naft Masjed Soleyman FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-16 | directo_lab | Ario Islamshahr – Shahin Bandar Ameri | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
