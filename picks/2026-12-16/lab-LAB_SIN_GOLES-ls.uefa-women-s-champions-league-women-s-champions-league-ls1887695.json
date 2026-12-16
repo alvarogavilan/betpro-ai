@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.uefa-women-s-champions-league-women-s-champions-league-ls1887695",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T21:37:29.208Z",
+ "inicio": "2026-12-16T21:37:29.208Z",
+ "partido": "Lyon W – BK Haecken W",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.uefa-women-s-champions-league-women-s-champions-league",
+  "evento": "ls1887695",
+  "dia": "2026-12-16",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
