@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-esp.copa_del_rey-401938069",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T20:31:42.063Z",
+ "inicio": "2026-12-16T20:31:42.063Z",
+ "partido": "Sant Andreu – Valencia",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.copa_del_rey",
+  "evento": "401938069",
+  "dia": "2026-12-16",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
