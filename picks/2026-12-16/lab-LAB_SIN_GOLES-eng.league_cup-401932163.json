@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.league_cup-401932163",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T21:09:18.525Z",
+ "inicio": "2026-12-16T21:09:18.525Z",
+ "partido": "Crystal Palace – Sunderland",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.league_cup",
+  "evento": "401932163",
+  "dia": "2026-12-16",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
