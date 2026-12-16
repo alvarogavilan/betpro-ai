@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 20:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 21:18 UTC.
 
 ## Balance
 
@@ -17,22 +17,41 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-16 | directo_lab | Crystal Palace – Sunderland | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Beerschot – Club NXT | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Crystal Palace – Wolverhampton | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Burnley – Liverpool | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | HSV Hoek – AZ Alkmaar | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Leicester City – Charlton Athletic | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Birmingham City – Nottingham Forest | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Ipswich Town – Tottenham Hotspur | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Tenerife – Alavés | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Sunderland – Everton | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Southampton – Brighton & Hove Albion | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Sant Andreu – Valencia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Mirandés – Deportivo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Servette – Paris FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Paris Saint-Germain – Juventus | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | PSV Eindhoven – Vitesse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Rayo Majadahonda – Osasuna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Liverpool – AFC Bournemouth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Crystal Palace – Sunderland | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Al Masry – Ghazl Al Mehalla | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | ENPPI – El Geish | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Girona – Alavés | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Beerschot – Club NXT | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Sunderland – Everton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Newcastle United – Manchester United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | London City Lionesses – Bristol City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Leicester City – Charlton Athletic | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Ipswich Town – Tottenham Hotspur | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Birmingham City – Nottingham Forest | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | HSV Hoek – AZ Alkmaar | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | GVVV – Feyenoord Rotterdam | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Tenerife – Alavés | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Beerschot – Club NXT | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Sunderland – Everton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Newcastle United – Manchester United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | London City Lionesses – Bristol City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Leicester City – Charlton Athletic | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Ipswich Town – Tottenham Hotspur | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-2 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | Birmingham City – Nottingham Forest | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | HSV Hoek – AZ Alkmaar | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-16 | directo_lab | GVVV – Feyenoord Rotterdam | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ✅ 0-3 | 0,00 € |
+| 2026-12-16 | directo_lab | Tenerife – Alavés | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo | Crystal Palace – Wolverhampton | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,12 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-16 | directo_lab | Atromitos – AEK Athens | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ✅ 0-3 | 0,00 € |
 | 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
