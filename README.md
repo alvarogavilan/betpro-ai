@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 12:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 12:33 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 111 | 54 | 56 | 14700 € | +1276,50 € | 8,7 % |
-| directo | 101 | 52 | 48 | 13950 € | +1746,00 € | 12,5 % |
+| **Total** | 112 | 54 | 57 | 14850 € | +1126,50 € | 7,6 % |
+| directo | 102 | 52 | 49 | 14100 € | +1596,00 € | 11,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 111 | 54 | 56 | 14700 € | +1276,50 € | 8,7 % |
+| 2026-12 | 112 | 54 | 57 | 14850 € | +1126,50 € | 7,6 % |
 
 ## Picks
 
@@ -21,7 +21,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | Beasat Kermanshah – Naft Masjed Soleyman FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Ario Islamshahr – Shahin Bandar Ameri | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Chennaiyin FC – Inter Kashi | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-16 | directo | Mes Rafsanjan – Saipa | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ⏳  |  |
+| 2026-12-16 | directo | Mes Rafsanjan – Saipa | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,51 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-16 | directo_lab | Gamba Osaka – Kashiwa Reysol | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Kashima Antlers – Machida Zelvia | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Foolad Novin – Mes Kerman | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |

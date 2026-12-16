@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.51,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.iran-azadegan-league",
   "evento": "ls1922884",
   "dia": "2026-12-16",
   "minuto": 25
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 4', 11') · aviso en el min 25",
+ "liquidado": "2026-12-16T12:33:16.423Z",
+ "avisado": "2026-12-16T12:33:16.423Z"
 }
