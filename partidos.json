@@ -1146,32 +1146,6 @@
   },
   "fotos": 2
  },
- "E0|2026-12-14|Hull|Tottenham": {
-  "div": "E0",
-  "inicio": "2026-12-14T20:00:00.000Z",
-  "local": "Hull",
-  "visitante": "Tottenham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45472948",
-   "local": "Hull City",
-   "visitante": "Tottenham"
-  },
-  "fotos": 1
- },
- "F2|2026-12-14|Sochaux|Montpellier": {
-  "div": "F2",
-  "inicio": "2026-12-14T19:45:00.000Z",
-  "local": "Sochaux",
-  "visitante": "Montpellier",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488707",
-   "local": "Sochaux-Montbéliard",
-   "visitante": "Montpellier"
-  },
-  "fotos": 1
- },
  "G1|2026-12-14|Kifisia|OFI Crete": {
   "div": "G1",
   "inicio": "2026-12-14T17:00:00.000Z",
@@ -1301,19 +1275,6 @@
   },
   "fotos": 1
  },
- "P1|2026-12-14|Benfica|Sp Braga": {
-  "div": "P1",
-  "inicio": "2026-12-14T20:15:00.000Z",
-  "local": "Benfica",
-  "visitante": "Sp Braga",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489332",
-   "local": "Benfica",
-   "visitante": "Sporting de Braga"
-  },
-  "fotos": 1
- },
  "SP1|2026-12-13|Real Madrid|Osasuna": {
   "div": "SP1",
   "inicio": "2026-12-13T20:00:00.000Z",
@@ -1355,14 +1316,6 @@
    "local": "Real Madrid",
    "visitante": "Osasuna"
   },
-  "fotos": 1
- },
- "SP1|2026-12-14|Espanol|Celta": {
-  "div": "SP1",
-  "inicio": "2026-12-14T20:00:00.000Z",
-  "local": "Espanol",
-  "visitante": "Celta",
-  "cand": {},
   "fotos": 1
  },
  "E2|2026-12-15|Barnsley|Milton Keynes Dons": {

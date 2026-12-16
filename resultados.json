@@ -930,5 +930,45 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-15T02:36:42.267Z"
+ },
+ "E2|2026-12-15|Peterboro|Notts County": {
+  "estado": "final",
+  "marcador": [
+   1,
+   4
+  ],
+  "goles": [
+   [
+    "26'",
+    "v"
+   ],
+   [
+    "37'",
+    "v"
+   ],
+   [
+    "61'",
+    "l"
+   ],
+   [
+    "67'",
+    "v"
+   ],
+   [
+    "84'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "37'"
+  },
+  "espn": "401880818",
+  "nombres_espn": [
+   "Peterborough United",
+   "Notts County"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-16T02:37:16.932Z"
  }
 }
