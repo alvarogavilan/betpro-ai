@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.w.league_cup-401923277",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T20:34:54.525Z",
+ "inicio": "2026-12-16T20:34:54.525Z",
+ "partido": "Sunderland – Everton",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.league_cup",
+  "evento": "401923277",
+  "dia": "2026-12-16",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
