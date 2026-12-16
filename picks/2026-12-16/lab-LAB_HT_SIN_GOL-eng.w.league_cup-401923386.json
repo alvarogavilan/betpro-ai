@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-eng.w.league_cup-401923386",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T19:30:10.640Z",
+ "inicio": "2026-12-16T19:30:10.640Z",
+ "partido": "Birmingham City – Nottingham Forest",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.w.league_cup",
+  "evento": "401923386",
+  "dia": "2026-12-16",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
