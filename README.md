@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 21:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 21:29 UTC.
 
 ## Balance
 
@@ -39,8 +39,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | Crystal Palace – Sunderland | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Al Masry – Ghazl Al Mehalla | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | ENPPI – El Geish | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Girona – Alavés | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Reus FC Reddis – Real Sociedad | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
+| 2026-12-16 | directo_lab | Girona – Alavés | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ✅ 0-3 | 0,00 € |
 | 2026-12-16 | directo_lab | Beerschot – Club NXT | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Sunderland – Everton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
