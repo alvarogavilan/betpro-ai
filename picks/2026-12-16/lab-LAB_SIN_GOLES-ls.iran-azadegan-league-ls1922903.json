@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.iran-azadegan-league-ls1922903",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T14:18:45.759Z",
+ "inicio": "2026-12-16T14:18:45.759Z",
+ "partido": "Pars Jonoubi Jam Bushehr – Niroye Zamini",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 78)",
+ "cuota": 1.78,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-azadegan-league",
+  "evento": "ls1922903",
+  "dia": "2026-12-16",
+  "minuto": 78,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
