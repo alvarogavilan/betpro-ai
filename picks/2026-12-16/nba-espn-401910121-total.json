@@ -1,0 +1,19 @@
+{
+ "id": "nba-espn-401910121-total",
+ "tipo": "nba",
+ "enviado": "2026-12-16T07:26:32.099Z",
+ "inicio": "2026-12-17T00:00:00.000Z",
+ "partido": "Orlando Magic – Cleveland Cavaliers",
+ "seleccion": "Más de 217,5 puntos",
+ "cuota": 1.87,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Orlando Magic",
+  "away": "Cleveland Cavaliers",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 217.5
+ },
+ "papel": true
+}
