@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.belgium-challenger-pro-league-ls1810474",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T20:42:59.307Z",
+ "inicio": "2026-12-16T20:42:59.307Z",
+ "partido": "Beerschot – Club NXT",
+ "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 79)",
+ "cuota": 1.75,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.belgium-challenger-pro-league",
+  "evento": "ls1810474",
+  "dia": "2026-12-16",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
