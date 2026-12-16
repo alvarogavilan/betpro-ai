@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.iran-azadegan-league-ls1922899",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-16T14:15:39.976Z",
+ "inicio": "2026-12-16T14:15:39.976Z",
+ "partido": "Naft Bandar Abbas – Shenavarsazi Qeshm",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-azadegan-league",
+  "evento": "ls1922899",
+  "dia": "2026-12-16",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
