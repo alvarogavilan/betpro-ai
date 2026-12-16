@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 17:04 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 17:26 UTC.
 
 ## Balance
 
@@ -21,13 +21,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | Polokwane City FC – Golden Arrows | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Al Fateh – Al Kholood | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-16 | directo_lab | Odisha FC – Hyderabad FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-16 | directo_lab | Odisha FC – Sporting Club Delhi | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Odisha FC – Sporting Club Delhi | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-16 | directo_lab | Al Shabab – Neom SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Al Fateh – Al Kholood | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Vianense – Mafra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Odisha FC – Hyderabad FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Odisha FC – Sporting Club Delhi | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
-| 2026-12-16 | directo_lab | Pars Jonoubi Jam Bushehr – Niroye Zamini | Menos de 2,5 goles del partido (iba 2-0, min 78) | 1,78 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Pars Jonoubi Jam Bushehr – Niroye Zamini | Menos de 2,5 goles del partido (iba 2-0, min 78) | 1,78 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-16 | directo_lab | Naft Bandar Abbas – Shenavarsazi Qeshm | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Richards Bay FC – Orlando Pirates | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Mes Rafsanjan – Saipa | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
