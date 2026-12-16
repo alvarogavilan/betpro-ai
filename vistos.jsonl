@@ -30,3 +30,4 @@
 {"id":"401916300","t":1797383224,"nombre":"Morgan State Bears at Maryland Terrapins","refs":["Verne Harris","Brian Dorsey","Chad Barlow"],"nmin":522,"pc_fta":0.41233333333333333,"pc_fou":0.631,"min":1.4,"marcador":[2.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401911258","t":1797383224,"nombre":"Florida A&M Rattlers at Saint Louis Billikens","refs":["Tommy Morrissey","Ryan Sassano","Justin McKie"],"nmin":55,"pc_fta":0.82,"pc_fou":0.7623333333333333,"min":1.0,"marcador":[2.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401909499","t":1797383225,"nombre":"Mount St. Mary's Mountaineers at Creighton Bluejays","refs":["Matt Potter","Greg Evans","Vasili Mallios"],"nmin":237,"pc_fta":0.022833333333333334,"pc_fou":0.029166666666666667,"min":3.6,"marcador":[8.0,8.0],"cumple":true,"estado":"a tiempo"}
+{"id":"401920802","t":1797384722,"nombre":"Auburn Tigers at Middle Tennessee Blue Raiders","estado":"tarde","min":13.2}
