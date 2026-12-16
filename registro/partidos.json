@@ -1127,5 +1127,33 @@
 "wind":12.3,
 "gust":19.5,
 "lluvia":1.2
+},
+"NFL:401873124":{
+"id":"NFL:401873124",
+"liga":"NFL",
+"ko":1797556500.0,
+"home":"LAC",
+"away":"SF",
+"hn":[
+"Los Angeles",
+"Los Angeles Chargers",
+"Chargers",
+"Chargers"
+],
+"an":[
+"San Francisco",
+"San Francisco 49ers",
+"49ers",
+"49ers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Inglewood",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
