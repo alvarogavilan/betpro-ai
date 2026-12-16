@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.iran-azadegan-league-ls1922884",
+ "tipo": "directo",
+ "enviado": "2026-12-16T11:55:31.865Z",
+ "inicio": "2026-12-16T11:55:31.865Z",
+ "partido": "Mes Rafsanjan – Saipa",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.51,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-azadegan-league",
+  "evento": "ls1922884",
+  "dia": "2026-12-16",
+  "minuto": 25
+ }
+}
