@@ -1,43 +1,43 @@
 {
  "table_tennis_match": {
-  "eventos": 11676,
+  "eventos": 11696,
   "registrado": true,
-  "ultimo": "2026-12-16T23:35:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "greyhound_racing_race": {
-  "eventos": 8214,
+  "eventos": 8218,
   "registrado": true,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "tennis_match": {
-  "eventos": 3647,
+  "eventos": 3651,
   "registrado": true,
-  "ultimo": "2026-12-16T22:55:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "horse_racing_race": {
-  "eventos": 5859,
+  "eventos": 5868,
   "registrado": true,
-  "ultimo": "2026-12-16T23:35:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "ice_hockey_match": {
-  "eventos": 1116,
+  "eventos": 1120,
   "registrado": true,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "basketball_match": {
-  "eventos": 3542,
+  "eventos": 3608,
   "registrado": true,
-  "ultimo": "2026-12-16T23:25:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "football_match": {
-  "eventos": 3915,
+  "eventos": 3916,
   "registrado": true,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "cricket_match": {
-  "eventos": 703,
+  "eventos": 704,
   "registrado": true,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "csgo_match": {
   "eventos": 48,
@@ -75,9 +75,9 @@
   "ultimo": "2026-12-16T20:55:59Z"
  },
  "current_affairs": {
-  "eventos": 38,
+  "eventos": 40,
   "registrado": false,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "rugby_union_match": {
   "eventos": 143,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 103,
+  "eventos": 104,
   "registrado": true,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  },
  "american_football_outright": {
   "eventos": 4,
@@ -110,8 +110,8 @@
   "ultimo": "2026-12-13T04:49:40Z"
  },
  "cricket_outright": {
-  "eventos": 2,
+  "eventos": 3,
   "registrado": false,
-  "ultimo": "2026-12-16T23:15:59Z"
+  "ultimo": "2026-12-16T23:45:59Z"
  }
 }
