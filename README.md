@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 23:29 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-16 23:40 UTC.
 
 ## Balance
 
@@ -32,7 +32,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-16 | directo_lab | Crystal Palace – Wolverhampton | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-16 | directo_lab | Burnley – Liverpool | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-16 | directo_lab | HSV Hoek – AZ Alkmaar | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-3 | 0,00 € |
-| 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-16 | directo_lab | Jagiellonia Bialystok – Pogon Szczecin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-16 | directo_lab | Leicester City – Charlton Athletic | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-16 | directo_lab | Birmingham City – Nottingham Forest | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-16 | directo_lab | Ipswich Town – Tottenham Hotspur | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ❌ 0-5 | 0,00 € |
