@@ -993,9 +993,9 @@
 "neutral":true,
 "ciudad":"Montgomery",
 "estado":"AL",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":29.0,
+"as_":23.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
