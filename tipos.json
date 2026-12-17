@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 12914,
+  "eventos": 12935,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "greyhound_racing_race": {
-  "eventos": 9151,
+  "eventos": 9169,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "tennis_match": {
-  "eventos": 4024,
+  "eventos": 4037,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "horse_racing_race": {
-  "eventos": 6479,
+  "eventos": 6493,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "ice_hockey_match": {
   "eventos": 1211,
@@ -25,14 +25,14 @@
   "ultimo": "2026-12-17T18:29:11Z"
  },
  "basketball_match": {
-  "eventos": 3842,
+  "eventos": 3849,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "football_match": {
-  "eventos": 4062,
+  "eventos": 4089,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "cricket_match": {
   "eventos": 816,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 765,
+  "eventos": 767,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -60,14 +60,14 @@
   "ultimo": "2026-12-17T10:58:57Z"
  },
  "snooker_match": {
-  "eventos": 754,
+  "eventos": 758,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "volleyball_match": {
-  "eventos": 400,
+  "eventos": 401,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "handball_match": {
   "eventos": 690,
@@ -80,9 +80,9 @@
   "ultimo": "2026-12-16T23:58:29Z"
  },
  "rugby_union_match": {
-  "eventos": 144,
+  "eventos": 145,
   "registrado": true,
-  "ultimo": "2026-12-17T18:49:12Z"
+  "ultimo": "2026-12-17T19:00:18Z"
  },
  "boxing_match": {
   "eventos": 61,
