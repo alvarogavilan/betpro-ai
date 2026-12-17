@@ -1,0 +1,63 @@
+{
+"KONTIOLAHTI | BIATHLON STADIUM KONTIOLAHTI": {
+"lat": 62.706,
+"lon": 29.832,
+"src": "tabla",
+"k": "KONTIOLAHTI"
+},
+"HOCHFILZEN | BIATHLON STADIUM HOCHFILZEN": {
+"lat": 47.465,
+"lon": 12.627,
+"src": "tabla",
+"k": "HOCHFILZEN"
+},
+"LE GRAND BORNAND | BIATHLON STADIUM \u00ab SYLVIE BECAERT \u00bb": {
+"lat": 45.94,
+"lon": 6.43,
+"src": "tabla",
+"k": "GRAND BORNAND"
+},
+"IDRE FJAELL | IDRE FJAELL": {
+"lat": 61.86,
+"lon": 12.72,
+"src": "tabla",
+"k": "IDRE"
+},
+"SJUSJOEN | SJUSJ\u00d8EN ARENA NATRUDSTILEN": {
+"lat": 61.12,
+"lon": 10.71,
+"src": "tabla",
+"k": "SJUSJOEN"
+},
+"OESTERSUND | SWEDISH NATIONAL BIATHLON ARENA": null,
+"ANNECY-LE GRAND BORNAND | LE GRAND-BORNAND BIATHLON ARENA": {
+"lat": 45.94,
+"lon": 6.43,
+"src": "tabla",
+"k": "ANNECY"
+},
+"OBERHOF | ARENA AM RENNSTEIG": {
+"lat": 50.705,
+"lon": 10.733,
+"src": "tabla",
+"k": "OBERHOF"
+},
+"RUHPOLDING | CHIEMGAU ARENA": {
+"lat": 47.737,
+"lon": 12.668,
+"src": "tabla",
+"k": "RUHPOLDING"
+},
+"OTEPAA | TEHVANDI SPORT CENTER": {
+"lat": 58.06,
+"lon": 26.49,
+"src": "tabla",
+"k": "OTEPAA"
+},
+"OSLO HOLMENKOLLEN | HOLMENKOLLEN": {
+"lat": 59.963,
+"lon": 10.667,
+"src": "tabla",
+"k": "OSLO"
+}
+}
