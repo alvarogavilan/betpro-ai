@@ -662,3 +662,50 @@ y puntos de viento por salto.
   prueba hoy con el PDF «Results 1st Round», escribe la clasificación corregida y los pares en
   `datos/registro/saltos/vivo/<prueba>.txt`; al publicarse el oficial, liquida los pares. Mercado Bet365: **«Cara a cara»
   en directo** (o Top 3/10) tras la 1.ª ronda. Pasa a dinero solo si ≥100 pares anotados con la cuota real dan ganancia.
+
+## Polymarket: registro exhaustivo de operaciones y análisis de los que ganan (17/12/2026)
+
+**Registro.** La data-api v1 de Polymarket (`/trades`) responde 410 desde nov-2026; se usa la v2 (`/v2/trades?event_id=…&taker_only=false`,
+cursor). Catálogo de TODOS los eventos de deportes cerrados desde 2024 con liquidación oficial: **355.658 eventos, 4,49 M mercados,
+57 mil M$ de volumen** (`catalogo.jsonl.gz` en la release `poly-operaciones`). Operaciones con cartera, lado, precio, acciones, hora y
+rol tomador/creador, por mes (`ops_<AAAA-MM>_r<run>.tsv.gz`); carteras solo con seudónimo (hash), nunca dirección ni nombre.
+Descargado hasta hoy: **103.063 eventos (29 %, elegidos al azar; ~313 M filas estimadas en total para todo el catálogo; 1,66 GB)**.
+Dos runs largos se perdieron (tope de tiempo mal puesto y un bucle cuadrático al final, ya corregidos). El workflow
+`poly-ganadores.yml` corre a diario (09:17 UTC): añade los eventos cerrados en 4 días y sigue rellenando el histórico (~140 min/día),
+así que el 100 % llegará en pocos días; `analisis.sh` es reanudable (posiciones por mes en la release).
+
+**Análisis (sobre el 29 %: 978.010 carteras, 28,6 M posiciones, 14,7 mil M$ arriesgados).** Cortes por capital: ENTRENO hasta
+19/06/2026, ELEGIR hasta 09/09/2026, CIEGO hasta hoy. ROI de todas las carteras juntas ≈ 0 (−0,1 / −0,4 / −0,4 %): juego de suma cero
+menos comisiones.
+- Carteras con ≥30 posiciones en ENTRENO: 65.632; **creadores de mercado (≥50 % del volumen como creador): 11.615** → +1,5 % en ENTRENO,
+  −0,7 % ELEGIR, −0,1 % CIEGO (su negocio es el diferencial + reembolsos, que aquí no se cuentan; 438 de las 1.000 primeras de la
+  clasificación pública de PnL son creadores).
+- Ganadores elegidos SOLO con ENTRENO (4 variantes fijadas antes): V1 n≥30 ROI≥5 % z≥2: 1.431 carteras (ENTRENO +20 % → ELEGIR −0,1 % →
+  CIEGO +4,0 %); **V2 n≥50 ROI≥3 % z≥3: 235 → +9,6 % / +5,4 % / +3,5 %**; **V3 n≥100 ROI≥2 % z≥4: 63 → +8,8 % / +5,1 % / +3,8 %**; V4 top100 PnL:
+  +8,3 / +0,5 / +2,5 %. Referencia (todas las no creadoras): −1,1 / −1,0 / +0,5 %. Con normal: z≥3 esperaríamos ~73 de 54.017 por azar y
+  hay 830. **Hay persistencia real pero pequeña: la ventaja se reduce a la mitad fuera de muestra (≈ +3-5 % sobre su propio precio).**
+  El nulo «resultado sorteado al precio de entrada» salió MAL especificado (da más ganadores por azar que reales: las apuestas en
+  directo a 0,9-0,99 casi nunca pierden y las posiciones cubiertas tienen menos varianza que la simulada); no se usa para decidir.
+- **Copiarlos a ciegas (primera compra real de un tomador tras el retraso, comisión incluida, hasta liquidar), CIEGO:**
+  V2 +1 min +0,9 % (z 1,6), +5 min +0,4 %, +15 min 0,0 %, +60 min +2,0 % (z 1,6); V3 −0,1 / −0,4 / −0,5 / +2,7 %; V4 ≈ 0; «persistentes»
+  (V1-V3 en ENTRENO y ganando en ELEGIR, 292 carteras) +1,25 % (z 1,8) a 1 min, +1,5 % a 5 min, +0,3 % a 15 min. Las señales se
+  agrupan en ~2 por mercado (z real menor). En ELEGIR tampoco hay un retraso que gane de forma estable. **Veredicto: copiar a los
+  ganadores NO aprueba → no se monta registro en papel ni fila en la app.** Esports copiado pierde (−3,4 %, z −6,9).
+- **Qué hacen los que persisten:** 84 % de su dinero en DIRECTO, 22 % a precios 0,9-1,0 (rematar partidos casi decididos), esports 29 %,
+  fútbol 23 %, MLB 13 %, tenis 12 %; compran Más en totales de fútbol en directo (23.709 vs 8.572 Menos; Más en directo: +16,7 / +3,3 /
+  +5,9 %). **CLV negativo** (−0,4 c los persistentes, −1,4 c todos los elegidos, 0 el resto): NO compran antes de que se mueva la línea;
+  su ventaja es la velocidad en directo, que con minutos de retraso desaparece. No se parece a nuestras pistas (no apuestan viento ni
+  árbitros; casi no tocan totales NFL).
+- **Nuestras pistas con el dinero real de Polymarket:** NFL viento ≥10 mph (Open-Meteo, 92 partidos de 391): comprar Menos antes del
+  inicio +8,5 % ENTRENO y **+12,4 % CIEGO** (n 1.032 posiciones), Más con viento −8 / −17 % → misma dirección que nuestra regla (el público
+  de Polymarket sigue comprando Más con viento), sin significación por n. Directo «menos goles» en fútbol: −1,9 / −0,8 / −1,1 % (no hay
+  ventaja en Polymarket). Empate en directo «Sí»: +0,5 / −19 / −2 % (no). Empate antes del inicio «Sí» −27 % ELEGIR / −10 % CIEGO; «No» +10 / +3 %.
+- **Patrones nuevos (celdas deporte × mercado × lado × fase × precio, solo posiciones de tomador puro):** 451 probadas, 44 pasan ENTRENO y
+  ELEGIR (11,4 esperadas por azar), **5 aprueban el CIEGO (2,2 esperadas)**: NBA hándicap favorito en directo a 0,6-0,8 (CIEGO +9,3 %, z 3,2,
+  n 8.441); fútbol «No empate» antes del inicio a 0,6-0,8 (+7,3 %, z 2,8); «No empate al descanso» antes del inicio 0,6-0,8 (+16 %, n 361);
+  tenis total de juegos Menos en directo 0,6-0,8 (+11,6 %, z 1,8); esports ganador favorito en directo 0,6-0,8 (+4,2 %, z 1,7). Ojo: n son
+  posiciones (muchas carteras en el mismo mercado), así que el z real es menor. **Veredicto: papel/vigila**, no uso: la de NBA y el «No
+  empate» son las más sólidas; en Bet365 serían hándicap NBA en directo (favorito) y «doble oportunidad sin empate» (12) antes del inicio.
+  Se volverán a medir con el 100 % del histórico.
+- Scripts: `scripts/comite/poly_ganadores/` (`catalogo.py`, `operaciones.py`, `posiciones.py`, `ganadores.py`, `copiar.py`, `cruce.py`,
+  `leaderboard.py`, `analisis.sh`); salida `salida_analisis.txt`.

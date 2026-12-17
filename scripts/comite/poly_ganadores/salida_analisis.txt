@@ -1,0 +1,225 @@
+ficheros de posiciones: 35 · mercados en catálogo: 1712108
+capital total 14723 M$ · ENTRENO hasta 2026-06-19 · ELEGIR hasta 2026-09-09 · CIEGO hasta el final
+carteras: 978010
+  ENTRENO: 14007320 posiciones · ROI global -0.11 % (todas las carteras juntas: ≈ −comisiones)
+  ELEGIR: 6858997 posiciones · ROI global -0.38 % (todas las carteras juntas: ≈ −comisiones)
+  CIEGO: 7752608 posiciones · ROI global -0.42 % (todas las carteras juntas: ≈ −comisiones)
+carteras con ≥30 posiciones en ENTRENO: 65632 · creadores de mercado (≥50 % creador): 11615
+AZAR (mismas posiciones, resultado sorteado al precio de entrada; media de 20 repeticiones) vs REAL en ENTRENO:
+  V1 n≥30 ROI≥5% z≥2       real   1431 · por azar   9808.6 (p95 9891) · de 54017 carteras
+  V2 n≥50 ROI≥3% z≥3       real    235 · por azar   3662.9 (p95 3703) · de 54017 carteras
+  V3 n≥100 ROI≥2% z≥4      real     63 · por azar   1375.1 (p95 1396) · de 54017 carteras
+  z≥2: real 2017 · azar 10447.4
+  z≥3: real 830 · azar 4921.7
+  z≥4: real 489 · azar 2369.9
+  z≥5: real 345 · azar 1213.3
+PERSISTENCIA (elegidos con ENTRENO → resultado en ELEGIR y CIEGO; ROI agrupado = Σpnl/Σstake):
+  referencia: todas las no-MM con ≥30 en ENTRENO carteras  54017 | ENTRENO n  7244743 ROI  -1.10 % gana 21343/54017 pnl    -27905 k$ | ELEGIR n  2063059 ROI  -0.96 % gana 9840/23090 pnl     -9278 k$ | CIEGO n  1498322 ROI  +0.53 % gana 5411/13617 pnl     +3567 k$
+  creadores de mercado                           carteras  11615 | ENTRENO n  3430138 ROI  +1.47 % gana 5158/11615 pnl    +59307 k$ | ELEGIR n  1403885 ROI  -0.73 % gana 2273/6318 pnl    -11624 k$ | CIEGO n  1371298 ROI  -0.11 % gana 3120/4672 pnl     -1428 k$
+  V1 n≥30 ROI≥5% z≥2                             carteras   1431 | ENTRENO n   200445 ROI +20.22 % gana 1431/1431 pnl    +25138 k$ | ELEGIR n   114852 ROI  -0.12 % gana 388/717 pnl       -92 k$ | CIEGO n   118579 ROI  +4.05 % gana 229/455 pnl     +3427 k$
+  V2 n≥50 ROI≥3% z≥3                             carteras    235 | ENTRENO n   101856 ROI  +9.58 % gana 235/235 pnl     +4748 k$ | ELEGIR n    52997 ROI  +5.38 % gana 93/144 pnl     +1375 k$ | CIEGO n    48914 ROI  +3.53 % gana 63/111 pnl      +769 k$
+  V3 n≥100 ROI≥2% z≥4                            carteras     63 | ENTRENO n    50048 ROI  +8.79 % gana 63/63 pnl     +2712 k$ | ELEGIR n    24771 ROI  +5.05 % gana 40/48 pnl      +719 k$ | CIEGO n    23862 ROI  +3.79 % gana 29/41 pnl      +479 k$
+  V4 top100 pnl n≥30                             carteras    100 | ENTRENO n   128438 ROI  +8.30 % gana 100/100 pnl    +51145 k$ | ELEGIR n    98851 ROI  +0.47 % gana 25/44 pnl     +1304 k$ | CIEGO n   110750 ROI  +2.54 % gana 24/38 pnl     +3230 k$
+elegidos con ENTRENO+ELEGIR → CIEGO:
+  V1 n≥30 ROI≥5% z≥2       carteras  1992 · CIEGO n 98378 ROI +0.89 % gana 355/730
+  V2 n≥50 ROI≥3% z≥3       carteras   324 · CIEGO n 76415 ROI +4.67 % gana 111/160
+  V3 n≥100 ROI≥2% z≥4      carteras    90 · CIEGO n 43975 ROI +2.16 % gana 50/67
+  V4 top100 pnl n≥30       carteras   100 · CIEGO n 111328 ROI +2.49 % gana 27/46
+  referencia no-MM ≥30 (ENT+ELE) → CIEGO n 2606218 ROI +0.25 % gana 8842/23196
+muestra de comparación: 345110 · mercados objetivo: 183971
+señales escritas: 675710
+--- PERSISTENTES (elegidos en ENTRENO y ganando en ELEGIR): carteras 292 · posiciones 278203 · stake mediano 39 $ · medio 451 $
+  deporte (% stake, ROI): esports 29% (+6.6%), futbol 23% (+10.3%), mlb 13% (+10.9%), tenis 12% (+6.0%), nba 7% (+6.8%), criquet 5% (+4.1%), nfl 3% (+1.8%), nhl 2% (+14.4%), ncaaf 2% (+4.6%), golf 1% (+5.5%), ncaab 1% (+5.7%), otros 0% (+7.6%)
+  mercado: moneyline 56%, child_moneyline 19%, totals 10%, spreads 6%, - 1%, first_half_totals 1%, soccer_team_to_advance 1%, total_corners 1%, both_teams_to_score 1%, soccer_halftime_result 0%
+  precio de entrada (lado principal): 0.0-0.1 0%, 0.1-0.2 1%, 0.2-0.3 2%, 0.3-0.4 5%, 0.4-0.5 12%, 0.5-0.6 16%, 0.6-0.7 15%, 0.7-0.8 13%, 0.8-0.9 13%, 0.9-1.0 22%
+  cuándo entran: directo 84%, <1 h 6%, 6-24 h 4%, 1-6 h 4%, >24 h 2%
+  totales (más/menos): [('futbol:Over', 23709), ('futbol:Under', 8572), ('mlb:Over', 6207), ('mlb:Under', 3948), ('nba:Over', 2814), ('nba:Under', 2130), ('esports:Under', 1238), ('nhl:Over', 1156), ('esports:Over', 1148), ('ncaaf:Over', 1053), ('ncaab:Under', 907), ('nfl:Over', 818), ('nhl:Under', 748), ('ncaab:Over', 700), ('
+--- CREADORES DE MERCADO: carteras 11615 · posiciones 6205321 · stake mediano 30 $ · medio 1115 $
+  deporte (% stake, ROI): futbol 29% (+0.1%), esports 18% (+0.1%), nba 15% (+1.4%), tenis 11% (-0.2%), mlb 8% (+1.3%), nfl 6% (+1.6%), nhl 4% (+0.1%), ncaaf 3% (+2.8%), ncaab 2% (+2.1%), ufc 1% (+6.2%), criquet 1% (+1.3%), golf 1% (+2.9%)
+  mercado: moneyline 66%, totals 10%, child_moneyline 8%, spreads 7%, - 3%, soccer_exact_score 2%, soccer_team_to_advance 1%, map_handicap 1%, both_teams_to_score 1%, first_half_totals 0%
+  precio de entrada (lado principal): 0.0-0.1 0%, 0.1-0.2 1%, 0.2-0.3 2%, 0.3-0.4 6%, 0.4-0.5 15%, 0.5-0.6 19%, 0.6-0.7 13%, 0.7-0.8 10%, 0.8-0.9 8%, 0.9-1.0 25%
+  cuándo entran: directo 48%, <1 h 16%, 6-24 h 15%, 1-6 h 14%, >24 h 7%
+  totales (más/menos): [('futbol:Under', 352608), ('futbol:Over', 316259), ('nba:Over', 70892), ('mlb:Under', 68753), ('nba:Under', 67462), ('mlb:Over', 61095), ('esports:Under', 27130), ('nhl:Under', 25117), ('nhl:Over', 23138), ('esports:Over', 22071), ('ncaab:Under', 18800), ('ncaab:Over', 17478), ('nfl:Under', 11670), ('nfl
+--- MUESTRA de 5.000 carteras no-MM con ≥30 posiciones: carteras 5000 · posiciones 994126 · stake mediano 10 $ · medio 388 $
+  deporte (% stake, ROI): futbol 24% (-0.6%), esports 23% (-1.7%), nba 15% (-3.8%), nfl 8% (+5.8%), tenis 7% (+0.6%), mlb 7% (+3.6%), ncaaf 6% (-10.0%), nhl 5% (-6.0%), ncaab 2% (-16.9%), ufc 1% (-15.5%), criquet 1% (-1.1%), golf 1% (+1.4%)
+  mercado: moneyline 64%, child_moneyline 10%, totals 9%, spreads 9%, - 2%, map_handicap 1%, soccer_team_to_advance 1%, both_teams_to_score 1%, soccer_exact_score 0%, soccer_halftime_result 0%
+  precio de entrada (lado principal): 0.0-0.1 0%, 0.1-0.2 1%, 0.2-0.3 3%, 0.3-0.4 7%, 0.4-0.5 16%, 0.5-0.6 23%, 0.6-0.7 14%, 0.7-0.8 10%, 0.8-0.9 10%, 0.9-1.0 15%
+  cuándo entran: directo 40%, 6-24 h 19%, <1 h 18%, 1-6 h 17%, >24 h 6%
+  totales (más/menos): [('futbol:Over', 45717), ('futbol:Under', 39939), ('nba:Over', 10917), ('nba:Under', 10121), ('mlb:Over', 9078), ('mlb:Under', 8462), ('esports:Over', 3691), ('nhl:Under', 3549), ('nhl:Over', 3430), ('esports:Under', 3123), ('ncaab:Under', 2189), ('ncaab:Over', 1812), ('nfl:Over', 1536), ('nfl:Under', 123
+  clasificación PNL top 100: en nuestros datos 96 · MM 43 | ENTRENO ROI +4.38 % gana 56/78 | ELEGIR ROI +2.06 % gana 37/56 | CIEGO ROI +1.04 % gana 23/37
+  clasificación PNL top 1000: en nuestros datos 936 · MM 438 | ENTRENO ROI +4.47 % gana 592/761 | ELEGIR ROI +2.62 % gana 349/509 | CIEGO ROI +1.76 % gana 286/434
+  de los elegidos (cualquier variante, 1546) están en el top 2000 por PNL: 145
+  clasificación VOL top 100: en nuestros datos 0 · MM 0 | ENTRENO ROI +nan % gana 0/0 | ELEGIR ROI +nan % gana 0/0 | CIEGO ROI +nan % gana 0/0
+  clasificación VOL top 1000: en nuestros datos 0 · MM 0 | ENTRENO ROI +nan % gana 0/0 | ELEGIR ROI +nan % gana 0/0 | CIEGO ROI +nan % gana 0/0
+  de los elegidos (cualquier variante, 1546) están en el top 0 por VOL: 0
+COPIAR A CIEGAS (entrada a la primera compra real de un tomador tras el retraso, comisión incluida, hasta liquidar)
+sin precio ejecutable en 30 min (señales descartadas) por retraso: {1: 188348, 5: 228214, 15: 284378, 60: 446573}
+  PERSISTENTES             CIEGO   + 1 min: n  61463 (30100 mercados) ROI  +1.25 % z +1.79 | sin repetir mercado n 0 ROI   +nan % z  +nan | antes del inicio n 5643 ROI  -0.36 % · directo n 55820 ROI  +1.41 %
+  PERSISTENTES             CIEGO   + 5 min: n  55864 (27384 mercados) ROI  +1.50 % z +1.78 | sin repetir mercado n 0 ROI   +nan % z  +nan | antes del inicio n 5288 ROI  -1.83 % · directo n 50576 ROI  +1.85 %
+  PERSISTENTES             CIEGO   +15 min: n  47501 (23888 mercados) ROI  +0.25 % z +0.29 | sin repetir mercado n 0 ROI   +nan % z  +nan | antes del inicio n 5056 ROI  -4.40 % · directo n 42445 ROI  +0.81 %
+  PERSISTENTES             CIEGO   +60 min: n  24734 (13959 mercados) ROI  +0.34 % z +0.27 | sin repetir mercado n 0 ROI   +nan % z  +nan | antes del inicio n 4401 ROI  -2.14 % · directo n 20333 ROI  +0.88 %
+  V1 n≥30 ROI≥5% z≥2       ELEGIR  + 1 min: n  97690 (31137 mercados) ROI  +0.13 % z +0.22 | sin repetir mercado n 44964 ROI  +0.68 % z +0.77 | antes del inicio n 23534 ROI  +0.60 % · directo n 74156 ROI  -0.02 %
+  V1 n≥30 ROI≥5% z≥2       ELEGIR  + 5 min: n  89369 (28380 mercados) ROI  -0.55 % z -0.95 | sin repetir mercado n 41100 ROI  +0.81 % z +0.82 | antes del inicio n 21757 ROI  +0.33 % · directo n 67612 ROI  -0.84 %
+  V1 n≥30 ROI≥5% z≥2       ELEGIR  +15 min: n  77615 (25405 mercados) ROI  -0.27 % z -0.39 | sin repetir mercado n 36675 ROI  +0.16 % z +0.16 | antes del inicio n 20403 ROI  -0.33 % · directo n 57212 ROI  -0.24 %
+  V1 n≥30 ROI≥5% z≥2       ELEGIR  +60 min: n  46441 (17724 mercados) ROI  +2.04 % z +1.98 | sin repetir mercado n 24738 ROI  +0.60 % z +0.44 | antes del inicio n 18263 ROI  +0.68 % · directo n 28178 ROI  +2.91 %
+  V1 n≥30 ROI≥5% z≥2       CIEGO   + 1 min: n  92016 (29408 mercados) ROI  +0.98 % z +1.75 | sin repetir mercado n 41111 ROI  +0.88 % z +1.07 | antes del inicio n 14340 ROI  -0.93 % · directo n 77676 ROI  +1.34 %
+  V1 n≥30 ROI≥5% z≥2       CIEGO   + 5 min: n  85276 (27129 mercados) ROI  +0.44 % z +0.73 | sin repetir mercado n 37899 ROI  +1.11 % z +1.18 | antes del inicio n 13729 ROI  -1.79 % · directo n 71547 ROI  +0.87 %
+  V1 n≥30 ROI≥5% z≥2       CIEGO   +15 min: n  73949 (24092 mercados) ROI  -0.10 % z -0.16 | sin repetir mercado n 33464 ROI  +1.79 % z +1.76 | antes del inicio n 13272 ROI  -2.71 % · directo n 60677 ROI  +0.47 %
+  V1 n≥30 ROI≥5% z≥2       CIEGO   +60 min: n  37881 (15122 mercados) ROI  +0.00 % z +0.00 | sin repetir mercado n 19929 ROI  -0.60 % z -0.45 | antes del inicio n 12148 ROI  -2.99 % · directo n 25733 ROI  +1.41 %
+  V2 n≥50 ROI≥3% z≥3       ELEGIR  + 1 min: n  47826 (20910 mercados) ROI  +1.62 % z +1.78 | sin repetir mercado n 29236 ROI  +1.63 % z +1.62 | antes del inicio n 2646 ROI  +1.02 % · directo n 45180 ROI  +1.66 %
+  V2 n≥50 ROI≥3% z≥3       ELEGIR  + 5 min: n  43092 (19113 mercados) ROI  +0.01 % z +0.02 | sin repetir mercado n 26659 ROI  +1.22 % z +1.07 | antes del inicio n 2473 ROI  +0.04 % · directo n 40619 ROI  +0.01 %
+  V2 n≥50 ROI≥3% z≥3       ELEGIR  +15 min: n  36490 (16954 mercados) ROI  -0.00 % z -0.00 | sin repetir mercado n 23358 ROI  +1.31 % z +1.08 | antes del inicio n 2313 ROI  +2.92 % · directo n 34177 ROI  -0.20 %
+  V2 n≥50 ROI≥3% z≥3       ELEGIR  +60 min: n  18485 (9780 mercados) ROI  +3.20 % z +1.92 | sin repetir mercado n 12872 ROI  +1.83 % z +1.00 | antes del inicio n 2049 ROI  -0.50 % · directo n 16436 ROI  +3.66 %
+  V2 n≥50 ROI≥3% z≥3       CIEGO   + 1 min: n  75047 (30063 mercados) ROI  +0.93 % z +1.61 | sin repetir mercado n 41737 ROI  +0.95 % z +1.22 | antes del inicio n 5185 ROI  +4.18 % · directo n 69862 ROI  +0.69 %
+  V2 n≥50 ROI≥3% z≥3       CIEGO   + 5 min: n  68842 (27373 mercados) ROI  +0.43 % z +0.64 | sin repetir mercado n 38053 ROI  +1.54 % z +1.55 | antes del inicio n 4872 ROI  +2.83 % · directo n 63970 ROI  +0.24 %
+  V2 n≥50 ROI≥3% z≥3       CIEGO   +15 min: n  58964 (23934 mercados) ROI  -0.02 % z -0.02 | sin repetir mercado n 33147 ROI  +0.22 % z +0.24 | antes del inicio n 4689 ROI  +0.87 % · directo n 54275 ROI  -0.09 %
+  V2 n≥50 ROI≥3% z≥3       CIEGO   +60 min: n  26999 (13509 mercados) ROI  +2.03 % z +1.56 | sin repetir mercado n 17662 ROI  +1.71 % z +1.04 | antes del inicio n 3948 ROI  +1.00 % · directo n 23051 ROI  +2.21 %
+  V3 n≥100 ROI≥2% z≥4      ELEGIR  + 1 min: n  23363 (12496 mercados) ROI  +1.61 % z +1.23 | sin repetir mercado n 17357 ROI  +0.85 % z +0.69 | antes del inicio n 1070 ROI  -0.43 % · directo n 22293 ROI  +1.70 %
+  V3 n≥100 ROI≥2% z≥4      ELEGIR  + 5 min: n  21169 (11378 mercados) ROI  +0.36 % z +0.29 | sin repetir mercado n 15824 ROI  +1.24 % z +0.88 | antes del inicio n 994 ROI  +0.21 % · directo n 20175 ROI  +0.36 %
+  V3 n≥100 ROI≥2% z≥4      ELEGIR  +15 min: n  18260 (10065 mercados) ROI  +0.95 % z +0.76 | sin repetir mercado n 13893 ROI  +1.26 % z +0.94 | antes del inicio n 929 ROI  +7.13 % · directo n 17331 ROI  +0.62 %
+  V3 n≥100 ROI≥2% z≥4      ELEGIR  +60 min: n   9734 (5871 mercados) ROI  +4.82 % z +2.01 | sin repetir mercado n 7824 ROI  +2.74 % z +1.09 | antes del inicio n 806 ROI  +1.04 % · directo n 8928 ROI  +5.16 %
+  V3 n≥100 ROI≥2% z≥4      CIEGO   + 1 min: n  45683 (17742 mercados) ROI  -0.14 % z -0.20 | sin repetir mercado n 25187 ROI  +0.11 % z +0.11 | antes del inicio n 4096 ROI  +0.74 % · directo n 41587 ROI  -0.23 %
+  V3 n≥100 ROI≥2% z≥4      CIEGO   + 5 min: n  42425 (16209 mercados) ROI  -0.35 % z -0.45 | sin repetir mercado n 23222 ROI  +0.09 % z +0.08 | antes del inicio n 3923 ROI  +0.26 % · directo n 38502 ROI  -0.42 %
+  V3 n≥100 ROI≥2% z≥4      CIEGO   +15 min: n  37047 (14214 mercados) ROI  -0.53 % z -0.56 | sin repetir mercado n 20484 ROI  -0.86 % z -0.71 | antes del inicio n 3795 ROI  -2.00 % · directo n 33252 ROI  -0.36 %
+  V3 n≥100 ROI≥2% z≥4      CIEGO   +60 min: n  15461 (7476 mercados) ROI  +2.68 % z +1.46 | sin repetir mercado n 10134 ROI  +1.45 % z +0.63 | antes del inicio n 3046 ROI  +1.95 % · directo n 12415 ROI  +2.86 %
+  V4 top100 pnl n≥30       ELEGIR  + 1 min: n  86592 (35752 mercados) ROI  +0.37 % z +0.55 | sin repetir mercado n 53051 ROI  +1.65 % z +1.78 | antes del inicio n 27160 ROI  +0.70 % · directo n 59432 ROI  +0.22 %
+  V4 top100 pnl n≥30       ELEGIR  + 5 min: n  78437 (32653 mercados) ROI  +0.56 % z +0.76 | sin repetir mercado n 48217 ROI  +1.40 % z +1.44 | antes del inicio n 23401 ROI  +0.57 % · directo n 55036 ROI  +0.55 %
+  V4 top100 pnl n≥30       ELEGIR  +15 min: n  69813 (29357 mercados) ROI  -0.02 % z -0.02 | sin repetir mercado n 43133 ROI  +0.38 % z +0.38 | antes del inicio n 21298 ROI  +0.32 % · directo n 48515 ROI  -0.16 %
+  V4 top100 pnl n≥30       ELEGIR  +60 min: n  46467 (20822 mercados) ROI  -0.57 % z -0.60 | sin repetir mercado n 29831 ROI  -1.33 % z -1.21 | antes del inicio n 18886 ROI  +0.34 % · directo n 27581 ROI  -1.19 %
+  V4 top100 pnl n≥30       CIEGO   + 1 min: n  89936 (47254 mercados) ROI  +0.14 % z +0.24 | sin repetir mercado n 65547 ROI  +0.13 % z +0.18 | antes del inicio n 26647 ROI  +0.21 % · directo n 63289 ROI  +0.12 %
+  V4 top100 pnl n≥30       CIEGO   + 5 min: n  81718 (42787 mercados) ROI  +0.15 % z +0.23 | sin repetir mercado n 59243 ROI  +0.03 % z +0.04 | antes del inicio n 23617 ROI  -0.09 % · directo n 58101 ROI  +0.25 %
+  V4 top100 pnl n≥30       CIEGO   +15 min: n  72204 (38008 mercados) ROI  -0.38 % z -0.54 | sin repetir mercado n 52343 ROI  -0.88 % z -1.12 | antes del inicio n 21797 ROI  -1.31 % · directo n 50407 ROI  +0.02 %
+  V4 top100 pnl n≥30       CIEGO   +60 min: n  46447 (25885 mercados) ROI  -0.21 % z -0.24 | sin repetir mercado n 34512 ROI  -0.74 % z -0.74 | antes del inicio n 19396 ROI  +0.35 % · directo n 27051 ROI  -0.61 %
+Por deporte (CIEGO, +5 min, todas las variantes juntas sin repetir señal):
+  futbol     n  89984 ROI  +0.82 % z +1.30
+  esports    n  79289 ROI  -3.41 % z -6.92
+  tenis      n  37566 ROI  +0.97 % z +1.20
+  nba        n  21031 ROI  +3.07 % z +2.63
+  nfl        n  12583 ROI  +3.85 % z +2.29
+  ncaaf      n  12537 ROI  +4.19 % z +3.04
+  mlb        n   8825 ROI  -1.41 % z -1.14
+  nhl        n   7419 ROI  +7.74 % z +1.56
+  f1         n   1755 ROI  -8.08 % z -3.13
+  ncaab      n   1539 ROI  +7.67 % z +1.24
+  criquet    n   1506 ROI  +5.16 % z +1.19
+  otros      n   1473 ROI  -4.28 % z -0.67
+  ufc        n   1429 ROI  +2.35 % z +0.69
+  golf       n   1325 ROI  +8.78 % z +1.39
+CLV (precio de cierre antes del inicio − precio medio de entrada, en céntimos; ponderado por USDC):
+  elegidos (todas las variantes)                       n  216843 · CLV medio -1.42 c · % con línea a favor 44.0 %
+  persistentes                                         n   23086 · CLV medio -0.39 c · % con línea a favor 45.1 %
+  muestra del resto de carteras en los mismos mercados n  133224 · CLV medio +0.00 c · % con línea a favor 39.7 %
+NFL: partidos al aire libre emparejados con Polymarket y con viento previsto: 391 · con ≥10 mph: 92
+PISTAS con Polymarket (ROI real de las posiciones, comisión y liquidación incluidas):
+  Fútbol empate antes del inicio → empate:no           persistentes | ENTRENO n    195 ROI +30.32 % z +2.23 | ELEGIR n    105 ROI  +6.95 % z +0.46 | CIEGO n     74 ROI  -7.53 % z -0.14
+  Fútbol empate antes del inicio → empate:no           todos        | ENTRENO n  95172 ROI -10.36 % z -3.92 | ELEGIR n  38592 ROI +10.18 % z +5.38 | CIEGO n  42461 ROI  +3.16 % z +2.25
+  Fútbol empate antes del inicio → empate:yes          persistentes | ENTRENO n    405 ROI +12.72 % z +3.24 | ELEGIR n    142 ROI  +4.55 % z +2.14 | CIEGO n    104 ROI +24.74 % z +1.94
+  Fútbol empate antes del inicio → empate:yes          todos        | ENTRENO n 132340 ROI +31.15 % z +1.87 | ELEGIR n  91201 ROI -26.94 % z -1.81 | CIEGO n  45079 ROI -10.30 % z -2.49
+  Fútbol empate en directo → empate:no                 persistentes | ENTRENO n   3373 ROI  +5.73 % z +4.00 | ELEGIR n   2212 ROI  +5.89 % z +3.03 | CIEGO n   1221 ROI  +1.93 % z +0.76
+  Fútbol empate en directo → empate:no                 todos        | ENTRENO n 117578 ROI  +1.88 % z +1.40 | ELEGIR n  57098 ROI  +5.21 % z +5.98 | CIEGO n  84097 ROI  +0.28 % z +0.27
+  Fútbol empate en directo → empate:yes                persistentes | ENTRENO n   1588 ROI  +5.55 % z +2.46 | ELEGIR n   1163 ROI  -4.28 % z -0.72 | CIEGO n    713 ROI  +0.77 % z +0.21
+  Fútbol empate en directo → empate:yes                todos        | ENTRENO n 152477 ROI  +0.51 % z +0.30 | ELEGIR n  93142 ROI -19.32 % z -5.30 | CIEGO n  85368 ROI  -2.01 % z -0.85
+  Fútbol first_half_totals en directo → over           persistentes | ENTRENO n     35 ROI  +5.48 % z +0.43 | ELEGIR n    742 ROI  +8.00 % z +1.70 | CIEGO n    680 ROI  -5.19 % z -1.01
+  Fútbol first_half_totals en directo → over           todos        | ENTRENO n   1815 ROI  -0.55 % z -0.11 | ELEGIR n  31070 ROI  +1.59 % z +1.57 | CIEGO n  58179 ROI  -4.10 % z -2.77
+  Fútbol first_half_totals en directo → under          persistentes | ENTRENO n     19 ROI  +4.55 % z +2.05 | ELEGIR n    568 ROI  -8.30 % z -1.12 | CIEGO n    576 ROI  +8.91 % z +2.22
+  Fútbol first_half_totals en directo → under          todos        | ENTRENO n   1562 ROI  -3.81 % z -0.77 | ELEGIR n  26200 ROI  -2.55 % z -2.43 | CIEGO n  53101 ROI  +2.18 % z +1.82
+  Fútbol totals en directo → over                      persistentes | ENTRENO n   8029 ROI +16.66 % z +8.58 | ELEGIR n   7233 ROI  +3.32 % z +1.43 | CIEGO n   5647 ROI  +5.86 % z +3.09
+  Fútbol totals en directo → over                      todos        | ENTRENO n 279217 ROI  +0.38 % z +0.31 | ELEGIR n 192759 ROI  -2.10 % z -1.42 | CIEGO n 327856 ROI  -0.01 % z -0.01
+  Fútbol totals en directo → under                     persistentes | ENTRENO n   2520 ROI  +4.17 % z +1.41 | ELEGIR n   2008 ROI  +0.75 % z +0.19 | CIEGO n   1737 ROI  +0.22 % z +0.09
+  Fútbol totals en directo → under                     todos        | ENTRENO n 247878 ROI  -1.92 % z -2.12 | ELEGIR n 177711 ROI  -0.77 % z -0.66 | CIEGO n 249383 ROI  -1.10 % z -1.66
+  NFL total, viento <10 mph → over                     persistentes | ENTRENO n     13 ROI +74.58 % z +2.74 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n      8 ROI  +3.04 % z +0.07
+  NFL total, viento <10 mph → over                     todos        | ENTRENO n   4086 ROI +18.50 % z +1.81 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n   2807 ROI  +9.28 % z +0.94
+  NFL total, viento <10 mph → under                    persistentes | ENTRENO n      4 ROI +110.10 % z +11.24 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n      9 ROI -72.62 % z -3.12
+  NFL total, viento <10 mph → under                    todos        | ENTRENO n   3659 ROI -18.44 % z -1.86 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n   2776 ROI -11.93 % z -1.51
+  NFL total, viento ≥10 mph → over                     persistentes | ENTRENO n     11 ROI +111.35 % z +9.96 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n      4 ROI +58.58 % z +1.14
+  NFL total, viento ≥10 mph → over                     todos        | ENTRENO n   2127 ROI  -8.14 % z -0.86 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n   1324 ROI -16.76 % z -1.03
+  NFL total, viento ≥10 mph → under                    persistentes | ENTRENO n      2 ROI -100.00 % z -1183349.60 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n      2 ROI +52.48 % z +5.10
+  NFL total, viento ≥10 mph → under                    todos        | ENTRENO n   1618 ROI  +8.50 % z +0.75 | ELEGIR n      0 ROI   +nan % z +0.00 | CIEGO n   1032 ROI +12.41 % z +0.69
+CELDAS (tomador puro): probadas 451 · pasan ENTRENO y ELEGIR (ROI>0, z>1 en ambos) 44 · esperadas por azar ≈ 11.4
+  APRUEBA nba       spreads                      fav            directo  precio 0.6-0.8 | ENTRENO n 8835 ROI +9.97 % z +3.23 | ELEGIR n 978 ROI +14.15 % z +1.48 | CIEGO n 8441 ROI +9.28 % z +3.23
+  APRUEBA futbol    moneyline                    empate:no      pre      precio 0.6-0.8 | ENTRENO n 27047 ROI +2.79 % z +1.33 | ELEGIR n 11543 ROI +15.20 % z +4.05 | CIEGO n 9244 ROI +7.30 % z +2.76
+  APRUEBA futbol    soccer_halftime_result       empate:no      pre      precio 0.6-0.8 | ENTRENO n 412 ROI +31.37 % z +5.28 | ELEGIR n 857 ROI +7.88 % z +1.14 | CIEGO n 361 ROI +16.20 % z +2.08
+  APRUEBA tenis     tennis_match_totals          under          directo  precio 0.6-0.8 | ENTRENO n 252 ROI +48.46 % z +4.62 | ELEGIR n 400 ROI +7.79 % z +1.02 | CIEGO n 300 ROI +11.61 % z +1.84
+  APRUEBA esports   moneyline                    fav            directo  precio 0.6-0.8 | ENTRENO n 103401 ROI +2.44 % z +2.21 | ELEGIR n 51002 ROI +5.96 % z +2.65 | CIEGO n 67884 ROI +4.24 % z +1.67
+  no      tenis     tennis_set_handicap          fav            directo  precio 0.4-0.6 | ENTRENO n 1030 ROI +24.51 % z +2.86 | ELEGIR n 1090 ROI +25.12 % z +1.97 | CIEGO n 592 ROI +11.86 % z +1.52
+  no      mlb       totals                       over           directo  precio 0.8-1.0 | ENTRENO n 7704 ROI +1.09 % z +1.07 | ELEGIR n 4764 ROI +2.57 % z +2.33 | CIEGO n 718 ROI +3.73 % z +1.49
+  no      esports   child_moneyline              fav            directo  precio 0.6-0.8 | ENTRENO n 101768 ROI +5.88 % z +5.89 | ELEGIR n 76973 ROI +3.53 % z +3.27 | CIEGO n 105225 ROI +1.06 % z +1.07
+  no      mlb       totals                       over           directo  precio 0.6-0.8 | ENTRENO n 6470 ROI +10.63 % z +3.00 | ELEGIR n 4914 ROI +6.46 % z +1.19 | CIEGO n 871 ROI +4.91 % z +1.01
+  no      mlb       moneyline                    fav            directo  precio 0.6-0.8 | ENTRENO n 42074 ROI +9.78 % z +4.15 | ELEGIR n 24258 ROI +7.65 % z +2.58 | CIEGO n 4967 ROI +3.60 % z +0.86
+  no      futbol    moneyline                    empate:no      directo  precio 0.4-0.6 | ENTRENO n 5594 ROI +6.03 % z +1.44 | ELEGIR n 2275 ROI +24.87 % z +4.19 | CIEGO n 2671 ROI +6.85 % z +0.70
+  no      golf      moneyline                    no             pre      precio 0.8-1.0 | ENTRENO n 1299 ROI +11.76 % z +10.05 | ELEGIR n 555 ROI +1.25 % z +8.37 | CIEGO n 982 ROI +2.53 % z +0.68
+  no      esports   map_handicap                 fav            pre      precio 0.4-0.6 | ENTRENO n 9014 ROI +5.59 % z +1.31 | ELEGIR n 5843 ROI +6.57 % z +1.08 | CIEGO n 7382 ROI +5.11 % z +0.50
+  no      futbol    first_half_totals            under          pre      precio 0.8-1.0 | ENTRENO n 360 ROI +9.69 % z +8.81 | ELEGIR n 2101 ROI +3.89 % z +1.53 | CIEGO n 2341 ROI +0.40 % z +0.38
+  no      tenis     moneyline                    fav            pre      precio 0.8-1.0 | ENTRENO n 30831 ROI +9.68 % z +1.88 | ELEGIR n 20552 ROI +10.22 % z +2.96 | CIEGO n 14173 ROI +0.40 % z +0.30
+  no      golf      moneyline                    no             directo  precio 0.8-1.0 | ENTRENO n 803 ROI +1.08 % z +1.21 | ELEGIR n 973 ROI +0.80 % z +1.03 | CIEGO n 973 ROI +0.55 % z +0.23
+  no      futbol    soccer_exact_score           no             directo  precio 0.8-1.0 | ENTRENO n 12234 ROI +1.24 % z +2.99 | ELEGIR n 31765 ROI +1.04 % z +3.03 | CIEGO n 26477 ROI +0.02 % z +0.05
+  no      esports   round_over_under_game_1      under          directo  precio 0.8-1.0 | ENTRENO n 345 ROI +0.58 % z +2.85 | ELEGIR n 1309 ROI +0.76 % z +2.28 | CIEGO n 235 ROI +0.03 % z +0.01
+  no      futbol    soccer_halftime_result       yes            directo  precio 0.8-1.0 | ENTRENO n 1538 ROI +1.71 % z +3.00 | ELEGIR n 3003 ROI +4.69 % z +5.61 | CIEGO n 2158 ROI -0.39 % z -0.26
+  no      futbol    soccer_first_to_score        no             directo  precio 0.8-1.0 | ENTRENO n 236 ROI +2.30 % z +1.32 | ELEGIR n 2802 ROI +3.59 % z +3.51 | CIEGO n 1299 ROI -0.23 % z -0.30
+  no      criquet   moneyline                    fav            directo  precio 0.6-0.8 | ENTRENO n 9280 ROI +5.28 % z +2.87 | ELEGIR n 3463 ROI +5.31 % z +1.57 | CIEGO n 3302 ROI -1.28 % z -0.32
+  no      esports   moneyline                    fav            directo  precio 0.8-1.0 | ENTRENO n 104290 ROI +0.45 % z +1.14 | ELEGIR n 44966 ROI +1.81 % z +4.08 | CIEGO n 53720 ROI -0.25 % z -0.34
+  no      futbol    moneyline                    no             pre      precio 0.8-1.0 | ENTRENO n 53503 ROI +1.65 % z +1.51 | ELEGIR n 27154 ROI +5.50 % z +8.35 | CIEGO n 25062 ROI -0.43 % z -0.41
+  no      futbol    first_half_totals            under          pre      precio 0.2-0.4 | ENTRENO n 296 ROI +141.19 % z +1.74 | ELEGIR n 2020 ROI +38.47 % z +2.25 | CIEGO n 2775 ROI -8.22 % z -0.75
+  no      futbol    soccer_exact_score           no             pre      precio 0.8-1.0 | ENTRENO n 13899 ROI +1.41 % z +1.83 | ELEGIR n 41657 ROI +0.95 % z +1.98 | CIEGO n 37276 ROI -0.41 % z -0.75
+  no      futbol    soccer_exact_score           no             directo  precio 0.6-0.8 | ENTRENO n 455 ROI +8.71 % z +1.11 | ELEGIR n 1542 ROI +6.23 % z +1.20 | CIEGO n 1592 ROI -4.13 % z -0.78
+  no      futbol    total_corners                over           pre      precio 0.8-1.0 | ENTRENO n 201 ROI +10.98 % z +2.71 | ELEGIR n 959 ROI +7.06 % z +3.33 | CIEGO n 210 ROI -6.99 % z -0.79
+  no      nfl       moneyline                    fav            pre      precio 0.6-0.8 | ENTRENO n 57534 ROI +12.16 % z +2.60 | ELEGIR n 438 ROI +35.05 % z +2.35 | CIEGO n 9326 ROI -8.83 % z -1.07
+  no      esports   kill_over_under_game         under          directo  precio 0.8-1.0 | ENTRENO n 13180 ROI +0.29 % z +6.43 | ELEGIR n 1537 ROI +1.07 % z +1.80 | CIEGO n 402 ROI -20.54 % z -1.24
+  no      tenis     tennis_match_totals          under          directo  precio 0.4-0.6 | ENTRENO n 1463 ROI +11.63 % z +1.57 | ELEGIR n 1894 ROI +16.84 % z +1.47 | CIEGO n 1346 ROI -17.07 % z -1.41
+  no      futbol    totals                       over           directo  precio 0.0-0.2 | ENTRENO n 11747 ROI +20.04 % z +1.50 | ELEGIR n 10425 ROI +22.34 % z +1.57 | CIEGO n 14984 ROI -12.76 % z -1.49
+  no      ufc       totals                       under          pre      precio 0.4-0.6 | ENTRENO n 533 ROI +53.17 % z +4.68 | ELEGIR n 442 ROI +40.45 % z +1.84 | CIEGO n 303 ROI -44.45 % z -1.58
+  no      futbol    soccer_team_totals           over           pre      precio 0.8-1.0 | ENTRENO n 542 ROI +12.40 % z +11.19 | ELEGIR n 4542 ROI +5.51 % z +2.89 | CIEGO n 2116 ROI -4.54 % z -1.62
+  no      nfl       moneyline                    no_fav         directo  precio 0.4-0.6 | ENTRENO n 4152 ROI +15.54 % z +1.29 | ELEGIR n 313 ROI +25.81 % z +1.52 | CIEGO n 2900 ROI -15.63 % z -1.64
+  no      nfl       moneyline                    no_fav         pre      precio 0.4-0.6 | ENTRENO n 18884 ROI +38.95 % z +3.97 | ELEGIR n 464 ROI +65.61 % z +3.43 | CIEGO n 2997 ROI -31.44 % z -1.67
+  no      esports   map_handicap                 no_fav         pre      precio 0.0-0.2 | ENTRENO n 344 ROI +82.89 % z +1.26 | ELEGIR n 305 ROI +302.55 % z +3.94 | CIEGO n 328 ROI -37.06 % z -1.96
+  no      futbol    first_half_totals            over           directo  precio 0.6-0.8 | ENTRENO n 299 ROI +7.85 % z +1.03 | ELEGIR n 2691 ROI +11.32 % z +2.66 | CIEGO n 4456 ROI -9.63 % z -2.07
+  no      ufc       moneyline                    no_fav         directo  precio 0.0-0.2 | ENTRENO n 3912 ROI +46.03 % z +2.06 | ELEGIR n 1415 ROI +139.70 % z +1.21 | CIEGO n 1546 ROI -34.21 % z -2.18
+  no      nba       spreads                      fav            directo  precio 0.8-1.0 | ENTRENO n 8463 ROI +1.16 % z +1.35 | ELEGIR n 731 ROI +3.33 % z +4.91 | CIEGO n 8615 ROI -2.17 % z -2.25
+  no      esports   map_handicap                 fav            directo  precio 0.4-0.6 | ENTRENO n 2316 ROI +11.53 % z +1.05 | ELEGIR n 1944 ROI +10.58 % z +1.03 | CIEGO n 2750 ROI -21.53 % z -2.32
+  no      futbol    moneyline                    empate:no      directo  precio 0.8-1.0 | ENTRENO n 21179 ROI +1.16 % z +1.31 | ELEGIR n 11530 ROI +1.66 % z +3.23 | CIEGO n 15042 ROI -1.68 % z -2.37
+  no      esports   totals                       under          pre      precio 0.2-0.4 | ENTRENO n 624 ROI +29.22 % z +1.40 | ELEGIR n 361 ROI +47.19 % z +2.13 | CIEGO n 355 ROI -49.43 % z -2.45
+  no      esports   round_handicap_game_2        fav            directo  precio 0.8-1.0 | ENTRENO n 668 ROI +0.23 % z +5.51 | ELEGIR n 2273 ROI +0.65 % z +2.55 | CIEGO n 287 ROI -58.88 % z -2.52
+  no      esports   map_handicap                 no_fav         directo  precio 0.0-0.2 | ENTRENO n 690 ROI +152.46 % z +1.66 | ELEGIR n 522 ROI +207.79 % z +1.41 | CIEGO n 531 ROI -63.48 % z -6.11
+aprueban el CIEGO (ROI>0, z>1,65): 5 de 44 (por azar ≈ 2.2)
+Celdas más grandes por deporte (CIEGO, todas, para ver dónde pierde el público):
+  esports   child_moneyline              fav            directo  precio 0.6-0.8 | CIEGO n 105225 ROI +1.06 % z +1.07 | ENTRENO ROI +5.88 %
+  tenis     moneyline                    fav            directo  precio 0.8-1.0 | CIEGO n 103084 ROI +0.76 % z +2.20 | ENTRENO ROI -0.38 %
+  tenis     moneyline                    fav            directo  precio 0.6-0.8 | CIEGO n 88513 ROI +1.80 % z +1.42 | ENTRENO ROI +2.38 %
+  futbol    moneyline                    yes            pre      precio 0.4-0.6 | CIEGO n 74001 ROI -0.14 % z -0.01 | ENTRENO ROI -10.83 %
+  esports   child_moneyline              fav            directo  precio 0.4-0.6 | CIEGO n 71339 ROI +2.38 % z +1.24 | ENTRENO ROI -2.53 %
+  esports   child_moneyline              fav            directo  precio 0.8-1.0 | CIEGO n 59382 ROI +0.67 % z +1.46 | ENTRENO ROI -0.02 %
+  esports   moneyline                    fav            directo  precio 0.6-0.8 | CIEGO n 67884 ROI +4.24 % z +1.67 | ENTRENO ROI +2.44 %
+  esports   moneyline                    fav            pre      precio 0.6-0.8 | CIEGO n 46760 ROI +9.08 % z +1.69 | ENTRENO ROI -2.70 %
+  tenis     moneyline                    fav            directo  precio 0.4-0.6 | CIEGO n 42188 ROI +0.82 % z +0.40 | ENTRENO ROI +0.66 %
+  esports   child_moneyline              no_fav         directo  precio 0.4-0.6 | CIEGO n 69728 ROI -0.71 % z -0.32 | ENTRENO ROI -2.13 %
+  nfl       spreads                      fav            pre      precio 0.4-0.6 | CIEGO n 11623 ROI -0.69 % z -0.10 | ENTRENO ROI -14.25 %
+  tenis     moneyline                    no_fav         directo  precio 0.4-0.6 | CIEGO n 36961 ROI -3.47 % z -1.10 | ENTRENO ROI -12.16 %
+  esports   moneyline                    fav            directo  precio 0.8-1.0 | CIEGO n 53720 ROI -0.25 % z -0.34 | ENTRENO ROI +0.45 %
+  futbol    moneyline                    no             pre      precio 0.4-0.6 | CIEGO n 25426 ROI -5.52 % z -0.72 | ENTRENO ROI +6.16 %
+  futbol    moneyline                    yes            directo  precio 0.8-1.0 | CIEGO n 50024 ROI -1.50 % z -2.30 | ENTRENO ROI -4.38 %
+  futbol    moneyline                    yes            pre      precio 0.6-0.8 | CIEGO n 49622 ROI +9.74 % z +2.25 | ENTRENO ROI -19.46 %
+  futbol    moneyline                    no             pre      precio 0.6-0.8 | CIEGO n 33797 ROI +10.99 % z +1.92 | ENTRENO ROI +6.17 %
+  tenis     moneyline                    no_fav         directo  precio 0.2-0.4 | CIEGO n 53663 ROI -2.12 % z -0.56 | ENTRENO ROI -17.63 %
+  futbol    totals                       under          directo  precio 0.8-1.0 | CIEGO n 48010 ROI +1.09 % z +2.59 | ENTRENO ROI -3.22 %
+  futbol    moneyline                    no             pre      precio 0.8-1.0 | CIEGO n 25062 ROI -0.43 % z -0.41 | ENTRENO ROI +1.65 %
+  esports   moneyline                    fav            pre      precio 0.4-0.6 | CIEGO n 34268 ROI -0.22 % z -0.03 | ENTRENO ROI -14.27 %
+  esports   child_moneyline              no_fav         directo  precio 0.2-0.4 | CIEGO n 87020 ROI -9.27 % z -3.59 | ENTRENO ROI -12.60 %
+  nba       spreads                      fav            pre      precio 0.4-0.6 | CIEGO n 19533 ROI -3.39 % z -0.45 | ENTRENO ROI -0.90 %
+  futbol    moneyline                    yes            pre      precio 0.8-1.0 | CIEGO n 18676 ROI +6.07 % z +1.43 | ENTRENO ROI -28.74 %
+  nba       moneyline                    fav            directo  precio 0.8-1.0 | CIEGO n 15324 ROI +2.66 % z +2.69 | ENTRENO ROI -0.02 %
+  futbol    moneyline                    no             directo  precio 0.8-1.0 | CIEGO n 48367 ROI -0.61 % z -1.33 | ENTRENO ROI -3.41 %
+  esports   moneyline                    no_fav         pre      precio 0.4-0.6 | CIEGO n 28015 ROI +4.99 % z +0.34 | ENTRENO ROI -0.96 %
+  esports   moneyline                    fav            directo  precio 0.4-0.6 | CIEGO n 41582 ROI -2.60 % z -1.30 | ENTRENO ROI -3.97 %
+  tenis     moneyline                    fav            pre      precio 0.6-0.8 | CIEGO n 34191 ROI -6.03 % z -2.14 | ENTRENO ROI -2.72 %
+  futbol    totals                       over           pre      precio 0.4-0.6 | CIEGO n 30497 ROI +11.79 % z +2.04 | ENTRENO ROI +8.31 %
+  nba       moneyline                    fav            directo  precio 0.6-0.8 | CIEGO n 15606 ROI -6.10 % z -2.25 | ENTRENO ROI -1.49 %
+  futbol    totals                       under          pre      precio 0.4-0.6 | CIEGO n 24235 ROI +0.59 % z +0.12 | ENTRENO ROI -1.82 %
+  esports   moneyline                    no_fav         directo  precio 0.2-0.4 | CIEGO n 55372 ROI -18.28 % z -2.58 | ENTRENO ROI -17.89 %
+  esports   moneyline                    no_fav         directo  precio 0.4-0.6 | CIEGO n 40697 ROI -1.93 % z -0.62 | ENTRENO ROI -6.71 %
+  nba       moneyline                    fav            pre      precio 0.4-0.6 | CIEGO n 12172 ROI -16.15 % z -1.33 | ENTRENO ROI +9.97 %
+  nfl       moneyline                    fav            directo  precio 0.6-0.8 | CIEGO n 6554 ROI +6.33 % z +1.33 | ENTRENO ROI +0.05 %
+  nfl       spreads                      no_fav         pre      precio 0.4-0.6 | CIEGO n 6104 ROI -14.48 % z -1.37 | ENTRENO ROI -7.80 %
+  nba       moneyline                    fav            pre      precio 0.6-0.8 | CIEGO n 18487 ROI -7.60 % z -1.36 | ENTRENO ROI +1.94 %
+  esports   moneyline                    no_fav         pre      precio 0.2-0.4 | CIEGO n 29527 ROI -4.23 % z -0.41 | ENTRENO ROI -9.17 %
+  nfl       moneyline                    fav            pre      precio 0.6-0.8 | CIEGO n 9326 ROI -8.83 % z -1.07 | ENTRENO ROI +12.16 %
+##[group]Run actions/upload-artifact@v4

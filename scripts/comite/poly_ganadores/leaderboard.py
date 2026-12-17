@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import D, http, hc
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
 out = {}
-for orden in ('PNL', 'VOL'):
+for orden in ('PNL', 'VOLUME'):
     filas, cur = [], None
     while len(filas) < N:
         q = dict(time_period='all', sort_by=orden, limit=500, category='SPORTS')
