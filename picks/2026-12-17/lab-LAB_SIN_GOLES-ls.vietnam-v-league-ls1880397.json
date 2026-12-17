@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.vietnam-v-league-ls1880397",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T13:52:16.404Z",
+ "inicio": "2026-12-17T13:52:16.404Z",
+ "partido": "Cong An Ha Noi – Hai Phong",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 77)",
+ "cuota": 1.84,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.vietnam-v-league",
+  "evento": "ls1880397",
+  "dia": "2026-12-17",
+  "minuto": 77,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
