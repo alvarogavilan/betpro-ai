@@ -560,3 +560,32 @@ Reparto cronológico 50/25/25; aprueba si ENTRENO y ELEGIR z > 1 y CIEGO ROI > 0
 - Seguimiento (17/12): «MLB jet lag: local que vuelve al este → visitante» pasa a **papel desde marzo de 2027**. `registro_mlb.py`
   (workflow mlb-registro) marca cada partido con la misma definición (`jetlag.senal`) y guarda la cuota del visitante (ESPN
   moneyLine, Kalshi KXMLBGAME, ask de Polymarket); `liquidar` añade `gana_visitante`. Fila «vigila» en la app.
+
+## Directo mundial: top 10 del registro, puntos 1, 2, 9 y 10 (17/12/2026, scripts/comite/directo_mundial)
+Protocolo ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 % por fecha. Pasa al ciego con z>1 en ENTRENO y en ELEGIR; aprueba con
+ROI>0 y z>1,65 en el CIEGO. Precio ejecutable real: −110 de SBR (2.ª mitad) o primera/última compra real de un tomador en
+Polymarket (data-api v2), con coste p + 0,01 + 0,05·p·(1−p). Descargas en `directo-mundial.yml` (release `directo-mundial`).
+**Resultado: 111 variantes, 0 aprobadas (por azar ~0,1). Ninguna pasa a «vigila».**
+
+1) **Líneas de 2.ª mitad tras 1.ª mitad extrema** (`segunda_mitad.py`, `salida_segunda_mitad.txt`). Paso 0: SBR sí trae la
+   columna «2H» (línea publicada al descanso) en NBA 2007-23, NFL 2007-22 y NCAAB 2007-21. 75.501 partidos, 40 variantes
+   (umbral × total/hándicap × contra/a favor). Ninguna pasa ENTRENO+ELEGIR (azar ~1). El «menos tras 1.ª mitad alta» de
+   la NBA (+10,2 % según Action Network) da **−6 % a ciegas** (n 2.021, z −2,8); el «más» de la 2.ª mitad acierta 48,8-49,6 %.
+   El mejor del ciego: NFL total contra |señal|≥14, n 114, +5,6 %, z +0,6 (perdía en ENTRENO). Veredicto: **no**.
+2) **Gol sorpresa del no favorito → volver al favorito** (`gol_sorpresa.py`, `salida_gol_sorpresa.txt`). 9.444 partidos con
+   gol del no favorito (previa ≤ 0,40) descargados sin filtro de volumen; liquidez exigida solo antes del saque; instante del
+   gol detectado en las propias operaciones; 2.888 partidos y 37.012 apuestas (2025-26). Lo contrario a Choi y Hui: comprar
+   al favorito pierde **−22 %** (n 4.067, z −9,6; paga 0,356 y gana el 30,6 %); doble oportunidad −10 %. El mercado
+   **infra-reacciona** al gol. Familia espejo (comprar al que marca): global +0,7 %; con gol en el min 61-80 pasa ENTRENO y
+   ELEGIR en 4 variantes, pero en el CIEGO se queda corta (mejor: previa ≤0,35, +3-6 min, n 237, **+19,9 %, z +1,61**; con
+   +1-3 min +7,5 %, z +0,7). 54 variantes, 5 pasan (azar ~1,4), 0 aprueban. Veredicto: **no** (anotado para repetir con más
+   temporada: «gol tardío del no favorito → comprar al que marca», Resultado final en directo).
+3) **Tenis: velocidad de pista** (`tenis_velocidad.py`). Sackmann `tennis_atp`/`tennis_wta` ya no existen en GitHub (404) y
+   tennis-data.co.uk da 403 desde Actions; Polymarket solo cubre 2025-26. Índice causal con las rondas ya jugadas de la
+   edición (resultado frente a la línea de Polymarket). 2.016 partidos con precio previo real del total de juegos (1.576 con
+   índice): correlación índice-residuo +0,005, «más» gana 50 % en ambos extremos. 8 variantes, 0 pasan. No hay mercado de
+   tie-break de tenis en Polymarket. Veredicto: **no** (sin datos históricos permitidos para el índice por ediciones).
+4) **Tenis directo: no favorito que gana el 1.er set** (`tenis_primer_set.py`). 20.308 partidos de Polymarket con operaciones
+   reales; fin del 1.er set = primera operación ≥0,97 en el mercado «Set 1 Winner» (sin usar su resolución). 2.150 casos con
+   previa ≤0,40: gana el partido el 60,3 % y el mercado ya lo paga a 0,54-0,62. 9 variantes, 0 pasan; ciego entre −2,0 % y
+   +0,1 % (n 203-487). Precio justo. Veredicto: **no**.

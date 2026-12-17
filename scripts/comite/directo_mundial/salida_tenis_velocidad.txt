@@ -1,0 +1,15 @@
+Control: {'partidos': 20308, 'sin totales resueltos': 3187} · partidos con totales resueltos 17121 · apostables 2016
+Apostables con índice: 1576 · «más» gana 49.2 %
+ENTRENO < 2026-06-26 ≤ ELEGIR < 2026-08-28 ≤ CIEGO
+  índice O: «más» gana con índice alto (≥p80) 50.0 % · bajo (≤p20) 50.9 % · corr(índice, residuo del propio partido) +0.005
+  índice R: «más» gana con índice alto (≥p80) 50.3 % · bajo (≤p20) 50.3 % · corr(índice, residuo del propio partido) +0.003
+  O ≥p80 → más | ENTRENO n  145 ROI  -10.3 z -1.34 | ELEGIR n   61 ROI  -19.7 z -1.69 | CIEGO n   76 ROI   -1.0 z -0.10
+  O ≥p90 → más | ENTRENO n   73 ROI  -11.5 z -1.08 | ELEGIR n   33 ROI   +8.8 z +0.56 | CIEGO n   35 ROI   -9.2 z -0.61
+  O ≤p20 → menos | ENTRENO n  106 ROI   +2.0 z +0.22 | ELEGIR n   42 ROI   +9.1 z +0.64 | CIEGO n   62 ROI  -18.8 z -1.53
+  O ≤p10 → menos | ENTRENO n   46 ROI  +10.5 z +0.75 | ELEGIR n   22 ROI  +11.7 z +0.62 | CIEGO n   23 ROI   -9.0 z -0.44
+  R ≥p80 → más | ENTRENO n  140 ROI   -7.7 z -0.93 | ELEGIR n   58 ROI   -3.1 z -0.26 | CIEGO n   59 ROI  -10.2 z -0.88
+  R ≥p90 → más | ENTRENO n   74 ROI  -15.1 z -1.42 | ELEGIR n   38 ROI   -1.3 z -0.09 | CIEGO n   38 ROI  -11.4 z -0.78
+  R ≤p20 → menos | ENTRENO n  104 ROI   +7.6 z +0.83 | ELEGIR n   53 ROI   +3.4 z +0.26 | CIEGO n   62 ROI  -12.4 z -1.00
+  R ≤p10 → menos | ENTRENO n   49 ROI  +18.2 z +1.38 | ELEGIR n   11 ROI  -21.5 z -0.78 | CIEGO n   22 ROI  -13.9 z -0.67
+Variantes: 8. Pasan ENTRENO+ELEGIR: 0 (azar ~0.20). Aprueban: 0 (azar ~0.010) ninguna
+Todas en el ciego sin selección: 0 con z>1,65 de 8 (azar ~0.4).
