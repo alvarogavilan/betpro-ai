@@ -1,2 +1,34 @@
 [   0.6 min] ATL97 None
-[   1.2 min] BAL00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 118, 'ancho': 63, 'rumbo': 104.4, 'dist': 12}
+[   1.4 min] BAL00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 118, 'ancho': 63, 'rumbo': 104.4, 'dist': 12}
+[   2.2 min] BOS00 {'tags': {'access': 'permissive', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football;soccer', 'surface': 'grass'}, 'largo': 121, 'ancho': 75, 'rumbo': 160.2, 'dist': 8}
+[   2.8 min] BUF00 {'tags': {'leisure': 'pitch', 'sport': 'american_football'}, 'largo': 130, 'ancho': 77, 'rumbo': 0.6, 'dist': 290}
+[   3.4 min] CAR00 {'tags': {'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football;soccer', 'surface': 'artificial_turf'}, 'largo': 115, 'ancho': 86, 'rumbo': 150.1, 'dist': 17}
+[   5.2 min] CHI98 {'tags': {'leisure': 'pitch', 'sport': 'american_football;soccer'}, 'largo': 113, 'ancho': 59, 'rumbo': 170.5, 'dist': 10}
+[   5.9 min] CIN00 {'tags': {'leisure': 'pitch', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 127, 'ancho': 85, 'rumbo': 142.8, 'dist': 9}
+[   6.6 min] CLE00 {'tags': {'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 117, 'ancho': 63, 'rumbo': 50.7, 'dist': 3}
+[   7.3 min] DAL00 None
+[   8.1 min] DAL99 None
+[   9.0 min] DEN00 {'tags': {'access': 'private', 'leisure': 'pitch', 'sport': 'multi;american_football;field_lacrosse', 'surface': 'grass'}, 'largo': 114, 'ancho': 59, 'rumbo': 175.0, 'dist': 17}
+[   9.7 min] GNB00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 117, 'ancho': 63, 'rumbo': 174.2, 'dist': 16}
+[  10.3 min] HOU00 {'tags': {'leisure': 'pitch', 'sport': 'american_football'}, 'largo': 114, 'ancho': 58, 'rumbo': 173.4, 'dist': 390}
+[  11.0 min] IND00 None
+[  11.7 min] JAX00 {'tags': {'leisure': 'pitch', 'sport': 'american_football'}, 'largo': 124, 'ancho': 83, 'rumbo': 15.3, 'dist': 5}
+[  12.9 min] KAN00 {'tags': {'access': 'permit', 'covered': 'no', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 118, 'ancho': 64, 'rumbo': 142.5, 'dist': 20}
+[  13.5 min] LAX97 {'tags': {'leisure': 'pitch', 'sport': 'soccer'}, 'largo': 116, 'ancho': 86, 'rumbo': 169.6, 'dist': 206}
+[  14.3 min] LAX99 {'tags': {'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 117, 'ancho': 63, 'rumbo': 84.4, 'dist': 3}
+[  15.0 min] MIA00 {'tags': {'access': 'private', 'leisure': 'pitch', 'operator': 'Hard Rock Stadium', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 116, 'ancho': 63, 'rumbo': 126.9, 'dist': 3}
+[  15.6 min] MIN98 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'operator': 'University of Minnesota', 'operator:wikidata': 'Q238101', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 117, 'ancho': 63, 'rumbo': 84.6, 'dist': 10}
+[  16.2 min] NAS00 {'tags': {'leisure': 'pitch', 'sport': 'american_football', 'wikipedia': 'en:LP Field'}, 'largo': 117, 'ancho': 62, 'rumbo': 160.8, 'dist': 9}
+[  17.1 min] NYC00 {'tags': {'access': 'private', 'artificial_turf': 'FieldTurf Core', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 113, 'ancho': 58, 'rumbo': 171.6, 'dist': 248}
+[  17.7 min] NYC01 {'tags': {'access': 'private', 'artificial_turf': 'FieldTurf Core', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 113, 'ancho': 58, 'rumbo': 171.6, 'dist': 20}
+[  18.5 min] OAK00 None
+[  19.3 min] PHI00 {'tags': {'access': 'private', 'leisure': 'pitch', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 132, 'ancho': 90, 'rumbo': 167.0, 'dist': 4}
+[  20.1 min] PHO00 {'tags': {'leisure': 'pitch', 'name': "Cardinals' Grass Growing Area", 'sport': 'american_football'}, 'largo': 127, 'ancho': 80, 'rumbo': 143.7, 'dist': 217}
+[  21.1 min] PIT00 None
+[  21.9 min] SDG00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'name': 'Bashor Field', 'sport': 'american_football;soccer;rugby_union', 'surface': 'grass'}, 'largo': 114, 'ancho': 82, 'rumbo': 177.2, 'dist': 301}
+[  24.5 min] SEA00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'artificial_turf'}, 'largo': 117, 'ancho': 63, 'rumbo': 5.6, 'dist': 7}
+[  25.2 min] SFO00 None
+[  26.3 min] SFO01 {'tags': {'leisure': 'pitch', 'lit': 'yes', 'manufacturer': 'West Coast Turf', 'manufacturer:wikidata': 'Q139992049', 'model': 'Ready Play Grass', 'model:wikidata': 'Q139992060', 'species': 'Cynodon dactylon × Cynodon transvaalensis;Lolium sp.', 'species:wikidata': 'Q116508902;Q158509', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 117, 'ancho': 63, 'rumbo': 157.3, 'dist': 19}
+[  26.9 min] TAM00 None
+[  27.7 min] WAS00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 112, 'ancho': 58, 'rumbo': 124.2, 'dist': 8}
+[  27.7 min] fin {'overpass-api.de ok': 33, 'overpass-api.de 502': 31, 'overpass-api.de 504': 2}
