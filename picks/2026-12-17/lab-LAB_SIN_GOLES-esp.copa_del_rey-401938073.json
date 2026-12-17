@@ -9,7 +9,7 @@
  "partido": "FC Andorra – Tenerife",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
  "cuota": 1.66,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "esp.copa_del_rey",
   "evento": "401938073",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-17T21:31:58.911Z"
 }
