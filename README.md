@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 13:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 15:42 UTC.
 
 ## Balance
 
@@ -17,6 +17,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-17 | directo_lab | Qarabag FK – FC Kapaz | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Sepahan – Aluminium Arak | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-17 | directo_lab | Shams Azar Qazvin – Mes Shahr Babak | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Cong An Ha Noi – Hai Phong | Menos de 3,5 goles del partido (iba 2-1, min 77) | 1,84 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Dewa United – Isenmulang Kalteng | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | PSM Makassar – Garudayaksa FC | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ❌ 2-3 | 0,00 € |
 | 2026-12-17 | directo_lab | PSM Makassar – Garudayaksa FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | CD Marathon – CD Olimpia | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
