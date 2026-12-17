@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-uefa.europa.conf-401915625",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T21:41:51.003Z",
+ "inicio": "2026-12-17T21:41:51.003Z",
+ "partido": "FC Lugano – Sint-Truidense",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "uefa.europa.conf",
+  "evento": "401915625",
+  "dia": "2026-12-17",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
