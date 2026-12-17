@@ -9,16 +9,22 @@ UA = {'User-Agent': 'research-script/1.0 (football pitch surface study; contact 
 API = 'https://{}.wikipedia.org/w/api.php'
 
 
+T0 = time.time(); NREQ = [0, 0]
+
+
 def api(lang, **p):
-    p.update(format='json', formatversion=2)
+    p.update(format='json', formatversion=2, maxlag=5)
     url = API.format(lang) + '?' + urllib.parse.urlencode(p)
-    for i in range(6):
+    for i in range(4):
+        NREQ[0] += 1
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-                time.sleep(0.6)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                time.sleep(0.15)
                 return json.load(r)
         except Exception as e:
-            time.sleep(5 * (i + 1))
+            NREQ[1] += 1
+            print('  error', lang, str(e)[:120], flush=True)
+            time.sleep(3 * (i + 1))
     return {}
 
 
@@ -62,14 +68,19 @@ def main():
     cache = {}
     for pais, team in eq:
         r = {'pais': pais, 'team': team}
-        q = f'{team} {pais} football club hastemplate:"Infobox football club"'
-        s = api('en', action='query', list='search', srsearch=q, srlimit=3).get('query', {}).get('search', [])
-        if not s:
-            s = api('en', action='query', list='search', srsearch=f'{team} {pais} football club', srlimit=3).get('query', {}).get('search', [])
-        if not s:
+        if time.time() - T0 > 85 * 60:
+            print('tiempo agotado', flush=True); break
+        j = api('en', action='query', generator='search', gsrsearch=f'{team} {pais} football club', gsrlimit=3,
+                prop='revisions', rvprop='content', rvslots='main')
+        pags = sorted(j.get('query', {}).get('pages', []), key=lambda x: x.get('index', 9))
+        if not pags:
             fo.write(json.dumps(r, ensure_ascii=False) + '\n'); continue
-        club, wt, _ = wikitext('en', s[0]['title'])
-        r['club'] = club; r['club_alt'] = [x['title'] for x in s[1:]]
+        def wtx(pg):
+            try: return pg['revisions'][0]['slots']['main']['content']
+            except Exception: return ''
+        elegido = next((pg for pg in pags if 'Infobox football club' in wtx(pg)), pags[0])
+        club, wt = elegido['title'], wtx(elegido)
+        r['club'] = club; r['club_alt'] = [x['title'] for x in pags if x is not elegido]
         g = campo(wt, ['ground', 'stadium'])
         r['ground_raw'] = g
         r['club_frases'] = frases(wt, 'en')[:12]
@@ -88,7 +99,7 @@ def main():
                 cache[est] = d
             r.update(cache[est])
         fo.write(json.dumps(r, ensure_ascii=False) + '\n'); fo.flush()
-        print(pais, team, '→', r.get('club'), '|', r.get('stadium'), '|', (r.get('surface') or '')[:80], flush=True)
+        print(f'[{NREQ[0]} req, {NREQ[1]} err, {time.time()-T0:.0f}s]', pais, team, '→', r.get('club'), '|', r.get('stadium'), '|', (r.get('surface') or '')[:80], flush=True)
 
 
 if __name__ == '__main__':

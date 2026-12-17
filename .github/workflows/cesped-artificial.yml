@@ -6,14 +6,14 @@ on:
     branches: [claude/cesped-artificial]
     paths: [.github/workflows/cesped-artificial.yml, scripts/comite/cesped_artificial/wiki.py, scripts/comite/cesped_artificial/equipos.json]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: cesped-artificial
   cancel-in-progress: false
 jobs:
   wiki:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 100
     env:
       PYTHONUNBUFFERED: '1'
     steps:
@@ -24,8 +24,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -I scripts/comite/cesped_artificial/wiki.py scripts/comite/cesped_artificial/equipos.json wiki.jsonl
-      - uses: actions/upload-artifact@v4
+      - name: Guardar en la rama de datos cesped-artificial-datos
         if: always()
-        with:
-          name: cesped-wiki
-          path: wiki.jsonl
+        run: |
+          mkdir -p /tmp/o && cp wiki.jsonl /tmp/o/ && cd /tmp/o
+          git init -q && git checkout -q -b cesped-artificial-datos
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "datos Wikipedia superficie estadios"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cesped-artificial-datos
