@@ -124,10 +124,12 @@ with cf.ThreadPoolExecutor(HILOS) as ex:
 for f in salidas.values(): f.close()
 with open(HECHOS, 'a') as f:
     for x in nuevos_hechos: f.write(f'{x}\n')
+_nh = set(nuevos_hechos)
+json.dump(dict(stats, quedan=sum(1 for e in pend if e['ev'] not in _nh)), open(os.path.join(DIR, 'stats.json'), 'w'))
 print(f'FIN {(time.time()-T0)/60:.1f} min · {dict(stats)} · eventos hechos ahora {len(hechos) + len(nuevos_hechos)} de {len(evs)}', flush=True)
 
 # estimación del total (filas por $ de volumen, por mes y tipo)
-if medida:
+if medida and MUESTRA:
     pm = collections.defaultdict(lambda: [0.0, 0])
     for m_, v, fi, pg, pa in medida: pm[(m_[:4], pa)][0] += v; pm[(m_[:4], pa)][1] += fi
     vol_tot = collections.defaultdict(float)
@@ -141,6 +143,7 @@ if medida:
         e_ = (r or 0) * vol_tot[k]; est += e_
         print(f'  {k}: filas/$ {r if r is None else round(r, 4)} · volumen total {vol_tot[k]/1e6:.0f} M$ → filas estimadas {e_/1e6:.1f} M', flush=True)
     print(f'filas estimadas para todo el catálogo: {est/1e6:.0f} M · páginas ≈ {est/1000/1e6:.2f} M', flush=True)
-quedan = sum(1 for e in pend if e['ev'] not in set(nuevos_hechos))
+_nh = set(nuevos_hechos)
+quedan = sum(1 for e in pend if e['ev'] not in _nh)
 print('eventos pendientes tras este run:', quedan, flush=True)
 json.dump(dict(stats, quedan=quedan), open(os.path.join(DIR, 'stats.json'), 'w'))
