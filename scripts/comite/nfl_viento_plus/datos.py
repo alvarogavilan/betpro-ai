@@ -107,16 +107,22 @@ if ETAPA == 'orient':
         for w in (d or {}).get('elements', []):
             g = w.get('geometry') or []
             if len(g) < 4: continue
+            if g[0] == g[-1] or (g[0]['lat'], g[0]['lon']) == (g[-1]['lat'], g[-1]['lon']): g = g[:-1]
             x0 = sum(p['lon'] for p in g) / len(g); y0 = sum(p['lat'] for p in g) / len(g)
             P = [((p['lon'] - x0) * 111320 * math.cos(math.radians(y0)), (p['lat'] - y0) * 110540) for p in g]
-            sxx = sum(a * a for a, b in P); syy = sum(b * b for a, b in P); sxy = sum(a * b for a, b in P)
-            ang = 0.5 * math.atan2(2 * sxy, sxx - syy)           # eje principal (radianes desde el este)
-            ca, sa = math.cos(ang), math.sin(ang)
-            u = [a * ca + b * sa for a, b in P]; v = [-a * sa + b * ca for a, b in P]
-            L, W = max(u) - min(u), max(v) - min(v)
+            mejor = None                                          # rectángulo de área mínima (prueba la dirección de cada lado)
+            for k in range(len(P)):
+                (ax, ay), (bx, by) = P[k], P[(k + 1) % len(P)]
+                if (ax, ay) == (bx, by): continue
+                ang = math.atan2(by - ay, bx - ax); ca, sa = math.cos(ang), math.sin(ang)
+                u = [a * ca + b * sa for a, b in P]; v = [-a * sa + b * ca for a, b in P]
+                du, dv = max(u) - min(u), max(v) - min(v)
+                if mejor is None or du * dv < mejor[0]:
+                    mejor = (du * dv, du, dv, ang) if du >= dv else (du * dv, dv, du, ang + math.pi / 2)
+            _, L, W, ang = mejor
             rumbo = (90 - math.degrees(ang)) % 180                # rumbo del eje largo desde el norte
             dist = math.hypot((x0 - lon) * 111320 * math.cos(math.radians(lat)), (y0 - lat) * 110540)
-            cand.append({'tags': w.get('tags', {}), 'largo': round(L), 'ancho': round(W), 'rumbo': round(rumbo, 1), 'dist': round(dist)})
+            cand.append({'tags': w.get('tags', {}), 'largo': round(L), 'ancho': round(W), 'rumbo': round(rumbo, 1), 'dist': round(dist), 'geom': [(round(p['lat'], 6), round(p['lon'], 6)) for p in g]})
         # el campo de juego: pitch con medidas de campo de fútbol americano (~110 x 49 m) más cercano
         camp = [c for c in cand if c['tags'].get('leisure') == 'pitch' and 85 <= c['largo'] <= 160 and 35 <= c['ancho'] <= 90]
         camp.sort(key=lambda c: (c['tags'].get('sport') not in ('american_football', 'football', 'soccer;american_football', 'american_football;soccer'), c['dist']))
