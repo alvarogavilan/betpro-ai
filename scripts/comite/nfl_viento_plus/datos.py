@@ -151,4 +151,43 @@ elif ETAPA == 'espn':
         if j == 5: log('ejemplo', json.dumps(out[-1])[:2500])
         if j % 300 == 0: log('espn', j, '/', len(G), dict(HTTP))
     wjsonl('espn_odds.jsonl.gz', out)
+elif ETAPA == 'poly':
+    # Polymarket NFL (serie 12185): totales del partido, de la 1.ª mitad y de equipo, con sus operaciones REALES (data-api v2 /trades)
+    PG, DA = 'https://gamma-api.polymarket.com', 'https://data-api.polymarket.com'
+    arr = lambda x: x if isinstance(x, list) else (json.loads(x) if isinstance(x, str) and x.startswith('[') else [])
+    def ts(x):
+        try: return datetime.fromisoformat(str(x).replace('Z', '+00:00').replace(' ', 'T')).timestamp()
+        except Exception: return None
+    evs, cur = [], None
+    for _ in range(100):
+        js = get(f'{PG}/events/keyset?series_id=12185&closed=true&limit=100&order=startDate&ascending=false' + (f'&after_cursor={cur}' if cur else ''), pausa=0.3)
+        if not js: break
+        e = js.get('events') or js.get('data') or []; evs += e; cur = js.get('next_cursor')
+        if not cur or not e: break
+    log('eventos NFL cerrados', len(evs))
+    out = []
+    for e in evs:
+        for m in e.get('markets') or []:
+            t = m.get('sportsMarketType')
+            if t not in ('totals', 'first_half_totals', 'team_totals', 'first_half_team_totals'): continue
+            ko = ts(m.get('gameStartTime')) or ts(e.get('startTime'))
+            if not ko: continue
+            tr, url = [], f'{DA}/v2/trades?' + urllib.parse.urlencode({'condition': m.get('conditionId'), 'limit': 1000})
+            for _ in range(20):
+                js = get(url, pausa=0.12)
+                if not isinstance(js, dict): break
+                dat = js.get('data') or []
+                for x in dat:
+                    try:
+                        tsx = int(x['timestamp'])
+                        if ko - 3 * 86400 <= tsx <= ko: tr.append([tsx, float(x['price']), float(x.get('size') or 0), str(x.get('side')).upper(), x.get('outcome_index'), x.get('outcome')])
+                    except Exception: pass
+                c2 = (js.get('pagination') or {}).get('next_cursor')
+                if not dat or not c2 or min(int(x.get('timestamp') or 0) for x in dat) < ko - 3 * 86400: break
+                url = f'{DA}/v2/trades?' + urllib.parse.urlencode({'condition': m.get('conditionId'), 'cursor': c2})
+            out.append({'ev': e.get('title'), 'tipo': t, 'q': m.get('question'), 'line': m.get('line'), 'ko': ko, 'outcomes': arr(m.get('outcomes')),
+                        'precios_fin': arr(m.get('outcomePrices')), 'vol': m.get('volume'), 'fees': m.get('feesEnabled'), 'trades': tr})
+            if len(out) % 200 == 0: log('poly', len(out), dict(HTTP))
+    log('mercados', len(out), Counter(x['tipo'] for x in out))
+    wjsonl('poly_nfl.jsonl.gz', out)
 log('fin', dict(HTTP))
