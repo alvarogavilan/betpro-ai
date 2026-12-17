@@ -1,0 +1,9 @@
+[   0.0 min] runs partidos 1106
+[   0.1 min] runs 0 / 1106 {'previous-runs-api.open-meteo.com ok': 2}
+[  12.6 min] runs 250 / 1106 {'previous-runs-api.open-meteo.com ok': 502}
+[  24.9 min] runs 500 / 1106 {'previous-runs-api.open-meteo.com ok': 1002}
+[  29.1 min] excepción https://previous-runs-api.open-meteo.com/v1/forecast?latitude=35.2258&longitude=-80.8528&start_date=2023-12-24&end_date=2023-12-24&hourly=wind_speed_10m_previou URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[  35.5 min] runs 750 / 1106 {'previous-runs-api.open-meteo.com ok': 1332, 'previous-runs-api.open-meteo.com exc': 1}
+[  41.8 min] runs 1000 / 1106 {'previous-runs-api.open-meteo.com ok': 1582, 'previous-runs-api.open-meteo.com exc': 1}
+[  44.4 min] escrito runs.jsonl.gz 1106 {'previous-runs-api.open-meteo.com ok': 1687, 'previous-runs-api.open-meteo.com exc': 1}
+[  44.4 min] fin {'previous-runs-api.open-meteo.com ok': 1687, 'previous-runs-api.open-meteo.com exc': 1}

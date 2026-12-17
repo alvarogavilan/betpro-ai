@@ -1,0 +1,7 @@
+[   0.0 min] prev partidos 907
+[   0.0 min] prev 0 / 907 {'historical-forecast-api.open-meteo.com ok': 1}
+[   6.2 min] prev 250 / 907 {'historical-forecast-api.open-meteo.com ok': 251}
+[  12.4 min] prev 500 / 907 {'historical-forecast-api.open-meteo.com ok': 501}
+[  18.5 min] prev 750 / 907 {'historical-forecast-api.open-meteo.com ok': 751}
+[  22.4 min] escrito prev.jsonl.gz 907 {'historical-forecast-api.open-meteo.com ok': 907}
+[  22.4 min] fin {'historical-forecast-api.open-meteo.com ok': 907}
