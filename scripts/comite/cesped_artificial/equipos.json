@@ -1,0 +1,2770 @@
+[
+[
+"Norway",
+"Aalesund"
+],
+[
+"Norway",
+"Bodo/Glimt"
+],
+[
+"Norway",
+"Brann"
+],
+[
+"Norway",
+"Bryne"
+],
+[
+"Norway",
+"Fredrikstad"
+],
+[
+"Norway",
+"Ham-Kam"
+],
+[
+"Norway",
+"HamKam"
+],
+[
+"Norway",
+"Haugesund"
+],
+[
+"Norway",
+"Honefoss"
+],
+[
+"Norway",
+"Jerv"
+],
+[
+"Norway",
+"KFUM Oslo"
+],
+[
+"Norway",
+"Kongsvinger"
+],
+[
+"Norway",
+"Kristiansund"
+],
+[
+"Norway",
+"Lillestrom"
+],
+[
+"Norway",
+"Mjondalen"
+],
+[
+"Norway",
+"Molde"
+],
+[
+"Norway",
+"Moss"
+],
+[
+"Norway",
+"Odd"
+],
+[
+"Norway",
+"Ranheim"
+],
+[
+"Norway",
+"Rosenborg"
+],
+[
+"Norway",
+"Sandefjord"
+],
+[
+"Norway",
+"Sandnes"
+],
+[
+"Norway",
+"Sarpsborg 08"
+],
+[
+"Norway",
+"Sogndal"
+],
+[
+"Norway",
+"Stabaek"
+],
+[
+"Norway",
+"Start"
+],
+[
+"Norway",
+"Stromsgodset"
+],
+[
+"Norway",
+"Tromso"
+],
+[
+"Norway",
+"Ull/Kisa"
+],
+[
+"Norway",
+"Valerenga"
+],
+[
+"Norway",
+"Viking"
+],
+[
+"Sweden",
+"AFC Eskilstuna"
+],
+[
+"Sweden",
+"AIK"
+],
+[
+"Sweden",
+"Atvidabergs"
+],
+[
+"Sweden",
+"Brage"
+],
+[
+"Sweden",
+"Brommapojkarna"
+],
+[
+"Sweden",
+"Dalkurd"
+],
+[
+"Sweden",
+"Degerfors"
+],
+[
+"Sweden",
+"Djurgarden"
+],
+[
+"Sweden",
+"Elfsborg"
+],
+[
+"Sweden",
+"Falkenbergs"
+],
+[
+"Sweden",
+"GAIS"
+],
+[
+"Sweden",
+"Gefle"
+],
+[
+"Sweden",
+"Goteborg"
+],
+[
+"Sweden",
+"Hacken"
+],
+[
+"Sweden",
+"Halmstad"
+],
+[
+"Sweden",
+"Hammarby"
+],
+[
+"Sweden",
+"Helsingborg"
+],
+[
+"Sweden",
+"Jonkopings"
+],
+[
+"Sweden",
+"Kalmar"
+],
+[
+"Sweden",
+"Landskrona"
+],
+[
+"Sweden",
+"Ljungskile"
+],
+[
+"Sweden",
+"Malmo FF"
+],
+[
+"Sweden",
+"Mjallby"
+],
+[
+"Sweden",
+"Norrkoping"
+],
+[
+"Sweden",
+"Orebro"
+],
+[
+"Sweden",
+"Orgryte"
+],
+[
+"Sweden",
+"Oster"
+],
+[
+"Sweden",
+"Osters"
+],
+[
+"Sweden",
+"Ostersunds"
+],
+[
+"Sweden",
+"Sirius"
+],
+[
+"Sweden",
+"Sundsvall"
+],
+[
+"Sweden",
+"Syrianska"
+],
+[
+"Sweden",
+"Trelleborgs"
+],
+[
+"Sweden",
+"Varberg"
+],
+[
+"Sweden",
+"Varnamo"
+],
+[
+"Sweden",
+"Vasteras SK"
+],
+[
+"Finland",
+"AC Oulu"
+],
+[
+"Finland",
+"Ekenas"
+],
+[
+"Finland",
+"Gnistan"
+],
+[
+"Finland",
+"HIFK"
+],
+[
+"Finland",
+"HJK"
+],
+[
+"Finland",
+"Haka"
+],
+[
+"Finland",
+"Honka"
+],
+[
+"Finland",
+"Ilves"
+],
+[
+"Finland",
+"Inter Turku"
+],
+[
+"Finland",
+"JJK Jyvaskyla"
+],
+[
+"Finland",
+"Jaro"
+],
+[
+"Finland",
+"KPV Kokkola"
+],
+[
+"Finland",
+"KTP"
+],
+[
+"Finland",
+"KuPS"
+],
+[
+"Finland",
+"Lahti"
+],
+[
+"Finland",
+"Mariehamn"
+],
+[
+"Finland",
+"MyPa"
+],
+[
+"Finland",
+"PK-35"
+],
+[
+"Finland",
+"PK-35 Vantaa"
+],
+[
+"Finland",
+"PS Kemi"
+],
+[
+"Finland",
+"Rovaniemi"
+],
+[
+"Finland",
+"SJK"
+],
+[
+"Finland",
+"TPS"
+],
+[
+"Finland",
+"VPS"
+],
+[
+"Scotland",
+"Aberdeen"
+],
+[
+"Scotland",
+"Airdrie Utd"
+],
+[
+"Scotland",
+"Albion Rvs"
+],
+[
+"Scotland",
+"Alloa"
+],
+[
+"Scotland",
+"Annan Athletic"
+],
+[
+"Scotland",
+"Arbroath"
+],
+[
+"Scotland",
+"Ayr"
+],
+[
+"Scotland",
+"Berwick"
+],
+[
+"Scotland",
+"Bonnyrigg Rose"
+],
+[
+"Scotland",
+"Brechin"
+],
+[
+"Scotland",
+"Celtic"
+],
+[
+"Scotland",
+"Clyde"
+],
+[
+"Scotland",
+"Cove Rangers"
+],
+[
+"Scotland",
+"Cowdenbeath"
+],
+[
+"Scotland",
+"Dumbarton"
+],
+[
+"Scotland",
+"Dundee"
+],
+[
+"Scotland",
+"Dundee United"
+],
+[
+"Scotland",
+"Dunfermline"
+],
+[
+"Scotland",
+"East Fife"
+],
+[
+"Scotland",
+"East Kilbride"
+],
+[
+"Scotland",
+"East Stirling"
+],
+[
+"Scotland",
+"Edinburgh City"
+],
+[
+"Scotland",
+"Elgin"
+],
+[
+"Scotland",
+"FC Edinburgh"
+],
+[
+"Scotland",
+"Falkirk"
+],
+[
+"Scotland",
+"Forfar"
+],
+[
+"Scotland",
+"Gretna"
+],
+[
+"Scotland",
+"Hamilton"
+],
+[
+"Scotland",
+"Hearts"
+],
+[
+"Scotland",
+"Hibernian"
+],
+[
+"Scotland",
+"Inverness C"
+],
+[
+"Scotland",
+"Kelty Hearts"
+],
+[
+"Scotland",
+"Kilmarnock"
+],
+[
+"Scotland",
+"Livingston"
+],
+[
+"Scotland",
+"Montrose"
+],
+[
+"Scotland",
+"Morton"
+],
+[
+"Scotland",
+"Motherwell"
+],
+[
+"Scotland",
+"Partick"
+],
+[
+"Scotland",
+"Peterhead"
+],
+[
+"Scotland",
+"Queen of Sth"
+],
+[
+"Scotland",
+"Queens Park"
+],
+[
+"Scotland",
+"Raith Rvs"
+],
+[
+"Scotland",
+"Rangers"
+],
+[
+"Scotland",
+"Ross County"
+],
+[
+"Scotland",
+"Spartans"
+],
+[
+"Scotland",
+"St Johnstone"
+],
+[
+"Scotland",
+"St Mirren"
+],
+[
+"Scotland",
+"Stenhousemuir"
+],
+[
+"Scotland",
+"Stirling"
+],
+[
+"Scotland",
+"Stranraer"
+],
+[
+"Netherlands",
+"AZ Alkmaar"
+],
+[
+"Netherlands",
+"Ajax"
+],
+[
+"Netherlands",
+"Almere City"
+],
+[
+"Netherlands",
+"Cambuur"
+],
+[
+"Netherlands",
+"Den Haag"
+],
+[
+"Netherlands",
+"Dordrecht"
+],
+[
+"Netherlands",
+"Excelsior"
+],
+[
+"Netherlands",
+"FC Emmen"
+],
+[
+"Netherlands",
+"Feyenoord"
+],
+[
+"Netherlands",
+"For Sittard"
+],
+[
+"Netherlands",
+"Go Ahead Eagles"
+],
+[
+"Netherlands",
+"Graafschap"
+],
+[
+"Netherlands",
+"Groningen"
+],
+[
+"Netherlands",
+"Heerenveen"
+],
+[
+"Netherlands",
+"Heracles"
+],
+[
+"Netherlands",
+"NAC Breda"
+],
+[
+"Netherlands",
+"Nijmegen"
+],
+[
+"Netherlands",
+"PSV Eindhoven"
+],
+[
+"Netherlands",
+"Roda"
+],
+[
+"Netherlands",
+"Roda JC"
+],
+[
+"Netherlands",
+"Roosendaal"
+],
+[
+"Netherlands",
+"Sparta"
+],
+[
+"Netherlands",
+"Sparta Rotterdam"
+],
+[
+"Netherlands",
+"Telstar"
+],
+[
+"Netherlands",
+"Twente"
+],
+[
+"Netherlands",
+"Utrecht"
+],
+[
+"Netherlands",
+"VVV Venlo"
+],
+[
+"Netherlands",
+"Vitesse"
+],
+[
+"Netherlands",
+"Volendam"
+],
+[
+"Netherlands",
+"Waalwijk"
+],
+[
+"Netherlands",
+"Willem II"
+],
+[
+"Netherlands",
+"Zwolle"
+],
+[
+"Switzerland",
+"Aarau"
+],
+[
+"Switzerland",
+"Basel"
+],
+[
+"Switzerland",
+"Grasshoppers"
+],
+[
+"Switzerland",
+"Lausanne"
+],
+[
+"Switzerland",
+"Lausanne Ouchy"
+],
+[
+"Switzerland",
+"Lugano"
+],
+[
+"Switzerland",
+"Luzern"
+],
+[
+"Switzerland",
+"Servette"
+],
+[
+"Switzerland",
+"Sion"
+],
+[
+"Switzerland",
+"St. Gallen"
+],
+[
+"Switzerland",
+"Thun"
+],
+[
+"Switzerland",
+"Vaduz"
+],
+[
+"Switzerland",
+"Winterthur"
+],
+[
+"Switzerland",
+"Xamax"
+],
+[
+"Switzerland",
+"Young Boys"
+],
+[
+"Switzerland",
+"Yverdon"
+],
+[
+"Switzerland",
+"Zurich"
+],
+[
+"Russia",
+"Akhmat Grozny"
+],
+[
+"Russia",
+"Akron Togliatti"
+],
+[
+"Russia",
+"Amkar"
+],
+[
+"Russia",
+"Arsenal Tula"
+],
+[
+"Russia",
+"Baltika"
+],
+[
+"Russia",
+"CSKA Moscow"
+],
+[
+"Russia",
+"Dynamo Makhachkala"
+],
+[
+"Russia",
+"Dynamo Moscow"
+],
+[
+"Russia",
+"FK Anzi Makhackala"
+],
+[
+"Russia",
+"FK Rostov"
+],
+[
+"Russia",
+"Fakel Voronezh"
+],
+[
+"Russia",
+"Khimki"
+],
+[
+"Russia",
+"Krasnodar"
+],
+[
+"Russia",
+"Krylya Sovetov"
+],
+[
+"Russia",
+"Kuban"
+],
+[
+"Russia",
+"Lokomotiv Moscow"
+],
+[
+"Russia",
+"M. Saransk"
+],
+[
+"Russia",
+"Orenburg"
+],
+[
+"Russia",
+"Pari NN"
+],
+[
+"Russia",
+"R. Volgograd"
+],
+[
+"Russia",
+"Rodina Moscow"
+],
+[
+"Russia",
+"Rubin Kazan"
+],
+[
+"Russia",
+"SKA Khabarovsk"
+],
+[
+"Russia",
+"Sochi"
+],
+[
+"Russia",
+"Spartak Moscow"
+],
+[
+"Russia",
+"Spartak Nalchik"
+],
+[
+"Russia",
+"T. Moscow"
+],
+[
+"Russia",
+"Tambov"
+],
+[
+"Russia",
+"Tomsk"
+],
+[
+"Russia",
+"Torpedo Moscow"
+],
+[
+"Russia",
+"Tosno"
+],
+[
+"Russia",
+"Ufa"
+],
+[
+"Russia",
+"Ural"
+],
+[
+"Russia",
+"Vladikavkaz"
+],
+[
+"Russia",
+"Volga N. Novgorod"
+],
+[
+"Russia",
+"Volgar-Astrakhan"
+],
+[
+"Russia",
+"Yenisey"
+],
+[
+"Russia",
+"Zenit"
+],
+[
+"United States",
+"Atlanta Utd"
+],
+[
+"United States",
+"Austin FC"
+],
+[
+"United States",
+"CF Montreal"
+],
+[
+"United States",
+"Charlotte"
+],
+[
+"United States",
+"Chicago Fire"
+],
+[
+"United States",
+"Chivas USA"
+],
+[
+"United States",
+"Colorado Rapids"
+],
+[
+"United States",
+"Columbus Crew"
+],
+[
+"United States",
+"DC United"
+],
+[
+"United States",
+"FC Cincinnati"
+],
+[
+"United States",
+"FC Dallas"
+],
+[
+"United States",
+"Houston Dynamo"
+],
+[
+"United States",
+"Inter Miami"
+],
+[
+"United States",
+"Los Angeles FC"
+],
+[
+"United States",
+"Los Angeles Galaxy"
+],
+[
+"United States",
+"Minnesota United"
+],
+[
+"United States",
+"Nashville SC"
+],
+[
+"United States",
+"New England Revolution"
+],
+[
+"United States",
+"New York City"
+],
+[
+"United States",
+"New York Red Bulls"
+],
+[
+"United States",
+"Orlando City"
+],
+[
+"United States",
+"Philadelphia Union"
+],
+[
+"United States",
+"Portland Timbers"
+],
+[
+"United States",
+"Real Salt Lake"
+],
+[
+"United States",
+"San Diego FC"
+],
+[
+"United States",
+"San Jose Earthquakes"
+],
+[
+"United States",
+"Seattle Sounders"
+],
+[
+"United States",
+"Sporting Kansas City"
+],
+[
+"United States",
+"St. Louis City"
+],
+[
+"United States",
+"Toronto FC"
+],
+[
+"United States",
+"Vancouver Whitecaps"
+],
+[
+"Ireland",
+"Athlone"
+],
+[
+"Ireland",
+"Bohemians"
+],
+[
+"Ireland",
+"Bray"
+],
+[
+"Ireland",
+"Cabinteely"
+],
+[
+"Ireland",
+"Cobh Ramblers"
+],
+[
+"Ireland",
+"Cork City"
+],
+[
+"Ireland",
+"Derry City"
+],
+[
+"Ireland",
+"Drogheda"
+],
+[
+"Ireland",
+"Dundalk"
+],
+[
+"Ireland",
+"Finn Harps"
+],
+[
+"Ireland",
+"Galway"
+],
+[
+"Ireland",
+"Limerick"
+],
+[
+"Ireland",
+"Longford"
+],
+[
+"Ireland",
+"Mervue"
+],
+[
+"Ireland",
+"Monaghan"
+],
+[
+"Ireland",
+"Shamrock Rovers"
+],
+[
+"Ireland",
+"Shelbourne"
+],
+[
+"Ireland",
+"Sligo Rovers"
+],
+[
+"Ireland",
+"St. Patricks"
+],
+[
+"Ireland",
+"Treaty United"
+],
+[
+"Ireland",
+"UC Dublin"
+],
+[
+"Ireland",
+"Waterford"
+],
+[
+"Ireland",
+"Wexford"
+],
+[
+"England",
+"AFC Telford United"
+],
+[
+"England",
+"AFC Wimbledon"
+],
+[
+"England",
+"Accrington"
+],
+[
+"England",
+"Aldershot"
+],
+[
+"England",
+"Alfreton Town"
+],
+[
+"England",
+"Altrincham"
+],
+[
+"England",
+"Barnet"
+],
+[
+"England",
+"Barnsley"
+],
+[
+"England",
+"Barrow"
+],
+[
+"England",
+"Bath City"
+],
+[
+"England",
+"Birmingham"
+],
+[
+"England",
+"Blackburn"
+],
+[
+"England",
+"Blackpool"
+],
+[
+"England",
+"Bolton"
+],
+[
+"England",
+"Boreham Wood"
+],
+[
+"England",
+"Boston"
+],
+[
+"England",
+"Boston Utd"
+],
+[
+"England",
+"Bournemouth"
+],
+[
+"England",
+"Brackley Town"
+],
+[
+"England",
+"Bradford"
+],
+[
+"England",
+"Braintree Town"
+],
+[
+"England",
+"Brentford"
+],
+[
+"England",
+"Brighton"
+],
+[
+"England",
+"Bristol City"
+],
+[
+"England",
+"Bristol Rvs"
+],
+[
+"England",
+"Bromley"
+],
+[
+"England",
+"Burton"
+],
+[
+"England",
+"Bury"
+],
+[
+"England",
+"Cambridge"
+],
+[
+"England",
+"Canvey Island"
+],
+[
+"England",
+"Cardiff"
+],
+[
+"England",
+"Carlisle"
+],
+[
+"England",
+"Charlton"
+],
+[
+"England",
+"Cheltenham"
+],
+[
+"England",
+"Chester"
+],
+[
+"England",
+"Chesterfield"
+],
+[
+"England",
+"Chorley"
+],
+[
+"England",
+"Colchester"
+],
+[
+"England",
+"Coventry"
+],
+[
+"England",
+"Crawley Town"
+],
+[
+"England",
+"Crewe"
+],
+[
+"England",
+"Dag and Red"
+],
+[
+"England",
+"Darlington"
+],
+[
+"England",
+"Dartford"
+],
+[
+"England",
+"Derby"
+],
+[
+"England",
+"Doncaster"
+],
+[
+"England",
+"Dorking"
+],
+[
+"England",
+"Dover Athletic"
+],
+[
+"England",
+"Droylsden"
+],
+[
+"England",
+"Eastbourne Borough"
+],
+[
+"England",
+"Eastleigh"
+],
+[
+"England",
+"Ebbsfleet"
+],
+[
+"England",
+"Exeter"
+],
+[
+"England",
+"Farsley"
+],
+[
+"England",
+"Fleetwood Town"
+],
+[
+"England",
+"Forest Green"
+],
+[
+"England",
+"Fylde"
+],
+[
+"England",
+"Gateshead"
+],
+[
+"England",
+"Gillingham"
+],
+[
+"England",
+"Gravesend"
+],
+[
+"England",
+"Grays"
+],
+[
+"England",
+"Grimsby"
+],
+[
+"England",
+"Guiseley"
+],
+[
+"England",
+"Halifax"
+],
+[
+"England",
+"Harrogate"
+],
+[
+"England",
+"Hartlepool"
+],
+[
+"England",
+"Havant & Waterlooville"
+],
+[
+"England",
+"Hayes & Yeading"
+],
+[
+"England",
+"Hereford"
+],
+[
+"England",
+"Histon"
+],
+[
+"England",
+"Hornchurch"
+],
+[
+"England",
+"Huddersfield"
+],
+[
+"England",
+"Hull"
+],
+[
+"England",
+"Hyde United"
+],
+[
+"England",
+"Ipswich"
+],
+[
+"England",
+"Kettering Town"
+],
+[
+"England",
+"Kidderminster"
+],
+[
+"England",
+"Kings Lynn"
+],
+[
+"England",
+"Leeds"
+],
+[
+"England",
+"Leicester"
+],
+[
+"England",
+"Lewes"
+],
+[
+"England",
+"Leyton Orient"
+],
+[
+"England",
+"Lincoln"
+],
+[
+"England",
+"Luton"
+],
+[
+"England",
+"Macclesfield"
+],
+[
+"England",
+"Maidenhead"
+],
+[
+"England",
+"Maidstone"
+],
+[
+"England",
+"Mansfield"
+],
+[
+"England",
+"Millwall"
+],
+[
+"England",
+"Milton Keynes Dons"
+],
+[
+"England",
+"Morecambe"
+],
+[
+"England",
+"Newport County"
+],
+[
+"England",
+"North Ferriby"
+],
+[
+"England",
+"Northampton"
+],
+[
+"England",
+"Northwich"
+],
+[
+"England",
+"Norwich"
+],
+[
+"England",
+"Nott'm Forest"
+],
+[
+"England",
+"Notts County"
+],
+[
+"England",
+"Nuneaton Town"
+],
+[
+"England",
+"Oldham"
+],
+[
+"England",
+"Oxford"
+],
+[
+"England",
+"Oxford City"
+],
+[
+"England",
+"Peterboro"
+],
+[
+"England",
+"Plymouth"
+],
+[
+"England",
+"Port Vale"
+],
+[
+"England",
+"Portsmouth"
+],
+[
+"England",
+"Preston"
+],
+[
+"England",
+"Reading"
+],
+[
+"England",
+"Rochdale"
+],
+[
+"England",
+"Rotherham"
+],
+[
+"England",
+"Rushden & D"
+],
+[
+"England",
+"Salford"
+],
+[
+"England",
+"Salisbury"
+],
+[
+"England",
+"Scarborough"
+],
+[
+"England",
+"Scunthorpe"
+],
+[
+"England",
+"Sheffield United"
+],
+[
+"England",
+"Sheffield Weds"
+],
+[
+"England",
+"Shrewsbury"
+],
+[
+"England",
+"Solihull"
+],
+[
+"England",
+"Southampton"
+],
+[
+"England",
+"Southend"
+],
+[
+"England",
+"Southport"
+],
+[
+"England",
+"St. Albans"
+],
+[
+"England",
+"Stafford Rangers"
+],
+[
+"England",
+"Stevenage"
+],
+[
+"England",
+"Stockport"
+],
+[
+"England",
+"Sunderland"
+],
+[
+"England",
+"Sutton"
+],
+[
+"England",
+"Swansea"
+],
+[
+"England",
+"Swindon"
+],
+[
+"England",
+"Tamworth"
+],
+[
+"England",
+"Telford United"
+],
+[
+"England",
+"Torquay"
+],
+[
+"England",
+"Tranmere"
+],
+[
+"England",
+"Truro"
+],
+[
+"England",
+"Walsall"
+],
+[
+"England",
+"Wealdstone"
+],
+[
+"England",
+"Welling United"
+],
+[
+"England",
+"Weymouth"
+],
+[
+"England",
+"Wigan"
+],
+[
+"England",
+"Woking"
+],
+[
+"England",
+"Wolves"
+],
+[
+"England",
+"Worthing"
+],
+[
+"England",
+"Wrexham"
+],
+[
+"England",
+"Wycombe"
+],
+[
+"England",
+"Yeovil"
+],
+[
+"England",
+"York"
+],
+[
+"Denmark",
+"Aalborg"
+],
+[
+"Denmark",
+"Aarhus"
+],
+[
+"Denmark",
+"Brondby"
+],
+[
+"Denmark",
+"Esbjerg"
+],
+[
+"Denmark",
+"FC Copenhagen"
+],
+[
+"Denmark",
+"Fredericia"
+],
+[
+"Denmark",
+"Helsingor"
+],
+[
+"Denmark",
+"Hobro"
+],
+[
+"Denmark",
+"Horsens"
+],
+[
+"Denmark",
+"Hvidovre IF"
+],
+[
+"Denmark",
+"Lyngby"
+],
+[
+"Denmark",
+"Midtjylland"
+],
+[
+"Denmark",
+"Nordsjaelland"
+],
+[
+"Denmark",
+"Odense"
+],
+[
+"Denmark",
+"Randers FC"
+],
+[
+"Denmark",
+"Silkeborg"
+],
+[
+"Denmark",
+"Sonderjyske"
+],
+[
+"Denmark",
+"Vejle"
+],
+[
+"Denmark",
+"Vendsyssel"
+],
+[
+"Denmark",
+"Vestsjaelland"
+],
+[
+"Denmark",
+"Viborg"
+],
+[
+"Austria",
+"A. Klagenfurt"
+],
+[
+"Austria",
+"A. Lustenau"
+],
+[
+"Austria",
+"Admira"
+],
+[
+"Austria",
+"Altach"
+],
+[
+"Austria",
+"Austria Vienna"
+],
+[
+"Austria",
+"BW Linz"
+],
+[
+"Austria",
+"Grazer AK"
+],
+[
+"Austria",
+"Grodig"
+],
+[
+"Austria",
+"Hartberg"
+],
+[
+"Austria",
+"LASK"
+],
+[
+"Austria",
+"Mattersburg"
+],
+[
+"Austria",
+"Neustadt"
+],
+[
+"Austria",
+"Ried"
+],
+[
+"Austria",
+"SK Rapid"
+],
+[
+"Austria",
+"Salzburg"
+],
+[
+"Austria",
+"St. Polten"
+],
+[
+"Austria",
+"Sturm Graz"
+],
+[
+"Austria",
+"Tirol"
+],
+[
+"Austria",
+"Wacker Innsbruck"
+],
+[
+"Austria",
+"Wolfsberger AC"
+],
+[
+"France",
+"Ajaccio"
+],
+[
+"France",
+"Ajaccio GFCO"
+],
+[
+"France",
+"Amiens"
+],
+[
+"France",
+"Angers"
+],
+[
+"France",
+"Annecy"
+],
+[
+"France",
+"Arles"
+],
+[
+"France",
+"Auxerre"
+],
+[
+"France",
+"Bastia"
+],
+[
+"France",
+"Beziers"
+],
+[
+"France",
+"Bordeaux"
+],
+[
+"France",
+"Boulogne"
+],
+[
+"France",
+"Bourg Peronnas"
+],
+[
+"France",
+"Brest"
+],
+[
+"France",
+"CA Bastia"
+],
+[
+"France",
+"Caen"
+],
+[
+"France",
+"Chambly"
+],
+[
+"France",
+"Chateauroux"
+],
+[
+"France",
+"Clermont"
+],
+[
+"France",
+"Concarneau"
+],
+[
+"France",
+"Creteil"
+],
+[
+"France",
+"Dijon"
+],
+[
+"France",
+"Dunkerque"
+],
+[
+"France",
+"Evian Thonon Gaillard"
+],
+[
+"France",
+"Grenoble"
+],
+[
+"France",
+"Gueugnon"
+],
+[
+"France",
+"Guingamp"
+],
+[
+"France",
+"Istres"
+],
+[
+"France",
+"Laval"
+],
+[
+"France",
+"Le Havre"
+],
+[
+"France",
+"Le Mans"
+],
+[
+"France",
+"Lens"
+],
+[
+"France",
+"Libourne"
+],
+[
+"France",
+"Lille"
+],
+[
+"France",
+"Lorient"
+],
+[
+"France",
+"Lyon"
+],
+[
+"France",
+"Marseille"
+],
+[
+"France",
+"Martigues"
+],
+[
+"France",
+"Metz"
+],
+[
+"France",
+"Monaco"
+],
+[
+"France",
+"Montpellier"
+],
+[
+"France",
+"Nancy"
+],
+[
+"France",
+"Nantes"
+],
+[
+"France",
+"Nice"
+],
+[
+"France",
+"Nimes"
+],
+[
+"France",
+"Niort"
+],
+[
+"France",
+"Orleans"
+],
+[
+"France",
+"Paris FC"
+],
+[
+"France",
+"Paris SG"
+],
+[
+"France",
+"Pau FC"
+],
+[
+"France",
+"Quevilly Rouen"
+],
+[
+"France",
+"Red Star"
+],
+[
+"France",
+"Reims"
+],
+[
+"France",
+"Rennes"
+],
+[
+"France",
+"Rodez"
+],
+[
+"France",
+"Sedan"
+],
+[
+"France",
+"Sete"
+],
+[
+"France",
+"Sochaux"
+],
+[
+"France",
+"St Etienne"
+],
+[
+"France",
+"Strasbourg"
+],
+[
+"France",
+"Toulouse"
+],
+[
+"France",
+"Tours"
+],
+[
+"France",
+"Troyes"
+],
+[
+"France",
+"Valenciennes"
+],
+[
+"France",
+"Vannes"
+],
+[
+"Poland",
+"Arka Gdynia"
+],
+[
+"Poland",
+"Cracovia"
+],
+[
+"Poland",
+"GKS Belchatow"
+],
+[
+"Poland",
+"GKS Katowice"
+],
+[
+"Poland",
+"Gornik Z."
+],
+[
+"Poland",
+"Gornik Zabrze"
+],
+[
+"Poland",
+"Jagiellonia"
+],
+[
+"Poland",
+"Korona Kielce"
+],
+[
+"Poland",
+"LKS Lodz"
+],
+[
+"Poland",
+"Lech Poznan"
+],
+[
+"Poland",
+"Lechia Gdansk"
+],
+[
+"Poland",
+"Leczna"
+],
+[
+"Poland",
+"Legia"
+],
+[
+"Poland",
+"Legnica"
+],
+[
+"Poland",
+"Motor Lublin"
+],
+[
+"Poland",
+"Piast Gliwice"
+],
+[
+"Poland",
+"Podbeskidzie"
+],
+[
+"Poland",
+"Pogon Szczecin"
+],
+[
+"Poland",
+"Polonia Warszawa"
+],
+[
+"Poland",
+"Puszcza"
+],
+[
+"Poland",
+"Radomiak Radom"
+],
+[
+"Poland",
+"Rakow"
+],
+[
+"Poland",
+"Ruch"
+],
+[
+"Poland",
+"Ruch Chorzow"
+],
+[
+"Poland",
+"Sandecja Nowy S."
+],
+[
+"Poland",
+"Slask Wroclaw"
+],
+[
+"Poland",
+"Stal Mielec"
+],
+[
+"Poland",
+"Termalica B-B."
+],
+[
+"Poland",
+"Warta Poznan"
+],
+[
+"Poland",
+"Widzew Lodz"
+],
+[
+"Poland",
+"Wieczysta Krakow"
+],
+[
+"Poland",
+"Wisla"
+],
+[
+"Poland",
+"Wisla Plock"
+],
+[
+"Poland",
+"Zaglebie"
+],
+[
+"Poland",
+"Zaglebie Sosnowiec"
+],
+[
+"Poland",
+"Zawisza"
+],
+[
+"Romania",
+"Academica Clinceni"
+],
+[
+"Romania",
+"Astra"
+],
+[
+"Romania",
+"Bistrita"
+],
+[
+"Romania",
+"CFR Cluj"
+],
+[
+"Romania",
+"CS Turnu Severin"
+],
+[
+"Romania",
+"Calarasi"
+],
+[
+"Romania",
+"Ceahlaul"
+],
+[
+"Romania",
+"Chindia Targoviste"
+],
+[
+"Romania",
+"Concordia"
+],
+[
+"Romania",
+"Corona Brasov"
+],
+[
+"Romania",
+"Corvinul"
+],
+[
+"Romania",
+"Csikszereda M. Ciuc"
+],
+[
+"Romania",
+"Daco-Getica Bucuresti"
+],
+[
+"Romania",
+"Din. Bucuresti"
+],
+[
+"Romania",
+"Dinamo Bucuresti"
+],
+[
+"Romania",
+"FC Arges"
+],
+[
+"Romania",
+"FC Botosani"
+],
+[
+"Romania",
+"FC Brasov"
+],
+[
+"Romania",
+"FC Hermannstadt"
+],
+[
+"Romania",
+"FC Rapid Bucuresti"
+],
+[
+"Romania",
+"FC Voluntari"
+],
+[
+"Romania",
+"FCSB"
+],
+[
+"Romania",
+"Farul Constanta"
+],
+[
+"Romania",
+"Gaz Metan Medias"
+],
+[
+"Romania",
+"Gloria Buzau"
+],
+[
+"Romania",
+"Metaloglobus Bucharest"
+],
+[
+"Romania",
+"Mioveni"
+],
+[
+"Romania",
+"Navodari"
+],
+[
+"Romania",
+"Otelul"
+],
+[
+"Romania",
+"Pandurii"
+],
+[
+"Romania",
+"Petrolul"
+],
+[
+"Romania",
+"Poli Iasi"
+],
+[
+"Romania",
+"Poli Timisoara"
+],
+[
+"Romania",
+"Sepsi Sf. Gheorghe"
+],
+[
+"Romania",
+"Targu Mures"
+],
+[
+"Romania",
+"U Craiova"
+],
+[
+"Romania",
+"U Craiova 1948"
+],
+[
+"Romania",
+"U. Cluj"
+],
+[
+"Romania",
+"UTA Arad"
+],
+[
+"Romania",
+"Unirea Slobozia"
+],
+[
+"Romania",
+"Univ. Craiova"
+],
+[
+"Romania",
+"Vaslui"
+],
+[
+"Romania",
+"Viitorul Constanta"
+],
+[
+"Japan",
+"Albirex Niigata"
+],
+[
+"Japan",
+"Avispa Fukuoka"
+],
+[
+"Japan",
+"Cerezo Osaka"
+],
+[
+"Japan",
+"Chiba"
+],
+[
+"Japan",
+"FC Tokyo"
+],
+[
+"Japan",
+"Gamba Osaka"
+],
+[
+"Japan",
+"Hokkaido Consadole Sapporo"
+],
+[
+"Japan",
+"Iwata"
+],
+[
+"Japan",
+"Kashima Antlers"
+],
+[
+"Japan",
+"Kashiwa Reysol"
+],
+[
+"Japan",
+"Kawasaki Frontale"
+],
+[
+"Japan",
+"Kofu"
+],
+[
+"Japan",
+"Kumamoto"
+],
+[
+"Japan",
+"Kyoto"
+],
+[
+"Japan",
+"Machida"
+],
+[
+"Japan",
+"Mito"
+],
+[
+"Japan",
+"Montedio Yamagata"
+],
+[
+"Japan",
+"Nagoya Grampus"
+],
+[
+"Japan",
+"Oita Trinita"
+],
+[
+"Japan",
+"Okayama"
+],
+[
+"Japan",
+"Omiya Ardija"
+],
+[
+"Japan",
+"Sagan Tosu"
+],
+[
+"Japan",
+"Sanfrecce Hiroshima"
+],
+[
+"Japan",
+"Shimizu S-Pulse"
+],
+[
+"Japan",
+"Shonan Bellmare"
+],
+[
+"Japan",
+"Tokushima"
+],
+[
+"Japan",
+"Urawa Reds"
+],
+[
+"Japan",
+"V-Varen Nagasaki"
+],
+[
+"Japan",
+"Vegalta Sendai"
+],
+[
+"Japan",
+"Verdy"
+],
+[
+"Japan",
+"Vissel Kobe"
+],
+[
+"Japan",
+"Yamaga"
+],
+[
+"Japan",
+"Yokohama F. Marinos"
+],
+[
+"Japan",
+"Yokohama FC"
+],
+[
+"China",
+"Beijing Guoan"
+],
+[
+"China",
+"Beijing Renhe"
+],
+[
+"China",
+"Cangzhou"
+],
+[
+"China",
+"Changchun Yatai"
+],
+[
+"China",
+"Chengdu Rongcheng"
+],
+[
+"China",
+"Chongqing Liangjiang Athletic"
+],
+[
+"China",
+"Chongqing Tonglianglong"
+],
+[
+"China",
+"Dalian Pro"
+],
+[
+"China",
+"Dalian Yifang F.C."
+],
+[
+"China",
+"Dalian Yingbo"
+],
+[
+"China",
+"Guangzhou City"
+],
+[
+"China",
+"Guangzhou Evergrande"
+],
+[
+"China",
+"Guangzhou FC"
+],
+[
+"China",
+"Guangzhou R&F"
+],
+[
+"China",
+"Guizhou Zhicheng"
+],
+[
+"China",
+"Hangzhou Greentown"
+],
+[
+"China",
+"Hebei"
+],
+[
+"China",
+"Henan Songshan Longmen"
+],
+[
+"China",
+"Jiangsu Suning"
+],
+[
+"China",
+"Liaoning"
+],
+[
+"China",
+"Liaoning Tieren"
+],
+[
+"China",
+"Meizhou Hakka"
+],
+[
+"China",
+"Nantong Zhiyun"
+],
+[
+"China",
+"Qingdao FC"
+],
+[
+"China",
+"Qingdao Hainiu"
+],
+[
+"China",
+"Qingdao West Coast"
+],
+[
+"China",
+"Shandong Luneng"
+],
+[
+"China",
+"Shandong Taishan"
+],
+[
+"China",
+"Shanghai Port"
+],
+[
+"China",
+"Shanghai SIPG"
+],
+[
+"China",
+"Shanghai Shenhua"
+],
+[
+"China",
+"Shanghai Shenxin"
+],
+[
+"China",
+"Shenzhen"
+],
+[
+"China",
+"Shenzhen Xinpengcheng"
+],
+[
+"China",
+"Shijiazhuang"
+],
+[
+"China",
+"Tianjin Jinmen Tiger"
+],
+[
+"China",
+"Tianjin Quanjian"
+],
+[
+"China",
+"Tianjin Tianhai"
+],
+[
+"China",
+"Wuhan FC"
+],
+[
+"China",
+"Wuhan Three Towns"
+],
+[
+"China",
+"Yanbian"
+],
+[
+"China",
+"Yunnan Yukun"
+],
+[
+"China",
+"Zhejiang Greentown"
+],
+[
+"China",
+"Zhejiang Professional"
+],
+[
+"China",
+"Zhejiang Yiteng"
+]
+]

@@ -589,3 +589,42 @@ Polymarket (data-api v2), con coste p + 0,01 + 0,05·p·(1−p). Descargas en `d
    reales; fin del 1.er set = primera operación ≥0,97 en el mercado «Set 1 Winner» (sin usar su resolución). 2.150 casos con
    previa ≤0,40: gana el partido el 60,3 % y el mercado ya lo paga a 0,54-0,62. 9 variantes, 0 pasan; ciego entre −2,0 % y
    +0,1 % (n 203-487). Precio justo. Veredicto: **no**.
+## Césped artificial en fútbol: el «viento NFL» del terreno (agente cesped-artificial, 17/12/2026, scripts/comite/cesped_artificial/)
+Idea: el visitante acostumbrado a hierba natural rinde peor en un campo artificial (bote, velocidad del balón, rozaduras) y el
+precio no lo descuenta del todo; también el revés (equipo de artificial que va a hierba), los locales de artificial en general,
+las dimensiones del campo y los cambios de superficie de un estadio entre temporadas como experimento natural.
+- **Superficie por equipo y temporada (solo Wikipedia, documentada en `estadios.py`)**: Noruega 2006-26, Suecia 2012-26,
+  Finlandia 2017-26 y Dinamarca 2012-26 con la columna «Turf» de las tablas de estadios de los artículos de temporada de
+  en.wikipedia (filas guardadas en `temporadas_wiki.jsonl`, workflow `cesped-artificial`, rama `cesped-artificial-datos`);
+  Escocia, Países Bajos, Suiza, MLS, National League inglesa, Irlanda (Dundalk, Derry), Rusia (Amkar) y Lorient con el artículo
+  de cada estadio (en/nl/de.wikipedia), con el año del cambio: p. ej. Kilmarnock 2014-2025, Hamilton 2004-07 y 2013-, Falkirk
+  2013-, Raith 2018-, Heracles 2003-2024, ADO y VVV 2013-2019, Young Boys 2006-10 y 2014-24, Lausanne 2021-, Sutton 2015-20,
+  Bromley 2019-23, Maidstone 2012-, MLS Seattle/Portland/Vancouver/New England/Atlanta/Charlotte (+ Minnesota 2017-18 y
+  Cincinnati 2019-20 en campos de fútbol americano). Lo no documentado queda fuera (None); conflictos anotados (McDiarmid Park).
+  Corrige el ensayo anterior de MLS (que no incluía Minnesota ni Cincinnati). Wikipedia limita la API por IP (429), por eso el
+  lector por clubes (`wiki.py`) solo llegó a 110 equipos; no hacía falta más.
+- **Datos y precios**: football-data. Ligas principales (SC0-3, N1, EC/E3/E2, F1/F2) con 1X2 desde 2005 y hándicap asiático y
+  más/menos 2,5 al **cierre** desde 2019-20 (Pinnacle; Bet365 aparte); ligas «extra» (NOR, SWE, FIN, DNK, SWZ, USA, IRL, RUS)
+  solo 1X2 al cierre (los new/*.csv no traen totales ni hándicap). 90.626 partidos con la superficie de los dos equipos
+  conocida; 12.985 con local en artificial. ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 % por fecha, cortes comunes por mercado.
+- **Efecto físico (frente a la probabilidad justa de Pinnacle sin margen)**: existe y es pequeño. Visitante de natural en campo
+  artificial (AN): el local gana el 44,6 % frente al 42,8 % del precio (**+1,8 pp, z 3,5, n 7.911**); con local y visitante de
+  artificial (AA) −0,3 pp y en el caso inverso (NA) +0,4 pp. Más fuerte en Escocia (+2,5 pp, z 2,7) y MLS (+4,1 pp, z 2,8);
+  nulo en Suecia y Finlandia (allí casi todos juegan a menudo en artificial). Goles: AN/AA algo más de «más 2,5» (+1 a +2 pp,
+  z 1,1-1,5). Primer año tras pasar a artificial (459 partidos): local +5,0 pp (z 2,2) y más 2,5 +7,1 pp (z 2,2); al pasar a
+  natural, nada. Por fases, el AN va a menos: +2,3 pp (ENTRENO), +1,8 (ELEGIR), +1,3 (CIEGO, z 1,4) y el control NA da +1,6
+  en el CIEGO: la parte propia del terreno ya casi no se distingue de cero.
+- **Prueba de mercado: 7 familias, 168 variantes (159 con n suficiente); pasan ENTRENO+ELEGIR 2 (azar ≈ 4,1); aprueban 0
+  (azar ≈ 0,20); sospechosas 0.** Las dos que pasan: MLS AN → gana local (ENTRENO +12,5 %, ELEGIR +8,9 %, **CIEGO −0,9 %, n 424,
+  z −0,2**; Bet365 +2,1 %, n 123) y Francia NA → local (CIEGO n 4, sin prueba). Todas las ligas, AN → local: CIEGO −3,0 %
+  (n 2.311, z −1,2; Bet365 −7,8 %). AN hándicap local −1,2 % (n 284), más 2,5 AN +3,3 % (n 284, z 0,6, no pasa fases),
+  primer año en artificial → local +8,5 % a ciegas pero n 56 (sin pasar ELEGIR). Ni invierno (nov-mar) ni «ligas con poco
+  artificial» cambian nada.
+- **No se pudo**: (c) dimensiones del campo: Wikipedia no las trae de forma sistemática (casi todas «105 × 68»); sin variación
+  útil, no se probó. Hándicap y más/menos en las ligas nórdicas/MLS/Suiza: football-data no los publica.
+
+**Veredicto: NO.** El efecto del césped artificial sobre el visitante existió (≈ +2 pp para el local, como dicen los
+estudios), pero es pequeño, se ha ido reduciendo y el precio de cierre ya lo recoge: no hay «viento NFL» del terreno. No se
+monta aviso ni fila en la app. Mercado Bet365 que habría sido: «Resultado final» (1) o «Hándicap asiático» del local cuando el
+visitante viene de hierba natural; y «Más de 2,5 goles» el primer año de un campo artificial nuevo (pista débil, n pequeña).
+Scripts: `datos.py`, `estadios.py`, `temporadas.py`, `wiki.py`, `analisis.py`; salida `salida.txt`, `variantes.csv`.
