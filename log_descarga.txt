@@ -8,3 +8,15 @@ premiership 2016 partidos 948
 premiership 2017 partidos 1087
 premiership 2018 partidos 1221
 premiership 2019 partidos 1335
+premiership 2020 partidos 1450
+premiership 2021 partidos 1618
+premiership 2022 partidos 1775
+premiership 2023 partidos 1879
+premiership 2024 partidos 1967
+premiership 2025 partidos 2055
+premiership 2026 partidos 2148
+Traceback (most recent call last):
+  File "/home/runner/work/betpro-ai/betpro-ai/code/scripts/comite/viento_cfl_rugby/descarga.py", line 179, in <module>
+    print(lg, 'TOTAL partidos', len(mias), 'con línea de total', sum(1 for f in mias if f['total_linea'] != ''), flush=True)
+                                    ^^^^
+NameError: name 'mias' is not defined. Did you mean: 'filas'?
