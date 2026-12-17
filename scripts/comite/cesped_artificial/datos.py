@@ -2,7 +2,8 @@
 y calcula el rendimiento por unidad de cada apuesta al precio ejecutable.
 Precio principal: Bet365 de cierre; si falta, Bet365 previo (columnas sin «C»). Contraste: Pinnacle de cierre/previo.
 El hándicap asiático se liquida con la línea del cierre (AHCh) o la previa (AHh), con cuartos de línea partidos."""
-import os, glob
+import os, glob, warnings
+warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 
 LIGA_PAIS = {'SC0': 'Scotland', 'SC1': 'Scotland', 'SC2': 'Scotland', 'SC3': 'Scotland', 'N1': 'Netherlands', 'EC': 'England',

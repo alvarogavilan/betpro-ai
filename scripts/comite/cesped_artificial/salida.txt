@@ -1,0 +1,276 @@
+partidos con superficie conocida de ambos: 90626 · por grupo: {'DNK': 3042, 'ENG': 34535, 'FIN': 1714, 'FRA': 15230, 'IRL': 104, 'N1': 5139, 'NOR': 3605, 'SCO': 15123, 'SWE': 3608, 'SWZ': 2686, 'USA': 5840}
+partidos con local en artificial: 12985 · por grupo: {'DNK': 367, 'ENG': 344, 'FIN': 1068, 'FRA': 222, 'IRL': 65, 'N1': 964, 'NOR': 2239, 'SCO': 4119, 'SWE': 1773, 'SWZ': 487, 'USA': 1337}
+cortes 1X2: 2017-04-17 2022-03-19 · cortes AH/OU: 2023-03-14 2025-01-28
+
+1) EFECTO FÍSICO frente al precio justo (Pinnacle sin margen; si falta, media/Bet365)
+ [todos]
+  local artificial · visitante natural (AN)               n   7911 · local gana 0.446 vs mercado 0.428 (Δ +0.018, z +3.5) · más 2,5 0.560 vs 0.532 (Δ +0.011, z +1.3, n 3818) · goles 2.91
+  local artificial · visitante artificial (AA)            n   5074 · local gana 0.441 vs mercado 0.444 (Δ -0.003, z -0.4) · más 2,5 0.578 vs 0.540 (Δ +0.017, z +1.5, n 1829) · goles 3.00
+  local natural · visitante artificial (NA)               n   7898 · local gana 0.471 vs mercado 0.467 (Δ +0.004, z +0.7) · más 2,5 0.533 vs 0.539 (Δ -0.013, z -1.6, n 3815) · goles 2.79
+  local natural · visitante natural (NN)                  n  69743 · local gana 0.434 vs mercado 0.435 (Δ -0.000, z -0.0) · más 2,5 0.496 vs 0.490 (Δ -0.002, z -1.1, n 60488) · goles 2.66
+ [DNK]
+  local artificial · visitante natural (AN)               n    349 · local gana 0.461 vs mercado 0.425 (Δ +0.036, z +1.4) · más 2,5 0.573 vs nan (Δ +nan, z +nan, n 0) · goles 2.97
+  local artificial · visitante artificial (AA)            n     18 · local gana 0.556 vs mercado 0.459 (Δ +0.096, z +0.9) · más 2,5 0.556 vs nan (Δ +nan, z +nan, n 0) · goles 3.39
+  local natural · visitante artificial (NA)               n    347 · local gana 0.470 vs mercado 0.440 (Δ +0.029, z +1.1) · más 2,5 0.597 vs nan (Δ +nan, z +nan, n 0) · goles 2.97
+  local natural · visitante natural (NN)                  n   2328 · local gana 0.420 vs mercado 0.423 (Δ -0.002, z -0.3) · más 2,5 0.522 vs nan (Δ +nan, z +nan, n 0) · goles 2.75
+ [ENG]
+  local artificial · visitante natural (AN)               n    324 · local gana 0.423 vs mercado 0.442 (Δ -0.019, z -0.7) · más 2,5 0.528 vs 0.506 (Δ +0.021, z +0.8, n 324) · goles 2.78
+  local artificial · visitante artificial (AA)            n     20 · local gana 0.300 vs mercado 0.409 (Δ -0.109, z -1.0) · más 2,5 0.600 vs 0.496 (Δ +0.104, z +1.0, n 20) · goles 3.15
+  local natural · visitante artificial (NA)               n    322 · local gana 0.419 vs mercado 0.414 (Δ +0.005, z +0.2) · más 2,5 0.481 vs 0.501 (Δ -0.020, z -0.7, n 322) · goles 2.58
+  local natural · visitante natural (NN)                  n  33869 · local gana 0.429 vs mercado 0.428 (Δ +0.000, z +0.2) · más 2,5 0.488 vs 0.492 (Δ -0.004, z -1.6, n 33816) · goles 2.62
+ [FIN]
+  local artificial · visitante natural (AN)               n    397 · local gana 0.456 vs mercado 0.465 (Δ -0.009, z -0.4) · más 2,5 0.499 vs nan (Δ +nan, z +nan, n 0) · goles 2.66
+  local artificial · visitante artificial (AA)            n    671 · local gana 0.416 vs mercado 0.427 (Δ -0.011, z -0.6) · más 2,5 0.553 vs nan (Δ +nan, z +nan, n 0) · goles 2.87
+  local natural · visitante artificial (NA)               n    395 · local gana 0.370 vs mercado 0.386 (Δ -0.016, z -0.7) · más 2,5 0.466 vs nan (Δ +nan, z +nan, n 0) · goles 2.54
+  local natural · visitante natural (NN)                  n    251 · local gana 0.450 vs mercado 0.421 (Δ +0.030, z +1.0) · más 2,5 0.522 vs nan (Δ +nan, z +nan, n 0) · goles 2.75
+ [FRA]
+  local artificial · visitante natural (AN)               n    222 · local gana 0.437 vs mercado 0.433 (Δ +0.003, z +0.1) · más 2,5 0.450 vs 0.456 (Δ -0.005, z -0.2, n 222) · goles 2.50
+  local artificial · visitante artificial (AA)            n      0 · local gana nan vs mercado nan (Δ +nan, z +nan) · más 2,5 nan vs nan (Δ +nan, z +nan, n 0) · goles nan
+  local natural · visitante artificial (NA)               n    222 · local gana 0.532 vs mercado 0.454 (Δ +0.077, z +2.3) · más 2,5 0.523 vs 0.462 (Δ +0.060, z +1.8, n 222) · goles 2.85
+  local natural · visitante natural (NN)                  n  14786 · local gana 0.440 vs mercado 0.436 (Δ +0.004, z +0.9) · más 2,5 0.445 vs 0.446 (Δ -0.000, z -0.1, n 14776) · goles 2.45
+ [IRL]
+  local artificial · visitante natural (AN)               n     39 · local gana 0.513 vs mercado 0.562 (Δ -0.049, z -0.6) · más 2,5 0.513 vs nan (Δ +nan, z +nan, n 0) · goles 2.64
+  local artificial · visitante artificial (AA)            n     26 · local gana 0.269 vs mercado 0.449 (Δ -0.179, z -2.2) · más 2,5 0.577 vs nan (Δ +nan, z +nan, n 0) · goles 2.77
+  local natural · visitante artificial (NA)               n     39 · local gana 0.385 vs mercado 0.301 (Δ +0.083, z +1.0) · más 2,5 0.333 vs nan (Δ +nan, z +nan, n 0) · goles 1.95
+  local natural · visitante natural (NN)                  n      0 · local gana nan vs mercado nan (Δ +nan, z +nan) · más 2,5 nan vs nan (Δ +nan, z +nan, n 0) · goles nan
+ [N1]
+  local artificial · visitante natural (AN)               n    759 · local gana 0.320 vs mercado 0.310 (Δ +0.010, z +0.6) · más 2,5 0.580 vs 0.581 (Δ -0.002, z -0.1, n 759) · goles 3.12
+  local artificial · visitante artificial (AA)            n    205 · local gana 0.473 vs mercado 0.455 (Δ +0.018, z +0.5) · más 2,5 0.590 vs 0.565 (Δ +0.025, z +0.7, n 205) · goles 3.13
+  local natural · visitante artificial (NA)               n    761 · local gana 0.633 vs mercado 0.611 (Δ +0.022, z +1.3) · más 2,5 0.599 vs 0.611 (Δ -0.012, z -0.7, n 761) · goles 3.05
+  local natural · visitante natural (NN)                  n   3414 · local gana 0.456 vs mercado 0.461 (Δ -0.005, z -0.6) · más 2,5 0.597 vs 0.596 (Δ +0.001, z +0.1, n 3414) · goles 3.14
+ [NOR]
+  local artificial · visitante natural (AN)               n    849 · local gana 0.489 vs mercado 0.472 (Δ +0.017, z +1.0) · más 2,5 0.611 vs nan (Δ +nan, z +nan, n 0) · goles 3.08
+  local artificial · visitante artificial (AA)            n   1390 · local gana 0.465 vs mercado 0.467 (Δ -0.002, z -0.2) · más 2,5 0.594 vs nan (Δ +nan, z +nan, n 0) · goles 3.13
+  local natural · visitante artificial (NA)               n    848 · local gana 0.487 vs mercado 0.468 (Δ +0.019, z +1.2) · más 2,5 0.560 vs nan (Δ +nan, z +nan, n 0) · goles 2.84
+  local natural · visitante natural (NN)                  n    518 · local gana 0.442 vs mercado 0.473 (Δ -0.031, z -1.5) · más 2,5 0.546 vs nan (Δ +nan, z +nan, n 0) · goles 2.94
+ [SCO]
+  local artificial · visitante natural (AN)               n   2515 · local gana 0.417 vs mercado 0.392 (Δ +0.025, z +2.7) · más 2,5 0.542 vs 0.527 (Δ +0.015, z +1.5, n 2513) · goles 2.86
+  local artificial · visitante artificial (AA)            n   1604 · local gana 0.424 vs mercado 0.421 (Δ +0.003, z +0.2) · más 2,5 0.552 vs 0.537 (Δ +0.015, z +1.2, n 1604) · goles 2.87
+  local natural · visitante artificial (NA)               n   2511 · local gana 0.458 vs mercado 0.458 (Δ -0.001, z -0.1) · más 2,5 0.510 vs 0.528 (Δ -0.018, z -1.9, n 2510) · goles 2.77
+  local natural · visitante natural (NN)                  n   8493 · local gana 0.427 vs mercado 0.427 (Δ -0.000, z -0.0) · más 2,5 0.519 vs 0.517 (Δ +0.002, z +0.4, n 8482) · goles 2.75
+ [SWE]
+  local artificial · visitante natural (AN)               n    941 · local gana 0.456 vs mercado 0.453 (Δ +0.002, z +0.2) · más 2,5 0.558 vs nan (Δ +nan, z +nan, n 0) · goles 2.88
+  local artificial · visitante artificial (AA)            n    832 · local gana 0.438 vs mercado 0.448 (Δ -0.010, z -0.6) · más 2,5 0.608 vs nan (Δ +nan, z +nan, n 0) · goles 3.07
+  local natural · visitante artificial (NA)               n    941 · local gana 0.427 vs mercado 0.449 (Δ -0.021, z -1.4) · más 2,5 0.491 vs nan (Δ +nan, z +nan, n 0) · goles 2.59
+  local natural · visitante natural (NN)                  n    894 · local gana 0.416 vs mercado 0.438 (Δ -0.022, z -1.4) · más 2,5 0.500 vs nan (Δ +nan, z +nan, n 0) · goles 2.67
+ [SWZ]
+  local artificial · visitante natural (AN)               n    431 · local gana 0.522 vs mercado 0.499 (Δ +0.023, z +1.0) · más 2,5 0.645 vs nan (Δ +nan, z +nan, n 0) · goles 3.28
+  local artificial · visitante artificial (AA)            n     56 · local gana 0.500 vs mercado 0.439 (Δ +0.061, z +1.0) · más 2,5 0.696 vs nan (Δ +nan, z +nan, n 0) · goles 3.57
+  local natural · visitante artificial (NA)               n    432 · local gana 0.380 vs mercado 0.393 (Δ -0.014, z -0.6) · más 2,5 0.560 vs nan (Δ +nan, z +nan, n 0) · goles 2.83
+  local natural · visitante natural (NN)                  n   1767 · local gana 0.425 vs mercado 0.437 (Δ -0.012, z -1.1) · más 2,5 0.566 vs nan (Δ +nan, z +nan, n 0) · goles 2.96
+ [USA]
+  local artificial · visitante natural (AN)               n   1085 · local gana 0.529 vs mercado 0.488 (Δ +0.041, z +2.8) · más 2,5 0.567 vs nan (Δ +nan, z +nan, n 0) · goles 2.82
+  local artificial · visitante artificial (AA)            n    252 · local gana 0.472 vs mercado 0.480 (Δ -0.008, z -0.3) · más 2,5 0.579 vs nan (Δ +nan, z +nan, n 0) · goles 2.96
+  local natural · visitante artificial (NA)               n   1080 · local gana 0.491 vs mercado 0.492 (Δ -0.001, z -0.1) · más 2,5 0.576 vs nan (Δ +nan, z +nan, n 0) · goles 2.90
+  local natural · visitante natural (NN)                  n   3423 · local gana 0.481 vs mercado 0.481 (Δ -0.000, z -0.0) · más 2,5 0.568 vs nan (Δ +nan, z +nan, n 0) · goles 2.95
+ cambios de superficie del local (primera temporada tras el cambio):
+  pasa a ARTIFICIAL (1.ª temporada)                       n    459 · local gana 0.486 vs mercado 0.436 (Δ +0.050, z +2.2) · más 2,5 0.625 vs 0.541 (Δ +0.071, z +2.2, n 214) · goles 3.21
+  pasa a NATURAL (1.ª temporada)                          n    275 · local gana 0.331 vs mercado 0.345 (Δ -0.015, z -0.5) · más 2,5 0.513 vs 0.535 (Δ -0.004, z -0.1, n 226) · goles 2.74
+  pasa a ARTIFICIAL, primeros meses                       n    342 · local gana 0.491 vs mercado 0.437 (Δ +0.055, z +2.1) · más 2,5 0.626 vs 0.540 (Δ +0.082, z +2.1, n 151) · goles 3.20
+
+2) MERCADO: 7 familias, 168 variantes (159 con n entreno ≥30)
+   pasan ENTRENO+ELEGIR (z>1 y z>1): 2 (azar ≈ 4.1) · aprueban CIEGO (ROI>0, z>1,65, n≥80): 0 (azar ≈ 0.20) · sospechosas (ROI ciego >30 %): 0
+-- las que pasan ENTRENO+ELEGIR:
+                          familia grupo mercado    n   roi  n_e  roi_e   z_e  n_l  roi_l   z_l  n_c  roi_c    z_c  b365_n_c  b365_roi_c  aprueba
+a_visitante_artificial_en_natural   FRA   1x2_H  222 0.169  131  0.143 1.572   87  0.212 1.363    4  0.057  0.157         4       0.033    False
+a_visitante_natural_en_artificial   USA   1x2_H 1085 0.060  292  0.125 2.053  369  0.089 1.519  424 -0.009 -0.170       123       0.021    False
+-- mejores 12 por z a ciegas (n_c ≥ 80, solo informativo, sin pasar fases):
+                          familia                          grupo mercado    n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c   z_c  b365_n_c  b365_roi_c  aprueba
+a_visitante_artificial_en_natural                            USA   1x2_D 1079 -0.007  297 -0.059 -0.622  355 -0.058 -0.608  427  0.072 0.850       113       0.010    False
+a_visitante_artificial_en_natural                            FIN   1x2_A  395  0.007    3 -1.000    NaN  226 -0.041 -0.403  166  0.089 0.806        36      -0.079    False
+a_visitante_natural_en_artificial                            SWE   1x2_A  940 -0.039  317 -0.093 -1.157  307 -0.108 -1.124  316  0.083 0.792        85      -0.070    False
+a_visitante_artificial_en_natural                            SCO   1x2_H 2510 -0.047 1131 -0.040 -1.191  726 -0.128 -2.901  653  0.032 0.693       653       0.001    False
+a_visitante_natural_en_artificial                             N1   1x2_A  759 -0.071  362 -0.097 -1.518  260 -0.106 -1.435  137  0.067 0.689       137       0.048    False
+a_visitante_artificial_en_natural                            SWZ   1x2_D  430  0.116  124  0.261  1.592  165  0.017  0.126  141  0.102 0.685        44      -0.395    False
+a_visitante_natural_en_artificial                            DNK   1x2_D  349  0.007   82 -0.221 -1.303  124  0.047  0.295  143  0.105 0.680        42       0.182    False
+a_visitante_natural_en_artificial                            SCO   mas25 1034 -0.009  519 -0.037 -0.872  237  0.002  0.027  278  0.035 0.634       278       0.032    False
+a_visitante_natural_en_artificial                            NOR   1x2_H  848  0.005  316 -0.063 -0.970  287  0.046  0.674  245  0.045 0.604        59       0.075    False
+a_visitante_natural_en_artificial                          todos   mas25 1538 -0.008  907 -0.028 -0.903  347  0.013  0.265  284  0.033 0.601       284       0.029    False
+       a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA   mas25 1538 -0.008  907 -0.028 -0.903  347  0.013  0.265  284  0.033 0.601       284       0.029    False
+               b_local_artificial                            DNK   1x2_H  367  0.047   82  0.176  1.263  130 -0.043 -0.373  155  0.054 0.578        45       0.003    False
+-- todas las variantes:
+                           familia                          grupo mercado     n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c    z_c  b365_n_c  b365_roi_c  aprueba
+ a_visitante_natural_en_artificial                          todos   1x2_H  7909  0.001 2804  0.022  0.846 2794  0.006  0.250 2311 -0.030 -1.208      1249      -0.078    False
+ a_visitante_natural_en_artificial                          todos   1x2_D  7909 -0.073 2804 -0.096 -3.079 2794 -0.055 -1.712 2311 -0.066 -1.871      1249      -0.097    False
+ a_visitante_natural_en_artificial                          todos   1x2_A  7909 -0.090 2804 -0.064 -2.224 2794 -0.114 -3.807 2311 -0.093 -2.788      1249      -0.103    False
+ a_visitante_natural_en_artificial                          todos    ah_L  1538 -0.003  907 -0.001 -0.046  347  0.002  0.050  284 -0.013 -0.248       284      -0.015    False
+ a_visitante_natural_en_artificial                          todos    ah_V  1538 -0.058  907 -0.053 -1.827  347 -0.054 -1.148  284 -0.075 -1.417       284      -0.081    False
+ a_visitante_natural_en_artificial                          todos   mas25  1538 -0.008  907 -0.028 -0.903  347  0.013  0.265  284  0.033  0.601       284       0.029    False
+ a_visitante_natural_en_artificial                          todos menos25  1538 -0.080  907 -0.040 -1.148  347 -0.124 -2.272  284 -0.156 -2.665       284      -0.158    False
+ a_visitante_artificial_en_natural                          todos   1x2_H  7893 -0.029 2808 -0.004 -0.218 2760 -0.073 -3.147 2325 -0.008 -0.308      1252      -0.030    False
+ a_visitante_artificial_en_natural                          todos   1x2_D  7893 -0.032 2808 -0.046 -1.372 2760  0.001  0.042 2325 -0.054 -1.537      1252      -0.112    False
+ a_visitante_artificial_en_natural                          todos   1x2_A  7893 -0.078 2808 -0.101 -2.964 2760 -0.019 -0.567 2325 -0.121 -3.785      1252      -0.164    False
+ a_visitante_artificial_en_natural                          todos    ah_L  1532 -0.014  895 -0.024 -0.805  349  0.037  0.785  288 -0.043 -0.804       288      -0.044    False
+ a_visitante_artificial_en_natural                          todos    ah_V  1532 -0.050  895 -0.033 -1.103  349 -0.095 -2.040  288 -0.048 -0.906       288      -0.048    False
+ a_visitante_artificial_en_natural                          todos   mas25  1532 -0.085  895 -0.106 -3.317  349 -0.060 -1.205  288 -0.049 -0.892       288      -0.054    False
+ a_visitante_artificial_en_natural                          todos menos25  1532  0.007  895  0.045  1.289  349 -0.034 -0.606  288 -0.064 -1.081       288      -0.063    False
+                b_local_artificial                          todos   1x2_H 12983 -0.023 3835 -0.002 -0.110 4544 -0.017 -0.892 4604 -0.047 -2.609      2555      -0.080    False
+                b_local_artificial                          todos   1x2_D 12983 -0.069 3835 -0.077 -2.884 4544 -0.070 -2.789 4604 -0.063 -2.452      2555      -0.081    False
+                b_local_artificial                          todos   1x2_A 12983 -0.066 3835 -0.053 -2.088 4544 -0.070 -2.840 4604 -0.072 -3.026      2555      -0.129    False
+                b_local_artificial                          todos    ah_L  2708 -0.024 1394  0.001  0.036  688 -0.047 -1.395  626 -0.053 -1.492       626      -0.052    False
+                b_local_artificial                          todos    ah_V  2708 -0.041 1394 -0.058 -2.464  688 -0.010 -0.309  626 -0.036 -1.007       626      -0.039    False
+                b_local_artificial                          todos   mas25  2708 -0.008 1394 -0.005 -0.200  688 -0.017 -0.484  626 -0.007 -0.195       626      -0.011    False
+                b_local_artificial                          todos menos25  2708 -0.086 1394 -0.067 -2.424  688 -0.090 -2.257  626 -0.123 -3.125       626      -0.124    False
+ a_visitante_natural_en_artificial                            DNK   1x2_H   349  0.042   82  0.176  1.263  124 -0.024 -0.195  143  0.021  0.220        42       0.004    False
+ a_visitante_natural_en_artificial                            DNK   1x2_D   349  0.007   82 -0.221 -1.303  124  0.047  0.295  143  0.105  0.680        42       0.182    False
+ a_visitante_natural_en_artificial                            DNK   1x2_A   349 -0.189   82 -0.118 -0.720  124 -0.162 -1.389  143 -0.253 -1.971        42      -0.366    False
+ a_visitante_artificial_en_natural                            DNK   1x2_H   347  0.032   79  0.025  0.198  123  0.012  0.106  145  0.052  0.499        42      -0.034    False
+ a_visitante_artificial_en_natural                            DNK   1x2_D   347 -0.001   79 -0.175 -1.013  123  0.112  0.691  145 -0.002 -0.016        42      -0.118    False
+ a_visitante_artificial_en_natural                            DNK   1x2_A   347 -0.180   79 -0.116 -0.695  123 -0.232 -1.629  145 -0.170 -1.462        42      -0.025    False
+                b_local_artificial                            DNK   1x2_H   367  0.047   82  0.176  1.263  130 -0.043 -0.373  155  0.054  0.578        45       0.003    False
+                b_local_artificial                            DNK   1x2_D   367  0.012   82 -0.221 -1.303  130  0.078  0.489  155  0.081  0.551        45       0.203    False
+                b_local_artificial                            DNK   1x2_A   367 -0.204   82 -0.118 -0.720  130 -0.171 -1.514  155 -0.279 -2.317        45      -0.408    False
+ a_visitante_natural_en_artificial                            ENG   1x2_H   324 -0.093   40  0.076  0.396  213 -0.093 -1.268   71 -0.190 -1.241        71      -0.223    False
+ a_visitante_natural_en_artificial                            ENG   1x2_D   324  0.104   40 -0.239 -0.966  213  0.022  0.191   71  0.544  2.410        71       0.470    False
+ a_visitante_natural_en_artificial                            ENG   1x2_A   324 -0.114   40  0.093  0.336  213 -0.087 -0.792   71 -0.314 -2.032        71      -0.336    False
+ a_visitante_natural_en_artificial                            ENG    ah_L   178  0.020  148 -0.003 -0.035   30  0.133  0.821    0    NaN    NaN         0         NaN    False
+ a_visitante_natural_en_artificial                            ENG    ah_V   178 -0.086  148 -0.066 -0.924   30 -0.188 -1.206    0    NaN    NaN         0         NaN    False
+ a_visitante_natural_en_artificial                            ENG   mas25   178  0.016  148  0.005  0.068   30  0.068  0.417    0    NaN    NaN         0         NaN    False
+ a_visitante_natural_en_artificial                            ENG menos25   178 -0.106  148 -0.084 -1.029   30 -0.216 -1.202    0    NaN    NaN         0         NaN    False
+ a_visitante_artificial_en_natural                            ENG   1x2_H   322 -0.028   41  0.371  1.795  210 -0.099 -1.149   71 -0.046 -0.349        71      -0.065    False
+ a_visitante_artificial_en_natural                            ENG   1x2_D   322 -0.139   41 -0.357 -1.580  210 -0.128 -1.199   71 -0.047 -0.248        71      -0.066    False
+ a_visitante_artificial_en_natural                            ENG   1x2_A   322  0.006   41 -0.076 -0.280  210  0.102  0.975   71 -0.232 -1.446        71      -0.258    False
+ a_visitante_artificial_en_natural                            ENG    ah_L   176 -0.072  145 -0.048 -0.645   31 -0.184 -1.234    0    NaN    NaN         0         NaN    False
+ a_visitante_artificial_en_natural                            ENG    ah_V   176  0.015  145 -0.006 -0.081   31  0.114  0.745    0    NaN    NaN         0         NaN    False
+ a_visitante_artificial_en_natural                            ENG   mas25   176 -0.131  145 -0.094 -1.171   31 -0.305 -1.891    0    NaN    NaN         0         NaN    False
+ a_visitante_artificial_en_natural                            ENG menos25   176  0.057  145  0.027  0.328   31  0.197  1.113    0    NaN    NaN         0         NaN    False
+                b_local_artificial                            ENG   1x2_H   344 -0.102   42  0.025  0.134  229 -0.099 -1.380   73 -0.186 -1.243        73      -0.218    False
+                b_local_artificial                            ENG   1x2_D   344  0.119   42 -0.093 -0.361  229  0.037  0.328   73  0.502  2.265        73       0.429    False
+                b_local_artificial                            ENG   1x2_A   344 -0.112   42  0.041  0.155  229 -0.076 -0.726   73 -0.310 -2.058        73      -0.333    False
+                b_local_artificial                            ENG    ah_L   188  0.015  157 -0.008 -0.110   31  0.129  0.821    0    NaN    NaN         0         NaN    False
+                b_local_artificial                            ENG    ah_V   188 -0.081  157 -0.061 -0.873   31 -0.182 -1.206    0    NaN    NaN         0         NaN    False
+                b_local_artificial                            ENG   mas25   188  0.023  157  0.009  0.118   31  0.091  0.570    0    NaN    NaN         0         NaN    False
+                b_local_artificial                            ENG menos25   188 -0.114  157 -0.089 -1.131   31 -0.242 -1.374    0    NaN    NaN         0         NaN    False
+ a_visitante_natural_en_artificial                            FIN   1x2_H   397 -0.055    3 -1.000    NaN  229 -0.020 -0.242  165 -0.086 -1.028        33      -0.014    False
+ a_visitante_natural_en_artificial                            FIN   1x2_D   397 -0.046    3  1.630  1.226  229 -0.058 -0.512  165 -0.061 -0.457        33      -0.458    False
+ a_visitante_natural_en_artificial                            FIN   1x2_A   397  0.033    3  0.957  0.489  229 -0.016 -0.119  165  0.085  0.553        33       0.526    False
+ a_visitante_artificial_en_natural                            FIN   1x2_H   395 -0.089    3 -0.367 -0.579  226 -0.039 -0.396  166 -0.152 -1.554        36      -0.049    False
+ a_visitante_artificial_en_natural                            FIN   1x2_D   395 -0.091    3  1.377  1.148  226 -0.061 -0.588  166 -0.159 -1.280        36      -0.402    False
+ a_visitante_artificial_en_natural                            FIN   1x2_A   395  0.007    3 -1.000    NaN  226 -0.041 -0.403  166  0.089  0.806        36      -0.079    False
+                b_local_artificial                            FIN   1x2_H  1068 -0.095    6 -0.547 -1.900  431 -0.147 -2.538  631 -0.055 -1.147       201      -0.068    False
+                b_local_artificial                            FIN   1x2_D  1068 -0.049    6  0.315  0.377  431 -0.076 -0.938  631 -0.034 -0.496       201       0.023    False
+                b_local_artificial                            FIN   1x2_A  1068  0.010    6  0.400  0.406  431  0.134  1.219  631 -0.078 -1.170       201      -0.196    False
+ a_visitante_natural_en_artificial                            FRA   1x2_H   222  0.009  130 -0.070 -0.671   86  0.157  0.762    6 -0.383 -0.963         6      -0.395    False
+ a_visitante_natural_en_artificial                            FRA   1x2_D   222  0.013  130  0.064  0.460   86 -0.072 -0.416    6  0.142  0.196         6       0.150    False
+ a_visitante_natural_en_artificial                            FRA   1x2_A   222 -0.130  130 -0.211 -1.748   86 -0.015 -0.073    6 -0.030 -0.046         6      -0.083    False
+ a_visitante_artificial_en_natural                            FRA   1x2_H   222  0.169  131  0.143  1.572   87  0.212  1.363    4  0.057  0.157         4       0.033    False
+ a_visitante_artificial_en_natural                            FRA   1x2_D   222 -0.196  131 -0.250 -2.004   87 -0.116 -0.659    4 -0.155 -0.183         4      -0.175    False
+ a_visitante_artificial_en_natural                            FRA   1x2_A   222 -0.072  131  0.031  0.157   87 -0.184 -1.295    4 -1.000    NaN         4      -1.000    False
+ a_visitante_natural_en_artificial                             N1   1x2_H   759 -0.033  362 -0.024 -0.286  260  0.039  0.336  137 -0.190 -1.218       137      -0.241    False
+ a_visitante_natural_en_artificial                             N1   1x2_D   759 -0.059  362 -0.043 -0.484  260 -0.133 -1.262  137  0.037  0.216       137      -0.001    False
+ a_visitante_natural_en_artificial                             N1   1x2_A   759 -0.071  362 -0.097 -1.518  260 -0.106 -1.435  137  0.067  0.689       137       0.048    False
+ a_visitante_natural_en_artificial                             N1    ah_L   274 -0.035  188  0.020  0.309   80 -0.129 -1.301    6 -0.514 -2.078         6      -0.520    False
+ a_visitante_natural_en_artificial                             N1    ah_V   274 -0.009  188 -0.064 -0.973   80  0.082  0.810    6  0.472  1.852         6       0.462    False
+ a_visitante_natural_en_artificial                             N1   mas25   274 -0.027  188 -0.048 -0.771   80  0.027  0.298    6 -0.067 -0.159         6      -0.082    False
+ a_visitante_natural_en_artificial                             N1 menos25   274 -0.041  188  0.004  0.041   80 -0.160 -1.203    6  0.162  0.309         6       0.130    False
+ a_visitante_artificial_en_natural                             N1   1x2_H   761 -0.002  361  0.031  0.719  258 -0.047 -0.847  142 -0.005 -0.074       142      -0.017    False
+ a_visitante_artificial_en_natural                             N1   1x2_D   761 -0.024  361 -0.032 -0.310  258 -0.017 -0.137  142 -0.016 -0.095       142      -0.039    False
+ a_visitante_artificial_en_natural                             N1   1x2_A   761 -0.297  361 -0.362 -3.926  258 -0.186 -1.431  142 -0.335 -2.176       142      -0.328    False
+ a_visitante_artificial_en_natural                             N1    ah_L   276  0.013  190  0.047  0.709   78 -0.014 -0.137    8 -0.531 -1.731         8      -0.535    False
+ a_visitante_artificial_en_natural                             N1    ah_V   276 -0.060  190 -0.091 -1.392   78 -0.042 -0.393    8  0.484  1.491         8       0.475    False
+ a_visitante_artificial_en_natural                             N1   mas25   276 -0.101  190 -0.160 -2.698   78  0.054  0.634    8 -0.235 -0.799         8      -0.247    False
+ a_visitante_artificial_en_natural                             N1 menos25   276  0.014  190  0.083  0.941   78 -0.174 -1.190    8  0.196  0.413         8       0.196    False
+                b_local_artificial                             N1   1x2_H   964 -0.025  446 -0.033 -0.455  356  0.042  0.472  162 -0.153 -1.120       162      -0.200    False
+                b_local_artificial                             N1   1x2_D   964 -0.058  446 -0.023 -0.285  356 -0.151 -1.724  162  0.048  0.309       162       0.012    False
+                b_local_artificial                             N1   1x2_A   964 -0.074  446 -0.094 -1.536  356 -0.098 -1.440  162  0.032  0.338       162       0.011    False
+                b_local_artificial                             N1    ah_L   331  0.009  229  0.064  1.078   96 -0.090 -0.987    6 -0.514 -2.078         6      -0.520    False
+                b_local_artificial                             N1    ah_V   331 -0.050  229 -0.104 -1.764   96  0.046  0.497    6  0.472  1.852         6       0.462    False
+                b_local_artificial                             N1   mas25   331 -0.024  229 -0.054 -0.958   96  0.052  0.635    6 -0.067 -0.159         6      -0.082    False
+                b_local_artificial                             N1 menos25   331 -0.043  229  0.009  0.113   96 -0.179 -1.492    6  0.162  0.309         6       0.130    False
+ a_visitante_natural_en_artificial                            NOR   1x2_H   848  0.005  316 -0.063 -0.970  287  0.046  0.674  245  0.045  0.604        59       0.075    False
+ a_visitante_natural_en_artificial                            NOR   1x2_D   848 -0.041  316  0.057  0.564  287 -0.036 -0.361  245 -0.175 -1.586        59      -0.308    False
+ a_visitante_natural_en_artificial                            NOR   1x2_A   848 -0.088  316 -0.008 -0.073  287 -0.166 -1.770  245 -0.100 -0.897        59      -0.083    False
+ a_visitante_artificial_en_natural                            NOR   1x2_H   848 -0.010  316  0.078  1.222  287 -0.069 -1.043  245 -0.052 -0.735        57      -0.097    False
+ a_visitante_artificial_en_natural                            NOR   1x2_D   848 -0.114  316 -0.215 -2.322  287  0.124  1.182  245 -0.264 -2.630        57      -0.488    False
+ a_visitante_artificial_en_natural                            NOR   1x2_A   848 -0.038  316  0.023  0.213  287 -0.149 -1.482  245  0.014  0.134        57       0.176    False
+                b_local_artificial                            NOR   1x2_H  2238 -0.026  598 -0.059 -1.289  753  0.010  0.242  887 -0.034 -0.849       272       0.019    False
+                b_local_artificial                            NOR   1x2_D  2238 -0.028  598  0.074  1.006  753 -0.021 -0.338  887 -0.102 -1.764       272      -0.186    False
+                b_local_artificial                            NOR   1x2_A  2238 -0.078  598 -0.103 -1.479  753 -0.147 -2.530  887 -0.003 -0.046       272      -0.201    False
+ a_visitante_natural_en_artificial                            SCO   1x2_H  2515  0.019 1130  0.042  0.937  736  0.012  0.221  649 -0.015 -0.301       649      -0.043    False
+ a_visitante_natural_en_artificial                            SCO   1x2_D  2515 -0.137 1130 -0.175 -3.668  736 -0.056 -0.904  649 -0.161 -2.697       649      -0.175    False
+ a_visitante_natural_en_artificial                            SCO   1x2_A  2515 -0.056 1130  0.005  0.107  736 -0.104 -1.968  649 -0.107 -1.918       649      -0.142    False
+ a_visitante_natural_en_artificial                            SCO    ah_L  1034  0.001  519 -0.010 -0.257  237  0.030  0.526  278 -0.002 -0.042       278      -0.004    False
+ a_visitante_natural_en_artificial                            SCO    ah_V  1034 -0.067  519 -0.049 -1.276  237 -0.083 -1.462  278 -0.087 -1.618       278      -0.093    False
+ a_visitante_natural_en_artificial                            SCO   mas25  1034 -0.009  519 -0.037 -0.872  237  0.002  0.027  278  0.035  0.634       278       0.032    False
+ a_visitante_natural_en_artificial                            SCO menos25  1034 -0.087  519 -0.041 -0.935  237 -0.100 -1.607  278 -0.163 -2.768       278      -0.164    False
+ a_visitante_artificial_en_natural                            SCO   1x2_H  2510 -0.047 1131 -0.040 -1.191  726 -0.128 -2.901  653  0.032  0.693       653       0.001    False
+ a_visitante_artificial_en_natural                            SCO   1x2_D  2510 -0.029 1131 -0.022 -0.418  726  0.003  0.039  653 -0.075 -1.190       653      -0.089    False
+ a_visitante_artificial_en_natural                            SCO   1x2_A  2510 -0.055 1131 -0.060 -1.139  726  0.083  1.126  653 -0.199 -3.469       653      -0.226    False
+ a_visitante_artificial_en_natural                            SCO    ah_L  1028 -0.014  508 -0.052 -1.319  240  0.082  1.470  280 -0.029 -0.534       280      -0.030    False
+ a_visitante_artificial_en_natural                            SCO    ah_V  1028 -0.056  508 -0.013 -0.341  240 -0.140 -2.544  280 -0.063 -1.179       280      -0.063    False
+ a_visitante_artificial_en_natural                            SCO   mas25  1028 -0.083  508 -0.113 -2.568  240 -0.066 -1.031  280 -0.044 -0.782       280      -0.048    False
+ a_visitante_artificial_en_natural                            SCO menos25  1028  0.003  508  0.054  1.212  240 -0.019 -0.297  280 -0.071 -1.201       280      -0.071    False
+                b_local_artificial                            SCO   1x2_H  4119 -0.008 1459  0.021  0.541 1198  0.027  0.656 1462 -0.065 -2.008      1462      -0.090    False
+                b_local_artificial                            SCO   1x2_D  4119 -0.132 1459 -0.181 -4.330 1198 -0.121 -2.549 1462 -0.093 -2.096      1462      -0.114    False
+                b_local_artificial                            SCO   1x2_A  4119 -0.030 1459  0.034  0.865 1198 -0.045 -1.032 1462 -0.082 -2.117      1462      -0.119    False
+                b_local_artificial                            SCO    ah_L  2137 -0.033  956 -0.013 -0.464  561 -0.049 -1.325  620 -0.048 -1.357       620      -0.048    False
+                b_local_artificial                            SCO    ah_V  2137 -0.036  956 -0.049 -1.710  561 -0.011 -0.283  620 -0.041 -1.138       620      -0.044    False
+                b_local_artificial                            SCO   mas25  2137 -0.010  956  0.002  0.081  561 -0.034 -0.884  620 -0.007 -0.178       620      -0.010    False
+                b_local_artificial                            SCO menos25  2137 -0.091  956 -0.083 -2.526  561 -0.067 -1.535  620 -0.126 -3.187       620      -0.126    False
+ a_visitante_natural_en_artificial                            SWE   1x2_H   940 -0.039  317 -0.049 -0.685  307 -0.035 -0.454  316 -0.034 -0.545        85      -0.104    False
+ a_visitante_natural_en_artificial                            SWE   1x2_D   940 -0.109  317 -0.074 -0.811  307 -0.023 -0.244  316 -0.227 -2.426        85      -0.137    False
+ a_visitante_natural_en_artificial                            SWE   1x2_A   940 -0.039  317 -0.093 -1.157  307 -0.108 -1.124  316  0.083  0.792        85      -0.070    False
+ a_visitante_artificial_en_natural                            SWE   1x2_H   940 -0.060  317 -0.058 -0.963  307 -0.089 -1.223  316 -0.033 -0.396        88      -0.195    False
+ a_visitante_artificial_en_natural                            SWE   1x2_D   940  0.028  317  0.072  0.697  307  0.087  0.840  316 -0.072 -0.780        88      -0.114    False
+ a_visitante_artificial_en_natural                            SWE   1x2_A   940 -0.051  317 -0.108 -1.003  307 -0.086 -0.990  316  0.040  0.471        88       0.207    False
+                b_local_artificial                            SWE   1x2_H  1772 -0.061  567 -0.077 -1.503  665 -0.076 -1.541  540 -0.027 -0.541       142       0.002    False
+                b_local_artificial                            SWE   1x2_D  1772 -0.093  567 -0.040 -0.566  665 -0.052 -0.804  540 -0.199 -2.777       142      -0.165    False
+                b_local_artificial                            SWE   1x2_A  1772 -0.026  567 -0.031 -0.462  665 -0.053 -0.801  540  0.011  0.156       142      -0.073    False
+ a_visitante_natural_en_artificial                            SWZ   1x2_H   431 -0.014  124  0.125  1.222  167 -0.111 -1.459  140 -0.020 -0.247        41      -0.379    False
+ a_visitante_natural_en_artificial                            SWZ   1x2_D   431 -0.063  124 -0.006 -0.039  167 -0.105 -0.775  140 -0.063 -0.425        41       0.128    False
+ a_visitante_natural_en_artificial                            SWZ   1x2_A   431 -0.200  124 -0.285 -2.026  167 -0.143 -1.164  140 -0.192 -1.414        41       0.229    False
+ a_visitante_artificial_en_natural                            SWZ   1x2_H   430 -0.067  124 -0.137 -1.341  165 -0.133 -1.251  141  0.071  0.564        44       0.044    False
+ a_visitante_artificial_en_natural                            SWZ   1x2_D   430  0.116  124  0.261  1.592  165  0.017  0.126  141  0.102  0.685        44      -0.395    False
+ a_visitante_artificial_en_natural                            SWZ   1x2_A   430 -0.123  124 -0.191 -1.477  165 -0.032 -0.288  141 -0.171 -1.525        44       0.145    False
+                b_local_artificial                            SWZ   1x2_H   487  0.000  135  0.099  1.022  199 -0.065 -0.818  153 -0.002 -0.020        45      -0.346    False
+                b_local_artificial                            SWZ   1x2_D   487 -0.068  135 -0.033 -0.229  199 -0.101 -0.810  153 -0.055 -0.386        45       0.111    False
+                b_local_artificial                            SWZ   1x2_A   487 -0.211  135 -0.275 -2.080  199 -0.170 -1.560  153 -0.209 -1.642        45       0.180    False
+ a_visitante_natural_en_artificial                            USA   1x2_H  1085  0.060  292  0.125  2.053  369  0.089  1.519  424 -0.009 -0.170       123       0.021    False
+ a_visitante_natural_en_artificial                            USA   1x2_D  1085 -0.041  292 -0.108 -1.145  369 -0.083 -0.943  424  0.043  0.504       123      -0.084    False
+ a_visitante_natural_en_artificial                            USA   1x2_A  1085 -0.193  292 -0.203 -2.044  369 -0.203 -2.401  424 -0.178 -2.323       123      -0.137    False
+ a_visitante_artificial_en_natural                            USA   1x2_H  1079 -0.040  297  0.010  0.157  355 -0.068 -1.279  427 -0.052 -1.055       113      -0.071    False
+ a_visitante_artificial_en_natural                            USA   1x2_D  1079 -0.007  297 -0.059 -0.622  355 -0.058 -0.608  427  0.072  0.850       113       0.010    False
+ a_visitante_artificial_en_natural                            USA   1x2_A  1079 -0.047  297 -0.105 -1.073  355  0.114  1.065  427 -0.141 -1.764       113      -0.152    False
+                b_local_artificial                            USA   1x2_H  1337  0.042  362  0.103  1.857  466  0.036  0.696  509  0.004  0.092       144       0.007    False
+                b_local_artificial                            USA   1x2_D  1337 -0.040  362 -0.071 -0.838  466 -0.064 -0.798  509  0.005  0.066       144      -0.138    False
+                b_local_artificial                            USA   1x2_A  1337 -0.158  362 -0.188 -2.115  466 -0.149 -1.894  509 -0.145 -2.047       144      -0.100    False
+             a_AN_invierno_nov_mar                          todos   1x2_H  2695 -0.050 1062 -0.046 -1.127  969 -0.031 -0.659  664 -0.085 -1.787       511      -0.142    False
+             a_AN_invierno_nov_mar                          todos   1x2_D  2695 -0.047 1062 -0.113 -2.263  969 -0.010 -0.181  664  0.004  0.055       511       0.020    False
+             a_AN_invierno_nov_mar                          todos   1x2_A  2695 -0.061 1062  0.000  0.010  969 -0.093 -1.859  664 -0.114 -1.963       511      -0.141    False
+             a_AN_invierno_nov_mar                          todos    ah_L   805  0.005  503  0.026  0.664  165 -0.059 -0.865  137  0.004  0.052       137       0.001    False
+             a_AN_invierno_nov_mar                          todos    ah_V   805 -0.063  503 -0.076 -1.949  165  0.008  0.111  137 -0.098 -1.304       137      -0.099    False
+             a_AN_invierno_nov_mar                          todos   mas25   805  0.009  503  0.008  0.200  165  0.074  1.002  137 -0.068 -0.856       137      -0.070    False
+             a_AN_invierno_nov_mar                          todos menos25   805 -0.101  503 -0.086 -1.876  165 -0.196 -2.636  137 -0.043 -0.505       137      -0.044    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA   1x2_H  5685  0.012 2160  0.046  1.494 1955  0.012  0.382 1570 -0.035 -1.111      1069      -0.086    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA   1x2_D  5685 -0.074 2160 -0.123 -3.516 1955 -0.061 -1.602 1570 -0.023 -0.528      1069      -0.072    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA   1x2_A  5685 -0.109 2160 -0.073 -2.306 1955 -0.124 -3.682 1570 -0.141 -3.809      1069      -0.124    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA    ah_L  1538 -0.003  907 -0.001 -0.046  347  0.002  0.050  284 -0.013 -0.248       284      -0.015    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA    ah_V  1538 -0.058  907 -0.053 -1.827  347 -0.054 -1.148  284 -0.075 -1.417       284      -0.081    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA   mas25  1538 -0.008  907 -0.028 -0.903  347  0.013  0.265  284  0.033  0.601       284       0.029    False
+        a_AN_ligas_poco_artificial SCO+N1+ENG+USA+SWZ+RUS+DNK+FRA menos25  1538 -0.080  907 -0.040 -1.148  347 -0.124 -2.272  284 -0.156 -2.665       284      -0.158    False
+d_cambio_a_artificial_1a_temporada                          todos   1x2_H   459  0.081  263  0.116  1.511  140  0.012  0.109   56  0.085  0.499        13      -0.335    False
+d_cambio_a_artificial_1a_temporada                          todos   1x2_D   459 -0.241  263 -0.283 -2.971  140 -0.256 -1.969   56 -0.010 -0.041        13       0.677    False
+d_cambio_a_artificial_1a_temporada                          todos   1x2_A   459 -0.033  263  0.003  0.029  140  0.028  0.205   56 -0.353 -2.134        13      -0.435    False
+   d_cambio_a_natural_1a_temporada                          todos   1x2_H   275 -0.099   34 -0.155 -0.665  139 -0.159 -1.260  102  0.001  0.008       102      -0.025    False
+   d_cambio_a_natural_1a_temporada                          todos   1x2_D   275 -0.075   34 -0.707 -4.305  139  0.024  0.163  102  0.001  0.007       102      -0.012    False
+   d_cambio_a_natural_1a_temporada                          todos   1x2_A   275  0.003   34  0.379  1.834  139  0.015  0.131  102 -0.139 -1.137       102      -0.146    False
+   d_cambio_a_natural_1a_temporada                          todos    ah_L   207  0.029  123  0.025  0.315   26  0.026  0.155   58  0.040  0.327        58       0.021    False
+   d_cambio_a_natural_1a_temporada                          todos    ah_V   207 -0.077  123 -0.067 -0.840   26 -0.058 -0.351   58 -0.107 -0.860        58      -0.111    False
+   d_cambio_a_natural_1a_temporada                          todos   mas25   207 -0.033  123 -0.049 -0.575   26 -0.045 -0.252   58  0.006  0.052        58       0.002    False
+   d_cambio_a_natural_1a_temporada                          todos menos25   207 -0.056  123 -0.012 -0.128   26 -0.082 -0.409   58 -0.138 -0.964        58      -0.149    False
+
+3) EFECTO «visitante de natural en artificial» POR FASE (Δ victoria local frente a la prob. justa sin margen)
+  todos AN: ENTRENO n  2806 Δ +0.023 (z +2.5) · ELEGIR n  2794 Δ +0.018 (z +2.1) · CIEGO n  2311 Δ +0.013 (z +1.4)
+  todos NA: ENTRENO n  2809 Δ +0.015 (z +1.6) · ELEGIR n  2761 Δ -0.017 (z -1.9) · CIEGO n  2327 Δ +0.016 (z +1.6)
+  SCO   AN: ENTRENO n  1130 Δ +0.026 (z +1.8) · ELEGIR n   736 Δ +0.019 (z +1.1) · CIEGO n   649 Δ +0.031 (z +1.7)
+  SCO   NA: ENTRENO n  1131 Δ -0.001 (z -0.1) · ELEGIR n   726 Δ -0.034 (z -2.0) · CIEGO n   653 Δ +0.038 (z +2.0)
+  USA   AN: ENTRENO n   292 Δ +0.068 (z +2.4) · ELEGIR n   369 Δ +0.053 (z +2.1) · CIEGO n   424 Δ +0.013 (z +0.5)
+  USA   NA: ENTRENO n   297 Δ +0.024 (z +0.9) · ELEGIR n   356 Δ -0.023 (z -0.9) · CIEGO n   427 Δ -0.001 (z -0.0)
+  NOR   AN: ENTRENO n   317 Δ -0.018 (z -0.7) · ELEGIR n   287 Δ +0.036 (z +1.3) · CIEGO n   245 Δ +0.038 (z +1.3)
+  NOR   NA: ENTRENO n   316 Δ +0.039 (z +1.4) · ELEGIR n   287 Δ -0.007 (z -0.3) · CIEGO n   245 Δ +0.023 (z +0.8)
+  SWE   AN: ENTRENO n   318 Δ +0.002 (z +0.1) · ELEGIR n   307 Δ +0.000 (z +0.0) · CIEGO n   316 Δ +0.005 (z +0.2)
+  SWE   NA: ENTRENO n   318 Δ -0.017 (z -0.7) · ELEGIR n   307 Δ -0.030 (z -1.1) · CIEGO n   316 Δ -0.017 (z -0.6)
+  N1    AN: ENTRENO n   362 Δ +0.014 (z +0.6) · ELEGIR n   260 Δ +0.036 (z +1.4) · CIEGO n   137 Δ -0.048 (z -1.4)
+  N1    NA: ENTRENO n   361 Δ +0.041 (z +1.7) · ELEGIR n   258 Δ -0.001 (z -0.0) · CIEGO n   142 Δ +0.015 (z +0.4)
+  SWZ   AN: ENTRENO n   124 Δ +0.063 (z +1.4) · ELEGIR n   167 Δ -0.008 (z -0.2) · CIEGO n   140 Δ +0.025 (z +0.6)
+  SWZ   NA: ENTRENO n   124 Δ -0.032 (z -0.8) · ELEGIR n   165 Δ -0.029 (z -0.8) · CIEGO n   143 Δ +0.020 (z +0.5)

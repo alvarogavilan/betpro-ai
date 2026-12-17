@@ -10,13 +10,13 @@ from estadios import superficie, dimensiones
 
 FD = sys.argv[1]
 F = datos.cargar(FD)
-F['art_l'] = [superficie(p, t, y) for p, t, y in zip(F.pais, F.home, F.temp)]
-F['art_v'] = [superficie(p, t, y) for p, t, y in zip(F.pais, F.away, F.temp)]
+F['art_l'] = [superficie(p, t, y, l) for p, t, y, l in zip(F.pais, F.home, F.temp, F.liga)]
+F['art_v'] = [superficie(p, t, y, l) for p, t, y, l in zip(F.pais, F.away, F.temp, F.liga)]
 F = F[F.art_l.notna() & F.art_v.notna()].copy()   # solo partidos con la superficie de ambos conocida
 F['art_l'] = F.art_l.astype(int); F['art_v'] = F.art_v.astype(int)
 # primera temporada tras un cambio de superficie del local (experimento natural)
-prev = {(p, t, y): superficie(p, t, y - 1) for p, t, y in set(zip(F.pais, F.home, F.temp))}
-F['cambio_l'] = [(np.nan if prev[(p, t, y)] is None else int(a) - int(prev[(p, t, y)])) for p, t, y, a in zip(F.pais, F.home, F.temp, F.art_l)]
+prev = {(p, t, y, l): superficie(p, t, y - 1, l) for p, t, y, l in set(zip(F.pais, F.home, F.temp, F.liga))}
+F['cambio_l'] = [(np.nan if prev[(p, t, y, l)] is None else int(a) - int(prev[(p, t, y, l)])) for p, t, y, l, a in zip(F.pais, F.home, F.temp, F.liga, F.art_l)]
 F['grupo'] = np.select([F.liga.str.startswith('SC'), F.liga.isin(['EC', 'E3', 'E2']), F.liga.isin(['F1', 'F2'])], ['SCO', 'ENG', 'FRA'], F.liga)
 dims = [dimensiones(p, t, y) for p, t, y in zip(F.pais, F.home, F.temp)]
 F['area'] = [d[0] * d[1] if d else np.nan for d in dims]
@@ -131,3 +131,16 @@ with pd.option_context('display.width', 260, 'display.max_columns', 30, 'display
     print('-- todas las variantes:')
     print(D[cols].to_string(index=False))
 D.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'variantes.csv'), index=False)
+
+# ---------------------------------------------------------------- 3) ¿el efecto se ha ido al precio? Δ (gana local − prob. justa) por fase
+print('\n3) EFECTO «visitante de natural en artificial» POR FASE (Δ victoria local frente a la prob. justa sin margen)')
+c1, c2 = CORTES['1x2_H']
+for g in ['todos', 'SCO', 'USA', 'NOR', 'SWE', 'N1', 'SWZ']:
+    mg = (F.grupo == g) if g != 'todos' else pd.Series(True, index=F.index)
+    for nom, m in (('AN', (F.art_l == 1) & (F.art_v == 0)), ('NA', (F.art_l == 0) & (F.art_v == 1))):
+        txt = []
+        for fase, mf in (('ENTRENO', F.fecha < c1), ('ELEGIR', (F.fecha >= c1) & (F.fecha < c2)), ('CIEGO', F.fecha >= c2)):
+            d = F[mg & m & mf]; x = ((d.dg > 0) - d.qH).dropna()
+            z = x.mean() / (x.std() / np.sqrt(len(x))) if len(x) > 2 else np.nan
+            txt.append(f'{fase} n {len(x):>5} Δ {x.mean():+.3f} (z {z:+.1f})')
+        print(f'  {g:<5} {nom}: ' + ' · '.join(txt))
