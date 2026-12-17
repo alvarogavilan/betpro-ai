@@ -1,0 +1,179 @@
+cfl core 2004 tipo 2: 200 eventos 0
+cfl core 2004 tipo 3: 200 eventos 0
+cfl core 2005 tipo 2: 200 eventos 0
+cfl core 2005 tipo 3: 200 eventos 0
+cfl core 2006 tipo 2: 200 eventos 0
+cfl core 2006 tipo 3: 200 eventos 0
+cfl core 2007 tipo 2: 200 eventos 0
+cfl core 2007 tipo 3: 200 eventos 0
+cfl core 2008 tipo 2: 200 eventos 0
+cfl core 2008 tipo 3: 200 eventos 0
+cfl core 2009 tipo 2: 200 eventos 0
+cfl core 2009 tipo 3: 200 eventos 0
+cfl core 2010 tipo 2: 200 eventos 0
+cfl core 2010 tipo 3: 200 eventos 0
+cfl core 2011 tipo 2: 200 eventos 0
+cfl core 2011 tipo 3: 200 eventos 0
+cfl core 2012 tipo 2: 200 eventos 0
+cfl core 2012 tipo 3: 200 eventos 0
+cfl core 2013 tipo 2: 200 eventos 0
+cfl core 2013 tipo 3: 200 eventos 0
+cfl core 2014 tipo 2: 200 eventos 0
+cfl core 2014 tipo 3: 200 eventos 0
+cfl core 2015 tipo 2: 200 eventos 0
+cfl core 2015 tipo 3: 200 eventos 0
+cfl core 2016 tipo 2: 200 eventos 0
+cfl core 2016 tipo 3: 200 eventos 0
+cfl core 2017 tipo 2: 200 eventos 0
+cfl core 2017 tipo 3: 200 eventos 0
+cfl core 2018 tipo 2: 200 eventos 0
+cfl core 2018 tipo 3: 200 eventos 0
+cfl core 2019 tipo 2: 200 eventos 0
+cfl core 2019 tipo 3: 200 eventos 0
+cfl core 2020 tipo 2: 200 eventos 0
+cfl core 2020 tipo 3: 200 eventos 0
+cfl core 2021 tipo 2: 200 eventos 65 | ev 401354121 odds 0 | ev 401388950 odds 0
+cfl core 2021 tipo 3: 200 eventos 5
+cfl core 2022 tipo 2: 200 eventos 81 | ev 401402930 odds 0 | ev 401402970 odds 11 [Caesars Sportsbook: ou 48.0 sp -5.0 over -110.0 under -110.0 open null close null] [Caesars Sportsbook (Colorado): ou 48.0 sp -5.0 over -110.0 under -110.0 open null close null] [Caesars Sportsbook (New Jersey): ou 48.0 sp -5.0 over -110.0 under -110.0 open null close null]
+cfl core 2022 tipo 3: 200 eventos 5
+cfl core 2023 tipo 2: 200 eventos 0
+cfl core 2023 tipo 3: 200 eventos 0
+cfl core 2024 tipo 2: 200 eventos 0
+cfl core 2024 tipo 3: 200 eventos 0
+cfl core 2025 tipo 2: 200 eventos 0
+cfl core 2025 tipo 3: 200 eventos 0
+cfl core 2026 tipo 2: 200 eventos 0
+cfl core 2026 tipo 3: 200 eventos 0
+cfl scoreboard s/football/cfl/scoreboard?dates=20190914 200 0
+cfl scoreboard oreboard?dates=2019&seasontype=2&week=14 200 0
+cfl scoreboard eboard?dates=20190901-20190930&limit=200 400 b'\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff\xaaVJ\xceOIU\xb2210\xd0Q\xcaM-.NL\x07\xf2\x94\xdc\x123sRS\x14J\xf2\x15\xd2SK\x14R\xcbR\xf3J\x8a\x15R\xf3R\n\xf23\xf3J\xf4\x94j\x01\x00\x00\x00\xff\xff\x03\x00\xa0,\x03\xe47\x00\x00\x00'
+cfl scoreboard s/football/cfl/scoreboard?dates=20250913 200 0
+rugby 270559 293173 proveedor Bet 365 claves teamOdds (16): ['preMatchDoubleResultAwayAway', 'preMatchDoubleResultAwayHome', 'preMatchDoubleResultAwayTie', 'preMatchDoubleResultHomeAway', 'preMatchDoubleResultHomeHome', 'preMatchDoubleResultHomeTie', 'preMatchDoubleResultTieAway', 'preMatchDoubleResultTieHome', 'preMatchDoubleResultTieTie', 'preMatchMatchResultAway', 'preMatchMatchResultHome', 'preMatchMatchResultTie', 'preMatchToScoreFirstTryAway', 'preMatchToScoreFirstTryHome', 'preMatchToScoreLastAway', 'preMatchToScoreLastHome']
+    otras claves item: ['$ref', 'bettingOdds', 'moneylineWinner', 'provider', 'spreadWinner']
+rugby 180659 294258 proveedor Bet 365 claves teamOdds (19): ['liveMatchResultHandicapAway', 'liveMatchResultHandicapHome', 'liveMatchResultHandicapTie', 'preMatchDoubleResultAwayAway', 'preMatchDoubleResultAwayHome', 'preMatchDoubleResultAwayTie', 'preMatchDoubleResultHomeAway', 'preMatchDoubleResultHomeHome', 'preMatchDoubleResultHomeTie', 'preMatchDoubleResultTieAway', 'preMatchDoubleResultTieHome', 'preMatchDoubleResultTieTie', 'preMatchMatchResultAway', 'preMatchMatchResultHome', 'preMatchMatchResultTie', 'preMatchToScoreFirstTryAway', 'preMatchToScoreFirstTryHome', 'preMatchToScoreLastAway', 'preMatchToScoreLastHome']
+    otras claves item: ['$ref', 'bettingOdds', 'moneylineWinner', 'provider', 'spreadWinner']
+rugby 180659 596214 proveedor Bet 365 claves teamOdds (28): ['liveFullTimeResultAway', 'liveFullTimeResultDraw', 'liveFullTimeResultHome', 'liveMatchResultHandicapAway', 'liveMatchResultHandicapHome', 'liveTeamTotalAwayOver', 'liveTeamTotalAwayUnder', 'liveTeamTotalHomeOver', 'liveTeamTotalHomeUnder', 'liveTotalPointsBetween', 'liveTotalPointsOver', 'liveTotalPointsUnder', 'preMatchDoubleResultAwayAway', 'preMatchDoubleResultAwayHome', 'preMatchDoubleResultAwayTie', 'preMatchDoubleResultHomeAway', 'preMatchDoubleResultHomeHome', 'preMatchDoubleResultHomeTie', 'preMatchDoubleResultTieAway', 'preMatchDoubleResultTieHome', 'preMatchDoubleResultTieTie', 'preMatchMatchResultAway', 'preMatchMatchResultHome', 'preMatchMatchResultTie', 'preMatchToScoreFirstTryAway', 'preMatchToScoreFirstTryHome', 'preMatchToScoreLastAway', 'preMatchToScoreLastHome']
+     liveTeamTotalAwayOver {"oddId": "277932924", "value": "10/11", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277932924~10/11&bet=1"}
+     liveTeamTotalAwayUnder {"oddId": "277932926", "value": "10/11", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277932926~10/11&bet=1"}
+     liveTeamTotalHomeOver {"oddId": "277932911", "value": "10/11", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277932911~10/11&bet=1"}
+     liveTeamTotalHomeUnder {"oddId": "277932913", "value": "10/11", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277932913~10/11&bet=1"}
+     liveTotalPointsBetween {"oddId": "277933100", "value": "9/1", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277933100~9/1&bet=1"}
+     liveTotalPointsOver {"oddId": "277933086", "value": "11/10", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277933086~11/10&bet=1"}
+     liveTotalPointsUnder {"oddId": "277933104", "value": "20/21", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&bs=134259087-277933104~20/21&bet=1"}
+    otras claves item: ['$ref', 'bettingOdds', 'moneylineWinner', 'provider', 'spreadWinner']
+rugby 267979 595770 proveedor Bet 365 claves teamOdds (0): []
+    otras claves item: ['$ref', 'bettingOdds', 'moneylineWinner', 'provider', 'spreadWinner']
+rugby 267979 2012: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2013: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2014: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2015: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2016: eventos 134 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2017: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2018: eventos 135 muestra con cuotas 1/6, con total 0/6
+rugby 267979 2019: eventos 143 muestra con cuotas 2/6, con total 1/6
+rugby 267979 2020: eventos 78 muestra con cuotas 3/6, con total 3/6
+rugby 267979 2021: eventos 163 muestra con cuotas 4/6, con total 4/6
+rugby 267979 2022: eventos 156 muestra con cuotas 2/6, con total 1/6
+rugby 267979 2023: eventos 120 muestra con cuotas 2/6, con total 2/6
+rugby 267979 2024: eventos 93 muestra con cuotas 1/6, con total 1/6
+rugby 267979 2025: eventos 93 muestra con cuotas 0/6, con total 0/6
+rugby 267979 2026: eventos 93 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2012: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2013: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2014: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2015: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2016: eventos 186 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2017: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2018: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2019: eventos 187 muestra con cuotas 3/6, con total 2/6
+rugby 270559 2020: eventos 161 muestra con cuotas 3/6, con total 2/6
+rugby 270559 2021: eventos 184 muestra con cuotas 1/6, con total 1/6
+rugby 270559 2022: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2023: eventos 187 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2024: eventos 204 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2025: eventos 190 muestra con cuotas 0/6, con total 0/6
+rugby 270559 2026: eventos 194 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2012: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2013: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2014: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2015: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2016: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2017: eventos 135 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2018: eventos 153 muestra con cuotas 1/6, con total 0/6
+rugby 270557 2019: eventos 155 muestra con cuotas 6/6, con total 4/6
+rugby 270557 2020: eventos 140 muestra con cuotas 3/6, con total 3/6
+rugby 270557 2021: eventos 102 muestra con cuotas 2/6, con total 2/6
+rugby 270557 2022: eventos 150 muestra con cuotas 5/6, con total 4/6
+rugby 270557 2023: eventos 150 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2024: eventos 136 muestra con cuotas 1/6, con total 0/6
+rugby 270557 2025: eventos 144 muestra con cuotas 0/6, con total 0/6
+rugby 270557 2026: eventos 144 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2012: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2013: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2014: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2015: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2016: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2017: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2018: eventos 15 muestra con cuotas 6/6, con total 0/6
+rugby 180659 2019: eventos 15 muestra con cuotas 6/6, con total 0/6
+rugby 180659 2020: eventos 11 muestra con cuotas 6/6, con total 6/6
+rugby 180659 2021: eventos 14 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2022: eventos 15 muestra con cuotas 6/6, con total 6/6
+rugby 180659 2023: eventos 15 muestra con cuotas 6/6, con total 6/6
+rugby 180659 2024: eventos 12 muestra con cuotas 5/6, con total 3/6
+rugby 180659 2025: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 180659 2026: eventos 15 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2012: eventos 79 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2013: eventos 79 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2014: eventos 79 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2015: eventos 67 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2016: eventos 66 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2017: eventos 67 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2018: eventos 67 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2019: eventos 67 muestra con cuotas 6/6, con total 4/6
+rugby 271937 2020: eventos 60 muestra con cuotas 5/6, con total 5/6
+rugby 271937 2021: eventos 61 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2022: eventos 59 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2023: eventos 62 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2024: eventos 62 muestra con cuotas 2/6, con total 2/6
+rugby 271937 2025: eventos 63 muestra con cuotas 0/6, con total 0/6
+rugby 271937 2026: eventos 61 muestra con cuotas 0/6, con total 0/6
+kalshi KXCFLTOTAL: mercados 75 eventos 15 desde 2026-10-11 hasta 2026-11-16 volumen 0
+     KXCFLTOTAL-26NOV15MTLEDM-70 | Will the teams score over 69.5 points? | Over 69.5 points scored | strike 69.5 no vol None
+     KXCFLTOTAL-26NOV15MTLEDM-63 | Will the teams score over 62.5 points? | Over 62.5 points scored | strike 62.5 yes vol None
+     KXCFLTOTAL-26NOV15MTLEDM-56 | Will the teams score over 55.5 points? | Over 55.5 points scored | strike 55.5 yes vol None
+    trades KXCFLTOTAL-26NOV15MTLEDM-70 {"cursor": "EhIKEAcmaxkzMagWiAh8cEpxE24aDAiy3unXBhDokpSAAg", "trades": [{"count_fp": "1.00", "created_time": "2026-11-16T03:13:20.336685Z", "is_block_trade": false, "no_price_dollars": "0.9900", "taker_book_side": "bid", "taker_outcome_side": "yes", "taker_side": "yes", "ticker": "KXCFLTOTAL-26NOV15MTLEDM-70", "trade_id": "07266b37-d721-ae77-b071-e566ae55de61", "yes_price_dollars": "0.0100"}, {"count_fp": "1.00", "created_time": "2026-11-16T03:13:20.336685Z", "is_block_trade": false, "no_price_dollars": "0.9900", "taker_book_side": "bid", "taker_outcome_side": "yes", "taker_side": "yes", "ticker": "KXCFLTOTAL-26NOV15MTLEDM-70", "trade_id": "07266b35-2c31-a1ce-a9bd-e3249456f41b", "yes_price_dollars": "0.0100"}, {"count_fp": "125.00", "created_time": "2026-11-16T03:13:20.336685Z", "is_block_
+kalshi KXCFLGAME: mercados 30 eventos 15 desde 2026-10-11 hasta 2026-11-16 volumen 0
+     KXCFLGAME-26NOV15MTLEDM-MTL | Montreal Alouettes wins | Montreal Alouettes | strike None no vol None
+     KXCFLGAME-26NOV15MTLEDM-EDM | Edmonton Elks wins | Edmonton Elks | strike None yes vol None
+     KXCFLGAME-26NOV07BCEDM-EDM | Edmonton Elks wins | Edmonton Elks | strike None yes vol None
+kalshi KXCFLSPREAD: mercados 152 eventos 15 desde 2026-10-11 hasta 2026-11-16 volumen 0
+     KXCFLSPREAD-26NOV15MTLEDM-MTL8 | Montreal Alouettes wins by over 7.5 points? | Montreal Alouettes wins by over 7.5 points | strike 7.5 no vol None
+     KXCFLSPREAD-26NOV15MTLEDM-MTL7 | Montreal Alouettes wins by over 6.5 points? | Montreal Alouettes wins by over 6.5 points | strike 6.5 no vol None
+     KXCFLSPREAD-26NOV15MTLEDM-MTL4 | Montreal Alouettes wins by over 3.5 points? | Montreal Alouettes wins by over 3.5 points | strike 3.5 no vol None
+kalshi KXPREMMATCH: mercados 44 eventos 22 desde 2026-10-11 hasta 2027-01-03 volumen 0
+     KXPREMMATCH-26DEC201000HARBRI-HAR | Harlequin FC wins | Harlequin FC | strike None  vol None
+     KXPREMMATCH-26DEC201000HARBRI-BRI | Bristol Bears wins | Bristol Bears | strike None  vol None
+     KXPREMMATCH-26DEC191230EXENOR-NOR | Northampton Saints wins | Northampton Saints | strike None  vol None
+kalshi KXRUGBYGPREMMATCH: mercados 0 eventos 0 desde  hasta  volumen 0
+kalshi KXURCMATCH: mercados 64 eventos 32 desde 2026-10-23 hasta 2027-01-02 volumen 0
+     KXURCMATCH-26DEC191445EDICON-EDI | Edinburgh Rugby wins | Edinburgh Rugby | strike None  vol None
+     KXURCMATCH-26DEC191445EDICON-CON | Connacht Rugby wins | Connacht Rugby | strike None  vol None
+     KXURCMATCH-26DEC191230GLALEI-LEI | Leinster wins | Leinster | strike None  vol None
+kalshi KXFRA14MATCH: mercados 46 eventos 23 desde 2026-11-08 hasta 2027-01-03 volumen 0
+     KXFRA14MATCH-26DEC201505SECUNI-UNI | Union Bordeaux Begles wins | Union Bordeaux Begles | strike None  vol None
+     KXFRA14MATCH-26DEC201505SECUNI-SEC | Section Paloise wins | Section Paloise | strike None  vol None
+     KXFRA14MATCH-26DEC191500STOSFP-STO | Stade Toulousain wins | Stade Toulousain | strike None  vol None
+kalshi KXSIXNATIONSMATCH: mercados 0 eventos 0 desde  hasta  volumen 0
+kalshi KXEPCRMATCH: mercados 24 eventos 12 desde 2026-12-11 hasta 2026-12-13 volumen 0
+     KXEPCRMATCH-26DEC121500BATCAR-CAR | Cardiff Rugby wins | Cardiff Rugby | strike None no vol None
+     KXEPCRMATCH-26DEC121500BATCAR-BAT | Bath Rugby wins | Bath Rugby | strike None yes vol None
+     KXEPCRMATCH-26DEC121015BULMON-MON | Montpellier Herault Rugby wins | Montpellier Herault Rugby | strike None no vol None
+kalshi KXRUGBYESLMATCH: mercados 0 eventos 0 desde  hasta  volumen 0
+poly cfl eventos 0 mercados O/U 0 fechas  … 
+poly tag rugby: eventos 0 mercados O/U 0
+poly tag super-league: eventos 0 mercados O/U 0
+smarkets Uson Nevers vs Provence Rugby | ['Full-time result', 'Winner (including overtime)', 'Half-time winner', 'Half-time draw no bet', 'Uson Nevers +6.5 / Provence Rugby -6.5', 'First Half Uson Nevers +3.5 / Provence Rugby -3.5']
+smarkets Stade Aurillacois vs RC Narbonne | ['Full-time result', 'Winner (including overtime)', 'Half-time winner', 'Half-time draw no bet', 'Stade Aurillacois -27.5 / RC Narbonne +27.5', 'First Half Stade Aurillacois -12.5 / RC Narbonne +12.5']
+smarkets US Montalbanaise vs Nissa Rugby | ['Full-time result', 'Winner (including overtime)', 'Half-time winner', 'Half-time draw no bet', 'US Montalbanaise -17.5 / Nissa Rugby +17.5', 'First Half US Montalbanaise -7.5 / Nissa Rugby +7.5']
+smarkets US Oyonnax vs Colomiers Rugby | ['Full-time result', 'Winner (including overtime)', 'Half-time winner', 'Half-time draw no bet', 'US Oyonnax -19.5 / Colomiers Rugby +19.5', 'First Half US Oyonnax -8.5 / Colomiers Rugby +8.5']
