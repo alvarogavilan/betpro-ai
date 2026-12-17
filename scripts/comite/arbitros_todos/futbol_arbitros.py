@@ -23,7 +23,7 @@ for f in sorted(glob.glob(os.path.join(DIR, '*.csv'))):
     except Exception:
         continue
     if 'Referee' not in d.columns or 'FTHG' not in d.columns: continue
-    d['liga'] = liga; d['ts'] = temp
+    d = d.assign(liga=liga, ts=temp)
     L.append(d)
 D = pd.concat(L, ignore_index=True)
 D = D[D.FTHG.notna() & D.FTAG.notna() & D.Referee.notna() & (D.Referee.astype(str).str.strip() != '')].copy()
@@ -122,7 +122,29 @@ for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
             C.var(f'F2 Árbitro → hándicap asiático ({mn}, {sn})', f'top {int(q * 100)}% → local', ahh, base & (sc >= 1 - q), et)
             C.var(f'F2 Árbitro → hándicap asiático ({mn}, {sn})', f'bottom {int(q * 100)}% → visitante', aha, base & (sc <= q), et)
 C.resumen()
-# contraste a Pinnacle cierre de las 6 mejores por z a ciegas (informativo)
-print('\nContraste con precio de Pinnacle al cierre (solo 2019-27, informativo):')
-for r in sorted(C.R, key=lambda r: -r['ci'][2])[:6]:
-    print(f"   [{r['fam']}] {r['var']}")
+
+# --- 2.ª pasada: historia larga 2005-27. Antes de 2019-20 football-data no trae Bet365 más/menos: se usa la cuota MEDIA del
+# mercado (BbAv>2,5, una cuota que daba una casa típica; más baja que la mejor) y para el AH la media BbAvAHH/BbAvAHA.
+print('\n' + '=' * 100 + '\nSEGUNDA PASADA 2005-27: Bet365 desde 2019-20; antes cuota media del mercado (BbAv)')
+o2, u2 = liq_ou(D.goles.values, D.b_o.fillna(c('BbAv>2.5')).values, D.b_u.fillna(c('BbAv<2.5')).values)
+h2 = liq_ah(D.r_ah.values, D.ah_h.fillna(c('BbAvAHH')).values); a2 = liq_ah(-D.r_ah.values, D.ah_a.fillna(c('BbAvAHA')).values)
+bad2 = D.ahl.isna().values | np.isnan(h2) | np.isnan(a2); h2[bad2] = np.nan; a2[bad2] = np.nan
+ok2 = base_exp & ~np.isnan(o2) & ~np.isnan(PC['r_tar_car'])
+et2, d1, d2 = etapas(D.fecha.values, ok2)
+print(f'Evaluables {ok2.sum()} · ENTRENO < {str(d1)[:10]} ≤ ELEGIR < {str(d2)[:10]} ≤ CIEGO · control más {np.nanmean(o2[ok2]) * 100:+.1f}% menos {np.nanmean(u2[ok2]) * 100:+.1f}%')
+for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
+    print(f'   corr r_tar_{s} → goles − mercado: ' + corr_etapas(D, f'r_tar_{s}', 'r_gol', et2, ok2) + f' · r_fal_{s}: ' + corr_etapas(D, f'r_fal_{s}', 'r_gol', et2, ok2))
+C2 = Comite('Fútbol árbitros 2005-27', ex_en_ciego=True, ex_nombre='solo Bet365 real')
+B365 = D.b_o.notna().values
+for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
+    for m, mn in (('r_tar', 'tarjetas'), ('r_fal', 'faltas'), ('r_gol', 'goles−mercado')):
+        sc = PC[f'{m}_{s}']; base = ok2 & ~np.isnan(sc)
+        for q in (0.10, 0.20, 0.33):
+            C2.var(f'F1 Árbitro → más/menos 2,5 ({mn}, {sn})', f'top {int(q * 100)}% → más', o2, base & (sc >= 1 - q), et2, B365)
+            C2.var(f'F1 Árbitro → más/menos 2,5 ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', u2, base & (sc <= q), et2, B365)
+    for m, mn in (('r_hb', 'tarjetas pro-local'), ('r_ah', 'AH local')):
+        sc = PC[f'{m}_{s}']; base = ok2 & ~np.isnan(sc)
+        for q in (0.10, 0.20):
+            C2.var(f'F2 Árbitro → hándicap asiático ({mn}, {sn})', f'top {int(q * 100)}% → local', h2, base & (sc >= 1 - q), et2, B365)
+            C2.var(f'F2 Árbitro → hándicap asiático ({mn}, {sn})', f'bottom {int(q * 100)}% → visitante', a2, base & (sc <= q), et2, B365)
+C2.resumen()
