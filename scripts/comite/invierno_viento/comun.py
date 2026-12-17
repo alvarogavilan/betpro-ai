@@ -35,9 +35,9 @@ def js(url, n=4):
 VARS = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,precipitation,snowfall'
 
 
-def meteo(lat, lon, d0, d1, prev=True):
-    """ERA5 (lo que hizo), previsión archivada y previsión del día anterior (previous runs). m/s, hora UTC."""
-    base = {'latitude': lat, 'longitude': lon, 'start_date': d0, 'end_date': d1, 'wind_speed_unit': 'ms', 'timezone': 'GMT'}
+def meteo(lat, lon, d0, d1, prev=True, tz='GMT'):
+    """ERA5 (lo que hizo), previsión archivada y previsión del día anterior (previous runs). m/s; hora UTC o local (tz=auto)."""
+    base = {'latitude': lat, 'longitude': lon, 'start_date': d0, 'end_date': d1, 'wind_speed_unit': 'ms', 'timezone': tz}
     out = {'era5': js('https://archive-api.open-meteo.com/v1/archive?' + urllib.parse.urlencode(dict(base, hourly=VARS)))}
     if d0 >= '2022-01-01':
         out['hf'] = js('https://historical-forecast-api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode(dict(base, hourly=VARS)))

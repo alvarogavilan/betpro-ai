@@ -76,6 +76,24 @@ def fecha(t):
     return datetime.strptime(m.group(1).title(), '%d %b %Y').date().isoformat(), m.group(2)
 
 
+def asegurar_meteo(d, t, cache):
+    f = os.path.join(d, 'meteo.json.gz')
+    if os.path.exists(f):
+        try:
+            if (json.load(gzip.open(f)).get('era5') or {}).get('timezone') not in (None, 'GMT'):
+                return
+        except Exception:
+            pass
+    dia, hora = fecha(t)
+    g = sede(t, cache)
+    if not (dia and g):
+        print('sin fecha/sede', d, dia, g); return
+    d1 = (datetime.fromisoformat(dia) + timedelta(days=1)).isoformat()[:10]
+    m = meteo(g['lat'], g['lon'], dia, d1, tz='auto')  # hora local, como los PDF
+    m['geo'] = g
+    json.dump(m, gzip.open(f, 'wt'))
+
+
 def main(DIR, extra):
     B = os.path.join(DIR, 'biat'); os.makedirs(os.path.join(B, 'meteo'), exist_ok=True)
     geo_f = os.path.join(B, 'geo.json'); cache = json.load(open(geo_f)) if os.path.exists(geo_f) else {}
@@ -95,7 +113,7 @@ def main(DIR, extra):
                     ruta = f'{s}/BT/{nivel}/{ev}/{raza}'
                     d = os.path.join(B, 'pdf', ruta)
                     if os.path.exists(os.path.join(d, 'C73B.txt')):
-                        hay = True; continue
+                        hay = True; asegurar_meteo(d, open(os.path.join(d, 'C73B.txt')).read(), cache); continue
                     if ruta in vacias and s != '2627':
                         continue
                     t = doc(ruta, 'C73B')
@@ -108,15 +126,7 @@ def main(DIR, extra):
                         if x:
                             open(os.path.join(d, c + '.txt'), 'w').write(x)
                     n += 1
-                    dia, hora = fecha(t)
-                    g = sede(t, cache)
-                    if dia and g:
-                        d1 = (datetime.fromisoformat(dia) + timedelta(days=1)).isoformat()[:10]
-                        m = meteo(g['lat'], g['lon'], dia, d1)
-                        m['geo'] = g
-                        json.dump(m, gzip.open(os.path.join(d, 'meteo.json.gz'), 'wt'))
-                    else:
-                        print('sin fecha/sede', ruta, dia, g)
+                    asegurar_meteo(d, t, cache)
                 fallos_seguidos = 0 if hay else fallos_seguidos + 1
                 if fallos_seguidos >= 4 and ev.startswith('CP'):
                     # pasada la última prueba de la temporada: saltar a CH01/OG01
