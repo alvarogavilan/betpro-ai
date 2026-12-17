@@ -1,0 +1,10 @@
+ESPN calendario (Champions+previas) 2005-2019
+   ida 0-0              n   84 empate a 90 0.202
+   ida empate no 0-0    n  127 empate a 90 0.244
+   |d|=1                n  289 empate a 90 0.246
+   |d|>=2               n  282 empate a 90 0.206
+ESPN eliminatorias 2017-2019 (todas, sin precio)
+   ida 0-0              n   96 empate a 90 0.240
+   ida empate no 0-0    n  137 empate a 90 0.285
+   |d|=1                n  287 empate a 90 0.272
+   |d|>=2               n  279 empate a 90 0.201
