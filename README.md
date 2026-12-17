@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 02:34 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 02:45 UTC.
 
 ## Balance
 
@@ -19,7 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-17 | directo_lab | CD Marathon – CD Olimpia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Atlético Bucaramanga – Independiente Santa Fe | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Atlético Bucaramanga – Independiente Santa Fe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Atlético Bucaramanga – Independiente Santa Fe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-16 | directo_lab | Napoli – Fiorentina | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-16 | directo_lab | Sant Andreu – Valencia | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-16 | directo_lab | Servette – Paris FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
