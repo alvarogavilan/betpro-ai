@@ -23,7 +23,7 @@ from comun import D, http, hc, mes
 
 CAT, HECHOS, DIR = sys.argv[1], sys.argv[2], sys.argv[3]
 MUESTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '320'))
+T0 = time.time(); LIMITE = T0 + 60 * min(float(os.environ.get('MINUTOS', '140')), 160)   # tope duro: siempre queda tiempo para subir
 HILOS = int(os.environ.get('HILOS', '12'))
 os.makedirs(DIR, exist_ok=True); os.makedirs(os.path.join(DIR, 'tmp'), exist_ok=True)
 
