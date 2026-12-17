@@ -1,0 +1,56 @@
+name: Invierno · viento en biatlón y saltos (histórico, comité y registro en papel)
+# Biatlón (viento en el campo de tiro según la hora de salida) y saltos (compensación de viento de la FIS). Código:
+# scripts/comite/invierno_viento/ · datos: rama invierno-viento-datos. El registro solo apunta en papel: no avisa ni apuesta.
+# orden: registro (por defecto) | sonda | biatlon | saltos | comite_* ; un solo job a la vez; rama: de dónde se toma el código (por defecto main).
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'registro | sonda | biatlon | saltos | comite_biatlon | comite_saltos'
+        default: 'registro'
+      rama:
+        description: 'rama del código'
+        default: 'main'
+      extra:
+        description: 'argumento extra'
+        default: ''
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: invierno-viento
+  cancel-in-progress: false
+jobs:
+  inv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rama || 'main' }}
+          sparse-checkout: scripts/comite/invierno_viento
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos (invierno-viento-datos)
+        run: |
+          git clone -q --depth 1 --branch invierno-viento-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b invierno-viento-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
+          cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
+      - name: Ejecutar (guarda en la rama de datos cada 15 min)
+        run: |
+          guardar() { ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "inv ${{ inputs.orden || 'registro' }} parcial $(date -u +%F_%H%M)") && \
+            for i in 1 2 3; do git push -q origin HEAD:invierno-viento-datos && break; git pull -q --rebase origin invierno-viento-datos || true; sleep 5; done ) || true; }
+          ( while sleep 900; do guardar; done ) &
+          SAVER=$!
+          python3 -I code/scripts/comite/invierno_viento/inv.py "${{ inputs.orden || 'registro' }}" datos "${{ inputs.extra }}"
+          kill $SAVER || true
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "inv ${{ inputs.orden || 'registro' }} $(date -u +%F_%H%M)" && \
+            for i in 1 2 3; do git push -q origin HEAD:invierno-viento-datos && break; git pull -q --rebase origin invierno-viento-datos || true; sleep 5; done)) && echo ok
