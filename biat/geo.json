@@ -125,5 +125,22 @@
 "lon": -115.38,
 "src": "tabla",
 "k": "CANMORE"
-}
+},
+"MARTELL-VAL MARTELLO | BIATHLON CENTER MARTELL": {
+"lat": 46.53,
+"lon": 10.72,
+"src": "tabla",
+"k": "MARTELL"
+},
+"27 NOV - 4 DEC 2022 | ": null,
+"5 - 11 DEC 2022 | ": null,
+"12 - 18 DEC 2022 | ": null,
+"2 - 8 JAN 2023 | ": null,
+"16 - 22 JAN 2023 | ": null,
+"27 FEB - 5 MAR 2023 | ": null,
+"26 NOV - 4 DEC 2022 | ": null,
+"9 - 15 JAN 2023 | ": null,
+"30 JAN - 4 FEB 2023 | ": null,
+"20 - 26 FEB 2023 | ": null,
+"27 FEB - 4 MAR 2023 | ": null
 }

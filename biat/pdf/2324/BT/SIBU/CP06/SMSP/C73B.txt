@@ -1,0 +1,142 @@
+                                                IBU CUP BIATHLON
+                                               ARBER
+                                               29 JAN - 3 FEB 2024
+
+                                                             MEN 10km SPRINT
+                             ARBER HOHENZOLLERN SKISTADION \ THU 1 FEB 2024 \ START TIME: 14:30 \ END TIME: 15:52
+                                                                   RESULTS
+   Rank Bib Name                                   Nat                 P     S                 T       Result       Behind    IC       NC
+
+      1 37 ULDAL Martin                            NOR                 0     0                 0      25:59.4           0.0   90      160
+      2 19 BOTN Johan-Olav                         NOR                 0     2                 2      26:48.2        +48.8    75      154
+      3 43 FREY Isak                               NOR                 1     1                 2      27:04.8       +1:05.4   60      148
+      4 14 OEVERBY Mats                            NOR                 0     1                 1      27:19.9       +1:20.5   50
+      5 50 NEVLAND Martin                          NOR                 2     1                 3      27:39.9       +1:40.5   45
+      6 2 SOERUM Vebjoern                          NOR                 0     2                 2      27:45.7       +1:46.3   40
+      7 38 BETEMPS Nicolo'                         ITA                 0     0                 0      27:46.1       +1:46.7   36      136
+      8 31 RIETHMUELLER Danilo                     GER                 0     2                 2      27:48.4       +1:49.0   34      134
+      9 26 NYKVIST Emil                            SWE                 0     0                 0      27:57.0       +1:57.6   32      132
+     10 3 ZOBEL David                              GER                 1     0                 1      28:14.1       +2:14.7   31      131
+     11 35 CAPPELLARI Daniele                      ITA                 1     0                 1      28:16.8       +2:17.4   30      130
+     12 52 ROMANIN Nicola                          ITA                 2     0                 2      28:19.0       +2:19.6   29      129
+     13 24 LEVET Damien                            FRA                 1     0                 1      28:19.2       +2:19.8   28      128
+     14 8 GUIGONNAT Antonin                        FRA                 1     2                 3      28:19.4       +2:20.0   27      127
+     15 59 KARLIK Mikulas                          CZE                 0     2                 2      28:23.0       +2:23.6   26      126
+     16 73 LEJEUNE Valentin                        FRA                 2     0                 2      28:24.3       +2:24.9   25      125
+     17 89 ZINGERLE David                          ITA                 1     1                 2      28:25.4       +2:26.0   24
+     18 62 KESPER Linus                            GER                 1     0                 1      28:26.5       +2:27.1   23      123
+     19 32 MUKHIN Alexandr                         KAZ                 0     2                 2      28:33.0       +2:33.6   22      122
+     20 45 CONNELLY Zachary                        CAN                 1     0                 1      28:33.1       +2:33.7   21      121
+     21 28 IVARSSON Anton                          SWE                 0     0                 0      28:36.0       +2:36.6   20      120
+     22 4 CERVENKA Vaclav                          USA                 0     1                 1      28:41.3       +2:41.9   19      119
+     22 15 TYSHCHENKO Artem                        UKR                 1     0                 1      28:41.3       +2:41.9   19      119
+     24 39 MUEHLBACHER Fredrik                     AUT                 1     3                 4      28:45.3       +2:45.9   17      117
+     25 22 SEPPALA Tero                            FIN                 1     2                 3      28:55.1       +2:55.7   16      116
+     26 80 PIRCHER Christoph                       ITA                 2     0                 2      28:57.0       +2:57.6   15
+     27 53 CLAUDE Emilien                          FRA                 1     1                 2      29:00.2       +3:00.8   14
+     28 97 MAHON Sebastien                         FRA                 2     1                 3      29:03.0       +3:03.6   13
+     29 10 TSYMBAL Bogdan                          UKR                 0     1                 1      29:06.9       +3:07.5   12      112
+     30 60 DANUSER Dajan                           SUI                 1     1                 2      29:07.4       +3:08.0   11      111
+     31 18 DU PASQUIER Arnaud                      SUI                 0     2                 2      29:08.6       +3:09.2   10      110
+     32 41 TKALENKO Ruslan                         UKR                 1     2                 3      29:12.5       +3:13.1    9      109
+     33 1 JAKOB Patrick                            AUT                 0     3                 3      29:14.0       +3:14.6    8      108
+     34 16 BEAUVAIS Cesar                          BEL                 0     1                 1      29:16.2       +3:16.8    7      107
+     35 55 KAISER Simon                            GER                 3     1                 4      29:17.3       +3:17.9    6
+     36 5 PUCHIANU Cornel                          ROU                 0     1                 1      29:28.2       +3:28.8    5      105
+     37 48 MUSTONEN Joni                           FIN                 1     3                 4      29:38.7       +3:39.3    4      104
+     38 71 LANGEGGER Christian                     AUT                 0     3                 3      29:39.9       +3:40.5    3      103
+     39 23 TACHIZAKI Mikito                        JPN                 1     2                 3      29:40.0       +3:40.6    2      102
+     40 17 FRATZSCHER Lucas                        GER                 3     2                 5      29:44.0       +3:44.6    1
+     41 33 VACLAVIK Adam                           CZE                 3     1                 4      29:46.0       +3:46.6           100
+     42 51 KIREYEV Vladislav                       KAZ                 2     1                 3      29:46.1       +3:46.7            99
+     43 85 KREUZER Yannik                          SUI                 1     1                 2      29:47.2       +3:47.8            98
+
+BTHM10KMSP------------FNL-000100-- C73B v1.0             REPORT CREATED THU 1 FEB 2024 16:10                                       PAGE 1/3
+                                                IBU CUP BIATHLON
+                                               ARBER
+                                               29 JAN - 3 FEB 2024
+
+                                                             MEN 10km SPRINT
+                             ARBER HOHENZOLLERN SKISTADION \ THU 1 FEB 2024 \ START TIME: 14:30 \ END TIME: 15:52
+                                                                   RESULTS
+   Rank Bib Name                                   Nat                 P     S                 T       Result       Behind    IC       NC
+
+     44 92 PROSSER Maximilian                      AUT                 2     1                 3      29:48.6       +3:49.2
+     45 46 STEFANSSON Malte                        SWE                 2     2                 4      29:50.6       +3:51.2             96
+     46 21 GUIRAUD POILLOT Theo                    FRA                 4     1                 5      29:51.2       +3:51.8
+     47 42 STALDER Gion                            SUI                 0     3                 3      30:03.3       +4:03.9
+     48 67 HRUSHCHAK Dmytrii                       UKR                 1     2                 3      30:08.2       +4:08.8
+     49 69 MUKKALA Jonni                           FIN                 1     3                 4      30:08.3       +4:08.9             92
+     50 87 SJOKVIST Henning                        SWE                 2     0                 2      30:13.8       +4:14.4
+     51 40 JAKIELA Tomasz                          POL                 1     0                 1      30:15.3       +4:15.9             90
+     52 47 OJIMA Kiyomasa                          JPN                 2     2                 4      30:16.2       +4:16.8             89
+     53 11 PLETZ Logan                             CAN                 2     2                 4      30:17.0       +4:17.6             88
+     54 84 AKIMOV Nikita                           KAZ                 0     0                 0      30:17.1       +4:17.7             87
+     55 93 COOPER Travis                           USA                 1     2                 3      30:18.4       +4:19.0             86
+     56 49 PETITJACQUES Julien                     BEL                 0     2                 2      30:20.9       +4:21.5             85
+     57 20 VASILEV Konstantin                      BUL                 0     1                 1      30:21.5       +4:22.1             84
+     58 64 SKORUSA Wojciech                        POL                 1     1                 2      30:25.7       +4:26.3             83
+     59 27 BOVISI Sandro                           SUI                 3     2                 5      30:26.9       +4:27.5
+     60 7 OBERHAUSER Magnus                        AUT                 1     0                 1      30:33.3       +4:33.9
+     61 95 DYUSSENOV Asset                         KAZ                 2     1                 3      30:33.8       +4:34.4
+     62 94 BOROVYK Roman                           UKR                 1     2                 3      30:44.9       +4:45.5
+     63 57 LODL Darius                             GER                 5     0                 5      30:52.0       +4:52.6
+     64 68 YAMAMOTO Masaharu                       JPN                 3     3                 6      31:06.2       +5:06.8             77
+     65 61 DINDA Darius                            LTU                 1     1                 2      31:08.1       +5:08.7             76
+     66 54 FLORE Raul                              ROU                 1     3                 4      31:10.4       +5:11.0             75
+     67 12 BRYN Patryk                             POL                 1     3                 4      31:12.7       +5:13.3             74
+     68 6 FAUNER Daniele                           ITA                 4     3                 7      31:14.3       +5:14.9
+     69 65 KEHVA Mark-Markos                       EST                 1     0                 1      31:15.7       +5:16.3             72
+     70 82 BROWN Luke                              USA                 2     3                 5      31:17.8       +5:18.4             71
+     71 56 BANYS Linas                             LTU                 0     2                 2      31:21.9       +5:22.5             70
+     72 96 CIGAK Nikita                            LTU                 2     1                 3      31:25.6       +5:26.2             69
+     73 44 PIQUERAS GARCIA Roberto                 ESP                 1     1                 2      31:26.7       +5:27.3             68
+     74 58 BURKHART Nikolas                        USA                 1     4                 5      31:36.7       +5:37.3
+     75 25 USOV Mihail                             MDA                 0     0                 0      31:42.5       +5:43.1             66
+     76 30 ANGELIS Apostolos                       GRE                 2     1                 3      31:48.4       +5:49.0             65
+     77 77 BRANDT Oskar                            SWE                 2     2                 4      32:01.1       +6:01.7
+     78 72 KANG Yoonjae                            KOR                 3     1                 4      32:04.4       +6:05.0             63
+     79 75 BORGLUM Haldan                          CAN                 2     2                 4      32:06.4       +6:07.0             62
+     80 34 TERENTJEV Stepan                        LTU                 0     2                 2      32:30.2       +6:30.8
+     81 36 ZASHEV Vasil                            BUL                 1     3                 4      32:33.9       +6:34.5             59
+     82 90 ROSBO Joachim Weel                      DEN                 2     0                 2      32:34.2       +6:34.8             57
+     83 98 STRUM Matthew                           CAN                 4     2                 6      32:40.2       +6:40.8
+     84 9 SCHIELLERUP Rasmus                       DEN                 2     4                 6      32:59.5       +7:00.1             53
+     85 13 NEVEROV Yaroslav                        EST                 4     2                 6      33:06.5       +7:07.1             51
+     86 83 TSOUREKAS Nikolaos                      GRE                 3     1                 4      33:08.0       +7:08.6             49
+
+BTHM10KMSP------------FNL-000100-- C73B v1.0             REPORT CREATED THU 1 FEB 2024 16:10                                       PAGE 2/3
+                                                       IBU CUP BIATHLON
+                                                   ARBER
+                                                  29 JAN - 3 FEB 2024
+
+                                                                   MEN 10km SPRINT
+                             ARBER HOHENZOLLERN SKISTADION \ THU 1 FEB 2024 \ START TIME: 14:30 \ END TIME: 15:52
+                                                                         RESULTS
+   Rank Bib Name                                         Nat                 P       S               T    Result            Behind   IC       NC
+
+     87 88 DANADZHIEV Tsvetan                            BUL                 2       1               3   33:15.2          +7:15.8              47
+     88 76 ROSBO Jacob Weel                              DEN                 4       3               7   33:16.1          +7:16.7              45
+     89 78 GIMENEZ Javier                                ARG                 0       3               3   33:21.1          +7:21.7              43
+     90 66 KARABADZHAKOV Valentin                        BUL                 2       2               4   33:27.7          +7:28.3
+     91 74 MARTAN Matyas                                 CZE                 3       1               4   33:57.7          +7:58.3              39
+     92 70 SANZ CALLEJA Guzman                           ESP                 1       2               3   34:21.0          +8:21.6              37
+     93 91 GASTIS Athanasios                             GRE                 1       2               3   34:40.6          +8:41.2              35
+     94 81 SANTOS Victor                                 BRA                 2       2               4   38:03.5         +12:04.1              33
+     95 86 CONCEICAO SILVA Thiago                        BRA                 1       2               3   38:20.9         +12:21.5              31
+     96 63 ANTONIO FIGUEROA Raul                         MEX                 4       3               7   50:35.4         +24:36.0              29
+
+
+Did not finish
+          79 USOV Andrei                                 MDA                5
+
+Did not start
+          29 WEBB Marcus Bolin                           GBR
+
+
+
+
+LEGEND
+NC Nations Cup                           P     Prone                             S       Standing          T       Total penalties
+BTHM10KMSP------------FNL-000100-- C73B v1.0                   REPORT CREATED THU 1 FEB 2024 16:10                                        PAGE 3/3
+

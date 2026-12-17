@@ -1,0 +1,87 @@
+                                                           CANMORE
+                                                          20 - 26 FEB 2023
+
+RESULTS                                               CANMORE NORDIC CENTRE                          START TIME:          15:00
+MEN 10KM SPRINT                                       SAT 25 FEB 2023                                END TIME:            16:14
+
+   Rank Bib Name                              Nat         P      S                    T     Result   Behind        IC       NC
+
+      1 5 HORN Philipp                        GER         0      0                    0    25:56.6       0.0   90          160
+      2 22 SOERUM Vebjoern                    NOR         0      1                    1    26:11.8    +15.2    75          154
+      3 30 BOTN Johan-Olav                    NOR         1      1                    2    26:48.6    +52.0    60          148
+      4 16 KAISER Simon                       GER         1      1                    2    26:52.7    +56.1    50          143
+      5 38 ULDAL Martin                       NOR         1      2                    3    27:01.5   +1:04.9   45          140
+      6 4 ANDERSEN Aleksander Fjeld           NOR         1      1                    2    27:06.6   +1:10.0   40
+      7 12 FRATZSCHER Lucas                   GER         1      2                    3    27:12.6   +1:16.0   36          136
+      8 15 TYSHCHENKO Artem                   UKR         0      1                    1    27:14.8   +1:18.2   34          134
+      9 3 RUNNALLS Adam                       CAN         2      1                    3    27:31.2   +1:34.6   32          132
+     10 33 ROMANIN Nicola                     ITA         0      2                    2    27:33.4   +1:36.8   31          131
+     11 9 BROUTIER Remi                       FRA         0      2                    2    27:42.0   +1:45.4   30          130
+     12 2 JAKOB Patrick                       AUT         1      2                    3    27:59.1   +2:02.5   29          129
+     13 34 SCHMUCK Dominic                    GER         1      1                    2    28:08.7   +2:12.1   28
+     14 24 HORNIG Vitezslav                   CZE         2      0                    2    28:12.6   +2:16.0   27          127
+     15 13 BRANDT Oskar                       SWE         1      1                    2    28:13.4   +2:16.8   26          126
+     16 48 TRIXL Sebastian                    AUT         0      1                    1    28:15.4   +2:18.8   25          125
+     17 25 CONNELLY Zachary                   CAN         0      2                    2    28:17.0   +2:20.4   24          124
+     18 20 DANUSER Dajan                      SUI         1      2                    3    28:17.8   +2:21.2   23          123
+     19 18 ANDERSEN Filip Fjeld               NOR         1      2                    3    28:20.3   +2:23.7   22
+     19 37 TKALENKO Ruslan                    UKR         0      2                    2    28:20.3   +2:23.7   22          122
+     21 28 STALDER Gion                       SUI         0      2                    2    28:21.6   +2:25.0   20          120
+     22 8 BRANDT Viktor                       SWE         0      1                    1    28:36.3   +2:39.7   19          119
+     23 29 OBERHAUSER Magnus                  AUT         3      0                    3    28:41.6   +2:45.0   18          118
+     24 11 FRAVI Laurin                       SUI         2      1                    3    28:44.7   +2:48.1   17          117
+     25 21 MUEHLBACHER Fredrik                AUT         3      2                    5    28:46.0   +2:49.4   16
+     26 36 HECHENBERGER Andreas               AUT         0      1                    1    28:52.0   +2:55.4   15
+     27 6 BROWN Luke                          USA         2      1                    3    28:56.1   +2:59.5   14          114
+     28 14 CAPPELLARI Daniele                 ITA         3      1                    4    29:00.1   +3:03.5   13          113
+     29 47 BOVISI Sandro                      SUI         3      0                    3    29:00.6   +3:04.0   12
+     30 32 ROMANOV Nikita                     LTU         1      1                    2    29:08.8   +3:12.2   11          111
+     31 60 HALLSTROEM Simon                   SWE         1      3                    4    29:09.1   +3:12.5   10          110
+     32 59 LESIUK Taras                       UKR         1      1                    2    29:09.7   +3:13.1    9          109
+     33 10 OEVERBY Mats                       NOR         0      1                    1    29:13.0   +3:16.4    8
+     34 27 HELDNA Robert                      EST         1      2                    3    29:25.0   +3:28.4    7          107
+     35 41 MOLINARI Michele                   ITA         2      1                    3    29:25.4   +3:28.8    6          106
+     36 26 MEUNIER Ambroise                   FRA         3      2                    5    29:28.1   +3:31.5    5          105
+     37 46 KARLIK Mikulas                     CZE         4      3                    7    29:30.2   +3:33.6    4          104
+     38 35 MACKINE Jokubas                    LTU         0      2                    2    29:40.7   +3:44.1    3          103
+     39 17 CLAUDE Emilien                     FRA         3      3                    6    29:55.7   +3:59.1    2          102
+     40 23 ARWIDSON Tobias                    SWE         2      3                    5    29:56.5   +3:59.9    1
+     41 57 BORGLUM Haldan                     CAN         1      3                    4    30:13.5   +4:16.9               100
+     42 55 SMITH Lucas                        CAN         1      2                    3    30:19.4   +4:22.8
+     43 39 WEBB Marcus Bolin                  GBR         0      1                    1    30:28.3   +4:31.7                98
+BTHM10KMSP------------FNL-000100-- 73B v1.0         REPORT CREATED SAT 25 FEB 2023 16:30                                PAGE 1/2
+                                                                   CANMORE
+                                                                  20 - 26 FEB 2023
+
+RESULTS                                                       CANMORE NORDIC CENTRE                                 START TIME:          15:00
+MEN 10KM SPRINT                                               SAT 25 FEB 2023                                       END TIME:            16:14
+
+   Rank Bib Name                                      Nat         P        S                  T     Result            Behind      IC       NC
+
+     44 44 SCHIELLERUP Rasmus                         DEN         0        2                  2    30:31.3          +4:34.7                97
+     45 19 UHA Juri                                   EST         0        1                  1    30:33.0          +4:36.4                96
+     46 7 BANYS Linas                                 LTU         0        2                  2    30:34.6          +4:38.0                95
+     47 42 NEUMANN Michal                             POL         2        2                  4    30:52.2          +4:55.6                94
+     48 1 KOCIAN Jakub                                CZE         2        1                  3    31:00.9          +5:04.3                93
+     49 51 LACY Scott                                 USA         4        1                  5    31:07.5          +5:10.9                92
+     50 31 CUNNINGHAM Timothy                         USA         2        1                  3    31:12.5          +5:15.9                91
+     51 52 TERENTJEV Stepan                           LTU         3        2                  5    31:19.4          +5:22.8
+     52 40 ROSBO Joachim Weel                         DEN         2        2                  4    31:19.9          +5:23.3                89
+     53 53 ELDEN Ryan                                 CAN         1        2                  3    31:31.8          +5:35.2
+     54 45 GYALLAI Soma                               HUN         1        2                  3    31:48.2          +5:51.6                87
+     55 43 MARTEL Troy                                CAN         3        2                  5    32:01.2          +6:04.6
+     56 50 AOLAID Marten                              EST         4        1                  5    32:47.5          +6:50.9                85
+     57 56 BRADFORD Noah                              AUS         1        2                  3    33:07.5          +7:10.9                84
+     58 54 GOMEZ MATEOS Christopher                   MEX         4        3                  7    47:01.6         +21:05.0                83
+
+Did not start
+          49 NIELSEN Eli                              USA
+          58 ROSBO Jacob Weel                         DEN
+
+
+
+
+LEGEND
+NC Nations Cup                           P    Prone                    S       Standing              T       Total penalties
+BTHM10KMSP------------FNL-000100-- 73B v1.0                 REPORT CREATED SAT 25 FEB 2023 16:30                                       PAGE 2/2
+
