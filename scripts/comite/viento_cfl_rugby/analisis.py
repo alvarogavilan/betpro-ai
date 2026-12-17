@@ -80,41 +80,98 @@ for lg in LIGAS + ['rugby_union_todo']:
 
 # ------------------------------------------------------------------ 2) mercado CFL
 print('\n' + '=' * 110 + '\n2) MERCADO CFL: «Menos» del total con precio real')
+import urllib.request
 C = P[P.liga == 'cfl'].copy()
 def clave_eq(n):
     n = (n or '').lower()
     for k, v in (('sask', 'SSK'), ('winnipeg', 'WPG'), ('hamilton', 'HAM'), ('toronto', 'TOR'), ('ottawa', 'OTT'), ('montr', 'MTL'),
-                 ('edmonton', 'EDM'), ('calgary', 'CGY'), ('b.c', 'BC'), ('bc ', 'BC'), ('british', 'BC'), ('lions', 'BC'), ('mtl', 'MTL')):
+                 ('edmonton', 'EDM'), ('calgary', 'CGY'), ('b.c', 'BC'), ('bc ', 'BC'), ('british', 'BC'), ('lions', 'BC')):
         if k in n: return v
     return None
 C['k_l'] = C.local.map(clave_eq); C['k_v'] = C.visit.map(clave_eq)
+SEDE = {'SSK': (50.4508, -104.6339, 0), 'WPG': (49.8078, -97.1433, 0), 'HAM': (43.2524, -79.8300, 0), 'TOR': (43.6332, -79.4186, 0),
+        'BC': (49.2768, -123.1120, 1), 'EDM': (53.5596, -113.4760, 0), 'CGY': (51.0703, -114.1213, 0), 'OTT': (45.3983, -75.6838, 0),
+        'MTL': (45.5100, -73.5810, 0)}
+GREY = {'2026-11-15': 'WPG', '2025-11-16': 'WPG', '2022-11-20': 'SSK'}   # sede de la Grey Cup (campo neutral)
+_cache = {}
+def tiempo(lat, lon, ko):
+    """Viento/rachas/lluvia/temp (inicio y dos horas siguientes) real (ERA5) y previsto (previsiones archivadas) de Open-Meteo."""
+    out = {}
+    for fuente, base in (('', 'https://archive-api.open-meteo.com/v1/archive'), ('_x', 'https://historical-forecast-api.open-meteo.com/v1/forecast')):
+        d = ko.strftime('%Y-%m-%d'); d1 = (ko + pd.Timedelta(days=1)).strftime('%Y-%m-%d')
+        u = f'{base}?latitude={lat}&longitude={lon}&start_date={d}&end_date={d1}&hourly=wind_speed_10m,wind_gusts_10m,precipitation,temperature_2m&wind_speed_unit=mph&timezone=GMT'
+        j = _cache.get(u)
+        if j is None:
+            try: j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client'}), timeout=60).read())
+            except Exception: j = {}
+            _cache[u] = j
+        h = j.get('hourly') or {}
+        idx = {t[:13]: i for i, t in enumerate(h.get('time', []))}
+        ii = [idx.get((ko + pd.Timedelta(hours=k)).strftime('%Y-%m-%dT%H')) for k in range(3)]
+        ii = [i for i in ii if i is not None and h['wind_speed_10m'][i] is not None]
+        if not ii: continue
+        out['viento' + fuente] = np.mean([h['wind_speed_10m'][i] for i in ii]); out['racha' + fuente] = max(h['wind_gusts_10m'][i] or 0 for i in ii)
+        out['lluvia' + fuente] = sum(h['precipitation'][i] or 0 for i in ii); out['temp' + fuente] = np.mean([h['temperature_2m'][i] for i in ii])
+    for k in ('viento', 'racha', 'lluvia', 'temp'):
+        if k + '_x' not in out and k in out: out[k + '_x'] = out[k]
+    return out
 def busca(fecha, a, b):
     m = C[(abs((C.ko - fecha).dt.total_seconds()) < 36 * 3600) & (((C.k_l == a) & (C.k_v == b)) | ((C.k_l == b) & (C.k_v == a)))]
     return m.iloc[0] if len(m) else None
-AP = []  # apuestas: fecha, origen, linea, precio_decimal_menos, gana(1/0/push), fila partidos
+def info(ko, visit, local, total=None):
+    """Datos del partido: de la tabla de partidos si está; si no, sede del local (Grey Cup: sede neutral) y tiempo de Open-Meteo."""
+    f = busca(ko, visit, local)
+    if f is not None:
+        return dict(total=f.total, techo=f.techo, esperado=f.esperado, **{k: f[k] for k in ('viento', 'racha', 'lluvia', 'temp', 'viento_x', 'racha_x', 'lluvia_x', 'temp_x')})
+    sede = SEDE.get(GREY.get(ko.strftime('%Y-%m-%d'), local))
+    if not sede: return dict(total=total, techo=np.nan, esperado=np.nan)
+    return dict(total=total, techo=sede[2], esperado=np.nan, **tiempo(sede[0], sede[1], ko))
+AP = []
 def dec_americana(o):
     o = float(o); return 1 + (o / 100 if o > 0 else 100 / -o)
-# a) ESPN 2022
+# a) ESPN 2022 (Caesars u otra casa: línea y cuota del menos)
 for r in C[pd.to_numeric(C.total_linea, errors='coerce').notna()].itertuples():
     lin = float(r.total_linea); cu = dec_americana(r.cuota_under) if str(r.cuota_under) not in ('', 'nan') else 1.909
     res = 0.5 if r.total == lin else (1 if r.total < lin else 0)
-    AP.append(dict(ko=r.ko, origen='espn_' + str(r.proveedor)[:12], linea=lin, cuota=cu, gana=res, idx=r.Index))
+    AP.append(dict(ko=r.ko, origen='espn_' + str(r.proveedor)[:12], linea=lin, cuota=cu, gana=res, eqs=(r.k_v, r.k_l),
+                   **info(r.ko, r.k_v, r.k_l)))
+# Kalshi: juegos (inicio real y total final)
+try: KM = json.load(gzip.open(f'{D}/mercado/kalshi_cfl.json.gz', 'rt'))
+except Exception: KM = []
+porev = collections.defaultdict(list)
+for m in KM:
+    if str(m.get('ticker', '')).startswith('KXCFLTOTAL'): porev[m['event_ticker']].append(m)
+JK = {}
+for ev, ms in porev.items():
+    cod = ev.split('-')[1][7:].replace('CAL', 'CGY').replace('SAS', 'SSK')
+    eqs = []
+    i = 0
+    while i < len(cod):
+        for c in ('SSK', 'WPG', 'HAM', 'TOR', 'OTT', 'MTL', 'EDM', 'CGY', 'BC'):
+            if cod.startswith(c, i): eqs.append(c); i += len(c); break
+        else: i += 1
+    occ = next((m.get('occurrence_datetime') for m in ms if m.get('occurrence_datetime')), None)
+    tot = None
+    for m in ms:
+        try: tot = float(m.get('expiration_value')); break
+        except Exception: pass
+    if len(eqs) != 2 or not occ: continue
+    ko = pd.Timestamp(occ[:19])
+    JK[(ko.strftime('%Y-%m-%d'), tuple(sorted(eqs)))] = dict(ko=ko, visit=eqs[0], local=eqs[1], total=float(tot) if tot else None, ms=ms)
+print('Kalshi: partidos CFL con escalera de total', len(JK))
 # b) Polymarket
 try: PM = json.load(gzip.open(f'{D}/mercado/poly_cfl.json.gz', 'rt'))
 except Exception: PM = []
-npm = 0
+npm = 0; ya = set()
 for m in PM:
     if m['tipo'] != 'ou' or not m.get('trades'): continue
     ini = m.get('game_start') or m.get('inicio')
     if not ini: continue
-    ko = pd.Timestamp(str(ini).replace('Z', '').replace('+00', '')[:19]).tz_localize(None)
+    ko = pd.Timestamp(str(ini).replace('Z', '').replace('+00', '').strip()[:19])
     eqs = [clave_eq(x) for x in (m['evento'] or '').split(' vs')]
     if len(eqs) < 2 or None in eqs: continue
-    fila = busca(ko, eqs[0], eqs[1])
     try: lin = float(m.get('linea') or m['pregunta'].split('O/U')[1].strip())
     except Exception: continue
-    outs = json.loads(m['outcomes']) if isinstance(m['outcomes'], str) else m['outcomes']
-    # precio del «Menos»: compra de Under a p o venta de Over a q (= Under a 1−q); ventana [ko−12 h, ko−5 min)
     t0, t1 = (ko - pd.Timedelta(hours=12)).timestamp(), (ko - pd.Timedelta(minutes=5)).timestamp()
     pr, vol = [], []
     for ts, l, p, sz in m['trades']:
@@ -122,52 +179,44 @@ for m in PM:
         pr.append(float(p)); vol.append(float(sz or 0))
     if not pr: continue
     pu = float(np.average(pr, weights=np.array(vol) + 1e-9))
-    if fila is not None: res = 0.5 if fila.total == lin else (1 if fila.total < lin else 0)
+    jk = JK.get((ko.strftime('%Y-%m-%d'), tuple(sorted(eqs))))
+    it = info(ko, eqs[0], eqs[1], jk['total'] if jk else None)
+    if it.get('total') is not None and not (isinstance(it['total'], float) and np.isnan(it['total'])):
+        res = 0.5 if it['total'] == lin else (1 if it['total'] < lin else 0)
     else:
         fin = json.loads(m['precios_finales']) if isinstance(m['precios_finales'], str) else m['precios_finales']
+        outs = json.loads(m['outcomes']) if isinstance(m['outcomes'], str) else m['outcomes']
         if not fin or not m.get('cerrado'): continue
         iu = outs.index('Under') if 'Under' in outs else 1
         res = 1 if float(fin[iu]) > 0.9 else (0 if float(fin[iu]) < 0.1 else 0.5)
-    AP.append(dict(ko=ko, origen='polymarket', linea=lin, cuota=1 / max(pu, 0.01), gana=res, idx=fila.name if fila is not None else None, eqs=eqs))
-    npm += 1
-print('apuestas Polymarket con precio real antes del inicio:', npm)
-# c) Kalshi: «No» a «más de x» con la x más cercana al 50 %, si el partido no está ya en Polymarket
-try: KM = json.load(gzip.open(f'{D}/mercado/kalshi_cfl.json.gz', 'rt'))
-except Exception: KM = []
-porev = collections.defaultdict(list)
-for m in KM:
-    if str(m.get('ticker', '')).startswith('KXCFLTOTAL'): porev[m['event_ticker']].append(m)
+    AP.append(dict(ko=ko, origen='polymarket', linea=lin, cuota=1 / max(pu, 0.01), gana=res, eqs=tuple(eqs), n_ops=len(pr), **it))
+    ya.add((ko.strftime('%Y-%m-%d'), tuple(sorted(eqs)))); npm += 1
+print('apuestas Polymarket con operaciones reales del «Menos» en las 12 h previas:', npm)
+# c) Kalshi: «No» a «más de x» con la x más cercana al 50 %, si el partido no está ya en Polymarket (comisión de tomador incluida)
 nk = 0
-ya = {(a['ko'].date(), tuple(sorted(a.get('eqs', [])))) for a in AP if a['origen'] == 'polymarket'}
-for ev, ms in porev.items():
-    exp = min((m.get('expected_expiration_time') or m.get('close_time') or '') for m in ms)
-    if not exp: continue
-    ko = pd.Timestamp(exp[:19]) - pd.Timedelta(hours=3)
-    cod = ev.split('-')[1][7:]
-    eqs = [x for x in ('SSK', 'SAS', 'WPG', 'HAM', 'TOR', 'OTT', 'MTL', 'EDM', 'CGY', 'CAL', 'BC') if x in cod][:2]
-    eqs = ['SSK' if x == 'SAS' else 'CGY' if x == 'CAL' else x for x in eqs]
-    fila = busca(ko, *eqs) if len(eqs) == 2 else None
-    if fila is not None: ko = fila.ko
-    if len(eqs) == 2 and (ko.date(), tuple(sorted(eqs))) in ya: continue
-    t0, t1 = ko - pd.Timedelta(hours=12), ko - pd.Timedelta(minutes=5)
+for clave, jk in JK.items():
+    if clave in ya: continue
+    ko = jk['ko']; t0, t1 = ko - pd.Timedelta(hours=12), ko - pd.Timedelta(minutes=5)
     mejor = None
-    for m in ms:
+    for m in jk['ms']:
         pr, vol = [], []
         for ts, yp, cnt, side in m.get('trades') or []:
             t = pd.Timestamp(ts[:19])
             if not (t0 <= t < t1) or yp is None: continue
             pr.append(float(yp)); vol.append(float(cnt or 0))
-        if not pr: continue
+        if len(pr) < 2: continue
         py = float(np.average(pr, weights=np.array(vol) + 1e-9))
-        if mejor is None or abs(py - 0.5) < abs(mejor[1] - 0.5): mejor = (m, py)
+        if mejor is None or abs(py - 0.5) < abs(mejor[1] - 0.5): mejor = (m, py, len(pr))
     if not mejor: continue
-    m, py = mejor; pn = 1 - py
-    fee = math.ceil(0.07 * pn * (1 - pn) * 100) / 100   # comisión de tomador de Kalshi por contrato
+    m, py, nops = mejor; pn = 1 - py
+    fee = math.ceil(0.07 * pn * (1 - pn) * 100) / 100
     lin = float(m.get('floor_strike'))
-    if fila is not None: res = 0.5 if fila.total == lin else (1 if fila.total < lin else 0)
+    it = info(ko, jk['visit'], jk['local'], jk['total'])
+    if it.get('total') is not None and not (isinstance(it['total'], float) and np.isnan(it['total'])):
+        res = 0.5 if it['total'] == lin else (1 if it['total'] < lin else 0)
     elif m.get('result') in ('yes', 'no'): res = 1 if m['result'] == 'no' else 0
     else: continue
-    AP.append(dict(ko=ko, origen='kalshi', linea=lin, cuota=1 / (pn + fee), gana=res, idx=fila.name if fila is not None else None, eqs=eqs))
+    AP.append(dict(ko=ko, origen='kalshi', linea=lin, cuota=1 / (pn + fee), gana=res, eqs=(jk['visit'], jk['local']), n_ops=nops, **it))
     nk += 1
 print('apuestas Kalshi (partidos sin Polymarket):', nk)
 A = pd.DataFrame(AP)
@@ -175,8 +224,8 @@ if len(A):
     A = A.sort_values('ko').reset_index(drop=True)
     A['pnl'] = np.where(A.gana == 0.5, 0.0, np.where(A.gana == 1, A.cuota - 1, -1.0))
     for k in ('viento', 'racha', 'lluvia', 'temp', 'viento_x', 'racha_x', 'lluvia_x', 'temp_x', 'techo', 'esperado', 'total'):
-        A[k] = [C.loc[i, k] if i is not None and not (isinstance(i, float) and np.isnan(i)) and i in C.index else np.nan for i in A.idx]
-    print(f'apuestas totales: {len(A)} ({A.ko.min():%Y-%m-%d} … {A.ko.max():%Y-%m-%d}) por origen {{k: int(v) for k, v in A.origen.str[:10].value_counts().items()}}; con tiempo {int(A.viento.notna().sum())}')
+        A[k] = pd.to_numeric(A[k], errors='coerce') if k in A else np.nan
+    print(f'apuestas totales: {len(A)} ({A.ko.min():%Y-%m-%d} … {A.ko.max():%Y-%m-%d}) por origen {dict((k, int(v)) for k, v in A.origen.str[:10].value_counts().items())}; con tiempo {int(A.viento.notna().sum())}')
     print(f'«Menos» en TODOS los partidos: ROI {100*A.pnl.mean():+.1f} % (n {len(A)}), menos gana {100*(A.gana==1).mean():.1f} %, cuota media {A.cuota.mean():.3f}')
     n = len(A); c1, c2 = int(n * .5), int(n * .75)
     T = [np.arange(n) < c1, (np.arange(n) >= c1) & (np.arange(n) < c2), np.arange(n) >= c2]
@@ -223,7 +272,7 @@ if len(A):
         b2, se2 = ols((q.total - q.linea).values, [q.viento_x.values, q.lluvia_x.values])
         print(f'\n3) ¿Descuenta la línea el tiempo? (n {len(q)}) línea − esperado ~ viento previsto: {b[1]:+.2f} pts/mph (z {b[1]/se[1]:+.1f}), lluvia {b[2]:+.2f} pts/mm (z {b[2]/se[2]:+.1f})')
         print(f'   total − línea ~ viento previsto: {b2[1]:+.2f} pts/mph (z {b2[1]/se2[1]:+.1f}), lluvia {b2[2]:+.2f} pts/mm (z {b2[2]/se2[2]:+.1f})  (negativo = la línea se queda corta)')
-    A.drop(columns=['idx']).to_csv(f'{D}/apuestas_cfl.csv', index=False)
+    A.to_csv(f'{D}/apuestas_cfl.csv', index=False)
 print('\nRESUMEN físico (aire libre):')
 for lg, (n, tm, bv, zv, bl, zl) in RES.items():
     print(f'   {lg:18s} n {n:5d} total {tm:5.1f} · viento {bv:+.2f} pts/mph (z {zv:+.1f}) · lluvia {bl:+.2f} pts/mm (z {zl:+.1f})')
