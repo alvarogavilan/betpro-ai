@@ -1,0 +1,22 @@
+{
+"Titisee-Neustadt (GER)": {
+"lat": 47.89,
+"lon": 8.15,
+"src": "tabla"
+},
+"Wisla (POL)": {
+"lat": 49.65,
+"lon": 18.9,
+"src": "tabla"
+},
+"Ruka (FIN)": {
+"lat": 66.17,
+"lon": 29.14,
+"src": "tabla"
+},
+"Lillehammer (NOR)": {
+"lat": 61.12,
+"lon": 10.48,
+"src": "tabla"
+}
+}
