@@ -34,3 +34,19 @@ jobs:
       - name: Sondeo
         if: ${{ inputs.modo == 'sondeo' }}
         run: python scripts/comite/poly_ganadores/sondeo.py
+      - name: Release
+        if: ${{ inputs.modo != 'sondeo' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$REL" >/dev/null 2>&1 || gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$REL" -f target_commitish=main \
+            -f name="Polymarket · todas las operaciones de deportes (2024-26, carteras anonimizadas)" \
+            -f body="Catálogo de eventos/mercados de deportes con liquidación (catalogo.jsonl.gz) y operaciones de la data-api v2 por mes (ops_<AAAA-MM>_<run>.tsv.gz). Carteras con seudónimo (hash). Formato en docs/biblioteca.md y scripts/comite/poly_ganadores/." >/dev/null
+          mkdir -p datos
+          gh release download "$REL" -R "$GITHUB_REPOSITORY" -p catalogo.jsonl.gz -p hechos.txt -D datos 2>/dev/null || true
+          ls -la datos
+      - name: Catálogo + medida del volumen de operaciones
+        if: ${{ inputs.modo == 'catalogo' }}
+        run: |
+          python scripts/comite/poly_ganadores/catalogo.py datos/catalogo.jsonl.gz 2024-01-01 | tee catalogo.txt
+          gh release upload "$REL" datos/catalogo.jsonl.gz --clobber -R "$GITHUB_REPOSITORY"
+          MINUTOS=25 python scripts/comite/poly_ganadores/operaciones.py datos/catalogo.jsonl.gz /tmp/hechos_prueba.txt /tmp/prueba 400
+          ls -la /tmp/prueba; zcat /tmp/prueba/ops_*.tsv.gz | head -5
