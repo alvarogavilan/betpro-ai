@@ -429,5 +429,239 @@
 "lon": 10.667,
 "src": "tabla",
 "k": "OSLO"
+},
+"IDRE | 23 - 28 NOV 2021 | RESULTS                                                       IDRE FJ\u00c4LL SKISTADION                       START TIME:        14:00 | MEN 10KM SPRINT                                               THU 25 NOV 2021                             END TIME:          15:38 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 61.86,
+"lon": 12.72,
+"src": "tabla",
+"k": "IDRE"
+},
+"IDRE | 23 - 28 NOV 2021 | RESULTS                                                       IDRE FJ\u00c4LL SKISTADION                       START TIME:        10:30 | WOMEN 7.5KM SPRINT                                            THU 25 NOV 2021                             END TIME:          11:55 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 61.86,
+"lon": 12.72,
+"src": "tabla",
+"k": "IDRE"
+},
+"SJUSJOEN | 29 NOV - 4 DEC 2021 | RESULTS                                                      SJUSJ\u00d8EN SKISENTER NATRUDSTILEN             START TIME:        10:30 | MEN 10KM SPRINT                                              FRI 3 DEC 2021                              END TIME:          12:00 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 61.12,
+"lon": 10.71,
+"src": "tabla",
+"k": "SJUSJOEN"
+},
+"SJUSJOEN | 29 NOV - 4 DEC 2021 | RESULTS                                                      SJUSJ\u00d8EN SKISENTER NATRUDSTILEN             START TIME:        13:45 | WOMEN 7.5KM SPRINT                                           FRI 3 DEC 2021                              END TIME:          15:06 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 61.12,
+"lon": 10.71,
+"src": "tabla",
+"k": "SJUSJOEN"
+},
+"OBERTILLIACH | 14 - 19 DEC 2021 | RESULTS                                                       BIATHLON COMPETITION AREA OBERTILLIACH      START TIME:        14:00 | MEN 10KM SPRINT                                               SAT 18 DEC 2021                             END TIME:          15:30 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.71,
+"lon": 12.62,
+"src": "tabla",
+"k": "OBERTILLIACH"
+},
+"OBERTILLIACH | 14 - 19 DEC 2021 | RESULTS                                                       BIATHLON COMPETITION AREA OBERTILLIACH      START TIME:        10:30 | WOMEN 7.5KM SPRINT                                            SAT 18 DEC 2021                             END TIME:          11:46 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.71,
+"lon": 12.62,
+"src": "tabla",
+"k": "OBERTILLIACH"
+},
+"BREZNO-OSRBLIE | 5 - 9 JAN 2022 | RESULTS                                                      NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        10:30 | MEN 10KM SPRINT                                              SAT 8 JAN 2022                              END TIME:          12:00 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 5 - 9 JAN 2022 | RESULTS                                                      NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        14:00 | WOMEN 7.5KM SPRINT                                           SAT 8 JAN 2022                              END TIME:          15:28 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 10 - 15 JAN 2022 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        10:30 | MEN 10KM SPRINT                                               SAT 15 JAN 2022                             END TIME:          11:48 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 10 - 15 JAN 2022 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        10:30 | WOMEN 7.5KM SPRINT                                            FRI 14 JAN 2022                             END TIME:          11:44 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"NOVE MESTO NA MORAVE | 1 - 5 FEB 2022 | RESULTS                                                      VYSOCINA ARENA                              START TIME:        14:00 | MEN 10KM SPRINT                                              THU 3 FEB 2022                              END TIME:          15:27 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"NOVE MESTO NA MORAVE | 1 - 5 FEB 2022 | RESULTS                                                      VYSOCINA ARENA                              START TIME:        10:30 | WOMEN 7.5KM SPRINT                                           THU 3 FEB 2022                              END TIME:          11:36 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"LENZERHEIDE | 28 FEB - 6 MAR 2022 | RESULTS                                                       BIATHLON STADIUM                           START TIME:        10:30 | MEN 10KM SPRINT                                               THU 3 MAR 2022                             END TIME:          11:44 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 46.733,
+"lon": 9.548,
+"src": "tabla",
+"k": "LENZERHEIDE"
+},
+"LENZERHEIDE | 28 FEB - 6 MAR 2022 | RESULTS                                                       BIATHLON STADIUM                           START TIME:        14:00 | WOMEN 7.5KM SPRINT                                            THU 3 MAR 2022                             END TIME:          15:13 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND       IC       NC": {
+"lat": 46.733,
+"lon": 9.548,
+"src": "tabla",
+"k": "LENZERHEIDE"
+},
+"RIDNAUN-VAL RIDANNA | 8 - 13 MAR 2022 | RESULTS                                                       BIATHLONZENTRUM RIDNAUN                     START TIME:        14:00 | MEN 10KM SPRINT                                               THU 10 MAR 2022                             END TIME:          15:11 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.9,
+"lon": 11.3,
+"src": "tabla",
+"k": "RIDNAUN"
+},
+"RIDNAUN-VAL RIDANNA | 8 - 13 MAR 2022 | RESULTS                                                       BIATHLONZENTRUM RIDNAUN                     START TIME:        10:30 | WOMEN 7.5KM SPRINT                                            THU 10 MAR 2022                             END TIME:          11:36 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.9,
+"lon": 11.3,
+"src": "tabla",
+"k": "RIDNAUN"
+},
+"KONTIOLAHTI | 27 - 29 NOV 2020 | RESULTS                                                         BIATHLON STADIUM KONTIOLAHTI               START TIME:    11:30 | MEN 10KM SPRINT                                                 SUN 29 NOV 2020                            END TIME:      12:48 | RANK BIB NAME                                NAT                   P      S               T    RESULT    BEHIND   WC        NC": {
+"lat": 62.706,
+"lon": 29.832,
+"src": "tabla",
+"k": "KONTIOLAHTI"
+},
+"KONTIOLAHTI | 27 - 29 NOV 2020 | RESULTS                                                         BIATHLON STADIUM KONTIOLAHTI               START TIME:    14:40 | WOMEN 7.5KM SPRINT                                              SUN 29 NOV 2020                            END TIME:      15:56 | RANK BIB NAME                                NAT                   P      S               T    RESULT    BEHIND   WC        NC": {
+"lat": 62.706,
+"lon": 29.832,
+"src": "tabla",
+"k": "KONTIOLAHTI"
+},
+"HOCHFILZEN | 7 - 13 DEC 2020 | RESULTS                                                        BIATHLON STADIUM HOCHFILZEN                 START TIME:    11:30 | WOMEN 7.5KM SPRINT                                             FRI 11 DEC 2020                             END TIME:      12:49 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 47.465,
+"lon": 12.627,
+"src": "tabla",
+"k": "HOCHFILZEN"
+},
+"HOCHFILZEN | 14 - 20 DEC 2020 | RESULTS                                                        BIATHLON STADIUM HOCHFILZEN                 START TIME:    14:15 | MEN 10KM SPRINT                                                THU 17 DEC 2020                             END TIME:      15:36 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 47.465,
+"lon": 12.627,
+"src": "tabla",
+"k": "HOCHFILZEN"
+},
+"HOCHFILZEN | 14 - 20 DEC 2020 | RESULTS                                                        BIATHLON STADIUM HOCHFILZEN                 START TIME:    14:15 | WOMEN 7.5KM SPRINT                                             FRI 18 DEC 2020                             END TIME:      15:30 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 47.465,
+"lon": 12.627,
+"src": "tabla",
+"k": "HOCHFILZEN"
+},
+"OBERHOF | 4 - 10 JAN 2021 | RESULTS                                                       ARENA AM RENNSTEIG                          START TIME:    11:30 | WOMEN 7.5KM SPRINT                                            FRI 8 JAN 2021                              END TIME:      12:50 | RANK BIB NAME                                NAT                 P       S               T    RESULT    BEHIND   WC       NC": {
+"lat": 50.705,
+"lon": 10.733,
+"src": "tabla",
+"k": "OBERHOF"
+},
+"OBERHOF | 11 - 17 JAN 2021 | RESULTS                                                        ARENA AM RENNSTEIG                          START TIME:    14:30 | MEN 10KM SPRINT                                                WED 13 JAN 2021                             END TIME:      15:49 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 50.705,
+"lon": 10.733,
+"src": "tabla",
+"k": "OBERHOF"
+},
+"NOVE MESTO NA MORAVE | 1 - 7 MAR 2021 | RESULTS                                                       VYSOCINA ARENA                             START TIME:    15:40 | MEN 10KM SPRINT                                               SAT 6 MAR 2021                             END TIME:      16:58 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND   WC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"NOVE MESTO NA MORAVE | 1 - 7 MAR 2021 | RESULTS                                                       VYSOCINA ARENA                             START TIME:    11:00 | WOMEN 7.5KM SPRINT                                            SAT 6 MAR 2021                             END TIME:      12:14 | RANK BIB NAME                               NAT                 P       S               T    RESULT    BEHIND   WC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"NOVE MESTO NA MORAVE | 8 - 14 MAR 2021 | RESULTS                                                       VYSOCINA ARENA                              START TIME:    17:30 | MEN 10KM SPRINT                                               THU 11 MAR 2021                             END TIME:      18:47 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"NOVE MESTO NA MORAVE | 8 - 14 MAR 2021 | RESULTS                                                       VYSOCINA ARENA                              START TIME:    17:30 | WOMEN 7.5KM SPRINT                                            FRI 12 MAR 2021                             END TIME:      18:43 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND   WC       NC": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"OESTERSUND | 16 - 21 MAR 2021 | RESULTS                                                        SWEDISH NATIONAL BIATHLON ARENA            START TIME:    15:30 | MEN 10KM SPRINT                                                FRI 19 MAR 2021                            END TIME:      16:46 | RANK BIB NAME                               NAT                   P      S               T    RESULT    BEHIND   WC        NC": {
+"lat": 63.168,
+"lon": 14.66,
+"src": "tabla",
+"k": "OESTERSUND"
+},
+"OESTERSUND | 16 - 21 MAR 2021 | RESULTS                                                                       SWEDISH NATIONAL BIATHLON ARENA                  START TIME:    12:30 | WOMEN 7.5KM SPRINT                                                            FRI 19 MAR 2021                                  END TIME:      16:02 | RANK BIB NAME                                              NAT                   P       S                     T   RESULT    BEHIND   WC        NC": {
+"lat": 63.168,
+"lon": 14.66,
+"src": "tabla",
+"k": "OESTERSUND"
+},
+"ARBER | 11 - 17 JAN 2021 | RESULTS                                                        HOHENZOLLERN SKISTADION                     START TIME:        14:00 | MEN 10KM SPRINT                                                SAT 16 JAN 2021                             END TIME:          15:41 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 49.1,
+"lon": 13.13,
+"src": "tabla",
+"k": "ARBER"
+},
+"ARBER | 11 - 17 JAN 2021 | RESULTS                                                        HOHENZOLLERN SKISTADION                     START TIME:        10:30 | WOMEN 7.5KM SPRINT                                             SAT 16 JAN 2021                             END TIME:          11:46 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 49.1,
+"lon": 13.13,
+"src": "tabla",
+"k": "ARBER"
+},
+"ARBER | 18 - 23 JAN 2021 | RESULTS                                                        HOHENZOLLERN SKISTADION                     START TIME:        10:30 | MEN 10KM SPRINT                                                FRI 22 JAN 2021                             END TIME:          11:57 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 49.1,
+"lon": 13.13,
+"src": "tabla",
+"k": "ARBER"
+},
+"ARBER | 18 - 23 JAN 2021 | RESULTS                                                        HOHENZOLLERN SKISTADION                     START TIME:        14:00 | WOMEN 7.5KM SPRINT                                             FRI 22 JAN 2021                             END TIME:          15:10 | RANK BIB NAME                                NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 49.1,
+"lon": 13.13,
+"src": "tabla",
+"k": "ARBER"
+},
+"BREZNO-OSRBLIE | 10 - 14 FEB 2021 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        10:30 | MEN 10KM SPRINT                                               SAT 13 FEB 2021                             END TIME:          11:57 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 10 - 14 FEB 2021 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        14:00 | WOMEN 7.5KM SPRINT                                            SAT 13 FEB 2021                             END TIME:          15:11 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 15 - 21 FEB 2021 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        14:00 | MEN 10KM SPRINT                                               SAT 20 FEB 2021                             END TIME:          15:19 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"BREZNO-OSRBLIE | 15 - 21 FEB 2021 | RESULTS                                                       NARODNE BIATLONOVE CENTRUM OSRBLIE          START TIME:        10:30 | WOMEN 7.5KM SPRINT                                            SAT 20 FEB 2021                             END TIME:          11:37 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"OBERTILLIACH | 8 - 14 MAR 2021 | RESULTS                                                       BIATHLON COMPETITION AREA OBERTILLIACH      START TIME:        10:00 | MEN 10KM SPRINT                                               FRI 12 MAR 2021                             END TIME:          11:37 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.71,
+"lon": 12.62,
+"src": "tabla",
+"k": "OBERTILLIACH"
+},
+"OBERTILLIACH | 8 - 14 MAR 2021 | RESULTS                                                       BIATHLON COMPETITION AREA OBERTILLIACH      START TIME:        13:30 | WOMEN 7.5KM SPRINT                                            FRI 12 MAR 2021                             END TIME:          14:55 | RANK BIB NAME                               NAT                  P      S                T    RESULT    BEHIND       IC       NC": {
+"lat": 46.71,
+"lon": 12.62,
+"src": "tabla",
+"k": "OBERTILLIACH"
 }
 }
