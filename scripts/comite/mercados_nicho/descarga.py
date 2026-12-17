@@ -44,12 +44,14 @@ def wnba():
     S = 'https://site.api.espn.com/apis/site/v2/sports/basketball/wnba'
     C = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba'
     evs = {}
-    for y in range(2012, 2027):
-        for a, b in ((f'{y}0401', f'{y}0630'), (f'{y}0701', f'{y}0831'), (f'{y}0901', f'{y}1031')):
-            js = get(f'{S}/scoreboard?dates={a}-{b}&limit=1000')
-            for ev in (js or {}).get('events') or []:
-                evs[ev['id']] = ev
-        print('wnba', y, 'eventos acumulados', len(evs), flush=True)
+    def dia(d):
+        js = get(f'{S}/scoreboard?dates={d:%Y%m%d}&limit=100', espera=0.05)
+        return (js or {}).get('events') or []
+    dias = [date(y, 4, 15) + timedelta(days=i) for y in range(2012, 2027) for i in range(200)]
+    with cf.ThreadPoolExecutor(6) as ex:
+        for lote in ex.map(dia, dias):
+            for ev in lote: evs[ev['id']] = ev
+    print('wnba eventos', len(evs), flush=True)
 
     def uno(eid):
         ev = evs[eid]
@@ -119,10 +121,16 @@ def meteo():
     V = 'temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover'
     for nom, e in ESTADIOS.items():
         ruta = os.path.join(OUT, f'meteo_{nom}.json.gz')
+        if os.path.exists(ruta) and os.path.getsize(ruta) > 1000: continue
         todo = {}
-        for a, b in (('2015-01-01', '2018-12-31'), ('2019-01-01', '2022-12-31'), ('2023-01-01', '2026-12-10')):
-            js = get(f'https://archive-api.open-meteo.com/v1/archive?latitude={e["lat"]}&longitude={e["lon"]}&start_date={a}&end_date={b}'
-                     f'&hourly={V}&timezone=UTC&wind_speed_unit=ms', espera=1.0)
+        for a, b in (('2015-01-01', '2016-12-31'), ('2017-01-01', '2018-12-31'), ('2019-01-01', '2020-12-31'), ('2021-01-01', '2022-12-31'),
+                     ('2023-01-01', '2024-12-31'), ('2025-01-01', '2026-12-10')):
+            js = None
+            for k in range(6):
+                js = get(f'https://archive-api.open-meteo.com/v1/archive?latitude={e["lat"]}&longitude={e["lon"]}&start_date={a}&end_date={b}'
+                         f'&hourly={V}&timezone=UTC&wind_speed_unit=ms', espera=8.0, n=2)
+                if js: break
+                time.sleep(90)
             h = (js or {}).get('hourly') or {}
             for k, v in h.items(): todo.setdefault(k, []).extend(v)
         with gzip.open(ruta, 'wt') as f: json.dump(todo, f)
