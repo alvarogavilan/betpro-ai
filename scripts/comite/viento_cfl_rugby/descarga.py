@@ -143,15 +143,23 @@ def eventos_rango(dep, cod, d0, d1):
     return out
 
 
+from concurrent.futures import ThreadPoolExecutor
 filas = []
 for lg, (dep, cod, y0, pais) in LIGAS.items():
-    vistos = set(); con_odds = 0
+    cache = f'{OUT}/cache_{lg}.json'
+    if os.path.exists(cache):
+        mias = json.load(open(cache)); filas += mias
+        print(lg, 'desde caché', len(mias), flush=True); continue
+    tareas = []
     for y in range(y0, dt.date.today().year + 1):
         for m in range(1, 13):
             d0 = dt.date(y, m, 1)
             if d0 > dt.date.today(): break
-            d1 = (d0 + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
-            evs = eventos_rango(dep, cod, d0, d1)
+            tareas.append((y, d0, (d0 + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)))
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(lambda t: (t[0], eventos_rango(dep, cod, t[1], t[2])), tareas))
+    vistos = set(); mias = []
+    for y, evs in res:
             for e in evs:
                 if e['id'] in vistos: continue
                 vistos.add(e['id'])
@@ -165,17 +173,16 @@ for lg, (dep, cod, y0, pais) in LIGAS.items():
                 except Exception: continue
                 v = c.get('venue') or {}; ad = v.get('address') or {}
                 od = cuotas_de(c.get('odds'))
-                f = dict(liga=lg, id=e['id'], ko=e['date'][:16].replace('T', 'T') + ('Z' if not e['date'][:16].endswith('Z') else ''),
+                f = dict(liga=lg, id=e['id'], ko=e['date'][:16] + ('Z' if not e['date'][:16].endswith('Z') else ''),
                          anio=y, local=(h.get('team') or {}).get('displayName', ''), visit=(a.get('team') or {}).get('displayName', ''),
-                         gl=gl, gv=gv, sede=v.get('fullName', ''), ciudad=ad.get('city', ''), pais_sede=ad.get('country', ''),
+                         gl=gl, gv=gv, sede=v.get('fullName', ''), ciudad=ad.get('city', ''), pais_sede=ad.get('country', '') or ad.get('state', ''),
                          indoor=v.get('indoor', ''), neutral=c.get('neutralSite', ''), temporada=(e.get('season') or {}).get('type', ''),
                          total_linea='', hcp_local='', proveedor='', total_apertura='', cuota_over='', cuota_under='', odds_origen='')
                 if od and od[0] not in (None, ''):
                     f.update(total_linea=od[0], hcp_local=od[1] if od[1] is not None else '', proveedor=od[2], total_apertura=od[3] or '',
                              cuota_over=od[4] or '', cuota_under=od[5] or '', odds_origen='scoreboard')
-                filas.append(f)
-            time.sleep(0.15)
-        print(lg, y, 'partidos', len(vistos), flush=True)
+                mias.append(f)
+    json.dump(mias, open(cache, 'w')); filas += mias
     print(lg, 'TOTAL partidos', len(mias), 'con línea de total', sum(1 for f in mias if f['total_linea'] != ''), flush=True)
 
 # ---------------------------------------------------------------- CFL
@@ -265,8 +272,8 @@ print('partidos', collections.Counter(f['liga'] for f in filas), flush=True)
 
 # ---------------------------------------------------------------- coordenadas: tabla, si no geocodificación por ciudad
 geo = {}
-faltan = collections.Counter((f['ciudad'], f['pais_sede'], LIGAS[f['liga']][3]) for f in filas if coords(f['sede']) is None)
-CC = {'England': 'GB', 'Scotland': 'GB', 'Wales': 'GB', 'Northern Ireland': 'GB', 'United Kingdom': 'GB', 'Ireland': 'IE', 'France': 'FR',
+faltan = collections.Counter((f['ciudad'], f['pais_sede'], LIGAS.get(f['liga'], ('', '', 0, 'CA'))[3]) for f in filas if coords(f['sede']) is None)
+CC = {'England': 'GB', 'Jersey': 'JE', 'Romania': 'RO', 'Portugal': 'PT', 'Netherlands': 'NL', 'Germany': 'DE', 'Belgium': 'BE', 'Scotland': 'GB', 'Wales': 'GB', 'Northern Ireland': 'GB', 'United Kingdom': 'GB', 'Ireland': 'IE', 'France': 'FR',
       'Italy': 'IT', 'South Africa': 'ZA', 'Canada': 'CA', 'USA': 'US', 'United States': 'US', 'Georgia': 'GE', 'Spain': 'ES'}
 for (ciudad, pais, pdef), n in faltan.most_common():
     if not ciudad: continue
