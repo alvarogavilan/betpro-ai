@@ -4,11 +4,15 @@ set -u
 D=scripts/comite/poly_ganadores; R=$GITHUB_REPOSITORY; mkdir -p pos res ops tk
 export LC_ALL=C
 python $D/leaderboard.py res/leaderboard.json 2000 | tee res/leaderboard.txt
-MESES=$(gh api "repos/$R/releases/tags/$REL" --paginate --jq '.assets[].name' | grep -oE '^ops_[0-9]{4}-[0-9]{2}' | sort -u | sed 's/ops_//')
+RID=$(gh api "repos/$R/releases/tags/$REL" --jq .id)
+MESES=$(gh api "repos/$R/releases/$RID/assets?per_page=100" --paginate --jq '.[].name' | grep -oE '^ops_[0-9]{4}-[0-9]{2}' | sort -u | sed 's/ops_//')
+YA=$(gh api "repos/$R/releases/$RID/assets?per_page=100" --paginate --jq '.[].name' | grep -E '^pos_' || true)
 for M in $MESES; do
+  if [ "${REHACER:-no}" != si ] && echo "$YA" | grep -qx "pos_$M.tsv.gz"; then gh release download "$REL" -R "$R" -p "pos_$M.tsv.gz" -D pos --clobber; echo "$M: posiciones ya calculadas"; continue; fi
   rm -f ops/*; gh release download "$REL" -R "$R" -p "ops_${M}_r*.tsv.gz" -D ops
   zcat ops/*.tsv.gz | sort -t$'\t' -k7,7 -k2,2 -S 5G --parallel=4 -T tk | python $D/posiciones.py datos/catalogo.jsonl.gz | gzip -1 > pos/pos_$M.tsv.gz
-  echo "$M: $(zcat ops/*.tsv.gz | wc -l) operaciones → $(zcat pos/pos_$M.tsv.gz | wc -l) posiciones"
+  gh release upload "$REL" pos/pos_$M.tsv.gz --clobber -R "$R"
+  echo "$M: $(ls ops | wc -l) ficheros → $(zcat pos/pos_$M.tsv.gz | wc -l) posiciones · $(date -u +%T)"
 done
 cp res/leaderboard.json res/ 2>/dev/null
 python $D/ganadores.py datos/catalogo.jsonl.gz pos res | tee res/ganadores.txt

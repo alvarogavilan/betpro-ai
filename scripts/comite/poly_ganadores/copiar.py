@@ -18,7 +18,8 @@ CAT, DG = sys.argv[1], sys.argv[2]
 MKT = {}
 for l in gzip.open(CAT, 'rt'):
     e = json.loads(l)
-    for m in e['m']: MKT[m['id']] = (m['res'], m['fee'], m['gi'] or (e['ini'] if e['partido'] else None), e['dep'] if e['partido'] else 'futuros', m['mt'] or '-')
+    for m in e['m']:
+        if m['v'] > 0: MKT[m['id']] = (m['res'], m['fee'], m['gi'] or (e['ini'] if e['partido'] else None), e['dep'] if e['partido'] else 'futuros', m['mt'] or '-')
 sel = json.load(open(os.path.join(DG, 'seleccion.json')))
 SEL = {v: set(x) for v, x in sel['SEL'].items()}; SEL2 = {v: set(x) for v, x in sel['SEL2'].items()}
 PERS = set(sel['PERS'])

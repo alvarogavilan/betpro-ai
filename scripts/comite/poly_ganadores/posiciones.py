@@ -18,7 +18,7 @@ fee = {}
 for l in gzip.open(sys.argv[1], 'rt'):
     e = json.loads(l)
     for m in e['m']:
-        fee[str(m['id'])] = m['fee']
+        if m['fee']: fee[str(m['id'])] = m['fee']
 out = sys.stdout
 clave, A = None, None
 

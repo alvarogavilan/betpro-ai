@@ -24,6 +24,7 @@ MKT = {}
 for l in gzip.open(CAT, 'rt'):
     e = json.loads(l)
     for m in e['m']:
+        if m['v'] <= 0: continue
         MKT[m['id']] = (e['ini'] or e['fin'], m['res'], e['dep'] if e['partido'] else 'futuros', m['mt'] or '-', e['partido'], m['gi'] or e['ini'], m['lados'])
 FICH = sorted(glob.glob(os.path.join(DPOS, 'pos_*.tsv.gz')))
 print('ficheros de posiciones:', len(FICH), '· mercados en catálogo:', len(MKT), flush=True)

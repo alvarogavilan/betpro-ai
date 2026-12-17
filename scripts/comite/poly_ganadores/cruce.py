@@ -25,6 +25,7 @@ for l in gzip.open(CAT, 'rt'):
     e = json.loads(l)
     EVS[e['ev']] = e
     for m in e['m']:
+        if m['v'] <= 0: continue
         MKT[m['id']] = dict(ev=e['ev'], t=e['ini'] or e['fin'], res=m['res'], dep=e['dep'] if e['partido'] else 'futuros', mt=m['mt'] or '-',
                             gi=m['gi'] or (e['ini'] if e['partido'] else None), lados=m['lados'], q=m['q'] or '', slug=e['slug'] or '', l=m['l'])
 
