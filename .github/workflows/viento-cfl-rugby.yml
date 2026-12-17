@@ -1,0 +1,55 @@
+name: Viento CFL y rugby (histórico, comité y registro en papel)
+# Busca el «viento NFL» en CFL, rugby union (Premiership, Top 14, URC, Seis Naciones, Champions Cup), rugby league y GAA.
+# Código: scripts/comite/viento_cfl_rugby/ · datos: rama viento-cfl-rugby-datos. El registro solo apunta en papel: no avisa ni apuesta.
+# orden: sondeo | descarga | analisis | registro ; un solo job a la vez; rama: de dónde se toma el código (por defecto main).
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'sondeo | descarga | analisis | registro'
+        default: 'registro'
+      rama:
+        description: 'rama del código'
+        default: 'main'
+      extra:
+        description: 'argumento extra'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: viento-cfl-rugby
+  cancel-in-progress: false
+jobs:
+  vcr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rama || 'main' }}
+          sparse-checkout: scripts/comite/viento_cfl_rugby
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos (viento-cfl-rugby-datos)
+        run: |
+          git clone -q --depth 1 --branch viento-cfl-rugby-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b viento-cfl-rugby-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
+          cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
+      - name: Ejecutar (guarda en la rama de datos cada 15 min)
+        run: |
+          guardar() { ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "vcr ${{ inputs.orden || 'registro' }} parcial $(date -u +%F_%H%M)") && \
+            for i in 1 2 3; do git push -q origin HEAD:viento-cfl-rugby-datos && break; git pull -q --rebase origin viento-cfl-rugby-datos || true; sleep 5; done ) || true; }
+          ( while sleep 900; do guardar; done ) &
+          SAVER=$!
+          bash code/scripts/comite/viento_cfl_rugby/vcr.sh "${{ inputs.orden || 'registro' }}" datos "${{ inputs.extra }}" 2>&1 | tee "datos/log_${{ inputs.orden || 'registro' }}.txt"
+          kill $SAVER || true
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "vcr ${{ inputs.orden || 'registro' }} $(date -u +%F_%H%M)" && \
+            for i in 1 2 3; do git push -q origin HEAD:viento-cfl-rugby-datos && break; git pull -q --rebase origin viento-cfl-rugby-datos || true; sleep 5; done)) && echo ok
