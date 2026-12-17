@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.conference-league-conference-league-ls1883630",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T20:29:42.973Z",
+ "inicio": "2026-12-17T20:29:42.973Z",
+ "partido": "FK Crvena Zvezda – Trabzonspor",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.conference-league-conference-league",
+  "evento": "ls1883630",
+  "dia": "2026-12-17",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
