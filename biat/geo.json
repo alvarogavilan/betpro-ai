@@ -59,5 +59,41 @@
 "lon": 10.667,
 "src": "tabla",
 "k": "OSLO"
+},
+"OBERTILLIACH | BIATHLON COMPETITION AREA OBERTILLIACH": {
+"lat": 46.71,
+"lon": 12.62,
+"src": "tabla",
+"k": "OBERTILLIACH"
+},
+"RIDNAUN-VAL RIDANNA | BIATHLONSTADION RIDNAUN": {
+"lat": 46.9,
+"lon": 11.3,
+"src": "tabla",
+"k": "RIDNAUN"
+},
+"LENZERHEIDE | ROLAND ARENA": {
+"lat": 46.733,
+"lon": 9.548,
+"src": "tabla",
+"k": "LENZERHEIDE"
+},
+"ARBER | ARBER HOHENZOLLERN SKISTADION": {
+"lat": 49.1,
+"lon": 13.13,
+"src": "tabla",
+"k": "ARBER"
+},
+"BREZNO-OSRBLIE | NARODNE BIATLONOVE CENTRUM OSRBLIE": {
+"lat": 48.82,
+"lon": 19.52,
+"src": "tabla",
+"k": "OSRBLIE"
+},
+"LAKE PLACID, NY | MT VAN HOEVENBERG": {
+"lat": 44.27,
+"lon": -73.98,
+"src": "tabla",
+"k": "LAKE PLACID"
 }
 }

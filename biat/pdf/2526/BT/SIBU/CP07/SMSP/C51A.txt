@@ -1,0 +1,109 @@
+                                                  IBU CUP BIATHLON
+                                                 LAKE PLACID, NY
+                                                 23 FEB - 1 MAR 2026
+
+                                                                MEN 10km SPRINT
+                                               MT VAN HOEVENBERG \ SAT 28 FEB 2026 \ START TIME: 10:45
+                                                                  START LIST
+                                                                    Year of
+ Bib       Name                                           Nat                      Start Time Start Group P   S   T   Remarks
+                                                                    birth
+
+ 1         SKORUSA Wojciech                               POL       1998            10:45:30     1
+ 2         KAUKENAS Tomas                                 LTU       1990            10:46:00
+ 3         SCHASER Franz                                  GER       2002            10:46:30
+ 4         BOROVYK Roman                                  UKR       2000            10:47:00
+ 5         TINWORTH Liam                                  CAN       2004            10:47:30
+ 6         VACLAVIK Adam                                  CZE       1994            10:48:00
+ 7         REPNIK Tadej                                   SLO       2004            10:48:30
+ 8         BONACCI Vincent                                USA       2000            10:49:00
+ 9         GERHARDSEN Sivert                              NOR       2004            10:49:30
+ 10        TIISLAR Rasmus                                 EST       2004            10:50:00
+ 11        ROSBO Joachim Weel                             DEN       1997            10:50:30
+ 12        LEJEUNE Valentin                               FRA       2002            10:51:00
+ 13        RIEBLI Matthias                                SUI       2004            10:51:30
+ 14        OBERHAUSER Magnus                              AUT       1998            10:52:00
+ 15        LOUKKAANHUHTA Kalle                            FIN       2003            10:52:30
+ 16        BIONAZ Didier                                  ITA       2000            10:53:00
+ 17        KASKEL Fabian                                  GER       2003            10:53:30
+ 18        GUIRAUD POILLOT Theo                           FRA       2002            10:54:00
+ 19        NYKVIST David                                  SWE       1999            10:54:30
+ 20        BROWN Jake                                     USA       1992            10:55:00
+ 21        COMPAGNONI Davide                              ITA       2004            10:55:30     2
+ 22 g      PATUREL Gaetan                                 FRA       2003            10:56:00
+ 23        MUEHLBACHER Fredrik                            AUT       1998            10:56:30
+ 24        NASYKO Denys                                   UKR       1995            10:57:00
+ 25        CERVENKA Vaclav                                USA       1999            10:57:30
+ 26        ASPENES Sverre Dahlen                          NOR       1997            10:58:00
+ 27        KARABADZHAKOV Valentin                         BUL       2002            10:58:30
+ 28        KAISER Simon                                   GER       1999            10:59:00
+ 29        DINDA Darius                                   LTU       2002            10:59:30
+ 30        SEIDL Elias                                    GER       2004            11:00:00
+ 31        BRADESKO Matic                                 SLO       2003            11:00:30
+ 32        STALDER Gion                                   SUI       1999            11:01:00
+ 33        ANDERSSON Oscar                                SWE       2002            11:01:30
+ 34        SCHIELLERUP Rasmus                             DEN       2001            11:02:00
+ 35        RANTA Jaakko                                   FIN       1997            11:02:30
+ 36        BEAUVAIS Cesar                                 BEL       2000            11:03:00
+ 37        GUIGONNAT Antonin                              FRA       1991            11:03:30
+ 38        GIMENEZ Javier                                 ARG       1998            11:04:00
+ 39        REES Roman                                     GER       1993            11:04:30
+ 40        WESTERVELT Bjorn                               USA       2001            11:05:00
+ 41        NYKVIST Emil                                   SWE       1997            11:05:30
+ 42        SUHRKE Ole                                     NOR       2002            11:06:00
+ 43        LEVET Damien                                   FRA       2001            11:06:30
+ 44        JOHNSTON Gavin                                 CAN       2003            11:07:00
+ 45        STVRTECKY Jakub                                CZE       1998            11:07:30
+ 46        KOMATZ David                                   AUT       1991            11:08:00     3
+ 47        ANTONIO FIGUEROA Raul                          MEX       1988            11:08:30
+ 48        ULLMANN Felix                                  SUI       2003            11:09:00
+BTHM10KMSP------------FNL-000100-- C51A v1.0              REPORT CREATED FRI 27 FEB 2026 15:42                            PAGE 1/2
+                                                       IBU CUP BIATHLON
+                                                   LAKE PLACID, NY
+                                                  23 FEB - 1 MAR 2026
+
+                                                                  MEN 10km SPRINT
+                                               MT VAN HOEVENBERG \ SAT 28 FEB 2026 \ START TIME: 10:45
+                                                                    START LIST
+                                                                     Year of
+ Bib       Name                                             Nat                     Start Time Start Group P   S                     T   Remarks
+                                                                     birth
+
+ 49        MARKHAM Luke                                     GBR      2001            11:09:30
+ 50        KOTIKUMPU Vili                                   FIN      2002            11:10:00
+ 51        MEAD William                                     GBR      2004            11:10:30
+ 52        VOZELJ Mark                                      SLO      2002            11:11:00
+ 53        NEVLAND Martin                                   NOR      2001            11:11:30
+ 54        ROSBO Jacob Weel                                 DEN      2000            11:12:00
+ 55        ZINGERLE David                                   ITA      2000            11:12:30
+ 56        STRUM Matthew                                    CAN      1995            11:13:00
+ 57        BLACKWELL Nicholas                               AUS      1999            11:13:30
+ 58        SAETER Joergen                                   NOR      2000            11:14:00
+ 59        MOORE Logan                                      USA      2002            11:14:30
+ 60        GASTIS Athanasios                                GRE      2004            11:15:00
+ 61        RIETHMUELLER Danilo                              GER      1999            11:15:30
+ 62        LARSSON Jacob                                    SWE      2004            11:16:00
+ 63        SANZ CALLEJA Guzman                              ESP      1984            11:16:30
+ 64        MALUSEK Daniel                                   CZE      2004            11:17:00
+ 65        MACKINE Jokubas                                  LTU      2000            11:17:30
+ 66        LESIUK Taras                                     UKR      1996            11:18:00
+ 67        ERIKSSON Alfred                                  SWE      2001            11:18:30     4
+ 68        DEMARMELS Silvano                                SUI      2004            11:19:00
+ 69        MUKKALA Jonni                                    FIN      2000            11:19:30
+ 70        KRACMAN Jaka                                     SLO      2004            11:20:00
+ 71        DUDCHENKO Anton                                  UKR      1996            11:20:30
+ 72        SHEPPARD Thor                                    USA      2004            11:21:00
+ 73        ELDEN Ryan                                       CAN      1999            11:21:30
+ 74        ZENI Elia                                        ITA      2001            11:22:00
+ 75        TSOUREKAS Nikolaos                               GRE      1999            11:22:30
+ 76        SOERUM Vebjoern                                  NOR      1998            11:23:00
+ 77        CARTER Nathan                                    GBR      2002            11:23:30
+ 78        GREGOR Jan                                       CZE      2004            11:24:00
+
+
+
+
+LEGEND
+g    Green Bib (IBU Cup Leader)          P     Prone                           S   Standing                    T   Total penalties
+BTHM10KMSP------------FNL-000100-- C51A v1.0               REPORT CREATED FRI 27 FEB 2026 15:42                                              PAGE 2/2
+
