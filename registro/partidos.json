@@ -1098,9 +1098,9 @@
 "neutral":true,
 "ciudad":"San Juan",
 "estado":null,
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":38.0,
+"as_":7.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
