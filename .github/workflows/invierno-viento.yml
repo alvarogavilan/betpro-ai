@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: pdftotext
+        run: sudo apt-get install -y -q poppler-utils > /dev/null || true
       - name: Rama de datos (invierno-viento-datos)
         run: |
           git clone -q --depth 1 --branch invierno-viento-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
