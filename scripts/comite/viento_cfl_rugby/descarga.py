@@ -11,15 +11,14 @@ import sys, os, json, gzip, time, urllib.request, urllib.parse, math, csv, colle
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 UA = {'User-Agent': 'research-client'}
 LIGAS = {  # liga: (deporte ESPN, código, año inicio, país por defecto para geocodificar)
-    'cfl': ('football', 'cfl', 2008, 'CA'),
     'premiership': ('rugby', '267979', 2010, 'GB'),
     'top14': ('rugby', '270559', 2010, 'FR'),
     'urc': ('rugby', '270557', 2010, ''),
     'seis_naciones': ('rugby', '180659', 2010, ''),
     'champions_cup': ('rugby', '271937', 2010, ''),
-    'super_league': ('rugby-league', '2', 2010, 'GB'),
 }
 SOLO = [x for x in (sys.argv[2] if len(sys.argv) > 2 else '').split(',') if x]
+HAZ_CFL = not SOLO or 'cfl' in SOLO
 if SOLO: LIGAS = {k: v for k, v in LIGAS.items() if k in SOLO}
 
 
@@ -125,6 +124,25 @@ def cuotas_de(odds):
     return tot, sp, prov, ap, co, cu
 
 
+def eventos_rango(dep, cod, d0, d1):
+    """Eventos ESPN entre d0 y d1: rango mensual; si falla, semanas; si falla, días."""
+    u = f'https://site.api.espn.com/apis/site/v2/sports/{dep}/{cod}/scoreboard?dates='
+    j = get(f'{u}{d0:%Y%m%d}-{d1:%Y%m%d}&limit=1000')
+    if j is not None: return j.get('events', [])
+    out = []
+    d = d0
+    while d <= d1:
+        e = min(d1, d + dt.timedelta(days=6))
+        j = get(f'{u}{d:%Y%m%d}-{e:%Y%m%d}&limit=500')
+        if j is not None: out += j.get('events', [])
+        else:
+            for k in range((e - d).days + 1):
+                jj = get(f'{u}{(d + dt.timedelta(days=k)):%Y%m%d}')
+                out += (jj or {}).get('events', [])
+        d = e + dt.timedelta(days=1)
+    return out
+
+
 filas = []
 for lg, (dep, cod, y0, pais) in LIGAS.items():
     vistos = set(); con_odds = 0
@@ -133,8 +151,8 @@ for lg, (dep, cod, y0, pais) in LIGAS.items():
             d0 = dt.date(y, m, 1)
             if d0 > dt.date.today(): break
             d1 = (d0 + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
-            j = get(f'https://site.api.espn.com/apis/site/v2/sports/{dep}/{cod}/scoreboard?dates={d0:%Y%m%d}-{d1:%Y%m%d}&limit=1000')
-            for e in (j or {}).get('events', []):
+            evs = eventos_rango(dep, cod, d0, d1)
+            for e in evs:
                 if e['id'] in vistos: continue
                 vistos.add(e['id'])
                 c = e['competitions'][0]
@@ -158,26 +176,90 @@ for lg, (dep, cod, y0, pais) in LIGAS.items():
                 filas.append(f)
             time.sleep(0.15)
         print(lg, y, 'partidos', len(vistos), flush=True)
-    # summary/pickcenter: solo si el scoreboard no trae cuotas (prueba en una muestra; si la muestra trae, recorre todos)
-    mias = [f for f in filas if f['liga'] == lg]
-    muestra = [f for f in mias if not f['total_linea']][-40:]
-    hay = 0
-    for f in muestra:
-        sm = get(f'https://site.api.espn.com/apis/site/v2/sports/{dep}/{cod}/summary?event={f["id"]}') or {}
-        if sm.get('pickcenter') or sm.get('odds'): hay += 1
-        time.sleep(0.15)
-    print(lg, 'summary con cuotas en la muestra reciente:', hay, 'de', len(muestra), flush=True)
-    if hay:
-        for i, f in enumerate(mias):
-            if f['total_linea']: continue
-            sm = get(f'https://site.api.espn.com/apis/site/v2/sports/{dep}/{cod}/summary?event={f["id"]}') or {}
-            od = cuotas_de(sm.get('pickcenter') or sm.get('odds'))
-            if od and od[0] not in (None, ''):
-                f.update(total_linea=od[0], hcp_local=od[1] if od[1] is not None else '', proveedor=od[2], total_apertura=od[3] or '',
-                         cuota_over=od[4] or '', cuota_under=od[5] or '', odds_origen='pickcenter')
-            if i % 200 == 0: print(lg, 'summary', i, len(mias), flush=True)
-            time.sleep(0.12)
     print(lg, 'TOTAL partidos', len(mias), 'con línea de total', sum(1 for f in mias if f['total_linea'] != ''), flush=True)
+
+# ---------------------------------------------------------------- CFL
+# ESPN solo cubre la CFL en 2021-2022 (API core, con cuotas de Caesars/DraftKings…); el resto de temporadas (solo
+# resultados, sin cuotas) de TheSportsDB (clave pública de prueba «3», gratis y sin registro).
+EQ = {  # equipo local -> sede habitual (se usa si la sede del partido no está en la tabla)
+    'saskatchewan': 'Mosaic Stadium', 'winnipeg': 'IG Field', 'hamilton': 'Tim Hortons Field', 'edmonton': 'Commonwealth Stadium',
+    'calgary': 'McMahon Stadium', 'ottawa': 'TD Place Stadium', 'montreal': 'Percival Molson Memorial Stadium',
+    'toronto': 'BMO Field', 'b.c.': 'BC Place', 'bc lions': 'BC Place', 'british columbia': 'BC Place'}
+def sede_cfl(local, anio, sede_txt):
+    if sede_txt and coords(sede_txt): return sede_txt
+    l = local.lower()
+    for k, v in EQ.items():
+        if k in l:
+            if k == 'toronto' and anio <= 2015: return 'Rogers Centre'
+            if k in ('b.c.', 'bc lions', 'british columbia') and anio == 2010: return 'Empire Field'
+            return v
+    return sede_txt
+if HAZ_CFL:
+    CB = 'https://sports.core.api.espn.com/v2/sports/football/leagues/cfl'
+    n0 = len(filas)
+    for y in (2021, 2022):
+        for tp in (2, 3):
+            j = get(f'{CB}/seasons/{y}/types/{tp}/events?limit=300') or {}
+            for it in j.get('items', []):
+                eid = it['$ref'].split('/events/')[1].split('?')[0]
+                e = get(f'{CB}/events/{eid}') or {}
+                c = (e.get('competitions') or [{}])[0]
+                cs = c.get('competitors') or []
+                h = next((x for x in cs if x.get('homeAway') == 'home'), None); a = next((x for x in cs if x.get('homeAway') == 'away'), None)
+                if not h or not a: continue
+                sc = {}
+                for x in (h, a):
+                    r = get(x['score']['$ref']) if isinstance(x.get('score'), dict) and '$ref' in x['score'] else x.get('score')
+                    sc[x['homeAway']] = (r or {}).get('value') if isinstance(r, dict) else r
+                    t = get(x['team']['$ref']) if isinstance(x.get('team'), dict) and '$ref' in x['team'] else x.get('team') or {}
+                    x['_nombre'] = (t or {}).get('displayName', '')
+                if sc.get('home') is None or sc.get('away') is None: continue
+                v = c.get('venue') or {}
+                if '$ref' in v and 'fullName' not in v: v = get(v['$ref']) or {}
+                ad = v.get('address') or {}
+                o = get(f'{CB}/events/{eid}/competitions/{eid}/odds') or {}
+                its = [z for z in o.get('items', []) if z.get('overUnder') is not None]
+                pr = its[0] if its else {}
+                f = dict(liga='cfl', id=eid, ko=e.get('date', '')[:16] + 'Z', anio=y, local=h['_nombre'], visit=a['_nombre'],
+                         gl=float(sc['home']), gv=float(sc['away']), sede=sede_cfl(h['_nombre'], y, v.get('fullName', '')), ciudad=ad.get('city', ''),
+                         pais_sede=ad.get('country', 'Canada'), indoor=v.get('indoor', ''), neutral=c.get('neutralSite', ''), temporada=tp,
+                         total_linea=pr.get('overUnder', ''), hcp_local=pr.get('spread', ''), proveedor=(pr.get('provider') or {}).get('name', ''),
+                         total_apertura='', cuota_over=pr.get('overOdds', '') or '', cuota_under=pr.get('underOdds', '') or '',
+                         odds_origen='espn_core' if pr else '')
+                filas.append(f)
+                time.sleep(0.1)
+        print('cfl espn', y, len(filas) - n0, flush=True)
+    # TheSportsDB
+    TS = 'https://www.thesportsdb.com/api/v1/json/3'
+    lid = None
+    j = get(f'{TS}/search_all_leagues.php?c=Canada&s=American%20Football') or {}
+    for l in (j.get('countries') or j.get('leagues') or []):
+        if 'CFL' in (l.get('strLeague') or '') or 'Canadian Football' in (l.get('strLeague') or ''): lid = l.get('idLeague')
+    if not lid:
+        jl = get(f'{TS}/lookupleague.php?id=4405') or {}
+        l = (jl.get('leagues') or [{}])[0]
+        if 'Canadian' in (l.get('strLeague') or '') or 'CFL' in (l.get('strLeague') or ''): lid = '4405'
+    print('thesportsdb liga CFL', lid, flush=True)
+    vistos_cfl = {(f['ko'][:10], f['local'][:6]) for f in filas if f['liga'] == 'cfl'}
+    if lid:
+        for y in list(range(2008, 2021)) + [2023, 2024, 2025, 2026]:
+            j = get(f'{TS}/eventsseason.php?id={lid}&s={y}') or {}
+            evs = j.get('events') or []
+            k = 0
+            for e in evs:
+                if e.get('intHomeScore') in (None, '') or e.get('intAwayScore') in (None, ''): continue
+                ts = e.get('strTimestamp') or ''
+                ko = (ts[:16] + 'Z') if ts else (e.get('dateEvent', '') + 'T' + (e.get('strTime') or '23:00')[:5] + 'Z')
+                if (ko[:10], (e.get('strHomeTeam') or '')[:6]) in vistos_cfl: continue
+                filas.append(dict(liga='cfl', id='tsdb:' + str(e.get('idEvent')), ko=ko, anio=y, local=e.get('strHomeTeam', ''),
+                                  visit=e.get('strAwayTeam', ''), gl=float(e['intHomeScore']), gv=float(e['intAwayScore']),
+                                  sede=sede_cfl(e.get('strHomeTeam', ''), y, e.get('strVenue') or ''), ciudad=e.get('strCity') or '',
+                                  pais_sede='Canada', indoor='', neutral='', temporada='', total_linea='', hcp_local='', proveedor='',
+                                  total_apertura='', cuota_over='', cuota_under='', odds_origen='', hora_aprox=0 if ts else 1))
+                k += 1
+            print('cfl thesportsdb', y, 'eventos', len(evs), 'añadidos', k, flush=True)
+            time.sleep(2)
+    print('cfl TOTAL', sum(1 for f in filas if f['liga'] == 'cfl'), 'con línea', sum(1 for f in filas if f['liga'] == 'cfl' and f['total_linea'] != ''), flush=True)
 
 print('partidos', collections.Counter(f['liga'] for f in filas), flush=True)
 
@@ -257,7 +339,7 @@ for f in filas:
         for k, val in zip(('viento', 'racha', 'lluvia', 'temp', 'lluvia_previa'), r or ('',) * 5):
             f[f'{k}_{fuente}'] = val
 
-cols = list(filas[0].keys())
+cols = list(dict.fromkeys(k for f in filas for k in f))
 nombre = 'partidos.csv.gz' if not SOLO else f'partidos_{"_".join(SOLO)}.csv.gz'
 with gzip.open(f'{OUT}/{nombre}', 'wt', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(filas)
