@@ -1,12 +1,14 @@
 name: Viento CFL y rugby (histórico, comité y registro en papel)
 # Busca el «viento NFL» en CFL, rugby union (Premiership, Top 14, URC, Seis Naciones, Champions Cup), rugby league y GAA.
 # Código: scripts/comite/viento_cfl_rugby/ · datos: rama viento-cfl-rugby-datos. El registro solo apunta en papel: no avisa ni apuesta.
-# orden: sondeo | descarga | analisis | registro ; un solo job a la vez; rama: de dónde se toma el código (por defecto main).
+# orden: sondeo | sondeo2 | descarga | mercado | analisis | registro (cada 3 h, por defecto) ; un solo job a la vez; rama: de dónde se toma el código (por defecto main).
 on:
+  schedule:
+    - cron: '41 */3 * * *'
   workflow_dispatch:
     inputs:
       orden:
-        description: 'sondeo | descarga | analisis | registro'
+        description: 'sondeo | sondeo2 | descarga | mercado | analisis | registro'
         default: 'registro'
       rama:
         description: 'rama del código'

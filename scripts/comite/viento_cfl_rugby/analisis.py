@@ -26,8 +26,8 @@ P['techo'] = pd.to_numeric(P.techo, errors='coerce')
 LIGAS = ['cfl', 'premiership', 'top14', 'urc', 'seis_naciones', 'champions_cup']
 print('=' * 110)
 print('VIENTO CFL Y RUGBY · partidos por liga:', dict(collections.Counter(P.liga)))
-print('con tiempo real:', dict(P[P.viento.notna()].liga.value_counts()), '· con previsto (2022+):', dict(P[pd.to_numeric(P.viento_prev, errors="coerce").notna()].liga.value_counts()))
-print('techo:', dict(P[P.techo == 1].groupby('liga').size()))
+print('con tiempo real:', {k: int(v) for k, v in P[P.viento.notna()].liga.value_counts().items()}, '· con previsto (2022+):', {k: int(v) for k, v in P[pd.to_numeric(P.viento_prev, errors="coerce").notna()].liga.value_counts().items()})
+print('techo:', {k: int(v) for k, v in P[P.techo == 1].groupby('liga').size().items()})
 print('años:', {lg: f'{g.ko.min():%Y}-{g.ko.max():%Y}' for lg, g in P.groupby('liga')})
 
 def esperado(df, n=10):
@@ -46,7 +46,7 @@ P['resid'] = P.total - P.esperado
 
 def ols(y, X):
     X = np.column_stack([np.ones(len(y))] + X); b, *_ = np.linalg.lstsq(X, y, rcond=None)
-    e = y - X @ b; s2 = e @ e / (len(y) - X.shape[1]); se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))
+    e = y - X @ b; s2 = e @ e / (len(y) - X.shape[1]); se = np.sqrt(np.diag(s2 * np.linalg.pinv(X.T @ X)))
     return b, se
 
 print('\n' + '=' * 110 + '\n1) EFECTO FÍSICO: puntos totales reales − esperados (medias móviles), por tramo de tiempo')
@@ -178,7 +178,7 @@ if len(A):
     A['pnl'] = np.where(A.gana == 0.5, 0.0, np.where(A.gana == 1, A.cuota - 1, -1.0))
     for k in ('viento', 'racha', 'lluvia', 'temp', 'viento_x', 'racha_x', 'lluvia_x', 'temp_x', 'techo', 'esperado', 'total'):
         A[k] = [C.loc[i, k] if i is not None and not (isinstance(i, float) and np.isnan(i)) and i in C.index else np.nan for i in A.idx]
-    print(f'apuestas totales: {len(A)} ({A.ko.min():%Y-%m-%d} … {A.ko.max():%Y-%m-%d}) por origen {dict(A.origen.str[:10].value_counts())}; con tiempo {int(A.viento.notna().sum())}')
+    print(f'apuestas totales: {len(A)} ({A.ko.min():%Y-%m-%d} … {A.ko.max():%Y-%m-%d}) por origen {{k: int(v) for k, v in A.origen.str[:10].value_counts().items()}}; con tiempo {int(A.viento.notna().sum())}')
     print(f'«Menos» en TODOS los partidos: ROI {100*A.pnl.mean():+.1f} % (n {len(A)}), menos gana {100*(A.gana==1).mean():.1f} %, cuota media {A.cuota.mean():.3f}')
     n = len(A); c1, c2 = int(n * .5), int(n * .75)
     T = [np.arange(n) < c1, (np.arange(n) >= c1) & (np.arange(n) < c2), np.arange(n) >= c2]
@@ -208,7 +208,7 @@ if len(A):
     fam('lluvia → menos', [(f'≥{u} mm', fuera & (ll >= u)) for u in (0.5, 1, 2)])
     fam('viento o lluvia → menos', [(f'≥{u} mph o ≥{v} mm', fuera & ((w >= u) | (ll >= v))) for u, v in ((12, 1), (15, 2))])
     fam('frío → menos', [(f'≤{u} °C', fuera & (te <= u)) for u in (0, 5, 10)])
-    fam('calma → más (contraste: −pnl)', [('<6 mph y seco', fuera & (w < 6) & (ll == 0))])
+    fam('calma → menos (contraste, no debería ganar)', [('<6 mph y seco', fuera & (w < 6) & (ll == 0))])
     fam('techo → menos (placebo)', [('BC Place/Rogers', A.techo == 1)])
     print(f'\nCFL total: {NF} familias, {NV} variantes. Esperadas por azar ≈ {0.05 * NF:.1f} aprobadas (z>1,65 en el ciego con signo correcto, 5 % por familia).')
     print('APRUEBAN:', APR or 'ninguna')
