@@ -1,0 +1,10 @@
+#!/bin/bash
+# Despachador: vcr.sh <orden> <dir_datos> [extra]
+D=$(cd "$(dirname "$0")" && pwd); ORD=$1; OUT=$2; EXTRA=$3
+case "$ORD" in
+  sondeo)   python3 -I "$D/sondeo.py" "$OUT/sondeo" ;;
+  descarga) python3 -I "$D/descarga.py" "$OUT" "$EXTRA" ;;
+  analisis) python3 -I "$D/analisis.py" "$OUT" "$EXTRA" ;;
+  registro) python3 -I "$D/registro.py" "$OUT" "$EXTRA" ;;
+  *) echo "orden desconocida: $ORD"; exit 1 ;;
+esac
