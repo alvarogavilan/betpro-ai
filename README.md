@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 21:31 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 21:43 UTC.
 
 ## Balance
 
@@ -17,6 +17,21 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-17 | directo_lab | FC Lugano – Sint-Truidense | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Ajax Amsterdam – Getafe | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Lugano – St.Truiden | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Atalanta – Mjaellby | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Panathinaikos – Brighton & Hove Albion | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Pafos – Heart of Midlothian | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Atalanta – Mjällby AIF | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Crewe Alexandra – Salford City | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | FK Crvena Zvezda – Trabzonspor | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | CS Universitatea Craiova – FC Copenhagen | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Universitatea Craiova – F.C. København | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Red Star Belgrade – Trabzonspor | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | FC Twente – Kairat Almaty | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Real Ávila – Real Madrid | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Fleetwood Town – Everton | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Uniao Leiria – FC Porto | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Wisla Plock – Lech Poznan | Menos de 1,5 goles del partido (iba 0-1, min 78) | 1,74 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Panathinaikos – Brighton & Hove Albion | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
@@ -32,7 +47,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-17 | directo_lab | Cádiz – Sporting Gijón | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-4 | 0,00 € |
 | 2026-12-17 | directo_lab | Uniao Leiria – FC Porto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | Wisla Plock – Lech Poznan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
-| 2026-12-17 | directo_lab | Kongsvinger – HamKam | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Kongsvinger – HamKam | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-17 | directo_lab | Al Hilal – Abha | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | Al Riyadh – Al Ittihad | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-17 | directo_lab | Qarabag FK – FC Kapaz | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |

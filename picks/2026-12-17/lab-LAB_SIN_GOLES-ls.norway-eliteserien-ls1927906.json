@@ -9,7 +9,7 @@
  "partido": "Kongsvinger – HamKam",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
  "cuota": 1.71,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.norway-eliteserien",
   "evento": "ls1927906",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-17T21:43:23.245Z"
 }
