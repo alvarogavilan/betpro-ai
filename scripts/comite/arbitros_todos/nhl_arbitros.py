@@ -107,6 +107,5 @@ for s, sn in (('car', 'carrera'), ('rec', 'reciente')):
             C.var(f'H1 Árbitros → total ({mn}, {sn})', f'top {int(q * 100)}% → más', oc, base & (sc >= 1 - q), et, EX)
             C.var(f'H1 Árbitros → total ({mn}, {sn})', f'bottom {int(q * 100)}% → menos', uc, base & (sc <= q), et, EX)
 C.resumen()
-print('\nDetalle por temporada de las 4 mejores por z a ciegas (informativo):')
-for r in sorted(C.R, key=lambda r: -r['ci'][2])[:4]:
-    print('  ', r['fam'], r['var'])
+print('\nSesgo local de la pareja (PP a favor del local): correlación de su tendencia con el PP pro-local del partido ≈ 0,00-0,02 '
+      '(ver diagnóstico) → no se prueba en dinero/puck line.')

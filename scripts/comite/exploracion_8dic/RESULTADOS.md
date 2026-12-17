@@ -483,3 +483,50 @@ reabrir (Polymarket operaciones reales); 3) biatlón: viento en el campo de tiro
 compensación de viento insuficiente (Aldrin 2015); 5) MLB nubosidad en partidos de día; 6) MLB jet lag hacia el este (Song
 2017, PNAS); 7) MLB crepúsculo/sombras; 8) NFL frío extremo en casa vs visitante cálido/domo (Borghesi 2007); 9) tenis:
 velocidad real de la pista por torneo → total de juegos; 10) tenis directo: no favorito que gana el 1.er set.
+## Árbitros en NFL, NHL y fútbol inglés/escocés: extender la pista «NCAAB, trío de pocos TL → menos» (17/12/2026, scripts/comite/arbitros_todos/)
+Idea: la única pista estructural nueva era el trío arbitral de la NCAAB (causal: faltas → TL → puntos; el mercado no lo mueve).
+Se repite el mismo método (tendencia de cada árbitro SOLO con partidos de días anteriores, encogida S/(n+k), «carrera» y «reciente»
+con decaimiento; percentil frente a los partidos previos; los dos lados; ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 % por fecha; aprobación:
+z > 1 en entreno y elegir y ciego con ROI > 0, z > 1,65, n ≥ 80) en los deportes donde el árbitro se conoce antes o al empezar.
+- **Datos**: NFL = nflverse `games.csv` (referee jefe, total_line, cuotas reales de más/menos y hándicap desde 2006) + `stats_team_week`
+  (faltas y yardas de penalti por equipo), 1999-2026, 7.340 partidos, 91 referees (2026 solo trae el referee en 65 de 208 partidos).
+  NHL = NHL API (workflow `arbitros-todos`, release `biblioteca-datos` → `arb__nhl_arbitros.jsonl.gz`: los 2 árbitros, power plays,
+  PIM y lista de penaltis de 25.088 partidos 2007-26, 86 árbitros) + total de cierre con precio real: SBR 2007-22 y ESPN core 2022-26
+  (`arb__nhl_espn_cuotas*.jsonl.gz`; Bet365 en 2.514 partidos, ESPN BET, DraftKings). Fútbol = football-data E0-E3, EC, SC0-SC3
+  2000-27 (`arb__fd.zip`): 73.036 partidos con árbitro (1.163 árbitros), tarjetas, faltas, más/menos 2,5 y AH de Bet365 al cierre
+  (2019-27) y, en una 2.ª pasada 2005-27, la cuota media del mercado (BbAv) antes de 2019. football-data no trae penaltis.
+
+**El efecto arbitral existe en los tres** (la tendencia previa predice lo que el árbitro pita), **pero no llega al marcador**:
+| Deporte | Tendencia → lo que pita (r, ciego) | Tendencia → puntos/goles − cierre (r, ciego) |
+|---|---|---|
+| NFL (referee) | faltas +0,08/+0,10; yardas +0,08/+0,10 | faltas −0,03/−0,02 (¡negativo!) |
+| NHL (pareja) | power plays +0,11/+0,12; menores +0,09/+0,11; goles en PP +0,05/+0,08 | +0,00/+0,01 |
+| Fútbol (árbitro) | tarjetas +0,13/+0,15; faltas +0,14/+0,17 | −0,01/−0,02 |
+| (NCAAB, referencia) | TL +0,18-0,20 | +0,04-0,07 |
+En NFL una falta no suma puntos (mata drives tanto como los alarga); en NHL el PP extra vale ~0,2 goles y el total ya lo absorbe;
+en fútbol el árbitro «tarjetero» no cambia los goles. El sesgo local (faltas/PP/tarjetas a favor del local) tampoco: r ≈ 0,00-0,03.
+
+**Comité** (aprobada = pasa entreno+elegir y gana a ciegas):
+| Prueba | Variantes | Pasan entreno+elegir (azar) | Aprueban (azar) | Mejor a ciegas |
+|---|---|---|---|---|
+| NFL total y hándicap, cuota real nflverse (ciego 2020-11 → 2026) | 52 | 0 (~1,3) | 0 (~0,07) | yardas reciente bottom 10 % → menos +13,6 % (n 132, z 1,67; entreno −1,6 %) |
+| NHL total, SBR + ESPN/Bet365 (ciego 2022-12 → 2026) | 36 | 0 (~0,9) | 0 (~0,05) | PP reciente bottom 20 % → menos +0,3 % (n 1.081, z 0,08) |
+| Fútbol más/menos 2,5 y AH, Bet365 cierre (2019-27; ciego 2025-27) | 52 | 0 (~1,3) | 0 (~0,07) | AH «árbitro de local» top 20 % → local +2,9 % (n 1.166, z 1,11) |
+| Fútbol 2005-27 (Bet365; antes cuota media) | 52 | 0 (~1,3) | 0 (~0,07) | todas ≤ 0 a ciegas |
+| **Total** | **192** | **0 (~4,8)** | **0 (~0,25)** | |
+- Ningún «quintil» del árbitro mueve los goles frente al cierre en fútbol (−0,05 a +0,02 goles) ni en NHL (+0,15 a +0,28, plano).
+- Curiosidad (NO probada, se vio en el ciego y no se puede usar): seguir el historial de «más» del árbitro (puntos/goles − cierre)
+  pierde más que el margen a ciegas en los tres (NFL top 20 % → más −16 %, z −3,1; NHL top 10 % → más −9 %, z −2,7; fútbol
+  top 20 % → más −8 %, z −2,9), pero en ENTRENO no salía (NFL −0,7 %, NHL −6 %); sería la lectura «el mercado sobrerreacciona a los
+  récords O/U de árbitros que publican las webs». Solo vale como hipótesis para un comité futuro con datos nuevos (2027+).
+- Cuándo se conoce el árbitro: NFL (designación días antes, pero nflverse lo rellena tarde: 2026 a medias); NHL solo al empezar
+  (sondeo de la API: `referees: []` antes del partido); fútbol inglés, el lunes/martes de la semana. Mercados de Bet365 donde el
+  árbitro SÍ pesa: «Tarjetas / puntos de tarjeta» (fútbol, Q5 vs Q1 ≈ +0,84 puntos de tarjeta por partido) y «Total de faltas/
+  penaltis» (NFL); **no hay cuotas históricas gratuitas de esos mercados**, así que no se pueden probar (las casas casi seguro
+  usan al árbitro en ellos).
+
+**Veredicto**: **NO** en NFL, NHL ni fútbol (0 de 192 variantes; azar ~4,8 pasarían entreno+elegir y ~0,25 aprobarían). Ninguno
+queda «como la NCAAB» (allí sí había r 0,04-0,07 del trío con los puntos frente al cierre y fuera de muestra +6,4 %). No se monta
+registro en papel ni fila en la app. La pista de árbitros sigue siendo exclusiva de la NCAAB (papel, `ncaab-arbitros-papel`).
+- Scripts: `comun.py`, `descarga.py` (workflow `arbitros-todos`), `nfl_arbitros.py`, `nhl_arbitros.py`, `futbol_arbitros.py`;
+  salidas `salida_nfl.txt`, `salida_nhl.txt`, `salida_futbol.txt`.
