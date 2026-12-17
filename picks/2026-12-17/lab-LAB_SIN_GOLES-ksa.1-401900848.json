@@ -9,7 +9,7 @@
  "partido": "Al Riyadh – Al Ittihad",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
  "cuota": 1.67,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ksa.1",
   "evento": "401900848",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "0-2",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-17T18:14:18.858Z"
 }
