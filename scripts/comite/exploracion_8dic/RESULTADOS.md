@@ -530,3 +530,30 @@ queda «como la NCAAB» (allí sí había r 0,04-0,07 del trío con los puntos f
 registro en papel ni fila en la app. La pista de árbitros sigue siendo exclusiva de la NCAAB (papel, `ncaab-arbitros-papel`).
 - Scripts: `comun.py`, `descarga.py` (workflow `arbitros-todos`), `nfl_arbitros.py`, `nhl_arbitros.py`, `futbol_arbitros.py`;
   salidas `salida_nfl.txt`, `salida_nhl.txt`, `salida_futbol.txt`.
+
+## Top 10 mundial, puntos 5-8: MLB nubes, jet lag y crepúsculo; NFL frío vs visitante cálido/domo (17/12/2026, scripts/comite/mlb_nfl_mundial/)
+Datos: tabla MLB de `mlb-fisico-datos` (StatsAPI 2010-26, SBRO cierre 2010-21 y ESPN 2019-26 con cuotas reales de total y de
+ganador; Bet365 en ESPN cuando está). Nuevos (workflow `mlb-nfl-mundial.yml`, rama `mlb-nfl-mundial-datos`): Open-Meteo
+cloud_cover previsión archivada 2022-26 (158 sede-temporada) y ERA5 2010-21 (350), NASA POWER CLOUD_AMT (508), ponches/jonrones de
+40.478 boxscores. NFL: nflverse games.csv 1999-2026 (copia del 7/12; temperatura 2026 solo en el 24 % de partidos).
+Reparto cronológico 50/25/25; aprueba si ENTRENO y ELEGIR z > 1 y CIEGO ROI > 0, z > 1,65 (n ≥ 80 MLB, ≥ 60 NFL).
+- **Total: 48 variantes (36 MLB + 12 NFL). Pasan ENTRENO+ELEGIR 0 (azar ~1,2). Aprueban 0 (azar ~0,06).**
+- **MLB nubes (14 var.)**: el efecto físico existe y es el de Kent y Sheridan: de día con cielo despejado +0,48 ponches por
+  partido frente a la media (+0,6 pt de K%), con cielo cubierto −0,22 (≈0,7 ponches de diferencia; la nube de Open-Meteo cuadra con la
+  condición oficial: Clear 20 %, Cloudy 82 %). Pero **no mueve las carreras frente a la línea**: % de «más» 47,3 % despejado vs 49,2 %
+  cubierto, ROI de «menos» con nube ≤20 % a ciegas +1,7 % (n 1.291, solo previsión archivada, z 0,62). Ponches del lanzador: sin
+  líneas gratis, no se puede probar el precio (Kalshi solo tiene carreras). Veredicto: **no** para totales; señal física real para
+  «Ponches del lanzador» si algún día hay histórico de líneas.
+- **MLB jet lag hacia el este (16 var.)**: reloj interno que se ajusta 1 h/día (modelo A) y la versión literal de Song (B, el día del
+  viaje no cuenta; sale casi el mismo conjunto). El local con desfase hacia el este gana 47,7 % con implícita 53,7 % (n 535, −6 pt,
+  como Song). Apuesta «visitante cuando el local vuelve al este con desfase»: ENTRENO +12,4 % (n 275, z 1,87), **ELEGIR −1,5 %**
+  (n 115), CIEGO +14,8 % (n 145, z 1,64); junto 2010-26 +10,1 % (n 535, z 2,14; 11 de 16 temporadas positivas). No pasa ELEGIR y
+  el ciego no llega a 1,65: **no aprueba** (cerca; con 16 variantes un máximo así es posible por azar). Visitante con desfase → local:
+  pierde. Total → más: nada (los jonrones suben +0,17 por partido pero la línea ya lo cubre). Bet365 sería **Ganador** (visitante).
+- **MLB crepúsculo (6 var.)**: empezar entre −60 y +30 min de la puesta sube los ponches (+0,4 a +0,9; confundido con
+  septiembre/eliminatorias), pero el «menos» pierde lo que el margen en todas las ventanas (−5 % a ciegas). **No.**
+- **NFL frío en casa vs visitante de domo/clima cálido (12 var.)**: no estaba en las 31 familias (estas no cruzan el frío con el clima
+  habitual del visitante ni prueban el hándicap del local). El efecto Borghesi existió: con dif ≥ 25 °F el local supera el hándicap
+  en +1,8 pts (n 518, z 3,2) en 1999-2026, pero está casi todo en 1999-2013; ELEGIR y CIEGO ≈ 0 (dif ≥ 20 → local: +9,1 % / +0,9 % /
+  +1,7 %; ≤32 °F y visitante cálido: +24,5 % / +12,1 % / +0,7 % con n 29). El mercado ya lo descuenta. Total: nada. **No.**
+- Scripts: `datos_nubes.py` (descarga), `mlb_mundial.py`, `nfl_frio.py`, `comun.py`; salidas `salida_mlb_mundial.txt`, `salida_nfl_frio.txt`.

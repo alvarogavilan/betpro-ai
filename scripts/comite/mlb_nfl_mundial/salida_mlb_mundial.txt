@@ -1,0 +1,121 @@
+partidos 40429 · con total y cuotas 40047 · con ganador a cuota real 40067
+ENTRENO < 2018-05-13 ≤ ELEGIR < 2022-09-27 ≤ CIEGO
+
+nubes por fuente (día, aire libre): {'era5': 7905, 'prevision': 3844, '': 196}
+  nube: media por condición oficial -> {'Clear': 20.2, 'Cloudy': 81.8, 'Drizzle': 98.5, 'Overcast': 86.4, 'Partly Cloudy': 53.1, 'Rain': 96.9, 'Snow': 100.0, 'Sunny': 19.6}
+  nube_power: media por condición oficial -> {'Clear': 24.3, 'Cloudy': 84.2, 'Drizzle': 98.4, 'Overcast': 91.0, 'Partly Cloudy': 55.8, 'Rain': 95.5, 'Snow': 98.8, 'Sunny': 24.3}
+
+1) NUBES · efecto en partidos de DÍA al aire libre (carreras − línea de cierre; ponches/K%/HR frente a la media de la temporada)
+  grupo                                         n  car-línea   %más  ponches±     K%±    HR±
+  día · todos                               11945     +0.391   48.1    +0.125   +0.16 +0.034   (z car-línea +9.29)
+  día · oficial Clear/Sunny                  4231     +0.426   47.7    +0.493   +0.64 +0.027   (z car-línea +6.24)
+  día · oficial Partly Cloudy                4340     +0.321   48.2    +0.019   +0.01 +0.072   (z car-línea +4.33)
+  día · oficial Cloudy/Overcast              3213     +0.414   48.3    -0.203   -0.23 +0.005   (z car-línea +5.34)
+  día · nube ≤ 20 %                          4127     +0.384   47.3    +0.479   +0.63 +0.006   (z car-línea +5.55)
+  día · nube 20-80 %                         3404     +0.332   47.7    +0.036   -0.01 +0.081   (z car-línea +4.08)
+  día · nube ≥ 80 %                          4218     +0.429   49.2    -0.222   -0.26 +0.036   (z car-línea +6.04)
+  noche · oficial Clear (control)            7905     +0.435   49.1    -0.057   -0.02 +0.067   (z car-línea +8.71)
+  noche · oficial Cloudy/Overcast (control)   5562     +0.414   49.0    -0.162   -0.18 +0.056   (z car-línea +6.81)
+
+===== MLB nubosidad en partidos de día → total de carreras =====
+
+-- total de carreras (día, aire libre)
+  oficial Clear/Sunny → menos                                | ENT n= 1860 ROI=  +0.1% z=+0.02 | ELE n= 1070 ROI=  -2.7% z=-0.93 | CIE n= 1104 ROI=  -0.5% z=-0.18 
+  oficial Cloudy/Overcast → más                              | ENT n= 1532 ROI=  -5.1% z=-2.10 | ELE n=  734 ROI=  -8.4% z=-2.37 | CIE n=  741 ROI=  -3.1% z=-0.88 
+  nube ≤ 20 % → menos                                        | ENT n= 1703 ROI=  +0.1% z=+0.05 | ELE n=  968 ROI=  -2.7% z=-0.88 | CIE n= 1291 ROI=  +1.7% z=+0.62 
+  nube ≤ 10 % → menos                                        | ENT n= 1336 ROI=  -2.4% z=-0.90 | ELE n=  800 ROI=  -4.5% z=-1.34 | CIE n= 1054 ROI=  -0.8% z=-0.28 
+  nube ≥ 80 % → más                                          | ENT n= 1974 ROI=  -2.0% z=-0.94 | ELE n= 1030 ROI= -10.7% z=-3.59 | CIE n=  959 ROI=  -1.1% z=-0.36 
+  nube ≥ 90 % → más                                          | ENT n= 1673 ROI=  -1.4% z=-0.61 | ELE n=  855 ROI= -10.5% z=-3.22 | CIE n=  909 ROI=  +0.3% z=+0.10 
+  radiación ≥ 700 W/m² → menos                               | ENT n= 3285 ROI=  -1.5% z=-0.87 | ELE n= 1729 ROI=  -1.4% z=-0.61 | CIE n= 1888 ROI=  +1.0% z=+0.45 
+  radiación ≤ 250 W/m² → más                                 | ENT n=  261 ROI=  +3.8% z=+0.64 | ELE n=  160 ROI= -14.8% z=-1.97 | CIE n=  290 ROI=  +4.9% z=+0.87 
+  nube ≤ 20 % y ≥ 75 °F → menos                              | ENT n=  793 ROI=  -0.8% z=-0.24 | ELE n=  560 ROI=  -0.3% z=-0.07 | CIE n=  728 ROI=  -1.8% z=-0.51 
+  nube ≥ 80 % y < 75 °F → más                                | ENT n= 1213 ROI=  -3.0% z=-1.07 | ELE n=  613 ROI= -13.2% z=-3.42 | CIE n=  655 ROI=  -0.8% z=-0.21 
+  oficial Clear/Sunny, línea ≤ 8 → menos                     | ENT n=  948 ROI=  +1.1% z=+0.34 | ELE n=  363 ROI=  -8.0% z=-1.60 | CIE n=  418 ROI=  -0.8% z=-0.17 
+  oficial Clear/Sunny, línea ≥ 9 → menos                     | ENT n=  591 ROI=  +0.7% z=+0.18 | ELE n=  454 ROI=  -0.6% z=-0.13 | CIE n=  306 ROI=  -0.1% z=-0.02 
+  nube ≤ 20 % → más (contraste)                              | ENT n= 1703 ROI=  -9.2% z=-3.95 | ELE n=  970 ROI=  -6.4% z=-2.08 | CIE n= 1291 ROI= -10.3% z=-3.88 
+  nube ≥ 80 % → menos (contraste)                            | ENT n= 1974 ROI=  -6.6% z=-3.09 | ELE n= 1031 ROI=  +1.2% z=+0.40 | CIE n=  959 ROI=  -7.6% z=-2.47 
+
+RESUMEN MLB nubosidad en partidos de día → total de carreras: 14 variantes (14 evaluables). Pasan ENTRENO+ELEGIR 0 (azar ~0.35); APRUEBAN 0 (azar ~0.017)
+  ciego solo con PREVISIÓN archivada (2022-26):
+    nube ≤ 20 % → menos                      n= 1291 ROI=  +1.7% z=+0.62
+    nube ≤ 10 % → menos                      n= 1054 ROI=  -0.8% z=-0.28
+    nube ≥ 80 % → más                        n=  959 ROI=  -1.1% z=-0.36
+    nube ≥ 90 % → más                        n=  909 ROI=  +0.3% z=+0.10
+    radiación ≥ 700 W/m² → menos             n= 1888 ROI=  +1.0% z=+0.45
+    radiación ≤ 250 W/m² → más               n=  290 ROI=  +4.9% z=+0.87
+
+2) JET LAG · reparto del desfase hacia el este (lag>0):
+   local  : {-4.0: 6, -3.0: 6, -2.0: 280, -1.0: 650, 0.0: 38798, 1.0: 608, 2.0: 5}
+   visit. : {-4.0: 3, -3.0: 3, -2.0: 329, -1.0: 998, 0.0: 38093, 1.0: 921, 2.0: 6}
+   tasa de victorias del local: todos 0.5342 · local con lag este ≥1 0.4749 (n 537) · visitante con lag este ≥1 0.517 (n 851)
+   local lag este ≥1          n=  535  gana local 0.4766  implícita 0.5372  dif -0.0606  carreras−línea +0.627
+   local lag este ≥2          n=    4  gana local 0.7500  implícita 0.5226  dif +0.2274  carreras−línea -1.750
+   visitante lag este ≥1      n=  848  gana local 0.5177  implícita 0.5352  dif -0.0175  carreras−línea +0.616
+   visitante lag este ≥2      n=    6  gana local 0.3333  implícita 0.5651  dif -0.2318  carreras−línea +0.750
+   local lag oeste ≤−2        n=  292  gana local 0.5479  implícita 0.5467  dif +0.0012  carreras−línea +0.497
+   visitante lag oeste ≤−2    n=  335  gana local 0.5612  implícita 0.5441  dif +0.0171  carreras−línea -0.019
+
+   efecto en total/ponches/jonrones
+  grupo                                         n  car-línea   %más  ponches±     K%±    HR±
+  sin jet lag                               38904     +0.439   48.9    +0.019   +0.04 +0.050   (z car-línea +19.39)
+  algún equipo con lag este ≥1               1464     +0.651   50.7    -0.080   -0.14 +0.170   (z car-línea +5.61)
+  algún equipo con lag este ≥2                 11     +0.273   40.0    +1.735   +3.71 -0.665   (z car-línea +0.21)
+  local con lag este ≥1                       537     +0.627   49.5    -0.000   -0.06 +0.170   (z car-línea +3.33)
+  visitante con lag este ≥1                   851     +0.617   51.2    -0.156   -0.17 +0.181   (z car-línea +4.03)
+   modelo B, reparto del desfase hacia el este · local: {-5.0: 7, -4.0: 5, -3.0: 280, -2.0: 645, -1.0: 1338, 0.0: 36202, 1.0: 1267, 2.0: 602, 3.0: 7}
+
+===== MLB jet lag hacia el este (Song, PNAS 2017) → ganador y total =====
+
+-- ganador
+  contra el equipo con lag este ≥1                           | ENT n=  726 ROI=  +0.1% z=+0.03 | ELE n=  303 ROI=  -1.9% z=-0.32 | CIE n=  355 ROI=  +0.3% z=+0.06 
+  contra el equipo con lag este ≥2                           | ENT n=    9 ROI= -62.7% z=-2.52 | ELE n=    1 | CIE n=    0 
+  local con lag este ≥1 → visitante                          | ENT n=  275 ROI= +12.4% z=+1.87 | ELE n=  115 ROI=  -1.5% z=-0.15 | CIE n=  145 ROI= +14.8% z=+1.64 
+  local con lag este ≥2 → visitante                          | ENT n=    4 ROI= -54.2% z=-1.18 | ELE n=    0 | CIE n=    0 
+  visitante con lag este ≥1 → local                          | ENT n=  451 ROI=  -7.4% z=-1.69 | ELE n=  188 ROI=  -2.1% z=-0.29 | CIE n=  210 ROI=  -9.7% z=-1.54 
+  visitante con lag este ≥2 → local                          | ENT n=    5 ROI= -69.5% z=-2.28 | ELE n=    1 | CIE n=    0 
+  local vuelve al este (salto ≥2 tras viaje) → visitante     | ENT n=  266 ROI= +10.5% z=+1.56 | ELE n=  115 ROI=  -1.5% z=-0.15 | CIE n=  143 ROI= +15.0% z=+1.65 
+  contraste: lag OESTE ≤−2 → en contra                       | ENT n=  310 ROI=  -7.7% z=-1.36 | ELE n=  102 ROI= +10.7% z=+1.09 | CIE n=  143 ROI=  +5.7% z=+0.64 
+
+-- total
+  algún equipo con lag este ≥1 → más                         | ENT n=  715 ROI=  -0.3% z=-0.08 | ELE n=  302 ROI=  -6.9% z=-1.26 | CIE n=  370 ROI=  -4.3% z=-0.87 
+  algún equipo con lag este ≥2 → más                         | ENT n=    9 ROI= -14.9% z=-0.44 | ELE n=    1 | CIE n=    0 
+  local con lag este ≥1 → más                                | ENT n=  262 ROI=  -5.8% z=-0.97 | ELE n=  105 ROI=  -8.5% z=-0.90 | CIE n=  140 ROI=  -0.7% z=-0.09 
+  ambos con lag este ≥1 → más                                | ENT n=   32 ROI= +12.2% z=+0.73 | ELE n=   17 ROI= +22.6% z=+1.00 | CIE n=   25 ROI= -24.2% z=-1.28 
+
+-- ganador B
+  modelo B: contra el equipo con lag este ≥2                 | ENT n=  719 ROI=  +0.2% z=+0.06 | ELE n=  300 ROI=  -2.3% z=-0.40 | CIE n=  355 ROI=  -0.2% z=-0.03 
+  modelo B: local con lag este ≥2 → visitante                | ENT n=  277 ROI= +12.3% z=+1.86 | ELE n=  116 ROI=  -0.5% z=-0.05 | CIE n=  145 ROI= +14.8% z=+1.64 
+  modelo B: visitante con lag este ≥2 → local                | ENT n=  442 ROI=  -7.4% z=-1.66 | ELE n=  184 ROI=  -3.4% z=-0.49 | CIE n=  210 ROI= -10.5% z=-1.67 
+
+-- total B
+  modelo B: algún equipo con lag este ≥2 → más               | ENT n=  709 ROI=  +1.1% z=+0.31 | ELE n=  298 ROI=  -6.4% z=-1.15 | CIE n=  368 ROI=  -4.8% z=-0.96 
+
+RESUMEN MLB jet lag hacia el este (Song, PNAS 2017) → ganador y total: 16 variantes (11 evaluables). Pasan ENTRENO+ELEGIR 0 (azar ~0.40); APRUEBAN 0 (azar ~0.020)
+
+3) CREPÚSCULO · comprobación: mediana de (inicio − puesta) para partidos de noche -66.1 min; de día -405.9
+
+   efecto por franja de inicio respecto a la puesta de sol (aire libre)
+  grupo                                         n  car-línea   %más  ponches±     K%±    HR±
+  < −180 min                                11746     +0.382   47.9    +0.067   +0.11 +0.040   (z car-línea +9.02)
+  −180…−90                                   5575     +0.510   49.6    -0.390   -0.55 +0.117   (z car-línea +8.55)
+  −90…−60                                    6363     +0.528   49.9    -0.396   -0.57 +0.153   (z car-línea +8.87)
+  −60…−30                                    5506     +0.434   49.2    -0.212   -0.26 +0.045   (z car-línea +7.50)
+  −30…0                                      2804     +0.538   50.3    +0.375   +0.46 +0.006   (z car-línea +6.85)
+  0…+30                                      1027     +0.371   48.4    +0.581   +0.92 +0.002   (z car-línea +2.86)
+  > +30                                       323     +0.440   43.1    +1.505   +2.10 -0.093   (z car-línea +1.81)
+  −60…+30 y oficial Clear/Sunny              3874     +0.389   48.9    +0.125   +0.21 +0.003   (z car-línea +5.73)
+  −60…+30 y nublado                          2197     +0.364   49.0    +0.098   +0.21 -0.020   (z car-línea +4.07)
+
+===== MLB crepúsculo al inicio → total de carreras =====
+
+-- total de carreras
+  inicio −60…+30 min de la puesta → menos                    | ENT n= 4945 ROI=  -4.5% z=-3.28 | ELE n= 2117 ROI=  -1.1% z=-0.52 | CIE n= 1807 ROI=  -5.7% z=-2.50 
+  inicio −60…+30 y Clear/Sunny → menos                       | ENT n= 1959 ROI=  -1.7% z=-0.80 | ELE n=  923 ROI=  -0.7% z=-0.21 | CIE n=  808 ROI=  -8.6% z=-2.56 
+  inicio −90…0 → menos                                       | ENT n= 7401 ROI=  -4.5% z=-4.03 | ELE n= 3428 ROI=  -3.1% z=-1.89 | CIE n= 3150 ROI=  -5.4% z=-3.17 
+  inicio −30…+30 → menos                                     | ENT n= 2105 ROI=  -5.7% z=-2.73 | ELE n=  838 ROI=  -2.8% z=-0.85 | CIE n=  667 ROI=  -5.2% z=-1.38 
+  inicio −60…+30 y Clear/Sunny/Partly → menos                | ENT n= 3611 ROI=  -4.5% z=-2.80 | ELE n= 1639 ROI=  -0.3% z=-0.11 | CIE n= 1418 ROI=  -6.8% z=-2.68 
+  inicio −90…−30 → menos                                     | ENT n= 5872 ROI=  -3.7% z=-2.93 | ELE n= 2837 ROI=  -2.9% z=-1.63 | CIE n= 2624 ROI=  -5.9% z=-3.17 
+
+RESUMEN MLB crepúsculo al inicio → total de carreras: 6 variantes (6 evaluables). Pasan ENTRENO+ELEGIR 0 (azar ~0.15); APRUEBAN 0 (azar ~0.007)
+
+TOTAL MLB: 36 variantes · pasan ENTRENO+ELEGIR 0 (azar ~0.91) · aprueban 0 (azar ~0.045)
