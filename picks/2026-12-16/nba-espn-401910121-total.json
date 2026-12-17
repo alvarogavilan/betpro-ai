@@ -19,5 +19,15 @@
  "marcador": "112-130",
  "detalle": "242 puntos",
  "liquidado": "2026-12-17T02:34:18.877Z",
- "avisado": "2026-12-17T02:34:18.877Z"
+ "avisado": "2026-12-17T02:34:18.877Z",
+ "cierre_sm": 1.8,
+ "clv_sm": 0.0389,
+ "sm": {
+  "evento": "Cleveland Cavaliers at Orlando Magic",
+  "inicio": "2026-12-17T00:00:00Z",
+  "mercado": "Over/under 217.5 (including overtime)",
+  "contrato": "Over 217.5 points",
+  "foto": "2026-12-16T23:58:29.018Z",
+  "faltan": 2
+ }
 }
