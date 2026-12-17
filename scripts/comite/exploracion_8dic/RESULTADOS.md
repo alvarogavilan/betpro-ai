@@ -628,3 +628,37 @@ estudios), pero es pequeño, se ha ido reduciendo y el precio de cierre ya lo re
 monta aviso ni fila en la app. Mercado Bet365 que habría sido: «Resultado final» (1) o «Hándicap asiático» del local cuando el
 visitante viene de hierba natural; y «Más de 2,5 goles» el primer año de un campo artificial nuevo (pista débil, n pequeña).
 Scripts: `datos.py`, `estadios.py`, `temporadas.py`, `wiki.py`, `analisis.py`; salida `salida.txt`, `variantes.csv`.
+
+## Invierno: viento en biatlón y saltos de esquí (17/12/2026, scripts/comite/invierno_viento/)
+Datos gratis y sin registro: PDF oficiales públicos de la IBU (ibu.blob.core.windows.net, los que enlazan la web y Wikipedia;
+la API del datacenter responde 401 sin su parámetro privado y **no** se usó) y PDF oficiales de la FIS (web pública); Open-Meteo
+(ERA5, previsión archivada y previsión del día anterior). Descargas en `invierno-viento.yml` (un solo job a la vez), datos en la
+rama `invierno-viento-datos`. Salidas: `salida_biatlon.txt`, `salida_saltos.txt`.
+
+**Biatlón (top 10 n.º 3).** 17.529 biatleta-sprint, 176 carreras 2020-26 (Copa del Mundo e IBU Cup; los PDF anteriores a 2020
+no existen en esa ruta). Hora de salida exacta de la lista oficial y viento en la hora aproximada de cada tanda de tiro.
+- Entre carreras sí: +0,045 fallos por cada 10 disparos por m/s de racha (z 6,8, 174 carreras). Pero eso lo sufre todo el campo.
+- Dentro de una carrera (lo que importa para un cara a cara): la diferencia de viento entre franjas es diminuta (DE 0,1-0,2 m/s
+  con datos horarios; también con el viento medido por la IBU en el estadio) y no hay efecto: fallos z −1,7 a +1,4, puesto
+  z −1,6 a +1,5 según fuente (n 6.886-15.851).
+- Regla de apuesta (previsión por mitad de dorsales, 12 variantes, ENTRENO/ELEGIR/CIEGO por fecha): elegida en ELEGIR →
+  CIEGO −1,1 puntos de percentil (signo contrario), pares parejos 47,1 % para la mitad «tranquila». 0 de 12 aprueban (azar 0,6).
+- **Veredicto: NO.** El mecanismo de las olas del golf no se traslada: una salida de sprint dura ~1 h y la previsión no
+  distingue franjas. Queda registro en papel automático por si las rachas previstas difieren ≥0,3 m/s en alguna carrera.
+
+**Saltos de esquí (top 10 n.º 4).** 26.134 saltos de Copa del Mundo 2013-26 (416 pruebas, hombres y mujeres) con viento medido
+y puntos de viento por salto.
+- La compensación de la FIS se queda corta, como dijo Aldrin (2015): en unidades del factor de viento de cara falta un 57 %
+  (z 12,8); de cara 67 %, de cola 35 %. Se repite en las tres partes: ENTRENO +72 % (z 10,2), ELEGIR +57 % (z 6,9), CIEGO
+  2025-26 +31 % (z 5,0; de cara +41 %, z 4,8; de cola +14 %, z 1,5). Va bajando con los años. Hombres +66 %, mujeres +33 %.
+- Un saltador con 0,5 m/s más de cara que la media gana ~3,7 puntos netos; la «suerte» típica es ±2,6 puntos por salto.
+- El viento NO se repite entre rondas (r −0,003, 10.299 pares): no se puede anticipar antes de la prueba; la previsión por
+  franja no sirve aquí.
+- Regla en directo tras la 1.ª ronda (cara a cara a resultado final, 4 umbrales): umbral elegido en ELEGIR (≥6 pts de
+  suerte por encima de la ventaja, 56,6 %) → CIEGO 55,1 % (140/254 pares, z ≈ 1,6 sin corregir la dependencia entre pares).
+  Sin precio histórico (Bet365 en directo no es gratis; Polymarket/Kalshi solo tuvieron mercados olímpicos de febrero de 2026,
+  ya cerrados; Smarkets no ofrece invierno): **no aprobada**.
+- **Veredicto: efecto físico SÍ (vigila); apuesta: papel.** Registro automático cada 2 h (`registro_saltos.py`): si hay
+  prueba hoy con el PDF «Results 1st Round», escribe la clasificación corregida y los pares en
+  `datos/registro/saltos/vivo/<prueba>.txt`; al publicarse el oficial, liquida los pares. Mercado Bet365: **«Cara a cara»
+  en directo** (o Top 3/10) tras la 1.ª ronda. Pasa a dinero solo si ≥100 pares anotados con la cuota real dan ganancia.

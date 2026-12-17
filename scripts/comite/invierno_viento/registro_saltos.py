@@ -10,7 +10,7 @@ Ficheros: datos/registro/saltos/vivo/<raceid>.txt · datos/registro/saltos/papel
 import os, re, json, time
 from datetime import datetime, timedelta
 import saltos as SA
-from tabla_saltos import J, NOM
+from tabla_saltos import saltadores
 
 BH, BT, UMBRAL = 0.45, 0.07, 6.0
 TEMP = int(os.environ.get('INV_TEMP_FIS') or 2027)
@@ -18,17 +18,7 @@ TEMP = int(os.environ.get('INV_TEMP_FIS') or 2027)
 
 def ronda1(t):
     """[(nombre, pts R1, viento R1, factor_cara, factor_cola, total final o None)] desde el texto de un PDF de resultados."""
-    i0 = max(t.find('RANK'), 0); i1 = t.find('Competition Management', i0)
-    out, act = [], None
-    for l in t[i0:i1 if i1 > 0 else None].splitlines():
-        m = J.search(l)
-        if not m:
-            continue
-        nm = NOM.match(l)
-        if nm:
-            act = {'n': re.sub(r'\s+', ' ', nm.group(1)), 'r': [m.groups()]}; out.append(act)
-        elif act:
-            act['r'].append(m.groups())
+    out = [{'n': n, 'r': g} for n, _, g in saltadores(t)]
     fa = {'c': [], 't': []}
     for a in out:
         for g in a['r']:

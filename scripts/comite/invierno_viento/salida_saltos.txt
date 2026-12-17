@@ -1,0 +1,23 @@
+Saltos: 26134 · pruebas: 416 (2013-12-14 → 2026-12-13) · saltadores: 562 · cortes ELEGIR 2022-03-19, CIEGO 2024-12-29
+
+== 1) ¿Compensación de viento corta? (pendiente en fracción del factor de viento de cara; 0 = justa) ==
+  TODO     lineal b=+0.565 (z +12.75) · cara b=+0.674 (z +11.37) · cola b=+0.351 (z +5.29) · saltos 25709 · pruebas 396
+  ENTRENO  lineal b=+0.718 (z +10.15) · cara b=+0.787 (z +8.41) · cola b=+0.550 (z +5.09) · saltos 11523 · pruebas 188
+  ELEGIR   lineal b=+0.568 (z +6.89) · cara b=+0.697 (z +6.48) · cola b=+0.341 (z +2.70) · saltos 7480 · pruebas 104
+  CIEGO    lineal b=+0.305 (z +4.96) · cara b=+0.411 (z +4.78) · cola b=+0.143 (z +1.53) · saltos 6706 · pruebas 104
+  hombres  lineal b=+0.659 (z +12.26) · cara b=+0.783 (z +11.14) · cola b=+0.414 (z +5.46) · saltos 19636 · pruebas 298
+  mujeres  lineal b=+0.334 (z +5.06) · cara b=+0.398 (z +4.51) · cola b=+0.210 (z +1.74) · saltos 6073 · pruebas 98
+  Lectura: con b=+0.718 (ENTRENO) un saltador con 0,5 m/s más de cara que la media gana +3.7 puntos netos (factor medio 10.3 pts por m/s).
+  DE del viento dentro de una ronda: 0.35 m/s → «suerte» típica ±2.6 puntos por salto
+
+== 2) ¿El viento se repite para el mismo saltador entre rondas? ==
+  pares R1-R2: 10299 · correlación -0.003 (z ≈ -0.3)
+
+== 3) Regla en directo tras la 1.ª ronda: «el que va detrás con peor viento» gana el cara a cara final ==
+  suerte − ventaja ≥ 0 pts: ENTRENO 2128/4378 = 48.6 % · ELEGIR 1218/2705 = 45.0 % · CIEGO 1031/2422 = 42.6 %
+  suerte − ventaja ≥ 2 pts: ENTRENO 1016/1888 = 53.8 % · ELEGIR 554/1127 = 49.2 % · CIEGO 499/1139 = 43.8 %
+  suerte − ventaja ≥ 4 pts: ENTRENO 412/697 = 59.1 % · ELEGIR 261/498 = 52.4 % · CIEGO 250/514 = 48.6 %
+  suerte − ventaja ≥ 6 pts: ENTRENO 160/264 = 60.6 % · ELEGIR 98/173 = 56.6 % · CIEGO 140/254 = 55.1 %
+  (50 % = la suerte de viento de la R1 se corrige del todo en la R2; >50 % = gana el que iba detrás. El precio real del cara a cara en directo no está disponible gratis: solo papel.)
+
+Variantes probadas en la regla: 4 umbrales (por azar ~0,2 con z>1,65 a ciegas).
