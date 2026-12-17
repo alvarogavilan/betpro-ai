@@ -1,0 +1,128 @@
+NFL partidos 7340 (1999-2026), con faltas 7337, referees 91
+Evaluables 6260 · ENTRENO < 2013-12-15 ≤ ELEGIR < 2020-11-08 ≤ CIEGO (hasta 2026-10-08)
+Control: más 48.6% · ROI más -4.6% · menos -1.6%
+
+Diagnóstico (correlación ENTRENO | ELEGIR | CIEGO, referees con ≥16 partidos previos):
+   r_pen_car → faltas − media   : +0.103 (n3119) | +0.159 (n1571) | +0.077 (n1570)
+   r_yds_car → yardas − media   : +0.089 (n3119) | +0.155 (n1571) | +0.078 (n1570)
+   r_pen_car → puntos − cierre  : -0.023 (n3119) | +0.045 (n1571) | -0.032 (n1570)
+   r_yds_car → puntos − cierre  : -0.025 (n3119) | +0.039 (n1571) | -0.028 (n1570)
+   r_tot_car → puntos − cierre  : +0.013 (n3119) | -0.027 (n1571) | -0.032 (n1570)
+   r_hp_car → faltas pro-local : -0.033 (n2566) | +0.007 (n1421) | -0.016 (n1570)
+   r_hp_car → ATS local        : +0.007 (n3119) | -0.006 (n1571) | -0.036 (n1570)
+   r_h_car → ATS local        : -0.005 (n3119) | -0.005 (n1571) | -0.008 (n1570)
+   r_pen_rec → faltas − media   : +0.127 (n3119) | +0.156 (n1571) | +0.102 (n1570)
+   r_yds_rec → yardas − media   : +0.114 (n3119) | +0.146 (n1571) | +0.100 (n1570)
+   r_pen_rec → puntos − cierre  : -0.024 (n3119) | +0.041 (n1571) | -0.024 (n1570)
+   r_yds_rec → puntos − cierre  : -0.025 (n3119) | +0.035 (n1571) | -0.023 (n1570)
+   r_tot_rec → puntos − cierre  : +0.003 (n3119) | -0.028 (n1571) | -0.041 (n1570)
+   r_hp_rec → faltas pro-local : -0.049 (n2566) | +0.022 (n1421) | -0.013 (n1570)
+   r_hp_rec → ATS local        : +0.009 (n3119) | +0.010 (n1571) | -0.016 (n1570)
+   r_h_rec → ATS local        : -0.014 (n3119) | -0.008 (n1571) | -0.002 (n1570)
+
+Referee por faltas (carrera) → faltas: quintil → r_pen (media) · % >0 sin empates · n   [todo | ciego]
+   Q1:  -0.73 · 39.4% · n 1210 |  -0.31 · 43.3% · n  305
+   Q2:  -0.41 · 42.7% · n 1279 |  -0.18 · 44.7% · n  358
+   Q3:  +0.10 · 47.7% · n 1240 |  +0.12 · 47.1% · n  293
+   Q4:  +0.53 · 51.3% · n 1202 |  +0.57 · 55.2% · n  346
+   Q5:  +0.39 · 50.6% · n 1310 |  +0.13 · 47.5% · n  263
+
+Referee por faltas (carrera) → puntos − cierre: quintil → r_tot (media) · % >0 sin empates · n   [todo | ciego]
+   Q1:  +0.84 · 48.8% · n 1210 |  +1.26 · 48.8% · n  305
+   Q2:  +0.80 · 49.6% · n 1279 |  +0.14 · 47.9% · n  358
+   Q3:  +0.62 · 48.1% · n 1240 |  +1.07 · 48.8% · n  293
+   Q4:  +0.71 · 51.5% · n 1202 |  +0.67 · 51.3% · n  346
+   Q5:  +0.38 · 48.6% · n 1310 |  -0.85 · 44.6% · n  263
+
+Referee por yardas (carrera) → puntos − cierre: quintil → r_tot (media) · % >0 sin empates · n   [todo | ciego]
+   Q1:  +0.80 · 49.1% · n 1250 |  +0.47 · 46.6% · n  315
+   Q2:  +0.93 · 49.5% · n 1211 |  +1.05 · 50.4% · n  351
+   Q3:  +1.05 · 50.0% · n 1331 |  +0.45 · 48.1% · n  322
+   Q4:  -0.05 · 48.8% · n 1138 |  +0.28 · 49.2% · n  307
+   Q5:  +0.54 · 49.3% · n 1316 |  +0.03 · 47.4% · n  273
+
+[N1 Referee → total (faltas, carrera)]
+   top 10% → más                                                    -3.4% n  321 z-0.64 |   +4.1% n  189 z+0.58 | CIEGO   -7.3% n  114 z-0.80 | 2024-26   +nan% n   18 z+0.00
+   bottom 10% → menos                                               -3.8% n  306 z-0.68 |   +9.7% n  178 z+1.33 | CIEGO   -1.6% n  123 z-0.18 | 2024-26  -23.9% n   52 z-1.83
+   top 20% → más                                                    -4.9% n  697 z-1.35 |   -1.6% n  364 z-0.32 | CIEGO  -14.6% n  268 z-2.50 | 2024-26  -15.0% n   71 z-1.33
+   bottom 20% → menos                                               -4.9% n  660 z-1.30 |  +12.5% n  246 z+2.02 | CIEGO   -1.4% n  305 z-0.25 | 2024-26  -14.4% n  131 z-1.74
+   top 33% → más                                                    -4.6% n 1075 z-1.57 |   -0.9% n  552 z-0.22 | CIEGO   -7.2% n  479 z-1.65 | 2024-26   -6.5% n  190 z-0.94
+   bottom 33% → menos                                               -7.2% n 1060 z-2.45 |   +2.6% n  429 z+0.54 | CIEGO   +0.2% n  562 z+0.06 | 2024-26  -17.0% n  188 z-2.46
+
+[N1 Referee → total (yardas de penalti, carrera)]
+   top 10% → más                                                    -4.3% n  304 z-0.78 |   +5.0% n  236 z+0.79 | CIEGO  -16.2% n  152 z-2.09 | 2024-26   +nan% n   25 z+0.00
+   bottom 10% → menos                                               +0.5% n  314 z+0.09 |  +11.1% n  179 z+1.53 | CIEGO   +3.1% n  125 z+0.36 | 2024-26  -16.2% n   45 z-1.14
+   top 20% → más                                                    -6.6% n  685 z-1.81 |   +1.5% n  370 z+0.29 | CIEGO   -9.5% n  275 z-1.64 | 2024-26   +0.7% n   91 z+0.07
+   bottom 20% → menos                                               -6.4% n  676 z-1.74 |   +8.9% n  260 z+1.47 | CIEGO   +2.6% n  316 z+0.49 | 2024-26  -16.3% n  118 z-1.86
+   top 33% → más                                                    -6.7% n 1109 z-2.32 |   -4.4% n  508 z-1.02 | CIEGO  -11.3% n  475 z-2.57 | 2024-26  -11.6% n  190 z-1.68
+   bottom 33% → menos                                               -4.7% n 1041 z-1.59 |   +3.0% n  453 z+0.65 | CIEGO   -3.3% n  530 z-0.78 | 2024-26  -19.8% n  168 z-2.71
+
+[N1 Referee → total (puntos−cierre, carrera)]
+   top 10% → más                                                    -2.4% n  357 z-0.48 |   +nan% n   25 z+0.00 | CIEGO  -15.7% n  154 z-2.04 | 2024-26   -6.4% n   47 z-0.45
+   bottom 10% → menos                                               +2.4% n  253 z+0.40 |   +0.1% n  232 z+0.01 | CIEGO  -16.7% n  101 z-1.76 | 2024-26   +nan% n   17 z+0.00
+   top 20% → más                                                    -0.7% n  688 z-0.20 |   -8.3% n  208 z-1.23 | CIEGO  -16.1% n  341 z-3.14 | 2024-26  -10.1% n  138 z-1.25
+   bottom 20% → menos                                               -0.9% n  577 z-0.24 |   +6.4% n  413 z+1.34 | CIEGO   -5.4% n  241 z-0.88 | 2024-26   -2.7% n   63 z-0.22
+   top 33% → más                                                    -0.3% n 1059 z-0.10 |   -9.7% n  381 z-1.95 | CIEGO  -10.0% n  552 z-2.45 | 2024-26   -8.6% n  221 z-1.34
+   bottom 33% → menos                                               -4.0% n  994 z-1.31 |   +0.2% n  658 z+0.05 | CIEGO   -1.3% n  492 z-0.31 | 2024-26   -5.0% n  124 z-0.59
+
+[N2 Referee → hándicap (faltas pro-local, carrera)]
+   top 10% → local                                                  -7.8% n  169 z-1.07 |   +4.4% n  257 z+0.73 | CIEGO   -1.7% n  128 z-0.20 | 2024-26   -8.6% n   51 z-0.65
+   bottom 10% → visitante                                           +2.1% n  340 z+0.40 |   +0.5% n  164 z+0.06 | CIEGO   -7.1% n  160 z-0.93 | 2024-26   -2.7% n   67 z-0.23
+   top 20% → local                                                  -3.9% n  506 z-0.91 |   +0.2% n  352 z+0.05 | CIEGO  -13.0% n  332 z-2.51 | 2024-26  -15.0% n  126 z-1.77
+   bottom 20% → visitante                                           +3.0% n  602 z+0.77 |   +0.1% n  349 z+0.02 | CIEGO   -5.1% n  365 z-1.03 | 2024-26   -2.8% n  138 z-0.35
+
+[N2 Referee → hándicap (ATS local, carrera)]
+   top 10% → local                                                  -7.0% n  255 z-1.18 |  -11.0% n   88 z-1.05 | CIEGO   +5.5% n  151 z+0.71 | 2024-26   +9.1% n  106 z+1.00
+   bottom 10% → visitante                                           -5.3% n  152 z-0.67 |   -2.6% n  116 z-0.29 | CIEGO   -4.4% n  216 z-0.67 | 2024-26   -9.1% n   37 z-0.58
+   top 20% → local                                                  -6.7% n  555 z-1.64 |   -4.8% n  362 z-0.96 | CIEGO   -1.2% n  250 z-0.20 | 2024-26   +7.1% n  124 z+0.84
+   bottom 20% → visitante                                           -6.3% n  457 z-1.39 |   +5.2% n  227 z+0.81 | CIEGO   -0.2% n  364 z-0.05 | 2024-26   -6.8% n   69 z-0.60
+
+[N1 Referee → total (faltas, reciente)]
+   top 10% → más                                                    -1.8% n  355 z-0.34 |   +9.4% n  157 z+1.22 | CIEGO  -16.6% n  153 z-2.15 | 2024-26  -15.6% n   87 z-1.53
+   bottom 10% → menos                                               -7.3% n  284 z-1.29 |  +17.3% n  155 z+2.24 | CIEGO  +12.4% n  124 z+1.46 | 2024-26   +nan% n   24 z+0.00
+   top 20% → más                                                    -4.5% n  666 z-1.21 |   +0.7% n  310 z+0.12 | CIEGO  -10.2% n  323 z-1.92 | 2024-26   -9.6% n  169 z-1.31
+   bottom 20% → menos                                               -9.3% n  637 z-2.45 |   +4.4% n  264 z+0.73 | CIEGO   +7.6% n  281 z+1.34 | 2024-26   +3.2% n   66 z+0.27
+   top 33% → más                                                    -6.3% n 1094 z-2.18 |   +0.1% n  487 z+0.02 | CIEGO   -8.9% n  533 z-2.15 | 2024-26   -7.8% n  259 z-1.31
+   bottom 33% → menos                                               -6.2% n 1037 z-2.07 |   +2.7% n  505 z+0.63 | CIEGO   -0.9% n  490 z-0.22 | 2024-26  -18.2% n  158 z-2.41
+
+[N1 Referee → total (yardas de penalti, reciente)]
+   top 10% → más                                                    -4.4% n  366 z-0.87 |   +7.4% n  138 z+0.90 | CIEGO  -19.5% n  136 z-2.39 | 2024-26  -26.3% n   49 z-1.96
+   bottom 10% → menos                                               -1.6% n  306 z-0.29 |  +12.4% n  154 z+1.59 | CIEGO  +13.6% n  132 z+1.67 | 2024-26   +nan% n   28 z+0.00
+   top 20% → más                                                    -6.1% n  699 z-1.69 |   +3.6% n  281 z+0.62 | CIEGO  -12.2% n  308 z-2.24 | 2024-26  -10.3% n  130 z-1.23
+   bottom 20% → menos                                               -4.5% n  636 z-1.18 |   +5.6% n  299 z+1.00 | CIEGO   +3.2% n  297 z+0.58 | 2024-26  -10.5% n   89 z-1.03
+   top 33% → más                                                    -8.1% n 1098 z-2.80 |   -0.1% n  482 z-0.03 | CIEGO   -9.0% n  516 z-2.14 | 2024-26   -6.2% n  232 z-0.98
+   bottom 33% → menos                                               -4.6% n 1004 z-1.52 |   +1.7% n  500 z+0.40 | CIEGO   +2.5% n  514 z+0.59 | 2024-26  -17.6% n  143 z-2.21
+
+[N1 Referee → total (puntos−cierre, reciente)]
+   top 10% → más                                                    -7.2% n  329 z-1.36 |   -9.9% n   95 z-0.99 | CIEGO  -15.1% n  183 z-2.16 | 2024-26  -17.4% n   65 z-1.50
+   bottom 10% → menos                                               -9.3% n  239 z-1.50 |   -6.7% n  272 z-1.13 | CIEGO  -10.4% n   83 z-0.98 | 2024-26   +nan% n    8 z+0.00
+   top 20% → más                                                    -0.9% n  597 z-0.23 |   -9.5% n  227 z-1.46 | CIEGO  -13.6% n  359 z-2.72 | 2024-26  -17.5% n  132 z-2.14
+   bottom 20% → menos                                               -5.9% n  568 z-1.46 |   -2.6% n  496 z-0.59 | CIEGO   -6.5% n  196 z-0.95 | 2024-26   +nan% n   28 z+0.00
+   top 33% → más                                                    -5.9% n  999 z-1.95 |   -7.0% n  408 z-1.45 | CIEGO  -10.2% n  610 z-2.64 | 2024-26   -9.0% n  258 z-1.53
+   bottom 33% → menos                                               -3.4% n 1015 z-1.14 |   -0.0% n  740 z-0.01 | CIEGO   -6.6% n  344 z-1.26 | 2024-26  -21.1% n   75 z-1.93
+
+[N2 Referee → hándicap (faltas pro-local, reciente)]
+   top 10% → local                                                 -11.4% n  258 z-1.91 |   -5.2% n  234 z-0.83 | CIEGO   +6.6% n  138 z+0.83 | 2024-26   +6.1% n   70 z+0.54
+   bottom 10% → visitante                                           +2.0% n  332 z+0.38 |   +0.8% n  189 z+0.12 | CIEGO  -15.1% n  136 z-1.84 | 2024-26  -13.0% n   88 z-1.27
+   top 20% → local                                                  -6.8% n  523 z-1.62 |   +0.6% n  429 z+0.12 | CIEGO   +2.0% n  273 z+0.35 | 2024-26   +1.4% n  126 z+0.17
+   bottom 20% → visitante                                           +3.5% n  622 z+0.90 |   +0.5% n  340 z+0.09 | CIEGO   -6.4% n  340 z-1.25 | 2024-26   -5.4% n  143 z-0.67
+
+[N2 Referee → hándicap (ATS local, reciente)]
+   top 10% → local                                                  -8.1% n  275 z-1.40 |  -11.3% n  113 z-1.25 | CIEGO   +4.7% n  205 z+0.71 | 2024-26   +6.1% n  140 z+0.77
+   bottom 10% → visitante                                           -8.6% n  268 z-1.45 |   +4.5% n  163 z+0.59 | CIEGO   +1.4% n  149 z+0.18 | 2024-26   +nan% n    9 z+0.00
+   top 20% → local                                                  -6.4% n  548 z-1.55 |   -7.3% n  304 z-1.31 | CIEGO   -0.7% n  394 z-0.14 | 2024-26   +3.9% n  239 z+0.63
+   bottom 20% → visitante                                           +0.5% n  606 z+0.13 |   +7.0% n  298 z+1.24 | CIEGO   -8.5% n  289 z-1.50 | 2024-26  -20.6% n   69 z-1.81
+
+=== RESUMEN NFL árbitros: 52 variantes en 10 familias · evaluables 51 ===
+Pasan ENTRENO+ELEGIR: 0 (por azar ~1.3 sobre todas · ~1.3 sobre evaluables)
+Aprueban a ciegas: 0 (por azar ~0.07 · ~0.06 sobre evaluables)
+
+Top 8 por z a ciegas (todas, solo informativo):
+   [N1 Referee → total (yardas de penalti, reciente)] bottom 10% → menos: entreno   -1.6% n  306 z-0.29 | elegir  +12.4% n  154 z+1.59 | CIEGO  +13.6% n  132 z+1.67
+   [N1 Referee → total (faltas, reciente)] bottom 10% → menos: entreno   -7.3% n  284 z-1.29 | elegir  +17.3% n  155 z+2.24 | CIEGO  +12.4% n  124 z+1.46
+   [N1 Referee → total (faltas, reciente)] bottom 20% → menos: entreno   -9.3% n  637 z-2.45 | elegir   +4.4% n  264 z+0.73 | CIEGO   +7.6% n  281 z+1.34
+   [N2 Referee → hándicap (faltas pro-local, reciente)] top 10% → local: entreno  -11.4% n  258 z-1.91 | elegir   -5.2% n  234 z-0.83 | CIEGO   +6.6% n  138 z+0.83
+   [N2 Referee → hándicap (ATS local, carrera)] top 10% → local: entreno   -7.0% n  255 z-1.18 | elegir  -11.0% n   88 z-1.05 | CIEGO   +5.5% n  151 z+0.71
+   [N2 Referee → hándicap (ATS local, reciente)] top 10% → local: entreno   -8.1% n  275 z-1.40 | elegir  -11.3% n  113 z-1.25 | CIEGO   +4.7% n  205 z+0.71
+   [N1 Referee → total (yardas de penalti, reciente)] bottom 33% → menos: entreno   -4.6% n 1004 z-1.52 | elegir   +1.7% n  500 z+0.40 | CIEGO   +2.5% n  514 z+0.59
+   [N1 Referee → total (yardas de penalti, reciente)] bottom 20% → menos: entreno   -4.5% n  636 z-1.18 | elegir   +5.6% n  299 z+1.00 | CIEGO   +3.2% n  297 z+0.58

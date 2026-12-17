@@ -1,0 +1,39 @@
+# Estudio de árbitros (scripts/comite/arbitros_todos): descargas que el contenedor no alcanza → release biblioteca-datos (arb__*).
+# Un solo job a la vez. Se lanza con push a claude/arbitros-todos; el modo va en el mensaje del commit: «modo: fd|nhl|nhl_espn|prueba|sondeo».
+name: arbitros-todos
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'prueba | fd | nhl | nhl_espn | sondeo', default: 'sondeo'}
+  push:
+    branches: [claude/arbitros-todos]
+    paths: ['.github/workflows/arbitros-todos.yml', 'scripts/comite/arbitros_todos/descarga.py']
+permissions:
+  contents: write
+concurrency: {group: arbitros-todos, cancel-in-progress: false}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      MSG: ${{ github.event.head_commit.message }}
+      MODO_IN: ${{ inputs.modo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/arbitros_todos
+      - name: Descargar
+        run: |
+          M="${MODO_IN:-$(printf '%s' "$MSG" | grep -o 'modo: *[a-z_]*' | head -1 | sed 's/modo: *//')}"
+          echo "modo=$M"; echo "M=$M" >> $GITHUB_ENV
+          python3 -I scripts/comite/arbitros_todos/descarga.py "$M" d
+      - name: Subir
+        if: always()
+        run: |
+          ls -la d d/fd 2>/dev/null | head -50
+          if [ -d d/fd ] && [ "$M" = fd ]; then (cd d && zip -qr ../arb__fd.zip fd) && gh release upload biblioteca-datos arb__fd.zip -R "${{ github.repository }}" --clobber; fi
+          for f in nhl_arbitros.jsonl.gz nhl_espn_cuotas.jsonl.gz; do
+            if [ -s d/$f ] && [ "$M" != prueba ]; then cp d/$f arb__$f && gh release upload biblioteca-datos arb__$f -R "${{ github.repository }}" --clobber && echo "subido $f"; fi
+          done
