@@ -1,0 +1,5 @@
+poly eventos cfl 86
+poly mercados 199 O/U 56 operaciones O/U 0
+kalshi KXCFLTOTAL 320
+kalshi KXCFLGAME 172
+hecho
