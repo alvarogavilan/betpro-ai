@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.conference-league-conference-league-ls1883646",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T21:40:14.296Z",
+ "inicio": "2026-12-17T21:40:14.296Z",
+ "partido": "Lugano – St.Truiden",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.conference-league-conference-league",
+  "evento": "ls1883646",
+  "dia": "2026-12-17",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
