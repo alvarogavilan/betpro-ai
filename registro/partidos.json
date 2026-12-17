@@ -1172,5 +1172,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874405":{
+"id":"NCAAF:401874405",
+"liga":"NCAAF",
+"ko":1797609600.0,
+"home":"FAU",
+"away":"CONN",
+"hn":[
+"Florida Atlantic",
+"Florida Atlantic Owls",
+"FAU",
+"Owls"
+],
+"an":[
+"UConn",
+"UConn Huskies",
+"UConn",
+"Huskies"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Boca Raton",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
