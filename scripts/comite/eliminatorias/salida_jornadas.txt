@@ -1,0 +1,79 @@
+Partidos con ≤5 jornadas por jugar: 18367 · última jornada 3780
+  ambos necesitan ganar (r≤3): 236 · r=1: 69
+  uno necesita ganar y al otro le vale el empate (r=1): 48
+
+=== Últimas jornadas con necesidad: todas las variantes (ENTRENO | ELEGIR | CIEGO, precio de cierre) ===
+
+[J1 Los dos necesitan ganar]
+   ambos necesitan ganar, quedan ≤3 → más 2,5                               +4.9% n   42 z+0.32 |  +37.7% n   21 z+1.97 |  +18.8% n   21 z+0.96  [Bet365 ciego  +17.6% n   21 z+0.91]
+   ambos necesitan ganar, quedan ≤3 → menos 2,5                            -14.4% n   42 z-0.95 |  -48.0% n   21 z-2.28 |  -33.0% n   21 z-1.54  [Bet365 ciego  -33.5% n   21 z-1.57]
+   ambos necesitan ganar, quedan ≤3 → empate                               -18.9% n   77 z-1.08 |   +4.2% n   38 z+0.15 |  -14.7% n   39 z-0.58  [Bet365 ciego  -15.3% n   39 z-0.60]
+   ambos necesitan ganar, quedan ≤3 → local 1X2                             -3.3% n   77 z-0.22 |   -2.1% n   38 z-0.09 |  +11.7% n   39 z+0.66  [Bet365 ciego   +9.8% n   39 z+0.56]
+   ambos necesitan ganar, quedan ≤3 → visitante 1X2                         +9.7% n   77 z+0.50 |  +84.8% n   38 z+1.37 |  -44.2% n   39 z-2.30  [Bet365 ciego  -44.5% n   39 z-2.33]
+   ambos necesitan ganar, quedan ≤3 → local AH                              +7.0% n   42 z+0.49 |   -7.6% n   21 z-0.39 |  +24.6% n   21 z+1.41  [Bet365 ciego  +24.1% n   21 z+1.39]
+   ambos necesitan ganar, quedan ≤3 → visitante AH                          -9.6% n   42 z-0.66 |   +1.3% n   21 z+0.06 |  -30.7% n   21 z-1.76  [Bet365 ciego  -30.9% n   21 z-1.78]
+   ambos necesitan ganar, quedan ≤2 → más 2,5                               -6.4% n   25 z-0.34 |  +22.2% n   13 z+0.91 |   -7.5% n   13 z-0.29  [Bet365 ciego   -7.6% n   13 z-0.30]
+   ambos necesitan ganar, quedan ≤2 → menos 2,5                             -7.2% n   25 z-0.35 |  -37.5% n   13 z-1.36 |   -7.7% n   13 z-0.26  [Bet365 ciego   -8.5% n   13 z-0.29]
+   ambos necesitan ganar, quedan ≤2 → empate                               -13.0% n   46 z-0.56 |   +1.5% n   23 z+0.04 |   -5.3% n   23 z-0.15  [Bet365 ciego   -5.4% n   23 z-0.16]
+   ambos necesitan ganar, quedan ≤2 → local 1X2                             -0.9% n   46 z-0.04 |  +11.4% n   23 z+0.35 |   +8.7% n   23 z+0.36  [Bet365 ciego   +6.3% n   23 z+0.27]
+   ambos necesitan ganar, quedan ≤2 → visitante 1X2                        +11.1% n   46 z+0.42 | +131.0% n   23 z+1.34 |  -23.0% n   23 z-0.67  [Bet365 ciego  -23.0% n   23 z-0.67]
+   ambos necesitan ganar, quedan ≤2 → local AH                              +2.6% n   25 z+0.14 |   +9.6% n   13 z+0.43 |  +22.8% n   13 z+1.03  [Bet365 ciego  +22.3% n   13 z+1.02]
+   ambos necesitan ganar, quedan ≤2 → visitante AH                          -5.8% n   25 z-0.31 |  -14.8% n   13 z-0.60 |  -27.8% n   13 z-1.23  [Bet365 ciego  -27.8% n   13 z-1.23]
+   ambos necesitan ganar, última jornada → empate                          +11.2% n   20 z+0.28 |  +51.9% n   10 z+0.82 |   -5.4% n   11 z-0.11  [Bet365 ciego   -5.0% n   11 z-0.10]
+
+[J3 Necesita ganar (rival con cualquier situación)]
+   necesita ganar, quedan ≤3 (rival no) → a favor 1X2                       +0.8% n  830 z+0.12 |   +5.9% n  415 z+0.79 |   -4.7% n  415 z-0.71  [Bet365 ciego   -6.7% n  415 z-1.05]
+   necesita ganar, quedan ≤3 (rival no) → a favor AH                        +2.1% n  427 z+0.48 |  -14.1% n  214 z-2.36 |   +0.8% n  214 z+0.13  [Bet365 ciego   +0.3% n  214 z+0.06]
+   necesita ganar, quedan ≤3 (rival no) → en contra 1X2                     +3.4% n  830 z+0.59 |   -3.0% n  415 z-0.39 |   +3.4% n  415 z+0.41  [Bet365 ciego   +2.2% n  415 z+0.25]
+   necesita ganar, quedan ≤3 (rival no) → en contra AH                      -5.6% n  427 z-1.28 |   +8.2% n  214 z+1.37 |   -6.4% n  214 z-1.05  [Bet365 ciego   -6.8% n  214 z-1.12]
+   necesita ganar, quedan ≤3 (rival no) → empate                           -13.8% n  830 z-2.39 |  -22.0% n  415 z-2.82 |  -23.1% n  415 z-3.09  [Bet365 ciego  -23.8% n  415 z-3.22]
+   necesita ganar, quedan ≤3 (rival no) → más 2,5                           +5.8% n  427 z+1.27 |   -1.4% n  214 z-0.23 |   +2.4% n  214 z+0.40  [Bet365 ciego   +1.8% n  214 z+0.30]
+   necesita ganar, quedan ≤3 (rival no) → menos 2,5                        -16.2% n  427 z-3.32 |   -9.3% n  214 z-1.26 |  -13.9% n  214 z-1.87  [Bet365 ciego  -14.3% n  214 z-1.94]
+   necesita ganar y es no favorito (cuota ≥3), quedan ≤3 → a favor 1X2      +6.8% n  360 z+0.47 |  +16.6% n  180 z+0.83 |   -2.3% n  180 z-0.17  [Bet365 ciego   -5.2% n  180 z-0.41]
+   necesita ganar y es no favorito (cuota ≥3), quedan ≤3 → a favor AH       -3.3% n  185 z-0.50 |  -19.0% n   92 z-2.06 |   -1.7% n   93 z-0.19  [Bet365 ciego   -1.9% n   93 z-0.20]
+   necesita ganar y es no favorito (cuota ≥3), quedan ≤3 → más 2,5         +10.5% n  185 z+1.48 |   +2.6% n   92 z+0.26 |   +3.1% n   93 z+0.34  [Bet365 ciego   +2.8% n   93 z+0.31]
+   necesita ganar y es favorito (cuota <2), quedan ≤3 → a favor 1X2         -2.5% n  303 z-0.56 |   +9.3% n  151 z+1.53 |   -2.4% n  152 z-0.38  [Bet365 ciego   -3.1% n  152 z-0.50]
+   necesita ganar y es favorito (cuota <2), quedan ≤3 → a favor AH          +7.3% n  160 z+1.02 |  -14.5% n   80 z-1.44 |   +5.6% n   81 z+0.55  [Bet365 ciego   +4.9% n   81 z+0.49]
+   necesita ganar y es favorito (cuota <2), quedan ≤3 → en contra 1X2       +3.2% n  303 z+0.24 |  +12.5% n  151 z+0.56 |   -4.1% n  152 z-0.22  [Bet365 ciego   -3.6% n  152 z-0.18]
+   necesita ganar y es favorito (cuota <2), quedan ≤3 → empate             -19.3% n  303 z-1.97 |  -39.7% n  151 z-2.96 |  -23.1% n  152 z-1.78  [Bet365 ciego  -23.4% n  152 z-1.80]
+
+[J4 Duelo directo]
+   ambos luchan por no bajar, quedan ≤5 → más 2,5                           -1.6% n  433 z-0.31 |  -10.2% n  216 z-1.50 |  -17.4% n  217 z-2.51  [Bet365 ciego  -18.2% n  217 z-2.65]
+   ambos luchan por no bajar, quedan ≤5 → menos 2,5                         -2.3% n  433 z-0.53 |   -0.7% n  216 z-0.11 |  +10.6% n  217 z+1.66  [Bet365 ciego  +10.0% n  217 z+1.57]
+   ambos luchan por no bajar, quedan ≤5 → empate                            -7.8% n  937 z-1.56 |   +2.6% n  468 z+0.36 |   +5.4% n  469 z+0.73  [Bet365 ciego   +5.1% n  469 z+0.69]
+   ambos luchan por no bajar, quedan ≤5 → local 1X2                         -4.3% n  937 z-1.17 |   -2.7% n  468 z-0.48 |   -5.5% n  469 z-1.04  [Bet365 ciego   -7.5% n  469 z-1.45]
+   ambos luchan por no bajar, quedan ≤5 → local AH                          -1.5% n  433 z-0.36 |   -8.9% n  216 z-1.51 |   +2.7% n  217 z+0.46  [Bet365 ciego   +2.5% n  216 z+0.42]
+   ambos luchan por no bajar, quedan ≤5 → visitante AH                      -1.9% n  433 z-0.46 |   +4.0% n  216 z+0.69 |   -9.0% n  217 z-1.54  [Bet365 ciego   -9.5% n  216 z-1.61]
+   ambos luchan por no bajar, quedan ≤2 → más 2,5                          -11.3% n   47 z-0.74 |  -36.8% n   24 z-1.95 |   +4.6% n   24 z+0.20  [Bet365 ciego   +4.4% n   24 z+0.19]
+   ambos luchan por no bajar, quedan ≤2 → menos 2,5                         +7.5% n   47 z+0.53 |  +27.6% n   24 z+1.39 |   -4.6% n   24 z-0.23  [Bet365 ciego   -4.8% n   24 z-0.24]
+   ambos luchan por no bajar, quedan ≤2 → empate                           -10.6% n  113 z-0.75 |   +6.0% n   56 z+0.28 |  +17.7% n   57 z+0.79  [Bet365 ciego  +17.0% n   57 z+0.76]
+   ambos luchan arriba, quedan ≤5 → más 2,5                                 -5.5% n  750 z-1.49 |   +1.7% n  375 z+0.34 |   -0.3% n  375 z-0.07  [Bet365 ciego   -1.2% n  375 z-0.25]
+   ambos luchan arriba, quedan ≤5 → menos 2,5                               -2.1% n  750 z-0.59 |  -11.4% n  375 z-2.19 |   -8.1% n  375 z-1.48  [Bet365 ciego   -8.7% n  375 z-1.60]
+   ambos luchan arriba, quedan ≤5 → empate                                  -4.7% n 1436 z-1.08 |   -1.8% n  718 z-0.30 |   -9.0% n  718 z-1.51  [Bet365 ciego   -9.6% n  718 z-1.63]
+   ambos luchan arriba, quedan ≤5 → local 1X2                               -1.8% n 1436 z-0.58 |   -5.8% n  718 z-1.24 |   -3.6% n  718 z-0.82  [Bet365 ciego   -5.4% n  718 z-1.29]
+   ambos luchan arriba, quedan ≤5 → local AH                                -0.7% n  750 z-0.22 |   +1.7% n  375 z+0.37 |   +2.3% n  375 z+0.51  [Bet365 ciego   +1.8% n  375 z+0.41]
+   ambos luchan arriba, quedan ≤5 → visitante AH                            -4.1% n  750 z-1.27 |   -6.6% n  375 z-1.47 |   -9.0% n  375 z-2.00  [Bet365 ciego   -9.4% n  375 z-2.09]
+   ambos luchan arriba, quedan ≤2 → más 2,5                                 -5.4% n  111 z-0.59 |   -4.3% n   56 z-0.32 |   -8.8% n   56 z-0.75  [Bet365 ciego   -9.1% n   56 z-0.78]
+   ambos luchan arriba, quedan ≤2 → menos 2,5                               -6.4% n  111 z-0.70 |   +3.9% n   56 z+0.27 |   +3.4% n   56 z+0.22  [Bet365 ciego   +3.4% n   56 z+0.22]
+   ambos luchan arriba, quedan ≤2 → empate                                 -11.7% n  198 z-1.05 |  -15.5% n   99 z-0.99 |   +3.0% n   99 z+0.18  [Bet365 ciego   +1.9% n   99 z+0.11]
+
+RESUMEN Últimas jornadas con necesidad: 47 variantes · pasan ENTRENO+ELEGIR 0 (azar ≈ 1.2) · aprueban CIEGO 0 (azar ≈ 0.06)
+Top por z a ciegas (informativo):
+   [J4 Duelo directo] ambos luchan por no bajar, quedan ≤5 → menos 2,5:   -2.3% n  433 z-0.53 |   -0.7% n  216 z-0.11 |  +10.6% n  217 z+1.66
+   [J4 Duelo directo] ambos luchan por no bajar, quedan ≤5 → empate:   -7.8% n  937 z-1.56 |   +2.6% n  468 z+0.36 |   +5.4% n  469 z+0.73
+   [J3 Necesita ganar (rival con cualquier situación)] necesita ganar y es favorito (cuota <2), quedan ≤3 → a favor AH:   +7.3% n  160 z+1.02 |  -14.5% n   80 z-1.44 |   +5.6% n   81 z+0.55
+   [J4 Duelo directo] ambos luchan arriba, quedan ≤5 → local AH:   -0.7% n  750 z-0.22 |   +1.7% n  375 z+0.37 |   +2.3% n  375 z+0.51
+   [J4 Duelo directo] ambos luchan por no bajar, quedan ≤5 → local AH:   -1.5% n  433 z-0.36 |   -8.9% n  216 z-1.51 |   +2.7% n  217 z+0.46
+   [J3 Necesita ganar (rival con cualquier situación)] necesita ganar, quedan ≤3 (rival no) → en contra 1X2:   +3.4% n  830 z+0.59 |   -3.0% n  415 z-0.39 |   +3.4% n  415 z+0.41
+   [J3 Necesita ganar (rival con cualquier situación)] necesita ganar, quedan ≤3 (rival no) → más 2,5:   +5.8% n  427 z+1.27 |   -1.4% n  214 z-0.23 |   +2.4% n  214 z+0.40
+   [J3 Necesita ganar (rival con cualquier situación)] necesita ganar y es no favorito (cuota ≥3), quedan ≤3 → más 2,5:  +10.5% n  185 z+1.48 |   +2.6% n   92 z+0.26 |   +3.1% n   93 z+0.34
+
+=== Pista posterior: «necesita ganar» → NO empate (doble oportunidad 12 por dutching) ===
+  necesita ganar uno (el otro no), quedan ≤3: 2012-26 cierre   +0.8% n 1660 z+0.62 · ciego   -0.2% n  415 z-0.09 || 2005-12 independiente (Bet365 previa)   -3.4% n  872 z-1.92
+      empates reales 2005-12 0.226 (n 872)
+  necesita ganar alguno, quedan ≤3: 2012-26 cierre   +0.6% n 1814 z+0.48 · ciego   -0.4% n  454 z-0.18 || 2005-12 independiente (Bet365 previa)   -2.9% n  950 z-1.71
+      empates reales 2005-12 0.222 (n 950)
+  necesita ganar uno, quedan ≤2: 2012-26 cierre   +0.2% n 1075 z+0.13 · ciego   +0.0% n  269 z+0.01 || 2005-12 independiente (Bet365 previa)   -3.4% n  556 z-1.55
+      empates reales 2005-12 0.219 (n 556)
+  necesita ganar y es favorito (cuota <2), quedan ≤3: 2012-26 cierre   +1.7% n  606 z+0.88 · ciego   -2.2% n  152 z-0.56 || 2005-12 independiente (Bet365 previa)      —            
+      empates reales 2005-12 nan (n 0)

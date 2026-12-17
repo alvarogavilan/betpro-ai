@@ -417,3 +417,59 @@ Idea: en las rondas 1-2 el campo sale en dos olas (mañana/tarde) que se inviert
 
 **Veredicto**: el efecto físico es **real, grande y previsible** (≈ +0,16 golpes por mph; con la previsión de 1 día, ≥ 2 mph de diferencia ≈ +0,55 golpes por ronda a ciegas, z 4). Pero **los precios reales de Kalshi/Polymarket no dejan una ventaja demostrable**: en torneo lo descuentan (o el ruido lo tapa) y en R1 solo hay una pista sin significación. **No usar dinero; PAPEL** para «ola con ≥ 2 mph más de viento previsto (1 día antes) → contra sus jugadores en mercados de R1 / a favor de la ola tranquila», a medir con el registro 2027. Bet365 equivalente: **Líder de la 1.ª ronda, Top 5/10/20 de la 1.ª ronda y «18 Hole Match Bets» entre jugadores de olas distintas** (no 2/3 bolas, que van juntos); en torneo «Top 5/10/20» y «Pasar el corte» solo como contraste. Pasar a dinero con ≥ 100 apuntes liquidados y ROI > 0 al ask real.
 - Scripts: `historico.py`, `viento.py`, `kalshi.py`, `poly.py`, `base_golf.py`, `tabla.py`, `comite.py`, `mercado.py`, `registro.py`, `golf.py`; salidas `salida_comite.txt`, `salida_mercado.txt`; variante en papel `elegida.json`.
+
+## Fútbol: NECESIDAD estructural — eliminatorias a doble partido, últimas jornadas «los dos necesitan ganar» y prórroga posible (agente eliminatorias, 17/12)
+Scripts: `scripts/comite/eliminatorias/` (`descarga.py` + workflow `eliminatorias.yml`, `eliminatorias.py`, `jornadas_finales.py`,
+`calibracion.py`, `ida00_sin_precio.py`, `comun.py`; salidas `salida_*.txt`). Datos: release `eliminatorias` (`elim_espn.jsonl.gz`).
+
+**Datos y precio.** API pública de ESPN 2017-07 → 2026-12: 20.767 partidos de UEFA (Champions con previas, Europa,
+Conference y previas), 13 copas nacionales, Libertadores, Sudamericana, Concachampions, Copa de Brasil, liguilla de México
+y playoffs de ascenso con ida/vuelta. Cuotas del endpoint core de ESPN: **el proveedor «2000 Bet 365» es una foto en
+directo/final (1,01 / 201, «OFF») y no sirve**; sí hay precio previo de casas de EE. UU.: «1001 Bet365» (Bet365 New Jersey,
+2019-23), ESPN BET (2023-25, el campo raíz = su cierre) y DraftKings (2025-26): 1X2, total (línea y precios) y hándicap
+asiático a 90'. Bien calibradas (P implícita ≈ real en todas las casas y líneas), pero con margen alto (base −4 a −10 %).
+9.637 partidos con precio; 3.677 vueltas emparejadas con su ida (1.492 con precio). Marcador a 90' rehecho con los minutos de
+los goles cuando hubo prórroga. Antes de 2019 no hay cuotas previas en ESPN (ni en football-data para copas): solo se describe.
+Últimas jornadas: football-data (19 divisiones, tabla reconstruida solo con partidos anteriores; 1X2 de cierre 2012-26,
+más/menos y AH de cierre 2019-26).
+
+| Familia | Variantes | Pasan ENTRENO+ELEGIR | Aprueban CIEGO |
+|---|---|---|---|
+| E1 Vuelta: el que pierde por ≥2/≥3 necesita goles (más/menos, empate, a favor/en contra, local o visitante que remonta) | 24 | 0 | 0 |
+| E2 Vuelta igualada: empate o 0-0 en la ida, diferencia de 1 (prórroga posible) | 19 | 1 | 0 |
+| E3 Favorito de la vuelta que ya gana por ≥2 / que va perdiendo | 14 | 0 | 0 |
+| E4 Partido de ida (todos; favorito fuera) | 11 | 0 | 0 |
+| E5 Copa a partido único con prórroga posible (todos; igualados) | 10 | 0 | 0 |
+| E6 Solo UEFA (E1/E2) | 10 | 0 | 0 |
+| J1 Últimas jornadas: los dos necesitan ganar (≤3, ≤2, última) | 15 | 0 | 0 |
+| J2 Uno necesita ganar y al otro le vale el empate (última jornada) | 0 (n < 40) | — | — |
+| J3 Necesita ganar (todos; no favorito; favorito) | 14 | 0 | 0 |
+| J4 Duelo directo por el descenso / por arriba (≤5, ≤2) | 18 | 0 | 0 |
+| **Total** | **135** | **1** (azar ≈ 3,4) | **0** (azar ≈ 0,17) |
+
+- **El efecto físico existe pero el precio lo lleva**: en la vuelta, goles a 90' 2,57 (ida empatada) → 2,67 (diferencia 1) →
+  2,74 (2) → 3,01 (≥3), y la línea media de total sube igual (2,59 → 2,85); los empates bajan del 27,7 % al 18,1 % y el
+  precio también. «El que pierde por 2+ → más»: ENTRENO −16 %, ELEGIR −12 %, CIEGO +25 % (n 120, z 3,1): el ciego (2025-26)
+  es una racha de goles de esa temporada (3,33 goles contra línea 2,88), no una ventaja estable.
+- Últimas jornadas: con «necesita ganar» el empate pierde en los tres tramos (−14/−22/−23 %), pero comprobado a posteriori el
+  «no empate» (12 por dutching al cierre) da ≈ 0 % (2012-26 +0,8 %, n 1.660) y −3,4 % en 2005-12 (muestra independiente,
+  Bet365 previa): es solo el margen del empate, no una ventaja. Duelos por el descenso → menos: ciego +10,6 % (z 1,66) pero
+  ENTRENO −2,3 % y ELEGIR −0,7 %.
+- **Única pista (no aprobada): «vuelta tras 0-0 en la ida → empate a 90'»**: ENTRENO +24,6 % (n 76), ELEGIR +43,8 % (n 38),
+  CIEGO +34,6 % (n 38, z 1,17; no llega al mínimo de n 60 ni a z 1,65). En conjunto 2019-26: empate real 36,8 % frente a
+  26,2 % implícito (n 152, z 3,0; ROI +31,9 % con margen de casa americana), positivo en 2021, 2023, 2024, 2025 y 2026.
+  Contra: (a) es 1 de 135 variantes (las que pasan ENTRENO+ELEGIR, 1, están por debajo del azar, 3,4); (b) en la muestra
+  independiente sin precio (Champions 2005-19 y todas las eliminatorias 2017-19) tras 0-0 en la ida el empate a 90' fue
+  solo 20-24 %, como cualquier vuelta; (c) la ida empatada que no es 0-0 no muestra nada (25,3 % real vs 25,0 %). Posible
+  mecanismo: desde la abolición del valor doble de los goles fuera (UEFA 2021-22, Conmebol 2022) un 0-0 deja la vuelta como
+  un partido único con prórroga y a nadie le urge arriesgar antes del 90'; antes, con goles fuera, no pasaba. Es una
+  hipótesis a posteriori: **NO dinero**.
+
+**Veredicto: no hay «viento NFL» en la necesidad estructural del fútbol** (0 de 135 aprueban, esperado por azar 0,17). El
+precio de cierre descuenta la ida (más goles y menos empates cuanto mayor la diferencia) y la tabla en las últimas
+jornadas. No se pone aviso en papel ni fila «vigila» (no aprueba nada). Si se quisiera seguir la pista del 0-0, el
+mercado de Bet365 sería **«Resultado final» (1X2 a 90') → Empate** en la vuelta de una eliminatoria de UEFA/copa cuya ida
+acabó 0-0 (≈ 45 casos por temporada); con 2 temporadas más (n ≥ 60 nuevos) se podría volver a pasar por el protocolo con
+`eliminatorias.py` (relanzar `eliminatorias.yml` orden `descarga`).
+Limitaciones: playoffs de ascenso de Inglaterra/Italia/España con muy pocos partidos (36-60) y sin cuotas previas; precio
+de casas de EE. UU. (más margen que Bet365 Europa); J2 sin muestra suficiente.

@@ -1,0 +1,66 @@
+1001 2.5 3249 ROI más -6.6 menos -3.8  P(más) impl 0.525 real 0.518
+1001 4.5 700 ROI más -20.6 menos -2.6  P(más) impl 0.191 real 0.170
+58 1.5 187 ROI más -4.2 menos -6.3  P(más) impl 0.594 real 0.594
+58 2.5 2569 ROI más -5.3 menos -7.2  P(más) impl 0.501 real 0.504
+58 3.5 832 ROI más -9.0 menos -5.9  P(más) impl 0.458 real 0.451
+100 1.5 118 ROI más -12.3 menos +3.6  P(más) impl 0.600 real 0.559
+100 2.5 1440 ROI más -10.9 menos -2.8  P(más) impl 0.505 real 0.484
+100 3.5 582 ROI más -3.9 menos -7.1  P(más) impl 0.463 real 0.471
+100 4.5 47 ROI más +12.7 menos -22.4  P(más) impl 0.461 real 0.553
+vuelta |d|>=2 1001 130 más -14.0
+vuelta |d|>=2 58 206 más -14.6
+vuelta |d|>=2 100 141 más +19.3
+2019 9 más -5.8 goles 2.78 línea 2.50
+2020 9 más +57.2 goles 3.78 línea 2.50
+2021 29 más -31.8 goles 2.45 línea 2.50
+2022 40 más +0.3 goles 2.95 línea 2.50
+2023 35 más -45.7 goles 2.40 línea 2.96
+2024 83 más -18.4 goles 2.89 línea 2.93
+2025 132 más -10.2 goles 2.89 línea 2.81
+2026 141 más +19.3 goles 3.33 línea 2.88
+--- empate en la vuelta según la ida ---
+d=0 401 P(empate) impl 0.255 real 0.297 (z 1.93) ROI +11.3
+    2019 9 impl 0.228 real 0.222 ROI -22.2
+    2020 6 impl 0.233 real 0.167 ROI -25.0
+    2021 18 impl 0.269 real 0.333 ROI +18.9
+    2022 34 impl 0.257 real 0.176 ROI -32.5
+    2023 41 impl 0.252 real 0.268 ROI +7.2
+    2024 79 impl 0.270 real 0.253 ROI -17.0
+    2025 98 impl 0.255 real 0.367 ROI +37.3
+    2026 116 impl 0.246 real 0.319 ROI +26.4
+0-0 152 P(empate) impl 0.262 real 0.368 (z 2.98) ROI +31.9
+    2019 2 impl 0.185 real 0.000 ROI -100.0
+    2021 7 impl 0.274 real 0.571 ROI +98.6
+    2022 13 impl 0.264 real 0.231 ROI -15.4
+    2023 14 impl 0.252 real 0.429 ROI +68.2
+    2024 24 impl 0.291 real 0.417 ROI +32.7
+    2025 45 impl 0.265 real 0.378 ROI +35.2
+    2026 47 impl 0.249 real 0.340 ROI +26.3
+d=0 sin 0-0 249 P(empate) impl 0.250 real 0.253 (z 0.10) ROI -1.2
+    2019 7 impl 0.240 real 0.286 ROI +0.0
+    2020 6 impl 0.233 real 0.167 ROI -25.0
+    2021 11 impl 0.266 real 0.182 ROI -31.8
+    2022 21 impl 0.252 real 0.143 ROI -43.1
+    2023 27 impl 0.252 real 0.185 ROI -24.4
+    2024 55 impl 0.261 real 0.182 ROI -38.7
+    2025 53 impl 0.246 real 0.358 ROI +39.1
+    2026 69 impl 0.244 real 0.304 ROI +26.4
+|d|=1 613 P(empate) impl 0.242 real 0.228 (z -0.80) ROI -11.1
+    2019 12 impl 0.251 real 0.167 ROI -45.8
+    2020 14 impl 0.244 real 0.214 ROI -26.4
+    2021 36 impl 0.258 real 0.222 ROI -21.4
+    2022 46 impl 0.244 real 0.283 ROI +14.9
+    2023 52 impl 0.248 real 0.288 ROI +4.3
+    2024 121 impl 0.246 real 0.240 ROI -10.8
+    2025 185 impl 0.237 real 0.195 ROI -22.2
+    2026 147 impl 0.238 real 0.231 ROI -4.0
+|d|>=2 478 P(empate) impl 0.224 real 0.186 (z -2.00) ROI -21.5
+    2019 9 impl 0.212 real 0.222 ROI -14.4
+    2020 9 impl 0.255 real 0.111 ROI -55.6
+    2021 29 impl 0.234 real 0.138 ROI -45.3
+    2022 40 impl 0.235 real 0.200 ROI -6.0
+    2023 35 impl 0.218 real 0.200 ROI -10.0
+    2024 83 impl 0.234 real 0.205 ROI -21.1
+    2025 132 impl 0.223 real 0.189 ROI -21.2
+    2026 141 impl 0.215 real 0.177 ROI -22.6
+copa partido único 3679 impl 0.226 real 0.233

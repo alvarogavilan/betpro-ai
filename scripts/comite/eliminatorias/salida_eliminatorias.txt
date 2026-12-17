@@ -1,0 +1,129 @@
+Partidos ESPN: 20767 · por competición: {'uefa.europa': 2565, 'uefa.champions': 1626, 'uefa.europa.conf_qual': 1602, 'conmebol.libertadores': 1425, 'eng.fa': 1313, 'conmebol.sudamericana': 1313, 'esp.copa_del_rey': 1225, 'bra.copa_do_brazil': 1134, 'sco.cis': 950, 'sco.tennents': 930, 'eng.league_cup': 919, 'uefa.europa.conf': 819, 'fra.coupe_de_france': 702, 'ger.dfb_pokal': 623, 'ned.cup': 598, 'uefa.champions_qual': 596, 'ita.coppa_italia': 570, 'uefa.europa_qual': 503, 'por.taca.portugal': 458, 'concacaf.champions': 326, 'mex.1': 252, 'ita.2': 60, 'esp.2': 48, 'eng.2': 36, 'eng.3': 36, 'eng.4': 36, 'ned.1': 24, 'usa.1': 24, 'sco.1': 12, 'sco.2': 12, 'sco.3': 12, 'sco.4': 4, 'fra.1': 4, 'fra.2': 4, 'ger.2': 4, 'gre.1': 2}
+Proveedores de cuotas: [(('2000', 'Bet 365'), 9931), (('58', 'ESPN BET'), 4064), (('1001', 'Bet365'), 3993), (('36', 'Unibet'), 3966), (('59', 'ESPN BET - Live Odds'), 3247), (('41', 'SugarHouse'), 3087), (('40', 'DraftKings (old)'), 2818), (('53', 'Titanbets'), 2766), (('45', 'Caesars Sportsbook (NJ)'), 2413), (('100', 'DraftKings'), 2234), (('52', 'Caesars Sportsbook (Colorado)'), 2165), (('50', 'BetfairSportsbook'), 2066), (('55', 'Holland Casino'), 1778), (('48', 'PointsBet'), 1336), (('57', 'Caesars Sportsbook (Tennessee)'), 1198), (('38', 'Caesars (New Jersey)'), 1003), (('25', 'Westgate'), 592), (('47', 'MGM'), 324), (('1005', 'FanDuel'), 320), (('1006', 'bloomberg'), 256), (('28', 'Caesars'), 240), (('31', 'Caesars Sportsbook'), 239), (('44', 'Caesars (New Jersey) - Live'), 169), (('37', 'Betradar'), 150), (('200', 'DraftKings - Live Odds'), 103)]
+Sin marcador a 90 fiable (prórroga sin minutos): 9; con precio previo: 9794 de 20758
+  proveedor elegido: [('1001', 3956), ('58', 3622), ('100', 2189), ('45', 11), ('52', 6), ('40', 4), ('50', 3), ('36', 2), ('57', 1)]
+  por año con precio: [('2019', 376), ('2020', 510), ('2021', 743), ('2022', 981), ('2023', 1365), ('2024', 1684), ('2025', 2046), ('2026', 2089)]
+Vueltas emparejadas con su ida: 3677; con precio: 1492
+Prórrogas con marcador a 90' incoherente (se excluyen): 4
+Muestras con precio: vueltas 1492 · idas 1402 · copas a partido único (sede no neutral) 3679 · finales/playoffs a partido único 0
+
+Descriptivo de las vueltas (todas, con y sin precio): goles a 90' y % empates según la ventaja de la ida
+   (la vuelta a 90' incluye las que acabaron en prórroga, con su marcador a 90')
+   |d| = 0  n   968 · goles 2.57 · empate 27.7 % · línea media de total 2.59
+   |d| = 1  n  1449 · goles 2.67 · empate 21.2 % · línea media de total 2.68
+   |d| = 2  n   684 · goles 2.74 · empate 19.9 % · línea media de total 2.77
+   |d| ≥ 3  n   574 · goles 3.01 · empate 18.1 % · línea media de total 2.85
+
+=== Eliminatorias: todas las variantes (ENTRENO | ELEGIR | CIEGO, precio de cierre) ===
+
+[E1 Vuelta: el que va perdiendo por 2+ necesita goles]
+   vuelta con diferencia ≥2 en la ida → más                                -16.1% n  239 z-2.55 |  -11.7% n  119 z-1.38 |  +25.3% n  120 z+3.10
+   vuelta con diferencia ≥2 en la ida → menos                               +4.7% n  239 z+0.70 |   -5.3% n  119 z-0.61 |  -39.9% n  120 z-4.98
+   vuelta con diferencia ≥2 en la ida → empate                             -20.2% n  239 z-1.85 |  -33.2% n  119 z-2.29 |  -12.3% n  120 z-0.75
+   vuelta, va perdiendo por ≥2 (foco) → a favor 1X2                         +6.8% n  239 z+0.57 |  -10.2% n  119 z-0.70 |   +7.8% n  120 z+0.44
+   vuelta, va perdiendo por ≥2 (foco) → a favor AH                          +0.4% n  238 z+0.06 |   +1.3% n  119 z+0.16 |   -0.1% n  119 z-0.01
+   vuelta, va perdiendo por ≥2 (foco) → en contra 1X2                      -10.0% n  239 z-1.21 |  +14.1% n  119 z+0.94 |  -17.7% n  120 z-1.78
+   vuelta, va perdiendo por ≥2 (foco) → en contra AH                        -8.3% n  238 z-1.38 |  -15.5% n  119 z-1.75 |  -14.9% n  119 z-1.74
+   vuelta con diferencia ≥3 en la ida → más                                 -9.9% n  113 z-1.16 |   -9.8% n   56 z-0.80 |  +13.8% n   57 z+1.17
+   vuelta con diferencia ≥3 en la ida → menos                               -3.3% n  113 z-0.32 |   -4.7% n   56 z-0.36 |  -31.5% n   57 z-2.59
+   vuelta con diferencia ≥3 en la ida → empate                             -18.8% n  113 z-1.14 |  -23.1% n   56 z-1.00 |  -15.1% n   57 z-0.63
+   vuelta, va perdiendo por ≥3 (foco) → a favor 1X2                        +14.7% n  113 z+0.76 |   +3.6% n   56 z+0.16 |   +7.9% n   57 z+0.28
+   vuelta, va perdiendo por ≥3 (foco) → a favor AH                          -1.3% n  112 z-0.15 |  +22.5% n   56 z+1.94 |   -1.9% n   57 z-0.15
+   vuelta, va perdiendo por ≥3 (foco) → en contra 1X2                       -8.1% n  113 z-0.64 |  -22.8% n   56 z-1.51 |  -10.7% n   57 z-0.69
+   vuelta, va perdiendo por ≥3 (foco) → en contra AH                        -9.7% n  112 z-1.10 |  -39.6% n   56 z-3.32 |  -13.0% n   57 z-1.05
+   vuelta, el LOCAL va perdiendo por ≥2 → más                              -16.4% n  136 z-1.87 |  -21.0% n   68 z-1.91 |  +31.3% n   69 z+2.90
+   vuelta, el LOCAL va perdiendo por ≥2 → menos                             +6.4% n  136 z+0.72 |   +4.9% n   68 z+0.42 |  -42.5% n   69 z-4.01
+   vuelta, el LOCAL va perdiendo por ≥2 → empate                           -31.6% n  136 z-2.49 |  -27.6% n   68 z-1.50 |   -1.2% n   69 z-0.05
+   vuelta, el LOCAL va perdiendo por ≥2 → local AH                          +5.5% n  136 z+0.68 |   +0.7% n   68 z+0.06 |   +9.4% n   68 z+0.82
+   vuelta, el LOCAL va perdiendo por ≥2 → visitante AH                     -12.3% n  136 z-1.53 |  -16.3% n   68 z-1.44 |  -23.4% n   68 z-2.05
+   vuelta, el VISITANTE va perdiendo por ≥2 → más                          -14.9% n  102 z-1.64 |   -4.3% n   51 z-0.33 |  +19.9% n   52 z+1.60
+   vuelta, el VISITANTE va perdiendo por ≥2 → menos                         +1.0% n  102 z+0.09 |  -13.9% n   51 z-1.06 |  -37.5% n   52 z-3.10
+   vuelta, el VISITANTE va perdiendo por ≥2 → empate                        -4.3% n  102 z-0.22 |  -23.4% n   51 z-0.91 |  -45.7% n   52 z-2.13
+   vuelta, el VISITANTE va perdiendo por ≥2 → local AH                      -0.2% n  102 z-0.02 |   -6.3% n   51 z-0.46 |  -17.2% n   51 z-1.32
+   vuelta, el VISITANTE va perdiendo por ≥2 → visitante AH                  -7.7% n  102 z-0.82 |   -8.8% n   51 z-0.69 |   +0.9% n   51 z+0.07
+
+[E2 Vuelta igualada (prórroga posible)]
+   vuelta tras empate en la ida → más                                       +6.9% n  200 z+0.69 |  -15.6% n  100 z-1.60 |  -15.0% n  101 z-1.56
+   vuelta tras empate en la ida → menos                                     -3.7% n  200 z-0.45 |   -0.1% n  100 z-0.01 |   +2.1% n  101 z+0.22
+   vuelta tras empate en la ida → empate                                   -15.1% n  200 z-1.33 |  +46.7% n  100 z+2.34 |  +28.7% n  101 z+1.55
+   vuelta tras empate en la ida → local 1X2                                 -9.7% n  200 z-1.41 |  -24.5% n  100 z-2.67 |  -21.9% n  101 z-2.19
+   vuelta tras empate en la ida → local AH                                 -10.3% n  198 z-1.57 |  -15.2% n   99 z-1.63 |  -18.5% n  100 z-1.92
+   vuelta tras empate en la ida → visitante AH                              -0.5% n  198 z-0.08 |   +0.6% n   99 z+0.06 |   +7.1% n  100 z+0.74
+   vuelta tras 0-0 en la ida → más                                         -16.0% n   76 z-1.38 |  -16.8% n   38 z-1.03 |  -27.5% n   38 z-1.72
+   vuelta tras 0-0 en la ida → menos                                       +11.3% n   76 z+0.71 |   +0.8% n   38 z+0.06 |  +16.5% n   38 z+1.10
+ · vuelta tras 0-0 en la ida → empate                                      +24.6% n   76 z+1.20 |  +43.8% n   38 z+1.46 |  +34.6% n   38 z+1.17
+   vuelta tras 0-0 en la ida → local 1X2                                   -17.0% n   76 z-1.51 |  -28.3% n   38 z-1.82 |  -49.2% n   38 z-3.75
+   vuelta con diferencia de 1 → más                                        -11.8% n  306 z-1.70 |   +7.4% n  153 z+0.96 |   -7.9% n  154 z-1.03
+   vuelta con diferencia de 1 → menos                                       +4.6% n  306 z+0.85 |  -20.6% n  153 z-2.74 |   -4.6% n  154 z-0.60
+   vuelta con diferencia de 1 → empate                                      -5.5% n  306 z-0.57 |  -33.0% n  153 z-2.76 |   -0.3% n  154 z-0.02
+   vuelta, va perdiendo por 1 (foco) → a favor 1X2                          -0.3% n  306 z-0.04 |   -1.9% n  153 z-0.17 |   +3.7% n  154 z+0.28
+   vuelta, va perdiendo por 1 (foco) → a favor AH                           +0.0% n  303 z+0.01 |   -5.3% n  152 z-0.72 |   +3.1% n  152 z+0.40
+   vuelta, va perdiendo por 1 (foco) → en contra 1X2                       -20.0% n  306 z-2.48 |  -13.0% n  153 z-1.11 |  -12.7% n  154 z-1.03
+   vuelta, va perdiendo por 1 (foco) → en contra AH                        -12.7% n  303 z-2.45 |  -14.9% n  152 z-1.98 |  -17.2% n  152 z-2.28
+   vuelta con diferencia ≤1 → empate                                        -9.6% n  507 z-1.30 |   +1.3% n  253 z+0.12 |   +9.1% n  254 z+0.77
+   vuelta con diferencia ≤1 → menos                                         +1.9% n  507 z+0.41 |  -14.3% n  253 z-2.47 |   -1.4% n  254 z-0.23
+
+[E3 Vuelta: el favorito del precio ya va ganando]
+   favorito de la vuelta que ya gana por ≥2 (foco) → a favor 1X2            -4.5% n  153 z-0.66 |  -14.1% n   76 z-1.53 |  -14.7% n   77 z-1.62
+   favorito de la vuelta que ya gana por ≥2 (foco) → a favor AH             -2.9% n  152 z-0.38 |  -17.1% n   76 z-1.55 |   -9.7% n   77 z-0.88
+   favorito de la vuelta que ya gana por ≥2 (foco) → en contra 1X2          +1.5% n  153 z+0.08 |   +8.1% n   76 z+0.31 |  -14.0% n   77 z-0.63
+   favorito de la vuelta que ya gana por ≥2 (foco) → en contra AH           -4.2% n  152 z-0.56 |   +0.1% n   76 z+0.01 |   -5.2% n   77 z-0.49
+   favorito de la vuelta que ya gana por ≥2 → más                          -10.9% n  153 z-1.44 |  -10.4% n   76 z-0.99 |  +27.5% n   77 z+2.73
+   favorito de la vuelta que ya gana por ≥2 → menos                         -2.5% n  153 z-0.31 |   -7.6% n   76 z-0.70 |  -42.9% n   77 z-4.36
+   favorito de la vuelta que ya gana por ≥2 → empate                       -19.2% n  153 z-1.35 |  -11.3% n   76 z-0.55 |   +5.8% n   77 z+0.26
+   favorito de la vuelta que va perdiendo (foco) → a favor 1X2              +3.1% n  248 z+0.52 |   +9.8% n  124 z+1.32 |   +2.7% n  124 z+0.32
+   favorito de la vuelta que va perdiendo (foco) → a favor AH               +0.1% n  245 z+0.01 |  +10.1% n  123 z+1.20 |   +6.8% n  123 z+0.75
+   favorito de la vuelta que va perdiendo (foco) → en contra 1X2           -18.8% n  248 z-1.68 |  -19.2% n  124 z-1.15 |   -2.7% n  124 z-0.15
+   favorito de la vuelta que va perdiendo (foco) → en contra AH            -10.5% n  245 z-1.83 |  -27.6% n  123 z-3.43 |  -19.9% n  123 z-2.47
+   favorito de la vuelta que va perdiendo → más                            -16.3% n  248 z-2.30 |   -2.8% n  124 z-0.32 |   +9.0% n  124 z+1.08
+   favorito de la vuelta que va perdiendo → menos                           +9.6% n  248 z+1.50 |  -10.0% n  124 z-1.17 |  -20.6% n  124 z-2.37
+   favorito de la vuelta que va perdiendo → empate                          -8.4% n  248 z-0.78 |  -45.3% n  124 z-3.72 |  -24.1% n  124 z-1.68
+
+[E4 Ida]
+   partido de ida (todos) → más                                            -15.6% n  701 z-3.88 |   -9.5% n  350 z-1.85 |  -19.7% n  351 z-3.88
+   partido de ida (todos) → menos                                           -1.6% n  701 z-0.50 |   -4.2% n  350 z-0.83 |   +5.3% n  351 z+1.07
+   partido de ida (todos) → empate                                          -4.1% n  701 z-0.67 |  -12.4% n  350 z-1.44 |   +9.7% n  351 z+1.04
+   partido de ida (todos) → local 1X2                                       -4.0% n  701 z-0.73 |  -10.5% n  350 z-1.47 |  -17.2% n  351 z-2.83
+   partido de ida (todos) → visitante 1X2                                  -14.3% n  701 z-2.60 |   +1.1% n  350 z+0.11 |  -19.0% n  351 z-2.05
+   ida con el favorito fuera → más                                         -24.7% n  257 z-3.74 |   +5.8% n  128 z+0.66 |   -8.0% n  129 z-0.94
+   ida con el favorito fuera → menos                                        +6.2% n  257 z+1.16 |  -14.7% n  128 z-1.73 |   -3.5% n  129 z-0.42
+   ida con el favorito fuera → empate                                       +0.3% n  257 z+0.03 |  -23.9% n  128 z-1.87 |  +13.7% n  129 z+0.93
+   ida con el favorito fuera → local 1X2                                   -13.1% n  257 z-1.05 |   -4.2% n  128 z-0.26 |  -35.5% n  129 z-2.80
+   ida con el favorito fuera → local AH                                     -9.1% n  255 z-1.67 |   -9.9% n  127 z-1.29 |  -11.5% n  128 z-1.51
+   ida con el favorito fuera → visitante AH                                 -3.3% n  255 z-0.57 |   -6.4% n  127 z-0.71 |   -7.6% n  128 z-0.86
+
+[E5 Partido único con prórroga posible]
+   copa nacional a partido único (sede de uno) → más                        -7.4% n 1836 z-2.84 |   -9.4% n  918 z-3.04 |   -5.7% n  918 z-1.83
+   copa nacional a partido único (sede de uno) → menos                      -5.9% n 1836 z-2.63 |   -4.7% n  918 z-1.51 |   -7.0% n  918 z-2.25
+   copa nacional a partido único (sede de uno) → empate                     -0.9% n 1839 z-0.21 |  -11.9% n  920 z-2.01 |   -5.6% n  920 z-0.92
+   copa nacional a partido único (sede de uno) → local 1X2                  -9.8% n 1839 z-2.49 |   -9.3% n  920 z-1.98 |  -13.9% n  920 z-2.73
+   copa nacional a partido único (sede de uno) → visitante 1X2              -7.9% n 1839 z-2.00 |  -14.5% n  920 z-3.04 |   -6.7% n  920 z-1.30
+   copa nacional a partido único (sede de uno) → local AH                   -4.5% n 1748 z-2.09 |   -2.6% n  874 z-0.83 |   -8.5% n  874 z-2.69
+   copa nacional a partido único (sede de uno) → visitante AH               -2.6% n 1748 z-1.21 |  -12.6% n  874 z-3.98 |   -6.9% n  874 z-2.17
+   copa a partido único, igualado (cuotas <3,6) → empate                    +2.0% n  526 z+0.30 |   -9.8% n  263 z-1.08 |  +10.1% n  263 z+1.03
+   copa a partido único, igualado (cuotas <3,6) → menos                     -6.3% n  525 z-1.67 |   +1.2% n  262 z+0.20 |   +1.9% n  263 z+0.33
+   copa a partido único, igualado (cuotas <3,6) → más                      -10.0% n  525 z-2.07 |  -13.1% n  262 z-2.02 |  -15.0% n  263 z-2.55
+
+[E6 Solo UEFA (repeticiones de E1/E2 en la competición más líquida)]
+   UEFA vuelta con diferencia ≥2 → más                                     -15.9% n  156 z-1.96 |  -12.7% n   78 z-1.26 |  +25.8% n   78 z+2.57
+   UEFA vuelta con diferencia ≥2 → menos                                    +8.0% n  156 z+0.98 |   -7.8% n   78 z-0.73 |  -41.0% n   78 z-4.14
+   UEFA vuelta con diferencia ≥2 → empate                                   -8.0% n  156 z-0.58 |  -45.1% n   78 z-2.66 |  -14.4% n   78 z-0.70
+   UEFA vuelta, va perdiendo por ≥2 (foco) → a favor 1X2                    +1.1% n  156 z+0.08 |  +29.2% n   78 z+1.25 |  -12.8% n   78 z-0.62
+   UEFA vuelta, va perdiendo por ≥2 (foco) → a favor AH                     +2.2% n  156 z+0.30 |  +13.7% n   78 z+1.31 |   -5.2% n   78 z-0.49
+   UEFA vuelta, va perdiendo por ≥2 (foco) → en contra 1X2                 -18.8% n  156 z-2.27 |   -0.9% n   78 z-0.05 |   -7.8% n   78 z-0.65
+   UEFA vuelta, va perdiendo por ≥2 (foco) → en contra AH                  -11.8% n  156 z-1.58 |  -27.5% n   78 z-2.60 |   -9.4% n   78 z-0.88
+   UEFA vuelta tras empate en la ida → más                                  +4.1% n  104 z+0.42 |  -22.5% n   52 z-1.63 |  -11.7% n   52 z-0.89
+   UEFA vuelta tras empate en la ida → menos                                -2.3% n  104 z-0.18 |  +11.2% n   52 z+0.90 |   -3.5% n   52 z-0.26
+   UEFA vuelta tras empate en la ida → empate                              -12.5% n  104 z-0.80 |  +43.2% n   52 z+1.66 |  +51.3% n   52 z+1.86
+
+RESUMEN Eliminatorias: 88 variantes · pasan ENTRENO+ELEGIR 1 (azar ≈ 2.2) · aprueban CIEGO 0 (azar ≈ 0.11)
+   ✗ falla   [E2 Vuelta igualada (prórroga posible)] vuelta tras 0-0 en la ida → empate: CIEGO  +34.6% n   38 z+1.17 · cortes ('2025-07-22', '2026-05-12')
+Top por z a ciegas (informativo):
+   [E1 Vuelta: el que va perdiendo por 2+ necesita goles] vuelta con diferencia ≥2 en la ida → más:  -16.1% n  239 z-2.55 |  -11.7% n  119 z-1.38 |  +25.3% n  120 z+3.10
+   [E1 Vuelta: el que va perdiendo por 2+ necesita goles] vuelta, el LOCAL va perdiendo por ≥2 → más:  -16.4% n  136 z-1.87 |  -21.0% n   68 z-1.91 |  +31.3% n   69 z+2.90
+   [E3 Vuelta: el favorito del precio ya va ganando] favorito de la vuelta que ya gana por ≥2 → más:  -10.9% n  153 z-1.44 |  -10.4% n   76 z-0.99 |  +27.5% n   77 z+2.73
+   [E6 Solo UEFA (repeticiones de E1/E2 en la competición más líquida)] UEFA vuelta con diferencia ≥2 → más:  -15.9% n  156 z-1.96 |  -12.7% n   78 z-1.26 |  +25.8% n   78 z+2.57
+   [E2 Vuelta igualada (prórroga posible)] vuelta tras empate en la ida → empate:  -15.1% n  200 z-1.33 |  +46.7% n  100 z+2.34 |  +28.7% n  101 z+1.55
+   [E3 Vuelta: el favorito del precio ya va ganando] favorito de la vuelta que va perdiendo → más:  -16.3% n  248 z-2.30 |   -2.8% n  124 z-0.32 |   +9.0% n  124 z+1.08
+   [E4 Ida] partido de ida (todos) → menos:   -1.6% n  701 z-0.50 |   -4.2% n  350 z-0.83 |   +5.3% n  351 z+1.07
+   [E4 Ida] partido de ida (todos) → empate:   -4.1% n  701 z-0.67 |  -12.4% n  350 z-1.44 |   +9.7% n  351 z+1.04
