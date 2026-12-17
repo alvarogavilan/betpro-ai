@@ -1,0 +1,228 @@
+                                            VIESSMANN FIS SKI JUMPING WORLD CUP
+                                            3rd World Cup Competition                                                                                  SAT 3 DEC 2022
+                                            Lillehammer (NOR)
+                                                                                                                                                     Start Time:         16:30
+                                            Women Normal Hill Individual                                                                             Finish Time:        17:54
+
+                                                                                   Official Results
+ Jury / Competition Management                                                Judges                                                    Hill Data
+ RACE DIRECTOR (RD)                     YOSHIDA Chika (FIS)                   A      SAMBUGARO Sandro (ITA)                             HILL SIZE HS / (95%)                               98m (93m)
+ TECHNICAL DELEGATE (TD)                WOLF Stefan (AUT)                     B      KARJALAINEN Pirjo (FIN)                            K-POINT                                                   90m
+ CHIEF OF COMPETITION                   BRENDEN Kristian (NOR)                C      LOENG Geir Steinar (NOR)                           METER VALUE                                     2.0 points / m
+ ASSISTANT TD                           MINEMURA Yutaka (JPN)                 D      AKIMOTO Hideki (JPN)                               GATE FACTOR                                    7.00 points / m
+ ASSISTANT RD                           TEPES Miran (FIS)                     E      MUENCH Ruediger (GER)                              WIND FACTORS HEAD / TAIL             8.00 / 12.00 points / m/s
+ EQUIPMENT CONTROL                      BACZKOWSKA Aga (FIS)                                                                            WC Hill Record                                        104.5 m
+ EQUIPMENT CONTROL                      SAGEN Anette (FIS)                                                                              (7 DEC 2013 KLINEC E. SLO                        G15/86.3km/h)
+
+
+RANK      BIB NAME                                           NSA     SPEED    DISTANCE                              JUDGES                   GATE / WIND COMPENSATION              ROUND         TOTAL
+                CLUB                                 DATE OF BIRTH   [km/h]        [m] POINTS     A      B      C      D      E     POINTS    GATE   POINTS     [m/s]   POINTS   TOTAL   RANK
+
+                ALTHAUS Katharina                           GER       85.5        99.0    78.0   18.0   18.0   18.0   19.0   19.0    55.0      10               0.18     -1.4    131.6      1.
+   1.      37
+                SC 1906 Oberstdorf                   23 MAY 1996      85.3        96.5    73.0   19.0   19.0   18.5   19.0   18.5    56.5      10               0.12     -1.0    128.5      1.
+                                                                                                                                                                                                 260.1
+                PINKELNIG Eva                               AUT       84.5        95.0    70.0   18.5   18.0   18.0   18.0   18.5    54.5      10               0.03     -0.2    124.3      3.
+   2.      40
+                WSV Tschagguns                       27 MAY 1988      84.7        97.0    74.0   17.5   17.0   18.0   17.0   18.0    52.5      10               0.08     -0.6    125.9      2.
+                                                                                                                                                                                                 250.2
+                KRAMER Marita                               AUT       85.3        93.0    66.0   17.5   18.0   17.5   17.5   18.5    53.0      10               0.08     -0.6    118.4      6.
+   3.      38
+                SK Saalfelden                         25 OCT 2001     85.4        97.0    74.0   17.0   18.5   17.0   18.5   17.0    52.5      10               0.32     -2.6    123.9      3.
+                                                                                                                                                                                                 242.3
+                STRATE Abigail                              CAN       84.9        96.5    73.0   17.0   17.5   16.5   16.5   17.5    51.0      10               0.29     -2.3    121.7      4.
+   4.      28
+                Altius Nordic club                    22 FEB 2001     85.0        93.5    67.0   16.5   17.5   17.5   17.0   18.0    52.0      10               0.15     -1.2    117.8      6.
+                                                                                                                                                                                                 239.5
+                BOGATAJ Ursa                                SLO       84.7        95.5    71.0   16.0   16.5   14.5   15.5   15.5    47.0      10               0.31     -2.5    115.5      9.
+   5.      26
+                SSK Ilirija                           7 MAR 1995      84.8        95.0    70.0   18.0   17.5   18.0   17.0   18.0    53.5      10               0.12     -1.0    122.5      4.
+                                                                                                                                                                                                 238.0
+                FREITAG Selina                              GER       85.1        93.0    66.0   18.0   18.5   18.0   17.5   18.5    54.5      10               0.28     -2.2    118.3      7.
+   6.      22
+                Sg Nickelhuette Aue                  19 MAY 2001      85.1        94.5    69.0   17.0   19.0   18.0   17.0   17.5    52.5      10               0.34     -2.7    118.8      5.
+                                                                                                                                                                                                 237.1
+                PREVC Nika                                  SLO       84.8        97.5    75.0   19.0   18.5   18.5   18.0   18.5    55.5      10               0.35     -2.8    127.7      2.
+   7.      16
+                Sk Triglav kranj                     15 MAR 2005      84.9        88.0    56.0   18.0   18.0   17.5   17.5   18.0    53.5      10               0.08     -0.6    108.9     14.
+                                                                                                                                                                                                 236.6
+                KRIZNAR Nika                                SLO       84.7        94.0    68.0   18.0   17.5   17.5   16.5   17.5    52.5      10               0.32     -2.6    117.9      8.
+   8.      36
+                SSK NORICA ZIRI                       9 MAR 2000      84.8        94.5    69.0   18.0   17.0   17.5   16.5   16.5    51.0      10               0.35     -2.8    117.2      7.
+                                                                                                                                                                                                 235.1
+                RUPPRECHT Anna                              GER       85.3        95.0    70.0   17.5   18.0   17.5   18.0   18.5    53.5      10               0.27     -2.2    121.3      5.
+   9.      17
+                SC Degenfeld                          29 DEC 1996     85.0        89.0    58.0   17.5   18.0   17.0   17.0   18.0    52.5      10               0.13     -1.0    109.5     13.
+                                                                                                                                                                                                 230.8
+                KVANDAL Eirin Maria                        NOR        84.5        92.0    64.0   17.0   17.0   17.0   16.0   17.0    51.0      10               0.36     -2.9    112.1     11.
+  10.       3
+                Mosjoeen Il                           12 DEC 2001     84.5        89.0    58.0   17.0   17.0   17.0   16.0   16.5    50.5      10              -0.26      3.1    111.6     10.
+                                                                                                                                                                                                 223.7
+                PAGNIER Josephine                           FRA       85.0        91.0    62.0   17.5   17.5   18.0   17.0   17.5    52.5      10               0.36     -2.9    111.6     12.
+  11.      29
+                RISOUX CLUB CHAUX NEUVE                4 JUN 2002     85.0        89.0    58.0   17.5   18.0   17.5   17.0   17.5    52.5      10              -0.10      1.2    111.7      9.
+                                                                                                                                                                                                 223.3
+                BJOERSETH Thea Minyan                      NOR        84.2        88.0    56.0   18.5   18.0   17.5   17.5   18.0    53.5      10               0.33     -2.6    106.9     18.
+  12.      31
+                Lensbygda Sportsklubb                 30 OCT 2003     84.2        90.5    61.0   18.5   18.5   18.0   16.5   18.5    55.0      10               0.14     -1.1    114.9      8.
+                                                                                                                                                                                                 221.8
+                STROEM Anna Odine                          NOR        85.3        89.5    59.0   18.0   17.0   17.5   17.5   17.0    52.0      10               0.32     -2.6    108.4     16.
+  13.      34
+                Alta If                               17 APR 1998     85.0        89.5    59.0   17.5   18.0   18.0   17.0   17.5    53.0      10               0.12     -1.0    111.0     12.
+                                                                                                                                                                                                 219.4
+                MARUYAMA Nozomi                              JPN      84.5        89.0    58.0   17.0   17.5   17.0   16.0   18.0    51.5      10               0.40     -3.2    106.3     19.
+  14.       8
+                Kitano Construction Corp. Ski Club     2 JUN 1998     84.6        89.5    59.0   18.0   18.0   18.0   17.5   17.5    53.5      10               0.16     -1.3    111.2     11.
+                                                                                                                                                                                                 217.5
+                REISCH Agnes                                GER       85.6        90.0    60.0   17.0   17.5   17.0   16.0   17.5    51.5      10               0.10     -0.8    110.7     13.
+  15.      20
+                Wsv Isny                              11 OCT 1999     85.4        86.0    52.0   17.5   17.5   17.0   16.5   17.5    52.0      10              -0.04      0.5    104.5     16.
+                                                                                                                                                                                                 215.2
+                MALSINER Lara                                ITA      84.9        89.5    59.0   17.5   18.0   17.5   17.0   18.0    53.0      10               0.26     -2.1    109.9     14.
+  16.      12
+                GRUPPO SCIATORI FIAMME GIALLE         14 APR 2000     84.7        85.0    50.0   17.5   18.0   17.5   17.0   17.5    52.5      10               0.09     -0.7    101.8     19.
+                                                                                                                                                                                                 211.7
+                ITO Yuki                                     JPN      84.7        91.0    62.0   18.0   18.0   18.0   17.5   18.0    54.0      10               0.36     -2.9    113.1     10.
+  17.      32
+                Tsuchiya Home Ski Team               10 MAY 1994      84.7        83.5    47.0   17.0   17.5   17.0   17.0   17.0    51.0      10              -0.03      0.4     98.4     24.
+                                                                                                                                                                                                 211.5
+                TAKANASHI Sara                               JPN      84.5        91.0    62.0   17.0   16.5   16.0   16.5   16.5    49.5      10               0.31     -2.5    109.0     15.
+  18.      35
+                KURARAY                                8 OCT 1996     84.6        86.0    52.0   16.0   17.0   16.0   16.5   16.5    49.0      10               0.08     -0.6    100.4     22.
+                                                                                                                                                                                                 209.4
+                LUNDBY Maren                               NOR        85.3        88.0    56.0   17.0   17.5   17.0   17.0   17.5    51.5      10               0.17     -1.4    106.1     20.
+  19.      21
+                Kolbu/KK                               7 SEP 1994     85.2        86.0    52.0   17.5   17.5   17.5   17.0   17.5    52.5      10               0.23     -1.8    102.7     17.
+                                                                                                                                                                                                 208.8
+                OPSETH Silje                               NOR        85.0        85.5    51.0   16.5   17.5   16.5   17.0   18.0    51.0      10              -0.03      0.4    102.4     24.
+  20.      39
+                IL Holevaeringen                      28 APR 1999     85.1        86.5    53.0   17.5   17.5   17.5   17.0   17.5    52.5      10               0.06     -0.5    105.0     15.
+                                                                                                                                                                                                 207.4
+                KLINEC Ema                                  SLO       85.0        87.5    55.0   17.5   17.0   16.0   16.5   17.5    51.0      10               0.26     -2.1    103.9     21.
+  21.      33
+                SSK NORICA ZIRI                        2 JUL 1998     84.8        85.5    51.0   18.5   18.0   17.5   17.5   17.5    53.0      10               0.30     -2.4    101.6     20.
+                                                                                                                                                                                                 205.5
+                CLAIR Julia                                 FRA       84.4        87.0    54.0   17.0   17.0   17.0   17.0   17.5    51.0      10               0.33     -2.6    102.4     24.
+  22.      25
+                Xonrupt                              20 MAR 1994      84.5        86.0    52.0   17.0   16.5   17.0   17.0   17.5    51.0      10               0.08     -0.6    102.4     18.
+                                                                                                                                                                                                 204.8
+                KREUZER Chiara                              AUT       84.4        89.0    58.0   17.0   18.0   17.5   17.0   18.0    52.5      10               0.31     -2.5    108.0     17.
+  23.      27
+                SV Schwarzach-Salzburg                18 JUL 1997     84.5        83.0    46.0   17.0   17.5   16.5   16.5   17.0    50.5      10               0.11     -0.9     95.6     25.
+                                                                                                                                                                                                 203.6
+                SETO Yuka                                    JPN      84.7        87.5    55.0   17.0   17.5   16.5   17.0   16.5    50.5      10               0.35     -2.8    102.7     22.
+  24.      23
+                YAMAtune                              22 FEB 1997     84.7        85.0    50.0   17.0   17.0   17.0   17.0   17.0    51.0      10               0.24     -1.9     99.1     23.
+                                                                                                                                                                                                 201.8
+                MALSINER Jessica                             ITA      84.2        87.0    54.0   16.5   17.0   16.5   17.0   17.5    50.5      10               0.25     -2.0    102.5     23.
+  25.      11
+                GRUPPO SCIATORI FIAMME GIALLE         23 SEP 2002     84.2        83.0    46.0   17.0   16.5   16.5   16.5   17.0    50.0      10               0.13     -1.0     95.0     26.
+                                                                                                                                                                                                 197.5
+
+
+Data Service by Swiss Timing                                                             www.fis-ski.com                                                                             FIS Data Provider
+SJW070102_73C3 1.0                                                                 report created SAT 3 DEC 2022 17:57                                                                           Page 1of2
+                                                 VIESSMANN FIS SKI JUMPING WORLD CUP
+                                                 3rd World Cup Competition                                                                                                SAT 3 DEC 2022
+                                                 Lillehammer (NOR)
+                                                                                                                                                                         Start Time:         16:30
+                                                 Women Normal Hill Individual                                                                                            Finish Time:        17:54
+
+                                                                                               Official Results
+RANK      BIB NAME                                                  NSA      SPEED           DISTANCE                             JUDGES                      GATE / WIND COMPENSATION                   ROUND         TOTAL
+                   CLUB                                     DATE OF BIRTH    [km/h]            [m] POINTS       A      B      C      D       E    POINTS          GATE   POINTS     [m/s]   POINTS     TOTAL   RANK
+
+                   HARALAMBIE Daniela                              ROU        84.9           83.5       47.0   16.5   17.0   16.0   16.5   16.5     49.5           10               0.25     -2.0       94.5     26.
+  26.      15
+                   CS Dinamo Buc-Centrul Sportiv Bv         14 AUG 1997       85.0           85.5       51.0   17.0   17.0   17.0   16.0   17.0     51.0           10               0.05     -0.4      101.6     20.
+                                                                                                                                                                                                                       196.1
+                   KONDERLA Nicole                                  POL       84.5           83.0       46.0   15.5   16.0   16.0   16.5   17.0     48.5           10               0.40     -3.2       91.3     29.
+  27.         4
+                   AZS AWF Katowice                            8 DEC 2001     84.9           81.0       42.0   15.5   16.0   16.0   16.0   16.0     48.0           10               0.14     -1.1       88.9     27.
+                                                                                                                                                                                                                       180.2
+                   MIYAJIMA Ringo                                   JPN       84.3           83.0       46.0   16.5   17.0   16.0   16.5   16.5     49.5           10               0.31     -2.5       93.0     27.
+  28.      24
+                   Matsumoto Univ.                           31 OCT 2003      84.5           78.5       37.0   16.0   16.0   15.0   16.5   15.5     47.5           10               0.01     -0.1       84.4     28.
+                                                                                                                                                                                                                       177.4
+                   WIEGELE Hannah                                  AUT        84.7           82.0       44.0   16.5   17.0   16.0   16.5   17.0     50.0           10               0.12     -1.0       93.0     27.
+  29.      19
+                   Sv Achomitz-zahomc                        22 SEP 2001      84.5           77.5       35.0   16.5   16.0   15.5   16.5   16.5     49.0           10               0.06     -0.5       83.5     29.
+                                                                                                                                                                                                                       176.5
+                   ARNET Sina                                       SUI       84.6           82.0       44.0   16.5   17.0   16.0   16.5   17.0     50.0           10               0.41     -3.3       90.7     30.
+  30.         6
+                   Nordic Engelberg                          28 JUL 2005      84.7           78.0       36.0   15.5   15.0   16.0   16.5   16.0     47.5           10               0.14     -1.1       82.4     30.
+                                                                                                                                                                                                                       173.1
+
+                                                                                             not qualified for final round
+                   SEIFRIEDSBERGER Jacqueline                      AUT        84.9           81.5       43.0 16.5 17.0 16.0 16.5 16.5               49.5           10               0.24     -1.9       90.6     31.
+  31.      18
+                   SC Waldzell-Oberoesterreich               20 JAN 1991
+                                                                                                                                                                                                                        90.6
+                   MIDTSUNDSTAD Nora                               NOR        83.9           81.5       43.0 16.5 16.5 15.5 16.5 16.5               49.5           10               0.32     -2.6       89.9     32.
+  32.      10
+                   Vaaler If                                 10 JUL 2003
+                                                                                                                                                                                                                        89.9
+                   BELSHAW Annika                                  USA        84.4           81.0       42.0 16.0 16.0 16.0 16.5 17.5               48.5           10               0.23     -1.8       88.7     33.
+  33.         9
+                   Steamboat Springs winter sports clu       13 JUN 2002
+                                                                                                                                                                                                                        88.7
+                   MAURER Nicole                                   CAN        85.5           81.0       42.0 16.5 16.5 15.5 16.5 17.0               49.5           10               0.42     -3.4       88.1     34.
+  34.         2
+                   Altius Nordic Ski Club                    28 JAN 2000
+                                                                                                                                                                                                                        88.1
+                   KYKKAENEN Julia                                  FIN       84.5           80.0       40.0 16.5 16.5 16.5 16.5 17.0               49.5           10               0.25     -2.0       87.5     35.
+  35.      14
+                   Helsingin Makihyppaajat                   17 APR 1994
+                                                                                                                                                                                                                        87.5
+                   HESSLER Pauline                                 GER        85.0           80.5       41.0 16.0 17.0 15.5 16.5 16.5               49.0           10               0.32     -2.6       87.4     36.
+  36.      13
+                   WSV 08 Lauscha                            13 SEP 1998
+                                                                                                                                                                                                                        87.4
+                   RAUTIONAHO Jenny                                 FIN       84.1           79.0       38.0 16.0 16.5 16.0 16.5 16.5               49.0           10               0.24     -1.9       85.1     37.
+  37.      30
+                   Ounasvaara Ski club                       26 JUL 1996
+                                                                                                                                                                                                                        85.1
+                   KOMAR Katra                                      SLO       84.3           79.5       39.0 16.0 16.5 15.5 16.5 16.5               49.0           10               0.42     -3.4       84.6     38.
+  38.         7
+                   Ssk Bohinj                               16 MAY 2001
+                                                                                                                                                                                                                        84.6
+                   JONES Paige                                     USA        84.4           80.0       40.0 15.5 16.5 15.0 16.5 15.0               47.0           10               0.34     -2.7       84.3     39.
+  39.         5
+                   Park City Ski and Snowboard              30 AUG 2002
+                                                                                                                                                                                                                        84.3
+                   MIDTSKOGEN Ingvild Synnoeve                     NOR        84.5           76.5       33.0 15.5 15.5 15.5 16.0 15.0               46.5           10               0.52     -4.2       75.3     40.
+  40.         1
+                   Try IL                                    21 DEC 2007
+                                                                                                                                                                                                                        75.3
+
+ Competition / Weather Information
+                        TIME                           BASE VALUES       WEATHER                                                           TEMP. START / FINISH [°C]          HUMID.                  TAN. WIND [m/s]
+                                                WIND      GATE LENGTH                                                                         AIR      TRACK TEMP.              [%]           MIN.         MAX.      AVG.
+ 1st Round              16:30 - 17:07           0.00       10     76.32m overcast                                                          -2.6 / -2.9 -12.0 / -12.0          87 / 88         -0.03        0.52       0.29
+ Final Round            17:22 - 17:54           0.00       10     76.32m overcast                                                          -3.1 / -3.4 -12.0 / -12.0          88 / 88         -0.26        0.35       0.11
+
+
+ Statistics
+                                  GATE              ATHLETES      FALLS                     DISTANCE [m]                              SPEED [km/h]                                COMPETITORS / NATIONS
+                            No.              DIFF                                    MIN.        MAX.           AVG.           MIN.        MAX.         AVG.         IN START LIST     STARTED        WITH RESULTS
+ 1st Round                   10                        40           0                76.5         99.0          87.3           83.9         85.6        84.7             40/13           40/13           40/13
+ Final Round                 10                        30           0                77.5         97.0          87.6           84.2         85.4        84.8             30/11           30/11           30/11
+
+
+                                         TECHNICAL DELEGATE (TD)                                                                                              CHIEF OF COMPETITION
+
+
+
+
+                                            WOLF Stefan (AUT)                                                                                           BRENDEN Kristian (NOR)
+
+
+
+ Legend
+ Avg.             Average                                                   Humid.           Humidity                                                      max.           maximum
+ min.             minimum
+
+
+Data Service by Swiss Timing                                                                        www.fis-ski.com                                                                                         FIS Data Provider
+SJW070102_73C3 1.0                                                                              report created SAT 3 DEC 2022 17:57                                                                                    Page 2of2
+

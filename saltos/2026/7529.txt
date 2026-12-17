@@ -1,0 +1,327 @@
+                                                  VIESSMANN FIS SKI JUMPING WORLD CUP
+                                                  12th World Cup Competition                                                                               WED 31 DEC 2025
+                                                  Garmisch-Partenkirchen (GER)
+                                                  Women Individual KO Large Hill                                                                           Start Time:             13:00
+                                                                                                                                                           Finish Time:            14:24
+                                                                                                     Results
+ Hill Data
+HILL SIZE HS / (95%)                                                                      142m (134.5m)          Gate Factor                                                                     7.67 points / m
+K-POINT                                                                                            125m          Wind Factors - head / tail                                           10.44 / 15.66 points / m/s
+METER VALUE                                                                                1.8 points / m
+WC Hill Record                                                                                   137.5m
+(31 DEC 2024     PINKELNIG E. AUT                                                           G21/92.1km/h)
+
+  RANK BIB NAME                                                  NSA     SPEED     DISTANCE                        JUDGES MARKS                   GATE / WIND COMPENSATION             ROUND             TOTAL
+                    CLUB                                 DATE OF BIRTH   [km/h]     [m]     POINTS     A     B       C      D      E     POINTS     GATE POINTS     [m/s] POINTS      TOTAL    RANK
+
+                2 PREVC       Nika                              SLO       91.9    136.5       80.7                                        55.0     22        -3.8   -0.07    1.1     133.0       1.
+                                                                                                     18.5   16.5    18.0   18.5   18.5
+      1.          Sk Triglav kranj                       15 MAR 2005      92.5    134.5       77.1   18.5   18.5    18.5   18.5   18.5    55.5     24               -0.35    5.5     138.1       1.
+                                                                                                                                                                                                        271.1
+                4 FREITAG Selina                               GER        92.2    127.0       63.6                                        51.0     22        -3.8   -0.47    7.4     118.2       2.
+                                                                                                     17.5   17.0    16.5   18.0   16.5
+      2.            WSC Erzgebirge Oberwiesenthal        19 MAY 2001      92.8    135.5       78.9   17.0   17.5    16.5   16.5   16.5    50.0     24               -0.06    0.9     129.8       2.
+                                                                                                                                                                                                        248.0
+                1 MARUYAMA Nozomi                               JPN       92.0    127.0       63.6                                        51.5     22        -3.8   -0.36    5.6     116.9       4.
+                                                                                                     17.5   17.0    17.0   17.5   17.0
+      3.            Kitano Construction Corp. Ski Club     2 JUN 1998     92.6    133.5       75.3   16.5   17.0    16.5   17.0   16.0    50.0     24               -0.12    1.9     127.2       3.
+                                                                                                                                                                                                        244.1
+                3 EDER Lisa                                    AUT        92.5    127.5       64.5                                        51.5     22        -3.8   -0.34    5.3     117.5       3.
+                                                                                                     17.0   16.5    17.0   17.5   17.5
+      4.            SK Saalfelden                        12 AUG 2001      93.0    129.5       68.1   17.5   17.0    17.0   17.5   17.5    52.0     24               -0.15    2.3     122.4       4.
+                                                                                                                                                                                                        239.9
+               11 TAKANASHI Sara                                JPN       91.9    128.0       65.4                                        48.0     22        -3.8   -0.22    3.4     113.0       5.
+                                                                                                     16.0   16.0    15.5   16.0   16.0
+      5.          KURARAY                                  8 OCT 1996     92.1    126.5       62.7   15.5   15.5    16.0   16.0   16.0    47.5     24               -0.26    4.1     114.3       9.
+                                                                                                                                                                                                        227.3
+               12 ZENG     Ping                                CHN        91.9    126.0       61.8                                        48.0     22        -3.8   -0.40    6.3     112.3       6.
+                                                                                                     16.0   16.0    16.0   16.0   15.5
+      6.          Chinese Ski Association                  1 JAN 2005     92.0    126.5       62.7   16.0   16.5    16.5   16.5   16.0    49.0     24               -0.20    3.1     114.8       8.
+                                                                                                                                                                                                        227.1
+               13 STRATE Abigail                               CAN        92.1    121.5       53.7                                        49.0     21               -0.35    5.5     108.2      10.
+                                                                                                     16.5   16.0    16.5   16.5   16.0
+      7.            Altius Nordic club                    22 FEB 2001     92.9    122.0       54.6   17.0   16.5    17.0   17.0   16.5    50.5     24               -0.79   12.4     117.5       5.
+                                                                                                                                                                                                        225.7
+                7 REISCH Agnes                                 GER        92.9    127.5       64.5                                        48.5     22        -3.8    0.09   -0.9     108.3       9.
+                                                                                                     16.0   17.0    16.5   16.0   16.0
+      8.            Wsv Isny                              11 OCT 1999     93.5    123.0       56.4   17.0   17.0    17.0   17.0   17.0    51.0     24               -0.62    9.7     117.1       6.
+                                                                                                                                                                                                        225.4
+               16 SCHMID Katharina                             GER        92.2    127.0       63.6                                        51.5     21                0.35   -3.7     111.4       7.
+                                                                                                     17.0   17.0    17.5   17.5   17.0
+      8.            SC 1906 Oberstdorf                   23 MAY 1996      93.2    124.0       58.2   17.5   17.5    17.5   17.0   17.5    52.5     24               -0.21    3.3     114.0      10.
+                                                                                                                                                                                                        225.4
+                8 KVANDAL Eirin Maria                          NOR        91.6    124.0       58.2                                        48.0     22        -3.8   -0.33    5.2     107.6      11.
+                                                                                                     15.5   16.0    16.0   16.0   16.0
+    10.             Mosjoeen Il                           12 DEC 2001     92.3    124.5       59.1   15.5   16.0    16.0   15.5   15.5    47.0     24               -0.67   10.5     116.6       7.
+                                                                                                                                                                                                        224.2
+               14 HANSEN    Gyda Westvold      NOR                        91.5    124.5       59.1                                        48.0     21                0.09   -0.9     106.2      12.
+                                                                                                     16.0   16.0    16.0   16.5   16.0
+    11.           Il Nansen               20 APR 2002                     92.5    122.5       55.5   15.5   16.0    15.0   15.0   15.5    46.0     24               -0.64   10.0     111.5      12.
+                                                                                                                                                                                                        217.7
+                6 VODAN Nika                                    SLO       91.8    123.0       56.4                                        49.5     22        -3.8   -0.01    0.2     102.3      14.
+                                                                                                     16.5   16.5    16.5   17.0   16.5
+    12.             SSK NORICA ZIRI                       9 MAR 2000      92.4    122.0       54.6   16.0   16.5    16.5   16.5   16.5    49.5     24               -0.61    9.6     113.7      11.
+                                                                                                                                                                                                        216.0
+    13. *17 TRAASERUD Heidi Dyhre
+                    Heddal Il
+                                                               NOR
+                                                          10 JUL 2003
+                                                                          91.6
+                                                                          92.5
+                                                                                  120.5
+                                                                                  125.0
+                                                                                              51.9
+                                                                                              60.0
+                                                                                                     16.0
+                                                                                                     15.5
+                                                                                                            16.0
+                                                                                                            16.5
+                                                                                                                    15.5
+                                                                                                                    16.0
+                                                                                                                           16.0
+                                                                                                                           16.5
+                                                                                                                                  16.5
+                                                                                                                                  15.5
+                                                                                                                                          48.0
+                                                                                                                                          48.0
+                                                                                                                                                   21
+                                                                                                                                                   24
+                                                                                                                                                                     0.14
+                                                                                                                                                                    -0.14
+                                                                                                                                                                            -1.5
+                                                                                                                                                                             2.2
+                                                                                                                                                                                      98.4
+                                                                                                                                                                                     110.2
+                                                                                                                                                                                                17.
+                                                                                                                                                                                                13.
+                                                                                                                                                                                                        208.6
+    14. *18 OPSETH Silje
+                    IL Holevaeringen
+                                                               NOR
+                                                          28 APR 1999
+                                                                          91.8
+                                                                          92.7
+                                                                                  118.5
+                                                                                  119.0
+                                                                                              48.3
+                                                                                              49.2
+                                                                                                     16.0
+                                                                                                     17.0
+                                                                                                            16.0
+                                                                                                            16.5
+                                                                                                                    16.0
+                                                                                                                    16.5
+                                                                                                                           16.0
+                                                                                                                           17.0
+                                                                                                                                  16.5
+                                                                                                                                  16.5
+                                                                                                                                          48.0
+                                                                                                                                          50.0
+                                                                                                                                                   21
+                                                                                                                                                   24
+                                                                                                                                                                    -0.25
+                                                                                                                                                                    -0.50
+                                                                                                                                                                             3.9
+                                                                                                                                                                             7.8
+                                                                                                                                                                                     100.2
+                                                                                                                                                                                     107.0
+                                                                                                                                                                                                15.
+                                                                                                                                                                                                14.
+                                                                                                                                                                                                        207.2
+    15. *15 MUEHLBACHER Julia
+                    ASVOE SC Hoehenart
+                                                               AUT
+                                                          2 AUG 2004
+                                                                          91.7
+                                                                          92.6
+                                                                                  124.0
+                                                                                  116.5
+                                                                                              58.2
+                                                                                              44.7
+                                                                                                     17.0
+                                                                                                     16.5
+                                                                                                            16.5
+                                                                                                            16.0
+                                                                                                                    17.0
+                                                                                                                    16.0
+                                                                                                                           17.0
+                                                                                                                           16.0
+                                                                                                                                  17.0
+                                                                                                                                  16.5
+                                                                                                                                          51.0
+                                                                                                                                          48.5
+                                                                                                                                                   21
+                                                                                                                                                   24
+                                                                                                                                                                     0.37
+                                                                                                                                                                    -0.50
+                                                                                                                                                                            -3.9
+                                                                                                                                                                             7.8
+                                                                                                                                                                                     105.3
+                                                                                                                                                                                     101.0
+                                                                                                                                                                                                13.
+                                                                                                                                                                                                16.
+                                                                                                                                                                                                        206.3
+                9 SETO   Yuka                                   JPN       92.0    119.0       49.2                                        48.5     22        -3.8   -0.37    5.8      99.7      16.
+                                                                                                     16.0   16.0    16.5   16.5   16.0
+    16.           Okamoto Group                           22 FEB 1997     92.5    120.0       51.0   16.5   16.0    16.0   16.0   16.0    48.0     24               -0.33    5.2     104.2      15.
+                                                                                                                                                                                                        203.9
+               10 INDRACKOVA       Anezka                       CZE       92.8    118.5       48.3                                        48.5     22        -3.8   -0.11    1.7      94.7      18.
+                                                                                                     16.0   16.0    16.0   16.5   16.5
+    17.           TJ Dukla Liberec                        30 JUL 2006     93.0    118.0       47.4   16.5   16.0    16.0   16.0   16.5    48.5     24                0.06   -0.6      95.3      18.
+                                                                                                                                                                                                        190.0
+    18. *30 ITO YukiTsuchiya Home Ski Team
+                                                                JPN
+                                                         10 MAY 1994
+                                                                          92.0
+                                                                          92.4
+                                                                                  117.0
+                                                                                  120.0
+                                                                                              45.6
+                                                                                              51.0
+                                                                                                     16.5
+                                                                                                     16.5
+                                                                                                            16.5
+                                                                                                            16.5
+                                                                                                                    17.0
+                                                                                                                    16.0
+                                                                                                                           17.0
+                                                                                                                           17.0
+                                                                                                                                  16.5
+                                                                                                                                  17.0
+                                                                                                                                          50.0
+                                                                                                                                          50.0
+                                                                                                                                                   22
+                                                                                                                                                   24
+                                                                                                                                                             -3.8   -0.11
+                                                                                                                                                                     0.44
+                                                                                                                                                                             1.7
+                                                                                                                                                                            -4.6
+                                                                                                                                                                                      93.5
+                                                                                                                                                                                      96.4
+                                                                                                                                                                                                19.
+                                                                                                                                                                                                17.
+                                                                                                                                                                                                        189.9
+    19. *24 WESTMAN Frida
+                    Friska Viljor if
+                                                               SWE
+                                                          10 JAN 2001
+                                                                          91.9
+                                                                          91.6
+                                                                                  121.0
+                                                                                  119.0
+                                                                                              52.8
+                                                                                              49.2
+                                                                                                     14.5
+                                                                                                     14.5
+                                                                                                            14.5
+                                                                                                            14.5
+                                                                                                                    14.5
+                                                                                                                    15.5
+                                                                                                                           14.5
+                                                                                                                           15.5
+                                                                                                                                  14.0
+                                                                                                                                  14.0
+                                                                                                                                          43.5     22
+                                                                                                                                          44.5 ©24→23
+                                                                                                                                                             -3.8   -0.03
+                                                                                                                                                                     0.30
+                                                                                                                                                                             0.5
+                                                                                                                                                                            -3.1
+                                                                                                                                                                                      93.0
+                                                                                                                                                                                      90.6
+                                                                                                                                                                                                20.
+                                                                                                                                                                                                19.
+                                                                                                                                                                                                        183.6
+
+ Not Qualified for Final round
+    20.        20   KORHONEN Minja                              FIN       91.5 112.0          36.6   15.5   15.5    15.5   15.0   15.5    46.5        22     -3.8   -0.49    7.7      87.0      21.
+                                                                                                                                                                                                          87.0
+                                                         19 MAY 2007
+
+               25 PAGNIER Josephine                            FRA        91.8 115.0          42.0                                        48.5        22     -3.8   0.09    -0.9      85.8      22.
+                                                                                                     16.5   16.5    16.0   16.0   16.0
+    21.             RISOUX CLUB CHAUX NEUVE                4 JUN 2002                                                                                                                                     85.8
+               21 MAURER Nicole                                CAN        93.0 115.0          42.0                                        45.5        22     -3.8   -0.13    2.0      85.7      23.
+                                                                                                     16.0   15.0    15.5   15.0   15.0
+    22.             Altius Nordic Ski Club                28 JAN 2000                                                                                                                                     85.7
+               23 SIEFF Annika                                  ITA       92.0 111.5          35.7                                        47.5        22     -3.8   -0.26    4.1      83.5      24.
+                                                                                                     15.5   15.5    16.0   16.0   16.0
+    23.             GRUPPO SPORTIVO FIAMME ORO            27 OCT 2003                                                                                                                                     83.5
+               29 JOHNSON Josie                                USA        92.1 114.0          40.2                                        46.5        22     -3.8   0.01    -0.1      82.8      25.
+                                                                                                     15.5   15.5    16.0   15.0   15.5
+    24.             Park City Ski and Snowboard            3 OCT 2006                                                                                                                                     82.8
+               19 SEYFARTH Juliane                             GER        91.9 110.0          33.0                                        46.5        22     -3.8   -0.35    5.5      81.2      26.
+                                                                                                     16.0   15.5    15.5   15.5   15.5
+    25.             WSC 07 Ruhla                          19 FEB 1990                                                                                                                                     81.2
+               27 KREIBICH Julina                              GER        92.3 109.5          32.1                                        45.0        22     -3.8   -0.39    6.1      79.4      27.
+                                                                                                     15.0   15.0    15.0   15.0   15.0
+    26.             VSC Klingenthal                       21 JAN 2007                                                                                                                                     79.4
+               26 KOVACIC Maja                                  SLO       92.0 109.5          32.1                                        44.0        22     -3.8   -0.42    6.6      78.9      28.
+                                                                                                     15.0   14.5    15.5   14.5   14.5
+    27.             SMUCARSKI KLUB TRIGLAV KRANJ         22 MAY 2006                                                                                                                                      78.9
+31 DEC 2025 / Garmisch-Partenkirchen (GER) / 3132
+Data Service by Swiss Timing                                                                   www.fis-ski.com                                                                      FIS Data Provider
+WC_2026_WWCU06\SJPWLH----------------FNL-0002SJ--_73C3 v1.0                                report created WED 31 DEC 2025 18:17                                                                          Page 1/2
+                                               VIESSMANN FIS SKI JUMPING WORLD CUP
+                                               12th World Cup Competition                                                                                        WED 31 DEC 2025
+                                               Garmisch-Partenkirchen (GER)
+                                               Women Individual KO Large Hill                                                                                    Start Time:                  13:00
+                                                                                                                                                                 Finish Time:                 14:24
+                                                                                                   Results
+     28.      22    KOMAR Katra                                SLO        91.7 110.0        33.0    15.5   15.5    16.0   15.0   15.5      46.5           22       -3.8      -0.06      0.9          76.6      29.
+                                                                                                                                                                                                                             76.6
+                    Ssk Bohinj                         16 MAY 2001
+
+     29.      28    MIYAJIMA Ringo                             JPN        91.4 108.0        29.4    15.0   15.5    15.0   15.5   15.5      46.0           22       -3.8      -0.19      3.0          74.6      30.
+                                                                                                                                                                                                                             74.6
+                    Matsumoto Univ.                    31 OCT 2003
+
+
+Disqualified (DSQ)
+               5 STROEM Anna Odine                             NOR   ICR 222.5
+
+ ICR 222.5 - basic Equipment rules
+
+ Competition Management / Jury                                                                                      Judges
+RACE DIRECTOR (RD)                             YOSHIDA Chika (FIS)                                                  A               FEIFEL Benedikt (GER)
+TECHNICAL DELEGATE (TD)                        ZUEHLKE Reed (USA)                                     JURY          B               MATSUURA Tadahide (JPN)
+CHIEF OF COMPETITION                           CYNIS Florian (GER)                                    JURY          C               SEVER Miha (SLO)
+ASSISTANT TD                                   SAMBUGARO Sandro (ITA)                                 JURY          D               MALEC Pascal (FRA)
+ASSISTANT RD                                   TEPES Miran (FIS)                                                    E               KUGLITSCH Thomas (AUT)
+EQUIPMENT CONTROL                              BACZKOWSKA Aga (FIS)
+
+ Competition / Weather Information
+                                                                     BASE VALUES                                                         TEMP. START / FINISH [°C]                   HUMIDITY           TAN. WIND [m/s]
+                                      TIME                                                  WEATHER                                                                                    [%]
+                                                               WIND GATE         LENGTH                                                        AIR               TRACK                                MIN.     MAX.         AVG.
+ 1st Round                            13:00 - 13:36              0.00      21    89.10m      Clear sky                                    -2.9 / -1.8          -5.8 / -5.8            74 / 70          -0.50     0.37        -0.17
+ Final Round                          13:57 - 14:24              0.00      24    90.60m      Clear sky                                    -0.7 / -0.1          -5.8 / -5.8            63 / 58          -0.79     0.44        -0.29
+
+Statistics
+                                               GATE             ATHLETES        FALLS          DISTANCE [m]                      SPEED [km/h]                                  COMPETITORS / NATIONS
+                                         No.            DIFF                                MIN.      MAX.        AVG.      MIN.        MAX.      AVG.      IN START LIST                STARTED               WITH RESULTS
+ 1st Round                                21                         6            0        118.5     127.0        122.7     91.5        92.2      91.8            30/13                    30/13                     30/13
+                                          22          0.50m          24           0        108.0     136.5        119.1     91.4        93.0      92.1
+ Final Round                              23          -0.50m         1            0        119.0     119.0        119.0     91.6        91.6      91.6            20/9                        20/9                   19/9
+                                          24                         18           0        116.5     135.5        124.6     92.0        93.5      92.6
+
+                                      TECHNICAL DELEGATE (TD)                                                                                            CHIEF OF COMPETITION
+
+
+
+
+                                      ZUEHLKE Reed (USA)                                                                                                CYNIS Florian (GER)
+
+
+
+
+ Legend
+ *                 Lucky Loser                                            ©             Gate change request by coach                                 Avg.            Average
+ DSQ               Disqualified                                           ICR           International Competition Rules                              Max.            Maximum
+ Min.              Minimum                                                No.           Gate number                                                  Tan. Wind       Tangential Wind
+ Temp.             Temperature
+
+31 DEC 2025 / Garmisch-Partenkirchen (GER) / 3132
+Data Service by Swiss Timing                                                                 www.fis-ski.com                                                                                    FIS Data Provider
+WC_2026_WWCU06\SJPWLH----------------FNL-0002SJ--_73C3 v1.0                             report created WED 31 DEC 2025 18:17                                                                                                Page 2/2
+

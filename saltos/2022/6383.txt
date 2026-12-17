@@ -1,0 +1,281 @@
+                                              VIESSMANN FIS SKI JUMPING WORLD CUP
+                                              20th World Cup Competition                                                                        SAT 22 JAN 2022
+                                              Titisee-Neustadt (GER)
+                                                                                                                                               Start Time:        16:15
+                                              Men Large Hill Individual                                                                        Finish Time:       17:57
+
+                                                                                 Official Results
+ Jury / Competition Management                                               Judges                                                Hill Data
+ RACE DIRECTOR (RD)                      PERTILE Sandro (FIS)                A     PFORDTE Mike (GER)                              HILL SIZE HS / (95%)                         142m (134.5m)
+ TECHNICAL DELEGATE (TD)                 HYVAERINEN Jani (FIN)               B     SAMBUGARO Sandro (ITA)                          K-POINT                                                125m
+ CHIEF OF COMPETITION                    HAEFKER Harald (GER)                C     PIAZZINI Fabrice (SUI)                          METER VALUE                                   1.8 points / m
+ ASSISTANT TD                            BRENDEN Kristian (NOR)              D     KATHOL Oliver (AUT)                             GATE FACTOR                                  7.67 points / m
+ ASSISTANT RD                            SEDLAK Borek (FIS)                  E     PARMA Jiri (CZE)                                WIND FACTORS - HEAD / TAIL        10.80 / 13.07 points / m/s
+ EQUIPMENT CONTROL                       JUKKARA Mika (FIS)                                                                        WC Hill Record                                      148.0 m
+ EQUIPMENT CONTROL                       KATHOL Christian (FIS)                                                                    (11 MAR 2016 PREVC D. SLO                        G10/91.2km/h)
+
+
+RANK      BIB NAME                                          NSA     SPEED    DISTANCE                     JUDGES MARKS                  GATE / WIND COMPENSATION            ROUND           TOTAL
+                CLUB                                DATE OF BIRTH   [km/h]       [m] POINTS     A     B     C     D      E     POINTS   GATE   POINTS    [m/s]   POINTS   TOTAL      RANK
+
+                GEIGER Karl                                GER       91.3    132.0     72.6   19.0 19.0    18.0 19.0    18.0    56.0      09             -0.75     9.8    138.4        2.
+   1.      49
+                SC 1906 Oberstdorf                    11 FEB 1993    91.6    141.0     88.8   19.5 18.0    19.5 19.5    19.5    58.5      10             -0.20     2.6    149.9        1.
+                                                                                                                                                                                          288.3
+                LANISEK Anze                                SLO      91.2    134.5     77.1   18.5 19.0    19.0 18.5    19.0    56.5      09             -0.64     8.4    142.0        1.
+   2.      46
+                Ssk Menges                            20 APR 1996    91.4    134.5     77.1   18.5 18.5    19.0 18.5    19.5    56.0      10             -0.61     8.0    141.1        4.
+                                                                                                                                                                                          283.1
+                EISENBICHLER Markus                        GER       90.9    132.5     73.5   18.5 18.5    18.0 18.0    18.5    55.0      09             -0.55     7.2    135.7        5.
+   3.      47
+                TSV Siegsdorf                          3 APR 1991    91.2    132.0     72.6   18.5 18.5    18.5 18.0    18.5    55.5      10             -0.77    10.1    138.2        5.
+                                                                                                                                                                                          273.9
+                GRANERUD Halvor Egner                      NOR       90.7    128.0     65.4   18.5 18.0    18.0 18.5    18.5    55.0      09             -0.59     7.7    128.1       11.
+   4.      48
+                Asker Skiklubb                       29 MAY 1996     91.1    136.5     80.7   19.0 18.5    19.0 18.5    18.5    56.0      10             -0.61     8.0    144.7        2.
+                                                                                                                                                                                          272.8
+                KOBAYASHI Ryoyu                             JPN      91.0    133.0     74.4   19.0 19.0    18.0 19.0    19.5    57.0      09             -0.50     6.5    137.9        4.
+   5.      50
+                Tsuchiya Home Ski Team                8 NOV 1996     90.9    131.0     70.8   18.5 18.5    18.5 18.0    19.0    55.5      10             -0.44     5.7    132.0       11.
+                                                                                                                                                                                          269.9
+                PREVC Cene                                  SLO      91.1    134.0     76.2   19.0 18.5    17.5 18.5    18.5    55.5      09             -0.09     1.2    132.9        7.
+   6.      42
+                Sk Triglav kranj                     12 MAR 1996     91.4    132.0     72.6   18.5 19.0    18.5 18.5    19.0    56.0      10             -0.55     7.2    135.8        8.
+                                                                                                                                                                                          268.7
+                KOS Lovro                                   SLO      90.8    137.5     82.5   19.0 18.5    18.0 17.5    18.0    54.5      09             -0.09     1.2    138.2        3.
+   7.      39
+                SSK Ilirija                           23 JUL 1999    90.8    132.5     73.5   18.5 19.0    18.5 18.5    19.0    56.0      10              0.02    -0.2    129.3       12.
+                                                                                                                                                                                          267.5
+                LEYHE Stephan                              GER       91.1    130.5     69.9   18.0 18.5    18.5 18.0    18.5    55.0      09             -0.05     0.7    125.6       14.
+   8.      37
+                SC Willingen                           5 JAN 1992    91.4    136.0     79.8   19.0 19.0    19.0 18.5    19.0    57.0      10             -0.35     4.6    141.4        3.
+                                                                                                                                                                                          267.0
+                SCHMID Constantin                          GER       91.3    131.5     71.7   18.5 18.5    18.0 18.5    18.0    55.0      09             -0.10     1.3    128.0       12.
+   9.      36
+                Wsv Oberaudorf                       27 NOV 1999     91.5    132.0     72.6   18.5 19.0    18.5 18.0    18.0    55.0      10             -0.64     8.4    136.0        7.
+                                                                                                                                                                                          264.0
+                HOERL Jan                                  AUT       90.3    125.5     60.9   17.5 18.0    18.0 18.0    17.5    53.5      09             -0.57     7.4    121.8       19.
+  10.      45
+                SC Bischofshofen                     16 OCT 1998     90.7    133.5     75.3   18.5 19.0    19.0 18.5    18.5    56.0      10             -0.53     6.9    138.2        5.
+                                                                                                                                                                                          260.0
+                LISSO Justin                               GER       91.1    129.5     68.1   18.0 18.0    18.0 17.5    18.0    54.0      09             -0.20     2.6    124.7       15.
+  11.       3
+                Wsv Schmiedefeld                     12 DEC 1999     91.6    134.0     76.2   18.0 18.5    18.5 18.0    18.5    55.0      10             -0.23     3.0    134.2        9.
+                                                                                                                                                                                          258.9
+                PREVC Peter                                 SLO      90.9    130.5     69.9   18.5 18.5    18.5 18.5    18.5    55.5      09             -0.47     6.1    131.5        8.
+  12.      31
+                SK Triglav Kranj                      20 SEP 1992    91.0    127.0     63.6   18.5 18.5    18.0 18.0    18.5    55.0      10             -0.61     8.0    126.6       19.
+                                                                                                                                                                                          258.1
+                SATO Yukiya                                 JPN      90.8    132.0     72.6   17.5 18.0    18.0 18.0    17.5    53.5      09             -0.20     2.6    128.7       10.
+  13.      40
+                Megmilk Snow Brand Ski Team           19 JUN 1995    91.2    129.5     68.1   18.0 17.5    17.5 17.5    17.5    52.5      10             -0.45     5.9    126.5       20.
+                                                                                                                                                                                          255.2
+                FETTNER Manuel                             AUT       90.9    132.5     73.5   18.5 18.5    18.5 18.0    18.5    55.5      09              0.17    -1.8    127.2       13.
+  14.      38
+                SV Innsbruck-Bergisel-Tirol           17 JUN 1985    91.3    129.5     68.1   18.5 18.0    18.0 18.0    17.5    54.0      10             -0.42     5.5    127.6       18.
+                                                                                                                                                                                          254.8
+                DESCHWANDEN Gregor                          SUI      90.7    128.5     66.3   18.0 18.5    18.5 18.5    18.0    55.0      09             -0.66     8.6    129.9        9.
+  15.      28
+                Horw                                  27 FEB 1991    91.2    125.0     60.0   18.0 18.0    18.0 17.5    17.5    53.5      10             -0.77    10.1    123.6       23.
+                                                                                                                                                                                          253.5
+                JELAR Ziga                                  SLO      90.6    126.0     61.8   18.0 18.5    18.0 18.0    18.0    54.0      09             -0.40     5.2    121.0       22.
+  16.      21
+                Sk Triglav kranj                     22 OCT 1997     90.9    133.0     74.4   18.5 18.5    18.5 18.5    18.0    55.5      10             -0.19     2.5    132.4       10.
+                                                                                                                                                                                          253.4
+                FREUND Severin                             GER       91.1    126.5     62.7   18.0 18.5    18.0 18.0    18.5    54.5      09             -0.35     4.6    121.8       19.
+  17.      24
+                WSV DJK Rastbuechl                   11 MAY 1988     91.3    129.0     67.2   18.0 18.5    18.0 18.0    18.5    54.5      10             -0.58     7.6    129.3       12.
+                                                                                                                                                                                          251.1
+                ZAJC Timi                                   SLO      90.8    135.5     78.9   18.0 18.5    18.0 18.5    18.0    54.5      09             -0.16     2.1    135.5        6.
+  18.      41
+                SSK Ljubno BTC                        26 APR 2000    91.1    122.5     55.5   18.5 17.5    18.0 17.5    17.5    53.0      10             -0.52     6.8    115.3       27.
+                                                                                                                                                                                          250.8
+                TSCHOFENIG Daniel                          AUT       90.7    129.5     68.1   18.0 18.0    18.0 18.0    18.0    54.0      09              0.01    -0.1    122.0       18.
+  19.      33
+                SV Achomitz-Zahomc                   28 MAR 2002     90.9    130.5     69.9   18.0 18.5    18.5 18.0    18.5    55.0      10             -0.25     3.3    128.2       17.
+                                                                                                                                                                                          250.2
+                HUBER Daniel                               AUT       90.7    126.5     62.7   18.0 18.0    18.0 18.0    17.5    54.0      09             -0.34     4.4    121.1       21.
+  20.      43
+                SC Seekirchen-Salzburg                 2 JAN 1993    91.2    131.0     70.8   18.5 18.5    18.5 17.5    18.5    55.5      10             -0.21     2.7    129.0       14.
+                                                                                                                                                                                          250.1
+                FREITAG Richard                            GER       90.5    129.0     67.2   18.0 18.5    18.0 18.0    18.0    54.0      09             -0.25     3.3    124.5       16.
+  21.       1
+                SG Nickelhuette Aue                  14 AUG 1991     91.3    130.0     69.0   18.5 18.0    18.0 18.0    18.0    54.0      10             -0.14     1.8    124.8       21.
+                                                                                                                                                                                          249.3
+                KRAFT Stefan                               AUT       90.6    124.0     58.2   18.0 17.5    17.5 18.0    18.0    53.5      09             -0.45     5.9    117.6       26.
+  22.      44
+                SV Schwarzach-Salzburg               13 MAY 1993     91.1    131.0     70.8   18.5 18.5    18.5 18.0    18.5    55.5      10             -0.18     2.4    128.7       15.
+                                                                                                                                                                                          246.3
+                AALTO Antti                                 FIN      90.6    128.5     66.3   18.0 18.0    18.0 17.5    18.0    54.0      09             -0.01     0.1    120.4       23.
+  23.      11
+                Kiteen Urheilijat                      2 APR 1995    90.8    129.5     68.1   18.5 18.0    18.0 18.0    18.0    54.0      10             -0.16     2.1    124.2       22.
+                                                                                                                                                                                          244.6
+                KLIMOV Evgenii                             RUS       90.6    122.0     54.6   17.5 17.0    17.5 17.5    17.5    52.5      09             -0.68     8.9    116.0       28.
+  24.      29
+                Perm / Moscow RGSH Stolica             3 FEB 1994    90.9    130.0     69.0   18.5 18.0    18.5 18.0    18.0    54.5      10             -0.38     5.0    128.5       16.
+                                                                                                                                                                                          244.5
+                ASCHENWALD Philipp                         AUT       91.0    125.0     60.0   17.5 17.5    17.5 18.0    17.5    52.5      09             -0.45     5.9    118.4       24.
+  25.      35
+                SC Mayerhofen-Tirol                  12 NOV 1995     91.4    128.0     65.4   18.5 18.0    18.0 17.5    18.5    54.5      10             -0.22     2.9    122.8       24.
+                                                                                                                                                                                          241.2
+
+
+Data Service by Swiss Timing                                                         www.fis-ski.com                                                                              FIS Data Provider
+SJM090102_73C3 1.0                                                               report created SAT 22 JAN 2022 17:58                                                                        Page 1/3
+                                              VIESSMANN FIS SKI JUMPING WORLD CUP
+                                              20th World Cup Competition                                                                      SAT 22 JAN 2022
+                                              Titisee-Neustadt (GER)
+                                                                                                                                             Start Time:       16:15
+                                              Men Large Hill Individual                                                                      Finish Time:      17:57
+
+                                                                               Official Results
+RANK      BIB NAME                                          NSA     SPEED    DISTANCE                    JUDGES MARKS                 GATE / WIND COMPENSATION           ROUND           TOTAL
+                CLUB                                DATE OF BIRTH   [km/h]     [m] POINTS     A     B     C     D      E     POINTS   GATE   POINTS   [m/s]   POINTS   TOTAL      RANK
+
+                NAKAMURA Naoki                              JPN      90.7    129.0    67.2   18.5 18.5   18.0 18.0    18.0    54.5     09             -0.05     0.7    122.4       17.
+  26.      32
+                Tokai University Sapporo Ski Club    19 SEP 1996     90.8    125.0    60.0   18.0 18.0   17.5 17.0    17.5    53.0     10             -0.18     2.4    115.4       26.
+                                                                                                                                                                                       237.8
+                RAIMUND Philipp                            GER       91.0    122.0    54.6   17.5 17.5   17.0 17.5    17.5    52.5     09             -0.79    10.3    117.4       27.
+  27.       4
+                Sc Oberstdorf                        23 JUN 2000     91.6    124.0    58.2   17.5 18.0   17.0 17.0    16.5    51.5     10             -0.29     3.8    113.5       28.
+                                                                                                                                                                                       230.9
+                PEDERSEN Robin                            NOR        90.7    126.5    62.7   18.0 18.0   18.0 17.5    18.0    54.0     09             -0.11     1.4    118.1       25.
+  28.      10
+                Stalkameratene Il                   31 AUG 1996      91.2    123.5    57.3   17.5 17.5   17.0 17.0    17.0    51.5     10             -0.09     1.2    110.0       29.
+                                                                                                                                                                                       228.1
+                WOLNY Jakub                                POL       90.3    121.0    52.8   17.5 18.0   17.5 18.0    18.0    53.5     09             -0.34     4.4    110.7       29.
+  29.      20
+                LKS Klimczok Bystra                 15 MAY 1995      90.6    124.0    58.2   18.0 18.0   18.0 18.0    18.0    54.0     10             -0.38     5.0    117.2       25.
+                                                                                                                                                                                       227.9
+                KYTOSAHO Niko                               FIN      90.7    122.5    55.5   17.0 17.5   17.5 17.5    17.0    52.0     09             -0.18     2.4    109.9       30.
+  30.      22
+                Paimion urheilijat                   18 DEC 1999     91.0    119.0    49.2   17.5 17.0   17.0 17.5    17.0    51.5     10             -0.43     5.6    106.3       30.
+                                                                                                                                                                                       216.2
+
+                                                                              not qualified for 2nd round
+                BJOERENG Joacim Oedegaard                 NOR        90.6    122.5    55.5 17.5 17.5 17.5 17.5 17.5           52.5     09             -0.07     0.9    108.9       31.
+  31.       9
+                Roeykenhopp                          14 DEC 1995
+                                                                                                                                                                                         108.9
+                KOBAYASHI Junshiro                          JPN      90.5    121.0    52.8 17.0 17.5 17.0 17.5 17.0           51.5     09             -0.30     3.9    108.2       32.
+  32.      30
+                Megmilk Snow Brand Ski Team          11 JUN 1991
+                                                                                                                                                                                         108.2
+                PASCHKE Pius                               GER       90.5    118.0    47.4 17.0 17.0 17.0 17.0 16.5           51.0     09             -0.44     5.7    104.1       33.
+  33.      34
+                WSV Kiefersfelden                   20 MAY 1990
+                                                                                                                                                                                         104.1
+                AIGRO Artti                                 EST      90.1    117.0    45.6 16.5 16.5 17.0 17.0 17.0           50.5     09             -0.53     6.9    103.0       34.
+  34.      19
+                Pohjakotkas                         29 AUG 1999
+                                                                                                                                                                                         103.0
+                PETER Dominik                               SUI      91.2    117.5    46.5 17.5 17.5 17.0 17.0 16.5           51.5     09             -0.26     3.4    101.4       35.
+  35.      23
+                Am Bachtel wald                     30 MAY 2001
+                                                                                                                                                                                         101.4
+                STEKALA Andrzej                            POL       90.5    118.0    47.4 16.5 17.0 17.0 17.0 17.0           51.0     09             -0.23     3.0    101.4       35.
+  35.      14
+                Azs Zakopane                         30 JUN 1995
+                                                                                                                                                                                         101.4
+                NOUSIAINEN Eetu                             FIN      90.3    116.5    44.7 17.0 17.5 17.0 17.0 17.5           51.5     09             -0.31     4.1    100.3       37.
+  37.       5
+                Puijo Ski club                       29 APR 1997
+                                                                                                                                                                                         100.3
+                MURANKA Klemens                            POL       90.6    118.0    47.4 16.5 17.0 16.5 17.0 16.5           50.0     09             -0.15     2.0     99.4       38.
+  38.       8
+                TS Wisla Zakopane                   31 AUG 1994
+                                                                                                                                                                                          99.4
+                BOYD-CLOWES Mackenzie                      CAN       91.3    115.0    42.0 17.0 16.5 16.5 17.0 16.5           50.0     09             -0.53     6.9     98.9       39.
+  39.      18
+                Altius Nordic Ski Club                13 JUL 1991
+                                                                                                                                                                                          98.9
+                KOT Maciej                                 POL       90.5    119.0    49.2 16.5 17.0 16.5 17.5 17.0           50.5     09             0.15      -1.6    98.1       40.
+  40.      12
+                AZS Zakopane                          9 JUN 1991
+                                                                                                                                                                                          98.1
+                AIGNER Clemens                             AUT       91.0    114.0    40.2 16.5 17.0 17.0 17.5 17.0           51.0     09             -0.52     6.8     98.0       41.
+  41.      27
+                SV Innsbruck-Bergisel-Tirol           2 FEB 1993
+                                                                                                                                                                                          98.0
+                IPCIOGLU Fatih Arda                        TUR       90.4    115.0    42.0 16.5 17.0 17.0 17.0 16.5           50.5     09             -0.35     4.6     97.1       42.
+  42.      16
+                Tuerkiye Kayak Federasyonu           28 SEP 1997
+                                                                                                                                                                                          97.1
+                BAZHENOV Aleksandr                         RUS       90.4    116.0    43.8 16.5 16.5 16.5 16.5 16.0           49.5     09             -0.10     1.3     94.6       43.
+  43.      13
+                Zdushor ZVS CSP                       13 JUL 1995
+                                                                                                                                                                                          94.6
+                AMMANN Simon                                SUI      90.6    113.0    38.4 15.5 16.5 16.5 16.5 15.5           48.5     09             -0.44     5.7     92.6       44.
+  44.      26
+                SSC Toggenburg                       25 JUN 1981
+                                                                                                                                                                                          92.6
+                ITO Daiki                                   JPN      90.9    112.5    37.5 15.5 16.0 16.0 16.5 15.5           47.5     09             -0.56     7.3     92.3       45.
+  45.      25
+                Megmilk Snow Brand Ski Team          27 DEC 1985
+                                                                                                                                                                                          92.3
+                HAMANN Martin                              GER       90.3    114.0    40.2 17.0 17.0 16.5 17.0 16.5           50.5     09             0.02      -0.2    90.5       46.
+  46.       2
+                SG Nickelhuette Aue                  10 APR 1997
+                                                                                                                                                                                          90.5
+                RINGEN Sondre                             NOR        90.0    110.5    33.9 16.0 16.5 16.0 16.5 15.5           48.5     09             -0.18     2.4     84.8       47.
+  47.       7
+                Baekkelagets SK                       9 OCT 1996
+                                                                                                                                                                                          84.8
+                ZNISZCZOL Aleksander                       POL       90.5    108.5    30.3 16.0 16.0 15.5 15.5 15.5           47.0     09             -0.53     6.9     84.2       48.
+  48.      17
+                WSS Wisla                            8 MAR 1994
+                                                                                                                                                                                          84.2
+                BRESADOLA Giovanni                          ITA      90.2    109.0    31.2 16.0 16.0 16.0 16.0 15.5           48.0     09             -0.24     3.1     82.3       49.
+  49.      15
+                C.S. ESERCITO                        17 FEB 2001
+                                                                                                                                                                                          82.3
+                KOUDELKA Roman                              CZE      90.3    108.0    29.4 15.0 15.0 15.0 15.0 14.0           45.0     09             -0.36     4.7     79.1       50.
+  50.       6
+                LSK Lomnice nad Popelkou - Dukla       9 JUL 1989
+                                                                                                                                                                                          79.1
+
+
+
+
+Data Service by Swiss Timing                                                         www.fis-ski.com                                                                           FIS Data Provider
+SJM090102_73C3 1.0                                                             report created SAT 22 JAN 2022 17:58                                                                       Page 2/3
+                                               VIESSMANN FIS SKI JUMPING WORLD CUP
+                                               20th World Cup Competition                                                                             SAT 22 JAN 2022
+                                               Titisee-Neustadt (GER)
+                                                                                                                                                  Start Time:          16:15
+                                               Men Large Hill Individual                                                                          Finish Time:         17:57
+
+                                                                                   Official Results
+ Competition / Weather Information
+                     TIME                         BASE VALUES       WEATHER                                               TEMP. START / FINISH [°C]      HUMID.                 TAN. WIND [m/s]
+                                           WIND      GATE LENGTH                                                            AIR           SNOW            [%]           MIN.         MAX.      AVG.
+ 1st Round           16:15 - 17:02         0.00        09    85.90m partly cloudy                                         1.4 / 0.9     -5.0 / -5.0      81 / 83        -0.79        0.17      -0.32
+ Final Round         17:22 - 17:57         0.00        10    86.39m partly cloudy                                         0.5 / 0.1     -5.0 / -5.0      85 / 86        -0.77        0.02      -0.39
+
+
+ Statistics
+                               GATE             ATHLETES   FALLS                DISTANCE [m]                          SPEED [km/h]                              COMPETITORS / NATIONS
+                      No.               DIFF                            MIN.         MAX.         AVG.         MIN.        MAX.        AVG.     IN START LIST        STARTED        WITH RESULTS
+ 1st Round             09                         50        0           108.0        137.5        123.3        90.0         91.3        90.7        50/14              50/14           50/14
+ Final Round           10                         30        0           119.0        141.0        129.8        90.6         91.6        91.1         30/9               30/9            30/9
+
+
+                                      TECHNICAL DELEGATE (TD)                                                                              CHIEF OF COMPETITION
+
+
+
+
+                                     HYVAERINEN Jani (FIN)                                                                              HAEFKER Harald (GER)
+
+
+
+
+ Legend
+ Avg.          Average                                             Humid.        Humidity                                               max.          maximum
+ min.          minimum
+
+
+Data Service by Swiss Timing                                                           www.fis-ski.com                                                                                FIS Data Provider
+SJM090102_73C3 1.0                                                                 report created SAT 22 JAN 2022 17:58                                                                          Page 3/3
+

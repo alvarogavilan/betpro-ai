@@ -23,5 +23,218 @@
 "lat": 48.32,
 "lon": 14.0,
 "src": "tabla"
+},
+"Planica (SLO)": {
+"lat": 46.478,
+"lon": 13.72,
+"src": "tabla"
+},
+"Vikersund (NOR)": {
+"lat": 59.98,
+"lon": 9.99,
+"src": "tabla"
+},
+"Oslo (NOR)": {
+"lat": 59.963,
+"lon": 10.667,
+"src": "tabla"
+},
+"Lahti (FIN)": {
+"lat": 60.98,
+"lon": 25.63,
+"src": "tabla"
+},
+"Kulm (AUT)": {
+"lat": 47.58,
+"lon": 13.93,
+"src": "tabla"
+},
+"Willingen (GER)": {
+"lat": 51.29,
+"lon": 8.61,
+"src": "tabla"
+},
+"Sapporo (JPN)": {
+"lat": 43.07,
+"lon": 141.3,
+"src": "tabla"
+},
+"Zhangjiakou (CHN)": {
+"lat": 40.9,
+"lon": 115.46,
+"src": "tabla"
+},
+"Zakopane (POL)": {
+"lat": 49.29,
+"lon": 19.96,
+"src": "tabla"
+},
+"Bischofshofen (AUT)": {
+"lat": 47.42,
+"lon": 13.22,
+"src": "tabla"
+},
+"Four Hills Tournament (FIS)": null,
+"Innsbruck (AUT)": {
+"lat": 47.249,
+"lon": 11.4,
+"src": "tabla"
+},
+"Garmisch-Partenkirchen (GER)": {
+"lat": 47.482,
+"lon": 11.12,
+"src": "tabla"
+},
+"Oberstdorf (GER)": {
+"lat": 47.399,
+"lon": 10.282,
+"src": "tabla"
+},
+"Engelberg (SUI)": {
+"lat": 46.82,
+"lon": 8.4,
+"src": "tabla"
+},
+"Klingenthal (GER)": {
+"lat": 50.38,
+"lon": 12.48,
+"src": "tabla"
+},
+"Falun (SWE)": {
+"lat": 60.6,
+"lon": 15.61,
+"src": "tabla"
+},
+"Zao (JPN)": {
+"lat": 32.12722,
+"lon": 112.75417,
+"src": "geo",
+"nom": "Zaoyang"
+},
+"Ljubno (SLO)": {
+"lat": 46.35,
+"lon": 14.84,
+"src": "tabla"
+},
+"Villach (AUT)": {
+"lat": 46.61028,
+"lon": 13.85583,
+"src": "geo",
+"nom": "Villach"
+},
+"Two Nights Tour (FIS)": null,
+"Raw Air Tournament (FIS)": null,
+"Lake Placid (USA)": {
+"lat": 44.27,
+"lon": -73.98,
+"src": "tabla"
+},
+"FIS Four Hills Tournament (FIS)": null,
+"Trondheim (NOR)": {
+"lat": 63.42,
+"lon": 10.36,
+"src": "tabla"
+},
+"Polish Tour (FIS)": null,
+"Szczyrk (POL)": {
+"lat": 49.72,
+"lon": 19.03,
+"src": "tabla"
+},
+"Garmisch-Partenkirschen (GER)": {
+"lat": 47.482,
+"lon": 11.12,
+"src": "tabla"
+},
+"Two Nights Tournament (FIS)": null,
+"Rasnov (ROU)": {
+"lat": 45.58,
+"lon": 25.48,
+"src": "tabla"
+},
+"Kulm Mitterndorf (AUT)": {
+"lat": 47.58,
+"lon": 13.93,
+"src": "tabla"
+},
+"Titisee Neustadt (GER)": {
+"lat": 47.89,
+"lon": 8.15,
+"src": "tabla"
+},
+"Hinterzarten (GER)": {
+"lat": 47.9,
+"lon": 8.11,
+"src": "tabla"
+},
+"Silvester Tournament (FIS)": null,
+"Nizhny Tagil (RUS)": {
+"lat": 57.92,
+"lon": 59.97,
+"src": "tabla"
+},
+"Oberhof (GER)": {
+"lat": 50.705,
+"lon": 10.733,
+"src": "tabla"
+},
+"Ramsau (AUT)": {
+"lat": 48.00313,
+"lon": 15.80332,
+"src": "geo",
+"nom": "Ramsau"
+},
+"Garmisch Partenkirchen (GER)": {
+"lat": 47.482,
+"lon": 11.12,
+"src": "tabla"
+},
+"Russia Blue Bird Tournament (FIS)": null,
+"Chaikovsky (RUS)": {
+"lat": 56.77,
+"lon": 54.12,
+"src": "tabla"
+},
+"Tauplitz/ Bad Mitterndorf (AUT)": {
+"lat": 47.58,
+"lon": 13.93,
+"src": "tabla"
+},
+"Val di Fiemme (ITA)": {
+"lat": 46.31,
+"lon": 11.6,
+"src": "tabla"
+},
+"Russia Blue Bird (FIS)": null,
+"Premanon (FRA)": {
+"lat": 46.46284,
+"lon": 6.01896,
+"src": "geo",
+"nom": "Pr\u00e9manon"
+},
+"Trondheim/Oslo (NOR)": {
+"lat": 63.42,
+"lon": 10.36,
+"src": "tabla"
+},
+"PyeongChang (KOR)": {
+"lat": 37.663,
+"lon": 128.672,
+"src": "tabla"
+},
+"Almaty (KAZ)": {
+"lat": 43.23,
+"lon": 76.95,
+"src": "tabla"
+},
+"Kuopio (FIN)": {
+"lat": 62.89,
+"lon": 27.68,
+"src": "tabla"
+},
+"Tauplitz/Bad Mitterndorf (AUT)": {
+"lat": 47.58,
+"lon": 13.93,
+"src": "tabla"
 }
 }

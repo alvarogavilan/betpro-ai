@@ -1,0 +1,331 @@
+                                                VIESSMANN FIS SKI JUMPING WORLD CUP
+                                                31st World Cup Competition                                                                   SUN 15 MAR 2026
+                                                Oslo (NOR)
+                                                Men Individual Large Hill                                                                  Start Time:            16:10
+                                                                                                                                           Finish Time:           17:05
+                                                                               Official Results
+ Hill Data
+HILL SIZE HS / (95%)                                                          134m (127m)          Gate Factor                                                                    7.13 points / m
+K-POINT                                                                               120m         Wind Factors - head / tail                                           9.90 / 14.85 points / m/s
+METER VALUE                                                                   1.8 points / m
+WC Hill Record                                                                      144.0m
+(9 MAR 2019     JOHANSSON R. NOR                                               G10/88.4km/h)
+
+  RANK BIB NAME                                                       NSA     SPEED     DISTANCE                      JUDGES MARKS                  GATE / WIND COMPENSATION               TOTAL
+                 CLUB                                         DATE OF BIRTH   [km/h]    [m]    POINTS    A      B      C      D      E     POINTS     GATE     POINTS   [m/s]     POINTS
+
+      1.      41 NAITO  Tomofumi
+                 YAMAGATA CITY
+                                                                     JPN
+                                                               22 FEB 1993
+                                                                                88.2   131.5    80.7    17.0   18.0   17.5   17.5   18.0     53.0         13              0.50      -5.0   128.7
+      2.      60 LANISEK Anze
+                  Ssk Menges
+                                                                     SLO
+                                                               20 APR 1996
+                                                                                87.4   127.0    72.6    18.5   18.5   18.0   18.5   18.0     55.0         12      3.2     0.22      -2.2   128.6
+      3.      44 AALTO Antti
+                  Kiteen Urheilijat
+                                                                     FIN
+                                                                2 APR 1995
+                                                                                88.8   131.0    79.8    18.0   18.0   18.0   18.0   18.0     54.0         13              0.63      -6.2   127.6
+      4.      54 NAKAMURA Naoki
+                  Flying Laboratory SC
+                                                                     JPN
+                                                               19 SEP 1996
+                                                                                87.8   131.0    79.8    15.0   15.5   15.5   15.5   15.5     46.5         12      3.2     0.43      -4.3   125.2
+      5.      46 KYTOSAHO
+                 Paimion urheilijat
+                                    Niko                             FIN
+                                                               18 DEC 1999
+                                                                                87.7   128.0    74.4    16.5   17.5   18.0   17.5   17.5     52.5         13              0.45      -4.5   122.4
+      6.      59 EMBACHER           Stephan
+                 Kitzbueheler Ski Club - KSC
+                                                                    AUT
+                                                               12 JAN 2006
+                                                                                87.1   127.5    73.5    17.5   18.0   18.0   17.5   18.0     53.5         12      3.2     0.99      -9.8   120.4
+      7.      53 SUNDAL Kristoffer Eriksen
+                  IL Koll
+                                                                    NOR
+                                                                7 FEB 2001
+                                                                                87.9   134.0    85.2    15.5   15.5   14.5   15.0   16.0     46.0         13              1.18     -11.7   119.5
+      8.      35 LANGMO Isak Andreas
+                  Fjelloern IL
+                                                                    NOR
+                                                               27 JUL 2004
+                                                                                88.4   125.5    69.9    18.0   17.5   18.0   18.0   17.5     53.5         13              0.41      -4.1   119.3
+      9.      65 PREVC Domen
+                  Sk Triglav kranj
+                                                                     SLO
+                                                                4 JUN 1999
+                                                                                87.4   127.5    73.5    16.0   18.0   17.0   17.0   17.0     51.0         12      3.2     0.93      -9.2   118.5
+    10.       22 FRANTZ Tate
+                  New York Ski Ed Foundation
+                                                                    USA
+                                                              28 MAR 2005
+                                                                                88.0   126.0    70.8    18.5   18.0   18.0   17.5   18.0     54.0         13              0.74      -7.3   117.5
+    11.       38 GEIGER     Karl
+                 SC 1906 Oberstdorf
+                                                                    GER
+                                                               11 FEB 1993
+                                                                                88.1   127.5    73.5    18.5   18.0   18.5   18.0   18.0     54.5         13              1.10     -10.9   117.1
+    12.       43 WELLINGER Andreas
+                  SC Ruhpolding
+                                                                    GER
+                                                              28 AUG 1995
+                                                                                88.7   122.0    63.6    18.0   17.0   17.5   17.5   17.0     52.0         13              0.06      -0.6   115.0
+    13.       56 FETTNER Manuel
+                  SV Innsbruck-Bergisel-Tirol
+                                                                    AUT
+                                                               17 JUN 1985
+                                                                                87.8   127.0    72.6    17.0   17.5   17.5   17.0   17.5     52.0         12      3.2     1.32     -13.1   114.7
+    14.       34 BICKNER Kevin
+                  Norge Ski Club
+                                                                    USA
+                                                               23 SEP 1996
+                                                                                88.3   127.5    73.5    16.0   17.0   17.0   17.5   16.5     50.5         13              0.99      -9.8   114.2
+    15.       28 MIZERNYKH Ilya
+                  Almaty Skiclub
+                                                                    KAZ
+                                                                7 FEB 2007
+                                                                                88.5   123.5    66.3    17.5   17.5   17.5   17.5   17.5     52.5         13              0.77      -7.6   111.2
+    16.        2 GUNDERSRUD
+                 Jardar Il
+                            Adrian Thon                             NOR
+                                                               29 APR 2002
+                                                                                88.3   121.0    61.8    17.0   16.0   17.0   16.5   16.5     50.0         13              0.07      -0.7   111.1
+    17.       36 HAUSWIRTH
+                 Gstaad
+                           Sandro                                    SUI
+                                                              29 AUG 2000
+                                                                                88.6   122.0    63.6    17.0   17.0   17.0   17.0   17.0     51.0         13              0.37      -3.7   110.9
+    18.       62 NIKAIDO Ren
+                  NIPPON BEER
+                                                                     JPN
+                                                              24 MAY 2001
+                                                                                87.6   122.0    63.6    16.0   16.0   16.0   17.0   16.5     48.5         12      3.2     0.51      -5.0   110.3
+    19.       57 KRAFT Stefan
+                  SV Schwarzach-Salzburg
+                                                                    AUT
+                                                              13 MAY 1993
+                                                                                88.0   119.5    59.1    17.5   17.0   17.0   17.0   17.0     51.0         12      3.2     0.31      -3.1   110.2
+    20.       50 ORTNER Maximilian
+                  SV Villach
+                                                                    AUT
+                                                                4 JUN 2002
+                                                                                88.5   126.0    70.8    16.5   17.0   17.5   17.5   17.0     51.5         13              1.38     -13.7   108.6
+    21.       29 WASEK Pawel
+                  WSS Wisla
+                                                                    POL
+                                                                2 JUN 1999
+                                                                                87.9   118.0    56.4    17.0   17.0   16.5   16.5   17.0     50.5         13              -0.10      1.5   108.4
+    22.       19 MARUSIAK         Yevhen
+                 ShVSM of Ivano-Frankivsk
+                                                                    UKR
+                                                              16 MAR 2000
+                                                                                87.8   123.5    66.3    16.0   16.0   15.0   16.5   16.5     48.5         13              0.71      -7.0   107.8
+    23.       14 CECON      Francesco
+                 C.S. ESERCITO
+                                                                     ITA
+                                                              13 NOV 2001
+                                                                                87.5   122.0    63.6    16.0   16.0   16.5   15.5   16.5     48.5         13              0.47      -4.7   107.4
+    24.       51 TOMASIAK Kacper
+                  LKS Klimczo Bystra
+                                                                    POL
+                                                               20 JAN 2007
+                                                                                88.3   119.0    58.2    17.0   17.0   16.5   17.0   17.0     51.0         13              0.27      -2.7   106.5
+    25.       25 TRUNZ Felix
+                  Am Bachtel
+                                                                     SUI
+                                                               20 APR 2006
+                                                                                88.6   120.5    60.9    17.0   17.0   17.0   17.0   17.0     51.0         13              0.56      -5.5   106.4
+    25.        9 BAYER Ben
+                  Vfl Pfullingen
+                                                                    GER
+                                                               17 JUN 2004
+                                                                                87.8   119.5    59.1    17.5   16.5   16.0   16.0   17.0     49.5         13              0.22      -2.2   106.4
+    27.       21 NOUSIAINEN Eetu
+                  Puijo Ski club
+                                                                     FIN
+                                                               29 APR 1997
+                                                                                88.5   119.5    59.1    17.0   16.5   16.0   16.5   16.5     49.5         13              0.33      -3.3   105.3
+
+15 MAR 2026 / Oslo (NOR) / 3174
+Data Service by Swiss Timing                                                      www.fis-ski.com                                                                   FIS Data Provider
+WC_2026_MWCU17\SJPMLH----------DAY2--FNL-0001SJ--_73C2 v1.0                   report created SUN 15 MAR 2026 17:26                                                                         Page 1/3
+                                            VIESSMANN FIS SKI JUMPING WORLD CUP
+                                            31st World Cup Competition                                                                       SUN 15 MAR 2026
+                                            Oslo (NOR)
+                                            Men Individual Large Hill                                                                      Start Time:            16:10
+                                                                                                                                           Finish Time:           17:05
+                                                                               Official Results
+  RANK BIB NAME                                                        NSA    SPEED     DISTANCE                      JUDGES MARKS                  GATE / WIND COMPENSATION               TOTAL
+                 CLUB                                         DATE OF BIRTH   [km/h]    [m]    POINTS    A      B      C      D      E     POINTS     GATE     POINTS   [m/s]     POINTS
+
+    28.      40 STOCH     Kamil
+                KS Eve-nement Zakopane
+                                                                     POL
+                                                              25 MAY 1987
+                                                                                87.8   119.5    59.1    18.0   16.5   17.0   17.0   17.0     51.0         13              0.49      -4.9   105.2
+    29.      31 KOT    Maciej
+                AZS Zakopane
+                                                                     POL
+                                                                9 JUN 1991
+                                                                                87.8   120.0    60.0    17.0   17.0   17.0   17.0   17.0     51.0         13              0.60      -5.9   105.1
+    29.       1 STROEM Joergen Oliver
+                  Alta If
+                                                                    NOR
+                                                              21 AUG 2000
+                                                                                88.5   117.5    55.5    16.0   16.0   16.0   16.0   16.0     48.0         13              -0.11      1.6   105.1
+    31.      37 SATO Yukiya
+                  Megmilk Snow Brand Ski Team
+                                                                     JPN
+                                                               19 JUN 1995
+                                                                                88.1   119.5    59.1    15.5   16.0   16.0   16.0   16.0     48.0         13              0.24      -2.4   104.7
+    32.      64 KOBAYASHI Ryoyu
+                  TEAM ROY
+                                                                     JPN
+                                                               8 NOV 1996
+                                                                                87.7   116.0    52.8    16.5   16.5   17.5   17.0   17.0     50.5         12      3.2     0.22      -2.2   104.3
+    33.      42 PASCHKE Pius
+                  WSV Kiefersfelden
+                                                                     GER
+                                                              20 MAY 1990
+                                                                                88.1   119.0    58.2    17.0   17.0   17.0   16.5   16.5     50.5         13              0.47      -4.7   104.0
+    34.      16 KAPUSTIK
+                KPSLSK
+                         Hektor                                      SVK
+                                                               23 APR 2007
+                                                                                87.9   120.5    60.9    16.5   16.5   16.5   17.0   17.0     50.0         13              0.71      -7.0   103.9
+    35.      47 SCHUSTER        Jonas
+                SV Innsbruck Bergisel
+                                                                    AUT
+                                                              25 AUG 2003
+                                                                                88.4   123.5    66.3    15.5   17.0   16.5   16.5   17.0     50.0         13              1.29     -12.8   103.5
+    36.      12 MOGEL Zak
+                  Ssk Ljubno BTC
+                                                                     SLO
+                                                               2 MAR 2001
+                                                                                87.9   117.5    55.5    16.5   17.0   16.0   16.5   16.5     49.5         13              0.30      -3.0   102.0
+    37.      63 TSCHOFENIG Daniel
+                  SV Achomitz-Zahomc
+                                                                    AUT
+                                                              28 MAR 2002
+                                                                                87.2   117.5    55.5    14.0   14.5   15.0   14.0   15.0     43.5         12      3.2     0.06      -0.6   101.6
+    38.      49 DESCHWANDEN Gregor
+                  Horw
+                                                                      SUI
+                                                               27 FEB 1991
+                                                                                88.1   116.5    53.7    16.5   16.5   15.5   16.5   16.5     49.5         13              0.29      -2.9   100.3
+    39.      30 OBLAK Rok
+                  SSK NORICA ZIRI
+                                                                     SLO
+                                                               16 JUL 2001
+                                                                                88.4   114.0    49.2    16.5   16.5   16.5   16.5   16.5     49.5         13              -0.08      1.2    99.9
+    40.      45 GRANERUD
+                Asker Skiklubb
+                               Halvor Egner                         NOR
+                                                              29 MAY 1996
+                                                                                88.0   118.5    57.3    17.5   17.0   17.0   17.0   17.0     51.0         13              0.94      -9.3    99.0
+    41.      27 AMMANN Simon
+                  SSC Toggenburg
+                                                                      SUI
+                                                               25 JUN 1981
+                                                                                88.5   120.0    60.0    15.5   16.0   15.5   15.5   16.0     47.0         13              0.87      -8.6    98.4
+    42.       3 GUNNEROED Oddvar
+                  Istad IL
+                                                                    NOR
+                                                               16 FEB 2007
+                                                                                88.1   115.0    51.0    16.5   16.5   16.0   16.5   16.5     49.5         13              0.34      -3.4    97.1
+    43.       7 HAAGEN Lukas
+                  Eisenbahner Sv muerzzuschlag
+                                                                    AUT
+                                                               2 MAY 2006
+                                                                                88.2   116.0    52.8    16.0   16.5   15.5   16.0   16.0     48.0         13              0.46      -4.6    96.2
+    44.       5 CHERVET Jules
+                  CLUB DES SPORTS CHAMONIX
+                                                                     FRA
+                                                               31 DEC 2003
+                                                                                88.0   112.0    45.6    16.5   16.5   16.0   16.5   16.5     49.5         13              0.01      -0.1    95.0
+    45.       4 JOERGENSEN
+                Asker Skiklubb
+                               Sindre Ulven                         NOR
+                                                               13 JAN 2002
+                                                                                88.1   109.0    40.2    16.0   16.0   16.0   16.0   16.0     48.0         13              -0.19      2.8    91.0
+    46.      55 FORFANG
+                Tromsoe Skiklub
+                               Johann Andre                         NOR
+                                                                 4 JUL 1995
+                                                                                87.3   104.5    32.1    16.0   16.0   16.0   16.0   16.0     48.0         12      3.2     0.02      -0.2    83.1
+    47.      52 ZOGRAFSKI Vladimir
+                  NSA
+                                                                     BUL
+                                                               14 JUL 1993
+                                                                                87.6   109.0    40.2    12.5   14.5   14.0   14.5   14.5     43.0         13              0.74      -7.3    75.9
+    48.      58 HOFFMANN Felix
+                  SWV Goldlauter
+                                                                     GER
+                                                               14 OCT 1997
+                                                                                87.1    95.0    15.0    12.5   13.5   13.0   13.5   13.5     40.0         12      3.2     0.88      -8.7    49.5
+
+ Disqualified (DSQ)
+             48 FOUBERT Valentin                                       FRA ICR 422.2
+
+
+ Did Not Start (DNS)
+             61 RAIMUND Philipp                                        GER
+
+
+ ICR 422.2 - Wrong bib
+
+
+
+
+15 MAR 2026 / Oslo (NOR) / 3174
+Data Service by Swiss Timing                                                      www.fis-ski.com                                                                   FIS Data Provider
+WC_2026_MWCU17\SJPMLH----------DAY2--FNL-0001SJ--_73C2 v1.0                   report created SUN 15 MAR 2026 17:26                                                                         Page 2/3
+                                              VIESSMANN FIS SKI JUMPING WORLD CUP
+                                              31st World Cup Competition                                                                            SUN 15 MAR 2026
+                                              Oslo (NOR)
+                                              Men Individual Large Hill                                                                           Start Time:              16:10
+                                                                                                                                                  Finish Time:             17:05
+                                                                                        Official Results
+ Competition Management / Jury                                                                                 Judges
+RACE DIRECTOR (RD)                            PERTILE Sandro (FIS)                                            A               BYSVEEN Trond (NOR)
+TECHNICAL DELEGATE (TD)                       BAUER Andi (GER)                                      JURY      B               LEE Jaekwon (KOR)
+CHIEF OF COMPETITION                          FREDRIKSEN Fritz (NOR)                                JURY      C               TERVAHARTIALA Pekka (FIN)
+ASSISTANT TD                                  SAMBUGARO Sandro (ITA)                                JURY      D               TOMTEN Blair (USA)
+ASSISTANT RD                                  SEDLAK Borek (FIS)                                              E               ENGL Stefan (AUT)
+EQUIPMENT CONTROL                             HAFELE Mathias (FIS)
+
+ Competition / Weather Information
+                                                                  BASE VALUES                                                    TEMP. START / FINISH [°C]         HUMIDITY          TAN. WIND [m/s]
+                                   TIME                                                    WEATHER                                                                   [%]
+                                                              WIND GATE       LENGTH                                                  AIR           TRACK                          MIN.     MAX.     AVG.
+ 1st Round                          16:10 - 17:05              0.00     13    83.50m        Overcast                              3.3 / 3.3        -4.8 / -4.8       74 / 75        -0.19     1.38     0.52
+
+Statistics
+                                              GATE            ATHLETES       FALLS            DISTANCE [m]                SPEED [km/h]                            COMPETITORS / NATIONS
+                                        No.            DIFF                                MIN.     MAX.     AVG.      MIN.    MAX.      AVG.     IN START LIST          STARTED            WITH RESULTS
+ 1st Round                               12          -0.45m       11               0       95.0    131.0    119.5      87.1    88.0      87.5           50/15             49/15                48/15
+                                         13                       37               0     109.0     134.0    120.9      87.5    88.8      88.2
+
+                                     TECHNICAL DELEGATE (TD)                                                                                    CHIEF OF COMPETITION
+
+
+
+
+                                      BAUER Andi (GER)                                                                                      FREDRIKSEN Fritz (NOR)
+
+
+
+
+ Legend
+ Avg.          Average                                                 Dist.           Distance                                             G/W Comp.     Gate/Wind Compensation
+ ICR           International Competition Rules                         Max.            Maximum                                              Min.          Minimum
+ No.           Gate number                                             Tan. Wind       Tangential Wind                                      Temp.         Temperature
+
+15 MAR 2026 / Oslo (NOR) / 3174
+Data Service by Swiss Timing                                                                www.fis-ski.com                                                                    FIS Data Provider
+WC_2026_MWCU17\SJPMLH----------DAY2--FNL-0001SJ--_73C2 v1.0                            report created SUN 15 MAR 2026 17:26                                                                          Page 3/3
+

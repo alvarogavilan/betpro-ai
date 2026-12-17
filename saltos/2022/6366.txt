@@ -1,0 +1,228 @@
+                                              VIESSMANN FIS SKI JUMPING WORLD CUP
+                                              1st World Cup Competition                                                                         FRI 26 NOV 2021
+                                              Nizhny Tagil (RUS)
+                                                                                                                                                Start Time:       19:30
+                                              Women Normal Hill Individual                                                                      Finish Time:      20:59
+
+                                                                                Official Results
+ Jury / Competition Management                                              Judges                                                  Hill Data
+ RACE DIRECTOR (RD)                   YOSHIDA Chika (FIS)                   A     LISOVSKIY Vadim (RUS)                             HILL SIZE HS / (95%)                               97m (92m)
+ TECHNICAL DELEGATE (TD)              ZUEHLKE Reed (USA)                    B     ERIKSROED Inge (NOR)                              K-POINT                                                   90m
+ CHIEF OF COMPETITION                 ZYRYANOV Sergey (RUS)                 C     SZOSTAK Tadeusz (POL)                             METER VALUE                                     2.0 points / m
+ ASSISTANT TD                         WOLF Stefan (AUT)                     D     LIANG Bing (CHN)                                  GATE FACTOR                                    7.00 points / m
+ ASSISTANT RD                         TEPES Miran (FIS)                     E     PECNIK Dusan (SLO)                                WIND FACTORS HEAD / TAIL              8.00 / 9.68 points / m/s
+ EQUIPMENT CONTROL                    BACZKOWSKA Aga (FIS)                                                                          WC Hill Record                                        104.5 m
+ EQUIPMENT CONTROL                    SZCZEPANEK Dorota (FIS)                                                                       (26 NOV 2021 KRAMER M. AUT                      G12/83.9km/h)
+
+
+RANK      BIB NAME                                         NSA     SPEED    DISTANCE                            JUDGES                   GATE / WIND COMPENSATION             ROUND         TOTAL
+                CLUB                               DATE OF BIRTH   [km/h]       [m] POINTS     A     B      C      D      E     POINTS   GATE   POINTS   [m/s]   POINTS     TOTAL    RANK
+
+                KRAMER Marita                             AUT       83.9    104.5     89.0   16.5   16.5   17.0   16.5   16.5    49.5     12              0.77    -6.2      132.3      1.
+   1.      38
+                SK Saalfelden                       25 OCT 2001     84.0     96.0     72.0   18.0   17.5   17.5   18.0   17.5    53.0     12              0.48    -3.8      121.2      1.
+                                                                                                                                                                                            253.5
+                KLINEC Ema                                SLO       84.2     92.0     64.0   18.0   18.0   18.0   17.5   18.0    54.0     12              0.78    -6.2      111.8      2.
+   2.      35
+                SSK NORICA ZIRI                      2 JUL 1998     83.9     91.0     62.0   17.5   18.0   18.0   17.5   17.5    53.0     12              1.88   -15.0      100.0      6.
+                                                                                                                                                                                            211.8
+                IRASCHKO-STOLZ Daniela                    AUT       83.8     90.0     60.0   18.0   17.5   17.5   17.5   17.5    52.5     12              1.64   -13.1       99.4      5.
+   3.      36
+                WSV Eisenerz-Steiermark            21 NOV 1983      83.8     90.0     60.0   17.5   17.0   18.0   18.0   17.5    53.0     12              0.62    -5.0      108.0      3.
+                                                                                                                                                                                            207.4
+                BOGATAJ Ursa                              SLO       83.5     88.0     56.0   17.0   16.0   16.5   16.5   16.5    49.5     12              0.81    -6.5       99.0      7.
+   4.      30
+                SSK Ilirija                         7 MAR 1995      83.5     90.5     61.0   17.0   17.0   16.5   18.0   17.5    51.5     12              0.57    -4.6      107.9      4.
+                                                                                                                                                                                            206.9
+                ALTHAUS Katharina                         GER       83.7     80.0     40.0   17.0   16.5   16.5   16.5   17.0    50.0     12             -0.44     4.3       94.3      9.
+   5.      33
+                SC 1906 Oberstdorf                 23 MAY 1996      83.9     92.0     64.0   18.0   18.0   18.0   17.5   18.0    54.0     12              0.92    -7.4      110.6      2.
+                                                                                                                                                                                            204.9
+                TAKANASHI Sara                             JPN      83.5     93.0     66.0   16.0   16.5   16.5   16.5   17.0    49.5     12              0.92    -7.4      108.1      3.
+   6.      39
+                KURARAY                              8 OCT 1996     83.5     87.5     55.0   16.5   17.0   16.5   16.5   16.5    49.5     12              1.12    -9.0       95.5      9.
+                                                                                                                                                                                            203.6
+                EDER Lisa                                 AUT       84.2     86.5     53.0   17.0   17.0   17.5   17.0   17.5    51.5     12              0.00     0.0      104.5      4.
+   7.      26
+                SK Saalfelden                      12 AUG 2001      83.6     82.0     44.0   16.5   17.0   16.5   17.0   17.0    50.5     12             -0.12     1.2       95.7      8.
+                                                                                                                                                                                            200.2
+                KRIZNAR Nika                              SLO       83.6     82.0     44.0   16.5   16.5   16.0   16.5   16.5    49.5     12              0.39    -3.1       90.4     13.
+   8.      40
+                SSK NORICA ZIRI                     9 MAR 2000      84.1     87.5     55.0   17.0   17.5   17.0   17.0   17.5    51.5     12              0.24    -1.9      104.6      5.
+                                                                                                                                                                                            195.0
+                SEYFARTH Juliane                          GER       83.4     82.5     45.0   16.5   17.0   17.0   16.0   17.0    50.5     12              0.34    -2.7       92.8     11.
+   9.      18
+                WSC 07 Ruhla                        19 FEB 1990     83.4     80.0     40.0   16.5   16.5   16.0   16.0   16.0    48.5     12              0.08    -0.6       87.9     11.
+                                                                                                                                                                                            180.7
+                HESSLER Pauline                           GER       83.9     78.5     37.0   16.5   16.0   16.5   17.0   16.5    49.5     12              0.21    -1.7       84.8     19.
+  10.       9
+                WSV 08 Lauscha                      13 SEP 1998     83.7     85.0     50.0   17.5   17.5   17.5   17.5   17.0    52.5     12              0.84    -6.7       95.8      7.
+                                                                                                                                                                                            180.6
+                SEIFRIEDSBERGER Jacqueline                AUT       83.7     86.5     53.0   17.0   17.0   17.0   17.0   17.0    51.0     12              1.23    -9.8       94.2     10.
+  10.       1
+                SC Waldzell-Oberoesterreich         20 JAN 1991     83.7     82.0     44.0   16.5   17.0   17.0   17.0   17.0    51.0     12              1.07    -8.6       86.4     15.
+                                                                                                                                                                                            180.6
+                AVVAKUMOVA Irina                          RUS       83.8     83.5     47.0   17.0   17.0   17.5   16.5   17.0    51.0     12              1.34   -10.7       87.3     15.
+  12.      34
+                Moscow Region TSSP OVS Dinamo       14 SEP 1991     83.8     82.0     44.0   17.0   17.0   17.0   17.0   17.0    51.0     12              0.93    -7.4       87.6     12.
+                                                                                                                                                                                            174.9
+                STRATE Abigail                            CAN       83.8     81.5     43.0   16.0   14.5   15.5   16.0   16.5    47.5     12              0.54    -4.3       86.2     17.
+  13.       7
+                Altius Nordic club                  22 FEB 2001     83.7     82.0     44.0   16.5   16.0   17.5   16.5   16.5    49.5     12              0.65    -5.2       88.3     10.
+                                                                                                                                                                                            174.5
+                KYKKAENEN Julia                            FIN      83.5     82.0     44.0   16.5   17.0   17.0   16.5   17.0    50.5     12              0.81    -6.5       88.0     14.
+  14.      16
+                Helsingin Makihyppaajat             17 APR 1994     83.7     78.5     37.0   16.5   16.5   17.0   16.5   17.0    50.0     12              0.08    -0.6       86.4     15.
+                                                                                                                                                                                            174.4
+                OPSETH Silje                             NOR        84.3     87.5     55.0   17.0   17.0   17.0   17.0   17.0    51.0     12              0.86    -6.9       99.1      6.
+  15.      37
+                IL Holevaeringen                    28 APR 1999     83.6     70.0     20.0   15.5   15.5   15.5   16.0   15.5    46.5     12             -0.78     7.6       74.1     23.
+                                                                                                                                                                                            173.2
+                STROEM Anna Odine                        NOR        84.2     83.0     46.0   16.5   16.5   17.0   16.5   17.0    50.0     12              1.44   -11.5       84.5     21.
+  16.      25
+                Alta If                             17 APR 1998     84.4     82.0     44.0   16.5   17.0   16.5   16.5   17.0    50.0     12              0.92    -7.4       86.6     13.
+                                                                                                                                                                                            171.1
+                HARALAMBIE Daniela                       ROU        83.4     70.5     21.0   16.0   15.5   15.5   15.5   15.5    46.5     12             -1.32    12.8       80.3     26.
+  17.      10
+                CS Dinamo Buc-Centrul Sportiv Bv   14 AUG 1997      84.0     82.0     44.0   16.0   16.0   16.0   16.5   16.0    48.0     12              0.67    -5.4       86.6     13.
+                                                                                                                                                                                            166.9
+                RUPPRECHT Anna                            GER       83.9     86.0     52.0   17.0   16.5   17.5   17.0   17.0    51.0     12              0.55    -4.4       98.6      8.
+  18.      29
+                SC Degenfeld                        29 DEC 1996     83.3     73.5     27.0   16.0   16.0   16.0   16.0   16.5    48.0     12              0.87    -7.0       68.0     28.
+                                                                                                                                                                                            166.6
+                PAGNIER Josephine                         FRA       83.7     78.0     36.0   16.0   16.0   16.0   16.5   16.5    48.5     12             -0.24     2.3       86.8     16.
+  19.      24
+                RISOUX CLUB CHAUX NEUVE              4 JUN 2002     83.5     74.5     29.0   16.0   16.0   16.0   16.0   16.0    48.0     12             -0.25     2.4       79.4     19.
+                                                                                                                                                                                            166.2
+                WESTMAN Frida                            SWE        83.6     77.0     34.0   15.5   15.5   16.0   16.0   15.5    47.0     12             -0.37     3.6       84.6     20.
+  20.       3
+                Friska Viljor if                    10 JAN 2001     83.5     79.5     39.0   16.0   16.0   16.5   16.5   16.5    49.0     12              0.97    -7.8       80.2     18.
+                                                                                                                                                                                            164.8
+                FREITAG Selina                            GER       84.0     75.0     30.0   16.0   16.0   16.0   16.0   16.0    48.0     12             -0.15     1.5       79.5     27.
+  21.      13
+                Sg Nickelhuette Aue                19 MAY 2001      83.8     80.5     41.0   16.5   16.5   16.0   16.5   17.0    49.5     12              0.98    -7.8       82.7     17.
+                                                                                                                                                                                            162.2
+                MALSINER Lara                              ITA      83.5     80.0     40.0   16.5   16.5   17.0   16.5   16.5    49.5     12              0.44    -3.5       86.0     18.
+  22.      21
+                GRUPPO SCIATORI FIAMME GIALLE       14 APR 2000     83.7     75.5     31.0   16.5   16.0   16.5   16.5   16.5    49.5     12              0.70    -5.6       74.9     22.
+                                                                                                                                                                                            160.9
+                PROKOPEVA Kristina                        RUS       83.1     80.5     41.0   16.0   15.5   16.0   16.0   16.0    48.0     12              0.95    -7.6       81.4     24.
+  23.      11
+                Sdushor Aist uor1                   16 JUL 2000     83.6     78.0     36.0   15.5   14.0   14.5   16.5   16.0    46.0     12              0.39    -3.1       78.9     21.
+                                                                                                                                                                                            160.3
+                PREVC Nika                                SLO       83.4     74.0     28.0   16.0   16.0   16.0   16.0   16.0    48.0     12             -0.51     4.9       80.9     25.
+  23.       2
+                Sk Triglav kranj                   15 MAR 2005      83.4     76.5     33.0   16.5   16.5   16.5   16.0   16.5    49.5     12              0.39    -3.1       79.4     19.
+                                                                                                                                                                                            160.3
+                BRECL Jerneja                             SLO       84.1     83.5     47.0   16.0   16.0   16.5   16.5   17.0    49.0     12              0.66    -5.3       90.7     12.
+  25.      23
+                SSK Mislinja                        9 AUG 2001      84.0     74.5     29.0   15.0   14.5   15.0   15.0   15.0    45.0     12              0.70    -5.6       68.4     27.
+                                                                                                                                                                                            159.1
+
+
+Data Service by Swiss Timing                                                        www.fis-ski.com
+SJW070102_73C3 1.0                                                              report created FR 26 NOV 2021 21:01                                                                         Page 1of2
+                                               VIESSMANN FIS SKI JUMPING WORLD CUP
+                                               1st World Cup Competition                                                                                                   FRI 26 NOV 2021
+                                               Nizhny Tagil (RUS)
+                                                                                                                                                                           Start Time:         19:30
+                                               Women Normal Hill Individual                                                                                                Finish Time:        20:59
+
+                                                                                                Official Results
+RANK      BIB NAME                                                   NSA      SPEED           DISTANCE                             JUDGES                       GATE / WIND COMPENSATION                   ROUND         TOTAL
+                   CLUB                                      DATE OF BIRTH    [km/h]            [m] POINTS       A      B      C      D       E     POINTS          GATE   POINTS     [m/s]   POINTS     TOTAL   RANK
+
+                   IWABUCHI Kaori                                    JPN       83.8           81.5       43.0   16.0   15.5   15.5   16.5   16.5     48.0            12                0.89    -7.1       83.9     22.
+  26.      17
+                   Kitano Construction Corp. Ski Club         28 APR 1993      83.7           74.5       29.0   15.0   14.5   15.0   15.5   16.0     45.5            12                0.05    -0.4       74.1     23.
+                                                                                                                                                                                                                         158.0
+                   TIKHONOVA Sofia                                  RUS        82.9           80.0       40.0   16.5   16.0   16.5   16.0   16.5     49.0            12                0.73    -5.8       83.2     23.
+  27.      22
+                   Saint-Petersburg KOR1 Dinamo              16 NOV 1998       83.2           74.5       29.0   15.5   15.5   15.5   15.5   15.5     46.5            12                0.50    -4.0       71.5     26.
+                                                                                                                                                                                                                         154.7
+                   KUSTOVA Aleksandra                               RUS        83.1           74.0       28.0   16.0   16.0   16.0   16.0   16.0     48.0            12               -0.15     1.5       77.5     30.
+  28.         5
+                   CSP MAGADAN                               26 AUG 1998       83.1           73.5       27.0   16.0   16.0   16.0   16.0   16.0     48.0            12                0.39    -3.1       71.9     25.
+                                                                                                                                                                                                                         149.4
+                   CLAIR Julia                                      FRA        82.5           78.5       37.0   16.0   16.0   17.0   16.5   16.5     49.0            12                1.01    -8.1       77.9     28.
+  29.      28
+                   Xonrupt                                   20 MAR 1994       82.3           68.0       16.0   15.5   16.0   16.0   15.5   16.0     47.5            12               -0.36     3.5       67.0     29.
+                                                                                                                                                                                                                         144.9
+                   GOERLICH Luisa                                   GER        83.7           79.0       38.0   15.0   15.0   15.0   15.5   15.5     45.5            12                0.71    -5.7       77.8     29.
+  30.      20
+                   WSV 08 Lauscha                             21 DEC 1998      82.6           70.0       20.0   15.5   15.0   15.0   15.5   15.0     45.5            12                0.66    -5.3       60.2     30.
+                                                                                                                                                                                                                         138.0
+
+                                                                                              not qualified for final round
+                   MAKHINIA Irma                                    RUS        83.6           75.5       31.0 16.0 15.5 15.5 16.0 16.0               47.5            12               0.42     -3.4       75.1     31.
+  31.      15
+                   Gbu Csp sochi                               6 SEP 2002
+                                                                                                                                                                                                                          75.1
+                   BJOERSETH Thea Minyan                           NOR         83.0           77.0       34.0 16.0 15.5 16.0 15.5 16.0               47.5            12               0.81     -6.5       75.0     32.
+  32.      31
+                   Lensbygda Sportsklubb                      30 OCT 2003
+                                                                                                                                                                                                                          75.0
+                   INDRACKOVA Karolina                               CZE       83.5           75.5       31.0 16.0 16.0 15.5 16.0 15.5               47.5            12               0.67     -5.4       73.1     33.
+  33.      14
+                   JKL Desna-DUKLA                           26 AUG 1997
+                                                                                                                                                                                                                          73.1
+                   RAJDA Kinga                                      POL        83.2           72.5       25.0 15.0 15.0 15.0 16.0 15.5               45.5            12               -0.15     1.5       72.0     34.
+  34.         6
+                   AZS AWF Katowice                           22 DEC 2000
+                                                                                                                                                                                                                          72.0
+                   KREUZER Chiara                                   AUT        83.3           74.0       28.0 16.0 16.0 15.5 16.0 16.5               48.0            12               0.60     -4.8       71.2     35.
+  35.      32
+                   SV Schwarzach-Salzburg                     18 JUL 1997
+                                                                                                                                                                                                                          71.2
+                   PINKELNIG Eva                                    AUT        83.2           70.0       20.0 15.5 15.5 15.0 15.5 15.5               46.5            12               -0.46     4.5       71.0     36.
+  36.      19
+                   WSV Tschagguns                            27 MAY 1988
+                                                                                                                                                                                                                          71.0
+                   EILERS Natalie                                   CAN        83.7           74.0       28.0 15.0 15.0 15.0 15.5 15.5               45.5            12               1.10     -8.8       64.7     37.
+  37.         4
+                   Altius Nordic Ski Club                     31 OCT 1998
+                                                                                                                                                                                                                          64.7
+                   KARPIEL Kamila                                   POL        83.4           69.0       18.0 15.5 15.5 16.0 16.0 16.0               47.5            12               0.17     -1.4       64.1     38.
+  38.         8
+                   AZS Zakopane                              25 NOV 2001
+                                                                                                                                                                                                                          64.1
+                   ROGELJ Spela                                     SLO        82.9           65.0       10.0 15.5 15.0 15.5 15.5 15.5               46.5            12               -0.61     5.9       62.4     39.
+  39.      27
+                   SSK Ilirija                                8 NOV 1994
+                                                                                                                                                                                                                          62.4
+                   ULRICHOVA Klara                                   CZE       82.9           63.0        6.0 15.5 15.5 15.0 14.5 15.5               46.0            12               -0.19     1.8       53.8     40.
+  40.      12
+                   TJ Dukla Frenstat pod Radhostem           14 MAY 2004
+                                                                                                                                                                                                                          53.8
+
+ Competition / Weather Information
+                        TIME                            BASE VALUES       WEATHER                                                           TEMP. START / FINISH [°C]           HUMID.                  TAN. WIND [m/s]
+                                               WIND        GATE LENGTH                                                                         AIR          SNOW                  [%]           MIN.         MAX.      AVG.
+ 1st Round              19:30 - 20:10          0.00         12     76.92m overcast                                                          -3.0 / -3.0 -15.0 / -15.0           79 / 80         -1.32        1.64       0.44
+ Final Round            20:27 - 20:59          0.00         12     76.92m overcast                                                          -2.0 / -2.0 -15.0 / -15.0           79 / 82         -0.78        1.88       0.55
+
+
+ Statistics
+                                 GATE              ATHLETES        FALLS                     DISTANCE [m]                              SPEED [km/h]                                 COMPETITORS / NATIONS
+                          No.               DIFF                                      MIN.        MAX.           AVG.           MIN.        MAX.         AVG.          IN START LIST     STARTED        WITH RESULTS
+ 1st Round                 12                           40           0                63.0        104.5          79.8           82.5         84.3        83.5              40/14           40/14           40/14
+ Final Round               12                           30           0                68.0         96.0          80.4           82.3         84.4        83.6              30/12           30/12           30/12
+
+
+                                        TECHNICAL DELEGATE (TD)                                                                                                 CHIEF OF COMPETITION
+
+
+
+
+                                        ZUEHLKE Reed (USA)                                                                                               ZYRYANOV Sergey (RUS)
+
+
+
+ Legend
+ Avg.             Average                                                    Humid.           Humidity                                                       max.           maximum
+ min.             minimum
+
+
+Data Service by Swiss Timing                                                                         www.fis-ski.com
+SJW070102_73C3 1.0                                                                              report created FR 26 NOV 2021 21:01                                                                                      Page 2of2
+

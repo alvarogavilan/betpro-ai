@@ -1,0 +1,238 @@
+                                    FIS Ski Jumping World Cup presented by Viessmann
+                                                                     26th World Cup Competition
+                                                                             Lahti (FIN)
+                                                                              Large Hill Individual                                                                       FRI 28 FEB 2014
+                                                                                                                                                                      Start Time:   18:02
+                                                                                Official Results                                                                      Finish Time:  19:43
+
+                Jury / Competition Management                                                Judges                                                         Hill Data
+ Race Director (RD)              HOFER Walter (FIS)                         A      LESSER Joachim (GER)                            Hill Size HS / (95%)                      130 m / (123.5 m)
+ Technical Delegate (TD)         GROS Gabrijel (SLO)                        B      PIGUET David (SUI)                              K-Point                                              116 m
+ Chief of Competition            JUKKARA Mika (FIN)                         C      TANAKA Shinya (CAN)                             Meter Value                                   1.8 points / m
+ Assistant TD                    BRUNNER Martin (GER)                       D      PILCH Marek (POL)                               Gate Factor                                  7.56 points / m
+ Assistant RD                    TEPES Miran (FIS)                          E      HYVAERINEN Jani (FIN)                           Wind Factors - head / tail         8.46 / 10.24 points / m/s
+ Equipment Control               GRATZER Sepp (FIS)                                                                                WC Hill Record                                      135.5 m
+                                                                                                                                   (4 MAR 2006 WIDHOELZL A. AUT                      G08/88.6km/h)
+
+               Name                                       Nat Speed      Distance Distance          Judges Marks                Judges    Gate / Wind Compensation Round Round
+Rank     Bib                                                                                                                                                                               Total
+               Club                               Date of birth [km/h]      [m] Points        A      B   C    D           E      Points   Gate Points [m/s] Points Total Rank
+               FREUND Severin                          GER      88.8     131.0      87.0     19.5   19.0   19.5   19.5   19.0      58.0     08        3.8    1.26   -10.7   138.1    1.
+    1.    72                                                                                                                                                                              276.6
+               WSV DJK Rastbuechl               11 MAY 1988     88.8     127.5      80.7     19.0   18.5   18.5   19.0   19.0      56.5     07        3.9    0.31    -2.6   138.5    1.
+               KRAFT Stefan                            AUT      89.4     125.0      76.2     18.5   18.5   18.5   18.5   18.5      55.5     09               0.38    -3.2   128.5    9.
+    2.    58                                                                                                                                                                              265.6
+               SV Schwarzach-Salzburg           13 MAY 1993     89.0     134.0      92.4     19.0   18.5   17.5   18.5   17.5      54.5     08               1.16    -9.8   137.1    2.
+               STOCH Kamil                             POL      88.5     127.0      79.8     19.0   18.5   18.5   18.5   18.0      55.5     08        3.8    1.11    -9.4   129.7    6.
+    3.    74                                                                                                                                                                              259.8
+               WKS ZAKOPANE                     25 MAY 1987     88.3     124.5      75.3     18.5   18.0   18.5   18.5   18.0      55.0     07        3.9    0.49    -4.1   130.1    3.
+               PREVC Peter                             SLO      88.9     125.5      77.1     18.5   18.5   18.5   18.5   19.0      55.5    ©07        7.6    0.91    -7.7   132.5    3.
+    4.    75                                                                                                                                                                              259.6
+               SK Triglav Kranj                 20 SEP 1992     88.7     123.5      73.5     18.5   18.5   18.5   18.0   18.0      55.0     07        3.9    0.63    -5.3   127.1    6.
+               KOIVURANTA Anssi                         FIN     89.7     128.5      82.5     18.5   18.5   18.5   18.0   18.0      55.0     09               1.00    -8.5   129.0    7.
+    5.    52                                                                                                                                                                              259.0
+               Kuusamon Erä-Veikot               3 JUL 1988     89.6     126.5      78.9     18.5   18.5   19.0   18.5   18.5      55.5     07        3.9    0.98    -8.3   130.0    4.
+               DIETHART Thomas                         AUT      89.5     127.0      79.8     19.0   19.0   18.5   18.5   18.5      56.0     09               0.65    -5.5   130.3    5.
+    6.    67                                                                                                                                                                              254.3
+               UVB Hinzenbach-Oberoesterreich   25 FEB 1992     88.6     121.0      69.0     18.5   18.5   18.5   18.0   18.0      55.0     07        3.9    0.46    -3.9   124.0   10.
+               HAYBOECK Michael                        AUT      89.7     126.0      78.0     18.0   18.0   17.5   17.0   17.5      53.0     09               0.88    -7.4   123.6   11.
+    7.    54                                                                                                                                                                              252.9
+               UVB Hinzenbach-Oberoesterreich    5 MAR 1991     89.5     127.0      79.8     18.5   18.5   18.5   18.5   18.5      55.5     08               0.71    -6.0   129.3    5.
+               SCHLIERENZAUER Gregor                   AUT      89.8     132.0      88.8     19.0   19.0   19.0   19.0   18.5      57.0     09               1.18   -10.0   135.8    2.
+    8.    71                                                                                                                                                                              251.8
+               SV Innsbruck-Bergisel-Tirol       7 JAN 1990     88.8     115.5      59.1     18.5   18.0   18.0   18.0   18.0      54.0     07        3.9    0.12    -1.0   116.0   15.
+               BARDAL Anders                           NOR      89.6     129.0      83.4     18.0   18.5   18.0   18.5   18.0      54.5     09               0.79    -6.7   131.2    4.
+    9.    69                                                                                                                                                                              251.7
+               Steinkjer Skiklubb               24 AUG 1982     89.0     118.5      64.5     18.5   18.0   18.0   18.0   18.0      54.0     07        3.9    0.22    -1.9   120.5   12.
+               DESCHWANDEN Gregor                       SUI     89.0     124.0      74.4     17.0   17.5   17.5   17.0   18.0      52.0     09               0.58    -4.9   121.5   14.
+  10.     44                                                                                                                                                                              242.9
+               Horw                             27 FEB 1991     88.9     122.5      71.7     18.0   18.0   18.0   18.0   18.0      54.0     08               0.51    -4.3   121.4   11.
+               TEPES Jurij                             SLO      90.2     119.5      66.3     18.0   18.0   18.5   18.5   18.0      54.5     09               0.54    -4.6   116.2   19.
+  11.     62                                                                                                                                                                              241.0
+               SD Dolomiti                      14 FEB 1989     90.0     125.0      76.2     18.5   18.5   18.5   19.0   17.5      55.5     08               0.81    -6.9   124.8    7.
+               DAMJAN Jernej                           SLO      89.0     127.5      80.7     19.0   18.5   18.5   18.0   18.0      55.0     09               0.83    -7.0   128.7    8.
+  12.     65                                                                                                                                                                              240.9
+               SSK Sam Ihan                     28 MAY 1983     88.0     116.0      60.0     17.5   17.5   16.5   17.0   16.5      51.0     07        3.9    0.32    -2.7   112.2   19.
+               JANDA Jakub                             CZE      88.9     120.0      67.2     18.0   18.0   18.0   18.0   18.5      54.0     09               0.54    -4.6   116.6   18.
+  13.     47                                                                                                                                                                              240.8
+               Dukla Liberec                    27 APR 1978     88.5     124.5      75.3     18.5   18.5   18.5   18.5   18.5      55.5     08               0.78    -6.6   124.2    8.
+               HAJEK Antonin                           CZE      89.0     122.5      71.7     18.0   18.5   18.5   18.5   18.5      55.5     09               0.54    -4.6   122.6   12.
+  14.     30                                                                                                                                                                              237.8
+               Dukla Liberec                    12 FEB 1987     88.6     119.5      66.3     18.0   18.0   18.0   18.0   18.0      54.0     08               0.60    -5.1   115.2   16.
+               VELTA Rune                              NOR      89.1     120.5      68.1     18.0   18.0   18.5   18.0   18.0      54.0     09               0.52    -4.4   117.7   16.
+  15.     49                                                                                                                                                                              236.2
+               Lommedalen Il                    19 JUL 1989     88.7     120.5      68.1     18.0   18.0   18.0   18.5   18.0      54.0     08               0.42    -3.6   118.5   13.
+               VASSILIEV Dimitry                       RUS      89.0     118.5      64.5     17.5   17.5   17.5   17.0   17.5      52.5     09               0.84    -7.1   109.9   29.
+  16.     41                                                                                                                                                                              234.0
+               Ufa Dinamo                       26 DEC 1979     88.8     127.0      79.8     18.5   18.0   18.0   17.0   17.5      53.5     08               1.09    -9.2   124.1    9.
+               FANNEMEL Anders                         NOR      89.3     119.5      66.3     17.5   17.5   17.5   17.5   17.5      52.5     09               0.41    -3.5   115.3   20.
+  17.     56                                                                                                                                                                              233.0
+               Hornindal Il                     13 MAY 1991     89.0     121.5      69.9     18.0   18.0   18.5   18.5   18.5      55.0     08               0.85    -7.2   117.7   14.
+               WELLINGER Andreas                       GER      90.1     124.0      74.4     18.5   18.5   18.5   18.5   18.0      55.5     09               0.87    -7.4   122.5   13.
+  18.     68                                                                                                                                                                              227.8
+               Sc Ruhpolding                    28 AUG 1995     89.6     114.5      57.3     18.0   18.0   17.5   17.5   17.5      53.0     08               0.59    -5.0   105.3   27.
+               STJERNEN Andreas                        NOR      90.2     116.5      60.9     17.5   17.0   17.5   17.5   17.0      52.0     09               0.31    -2.6   110.3   28.
+  19.     20                                                                                                                                                                              225.1
+               Sprova IL                        30 JUL 1988     89.3     121.0      69.0     18.0   18.0   18.0   18.0   18.0      54.0     08               0.97    -8.2   114.8   17.
+               KOFLER Andreas                          AUT      89.9     118.0      63.6     18.0   18.0   18.0   18.5   18.0      54.0     09               0.49    -4.1   113.5   21.
+  20.     53                                                                                                                                                                              224.8
+               SV Innsbruck-Bergisel-Tirol      17 MAY 1984     89.2     119.0      65.4     18.0   18.0   17.5   17.5   17.5      53.0     08               0.84    -7.1   111.3   20.
+               KUBACKI Dawid                           POL      89.0     117.5      62.7     17.5   18.0   17.5   18.0   18.0      53.5     09               0.50    -4.2   112.0   23.
+  20.     35                                                                                                                                                                              224.8
+               TS Wisla Zakopane                12 MAR 1990     88.8     118.0      63.6     18.0   18.0   17.5   18.0   18.0      54.0     08               0.57    -4.8   112.8   18.
+               SHIMIZU Reruhi                          JPN      89.5     119.5      66.3     18.0   18.0   18.0   18.0   18.0      54.0     09               0.28    -2.4   117.9   15.
+  22.     34                                                                                                                                                                              224.0
+               Megmilk Snow Brand Ski Team 4 DEC 1993           89.3     115.5      59.1     17.5   17.5   17.0   17.0   17.0      51.5     08               0.53    -4.5   106.1   26.
+               KRAUS Marinus                           GER      89.2     124.0      74.4     18.0   18.0   18.5   18.5   18.5      55.0     09               0.45    -3.8   125.6   10.
+  23.     66                                                                                                                                                                              222.9
+               Wsv Oberaudorf                   13 FEB 1991     89.0     112.0      52.8     17.5   17.5   17.0   17.0   17.0      51.5     08               0.83    -7.0    97.3   30.
+               NEUMAYER Michael                        GER      89.6     120.5      68.1     18.0   18.0   18.0   18.0   18.0      54.0     09               0.63    -5.3   116.8   17.
+  24.     55                                                                                                                                                                              222.1
+               SK Berchtesgaden                 15 JAN 1979     89.6     115.0      58.2     18.0   17.5   17.5   17.5   17.5      52.5     08               0.64    -5.4   105.3   27.
+               WATASE Yuta                             JPN      89.2     118.5      64.5     18.0   18.0   18.0   18.0   18.0      54.0     09               0.83    -7.0   111.5   24.
+  25.     36                                                                                                                                                                              221.6
+               Megmilk Snow Brand Ski Team 8 AUG 1982           89.1     117.0      61.8     18.0   18.0   18.0   18.0   18.0      54.0     08               0.67    -5.7   110.1   21.
+               WANK Andreas                            GER      90.1     117.5      62.7     18.5   18.0   18.0   18.5   18.0      54.5     09               0.52    -4.4   112.8   22.
+  26.     48                                                                                                                                                                              220.8
+               WSV Oberhof 05                   18 FEB 1988     89.5     114.5      57.3     18.0   18.0   18.0   17.5   18.0      54.0     08               0.39    -3.3   108.0   24.
+
+
+
+Data Service by Swiss Timing                                                       www.fis-ski.com
+SJM090102_73C3 1.0                                                               report created FR 28FEB2014 19:44                                                                  Page 1 of 3
+                                     FIS Ski Jumping World Cup presented by Viessmann
+                                                                    26th World Cup Competition
+                                                                            Lahti (FIN)
+                                                                             Large Hill Individual                                                                FRI 28 FEB 2014
+                                                                                                                                                              Start Time:   18:02
+                                                                               Official Results                                                               Finish Time:  19:43
+
+               Name                                      Nat Speed      Distance Distance          Judges Marks                Judges    Gate / Wind Compensation Round Round
+Rank     Bib                                                                                                                                                                      Total
+               Club                                          [km/h]
+                                                 Date of birth             [m] Points        A      B   C    D           E      Points   Gate Points [m/s] Points Total Rank
+               LARINTO Ville                             FIN     89.0   117.0      61.8     18.0   17.5   18.0   18.0   17.5      53.5    09          0.52   -4.4   110.9   26.
+  27.      2                                                                                                                                                                      220.5
+               Lahden Hiihtoseura             11 APR 1990        88.6   116.0      60.0     18.0   17.5   17.5   17.5   18.0      53.0    08          0.40   -3.4   109.6   22.
+               AHONEN Janne                              FIN     89.9   118.0      63.6     18.5   17.5   18.0   18.0   17.5      53.5    09          0.79   -6.7   110.4   27.
+  28.     50                                                                                                                                                                      219.8
+               Lahden Hiihtoseura             11 MAY 1977        89.7   118.5      64.5     18.0   18.0   18.0   18.0   17.5      54.0    08          1.08   -9.1   109.4   23.
+               FETTNER Manuel                          AUT       88.5   119.5      66.3     18.5   18.0   18.0   18.0   17.5      54.0    09          1.05   -8.9   111.4   25.
+  29.     38                                                                                                                                                                      218.6
+               SV Innsbruck-Bergisel-Tirol     17 JUN 1985       88.4   115.5      59.1     18.0   17.5   18.0   17.5   17.0      53.0    08          0.58   -4.9   107.2   25.
+               TAKEUCHI Taku                           JPN       88.7   116.5      60.9     17.5   17.5   17.5   16.5   17.5      52.5    09          0.44   -3.7   109.7   30.
+  30.     64                                                                                                                                                                      214.6
+               Kitano Construction Corp. Ski Club 20 MAY 1987    88.3   115.0      58.2     17.5   17.5   17.5   17.5   17.5      52.5    08          0.68   -5.8   104.9   29.
+
+ not qualified for final round
+               MATURA Jan                              CZE       88.8   116.0      60.0     17.5 18.0 17.5 18.0 17.5              53.0    09          0.44   -3.7   109.3   31.
+  31.     57                                                                                                                                                                      109.3
+               Dukla Liberec                   29 JAN 1980
+               AMMANN Simon                              SUI     89.3   116.5      60.9     18.0 18.0 18.0 18.0 18.0              54.0    09          0.73   -6.2   108.7   32.
+  32.     70                                                                                                                                                                      108.7
+               SSC Toggenburg                  25 JUN 1981
+               DEZMAN Nejc                             SLO       89.9   118.0      63.6     18.0 18.0 17.5 18.0 18.5              54.0    09          1.11   -9.4   108.2   33.
+  33.     40                                                                                                                                                                      108.2
+               SK Triglav Kranj                 7 DEC 1992
+               FREITAG Richard                         GER       89.2   116.0      60.0     18.0 18.0 18.0 18.0 18.0              54.0    09          0.74   -6.3   107.7   34.
+  34.     59                                                                                                                                                                      107.7
+               SG Nickelhuette Aue            14 AUG 1991
+               KOUDELKA Roman                          CZE       89.3   114.0      56.4     17.5 18.0 17.5 17.5 17.0              52.5    09          0.32   -2.7   106.2   35.
+  35.     22                                                                                                                                                                      106.2
+               LSK Lomnice nad Popelkov         9 JUL 1989
+               NURMSALU Kaarel                          EST      89.1   114.5      57.3     17.0 17.5 17.0 17.0 17.5              51.5    09          0.37   -3.1   105.7   36.
+  36.     23                                                                                                                                                                      105.7
+               Skiclub Telemark               30 APR 1991
+               JACOBSEN Anders                         NOR       88.8   115.0      58.2     17.5 17.5 17.5 18.0 18.0              53.0    09          0.66   -5.6   105.6   37.
+  37.     39                                                                                                                                                                      105.6
+               Ringkollen Skiklubb             17 FEB 1985
+               TOCHIMOTO Shohei                        JPN       89.2   112.5      53.7     17.5 17.5 17.5 17.5 17.0              52.5    09          0.21   -1.8   104.4   38.
+  38.     21                                                                                                                                                                      104.4
+               Megmilk Snow Brand Ski Team21 DEC 1989
+               LOITZL Wolfgang                         AUT       89.6   114.0      56.4     18.0 17.5 18.0 17.5 17.5              53.0    09          0.80   -6.8   102.6   39.
+  39.     51                                                                                                                                                                      102.6
+               WSC Bad Mitterndorf-Steiermark 13 JAN 1980
+               COLLOREDO Sebastian                       ITA     88.8   113.0      54.6     17.0 17.0 17.5 17.0 16.5              51.0    09          0.64   -5.4   100.2   40.
+  40.     13                                                                                                                                                                      100.2
+               G.S. Fiamme Gialle               9 SEP 1987
+               KORNILOV Denis                          RUS       89.4   112.5      53.7     17.0 17.5 17.5 17.0 17.0              51.5    09          0.61   -5.2   100.0   41.
+  41.     29                                                                                                                                                                      100.0
+               Sdushor N. Novgorod Dinamo 17 AUG 1986
+               NIEMI Sami                                FIN     89.0   112.0      52.8     17.5 17.0 17.5 17.0 17.0              51.5    09          0.51   -4.3   100.0   41.
+  41.      4                                                                                                                                                                      100.0
+               Ounasvaaran Hiihtoseura         16 FEB 1991
+               ROMASHOV Alexey                         RUS       88.9   111.5      51.9     17.0 16.5 17.5 17.5 16.5              51.0    09          0.36   -3.0    99.9   43.
+  43.     25                                                                                                                                                                       99.9
+               CSKA                           29 APR 1992
+               HVALA Jaka                              SLO       88.9   112.0      52.8     17.0 17.0 17.5 17.0 17.0              51.0    09          0.68   -5.8    98.0   44.
+  44.     37                                                                                                                                                                       98.0
+               Ssk Ponikve                     15 JUL 1993
+               NAGLIC Tomaz                            SLO       89.3   110.0      49.2     17.0 17.0 17.0 17.0 16.5              51.0    09          0.58   -4.9    95.3   45.
+  45.     45                                                                                                                                                                       95.3
+               SSK Alpina Ziri                 18 JUL 1989
+               INGVALDSEN Ole Marius                   NOR       88.5   109.0      47.4     17.0 16.5 17.0 17.0 16.5              50.5    09          0.70   -5.9    92.0   46.
+  46.     42                                                                                                                                                                       92.0
+               Steinkjer Skiklubb               2 OCT 1985
+               KIM Hyun-Ki                             KOR       89.0   106.0      42.0     17.0 16.5 17.0 17.0 17.5              51.0    09          0.25   -2.1    90.9   47.
+  47.     16                                                                                                                                                                       90.9
+               High1 Resort                     9 FEB 1983
+               KOZISEK Cestmir                         CZE       89.2   104.0      38.4     16.5 16.5 17.0 16.5 17.0              50.0    09          0.28   -2.4    86.0   48.
+  48.      6                                                                                                                                                                       86.0
+               LSK Lomnice nad Popelkou         9 NOV 1991
+               KLINGA Sebastian                          FIN     88.4   102.5      35.7     16.5 16.0 16.5 16.5 16.5              49.5    09          0.38   -3.2    82.0   49.
+  49.      1                                                                                                                                                                       82.0
+               Lahden Hiihtoseura             26 APR 1992
+
+
+ Did Not Start
+          73   KASAI Noriaki                       JPN
+
+
+
+
+Data Service by Swiss Timing                                                      www.fis-ski.com
+SJM090102_73C3 1.0                                                              report created FR 28FEB2014 19:44                                                           Page 2 of 3
+                                     FIS Ski Jumping World Cup presented by Viessmann
+                                                                              26th World Cup Competition
+                                                                                      Lahti (FIN)
+                                                                                      Large Hill Individual                                                                      FRI 28 FEB 2014
+                                                                                                                                                                             Start Time:   18:02
+                                                                                        Official Results                                                                     Finish Time:  19:43
+
+ Competition / Weather Information
+                                                Base Values                                                                Temp. Start / Finish (°C)          Humid.               tan. Wind (m/s)
+                     Time                                      Weather
+                                            Wind   Gate Length                                                                Air          Snow                (%)          min.        max.     Avg.
+ 1st Round           18:02 - 18:51            0.00        09        81.01m cloudy                                           0.7 / 0.6     -4.9 / -4.9         81 / 81       0.21       1.26        0.64
+ Final Round         19:10 - 19:43            0.00        08        80.51m cloudy                                           0.5 / 0.4     -4.9 / -4.9         80 / 80       0.12       1.16        0.66
+
+
+Statistics
+                             Gate                                                 Distance (m)                    Speed (km/h)                                     Competitors / Nations
+                                               Athletes        Falls
+                      No.              Diff                                    min.    max.         Avg.       min.   max.     Avg.                in start list        started         with results
+1st Round              07           -1.01m            1         0             125.5      125.5     125.5        88.9        88.9        88.9          50/13               49/13                49/13
+                       08           -0.50m            2         0             127.0      131.0     129.0        88.5        88.8        88.6
+                       09                            46         0             102.5      132.0     117.7        88.4        90.2        89.2
+Final Round            07           -0.51m            8         0             115.5      127.5     121.6        88.0        89.6        88.7          30/10               30/10                30/10
+                       08                            22         0             112.0      134.0     119.6        88.3        90.0        89.0
+
+
+                               Technical Delegate (TD):                                                                                    Chief of Competition:
+
+
+
+
+                                 GROS Gabrijel (SLO)                                                                                      JUKKARA Mika (FIN)
+
+
+
+
+ Legend
+ ©           Gate Change Request by Coach                              Avg.           Average                                             Humid.        Humidity
+ max.        maximum                                                   min.           minimum
+
+
+Data Service by Swiss Timing                                                             www.fis-ski.com
+SJM090102_73C3 1.0                                                                     report created FR 28FEB2014 19:44                                                                      Page 3 of 3
+

@@ -1,0 +1,237 @@
+                                                 VIESSMANN FIS SKI JUMPING WORLD CUP
+                                                 7th World Cup Competition                                                                                   FRI 5 DEC 2025
+                                                 Wisla (POL)
+                                                 Individual Large Hill                                                                                  Start Time:             11:30
+                                                                                                                                                        Finish Time:            12:58
+                                                                                                   Results
+ Hill Data
+HILL SIZE HS / (95%)                                                                      134m (127m)           Gate Factor                                                                   7.24 points / m
+K-POINT                                                                                           120m          Wind Factors - head / tail                                         10.80 / 16.20 points / m/s
+METER VALUE                                                                               1.8 points / m
+WC Hill Record                                                                                  131.0m
+(6 NOV 2022     SCHMID K. GER                                                             G20/90.5km/h)
+(4 DEC 2025     STRATE A. CAN                                                             G27/92.9km/h)
+
+  RANK BIB NAME                                                  NSA     SPEED     DISTANCE                       JUDGES MARKS                   GATE / WIND COMPENSATION           ROUND             TOTAL
+                 CLUB                                    DATE OF BIRTH   [km/h]     [m]   POINTS     A      B       C      D      E     POINTS     GATE POINTS   [m/s] POINTS      TOTAL    RANK
+
+              59 PREVC       Nika                               SLO       92.8    128.0     74.4                                         54.0     27             -0.13    2.1     130.5       1.
+                                                                                                   18.0    16.5    18.0   18.0   18.0
+      1.         Sk Triglav kranj                        15 MAR 2005      93.1    130.0     78.0   17.5    17.0    17.5   17.0   17.5    52.0     28              0.07   -0.8     129.2       1.
+                                                                                                                                                                                                     259.7
+              52 VODAN Nika                                     SLO       92.9    126.0     70.8                                         51.5     27              0.16   -1.7     120.6       2.
+                                                                                                   17.5    16.5    17.0   17.0   17.5
+      2.          SSK NORICA ZIRI                         9 MAR 2000      93.2    130.0     78.0   16.5    16.0    16.0   16.5   16.0    48.5     28              0.02   -0.2     126.3       2.
+                                                                                                                                                                                                     246.9
+              54 KVANDAL Eirin Maria                           NOR        92.9    128.0     74.4                                         48.0     27              0.42   -4.5     117.9       4.
+                                                                                                   16.0    16.0    16.0   15.5   16.0
+      3.          Mosjoeen Il                             12 DEC 2001     93.1    126.0     70.8   16.0    16.0    16.0   16.5   16.0    48.0     28             -0.17    2.8     121.6       4.
+                                                                                                                                                                                                     239.5
+              61 MARUYAMA             Nozomi                    JPN       93.0    129.0     76.2                                         48.0     27              0.46   -5.0     119.2       3.
+                                                                                                   16.0    16.0    16.0   16.5   16.0
+      4.         Kitano Construction Corp. Ski Club        2 JUN 1998     93.3    127.0     72.6   16.0    16.0    16.0   16.0   16.0    48.0     28              0.20   -2.2     118.4       7.
+                                                                                                                                                                                                     237.6
+              50 REISCH   Agnes                                GER        93.7    123.0     65.4                                         49.5     27              0.06   -0.6     114.3       7.
+                                                                                                   16.5    16.5    16.5   16.5   17.0
+      5.         Wsv Isny                                 11 OCT 1999     93.7    125.5     69.9   17.0    17.0    17.0   16.5   17.0    51.0     28             -0.13    2.1     123.0       3.
+                                                                                                                                                                                                     237.3
+              60 STROEM Anna Odine                             NOR        93.7    120.0     60.0                                         49.0     27             -0.50    8.1     117.1       5.
+                                                                                                   16.5    16.0    16.5   16.0   16.5
+      6.          Alta If                                 17 APR 1998     94.1    122.0     63.6   17.0    17.0    17.0   16.5   17.5    51.0     28             -0.22    3.6     118.2       8.
+                                                                                                                                                                                                     235.3
+              57 EDER Lisa                                     AUT        93.2    123.5     66.3                                         50.0     27              0.20   -2.2     114.1       8.
+                                                                                                   17.0    16.0    16.5   16.5   17.0
+      7.          SK Saalfelden                          12 AUG 2001      93.5    124.5     68.1   17.0    16.5    17.0   17.0   17.5    51.0     28             -0.06    1.0     120.1       5.
+                                                                                                                                                                                                     234.2
+              53 TAKANASHI Sara                                 JPN       93.0    125.0     69.0                                         47.0     27              0.10   -1.1     114.9       6.
+                                                                                                   16.0    15.5    16.0   15.5   15.5
+      8.          KURARAY                                  8 OCT 1996     93.3    123.5     66.3   15.5    16.0    16.0   15.5   15.5    47.0     28             -0.29    4.7     118.0       9.
+                                                                                                                                                                                                     232.9
+              49 FREITAG Selina                                GER        93.0    120.0     60.0                                         50.0     27             -0.08    1.3     111.3      10.
+                                                                                                   17.0    16.0    16.5   16.5   17.0
+      9.          WSC Erzgebirge Oberwiesenthal          19 MAY 2001      93.3    125.5     69.9   16.5    16.5    16.5   16.5   16.5    49.5     28              0.25   -2.7     116.7      10.
+                                                                                                                                                                                                     228.0
+              58 STRATE       Abigail                          CAN        92.4    122.0     63.6                                         51.5     27              0.58   -6.3     108.8      15.
+                                                                                                   17.5    16.5    17.0   17.0   17.5
+    10.          Altius Nordic club                       22 FEB 2001     92.9    124.5     68.1   16.5    16.5    16.0   16.0   16.0    48.5     28             -0.15    2.4     119.0       6.
+                                                                                                                                                                                                     227.8
+              47 MUEHLBACHER Julia                             AUT        93.2    120.0     60.0                                         50.0     27             -0.10    1.6     111.6       9.
+                                                                                                   17.0    16.5    16.5   16.5   17.5
+    11.           ASVOE SC Hoehenart                      2 AUG 2004      93.4    122.0     63.6   17.0    16.5    17.0   17.0   17.0    51.0     28              0.12   -1.3     113.3      11.
+                                                                                                                                                                                                     224.9
+              56 TRAASERUD Heidi Dyhre                         NOR        93.3    117.0     54.6                                         47.5     27             -0.50    8.1     110.2     =13.
+                                                                                                   16.0    15.5    16.0   15.0   16.0
+    12.           Heddal Il                               10 JUL 2003     93.6    122.0     63.6   16.5    16.0    16.0   16.0   16.0    48.0     28             -0.10    1.6     113.2      12.
+                                                                                                                                                                                                     223.4
+              36 ZENG Ping                                     CHN        92.6    122.5     64.5                                         47.5     27              0.13   -1.4     110.6     =11.
+                                                                                                   16.0    16.0    15.5   15.5   16.0
+    13.           Chinese Ski Association                  1 JAN 2005     93.3    121.0     61.8   16.0    16.0    16.0   16.5   16.0    48.0     28              0.09   -1.0     108.8      13.
+                                                                                                                                                                                                     219.4
+              48 SETO Yuka                                      JPN       93.1    121.0     61.8                                         48.5     27              0.01   -0.1     110.2     =13.
+                                                                                                   16.5    16.0    16.5   16.0   16.0
+    14.           Okamoto Group                           22 FEB 1997     93.3    117.5     55.5   15.5    16.0    16.0   15.5   15.5    47.0     28             -0.12    1.9     104.4      19.
+                                                                                                                                                                                                     214.6
+              51 ITO   Yuki                                     JPN       93.2    116.0     52.8                                         50.0     27             -0.11    1.8     104.6      18.
+                                                                                                   16.5    17.0    17.0   16.0   16.5
+    15.          Tsuchiya Home Ski Team                  10 MAY 1994      93.6    118.0     56.4   17.0    17.5    17.5   17.0   17.0    51.5     28              0.00    0.0     107.9      15.
+                                                                                                                                                                                                     212.5
+              46 SEYFARTH     Juliane                          GER        93.3    117.0     54.6                                         46.5     27             -0.24    3.9     105.0      17.
+                                                                                                   16.0    16.0    15.5   15.0   15.0
+    16.          WSC 07 Ruhla                             19 FEB 1990     93.2    117.0     54.6   16.0    16.0    16.5   16.0   15.5    48.0     28             -0.23    3.7     106.3      16.
+                                                                                                                                                                                                     211.3
+              43 TWARDOSZ Anna                                 POL        93.4    117.5     55.5                                         49.5     27             -0.05    0.8     105.8      16.
+                                                                                                   17.0    16.5    16.5   16.5   16.5
+    17.           AZS AWF Katowice                        12 APR 2001     93.7    117.5     55.5   16.0    16.5    16.0   15.5   15.5    47.5     28             -0.12    1.9     104.9      18.
+                                                                                                                                                                                                     210.7
+              37 MIDTSKOGEN Ingvild Synnoeve NOR                          93.3    120.0     60.0                                         49.5     27             -0.07    1.1     110.6     =11.
+                                                                                                   16.5    16.0    17.0   16.5   16.5
+    18.           Try IL                                  21 DEC 2007     93.6    116.5     53.7   15.5    16.0    16.0   15.5   15.5    47.0     28              0.09   -1.0      99.7      24.
+                                                                                                                                                                                                     210.3
+              55 SCHMID Katharina                              GER        93.9    114.5     50.1                                         48.5     27             -0.35    5.7     104.3      19.
+                                                                                                   16.0    17.0    16.0   16.5   16.0
+    19.           SC 1906 Oberstdorf                     23 MAY 1996      93.9    118.0     56.4   16.0    17.0    16.5   16.5   16.5    49.5     28              0.01   -0.1     105.8      17.
+                                                                                                                                                                                                     210.1
+              45 WESTMAN Frida                                 SWE        92.1    116.0     52.8                                         43.5 ©27→24             -0.20    3.2      99.5      21.
+                                                                                                   14.5    14.5    14.5   15.0   14.0
+    20.           Friska Viljor if                        10 JAN 2001     91.9    118.5     57.3   14.5    14.5    14.5   15.0   14.5    43.5 ©28→24             -0.48    7.8     108.6      14.
+                                                                                                                                                                                                     208.1
+              32 OPSETH       Silje                            NOR        93.3    112.0     45.6                                         48.5     27             -0.12    1.9      96.0      26.
+                                                                                                   16.5    16.5    16.0   16.0   16.0
+    21.          IL Holevaeringen                         28 APR 1999     93.2    115.0     51.0   16.0    16.5    16.0   16.0   16.0    48.0     28             -0.30    4.9     103.9      20.
+                                                                                                                                                                                                     199.9
+              38 INDRACKOVA       Anezka                        CZE       93.6    111.5     44.7                                         46.5     27             -0.34    5.5      96.7     =22.
+                                                                                                   15.5    16.0    15.5   15.5   15.5
+    22.          TJ Dukla Liberec                         30 JUL 2006     93.5    117.0     54.6   16.0    16.0    16.0   15.0   16.0    48.0     28              0.05   -0.5     102.1      21.
+                                                                                                                                                                                                     198.8
+              30 RAUTIONAHO Jenny                               FIN       92.7    115.0     51.0                                         49.5     27              0.02   -0.2     100.3      20.
+                                                                                                   16.5    16.5    16.5   16.0   17.0
+    23.           Ounasvaara Ski club                     26 JUL 1996     93.0    111.5     44.7   16.0    16.5    16.5   15.5   16.0    48.5     28             -0.22    3.6      96.8      27.
+                                                                                                                                                                                                     197.1
+              27 BELSHAW Annika                                USA        93.1    108.0     38.4                                         46.5     27             -0.59    9.6      94.5      27.
+                                                                                                   15.5    15.5    16.0   15.0   15.5
+    24.           Steamboat Springs winter sports club    13 JUN 2002     93.4    114.0     49.2   16.0    16.0    16.0   15.5   16.0    48.0     28             -0.28    4.5     101.7      22.
+                                                                                                                                                                                                     196.2
+              41 ARNET Sina                                     SUI       94.0    114.5     50.1                                         47.5     27              0.08   -0.9      96.7     =22.
+                                                                                                   16.0    15.0    16.0   15.5   16.0
+    25.           Nordic Engelberg                        28 JUL 2005     94.1    114.5     50.1   15.5    15.5    16.0   15.5   16.0    47.0     28             -0.12    1.9      99.0      25.
+                                                                                                                                                                                                     195.7
+              42 ULRICHOVA          Klara                       CZE       92.9    112.5     46.5                                         48.0     27             -0.11    1.8      96.3      25.
+                                                                                                   16.0    16.0    16.0   15.5   16.0
+    26.          TJ Dukla Frenstat pod Radhostem         14 MAY 2004      93.2    113.5     48.3   16.0    16.5    16.5   15.5   16.0    48.5     28              0.25   -2.7      94.1      28.
+                                                                                                                                                                                                     190.4
+              40 MIYAJIMA      Ringo                            JPN       92.4    110.0     42.0                                         46.5     27             -0.11    1.8      90.3      29.
+                                                                                                   15.5    15.5    15.5   15.0   15.5
+    27.          Matsumoto Univ.                          31 OCT 2003     92.6    117.0     54.6   16.0    16.0    16.5   16.0   16.0    48.0     28              0.24   -2.6     100.0      23.
+                                                                                                                                                                                                     190.3
+5 DEC 2025 / Wisla (POL) / 3084
+Data Service by Swiss Timing                                                                  www.fis-ski.com                                                                    FIS Data Provider
+WC_2026_WWCU03\SJPWLH----------DAY2--FNL-0002SJ--_73C3 v1.0                               report created FRI 5 DEC 2025 12:58                                                                         Page 1/3
+                                                 VIESSMANN FIS SKI JUMPING WORLD CUP
+                                                 7th World Cup Competition                                                                                                   FRI 5 DEC 2025
+                                                 Wisla (POL)
+                                                 Individual Large Hill                                                                                                Start Time:                    11:30
+                                                                                                                                                                      Finish Time:                   12:58
+                                                                                                          Results
+  RANK BIB NAME                                                    NSA       SPEED      DISTANCE                        JUDGES MARKS                       GATE / WIND COMPENSATION                       ROUND                 TOTAL
+                  CLUB                                   DATE OF BIRTH        [km/h]      [m]    POINTS     A       B     C      D       E      POINTS          GATE POINTS         [m/s] POINTS        TOTAL        RANK
+
+             26 KOMAR      Katra                                  SLO          92.4    108.0       38.4                                          48.0            27                 -0.34       5.5       91.9        28.
+                                                                                                          16.0   16.0    16.0   15.0   16.0
+    27.         Ssk Bohinj                                16 MAY 2001          93.0    114.0       49.2   16.5   16.5    16.5   15.0   16.5      49.5            28                  0.03      -0.3       98.4        26.
+                                                                                                                                                                                                                                190.3
+             34 HANSEN    Gyda Westvold      NOR                               92.1    115.0       51.0                                          46.0            27                  0.06      -0.6       96.4        24.
+                                                                                                          15.0   15.5    15.5   15.0   15.5
+    29.         Il Nansen               20 APR 2002                            92.4    112.5       46.5   15.0   15.5    15.0   14.5   15.0      45.0            28                  0.23      -2.5       89.0        30.
+                                                                                                                                                                                                                                185.4
+             35 JONES Paige                                       USA          93.0    112.0       45.6                                          46.5            27                  0.18      -1.9       90.2        30.
+                                                                                                          15.0   16.0    15.5   15.5   15.5
+    30.           Park City Ski and Snowboard             30 AUG 2002          93.3    112.0       45.6   14.5   14.5    15.0   14.5   15.0      44.0            28                 -0.05       0.8       90.4        29.
+                                                                                                                                                                                                                                180.6
+
+ Not Qualified for Final round
+    31.      44   SIEFF Annika                                    ITA          92.9 108.0          38.4   16.0   16.5    16.0   15.5   16.0      48.0            27                 -0.16      2.6        89.0       =31.
+                                                                                                                                                                                                                                    89.0
+                  GRUPPO SPORTIVO FIAMME ORO              27 OCT 2003
+
+             22 TOTH Daniela Vasilica                          ROU             93.5 110.5          42.9                                          47.0            27                 0.08       -0.9       89.0       =31.
+                                                                                                          16.0   15.5    15.5   15.5   16.0
+    31.           CS DINAMO BUC-CENTRUL SPORTIV BV        14 AUG 1997                                                                                                                                                               89.0
+             21 KOVACIC Maja                                      SLO          92.8 110.0          42.0                                          47.0            27                 0.03       -0.3       88.7        33.
+                                                                                                          16.0   15.0    16.0   15.5   15.5
+    33.           SMUCARSKI KLUB TRIGLAV KRANJ            22 MAY 2006                                                                                                                                                               88.7
+             31 BELTOWSKA Pola                                    POL          93.3 110.0          42.0                                          44.5            27                 -0.07      1.1        87.6        34.
+                                                                                                          14.5   14.5    15.0   15.0   15.0
+    34.           Azs Zakopane                            12 NOV 2006                                                                                                                                                               87.6
+             25 HOLLANDT Anna                                     GER          92.7 108.5          39.3                                          48.0            27                 0.15       -1.6       85.7        35.
+                                                                                                          16.0   16.0    16.0   15.5   16.0
+    35.           SC Degenfeld                             29 DEC 1996                                                                                                                                                              85.7
+             39 SATO Yuzuki                                       JPN          92.6 105.0          33.0                                          45.0            27                 -0.47      7.6        85.6        36.
+                                                                                                          15.0   15.0    15.5   15.0   15.0
+    36.           Tokyo Biso Group Ski Team                22 JAN 2007                                                                                                                                                              85.6
+             33 MAURER Nicole                                     CAN          94.2 106.5          35.7                                          46.0            27                 -0.22      3.6        85.3        37.
+                                                                                                          15.5   15.0    15.5   15.0   15.5
+    37.           Altius Nordic Ski Club                   28 JAN 2000                                                                                                                                                              85.3
+             28 WENG Yangning                                     CHN          93.1 107.5          37.5                                          44.0            27                 -0.23      3.7        85.2        38.
+                                                                                                          14.5   15.0    14.5   14.0   15.0
+    38.           Chinese Ski Association                 30 NOV 2006                                                                                                                                                               85.2
+               2 JOHNSON Josie                                    USA          92.4     97.5       19.5                                          45.0            27                 -0.05      0.8        65.3        39.
+                                                                                                          15.0   15.0    15.0   15.5   14.5
+    39.           Park City Ski and Snowboard              3 OCT 2006                                                                                                                                                               65.3
+               7 WIEGELE Hannah                                   AUT          92.5     90.0        6.0                                          43.0            27                 0.05       -0.5       48.5        40.
+                                                                                                          14.5   14.0    14.0   14.5   14.5
+    40.           Sv Achomitz-zahomc                       22 SEP 2001                                                                                                                                                              48.5
+
+ Competition Management / Jury                                                                                            Judges
+RACE DIRECTOR (RD)                                PERTILE Sandro (FIS)                                                    A                  MARKOSEK Borut (SLO)
+TECHNICAL DELEGATE (TD)                           GREGER Ivo (CZE)                                           JURY         B                  HANEL Ruben (GER)
+CHIEF OF COMPETITION                              JUROWICZ Wojciech (POL)                                    JURY         C                  GALICA Andrzej (POL)
+ASSISTANT TD                                      MEGLIC Robert (SLO)                                        JURY         D                  LAUE Matt (USA)
+ASSISTANT RD                                      TEPES Miran (FIS)                                                       E                  GAY Jerome (FRA)
+EQUIPMENT CONTROL                                 BACZKOWSKA Aga (FIS)
+
+ Competition / Weather Information
+                                                                         BASE VALUES                                                            TEMP. START / FINISH [°C]                   HUMIDITY          TAN. WIND [m/s]
+                                       TIME                                                        WEATHER                                                                                    [%]
+                                                                  WIND GATE            LENGTH                                                        AIR               TRACK                               MIN.       MAX.      AVG.
+ 1st Round                             11:30 - 12:08               0.00         27      90.61m      Mostly cloudy                                6.8 / 6.7            -7.5 / -7.5            94 / 94         -0.59      0.58        -0.06
+ Final Round                           12:24 - 12:58               0.00         28      91.12m      Mostly cloudy                                6.7 / 6.8            -7.5 / -7.5            94 / 94         -0.48      0.25        -0.05
+
+Statistics
+                                                  GATE             ATHLETES            FALLS          DISTANCE [m]                     SPEED [km/h]                                   COMPETITORS / NATIONS
+                                            No.            DIFF                                    MIN.     MAX.        AVG.      MIN.        MAX.       AVG.      IN START LIST                STARTED              WITH RESULTS
+ 1st Round                                  24           -1.50m          1               0        116.0     116.0       116.0     92.1        92.1       92.1            40/15                    40/15                     40/15
+                                            27                           39              0         90.0     129.0       114.9     92.1        94.2       93.1
+ Final Round                                24           -2.01m          1               0        118.5     118.5       118.5     91.9        91.9       91.9            30/13                    30/13                     30/13
+                                            28                           29              0        111.5     130.0       119.6     92.4        94.1       93.3
+
+
+
+
+5 DEC 2025 / Wisla (POL) / 3084
+Data Service by Swiss Timing                                                                        www.fis-ski.com                                                                                    FIS Data Provider
+WC_2026_WWCU03\SJPWLH----------DAY2--FNL-0002SJ--_73C3 v1.0                                      report created FRI 5 DEC 2025 12:58                                                                                            Page 2/3
+                                              VIESSMANN FIS SKI JUMPING WORLD CUP
+                                              7th World Cup Competition                                                      FRI 5 DEC 2025
+                                              Wisla (POL)
+                                              Individual Large Hill                                                      Start Time:          11:30
+                                                                                                                         Finish Time:         12:58
+                                                                              Results
+                                    TECHNICAL DELEGATE (TD)                                                     CHIEF OF COMPETITION
+
+
+
+
+                                      GREGER Ivo (CZE)                                                      JUROWICZ Wojciech (POL)
+
+
+
+
+ Legend
+ ©             Gate change request by coach                   Avg.   Average                                 Max.           Maximum
+ Min.          Minimum                                        No.    Gate number                             Tan. Wind      Tangential Wind
+ Temp.         Temperature
+
+5 DEC 2025 / Wisla (POL) / 3084
+Data Service by Swiss Timing                                             www.fis-ski.com                                                       FIS Data Provider
+WC_2026_WWCU03\SJPWLH----------DAY2--FNL-0002SJ--_73C3 v1.0           report created FRI 5 DEC 2025 12:58                                                          Page 3/3
+

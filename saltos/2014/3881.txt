@@ -1,0 +1,228 @@
+                                       FIS Ski Jumping World Cup presented by Viessmann
+                                                            20th World Cup Competition
+                                                                 Zakopane (POL)
+                                                                    Large Hill Individual                                                                  SUN 19 JAN 2014
+                                                                                                                                                        Start Time:  14:40
+                                                                      Official Results                                                                  Finish Time: 16:33
+
+                Jury / Competition Management                                       Judges                                                    Hill Data
+ Race Director (RD)              HOFER Walter (FIS)               A       NORDMAN Petra (FIN)                        Hill Size HS / (95%)                      134 m / (127 m)
+ Technical Delegate (TD)         SALVI Franck (FRA)               B       GALICA Andrzej (POL)                       K-Point                                             120 m
+ Chief of Competition            NADARKIEWICZ Renata (POL)        C       AAS Dag Frode (NOR)                        Meter Value                                  1.8 points / m
+ Assistant TD                    KUTTIN Heinz (AUT)               D       TUCEK Jaroslav (CZE)                       Gate Factor                                 7.24 points / m
+ Assistant RD                    TEPES Miran (FIS)                E       MARKOSEK Borut (SLO)                       Wind Factors - head / tail       10.80 / 13.07 points / m/s
+ Equipment Control               GRATZER Sepp (FIS)                                                                  WC Hill Record                                    140.5 m
+                                                                                                                     (23 JAN 2010 AMMANN S. SUI                       G8.5/92.1km/h)
+
+                Name                                      Nat     Speed Distance Distance            Judges Marks                Judges      Gate / Wind Compensation
+ Rank     Bib                                                                                                                                                                Total
+                Club                              Date of birth   [km/h]     [m] Points        A     B    C    D           E      Points    Gate Points     [m/s] Points
+                BARDAL Anders                           NOR
+    1.     47                                                      90.1     131.5      80.7   17.5   17.5   17.5   18.0   18.0     53.0       12           0.62     -6.7    127.0
+                Steinkjer Skiklubb               24 AUG 1982
+                PREVC Peter                             SLO
+    2.     48                                                      90.9     124.5      68.1   18.0   18.0   18.5   18.0   18.0     54.0       12           -0.20     2.6    124.7
+                SK Triglav Kranj                 20 SEP 1992
+                FREITAG Richard                         GER
+    3.     36                                                      90.2     129.0      76.2   18.5   18.0   18.5   18.5   18.0     55.0       12           0.84     -9.1    122.1
+                SG Nickelhuette Aue              14 AUG 1991
+                KRAUS Marinus                           GER
+    4.     43                                                      90.0     130.0      78.0   18.0   18.5   18.0   18.0   18.0     54.0       12           0.98    -10.6    121.4
+                Wsv Oberaudorf                   13 FEB 1991
+                MAKSIMOCHKIN Mikhail                    RUS
+    5.      7                                                      89.8     130.5      78.9   18.0   18.0   17.5   17.5   18.0     53.5       12           1.17    -12.6    119.8
+                Nizhniy Novgorod                 29 AUG 1993
+                FREUND Severin                          GER
+    6.     44                                                      89.9     124.0      67.2   18.5   18.0   18.5   18.5   17.5     55.0       12           0.48     -5.2    117.0
+                WSV DJK Rastbuechl               11 MAY 1988
+                HAYBOECK Michael                        AUT
+    7.     33                                                      90.5     122.5      64.5   18.0   18.0   18.0   17.5   17.5     53.5       12           0.12     -1.3    116.7
+                UVB Hinzenbach-Oberoesterreich   5 MAR 1991
+                NAGLIC Tomaz                            SLO
+    8.     13                                                      90.2     128.0      74.4   17.5   18.0   17.5   17.5   18.0     53.0       12           1.03    -11.1    116.3
+                SSK Alpina Ziri                  18 JUL 1989
+                KOIVURANTA Anssi                          FIN
+    9.     34                                                      90.4     125.5      69.9   18.0   18.0   18.0   18.0   17.5     54.0       12           0.71     -7.7    116.2
+                Kuusamon Erä-Veikot               3 JUL 1988
+                KOT Maciej                              POL
+   10.     39                                                      89.9     126.5      71.7   18.5   18.0   18.0   17.5   18.0     54.0       12           0.93    -10.0    115.7
+                AZS Zakopane                      9 JUN 1991
+                KOFLER Andreas                          AUT
+   10.     25                                                      89.8     131.0      79.8   17.5   18.0   17.5   18.0   17.5     53.0       12           1.58    -17.1    115.7
+                SV Innsbruck-Bergisel-Tirol      17 MAY 1984
+                SCHLIERENZAUER Gregor                   AUT
+   12.     49                                                      90.3     118.5      57.3   18.0   17.5   18.5   17.5   17.5     53.0       12           -0.36     4.7    115.0
+                SV Innsbruck-Bergisel-Tirol       7 JAN 1990
+                MURANKA Klemens                         POL
+   13.     26                                                      89.7     117.5      55.5   17.5   17.5   17.0   17.0   17.0     51.5       12           -0.42     5.5    112.5
+                TS Wisla Zakopane                31 AUG 1994
+                JANDA Jakub                             CZE
+   14.     27                                                      89.8     125.5      69.9   18.0   18.0   18.0   18.0   17.5     54.0       12           1.12    -12.1    111.8
+                Dukla Liberec                    27 APR 1978
+                BIEGUN Krzysztof                        POL
+   15.     29                                                      89.8     126.5      71.7   16.5   17.5   16.5   18.0   17.5     51.5       12           1.23    -13.3    109.9
+                SS-R LZS Sokol Szczyrk           21 MAY 1994
+                LOITZL Wolfgang                         AUT
+   16.     35                                                      90.8     120.0      60.0   17.5   18.0   18.0   17.5   17.0     53.0       12           0.35     -3.8    109.2
+                WSC Bad Mitterndorf-Steiermark   13 JAN 1980
+                STOCH Kamil                             POL
+   17.     50                                                      90.1     126.5      71.7   15.5   15.5   16.0   13.5   15.5     46.5       12           0.93    -10.0    108.2
+                WKS ZAKOPANE                     25 MAY 1987
+                LAMY CHAPPUIS Ronan                     FRA
+   18.     10                                                      89.7     127.0      72.6   18.0   18.0   18.0   17.5   17.5     53.5       12           1.70    -18.4    107.7
+                Bois D'amont                     10 SEP 1993
+                ZYLA Piotr                              POL
+   19.     40                                                      90.3     118.5      57.3   17.0   17.5   17.5   17.0   17.0     51.5       12           0.18     -1.9    106.9
+                KS Wisla Ustronianka             16 JAN 1987
+                MATURA Jan                              CZE
+   20.     32                                                      89.7     117.0      54.6   18.0   17.5   18.0   17.5   17.0     53.0       12           0.07     -0.8    106.8
+                Dukla Liberec                    29 JAN 1980
+                ZIOBRO Jan                              POL
+   21.     42                                                      89.6     119.0      58.2   18.5   17.5   17.5   18.0   17.0     53.0       12           0.42     -4.5    106.7
+                WKS Zakopane                     24 JUN 1991
+                VELTA Rune                              NOR
+   22.     31                                                      90.0     120.0      60.0   18.0   17.5   18.0   17.5   17.5     53.0       12           0.64     -6.9    106.1
+                Lommedalen Il                    19 JUL 1989
+                KRAFT Stefan                            AUT
+   22.     30                                                      90.1     119.5      59.1   17.0   17.5   17.5   17.0   17.0     51.5       12           0.42     -4.5    106.1
+                SV Schwarzach-Salzburg           13 MAY 1993
+                HAJEK Antonin                           CZE
+   24.     15                                                      89.4     118.0      56.4   18.0   17.5   17.5   17.5   17.0     52.5       12           0.35     -3.8    105.1
+                Dukla Liberec                    12 FEB 1987
+                TEPES Jurij                             SLO
+   25.     37                                                      90.6     117.0      54.6   17.0   17.5   17.5   17.0   17.5     52.0       12           0.31     -3.3    103.3
+                SD Dolomiti                      14 FEB 1989
+
+
+Data Service by Swiss Timing                                              www.fis-ski.com
+SJM090101_73C2 1.0                                                    report created SO 19JAN2014 16:55                                                              Page 1 of 3
+                                         FIS Ski Jumping World Cup presented by Viessmann
+                                                            20th World Cup Competition
+                                                                 Zakopane (POL)
+                                                                    Large Hill Individual                                                                SUN 19 JAN 2014
+                                                                                                                                                      Start Time:  14:40
+                                                                      Official Results                                                                Finish Time: 16:33
+
+                Name                                      Nat     Speed Distance Distance           Judges Marks                Judges     Gate / Wind Compensation
+ Rank     Bib                                                                                                                                                            Total
+                Club                              Date of birth   [km/h]     [m] Points       A     B    C    D           E      Points   Gate Points     [m/s] Points
+                BRESADOLA Davide                          ITA
+   26.     14                                                      89.6    116.5      53.7   17.5   17.5   17.5   17.0   17.5     52.5     12            0.37     -4.0   102.2
+                C.S. Esercito                    10 SEP 1988
+                POPPINGER Manuel                        AUT
+   27.     23                                                      89.7    115.5      51.9   17.0   17.0   17.0   17.0   17.0     51.0     12            0.26     -2.8   100.1
+                SV Innsbruck-Bergisel-Tirol      19 MAY 1989
+                FANNEMEL Anders                         NOR
+   28.     38                                                      90.0    116.5      53.7   17.0   17.0   17.0   16.5   17.0     51.0     12            0.62     -6.7    98.0
+                Hornindal Il                     13 MAY 1991
+                JACOBSEN Anders                         NOR
+   29.     21                                                      89.7    114.0      49.2   17.0   17.0   17.0   17.5   17.0     51.0     12            0.35     -3.8    96.4
+                Ringkollen Skiklubb              17 FEB 1985
+                HVALA Jaka                              SLO
+   30.     24                                                      89.3    113.0      47.4   17.5   17.0   17.0   17.5   17.0     51.5     12            0.28     -3.0    95.9
+                Ssk Ponikve                      15 JUL 1993
+                DAMJAN Jernej                           SLO
+   31.     19                                                      89.5    108.5      39.3   16.5   16.5   16.5   16.5   17.0     49.5     12            -0.51     6.7    95.5
+                SSK Sam Ihan                     28 MAY 1983
+                COLLOREDO Sebastian                       ITA
+   32.      9                                                      89.7    113.5      48.3   17.0   17.0   17.0   17.0   17.0     51.0     12            0.39     -4.2    95.1
+                G.S. Fiamme Gialle                9 SEP 1987
+                HILDE Tom                               NOR
+   33.     18                                                      89.4    115.5      51.9   17.5   17.0   17.5   17.0   17.5     52.0     12            0.85     -9.2    94.7
+                Asker Skiklubb                   22 SEP 1987
+                KOUDELKA Roman                          CZE
+   34.      5                                                      89.9    112.5      46.5   17.0   17.0   17.0   17.5   17.0     51.0     12            0.34     -3.7    93.8
+                LSK Lomnice nad Popelkov          9 JUL 1989
+                JOHANSSON Robert                        NOR
+   35.     12                                                      90.4    107.0      36.6   17.0   16.5   16.5   17.0   16.5     50.0     12            -0.33     4.3    90.9
+                Soere Aal IL                     23 MAR 1990
+                JUSTIN Rok                              SLO
+   36.     11                                                      90.0    108.5      39.3   16.5   16.5   17.0   17.0   17.0     50.5     12            -0.07     0.9    90.7
+                SSD Stol Zirovnica                6 APR 1993
+                WANK Andreas                            GER
+   37.     28                                                      90.4    128.0      74.4   11.0   10.5   10.5   10.5   11.0     32.0     12            1.53    -16.5    89.9
+                WSV Oberhof 05                   18 FEB 1988
+                KUBACKI Dawid                           POL
+   38.     20                                                      89.9    109.0      40.2   17.0   17.0   17.0   17.0   17.0     51.0     12            0.26     -2.8    88.4
+                TS Wisla Zakopane                12 MAR 1990
+                MIETUS Krzysztof                        POL
+   39.      4                                                      89.7    112.0      45.6   16.5   17.0   17.0   17.0   17.0     51.0     12            0.78     -8.4    88.2
+                AZS ZAKOPANE                      8 MAR 1991
+                ZNISZCZOL Aleksander                    POL
+   40.      2                                                      90.0    104.5      32.1   16.5   16.0   16.0   17.0   16.0     48.5     12            -0.53     6.9    87.5
+                KS Wisla Ustronianka              8 MAR 1994
+                ASIKAINEN Lauri                           FIN
+   41.      8                                                      89.8    112.0      45.6   17.0   17.0   16.5   16.5   17.0     50.5     12            0.87     -9.4    86.7
+                Kuusamon Erae-Veikot             28 MAY 1989
+                HULA Stefan                             POL
+   42.      3                                                      89.8    104.0      31.2   16.0   16.0   15.5   17.0   16.0     48.0     12            -0.42     5.5    84.7
+                WKS Zakopane                     29 SEP 1986
+                DIETHART Thomas                         AUT
+   43.     45                                                      88.5    107.0      36.6   16.5   16.5   16.0   17.0   16.5     49.5     12            0.19     -2.1    84.0
+                UVB Hinzenbach-Oberoesterreich   25 FEB 1992
+                BOYD-CLOWES Mackenzie                   CAN
+   44.     22                                                      90.0    109.5      41.1   15.0   15.0   15.0   15.0   15.5     45.0     12            0.21     -2.3    83.8
+                Altius Nordic Ski Club           13 JUL 1991
+                WOLNY Jakub                             POL
+   45.      1                                                      90.1    105.0      33.0   16.0   16.5   16.0   16.5   16.0     48.5     12            -0.13     1.7    83.2
+                LKS Klimczok Bystra              15 MAY 1995
+                HLAVA Lukas                             CZE
+   46.     16                                                      89.6    100.0      24.0   15.0   14.5   15.5   16.0   15.0     45.5     12            -0.44     5.7    75.2
+                Dukla Liberec                    10 SEP 1984
+                KRANJEC Robert                          SLO
+   47.     41                                                      90.4    101.5      26.7   14.5   14.5   14.5   15.0   14.5     43.5     12            0.04     -0.4    69.8
+                SK Triglav Kranj                 16 JUL 1981
+                TANDE Daniel-Andre                      NOR
+   48.     17                                                      89.5     94.5      14.1   16.5   15.0   16.0   16.0   16.0     48.0     12            -0.44     5.7    67.8
+                Kongsberg If                     24 JAN 1994
+                KOZISEK Cestmir                         CZE
+   49.      6                                                      90.2    100.0      24.0   16.0   15.5   15.5   16.0   16.0     47.5     12            0.64     -6.9    64.6
+                LSK Lomnice nad Popelkou          9 NOV 1991
+                WELLINGER Andreas                       GER
+   50.     46                                                      87.9     86.0      -1.2   14.0   14.5   14.5   13.0   14.5     43.0     12            0.55     -5.9    35.9
+                Sc Ruhpolding                    28 AUG 1995
+
+
+
+
+Data Service by Swiss Timing                                              www.fis-ski.com
+SJM090101_73C2 1.0                                                   report created SO 19JAN2014 16:55                                                             Page 2 of 3
+                                       FIS Ski Jumping World Cup presented by Viessmann
+                                                                          20th World Cup Competition
+                                                                               Zakopane (POL)
+                                                                                       Large Hill Individual                                                                   SUN 19 JAN 2014
+                                                                                                                                                                            Start Time:  14:40
+                                                                                         Official Results                                                                   Finish Time: 16:33
+
+ Competition / Weather Information
+                                              Base Values                                                                   Temp. Start / Finish (°C)        Humid.                tan. Wind (m/s)
+                       Time                                  Weather
+                                          Wind   Gate Length                                                                   Air          Snow              (%)          min.         max.     Avg.
+ Final Round           14:40 - 16:33          0.00        12        86.76m cloudy / rain                                     8.6 / 7.5     -2.0 / -1.0       95 / 82       -0.53       1.70        0.42
+
+
+Statistics
+                              Gate                                                 Distance (m)                    Speed (km/h)                                   Competitors / Nations
+                                               Athletes        Falls
+                       No.             Diff                                     min.    max.         Avg.       min.   max.     Avg.              in start list        started         with results
+Final Round             12                           50         1               86.0      131.5     116.1        87.9        90.9        89.8        50/11               50/11                 50/11
+
+
+                               Technical Delegate (TD):                                                                                     Chief of Competition:
+
+
+
+
+                                  SALVI Franck (FRA)                                                                                 NADARKIEWICZ Renata (POL)
+
+
+
+
+ Legend
+ Avg.        Average                                                   Humid.          Humidity                                            max.          maximum
+ min.        minimum
+
+
+Data Service by Swiss Timing                                                               www.fis-ski.com
+SJM090101_73C2 1.0                                                                      report created SO 19JAN2014 16:55                                                                     Page 3 of 3
+
