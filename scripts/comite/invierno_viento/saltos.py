@@ -87,13 +87,10 @@ def main(DIR, extra):
                     tipo = cab.lower()
                     if any(k in tipo for k in ('team', 'qualification', 'training', 'trial round', 'mixed')):
                         meta['omitida'] = 1; json.dump(meta, open(dest + '.json', 'w')); continue
-                    pdfs = []
-                    for m in re.finditer(r'href="(https://[^"]+?\.pdf)"', h):
-                        etiqueta = limpio(h[m.end():m.end() + 400])[:60]
-                        pdfs.append((m.group(1), etiqueta))
+                    pdfs = re.findall(r'data-link="(https://[^"]+?\.pdf)"[^>]*?data-ga-download="([^"]*)"', h, re.S)
                     meta['pdfs'] = pdfs
-                    res = [u for u, e in pdfs if e.lower().startswith('| results') or e.lower().startswith('results') or 'official results' in e.lower()]
-                    res = [u for u, e in pdfs if re.search(r'^\W*(official )?results\b', e, re.I) and 'training' not in e.lower()] or res
+                    res = [u for u, e in pdfs if re.fullmatch(r'\s*(official )?results\s*', e, re.I)]
+                    res += [u for u, e in pdfs if re.search(r'results', e, re.I) and not re.search(r'training|trial|qualif|team', e, re.I) and u not in res]
                     t = ''
                     for u in res[:2]:
                         st, b = crudo(u, n=3, timeout=60)
@@ -106,9 +103,9 @@ def main(DIR, extra):
                     meta['con_pdf'] = int(bool(t))
                     m = re.search(r'(\w+ \d{1,2}, \d{4})', cab)
                     meta['dia'] = datetime.strptime(m.group(1), '%B %d, %Y').date().isoformat() if m else None
-                    m = re.search(r'1st Run:\s*\|?\s*(?:&nbsp;)?\s*\|?\s*(\d{1,2}:\d{2})', cab)
+                    m = re.search(r'1st Run:[\s|]*(\d{1,2}:\d{2})', cab)
                     meta['hora'] = m.group(1) if m else None
-                    lugar = cab.split('|')[1].strip() if '|' in cab else ''
+                    lugar = next((x.strip() for x in cab.split('|') if re.search(r'\([A-Z]{3}\)', x)), '')
                     meta['lugar'] = lugar
                     g = sede(lugar, cache) if lugar else None
                     if g and meta['dia']:
