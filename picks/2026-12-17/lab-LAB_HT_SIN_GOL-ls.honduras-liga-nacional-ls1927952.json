@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.honduras-liga-nacional-ls1927952",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T02:32:46.754Z",
+ "inicio": "2026-12-17T02:32:46.754Z",
+ "partido": "CD Marathon – CD Olimpia",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.honduras-liga-nacional",
+  "evento": "ls1927952",
+  "dia": "2026-12-17",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
