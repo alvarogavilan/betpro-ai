@@ -9,7 +9,7 @@ Datos: futbol_ops.jsonl.gz (descarga_futbol.py: operaciones reales del que toma,
 Compra: PRIMERA compra real del lado elegido entre +a y +b min tras la detección (precio pagado por un tomador real).
 Coste por acción: p + 0,01 + 0,05·p·(1−p) (comisión de tomador de Polymarket deportes + 1 céntimo de deslizamiento).
 Variantes: sorpresa (previa del que marca ≤ 0,25/0,30/0,35) × minuto (1-30/31-60/61-80) × ventana (+1-3/+3-6)
-× lado (favorito gana / doble oportunidad = «No» del no favorito) = 36. Un apunte por partido y variante (primer gol válido).
+× lado (favorito gana / doble oportunidad = «No» del no favorito / y, como familia espejo, «Sí» del que marca) = 54. Un apunte por partido y variante (primer gol válido).
 Protocolo: por fecha ENTRENO 50 % → ELEGIR 25 % → CIEGO 25 %; pasa si z>1 en ENTRENO y ELEGIR (n≥30); aprueba si CIEGO
 ROI>0 y z>1,65 (n≥30). ROI>30 % = sospechoso.
 Uso: python3 -I gol_sorpresa.py <futbol_ops.jsonl.gz> <espn_poly_todo.jsonl.gz> <salida.txt>"""
@@ -97,13 +97,13 @@ for linea in gzip.open(OPS, 'rt'):
         chk['goles del no favorito con caída detectada'] += 1
         banda = next((b for b in BANDAS if b[0] <= mi <= b[1]), None)
         for a, b in VENT:
-            for lado_ap in ('fav', 'doble'):
+            for lado_ap in ('fav', 'doble', 'marca'):
                 mk = eq[fav] if lado_ap == 'fav' else eq[dog]
-                quiero = 0 if lado_ap == 'fav' else 1
+                quiero = 0 if lado_ap in ('fav', 'marca') else 1
                 comp = [o for o in mk['ops'] if tau + a <= o[0] <= tau + b and o[1] == quiero and 0.05 <= o[2] <= 0.95]
                 if not comp: continue
                 p = comp[0][2]
-                gana = fin[fav] > 0.5 if lado_ap == 'fav' else fin[dog] < 0.5
+                gana = fin[fav] > 0.5 if lado_ap == 'fav' else fin[dog] < 0.5 if lado_ap == 'doble' else fin[dog] > 0.5
                 for u in UMB:
                     if pre[dog] > u: continue
                     var = f'previa≤{u:.2f} min {banda[0]}-{banda[1]} +{a}-{b} {lado_ap}'
@@ -112,6 +112,9 @@ for linea in gzip.open(OPS, 'rt'):
                     c = coste(p); c0 = coste(p, 0)
                     BETS.append((e['inicio'], var, (1 - c) / c if gana else -1.0, p, (1 - c0) / c0 if gana else -1.0, pre[dog], mi))
 P('Control:', dict(chk))
+for lado_ap in ('fav', 'doble', 'marca'):
+    bb = [b for b in BETS if b[1].startswith('previa≤0.35') and b[1].endswith(lado_ap) and '+1-3' in b[1]]
+    if bb: P(f'Calibración {lado_ap}: precio medio {st.mean(b[3] for b in bb):.3f} · acierto {st.mean(1 if b[2] > 0 else 0 for b in bb):.3f} (n {len(bb)})')
 if not BETS: P('sin apuestas'); open(OUT, 'w').write('\n'.join(LOG)); sys.exit()
 tt = sorted(set(b[0] for b in BETS)); n = len(tt); c1, c2 = tt[n // 2], tt[3 * n // 4]
 import time as _t
@@ -141,7 +144,7 @@ for var in sorted(por):
     P(f'  {var:34s} p medio {st.mean(d["p"]):.2f} | ENTRENO n {e["n"]:4d} ROI {e["roi"]:+6.1f} z {e["z"]:+5.2f} | ELEGIR n {l["n"]:4d} ROI {l["roi"]:+6.1f} z {l["z"]:+5.2f}'
       f' | CIEGO n {c["n"]:4d} ROI {c["roi"]:+6.1f} z {c["z"]:+5.2f} (sin el céntimo {stats(d["C0"])["roi"]:+6.1f})' + ('  ← pasa' if pasa else '') + ('  ** APRUEBA' if ap else ''))
 # referencia global: todas las compras al favorito tras gol del no favorito, sin cortes
-for lado_ap in ('fav', 'doble'):
+for lado_ap in ('fav', 'doble', 'marca'):
     xs = [b[2] for b in BETS if b[1].startswith('previa≤0.35') and b[1].endswith(lado_ap) and '+1-3' in b[1]]
     s = stats(xs); P(f'Global (previa ≤0,35, +1-3, {lado_ap}, todos los minutos y fechas): n {s["n"]} ROI {s["roi"]:+.1f} z {s["z"]:+.2f}')
 NV = len(por)
