@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 23:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 23:32 UTC.
 
 ## Balance
 
@@ -19,11 +19,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-17 | directo_lab | Club Xelaju – CSD Municipal | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Benfica – Tondela | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Jablonec – Iberia 1999 | Menos de 1,5 goles del partido (iba 1-0, min 86) | 1,38 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Kauno Zalgiris – SC Freiburg | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | KAA Gent – SK Brann | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | FC Lugano – Sint-Truidense | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Ajax Amsterdam – Getafe | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Jablonec – Iberia 1999 | Menos de 1,5 goles del partido (iba 1-0, min 86) | 1,38 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-17 | directo_lab | Kauno Zalgiris – SC Freiburg | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ❌ 0-3 | 0,00 € |
+| 2026-12-17 | directo_lab | KAA Gent – SK Brann | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-17 | directo_lab | FC Lugano – Sint-Truidense | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-17 | directo_lab | Ajax Amsterdam – Getafe | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-17 | directo_lab | Lugano – St.Truiden | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Atalanta – Mjaellby | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Panathinaikos – Brighton & Hove Albion | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
