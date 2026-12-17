@@ -1,0 +1,38 @@
+name: Mercados nicho (WNBA, KBO, NPB, Polymarket nicho, tiempo en estadios)
+# Descarga ESPN WNBA (líneas apertura/cierre), resultados oficiales KBO/NPB, Open-Meteo por estadio y operaciones reales
+# (tomador) de Polymarket. Deja los datos en la rama mercados-nicho-datos. Un solo job; las partes van en serie.
+on:
+  workflow_dispatch:
+    inputs:
+      partes:
+        description: 'partes separadas por espacios'
+        default: 'sondeo kbo npb wnba meteo poly'
+permissions:
+  contents: write
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mercados_nicho
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bajar datos previos (si existen)
+        run: |
+          git clone -q --depth 1 -b mercados-nicho-datos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" salida || mkdir -p salida
+          rm -rf salida/.git
+      - name: Descargas
+        timeout-minutes: 280
+        run: |
+          for p in ${{ github.event.inputs.partes }}; do
+            echo "=== $p"; timeout 100m python3 -I scripts/comite/mercados_nicho/descarga.py $p salida 2>&1 | tee -a salida/log_$p.txt || true
+          done
+      - if: always()
+        run: |
+          cd salida
+          git init -q -b mercados-nicho-datos && git add -A
+          git -c user.name='github-actions' -c user.email='github-actions@users.noreply.github.com' commit -qm "datos mercados nicho ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:mercados-nicho-datos
