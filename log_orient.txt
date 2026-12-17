@@ -1,0 +1,2 @@
+[   0.6 min] ATL97 None
+[   1.2 min] BAL00 {'tags': {'access': 'private', 'leisure': 'pitch', 'lit': 'yes', 'sport': 'american_football', 'surface': 'grass'}, 'largo': 118, 'ancho': 63, 'rumbo': 104.4, 'dist': 12}
