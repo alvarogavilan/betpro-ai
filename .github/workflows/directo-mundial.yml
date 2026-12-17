@@ -48,13 +48,20 @@ jobs:
           D=scripts/comite/directo_mundial
           case "$MODO" in
             futbol) MINUTOS=320 python3 -u $D/descarga_futbol.py $D/ids_gol_sorpresa.txt futbol_ops.jsonl.gz ;;
-            tenis) MINUTOS=320 python3 -u $D/descarga_tenis.py tenis_ops.jsonl.gz 2024-01-01 ;;
-            sondeo|sackmann)
-              [ "$MODO" = sondeo ] && SOLO_SONDEO=1 python3 -u $D/descarga_tenis.py /dev/null 2024-01-01
-              for r in tennis_atp tennis_wta; do git clone -q --depth 1 https://github.com/JeffSackmann/$r.git "s/$r" || echo "FALLO $r"; done
-              mkdir -p sk && cp s/tennis_atp/atp_matches_20*.csv s/tennis_wta/wta_matches_20*.csv sk/ 2>/dev/null; ls sk | tail -5
-              zip -qr9 sackmann_partidos.zip sk ;;
+            tenis) MINUTOS=300 python3 -u $D/descarga_tenis.py tenis_ops.jsonl.gz 2024-01-01 ;;
+            sondeo) SOLO_SONDEO=1 python3 -u $D/descarga_tenis.py /dev/null 2024-01-01 ;;
           esac
+          if [ "$MODO" != futbol ]; then
+              mkdir -p sk
+              for y in $(seq 2005 2026); do for t in atp wta; do
+                curl -sfL -m 120 -o sk/${t}_matches_$y.csv https://raw.githubusercontent.com/JeffSackmann/tennis_$t/master/${t}_matches_$y.csv || rm -f sk/${t}_matches_$y.csv
+              done; done
+              for y in $(seq 2005 2026); do for v in "$y/$y.xlsx" "${y}w/$y.xlsx"; do
+                curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "sk/td_$(echo $v | tr / _)" "http://www.tennis-data.co.uk/$v" || rm -f "sk/td_$(echo $v | tr / _)"
+              done; done
+              ls -la sk
+              zip -qr9 sackmann_partidos.zip sk
+          fi
           ls -la
       - name: Subir
         if: always()
