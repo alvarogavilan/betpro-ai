@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 06:44 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 10:42 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-17 | directo_lab | PSM Makassar – Garudayaksa FC | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | PSM Makassar – Garudayaksa FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | CD Marathon – CD Olimpia | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-17 | directo_lab | CD Marathon – CD Olimpia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | Atlético Bucaramanga – Independiente Santa Fe | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ❌ 1-3 | 0,00 € |
