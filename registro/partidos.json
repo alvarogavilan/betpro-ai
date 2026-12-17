@@ -1212,5 +1212,33 @@
 "wind":15.2,
 "gust":22.4,
 "lluvia":0.4
+},
+"NCAAF:401874406":{
+"id":"NCAAF:401874406",
+"liga":"NCAAF",
+"ko":1797622200.0,
+"home":"ALA",
+"away":"CIN",
+"hn":[
+"Alabama",
+"Alabama Crimson Tide",
+"Alabama",
+"Crimson Tide"
+],
+"an":[
+"Cincinnati",
+"Cincinnati Bearcats",
+"Cincinnati",
+"Bearcats"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Tampa",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
