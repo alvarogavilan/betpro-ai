@@ -1,22 +1,24 @@
-premiership 2010 partidos 130
-premiership 2011 partidos 273
-premiership 2012 partidos 412
-premiership 2013 partidos 541
-premiership 2014 partidos 676
-premiership 2015 partidos 787
-premiership 2016 partidos 948
-premiership 2017 partidos 1087
-premiership 2018 partidos 1221
-premiership 2019 partidos 1335
-premiership 2020 partidos 1450
-premiership 2021 partidos 1618
-premiership 2022 partidos 1775
-premiership 2023 partidos 1879
-premiership 2024 partidos 1967
-premiership 2025 partidos 2055
-premiership 2026 partidos 2148
-Traceback (most recent call last):
-  File "/home/runner/work/betpro-ai/betpro-ai/code/scripts/comite/viento_cfl_rugby/descarga.py", line 179, in <module>
-    print(lg, 'TOTAL partidos', len(mias), 'con línea de total', sum(1 for f in mias if f['total_linea'] != ''), flush=True)
-                                    ^^^^
-NameError: name 'mias' is not defined. Did you mean: 'filas'?
+premiership TOTAL partidos 2138 con línea de total 0
+top14 TOTAL partidos 3119 con línea de total 0
+urc TOTAL partidos 2305 con línea de total 0
+seis_naciones TOTAL partidos 255 con línea de total 0
+champions_cup TOTAL partidos 1123 con línea de total 0
+cfl espn 2021 70
+cfl espn 2022 156
+ERR https://www.thesportsdb.com/api/v1/json/3/search_all_leagues.php?c=Canada&s=American%20Football
+ERR https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=4405
+thesportsdb liga CFL None
+cfl TOTAL 156 con línea 120
+partidos Counter({'top14': 3119, 'urc': 2305, 'premiership': 2138, 'champions_cup': 1123, 'seis_naciones': 255, 'cfl': 156})
+geo Clermont-Ferrand France 212 -> (45.77969, 3.08682, 0)
+geo Montpellier France 210 -> (43.61093, 3.87635, 0)
+geo Castres France 210 -> (43.60527, 2.24088, 0)
+geo Belfast Ireland 206 -> None
+geo Paris France 202 -> (48.85341, 2.3488, 0)
+geo Toulon France 201 -> (43.12442, 5.92836, 0)
+geo Llanelli Wales 197 -> (51.68195, -4.16191, 0)
+geo Treviso Italy 188 -> (45.66673, 12.2416, 0)
+geo Bordeaux France 183 -> (44.84124, -0.58046, 0)
+geo Dublin Ireland 177 -> (53.33306, -6.24889, 0)
+geo La Rochelle France 176 -> (46.16308, -1.15222, 0)
+geo Cardiff Wales 170 -> (51.48, -3.18, 0)
