@@ -1256,5 +1256,33 @@
 "wind":6.6,
 "gust":15.9,
 "lluvia":0.0
+},
+"NCAAF:401874295":{
+"id":"NCAAF:401874295",
+"liga":"NCAAF",
+"ko":1797642000.0,
+"home":"BYU",
+"away":"IU",
+"hn":[
+"BYU",
+"BYU Cougars",
+"BYU",
+"Cougars"
+],
+"an":[
+"Indiana",
+"Indiana Hoosiers",
+"Indiana",
+"Hoosiers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Provo",
+"estado":"UT",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
