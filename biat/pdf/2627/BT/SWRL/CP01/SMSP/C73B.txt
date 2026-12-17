@@ -1,0 +1,151 @@
+                                               LAVITA IBU WORLD CUP BIATHLON
+                                               KONTIOLAHTI
+                                               23 - 29 NOV 2026
+
+                                                            MEN'S 10km SPRINT
+                             BIATHLON STADIUM KONTIOLAHTI \ SUN 29 NOV 2026 \ START TIME: 14:00 \ END TIME: 15:21
+                                                                   RESULTS
+   Rank Bib Name                                   Nat                 P      S                 T      Result       Behind    WC       NC
+
+      1 52 PERROT Eric                             FRA                 0      0                 0     23:15.6           0.0   90      160
+      2 56 WRIGHT Campbell                         USA                 0      1                 1     23:42.4        +26.8    75      154
+      3 54 SAMUELSSON Sebastian                    SWE                 0      0                 0     23:45.2        +29.6    65      148
+      4 38 NAWRATH Philipp                         GER                 0      0                 0     23:47.0        +31.4    55      143
+      5 22 STRELOW Justus                          GER                 0      0                 0     23:50.4        +34.8    50      140
+      6 58 BOTN Johan-Olav Smoerdal                NOR                 0      2                 2     23:51.5        +35.9    45      138
+      7 62 PATUREL Gaetan                          FRA                 0      0                 0     23:52.0        +36.4    41      136
+      8 40 ULDAL Martin                            NOR                 0      1                 1     24:02.1        +46.5    37      134
+      9 36 HORNIG Vitezslav                        CZE                 0      0                 0     24:03.4        +47.8    34      132
+     10 66 LANGER Thierry                          BEL                 0      0                 0     24:07.1        +51.5    31      131
+     11 42 CHRISTIANSEN Vetle Sjaastad             NOR                 0      2                 2     24:12.5        +56.9    30      130
+     12 30 HORN Philipp                            GER                 0      1                 1     24:15.6       +1:00.0   29      129
+     13 101 STROEMSHEIM Endre                      NOR                 0      1                 1     24:20.1       +1:04.5   28
+     14 48 GIACOMEL Tommaso                        ITA                 0      2                 2     24:24.0       +1:08.4   27      127
+     15 34 MANDZYN Vitalii                         UKR                 0      0                 0     24:26.0       +1:10.4   26      126
+     16 24 LOMBARDOT Oscar                         FRA                 1      0                 1     24:26.4       +1:10.8   25      125
+     17 31 CLAUDE Emilien                          FRA                 0      1                 1     24:28.3       +1:12.7   24
+     18 44 FILLON MAILLET Quentin                  FRA                 0      1                 1     24:28.5       +1:12.9   23
+     19 55 RASTORGUJEVS Andrejs                    LAT                 1      0                 1     24:32.3       +1:16.7   22      122
+     20 68 PIRCHER Christoph                       ITA                 1      0                 1     24:33.9       +1:18.3   21      121
+     21 29 PIDRUCHNYI Dmytro                       UKR                 0      0                 0     24:37.9       +1:22.3   20      120
+     22 51 BIRKENTALS Renars                       LAT                 0      1                 1     24:41.4       +1:25.8   19      119
+     23 9 FAK Jakov                                SLO                 0      0                 0     24:41.9       +1:26.3   18      118
+     24 73 ZENI Elia                               ITA                 0      1                 1     24:42.9       +1:27.3   17      117
+     25 7 HARTWEG Niklas                           SUI                 1      1                 2     24:44.8       +1:29.2   16      116
+     26 28 CLAUDE Fabien                           FRA                 0      2                 2     24:46.4       +1:30.8   15
+     27 71 MIKYSKA Tomas                           CZE                 0      1                 1     24:49.1       +1:33.5   14      114
+     28 16 KRCMAR Michal                           CZE                 1      1                 2     24:50.3       +1:34.7   13      113
+     29 47 INVENIUS Otto                           FIN                 0      1                 1     24:51.5       +1:35.9   12      112
+     30 3 SEIDL Elias                              GER                 1      0                 1     24:55.3       +1:39.7   11
+     31 65 ROMANIN Nicola                          ITA                 0      1                 1     24:55.7       +1:40.1   10
+     32 50 LAEGREID Sturla Holm                    NOR                 1      3                 4     24:57.5       +1:41.9    9
+     33 105 SLETTEMARK Sondre                      GRL                 0      1                 1     24:57.9       +1:42.3    8      108
+     34 67 GUNKA Jan                               POL                 0      3                 3     25:01.7       +1:46.1    7      107
+     35 41 KARLIK Mikulas                          CZE                 0      2                 2     25:02.5       +1:46.9    6
+     36 6 LINDKVIST-FLOETTEN Philip                SWE                 1      1                 2     25:05.5       +1:49.9    5      105
+     37 69 HEIKKINEN Arttu                         FIN                 2      0                 2     25:06.2       +1:50.6    4      104
+     38 37 TODEV Blagoy                            BUL                 1      0                 1     25:06.8       +1:51.2    3      103
+     39 64 BORGULA Jakub                           SVK                 1      1                 2     25:12.4       +1:56.8    2      102
+     40 18 STALDER Sebastian                       SUI                 0      2                 2     25:17.2       +2:01.6    1      101
+     41 46 DALE-SKJEVDAL Johannes                  NOR                 2      2                 4     25:17.5       +2:01.9
+     42 84 KASKEL Fabian                           GER                 1      0                 1     25:18.1       +2:02.5
+     43 15 BIONAZ Didier                           ITA                 1      2                 3     25:18.6       +2:03.0
+     44 63 KEHVA Mark-Markos                       EST                 1      2                 3     25:18.9       +2:03.3             97
+BTHM10KMSP------------FNL-000100-- C73B v1.0             REPORT CREATED SUN 29 NOV 2026 15:37                                      PAGE 1/3
+                                               LAVITA IBU WORLD CUP BIATHLON
+                                               KONTIOLAHTI
+                                               23 - 29 NOV 2026
+
+                                                            MEN'S 10km SPRINT
+                             BIATHLON STADIUM KONTIOLAHTI \ SUN 29 NOV 2026 \ START TIME: 14:00 \ END TIME: 15:21
+                                                                   RESULTS
+   Rank Bib Name                                   Nat                 P      S                 T      Result       Behind    WC       NC
+
+     45 20 NELIN Jesper                            SWE                 1      1                 2     25:19.0       +2:03.4             96
+     46 19 UNTERWEGER Dominic                      AUT                 1      1                 2     25:21.9       +2:06.3             95
+     47 45 MUEHLBACHER Fredrik                     AUT                 0      0                 0     25:22.0       +2:06.4             94
+     48 72 HIIDENSALO Olli                         FIN                 1      1                 2     25:23.2       +2:07.6             93
+     49 76 HASLINGER Lukas                         AUT                 0      1                 1     25:25.8       +2:10.2             92
+     50 5 STROLIA Vytautas                         LTU                 0      3                 3     25:26.7       +2:11.1             91
+     51 70 BORKOVSKYI Bogdan                       UKR                 0      1                 1     25:27.3       +2:11.7             90
+     52 14 LOZBERS Rihards                         LAT                 2      1                 3     25:27.5       +2:11.9             89
+     53 61 MUELLAUER Fabian                        AUT                 2      1                 3     25:27.7       +2:12.1
+     54 12 HARJULA Tuomas                          FIN                 1      1                 2     25:31.7       +2:16.1
+     55 11 BADACZ Konrad                           POL                 1      1                 2     25:35.1       +2:19.5             86
+     56 59 PLANKO Lovro                            SLO                 2      0                 2     25:35.8       +2:20.2             85
+     56 74 KLEMETTINEN Jimi                        FIN                 0      1                 1     25:35.8       +2:20.2
+     58 79 SIIMER Kristo                           EST                 0      3                 3     25:40.6       +2:25.0             83
+     59 21 GERMAIN Maxime                          USA                 1      1                 2     25:47.3       +2:31.7             82
+     60 81 LEJEUNE Valentin                        FRA                 0      2                 2     25:48.2       +2:32.6
+     61 27 MAGAZEEV Pavel                          MDA                 1      0                 1     25:49.6       +2:34.0             80
+     62 26 BRANDT Viktor                           SWE                 2      2                 4     25:54.4       +2:38.8
+     63 97 LAPSHIN Timofei                         KOR                 1      2                 3     25:56.8       +2:41.2             78
+     64 32 BURKHALTER Joscha                       SUI                 1      1                 2     25:57.2       +2:41.6             77
+     65 53 NORDGREN Melker                         SWE                 2      0                 2     25:57.5       +2:41.9
+     66 13 MARECEK Jonas                           CZE                 1      2                 3     26:00.5       +2:44.9
+     67 57 RIETHMUELLER Danilo                     GER                 2      1                 3     26:05.0       +2:49.4
+     68 96 ZASHEV Vasil                            BUL                 2      0                 2     26:06.8       +2:51.2             73
+     69 109 ERIKSSON Alfred                        SWE                 0      3                 3     26:07.1       +2:51.5
+     70 1 KIREYEV Vladislav                        KAZ                 0      2                 2     26:10.8       +2:55.2             71
+     71 23 ILIEV Vladimir                          BUL                 1      1                 2     26:13.9       +2:58.3             70
+     72 4 SHAMAEV Dmitrii                          ROU                 0      1                 1     26:16.1       +3:00.5             69
+     73 2 MATKO Martin                             SVK                 2      1                 3     26:16.3       +3:00.7             68
+     74 102 OMEJC Aljaz                            SLO                 0      0                 0     26:20.1       +3:04.5             67
+     75 10 CLAUDE Florent                          BEL                 2      0                 2     26:22.4       +3:06.8             66
+     76 94 PACAL James                             SUI                 0      2                 2     26:29.3       +3:13.7
+     77 35 ZAWOL Marcin                            POL                 1      3                 4     26:31.7       +3:16.1             64
+     78 95 KOCH Will                               USA                 0      2                 2     26:35.6       +3:20.0             63
+     79 60 HOFER Lukas                             ITA                 1      3                 4     26:36.0       +3:20.4
+     80 8 ZAHKNA Rene                              EST                 2      2                 4     26:36.1       +3:20.5             61
+     81 43 DYUSSENOV Asset                         KAZ                 0      2                 2     26:43.1       +3:27.5             59
+     82 92 FOMIN Maksim                            LTU                 3      1                 4     26:46.0       +3:30.4             57
+     83 87 BENSON Graham                           GBR                 0      3                 3     26:47.0       +3:31.4             55
+     84 86 CIGAK Nikita                            LTU                 2      2                 4     26:47.1       +3:31.5             53
+     85 100 PARMANTIER Sam                         BEL                 0      3                 3     26:48.7       +3:33.1             51
+     86 80 NASYKO Denys                            UKR                 0      3                 3     26:52.0       +3:36.4
+     87 107 TIISLAR Karl Rasmus                    EST                 1      2                 3     26:53.8       +3:38.2
+     88 90 FLEMING Jasper                          CAN                 1      1                 2     27:03.7       +3:48.1             45
+BTHM10KMSP------------FNL-000100-- C73B v1.0             REPORT CREATED SUN 29 NOV 2026 15:37                                      PAGE 2/3
+                                                       LAVITA IBU WORLD CUP BIATHLON
+                                                   KONTIOLAHTI
+                                                  23 - 29 NOV 2026
+
+                                                                  MEN'S 10km SPRINT
+                             BIATHLON STADIUM KONTIOLAHTI \ SUN 29 NOV 2026 \ START TIME: 14:00 \ END TIME: 15:21
+                                                                         RESULTS
+   Rank Bib Name                                         Nat                 P       S                T    Result            Behind   WC       NC
+
+     89 83 PATRIJUKS Aleksandrs                          LAT                 1       1                2   27:04.4           +3:48.8
+     89 108 OJIMA Kiyomasa                               JPN                 1       2                3   27:04.4           +3:48.8             43
+     91 77 DOVZAN Miha                                   SLO                 0       3                3   27:07.1           +3:51.5
+     92 25 CRNKOVIC Kresimir                             CRO                 0       4                4   27:07.7           +3:52.1             37
+     93 33 CERVENKA Vaclav                               USA                 2       3                5   27:14.0           +3:58.4
+     94 91 MUKHIN Alexandr                               KAZ                 2       2                4   27:14.1           +3:58.5             33
+     95 17 JEFFERIES Jacques                             GBR                 3       2                5   27:18.8           +4:03.2             31
+     96 39 COLTEA George                                 ROU                 3       1                4   27:23.4           +4:07.8             29
+     97 82 ADAMOV Simon                                  SVK                 4       1                5   27:43.6           +4:28.0             27
+     98 88 CHOI Dujin                                    KOR                 1       1                2   27:56.3           +4:40.7             25
+     99 99 JOHNSTON Gavin                                CAN                 0       0                0   28:00.5           +4:44.9             23
+    100 89 DZHORGOV Georgi                               BUL                 3       1                4   28:10.6           +4:55.0
+    101 78 PUCHIANU Cornel                               ROU                 3       2                5   28:18.4           +5:02.8             19
+    102 104 YAMAMOTO Masaharu                            JPN                 3       2                5   28:19.9           +5:04.3             17
+    103 103 URS Horia                                    ROU                 2       0                2   28:33.1           +5:17.5
+    104 106 GROSELJ SIMIC Ruj                            SLO                 3       3                6   28:36.9           +5:21.3
+    105 93 SCHIELLERUP Rasmus                            DEN                 1       3                4   28:46.8           +5:31.2             11
+    106 98 STRUM Matthew                                 CAN                 3       0                3   28:50.0           +5:34.4              9
+
+
+
+DID NOT START
+          49 FINELLO Jeremy                              SUI
+          75 BONACCI Vincent                             USA
+          85 GALICA Grzegorz                             POL
+
+
+
+
+LEGEND
+NC Nations Cup                           P     Prone                             S       Standing           T       Total penalties
+WC World Cup
+BTHM10KMSP------------FNL-000100-- C73B v1.0                   REPORT CREATED SUN 29 NOV 2026 15:37                                        PAGE 3/3
+
