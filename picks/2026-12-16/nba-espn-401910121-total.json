@@ -7,7 +7,7 @@
  "seleccion": "Más de 217,5 puntos",
  "cuota": 1.87,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "home": "Orlando Magic",
   "away": "Cleveland Cavaliers",
@@ -15,5 +15,9 @@
   "lado": "OVER",
   "linea": 217.5
  },
- "papel": true
+ "papel": true,
+ "marcador": "112-130",
+ "detalle": "242 puntos",
+ "liquidado": "2026-12-17T02:34:18.877Z",
+ "avisado": "2026-12-17T02:34:18.877Z"
 }
