@@ -1,7 +1,7 @@
 name: Polymarket ganadores (operaciones con cartera, deportes)
 on:
-  schedule:
-    - cron: '17 9 * * *'
+  # Sin cron: lo lanza la rutina de las 10:50 solo si no hay otra ejecución activa
+  # (un segundo pendiente en el mismo grupo cancela al que espera y rompe la cadena).
   workflow_dispatch:
     inputs:
       modo:
