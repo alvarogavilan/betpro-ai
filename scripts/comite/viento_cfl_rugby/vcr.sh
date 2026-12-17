@@ -3,6 +3,7 @@
 D=$(cd "$(dirname "$0")" && pwd); ORD=$1; OUT=$2; EXTRA=$3
 case "$ORD" in
   sondeo)   python3 -I "$D/sondeo.py" "$OUT/sondeo" ;;
+  sondeo2)  python3 -I "$D/sondeo2.py" "$OUT/sondeo2" ;;
   descarga) python3 -I "$D/descarga.py" "$OUT" "$EXTRA" ;;
   analisis) python3 -I "$D/analisis.py" "$OUT" "$EXTRA" ;;
   registro) python3 -I "$D/registro.py" "$OUT" "$EXTRA" ;;
