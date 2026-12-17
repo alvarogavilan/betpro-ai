@@ -35,7 +35,8 @@ class Ritmo:
         if t > ahora: time.sleep(t - ahora)
 
 
-RITMO = Ritmo(18)
+import os
+RITMO = Ritmo(float(os.environ.get('RPS', '18')))
 
 
 def http(url, n=6, ritmo=True):

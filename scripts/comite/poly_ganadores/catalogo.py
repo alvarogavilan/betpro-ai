@@ -78,7 +78,8 @@ def barrer(base):
 
 
 eventos = {}
-lote, pag = barrer(f'{G}/events/keyset?tag_id=1&closed=true&limit=100')
+FILTRO = f"&end_date_min={os.environ['FIN_DESDE']}T00:00:00Z" if os.environ.get('FIN_DESDE') else ''
+lote, pag = barrer(f'{G}/events/keyset?tag_id=1&closed=true&limit=100{FILTRO}')
 for e in lote: eventos[e['ev']] = e
 print(f'tag Sports: {len(lote)} eventos desde {sys.argv[2] if len(sys.argv) > 2 else "2024-01-01"} · {pag} páginas · {time.time()-T0:.0f}s', flush=True)
 sports = http(f'{G}/sports', ritmo=False) or []
@@ -86,7 +87,7 @@ series = sorted({x.strip() for sp in sports for x in str(sp.get('series') or '')
 print('series en /sports:', len(series), flush=True)
 nuevas = collections.Counter()
 with cf.ThreadPoolExecutor(8) as ex:
-    for s, (lote, pag) in zip(series, ex.map(lambda s: barrer(f'{G}/events/keyset?series_id={s}&closed=true&limit=100'), series)):
+    for s, (lote, pag) in zip(series, ex.map(lambda s: barrer(f'{G}/events/keyset?series_id={s}&closed=true&limit=100{FILTRO}'), series)):
         for e in lote:
             if e['ev'] not in eventos: eventos[e['ev']] = e; nuevas[e['dep']] += 1
 print('eventos añadidos por las series (no tenían la etiqueta Sports):', dict(nuevas), '·', f'{time.time()-T0:.0f}s', flush=True)
