@@ -32,7 +32,7 @@ jobs:
             echo "=== $M"
             timeout 15000 python3 -I scripts/comite/arbitros_todos/descarga.py "$M" d || echo "fallo $M"
             if [ "$M" = fd ] && [ -d d/fd ]; then (cd d && zip -qr ../arb__fd.zip fd) && gh release upload biblioteca-datos arb__fd.zip -R "${{ github.repository }}" --clobber && echo "subido fd"; fi
-            for f in nhl_arbitros.jsonl.gz nhl_espn_cuotas.jsonl.gz; do
+            for f in nhl_arbitros.jsonl.gz nhl_espn_cuotas.jsonl.gz nhl_espn_cuotas2.jsonl.gz; do
               if [ -s d/$f ] && [ "$M" != prueba ]; then cp d/$f arb__$f && gh release upload biblioteca-datos arb__$f -R "${{ github.repository }}" --clobber && echo "subido $f" && rm d/$f; fi
             done
           done

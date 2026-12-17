@@ -153,6 +153,9 @@ def nhl_espn(a=dt.date(2022, 10, 1), b=dt.date(2025, 8, 1), lim_dias=None):
 if MODO == 'fd': fd()
 elif MODO == 'nhl': nhl()
 elif MODO == 'nhl_espn': nhl_espn()
+elif MODO == 'nhl_espn_reciente':
+    nhl_espn(dt.date(2025, 8, 2), dt.date.today())
+    os.rename(os.path.join(OUT, 'nhl_espn_cuotas.jsonl.gz'), os.path.join(OUT, 'nhl_espn_cuotas2.jsonl.gz'))
 elif MODO == 'prueba':
     fd(['2324'])
     nhl(dt.date(2008, 1, 5), dt.date(2008, 1, 20), lim=5)
