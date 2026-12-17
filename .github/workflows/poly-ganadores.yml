@@ -92,7 +92,7 @@ jobs:
         run: python scripts/comite/poly_ganadores/papel.py datos/ganadores.json datos/catalogo.jsonl.gz out || true
       - name: Análisis (posiciones → ganadores → copiar)
         if: ${{ env.MODO == 'analisis' }}
-        run: bash scripts/comite/poly_ganadores/analisis.sh
+        run: pip install -q numpy && bash scripts/comite/poly_ganadores/analisis.sh
       - uses: actions/upload-artifact@v4
         if: ${{ always() && env.MODO == 'analisis' }}
         with:
