@@ -1,0 +1,40 @@
+name: MLB nubes, jet lag y crepúsculo — datos (top 10 mundial 5-7)
+# Descarga nubosidad (Open-Meteo previsto 2022-26 y ERA5 2010-21, NASA POWER) y ponches por partido (StatsAPI)
+# para scripts/comite/mlb_nfl_mundial. Guarda en la rama de datos mlb-nfl-mundial-datos. Solo datos (ninguna apuesta).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      PRESUPUESTO_MIN: '320'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mlb_nfl_mundial
+      - uses: actions/checkout@v4
+        with:
+          ref: mlb-fisico-datos
+          path: cal
+          sparse-checkout: |
+            partidos.jsonl.gz
+            estadios.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p e && python3 -I scripts/comite/mlb_nfl_mundial/datos_nubes.py cal e 2>&1 | tee e/log_nubes.txt || true
+      - name: Subir a la rama mlb-nfl-mundial-datos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la e
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin mlb-nfl-mundial-datos; then git checkout -q -b mlb-nfl-mundial-datos FETCH_HEAD; else git checkout -q --orphan mlb-nfl-mundial-datos; fi
+          cp -r ../e/* . && git add -A && git commit -qm "datos mlb nubes ${{ github.run_id }}" && git push -q origin HEAD:mlb-nfl-mundial-datos && echo subido
