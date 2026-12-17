@@ -1,0 +1,64 @@
+name: Directo mundial (2.ª mitad, gol sorpresa, tenis Polymarket)
+
+# Descargas del comité «directo mundial» (scripts/comite/directo_mundial). Un modo por ejecución (los runners van cargados).
+#  futbol  : operaciones reales de Polymarket (ganador/empate) de los partidos con gol del no favorito (ids_gol_sorpresa.txt)
+#  tenis   : todos los partidos de tenis de Polymarket desde 2024 con todos sus mercados y operaciones reales
+#  sondeo  : solo el listado y los tipos de mercado de tenis (rápido)
+#  sackmann: partidos ATP/WTA de Sackmann (para la velocidad de pista)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'futbol | tenis | sondeo | sackmann'
+        required: true
+        default: 'sondeo'
+      rama:
+        description: 'Rama con los scripts'
+        required: false
+        default: 'claude/directo-mundial'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: directo-mundial
+  cancel-in-progress: false
+
+env:
+  REL: directo-mundial
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rama }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Release
+        run: gh release view "$REL" -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$REL" -R "${{ github.repository }}" -t "Directo mundial" -n "Datos del comité directo mundial" --latest=false
+      - name: Descarga
+        env:
+          MODO: ${{ inputs.modo }}
+        run: |
+          D=scripts/comite/directo_mundial
+          case "$MODO" in
+            futbol) MINUTOS=320 python3 -u $D/descarga_futbol.py $D/ids_gol_sorpresa.txt futbol_ops.jsonl.gz ;;
+            tenis) MINUTOS=320 python3 -u $D/descarga_tenis.py tenis_ops.jsonl.gz 2024-01-01 ;;
+            sondeo|sackmann)
+              [ "$MODO" = sondeo ] && SOLO_SONDEO=1 python3 -u $D/descarga_tenis.py /dev/null 2024-01-01
+              for r in tennis_atp tennis_wta; do git clone -q --depth 1 https://github.com/JeffSackmann/$r.git "s/$r" || echo "FALLO $r"; done
+              mkdir -p sk && cp s/tennis_atp/atp_matches_20*.csv s/tennis_wta/wta_matches_20*.csv sk/ 2>/dev/null; ls sk | tail -5
+              zip -qr9 sackmann_partidos.zip sk ;;
+          esac
+          ls -la
+      - name: Subir
+        if: always()
+        run: |
+          for f in futbol_ops.jsonl.gz tenis_ops.jsonl.gz sackmann_partidos.zip; do
+            [ -s "$f" ] && gh release upload "$REL" "$f" -R "${{ github.repository }}" --clobber || true
+          done
