@@ -13,7 +13,7 @@ BL = 'https://ibu.blob.core.windows.net/docs/'
 T0 = float(os.environ.get('INV_T0') or time.time()); LIMITE = 320 * 60
 RAZAS = ['SMSP', 'SWSP', 'SMIN', 'SWIN', 'SMSI', 'SWSI']
 SEDES = {  # campo de tiro (lat, lon); el resto se geocodifica con Open-Meteo
-    'OSTERSUND': (63.168, 14.660), 'HOCHFILZEN': (47.465, 12.627), 'ANNECY': (45.940, 6.430), 'GRAND BORNAND': (45.940, 6.430),
+    'OSTERSUND': (63.168, 14.660), 'OESTERSUND': (63.168, 14.660), 'HOCHFILZEN': (47.465, 12.627), 'ANNECY': (45.940, 6.430), 'GRAND BORNAND': (45.940, 6.430),
     'OBERHOF': (50.705, 10.733), 'RUHPOLDING': (47.737, 12.668), 'ANTHOLZ': (46.880, 12.168), 'ANTERSELVA': (46.880, 12.168),
     'NOVE MESTO': (49.560, 16.080), 'OSLO': (59.963, 10.667), 'HOLMENKOLLEN': (59.963, 10.667), 'KONTIOLAHTI': (62.706, 29.832),
     'POKLJUKA': (46.335, 14.025), 'LENZERHEIDE': (46.733, 9.548), 'SOLDIER HOLLOW': (40.483, -111.508), 'SALT LAKE': (40.483, -111.508),
@@ -46,12 +46,23 @@ def doc(ruta, codigo):
     return None
 
 
+def cabecera(t):
+    """fecha (ISO), hora de salida y hora de fin (local), en los dos formatos de PDF (2020-23 y 2023+)."""
+    c = '\n'.join(t.splitlines()[:14])
+    m = re.search(r'\b(?:MON|TUE|WED|THU|FRI|SAT|SUN) (\d{1,2} [A-Z]{3} \d{4})', c)
+    h = re.search(r'START TIME:\s*(\d{1,2}:\d{2})', c); e = re.search(r'END TIME:\s*(\d{1,2}:\d{2})', c)
+    if not (m and h):
+        return None, None, None
+    return datetime.strptime(m.group(1).title(), '%d %b %Y').date().isoformat(), h.group(1), e.group(1) if e else None
+
+
+def fecha(t):
+    return cabecera(t)[:2]
+
+
 def sede(t, cache):
-    lin = [l.strip() for l in t.splitlines() if l.strip()][:6]
-    lugar = lin[1] if len(lin) > 1 else ''
-    m = re.search(r'\n\s*([^\n\\]+?)\s*\\\s*\w{3} (\d{1,2} \w{3} \d{4})\s*\\\s*START TIME:\s*(\d{1,2}:\d{2})', t)
-    cab = m.group(1) if m else ''
-    clave = (lugar + ' | ' + cab).upper()
+    lin = [l.strip() for l in t.splitlines()[:14] if l.strip()]
+    clave = ' | '.join(lin[:5]).upper()
     if clave in cache:
         return cache[clave]
     u = clave.replace('Ö', 'O').replace('Ä', 'A').replace('Å', 'A').replace('Ø', 'O').replace('-', ' ')
@@ -59,7 +70,8 @@ def sede(t, cache):
         if k in u:
             cache[clave] = {'lat': v[0], 'lon': v[1], 'src': 'tabla', 'k': k}; return cache[clave]
     res = None
-    for q in [lugar.split('-')[0].split('/')[0].title().strip(), cab.title()]:
+    lugar = lin[1] if len(lin) > 1 else ''
+    for q in [lugar.split('-')[0].split('/')[0].title().strip()]:
         d = js('https://geocoding-api.open-meteo.com/v1/search?' + urllib.parse.urlencode({'name': q, 'count': 5})) or {}
         c = d.get('results') or []
         if c:
@@ -67,13 +79,6 @@ def sede(t, cache):
             break
     cache[clave] = res
     return res
-
-
-def fecha(t):
-    m = re.search(r'\\\s*\w{3} (\d{1,2} \w{3} \d{4})\s*\\\s*START TIME:\s*(\d{1,2}:\d{2})', t)
-    if not m:
-        return None, None
-    return datetime.strptime(m.group(1).title(), '%d %b %Y').date().isoformat(), m.group(2)
 
 
 def asegurar_meteo(d, t, cache):

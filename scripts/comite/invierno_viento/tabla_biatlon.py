@@ -7,6 +7,8 @@ med (viento medido por la IBU en el estadio: 30 min antes, salida, +30 min y fin
 """
 import os, re, sys, csv, json, gzip, glob
 from datetime import datetime, timedelta
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from biatlon import cabecera  # noqa
 
 FR = {'SP': (0.36, 0.70), 'IN': (0.21, 0.42, 0.62, 0.82), 'SI': (0.21, 0.42, 0.62, 0.82)}
 PEN = {'SP': 0, 'IN': 60, 'SI': 45}
@@ -67,10 +69,9 @@ def main(D, sal):
         t = open(f73).read()
         temporada, _, nivel, ev, raza = d.split(os.sep)[-5:]
         disc = raza[2:]
-        m = re.search(r'\\\s*\w{3} (\d{1,2} \w{3} \d{4})\s*\\\s*START TIME:\s*(\d{1,2}:\d{2})(?:\s*\\\s*END TIME:\s*(\d{1,2}:\d{2}))?', t)
-        if not m:
+        dia, hora, fin = cabecera(t)
+        if not dia:
             print('sin cabecera', d); continue
-        dia = datetime.strptime(m.group(1).title(), '%d %b %Y').date().isoformat(); hora = m.group(2); fin = m.group(3)
         t0 = datetime.fromisoformat(f'{dia}T{hora}')
         salida = {}
         if os.path.exists(os.path.join(d, 'C51A.txt')):
