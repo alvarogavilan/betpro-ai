@@ -1,0 +1,65 @@
+Filas biatleta-carrera: 17529 · carreras: 176 · biatletas: 1393
+Por nivel/disciplina: {('SIBU', 'SP'): 8997, ('SWRL', 'SP'): 8532}
+
+== 1) Efecto físico (dentro de la carrera, ajustado por el nivel del biatleta) ==
+pendiente por m/s · EE (conglomerado carrera) · z · n biatleta-carrera · carreras · DE del viento dentro de carrera
+  SP     era5_w  fallos     b=+0.1294 EE=0.1035 z=+1.25 n=15851 carreras=173 DEviento=0.10
+  SP     era5_w  percentil  b=+0.0382 EE=0.0444 z=+0.86 n=15851 carreras=173 DEviento=0.10
+  SP     era5_g  fallos     b=-0.0115 EE=0.0531 z=-0.22 n=15408 carreras=168 DEviento=0.21
+  SP     era5_g  percentil  b=-0.0153 EE=0.0209 z=-0.73 n=15408 carreras=168 DEviento=0.21
+  SP     hf_w    fallos     b=+0.0077 EE=0.1009 z=+0.08 n=12506 carreras=139 DEviento=0.13
+  SP     hf_w    percentil  b=+0.0504 EE=0.0348 z=+1.45 n=12506 carreras=139 DEviento=0.13
+  SP     hf_g    fallos     b=+0.0025 EE=0.0533 z=+0.05 n=12262 carreras=136 DEviento=0.22
+  SP     hf_g    percentil  b=-0.0292 EE=0.0238 z=-1.23 n=12262 carreras=136 DEviento=0.22
+  SP     pr1_w   fallos     b=-0.2083 EE=0.1441 z=-1.45 n=6886 carreras=74 DEviento=0.10
+  SP     pr1_w   percentil  b=-0.0964 EE=0.0621 z=-1.55 n=6886 carreras=74 DEviento=0.10
+  SP     pr1_g   fallos     b=-0.0971 EE=0.0584 z=-1.66 n=7095 carreras=76 DEviento=0.22
+  SP     pr1_g   percentil  b=-0.0300 EE=0.0295 z=-1.02 n=7095 carreras=76 DEviento=0.22
+  SP     med_w   fallos     b=+0.0027 EE=0.0346 z=+0.08 n=13617 carreras=150 DEviento=0.22
+  SP     med_w   percentil  b=+0.0135 EE=0.0150 z=+0.90 n=13617 carreras=150 DEviento=0.22
+
+  Entre carreras (contexto): fallos por cada 10 disparos frente al viento medio de la carrera (era5_g)
+  b=+0.045 fallos/10 disparos por m/s de racha · z=+6.76 · carreras=174 · media 2.15 fallos/10
+
+== 2) Regla de apuesta con la previsión (mitad de dorsales con más viento previsto) ==
+
+  Fuente pr1: carreras 78 (2024-02-01 → 2026-12-11); ENTRENO 39 · ELEGIR 19 · CIEGO 20 (desde 2026-02-06)
+  variante          | ENTRENO n, Δpct, z, pares, %calma gana | ELEGIR ... | CIEGO ...
+  pr1_w  ≥0.15 m/s |   8 -0.052 z-1.89  1816 42.6% |   3 -0.046 z-1.16  1051 43.0% |    —   
+  pr1_w  ≥0.30 m/s |   4 -0.040 z-1.27   978 45.0% |    —    |    —   
+  pr1_w  ≥0.60 m/s |    —    |    —    |    —   
+  pr1_g  ≥0.15 m/s |  18 -0.022 z-0.94  3940 46.8% |   8 -0.017 z-0.52  2596 47.3% |   4 -0.043 z-0.92   693 33.9%
+  pr1_g  ≥0.30 m/s |   8 -0.056 z-2.31  1803 43.2% |   3 -0.046 z-1.16  1051 43.0% |   4 -0.043 z-0.92   693 33.9%
+  pr1_g  ≥0.60 m/s |    —    |    —    |    —   
+  Elegida en ELEGIR: pr1_g ≥0.15 → CIEGO: carreras 4, la mitad ventosa queda -4.3 puntos de percentil peor, z -0.92; pares parejos 693, gana el de la mitad tranquila 33.9%
+
+  Fuente hf: carreras 140 (2022-01-07 → 2026-12-11); ENTRENO 70 · ELEGIR 35 · CIEGO 35 (desde 2025-12-06)
+  variante          | ENTRENO n, Δpct, z, pares, %calma gana | ELEGIR ... | CIEGO ...
+  hf_w   ≥0.15 m/s |  22 +0.026 z+1.20  4836 53.5% |   9 -0.033 z-0.86  2461 40.6% |  10 -0.011 z-0.41  2753 47.1%
+  hf_w   ≥0.30 m/s |   7 +0.016 z+0.35  1664 54.1% |    —    |    —   
+  hf_w   ≥0.60 m/s |    —    |    —    |    —   
+  hf_g   ≥0.15 m/s |  41 -0.002 z-0.12  9133 48.6% |  11 -0.029 z-1.01  3077 46.1% |  16 -0.037 z-1.50  4357 43.7%
+  hf_g   ≥0.30 m/s |  25 +0.001 z+0.03  5503 48.2% |  10 -0.048 z-2.01  2847 43.9% |   9 -0.028 z-0.84  2834 45.9%
+  hf_g   ≥0.60 m/s |   8 -0.008 z-0.19  1778 45.9% |   5 -0.058 z-2.14  1375 41.5% |    —   
+  Elegida en ELEGIR: hf_w ≥0.15 → CIEGO: carreras 10, la mitad ventosa queda -1.1 puntos de percentil peor, z -0.41; pares parejos 2753, gana el de la mitad tranquila 47.1%
+
+  Fuente era5: carreras 174 (2020-11-29 → 2026-12-11); ENTRENO 87 · ELEGIR 43 · CIEGO 44 (desde 2025-03-06)
+  variante          | ENTRENO n, Δpct, z, pares, %calma gana | ELEGIR ... | CIEGO ...
+  (referencia NO apostable: viento real/medido, solo para ver si la mitad ventosa pierde de verdad)
+  era5_w ≥0.15 m/s |  20 +0.007 z+0.27  5049 51.7% |  12 +0.014 z+0.45  2706 52.2% |  11 +0.039 z+1.20  2905 55.2%
+  era5_w ≥0.30 m/s |   8 +0.009 z+0.22  1724 54.8% |    —    |    —   
+  era5_w ≥0.60 m/s |    —    |    —    |    —   
+  era5_g ≥0.15 m/s |  42 -0.007 z-0.47 10682 49.0% |  27 +0.028 z+1.59  6098 55.9% |  29 -0.030 z-1.49  7937 43.5%
+  era5_g ≥0.30 m/s |  26 -0.016 z-0.80  6664 46.7% |   6 +0.066 z+1.69  1203 61.2% |  15 -0.015 z-0.56  3716 45.5%
+  era5_g ≥0.60 m/s |   5 -0.002 z-0.04  1425 51.6% |    —    |    —   
+  Elegida en ELEGIR: era5_g ≥0.3 → CIEGO: carreras 15, la mitad ventosa queda -1.5 puntos de percentil peor, z -0.56; pares parejos 3716, gana el de la mitad tranquila 45.5%
+
+  Fuente med: carreras 173 (2020-11-29 → 2026-12-11); ENTRENO 86 · ELEGIR 43 · CIEGO 44 (desde 2025-03-06)
+  variante          | ENTRENO n, Δpct, z, pares, %calma gana | ELEGIR ... | CIEGO ...
+  (referencia NO apostable: viento real/medido, solo para ver si la mitad ventosa pierde de verdad)
+  med_w  ≥0.15 m/s |  32 +0.006 z+0.31  7724 50.2% |  16 -0.014 z-0.64  3510 49.3% |  25 -0.007 z-0.36  6759 49.6%
+  med_w  ≥0.30 m/s |   9 +0.052 z+1.82  1912 58.3% |   3 -0.027 z-0.38   616 51.8% |   8 +0.019 z+0.68  2252 52.4%
+  med_w  ≥0.60 m/s |    —    |    —    |   4 +0.017 z+0.40  1034 51.4%
+  Elegida en ELEGIR: med_w ≥0.3 → CIEGO: carreras 8, la mitad ventosa queda +1.9 puntos de percentil peor, z +0.68; pares parejos 2252, gana el de la mitad tranquila 52.4%
+
+Variantes de regla probadas: 12 apostables (por azar, con z>1,65 a ciegas, se esperaría ~0.6).

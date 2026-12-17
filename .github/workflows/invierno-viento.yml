@@ -3,6 +3,8 @@ name: Invierno · viento en biatlón y saltos (histórico, comité y registro en
 # scripts/comite/invierno_viento/ · datos: rama invierno-viento-datos. El registro solo apunta en papel: no avisa ni apuesta.
 # orden: registro (por defecto) | sonda | biatlon | saltos | comite_* ; un solo job a la vez; rama: de dónde se toma el código (por defecto main).
 on:
+  schedule:
+    - cron: '23 */2 * * *'
   workflow_dispatch:
     inputs:
       orden:
