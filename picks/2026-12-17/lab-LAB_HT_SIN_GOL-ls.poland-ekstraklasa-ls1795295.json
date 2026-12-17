@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.poland-ekstraklasa-ls1795295",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-17T19:29:05.768Z",
+ "inicio": "2026-12-17T19:29:05.768Z",
+ "partido": "Wisla Plock – Lech Poznan",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.poland-ekstraklasa",
+  "evento": "ls1795295",
+  "dia": "2026-12-17",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
