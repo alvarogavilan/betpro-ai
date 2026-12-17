@@ -1,0 +1,46 @@
+name: Eliminatorias · datos ESPN
+# Estudio scripts/comite/eliminatorias (eliminatorias a doble partido, últimas jornadas, prórroga).
+# Solo descarga datos de la API pública de ESPN: no cambia nada del sistema.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'sondeo | descarga'
+        default: 'sondeo'
+      args:
+        description: 'Argumentos extra'
+        default: ''
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+concurrency:
+  group: eliminatorias
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/comite/eliminatorias
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sondeo
+        if: ${{ inputs.orden == 'sondeo' }}
+        env: { PYTHONUNBUFFERED: '1' }
+        run: python3 scripts/comite/eliminatorias/sondeo.py ${{ inputs.args }}
+      - name: Descarga
+        if: ${{ inputs.orden == 'descarga' }}
+        env: { PYTHONUNBUFFERED: '1' }
+        run: |
+          python3 scripts/comite/eliminatorias/descarga.py elim_espn.jsonl.gz ${{ inputs.args }}
+      - name: Subir
+        if: ${{ always() && inputs.orden == 'descarga' }}
+        run: |
+          ls -la elim_espn.jsonl.gz || exit 0
+          gh release view eliminatorias -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create eliminatorias -R "${{ github.repository }}" --title "Eliminatorias (datos)" --notes "Partidos y cuotas ESPN para scripts/comite/eliminatorias"
+          gh release upload eliminatorias elim_espn.jsonl.gz -R "${{ github.repository }}" --clobber
