@@ -7,6 +7,7 @@ import os, re, json, gzip, time, html, subprocess
 from datetime import datetime, timedelta
 from comun import crudo, meteo, js
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 T0 = float(os.environ.get('INV_T0') or time.time()); LIMITE = 320 * 60
 FIS = 'https://www.fis-ski.com/DB/general/'
@@ -30,8 +31,7 @@ def http_txt(u):
 
 
 def texto(b):
-    p = '/tmp/s.pdf'; open(p, 'wb').write(b)
-    return subprocess.run(['pdftotext', '-layout', p, '-'], capture_output=True, text=True).stdout
+    return subprocess.run(['pdftotext', '-layout', '-', '-'], input=b, capture_output=True).stdout.decode('utf8', 'ignore')
 
 
 def limpio(s):
@@ -50,6 +50,49 @@ def sede(lugar, cache):
     c = d.get('results') or []
     cache[lugar] = {'lat': c[0]['latitude'], 'lon': c[0]['longitude'], 'src': 'geo', 'nom': c[0].get('name')} if c else None
     return cache[lugar]
+
+
+def una(rid, eid, s, gen, B, cache, sonda):
+        dest = os.path.join(B, str(s), rid)
+        if os.path.exists(dest + '.json'):
+            return 0
+        h = http_txt(f'{FIS}results.html?sectorcode=JP&raceid={rid}')
+        i = h.find('event-header')
+        cab = limpio(h[i:i + 5000]) if i > 0 else ''
+        cab = cab.split('-->')[0]
+        tit = re.findall(r'<title>(.*?)</title>', h, re.S)
+        meta = {'raceid': rid, 'eventid': eid, 'temp': s, 'gen': gen, 'cab': cab, 'titulo': tit[0].strip() if tit else ''}
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        tipo = cab.lower()
+        if any(k in tipo for k in ('team', 'qualification', 'training', 'trial round', 'mixed')):
+            meta['omitida'] = 1; json.dump(meta, open(dest + '.json', 'w')); return 0
+        pdfs = re.findall(r'data-link="(https://[^"]+?\.pdf)"[^>]*?data-ga-download="([^"]*)"', h, re.S)
+        meta['pdfs'] = pdfs
+        res = [u for u, e in pdfs if re.fullmatch(r'\s*(official )?results\s*', e, re.I)]
+        res += [u for u, e in pdfs if re.search(r'results', e, re.I) and not re.search(r'training|trial|qualif|team', e, re.I) and u not in res]
+        t = ''
+        for u in res[:2]:
+            st, b = crudo(u, n=3, timeout=60)
+            if st == 200 and b[:4] == b'%PDF':
+                t = texto(b)
+                if 'm/s' in t or 'Wind' in t:
+                    break
+        if t:
+            open(dest + '.txt', 'w').write(t)
+        meta['con_pdf'] = int(bool(t))
+        m = re.search(r'(\w+ \d{1,2}, \d{4})', cab)
+        meta['dia'] = datetime.strptime(m.group(1), '%B %d, %Y').date().isoformat() if m else None
+        m = re.search(r'1st Run:[\s|]*(\d{1,2}:\d{2})', cab)
+        meta['hora'] = m.group(1) if m else None
+        lugar = next((x.strip() for x in cab.split('|') if re.search(r'\([A-Z]{3}\)', x)), '')
+        meta['lugar'] = lugar
+        g = sede(lugar, cache) if lugar else None
+        if g and meta['dia'] and os.environ.get('INV_METEO_SALTOS'):  # el comité de saltos usa el viento medido por la FIS
+            d1 = (datetime.fromisoformat(meta['dia']) + timedelta(days=1)).isoformat()[:10]
+            mm = meteo(g['lat'], g['lon'], meta['dia'], d1, tz='auto'); mm['geo'] = g
+            json.dump(mm, gzip.open(dest + '_meteo.json.gz', 'wt'))
+        json.dump(meta, open(dest + '.json', 'w'))
+        return 1
 
 
 def main(DIR, extra):
@@ -73,48 +116,9 @@ def main(DIR, extra):
                     break
                 det = http_txt(f'{FIS}event-details.html?sectorcode=JP&eventid={eid}&seasoncode={s}')
                 rids = list(dict.fromkeys(re.findall(r'raceid=(\d+)', det)))
-                for rid in rids:
-                    dest = os.path.join(B, str(s), rid)
-                    if os.path.exists(dest + '.json'):
-                        continue
-                    h = http_txt(f'{FIS}results.html?sectorcode=JP&raceid={rid}')
-                    i = h.find('event-header')
-                    cab = limpio(h[i:i + 5000]) if i > 0 else ''
-                    cab = cab.split('-->')[0]
-                    tit = re.findall(r'<title>(.*?)</title>', h, re.S)
-                    meta = {'raceid': rid, 'eventid': eid, 'temp': s, 'gen': gen, 'cab': cab, 'titulo': tit[0].strip() if tit else ''}
-                    os.makedirs(os.path.dirname(dest), exist_ok=True)
-                    tipo = cab.lower()
-                    if any(k in tipo for k in ('team', 'qualification', 'training', 'trial round', 'mixed')):
-                        meta['omitida'] = 1; json.dump(meta, open(dest + '.json', 'w')); continue
-                    pdfs = re.findall(r'data-link="(https://[^"]+?\.pdf)"[^>]*?data-ga-download="([^"]*)"', h, re.S)
-                    meta['pdfs'] = pdfs
-                    res = [u for u, e in pdfs if re.fullmatch(r'\s*(official )?results\s*', e, re.I)]
-                    res += [u for u, e in pdfs if re.search(r'results', e, re.I) and not re.search(r'training|trial|qualif|team', e, re.I) and u not in res]
-                    t = ''
-                    for u in res[:2]:
-                        st, b = crudo(u, n=3, timeout=60)
-                        if st == 200 and b[:4] == b'%PDF':
-                            t = texto(b)
-                            if 'm/s' in t or 'Wind' in t:
-                                break
-                    if t:
-                        open(dest + '.txt', 'w').write(t)
-                    meta['con_pdf'] = int(bool(t))
-                    m = re.search(r'(\w+ \d{1,2}, \d{4})', cab)
-                    meta['dia'] = datetime.strptime(m.group(1), '%B %d, %Y').date().isoformat() if m else None
-                    m = re.search(r'1st Run:[\s|]*(\d{1,2}:\d{2})', cab)
-                    meta['hora'] = m.group(1) if m else None
-                    lugar = next((x.strip() for x in cab.split('|') if re.search(r'\([A-Z]{3}\)', x)), '')
-                    meta['lugar'] = lugar
-                    g = sede(lugar, cache) if lugar else None
-                    if g and meta['dia']:
-                        d1 = (datetime.fromisoformat(meta['dia']) + timedelta(days=1)).isoformat()[:10]
-                        mm = meteo(g['lat'], g['lon'], meta['dia'], d1, tz='auto'); mm['geo'] = g
-                        json.dump(mm, gzip.open(dest + '_meteo.json.gz', 'wt'))
-                    json.dump(meta, open(dest + '.json', 'w'))
-                    n += 1
-                    if sonda:
-                        print(json.dumps(meta)[:3000]); print(t[:6000]); return
+                with ThreadPoolExecutor(6) as ex:
+                    n += sum(ex.map(lambda rid: una(rid, eid, s, gen, B, cache, sonda), rids if not sonda else rids[:4]))
+                if sonda and n:
+                    return
             json.dump(cache, open(geo_f, 'w'), indent=0)
             print(s, gen, 'pruebas nuevas acumuladas', n, flush=True)
