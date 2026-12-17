@@ -1,0 +1,172 @@
+                                                 IBU CUP BIATHLON
+                                                OBERTILLIACH
+                                               16 - 22 DEC 2024
+
+                                                               MEN 10km SPRINT
+                                   BIATHLON COMPETITION AREA OBERTILLIACH \ THU 19 DEC 2024 \ START TIME: 10:45
+                                                                 START LIST
+                                                                  Year of
+ Bib       Name                                          Nat                   Start Time Start Group P   S       T   Remarks
+                                                                  birth
+ 1         OHLSSON Oskar                                 SWE      1998           10:45:30     1
+ 2         ZENI Elia                                     ITA      2001           10:46:00
+ 3         REPNIK Matic                                  SLO      2001           10:46:30
+ 4         CERVENKA Vaclav                               USA      1999           10:47:00
+ 5         HASLINGER Lukas                               AUT      2003           10:47:30
+ 6         UDAM Mehis                                    EST      2004           10:48:00
+ 7         GARNIER Axel                                  FRA      2003           10:48:30
+ 8         PFUND Leonhard                                GER      2003           10:49:00
+ 9         LAITINEN Heikki                               FIN      1994           10:49:30
+ 10        MACKELS Marek                                 BEL      1999           10:50:00
+ 11        SLETTEMARK Sondre                             GRL      2004           10:50:30
+ 12        BOTN Johan-Olav                               NOR      1999           10:51:00
+ 13        LARSSON Jacob                                 SWE      2004           10:51:30
+ 14        CESNEK Damian                                 SVK      2001           10:52:00
+ 15        KREUZER Yannik                                SUI      1996           10:52:30
+ 16        REES Roman                                    GER      1993           10:53:00
+ 17        BETEMPS Nicolo'                               ITA      2003           10:53:30
+ 18        HEIKKINEN Arttu                               FIN      2004           10:54:00
+ 19        BAUER Kirill                                  KAZ      2000           10:54:30
+ 20        NASYKO Denys                                  UKR      1995           10:55:00
+ 21        FOMIN Maksim                                  LTU      2000           10:55:30
+ 22        SKORUSA Wojciech                              POL      1998           10:56:00
+ 23        PUCHIANU Cornel                               ROU      1989           10:56:30
+ 24        STVRTECKY Jakub                               CZE      1998           10:57:00
+ 25        LOMBARDOT Oscar                               FRA      2000           10:57:30
+ 26        ZOBEL David                                   GER      1996           10:58:00
+ 27        TACHIZAKI Mikito                              JPN      1988           10:58:30
+ 28        ENKHBAT Enkhsaikhan                           MGL      2002           10:59:00
+ 29        DALE-SKJEVDAL Johannes                        NOR      1997           10:59:30
+ 30        OBERHAUSER Magnus                             AUT      1998           11:00:00
+ 31        WEBB Marcus Bolin                             GBR      1995           11:00:30
+ 32        ULLMANN Felix                                 SUI      2003           11:01:00
+ 33        ROSBO Jacob Weel                              DEN      2000           11:01:30
+ 34        VASILEV Konstantin                            BUL      2003           11:02:00
+ 35        ANGELIS Apostolos                             GRE      1993           11:02:30
+ 36        FREY Isak                                     NOR      2003           11:03:00
+ 37        PATUREL Gaetan                                FRA      2003           11:03:30
+ 38        BROUTIER Remi                                 FRA      2000           11:04:00     2
+ 39        ABRAHAM Ludek                                 CZE      2002           11:04:30
+ 40        PAULSEN Vetle                                 NOR      2000           11:05:00
+ 41        ASPENES Sverre Dahlen                         NOR      1997           11:05:30
+ 42        NEVEROV Yaroslav                              EST      2005           11:06:00
+ 43        VACLAVIK Adam                                 CZE      1994           11:06:30
+ 44        AKIMOV Nikita                                 KAZ      2001           11:07:00
+ 45        ROMANIN Nicola                                ITA      1994           11:07:30
+ 46        LIENBACHER Oliver                             AUT      2002           11:08:00
+ 47        KLEMETTINEN Jimi                              FIN      2005           11:08:30
+
+BTHM10KMSP------------FNL-000100-- C51A v1.0           REPORT CREATED WED 18 DEC 2024 15:43                               PAGE 1/3
+                                                 IBU CUP BIATHLON
+                                                OBERTILLIACH
+                                               16 - 22 DEC 2024
+
+                                                               MEN 10km SPRINT
+                                   BIATHLON COMPETITION AREA OBERTILLIACH \ THU 19 DEC 2024 \ START TIME: 10:45
+                                                                 START LIST
+                                                                  Year of
+ Bib       Name                                          Nat                   Start Time Start Group P   S       T   Remarks
+                                                                  birth
+ 48        ZASHEV Vasil                                  BUL      2002           11:09:00
+ 49        BRAUNHOFER Patrick                            ITA      1998           11:09:30
+ 50        BONACCI Vincent                               USA      2000           11:10:00
+ 51        BRADESKO Matic                                SLO      2003           11:10:30
+ 52        HECHENBERGER Andreas                          AUT      2000           11:11:00
+ 53        BAKKEN Sivert Guttorm                         NOR      1998           11:11:30
+ 54        FRATZSCHER Lucas                              GER      1994           11:12:00
+ 55        JAKIELA Tomasz                                POL      1996           11:12:30
+ 56        HU Weiyao                                     CHN      1999           11:13:00
+ 57        PARMANTIER Sam                                BEL      2005           11:13:30
+ 58        BOVISI Sandro                                 SUI      1997           11:14:00
+ 59        YAMAMOTO Masaharu                             JPN      2000           11:14:30
+ 60        LESIUK Taras                                  UKR      1996           11:15:00
+ 61        NYKVIST Emil                                  SWE      1997           11:15:30
+ 62        DOMBROVSKI Karol                              LTU      1991           11:16:00
+ 63        GUIRAUD POILLOT Theo                          FRA      2002           11:16:30
+ 64        BORGLUM Haldan                                CAN      1999           11:17:00
+ 65        TKALENKO Ruslan                               UKR      1992           11:17:30     3
+ 66        BRYN Patryk                                   POL      1998           11:18:00
+ 67        BRADFORD Noah                                 AUS      2003           11:18:30
+ 68        BERGLUND Victor                               SWE      2003           11:19:00
+ 69        KANG Yoonjae                                  KOR      1996           11:19:30
+ 70        DARIN Ivan                                    KAZ      1999           11:20:00
+ 71        SCHASER Franz                                 GER      2002           11:20:30
+ 72        PYKAELAEINEN Joni                             FIN      1994           11:21:00
+ 73        BOLDBAATAR Ankhbold                           MGL      2003           11:21:30
+ 74        JARGAL Gantulga                               MGL      2005           11:22:00
+ 75        MEIRANS Matiss                                LAT      2005           11:22:30
+ 76        SPARKE Phoenix                                AUS      2006           11:23:00
+ 77        FLORES LOPEZ Martin                           CHI      2002           11:23:30
+ 78        PETITJACQUES Julien                           BEL      2003           11:24:00
+ 79        MEJTSKY Maxim                                 SVK      2005           11:24:30
+ 80        BARALE Marco                                  ITA      2003           11:25:00
+ 81        CHRONICLE Matthew                             GBR      2001           11:25:30
+ 82        SONG Chen                                     CHN      2000           11:26:00
+ 83        HEO Seonhoe                                   KOR      1993           11:26:30
+ 84        PROSSER Maximilian                            AUT      2001           11:27:00
+ 85        ROSBO Joachim Weel                            DEN      1997           11:27:30
+ 86        KAUKENAS Tomas                                LTU      1990           11:28:00
+ 87        SMITH Lucas                                   CAN      2000           11:28:30
+ 88        USOV Andrei                                   MDA      1994           11:29:00
+ 89        OJIMA Kiyomasa                                JPN      1998           11:29:30
+ 90        KARABADZHAKOV Valentin                        BUL      2002           11:30:00
+ 91        ZICHIL Nicolae                                ROU      2005           11:30:30
+ 92        ELIAS David                                   CZE      2005           11:31:00
+ 93        DEMARMELS Silvano                             SUI      2004           11:31:30
+ 94        SAMCEVICS Aleksis                             LAT      2005           11:32:00
+
+BTHM10KMSP------------FNL-000100-- C51A v1.0           REPORT CREATED WED 18 DEC 2024 15:43                               PAGE 2/3
+                                                    IBU CUP BIATHLON
+                                                   OBERTILLIACH
+                                                  16 - 22 DEC 2024
+
+                                                                 MEN 10km SPRINT
+                                   BIATHLON COMPETITION AREA OBERTILLIACH \ THU 19 DEC 2024 \ START TIME: 10:45
+                                                                   START LIST
+                                                                    Year of
+ Bib       Name                                            Nat                    Start Time Start Group P   S    T   Remarks
+                                                                    birth
+ 95        TIISLAR Rasmus                                  EST      2004            11:32:30
+ 96        OLIVEIRA Claudio                                BRA      2004            11:33:00
+ 97        SANZ CALLEJA Guzman                             ESP      1984            11:33:30
+ 98        TSOUREKAS Nikolaos                              GRE      1999            11:34:00
+ 99        GARCIA Mathieu                                  FRA      2002            11:34:30
+100        FLEMING Jasper                                  CAN      2005            11:35:00
+101        VOZELJ Mark                                     SLO      2002            11:35:30
+102        CIUFFO Axel                                     ARG      1988            11:36:00
+103        RIEBLI Matthias                                 SUI      2004            11:36:30        4
+104        HAK Petr                                        CZE      2003            11:37:00
+105        GILFILLAN Daniel                                CAN      2004            11:37:30
+106        FOLEA David                                     ROU      2004            11:38:00
+107        XAVIER DOS SANTOS Anderson                      BRA      2005            11:38:30
+108        NISHIMOTO Hinoki                                JPN      2000            11:39:00
+109        GUNKA Kacper                                    POL      1999            11:39:30
+110        STANISH Boris                                   AUS      2005            11:40:00
+111        D'ARCY William                                  GBR      2005            11:40:30
+112        TERENTJEV Stepan                                LTU      1996            11:41:00
+113        GOU Zhendong                                    CHN      2002            11:41:30
+114        KIM Seongyun                                    KOR      2005            11:42:00
+115        JUNG Minseong                                   KOR      2002            11:42:30
+116        SENDREA Victor                                  MDA      2002            11:43:00
+117        GIMENEZ Javier                                  ARG      1998            11:43:30
+118        KUANDYK Yerzhanat                               KAZ      2000            11:44:00
+119        STEINER Raphael                                 AUT      2002            11:44:30
+120        KODALEVS Daniels                                LAT      2005            11:45:00
+121        OTGONDAVAA Gantulga                             MGL      1994            11:45:30
+122        TIISLAR Ramses                                  EST      2004            11:46:00
+123        KINASH Stepan                                   UKR      2002            11:46:30
+124        PIRCHER Christoph                               ITA      2003            11:47:00
+125        NELIMARKKA Joonas                               FIN      2003            11:47:30
+126        DANADZHIEV Tsvetan                              BUL      2004            11:48:00
+127        LARSSON Erik                                    SWE      2002            11:48:30
+128        ADAMOV Michal                                   SVK      2006            11:49:00
+129        SEIDL Elias                                     GER      2004            11:49:30
+130        GASTIS Athanasios                               GRE      2004            11:50:00
+
+
+
+
+LEGEND
+P    Prone                               S     Standing                       T   Total penalties
+BTHM10KMSP------------FNL-000100-- C51A v1.0              REPORT CREATED WED 18 DEC 2024 15:43                            PAGE 3/3
+

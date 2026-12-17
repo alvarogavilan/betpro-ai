@@ -95,5 +95,35 @@
 "lon": -73.98,
 "src": "tabla",
 "k": "LAKE PLACID"
+},
+"ANTHOLZ-ANTERSELVA | ANTERSELVA BIATHLON ARENA": {
+"lat": 46.88,
+"lon": 12.168,
+"src": "tabla",
+"k": "ANTHOLZ"
+},
+"NOVE MESTO NA MORAVE | VYSOCINA ARENA": {
+"lat": 49.56,
+"lon": 16.08,
+"src": "tabla",
+"k": "NOVE MESTO"
+},
+"GEILO | GEILO SKIARENA": {
+"lat": 60.53,
+"lon": 8.2,
+"src": "tabla",
+"k": "GEILO"
+},
+"SOLDIER HOLLOW, UTAH | SOLDIER HOLLOW": {
+"lat": 40.483,
+"lon": -111.508,
+"src": "tabla",
+"k": "SOLDIER HOLLOW"
+},
+"CANMORE | CANMORE NORDIC CENTRE": {
+"lat": 51.09,
+"lon": -115.38,
+"src": "tabla",
+"k": "CANMORE"
 }
 }
