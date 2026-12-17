@@ -65,8 +65,8 @@ def efecto(campo, y, rutas=None, por10=True):
 
 print('\n== 1) Efecto físico (dentro de la carrera, ajustado por el nivel del biatleta) ==')
 print('pendiente por m/s · EE (conglomerado carrera) · z · n biatleta-carrera · carreras · DE del viento dentro de carrera')
-for disc in ('SP', 'IN/SI', 'todas'):
-    rutas = {ru for ru, rs in C.items() if disc == 'todas' or rs[0]['disc'] in disc.split('/')}
+for disc in sorted({r['disc'] for r in R}):
+    rutas = {ru for ru, rs in C.items() if rs[0]['disc'] == disc}
     for campo in ('era5_w', 'era5_g', 'hf_w', 'hf_g', 'pr1_w', 'pr1_g', 'med_w'):
         for y, nom in (('res_f', 'fallos'), ('res_p', 'percentil')):
             e = efecto(campo, y, rutas)
@@ -127,8 +127,8 @@ def medir(lista, campo, thr):
     return len(efs), m, m / (sd / math.sqrt(len(efs))), pares_n, (pares_g / pares_n if pares_n else float('nan'))
 
 
-VARS = [(c, t) for c in ('pr1_w', 'pr1_g', 'hf_w', 'hf_g') for t in (0.5, 1.0, 2.0)]
-for fuente in ('pr1', 'hf'):
+VARS = [(c, t) for c in ('pr1_w', 'pr1_g', 'hf_w', 'hf_g') for t in (0.15, 0.3, 0.6)]  # la diferencia entre mitades rara vez pasa de 0,5 m/s
+for fuente in ('pr1', 'hf', 'era5', 'med'):
     lst = [c for c in carr if any(f(r.get(fuente + '_w')) is not None for r in c[2])]
     if len(lst) < 12:
         print(f'  {fuente}: pocas carreras con previsión ({len(lst)})'); continue
@@ -136,7 +136,10 @@ for fuente in ('pr1', 'hf'):
     print(f'\n  Fuente {fuente}: carreras {n} ({lst[0][0]} → {lst[-1][0]}); ENTRENO {len(E)} · ELEGIR {len(S)} · CIEGO {len(Cg)} (desde {Cg[0][0]})')
     print('  variante          | ENTRENO n, Δpct, z, pares, %calma gana | ELEGIR ... | CIEGO ...')
     mejor = None
-    for campo, thr in [v for v in VARS if v[0].startswith(fuente)]:
+    if fuente in ('era5', 'med'):
+        print('  (referencia NO apostable: viento real/medido, solo para ver si la mitad ventosa pierde de verdad)')
+    vs = [v for v in VARS if v[0].startswith(fuente)] or [(fuente + '_' + k, t) for k in (('w', 'g') if fuente == 'era5' else ('w',)) for t in (0.15, 0.3, 0.6)]
+    for campo, thr in vs:
         fil = []
         for parte in (E, S, Cg):
             m = medir(parte, campo, thr)
@@ -144,9 +147,9 @@ for fuente in ('pr1', 'hf'):
         ms = medir(S, campo, thr)
         if ms and (mejor is None or ms[2] > mejor[0]):
             mejor = (ms[2], campo, thr)
-        print(f'  {campo:6s} ≥{thr:3.1f} m/s | ' + ' | '.join(fil))
+        print(f'  {campo:6s} ≥{thr:4.2f} m/s | ' + ' | '.join(fil))
     if mejor:
         m = medir(Cg, mejor[1], mejor[2])
         print(f'  Elegida en ELEGIR: {mejor[1]} ≥{mejor[2]} → CIEGO: ' + ('sin datos' if not m else
               f'carreras {m[0]}, la mitad ventosa queda {100 * m[1]:+.1f} puntos de percentil peor, z {m[2]:+.2f}; pares parejos {m[3]}, gana el de la mitad tranquila {100 * m[4]:.1f}%'))
-print(f'\nVariantes de regla probadas: {len(VARS)} (por azar, con z>1,65 a ciegas, se esperaría ~{0.05 * len(VARS):.1f}).')
+print(f'\nVariantes de regla probadas: {len(VARS)} apostables (por azar, con z>1,65 a ciegas, se esperaría ~{0.05 * len(VARS):.1f}).')
