@@ -1,0 +1,43 @@
+meteo kbo_jamsil 104688
+meteo kbo_gocheok 104688
+meteo kbo_mokdong 104688
+meteo kbo_munhak 104688
+meteo kbo_suwon 104688
+meteo kbo_daejeon 104688
+meteo kbo_daegu 104688
+meteo kbo_gwangju 104688
+meteo kbo_changwon 104688
+meteo kbo_sajik 104688
+meteo kbo_pohang 104688
+meteo kbo_ulsan 104688
+meteo kbo_cheongju 104688
+meteo npb_tokyodome 104688
+meteo npb_jingu 104688
+meteo npb_koshien 104688
+meteo npb_yokohama 104688
+meteo npb_mazda 104688
+meteo npb_nagoyadome 104688
+meteo npb_kyocera 104688
+meteo npb_fukuoka 104688
+meteo npb_seibu 104688
+meteo npb_chiba 104688
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=38.2565&longitude=140.9025&start_date=2015-01-01&end_date=2018-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=38.2565&longitude=140.9025&start_date=2019-01-01&end_date=2022-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=38.2565&longitude=140.9025&start_date=2023-01-01&end_date=2026-12-10&hourly=temperatu
+meteo npb_sendai 0
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=43.0151&longitude=141.4096&start_date=2015-01-01&end_date=2018-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=43.0151&longitude=141.4096&start_date=2019-01-01&end_date=2022-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=43.0151&longitude=141.4096&start_date=2023-01-01&end_date=2026-12-10&hourly=temperatu
+meteo npb_sapporodome 0
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=42.9905&longitude=141.5497&start_date=2015-01-01&end_date=2018-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=42.9905&longitude=141.5497&start_date=2019-01-01&end_date=2022-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=42.9905&longitude=141.5497&start_date=2023-01-01&end_date=2026-12-10&hourly=temperatu
+meteo npb_esconfield 0
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=34.6806&longitude=135.0758&start_date=2015-01-01&end_date=2018-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=34.6806&longitude=135.0758&start_date=2019-01-01&end_date=2022-12-31&hourly=temperatu
+  HTTP 429 https://archive-api.open-meteo.com/v1/archive?latitude=34.6806&longitude=135.0758&start_date=2023-01-01&end_date=2026-12-10&hourly=temperatu
+meteo npb_kobe 0
+meteo npb_sendai 104688
+meteo npb_sapporodome 104688
+meteo npb_esconfield 104688
+meteo npb_kobe 104688

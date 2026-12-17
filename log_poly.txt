@@ -1,0 +1,14 @@
+poly 300 / 3964 completos 300
+poly 600 / 3964 completos 600
+poly 900 / 3964 completos 900
+poly 1200 / 3964 completos 1200
+poly 1500 / 3964 completos 1500
+poly 1800 / 3964 completos 1800
+poly 2100 / 3964 completos 2100
+poly 2400 / 3964 completos 2400
+poly 2700 / 3964 completos 2700
+poly 3000 / 3964 completos 3000
+poly 3300 / 3964 completos 3300
+poly 3600 / 3964 completos 3600
+poly 3900 / 3964 completos 3900
+POLY FIN 3964 3964

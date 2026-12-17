@@ -1,0 +1,12 @@
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/baseball/kbo/scoreboard?dates=20240702
+sondeo https://site.api.espn.com/apis/site/v2/sports/baseball/kbo/scoreboard?dates=20240702 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/baseball/npb/scoreboard?dates=20240702
+sondeo https://site.api.espn.com/apis/site/v2/sports/baseball/npb/scoreboard?dates=20240702 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/baseball/japan/scoreboard?dates=20240702
+sondeo https://site.api.espn.com/apis/site/v2/sports/baseball/japan/scoreboard?dates=20240702 0
+sondeo https://sports.core.api.espn.com/v2/sports/baseball/leagues?limit=100 1323
+  HTTP 400 https://sports.core.api.espn.com/v2/sports/handball/leagues?limit=100
+sondeo https://sports.core.api.espn.com/v2/sports/handball/leagues?limit=100 0
+sondeo https://sports.core.api.espn.com/v2/sports/volleyball/leagues?limit=100 294
+sondeo https://api.smarkets.com/v3/events/?type_domain=handball&state=upcoming&limit=5 3078
+sondeo https://api.smarkets.com/v3/events/?type_domain=baseball&state=upcoming&limit=5 3184

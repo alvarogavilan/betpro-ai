@@ -1,0 +1,70 @@
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20120401-20120630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20120701-20120831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20120901-20121031&limit=1000
+wnba 2012 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20130401-20130630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20130701-20130831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20130901-20131031&limit=1000
+wnba 2013 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20140401-20140630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20140701-20140831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20140901-20141031&limit=1000
+wnba 2014 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20150401-20150630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20150701-20150831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20150901-20151031&limit=1000
+wnba 2015 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20160401-20160630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20160701-20160831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20160901-20161031&limit=1000
+wnba 2016 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20170401-20170630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20170701-20170831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20170901-20171031&limit=1000
+wnba 2017 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20180401-20180630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20180701-20180831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20180901-20181031&limit=1000
+wnba 2018 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20190401-20190630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20190701-20190831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20190901-20191031&limit=1000
+wnba 2019 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20200401-20200630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20200701-20200831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20200901-20201031&limit=1000
+wnba 2020 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20210401-20210630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20210701-20210831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20210901-20211031&limit=1000
+wnba 2021 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20220401-20220630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20220701-20220831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20220901-20221031&limit=1000
+wnba 2022 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20230401-20230630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20230701-20230831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20230901-20231031&limit=1000
+wnba 2023 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20240401-20240630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20240701-20240831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20240901-20241031&limit=1000
+wnba 2024 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20250401-20250630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20250701-20250831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20250901-20251031&limit=1000
+wnba 2025 eventos acumulados 0
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20260401-20260630&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20260701-20260831&limit=1000
+  HTTP 400 https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates=20260901-20261031&limit=1000
+wnba 2026 eventos acumulados 0
+WNBA FIN 0
+wnba eventos 3769
+wnba odds 500 / 3769
+wnba odds 1000 / 3769
+wnba odds 1500 / 3769
+wnba odds 2000 / 3769
+wnba odds 2500 / 3769
+wnba odds 3000 / 3769
+wnba odds 3500 / 3769
+WNBA FIN 3769
