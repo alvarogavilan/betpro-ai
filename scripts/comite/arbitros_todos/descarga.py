@@ -11,6 +11,7 @@ import gzip, json, os, sys, time, datetime as dt, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 MODO, OUT = sys.argv[1], sys.argv[2]
+PRUEBA = MODO == 'prueba'
 os.makedirs(OUT, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) research-script', 'Accept': '*/*'}
 
@@ -64,9 +65,16 @@ def nhl_partido(g):
     rr = get(f'https://api-web.nhle.com/v1/gamecenter/{g["gameId"]}/right-rail')
     if not rr: return dict(g, err='sin right-rail')
     gi = rr.get('gameInfo') or {}
-    nom = lambda x: (x.get('default') if isinstance(x, dict) else x)
+    def nom(x):
+        if isinstance(x, dict):
+            if 'default' in x: return x['default']
+            if 'name' in x: return nom(x['name'])
+            fn, ln = nom(x.get('firstName')), nom(x.get('lastName'))
+            return f'{fn} {ln}'.strip() if fn or ln else json.dumps(x)[:80]
+        return x
     g['refs'] = [nom(r) for r in gi.get('referees') or []]
     g['lins'] = [nom(r) for r in gi.get('linesmen') or []]
+    if PRUEBA: print('RAW gameInfo', json.dumps(gi)[:600], flush=True)
     g['tgs'] = {s.get('category'): [s.get('awayValue'), s.get('homeValue')] for s in rr.get('teamGameStats') or []}
     lp = get(f'https://api-web.nhle.com/v1/gamecenter/{g["gameId"]}/landing', tries=3)
     pen = []
@@ -154,7 +162,9 @@ elif MODO == 'prueba':
         L = [json.loads(x) for x in gzip.open(os.path.join(OUT, f), 'rt')]
         print('==', f, len(L)); print(json.dumps(L[0])[:1500] if L else '-')
     import glob
-    for f in glob.glob(os.path.join(OUT, 'fd', '*.csv')): print(f, open(f, encoding='latin1').readline()[:400])
+    j = get('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401559375') or {}
+    print('ESPN NHL officials', json.dumps((j.get('gameInfo') or {}).get('officials'))[:500])
+    print('ESPN NHL box', json.dumps([[s.get('name'), s.get('displayValue')] for t in (j.get('boxscore') or {}).get('teams', []) for s in t.get('statistics', [])])[:800])
 # sondeo previo al partido: ¿publica la NHL los árbitros antes del inicio? (partidos de hoy/mañana)
 if MODO in ('prueba', 'sondeo'):
     hoy = dt.date.today()
