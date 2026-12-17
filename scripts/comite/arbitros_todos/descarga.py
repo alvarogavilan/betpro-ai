@@ -68,6 +68,7 @@ def nhl_partido(g):
     def nom(x):
         if isinstance(x, dict):
             if 'default' in x: return x['default']
+            if 'fullName' in x: return nom(x['fullName'])
             if 'name' in x: return nom(x['name'])
             fn, ln = nom(x.get('firstName')), nom(x.get('lastName'))
             return f'{fn} {ln}'.strip() if fn or ln else json.dumps(x)[:80]
