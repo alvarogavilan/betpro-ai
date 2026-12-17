@@ -30,42 +30,49 @@ ms = [m for e in evs or [] for m in e.get('markets') or []]
 print('ejemplo evento:', (evs or [{}])[0].get('title'), '| claves mercado:', sorted(ms[0])[:90] if ms else '-')
 ms.sort(key=lambda m: -float(m.get('volumeNum') or 0))
 grande = ms[0] if ms else {}; peque = ms[-1] if ms else {}
+
+def v2(path, **q):
+    qs = '&'.join(f'{k}={v}' for k, v in q.items())
+    js = j(f'{D}{path}?{qs}')
+    if isinstance(js, dict): print('    claves', list(js)[:8], '| pagination', js.get('pagination'))
+    return js if isinstance(js, dict) else {}
+def muestra(rows, n=2):
+    for r in rows[:n]: print('    fila:', limpio(json.dumps({k: v for k, v in r.items() if k not in ('name', 'pseudonym', 'bio', 'profile_image', 'profileImage', 'profile_image_optimized', 'icon')}))[:600])
+ev0 = (evs or [{}])[0]
 for nombre, m in [('grande', grande), ('pequeño', peque)]:
     cid = m.get('conditionId'); print(f'\n=== mercado {nombre}: {m.get("question")} vol {m.get("volumeNum")} cid {str(cid)[:10]}…')
-    print('  fee:', {k: m[k] for k in m if 'fee' in k.lower()}, '| umaResolutionStatus', m.get('umaResolutionStatus'), '| outcomePrices', m.get('outcomePrices'), '| gameStartTime', m.get('gameStartTime'), m.get('sportsMarketType'))
-    a = j(f'{D}/trades?market={cid}&limit=5')
-    if a: print('  campos trade:', sorted(a[0]), '\n  ejemplo:', limpio(json.dumps({k: a[0][k] for k in a[0] if k not in ('name', 'pseudonym', 'bio', 'profileImage', 'profileImageOptimized')}))[:500])
-    for q in ['takerOnly=false&limit=5', 'takerOnly=true&limit=5', 'limit=500', 'limit=1000', 'limit=10000', 'limit=500&offset=1000', 'limit=500&offset=3000',
-              'limit=500&offset=10000', 'limit=500&offset=20000', 'limit=500&offset=100000', 'limit=100&start=1700000000', 'limit=100&end=1760000000',
-              'limit=100&before=1760000000', 'limit=100&endTs=1760000000', 'limit=100&sortDirection=ASC', 'limit=100&side=BUY',
-              'limit=100&filterType=CASH&filterAmount=100']:
-        a = j(f'{D}/trades?market={cid}&{q}')
-        if isinstance(a, list) and a:
-            ts = [x.get('timestamp') for x in a]
-            print(f'      t {min(ts)}..{max(ts)} · wallets {len({x.get("proxyWallet") for x in a})} · tx únicos {len({x.get("transactionHash") for x in a})}')
-    # mismo tx con takerOnly false/true para ver si aparecen los makers
-    f = j(f'{D}/trades?market={cid}&takerOnly=false&limit=1000') or []
-    t = j(f'{D}/trades?market={cid}&takerOnly=true&limit=1000') or []
-    print(f'  takerOnly=false {len(f)} filas / true {len(t)} filas; tx en false {len({x.get("transactionHash") for x in f})}, en true {len({x.get("transactionHash") for x in t})}')
-w = (j(f'{D}/trades?market={grande.get("conditionId")}&limit=1') or [{}])[0].get('proxyWallet')
+    print('  fee:', {k: m[k] for k in m if 'fee' in k.lower()}, '| outcomePrices', m.get('outcomePrices'), '| gameStartTime', m.get('gameStartTime'), m.get('sportsMarketType'))
+    a = v2('/v2/trades', condition=cid, limit=5); muestra(a.get('data') or [])
+    for q in [dict(limit=1000), dict(limit=5000), dict(limit=1000, taker_only='false'), dict(limit=100, start=1767225600, end=1767312000),
+              dict(limit=100, sort_direction='ASC'), dict(limit=100, side='BUY')]:
+        a = v2('/v2/trades', condition=cid, **q); d = a.get('data') or []
+        if d:
+            tk = [x.get('timestamp') for x in d]
+            print(f'      n {len(d)} t {min(tk)}..{max(tk)} · wallets {len({x.get("proxy_wallet") for x in d})} · tx {len({x.get("transaction_hash") for x in d})}')
+            if q.get('taker_only') == 'false': muestra(d, 4)
+    # profundidad con cursor: 5 páginas y tiempo
+    cur, n, t0 = None, 0, time.time()
+    for _ in range(5):
+        a = v2('/v2/trades', condition=cid, limit=1000, taker_only='false', **({'cursor': cur} if cur else {})); n += len(a.get('data') or [])
+        cur = (a.get('pagination') or {}).get('next_cursor')
+        if not cur: break
+    print(f'  5 páginas: {n} filas en {time.time()-t0:.1f}s, cursor final {"sí" if cur else "no"}')
+a = v2('/v2/trades', event_id=ev0.get('id'), limit=5); print('  por event_id', len(a.get('data') or []))
+d = (v2('/v2/trades', condition=grande.get('conditionId'), limit=1).get('data') or [{}])
+w = d[0].get('proxy_wallet')
 print('\n=== por cartera', H(w))
-for q in [f'/positions?user={w}&limit=5', f'/positions?user={w}&limit=5&closed=true', f'/closed-positions?user={w}&limit=5', f'/activity?user={w}&limit=5',
-          f'/activity?user={w}&limit=5&type=TRADE&start=1735689600', f'/trades?user={w}&limit=5', f'/value?user={w}', f'/traded?user={w}']:
-    a = j(D + q)
-    if a: print('   ', limpio(json.dumps(a if not isinstance(a, list) else {k: a[0][k] for k in a[0] if k not in ('name', 'pseudonym', 'bio', 'profileImage', 'profileImageOptimized', 'icon')})[:400]))
+for path, q in [('/v2/positions', dict(user=w, limit=5)), ('/v2/positions', dict(user=w, limit=5, status='REDEEMABLE')), ('/v2/closed-positions', dict(user=w, limit=5)),
+                ('/v2/activity', dict(user=w, limit=5, start=1)), ('/v2/trades', dict(user=w, limit=5)), ('/v2/value', dict(user=w)), ('/v2/traded', dict(user=w)),
+                ('/v2/leaderboard', dict(user=w, time_period='all'))]:
+    a = v2(path, **q); muestra(a.get('data') or [] if isinstance(a.get('data'), list) else [a], 1)
 print('\n=== leaderboard')
-for u in [f'{D}/v1/leaderboard?category=SPORTS&timePeriod=ALL&orderBy=PNL&limit=5', f'{D}/v1/leaderboard?timePeriod=ALL&orderBy=PNL&limit=5',
-          'https://lb-api.polymarket.com/profit?window=all&limit=5', 'https://lb-api.polymarket.com/volume?window=all&limit=5',
-          f'{D}/leaderboard?window=all&limit=5', f'{D}/v1/leaderboard?category=SPORTS&timePeriod=ALL&orderBy=PNL&limit=50&offset=1000']:
-    a = j(u)
-    if a: print('   ', limpio(json.dumps(a[:2] if isinstance(a, list) else a)[:400]))
+for q in [dict(time_period='all', sort_by='PNL', limit=5), dict(time_period='all', sort_by='PNL', limit=5, category='SPORTS'), dict(time_period='month', sort_by='PNL', limit=500, category='SPORTS')]:
+    a = v2('/v2/leaderboard', **q); muestra(a.get('data') or [], 2)
+a = v2('/v2/biggest-winners', limit=5); muestra(a.get('data') or [], 2)
 print('\n=== gamma: páginas de eventos de deportes cerrados')
 for u in [f'{G}/events/keyset?tag_id=1&closed=true&limit=100', f'{G}/events?tag_id=1&closed=true&limit=100&offset=5000',
           f'{G}/events?tag_id=1&closed=true&limit=100&offset=50000', f'{G}/events?tag_id=1&closed=true&limit=100&start_date_min=2024-01-01T00:00:00Z&end_date_max=2024-02-01T00:00:00Z',
-          f'{G}/markets?tag_id=1&closed=true&limit=100&offset=0', f'{G}/markets/keyset?tag_id=1&closed=true&limit=100', f'{G}/sports']:
+          f'{G}/events?tag_id=1&closed=true&limit=500&offset=0&order=id&ascending=true', f'{G}/sports']:
     a = j(u)
-    if isinstance(a, dict): print('    claves', list(a)[:6])
-print('\n=== subgrafo público de órdenes (solo código, para saber si hay creador/tomador explícito)')
-q = json.dumps({'query': '{orderFilledEvents(first:2){id timestamp maker taker makerAssetId takerAssetId makerAmountFilled takerAmountFilled fee}}'}).encode()
-c, b, dt = http('https://api.goldsky.com/api/public/project_cl6mb8i9h0003e201j6li0diw/subgraphs/orderbook-subgraph/0.0.1/gn', q, {'Content-Type': 'application/json', 'User-Agent': 'betpro-biblioteca/1.0'})
-print('goldsky orderbook', c, limpio(b[:300].decode('utf-8', 'replace')))
+    if isinstance(a, dict): print('    claves', list(a)[:6], 'cursor', a.get('next_cursor'))
+    if isinstance(a, list) and a: print('    fechas', sorted(str(e.get('startDate'))[:10] for e in a)[:1], sorted(str(e.get('startDate'))[:10] for e in a)[-1:])
