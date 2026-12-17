@@ -9,7 +9,7 @@ on:
         default: 'sondeo'
       minutos:
         description: 'Minutos máximos de descarga'
-        default: '330'
+        default: '140'
       seguir:
         description: 'si = relanzar operaciones hasta terminar'
         default: 'si'
@@ -26,10 +26,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
-      MINUTOS: ${{ inputs.minutos || '290' }}
+      MINUTOS: ${{ inputs.minutos || '140' }}
       MODO: ${{ inputs.modo || 'diario' }}
-      RPS: '25'
-      HILOS: '32'
+      RPS: '28'
+      HILOS: '40'
       REL: poly-operaciones
     steps:
       - uses: actions/checkout@v4
@@ -75,10 +75,14 @@ jobs:
         if: ${{ env.MODO == 'operaciones' || env.MODO == 'diario' }}
         run: |
           touch datos/hechos.txt
-          python scripts/comite/poly_ganadores/operaciones.py datos/catalogo.jsonl.gz datos/hechos.txt out || true
-          for f in out/ops_*.tsv.gz; do [ -s "$f" ] || continue; b=$(basename "$f" .tsv.gz); cp "$f" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz"
-            gh release upload "$REL" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz" --clobber -R "$GITHUB_REPOSITORY" || gh release upload "$REL" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz" --clobber -R "$GITHUB_REPOSITORY"; done
-          gh release upload "$REL" datos/hechos.txt --clobber -R "$GITHUB_REPOSITORY"
+          RONDAS=$([ "$MODO" = operaciones ] && echo 1 2 || echo 1)
+          for k in $RONDAS; do
+            rm -rf out; python scripts/comite/poly_ganadores/operaciones.py datos/catalogo.jsonl.gz datos/hechos.txt out || true
+            for f in out/ops_*.tsv.gz; do [ -s "$f" ] || continue; b=$(basename "$f" .tsv.gz); n="out/${b}_r${GITHUB_RUN_NUMBER}_${k}.tsv.gz"; mv "$f" "$n"
+              gh release upload "$REL" "$n" --clobber -R "$GITHUB_REPOSITORY" || gh release upload "$REL" "$n" --clobber -R "$GITHUB_REPOSITORY"; done
+            gh release upload "$REL" datos/hechos.txt --clobber -R "$GITHUB_REPOSITORY"
+            [ "$(python -c "import json;print(json.load(open('out/stats.json')).get('quedan',0))" 2>/dev/null || echo 1)" = 0 ] && break
+          done
           Q=$(python -c "import json;print(json.load(open('out/stats.json')).get('quedan',0))" 2>/dev/null || echo 1)
           echo "quedan $Q"
           if [ "$MODO" = operaciones ] && [ "$Q" != 0 ] && [ "${{ inputs.seguir }}" = si ]; then

@@ -89,6 +89,7 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
 | Virtuales | virtuales-vigia.yml | virtuales-registro | 11/12 07:24 UTC | vivo |
 | Galgos lay (papel) | carreras-papel.yml | carreras-papel | — | nuevo (15/12; liquida cada mes publicado por Betfair Data Scientists) |
 | Picks enviados (CLV) | picks-gratis.yml y otros | registro-picks | 11/12 07:30 UTC | vivo |
+| Polymarket operaciones con cartera (todas, deportes 2024-26) | poly-ganadores.yml | release `poly-operaciones` | 17/12 | descarga histórica encadenada (~560 M filas estimadas) + diario 09:17 UTC (eventos cerrados en los últimos 4 días) |
 
 ## Formato de los registros nuevos
 
@@ -103,6 +104,19 @@ Polymarket, Kalshi, Betfair en datos ya descargados) y se compara después con l
   barrido y solo los contratos cuyo precio cambió. Los resultados están en `mercados-registro/resultados.jsonl.gz`.
 - Los días cerrados se empaquetan en la release `biblioteca-libro` (un fichero por día y fuente) y la rama se queda solo
   con el día en curso (`scripts/comite/biblioteca_libro/empaquetar.sh`).
+
+- **POLY-OPS** (`scripts/comite/poly_ganadores/`, release `poly-operaciones`): TODAS las operaciones de mercados de deportes
+  de Polymarket (fútbol, NFL, NBA, NHL, MLB, NCAA, tenis, UFC, esports, golf, F1, críquet, futuros…) desde 2024 con la data-api v2
+  (`/v2/trades?event_id=…&taker_only=false`, paginada con cursor; la v1 `/trades` responde 410 desde nov-2026).
+  `catalogo.jsonl.gz`: una línea por evento cerrado (`ev, t, slug, dep, serie, ini, fin, partido, m:[{id, cid, q, mt, l, lados,
+  res, v, fee, neg, gi}]`): `res` = precios finales oficiales (liquidación; [0,5, 0,5] = nulo), `fee` = [rate, exponente] de la
+  comisión de tomador (`sports_fees_v2`: fee = acciones·p·rate·(p(1−p))^exp; los creadores no pagan). 355.658 eventos y 4,49 M
+  mercados (57 mil M$ de volumen) a 17/12/2026. Operaciones: `ops_<AAAA-MM>_r<run>.tsv.gz` (mes de inicio del evento; un fichero
+  por mes y run, se leen todos juntos con `zcat ops_<mes>_r*`), TSV `t mercado lado op precio acciones cartera rol`: `op` B/S,
+  `lado` 0/1, `rol` T tomador / M creador (en cada transacción la API da primero al tomador). `cartera` es un seudónimo
+  (`w` + 12 hex de sha256): nunca se guarda la dirección ni nombres. `hechos.txt` = eventos ya descargados. El diario añade
+  los eventos cerrados en los últimos 4 días (ya con liquidación). Análisis: `analisis.sh` (posiciones → ganadores → copiar →
+  cruce), resultados en scripts/comite/exploracion_8dic/RESULTADOS.md.
 
 ## Lo que sigue sin cubrir y por qué
 
