@@ -1,0 +1,36 @@
+name: Polymarket ganadores (operaciones con cartera, deportes)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'sondeo | catalogo | operaciones | analisis | diario'
+        default: 'sondeo'
+      minutos:
+        description: 'Minutos máximos de descarga'
+        default: '330'
+      seguir:
+        description: 'si = relanzar operaciones hasta terminar'
+        default: 'si'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: poly-ganadores
+  cancel-in-progress: false
+jobs:
+  poly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      MINUTOS: ${{ inputs.minutos || '330' }}
+      REL: poly-operaciones
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sondeo
+        if: ${{ inputs.modo == 'sondeo' }}
+        run: python scripts/comite/poly_ganadores/sondeo.py
