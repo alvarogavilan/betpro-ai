@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 21:10 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 21:21 UTC.
 
 ## Balance
 
@@ -29,8 +29,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-17 | directo_lab | FC Nordsjælland – KuPS Kuopio | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Crewe Alexandra – Salford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | FC Andorra – Tenerife | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Cádiz – Sporting Gijón | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Uniao Leiria – FC Porto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Cádiz – Sporting Gijón | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-4 | 0,00 € |
+| 2026-12-17 | directo_lab | Uniao Leiria – FC Porto | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | Wisla Plock – Lech Poznan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-17 | directo_lab | Kongsvinger – HamKam | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-17 | directo_lab | Al Hilal – Abha | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
