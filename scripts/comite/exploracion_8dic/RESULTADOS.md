@@ -557,3 +557,6 @@ Reparto cronológico 50/25/25; aprueba si ENTRENO y ELEGIR z > 1 y CIEGO ROI > 0
   en +1,8 pts (n 518, z 3,2) en 1999-2026, pero está casi todo en 1999-2013; ELEGIR y CIEGO ≈ 0 (dif ≥ 20 → local: +9,1 % / +0,9 % /
   +1,7 %; ≤32 °F y visitante cálido: +24,5 % / +12,1 % / +0,7 % con n 29). El mercado ya lo descuenta. Total: nada. **No.**
 - Scripts: `datos_nubes.py` (descarga), `mlb_mundial.py`, `nfl_frio.py`, `comun.py`; salidas `salida_mlb_mundial.txt`, `salida_nfl_frio.txt`.
+- Seguimiento (17/12): «MLB jet lag: local que vuelve al este → visitante» pasa a **papel desde marzo de 2027**. `registro_mlb.py`
+  (workflow mlb-registro) marca cada partido con la misma definición (`jetlag.senal`) y guarda la cuota del visitante (ESPN
+  moneyLine, Kalshi KXMLBGAME, ask de Polymarket); `liquidar` añade `gana_visitante`. Fila «vigila» en la app.
