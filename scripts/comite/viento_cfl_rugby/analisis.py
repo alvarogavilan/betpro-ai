@@ -117,11 +117,9 @@ for m in PM:
     # precio del «Menos»: compra de Under a p o venta de Over a q (= Under a 1−q); ventana [ko−12 h, ko−5 min)
     t0, t1 = (ko - pd.Timedelta(hours=12)).timestamp(), (ko - pd.Timedelta(minutes=5)).timestamp()
     pr, vol = [], []
-    for ts, side, out, p, sz in m['trades']:
-        if ts is None or not (t0 <= ts < t1): continue
-        p = float(p); sz = float(sz or 0)
-        if out == 'Under' and side == 'BUY': pr.append(p); vol.append(sz)
-        elif out == 'Over' and side == 'SELL': pr.append(1 - p); vol.append(sz)
+    for ts, l, p, sz in m['trades']:
+        if ts is None or not (t0 <= ts < t1) or l != 'u': continue
+        pr.append(float(p)); vol.append(float(sz or 0))
     if not pr: continue
     pu = float(np.average(pr, weights=np.array(vol) + 1e-9))
     if fila is not None: res = 0.5 if fila.total == lin else (1 if fila.total < lin else 0)

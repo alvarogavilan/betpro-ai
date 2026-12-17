@@ -37,13 +37,26 @@ for e in evs.values():
         tipo = 'ou' if 'O/U' in q else ('spread' if 'Spread' in q else 'ganador')
         tr = []
         if tipo == 'ou':
-            off = 0
-            while off <= 9500:
-                t = get(f'https://data-api.polymarket.com/trades?market={m["conditionId"]}&limit=500&offset={off}&takerOnly=true')
-                if not isinstance(t, list) or not t: break
-                tr += [[x.get('timestamp'), x.get('side'), x.get('outcome'), x.get('price'), x.get('size')] for x in t]
-                if len(t) < 500: break
-                off += 500
+            # data-api v2: operaciones del que TOMA; BUY del token i = compra el lado i a p; SELL del token i = compra el otro a 1 − p
+            outs = json.loads(m['outcomes']) if isinstance(m.get('outcomes'), str) else (m.get('outcomes') or [])
+            toks = json.loads(m['clobTokenIds']) if isinstance(m.get('clobTokenIds'), str) else (m.get('clobTokenIds') or [])
+            lado = {str(t): ('u' if str(o).lower().startswith('under') else 'o') for t, o in zip(toks, outs)}
+            url = f'https://data-api.polymarket.com/trades?condition={m["conditionId"]}&limit=1000'
+            for _ in range(40):
+                js = get(url)
+                if not isinstance(js, dict): break
+                dat = js.get('data') or []
+                for x in dat:
+                    try:
+                        l = lado.get(str(x['token_id']))
+                        if l is None: l = 'o' if int(x.get('outcome_index', 0)) == outs.index('Over') else 'u'
+                        p = float(x['price']); sz = float(x.get('size') or 0); sd = str(x.get('side')).upper()
+                        if sd == 'BUY': tr.append([int(x['timestamp']), l, round(p, 4), sz])
+                        elif sd == 'SELL': tr.append([int(x['timestamp']), 'u' if l == 'o' else 'o', round(1 - p, 4), sz])
+                    except Exception: continue
+                cur = (js.get('pagination') or {}).get('next_cursor')
+                if not dat or not cur: break
+                url = f'https://data-api.polymarket.com/trades?condition={m["conditionId"]}&cursor={urllib.parse.quote(str(cur))}'
             time.sleep(0.2)
         salida.append(dict(evento=e.get('title'), ev_id=e.get('id'), slug=e.get('slug'), inicio=e.get('startTime') or m.get('gameStartTime'),
                            game_start=m.get('gameStartTime'), score=e.get('score'), tipo=tipo, pregunta=q, linea=m.get('line'),
