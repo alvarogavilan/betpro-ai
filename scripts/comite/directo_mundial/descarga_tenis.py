@@ -10,9 +10,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from descarga_futbol import get, ts, trades, arr, API  # noqa: E402
 OUT = sys.argv[1]
 DESDE = ts((sys.argv[2] if len(sys.argv) > 2 else '2024-01-01') + 'T00:00:00+00:00')
+TIPOS_SOLO = os.environ.get('SOLO_SONDEO') != '1'
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '320'))
 TENIS = re.compile(r'atp|wta|tennis|tenis|wimbledon|usopen|us-open|rolandgarros|roland|ausopen|aus-open|australian|frenchopen|challenger|davis|bjk|hopman|unitedcup|laver', re.I)
-NO = re.compile(r'itf|utr|table|tt', re.I)
+NO = re.compile(r'itf|utr|table|tt|doubles', re.I)
+TIPOS = {'moneyline', 'tennis_first_set_winner', 'tennis_match_totals', 'tennis_set_totals', 'tennis_first_set_totals'}
 
 sports = get(f'{API}/sports') or []
 SER = {}
@@ -41,9 +43,9 @@ def eventos(item):
             ms = []
             for m in ev.get('markets') or []:
                 tok = arr(m.get('clobTokenIds'))
-                if not m.get('conditionId') or len(tok) != 2: continue
-                ms.append(dict(cond=m['conditionId'], tok=tok, pregunta=m.get('question'), grupo=m.get('groupItemTitle'),
-                               tipo=(m.get('sportsMarketType') or '').lower(), linea=m.get('line'), lados=arr(m.get('outcomes')),
+                tipo = (m.get('sportsMarketType') or '').lower()
+                if not m.get('conditionId') or len(tok) != 2 or (TIPOS_SOLO and tipo not in TIPOS): continue
+                ms.append(dict(cond=m['conditionId'], tok=tok, pregunta=m.get('question'), grupo=m.get('groupItemTitle'), tipo=tipo, linea=m.get('line'), lados=arr(m.get('outcomes')),
                                final=arr(m.get('outcomePrices')), inicio=ts(m.get('gameStartTime')), vol=m.get('volumeNum')))
             if ms:
                 ini2 = min([m['inicio'] for m in ms if m['inicio']] or [ini])
@@ -65,6 +67,7 @@ for e in P:
         c[m['tipo']] += 1; q[re.sub(r'\d+(\.\d+)?', 'N', re.sub(r'[A-Z][\w.\'-]*', 'X', str(m['pregunta'])))[:70]] += 1
 print('por deporte', dep.most_common(), '\npor año', sorted(anos.items()), '\ntipos', c.most_common(), flush=True)
 print('plantillas de pregunta', q.most_common(60), flush=True)
+for e in P[:40]: print('  ejemplo', e['dep'], '|', e['titulo'], '|', [(m['tipo'], m['pregunta'], m['linea']) for m in e['mercados']][:6], flush=True)
 if os.environ.get('SOLO_SONDEO') == '1': sys.exit(0)
 
 
