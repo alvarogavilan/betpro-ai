@@ -1,0 +1,776 @@
+== ligas rugby 200 25
+    rugby 8016 268565 | British and Irish Lions Tour | British and Irish Lions Tour
+    rugby 8337 164205 | Rugby World Cup | Rugby World Cup
+    rugby 8323 180659 | Six Nations | Six Nations
+    rugby 8328 244293 | The Rugby Championship | Rugby Championship
+    rugby 8329 271937 | European Rugby Champions Cup | European Rugby Champions Cup
+    rugby 8010 272073 | European Rugby Challenge Cup | European Rugby Challenge Cup
+    rugby 8007 267979 | Gallagher Prem | Prem Rugby
+    rugby 8331 270557 | United Rugby Championship | United Rugby Championship
+    rugby 8005 270559 | French Top 14 | TOP14
+    rugby 4001 2009 | URBA Primera A | URBA Primera A
+    rugby 24400 17567 | Nations Championship | Nations Championship
+    rugby 8326 242041 | Super Rugby Pacific | Super Rugby Pacific
+    rugby 19867 289271 | Super Rugby Aotearoa | Super Rugby Aotearoa
+    rugby 19869 289272 | Super Rugby AU | Super Rugby AU
+    rugby 20008 289277 | Super Rugby Trans-Tasman | Super Rugby Trans-Tasman
+    rugby 20113 289279 | URBA Top 14 | URBA Top 14
+    rugby 8002 270555 | Currie Cup | Currie Cup
+    rugby 8004 270563 | Mitre 10 Cup | National Provence Championship
+    rugby 8009 236461 | Anglo-Welsh Cup | Anglo-Welsh Cup
+    rugby 19940 289274 | 2020 Tri Nations | 2020 Tri Nations
+    rugby 10743 282 | Olympic Men's 7s | 
+    rugby 10729 283 | Olympic Women's Rugby Sevens | OLYWRS
+    rugby 17953 289237 | Women's Rugby World Cup | Women's Rugby World Cup
+    rugby 19114 289262 | Major League Rugby | Major League Rugby
+    rugby 10659 289234 | International Test Match | International Test Match
+== ligas rugby-league 200 1
+    rugby-league 8370 3 | Rugby League | NRL
+== ligas australian-football 200 1
+    australian-football 35 afl | AFL | AFL
+== ligas football 200 5
+    football 33 cfl | Canadian Football League | CFL
+    football 23 college-football | NCAA - Football | NCAAF
+    football 28 nfl | National Football League | NFL
+    football 37 ufl | United Football League | UFL
+    football 36 xfl | XFL | XFL
+== cfl 20120915 scoreboard 400 eventos 0
+== cfl 20160910 scoreboard 400 eventos 0
+== cfl 20190914 scoreboard 400 eventos 0
+== cfl 20220917 scoreboard 200 eventos 2
+    Winnipeg Blue Bombers at Hamilton Tiger-Cats 2022-09-17T20:00Z | sede Tim Hortons Field {'city': 'Hamilton', 'state': 'ON', 'country': 'Canada'} indoor False
+    scoreboard odds: null
+    core odds: 200 {"count": 12, "pageIndex": 1, "pageSize": 25, "pageCount": 1, "items": [{"$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/cfl/events/401402946/competitions/401402946/odds/31?lang=en&region=us", "provider": {"$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/cfl/providers/31?lang=en&region=us", "id": "31", "name": "Caesars Sportsbook", "priority": 0}, "details": "WBB -7", "overUnder": 46.5, "spread": 7.0, "overOdds": -110.0, "underOdds": -110.0, "awayTeamOdds": {"favorite": true, "underdog": false, "moneyLine": -325, "spreadOdds": -110.0, "current": {"pointSpread": {"alternateDisplayValue": "-7", "american": "-7"}, "spread": {"alternateDisplayValue": "-110"
+== cfl 20240914 scoreboard 400 eventos 0
+== cfl 20250913 scoreboard 400 eventos 0
+== cfl 20251025 scoreboard 400 eventos 0
+== premiership 20160312 scoreboard 200 eventos 5
+    Wasps vs Leicester Tigers 2016-03-12T13:45Z | sede Coventry Building Society Arena {'city': 'Coventry', 'state': 'England'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "26061", "guid": "a11ddf6c-2b80-31dd-addd-1078a30bbd4e", "fullName": "Coventry Building Society Arena", "shortName": "Coventry", "address": {"city": "Coventry", "state": "England"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== premiership 20190316 scoreboard 400 eventos 0
+== premiership 20230311 scoreboard 200 eventos 1
+    Exeter Chiefs vs Newcastle Falcons 2023-03-11T14:30Z | sede Sandy Park {'city': 'Exeter', 'state': 'England'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: [{"provider": {"id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/267979/seasons/2023/teams/116227?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/267979/seasons/2023/teams/25906?lang=en&region=us"}, "teamOdds": {}}}]
+    gameInfo: {"venue": {"id": "118601", "guid": "148a63e6-f1a7-3ea8-b0fc-8289ce12b7ab", "fullName": "Sandy Park", "shortName": "Exeter", "address": {"city": "Exeter", "state": "England"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 1, "pageIndex": 1, "pageSize": 25, "pageCount": 1, "items": [{"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/267979/events/595770/competitions/595770/odds/2000?lang=en&region=us", "provider": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/267979/providers/2000?lang=en&region=us", "id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/267979/seasons/2023/teams/116227?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/267979/seasons/2023/teams/25906?lang=en&region=us"}, "teamOdds": {}}, "moneylineWinner": false, "
+== premiership 20250315 scoreboard 400 eventos 0
+== premiership 20251122 scoreboard 400 eventos 0
+== premiership 20261205 scoreboard 200 eventos 3
+    Gloucester Rugby vs Newcastle Falcons 2026-12-05T15:00Z | sede Kingsholm {'city': 'Gloucester', 'state': 'England'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16131", "guid": "38d178d3-18cb-3932-9031-9ddc9edb4437", "fullName": "Kingsholm", "shortName": "Gloucester", "address": {"city": "Gloucester", "state": "England"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== top14 20160312 scoreboard 200 eventos 5
+    Stade Francais Paris vs Racing 92 2016-03-12T13:30Z | sede Stade Jean Bouin {'city': 'Paris', 'state': 'France'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "26063", "guid": "018cb6c8-657e-39b1-9d0a-bdcc66878e0e", "fullName": "Stade Jean Bouin", "shortName": "Paris", "address": {"city": "Paris", "state": "France"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== top14 20190316 scoreboard 200 eventos 5
+    Toulon vs Montpellier Herault 2019-03-16T16:00Z | sede Stade Mayol {'city': 'Toulon', 'state': 'France'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'wallclockAvailable']
+    pickcenter: []
+    odds: [{"provider": {"id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/270559/seasons/2019/teams/25986?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/270559/seasons/2019/teams/25918?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": {"oddId": "2057117672", "value": "5/6", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365
+    gameInfo: {"venue": {"id": "80047", "guid": "55b22392-708d-36e3-a6e1-5ced9f535aa7", "fullName": "Stade Mayol", "shortName": "Toulon", "address": {"city": "Toulon", "state": "France"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 1, "pageIndex": 1, "pageSize": 25, "pageCount": 1, "items": [{"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/270559/events/293173/competitions/293173/odds/2000?lang=en&region=us", "provider": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/270559/providers/2000?lang=en&region=us", "id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/270559/seasons/2019/teams/25986?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/270559/seasons/2019/teams/25918?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": 
+== top14 20230311 scoreboard 400 eventos 0
+== top14 20250315 scoreboard 400 eventos 0
+== top14 20251122 scoreboard 200 eventos 5
+    Lyon vs Clermont Auvergne 2025-11-22T13:30Z | sede Matmut Stadium de Gerland {'city': 'Lyon', 'state': 'France'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16220", "guid": "468e300b-78d2-312a-a8fb-85f59d22cfce", "fullName": "Matmut Stadium de Gerland", "shortName": "Lyon", "address": {"city": "Lyon", "state": "France"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== top14 20261205 scoreboard 200 eventos 6
+    Stade Toulousain vs Racing 92 2026-12-05T13:30Z | sede Stade Ernest-Wallon {'city': 'Toulouse', 'state': 'France'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16510", "guid": "4e427827-86ac-35ea-8bde-d55ca7efcbdb", "fullName": "Stade Ernest-Wallon", "shortName": "Toulouse", "address": {"city": "Toulouse", "state": "France"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== urc 20190316 scoreboard 400 eventos 0
+== urc 20230311 scoreboard 400 eventos 0
+== urc 20250315 scoreboard 400 eventos 0
+== urc 20251122 scoreboard 400 eventos 0
+== urc 20261205 scoreboard 200 eventos 6
+    Lions vs Bulls 2026-12-05T12:30Z | sede Ellis Park {'city': 'Johannesburg', 'state': 'South Africa'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16173", "guid": "18d59a33-3dfa-385f-b848-fda044b5e9ec", "fullName": "Ellis Park", "shortName": "Johannesburg", "address": {"city": "Johannesburg", "state": "South Africa"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== seis_naciones 20190316 scoreboard 200 eventos 3
+    Italy vs France 2019-03-16T12:30Z | sede Stadio Olimpico {'city': 'Rome', 'state': 'Italy'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'article', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: [{"provider": {"id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/180659/seasons/2019/teams/20?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/180659/seasons/2019/teams/9?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": {"oddId": "2026890062", "value": "7/2", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988
+    gameInfo: {"venue": {"id": "16225", "guid": "2f1ecdcf-bccb-3a81-9fc5-662d28d9adfb", "fullName": "Stadio Olimpico", "shortName": "Rome", "address": {"city": "Rome", "state": "Italy"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 1, "pageIndex": 1, "pageSize": 25, "pageCount": 1, "items": [{"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/events/294258/competitions/294258/odds/2000?lang=en&region=us", "provider": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/providers/2000?lang=en&region=us", "id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/seasons/2019/teams/20?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/seasons/2019/teams/9?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": {"oddId
+== seis_naciones 20230311 scoreboard 200 eventos 2
+    Italy vs Wales 2023-03-11T14:15Z | sede Stadio Olimpico {'city': 'Rome', 'state': 'Italy'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'article', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: [{"provider": {"id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/180659/seasons/2023/teams/20?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.pvt/v2/sports/rugby/leagues/180659/seasons/2023/teams/4?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": {"oddId": "211095983", "value": "6/4", "betSlipUrl": "https://www.bet365.com/dl/sportsbookredirect?affiliate=365_728988&
+    gameInfo: {"venue": {"id": "16225", "guid": "2f1ecdcf-bccb-3a81-9fc5-662d28d9adfb", "fullName": "Stadio Olimpico", "shortName": "Rome", "address": {"city": "Rome", "state": "Italy"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 1, "pageIndex": 1, "pageSize": 25, "pageCount": 1, "items": [{"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/events/596214/competitions/596214/odds/2000?lang=en&region=us", "provider": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/providers/2000?lang=en&region=us", "id": "2000", "name": "Bet 365", "priority": 0}, "bettingOdds": {"homeTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/seasons/2023/teams/20?lang=en&region=us"}, "awayTeam": {"$ref": "http://sports.core.api.espn.com/v2/sports/rugby/leagues/180659/seasons/2023/teams/4?lang=en&region=us"}, "teamOdds": {"preMatchDoubleResultHomeHome": {"oddId
+== seis_naciones 20250315 scoreboard 200 eventos 3
+    Italy vs Ireland 2025-03-15T14:15Z | sede Stadio Olimpico {'city': 'Rome', 'state': 'Italy'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'article', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16225", "guid": "2f1ecdcf-bccb-3a81-9fc5-662d28d9adfb", "fullName": "Stadio Olimpico", "shortName": "Rome", "address": {"city": "Rome", "state": "Italy"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== seis_naciones 20260314 scoreboard 200 eventos 3
+    Ireland vs Scotland 2026-03-14T14:10Z | sede Aviva Stadium {'city': 'Dublin', 'state': 'Ireland'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16102", "guid": "1f6bbbae-dc4e-30b0-937a-c4ae137f540e", "fullName": "Aviva Stadium", "shortName": "Lansdowne Road", "address": {"city": "Dublin", "state": "Ireland"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== champions_cup 20231209 scoreboard 200 eventos 6
+    Toulon vs Exeter Chiefs 2023-12-09T13:00Z | sede Stade Mayol {'city': 'Toulon', 'state': 'France'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "80047", "guid": "55b22392-708d-36e3-a6e1-5ced9f535aa7", "fullName": "Stade Mayol", "shortName": "Toulon", "address": {"city": "Toulon", "state": "France"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== champions_cup 20251213 scoreboard 200 eventos 6
+    Stormers vs La Rochelle 2025-12-13T13:00Z | sede Nelson Mandela Bay Stadium {'city': 'Port Elizabeth', 'state': 'South Africa'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "96167", "guid": "072a5ff1-5994-3233-b41f-1818b96c1d56", "fullName": "Nelson Mandela Bay Stadium", "shortName": "Port Elizabeth", "address": {"city": "Port Elizabeth", "state": "South Africa"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== champions_cup 20261212 scoreboard 200 eventos 7
+    Lions vs Stade Toulousain 2026-12-12T13:20Z | sede Ellis Park {'city': 'Johannesburg', 'state': 'South Africa'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16173", "guid": "18d59a33-3dfa-385f-b848-fda044b5e9ec", "fullName": "Ellis Park", "shortName": "Johannesburg", "address": {"city": "Johannesburg", "state": "South Africa"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== super_rugby 20250315 scoreboard 200 eventos 2
+    Chiefs vs Blues 2025-03-15T06:05Z | sede FMG Stadium Waikato {'city': 'Hamilton', 'state': 'New Zealand'} indoor False
+    scoreboard odds: null
+    summary claves: ['againstTheSpread', 'boxscore', 'format', 'gameInfo', 'hasOdds', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'odds', 'pickcenter', 'rosters', 'standings', 'wallclockAvailable']
+    pickcenter: []
+    odds: []
+    gameInfo: {"venue": {"id": "16791", "guid": "1b18077a-3373-33b6-831d-2ec77d9bb763", "fullName": "FMG Stadium Waikato", "shortName": "Hamilton", "address": {"city": "Hamilton", "state": "New Zealand"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== nrl 20250510 scoreboard 200 eventos 4
+    Raiders vs Bulldogs 2025-05-10T05:00Z | sede GIO Stadium {'city': 'Canberra', 'state': 'Australia'} indoor False
+    scoreboard odds: null
+    summary claves: ['boxscore', 'format', 'gameInfo', 'headToHeadGames', 'header', 'lastFiveGames', 'meta', 'news', 'rosters', 'wallclockAvailable']
+    pickcenter: null
+    odds: null
+    gameInfo: {"venue": {"id": "289216", "guid": "65f7c8c5-b5cc-3299-80c7-fd64cb570d92", "fullName": "GIO Stadium", "address": {"city": "Canberra", "state": "Australia"}, "grass": true, "images": []}, "attendance": 0}
+    core odds: 200 {"count": 0, "pageIndex": 0, "pageSize": 25, "pageCount": 0, "items": []}
+== poly "CFL" 200 eventos 25
+    2026-07-04 Calgary Stampeders vs. British Columbia Lions | mercados 3 | Calgary Stampeders vs. British Columbia Lions; Spread: British Columbia Lions (-2.5); Calgary Stampeders vs. British Columbia Lions: O/U 56.5 | vol 47108.015288
+    2026-11-22 Montreal Alouettes vs. Edmonton Elks | mercados 3 | Montreal Alouettes vs. Edmonton Elks; Spread: Montreal Alouettes (-3.5); Montreal Alouettes vs. Edmonton Elks: O/U 56.5 | vol 45132.310269999994
+    2026-08-02 Hamilton Tiger-Cats vs. Montreal Alouettes | mercados 3 | Hamilton Tiger-Cats vs. Montreal Alouettes; Spread: Montreal Alouettes (-6.5); Hamilton Tiger-Cats vs. Montreal Alouettes: O/U 52.5 | vol 43204.50505799999
+    2026-08-15 Hamilton Tiger-Cats vs. British Columbia Lions | mercados 3 | Hamilton Tiger-Cats vs. British Columbia Lions; Spread: British Columbia Lions (-4.5); Hamilton Tiger-Cats vs. British Columbia Lions: O/U 55.5 | vol 33783.151827
+    2026-07-04 Toronto Argonauts vs. Saskatchewan Roughriders | mercados 3 | Toronto Argonauts vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-5.5); Toronto Argonauts vs. Saskatchewan Roughriders: O/U 56.5 | vol 29219.77295299999
+    2026-08-13 Calgary Stampeders vs. Toronto Argonauts | mercados 2 | Calgary Stampeders vs. Toronto Argonauts; Spread: Toronto Argonauts (-2.5) | vol 28813.695147999988
+    2026-08-01 Calgary Stampeders vs. Winnipeg Blue Bombers | mercados 3 | Calgary Stampeders vs. Winnipeg Blue Bombers; Spread: Calgary Stampeders (-4.5); Calgary Stampeders vs. Winnipeg Blue Bombers: O/U 55.5 | vol 27131.85506100001
+    2026-08-08 Saskatchewan Roughriders vs. Edmonton Elks | mercados 1 | Saskatchewan Roughriders vs. Edmonton Elks | vol 22735.009229
+    2026-07-18 Toronto Argonauts vs. Winnipeg Blue Bombers | mercados 1 | Toronto Argonauts vs. Winnipeg Blue Bombers | vol 22728.467762999997
+    2026-07-31 Edmonton Elks vs. Saskatchewan Roughriders | mercados 3 | Edmonton Elks vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-1.5); Edmonton Elks vs. Saskatchewan Roughriders: O/U 53.5 | vol 21712.803201
+    2026-08-27 Ottawa Redblacks vs. Montreal Alouettes | mercados 1 | Ottawa Redblacks vs. Montreal Alouettes | vol 20668.470962999992
+    2026-06-19 Toronto Argonauts vs. Montreal Alouettes | mercados 3 | Toronto Argonauts vs. Montreal Alouettes; Spread: Montreal Alouettes (-7.5); Toronto Argonauts vs. Montreal Alouettes: O/U 51.5 | vol 20540.088981
+    2026-09-14 Edmonton Elks vs. Calgary Stampeders | mercados 3 | Edmonton Elks vs. Calgary Stampeders; Spread: Edmonton Elks (-1.5); Edmonton Elks vs. Calgary Stampeders: O/U 58.5 | vol 19384.568294000004
+    2026-08-01 Toronto Argonauts vs. British Columbia Lions | mercados 3 | Toronto Argonauts vs. British Columbia Lions; Spread: Toronto Argonauts (-6.5); Toronto Argonauts vs. British Columbia Lions: O/U 53.5 | vol 18893.380387
+    2026-08-08 Calgary Stampeders vs. Hamilton Tiger-Cats | mercados 3 | Calgary Stampeders vs. Hamilton Tiger-Cats; Spread: Calgary Stampeders (-2.5); Calgary Stampeders vs. Hamilton Tiger-Cats: O/U 64.5 | vol 18345.158100999997
+    2026-07-05 Ottawa Redblacks vs. Montreal Alouettes | mercados 3 | Ottawa Redblacks vs. Montreal Alouettes; Spread: Montreal Alouettes (-8.5); Ottawa Redblacks vs. Montreal Alouettes: O/U 55.5 | vol 17662.638104999998
+    2026-08-22 Saskatchewan Roughriders vs. Hamilton Tiger-Cats | mercados 1 | Saskatchewan Roughriders vs. Hamilton Tiger-Cats | vol 17465.097775000002
+    2026-07-26 Winnipeg Blue Bombers vs. Ottawa Redblacks | mercados 3 | Winnipeg Blue Bombers vs. Ottawa Redblacks; Spread: Winnipeg Blue Bombers (-3.5); Winnipeg Blue Bombers vs. Ottawa Redblacks: O/U 56.5 | vol 16616.964528
+    2026-08-21 British Columbia Lions vs. Calgary Stampeders | mercados 1 | British Columbia Lions vs. Calgary Stampeders | vol 15396.133214999998
+    2026-09-06 British Columbia Lions vs. Ottawa Redblacks | mercados 1 | British Columbia Lions vs. Ottawa Redblacks | vol 14531.391121
+    2026-06-19 Hamilton Tiger-Cats vs. Winnipeg Blue Bombers | mercados 3 | Hamilton Tiger-Cats vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-2.5); Hamilton Tiger-Cats vs. Winnipeg Blue Bombers: O/U 51.5 | vol 14503.146078000009
+    2026-08-15 Ottawa Redblacks vs. Saskatchewan Roughriders | mercados 1 | Ottawa Redblacks vs. Saskatchewan Roughriders | vol 13880.050655
+    2026-07-12 Winnipeg Blue Bombers vs. Hamilton Tiger-Cats | mercados 3 | Winnipeg Blue Bombers vs. Hamilton Tiger-Cats; Spread: Hamilton Tiger-Cats (-1.5); Winnipeg Blue Bombers vs. Hamilton Tiger-Cats: O/U 61.5 | vol 13864.383114
+    2026-07-19 Hamilton Tiger-Cats vs. Saskatchewan Roughriders | mercados 1 | Hamilton Tiger-Cats vs. Saskatchewan Roughriders | vol 13861.563019000001
+    2026-07-03 Edmonton Elks vs. Winnipeg Blue Bombers | mercados 3 | Edmonton Elks vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-3.5); Edmonton Elks vs. Winnipeg Blue Bombers: O/U 54.5 | vol 13750.285885
+== poly "Grey Cup" 200 eventos 1
+    2026-07-23 What will Jon Bernthal or Tom Holland say on Hot Ones? | mercados 22 | Will Jon Bernthal or Tom Holland say "Brother" or "Mate" 10+; Will Jon Bernthal or Tom Holland say "Fuck" or "Fucking" 5+ ; Will Jon Bernthal or Tom Holland say "Spider" or "Spider-man; Will Jon Bernthal or Tom Holland say "Milk" 3+ times on Hot  | vol 10076.890440000001
+== poly "Roughriders" 200 eventos 19
+    2026-07-04 Toronto Argonauts vs. Saskatchewan Roughriders | mercados 3 | Toronto Argonauts vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-5.5); Toronto Argonauts vs. Saskatchewan Roughriders: O/U 56.5 | vol 29219.77295299999
+    2026-08-08 Saskatchewan Roughriders vs. Edmonton Elks | mercados 1 | Saskatchewan Roughriders vs. Edmonton Elks | vol 22735.009229
+    2026-07-31 Edmonton Elks vs. Saskatchewan Roughriders | mercados 3 | Edmonton Elks vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-1.5); Edmonton Elks vs. Saskatchewan Roughriders: O/U 53.5 | vol 21712.803201
+    2026-08-22 Saskatchewan Roughriders vs. Hamilton Tiger-Cats | mercados 1 | Saskatchewan Roughriders vs. Hamilton Tiger-Cats | vol 17465.097775000002
+    2026-08-15 Ottawa Redblacks vs. Saskatchewan Roughriders | mercados 1 | Ottawa Redblacks vs. Saskatchewan Roughriders | vol 13880.050655
+    2026-07-19 Hamilton Tiger-Cats vs. Saskatchewan Roughriders | mercados 1 | Hamilton Tiger-Cats vs. Saskatchewan Roughriders | vol 13861.563019000001
+    2026-06-27 Saskatchewan Roughriders vs. Calgary Stampeders | mercados 3 | Saskatchewan Roughriders vs. Calgary Stampeders; Spread: Saskatchewan Roughriders (-1.5); Saskatchewan Roughriders vs. Calgary Stampeders: O/U 49.5 | vol 11228.356524
+    2026-06-20 British Columbia Lions vs. Saskatchewan Roughriders | mercados 3 | British Columbia Lions vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-2.5); British Columbia Lions vs. Saskatchewan Roughriders: O/U 52. | vol 9764.823711000001
+    2026-10-19 Saskatchewan Roughriders vs. Montreal Alouettes | mercados 1 | Saskatchewan Roughriders vs. Montreal Alouettes | vol 8654.351243
+    2026-08-30 Saskatchewan Roughriders vs. British Columbia Lions | mercados 1 | Saskatchewan Roughriders vs. British Columbia Lions | vol 7655.988621000001
+    2026-09-05 Toronto Argonauts vs. Saskatchewan Roughriders | mercados 1 | Toronto Argonauts vs. Saskatchewan Roughriders | vol 4098.944338
+    2026-07-10 Saskatchewan Roughriders vs. Ottawa Redblacks | mercados 3 | Saskatchewan Roughriders vs. Ottawa Redblacks; Spread: Saskatchewan Roughriders (-9.5); Saskatchewan Roughriders vs. Ottawa Redblacks: O/U 51.5 | vol 2513.396295
+    2026-10-31 Edmonton Elks vs. Saskatchewan Roughriders | mercados 3 | Edmonton Elks vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-4.5); Edmonton Elks vs. Saskatchewan Roughriders: O/U 55.5 | vol 2426.372828
+    2026-10-10 Calgary Stampeders vs. Saskatchewan Roughriders | mercados 3 | Calgary Stampeders vs. Saskatchewan Roughriders; Spread: Saskatchewan Roughriders (-5.5); Calgary Stampeders vs. Saskatchewan Roughriders: O/U 63.5 | vol 1685.0403500000002
+    2026-09-13 Winnipeg Blue Bombers vs. Saskatchewan Roughriders | mercados 1 | Winnipeg Blue Bombers vs. Saskatchewan Roughriders | vol 1374.9034770000003
+    2026-09-19 Saskatchewan Roughriders vs. Winnipeg Blue Bombers | mercados 3 | Saskatchewan Roughriders vs. Winnipeg Blue Bombers; Spread: Saskatchewan Roughriders (-3.5); Saskatchewan Roughriders vs. Winnipeg Blue Bombers: O/U 63.5 | vol 1279.043382
+    2026-10-24 Montreal Alouettes vs. Saskatchewan Roughriders | mercados 3 | Montreal Alouettes vs. Saskatchewan Roughriders; Spread: Montreal Alouettes (-1.5); Montreal Alouettes vs. Saskatchewan Roughriders: O/U 59.5 | vol 576.947695
+    2026-11-07 British Columbia Lions vs. Saskatchewan Roughriders | mercados 3 | British Columbia Lions vs. Saskatchewan Roughriders; Spread: British Columbia Lions (-5.5); British Columbia Lions vs. Saskatchewan Roughriders: O/U 57. | vol 261.855805
+    2026-10-03 Saskatchewan Roughriders vs. British Columbia Lions | mercados 3 | Saskatchewan Roughriders vs. British Columbia Lions; Spread: British Columbia Lions (-6.5); Saskatchewan Roughriders vs. British Columbia Lions: O/U 57. | vol 121.80453499999999
+== poly "Blue Bombers" 200 eventos 20
+    2026-08-01 Calgary Stampeders vs. Winnipeg Blue Bombers | mercados 3 | Calgary Stampeders vs. Winnipeg Blue Bombers; Spread: Calgary Stampeders (-4.5); Calgary Stampeders vs. Winnipeg Blue Bombers: O/U 55.5 | vol 27131.85506100001
+    2026-07-18 Toronto Argonauts vs. Winnipeg Blue Bombers | mercados 1 | Toronto Argonauts vs. Winnipeg Blue Bombers | vol 22728.467762999997
+    2026-07-26 Winnipeg Blue Bombers vs. Ottawa Redblacks | mercados 3 | Winnipeg Blue Bombers vs. Ottawa Redblacks; Spread: Winnipeg Blue Bombers (-3.5); Winnipeg Blue Bombers vs. Ottawa Redblacks: O/U 56.5 | vol 16616.964528
+    2026-06-19 Hamilton Tiger-Cats vs. Winnipeg Blue Bombers | mercados 3 | Hamilton Tiger-Cats vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-2.5); Hamilton Tiger-Cats vs. Winnipeg Blue Bombers: O/U 51.5 | vol 14503.146078000009
+    2026-07-12 Winnipeg Blue Bombers vs. Hamilton Tiger-Cats | mercados 3 | Winnipeg Blue Bombers vs. Hamilton Tiger-Cats; Spread: Hamilton Tiger-Cats (-1.5); Winnipeg Blue Bombers vs. Hamilton Tiger-Cats: O/U 61.5 | vol 13864.383114
+    2026-07-03 Edmonton Elks vs. Winnipeg Blue Bombers | mercados 3 | Edmonton Elks vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-3.5); Edmonton Elks vs. Winnipeg Blue Bombers: O/U 54.5 | vol 13750.285885
+    2026-08-07 British Columbia Lions vs. Winnipeg Blue Bombers | mercados 1 | British Columbia Lions vs. Winnipeg Blue Bombers | vol 13476.143861000002
+    2026-11-07 Winnipeg Blue Bombers vs. Toronto Argonauts | mercados 1 | Winnipeg Blue Bombers vs. Toronto Argonauts | vol 9910.462064
+    2026-10-17 Calgary Stampeders vs. Winnipeg Blue Bombers | mercados 1 | Calgary Stampeders vs. Winnipeg Blue Bombers | vol 9071.197995999999
+    2026-10-03 Toronto Argonauts vs. Winnipeg Blue Bombers | mercados 3 | Toronto Argonauts vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-4.5); Toronto Argonauts vs. Winnipeg Blue Bombers: O/U 54.5 | vol 7948.755519
+    2026-08-22 Ottawa Redblacks vs. Winnipeg Blue Bombers | mercados 1 | Ottawa Redblacks vs. Winnipeg Blue Bombers | vol 6721.753033
+    2026-09-05 Montreal Alouettes vs. Winnipeg Blue Bombers | mercados 3 | Montreal Alouettes vs. Winnipeg Blue Bombers; Spread: Montreal Alouettes (-5.5); Montreal Alouettes vs. Winnipeg Blue Bombers: O/U 59.5 | vol 6670.9281359999995
+    2026-11-14 Montreal Alouettes vs. Winnipeg Blue Bombers | mercados 1 | Montreal Alouettes vs. Winnipeg Blue Bombers | vol 4953.597081
+    2026-10-31 Winnipeg Blue Bombers vs. British Columbia Lions | mercados 3 | Winnipeg Blue Bombers vs. British Columbia Lions; Spread: Winnipeg Blue Bombers (-3.5); Winnipeg Blue Bombers vs. British Columbia Lions: O/U 56.5 | vol 4439.152513
+    2026-08-29 Winnipeg Blue Bombers vs. Edmonton Elks | mercados 1 | Winnipeg Blue Bombers vs. Edmonton Elks | vol 3568.0538039999997
+    2026-10-10 Winnipeg Blue Bombers vs. Montreal Alouettes | mercados 3 | Winnipeg Blue Bombers vs. Montreal Alouettes; Spread: Montreal Alouettes (-6.5); Winnipeg Blue Bombers vs. Montreal Alouettes: O/U 59.5 | vol 2614.576185
+    2026-10-24 Winnipeg Blue Bombers vs. Edmonton Elks | mercados 3 | Winnipeg Blue Bombers vs. Edmonton Elks; Spread: Edmonton Elks (-4.5); Winnipeg Blue Bombers vs. Edmonton Elks: O/U 55.5 | vol 1593.568959
+    2026-09-13 Winnipeg Blue Bombers vs. Saskatchewan Roughriders | mercados 1 | Winnipeg Blue Bombers vs. Saskatchewan Roughriders | vol 1374.9034770000003
+    2026-09-19 Saskatchewan Roughriders vs. Winnipeg Blue Bombers | mercados 3 | Saskatchewan Roughriders vs. Winnipeg Blue Bombers; Spread: Saskatchewan Roughriders (-3.5); Saskatchewan Roughriders vs. Winnipeg Blue Bombers: O/U 63.5 | vol 1279.043382
+    2026-06-13 Winnipeg Blue Bombers vs. Calgary Stampeders | mercados 3 | Winnipeg Blue Bombers vs. Calgary Stampeders; Spread: Winnipeg Blue Bombers (-1.5); Winnipeg Blue Bombers vs. Calgary Stampeders: O/U 47.5 | vol 1112.313253
+== poly "Tiger-Cats" 200 eventos 18
+    2026-08-02 Hamilton Tiger-Cats vs. Montreal Alouettes | mercados 3 | Hamilton Tiger-Cats vs. Montreal Alouettes; Spread: Montreal Alouettes (-6.5); Hamilton Tiger-Cats vs. Montreal Alouettes: O/U 52.5 | vol 43204.50505799999
+    2026-08-15 Hamilton Tiger-Cats vs. British Columbia Lions | mercados 3 | Hamilton Tiger-Cats vs. British Columbia Lions; Spread: British Columbia Lions (-4.5); Hamilton Tiger-Cats vs. British Columbia Lions: O/U 55.5 | vol 33783.151827
+    2026-08-08 Calgary Stampeders vs. Hamilton Tiger-Cats | mercados 3 | Calgary Stampeders vs. Hamilton Tiger-Cats; Spread: Calgary Stampeders (-2.5); Calgary Stampeders vs. Hamilton Tiger-Cats: O/U 64.5 | vol 18345.158100999997
+    2026-08-22 Saskatchewan Roughriders vs. Hamilton Tiger-Cats | mercados 1 | Saskatchewan Roughriders vs. Hamilton Tiger-Cats | vol 17465.097775000002
+    2026-06-19 Hamilton Tiger-Cats vs. Winnipeg Blue Bombers | mercados 3 | Hamilton Tiger-Cats vs. Winnipeg Blue Bombers; Spread: Winnipeg Blue Bombers (-2.5); Hamilton Tiger-Cats vs. Winnipeg Blue Bombers: O/U 51.5 | vol 14503.146078000009
+    2026-07-12 Winnipeg Blue Bombers vs. Hamilton Tiger-Cats | mercados 3 | Winnipeg Blue Bombers vs. Hamilton Tiger-Cats; Spread: Hamilton Tiger-Cats (-1.5); Winnipeg Blue Bombers vs. Hamilton Tiger-Cats: O/U 61.5 | vol 13864.383114
+    2026-07-19 Hamilton Tiger-Cats vs. Saskatchewan Roughriders | mercados 1 | Hamilton Tiger-Cats vs. Saskatchewan Roughriders | vol 13861.563019000001
+    2026-06-26 British Columbia Lions vs. Hamilton Tiger-Cats | mercados 3 | British Columbia Lions vs. Hamilton Tiger-Cats; Spread: British Columbia Lions (-1.5); British Columbia Lions vs. Hamilton Tiger-Cats: O/U 58.5 | vol 9504.972070000002
+    2026-09-05 Hamilton Tiger-Cats vs. Calgary Stampeders | mercados 3 | Hamilton Tiger-Cats vs. Calgary Stampeders; Spread: Calgary Stampeders (-6.5); Hamilton Tiger-Cats vs. Calgary Stampeders: O/U 59.5 | vol 8246.579950000001
+    2026-07-25 Toronto Argonauts vs. Hamilton Tiger-Cats | mercados 3 | Toronto Argonauts vs. Hamilton Tiger-Cats; Spread: Toronto Argonauts (-4.5); Toronto Argonauts vs. Hamilton Tiger-Cats: O/U 56.5 | vol 7316.383089
+    2026-10-09 Hamilton Tiger-Cats vs. Ottawa Redblacks | mercados 3 | Hamilton Tiger-Cats vs. Ottawa Redblacks; Spread: Hamilton Tiger-Cats (-1.5); Hamilton Tiger-Cats vs. Ottawa Redblacks: O/U 60.5 | vol 7209.530439
+    2026-09-14 Toronto Argonauts vs. Hamilton Tiger-Cats | mercados 3 | Toronto Argonauts vs. Hamilton Tiger-Cats; Spread: Toronto Argonauts (-3.5); Toronto Argonauts vs. Hamilton Tiger-Cats: O/U 58.5 | vol 5875.802628
+    2026-10-31 Ottawa Redblacks vs. Hamilton Tiger-Cats | mercados 3 | Ottawa Redblacks vs. Hamilton Tiger-Cats; Spread: Hamilton Tiger-Cats (-4.5); Ottawa Redblacks vs. Hamilton Tiger-Cats: O/U 58.5 | vol 4501.142155
+    2026-09-25 Montreal Alouettes vs. Hamilton Tiger-Cats | mercados 3 | Montreal Alouettes vs. Hamilton Tiger-Cats; Spread: Montreal Alouettes (-4.5); Montreal Alouettes vs. Hamilton Tiger-Cats: O/U 59.5 | vol 3376.6773699999994
+    2026-08-29 Hamilton Tiger-Cats vs. Toronto Argonauts | mercados 1 | Hamilton Tiger-Cats vs. Toronto Argonauts | vol 1895.9749320000003
+    2026-06-11 Montreal Alouettes vs. Hamilton Tiger-Cats | mercados 3 | Montreal Alouettes vs. Hamilton Tiger-Cats; Spread: Montreal Alouettes (-1.5); Montreal Alouettes vs. Hamilton Tiger-Cats: O/U 50.5 | vol 1366.507861
+    2026-10-16 Edmonton Elks vs. Hamilton Tiger-Cats | mercados 1 | Edmonton Elks vs. Hamilton Tiger-Cats | vol 1116.737458
+    2026-10-03 Hamilton Tiger-Cats vs. Edmonton Elks | mercados 3 | Hamilton Tiger-Cats vs. Edmonton Elks; Spread: Edmonton Elks (-4.5); Hamilton Tiger-Cats vs. Edmonton Elks: O/U 52.5 | vol 382.262326
+== poly "rugby" 200 eventos 25
+    2025-10-07 National Rugby League Winner  | mercados 22 | Will the Melbourne Storm win the 2025 National Rugby League?; Will the Canterbury Bulldogs win the 2025 National Rugby Lea; Will the Canberra Raiders win the 2025 National Rugby League; Will the New Zealand Warriors win the 2025 National Rugby Le | vol 190521.135331
+    2026-06-06 Top 14: Toulouse vs Lyon Rugby | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 19117.195269
+    2026-02-21 Top 14: Lyon Rugby vs Montauban | mercados 3 | Will Lyon Rugby win?; Will the match end in a draw?; Will Montauban win? | vol 17162.113423
+    2026-04-25 United Rugby Championship: Scarlets vs Cardiff Rugby | mercados 3 | Will Scarlets win?; Will the match end in a draw?; Will Cardiff Rugby win? | vol 10736.698964
+    2026-02-07 United Rugby Championship: Ulster vs Cardiff Rugby | mercados 3 | Will Ulster win?; Will the match end in a draw?; Will Cardiff Rugby win? | vol 10321.85
+    2026-03-06 United Rugby Championship: Cardiff Rugby vs Leinster | mercados 3 | Will Cardiff Rugby win?; Will the match end in a draw?; Will Leinster win? | vol 8679.158104
+    2026-11-14 Top 14: Montpellier vs Lyon Rugby | mercados 3 | Will Montpellier win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 6568.384027
+    2026-09-03 Pro D2: Soyaux Angouleme vs. Colomiers Rugby | mercados 3 | Will Soyaux Angouleme win in regulation?; Will the match end in a draw?; Will Colomiers Rugby win in regulation? | vol 6224.04
+    2026-06-30 United Rugby Championship: Winner | mercados 27 | Will Leinster win the 2026 United Rugby Championship Grand F; Will Munster win the 2026 United Rugby Championship Grand Fi; Will Connacht win the 2026 United Rugby Championship Grand F; Will Ulster win the 2026 United Rugby Championship Grand Fin | vol 5954.224662
+    2026-04-25 Top 14: ASM Clermont Auvergne vs Lyon Rugby | mercados 3 | Will ASM Clermont Auvergne win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 5474.579773000001
+    2026-06-21 Super Rugby Pacific: Winner | mercados 22 | Will Blues win the 2026 Super Rugby Pacific Grand Final?; Will Chiefs win the 2026 Super Rugby Pacific Grand Final?; Will Crusaders win the 2026 Super Rugby Pacific Grand Final?; Will Highlanders win the 2026 Super Rugby Pacific Grand Fina | vol 5072.77378
+    2026-03-07 Top 14: Lyon Rugby vs Toulon | mercados 3 | Will Lyon Rugby win?; Will the match end in a draw?; Will Toulon win? | vol 4510.373692
+    2026-10-31 Top 14: Bayonne vs Lyon Rugby | mercados 3 | Will Bayonne win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 3532.8578539999994
+    2026-02-07 Top 14: La Rochelle vs Lyon Rugby | mercados 3 | Will La Rochelle win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 3424.52
+    2026-06-21 Premiership Rugby: Winner | mercados 21 | Will Bath win the 2026 English Premiership Rugby Final?; Will Bristol Bears win the 2026 English Premiership Rugby Fi; Will Exeter Chiefs win the 2026 English Premiership Rugby Fi; Will Gloucester win the 2026 English Premiership Rugby Final | vol 2774.987199
+    2026-06-06 United Rugby Championship: Stormers vs Cardiff Rugby | mercados 3 | Will Stormers win?; Will the match end in a draw?; Will Cardiff Rugby win? | vol 2415.3786669999995
+    2026-05-22 United Rugby Championship: Cardiff Rugby vs Stormers | mercados 3 | Will Cardiff Rugby win?; Will the match end in a draw?; Will Stormers win? | vol 2278.7289840000003
+    2026-05-16 Top 14: Stade Francais vs Lyon Rugby | mercados 3 | Will Stade Francais win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 1714.1023
+    2026-11-16 2026 Rugby League World Cup Winner | mercados 11 | Will Australia win the 2026 Rugby League World Cup?; Will New Zealand win the 2026 Rugby League World Cup?; Will Tonga win the 2026 Rugby League World Cup?; Will Samoa win the 2026 Rugby League World Cup? | vol 1673.329215
+    2026-05-01 United Rugby Championship: Cardiff Rugby vs Ospreys | mercados 3 | Will Cardiff Rugby win?; Will the match end in a draw?; Will Ospreys win? | vol 1309.798886
+    2026-05-23 Top 14: Lyon Rugby vs Bayonne | mercados 3 | Will Lyon Rugby win?; Will the match end in a draw?; Will Bayonne win? | vol 1268.906153
+    2026-12-12 Top 14: Castres Olympique vs Lyon Rugby | mercados 3 | Will Castres Olympique win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 1240.3036489999997
+    2026-01-31 Top 14: Racing 92 vs Lyon Rugby | mercados 3 | Will Racing 92 win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 1121.98524
+    2026-04-04 Top 14: Lyon Rugby vs Union Bordeaux Begles | mercados 3 | Will Lyon Rugby win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 1049.876602
+    2026-10-17 United Rugby Championship: Leinster vs Cardiff Rugby | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Cardiff Rugby win? | vol 1033.4715500000002
+== poly "Six Nations" 200 eventos 16
+    2026-03-14 Six Nations Champion 2026 | mercados 7 | Will France win the 2026 Six Nations championship?; Will England win the 2026 Six Nations championship?; Will Italy win the 2026 Six Nations championship?; Will Scotland win the 2026 Six Nations championship? | vol 8241.055369
+    2026-02-21 Six Nations: Scotland vs England | mercados 3 | Will Scotland win?; Will the match end in a draw?; Will England win? | vol 229066.520103
+    2026-02-28 Six Nations: England vs Ireland | mercados 3 | Will England win?; Will the match end in a draw?; Will Ireland win? | vol 212788.395477
+    2026-03-01 Six Nations: France vs Italy | mercados 3 | Will France win?; Will the match end in a draw?; Will Italy win? | vol 153119.678053
+    2026-02-21 Six Nations: Ireland vs Italy | mercados 3 | Will Ireland win?; Will the match end in a draw?; Will Italy win? | vol 135688.177777
+    2026-02-28 Six Nations: Wales vs Scotland | mercados 3 | Will Wales win?; Will the match end in a draw?; Will Scotland win? | vol 127010.034929
+    2026-02-12 Six Nations: France vs Ireland | mercados 3 | Will France win?; Will the match end in a draw?; Will Ireland win? | vol 114237.949965
+    2026-02-22 Six Nations: Wales vs France | mercados 3 | Will Wales win?; Will the match end in a draw?; Will France win? | vol 75267.516048
+    2026-02-14 Six Nations: England vs Wales | mercados 3 | Will England win?; Will the match end in a draw?; Will Wales win? | vol 63288.131575
+    2026-02-14 Six Nations: Italy vs Scotland | mercados 3 | Will Italy win?; Will the match end in a draw?; Will Scotland win? | vol 38486.407151
+    2026-03-21 Six Nations: Ireland vs Scotland | mercados 3 | Will Ireland win?; Will the match end in a draw?; Will Scotland win? | vol None
+    2026-03-21 Six Nations: Wales vs Italy | mercados 3 | Will Wales win?; Will the match end in a draw?; Will Italy win? | vol None
+    2026-03-21 Six Nations: France vs England | mercados 3 | Will France win?; Will the match end in a draw?; Will England win? | vol None
+    2026-03-14 Six Nations: Scotland vs France | mercados 3 | Will Scotland win?; Will the match end in a draw?; Will France win? | vol None
+    2026-03-14 Six Nations: Italy vs England | mercados 3 | Will Italy win?; Will the match end in a draw?; Will England win? | vol None
+    2026-03-13 Six Nations: Ireland vs Wales | mercados 3 | Will Ireland win?; Will the match end in a draw?; Will Wales win? | vol None
+== poly "Premiership Rugby" 200 eventos 25
+    2026-06-21 Premiership Rugby: Winner | mercados 21 | Will Bath win the 2026 English Premiership Rugby Final?; Will Bristol Bears win the 2026 English Premiership Rugby Fi; Will Exeter Chiefs win the 2026 English Premiership Rugby Fi; Will Gloucester win the 2026 English Premiership Rugby Final | vol 2774.987199
+    2026-12-26 Premiership Rugby: Northampton Saints vs Exeter Chiefs | mercados 3 | Will Northampton Saints win?; Will the match end in a draw?; Will Exeter Chiefs win? | vol 20.25213
+    2026-05-02 Premiership Rugby: Northampton Saints vs Bath | mercados 3 | Will Northampton Saints win?; Will the match end in a draw?; Will Bath win? | vol 20108.880572000002
+    2026-04-24 Premiership Rugby: Bristol Bears vs Gloucester | mercados 3 | Will Bristol Bears win?; Will the match end in a draw?; Will Gloucester win? | vol 16027.442834000005
+    2026-10-16 Premiership Rugby: Leicester Tigers vs Gloucester | mercados 3 | Will Leicester Tigers win?; Will the match end in a draw?; Will Gloucester win? | vol 14677.533428000004
+    2026-04-25 Premiership Rugby: Leicester Tigers vs Newcastle Red Bulls | mercados 3 | Will Leicester Tigers win?; Will the match end in a draw?; Will Newcastle Red Bulls win? | vol 10434.094049
+    2026-06-07 Premiership Rugby: Leicester Tigers vs Exeter Chiefs | mercados 3 | Will Leicester Tigers win?; Will the match end in a draw?; Will Exeter Chiefs win? | vol 10370.067536
+    2026-04-04 Premiership Rugby: Saracens vs Northampton Saints | mercados 3 | Will Saracens win?; Will the match end in a draw?; Will Northampton Saints win? | vol 9402.306611
+    2026-06-19 Premiership Rugby: Northampton Saints vs Leicester Tigers | mercados 3 | Will Northampton Saints win?; Will the match end in a draw?; Will Leicester Tigers win? | vol 7211.253786000003
+    2026-04-05 Premiership Rugby: Sale Sharks vs Bath | mercados 3 | Will Sale Sharks win?; Will the match end in a draw?; Will Bath win? | vol 7013.669929999998
+    2026-06-20 Premiership Rugby: Bath vs Exeter Chiefs | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Exeter Chiefs win? | vol 6975.222687
+    2026-10-11 Premiership Rugby: Saracens vs Sale Sharks | mercados 3 | Will Saracens win?; Will the match end in a draw?; Will Sale Sharks win? | vol 5164.603202
+    2026-04-25 Premiership Rugby: Bath vs Harlequins | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Harlequins win? | vol 4517.728644999997
+    2026-01-30 Premiership Rugby: Gloucester vs Bath | mercados 3 | Will Gloucester win?; Will the match end in a draw?; Will Bath win? | vol 4477.018399
+    2026-05-23 Premiership Rugby: Saracens vs Gloucester | mercados 3 | Will Saracens win?; Will the match end in a draw?; Will Gloucester win? | vol 4403.502149
+    2026-05-01 Premiership Rugby: Newcastle Red Bulls vs Bristol Bears | mercados 3 | Will Newcastle Red Bulls win?; Will the match end in a draw?; Will Bristol Bears win? | vol 3784.012258
+    2026-01-31 Premiership Rugby: Sale Sharks vs Northampton Saints | mercados 3 | Will Sale Sharks win?; Will the match end in a draw?; Will Northampton Saints win? | vol 3679.19902
+    2026-05-24 Premiership Rugby: Sale Sharks vs Leicester Tigers | mercados 3 | Will Sale Sharks win?; Will the match end in a draw?; Will Leicester Tigers win? | vol 3679.13364
+    2026-06-13 Premiership Rugby: Harlequins vs Northampton Saints | mercados 3 | Will Harlequins win?; Will the match end in a draw?; Will Northampton Saints win? | vol 3641.636894
+    2026-05-23 Premiership Rugby: Bath vs Newcastle Red Bulls | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Newcastle Red Bulls win? | vol 3357.094208
+    2026-01-31 Premiership Rugby: Exeter Chiefs vs Bristol Bears | mercados 3 | Will Exeter Chiefs win?; Will the match end in a draw?; Will Bristol Bears win? | vol 3335.151507
+    2026-05-15 Premiership Rugby: Gloucester vs Sale Sharks | mercados 3 | Will Gloucester win?; Will the match end in a draw?; Will Sale Sharks win? | vol 3216.8193570000003
+    2026-04-04 Premiership Rugby: Bristol Bears vs Harlequins | mercados 3 | Will Bristol Bears win?; Will the match end in a draw?; Will Harlequins win? | vol 2980.398252
+    2026-04-25 Premiership Rugby: Exeter Chiefs vs Northampton Saints | mercados 3 | Will Exeter Chiefs win?; Will the match end in a draw?; Will Northampton Saints win? | vol 2605.656338
+    2026-05-17 Premiership Rugby: Newcastle Red Bulls vs Harlequins | mercados 3 | Will Newcastle Red Bulls win?; Will the match end in a draw?; Will Harlequins win? | vol 2510.516174
+== poly "Top 14" 200 eventos 25
+    2026-06-28 French Top 14: Winner | mercados 25 | Will Bordeaux-Bègles win the 2026 Top 14 Final?; Will Castres win the 2026 Top 14 Final?; Will La Rochelle win the 2026 Top 14 Final?; Will Lyon win the 2026 Top 14 Final? | vol 7445.336408
+    2026-06-06 Top 14: Toulon vs Union Bordeaux Begles | mercados 3 | Will Toulon win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 63882.03502800001
+    2026-02-21 Top 14: Toulon vs ASM Clermont Auvergne | mercados 3 | Will Toulon win?; Will the match end in a draw?; Will ASM Clermont Auvergne win? | vol 25699.350128
+    2026-04-25 Top 14: Racing 92 vs Stade Francais | mercados 3 | Will Racing 92 win?; Will the match end in a draw?; Will Stade Francais win? | vol 20273.644156
+    2026-06-06 Top 14: Toulouse vs Lyon Rugby | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Lyon Rugby win? | vol 19117.195269
+    2026-05-16 Top 14: Montpellier vs Montauban | mercados 3 | Will Montpellier win?; Will the match end in a draw?; Will Montauban win? | vol 17812.13285
+    2026-02-21 Top 14: Lyon Rugby vs Montauban | mercados 3 | Will Lyon Rugby win?; Will the match end in a draw?; Will Montauban win? | vol 17162.113423
+    2026-06-06 Top 14: Montpellier vs Pau | mercados 3 | Will Montpellier win?; Will the match end in a draw?; Will Pau win? | vol 15908.767365000002
+    2026-05-23 Top 14: Pau vs ASM Clermont Auvergne | mercados 3 | Will Pau win?; Will the match end in a draw?; Will ASM Clermont Auvergne win? | vol 15445.357644000002
+    2026-01-31 Top 14: Toulon vs Montpellier | mercados 3 | Will Toulon win?; Will the match end in a draw?; Will Montpellier win? | vol 13403.119147
+    2026-07-04 Top 14: Toulouse vs Montpellier | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Montpellier win? | vol 13148.743069
+    2026-06-06 Top 14: Stade Francais vs Bayonne | mercados 3 | Will Stade Francais win?; Will the match end in a draw?; Will Bayonne win? | vol 10843.444182000001
+    2026-04-04 Top 14: Pau vs Racing 92 | mercados 3 | Will Pau win?; Will the match end in a draw?; Will Racing 92 win? | vol 10715.153191
+    2026-10-18 Top 14: Toulouse vs Bayonne | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Bayonne win? | vol 10212.751328999999
+    2026-06-21 Top 14: Stade Francais vs La Rochelle | mercados 3 | Will Stade Francais win?; Will the match end in a draw?; Will La Rochelle win? | vol 9329.560862999999
+    2026-03-08 Top 14: Pau vs Union Bordeaux Begles | mercados 3 | Will Pau win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 9042.626117
+    2026-06-26 Top 14: Toulouse vs Racing 92 | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Racing 92 win? | vol 8881.749140000002
+    2026-05-16 Top 14: Pau vs Castres Olympique | mercados 3 | Will Pau win?; Will the match end in a draw?; Will Castres Olympique win? | vol 8856.32425
+    2026-06-20 Top 14: Pau vs Racing 92 | mercados 3 | Will Pau win?; Will the match end in a draw?; Will Racing 92 win? | vol 8001.2539099999985
+    2026-05-02 Top 14: Montauban vs Racing 92 | mercados 3 | Will Montauban win?; Will the match end in a draw?; Will Racing 92 win? | vol 7947.689547
+    2026-02-22 Top 14: Stade Francais vs Toulouse | mercados 3 | Will Stade Francais win?; Will the match end in a draw?; Will Toulouse win? | vol 7748.020475
+    2026-10-03 Top 14: Perpignan vs Union Bordeaux Begles | mercados 3 | Will Perpignan win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 7589.285404000001
+    2026-04-25 Top 14: La Rochelle vs Union Bordeaux Begles | mercados 3 | Will La Rochelle win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 7505.622037
+    2026-11-07 Top 14: ASM Clermont Auvergne vs Racing 92 | mercados 3 | Will ASM Clermont Auvergne win?; Will the match end in a draw?; Will Racing 92 win? | vol 7386.074399000001
+    2026-06-06 Top 14: Montauban vs La Rochelle | mercados 3 | Will Montauban win?; Will the match end in a draw?; Will La Rochelle win? | vol 6698.180777
+== poly "Super League" 200 eventos 25
+    2026-09-26 Super League: Warrington Wolves vs Hull Kingston Rovers | mercados 1 | Warrington Wolves vs. Hull Kingston Rovers | vol 18681.363084
+    2026-09-12 Super League: Catalans Dragons vs York Knights | mercados 1 | Catalans Dragons vs. York Knights | vol 1076.058306
+    2026-08-30 Super League: York Knights vs Leeds Rhinos | mercados 1 | York Knights vs. Leeds Rhinos | vol 530.233559
+    2026-09-03 Super League: Wigan Warriors vs Hull Kingston Rovers | mercados 1 | Wigan Warriors vs. Hull Kingston Rovers | vol 446.126081
+    2026-08-22 Super League: Bradford Bulls vs Wigan Warriors | mercados 1 | Bradford Bulls vs. Wigan Warriors | vol 409.50849999999997
+    2026-09-11 Super League: Leigh Leopards vs St Helens | mercados 1 | Leigh Leopards vs. St Helens | vol 275.110909
+    2026-08-14 Super League: Wakefield Trinity vs Leeds Rhinos | mercados 1 | Wakefield Trinity vs. Leeds Rhinos | vol 260.021567
+    2026-08-20 Super League: Hull Kingston Rovers vs Catalans Dragons | mercados 1 | Hull Kingston Rovers vs. Catalans Dragons | vol 246.712553
+    2026-09-12 Super League: Leeds Rhinos vs Wigan Warriors | mercados 1 | Leeds Rhinos vs. Wigan Warriors | vol 244.527034
+    2026-09-11 Super League: Toulouse Olympique vs Hull FC | mercados 1 | Toulouse Olympique vs. Hull FC | vol 238.547615
+    2026-09-04 Super League: Castleford Tigers vs Catalans Dragons | mercados 1 | Castleford Tigers vs. Catalans Dragons | vol 228.628296
+    2026-08-15 Super League: Bradford Bulls vs Warrington Wolves | mercados 1 | Bradford Bulls vs. Warrington Wolves | vol 223.33861299999998
+    2026-08-20 Super League: Leeds Rhinos vs Leigh Leopards | mercados 1 | Leeds Rhinos vs. Leigh Leopards | vol 207.68356300000002
+    2026-09-05 Super League: Hull FC vs Warrington Wolves | mercados 1 | Hull FC vs. Warrington Wolves | vol 183.3637
+    2026-08-29 Super League: Catalans Dragons vs Hull FC | mercados 1 | Catalans Dragons vs. Hull FC | vol 156
+    2026-08-15 Super League: Wigan Warriors vs Toulouse Olympique | mercados 1 | Wigan Warriors vs. Toulouse Olympique | vol 148.663812
+    2026-08-20 Super League: Warrington Wolves vs York Knights | mercados 1 | Warrington Wolves vs. York Knights | vol 137.98
+    2026-08-30 Super League: Warrington Wolves vs Huddersfield Giants | mercados 1 | Warrington Wolves vs. Huddersfield Giants | vol 124.49
+    2026-09-05 Super League: Toulouse Olympique vs Bradford Bulls | mercados 1 | Toulouse Olympique vs. Bradford Bulls | vol 104.24509599999999
+    2026-08-14 Super League: Leigh Leopards vs York Knights | mercados 1 | Leigh Leopards vs. York Knights | vol 100.43179
+    2026-09-25 Super League: Wakefield Trinity vs Leigh Leopards | mercados 1 | Wakefield Trinity vs. Leigh Leopards | vol 92.463767
+    2026-08-22 Super League: Toulouse Olympique vs Huddersfield Giants | mercados 1 | Toulouse Olympique vs. Huddersfield Giants | vol 85.99000000000001
+    2026-08-22 Super League: Wakefield Trinity vs St Helens | mercados 1 | Wakefield Trinity vs. St Helens | vol 84.29
+    2026-09-12 Super League: Wakefield Trinity vs Warrington Wolves | mercados 1 | Wakefield Trinity vs. Warrington Wolves | vol 76.746096
+    2026-09-11 Super League: Hull Kingston Rovers vs Huddersfield Giants | mercados 1 | Hull Kingston Rovers vs. Huddersfield Giants | vol 74.436672
+== poly "URC" 200 eventos 1
+    2026-02-22 BAFTA Film Awards: Outstanding Debut Winner | mercados 22 | Will "The Ceremony" win Outstanding Debut at the 2026 BAFTA ; Will "The Man in My Basement" win Outstanding Debut at the 2; Will "Mother Vera" win Outstanding Debut at the 2026 BAFTA A; Will "My Father's Shadow" win Outstanding Debut at the 2026  | vol 26483.173752
+== poly "Champions Cup" 200 eventos 25
+    2027-06-30 CONCACAF Champions Cup 2027 Winner | mercados 41 | Will Cruz Azul win the 2027 CONCACAF Champions Cup?; Will Club America win the 2027 CONCACAF Champions Cup?; Will Toluca win the 2027 CONCACAF Champions Cup?; Will Tigres UANL win the 2027 CONCACAF Champions Cup? | vol 1651.1
+    2026-05-30 European Rugby Champions Cup: Leinster vs Union Bordeaux Begles | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 33119.696657
+    2026-01-23 European Rugby Champions Cup: Bath vs Edinburgh | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Edinburgh win? | vol 26355.664083
+    2026-05-09 European Rugby Champions Cup: Leinster vs Toulon | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Toulon win? | vol 19873.796656
+    2026-10-24 European Rugby Champions Cup: ASM Clermont Auvergne vs Leinster | mercados 3 | Will ASM Clermont Auvergne win?; Will the match end in a draw?; Will Leinster win? | vol 15569.16556
+    2026-10-24 European Rugby Champions Cup: Bath vs Montpellier | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Montpellier win? | vol 15383.216695999998
+    2026-01-24 European Rugby Champions Cup: Toulouse vs Sale Sharks | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Sale Sharks win? | vol 14448.442441
+    2026-01-25 European Rugby Champions Cup: Northampton Saints vs Scarlets | mercados 3 | Will Northampton Saints win?; Will the match end in a draw?; Will Scarlets win? | vol 13651.782364
+    2026-10-25 European Rugby Champions Cup: Toulouse vs Exeter Chiefs | mercados 3 | Will Toulouse win?; Will the match end in a draw?; Will Exeter Chiefs win? | vol 11176.605128
+    2026-04-11 European Rugby Champions Cup: Bath vs Saracens | mercados 3 | Will Bath win?; Will the match end in a draw?; Will Saracens win? | vol 10531.468383
+    2026-04-19 European Rugby Champions Cup: Union Bordeaux Begles vs Toulouse | mercados 3 | Will Union Bordeaux Begles win?; Will the match end in a draw?; Will Toulouse win? | vol 8481.768337
+    2026-12-19 European Rugby Champions Cup: Montpellier vs Bulls | mercados 3 | Will Montpellier win?; Will the match end in a draw?; Will Bulls win? | vol 7143.873550000001
+    2026-04-11 European Rugby Champions Cup: Toulon vs Stormers | mercados 3 | Will Toulon win?; Will the match end in a draw?; Will Stormers win? | vol 6959.808515999999
+    2026-12-19 European Rugby Champions Cup: Leinster vs Sale Sharks | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Sale Sharks win? | vol 6812.882776
+    2026-05-09 European Rugby Champions Cup: Union Bordeaux Begles vs Bath | mercados 3 | Will Union Bordeaux Begles win?; Will the match end in a draw?; Will Bath win? | vol 6750.163777999999
+    2026-10-25 European Rugby Champions Cup: Pau vs Leicester Tigers | mercados 3 | Will Pau win?; Will the match end in a draw?; Will Leicester Tigers win? | vol 6487.404622
+    2026-01-24 European Rugby Champions Cup: Sharks vs ASM Clermont Auvergne | mercados 3 | Will Sharks win?; Will the match end in a draw?; Will ASM Clermont Auvergne win? | vol 6321.03326
+    2026-01-18 European Rugby Champions Cup: Toulon vs Munster | mercados 3 | Will Toulon win?; Will the match end in a draw?; Will Munster win? | vol 5966.2892
+    2026-12-19 European Rugby Champions Cup: Saracens vs La Rochelle | mercados 3 | Will Saracens win?; Will the match end in a draw?; Will La Rochelle win? | vol 5562.293583
+    2026-04-11 European Rugby Champions Cup: Glasgow Warriors vs Bulls | mercados 3 | Will Glasgow Warriors win?; Will the match end in a draw?; Will Bulls win? | vol 5371.02949
+    2026-01-25 European Rugby Champions Cup: La Rochelle vs Harlequins | mercados 3 | Will La Rochelle win?; Will the match end in a draw?; Will Harlequins win? | vol 5193.498001
+    2026-01-25 European Rugby Champions Cup: Glasgow Warriors vs Saracens | mercados 3 | Will Glasgow Warriors win?; Will the match end in a draw?; Will Saracens win? | vol 4997.532707
+    2026-01-17 European Rugby Champions Cup: Scarlets vs Pau | mercados 3 | Will Scarlets win?; Will the match end in a draw?; Will Pau win? | vol 4817.495
+    2026-01-18 European Rugby Champions Cup: Union Bordeaux Begles vs Northampton Saints | mercados 3 | Will Union Bordeaux Begles win?; Will the match end in a draw?; Will Northampton Saints win? | vol 4432.95
+    2026-04-12 European Rugby Champions Cup: Leinster vs Edinburgh | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Edinburgh win? | vol 4407.752649
+== poly "Leinster" 200 eventos 25
+    2026-05-30 European Rugby Champions Cup: Leinster vs Union Bordeaux Begles | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Union Bordeaux Begles win? | vol 33119.696657
+    2026-05-09 European Rugby Champions Cup: Leinster vs Toulon | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Toulon win? | vol 19873.796656
+    2026-10-24 European Rugby Champions Cup: ASM Clermont Auvergne vs Leinster | mercados 3 | Will ASM Clermont Auvergne win?; Will the match end in a draw?; Will Leinster win? | vol 15569.16556
+    2026-03-06 United Rugby Championship: Cardiff Rugby vs Leinster | mercados 3 | Will Cardiff Rugby win?; Will the match end in a draw?; Will Leinster win? | vol 8679.158104
+    2026-12-19 European Rugby Champions Cup: Leinster vs Sale Sharks | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Sale Sharks win? | vol 6812.882776
+    2026-01-31 United Rugby Championship: Connacht vs Leinster | mercados 3 | Will Connacht win?; Will the match end in a draw?; Will Leinster win? | vol 6205.43
+    2026-04-12 European Rugby Champions Cup: Leinster vs Edinburgh | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Edinburgh win? | vol 4407.752649
+    2026-04-18 European Rugby Champions Cup: Leinster vs Sale Sharks | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Sale Sharks win? | vol 3740.519811
+    2026-07-30 Inter-Provincial One Day: Leinster Lightning vs North-West Warriors | mercados 1 | Inter-Provincial One Day: Leinster Lightning vs North-West W | vol 3033.215119
+    2026-10-10 United Rugby Championship: Sharks vs Leinster | mercados 3 | Will Sharks win?; Will the match end in a draw?; Will Leinster win? | vol 2567.098967
+    2026-06-26 United Rugby Championship: Leinster vs Bulls | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Bulls win? | vol 2281.6613079999997
+    2026-04-03 United Rugby Championship: Leinster vs Scarlets | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Scarlets win? | vol 1974.9105169999998
+    2026-06-06 United Rugby Championship: Leinster vs Lions | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Lions win? | vol 1941.755029
+    2026-04-24 United Rugby Championship: Ulster vs Leinster | mercados 3 | Will Ulster win?; Will the match end in a draw?; Will Leinster win? | vol 1548.235007
+    2026-05-23 United Rugby Championship: Leinster vs Ospreys | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Ospreys win? | vol 1512.746499
+    2026-05-16 United Rugby Championship: Leinster vs Lions | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Lions win? | vol 1359.147146
+    2026-10-03 United Rugby Championship: Lions vs Leinster | mercados 3 | Will Lions win?; Will the match end in a draw?; Will Leinster win? | vol 1270.6734649999999
+    2026-10-17 United Rugby Championship: Leinster vs Cardiff Rugby | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Cardiff Rugby win? | vol 1033.4715500000002
+    2026-01-24 European Rugby Champions Cup: Bayonne vs Leinster | mercados 3 | Will Bayonne win?; Will the match end in a draw?; Will Leinster win? | vol 973.880631
+    2026-11-06 United Rugby Championship: Connacht vs Leinster | mercados 3 | Will Connacht win?; Will the match end in a draw?; Will Leinster win? | vol 830.580323
+    2026-02-07 United Rugby Championship: Leinster vs Edinburgh | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Edinburgh win? | vol 583.662479
+    2026-12-26 United Rugby Championship: Leinster vs Glasgow Warriors | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Glasgow Warriors win? | vol 298.038881
+    2026-05-02 United Rugby Championship: Benetton Treviso vs Leinster | mercados 3 | Will Benetton Treviso win?; Will the match end in a draw?; Will Leinster win? | vol 183.861272
+    2026-12-11 United Rugby Championship: Ospreys vs Leinster | mercados 3 | Will Ospreys win?; Will the match end in a draw?; Will Leinster win? | vol 41.333198
+    2026-10-31 United Rugby Championship: Leinster vs Munster | mercados 3 | Will Leinster win?; Will the match end in a draw?; Will Munster win? | vol 2.380953
+== poly "Toulouse" 200 eventos 25
+    2026-12-18 OGC Nice vs. Toulouse FC | mercados 3 | Will OGC Nice win on 2026-12-18?; Will OGC Nice vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-12-18? | vol 208.86
+    2026-02-28 Stade Rennais FC 1901 vs. Toulouse FC | mercados 3 | Will Stade Rennais FC 1901 win on 2026-02-28?; Will Stade Rennais FC 1901 vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-02-28? | vol 3201712.000103
+    2026-04-03 Paris Saint-Germain FC vs. Toulouse FC | mercados 3 | Will Paris Saint-Germain FC win on 2026-04-03?; Will Paris Saint-Germain FC vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-04-03? | vol 2767992.7055749763
+    2026-05-17 FC Nantes vs. Toulouse FC | mercados 3 | Will FC Nantes win on 2026-05-17?; Will FC Nantes vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-05-17? | vol 1678128.398100001
+    2026-12-04 Toulouse FC vs. Paris Saint-Germain FC | mercados 3 | Will Toulouse FC win on 2026-12-04?; Will Toulouse FC vs. Paris Saint-Germain FC end in a draw?; Will Paris Saint-Germain FC win on 2026-12-04? | vol 1489015.1994370003
+    2026-04-17 Racing Club de Lens vs. Toulouse FC | mercados 3 | Will Racing Club de Lens win on 2026-04-17?; Will Racing Club de Lens vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-04-17? | vol 1248275.460447
+    2026-05-03 RC Strasbourg Alsace vs. Toulouse FC | mercados 3 | Will RC Strasbourg Alsace win on 2026-05-03?; Will RC Strasbourg Alsace vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-05-03? | vol 906999.8469550012
+    2026-04-25 Toulouse FC vs. AS Monaco FC | mercados 3 | Will Toulouse FC win on 2026-04-25?; Will Toulouse FC vs. AS Monaco FC end in a draw?; Will AS Monaco FC win on 2026-04-25? | vol 406027.9221539994
+    2026-11-06 Toulouse FC vs. RC Strasbourg Alsace | mercados 3 | Will Toulouse FC win on 2026-11-06?; Will Toulouse FC vs. RC Strasbourg Alsace end in a draw?; Will RC Strasbourg Alsace win on 2026-11-06? | vol 405022.461122
+    2026-09-03 Toulouse FC vs. Lille OSC | mercados 3 | Will Toulouse FC win on 2026-09-03?; Will Toulouse FC vs. Lille OSC end in a draw?; Will Lille OSC win on 2026-09-03? | vol 395991.74167099985
+    2026-05-10 Toulouse FC vs. Olympique Lyonnais | mercados 3 | Will Toulouse FC win on 2026-05-10?; Will Toulouse FC vs. Olympique Lyonnais end in a draw?; Will Olympique Lyonnais win on 2026-05-10? | vol 386959.18028999993
+    2026-04-21 Racing Club de Lens vs. Toulouse FC | mercados 3 | Will Racing Club de Lens win on 2026-04-21?; Will Racing Club de Lens vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-04-21? | vol 382271.4490189998
+    2026-11-01 Olympique de Marseille vs. Toulouse FC | mercados 3 | Will Olympique de Marseille win on 2026-11-01?; Will Olympique de Marseille vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-11-01? | vol 381579.922599
+    2026-10-16 Le Mans FC vs. Toulouse FC | mercados 3 | Will Le Mans FC win on 2026-10-16?; Will Le Mans FC vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-10-16? | vol 378273.73892900004
+    2026-10-10 AS Monaco FC vs. Toulouse FC | mercados 3 | Will AS Monaco FC win on 2026-10-10?; Will AS Monaco FC vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-10-10? | vol 361787.3404170002
+    2025-09-27 Toulouse FC vs. FC Nantes | mercados 3 | Will Toulouse FC win on 2025-09-27?; Will Toulouse FC vs. FC Nantes end in a draw?; Will FC Nantes win on 2025-09-27? | vol 341062.642756
+    2026-03-22 Next Toulouse Mayor after municipal election? | mercados 26 | Will Jean-Luc Moudenc be the next mayor of Toulouse followin; Will François Briançon be the next mayor of Toulouse followi; Will François Piquemal be the next mayor of Toulouse followi; Will Julien Leonardelli be the next mayor of Toulouse follow | vol 304547.9860939996
+    2026-08-22 Toulouse FC vs. Olympique Lyonnais | mercados 3 | Will Toulouse FC win on 2026-08-22?; Will Toulouse FC vs. Olympique Lyonnais end in a draw?; Will Olympique Lyonnais win on 2026-08-22? | vol 271055.094988
+    2026-11-29 Toulouse FC vs. Stade Rennais FC 1901 | mercados 3 | Will Toulouse FC win on 2026-11-29?; Will Toulouse FC vs. Stade Rennais FC 1901 end in a draw?; Will Stade Rennais FC 1901 win on 2026-11-29? | vol 227458.88287100004
+    2025-08-30 Toulouse FC vs. Paris Saint-Germain FC | mercados 3 | Will Toulouse FC win on 2025-08-30?; Will Toulouse FC vs. Paris Saint-Germain FC end in a draw?; Will Paris Saint-Germain FC win on 2025-08-30? | vol 220142.406172
+    2026-12-11 AJ Auxerre vs. Toulouse FC | mercados 3 | Will AJ Auxerre win on 2026-12-11?; Will AJ Auxerre vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2026-12-11? | vol 212404.53423100006
+    2026-10-25 Toulouse FC vs. ES Troyes AC | mercados 3 | Will Toulouse FC win on 2026-10-24?; Will Toulouse FC vs. ES Troyes AC end in a draw?; Will ES Troyes AC win on 2026-10-24? | vol 198072.992505
+    2025-09-21 AJ Auxerre vs. Toulouse FC | mercados 3 | Will AJ Auxerre win on 2025-09-21?; Will AJ Auxerre vs. Toulouse FC end in a draw?; Will Toulouse FC win on 2025-09-21? | vol 187885.941652
+    2026-09-19 Toulouse FC vs. Le Havre AC | mercados 3 | Will Toulouse FC win on 2026-09-19?; Will Toulouse FC vs. Le Havre AC end in a draw?; Will Le Havre AC win on 2026-09-19? | vol 161010.59220700004
+    2025-10-19 Toulouse FC vs. FC Metz | mercados 3 | Will Toulouse FC win on 2025-10-19?; Will Toulouse FC vs. FC Metz end in a draw?; Will FC Metz win on 2025-10-19? | vol 143283.355175
+== poly "GAA" 200 eventos 16
+    2026-07-23 Intel (INTC) Q2 adjusted gross margin (non-GAAP)? | mercados 5 | Intel (INTC) Q2 adjusted gross margin (non-GAAP) <38%?; Intel (INTC) Q2 adjusted gross margin (non-GAAP) 38%-40%?; Intel (INTC) Q2 adjusted gross margin (non-GAAP) 40%-42%?; Intel (INTC) Q2 adjusted gross margin (non-GAAP) 42%-44%? | vol 33170.019505000004
+    2026-07-23 Thermo Fisher (TMO) Q2 organic revenue growth (non-GAAP)? | mercados 5 | Thermo Fisher (TMO) Q2 organic revenue growth (non-GAAP) <-2; Thermo Fisher (TMO) Q2 organic revenue growth (non-GAAP) -2%; Thermo Fisher (TMO) Q2 organic revenue growth (non-GAAP) 0%-; Thermo Fisher (TMO) Q2 organic revenue growth (non-GAAP) 2%- | vol 23240.495691
+    2026-07-21 Danaher (DHR) Q2 non-GAAP core revenue growth __? | mercados 5 | Danaher (DHR) Q2 non-GAAP core revenue growth <0%?; Danaher (DHR) Q2 non-GAAP core revenue growth 0%-1.5%?; Danaher (DHR) Q2 non-GAAP core revenue growth 1.5%-3%?; Danaher (DHR) Q2 non-GAAP core revenue growth 3%-4.5%? | vol 12288.476917000002
+    2026-10-27 Coca-Cola (KO) Q3 organic revenue (non-GAAP) growth? | mercados 5 | Coca-Cola (KO) Q3 organic revenue (non-GAAP) growth <3.5%?; Coca-Cola (KO) Q3 organic revenue (non-GAAP) growth 3.5% to ; Coca-Cola (KO) Q3 organic revenue (non-GAAP) growth 5% to 6.; Coca-Cola (KO) Q3 organic revenue (non-GAAP) growth 6.5% to  | vol 7715.189890000001
+    2026-07-28 Coca-Cola (KO) Q2 organic revenue (non-GAAP) growth? | mercados 5 | Coca-Cola (KO) Q2 organic revenue (non-GAAP) growth <3.5%?; Coca-Cola (KO) Q2 organic revenue (non-GAAP) growth 3.5%-5%?; Coca-Cola (KO) Q2 organic revenue (non-GAAP) growth 5%-6.5%?; Coca-Cola (KO) Q2 organic revenue (non-GAAP) growth 6.5%-8%? | vol 7131.631454
+    2026-10-21 Thermo Fisher (TMO) Q3 organic revenue growth (non-GAAP)? | mercados 5 | Thermo Fisher (TMO) Q3 organic revenue growth (non-GAAP) <2%; Thermo Fisher (TMO) Q3 organic revenue growth (non-GAAP) 2% ; Thermo Fisher (TMO) Q3 organic revenue growth (non-GAAP) 4% ; Thermo Fisher (TMO) Q3 organic revenue growth (non-GAAP) 6%  | vol 6171.618084999999
+    2026-10-21 Danaher (DHR) Q3 non-GAAP core revenue growth? | mercados 5 | Danaher (DHR) Q3 non-GAAP core revenue growth <1.5%?; Danaher (DHR) Q3 non-GAAP core revenue growth 1.5% to 3%?; Danaher (DHR) Q3 non-GAAP core revenue growth 3% to 4.5%?; Danaher (DHR) Q3 non-GAAP core revenue growth 4.5% to 6%? | vol 5862.568395
+    2026-12-12 UTR: Corey Gaal vs. Scott Jones | mercados 1 | UTR: Corey Gaal vs. Scott Jones | vol 67.783129
+    2026-12-08 UTR: Corey Gaal vs. Marcus Nield | mercados 1 | UTR: Corey Gaal vs. Marcus Nield | vol None
+    2026-12-08 UTR: Corey Gaal vs. Jeremy Beale | mercados 1 | UTR: Corey Gaal vs. Jeremy Beale | vol None
+    2026-12-08 UTR: Corey Gaal vs. Thomas Patton | mercados 1 | UTR: Corey Gaal vs. Thomas Patton | vol None
+    2026-10-26 W15 Sharm ElSheikh: VENNELA REDDY GAARUGUPATI vs Tamina Kochta | mercados 3 | W15 Sharm ElSheikh: VENNELA REDDY GAARUGUPATI vs Tamina Koch; Set Handicap: VENNELA REDDY GAARUGUPATI (-1.5) vs Tamina Koc; Set Handicap: Tamina Kochta (-1.5) vs VENNELA REDDY GAARUGUP | vol None
+    2027-02-25 NVIDIA (NVDA) Q4 adjusted gross margin (non-GAAP)? | mercados 5 | NVIDIA (NVDA) Q4 adjusted gross margin under 70.75%?; NVIDIA (NVDA) Q4 adjusted gross margin from 70.75% to under ; NVIDIA (NVDA) Q4 adjusted gross margin from 71.25% to under ; NVIDIA (NVDA) Q4 adjusted gross margin from 71.75% to under  | vol 7210.647651
+    2026-11-18 NVIDIA (NVDA) Q3 adjusted gross margin (non-GAAP)? | mercados 5 | NVIDIA (NVDA) Q3 adjusted gross margin <71%?; NVIDIA (NVDA) Q3 adjusted gross margin 71% to 73%?; NVIDIA (NVDA) Q3 adjusted gross margin 73% to 75%?; NVIDIA (NVDA) Q3 adjusted gross margin 75% to 77%? | vol 20385.746799
+    2026-08-26 NVIDIA (NVDA) Q2 adjusted gross margin (non-GAAP)? | mercados 5 | NVIDIA (NVDA) Q2 adjusted gross margin <72%?; NVIDIA (NVDA) Q2 adjusted gross margin 72%-74%?; NVIDIA (NVDA) Q2 adjusted gross margin 74%-76%?; NVIDIA (NVDA) Q2 adjusted gross margin 76%-78%? | vol 12927.994542
+    2026-05-12 West Virginia Republican Senate Primary Winner | mercados 19 | Will Alexander Gaasserud be the Republican nominee for Senat; Will Tom Willis be the Republican nominee for Senate in West; Will Shelley Moore Capito be the Republican nominee for Sena; Will Candidate A be the Republican nominee for Senate in Wes | vol 42318.280952999994
+== poly "hurling" 200 eventos 25
+    2022-02-18 Will the US win Bronze in Curling at the 2022 Winter Olympics? | mercados 1 | Will the US win Bronze in Curling at the 2022 Winter Olympic | vol 4922.84
+    2026-02-23 Winter Games 2026: Curling - Men's | mercados 26 | Will Great Britain win the gold medal for Winter Olympics 20; Will Sweden win the gold medal for Winter Olympics 2026: Cur; Will China win the gold medal for Winter Olympics 2026: Curl; Will Czechia win the gold medal for Winter Olympics 2026: Cu | vol 216093.170746
+    2026-02-23 Winter Games 2026: Curling - Mixed Doubles | mercados 26 | Will Italy win the gold medal for Winter Olympics 2026: Curl; Will USA win the gold medal for Winter Olympics 2026: Curlin; Will Estonia win the gold medal for Winter Olympics 2026: Cu; Will South Korea win the gold medal for Winter Olympics 2026 | vol 180371.753354
+    2026-02-23 Winter Games 2026: Curling - Women's | mercados 26 | Will Canada win the gold medal for Winter Olympics 2026: Cur; Will South Korea win the gold medal for Winter Olympics 2026; Will China win the gold medal for Winter Olympics 2026: Curl; Will Italy win the gold medal for Winter Olympics 2026: Curl | vol 129260.498648
+    2026-11-11 M25 Harlingen, TX: Hiroki Sakagawa vs Max Wiskandt | mercados 3 | M25 Harlingen, TX: Hiroki Sakagawa vs Max Wiskandt; Set Handicap: Hiroki Sakagawa (-1.5) vs Max Wiskandt (+1.5); Set Handicap: Max Wiskandt (-1.5) vs Hiroki Sakagawa (+1.5) | vol 40983.265862
+    2026-11-12 M25 Harlingen, TX: Alec Deckers vs Connor Henry Van Schalkwyk | mercados 3 | M25 Harlingen, TX: Alec Deckers vs Connor Henry Van Schalkwy; Set Handicap: Alec Deckers (-1.5) vs Connor Henry Van Schalk; Set Handicap: Connor Henry Van Schalkwyk (-1.5) vs Alec Deck | vol 19667.280007
+    2026-11-13 M25 Harlingen, TX: Bryce Nakashima vs Kaylan Bigun | mercados 1 | M25 Harlingen, TX: Bryce Nakashima vs Kaylan Bigun | vol 19243.299742
+    2026-10-27 Burlington, ON Mayoral Election Winner | mercados 27 | Will Marianne Meed Ward win the 2026 Burlington mayoral elec; Will Lisa Kearns win the 2026 Burlington mayoral election?; Will Rory Nisan win the 2026 Burlington mayoral election?; Will Keith Demoe win the 2026 Burlington mayoral election? | vol 19236.001263000002
+    2025-11-25 Will Burlington Stores (BURL) beat quarterly earnings? | mercados 1 | Will Burlington Stores (BURL) beat quarterly earnings? | vol 14547.988565
+    2026-11-11 M25 Harlingen, TX: Filip Jeff Planinsek vs Jordan Lee | mercados 3 | M25 Harlingen, TX: Filip Jeff Planinsek vs Jordan Lee; Set Handicap: Filip Jeff Planinsek (-1.5) vs Jordan Lee (+1.; Set Handicap: Jordan Lee (-1.5) vs Filip Jeff Planinsek (+1. | vol 14501.053941999999
+    2026-11-10 M25 Harlingen, TX: Raphael Perot vs Hunter Heck | mercados 3 | M25 Harlingen, TX: Raphael Perot vs Hunter Heck; Set Handicap: Raphael Perot (-1.5) vs Hunter Heck (+1.5); Set Handicap: Hunter Heck (-1.5) vs Raphael Perot (+1.5) | vol 13319.349248
+    2026-11-10 M25 Harlingen, TX: Quinn Vandecasteele vs Bryce Nakashima Nakashima | mercados 3 | M25 Harlingen, TX: Quinn Vandecasteele vs Bryce Nakashima Na; Set Handicap: Quinn Vandecasteele (-1.5) vs Bryce Nakashima ; Set Handicap: Bryce Nakashima Nakashima (-1.5) vs Quinn Vand | vol 10763.080473
+    2026-11-14 M25 Harlingen, TX: Bor Artnak vs Kaylan Bigun | mercados 1 | M25 Harlingen, TX: Bor Artnak vs Kaylan Bigun | vol 10215.137496
+    2026-11-13 M25 Harlingen, TX: Keaton Hance vs Aidan Mchugh | mercados 1 | M25 Harlingen, TX: Keaton Hance vs Aidan Mchugh | vol 10154.569907000001
+    2026-11-11 M25 Harlingen, TX: Samir Banerjee vs Siwanat Auytayakul | mercados 3 | M25 Harlingen, TX: Samir Banerjee vs Siwanat Auytayakul; Set Handicap: Samir Banerjee (-1.5) vs Siwanat Auytayakul (+; Set Handicap: Siwanat Auytayakul (-1.5) vs Samir Banerjee (+ | vol 5644.504656
+    2026-11-12 M25 Harlingen, TX: Noah Zamora vs Aidan Mchugh | mercados 3 | M25 Harlingen, TX: Noah Zamora vs Aidan Mchugh; Set Handicap: Noah Zamora (-1.5) vs Aidan Mchugh (+1.5); Set Handicap: Aidan Mchugh (-1.5) vs Noah Zamora (+1.5) | vol 5563.751244
+    2026-11-13 M25 Harlingen, TX: Connor Henry Van Schalkwyk vs Samir Banerjee | mercados 1 | M25 Harlingen, TX: Connor Henry Van Schalkwyk vs Samir Baner | vol 4828.160833
+    2026-11-12 M25 Harlingen, TX: Samir Banerjee vs Max Wiskandt | mercados 3 | M25 Harlingen, TX: Samir Banerjee vs Max Wiskandt; Set Handicap: Samir Banerjee (-1.5) vs Max Wiskandt (+1.5); Set Handicap: Max Wiskandt (-1.5) vs Samir Banerjee (+1.5) | vol 3886.679754
+    2026-11-12 M25 Harlingen, TX: Jordan Lee vs Keaton Hance | mercados 3 | M25 Harlingen, TX: Jordan Lee vs Keaton Hance; Set Handicap: Jordan Lee (-1.5) vs Keaton Hance (+1.5); Set Handicap: Keaton Hance (-1.5) vs Jordan Lee (+1.5) | vol 3580.081642
+    2026-11-11 M25 Harlingen, TX: Alec Deckers vs Zsombor Velcz | mercados 3 | M25 Harlingen, TX: Alec Deckers vs Zsombor Velcz; Set Handicap: Alec Deckers (-1.5) vs Zsombor Velcz (+1.5); Set Handicap: Zsombor Velcz (-1.5) vs Alec Deckers (+1.5) | vol 2720.710701
+    2026-11-12 M25 Harlingen, TX: Hunter Heck vs Kevin Edengren | mercados 3 | M25 Harlingen, TX: Hunter Heck vs Kevin Edengren; Set Handicap: Hunter Heck (-1.5) vs Kevin Edengren (+1.5); Set Handicap: Kevin Edengren (-1.5) vs Hunter Heck (+1.5) | vol 2470.141598
+    2026-11-11 M25 Harlingen, TX: James Quattro vs Tomasz Berkieta | mercados 3 | M25 Harlingen, TX: James Quattro vs Tomasz Berkieta; Set Handicap: James Quattro (-1.5) vs Tomasz Berkieta (+1.5); Set Handicap: Tomasz Berkieta (-1.5) vs James Quattro (+1.5) | vol 2372.511727
+    2026-11-10 M25 Harlingen, TX: Balthazar Huss vs Constantinos Djakouris | mercados 3 | M25 Harlingen, TX: Balthazar Huss vs Constantinos Djakouris; Set Handicap: Balthazar Huss (-1.5) vs Constantinos Djakouri; Set Handicap: Constantinos Djakouris (-1.5) vs Balthazar Hus | vol 2216.3522
+    2026-11-14 M25 Harlingen, TX: Keaton Hance vs Connor Henry Van Schalkwyk | mercados 1 | M25 Harlingen, TX: Keaton Hance vs Connor Henry Van Schalkwy | vol 1702.264457
+    2026-11-13 M25 Harlingen, TX: Hunter Heck vs Bor Artnak | mercados 1 | M25 Harlingen, TX: Hunter Heck vs Bor Artnak | vol 1608.225566
+== poly "All-Ireland" 200 eventos 3
+    2028-06-01 Will all four home nations and Ireland qualify for Euro 2028? | mercados 1 | Will all four home nations and Ireland qualify for Euro 2028 | vol 390
+    2024-05-10 Eurovision Winner? | mercados 22 | Will Ukraine win Eurovision 2024?; Will Italy win Eurovision 2024?; Will Croatia win Eurovision 2024?; Will Israel win Eurovision 2024? | vol 1183260.108357
+    2021-11-11 International soccer: Will there be 3 or more goals in Ireland v. Portugal game on November 11? | mercados 1 | International soccer: Will there be 3 or more goals in Irela | vol 2222.33
+== poly tag cfl 200 50
+    2026-06-11 Montreal Alouettes vs. Hamilton Tiger-Cats 3
+    2026-06-13 Winnipeg Blue Bombers vs. Calgary Stampeders 3
+    2026-06-13 Edmonton Elks vs. Ottawa Redblacks 3
+    2026-06-19 Hamilton Tiger-Cats vs. Winnipeg Blue Bombers 3
+    2026-06-19 Toronto Argonauts vs. Montreal Alouettes 3
+    2026-06-20 British Columbia Lions vs. Saskatchewan Roughriders 3
+    2026-06-26 British Columbia Lions vs. Hamilton Tiger-Cats 3
+    2026-06-27 Toronto Argonauts vs. Ottawa Redblacks 3
+    2026-06-27 Montreal Alouettes vs. Edmonton Elks 3
+    2026-06-27 Saskatchewan Roughriders vs. Calgary Stampeders 3
+    2026-07-03 Edmonton Elks vs. Winnipeg Blue Bombers 3
+    2026-07-04 Toronto Argonauts vs. Saskatchewan Roughriders 3
+    2026-07-04 Calgary Stampeders vs. British Columbia Lions 3
+    2026-07-05 Ottawa Redblacks vs. Montreal Alouettes 3
+    2026-07-10 Toronto Argonauts vs. Calgary Stampeders 3
+== poly tag rugby 200 50
+    2025-10-07 National Rugby League Winner  22
+    2026-01-31 Premiership Rugby: Harlequins vs Leicester Tigers 3
+    2026-01-30 Premiership Rugby: Gloucester vs Bath 3
+    2026-01-31 Premiership Rugby: Exeter Chiefs vs Bristol Bears 3
+    2026-01-31 Premiership Rugby: Saracens vs Newcastle Red Bulls 3
+    2026-01-31 Premiership Rugby: Sale Sharks vs Northampton Saints 3
+    2026-02-01 Top 14: ASM Clermont Auvergne vs La Rochelle 3
+    2026-01-31 Top 14: Bayonne vs Castres Olympique 3
+    2026-01-31 Top 14: Racing 92 vs Lyon Rugby 3
+    2026-01-31 Top 14: Toulon vs Montpellier 3
+    2026-01-31 Top 14: Toulouse vs Pau 3
+    2026-01-31 Top 14: Union Bordeaux Begles vs Stade Francais 3
+    2026-01-31 Top 14: Perpignan vs Montauban 3
+    2026-02-07 Top 14: Castres Olympique vs ASM Clermont Auvergne 3
+    2026-02-07 Top 14: Montpellier vs Stade Francais 3
+== poly tag six-nations 200 1
+    2026-03-14 Six Nations Champion 2026 7
+== poly tag super-league 200 50
+    2026-08-06 Super League: Huddersfield Giants vs Hull FC 1
+    2026-08-07 Super League: Hull Kingston Rovers vs Bradford Bulls 1
+    2026-08-07 Super League: Leigh Leopards vs Wigan Warriors 1
+    2026-08-07 Super League: Leeds Rhinos vs Toulouse Olympique 1
+    2026-08-08 Super League: Castleford Tigers vs Warrington Wolves 1
+    2026-08-08 Super League: York Knights vs St Helens 1
+    2026-08-08 Super League: Catalans Dragons vs Wakefield Trinity 1
+    2026-08-13 Super League: St Helens vs Hull FC 1
+    2026-08-14 Super League: Castleford Tigers vs Hull Kingston Rovers 1
+    2026-08-14 Super League: Wakefield Trinity vs Leeds Rhinos 1
+    2026-08-14 Super League: Leigh Leopards vs York Knights 1
+    2026-08-15 Super League: Huddersfield Giants vs Catalans Dragons 1
+    2026-08-15 Super League: Wigan Warriors vs Toulouse Olympique 1
+    2026-08-15 Super League: Bradford Bulls vs Warrington Wolves 1
+    2026-08-20 Super League: Leeds Rhinos vs Leigh Leopards 1
+== poly tag premiership-rugby 200 1
+    2026-06-21 Premiership Rugby: Winner 21
+== poly tag gaa 200 0
+   kalshi KXTSLAEPS | Tesla GAAP diluted EPS | Financials
+   kalshi KXBACEPS | Bank of America GAAP diluted EPS | Financials
+   kalshi KXDENSUPERLIGAADVANCE | To Advance | Sports
+   kalshi KXKOEPS | Coca-Cola GAAP diluted EPS | Financials
+   kalshi KXPGEPS | Procter & Gamble GAAP diluted EPS | Financials
+   kalshi KXPLDEPS | Prologis GAAP diluted EPS | Financials
+   kalshi KXGEEPS | GE Aerospace GAAP diluted EPS | Financials
+   kalshi KXQCOMEPS | Qualcomm GAAP diluted EPS | Financials
+   kalshi KXSLBTOTAL | England Super League Basketball Total | Sports
+   kalshi KXSLGREECE | Super League Greece Winner | Sports
+   kalshi KXWMTEPS | Walmart GAAP diluted EPS | Financials
+   kalshi KXBUNDESLIGAADVANCE | To Advance | Sports
+   kalshi KXRUGBYNRLMATCH | Rugby NRL Match | Sports
+   kalshi KXCANCARBON | Canadian carbon tax repeal | Politics
+   kalshi KXCTCA | Canadian Tire Annual KPI | Financials
+   kalshi KXMUEPS | Micron Technology GAAP diluted EPS | Financials
+   kalshi KXGSEPS | Goldman Sachs GAAP diluted EPS | Financials
+   kalshi KXAMGNEPS | Amgen GAAP diluted EPS | Financials
+   kalshi KXIDNSLGAME | Indonesia Super League Game | Sports
+   kalshi KXAMDEPS | AMD GAAP diluted EPS | Financials
+   kalshi KXNFLXEPS | Netflix GAAP diluted EPS | Financials
+   kalshi KXCOPEPS | ConocoPhillips GAAP diluted EPS | Financials
+   kalshi KXGAABORTION | Georgia abortion ban easing | Politics
+   kalshi KXDISEPS | Walt Disney GAAP diluted EPS | Financials
+   kalshi KXPLTREPS | Palantir GAAP diluted EPS | Financials
+   kalshi KXNEMEPS | Newmont GAAP diluted EPS | Financials
+   kalshi KXCRMEPS | Salesforce GAAP diluted EPS | Financials
+   kalshi KXCHNSLGAME | Chinese Super League Game | Sports
+   kalshi KXWDCEPS | Western Digital GAAP diluted EPS | Financials
+   kalshi KXSIXNATIONS | Six Nations Champion | Sports
+   kalshi KXCANRESIGNPARTY | Canadian party leaders resigning | Elections
+   kalshi KXTARIFFCAN | Canadian tariffs | Politics
+   kalshi KXJNJEPS | Johnson & Johnson GAAP diluted EPS | Financials
+   kalshi KXMAREPS | Marriott GAAP diluted EPS | Financials
+   kalshi KXABTEPS | Abbott GAAP diluted EPS | Financials
+   kalshi KXPREM | PREM Rugby Champion | Sports
+   kalshi KXCANTERRITORY | Canadian acquisition | Politics
+   kalshi KXWFCEPS | Wells Fargo GAAP diluted EPS | Financials
+   kalshi KXUNPEPS | Union Pacific GAAP diluted EPS | Financials
+   kalshi KXCANRESIGNCOUNT | Canadian party leadres resigning | Politics
+   kalshi KXMCDEPS | McDonald’s GAAP diluted EPS | Financials
+   kalshi KXCANAUTOSTEEL50 | 50% tariffs on Canadian autos and steel | Politics
+   kalshi KXSLGREECEGAME | Super League Greece Game | Sports
+   kalshi KXMETAEPS | Meta Platforms GAAP diluted EPS | Financials
+   kalshi KXSLBGAME | England Super League Basketball Game | Sports
+   kalshi KXHDEPS | Home Depot GAAP diluted EPS | Financials
+   kalshi KXRUGBYGPREMMATCH | Gallagher Prem Match | Sports
+   kalshi KXCFLTOTAL | CFL Total | Sports
+   kalshi KXSTATECAN | Canadian state | Politics
+   kalshi KXCHNSL | Chinese Super League | Sports
+   kalshi KXMRKEPS | Merck GAAP diluted EPS | Financials
+   kalshi KXAMATEPS | Applied Materials GAAP diluted EPS | Financials
+   kalshi KXCANADA3RD | 3rd most seats in Canadian election | Elections
+   kalshi KXGAAGRICOMM | Georgia Agriculture Commissioner election winner | Elections
+   kalshi KXMSFTEPS | Microsoft GAAP diluted EPS | Financials
+   kalshi KXSCHWEPS | Charles Schwab GAAP diluted EPS | Financials
+   kalshi KXLMTEPS | Lockheed Martin GAAP diluted EPS | Financials
+   kalshi KXDHREPS | Danaher GAAP diluted EPS | Financials
+   kalshi KXGOOGLEPS | Alphabet GAAP diluted EPS | Financials
+   kalshi KXPSL | Pakistan Super League (PSL) Winner | Sports
+   kalshi KXBKNGEPS | Booking Holdings GAAP diluted EPS | Financials
+   kalshi KXCVXEPS | Chevron GAAP diluted EPS | Financials
+   kalshi KXPEPEPS | PepsiCo GAAP diluted EPS | Financials
+   kalshi KXMRVLEPS | Marvell GAAP diluted EPS | Financials
+   kalshi KXPREMMATCH | PREM Rugby Match | Sports
+   kalshi KXGEVEPS | GE Vernova GAAP diluted EPS | Financials
+   kalshi KXCANEUINFL | Canadian inflation above Eurozone inflation? | Economics
+   kalshi KXMSEPS | Morgan Stanley GAAP diluted EPS | Financials
+   kalshi KXNVDAEPS | NVIDIA GAAP diluted EPS | Financials
+   kalshi KXORCLEPS | Oracle GAAP diluted EPS | Financials
+   kalshi KXANTEPS | Anthropic GAAP diluted EPS | Financials
+   kalshi KXCATEPS | Caterpillar GAAP diluted EPS | Financials
+   kalshi KXPANWEPS | Palo Alto Networks GAAP diluted EPS | Financials
+   kalshi KXISLSPREAD | Israel Super League Spread | Sports
+   kalshi KXCTCQ | Canadian Tire KPI | Financials
+   kalshi KXNEEEPS | NextEra Energy GAAP diluted EPS | Financials
+   kalshi KXUFCFLYWEIGHTTITLE | UFC Flyweight Title | Sports
+   kalshi KXNRLCHAMP | National Rugby League Champion | Sports
+   kalshi KXAMZNEPS | Amazon GAAP diluted EPS | Financials
+   kalshi KXCANPROVSNAP | Canadian provincial snap elections | Elections
+   kalshi KXDGAAWARDS | DGA Awards | Entertainment
+   kalshi KXEASLGAME | East Asia Super League Game | Sports
+   kalshi KXCANUSTRIPS | Canadian trips to U.S. down X% in [year]? | Economics
+   kalshi KXEPCRMATCH | European Professional Club Rugby Match | Sports
+   kalshi KXIBMEPS | IBM GAAP diluted EPS | Financials
+   kalshi KXCANSNAPPROV | Canadian provincial snap elections | Politics
+   kalshi KXMAEPS | Mastercard GAAP diluted EPS | Financials
+   kalshi KXSIXNATIONSMATCH | Six Nations Rugby Match | Sports
+   kalshi KXWELLEPS | Welltower GAAP diluted EPS | Financials
+   kalshi KXGILDEPS | Gilead GAAP diluted EPS | Financials
+   kalshi KXCANEVTRTARIFF | Canadian counter-tariff rate on U.S. electric trucks | Politics
+   kalshi KXCOSTEPS | Costco GAAP diluted EPS | Financials
+   kalshi KXPSLGAME | Pakistan Super League Cricket Game | Sports
+   kalshi KXANETEPS | Arista Networks GAAP diluted EPS | Financials
+   kalshi KXPMEPS | Philip Morris GAAP diluted EPS | Financials
+   kalshi KXISRGEPS | Intuitive Surgical GAAP diluted EPS | Financials
+   kalshi KXCSCOEPS | Cisco GAAP diluted EPS | Financials
+   kalshi KXMLR | Major League Rugby Champion | Sports
+   kalshi KXUNHEPS | UnitedHealth Group GAAP diluted EPS | Financials
+   kalshi KXPGAALBATROSS | Golf Albatross | Sports
+   kalshi KXEWSLGAME | England Women's Super League Game | Sports
+   kalshi KXVEPS | Visa GAAP Class A diluted EPS | Financials
+   kalshi KXUBEREPS | Uber GAAP diluted EPS | Financials
+   kalshi KXVZEPS | Verizon GAAP diluted EPS | Financials
+   kalshi KXFRA14MATCH | France Top 14 Rugby Match | Sports
+   kalshi KXLLYEPS | Eli Lilly GAAP diluted EPS | Financials
+   kalshi KXLALIGAADVANCE | To Advance | Sports
+   kalshi KXRUGBYMLRMATCH | Major League Rugby Match | Sports
+   kalshi KXADPEPS | ADP GAAP diluted EPS | Financials
+   kalshi KXURCMATCH | United Rugby Championship Match | Sports
+   kalshi KXSLBSPREAD | England Super League Basketball Spread | Sports
+   kalshi KXGREYCUP | CFL Grey Cup | Sports
+   kalshi KXTMOEPS | Thermo Fisher GAAP diluted EPS | Financials
+   kalshi KXCANBYLIBSEATS | Canadian by-elections: Liberal seats won | Elections
+   kalshi KXCANEVTARIFF | Canadian counter-tariff rate on U.S. EVs | Politics
+   kalshi KXDELLEPS | Dell GAAP diluted EPS | Financials
+   kalshi KXTJXEPS | TJX GAAP diluted EPS | Financials
+   kalshi KXUNIONNATIONSMATCH | Men's Rugby Union Nations Championship Match | Sports
+   kalshi KXEPCR | European Professional Club Rugby Champion | Sports
+   kalshi KXAXPEPS | American Express GAAP diluted EPS | Financials
+   kalshi KXRUGBYESLMATCH | England Super League Rugby Match | Sports
+   kalshi KXINDSLGAME | Indian Super League Game | Sports
+   kalshi KXPFEEPS | Pfizer GAAP diluted EPS | Financials
+   kalshi KXJPMEPS | JPMorgan Chase GAAP diluted EPS | Financials
+   kalshi KXCANSAFETY | Canadian minister of public safety | Politics
+   kalshi KXINTCEPS | Intel GAAP diluted EPS | Financials
+   kalshi KXTXNEPS | Texas Instruments GAAP diluted EPS | Financials
+   kalshi KXWBCFLYWEIGHTTITLE | Boxing Flyweight Title | Sports
+   kalshi KXADIEPS | Analog Devices GAAP diluted EPS | Financials
+   kalshi KXSBUXEPS | Starbucks GAAP diluted EPS | Financials
+   kalshi KXTMUSEPS | T-Mobile GAAP diluted EPS | Financials
+   kalshi KXPGAAGECUT | Oldest to make the cut | Sports
+   kalshi KXCEBLGAME | Canadian Elite Basketball League Game | Sports
+   kalshi KXBAEPS | Boeing GAAP diluted EPS | Financials
+   kalshi KXURC | United Rugby Championship Rugby Champion | Sports
+   kalshi KXABBVEPS | AbbVie GAAP diluted EPS | Financials
+   kalshi KXAVGOEPS | Broadcom GAAP diluted EPS | Financials
+   kalshi KXSPCXEPS | SpaceX GAAP diluted EPS | Financials
+   kalshi KXCANADAELECT | Canadian election called | Elections
+   kalshi KXISLGAME | Israel Super League Game | Sports
+   kalshi KXAPHEPS | Amphenol GAAP diluted EPS | Financials
+   kalshi KXCFLGAME | CFL Game | Sports
+   kalshi KXSLRCHAMP | England Super League Champion | Sports
+   kalshi KXCANREGISTER | Canadians forced to register | Politics
+   kalshi KXSNDKEPS | Sandisk GAAP diluted EPS | Financials
+   kalshi KXCANADAPARTY | Canadian election winner | Elections
+   kalshi KXCRWDEPS | CrowdStrike GAAP diluted EPS | Financials
+   kalshi KXKLACEPS | KLA GAAP diluted EPS | Financials
+   kalshi KXPGAAWARDS | PRODUCERS GUILD AWARDS | Entertainment
+   kalshi KXISL | Israeli Super League Champion | Sports
+   kalshi KXADBEEPS | Adobe GAAP diluted EPS | Financials
+   kalshi KXAPPEPS | AppLovin GAAP diluted EPS | Financials
+   kalshi KXUSLSLWGAME | USL Super League Women Game | Sports
+   kalshi KXPGAACTION | PGA Tour Action | Sports
+   kalshi KXAAPLEPS | Apple GAAP diluted EPS | Financials
+   kalshi KXCEPS | Citigroup GAAP diluted EPS | Financials
+   kalshi KXRUGBYFRA14MATCH | Rugby French 14 Match | Sports
+   kalshi KXCFLSPREAD | CFL Spread | Sports
+   kalshi KXLRCXEPS | Lam Research GAAP diluted EPS | Financials
+   kalshi KXCANCOALITION | Canadian coalition | Elections
+   kalshi KXRUGBYWC | Men's Rugby World Cup Winner | Sports
+   kalshi KXRELOCATENYCFL | Finance firms FL | Financials
+   kalshi KXISLTOTAL | Israel Super League Total | Sports
+   kalshi KXXOMEPS | ExxonMobil GAAP diluted EPS | Financials
+   kalshi KXRTXEPS | RTX GAAP diluted EPS | Financials
+   kalshi KXMYSLGAME | Malaysia Super League Game | Sports
+   kalshi KXSWISSLEAGUEGAME | Swiss Super League Game | Sports
+   kalshi KXBLKEPS | BlackRock GAAP diluted EPS | Financials
+   kalshi KXDEEPS | Deere GAAP diluted EPS | Financials
+   kalshi KXCANPLGAME | Canadian Premier League | Sports
+kalshi series vistas 18123
+== smarkets rugby_union_match 200 eventos 20
+    2026-12-18T18:00:00Z Uson Nevers vs Provence Rugby | /sport/rugby/pro-d2/2026/12/18/18-00/uson-nevers-vs-provence-rugby | mercados: Full-time result; Winner (including overtime); Half-time winner; Half-time draw no bet; Uson Nevers +6.5 / Provence Rugby -6.5; First Half Uson Nevers +3.5 / Provence Rugby -3.5
+    2026-12-18T18:30:00Z Stade Aurillacois vs RC Narbonne | /sport/rugby/pro-d2/2026/12/18/18-30/stade-aurillacois-vs-rc-narbonne | mercados: Full-time result; Winner (including overtime); Half-time winner; Half-time draw no bet; Stade Aurillacois -27.5 / RC Narbonne +27.5; First Half Stade Aurillacois -12.5 / RC Narbonne +12.5
+    2026-12-18T18:30:00Z US Montalbanaise vs Nissa Rugby | /sport/rugby/pro-d2/2026/12/18/18-30/us-montalbanaise-vs-nissa-rugby | mercados: Full-time result; Winner (including overtime); Half-time winner; Half-time draw no bet; US Montalbanaise -17.5 / Nissa Rugby +17.5; First Half US Montalbanaise -7.5 / Nissa Rugby +7.5
+    2026-12-18T18:30:00Z US Oyonnax vs Colomiers Rugby | /sport/rugby/pro-d2/2026/12/18/18-30/us-oyonnax-vs-colomiers-rugby | mercados: Full-time result; Winner (including overtime); Half-time winner; Half-time draw no bet; US Oyonnax -19.5 / Colomiers Rugby +19.5; First Half US Oyonnax -8.5 / Colomiers Rugby +8.5
+    2026-12-18T18:30:00Z Valence Romans Drome vs SU Agen | /sport/rugby/pro-d2/2026/12/18/18-30/valence-romans-drome-vs-su-agen | mercados: Full-time result; Winner (including overtime); Half-time winner; Half-time draw no bet; Valence Romans Drome -14.5 / SU Agen +14.5; First Half Valence Romans Drome -6.5 / SU Agen +6.5
+    2026-12-18T19:45:00Z Newcastle Red Bulls vs Bath Rugby | /sport/rugby/english-premiership/2026/12/18/19-45/newcastle-red-bulls- | mercados: Full-time result; Winner (including overtime); Half-time/full-time; Highest scoring half; Half-time winner; Half-time draw no bet; Odd or even score; Newcastle Red Bulls +12.5 / Bath Rugby -12.5; First Half Newcastle Red Bulls +5.5 / Bath Rugby -5.5
+    2026-12-18T19:45:00Z Ulster Rugby vs Ospreys | /sport/rugby/united-rugby-championship/2026/12/18/19-45/ulster-rugby-v | mercados: Full-time result; Winner (including overtime); Half-time/full-time; Highest scoring half; Half-time winner; Half-time draw no bet; Odd or even score; Ulster Rugby -18.5 / Ospreys +18.5; First Half Ulster Rugby -8.5 / Ospreys +8.5
+    2026-12-18T19:45:00Z Munster vs Scarlets | /sport/rugby/united-rugby-championship/2026/12/18/19-45/munster-vs-sca | mercados: Full-time result; Winner (including overtime); Half-time/full-time; Highest scoring half; Half-time winner; Half-time draw no bet; Odd or even score; Munster -13.5 / Scarlets +13.5; First Half Munster -6.5 / Scarlets +6.5
+== smarkets rugby_league_match 200 eventos 0
+== smarkets american_football_match 200 eventos 20
+    2026-12-18T01:15:00Z San Francisco 49ers at Los Angeles Chargers | /sport/american-football/nfl/2026/12/18/01-15/san-francisco-49ers-at-l | mercados: Winner; Over/under 45.5; Over/under 46.0; Over/under 46.5; Over/under 47.5; Over/under 47.0; Over/under 48.0; Over/under 48.5; Over/under 49.0; Over/under 49.5; Over/under 50.0; Over/under 50.5
+    2026-12-18T01:15:00Z Enhanced Specials - San Francisco 49ers at Los Angeles Chargers | /sport/american-football/2026/11/29/21-25/specials/2026/12/18/01-15/en | mercados: Christian McCaffrey 40+ Rushing Yards & 20+ Receiving Yards; Brock Purdy 250+ Passing Yards; Either George Kittle OR Ladd McConkey to Score a TD; Christian McCaffrey 50+ Rushing Yards & to Score a TD
+    2026-12-18T16:00:00Z Connecticut Huskies at Florida Atlantic Owls | /sport/american-football/ncaa-division-i-fbs-post-season/2026/12/18/16 | mercados: Winner; Over/under 64.5; Over/under 65.5; Over/under 66.5; Over/under 67.5; Over/under 68.5; Over/under 69.5; Over/under 70.5; Over/under 71.5; Over/under 72.5; UConn +2.5 / Florida Atlantic -2.5; UConn +1.5 / Florida Atlantic -1.5
+    2026-12-18T19:30:00Z Cincinnati Bearcats at Alabama Crimson Tide | /sport/american-football/ncaa-division-i-fbs-post-season/2026/12/18/19 | mercados: Winner; Over/under 50.5; Over/under 51.5; Over/under 52.5; Over/under 53.5; Over/under 54.5; Over/under 55.5; Over/under 56.5; Over/under 57.5; Over/under 58.5; Cincinnati +19.5 / Alabama -19.5; Cincinnati +18.5 / Alabama -18.5
+    2026-12-19T01:00:00Z Indiana Hoosiers at BYU Cougars | /sport/american-football/ncaa-division-i-fbs-post-season/2026/12/19/01 | mercados: Winner; Over/under 39.5; Over/under 40.5; Over/under 41.5; Over/under 42.5; Over/under 43.5; Over/under 44.5; Over/under 45.5; Over/under 46.5; Over/under 47.5; Indiana +3.5 / BYU -3.5; Indiana +2.5 / BYU -2.5
+    2026-12-19T17:00:00Z Iowa Hawkeyes at Tennessee Volunteers | /sport/american-football/ncaa-division-i-fbs-post-season/2026/12/19/17 | mercados: Winner; Over/under 32.5; Over/under 33.5; Over/under 34.5; Over/under 35.5; Over/under 36.5; Over/under 37.5; Over/under 38.5; Over/under 39.5; Over/under 40.5; Iowa +9.5 / Tennessee -9.5; Iowa +8.5 / Tennessee -8.5
+    2026-12-19T20:30:00Z Boise State Broncos at Texas Longhorns | /sport/american-football/ncaa-division-i-fbs-post-season/2026/12/19/20 | mercados: Winner; Over/under 47.5; Over/under 48.5; Over/under 49.5; Over/under 50.5; Over/under 51.5; Over/under 52.5; Over/under 53.5; Over/under 54.5; Over/under 55.5; Boise State +25.5 / Texas -25.5; Boise State +22.5 / Texas -22.5
+    2026-12-19T21:00:00Z South Dakota Coyotes at South Dakota State Jackrabbits | /sport/american-football/ncaa-division-i-fcs-national-championship/202 | mercados: Winner; Over/under 51.5; Over/under 52.5; Over/under 53.5; Over/under 54.5; Over/under 55.5; Over/under 56.5; Over/under 57.5; Over/under 58.5; Over/under 59.5; South Dakota +14.5 / South Dakota State -14.5; South Dakota +13.5 / South Dakota State -13.5
+== smarkets gaelic_football_match 400 eventos 0
+== smarkets hurling_match 400 eventos 0
+== smarkets dominio rugby_union 200 eventos 20 top_level_event:Rugby Union; generic:Outright; generic:Accumulators; generic:English Premiership; generic:French Pro D2; generic:European Challenge Cup; generic:Georgian Big 10; generic:French Top 14; generic:Pro 14; generic:Six Nations
+== smarkets dominio rugby_league 200 eventos 20 top_level_event:Rugby League; generic:Outright; generic:Super League; generic:RFL Challenge Cup; generic:NRL All Star Game; generic:NRL; generic:Accumulators; generic:State of Origin; generic:RFL Championship; generic:Int. Friendly Games
+== smarkets dominio american_football 200 eventos 20 top_level_event:American Football; generic:Outright; generic:Accumulators; generic:NFL Preseason; generic:NCAAF; generic:NFL; generic:College Football, FCS National Championship; generic:CFP National Championship; generic:NFL Pro Bowl; generic:XFL
+== smarkets dominio gaelic_games 400 eventos 0 
