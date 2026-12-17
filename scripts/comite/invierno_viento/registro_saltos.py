@@ -62,8 +62,9 @@ def main(DIR, extra):
     papel = {p['raceid']: p for p in (json.loads(l) for l in open(pf))} if os.path.exists(pf) else {}
     hoy = datetime.utcnow().date()
     for gen in ('M', 'W'):
-        cal = SA.http_txt(f'{SA.FIS}calendar-results.html?eventselection=&place=&sectorcode=JP&seasoncode={TEMP}&categorycode=WC'
-                          f'&disciplinecode=&gendercode={gen}&racedate=&racecodex=&nationcode=&seasonmonth=X-{TEMP}&saveselection=-1&seasonselection=')
+        cal = ''.join(SA.http_txt(f'{SA.FIS}calendar-results.html?eventselection={sel}&place=&sectorcode=JP&seasoncode={TEMP}&categorycode=WC'
+                          f'&disciplinecode=&gendercode={gen}&racedate=&racecodex=&nationcode=&seasonmonth=X-{TEMP}&saveselection=-1&seasonselection=') for sel in ('results', ''))
+        print('saltos', gen, 'eventos', len(set(re.findall(r'eventid=(\d+)', cal))))
         for eid in list(dict.fromkeys(re.findall(r'eventid=(\d+)', cal))):
             det = SA.http_txt(f'{SA.FIS}event-details.html?sectorcode=JP&eventid={eid}&seasoncode={TEMP}')
             for rid in list(dict.fromkeys(re.findall(r'raceid=(\d+)', det))):
@@ -77,6 +78,7 @@ def main(DIR, extra):
                 dia = datetime.strptime(m.group(1), '%B %d, %Y').date() if m else None
                 if not dia or dia < hoy - timedelta(days=10) or dia > hoy:
                     continue
+                print('  prueba', rid, dia, cab[:120])
                 pdfs = re.findall(r'data-link="(https://[^"]+?\.pdf)"[^>]*?data-ga-download="([^"]*)"', h, re.S)
                 ofi = [u for u, e in pdfs if re.fullmatch(r'\s*(official )?results\s*', e, re.I)]
                 r1 = [u for u, e in pdfs if re.search(r'results 1st round', e, re.I)]
