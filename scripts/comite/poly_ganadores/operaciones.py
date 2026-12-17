@@ -141,4 +141,6 @@ if medida:
         e_ = (r or 0) * vol_tot[k]; est += e_
         print(f'  {k}: filas/$ {r if r is None else round(r, 4)} · volumen total {vol_tot[k]/1e6:.0f} M$ → filas estimadas {e_/1e6:.1f} M', flush=True)
     print(f'filas estimadas para todo el catálogo: {est/1e6:.0f} M · páginas ≈ {est/1000/1e6:.2f} M', flush=True)
-json.dump(dict(stats), open(os.path.join(DIR, 'stats.json'), 'w'))
+quedan = sum(1 for e in pend if e['ev'] not in set(nuevos_hechos))
+print('eventos pendientes tras este run:', quedan, flush=True)
+json.dump(dict(stats, quedan=quedan), open(os.path.join(DIR, 'stats.json'), 'w'))

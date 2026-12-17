@@ -1,5 +1,7 @@
 name: Polymarket ganadores (operaciones con cartera, deportes)
 on:
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
     inputs:
       modo:
@@ -24,7 +26,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
-      MINUTOS: ${{ inputs.minutos || '330' }}
+      MINUTOS: ${{ inputs.minutos || '290' }}
+      MODO: ${{ inputs.modo || 'diario' }}
+      RPS: '25'
+      HILOS: '32'
       REL: poly-operaciones
     steps:
       - uses: actions/checkout@v4
@@ -32,21 +37,60 @@ jobs:
         with:
           python-version: '3.12'
       - name: Sondeo
-        if: ${{ inputs.modo == 'sondeo' }}
+        if: ${{ env.MODO == 'sondeo' }}
         run: python scripts/comite/poly_ganadores/sondeo.py
       - name: Release
-        if: ${{ inputs.modo != 'sondeo' }}
+        if: ${{ env.MODO != 'sondeo' }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$REL" >/dev/null 2>&1 || gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$REL" -f target_commitish=main \
             -f name="Polymarket · todas las operaciones de deportes (2024-26, carteras anonimizadas)" \
             -f body="Catálogo de eventos/mercados de deportes con liquidación (catalogo.jsonl.gz) y operaciones de la data-api v2 por mes (ops_<AAAA-MM>_<run>.tsv.gz). Carteras con seudónimo (hash). Formato en docs/biblioteca.md y scripts/comite/poly_ganadores/." >/dev/null
           mkdir -p datos
-          gh release download "$REL" -R "$GITHUB_REPOSITORY" -p catalogo.jsonl.gz -p hechos.txt -D datos 2>/dev/null || true
+          gh release download "$REL" -R "$GITHUB_REPOSITORY" -p catalogo.jsonl.gz -p hechos.txt -p ganadores.json -D datos 2>/dev/null || true
           ls -la datos
       - name: Catálogo + medida del volumen de operaciones
-        if: ${{ inputs.modo == 'catalogo' }}
+        if: ${{ env.MODO == 'catalogo' }}
         run: |
           python scripts/comite/poly_ganadores/catalogo.py datos/catalogo.jsonl.gz 2024-01-01 | tee catalogo.txt
           gh release upload "$REL" datos/catalogo.jsonl.gz --clobber -R "$GITHUB_REPOSITORY"
           MINUTOS=25 python scripts/comite/poly_ganadores/operaciones.py datos/catalogo.jsonl.gz /tmp/hechos_prueba.txt /tmp/prueba 400
           ls -la /tmp/prueba; zcat /tmp/prueba/ops_*.tsv.gz | head -5
+      - name: Diario (eventos cerrados en los últimos 4 días → catálogo)
+        if: ${{ env.MODO == 'diario' }}
+        run: |
+          FIN_DESDE=$(date -u -d '4 days ago' +%F) python scripts/comite/poly_ganadores/catalogo.py datos/nuevo.jsonl.gz 2024-01-01 | head -8
+          python - <<'PY'
+          import gzip, json
+          ev = {}
+          for f in ('datos/catalogo.jsonl.gz', 'datos/nuevo.jsonl.gz'):
+              try:
+                  for l in gzip.open(f, 'rt'): e = json.loads(l); ev[e['ev']] = e
+              except FileNotFoundError: pass
+          with gzip.open('datos/catalogo.jsonl.gz', 'wt') as f:
+              for e in sorted(ev.values(), key=lambda e: e['ini'] or e['fin'] or 0): f.write(json.dumps(e, ensure_ascii=False, separators=(',', ':')) + '\n')
+          print('catálogo:', len(ev), 'eventos')
+          PY
+          gh release upload "$REL" datos/catalogo.jsonl.gz --clobber -R "$GITHUB_REPOSITORY"
+      - name: Operaciones (descarga y subida por meses)
+        if: ${{ env.MODO == 'operaciones' || env.MODO == 'diario' }}
+        run: |
+          touch datos/hechos.txt
+          python scripts/comite/poly_ganadores/operaciones.py datos/catalogo.jsonl.gz datos/hechos.txt out || true
+          for f in out/ops_*.tsv.gz; do [ -s "$f" ] || continue; b=$(basename "$f" .tsv.gz); cp "$f" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz"
+            gh release upload "$REL" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz" --clobber -R "$GITHUB_REPOSITORY" || gh release upload "$REL" "out/${b}_r${GITHUB_RUN_NUMBER}.tsv.gz" --clobber -R "$GITHUB_REPOSITORY"; done
+          gh release upload "$REL" datos/hechos.txt --clobber -R "$GITHUB_REPOSITORY"
+          Q=$(python -c "import json;print(json.load(open('out/stats.json')).get('quedan',0))" 2>/dev/null || echo 1)
+          echo "quedan $Q"
+          if [ "$MODO" = operaciones ] && [ "$Q" != 0 ] && [ "${{ inputs.seguir }}" = si ]; then
+            gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/poly-ganadores.yml/dispatches -f ref=main -f inputs[modo]=operaciones -f inputs[seguir]=si; fi
+      - name: Copia en papel de los ganadores persistentes
+        if: ${{ env.MODO == 'diario' && hashFiles('datos/ganadores.json') != '' }}
+        run: python scripts/comite/poly_ganadores/papel.py datos/ganadores.json datos/catalogo.jsonl.gz out || true
+      - name: Análisis (posiciones → ganadores → copiar)
+        if: ${{ env.MODO == 'analisis' }}
+        run: bash scripts/comite/poly_ganadores/analisis.sh
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && env.MODO == 'analisis' }}
+        with:
+          name: poly-ganadores-analisis
+          path: res/
