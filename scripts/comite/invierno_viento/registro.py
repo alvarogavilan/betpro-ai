@@ -110,3 +110,8 @@ def main(DIR, extra):
            f'{len(sen)} · liquidadas: {sum(1 for p in papel if "liquidada" in p)}\nPares sugeridos liquidados: {t}, gana el de la mitad tranquila: {g}'
            + (f' ({100 * g / t:.1f} %)' if t else '') + '\n')
     open(os.path.join(B, 'resumen.txt'), 'w').write(res); print(res)
+    try:
+        import registro_saltos
+        registro_saltos.main(DIR, extra)
+    except Exception as e:
+        print('saltos falló', repr(e))
