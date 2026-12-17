@@ -473,3 +473,13 @@ acabó 0-0 (≈ 45 casos por temporada); con 2 temporadas más (n ≥ 60 nuevos)
 `eliminatorias.py` (relanzar `eliminatorias.yml` orden `descarga`).
 Limitaciones: playoffs de ascenso de Inglaterra/Italia/España con muy pocos partidos (36-60) y sin cuotas previas; precio
 de casas de EE. UU. (más margen que Bet365 Europa); J2 sin muestra suficiente.
+
+## Registro mundial de ventajas «tipo viento» (17/12/2026, docs/registro_investigacion_mundial.md)
+Revisión de literatura (≈ 150 fuentes: RePEc/IDEAS, arXiv, NBER, PMC, JSE, IJF, JQAS, Management Science, tesis; Data Golf,
+Tennis Abstract, FiveThirtyEight; 26 búsquedas de repositorios GitHub). 72 entradas: 33 ya probadas, 13 parciales, 23 no
+probadas, 3 no aplicables. Sin backtests: solo registro y plan. **Top 10 no probadas** (plan de prueba en el documento):
+1) líneas de 2.ª mitad tras 1.ª mitad extrema (NBA/NCAAB/NFL, SBR «2H»); 2) gol sorpresa del no favorito → favorito al
+reabrir (Polymarket operaciones reales); 3) biatlón: viento en el campo de tiro por franja de salida; 4) saltos de esquí:
+compensación de viento insuficiente (Aldrin 2015); 5) MLB nubosidad en partidos de día; 6) MLB jet lag hacia el este (Song
+2017, PNAS); 7) MLB crepúsculo/sombras; 8) NFL frío extremo en casa vs visitante cálido/domo (Borghesi 2007); 9) tenis:
+velocidad real de la pista por torneo → total de juegos; 10) tenis directo: no favorito que gana el 1.er set.
