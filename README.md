@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 18:06 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 19:12 UTC.
 
 ## Balance
 
@@ -17,15 +17,25 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-18 | directo_lab | Eintracht Frankfurt W – SC Freiburg W | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | 1. FC Nuremberg – VfL Osnabrück | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | 1. FC Nürnberg – VfL Osnabruck | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-18 | directo | FC Rapperswil-Jona – Etoile Carouge | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | FC Wil 1900 – FC Stade Lausanne-Ouchy | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Bursaspor – Umraniyespor | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Nimes – AS Cannes | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Amed SFK – Goztepe | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | NK Istra 1961 – Osijek | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Nice – Toulouse | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Energie Cottbus – Holstein Kiel | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | 1. FC Nürnberg – VfL Osnabruck | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | 1. FC Nuremberg – VfL Osnabrück | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Pyramids FC – Al Hilal Omdurman | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Kasımpaşa – Fenerbahçe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Kasimpasa – Fenerbahce | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Bursaspor – Umraniyespor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | NK Istra 1961 – Osijek | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Nice – Toulouse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Kasımpaşa – Fenerbahçe | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-18 | directo_lab | Kasimpasa – Fenerbahce | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-18 | directo_lab | Bursaspor – Umraniyespor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-18 | directo_lab | NK Istra 1961 – Osijek | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
+| 2026-12-18 | directo_lab | Nice – Toulouse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Al Taawoun – Al Faisaly | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Al Taawoun – Al Faisaly | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Sunderland U18 – Derby County U18 | Menos de 2,5 goles del partido (iba 1-1, min 83) | 1,51 | 0 € | ❌ 1-2 | 0,00 € |
