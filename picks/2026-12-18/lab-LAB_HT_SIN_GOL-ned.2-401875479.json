@@ -9,7 +9,7 @@
  "partido": "FC Dordrecht – FC Den Bosch",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ned.2",
   "evento": "401875479",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles (línea 0,5)",
+ "liquidado": "2026-12-18T21:17:33.290Z"
 }
