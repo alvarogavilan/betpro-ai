@@ -1273,7 +1273,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
@@ -1291,10 +1292,15 @@
 6.0,
 7.6,
 0.0
+],
+"m45":[
+5.8,
+6.9,
+0.0
 ]
 },
-"wind":6.0,
-"gust":7.6,
+"wind":5.8,
+"gust":6.9,
 "lluvia":0.0
 },
 "NCAAF:401874295":{
@@ -1376,5 +1382,33 @@
 "wind":6.5,
 "gust":10.1,
 "lluvia":0.0
+},
+"NCAAF:401874297":{
+"id":"NCAAF:401874297",
+"liga":"NCAAF",
+"ko":1797712200.0,
+"home":"TEX",
+"away":"BOIS",
+"hn":[
+"Texas",
+"Texas Longhorns",
+"Texas",
+"Longhorns"
+],
+"an":[
+"Boise State",
+"Boise State Broncos",
+"Boise St",
+"Broncos"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Austin",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
