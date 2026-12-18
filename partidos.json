@@ -1403,18 +1403,5 @@
    "visitante": "AEK Athens"
   },
   "fotos": 2
- },
- "E3|2026-12-17|Crewe|Salford": {
-  "div": "E3",
-  "inicio": "2026-12-17T20:00:00.000Z",
-  "local": "Crewe",
-  "visitante": "Salford",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498840",
-   "local": "Crewe",
-   "visitante": "Salford City"
-  },
-  "fotos": 1
  }
 }
