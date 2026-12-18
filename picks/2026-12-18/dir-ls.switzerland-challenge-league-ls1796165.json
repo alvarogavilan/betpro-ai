@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.switzerland-challenge-league-ls1796165",
+ "tipo": "directo",
+ "enviado": "2026-12-18T18:57:02.773Z",
+ "inicio": "2026-12-18T18:57:02.773Z",
+ "partido": "FC Rapperswil-Jona – Etoile Carouge",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.15,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.switzerland-challenge-league",
+  "evento": "ls1796165",
+  "dia": "2026-12-18",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "FC Rapperswil Jona vs Etoile-Carouge FC",
+  "sinMercado": true
+ }
+}
