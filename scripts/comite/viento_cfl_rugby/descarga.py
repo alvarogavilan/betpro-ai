@@ -22,14 +22,14 @@ HAZ_CFL = not SOLO or 'cfl' in SOLO
 if SOLO: LIGAS = {k: v for k, v in LIGAS.items() if k in SOLO}
 
 
-def get(u, t=60, intentos=5):
+def get(u, t=60, intentos=3):
     for k in range(intentos):
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t)
             return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(60 * (k + 1)); continue
+                time.sleep(40 * (k + 1)); continue
             if e.code in (400, 404): return None
             time.sleep(5)
         except Exception as e:
@@ -305,13 +305,23 @@ def pausa(peso):
 
 tiempo = {}
 grupos = collections.defaultdict(list)
+gruposp = collections.defaultdict(list)
 for f in filas:
     if f['lat'] == '': continue
     grupos[(round(f['lat'], 2), round(f['lon'], 2), f['ko'][:4])].append(f['ko'][:10])
+    if f['liga'] == 'cfl': gruposp[(round(f['lat'], 2), round(f['lon'], 2), f['ko'][:4])].append(f['ko'][:10])
+CT = f'{OUT}/cache_tiempo.json.gz'
+if os.path.exists(CT):
+    for k, v in json.load(gzip.open(CT, 'rt')).items():
+        a, b, c = k.split('|'); tiempo[(float(a), float(b), c)] = {h: tuple(x) for h, x in v.items()}
+hechos = {(lat, lon, fu) for (lat, lon, fu) in tiempo}
 for fuente, base, desde in (('real', 'https://archive-api.open-meteo.com/v1/archive', '2000'),
                             ('prev', 'https://historical-forecast-api.open-meteo.com/v1/forecast', '2022')):
-    for (lat, lon, y), dias in sorted(grupos.items()):
+    # el previsto solo hace falta en la CFL (prueba de mercado); en rugby basta el real (efecto físico)
+    for (lat, lon, y), dias in sorted((gruposp if fuente == 'prev' else grupos).items()):
         if y < desde: continue
+        dd0 = tiempo.get((lat, lon, fuente), {})
+        if any(k.startswith(min(dias)) for k in dd0) and any(k.startswith(max(dias)) for k in dd0): continue
         d0, d1 = min(dias), max(dias)
         d1 = (dt.date.fromisoformat(d1) + dt.timedelta(days=1)).isoformat()
         lim = (dt.date.today() - dt.timedelta(days=6 if fuente == 'real' else 1)).isoformat()
@@ -322,9 +332,13 @@ for fuente, base, desde in (('real', 'https://archive-api.open-meteo.com/v1/arch
         j = get(f'{base}?latitude={lat}&longitude={lon}&start_date={d0}&end_date={d1}&hourly={VARS}&wind_speed_unit=mph&timezone=GMT')
         if not j or 'hourly' not in j: continue
         hh = j['hourly']; dd = tiempo.setdefault((lat, lon, fuente), {})
+        nguard = globals().get('nguard', 0) + 1; globals()['nguard'] = nguard
+        if nguard % 100 == 0:
+            with gzip.open(CT, 'wt') as fh: json.dump({f'{a}|{b}|{c}': v for (a, b, c), v in tiempo.items()}, fh)
         for i, t in enumerate(hh['time']):
             dd[t[:13]] = (hh['wind_speed_10m'][i], hh['wind_gusts_10m'][i], hh['precipitation'][i], hh['temperature_2m'][i])
     print('tiempo', fuente, 'sedes-años', len(grupos), flush=True)
+    with gzip.open(CT, 'wt') as fh: json.dump({f'{a}|{b}|{c}': v for (a, b, c), v in tiempo.items()}, fh)
 
 
 def resumen(f, fuente):

@@ -41,7 +41,7 @@ for e in evs.values():
             outs = json.loads(m['outcomes']) if isinstance(m.get('outcomes'), str) else (m.get('outcomes') or [])
             toks = json.loads(m['clobTokenIds']) if isinstance(m.get('clobTokenIds'), str) else (m.get('clobTokenIds') or [])
             lado = {str(t): ('u' if str(o).lower().startswith('under') else 'o') for t, o in zip(toks, outs)}
-            url = f'https://data-api.polymarket.com/trades?condition={m["conditionId"]}&limit=1000'
+            url = f'https://data-api.polymarket.com/v2/trades?condition={m["conditionId"]}&limit=1000'
             for _ in range(40):
                 js = get(url)
                 if not isinstance(js, dict): break
@@ -56,7 +56,7 @@ for e in evs.values():
                     except Exception: continue
                 cur = (js.get('pagination') or {}).get('next_cursor')
                 if not dat or not cur: break
-                url = f'https://data-api.polymarket.com/trades?condition={m["conditionId"]}&cursor={urllib.parse.quote(str(cur))}'
+                url = f'https://data-api.polymarket.com/v2/trades?condition={m["conditionId"]}&cursor={urllib.parse.quote(str(cur))}'
             time.sleep(0.2)
         salida.append(dict(evento=e.get('title'), ev_id=e.get('id'), slug=e.get('slug'), inicio=e.get('startTime') or m.get('gameStartTime'),
                            game_start=m.get('gameStartTime'), score=e.get('score'), tipo=tipo, pregunta=q, linea=m.get('line'),

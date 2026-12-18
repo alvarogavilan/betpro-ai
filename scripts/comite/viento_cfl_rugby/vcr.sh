@@ -7,6 +7,7 @@ case "$ORD" in
   descarga) python3 -I "$D/descarga.py" "$OUT" "$EXTRA" ;;
   mercado)  python3 -I "$D/mercado.py" "$OUT" ;;
   analisis) python3 -I "$D/analisis.py" "$OUT" "$EXTRA" ;;
+  todo)     python3 -I "$D/descarga.py" "$OUT" "$EXTRA"; python3 -I "$D/mercado.py" "$OUT"; python3 -I "$D/analisis.py" "$OUT" | tee "$OUT/salida_analisis.txt" ;;
   registro) python3 -I "$D/registro.py" "$OUT" "$EXTRA" ;;
   *) echo "orden desconocida: $ORD"; exit 1 ;;
 esac
