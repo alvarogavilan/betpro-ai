@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ger.2-401885012",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T18:00:40.402Z",
+ "inicio": "2026-12-18T18:00:40.402Z",
+ "partido": "Energie Cottbus – Holstein Kiel",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.2",
+  "evento": "401885012",
+  "dia": "2026-12-18",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
