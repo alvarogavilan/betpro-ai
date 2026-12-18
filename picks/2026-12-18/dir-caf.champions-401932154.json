@@ -1,0 +1,25 @@
+{
+ "id": "dir-caf.champions-401932154",
+ "tipo": "directo",
+ "enviado": "2026-12-18T19:26:50.351Z",
+ "inicio": "2026-12-18T19:26:50.351Z",
+ "partido": "Esperance Sportive de Tunis – Petro de Luanda",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.75,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.champions",
+  "evento": "401932154",
+  "dia": "2026-12-18",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Espérance Sportive de Tunis vs Atlético Petróleos Luanda",
+  "cuota": 2.1,
+  "cuotaNeta": 2.08,
+  "importe": 682,
+  "cuotaMenos": 1.72,
+  "cuotaMenosNeta": 1.71
+ }
+}
