@@ -1,27 +1,36 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 19:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 19:34 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 113 | 54 | 58 | 15000 € | +976,50 € | 6,5 % |
-| directo | 103 | 52 | 50 | 14250 € | +1446,00 € | 10,1 % |
+| **Total** | 115 | 54 | 60 | 15300 € | +676,50 € | 4,4 % |
+| directo | 105 | 52 | 52 | 14550 € | +1146,00 € | 7,9 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 113 | 54 | 58 | 15000 € | +976,50 € | 6,5 % |
+| 2026-12 | 115 | 54 | 60 | 15300 € | +676,50 € | 4,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-18 | directo_lab | Helmond Sport – Jong AZ | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Patro Eisden – Virton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | CR Belouizdad – AS Maniema Union | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Jong PSV – FC Eindhoven | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | FC Dordrecht – FC Den Bosch | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-18 | directo | MVV Maastricht – TOP Oss | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,32 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | Esperance Sportive de Tunis – Petro de Luanda | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,75 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | West Ham United U21 – Leeds United U21 | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,04 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | Southampton U21 – Manchester United U21 | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 2,04 | 150 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Eintracht Frankfurt W – SC Freiburg W | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | 1. FC Nuremberg – VfL Osnabrück | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | 1. FC Nürnberg – VfL Osnabruck | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-18 | directo | FC Rapperswil-Jona – Etoile Carouge | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ⏳  |  |
-| 2026-12-18 | directo | FC Wil 1900 – FC Stade Lausanne-Ouchy | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | FC Rapperswil-Jona – Etoile Carouge | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ❌ 1-1 al descanso | −150,00 € |
+| 2026-12-18 | directo | FC Wil 1900 – FC Stade Lausanne-Ouchy | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-18 | directo_lab | Bursaspor – Umraniyespor | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Nimes – AS Cannes | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Amed SFK – Goztepe | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
