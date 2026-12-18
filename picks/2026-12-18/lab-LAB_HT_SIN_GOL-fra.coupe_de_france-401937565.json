@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-fra.coupe_de_france-401937565",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T17:29:17.801Z",
+ "inicio": "2026-12-18T17:29:17.801Z",
+ "partido": "Nice – Toulouse",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.coupe_de_france",
+  "evento": "401937565",
+  "dia": "2026-12-18",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
