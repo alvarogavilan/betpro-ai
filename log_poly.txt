@@ -1,0 +1,5 @@
+[   0.0 min] HTTP 406 https://gamma-api.polymarket.com/events/keyset?series_id=12185&closed=true&limit=100&order=startDate&ascending=false b'{"error":"gzip_required","hint":"send the header Accept-Encoding: gzip. /events and /events/keyset pages with limit above 50 are served compressed only."}'
+[   0.0 min] eventos NFL cerrados 0
+[   0.0 min] mercados 0 Counter()
+[   0.0 min] escrito poly_nfl.jsonl.gz 0 {'gamma-api.polymarket.com 406': 1}
+[   0.0 min] fin {'gamma-api.polymarket.com 406': 1}
