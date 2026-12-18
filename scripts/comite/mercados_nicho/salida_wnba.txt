@@ -1,0 +1,45 @@
+Partidos WNBA terminados: 3556 (2012-05-19 → 2026-11-01)
+con total de cierre: 2265 · con hándicap: 2265 · con apertura total: 931
+total por temporada: {2017: 41, 2018: 220, 2019: 219, 2020: 147, 2021: 209, 2022: 240, 2023: 261, 2024: 263, 2025: 311, 2026: 354}
+cortes ENTRENO < 2023-06-16 ≤ ELEGIR < 2025-06-27 ≤ CIEGO
+total real − línea: media +0.42 · más gana 0.503
+
+=== WNBA cansancio y viajes contra la línea de ESPN: 14 familias, 84 variantes (42 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~1.1) · aprueban 0 (azar ~0.05) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+                    familia                              variante   n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c   z_c  aprueba
+      b2b contra descansado hándicap contra el cansado (apertura) 178  0.051    0    NaN    NaN   63 -0.066 -0.543  115  0.114 1.292    False
+               back-to-back hándicap contra el cansado (apertura) 181  0.044    0    NaN    NaN   65 -0.065 -0.547  116  0.105 1.187    False
+           descanso −2 días hándicap contra el cansado (apertura) 214  0.025    0    NaN    NaN   72 -0.102 -0.919  142  0.089 1.122    False
+      b2b contra descansado   hándicap contra el cansado (cierre) 375 -0.014  161 -0.029 -0.384   99 -0.090 -0.927  115  0.073 0.827    False
+    viaje ≥1500 km y ≤1 día                total menos (apertura) 184  0.058    0    NaN    NaN   66  0.039  0.302  118  0.069 0.782    False
+               back-to-back   hándicap contra el cansado (cierre) 381 -0.024  164 -0.047 -0.625  101 -0.089 -0.931  116  0.064 0.724    False
+local que vuelve de gira ≥3                total menos (apertura) 136  0.165    0    NaN    NaN   49  0.327  2.328   87  0.074 0.721    False
+           descanso −2 días   hándicap contra el cansado (cierre) 534 -0.084  268 -0.145 -2.489  124 -0.075 -0.865  142  0.021 0.258    False
+    viaje ≥1500 km y ≤1 día hándicap contra el cansado (apertura) 152  0.023    0    NaN    NaN   54  0.040  0.215   98  0.013 0.135    False
+    viaje ≥1500 km y ≤1 día   hándicap contra el cansado (cierre) 415 -0.018  230 -0.021 -0.335   87 -0.044 -0.354   98  0.012 0.121    False
+
+Efecto bruto contra la línea de cierre (puntos, + = el cansado rinde mejor que la línea):
+  back-to-back                     n   387  -0.28 ± 0.64
+  b2b contra descansado            n   381  -0.45 ± 0.64
+  descanso −2 días                 n   545  +0.27 ± 0.53
+  descanso −3 días                 n   280  +0.66 ± 0.77
+  viaje ≥1500 km y ≤1 día          n   418  -0.46 ± 0.58
+  viaje ≥2500 km y ≤1 día          n   190  -0.66 ± 0.81
+  viaje ≥1500 km b2b               n   169  -1.64 ± 0.95
+  al este ≥2 husos ≤1 día          n   193  -1.25 ± 0.84
+  al oeste ≥2 husos ≤1 día         n    86  +1.58 ± 1.14
+  3 partidos en 5 días             n   735  -0.48 ± 0.44
+  visitante 3.ª+ fuera seguida     n   493  -0.12 ± 0.56
+  visitante 4.ª+ fuera seguida     n   178  -0.18 ± 0.94
+  al este y temprano (<16 h)       n    76  -2.10 ± 1.50
+  local que vuelve de gira ≥3      n   317  -0.77 ± 0.69
+
+Polymarket WNBA: mercados emparejados 1313
+
+=== WNBA cansancio con el precio real de Polymarket 2025-26: 12 familias, 30 variantes (15 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.4) · aprueban 0 (azar ~0.02) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+Empty DataFrame
+Columns: [familia, variante, n, roi, n_e, roi_e, z_e, n_l, roi_l, z_l, n_c, roi_c, z_c, aprueba]
+Index: []

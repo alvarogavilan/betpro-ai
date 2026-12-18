@@ -709,3 +709,46 @@ menos comisiones.
   Se volverán a medir con el 100 % del histórico.
 - Scripts: `scripts/comite/poly_ganadores/` (`catalogo.py`, `operaciones.py`, `posiciones.py`, `ganadores.py`, `copiar.py`, `cruce.py`,
   `leaderboard.py`, `analisis.sh`); salida `salida_analisis.txt`.
+
+## Mercados nicho: béisbol asiático (KBO/NPB), WNBA, dardos, voleibol, balonmano y snooker (18/12/2026)
+
+**Datos (todo gratis y permitido, descargado en Actions → rama `mercados-nicho-datos`).** KBO 9.503 partidos y NPB 9.870 (2015-2026,
+calendario-resultado oficial de koreabaseball.com y npb.jp, con estadio, hora y suspensiones); tiempo horario de Open-Meteo en los 27
+estadios (17.874 partidos con tiempo, 3 h desde el inicio); WNBA 3.556 partidos 2012-2026 de ESPN con línea de DraftKings/ESPN BET
+(2.265 con total y hándicap de cierre, 931 con apertura, 2017-2026); Polymarket operaciones reales de tomador (data-api v2) de 3.964
+eventos: WNBA 686 (ganador, hándicap y total 2025-26), KBO 751 y NPB 461 (solo ganador), dardos PDC 649, voleibol 771, balonmano 646.
+Sondeo de líneas: ESPN no tiene KBO/NPB/balonmano ni voleibol profesional; Polymarket no tiene totales de KBO/NPB; snooker solo 2 futuros.
+
+**1) Efecto físico KBO/NPB sobre las carreras (no hay línea de total gratis → solo efecto).** Residuo = carreras − media de liga y año −
+factor del estadio (medido en ENTRENO). Cortes 29/05/2021 y 24/04/2024.
+- Calor: +0,046 carreras por °C en estadio abierto con control de mes (z 5,9); en cúpula −0,014 (placebo nulo). Abierto ≥30 °C: KBO
+  +0,85/+1,11/+0,15 (ENTRENO/ELEGIR/CIEGO), NPB +0,90/+1,86/+0,65. Frío <12 °C: KBO −0,79/−0,91/−0,79, NPB −0,59/−1,77/−1,53.
+- Viento: +0,058 carreras por m/s en abierto (z 2,4), cúpula +0,008. Koshien/Jingu/Sajik/ZOZO Marine con ≥6 m/s: +0,85/+0,74/+0,43
+  (n 351). La dirección aprendida por estadio en ENTRENO no se repite en ELEGIR (−0,02) y sí en CIEGO (+0,81): inestable.
+- Lluvia: sin efecto claro (KBO −0,5, NPB +0,3). Suspensiones KBO: 713 por lluvia, 34 por calor, 14 por polvo fino, 2 por viento.
+- **Veredicto: el efecto físico es real y del tamaño del de la MLB (≈ medio carrera entre 20 y 30 °C), pero no se puede demostrar que el
+  mercado no lo descuente porque no hay totales históricos gratis. → REGISTRO EN PAPEL automático** (workflow
+  `mercados-nicho-papel.yml`, rama `mercados-nicho-papel`, marzo-noviembre 2027, 2 fotos diarias + liquidación): MÁS con ≥30 °C previstos
+  en estadio abierto o ≥6 m/s en Koshien/Jingu/Sajik/ZOZO; MENOS con <12 °C. Mercado Bet365: «Total de carreras» (más/menos). Se cruzará
+  con la línea del registro de Smarkets o la de Bet365 apuntada a mano; pasa a dinero solo si ≥100 señales ganan a la línea real.
+
+**2) KBO/NPB ganador con el precio real de Polymarket** (2.089 lados con compra real 6 h-1 min antes, comisión incluida): comprar
+cualquier lado −3,7 % (el mercado cobra su margen). 13 familias × 3 (KBO, NPB, juntas: local/visitante, favorito/no favorito por tramos,
+rival que viajó ≥250 km sin descanso, rival de día tras jugar de noche, no favorito con viento/calor/lluvia, favorito en cúpula):
+**0 pasan ENTRENO+ELEGIR (azar ~0,6), 0 aprueban.**
+
+**3) WNBA cansancio y viajes** (back-to-back, descanso −2/−3 días, viajes ≥1.500/2.500 km, husos al este/oeste, 3 en 5 días, giras,
+al este y temprano, local que vuelve de gira) contra la línea de ESPN: 14 familias, 84 variantes (hándicap del descansado, total
+más/menos; cierre y apertura): **0 pasan ENTRENO+ELEGIR (azar ~1,1), 0 aprueban.** El efecto bruto existe pero es pequeño y ya está en la
+línea (b2b viajando ≥1.500 km: el cansado rinde −1,6 ± 1,0 puntos peor que su hándicap). Con el precio real de Polymarket 2025-26 (1.313
+mercados, línea principal): 30 variantes, 0 pasan. Total real − línea: +0,4 puntos, más gana 50,3 % (bien calibrado). Calor: la WNBA
+juega bajo techo, no aplica. **Veredicto: no.**
+
+**4) Dardos, voleibol, balonmano y snooker** en Polymarket: liquidez mínima (6 h antes del inicio: dardos 62.000 $, voleibol 36.000 $,
+balonmano 343 $ en total). Tramos de precio y local/visitante: 0 pasan. Snooker sin mercados de partido. Sin efecto físico que medir
+(pabellón cerrado). **Veredicto: no; siguen en el registro de Smarkets existente.**
+
+**Recuento:** ~200 variantes contra precio (84 WNBA ESPN + 30 WNBA Polymarket + 39 KBO/NPB + 12 dardos/voleibol); pasan ENTRENO+ELEGIR 0
+(azar ~2-3), aprueban 0 (azar ~0,1). Ningún registro en papel por aprobación; el de KBO/NPB es por efecto físico sin línea.
+Scripts: `scripts/comite/mercados_nicho/` (`descarga.py`, `calendario_asia.py`, `beisbol_asia.py`, `wnba.py`, `poly_precios.py`,
+`poly_nicho.py`, `registro_papel.py`); salidas `salida_beisbol_asia.txt`, `salida_wnba.txt`, `salida_poly_nicho.txt`.
