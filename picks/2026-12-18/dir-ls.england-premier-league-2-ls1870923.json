@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 2.04,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.england-premier-league-2",
   "evento": "ls1870923",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "West Ham U21 vs Leeds United U21",
   "sinMercado": true
- }
+ },
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 2', 8') · aviso en el min 25",
+ "liquidado": "2026-12-18T19:56:43.807Z",
+ "avisado": "2026-12-18T19:56:43.807Z"
 }
