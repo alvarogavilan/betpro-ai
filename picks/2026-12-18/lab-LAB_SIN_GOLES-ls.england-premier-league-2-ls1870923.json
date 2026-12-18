@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-premier-league-2-ls1870923",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T20:40:46.830Z",
+ "inicio": "2026-12-18T20:40:46.830Z",
+ "partido": "West Ham United U21 – Leeds United U21",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 81)",
+ "cuota": 1.64,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-premier-league-2",
+  "evento": "ls1870923",
+  "dia": "2026-12-18",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
