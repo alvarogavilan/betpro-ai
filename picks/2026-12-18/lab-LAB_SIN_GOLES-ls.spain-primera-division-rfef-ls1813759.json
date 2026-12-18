@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.spain-primera-division-rfef-ls1813759",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T21:16:01.022Z",
+ "inicio": "2026-12-18T21:16:01.022Z",
+ "partido": "Logrones – Real Union",
+ "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 80)",
+ "cuota": 1.68,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-primera-division-rfef",
+  "evento": "ls1813759",
+  "dia": "2026-12-18",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
