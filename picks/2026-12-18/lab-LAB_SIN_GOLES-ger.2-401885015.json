@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ger.2-401885015",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T19:07:55.632Z",
+ "inicio": "2026-12-18T19:07:55.632Z",
+ "partido": "1. FC Nürnberg – VfL Osnabruck",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.2",
+  "evento": "401885015",
+  "dia": "2026-12-18",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
