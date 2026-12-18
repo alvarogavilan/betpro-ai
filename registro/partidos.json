@@ -1336,7 +1336,8 @@
 "fin":false,
 "hitos":[
 "h24",
-"h6"
+"h6",
+"h2"
 ],
 "control":false,
 "vientos":{
@@ -1349,10 +1350,15 @@
 2.0,
 2.0,
 0.0
+],
+"h2":[
+0.5,
+1.1,
+0.0
 ]
 },
-"wind":2.0,
-"gust":2.0,
+"wind":0.5,
+"gust":1.1,
 "lluvia":0.0
 },
 "NCAAF:401874296":{
@@ -1474,5 +1480,33 @@
 "wind":7.8,
 "gust":17.0,
 "lluvia":0.0
+},
+"NCAAF:401874298":{
+"id":"NCAAF:401874298",
+"liga":"NCAAF",
+"ko":1797726600.0,
+"home":"MIA",
+"away":"TTU",
+"hn":[
+"Miami",
+"Miami Hurricanes",
+"Miami",
+"Hurricanes"
+],
+"an":[
+"Texas Tech",
+"Texas Tech Red Raiders",
+"Texas Tech",
+"Red Raiders"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Miami Gardens",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
