@@ -1,0 +1,25 @@
+{
+ "id": "dir-ned.2-401876074",
+ "tipo": "directo",
+ "enviado": "2026-12-18T19:28:26.252Z",
+ "inicio": "2026-12-18T19:28:26.252Z",
+ "partido": "MVV Maastricht – TOP Oss",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.32,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.2",
+  "evento": "401876074",
+  "dia": "2026-12-18",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "MVV Maastricht vs TOP Oss",
+  "cuota": 1.93,
+  "cuotaNeta": 1.91,
+  "importe": 105,
+  "cuotaMenos": 1.85,
+  "cuotaMenosNeta": 1.83
+ }
+}
