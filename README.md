@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 16:39 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 16:49 UTC.
 
 ## Balance
 
@@ -24,7 +24,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | Hapoel Raanana – Maccabi Herzliya | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Maccabi Bnei Reineh – Kiryat Yam | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Viettel – Hoang Anh Gia Lai | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Esteghlal Khuzestan – Foolad Khuzestan | Menos de 1,5 goles del partido (iba 0-1, min 88) | 1,30 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Esteghlal Khuzestan – Foolad Khuzestan | Menos de 1,5 goles del partido (iba 0-1, min 88) | 1,30 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Hapoel Jerusalem – Hapoel Petah Tikva | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Persita Tangerang – Persebaya Surabaya | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Sunderland U18 – Derby County U18 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
