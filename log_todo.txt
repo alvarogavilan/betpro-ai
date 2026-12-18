@@ -122,3 +122,9 @@ geo Invercargill New Zealand 1 -> (-46.4, 168.35, 0)
 geo Lens France 1 -> (50.43302, 2.82791, 0)
 geo Le Havre France 1 -> (49.49346, 0.10785, 0)
 geo Creteil France 1 -> (48.79266, 2.46569, 0)
+tiempo real sedes-años 927
+tiempo prev sedes-años 927
+hecho 9096 con tiempo real 8705 con previsto 86 con línea 120
+poly eventos cfl 86
+poly mercados 199 O/U 56 operaciones O/U 419
+kalshi KXCFLTOTAL 320

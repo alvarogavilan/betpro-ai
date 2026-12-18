@@ -1,0 +1,234 @@
+liga,sede,ciudad,origen,techo,n
+cfl,"BC Place","Vancouver",tabla,1,17
+cfl,"BMO Field","Toronto",tabla,0,18
+cfl,"Commonwealth Stadium","Edmonton",tabla,0,16
+cfl,"IG Field","Winnipeg",tabla,0,19
+cfl,"McMahon Stadium","Calgary",tabla,0,16
+cfl,"Mosaic Stadium","Regina",tabla,0,17
+cfl,"Percival Molson Stadium","Montreal",tabla,0,17
+cfl,"Raymond Field","Wolfville",tabla,0,1
+cfl,"TD Place Stadium","Ottawa",tabla,0,16
+cfl,"Tim Hortons Field","Hamilton",tabla,0,19
+champions_cup,"","",,,32
+champions_cup,"Adams Park, Wycombe","Wycombe",ciudad,0,5
+champions_cup,"Affidea Stadium","Belfast",,,40
+champions_cup,"Allianz Riviera","Nice",ciudad,0,1
+champions_cup,"Allianz Stadium","London",tabla,0,6
+champions_cup,"Ashton Gate","Bristol",tabla,0,11
+champions_cup,"Aviva Stadium","Dublin",tabla,0,45
+champions_cup,"Cardiff Arms Park","Cardiff",ciudad,0,14
+champions_cup,"Cardiff City Stadium","Cardiff",ciudad,0,6
+champions_cup,"Cornella de Llobregat","Barcelona",ciudad,0,1
+champions_cup,"CorpAcq Stadium","Salford",ciudad,0,24
+champions_cup,"Coventry Building Society Arena","Coventry",ciudad,0,19
+champions_cup,"Croke Park","Dublin",ciudad,0,2
+champions_cup,"DHL Stadium","Cape Town",ciudad,0,9
+champions_cup,"Dexcom Stadium","Galway",tabla,0,22
+champions_cup,"Ellis Park","Johannesburg",ciudad,0,1
+champions_cup,"Firhill Stadium, Glasgow","Glasgow",ciudad,0,6
+champions_cup,"Groupama Stadium","Lyon",ciudad,0,1
+champions_cup,"Gtech Community Stadium","London",tabla,0,2
+champions_cup,"Hive Stadium","Edinburgh",ciudad,0,4
+champions_cup,"Hollywoodbets Kings Park","Durban",ciudad,0,7
+champions_cup,"Invercargill Rugby Park","Invercargill",ciudad,0,1
+champions_cup,"King Baudouin Stadium, Brussels","Brussels",ciudad,0,1
+champions_cup,"Kingsholm","Gloucester",tabla,0,19
+champions_cup,"Kingston Park","Newcastle",ciudad,0,3
+champions_cup,"Laya Arena","Dublin",ciudad,0,25
+champions_cup,"Loftus Versfeld","Pretoria",ciudad,0,10
+champions_cup,"MMArena","Le Mans",ciudad,0,1
+champions_cup,"Madejski Stadium","Reading",ciudad,0,7
+champions_cup,"Matmut Stadium de Gerland","Lyon",ciudad,0,12
+champions_cup,"Mattioli Woods Welford Road Stadium","Leicester",tabla,0,41
+champions_cup,"Nelson Mandela Bay Stadium","Port Elizabeth",ciudad,0,2
+champions_cup,"Orange Velodrome","Marseille",ciudad,0,3
+champions_cup,"Pairc Ui Chaoimh","Cork",ciudad,0,2
+champions_cup,"Parc des Sports Aguilera","Biarritz",ciudad,0,9
+champions_cup,"Parc y Scarlets","Llanelli",ciudad,0,33
+champions_cup,"Paris La Defense Arena","Nanterre",tabla,1,18
+champions_cup,"Principality Stadium","Cardiff",tabla,1,3
+champions_cup,"Reale Arena","San Sebastian",ciudad,0,1
+champions_cup,"Recreation Ground","Bath",tabla,0,32
+champions_cup,"Rodney Parade","Newport",ciudad,0,3
+champions_cup,"San Mames","",,,2
+champions_cup,"Sandy Park","Exeter",tabla,0,39
+champions_cup,"Scotstoun Stadium","Glasgow",tabla,0,36
+champions_cup,"Scottish Gas Murrayfield","Edinburgh",tabla,0,19
+champions_cup,"Septeo Stadium","Montpellier",ciudad,0,29
+champions_cup,"St James' Park","Newcastle",ciudad,0,1
+champions_cup,"Stade Aime Giral","Perpignan",ciudad,0,6
+champions_cup,"Stade Bollaert-Delelis","Lens",ciudad,0,1
+champions_cup,"Stade Chaban-Delmas","Bordeaux",ciudad,0,29
+champions_cup,"Stade Charles-Mathon","Oyonnax",ciudad,0,3
+champions_cup,"Stade Dominique Duvauchelle","Creteil",ciudad,0,1
+champions_cup,"Stade Ernest-Wallon","Toulouse",tabla,0,40
+champions_cup,"Stade Geoffroy-Guichard","Saint-Etienne",ciudad,0,1
+champions_cup,"Stade Jean Bouin","Paris",ciudad,0,10
+champions_cup,"Stade Jean Dauger","Bayonne",ciudad,0,4
+champions_cup,"Stade Marcel Michelin","Clermont-Ferrand",ciudad,0,45
+champions_cup,"Stade Marcel-Deflandre","La Rochelle",ciudad,0,25
+champions_cup,"Stade Matmut-Atlantique","Bordeaux",ciudad,0,3
+champions_cup,"Stade Mayol","Toulon",ciudad,0,36
+champions_cup,"Stade Oceane","Le Havre",ciudad,0,1
+champions_cup,"Stade Pierre Fabre","Castres",ciudad,0,31
+champions_cup,"Stade Yves Du Manoir","Colombes",ciudad,0,21
+champions_cup,"Stade de France","Saint-Denis",tabla,0,1
+champions_cup,"Stade de la Beaujoire","Nantes",ciudad,0,2
+champions_cup,"Stade de la Mosson","Montpellier",ciudad,0,2
+champions_cup,"Stade du Hameau","Pau",ciudad,0,3
+champions_cup,"Stadio Brianteo, Monza","Monza",ciudad,0,2
+champions_cup,"Stadio Comunale di Monigo","Treviso",ciudad,0,26
+champions_cup,"Stadio Luigi Zaffanella","Viadana",ciudad,0,4
+champions_cup,"Stadio Sergio Lanfranchi","Parma",ciudad,0,9
+champions_cup,"Stadium de Toulouse","Toulouse",ciudad,0,9
+champions_cup,"StoneX Stadium","London",tabla,0,33
+champions_cup,"Swansea.com Stadium","Swansea",ciudad,0,28
+champions_cup,"The City Ground","",,,1
+champions_cup,"Thomond Park","Limerick",tabla,0,46
+champions_cup,"Tottenham Hotspur Stadium","London",ciudad,0,1
+champions_cup,"Twickenham Stoop","London",tabla,0,33
+champions_cup,"Vicarage Road, Watford","Watford",ciudad,0,7
+champions_cup,"Wembley Stadium","London",ciudad,0,3
+champions_cup,"cinch Stadium at Franklin's Gardens","Northampton",tabla,0,43
+champions_cup,"stadium:mk","Milton Keynes",ciudad,0,3
+premiership,"Adams Park, Wycombe","Wycombe",ciudad,0,48
+premiership,"Allianz Park, Barnet","Barnet",tabla,0,26
+premiership,"Allianz Stadium","London",tabla,0,60
+premiership,"Ashton Gate","Bristol",tabla,0,94
+premiership,"CorpAcq Stadium","Salford",ciudad,0,120
+premiership,"Coventry Building Society Arena","Coventry",ciudad,0,82
+premiership,"Edgeley Park, Stockport","Stockport",ciudad,0,28
+premiership,"Gtech Community Stadium","London",tabla,0,32
+premiership,"Headingley Rugby Stadium, Leeds","Leeds",tabla,0,17
+premiership,"Kassam Stadium, Oxford","Oxford",ciudad,0,22
+premiership,"Kingsholm","Gloucester",tabla,0,178
+premiership,"Kingston Park","Newcastle",ciudad,0,150
+premiership,"London Stadium","London",ciudad,0,2
+premiership,"Madejski Stadium","Reading",ciudad,0,81
+premiership,"Mattioli Woods Welford Road Stadium","Leicester",tabla,0,185
+premiership,"Principality Stadium","Cardiff",tabla,1,2
+premiership,"Recreation Ground","Bath",tabla,0,180
+premiership,"Red Bull Arena","Harrison",,,1
+premiership,"Reebok Stadium, Bolton","Bolton",ciudad,0,1
+premiership,"Ricoh Arena, Coventry","Coventry",ciudad,0,7
+premiership,"Salford City Stadium, Salford","Salford",ciudad,0,33
+premiership,"Sandy Park","Exeter",tabla,0,181
+premiership,"Sixways","Worcester",ciudad,0,115
+premiership,"St James' Park","Newcastle",ciudad,0,2
+premiership,"StoneX Stadium","London",tabla,0,102
+premiership,"Talen Energy Stadium","Philadelphia",,,1
+premiership,"Tottenham Hotspur Stadium","London",ciudad,0,5
+premiership,"Twickenham Stoop","London",tabla,0,165
+premiership,"Vicarage Road, Watford","Watford",ciudad,0,26
+premiership,"Villa Park","Birmingham",ciudad,0,1
+premiership,"Wembley Stadium","London",ciudad,0,9
+premiership,"cinch Stadium at Franklin's Gardens","Northampton",tabla,0,178
+premiership,"stadium:mk","Milton Keynes",ciudad,0,4
+seis_naciones,"Allianz Stadium","London",tabla,0,42
+seis_naciones,"Aviva Stadium","Dublin",tabla,0,40
+seis_naciones,"Croke Park","Dublin",ciudad,0,3
+seis_naciones,"Groupama Stadium","Lyon",ciudad,0,1
+seis_naciones,"Orange Velodrome","Marseille",ciudad,0,2
+seis_naciones,"Parc y Scarlets","Llanelli",ciudad,0,1
+seis_naciones,"Principality Stadium","Cardiff",tabla,1,42
+seis_naciones,"Scottish Gas Murrayfield","Edinburgh",tabla,0,42
+seis_naciones,"Stade Pierre Mauroy","Lille",ciudad,0,2
+seis_naciones,"Stade de France","Saint-Denis",tabla,0,38
+seis_naciones,"Stadio Flaminio","Rome",ciudad,0,5
+seis_naciones,"Stadio Olimpico","Rome",tabla,0,37
+top14,"","",,,78
+top14,"Allianz Riviera","Nice",ciudad,0,7
+top14,"Camp Nou","Barcelona",ciudad,0,1
+top14,"Cornella de Llobregat","Barcelona",ciudad,0,1
+top14,"Groupama Stadium","Lyon",ciudad,0,4
+top14,"MMArena","Le Mans",ciudad,0,3
+top14,"Matmut Stadium","Lyon",ciudad,0,33
+top14,"Matmut Stadium de Gerland","Lyon",ciudad,0,127
+top14,"Orange Velodrome","Marseille",ciudad,0,19
+top14,"Parc Lesdiguieres","Grenoble",ciudad,0,19
+top14,"Parc des Sports Aguilera","Biarritz",ciudad,0,64
+top14,"Paris La Defense Arena","Nanterre",tabla,1,101
+top14,"Reale Arena","San Sebastian",ciudad,0,11
+top14,"Roazhon Park","",,,3
+top14,"Septeo Stadium","Montpellier",ciudad,0,209
+top14,"Stade Aime Giral","Perpignan",ciudad,0,132
+top14,"Stade Amedee-Domenech","Brive",ciudad,0,142
+top14,"Stade Andre Moga","Bègles",ciudad,0,22
+top14,"Stade Armandie","Agen",ciudad,0,104
+top14,"Stade Bollaert-Delelis","Lens",ciudad,0,1
+top14,"Stade Chaban-Delmas","Bordeaux",ciudad,0,165
+top14,"Stade Charles-Mathon","Oyonnax",ciudad,0,65
+top14,"Stade Charlety","Paris",ciudad,0,30
+top14,"Stade Dominique Duvauchelle","Creteil",ciudad,0,9
+top14,"Stade Ernest-Wallon","Toulouse",tabla,0,200
+top14,"Stade Guy Boniface","Mont-de-Marsan",ciudad,0,13
+top14,"Stade Jean Bouin","Paris",ciudad,0,172
+top14,"Stade Jean Dauger","Bayonne",ciudad,0,152
+top14,"Stade Marcel Michelin","Clermont-Ferrand",ciudad,0,212
+top14,"Stade Marcel-Deflandre","La Rochelle",ciudad,0,176
+top14,"Stade Matmut-Atlantique","Bordeaux",ciudad,0,18
+top14,"Stade Mayol","Toulon",ciudad,0,201
+top14,"Stade Nord (Lille Metropole)","Lille",ciudad,0,1
+top14,"Stade Oceane","Le Havre",ciudad,0,1
+top14,"Stade Océane","Le Havre",ciudad,0,1
+top14,"Stade Pierre Fabre","Castres",ciudad,0,210
+top14,"Stade Pierre Mauroy","Lille",ciudad,0,6
+top14,"Stade Pierre Rajon, Bourgoin-Jallieu","Bourgoin-Jallieu",,,12
+top14,"Stade Raoul-Barriere","Beziers",ciudad,0,6
+top14,"Stade Raymond-Kopa","",,,1
+top14,"Stade Sapiac","Montauban",ciudad,0,13
+top14,"Stade Vuillermet, Lyon","Lyon",ciudad,0,2
+top14,"Stade Yves Du Manoir","Colombes",ciudad,0,88
+top14,"Stade de France","Saint-Denis",tabla,0,28
+top14,"Stade de la Beaujoire","Nantes",ciudad,0,3
+top14,"Stade de la Mosson","Montpellier",ciudad,0,1
+top14,"Stade de la Rabine","Vannes",ciudad,0,18
+top14,"Stade de l’Abbé-Deschamps","Auxerre",ciudad,0,2
+top14,"Stade des Alpes","Grenoble",ciudad,0,60
+top14,"Stade du Hameau","Pau",ciudad,0,149
+top14,"Stadium de Toulouse","Toulouse",ciudad,0,23
+urc,"","",,,47
+urc,"Affidea Stadium","Belfast",,,166
+urc,"Aviva Stadium","Dublin",tabla,0,45
+urc,"Cardiff Arms Park","Cardiff",ciudad,0,124
+urc,"Cardiff City Stadium","Cardiff",ciudad,0,26
+urc,"Celtic Park","Glasgow",ciudad,0,1
+urc,"Constructaquote Stadium","",,,1
+urc,"Croke Park","Dublin",ciudad,0,4
+urc,"DHL Stadium","Cape Town",ciudad,0,48
+urc,"Danie Craven Stadium","Stellenbosch",ciudad,0,6
+urc,"Dexcom Stadium","Galway",tabla,0,159
+urc,"Electric Brewery Field","Bridgend",ciudad,0,15
+urc,"Ellis Park","Johannesburg",ciudad,0,48
+urc,"Eugene Cross Park","",,,1
+urc,"Firhill Stadium, Glasgow","Glasgow",ciudad,0,22
+urc,"Hampden Park","Glasgow",ciudad,0,2
+urc,"Hastings Insurance MacHale Park","",,,1
+urc,"Hive Stadium","Edinburgh",ciudad,0,43
+urc,"Hollywoodbets Kings Park","Durban",ciudad,0,49
+urc,"Laya Arena","Dublin",ciudad,0,143
+urc,"Loftus Versfeld","Pretoria",ciudad,0,55
+urc,"Meggetland Sports Pavilion","Edinburgh",ciudad,0,4
+urc,"Myreside","Edinburgh",ciudad,0,12
+urc,"Nelson Mandela Bay Stadium","Port Elizabeth",ciudad,0,18
+urc,"Nelson Mandela University Stadium","Port Elizabeth",ciudad,0,7
+urc,"Outeniqua Park","George",ciudad,0,1
+urc,"Parc y Scarlets","Llanelli",ciudad,0,163
+urc,"Principality Stadium","Cardiff",tabla,1,21
+urc,"Rodney Parade","Newport",ciudad,0,154
+urc,"Rugby Park, Kilmarnock","Kilmarnock",ciudad,0,1
+urc,"Scotstoun Stadium","Glasgow",tabla,0,144
+urc,"Scottish Gas Murrayfield","Edinburgh",tabla,0,108
+urc,"St Helen's Rugby and Cricket Ground","Swansea",ciudad,0,4
+urc,"Stadio Comunale di Monigo","Treviso",ciudad,0,162
+urc,"Stadio Giovanni Mari","",,,1
+urc,"Stadio Luigi Zaffanella","Viadana",ciudad,0,23
+urc,"Stadio Sergio Lanfranchi","Parma",ciudad,0,139
+urc,"Stadio Tommaso Fattori","L'Aquila",ciudad,0,1
+urc,"Swansea.com Stadium","Swansea",ciudad,0,138
+urc,"The Gnoll","Neath",ciudad,0,2
+urc,"Thomond Park","Limerick",tabla,0,120
+urc,"Toyota Stadium","Bloemfontein",ciudad,0,25
+urc,"Twickenham Stoop","London",tabla,0,1
+urc,"Virgin Media Park","Cork",ciudad,0,49
+urc,"Wolfson Stadium","Port Elizabeth",ciudad,0,1
