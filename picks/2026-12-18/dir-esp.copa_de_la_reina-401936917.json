@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.35,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "esp.copa_de_la_reina",
   "evento": "401936917",
   "dia": "2026-12-18",
   "minuto": 25
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 4', 14') · aviso en el min 25",
+ "liquidado": "2026-12-18T20:29:49.863Z",
+ "avisado": "2026-12-18T20:29:49.863Z"
 }

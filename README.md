@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 20:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 20:29 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 119 | 57 | 61 | 15900 € | +1143,00 € | 7,2 % |
-| directo | 109 | 55 | 53 | 15150 € | +1612,50 € | 10,6 % |
+| **Total** | 120 | 57 | 62 | 16050 € | +993,00 € | 6,2 % |
+| directo | 110 | 55 | 54 | 15300 € | +1462,50 € | 9,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 119 | 57 | 61 | 15900 € | +1143,00 € | 7,2 % |
+| 2026-12 | 120 | 57 | 62 | 16050 € | +993,00 € | 6,2 % |
 
 ## Picks
 
@@ -23,7 +23,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | Monopoli – AZ Picerno ASD | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Sambenedettese – Ostia Mare | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Queen's Park – Raith Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-18 | directo | FC Badalona – Sevilla | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,35 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | FC Badalona – Sevilla | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,35 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-18 | directo_lab | Aarau – Winterthur | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Atletico Madrid B – Algeciras | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | CFR Cluj – Corvinul Hunedoara | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -43,7 +43,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo | FC Rapperswil-Jona – Etoile Carouge | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-18 | directo | FC Wil 1900 – FC Stade Lausanne-Ouchy | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,15 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-18 | directo_lab | Bursaspor – Umraniyespor | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Nimes – AS Cannes | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Nimes – AS Cannes | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Amed SFK – Goztepe | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-18 | directo_lab | NK Istra 1961 – Osijek | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Nice – Toulouse | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 3-1 | 0,00 € |
