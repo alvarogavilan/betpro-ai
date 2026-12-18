@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.romania-liga-1-ls1807345",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T19:39:35.963Z",
+ "inicio": "2026-12-18T19:39:35.963Z",
+ "partido": "CFR Cluj – Corvinul Hunedoara",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.romania-liga-1",
+  "evento": "ls1807345",
+  "dia": "2026-12-18",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
