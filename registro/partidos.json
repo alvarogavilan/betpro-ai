@@ -1508,5 +1508,33 @@
 "fin":false,
 "hitos":[],
 "control":true
+},
+"NFL:401873126":{
+"id":"NFL:401873126",
+"liga":"NFL",
+"ko":1797729600.0,
+"home":"BUF",
+"away":"CHI",
+"hn":[
+"Buffalo",
+"Buffalo Bills",
+"Bills",
+"Bills"
+],
+"an":[
+"Chicago",
+"Chicago Bears",
+"Bears",
+"Bears"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Orchard Park",
+"estado":"NY",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
