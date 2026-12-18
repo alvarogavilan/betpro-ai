@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 22:35 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 22:46 UTC.
 
 ## Balance
 
@@ -63,8 +63,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | Queen's Park – Raith Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-18 | directo | FC Badalona – Sevilla | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,35 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-18 | directo_lab | Aarau – Winterthur | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-2 al descanso | 0,00 € |
-| 2026-12-18 | directo_lab | Atletico Madrid B – Algeciras | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | CFR Cluj – Corvinul Hunedoara | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Atletico Madrid B – Algeciras | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-18 | directo_lab | CFR Cluj – Corvinul Hunedoara | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Viktoria Cologne – Waldhof Mannheim | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Helmond Sport – Jong AZ | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Patro Eisden – Virton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-1 al descanso | 0,00 € |
