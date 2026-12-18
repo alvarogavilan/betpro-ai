@@ -9,7 +9,7 @@
  "partido": "Queen's Park – Raith Rovers",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
  "cuota": 1.69,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "sco.2",
   "evento": "401878503",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 1,5)",
+ "liquidado": "2026-12-18T22:57:22.476Z"
 }
