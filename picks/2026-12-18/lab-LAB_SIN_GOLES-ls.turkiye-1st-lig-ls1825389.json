@@ -9,7 +9,7 @@
  "partido": "Bursaspor – Umraniyespor",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
  "cuota": 1.67,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.turkiye-1st-lig",
   "evento": "ls1825389",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-18T21:51:04.151Z"
 }
