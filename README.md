@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-17 23:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 00:15 UTC.
 
 ## Balance
 
@@ -18,7 +18,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
 | 2026-12-17 | directo_lab | Club Xelaju – CSD Municipal | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-17 | directo_lab | Benfica – Tondela | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-17 | directo_lab | Benfica – Tondela | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-17 | directo_lab | Jablonec – Iberia 1999 | Menos de 1,5 goles del partido (iba 1-0, min 86) | 1,38 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-17 | directo_lab | Kauno Zalgiris – SC Freiburg | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-17 | directo_lab | KAA Gent – SK Brann | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
