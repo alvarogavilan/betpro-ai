@@ -110,3 +110,4 @@
 {"id":"401911386","t":1797626198,"nombre":"Piedmont Lions at Charleston Southern Buccaneers","estado":"tarde","min":33.1}
 {"id":"401911235","t":1797626198,"nombre":"Florida Atlantic Owls at Loyola Chicago Ramblers","estado":"tarde","min":31.6}
 {"id":"401911463","t":1797629798,"nombre":"Colorado State Rams at Nevada Wolf Pack","refs":["Doug Shows","Jason Baker"],"nmin":771,"pc_fta":0.867,"pc_fou":0.7138333333333333,"min":1.0,"marcador":[2.0,0.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401921828","t":1797631598,"nombre":"Southern Indiana Screaming Eagles at Vanderbilt Commodores","refs":["Vladimir Voyard-Tadal","Todd Austin"],"nmin":766,"pc_fta":0.8511666666666666,"pc_fou":0.6791666666666667,"min":2.6,"marcador":[4.0,2.0],"cumple":false,"estado":"a tiempo"}
