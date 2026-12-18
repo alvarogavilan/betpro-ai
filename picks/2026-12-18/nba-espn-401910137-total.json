@@ -1,0 +1,19 @@
+{
+ "id": "nba-espn-401910137-total",
+ "tipo": "nba",
+ "enviado": "2026-12-18T07:26:42.001Z",
+ "inicio": "2026-12-19T00:30:00.000Z",
+ "partido": "Brooklyn Nets – Orlando Magic",
+ "seleccion": "Más de 215,5 puntos",
+ "cuota": 1.87,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "home": "Brooklyn Nets",
+  "away": "Orlando Magic",
+  "mercado": "total",
+  "lado": "OVER",
+  "linea": 215.5
+ },
+ "papel": true
+}
