@@ -1203,9 +1203,9 @@
 "neutral":false,
 "ciudad":"Boca Raton",
 "estado":"FL",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":17.0,
+"as_":42.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
