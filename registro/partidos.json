@@ -1422,5 +1422,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873125":{
+"id":"NFL:401873125",
+"liga":"NFL",
+"ko":1797717600.0,
+"home":"PHI",
+"away":"SEA",
+"hn":[
+"Philadelphia",
+"Philadelphia Eagles",
+"Eagles",
+"Eagles"
+],
+"an":[
+"Seattle",
+"Seattle Seahawks",
+"Seahawks",
+"Seahawks"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Philadelphia",
+"estado":"PA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
