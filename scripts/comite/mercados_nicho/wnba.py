@@ -82,7 +82,7 @@ for p in ps:
         if prev and (p['t'] - prev[0]).days < 30:
             f[lado + '_desc'] = (p['t'].date() - prev[0].date()).days - 1
             f[lado + '_km'] = km(prev[1], lugar)
-            f[lado + '_husos'] = huso(lugar[1]) - huso(prev[1])          # >0: viaja al este
+            f[lado + '_husos'] = huso(lugar[1]) - huso(prev[1][1])          # >0: viaja al este
         else:
             f[lado + '_desc'] = None; f[lado + '_km'] = None; f[lado + '_husos'] = None
         h = [x for x in hist[e] if (p['t'] - x[0]).days <= 4]
@@ -189,3 +189,42 @@ for nom, cond in FAM.items():
                 m = f['ptsh'] + f['spr_c'] - f['ptsa']
                 xs.append(m if l == 'home' else -m)
     if len(xs) > 20: print(f'  {nom:32s} n {len(xs):5d}  {np.mean(xs):+.2f} ± {np.std(xs) / math.sqrt(len(xs)):.2f}')
+
+# ---------------------------------------------------------------- Polymarket (precio REAL de tomador, 2025-26)
+from poly_precios import cargar
+from datetime import timezone
+M = cargar(DIR)
+apodo = lambda nom: nom.split()[-1].lower()
+por_dia = collections.defaultdict(list)
+for f, p in zip(fil, ps): por_dia[p['t'].date()].append((f, p))
+apu = collections.defaultdict(list)     # (familia, mercado) → [(t, gana, cuota)]
+emp = 0
+principal = {}
+for mid, mk in M.items():      # solo la línea principal (más volumen antes del inicio) de cada evento y tipo
+    k = (mk['ev'], mk['mt'])
+    if k not in principal or mk['vol_pre'] > M[principal[k]]['vol_pre']: principal[k] = mid
+for mid, mk in M.items():
+    if principal.get((mk['ev'], mk['mt'])) != mid: continue
+    if mk['fam'] != 'wnba' or mk['mt'] not in ('totals', 'spreads', 'moneyline') or not mk['gi']: continue
+    t = datetime.fromtimestamp(mk['gi'], timezone.utc)
+    lados = [str(x).lower() for x in mk['lados']]
+    cand = [(f, p) for d in (t.date(),) for (f, p) in por_dia.get(d, [])
+            if apodo(p['home']['nom']) in mk['t'].lower() and apodo(p['away']['nom']) in mk['t'].lower()]
+    if not cand: continue
+    f, p = cand[0]; emp += 1
+    for nom, cond in FAM.items():
+        for l in ('home', 'away'):
+            if not cond(f, l) or cond(f, otro(l)): continue
+            fresco = apodo(p[otro(l)]['nom'])
+            if mk['mt'] == 'totals':
+                o = lados.index('under') if 'under' in lados else None
+                if o is not None and mk['cuota'][o] and mk['res'][o] in (0.0, 1.0): apu[(nom, 'total menos')].append((t, mk['res'][o], mk['cuota'][o]))
+            else:
+                o = next((i for i, x in enumerate(lados) if fresco in x), None)
+                if o is not None and mk['cuota'][o] and mk['res'][o] in (0.0, 1.0): apu[(nom, ('hándicap' if mk['mt'] == 'spreads' else 'ganador') + ' del descansado')].append((t, mk['res'][o], mk['cuota'][o]))
+print(f'\nPolymarket WNBA: mercados emparejados {emp}')
+todas = [x[0] for v in apu.values() for x in v]
+if todas:
+    k1, k2 = cortes(todas)
+    filas = [dict(familia=a, variante=b, **evaluar(*zip(*v), k1, k2, n_min=60)) for (a, b), v in apu.items() if len(v) >= 40]
+    informe(filas, 'WNBA cansancio con el precio real de Polymarket 2025-26')

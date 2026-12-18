@@ -1,0 +1,37 @@
+name: Mercados nicho registro en papel (KBO/NPB tiempo previsto, temporada 2027)
+# Solo papel: no avisa ni apuesta. Guarda en la rama mercados-nicho-papel/registro/ la previsión de tiempo de cada partido de
+# KBO y NPB en estadio conocido y la señal (más con calor ≥30 °C o viento ≥6 m/s en Koshien/Jingu/Sajik/ZOZO; menos con frío <12 °C),
+# y liquida con el marcador oficial. Fuera de temporada (dic-feb) termina sin hacer nada.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 0,5 * 3-11 *'
+permissions:
+  contents: write
+concurrency:
+  group: mercados-nicho-papel
+  cancel-in-progress: false
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mercados_nicho
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rama de datos
+        run: |
+          git clone -q --depth 1 --branch mercados-nicho-papel https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git datos || (mkdir -p datos && cd datos && git init -q -b mercados-nicho-papel && git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git)
+          cd datos && git config user.name github-actions && git config user.email actions@github.com
+      - run: python3 -I code/scripts/comite/mercados_nicho/registro_papel.py foto datos || true
+      - run: python3 -I code/scripts/comite/mercados_nicho/registro_papel.py liquidar datos || true
+      - name: Guardar
+        run: |
+          cd datos && mkdir -p registro && touch registro/.keep && git add -A registro && (git diff --cached --quiet || (git commit -qm "registro papel nicho $(date -u +%F_%H%M)" && (git push -q origin HEAD:mercados-nicho-papel || (git pull -q --rebase origin mercados-nicho-papel && git push -q origin HEAD:mercados-nicho-papel)))) && echo ok
