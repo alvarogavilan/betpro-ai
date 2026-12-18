@@ -124,3 +124,5 @@ geo Le Havre France 1 -> (49.49346, 0.10785, 0)
 geo Creteil France 1 -> (48.79266, 2.46569, 0)
 tiempo real sedes-años 927
 ERR https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=42.7&longitude=2.9&start_date=2023-01-28&end_date=2023-12-23&hourly=wind_speed_10m
+ERR https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=42.7&longitude=2.9&start_date=2024-01-06&end_date=2024-12-30&hourly=wind_speed_10m
+ERR https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=42.7&longitude=2.9&start_date=2025-01-25&end_date=2025-12-21&hourly=wind_speed_10m
