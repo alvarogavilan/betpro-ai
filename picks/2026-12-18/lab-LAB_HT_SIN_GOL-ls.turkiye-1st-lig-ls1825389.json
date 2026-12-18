@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.turkiye-1st-lig-ls1825389",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T17:29:22.688Z",
+ "inicio": "2026-12-18T17:29:22.688Z",
+ "partido": "Bursaspor – Umraniyespor",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-1st-lig",
+  "evento": "ls1825389",
+  "dia": "2026-12-18",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
