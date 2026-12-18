@@ -128,3 +128,9 @@ hecho 9096 con tiempo real 8705 con previsto 86 con línea 120
 poly eventos cfl 86
 poly mercados 199 O/U 56 operaciones O/U 419
 kalshi KXCFLTOTAL 320
+kalshi KXCFLGAME 172
+hecho
+Traceback (most recent call last):
+  File "/home/runner/work/betpro-ai/betpro-ai/code/scripts/comite/viento_cfl_rugby/analisis.py", line 14, in <module>
+    import numpy as np, pandas as pd
+ModuleNotFoundError: No module named 'numpy'
