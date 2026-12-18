@@ -109,3 +109,4 @@
 {"id":"401921172","t":1797561498,"nombre":"Cleveland State Vikings at Oregon State Beavers","refs":["Doug Simmons","Kipp Kissinger","Marques Pettigrew"],"nmin":70,"pc_fta":0.18983333333333333,"pc_fou":0.2415,"min":2.7,"marcador":[3.0,6.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401911386","t":1797626198,"nombre":"Piedmont Lions at Charleston Southern Buccaneers","estado":"tarde","min":33.1}
 {"id":"401911235","t":1797626198,"nombre":"Florida Atlantic Owls at Loyola Chicago Ramblers","estado":"tarde","min":31.6}
+{"id":"401911463","t":1797629798,"nombre":"Colorado State Rams at Nevada Wolf Pack","refs":["Doug Shows","Jason Baker"],"nmin":771,"pc_fta":0.867,"pc_fou":0.7138333333333333,"min":1.0,"marcador":[2.0,0.0],"cumple":false,"estado":"a tiempo"}
