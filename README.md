@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 15:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 16:17 UTC.
 
 ## Balance
 
@@ -31,8 +31,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | Hapoel Raanana – Maccabi Herzliya | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Hapoel Afula – Maccabi Ahi Nazareth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Esteghlal – Fajr Sepasi | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-18 | directo_lab | Kheybar Khorramabad – Malavan | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Chadormalu Yazd – Paykan | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Kheybar Khorramabad – Malavan | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 3-2 | 0,00 € |
+| 2026-12-18 | directo_lab | Chadormalu Yazd – Paykan | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-18 | directo_lab | Esteghlal Khuzestan – Foolad Khuzestan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Persita Tangerang – Persebaya Surabaya | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-18 | directo_lab | Johor Darul Ta'zim FC – Sabah FC | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ❌ 4-0 | 0,00 € |
