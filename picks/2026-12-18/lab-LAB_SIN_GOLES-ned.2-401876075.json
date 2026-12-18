@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ned.2-401876075",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-18T20:36:21.508Z",
+ "inicio": "2026-12-18T20:36:21.508Z",
+ "partido": "NAC Breda – Roda JC Kerkrade",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.2",
+  "evento": "401876075",
+  "dia": "2026-12-18",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
