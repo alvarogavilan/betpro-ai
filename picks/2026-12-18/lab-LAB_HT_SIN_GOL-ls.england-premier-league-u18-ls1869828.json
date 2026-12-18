@@ -9,7 +9,7 @@
  "partido": "Sunderland U18 – Derby County U18",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.england-premier-league-u18",
   "evento": "ls1869828",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-0 al descanso",
+ "detalle": "0 goles (línea 0,5)",
+ "liquidado": "2026-12-18T15:23:14.494Z"
 }
