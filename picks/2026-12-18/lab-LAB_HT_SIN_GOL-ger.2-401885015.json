@@ -9,7 +9,7 @@
  "partido": "1. FC Nürnberg – VfL Osnabruck",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ger.2",
   "evento": "401885015",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-0 al descanso",
+ "detalle": "1 goles (línea 0,5)",
+ "liquidado": "2026-12-18T19:45:49.732Z"
 }
