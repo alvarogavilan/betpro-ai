@@ -1,22 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 19:56 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-18 20:07 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 117 | 55 | 61 | 15600 € | +682,50 € | 4,4 % |
-| directo | 107 | 53 | 53 | 14850 € | +1152,00 € | 7,8 % |
+| **Total** | 119 | 57 | 61 | 15900 € | +1143,00 € | 7,2 % |
+| directo | 109 | 55 | 53 | 15150 € | +1612,50 € | 10,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 117 | 55 | 61 | 15600 € | +682,50 € | 4,4 % |
+| 2026-12 | 119 | 57 | 61 | 15900 € | +1143,00 € | 7,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-18 | directo_lab | Team Altamura – Salernitana | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Monopoli – AZ Picerno ASD | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Sambenedettese – Ostia Mare | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Queen's Park – Raith Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-18 | directo | FC Badalona – Sevilla | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,35 | 150 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Aarau – Winterthur | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Atletico Madrid B – Algeciras | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
@@ -27,8 +31,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | CR Belouizdad – AS Maniema Union | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Jong PSV – FC Eindhoven | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | FC Dordrecht – FC Den Bosch | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-18 | directo | MVV Maastricht – TOP Oss | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,32 | 150 € | ⏳  |  |
-| 2026-12-18 | directo | Esperance Sportive de Tunis – Petro de Luanda | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,75 | 150 € | ⏳  |  |
+| 2026-12-18 | directo | MVV Maastricht – TOP Oss | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,32 | 150 € | ✅ 1-2 al descanso | +198,00 € |
+| 2026-12-18 | directo | Esperance Sportive de Tunis – Petro de Luanda | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,75 | 150 € | ✅ 3-1 al descanso | +262,50 € |
 | 2026-12-18 | directo | West Ham United U21 – Leeds United U21 | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,04 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-18 | directo | Southampton U21 – Manchester United U21 | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 2,04 | 150 € | ✅ 0-3 al descanso | +156,00 € |
 | 2026-12-18 | directo_lab | Eintracht Frankfurt W – SC Freiburg W | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
