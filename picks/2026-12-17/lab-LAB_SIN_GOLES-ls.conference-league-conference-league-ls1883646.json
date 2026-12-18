@@ -9,7 +9,7 @@
  "partido": "Lugano – St.Truiden",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
  "cuota": 1.72,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.conference-league-conference-league",
   "evento": "ls1883646",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-18T00:48:33.067Z"
 }
