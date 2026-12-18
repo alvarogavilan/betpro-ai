@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.switzerland-challenge-league-ls1796168",
+ "tipo": "directo",
+ "enviado": "2026-12-18T18:55:27.230Z",
+ "inicio": "2026-12-18T18:55:27.230Z",
+ "partido": "FC Wil 1900 – FC Stade Lausanne-Ouchy",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.15,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.switzerland-challenge-league",
+  "evento": "ls1796168",
+  "dia": "2026-12-18",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "FC Wil 1900 vs Stade Lausanne-Ouchy",
+  "sinMercado": true
+ }
+}
