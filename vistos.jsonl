@@ -107,3 +107,5 @@
 {"id":"401911528","t":1797559688,"nombre":"Idaho State Bengals at UC Davis Aggies","refs":["Nate Harris","Ian  Caldwell","Andy  O'Brien"],"nmin":240,"pc_fta":0.8968333333333334,"pc_fou":0.9825,"min":1.5,"marcador":[0.0,4.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401906812","t":1797559688,"nombre":"Jackson State Tigers at Oklahoma Sooners","refs":["Byron Jarrett","Lucas Santos","Nick Nadeau"],"nmin":97,"pc_fta":0.8371666666666666,"pc_fou":0.558,"min":1.5,"marcador":[5.0,2.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401921172","t":1797561498,"nombre":"Cleveland State Vikings at Oregon State Beavers","refs":["Doug Simmons","Kipp Kissinger","Marques Pettigrew"],"nmin":70,"pc_fta":0.18983333333333333,"pc_fou":0.2415,"min":2.7,"marcador":[3.0,6.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401911386","t":1797626198,"nombre":"Piedmont Lions at Charleston Southern Buccaneers","estado":"tarde","min":33.1}
+{"id":"401911235","t":1797626198,"nombre":"Florida Atlantic Owls at Loyola Chicago Ramblers","estado":"tarde","min":31.6}
