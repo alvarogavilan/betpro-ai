@@ -1,0 +1,25 @@
+{
+ "id": "dir-esp.1-401882760",
+ "tipo": "directo",
+ "enviado": "2026-12-19T17:57:01.365Z",
+ "inicio": "2026-12-19T17:57:01.365Z",
+ "partido": "Osasuna – Villarreal",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.37,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.1",
+  "evento": "401882760",
+  "dia": "2026-12-19",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Osasuna vs Villarreal",
+  "cuota": 1.89,
+  "cuotaNeta": 1.87,
+  "importe": 191,
+  "cuotaMenos": 1.78,
+  "cuotaMenosNeta": 1.76
+ }
+}
