@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873130-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-19T15:50:08.932Z",
+ "inicio": "2026-12-20T18:00:00.000Z",
+ "partido": "Cleveland Browns @ New York Giants",
+ "seleccion": "Menos de 41,5 puntos (viento 10 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873130",
+  "linea": 41.5,
+  "lado": "UNDER"
+ }
+}
