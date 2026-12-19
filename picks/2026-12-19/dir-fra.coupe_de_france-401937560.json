@@ -1,0 +1,25 @@
+{
+ "id": "dir-fra.coupe_de_france-401937560",
+ "tipo": "directo",
+ "enviado": "2026-12-19T17:26:51.129Z",
+ "inicio": "2026-12-19T17:26:51.129Z",
+ "partido": "St Paul en Jarez – Troyes",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.12,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.coupe_de_france",
+  "evento": "401937560",
+  "dia": "2026-12-19",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "FC Saint-Paul-en-Jarez vs Troyes AC",
+  "cuota": 1.2,
+  "cuotaNeta": 1.2,
+  "importe": 304,
+  "cuotaMenos": 3.7,
+  "cuotaMenosNeta": 3.65
+ }
+}
