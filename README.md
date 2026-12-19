@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 08:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 08:51 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo_lab | Kawasaki Frontale – Kashiwa Reysol | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Vissel Kobe – Yokohama F. Marinos | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Kashima Antlers – Tokyo Verdy 1969 | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Melbourne City – Melbourne Victory  | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
@@ -24,14 +25,14 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Canberra United  – Newcastle Jets  | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Kawasaki Frontale – Kashiwa Reysol | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Gamba Osaka – Machida Zelvia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | V-Varen Nagasaki – Urawa Red Diamonds | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Avispa Fukuoka – Shimizu S-Pulse | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | V-Varen Nagasaki – Urawa Red Diamonds | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-19 | directo_lab | Avispa Fukuoka – Shimizu S-Pulse | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Brisbane Roar FC – Western Sydney Wanderers FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Canberra United  – Newcastle Jets  | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Melbourne City – Melbourne Victory  | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | V-Varen Nagasaki – Urawa Red Diamonds | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Avispa Fukuoka – Shimizu S-Pulse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-19 | directo_lab | JEF United Chiba – Cerezo Osaka | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | JEF United Chiba – Cerezo Osaka | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-19 | directo_lab | Mito Hollyhock – FC Tokyo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Kyoto Sanga – Fagiano Okayama | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | JEF United Ichihara-Chiba – Cerezo Osaka | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
