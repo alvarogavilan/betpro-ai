@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 10:28 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 10:49 UTC.
 
 ## Balance
 
@@ -17,9 +17,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo_lab | Araz PFK – Shamakhi FK | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Pulau Pinang – Negeri Sembilan | Menos de 3,5 goles del partido (iba 0-3, min 81) | 1,63 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Melbourne City FC – Melbourne Victory | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Pulau Pinang – Negeri Sembilan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Pulau Pinang – Negeri Sembilan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Kawasaki Frontale – Kashiwa Reysol | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 4-0 | 0,00 € |
 | 2026-12-19 | directo_lab | Vissel Kobe – Yokohama F. Marinos | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Kashima Antlers – Tokyo Verdy 1969 | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
