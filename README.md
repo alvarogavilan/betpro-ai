@@ -1,25 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:25 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:36 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 125 | 59 | 65 | 16800 € | +916,50 € | 5,5 % |
-| directo | 115 | 57 | 57 | 16050 € | +1386,00 € | 8,6 % |
+| **Total** | 126 | 59 | 66 | 16950 € | +766,50 € | 4,5 % |
+| directo | 116 | 57 | 58 | 16200 € | +1236,00 € | 7,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 125 | 59 | 65 | 16800 € | +916,50 € | 5,5 % |
+| 2026-12 | 126 | 59 | 66 | 16950 € | +766,50 € | 4,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo_lab | Tamworth – Hartlepool United | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | AS Roma – Juventus | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-19 | directo | Arouca – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ⏳  |  |
+| 2026-12-19 | directo | Arouca – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Club NXT – Francs Borains | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | MAS Fes – Horoya AC | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Durban City – Al Ahli Tripoli | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
