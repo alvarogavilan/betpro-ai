@@ -1,33 +1,33 @@
 {
  "table_tennis_match": {
-  "eventos": 15840,
+  "eventos": 15860,
   "registrado": true,
-  "ultimo": "2026-12-19T20:34:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "greyhound_racing_race": {
-  "eventos": 11232,
+  "eventos": 11266,
   "registrado": true,
-  "ultimo": "2026-12-19T20:34:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "tennis_match": {
-  "eventos": 4719,
+  "eventos": 4721,
   "registrado": true,
-  "ultimo": "2026-12-19T20:34:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "horse_racing_race": {
-  "eventos": 8960,
+  "eventos": 8975,
   "registrado": true,
-  "ultimo": "2026-12-19T20:34:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "ice_hockey_match": {
-  "eventos": 1672,
+  "eventos": 1676,
   "registrado": true,
-  "ultimo": "2026-12-19T20:24:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "basketball_match": {
-  "eventos": 5127,
+  "eventos": 5186,
   "registrado": true,
-  "ultimo": "2026-12-19T20:34:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "football_match": {
   "eventos": 5516,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 1020,
+  "eventos": 1025,
   "registrado": true,
-  "ultimo": "2026-12-19T20:24:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-19T17:24:26Z"
  },
  "handball_match": {
-  "eventos": 930,
+  "eventos": 931,
   "registrado": true,
-  "ultimo": "2026-12-19T20:14:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "current_affairs": {
   "eventos": 65,
@@ -85,9 +85,9 @@
   "ultimo": "2026-12-19T19:54:26Z"
  },
  "boxing_match": {
-  "eventos": 72,
+  "eventos": 74,
   "registrado": true,
-  "ultimo": "2026-12-19T20:14:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "darts_outright": {
   "eventos": 4,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 137,
+  "eventos": 140,
   "registrado": true,
-  "ultimo": "2026-12-19T20:24:26Z"
+  "ultimo": "2026-12-19T20:44:26Z"
  },
  "american_football_outright": {
   "eventos": 4,
