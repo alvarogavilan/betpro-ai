@@ -1,0 +1,25 @@
+{
+ "id": "dir-por.1-401885364",
+ "tipo": "directo",
+ "enviado": "2026-12-19T20:57:17.530Z",
+ "inicio": "2026-12-19T20:57:17.530Z",
+ "partido": "Arouca – Casa Pia",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.22,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885364",
+  "dia": "2026-12-19",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Arouca vs Casa Pia",
+  "cuota": 2.04,
+  "cuotaNeta": 2.02,
+  "importe": 89,
+  "cuotaMenos": 1.88,
+  "cuotaMenosNeta": 1.86
+ }
+}
