@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-caf.confed-401932117",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T20:38:24.908Z",
+ "inicio": "2026-12-19T20:38:24.908Z",
+ "partido": "Durban City – Al Ahli Tripoli",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.confed",
+  "evento": "401932117",
+  "dia": "2026-12-19",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
