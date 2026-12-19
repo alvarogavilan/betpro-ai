@@ -9,7 +9,7 @@
  "partido": "Quorn – Emley",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
  "cuota": 1.66,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.england-northern-premier-league",
   "evento": "ls1837625",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2026-12-19T19:40:00.585Z"
 }

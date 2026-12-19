@@ -9,7 +9,7 @@
  "partido": "Anagennisi Karditsas – AE Larissa",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
  "cuota": 1.67,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.greece-super-league-2",
   "evento": "ls1890765",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "0-2",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-19T19:40:00.585Z"
 }
