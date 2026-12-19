@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 00:03 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 00:14 UTC.
 
 ## Balance
 
@@ -34,9 +34,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-18 | directo_lab | Sambenedettese – Ostia Mare | Menos de 1,5 goles del partido (iba 0-1, min 86) | 1,38 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Logrones – Real Union | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-18 | directo_lab | Team Altamura – Salernitana | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | Monopoli – AZ Picerno ASD | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Monopoli – AZ Picerno ASD | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Queen's Park – Raith Rovers | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
-| 2026-12-18 | directo_lab | Scafatese – Savoia | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | Scafatese – Savoia | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Bayern Munich – Werder Bremen | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-18 | directo_lab | FC Badalona – Sevilla | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-18 | directo_lab | Aarau – Winterthur | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ✅ 0-2 | 0,00 € |
