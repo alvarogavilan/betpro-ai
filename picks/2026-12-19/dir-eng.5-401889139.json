@@ -1,0 +1,25 @@
+{
+ "id": "dir-eng.5-401889139",
+ "tipo": "directo",
+ "enviado": "2026-12-19T20:13:08.156Z",
+ "inicio": "2026-12-19T20:13:08.156Z",
+ "partido": "Tamworth – Hartlepool United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.23,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.5",
+  "evento": "401889139",
+  "dia": "2026-12-19",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Tamworth vs Hartlepool United",
+  "cuota": 2.04,
+  "cuotaNeta": 2.02,
+  "importe": 26,
+  "cuotaMenos": 1.87,
+  "cuotaMenosNeta": 1.85
+ }
+}
