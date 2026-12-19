@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ned.1-401875508",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T19:25:40.293Z",
+ "inicio": "2026-12-19T19:25:40.293Z",
+ "partido": "Fortuna Sittard – Sparta Rotterdam",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 83)",
+ "cuota": 1.54,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.1",
+  "evento": "401875508",
+  "dia": "2026-12-19",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
