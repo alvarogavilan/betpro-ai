@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 00:30 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 00:52 UTC.
 
 ## Balance
 
@@ -18,7 +18,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
 | 2026-12-18 | directo_lab | UD Ibiza – Real Murcia | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-18 | directo_lab | FUS Rabat – Difaa El Jadida | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-18 | directo_lab | FUS Rabat – Difaa El Jadida | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Pontarlier – Saint-Étienne | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-18 | directo_lab | West Bromwich Albion – Sheffield United | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-18 | directo_lab | Aviron Bayonnais FC – Angers | Menos de 2,5 goles del partido (iba 2-0, min 82) | 1,57 | 0 € | ❌ 3-0 | 0,00 € |
