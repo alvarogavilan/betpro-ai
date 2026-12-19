@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.4-401881208",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T16:40:29.851Z",
+ "inicio": "2026-12-19T16:40:29.851Z",
+ "partido": "Rochdale – Bristol Rovers",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 81)",
+ "cuota": 1.6,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.4",
+  "evento": "401881208",
+  "dia": "2026-12-19",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
