@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-fra.coupe_de_france-401937564",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T17:30:06.367Z",
+ "inicio": "2026-12-19T17:30:06.367Z",
+ "partido": "Union Cosnoise – AJ Auxerre",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.coupe_de_france",
+  "evento": "401937564",
+  "dia": "2026-12-19",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
