@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.spain-segunda-division-rfef-ls1815218",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T17:36:33.369Z",
+ "inicio": "2026-12-19T17:36:33.369Z",
+ "partido": "SD Gernika – Compostela",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1815218",
+  "dia": "2026-12-19",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
