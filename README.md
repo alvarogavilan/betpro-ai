@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 22:53 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 23:03 UTC.
 
 ## Balance
 
@@ -21,8 +21,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Barcelona – Real Sociedad | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Saint-Pierre Milizac – Paris Saint-Germain | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Tamworth – Hartlepool United | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | AS Roma – Juventus | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | AS Roma – Juventus | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ❌ 0-3 | 0,00 € |
+| 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 3-3 | 0,00 € |
 | 2026-12-19 | directo | Arouca – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Club NXT – Francs Borains | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | MAS Fes – Horoya AC | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
