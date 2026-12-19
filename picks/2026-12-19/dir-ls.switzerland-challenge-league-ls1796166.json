@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.22,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.switzerland-challenge-league",
   "evento": "ls1796166",
@@ -17,5 +17,9 @@
  "smarkets": {
   "evento": "SC Kriens vs Neuchâtel Xamax",
   "sinMercado": true
- }
+ },
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 3', 16') · aviso en el min 25",
+ "liquidado": "2026-12-19T18:00:06.717Z",
+ "avisado": "2026-12-19T18:00:06.717Z"
 }

@@ -1,22 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 17:49 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 18:00 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 120 | 57 | 62 | 16050 € | +993,00 € | 6,2 % |
-| directo | 110 | 55 | 54 | 15300 € | +1462,50 € | 9,6 % |
+| **Total** | 122 | 58 | 63 | 16350 € | +1011,00 € | 6,2 % |
+| directo | 112 | 56 | 55 | 15600 € | +1480,50 € | 9,5 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 120 | 57 | 62 | 16050 € | +993,00 € | 6,2 % |
+| 2026-12 | 122 | 58 | 63 | 16350 € | +1011,00 € | 6,2 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo_lab | Burgos – Girona | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo | Osasuna – Villarreal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,37 | 150 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Campobasso – AC Reggiana | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Empoli – Sampdoria | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Cercle Brugge KSV – Zulte-Waregem | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Ittihad Tanger – Union Touarga Sport | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Fatih Karagumruk – Bodrum FK | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
@@ -40,8 +44,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Strasbourg – Paris Saint-Germain | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Le Havre AC – Toulouse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | AC Milan – Como | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-19 | directo | Kriens – Xamax | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ⏳  |  |
-| 2026-12-19 | directo | St Paul en Jarez – Troyes | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 150 € | ⏳  |  |
+| 2026-12-19 | directo | Kriens – Xamax | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ❌ 1-1 al descanso | −150,00 € |
+| 2026-12-19 | directo | St Paul en Jarez – Troyes | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 150 € | ✅ 0-3 al descanso | +168,00 € |
 | 2026-12-19 | directo_lab | Meppen – Ingolstadt | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Excelsior – AZ Alkmaar | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Atletico Astorga – RS Gimnastica | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
@@ -147,9 +151,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Ittihad Tanger – Union Touarga Sport | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | CD Primeiro de Agosto – ASKO Kara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | UD Llanera – Eibar B | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Saint-Pryvé Saint Hilaire – Orléans | Menos de 1,5 goles del partido (iba 0-1, min 78) | 1,74 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | ES Thaon – US Quevilly | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Bayer Leverkusen – Eintracht Frankfurt | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Saint-Pryvé Saint Hilaire – Orléans | Menos de 1,5 goles del partido (iba 0-1, min 78) | 1,74 | 0 € | ❌ 1-1 | 0,00 € |
+| 2026-12-19 | directo_lab | ES Thaon – US Quevilly | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
+| 2026-12-19 | directo_lab | Bayer Leverkusen – Eintracht Frankfurt | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 4-1 | 0,00 € |
 | 2026-12-19 | directo_lab | SV Elversberg – Hamburg SV | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-19 | directo_lab | FC Limonest – Annecy | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Atletico Astorga – RS Gimnastica | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
