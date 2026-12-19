@@ -19,5 +19,15 @@
  "marcador": "97-101",
  "detalle": "198 puntos",
  "liquidado": "2026-12-19T03:14:35.176Z",
- "avisado": "2026-12-19T03:14:35.176Z"
+ "avisado": "2026-12-19T03:14:35.176Z",
+ "cierre_sm": 2.06,
+ "clv_sm": -0.0922,
+ "sm": {
+  "evento": "Orlando Magic at Brooklyn Nets",
+  "inicio": "2026-12-19T00:30:00Z",
+  "mercado": "Over/under 215.5 (including overtime)",
+  "contrato": "Over 215.5 points",
+  "foto": "2026-12-19T00:23:25.571Z",
+  "faltan": 7
+ }
 }
