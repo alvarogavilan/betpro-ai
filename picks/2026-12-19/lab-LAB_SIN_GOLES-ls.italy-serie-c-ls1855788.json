@@ -9,7 +9,7 @@
  "partido": "Campobasso – AC Reggiana",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 79)",
  "cuota": 1.69,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.italy-serie-c",
   "evento": "ls1855788",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-19T20:57:02.938Z"
 }

@@ -9,7 +9,7 @@
  "partido": "Asteras Tripoli – PAOK",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 83)",
  "cuota": 1.52,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "gre.1",
   "evento": "401896708",
@@ -17,5 +17,8 @@
   "minuto": 83,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2026-12-19T20:57:02.938Z"
 }
