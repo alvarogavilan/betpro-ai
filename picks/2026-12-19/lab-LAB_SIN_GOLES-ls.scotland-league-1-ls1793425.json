@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.scotland-league-1-ls1793425",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T16:36:42.546Z",
+ "inicio": "2026-12-19T16:36:42.546Z",
+ "partido": "Hamilton Academical – Alloa Athletic",
+ "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 79)",
+ "cuota": 1.75,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.scotland-league-1",
+  "evento": "ls1793425",
+  "dia": "2026-12-19",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
