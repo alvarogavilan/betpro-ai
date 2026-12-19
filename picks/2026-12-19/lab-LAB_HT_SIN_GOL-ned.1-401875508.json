@@ -9,7 +9,7 @@
  "partido": "Fortuna Sittard – Sparta Rotterdam",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ned.1",
   "evento": "401875508",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-0 al descanso",
+ "detalle": "1 goles (línea 0,5)",
+ "liquidado": "2026-12-19T20:02:04.568Z"
 }
