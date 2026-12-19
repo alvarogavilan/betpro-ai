@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873133-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-19T20:14:19.483Z",
+ "inicio": "2026-12-20T18:00:00.000Z",
+ "partido": "Miami Dolphins @ Green Bay Packers",
+ "seleccion": "Menos de 42,5 puntos (viento 11 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873133",
+  "linea": 42.5,
+  "lado": "UNDER"
+ }
+}
