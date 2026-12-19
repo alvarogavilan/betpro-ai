@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-fra.w.1-401885594",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T17:30:03.192Z",
+ "inicio": "2026-12-19T17:30:03.192Z",
+ "partido": "Strasbourg – Paris Saint-Germain",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.w.1",
+  "evento": "401885594",
+  "dia": "2026-12-19",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
