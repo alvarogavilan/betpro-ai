@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-isthmian-league-premier-division-ls1837197",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T16:38:41.809Z",
+ "inicio": "2026-12-19T16:38:41.809Z",
+ "partido": "Aveley – Cray Wanderers",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 83)",
+ "cuota": 1.52,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-isthmian-league-premier-division",
+  "evento": "ls1837197",
+  "dia": "2026-12-19",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
