@@ -1319,5 +1319,248 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-19T19:53:28.251Z"
+ },
+ "B1|2026-12-19|Lommel SK|RAAL La Louviere": {
+  "estado": "final",
+  "marcador": [
+   3,
+   3
+  ],
+  "goles": [
+   [
+    "39'",
+    "l"
+   ],
+   [
+    "45'+1'",
+    "v"
+   ],
+   [
+    "48'",
+    "l"
+   ],
+   [
+    "80'",
+    "v"
+   ],
+   [
+    "88'",
+    "v"
+   ],
+   [
+    "90'+6'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878911",
+  "nombres_espn": [
+   "Lommel SK",
+   "RAAL La Louvière"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "D1|2026-12-19|RB Leipzig|Dortmund": {
+  "estado": "final",
+  "marcador": [
+   2,
+   0
+  ],
+  "goles": [
+   [
+    "10'",
+    "l"
+   ],
+   [
+    "81'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "81'",
+   "A": null
+  },
+  "espn": "401884699",
+  "nombres_espn": [
+   "RB Leipzig",
+   "Borussia Dortmund"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "I1|2026-12-19|Roma|Juventus": {
+  "estado": "final",
+  "marcador": [
+   0,
+   3
+  ],
+  "goles": [
+   [
+    "18'",
+    "v"
+   ],
+   [
+    "42'",
+    "v"
+   ],
+   [
+    "79'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "42'"
+  },
+  "espn": "401874813",
+  "nombres_espn": [
+   "AS Roma",
+   "Juventus"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "N1|2026-12-19|Utrecht|Heerenveen": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401875510",
+  "nombres_espn": [
+   "FC Utrecht",
+   "Heerenveen"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "P1|2026-12-19|Alverca|Gil Vicente": {
+  "estado": "final",
+  "marcador": [
+   0,
+   1
+  ],
+  "goles": [
+   [
+    "90'+2'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401885366",
+  "nombres_espn": [
+   "Alverca",
+   "Gil Vicente"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "P1|2026-12-19|Arouca|Casa Pia": {
+  "estado": "final",
+  "marcador": [
+   1,
+   1
+  ],
+  "goles": [
+   [
+    "4'",
+    "v"
+   ],
+   [
+    "14'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401885364",
+  "nombres_espn": [
+   "Arouca",
+   "Casa Pia"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "SP1|2026-12-19|Osasuna|Villarreal": {
+  "estado": "final",
+  "marcador": [
+   1,
+   3
+  ],
+  "goles": [
+   [
+    "5'",
+    "l"
+   ],
+   [
+    "8'",
+    "v"
+   ],
+   [
+    "31'",
+    "v"
+   ],
+   [
+    "35'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "35'"
+  },
+  "espn": "401882760",
+  "nombres_espn": [
+   "Osasuna",
+   "Villarreal"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
+ },
+ "SP1|2026-12-19|Barcelona|Sociedad": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "1'",
+    "l"
+   ],
+   [
+    "5'",
+    "l"
+   ],
+   [
+    "51'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "5'",
+   "A": null
+  },
+  "espn": "401882762",
+  "nombres_espn": [
+   "Barcelona",
+   "Real Sociedad"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-19T23:10:49.432Z"
  }
 }
