@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:08 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:19 UTC.
 
 ## Balance
 
@@ -37,16 +37,16 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Kifisia – Atromitos | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Espanyol B – CE Manresa | Menos de 2,5 goles del partido (iba 2-0, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | AF Elbasani – Teuta Durres | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | CD Argual – Real Madrid | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | CD Argual – Real Madrid | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Conquense – Atletico Tordesillas | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Terrassa FC – Utebo | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | UD Ourense – RC Deportivo Fabril | Menos de 1,5 goles del partido (iba 0-1, min 88) | 1,30 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Club NXT – Francs Borains | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Almere City – Vitesse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Club NXT – Francs Borains | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-19 | directo_lab | Almere City – Vitesse | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Real Jaen – Juventud Torremolinos CF | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Leonesa – Real Aviles Industrial | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | AS FAR – Azam FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | RSB Berkane – Simba SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | AS FAR – Azam FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-19 | directo_lab | RSB Berkane – Simba SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Cacereno – CD Coria | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Fortuna Sittard – Sparta Rotterdam | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-19 | directo_lab | Worthing – Gateshead | Menos de 1,5 goles del partido (iba 1-0, min 89) | 1,26 | 0 € | ✅ 1-0 | 0,00 € |
@@ -76,11 +76,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Espanyol B – CE Manresa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | UD Ourense – RC Deportivo Fabril | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Fortuna Sittard – Sparta Rotterdam | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
-| 2026-12-19 | directo_lab | US Livorno 1915 – Gubbio | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Yeclano – Lorca Deportiva | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Vado – ASD Pineto | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Casertana – Crotone | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Audace Cerignola – Bari | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | US Livorno 1915 – Gubbio | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-19 | directo_lab | Yeclano – Lorca Deportiva | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-19 | directo_lab | Vado – ASD Pineto | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-19 | directo_lab | Casertana – Crotone | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ❌ 3-1 | 0,00 € |
+| 2026-12-19 | directo_lab | Audace Cerignola – Bari | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-19 | directo_lab | Pescara Calcio – Latina | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Club Africain – MC Alger | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Asteras Tripoli – PAOK | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |

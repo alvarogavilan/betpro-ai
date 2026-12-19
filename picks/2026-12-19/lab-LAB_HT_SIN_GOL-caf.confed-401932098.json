@@ -9,7 +9,7 @@
  "partido": "AS FAR – Azam FC",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "caf.confed",
   "evento": "401932098",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-0 al descanso",
+ "detalle": "0 goles (línea 0,5)",
+ "liquidado": "2026-12-19T21:19:00.834Z"
 }
