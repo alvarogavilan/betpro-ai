@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.spain-primera-division-rfef-ls1813764",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T18:17:41.996Z",
+ "inicio": "2026-12-19T18:17:41.996Z",
+ "partido": "UD Ourense – RC Deportivo Fabril",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-primera-division-rfef",
+  "evento": "ls1813764",
+  "dia": "2026-12-19",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
