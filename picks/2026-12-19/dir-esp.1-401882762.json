@@ -1,0 +1,25 @@
+{
+ "id": "dir-esp.1-401882762",
+ "tipo": "directo",
+ "enviado": "2026-12-19T20:30:22.824Z",
+ "inicio": "2026-12-19T20:30:22.824Z",
+ "partido": "Barcelona – Real Sociedad",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.07,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "esp.1",
+  "evento": "401882762",
+  "dia": "2026-12-19",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Barcelona vs Real Sociedad",
+  "cuota": 1.51,
+  "cuotaNeta": 1.5,
+  "importe": 13,
+  "cuotaMenos": 2.82,
+  "cuotaMenosNeta": 2.78
+ }
+}
