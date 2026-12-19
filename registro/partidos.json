@@ -1331,9 +1331,9 @@
 "neutral":false,
 "ciudad":"Provo",
 "estado":"UT",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":31.0,
+"as_":21.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
