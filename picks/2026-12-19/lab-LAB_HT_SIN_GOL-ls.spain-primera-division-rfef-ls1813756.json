@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.spain-primera-division-rfef-ls1813756",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T20:31:58.976Z",
+ "inicio": "2026-12-19T20:31:58.976Z",
+ "partido": "Lugo – Barakaldo",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-primera-division-rfef",
+  "evento": "ls1813756",
+  "dia": "2026-12-19",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
