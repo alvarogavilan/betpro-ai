@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-usa.1-401938809",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T02:46:41.384Z",
+ "inicio": "2026-12-19T02:46:41.384Z",
+ "partido": "Vancouver Whitecaps – New England Revolution",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "usa.1",
+  "evento": "401938809",
+  "dia": "2026-12-19",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
