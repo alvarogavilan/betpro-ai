@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.england-isthmian-league-premier-division-ls1837198",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T16:34:47.889Z",
+ "inicio": "2026-12-19T16:34:47.889Z",
+ "partido": "St.Albans – Dartford",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-isthmian-league-premier-division",
+  "evento": "ls1837198",
+  "dia": "2026-12-19",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
