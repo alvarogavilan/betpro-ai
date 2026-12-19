@@ -1933,5 +1933,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NFL:401873135":{
+"id":"NFL:401873135",
+"liga":"NFL",
+"ko":1797800700.0,
+"home":"ARI",
+"away":"NYJ",
+"hn":[
+"Arizona",
+"Arizona Cardinals",
+"Cardinals",
+"Cardinals"
+],
+"an":[
+"New York",
+"New York Jets",
+"Jets",
+"Jets"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Glendale",
+"estado":"AZ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
