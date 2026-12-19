@@ -9,7 +9,7 @@
  "partido": "Real Madrid C – Calvo Sotelo Puertollano",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.spain-segunda-division-rfef",
   "evento": "ls1816130",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "3-0 al descanso",
+ "detalle": "3 goles (línea 0,5)",
+ "liquidado": "2026-12-19T19:28:45.406Z"
 }
