@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-aus.w.1-401913220",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T06:24:22.789Z",
+ "inicio": "2026-12-19T06:24:22.789Z",
+ "partido": "Melbourne City – Melbourne Victory ",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.w.1",
+  "evento": "401913220",
+  "dia": "2026-12-19",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
