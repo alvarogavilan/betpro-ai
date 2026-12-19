@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:19 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:25 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo_lab | AS Roma – Juventus | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-19 | directo | Arouca – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Club NXT – Francs Borains | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | MAS Fes – Horoya AC | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
@@ -34,7 +36,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo | Tamworth – Hartlepool United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,23 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Ascoli – Modena | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | VfL Bochum – 1. FC Magdeburg | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Kifisia – Atromitos | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Kifisia – Atromitos | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Espanyol B – CE Manresa | Menos de 2,5 goles del partido (iba 2-0, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | AF Elbasani – Teuta Durres | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | CD Argual – Real Madrid | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
