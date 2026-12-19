@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 15316,
+  "eventos": 15337,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "greyhound_racing_race": {
-  "eventos": 10691,
+  "eventos": 10711,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "tennis_match": {
-  "eventos": 4597,
+  "eventos": 4599,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "horse_racing_race": {
-  "eventos": 8558,
+  "eventos": 8574,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "ice_hockey_match": {
   "eventos": 1540,
@@ -25,19 +25,19 @@
   "ultimo": "2026-12-19T03:03:26Z"
  },
  "basketball_match": {
-  "eventos": 4630,
+  "eventos": 4635,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "football_match": {
-  "eventos": 4784,
+  "eventos": 4821,
   "registrado": true,
-  "ultimo": "2026-12-19T11:17:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "cricket_match": {
-  "eventos": 964,
+  "eventos": 965,
   "registrado": true,
-  "ultimo": "2026-12-19T10:57:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "csgo_match": {
   "eventos": 48,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 966,
+  "eventos": 969,
   "registrado": true,
-  "ultimo": "2026-12-19T00:33:25Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,9 +55,9 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 159,
+  "eventos": 161,
   "registrado": false,
-  "ultimo": "2026-12-18T21:10:08Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "snooker_match": {
   "eventos": 787,
@@ -75,9 +75,9 @@
   "ultimo": "2026-12-19T09:16:43Z"
  },
  "current_affairs": {
-  "eventos": 62,
+  "eventos": 63,
   "registrado": false,
-  "ultimo": "2026-12-19T10:57:16Z"
+  "ultimo": "2026-12-19T11:27:16Z"
  },
  "rugby_union_match": {
   "eventos": 197,
