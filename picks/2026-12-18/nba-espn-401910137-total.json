@@ -7,7 +7,7 @@
  "seleccion": "Más de 215,5 puntos",
  "cuota": 1.87,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "home": "Brooklyn Nets",
   "away": "Orlando Magic",
@@ -15,5 +15,9 @@
   "lado": "OVER",
   "linea": 215.5
  },
- "papel": true
+ "papel": true,
+ "marcador": "97-101",
+ "detalle": "198 puntos",
+ "liquidado": "2026-12-19T03:14:35.176Z",
+ "avisado": "2026-12-19T03:14:35.176Z"
 }
