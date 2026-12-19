@@ -2080,5 +2080,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NFL:401873138":{
+"id":"NFL:401873138",
+"liga":"NFL",
+"ko":1797816000.0,
+"home":"MIN",
+"away":"DET",
+"hn":[
+"Minnesota",
+"Minnesota Vikings",
+"Vikings",
+"Vikings"
+],
+"an":[
+"Detroit",
+"Detroit Lions",
+"Lions",
+"Lions"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Minneapolis",
+"estado":"MN",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
