@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-caf.champions-401932153",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T18:05:03.866Z",
+ "inicio": "2026-12-19T18:05:03.866Z",
+ "partido": "Club Africain – MC Alger",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 79)",
+ "cuota": 1.69,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.champions",
+  "evento": "401932153",
+  "dia": "2026-12-19",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
