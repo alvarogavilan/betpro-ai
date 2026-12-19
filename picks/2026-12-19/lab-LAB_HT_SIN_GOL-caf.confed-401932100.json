@@ -9,7 +9,7 @@
  "partido": "CD Primeiro de Agosto – ASKO Kara",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 28)",
  "cuota": 1.7,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "caf.confed",
   "evento": "401932100",
@@ -17,5 +17,8 @@
   "minuto": 28,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-0 al descanso",
+ "detalle": "0 goles (línea 0,5)",
+ "liquidado": "2026-12-19T18:11:22.094Z"
 }
