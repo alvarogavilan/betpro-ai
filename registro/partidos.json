@@ -1607,7 +1607,8 @@
 "as_":0.0,
 "fin":false,
 "hitos":[
-"h24"
+"h24",
+"h6"
 ],
 "control":false,
 "vientos":{
@@ -1615,11 +1616,16 @@
 7.4,
 21.9,
 0.4
+],
+"h6":[
+3.5,
+12.3,
+0.0
 ]
 },
-"wind":7.4,
-"gust":21.9,
-"lluvia":0.4
+"wind":3.5,
+"gust":12.3,
+"lluvia":0.0
 },
 "NFL:401873133":{
 "id":"NFL:401873133",
@@ -1956,6 +1962,62 @@
 "neutral":false,
 "ciudad":"Glendale",
 "estado":"AZ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873137":{
+"id":"NFL:401873137",
+"liga":"NFL",
+"ko":1797801900.0,
+"home":"LV",
+"away":"DEN",
+"hn":[
+"Las Vegas",
+"Las Vegas Raiders",
+"Raiders",
+"Raiders"
+],
+"an":[
+"Denver",
+"Denver Broncos",
+"Broncos",
+"Broncos"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Las Vegas",
+"estado":"NV",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873136":{
+"id":"NFL:401873136",
+"liga":"NFL",
+"ko":1797801900.0,
+"home":"LAR",
+"away":"DAL",
+"hn":[
+"Los Angeles",
+"Los Angeles Rams",
+"Rams",
+"Rams"
+],
+"an":[
+"Dallas",
+"Dallas Cowboys",
+"Cowboys",
+"Cowboys"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Inglewood",
+"estado":"CA",
 "hs":0.0,
 "as_":0.0,
 "fin":false,
