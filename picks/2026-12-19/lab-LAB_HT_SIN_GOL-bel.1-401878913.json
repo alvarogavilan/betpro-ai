@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-bel.1-401878913",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T17:46:04.256Z",
+ "inicio": "2026-12-19T17:46:04.256Z",
+ "partido": "Cercle Brugge KSV – Zulte-Waregem",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "bel.1",
+  "evento": "401878913",
+  "dia": "2026-12-19",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
