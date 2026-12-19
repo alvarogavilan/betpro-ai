@@ -9,7 +9,7 @@
  "partido": "Valencia – Espanyol",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 84)",
  "cuota": 1.48,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "esp.1",
   "evento": "401882757",
@@ -17,5 +17,8 @@
   "minuto": 84,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "0-2",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-19T18:44:35.855Z"
 }
