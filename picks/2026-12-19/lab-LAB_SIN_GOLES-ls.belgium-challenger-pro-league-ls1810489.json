@@ -9,7 +9,7 @@
  "partido": "Gent U23 – FC Liege",
  "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 81)",
  "cuota": 1.63,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.belgium-challenger-pro-league",
   "evento": "ls1810489",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "3-0",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-19T19:51:08.624Z"
 }
