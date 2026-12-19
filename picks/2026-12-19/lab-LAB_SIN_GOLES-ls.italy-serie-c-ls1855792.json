@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.italy-serie-c-ls1855792",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T18:09:49.045Z",
+ "inicio": "2026-12-19T18:09:49.045Z",
+ "partido": "Vado – ASD Pineto",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.italy-serie-c",
+  "evento": "ls1855792",
+  "dia": "2026-12-19",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
