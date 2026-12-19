@@ -1,22 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 20:57 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-19 21:08 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 124 | 59 | 64 | 16650 € | +1066,50 € | 6,4 % |
-| directo | 114 | 57 | 56 | 15900 € | +1536,00 € | 9,7 % |
+| **Total** | 125 | 59 | 65 | 16800 € | +916,50 € | 5,5 % |
+| directo | 115 | 57 | 57 | 16050 € | +1386,00 € | 8,6 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 124 | 59 | 64 | 16650 € | +1066,50 € | 6,4 % |
+| 2026-12 | 125 | 59 | 65 | 16800 € | +916,50 € | 5,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | directo | Arouca – Casa Pia | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,22 | 150 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Club NXT – Francs Borains | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | MAS Fes – Horoya AC | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Durban City – Al Ahli Tripoli | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
@@ -25,7 +26,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Almere City – Vitesse | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Lugo – Barakaldo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | FC Utrecht – Heerenveen | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-19 | directo | Barcelona – Real Sociedad | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 150 € | ⏳  |  |
+| 2026-12-19 | directo | Barcelona – Real Sociedad | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Royal Charleroi SC – Racing Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-19 | nfl | Baltimore Ravens @ Pittsburgh Steelers | Menos de 39,5 puntos (viento 11 mph) | 1,87 | 100 € | ⏳  |  |
@@ -47,7 +48,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | AS FAR – Azam FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | RSB Berkane – Simba SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Cacereno – CD Coria | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Fortuna Sittard – Sparta Rotterdam | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Fortuna Sittard – Sparta Rotterdam | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-19 | directo_lab | Worthing – Gateshead | Menos de 1,5 goles del partido (iba 1-0, min 89) | 1,26 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-19 | directo_lab | Maccabi Netanya – Beitar Jerusalem | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Asteras Tripoli – PAOK | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ❌ 1-2 | 0,00 € |
@@ -80,7 +81,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Vado – ASD Pineto | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Casertana – Crotone | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Audace Cerignola – Bari | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-19 | directo_lab | Pescara Calcio – Latina | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-19 | directo_lab | Pescara Calcio – Latina | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Club Africain – MC Alger | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-19 | directo_lab | Asteras Tripoli – PAOK | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Worthing – Gateshead | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
