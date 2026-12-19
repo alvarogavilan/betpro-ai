@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-caf.confed-401932100",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-19T16:29:45.315Z",
+ "inicio": "2026-12-19T16:29:45.315Z",
+ "partido": "CD Primeiro de Agosto – ASKO Kara",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 28)",
+ "cuota": 1.7,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.confed",
+  "evento": "401932100",
+  "dia": "2026-12-19",
+  "minuto": 28,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
