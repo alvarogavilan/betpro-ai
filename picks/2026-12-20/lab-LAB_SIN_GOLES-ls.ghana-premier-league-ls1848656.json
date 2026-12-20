@@ -9,7 +9,7 @@
  "partido": "Berekum Chelsea – Karela United",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
  "cuota": 1.67,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.ghana-premier-league",
   "evento": "ls1848656",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-20T19:36:45.119Z"
 }
