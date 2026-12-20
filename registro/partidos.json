@@ -2319,11 +2319,13 @@
 "as_":0.0,
 "fin":false,
 "hitos":[
-"h24"
+"h24",
+"h6"
 ],
 "control":false,
 "vientos":{
-"h24":null
+"h24":null,
+"h6":null
 }
 },
 "NCAAF:401874407":{
