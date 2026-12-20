@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 22:48 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 23:09 UTC.
 
 ## Balance
 
@@ -27,9 +27,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | PSV Eindhoven – PEC Zwolle | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-20 | nfl | New England Patriots @ Kansas City Chiefs | Menos de 36,5 puntos (viento 20 mph) | 1,87 | 100 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Castellón – Granada | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-20 | directo_lab | Fortuna Dusseldorf – RW Essen | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Fortuna Dusseldorf – RW Essen | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Schalke 04 – Borussia Mönchengladbach | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
-| 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-20 | directo_lab | KVC Westerlo – KAA Gent | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-2 | 0,00 € |
 | 2026-12-20 | directo_lab | Estrela – Maritimo | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Torreense – Feirense | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ❌ 1-1 | 0,00 € |
