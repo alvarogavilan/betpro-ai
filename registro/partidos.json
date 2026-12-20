@@ -2421,5 +2421,33 @@
 "wind":9.2,
 "gust":17.2,
 "lluvia":0.0
+},
+"NFL:401873139":{
+"id":"NFL:401873139",
+"liga":"NFL",
+"ko":1797902100.0,
+"home":"KC",
+"away":"NE",
+"hn":[
+"Kansas City",
+"Kansas City Chiefs",
+"Chiefs",
+"Chiefs"
+],
+"an":[
+"New England",
+"New England Patriots",
+"Patriots",
+"Patriots"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Kansas City",
+"estado":"MO",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
