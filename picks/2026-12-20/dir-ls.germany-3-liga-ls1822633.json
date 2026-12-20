@@ -1,0 +1,21 @@
+{
+ "id": "dir-ls.germany-3-liga-ls1822633",
+ "tipo": "directo",
+ "enviado": "2026-12-20T18:56:13.706Z",
+ "inicio": "2026-12-20T18:56:13.706Z",
+ "partido": "Fortuna Dusseldorf – RW Essen",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.13,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.germany-3-liga",
+  "evento": "ls1822633",
+  "dia": "2026-12-20",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Fortuna Düsseldorf vs Rot-Weiss Essen",
+  "sinMercado": true
+ }
+}
