@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 23:09 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 23:20 UTC.
 
 ## Balance
 
@@ -19,8 +19,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Deportivo – Real Madrid | Menos de 3,5 goles del partido (iba 0-3, min 82) | 1,57 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Castellón – Granada | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Lens – Reipertswiller | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Castellón – Granada | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-20 | directo_lab | Lens – Reipertswiller | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-20 | directo_lab | Villarreal B – Sant Andreu | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
