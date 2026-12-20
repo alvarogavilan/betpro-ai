@@ -1,22 +1,27 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 17:54 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 18:06 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 129 | 62 | 66 | 17400 € | +1269,00 € | 7,3 % |
-| directo | 119 | 60 | 58 | 16650 € | +1738,50 € | 10,4 % |
+| **Total** | 130 | 63 | 66 | 17550 € | +1428,00 € | 8,1 % |
+| directo | 120 | 61 | 58 | 16800 € | +1897,50 € | 11,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 5 | 2 | 3 | 450 € | −169,50 € | -37,7 % |
-| 2026-12 | 129 | 62 | 66 | 17400 € | +1269,00 € | 7,3 % |
+| 2026-12 | 130 | 63 | 66 | 17550 € | +1428,00 € | 8,1 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | directo_lab | Aris – AEK Athens | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | FC Andorra – Cádiz | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Getafe – Levante | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Alavés – Elche | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | KF Egnatia – FC Dinamo City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Merida – CD Extremadura 1924 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Pontevedra – Mirandes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Al Ahly – Raja Casablanca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -31,7 +36,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Atletico Madrid C – Salamanca CF Uds B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Genoa – Udinese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Sporting Lagos – Shooting Stars | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo | Valencia B – CF Intercity | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ⏳  |  |
+| 2026-12-20 | directo | Valencia B – CF Intercity | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ✅ 2-1 al descanso | +159,00 € |
 | 2026-12-20 | directo_lab | Heerenveen – De Graafschap | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | C.D. Nacional – Moreirense | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Panathinaikos – Iraklis | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
@@ -86,7 +91,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Wiliete SC – FC Nouadhibou | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Colombe Sportiv Du Dja Et Lobo – Orlando Pirates | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Besiktas – Caykur Rizespor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Go Ahead Eagles – Ajax Amsterdam | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Go Ahead Eagles – Ajax Amsterdam | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | Heerenveen – De Graafschap | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | SC Freiburg – VfB Stuttgart | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Manchester United – Tottenham Hotspur | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
