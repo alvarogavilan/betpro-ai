@@ -1715,9 +1715,9 @@
 "neutral":false,
 "ciudad":"Green Bay",
 "estado":"WI",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":28.0,
+"as_":7.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
