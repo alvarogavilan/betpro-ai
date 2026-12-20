@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.switzerland-super-league-ls1795681",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T17:08:36.774Z",
+ "inicio": "2026-12-20T17:08:36.774Z",
+ "partido": "Servette – Young Boys",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 77)",
+ "cuota": 1.84,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.switzerland-super-league",
+  "evento": "ls1795681",
+  "dia": "2026-12-20",
+  "minuto": 77,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
