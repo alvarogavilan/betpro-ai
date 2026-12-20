@@ -1645,5 +1645,109 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-20T18:14:23.686Z"
+ },
+ "I2|2026-12-20|Palermo|Virtus Entella": {
+  "estado": "final",
+  "marcador": [
+   5,
+   0
+  ],
+  "goles": [
+   [
+    "15'",
+    "l"
+   ],
+   [
+    "30'",
+    "l"
+   ],
+   [
+    "39'",
+    "l"
+   ],
+   [
+    "74'",
+    "l"
+   ],
+   [
+    "76'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "30'",
+   "A": null
+  },
+  "espn": "401899480",
+  "nombres_espn": [
+   "Palermo",
+   "Virtus Entella"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T20:10:09.865Z"
+ },
+ "SP2|2026-12-20|Sp Gijon|Leganes": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "23'",
+    "l"
+   ],
+   [
+    "27'",
+    "l"
+   ],
+   [
+    "71'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "27'",
+   "A": null
+  },
+  "espn": "401883081",
+  "nombres_espn": [
+   "Sporting Gijón",
+   "Leganés"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T20:10:09.865Z"
+ },
+ "T1|2026-12-20|Besiktas|Rizespor": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "44'",
+    "l"
+   ],
+   [
+    "50'",
+    "l"
+   ],
+   [
+    "74'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "50'",
+   "A": null
+  },
+  "espn": "401888215",
+  "nombres_espn": [
+   "Besiktas",
+   "Caykur Rizespor"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T20:10:09.865Z"
  }
 }

@@ -1447,19 +1447,6 @@
   },
   "fotos": 1
  },
- "B1|2026-12-19|Charleroi|Genk": {
-  "div": "B1",
-  "inicio": "2026-12-19T19:45:00.000Z",
-  "local": "Charleroi",
-  "visitante": "Genk",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500448",
-   "local": "Sporting de Charleroi",
-   "visitante": "Racing Genk"
-  },
-  "fotos": 1
- },
  "B1|2026-12-19|Lommel SK|RAAL La Louviere": {
   "div": "B1",
   "inicio": "2026-12-19T19:45:00.000Z",
@@ -1803,19 +1790,6 @@
   "visitante": "M'gladbach",
   "cand": {},
   "fotos": 2
- },
- "D2|2026-12-19|Bochum|Magdeburg": {
-  "div": "D2",
-  "inicio": "2026-12-19T19:30:00.000Z",
-  "local": "Bochum",
-  "visitante": "Magdeburg",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45499089",
-   "local": "Bochum",
-   "visitante": "Magdeburg"
-  },
-  "fotos": 1
  },
  "D2|2026-12-20|Darmstadt|Greuther Furth": {
   "div": "D2",
@@ -2307,19 +2281,6 @@
    "visitante": "Napoli"
   },
   "fotos": 2
- },
- "I2|2026-12-19|Ascoli|Modena": {
-  "div": "I2",
-  "inicio": "2026-12-19T18:30:00.000Z",
-  "local": "Ascoli",
-  "visitante": "Modena",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45463470",
-   "local": "Ascoli",
-   "visitante": "Modena FC 2018"
-  },
-  "fotos": 1
  },
  "I2|2026-12-20|Catanzaro|Arezzo": {
   "div": "I2",
@@ -2902,19 +2863,6 @@
    "ev": "sm-45500466",
    "local": "AD Ceuta FC",
    "visitante": "Eibar"
-  },
-  "fotos": 1
- },
- "SP2|2026-12-19|Almeria|Valladolid": {
-  "div": "SP2",
-  "inicio": "2026-12-19T20:00:00.000Z",
-  "local": "Almeria",
-  "visitante": "Valladolid",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500671",
-   "local": "Almería",
-   "visitante": "Valladolid"
   },
   "fotos": 1
  },
