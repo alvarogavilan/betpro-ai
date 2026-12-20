@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 20:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 20:32 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | directo_lab | Castellón – Granada | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Fortuna Dusseldorf – RW Essen | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Schalke 04 – Borussia Mönchengladbach | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
@@ -35,7 +36,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Pontevedra – Mirandes | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo | Fortuna Dusseldorf – RW Essen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,13 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-20 | directo_lab | Merida – CD Extremadura 1924 | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | AEL Limassol – APOEL Nicosia | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Marino Luanco – Arosa SC | Menos de 1,5 goles del partido (iba 0-1, min 84) | 1,46 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | CE Europa – Gimnastic | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
