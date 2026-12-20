@@ -2181,5 +2181,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874407":{
+"id":"NCAAF:401874407",
+"liga":"NCAAF",
+"ko":1797868800.0,
+"home":"MTSU",
+"away":"APP",
+"hn":[
+"Middle Tennessee",
+"Middle Tennessee Blue Raiders",
+"MTSU",
+"Blue Raiders"
+],
+"an":[
+"App State",
+"App State Mountaineers",
+"App State",
+"Mountaineers"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Conway",
+"estado":"SC",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
