@@ -2315,5 +2315,33 @@
 "wind":6.5,
 "gust":15.9,
 "lluvia":0.0
+},
+"NCAAF:401874408":{
+"id":"NCAAF:401874408",
+"liga":"NCAAF",
+"ko":1797881400.0,
+"home":"TXST",
+"away":"WMU",
+"hn":[
+"Texas State",
+"Texas State Bobcats",
+"Texas St",
+"Bobcats"
+],
+"an":[
+"Western Michigan",
+"Western Michigan Broncos",
+"W Michigan",
+"Broncos"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Boise",
+"estado":"ID",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
