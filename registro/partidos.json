@@ -2210,13 +2210,15 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
 "h24":null,
 "h6":null,
-"h2":null
+"h2":null,
+"m45":null
 }
 },
 "NFL:401873137":{
