@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.indonesia-super-league-ls1866292",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T08:58:35.246Z",
+ "inicio": "2026-12-20T08:58:35.246Z",
+ "partido": "Bhayangkara FC – Borneo FC Samarinda",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866292",
+  "dia": "2026-12-20",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
