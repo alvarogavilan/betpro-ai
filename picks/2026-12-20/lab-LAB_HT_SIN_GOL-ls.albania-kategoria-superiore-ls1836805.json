@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.albania-kategoria-superiore-ls1836805",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T17:59:45.997Z",
+ "inicio": "2026-12-20T17:59:45.997Z",
+ "partido": "KF Egnatia – FC Dinamo City",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.albania-kategoria-superiore",
+  "evento": "ls1836805",
+  "dia": "2026-12-20",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
