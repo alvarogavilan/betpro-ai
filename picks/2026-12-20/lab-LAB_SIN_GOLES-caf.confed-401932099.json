@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-caf.confed-401932099",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T17:43:58.554Z",
+ "inicio": "2026-12-20T17:43:58.554Z",
+ "partido": "Al Ahly – Raja Casablanca",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.confed",
+  "evento": "401932099",
+  "dia": "2026-12-20",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
