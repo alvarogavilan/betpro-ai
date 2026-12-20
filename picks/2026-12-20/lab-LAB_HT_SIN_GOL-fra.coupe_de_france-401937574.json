@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-fra.coupe_de_france-401937574",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T17:02:07.320Z",
+ "inicio": "2026-12-20T17:02:07.320Z",
+ "partido": "US Marseille Endoume – Bourg-Peronnas",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.coupe_de_france",
+  "evento": "401937574",
+  "dia": "2026-12-20",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
