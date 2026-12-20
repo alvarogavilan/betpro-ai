@@ -1651,9 +1651,9 @@
 "neutral":false,
 "ciudad":"Orchard Park",
 "estado":"NY",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":34.0,
+"as_":28.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
