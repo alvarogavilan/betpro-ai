@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 19:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 19:25 UTC.
 
 ## Balance
 
@@ -53,14 +53,14 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | KF Egnatia – FC Dinamo City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Merida – CD Extremadura 1924 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Pontevedra – Mirandes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Al Ahly – Raja Casablanca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Al Ahly – Raja Casablanca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Real Avila – CF Talavera de la Reina | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Osasuna B – Naxara CD | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Xerez – Mijas-Las Lagunas | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | CD Badajoz – CD Estepona | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Colombe Sportiv Du Dja Et Lobo – Orlando Pirates | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Colombe Sportiv Du Dja Et Lobo – Orlando Pirates | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Hassania Agadir – COD Meknes | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Besiktas – Caykur Rizespor | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Besiktas – Caykur Rizespor | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-20 | directo_lab | Gimnastica Segoviana – Numancia | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Atletico Madrid C – Salamanca CF Uds B | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | Genoa – Udinese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
