@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-caf.champions-401932151",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T16:30:24.506Z",
+ "inicio": "2026-12-20T16:30:24.506Z",
+ "partido": "Colombe Sportiv Du Dja Et Lobo – Orlando Pirates",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "caf.champions",
+  "evento": "401932151",
+  "dia": "2026-12-20",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
