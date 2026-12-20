@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.italy-serie-c-ls1855413",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T18:11:13.900Z",
+ "inicio": "2026-12-20T18:11:13.900Z",
+ "partido": "Lecco – Renate",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.italy-serie-c",
+  "evento": "ls1855413",
+  "dia": "2026-12-20",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
