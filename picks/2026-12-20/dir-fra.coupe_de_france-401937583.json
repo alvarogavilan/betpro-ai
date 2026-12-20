@@ -1,0 +1,17 @@
+{
+ "id": "dir-fra.coupe_de_france-401937583",
+ "tipo": "directo",
+ "enviado": "2026-12-20T16:57:08.125Z",
+ "inicio": "2026-12-20T16:57:08.125Z",
+ "partido": "Pays de Saint-Omer – Racing Besancon",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.08,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "fra.coupe_de_france",
+  "evento": "401937583",
+  "dia": "2026-12-20",
+  "minuto": 26
+ }
+}
