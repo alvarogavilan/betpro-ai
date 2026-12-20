@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 16764,
+  "eventos": 16773,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "greyhound_racing_race": {
-  "eventos": 11815,
+  "eventos": 11820,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "tennis_match": {
-  "eventos": 4861,
+  "eventos": 4862,
   "registrado": true,
-  "ultimo": "2026-12-20T12:24:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "horse_racing_race": {
-  "eventos": 9684,
+  "eventos": 9688,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "ice_hockey_match": {
-  "eventos": 1762,
+  "eventos": 1767,
   "registrado": true,
-  "ultimo": "2026-12-20T12:24:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "basketball_match": {
-  "eventos": 5507,
+  "eventos": 5508,
   "registrado": true,
-  "ultimo": "2026-12-20T12:24:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "football_match": {
-  "eventos": 5809,
+  "eventos": 5821,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "cricket_match": {
   "eventos": 1042,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 1046,
+  "eventos": 1048,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 180,
+  "eventos": 181,
   "registrado": false,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "snooker_match": {
-  "eventos": 797,
+  "eventos": 798,
   "registrado": true,
-  "ultimo": "2026-12-20T12:24:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "volleyball_match": {
   "eventos": 411,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-20T12:24:44Z"
  },
  "handball_match": {
-  "eventos": 937,
+  "eventos": 939,
   "registrado": true,
-  "ultimo": "2026-12-20T12:34:44Z"
+  "ultimo": "2026-12-20T12:44:44Z"
  },
  "current_affairs": {
   "eventos": 73,
