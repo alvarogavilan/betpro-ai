@@ -9,7 +9,7 @@
  "partido": "Bressuire – Anglet Genets",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "fra.coupe_de_france",
   "evento": "401937570",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles (línea 0,5)",
+ "liquidado": "2026-12-20T18:51:14.409Z"
 }

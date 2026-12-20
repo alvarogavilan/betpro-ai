@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 18:39 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 18:51 UTC.
 
 ## Balance
 
@@ -17,6 +17,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | AEL Limassol – APOEL Nicosia | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Marino Luanco – Arosa SC | Menos de 1,5 goles del partido (iba 0-1, min 84) | 1,46 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | CE Europa – Gimnastic | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Sporting Lagos – Shooting Stars | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Atletico Madrid C – Salamanca CF Uds B | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Genoa – Udinese | Menos de 2,5 goles del partido (iba 0-2, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Renaissance Club Zemamra – KACM | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Dinamo Bucuresti – FC Rapid 1923 | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Torreense – Feirense | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -52,18 +59,18 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo | Valencia B – CF Intercity | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,06 | 150 € | ✅ 2-1 al descanso | +159,00 € |
 | 2026-12-20 | directo_lab | Heerenveen – De Graafschap | Menos de 3,5 goles del partido (iba 0-3, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | C.D. Nacional – Moreirense | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Panathinaikos – Iraklis | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Panathinaikos – Iraklis | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Servette – Young Boys | Menos de 3,5 goles del partido (iba 1-2, min 77) | 1,84 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Thun – Sion | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Arnedo – UD Logrones B | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | CD Ciudad de Lucena – Atletico Central | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | US Marseille Endoume – Bourg-Peronnas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Giugliano – Cavese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Guidonia Montecelio – Ravenna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Lecco – Renate | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Puskas FC Academy – Zalaegerszeg | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Bressuire – Anglet Genets | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | OFI Crete – Kalamata | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | CD Ciudad de Lucena – Atletico Central | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | US Marseille Endoume – Bourg-Peronnas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | Giugliano – Cavese | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | Guidonia Montecelio – Ravenna | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | Lecco – Renate | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | Puskas FC Academy – Zalaegerszeg | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | Bressuire – Anglet Genets | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-2 al descanso | 0,00 € |
+| 2026-12-20 | directo_lab | OFI Crete – Kalamata | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | SD Logrones – Tudelano | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo | Pays de Saint-Omer – Racing Besancon | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,08 | 150 € | ✅ 1-2 al descanso | +162,00 € |
 | 2026-12-20 | directo | 1. FC Union Berlin – TSG Hoffenheim | Más de 2,5 goles en la 1ª parte (iba 0-2, min 25) | 1,96 | 150 € | ✅ 0-3 al descanso | +144,00 € |
