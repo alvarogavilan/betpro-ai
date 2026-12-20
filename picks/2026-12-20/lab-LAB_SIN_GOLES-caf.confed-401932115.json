@@ -9,7 +9,7 @@
  "partido": "USM Alger – Club Sportif Sfaxien",
  "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 80)",
  "cuota": 1.68,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "caf.confed",
   "evento": "401932115",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "2-2",
+ "detalle": "4 goles (línea 3,5)",
+ "liquidado": "2026-12-20T22:25:59.190Z"
 }
