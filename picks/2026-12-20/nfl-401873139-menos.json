@@ -1,0 +1,16 @@
+{
+ "id": "nfl-401873139-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-20T20:33:27.328Z",
+ "inicio": "2026-12-22T01:15:00.000Z",
+ "partido": "New England Patriots @ Kansas City Chiefs",
+ "seleccion": "Menos de 36,5 puntos (viento 20 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873139",
+  "linea": 36.5,
+  "lado": "UNDER"
+ }
+}
