@@ -9,7 +9,7 @@
  "partido": "OFI Crete – Kalamata",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 87)",
  "cuota": 1.34,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "gre.1",
   "evento": "401896802",
@@ -17,5 +17,8 @@
   "minuto": 87,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-20T19:59:19.777Z"
 }
