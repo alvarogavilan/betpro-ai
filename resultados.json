@@ -1749,5 +1749,65 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-20T20:10:09.865Z"
+ },
+ "I1|2026-12-20|Atalanta|Napoli": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "15'",
+    "v"
+   ],
+   [
+    "40'",
+    "l"
+   ],
+   [
+    "45'+1'",
+    "v"
+   ],
+   [
+    "65'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401874777",
+  "nombres_espn": [
+   "Atalanta",
+   "Napoli"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T23:41:38.187Z"
+ },
+ "N1|2026-12-20|PSV Eindhoven|Zwolle": {
+  "estado": "final",
+  "marcador": [
+   1,
+   0
+  ],
+  "goles": [
+   [
+    "52'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401875505",
+  "nombres_espn": [
+   "PSV Eindhoven",
+   "PEC Zwolle"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T23:41:38.187Z"
  }
 }
