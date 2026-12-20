@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.spain-segunda-division-rfef-ls1814908",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T16:58:45.826Z",
+ "inicio": "2026-12-20T16:58:45.826Z",
+ "partido": "SD Logrones – Tudelano",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1814908",
+  "dia": "2026-12-20",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
