@@ -9,7 +9,7 @@
  "partido": "C.D. Nacional – Moreirense",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
  "cuota": 1.71,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "por.1",
   "evento": "401885361",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-20T19:02:40.895Z"
 }
