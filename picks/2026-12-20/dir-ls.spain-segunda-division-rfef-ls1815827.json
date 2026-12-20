@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.spain-segunda-division-rfef-ls1815827",
+ "tipo": "directo",
+ "enviado": "2026-12-20T16:33:51.482Z",
+ "inicio": "2026-12-20T16:33:51.482Z",
+ "partido": "CD Badajoz – CD Estepona",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.31,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1815827",
+  "dia": "2026-12-20",
+  "minuto": 26
+ }
+}
