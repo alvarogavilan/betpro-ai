@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 21:53 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 22:04 UTC.
 
 ## Balance
 
@@ -41,7 +41,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Alavés – Elche | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-20 | directo_lab | Mainz 05 – Bayer Leverkusen W | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Schalke 04 – Borussia Mönchengladbach | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
-| 2026-12-20 | directo_lab | Pontevedra – Mirandes | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Pontevedra – Mirandes | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 2-0 | 0,00 € |
 | 2026-12-20 | directo | Fortuna Dusseldorf – RW Essen | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,13 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-20 | directo_lab | Merida – CD Extremadura 1924 | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-1 al descanso | 0,00 € |
