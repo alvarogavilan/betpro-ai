@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 22:25 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 22:48 UTC.
 
 ## Balance
 
@@ -22,7 +22,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Castellón – Granada | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Lens – Reipertswiller | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Villarreal B – Sant Andreu | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-20 | directo_lab | PSV Eindhoven – PEC Zwolle | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-20 | nfl | New England Patriots @ Kansas City Chiefs | Menos de 36,5 puntos (viento 20 mph) | 1,87 | 100 € | ⏳  |  |
@@ -32,8 +32,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | KVC Westerlo – KAA Gent | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-2 | 0,00 € |
 | 2026-12-20 | directo_lab | Estrela – Maritimo | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
-| 2026-12-20 | directo_lab | Torreense – Feirense | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | Dinamo Bucuresti – FC Rapid 1923 | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Torreense – Feirense | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ❌ 1-1 | 0,00 € |
+| 2026-12-20 | directo_lab | Dinamo Bucuresti – FC Rapid 1923 | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-20 | directo_lab | PSV Eindhoven – PEC Zwolle | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | FC Andorra – Cádiz | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
