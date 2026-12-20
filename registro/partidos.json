@@ -1907,9 +1907,9 @@
 "neutral":false,
 "ciudad":"Pittsburgh",
 "estado":"PA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":13.0,
+"as_":13.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
