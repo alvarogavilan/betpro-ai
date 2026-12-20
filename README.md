@@ -1,22 +1,23 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 20:54 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 21:06 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 132 | 64 | 67 | 17800 € | +1365,00 € | 7,7 % |
+| **Total** | 133 | 65 | 67 | 17900 € | +1452,00 € | 8,1 % |
 | directo | 121 | 61 | 59 | 16950 € | +1747,50 € | 10,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 6 | 3 | 3 | 550 € | −82,50 € | -15,0 % |
-| 2026-12 | 132 | 64 | 67 | 17800 € | +1365,00 € | 7,7 % |
+| nfl | 7 | 4 | 3 | 650 € | +4,50 € | 0,7 % |
+| 2026-12 | 133 | 65 | 67 | 17900 € | +1452,00 € | 8,1 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | PSV Eindhoven – PEC Zwolle | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-20 | nfl | New England Patriots @ Kansas City Chiefs | Menos de 36,5 puntos (viento 20 mph) | 1,87 | 100 € | ⏳  |  |
@@ -369,7 +370,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo_lab | Atletico Astorga – RS Gimnastica | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Meppen – Ingolstadt | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Amarante FC – Chaves | Menos de 2,5 goles del partido (iba 0-2, min 86) | 1,39 | 0 € | ✅ 0-2 | 0,00 € |
-| 2026-12-19 | nfl | Cleveland Browns @ New York Giants | Menos de 41,5 puntos (viento 10 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-19 | nfl | Cleveland Browns @ New York Giants | Menos de 41,5 puntos (viento 10 mph) | 1,87 | 100 € | ✅ 21-13 | +87,00 € |
 | 2026-12-19 | nfl | Indianapolis Colts @ Tennessee Titans | Menos de 48,5 puntos (viento 10 mph) | 1,87 | 100 € | ⏳  |  |
 | 2026-12-19 | directo_lab | Brentford Academy – Crystal Palace U21 | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-19 | directo_lab | Vicenza – Sudtirol | Menos de 1,5 goles del partido (iba 0-1, min 87) | 1,34 | 0 € | ✅ 0-1 | 0,00 € |
