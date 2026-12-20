@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ned.w.1-401882125",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T16:14:28.718Z",
+ "inicio": "2026-12-20T16:14:28.718Z",
+ "partido": "Heerenveen – De Graafschap",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.w.1",
+  "evento": "401882125",
+  "dia": "2026-12-20",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
