@@ -1,0 +1,25 @@
+{
+ "id": "dir-ger.1-401884694",
+ "tipo": "directo",
+ "enviado": "2026-12-20T16:55:32.508Z",
+ "inicio": "2026-12-20T16:55:32.508Z",
+ "partido": "1. FC Union Berlin – TSG Hoffenheim",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 25)",
+ "cuota": 1.96,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ger.1",
+  "evento": "401884694",
+  "dia": "2026-12-20",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Union Berlin vs Hoffenheim",
+  "cuota": 1.7,
+  "cuotaNeta": 1.69,
+  "importe": 206,
+  "cuotaMenos": 2.28,
+  "cuotaMenosNeta": 2.25
+ }
+}
