@@ -1,0 +1,17 @@
+{
+ "id": "dir-ls.spain-segunda-division-rfef-ls1815524",
+ "tipo": "directo",
+ "enviado": "2026-12-20T17:29:19.873Z",
+ "inicio": "2026-12-20T17:29:19.873Z",
+ "partido": "Valencia B – CF Intercity",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.06,
+ "importe": 150,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.spain-segunda-division-rfef",
+  "evento": "ls1815524",
+  "dia": "2026-12-20",
+  "minuto": 26
+ }
+}
