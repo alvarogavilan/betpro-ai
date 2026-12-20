@@ -227,3 +227,18 @@
 {"id":"401921677","t":1797735807,"nombre":"BYU Cougars at San Diego State Aztecs","refs":["Tony Padilla","Mike Reed","Chance Moore"],"nmin":609,"pc_fta":0.5076666666666667,"pc_fou":0.6878333333333333,"min":1.1,"marcador":[5.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401920302","t":1797735807,"nombre":"La Sierra Golden Eagles at Cal State Northridge Matadors","refs":["John Hampton","Layne Barney","Kirk Smith"],"nmin":150,"pc_fta":0.7135,"pc_fou":0.7005,"min":0.6,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401909756","t":1797735807,"nombre":"Baylor Bears at Washington Huskies","refs":["Mike Littlewood","Kelly Pfeifer","Marques Pettigrew"],"nmin":436,"pc_fta":0.3585,"pc_fou":0.6375,"min":1.0,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401909703","t":1797797374,"nombre":"Houston Cougars at Florida State Seminoles","estado":"tarde","min":38.9}
+{"id":"401920433","t":1797797374,"nombre":"UConn Huskies at Virginia Cavaliers","refs":["Brian  O'Connell","Roger Ayers"],"nmin":1392,"pc_fta":0.111,"pc_fou":0.14433333333333334,"min":3.0,"marcador":[5.0,5.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401920910","t":1797797374,"nombre":"Delaware Blue Hens at Bryant Bulldogs","estado":"tarde","min":44.2}
+{"id":"401926760","t":1797797374,"nombre":"Lehigh Mountain Hawks at Florida International Panthers","estado":"tarde","min":24.4}
+{"id":"401924848","t":1797797374,"nombre":"Niagara Purple Eagles at Duquesne Dukes","estado":"tarde","min":20.0}
+{"id":"401922026","t":1797797374,"nombre":"Idaho State Bengals at North Dakota State Bison","estado":"tarde","min":23.1}
+{"id":"401920756","t":1797797374,"nombre":"Bethany (WV) Bison at Youngstown State Penguins","estado":"tarde","min":24.2}
+{"id":"401920699","t":1797797374,"nombre":"Vermont Catamounts at Robert Morris Colonials","estado":"tarde","min":22.7}
+{"id":"401920243","t":1797797374,"nombre":"Sacred Heart Pioneers at Dartmouth Big Green","estado":"tarde","min":23.2}
+{"id":"401916311","t":1797797374,"nombre":"Alcorn State Braves at Minnesota Golden Gophers","estado":"tarde","min":23.1}
+{"id":"401911207","t":1797797374,"nombre":"Central Connecticut Blue Devils at Fordham Rams","estado":"tarde","min":24.5}
+{"id":"401906789","t":1797797374,"nombre":"Gardner-Webb Runnin' Bulldogs at Georgia Bulldogs","estado":"tarde","min":24.6}
+{"id":"401926014","t":1797797375,"nombre":"UT Southern Firehawks at Middle Tennessee Blue Raiders","refs":["James Hicks","Mick Fieldbinder","Drew Larson"],"nmin":28,"pc_fta":0.5491666666666667,"pc_fou":0.22283333333333333,"min":5.7,"marcador":[13.0,2.0],"cumple":false,"estado":"tarde"}
+{"id":"401918062","t":1797797375,"nombre":"Southern Jaguars at California Golden Bears","refs":["Bill Covington Jr.","Connor Mooney","Nick Terry"],"nmin":89,"pc_fta":0.5191666666666667,"pc_fou":0.6585,"min":4.6,"marcador":[9.0,1.0],"cumple":false,"estado":"tarde"}
+{"id":"401911259","t":1797797375,"nombre":"Jackson State Tigers at Saint Louis Billikens","refs":["Keith Kimble","Greg Gerritsen","Randall Wells"],"nmin":78,"pc_fta":0.2995,"pc_fou":0.36666666666666664,"min":2.7,"marcador":[7.0,0.0],"cumple":false,"estado":"a tiempo"}
