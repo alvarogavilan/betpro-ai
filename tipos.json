@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 16738,
+  "eventos": 16760,
   "registrado": true,
-  "ultimo": "2026-12-20T12:14:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "greyhound_racing_race": {
-  "eventos": 11794,
+  "eventos": 11811,
   "registrado": true,
-  "ultimo": "2026-12-20T12:14:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "tennis_match": {
-  "eventos": 4860,
+  "eventos": 4861,
   "registrado": true,
-  "ultimo": "2026-12-20T12:04:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "horse_racing_race": {
-  "eventos": 9673,
+  "eventos": 9682,
   "registrado": true,
-  "ultimo": "2026-12-20T12:14:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "ice_hockey_match": {
-  "eventos": 1757,
+  "eventos": 1762,
   "registrado": true,
-  "ultimo": "2026-12-20T11:54:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "basketball_match": {
-  "eventos": 5505,
+  "eventos": 5507,
   "registrado": true,
-  "ultimo": "2026-12-20T12:14:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "football_match": {
-  "eventos": 5775,
+  "eventos": 5808,
   "registrado": true,
-  "ultimo": "2026-12-20T12:14:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "cricket_match": {
   "eventos": 1042,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 1042,
+  "eventos": 1044,
   "registrado": true,
-  "ultimo": "2026-12-20T11:54:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,24 +55,24 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 178,
+  "eventos": 179,
   "registrado": false,
-  "ultimo": "2026-12-20T11:54:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "snooker_match": {
-  "eventos": 796,
+  "eventos": 797,
   "registrado": true,
-  "ultimo": "2026-12-20T11:54:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "volleyball_match": {
-  "eventos": 410,
+  "eventos": 411,
   "registrado": true,
-  "ultimo": "2026-12-19T17:24:26Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "handball_match": {
-  "eventos": 934,
+  "eventos": 936,
   "registrado": true,
-  "ultimo": "2026-12-20T11:54:44Z"
+  "ultimo": "2026-12-20T12:24:44Z"
  },
  "current_affairs": {
   "eventos": 73,
