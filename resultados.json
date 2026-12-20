@@ -1598,5 +1598,52 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-20T14:40:03.773Z"
+ },
+ "SP1|2026-12-20|Celta|Ath Madrid": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "45'+2'",
+    "v"
+   ],
+   [
+    "84'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "84'"
+  },
+  "espn": "401882764",
+  "nombres_espn": [
+   "Celta Vigo",
+   "Atlético Madrid"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T18:14:23.686Z"
+ },
+ "SP2|2026-12-20|Tenerife|Oviedo": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401883080",
+  "nombres_espn": [
+   "Tenerife",
+   "Real Oviedo"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T18:14:23.686Z"
  }
 }

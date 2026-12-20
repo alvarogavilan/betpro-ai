@@ -1404,19 +1404,6 @@
   },
   "fotos": 2
  },
- "B1|2026-12-19|Beveren|Mechelen": {
-  "div": "B1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Beveren",
-  "visitante": "Mechelen",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500608",
-   "local": "Waasland-Beveren",
-   "visitante": "KV Mechelen"
-  },
-  "fotos": 1
- },
  "B1|2026-12-19|Cercle Brugge|Waregem": {
   "div": "B1",
   "inicio": "2026-12-19T17:15:00.000Z",
@@ -1869,32 +1856,6 @@
   },
   "fotos": 1
  },
- "E0|2026-12-19|Bournemouth|Coventry": {
-  "div": "E0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Bournemouth",
-  "visitante": "Coventry",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485851",
-   "local": "Bournemouth",
-   "visitante": "Coventry"
-  },
-  "fotos": 1
- },
- "E0|2026-12-19|Leeds|Fulham": {
-  "div": "E0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Leeds",
-  "visitante": "Fulham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485821",
-   "local": "Leeds",
-   "visitante": "Fulham"
-  },
-  "fotos": 1
- },
  "E0|2026-12-19|Man City|Hull": {
   "div": "E0",
   "inicio": "2026-12-19T15:00:00.000Z",
@@ -1935,19 +1896,6 @@
    "ev": "sm-45485885",
    "local": "Man City",
    "visitante": "Hull City"
-  },
-  "fotos": 1
- },
- "E0|2026-12-19|Liverpool|Tottenham": {
-  "div": "E0",
-  "inicio": "2026-12-19T17:30:00.000Z",
-  "local": "Liverpool",
-  "visitante": "Tottenham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485820",
-   "local": "Liverpool",
-   "visitante": "Tottenham"
   },
   "fotos": 1
  },
@@ -2003,58 +1951,6 @@
   },
   "fotos": 2
  },
- "E1|2026-12-19|Burnley|Stoke": {
-  "div": "E1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Burnley",
-  "visitante": "Stoke",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498818",
-   "local": "Burnley",
-   "visitante": "Stoke"
-  },
-  "fotos": 1
- },
- "E1|2026-12-19|Derby|Lincoln": {
-  "div": "E1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Derby",
-  "visitante": "Lincoln",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498817",
-   "local": "Derby",
-   "visitante": "Lincoln City"
-  },
-  "fotos": 1
- },
- "E1|2026-12-19|Middlesbrough|Portsmouth": {
-  "div": "E1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Middlesbrough",
-  "visitante": "Portsmouth",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498815",
-   "local": "Middlesbrough",
-   "visitante": "Portsmouth"
-  },
-  "fotos": 1
- },
- "E1|2026-12-19|Norwich|Wolves": {
-  "div": "E1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Norwich",
-  "visitante": "Wolves",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498816",
-   "local": "Norwich",
-   "visitante": "Wolverhampton"
-  },
-  "fotos": 1
- },
  "E1|2026-12-19|Southampton|Blackburn": {
   "div": "E1",
   "inicio": "2026-12-19T15:00:00.000Z",
@@ -2095,227 +1991,6 @@
    "ev": "sm-45498814",
    "local": "Southampton",
    "visitante": "Blackburn"
-  },
-  "fotos": 1
- },
- "E1|2026-12-19|Wrexham|QPR": {
-  "div": "E1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Wrexham",
-  "visitante": "QPR",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498813",
-   "local": "Wrexham",
-   "visitante": "QPR"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|AFC Wimbledon|Oxford": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "AFC Wimbledon",
-  "visitante": "Oxford",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498970",
-   "local": "AFC Wimbledon",
-   "visitante": "Oxford Utd"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Blackpool|Burton": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Blackpool",
-  "visitante": "Burton",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498842",
-   "local": "Blackpool",
-   "visitante": "Burton Albion"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Bromley|Bradford": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Bromley",
-  "visitante": "Bradford",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498843",
-   "local": "Bromley",
-   "visitante": "Bradford"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Leyton Orient|Notts County": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Leyton Orient",
-  "visitante": "Notts County",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498972",
-   "local": "Leyton Orient",
-   "visitante": "Notts County"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Plymouth|Mansfield": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Plymouth",
-  "visitante": "Mansfield",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498857",
-   "local": "Plymouth Argyle",
-   "visitante": "Mansfield"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Reading|Leicester": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Reading",
-  "visitante": "Leicester",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498858",
-   "local": "Reading",
-   "visitante": "Leicester"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Stockport|Milton Keynes Dons": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Stockport",
-  "visitante": "Milton Keynes Dons",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498974",
-   "local": "Stockport",
-   "visitante": "MK Dons"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Wigan|Peterboro": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Wigan",
-  "visitante": "Peterboro",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498971",
-   "local": "Wigan ",
-   "visitante": "Peterborough"
-  },
-  "fotos": 1
- },
- "E2|2026-12-19|Wycombe|Doncaster": {
-  "div": "E2",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Wycombe",
-  "visitante": "Doncaster",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498969",
-   "local": "Wycombe",
-   "visitante": "Doncaster"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Accrington|Chesterfield": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Accrington",
-  "visitante": "Chesterfield",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498875",
-   "local": "Accrington Stanley",
-   "visitante": "Chesterfield"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Gillingham|Cheltenham": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Gillingham",
-  "visitante": "Cheltenham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498883",
-   "local": "Gillingham",
-   "visitante": "Cheltenham"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Grimsby|Barnet": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Grimsby",
-  "visitante": "Barnet",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498892",
-   "local": "Grimsby",
-   "visitante": "Barnet"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Newport County|Oldham": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Newport County",
-  "visitante": "Oldham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498881",
-   "local": "Newport County",
-   "visitante": "Oldham Athletic"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Port Vale|Rotherham": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Port Vale",
-  "visitante": "Rotherham",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45499046",
-   "local": "Port Vale",
-   "visitante": "Rotherham"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Rochdale|Bristol Rvs": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Rochdale",
-  "visitante": "Bristol Rvs",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498877",
-   "local": "Rochdale",
-   "visitante": "Bristol Rovers"
-  },
-  "fotos": 1
- },
- "E3|2026-12-19|Swindon|Tranmere": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Swindon",
-  "visitante": "Tranmere",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498873",
-   "local": "Swindon",
-   "visitante": "Tranmere"
   },
   "fotos": 1
  },
@@ -2362,19 +2037,6 @@
   },
   "fotos": 1
  },
- "E3|2026-12-19|York|Crawley Town": {
-  "div": "E3",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "York",
-  "visitante": "Crawley Town",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498876",
-   "local": "York City",
-   "visitante": "Crawley Town"
-  },
-  "fotos": 1
- },
  "E3|2026-12-20|Colchester|Fleetwood Town": {
   "div": "E3",
   "inicio": "2026-12-20T13:00:00.000Z",
@@ -2385,40 +2047,6 @@
    "ev": "sm-45499076",
    "local": "Colchester",
    "visitante": "Fleetwood Town"
-  },
-  "fotos": 1
- },
- "G1|2026-12-19|Volos NFC|Levadeiakos": {
-  "div": "G1",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Volos NFC",
-  "visitante": "Levadeiakos",
-  "cand": {},
-  "fotos": 1
- },
- "G1|2026-12-19|Asteras Tripolis|PAOK": {
-  "div": "G1",
-  "inicio": "2026-12-19T17:30:00.000Z",
-  "local": "Asteras Tripolis",
-  "visitante": "PAOK",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488961",
-   "local": "Asteras Tripolis",
-   "visitante": "PAOK"
-  },
-  "fotos": 1
- },
- "G1|2026-12-19|Kifisia|Atromitos": {
-  "div": "G1",
-  "inicio": "2026-12-19T18:00:00.000Z",
-  "local": "Kifisia",
-  "visitante": "Atromitos",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488959",
-   "local": "Kifisia FC",
-   "visitante": "Atromitos Athens"
   },
   "fotos": 1
  },
@@ -2680,19 +2308,6 @@
   },
   "fotos": 2
  },
- "I2|2026-12-19|Empoli|Sampdoria": {
-  "div": "I2",
-  "inicio": "2026-12-19T16:15:00.000Z",
-  "local": "Empoli",
-  "visitante": "Sampdoria",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500582",
-   "local": "Empoli",
-   "visitante": "Sampdoria"
-  },
-  "fotos": 1
- },
  "I2|2026-12-19|Ascoli|Modena": {
   "div": "I2",
   "inicio": "2026-12-19T18:30:00.000Z",
@@ -2761,32 +2376,6 @@
    "visitante": "Virtus Entella"
   },
   "fotos": 2
- },
- "N1|2026-12-19|Excelsior|AZ Alkmaar": {
-  "div": "N1",
-  "inicio": "2026-12-19T15:30:00.000Z",
-  "local": "Excelsior",
-  "visitante": "AZ Alkmaar",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489148",
-   "local": "Excelsior",
-   "visitante": "AZ Alkmaar"
-  },
-  "fotos": 1
- },
- "N1|2026-12-19|For Sittard|Sparta Rotterdam": {
-  "div": "N1",
-  "inicio": "2026-12-19T17:45:00.000Z",
-  "local": "For Sittard",
-  "visitante": "Sparta Rotterdam",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489151",
-   "local": "Fortuna Sittard",
-   "visitante": "Sparta Rotterdam"
-  },
-  "fotos": 1
  },
  "N1|2026-12-19|Utrecht|Heerenveen": {
   "div": "N1",
@@ -3041,58 +2630,6 @@
   },
   "fotos": 2
  },
- "SC0|2026-12-19|Dundee United|Kilmarnock": {
-  "div": "SC0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Dundee United",
-  "visitante": "Kilmarnock",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485661",
-   "local": "Dundee United",
-   "visitante": "Kilmarnock"
-  },
-  "fotos": 1
- },
- "SC0|2026-12-19|Hibernian|St Johnstone": {
-  "div": "SC0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Hibernian",
-  "visitante": "St Johnstone",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485674",
-   "local": "Hibernian",
-   "visitante": "St Johnstone"
-  },
-  "fotos": 1
- },
- "SC0|2026-12-19|Motherwell|Dundee": {
-  "div": "SC0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "Motherwell",
-  "visitante": "Dundee",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485672",
-   "local": "Motherwell",
-   "visitante": "Dundee"
-  },
-  "fotos": 1
- },
- "SC0|2026-12-19|St Mirren|Falkirk": {
-  "div": "SC0",
-  "inicio": "2026-12-19T15:00:00.000Z",
-  "local": "St Mirren",
-  "visitante": "Falkirk",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485673",
-   "local": "St Mirren",
-   "visitante": "Falkirk"
-  },
-  "fotos": 1
- },
  "SC0|2026-12-20|Aberdeen|Celtic": {
   "div": "SC0",
   "inicio": "2026-12-20T12:00:00.000Z",
@@ -3117,14 +2654,6 @@
    "local": "Rangers",
    "visitante": "Hearts"
   },
-  "fotos": 1
- },
- "SP1|2026-12-19|Valencia|Espanol": {
-  "div": "SP1",
-  "inicio": "2026-12-19T15:15:00.000Z",
-  "local": "Valencia",
-  "visitante": "Espanol",
-  "cand": {},
   "fotos": 1
  },
  "SP1|2026-12-19|Osasuna|Villarreal": {
@@ -3376,32 +2905,6 @@
   },
   "fotos": 1
  },
- "SP2|2026-12-19|Burgos|Girona": {
-  "div": "SP2",
-  "inicio": "2026-12-19T17:30:00.000Z",
-  "local": "Burgos",
-  "visitante": "Girona",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500601",
-   "local": "Burgos CF",
-   "visitante": "Girona"
-  },
-  "fotos": 1
- },
- "SP2|2026-12-19|Sociedad B|Cordoba": {
-  "div": "SP2",
-  "inicio": "2026-12-19T17:30:00.000Z",
-  "local": "Sociedad B",
-  "visitante": "Cordoba",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500603",
-   "local": "Real Sociedad B",
-   "visitante": "Córdoba CF"
-  },
-  "fotos": 1
- },
  "SP2|2026-12-19|Almeria|Valladolid": {
   "div": "SP2",
   "inicio": "2026-12-19T20:00:00.000Z",
@@ -3539,19 +3042,6 @@
    "visitante": "Granada"
   },
   "fotos": 2
- },
- "T1|2026-12-19|Galatasaray|Alanyaspor": {
-  "div": "T1",
-  "inicio": "2026-12-19T16:00:00.000Z",
-  "local": "Galatasaray",
-  "visitante": "Alanyaspor",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45474364",
-   "local": "Galatasaray",
-   "visitante": "Alanyaspor"
-  },
-  "fotos": 1
  },
  "T1|2026-12-20|Genclerbirligi|Corum": {
   "div": "T1",
