@@ -1,22 +1,24 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 21:28 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-20 21:39 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 134 | 66 | 67 | 18000 € | +1539,00 € | 8,6 % |
+| **Total** | 135 | 67 | 67 | 18100 € | +1626,00 € | 9,0 % |
 | directo | 121 | 61 | 59 | 16950 € | +1747,50 € | 10,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 8 | 5 | 3 | 750 € | +91,50 € | 12,2 % |
-| 2026-12 | 134 | 66 | 67 | 18000 € | +1539,00 € | 8,6 % |
+| nfl | 9 | 6 | 3 | 850 € | +178,50 € | 21,0 % |
+| 2026-12 | 135 | 67 | 67 | 18100 € | +1626,00 € | 9,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | directo_lab | Castellón – Granada | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | Lens – Reipertswiller | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Villarreal B – Sant Andreu | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
@@ -26,7 +28,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Fortuna Dusseldorf – RW Essen | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Schalke 04 – Borussia Mönchengladbach | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | K Lierse S.K. – Jong Genk | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-20 | directo_lab | KVC Westerlo – KAA Gent | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-20 | directo_lab | KVC Westerlo – KAA Gent | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-2 | 0,00 € |
 | 2026-12-20 | directo_lab | Estrela – Maritimo | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Torreense – Feirense | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ⏳  |  |
 | 2026-12-20 | directo_lab | Dinamo Bucuresti – FC Rapid 1923 | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
@@ -171,7 +173,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-19 | directo | Barcelona – Real Sociedad | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 150 € | ❌ 2-0 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Royal Charleroi SC – Racing Genk | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-19 | directo_lab | Lommel SK – RAAL La Louvière | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
-| 2026-12-19 | nfl | Baltimore Ravens @ Pittsburgh Steelers | Menos de 39,5 puntos (viento 11 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-19 | nfl | Baltimore Ravens @ Pittsburgh Steelers | Menos de 39,5 puntos (viento 11 mph) | 1,87 | 100 € | ✅ 13-13 | +87,00 € |
 | 2026-12-19 | nfl | Miami Dolphins @ Green Bay Packers | Menos de 42,5 puntos (viento 11 mph) | 1,87 | 100 € | ✅ 28-7 | +87,00 € |
 | 2026-12-19 | directo | Tamworth – Hartlepool United | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,23 | 150 € | ❌ 1-1 al descanso | −150,00 € |
 | 2026-12-19 | directo_lab | Ascoli – Modena | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ✅ 0-2 | 0,00 € |
