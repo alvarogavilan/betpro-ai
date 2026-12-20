@@ -1540,7 +1540,7 @@
    "local": "Sint-Truiden",
    "visitante": "Kortrijk"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "B1|2026-12-20|St. Gilloise|Club Brugge": {
   "div": "B1",
@@ -1553,7 +1553,7 @@
    "local": "Union Saint Gilloise",
    "visitante": "Club Brugge"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "B1|2026-12-20|Westerlo|Gent": {
   "div": "B1",
@@ -1566,7 +1566,7 @@
    "local": "Westerlo",
    "visitante": "Gent"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "D1|2026-12-19|Augsburg|Paderborn": {
   "div": "D1",
@@ -1807,7 +1807,7 @@
    "local": "Union Berlin",
    "visitante": "Hoffenheim"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "D1|2026-12-20|Schalke 04|M'gladbach": {
   "div": "D1",
@@ -1815,7 +1815,7 @@
   "local": "Schalke 04",
   "visitante": "M'gladbach",
   "cand": {},
-  "fotos": 1
+  "fotos": 2
  },
  "D2|2026-12-19|Bochum|Magdeburg": {
   "div": "D2",
@@ -2001,7 +2001,7 @@
    "local": "Arsenal",
    "visitante": "Man Utd"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E1|2026-12-19|Burnley|Stoke": {
   "div": "E1",
@@ -2428,7 +2428,7 @@
   "local": "Olympiakos",
   "visitante": "Panetolikos",
   "cand": {},
-  "fotos": 1
+  "fotos": 2
  },
  "G1|2026-12-20|Panathinaikos|Iraklis": {
   "div": "G1",
@@ -2441,7 +2441,7 @@
    "local": "Panathinaikos",
    "visitante": "Iraklis 1908"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "G1|2026-12-20|OFI Crete|Kalamata": {
   "div": "G1",
@@ -2454,7 +2454,7 @@
    "local": "OFI Crete",
    "visitante": "Kalamata"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "G1|2026-12-20|Aris|AEK": {
   "div": "G1",
@@ -2467,7 +2467,7 @@
    "local": "Aris Thessaloniki",
    "visitante": "AEK Athens"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I1|2026-12-19|Milan|Como": {
   "div": "I1",
@@ -2635,20 +2635,50 @@
    "local": "Genoa",
    "visitante": "Udinese"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I1|2026-12-20|Atalanta|Napoli": {
   "div": "I1",
   "inicio": "2026-12-20T19:45:00.000Z",
   "local": "Atalanta",
   "visitante": "Napoli",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "I1",
+    "liga": "Serie A",
+    "fecha": "2026-12-20",
+    "hora_uk": "19:45",
+    "inicio": "2026-12-20T19:45:00.000Z",
+    "local": "Atalanta",
+    "visitante": "Napoli",
+    "sm_evento": "sm-45487640",
+    "sm_local": "Atalanta",
+    "sm_visitante": "Napoli",
+    "lado": "H",
+    "equipo": "Atalanta",
+    "b365": 2.55,
+    "max": 2.55,
+    "avg": 2.47,
+    "bfe_fd": 2.58,
+    "lay": 2.56,
+    "vl": 2797,
+    "back_sm": 2.54,
+    "lay_stake": 1.0039,
+    "riesgo_lay": 1.5661,
+    "ql": -0.0161,
+    "si_promo": 2.5339,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45487640",
    "local": "Atalanta",
    "visitante": "Napoli"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I2|2026-12-19|Empoli|Sampdoria": {
   "div": "I2",
@@ -2694,13 +2724,43 @@
   "inicio": "2026-12-20T16:15:00.000Z",
   "local": "Palermo",
   "visitante": "Virtus Entella",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "I2",
+    "liga": "Serie B",
+    "fecha": "2026-12-20",
+    "hora_uk": "16:15",
+    "inicio": "2026-12-20T16:15:00.000Z",
+    "local": "Palermo",
+    "visitante": "Virtus Entella",
+    "sm_evento": "sm-45500581",
+    "sm_local": "Palermo",
+    "sm_visitante": "Virtus Entella",
+    "lado": "H",
+    "equipo": "Palermo",
+    "b365": 1.45,
+    "max": 1.46,
+    "avg": 1.44,
+    "bfe_fd": 1.47,
+    "lay": 1.42,
+    "vl": 61,
+    "back_sm": 1.41,
+    "lay_stake": 1.0357,
+    "riesgo_lay": 0.435,
+    "ql": 0.015,
+    "si_promo": 1.465,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45500581",
    "local": "Palermo",
    "visitante": "Virtus Entella"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "N1|2026-12-19|Excelsior|AZ Alkmaar": {
   "div": "N1",
@@ -2816,20 +2876,50 @@
    "local": "Go Ahead Eagles",
    "visitante": "Ajax"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "N1|2026-12-20|PSV Eindhoven|Zwolle": {
   "div": "N1",
   "inicio": "2026-12-20T19:00:00.000Z",
   "local": "PSV Eindhoven",
   "visitante": "Zwolle",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "N1",
+    "liga": "Eredivisie",
+    "fecha": "2026-12-20",
+    "hora_uk": "19:00",
+    "inicio": "2026-12-20T19:00:00.000Z",
+    "local": "PSV Eindhoven",
+    "visitante": "Zwolle",
+    "sm_evento": "sm-45489000",
+    "sm_local": "PSV Eindhoven",
+    "sm_visitante": "PEC Zwolle",
+    "lado": "H",
+    "equipo": "PSV Eindhoven",
+    "b365": 1.14,
+    "max": 1.15,
+    "avg": 1.12,
+    "bfe_fd": 1.15,
+    "lay": 1.13,
+    "vl": 774,
+    "back_sm": 1.12,
+    "lay_stake": 1.027,
+    "riesgo_lay": 0.1335,
+    "ql": 0.0065,
+    "si_promo": 1.1465,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45489000",
    "local": "PSV Eindhoven",
    "visitante": "PEC Zwolle"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "P1|2026-12-19|Alverca|Gil Vicente": {
   "div": "P1",
@@ -2923,7 +3013,7 @@
   "local": "Nacional",
   "visitante": "Moreirense",
   "cand": {},
-  "fotos": 1
+  "fotos": 2
  },
  "P1|2026-12-20|Estrela|Maritimo": {
   "div": "P1",
@@ -2936,7 +3026,7 @@
    "local": "Estrela",
    "visitante": "Marítimo"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "P1|2026-12-20|Santa Clara|Guimaraes": {
   "div": "P1",
@@ -2949,7 +3039,7 @@
    "local": "Santa Clara",
    "visitante": "Guimaraes"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2026-12-19|Dundee United|Kilmarnock": {
   "div": "SC0",
@@ -3172,7 +3262,7 @@
    "local": "Celta Vigo",
    "visitante": "Atlético Madrid"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2026-12-20|Alaves|Elche": {
   "div": "SP1",
@@ -3185,7 +3275,7 @@
    "local": "Alaves",
    "visitante": "Elche"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2026-12-20|Getafe|Levante": {
   "div": "SP1",
@@ -3198,20 +3288,50 @@
    "local": "Getafe",
    "visitante": "Levante"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2026-12-20|La Coruna|Real Madrid": {
   "div": "SP1",
   "inicio": "2026-12-20T20:00:00.000Z",
   "local": "La Coruna",
   "visitante": "Real Madrid",
-  "cand": {},
+  "cand": {
+   "A": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "SP1",
+    "liga": "LaLiga",
+    "fecha": "2026-12-20",
+    "hora_uk": "20:00",
+    "inicio": "2026-12-20T20:00:00.000Z",
+    "local": "La Coruna",
+    "visitante": "Real Madrid",
+    "sm_evento": "sm-45487647",
+    "sm_local": "Deportivo La Coruña",
+    "sm_visitante": "Real Madrid",
+    "lado": "A",
+    "equipo": "Real Madrid",
+    "b365": 1.22,
+    "max": 1.25,
+    "avg": 1.22,
+    "bfe_fd": 1.25,
+    "lay": 1.22,
+    "vl": 2599,
+    "back_sm": 1.21,
+    "lay_stake": 1.0167,
+    "riesgo_lay": 0.2237,
+    "ql": -0.0037,
+    "si_promo": 1.2163,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45487647",
    "local": "Deportivo La Coruña",
    "visitante": "Real Madrid"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2026-12-19|Ceuta|Eibar": {
   "div": "SP2",
@@ -3349,7 +3469,7 @@
    "local": "Tenerife",
    "visitante": "Real Oviedo"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2026-12-20|Andorra|Cadiz": {
   "div": "SP2",
@@ -3362,20 +3482,50 @@
    "local": "Andorra FC",
    "visitante": "Cádiz"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2026-12-20|Sp Gijon|Leganes": {
   "div": "SP2",
   "inicio": "2026-12-20T17:30:00.000Z",
   "local": "Sp Gijon",
   "visitante": "Leganes",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "SP2",
+    "liga": "LaLiga 2",
+    "fecha": "2026-12-20",
+    "hora_uk": "17:30",
+    "inicio": "2026-12-20T17:30:00.000Z",
+    "local": "Sp Gijon",
+    "visitante": "Leganes",
+    "sm_evento": "sm-45500618",
+    "sm_local": "Real Sporting de Gijon",
+    "sm_visitante": "Leganés",
+    "lado": "H",
+    "equipo": "Sp Gijon",
+    "b365": 1.9,
+    "max": 1.98,
+    "avg": 1.93,
+    "bfe_fd": 1.98,
+    "lay": 1.91,
+    "vl": 32,
+    "back_sm": 1.89,
+    "lay_stake": 1.0053,
+    "riesgo_lay": 0.9148,
+    "ql": -0.0148,
+    "si_promo": 1.8852,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45500618",
    "local": "Real Sporting de Gijon",
    "visitante": "Leganés"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2026-12-20|Castellon|Granada": {
   "div": "SP2",
@@ -3388,7 +3538,7 @@
    "local": "CD Castellon",
    "visitante": "Granada"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "T1|2026-12-19|Galatasaray|Alanyaspor": {
   "div": "T1",
@@ -3434,11 +3584,119 @@
   "inicio": "2026-12-20T16:00:00.000Z",
   "local": "Besiktas",
   "visitante": "Rizespor",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2026-12-20T14:40:04Z",
+    "fd_modificado": "2026-12-18T13:53:09.000Z",
+    "fd_edad_h": 48.78,
+    "div": "T1",
+    "liga": "Süper Lig",
+    "fecha": "2026-12-20",
+    "hora_uk": "16:00",
+    "inicio": "2026-12-20T16:00:00.000Z",
+    "local": "Besiktas",
+    "visitante": "Rizespor",
+    "sm_evento": "sm-45500571",
+    "sm_local": "Besiktas",
+    "sm_visitante": "Caykur Rizespor",
+    "lado": "H",
+    "equipo": "Besiktas",
+    "b365": 1.35,
+    "max": 1.4,
+    "avg": 1.36,
+    "bfe_fd": 1.41,
+    "lay": 1.36,
+    "vl": 874,
+    "back_sm": 1.34,
+    "lay_stake": 1.0075,
+    "riesgo_lay": 0.3627,
+    "ql": -0.0127,
+    "si_promo": 1.3373,
+    "candidato": true
+   }
+  },
   "sm": {
    "ev": "sm-45500571",
    "local": "Besiktas",
    "visitante": "Caykur Rizespor"
+  },
+  "fotos": 2
+ },
+ "E0|2026-12-21|Chelsea|Aston Villa": {
+  "div": "E0",
+  "inicio": "2026-12-21T20:00:00.000Z",
+  "local": "Chelsea",
+  "visitante": "Aston Villa",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45485915",
+   "local": "Chelsea",
+   "visitante": "Aston Villa"
+  },
+  "fotos": 1
+ },
+ "P1|2026-12-21|Rio Ave|Benfica": {
+  "div": "P1",
+  "inicio": "2026-12-21T18:45:00.000Z",
+  "local": "Rio Ave",
+  "visitante": "Benfica",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45501936",
+   "local": "Rio Ave",
+   "visitante": "Benfica"
+  },
+  "fotos": 1
+ },
+ "P1|2026-12-21|Famalicao|Porto": {
+  "div": "P1",
+  "inicio": "2026-12-21T20:45:00.000Z",
+  "local": "Famalicao",
+  "visitante": "Porto",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45501929",
+   "local": "Famalicao",
+   "visitante": "Porto"
+  },
+  "fotos": 1
+ },
+ "SP1|2026-12-21|Ath Bilbao|Betis": {
+  "div": "SP1",
+  "inicio": "2026-12-21T20:00:00.000Z",
+  "local": "Ath Bilbao",
+  "visitante": "Betis",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45487620",
+   "local": "Athletic Bilbao",
+   "visitante": "Real Betis"
+  },
+  "fotos": 1
+ },
+ "SP2|2026-12-21|Celta B|Eldense": {
+  "div": "SP2",
+  "inicio": "2026-12-21T19:30:00.000Z",
+  "local": "Celta B",
+  "visitante": "Eldense",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45502367",
+   "local": "RC Celta Fortuna",
+   "visitante": "CD Eldense"
+  },
+  "fotos": 1
+ },
+ "T1|2026-12-21|Trabzonspor|Kocaelispor": {
+  "div": "T1",
+  "inicio": "2026-12-21T17:00:00.000Z",
+  "local": "Trabzonspor",
+  "visitante": "Kocaelispor",
+  "cand": {},
+  "sm": {
+   "ev": "sm-45501937",
+   "local": "Trabzonspor",
+   "visitante": "Kocaelispor"
   },
   "fotos": 1
  }

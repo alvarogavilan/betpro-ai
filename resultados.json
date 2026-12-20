@@ -1562,5 +1562,41 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-19T23:10:49.432Z"
+ },
+ "I1|2026-12-20|Fiorentina|Bologna": {
+  "estado": "final",
+  "marcador": [
+   1,
+   3
+  ],
+  "goles": [
+   [
+    "12'",
+    "l"
+   ],
+   [
+    "51'",
+    "v"
+   ],
+   [
+    "66'",
+    "v"
+   ],
+   [
+    "87'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "87'"
+  },
+  "espn": "401874836",
+  "nombres_espn": [
+   "Fiorentina",
+   "Bologna"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-20T14:40:03.773Z"
  }
 }
