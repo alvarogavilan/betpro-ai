@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ned.1-401875505",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T19:32:00.648Z",
+ "inicio": "2026-12-20T19:32:00.648Z",
+ "partido": "PSV Eindhoven – PEC Zwolle",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ned.1",
+  "evento": "401875505",
+  "dia": "2026-12-20",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
