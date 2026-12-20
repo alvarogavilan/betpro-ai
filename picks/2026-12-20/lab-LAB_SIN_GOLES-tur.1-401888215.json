@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-tur.1-401888215",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-20T17:37:25.595Z",
+ "inicio": "2026-12-20T17:37:25.595Z",
+ "partido": "Besiktas – Caykur Rizespor",
+ "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 79)",
+ "cuota": 1.75,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "tur.1",
+  "evento": "401888215",
+  "dia": "2026-12-20",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
