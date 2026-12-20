@@ -7,11 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
  "cuota": 2.08,
  "importe": 150,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "fra.coupe_de_france",
   "evento": "401937583",
   "dia": "2026-12-20",
   "minuto": 26
- }
+ },
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 5', 18', 41') · aviso en el min 26",
+ "liquidado": "2026-12-20T17:32:30.410Z",
+ "avisado": "2026-12-20T17:32:30.410Z"
 }
