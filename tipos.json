@@ -1,38 +1,38 @@
 {
  "table_tennis_match": {
-  "eventos": 18248,
+  "eventos": 18272,
   "registrado": true,
-  "ultimo": "2026-12-21T15:25:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "greyhound_racing_race": {
-  "eventos": 12638,
+  "eventos": 12655,
   "registrado": true,
-  "ultimo": "2026-12-21T15:25:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "tennis_match": {
-  "eventos": 5031,
+  "eventos": 5032,
   "registrado": true,
-  "ultimo": "2026-12-21T15:25:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "horse_racing_race": {
-  "eventos": 10135,
+  "eventos": 10140,
   "registrado": true,
-  "ultimo": "2026-12-21T15:25:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "ice_hockey_match": {
-  "eventos": 1953,
+  "eventos": 1959,
   "registrado": true,
-  "ultimo": "2026-12-21T15:05:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "basketball_match": {
-  "eventos": 6053,
+  "eventos": 6054,
   "registrado": true,
-  "ultimo": "2026-12-21T15:05:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "football_match": {
-  "eventos": 6353,
+  "eventos": 6355,
   "registrado": true,
-  "ultimo": "2026-12-21T15:25:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "cricket_match": {
   "eventos": 1107,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 1100,
+  "eventos": 1102,
   "registrado": true,
-  "ultimo": "2026-12-21T15:05:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 187,
+  "eventos": 188,
   "registrado": false,
-  "ultimo": "2026-12-21T15:05:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "snooker_match": {
-  "eventos": 816,
+  "eventos": 818,
   "registrado": true,
-  "ultimo": "2026-12-21T13:55:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "volleyball_match": {
   "eventos": 418,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 228,
+  "eventos": 229,
   "registrado": true,
-  "ultimo": "2026-12-21T15:05:14Z"
+  "ultimo": "2026-12-21T15:35:14Z"
  },
  "american_football_outright": {
   "eventos": 4,
