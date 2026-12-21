@@ -1490,32 +1490,6 @@
   },
   "fotos": 1
  },
- "B1|2026-12-20|Standard|Anderlecht": {
-  "div": "B1",
-  "inicio": "2026-12-20T12:30:00.000Z",
-  "local": "Standard",
-  "visitante": "Anderlecht",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500450",
-   "local": "Standard de Liège",
-   "visitante": "Anderlecht"
-  },
-  "fotos": 1
- },
- "B1|2026-12-20|St Truiden|Kortrijk": {
-  "div": "B1",
-  "inicio": "2026-12-20T15:00:00.000Z",
-  "local": "St Truiden",
-  "visitante": "Kortrijk",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500626",
-   "local": "Sint-Truiden",
-   "visitante": "Kortrijk"
-  },
-  "fotos": 2
- },
  "B1|2026-12-20|St. Gilloise|Club Brugge": {
   "div": "B1",
   "inicio": "2026-12-20T17:30:00.000Z",
@@ -1757,19 +1731,6 @@
   },
   "fotos": 1
  },
- "D1|2026-12-20|Freiburg|Stuttgart": {
-  "div": "D1",
-  "inicio": "2026-12-20T14:30:00.000Z",
-  "local": "Freiburg",
-  "visitante": "Stuttgart",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487643",
-   "local": "Freiburg",
-   "visitante": "Stuttgart"
-  },
-  "fotos": 1
- },
  "D1|2026-12-20|Union Berlin|Hoffenheim": {
   "div": "D1",
   "inicio": "2026-12-20T16:30:00.000Z",
@@ -1790,45 +1751,6 @@
   "visitante": "M'gladbach",
   "cand": {},
   "fotos": 2
- },
- "D2|2026-12-20|Darmstadt|Greuther Furth": {
-  "div": "D2",
-  "inicio": "2026-12-20T12:30:00.000Z",
-  "local": "Darmstadt",
-  "visitante": "Greuther Furth",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500454",
-   "local": "Darmstadt",
-   "visitante": "Greuther Fürth"
-  },
-  "fotos": 1
- },
- "D2|2026-12-20|Hannover|Kaiserslautern": {
-  "div": "D2",
-  "inicio": "2026-12-20T12:30:00.000Z",
-  "local": "Hannover",
-  "visitante": "Kaiserslautern",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500440",
-   "local": "Hannover 96",
-   "visitante": "Kaiserslautern"
-  },
-  "fotos": 1
- },
- "D2|2026-12-20|Heidenheim|Braunschweig": {
-  "div": "D2",
-  "inicio": "2026-12-20T12:30:00.000Z",
-  "local": "Heidenheim",
-  "visitante": "Braunschweig",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500451",
-   "local": "Heidenheim",
-   "visitante": "Eintracht Braunschweig"
-  },
-  "fotos": 1
  },
  "E0|2026-12-19|Man City|Hull": {
   "div": "E0",
@@ -1870,45 +1792,6 @@
    "ev": "sm-45485885",
    "local": "Man City",
    "visitante": "Hull City"
-  },
-  "fotos": 1
- },
- "E0|2026-12-20|Brighton|Ipswich": {
-  "div": "E0",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Brighton",
-  "visitante": "Ipswich",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485896",
-   "local": "Brighton",
-   "visitante": "Ipswich"
-  },
-  "fotos": 1
- },
- "E0|2026-12-20|Nott'm Forest|Everton": {
-  "div": "E0",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Nott'm Forest",
-  "visitante": "Everton",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485906",
-   "local": "Nottm Forest",
-   "visitante": "Everton"
-  },
-  "fotos": 1
- },
- "E0|2026-12-20|Sunderland|Crystal Palace": {
-  "div": "E0",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Sunderland",
-  "visitante": "Crystal Palace",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485835",
-   "local": "Sunderland",
-   "visitante": "Crystal Palace"
   },
   "fotos": 1
  },
@@ -2010,40 +1893,6 @@
    "visitante": "Shrewsbury"
   },
   "fotos": 1
- },
- "E3|2026-12-20|Colchester|Fleetwood Town": {
-  "div": "E3",
-  "inicio": "2026-12-20T13:00:00.000Z",
-  "local": "Colchester",
-  "visitante": "Fleetwood Town",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45499076",
-   "local": "Colchester",
-   "visitante": "Fleetwood Town"
-  },
-  "fotos": 1
- },
- "G1|2026-12-20|Olympiakos|Panetolikos": {
-  "div": "G1",
-  "inicio": "2026-12-20T15:00:00.000Z",
-  "local": "Olympiakos",
-  "visitante": "Panetolikos",
-  "cand": {},
-  "fotos": 2
- },
- "G1|2026-12-20|Panathinaikos|Iraklis": {
-  "div": "G1",
-  "inicio": "2026-12-20T15:30:00.000Z",
-  "local": "Panathinaikos",
-  "visitante": "Iraklis",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488960",
-   "local": "Panathinaikos",
-   "visitante": "Iraklis 1908"
-  },
-  "fotos": 2
  },
  "G1|2026-12-20|OFI Crete|Kalamata": {
   "div": "G1",
@@ -2200,32 +2049,6 @@
   },
   "fotos": 1
  },
- "I1|2026-12-20|Torino|Cagliari": {
-  "div": "I1",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Torino",
-  "visitante": "Cagliari",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487636",
-   "local": "Torino",
-   "visitante": "Cagliari"
-  },
-  "fotos": 1
- },
- "I1|2026-12-20|Venezia|Monza": {
-  "div": "I1",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Venezia",
-  "visitante": "Monza",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487621",
-   "local": "Venezia",
-   "visitante": "Monza"
-  },
-  "fotos": 1
- },
  "I1|2026-12-20|Genoa|Udinese": {
   "div": "I1",
   "inicio": "2026-12-20T17:00:00.000Z",
@@ -2281,19 +2104,6 @@
    "visitante": "Napoli"
   },
   "fotos": 2
- },
- "I2|2026-12-20|Catanzaro|Arezzo": {
-  "div": "I2",
-  "inicio": "2026-12-20T14:00:00.000Z",
-  "local": "Catanzaro",
-  "visitante": "Arezzo",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500625",
-   "local": "Catanzaro",
-   "visitante": "Arezzo"
-  },
-  "fotos": 1
  },
  "I2|2026-12-20|Palermo|Virtus Entella": {
   "div": "I2",
@@ -2380,53 +2190,6 @@
    "visitante": "Heerenveen"
   },
   "fotos": 1
- },
- "N1|2026-12-20|Nijmegen|Den Haag": {
-  "div": "N1",
-  "inicio": "2026-12-20T11:15:00.000Z",
-  "local": "Nijmegen",
-  "visitante": "Den Haag",
-  "cand": {},
-  "fotos": 1
- },
- "N1|2026-12-20|Cambuur|Groningen": {
-  "div": "N1",
-  "inicio": "2026-12-20T13:30:00.000Z",
-  "local": "Cambuur",
-  "visitante": "Groningen",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489149",
-   "local": "Cambuur Leeuwarden",
-   "visitante": "Groningen"
-  },
-  "fotos": 1
- },
- "N1|2026-12-20|Feyenoord|Twente": {
-  "div": "N1",
-  "inicio": "2026-12-20T13:30:00.000Z",
-  "local": "Feyenoord",
-  "visitante": "Twente",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489009",
-   "local": "Feyenoord",
-   "visitante": "Twente"
-  },
-  "fotos": 1
- },
- "N1|2026-12-20|Go Ahead Eagles|Ajax": {
-  "div": "N1",
-  "inicio": "2026-12-20T15:45:00.000Z",
-  "local": "Go Ahead Eagles",
-  "visitante": "Ajax",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45489181",
-   "local": "Go Ahead Eagles",
-   "visitante": "Ajax"
-  },
-  "fotos": 2
  },
  "N1|2026-12-20|PSV Eindhoven|Zwolle": {
   "div": "N1",
@@ -2557,14 +2320,6 @@
   },
   "fotos": 1
  },
- "P1|2026-12-20|Nacional|Moreirense": {
-  "div": "P1",
-  "inicio": "2026-12-20T15:30:00.000Z",
-  "local": "Nacional",
-  "visitante": "Moreirense",
-  "cand": {},
-  "fotos": 2
- },
  "P1|2026-12-20|Estrela|Maritimo": {
   "div": "P1",
   "inicio": "2026-12-20T18:00:00.000Z",
@@ -2590,32 +2345,6 @@
    "visitante": "Guimaraes"
   },
   "fotos": 2
- },
- "SC0|2026-12-20|Aberdeen|Celtic": {
-  "div": "SC0",
-  "inicio": "2026-12-20T12:00:00.000Z",
-  "local": "Aberdeen",
-  "visitante": "Celtic",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485662",
-   "local": "Aberdeen",
-   "visitante": "Celtic"
-  },
-  "fotos": 1
- },
- "SC0|2026-12-20|Rangers|Hearts": {
-  "div": "SC0",
-  "inicio": "2026-12-20T14:30:00.000Z",
-  "local": "Rangers",
-  "visitante": "Hearts",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485671",
-   "local": "Rangers",
-   "visitante": "Hearts"
-  },
-  "fotos": 1
  },
  "SP1|2026-12-19|Osasuna|Villarreal": {
   "div": "SP1",
@@ -2701,14 +2430,6 @@
    "local": "Barcelona",
    "visitante": "Real Sociedad"
   },
-  "fotos": 1
- },
- "SP1|2026-12-20|Vallecano|Malaga": {
-  "div": "SP1",
-  "inicio": "2026-12-20T13:00:00.000Z",
-  "local": "Vallecano",
-  "visitante": "Malaga",
-  "cand": {},
   "fotos": 1
  },
  "SP1|2026-12-20|Celta|Ath Madrid": {
@@ -2866,19 +2587,6 @@
   },
   "fotos": 1
  },
- "SP2|2026-12-20|Albacete|Mallorca": {
-  "div": "SP2",
-  "inicio": "2026-12-20T13:00:00.000Z",
-  "local": "Albacete",
-  "visitante": "Mallorca",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500600",
-   "local": "Albacete",
-   "visitante": "Mallorca"
-  },
-  "fotos": 1
- },
  "SP2|2026-12-20|Tenerife|Oviedo": {
   "div": "SP2",
   "inicio": "2026-12-20T15:15:00.000Z",
@@ -2990,32 +2698,6 @@
    "visitante": "Granada"
   },
   "fotos": 2
- },
- "T1|2026-12-20|Genclerbirligi|Corum": {
-  "div": "T1",
-  "inicio": "2026-12-20T10:30:00.000Z",
-  "local": "Genclerbirligi",
-  "visitante": "Corum",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500023",
-   "local": "Gençlerbirligi SK",
-   "visitante": "Çorum FK"
-  },
-  "fotos": 1
- },
- "T1|2026-12-20|Samsunspor|Gaziantep": {
-  "div": "T1",
-  "inicio": "2026-12-20T13:00:00.000Z",
-  "local": "Samsunspor",
-  "visitante": "Gaziantep",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45474380",
-   "local": "Samsunspor",
-   "visitante": "Gaziantep"
-  },
-  "fotos": 1
  },
  "T1|2026-12-20|Besiktas|Rizespor": {
   "div": "T1",
