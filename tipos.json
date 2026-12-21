@@ -1,13 +1,13 @@
 {
  "table_tennis_match": {
-  "eventos": 17634,
+  "eventos": 17640,
   "registrado": true,
-  "ultimo": "2026-12-21T03:19:59Z"
+  "ultimo": "2026-12-21T03:29:59Z"
  },
  "greyhound_racing_race": {
-  "eventos": 12176,
+  "eventos": 12178,
   "registrado": true,
-  "ultimo": "2026-12-21T03:19:59Z"
+  "ultimo": "2026-12-21T03:29:59Z"
  },
  "tennis_match": {
   "eventos": 4968,
