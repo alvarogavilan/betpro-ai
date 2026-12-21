@@ -2432,9 +2432,9 @@
 "neutral":true,
 "ciudad":"Boise",
 "estado":"ID",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":65.0,
+"as_":17.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
