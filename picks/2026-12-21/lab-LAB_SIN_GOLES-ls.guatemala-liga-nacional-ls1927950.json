@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.guatemala-liga-nacional-ls1927950",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-21T01:49:10.568Z",
+ "inicio": "2026-12-21T01:49:10.568Z",
+ "partido": "CSD Municipal – Club Xelaju",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
+ "cuota": 1.66,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.guatemala-liga-nacional",
+  "evento": "ls1927950",
+  "dia": "2026-12-21",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
