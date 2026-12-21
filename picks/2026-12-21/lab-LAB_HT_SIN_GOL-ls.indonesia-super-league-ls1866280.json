@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.indonesia-super-league-ls1866280",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-21T08:58:37.810Z",
+ "inicio": "2026-12-21T08:58:37.810Z",
+ "partido": "Isenmulang Kalteng – PSM Makassar",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866280",
+  "dia": "2026-12-21",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
