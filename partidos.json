@@ -1490,19 +1490,6 @@
   },
   "fotos": 1
  },
- "B1|2026-12-20|St. Gilloise|Club Brugge": {
-  "div": "B1",
-  "inicio": "2026-12-20T17:30:00.000Z",
-  "local": "St. Gilloise",
-  "visitante": "Club Brugge",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500604",
-   "local": "Union Saint Gilloise",
-   "visitante": "Club Brugge"
-  },
-  "fotos": 2
- },
  "B1|2026-12-20|Westerlo|Gent": {
   "div": "B1",
   "inicio": "2026-12-20T18:15:00.000Z",
@@ -1731,19 +1718,6 @@
   },
   "fotos": 1
  },
- "D1|2026-12-20|Union Berlin|Hoffenheim": {
-  "div": "D1",
-  "inicio": "2026-12-20T16:30:00.000Z",
-  "local": "Union Berlin",
-  "visitante": "Hoffenheim",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487638",
-   "local": "Union Berlin",
-   "visitante": "Hoffenheim"
-  },
-  "fotos": 2
- },
  "D1|2026-12-20|Schalke 04|M'gladbach": {
   "div": "D1",
   "inicio": "2026-12-20T18:30:00.000Z",
@@ -1794,19 +1768,6 @@
    "visitante": "Hull City"
   },
   "fotos": 1
- },
- "E0|2026-12-20|Arsenal|Man United": {
-  "div": "E0",
-  "inicio": "2026-12-20T16:30:00.000Z",
-  "local": "Arsenal",
-  "visitante": "Man United",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485837",
-   "local": "Arsenal",
-   "visitante": "Man Utd"
-  },
-  "fotos": 2
  },
  "E1|2026-12-19|Southampton|Blackburn": {
   "div": "E1",
@@ -1893,32 +1854,6 @@
    "visitante": "Shrewsbury"
   },
   "fotos": 1
- },
- "G1|2026-12-20|OFI Crete|Kalamata": {
-  "div": "G1",
-  "inicio": "2026-12-20T16:30:00.000Z",
-  "local": "OFI Crete",
-  "visitante": "Kalamata",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488962",
-   "local": "OFI Crete",
-   "visitante": "Kalamata"
-  },
-  "fotos": 2
- },
- "G1|2026-12-20|Aris|AEK": {
-  "div": "G1",
-  "inicio": "2026-12-20T17:30:00.000Z",
-  "local": "Aris",
-  "visitante": "AEK",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45488964",
-   "local": "Aris Thessaloniki",
-   "visitante": "AEK Athens"
-  },
-  "fotos": 2
  },
  "I1|2026-12-19|Milan|Como": {
   "div": "I1",
@@ -2048,19 +1983,6 @@
    "visitante": "Bologna"
   },
   "fotos": 1
- },
- "I1|2026-12-20|Genoa|Udinese": {
-  "div": "I1",
-  "inicio": "2026-12-20T17:00:00.000Z",
-  "local": "Genoa",
-  "visitante": "Udinese",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487639",
-   "local": "Genoa",
-   "visitante": "Udinese"
-  },
-  "fotos": 2
  },
  "I1|2026-12-20|Atalanta|Napoli": {
   "div": "I1",
@@ -2475,32 +2397,6 @@
   },
   "fotos": 2
  },
- "SP1|2026-12-20|Alaves|Elche": {
-  "div": "SP1",
-  "inicio": "2026-12-20T17:30:00.000Z",
-  "local": "Alaves",
-  "visitante": "Elche",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487625",
-   "local": "Alaves",
-   "visitante": "Elche"
-  },
-  "fotos": 2
- },
- "SP1|2026-12-20|Getafe|Levante": {
-  "div": "SP1",
-  "inicio": "2026-12-20T17:30:00.000Z",
-  "local": "Getafe",
-  "visitante": "Levante",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487646",
-   "local": "Getafe",
-   "visitante": "Levante"
-  },
-  "fotos": 2
- },
  "SP1|2026-12-20|La Coruna|Real Madrid": {
   "div": "SP1",
   "inicio": "2026-12-20T20:00:00.000Z",
@@ -2627,19 +2523,6 @@
    "ev": "sm-45500670",
    "local": "Tenerife",
    "visitante": "Real Oviedo"
-  },
-  "fotos": 2
- },
- "SP2|2026-12-20|Andorra|Cadiz": {
-  "div": "SP2",
-  "inicio": "2026-12-20T17:30:00.000Z",
-  "local": "Andorra",
-  "visitante": "Cadiz",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45501927",
-   "local": "Andorra FC",
-   "visitante": "Cádiz"
   },
   "fotos": 2
  },
