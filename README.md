@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-21 23:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-21 23:24 UTC.
 
 ## Balance
 
@@ -17,8 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-21 | directo_lab | Athletic Club – Real Betis | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-21 | directo_lab | Chelsea – Aston Villa | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-21 | directo_lab | Athletic Club – Real Betis | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ✅ 2-1 | 0,00 € |
+| 2026-12-21 | directo_lab | Chelsea – Aston Villa | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-21 | directo_lab | Leicester City U21 – Chelsea U21 | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-21 | directo_lab | Wolves U21 – Derby County U21 | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-21 | directo_lab | Birmingham City U21 – Reading U21 | Menos de 2,5 goles del partido (iba 0-2, min 78) | 1,78 | 0 € | ⏳  |  |
