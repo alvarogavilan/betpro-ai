@@ -2605,5 +2605,33 @@
 "wind":6.4,
 "gust":18.8,
 "lluvia":0.0
+},
+"NCAAF:401874411":{
+"id":"NCAAF:401874411",
+"liga":"NCAAF",
+"ko":1797989400.0,
+"home":"WASH",
+"away":"ASU",
+"hn":[
+"Washington",
+"Washington Huskies",
+"Washington",
+"Huskies"
+],
+"an":[
+"Arizona State",
+"Arizona State Sun Devils",
+"Arizona St",
+"Sun Devils"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Shreveport",
+"estado":"LA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
