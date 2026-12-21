@@ -257,3 +257,9 @@
 {"id":"401911236","t":1797816874,"nombre":"Nevada Wolf Pack at Loyola Chicago Ramblers","refs":["Chad Barlow","Tommy Morrissey","Lucas Santos"],"nmin":412,"pc_fta":0.3388333333333333,"pc_fou":0.25033333333333335,"min":0.0,"marcador":[null,null],"cumple":false,"estado":"a tiempo"}
 {"id":"401930158","t":1797821090,"nombre":"Howard Bison at UTEP Miners","refs":["Trent Lovewell","Casey McClellan","Courtney Holmes"],"nmin":117,"pc_fta":0.9731666666666666,"pc_fou":0.998,"min":1.1,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401929008","t":1797822590,"nombre":"UC Irvine Anteaters at Hawai'i Rainbow Warriors","refs":["Earl Walton","Mike Reed","Rob Kueneman"],"nmin":754,"pc_fta":0.6326666666666667,"pc_fou":0.885,"min":2.6,"marcador":[5.0,10.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401921829","t":1797894353,"nombre":"Milwaukee Panthers at Vanderbilt Commodores","estado":"tarde","min":20.0}
+{"id":"401925735","t":1797894353,"nombre":"Detroit Mercy Titans at Michigan Wolverines","estado":"tarde","min":39.4}
+{"id":"401929051","t":1797894353,"nombre":"East West Phantoms at Western Illinois Leathernecks","estado":"tarde","min":21.0}
+{"id":"401917583","t":1797894353,"nombre":"Boise State Broncos at Santa Clara Broncos","estado":"tarde","min":13.1}
+{"id":"401920408","t":1797894354,"nombre":"VMI Keydets at Virginia Tech Hokies","refs":["Matt Potter","Ryan Sassano","Anthony Eades"],"nmin":315,"pc_fta":0.23933333333333334,"pc_fou":0.25466666666666665,"min":2.4,"marcador":[6.0,0.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401909781","t":1797894354,"nombre":"Northern Arizona Lumberjacks at Iowa State Cyclones","refs":["Brent Hampton","Darron George","Marques Pettigrew"],"nmin":943,"pc_fta":0.224,"pc_fou":0.38483333333333336,"min":2.6,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
