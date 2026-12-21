@@ -2495,5 +2495,33 @@
 "wind":20.2,
 "gust":40.0,
 "lluvia":0.0
+},
+"NCAAF:401874409":{
+"id":"NCAAF:401874409",
+"liga":"NCAAF",
+"ko":1797964200.0,
+"home":"M-OH",
+"away":"DEL",
+"hn":[
+"Miami (OH)",
+"Miami (OH) RedHawks",
+"Miami OH",
+"RedHawks"
+],
+"an":[
+"Delaware",
+"Delaware Blue Hens",
+"Delaware",
+"Blue Hens"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Bayamon",
+"estado":null,
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
