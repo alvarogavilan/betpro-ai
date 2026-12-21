@@ -2559,5 +2559,33 @@
 "wind":8.2,
 "gust":21.0,
 "lluvia":0.0
+},
+"NCAAF:401874410":{
+"id":"NCAAF:401874410",
+"liga":"NCAAF",
+"ko":1797976800.0,
+"home":"GASO",
+"away":"TOL",
+"hn":[
+"Georgia Southern",
+"Georgia Southern Eagles",
+"GA Southern",
+"Eagles"
+],
+"an":[
+"Toledo",
+"Toledo Rockets",
+"Toledo",
+"Rockets"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Orlando",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
