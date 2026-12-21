@@ -1,13 +1,13 @@
 {
  "table_tennis_match": {
-  "eventos": 18516,
+  "eventos": 18539,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "greyhound_racing_race": {
-  "eventos": 12822,
+  "eventos": 12841,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "tennis_match": {
   "eventos": 5042,
@@ -15,9 +15,9 @@
   "ultimo": "2026-12-21T17:05:14Z"
  },
  "horse_racing_race": {
-  "eventos": 10224,
+  "eventos": 10233,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "ice_hockey_match": {
   "eventos": 1995,
@@ -25,14 +25,14 @@
   "ultimo": "2026-12-21T18:55:14Z"
  },
  "basketball_match": {
-  "eventos": 6104,
+  "eventos": 6109,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "football_match": {
-  "eventos": 6436,
+  "eventos": 6440,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "cricket_match": {
   "eventos": 1107,
@@ -45,9 +45,9 @@
   "ultimo": "2026-12-11T11:56:53Z"
  },
  "darts_match": {
-  "eventos": 1108,
+  "eventos": 1111,
   "registrado": true,
-  "ultimo": "2026-12-21T18:35:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "dota_2_match": {
   "eventos": 17,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-10T10:55:48Z"
  },
  "generic": {
-  "eventos": 191,
+  "eventos": 192,
   "registrado": false,
-  "ultimo": "2026-12-21T18:35:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "snooker_match": {
-  "eventos": 846,
+  "eventos": 847,
   "registrado": true,
-  "ultimo": "2026-12-21T18:55:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "volleyball_match": {
   "eventos": 418,
@@ -95,9 +95,9 @@
   "ultimo": "2026-12-10T23:56:32Z"
  },
  "american_football_match": {
-  "eventos": 232,
+  "eventos": 233,
   "registrado": true,
-  "ultimo": "2026-12-21T18:35:14Z"
+  "ultimo": "2026-12-21T19:05:14Z"
  },
  "american_football_outright": {
   "eventos": 4,
