@@ -263,3 +263,4 @@
 {"id":"401917583","t":1797894353,"nombre":"Boise State Broncos at Santa Clara Broncos","estado":"tarde","min":13.1}
 {"id":"401920408","t":1797894354,"nombre":"VMI Keydets at Virginia Tech Hokies","refs":["Matt Potter","Ryan Sassano","Anthony Eades"],"nmin":315,"pc_fta":0.23933333333333334,"pc_fou":0.25466666666666665,"min":2.4,"marcador":[6.0,0.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401909781","t":1797894354,"nombre":"Northern Arizona Lumberjacks at Iowa State Cyclones","refs":["Brent Hampton","Darron George","Marques Pettigrew"],"nmin":943,"pc_fta":0.224,"pc_fou":0.38483333333333336,"min":2.6,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401920347","t":1797894654,"nombre":"California Baptist Lancers at Purdue Boilermakers","refs":["Verne Harris","Jeffrey Anderson","John Floyd"],"nmin":611,"pc_fta":0.575,"pc_fou":0.774,"min":0.1,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
