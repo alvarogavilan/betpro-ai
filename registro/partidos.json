@@ -2204,9 +2204,9 @@
 "neutral":false,
 "ciudad":"Glendale",
 "estado":"AZ",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":14.0,
+"as_":35.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
