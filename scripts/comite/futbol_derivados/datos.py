@@ -91,10 +91,10 @@ elif ET == 'espn_dk':
         time.sleep(max(0, t - time.time())); return get(u)
     hechos = set(); sal = f'{DIR}/espn_dk.jsonl.gz'
     def juegos(l):
-        out = []; d = dt.date(2026, 6, 1)
-        while d <= dt.date(2026, 12, 21):
-            f = min(d + dt.timedelta(days=13), dt.date(2026, 12, 21)); r = g(f'{S}/{l}/scoreboard?dates={d:%Y%m%d}-{f:%Y%m%d}&limit=300')
-            out += [(l, e['id'], e['date'], e['name']) for e in r.get('events') or [] if e.get('status', {}).get('type', {}).get('completed')]; d = f + dt.timedelta(days=1)
+        # el rango de fechas devuelve 0 partidos: se pide día a día
+        d0 = dt.date(2026, 6, 11) if l == 'fifa.world' else dt.date(2026, 8, 1); dias = [d0 + dt.timedelta(days=x) for x in range((dt.date(2026, 7, 20) - d0).days if l == 'fifa.world' else (dt.date(2026, 12, 21) - d0).days + 1)]
+        with cf.ThreadPoolExecutor(8) as ex2: rs = list(ex2.map(lambda d: g(f'{S}/{l}/scoreboard?dates={d:%Y%m%d}&limit=300'), dias))
+        out = list({e['id']: (l, e['id'], e['date'], e['name']) for r in rs for e in r.get('events') or [] if e.get('status', {}).get('type', {}).get('completed')}.values())
         return out
     NO = re.compile('Tackles|Assists|First Goalscorer|Last Goalscorer|2\\+ Goals|3\\+ Goals|Passes|Red Card')
     def limpia(y):
