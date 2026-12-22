@@ -1,2 +1,13 @@
-[   0.0 min] partidos a bajar 0
-[   0.0 min] nhl_goles 0 {}
+[   0.0 min] partidos a bajar 21057
+[   0.0 min] landing 0 1 {'api-web.nhle.com ok': 6}
+[   1.4 min] landing 2000 2001 {'api-web.nhle.com ok': 2001}
+[   2.7 min] landing 4000 4001 {'api-web.nhle.com ok': 4001}
+[   3.9 min] landing 6000 6001 {'api-web.nhle.com ok': 6001}
+[   5.2 min] landing 8000 8001 {'api-web.nhle.com ok': 8001}
+[   6.5 min] landing 10000 10001 {'api-web.nhle.com ok': 10001}
+[   7.7 min] landing 12000 12001 {'api-web.nhle.com ok': 12001}
+[   9.0 min] landing 14000 14001 {'api-web.nhle.com ok': 14001}
+[  10.3 min] landing 16000 16001 {'api-web.nhle.com ok': 16003}
+[  11.7 min] landing 18000 18001 {'api-web.nhle.com ok': 18001}
+[  13.1 min] landing 20000 20001 {'api-web.nhle.com ok': 20002}
+[  13.8 min] nhl_goles 21057 {'api-web.nhle.com ok': 21057}

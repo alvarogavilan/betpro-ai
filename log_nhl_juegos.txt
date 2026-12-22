@@ -1,2 +1,18 @@
-[   1.1 min] juegos 0 0
-[   1.1 min] nhl_juegos 0 {'api.nhle.com 400': 6}
+[   2.3 min] temporada 2010 1426 {'api.nhle.com 400': 12, 'api-web.nhle.com ok': 42}
+[   4.6 min] temporada 2011 1425 {'api.nhle.com 400': 24, 'api-web.nhle.com ok': 84}
+[   6.8 min] temporada 2012 806 {'api.nhle.com 400': 36, 'api-web.nhle.com ok': 126}
+[   9.1 min] temporada 2013 1454 {'api.nhle.com 400': 48, 'api-web.nhle.com ok': 168}
+[  11.4 min] temporada 2014 1425 {'api.nhle.com 400': 60, 'api-web.nhle.com ok': 210}
+[  13.7 min] temporada 2015 1428 {'api.nhle.com 400': 72, 'api-web.nhle.com ok': 252}
+[  15.9 min] temporada 2016 1441 {'api.nhle.com 400': 84, 'api-web.nhle.com ok': 294}
+[  18.2 min] temporada 2017 1466 {'api.nhle.com 400': 96, 'api-web.nhle.com ok': 336}
+[  20.5 min] temporada 2018 1471 {'api.nhle.com 400': 108, 'api-web.nhle.com ok': 378}
+[  22.8 min] temporada 2019 1192 {'api.nhle.com 400': 120, 'api-web.nhle.com ok': 420}
+[  25.0 min] temporada 2020 959 {'api.nhle.com 400': 132, 'api-web.nhle.com ok': 462}
+[  27.3 min] temporada 2021 1507 {'api.nhle.com 400': 144, 'api-web.nhle.com ok': 504}
+[  29.6 min] temporada 2022 1511 {'api.nhle.com 400': 156, 'api-web.nhle.com ok': 546}
+[  31.9 min] temporada 2023 1515 {'api.nhle.com 400': 168, 'api-web.nhle.com ok': 588}
+[  34.2 min] temporada 2024 1511 {'api.nhle.com 400': 180, 'api-web.nhle.com ok': 630}
+[  36.5 min] temporada 2025 1528 {'api.nhle.com 400': 192, 'api-web.nhle.com ok': 672}
+[  38.8 min] temporada 2026 1409 {'api.nhle.com 400': 204, 'api-web.nhle.com ok': 714}
+[  38.8 min] nhl_juegos 23474 {'api.nhle.com 400': 204, 'api-web.nhle.com ok': 714}
