@@ -1,0 +1,44 @@
+name: Fútbol derivados — datos (Kalshi, ESPN)
+# Solo datos para scripts/comite/futbol_derivados; guarda en la rama futbol-derivados-datos.
+on:
+  workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'etapas (kalshi_artefacto sonda)'
+        default: 'sonda'
+  push:
+    branches: [claude/futbol-derivados]
+    paths: [scripts/comite/futbol_derivados/orden.txt]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: futbol-derivados
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/futbol_derivados
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Etapas
+        run: |
+          mkdir -p d
+          E="${{ inputs.etapas }}"; [ -n "$E" ] || E="$(cat scripts/comite/futbol_derivados/orden.txt)"
+          for e in $E; do timeout 300m python3 -I scripts/comite/futbol_derivados/datos.py $e d 2>&1 | tee d/log_$e.txt || true; done
+          ls -la d
+      - name: Subir a la rama futbol-derivados-datos
+        if: always()
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin futbol-derivados-datos; then git checkout -q -b futbol-derivados-datos FETCH_HEAD; else git checkout -q --orphan futbol-derivados-datos; fi
+          cp -r ../d/* . && git add -A && git commit -qm "datos futbol derivados ${{ github.run_id }}" && git push -q origin HEAD:futbol-derivados-datos && echo subido
