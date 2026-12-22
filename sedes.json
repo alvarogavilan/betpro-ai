@@ -1984,6 +1984,8 @@
   "ciudad": "Townsville",
   "pais": "AUS",
   "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
   "lat": -19.3079,
   "lon": 146.8012,
   "fuente": "smarkets",
@@ -3944,7 +3946,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -4264,6 +4266,87 @@
   "lat": 51.456,
   "lon": -0.301,
   "fuente": "wikipedia:Richmond, London",
+  "cubierta": false
+ },
+ "Barclays Center|Brooklyn, NY|USA": {
+  "nombre": "Barclays Center",
+  "ciudad": "Brooklyn, NY",
+  "pais": "USA",
+  "capacidad": 17732,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.683,
+  "lon": -73.9752,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Mortgage Matchup Center|Phoenix, AZ|USA": {
+  "nombre": "Mortgage Matchup Center",
+  "ciudad": "Phoenix, AZ",
+  "pais": "USA",
+  "capacidad": 18422,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.4458,
+  "lon": -112.0714,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Fife Flyers|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Traralgon||": {
+  "nombre": "Traralgon",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -38.1958,
+  "lon": 146.5403,
+  "fuente": "wikipedia:Traralgon",
+  "cubierta": false
+ },
+ "Ballarat||": {
+  "nombre": "Ballarat",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.626,
+  "lon": 143.891,
+  "fuente": "wikipedia:University of Ballarat",
+  "cubierta": false
+ },
+ "The Meadows||": {
+  "nombre": "The Meadows",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.5891,
+  "lon": -1.0303,
+  "fuente": "wiki-equipo:Doncaster Greyhound Stadium",
+  "cubierta": false
+ },
+ "Rockhampton||": {
+  "nombre": "Rockhampton",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -23.3781,
+  "lon": 150.5136,
+  "fuente": "wikipedia:Rockhampton",
   "cubierta": false
  }
 }
