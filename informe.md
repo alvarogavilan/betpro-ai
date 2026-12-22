@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-22T23:06:54Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-22T23:32:21Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -59,9 +59,9 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | CA-LLUVIA-PENDIENTE-FAVORITO | temprana |  | 13 | 0 | — | — | — | — | 0 | — | 12 | sin mercado 1 | en curso |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | temprana |  | 13 | 0 | — | — | — | — | 0 | — | 12 | sin mercado 1 | en curso |
 | CA-VIENTO-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| CA-CONTROL-SECO-FAVORITO | temprana | sí | 22 | 9 | 55.6 % | +50.4 % | +1.0 | -8.2 % | 7 | -3.9 % | 13 |  | control |
+| CA-CONTROL-SECO-FAVORITO | temprana | sí | 22 | 11 | 45.5 % | +32.1 % | +0.8 | -10.0 % | 8 | -16.0 % | 11 |  | control |
 | GA-LLUVIA-FAVORITO | temprana |  | 27 | 0 | — | — | — | — | 0 | — | 11 | sin mercado 16 | en curso |
-| GA-CONTROL-SECO-FAVORITO | temprana | sí | 78 | 15 | 40.0 % | -2.7 % | -0.1 | -11.2 % | 25 | +0.4 % | 35 | sin mercado 28 | control |
+| GA-CONTROL-SECO-FAVORITO | temprana | sí | 79 | 18 | 38.9 % | -4.0 % | -0.1 | -11.7 % | 29 | +5.8 % | 33 | sin mercado 28 | control |
 | FU-LLUVIA-MAS25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 
 ## Eventos registrados por día de inicio
@@ -69,12 +69,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | día | total | con precio | con previsión | por deporte |
 |---|---|---|---|---|
 | 2026-12-22 | 328 | 305 | 191 | greyhound_racing_race 115, basketball 83, horse_racing_race 65, football 30, ice_hockey 26, tennis 7, american_football 2 |
-| 2026-12-23 | 294 | 258 | 140 | basketball 104, greyhound_racing_race 88, horse_racing_race 40, football 32, ice_hockey 27, american_football 3 |
+| 2026-12-23 | 295 | 260 | 141 | basketball 104, greyhound_racing_race 89, horse_racing_race 40, football 32, ice_hockey 27, american_football 3 |
 | 2026-12-24 | 20 | 17 | 6 | basketball 11, football 6, american_football 3 |
 | 2026-12-25 | 8 | 8 | 4 | american_football 4, basketball 3, football 1 |
 | 2026-12-26 | 3 | 3 | 1 | basketball 2, american_football 1 |
 
-Eventos con resultado liquidado: 249.
+Eventos con resultado liquidado: 258.
 
 ## Reglas registradas
 
