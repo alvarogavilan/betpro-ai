@@ -1,0 +1,23 @@
+[   0.0] partidos 106 mercados 64383
+[   1.1] [3000, 2985] {'ok api.elections.kalshi.com': 173, '429 api.elections.kalshi.com': 4}
+[   1.7] [6000, 5984] {'ok api.elections.kalshi.com': 308, '429 api.elections.kalshi.com': 6}
+[   2.3] [9000, 8984] {'ok api.elections.kalshi.com': 458, '429 api.elections.kalshi.com': 8}
+[   2.9] [12000, 11980] {'ok api.elections.kalshi.com': 591, '429 api.elections.kalshi.com': 10}
+[   3.5] [15000, 14980] {'ok api.elections.kalshi.com': 724, '429 api.elections.kalshi.com': 10}
+[   4.0] [18000, 17965] {'ok api.elections.kalshi.com': 833, '429 api.elections.kalshi.com': 12}
+[   4.7] [21000, 20963] {'ok api.elections.kalshi.com': 974, '429 api.elections.kalshi.com': 14}
+[   5.1] [24000, 23958] {'ok api.elections.kalshi.com': 1085, '429 api.elections.kalshi.com': 16}
+[   5.7] [27000, 26958] {'ok api.elections.kalshi.com': 1205, '429 api.elections.kalshi.com': 16}
+[   6.3] [30000, 29958] {'ok api.elections.kalshi.com': 1342, '429 api.elections.kalshi.com': 18}
+[   6.7] [33000, 32957] {'ok api.elections.kalshi.com': 1444, '429 api.elections.kalshi.com': 20}
+[   7.3] [36000, 35935] {'ok api.elections.kalshi.com': 1577, '429 api.elections.kalshi.com': 22}
+[   7.9] [39000, 38935] {'ok api.elections.kalshi.com': 1719, '429 api.elections.kalshi.com': 24}
+[   8.6] [42000, 41934] {'ok api.elections.kalshi.com': 1866, '429 api.elections.kalshi.com': 24}
+[   9.2] [45000, 44934] {'ok api.elections.kalshi.com': 1996, '429 api.elections.kalshi.com': 26}
+[   9.8] [48000, 47934] {'ok api.elections.kalshi.com': 2131, '429 api.elections.kalshi.com': 28}
+[  10.0] [51000, 50911] {'ok api.elections.kalshi.com': 2195, '429 api.elections.kalshi.com': 29}
+[  10.7] [54000, 53911] {'ok api.elections.kalshi.com': 2338, '429 api.elections.kalshi.com': 30}
+[  11.4] [57000, 56905] {'ok api.elections.kalshi.com': 2491, '429 api.elections.kalshi.com': 32}
+[  12.0] [60000, 59905] {'ok api.elections.kalshi.com': 2609, '429 api.elections.kalshi.com': 34}
+[  12.2] [63000, 62904] {'ok api.elections.kalshi.com': 2684, '429 api.elections.kalshi.com': 35}
+[  12.3] FIN [64383, 64287] {'ok api.elections.kalshi.com': 2708, '429 api.elections.kalshi.com': 35} completo
