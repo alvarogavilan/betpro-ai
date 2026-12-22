@@ -1490,19 +1490,6 @@
   },
   "fotos": 1
  },
- "B1|2026-12-20|Westerlo|Gent": {
-  "div": "B1",
-  "inicio": "2026-12-20T18:15:00.000Z",
-  "local": "Westerlo",
-  "visitante": "Gent",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500637",
-   "local": "Westerlo",
-   "visitante": "Gent"
-  },
-  "fotos": 2
- },
  "D1|2026-12-19|Augsburg|Paderborn": {
   "div": "D1",
   "inicio": "2026-12-19T14:30:00.000Z",
@@ -1717,14 +1704,6 @@
    "visitante": "Dortmund"
   },
   "fotos": 1
- },
- "D1|2026-12-20|Schalke 04|M'gladbach": {
-  "div": "D1",
-  "inicio": "2026-12-20T18:30:00.000Z",
-  "local": "Schalke 04",
-  "visitante": "M'gladbach",
-  "cand": {},
-  "fotos": 2
  },
  "E0|2026-12-19|Man City|Hull": {
   "div": "E0",
@@ -2242,32 +2221,6 @@
   },
   "fotos": 1
  },
- "P1|2026-12-20|Estrela|Maritimo": {
-  "div": "P1",
-  "inicio": "2026-12-20T18:00:00.000Z",
-  "local": "Estrela",
-  "visitante": "Maritimo",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500677",
-   "local": "Estrela",
-   "visitante": "Marítimo"
-  },
-  "fotos": 2
- },
- "P1|2026-12-20|Santa Clara|Guimaraes": {
-  "div": "P1",
-  "inicio": "2026-12-20T20:30:00.000Z",
-  "local": "Santa Clara",
-  "visitante": "Guimaraes",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500674",
-   "local": "Santa Clara",
-   "visitante": "Guimaraes"
-  },
-  "fotos": 2
- },
  "SP1|2026-12-19|Osasuna|Villarreal": {
   "div": "SP1",
   "inicio": "2026-12-19T17:30:00.000Z",
@@ -2566,19 +2519,6 @@
    "ev": "sm-45500618",
    "local": "Real Sporting de Gijon",
    "visitante": "Leganés"
-  },
-  "fotos": 2
- },
- "SP2|2026-12-20|Castellon|Granada": {
-  "div": "SP2",
-  "inicio": "2026-12-20T20:00:00.000Z",
-  "local": "Castellon",
-  "visitante": "Granada",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45500676",
-   "local": "CD Castellon",
-   "visitante": "Granada"
   },
   "fotos": 2
  },
