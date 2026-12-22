@@ -31,3 +31,10 @@ Se cuentan todas las variantes y las esperadas por azar.
 3. Córners: ritmo de córners previo de cada equipo (football-data y propios de Polymarket) y cuota del favorito frente a la línea.
 4. Grupos: ligas menores, 2.ª divisiones, femenino, juvenil, selecciones, copas, favorito fuerte (≥0,65) en 1.ª parte, igualados.
 5. Contexto (con lo que mueva las 1-3): antes/después de Champions, vuelta de parón, recién ascendidos.
+
+**Añadido (22/12, 22:50 UTC, antes de ver ningún resultado de esta fuente).** Fuente E · DraftKings a través de la API pública de ESPN
+(`/odds/100/propBets`): casa real con apertura y última cuota de córners (total, equipo, hándicap, primero), tarjeta de jugador, goleador,
+total por equipo, 1.ª parte y ambos marcan, desde el verano de 2026. Se apuesta a la última cuota previa (nunca con `lastUpdated` posterior al
+saque) y, aparte, a la de apertura. Fases E: 50/25/25 de los partidos por fecha. Mismas reglas de paso; lo ajustado, solo con partidos
+anteriores (football-data y los propios de ESPN). Kalshi: cortes 50/25/25 por fecha (el 98 % de sus precios previos son de oct-dic 2026).
+F6 (directo, Polymarket): estado por la última operación del 1X2 anterior a T, primera compra real en [T, T+8 min].

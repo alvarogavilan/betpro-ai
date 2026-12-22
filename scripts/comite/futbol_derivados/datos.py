@@ -78,3 +78,60 @@ elif ET == 'espn_props':
                 pid = x['provider']['id']; pb = get(f'{B}/{liga}/events/{i}/competitions/{i}/odds/{pid}/propBets?limit=200')
                 print('  ', ev.get('name'), pid, x['provider'].get('name'), 'claves', sorted(x)[:25], 'props', pb.get('_http'), pb.get('count'), collections.Counter((y.get('type', {}).get('name') or '?')[:40] for y in pb.get('items', []) or []).most_common(30))
                 if pb.get('items'): print('     ej', json.dumps(pb['items'][0])[:700])
+elif ET == 'espn_dk':
+    # cuotas de derivados de DraftKings publicadas por la API de ESPN (apertura y última) + estadística final del partido
+    import concurrent.futures as cf, threading, datetime as dt
+    B = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues'; S = 'https://site.api.espn.com/apis/site/v2/sports/soccer'
+    LIG = ('eng.1 esp.1 ita.1 ger.1 fra.1 uefa.champions uefa.europa uefa.europa.conf eng.2 usa.1 mex.1 ned.1 por.1 esp.2 ita.2 ger.2 fra.2 bel.1 tur.1 sco.1 bra.1 arg.1 fifa.world uefa.nations '
+           'eng.3 eng.4 eng.5 gre.1 den.1 nor.1 swe.1 aut.1 sui.1 aus.1 jpn.1 chn.1 col.1 chi.1 ksa.1 eng.league_cup eng.fa esp.copa_del_rey ita.coppa_italia ger.dfb_pokal fra.coupe_de_france '
+           'conmebol.libertadores conmebol.sudamericana concacaf.leagues.cup eng.w.1 usa.nwsl uefa.wchampions fifa.friendly').split()
+    T0 = time.time(); FIN = T0 + 60 * float(os.environ.get('MINUTOS', '280')); paso = [0.0]; lk = threading.Lock()
+    def g(u):
+        with lk: t = max(time.time(), paso[0]); paso[0] = t + 0.11
+        time.sleep(max(0, t - time.time())); return get(u)
+    hechos = set(); sal = f'{DIR}/espn_dk.jsonl.gz'
+    def juegos(l):
+        out = []; d = dt.date(2026, 6, 1)
+        while d <= dt.date(2026, 12, 21):
+            f = min(d + dt.timedelta(days=13), dt.date(2026, 12, 21)); r = g(f'{S}/{l}/scoreboard?dates={d:%Y%m%d}-{f:%Y%m%d}&limit=300')
+            out += [(l, e['id'], e['date'], e['name']) for e in r.get('events') or [] if e.get('status', {}).get('type', {}).get('completed')]; d = f + dt.timedelta(days=1)
+        return out
+    NO = re.compile('Tackles|Assists|First Goalscorer|Last Goalscorer|2\\+ Goals|3\\+ Goals|Passes|Red Card')
+    def limpia(y):
+        r = {'k': y.get('type', {}).get('name'), 'u': y.get('lastUpdated')}
+        for c in ('athlete', 'team'):
+            if isinstance(y.get(c), dict): r[c[0]] = (re.search(r'/(?:athletes|teams)/(\d+)', y[c].get('$ref', '')) or [None, None])[1]
+        for c in ('current', 'open', 'close'):
+            if isinstance(y.get(c), dict): r[c] = {q: (z.get('decimal') or z.get('value') or z.get('displayValue')) if isinstance(z, dict) else z for q, z in y[c].items()}
+        for c, z in y.items():
+            if c not in ('competition', 'provider', 'type', 'lastUpdated', 'athlete', 'team', 'current', 'open', 'close', '$ref'): r[c] = z
+        return r
+    def uno(e):
+        if time.time() > FIN: return None
+        l, i, f, n = e; od = g(f'{B}/{l}/events/{i}/competitions/{i}/odds?limit=20'); pr = [x for x in od.get('items') or [] if x['provider']['id'] == '100' and x.get('propBets')]
+        if not pr: return {'ev': i, 'l': l, 'sin': 1}
+        ps = []; p = 1
+        while p < 12:
+            r = g(f'{B}/{l}/events/{i}/competitions/{i}/odds/100/propBets?limit=200&page={p}'); ps += [limpia(y) for y in r.get('items') or [] if not NO.search(str(y.get('type', {}).get('name')))]
+            if p >= (r.get('pageCount') or 1): break
+            p += 1
+        x = pr[0]; m = {c: x.get(c) for c in ('spread', 'overUnder', 'overOdds', 'underOdds', 'open', 'close')}
+        for c in ('homeTeamOdds', 'awayTeamOdds', 'drawOdds'): m[c] = {q: z for q, z in (x.get(c) or {}).items() if q in ('moneyLine', 'spreadOdds', 'open', 'close')}
+        s = g(f'{S}/{l}/summary?event={i}'); c = ((s.get('header') or {}).get('competitions') or [{}])[0]
+        res = [dict(id=q.get('id'), lado=q.get('homeAway'), g=q.get('score'), ls=[z.get('displayValue') for z in q.get('linescores') or []]) for q in c.get('competitors') or []]
+        st = {q['team']['id']: {z['name']: z.get('displayValue') for z in q.get('statistics') or []} for q in (s.get('boxscore') or {}).get('teams') or []}
+        ke = [(q.get('type', {}).get('type'), q.get('clock', {}).get('displayValue'), q.get('period', {}).get('number'), (q.get('team') or {}).get('id'), [z.get('athlete', {}).get('id') for z in q.get('participants') or []]) for q in s.get('keyEvents') or [] if re.search('goal|card|penalt', str(q.get('type', {}).get('type')))]
+        al = [z['athlete']['id'] for q in s.get('rosters') or [] for z in q.get('roster') or [] if z.get('starter') or z.get('subbedIn')]
+        ref = [o.get('displayName') for o in (s.get('gameInfo') or {}).get('officials') or []]
+        return dict(ev=i, l=l, f=f, n=n, st=c.get('status', {}).get('type', {}).get('name'), m=m, ps=ps, res=res, stats=st, ke=ke, jug=al, ref=ref[:1])
+    k = n = 0
+    with gzip.open(sal, 'wt') as o, cf.ThreadPoolExecutor(8) as ex:
+        for l in LIG:
+            js = juegos(l); b = 0
+            for r in ex.map(uno, js):
+                if r and not r.get('sin'):
+                    o.write(json.dumps(r, separators=(',', ':')) + '\n'); k += 1; b += 1
+                    if k <= 2: print(json.dumps(r)[:1500])
+            print(l, 'partidos', len(js), 'con derivados', b, round((time.time() - T0) / 60), 'min', flush=True)
+            if time.time() > FIN: break
+    print('total', k, os.path.getsize(sal))
