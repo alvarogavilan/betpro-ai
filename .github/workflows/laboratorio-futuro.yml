@@ -32,7 +32,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
-      ORDEN: ${{ inputs.orden || (github.event_name == 'push' && 'prueba_liquidar') || 'bucle' }}
+      ORDEN: ${{ inputs.orden || (github.event_name == 'push' && 'completa') || 'bucle' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,6 +84,10 @@ jobs:
               [ $ESP -gt 0 ] && sleep $ESP || true
             done
             gh api -X POST repos/${{ github.repository }}/actions/workflows/laboratorio-futuro.yml/dispatches -f ref=main -f "inputs[orden]=bucle" -f "inputs[rama]=${{ inputs.rama || 'main' }}" || true
+          elif [ "$ORDEN" = "completa" ]; then
+            timeout 3000 python3 -I $L una datos 2>&1 | tee datos/log_una.txt; guardar
+            timeout 600 python3 -I $L directo datos 2>&1 | tee datos/log_directo.txt; guardar
+            timeout 900 python3 -I $L prueba_liquidar datos 2>&1 | tail -40
           else
             timeout 3000 python3 -I $L $ORDEN datos 2>&1 | tee datos/log_$ORDEN.txt || echo "falló"
             [ "$ORDEN" = "prueba_liquidar" ] && rm -f datos/log_prueba_liquidar.txt && exit 0
