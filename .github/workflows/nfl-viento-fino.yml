@@ -1,0 +1,43 @@
+name: NFL viento fino — datos (orientación que faltaba, nubes, sol, niebla, visibilidad)
+# Descarga datos para scripts/comite/nfl_viento_fino y los guarda en la rama de datos nfl-viento-fino-datos. Solo datos.
+on:
+  workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'etapas (orient cielo vis)'
+        default: 'orient vis cielo'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-viento-fino
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/nfl_viento_fino
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        run: |
+          mkdir -p d
+          curl -sfL -m 120 -o d/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          for e in ${{ inputs.etapas }}; do
+            timeout 120m python3 -I scripts/comite/nfl_viento_fino/datos.py $e d/games.csv d 2>&1 | tee d/log_$e.txt || true
+          done
+          ls -la d
+      - name: Subir a la rama nfl-viento-fino-datos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin nfl-viento-fino-datos; then git checkout -q -b nfl-viento-fino-datos FETCH_HEAD; else git checkout -q --orphan nfl-viento-fino-datos; fi
+          cp -r ../d/* . && git add -A && git commit -qm "datos nfl viento fino ${{ github.run_id }}" && git push -q origin HEAD:nfl-viento-fino-datos && echo subido
