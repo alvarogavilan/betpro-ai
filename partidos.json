@@ -2565,45 +2565,6 @@
   },
   "fotos": 2
  },
- "E0|2026-12-21|Chelsea|Aston Villa": {
-  "div": "E0",
-  "inicio": "2026-12-21T20:00:00.000Z",
-  "local": "Chelsea",
-  "visitante": "Aston Villa",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45485915",
-   "local": "Chelsea",
-   "visitante": "Aston Villa"
-  },
-  "fotos": 1
- },
- "P1|2026-12-21|Famalicao|Porto": {
-  "div": "P1",
-  "inicio": "2026-12-21T20:45:00.000Z",
-  "local": "Famalicao",
-  "visitante": "Porto",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45501929",
-   "local": "Famalicao",
-   "visitante": "Porto"
-  },
-  "fotos": 1
- },
- "SP1|2026-12-21|Ath Bilbao|Betis": {
-  "div": "SP1",
-  "inicio": "2026-12-21T20:00:00.000Z",
-  "local": "Ath Bilbao",
-  "visitante": "Betis",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45487620",
-   "local": "Athletic Bilbao",
-   "visitante": "Real Betis"
-  },
-  "fotos": 1
- },
  "E2|2026-12-22|Mansfield|Leyton Orient": {
   "div": "E2",
   "inicio": "2026-12-22T19:45:00.000Z",
