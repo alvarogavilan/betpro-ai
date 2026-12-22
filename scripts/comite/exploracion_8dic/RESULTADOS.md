@@ -1032,3 +1032,11 @@ Caballos: ya probado (no se repite).
 ningún deporte de este bloque hay precio histórico suficiente para demostrar que el mercado no los descuenta. La regla de dinero
 sigue siendo solo el viento NFL. Mercados de Bet365 equivalentes: Fórmula 1 «Ganador de la carrera»; Críquet «Ganador del
 partido» y, en Test, «Resultado del partido – Empate»; Ciclismo «Ganador de etapa».
+
+## Viento NFL: sencillas frente a dobles (22/12/2026, scripts/comite/nfl/dobles_viento.py)
+1.328 picks 2006-2026 (viento medido ≥10 mph, línea de cierre), dobles = todas las parejas del mismo día, mismo dinero total por día.
+- Sencillas a 1,87: +3,3 % (bache 36 importes). Sencillas a 1,95 netos: +7,7 % (bache 27). Dobles a 1,87: +4,2 % (bache 70).
+- Por periodos, dobles a 1,87: 2006-15 −3,3 %; 2016-20 +10,7 %; 2021-26 +15,5 %. Las parejas aciertan lo que daría la independencia (30,5 % frente a 30,6 %).
+- Sencillas completas a 1,95 más un 25 % extra en dobles: beneficio +102 → +114 importes, bache 27 → 40; el crecimiento de la banca apenas cambia.
+- Decisión: la base son las sencillas en Betfair; las dobles van como extra opcional del 25 % (radar-betfair/src/dobles-viento.mjs).
+- Ojo: 1,95 netos en Betfair es un supuesto, no un histórico de precios reales de Betfair.
