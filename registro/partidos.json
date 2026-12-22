@@ -2560,9 +2560,9 @@
 "neutral":true,
 "ciudad":"Bayamon",
 "estado":null,
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":28.0,
+"as_":9.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
