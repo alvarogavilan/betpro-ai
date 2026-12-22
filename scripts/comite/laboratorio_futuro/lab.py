@@ -25,7 +25,9 @@ SM = 'https://api.smarkets.com/v3'
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
 TIPOS = ['football_match', 'american_football_match', 'rugby_union_match', 'rugby_league_match', 'tennis_match',
          'basketball_match', 'ice_hockey_match', 'baseball_match']
-HORAS = 48
+HORAS = 80            # deportes: fotos desde −72 h
+CARRERAS = ['horse_racing_race', 'greyhound_racing_race']
+HORAS_CARRERAS = 30   # carreras: los precios tempranos salen la víspera
 # Mercados principales (se guarda su precio) y de marcador (solo su liquidación, para saber el resultado)
 PRINC = {'WINNER_3_WAY': 'g3', 'WINNER_2_WAY': 'g2', 'WINNER_DNB': 'g2', 'OVER_UNDER': 'tot', 'GAMES_OVER_UNDER': 'tot',
          'REGULAR_TIME_OVER_UNDER': 'tot', 'FIRST_HALF_OVER_UNDER': 'tot1p', 'HANDICAP': 'hc', 'ASIAN_HANDICAP': 'hc',
@@ -107,7 +109,7 @@ TECHO = ['superdome', 'ford field', 'lucas oil', 'mercedes benz stadium', 'state
          'es con field', 'paypay', 'indoor', 'ford center']
 # En deportes de pabellón cualquier «arena/hall/centre…» es cubierta; en los de estadio solo los techos conocidos de arriba
 GENERICO = ['arena', 'hall', 'pavilion', 'gymnasium', 'palace', 'center', 'centre', 'forum', 'garden', 'coliseum', 'halle', 'hala', 'sporthalle']
-EXTERIOR = {'football_match', 'american_football_match', 'rugby_union_match', 'rugby_league_match', 'baseball_match'}
+EXTERIOR = {'football_match', 'american_football_match', 'rugby_union_match', 'rugby_league_match', 'baseball_match', 'horse_racing_race', 'greyhound_racing_race'}
 
 def cubierta(ev, sede):
     """True/False/None (desconocido). Tenis: lista del repo por torneo; resto: palabras clave."""
@@ -154,7 +156,7 @@ def km(a, b):
 
 GENERICAS = {'stadium', 'stadion', 'stadio', 'estadio', 'estadi', 'stade', 'arena', 'park', 'field', 'ground', 'the', 'de', 'del', 'do', 'da', 'di', 'du',
              'la', 'le', 'el', 'municipal', 'football', 'sports', 'sport', 'complex', 'club', 'fc', 'of', 'and', 'u21', 'u23', 'b', 'ii'}
-ESTADIO = re.compile(r'stadium|stadion|stadio|estadio|estadi|stade|arena|park|ground|field|road|lane|bowl|oval|velodrome|dome|coliseum|colosseum', re.I)
+ESTADIO = re.compile(r'racecourse|racetrack|race course|raceway|downs|hippodrome|hipodromo|hippodrom|greyhound|stadium|stadion|stadio|estadio|estadi|stade|arena|park|ground|field|road|lane|bowl|oval|velodrome|dome|coliseum|colosseum', re.I)
 ISO3 = {'TUR': 'TR', 'CHN': 'CN', 'SVK': 'SK', 'PRT': 'PT', 'AUT': 'AT', 'NLD': 'NL', 'POL': 'PL', 'SWE': 'SE', 'DNK': 'DK', 'IRL': 'IE', 'MEX': 'MX',
         'CHL': 'CL', 'ZAF': 'ZA', 'KOR': 'KR', 'PRY': 'PY', 'URY': 'UY', 'GTM': 'GT', 'HND': 'HN', 'SLV': 'SV', 'JAM': 'JM', 'HRV': 'HR', 'SRB': 'RS',
         'SVN': 'SI', 'BIH': 'BA', 'MNE': 'ME', 'MKD': 'MK', 'UKR': 'UA', 'BLR': 'BY', 'EST': 'EE', 'ARM': 'AM', 'KAZ': 'KZ', 'ISR': 'IL', 'TUN': 'TN',
@@ -184,7 +186,7 @@ def wiki_coords(nombre, ciudad='', equipo=False, pais=None):
     """Coordenadas del artículo de Wikipedia (inglés) que mejor encaja con el nombre del estadio (o, con equipo=True, el
     estadio del equipo local), o None. Exige que casi todas las palabras distintivas del nombre estén en el título."""
     if not nombre: return None
-    q = (nombre + ' stadium') if equipo else nombre + (' ' + ciudad if ciudad else '')
+    q = (nombre if re.search(r'racecourse|greyhound', nombre) else nombre + ' stadium') if equipo else nombre + (' ' + ciudad if ciudad else '')
     j = WIKI.get('https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5&prop=coordinates&coprop=country&gsrsearch='
                  + urllib.parse.quote(q))
     if j is None: return 'error'
@@ -242,8 +244,18 @@ def resolver_sede(ev, SEDES):
         if t: return {'nombre': v.get('name'), 'lat': t[0], 'lon': t[1], 'cubierta': t[2], 'fuente': 'repo:sedes_tenis', 'v': VS, 'intentos': 1}
     clave = f"{v.get('name') or ''}|{v.get('city') or ''}|{v.get('country_code') or ''}"
     loc = equipos({'nombre': ev.get('name')})[0] or ''
-    if not v.get('name') and not v.get('city'): clave = f"equipo|{loc}|{v.get('country_code') or ''}"
     P2 = pais2(v.get('country_code'), ev.get('full_slug'))
+    if dep in CARRERAS:   # hipódromo/canódromo: de la ruta («/sport/horse-racing/sonoda-jpn/…»); sin sufijo de país = Reino Unido
+        partes = str(ev.get('full_slug') or '').strip('/').split('/')
+        curso = partes[2] if len(partes) > 2 else ''
+        m = re.match(r'^(.*?)-([a-z]{2,3})$', curso)
+        SUF = {'ire': 'IE', 'saf': 'ZA', 'fr': 'FR', 'fra': 'FR', 'aus': 'AU', 'usa': 'US', 'us': 'US', 'jpn': 'JP', 'nz': 'NZ', 'nzl': 'NZ', 'chi': 'CL',
+               'arg': 'AR', 'bra': 'BR', 'uae': 'AE', 'swe': 'SE', 'ger': 'DE', 'ita': 'IT', 'hk': 'HK', 'sin': 'SG', 'can': 'CA', 'ind': 'IN', 'kor': 'KR'}
+        if m and m.group(2) in SUF: curso, P2 = m.group(1), SUF[m.group(2)]
+        elif not P2: P2 = 'GB'
+        loc = curso.replace('-', ' ')
+        if not v.get('name') and not v.get('city'): clave = f"curso|{curso}|{P2}"
+    elif not v.get('name') and not v.get('city'): clave = f"equipo|{loc}|{v.get('country_code') or ''}"
     previo = SEDES.get(clave)
     if previo and previo.get('v') == VS and (previo.get('lat') is not None or previo['intentos'] >= 3): s = dict(previo)
     else:
@@ -269,7 +281,8 @@ def resolver_sede(ev, SEDES):
             if not g and busca and loc:
                 g = ciudad_equipo(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I), P2)
             if not g and busca and loc:
-                g = wiki_coords(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip(), equipo=True, pais=P2)
+                q = (loc + (' racecourse' if dep == 'horse_racing_race' else ' greyhound stadium')) if dep in CARRERAS else re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip()
+                g = wiki_coords(q, equipo=True, pais=P2)
                 fallo = fallo or g == 'error'; g = None if g == 'error' else g
             if g: s.update(lat=g[0], lon=g[1], fuente=g[2])
         if s.get('lat') is None and not fallo: s['intentos'] = max(s['intentos'], 2)   # sin error de red: un reintento más y se deja
@@ -279,13 +292,13 @@ def resolver_sede(ev, SEDES):
 
 # ------------------------------------------------------------------ tiempo (Open-Meteo)
 VARS = 'wind_speed_10m,wind_gusts_10m,precipitation,rain,snowfall,temperature_2m,relative_humidity_2m'
-def previsiones(puntos):
+def previsiones(puntos, T=None):
     """puntos: {(lat,lon): [inicio_iso,...]} → {(lat,lon,inicio): {...}}; una petición por cada 40 sedes."""
     out = {}
     ks = list(puntos)
     for g in trozos(ks, 40):
         u = ('https://api.open-meteo.com/v1/forecast?latitude=' + ','.join(str(k[0]) for k in g) + '&longitude=' + ','.join(str(k[1]) for k in g)
-             + f'&hourly={VARS}&wind_speed_unit=kmh&timezone=GMT&forecast_days=4&past_days=1')
+             + f'&hourly={VARS}&wind_speed_unit=kmh&timezone=GMT&forecast_days=5&past_days=3')
         j = GEN.get(u)
         if j is None: continue
         if isinstance(j, dict): j = [j]
@@ -304,13 +317,22 @@ def previsiones(puntos):
                     'viento_kmh': round(sum(ws) / len(ws), 1), 'viento_mph': round(sum(ws) / len(ws) / 1.609344, 1),
                     'racha_kmh': max(gu) if gu else None, 'lluvia_mm': round(sum(pr), 1), 'nieve_cm': round(sum(sn), 2),
                     'temp_c': round(sum(te) / len(te), 1) if te else None, 'humedad': round(sum(hu) / len(hu)) if hu else None}
+                # lluvia ANTES del inicio (estado del terreno) y la que falta por caer desde la foto hasta el inicio
+                def suma(a, b):
+                    jj = [idx.get((t0 + dt.timedelta(hours=x)).strftime('%Y-%m-%dT%H')) for x in range(a, b)]
+                    vv = [h['precipitation'][i] for i in jj if i is not None and h['precipitation'][i] is not None]
+                    return round(sum(vv), 1) if len(vv) >= 0.8 * (b - a) else None
+                out[(k[0], k[1], ini)].update(lluvia_previa_24h=suma(-24, 0), lluvia_previa_72h=suma(-72, 0))
+                if T is not None:
+                    hf = int((t0 - T).total_seconds() // 3600)
+                    out[(k[0], k[1], ini)]['lluvia_pendiente_mm'] = suma(-hf, 0) if hf > 0 else 0.0
     return out
 
 # ------------------------------------------------------------------ Smarkets
-def eventos(t0, t1):
+def eventos(t0, t1, tipos=TIPOS, estado='upcoming'):
     evs = []
-    for tipo in TIPOS:
-        ruta = f'/events/?state=upcoming&type={tipo}&start_datetime_min={iso(t0)}&start_datetime_max={iso(t1)}&sort=start_datetime,id&limit=50'
+    for tipo in tipos:
+        ruta = f'/events/?state={estado}&type={tipo}&start_datetime_min={iso(t0)}&start_datetime_max={iso(t1)}&sort=start_datetime,id&limit=50'
         url = ruta
         for _ in range(60):
             j = SMK.get(SM + url)
@@ -336,7 +358,11 @@ def mercados_de(ids):
         for m in ms:
             mt = m.get('market_type') or {}; t = mt.get('name')
             d = out.setdefault(str(m['event_id']), {'p': [], 'm': []})
+            nm = str(m.get('name') or '').strip().lower()
             if t in PRINC: d['p'].append({'id': m['id'], 'tipo': PRINC[t], 'mt': t, 'param': mt.get('param'), 'n': m.get('name')})
+            elif nm == 'to win': d['p'].append({'id': m['id'], 'tipo': 'win', 'mt': t, 'param': None, 'n': m.get('name')})
+            elif nm.startswith('to place'):
+                d['p'].append({'id': m['id'], 'tipo': 'place', 'mt': t, 'param': (re.findall(r'\d+', nm) or [None])[0], 'n': m.get('name')})
             elif t in MARCADOR: d['m'].append({'id': m['id'], 'tipo': MARCADOR[t]})
     return out
 
@@ -373,7 +399,9 @@ def libro(q):
             'lay': cuota(bi[0]['price']) if bi else None}
 
 # ------------------------------------------------------------------ tramos de foto
-def tramo(faltan_h):
+def tramo(faltan_h, carrera=False):
+    if not carrera and 60 <= faltan_h <= 84: return 'T72'
+    if not carrera and 40 <= faltan_h <= 56: return 'T48'
     if 18 <= faltan_h <= 30: return 'T24'
     if 3 <= faltan_h <= 9: return 'T6'
     if 0 < faltan_h <= 2: return 'T1'
@@ -439,14 +467,56 @@ def marcador_espn(e):
     return None
 
 # ------------------------------------------------------------------ una vuelta
+def asegurar_mercados(claves, E):
+    falta = [k for k in claves if 'mk' not in E[k]]
+    if not falta: return
+    md = mercados_de(falta)
+    mids = [m['id'] for k in falta for m in md.get(k, {}).get('p', [])]
+    cs = contratos_de(mids)
+    for k in falta:
+        d = md.get(k, {'p': [], 'm': []})
+        for m in d['p']:
+            m['c'] = [{'id': c['id'], 'n': c.get('name'), 't': tipo_contrato(m, c)} for c in cs.get(str(m['id']), [])]
+        E[k]['mk'] = d
+
+def merc_foto(x, Q, tipos=None):
+    merc = []
+    for m in x.get('mk', {}).get('p', []):
+        if tipos and m['tipo'] not in tipos: continue
+        cc = []
+        for c in m.get('c', []):
+            b = libro(Q.get(str(c['id'])))
+            if b['back'] or b['lay']:
+                cc.append({'id': c['id'], 't': c['t'], **b, **({'n': c['n']} if m['tipo'] in ('hc', 'hc1p', 'g2', 'g3', 'win', 'place') else {})})
+        if cc: merc.append({'id': m['id'], 'tipo': m['tipo'], 'param': m['param'], 'c': cc})
+    return merc
+
+def hacer_fotos(toca, E, T):
+    """toca: [(evento, tramo)] → filas de foto (precio + sede + previsión de esa misma foto)."""
+    asegurar_mercados([str(e['id']) for e, _ in toca], E)
+    Q = cotizaciones([m['id'] for e, _ in toca for m in E[str(e['id'])].get('mk', {}).get('p', [])])
+    puntos = collections.defaultdict(list)
+    for e, _ in toca:
+        s = E[str(e['id'])].get('sede')
+        if s and s.get('lat') is not None and s.get('cubierta') is not True: puntos[(s['lat'], s['lon'])].append(e['start_datetime'])
+    W = previsiones(puntos, T)
+    filas = []
+    for e, tr in toca:
+        k = str(e['id']); x = E[k]; s = x.get('sede') or {}
+        filas.append({'t': iso(T), 'ev': k, 'dep': e['type'], 'nombre': e['name'], 'inicio': e['start_datetime'], 'comp': e.get('full_slug'),
+                      'faltan_h': round((pt(e['start_datetime']) - T).total_seconds() / 3600, 2), 'tramo': tr,
+                      'sede': {kk: s.get(kk) for kk in ('nombre', 'lat', 'lon', 'cubierta', 'fuente')} if s else None,
+                      'tiempo': W.get((s.get('lat'), s.get('lon'), e['start_datetime'])) if s else None, 'merc': merc_foto(x, Q)})
+    return filas
+
 def vuelta(D, prueba=False):
     T = ahora(); t0 = time.time()
     EST = leer_json(os.path.join(D, 'estado.json.gz'), {'ev': {}})
     SEDES = leer_json(os.path.join(D, 'sedes.json'), {})
     E = EST['ev']
-    evs = eventos(T, T + dt.timedelta(hours=HORAS))
+    evs = eventos(T, T + dt.timedelta(hours=HORAS)) + eventos(T, T + dt.timedelta(hours=HORAS_CARRERAS), CARRERAS)
     por_dep = collections.Counter(e['type'] for e in evs)
-    print(f'[{iso(T)}] eventos 48 h: {len(evs)} {dict(por_dep)} · peticiones {SMK.n}', flush=True)
+    print(f'[{iso(T)}] eventos (deportes {HORAS} h, carreras {HORAS_CARRERAS} h): {len(evs)} {dict(por_dep)} · peticiones {SMK.n}', flush=True)
     nuevos = 0
     for e in evs:
         k = str(e['id'])
@@ -460,59 +530,23 @@ def vuelta(D, prueba=False):
     for e in evs:
         x = E[str(e['id'])]
         fh = (pt(e['start_datetime']) - T).total_seconds() / 3600
-        tr = tramo(fh)
+        tr = tramo(fh, e['type'] in CARRERAS)
         if not x['tramos']: toca.append((e, 'ap' if tr is None else tr))
         elif tr == 'T1' or (tr and tr not in x['tramos']): toca.append((e, tr))
     if prueba: toca = toca[:60]
     print(f'nuevos {nuevos} · fotos esta vuelta {len(toca)}', flush=True)
-    # mercados y contratos (caché en el estado)
-    falta = [str(e['id']) for e, _ in toca if 'mk' not in E[str(e['id'])]]
-    if falta:
-        md = mercados_de(falta)
-        mids = [m['id'] for k in falta for m in md.get(k, {}).get('p', [])]
-        cs = contratos_de(mids)
-        for k in falta:
-            d = md.get(k, {'p': [], 'm': []})
-            for m in d['p']:
-                m['c'] = [{'id': c['id'], 'n': c.get('name'), 't': tipo_contrato(m, c)} for c in cs.get(str(m['id']), [])]
-            E[k]['mk'] = d
-    print(f'mercados listos · peticiones {SMK.n} {dict(SMK.http)} · {round(time.time() - t0)} s', flush=True)
-    # cotizaciones
-    mids = [m['id'] for e, _ in toca for m in E[str(e['id'])].get('mk', {}).get('p', [])]
-    Q = cotizaciones(mids)
-    # sedes (de todos los eventos al aire libre, no solo de los que se fotografían ahora) y tiempo
-    sedes, puntos = {}, collections.defaultdict(list)
+    # sedes (de todos los eventos al aire libre, no solo de los que se fotografían ahora)
     for e in evs:
         k = str(e['id'])
         s = E[k].get('sede')
         if (s is None or s.get('lat') is None or s.get('v') != VS) and (e['type'] in EXTERIOR or e['type'] == 'tennis_match' or any(e is z for z, _ in toca)):
-            s = resolver_sede(e, SEDES); E[k]['sede'] = s
+            E[k]['sede'] = resolver_sede(e, SEDES)
     cob = collections.Counter((e['type'], (E[str(e['id'])].get('sede') or {}).get('lat') is not None) for e in evs if e['type'] in EXTERIOR or e['type'] == 'tennis_match')
-    print('sedes con coordenadas (deportes al aire libre): ' + ', '.join(f"{t.replace('_match', '')} {cob[(t, True)]}/{cob[(t, True)] + cob[(t, False)]}"
+    print('sedes con coordenadas (al aire libre): ' + ', '.join(f"{t.replace('_match', '').replace('_race', '')} {cob[(t, True)]}/{cob[(t, True)] + cob[(t, False)]}"
                                                                for t in sorted({t for t, _ in cob})) + f' · wiki {WIKI.n} {dict(WIKI.http)}', flush=True)
-    for e, _ in toca:
-        k = str(e['id'])
-        s = E[k].get('sede')
-        sedes[k] = s
-        if s and s.get('lat') is not None and s.get('cubierta') is not True:
-            puntos[(s['lat'], s['lon'])].append(e['start_datetime'])
-    W = previsiones(puntos)
-    filas = []
+    filas = hacer_fotos(toca, E, T)
     for e, tr in toca:
-        k = str(e['id']); x = E[k]; s = sedes.get(k) or {}
-        merc = []
-        for m in x.get('mk', {}).get('p', []):
-            cc = []
-            for c in m.get('c', []):
-                b = libro(Q.get(str(c['id'])))
-                if b['back'] or b['lay']:
-                    cc.append({'id': c['id'], 't': c['t'], **b, **({'n': c['n']} if m['tipo'] in ('hc', 'hc1p', 'g2', 'g3') else {})})
-            if cc: merc.append({'id': m['id'], 'tipo': m['tipo'], 'param': m['param'], 'c': cc})
-        w = W.get((s.get('lat'), s.get('lon'), e['start_datetime'])) if s else None
-        fila = {'t': iso(T), 'ev': k, 'dep': e['type'], 'nombre': e['name'], 'inicio': e['start_datetime'], 'comp': e.get('full_slug'),
-                'faltan_h': round((pt(e['start_datetime']) - T).total_seconds() / 3600, 2), 'tramo': tr,
-                'sede': {kk: s.get(kk) for kk in ('nombre', 'lat', 'lon', 'cubierta', 'fuente')} if s else None, 'tiempo': w, 'merc': merc}
-        filas.append(fila)
+        x = E[str(e['id'])]
         if tr not in x['tramos']: x['tramos'].append(tr)
     anexar(os.path.join(D, 'fotos', T.strftime('%Y-%m-%d') + '.jsonl.gz'), filas)
     con_t = sum(1 for f in filas if f['tiempo']); con_p = sum(1 for f in filas if f['merc'])
@@ -526,10 +560,48 @@ def vuelta(D, prueba=False):
     EST['ultima'] = iso(T)
     escribir_json(os.path.join(D, 'estado.json.gz'), EST)
     escribir_json(os.path.join(D, 'sedes.json'), SEDES)
-    resumen_vuelta = {'t': iso(T), 'eventos_48h': len(evs), 'por_deporte': dict(por_dep), 'fotos': len(filas), 'con_precio': con_p, 'con_prevision': con_t,
+    resumen_vuelta = {'t': iso(T), 'eventos': len(evs), 'por_deporte': dict(por_dep), 'fotos': len(filas), 'con_precio': con_p, 'con_prevision': con_t,
                       'peticiones_smarkets': SMK.n, 'http_smarkets': dict(SMK.http), 'segundos': round(time.time() - t0)}
     anexar(os.path.join(D, 'vueltas.jsonl.gz'), [resumen_vuelta])
     informe(D)
+
+# ------------------------------------------------------------------ directo (cada 10-15 min entre vueltas)
+DIRECTO = ['football_match', 'american_football_match', 'rugby_union_match', 'rugby_league_match', 'tennis_match', 'baseball_match']
+def directo(D):
+    """Fotos EN DIRECTO (total y ganador) de los partidos al aire libre con sede conocida + tiempo OBSERVADO ahora (Open-Meteo
+    «current»), y foto de cierre (≤ 25 min) de las carreras. Solo lee el estado; no lo escribe."""
+    T = ahora(); t0 = time.time()
+    E = leer_json(os.path.join(D, 'estado.json.gz'), {'ev': {}})['ev']
+    vivos = [e for e in eventos(T - dt.timedelta(hours=5), T, DIRECTO, estado='live')
+             if str(e['id']) in E and 'mk' in E[str(e['id'])] and (E[str(e['id'])].get('sede') or {}).get('lat') is not None
+             and (E[str(e['id'])].get('sede') or {}).get('cubierta') is False]
+    filas = []
+    if vivos:
+        Q = cotizaciones([m['id'] for e in vivos for m in E[str(e['id'])]['mk']['p'] if m['tipo'] in ('tot', 'g2', 'g3')])
+        pts = sorted({(E[str(e['id'])]['sede']['lat'], E[str(e['id'])]['sede']['lon']) for e in vivos})
+        ahora_w = {}
+        for g in trozos(pts, 40):
+            j = GEN.get('https://api.open-meteo.com/v1/forecast?latitude=' + ','.join(str(p[0]) for p in g) + '&longitude=' + ','.join(str(p[1]) for p in g)
+                        + '&current=wind_speed_10m,wind_gusts_10m,precipitation,rain,snowfall,temperature_2m&wind_speed_unit=kmh&timezone=GMT')
+            if j is None: continue
+            for p, r in zip(g, j if isinstance(j, list) else [j]):
+                c = (r or {}).get('current') or {}
+                if c: ahora_w[p] = {'viento_actual_kmh': c.get('wind_speed_10m'), 'racha_actual_kmh': c.get('wind_gusts_10m'), 'lluvia_actual_mm': c.get('precipitation'),
+                                    'nieve_actual_cm': c.get('snowfall'), 'temp_actual_c': c.get('temperature_2m'), 'hora_obs': c.get('time')}
+        for e in vivos:
+            x = E[str(e['id'])]; s = x['sede']
+            filas.append({'t': iso(T), 'ev': str(e['id']), 'dep': e['type'], 'nombre': e['name'], 'inicio': e['start_datetime'], 'comp': e.get('full_slug'),
+                          'min': round((T - pt(e['start_datetime'])).total_seconds() / 60), 'tiempo_actual': ahora_w.get((s['lat'], s['lon'])),
+                          'merc': merc_foto(x, Q, ('tot', 'g2', 'g3'))})
+        anexar(os.path.join(D, 'directo', T.strftime('%Y-%m-%d') + '.jsonl.gz'), filas)
+    # carreras: foto de cierre (salen en ≤ 25 min)
+    cerca = [e for e in eventos(T, T + dt.timedelta(minutes=25), CARRERAS)]
+    for e in cerca:
+        E.setdefault(str(e['id']), {'nombre': e['name'], 'dep': e['type'], 'inicio': e['start_datetime'], 'comp': e.get('full_slug'), 'tramos': []})
+    fc = hacer_fotos([(e, 'T0') for e in cerca], E, T) if cerca else []
+    anexar(os.path.join(D, 'fotos', T.strftime('%Y-%m-%d') + '.jsonl.gz'), fc)
+    print(f'[{iso(T)}] directo: {len(filas)} partidos en juego al aire libre ({sum(1 for f in filas if f["tiempo_actual"])} con tiempo actual) · '
+          f'cierre de carreras {len(fc)} · Smarkets {SMK.n} pet. {dict(SMK.http)} · {round(time.time() - t0)} s', flush=True)
 
 OUT = {'WINNER': 'g', 'WON': 'g', 'LOSER': 'p', 'LOST': 'p', 'VOID': 'n', 'HALF_WIN': 'mg', 'HALF_WON': 'mg', 'HALF_WINNER': 'mg', 'HALF_LOSE': 'mp', 'HALF_LOST': 'mp', 'HALF_LOSER': 'mp'}
 def liquidar(D, E, T):
@@ -606,7 +678,7 @@ def elegir(foto, h):
         c = next((c for c in m['c'] if es_lado_total(c, h['lado'])), None)
         return (c, m) if c and c.get('back') else (None, 'sin precio')
     if mk.startswith('ganador'):
-        m = next((m for m in merc if m['tipo'] == 'g3'), None) if 'empate' in mk else (next((m for m in merc if m['tipo'] == 'g2'), None) or next((m for m in merc if m['tipo'] == 'g3'), None))
+        m = next((m for m in merc if m['tipo'] == 'g3'), None) if 'empate' in mk else next((m for t in ('g2', 'g3', 'win') for m in merc if m['tipo'] == t), None)
         if not m: return None, 'sin mercado'
         if 'empate' in mk:
             c = next((c for c in m['c'] if c['t'] == 'DRAW'), None)
@@ -615,7 +687,7 @@ def elegir(foto, h):
         if len(dos) < 2: return None, 'sin precio'
         ref = lambda c: c.get('back') or c.get('lay')
         dos.sort(key=ref)
-        c = dos[0] if h['lado'] == 'favorito' else dos[-1]
+        c = dos[0] if h['lado'] == 'favorito' else dos[1] if h['lado'] == 'segundo' else dos[-1]
         return (c, m) if c.get('back') else (None, 'sin precio')
     if mk.startswith('handicap'):
         ms = [m for m in merc if m['tipo'] == 'hc' and m.get('param') not in (None, 0, 0.0, '0', '0.0')]
@@ -672,14 +744,43 @@ def informe(D):
         if any(f.get('tiempo') for f in fs): cob_t[d] += 1
         if any(f.get('merc') for f in fs): cob_p[d] += 1
     filas_h = []
+    vivo = collections.defaultdict(list)
+    if os.path.isdir(os.path.join(D, 'directo')):
+        for f in sorted(os.listdir(os.path.join(D, 'directo'))):
+            for x in leer_jsonl(os.path.join(D, 'directo', f)): vivo[x['ev']].append(x)
+    VENT = {'T72': (60, 84), 'T48': (40, 56), 'temprana': (1, 1000)}
     for h in H.get('hipotesis', []):
         reg = pt(h['registrada'])
         out = {'ant': [], 'cie': []}; senales = 0; sin = collections.Counter(); clv = []; pend = 0; detalle = []
-        for ev, fs in fotos.items():
+        lo, hi = VENT.get(h.get('foto'), (3, 30))
+        if h.get('foto') == 'directo':
+            for ev, vs in vivo.items():
+                f0 = vs[0]
+                if f0['dep'] not in h['deportes'] or pt(f0['inicio']) <= reg or not liga_ok(h, f0): continue
+                pre = next((f.get('tiempo') for f in sorted(fotos.get(ev, []), key=lambda x: x['t'], reverse=True) if f.get('tiempo')), None)
+                if not pre: continue
+                for v in sorted(vs, key=lambda x: x['t']):
+                    a = v.get('tiempo_actual') or {}
+                    if a.get('viento_actual_kmh') is None: continue
+                    w = {**a, 'min': v['min'], 'viento_pre_kmh': pre.get('viento_kmh'), 'lluvia_pre_mm': pre.get('lluvia_mm'),
+                         'd_viento_kmh': round(a['viento_actual_kmh'] - pre['viento_kmh'], 1) if pre.get('viento_kmh') is not None else None}
+                    if not cumple(h['si'], w): continue
+                    senales += 1
+                    c, m = elegir(v, h)
+                    if c is None: sin[m] += 1; break
+                    r = res.get(ev)
+                    if not r: pend += 1; break
+                    o = r['res'].get(str(c['id'])); g = ganancia(o, c['back'])
+                    if g is None: sin['sin liquidar'] += 1; break
+                    out['ant'].append(g)
+                    detalle.append({'ev': ev, 'nombre': f0['nombre'], 'min': v['min'], 'sel': c.get('n') or c['t'], 'mercado': f"{m['tipo']} {m.get('param')}",
+                                    'cuota': c['back'], 'res': o, 'g': round(g, 3), 'tiempo': w})
+                    break   # una apuesta por partido: la primera foto en la que se cumple
+        for ev, fs in (fotos.items() if h.get('foto') != 'directo' else []):
             f0 = fs[0]
             if f0['dep'] not in h['deportes'] or pt(f0['inicio']) <= reg or not liga_ok(h, f0): continue
             fs = sorted(fs, key=lambda x: x['t'])
-            dec = next((f for f in fs if 3 <= f['faltan_h'] <= 30 and f.get('tiempo')), None)
+            dec = next((f for f in fs if lo <= f['faltan_h'] <= hi and f.get('tiempo')), None)
             cie = next((f for f in reversed(fs) if 0 <= f['faltan_h'] <= 2.5), None)
             for var, foto in (('ant', dec), ('cie', cie)):
                 if not foto: continue
@@ -715,7 +816,7 @@ def informe(D):
         st['clv'] = round(100 * sum(clv) / len(clv), 2) if clv else None
         st['n_clv'] = len(clv)
         pasa = st['n'] >= regla['n_min'] and st.get('roi', -1) > regla['roi_min'] and (st.get('z') or 0) > regla['z_min'] and not h.get('control')
-        filas_h.append({'id': h['id'], 'control': bool(h.get('control')), 'deportes': h['deportes'], 'mercado': h['mercado'], 'lado': h['lado'],
+        filas_h.append({'id': h['id'], 'foto': h.get('foto', 'T24/T6'), 'control': bool(h.get('control')), 'deportes': h['deportes'], 'mercado': h['mercado'], 'lado': h['lado'],
                         'senales': senales, 'pendientes': pend, 'sin_apuesta': dict(sin), 'anticipada': st, 'cierre': sc, 'pasa': pasa,
                         'clv_apoya': (st.get('clv') or 0) > 0, 'ultimas': detalle[-15:]})
     J = {'t': iso(ahora()), 'regla': regla, 'eventos_por_dia': {d: dict(c) for d, c in sorted(cob.items())},
@@ -741,7 +842,7 @@ def informe_md(J, H):
     L = ['# Laboratorio en papel hacia delante', '',
          f"Actualizado: {J['t']} · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.",
          f"Regla de paso a dinero: n ≥ {J['regla']['n_min']}, ROI > {J['regla']['roi_min']} % y z > {J['regla']['z_min']} (CLV positivo como apoyo). "
-         'Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = foto de 3-30 h antes (precio y previsión de esa foto); '
+         'Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; '
          '«cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.', '']
     pasan = [x for x in J['hipotesis'] if x['pasa']]
     if pasan:
@@ -753,12 +854,12 @@ def informe_md(J, H):
         L.append('')
     else:
         L += ['**Ninguna hipótesis pasa todavía la regla de paso a dinero.**', '']
-    L += ['## Hipótesis', '', '| id | control | señales | n | acierto | ROI | z | CLV | n cierre | ROI cierre | pendientes | sin apuesta | estado |',
-          '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    L += ['## Hipótesis', '', '| id | foto | control | señales | n | acierto | ROI | z | CLV | n cierre | ROI cierre | pendientes | sin apuesta | estado |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in J['hipotesis']:
         a, c = x['anticipada'], x['cierre']
         est = '🟢 PASA' if x['pasa'] else ('control' if x['control'] else ('en curso' if a.get('n', 0) < J['regla']['n_min'] else 'no pasa'))
-        L.append(f"| {x['id']} | {'sí' if x['control'] else ''} | {x['senales']} | {a.get('n', 0)} | {'—' if a.get('acierto') is None else str(a['acierto']) + ' %'} | {fmt(a.get('roi'), ' %')} | "
+        L.append(f"| {x['id']} | {x.get('foto', '')} | {'sí' if x['control'] else ''} | {x['senales']} | {a.get('n', 0)} | {'—' if a.get('acierto') is None else str(a['acierto']) + ' %'} | {fmt(a.get('roi'), ' %')} | "
                  f"{fmt(a.get('z'))} | {fmt(a.get('clv'), ' %')} | {c.get('n', 0)} | {fmt(c.get('roi'), ' %')} | {x['pendientes']} | "
                  f"{', '.join(f'{k} {v}' for k, v in x['sin_apuesta'].items()) or ''} | {est} |")
     L += ['', '## Eventos registrados por día de inicio', '', '| día | total | con precio | con previsión | por deporte |', '|---|---|---|---|---|']
@@ -791,6 +892,7 @@ if __name__ == '__main__':
     orden, D = sys.argv[1], sys.argv[2]
     os.makedirs(D, exist_ok=True)
     if orden in ('vuelta', 'una', 'bucle'): vuelta(D)
+    elif orden == 'directo': directo(D)
     elif orden == 'prueba': vuelta(D, prueba=True)
     elif orden == 'informe': informe(D)
     elif orden == 'prueba_liquidar':   # comprueba la liquidación y el marcador con partidos ya jugados (no toca los datos)

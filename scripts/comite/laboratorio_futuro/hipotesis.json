@@ -1,95 +1,1320 @@
 {
-  "_nota": "Hipótesis registradas DE ANTEMANO (no se tocan después). Cada una se evalúa SOLO con partidos que empiezan después de su fecha «registrada». Una hipótesis nueva se AÑADE con su fecha; nunca se cambia una ya registrada (si hace falta, se crea otra con id nuevo). Variables del tiempo (media de la hora del inicio y las 2 siguientes, previsión de Open-Meteo guardada en la misma foto que el precio): viento_kmh, viento_mph, racha_kmh (máxima), lluvia_mm (suma de las 3 horas), nieve_cm (suma), temp_c, humedad. Mercados: total_principal (línea de total más equilibrada), total:<línea> (p. ej. total:2.5), total1p:<línea> (1.ª parte), ganador:empate|favorito|no_favorito, handicap_principal:no_favorito|favorito. Lado de los totales: menos|mas. aire_libre: true exige que la sede no sea cubierta. Regla de paso a dinero: n ≥ 60, ROI > 0 y z > 1,65 (CLV positivo como apoyo).",
-  "comision": 0.02,
-  "paso_a_dinero": { "n_min": 60, "roi_min": 0, "z_min": 1.65 },
-  "hipotesis": [
-    { "id": "RU-LLUVIA-VIENTO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_union_match"], "aire_libre": true,
-      "si": { "alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "8.090 partidos 2010-26: lluvia ≥1 mm −6,2 pts y viento ≥20 mph −5,3 pts; balón mojado = más errores de manos y más juego cerrado. Sin líneas históricas: se prueba hacia delante." },
-    { "id": "RU-LLUVIA-FUERTE", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_union_match"], "aire_libre": true,
-      "si": { "todas": [["lluvia_mm", ">=", 4]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Versión dura de la anterior (lluvia fuerte en las 3 horas)." },
-    { "id": "RU-LLUVIA-HANDICAP", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_union_match"], "aire_libre": true,
-      "si": { "alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]] }, "mercado": "handicap_principal", "lado": "no_favorito",
-      "razon": "Con menos puntos el margen se comprime: el no favorito con su hándicap cubre más." },
-    { "id": "RL-LLUVIA-VIENTO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_league_match"], "aire_libre": true,
-      "si": { "alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "La misma física que en union (balón mojado, más errores)." },
-    { "id": "RU-CONTROL-INVERSO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_union_match", "rugby_league_match"], "aire_libre": true, "control": true,
-      "si": { "alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]] }, "mercado": "total_principal", "lado": "mas",
-      "razon": "CONTROL: misma regla, lado contrario. Debe perder si la señal es real." },
-    { "id": "RU-CONTROL-SECO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["rugby_union_match", "rugby_league_match"], "aire_libre": true, "control": true,
-      "si": { "todas": [["lluvia_mm", "<", 0.1], ["viento_mph", "<", 10]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "CONTROL placebo: «Menos» con tiempo seco y tranquilo. Debe quedarse en el margen (≈ −2 a −4 %)." },
-
-    { "id": "FU-VIENTO-LLUVIA-U25", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "alguna": [["viento_kmh", ">=", 28], ["lluvia_mm", ">=", 4]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "Viento ≥28 km/h o lluvia fuerte: peor control del balón y menos ocasiones claras." },
-    { "id": "FU-VIENTO-FUERTE-U25", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["racha_kmh", ">=", 55]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "Temporal (rachas ≥55 km/h)." },
-    { "id": "FU-VIENTO-EMPATE", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["viento_kmh", ">=", 28]] }, "mercado": "ganador:empate", "lado": "empate",
-      "razon": "Menos goles → más empates; el empate es el mercado que menos se ajusta al tiempo." },
-    { "id": "FU-VIENTO-HANDICAP", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["viento_kmh", ">=", 28]] }, "mercado": "handicap_principal", "lado": "no_favorito",
-      "razon": "El viento iguala: el no favorito con su hándicap asiático cubre más." },
-    { "id": "FU-FRIO-U25", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", "<=", -5]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "Frío intenso (≤ −5 °C): campo duro, balón vivo, menos ritmo." },
-    { "id": "FU-CALOR-U25", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", ">=", 30]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "Calor ≥30 °C: menos intensidad y menos goles en la 2.ª parte." },
-    { "id": "FU-NIEVE-U25", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "todas": [["nieve_cm", ">=", 0.5]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "Nieve en el campo." },
-    { "id": "FU-LLUVIA-1P-U15", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true,
-      "si": { "alguna": [["viento_kmh", ">=", 28], ["lluvia_mm", ">=", 4]] }, "mercado": "total1p:1.5", "lado": "menos",
-      "razon": "Mismo efecto en la 1.ª parte (si Smarkets da el mercado)." },
-    { "id": "FU-CONTROL-INVERSO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true, "control": true,
-      "si": { "alguna": [["viento_kmh", ">=", 28], ["lluvia_mm", ">=", 4]] }, "mercado": "total:2.5", "lado": "mas",
-      "razon": "CONTROL: misma regla, lado contrario." },
-    { "id": "FU-CONTROL-CALMA", "registrada": "2026-12-22T12:00:00Z", "deportes": ["football_match"], "aire_libre": true, "control": true,
-      "si": { "todas": [["viento_kmh", "<", 10], ["lluvia_mm", "<", 0.1], ["temp_c", ">", 5], ["temp_c", "<", 25]] }, "mercado": "total:2.5", "lado": "menos",
-      "razon": "CONTROL placebo: «Menos 2,5» con tiempo bueno. Debe quedarse en el margen." },
-
-    { "id": "NCAAF-VIENTO10", "registrada": "2026-12-22T12:00:00Z", "deportes": ["american_football_match"], "liga": "ncaa", "aire_libre": true,
-      "si": { "todas": [["viento_mph", ">=", 10]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "La regla NFL tal cual en universitario (en el histórico falló a ciegas: −1,9 %); se vuelve a medir con precio real de exchange." },
-    { "id": "NCAAF-VIENTO15", "registrada": "2026-12-22T12:00:00Z", "deportes": ["american_football_match"], "liga": "ncaa", "aire_libre": true,
-      "si": { "todas": [["viento_mph", ">=", 15]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Versión fuerte." },
-    { "id": "NFL-LLUVIA-NIEVE", "registrada": "2026-12-22T12:00:00Z", "deportes": ["american_football_match"], "liga": "nfl", "aire_libre": true,
-      "si": { "alguna": [["lluvia_mm", ">=", 3], ["nieve_cm", ">=", 1]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Precipitación sin viento (la regla de viento ya está en uso y no se repite aquí)." },
-    { "id": "NFL-FRIO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["american_football_match"], "liga": "nfl", "aire_libre": true,
-      "si": { "todas": [["temp_c", "<=", -7], ["viento_mph", "<", 10]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Frío extremo sin viento (≤ −7 °C ≈ 20 °F): balón duro, peor pateo y recepción." },
-    { "id": "AF-CONTROL-INVERSO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["american_football_match"], "aire_libre": true, "control": true,
-      "si": { "todas": [["viento_mph", ">=", 10]] }, "mercado": "total_principal", "lado": "mas",
-      "razon": "CONTROL: el viento al revés (NFL y NCAAF)." },
-
-    { "id": "TE-VIENTO-MENOS-JUEGOS", "registrada": "2026-12-22T12:00:00Z", "deportes": ["tennis_match"], "aire_libre": true,
-      "si": { "todas": [["viento_kmh", ">=", 25]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Viento fuerte: el saque pierde dominio → más roturas → sets más cortos." },
-    { "id": "TE-VIENTO-NO-FAVORITO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["tennis_match"], "aire_libre": true,
-      "si": { "todas": [["viento_kmh", ">=", 25]] }, "mercado": "ganador:no_favorito", "lado": "no_favorito",
-      "razon": "El viento añade azar: el no favorito gana más de lo que dice el precio." },
-    { "id": "TE-CALOR-MAS-JUEGOS", "registrada": "2026-12-22T12:00:00Z", "deportes": ["tennis_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", ">=", 32]] }, "mercado": "total_principal", "lado": "mas",
-      "razon": "Calor: bola y pista más rápidas → saque dominante → más juegos y desempates." },
-    { "id": "TE-CONTROL-INVERSO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["tennis_match"], "aire_libre": true, "control": true,
-      "si": { "todas": [["viento_kmh", ">=", 25]] }, "mercado": "total_principal", "lado": "mas",
-      "razon": "CONTROL: el viento al revés." },
-
-    { "id": "BE-VIENTO-CALOR", "registrada": "2026-12-22T12:00:00Z", "deportes": ["baseball_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", ">=", 30]] }, "mercado": "total_principal", "lado": "mas",
-      "razon": "Calor ≥30 °C: la bola vuela más (+0,05 carreras/°C en KBO/NPB). Temporada desde marzo." },
-    { "id": "BE-FRIO", "registrada": "2026-12-22T12:00:00Z", "deportes": ["baseball_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", "<", 10]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Frío <10 °C: bola muerta, −0,8 a −1,5 carreras en KBO/NPB." },
-    { "id": "HO-AIRE-LIBRE", "registrada": "2026-12-22T12:00:00Z", "deportes": ["ice_hockey_match"], "aire_libre": true,
-      "si": { "todas": [["temp_c", "<", 40]] }, "mercado": "total_principal", "lado": "menos",
-      "razon": "Partidos de hockey al aire libre (Winter Classic, Stadium Series): hielo peor y viento → menos goles. n muy pequeño." }
-  ]
+ "_nota": "Hipótesis registradas DE ANTEMANO (no se tocan después). Cada una se evalúa SOLO con partidos que empiezan después de su fecha «registrada». Una hipótesis nueva se AÑADE con su fecha; nunca se cambia una ya registrada (si hace falta, se crea otra con id nuevo). Variables del tiempo (media de la hora del inicio y las 2 siguientes, previsión de Open-Meteo guardada en la misma foto que el precio): viento_kmh, viento_mph, racha_kmh (máxima), lluvia_mm (suma de las 3 horas), nieve_cm (suma), temp_c, humedad. Mercados: total_principal (línea de total más equilibrada), total:<línea> (p. ej. total:2.5), total1p:<línea> (1.ª parte), ganador:empate|favorito|no_favorito, handicap_principal:no_favorito|favorito. Lado de los totales: menos|mas. aire_libre: true exige que la sede no sea cubierta. Regla de paso a dinero: n ≥ 60, ROI > 0 y z > 1,65 (CLV positivo como apoyo). Desde el 22/12 14:00 UTC: «foto» = T72 (60-84 h antes) | T48 (40-56 h) | directo (primera foto en juego en que se cumple; variables viento_actual_kmh, racha_actual_kmh, lluvia_actual_mm, temp_actual_c, viento_pre_kmh, lluvia_pre_mm, d_viento_kmh = observado − previsto, min = minutos desde el inicio) | temprana (carreras: primera foto). Variables nuevas de lluvia antes del inicio: lluvia_previa_24h, lluvia_previa_72h y lluvia_pendiente_mm (la que falta por caer desde la foto hasta la salida). Lado «segundo» = segundo favorito. No hay datos abiertos y legales de preferencia de terreno por caballo (Racing Post y similares no se pueden usar): no se usan.",
+ "comision": 0.02,
+ "paso_a_dinero": {
+  "n_min": 60,
+  "roi_min": 0,
+  "z_min": 1.65
+ },
+ "hipotesis": [
+  {
+   "id": "RU-LLUVIA-VIENTO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_union_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "8.090 partidos 2010-26: lluvia ≥1 mm −6,2 pts y viento ≥20 mph −5,3 pts; balón mojado = más errores de manos y más juego cerrado. Sin líneas históricas: se prueba hacia delante."
+  },
+  {
+   "id": "RU-LLUVIA-FUERTE",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_union_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Versión dura de la anterior (lluvia fuerte en las 3 horas)."
+  },
+  {
+   "id": "RU-LLUVIA-HANDICAP",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_union_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "handicap_principal",
+   "lado": "no_favorito",
+   "razon": "Con menos puntos el margen se comprime: el no favorito con su hándicap cubre más."
+  },
+  {
+   "id": "RL-LLUVIA-VIENTO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "La misma física que en union (balón mojado, más errores)."
+  },
+  {
+   "id": "RU-CONTROL-INVERSO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "CONTROL: misma regla, lado contrario. Debe perder si la señal es real."
+  },
+  {
+   "id": "RU-CONTROL-SECO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_mm",
+      "<",
+      0.1
+     ],
+     [
+      "viento_mph",
+      "<",
+      10
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "CONTROL placebo: «Menos» con tiempo seco y tranquilo. Debe quedarse en el margen (≈ −2 a −4 %)."
+  },
+  {
+   "id": "FU-VIENTO-LLUVIA-U25",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ],
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Viento ≥28 km/h o lluvia fuerte: peor control del balón y menos ocasiones claras."
+  },
+  {
+   "id": "FU-VIENTO-FUERTE-U25",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "racha_kmh",
+      ">=",
+      55
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Temporal (rachas ≥55 km/h)."
+  },
+  {
+   "id": "FU-VIENTO-EMPATE",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ]
+    ]
+   },
+   "mercado": "ganador:empate",
+   "lado": "empate",
+   "razon": "Menos goles → más empates; el empate es el mercado que menos se ajusta al tiempo."
+  },
+  {
+   "id": "FU-VIENTO-HANDICAP",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ]
+    ]
+   },
+   "mercado": "handicap_principal",
+   "lado": "no_favorito",
+   "razon": "El viento iguala: el no favorito con su hándicap asiático cubre más."
+  },
+  {
+   "id": "FU-FRIO-U25",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      "<=",
+      -5
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Frío intenso (≤ −5 °C): campo duro, balón vivo, menos ritmo."
+  },
+  {
+   "id": "FU-CALOR-U25",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      ">=",
+      30
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Calor ≥30 °C: menos intensidad y menos goles en la 2.ª parte."
+  },
+  {
+   "id": "FU-NIEVE-U25",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "nieve_cm",
+      ">=",
+      0.5
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Nieve en el campo."
+  },
+  {
+   "id": "FU-LLUVIA-1P-U15",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ],
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total1p:1.5",
+   "lado": "menos",
+   "razon": "Mismo efecto en la 1.ª parte (si Smarkets da el mercado)."
+  },
+  {
+   "id": "FU-CONTROL-INVERSO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "alguna": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ],
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "mas",
+   "razon": "CONTROL: misma regla, lado contrario."
+  },
+  {
+   "id": "FU-CONTROL-CALMA",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      "<",
+      10
+     ],
+     [
+      "lluvia_mm",
+      "<",
+      0.1
+     ],
+     [
+      "temp_c",
+      ">",
+      5
+     ],
+     [
+      "temp_c",
+      "<",
+      25
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "CONTROL placebo: «Menos 2,5» con tiempo bueno. Debe quedarse en el margen."
+  },
+  {
+   "id": "NCAAF-VIENTO10",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "liga": "ncaa",
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      10
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "La regla NFL tal cual en universitario (en el histórico falló a ciegas: −1,9 %); se vuelve a medir con precio real de exchange."
+  },
+  {
+   "id": "NCAAF-VIENTO15",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "liga": "ncaa",
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      15
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Versión fuerte."
+  },
+  {
+   "id": "NFL-LLUVIA-NIEVE",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "liga": "nfl",
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      3
+     ],
+     [
+      "nieve_cm",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Precipitación sin viento (la regla de viento ya está en uso y no se repite aquí)."
+  },
+  {
+   "id": "NFL-FRIO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "liga": "nfl",
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      "<=",
+      -7
+     ],
+     [
+      "viento_mph",
+      "<",
+      10
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Frío extremo sin viento (≤ −7 °C ≈ 20 °F): balón duro, peor pateo y recepción."
+  },
+  {
+   "id": "AF-CONTROL-INVERSO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      10
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "CONTROL: el viento al revés (NFL y NCAAF)."
+  },
+  {
+   "id": "TE-VIENTO-MENOS-JUEGOS",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      25
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Viento fuerte: el saque pierde dominio → más roturas → sets más cortos."
+  },
+  {
+   "id": "TE-VIENTO-NO-FAVORITO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      25
+     ]
+    ]
+   },
+   "mercado": "ganador:no_favorito",
+   "lado": "no_favorito",
+   "razon": "El viento añade azar: el no favorito gana más de lo que dice el precio."
+  },
+  {
+   "id": "TE-CALOR-MAS-JUEGOS",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      ">=",
+      32
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "Calor: bola y pista más rápidas → saque dominante → más juegos y desempates."
+  },
+  {
+   "id": "TE-CONTROL-INVERSO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "control": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      25
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "CONTROL: el viento al revés."
+  },
+  {
+   "id": "BE-VIENTO-CALOR",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "baseball_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      ">=",
+      30
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "Calor ≥30 °C: la bola vuela más (+0,05 carreras/°C en KBO/NPB). Temporada desde marzo."
+  },
+  {
+   "id": "BE-FRIO",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "baseball_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      "<",
+      10
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Frío <10 °C: bola muerta, −0,8 a −1,5 carreras en KBO/NPB."
+  },
+  {
+   "id": "HO-AIRE-LIBRE",
+   "registrada": "2026-12-22T12:00:00Z",
+   "deportes": [
+    "ice_hockey_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      "<",
+      40
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Partidos de hockey al aire libre (Winter Classic, Stadium Series): hielo peor y viento → menos goles. n muy pequeño."
+  },
+  {
+   "id": "ANT72-RU-LLUVIA-VIENTO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Previsión de mal tiempo a −72 h → «Menos» ya, antes de que la línea baje (CLV frente a −1 h).",
+   "foto": "T72"
+  },
+  {
+   "id": "ANT48-RU-LLUVIA-VIENTO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ],
+     [
+      "viento_mph",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Igual a −48 h.",
+   "foto": "T48"
+  },
+  {
+   "id": "ANT72-FU-VIENTO-LLUVIA-U25",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ],
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Fútbol: viento/lluvia fuerte previstos a −72 h → «Menos 2,5» temprano.",
+   "foto": "T72"
+  },
+  {
+   "id": "ANT48-FU-VIENTO-LLUVIA-U25",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "viento_kmh",
+      ">=",
+      28
+     ],
+     [
+      "lluvia_mm",
+      ">=",
+      4
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "Igual a −48 h.",
+   "foto": "T48"
+  },
+  {
+   "id": "ANT72-NFL-VIENTO12",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      12
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "NFL: previsión ≥12 mph a −72 h → «Menos» al precio temprano (la línea cae 1-2 pts hasta el cierre). Solo papel: la regla con dinero sigue siendo la de siempre.",
+   "foto": "T72",
+   "liga": "nfl"
+  },
+  {
+   "id": "ANT48-NFL-VIENTO12",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      12
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Igual a −48 h.",
+   "foto": "T48",
+   "liga": "nfl"
+  },
+  {
+   "id": "ANT72-NCAAF-VIENTO12",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_mph",
+      ">=",
+      12
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Universitario: previsión ≥12 mph a −72 h.",
+   "foto": "T72",
+   "liga": "ncaa"
+  },
+  {
+   "id": "ANT48-TE-VIENTO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      25
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Tenis: viento ≥25 km/h previsto a −48 h → «Menos» de juegos.",
+   "foto": "T48"
+  },
+  {
+   "id": "ANT72-BE-CALOR",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "baseball_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      ">=",
+      30
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "Béisbol: calor previsto a −72 h → «Más».",
+   "foto": "T72"
+  },
+  {
+   "id": "ANT72-FU-CONTROL-CALMA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      "<",
+      10
+     ],
+     [
+      "lluvia_mm",
+      "<",
+      0.1
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "razon": "CONTROL placebo a −72 h con tiempo bueno.",
+   "foto": "T72",
+   "control": true
+  },
+  {
+   "id": "DIR-FU-VIENTO-ARRECIA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "d_viento_kmh",
+      ">=",
+      10
+     ],
+     [
+      "viento_actual_kmh",
+      ">=",
+      25
+     ],
+     [
+      "min",
+      ">=",
+      5
+     ],
+     [
+      "min",
+      "<=",
+      70
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "En juego: el viento observado supera en ≥10 km/h al previsto antes del partido → «Menos» del total en directo (línea más equilibrada).",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-FU-LLUVIA-EMPIEZA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_actual_mm",
+      ">=",
+      1
+     ],
+     [
+      "lluvia_pre_mm",
+      "<",
+      0.5
+     ],
+     [
+      "min",
+      ">=",
+      5
+     ],
+     [
+      "min",
+      "<=",
+      70
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Empieza a llover sin estar previsto → «Menos» en directo.",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-FU-AMAINA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_pre_kmh",
+      ">=",
+      28
+     ],
+     [
+      "d_viento_kmh",
+      "<=",
+      -10
+     ],
+     [
+      "min",
+      ">=",
+      5
+     ],
+     [
+      "min",
+      "<=",
+      70
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "mas",
+   "razon": "Se esperaba temporal y amaina → «Más» en directo (el mercado sigue pensando en el viento).",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-RU-ARRECIA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "alguna": [
+     [
+      "d_viento_kmh",
+      ">=",
+      12
+     ],
+     [
+      "lluvia_actual_mm",
+      ">=",
+      1.5
+     ]
+    ],
+    "todas": [
+     [
+      "min",
+      ">=",
+      5
+     ],
+     [
+      "min",
+      "<=",
+      60
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Rugby en juego: arrecia el viento o empieza a llover fuerte → «Menos».",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-AF-ARRECIA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "american_football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "d_viento_kmh",
+      ">=",
+      12
+     ],
+     [
+      "viento_actual_kmh",
+      ">=",
+      24
+     ],
+     [
+      "min",
+      ">=",
+      10
+     ],
+     [
+      "min",
+      "<=",
+      150
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "NFL/NCAAF en juego: el viento observado supera al previsto → «Menos».",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-TE-ARRECIA",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "tennis_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "d_viento_kmh",
+      ">=",
+      12
+     ],
+     [
+      "viento_actual_kmh",
+      ">=",
+      25
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Tenis en juego: arrecia el viento → «Menos» de juegos.",
+   "foto": "directo"
+  },
+  {
+   "id": "DIR-FU-CONTROL-ESTABLE",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "d_viento_kmh",
+      ">",
+      -3
+     ],
+     [
+      "d_viento_kmh",
+      "<",
+      3
+     ],
+     [
+      "lluvia_actual_mm",
+      "<",
+      0.1
+     ],
+     [
+      "min",
+      ">=",
+      20
+     ],
+     [
+      "min",
+      "<=",
+      30
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "CONTROL placebo en directo: tiempo igual al previsto, «Menos» en el min 20-30.",
+   "foto": "directo",
+   "control": true
+  },
+  {
+   "id": "CA-LLUVIA-PREVIA-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_previa_72h",
+      ">=",
+      15
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "Terreno blando/pesado (≥15 mm en las 72 h previas): la clase y la resistencia pesan más → favorito al precio temprano.",
+   "foto": "temprana"
+  },
+  {
+   "id": "CA-LLUVIA-PREVIA-SEGUNDO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_previa_72h",
+      ">=",
+      15
+     ]
+    ]
+   },
+   "mercado": "ganador:segundo",
+   "lado": "segundo",
+   "razon": "Mismo terreno, segundo favorito (para ver si el blando reparte o concentra).",
+   "foto": "temprana"
+  },
+  {
+   "id": "CA-LLUVIA-PENDIENTE-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_pendiente_mm",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "Lluvia fuerte AÚN por caer entre la foto temprana y la salida: el precio temprano no sabe que el terreno cambiará → se mide sobre todo el CLV del favorito.",
+   "foto": "temprana"
+  },
+  {
+   "id": "CA-LLUVIA-PENDIENTE-SEGUNDO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_pendiente_mm",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "mercado": "ganador:segundo",
+   "lado": "segundo",
+   "razon": "Igual con el segundo favorito.",
+   "foto": "temprana"
+  },
+  {
+   "id": "CA-VIENTO-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "viento_kmh",
+      ">=",
+      35
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "Viento fuerte en la carrera: carreras más tácticas.",
+   "foto": "temprana"
+  },
+  {
+   "id": "CA-CONTROL-SECO-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_previa_72h",
+      "<",
+      1
+     ],
+     [
+      "lluvia_pendiente_mm",
+      "<",
+      0.5
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "CONTROL: favorito con terreno seco. Debe quedarse en el margen.",
+   "foto": "temprana",
+   "control": true
+  },
+  {
+   "id": "GA-LLUVIA-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "greyhound_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_mm",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "Galgos con lluvia en la carrera (arena mojada y más rápida): favorito.",
+   "foto": "temprana"
+  },
+  {
+   "id": "GA-CONTROL-SECO-FAVORITO",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "greyhound_racing_race"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_mm",
+      "<",
+      0.1
+     ],
+     [
+      "lluvia_previa_24h",
+      "<",
+      0.5
+     ]
+    ]
+   },
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "razon": "CONTROL galgos en seco.",
+   "foto": "temprana",
+   "control": true
+  }
+ ]
 }

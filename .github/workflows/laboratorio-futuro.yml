@@ -3,7 +3,8 @@ name: Laboratorio en papel hacia delante (Smarkets + Open-Meteo, todas las hipó
 # (fútbol, NFL/NCAAF, rugby union y league, tenis, baloncesto, hockey, béisbol): precio de ganador, totales y hándicap en
 # −24 h, −6 h y −1 h, previsión de Open-Meteo en la sede y resultado; y evalúa las hipótesis registradas de antemano en
 # scripts/comite/laboratorio_futuro/hipotesis.json. Datos e informe.md: rama laboratorio-futuro-datos.
-# orden: bucle (por defecto: una vuelta cada hora durante ~5 h 30 y se relanza solo; el cron es el respaldo) | una | prueba | informe
+# Además: fotos en DIRECTO cada 12 min (partidos al aire libre en juego + tiempo observado) y carreras de caballos/galgos (ganador y colocado).
+# orden: bucle (por defecto: una vuelta cada hora y el directo entre medias durante ~5 h 30; se relanza solo; el cron es el respaldo) | una | directo | prueba | informe
 on:
   push:
     branches: [claude/laboratorio-futuro]
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       orden:
-        description: 'bucle | una | prueba | informe'
+        description: 'bucle | una | directo | prueba | informe | prueba_liquidar'
         default: 'bucle'
       rama:
         description: 'rama del código'
@@ -71,6 +72,13 @@ jobs:
               timeout 3000 python3 -I $L vuelta datos 2>&1 | tee -a datos/log_ultimo.txt || echo "la vuelta falló"
               tail -c 200000 datos/log_ultimo.txt > datos/log.tmp && mv datos/log.tmp datos/log_ultimo.txt
               resultados_md; guardar
+              # entre vuelta y vuelta: directo (partidos en juego al aire libre + cierre de carreras) cada 12 min
+              while [ $(( $(date +%s) - T0 )) -lt 2880 ] && [ $(( FIN - $(date +%s) )) -gt 900 ]; do
+                D0=$(date +%s)
+                timeout 600 python3 -I $L directo datos 2>&1 | tee -a datos/log_ultimo.txt || echo "el directo falló"
+                S=$(( 720 - ($(date +%s) - D0) )); [ $S -gt 0 ] && sleep $S || true
+              done
+              guardar
               ESP=$(( 3600 - ($(date +%s) - T0) )); REST=$(( FIN - $(date +%s) ))
               [ $ESP -gt $REST ] && break
               [ $ESP -gt 0 ] && sleep $ESP || true

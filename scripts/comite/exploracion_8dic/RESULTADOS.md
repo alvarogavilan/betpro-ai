@@ -865,6 +865,9 @@ Para las ideas que no tienen historial gratis con cuotas (lluvia en rugby, vient
 se registra hacia delante, solo en papel, cada hora: precio real de Smarkets (ganador/1X2, totales en todas las líneas, hándicap) a −24 h, −6 h y −1 h,
 previsión de Open-Meteo en la sede en la misma foto y el resultado (liquidación de Smarkets y marcador de ESPN). Las hipótesis están en
 `hipotesis.json` con fecha de registro y solo cuentan partidos posteriores. Regla de paso a dinero: n ≥ 60, ROI > 0 y z > 1,65 (CLV positivo de apoyo).
+Ampliado el mismo día: fotos tempranas a −72 h y −48 h (hipótesis «apostar ya con la previsión de mal tiempo», medidas por CLV y ROI al precio temprano),
+directo cada 12 min con el tiempo observado (el viento/lluvia arrecia o amaina frente a lo previsto → «Menos»/«Más» en juego) y carreras de caballos y galgos
+(lluvia de las 72 h previas y lluvia aún por caer → favorito/segundo favorito al precio temprano). No hay datos abiertos y legales de preferencia de terreno por caballo.
 Esta sección se actualiza sola una vez por semana cuando alguna hipótesis llega a n ≥ 60.
 
 <!-- laboratorio-futuro:inicio -->
