@@ -127,6 +127,8 @@ incremento('rachas altas (ERA5) dentro de la regla', [(f'rachas ≥{g} mph', (la
 incremento('racha/medio alto (viento racheado)', [(f'racha/medio ≥{q}', (lambda q: lambda r: None if not E(r, 'ra') or not E(r, 'v') else E(r, 'ra') / E(r, 'v') >= q)(q)) for q in (1.6, 1.8, 2.0)], BASE, G, fase)
 incremento('lluvia o nieve (ERA5) dentro de la regla', [(f'lluvia ≥{p} mm/3 h o nieve', (lambda p: lambda r: None if r['e'] is None else (E(r, 'll') >= p or E(r, 'ni') > 0))(p)) for p in (0.5, 1, 2)], BASE, G, fase)
 incremento('línea alta dentro de la regla', [(f'total ≥{t}', (lambda t: lambda r: r['L'] >= t)(t)) for t in (42, 44, 46)], BASE, G, fase)
+incremento('viento muy fuerte dentro de la regla', [(f'viento ≥{w}', (lambda w: lambda r: r['w'] >= w)(w)) for w in (13, 15, 18)], BASE, G, fase)
+incremento('frío dentro de la regla (ERA5)', [(f'≤{t} °C', (lambda t: lambda r: None if r['e'] is None else E(r, 'tc') <= t)(t)) for t in (0, 5)], BASE, G, fase)
 # --- VOLUMEN: apuestas nuevas fuera de la regla (viento < 10)
 NO = lambda r: r['w'] is not None and r['w'] < 10
 evaluar('[volumen] viento por el eje fuera de la regla (ERA5)', [(f'componente por el eje ≥{x} y regla no salta', (lambda x: lambda r: U(r) if NO(r) and E(r, 'al') is not None and E(r, 'al') >= x else None)(x)) for x in (5, 6, 7, 8)], G, fase)
@@ -221,6 +223,23 @@ for r in G:
 FA = [x for x in FA if x['p'] is not None]
 evaluar('[apertura] viento (previsto −6 días en el ciego) → menos a la línea de APERTURA', [(f'viento ≥{w}', (lambda w: lambda x: x['p'] if x['w'] >= w else None)(w)) for w in (8, 10, 12, 15)], FA, lambda x: x['ph'])
 resumen()
+
+# ---------------------------------------------------------------- 8) precio y stake (regla vigente, CIEGO 2021-26, mismos partidos)
+CI = [r for r in G if fase(r) == 'C' and BASE(r) and r['T'] != r['L']]
+p = sum(r['T'] < r['L'] for r in CI) / len(CI)
+print(f'\n8) Precio: regla vigente CIEGO 2021-26, n {len(CI)}, acierto {100 * p:.1f} %')
+for q in (1.83, 1.87, 1.91, 1.95):
+    x = [(q - 1) if r['T'] < r['L'] else -1 for r in CI]; n, ro, z = zr(x)
+    k = max(0.0, (p * q - 1) / (q - 1))
+    print(f'   cuota {q:.2f}: ROI {ro:+.1f} % (z {z:+.2f}) · Kelly completo {100 * k:.1f} % del banco · ¼ Kelly con acierto encogido a 57 %: {100 * max(0, (0.57 * q - 1) / (q - 1)) / 4:.1f} %')
+print('   todas las fases 2006-26 a cuota 1,87:', txt(zr([0.87 if r['T'] < r['L'] else -1 for r in G if BASE(r) and r['T'] != r['L']])))
+
+# ---------------------------------------------------------------- 9) libro real 2026: ¿algún filtro pre-registrado habría quitado las perdidas?
+print('\n9) Partidos 2026 con la regla (previsto/medido ≥10) y lo que dirían los filtros estudiados (ninguno aprobado):')
+for r in sorted([r for r in G if r['season'] == '2026' and BASE(r)], key=lambda r: r['gameday']):
+    e = r['e'] or {}
+    print(f"   {r['gameday']} {r['away_team']}@{r['home_team']} línea {r['L']} total {r['T']:.0f} → {'GANA' if r['T'] < r['L'] else 'pierde' if r['T'] > r['L'] else 'nula'} · viento {r['w']:.0f}"
+          f" · ERA5 {e.get('v', 0):.0f} rachas {e.get('ra') or 0:.0f} ángulo eje {e.get('ang', float('nan')):.0f}° lluvia {e.get('ll', 0):.1f} T {e.get('tc', 0):.0f} °C · −6 días {r['dk'][6] if r['dk'][6] is not None else '-'}")
 
 # ---------------------------------------------------------------- 7) Polymarket (operaciones REALES): «menos» en partidos con viento previsto
 PM = os.path.join(D, 'poly_nfl.jsonl.gz')
