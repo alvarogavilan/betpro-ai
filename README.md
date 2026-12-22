@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 22:09 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 22:20 UTC.
 
 ## Balance
 
@@ -19,7 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-22 | directo_lab | Mansfield Town – Leyton Orient | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Sporting CP – Estoril | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-22 | directo_lab | Notts County – Blackpool | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-22 | directo_lab | Notts County – Blackpool | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-22 | directo_lab | Braga – Académico de Viseu | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ❌ 3-2 | 0,00 € |
 | 2026-12-22 | directo_lab | Caernarfon – Haverfordwest | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-22 | directo_lab | Mansfield Town – Leyton Orient | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
