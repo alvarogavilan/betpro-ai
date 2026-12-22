@@ -38,13 +38,25 @@ def get(url, n=6):
 
 
 if ETAPA == 'nhl_juegos':
-    R, start = [], 0
-    while True:
-        d = get(f'https://api.nhle.com/stats/rest/en/game?start={start}&limit=5000')
-        dat = (d or {}).get('data') or []
-        R += dat; log('juegos', start, len(dat))
-        if len(dat) < 5000: break
-        start += 5000
+    R = []
+    for se in range(2010, 2027):
+        for u in (f'https://api.nhle.com/stats/rest/en/game?cayenneExp=season={se}{se + 1}',
+                  f'https://api.nhle.com/stats/rest/en/game?cayenneExp=season%3D{se}{se + 1}'):
+            d = get(u); dat = (d or {}).get('data') or []
+            if dat: break
+        if not dat:   # alternativa: calendario por días de api-web (una petición por semana)
+            from datetime import date, timedelta
+            dd = date(se, 9, 15)
+            while dd < date(se + 1, 7, 1):
+                w = get(f'https://api-web.nhle.com/v1/schedule/{dd.isoformat()}') or {}
+                for gw in w.get('gameWeek') or []:
+                    for g in gw.get('games') or []:
+                        dat.append({'id': g.get('id'), 'season': g.get('season'), 'gameType': g.get('gameType'), 'gameDate': gw.get('date'),
+                                    'startTimeUTC': g.get('startTimeUTC'), 'easternUTCOffset': g.get('easternUTCOffset'),
+                                    'homeTeamId': (g.get('homeTeam') or {}).get('id'), 'visitingTeamId': (g.get('awayTeam') or {}).get('id'),
+                                    'homeScore': (g.get('homeTeam') or {}).get('score'), 'visitingScore': (g.get('awayTeam') or {}).get('score')})
+                dd += timedelta(days=7)
+        R += dat; log('temporada', se, len(dat), dict(HTTP))
     with gzip.open(os.path.join(OUT, 'nhl_juegos.json.gz'), 'wt') as f: json.dump(R, f)
     log('nhl_juegos', len(R), dict(HTTP))
 
