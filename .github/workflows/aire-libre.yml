@@ -42,10 +42,17 @@ jobs:
               python3 $S/cricket_tiempo.py d/cric.csv d ;;
           esac
           ls -la d
+      - uses: actions/upload-artifact@v4
+        if: always() && ((inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte)
+        with:
+          name: aire-${{ matrix.parte }}
+          path: d
+          retention-days: 7
       - name: Guardar en la rama aire-libre-datos
         if: always() && ((inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte)
         run: |
-          git config user.name github-actions; git config user.email actions@github.com
+          find d -size +95M -print -delete
+          git config --global user.name github-actions; git config --global user.email actions@github.com
           for i in 1 2 3 4 5; do
             rm -rf r; git clone -q --depth 1 --branch aire-libre-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} r 2>/dev/null || { mkdir r; cd r; git init -q; git checkout -q -b aire-libre-datos; git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}; cd ..; }
             mkdir -p r/${{ matrix.parte }}; cp -r d/* r/${{ matrix.parte }}/ 2>/dev/null || true
