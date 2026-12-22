@@ -12,7 +12,7 @@ DEP = {'mlb': 'baseball', 'nhl': 'hockey', 'nfl': 'football', 'college-football'
 C = f'https://sports.core.api.espn.com/v2/sports/{DEP}/leagues/{LIGA}'
 S = f'https://site.api.espn.com/apis/site/v2/sports/{DEP}/{LIGA}'
 lock, prox = threading.Lock(), [0.0]
-RPS = 9.0
+RPS = 12.0
 ST = {}
 
 
@@ -92,7 +92,17 @@ def partido(ev):
                 op, cu = i.get('open') or {}, i.get('current') or {}
                 lado = 'o' if 'over' in op or 'over' in cu else 'u' if 'under' in op or 'under' in cu else ''
                 quien = ident(i['athlete']) if i.get('athlete') else ('e' + ident(i['team']) if i.get('team') else '')
-                fil.append([tn.replace(' (incl. overtime)', ''), quien, n(dec.get('open')), n(tot.get('open')), lado, n(dec.get('value')), n(tot.get('value')), i.get('lastUpdated')])
+                l2 = {'o': 'over', 'u': 'under'}.get(lado)
+                def pr(d1, k, src):
+                    if d1.get(k) not in (None, ''):
+                        return n(d1.get(k))
+                    return (src.get(l2) or {}).get('value') if l2 else None
+                do, dv = pr(dec, 'open', op), pr(dec, 'value', cu)
+                lo = n(tot.get('open')) if tot.get('open') not in (None, '') else (op.get('target') or {}).get('value')
+                lv = n(tot.get('value')) if tot.get('value') not in (None, '') else (cu.get('target') or {}).get('value')
+                if do is None and dv is None:
+                    continue
+                fil.append([tn.replace(' (incl. overtime)', ''), quien, do, lo, lado, dv, lv, i.get('lastUpdated')])
             if pg >= (d.get('pageCount') or 1):
                 break
             pg += 1
@@ -128,7 +138,7 @@ while d <= fin:
 print(LIGA, D0, D1, 'partidos', len(evs), ST, flush=True)
 T0 = time.time()
 res = 0
-with gzip.open(f'{OUT}/espn_{LIGA}_{D0}.jsonl.gz', 'wt') as o, ThreadPoolExecutor(8) as ex:
+with gzip.open(f'{OUT}/espn_{LIGA}_{D0}.jsonl.gz', 'wt') as o, ThreadPoolExecutor(12) as ex:
     def f(ev):
         try:
             return partido(ev)
