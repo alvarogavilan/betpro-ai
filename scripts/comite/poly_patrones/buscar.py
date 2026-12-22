@@ -14,6 +14,7 @@ partes = []
 for f in fs:
     F = pl.read_parquet(f)
     B = largas(F, M).filter((pl.col('e') >= 0.05) & (pl.col('e') < 0.95))
+    F = F.filter((pl.col('age') < 21600) & pl.col('lp').is_between(0.02, 0.98))   # estado pasado, haya o no operación después
     # --- relación con los demás mercados del partido (misma foto) ---
     X = F.select('mid', 'cp', 'lp', 'p60', 'utot').join(M.select('mid', 'kid', 'mt', 'l'), on='mid')
     fam = X.with_columns(w=pl.col('utot').clip(1, 1e5), d=(pl.col('lp') - pl.col('p60')).fill_null(0)).with_columns(sw=pl.col('w').sum().over('kid', 'cp', 'mt'), sd=(pl.col('w') * pl.col('d')).sum().over('kid', 'cp', 'mt'), nf=pl.len().over('kid', 'cp', 'mt'))
@@ -59,7 +60,7 @@ e = B['e'].to_numpy(); c = B['c'].to_numpy(); pago = B['pago'].to_numpy(); cp = 
 ret = (pago / c - 1).astype(np.float32)
 # nulo: calibración conjunta de todos los deportes por previo/directo y tramo de 0,05
 b20 = (e * 20).astype(int) + 20 * (cp > 0); q = e + (np.bincount(b20, pago - e, 40) / np.maximum(np.bincount(b20, minlength=40), 1))[b20]
-N0 = (q / c - 1).astype(np.float32); R0 = ((pago - q) / c).astype(np.float32)
+N0 = (q / c - 1).astype(np.float32); R0 = ((pago - q) / c).astype(np.float32); V0 = (np.clip(q * (1 - q), 1e-3, 1) / c ** 2).astype(np.float32)
 log('apuestas (foto × lado):', n, '· partidos', len(np.unique(kid)), '· ROI de comprar todo', round(100 * float(ret.mean()), 2), '%')
 rng = np.random.default_rng(20261222); K = int(kid.max()) + 1
 GW = np.where(rng.random((K, NP)) < (math.sqrt(5) + 1) / (2 * math.sqrt(5)), -(math.sqrt(5) - 1) / 2, (math.sqrt(5) + 1) / 2).astype(np.float32)
@@ -80,7 +81,7 @@ del B; log('listo')
 
 
 @njit(parallel=True, cache=True)
-def nucleo(ini, fin, kid, fase, ret, N0, R0, ordn, GW, MINE):
+def nucleo(ini, fin, kid, fase, ret, N0, R0, V0, ordn, GW, MINE):
     """Por celda: estadísticos reales y nº de pases/aprobadas y z máximo por repetición."""
     nc = len(ini); NP = GW.shape[1]; S = np.full((nc, 3, 4), np.nan, np.float64); P = np.zeros((nc, NP), np.int8); ZM = np.zeros((nc, NP), np.float32)
     for c in prange(nc):
@@ -89,23 +90,23 @@ def nucleo(ini, fin, kid, fase, ret, N0, R0, ordn, GW, MINE):
             i = ordn[j]
             if kid[i] != u or fase[i] != uf: ng[fase[i]] += 1; u = kid[i]; uf = fase[i]
         if ng[0] < MINE[0] or ng[1] < MINE[1] or ng[2] < MINE[2]: continue
-        sn = np.zeros(3); sn2 = np.zeros(3); s = np.zeros(3); s2 = np.zeros(3); sx = np.zeros(3)
+        sn = np.zeros(3); sn2 = np.zeros(3); s = np.zeros(3); s2 = np.zeros(3); sx = np.zeros(3); sv = np.zeros(3)   # sv: varianza mínima teórica (evita z inflados sin pérdidas)
         ps = np.zeros((3, NP)); ps2 = np.zeros((3, NP)); px = np.zeros((3, NP)); j = a
         while j < b:
             i = ordn[j]; k0 = kid[i]; f = fase[i]; m = 0.0; A = 0.0; A0 = 0.0; A1 = 0.0
             while j < b and kid[ordn[j]] == k0 and fase[ordn[j]] == f:
-                i = ordn[j]; m += 1; A += ret[i]; A0 += N0[i]; A1 += R0[i]; j += 1
+                i = ordn[j]; m += 1; A += ret[i]; A0 += N0[i]; A1 += R0[i]; sv[f] += V0[i]; j += 1
             sn[f] += m; sn2[f] += m * m; s[f] += A; s2[f] += A * A; sx[f] += A * m
             g = GW[k0]
             for r in range(NP):
                 v = A0 + g[r] * A1; ps[f, r] += v; ps2[f, r] += v * v; px[f, r] += v * m
         for f in range(3):
-            mu = s[f] / sn[f]; va = max(s2[f] - 2 * mu * sx[f] + mu * mu * sn2[f], 1e-12) * ng[f] / (ng[f] - 1)
+            mu = s[f] / sn[f]; va = max(s2[f] - 2 * mu * sx[f] + mu * mu * sn2[f], 1e-12) * ng[f] / (ng[f] - 1); va = max(va, sv[f])
             S[c, f, 0] = sn[f]; S[c, f, 1] = ng[f]; S[c, f, 2] = mu; S[c, f, 3] = s[f] / math.sqrt(va)
         for r in range(NP):
             z = np.zeros(3)
             for f in range(3):
-                mu = ps[f, r] / sn[f]; va = max(ps2[f, r] - 2 * mu * px[f, r] + mu * mu * sn2[f], 1e-12) * ng[f] / (ng[f] - 1); z[f] = ps[f, r] / math.sqrt(va)
+                mu = ps[f, r] / sn[f]; va = max(ps2[f, r] - 2 * mu * px[f, r] + mu * mu * sn2[f], 1e-12) * ng[f] / (ng[f] - 1); va = max(va, sv[f]); z[f] = ps[f, r] / math.sqrt(va)
             if z[0] > 1 and z[1] > 1:
                 P[c, r] = 2 if z[2] > 1.65 else 1; ZM[c, r] = z[2]
     return S, P, ZM
@@ -126,7 +127,7 @@ for ip, (g, conds) in enumerate(plant):
     ii = df['i'].to_numpy(); kk = df['key'].to_numpy()
     o = pl.DataFrame(dict(key=kk, f=fase[ii].astype(np.int8), k=kid[ii].astype(np.int32), i=ii)).sort('key', 'f', 'k'); kk = o['key'].to_numpy(); ordn = o['i'].to_numpy().astype(np.int64)
     cor = np.flatnonzero(np.diff(kk)) + 1; ini = np.r_[0, cor]; fin = np.r_[cor, len(kk)]
-    S, P, ZM = nucleo(ini, fin, kid, fase, ret, N0, R0, ordn, GW, MINE)
+    S, P, ZM = nucleo(ini, fin, kid, fase, ret, N0, R0, V0, ordn, GW, MINE)
     ok = ~np.isnan(S[:, 0, 0]); probadas += int(ok.sum())
     pas += (P > 0).sum(0); apr += (P == 2).sum(0); zmax = np.maximum(zmax, np.where(P > 0, ZM, -9).max(0))
     sel = np.flatnonzero(ok & (S[:, 0, 3] > 1) & (S[:, 1, 3] > 1)); sel_real += len(sel)

@@ -84,7 +84,8 @@ def procesa(mid, t, p, sh, dr, gis, CP, FASES, NC, horas, hsel):
                     x = min(usd, 100 - uu[s]); uu[s] += x; vv[s] += x / pe if pe > 0 else 0
                 full[s] += usd
                 k += 1
-            if np.isnan(r[25]) and np.isnan(r[30]): continue
+            # sin operación posterior la foto se guarda igual (estado): si no, los rasgos «entre mercados» mirarían al futuro
+            if np.isnan(r[25]) and np.isnan(r[30]) and (T - t[a - 1] > 21600 or p[a - 1] < 0.02 or p[a - 1] > 0.98): continue
             for s in range(2):
                 r[27 + 5 * s] = uu[s] / vv[s] if vv[s] > 0 else np.nan; r[28 + 5 * s] = full[s]
             r[0] = p[a - 1]; r[1] = T - t[a - 1]
