@@ -4,6 +4,10 @@
   "ciudad": null,
   "pais": "IDN",
   "capacidad": null,
+  "intentos": 1,
+  "lat": -6.5835,
+  "lon": 110.6637,
+  "fuente": "wiki-equipo:Gelora Bumi Kartini Stadium",
   "cubierta": false
  },
  "||THA": {
@@ -11,6 +15,10 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 13.7554,
+  "lon": 100.6227,
+  "fuente": "wiki-equipo:Rajamangala Stadium",
   "cubierta": false
  },
  "||GB-ENG": {
@@ -18,6 +26,10 @@
   "ciudad": null,
   "pais": "GB-ENG",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 53.5806,
+  "lon": -2.5356,
+  "fuente": "wiki-equipo:Toughsheet Community Stadium",
   "cubierta": false
  },
  "Recep Tayyip Erdoğan Stadium|Turkey|TUR": {
@@ -2450,6 +2462,28 @@
   "capacidad": 15000,
   "lat": 47.4115,
   "lon": 8.5515,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Youngor Arena|Ningbo|CHN": {
+  "nombre": "Youngor Arena",
+  "ciudad": "Ningbo",
+  "pais": "CHN",
+  "capacidad": 5000,
+  "intentos": 1,
+  "lat": 29.874,
+  "lon": 121.5874,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pudong Yuanshen Gymnasium|Shanghai|CHN": {
+  "nombre": "Pudong Yuanshen Gymnasium",
+  "ciudad": "Shanghai",
+  "pais": "CHN",
+  "capacidad": 5091,
+  "intentos": 1,
+  "lat": 31.2312,
+  "lon": 121.5359,
   "fuente": "smarkets",
   "cubierta": true
  }

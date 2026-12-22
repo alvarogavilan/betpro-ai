@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-22T11:47:31Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-22T11:51:02Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = foto de 3-30 h antes (precio y previsión de esa foto); «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -42,8 +42,8 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 
 | día | total | con precio | con previsión | por deporte |
 |---|---|---|---|---|
-| 2026-12-22 | 134 | 132 | 18 | basketball 73, football 30, ice_hockey 26, tennis 3, american_football 2 |
-| 2026-12-23 | 137 | 132 | 15 | basketball 81, football 27, ice_hockey 26, american_football 3 |
+| 2026-12-22 | 134 | 132 | 24 | basketball 73, football 30, ice_hockey 26, tennis 3, american_football 2 |
+| 2026-12-23 | 139 | 132 | 15 | basketball 83, football 27, ice_hockey 26, american_football 3 |
 | 2026-12-24 | 5 | 4 | 2 | football 2, american_football 2, basketball 1 |
 
 Eventos con resultado liquidado: 0.
