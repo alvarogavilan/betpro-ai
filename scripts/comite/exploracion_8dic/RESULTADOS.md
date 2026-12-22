@@ -917,3 +917,47 @@ No se monta registro en papel (nada aprueba) y la regla de dinero sigue siendo s
 Menos del total» (Bet365: Fútbol americano → Total de puntos → Menos), ~60 apuestas por temporada (≈12 al mes de septiembre a enero).
 Scripts: `datos.py`, `deriva_liga.py`, `mlb_aire.py`, `nhl_barrido.py`, `nhl_intradia.py`, `golf_forma.py`, `ncaab_estadios.py`,
 `nfl_viento_sube.py`, `estructural_rapido.py`; salidas `salida_*.txt`.
+
+## Fútbol y tenis: tiempo A LA HORA del partido + antelación (agente barrido-tiempo, 22/12/2026, scripts/comite/futbol_tiempo/)
+Amplía el «Comité físico» del 9/12 (tiempo DIARIO por ciudad y cuota previa): ahora tiempo **horario** de la estación más cercana
+(Meteostat, mediana 10 km; NASA POWER si no hay estación) en la ventana inicio → +2 h, **cuota de cierre** (Bet365 de cierre para
+aprobar; Pinnacle sin margen para medir el efecto), las 22 divisiones europeas (1X2 + Más/Menos 2,5) y las 16 «new leagues»
+(Escandinavia, Rusia, Polonia, Irlanda, MLS, Brasil, Argentina, México, China, Japón…; football-data solo trae 1X2). Sedes: ciudad
+del estadio (`sedes.json`: listas del repo + geonames + `ciudades.py`; la API de Wikipedia y la geocodificación daban 429 en Actions).
+Datos: workflow `futbol-tiempo`, rama `futbol-tiempo-datos` (`futbol_tiempo.csv.gz`, 156.903 partidos 2012-26, 67 % con hora real).
+Fases: ENTRENO < 07/2019 · ELEGIR < 07/2022 · CIEGO desde 07/2022 (53 meses).
+
+**1) Efecto físico frente al cierre sin margen (Europa, Menos 2,5 real − probabilidad justa):**
+- Viento medio ≥30 km/h: **+1,5 / +1,5 / +2,0 pp** en ENTRENO/ELEGIR/CIEGO (n 3.927/1.758/1.555; total +1,6 pp, z 2,7). Es real y
+  estable, pero más pequeño que el margen: Menos 2,5 a cierre de Bet365 −2,3 % (ELEGIR) y −1,3 % (CIEGO); a Pinnacle ≈0 %; a la
+  mejor cuota del mercado +2,7 % (z ≈1). ≥40 km/h +2,3 pp (n 1.667). ~30 partidos al mes en Europa con ≥30 km/h.
+- **Lluvia ≥5 mm en el partido → MÁS goles, no menos**: Menos −5,0 pp (n 1.030, z −3,3); por fases +1,0 / −7,2 / −6,5 pp (ENTRENO
+  con n 219 y signo contrario). «Más 2,5» a cierre de Bet365: ELEGIR +7,5 % (n 229), **CIEGO +7,1 % (n 582, z 1,80)**, a la mejor
+  cuota +11,5 % (z 2,8). **No aprueba**: falla ENTRENO (−10 %) y es lluvia OBSERVADA en el partido, no prevista. ~11 al mes con dato
+  de lluvia (solo el 46 % de las estaciones lo da; con previsión serían más). Pista para vigilar, no para apostar.
+- Nieve, frío ≤−3 °C, calor ≥27/30 °C, rachas: sin efecto distinguible (±1-2 pp, z <1,5). Empate: nada (lluvia ≥5 → −2,1 pp).
+
+**2) Comité (411 variantes, 390 evaluables; 10 familias × 6 grupos × mercados Menos/Más 2,5, empate, favorito, no favorito):**
+pasan ENTRENO+ELEGIR **1** (por azar ~10) — «calor ≥33 °C en BRA/MEX/USA/CHN/JPN/ARG → empate» —, que a ciegas da +4,7 % (n 100,
+z 0,3): **aprueban 0** (por azar ~0,5). Mejores ciegos sin pasar fases: lluvia ≥5 → Más 2,5 (+7,1 %, z 1,8) y frío ≤0 °C en el norte
+→ no favorito (+23,6 %, n 179, z 1,4): ruido esperable entre 390 variantes.
+
+**3) Antelación (petición del usuario):** cuota PREVIA de Bet365 (la que football-data recoge 1-3 días antes) frente a su cierre,
+Europa 2019-26 (48.202 partidos; fases propias ENTRENO < 07/2021 · ELEGIR < 07/2023 · CIEGO desde 07/2023, 41 meses). **Aviso:**
+se usa el tiempo REAL de la hora del partido como sustituto de la previsión (cota optimista); la previsión archivada de Open-Meteo
+no se pudo usar a esta escala (cupo diario). Movimiento apertura → cierre de la cuota del Menos 2,5: −0,05 % en todos, −0,38 % con
+viento ≥25, −0,75 % con nieve, −3,5 % con ≤−3 °C (n 129); con lluvia ≥5 la del Más baja un 0,45 %. Es decir, **el mercado casi no
+se mueve con el tiempo** (al revés que en la NFL, donde la línea cae 1-2 puntos): no hay hueco de «apostar pronto». CLV medio de
+las variantes en el CIEGO: +0,5 % (Menos), +0,2 % (empate), −0,8 % (no favorito). 134 variantes (116 evaluables): **pasan
+ENTRENO+ELEGIR 0 (azar ~3), aprueban 0.** Lo mejor a ciegas vuelve a ser «lluvia → Más 2,5 a la apertura» (+5,5 % n 1.454 z 2,2;
+primeras divisiones ≥5 mm +14 % n 207 z 2,2), que en ENTRENO/ELEGIR no pasa.
+
+**4) Tenis:** www.tennis-data.co.uk responde **403** también desde este contenedor (22/12); no se ha forzado ni se han usado copias.
+Lo único legal sigue siendo biblioteca_datos/tenis (dic-2024…nov-2026, ya probado con viento horario el 15/12: 0 aprueban). Sin
+cuotas de total de juegos ni de breaks, el viento en tenis no se puede probar contra precio. Sin cambios.
+
+**Veredicto: 0 aprobadas (fútbol 411 + antelación 134 variantes; tenis sin datos nuevos). El tiempo en el fútbol sí mueve los
+goles (viento fuerte: +1,5-2 pp de Menos; lluvia fuerte: MÁS goles), pero el viento ya está casi entero en el cierre y la lluvia no
+supera el examen.** No se monta registro en papel (nada aprueba limpio); «lluvia → Más 2,5» queda anotado como pista en la app.
+Mercado Bet365 que habría sido: Fútbol → «Goles: más/menos» → Más de 2,5 (lluvia) / Menos de 2,5 (viento ≥30 km/h).
+Scripts: `datos.py`, `ciudades.py`, `sedes_local.py`, `sedes.json`, `analisis.py`; salidas `salida.txt`, `variantes.csv`, `variantes_antelacion.csv`.

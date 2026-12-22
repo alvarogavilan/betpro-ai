@@ -1,0 +1,77 @@
+FÚTBOL CON TIEMPO A LA HORA DEL PARTIDO: 156903 partidos (2012-07-01..2026-12-11); Europa 100626, nuevas 56277; con hora real 67%; fuente {'meteostat': 152270, 'power': 4633}
+Fases: ENTRENO 79516 · ELEGIR 34527 · CIEGO 42860 (53 meses)
+
+Efecto frente al cierre sin margen (Europa, Menos 2,5 real − prob. justa; empate real − prob. justa; todas):
+  todos        n 100524 · Menos real 0.502 vs justo 0.503 → -0.1 pp (z -0.6)
+  viento ≥20   n  26399 · Menos real 0.506 vs justo 0.500 → +0.6 pp (z +1.8)
+  viento ≥30   n   7240 · Menos real 0.515 vs justo 0.499 → +1.6 pp (z +2.7)
+  viento ≥40   n   1667 · Menos real 0.525 vs justo 0.502 → +2.3 pp (z +1.9)
+  racha ≥60    n    932 · Menos real 0.514 vs justo 0.487 → +2.7 pp (z +1.7)
+  lluvia ≥5    n   1030 · Menos real 0.444 vs justo 0.494 → -5.0 pp (z -3.3)
+  lluvia ≥10   n    214 · Menos real 0.458 vs justo 0.498 → -4.0 pp (z -1.2)
+  nieve        n    631 · Menos real 0.469 vs justo 0.493 → -2.4 pp (z -1.2)
+  ≤ −3 °C      n    278 · Menos real 0.511 vs justo 0.499 → +1.2 pp (z +0.4)
+  ≥ 27 °C      n   2784 · Menos real 0.523 vs justo 0.523 → -0.1 pp (z -0.1)
+  empate todos          n 156808 · real 0.263 vs justo 0.263 → -0.0 pp (z -0.3)
+  empate viento ≥30     n   8791 · real 0.263 vs justo 0.262 → +0.1 pp (z +0.2)
+  empate lluvia ≥5      n   1883 · real 0.240 vs justo 0.261 → -2.1 pp (z -2.2)
+  empate nieve          n   1085 · real 0.276 vs justo 0.260 → +1.7 pp (z +1.3)
+  empate ≤ −3 °C        n    829 · real 0.265 vs justo 0.264 → +0.1 pp (z +0.1)
+  empate ≥ 30 °C        n   2659 · real 0.277 vs justo 0.265 → +1.2 pp (z +1.4)
+  empate nuevas ≥ 30 °C n   1660 · real 0.267 vs justo 0.263 → +0.3 pp (z +0.3)
+
+VARIANTES: 10 familias, 411 variantes (390 evaluables) · pasan ENTRENO+ELEGIR 1 (azar ~10.0) · aprueban 0 (azar ~0.50)
+
+Pasan ENTRENO+ELEGIR:
+     familia                                     grupo mercado variante  n_e  roi_e   z_e  n_l  roi_l   z_l  n_c  roi_c   z_c  al_mes  aprueba
+calor ≥ (°C) verano caliente (BRA,MEX,USA,CHN,JPN,ARG)  Empate       33  108  0.212 1.337   63  0.327 1.440  100  0.047 0.297   1.874    False
+
+Mejores 12 por z en el CIEGO con n ≥ 80 (informativo, sin mirar fases):
+              familia                                    grupo     mercado variante  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c   z_c  al_mes  aprueba
+   lluvia ±2 h ≥ (mm)                                    todas     Más 2,5        5  219 -0.102 -1.596  229  0.075  1.187  582  0.071 1.799  10.909    False
+   lluvia ±2 h ≥ (mm)                           Europa 22 div.     Más 2,5        5  219 -0.102 -1.596  229  0.075  1.187  582  0.071 1.799  10.909    False
+   lluvia ±2 h ≥ (mm)                                    todas     Más 2,5        2  702 -0.056 -1.550  746 -0.023 -0.664 1945  0.033 1.539  36.457    False
+   lluvia ±2 h ≥ (mm)                           Europa 22 div.     Más 2,5        2  702 -0.056 -1.550  746 -0.023 -0.664 1945  0.033 1.539  36.457    False
+          frío ≤ (°C) norte frío (NOR,SWE,FIN,DNK,RUS,POL,IRL) No favorito        0  541 -0.213 -2.845  241  0.000  0.003  179  0.236 1.358   3.355    False
+   lluvia ±2 h ≥ (mm)        divisiones bajas (E2,E3,EC,SC1-3)     Más 2,5        2   26 -0.093 -0.510  148  0.043  0.522  587  0.053 1.335  11.003    False
+         calor ≥ (°C)                           Europa 22 div.      Empate       30  614 -0.027 -0.422  157  0.171  1.252  228  0.105 0.919   4.274    False
+viento medio ≥ (km/h)                                    todas   Menos 2,5       40  896 -0.044 -1.420  409 -0.033 -0.694  362  0.038 0.737   6.785    False
+viento medio ≥ (km/h)                           Europa 22 div.   Menos 2,5       40  896 -0.044 -1.420  409 -0.033 -0.694  362  0.038 0.737   6.785    False
+              racha ≥                           Europa 22 div.      Empate       50  410 -0.203 -2.747 1136 -0.036 -0.753  878  0.032 0.569  16.457    False
+         calor ≥ (°C)                        nuevas (16 ligas)    Favorito       33  143 -0.196 -2.428   72 -0.050 -0.439  122  0.049 0.554   2.287    False
+   lluvia ±2 h ≥ (mm)        divisiones bajas (E2,E3,EC,SC1-3)     Más 2,5        5   16  0.025  0.107   41  0.122  0.765  150  0.043 0.553   2.812    False
+
+
+=== ANTELACIÓN (apertura de Bet365 frente a su cierre, Europa 2019-26; tiempo real como sustituto de la previsión) ===
+partidos con apertura y cierre: 48202 (2019-07-26..2026-12-11); CIEGO 18406 en 41 meses
+Movimiento medio apertura→cierre de la cuota (%, negativo = baja la cuota = el mercado se mueve hacia ese lado):
+  todos       n  48202 · Menos 2,5 -0.05 % · Más 2,5 +0.60 % · empate +0.23 %
+  viento ≥25  n   6490 · Menos 2,5 -0.38 % · Más 2,5 +0.85 % · empate +0.24 %
+  viento ≥35  n   1564 · Menos 2,5 -0.38 % · Más 2,5 +0.92 % · empate +0.04 %
+  lluvia ≥5   n    809 · Menos 2,5 +1.05 % · Más 2,5 -0.45 % · empate +0.76 %
+  lluvia ≥10  n    158 · Menos 2,5 +1.25 % · Más 2,5 -0.59 % · empate +1.03 %
+  nieve       n    366 · Menos 2,5 -0.75 % · Más 2,5 +1.06 % · empate -0.13 %
+  ≤ −3 °C     n    129 · Menos 2,5 -3.50 % · Más 2,5 +4.16 % · empate -1.77 %
+  ≥ 27 °C     n   1303 · Menos 2,5 +0.27 % · Más 2,5 +0.54 % · empate -0.20 %
+
+ANTELACIÓN: 134 variantes (116 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~3.0) · aprueban 0 (azar ~0.15)
+(ninguna pasa entreno+elegir)
+-- mejores 10 por z en el CIEGO con n ≥ 80 (informativo):
+                                                  familia variante  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c   z_c  clv_c  roi_cierre_c  al_mes  aprueba
+              lluvia ≥ · Más 2,5 a la apertura · primeras        5   75  0.105  1.083  110  0.082  0.976  207  0.142 2.237  0.009         0.132   5.005    False
+                 lluvia ≥ · Más 2,5 a la apertura · todas        2  364 -0.062 -1.243  869 -0.013 -0.384 1454  0.055 2.210  0.000         0.055  35.155    False
+                 lluvia ≥ · Más 2,5 a la apertura · todas        5  112  0.040  0.457  237  0.064  1.014  460  0.093 2.092  0.008         0.087  11.122    False
+                 lluvia ≥ · Más 2,5 a la apertura · todas       10   26 -0.094 -0.548   52 -0.150 -1.109   80  0.187 1.736  0.013         0.171   1.934    False
+              lluvia ≥ · Más 2,5 a la apertura · primeras        2  217 -0.089 -1.489  389 -0.014 -0.304  617  0.063 1.726  0.001         0.063  14.918    False
+             racha ≥ · Menos 2,5 a la apertura · primeras       55  170 -0.017 -0.195  109 -0.132 -1.394  170  0.134 1.593  0.008         0.139   4.110    False
+lluvia ≥ · Más 2,5 a la apertura · bajas (E2,E3,EC,SC1-3)        2   30 -0.019 -0.106  259  0.017  0.280  443  0.065 1.463 -0.004         0.069  10.711    False
+                    temp ≥ · empate a la apertura · todas       30  122  0.276  1.701  124 -0.062 -0.449  138  0.205 1.329  0.008         0.200   3.337    False
+                 temp ≥ · empate a la apertura · primeras       27  275 -0.018 -0.181  236  0.085  0.781  309  0.126 1.266  0.014         0.112   7.471    False
+                 temp ≥ · empate a la apertura · primeras       30   86  0.250  1.238   60 -0.130 -0.659   89  0.228 1.121  0.009         0.225   2.152    False
+-- CLV medio en el CIEGO (apertura/cierre − 1) de las variantes con n ≥ 80, por mercado:
+                           count   mean    min   max
+merc                                                
+Menos 2,5 a la apertura   33.000  0.005 -0.013 0.023
+Más 2,5 a la apertura      7.000  0.004 -0.004 0.013
+empate a la apertura      33.000  0.002 -0.008 0.014
+no favorito a la apertura 32.000 -0.008 -0.019 0.004
