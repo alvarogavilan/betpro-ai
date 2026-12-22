@@ -1,5 +1,89 @@
-[   0.0 min] HTTP 406 https://gamma-api.polymarket.com/events/keyset?series_id=12185&closed=true&limit=100&order=startDate&ascending=false b'{"error":"gzip_required","hint":"send the header Accept-Encoding: gzip. /events and /events/keyset pages with limit above 50 are served compressed only."}'
-[   0.0 min] eventos NFL cerrados 0
-[   0.0 min] mercados 0 Counter()
-[   0.0 min] escrito poly_nfl.jsonl.gz 0 {'gamma-api.polymarket.com 406': 1}
-[   0.0 min] fin {'gamma-api.polymarket.com 406': 1}
+[   0.3 min] eventos NFL cerrados 815
+[   1.1 min] poly 200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 200}
+[   2.0 min] poly 400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 400}
+[   2.8 min] poly 600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 600}
+[   3.7 min] poly 800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 800}
+[   4.5 min] poly 1000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 1000}
+[   5.5 min] poly 1200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 1200}
+[   6.4 min] poly 1400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 1400}
+[   7.4 min] poly 1600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 1600}
+[   8.3 min] poly 1800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 1800}
+[   9.3 min] poly 2000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 2000}
+[  10.3 min] poly 2200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 2200}
+[  11.2 min] poly 2400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 2400}
+[  12.1 min] poly 2600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 2600}
+[  13.1 min] poly 2800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 2800}
+[  14.1 min] poly 3000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 3000}
+[  14.9 min] poly 3200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 3200}
+[  15.8 min] poly 3400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 3400}
+[  16.7 min] poly 3600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 3600}
+[  17.5 min] poly 3800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 3800}
+[  18.5 min] poly 4000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 4000}
+[  19.4 min] poly 4200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 4200}
+[  20.3 min] poly 4400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 4400}
+[  21.3 min] poly 4600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 4600}
+[  22.2 min] poly 4800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 4800}
+[  23.2 min] poly 5000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 5000}
+[  24.1 min] poly 5200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 5200}
+[  25.0 min] poly 5400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 5400}
+[  26.0 min] poly 5600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 5600}
+[  27.0 min] poly 5800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 5800}
+[  28.0 min] poly 6000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 6000}
+[  28.9 min] poly 6200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 6200}
+[  29.8 min] poly 6400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 6400}
+[  30.8 min] poly 6600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 6600}
+[  31.9 min] poly 6800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 6800}
+[  32.9 min] poly 7000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 7000}
+[  33.9 min] poly 7200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 7200}
+[  34.8 min] poly 7400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 7400}
+[  35.8 min] poly 7600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 7600}
+[  36.8 min] poly 7800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 7800}
+[  37.8 min] poly 8000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 8000}
+[  38.7 min] poly 8200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 8200}
+[  39.7 min] poly 8400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 8400}
+[  40.7 min] poly 8600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 8601}
+[  41.7 min] poly 8800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 8801}
+[  42.7 min] poly 9000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 9001}
+[  43.6 min] poly 9200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 9201}
+[  44.5 min] poly 9400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 9401}
+[  45.4 min] poly 9600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 9601}
+[  46.4 min] poly 9800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 9801}
+[  47.4 min] poly 10000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 10001}
+[  48.3 min] poly 10200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 10201}
+[  49.3 min] poly 10400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 10401}
+[  50.3 min] poly 10600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 10601}
+[  51.2 min] poly 10800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 10801}
+[  52.2 min] poly 11000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 11001}
+[  53.1 min] poly 11200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 11201}
+[  54.1 min] poly 11400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 11401}
+[  55.1 min] poly 11600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 11601}
+[  56.0 min] poly 11800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 11801}
+[  57.0 min] poly 12000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 12001}
+[  58.0 min] poly 12200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 12201}
+[  59.0 min] poly 12400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 12401}
+[  59.9 min] poly 12600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 12601}
+[  60.8 min] poly 12800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 12801}
+[  61.8 min] poly 13000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 13001}
+[  62.7 min] poly 13200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 13201}
+[  63.7 min] poly 13400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 13402}
+[  64.7 min] poly 13600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 13602}
+[  65.7 min] poly 13800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 13802}
+[  66.6 min] poly 14000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 14002}
+[  67.6 min] poly 14200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 14202}
+[  68.6 min] poly 14400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 14402}
+[  69.5 min] poly 14600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 14602}
+[  70.5 min] poly 14800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 14802}
+[  71.4 min] poly 15000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 15002}
+[  72.3 min] poly 15200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 15202}
+[  73.3 min] poly 15400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 15402}
+[  74.2 min] poly 15600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 15602}
+[  75.2 min] poly 15800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 15802}
+[  76.2 min] poly 16000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 16002}
+[  77.1 min] poly 16200 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 16202}
+[  78.0 min] poly 16400 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 16402}
+[  79.0 min] poly 16600 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 16602}
+[  79.9 min] poly 16800 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 16802}
+[  80.9 min] poly 17000 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 17002}
+[  80.9 min] mercados 17008 Counter({'totals': 6734, 'team_totals': 5343, 'first_half_team_totals': 3712, 'first_half_totals': 1219})
+[  81.0 min] escrito poly_nfl.jsonl.gz 17008 {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 17010}
+[  81.0 min] fin {'gamma-api.polymarket.com ok': 9, 'data-api.polymarket.com ok': 17010}
