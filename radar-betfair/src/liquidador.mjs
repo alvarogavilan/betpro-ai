@@ -12,6 +12,7 @@ import { veredictoLab } from './laboratorio-directo.mjs';
 import { golesLS } from './livescore.mjs';
 import { API as POLY, partido as partidoPoly, normEq } from './esports.mjs';
 import { enviarTelegram, trocear } from './envio.mjs';
+import { liquidarDobles, lineaDobles } from './dobles-viento.mjs';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -197,7 +198,7 @@ export function textoResultado(r) {
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
     `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}`;
 }
-export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
+export function textoDia(dia, recs, mes = [], total = [], corregido = false, dobles = '') {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
   const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}${corregido ? ' · <b>CORREGIDO</b>' : ''}`, ''];
   if (corregido) l.push('<i>El primer resumen se dejó fuera algunos avisos del directo que no se guardaron a tiempo. Este es el bueno.</i>', '');
@@ -235,6 +236,7 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const vt = total.filter((r) => r.tipo === 'nfl' && !r.papel && ['ganada', 'perdida', 'nula'].includes(r.estado));
   if (vt.length) { const gv = vt.filter((r) => r.estado === 'ganada').length, pv = vt.filter((r) => r.estado === 'perdida').length, bv = vt.reduce((s, r) => s + beneficio(r), 0), av = vt.reduce((s, r) => s + r.importe, 0);
     l.push(`🌬️ <b>Viento NFL desde el inicio:</b> ${gv} ganadas · ${pv} perdidas · ${eu(bv)}${av ? ` (${(100 * bv / av).toFixed(1).replace('.', ',')} %)` : ''}`); }
+  if (dobles) l.push(dobles);
   l.push('', '<i>Cálculo a la cuota mínima de cada pick. Si te dieron más, ganaste algo más: apúntalo en la app (Mis apuestas).</i>');
   return l.join('\n');
 }
@@ -284,6 +286,7 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   }
   if (avisados.length) log(`liquidador: ${avisados.length} resultados enviados`);
   if (avisados.length < nuevos.filter(esReal).length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
+  let nd = 0; try { nd = await liquidarDobles(dir, enviar, ahora); } catch (e) { log(`liquidador dobles: ${e.message}`); }
   // resumen del día: a partir de las 23:45, o de madrugada si el de ayer no salió
   let resumen = false;
   const hoy = diaMadrid(ahora), min = horaMadrid(ahora);
@@ -293,11 +296,11 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
     const delDia = leer(dir, 40).filter((r) => diaMadrid(r.enviado) === dia && r.estado !== 'sin_resultado');
     const delMes = leer(dir, 40).filter((r) => diaMadrid(r.enviado).slice(0, 7) === dia.slice(0, 7) && diaMadrid(r.enviado) <= dia);
     const fc = path.join(dir, 'resumenes', `${dia}.corregir`), corregido = fs.existsSync(fc);
-    const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia), corregido);
+    const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia), corregido, lineaDobles(dir, dia));
     let ok = true; for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
     if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length, corregido }) + '\n'); if (corregido) fs.rmSync(fc, { force: true }); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
   }
-  if (nuevos.length || resumen) {
+  if (nuevos.length || resumen || nd) {
     try { fs.writeFileSync(path.join(dir, 'README.md'), libroMd(leer(dir), ahora)); } catch (e) { log(`liquidador: README no actualizado (${e.message})`); }
     sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`);
   }
