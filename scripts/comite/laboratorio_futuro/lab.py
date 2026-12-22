@@ -155,12 +155,37 @@ def km(a, b):
 GENERICAS = {'stadium', 'stadion', 'stadio', 'estadio', 'estadi', 'stade', 'arena', 'park', 'field', 'ground', 'the', 'de', 'del', 'do', 'da', 'di', 'du',
              'la', 'le', 'el', 'municipal', 'football', 'sports', 'sport', 'complex', 'club', 'fc', 'of', 'and', 'u21', 'u23', 'b', 'ii'}
 ESTADIO = re.compile(r'stadium|stadion|stadio|estadio|estadi|stade|arena|park|ground|field|road|lane|bowl|oval|velodrome|dome|coliseum|colosseum', re.I)
-def wiki_coords(nombre, ciudad='', equipo=False):
+ISO3 = {'TUR': 'TR', 'CHN': 'CN', 'SVK': 'SK', 'PRT': 'PT', 'AUT': 'AT', 'NLD': 'NL', 'POL': 'PL', 'SWE': 'SE', 'DNK': 'DK', 'IRL': 'IE', 'MEX': 'MX',
+        'CHL': 'CL', 'ZAF': 'ZA', 'KOR': 'KR', 'PRY': 'PY', 'URY': 'UY', 'GTM': 'GT', 'HND': 'HN', 'SLV': 'SV', 'JAM': 'JM', 'HRV': 'HR', 'SRB': 'RS',
+        'SVN': 'SI', 'BIH': 'BA', 'MNE': 'ME', 'MKD': 'MK', 'UKR': 'UA', 'BLR': 'BY', 'EST': 'EE', 'ARM': 'AM', 'KAZ': 'KZ', 'ISR': 'IL', 'TUN': 'TN',
+        'CMR': 'CM', 'SEN': 'SN', 'ARE': 'AE', 'IRQ': 'IQ', 'VNM': 'VN', 'WSM': 'WS', 'SAM': 'WS', 'PNG': 'PG', 'MDA': 'MD', 'RUS': 'RU', 'CRI': 'CR',
+        'ENG': 'GB', 'SCO': 'GB', 'WAL': 'GB', 'NIR': 'GB', 'GBR': 'GB', 'EN': 'GB', 'UK': 'GB', 'PRI': 'PR', 'MAC': 'MO', 'BGD': 'BD', 'LKA': 'LK',
+        'NPL': 'NP', 'MNG': 'MN', 'KGZ': 'KG', 'TJK': 'TJ', 'TKM': 'TM', 'AGO': 'AO', 'COD': 'CD', 'COG': 'CG', 'ZMB': 'ZM', 'ZWE': 'ZW', 'MOZ': 'MZ',
+        'MLI': 'ML', 'BFA': 'BF', 'GIN': 'GN', 'BEN': 'BJ', 'NER': 'NE', 'TCD': 'TD', 'SDN': 'SD', 'LBY': 'LY', 'SYR': 'SY', 'YEM': 'YE', 'SWZ': 'SZ',
+        'GRD': 'GD', 'HTI': 'HT', 'DOM': 'DO', 'CUB': 'CU', 'TTO': 'TT', 'BRB': 'BB', 'SUR': 'SR', 'GUY': 'GY', 'NIC': 'NI', 'ABW': 'AW', 'CUW': 'CW',
+        'FRO': 'FO', 'GIB': 'GI', 'AND': 'AD', 'LIE': 'LI', 'MCO': 'MC', 'SMR': 'SM', 'KOS': 'XK', 'XKX': 'XK', 'GRC': 'GR', 'SAU': 'SA', 'DZA': 'DZ',
+        'LTU': 'LT', 'LVA': 'LV', 'MLT': 'MT', 'MYS': 'MY', 'SGP': 'SG', 'PHL': 'PH', 'TWN': 'TW', 'HKG': 'HK', 'NZL': 'NZ', 'AUS': 'AU', 'USA': 'US'}
+PAIS_SLUG = {'scotland': 'GB', 'scottish': 'GB', 'england': 'GB', 'english': 'GB', 'wales': 'GB', 'welsh': 'GB', 'northern-ireland': 'GB', 'premier-league': 'GB',
+             'efl': 'GB', 'fa-cup': 'GB', 'championship': 'GB', 'spain': 'ES', 'la-liga': 'ES', 'italy': 'IT', 'serie-a': 'IT', 'germany': 'DE', 'bundesliga': 'DE',
+             'france': 'FR', 'ligue-1': 'FR', 'portugal': 'PT', 'netherlands': 'NL', 'eredivisie': 'NL', 'belgium': 'BE', 'turkey': 'TR', 'greece': 'GR',
+             'egypt': 'EG', 'indonesia': 'ID', 'japan': 'JP', 'india': 'IN', 'saudi': 'SA', 'australia': 'AU', 'a-league': 'AU', 'brazil': 'BR', 'argentina': 'AR',
+             'mexico': 'MX', 'usa': 'US', 'mls': 'US', 'thailand': 'TH', 'vietnam': 'VN', 'azerbaijan': 'AZ', 'algeria': 'DZ', 'morocco': 'MA', 'ireland': 'IE'}
+def pais2(cc, slug=''):
+    cc = (cc or '').upper()
+    if cc.startswith('GB'): return 'GB'
+    if cc in ISO3: return ISO3[cc]
+    if len(cc) == 3: return cc[:2]
+    if len(cc) == 2: return cc
+    for k, v in PAIS_SLUG.items():
+        if k in (slug or ''): return v
+    return None
+
+def wiki_coords(nombre, ciudad='', equipo=False, pais=None):
     """Coordenadas del artículo de Wikipedia (inglés) que mejor encaja con el nombre del estadio (o, con equipo=True, el
     estadio del equipo local), o None. Exige que casi todas las palabras distintivas del nombre estén en el título."""
     if not nombre: return None
     q = (nombre + ' stadium') if equipo else nombre + (' ' + ciudad if ciudad else '')
-    j = WIKI.get('https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5&prop=coordinates&gsrsearch='
+    j = WIKI.get('https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5&prop=coordinates&coprop=country&gsrsearch='
                  + urllib.parse.quote(q))
     if j is None: return 'error'
     pages = sorted(((j or {}).get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
@@ -168,6 +193,8 @@ def wiki_coords(nombre, ciudad='', equipo=False):
     for p in pages:
         c = (p.get('coordinates') or [None])[0]
         if not c: continue
+        if pais and c.get('country') and c['country'].upper() != pais: continue
+        if equipo and not (pais and c.get('country')): continue     # el estadio del equipo solo vale si se puede comprobar el país
         tt = set(norm(p.get('title')).split())
         if equipo:
             if not ESTADIO.search(p.get('title', '')): continue
@@ -179,12 +206,12 @@ def geocodificar(ciudad, cc):
     if not ciudad: return None
     j = GEN.get('https://geocoding-api.open-meteo.com/v1/search?count=10&name=' + urllib.parse.quote(ciudad.split(',')[0]))
     rs = (j or {}).get('results') or []
-    ISO3 = {'ENG': 'GB', 'SCO': 'GB', 'WAL': 'GB', 'NIR': 'GB', 'GBR': 'GB', 'USA': 'US', 'PRI': 'PR'}
-    c2 = ISO3.get(cc, (cc or '')[:2])
+    c2 = pais2(cc)
     r2 = [r for r in rs if r.get('country_code') == c2] or []
     if not r2: return None
     return [round(r2[0]['latitude'], 4), round(r2[0]['longitude'], 4), 'geocoding:' + r2[0].get('name', '')]
 
+VS = 2   # versión de la lógica de sedes: al subirla se recalculan las sedes guardadas
 def resolver_sede(ev, SEDES):
     v = ev.get('venue') or {}
     dep = ev['type']
@@ -193,19 +220,20 @@ def resolver_sede(ev, SEDES):
         if t: return {'nombre': v.get('name'), 'lat': t[0], 'lon': t[1], 'cubierta': t[2], 'fuente': 'repo:sedes_tenis'}
     clave = f"{v.get('name') or ''}|{v.get('city') or ''}|{v.get('country_code') or ''}"
     loc = equipos({'nombre': ev.get('name')})[0] or ''
-    if clave == '||': clave = 'equipo|' + loc
+    if not v.get('name') and not v.get('city'): clave = f"equipo|{loc}|{v.get('country_code') or ''}"
+    P2 = pais2(v.get('country_code'), ev.get('full_slug'))
     previo = SEDES.get(clave)
-    if previo and 'intentos' in previo and (previo.get('lat') is not None or previo['intentos'] >= 3): s = dict(previo)
+    if previo and previo.get('v') == VS and (previo.get('lat') is not None or previo['intentos'] >= 3): s = dict(previo)
     else:
         sm = None
         if isinstance(v.get('latitude'), (int, float)) and isinstance(v.get('longitude'), (int, float)) and (v['latitude'] or v['longitude']):
             sm = [round(v['latitude'], 4), round(v['longitude'], 4)]
         busca = dep in EXTERIOR or (dep == 'ice_hockey_match' and (v.get('capacity') or 0) >= 30000)
         ciudad = v.get('city') if v.get('city') and v.get('city') != v.get('country_name') else ''
-        wk = wiki_coords(v.get('name'), ciudad) if busca and v.get('name') else None
+        wk = wiki_coords(v.get('name'), ciudad, pais=P2) if busca and v.get('name') else None
         fallo = wk == 'error'; wk = None if fallo else wk
         s = {'nombre': v.get('name'), 'ciudad': v.get('city'), 'pais': v.get('country_code'), 'capacidad': v.get('capacity'),
-             'intentos': (previo or {}).get('intentos', 0) + 1}
+             'intentos': ((previo or {}).get('intentos', 0) if (previo or {}).get('v') == VS else 0) + 1, 'v': VS}
         if wk and sm and km(wk, sm) > 30:
             # Smarkets a veces trae lat/lon cambiados o muy mal: si está a más de 1.000 km o invertido manda Wikipedia; si no, Smarkets
             inv = km(wk, [sm[1], sm[0]]) < 30
@@ -217,7 +245,7 @@ def resolver_sede(ev, SEDES):
         else:
             g = geocodificar(ciudad, v.get('country_code')) if ciudad else None
             if not g and busca and loc:
-                g = wiki_coords(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip(), equipo=True)
+                g = wiki_coords(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip(), equipo=True, pais=P2)
                 fallo = fallo or g == 'error'; g = None if g == 'error' else g
             if g: s.update(lat=g[0], lon=g[1], fuente=g[2])
         if s.get('lat') is None and not fallo: s['intentos'] = max(s['intentos'], 2)   # sin error de red: un reintento más y se deja
@@ -433,7 +461,7 @@ def vuelta(D, prueba=False):
     for e in evs:
         k = str(e['id'])
         s = E[k].get('sede')
-        if (s is None or s.get('lat') is None or 'intentos' not in s) and (e['type'] in EXTERIOR or e['type'] == 'tennis_match' or any(e is z for z, _ in toca)):
+        if (s is None or s.get('lat') is None or s.get('v') != VS) and (e['type'] in EXTERIOR or e['type'] == 'tennis_match' or any(e is z for z, _ in toca)):
             s = resolver_sede(e, SEDES); E[k]['sede'] = s
     cob = collections.Counter((e['type'], (E[str(e['id'])].get('sede') or {}).get('lat') is not None) for e in evs if e['type'] in EXTERIOR or e['type'] == 'tennis_match')
     print('sedes con coordenadas (deportes al aire libre): ' + ', '.join(f"{t.replace('_match', '')} {cob[(t, True)]}/{cob[(t, True)] + cob[(t, False)]}"
