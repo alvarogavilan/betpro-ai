@@ -1,0 +1,58 @@
+name: Baloncesto y hockey del mundo — datos (Polymarket, Kalshi, ESPN, Euroliga)
+# Descarga datos para scripts/comite/basket_hockey_mundo y los guarda en la rama de datos basket-hockey-mundo-datos. Solo datos: no envía nada.
+on:
+  workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'etapas (sonda kseries kops poly espn euroliga)'
+        default: 'sonda kseries'
+      series:
+        description: 'series de Kalshi para kops'
+        default: ''
+      liga:
+        description: 'liga ESPN (deporte/liga)'
+        default: 'basketball/womens-college-basketball'
+      temps:
+        description: 'temporadas ESPN (año de inicio)'
+        default: '2023 2024 2025 2026'
+      grupos:
+        description: 'parámetros extra del marcador ESPN'
+        default: '&groups=50'
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+      ETAPAS: ${{ inputs.etapas }}
+      SERIES: ${{ inputs.series }}
+      LIGA: ${{ inputs.liga }}
+      TEMPS: ${{ inputs.temps }}
+      GRUPOS: ${{ inputs.grupos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/basket_hockey_mundo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        run: |
+          mkdir -p d; set -o pipefail
+          for e in $ETAPAS; do
+            [[ "$e" =~ ^[a-z_]+$ ]] || exit 1
+            timeout 330m python3 -I scripts/comite/basket_hockey_mundo/descarga.py $e d 2>&1 | tee d/log_${e}_${{ github.run_number }}.txt || true
+          done
+          rm -f d/*.tmp; ls -la d
+      - name: Subir a la rama basket-hockey-mundo-datos
+        if: always()
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          for i in 1 2 3 4 5 6; do
+            rm -rf .git/index ./*; if git fetch -q --depth 1 origin basket-hockey-mundo-datos 2>/dev/null; then git checkout -q -f -B basket-hockey-mundo-datos FETCH_HEAD; else git checkout -q --orphan basket-hockey-mundo-datos 2>/dev/null || true; fi
+            cp -r ../d/* . && git add -A && git commit -qm "datos basket hockey mundo ${{ github.run_id }}" && git push -q origin HEAD:basket-hockey-mundo-datos && echo subido && break; sleep $((RANDOM % 20 + 5))
+          done

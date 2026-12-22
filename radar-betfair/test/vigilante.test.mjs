@@ -83,11 +83,11 @@ test('el multiplicador llega a los importes: reducir = mitad, pausar = 0', () =>
     assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 400), Math.max(0.5, Math.round(base * 0.5 * 2) / 2));
     assert.equal(stakeDirecto(400), 0); assert.ok(enPausa('P1T_2GOLES'));
     assert.equal(stakeValor('TENIS_ATP', 0.05, 2.5, 400) > 0, true);
-    // con horquilla 50-100: la mitad redondeada a 5 €
+    // con horquilla 50-100: nunca menos del mínimo (50 €)
     process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
     fijarSalud({}); const h = stakeValor('NBA2_K2', 0.03, 1.87, 20000);
     aplicarSalud(saludEspecialistas(picks('nba', 12, 23, 1.87)));
-    assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 20000), Math.max(5, Math.round(h * 0.5 / 5) * 5));
+    assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 20000), 50); assert.equal(h, 50);
   } finally { fijarSalud({}); process.env.APUESTA_MIN = env.APUESTA_MIN; process.env.APUESTA_MAX = env.APUESTA_MAX; if (env.APUESTA_MIN === undefined) delete process.env.APUESTA_MIN; if (env.APUESTA_MAX === undefined) delete process.env.APUESTA_MAX; }
 });
 
