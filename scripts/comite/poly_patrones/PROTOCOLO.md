@@ -31,3 +31,9 @@ frente al máximo por repetición) y aguanta las dos comprobaciones de precio.
 del mismo partido; se prueba si el desvío predice el resultado. (b) Fútbol europeo: Polymarket (última operación antes del corte
 del viernes/martes) frente a las cuotas tempranas y de cierre de football-data (Bet365, Pinnacle, Betfair): ¿anticipa el cierre?, y ROI de
 apostar en Bet365 a la cuota temprana cuando Polymarket da más probabilidad. (c) Polymarket frente a Smarkets con marca de tiempo (desde el 11/12).
+
+## Corrección (22/12/2026, tras la 1.ª pasada de la búsqueda)
+La 1.ª pasada destacaba «no habrá más goles» en fútbol. Era un error propio: los rasgos entre mercados (`c_fam`, `c_esc`, `c_s3`, `c_mml`) se
+calculaban solo con mercados que tuvieron operaciones DESPUÉS de la foto, y «ninguna otra línea se movió» delata que no hubo gol. Desde
+ahora la foto se guarda con el estado pasado aunque no haya operación posterior, y la varianza de cada celda no baja de la teórica
+p(1−p) (sin esto, celdas caras sin pérdidas daban z enormes). Las reglas de aprobación no cambian; el CIEGO se ve por segunda vez solo por este fallo.

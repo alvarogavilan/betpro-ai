@@ -1,0 +1,195 @@
+/home/runner/work/betpro-ai/betpro-ai/scripts/comite/poly_patrones/buscar.py:34: DeprecationWarning: `cut` is deprecated; use `bin_intervals` instead
+  mv = lambda a: pl.when((pl.col('lp') - pl.col(a)).is_null()).then(0).otherwise(1 + (pl.col('lp') - pl.col(a)).cut([-0.10, -0.03, 0.03, 0.10], labels=list('01234')).cast(pl.String).cast(pl.Int8))
+/home/runner/work/betpro-ai/betpro-ai/scripts/comite/poly_patrones/buscar.py:35: DeprecationWarning: `cut` is deprecated; use `bin_intervals` instead
+  niv = lambda ex, cs: ex.cut(cs, labels=[str(i) for i in range(len(cs) + 1)]).cast(pl.String).cast(pl.Int8)
+[     2s] foto_2024-01.parquet 24
+[     2s] foto_2024-03.parquet 6
+[     2s] foto_2024-04.parquet 89
+[     2s] foto_2024-05.parquet 190
+[     2s] foto_2024-06.parquet 1547
+[     2s] foto_2024-07.parquet 914
+[     2s] foto_2024-08.parquet 1080
+[     2s] foto_2024-09.parquet 4843
+[     2s] foto_2024-10.parquet 10377
+[     2s] foto_2024-11.parquet 16262
+[     2s] foto_2024-12.parquet 22362
+[     2s] foto_2025-01.parquet 20854
+[     2s] foto_2025-02.parquet 17246
+[     2s] foto_2025-03.parquet 22581
+[     2s] foto_2025-04.parquet 21440
+[     2s] foto_2025-05.parquet 21838
+[     2s] foto_2025-06.parquet 25357
+[     2s] foto_2025-07.parquet 23592
+[     3s] foto_2025-08.parquet 31762
+[     3s] foto_2025-09.parquet 47144
+[     3s] foto_2025-10.parquet 78979
+[     3s] foto_2025-11.parquet 131910
+[     3s] foto_2025-12.parquet 154446
+[     3s] foto_2026-01.parquet 278654
+[     3s] foto_2026-02.parquet 310897
+[     3s] foto_2026-03.parquet 124051
+[     4s] foto_2026-04.parquet 437992
+[     4s] foto_2026-05.parquet 429493
+[     4s] foto_2026-06.parquet 377188
+[     4s] foto_2026-07.parquet 417462
+[     5s] foto_2026-08.parquet 587222
+[     5s] foto_2026-09.parquet 554938
+[     6s] foto_2026-10.parquet 726418
+[     6s] foto_2026-11.parquet 695845
+[     6s] foto_2026-12.parquet 446157
+[     7s] cortes por deporte (inicio de ELEGIR y de CIEGO):
+    tenis 45351 2026-08-25 2026-10-20 2026-12-22
+    futbol 27752 2026-08-16 2026-10-18 2026-12-21
+    esports 24896 2026-06-25 2026-09-20 2026-12-21
+    ncaab 8199 2026-01-24 2026-03-29 2026-12-22
+    mlb 5064 2026-03-31 2026-07-04 2026-12-18
+    hockey_otros 4476 2026-03-15 2026-10-12 2026-12-21
+    basket 4342 2026-09-27 2026-11-08 2026-12-22
+    nba 3383 2025-11-09 2026-03-16 2026-12-22
+    ncaaf 2672 2026-09-12 2026-10-24 2026-12-21
+    criquet 2598 2026-07-16 2026-09-17 2026-12-21
+    nhl 1916 2026-03-02 2026-10-15 2026-12-22
+    ncaaw 1642 2026-11-07 2026-11-29 2026-12-22
+    mesa 1451 2026-11-24 2026-12-01 2026-12-22
+    futbol? 1429 2026-03-29 2026-09-19 2026-12-21
+    kbo_npb 1137 2026-07-25 2026-08-30 2026-11-08
+    nfl 1005 2025-10-26 2026-09-10 2026-12-22
+    ufc 874 2026-07-18 2026-09-26 2026-12-20
+    wnba 675 2026-05-15 2026-07-19 2026-11-01
+    otros 412 2026-09-04 2026-10-12 2026-12-19
+    f1 276 2026-07-03 2026-09-26 2026-12-13
+    golf 79 2026-06-18 2026-08-20 2026-12-16
+[     7s] apuestas (foto × lado): 6041160 · partidos 139629 · ROI de comprar todo -5.7 %
+[     8s] listo
+[     8s] plantillas 833 · repeticiones 200
+[    12s] 1 fino () probadas 1639 pasan 5 (azar 2.9 ) aprueban 1 (azar 0.1 )
+[    26s] 21 fino ('c_edad',) probadas 55066 pasan 179 (azar 119.8 ) aprueban 15 (azar 2.7 )
+[    40s] 41 ancho ('c_racha',) probadas 94359 pasan 302 (azar 196.7 ) aprueban 21 (azar 4.3 )
+[    52s] 61 minuto ('c_gran',) probadas 155977 pasan 535 (azar 356.9 ) aprueban 32 (azar 7.8 )
+[    66s] 81 todos_dep ('c_movini',) probadas 223525 pasan 729 (azar 505.1 ) aprueban 41 (azar 10.9 )
+[    81s] 101 fino ('c_hora', 'c_mov24') probadas 262983 pasan 856 (azar 586.5 ) aprueban 49 (azar 12.7 )
+[    91s] 121 fino ('c_dia', 'c_mov360') probadas 324464 pasan 1242 (azar 810.0 ) aprueban 77 (azar 18.1 )
+[   100s] 141 fino ('c_mov10', 'c_mov360') probadas 380981 pasan 1529 (azar 1029.6 ) aprueban 83 (azar 23.2 )
+[   111s] 161 fino ('c_mov60', 'c_mov24') probadas 447604 pasan 1765 (azar 1208.8 ) aprueban 94 (azar 27.3 )
+[   122s] 181 fino ('c_mov360', 'c_movini') probadas 510308 pasan 2011 (azar 1387.9 ) aprueban 109 (azar 31.4 )
+[   133s] 201 fino ('c_mov24', 'c_gran') probadas 572803 pasan 2341 (azar 1570.1 ) aprueban 125 (azar 35.4 )
+[   144s] 221 fino ('c_movap', 'c_vol') probadas 631836 pasan 2599 (azar 1741.2 ) aprueban 137 (azar 39.4 )
+[   155s] 241 fino ('c_movini', 'c_esc') probadas 697300 pasan 2880 (azar 1928.5 ) aprueban 150 (azar 43.4 )
+[   166s] 261 fino ('c_flu60', 'c_max') probadas 765001 pasan 3172 (azar 2122.2 ) aprueban 174 (azar 47.7 )
+[   176s] 281 fino ('c_gran', 'c_s3') probadas 833550 pasan 3475 (azar 2326.9 ) aprueban 185 (azar 52.0 )
+[   188s] 301 fino ('c_max', 'c_esc') probadas 895099 pasan 3758 (azar 2495.1 ) aprueban 203 (azar 55.8 )
+[   199s] 321 fino ('c_vol', 'liga') probadas 958473 pasan 4059 (azar 2664.4 ) aprueban 216 (azar 59.2 )
+[   210s] 341 fino ('c_fam', 'c_s3') probadas 1021319 pasan 4306 (azar 2823.0 ) aprueban 234 (azar 62.7 )
+[   221s] 361 ancho ('c_hora', 'c_max') probadas 1070735 pasan 4524 (azar 2955.3 ) aprueban 242 (azar 65.8 )
+[   232s] 381 ancho ('c_dia', 'c_g360') probadas 1124756 pasan 4740 (azar 3111.1 ) aprueban 249 (azar 69.2 )
+[   244s] 401 ancho ('c_mov10', 'c_g360') probadas 1179743 pasan 4900 (azar 3254.8 ) aprueban 255 (azar 72.4 )
+[   258s] 421 ancho ('c_mov60', 'c_max') probadas 1231616 pasan 5050 (azar 3369.6 ) aprueban 258 (azar 74.7 )
+[   271s] 441 ancho ('c_mov360', 'c_vol') probadas 1283735 pasan 5227 (azar 3488.7 ) aprueban 264 (azar 77.3 )
+[   283s] 461 ancho ('c_mov24', 'c_salto') probadas 1331799 pasan 5394 (azar 3594.3 ) aprueban 267 (azar 79.6 )
+[   296s] 481 ancho ('c_movap', 'c_mml') probadas 1382414 pasan 5577 (azar 3709.3 ) aprueban 278 (azar 82.0 )
+[   309s] 501 ancho ('c_flu10', 'c_max') probadas 1434003 pasan 5739 (azar 3826.4 ) aprueban 287 (azar 84.5 )
+[   323s] 521 ancho ('c_flu60', 'c_esc') probadas 1492953 pasan 5884 (azar 3952.3 ) aprueban 295 (azar 87.0 )
+[   336s] 541 ancho ('c_g360', 'c_edad') probadas 1545028 pasan 6052 (azar 4072.2 ) aprueban 300 (azar 89.4 )
+[   349s] 561 ancho ('c_racha', 'c_salto') probadas 1591849 pasan 6193 (azar 4169.1 ) aprueban 310 (azar 91.5 )
+[   362s] 581 ancho ('c_rango', 'liga') probadas 1638143 pasan 6320 (azar 4262.3 ) aprueban 315 (azar 93.3 )
+[   375s] 601 ancho ('c_s3', 'liga') probadas 1678824 pasan 6447 (azar 4341.4 ) aprueban 322 (azar 95.0 )
+[   391s] 621 todos_dep ('c_hora', 'c_esc') probadas 1752708 pasan 6655 (azar 4526.1 ) aprueban 330 (azar 99.0 )
+[   408s] 641 todos_dep ('c_dia', 'c_esc') probadas 1834073 pasan 6906 (azar 4747.2 ) aprueban 337 (azar 103.6 )
+[   426s] 661 todos_dep ('c_mov10', 'c_s3') probadas 1897548 pasan 7056 (azar 4870.5 ) aprueban 343 (azar 106.0 )
+[   444s] 681 todos_dep ('c_mov360', 'c_mov24') probadas 1961098 pasan 7241 (azar 4999.2 ) aprueban 345 (azar 108.4 )
+[   462s] 701 todos_dep ('c_mov24', 'c_flu60') probadas 2028390 pasan 7449 (azar 5139.1 ) aprueban 349 (azar 111.2 )
+[   480s] 721 todos_dep ('c_movap', 'c_vol') probadas 2094159 pasan 7639 (azar 5279.8 ) aprueban 354 (azar 114.1 )
+[   499s] 741 todos_dep ('c_movini', 'c_s3') probadas 2157275 pasan 7822 (azar 5405.9 ) aprueban 359 (azar 116.4 )
+[   519s] 761 todos_dep ('c_flu60', 'c_rango') probadas 2229801 pasan 8014 (azar 5549.2 ) aprueban 363 (azar 119.2 )
+[   538s] 781 todos_dep ('c_g360', 'c_vol') probadas 2299525 pasan 8214 (azar 5694.0 ) aprueban 374 (azar 121.9 )
+[   557s] 801 todos_dep ('c_racha', 'c_salto') probadas 2358482 pasan 8355 (azar 5799.6 ) aprueban 380 (azar 124.0 )
+[   577s] 821 todos_dep ('c_edad', 'c_esc') probadas 2418722 pasan 8531 (azar 5909.3 ) aprueban 387 (azar 126.2 )
+[   588s] 833 todos_dep ('c_s3', 'c_mml') probadas 2450872 pasan 8631 (azar 5967.4 ) aprueban 391 (azar 127.4 )
+
+===== RESUMEN =====
+combinaciones existentes examinadas 67,431,077 · celdas con muestra suficiente 2,450,872 · estadísticos calculados (con repeticiones) 1,477,875,816
+pasan ENTRENO+ELEGIR: 8631 (azar: media 5967 · p5 5379 · p95 6737; p = 0.000)
+aprueban además CIEGO z>1,65: 391 (azar: media 127 · p5 90 · p95 178; p = 0.000) · tasa CIEGO real 0.045 · azar 0.021
+z máximo del CIEGO: real 6.94 · azar mediana 3.51 p95 4.65
+BH 10 % sobre 8631 candidatas: 59
+z  6.94 | todos     todos                    eqA        0.85 todos_dep 3h-10min antes {"c_mov360": 3, "c_dia": 1}                                  | n 468/201 ROI +3.2 z +1.6 | n 182/78 ROI +2.8 z +1.1 | n 222/111 ROI +7.5 z +6.9
+z  5.46 | futbol    soccer_exact_score       si         0.65 ancho     110-180'       {"c_fam": 0, "c_salto": 4}                                   | n 113/111 ROI +6.6 z +2.2 | n 293/288 ROI +7.1 z +3.7 | n 383/380 ROI +7.9 z +5.5
+z  5.37 | todos     todos                    eqA        0.85 todos_dep 60-100'        {"c_movini": 3, "c_mov10": 4}                                | n 156/148 ROI +3.3 z +1.6 | n 76/75 ROI +4.4 z +1.5 | n 83/82 ROI +7.3 z +5.4
+z  5.36 | ncaab     moneyline                eqB        0.85 fino      10-50'         {"c_edad": 1, "c_mov60": 3}                                  | n 164/133 ROI +2.9 z +1.3 | n 145/116 ROI +3.7 z +1.7 | n 83/70 ROI +7.3 z +5.4
+z  5.15 | futbol    soccer_exact_score       si         0.65 ancho     110-180'       {"c_fam": 0}                                                 | n 115/111 ROI +6.9 z +2.4 | n 310/303 ROI +7.1 z +3.8 | n 408/401 ROI +7.6 z +5.1
+z  5.03 | futbol    first_half_totals        menos      0.65 ancho     10-50'         {"c_fam": 0, "c_vol": 2}                                     | n 155/139 ROI +7.4 z +2.1 | n 455/417 ROI +4.6 z +2.1 | n 653/614 ROI +8.1 z +5.0
+z  4.97 | futbol    moneyline                empate_no  0.85 fino      110-180'       {"c_s3": 0, "c_mov10": 5}                                    | n 111/111 ROI +5.3 z +3.1 | n 69/69 ROI +6.1 z +3.9 | n 84/84 ROI +6.6 z +5.0
+z  4.95 | tenis     moneyline                eqA        0.85 fino      110-180'       {"c_movap": 5, "c_mov60": 3}                                 | n 198/153 ROI +3.2 z +1.6 | n 95/85 ROI +3.6 z +1.4 | n 71/59 ROI +8.0 z +5.0
+z  4.95 | futbol    soccer_exact_score       si         0.65 ancho     110-180'       {"c_fam": 0, "c_g360": 1}                                    | n 108/104 ROI +6.4 z +2.1 | n 294/287 ROI +7.1 z +3.6 | n 399/392 ROI +7.5 z +4.9
+z  4.81 | futbol    soccer_exact_score       si         0.65 ancho     110-180'       {"c_fam": 0, "c_max": 2}                                     | n 114/110 ROI +6.8 z +2.3 | n 295/288 ROI +6.9 z +3.5 | n 391/384 ROI +7.4 z +4.8
+z  4.67 | todos     todos                    eq1_si     0.85 todos_dep 10-50'         {"c_fam": 0, "c_edad": 0}                                    | n 122/110 ROI +3.4 z +1.4 | n 56/54 ROI +4.0 z +1.2 | n 72/69 ROI +7.3 z +4.7
+z  4.31 | futbol    totals                   menos      0.85 fino      110-180'       {"c_fam": 0, "c_g360": 2}                                    | n 195/195 ROI +2.0 z +1.0 | n 206/206 ROI +3.9 z +2.3 | n 272/272 ROI +5.2 z +4.3
+z  4.30 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_salto": 4, "c_rango": 0}                                 | n 108/108 ROI +5.3 z +3.1 | n 149/149 ROI +5.1 z +2.8 | n 159/159 ROI +5.9 z +4.3
+z  4.22 | tenis     moneyline                eqA        0.85 fino      110-180'       {"c_movini": 5, "c_mov60": 3}                                | n 171/135 ROI +3.8 z +1.9 | n 78/71 ROI +3.6 z +1.3 | n 62/50 ROI +7.8 z +4.2
+z  4.22 | tenis     moneyline                eqA        0.85 fino      110-180'       {"c_flu10": 5, "c_mov60": 4}                                 | n 220/203 ROI +2.4 z +1.3 | n 138/123 ROI +3.0 z +1.3 | n 68/65 ROI +7.0 z +4.2
+z  4.20 | futbol    totals                   menos      0.65 ancho     110-180'       {"c_fam": 0}                                                 | n 1082/1049 ROI +1.4 z +1.1 | n 1112/1089 ROI +3.5 z +3.1 | n 1254/1232 ROI +4.1 z +4.2
+z  4.14 | futbol    totals                   menos      0.65 ancho     110-180'       {"c_fam": 0, "c_movap": 5}                                   | n 455/443 ROI +2.3 z +1.3 | n 591/586 ROI +4.0 z +2.9 | n 741/732 ROI +4.9 z +4.1
+z  4.06 | todos     todos                    hcap+      0.85 todos_dep 3h-10min antes {"c_salto": 3, "c_dia": 6}                                   | n 130/121 ROI +3.1 z +1.3 | n 62/61 ROI +5.1 z +1.6 | n 56/51 ROI +8.2 z +4.1
+z  4.02 | tenis     moneyline                eqB        0.85 fino      10-50'         {"c_max": 3, "c_g360": 1}                                    | n 361/247 ROI +2.7 z +1.4 | n 177/128 ROI +2.6 z +1.1 | n 146/109 ROI +6.1 z +4.0
+z  3.99 | futbol    moneyline                eq1_no     0.85 minuto    -60            {"c_hora": 4}                                                | n 151/151 ROI +2.8 z +1.3 | n 97/97 ROI +3.8 z +1.4 | n 80/80 ROI +7.9 z +4.0
+z  3.91 | tenis     moneyline                eqB        0.85 fino      110-180'       {"c_max": 2, "c_mov10": 4}                                   | n 236/210 ROI +2.9 z +1.4 | n 132/121 ROI +3.3 z +1.4 | n 113/104 ROI +6.7 z +3.9
+z  3.88 | futbol    spreads                  hcap+      0.85 fino      10-50'         {"c_rango": 2, "c_hora": 5}                                  | n 230/135 ROI +2.8 z +1.4 | n 83/62 ROI +3.2 z +1.1 | n 170/116 ROI +6.2 z +3.9
+z  3.87 | futbol    totals                   menos      0.85 fino      110-180'       {"c_fam": 0, "c_gran": 8}                                    | n 158/158 ROI +6.0 z +3.9 | n 202/202 ROI +3.2 z +1.8 | n 309/309 ROI +4.7 z +3.9
+z  3.82 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_gran": 4, "c_mov24": 0}                                  | n 106/104 ROI +7.4 z +6.9 | n 176/175 ROI +4.1 z +2.3 | n 254/254 ROI +4.9 z +3.8
+z  3.79 | tenis     moneyline                eqB        0.75 minuto    40             {"c_movap": 4}                                               | n 129/129 ROI +6.9 z +1.9 | n 63/63 ROI +7.2 z +1.4 | n 61/61 ROI +15.0 z +3.8
+z  3.77 | todos     todos                    eq1_no     0.75 todos_dep 60-100'        {"c_salto": 2, "c_max": 1}                                   | n 235/199 ROI +4.0 z +1.3 | n 91/73 ROI +6.4 z +1.3 | n 108/87 ROI +14.1 z +3.8
+z  3.73 | tenis     moneyline                eqB        0.85 fino      60-100'        {"c_vol": 2, "c_mov360": 0}                                  | n 185/133 ROI +3.8 z +1.7 | n 148/107 ROI +3.5 z +1.5 | n 162/122 ROI +5.7 z +3.7
+z  3.71 | futbol    moneyline                eq1_no     0.65 fino      3h-10min antes {"c_movap": 4, "c_hora": 4}                                  | n 284/153 ROI +9.2 z +1.8 | n 137/83 ROI +7.7 z +1.1 | n 150/82 ROI +20.2 z +3.7
+z  3.64 | todos     todos                    no         0.65 todos_dep 60-100'        {"c_rango": 4, "c_gran": 5}                                  | n 203/178 ROI +7.7 z +1.7 | n 74/68 ROI +7.8 z +1.0 | n 80/78 ROI +19.7 z +3.6
+z  3.62 | todos     todos                    eq1_no     0.65 todos_dep 3h-10min antes {"c_movap": 4, "c_hora": 4}                                  | n 447/241 ROI +4.6 z +1.0 | n 141/86 ROI +7.6 z +1.1 | n 153/84 ROI +19.6 z +3.6
+z  3.59 | futbol    first_half_totals        menos      0.65 ancho     10-50'         {"c_s3": 0, "c_vol": 2}                                      | n 112/101 ROI +13.4 z +3.9 | n 223/189 ROI +8.1 z +2.8 | n 367/326 ROI +7.6 z +3.6
+z  3.59 | futbol    moneyline                eq1_no     0.85 fino      3h-10min antes {"c_s3": 0, "c_hora": 4}                                     | n 187/131 ROI +3.4 z +1.4 | n 155/101 ROI +6.4 z +2.4 | n 178/117 ROI +6.0 z +3.6
+z  3.56 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_rango": 0}                                               | n 109/109 ROI +5.3 z +3.1 | n 152/151 ROI +5.2 z +3.0 | n 162/162 ROI +5.3 z +3.6
+z  3.55 | todos     todos                    hcap+      0.85 todos_dep 60-100'        {"c_mov360": 4, "c_hora": 5}                                 | n 157/112 ROI +3.2 z +1.5 | n 126/104 ROI +3.0 z +1.3 | n 194/154 ROI +5.6 z +3.5
+z  3.54 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_salto": 4, "c_mov24": 0}                                 | n 149/147 ROI +5.1 z +3.1 | n 292/289 ROI +3.2 z +2.1 | n 413/411 ROI +4.0 z +3.5
+z  3.49 | futbol    totals                   menos      0.65 ancho     3h-10min antes {"c_esc": 0, "c_fam": 2}                                     | n 149/143 ROI +4.4 z +1.1 | n 59/58 ROI +9.8 z +1.5 | n 71/69 ROI +15.7 z +3.5
+z  3.49 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_rango": 0, "c_g360": 1}                                  | n 105/105 ROI +5.2 z +2.9 | n 147/147 ROI +5.8 z +3.5 | n 160/160 ROI +5.3 z +3.5
+z  3.48 | futbol    both_teams_to_score      no         0.65 ancho     60-100'        {"c_mov60": 4, "c_mov10": 4}                                 | n 190/173 ROI +5.1 z +1.3 | n 76/67 ROI +13.7 z +2.7 | n 103/98 ROI +15.1 z +3.5
+z  3.45 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4, "c_mov24": 0}                                   | n 121/117 ROI +4.0 z +2.0 | n 235/231 ROI +3.1 z +1.8 | n 322/321 ROI +4.3 z +3.4
+z  3.44 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_rango": 0, "c_max": 2}                                   | n 108/108 ROI +5.3 z +3.0 | n 148/148 ROI +5.8 z +3.5 | n 159/159 ROI +5.3 z +3.4
+z  3.44 | futbol    totals                   menos      0.85 fino      110-180'       {"c_fam": 0, "c_movini": 5}                                  | n 252/250 ROI +2.7 z +1.7 | n 346/345 ROI +2.1 z +1.4 | n 452/452 ROI +3.8 z +3.4
+z  3.38 | futbol    totals                   menos      0.65 ancho     110-180'       {"c_fam": 0, "c_mov24": 0}                                   | n 586/570 ROI +4.6 z +2.9 | n 744/725 ROI +2.9 z +2.1 | n 944/929 ROI +3.8 z +3.4
+z  3.37 | tenis     moneyline                eqA        0.65 ancho     3h-10min antes {"c_edad": 2, "c_racha": 4}                                  | n 457/398 ROI +2.6 z +1.1 | n 118/103 ROI +5.4 z +1.1 | n 105/92 ROI +14.2 z +3.4
+z  3.34 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4}                                                 | n 174/170 ROI +2.6 z +1.3 | n 283/279 ROI +3.4 z +2.2 | n 365/362 ROI +4.0 z +3.3
+z  3.33 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4, "c_g360": 1}                                    | n 148/144 ROI +4.1 z +2.3 | n 263/260 ROI +2.9 z +1.8 | n 348/345 ROI +4.1 z +3.3
+z  3.33 | futbol    soccer_exact_score       si         0.85 minuto    110            {"c_mov24": 0}                                               | n 109/109 ROI +4.7 z +2.4 | n 243/243 ROI +4.2 z +2.7 | n 385/383 ROI +3.9 z +3.3
+z  3.30 | tenis     moneyline                eqA        0.65 fino      110-180'       {"c_salto": 4, "c_hora": 1}                                  | n 120/110 ROI +12.3 z +2.2 | n 111/103 ROI +8.1 z +1.4 | n 58/54 ROI +22.4 z +3.3
+z  3.28 | todos     todos                    eqB        0.55 todos_dep 10-50'         {"c_gran": 5, "c_mov24": 4}                                  | n 241/201 ROI +7.4 z +1.3 | n 100/90 ROI +11.6 z +1.4 | n 59/51 ROI +30.0 z +3.3
+z  3.28 | futbol    first_half_totals        menos      0.65 ancho     10-50'         {"c_s3": 0, "c_flu10": 5}                                    | n 172/149 ROI +3.9 z +1.1 | n 464/405 ROI +8.2 z +4.2 | n 1132/946 ROI +4.3 z +3.3
+z  3.27 | todos     todos                    empate_no  0.65 todos_dep 10-50'         {"c_mml": 1, "c_s3": 0}                                      | n 180/175 ROI +5.0 z +1.1 | n 105/101 ROI +7.9 z +1.4 | n 81/78 ROI +18.4 z +3.3
+z  3.26 | esports   child_moneyline          eqA        0.65 ancho     10-50'         {"c_salto": 0, "c_flu10": 0}                                 | n 135/132 ROI +5.1 z +1.1 | n 98/93 ROI +6.6 z +1.3 | n 87/85 ROI +16.2 z +3.3
+z  3.25 | futbol    moneyline                eq1_no     0.85 fino      110-180'       {"c_g360": 1, "c_hora": 4}                                   | n 112/106 ROI +3.7 z +1.7 | n 68/64 ROI +3.8 z +1.4 | n 83/79 ROI +6.1 z +3.3
+z  3.21 | esports   moneyline                eqA        0.75 fino      10-50'         {"c_movini": 3, "c_movap": 4}                                | n 278/216 ROI +3.7 z +1.1 | n 158/136 ROI +7.0 z +1.8 | n 145/128 ROI +10.2 z +3.2
+z  3.21 | tenis     moneyline                eqA        0.85 fino      110-180'       {"c_rango": 2, "c_vol": 1}                                   | n 157/126 ROI +5.3 z +2.7 | n 158/135 ROI +4.0 z +1.8 | n 76/62 ROI +6.7 z +3.2
+z  3.20 | futbol    totals                   menos      0.85 fino      110-180'       {"c_fam": 0, "c_max": 3}                                     | n 190/190 ROI +3.8 z +2.1 | n 225/225 ROI +3.3 z +2.0 | n 341/341 ROI +4.0 z +3.2
+z  3.18 | futbol    both_teams_to_score      no         0.85 fino      60-100'        {"c_s3": 0, "c_mov10": 4}                                    | n 151/143 ROI +3.7 z +1.6 | n 103/100 ROI +2.9 z +1.0 | n 106/94 ROI +6.6 z +3.2
+z  3.18 | futbol    first_half_totals        menos      0.65 ancho     10-50'         {"c_s3": 0, "c_mov10": 5}                                    | n 158/143 ROI +5.8 z +1.7 | n 455/402 ROI +7.1 z +3.6 | n 1131/937 ROI +4.5 z +3.2
+z  3.14 | ncaab     moneyline                eqB        0.85 fino      10-50'         {"c_edad": 1, "c_mov360": 3}                                 | n 159/133 ROI +3.1 z +1.6 | n 143/111 ROI +2.7 z +1.2 | n 83/72 ROI +5.9 z +3.1
+z  3.12 | todos     todos                    eqA        0.85 todos_dep 10-50'         {"c_movap": 3, "c_mov360": 2}                                | n 175/158 ROI +3.4 z +1.6 | n 113/94 ROI +3.3 z +1.2 | n 86/82 ROI +7.0 z +3.1
+z  3.12 | ncaab     moneyline                eqB        0.85 fino      10-50'         {"c_mml": 1, "c_vol": 2}                                     | n 166/131 ROI +2.6 z +1.1 | n 126/102 ROI +2.8 z +1.1 | n 80/64 ROI +6.1 z +3.1
+z  3.11 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4, "c_salto": 4}                                   | n 158/156 ROI +3.1 z +1.6 | n 269/267 ROI +3.0 z +1.9 | n 355/352 ROI +3.9 z +3.1
+z  3.10 | futbol    moneyline                empate_no  0.65 fino      10-50'         {"c_mml": 1, "c_s3": 0}                                      | n 179/174 ROI +4.8 z +1.0 | n 99/96 ROI +6.2 z +1.0 | n 74/72 ROI +18.2 z +3.1
+z  3.10 | futbol    totals                   menos      0.85 fino      110-180'       {"c_fam": 0, "c_mov360": 5}                                  | n 217/215 ROI +2.1 z +1.1 | n 282/281 ROI +2.4 z +1.5 | n 354/354 ROI +3.9 z +3.1
+z  3.10 | futbol    first_half_totals        menos      0.75 fino      10-50'         {"c_mov360": 5, "c_mov60": 5}                                | n 127/109 ROI +6.4 z +1.7 | n 345/305 ROI +2.7 z +1.0 | n 565/490 ROI +5.8 z +3.1
+z  3.09 | futbol    moneyline                eq1_no     0.85 fino      3h-10min antes {"c_max": 2, "c_hora": 4}                                    | n 354/192 ROI +3.1 z +1.4 | n 229/134 ROI +4.9 z +2.1 | n 232/133 ROI +5.4 z +3.1
+z  3.07 | tenis     moneyline                eqA        0.55 fino      10-50'         {"c_mml": 4, "c_max": 4}                                     | n 167/140 ROI +12.2 z +1.9 | n 85/59 ROI +11.8 z +1.1 | n 77/55 ROI +29.3 z +3.1
+z  3.05 | futbol    moneyline                eq1_no     0.85 fino      3h-10min antes {"c_g360": 1, "c_hora": 4}                                   | n 310/163 ROI +3.5 z +1.6 | n 217/122 ROI +6.3 z +2.8 | n 213/117 ROI +5.6 z +3.1
+z  3.04 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4, "c_gran": 4}                                    | n 112/110 ROI +6.2 z +4.5 | n 148/147 ROI +3.0 z +1.4 | n 200/199 ROI +4.6 z +3.0
+z  2.98 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_salto": 4}                                               | n 203/200 ROI +3.0 z +1.7 | n 351/347 ROI +3.6 z +2.7 | n 461/457 ROI +3.4 z +3.0
+z  2.98 | todos     todos                    hcap+      0.85 todos_dep 10-50'         {"c_mov24": 3, "c_hora": 5}                                  | n 258/162 ROI +3.5 z +2.1 | n 129/77 ROI +3.5 z +1.2 | n 139/87 ROI +5.7 z +3.0
+z  2.97 | todos     todos                    eqB        0.85 todos_dep 10-50'         {"c_rango": 1, "c_flu60": 4}                                 | n 208/176 ROI +3.4 z +1.5 | n 105/92 ROI +3.2 z +1.2 | n 92/84 ROI +6.2 z +3.0
+z  2.95 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_mml": 4, "c_max": 2}                                     | n 149/145 ROI +4.1 z +2.3 | n 256/253 ROI +3.1 z +1.9 | n 331/328 ROI +3.8 z +2.9
+z  2.93 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_flu60": 0}                                               | n 110/110 ROI +7.1 z +7.0 | n 126/126 ROI +6.3 z +3.6 | n 146/145 ROI +4.8 z +2.9
+z  2.93 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_g360": 1, "c_flu60": 0}                                  | n 108/108 ROI +7.1 z +6.9 | n 123/123 ROI +6.3 z +3.5 | n 146/145 ROI +4.8 z +2.9
+z  2.92 | esports   child_moneyline          eqA        0.55 fino      60-100'        {"c_mml": 1, "c_edad": 0}                                    | n 102/101 ROI +11.7 z +1.6 | n 67/65 ROI +10.0 z +1.1 | n 83/80 ROI +22.6 z +2.9
+z  2.91 | esports   moneyline                eqA        0.75 minuto    130            {"c_max": 3}                                                 | n 104/104 ROI +4.9 z +1.2 | n 73/73 ROI +6.2 z +1.2 | n 68/68 ROI +12.5 z +2.9
+z  2.91 | futbol    soccer_exact_score       si         0.85 fino      110-180'       {"c_rango": 0, "c_flu10": 0}                                 | n 107/107 ROI +6.3 z +4.4 | n 133/133 ROI +6.2 z +3.8 | n 146/146 ROI +4.8 z +2.9
+z  2.91 | ncaab     moneyline                eqB        0.85 fino      10-50'         {"c_vol": 2, "c_mov60": 3}                                   | n 234/171 ROI +2.4 z +1.1 | n 172/129 ROI +3.3 z +1.5 | n 101/80 ROI +5.5 z +2.9
+z  2.90 | esports   child_moneyline          eqB        0.75 fino      60-100'        {"c_rango": 3, "c_hora": 2}                                  | n 121/105 ROI +8.3 z +2.2 | n 74/70 ROI +10.1 z +2.2 | n 60/52 ROI +13.4 z +2.9
+z  2.88 | todos     todos                    eqA        0.85 todos_dep 3h-10min antes {"c_mml": 1, "c_dia": 1}                                     | n 502/231 ROI +2.6 z +1.3 | n 228/99 ROI +2.9 z +1.2 | n 271/136 ROI +4.8 z +2.9
+[   589s] fin
