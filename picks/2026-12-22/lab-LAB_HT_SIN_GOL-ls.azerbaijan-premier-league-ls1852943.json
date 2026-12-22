@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.azerbaijan-premier-league-ls1852943",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T15:30:51.171Z",
+ "inicio": "2026-12-22T15:30:51.171Z",
+ "partido": "Sumqayit – FC Kapaz",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.azerbaijan-premier-league",
+  "evento": "ls1852943",
+  "dia": "2026-12-22",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
