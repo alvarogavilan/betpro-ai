@@ -1,1 +1,4 @@
-ETAPA="sondeo"
+ETAPA="espn wiki"
+ESPN_LIGAS="ufc pfl"
+ESPN_DESDE=2013
+MINUTOS=140

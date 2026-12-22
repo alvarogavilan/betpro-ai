@@ -198,5 +198,42 @@ def espn():
     json.dump(A, gzip.open(fa, 'wt')); print('atletas', len(A))
 
 
-dict(sondeo=sondeo, kalshi=kalshi, poly=poly, espn=espn)[ET]()
+def wiki():
+    """Artículos de Wikipedia de los eventos de UFC desde el volcado oficial (dumps.wikimedia.org), que es la vía prevista para lecturas
+    en bloque (la API responde 429 desde estas redes y no se fuerza). Una sola conexión: índice y luego solo los bloques necesarios."""
+    import bz2
+    B = 'https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream'
+    ab = lambda u, h={}: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-biblioteca/1.0', **h}), timeout=300)
+    rx = re.compile(os.environ.get('WIKI_RX', r'^(UFC \d|UFC on |UFC Fight Night|UFC Freedom|\d{4} in UFC|The Ultimate Fighter: .*Finale|UFC: )'))
+    d = bz2.BZ2Decompressor(); resto = b''; off = []; q = {}; ult = None; esp = []
+    with ab(B + '-index.txt.bz2') as r:
+        while True:
+            b = r.read(1 << 20)
+            if not b: break
+            while b:
+                if d.eof: d = bz2.BZ2Decompressor()
+                x = resto + d.decompress(b); b = d.unused_data if d.eof else b''
+                ls = x.split(b'\n'); resto = ls.pop()
+                for l in ls:
+                    o, _, t = l.decode('utf8', 'replace').split(':', 2)
+                    if o != ult:
+                        for z in esp: q[z] = int(o)
+                        esp = []; ult = o
+                    if rx.match(t):
+                        o = int(o)
+                        if o not in q: esp.append(o); q[o] = None
+    print('bloques', len(q), f'{(time.time() - T0) / 60:.0f} min', flush=True); O = {}
+    for a, z in sorted(q.items()):
+        if not z: continue
+        with ab(B + '.xml.bz2', {'Range': f'bytes={a}-{z - 1}'}) as r: x = bz2.decompress(r.read()).decode('utf8', 'replace')
+        for p in re.findall(r'<page>.*?</page>', x, re.S):
+            t = re.search(r'<title>(.*?)</title>', p).group(1)
+            if rx.match(t) and '<redirect ' not in p:
+                m = re.search(r'<text[^>]*>(.*?)</text>', p, re.S)
+                if m: O[t] = m.group(1)
+        time.sleep(0.3)
+    json.dump(O, gzip.open(f'{DIR}/wiki_ufc.json.gz', 'wt')); print('artículos', len(O), sum(map(len, O.values())))
+
+
+dict(sondeo=sondeo, kalshi=kalshi, poly=poly, espn=espn, wiki=wiki)[ET]()
 print(ET, f'{(time.time() - T0) / 60:.1f} min')
