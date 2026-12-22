@@ -62,6 +62,19 @@ def ts(s):
         except Exception: return None
 
 
+MESES = dict(JAN=1, FEB=2, MAR=3, APR=4, MAY=5, JUN=6, JUL=7, AUG=8, SEP=9, OCT=10, NOV=11, DEC=12)
+
+
+def inicio_ticker(ev):
+    """Hora de inicio (unix) si el evento la lleva: SERIE-26DEC131505ROCPRO = 13/12/2026 15:05 hora del Este."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    m = re.search(r'-(\d\d)([A-Z]{3})(\d\d)([012]\d[0-5]\d)', ev)
+    if not m or m[2] not in MESES: return None
+    try: return int(datetime(2000 + int(m[1]), MESES[m[2]], int(m[3]), int(m[4][:2]), int(m[4][2:]), tzinfo=ZoneInfo('America/New_York')).timestamp())
+    except ValueError: return None
+
+
 RX = re.compile(r'basket|hockey|euroleague|eurocup|\bacb\b|\bnbl\b|\bcba\b|\bkbl\b|\bbbl\b|\bbsl\b|\blnb\b|\bbcl\b|\bkhl\b|\bshl\b|\bahl\b|\bdel\b|liiga|'
                 r'NCAAMB|NCAAWB|NCAAB|KHL|SHL|AHL|KXDEL|LIIGA|EUROLEAGUE|EUROCUP|KXACB|KXNBL|KXCBA|KXKBL|KXBBL|KXBSL|KXLNB|KXBCL|KXJB|BLEAGUE|IIHF|HOCKEY', re.I)
 NO = re.compile(r'NHL|WNBA|KXNBA|SUMMER|\bNBA\b')
@@ -99,7 +112,7 @@ def kops():
         def uno(m):
             if time.time() - T0 > LIM: return None
             tr = []
-            fin = ts(m.get('occurrence_datetime')) or ts(m.get('expected_expiration_time')) or ts(m.get('close_time'))
+            fin = inicio_ticker(m['event_ticker']) or ts(m.get('occurrence_datetime')) or ts(m.get('expected_expiration_time')) or ts(m.get('close_time'))
             if float(m.get('volume_fp') or m.get('volume') or 0) > 0 and fin:
                 q = dict(ticker=m['ticker'], limit=1000, min_ts=fin - 80 * 3600, max_ts=fin + 60)
                 tr = pag('/historical/trades' if m['_h'] else '/markets/trades', q, 'trades', 20000)

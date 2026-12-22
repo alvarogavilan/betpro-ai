@@ -1,0 +1,252 @@
+base NCAAB hombres          favorito -4.8% · no favorito -18.2% · n 7713
+base NCAAB mujeres          favorito -4.9% · no favorito -32.3% · n 2360
+base hockey del mundo       favorito -5.6% · no favorito -8.6% · n 3556
+base baloncesto del mundo   favorito -6.6% · no favorito -6.3% · n 2936
+
+[B0 calibración · NCAAB hombres]
+  favorito 0.5-0.6                                                 -7.5% n  861 z-2.57 |  -12.5% n  524 z-3.29 |  -16.1% n  417 z-3.79 
+  no favorito 0.4-0.5                                              -4.7% n  849 z-1.32 |   +3.9% n  522 z+0.86 |   +4.4% n  423 z+0.89 
+  favorito 0.6-0.7                                                 -0.5% n  739 z-0.19 |  -10.3% n  414 z-2.89 |   -9.3% n  307 z-2.25 
+  no favorito 0.3-0.4                                             -14.9% n  729 z-3.26 |   +3.0% n  410 z+0.47 |   +2.7% n  307 z+0.37 
+  favorito 0.7-0.8                                                 -4.9% n  660 z-2.22 |   -2.5% n  386 z-0.89 |   -5.5% n  247 z-1.48 
+  no favorito 0.2-0.3                                              -9.4% n  633 z-1.52 |  -10.3% n  381 z-1.26 |   +2.3% n  239 z+0.21 
+  favorito 0.8-0.9                                                 -0.1% n  608 z-0.06 |   -4.1% n  281 z-1.57 |   -3.5% n  238 z-1.29 
+  no favorito 0.1-0.2                                             -23.6% n  583 z-2.83 |   -7.1% n  285 z-0.56 |   -2.2% n  218 z-0.14 
+  favorito 0.9-1.0                                                 -0.2% n  850 z-0.34 |   +1.2% n  213 z+1.01 |   +0.0% n  448 z+0.02 
+  no favorito 0.0-0.1                                             -68.2% n  813 z-9.68 |  -49.2% n  206 z-1.77 |  -69.0% n  391 z-7.31 
+
+[B0 calibración · NCAAB mujeres]
+  favorito 0.5-0.6                                                -36.5% n   54 z-3.67 |  -11.8% n   56 z-1.04 |  -12.8% n   92 z-1.46 · n corta
+  no favorito 0.4-0.5                                              -5.4% n   56 z-0.43 |   +4.3% n   51 z+0.29 |  -14.6% n   90 z-1.38 · n corta
+  favorito 0.6-0.7                                                 -4.2% n   37 z-0.37 |   -3.4% n   52 z-0.34 |  -15.8% n   78 z-1.92 · n corta
+  no favorito 0.3-0.4                                             -23.1% n   29 z-1.05 |   -6.8% n   43 z-0.36 |  +13.1% n   59 z+0.75 · n corta
+  favorito 0.7-0.8                                                 -8.8% n   26 z-0.78 |   -2.8% n   66 z-0.43 |   +6.7% n  102 z+1.38 · n corta
+  no favorito 0.2-0.3                                             -75.4% n   26 z-4.36 |  -25.4% n   56 z-1.31 |  -19.5% n   85 z-1.19 · n corta
+  favorito 0.8-0.9                                                 -1.4% n   77 z-0.36 |  -15.8% n   90 z-3.00 |   +1.6% n  135 z+0.50 · n corta
+  no favorito 0.1-0.2                                             -60.9% n   53 z-2.68 |   +6.7% n   65 z+0.22 |  -24.5% n  101 z-1.23 · n corta
+  favorito 0.9-1.0                                                 -5.7% n  431 z-4.42 |   -0.6% n  265 z-0.51 |   -1.9% n  448 z-1.85 
+  no favorito 0.0-0.1                                             -28.1% n  138 z-0.68 |  -74.0% n  141 z-4.64 |  -62.5% n  196 z-4.01 
+
+[B0 calibración · hockey del mundo]
+  favorito 0.5-0.6                                                -13.8% n  758 z-4.42 |   -3.6% n  506 z-0.95 |   -1.7% n  444 z-0.42 
+  no favorito 0.4-0.5                                              -1.3% n  724 z-0.35 |   -6.9% n  469 z-1.45 |  -11.6% n  391 z-2.24 
+  favorito 0.6-0.7                                                 -0.3% n  507 z-0.10 |   -8.5% n  257 z-1.88 |   -5.0% n  220 z-1.04 
+  no favorito 0.3-0.4                                             -16.7% n  447 z-2.92 |   -1.7% n  235 z-0.20 |  -12.7% n  181 z-1.38 
+  favorito 0.7-0.8                                                 -2.1% n  212 z-0.55 |   -7.6% n  118 z-1.39 |   +1.4% n   79 z+0.22 
+  no favorito 0.2-0.3                                             -13.5% n  185 z-1.23 |   -0.6% n  101 z-0.04 |   -5.5% n   62 z-0.27 
+  favorito 0.8-0.9                                                 -6.8% n   59 z-1.09 |   -0.7% n   28 z-0.09 |   +5.1% n   10 z+0.43 · n corta
+  no favorito 0.1-0.2                                             +13.5% n   48 z+0.44 |  -43.9% n   20 z-1.12 |  +20.7% n    8 z+0.26 · n corta
+  favorito 0.9-1.0                                                 -3.8% n   30 z-0.79 |   -2.9% n   23 z-0.64 |       — n    0        · n corta
+  no favorito 0.0-0.1                                            -100.0% n   23 z+0.00 |  -45.4% n   22 z-0.83 |       — n    0        · n corta
+
+[B0 calibración · baloncesto del mundo]
+  favorito 0.5-0.6                                                 -8.6% n  261 z-1.61 |  -13.8% n  239 z-2.49 |   -2.5% n  244 z-0.45 
+  no favorito 0.4-0.5                                              -5.3% n  255 z-0.83 |   +9.0% n  229 z+1.29 |   -4.9% n  242 z-0.73 
+  favorito 0.6-0.7                                                 -9.2% n  299 z-2.24 |   -7.5% n  250 z-1.67 |  -11.2% n  224 z-2.31 
+  no favorito 0.3-0.4                                              -2.4% n  292 z-0.32 |   -0.1% n  243 z-0.01 |   +6.6% n  200 z+0.72 
+  favorito 0.7-0.8                                                 -7.1% n  249 z-1.93 |   -7.9% n  220 z-1.99 |   -0.4% n  206 z-0.10 
+  no favorito 0.2-0.3                                              -6.5% n  237 z-0.64 |   +4.3% n  206 z+0.38 |  -21.9% n  183 z-1.98 
+  favorito 0.8-0.9                                                 -3.4% n  143 z-0.95 |   -4.9% n  146 z-1.32 |   -3.9% n  143 z-1.08 
+  no favorito 0.1-0.2                                             -20.2% n  127 z-1.22 |   -5.4% n  122 z-0.27 |   +9.9% n  124 z+0.48 
+  favorito 0.9-1.0                                                 +1.1% n   75 z+0.56 |   -4.0% n   65 z-1.16 |   +3.4% n   64 z+2.03 · n corta
+  no favorito 0.0-0.1                                             -75.2% n   71 z-4.30 |  -26.8% n   54 z-0.74 |  -64.0% n   51 z-2.54 · n corta
+
+[B0/B4 por liga]
+  ahl-2026 favorito                                               -13.4% n  472 z-3.55 |  -10.7% n  202 z-1.81 |   -7.9% n  174 z-1.21 
+  ahl-2026 no favorito                                             -0.9% n  439 z-0.16 |   +4.3% n  165 z+0.50 |  -15.8% n  140 z-1.79 
+  basketball-series-a favorito                                     -4.1% n   64 z-0.49 |   -4.6% n   72 z-0.60 |   +0.4% n   43 z+0.04 · n corta
+  basketball-series-a no favorito                                 -10.6% n   62 z-0.58 |   -5.0% n   68 z-0.30 |   -2.1% n   30 z-0.07 · n corta
+  basketball-series-a local                                       -26.8% n   63 z-2.83 |   -1.7% n   72 z-0.17 |   +7.8% n   38 z+0.60 · n corta
+  basketball-series-a visitante                                   +12.2% n   63 z+0.72 |   -8.0% n   68 z-0.53 |   -9.7% n   35 z-0.43 · n corta
+  bkbbl favorito                                                  -20.8% n   51 z-2.16 |   -8.5% n   98 z-1.26 |   +4.6% n   46 z+0.50 · n corta
+  bkbbl no favorito                                               +15.9% n   45 z+0.68 |   +4.2% n   92 z+0.29 |  -27.0% n   37 z-1.29 · n corta
+  bkbbl local                                                      +3.1% n   49 z+0.21 |  +10.6% n  101 z+1.28 |  -23.9% n   43 z-2.04 · n corta
+  bkbbl visitante                                                 -10.6% n   47 z-0.55 |  -17.1% n   89 z-1.22 |   +6.1% n   40 z+0.33 · n corta
+  bkeurocup-games favorito                                             — n    0        |   -9.2% n   77 z-1.28 |   -3.9% n   73 z-0.54 · n corta
+  bkeurocup-games no favorito                                          — n    0        |   +5.4% n   77 z+0.25 |  -24.5% n   69 z-1.53 · n corta
+  bkeurocup-games local                                                — n    0        |  +12.1% n   78 z+1.00 |  -19.7% n   69 z-1.87 · n corta
+  bkeurocup-games visitante                                            — n    0        |  -16.3% n   76 z-0.83 |   -8.4% n   73 z-0.62 · n corta
+  cba favorito                                                     -9.4% n  228 z-2.35 |   -3.3% n   79 z-0.48 |   +3.5% n  110 z+0.65 
+  cba no favorito                                                  -8.8% n  227 z-0.85 |  -11.4% n   79 z-0.66 |  -34.0% n  110 z-2.35 
+  cba local                                                        +1.9% n  228 z+0.26 |   +6.0% n   79 z+0.50 |   -9.3% n  110 z-1.16 
+  cba visitante                                                   -20.2% n  227 z-2.44 |  -20.8% n   79 z-1.50 |  -21.2% n  110 z-1.57 
+  cehl-2026 favorito                                               +4.6% n  173 z+0.83 |   -5.8% n   81 z-0.67 |   -6.6% n   83 z-0.80 
+  cehl-2026 no favorito                                           -22.0% n  146 z-2.42 |  -19.9% n   79 z-1.57 |   -0.1% n   66 z-0.00 
+  cehl-2026 local                                                  +6.4% n  165 z+1.06 |   -3.5% n   80 z-0.36 |   -5.6% n   78 z-0.57 
+  cehl-2026 visitante                                             -22.5% n  154 z-2.66 |  -22.0% n   80 z-1.87 |   -1.7% n   71 z-0.13 
+  dehl-2026 favorito                                               -3.0% n  170 z-0.54 |   +2.5% n   75 z+0.28 |   +6.0% n   61 z+0.61 
+  dehl-2026 no favorito                                            -3.0% n  145 z-0.26 |  -13.9% n   67 z-0.91 |   -2.3% n   57 z-0.14 
+  dehl-2026 local                                                 -13.8% n  168 z-2.20 |   -5.2% n   72 z-0.52 |  +23.8% n   59 z+2.10 
+  dehl-2026 visitante                                              +9.4% n  147 z+0.87 |   -5.2% n   70 z-0.37 |  -19.8% n   59 z-1.34 
+  euroleague-basketball favorito                                  -10.9% n  321 z-2.76 |  -12.5% n   91 z-1.64 |  -12.4% n   96 z-1.66 
+  euroleague-basketball no favorito                                -1.7% n  316 z-0.23 |   -0.3% n   91 z-0.02 |  +15.2% n   95 z+0.93 
+  euroleague-basketball local                                      +4.6% n  321 z+0.94 |  -18.2% n   91 z-1.97 |   -8.4% n   95 z-0.87 
+  euroleague-basketball visitante                                 -17.5% n  316 z-2.51 |   +5.4% n   91 z+0.42 |  +11.0% n   96 z+0.73 
+  kbl favorito                                                     +0.5% n  103 z+0.07 |  -12.5% n   46 z-1.09 |   -1.1% n   65 z-0.11 
+  kbl no favorito                                                 -11.9% n   92 z-0.90 |   +5.9% n   44 z+0.31 |  -21.7% n   60 z-1.55 
+  kbl local                                                        +7.4% n   99 z+0.76 |   +2.0% n   45 z+0.13 |   -6.9% n   64 z-0.61 
+  kbl visitante                                                   -18.4% n   96 z-1.68 |   -9.0% n   45 z-0.56 |  -15.2% n   61 z-1.20 
+  khl-2026 favorito                                                -7.5% n  385 z-2.04 |  -10.7% n  221 z-2.07 |   -4.5% n  186 z-0.78 
+  khl-2026 no favorito                                             -9.4% n  364 z-1.42 |   +2.5% n  200 z+0.28 |  -10.5% n  158 z-1.07 
+  khl-2026 local                                                  -12.5% n  379 z-2.71 |   -9.4% n  216 z-1.48 |  -13.2% n  176 z-1.91 
+  khl-2026 visitante                                               -4.2% n  370 z-0.71 |   +0.8% n  205 z+0.11 |   -0.9% n  168 z-0.11 
+  liga-endesa favorito                                             -5.4% n   88 z-0.76 |   -5.2% n  110 z-0.84 |   -1.3% n   66 z-0.16 
+  liga-endesa no favorito                                         -11.6% n   82 z-0.77 |   +7.4% n   97 z+0.39 |  -30.5% n   57 z-1.70 
+  liga-endesa local                                               -10.7% n   88 z-1.04 |  -11.2% n  105 z-1.41 |   -7.7% n   62 z-0.64 
+  liga-endesa visitante                                            -5.8% n   82 z-0.46 |  +13.0% n  102 z+0.74 |  -22.1% n   61 z-1.51 
+  liiga-games favorito                                                 — n    0        |   +3.6% n  107 z+0.46 |   +8.0% n   99 z+1.02 · n corta
+  liiga-games no favorito                                              — n    0        |  -15.8% n  101 z-1.38 |  -17.8% n   99 z-1.43 · n corta
+  liiga-games local                                                    — n    0        |  -11.7% n  100 z-1.36 |  -11.5% n   91 z-1.30 · n corta
+  liiga-games visitante                                                — n    0        |   -0.3% n  108 z-0.03 |   +0.7% n  107 z+0.06 · n corta
+  pro-a favorito                                                   +2.6% n   62 z+0.35 |   +0.0% n   70 z+0.01 |  -11.4% n   46 z-1.09 · n corta
+  pro-a no favorito                                               -38.4% n   54 z-1.81 |   +3.7% n   62 z+0.19 |  +16.2% n   36 z+0.66 · n corta
+  pro-a local                                                     -17.3% n   61 z-1.63 |   -7.0% n   67 z-0.65 |   +0.6% n   44 z+0.04 · n corta
+  pro-a visitante                                                 -15.5% n   55 z-0.79 |  +10.8% n   65 z+0.63 |   +0.8% n   38 z+0.04 · n corta
+  shl-2026 favorito                                                -6.7% n  180 z-1.16 |   +5.2% n   81 z+0.63 |  -16.0% n   58 z-1.51 
+  shl-2026 no favorito                                             -2.5% n  167 z-0.26 |  -17.8% n   77 z-1.37 |   +5.6% n   43 z+0.32 
+  shl-2026 local                                                  -13.0% n  177 z-1.98 |  +14.7% n   75 z+1.49 |  +14.0% n   51 z+1.10 
+  shl-2026 visitante                                               +3.9% n  170 z+0.43 |  -24.7% n   83 z-2.20 |  -28.0% n   50 z-1.97 
+  snhl-2026 favorito                                               -8.2% n  133 z-1.25 |  -12.0% n   71 z-1.24 |   +3.3% n   74 z+0.37 
+  snhl-2026 no favorito                                           -23.2% n  113 z-2.22 |  +11.8% n   72 z+0.86 |  -14.3% n   64 z-0.98 
+  snhl-2026 local                                                 -11.7% n  127 z-1.65 |   -0.3% n   73 z-0.03 |   -0.9% n   75 z-0.10 
+  snhl-2026 visitante                                             -18.7% n  119 z-1.91 |   +0.3% n   70 z+0.02 |   -9.6% n   63 z-0.69 
+
+[B4 local/visitante · hockey del mundo]
+  local favorito                                                   -0.8% n  609 z-0.30 |   -3.3% n  381 z-0.95 |   -1.6% n  301 z-0.40 
+  local no favorito                                               -27.6% n  209 z-3.42 |   +3.6% n  154 z+0.29 |  -17.4% n  109 z-1.53 
+  local igualado                                                  -15.9% n  251 z-2.72 |  -11.2% n  170 z-1.58 |   +5.0% n  137 z+0.63 
+  visitante favorito                                               +2.8% n  229 z+0.63 |   -8.8% n  170 z-1.56 |   -0.4% n  141 z-0.06 
+  visitante no favorito                                           -14.6% n  531 z-2.46 |  -15.0% n  353 z-2.22 |   -8.6% n  259 z-1.05 
+  visitante igualado                                               -0.5% n  253 z-0.08 |   +1.3% n  184 z+0.19 |   -8.6% n  134 z-1.05 
+
+[B4 local/visitante · baloncesto del mundo]
+  local favorito                                                   -4.5% n  611 z-1.85 |   -5.3% n  561 z-2.04 |   -5.9% n  493 z-2.20 
+  local no favorito                                                -0.9% n  267 z-0.10 |   +5.3% n  237 z+0.55 |   +3.0% n  247 z+0.30 
+  local igualado                                                  +12.3% n  138 z+1.55 |   +2.0% n  107 z+0.22 |  -14.3% n  115 z-1.64 
+  visitante favorito                                              -10.3% n  277 z-2.59 |  -13.5% n  254 z-3.14 |   -5.2% n  270 z-1.26 
+  visitante no favorito                                           -19.3% n  577 z-3.21 |   -2.8% n  514 z-0.36 |  -10.9% n  438 z-1.42 
+  visitante igualado                                              -23.9% n  139 z-3.06 |   -7.3% n  101 z-0.77 |   +4.6% n  118 z+0.54 
+
+[B4 local/visitante · NCAAB hombres]
+  local no favorito                                               -18.5% n  790 z-3.61 |   -1.2% n  438 z-0.14 |   -4.6% n  273 z-0.49 
+  visitante contra local no favorito                               -2.0% n  853 z-0.90 |  -10.4% n  439 z-3.28 |   -5.9% n  280 z-1.47 
+  local igualado                                                   -8.2% n  429 z-1.80 |   +2.2% n  284 z+0.39 |   -8.9% n  256 z-1.51 
+  visitante contra local igualado                                  -1.9% n  432 z-0.41 |  -12.6% n  282 z-2.24 |   -4.8% n  260 z-0.81 
+  local favorito 0,55-0,8                                          -2.6% n 1158 z-1.31 |   -6.4% n  695 z-2.47 |  -10.7% n  483 z-3.36 
+  visitante contra local favorito 0,55-0,8                        -11.5% n 1159 z-2.91 |   -3.2% n  685 z-0.61 |   +6.8% n  486 z+1.05 
+
+[B4 local/visitante · NCAAB mujeres]
+  local no favorito                                                +0.2% n  105 z+0.00 |  -29.5% n  104 z-1.92 |  -22.5% n  148 z-1.55 
+  visitante contra local no favorito                              -11.1% n  205 z-3.46 |   -2.5% n  162 z-0.68 |   -6.9% n  259 z-2.23 
+  local igualado                                                  -20.7% n   38 z-1.57 |  +13.8% n   20 z+0.76 |   -1.3% n   50 z-0.10 · n corta
+  visitante contra local igualado                                 -26.0% n   34 z-1.73 |   -5.4% n   26 z-0.28 |  -25.3% n   49 z-2.01 · n corta
+  local favorito 0,55-0,8                                          -6.4% n   39 z-0.64 |   -8.5% n   93 z-1.20 |   -2.7% n  122 z-0.46 · n corta
+  visitante contra local favorito 0,55-0,8                        -58.9% n   39 z-4.07 |  -21.6% n   83 z-1.55 |   -7.6% n  115 z-0.59 · n corta
+
+[B1 movimiento −24 h → −1 h · NCAAB hombres]
+  ≥3 c: seguir                                                     -9.0% n  826 z-2.48 |   -9.5% n  544 z-2.26 |   +6.3% n  185 z+0.80 
+  ≥3 c: contra                                                    -17.9% n  828 z-4.24 |   -7.8% n  537 z-1.45 |  -21.2% n  179 z-2.73 
+  ≥6 c: seguir                                                     -9.8% n  430 z-2.19 |  -14.8% n  206 z-2.42 |   +7.7% n   53 z+0.60 
+  ≥6 c: contra                                                    -11.4% n  440 z-1.82 |   -1.7% n  201 z-0.18 |  -15.7% n   47 z-0.93 
+
+[B1 movimiento −24 h → −1 h · NCAAB mujeres]
+  ≥3 c: seguir                                                    -38.3% n   86 z-6.57 |   -1.6% n   92 z-0.15 |  -11.7% n   42 z-0.78 
+  ≥3 c: contra                                                    -22.9% n   54 z-1.47 |  -44.6% n   63 z-4.31 |  +94.9% n   33 z+1.27 · n corta
+  ≥6 c: seguir                                                    -43.7% n   51 z-5.38 |  -11.0% n   50 z-1.18 |   +7.0% n   22 z+0.27 · n corta
+  ≥6 c: contra                                                    -12.9% n   36 z-0.57 |  -37.5% n   35 z-2.41 |  +59.5% n   15 z+0.57 · n corta
+
+[B1 movimiento −24 h → −1 h · hockey del mundo]
+  ≥3 c: seguir                                                    -16.0% n  314 z-3.22 |   -5.0% n  133 z-0.65 |   +2.6% n   79 z+0.26 
+  ≥3 c: contra                                                     +3.0% n  295 z+0.44 |   -5.0% n  126 z-0.53 |  -20.3% n   64 z-1.56 
+  ≥6 c: seguir                                                    -17.6% n   84 z-1.87 |   -3.7% n   53 z-0.29 |  +25.7% n   19 z+1.23 · n corta
+  ≥6 c: contra                                                     +0.8% n   83 z+0.07 |   -6.1% n   53 z-0.40 |  -32.9% n   15 z-1.26 · n corta
+
+[B1 movimiento −24 h → −1 h · baloncesto del mundo]
+  ≥3 c: seguir                                                    -15.5% n  268 z-2.91 |   -0.4% n  257 z-0.07 |   -2.9% n  197 z-0.45 
+  ≥3 c: contra                                                     -6.4% n  267 z-0.85 |   -9.2% n  250 z-1.18 |   -4.7% n  193 z-0.43 
+  ≥6 c: seguir                                                    -17.4% n  137 z-2.45 |   -1.6% n  122 z-0.18 |   +3.4% n   96 z+0.38 
+  ≥6 c: contra                                                     -3.9% n  136 z-0.34 |   -0.8% n  118 z-0.07 |  -20.3% n   99 z-1.56 
+
+[B2 hockey, cansancio]
+  todas: uno jugó ayer y el otro no → el descansado                +2.0% n   91 z+0.22 |  +22.6% n   73 z+1.14 |  +19.9% n   48 z+1.56 
+  todas: … → el que jugó ayer                                     -36.5% n   91 z-4.05 |  -23.1% n   68 z-1.90 |  -36.0% n   44 z-2.42 
+  AHL: uno jugó ayer y el otro no → el descansado                 +23.8% n   42 z+1.90 |   +8.9% n   11 z+0.27 |  +24.8% n   19 z+1.22 · n corta
+  AHL: … → el que jugó ayer                                       -32.1% n   48 z-2.33 |   +4.6% n   10 z+0.16 |  -34.8% n   16 z-1.59 · n corta
+  KHL: uno jugó ayer y el otro no → el descansado                      — n    0        |       — n    1        |       — n    0        · n corta
+  KHL: … → el que jugó ayer                                            — n    0        |       — n    1        |       — n    0        · n corta
+  Europa central y norte: uno jugó ayer y el otro no → el descan  -16.7% n   49 z-1.30 |  +24.4% n   61 z+1.06 |  +16.7% n   29 z+1.00 · n corta
+  Europa central y norte: … → el que jugó ayer                    -41.5% n   43 z-3.61 |  -26.6% n   57 z-1.96 |  -36.6% n   28 z-1.83 · n corta
+  3.er partido en 4 días frente a no → el descansado               +4.1% n   97 z+0.41 |   -7.6% n   61 z-0.55 |   -0.5% n   54 z-0.03 
+  3.er partido en 4 días → el cansado                             -28.7% n  111 z-3.31 |  -15.0% n   56 z-1.17 |  -29.0% n   55 z-2.32 
+  ≥2 días menos de descanso → el descansado                        +0.3% n  219 z+0.05 |   -9.2% n  171 z-1.18 |   -6.3% n  156 z-0.83 
+  ≥2 días menos de descanso → el otro                             -18.1% n  216 z-2.71 |   +7.2% n  165 z+0.89 |  -10.9% n  156 z-1.35 
+
+[B2 KHL, viaje largo]
+  visitante de fuera en Extremo Oriente → local                   -57.6% n   49 z-4.89 |   +7.9% n   24 z+0.32 |  -33.6% n   15 z-1.33 · n corta
+  … → visitante                                                   +26.6% n   50 z+2.46 |  -18.9% n   25 z-1.07 |  +17.2% n   14 z+0.80 · n corta
+  equipo de Extremo Oriente de gira → local                        -4.7% n   37 z-0.44 |  -41.4% n   23 z-2.86 |   +2.2% n   23 z+0.15 · n corta
+  … → visitante de Extremo Oriente                                -21.7% n   33 z-0.96 |  +65.0% n   18 z+2.03 |  -16.9% n   20 z-0.52 · n corta
+
+[B2 local que vuelve de gira]
+  local tras ≥3 fuera → visitante                                  +0.6% n   88 z+0.05 |  +11.3% n   65 z+0.79 |  +21.5% n   52 z+1.30 
+  local tras ≥3 fuera → local                                     -19.9% n   90 z-2.18 |   -7.8% n   72 z-0.69 |  -20.9% n   54 z-1.62 
+  visitante en su ≥3.er partido fuera → local                     -22.5% n  175 z-3.42 |   -8.5% n  114 z-0.97 |   -3.5% n   88 z-0.38 
+
+[B3 doble jornada Europa y liga]
+  liga nacional: solo uno jugó en Europa ≤3 días antes → el otro  -31.3% n   79 z-2.18 |   +6.3% n   61 z+0.23 |  -37.4% n   85 z-2.65 · n corta
+  … → el que viene de Europa                                       +2.3% n   82 z+0.34 |   -3.1% n   69 z-0.36 |   +8.6% n  103 z+1.23 
+  liga nacional: viene de Europa y es favorito ≥0,7 → no favorit  -44.4% n   44 z-2.06 |   +4.0% n   35 z+0.09 |  -42.0% n   51 z-1.99 · n corta
+  Europa: solo uno jugó ≤2 días antes → el descansado              -5.6% n   46 z-0.42 |  -14.2% n   28 z-0.88 |   -2.5% n   31 z-0.13 · n corta
+  … → el que jugó                                                 -17.7% n   46 z-1.11 |  +18.2% n   27 z+0.51 |  +12.2% n   35 z+0.55 · n corta
+  Euroliga: visitante con ≤2 días y local descansado → local      +21.9% n   20 z+1.34 |  -16.4% n   12 z-0.72 |  -31.8% n   14 z-1.42 · n corta
+
+[B3 Asia y Australia]
+  CBA/KBL/NBL: uno jugó ayer → el descansado                      +27.8% n   12 z+1.18 |   -8.4% n    6 z-0.20 |  -32.7% n   12 z-1.12 · n corta
+  … → el que jugó ayer                                            -54.8% n   13 z-2.79 |  -24.1% n    6 z-0.71 |   +8.7% n    8 z+0.27 · n corta
+
+[B4 pistas calientes]
+  local Grecia/Turquía/Serbia/Israel en Europa → local             -1.8% n  149 z-0.25 |   -9.4% n   56 z-0.95 |   -2.3% n   58 z-0.20 
+  … → visitante                                                    -6.4% n  147 z-0.58 |  -22.3% n   57 z-1.48 |  -11.6% n   58 z-0.66 
+  … local no favorito → local                                     +25.9% n   36 z+1.23 |   -1.7% n   11 z-0.05 |  +14.3% n   13 z+0.33 · n corta
+  NCAAB mujeres favorito ≥0,8 en Navidad → no favorito            +36.3% n   37 z+0.46 |       — n    0        |  -75.2% n   45 z-4.33 · n corta
+
+[B6 totals · NCAAB hombres]
+  línea principal → más                                            -8.7% n 1770 z-3.88 |   -9.3% n 1367 z-3.66 |   -6.7% n 1339 z-2.58 
+  línea principal → menos                                          -1.8% n 1715 z-0.80 |   -5.0% n 1356 z-1.94 |   -4.5% n 1277 z-1.71 
+
+[B6 escalera totals · NCAAB hombres]
+  más a 0.03-0.20                                                      — n    0        |       — n    0        |  +39.0% n   48 z+0.83 · n corta
+  menos a 0.03-0.20                                                    — n    0        |       — n    0        |  +11.6% n   42 z+0.29 · n corta
+  más a 0.20-0.35                                                      — n    1        |  +85.6% n    2 z+0.46 |  -15.7% n   70 z-0.94 · n corta
+  menos a 0.20-0.35                                              -100.0% n    4 z+0.00 |       — n    1        |  -27.0% n   49 z-1.28 · n corta
+  más a 0.65-0.80                                                  -2.1% n   16 z-0.12 |  -44.6% n   13 z-2.21 |   +6.7% n  130 z+1.35 · n corta
+  menos a 0.65-0.80                                               -21.9% n   11 z-0.97 |  -20.3% n    7 z-0.72 |   -2.9% n   94 z-0.44 · n corta
+  más a 0.80-0.97                                                 -43.5% n   15 z-3.08 |  -22.3% n    4 z-0.86 |   +2.3% n   58 z+0.56 · n corta
+  menos a 0.80-0.97                                               -69.6% n   14 z-5.21 |  -37.4% n    5 z-1.47 |   -0.2% n   56 z-0.05 · n corta
+
+[B6 spreads · NCAAB hombres]
+  línea principal → el que da puntos                              -12.3% n 1828 z-5.56 |   -8.8% n 1362 z-3.44 |  -11.3% n 1359 z-4.38 
+  línea principal → el que recibe puntos                           -0.0% n 1533 z-0.00 |   -2.8% n 1393 z-1.11 |   -0.5% n 1446 z-0.21 
+
+[B6 escalera spreads · NCAAB hombres]
+  el que da puntos a 0.03-0.20                                   -100.0% n    2 z+0.00 |       — n    0        |   +5.9% n   70 z+0.21 · n corta
+  el que recibe puntos a 0.03-0.20                                     — n    0        |       — n    0        |  +85.6% n   13 z+0.46 · n corta
+  el que da puntos a 0.20-0.35                                   -100.0% n    4 z+0.00 |       — n    0        |  +14.6% n   56 z+0.66 · n corta
+  el que recibe puntos a 0.20-0.35                                     — n    1        |       — n    0        |  -20.3% n   18 z-0.65 · n corta
+  el que da puntos a 0.65-0.80                                     -5.1% n    6 z-0.17 |       — n    0        |  -17.7% n   48 z-1.81 · n corta
+  el que recibe puntos a 0.65-0.80                                -15.5% n   19 z-1.01 |       — n    1        |   -0.4% n  112 z-0.06 · n corta
+  el que da puntos a 0.80-0.97                                    -47.8% n    4 z-1.59 |       — n    1        |   +0.1% n   35 z+0.02 · n corta
+  el que recibe puntos a 0.80-0.97                                -56.6% n   10 z-3.19 |       — n    0        |   -0.2% n   82 z-0.06 · n corta
+
+[B6 totals · baloncesto del mundo]
+  línea principal → más                                                — n    0        |   -4.0% n  261 z-0.69 |   -7.3% n  535 z-1.80 · n corta
+  línea principal → menos                                              — n    0        |   -3.7% n  231 z-0.59 |   +0.8% n  448 z+0.17 · n corta
+
+[B6 spreads · baloncesto del mundo]
+  línea principal → el que da puntos                                   — n    0        |   -6.3% n  223 z-0.98 |   -6.6% n  498 z-1.56 · n corta
+  línea principal → el que recibe puntos                               — n    0        |   -2.4% n  246 z-0.38 |   -7.4% n  482 z-1.68 · n corta
+
+[B2 NCAAB mujeres, cansancio]
+  una jugó ayer → la descansada                                   -27.0% n    7 z-1.43 |       — n    0        |  -32.4% n   12 z-2.24 · n corta
+
+Polymarket, baloncesto y hockey del mundo: 26 familias, 194 variantes (111 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ≈ 2.8) · ciego ROI>0 y z>1,65: 0 (azar ≈ 0.14) · tras Benjamini-Hochberg 10 %: 0
