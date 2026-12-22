@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p d; pip -q install pdfplumber
+          mkdir -p d; sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
           cd scripts/comite/nba_fondo; read -r -a A <<< "$ORDEN"
           [[ "${A[0]}" =~ ^[a-z0-9_]+\.py$ ]] || exit 1
           SALIDA="$GITHUB_WORKSPACE/d" timeout 330m python3 "${A[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/d/log_${A[0]%.py}_$TROZO.txt" || true
