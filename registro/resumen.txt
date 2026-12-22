@@ -1,0 +1,8 @@
+REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · 2026-12-22 07:32 UTC
+Señal: aire libre y previsión (inicio + 2 h) viento ≥15 mph o lluvia ≥1 mm. Solo papel: no avisa ni apuesta.
+
+premiership     con señal n   0 total medio   nan | sin señal n    4 total medio  49.0
+top14           con señal n   0 total medio   nan | sin señal n    6 total medio  51.3
+urc             con señal n   0 total medio   nan | sin señal n    6 total medio  50.0
+
+Próximos con previsión:
