@@ -16,8 +16,8 @@ jobs:
           const e=await g('/events/?type=american_football_match&state=upcoming&limit=50&sort=start_datetime,id');
           const evs=e.events||[]; console.log('eventos',evs.length);
           for(const v of evs.slice(0,40)) console.log(v.id,v.start_datetime,v.name,v.parent_id);
-          for(const v of evs.slice(0,2)){
-            const m=await g('/events/'+v.id+'/markets/?limit=100'); console.log('--',v.name,(m.markets||[]).length,'mercados');
+          for(const v of evs.filter(x=>x.parent_id==='7763291'||x.parent_id===7763291).slice(0,2)){
+            const m=await g('/events/'+v.id+'/markets/'); console.log('--',v.name,(m.markets||[]).length,'mercados',JSON.stringify(m).slice(0,200));
             for(const x of (m.markets||[])) console.log('  ',x.id,x.name,JSON.stringify(x.market_type||{}));
             const tot=(m.markets||[]).filter(x=>/total|points|over/i.test(x.name)).slice(0,3);
             for(const x of tot){ const c=await g('/markets/'+x.id+'/contracts/'); const q=await g('/markets/'+x.id+'/quotes/');
