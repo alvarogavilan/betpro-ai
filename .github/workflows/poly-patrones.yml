@@ -3,13 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'extraer | buscar | script'
+        description: 'extraer | script | recoger'
         default: 'extraer'
       arg:
         description: 'extraer: meses separados por comas (vacío = todos) · script: fichero de scripts/comite/poly_patrones/ y argumentos'
         default: ''
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: poly-patrones-${{ inputs.modo }}
   cancel-in-progress: false
@@ -49,7 +50,7 @@ jobs:
             python $D mes mercados.parquet $M ops out && for f in out/*.parquet; do [ -s "$f" ] && { gh release upload "$REL" "$f" --clobber -R "$R" || gh release upload "$REL" "$f" --clobber -R "$R"; }; done
           done
   script:
-    if: ${{ inputs.modo != 'extraer' }}
+    if: ${{ inputs.modo == 'script' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -67,3 +68,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'res-${{ github.run_number }}', path: res/ }
+      - name: Resultados a la release (se leen por la API)
+        if: always()
+        run: tar czf res_${{ github.run_number }}.tgz res && gh release upload "$REL" res_${{ github.run_number }}.tgz --clobber -R "$GITHUB_REPOSITORY"
+  recoger:
+    if: ${{ inputs.modo == 'recoger' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Artefacto de una ejecución anterior a la release (arg = id de la ejecución)
+        env: { ARG: '${{ inputs.arg }}' }
+        run: |
+          [[ "$ARG" =~ ^[0-9]+$ ]] || exit 1
+          gh run download "$ARG" -R "$GITHUB_REPOSITORY" -D res && tar czf "res_run$ARG.tgz" res && gh release upload "$REL" "res_run$ARG.tgz" --clobber -R "$GITHUB_REPOSITORY"
