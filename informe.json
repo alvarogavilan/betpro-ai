@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T20:06:28Z",
+ "t": "2026-12-22T21:06:40Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -18,14 +18,15 @@
   "2026-12-23": {
    "football_match": 32,
    "american_football_match": 3,
-   "basketball_match": 102,
+   "basketball_match": 104,
    "ice_hockey_match": 26,
-   "horse_racing_race": 39
+   "horse_racing_race": 39,
+   "greyhound_racing_race": 10
   },
   "2026-12-24": {
    "football_match": 6,
    "american_football_match": 3,
-   "basketball_match": 3
+   "basketball_match": 5
   },
   "2026-12-25": {
    "american_football_match": 4,
@@ -39,19 +40,19 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 59,
+  "2026-12-23": 69,
   "2026-12-24": 6,
   "2026-12-25": 4,
   "2026-12-26": 1
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 187,
-  "2026-12-24": 9,
+  "2026-12-23": 199,
+  "2026-12-24": 11,
   "2026-12-25": 8,
   "2026-12-26": 3
  },
- "eventos_con_resultado": 124,
+ "eventos_con_resultado": 163,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -425,23 +426,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 12,
-   "pendientes": 11,
+   "pendientes": 9,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 1,
-    "roi": 152.9,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 1.53,
-    "clv": -3.03,
-    "n_clv": 1
+    "n": 3,
+    "roi": -15.7,
+    "z": -0.19,
+    "acierto": 33.3,
+    "ganancia_u": -0.47,
+    "clv": -4.4,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 2,
+    "n": 4,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -2.0
+    "ganancia_u": -4.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -463,6 +464,44 @@
       "nieve_cm": 0.0,
       "temp_c": 12.4,
       "humedad": 69
+     }
+    },
+    {
+     "ev": "45514595",
+     "nombre": "Fenerbahçe vs Erzincanspor",
+     "inicio": "2026-12-22T17:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 4.699,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.4,
+      "viento_mph": 5.2,
+      "racha_kmh": 20.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 13.7,
+      "humedad": 64
+     }
+    },
+    {
+     "ev": "45503998",
+     "nombre": "FC Porto B vs Sporting CP B",
+     "inicio": "2026-12-22T18:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.12,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.3,
+      "viento_mph": 3.3,
+      "racha_kmh": 24.1,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 10.3,
+      "humedad": 80
      }
     }
    ]
@@ -991,11 +1030,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 1,
+    "n": 3,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -1.0
+    "ganancia_u": -3.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1155,15 +1194,15 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 3,
+   "senales": 4,
    "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 1,
-    "roi": 68.6,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 0.69,
+    "n": 2,
+    "roi": -15.7,
+    "z": -0.19,
+    "acierto": 50.0,
+    "ganancia_u": -0.31,
     "clv": null,
     "n_clv": 0
    },
@@ -1194,6 +1233,28 @@
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.5
      }
+    },
+    {
+     "ev": "45514595",
+     "nombre": "Fenerbahçe vs Erzincanspor",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 4.5",
+     "cuota": 1.87,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 5.2,
+      "racha_actual_kmh": 11.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 13.1,
+      "hora_obs": "2026-12-22T17:45",
+      "min": 24,
+      "viento_pre_kmh": 5.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.7
+     }
     }
    ]
   },
@@ -1207,25 +1268,25 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 20,
-   "pendientes": 11,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 5,
-    "roi": -61.8,
-    "z": -1.62,
-    "acierto": 20.0,
-    "ganancia_u": -3.09,
-    "clv": -23.01,
-    "n_clv": 5
+    "n": 6,
+    "roi": -68.1,
+    "z": -2.14,
+    "acierto": 16.7,
+    "ganancia_u": -4.09,
+    "clv": -33.36,
+    "n_clv": 6
    },
    "cierre": {
-    "n": 5,
-    "roi": 9.0,
-    "z": 0.13,
-    "acierto": 40.0,
-    "ganancia_u": 0.45
+    "n": 7,
+    "roi": 30.6,
+    "z": 0.48,
+    "acierto": 42.9,
+    "ganancia_u": 2.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1339,6 +1400,28 @@
       "lluvia_previa_72h": 17.9,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45513466",
+     "nombre": "17:20",
+     "inicio": "2026-12-22T17:20:00Z",
+     "sel": "Ciccio Boy",
+     "mercado": "win None",
+     "cuota": 1.19,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.9,
+      "viento_mph": 6.2,
+      "racha_kmh": 18.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 7.6,
+      "humedad": 85,
+      "lluvia_previa_24h": 3.5,
+      "lluvia_previa_72h": 17.9,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -1352,25 +1435,25 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 20,
-   "pendientes": 11,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 5,
-    "roi": 39.8,
-    "z": 0.35,
-    "acierto": 40.0,
-    "ganancia_u": 1.99,
-    "clv": -13.37,
-    "n_clv": 5
+    "n": 6,
+    "roi": 16.5,
+    "z": 0.17,
+    "acierto": 33.3,
+    "ganancia_u": 0.99,
+    "clv": -26.16,
+    "n_clv": 6
    },
    "cierre": {
-    "n": 5,
-    "roi": -11.4,
-    "z": -0.13,
-    "acierto": 20.0,
-    "ganancia_u": -0.57
+    "n": 7,
+    "roi": -36.7,
+    "z": -0.58,
+    "acierto": 14.3,
+    "ganancia_u": -2.57
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1484,6 +1567,28 @@
       "lluvia_previa_72h": 17.9,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45513466",
+     "nombre": "17:20",
+     "inicio": "2026-12-22T17:20:00Z",
+     "sel": "Great Art",
+     "mercado": "win None",
+     "cuota": 1.19,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.9,
+      "viento_mph": 6.2,
+      "racha_kmh": 18.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 7.6,
+      "humedad": 85,
+      "lluvia_previa_24h": 3.5,
+      "lluvia_previa_72h": 17.9,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -1573,23 +1678,23 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 22,
-   "pendientes": 21,
+   "pendientes": 19,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 1,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -1.0,
-    "clv": -22.0,
-    "n_clv": 1
+    "n": 3,
+    "roi": -18.3,
+    "z": -0.22,
+    "acierto": 33.3,
+    "ganancia_u": -0.55,
+    "clv": -18.35,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 1,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -1.0
+    "n": 3,
+    "roi": -22.9,
+    "z": -0.3,
+    "acierto": 33.3,
+    "ganancia_u": -0.69
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1601,6 +1706,50 @@
      "sel": "Market Maven",
      "mercado": "win None",
      "cuota": 2.34,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.4,
+      "viento_mph": 3.4,
+      "racha_kmh": 7.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.8,
+      "humedad": 36,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513316",
+     "nombre": "17:32",
+     "inicio": "2026-12-22T17:32:00Z",
+     "sel": "Psalmist",
+     "mercado": "win None",
+     "cuota": 2.48,
+     "res": "g",
+     "g": 1.45,
+     "tiempo": {
+      "viento_kmh": 5.4,
+      "viento_mph": 3.4,
+      "racha_kmh": 7.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.8,
+      "humedad": 36,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513317",
+     "nombre": "17:59",
+     "inicio": "2026-12-22T17:59:00Z",
+     "sel": "Union Doos",
+     "mercado": "win None",
+     "cuota": 1.78,
      "res": "p",
      "g": -1.0,
      "tiempo": {
@@ -1652,25 +1801,25 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 49,
-   "pendientes": 21,
+   "pendientes": 19,
    "sin_apuesta": {
     "sin mercado": 26
    },
    "anticipada": {
-    "n": 2,
-    "roi": 16.6,
-    "z": 0.14,
-    "acierto": 50.0,
-    "ganancia_u": 0.33,
-    "clv": -21.35,
-    "n_clv": 2
+    "n": 4,
+    "roi": -41.7,
+    "z": -0.71,
+    "acierto": 25.0,
+    "ganancia_u": -1.67,
+    "clv": -18.58,
+    "n_clv": 4
    },
    "cierre": {
-    "n": 4,
-    "roi": 38.7,
-    "z": 0.48,
-    "acierto": 50.0,
-    "ganancia_u": 1.55
+    "n": 8,
+    "roi": -30.7,
+    "z": -0.68,
+    "acierto": 25.0,
+    "ganancia_u": -2.45
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1714,6 +1863,50 @@
       "nieve_cm": 0.0,
       "temp_c": 4.8,
       "humedad": 81,
+      "lluvia_previa_24h": 0.4,
+      "lluvia_previa_72h": 6.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514003",
+     "nombre": "17:57",
+     "inicio": "2026-12-22T17:57:00Z",
+     "sel": "Painters Money",
+     "mercado": "win None",
+     "cuota": 2.72,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 20.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.3,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.4,
+      "lluvia_previa_72h": 6.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514013",
+     "nombre": "17:37",
+     "inicio": "2026-12-22T17:37:00Z",
+     "sel": "Tony The Gent",
+     "mercado": "win None",
+     "cuota": 2.58,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.3,
+      "viento_mph": 5.8,
+      "racha_kmh": 20.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.2,
+      "humedad": 84,
       "lluvia_previa_24h": 0.4,
       "lluvia_previa_72h": 6.2,
       "lluvia_pendiente_mm": 0.0

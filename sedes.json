@@ -4136,5 +4136,65 @@
   "lon": 138.5743,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Spiro Sports Center|Staten Island, NY|USA": {
+  "nombre": "Spiro Sports Center",
+  "ciudad": "Staten Island, NY",
+  "pais": "USA",
+  "capacidad": 2100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.615,
+  "lon": -74.0958,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "UPMC Events Center|Moon Township, PA|USA": {
+  "nombre": "UPMC Events Center",
+  "ciudad": "Moon Township, PA",
+  "pais": "USA",
+  "capacidad": 3056,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.5203,
+  "lon": -80.2171,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "UD Arena|Dayton, OH|USA": {
+  "nombre": "UD Arena",
+  "ciudad": "Dayton, OH",
+  "pais": "USA",
+  "capacidad": 13435,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.7356,
+  "lon": -84.2,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Desert Financial Arena|Tempe, AZ|USA": {
+  "nombre": "Desert Financial Arena",
+  "ciudad": "Tempe, AZ",
+  "pais": "USA",
+  "capacidad": 14198,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.4245,
+  "lon": -111.9309,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Murray Bridge Straight||": {
+  "nombre": "Murray Bridge Straight",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.1175,
+  "lon": 139.2931,
+  "fuente": "wikipedia:Murray Bridge Speedway",
+  "cubierta": false
  }
 }
