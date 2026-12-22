@@ -1,0 +1,57 @@
+name: Fútbol · tiempo a la hora del partido (barrido viento/lluvia/nieve/frío/calor)
+# Cruza football-data (22 divisiones europeas + 16 «new leagues», cierres Pinnacle/Bet365) con el tiempo HORARIO en el estadio
+# (estación Meteostat más cercana o NASA POWER) y lo guarda en la rama futbol-tiempo-datos. Código: scripts/comite/futbol_tiempo/.
+# orden: datos (descarga y cruce) | papel (registro en papel, si alguna regla aprobara). Solo informa: no avisa ni apuesta.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'datos | papel'
+        default: 'datos'
+      rama:
+        description: 'rama del código'
+        default: 'main'
+permissions:
+  contents: write
+concurrency:
+  group: futbol-tiempo-${{ inputs.orden || 'datos' }}
+  cancel-in-progress: false
+jobs:
+  tiempo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.rama || 'main' }}
+          sparse-checkout: |
+            scripts/comite/futbol_tiempo
+            scripts/comite/futbol_estructural
+            scripts/comite/fisico_otros
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy
+      - name: Rama de datos (futbol-tiempo-datos)
+        run: |
+          git clone -q --depth 1 --branch futbol-tiempo-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir datos && cd datos && git init -q -b futbol-tiempo-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
+          cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
+          printf 'fd/\ntiempo/\n' > .gitignore
+      - name: Ejecutar
+        run: |
+          set -o pipefail
+          if [ "${{ inputs.orden || 'datos' }}" = "papel" ]; then
+            python3 -I code/scripts/comite/futbol_tiempo/papel.py datos 2>&1 | tee -a datos/log_papel.txt
+          else
+            python3 -I code/scripts/comite/futbol_tiempo/datos.py datos 2>&1 | tee datos/log_datos.txt
+          fi
+      - name: Guardar
+        if: always()
+        run: |
+          cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "futbol-tiempo ${{ inputs.orden || 'datos' }} $(date -u +%F_%H%M)" && \
+            for i in 1 2 3; do git push -q origin HEAD:futbol-tiempo-datos && break; git pull -q --rebase origin futbol-tiempo-datos || true; sleep 5; done)) && echo ok
