@@ -9,7 +9,7 @@
  "partido": "Konyaspor – Umraniyespor",
  "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 80)",
  "cuota": 1.68,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.turkiye-turkiye-cup-qualification",
   "evento": "ls1925341",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "2-1",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-22T16:08:00.609Z"
 }
