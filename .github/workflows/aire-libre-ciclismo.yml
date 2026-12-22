@@ -1,0 +1,63 @@
+name: Aire libre ciclismo
+# Descarga datos para scripts/comite/aire_libre y los guarda en la rama de datos aire-libre-datos. Solo datos.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'todo | sondeo | motor | cricket | poly'
+        default: todo
+  push:
+    branches: [claude/aire-libre]
+    paths: [.github/workflows/aire-libre-ciclismo.yml]
+permissions:
+  contents: write
+jobs:
+  datos:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [ciclismo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        if: (inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte
+        with:
+          sparse-checkout: scripts/comite/aire_libre
+      - name: Datos
+        if: (inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte
+        run: |
+          mkdir -p d
+          S=scripts/comite/aire_libre
+          case "${{ matrix.parte }}" in
+            sondeo) timeout 70m python3 $S/sondeo.py d || true ;;
+            motor) timeout 85m python3 $S/motor_datos.py d || true ;;
+            poly) python3 $S/poly_ops.py d ;;
+            ciclismo) timeout 50m python3 $S/ciclismo.py d || true ;;
+            cricket)
+              git clone -q --depth 1 -b aire-libre-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} prev && cp prev/cricket/cric_geo.json prev/cricket/cric_power.json.gz prev/cricket/cric_prev.json.gz d/ 2>/dev/null || true
+              gh release download biblioteca-datos -R ${{ github.repository }} -p 'cricket__cricsheet_all_json.zip' -D z
+              python3 -I $S/cricket_tabla.py z/cricket__cricsheet_all_json.zip d/cric.csv
+              timeout 220m python3 $S/cricket_tiempo.py d/cric.csv d || true ;;
+          esac
+          ls -la d
+      - uses: actions/upload-artifact@v4
+        if: always() && ((inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte)
+        with:
+          name: aire-${{ matrix.parte }}
+          path: d
+          retention-days: 7
+      - name: Guardar en la rama aire-libre-datos
+        if: always() && ((inputs.orden || 'todo') == 'todo' || inputs.orden == matrix.parte)
+        run: |
+          find d -size +95M -print -delete
+          git config --global user.name github-actions; git config --global user.email actions@github.com
+          for i in 1 2 3 4 5; do
+            rm -rf r; git clone -q --depth 1 --branch aire-libre-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} r 2>/dev/null || { mkdir r; cd r; git init -q; git checkout -q -b aire-libre-datos; git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}; cd ..; }
+            mkdir -p r/${{ matrix.parte }}; cp -r d/* r/${{ matrix.parte }}/ 2>/dev/null || true
+            cd r; git add -A; git commit -qm "datos ${{ matrix.parte }}" || true
+            git push -q origin aire-libre-datos && break; cd ..; sleep $((RANDOM % 20 + 5))
+          done

@@ -102,9 +102,7 @@ for m in sel:
         if p0 is None:
             continue
         lado = 1 if p0 >= 0.5 else 0   # «No» al favorito = comprar al no favorito
-    gana = int(m[9][lado] == 1.0)
-    if m[9][0] == m[9][1]:
-        continue
+    gana = float(m[9][lado])   # cobro por acción: 1, 0 o 0,5 si el partido acaba sin resultado (Polymarket reparte 50/50)
     pdir = None
     hh = (h or {}).get('hourly') or {}
     for tt, v in zip(hh.get('time', []), hh.get('precipitation', [])):

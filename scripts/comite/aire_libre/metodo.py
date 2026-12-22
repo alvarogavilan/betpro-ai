@@ -10,8 +10,8 @@ def roi(apuestas):
     n = len(g); m = sum(g) / n
     if n < 2:
         return n, m, 0.0
-    sd = math.sqrt(sum((x - m) ** 2 for x in g) / (n - 1)) or 1e-9
-    return n, m, m / (sd / math.sqrt(n))
+    sd = math.sqrt(sum((x - m) ** 2 for x in g) / (n - 1))
+    return n, m, (m / (sd / math.sqrt(n)) if sd > 1e-9 else 0.0)
 
 
 def coste_poly(p):
