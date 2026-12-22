@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T18:06:44Z",
+ "t": "2026-12-22T19:06:35Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -13,7 +13,7 @@
    "basketball_match": 83,
    "ice_hockey_match": 26,
    "horse_racing_race": 65,
-   "greyhound_racing_race": 114
+   "greyhound_racing_race": 115
   },
   "2026-12-23": {
    "football_match": 31,
@@ -45,13 +45,13 @@
   "2026-12-26": 1
  },
  "con_precio_por_dia": {
-  "2026-12-22": 299,
+  "2026-12-22": 300,
   "2026-12-23": 185,
   "2026-12-24": 9,
   "2026-12-25": 8,
   "2026-12-26": 2
  },
- "eventos_con_resultado": 66,
+ "eventos_con_resultado": 85,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -425,12 +425,16 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 12,
-   "pendientes": 12,
+   "pendientes": 11,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": 152.9,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 1.53,
+    "clv": -3.03,
+    "n_clv": 1
    },
    "cierre": {
     "n": 2,
@@ -441,7 +445,27 @@
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514525",
+     "nombre": "Istanbul Basaksehir vs Bursaspor",
+     "inicio": "2026-12-22T15:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.56,
+     "res": "g",
+     "g": 1.529,
+     "tiempo": {
+      "viento_kmh": 9.4,
+      "viento_mph": 5.8,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.4,
+      "humedad": 69
+     }
+    }
+   ]
   },
   {
    "id": "NCAAF-VIENTO10",
@@ -1132,10 +1156,14 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 2,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
+    "n": 1,
+    "roi": 68.6,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.69,
     "clv": null,
     "n_clv": 0
    },
@@ -1144,7 +1172,30 @@
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514525",
+     "nombre": "Istanbul Basaksehir vs Bursaspor",
+     "min": 22,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.7,
+     "res": "g",
+     "g": 0.686,
+     "tiempo": {
+      "viento_actual_kmh": 10.9,
+      "racha_actual_kmh": 24.1,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 12.3,
+      "hora_obs": "2026-12-22T15:45",
+      "min": 22,
+      "viento_pre_kmh": 11.4,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.5
+     }
+    }
+   ]
   },
   {
    "id": "CA-LLUVIA-PREVIA-FAVORITO",
@@ -1156,28 +1207,28 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 20,
-   "pendientes": 14,
+   "pendientes": 13,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 2,
-    "roi": -4.4,
-    "z": -0.05,
-    "acierto": 50.0,
-    "ganancia_u": -0.09,
-    "clv": -7.49,
-    "n_clv": 2
+    "n": 3,
+    "roi": -36.3,
+    "z": -0.57,
+    "acierto": 33.3,
+    "ganancia_u": -1.09,
+    "clv": 3.44,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 2,
-    "roi": 172.5,
-    "z": 2.75,
-    "acierto": 100.0,
-    "ganancia_u": 3.45
+    "n": 3,
+    "roi": 81.7,
+    "z": 0.84,
+    "acierto": 66.7,
+    "ganancia_u": 2.45
    },
    "pasa": false,
-   "clv_apoya": false,
+   "clv_apoya": true,
    "ultimas": [
     {
      "ev": "45512963",
@@ -1222,6 +1273,28 @@
       "lluvia_previa_72h": 26.8,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45513461",
+     "nombre": "15:32",
+     "inicio": "2026-12-22T15:32:00Z",
+     "sel": "Caramel",
+     "mercado": "win None",
+     "cuota": 2.08,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 11.9,
+      "viento_mph": 7.4,
+      "racha_kmh": 25.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 9.0,
+      "humedad": 81,
+      "lluvia_previa_24h": 6.9,
+      "lluvia_previa_72h": 17.9,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -1235,28 +1308,28 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 20,
-   "pendientes": 14,
+   "pendientes": 13,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 2,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -2.0,
-    "clv": -7.65,
-    "n_clv": 2
+    "n": 3,
+    "roi": 93.4,
+    "z": 0.48,
+    "acierto": 33.3,
+    "ganancia_u": 2.8,
+    "clv": 5.27,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 2,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -2.0
+    "n": 3,
+    "roi": 47.7,
+    "z": 0.32,
+    "acierto": 33.3,
+    "ganancia_u": 1.43
    },
    "pasa": false,
-   "clv_apoya": false,
+   "clv_apoya": true,
    "ultimas": [
     {
      "ev": "45512963",
@@ -1299,6 +1372,28 @@
       "humedad": 88,
       "lluvia_previa_24h": 3.2,
       "lluvia_previa_72h": 26.8,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513461",
+     "nombre": "15:32",
+     "inicio": "2026-12-22T15:32:00Z",
+     "sel": "Nutall",
+     "mercado": "win None",
+     "cuota": 5.9,
+     "res": "g",
+     "g": 4.802,
+     "tiempo": {
+      "viento_kmh": 11.9,
+      "viento_mph": 7.4,
+      "racha_kmh": 25.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 9.0,
+      "humedad": 81,
+      "lluvia_previa_24h": 6.9,
+      "lluvia_previa_72h": 17.9,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -1448,7 +1543,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0
    },
    "pasa": false,
    "clv_apoya": false,
