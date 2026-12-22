@@ -1,0 +1,87 @@
+Partidos: KBO 9503 (8639 jugados) · NPB 9870 (9513 jugados) · 2015-03-28 → 2026-11-01
+sin estadio conocido (top): [(('npb', '那\u3000覇'), 21), (('npb', '県営大宮'), 20), (('npb', '松\u3000山'), 16), (('npb', '北九州'), 16), (('npb', '静\u3000岡'), 13), (('npb', '岐\u3000阜'), 13), (('npb', '前\u3000橋'), 13), (('npb', '鹿児島'), 11), (('npb', '秋\u3000田'), 10), (('npb', '熊\u3000本'), 9), (('npb', '盛\u3000岡'), 9), (('npb', '旭\u3000川'), 9)]
+suspensiones KBO por motivo: [('우천취소', 713), ('기타', 62), ('그라운드사정', 39), ('폭염취소', 34), ('미세먼지취소', 14), ('강풍취소', 2)]
+estadios con tiempo: 27 de 27
+jugados con tiempo: 17874
+cortes efecto físico: ENTRENO < 2021-05-29 ≤ ELEGIR < 2024-04-24 ≤ CIEGO
+
+KBO carreras por encima de lo normal (residuo) según el tiempo
+  abierto, viento <2 m/s                       | ENTRENO n  1134 +0.08±0.15 | ELEGIR n   559 -0.06±0.20 | CIEGO n   549 +0.08±0.21 | TODO n  2242 +0.04±0.10
+  abierto, viento 2-4 m/s                      | ENTRENO n  2313 -0.02±0.10 | ELEGIR n   973 -0.04±0.15 | CIEGO n  1035 +0.12±0.15 | TODO n  4321 +0.01±0.08
+  abierto, viento 4-6 m/s                      | ENTRENO n   594 -0.02±0.22 | ELEGIR n   290 -0.12±0.27 | CIEGO n   227 +0.26±0.35 | TODO n  1111 +0.01±0.15
+  abierto, viento ≥6 m/s                       | ENTRENO n   114 -0.27±0.39 | ELEGIR n    42 +0.98±0.79 | CIEGO n    17 +0.61±1.21 | TODO n   173 +0.12±0.35
+  CÚPULA (placebo), viento ≥5 m/s              | ENTRENO n    39 +0.47±0.74 | ELEGIR n    14 -0.82±1.53 | CIEGO n    10 -2.65±0.82 | TODO n    63 -0.31±0.60
+  abierto, calor ≥30 °C                        | ENTRENO n   130 +0.85±0.46 | ELEGIR n    48 +1.11±0.73 | CIEGO n   156 +0.15±0.40 | TODO n   334 +0.56±0.28
+  abierto, frío <12 °C                         | ENTRENO n   259 -0.79±0.30 | ELEGIR n    99 -0.91±0.42 | CIEGO n    67 -0.79±0.56 | TODO n   425 -0.81±0.22
+  CÚPULA (placebo), calor ≥30 °C               | ENTRENO n    10 +2.02±1.81 | ELEGIR n    10 +0.41±2.15 | CIEGO n    10 -1.11±1.09 | TODO n    30 +0.44±1.03
+  abierto, lluvia ≥1 mm en 3 h                 | ENTRENO n   166 -0.50±0.37 | ELEGIR n    90 -0.90±0.44 | CIEGO n   108 -0.16±0.43 | TODO n   364 -0.50±0.24
+  abierto, lluvia ≥5 mm en 3 h                 | ENTRENO n    24 -1.41±0.78 | ELEGIR n     9 -1.25±1.18 | CIEGO n     9 +1.30±1.16 | TODO n    42 -0.80±0.59
+  abierto, humedad ≥85 %                       | ENTRENO n   657 -0.01±0.20 | ELEGIR n   338 -0.22±0.24 | CIEGO n   281 +0.31±0.29 | TODO n  1276 +0.00±0.14
+
+NPB carreras por encima de lo normal (residuo) según el tiempo
+  abierto, viento <2 m/s                       | ENTRENO n   511 -0.12±0.19 | ELEGIR n   297 +0.39±0.23 | CIEGO n   374 -0.29±0.18 | TODO n  1182 -0.05±0.12
+  abierto, viento 2-4 m/s                      | ENTRENO n   880 +0.02±0.14 | ELEGIR n   456 -0.31±0.18 | CIEGO n   583 -0.00±0.16 | TODO n  1919 -0.06±0.09
+  abierto, viento 4-6 m/s                      | ENTRENO n   516 -0.22±0.18 | ELEGIR n   282 +0.16±0.24 | CIEGO n   180 +0.26±0.30 | TODO n   978 -0.03±0.13
+  abierto, viento ≥6 m/s                       | ENTRENO n   306 +0.51±0.27 | ELEGIR n   169 +0.17±0.34 | CIEGO n    69 +0.48±0.54 | TODO n   544 +0.40±0.20
+  CÚPULA (placebo), viento ≥5 m/s              | ENTRENO n   525 -0.04±0.18 | ELEGIR n   339 -0.06±0.21 | CIEGO n   178 +0.48±0.31 | TODO n  1042 +0.04±0.12
+  abierto, calor ≥30 °C                        | ENTRENO n    37 +0.90±0.68 | ELEGIR n    35 +1.86±0.86 | CIEGO n   131 +0.65±0.39 | TODO n   203 +0.90±0.32
+  abierto, frío <12 °C                         | ENTRENO n    87 -0.59±0.43 | ELEGIR n    33 -1.77±0.58 | CIEGO n    33 -1.53±0.64 | TODO n   153 -1.05±0.31
+  CÚPULA (placebo), calor ≥30 °C               | ENTRENO n   126 +0.20±0.37 | ELEGIR n    82 -0.79±0.35 | CIEGO n   217 +0.21±0.26 | TODO n   425 +0.01±0.19
+  abierto, lluvia ≥1 mm en 3 h                 | ENTRENO n   177 +0.64±0.33 | ELEGIR n   101 +0.11±0.39 | CIEGO n   102 +0.00±0.39 | TODO n   380 +0.33±0.21
+  abierto, lluvia ≥5 mm en 3 h                 | ENTRENO n    18 +0.15±0.95 | ELEGIR n    14 +0.35±0.98 | CIEGO n    18 +0.07±0.64 | TODO n    50 +0.18±0.49
+  abierto, humedad ≥85 %                       | ENTRENO n   653 -0.05±0.16 | ELEGIR n   320 -0.03±0.22 | CIEGO n   232 -0.14±0.23 | TODO n  1205 -0.06±0.11
+
+Dirección del viento por estadio abierto (viento ≥4 m/s): sectores «a favor» aprendidos en ENTRENO (residuo medio > 0,5 con n ≥ 8)
+  sectores a favor: [('kbo_changwon', 5), ('kbo_changwon', 6), ('kbo_daegu', 2), ('kbo_daegu', 5), ('kbo_daegu', 7), ('kbo_gwangju', 4), ('kbo_gwangju', 5), ('kbo_jamsil', 6), ('kbo_jamsil', 7), ('kbo_sajik', 2), ('kbo_suwon', 6), ('npb_chiba', 0), ('npb_chiba', 5), ('npb_jingu', 4), ('npb_jingu', 5), ('npb_koshien', 0), ('npb_sendai', 6), ('npb_yokohama', 2), ('npb_yokohama', 5)]
+  sectores en contra: [('kbo_changwon', 4), ('kbo_daegu', 4), ('kbo_daejeon', 2), ('kbo_daejeon', 6), ('kbo_jamsil', 1), ('kbo_jamsil', 5), ('kbo_munhak', 1), ('kbo_munhak', 6), ('kbo_munhak', 7), ('kbo_sajik', 1), ('kbo_suwon', 5), ('npb_chiba', 1), ('npb_chiba', 2), ('npb_chiba', 4), ('npb_jingu', 0), ('npb_jingu', 1), ('npb_jingu', 2), ('npb_jingu', 3), ('npb_kobe', 4), ('npb_koshien', 2), ('npb_koshien', 5), ('npb_mazda', 5), ('npb_yokohama', 0), ('npb_yokohama', 1)]
+
+Viento ≥4 m/s en sector aprendido (prueba fuera de muestra = ELEGIR y CIEGO)
+  sector «a favor» (más carreras)              | ENTRENO n   519 +1.14±0.21 | ELEGIR n   253 -0.02±0.28 | CIEGO n   170 +0.81±0.35 | TODO n   942 +0.77±0.15
+  sector «en contra» (menos carreras)          | ENTRENO n   496 -1.23±0.18 | ELEGIR n   272 -0.13±0.27 | CIEGO n   157 +0.44±0.40 | TODO n   925 -0.62±0.14
+  Koshien/Jingu/Sajik/Chiba viento ≥6 m/s      | ENTRENO n   198 +0.85±0.34 | ELEGIR n   109 +0.74±0.45 | CIEGO n    44 +0.43±0.66 | TODO n   351 +0.76±0.25
+  ZOZO Marine (Chiba) viento ≥8 m/s            | ENTRENO n    38 +1.47±0.88 | ELEGIR n    24 -0.18±0.71 | CIEGO n     6 +4.23±2.30 | TODO n    68 +1.13±0.61
+Regresión residuo de carreras (abiertos, n 12470): const -1.559 (z -5.8), viento m/s +0.064 (z +2.6), temp °C +0.080 (z +10.2), lluvia mm -0.002 (z -0.0), humedad % -0.006 (z -2.2)
+Regresión residuo de carreras (cúpulas, n 5404): const -0.133 (z -0.3), viento m/s +0.019 (z +0.7), temp °C +0.009 (z +1.0), lluvia mm -0.044 (z -1.3), humedad % -0.003 (z -0.8)
+Con control de mes (abiertos, n 12470): const -0.598 (z -2.2), viento m/s +0.058 (z +2.4), temp °C +0.046 (z +5.9), lluvia mm -0.015 (z -0.3), humedad % -0.008 (z -3.1)
+Con control de mes (cúpulas, n 5404): const +0.672 (z +1.7), viento m/s +0.008 (z +0.3), temp °C -0.014 (z -1.6), lluvia mm -0.048 (z -1.4), humedad % -0.006 (z -1.6)
+
+================ Polymarket (ganador, compra real de tomador 6 h-1 min antes; comisión incluida)
+mercados de ganador emparejados con el resultado oficial: 1115 · apuestas posibles (lado con compra real): 2089
+
+KBO: 1277 apuestas · cortes 2026-06-21 / 2026-08-14 · ROI de todo (comprar cualquier lado) -0.030
+
+=== KBO ganador en Polymarket: 13 familias, 13 variantes (8 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.2) · aprueban 0 (azar ~0.01) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+              familia variante   n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c    z_c  aprueba
+       favorito ≥0,60      kbo 277 -0.038  129 -0.021 -0.319   67 -0.169 -1.776   81  0.043  0.579    False
+             favorito      kbo 696 -0.037  351 -0.043 -0.938  168 -0.056 -0.849  177 -0.009 -0.144    False
+            visitante      kbo 634 -0.037  312 -0.096 -1.640  160  0.069  0.811  162 -0.030 -0.362    False
+                local      kbo 643 -0.023  323  0.009  0.168  160 -0.052 -0.625  160 -0.059 -0.747    False
+no favorito 0,30-0,45      kbo 360 -0.007  178 -0.076 -0.835   96  0.203  1.563   86 -0.100 -0.762    False
+          no favorito      kbo 581 -0.021  284 -0.042 -0.608  152  0.080  0.794  145 -0.088 -0.855    False
+
+NPB: 812 apuestas · cortes 2026-08-16 / 2026-09-10 · ROI de todo (comprar cualquier lado) -0.048
+
+=== NPB ganador en Polymarket: 13 familias, 13 variantes (9 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.2) · aprueban 0 (azar ~0.01) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+    familia variante   n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c    z_c  aprueba
+   favorito      npb 449 -0.005  228 -0.031 -0.542  110  0.003  0.040  111  0.037  0.486    False
+  visitante      npb 397 -0.077  196 -0.092 -1.233  100 -0.115 -1.140  101 -0.011 -0.104    False
+      local      npb 415 -0.019  209 -0.009 -0.134   98  0.037  0.387  108 -0.092 -1.052    False
+no favorito      npb 363 -0.100  177 -0.073 -0.842   88 -0.093 -0.769   98 -0.155 -1.328    False
+
+AMBAS: 2089 apuestas · cortes 2026-07-23 / 2026-08-28 · ROI de todo (comprar cualquier lado) -0.037
+
+=== AMBAS ganador en Polymarket: 13 familias, 13 variantes (9 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.2) · aprueban 0 (azar ~0.01) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+              familia variante    n    roi  n_e  roi_e    z_e  n_l  roi_l    z_l  n_c  roi_c    z_c  aprueba
+  favorito con cúpula    ambas  294  0.021  107 -0.036 -0.448  105 -0.004 -0.048   82  0.128  1.555    False
+       favorito ≥0,60    ambas  459 -0.008  215 -0.016 -0.317  112 -0.105 -1.472  132  0.086  1.466    False
+             favorito    ambas 1145 -0.025  576 -0.021 -0.590  283 -0.076 -1.498  286  0.017  0.362    False
+            visitante    ambas 1031 -0.053  510 -0.058 -1.272  263 -0.075 -1.157  258 -0.019 -0.282    False
+no favorito 0,30-0,45    ambas  578 -0.042  296 -0.068 -0.968  141  0.054  0.507  141 -0.082 -0.797    False
+                local    ambas 1058 -0.022  533 -0.031 -0.736  256  0.050  0.776  269 -0.072 -1.277    False
+          no favorito    ambas  944 -0.052  467 -0.073 -1.362  236  0.062  0.764  241 -0.121 -1.612    False

@@ -709,3 +709,85 @@ menos comisiones.
   Se volverán a medir con el 100 % del histórico.
 - Scripts: `scripts/comite/poly_ganadores/` (`catalogo.py`, `operaciones.py`, `posiciones.py`, `ganadores.py`, `copiar.py`, `cruce.py`,
   `leaderboard.py`, `analisis.sh`); salida `salida_analisis.txt`.
+
+## Mercados nicho: béisbol asiático (KBO/NPB), WNBA, dardos, voleibol, balonmano y snooker (18/12/2026)
+
+**Datos (todo gratis y permitido, descargado en Actions → rama `mercados-nicho-datos`).** KBO 9.503 partidos y NPB 9.870 (2015-2026,
+calendario-resultado oficial de koreabaseball.com y npb.jp, con estadio, hora y suspensiones); tiempo horario de Open-Meteo en los 27
+estadios (17.874 partidos con tiempo, 3 h desde el inicio); WNBA 3.556 partidos 2012-2026 de ESPN con línea de DraftKings/ESPN BET
+(2.265 con total y hándicap de cierre, 931 con apertura, 2017-2026); Polymarket operaciones reales de tomador (data-api v2) de 3.964
+eventos: WNBA 686 (ganador, hándicap y total 2025-26), KBO 751 y NPB 461 (solo ganador), dardos PDC 649, voleibol 771, balonmano 646.
+Sondeo de líneas: ESPN no tiene KBO/NPB/balonmano ni voleibol profesional; Polymarket no tiene totales de KBO/NPB; snooker solo 2 futuros.
+
+**1) Efecto físico KBO/NPB sobre las carreras (no hay línea de total gratis → solo efecto).** Residuo = carreras − media de liga y año −
+factor del estadio (medido en ENTRENO). Cortes 29/05/2021 y 24/04/2024.
+- Calor: +0,046 carreras por °C en estadio abierto con control de mes (z 5,9); en cúpula −0,014 (placebo nulo). Abierto ≥30 °C: KBO
+  +0,85/+1,11/+0,15 (ENTRENO/ELEGIR/CIEGO), NPB +0,90/+1,86/+0,65. Frío <12 °C: KBO −0,79/−0,91/−0,79, NPB −0,59/−1,77/−1,53.
+- Viento: +0,058 carreras por m/s en abierto (z 2,4), cúpula +0,008. Koshien/Jingu/Sajik/ZOZO Marine con ≥6 m/s: +0,85/+0,74/+0,43
+  (n 351). La dirección aprendida por estadio en ENTRENO no se repite en ELEGIR (−0,02) y sí en CIEGO (+0,81): inestable.
+- Lluvia: sin efecto claro (KBO −0,5, NPB +0,3). Suspensiones KBO: 713 por lluvia, 34 por calor, 14 por polvo fino, 2 por viento.
+- **Veredicto: el efecto físico es real y del tamaño del de la MLB (≈ medio carrera entre 20 y 30 °C), pero no se puede demostrar que el
+  mercado no lo descuente porque no hay totales históricos gratis. → REGISTRO EN PAPEL automático** (workflow
+  `mercados-nicho-papel.yml`, rama `mercados-nicho-papel`, marzo-noviembre 2027, 2 fotos diarias + liquidación): MÁS con ≥30 °C previstos
+  en estadio abierto o ≥6 m/s en Koshien/Jingu/Sajik/ZOZO; MENOS con <12 °C. Mercado Bet365: «Total de carreras» (más/menos). Se cruzará
+  con la línea del registro de Smarkets o la de Bet365 apuntada a mano; pasa a dinero solo si ≥100 señales ganan a la línea real.
+
+**2) KBO/NPB ganador con el precio real de Polymarket** (2.089 lados con compra real 6 h-1 min antes, comisión incluida): comprar
+cualquier lado −3,7 % (el mercado cobra su margen). 13 familias × 3 (KBO, NPB, juntas: local/visitante, favorito/no favorito por tramos,
+rival que viajó ≥250 km sin descanso, rival de día tras jugar de noche, no favorito con viento/calor/lluvia, favorito en cúpula):
+**0 pasan ENTRENO+ELEGIR (azar ~0,6), 0 aprueban.**
+
+**3) WNBA cansancio y viajes** (back-to-back, descanso −2/−3 días, viajes ≥1.500/2.500 km, husos al este/oeste, 3 en 5 días, giras,
+al este y temprano, local que vuelve de gira) contra la línea de ESPN: 14 familias, 84 variantes (hándicap del descansado, total
+más/menos; cierre y apertura): **0 pasan ENTRENO+ELEGIR (azar ~1,1), 0 aprueban.** El efecto bruto existe pero es pequeño y ya está en la
+línea (b2b viajando ≥1.500 km: el cansado rinde −1,6 ± 1,0 puntos peor que su hándicap). Con el precio real de Polymarket 2025-26 (1.313
+mercados, línea principal): 30 variantes, 0 pasan. Total real − línea: +0,4 puntos, más gana 50,3 % (bien calibrado). Calor: la WNBA
+juega bajo techo, no aplica. **Veredicto: no.**
+
+**4) Dardos, voleibol, balonmano y snooker** en Polymarket: liquidez mínima (6 h antes del inicio: dardos 62.000 $, voleibol 36.000 $,
+balonmano 343 $ en total). Tramos de precio y local/visitante: 0 pasan. Snooker sin mercados de partido. Sin efecto físico que medir
+(pabellón cerrado). **Veredicto: no; siguen en el registro de Smarkets existente.**
+
+**Recuento:** ~200 variantes contra precio (84 WNBA ESPN + 30 WNBA Polymarket + 39 KBO/NPB + 12 dardos/voleibol); pasan ENTRENO+ELEGIR 0
+(azar ~2-3), aprueban 0 (azar ~0,1). Ningún registro en papel por aprobación; el de KBO/NPB es por efecto físico sin línea.
+Scripts: `scripts/comite/mercados_nicho/` (`descarga.py`, `calendario_asia.py`, `beisbol_asia.py`, `wnba.py`, `poly_precios.py`,
+`poly_nicho.py`, `registro_papel.py`); salidas `salida_beisbol_asia.txt`, `salida_wnba.txt`, `salida_poly_nicho.txt`.
+
+## CFL, rugby union y GAA: el «viento NFL» fuera de la NFL (agente viento-cfl-rugby, 17-22/12/2026)
+Scripts: `scripts/comite/viento_cfl_rugby/` (sondeo.py, sondeo2.py, descarga.py, mercado.py, analisis.py, registro.py,
+salida_analisis.txt; workflow `viento-cfl-rugby.yml`). Datos en la rama `viento-cfl-rugby-datos`.
+
+**Fuentes de líneas (sondeo 17/12)**: CFL → ESPN la cubre solo en 2021-22 (API core, con total de Caesars a −110: 120 partidos);
+Polymarket tiene O/U de la CFL desde junio de 2026 (56 mercados, 26 con operaciones reales del «Menos» en las 12 h previas)
+y Kalshi `KXCFLTOTAL` (64 partidos de 2026, escalera de «más de x» con operaciones reales y el total final). Rugby union
+(Premiership, Top 14, URC, Champions Cup, Seis Naciones): **ninguna línea de total gratuita y legal** — ESPN solo guarda
+cuotas Bet365 de ganador y totales EN DIRECTO sin la línea; Polymarket y Kalshi solo ganador; Smarkets rugby solo ganador y
+hándicap. Super League (rugby league): ESPN no la tiene; Polymarket solo ganador. GAA (fútbol gaélico/hurling): nada en
+Polymarket, Kalshi ni Smarkets → descartado.
+
+**1) Efecto físico** (9.096 partidos, 8.705 con tiempo de Open-Meteo en la sede; residuo frente a medias móviles):
+| Liga (aire libre) | Viento | Lluvia | Extremos |
+|---|---|---|---|
+| Rugby union junto (n 8.090, total 46) | −0,12 pts/mph (z −3,6) | −1,67 pts/mm (z −11,9) | lluvia ≥1 mm −6,2 pts (n 850, z −12,0); ≥3 mm −9,1; viento ≥20 mph −5,3 (z −5,7); viento ≥15 y lluvia ≥1 −7,9 (z −8,4) |
+| URC (n 2.026) | −0,25 (z −4,1) | −1,71 (z −6,1) | viento ≥15 o lluvia ≥1: −4,1 pts en el 23 % de partidos (z −5,9) |
+| Premiership (n 2.088) | −0,08 (z −1,2) | −2,63 (z −6,5) | lluvia ≥1 mm −7,6 (z −6,4) |
+| Top 14 (n 2.876) | nulo | −1,25 (z −6,5) | lluvia ≥1 mm −5,6 (z −6,5) |
+| Champions Cup (n 899) / Seis Naciones (n 201) | −0,20 / −0,18 | −2,13 / −3,25 | viento ≥20: −9,4 (Champions) |
+| CFL (n 117, solo 2021-22) | nulo (+0,18, z 0,5) | nulo | muestra muy pequeña |
+Control con techo (Principality, La Défense Arena, n 183): el viento de fuera no influye (z −1,0), como debe ser.
+En rugby la LLUVIA pesa más que el viento (como NRL/Super Rugby); el viento solo cuenta a partir de ~20 mph.
+
+**2) Mercado CFL, «Menos» con precio real** (201 apuestas: ESPN 2022 a −110, Polymarket 26 y Kalshi 55 con comisión;
+ENTRENO hasta 17/09/2022 → ELEGIR hasta 31/07/2026 → CIEGO ago-nov 2026 con tiempo previsto): «Menos» en todos −0,7 %.
+7 familias, 17 variantes: **aprueban 0** (por azar ≈ 0,4). Viento ≥10 mph: +6,9 / −34 / +8,7 % (n 25/14/9). Muestra entera
+viento ≥15 mph: +12,3 % pero n 12. La línea no se mueve con el viento previsto (+0,05 pts/mph, z 0,5) y el total tampoco
+se aparta de ella (+0,18, z 0,5): en la CFL de estos años no hay efecto que explotar ni muestra para verlo.
+
+**Veredicto**: CFL **no** (sin efecto físico visible y 0 de 17 a ciegas; muestra corta). Rugby union: efecto físico **grande
+y muy significativo** (lluvia ≥1 mm ≈ −6 pts sobre ~46) pero **sin línea gratis** para saber si Bet365 lo descuenta → **papel**:
+`viento-cfl-rugby.yml` corre cada 3 h (registro.py) y apunta los partidos de Premiership, Top 14, URC, Champions/Challenge Cup
+y Seis Naciones de los próximos 7 días con la previsión de viento/lluvia en la sede, marca «SEÑAL» con viento ≥15 mph o lluvia
+≥1 mm (aire libre), busca un total en Smarkets y liquida con el marcador de ESPN; en la CFL (junio 2027) guarda además el ask
+real del «Menos» de Polymarket y Kalshi. Para decidir hará falta anotar a mano la línea de Bet365 «Total de puntos» (más/menos)
+en los partidos con señal y comparar con el total esperado (~−6 pts con lluvia). Mercado Bet365 equivalente: Rugby union →
+«Total de puntos» (más/menos, y «Total de puntos – 1.ª parte»); CFL → «Total de puntos» del fútbol canadiense.

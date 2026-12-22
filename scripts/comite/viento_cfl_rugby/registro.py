@@ -1,5 +1,5 @@
 """Registro en PAPEL (no avisa ni apuesta): partidos de rugby (Premiership, Top 14, URC, Champions/Challenge Cup,
-Seis Naciones) y CFL de los próximos 4 días con la PREVISIÓN de viento/lluvia en la sede (Open-Meteo) y la línea de total
+Seis Naciones) y CFL de los próximos 7 días con la PREVISIÓN de viento/lluvia en la sede (Open-Meteo) y la línea de total
 en directo cuando exista (Polymarket O/U con el mejor precio de compra del «Menos» en el libro; Kalshi «más de x» con el
 mejor precio del «No»; Smarkets si abre un mercado de total). Guarda una foto en cada pasada (la última antes del inicio
 es la que cuenta) y liquida con el marcador final de ESPN (rugby) o la resolución del mercado (CFL).
@@ -58,7 +58,7 @@ partidos = []
 # ---- rugby (ESPN)
 RUG = {'premiership': '267979', 'top14': '270559', 'urc': '270557', 'seis_naciones': '180659', 'champions_cup': '271937', 'challenge_cup': '272073'}
 for lg, cod in RUG.items():
-    for k in range(-3, 5):
+    for k in range(-3, 8):
         d = (AHORA + dt.timedelta(days=k)).strftime('%Y%m%d')
         j = get(f'https://site.api.espn.com/apis/site/v2/sports/rugby/{cod}/scoreboard?dates={d}') or {}
         for e in j.get('events', []):
@@ -138,7 +138,7 @@ for p in partidos:
                 r['total'] = float(p['gl']) + float(p['gv'])
         except Exception: pass
         continue
-    if ko <= AHORA or ko > AHORA + dt.timedelta(days=4): continue
+    if ko <= AHORA or ko > AHORA + dt.timedelta(days=7): continue
     if p['liga'] == 'cfl': ll = (p['lat'], p['lon'])
     else: ll = coords(p['sede'], p['ciudad'], p['pais'])
     if not ll: continue
@@ -158,7 +158,7 @@ json.dump(SEDES, open(CACHE, 'w'), ensure_ascii=False)
 # ---- resumen en papel
 L = ['REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · ' + AHORA.strftime('%Y-%m-%d %H:%M UTC'),
      'Señal: aire libre y previsión (inicio + 2 h) viento ≥15 mph o lluvia ≥1 mm. Solo papel: no avisa ni apuesta.', '']
-fin = [r for r in REG.values() if r.get('total') is not None]
+fin = [r for r in REG.values() if r.get('total') is not None and r.get('fotos')]
 sen = [r for r in fin if r.get('senal_ultima')]
 nos = [r for r in fin if not r.get('senal_ultima') and not r.get('techo')]
 import statistics as stt

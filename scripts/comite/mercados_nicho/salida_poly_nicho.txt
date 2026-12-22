@@ -1,0 +1,23 @@
+
+dardos: 287 lados con compra real antes del inicio · volumen 6 h antes 62,064 $ · tipos Counter({'moneyline': 287})
+  ROI comprando cualquier lado: -0.146
+
+=== dardos en Polymarket: 6 familias, 6 variantes (6 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.2) · aprueban 0 (azar ~0.01) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+Empty DataFrame
+Columns: [familia, variante, n, roi, n_e, roi_e, z_e, n_l, roi_l, z_l, n_c, roi_c, z_c, aprueba]
+Index: []
+
+voleibol: 175 lados con compra real antes del inicio · volumen 6 h antes 35,723 $ · tipos Counter({'moneyline': 159, 'spreads': 9, 'totals': 7})
+  ROI comprando cualquier lado: +0.000
+
+=== voleibol en Polymarket: 6 familias, 6 variantes (5 con n entreno ≥30) · pasan entreno+elegir 0 (azar ~0.1) · aprueban 0 (azar ~0.01) · sospechosas 0
+(ninguna pasa entreno+elegir)
+-- mejores 10 por ROI ciego con n_c≥80 (solo informativo):
+Empty DataFrame
+Columns: [familia, variante, n, roi, n_e, roi_e, z_e, n_l, roi_l, z_l, n_c, roi_c, z_c, aprueba]
+Index: []
+
+balonmano: 26 lados con compra real antes del inicio · volumen 6 h antes 343 $ · tipos Counter({'moneyline': 26})
+  muy pocos datos

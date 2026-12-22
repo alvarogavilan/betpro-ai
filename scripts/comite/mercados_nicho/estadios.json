@@ -1,0 +1,261 @@
+{
+ "kbo_jamsil": {
+  "lat": 37.5122,
+  "lon": 127.0719,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "잠실"
+  ]
+ },
+ "kbo_gocheok": {
+  "lat": 37.4982,
+  "lon": 126.8671,
+  "techo": "cupula",
+  "liga": "kbo",
+  "nombres": [
+   "고척"
+  ]
+ },
+ "kbo_mokdong": {
+  "lat": 37.5303,
+  "lon": 126.881,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "목동"
+  ]
+ },
+ "kbo_munhak": {
+  "lat": 37.437,
+  "lon": 126.6932,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "문학",
+   "인천"
+  ]
+ },
+ "kbo_suwon": {
+  "lat": 37.2997,
+  "lon": 127.0097,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "수원"
+  ]
+ },
+ "kbo_daejeon": {
+  "lat": 36.3171,
+  "lon": 127.4291,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "한밭",
+   "대전"
+  ]
+ },
+ "kbo_daegu": {
+  "lat": 35.8411,
+  "lon": 128.6814,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "대구"
+  ]
+ },
+ "kbo_gwangju": {
+  "lat": 35.1682,
+  "lon": 126.8891,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "광주"
+  ]
+ },
+ "kbo_changwon": {
+  "lat": 35.2225,
+  "lon": 128.5823,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "창원",
+   "마산"
+  ]
+ },
+ "kbo_sajik": {
+  "lat": 35.194,
+  "lon": 129.0615,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "사직"
+  ]
+ },
+ "kbo_pohang": {
+  "lat": 36.008,
+  "lon": 129.359,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "포항"
+  ]
+ },
+ "kbo_ulsan": {
+  "lat": 35.532,
+  "lon": 129.265,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "울산"
+  ]
+ },
+ "kbo_cheongju": {
+  "lat": 36.638,
+  "lon": 127.47,
+  "techo": "abierto",
+  "liga": "kbo",
+  "nombres": [
+   "청주"
+  ]
+ },
+ "npb_tokyodome": {
+  "lat": 35.7056,
+  "lon": 139.7519,
+  "techo": "cupula",
+  "liga": "npb",
+  "nombres": [
+   "東京ドーム"
+  ]
+ },
+ "npb_jingu": {
+  "lat": 35.6745,
+  "lon": 139.7171,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "神宮"
+  ]
+ },
+ "npb_koshien": {
+  "lat": 34.7213,
+  "lon": 135.3616,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "甲子園"
+  ]
+ },
+ "npb_yokohama": {
+  "lat": 35.4434,
+  "lon": 139.64,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "横浜"
+  ]
+ },
+ "npb_mazda": {
+  "lat": 34.3919,
+  "lon": 132.4846,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "マツダ"
+  ]
+ },
+ "npb_nagoyadome": {
+  "lat": 35.1858,
+  "lon": 136.9474,
+  "techo": "cupula",
+  "liga": "npb",
+  "nombres": [
+   "ナゴヤドーム",
+   "バンテリン"
+  ]
+ },
+ "npb_kyocera": {
+  "lat": 34.6694,
+  "lon": 135.4761,
+  "techo": "cupula",
+  "liga": "npb",
+  "nombres": [
+   "京セラ"
+  ]
+ },
+ "npb_fukuoka": {
+  "lat": 33.5953,
+  "lon": 130.3623,
+  "techo": "cupula",
+  "liga": "npb",
+  "nombres": [
+   "PayPay",
+   "ヤフオク",
+   "福岡",
+   "ヤフ"
+  ]
+ },
+ "npb_seibu": {
+  "lat": 35.7686,
+  "lon": 139.4206,
+  "techo": "semicupula",
+  "liga": "npb",
+  "nombres": [
+   "ベルーナ",
+   "メットライフ",
+   "西武",
+   "所沢"
+  ]
+ },
+ "npb_chiba": {
+  "lat": 35.645,
+  "lon": 140.031,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "ZOZO",
+   "QVC",
+   "マリン"
+  ]
+ },
+ "npb_sendai": {
+  "lat": 38.2565,
+  "lon": 140.9025,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "楽天",
+   "Kobo",
+   "コボ",
+   "宮城"
+  ]
+ },
+ "npb_sapporodome": {
+  "lat": 43.0151,
+  "lon": 141.4096,
+  "techo": "cupula",
+  "liga": "npb",
+  "nombres": [
+   "札幌ドーム"
+  ]
+ },
+ "npb_esconfield": {
+  "lat": 42.9905,
+  "lon": 141.5497,
+  "techo": "retractil",
+  "liga": "npb",
+  "nombres": [
+   "エスコン"
+  ]
+ },
+ "npb_kobe": {
+  "lat": 34.6806,
+  "lon": 135.0758,
+  "techo": "abierto",
+  "liga": "npb",
+  "nombres": [
+   "ほっと神戸",
+   "神戸"
+  ]
+ }
+}
