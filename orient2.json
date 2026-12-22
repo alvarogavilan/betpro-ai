@@ -1,0 +1,1206 @@
+{
+ "BUF00": {
+  "candidatos": []
+ },
+ "PIT00": {
+  "candidatos": []
+ },
+ "TAM00": {
+  "candidatos": []
+ },
+ "OAK00": {
+  "candidatos": [
+   {
+    "id": 40326122,
+    "tags": {
+     "access": "private",
+     "covered": "no",
+     "indoor": "no",
+     "leisure": "pitch",
+     "lit": "yes",
+     "name": "Ricky Henderson Field",
+     "sport": "soccer",
+     "surface": "grass",
+     "was:sport": "baseball;american_football"
+    },
+    "largo": 133,
+    "ancho": 131,
+    "rumbo": 171.9,
+    "dist": 12,
+    "centro": [
+     37.751527,
+     -122.200602
+    ]
+   },
+   {
+    "id": 23426664,
+    "tags": {
+     "addr:city": "Oakland",
+     "addr:housenumber": "7000",
+     "addr:postcode": "94621",
+     "addr:street": "Coliseum Way",
+     "capacity": "63132",
+     "leisure": "stadium",
+     "name": "Oakland-Alameda County Coliseum",
+     "short_name": "Oakland Coliseum",
+     "sport": "soccer",
+     "start_date": "1966",
+     "was:capacity": "56782",
+     "was:sport": "baseball;american_football",
+     "wikidata": "Q1147732",
+     "wikimedia_commons": "File:Oakland Coliseum aerial view 2024.jpg",
+     "wikipedia": "en:Oakland Coliseum"
+    },
+    "largo": 282,
+    "ancho": 267,
+    "rumbo": 49.9,
+    "dist": 18,
+    "centro": [
+     37.751707,
+     -122.200347
+    ]
+   },
+   {
+    "id": 23426633,
+    "tags": {
+     "addr:city": "Oakland",
+     "addr:housenumber": "7000",
+     "addr:postcode": "94621",
+     "addr:state": "CA",
+     "addr:street": "Coliseum Way",
+     "building": "arena",
+     "building:levels": "12",
+     "capacity": "17,200",
+     "ele": "2",
+     "gnis:feature_id": "2351043",
+     "leisure": "stadium",
+     "name": "Oakland Arena",
+     "name:zh": "甲骨文球馆",
+     "old_name": "Oracle Arena",
+     "sport": "basketball",
+     "start_date": "1966",
+     "wheelchair": "yes",
+     "wikidata": "Q1139021",
+     "wikipedia": "en:Oakland Arena"
+    },
+    "largo": 130,
+    "ancho": 130,
+    "rumbo": 68.5,
+    "dist": 259,
+    "centro": [
+     37.750275,
+     -122.202927
+    ]
+   },
+   {
+    "id": 376593783,
+    "tags": {
+     "leisure": "pitch",
+     "source": "Bing",
+     "sport": "basketball"
+    },
+    "largo": 13,
+    "ancho": 9,
+    "rumbo": 41.7,
+    "dist": 618,
+    "centro": [
+     37.757083,
+     -122.199126
+    ]
+   },
+   {
+    "id": 376593794,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 79,
+    "ancho": 51,
+    "rumbo": 15.9,
+    "dist": 631,
+    "centro": [
+     37.756987,
+     -122.198138
+    ]
+   },
+   {
+    "id": 332164895,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "basketball"
+    },
+    "largo": 25,
+    "ancho": 15,
+    "rumbo": 51.2,
+    "dist": 719,
+    "centro": [
+     37.757775,
+     -122.197946
+    ]
+   }
+  ]
+ },
+ "SDG00": {
+  "candidatos": []
+ },
+ "SFO00": {
+  "candidatos": [
+   {
+    "id": 692740274,
+    "tags": {
+     "hoops": "2",
+     "leisure": "pitch",
+     "sport": "basketball",
+     "surface": "asphalt"
+    },
+    "largo": 26,
+    "ancho": 15,
+    "rumbo": 124.4,
+    "dist": 424,
+    "centro": [
+     37.716977,
+     -122.388591
+    ]
+   },
+   {
+    "id": 47051858,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "baseball"
+    },
+    "largo": 100,
+    "ancho": 99,
+    "rumbo": 125.9,
+    "dist": 436,
+    "centro": [
+     37.717308,
+     -122.387974
+    ]
+   },
+   {
+    "id": 692740277,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 130.1,
+    "dist": 494,
+    "centro": [
+     37.717515,
+     -122.388997
+    ]
+   },
+   {
+    "id": 1066283095,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 130.2,
+    "dist": 495,
+    "centro": [
+     37.71763,
+     -122.388751
+    ]
+   },
+   {
+    "id": 1066283094,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 130.2,
+    "dist": 502,
+    "centro": [
+     37.717673,
+     -122.388822
+    ]
+   },
+   {
+    "id": 692740281,
+    "tags": {
+     "fixme": "Looks like there was buildings placed over these pitches on the latest Bing imagery, possibly temporary. Check back later.",
+     "hoops": "1",
+     "leisure": "pitch",
+     "sport": "basketball",
+     "surface": "asphalt"
+    },
+    "largo": 12,
+    "ancho": 11,
+    "rumbo": 125.5,
+    "dist": 506,
+    "centro": [
+     37.717743,
+     -122.388743
+    ]
+   },
+   {
+    "id": 692740282,
+    "tags": {
+     "fixme": "Looks like there was buildings placed over these pitches on the latest Bing imagery, possibly temporary. Check back later.",
+     "hoops": "2",
+     "leisure": "pitch",
+     "sport": "basketball",
+     "surface": "asphalt"
+    },
+    "largo": 19,
+    "ancho": 12,
+    "rumbo": 35.8,
+    "dist": 517,
+    "centro": [
+     37.717881,
+     -122.388655
+    ]
+   },
+   {
+    "id": 1066283096,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 123.0,
+    "dist": 517,
+    "centro": [
+     37.717759,
+     -122.388987
+    ]
+   },
+   {
+    "id": 692740279,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tetherball",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 105.6,
+    "dist": 522,
+    "centro": [
+     37.717919,
+     -122.388692
+    ]
+   },
+   {
+    "id": 692740278,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tetherball",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 126.5,
+    "dist": 524,
+    "centro": [
+     37.717952,
+     -122.388662
+    ]
+   },
+   {
+    "id": 692740283,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 40,
+    "ancho": 23,
+    "rumbo": 123.3,
+    "dist": 534,
+    "centro": [
+     37.717921,
+     -122.389009
+    ]
+   },
+   {
+    "id": 692740275,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 5,
+    "ancho": 5,
+    "rumbo": 127.9,
+    "dist": 538,
+    "centro": [
+     37.717832,
+     -122.389309
+    ]
+   },
+   {
+    "id": 1066283097,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 3,
+    "ancho": 3,
+    "rumbo": 122.3,
+    "dist": 570,
+    "centro": [
+     37.718022,
+     -122.389621
+    ]
+   },
+   {
+    "id": 1066283098,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "four_square",
+     "surface": "asphalt"
+    },
+    "largo": 3,
+    "ancho": 3,
+    "rumbo": 122.2,
+    "dist": 572,
+    "centro": [
+     37.718057,
+     -122.38959
+    ]
+   }
+  ]
+ },
+ "NYC00": {
+  "candidatos": [
+   {
+    "id": 1501251051,
+    "tags": {
+     "leisure": "pitch"
+    },
+    "largo": 32,
+    "ancho": 23,
+    "rumbo": 174.1,
+    "dist": 163,
+    "centro": [
+     40.813748,
+     -74.076008
+    ]
+   },
+   {
+    "id": 180559973,
+    "tags": {
+     "access": "private",
+     "artificial_turf": "FieldTurf Core",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "american_football",
+     "surface": "artificial_turf"
+    },
+    "largo": 110,
+    "ancho": 48,
+    "rumbo": 166.4,
+    "dist": 240,
+    "centro": [
+     40.813528,
+     -74.074362
+    ]
+   },
+   {
+    "id": 24221553,
+    "tags": {
+     "addr:city": "East Rutherford",
+     "addr:housenumber": "1",
+     "addr:postcode": "07073",
+     "addr:state": "NJ",
+     "addr:street": "MetLife Stadium Drive",
+     "leisure": "stadium",
+     "name": "New York New Jersey Stadium",
+     "name:en": "New York New Jersey Stadium",
+     "note": "Name is temporary for the 2026 World Cup, restore previous name after July 2026",
+     "old_name": "MetLife Stadium",
+     "old_name:ar": "ملعب ميتلايف",
+     "old_name:en": "MetLife Stadium",
+     "old_name:ru": "Метлайф-стэдиум",
+     "operator": "MetLife Stadium Company",
+     "owner": "New Jersey Sports and Exposition Authority",
+     "short_name": "NYNJ Stadium",
+     "sport": "american_football",
+     "start_date": "2010-04",
+     "team": "New York Giants",
+     "team_2": "New York Jets",
+     "website": "https://www.metlifestadium.com/",
+     "wikidata": "Q10862290",
+     "wikipedia": "en:MetLife Stadium"
+    },
+    "largo": 280,
+    "ancho": 229,
+    "rumbo": 167.8,
+    "dist": 246,
+    "centro": [
+     40.813574,
+     -74.074327
+    ]
+   },
+   {
+    "id": 882187643,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 15.7,
+    "dist": 686,
+    "centro": [
+     40.813491,
+     -74.084811
+    ]
+   },
+   {
+    "id": 882187644,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 105.4,
+    "dist": 714,
+    "centro": [
+     40.814456,
+     -74.084839
+    ]
+   },
+   {
+    "id": 882187642,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 15.7,
+    "dist": 745,
+    "centro": [
+     40.813638,
+     -74.085497
+    ]
+   },
+   {
+    "id": 235384668,
+    "tags": {
+     "leisure": "pitch",
+     "name": "Practice Fields"
+    },
+    "largo": 199,
+    "ancho": 192,
+    "rumbo": 105.3,
+    "dist": 760,
+    "centro": [
+     40.814093,
+     -74.085541
+    ]
+   },
+   {
+    "id": 959819314,
+    "tags": {
+     "building": "yes",
+     "leisure": "stadium",
+     "name": "Meadowlands Arena",
+     "wikidata": "Q538218",
+     "wikipedia": "en:Meadowlands Arena"
+    },
+    "largo": 148,
+    "ancho": 132,
+    "rumbo": 37.5,
+    "dist": 780,
+    "centro": [
+     40.811588,
+     -74.067606
+    ]
+   },
+   {
+    "id": 882187645,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 64,
+    "ancho": 49,
+    "rumbo": 105.3,
+    "dist": 816,
+    "centro": [
+     40.814698,
+     -74.086004
+    ]
+   }
+  ]
+ },
+ "LAX97": {
+  "candidatos": [
+   {
+    "id": 315707096,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "multi;soccer"
+    },
+    "largo": 119,
+    "ancho": 89,
+    "rumbo": 179.9,
+    "dist": 9,
+    "centro": [
+     33.864325,
+     -118.261075
+    ]
+   },
+   {
+    "id": 24370850,
+    "tags": {
+     "addr:city": "Carson",
+     "addr:housenumber": "18400",
+     "addr:postcode": "90746",
+     "addr:state": "CA",
+     "addr:street": "South Avalon Boulevard",
+     "leisure": "stadium",
+     "name": "Dignity Health Sports Park",
+     "old_name": "StubHub Center",
+     "operator": "Dignity Health Sports Park",
+     "sport": "soccer",
+     "website": "https://www.dignityhealthsportspark.com/about/venues/soccer-stadium"
+    },
+    "largo": 303,
+    "ancho": 213,
+    "rumbo": 172.9,
+    "dist": 25,
+    "centro": [
+     33.864178,
+     -118.261135
+    ]
+   },
+   {
+    "id": 441104089,
+    "tags": {
+     "building": "stadium",
+     "ele": "43.9",
+     "height": "25.3",
+     "lacounty:ain": "7319005906",
+     "lacounty:bld_id": "482592773064"
+    },
+    "largo": 190,
+    "ancho": 171,
+    "rumbo": 0.0,
+    "dist": 61,
+    "centro": [
+     33.863851,
+     -118.261137
+    ]
+   },
+   {
+    "id": 1343879432,
+    "tags": {
+     "building": "stadium"
+    },
+    "largo": 40,
+    "ancho": 5,
+    "rumbo": 90.0,
+    "dist": 103,
+    "centro": [
+     33.865333,
+     -118.26116
+    ]
+   },
+   {
+    "id": 438662514,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 105,
+    "ancho": 69,
+    "rumbo": 0.1,
+    "dist": 202,
+    "centro": [
+     33.86385,
+     -118.263184
+    ]
+   },
+   {
+    "id": 107761777,
+    "tags": {
+     "leisure": "stadium",
+     "name": "Dignity Health Tennis Center",
+     "sport": "tennis",
+     "website": "https://www.dignityhealthsportspark.com/about/venues/tennis-stadium",
+     "wikidata": "Q7740065"
+    },
+    "largo": 109,
+    "ancho": 108,
+    "rumbo": 126.3,
+    "dist": 205,
+    "centro": [
+     33.862544,
+     -118.261098
+    ]
+   },
+   {
+    "id": 248796929,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 42,
+    "ancho": 29,
+    "rumbo": 180.0,
+    "dist": 207,
+    "centro": [
+     33.862531,
+     -118.261093
+    ]
+   },
+   {
+    "id": 1498928075,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "soccer;five-a-side"
+    },
+    "largo": 28,
+    "ancho": 15,
+    "rumbo": 0.0,
+    "dist": 256,
+    "centro": [
+     33.86257,
+     -118.262791
+    ]
+   },
+   {
+    "id": 438662515,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 105,
+    "ancho": 69,
+    "rumbo": 0.3,
+    "dist": 278,
+    "centro": [
+     33.862337,
+     -118.25937
+    ]
+   },
+   {
+    "id": 1498928074,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "soccer;five-a-side"
+    },
+    "largo": 28,
+    "ancho": 15,
+    "rumbo": 0.0,
+    "dist": 284,
+    "centro": [
+     33.862568,
+     -118.263259
+    ]
+   },
+   {
+    "id": 438662513,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 106,
+    "ancho": 69,
+    "rumbo": 0.4,
+    "dist": 294,
+    "centro": [
+     33.863845,
+     -118.264205
+    ]
+   },
+   {
+    "id": 1290058811,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "soccer;five-a-side"
+    },
+    "largo": 28,
+    "ancho": 15,
+    "rumbo": 0.0,
+    "dist": 310,
+    "centro": [
+     33.862569,
+     -118.263647
+    ]
+   },
+   {
+    "id": 1498928079,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "soccer;five-a-side"
+    },
+    "largo": 28,
+    "ancho": 15,
+    "rumbo": 179.9,
+    "dist": 315,
+    "centro": [
+     33.862078,
+     -118.263074
+    ]
+   },
+   {
+    "id": 1290058814,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 326,
+    "centro": [
+     33.861448,
+     -118.26122
+    ]
+   },
+   {
+    "id": 1290058815,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 326,
+    "centro": [
+     33.861449,
+     -118.261005
+    ]
+   },
+   {
+    "id": 1290058816,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 328,
+    "centro": [
+     33.861451,
+     -118.26074
+    ]
+   },
+   {
+    "id": 1290058823,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 328,
+    "centro": [
+     33.861448,
+     -118.261492
+    ]
+   },
+   {
+    "id": 1290058822,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 331,
+    "centro": [
+     33.861448,
+     -118.261707
+    ]
+   },
+   {
+    "id": 1498928087,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 338,
+    "centro": [
+     33.86167,
+     -118.262735
+    ]
+   },
+   {
+    "id": 1498928086,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 342,
+    "centro": [
+     33.861671,
+     -118.262847
+    ]
+   },
+   {
+    "id": 438662516,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 105,
+    "ancho": 69,
+    "rumbo": 179.9,
+    "dist": 343,
+    "centro": [
+     33.862334,
+     -118.258325
+    ]
+   },
+   {
+    "id": 1498928078,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "futsal"
+    },
+    "largo": 34,
+    "ancho": 18,
+    "rumbo": 179.9,
+    "dist": 348,
+    "centro": [
+     33.861584,
+     -118.26279
+    ]
+   },
+   {
+    "id": 1498928076,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "soccer;five-a-side"
+    },
+    "largo": 28,
+    "ancho": 15,
+    "rumbo": 179.9,
+    "dist": 349,
+    "centro": [
+     33.862076,
+     -118.263649
+    ]
+   },
+   {
+    "id": 1498928088,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 355,
+    "centro": [
+     33.861496,
+     -118.262734
+    ]
+   },
+   {
+    "id": 1498928083,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 359,
+    "centro": [
+     33.86167,
+     -118.263195
+    ]
+   },
+   {
+    "id": 1498928089,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 359,
+    "centro": [
+     33.861495,
+     -118.262846
+    ]
+   },
+   {
+    "id": 1290058809,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 364,
+    "centro": [
+     33.861671,
+     -118.263306
+    ]
+   },
+   {
+    "id": 1290058844,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 367,
+    "centro": [
+     33.862643,
+     -118.25773
+    ]
+   },
+   {
+    "id": 1290058818,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.1,
+    "dist": 369,
+    "centro": [
+     33.861066,
+     -118.261003
+    ]
+   },
+   {
+    "id": 1290058819,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 369,
+    "centro": [
+     33.861064,
+     -118.261219
+    ]
+   },
+   {
+    "id": 1498928077,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "futsal"
+    },
+    "largo": 34,
+    "ancho": 17,
+    "rumbo": 0.0,
+    "dist": 369,
+    "centro": [
+     33.861583,
+     -118.263251
+    ]
+   },
+   {
+    "id": 1290058817,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 370,
+    "centro": [
+     33.861067,
+     -118.260737
+    ]
+   },
+   {
+    "id": 1290058820,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.0,
+    "dist": 371,
+    "centro": [
+     33.861063,
+     -118.261491
+    ]
+   },
+   {
+    "id": 1290058821,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.1,
+    "dist": 373,
+    "centro": [
+     33.861062,
+     -118.261705
+    ]
+   },
+   {
+    "id": 1498928084,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 375,
+    "centro": [
+     33.861497,
+     -118.263194
+    ]
+   },
+   {
+    "id": 315706909,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 116,
+    "ancho": 82,
+    "rumbo": 0.1,
+    "dist": 380,
+    "centro": [
+     33.862289,
+     -118.264345
+    ]
+   },
+   {
+    "id": 1498928085,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 380,
+    "centro": [
+     33.861495,
+     -118.263305
+    ]
+   },
+   {
+    "id": 1498928092,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "padel"
+    },
+    "largo": 20,
+    "ancho": 10,
+    "rumbo": 89.8,
+    "dist": 380,
+    "centro": [
+     33.861693,
+     -118.263639
+    ]
+   },
+   {
+    "id": 1290058845,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 383,
+    "centro": [
+     33.862644,
+     -118.25753
+    ]
+   },
+   {
+    "id": 1290058810,
+    "tags": {
+     "access": "customers",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "padel"
+    },
+    "largo": 20,
+    "ancho": 10,
+    "rumbo": 179.6,
+    "dist": 384,
+    "centro": [
+     33.861536,
+     -118.263446
+    ]
+   }
+  ]
+ }
+}

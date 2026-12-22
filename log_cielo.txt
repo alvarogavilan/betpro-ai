@@ -1,0 +1,6 @@
+[   0.0 min] cielo partidos 4076
+[   0.0 min] cielo 0 / 4076 {'archive-api.open-meteo.com ok': 1}
+[   2.1 min] excepción https://archive-api.open-meteo.com/v1/archive?latitude=27.9759&longitude=-82.5033&start_date=2006-09-10&end_date=2006-09-10&hourly=cloud_cover,cloud_cover_low,d URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[   4.3 min] excepción https://archive-api.open-meteo.com/v1/archive?latitude=38.9078&longitude=-76.8645&start_date=2006-09-11&end_date=2006-09-12&hourly=cloud_cover,cloud_cover_low,d URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[   6.5 min] excepción https://archive-api.open-meteo.com/v1/archive?latitude=39.0955&longitude=-84.5161&start_date=2006-09-17&end_date=2006-09-17&hourly=cloud_cover,cloud_cover_low,d URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[ 108.0 min] cielo 250 / 4076 {'archive-api.open-meteo.com ok': 251, 'archive-api.open-meteo.com exc': 50}

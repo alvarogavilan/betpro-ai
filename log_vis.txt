@@ -1,0 +1,5 @@
+[   0.0 min] vis partidos 907
+[   0.0 min] vis 0 / 907 {'historical-forecast-api.open-meteo.com ok': 1}
+[   2.1 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0745&start_date=2022-09-11&end_date=2022-09-11&hourly=visibility,cloud URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[   4.3 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.0489&longitude=-94.4839&start_date=2022-09-16&end_date=2022-09-16&hourly=visibility,cloud URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+[   6.4 min] excepción https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.8135&longitude=-74.0745&start_date=2022-09-18&end_date=2022-09-18&hourly=visibility,cloud URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
