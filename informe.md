@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-22T12:01:19Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-22T12:11:54Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = foto de 3-30 h antes (precio y previsión de esa foto); «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -15,16 +15,16 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | RL-LLUVIA-VIENTO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | RU-CONTROL-INVERSO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
 | RU-CONTROL-SECO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| FU-VIENTO-LLUVIA-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-VIENTO-LLUVIA-U25 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
 | FU-VIENTO-FUERTE-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-VIENTO-EMPATE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-VIENTO-HANDICAP |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-FRIO-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-CALOR-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-NIEVE-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-LLUVIA-1P-U15 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-CONTROL-INVERSO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| FU-CONTROL-CALMA | sí | 8 | 0 | — | — | — | — | 0 | — | 8 |  | control |
+| FU-LLUVIA-1P-U15 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
+| FU-CONTROL-INVERSO | sí | 1 | 0 | — | — | — | — | 0 | — | 1 |  | control |
+| FU-CONTROL-CALMA | sí | 10 | 0 | — | — | — | — | 0 | — | 10 |  | control |
 | NCAAF-VIENTO10 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | NCAAF-VIENTO15 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | NFL-LLUVIA-NIEVE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
@@ -43,7 +43,7 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | día | total | con precio | con previsión | por deporte |
 |---|---|---|---|---|
 | 2026-12-22 | 134 | 132 | 24 | basketball 73, football 30, ice_hockey 26, tennis 3, american_football 2 |
-| 2026-12-23 | 141 | 134 | 17 | basketball 83, football 29, ice_hockey 26, american_football 3 |
+| 2026-12-23 | 142 | 135 | 17 | basketball 84, football 29, ice_hockey 26, american_football 3 |
 | 2026-12-24 | 5 | 4 | 2 | football 2, american_football 2, basketball 1 |
 
 Eventos con resultado liquidado: 0.

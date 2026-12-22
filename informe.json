@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T12:01:19Z",
+ "t": "2026-12-22T12:11:54Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -16,7 +16,7 @@
   "2026-12-23": {
    "football_match": 29,
    "american_football_match": 3,
-   "basketball_match": 83,
+   "basketball_match": 84,
    "ice_hockey_match": 26
   },
   "2026-12-24": {
@@ -32,7 +32,7 @@
  },
  "con_precio_por_dia": {
   "2026-12-22": 132,
-  "2026-12-23": 134,
+  "2026-12-23": 135,
   "2026-12-24": 4
  },
  "eventos_con_resultado": 0,
@@ -185,8 +185,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 0,
-   "pendientes": 0,
+   "senales": 1,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -346,8 +346,8 @@
    ],
    "mercado": "total1p:1.5",
    "lado": "menos",
-   "senales": 0,
-   "pendientes": 0,
+   "senales": 1,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -369,8 +369,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 0,
-   "pendientes": 0,
+   "senales": 1,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -392,8 +392,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 8,
-   "pendientes": 8,
+   "senales": 10,
+   "pendientes": 10,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,

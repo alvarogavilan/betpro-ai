@@ -1,6 +1,6 @@
-[2026-12-22T11:55:01Z] eventos 48 h: 276 {'football_match': 59, 'american_football_match': 7, 'tennis_match': 1, 'basketball_match': 157, 'ice_hockey_match': 52} · peticiones 13
-nuevos 2 · fotos esta vuelta 10
-mercados listos · peticiones 16 {} · 15 s
-sedes con coordenadas (deportes al aire libre): american_football 7/7, football 53/59, tennis 1/1 · wiki 65 {429: 6}
-fotos guardadas 10 · con precio 10 · con previsión 10 · sedes en caché 255 · Smarkets 21 pet. {} · otros 8 {} · wiki 65 {429: 6} · 378 s
+[2026-12-22T12:03:09Z] eventos 48 h: 274 {'football_match': 56, 'american_football_match': 7, 'tennis_match': 1, 'basketball_match': 158, 'ice_hockey_match': 52} · peticiones 13
+nuevos 1 · fotos esta vuelta 25
+mercados listos · peticiones 15 {} · 14 s
+sedes con coordenadas (deportes al aire libre): american_football 7/7, football 36/56, tennis 1/1 · wiki 80 {429: 9}
+fotos guardadas 25 · con precio 25 · con previsión 7 · sedes en caché 278 · Smarkets 23 pet. {} · otros 9 {} · wiki 80 {429: 9} · 524 s
 informe: RU-LLUVIA-VIENTO n=0, RU-LLUVIA-FUERTE n=0, RU-LLUVIA-HANDICAP n=0, RL-LLUVIA-VIENTO n=0, RU-CONTROL-INVERSO n=0, RU-CONTROL-SECO n=0, FU-VIENTO-LLUVIA-U25 n=0, FU-VIENTO-FUERTE-U25 n=0, FU-VIENTO-EMPATE n=0, FU-VIENTO-HANDICAP n=0, FU-FRIO-U25 n=0, FU-CALOR-U25 n=0, FU-NIEVE-U25 n=0, FU-LLUVIA-1P-U15 n=0, FU-CONTROL-INVERSO n=0, FU-CONTROL-CALMA n=0, NCAAF-VIENTO10 n=0, NCAAF-VIENTO15 n=0, NFL-LLUVIA-NIEVE n=0, NFL-FRIO n=0, AF-CONTROL-INVERSO n=0, TE-VIENTO-MENOS-JUEGOS n=0, TE-VIENTO-NO-FAVORITO n=0, TE-CALOR-MAS-JUEGOS n=0, TE-CONTROL-INVERSO n=0, BE-VIENTO-CALOR n=0, BE-FRIO n=0, HO-AIRE-LIBRE n=0
