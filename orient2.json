@@ -1,12 +1,1110 @@
 {
  "BUF00": {
-  "candidatos": []
+  "candidatos": [
+   {
+    "id": 92823957,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "american_football",
+     "surface": "artificial_turf"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 121.7,
+    "dist": 6,
+    "centro": [
+     42.77375,
+     -78.786972
+    ]
+   },
+   {
+    "id": 140957685,
+    "tags": {
+     "addr:city": "Orchard Park",
+     "addr:housenumber": "1",
+     "addr:postcode": "14127",
+     "addr:state": "NY",
+     "addr:street": "Bills Drive",
+     "leisure": "stadium",
+     "name": "Highmark Stadium",
+     "old_name:1973-1998": "Rich Stadium",
+     "old_name:1998-2015": "Ralph Wilson Stadium",
+     "old_name:2016-2020": "New Era Field",
+     "old_name:2020-2021": "Bills Stadium",
+     "sport": "american_football",
+     "start_date": "1973",
+     "wikidata": "Q1475645",
+     "wikipedia": "en:Highmark Stadium (New York)"
+    },
+    "largo": 272,
+    "ancho": 253,
+    "rumbo": 122.1,
+    "dist": 22,
+    "centro": [
+     42.773845,
+     -78.787259
+    ]
+   },
+   {
+    "id": 972013095,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 124,
+    "ancho": 63,
+    "rumbo": 7.1,
+    "dist": 283,
+    "centro": [
+     42.775734,
+     -78.784727
+    ]
+   },
+   {
+    "id": 1094373018,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 90.3,
+    "dist": 418,
+    "centro": [
+     42.770058,
+     -78.78624
+    ]
+   },
+   {
+    "id": 1094373020,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 49,
+    "ancho": 37,
+    "rumbo": 0.3,
+    "dist": 437,
+    "centro": [
+     42.770055,
+     -78.785287
+    ]
+   },
+   {
+    "id": 1094373019,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 90.0,
+    "dist": 481,
+    "centro": [
+     42.769482,
+     -78.786238
+    ]
+   },
+   {
+    "id": 648483761,
+    "tags": {
+     "demolished": "yes",
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 110,
+    "ancho": 49,
+    "rumbo": 71.6,
+    "dist": 675,
+    "centro": [
+     42.771325,
+     -78.794549
+    ]
+   },
+   {
+    "id": 134400986,
+    "tags": {
+     "leisure": "pitch",
+     "source": "Bing",
+     "sport": "baseball"
+    },
+    "largo": 69,
+    "ancho": 64,
+    "rumbo": 72.3,
+    "dist": 854,
+    "centro": [
+     42.770611,
+     -78.796517
+    ]
+   },
+   {
+    "id": 134400981,
+    "tags": {
+     "leisure": "pitch",
+     "source": "Bing",
+     "sport": "baseball"
+    },
+    "largo": 69,
+    "ancho": 64,
+    "rumbo": 72.3,
+    "dist": 868,
+    "centro": [
+     42.769784,
+     -78.79613
+    ]
+   },
+   {
+    "id": 1497986920,
+    "tags": {
+     "leisure": "pitch"
+    },
+    "largo": 99,
+    "ancho": 63,
+    "rumbo": 76.8,
+    "dist": 945,
+    "centro": [
+     42.780396,
+     -78.794357
+    ]
+   }
+  ]
  },
  "PIT00": {
-  "candidatos": []
+  "candidatos": [
+   {
+    "id": 172659571,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "american_football"
+    },
+    "largo": 123,
+    "ancho": 86,
+    "rumbo": 155.0,
+    "dist": 2,
+    "centro": [
+     40.446812,
+     -80.015817
+    ]
+   },
+   {
+    "id": 24722790,
+    "tags": {
+     "ele": "221",
+     "gnis:feature_id": "2013978",
+     "leisure": "stadium",
+     "name": "Acrisure Stadium",
+     "name:de": "Acrisure Stadium",
+     "name:en": "Acrisure Stadium",
+     "name:es": "Acrisure Stadium",
+     "name:fr": "Acrisure Stadium",
+     "name:it": "Acrisure Stadium",
+     "old_name": "Heinz Field",
+     "sport": "american_football",
+     "start_date": "2001",
+     "wheelchair": "yes",
+     "wikidata": "Q1067148",
+     "wikipedia": "en:Acrisure Stadium"
+    },
+    "largo": 284,
+    "ancho": 236,
+    "rumbo": 167.5,
+    "dist": 5,
+    "centro": [
+     40.446759,
+     -80.01582
+    ]
+   },
+   {
+    "id": 641988520,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis",
+     "surface": "acrylic"
+    },
+    "largo": 38,
+    "ancho": 18,
+    "rumbo": 118.8,
+    "dist": 673,
+    "centro": [
+     40.452206,
+     -80.012151
+    ]
+   },
+   {
+    "id": 641988521,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis",
+     "surface": "acrylic"
+    },
+    "largo": 39,
+    "ancho": 18,
+    "rumbo": 118.1,
+    "dist": 674,
+    "centro": [
+     40.452063,
+     -80.011773
+    ]
+   },
+   {
+    "id": 641988519,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis",
+     "surface": "acrylic"
+    },
+    "largo": 37,
+    "ancho": 18,
+    "rumbo": 118.3,
+    "dist": 676,
+    "centro": [
+     40.452376,
+     -80.012536
+    ]
+   },
+   {
+    "id": 1302645676,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "basketball"
+    },
+    "largo": 29,
+    "ancho": 17,
+    "rumbo": 165.9,
+    "dist": 803,
+    "centro": [
+     40.452122,
+     -80.022244
+    ]
+   },
+   {
+    "id": 24722803,
+    "tags": {
+     "leisure": "stadium",
+     "name": "PNC Park",
+     "name:en": "PNC Park",
+     "name:ja": "PNCパーク",
+     "sport": "baseball",
+     "start_date": "2001",
+     "wheelchair": "yes",
+     "wikidata": "Q1151177",
+     "wikipedia": "en:PNC Park"
+    },
+    "largo": 266,
+    "ancho": 203,
+    "rumbo": 76.3,
+    "dist": 846,
+    "centro": [
+     40.446891,
+     -80.005816
+    ]
+   },
+   {
+    "id": 1302645675,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "soccer"
+    },
+    "largo": 72,
+    "ancho": 29,
+    "rumbo": 75.8,
+    "dist": 859,
+    "centro": [
+     40.451936,
+     -80.023413
+    ]
+   },
+   {
+    "id": 222405385,
+    "tags": {
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "baseball",
+     "surface": "grass"
+    },
+    "largo": 118,
+    "ancho": 106,
+    "rumbo": 75.7,
+    "dist": 863,
+    "centro": [
+     40.446897,
+     -80.005616
+    ]
+   }
+  ]
  },
  "TAM00": {
-  "candidatos": []
+  "candidatos": [
+   {
+    "id": 172698720,
+    "tags": {
+     "access": "private",
+     "leisure": "pitch",
+     "lit": "yes",
+     "sport": "american_football",
+     "surface": "grass"
+    },
+    "largo": 121,
+    "ancho": 84,
+    "rumbo": 179.7,
+    "dist": 9,
+    "centro": [
+     27.975967,
+     -82.503356
+    ]
+   },
+   {
+    "id": 154387076,
+    "tags": {
+     "gnis:feature_id": "2013937",
+     "leisure": "stadium",
+     "name": "Raymond James Stadium",
+     "sport": "american_football",
+     "start_date": "1998",
+     "website": "https://raymondjamesstadium.com/",
+     "wheelchair": "yes",
+     "wikidata": "Q1141343",
+     "wikipedia": "en:Raymond James Stadium"
+    },
+    "largo": 299,
+    "ancho": 258,
+    "rumbo": 0.0,
+    "dist": 13,
+    "centro": [
+     27.976016,
+     -82.503326
+    ]
+   },
+   {
+    "id": 992273793,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 367,
+    "centro": [
+     27.977435,
+     -82.506605
+    ]
+   },
+   {
+    "id": 992273792,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 383,
+    "centro": [
+     27.977435,
+     -82.506788
+    ]
+   },
+   {
+    "id": 992273791,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 399,
+    "centro": [
+     27.977439,
+     -82.506975
+    ]
+   },
+   {
+    "id": 992273790,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 416,
+    "centro": [
+     27.977437,
+     -82.507162
+    ]
+   },
+   {
+    "id": 1585309495,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.0,
+    "dist": 424,
+    "centro": [
+     27.977685,
+     -82.507122
+    ]
+   },
+   {
+    "id": 992273789,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 431,
+    "centro": [
+     27.977401,
+     -82.507346
+    ]
+   },
+   {
+    "id": 1585309496,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.1,
+    "dist": 432,
+    "centro": [
+     27.977686,
+     -82.507206
+    ]
+   },
+   {
+    "id": 1585309494,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.0,
+    "dist": 433,
+    "centro": [
+     27.977851,
+     -82.507121
+    ]
+   },
+   {
+    "id": 992273795,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 437,
+    "centro": [
+     27.977038,
+     -82.507553
+    ]
+   },
+   {
+    "id": 1585309493,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.0,
+    "dist": 440,
+    "centro": [
+     27.977851,
+     -82.507205
+    ]
+   },
+   {
+    "id": 992273810,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.1,
+    "dist": 446,
+    "centro": [
+     27.977682,
+     -82.507366
+    ]
+   },
+   {
+    "id": 992273811,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.0,
+    "dist": 453,
+    "centro": [
+     27.977682,
+     -82.507447
+    ]
+   },
+   {
+    "id": 992273794,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 454,
+    "centro": [
+     27.977038,
+     -82.507739
+    ]
+   },
+   {
+    "id": 992273809,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.4,
+    "dist": 456,
+    "centro": [
+     27.977893,
+     -82.507365
+    ]
+   },
+   {
+    "id": 992273808,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.3,
+    "dist": 463,
+    "centro": [
+     27.977894,
+     -82.507446
+    ]
+   },
+   {
+    "id": 992273787,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 470,
+    "centro": [
+     27.978184,
+     -82.507335
+    ]
+   },
+   {
+    "id": 992273813,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.1,
+    "dist": 470,
+    "centro": [
+     27.977683,
+     -82.507635
+    ]
+   },
+   {
+    "id": 992273807,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.8,
+    "dist": 476,
+    "centro": [
+     27.977895,
+     -82.507593
+    ]
+   },
+   {
+    "id": 992273806,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.0,
+    "dist": 483,
+    "centro": [
+     27.977895,
+     -82.507674
+    ]
+   },
+   {
+    "id": 992273786,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 486,
+    "centro": [
+     27.978184,
+     -82.507523
+    ]
+   },
+   {
+    "id": 992273814,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 179.9,
+    "dist": 486,
+    "centro": [
+     27.977683,
+     -82.507823
+    ]
+   },
+   {
+    "id": 992273815,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.2,
+    "dist": 494,
+    "centro": [
+     27.977684,
+     -82.507904
+    ]
+   },
+   {
+    "id": 992273804,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.5,
+    "dist": 496,
+    "centro": [
+     27.977895,
+     -82.507822
+    ]
+   },
+   {
+    "id": 992273796,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 501,
+    "centro": [
+     27.977041,
+     -82.508231
+    ]
+   },
+   {
+    "id": 992273785,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 502,
+    "centro": [
+     27.978185,
+     -82.507707
+    ]
+   },
+   {
+    "id": 992273805,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "pickleball"
+    },
+    "largo": 13,
+    "ancho": 6,
+    "rumbo": 0.2,
+    "dist": 503,
+    "centro": [
+     27.977896,
+     -82.507903
+    ]
+   },
+   {
+    "id": 992273784,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 518,
+    "centro": [
+     27.978185,
+     -82.507897
+    ]
+   },
+   {
+    "id": 992273797,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 518,
+    "centro": [
+     27.977042,
+     -82.508412
+    ]
+   },
+   {
+    "id": 992273803,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 523,
+    "centro": [
+     27.977784,
+     -82.508182
+    ]
+   },
+   {
+    "id": 992273783,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 534,
+    "centro": [
+     27.978187,
+     -82.508081
+    ]
+   },
+   {
+    "id": 992273802,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 543,
+    "centro": [
+     27.977786,
+     -82.508399
+    ]
+   },
+   {
+    "id": 992273782,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 550,
+    "centro": [
+     27.978188,
+     -82.50827
+    ]
+   },
+   {
+    "id": 992273799,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 558,
+    "centro": [
+     27.977416,
+     -82.508712
+    ]
+   },
+   {
+    "id": 992273781,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 566,
+    "centro": [
+     27.978189,
+     -82.508453
+    ]
+   },
+   {
+    "id": 992273801,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 571,
+    "centro": [
+     27.977773,
+     -82.508711
+    ]
+   },
+   {
+    "id": 992273798,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 575,
+    "centro": [
+     27.977416,
+     -82.508897
+    ]
+   },
+   {
+    "id": 265077251,
+    "tags": {
+     "addr:city": "Tampa",
+     "addr:housenumber": "1",
+     "addr:postcode": "33614",
+     "addr:state": "FL",
+     "addr:street": "Steinbrenner Drive",
+     "leisure": "stadium",
+     "name": "George M. Steinbrenner Field",
+     "sport": "baseball",
+     "website": "https://www.gmsfield.com/",
+     "wheelchair": "yes",
+     "wikidata": "Q3101733",
+     "wikipedia": "en:George M. Steinbrenner Field"
+    },
+    "largo": 195,
+    "ancho": 172,
+    "rumbo": 88.3,
+    "dist": 582,
+    "centro": [
+     27.980055,
+     -82.506942
+    ]
+   },
+   {
+    "id": 992273800,
+    "tags": {
+     "access": "permissive",
+     "leisure": "pitch",
+     "lit": "yes",
+     "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-14:00",
+     "operator": "The Tejas Pradip Patel Tennis Center",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 0.3,
+    "dist": 588,
+    "centro": [
+     27.977775,
+     -82.508897
+    ]
+   }
+  ]
  },
  "OAK00": {
   "candidatos": [
@@ -141,7 +1239,130 @@
   ]
  },
  "SDG00": {
-  "candidatos": []
+  "candidatos": [
+   {
+    "id": 1351638751,
+    "tags": {
+     "access": "private",
+     "leisure": "pitch",
+     "lit": "yes",
+     "name": "Bashor Field",
+     "sport": "american_football;soccer;rugby_union",
+     "surface": "grass"
+    },
+    "largo": 105,
+    "ancho": 65,
+    "rumbo": 6.5,
+    "dist": 291,
+    "centro": [
+     32.784193,
+     -117.122428
+    ]
+   },
+   {
+    "id": 1092512810,
+    "tags": {
+     "addr:city": "San Diego",
+     "addr:housenumber": "1",
+     "addr:postcode": "92182",
+     "addr:state": "CA",
+     "addr:street": "Stadium Plaza",
+     "addr:unit": "SDSU",
+     "leisure": "stadium",
+     "name": "Snapdragon Stadium",
+     "operator": "San Diego State University",
+     "sport": "american_football;football;soccer",
+     "type": "multipolygon",
+     "website": "https://www.aztecstadium.com/",
+     "wikidata": "Q100272042",
+     "wikipedia": "en:Snapdragon Stadium"
+    },
+    "largo": 208,
+    "ancho": 185,
+    "rumbo": 5.1,
+    "dist": 314,
+    "centro": [
+     32.784071,
+     -117.122752
+    ]
+   },
+   {
+    "id": 1497844660,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 179.7,
+    "dist": 647,
+    "centro": [
+     32.782399,
+     -117.112738
+    ]
+   },
+   {
+    "id": 1497844661,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 179.7,
+    "dist": 652,
+    "centro": [
+     32.782069,
+     -117.112739
+    ]
+   },
+   {
+    "id": 1497844662,
+    "tags": {
+     "hoops": "1",
+     "leisure": "pitch",
+     "sport": "basketball"
+    },
+    "largo": 12,
+    "ancho": 7,
+    "rumbo": 89.6,
+    "dist": 655,
+    "centro": [
+     32.781937,
+     -117.112739
+    ]
+   },
+   {
+    "id": 1497840874,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 105.3,
+    "dist": 772,
+    "centro": [
+     32.786641,
+     -117.112485
+    ]
+   },
+   {
+    "id": 1497840875,
+    "tags": {
+     "leisure": "pitch",
+     "sport": "tennis"
+    },
+    "largo": 24,
+    "ancho": 11,
+    "rumbo": 105.3,
+    "dist": 798,
+    "centro": [
+     32.786554,
+     -117.112108
+    ]
+   }
+  ]
  },
  "SFO00": {
   "candidatos": [
@@ -417,17 +1638,16 @@
      "addr:postcode": "07073",
      "addr:state": "NJ",
      "addr:street": "MetLife Stadium Drive",
+     "alt_name": "New York New Jersey Stadium",
+     "alt_name:en": "New York New Jersey Stadium",
      "leisure": "stadium",
-     "name": "New York New Jersey Stadium",
-     "name:en": "New York New Jersey Stadium",
-     "note": "Name is temporary for the 2026 World Cup, restore previous name after July 2026",
-     "old_name": "MetLife Stadium",
-     "old_name:ar": "ملعب ميتلايف",
-     "old_name:en": "MetLife Stadium",
-     "old_name:ru": "Метлайф-стэдиум",
+     "name": "MetLife Stadium",
+     "name:ar": "ملعب ميتلايف",
+     "name:en": "MetLife Stadium",
+     "name:fa": "ورزشگاه متلایف",
+     "name:ru": "Метлайф-стэдиум",
      "operator": "MetLife Stadium Company",
      "owner": "New Jersey Sports and Exposition Authority",
-     "short_name": "NYNJ Stadium",
      "sport": "american_football",
      "start_date": "2010-04",
      "team": "New York Giants",

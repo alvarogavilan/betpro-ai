@@ -1,0 +1,25 @@
+[   0.0 min] metar: partidos 3931 estación-temporada 455
+[   0.1 min] metar 0 / 455 AGC 2006 filas 7144 {'mesonet.agron.iastate.edu ok': 1}
+[   1.2 min] metar 25 / 455 BFI 2010 filas 6051 {'mesonet.agron.iastate.edu ok': 26}
+[   4.3 min] metar 50 / 455 BKL 2014 filas 6780 {'mesonet.agron.iastate.edu ok': 51, 'mesonet.agron.iastate.edu 429': 2}
+[   5.1 min] metar 75 / 455 BNA 2018 filas 6228 {'mesonet.agron.iastate.edu ok': 76, 'mesonet.agron.iastate.edu 429': 2}
+[   7.1 min] metar 100 / 455 BUF 2022 filas 6998 {'mesonet.agron.iastate.edu ok': 101, 'mesonet.agron.iastate.edu 429': 3}
+[   7.9 min] metar 125 / 455 BWI 2026 filas 3863 {'mesonet.agron.iastate.edu ok': 126, 'mesonet.agron.iastate.edu 429': 3}
+[  11.2 min] metar 150 / 455 CQT 2019 filas 5931 {'mesonet.agron.iastate.edu ok': 151, 'mesonet.agron.iastate.edu 429': 5}
+[  15.4 min] metar 175 / 455 DEN 2009 filas 5965 {'mesonet.agron.iastate.edu ok': 176, 'mesonet.agron.iastate.edu 429': 8}
+[  17.3 min] metar 200 / 455 GRB 2013 filas 6691 {'mesonet.agron.iastate.edu ok': 201, 'mesonet.agron.iastate.edu 429': 9}
+[  20.4 min] metar 225 / 455 JAX 2017 filas 6306 {'mesonet.agron.iastate.edu ok': 226, 'mesonet.agron.iastate.edu 429': 11}
+[  22.7 min] metar 250 / 455 LUK 2021 filas 6675 {'mesonet.agron.iastate.edu ok': 251, 'mesonet.agron.iastate.edu 429': 12}
+[  23.6 min] metar 275 / 455 MDW 2025 filas 5883 {'mesonet.agron.iastate.edu ok': 276, 'mesonet.agron.iastate.edu 429': 12}
+[  24.4 min] metar 300 / 455 MSP 2015 filas 6398 {'mesonet.agron.iastate.edu ok': 301, 'mesonet.agron.iastate.edu 429': 12}
+[  25.3 min] metar 325 / 455 OPF 2016 filas 6254 {'mesonet.agron.iastate.edu ok': 326, 'mesonet.agron.iastate.edu 429': 12}
+[  27.2 min] metar 350 / 455 OWD 2020 filas 7245 {'mesonet.agron.iastate.edu ok': 351, 'mesonet.agron.iastate.edu 429': 13}
+[  28.1 min] metar 375 / 455 PHL 2024 filas 6299 {'mesonet.agron.iastate.edu ok': 376, 'mesonet.agron.iastate.edu 429': 13}
+[  29.0 min] metar 400 / 455 SJC 2017 filas 5460 {'mesonet.agron.iastate.edu ok': 401, 'mesonet.agron.iastate.edu 429': 13}
+[  30.2 min] metar 425 / 455 TEB 2021 filas 5766 {'mesonet.agron.iastate.edu ok': 426, 'mesonet.agron.iastate.edu 429': 13}
+[  33.9 min] excepción https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=TPA&data=vsby&data=skyc1&data=skyl1&data=skyc2&data=skyl2&data=skyc3&data=skyl3&data=tmpf&data URLError(OSError(101, 'Network is unreachable'))
+[  36.1 min] excepción https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=TPA&data=vsby&data=skyc1&data=skyl1&data=skyc2&data=skyl2&data=skyc3&data=skyl3&data=tmpf&data URLError(OSError(101, 'Network is unreachable'))
+[  38.2 min] excepción https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=TPA&data=vsby&data=skyc1&data=skyl1&data=skyc2&data=skyl2&data=skyc3&data=skyl3&data=tmpf&data URLError(OSError(101, 'Network is unreachable'))
+[  39.0 min] metar 450 / 455 TPA 2022 filas 5929 {'mesonet.agron.iastate.edu ok': 451, 'mesonet.agron.iastate.edu 429': 14, 'mesonet.agron.iastate.edu exc': 3}
+[  39.2 min] escrito metar.jsonl.gz 3931 {'mesonet.agron.iastate.edu ok': 455, 'mesonet.agron.iastate.edu 429': 14, 'mesonet.agron.iastate.edu exc': 3}
+[  39.2 min] fin {'mesonet.agron.iastate.edu ok': 455, 'mesonet.agron.iastate.edu 429': 14, 'mesonet.agron.iastate.edu exc': 3}
