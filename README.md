@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-21 23:46 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 04:30 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 135 | 67 | 67 | 18100 € | +1626,00 € | 9,0 % |
+| **Total** | 136 | 67 | 68 | 18200 € | +1526,00 € | 8,4 % |
 | directo | 121 | 61 | 59 | 16950 € | +1747,50 € | 10,3 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 9 | 6 | 3 | 850 € | +178,50 € | 21,0 % |
-| 2026-12 | 135 | 67 | 67 | 18100 € | +1626,00 € | 9,0 % |
+| nfl | 10 | 6 | 4 | 950 € | +78,50 € | 8,3 % |
+| 2026-12 | 136 | 67 | 68 | 18200 € | +1526,00 € | 8,4 % |
 
 ## Picks
 
@@ -33,7 +33,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-20 | directo_lab | Santa Clara – Vitória de Guimaraes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | USM Alger – Club Sportif Sfaxien | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-20 | directo_lab | PSV Eindhoven – PEC Zwolle | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
-| 2026-12-20 | nfl | New England Patriots @ Kansas City Chiefs | Menos de 36,5 puntos (viento 20 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-20 | nfl | New England Patriots @ Kansas City Chiefs | Menos de 36,5 puntos (viento 20 mph) | 1,87 | 100 € | ❌ 20-23 | −100,00 € |
 | 2026-12-20 | directo_lab | Castellón – Granada | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-20 | directo_lab | Fortuna Dusseldorf – RW Essen | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-20 | directo_lab | Schalke 04 – Borussia Mönchengladbach | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
