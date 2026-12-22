@@ -859,6 +859,109 @@ aparece, la prueba se hará con ese precio real. Hasta entonces el rugby **no se
 solo el viento NFL; lo más parecido con precio real automático ya está en papel (Kalshi total NFL con viento previsto ≥10
 mph: +19,5 %, n 72, sin aprobar; y CFL Polymarket/Kalshi desde junio de 2027).
 
+## Laboratorio en papel hacia delante (registro automático desde el 22/12/2026, scripts/comite/laboratorio_futuro/)
+
+Para las ideas que no tienen historial gratis con cuotas (lluvia en rugby, viento/lluvia/frío/calor en fútbol, viento en NCAAF y tenis, etc.)
+se registra hacia delante, solo en papel, cada hora: precio real de Smarkets (ganador/1X2, totales en todas las líneas, hándicap) a −24 h, −6 h y −1 h,
+previsión de Open-Meteo en la sede en la misma foto y el resultado (liquidación de Smarkets y marcador de ESPN). Las hipótesis están en
+`hipotesis.json` con fecha de registro y solo cuentan partidos posteriores. Regla de paso a dinero: n ≥ 60, ROI > 0 y z > 1,65 (CLV positivo de apoyo).
+Ampliado el mismo día: fotos tempranas a −72 h y −48 h (hipótesis «apostar ya con la previsión de mal tiempo», medidas por CLV y ROI al precio temprano),
+directo cada 12 min con el tiempo observado (el viento/lluvia arrecia o amaina frente a lo previsto → «Menos»/«Más» en juego) y carreras de caballos y galgos
+(lluvia de las 72 h previas y lluvia aún por caer → favorito/segundo favorito al precio temprano). No hay datos abiertos y legales de preferencia de terreno por caballo.
+Esta sección se actualiza sola una vez por semana cuando alguna hipótesis llega a n ≥ 60.
+
+<!-- laboratorio-futuro:inicio -->
+En marcha desde el 22/12/2026; todavía sin n suficiente.
+<!-- laboratorio-futuro:fin -->
+## Barrido del registro mundial: todo lo que quedaba «no probado» o «parcial» + ideas nuevas en EE. UU. (22/12/2026, scripts/comite/barrido_registro/)
+Datos nuevos (workflow `barrido-registro.yml`, rama `barrido-registro-datos`): calidad del aire horaria de Open-Meteo (CAMS:
+PM2,5, CO, ozono) en 45 estadios MLB ago-2022 → nov-2026; calendario NHL 2010-27 con hora de inicio (api-web, 23.474 partidos) y
+goles de 21.057 partidos (situación de porteros y «empty-net»). El resto, con lo que ya había: SBR (NBA, NHL con puck line, MLB,
+NCAAB, NFL 2.ª mitad), nflverse, ERA5 por hora del partido (nfl-viento-plus-datos), StatsAPI + ESPN/Bet365 (mlb-fisico-datos), ESPN
+NCAAB con sede, Kalshi golf (cara a cara de 18 hoyos) y operaciones reales de Kalshi/Polymarket NHL. Protocolo de siempre: fases por
+fecha 50/25/25, umbrales solo con ENTRENO+ELEGIR, aprueba si CIEGO ROI > 0, z > 1,65 (n ≥ 80) al precio real con margen o comisión.
+
+| Prueba | Registro | Familias / variantes | Pasan ENTRENO+ELEGIR | Aprueban | Lo mejor a ciegas |
+|---|---|---|---|---|---|
+| Meta-regla: ¿va la línea de total por detrás del nivel goleador de la liga? (deriva de los últimos K partidos; sigue / contra) en NBA, NHL, MLB, NCAAB, NFL | #30, #32, #33, #43 | 10 / 90 | 0 | 0 | correlación señal–resultado ≤ 0,016 en las 5 ligas; «sigue» pierde −2 a −7 % |
+| MLB 2023 (reloj, sin shift) y NFL 2024-26 (patada nueva): primeras semanas (descriptivo) | #30, #32 | — | — | — | MLB mar-abr 2023: Más 47,6 %, −8,7 %; NFL sem. 1-4 de 2024: Más 46,9 %. El mercado no fue por detrás |
+| MLB contaminación (PM2,5, CO, ozono) a la hora del partido, estadios abiertos, cierre ESPN con cuota real 2022-26 (8.795 partidos) | #6 | 6 / 18 | 0 | 0 | CO ≥ p80 → Menos: ELEGIR +4,6 %, CIEGO +6,9 % (n 165, z 0,9) pero ENTRENO −1,8 %; «Más» con CO alto pierde en las 3 fases (−6/−14/−16 %) |
+| NHL entrenadores que retiran antes al portero (tasa previa de goles con un portero fuera) → Más / favorito −1,5 / Menos | #35 | 3 / 9 | 0 | 0 | la tasa sí predice esos goles (r 0,07) pero no el total (r 0,01); favorito −1,5 −1 a −2 % a ciegas |
+| NHL movimiento de la línea dentro del día (−6 h → −90 min), Kalshi + Polymarket 2024-27 (3.820 partidos) | #65 (llevada a la NHL) | 2 / 8 | 0 | 0 | «contra» |Δ| ≥ 2 c: +20,7 % (n 42); «sigue» pierde en todo (−12 % a ciegas) |
+| Golf: ¿pesa demasiado el mercado la ronda anterior? Cara a cara de 18 hoyos de Kalshi R2-R4 2026 (926 con precio) | #54 | 4 / 16 | 0 | 0 | comprar al que viene peor que su nivel (≥1 golpe): +18,1 % (n 53, z 1,63) sin pasar ENTRENO/ELEGIR |
+| NCAAB en estadio de la NFL (Final Four, regionales, torneos) y en el JMA/Carrier Dome de Syracuse → Menos | #12 | 3 / 6 | 0 | 0 | estadio NFL: total − línea −0,10 pts (n 131); Syracuse −0,58 (n 318). Sin efecto |
+| **Nueva** NFL 2.ª mitad cuando el viento SUBE durante el partido (ERA5 horas 2-3 − horas 0-1) → Menos (línea SBR del descanso 2007-21) | — | 4 / 16 | 0 | 0 | Δ ≥ 3 mph: CIEGO +23,8 % (n 37, z 1,57), ENTRENO −0,4 %. Δ ≥ 5 mph: 9 de 10 Menos (−6,9 pts) en 15 años → <1 apuesta por temporada |
+| **Nueva** NHL visitante del Oeste (≥2-3 husos) en partido temprano (≤13:30-15:00 local) → local / Menos | — | 2 / 8 | 0 | 0 | n 111-175 en 13 años; local gana 52,6 % con implícita 57,0 % (al revés de la idea) |
+| **Nueva** MLB doble jornada (2.º partido: bullpens gastados) → Más / Menos | — | 2 / 7 | 0 | 0 | 2.º partido → Más: CIEGO +13,6 % (n 80, z 1,29), ENTRENO +1,9 %, ELEGIR +0,8 % |
+| **Nueva** NHL y NBA vuelta de parón largo (los dos equipos ≥4/5/7 días) → Menos («óxido») / Más | — | 4 / 12 | 0 | 0 | el «óxido» no existe: con ≥5 días NBA +2,1 pts y NHL +0,4 goles sobre la línea, sin pasar fases |
+| **Total** | | **40 / 190** | **0** (azar ≈ 1,5) | **0** (azar ≈ 0,08) | |
+
+- **Trampa de método nueva (como el volumen en Polymarket):** la 1.ª pasada de la NHL dio una «aprobada» (entrenadores agresivos →
+  favorito −1,5, ciego +7,1 %, z 2,07) con el favorito −1,5 dando **+5,3 % de base**. Era falsa: se cruzaba SBR con la NHL por fecha y
+  marcador descartando marcadores repetidos el mismo día, y esos son sobre todo victorias por 1 gol (3-2, 2-1), justo las que hacen
+  perder el −1,5. Cruzando por fecha y equipos la base vuelve a −4,1 % y no pasa nada. **Nunca cruzar por marcador quitando
+  duplicados cuando la apuesta depende del marcador.**
+- Ya probado antes y que no constaba en este fichero: NCAAF lluvia ≥0,5/1 mm, frío ≤5/0 °C y calor ≥30/33 °C → Menos (run 48241140357
+  del 9/12): ninguna pasa ENTRENO+ELEGIR; nieve/césped helado en NCAAF: muy pocos partidos (y en la NFL la nieve ya dio «no» dos veces).
+
+**Estado del registro mundial tras el barrido** (72 entradas): todas las «no probadas» y «parciales» con datos gratis y precio real ya
+están resueltas. Quedan sin probar solo por falta de precio o de datos permitidos: #10 esquí alpino (dorsal + nieve blanda: sin cuotas),
+#13 críquet con nubes (sin líneas de carreras), #14 F1 con lluvia (Polymarket sin carreras de F1), #44 victorias de temporada (solo
+una temporada en Kalshi/Polymarket: 30 equipos, sin examen posible), #46 popularidad en Wikipedia en la WTA (prioridad C, la
+réplica de 2023 la desmonta y solo hay cuotas de tenis 2025-26), #58 «momentum» en fútbol en directo (no hay tiros por minuto gratis).
+#7 (contaminación en fútbol) y #31 (tiempo añadido) son de fútbol: se dejan al agente del tiempo en fútbol. #25, #53, #55, #59, #66-#69
+son contexto o no aplicables a Bet365; #61 quedó cubierta por las 451 celdas de Polymarket (17/12) y #62 sigue en «vigila».
+
+**Veredicto: 0 de 190 variantes aprueban (por azar se esperaban ~0,1). No hay ninguna regla nueva «igual o mejor que el viento NFL».**
+No se monta registro en papel (nada aprueba) y la regla de dinero sigue siendo solo «NFL, viento previsto ≥10 mph al aire libre →
+Menos del total» (Bet365: Fútbol americano → Total de puntos → Menos), ~60 apuestas por temporada (≈12 al mes de septiembre a enero).
+Scripts: `datos.py`, `deriva_liga.py`, `mlb_aire.py`, `nhl_barrido.py`, `nhl_intradia.py`, `golf_forma.py`, `ncaab_estadios.py`,
+`nfl_viento_sube.py`, `estructural_rapido.py`; salidas `salida_*.txt`.
+
+## Fútbol y tenis: tiempo A LA HORA del partido + antelación (agente barrido-tiempo, 22/12/2026, scripts/comite/futbol_tiempo/)
+Amplía el «Comité físico» del 9/12 (tiempo DIARIO por ciudad y cuota previa): ahora tiempo **horario** de la estación más cercana
+(Meteostat, mediana 10 km; NASA POWER si no hay estación) en la ventana inicio → +2 h, **cuota de cierre** (Bet365 de cierre para
+aprobar; Pinnacle sin margen para medir el efecto), las 22 divisiones europeas (1X2 + Más/Menos 2,5) y las 16 «new leagues»
+(Escandinavia, Rusia, Polonia, Irlanda, MLS, Brasil, Argentina, México, China, Japón…; football-data solo trae 1X2). Sedes: ciudad
+del estadio (`sedes.json`: listas del repo + geonames + `ciudades.py`; la API de Wikipedia y la geocodificación daban 429 en Actions).
+Datos: workflow `futbol-tiempo`, rama `futbol-tiempo-datos` (`futbol_tiempo.csv.gz`, 156.903 partidos 2012-26, 67 % con hora real).
+Fases: ENTRENO < 07/2019 · ELEGIR < 07/2022 · CIEGO desde 07/2022 (53 meses).
+
+**1) Efecto físico frente al cierre sin margen (Europa, Menos 2,5 real − probabilidad justa):**
+- Viento medio ≥30 km/h: **+1,5 / +1,5 / +2,0 pp** en ENTRENO/ELEGIR/CIEGO (n 3.927/1.758/1.555; total +1,6 pp, z 2,7). Es real y
+  estable, pero más pequeño que el margen: Menos 2,5 a cierre de Bet365 −2,3 % (ELEGIR) y −1,3 % (CIEGO); a Pinnacle ≈0 %; a la
+  mejor cuota del mercado +2,7 % (z ≈1). ≥40 km/h +2,3 pp (n 1.667). ~30 partidos al mes en Europa con ≥30 km/h.
+- **Lluvia ≥5 mm en el partido → MÁS goles, no menos**: Menos −5,0 pp (n 1.030, z −3,3); por fases +1,0 / −7,2 / −6,5 pp (ENTRENO
+  con n 219 y signo contrario). «Más 2,5» a cierre de Bet365: ELEGIR +7,5 % (n 229), **CIEGO +7,1 % (n 582, z 1,80)**, a la mejor
+  cuota +11,5 % (z 2,8). **No aprueba**: falla ENTRENO (−10 %) y es lluvia OBSERVADA en el partido, no prevista. ~11 al mes con dato
+  de lluvia (solo el 46 % de las estaciones lo da; con previsión serían más). Pista para vigilar, no para apostar.
+- Nieve, frío ≤−3 °C, calor ≥27/30 °C, rachas: sin efecto distinguible (±1-2 pp, z <1,5). Empate: nada (lluvia ≥5 → −2,1 pp).
+
+**2) Comité (411 variantes, 390 evaluables; 10 familias × 6 grupos × mercados Menos/Más 2,5, empate, favorito, no favorito):**
+pasan ENTRENO+ELEGIR **1** (por azar ~10) — «calor ≥33 °C en BRA/MEX/USA/CHN/JPN/ARG → empate» —, que a ciegas da +4,7 % (n 100,
+z 0,3): **aprueban 0** (por azar ~0,5). Mejores ciegos sin pasar fases: lluvia ≥5 → Más 2,5 (+7,1 %, z 1,8) y frío ≤0 °C en el norte
+→ no favorito (+23,6 %, n 179, z 1,4): ruido esperable entre 390 variantes.
+
+**3) Antelación (petición del usuario):** cuota PREVIA de Bet365 (la que football-data recoge 1-3 días antes) frente a su cierre,
+Europa 2019-26 (48.202 partidos; fases propias ENTRENO < 07/2021 · ELEGIR < 07/2023 · CIEGO desde 07/2023, 41 meses). **Aviso:**
+se usa el tiempo REAL de la hora del partido como sustituto de la previsión (cota optimista); la previsión archivada de Open-Meteo
+no se pudo usar a esta escala (cupo diario). Movimiento apertura → cierre de la cuota del Menos 2,5: −0,05 % en todos, −0,38 % con
+viento ≥25, −0,75 % con nieve, −3,5 % con ≤−3 °C (n 129); con lluvia ≥5 la del Más baja un 0,45 %. Es decir, **el mercado casi no
+se mueve con el tiempo** (al revés que en la NFL, donde la línea cae 1-2 puntos): no hay hueco de «apostar pronto». CLV medio de
+las variantes en el CIEGO: +0,5 % (Menos), +0,2 % (empate), −0,8 % (no favorito). 134 variantes (116 evaluables): **pasan
+ENTRENO+ELEGIR 0 (azar ~3), aprueban 0.** Lo mejor a ciegas vuelve a ser «lluvia → Más 2,5 a la apertura» (+5,5 % n 1.454 z 2,2;
+primeras divisiones ≥5 mm +14 % n 207 z 2,2), que en ENTRENO/ELEGIR no pasa.
+
+**4) Tenis:** www.tennis-data.co.uk responde **403** también desde este contenedor (22/12); no se ha forzado ni se han usado copias.
+Lo único legal sigue siendo biblioteca_datos/tenis (dic-2024…nov-2026, ya probado con viento horario el 15/12: 0 aprueban). Sin
+cuotas de total de juegos ni de breaks, el viento en tenis no se puede probar contra precio. Sin cambios.
+
+**Veredicto: 0 aprobadas (fútbol 411 + antelación 134 variantes; tenis sin datos nuevos). El tiempo en el fútbol sí mueve los
+goles (viento fuerte: +1,5-2 pp de Menos; lluvia fuerte: MÁS goles), pero el viento ya está casi entero en el cierre y la lluvia no
+supera el examen.** No se monta registro en papel (nada aprueba limpio); «lluvia → Más 2,5» queda anotado como pista en la app.
+Mercado Bet365 que habría sido: Fútbol → «Goles: más/menos» → Más de 2,5 (lluvia) / Menos de 2,5 (viento ≥30 km/h).
+Scripts: `datos.py`, `ciudades.py`, `sedes_local.py`, `sedes.json`, `analisis.py`; salidas `salida.txt`, `variantes.csv`, `variantes_antelacion.csv`.
+
 ## Aire libre sin estudiar: motor, cricket (lluvia y swing), ciclismo y otros (22/12/2026, scripts/comite/aire_libre/)
 Datos (workflow `aire-libre.yml`, rama de datos `aire-libre-datos`): calendario de Jolpica (sucesor de Ergast) y resultados
 1999-2025 del conjunto 3amthoughts de la release (2026 de Jolpica); ERA5 horario de Open-Meteo en cada circuito a la hora de la

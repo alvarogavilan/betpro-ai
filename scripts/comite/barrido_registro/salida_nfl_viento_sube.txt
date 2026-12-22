@@ -1,0 +1,36 @@
+partidos al aire libre con línea de 2.ª mitad y ERA5: 2944
+   Δviento 2.ª−1.ª -99… -5 mph: n   19 · puntos 2.ª mitad − línea +0.24 · menos gana 47.4 %
+   Δviento 2.ª−1.ª  -5… -2 mph: n  347 · puntos 2.ª mitad − línea +0.05 · menos gana 52.4 %
+   Δviento 2.ª−1.ª  -2… +2 mph: n 2340 · puntos 2.ª mitad − línea +0.62 · menos gana 51.1 %
+   Δviento 2.ª−1.ª  +2… +5 mph: n  228 · puntos 2.ª mitad − línea +0.09 · menos gana 50.2 %
+   Δviento 2.ª−1.ª  +5…+99 mph: n   10 · puntos 2.ª mitad − línea -6.85 · menos gana 90.0 %
+
+== 2.ª mitad: el viento SUBE → menos
+   Δ ≥2 mph                                     ENTRENO  -12.1% n  89 z-1.19 | ELEGIR   +4.4% n  64 z+0.37 | CIEGO   +7.7% n  78 z+0.71
+   Δ ≥3 mph                                     ENTRENO   -0.4% n  23 z-0.02 | ELEGIR  +20.2% n  27 z+1.12 | CIEGO  +23.8% n  37 z+1.57
+   Δ ≥4 mph                                     ENTRENO   +nan% n   8 z+0.00 | ELEGIR   +nan% n  13 z+0.00 | CIEGO   +nan% n  12 z+0.00
+   Δ ≥5 mph                                     ENTRENO   +nan% n   2 z+0.00 | ELEGIR   +nan% n   4 z+0.00 | CIEGO   +nan% n   4 z+0.00
+   Δ ≥7 mph                                     ENTRENO   +nan% n   1 z+0.00 | ELEGIR   +nan% n   1 z+0.00 | CIEGO   +nan% n   2 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== 2.ª mitad: sube y 2.ª mitad ≥10 mph → menos
+   Δ ≥2, w2 ≥10                                 ENTRENO   +8.2% n  30 z+0.47 | ELEGIR  +10.1% n  26 z+0.54 | CIEGO   +0.8% n  36 z+0.05
+   Δ ≥2, w2 ≥12                                 ENTRENO   +nan% n  15 z+0.00 | ELEGIR  +14.5% n  20 z+0.68 | CIEGO   -0.7% n  25 z-0.04
+   Δ ≥4, w2 ≥10                                 ENTRENO   +nan% n   5 z+0.00 | ELEGIR   +nan% n   5 z+0.00 | CIEGO   +nan% n   6 z+0.00
+   Δ ≥4, w2 ≥12                                 ENTRENO   +nan% n   4 z+0.00 | ELEGIR   +nan% n   5 z+0.00 | CIEGO   +nan% n   4 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== 2.ª mitad: el viento BAJA → más (espejo)
+   Δ ≤−2 mph                                    ENTRENO   -7.6% n 159 z-0.99 | ELEGIR   -6.8% n  86 z-0.65 | CIEGO  -12.0% n 115 z-1.35
+   Δ ≤−3 mph                                    ENTRENO  -25.9% n  67 z-2.26 | ELEGIR   +9.9% n  33 z+0.59 | CIEGO   -4.6% n  58 z-0.36
+   Δ ≤−4 mph                                    ENTRENO  -36.4% n  21 z-1.81 | ELEGIR   +nan% n  17 z+0.00 | CIEGO   +nan% n  18 z+0.00
+   Δ ≤−5 mph                                    ENTRENO   +nan% n   8 z+0.00 | ELEGIR   +nan% n   3 z+0.00 | CIEGO   +nan% n   8 z+0.00
+   Δ ≤−7 mph                                    ENTRENO   +nan% n   2 z+0.00 | ELEGIR   +nan% n   0 z+0.00 | CIEGO   +nan% n   1 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== 2.ª mitad: baja desde ≥10 → más
+   Δ ≤−2, w1 ≥10                                ENTRENO  -29.1% n  70 z-2.62 | ELEGIR  -14.1% n  40 z-0.93 | CIEGO   +3.0% n  63 z+0.25
+   Δ ≤−4, w1 ≥10                                ENTRENO   +nan% n  15 z+0.00 | ELEGIR   +nan% n   9 z+0.00 | CIEGO   +nan% n  13 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+RESUMEN: 4 familias, 16 variantes · pasan ENTRENO+ELEGIR 0 (azar ~0.2) · aprueban 0 (azar ~0.01): ninguna
