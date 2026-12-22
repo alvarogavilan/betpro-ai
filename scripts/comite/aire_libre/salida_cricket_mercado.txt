@@ -1,0 +1,82 @@
+mercados de cricket con partido y operaciones: Counter({'ganador': 1436, 'completo_NO': 998, 'hasta_dia_SI': 55, 'empate_SI': 44}) {'sin partido cricsheet': 1692}
+
+Contraste a posteriori (lluvia OBSERVADA el día, NASA POWER; no es una regla apostable): precio −2 h frente a cobro real
+ completo_NO (lluvia_d1):
+         n  precio  cobro  ROI_compra
+b                                    
+<0,5   303   0.037  0.000      -1.000
+0,5-2   50   0.078  0.020      -0.960
+2-5     40   0.057  0.000      -1.000
+5-10    23   0.097  0.043       0.403
+≥10     20   0.081  0.000      -1.000
+ empate_SI (lluvia_tot):
+        n  precio  cobro  ROI_compra
+b                                   
+<0,5   15   0.142  0.200      -0.012
+0,5-2   5   0.086  0.200       0.601
+2-5     4   0.102  0.500       3.580
+5-10    4   0.205  0.000      -1.000
+≥10    13   0.209  0.231      -0.073
+ ganador (lluvia_d1):
+         n  precio  cobro  ROI_compra
+b                                    
+<0,5   854   0.337  0.331      -0.179
+0,5-2  194   0.331  0.384       0.072
+2-5    156   0.322  0.317      -0.158
+5-10    71   0.341  0.317      -0.078
+≥10     73   0.325  0.274      -0.309
+
+Calibración «Completed match? No» (precio −2 h frente a frecuencia real):
+            n  precio   real
+b                           
+sin prev  847   0.051  0.022
+<0,5      133   0.047  0.000
+0,5-2      10   0.020  0.000
+2-5         6   0.050  0.167
+≥5          2     NaN  0.000
+
+Cortes por fecha: ENTRENO < 2026-06-09 ≤ ELEGIR < 2026-08-07 ≤ CIEGO
+
+Variante | ENTRENO | ELEGIR | CIEGO
+completo_NO  −2 h, prev d−1              ≥ 0.5 mm | n    3 ROI -100.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  −2 h, prev d−1              ≥   2 mm | n    1 ROI -100.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  −2 h, prev d−1              ≥   5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  −2 h, prev d−1              ≥  10 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  ANTELACIÓN −72 h, prev d−3  ≥ 0.5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  ANTELACIÓN −72 h, prev d−3  ≥   2 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  ANTELACIÓN −72 h, prev d−3  ≥   5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  ANTELACIÓN −72 h, prev d−3  ≥  10 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  DIRECTO tras lluvia         ≥ 0.5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+completo_NO  DIRECTO tras lluvia         ≥   2 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+empate_SI    −2 h, prev d−1              ≥ 0.5 mm | n   11 ROI  +66.5 % z +0.52 | n    0 ROI   +0.0 % z +0.00 | n    3 ROI -100.0 % z +0.00
+empate_SI    −2 h, prev d−1              ≥   2 mm | n    9 ROI +103.6 % z +0.67 | n    0 ROI   +0.0 % z +0.00 | n    2 ROI -100.0 % z +0.00
+empate_SI    −2 h, prev d−1              ≥   5 mm | n    5 ROI +174.6 % z +0.64 | n    0 ROI   +0.0 % z +0.00 | n    2 ROI -100.0 % z +0.00
+empate_SI    −2 h, prev d−1              ≥  10 mm | n    1 ROI -100.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00
+empate_SI    ANTELACIÓN −72 h, prev d−3  ≥ 0.5 mm | n    8 ROI  -51.8 % z -1.07 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00 · CLV medio +0.013
+empate_SI    ANTELACIÓN −72 h, prev d−3  ≥   2 mm | n    4 ROI   -3.5 % z -0.04 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00 · CLV medio +0.028
+empate_SI    ANTELACIÓN −72 h, prev d−3  ≥   5 mm | n    3 ROI  +28.6 % z +0.22 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00 · CLV medio +0.042
+empate_SI    ANTELACIÓN −72 h, prev d−3  ≥  10 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00 · CLV medio +0.060
+empate_SI    DIRECTO tras lluvia         ≥ 0.5 mm | n    4 ROI -100.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00
+empate_SI    DIRECTO tras lluvia         ≥   2 mm | n    4 ROI -100.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    1 ROI -100.0 % z +0.00
+hasta_dia_SI −2 h, prev d−1              ≥ 0.5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI −2 h, prev d−1              ≥   2 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI −2 h, prev d−1              ≥   5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI −2 h, prev d−1              ≥  10 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI ANTELACIÓN −72 h, prev d−3  ≥ 0.5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI ANTELACIÓN −72 h, prev d−3  ≥   2 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI ANTELACIÓN −72 h, prev d−3  ≥   5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI ANTELACIÓN −72 h, prev d−3  ≥  10 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI DIRECTO tras lluvia         ≥ 0.5 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+hasta_dia_SI DIRECTO tras lluvia         ≥   2 mm | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+ganador      −2 h, prev d−1              ≥ 0.5 mm | n   12 ROI  +36.1 % z +0.77 | n    1 ROI -100.0 % z +0.00 | n   42 ROI  +25.2 % z +1.12
+ganador      −2 h, prev d−1              ≥   2 mm | n    4 ROI   +3.9 % z +0.05 | n    0 ROI   +0.0 % z +0.00 | n   24 ROI  +22.3 % z +0.72
+ganador      −2 h, prev d−1              ≥   5 mm | n    1 ROI +212.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    7 ROI  +14.7 % z +0.34
+ganador      −2 h, prev d−1              ≥  10 mm | n    1 ROI +212.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00
+ganador      ANTELACIÓN −72 h, prev d−3  ≥ 0.5 mm | n    2 ROI  +85.6 % z +0.46 | n    0 ROI   +0.0 % z +0.00 | n    2 ROI -100.0 % z +0.00 · CLV medio -0.037
+ganador      ANTELACIÓN −72 h, prev d−3  ≥   2 mm | n    1 ROI +271.2 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    2 ROI -100.0 % z +0.00 · CLV medio +0.031
+ganador      ANTELACIÓN −72 h, prev d−3  ≥   5 mm | n    1 ROI +271.2 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    2 ROI -100.0 % z +0.00 · CLV medio +0.031
+ganador      ANTELACIÓN −72 h, prev d−3  ≥  10 mm | n    1 ROI +271.2 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    0 ROI   +0.0 % z +0.00 · CLV medio +0.050
+ganador      DIRECTO tras lluvia         ≥ 0.5 mm | n    4 ROI  -19.7 % z -0.35 | n    0 ROI   +0.0 % z +0.00 | n   13 ROI  -36.6 % z -1.54
+ganador      DIRECTO tras lluvia         ≥   2 mm | n    1 ROI  -15.6 % z +0.00 | n    0 ROI   +0.0 % z +0.00 | n    8 ROI   +3.0 % z +0.09
+
+Variantes 48 · pasan ENTRENO+ELEGIR 0 · aprueban 0 · por azar ≈ 0.01

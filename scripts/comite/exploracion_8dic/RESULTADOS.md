@@ -961,3 +961,74 @@ goles (viento fuerte: +1,5-2 pp de Menos; lluvia fuerte: MÁS goles), pero el vi
 supera el examen.** No se monta registro en papel (nada aprueba limpio); «lluvia → Más 2,5» queda anotado como pista en la app.
 Mercado Bet365 que habría sido: Fútbol → «Goles: más/menos» → Más de 2,5 (lluvia) / Menos de 2,5 (viento ≥30 km/h).
 Scripts: `datos.py`, `ciudades.py`, `sedes_local.py`, `sedes.json`, `analisis.py`; salidas `salida.txt`, `variantes.csv`, `variantes_antelacion.csv`.
+
+## Aire libre sin estudiar: motor, cricket (lluvia y swing), ciclismo y otros (22/12/2026, scripts/comite/aire_libre/)
+Datos (workflow `aire-libre.yml`, rama de datos `aire-libre-datos`): calendario de Jolpica (sucesor de Ergast) y resultados
+1999-2025 del conjunto 3amthoughts de la release (2026 de Jolpica); ERA5 horario de Open-Meteo en cada circuito a la hora de la
+carrera (526 GP 2000-26) y previsión de 1 a 5 días antes (previous-runs, 71 GP 2024-26); cricsheet (23.541 partidos 2002-26,
+todos los formatos) con NASA POWER diario en la sede (22.098 con tiempo) y previsión de 1 y 3 días antes para 300 partidos
+2025-26 con mercado; **Polymarket**: catálogo de la release `poly-operaciones` → 8.777 mercados elegidos (F1, NASCAR, MotoGP,
+IndyCar; cricket ganador, «Completed match?», empate en Test, «match to go till») con **todas sus operaciones reales** (data-api
+v2); **Kalshi**: sondeo de todas las series deportivas por palabra clave y operaciones de las de motor y cricket. Coste en
+Polymarket: p + 0,01 + 0,05·p(1−p). Open-Meteo limita mucho a los runners de Actions (≈10 llamadas/min): por eso solo hay
+previsión de 300 partidos de cricket.
+**Recuento: 74 variantes con precio (48 cricket ENTRENO/ELEGIR/CIEGO, 6 «Completed match», 20 F1 descriptivas) · pasan
+ENTRENO+ELEGIR 0 · aprueban 0 (por azar ≈ 0,0-0,2). Nada pasa a dinero.**
+
+**1) Motor (F1).** Efecto físico (salida_motor.txt): con lluvia ≥1 mm entre −1 h y +2 h del inicio (63 de 526 GP, ~2,5 al
+año) gana el de la pole el 43 % frente al 53 % en seco (n 353); ganador desde ≥4.º 17 % frente a 12 %; podio desde fuera del
+top 3 1,21 frente a 1,03 por carrera; abandonos 5,0 frente a 4,7. Real pero pequeño y menguante (2014-26: pole 48 % frente a 53 %).
+Con precio: Polymarket tiene 40 GP de ganador (2024-07…2026-12, favorito a 0,50 gana 20/40: bien calibrado) y 23 de podio;
+**solo 8 GP con lluvia prevista** (d−1 ≥0,5 mm). «No» al favorito +4 % (n 8), antelación −72 h +47 % (n 6), directo tras empezar a
+llover −2 % (n 8): n ridícula, ninguna partición posible. Kalshi tiene F1 desde 2025 (KXF1RACEPODIUM 45 GP, vuelta rápida 23,
+retraso/bandera roja), MotoGP (KXMOTOGPRACE, 19 carreras 2026), IndyCar (pole y top 5, 3-5 eventos); Polymarket NASCAR 48
+ganadores 2025-26, MotoGP 11, IndyCar ~20. En NASCAR no se corre con lluvia en óvalo (se aplaza). **Veredicto: no (sin muestra).
+Papel:** `F1_LLUVIA` — si la previsión del día anterior (Open-Meteo, hora a hora en el circuito) suma ≥1 mm entre −1 h y +2 h
+de la salida, «No» al favorito del ganador (o «Sí» a los 2.º-4.º favoritos a 0,05-0,35) a −2 h; Bet365 «Fórmula 1 → Ganador de
+la carrera» (no favorito) o lay del favorito en Betfair Exchange. Unas 3-4 carreras al año (≈0,3 al mes): aunque funcionara, no
+da volumen.
+
+**2) Cricket.** Efecto físico de la lluvia (salida_cricket_fisico.txt), enorme: en overs limitados, lluvia del día <0,5 mm →
+sin resultado 0,4 % y D/L 1,3 % (n 11.830); 2-5 mm → 5,3 % y 13 %; 5-10 → 10,3 % y 13,6 %; ≥10 → 14-16 % y 13-17 %. Test: lluvia
+acumulada <2 mm → empate 16 % (n 359); 10-20 → 24 %; ≥20 → 30 %. Primera clase (MDM): 27 % → 58-62 %. (Cricsheet no incluye los
+suspendidos sin lanzar una bola: las tasas reales de «sin resultado» son mayores.)
+Swing (nubes/humedad → wickets del powerplay de la 1.ª entrada, frente a la media de formato y año): T20 +0,014 wickets por
+10 pp de nubes (z 4,2), ODI +0,012 (z 2,2), Test +0,018 (z 1,8); cielo cubierto frente a despejado ≈ +0,1 wickets y ~0 carreras.
+**Real pero diminuto**: no cubre ningún margen. Descartado.
+Con precio (Polymarket, operaciones reales; salida_cricket_mercado.txt y salida_cricket_completo.txt):
+- «Completed match?» (1.416 mercados 2025-26, liquida «No» el 6,9 %, sobre todo partidos sin operaciones previas): con precio
+  real antes del inicio el «No» cuesta 0,037 y sale el 1,6 % (n 496) → **comprar «No» pierde −70 % (z −5,0)**; el mercado
+  sobrevalora la suspensión. Con lluvia prevista solo hay 1 caso con forecast. Ojo, trampa evitada: emparejar con cricsheet
+  descarta los suspendidos sin bola y hunde el «No» a 0 (sesgo de selección); ese contraste se hizo sin cricsheet.
+- Empate en Test con lluvia prevista: 44 mercados en total; ≥0,5 mm d−1 ENTRENO +66 % (n 11), ELEGIR vacío, CIEGO −100 % (n 3).
+- Ganador (2-way; si no hay resultado Polymarket paga 0,5 a cada lado): «No» al favorito con lluvia prevista d−1 ≥0,5 mm en la
+  ventana del partido → ENTRENO +36 % (n 12), ELEGIR n 1, CIEGO +25 % (n 42, z 1,12); en total n 55, ≈ +26 %. Antelación −72 h
+  n 4; directo tras empezar a llover −37 % (n 13). **No pasa** (ELEGIR vacío por falta de previsiones). A posteriori, con la lluvia
+  OBSERVADA el precio del no favorito apenas cambia (0,32-0,34 en todos los tramos de lluvia): el mercado no parece mirar el tiempo.
+**Veredicto cricket: no aprobada; papel** (la pista más prometedora de este bloque):
+  `CRICKET_LLUVIA_NOFAV` — T20/ODI con mercado en Polymarket o Kalshi (KXT20MATCH: 2.295 partidos y 1.000 M$ de volumen;
+  KXODIMATCH 391; Kalshi liquida «sin resultado» como escalar, 52 de 878 en ODI): si la previsión de Open-Meteo del día anterior
+  en la sede suma ≥0,5 mm entre el inicio y +4 h (T20) / +8 h (ODI), comprar al no favorito (precio <0,50) a −2 h. Volumen
+  estimado ≈15 al mes (55 señales en 300 partidos con previsión; ~1.500 partidos con mercado en 18 meses). Pasar a dinero solo con
+  ≥100 señales liquidadas y ROI > 0 al ask real. **En Bet365 y Betfair la apuesta «Ganador del partido» se ANULA si no hay
+  resultado**, así que allí desaparece la mitad del mecanismo (queda solo el efecto D/L, sin demostrar): no trasladar a Bet365
+  sin papel propio.
+  `CRICKET_TEST_EMPATE` — Test con previsión acumulada ≥10 mm en los días de juego → «Empate» (Bet365 «Resultado del partido –
+  Empate»; Betfair «Match Odds – The Draw»). Física clara (16 % → 24-30 %), precio sin muestra (44 mercados). ≈1 al mes.
+
+**3) Ciclismo (abanicos).** Kalshi `KXCYCLINGSTAGE`: 7.728 mercados pero solo 42 etapas (Tour y Vuelta 2026), 22.789
+operaciones; la API no da la llegada ni el recorrido (títulos «Stage N – Tour de France»), y Polymarket solo tiene ganador final y
+top 5. Sin histórico ni geografía no hay prueba posible. **Papel:** `CICLISMO_ABANICO` — etapa llana (perfil del organizador)
+con previsión de rachas ≥40 km/h y viento lateral (≥45° respecto a la dirección de los últimos 50 km) → «No» al sprinter
+favorito de «Ganador de la etapa» (Bet365 «Ciclismo → Ganador de etapa»); requiere anotar a mano recorrido y perfil.
+
+**4) Resto (una línea cada uno).** Vela: 2 futuros de SailGP en Polymarket, nada en Kalshi → sin precio. Remo: 0. Vóley playa:
+3 futuros (Mundial/JJ. OO.) → sin precio de partido. Atletismo: solo pruebas olímpicas de 2024 y 13 maratones → sin muestra.
+Esquí alpino: 1 mercado olímpico (Polymarket) y combinada nórdica olímpica en Kalshi (9 eventos, cerrados) → sin precio de Copa
+del Mundo. Surf: Kalshi 7 competiciones → sin muestra. **Waterpolo: ningún mercado en Polymarket ni en Kalshi → descartado.**
+Caballos: ya probado (no se repite).
+
+**Lectura honesta**: los efectos físicos existen (lluvia en cricket muy grande; lluvia en F1 moderada; swing mínimo), pero en
+ningún deporte de este bloque hay precio histórico suficiente para demostrar que el mercado no los descuenta. La regla de dinero
+sigue siendo solo el viento NFL. Mercados de Bet365 equivalentes: Fórmula 1 «Ganador de la carrera»; Críquet «Ganador del
+partido» y, en Test, «Resultado del partido – Empate»; Ciclismo «Ganador de etapa».
