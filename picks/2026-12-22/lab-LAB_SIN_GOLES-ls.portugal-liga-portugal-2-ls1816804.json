@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.portugal-liga-portugal-2-ls1816804",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T19:47:31.963Z",
+ "inicio": "2026-12-22T19:47:31.963Z",
+ "partido": "FC Porto B – Sporting CP B",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.portugal-liga-portugal-2",
+  "evento": "ls1816804",
+  "dia": "2026-12-22",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
