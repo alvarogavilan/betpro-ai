@@ -62,7 +62,7 @@ class Cliente:
         return None
 SMK = Cliente(1.0, 'Mozilla/5.0 (betpro-laboratorio)')
 GEN = Cliente(0.25, 'betpro-laboratorio/1.0 (investigacion; sin fines comerciales)')
-WIKI = Cliente(1.0, 'betpro-laboratorio/1.0 (investigacion de sedes deportivas)')
+WIKI = Cliente(2.0, 'betpro-laboratorio/1.0 (investigacion de sedes deportivas)')
 
 def trozos(a, k): return [a[i:i + k] for i in range(0, len(a), k)]
 
@@ -104,7 +104,7 @@ TECHO = ['superdome', 'ford field', 'lucas oil', 'mercedes benz stadium', 'state
          'docklands', 'johan cruijff', 'amsterdam arena', 'veltins', 'arena aufschalke', 'merkur spiel', 'esprit arena', 'gelredome', 'tele2 arena',
          'strawberry arena', 'friends arena', 'santiago bernabeu', 'national stadium singapore', 'singapore national', 'chase field', 't mobile park',
          'minute maid', 'daikin park', 'globe life field', 'american family field', 'loandepot', 'tropicana', 'gocheok', 'kyocera', 'vantelin', 'belluna',
-         'es con field', 'paypay', 'indoor']
+         'es con field', 'paypay', 'indoor', 'ford center']
 # En deportes de pabellón cualquier «arena/hall/centre…» es cubierta; en los de estadio solo los techos conocidos de arriba
 GENERICO = ['arena', 'hall', 'pavilion', 'gymnasium', 'palace', 'center', 'centre', 'forum', 'garden', 'coliseum', 'halle', 'hala', 'sporthalle']
 EXTERIOR = {'football_match', 'american_football_match', 'rugby_union_match', 'rugby_league_match', 'baseball_match'}
@@ -135,12 +135,14 @@ def tenis_sede(ev):
             f = os.path.join(base, 'sedes_tenis.py')
             if os.path.exists(f):
                 g = {}; exec(open(f).read(), g); _TENIS = g.get('SEDES', {}); break
-    slug = norm(ev.get('full_slug')).replace(' ', '-')
+    partes = str(ev.get('full_slug') or '').strip('/').split('/')
+    corte = next((i for i, p in enumerate(partes) if re.fullmatch(r'20\d\d', p)), len(partes))
+    slug = '-' + '-'.join(partes[2:corte]).lower() + '-'   # solo la parte del torneo (sin los nombres de los jugadores)
     circ = 'wta' if 'wta' in slug else 'atp'
     mejor = None
     for k, v in _TENIS.items():
         kk = norm(k).replace(' ', '-')
-        if len(kk) >= 4 and kk in slug and (mejor is None or len(kk) > len(mejor[0])):
+        if len(kk) >= 4 and ('-' + kk + '-') in slug and (mejor is None or len(kk) > len(mejor[0])):
             c = v[2]; c = (c == circ) if c in ('atp', 'wta') else c
             mejor = (kk, (v[0], v[1], c))
     return mejor[1] if mejor else None
@@ -150,19 +152,27 @@ def km(a, b):
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
     return 2 * r * math.asin(math.sqrt(min(1, h)))
 
-def wiki_coords(nombre, ciudad=''):
-    """Coordenadas del artículo de Wikipedia (inglés) que mejor encaja con el nombre del estadio, o None."""
+GENERICAS = {'stadium', 'stadion', 'stadio', 'estadio', 'estadi', 'stade', 'arena', 'park', 'field', 'ground', 'the', 'de', 'del', 'do', 'da', 'di', 'du',
+             'la', 'le', 'el', 'municipal', 'football', 'sports', 'sport', 'complex', 'club', 'fc', 'of', 'and', 'u21', 'u23', 'b', 'ii'}
+ESTADIO = re.compile(r'stadium|stadion|stadio|estadio|estadi|stade|arena|park|ground|field|road|lane|bowl|oval|velodrome|dome|coliseum|colosseum', re.I)
+def wiki_coords(nombre, ciudad='', equipo=False):
+    """Coordenadas del artículo de Wikipedia (inglés) que mejor encaja con el nombre del estadio (o, con equipo=True, el
+    estadio del equipo local), o None. Exige que casi todas las palabras distintivas del nombre estén en el título."""
     if not nombre: return None
-    q = nombre + (' ' + ciudad if ciudad else '')
+    q = (nombre + ' stadium') if equipo else nombre + (' ' + ciudad if ciudad else '')
     j = WIKI.get('https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5&prop=coordinates&gsrsearch='
                  + urllib.parse.quote(q))
+    if j is None: return 'error'
     pages = sorted(((j or {}).get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
-    tn = set(norm(nombre).split()) - {'stadium', 'stadion', 'estadio', 'stade', 'arena', 'park', 'field', 'the', 'de', 'del', 'do', 'da'}
+    tn = set(norm(nombre).split()) - GENERICAS
     for p in pages:
         c = (p.get('coordinates') or [None])[0]
         if not c: continue
         tt = set(norm(p.get('title')).split())
-        if not tn or tn & tt: return [round(c['lat'], 4), round(c['lon'], 4), 'wikipedia:' + p.get('title', '')]
+        if equipo:
+            if not ESTADIO.search(p.get('title', '')): continue
+        elif tn and len(tn & tt) / len(tn) < 0.6: continue
+        return [round(c['lat'], 4), round(c['lon'], 4), ('wiki-equipo:' if equipo else 'wikipedia:') + p.get('title', '')]
     return None
 
 def geocodificar(ciudad, cc):
@@ -182,24 +192,35 @@ def resolver_sede(ev, SEDES):
         t = tenis_sede(ev)
         if t: return {'nombre': v.get('name'), 'lat': t[0], 'lon': t[1], 'cubierta': t[2], 'fuente': 'repo:sedes_tenis'}
     clave = f"{v.get('name') or ''}|{v.get('city') or ''}|{v.get('country_code') or ''}"
-    if clave == '||': return None
-    if clave in SEDES: s = dict(SEDES[clave])
+    loc = equipos({'nombre': ev.get('name')})[0] or ''
+    if clave == '||': clave = 'equipo|' + loc
+    previo = SEDES.get(clave)
+    if previo and (previo.get('lat') is not None or previo.get('intentos', 0) >= 3): s = dict(previo)
     else:
         sm = None
-        if isinstance(v.get('latitude'), (int, float)) and isinstance(v.get('longitude'), (int, float)):
+        if isinstance(v.get('latitude'), (int, float)) and isinstance(v.get('longitude'), (int, float)) and (v['latitude'] or v['longitude']):
             sm = [round(v['latitude'], 4), round(v['longitude'], 4)]
         busca = dep in EXTERIOR or (dep == 'ice_hockey_match' and (v.get('capacity') or 0) >= 30000)
-        wk = wiki_coords(v.get('name'), v.get('city') if v.get('city') != v.get('country_name') else '') if busca else None
-        s = {'nombre': v.get('name'), 'ciudad': v.get('city'), 'pais': v.get('country_code'), 'capacidad': v.get('capacity')}
+        ciudad = v.get('city') if v.get('city') and v.get('city') != v.get('country_name') else ''
+        wk = wiki_coords(v.get('name'), ciudad) if busca and v.get('name') else None
+        fallo = wk == 'error'; wk = None if fallo else wk
+        s = {'nombre': v.get('name'), 'ciudad': v.get('city'), 'pais': v.get('country_code'), 'capacidad': v.get('capacity'),
+             'intentos': (previo or {}).get('intentos', 0) + 1}
         if wk and sm and km(wk, sm) > 30:
-            # Smarkets a veces trae lat/lon cambiados o mal: manda Wikipedia (y se apunta la discrepancia)
-            s.update(lat=wk[0], lon=wk[1], fuente=wk[2], discrepancia_km=round(km(wk, sm)))
-            if km(wk, [sm[1], sm[0]]) < 30: s['smarkets_invertido'] = True
+            # Smarkets a veces trae lat/lon cambiados o muy mal: si está a más de 1.000 km o invertido manda Wikipedia; si no, Smarkets
+            inv = km(wk, [sm[1], sm[0]]) < 30
+            if inv or km(wk, sm) > 1000: s.update(lat=wk[0], lon=wk[1], fuente=wk[2], smarkets_mal=True)
+            else: s.update(lat=sm[0], lon=sm[1], fuente='smarkets')
+            s['discrepancia_km'] = round(km(wk, sm))
         elif sm: s.update(lat=sm[0], lon=sm[1], fuente='smarkets' + ('+wikipedia' if wk else ''))
         elif wk: s.update(lat=wk[0], lon=wk[1], fuente=wk[2])
         else:
-            g = geocodificar(v.get('city') if v.get('city') != v.get('country_name') else '', v.get('country_code'))
+            g = geocodificar(ciudad, v.get('country_code')) if ciudad else None
+            if not g and busca and loc:
+                g = wiki_coords(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip(), equipo=True)
+                fallo = fallo or g == 'error'; g = None if g == 'error' else g
             if g: s.update(lat=g[0], lon=g[1], fuente=g[2])
+        if s.get('lat') is None and not fallo: s['intentos'] = max(s['intentos'], 2)   # sin error de red: un reintento más y se deja
         SEDES[clave] = s
     s['cubierta'] = cubierta(ev, v)
     return s
@@ -242,7 +263,7 @@ def eventos(t0, t1):
         for _ in range(60):
             j = SMK.get(SM + url)
             if not j: break
-            evs += [e for e in j.get('events', []) if e.get('type') == tipo]
+            evs += [e for e in j.get('events', []) if e.get('type') == tipo and not re.search(r'special|outright|enhanced', e.get('name', ''), re.I)]
             nx = (j.get('pagination') or {}).get('next_page')
             url = ruta.split('?')[0] + nx if nx else None
             if not url: break
@@ -456,7 +477,7 @@ OUT = {'WINNER': 'g', 'WON': 'g', 'LOSER': 'p', 'LOST': 'p', 'VOID': 'n', 'HALF_
 def liquidar(D, E, T):
     pend = [k for k, x in E.items() if 'mk' in x and not x.get('liquidado') and pt(x['inicio']) < T - dt.timedelta(hours=3)]
     if not pend: return
-    filas = []
+    filas = []; estados = collections.Counter()
     for g in trozos(pend, 8):
         mids = [m['id'] for k in g for m in E[k]['mk']['p'] + E[k]['mk']['m']]
         cs = contratos_de(mids)
@@ -464,7 +485,7 @@ def liquidar(D, E, T):
             x = E[k]; res, si, no, cs_txt = {}, 0, 0, {}
             for m in x['mk']['p'] + x['mk']['m']:
                 for c in cs.get(str(m['id']), []):
-                    o = str(c.get('state_or_outcome') or '').upper()
+                    o = str(c.get('state_or_outcome') or '').upper(); estados[o] += 1
                     if m['tipo'] in ('cs', 'cs1p'):
                         if OUT.get(o) == 'g': cs_txt[m['tipo']] = c.get('name')
                         continue
@@ -480,6 +501,7 @@ def liquidar(D, E, T):
     por_dia = collections.defaultdict(list)
     for f in filas: por_dia[f['inicio'][:10]].append(f)
     for d, fs in por_dia.items(): anexar(os.path.join(D, 'resultados', d + '.jsonl.gz'), fs)
+    print(f'estados de los contratos: {dict(estados)}')
     print(f'liquidados {len(filas)} de {len(pend)} pendientes · peticiones Smarkets {SMK.n} · ESPN/otros {GEN.n}', flush=True)
 
 # ------------------------------------------------------------------ evaluación
