@@ -134,6 +134,8 @@ def sedes(F):
     import importlib.util as iu
     sp = iu.spec_from_file_location('ciudades', os.path.join(AQUI, 'ciudades.py')); C = iu.module_from_spec(sp); sp.loader.exec_module(C)
     S = sedes_conocidas(); fuentes = {}
+    fijo = os.path.join(AQUI, 'sedes.json')   # sedes ya resueltas (geonames + listas), generadas con sedes_local en la sesión del 22/12
+    if os.path.exists(fijo): S.update({tuple(k.split('||')): tuple(v) for k, v in json.load(open(fijo)).items()})
     for k, v in C.FIJAS.items(): S[k] = (*v, 'fija')
     for pais, eq in sorted(set(zip(F.pais, F.local))):
         if (pais, eq) in S: continue
