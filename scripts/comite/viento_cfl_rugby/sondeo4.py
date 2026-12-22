@@ -17,12 +17,13 @@ def get(u, t=60):
         return str(e)[:80], None
 def p(*a): print(*a, flush=True)
 
-PAL = ('rugby', 'nrl', 'super league', 'six nations', 'premiership', 'top 14', 'urc', 'state of origin', 'wallabies', 'all blacks')
+PAL = ('rugby', 'nrl', 'super league', 'six nations', 'top 14', 'state of origin', 'wallabies', 'all blacks')
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 s, j = get(f'{K}/series?limit=10000')
 series = (j or {}).get('series', []) if isinstance(j, dict) else []
 p('kalshi series', s, len(series))
-rug = [x for x in series if any(w in (json.dumps(x).lower()) for w in PAL)]
+rug = [x for x in series if any(w in ((x.get('title') or '') + ' ' + (x.get('ticker') or '')).lower() for w in PAL)]
+p('series de rugby', len(rug), [x.get('ticker') for x in rug])
 for x in rug:
     t = x.get('ticker'); ms = []; cur = ''
     for _ in range(20):
