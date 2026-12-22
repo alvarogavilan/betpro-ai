@@ -2578,19 +2578,6 @@
   },
   "fotos": 1
  },
- "P1|2026-12-21|Rio Ave|Benfica": {
-  "div": "P1",
-  "inicio": "2026-12-21T18:45:00.000Z",
-  "local": "Rio Ave",
-  "visitante": "Benfica",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45501936",
-   "local": "Rio Ave",
-   "visitante": "Benfica"
-  },
-  "fotos": 1
- },
  "P1|2026-12-21|Famalicao|Porto": {
   "div": "P1",
   "inicio": "2026-12-21T20:45:00.000Z",
@@ -2617,30 +2604,33 @@
   },
   "fotos": 1
  },
- "SP2|2026-12-21|Celta B|Eldense": {
-  "div": "SP2",
-  "inicio": "2026-12-21T19:30:00.000Z",
-  "local": "Celta B",
-  "visitante": "Eldense",
+ "E2|2026-12-22|Mansfield|Leyton Orient": {
+  "div": "E2",
+  "inicio": "2026-12-22T19:45:00.000Z",
+  "local": "Mansfield",
+  "visitante": "Leyton Orient",
   "cand": {},
   "sm": {
-   "ev": "sm-45502367",
-   "local": "RC Celta Fortuna",
-   "visitante": "CD Eldense"
+   "ev": "sm-45509728",
+   "local": "Mansfield",
+   "visitante": "Leyton Orient"
   },
   "fotos": 1
  },
- "T1|2026-12-21|Trabzonspor|Kocaelispor": {
-  "div": "T1",
-  "inicio": "2026-12-21T17:00:00.000Z",
-  "local": "Trabzonspor",
-  "visitante": "Kocaelispor",
+ "G1|2026-12-23|Olympiakos|AEK": {
+  "div": "G1",
+  "inicio": "2026-12-23T18:00:00.000Z",
+  "local": "Olympiakos",
+  "visitante": "AEK",
   "cand": {},
-  "sm": {
-   "ev": "sm-45501937",
-   "local": "Trabzonspor",
-   "visitante": "Kocaelispor"
-  },
+  "fotos": 1
+ },
+ "P1|2026-12-22|Sp Lisbon|Estoril": {
+  "div": "P1",
+  "inicio": "2026-12-22T20:45:00.000Z",
+  "local": "Sp Lisbon",
+  "visitante": "Estoril",
+  "cand": {},
   "fotos": 1
  }
 }
