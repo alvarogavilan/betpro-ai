@@ -2675,5 +2675,33 @@
 "wind":11.4,
 "gust":24.6,
 "lluvia":0.4
+},
+"NCAAF:401874412":{
+"id":"NCAAF:401874412",
+"liga":"NCAAF",
+"ko":1798052400.0,
+"home":"JXST",
+"away":"UL",
+"hn":[
+"Jacksonville State",
+"Jacksonville State Gamecocks",
+"Jax State",
+"Gamecocks"
+],
+"an":[
+"Louisiana",
+"Louisiana Ragin' Cajuns",
+"Louisiana",
+"Ragin' Cajuns"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"New Orleans",
+"estado":"LA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
