@@ -221,3 +221,36 @@ for r in G:
 FA = [x for x in FA if x['p'] is not None]
 evaluar('[apertura] viento (previsto −6 días en el ciego) → menos a la línea de APERTURA', [(f'viento ≥{w}', (lambda w: lambda x: x['p'] if x['w'] >= w else None)(w)) for w in (8, 10, 12, 15)], FA, lambda x: x['ph'])
 resumen()
+
+# ---------------------------------------------------------------- 7) Polymarket (operaciones REALES): «menos» en partidos con viento previsto
+PM = os.path.join(D, 'poly_nfl.jsonl.gz')
+if os.path.exists(PM):
+    import re as _re
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo as _Z
+    NICK = {'cardinals': 'ARI', 'falcons': 'ATL', 'ravens': 'BAL', 'bills': 'BUF', 'panthers': 'CAR', 'bears': 'CHI', 'bengals': 'CIN', 'browns': 'CLE',
+            'cowboys': 'DAL', 'broncos': 'DEN', 'lions': 'DET', 'packers': 'GB', 'texans': 'HOU', 'colts': 'IND', 'jaguars': 'JAX', 'chiefs': 'KC',
+            'raiders': 'LV', 'chargers': 'LAC', 'rams': 'LA', 'dolphins': 'MIA', 'vikings': 'MIN', 'patriots': 'NE', 'saints': 'NO', 'giants': 'NYG',
+            'jets': 'NYJ', 'eagles': 'PHI', 'steelers': 'PIT', '49ers': 'SF', 'seahawks': 'SEA', 'buccaneers': 'TB', 'titans': 'TEN', 'commanders': 'WAS'}
+    KO = {}
+    for r in G:
+        t = _dt.fromisoformat(f"{r['gameday']}T{r['gametime'] or '13:00'}").replace(tzinfo=_Z('America/New_York')).timestamp()
+        KO.setdefault(frozenset((r['home_team'], r['away_team'])), []).append((t, r))
+    P = {}
+    for x in map(json.loads, gzip.open(PM, 'rt')):
+        m = _re.match(r'^(.*?) vs\.? (.*?)(?: - .*)?$', x['ev'] or '')
+        if not m: continue
+        par = frozenset(NICK.get(s.strip().split()[-1].lower()) for s in m.groups())
+        r = next((r for t, r in KO.get(par, []) if abs(t - x['ko']) < 2 * 86400), None)
+        if not r or 'Under' not in x['outcomes'] or len(x['precios_fin']) != 2: continue
+        iu = x['outcomes'].index('Under'); gana = float(x['precios_fin'][iu]) > 0.5
+        tr = [t for t in x['trades'] if t[0] <= x['ko'] - 1800]
+        if not tr: continue
+        t = max(tr, key=lambda t: t[0])
+        pu = t[1] if (t[5] == 'Under' or t[4] == iu) else 1 - t[1]
+        if not 0.05 < pu < 0.95: continue
+        P.setdefault(x['tipo'], []).append((r, (1 / pu - 1) if gana else -1, pu))
+    print('\n7) Polymarket (última operación real ≥30 min antes del saque, sin comisión) · «menos» en estadios al aire libre')
+    for tipo, L in sorted(P.items()):
+        print(f'   {tipo:22s} temporadas {sorted(set(r["season"] for r, _, _ in L))} · todos {txt(zr([p for _, p, _ in L], 10))}'
+              + ''.join(f' · viento ≥{w} {txt(zr([p for r, p, _ in L if r["w"] is not None and r["w"] >= w], 10))}' for w in (10, 12)))

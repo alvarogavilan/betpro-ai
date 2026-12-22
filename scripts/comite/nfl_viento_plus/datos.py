@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 ETAPA, GAMES, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time(); HTTP = Counter()
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json'}
+CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 EST = {'ATL97': (33.7554, -84.4008), 'BAL00': (39.2780, -76.6227), 'BOS00': (42.0909, -71.2643), 'BUF00': (42.7738, -78.7870),
        'CAR00': (35.2258, -80.8528), 'CHI98': (41.8623, -87.6167), 'CIN00': (39.0955, -84.5161), 'CLE00': (41.5061, -81.6995),
        'DAL00': (32.7473, -97.0945), 'DAL99': (32.8400, -96.9110), 'DEN00': (39.7439, -105.0201), 'GNB00': (44.5013, -88.0622),
@@ -39,6 +39,7 @@ def get(url, pausa=0.0, n=6, texto=False, data=None):
             req = urllib.request.Request(url, headers=CAB, data=data)
             with urllib.request.urlopen(req, timeout=120) as r:
                 b = r.read(); HTTP[host + ' ok'] += 1
+                if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
                 return b.decode() if texto else json.loads(b)
         except urllib.error.HTTPError as e:
             HTTP[f'{host} {e.code}'] += 1
