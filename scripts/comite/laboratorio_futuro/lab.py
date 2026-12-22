@@ -195,7 +195,7 @@ def resolver_sede(ev, SEDES):
     loc = equipos({'nombre': ev.get('name')})[0] or ''
     if clave == '||': clave = 'equipo|' + loc
     previo = SEDES.get(clave)
-    if previo and (previo.get('lat') is not None or previo.get('intentos', 0) >= 3): s = dict(previo)
+    if previo and 'intentos' in previo and (previo.get('lat') is not None or previo['intentos'] >= 3): s = dict(previo)
     else:
         sm = None
         if isinstance(v.get('latitude'), (int, float)) and isinstance(v.get('longitude'), (int, float)) and (v['latitude'] or v['longitude']):
