@@ -752,3 +752,42 @@ balonmano 343 $ en total). Tramos de precio y local/visitante: 0 pasan. Snooker 
 (azar ~2-3), aprueban 0 (azar ~0,1). Ningún registro en papel por aprobación; el de KBO/NPB es por efecto físico sin línea.
 Scripts: `scripts/comite/mercados_nicho/` (`descarga.py`, `calendario_asia.py`, `beisbol_asia.py`, `wnba.py`, `poly_precios.py`,
 `poly_nicho.py`, `registro_papel.py`); salidas `salida_beisbol_asia.txt`, `salida_wnba.txt`, `salida_poly_nicho.txt`.
+
+## CFL, rugby union y GAA: el «viento NFL» fuera de la NFL (agente viento-cfl-rugby, 17-22/12/2026)
+Scripts: `scripts/comite/viento_cfl_rugby/` (sondeo.py, sondeo2.py, descarga.py, mercado.py, analisis.py, registro.py,
+salida_analisis.txt; workflow `viento-cfl-rugby.yml`). Datos en la rama `viento-cfl-rugby-datos`.
+
+**Fuentes de líneas (sondeo 17/12)**: CFL → ESPN la cubre solo en 2021-22 (API core, con total de Caesars a −110: 120 partidos);
+Polymarket tiene O/U de la CFL desde junio de 2026 (56 mercados, 26 con operaciones reales del «Menos» en las 12 h previas)
+y Kalshi `KXCFLTOTAL` (64 partidos de 2026, escalera de «más de x» con operaciones reales y el total final). Rugby union
+(Premiership, Top 14, URC, Champions Cup, Seis Naciones): **ninguna línea de total gratuita y legal** — ESPN solo guarda
+cuotas Bet365 de ganador y totales EN DIRECTO sin la línea; Polymarket y Kalshi solo ganador; Smarkets rugby solo ganador y
+hándicap. Super League (rugby league): ESPN no la tiene; Polymarket solo ganador. GAA (fútbol gaélico/hurling): nada en
+Polymarket, Kalshi ni Smarkets → descartado.
+
+**1) Efecto físico** (9.096 partidos, 8.705 con tiempo de Open-Meteo en la sede; residuo frente a medias móviles):
+| Liga (aire libre) | Viento | Lluvia | Extremos |
+|---|---|---|---|
+| Rugby union junto (n 8.090, total 46) | −0,12 pts/mph (z −3,6) | −1,67 pts/mm (z −11,9) | lluvia ≥1 mm −6,2 pts (n 850, z −12,0); ≥3 mm −9,1; viento ≥20 mph −5,3 (z −5,7); viento ≥15 y lluvia ≥1 −7,9 (z −8,4) |
+| URC (n 2.026) | −0,25 (z −4,1) | −1,71 (z −6,1) | viento ≥15 o lluvia ≥1: −4,1 pts en el 23 % de partidos (z −5,9) |
+| Premiership (n 2.088) | −0,08 (z −1,2) | −2,63 (z −6,5) | lluvia ≥1 mm −7,6 (z −6,4) |
+| Top 14 (n 2.876) | nulo | −1,25 (z −6,5) | lluvia ≥1 mm −5,6 (z −6,5) |
+| Champions Cup (n 899) / Seis Naciones (n 201) | −0,20 / −0,18 | −2,13 / −3,25 | viento ≥20: −9,4 (Champions) |
+| CFL (n 117, solo 2021-22) | nulo (+0,18, z 0,5) | nulo | muestra muy pequeña |
+Control con techo (Principality, La Défense Arena, n 183): el viento de fuera no influye (z −1,0), como debe ser.
+En rugby la LLUVIA pesa más que el viento (como NRL/Super Rugby); el viento solo cuenta a partir de ~20 mph.
+
+**2) Mercado CFL, «Menos» con precio real** (201 apuestas: ESPN 2022 a −110, Polymarket 26 y Kalshi 55 con comisión;
+ENTRENO hasta 17/09/2022 → ELEGIR hasta 31/07/2026 → CIEGO ago-nov 2026 con tiempo previsto): «Menos» en todos −0,7 %.
+7 familias, 17 variantes: **aprueban 0** (por azar ≈ 0,4). Viento ≥10 mph: +6,9 / −34 / +8,7 % (n 25/14/9). Muestra entera
+viento ≥15 mph: +12,3 % pero n 12. La línea no se mueve con el viento previsto (+0,05 pts/mph, z 0,5) y el total tampoco
+se aparta de ella (+0,18, z 0,5): en la CFL de estos años no hay efecto que explotar ni muestra para verlo.
+
+**Veredicto**: CFL **no** (sin efecto físico visible y 0 de 17 a ciegas; muestra corta). Rugby union: efecto físico **grande
+y muy significativo** (lluvia ≥1 mm ≈ −6 pts sobre ~46) pero **sin línea gratis** para saber si Bet365 lo descuenta → **papel**:
+`viento-cfl-rugby.yml` corre cada 3 h (registro.py) y apunta los partidos de Premiership, Top 14, URC, Champions/Challenge Cup
+y Seis Naciones de los próximos 7 días con la previsión de viento/lluvia en la sede, marca «SEÑAL» con viento ≥15 mph o lluvia
+≥1 mm (aire libre), busca un total en Smarkets y liquida con el marcador de ESPN; en la CFL (junio 2027) guarda además el ask
+real del «Menos» de Polymarket y Kalshi. Para decidir hará falta anotar a mano la línea de Bet365 «Total de puntos» (más/menos)
+en los partidos con señal y comparar con el total esperado (~−6 pts con lluvia). Mercado Bet365 equivalente: Rugby union →
+«Total de puntos» (más/menos, y «Total de puntos – 1.ª parte»); CFL → «Total de puntos» del fútbol canadiense.

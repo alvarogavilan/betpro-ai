@@ -1,0 +1,173 @@
+==============================================================================================================
+VIENTO CFL Y RUGBY · partidos por liga: {'urc': 2305, 'premiership': 2138, 'top14': 3119, 'champions_cup': 1123, 'seis_naciones': 255, 'cfl': 156}
+con tiempo real: {'top14': 3025, 'premiership': 2136, 'urc': 2088, 'champions_cup': 1045, 'seis_naciones': 255, 'cfl': 156} · con previsto (2022+): {'cfl': 86}
+techo: {'cfl': 17, 'champions_cup': 21, 'premiership': 2, 'seis_naciones': 42, 'top14': 101, 'urc': 21}
+años: {'cfl': '2021-2022', 'champions_cup': '2010-2026', 'premiership': '2010-2026', 'seis_naciones': '2010-2026', 'top14': '2010-2026', 'urc': '2010-2026'}
+
+==============================================================================================================
+1) EFECTO FÍSICO: puntos totales reales − esperados (medias móviles), por tramo de tiempo
+
+[CFL] aire libre: n 117, total medio 47.2, desv. típica del residuo 13.1
+   regresión residuo ~ viento + lluvia + temp: viento +0.18 pts/mph (z +0.5) · lluvia -0.28 pts/mm (z -0.5) · temp +0.25 pts/°C (z +1.8)
+   viento mph       [0, 8): n68 +1.2 (±2.8) | [8, 12): n37 +4.5 (±4.5) | [12, 16): n8 -10.2 (±10.3) | [16, 20): n4 +4.9 (±11.0)
+   rachas mph       [0, 20): n77 +1.0 (±2.7) | [20, 25): n23 +3.0 (±5.2) | [25, 30): n9 +6.3 (±14.6) | [30, 35): n7 -4.9 (±4.9) | [35, 999): n1 +19.6 (±0.0)
+   lluvia mm (3 h)  [-1.0, 0.0001): n93 +2.3 (±2.7) | [0.0001, 1.0): n17 -4.2 (±6.0) | [1.0, 3.0): n4 +12.5 (±11.0) | [6.0, 999.0): n3 -2.5 (±10.3)
+   temp °C          [-50, 0): n5 -2.7 (±9.3) | [0, 5): n13 +0.4 (±7.2) | [5, 10): n17 -3.9 (±7.3) | [10, 15): n16 +4.3 (±5.6) | [15, 20): n29 +0.7 (±4.4) | [20, 99): n37 +4.7 (±4.3)
+
+[PREMIERSHIP] aire libre: n 2088, total medio 47.6, desv. típica del residuo 15.7
+   regresión residuo ~ viento + lluvia + temp: viento -0.08 pts/mph (z -1.2) · lluvia -2.63 pts/mm (z -6.5) · temp +0.22 pts/°C (z +3.5)
+   viento mph       [0, 8): n760 +0.5 (±1.1) | [8, 12): n655 +1.4 (±1.2) | [12, 16): n408 +0.5 (±1.5) | [16, 20): n181 -1.3 (±2.2) | [20, 99): n84 -5.2 (±2.9)
+   rachas mph       [0, 20): n923 +0.8 (±1.0) | [20, 25): n421 +1.3 (±1.5) | [25, 30): n317 +0.3 (±1.7) | [30, 35): n195 +0.2 (±2.2) | [35, 999): n232 -3.0 (±1.9)
+   lluvia mm (3 h)  [-1.0, 0.0001): n1480 +1.6 (±0.8) | [0.0001, 1.0): n436 -0.9 (±1.4) | [1.0, 3.0): n136 -6.3 (±2.4) | [3.0, 6.0): n30 -11.0 (±4.9) | [6.0, 999.0): n6 -11.6 (±10.5)
+   temp °C          [-50, 0): n25 +2.8 (±6.9) | [0, 5): n191 -1.0 (±2.1) | [5, 10): n626 -1.1 (±1.2) | [10, 15): n690 +0.2 (±1.2) | [15, 20): n423 +2.8 (±1.5) | [20, 99): n133 +2.2 (±2.7)
+
+[TOP14] aire libre: n 2876, total medio 45.8, desv. típica del residuo 14.9
+   regresión residuo ~ viento + lluvia + temp: viento -0.03 pts/mph (z -0.5) · lluvia -1.25 pts/mm (z -6.5) · temp +0.05 pts/°C (z +1.2)
+   viento mph       [0, 8): n1753 +0.1 (±0.7) | [8, 12): n609 +0.1 (±1.2) | [12, 16): n333 -0.6 (±1.5) | [16, 20): n131 -0.0 (±2.7) | [20, 99): n50 -2.6 (±4.1)
+   rachas mph       [0, 20): n1788 +0.1 (±0.7) | [20, 25): n445 +0.8 (±1.5) | [25, 30): n262 -1.1 (±1.7) | [30, 35): n198 -0.1 (±2.1) | [35, 999): n183 -1.9 (±2.1)
+   lluvia mm (3 h)  [-1.0, 0.0001): n2173 +0.8 (±0.6) | [0.0001, 1.0): n407 -0.6 (±1.3) | [1.0, 3.0): n192 -4.5 (±2.2) | [3.0, 6.0): n64 -5.3 (±3.4) | [6.0, 999.0): n40 -11.6 (±4.4)
+   temp °C          [-50, 0): n22 -0.7 (±5.6) | [0, 5): n182 -0.2 (±2.1) | [5, 10): n578 -1.8 (±1.2) | [10, 15): n790 +0.8 (±1.0) | [15, 20): n685 +0.8 (±1.2) | [20, 99): n619 -0.4 (±1.1)
+
+[TOP14] ESTADIO CON TECHO (control): n 101, total medio 54.0, desv. típica del residuo 16.0
+   regresión residuo ~ viento + lluvia + temp: viento +0.16 pts/mph (z +0.4) · lluvia -3.64 pts/mm (z -1.6) · temp -0.68 pts/°C (z -3.1)
+   viento mph       [0, 8): n58 +5.1 (±3.5) | [8, 12): n30 +9.2 (±6.1) | [12, 16): n7 +2.9 (±18.1) | [16, 20): n5 -2.1 (±19.4) | [20, 99): n1 +25.0 (±0.0)
+   rachas mph       [0, 20): n71 +6.0 (±3.5) | [20, 25): n15 +9.2 (±7.0) | [25, 30): n8 +2.8 (±16.7) | [30, 35): n2 -1.9 (±19.8) | [35, 999): n5 +5.3 (±21.1)
+   lluvia mm (3 h)  [-1.0, 0.0001): n71 +7.0 (±3.8) | [0.0001, 1.0): n21 +4.9 (±7.4) | [1.0, 3.0): n9 +1.2 (±6.4)
+   temp °C          [-50, 0): n2 +23.1 (±8.1) | [0, 5): n17 +7.2 (±5.3) | [5, 10): n23 +11.3 (±6.8) | [10, 15): n23 +6.9 (±6.1) | [15, 20): n20 +0.7 (±7.2) | [20, 99): n16 +0.3 (±9.1)
+
+[URC] aire libre: n 2026, total medio 44.6, desv. típica del residuo 14.9
+   regresión residuo ~ viento + lluvia + temp: viento -0.25 pts/mph (z -4.1) · lluvia -1.71 pts/mm (z -6.1) · temp +0.25 pts/°C (z +4.6)
+   viento mph       [0, 8): n986 +1.7 (±1.0) | [8, 12): n486 +0.6 (±1.3) | [12, 16): n313 -2.5 (±1.6) | [16, 20): n150 -2.7 (±2.3) | [20, 99): n91 -5.4 (±2.9)
+   rachas mph       [0, 20): n1051 +1.5 (±0.9) | [20, 25): n341 +1.3 (±1.5) | [25, 30): n239 -1.2 (±1.8) | [30, 35): n154 -4.9 (±2.2) | [35, 999): n241 -2.9 (±1.8)
+   lluvia mm (3 h)  [-1.0, 0.0001): n1389 +1.6 (±0.8) | [0.0001, 1.0): n380 -1.3 (±1.5) | [1.0, 3.0): n179 -3.6 (±2.2) | [3.0, 6.0): n59 -8.5 (±3.2) | [6.0, 999.0): n19 -12.1 (±6.2)
+   temp °C          [-50, 0): n15 -1.7 (±8.4) | [0, 5): n218 -0.7 (±1.9) | [5, 10): n662 -0.7 (±1.1) | [10, 15): n608 -0.8 (±1.2) | [15, 20): n312 +1.5 (±1.7) | [20, 99): n211 +4.5 (±2.1)
+
+[SEIS_NACIONES] aire libre: n 201, total medio 44.8, desv. típica del residuo 14.7
+   regresión residuo ~ viento + lluvia + temp: viento -0.18 pts/mph (z -1.0) · lluvia -3.25 pts/mm (z -3.2) · temp +0.48 pts/°C (z +1.9)
+   viento mph       [0, 8): n85 +1.2 (±3.0) | [8, 12): n45 +6.4 (±4.4) | [12, 16): n44 -0.7 (±4.4) | [16, 20): n18 -5.2 (±5.6) | [20, 99): n9 +0.9 (±11.7)
+   rachas mph       [0, 20): n88 +1.8 (±3.0) | [20, 25): n30 +5.7 (±5.8) | [25, 30): n30 -0.6 (±4.7) | [30, 35): n21 -1.9 (±7.4) | [35, 999): n32 -0.2 (±4.8)
+   lluvia mm (3 h)  [-1.0, 0.0001): n126 +4.4 (±2.5) | [0.0001, 1.0): n48 -1.9 (±4.0) | [1.0, 3.0): n19 -8.8 (±4.9) | [3.0, 6.0): n8 -3.9 (±9.6)
+   temp °C          [-50, 0): n3 +8.9 (±8.0) | [0, 5): n33 -1.8 (±3.9) | [5, 10): n87 -0.3 (±3.0) | [10, 15): n64 +4.1 (±4.1) | [15, 20): n14 +4.8 (±6.9)
+
+[CHAMPIONS_CUP] aire libre: n 899, total medio 46.9, desv. típica del residuo 15.0
+   regresión residuo ~ viento + lluvia + temp: viento -0.20 pts/mph (z -2.1) · lluvia -2.13 pts/mm (z -4.5) · temp +0.26 pts/°C (z +3.0)
+   viento mph       [0, 8): n397 +1.4 (±1.5) | [8, 12): n225 +2.9 (±1.9) | [12, 16): n167 +1.0 (±2.2) | [16, 20): n74 -1.4 (±3.2) | [20, 99): n36 -8.3 (±4.9)
+   rachas mph       [0, 20): n448 +1.2 (±1.4) | [20, 25): n146 +4.2 (±2.6) | [25, 30): n125 +1.2 (±2.5) | [30, 35): n77 +2.3 (±3.6) | [35, 999): n103 -4.9 (±2.5)
+   lluvia mm (3 h)  [-1.0, 0.0001): n650 +2.5 (±1.1) | [0.0001, 1.0): n151 -0.5 (±2.5) | [1.0, 3.0): n72 -4.2 (±3.6) | [3.0, 6.0): n19 -9.2 (±6.1) | [6.0, 999.0): n7 -13.5 (±12.6)
+   temp °C          [-50, 0): n28 -2.7 (±3.8) | [0, 5): n172 +0.3 (±2.1) | [5, 10): n326 +0.5 (±1.6) | [10, 15): n254 +1.5 (±1.9) | [15, 20): n70 +3.3 (±3.7) | [20, 99): n49 +4.2 (±4.2)
+
+[RUGBY_UNION_TODO] aire libre: n 8090, total medio 46.0, desv. típica del residuo 15.1
+   regresión residuo ~ viento + lluvia + temp: viento -0.12 pts/mph (z -3.6) · lluvia -1.67 pts/mm (z -11.9) · temp +0.12 pts/°C (z +4.7)
+   viento mph       [0, 8): n3981 +0.7 (±0.5) | [8, 12): n2020 +1.1 (±0.7) | [12, 16): n1265 -0.5 (±0.8) | [16, 20): n554 -1.5 (±1.2) | [20, 99): n270 -5.0 (±1.7)
+   rachas mph       [0, 20): n4298 +0.8 (±0.5) | [20, 25): n1383 +1.5 (±0.8) | [25, 30): n973 -0.3 (±0.9) | [30, 35): n645 -0.9 (±1.2) | [35, 999): n791 -2.9 (±1.0)
+   lluvia mm (3 h)  [-1.0, 0.0001): n5818 +1.5 (±0.4) | [0.0001, 1.0): n1422 -0.9 (±0.8) | [1.0, 3.0): n598 -4.7 (±1.2) | [3.0, 6.0): n180 -7.6 (±1.9) | [6.0, 999.0): n72 -11.9 (±3.2)
+   temp °C          [-50, 0): n93 -0.2 (±2.9) | [0, 5): n796 -0.5 (±1.0) | [5, 10): n2279 -0.9 (±0.6) | [10, 15): n2406 +0.4 (±0.6) | [15, 20): n1504 +1.7 (±0.8) | [20, 99): n1012 +1.2 (±0.9)
+
+[RUGBY_UNION_TODO] ESTADIO CON TECHO (control): n 183, total medio 51.0, desv. típica del residuo 14.9
+   regresión residuo ~ viento + lluvia + temp: viento -0.21 pts/mph (z -1.0) · lluvia -2.62 pts/mm (z -2.0) · temp -0.50 pts/°C (z -2.8)
+   viento mph       [0, 8): n79 +5.1 (±3.0) | [8, 12): n57 +5.6 (±4.0) | [12, 16): n22 +5.1 (±7.3) | [16, 20): n18 -2.2 (±6.8) | [20, 99): n7 +7.5 (±9.8)
+   rachas mph       [0, 20): n96 +5.5 (±3.0) | [20, 25): n35 +7.2 (±4.6) | [25, 30): n22 +1.9 (±7.1) | [30, 35): n11 +1.2 (±7.4) | [35, 999): n19 +0.4 (±7.1)
+   lluvia mm (3 h)  [-1.0, 0.0001): n122 +5.9 (±2.8) | [0.0001, 1.0): n40 +3.4 (±4.4) | [1.0, 3.0): n16 +0.2 (±4.9) | [3.0, 6.0): n5 -3.1 (±7.4)
+   temp °C          [-50, 0): n4 +17.2 (±10.1) | [0, 5): n27 +4.9 (±4.7) | [5, 10): n58 +6.9 (±4.0) | [10, 15): n51 +4.4 (±3.8) | [15, 20): n25 +0.4 (±6.0) | [20, 99): n18 +0.2 (±8.4)
+
+==============================================================================================================
+1b) Tamaño del efecto en el TOTAL que la línea debería descontar (aire libre, tiempo previsto si hay)
+   [premiership] viento ≥12 mph             n  673 (32.2 %) residuo -1.1 pts (z -1.8) · total medio 45.9 vs 47.6
+   [premiership] viento ≥15 mph             n  349 (16.7 %) residuo -2.1 pts (z -2.5) · total medio 44.6 vs 47.6
+   [premiership] viento ≥20 mph             n   84 ( 4.0 %) residuo -5.6 pts (z -3.3) · total medio 40.7 vs 47.6
+   [premiership] rachas ≥30 mph             n  427 (20.5 %) residuo -1.9 pts (z -2.5) · total medio 44.9 vs 47.6
+   [premiership] lluvia ≥1 mm               n  172 ( 8.2 %) residuo -7.6 pts (z -6.4) · total medio 39.4 vs 47.6
+   [premiership] lluvia ≥3 mm               n   36 ( 1.7 %) residuo -11.5 pts (z -4.4) · total medio 36.7 vs 47.6
+   [premiership] viento ≥15 o lluvia ≥1     n  454 (21.7 %) residuo -3.1 pts (z -4.2) · total medio 43.7 vs 47.6
+   [premiership] viento ≥15 y lluvia ≥1     n   67 ( 3.2 %) residuo -9.6 pts (z -5.0) · total medio 37.4 vs 47.6
+   [top14] viento ≥12 mph             n  514 (17.9 %) residuo -0.6 pts (z -1.0) · total medio 44.5 vs 45.8
+   [top14] viento ≥15 mph             n  236 ( 8.2 %) residuo -0.6 pts (z -0.6) · total medio 44.9 vs 45.8
+   [top14] viento ≥20 mph             n   50 ( 1.7 %) residuo -2.5 pts (z -1.2) · total medio 43.7 vs 45.8
+   [top14] rachas ≥30 mph             n  381 (13.2 %) residuo -0.9 pts (z -1.2) · total medio 44.6 vs 45.8
+   [top14] lluvia ≥1 mm               n  296 (10.3 %) residuo -5.6 pts (z -6.5) · total medio 40.6 vs 45.8
+   [top14] lluvia ≥3 mm               n  104 ( 3.6 %) residuo -7.7 pts (z -5.3) · total medio 38.4 vs 45.8
+   [top14] viento ≥15 o lluvia ≥1     n  479 (16.7 %) residuo -2.9 pts (z -4.3) · total medio 43.0 vs 45.8
+   [top14] viento ≥15 y lluvia ≥1     n   53 ( 1.8 %) residuo -7.8 pts (z -3.8) · total medio 37.8 vs 45.8
+   [urc] viento ≥12 mph             n  554 (27.3 %) residuo -3.1 pts (z -5.0) · total medio 40.9 vs 44.6
+   [urc] viento ≥15 mph             n  304 (15.0 %) residuo -3.5 pts (z -4.1) · total medio 40.3 vs 44.6
+   [urc] viento ≥20 mph             n   91 ( 4.5 %) residuo -5.5 pts (z -3.5) · total medio 38.0 vs 44.6
+   [urc] rachas ≥30 mph             n  395 (19.5 %) residuo -3.8 pts (z -5.1) · total medio 40.4 vs 44.6
+   [urc] lluvia ≥1 mm               n  257 (12.7 %) residuo -5.5 pts (z -5.9) · total medio 38.8 vs 44.6
+   [urc] lluvia ≥3 mm               n   78 ( 3.8 %) residuo -9.5 pts (z -5.6) · total medio 36.1 vs 44.6
+   [urc] viento ≥15 o lluvia ≥1     n  469 (23.1 %) residuo -4.1 pts (z -5.9) · total medio 40.1 vs 44.6
+   [urc] viento ≥15 y lluvia ≥1     n   92 ( 4.5 %) residuo -6.1 pts (z -3.9) · total medio 37.1 vs 44.6
+   [seis_naciones] viento ≥12 mph             n   71 (35.3 %) residuo -3.0 pts (z -1.7) · total medio 40.9 vs 44.8
+   [seis_naciones] viento ≥15 mph             n   34 (16.9 %) residuo -4.2 pts (z -1.7) · total medio 40.8 vs 44.8
+   [seis_naciones] rachas ≥30 mph             n   53 (26.4 %) residuo -2.2 pts (z -1.1) · total medio 41.9 vs 44.8
+   [seis_naciones] lluvia ≥1 mm               n   27 (13.4 %) residuo -8.6 pts (z -3.1) · total medio 36.9 vs 44.8
+   [seis_naciones] viento ≥15 o lluvia ≥1     n   54 (26.9 %) residuo -5.6 pts (z -2.8) · total medio 39.5 vs 44.8
+   [champions_cup] viento ≥12 mph             n  277 (30.8 %) residuo -2.0 pts (z -2.2) · total medio 44.8 vs 46.9
+   [champions_cup] viento ≥15 mph             n  135 (15.0 %) residuo -4.8 pts (z -3.7) · total medio 42.6 vs 46.9
+   [champions_cup] viento ≥20 mph             n   36 ( 4.0 %) residuo -9.4 pts (z -3.8) · total medio 39.2 vs 46.9
+   [champions_cup] rachas ≥30 mph             n  180 (20.0 %) residuo -2.9 pts (z -2.6) · total medio 44.4 vs 46.9
+   [champions_cup] lluvia ≥1 mm               n   98 (10.9 %) residuo -6.9 pts (z -4.5) · total medio 40.3 vs 46.9
+   [champions_cup] lluvia ≥3 mm               n   26 ( 2.9 %) residuo -11.4 pts (z -3.9) · total medio 35.6 vs 46.9
+   [champions_cup] viento ≥15 o lluvia ≥1     n  197 (21.9 %) residuo -4.9 pts (z -4.6) · total medio 42.4 vs 46.9
+   [champions_cup] viento ≥15 y lluvia ≥1     n   36 ( 4.0 %) residuo -9.6 pts (z -3.9) · total medio 37.3 vs 46.9
+   [rugby_union_todo] viento ≥12 mph             n 2089 (25.8 %) residuo -1.6 pts (z -5.0) · total medio 43.9 vs 46.0
+   [rugby_union_todo] viento ≥15 mph             n 1058 (13.1 %) residuo -2.5 pts (z -5.4) · total medio 43.0 vs 46.0
+   [rugby_union_todo] viento ≥20 mph             n  270 ( 3.3 %) residuo -5.3 pts (z -5.7) · total medio 40.2 vs 46.0
+   [rugby_union_todo] rachas ≥30 mph             n 1436 (17.8 %) residuo -2.3 pts (z -5.7) · total medio 43.4 vs 46.0
+   [rugby_union_todo] lluvia ≥1 mm               n  850 (10.5 %) residuo -6.2 pts (z -12.0) · total medio 39.6 vs 46.0
+   [rugby_union_todo] lluvia ≥3 mm               n  252 ( 3.1 %) residuo -9.1 pts (z -9.6) · total medio 37.2 vs 46.0
+   [rugby_union_todo] viento ≥15 o lluvia ≥1     n 1653 (20.4 %) residuo -3.6 pts (z -9.7) · total medio 42.2 vs 46.0
+   [rugby_union_todo] viento ≥15 y lluvia ≥1     n  255 ( 3.2 %) residuo -7.9 pts (z -8.4) · total medio 37.3 vs 46.0
+
+==============================================================================================================
+2) MERCADO CFL: «Menos» del total con precio real
+Kalshi: partidos CFL con escalera de total 64
+apuestas Polymarket con operaciones reales del «Menos» en las 12 h previas: 26
+apuestas Kalshi (partidos sin Polymarket): 55
+apuestas totales: 201 (2021-08-06 … 2026-11-16) por origen {'espn_Caesa': 120, 'kalshi': 55, 'polymarket': 26}; con tiempo 201
+«Menos» en TODOS los partidos: ROI -0.7 % (n 201), menos gana 53.2 %, cuota media 1.949
+ENTRENO hasta 2022-09-17 · ELEGIR hasta 2026-07-31 · CIEGO después (tiempo previsto)
+   viento → menos                 ≥10 mph              entreno   +6.9% n 25 | elegir  -34.2% n 14 z-1.40 | CIEGO   +8.7% n  9 z+0.30
+   viento → menos                 ≥12 mph              entreno  +27.3% n  9 | elegir   +nan% n  5 z+0.00 | CIEGO   +nan% n  7 z+0.00
+   viento → menos                 ≥15 mph              entreno   +nan% n  4 | elegir   +nan% n  1 z+0.00 | CIEGO   +nan% n  5 z+0.00
+   viento → menos                 ≥18 mph              entreno   +nan% n  1 | elegir   +nan% n  0 z+0.00 | CIEGO   +nan% n  2 z+0.00
+   ✗ viento → menos: no pasa entreno+elegir
+   rachas → menos                 racha ≥25 mph        entreno  +27.3% n 15 | elegir  -69.0% n 12 z-3.30 | CIEGO   -3.2% n  8 z-0.11
+   rachas → menos                 racha ≥30 mph        entreno   +nan% n  7 | elegir   +nan% n  6 z+0.00 | CIEGO   +nan% n  5 z+0.00
+   rachas → menos                 racha ≥35 mph        entreno   +nan% n  1 | elegir   +nan% n  0 z+0.00 | CIEGO   +nan% n  4 z+0.00
+   ✗ rachas → menos: no pasa entreno+elegir
+   lluvia → menos                 ≥0.5 mm              entreno  -11.9% n 13 | elegir   +nan% n  2 z+0.00 | CIEGO   +nan% n  2 z+0.00
+   lluvia → menos                 ≥1 mm                entreno   +nan% n  6 | elegir   +nan% n  2 z+0.00 | CIEGO   +nan% n  1 z+0.00
+   lluvia → menos                 ≥2 mm                entreno   +nan% n  5 | elegir   +nan% n  2 z+0.00 | CIEGO   +nan% n  0 z+0.00
+   ✗ lluvia → menos: no pasa entreno+elegir
+   viento o lluvia → menos        ≥12 mph o ≥1 mm      entreno  +14.5% n 15 | elegir   +nan% n  6 z+0.00 | CIEGO  +22.3% n  8 z+0.77
+   viento o lluvia → menos        ≥15 mph o ≥2 mm      entreno  +27.3% n  9 | elegir   +nan% n  3 z+0.00 | CIEGO   +nan% n  5 z+0.00
+   ✗ viento o lluvia → menos: no pasa entreno+elegir
+   frío → menos                   ≤0 °C                entreno   +nan% n  3 | elegir   +nan% n  1 z+0.00 | CIEGO   +nan% n  0 z+0.00
+   frío → menos                   ≤5 °C                entreno  +21.5% n 11 | elegir   +nan% n  3 z+0.00 | CIEGO   +nan% n  4 z+0.00
+   frío → menos                   ≤10 °C               entreno  +18.2% n 21 | elegir  -15.9% n  8 z-0.48 | CIEGO   -8.2% n 11 z-0.35
+   ✗ frío → menos: no pasa entreno+elegir
+   calma → menos (contraste, no debería ganar) <6 mph y seco        entreno  +36.4% n 28 | elegir   -8.3% n 12 z-0.25 | CIEGO  -13.6% n 17 z-0.64
+   ✗ calma → menos (contraste, no debería ganar): no pasa entreno+elegir
+   techo → menos (placebo)        BC Place/Rogers      entreno   +nan% n  0 | elegir   +nan% n  4 z+0.00 | CIEGO   +nan% n  7 z+0.00
+   ✗ techo → menos (placebo): no pasa entreno+elegir
+
+CFL total: 7 familias, 17 variantes. Esperadas por azar ≈ 0.4 aprobadas (z>1,65 en el ciego con signo correcto, 5 % por familia).
+APRUEBAN: ninguna
+
+Muestra entera (sin protocolo, solo descriptivo):
+   viento ≥10 mph                     n  44 ROI menos   -8.6 % · menos gana 50 %
+   viento ≥15 mph                     n  12 ROI menos  +12.3 % · menos gana 67 %
+   lluvia ≥1 mm                       n   6 ROI menos   -4.5 % · menos gana 50 %
+   resto (aire libre, <10 mph, seco)  n 143 ROI menos   +2.0 % · menos gana 55 %
+
+3) ¿Descuenta la línea el tiempo? (n 103) línea − esperado ~ viento previsto: +0.05 pts/mph (z +0.5), lluvia -0.19 pts/mm (z -0.7)
+   total − línea ~ viento previsto: +0.18 pts/mph (z +0.5), lluvia -0.44 pts/mm (z -0.4)  (negativo = la línea se queda corta)
+
+RESUMEN físico (aire libre):
+   cfl                n   117 total  47.2 · viento +0.18 pts/mph (z +0.5) · lluvia -0.28 pts/mm (z -0.5)
+   premiership        n  2088 total  47.6 · viento -0.08 pts/mph (z -1.2) · lluvia -2.63 pts/mm (z -6.5)
+   top14              n  2876 total  45.8 · viento -0.03 pts/mph (z -0.5) · lluvia -1.25 pts/mm (z -6.5)
+   urc                n  2026 total  44.6 · viento -0.25 pts/mph (z -4.1) · lluvia -1.71 pts/mm (z -6.1)
+   seis_naciones      n   201 total  44.8 · viento -0.18 pts/mph (z -1.0) · lluvia -3.25 pts/mm (z -3.2)
+   champions_cup      n   899 total  46.9 · viento -0.20 pts/mph (z -2.1) · lluvia -2.13 pts/mm (z -4.5)
+   rugby_union_todo   n  8090 total  46.0 · viento -0.12 pts/mph (z -3.6) · lluvia -1.67 pts/mm (z -11.9)
