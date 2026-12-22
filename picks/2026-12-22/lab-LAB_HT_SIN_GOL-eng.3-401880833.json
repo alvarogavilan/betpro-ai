@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-eng.3-401880833",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T20:14:14.030Z",
+ "inicio": "2026-12-22T20:14:14.030Z",
+ "partido": "Mansfield Town – Leyton Orient",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.3",
+  "evento": "401880833",
+  "dia": "2026-12-22",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
