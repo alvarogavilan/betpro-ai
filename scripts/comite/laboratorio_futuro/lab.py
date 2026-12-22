@@ -165,7 +165,7 @@ ISO3 = {'TUR': 'TR', 'CHN': 'CN', 'SVK': 'SK', 'PRT': 'PT', 'AUT': 'AT', 'NLD': 
         'GRD': 'GD', 'HTI': 'HT', 'DOM': 'DO', 'CUB': 'CU', 'TTO': 'TT', 'BRB': 'BB', 'SUR': 'SR', 'GUY': 'GY', 'NIC': 'NI', 'ABW': 'AW', 'CUW': 'CW',
         'FRO': 'FO', 'GIB': 'GI', 'AND': 'AD', 'LIE': 'LI', 'MCO': 'MC', 'SMR': 'SM', 'KOS': 'XK', 'XKX': 'XK', 'GRC': 'GR', 'SAU': 'SA', 'DZA': 'DZ',
         'LTU': 'LT', 'LVA': 'LV', 'MLT': 'MT', 'MYS': 'MY', 'SGP': 'SG', 'PHL': 'PH', 'TWN': 'TW', 'HKG': 'HK', 'NZL': 'NZ', 'AUS': 'AU', 'USA': 'US'}
-PAIS_SLUG = {'scotland': 'GB', 'scottish': 'GB', 'england': 'GB', 'english': 'GB', 'wales': 'GB', 'welsh': 'GB', 'northern-ireland': 'GB', 'premier-league': 'GB',
+PAIS_SLUG = {'cymru': 'GB', 'scotland': 'GB', 'scottish': 'GB', 'england': 'GB', 'english': 'GB', 'wales': 'GB', 'welsh': 'GB', 'northern-ireland': 'GB', 'premier-league': 'GB',
              'efl': 'GB', 'fa-cup': 'GB', 'championship': 'GB', 'spain': 'ES', 'la-liga': 'ES', 'italy': 'IT', 'serie-a': 'IT', 'germany': 'DE', 'bundesliga': 'DE',
              'france': 'FR', 'ligue-1': 'FR', 'portugal': 'PT', 'netherlands': 'NL', 'eredivisie': 'NL', 'belgium': 'BE', 'turkey': 'TR', 'greece': 'GR',
              'egypt': 'EG', 'indonesia': 'ID', 'japan': 'JP', 'india': 'IN', 'saudi': 'SA', 'australia': 'AU', 'a-league': 'AU', 'brazil': 'BR', 'argentina': 'AR',
@@ -211,13 +211,33 @@ def geocodificar(ciudad, cc):
     if not r2: return None
     return [round(r2[0]['latitude'], 4), round(r2[0]['longitude'], 4), 'geocoding:' + r2[0].get('name', '')]
 
-VS = 2   # versión de la lógica de sedes: al subirla se recalculan las sedes guardadas
+GENERICO_EQ = set('fc sc afc cf club united utd city town athletic atletico sporting real deportivo u19 u21 u23 ii fk sk bk if ac as us cd ud rc rcd sv vfb vfl '
+                  'tsg borussia olympique racing sport spor kulubu wanderers rovers county albion hotspur rangers celtic national bank university al el de la '
+                  'the and fe se ec sd cs csd sad bc ks nk hnk fsv tsv sc1 rugby football ladies women'.split())
+def ciudad_equipo(equipo, cc):
+    """Coordenadas de la ciudad del equipo local («Hull City» → Hull, «Bandirmaspor» → Bandırma) con Open-Meteo geocoding,
+    solo si el nombre coincide exactamente y está en el país del evento."""
+    if not equipo or not cc: return None
+    toks = [t for t in norm(equipo).split() if len(t) >= 4 and t not in GENERICO_EQ]
+    cand = []
+    for t in toks:
+        cand.append(t)
+        if t.endswith('spor') and len(t) > 7: cand.append(t[:-4])
+    if len(toks) >= 2: cand.insert(0, ' '.join(toks[:2]))
+    for t in cand[:4]:
+        j = GEN.get('https://geocoding-api.open-meteo.com/v1/search?count=10&name=' + urllib.parse.quote(t))
+        for r in (j or {}).get('results') or []:
+            if r.get('country_code') == cc and norm(r.get('name')) == t:
+                return [round(r['latitude'], 4), round(r['longitude'], 4), 'ciudad-equipo:' + r.get('name', '')]
+    return None
+
+VS = 3   # versión de la lógica de sedes: al subirla se recalculan las sedes guardadas
 def resolver_sede(ev, SEDES):
     v = ev.get('venue') or {}
     dep = ev['type']
     if dep == 'tennis_match':
         t = tenis_sede(ev)
-        if t: return {'nombre': v.get('name'), 'lat': t[0], 'lon': t[1], 'cubierta': t[2], 'fuente': 'repo:sedes_tenis'}
+        if t: return {'nombre': v.get('name'), 'lat': t[0], 'lon': t[1], 'cubierta': t[2], 'fuente': 'repo:sedes_tenis', 'v': VS, 'intentos': 1}
     clave = f"{v.get('name') or ''}|{v.get('city') or ''}|{v.get('country_code') or ''}"
     loc = equipos({'nombre': ev.get('name')})[0] or ''
     if not v.get('name') and not v.get('city'): clave = f"equipo|{loc}|{v.get('country_code') or ''}"
@@ -244,6 +264,8 @@ def resolver_sede(ev, SEDES):
         elif wk: s.update(lat=wk[0], lon=wk[1], fuente=wk[2])
         else:
             g = geocodificar(ciudad, v.get('country_code')) if ciudad else None
+            if not g and busca and loc:
+                g = ciudad_equipo(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I), P2)
             if not g and busca and loc:
                 g = wiki_coords(re.sub(r'\b(u21|u23|u19|ii|b)\b', '', loc, flags=re.I).strip(), equipo=True, pais=P2)
                 fallo = fallo or g == 'error'; g = None if g == 'error' else g
