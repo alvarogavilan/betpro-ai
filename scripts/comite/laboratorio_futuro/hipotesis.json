@@ -1315,6 +1315,26 @@
    "razon": "CONTROL galgos en seco.",
    "foto": "temprana",
    "control": true
+  },
+  {
+   "id": "FU-LLUVIA-MAS25",
+   "registrada": "2026-12-22T14:00:00Z",
+   "deportes": [
+    "football_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "lluvia_mm",
+      ">=",
+      5
+     ]
+    ]
+   },
+   "mercado": "total:2.5",
+   "lado": "mas",
+   "razon": "Estudio futbol_tiempo (22/12): con lluvia ≥5 mm observada el Menos 2,5 sale 5 puntos por debajo del precio justo (z −3,3); Más 2,5 a cierre Bet365 +7,1 % a ciegas (582 partidos) pero pierde en ENTRENO y usa lluvia observada. Aquí se prueba con la PREVISIÓN y precio real."
   }
  ]
 }
