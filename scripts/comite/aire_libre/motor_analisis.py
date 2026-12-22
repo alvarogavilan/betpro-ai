@@ -1,12 +1,23 @@
 """Motor · F1: 1) efecto físico de la lluvia (Jolpica 2000-2026 + ERA5 en el circuito a la hora de la carrera);
 2) Polymarket 2024-26 (operaciones reales): ganador/podio del favorito con lluvia PREVISTA (1 día antes), con ANTELACIÓN
 (previsión y precio 3 días antes, CLV frente al precio de 2 h antes) y en DIRECTO (primera operación tras empezar a llover).
-Uso: python3 motor_analisis.py <dir motor> <dir poly>"""
+Uso: python3 motor_analisis.py <dir motor> <dir poly> <f1_full_dataset_1999_2026.jsonl>"""
 import sys, os, json, gzip, glob, re, unicodedata, datetime as dt, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from metodo import roi, coste_poly, fmt
 DM, DP = sys.argv[1:3]
 C = json.load(open(os.path.join(DM, 'f1_carreras.json'))); TI = json.load(open(os.path.join(DM, 'f1_tiempo.json')))
+# resultados 1999-2025: conjunto 3amthoughts (release biblioteca-datos, f1_tenismesa_tenis__3amthoughts…); 2026 de Jolpica
+if len(sys.argv) > 3:
+    H = collections.defaultdict(list)
+    for l in open(sys.argv[3]):
+        x = json.loads(l)
+        if x['season'] <= 2025:
+            H[(str(x['season']), str(x['round']))].append({'position': str(x['position'] or ''), 'grid': str(x['grid'] or 0),
+                                                           'status': x['status'] or '', 'Driver': {'driverId': x['driver_id']}})
+    for c in C:
+        if not c['res'] and (c['season'], c['round']) in H:
+            c['res'] = H[(c['season'], c['round'])]
 
 
 def ts(s):
