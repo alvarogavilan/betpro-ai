@@ -428,13 +428,19 @@ def vuelta(D, prueba=False):
     # cotizaciones
     mids = [m['id'] for e, _ in toca for m in E[str(e['id'])].get('mk', {}).get('p', [])]
     Q = cotizaciones(mids)
-    # sedes y tiempo
+    # sedes (de todos los eventos al aire libre, no solo de los que se fotografían ahora) y tiempo
     sedes, puntos = {}, collections.defaultdict(list)
+    for e in evs:
+        k = str(e['id'])
+        s = E[k].get('sede')
+        if (s is None or s.get('lat') is None or 'intentos' not in s) and (e['type'] in EXTERIOR or e['type'] == 'tennis_match' or any(e is z for z, _ in toca)):
+            s = resolver_sede(e, SEDES); E[k]['sede'] = s
+    cob = collections.Counter((e['type'], (E[str(e['id'])].get('sede') or {}).get('lat') is not None) for e in evs if e['type'] in EXTERIOR or e['type'] == 'tennis_match')
+    print('sedes con coordenadas (deportes al aire libre): ' + ', '.join(f"{t.replace('_match', '')} {cob[(t, True)]}/{cob[(t, True)] + cob[(t, False)]}"
+                                                               for t in sorted({t for t, _ in cob})) + f' · wiki {WIKI.n} {dict(WIKI.http)}', flush=True)
     for e, _ in toca:
         k = str(e['id'])
         s = E[k].get('sede')
-        if s is None or 'lat' not in s:
-            s = resolver_sede(e, SEDES); E[k]['sede'] = s
         sedes[k] = s
         if s and s.get('lat') is not None and s.get('cubierta') is not True:
             puntos[(s['lat'], s['lon'])].append(e['start_datetime'])
