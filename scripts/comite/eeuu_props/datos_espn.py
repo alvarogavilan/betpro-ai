@@ -8,6 +8,7 @@ import sys, json, gzip, time, threading, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor
 OUT, LIGA, D0, D1 = sys.argv[1:5]
+LINEAS = 'lineas' in sys.argv[5:]   # NFL desde dic-2025: ESPN guarda la línea pero no la cuota
 DEP = {'mlb': 'baseball', 'nhl': 'hockey', 'nfl': 'football', 'college-football': 'football'}[LIGA]
 C = f'https://sports.core.api.espn.com/v2/sports/{DEP}/leagues/{LIGA}'
 S = f'https://site.api.espn.com/apis/site/v2/sports/{DEP}/{LIGA}'
@@ -100,7 +101,7 @@ def partido(ev):
                 do, dv = pr(dec, 'open', op), pr(dec, 'value', cu)
                 lo = n(tot.get('open')) if tot.get('open') not in (None, '') else (op.get('target') or {}).get('value')
                 lv = n(tot.get('value')) if tot.get('value') not in (None, '') else (cu.get('target') or {}).get('value')
-                if do is None and dv is None:
+                if do is None and dv is None and not (LINEAS and tn.startswith(('Total ', 'Longest', '1st Half Total')) and lo is not None):
                     continue
                 fil.append([tn.replace(' (incl. overtime)', ''), quien, do, lo, lado, dv, lv, i.get('lastUpdated')])
             if pg >= (d.get('pageCount') or 1):
@@ -138,7 +139,7 @@ while d <= fin:
 print(LIGA, D0, D1, 'partidos', len(evs), ST, flush=True)
 T0 = time.time()
 res = 0
-with gzip.open(f'{OUT}/espn_{LIGA}_{D0}.jsonl.gz', 'wt') as o, ThreadPoolExecutor(12) as ex:
+with gzip.open(f'{OUT}/espn_{LIGA}_{D0}{"_lin" if LINEAS else ""}.jsonl.gz', 'wt') as o, ThreadPoolExecutor(12) as ex:
     def f(ev):
         try:
             return partido(ev)
