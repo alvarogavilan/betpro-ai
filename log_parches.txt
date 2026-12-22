@@ -1,2 +1,2 @@
 notas CS2 200
-parches 0.1 min
+parches 0.0 min
