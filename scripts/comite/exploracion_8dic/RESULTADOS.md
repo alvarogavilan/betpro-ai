@@ -820,7 +820,7 @@ historia 2006-26 a 1,87: +4,2 % (n 1.360). Con acierto encogido a 57 %, ¼ de Ke
 (mismos partidos): si Bet365 ya ofrece la línea baja, buscar otra casa/exchange con la línea alta o respetar el «si ya ha bajado más de 3 pts, déjalo».
 4) **Libro 2026**: en nflverse la regla lleva 23 ganadas y 16 perdidas en 2026. Las perdidas del 13/12 (ATL@CLE, CHI@MIA con 17 mph, DEN@NYJ) tenían el viento casi
 por el eje (16-26°), justo lo que en ENTRENO salía peor, pero ese filtro falló a ciegas: **ningún filtro pre-registrado las habría quitado sin ajustar a posteriori.**
-Kalshi (total, 1.ª mitad, equipo) ya estaba probado en viento_props (no). Polymarket: ver abajo si hay n.
+Kalshi (total, 1.ª mitad, equipo) ya estaba probado en viento_props (no). **Polymarket** (17.008 mercados NFL cerrados, última OPERACIÓN real ≥30 min antes del saque, sin comisión; solo temporada 2026, varias líneas por partido, así que n está inflada y no hay ENTRENO/ELEGIR): «Menos» del total con viento ≥10 +12,0 % (n 508 líneas, z 1,86) frente a +3,6 % en todos; totales de equipo ≥10 +20,3 % (n 106); 1.ª mitad ≥10 −3,4 % (n 45); 1.ª mitad de equipo +10 % (n 36). Coherente con la regla, sin examen posible: vigilar en 2027.
 **Veredicto**: la regla vigente no se toca (ninguna variante la mejora a ciegas). Lo único nuevo y robusto es el **momento**: con viento la línea cae ~1-2 pts
 antes del cierre, así que apostar en cuanto la previsión a ≤2 días marque ≥10 es mejor que al final. Bet365: «Fútbol americano → Total de puntos → Menos».
 ## Rugby: búsqueda de líneas históricas de «Total de puntos» para la regla lluvia/viento → Menos (22/12/2026)
