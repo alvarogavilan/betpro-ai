@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-eng.trophy-401936575",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T19:28:38.831Z",
+ "inicio": "2026-12-22T19:28:38.831Z",
+ "partido": "Notts County – Blackpool",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.trophy",
+  "evento": "401936575",
+  "dia": "2026-12-22",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
