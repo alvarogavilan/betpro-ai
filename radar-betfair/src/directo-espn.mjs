@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { partidosLS, mismoPartido, JUVENIL } from './livescore.mjs';
 import { over25Primera } from './smarkets.mjs';
-import { anotar, deDirecto, sincronizar } from './registro.mjs';
+import { anotar, deDirecto, sincronizar, siguienteNumero } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur, enPausa } from './plan.mjs';
 import { cargarSalud } from './vigilante.mjs';
 import { fichaDirecto, tablaDirecto } from './ficha.mjs';
-import { enviarTelegram, credenciales } from './envio.mjs';
+import { enviarTelegram, credenciales, ultimoId } from './envio.mjs';
 import { candidatosLab, deLaboratorio, textoLab } from './laboratorio-directo.mjs';
 
 const c2 = (x) => x.toFixed(2).replace('.', ',');
@@ -174,11 +174,13 @@ async function main() {
       // el mismo partido puede llegar por ESPN y por LiveScore con nombres distintos: un solo aviso
       if (mandados.some((q) => mismoPartido(p, q))) { env[p.id] = Date.now(); console.log(`repetido (ya avisado por otra fuente): ${p.local}-${p.visitante}`); continue; }
       try { p.smarkets = await over25Primera(p.local, p.visitante); } catch (e) { console.log(`smarkets: ${e.message}`); }
-      const t = textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
+      const num = REG && !enPausa('P1T_2GOLES') ? siguienteNumero(REG) : null;
+      const t = (num ? `🔢 <b>Pick nº ${num} de hoy</b>\n` : '') + textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
+        const msg = ultimoId;
         env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
-        if (REG && process.env.SIN_TELEGRAM !== '1') { const r = deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b); anotar(REG, [enPausa('P1T_2GOLES') ? { ...r, papel: true, importe: 0 } : r]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
+        if (REG && process.env.SIN_TELEGRAM !== '1') { const r = { ...deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b), ...(msg ? { msg } : {}) }; anotar(REG, [enPausa('P1T_2GOLES') ? { ...r, papel: true, importe: 0 } : { ...r, ...(num ? { num } : {}) }]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leer, guardar, sincronizar, diaMadrid, horaMadrid } from './registro.mjs';
+import { leer, guardar, sincronizar, diaMadrid, horaMadrid, esReal } from './registro.mjs';
 import { registro as regEspn } from './recolector.mjs';
 import { veredictoLab } from './laboratorio-directo.mjs';
 import { golesLS } from './livescore.mjs';
@@ -193,7 +193,7 @@ export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (cuotaReal(
 // ------------------------------------------------------------------ mensajes
 export function textoResultado(r) {
   const cab = (r.papel ? '📝 <i>En papel (especialista en pausa, no se apostó)</i>\n' : '') + (r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)');
-  return `${cab} · ${ICONO[r.tipo] || r.tipo}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
+  return `${cab}${r.num ? ` · <b>nº ${r.num}</b>` : ''} · ${r.tipo === 'nfl' ? '🌬️ VIENTO NFL' : (ICONO[r.tipo] || r.tipo)}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
     `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}`;
 }
@@ -202,18 +202,22 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
   const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}${corregido ? ' · <b>CORREGIDO</b>' : ''}`, ''];
   if (corregido) l.push('<i>El primer resumen se dejó fuera algunos avisos del directo que no se guardaron a tiempo. Este es el bueno.</i>', '');
   if (dia === ARRANQUE) l.push('<i>El libro de resultados empezó hoy por la tarde: los picks de la mañana no están incluidos.</i>', '');
-  if (!recs.length) l.push('Hoy no se mandó ningún pick: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
-  const orden = { ganada: 0, perdida: 1, nula: 2, pendiente: 3 };
-  for (const r of [...recs].sort((a, b) => orden[a.estado] - orden[b.estado] || String(a.inicio).localeCompare(String(b.inicio)))) {
-    const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
-    l.push(`${ic} ${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${r.papel ? '📝 en papel' : `${Math.round(r.importe)} €`}` +
-      (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`));
-  }
+  const todos = recs; recs = todos.filter(esReal);
+  const nPapel = todos.length - recs.length;
+  if (!recs.length) l.push('Hoy no se mandó ningún pick con dinero: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
+  const linea = (r) => { const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
+    return `${ic} ${r.num ? `<b>${r.num}.</b> ` : ''}${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${Math.round(r.importe)} €` +
+      (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`); };
+  const porNum = (a, b) => (a.num ?? 999) - (b.num ?? 999) || String(a.enviado).localeCompare(String(b.enviado));
+  const viento = recs.filter((r) => r.tipo === 'nfl').sort(porNum), resto = recs.filter((r) => r.tipo !== 'nfl').sort(porNum);
+  if (viento.length) { l.push('🌬️ <b>MÉTODO VIENTO NFL</b> (el principal)'); for (const r of viento) l.push(linea(r)); l.push(''); }
+  if (resto.length) { if (viento.length) l.push('<b>Resto de picks con dinero</b>'); for (const r of resto) l.push(linea(r)); }
+  if (nPapel) l.push('', `<i>📝 Además se apuntaron ${nPapel} pruebas en papel (laboratorio, sin dinero). No hay que hacer nada con ellas: se ven en la app.</i>`);
   const cer = recs.filter((r) => r.estado !== 'pendiente' && !r.papel), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
   const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
   const pend = recs.filter((r) => r.estado === 'pendiente' && !r.papel).length;
   if (recs.length) {
-    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${pend ? ` · ${pend} pendientes` : ''}${recs.length - cer.length - pend ? ` · ${recs.length - cer.length - pend} en papel` : ''}`);
+    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${pend ? ` · ${pend} pendientes` : ''}`);
     l.push(`<b>Balance del día:</b> ${eu(bal)}${ap ? ` sobre ${Math.round(ap).toLocaleString('es-ES')} € apostados (${(100 * bal / ap).toFixed(1).replace('.', ',')} %)` : ''}`);
     const porTipo = {}; for (const r of cer) { const k = r.tipo; porTipo[k] = (porTipo[k] || 0) + beneficio(r); }
     if (Object.keys(porTipo).length > 1) l.push(`Por tipo: ${Object.entries(porTipo).map(([k, v]) => `${ICONO[k] || k} ${eu(v)}`).join(' · ')}`);
@@ -228,6 +232,9 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false) {
     const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => r.estado === 'ganada').length;
     l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
   }
+  const vt = total.filter((r) => r.tipo === 'nfl' && !r.papel && ['ganada', 'perdida', 'nula'].includes(r.estado));
+  if (vt.length) { const gv = vt.filter((r) => r.estado === 'ganada').length, pv = vt.filter((r) => r.estado === 'perdida').length, bv = vt.reduce((s, r) => s + beneficio(r), 0), av = vt.reduce((s, r) => s + r.importe, 0);
+    l.push(`🌬️ <b>Viento NFL desde el inicio:</b> ${gv} ganadas · ${pv} perdidas · ${eu(bv)}${av ? ` (${(100 * bv / av).toFixed(1).replace('.', ',')} %)` : ''}`); }
   l.push('', '<i>Cálculo a la cuota mínima de cada pick. Si te dieron más, ganaste algo más: apúntalo en la app (Mis apuestas).</i>');
   return l.join('\n');
 }
@@ -271,12 +278,12 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   // un mensaje por pick; cada uno se guarda en cuanto llega (si Telegram falla a mitad, los que faltan se reintentan sin repetir los ya enviados)
   const avisados = [];
   for (const r of nuevos) {
-    if (r.tipo === 'directo_lab') { guardar(r); continue; }   // laboratorio en papel: se liquida sin mensaje
-    if (!(await enviar(textoResultado(r)))) { log('liquidador: Telegram no respondió; se reintentará'); break; }
+    if (!esReal(r)) { guardar(r); continue; }   // papel y laboratorio: se liquidan sin mensaje (se ven en la app)
+    if (!(await enviar(textoResultado(r), r.msg ? { responder: r.msg } : undefined))) { log('liquidador: Telegram no respondió; se reintentará'); break; }
     r.avisado = ahora.toISOString(); guardar(r); avisados.push(r);
   }
   if (avisados.length) log(`liquidador: ${avisados.length} resultados enviados`);
-  if (avisados.length < nuevos.filter((r) => r.tipo !== 'directo_lab').length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
+  if (avisados.length < nuevos.filter(esReal).length) { if (avisados.length) sincronizar(dir, `Resultados ${ahora.toISOString().slice(0, 16)}Z`); return { liquidados: avisados.length, resumen: false }; }
   // resumen del día: a partir de las 23:45, o de madrugada si el de ayer no salió
   let resumen = false;
   const hoy = diaMadrid(ahora), min = horaMadrid(ahora);

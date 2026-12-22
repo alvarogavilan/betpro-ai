@@ -8,7 +8,7 @@
 // y se confirmó a ciegas (+13,6 % con 10, +17,5 % con 15), que tiene error: por eso el calendario usa una ventaja muy encogida, no el +13,6 %.
 // Fuentes: calendario y total de ESPN (gratis), previsión de Open-Meteo. Uso: node src/nfl-viento.mjs
 import { fileURLToPath } from 'node:url';
-import { enviarTelegram } from './envio.mjs';
+import * as E from './envio.mjs';
 import { stakeValor, eur, enPausa } from './plan.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
@@ -41,8 +41,9 @@ export async function vientoPrevisto(lat, lon, iso, fetchFn = globalThis.fetch) 
   const hora = iso.slice(0, 13) + ':00', i = d.hourly?.time?.indexOf(hora);
   return i >= 0 ? Number(d.hourly.wind_speed_10m[i]) : null;
 }
-export function textoPick(p) {
-  return `🏈 <b>NFL · Menos de ${String(p.total).replace('.', ',')} puntos</b>\n${p.visitante} @ ${p.local} · ${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} (hora España)\n` +
+export function textoPick(p, num = null) {
+  return `🌬️💶 <b>APUESTA CON DINERO · MÉTODO VIENTO NFL</b>${num ? ` · <b>pick nº ${num} de hoy</b>` : ''}\n` +
+    `🏈 <b>NFL · Menos de ${String(p.total).replace('.', ',')} puntos</b>\n${p.visitante} @ ${p.local} · ${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} (hora España)\n` +
     `Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre).\n` +
     `Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${String(p.total).replace('.', ',')}</b> (o una línea más alta) a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>. Importe <b>${eur(p.importe)}</b>.\n` +
     `🔎 Con el viento PREVISTO (como este aviso), 2022-25: +14,3 % a cuota 1,87 en 162 partidos. Si la línea ya ha bajado más de 3 puntos, déjalo.`;
@@ -70,9 +71,10 @@ async function main() {
   const R = REG ? await import('./registro.mjs') : null;
   for (const p of ps) {
     const pausa = enPausa('NFL_VIENTO');
-    if (R && R.anotar(REG, [pausa ? { ...deNfl(p), papel: true, importe: 0 } : deNfl(p)]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
-    const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p); console.log(t.replace(/<[^>]+>/g, ''));
-    if (process.env.SIN_TELEGRAM !== '1') await enviarTelegram(t);
+    const num = R && !pausa ? R.siguienteNumero(REG) : null, rec = pausa ? { ...deNfl(p), papel: true, importe: 0 } : { ...deNfl(p), ...(num ? { num } : {}) };
+    if (R && R.anotar(REG, [rec]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
+    const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p, num); console.log(t.replace(/<[^>]+>/g, ''));
+    if (process.env.SIN_TELEGRAM !== '1' && await E.enviarTelegram(t) && R) R.marcarMensaje(REG, rec.id, E.ultimoId);
   }
   if (R && ps.length) R.sincronizar(REG, 'Picks NFL (viento)');
 }

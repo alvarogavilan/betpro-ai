@@ -5,17 +5,20 @@ export function credenciales(env = process.env) {
   const chat = ((env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
   return { tok, chat, ok: !!(tok && chat) };
 }
+/** message_id del último mensaje entregado (para responder luego al pick con su resultado). */
+export let ultimoId = null;
 const plano = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-export async function enviarTelegram(texto, { env = process.env, fetchFn = globalThis.fetch, intentos = 3, espera = 2000, log = console.log, html: conHtml = true } = {}) {
+export async function enviarTelegram(texto, { env = process.env, fetchFn = globalThis.fetch, intentos = 3, espera = 2000, log = console.log, html: conHtml = true, responder = null } = {}) {
   const { tok, chat, ok } = credenciales(env);
   if (!ok) { log('Telegram: faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID'); return false; }
   let html = conHtml;
   for (let i = 1; i <= intentos + 1; i++) {
     try {
-      const body = { chat_id: chat, text: html ? texto : plano(texto), disable_web_page_preview: true, ...(html ? { parse_mode: 'HTML' } : {}) };
+      const body = { chat_id: chat, text: html ? texto : plano(texto), disable_web_page_preview: true, ...(html ? { parse_mode: 'HTML' } : {}),
+        ...(Number(responder) > 0 ? { reply_parameters: { message_id: Number(responder), allow_sending_without_reply: true } } : {}) };
       const r = await fetchFn(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (j.ok) { log(`Telegram: enviado${html ? '' : ' (texto plano)'}`); return true; }
+      if (j.ok) { ultimoId = j.result?.message_id ?? null; log(`Telegram: enviado${html ? '' : ' (texto plano)'}`); return true; }
       log(`Telegram: ERROR ${j.error_code || r.status} ${j.description || ''} (intento ${i})`);
       if (j.error_code === 400 && html && /parse|entit|tag/i.test(j.description || '')) { html = false; continue; }   // formato roto → texto plano
       if (j.error_code === 401 || j.error_code === 403 || (j.error_code === 400 && /chat not found/i.test(j.description || ''))) return false;  // token o chat malos: reintentar no sirve

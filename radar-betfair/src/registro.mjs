@@ -60,10 +60,11 @@ const fPick = (dir, r) => path.join(dir, 'picks', diaMadrid(r.enviado), `${segur
 /** Apunta los picks (si ya estaba, no lo toca). Devuelve cuántos nuevos. */
 export function anotar(dir, recs) {
   let n = 0;
-  for (const r of recs) {
-    const f = fPick(dir, r); if (fs.existsSync(f)) continue;
+  for (const r0 of recs) {
+    const f = fPick(dir, r0); if (fs.existsSync(f)) continue;
     // el mismo pick ya enviado otro día (p. ej. un empate que vuelve a salir por la tarde) no se duplica
-    if (leer(dir).some((x) => x.id === r.id)) continue;
+    if (leer(dir).some((x) => x.id === r0.id)) continue;
+    const r = esReal(r0) && r0.num == null ? { ...r0, num: siguienteNumero(dir, new Date(r0.enviado)) } : r0;
     fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(r, null, 1) + '\n'); n++;
   }
   return n;
@@ -77,6 +78,12 @@ export function leer(dir, dias = null) {
   }
   return out;
 }
+/** Pick con dinero (ni papel ni laboratorio): son los únicos que se numeran, se listan y suman en el balance. */
+export const esReal = (r) => !r.papel && r.tipo !== 'directo_lab';
+/** Número que le toca al siguiente pick con dinero de ese día (hora de Madrid). */
+export function siguienteNumero(dir, ahora = new Date()) { const d = diaMadrid(ahora); return 1 + leer(dir, 3).filter((r) => esReal(r) && diaMadrid(r.enviado) === d).length; }
+/** Guarda el message_id de Telegram del aviso, para que el resultado llegue como respuesta a ese mensaje. */
+export function marcarMensaje(dir, id, msg) { if (!msg) return; const r = leer(dir, 5).find((x) => x.id === id); if (r) { r.msg = msg; guardar(r); } }
 export function guardar(r) { const { _f, ...x } = r; fs.writeFileSync(_f, JSON.stringify(x, null, 1) + '\n'); }
 
 // Identidad de git en TODAS las órdenes: sin ella el «pull --rebase» falla en GitHub Actions («Please tell me who you are»)
@@ -93,7 +100,7 @@ export function ligaDe(r) {
 /** Copia compacta del libro para la app (app/libro.json): un objeto por pick, sin los retirados. */
 export function libroApp(recs) {
   return recs.filter((r) => !(r.estado === 'sin_resultado' && /retirad/i.test(r.nota || ''))).map((r) => ({
-    id: r.id, dia: path.basename(path.dirname(r._f || '')) || String(r.enviado || '').slice(0, 10), tipo: r.tipo, partido: r.partido, sel: r.seleccion,
+    id: r.id, ...(r.num ? { num: r.num } : {}), dia: path.basename(path.dirname(r._f || '')) || String(r.enviado || '').slice(0, 10), tipo: r.tipo, partido: r.partido, sel: r.seleccion,
     cuota: r.cuotaTomada || r.cuota, imp: r.importe, estado: r.estado, marcador: r.marcador || '', detalle: r.detalle || '',
     enviado: r.enviado || null, inicio: r.inicio || null, liq: r.liquidado || null,
     ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}), ...(r.papel ? { papel: true } : {}),
