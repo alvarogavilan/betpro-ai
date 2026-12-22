@@ -55,9 +55,10 @@ prev, n = {}, 0
 if os.path.exists(os.path.join(OUT, 'cric_prev.json.gz')):
     prev = json.load(gzip.open(os.path.join(OUT, 'cric_prev.json.gz'), 'rt'))
 # solo partidos emparejados con un evento de Polymarket (cric_ids_poly.json), para no agotar el cupo de Open-Meteo
-IDS = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cric_ids_poly.json'))))
-for r in P:
-    if r['fecha'] < '2024-02-01' or r['id'] not in IDS or prev.get(r['id']):
+ORDEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cric_ids_poly.json')))
+PI = {r['id']: r for r in P}
+for r in [PI[i] for i in ORDEN if i in PI]:
+    if r['fecha'] < '2024-02-01' or prev.get(r['id']):
         continue
     c = r['ciudad'] or r['sede'].split(',')[-1].strip()
     if c not in geo:
@@ -66,7 +67,7 @@ for r in P:
     prev[r['id']] = js(q('https://previous-runs-api.open-meteo.com/v1/forecast', latitude=geo[c][0], longitude=geo[c][1],
                          hourly='precipitation,cloud_cover,' + pv, start_date=str(d0), end_date=str(max(d1, d0)), timezone='UTC'))
     n += 1; time.sleep(0.8)
-    if n % 200 == 0:
+    if n % 50 == 0:
         print(n, 'previsiones', flush=True)
         json.dump(prev, gzip.open(os.path.join(OUT, 'cric_prev.json.gz'), 'wt'))
 json.dump(prev, gzip.open(os.path.join(OUT, 'cric_prev.json.gz'), 'wt'))
