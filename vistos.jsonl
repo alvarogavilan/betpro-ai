@@ -315,3 +315,4 @@
 {"id":"401911317","t":1797975648,"nombre":"Stony Brook Seawolves at Brown Bears","estado":"tarde","min":17.8}
 {"id":"401909736","t":1797975648,"nombre":"Presbyterian Blue Hose at Wake Forest Demon Deacons","estado":"tarde","min":13.8}
 {"id":"401909724","t":1797975648,"nombre":"Binghamton Bearcats at Syracuse Orange","estado":"tarde","min":17.5}
+{"id":"401917587","t":1797977148,"nombre":"Portland Pilots at Long Beach State Beach","refs":["Tony Padilla","Deldre Carr","Robert Felder"],"nmin":343,"pc_fta":0.3005,"pc_fou":0.525,"min":2.2,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
