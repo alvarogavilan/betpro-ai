@@ -1,50 +1,76 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-22T12:26:41Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
-Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = foto de 3-30 h antes (precio y previsión de esa foto); «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
+Actualizado: 2026-12-22T12:35:03Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
 
 ## Hipótesis
 
-| id | control | señales | n | acierto | ROI | z | CLV | n cierre | ROI cierre | pendientes | sin apuesta | estado |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RU-LLUVIA-VIENTO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| RU-LLUVIA-FUERTE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| RU-LLUVIA-HANDICAP |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| RL-LLUVIA-VIENTO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| RU-CONTROL-INVERSO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| RU-CONTROL-SECO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| FU-VIENTO-LLUVIA-U25 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
-| FU-VIENTO-FUERTE-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-VIENTO-EMPATE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-VIENTO-HANDICAP |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-FRIO-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-CALOR-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-NIEVE-U25 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-LLUVIA-1P-U15 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
-| FU-CONTROL-INVERSO | sí | 1 | 0 | — | — | — | — | 0 | — | 1 |  | control |
-| FU-CONTROL-CALMA | sí | 10 | 0 | — | — | — | — | 0 | — | 10 |  | control |
-| NCAAF-VIENTO10 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| NCAAF-VIENTO15 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| NFL-LLUVIA-NIEVE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| NFL-FRIO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| AF-CONTROL-INVERSO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| TE-VIENTO-MENOS-JUEGOS |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| TE-VIENTO-NO-FAVORITO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| TE-CALOR-MAS-JUEGOS |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| TE-CONTROL-INVERSO | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| BE-VIENTO-CALOR |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| BE-FRIO |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| HO-AIRE-LIBRE |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| id | foto | control | señales | n | acierto | ROI | z | CLV | n cierre | ROI cierre | pendientes | sin apuesta | estado |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RU-LLUVIA-VIENTO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| RU-LLUVIA-FUERTE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| RU-LLUVIA-HANDICAP | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| RL-LLUVIA-VIENTO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| RU-CONTROL-INVERSO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| RU-CONTROL-SECO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| FU-VIENTO-LLUVIA-U25 | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
+| FU-VIENTO-FUERTE-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-VIENTO-EMPATE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-VIENTO-HANDICAP | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-FRIO-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-CALOR-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-NIEVE-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| FU-LLUVIA-1P-U15 | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
+| FU-CONTROL-INVERSO | T24/T6 | sí | 1 | 0 | — | — | — | — | 0 | — | 1 |  | control |
+| FU-CONTROL-CALMA | T24/T6 | sí | 10 | 0 | — | — | — | — | 0 | — | 10 |  | control |
+| NCAAF-VIENTO10 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| NCAAF-VIENTO15 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| NFL-LLUVIA-NIEVE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| NFL-FRIO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| AF-CONTROL-INVERSO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| TE-VIENTO-MENOS-JUEGOS | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| TE-VIENTO-NO-FAVORITO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| TE-CALOR-MAS-JUEGOS | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| TE-CONTROL-INVERSO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| BE-VIENTO-CALOR | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| BE-FRIO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| HO-AIRE-LIBRE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-RU-LLUVIA-VIENTO | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT48-RU-LLUVIA-VIENTO | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-FU-VIENTO-LLUVIA-U25 | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT48-FU-VIENTO-LLUVIA-U25 | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-NFL-VIENTO12 | T72 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
+| ANT48-NFL-VIENTO12 | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-NCAAF-VIENTO12 | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT48-TE-VIENTO | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-BE-CALOR | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-FU-CONTROL-CALMA | T72 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| DIR-FU-VIENTO-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-FU-LLUVIA-EMPIEZA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-FU-AMAINA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-RU-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-AF-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-TE-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| DIR-FU-CONTROL-ESTABLE | directo | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
+| CA-LLUVIA-PREVIA-FAVORITO | temprana |  | 14 | 0 | — | — | — | — | 0 | — | 12 | sin mercado 2 | en curso |
+| CA-LLUVIA-PREVIA-SEGUNDO | temprana |  | 14 | 0 | — | — | — | — | 0 | — | 12 | sin mercado 2 | en curso |
+| CA-LLUVIA-PENDIENTE-FAVORITO | temprana |  | 9 | 0 | — | — | — | — | 0 | — | 8 | sin mercado 1 | en curso |
+| CA-LLUVIA-PENDIENTE-SEGUNDO | temprana |  | 9 | 0 | — | — | — | — | 0 | — | 8 | sin mercado 1 | en curso |
+| CA-VIENTO-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| CA-CONTROL-SECO-FAVORITO | temprana | sí | 2 | 0 | — | — | — | — | 0 | — | 2 |  | control |
+| GA-LLUVIA-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| GA-CONTROL-SECO-FAVORITO | temprana | sí | 1 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 1 | control |
 
 ## Eventos registrados por día de inicio
 
 | día | total | con precio | con previsión | por deporte |
 |---|---|---|---|---|
-| 2026-12-22 | 134 | 132 | 24 | basketball 73, football 30, ice_hockey 26, tennis 3, american_football 2 |
-| 2026-12-23 | 142 | 135 | 17 | basketball 84, football 29, ice_hockey 26, american_football 3 |
-| 2026-12-24 | 5 | 4 | 2 | football 2, american_football 2, basketball 1 |
+| 2026-12-22 | 214 | 185 | 94 | basketball 73, greyhound_racing_race 43, horse_racing_race 37, football 30, ice_hockey 26, tennis 3, american_football 2 |
+| 2026-12-23 | 182 | 173 | 56 | basketball 84, horse_racing_race 39, football 30, ice_hockey 26, american_football 3 |
+| 2026-12-24 | 9 | 8 | 6 | football 5, american_football 3, basketball 1 |
+| 2026-12-25 | 5 | 5 | 3 | american_football 3, basketball 2 |
 
 Eventos con resultado liquidado: 0.
 
@@ -78,3 +104,28 @@ Eventos con resultado liquidado: 0.
 - **BE-VIENTO-CALOR** (2026-12-22; baseball_match; aire libre): si {"todas": [["temp_c", ">=", 30]]} → total_principal / mas. Calor ≥30 °C: la bola vuela más (+0,05 carreras/°C en KBO/NPB). Temporada desde marzo.
 - **BE-FRIO** (2026-12-22; baseball_match; aire libre): si {"todas": [["temp_c", "<", 10]]} → total_principal / menos. Frío <10 °C: bola muerta, −0,8 a −1,5 carreras en KBO/NPB.
 - **HO-AIRE-LIBRE** (2026-12-22; ice_hockey_match; aire libre): si {"todas": [["temp_c", "<", 40]]} → total_principal / menos. Partidos de hockey al aire libre (Winter Classic, Stadium Series): hielo peor y viento → menos goles. n muy pequeño.
+- **ANT72-RU-LLUVIA-VIENTO** (2026-12-22; rugby_union_match, rugby_league_match; aire libre): si {"alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]]} → total_principal / menos. Previsión de mal tiempo a −72 h → «Menos» ya, antes de que la línea baje (CLV frente a −1 h).
+- **ANT48-RU-LLUVIA-VIENTO** (2026-12-22; rugby_union_match, rugby_league_match; aire libre): si {"alguna": [["lluvia_mm", ">=", 1], ["viento_mph", ">=", 20]]} → total_principal / menos. Igual a −48 h.
+- **ANT72-FU-VIENTO-LLUVIA-U25** (2026-12-22; football_match; aire libre): si {"alguna": [["viento_kmh", ">=", 28], ["lluvia_mm", ">=", 4]]} → total:2.5 / menos. Fútbol: viento/lluvia fuerte previstos a −72 h → «Menos 2,5» temprano.
+- **ANT48-FU-VIENTO-LLUVIA-U25** (2026-12-22; football_match; aire libre): si {"alguna": [["viento_kmh", ">=", 28], ["lluvia_mm", ">=", 4]]} → total:2.5 / menos. Igual a −48 h.
+- **ANT72-NFL-VIENTO12** (2026-12-22; american_football_match; nfl; aire libre): si {"todas": [["viento_mph", ">=", 12]]} → total_principal / menos. NFL: previsión ≥12 mph a −72 h → «Menos» al precio temprano (la línea cae 1-2 pts hasta el cierre). Solo papel: la regla con dinero sigue siendo la de siempre.
+- **ANT48-NFL-VIENTO12** (2026-12-22; american_football_match; nfl; aire libre): si {"todas": [["viento_mph", ">=", 12]]} → total_principal / menos. Igual a −48 h.
+- **ANT72-NCAAF-VIENTO12** (2026-12-22; american_football_match; ncaa; aire libre): si {"todas": [["viento_mph", ">=", 12]]} → total_principal / menos. Universitario: previsión ≥12 mph a −72 h.
+- **ANT48-TE-VIENTO** (2026-12-22; tennis_match; aire libre): si {"todas": [["viento_kmh", ">=", 25]]} → total_principal / menos. Tenis: viento ≥25 km/h previsto a −48 h → «Menos» de juegos.
+- **ANT72-BE-CALOR** (2026-12-22; baseball_match; aire libre): si {"todas": [["temp_c", ">=", 30]]} → total_principal / mas. Béisbol: calor previsto a −72 h → «Más».
+- **ANT72-FU-CONTROL-CALMA** (2026-12-22; football_match; aire libre): si {"todas": [["viento_kmh", "<", 10], ["lluvia_mm", "<", 0.1]]} → total:2.5 / menos. CONTROL placebo a −72 h con tiempo bueno.
+- **DIR-FU-VIENTO-ARRECIA** (2026-12-22; football_match; aire libre): si {"todas": [["d_viento_kmh", ">=", 10], ["viento_actual_kmh", ">=", 25], ["min", ">=", 5], ["min", "<=", 70]]} → total_principal / menos. En juego: el viento observado supera en ≥10 km/h al previsto antes del partido → «Menos» del total en directo (línea más equilibrada).
+- **DIR-FU-LLUVIA-EMPIEZA** (2026-12-22; football_match; aire libre): si {"todas": [["lluvia_actual_mm", ">=", 1], ["lluvia_pre_mm", "<", 0.5], ["min", ">=", 5], ["min", "<=", 70]]} → total_principal / menos. Empieza a llover sin estar previsto → «Menos» en directo.
+- **DIR-FU-AMAINA** (2026-12-22; football_match; aire libre): si {"todas": [["viento_pre_kmh", ">=", 28], ["d_viento_kmh", "<=", -10], ["min", ">=", 5], ["min", "<=", 70]]} → total_principal / mas. Se esperaba temporal y amaina → «Más» en directo (el mercado sigue pensando en el viento).
+- **DIR-RU-ARRECIA** (2026-12-22; rugby_union_match, rugby_league_match; aire libre): si {"alguna": [["d_viento_kmh", ">=", 12], ["lluvia_actual_mm", ">=", 1.5]], "todas": [["min", ">=", 5], ["min", "<=", 60]]} → total_principal / menos. Rugby en juego: arrecia el viento o empieza a llover fuerte → «Menos».
+- **DIR-AF-ARRECIA** (2026-12-22; american_football_match; aire libre): si {"todas": [["d_viento_kmh", ">=", 12], ["viento_actual_kmh", ">=", 24], ["min", ">=", 10], ["min", "<=", 150]]} → total_principal / menos. NFL/NCAAF en juego: el viento observado supera al previsto → «Menos».
+- **DIR-TE-ARRECIA** (2026-12-22; tennis_match; aire libre): si {"todas": [["d_viento_kmh", ">=", 12], ["viento_actual_kmh", ">=", 25]]} → total_principal / menos. Tenis en juego: arrecia el viento → «Menos» de juegos.
+- **DIR-FU-CONTROL-ESTABLE** (2026-12-22; football_match; aire libre): si {"todas": [["d_viento_kmh", ">", -3], ["d_viento_kmh", "<", 3], ["lluvia_actual_mm", "<", 0.1], ["min", ">=", 20], ["min", "<=", 30]]} → total_principal / menos. CONTROL placebo en directo: tiempo igual al previsto, «Menos» en el min 20-30.
+- **CA-LLUVIA-PREVIA-FAVORITO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["lluvia_previa_72h", ">=", 15]]} → ganador:favorito / favorito. Terreno blando/pesado (≥15 mm en las 72 h previas): la clase y la resistencia pesan más → favorito al precio temprano.
+- **CA-LLUVIA-PREVIA-SEGUNDO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["lluvia_previa_72h", ">=", 15]]} → ganador:segundo / segundo. Mismo terreno, segundo favorito (para ver si el blando reparte o concentra).
+- **CA-LLUVIA-PENDIENTE-FAVORITO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["lluvia_pendiente_mm", ">=", 8]]} → ganador:favorito / favorito. Lluvia fuerte AÚN por caer entre la foto temprana y la salida: el precio temprano no sabe que el terreno cambiará → se mide sobre todo el CLV del favorito.
+- **CA-LLUVIA-PENDIENTE-SEGUNDO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["lluvia_pendiente_mm", ">=", 8]]} → ganador:segundo / segundo. Igual con el segundo favorito.
+- **CA-VIENTO-FAVORITO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["viento_kmh", ">=", 35]]} → ganador:favorito / favorito. Viento fuerte en la carrera: carreras más tácticas.
+- **CA-CONTROL-SECO-FAVORITO** (2026-12-22; horse_racing_race; aire libre): si {"todas": [["lluvia_previa_72h", "<", 1], ["lluvia_pendiente_mm", "<", 0.5]]} → ganador:favorito / favorito. CONTROL: favorito con terreno seco. Debe quedarse en el margen.
+- **GA-LLUVIA-FAVORITO** (2026-12-22; greyhound_racing_race; aire libre): si {"todas": [["lluvia_mm", ">=", 1]]} → ganador:favorito / favorito. Galgos con lluvia en la carrera (arena mojada y más rápida): favorito.
+- **GA-CONTROL-SECO-FAVORITO** (2026-12-22; greyhound_racing_race; aire libre): si {"todas": [["lluvia_mm", "<", 0.1], ["lluvia_previa_24h", "<", 0.5]]} → ganador:favorito / favorito. CONTROL galgos en seco.

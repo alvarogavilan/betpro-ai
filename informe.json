@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T12:26:41Z",
+ "t": "2026-12-22T12:35:03Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -11,34 +11,44 @@
    "american_football_match": 2,
    "tennis_match": 3,
    "basketball_match": 73,
-   "ice_hockey_match": 26
+   "ice_hockey_match": 26,
+   "horse_racing_race": 37,
+   "greyhound_racing_race": 43
   },
   "2026-12-23": {
-   "football_match": 29,
+   "football_match": 30,
    "american_football_match": 3,
    "basketball_match": 84,
-   "ice_hockey_match": 26
+   "ice_hockey_match": 26,
+   "horse_racing_race": 39
   },
   "2026-12-24": {
-   "football_match": 2,
-   "american_football_match": 2,
+   "football_match": 5,
+   "american_football_match": 3,
    "basketball_match": 1
+  },
+  "2026-12-25": {
+   "american_football_match": 3,
+   "basketball_match": 2
   }
  },
  "con_prevision_por_dia": {
-  "2026-12-22": 24,
-  "2026-12-23": 17,
-  "2026-12-24": 2
+  "2026-12-22": 94,
+  "2026-12-23": 56,
+  "2026-12-24": 6,
+  "2026-12-25": 3
  },
  "con_precio_por_dia": {
-  "2026-12-22": 132,
-  "2026-12-23": 135,
-  "2026-12-24": 4
+  "2026-12-22": 185,
+  "2026-12-23": 173,
+  "2026-12-24": 8,
+  "2026-12-25": 5
  },
  "eventos_con_resultado": 0,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "rugby_union_match"
@@ -62,6 +72,7 @@
   },
   {
    "id": "RU-LLUVIA-FUERTE",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "rugby_union_match"
@@ -85,6 +96,7 @@
   },
   {
    "id": "RU-LLUVIA-HANDICAP",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "rugby_union_match"
@@ -108,6 +120,7 @@
   },
   {
    "id": "RL-LLUVIA-VIENTO",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "rugby_league_match"
@@ -131,6 +144,7 @@
   },
   {
    "id": "RU-CONTROL-INVERSO",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "rugby_union_match",
@@ -155,6 +169,7 @@
   },
   {
    "id": "RU-CONTROL-SECO",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "rugby_union_match",
@@ -179,6 +194,7 @@
   },
   {
    "id": "FU-VIENTO-LLUVIA-U25",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -202,6 +218,7 @@
   },
   {
    "id": "FU-VIENTO-FUERTE-U25",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -225,6 +242,7 @@
   },
   {
    "id": "FU-VIENTO-EMPATE",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -248,6 +266,7 @@
   },
   {
    "id": "FU-VIENTO-HANDICAP",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -271,6 +290,7 @@
   },
   {
    "id": "FU-FRIO-U25",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -294,6 +314,7 @@
   },
   {
    "id": "FU-CALOR-U25",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -317,6 +338,7 @@
   },
   {
    "id": "FU-NIEVE-U25",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -340,6 +362,7 @@
   },
   {
    "id": "FU-LLUVIA-1P-U15",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "football_match"
@@ -363,6 +386,7 @@
   },
   {
    "id": "FU-CONTROL-INVERSO",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "football_match"
@@ -386,6 +410,7 @@
   },
   {
    "id": "FU-CONTROL-CALMA",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "football_match"
@@ -409,6 +434,7 @@
   },
   {
    "id": "NCAAF-VIENTO10",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "american_football_match"
@@ -432,6 +458,7 @@
   },
   {
    "id": "NCAAF-VIENTO15",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "american_football_match"
@@ -455,6 +482,7 @@
   },
   {
    "id": "NFL-LLUVIA-NIEVE",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "american_football_match"
@@ -478,6 +506,7 @@
   },
   {
    "id": "NFL-FRIO",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "american_football_match"
@@ -501,6 +530,7 @@
   },
   {
    "id": "AF-CONTROL-INVERSO",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "american_football_match"
@@ -524,6 +554,7 @@
   },
   {
    "id": "TE-VIENTO-MENOS-JUEGOS",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "tennis_match"
@@ -547,6 +578,7 @@
   },
   {
    "id": "TE-VIENTO-NO-FAVORITO",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "tennis_match"
@@ -570,6 +602,7 @@
   },
   {
    "id": "TE-CALOR-MAS-JUEGOS",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "tennis_match"
@@ -593,6 +626,7 @@
   },
   {
    "id": "TE-CONTROL-INVERSO",
+   "foto": "T24/T6",
    "control": true,
    "deportes": [
     "tennis_match"
@@ -616,6 +650,7 @@
   },
   {
    "id": "BE-VIENTO-CALOR",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "baseball_match"
@@ -639,6 +674,7 @@
   },
   {
    "id": "BE-FRIO",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "baseball_match"
@@ -662,6 +698,7 @@
   },
   {
    "id": "HO-AIRE-LIBRE",
+   "foto": "T24/T6",
    "control": false,
    "deportes": [
     "ice_hockey_match"
@@ -671,6 +708,619 @@
    "senales": 0,
    "pendientes": 0,
    "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-RU-LLUVIA-VIENTO",
+   "foto": "T72",
+   "control": false,
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT48-RU-LLUVIA-VIENTO",
+   "foto": "T48",
+   "control": false,
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-FU-VIENTO-LLUVIA-U25",
+   "foto": "T72",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT48-FU-VIENTO-LLUVIA-U25",
+   "foto": "T48",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-NFL-VIENTO12",
+   "foto": "T72",
+   "control": false,
+   "deportes": [
+    "american_football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 1,
+   "pendientes": 1,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT48-NFL-VIENTO12",
+   "foto": "T48",
+   "control": false,
+   "deportes": [
+    "american_football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-NCAAF-VIENTO12",
+   "foto": "T72",
+   "control": false,
+   "deportes": [
+    "american_football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT48-TE-VIENTO",
+   "foto": "T48",
+   "control": false,
+   "deportes": [
+    "tennis_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-BE-CALOR",
+   "foto": "T72",
+   "control": false,
+   "deportes": [
+    "baseball_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "mas",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "ANT72-FU-CONTROL-CALMA",
+   "foto": "T72",
+   "control": true,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total:2.5",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-FU-VIENTO-ARRECIA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-FU-LLUVIA-EMPIEZA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-FU-AMAINA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "mas",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-RU-ARRECIA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "rugby_union_match",
+    "rugby_league_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-AF-ARRECIA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "american_football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-TE-ARRECIA",
+   "foto": "directo",
+   "control": false,
+   "deportes": [
+    "tennis_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "DIR-FU-CONTROL-ESTABLE",
+   "foto": "directo",
+   "control": true,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-LLUVIA-PREVIA-FAVORITO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 14,
+   "pendientes": 12,
+   "sin_apuesta": {
+    "sin mercado": 2
+   },
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-LLUVIA-PREVIA-SEGUNDO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:segundo",
+   "lado": "segundo",
+   "senales": 14,
+   "pendientes": 12,
+   "sin_apuesta": {
+    "sin mercado": 2
+   },
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-LLUVIA-PENDIENTE-FAVORITO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 9,
+   "pendientes": 8,
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-LLUVIA-PENDIENTE-SEGUNDO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:segundo",
+   "lado": "segundo",
+   "senales": 9,
+   "pendientes": 8,
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-VIENTO-FAVORITO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "CA-CONTROL-SECO-FAVORITO",
+   "foto": "temprana",
+   "control": true,
+   "deportes": [
+    "horse_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 2,
+   "pendientes": 2,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "GA-LLUVIA-FAVORITO",
+   "foto": "temprana",
+   "control": false,
+   "deportes": [
+    "greyhound_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "GA-CONTROL-SECO-FAVORITO",
+   "foto": "temprana",
+   "control": true,
+   "deportes": [
+    "greyhound_racing_race"
+   ],
+   "mercado": "ganador:favorito",
+   "lado": "favorito",
+   "senales": 1,
+   "pendientes": 0,
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
    "anticipada": {
     "n": 0,
     "clv": null,
