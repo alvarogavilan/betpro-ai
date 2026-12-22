@@ -23,6 +23,8 @@ Familias pre-registradas (lo NO probado antes en el repositorio):
  P  jugador antes del partido: sesgo Más/Menos por estadística, línea y precio; compañero de una estrella ausente (parte oficial con hora);
     vuelta de lesión; riesgo de paliza; veteranos en back-to-back; rival; proyección simple contra el precio.
  L  noticias de lesión: compra a los N minutos de publicarse el parte.
+ M  (añadida el 22/12 antes de mirarla) ser el CREADOR del precio en Polymarket: orden límite 1 céntimo mejor que la que se llevó una compra real
+    de tomador (nosotros compramos el otro lado a 1−p+0,01, sin comisión). Una por mercado e instante fijado de antemano.
  Q  1.ª parte, cuartos, 2.ª parte y total por equipo: sesgos y coherencia con el total del partido."""
 import math
 import numpy as np, pandas as pd

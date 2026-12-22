@@ -162,3 +162,30 @@ partidos 24841 con línea 24731 cortes 2017-02-24 2022-02-06
    sede neutral: favorito → en contra                                   +nan% n    9 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
 
 === C · líneas de cierre NBA 2007-26: 9 familias, 143 variantes (113 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~2.9) · aprueban 0 (azar ~0.14 sin corregir)
+
+Copa NBA: grupos 240 eliminatoria 28
+
+[Copa]
+   grupos → Más                                                         +0.1% n  120 z+0.01 |  -20.5% n   60 z-1.67 | ciego no mirado
+   grupos → Menos                                                       -9.5% n  120 z-1.09 |  +11.4% n   60 z+0.93 | ciego no mirado
+   grupos: favorito → a favor                                           -9.3% n  120 z-1.07 |   -1.4% n   60 z-0.11 | ciego no mirado
+   grupos: favorito → en contra                                         +0.2% n  120 z+0.03 |   -7.7% n   60 z-0.62 | ciego no mirado
+   grupos: local → a favor                                              +3.4% n  120 z+0.39 |  -14.1% n   60 z-1.14 | ciego no mirado
+   grupos, hándicap ≥8 → Más                                           -10.0% n   34 z-0.60 |   +9.1% n   21 z+0.43 | ciego no mirado
+   grupos, hándicap ≥8 → Menos                                          +1.2% n   34 z+0.07 |  -18.2% n   21 z-0.86 | ciego no mirado
+   grupos, hándicap ≥8: favorito → a favor                              +1.1% n   34 z+0.06 |   -0.0% n   21 z-0.00 | ciego no mirado
+   grupos, hándicap ≥8: favorito → en contra                           -10.2% n   34 z-0.61 |   -9.1% n   21 z-0.43 | ciego no mirado
+   grupos, hándicap ≥8: local → a favor                                +29.1% n   34 z+1.87 |  -36.4% n   21 z-1.81 | ciego no mirado
+   grupos, nov-dic último partido del equipo → Más                      +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo → Menos                    +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: favorito → a favor        +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: favorito → en contra      +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: local → a favor           +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   eliminatoria → Más                                                   +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria → Menos                                                 +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria: favorito → a favor                                     +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria: favorito → en contra                                   +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   partido siguiente a uno de grupos → Más                              +4.5% n  183 z+0.63 |   -5.7% n   85 z-0.54 | ciego no mirado
+   partido siguiente a uno de grupos → Menos                           -13.6% n  183 z-1.93 |   -3.5% n   85 z-0.33 | ciego no mirado
+
+=== C10 · Copa NBA: 1 familias, 21 variantes (12 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~0.3) · aprueban 0 (azar ~0.02 sin corregir)

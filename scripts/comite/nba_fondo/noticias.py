@@ -72,4 +72,24 @@ for casa, fn in (('k', props_kalshi), ('p', props_poly)):
             R = pd.DataFrame(R, columns='id j c d m n et'.split()).sort_values('d').drop_duplicates(['id', 'j', 'c'])
             for c in ('pts', 'reb', 'ast', 'tpm'):
                 for l, ln in (('m', 'Más'), ('n', 'Menos')): q = R[R.c == c]; B.var(f'L compañeros ({"Kalshi" if casa == "k" else "Polymarket"})', f'{que} ≥20 pts, +{lat} min, {c} de los compañeros → {ln}', q[l], q.id, q.et)
+# ---- total del partido, línea más cercana a 0,5 en ese momento
+k2 = pd.read_parquet(S + '/km.parquet'); k2 = k2[(k2.s == 'TOTAL') & k2.id.isin(E.id) & k2.y.isin([0, 1])]; K2 = Kalshi(S, k2.tid.unique()); k2 = {int(i): d for i, d in k2.groupby('id')}
+p2 = pd.read_parquet(S + '/pmk.parquet'); p2 = p2[(p2.mt == 'totals') & (p2.a == 'Over') & p2.gid.isin(E.id)]; P2 = Poly(S, p2.id.unique()); p2 = {i: d for i, d in p2.groupby('gid')}
+for casa in 'kp':
+    for que in ('baja', 'alta'):
+        for lat in (2, 10):
+            R = []
+            for r in E[(E.que == que) & (E.l_pts >= 20)].drop_duplicates('id').itertuples():
+                d = (k2 if casa == 'k' else p2).get(r.id); t0 = r.s + lat * 60; c = []
+                if d is None: continue
+                for q in d.itertuples():
+                    if casa == 'k':
+                        b, a = K2.cot(q.tid, t0)
+                        if a - b <= .06: c.append((abs((a + b) / 2 - .5), a, 1 - b, q.y))
+                    else:
+                        a, b = P2.compra(q.id, 0, t0, t0 + 1200), P2.compra(q.id, 1, t0, t0 + 1200)
+                        if a == a or b == b: c.append((abs((a if a == a else 1 - b) - .5), a, b, q.ra))
+                if c: x = min(c, key=lambda z: z[0]); R.append((r.id, r.et, ganancia(x[1], x[3], casa), ganancia(x[2], 1 - x[3], casa)))
+            R = pd.DataFrame(R, columns='id et m n'.split())
+            for l, ln in (('m', 'Más'), ('n', 'Menos')): B.var(f'L total ({"Kalshi" if casa == "k" else "Polymarket"})', f'{que} ≥20 pts, +{lat} min → {ln}', R[l], R.id, R.et)
 B.resumen()

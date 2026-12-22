@@ -1,4 +1,4 @@
-"""Bloque C: líneas de cierre NBA 2007-26 (tabla de nba_estructural/base_nba.py). Uso: python3 cierre.py <base.parquet>"""
+"""Bloque C: líneas de cierre NBA 2007-26 (tabla de nba_estructural/base_nba.py). Uso: python3 cierre.py <base.parquet> <g.parquet>"""
 import sys
 import numpy as np, pandas as pd
 from comun import Bloque
@@ -114,4 +114,17 @@ for u in (228, 235): tot(F, f'hándicap ≥10 y total ≥{u}', (a >= 10) & (lin 
 tot(F, 'hándicap ≤3 y total en el 20 % bajo del mes', (a <= 3) & (lin <= D.groupby(D.fecha.dt.to_period('M')).to_c.transform(lambda s: s.quantile(.2)).values))
 F = 'C9 Sede neutral e internacional'; neu = D.neutral.values & reg
 tot(F, 'sede neutral', neu); lado(F, 'sede neutral: favorito', neu & fav, neu & (sp > 0))
+B.resumen()
+
+# ---------- Copa NBA (solo desde 2023): fases por temporada 2023-25 / 2025-26 / 2026-27, fijadas antes de mirar
+g = pd.read_parquet(sys.argv[2]); no = g.drop_duplicates('id').set_index('id').notas; D['nota'] = D.id.astype(int).map(no).fillna(''); et = np.where(D.temp <= 2024, 0, np.where(D.temp == 2025, 1, 2)); et = np.where(D.temp >= 2023, et, 0)
+cup = D.nota.str.contains('Cup|In-Season').values & (D.temp >= 2023).values; gr = cup & D.nota.str.contains('Group').values; ko = cup & ~gr; print('\nCopa NBA: grupos', gr.sum(), 'eliminatoria', ko.sum())
+B = Bloque('C10 · Copa NBA', 20)
+for n, m_ in (('grupos', gr), ('grupos, hándicap ≥8', gr & (np.abs(sp) >= 8)), ('grupos, nov-dic último partido del equipo', gr & (D.fecha.dt.month == 12).values)): tot('Copa', n, m_); lado('Copa', n + ': favorito', m_ & (sp < 0), m_ & (sp > 0)); lado('Copa', n + ': local', m_, np.zeros(len(D), bool), False)
+tot('Copa', 'eliminatoria', ko); lado('Copa', 'eliminatoria: favorito', ko & (sp < 0), ko & (sp > 0))
+sig = np.zeros(len(D), bool); f_ = D.fecha
+for i in np.flatnonzero(gr):
+    for e in (D.hid[i], D.aid[i]):
+        j = np.flatnonzero(((D.hid == e) | (D.aid == e)).values & (f_ > f_[i]).values)[:1]; sig[j] = True
+tot('Copa', 'partido siguiente a uno de grupos', sig)
 B.resumen()

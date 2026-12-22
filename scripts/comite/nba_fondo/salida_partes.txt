@@ -1,0 +1,268 @@
+et                  0    1    2
+casa tp                        
+k    1H hándicap    0    0  418
+     1H total       0    0  418
+     equipo         0    0  418
+     hándicap       0    0  418
+     total          0    0  418
+p    1H ganador   494  333  205
+     1H hándicap  471  321  269
+     1H total     576  328  342
+     1Q total       0    0  266
+     equipo         0    0  194
+     hándicap     833  377  423
+     total        878  377  423
+
+[Q1 total por equipo (Kalshi)]
+   todos → Más                                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → Menos                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo local → Más                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo local → Menos                                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   visitante → Más                                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   visitante → Menos                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   favorito ≥7 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   favorito ≥7 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   no favorito ≥7 → Más                                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   no favorito ≥7 → Menos                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total del partido ≥240 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total del partido ≥240 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por debajo de (total∓hándicap)/2 → Más                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por debajo de (total∓hándicap)/2 → Menos                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por encima → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por encima → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por debajo de (total∓hándicap)/2 → Más                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por debajo de (total∓hándicap)/2 → Menos                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por encima → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por encima → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q2 1H total (Kalshi)]
+   todos → Más                                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → Menos                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.500 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.500 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.512 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.512 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q2 1Q total (Kalshi)]
+   todos → Más                                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → Menos                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.250 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.250 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.256 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.256 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q3 1H hándicap (Kalshi)]
+   todos → favorito                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → no favorito                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → local                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → visitante                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → favorito                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → no favorito                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → local                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → visitante                                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → favorito                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → no favorito                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → local                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → visitante                                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q3 1H ganador (Kalshi)]
+   todos → favorito                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → no favorito                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → local                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → visitante                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → favorito                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → no favorito                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → local                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → visitante                                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → favorito                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → no favorito                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → local                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤4 → visitante                                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q4 líneas alternativas (Kalshi)]
+   total, precio 0.05-0.2 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.2-0.35 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.65-0.8 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.8-0.95 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.05-0.2 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.2-0.35 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.65-0.8 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.8-0.95 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.05-0.2 → equipo a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.2-0.35 → equipo a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.65-0.8 → equipo a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.8-0.95 → equipo a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.05-0.2 → contra a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.2-0.35 → contra a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.65-0.8 → contra a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.8-0.95 → contra a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.05-0.2 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.2-0.35 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.65-0.8 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.8-0.95 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.05-0.2 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.2-0.35 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.65-0.8 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.8-0.95 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.05-0.2 → Más                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.2-0.35 → Más                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.65-0.8 → Más                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.8-0.95 → Más                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.05-0.2 → Menos                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.2-0.35 → Menos                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.65-0.8 → Menos                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.8-0.95 → Menos                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.05-0.2 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.2-0.35 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.65-0.8 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.8-0.95 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.05-0.2 → contra a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.2-0.35 → contra a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.65-0.8 → contra a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.8-0.95 → contra a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q1 total por equipo (Polymarket)]
+   todos → Más                                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → Menos                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo local → Más                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo local → Menos                                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   visitante → Más                                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   visitante → Menos                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   favorito ≥7 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   favorito ≥7 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   no favorito ≥7 → Más                                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   no favorito ≥7 → Menos                                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total del partido ≥240 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total del partido ≥240 → Menos                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por debajo de (total∓hándicap)/2 → Más                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por debajo de (total∓hándicap)/2 → Menos                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por encima → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥1 por encima → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por debajo de (total∓hándicap)/2 → Más                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por debajo de (total∓hándicap)/2 → Menos                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por encima → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea ≥2 por encima → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q2 1H total (Polymarket)]
+   todos → Más                                                         -11.6% n  449 z-2.67 |   -8.8% n  275 z-1.58 | ciego no mirado
+   todos → Menos                                                        -9.4% n  317 z-1.78 |   -4.5% n  223 z-0.71 | ciego no mirado
+   hándicap ≥8 → Más                                                    -5.0% n  146 z-0.65 |  -11.5% n  119 z-1.35 | ciego no mirado
+   hándicap ≥8 → Menos                                                 -24.6% n  106 z-2.69 |   +4.3% n  100 z+0.45 | ciego no mirado
+   hándicap ≤3 → Más                                                   -17.6% n  111 z-2.02 |  -14.0% n   51 z-1.08 | ciego no mirado
+   hándicap ≤3 → Menos                                                  +2.3% n   78 z+0.22 |   -8.3% n   43 z-0.57 | ciego no mirado
+   total ≥240 → Más                                                     -4.0% n   46 z-0.29 |  -19.8% n   20 z-0.97 | ciego no mirado
+   total ≥240 → Menos                                                  -15.5% n   43 z-1.06 |   +6.5% n   21 z+0.31 | ciego no mirado
+   total ≤222 → Más                                                    +12.1% n   60 z+1.01 |   -8.1% n  113 z-0.92 | ciego no mirado
+   total ≤222 → Menos                                                  -24.7% n   39 z-1.67 |   -5.7% n   92 z-0.58 | ciego no mirado
+   línea/total ≤ 0.500 → Más                                            -1.6% n  206 z-0.26 |  -12.8% n  113 z-1.48 | ciego no mirado
+   línea/total ≤ 0.500 → Menos                                          -7.0% n  100 z-0.73 |   +3.2% n   76 z+0.29 | ciego no mirado
+   línea/total ≥ 0.512 → Más                                           -21.3% n  135 z-2.63 |  -13.6% n  102 z-1.46 | ciego no mirado
+   línea/total ≥ 0.512 → Menos                                          -8.6% n  136 z-1.11 |   +1.6% n   92 z+0.16 | ciego no mirado
+
+[Q2 1Q total (Polymarket)]
+   todos → Más                                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   todos → Menos                                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≥8 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Más                                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap ≤3 → Menos                                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≥240 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Más                                                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total ≤222 → Menos                                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.250 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≤ 0.250 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.256 → Más                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   línea/total ≥ 0.256 → Menos                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[Q3 1H hándicap (Polymarket)]
+   todos → favorito                                                    -14.4% n  365 z-2.98 |  -10.6% n  273 z-1.88 | ciego no mirado
+   todos → no favorito                                                  -5.5% n  239 z-0.91 |  -11.4% n  226 z-1.82 | ciego no mirado
+   todos → local                                                       -25.6% n  276 z-4.67 |   -9.6% n  258 z-1.64 | ciego no mirado
+   todos → visitante                                                    +1.5% n  328 z+0.30 |  -12.4% n  241 z-2.07 | ciego no mirado
+   hándicap ≥8 → favorito                                               -6.0% n  122 z-0.72 |   -1.4% n  126 z-0.18 | ciego no mirado
+   hándicap ≥8 → no favorito                                           -11.9% n   92 z-1.21 |  -19.3% n  111 z-2.18 | ciego no mirado
+   hándicap ≥8 → local                                                 -24.4% n   95 z-2.60 |  -11.6% n  126 z-1.40 | ciego no mirado
+   hándicap ≥8 → visitante                                              +4.1% n  119 z+0.48 |   -7.7% n  111 z-0.88 | ciego no mirado
+   hándicap ≤4 → favorito                                              -10.8% n  101 z-1.16 |  -14.8% n   68 z-1.30 | ciego no mirado
+   hándicap ≤4 → no favorito                                            +0.9% n   75 z+0.08 |   -7.4% n   57 z-0.59 | ciego no mirado
+   hándicap ≤4 → local                                                 -11.0% n   73 z-1.00 |   -1.2% n   60 z-0.10 | ciego no mirado
+   hándicap ≤4 → visitante                                              -2.2% n  103 z-0.24 |  -20.9% n   65 z-1.78 | ciego no mirado
+
+[Q3 1H ganador (Polymarket)]
+   todos → favorito                                                     -9.5% n  219 z-1.73 |  -11.0% n  145 z-1.64 | ciego no mirado
+   todos → no favorito                                                  +5.3% n  219 z+0.72 |   +3.1% n  141 z+0.34 | ciego no mirado
+   todos → local                                                       -12.9% n  198 z-1.93 |  +17.9% n  137 z+2.35 | ciego no mirado
+   todos → visitante                                                    +6.8% n  240 z+1.09 |  -24.1% n  149 z-3.04 | ciego no mirado
+   hándicap ≥8 → favorito                                               +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   hándicap ≥8 → no favorito                                            +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   hándicap ≥8 → local                                                  +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   hándicap ≥8 → visitante                                              +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   hándicap ≤4 → favorito                                              -11.3% n  130 z-1.51 |   -8.6% n   81 z-0.92 | ciego no mirado
+   hándicap ≤4 → no favorito                                            +7.5% n  124 z+0.83 |   -5.3% n   81 z-0.47 | ciego no mirado
+   hándicap ≤4 → local                                                  -9.7% n  118 z-1.12 |  +14.2% n   79 z+1.44 | ciego no mirado
+   hándicap ≤4 → visitante                                              +4.4% n  136 z+0.55 |  -27.1% n   83 z-2.63 | ciego no mirado
+
+[Q4 líneas alternativas (Polymarket)]
+   total, precio 0.05-0.2 → Más                                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total, precio 0.2-0.35 → Más                                         +nan% n   17 z+0.00 |  +56.8% n   24 z+1.55 | ciego no mirado
+   total, precio 0.65-0.8 → Más                                         -8.4% n   73 z-0.89 |   -8.2% n   56 z-0.45 | ciego no mirado
+   total, precio 0.8-0.95 → Más                                         +nan% n   18 z+0.00 |  -17.3% n   30 z-0.83 | ciego no mirado
+   total, precio 0.05-0.2 → Menos                                       +nan% n   12 z+0.00 | +120.1% n   20 z+0.87 | ciego no mirado
+   total, precio 0.2-0.35 → Menos                                      +15.4% n   37 z+0.56 |  +30.8% n   46 z+0.63 | ciego no mirado
+   total, precio 0.65-0.8 → Menos                                      -10.9% n   59 z-1.02 |  -40.0% n   30 z-2.68 | ciego no mirado
+   total, precio 0.8-0.95 → Menos                                       +nan% n    5 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.05-0.2 → equipo a                                 +nan% n    0 z+0.00 |  -92.1% n   72 z-10.43 | ciego no mirado
+   hándicap, precio 0.2-0.35 → equipo a                                 -9.3% n   24 z-0.25 |  -12.8% n  117 z-0.60 | ciego no mirado
+   hándicap, precio 0.65-0.8 → equipo a                                 -7.0% n   21 z-0.40 |   +nan% n   17 z+0.00 | ciego no mirado
+   hándicap, precio 0.8-0.95 → equipo a                                 +nan% n    0 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   hándicap, precio 0.05-0.2 → contra a                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, precio 0.2-0.35 → contra a                                 +nan% n   16 z+0.00 |   +nan% n   16 z+0.00 | ciego no mirado
+   hándicap, precio 0.65-0.8 → contra a                                 +8.3% n   35 z+0.68 |   -3.2% n  106 z-0.38 | ciego no mirado
+   hándicap, precio 0.8-0.95 → contra a                                 +nan% n    5 z+0.00 |   +9.9% n   81 z+4.40 | ciego no mirado
+   equipo, precio 0.05-0.2 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.2-0.35 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.65-0.8 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.8-0.95 → Más                                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.05-0.2 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.2-0.35 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.65-0.8 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo, precio 0.8-0.95 → Menos                                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H total, precio 0.05-0.2 → Más                                      +nan% n    0 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   1H total, precio 0.2-0.35 → Más                                      +nan% n    0 z+0.00 |   +nan% n    4 z+0.00 | ciego no mirado
+   1H total, precio 0.65-0.8 → Más                                      +nan% n    7 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   1H total, precio 0.8-0.95 → Más                                      +nan% n    3 z+0.00 |   +nan% n    3 z+0.00 | ciego no mirado
+   1H total, precio 0.05-0.2 → Menos                                    +nan% n    0 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   1H total, precio 0.2-0.35 → Menos                                    +nan% n    1 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   1H total, precio 0.65-0.8 → Menos                                    +nan% n    1 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   1H total, precio 0.8-0.95 → Menos                                    +nan% n    1 z+0.00 |   +nan% n    4 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.05-0.2 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.2-0.35 → equipo a                              +nan% n    1 z+0.00 |   +nan% n    4 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.65-0.8 → equipo a                              +nan% n    1 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.8-0.95 → equipo a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.05-0.2 → contra a                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.2-0.35 → contra a                              +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.65-0.8 → contra a                              +nan% n    1 z+0.00 |   +nan% n    4 z+0.00 | ciego no mirado
+   1H hándicap, precio 0.8-0.95 → contra a                              +nan% n    2 z+0.00 |   +nan% n    3 z+0.00 | ciego no mirado
+
+=== Q · partes y total por equipo: 12 familias, 228 variantes (36 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~0.9) · aprueban 0 (azar ~0.05 sin corregir)
