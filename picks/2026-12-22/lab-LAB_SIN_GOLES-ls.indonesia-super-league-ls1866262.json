@@ -9,7 +9,7 @@
  "partido": "Malut United – PSS Sleman",
  "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 82)",
  "cuota": 1.59,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.indonesia-super-league",
   "evento": "ls1866262",
@@ -17,5 +17,8 @@
   "minuto": 82,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "3-3",
+ "detalle": "6 goles (línea 3,5)",
+ "liquidado": "2026-12-22T13:13:10.049Z"
 }
