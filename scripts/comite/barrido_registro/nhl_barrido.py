@@ -55,15 +55,30 @@ for f in sorted(glob.glob(os.path.join(HT, 'nhl-odds-*.html'))):
     k = c.index('PuckLine')
     for a, b in S.pares(x):
         if a.VH != 'V' or b.VH != 'H': continue
-        PLx.append(dict(fecha=a.fe, pv=S.num(a.Final), pl=S.num(b.Final), plv=S.num(a.iloc[k]), plv_q=S.num(a.iloc[k + 1]), pll=S.num(b.iloc[k]), pll_q=S.num(b.iloc[k + 1])))
-PLx = pd.DataFrame(PLx).drop_duplicates(['fecha', 'pl', 'pv'], keep=False)
-D = D.merge(PLx, on=['fecha', 'pl', 'pv'], how='left')
+        PLx.append(dict(fecha=a.fe, vis=S.norm(a.Team), loc=S.norm(b.Team), plv=S.num(a.iloc[k]), plv_q=S.num(a.iloc[k + 1]), pll=S.num(b.iloc[k]), pll_q=S.num(b.iloc[k + 1])))
+# OJO: cruzar por equipos, nunca por marcador (descartar marcadores repetidos el mismo día quita sobre todo victorias por 1 gol
+# y fabrica una «ventaja» del favorito −1,5)
+PLx = pd.DataFrame(PLx).drop_duplicates(['fecha', 'vis', 'loc'], keep=False)
+D = D.merge(PLx, on=['fecha', 'vis', 'loc'], how='left')
 # ---- NHL oficial: hora y equipos
 J = pd.DataFrame(json.load(gzip.open(JG, 'rt')))
 J = J[J.gameType.isin([2, 3]) & J.homeScore.notna()].copy()
 J['fecha'] = pd.to_datetime(J.gameDate.str[:10]); J['pl'] = J.homeScore.astype(float); J['pv'] = J.visitingScore.astype(float)
-J = J.drop_duplicates(['fecha', 'pl', 'pv'], keep=False)
-D = D.merge(J[['fecha', 'pl', 'pv', 'id', 'easternStartTime', 'homeTeamId', 'visitingTeamId']], on=['fecha', 'pl', 'pv'], how='left')
+# nombre SBR → id NHL aprendido con los cruces por fecha y marcador que son únicos; luego se cruza por fecha y equipos
+Ju = J.drop_duplicates(['fecha', 'pl', 'pv'], keep=False)
+Du = D.drop_duplicates(['fecha', 'pl', 'pv'], keep=False).merge(Ju[['fecha', 'pl', 'pv', 'homeTeamId', 'visitingTeamId']], on=['fecha', 'pl', 'pv'])
+MAP = {}
+for nom, g in pd.concat([Du[['loc', 'homeTeamId']].set_axis(['n', 'i'], axis=1), Du[['vis', 'visitingTeamId']].set_axis(['n', 'i'], axis=1)]).groupby('n'):
+    MAP[nom] = int(g.i.mode().iloc[0])
+D['homeTeamId'] = D['loc'].map(MAP); D['visitingTeamId'] = D['vis'].map(MAP)
+J = J.drop_duplicates(['fecha', 'homeTeamId', 'visitingTeamId'], keep=False)
+if 'easternStartTime' not in J: J['easternStartTime'] = None
+if 'startTimeUTC' in J:
+    et = pd.to_datetime(J.startTimeUTC, utc=True, errors='coerce').dt.tz_convert('America/New_York').dt.tz_localize(None).astype(str)
+    J['easternStartTime'] = J.easternStartTime.where(J.easternStartTime.notna(), et)
+D = D.merge(J[['fecha', 'homeTeamId', 'visitingTeamId', 'id', 'easternStartTime', 'pl', 'pv']].rename(columns={'pl': 'pl_nhl', 'pv': 'pv_nhl'}),
+            on=['fecha', 'homeTeamId', 'visitingTeamId'], how='left')
+print('marcador SBR = NHL en', round(100 * ((D.pl == D.pl_nhl) & (D.pv == D.pv_nhl))[D.id.notna()].mean(), 1), '% de los cruzados')
 print(f'SBR NHL {len(D)} partidos · cruzados con la NHL {D.id.notna().sum()} · con puck line {D.pll.notna().sum()}')
 D = D[D.id.notna()].copy(); D['id'] = D.id.astype(int)
 # ---- goles de caos por partido y equipo
