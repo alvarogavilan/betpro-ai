@@ -858,3 +858,18 @@ detecta solo cualquier serie de TOTAL de rugby que abra Kalshi (y Smarkets, que 
 aparece, la prueba se hará con ese precio real. Hasta entonces el rugby **no se apuesta**. La regla de dinero sigue siendo
 solo el viento NFL; lo más parecido con precio real automático ya está en papel (Kalshi total NFL con viento previsto ≥10
 mph: +19,5 %, n 72, sin aprobar; y CFL Polymarket/Kalshi desde junio de 2027).
+
+## Laboratorio en papel hacia delante (registro automático desde el 22/12/2026, scripts/comite/laboratorio_futuro/)
+
+Para las ideas que no tienen historial gratis con cuotas (lluvia en rugby, viento/lluvia/frío/calor en fútbol, viento en NCAAF y tenis, etc.)
+se registra hacia delante, solo en papel, cada hora: precio real de Smarkets (ganador/1X2, totales en todas las líneas, hándicap) a −24 h, −6 h y −1 h,
+previsión de Open-Meteo en la sede en la misma foto y el resultado (liquidación de Smarkets y marcador de ESPN). Las hipótesis están en
+`hipotesis.json` con fecha de registro y solo cuentan partidos posteriores. Regla de paso a dinero: n ≥ 60, ROI > 0 y z > 1,65 (CLV positivo de apoyo).
+Ampliado el mismo día: fotos tempranas a −72 h y −48 h (hipótesis «apostar ya con la previsión de mal tiempo», medidas por CLV y ROI al precio temprano),
+directo cada 12 min con el tiempo observado (el viento/lluvia arrecia o amaina frente a lo previsto → «Menos»/«Más» en juego) y carreras de caballos y galgos
+(lluvia de las 72 h previas y lluvia aún por caer → favorito/segundo favorito al precio temprano). No hay datos abiertos y legales de preferencia de terreno por caballo.
+Esta sección se actualiza sola una vez por semana cuando alguna hipótesis llega a n ≥ 60.
+
+<!-- laboratorio-futuro:inicio -->
+En marcha desde el 22/12/2026; todavía sin n suficiente.
+<!-- laboratorio-futuro:fin -->
