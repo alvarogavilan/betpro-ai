@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T14:39:55Z",
+ "t": "2026-12-22T15:40:08Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -10,10 +10,10 @@
    "football_match": 30,
    "american_football_match": 2,
    "tennis_match": 7,
-   "basketball_match": 81,
+   "basketball_match": 83,
    "ice_hockey_match": 26,
-   "horse_racing_race": 40,
-   "greyhound_racing_race": 77
+   "horse_racing_race": 53,
+   "greyhound_racing_race": 97
   },
   "2026-12-23": {
    "football_match": 30,
@@ -34,18 +34,18 @@
   }
  },
  "con_prevision_por_dia": {
-  "2026-12-22": 136,
+  "2026-12-22": 167,
   "2026-12-23": 58,
   "2026-12-24": 6,
   "2026-12-25": 4
  },
  "con_precio_por_dia": {
-  "2026-12-22": 242,
+  "2026-12-22": 273,
   "2026-12-23": 179,
   "2026-12-24": 8,
   "2026-12-25": 8
  },
- "eventos_con_resultado": 0,
+ "eventos_con_resultado": 10,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -1141,8 +1141,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 16,
-   "pendientes": 12,
+   "senales": 20,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin mercado": 4
    },
@@ -1167,8 +1167,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 16,
-   "pendientes": 12,
+   "senales": 20,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin mercado": 4
    },
@@ -1193,8 +1193,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 9,
-   "pendientes": 8,
+   "senales": 13,
+   "pendientes": 12,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -1219,8 +1219,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 9,
-   "pendientes": 8,
+   "senales": 13,
+   "pendientes": 12,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -1269,8 +1269,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 2,
-   "pendientes": 2,
+   "senales": 11,
+   "pendientes": 11,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1317,10 +1317,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 21,
-   "pendientes": 12,
+   "senales": 38,
+   "pendientes": 20,
    "sin_apuesta": {
-    "sin mercado": 9
+    "sin mercado": 18
    },
    "anticipada": {
     "n": 0,
