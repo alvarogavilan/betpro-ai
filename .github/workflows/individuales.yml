@@ -1,0 +1,39 @@
+name: Individuales — datos (UFC, boxeo, golf, dardos, snooker)
+# Descarga datos para scripts/comite/individuales y los guarda en la rama de datos individuales-datos. Solo datos, sin crons.
+on:
+  workflow_dispatch:
+    inputs:
+      etapa:
+        description: 'sondeo | kalshi | poly | espn'
+        default: sondeo
+  push:
+    branches: [claude/individuales]
+    paths: [scripts/comite/individuales/orden.txt]
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    concurrency:
+      group: individuales-${{ github.run_id }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/individuales
+      - name: Descargar y guardar
+        run: |
+          S=scripts/comite/individuales; set -a; . $S/orden.txt; set +a
+          E="${{ inputs.etapa }}"; E="${E:-$ETAPA}"; echo "etapas: $E"
+          mkdir -p d; if git clone -q --depth 1 -b individuales-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} prev 2>/dev/null; then rm -rf prev/.git; cp -r prev/. d/; fi
+          for e in $E; do python3 -I $S/descarga.py $e d 2>&1 | tee d/log_$e.txt || true; done
+          find d -size +95M -print -delete; ls -la d
+          git config --global user.name github-actions; git config --global user.email actions@github.com
+          for i in 1 2 3 4 5; do
+            rm -rf r; git clone -q --depth 1 -b individuales-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} r 2>/dev/null || { mkdir r; git -C r init -q; git -C r checkout -q -b individuales-datos; git -C r remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}; }
+            find d -type f -newer $S/descarga.py -exec cp {} r/ \; ; git -C r add -A; git -C r commit -qm "datos ${{ github.run_id }}" || true
+            git -C r push -q origin individuales-datos && echo subido && break; sleep $((RANDOM % 20 + 5))
+          done
