@@ -45,7 +45,7 @@ jobs:
       - name: Ejecutar
         run: |
           set -o pipefail
-          ( while sleep 900; do ( cd datos && git add log_*.txt sedes.json estaciones.json 2>/dev/null; git commit -qm "futbol-tiempo parcial $(date -u +%H%M)" && git push -q origin HEAD:futbol-tiempo-datos ) || true; done ) &
+          ( while sleep 900; do ( cd datos && git add -A; git commit -qm "futbol-tiempo parcial $(date -u +%H%M)" && git push -q origin HEAD:futbol-tiempo-datos ) || true; done ) &
           if [ "${{ inputs.orden || 'datos' }}" = "papel" ]; then
             python3 -I code/scripts/comite/futbol_tiempo/papel.py datos 2>&1 | tee -a datos/log_papel.txt
           else

@@ -25,4 +25,7 @@ TXT = {
 }
 CIUDAD = {(p, k): v for p, s in TXT.items() for k, v in (x.split(':', 1) for x in s.split(';'))}
 FIJAS = {('France', 'Monaco'): (43.727, 7.416), ('Finland', 'Mariehamn'): (60.10, 19.94), ('Spain', 'Andorra'): (42.51, 1.52),
-         ('Switzerland', 'Vaduz'): (47.14, 9.52), ('Ireland', 'Derry City'): (54.99, -7.33)}
+         ('Switzerland', 'Vaduz'): (47.14, 9.52), ('Ireland', 'Derry City'): (54.99, -7.33),
+         ('Italy', 'Ternana'): (42.56, 12.65), ('Spain', 'Levante'): (39.49, -0.36), ('Spain', 'Villarreal'): (39.94, -0.10),
+         ('Spain', 'Villarreal B'): (39.94, -0.10), ('Norway', 'Stabaek'): (59.89, 10.53), ('Portugal', 'AVS'): (41.36, -8.36),
+         ('Portugal', 'Alverca'): (38.90, -9.04), ('Germany', 'PreuÃ\x9fen MÃ¼nster'): (51.96, 7.63)}
