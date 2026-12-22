@@ -113,11 +113,22 @@ for m in sel:
             if s:
                 pdir = s[0][1] if s[0][4] == lado else 1 - s[0][1]
             break
-    filas.append(dict(tipo=tipo, fecha=T, formato=r.tipo, p2=precio(tr, lado, T - dt.timedelta(hours=2)),
+    filas.append(dict(id=r.id, tipo=tipo, fecha=T, formato=r.tipo, p2=precio(tr, lado, T - dt.timedelta(hours=2)),
                       p72=precio(tr, lado, T - dt.timedelta(hours=72), 24), pdir=pdir, gana=gana, prev1=p1, prev3=p3, obs=obs,
                       res=r.resultado, metodo=r.metodo))
 print('mercados de cricket con partido y operaciones:', collections.Counter(f['tipo'] for f in filas), dict(sin))
 F = pd.DataFrame(filas)
+ct = os.path.join(DC, 'cric_tiempo.csv')
+if os.path.exists(ct):
+    F = F.merge(pd.read_csv(ct, usecols=['id', 'lluvia_d1', 'lluvia_tot']), on='id', how='left')
+    print('\nContraste a posteriori (lluvia OBSERVADA el día, NASA POWER; no es una regla apostable): precio −2 h frente a cobro real')
+    for tipo in ('completo_NO', 'empate_SI', 'ganador'):
+        g = F[(F.tipo == tipo) & F.p2.notna()]
+        col = 'lluvia_tot' if tipo == 'empate_SI' else 'lluvia_d1'
+        g = g.assign(b=pd.cut(g[col], [-1, 0.5, 2, 5, 10, 999], labels=['<0,5', '0,5-2', '2-5', '5-10', '≥10']))
+        t = g.groupby('b', observed=True).agg(n=('gana', 'size'), precio=('p2', 'mean'), cobro=('gana', 'mean'))
+        t['ROI_compra'] = [roi([(coste_poly(p), w) for p, w in zip(x.p2, x.gana)])[1] for _, x in g.groupby('b', observed=True)]
+        print(f' {tipo} ({col}):'); print(t.round(3).to_string())
 F.to_csv(os.path.join(DP, 'cric_mercado.csv'), index=False)
 # calibración: ¿el precio de «No completo» sube con la lluvia prevista?
 cm = F[F.tipo == 'completo_NO']

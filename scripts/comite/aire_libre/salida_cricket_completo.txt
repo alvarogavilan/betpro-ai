@@ -1,0 +1,16 @@
+
+cricket_completed_match: 1416 mercados; cobro medio del lado elegido 0.069
+  p2: n 496 precio medio 0.037 cobro 0.016 · comprar n  496 ROI  -69.7 % z -4.96
+  p24: n 330 precio medio 0.032 cobro 0.018 · comprar n  330 ROI  -69.9 % z -4.89
+  p72: n 107 precio medio 0.064 cobro 0.019 · comprar n  107 ROI  -81.9 % z -6.38
+   p2 tramo 0.01-0.05: ENTRENO n  240 ROI  -46.5 % z -1.65 | ELEGIR n  112 ROI -100.0 % z +0.00 | CIEGO n   66 ROI -100.0 % z +0.00
+   p2 tramo 0.05-0.15: ENTRENO n   29 ROI  -44.7 % z -0.81 | ELEGIR n   22 ROI -100.0 % z +0.00 | CIEGO n    3 ROI -100.0 % z +0.00
+   p2 tramo 0.15-0.6: ENTRENO n   15 ROI  -74.7 % z -4.32 | ELEGIR n    8 ROI  -76.1 % z -3.18 | CIEGO n    1 ROI -100.0 % z +0.00
+   p24 tramo 0.01-0.05: ENTRENO n  170 ROI  -72.9 % z -3.65 | ELEGIR n   60 ROI  -53.4 % z -1.15 | CIEGO n   49 ROI -100.0 % z +0.00
+   p24 tramo 0.05-0.15: ENTRENO n   26 ROI  -69.2 % z -2.25 | ELEGIR n   16 ROI -100.0 % z +0.00 | CIEGO n    2 ROI +675.6 % z +0.87
+   p24 tramo 0.15-0.6: ENTRENO n    7 ROI  -73.2 % z -2.73 | ELEGIR n    0 ROI   +0.0 % z +0.00 | CIEGO n    0 ROI   +0.0 % z +0.00
+
+cricket_match_to_go_till: 237 mercados; cobro medio del lado elegido 0.532
+  p2: n 20 precio medio 0.010 cobro 0.000 · comprar n   20 ROI -100.0 % z +0.00
+  p24: n 15 precio medio 0.023 cobro 0.067 · comprar n   15 ROI  -69.4 % z -2.27
+  p72: n 24 precio medio 0.021 cobro 0.125 · comprar n   24 ROI  +51.7 % z +0.61
