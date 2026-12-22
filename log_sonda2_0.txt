@@ -1,0 +1,104 @@
+[   0.0] 2026-27 114 ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_00AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_15AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_30AM.pdf'] ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_30PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_45PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_00PM.pdf']
+[   0.0] descarga del enlace oficial: 92244
+[   0.0] 2025-26 114 ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_00AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_15AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_30AM.pdf'] ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_30PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_45PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_00PM.pdf']
+[   0.0] descarga del enlace oficial: 92244
+[   0.0] 2024-25 114 ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_00AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_15AM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_12_30AM.pdf'] ['https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_30PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_45PM.pdf', 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_00PM.pdf']
+[   0.0] descarga del enlace oficial: 92244
+[   0.1] == nba injury report 42
+[   0.1]    goncalofgfreitas/nba-injuries 2026-12-22 58 None nba injury report
+[   0.1]    hardy0109/nba-injury-reports 2026-12-22 2128 None None
+[   0.1]    treyirey0/simlab-feed 2026-12-22 1890 None SimLab NBA data feed: scores, box scores, injury reports every 15 min
+[   0.1]    StratNBA/StratNBA.github.io 2026-12-22 40553 None NBA player props με δικό μου μοντέλο συλλογής δεδομένων και δική μου ανάγνωση: injury reports, ρόλοι, rotation
+[   0.1]    hscottv5/baseline-sports 2026-12-22 478 None End-to-end NBA injury data project: a Python ETL pipeline that turns official injury report PDFs (2021-22 to t
+[   0.1]    EZ8EZ/parquet 2026-12-22 27284 MIT Lock or hold, by the numbers: a phone-first companion for one Sleeper lock-in dynasty basketball league. Box s
+[   0.1]    rcorrie325/NBA-Injury-Survival 2026-12-17 99 NOASSERTION Survival analysis of NBA injury absences (2018-19 to now) from the league's official injury reports, with an i
+[   0.1]    CST1110/nba-injury-report-intel 2026-12-14 726 None NBA 官方傷兵報告的情報價值：課堂專題（PRD、CLAUDE.md、Skill、分析網站）
+[   0.1]    larissa9005-code/nba-previsao-temporada-regular 2026-12-02 134 MIT Sistema modular em Python (SDD) para previsão probabilística calibrada da Temporada Regular da NBA — combinand
+[   0.1]    yangzhou-tysportsanalytics/nba-point-in-time-availability-benchmark 2026-11-28 2807 MIT Point-in-time NBA player availability: what the official injury report said before tip-off, kept apart from wh
+[   0.1]    gaspardcheng/fantasy-auction-model 2026-11-24 8013 None Predictive model and auction board for fantasy basketball: box scores + NBA injury-report text (15.071 Project
+[   0.1]    atlhawksfanatic/NBA-injury-reports 2026-11-16 2698 None None
+[   0.1]    danieldelgado25/nba_optimizer 2026-11-11 437 MIT NBA lineup optimizer: PyTorch LSTM fantasy projections, exact position-constrained lineup search, and live inj
+[   0.1]    leventehegedus/nba-injury-report 2026-11-10 0 None None
+[   0.1]    jmcbethIT/prop-evidence-desk 2026-10-23 10 None Local Python/Streamlit dashboard for prop-review research, with NBA injury-report ingestion, original PDF insp
+[   0.1]    AnthonyMirete/nba-analytics-pipeline 2026-10-20 72 None Automated Python pipeline: NBA stats, sportsbook prices and official injury reports → projections, graded dail
+[   0.1]    karllennon/NBA-Outcome-Predictor 2026-10-25 30398 None Predicts NBA game outcomes and point spreads from Elo, official injury reports, rolling form, rest, and travel
+[   0.1]    patrickabenin134-max/NBA-Player-injuries-analysis 2026-10-10 4488 None I analysed how injuries could impact NBA players on their career. You can find my Power BI, my SQL code and my
+[   0.1]    jmedley18/injury-reports 2026-10-10 3554 None Live NFL, MLB, NBA & college football injury reports - phone web app
+[   0.1]    naseemheydari/nba-injury-risk-prediction 2026-09-19 4981 None Machine learning analysis of next-season NBA injury-report risk using player statistics, workload, injury hist
+[   0.1]    vale131102/nba-biometrics-performance-injuries 2026-08-03 1082 None Analyzes NBA player biometrics, on-court performance, and injury patterns using Python, SQL, and Orange Data M
+[   0.1]    Professor-Pete/2024-2025-injury_analysis 2026-08-03 783 None What NBA absences cost each team in 2024-25, why players were actually out, and whether 'Questionable' means t
+[   0.1]    LucasB19/NBA-Injury-Report 2026-07-21 11911 MIT NBA pipeline and dashboard that fetch the latest official injury report, converts the PDF into structured CSV 
+[   0.1]    randyb-fowler/nba-prop-analyzer 2026-06-08 305 MIT Live NBA prop bet analyzer — hit rates, splits, player comparisons & injury reports from real NBA data. FastAP
+[   0.1]    MANNESE18/Four_Factor_NBA 2026-04-30 393 None An AI-native NBA analytics engine that scrapes "Four Factors" data and integrates live odds and injury reports
+[   0.1]    taeshin11/sports-injury-board 2026-04-21 129 None Sports injury reports across NFL, NBA, MLB and NHL with fantasy impact
+[   0.1]    troyelbe/nba_injury_GCP_setup 2026-02-22 9 None A fully automated pipeline for ingesting, storing, and loading NBA injury data into Google Cloud Platform (GCP
+[   0.1]    gehrenberg823/nba-injury-report- 2026-01-20 0 None NBA Injury Reports
+[   0.1]    dhenson02/nba-inj 2026-01-16 351 None Parse and display (and eventually notify about) the NBA injury report
+[   0.1]    mkeenan195/nba-injury-report 2026-01-07 81 AGPL-3.0 Fetch and return structured NBA pre-game injury reports.
+[   0.1]    akng8/nba-injury-scraper 2025-12-27 425255 None Scrapes NBA injury reports from the official NBA CDN
+[   0.1]    cstim240/nba_injuryrating 2025-09-01 303 None Data-driven look at NBA player durability in the 2024–25 season. Combines web-scraped injury reports with play
+[   0.1]    sullivankw/nba-prediction-app 2025-04-10 597 None Leveraging some publicly available player ratings metrics, strength of schedule, and injury reports to predict
+[   0.1]    vishan127/nba-injury-risk-analysis 2025-04-10 1 None Injury Risk Analysis in the NBA using player workload data and historical injury reports. This project uses Ju
+[   0.1]    johngoodhand/nba-injury-report-pdf-to-df 2025-02-17 95 MIT Convert the official NBA injury report from a PDF to a DataFrame.
+[   0.1]    benji267/NBA-Injury-Report-Bot 2024-04-22 24 None None
+[   0.1]    oerdal/nba-injury-report 2023-12-17 213 None scraper and reporting tool for the injury/depth chart status of the nba
+[   0.1]    MehakKambo/nba-injury-report 2023-05-09 64 BSD-3-Clause Get the NBA Injury report texted to your phone number
+[   0.1]    kwkim065/NBA-Injury-Forecast-Performance-Report 2023-04-08 1578 None None
+[   0.1]    inoble/NBCSportsEdge_Injury_Report 2021-10-29 2 None Python 3 code to pull NBA player injury data from NBCSportsEdge.com
+[   0.1] == nba-injury-report 41
+[   0.1]    goncalofgfreitas/nba-injuries 2026-12-22 58 None nba injury report
+[   0.1]    hardy0109/nba-injury-reports 2026-12-22 2128 None None
+[   0.1]    treyirey0/simlab-feed 2026-12-22 1890 None SimLab NBA data feed: scores, box scores, injury reports every 15 min
+[   0.1]    StratNBA/StratNBA.github.io 2026-12-22 40553 None NBA player props με δικό μου μοντέλο συλλογής δεδομένων και δική μου ανάγνωση: injury reports, ρόλοι, rotation
+[   0.1]    hscottv5/baseline-sports 2026-12-22 478 None End-to-end NBA injury data project: a Python ETL pipeline that turns official injury report PDFs (2021-22 to t
+[   0.1]    EZ8EZ/parquet 2026-12-22 27284 MIT Lock or hold, by the numbers: a phone-first companion for one Sleeper lock-in dynasty basketball league. Box s
+[   0.1]    rcorrie325/NBA-Injury-Survival 2026-12-17 99 NOASSERTION Survival analysis of NBA injury absences (2018-19 to now) from the league's official injury reports, with an i
+[   0.1]    CST1110/nba-injury-report-intel 2026-12-14 726 None NBA 官方傷兵報告的情報價值：課堂專題（PRD、CLAUDE.md、Skill、分析網站）
+[   0.1]    larissa9005-code/nba-previsao-temporada-regular 2026-12-02 134 MIT Sistema modular em Python (SDD) para previsão probabilística calibrada da Temporada Regular da NBA — combinand
+[   0.1]    yangzhou-tysportsanalytics/nba-point-in-time-availability-benchmark 2026-11-28 2807 MIT Point-in-time NBA player availability: what the official injury report said before tip-off, kept apart from wh
+[   0.1]    gaspardcheng/fantasy-auction-model 2026-11-24 8013 None Predictive model and auction board for fantasy basketball: box scores + NBA injury-report text (15.071 Project
+[   0.1]    atlhawksfanatic/NBA-injury-reports 2026-11-16 2698 None None
+[   0.1]    danieldelgado25/nba_optimizer 2026-11-11 437 MIT NBA lineup optimizer: PyTorch LSTM fantasy projections, exact position-constrained lineup search, and live inj
+[   0.1]    leventehegedus/nba-injury-report 2026-11-10 0 None None
+[   0.1]    jmcbethIT/prop-evidence-desk 2026-10-23 10 None Local Python/Streamlit dashboard for prop-review research, with NBA injury-report ingestion, original PDF insp
+[   0.1]    AnthonyMirete/nba-analytics-pipeline 2026-10-20 72 None Automated Python pipeline: NBA stats, sportsbook prices and official injury reports → projections, graded dail
+[   0.1]    karllennon/NBA-Outcome-Predictor 2026-10-25 30398 None Predicts NBA game outcomes and point spreads from Elo, official injury reports, rolling form, rest, and travel
+[   0.1]    patrickabenin134-max/NBA-Player-injuries-analysis 2026-10-10 4488 None I analysed how injuries could impact NBA players on their career. You can find my Power BI, my SQL code and my
+[   0.1]    jmedley18/injury-reports 2026-10-10 3554 None Live NFL, MLB, NBA & college football injury reports - phone web app
+[   0.1]    naseemheydari/nba-injury-risk-prediction 2026-09-19 4981 None Machine learning analysis of next-season NBA injury-report risk using player statistics, workload, injury hist
+[   0.1]    vale131102/nba-biometrics-performance-injuries 2026-08-03 1082 None Analyzes NBA player biometrics, on-court performance, and injury patterns using Python, SQL, and Orange Data M
+[   0.1]    Professor-Pete/2024-2025-injury_analysis 2026-08-03 783 None What NBA absences cost each team in 2024-25, why players were actually out, and whether 'Questionable' means t
+[   0.1]    LucasB19/NBA-Injury-Report 2026-07-21 11911 MIT NBA pipeline and dashboard that fetch the latest official injury report, converts the PDF into structured CSV 
+[   0.1]    randyb-fowler/nba-prop-analyzer 2026-06-08 305 MIT Live NBA prop bet analyzer — hit rates, splits, player comparisons & injury reports from real NBA data. FastAP
+[   0.1]    MANNESE18/Four_Factor_NBA 2026-04-30 393 None An AI-native NBA analytics engine that scrapes "Four Factors" data and integrates live odds and injury reports
+[   0.1]    taeshin11/sports-injury-board 2026-04-21 129 None Sports injury reports across NFL, NBA, MLB and NHL with fantasy impact
+[   0.1]    troyelbe/nba_injury_GCP_setup 2026-02-22 9 None A fully automated pipeline for ingesting, storing, and loading NBA injury data into Google Cloud Platform (GCP
+[   0.1]    gehrenberg823/nba-injury-report- 2026-01-20 0 None NBA Injury Reports
+[   0.1]    dhenson02/nba-inj 2026-01-16 351 None Parse and display (and eventually notify about) the NBA injury report
+[   0.1]    mkeenan195/nba-injury-report 2026-01-07 81 AGPL-3.0 Fetch and return structured NBA pre-game injury reports.
+[   0.1]    akng8/nba-injury-scraper 2025-12-27 425255 None Scrapes NBA injury reports from the official NBA CDN
+[   0.1]    cstim240/nba_injuryrating 2025-09-01 303 None Data-driven look at NBA player durability in the 2024–25 season. Combines web-scraped injury reports with play
+[   0.1]    sullivankw/nba-prediction-app 2025-04-10 597 None Leveraging some publicly available player ratings metrics, strength of schedule, and injury reports to predict
+[   0.1]    vishan127/nba-injury-risk-analysis 2025-04-10 1 None Injury Risk Analysis in the NBA using player workload data and historical injury reports. This project uses Ju
+[   0.1]    johngoodhand/nba-injury-report-pdf-to-df 2025-02-17 95 MIT Convert the official NBA injury report from a PDF to a DataFrame.
+[   0.1]    benji267/NBA-Injury-Report-Bot 2024-04-22 24 None None
+[   0.1]    oerdal/nba-injury-report 2023-12-17 213 None scraper and reporting tool for the injury/depth chart status of the nba
+[   0.1]    MehakKambo/nba-injury-report 2023-05-09 64 BSD-3-Clause Get the NBA Injury report texted to your phone number
+[   0.1]    kwkim065/NBA-Injury-Forecast-Performance-Report 2023-04-08 1578 None None
+[   0.1]    MLvtt/NBA-Injury-Report-Scrapper 2021-06-07 1 MIT None
+[   0.1] == nbainjuries 6
+[   0.1]    mxufc29/nbainjuries 2026-02-10 201 MIT Package for accessing historical and real-time NBA player injury data.
+[   0.1]    Issacalv/UTSA_XAI_NBAInjuries 2025-11-16 4331 None UTSA Explainable AI Class Project
+[   0.1]    keanelie/nbainjuries 2025-02-05 0 None None
+[   0.1]    stevenLeecode/CSC398-NbaInjuries 2024-12-06 15128 None csc398 - nba injuries prediction analysis
+[   0.1]    connormcmanigal/Data-Analysis-EffectofNBAInjuriesonTeamRecord 2024-06-03 2887 None Statistical analysis of potential association between a NBA team’s number and type of injuries to their record
+[   0.1]    tylerferguson/NBAinjuries 2020-09-08 1198 NOASSERTION None
+[   0.1] == nba injuries history dataset 0
+[   0.1] == nba injury report scraper pdf 0
+[   0.1] == nba player props odds history 1
+[   0.1]    sports-data-hq/nba-props-backtest 2026-12-06 11 MIT Backtest NBA player props against the closing line: real sportsbook prop history since 2023 via DunkAPI, per p
+[   0.1] == nba play by play odds live 4
+[   0.1]    trained/databallr 2026-12-03 11265 None An unofficial NBA second-screen dashboard for Chrome and Edge. Live scores, win probability, shot charts, six 
+[   0.1]    BelNaruto/basketball-api-nba 2026-10-16 264 MIT Basketball API for NBA, WNBA, G League & NCAA: live scores, box scores, play-by-play, odds, standings, player 
+[   0.1]    ElcoDevRepos/realtime-sports-api-python 2026-10-05 42 MIT Official Python client (sync + async) for the Realtime Sports API: live scores, schedules, play-by-play, box s
+[   0.1]    ElcoDevRepos/realtime-sports-api-js 2026-10-05 103 MIT Official JavaScript/TypeScript client for the Realtime Sports API: live scores, schedules, play-by-play, box s
