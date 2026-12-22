@@ -1,0 +1,263 @@
+[   0.0] series NBA 323
+[   0.0] corte {'market_positions_last_updated_ts': '2026-11-02T00:00:00Z', 'market_settled_ts': '2026-11-02T00:00:00Z', 'orders_updated_ts': '2026-12-08T00:00:00Z', 'trades_created_ts': '2026-11-02T00:00:00Z'}
+[   0.0] KXNBAFINALSVIEWERGAME7 NBA finals viewership | fee quadratic 1 | rec 0  | hist 14  | KXNBAFINALSVIEWERGAME7-25-20 2025-06-23T00:00:00Z
+[   0.1] KXNBACITYEXPAND NBA City Franchise Expansion | fee quadratic 1 | rec 2  | hist 1  | KXNBACITYEXPAND-01JAN30-01NOV26 2026-12-01T04:59:00Z
+[   0.1] KXNBA1QTOTAL NBA 1st Quarter Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA1QTOTAL-26DEC21DENLAC-68 2026-12-13T00:47:29Z
+[   0.1] KXNBASUMMERPTS Pro Basketball Summer Player Points | fee quadratic 1 | rec 0  | hist 8  | KXNBASUMMERPTS-26JUL09UTAWAS-WASADYBANTSA4-25 2026-07-10T03:43:14Z
+[   0.1] KXNBAWEST1SEED NBA Western Conference 1 Seed | fee quadratic 1 | rec 0  | hist 15  | KXNBAWEST1SEED-25-UTA 2026-04-09T17:55:26Z
+[   0.1] KXNBAPTSALLGAMES Pro Basketball Points in Every Game | fee quadratic 1 | rec 0  | hist 17  | KXNBAPTSALLGAMES-26NYKSASFIN25-SASVWEMBANYAMA1 2026-06-14T04:33:19Z
+[   0.1] KXNBADRAFT1 NBA Draft First Pick | fee quadratic 1 | rec 0  | hist 16  | KXNBADRAFT1-26-1-KFLE 2025-06-26T00:13:01.169141Z
+[   0.2] KXNBA3PTPROT NBA Player Threes Protected | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA3PTPROT-26DEC21INDLAL-LALMTHYBULLE26-5 2026-12-21T01:47:57Z
+[   0.2] KXNBARULE Pro Basketball Rule | fee quadratic 1 | rec 0  | hist 1  | KXNBARULE-261FT-Y 2026-10-23T23:50:08Z
+[   0.2] KXNBASUMMER Pro Basketball Summer League Champion | fee quadratic 1 | rec 0  | hist 30  | KXNBASUMMER-26-WAS 2026-07-20T02:55:15Z
+[   0.3] KXNBASERIES3PMLEADER Pro Basketball Series 3-Pointers Made Leader | fee quadratic 1 | rec 0  | hist 14  | KXNBASERIES3PMLEADER-26NYKSASFIN-SASJCHAMPAGNIE30 2026-06-14T04:29:32Z
+[   0.3] KXNBAWINMARGIN NBA Win Margin | fee quadratic 1 | rec 1000 + | hist 712  | KXNBAWINMARGIN-26DEC21MILSAS-SAS6TO10 2026-12-02T04:03:30Z
+[   0.3] KXNBAFTM NBA Player Free Throws Made | fee quadratic 1 | rec 0  | hist 74  | KXNBAFTM-26JUN13NYKSAS-SASDHARPER2-5 2026-05-29T03:04:47Z
+[   0.3] KXNBAALLSTAR NBA All-Star game | fee quadratic 1 | rec 0  | hist 4  | KXNBAALLSTAR-25-SHAQ 2025-02-17T04:48:12.951904Z
+[   0.4] KXNBATOP5ROTY Top 5 NBA draft ROTY | fee quadratic 1 | rec 0  | hist 1  | KXNBATOP5ROTY-26 2026-04-30T15:57:45Z
+[   0.4] KXNBAPRAPROT Pts + Reb + Ast Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBAPRAPROT-26DEC21DENLAC-LACBINGRAM7-20 2026-12-19T04:24:56Z
+[   0.4] KXNBAMIMP NBA Most Improved Player | fee quadratic 1 | rec 0  | hist 59  | KXNBAMIMP-26-PWAT 2026-04-24T22:43:36Z
+[   0.5] KXNBADRAFTTOP10 NBA Draft Top 10 Pick | fee quadratic 1 | rec 0  | hist 30  | KXNBADRAFTTOP10-25-WRIL 2025-06-26T00:13:42.202557Z
+[   0.5] KXNBABLKPROT NBA Player Blocks Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBABLKPROT-26DEC21INDLAL-LALMTHYBULLE26-2 2026-12-08T04:02:45Z
+[   0.6] KXNBA3PT NBA Player Threes | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA3PT-26DEC21DENLAC-DENRHACHIMURA28-7 2026-12-21T01:39:02Z
+[   0.6] KXNBAH2H3PT NBA Head-to-Head Three Pointers | fee quadratic 1 | rec 4  | hist 6  | KXNBAH2H3PT-26DEC11JTATUM0VWEMBANYAMA1-SASVWEMBANYAMA1 2026-11-11T03:35:23Z
+[   0.6] KXNBASUMMER1HSPREAD Pro Basketball Summer League 1st Half Spread | fee quadratic 1 | rec 0  | hist 273  | KXNBASUMMER1HSPREAD-26JUL19DENTOR-TOR9 2026-07-13T23:57:25Z
+[   0.7] KXNBAPICKTRADE Pro Basketball Pick Trade | fee quadratic 1 | rec 0  | hist 3  | KXNBAPICKTRADE-26T10-Y 2026-06-24T00:47:26Z
+[   0.7] KXNBAFINMVP NBA Finals MVP | fee quadratic 1 | rec 0  | hist 80  | KXNBAFINMVP-26-LKOR 2026-05-03T15:34:33Z
+[   0.7] KXNBAHOMECLINCH Pro Basketball Series Winner to Clinch at Home | fee quadratic 1 | rec 0  | hist 1  | KXNBAHOMECLINCH-26FIN-Y 2026-06-14T04:32:37Z
+[   0.8] KXNBASTOCK NBA Player Steals + Blocks | fee quadratic 1 | rec 1000 + | hist 767  | KXNBASTOCK-26DEC21INDLAL-LALMTHYBULLE26-4 2026-12-03T03:59:37Z
+[   0.8] KXLEADERNBA3PT NBA 3PG Leader | fee quadratic 1 | rec 0  | hist 12  | KXLEADERNBA3PT-26-TMAX 2026-04-13T03:57:19Z
+[   0.8] KXNBAROOKIE2NDTEAM NBA All-Rookie 2nd Team | fee quadratic 1 | rec 0  | hist 17  | KXNBAROOKIE2NDTEAM-26-VEDGECOMBE77 2026-05-21T02:46:03Z
+[   0.8] KXNBACUPMVP NBA Cup Tournament MVP | fee quadratic 1 | rec 88  | hist 72  | KXNBACUPMVP-27-SHAUSER30 2026-12-12T04:37:52Z
+[   0.8] KXNBAFIRST50PTS First NBA Player to Score 50 Points | fee quadratic 1 | rec 50  | hist 50  | KXNBAFIRST50PTS-27-ZWILLIAMSON1 2026-10-26T17:24:09Z
+[   0.9] KXNBAMATCHUP NBA Matchup | fee quadratic 1 | rec 225  | hist 16  | KXNBAMATCHUP-26CUPFIN-WASUTA 2026-12-05T05:54:30Z
+[   0.9] KXNBATEAMTOTAL NBA Team Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBATEAMTOTAL-26DEC21DENLAC-LAC79 2026-12-19T03:00:18Z
+[   0.9] KXNBAPLAYOFF3D NBA Playoff Triple-Double | fee quadratic 1 | rec 0  | hist 32  | KXNBAPLAYOFF3D-26-PBAN 2026-05-16T14:25:51Z
+[   0.9] KXNBAUPSET NBA Number of Upsets per Round | fee quadratic 1 | rec 0  | hist 8  | KXNBAUPSET-26R2-3 2026-05-01T14:08:27Z
+[   0.9] KXNBA3QWINNER NBA 3rd Quarter Winner | fee quadratic 1 | rec 0  | hist 15  | KXNBA3QWINNER-26JUN13NYKSAS-TIE 2026-06-04T02:47:02Z
+[   1.0] KXNBA2HTOTAL NBA 2nd Half Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA2HTOTAL-26DEC21DENLAC-137 2026-12-16T06:55:44Z
+[   1.0] KXNBASERIESROADWIN NBA Series 1st Road Win | fee quadratic 1 | rec 0  | hist 105  | KXNBASERIESROADWIN-26NYKSASFIN-NONE 2026-04-21T05:30:32Z
+[   1.0] KXNBA1HWINNER Pro Baskeball 1st Half Winner | fee quadratic 1 | rec 0  | hist 1000 + | KXNBA1HWINNER-26JUN13NYKSAS-TIE 2026-03-13T02:10:15Z
+[   1.0] KXNBASERIESPTS Pro Basketball Series Player Points | fee quadratic 1 | rec 0  | hist 16  | KXNBASERIESPTS-26NYKSASFIN-SASVWEMBANYAMA1-85 2026-06-11T03:52:34Z
+[   1.0] KXNBARETIRE NBA Retirement | fee quadratic 1 | rec 0  | hist 9  | KXNBARETIRE-RWESTBROOK18-2930 2026-10-20T19:13:13Z
+[   1.1] KXNBASOUTHWEST Pro Basketball Southwest Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBASOUTHWEST-25-SAS 2026-04-09T18:16:30Z
+[   1.1] KXNBASWEEP NBA Teams to Have a Series Sweep | fee quadratic 1 | rec 0  | hist 8  | KXNBASWEEP-26R2-3 2026-04-28T04:29:07Z
+[   1.1] KXNBAESCALATOR3PT NBA Player Threes Escalator | fee quadratic 1 | rec 1000 + | hist 91  | KXNBAESCALATOR3PT-26DEC21MEMNOP-MEMCBOOZER27 2026-11-12T03:29:59Z
+[   1.1] KXNBASERIES NBA Series Winner | fee quadratic_with_maker_fees 1 | rec 0  | hist 48  | KXNBASERIES-26CLEDETR2-DET 2025-05-04T02:00:58.585235Z
+[   1.1] KXNBAPTSPROT NBA Player Points Protected | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAPTSPROT-26DEC21INDLAL-LALMTHYBULLE26-15 2026-12-20T21:07:24Z
+[   1.1] KXNBA1HTEAMTOTAL NBA 1st Half Team Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA1HTEAMTOTAL-26DEC21DENLAC-LAC64 2026-12-17T02:05:35Z
+[   1.2] KXNBAROTM NBA Rookie of the Month | fee quadratic 1 | rec 60  | hist 0  | KXNBAROTM-NOV26WEST-YLENDEBORG1 2026-12-03T02:02:58Z
+[   1.2] KXNBA3PTALLGAMES Pro Basketball 3-Pointers in Every Game | fee quadratic 1 | rec 0  | hist 26  | KXNBA3PTALLGAMES-26NYKSASFIN2-SASVWEMBANYAMA1 2026-06-14T04:35:03Z
+[   1.2] KXNBAUNBEATEN NBA Playoffs Team to go Undefeated | fee quadratic 1 | rec 0  | hist 1  | KXNBAUNBEATEN-26OKC-1 2026-05-19T03:44:43Z
+[   1.2] KXTEAMSINNBAWF Teams in NBA Western Conference Finals | fee quadratic 1 | rec 0  | hist 45  | KXTEAMSINNBAWF-26-SASPOR 2026-04-18T05:04:07Z
+[   1.2] KXNBADRAFTCAT Pro Basketball Draft Category | fee quadratic 1 | rec 0  | hist 12  | KXNBADRAFTCAT-26FRE-9 2026-06-24T03:27:01Z
+[   1.2] KXNBADRAFTTEAM Pro Basketball Team to Draft | fee quadratic 1 | rec 0  | hist 510  | KXNBADRAFTTEAM-26KPEA-WSH 2026-06-24T00:12:43Z
+[   1.3] KXNBA1Q NBA 1st Quarter Winner | fee quadratic 1 | rec 1000 + | hist 270  | KXNBA1Q-26DEC21DENLAC-TIE 2026-11-03T02:19:59Z
+[   1.3] KXNBARISINGSTARS Pro Basketball Rising Stars Tournament | fee quadratic 1 | rec 0  | hist 4  | KXNBARISINGSTARS-26-VINC 2026-02-14T04:50:55Z
+[   1.3] KXNBANEXTCONTRACT Pro Basketball Next Contract Size | fee quadratic 1 | rec 0  | hist 19  | KXNBANEXTCONTRACT-26OCT23LJAMES23-80M 2026-07-24T16:08:56Z
+[   1.3] KXNEXTCOACHOUTNBA Next coach out NBA | fee quadratic 1 | rec 0  | hist 29  | KXNEXTCOACHOUTNBA-0-27-UTA 2025-11-15T16:23:34.210407Z
+[   1.3] KXNBASPREAD NBA Spread | fee quadratic_with_maker_fees 1 | rec 1000 + | hist 1000 + | KXNBASPREAD-26DEC21DENLAC-DEN48 2026-12-19T03:05:29Z
+[   1.4] KXNBA3Q NBA 3rd Quarter Winner | fee quadratic 1 | rec 1000 + | hist 267  | KXNBA3Q-26DEC21DENLAC-TIE 2026-11-03T03:43:40Z
+[   1.4] KXNBAH2HPRA NBA Head-to-Head Points, Rebounds and Assists | fee quadratic 1 | rec 0  | hist 8  | KXNBAH2HPRA-26JUN03JBRUNSON11VWEMBANYAMA1-VWEMBANYAMA1 2026-05-22T04:12:50Z
+[   1.4] KXLEADERNBAREB NBA RPG Leader | fee quadratic 1 | rec 0  | hist 11  | KXLEADERNBAREB-26-DCLI 2026-04-13T03:51:15Z
+[   1.4] KXNBAROOKIE1STTEAM NBA All-Rookie 1st Team | fee quadratic 1 | rec 0  | hist 17  | KXNBAROOKIE1STTEAM-26-VEDGECOMBE77 2026-05-21T02:45:42Z
+[   1.5] KXNBASUMMERSPREAD Pro Basketball Summer League Spread | fee quadratic 1 | rec 0  | hist 1000 + | KXNBASUMMERSPREAD-26JUL19DENTOR-DEN16 2026-07-04T23:29:55Z
+[   1.5] KXNBACOTM NBA Coach of the Month | fee quadratic 1 | rec 30  | hist 0  | KXNBACOTM-NOV26WEST-WHAR 2026-12-03T02:00:18Z
+[   1.5] KXNBASUMMER1HWINNER Pro Basketball Summer League 1st Half Winner | fee quadratic 1 | rec 0  | hist 108  | KXNBASUMMER1HWINNER-26JUL19DENTOR-TOR 2026-07-13T23:57:24Z
+[   1.5] KXNBADRAFTTOP Pro Basketball Top Draft | fee quadratic 1 | rec 0  | hist 185  | KXNBADRAFTTOP-26-10-SWAIN 2026-06-24T00:12:40Z
+[   1.6] KXNBASERIESCOMEBACK Pro Basketball Series Comeback | fee quadratic 1 | rec 0  | hist 1  | KXNBASERIESCOMEBACK-26NYKSASFIN-Y 2026-06-14T04:26:15Z
+[   1.6] KXNBACELEBRITYGAME Pro Basketball All-Star Celebrity Game | fee quadratic 1 | rec 0  | hist 2  | KXNBACELEBRITYGAME-26-ANT 2026-02-14T03:54:19Z
+[   1.6] KXNBADRAFT3 NBA Draft Third Pick | fee quadratic 1 | rec 0  | hist 8  | KXNBADRAFT3-25-KM 2025-06-26T00:26:38.523196Z
+[   1.6] KXNBA Pro Basketball Champion | fee quadratic_with_maker_fees 1 | rec 0  | hist 60  | KXNBA-26-WAS 2025-06-23T02:51:09.791711Z
+[   1.7] KXNBAGAME NBA Game | fee quadratic_with_maker_fees 1 | rec 836  | hist 1000 + | KXNBAGAME-26DEC21DENLAC-LAC 2026-10-24T01:48:15Z
+[   1.7] KXNBAALLSTARMVP NBA All-Star Game MVP | fee quadratic 1 | rec 0  | hist 26  | KXNBAALLSTARMVP-26-BING 2026-02-16T01:03:28Z
+[   1.7] KXNBAPACIFIC Pro Basketball Pacific Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBAPACIFIC-25-SAC 2026-04-09T18:11:35Z
+[   1.7] KXNBAEAST1SEED NBA Eastern Conference 1 Seed | fee quadratic 1 | rec 0  | hist 15  | KXNBAEAST1SEED-25-WAS 2026-04-09T17:55:54Z
+[   1.7] KXNBACELEBRITY3PT NBA Celebrity 3PT Contest | fee quadratic 1 | rec 0  | hist 7  | KXNBACELEBRITY3PT-26-WILL 2026-02-14T04:29:24Z
+[   1.8] KXNBAFINALSEXACT Pro Basketball Championship Series Score | fee quadratic 1 | rec 0  | hist 8  | KXNBAFINALSEXACT-25-OKC7 2025-06-23T02:51:52.112094Z
+[   1.8] KXNBADRAFTTOP30 NBA Draft Top 30 Pick | fee quadratic 1 | rec 0  | hist 59  | KXNBADRAFTTOP30-25-VLAK 2025-06-26T00:14:48.648873Z
+[   1.8] KXNBASIXTH NBA Sixth Man of the Year | fee quadratic 1 | rec 0  | hist 57  | KXNBASIXTH-26-ISTE 2026-04-22T22:09:28Z
+[   1.8] KXNBAAST NBA Player Assists | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAAST-26DEC21DENLAC-DENKDUNN8-10 2026-12-20T02:27:22Z
+[   1.8] KXNBATRADE Pro Basketball Trade | fee quadratic 1 | rec 5  | hist 48  | KXNBATRADE-27FEB12-TMURPHY25 2026-12-18T03:37:20Z
+[   1.8] KXNBAPLAYERDEAL NBA Player Brand Deal | fee quadratic 1 | rec 0  | hist 1  | KXNBAPLAYERDEAL-26AUGLINI-ANY 2026-08-01T19:03:41Z
+[   1.9] KXNBAPOLOSE Pro Basketball Playoff Losses | fee quadratic 1 | rec 0  | hist 6  | KXNBAPOLOSE-26OKC-7 2026-05-25T02:54:41Z
+[   1.9] KXNBADRAFTPICK NBA Draft Pick | fee quadratic 1 | rec 0  | hist 621  | KXNBADRAFTPICK-26-35-UONY 2026-06-24T00:17:16Z
+[   1.9] KXNBATOTAL NBA Total | fee quadratic_with_maker_fees 1 | rec 1000 + | hist 1000 + | KXNBATOTAL-26DEC21MEMNOP-177 2026-12-19T03:32:03Z
+[   1.9] KXNBA2H NBA 2nd Half Winner | fee quadratic 1 | rec 1000 + | hist 267  | KXNBA2H-26DEC21DENLAC-TIE 2026-11-03T04:01:26Z
+[   2.0] KXNBA2QTOTAL NBA 2nd Quarter Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA2QTOTAL-26DEC21DENLAC-68 2026-12-13T02:15:33Z
+[   2.0] KXNBAPTS NBA Player Points | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAPTS-26DEC21DENLAC-DENRHACHIMURA28-35 2026-12-21T00:21:29Z
+[   2.0] KXLEADERNBAPTS NBA PPG Leader | fee quadratic 1 | rec 0  | hist 15  | KXLEADERNBAPTS-26-TMAX 2026-04-13T03:50:46Z
+[   2.0] KXNEXTNBACOACH Who is the Next NBA Coach of Team | fee quadratic 1 | rec 0  | hist 124  | KXNEXTNBACOACH-DAL26-DSTA 2026-05-01T04:13:37Z
+[   2.1] KXNBAEAST Pro Basketball Eastern Conference Champion | fee quadratic_with_maker_fees 1 | rec 0  | hist 31  | KXNBAEAST-26-DET 2025-06-01T02:39:32.574571Z
+[   2.1] KXNBA30PTSTREAK NBA 30 Point Streak | fee quadratic 1 | rec 9  | hist 0  | KXNBA30PTSTREAK-26NOV10LDONCIC77-26 2026-11-16T19:20:07Z
+[   2.1] KXNBASERIESSCORE NBA Series Exact Score | fee quadratic 1 | rec 0  | hist 120  | KXNBASERIESSCORE-26NYKSASFIN-SAS43 2026-04-19T03:27:16Z
+[   2.1] KXNBADRAFTOU Pro Basketball Players Draft Position | fee quadratic 1 | rec 0  | hist 40  | KXNBADRAFTOU-26-MTHO33 2026-06-24T02:14:22Z
+[   2.1] KXNBANORTHWEST Pro Basketball Northwest Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBANORTHWEST-25-UTA 2026-04-09T18:04:30Z
+[   2.2] KXNBASERIESOT Pro Basketball Series Overtime | fee quadratic 1 | rec 0  | hist 3  | KXNBASERIESOT-26NYKSASFIN-3 2026-06-14T04:31:36Z
+[   2.2] KXNBAXMASOPPONENT Pro Basketball Christmas Day Opponent | fee quadratic 1 | rec 0  | hist 150  | KXNBAXMASOPPONENT-26SAS-WAS 2026-08-11T14:14:44Z
+[   2.2] KXNBAWINS Pro Basketball Win Totals | fee quadratic 1 | rec 19  | hist 270  | KXNBAWINS-27UTA-60 2026-12-20T16:00:22Z
+[   2.2] KXNBAWINRECORD OKC NBA Win Record | fee quadratic 1 | rec 0  | hist 1  | KXNBAWINRECORD-25-OKC 2026-01-24T14:33:56.316636Z
+[   2.3] KXNBAPREPACK2ML 2 ML Basketball Combo | fee quadratic 1 | rec 0  | hist 36  | KXNBAPREPACK2ML-25DEC25DENMINLALHOUGSWDAL-MINLAL 2025-12-25T22:34:31.540457Z
+[   2.3] KXNBAGAMEHIGHSCORE NBA Highest Scoring Game of the Season | fee quadratic 1 | rec 3  | hist 0  | KXNBAGAMEHIGHSCORE-27-295 2026-12-07T23:01:44Z
+[   2.3] KXNBATOTALPRECISE NBA Total Points Range | fee quadratic 1 | rec 1000 + | hist 0  | KXNBATOTALPRECISE-26DEC21DENLAC-361 2026-12-22T03:36:43Z
+[   2.3] KXNBA3PTCONTEST NBA 3-Point Contest Winner | fee quadratic 1 | rec 0  | hist 8  | KXNBA3PTCONTEST-26-TMAX 2026-02-14T23:01:22Z
+[   2.3] KXNBA2HSPREAD NBA 2nd Half Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA2HSPREAD-26DEC21DENLAC-LAC9 2026-12-16T06:55:42Z
+[   2.4] KXNBANEXTTEAMOUTLET Pro Basketball Outlet to Announce Next Team | fee quadratic 1 | rec 0  | hist 10  | KXNBANEXTTEAMOUTLET-26OCT23LJAMES23-SCHA 2026-07-24T16:22:18Z
+[   2.4] KXNBASERIESPTSSPREAD Pro Basketball Series Points Spread | fee quadratic 1 | rec 0  | hist 11  | KXNBASERIESPTSSPREAD-26NYKSASFIN-SAS9 2026-06-14T04:30:00Z
+[   2.4] KXRECORDNBABEST Best Pro Basketball Record | fee quadratic 1 | rec 0  | hist 30  | KXRECORDNBABEST-26-WAS 2026-04-09T17:56:33Z
+[   2.4] KXNBADRAFT2 NBA Draft Second Pick | fee quadratic 1 | rec 0  | hist 5  | KXNBADRAFT2-25-CF 2025-06-26T00:19:12.792618Z
+[   2.4] KXNBALOTTERYODDS NBA Lottery Winner Odds | fee quadratic 1 | rec 0  | hist 4  | KXNBALOTTERYODDS-26-9-13 2026-05-10T19:26:22Z
+[   2.5] KXNBADRAFTCOMP Pro Basketball Draft Comparison | fee quadratic 1 | rec 0  | hist 3  | KXNBADRAFTCOMP-26ACCBIG12-TIE 2026-06-24T04:10:41Z
+[   2.5] KXNBADRAFTMATCHUP Pro Basketball Draft Matchup | fee quadratic 1 | rec 0  | hist 12  | KXNBADRAFTMATCHUP-26KLOPHSTE-KLOP 2026-06-24T00:17:48Z
+[   2.5] KXNBAPRA NBA Player Points + Rebounds + Assists | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAPRA-26DEC21INDLAL-LALMTHYBULLE26-15 2026-12-19T04:22:06Z
+[   2.5] KXNBA2QSPREAD NBA 2nd Quarter Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA2QSPREAD-26DEC21DENLAC-LAC8 2026-12-13T01:35:34Z
+[   2.6] KXNBASUMMER1HTOTAL Pro Basketball Summer League 1st Half Total | fee quadratic 1 | rec 0  | hist 294  | KXNBASUMMER1HTOTAL-26JUL19DENTOR-99 2026-07-13T23:57:26Z
+[   2.6] KXNBABLK NBA Player Blocks | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBABLK-26DEC21INDLAL-LALMTHYBULLE26-2 2026-12-08T03:49:57Z
+[   2.6] KXNBADRAFTTOP25 NBA Draft Top 25 Pick | fee quadratic 1 | rec 0  | hist 59  | KXNBADRAFTTOP25-25-VLAK 2025-06-26T00:14:36.554355Z
+[   2.6] KXNBAH2HTEAM3PT NBA H2H Team Three Pointers | fee quadratic 1 | rec 0  | hist 2  | KXNBAH2HTEAM3PT-26JUN03NYKSAS-SAS 2026-06-04T03:29:13Z
+[   2.6] KXNBARACE NBA Race to Points | fee quadratic 1 | rec 1000 + | hist 536  | KXNBARACE-26DEC21DENLAC-30-LAC 2026-11-26T03:30:02Z
+[   2.6] KXNBACENTRAL Pro Basketball Central Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBACENTRAL-25-MIL 2026-04-09T18:03:17Z
+[   2.7] KXNBAASTPROT NBA Player Assists Protected | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAASTPROT-26DEC21INDLAL-LALMTHYBULLE26-6 2026-12-20T03:35:52Z
+[   2.7] KXNBA2DPROT NBA Player Double Double Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBA2DPROT-26DEC21MEMNOP-MEMJWELLS0 2026-12-11T06:06:22Z
+[   2.7] KXNBA2QWINNER NBA 2nd Quarter Winner | fee quadratic 1 | rec 0  | hist 15  | KXNBA2QWINNER-26JUN13NYKSAS-TIE 2026-06-04T02:38:04Z
+[   2.7] KXNBAPLAYERHIGHSCORE NBA Highest Scoring Performance in Regular Season | fee quadratic 1 | rec 1  | hist 0  | KXNBAPLAYERHIGHSCORE-27-VWEMBANYAMA1-48 2026-11-06T18:06:39Z
+[   2.8] KXNBASERIESGCOMEBACK Pro Basketball Series Game Comeback | fee quadratic 1 | rec 0  | hist 4  | KXNBASERIESGCOMEBACK-26NYKSASFIN-30 2026-06-11T03:40:00Z
+[   2.8] KXNBAH2HPTS NBA Head-to-Head Points | fee quadratic 1 | rec 2  | hist 6  | KXNBAH2HPTS-26DEC11JTATUM0VWEMBANYAMA1-SASVWEMBANYAMA1 2026-12-12T03:50:53Z
+[   2.8] KXNBA3QSPREAD NBA 3rd Quarter Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA3QSPREAD-26DEC21DENLAC-LAC8 2026-12-13T02:01:27Z
+[   2.9] KXNBALASTTOLOSE NBA Last Undefeated Team | fee quadratic 1 | rec 30  | hist 30  | KXNBALASTTOLOSE-27-WAS 2026-10-25T21:09:05Z
+[   2.9] KXNBAESCALATORPTS NBA Player Points Escalator | fee quadratic 1 | rec 1000 + | hist 102  | KXNBAESCALATORPTS-26DEC21MEMNOP-MEMCBOOZER27 2026-11-16T02:14:31Z
+[   2.9] KXNBASERIESREBLEADER Pro Basketball Series Rebounds Leader | fee quadratic 1 | rec 0  | hist 13  | KXNBASERIESREBLEADER-26NYKSASFIN-SASVWEMBANYAMA1 2026-06-14T04:31:33Z
+[   2.9] KXNBA4Q NBA 4th Quarter Winner | fee quadratic 1 | rec 1000 + | hist 267  | KXNBA4Q-26DEC21DENLAC-TIE 2026-11-03T04:01:30Z
+[   3.0] KXNBA3D NBA Player Triple Double | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA3D-26DEC21MEMNOP-MEMCBOOZER27 2026-11-13T04:46:40Z
+[   3.0] KXNBASERIESROADWINS Pro Basketball Series Total Road Wins | fee quadratic 1 | rec 0  | hist 7  | KXNBASERIESROADWINS-26NYKSASFIN-7 2026-06-09T03:40:46Z
+[   3.0] KXNBASLAMDUNK NBA Slam Dunk Contest Winner | fee quadratic 1 | rec 0  | hist 4  | KXNBASLAMDUNK-26-KJOH 2026-02-15T00:48:10Z
+[   3.0] KXNBA2NDTEAMDEF NBA All-Defensive 2nd Team | fee quadratic 1 | rec 0  | hist 22  | KXNBA2NDTEAMDEF-26-TCAM 2026-05-23T00:12:45Z
+[   3.0] KXNBA2HWINNER Pro Basketball 2nd Half Winner | fee quadratic 1 | rec 0  | hist 1000 + | KXNBA2HWINNER-26JUN13NYKSAS-TIE 2026-03-13T03:37:30Z
+[   3.0] KXNBAREB NBA Player Rebounds | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAREB-26DEC21DENLAC-DENDJONES5-14 2026-12-21T01:11:27Z
+[   3.1] KXNBA3DPROT NBA Player Triple Double Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBA3DPROT-26DEC21MEMNOP-MEMCBOOZER27 2026-11-13T05:02:02Z
+[   3.1] KXNBASERIESSPREAD NBA Series Game Spread | fee quadratic 1 | rec 0  | hist 76  | KXNBASERIESSPREAD-26NYKSASFIN-SAS3 2026-04-25T03:11:18Z
+[   3.1] KXNBALOTTERY NBA Draft Lottery Picks | fee quadratic 1 | rec 0  | hist 29  | KXNBALOTTERY-26T5-LAC 2026-05-10T19:28:02Z
+[   3.1] KXTRADEOFFNBA Pro basketball trades offseason | fee quadratic 1 | rec 0  | hist 8  | KXTRADEOFFNBA-25-ABAIL 2025-10-21T22:30:38.602242Z
+[   3.1] KXLEADERNBASTL NBA SPG Leader | fee quadratic 1 | rec 0  | hist 22  | KXLEADERNBASTL-26-KPOR 2026-04-13T04:07:40Z
+[   3.2] KXCOACHOUTNBA NBA Coach Out | fee quadratic 1 | rec 0  | hist 29  | KXCOACHOUTNBA-0-26-WAS 2026-01-01T04:59:00Z
+[   3.2] KXNBASERIESASTLEADER Pro Basketball Series Assists Leader | fee quadratic 1 | rec 0  | hist 11  | KXNBASERIESASTLEADER-26NYKSASFIN-SASVWEMBANYAMA1 2026-06-14T04:32:05Z
+[   3.2] KXNBA4QSPREAD NBA 4th Quarter Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA4QSPREAD-26DEC21DENLAC-LAC9 2026-12-13T03:10:17Z
+[   3.2] KXNBASUMMERMVP Pro Basketball Summer League MVP | fee quadratic 1 | rec 0  | hist 21  | KXNBASUMMERMVP-2026-KMALUACH10 2026-07-21T17:15:14Z
+[   3.2] KXNBACOY NBA Coach of the Year | fee quadratic_with_maker_fees 1 | rec 0  | hist 31  | KXNBACOY-26-TIE 2026-05-26T23:59:44Z
+[   3.3] KXNBAPLAYOFFWINS NBA Playoff Wins by Team | fee quadratic 1 | rec 0  | hist 55  | KXNBAPLAYOFFWINS-26BOS-5 2026-05-23T03:36:26Z
+[   3.3] KXNBANEXTTEAM Pro Basketball Next Team | fee quadratic 1 | rec 248  | hist 249  | KXNBANEXTTEAM-27AGORDON32-WAS 2026-11-13T04:20:43Z
+[   3.3] KXNBACUPQUAL Pro Basketball Cup Qualifiers | fee quadratic 1 | rec 60  | hist 0  | KXNBACUPQUAL-26FIN-WAS 2026-11-28T05:14:10Z
+[   3.3] KXNBADRAFT4 NBA Draft Fourth Pick | fee quadratic 1 | rec 0  | hist 8  | KXNBADRAFT4-25-DQ 2025-06-26T00:35:15.549599Z
+[   3.4] KXNBA1HTOTAL NBA 1st Half Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA1HTOTAL-26DEC21DENLAC-98 2026-12-16T05:37:41Z
+[   3.4] KXNBA3QTOTAL NBA 3rd Quarter Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA3QTOTAL-26DEC21DENLAC-73 2026-12-13T02:01:27Z
+[   3.5] KXNBASERIESPTSLEADER Pro Basketball Series Points Leader | fee quadratic 1 | rec 0  | hist 102  | KXNBASERIESPTSLEADER-26NYKSASFIN-SASVWEMBANYAMA1 2026-05-04T03:29:31Z
+[   3.5] KXNBASTLPROT NBA Player Steals Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBASTLPROT-26DEC21INDLAL-LALMTHYBULLE26-3 2026-12-17T02:52:41Z
+[   3.5] KXNBAPIADVANCE NBA Play-In Team to Advance | fee quadratic 1 | rec 0  | hist 2  | KXNBAPIADVANCE-26CF-1 2026-05-03T15:28:35Z
+[   3.5] KXNBAPLAYOFF Pro Basketball Playoff Qualifier | fee quadratic 1 | rec 0  | hist 53  | KXNBAPLAYOFF-26-WAS 2025-04-19T01:50:02.562034Z
+[   3.6] KXNBASERIESGAMES NBA Series Total Games | fee quadratic 1 | rec 0  | hist 45  | KXNBASERIESGAMES-26NYKSASFIN-7 2026-04-27T04:19:18Z
+[   3.6] KXNBA3PEAT Pro Basketball Three-Peat Champion | fee quadratic 1 | rec 0  | hist 1  | KXNBA3PEAT-27OKC-Y 2026-05-31T02:54:12Z
+[   3.6] KXNBAATLANTIC Pro Basketball Atlantic Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBAATLANTIC-25-TOR 2026-04-13T03:48:08Z
+[   3.6] KXNBAAPOLOGY Pro Basketball Apology | fee quadratic 1 | rec 0  | hist 1  | KXNBAAPOLOGY-26MAY12VWEMBANYAMA1-512 2026-05-12T03:59:00Z
+[   3.7] KXTEAMSINNBAEF Teams in NBA Eastern Conference Finals | fee quadratic 1 | rec 0  | hist 45  | KXTEAMSINNBAEF-26-TORPHI 2026-04-18T02:33:46Z
+[   3.7] KXNBAOVERTIME NBA Overtime | fee quadratic 1 | rec 0  | hist 87  | KXNBAOVERTIME-26JUN13NYKSAS-OT 2026-04-21T05:45:35Z
+[   3.7] KXNBASTARTERS Pro Basketball Starting Lineup | fee quadratic 1 | rec 12  | hist 133  | KXNBASTARTERS-26OCTDEN-ZNNAJI22 2026-10-28T14:48:53Z
+[   3.7] KXNBASPORTSMANSHIP NBA Sportsmanship Award | fee quadratic 1 | rec 0  | hist 7  | KXNBASPORTSMANSHIP-26-TMCC 2026-04-23T21:17:21Z
+[   3.7] KXNBADRAFTTOP20 NBA Draft Top 20 Pick | fee quadratic 1 | rec 0  | hist 50  | KXNBADRAFTTOP20-25-VGOL 2025-06-26T00:14:17.951794Z
+[   3.8] KXNBARETURN Pro Basketball Player to Return | fee quadratic 1 | rec 0  | hist 82  | KXNBARETURN-26JUNNYKMROBINSON23-620 2026-04-22T14:20:04Z
+[   3.8] KXNBAGAMESPECIALS Pro Basketball Game Specials | fee quadratic 1 | rec 8  | hist 0  | KXNBAGAMESPECIALS-27-REB20 2026-12-07T23:13:06Z
+[   3.8] KXNBAPLAYOFFPTS NBA Playoffs Player Points | fee quadratic 1 | rec 0  | hist 64  | KXNBAPLAYOFFPTS-2650-PBAN 2026-05-16T14:24:39Z
+[   3.8] KXLEADERNBAAST NBA APG Leader | fee quadratic 1 | rec 0  | hist 9  | KXLEADERNBAAST-26-TYOU 2026-04-13T13:42:58Z
+[   3.9] KXNBASUMMERGAME Pro Basketball Summer League Game | fee quadratic 1 | rec 0  | hist 188  | KXNBASUMMERGAME-26JUL19GSWMEM-MEM 2026-07-04T02:00:02Z
+[   3.9] KXNBA1HSPREAD NBA 1st Half Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA1HSPREAD-26DEC21DENLAC-LAC9 2026-12-16T05:37:36Z
+[   3.9] KXNBACUP Pro Basketball Cup Champion | fee quadratic 1 | rec 30  | hist 30  | KXNBACUP-26-WAS 2026-12-09T02:49:28Z
+[   4.0] KXNBADPOTM NBA Defensive Player of the Month | fee quadratic 1 | rec 120  | hist 0  | KXNBADPOTM-NOV26WEST-ZEDEY14 2026-12-03T01:59:17Z
+[   4.0] KXCOACHOUTNBADATE NBA Coach Out Date | fee quadratic 1 | rec 3  | hist 6  | KXCOACHOUTNBADATE-27NNUR-26OCT25 2026-10-25T03:59:00Z
+[   4.0] KXNBA1STTEAMDEF NBA All-Defensive 1st Team | fee quadratic 1 | rec 0  | hist 22  | KXNBA1STTEAMDEF-26-TCAM 2026-05-23T00:08:19Z
+[   4.0] KXNBADRAFT9 NBA Draft Ninth Pick | fee quadratic 1 | rec 0  | hist 12  | KXNBADRAFT9-25-TJOH 2025-06-26T01:14:49.173547Z
+[   4.0] KXNBACOMPETE Pro Basketball Player to Compete | fee quadratic 1 | rec 1  | hist 1  | KXNBACOMPETE-BSIM27JUL-BSIM 2026-10-26T17:49:58Z
+[   4.0] KXNBAPLAYIN Which Team Will Make the Play-In Tournament | fee quadratic 1 | rec 0  | hist 30  | KXNBAPLAYIN-26W-UTA 2026-04-13T14:34:28Z
+[   4.0] KXTEAMSINNBAF Teams in NBA Finals | fee quadratic 1 | rec 0  | hist 100  | KXTEAMSINNBAF-26-SASTOR 2026-05-01T02:03:58Z
+[   4.1] KXNEXTTEAMNBA Next NBA Team | fee quadratic 1 | rec 0  | hist 1000 + | KXNEXTTEAMNBA-26DDEROZAN10-WAS 2026-10-21T03:59:00Z
+[   4.1] KXNBAREBPROT NBA Player Rebounds Protected | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAREBPROT-26DEC21INDLAL-LALMTHYBULLE26-6 2026-12-21T01:52:19Z
+[   4.1] KXNBACLUTCH NBA Clutch Player of the Year | fee quadratic 1 | rec 0  | hist 71  | KXNBACLUTCH-26-TIE 2026-04-21T22:36:53Z
+[   4.1] KXNBA4QWINNER NBA 4th Quarter Winner | fee quadratic 1 | rec 0  | hist 15  | KXNBA4QWINNER-26JUN13NYKSAS-TIE 2026-06-04T03:43:17Z
+[   4.2] KXNBAFINALSVIEWER NBA finals viewership | fee quadratic 1 | rec 0  | hist 6  | KXNBAFINALSVIEWER-25-9 2025-06-06T00:00:00Z
+[   4.2] KXNBADRAFT10 NBA Draft Tenth Pick | fee quadratic 1 | rec 0  | hist 12  | KXNBADRAFT10-25-KKNU 2025-06-26T01:20:20.896501Z
+[   4.2] KXNBADRAFT8 NBA Draft Eighth Pick | fee quadratic 1 | rec 0  | hist 11  | KXNBADRAFT8-25-CC 2025-06-26T01:05:52.371601Z
+[   4.2] KXNBAH2HBENCHPTS NBA Head-to-Head Bench Points | fee quadratic 1 | rec 0  | hist 18  | KXNBAH2HBENCHPTS-26JUN13NYKSAS-SAS 2026-05-26T02:42:34Z
+[   4.2] KXNBATEAMANNOUNCE NBA New Team Announce | fee quadratic 1 | rec 0  | hist 26  | KXNBATEAMANNOUNCE-26LJAMES23-806 2026-07-24T16:06:07Z
+[   4.3] KXNBAFIRSTOPPONENT Pro Basketball First Opponent of the Season | fee quadratic 1 | rec 0  | hist 145  | KXNBAFIRSTOPPONENT-26BOS-WAS 2026-08-11T14:10:59Z
+[   4.3] KXNBA2Q NBA 2nd Quarter Winner | fee quadratic 1 | rec 1000 + | hist 270  | KXNBA2Q-26DEC21DENLAC-TIE 2026-11-03T03:00:56Z
+[   4.3] KXNBAPTSCOMBINED NBA Combined Player Points | fee quadratic 1 | rec 4  | hist 0  | KXNBAPTSCOMBINED-26DEC11SASBOS-JTATUM0VWEMBANYAMA1-75 2026-12-12T03:41:36Z
+[   4.3] KXNBASUMMERTOTAL Pro Basketball Summer League Total | fee quadratic 1 | rec 0  | hist 1000 + | KXNBASUMMERTOTAL-26JUL19GSWMEM-200 2026-07-05T02:04:50Z
+[   4.3] KXNBAH2HPTSMARGIN NBA H2H Player Points Bracketed | fee quadratic 1 | rec 7  | hist 0  | KXNBAH2HPTSMARGIN-26NOV10JTATUM0JBROWN7-PHIJBROWN7-5TO9 2026-11-11T03:35:24Z
+[   4.3] KXNBAOT NBA Overtime | fee quadratic 1 | rec 452  | hist 97  | KXNBAOT-26DEC21DENLAC-1 2026-10-24T01:48:16Z
+[   4.4] KXNBA1H NBA 1st Half Winner | fee quadratic 1 | rec 1000 + | hist 468  | KXNBA1H-26DEC21DENLAC-TIE 2026-11-03T03:00:38Z
+[   4.4] KXNBASERIESTOTALPTS Pro Basketball Series Total Points | fee quadratic 1 | rec 0  | hist 9  | KXNBASERIESTOTALPTS-26NYKSASFIN-900 2026-06-14T04:29:04Z
+[   4.4] KXLEADERNBABLK NBA BPG Leader | fee quadratic 1 | rec 0  | hist 10  | KXLEADERNBABLK-26-VWEM 2026-04-13T04:00:06Z
+[   4.5] KXNBAALLSTARGAME NBA All-Star Game Winner | fee quadratic 1 | rec 0  | hist 3  | KXNBAALLSTARGAME-26-WORLD 2026-02-16T00:57:30Z
+[   4.5] KXNBA1QWINNER NBA 1st Quarter Winner | fee quadratic 1 | rec 0  | hist 15  | KXNBA1QWINNER-26JUN13NYKSAS-TIE 2026-06-04T02:37:47Z
+[   4.5] KXNBADRAFT5 NBA Draft Fifth Pick | fee quadratic 1 | rec 0  | hist 7  | KXNBADRAFT5-25-VJE 2025-06-26T00:43:17.884564Z
+[   4.6] KXNBAFINBLOWOUT Pro Basketball Finals Blowout | fee quadratic 1 | rec 0  | hist 6  | KXNBAFINBLOWOUT-26-40 2026-06-14T04:21:00Z
+[   4.6] KXNBAONE3PT NBA Players to Make One Three | fee quadratic 1 | rec 6  | hist 3  | KXNBAONE3PT-27-WKESSLER14 2026-11-30T14:20:53Z
+[   4.6] KXNBADRAFT7 NBA Draft Seventh Pick | fee quadratic 1 | rec 0  | hist 12  | KXNBADRAFT7-25-VJE 2025-06-26T00:56:43.042906Z
+[   4.6] KXNBAPTSLEADER NBA Game Points Leader | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBAPTSLEADER-26DEC21INDLAL-LALMTHYBULLE26 2026-12-13T03:41:54Z
+[   4.7] KXNBA4QTOTAL NBA 4th Quarter Total | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA4QTOTAL-26DEC21DENLAC-70 2026-12-13T02:33:51Z
+[   4.7] KXNBA1STTEAM All-NBA 1st Team | fee quadratic 1 | rec 0  | hist 17  | KXNBA1STTEAM-26-VWEM 2026-05-24T23:56:25Z
+[   4.7] KXNBAPOTM NBA Player of the Month | fee quadratic 1 | rec 120  | hist 0  | KXNBAPOTM-NOV26WEST-ZWILLIAMSON1 2026-12-03T02:01:54Z
+[   4.8] KXNBASHOOTINGSTARS Pro Basketball Shooting Stars Contest | fee quadratic 1 | rec 0  | hist 4  | KXNBASHOOTINGSTARS-26-KNI 2026-02-14T23:37:52Z
+[   4.8] KXNBAALLSTARS NBA All-Stars | fee quadratic 1 | rec 0  | hist 138  | KXNBAALLSTARS-26-CFLA 2026-02-16T00:15:03Z
+[   4.9] KXNBAGAME7 NBA Series that Go to a Game 7 | fee quadratic 1 | rec 0  | hist 8  | KXNBAGAME7-26-8 2026-05-01T05:37:04Z
+[   4.9] KXNBA30COMEBACK NBA 3-0 Series Comeback | fee quadratic 1 | rec 0  | hist 1  | KXNBA30COMEBACK-26-1 2026-06-09T03:41:36Z
+[   4.9] KXNBANEXTTEAMCONF Pro Basketball Next Team Conference | fee quadratic 1 | rec 0  | hist 3  | KXNBANEXTTEAMCONF-26LJAMES23-WEST 2026-07-26T21:26:58Z
+[   4.9] KXNBASTL NBA Player Steals | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBASTL-26DEC21INDLAL-LALMTHYBULLE26-3 2026-12-17T02:40:02Z
+[   4.9] KXNBACUPGROUPWIN NBA Cup Group to Win | fee quadratic 1 | rec 6  | hist 0  | KXNBACUPGROUPWIN-26-WESTC 2026-12-07T16:50:59Z
+[   5.0] KXNBATOPPICK Pro Basketball Draft Lottery Winner | fee quadratic 1 | rec 0  | hist 18  | KXNBATOPPICK-26-WAS 2026-05-10T19:25:07Z
+[   5.0] KXNBASOUTHEAST Pro Basketball Southeast Division Winner | fee quadratic 1 | rec 0  | hist 5  | KXNBASOUTHEAST-25-WAS 2026-04-13T03:48:46Z
+[   5.0] KXNBAPREPACK3ML 3ML Basketball Combo | fee quadratic 1 | rec 0  | hist 24  | KXNBAPREPACK3ML-25DEC25OKCSASGSWDALLALHOU-SASGSWLAL 2025-12-25T22:37:44.671512Z
+[   5.1] KXNBADPOY NBA Defensive Player of the Year | fee quadratic 1 | rec 0  | hist 43  | KXNBADPOY-26-TIE 2026-04-20T22:25:44Z
+[   5.1] KXNBAEFINMVP NBA Eastern Conference Finals MVP | fee quadratic 1 | rec 0  | hist 52  | KXNBAEFINMVP-26-DSCH 2026-05-18T03:11:25Z
+[   5.1] KXNBA1QSPREAD NBA 1st Quarter Spread | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA1QSPREAD-26DEC21DENLAC-LAC8 2026-12-13T00:47:29Z
+[   5.1] KXNBAFINALSMVP Finals MVP | fee quadratic_with_maker_fees 1 | rec 0  | hist 12  | KXNBAFINALSMVP-25-LDO 2025-06-23T03:05:42.449549Z
+[   5.2] KXNBADRAFT6 NBA Draft Sixth Pick | fee quadratic 1 | rec 0  | hist 9  | KXNBADRAFT6-25-VJE 2025-06-26T00:51:26.646642Z
+[   5.2] KXNBACUP1STTEAM NBA Cup All-Tournament Team | fee quadratic 1 | rec 104  | hist 0  | KXNBACUP1STTEAM-26-JMCDANIELS3 2026-12-15T15:56:39Z
+[   5.2] KXNBACUPGROUP NBA Cup Group Winner | fee quadratic 1 | rec 30  | hist 0  | KXNBACUPGROUP-26WESTC-SAS 2026-11-28T04:47:36Z
+[   5.2] KXNBA3RDTEAM All-NBA 3rd Team | fee quadratic 1 | rec 0  | hist 24  | KXNBA3RDTEAM-26-DAVD 2026-05-25T00:06:04Z
+[   5.2] KXNBAROY NBA Rookie of the Year | fee quadratic_with_maker_fees 1 | rec 0  | hist 28  | KXNBAROY-26-TIE 2026-04-27T23:19:46Z
+[   5.3] KXNBADRAFTTOP15 NBA Draft Top 15 Pick | fee quadratic 1 | rec 0  | hist 40  | KXNBADRAFTTOP15-25-YKON 2025-06-26T00:14:01.105833Z
+[   5.3] KXNBAMVP NBA MVP | fee quadratic_with_maker_fees 1 | rec 0  | hist 72  | KXNBAMVP-26-RROL 2026-05-17T23:50:57Z
+[   5.3] KXNBADRAFTTOP5 NBA Draft Top 5 Pick | fee quadratic 1 | rec 0  | hist 20  | KXNBADRAFTTOP5-25-WRIL 2025-06-26T00:13:18.634551Z
+[   5.3] KXNBASTOCKPROT NBA Player Steals + Blocks Protected | fee quadratic 1 | rec 1000 + | hist 0  | KXNBASTOCKPROT-26DEC21INDLAL-LALMTHYBULLE26-4 2026-12-03T04:02:55Z
+[   5.3] KXNBAWINSTREAK NBA Longest Win Streak | fee quadratic 1 | rec 2  | hist 0  | KXNBAWINSTREAK-27-12 2026-11-13T04:21:27Z
+[   5.4] KXNBA2NDTEAM All-NBA 2nd Team | fee quadratic 1 | rec 0  | hist 24  | KXNBA2NDTEAM-26-DAVD 2026-05-25T00:02:26Z
+[   5.4] KXNBAWFINMVP NBA Western Conference Finals MVP | fee quadratic 1 | rec 0  | hist 51  | KXNBAWFINMVP-26-JCHAMPAGNIE30 2026-05-16T14:26:10Z
+[   5.4] KXNBAWEST Pro Basketball Western Conference Champion | fee quadratic_with_maker_fees 1 | rec 0  | hist 30  | KXNBAWEST-26-SAS 2025-05-29T03:07:49.865235Z
+[   5.4] KXNBA2D NBA Player Double Double | fee quadratic 1 | rec 1000 + | hist 1000 + | KXNBA2D-26DEC21MEMNOP-MEMJWELLS0 2026-12-12T02:39:27Z
+[   5.5] {"can_close_early": true, "close_time": "2026-12-22T05:57:38Z", "created_time": "2026-12-22T04:32:39.944372Z", "custom_strike": {"basketball_player": "42215952-20e6-4c4f-9f07-9f6ed2f0fa18", "basketball_team": "ba2cb6be-9827-46a8-8e6f-d8661307ba77"}, "early_close_condition": "This market will close and expire early if the event occurs.", "event_ticker": "KXNBAPTS-26DEC21DENLAC", "exchange_index": 3, "expected_expiration_time": "2026-12-22T06:30:00Z", "expiration_value": "23", "floor_strike": 34.5, "last_price_dollars": "0.0100", "latest_expiration_time": "2026-12-24T03:30:00Z", "market_type": "binary", "no_ask_dollars": "1.0000", "no_bid_dollars": "0.0000", "no_sub_title": "Rui Hachimura: 35+", "notional_value_dollars": "1.0000", "occurrence_datetime": "2026-12-22T06:30:00Z", "open_interest_fp": "495.48", "open_time": "2026-12-22T04:35:00Z", "previous_price_dollars": "0.0000", "previous_yes_ask_dollars": "0.0000", "previous_yes_bid_dollars": "0.0000", "price_level_structure": "linear_cent", "price_ranges": [{"end": "1.0000", "start": "0.0000", "step": "0.0100"}], "primary_participant_key": "basketball_player", "result": "no", "rules_primary": "If Rui Hachimura records 35+ points in the Denver vs Los Angeles C Pro Basketball game originally scheduled for Dec 21, 2026, then the market resolves to Yes.", "rules_secondary": "Note: If a player is inactive, or active but never takes the court, the market settles to a fair price. Once a player enters the game the market settles based on the player's points recorded.\n\nStatistics are considered final as of Expiration. If the official stats are corrected after the game ends but before Expiration, the contract will settle on the corrected figures.\n\nIf the game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled before tip-off or does not begin within that 48-hour window, all markets will resolve to a fair price.", "settlement_bounds_type": "default", "settlement_timer_seconds": 60, "settlement_ts": "2026-12-22T05:59:38.904904Z", "settlement_value_dollars": "0.0000", "status": "finalized", "strike_type": "greater", "ticker": "KXNBAPTS-26DEC21DENLAC-DENRHACHIMURA28-35", "title": "Rui Hachimura: 35+ points", "updated_time": "2026-12-22T05:59:39.243259Z", "volume_24h_fp": "504.03", "volume_fp": "504.03", "yes_ask_dollars": "1.0000", "yes_ask_size_fp": "0.00", "yes_bid_dollars": "0.0000", "ye
+[   5.5] 1 KXNBAPTS-26DEC21PHXMIN-PHXRDUNN0-5 210 [{"end_period_ts": 1797888900, "open_interest_fp": "59.00", "price": {"previous_dollars": "0.5400"}, "volume_fp": "0.00", "yes_ask": {"close_dollars": "0.5400", "high_dollars": "0.5500", "low_dollars": "0.5400", "open_dollars": "0.5500"}, "yes_bid": {"close_dollars": "0.5100", "high_dollars": "0.5100", "low_dollars": "0.5100", "open_dollars": "0.5100"}}, {"end_period_ts": 1797889020, "open_interest_fp": "59.00", "price": {"previous_dollars": "0.5400"}, "volume_fp": "0.00", "yes_ask": {"close_dollars": "0.5400", "high_dollars": "0.5400", "low_dollars": "0.5400", "open_dollars": "0.5400"}, "yes_bid": {"close_dollars": "0.5100", "high_dollars": "0.5100", "low_dollars": "0.5100", "open_dollars": "0.5100"}}]
+[   5.5] 1 KXNBAPTS-26DEC21PHXMIN-PHXRDUNN0-10 180 [{"end_period_ts": 1797888900, "open_interest_fp": "655.29", "price": {"previous_dollars": "0.1800"}, "volume_fp": "0.00", "yes_ask": {"close_dollars": "0.1700", "high_dollars": "0.1700", "low_dollars": "0.1700", "open_dollars": "0.1700"}, "yes_bid": {"close_dollars": "0.1300", "high_dollars": "0.1300", "low_dollars": "0.1300", "open_dollars": "0.1300"}}, {"end_period_ts": 1797889380, "open_interest_fp": "655.29", "price": {"previous_dollars": "0.1800"}, "volume_fp": "0.00", "yes_ask": {"close_dollars": "0.1800", "high_dollars": "0.1800", "low_dollars": "0.1700", "open_dollars": "0.1700"}, "yes_bid": {"close_dollars": "0.1300", "high_dollars": "0.1300", "low_dollars": "0.1300", "open_dollars": "0.1300"}}]
+[   5.5] 60 KXNBAPTS-26DEC21PHXMIN-MINTLYLES41-15 3 [{"end_period_ts": 1797901200, "open_interest_fp": "432.23", "price": {"close_dollars": "0.1100", "high_dollars": "0.1100", "low_dollars": "0.0900", "mean_dollars": "0.1089", "open_dollars": "0.0900"}, "volume_fp": "432.23", "yes_ask": {"close_dollars": "0.1000", "high_dollars": "0.9900", "low_dollars": "0.0900", "open_dollars": "0.9900"}, "yes_bid": {"close_dollars": "0.0700", "high_dollars": "0.0700", "low_dollars": "0.0000", "open_dollars": "0.0000"}}, {"end_period_ts": 1797904800, "open_interest_fp": "434.66", "price": {"close_dollars": "0.0200", "high_dollars": "0.0200", "low_dollars": "0.0200", "mean_dollars": "0.0200", "open_dollars": "0.0200", "previous_dollars": "0.1100"}, "volume_fp": "3.43", "yes_ask": {"close_dollars": "0.0300", "high_dollars": "0.4100", "low_dollars": "0.0200", "open_dollars": "0.1000"}, "yes_bid": {"close_dollars": "0.0100", "high_dollars": "0.0900", "low_dollars": "0.0100", "open_dollars": "0.0700"}}]
+[   5.5] 60 KXNBAPTS-26DEC21PHXMIN-MINJMCDANIELS3-30 2 [{"end_period_ts": 1797904800, "open_interest_fp": "0.00", "price": {}, "volume_fp": "0.00", "yes_ask": {"close_dollars": "0.0900", "high_dollars": "0.9900", "low_dollars": "0.0800", "open_dollars": "0.9900"}, "yes_bid": {"close_dollars": "0.0200", "high_dollars": "0.0800", "low_dollars": "0.0000", "open_dollars": "0.0000"}}, {"end_period_ts": 1797908400, "open_interest_fp": "9.00", "price": {"close_dollars": "0.0100", "high_dollars": "0.0100", "low_dollars": "0.0100", "mean_dollars": "0.0100", "open_dollars": "0.0100"}, "volume_fp": "9.00", "yes_ask": {"close_dollars": "0.1100", "high_dollars": "0.3900", "low_dollars": "0.0200", "open_dollars": "0.0900"}, "yes_bid": {"close_dollars": "0.0000", "high_dollars": "0.0300", "low_dollars": "0.0000", "open_dollars": "0.0200"}}]
+[   5.5] ESPN 15-dic-2026 2 ['401910115', '401910116']
+[   5.5] ['boxscore', 'format', 'gameInfo', 'leaders', 'seasonseries', 'injuries', 'broadcasts', 'pickcenter', 'odds', 'againstTheSpread', 'article', 'videos', 'news', 'plays', 'winprobability', 'header', 'wallclockAvailable', 'meta', 'standings']
+[   5.5] 498 {"id": "40191011593", "sequenceNumber": "93", "type": {"id": "100", "text": "Free Throw - 1 of 3"}, "text": "James Harden makes free throw 1 of 3", "awayScore": 20, "homeScore": 21, "period": {"number": 1, "displayValue": "1st Quarter"}, "clock": {"displayValue": "4:31"}, "scoringPlay": true, "scoreValue": 1, "team": {"id": "5"}, "participants": [{"athlete": {"id": "3992"}}], "wallclock": "2026-12-16T01:28:58Z", "shootingPlay": true, "coordinate": {"x": -214748340, "y": -214748365}, "pointsAttempted": 1, "shortDescription": "+1 Point"}
+[   5.5] [{"team": {"id": "5", "uid": "s:40~l:46~t:5", "displayName": "Cleveland Cavaliers", "abbreviation": "CLE", "links": [{"href": "https://www.espn.com/nba/team/_/name/cle/cleveland-cavaliers", "text": "Clubhouse"}, {"href": "https://www.espn.com/nba/team/schedule/_/name/cle", "text": "Schedule"}], "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "logos": [{"href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png", "width": 500, "height": 500, "alt": "", "rel": ["full", "default"], "lastUpdated": "2024-06-25T21:17Z"}, {"href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/cle.png", "width": 500, "height": 500, "alt": "", "rel": ["full", "dark"], "lastUpdated": "2024-06-25T21:13Z"}, {"href": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png", "width": 500, "height": 500, "alt": "", "rel": ["full", "scoreboard"], "lastUpdated": "2024-06-25T21:18Z"}, {"href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cle.png", "width": 500, "height": 500, "alt": "", "rel": ["full", "scoreboard", "dark"], "lastUpdated": "2024-06-25T21:13Z"}]}, "injuries": [{"status": "Day-To-Day", "date": "2026-12-22T15:40Z", "athlete": {"id": "4576087", "uid": "s:40~l:46~a:4576
+[   5.5] {"team": {"id": "24", "uid": "s:40~l:46~t:24", "slug": "san-antonio-spurs", "location": "San Antonio", "name": "Spurs", "abbreviation": "SA", "displayName": "San Antonio Spurs", "shortDisplayName": "Spurs", "color": "000000", "alternateColor": "c4ced4", "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"}, "statistics": [{"names": ["MIN", "PTS", "FG", "3PT", "FT", "REB", "AST", "TO", "STL", "BLK", "OREB", "DREB", "PF", "+/-"], "keys": ["minutes", "points", "fieldGoalsMade-fieldGoalsAttempted", "threePointFieldGoalsMade-threePointFieldGoalsAttempted", "freeThrowsMade-freeThrowsAttempted", "rebounds", "assists", "turnovers", "steals", "blocks", "offensiveRebounds", "defensiveRebounds", "fouls", "plusMinus"], "labels": ["MIN", "PTS", "FG", "3PT", "FT", "REB", "AST", "TO", "STL", "BLK", "OREB", "DREB", "PF", "+/-"], "descriptions": ["Minutes", "Points", "Field Goals Made/Attempted", "3-Point Field Goals Made/Attempted", "Free Throws Made/Attempted", "Rebounds", "Assists", "Turnovers", "Steals", "Blocks", "Offensive Rebounds", "Defensive Rebounds", "Personal Fouls", "Teams net points while player is on the court."], "athletes": [{"active": true, "athlete": {"id": "4592479", "uid": "s:40~l:46~a:4592479", "guid": "8724b1cd-46be-3408-bc8b-77b4ed951a59", "displayName": "Julian Champagnie", "shortName": "J. Champagnie", "links": [{"rel": ["playercard", "desktop", "athlete"], "href": "https://www.espn.com/nba/player/_/id/4592479/julian-champagnie", "text": "Player Card"}], "heads
+[   5.5] HTTP 403 https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600300.json
+[   5.5] cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600300.json None
+[   5.5] HTTP 403 https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json
+[   5.5] https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json None
+[   5.5] https://official.nba.com/nba-injury-report-2026-27-season/ (232019, b'<!DOCTYPE html><html lang="en" data-version="5.10.9" data-cl')
+[   5.5] HTTP 403 https://ak-static.cms.nba.com/referee/injuryreport/Injury-Report_2025-03-05_05PM.pdf
+[   5.5] tic.cms.nba.com/referee/injuryreport/Injury-Report_2025-03-05_05PM.pdf None
+[   5.5] HTTP 403 https://ak-static.cms.nba.com/referee/injuryreport/Injury-Report_2025-03-05_01PM.pdf
+[   5.5] tic.cms.nba.com/referee/injuryreport/Injury-Report_2025-03-05_01PM.pdf None
+[   5.5] HTTP 403 https://ak-static.cms.nba.com/referee/injuryreport/Injury-Report_2026-02-05_05PM.pdf
+[   5.5] tic.cms.nba.com/referee/injuryreport/Injury-Report_2026-02-05_05PM.pdf None
+[   5.5] HTTP 403 https://ak-static.cms.nba.com/referee/injuryreport/Injury-Report_2026-02-05_05_00PM.pdf
+[   5.5] .cms.nba.com/referee/injuryreport/Injury-Report_2026-02-05_05_00PM.pdf None
+[   5.6] HTTP 403 https://ak-static.cms.nba.com/referee/injuryreport/Injury-Report_2026-12-15_05_00PM.pdf
+[   5.6] .cms.nba.com/referee/injuryreport/Injury-Report_2026-12-15_05_00PM.pdf None
+[   5.6] .cms.nba.com/referee/injuryreport/Injury-Report_2026-12-15_05_15PM.pdf None
+[   5.6] tic.cms.nba.com/referee/injuryreport/Injury-Report_2026-12-15_05PM.pdf None
+[   5.6] {'ok api.elections.kalshi.com': 651, '429 api.elections.kalshi.com': 12, 'ok site.api.espn.com': 2, '403 cdn.nba.com': 2, 'ok official.nba.com': 1, '403 ak-static.cms.nba.com': 7}
