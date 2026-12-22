@@ -1,0 +1,201 @@
+eje del campo (rumbo del eje largo, OSM): {'BAL00': 104, 'BOS00': 160, 'CAR00': 150, 'CHI98': 170, 'CIN00': 143, 'CLE00': 51, 'DEN00': 175, 'GNB00': 174, 'JAX00': 15, 'KAN00': 142, 'LAX99': 84, 'MIA00': 127, 'MIN98': 85, 'NAS00': 161, 'NYC01': 172, 'PHI00': 167, 'SEA00': 6, 'SFO01': 157, 'WAS00': 124}
+partidos al aire libre (local, 2006-2026) con total: 4066 · con ERA5 4066 · con previsión 897 · con previous-runs 515 · con eje 3052
+
+0) Regla vigente (viento ≥10 → menos; medido, o previsto si no hay medido) por fase: E   +4.1% n 705 z+1.12 · L  +10.4% n 310 z+1.88 · C  +15.9% n 345 z+3.13
+   viento medido (nflverse) vs ERA5: r 0.68; medias 8.4 vs 7.8 mph (n 3745)
+   medido vs previsto (hora del saque): r 0.71; medias 8.1 vs 7.2 (n 670)
+   previsto a −0 días vs previsión final: r 1.00 (n 897); acierta ≥10 (sens/precisión) 100%/100%
+   previsto a −1 días vs previsión final: r 0.77 (n 515); acierta ≥10 (sens/precisión) 80%/64%
+   previsto a −2 días vs previsión final: r 0.72 (n 515); acierta ≥10 (sens/precisión) 81%/57%
+   previsto a −3 días vs previsión final: r 0.71 (n 513); acierta ≥10 (sens/precisión) 78%/59%
+   previsto a −4 días vs previsión final: r 0.65 (n 512); acierta ≥10 (sens/precisión) 69%/50%
+   previsto a −5 días vs previsión final: r 0.57 (n 512); acierta ≥10 (sens/precisión) 59%/49%
+   previsto a −6 días vs previsión final: r 0.48 (n 512); acierta ≥10 (sens/precisión) 59%/46%
+
+1) Física: puntos − línea de cierre según la componente del viento (ERA5) a lo largo del eje y cruzada
+   a lo largo del eje    0- 4 mph: n 1449 · puntos − línea +1.07 · menos gana 47.3 %
+   a lo largo del eje    4- 7 mph: n  803 · puntos − línea +0.45 · menos gana 49.6 %
+   a lo largo del eje    7-10 mph: n  453 · puntos − línea -1.64 · menos gana 58.5 %
+   a lo largo del eje   10- ∞ mph: n  347 · puntos − línea -0.96 · menos gana 53.0 %
+   cruzada               0- 4 mph: n 1487 · puntos − línea +0.93 · menos gana 47.8 %
+   cruzada               4- 7 mph: n  821 · puntos − línea +0.37 · menos gana 49.1 %
+   cruzada               7-10 mph: n  442 · puntos − línea -0.84 · menos gana 56.1 %
+   cruzada              10- ∞ mph: n  302 · puntos − línea -1.55 · menos gana 56.6 %
+   ERA5 ≥8 mph, ángulo con el eje  0-30°: n  453 · puntos − línea -0.84
+   ERA5 ≥8 mph, ángulo con el eje 30-60°: n  447 · puntos − línea -1.32
+   ERA5 ≥8 mph, ángulo con el eje 60-91°: n  392 · puntos − línea -1.30
+   regla vigente con viento ERA5 a 0-45° del eje:   +4.0% n 534 z+0.94
+   regla vigente con viento ERA5 a 45-91° del eje:  +13.7% n 511 z+3.21
+
+2) Familias (cuota real de cierre del «menos», nflverse)
+
+== [mejora de ROI dentro de la regla] viento por el eje (ERA5) vs cruzado
+   ángulo con el eje <30°                   E dif  -14.1 pp z-1.54 (subconj. -5.4% n176) | L dif  -16.4 pp z-1.28 (subconj. +0.9% n93) | C dif   -1.8 pp z-0.16 (subconj. +14.0% n105)
+   ángulo con el eje <45°                   E dif  -15.4 pp z-1.77 (subconj. -3.7% n260) | L dif  -13.8 pp z-1.12 (subconj. +4.5% n129) | C dif   +4.0 pp z+0.36 (subconj. +17.1% n145)
+   ángulo con el eje <60°                   E dif   -3.4 pp z-0.35 (subconj. +2.8% n360) | L dif   -7.2 pp z-0.52 (subconj. +9.2% n179) | C dif   +3.2 pp z+0.26 (subconj. +16.1% n204)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] viento cruzado (ERA5) vs por el eje
+   ángulo con el eje ≥45°                   E dif  +15.4 pp z+1.77 (subconj. +11.7% n246) | L dif  +13.8 pp z+1.12 (subconj. +18.3% n121) | C dif   -4.0 pp z-0.36 (subconj. +13.1% n144)
+   ángulo con el eje ≥60°                   E dif   +3.4 pp z+0.35 (subconj. +6.2% n146) | L dif   +7.2 pp z+0.52 (subconj. +16.3% n71) | C dif   -3.2 pp z-0.26 (subconj. +12.9% n85)
+   ángulo con el eje ≥75°                   E dif   -3.4 pp z-0.27 (subconj. +0.9% n74) | L dif  +22.5 pp z+1.22 (subconj. +31.0% n30) | C dif  -11.4 pp z-0.72 (subconj. +5.5% n44)
+   ✗ elegida, falla a ciegas: «ángulo con el eje ≥45°» CIEGO dif -4.0 pp z-0.36, subconjunto  +13.1% n 144 z+1.67
+
+== [mejora de ROI dentro de la regla] rachas altas (ERA5) dentro de la regla
+   rachas ≥20 mph                           E dif  +13.4 pp z+1.59 (subconj. +7.5% n524) | L dif   -9.0 pp z-0.68 (subconj. +8.3% n240) | C dif  +15.3 pp z+1.17 (subconj. +18.9% n278)
+   rachas ≥25 mph                           E dif   +0.9 pp z+0.13 (subconj. +4.6% n307) | L dif   +2.1 pp z+0.19 (subconj. +11.5% n149) | C dif  +10.0 pp z+0.99 (subconj. +20.9% n173)
+   rachas ≥30 mph                           E dif   -2.9 pp z-0.31 (subconj. +1.8% n138) | L dif  +12.7 pp z+1.02 (subconj. +19.8% n80) | C dif   -6.3 pp z-0.53 (subconj. +11.2% n86)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] racha/medio alto (viento racheado)
+   racha/medio ≥1.6                         E dif   +nan pp z+0.00 (subconj. +4.3% n704) | L dif   +nan pp z+0.00 (subconj. +9.9% n306) | C dif   +nan pp z+0.00 (subconj. +16.7% n331)
+   racha/medio ≥1.8                         E dif  +12.4 pp z+0.71 (subconj. +4.7% n671) | L dif   -8.9 pp z-0.50 (subconj. +9.4% n275) | C dif  +22.2 pp z+1.30 (subconj. +18.2% n309)
+   racha/medio ≥2.0                         E dif  -13.2 pp z-1.39 (subconj. +1.7% n575) | L dif  -27.4 pp z-2.36 (subconj. +1.8% n213) | C dif   +6.8 pp z+0.58 (subconj. +17.6% n258)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] lluvia o nieve (ERA5) dentro de la regla
+   lluvia ≥0.5 mm/3 h o nieve               E dif   +2.0 pp z+0.21 (subconj. +5.8% n122) | L dif  +39.3 pp z+2.99 (subconj. +42.4% n58) | C dif  +17.8 pp z+1.43 (subconj. +30.2% n68)
+   lluvia ≥1 mm/3 h o nieve                 E dif   -2.1 pp z-0.19 (subconj. +2.3% n90) | L dif  +37.8 pp z+2.59 (subconj. +42.8% n44) | C dif  +16.3 pp z+1.23 (subconj. +29.4% n58)
+   lluvia ≥2 mm/3 h o nieve                 E dif   -9.8 pp z-0.80 (subconj. -4.7% n72) | L dif  +39.8 pp z+2.51 (subconj. +45.7% n35) | C dif  +24.4 pp z+1.67 (subconj. +37.3% n42)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] línea alta dentro de la regla
+   total ≥42                                E dif   +1.4 pp z+0.20 (subconj. +4.8% n374) | L dif   +8.1 pp z+0.62 (subconj. +12.3% n235) | C dif   +3.0 pp z+0.29 (subconj. +17.0% n222)
+   total ≥44                                E dif   +9.0 pp z+1.18 (subconj. +9.6% n270) | L dif   -1.0 pp z-0.09 (subconj. +10.0% n183) | C dif   -4.1 pp z-0.41 (subconj. +13.6% n156)
+   total ≥46                                E dif   +3.8 pp z+0.42 (subconj. +7.1% n152) | L dif   +5.5 pp z+0.48 (subconj. +13.9% n113) | C dif   -2.0 pp z-0.18 (subconj. +14.5% n103)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] viento muy fuerte dentro de la regla
+   viento ≥13                               E dif   +4.8 pp z+0.66 (subconj. +6.4% n372) | L dif   -7.7 pp z-0.70 (subconj. +6.6% n159) | C dif   +5.5 pp z+0.54 (subconj. +18.7% n170)
+   viento ≥15                               E dif   +9.0 pp z+1.17 (subconj. +9.9% n253) | L dif  -14.4 pp z-1.24 (subconj. +1.0% n108) | C dif   -1.6 pp z-0.14 (subconj. +14.7% n97)
+   viento ≥18                               E dif  +19.1 pp z+1.97 (subconj. +19.9% n119) | L dif  -27.0 pp z-1.55 (subconj. -13.5% n36) | C dif   +5.0 pp z+0.31 (subconj. +20.4% n38)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [mejora de ROI dentro de la regla] frío dentro de la regla (ERA5)
+   ≤0 °C                                    E dif  -24.5 pp z-2.10 (subconj. -17.6% n78) | L dif   -2.5 pp z-0.13 (subconj. +8.0% n27) | C dif   -7.9 pp z-0.47 (subconj. +8.8% n37)
+   ≤5 °C                                    E dif   +0.1 pp z+0.01 (subconj. +4.2% n144) | L dif   -2.5 pp z-0.19 (subconj. +8.5% n70) | C dif   -5.6 pp z-0.47 (subconj. +11.7% n84)
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [volumen] viento por el eje fuera de la regla (ERA5)
+   componente por el eje ≥5 y regla no salta    ENTRENO   +1.2% n 205 z+0.18 | ELEGIR   +5.8% n 163 z+0.75 | CIEGO   -8.4% n 183 z-1.18
+   componente por el eje ≥6 y regla no salta    ENTRENO   +8.9% n 133 z+1.06 | ELEGIR   +8.6% n 119 z+0.96 | CIEGO   -3.7% n 136 z-0.44
+   componente por el eje ≥7 y regla no salta    ENTRENO  +18.8% n  79 z+1.74 | ELEGIR  +16.9% n  82 z+1.59 | CIEGO   +5.0% n  90 z+0.49
+   componente por el eje ≥8 y regla no salta    ENTRENO  +17.5% n  45 z+1.21 | ELEGIR  +13.2% n  64 z+1.09 | CIEGO  +16.0% n  55 z+1.24
+   ✗ elegida, falla a ciegas: «componente por el eje ≥7 y regla no salta» CIEGO   +5.0% n  90 z+0.49
+
+== [volumen] rachas sin viento medio (ERA5)
+   rachas ≥18 y regla no salta                  ENTRENO   -0.7% n 327 z-0.12 | ELEGIR   -8.6% n 190 z-1.22 | CIEGO   +4.0% n 211 z+0.60
+   rachas ≥20 y regla no salta                  ENTRENO   +8.9% n 212 z+1.32 | ELEGIR   -1.0% n 126 z-0.11 | CIEGO  +14.9% n 146 z+1.89
+   rachas ≥25 y regla no salta                  ENTRENO  +20.9% n  58 z+1.67 | ELEGIR   +4.6% n  41 z+0.30 | CIEGO  +30.8% n  43 z+2.19
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [volumen] lluvia + viento moderado (ERA5)
+   lluvia ≥1 mm/3 h y viento 5-10               ENTRENO   -2.4% n  68 z-0.20 | ELEGIR   -2.0% n  42 z-0.13 | CIEGO  +26.1% n  52 z+2.03
+   lluvia ≥1 mm/3 h y viento 7-10               ENTRENO  -10.1% n  39 z-0.64 | ELEGIR   -1.6% n  22 z-0.08 | CIEGO  +30.3% n  37 z+2.01
+   lluvia ≥2 mm/3 h y viento 5-10               ENTRENO   -5.2% n  33 z-0.30 | ELEGIR  +19.2% n  23 z+0.94 | CIEGO  +17.9% n  36 z+1.13
+   lluvia ≥2 mm/3 h y viento 7-10               ENTRENO   +nan% n  17 z+0.00 | ELEGIR   +nan% n  13 z+0.00 | CIEGO  +23.8% n  25 z+1.25
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [volumen] nieve (ERA5) sin viento
+   nieve ≥0.3 cm/3 h y regla no salta           ENTRENO   +nan% n   7 z+0.00 | ELEGIR   +nan% n   6 z+0.00 | CIEGO   +nan% n   8 z+0.00
+   nieve ≥1 cm/3 h y regla no salta             ENTRENO   +nan% n   3 z+0.00 | ELEGIR   +nan% n   4 z+0.00 | CIEGO   +nan% n   3 z+0.00
+   nieve ≥2 cm/3 h y regla no salta             ENTRENO   +nan% n   1 z+0.00 | ELEGIR   +nan% n   2 z+0.00 | CIEGO   +nan% n   0 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [volumen] umbral más bajo
+   viento 7-10 mph                              ENTRENO   +2.4% n 449 z+0.52 | ELEGIR   +4.7% n 222 z+0.72 | CIEGO   -9.4% n 274 z-1.62
+   viento 8-10 mph                              ENTRENO   -1.2% n 306 z-0.22 | ELEGIR   +5.5% n 133 z+0.65 | CIEGO   -9.2% n 176 z-1.27
+   viento 9-10 mph                              ENTRENO   -7.5% n 125 z-0.86 | ELEGIR   +7.0% n  62 z+0.56 | CIEGO   -9.9% n  81 z-0.92
+   → ninguna pasa ENTRENO+ELEGIR
+
+== [volumen] ERA5 ≥ umbral cuando el medido no llega a 10
+   ERA5 ≥8 y medido <10                         ENTRENO  +11.6% n 228 z+1.80 | ELEGIR   -1.2% n 166 z-0.16 | CIEGO   +7.8% n 175 z+1.08
+   ERA5 ≥10 y medido <10                        ENTRENO   +3.3% n  78 z+0.30 | ELEGIR   +4.5% n  71 z+0.39 | CIEGO  +19.2% n  78 z+1.79
+   ERA5 ≥12 y medido <10                        ENTRENO  -11.8% n  31 z-0.66 | ELEGIR  -18.7% n  24 z-0.93 | CIEGO  +40.2% n  29 z+2.45
+   → ninguna pasa ENTRENO+ELEGIR
+
+3) ¿Basta la previsión de días antes? «menos» al CIERRE según la previsión a −k días ≥10 mph (previous-runs)
+   −0 días 2021-23:  +23.7% n 142 z+3.04   −0 días 2024-26:   +8.1% n 122 z+0.94
+   −1 días 2021-23:   +nan% n   2 z+0.00   −1 días 2024-26:   +7.0% n 152 z+0.90
+   −2 días 2021-23:   +nan% n   1 z+0.00   −2 días 2024-26:   +6.8% n 174 z+0.93
+   −3 días 2021-23:   +nan% n   0 z+0.00   −3 días 2024-26:   -0.9% n 162 z-0.12
+   −4 días 2021-23:   +nan% n   0 z+0.00   −4 días 2024-26:   +0.7% n 167 z+0.09
+   −5 días 2021-23:   +nan% n   0 z+0.00   −5 días 2024-26:   +2.1% n 146 z+0.27
+   −6 días 2021-23:   +nan% n   0 z+0.00   −6 días 2024-26:   +8.1% n 156 z+1.06
+
+4) Apertura → cierre (ESPN core: 637 partidos al aire libre con apertura y cierre, casas ['DraftKings', 'ESPN BET'], temporadas ['2023', '2024', '2025', '2026'])
+   previsto <5    n 219 · movimiento medio -0.52 pts (cae ≥1: 47 %) · menos a la APERTURA  -11.8% n 219 z-1.83 · al CIERRE  -18.1% n 219 z-2.83
+   previsto 5-10  n 272 · movimiento medio -0.73 pts (cae ≥1: 48 %) · menos a la APERTURA   -7.5% n 272 z-1.29 · al CIERRE  -12.9% n 272 z-2.24
+   previsto ≥10   n 146 · movimiento medio -1.82 pts (cae ≥1: 70 %) · menos a la APERTURA  +22.6% n 146 z+2.98 · al CIERRE   +7.8% n 146 z+0.99
+   previsto ≥15   n  26 · movimiento medio -2.48 pts (cae ≥1: 85 %) · menos a la APERTURA  +24.6% n  26 z+1.36 · al CIERRE   +3.2% n  26 z+0.17
+   «menos» a la APERTURA según la previsión a −k días ≥10 (lo que se sabría al abrir la línea ~6-7 días antes es k=6):
+     −0 días: apertura  +22.6% n 146 z+2.98 · cierre   +7.8% n 146 z+0.99
+     −1 días: apertura  +14.7% n 155 z+1.95 · cierre   +5.1% n 155 z+0.66
+     −2 días: apertura  +16.1% n 176 z+2.29 · cierre   +5.8% n 176 z+0.80
+     −3 días: apertura   +9.1% n 163 z+1.23 · cierre   -2.4% n 163 z-0.32
+     −4 días: apertura  +12.0% n 169 z+1.65 · cierre   -1.4% n 169 z-0.18
+     −5 días: apertura  +13.1% n 147 z+1.69 · cierre   +1.6% n 147 z+0.21
+     −6 días: apertura  +16.2% n 158 z+2.17 · cierre   +5.6% n 158 z+0.74
+
+5) Regla vigente a la cuota de Bet365 (ESPN guarda el total pre-partido de Bet365 2019-2024: 900 partidos al aire libre)
+   viento ≥10: Bet365   +8.5% n 309 z+1.57 (cuota media 1.917) · mismos partidos con la cuota de nflverse  +20.0% n 312 z+3.74
+   viento ≥12: Bet365  +10.7% n 211 z+1.64 (cuota media 1.918) · mismos partidos con la cuota de nflverse  +21.2% n 211 z+3.27
+   viento ≥15: Bet365   +1.5% n 100 z+0.16 (cuota media 1.921) · mismos partidos con la cuota de nflverse  +12.4% n 100 z+1.29
+   diferencia línea Bet365 − cierre nflverse: media -1.07
+
+== [apertura] viento (previsto −6 días en el ciego) → menos a la línea de APERTURA
+   viento ≥8                                    ENTRENO   -0.7% n 788 z-0.20 | ELEGIR  +12.0% n 646 z+3.24 | CIEGO  +10.7% n 242 z+1.75
+   viento ≥10                                   ENTRENO   +0.3% n 556 z+0.06 | ELEGIR  +18.0% n 440 z+4.07 | CIEGO  +16.2% n 158 z+2.17
+   viento ≥12                                   ENTRENO   +6.1% n 367 z+1.23 | ELEGIR  +19.2% n 298 z+3.57 | CIEGO  +32.9% n  95 z+3.62
+   viento ≥15                                   ENTRENO  +12.5% n 202 z+1.88 | ELEGIR  +20.2% n 154 z+2.72 | CIEGO  +41.5% n  27 z+2.53
+   ✅ APRUEBA «viento ≥12» CIEGO  +32.9% n  95 z+3.62  (⚠ >30 %: sospechoso)
+
+RESUMEN: 15 familias, 47 variantes · pasan ENTRENO+ELEGIR 3 (azar ~0.6) · aprueban 1 (azar ~0.03): [('[apertura] viento (previsto −6 días en el ciego) → menos a la línea de APERTURA', 'viento ≥12', 32.9, 95, 3.62)]
+
+8) Precio: regla vigente CIEGO 2021-26, n 345, acierto 60.3 %
+   cuota 1.83: ROI +10.3 % (z +2.14) · Kelly completo 12.4 % del banco · ¼ Kelly con acierto encogido a 57 %: 1.3 %
+   cuota 1.87: ROI +12.7 % (z +2.58) · Kelly completo 14.6 % del banco · ¼ Kelly con acierto encogido a 57 %: 1.9 %
+   cuota 1.91: ROI +15.2 % (z +3.01) · Kelly completo 16.7 % del banco · ¼ Kelly con acierto encogido a 57 %: 2.4 %
+   cuota 1.95: ROI +17.6 % (z +3.41) · Kelly completo 18.5 % del banco · ¼ Kelly con acierto encogido a 57 %: 2.9 %
+   todas las fases 2006-26 a cuota 1,87:   +4.2% n1360 z+1.68
+
+9) Partidos 2026 con la regla (previsto/medido ≥10) y lo que dirían los filtros estudiados (ninguno aprobado):
+   2026-09-14 DEN@KC línea 42.5 total 41 → GANA · viento 13 · ERA5 12 rachas 28 ángulo eje 45° lluvia 0.0 T 31 °C · −6 días 4.9
+   2026-09-20 NO@BAL línea 45.5 total 41 → GANA · viento 10 · ERA5 5 rachas 16 ángulo eje 68° lluvia 0.7 T 25 °C · −6 días 8.4
+   2026-09-20 JAX@DEN línea 45.5 total 33 → GANA · viento 12 · ERA5 6 rachas 21 ángulo eje 35° lluvia 1.0 T 23 °C · −6 días 3.7
+   2026-09-20 IND@KC línea 46.5 total 63 → pierde · viento 10 · ERA5 5 rachas 14 ángulo eje 29° lluvia 0.0 T 21 °C · −6 días 8.0
+   2026-09-27 LAC@BUF línea 50.5 total 40 → GANA · viento 12 · ERA5 11 rachas 25 ángulo eje nan° lluvia 0.0 T 19 °C · −6 días 2.3
+   2026-09-27 CAR@CLE línea 41.5 total 39 → GANA · viento 12 · ERA5 10 rachas 16 ángulo eje 58° lluvia 0.0 T 19 °C · −6 días 3.0
+   2026-09-27 TEN@NYG línea 37.5 total 19 → GANA · viento 10 · ERA5 12 rachas 29 ángulo eje 62° lluvia 2.6 T 18 °C · −6 días 7.4
+   2026-09-27 CIN@PIT línea 42.5 total 57 → pierde · viento 12 · ERA5 12 rachas 28 ángulo eje nan° lluvia 0.0 T 21 °C · −6 días 0.4
+   2026-09-27 SEA@WAS línea 40.5 total 64 → pierde · viento 13 · ERA5 14 rachas 28 ángulo eje 16° lluvia 2.8 T 16 °C · −6 días 5.4
+   2026-09-27 LA@DEN línea 43.5 total 56 → pierde · viento 10 · ERA5 4 rachas 15 ángulo eje 79° lluvia 0.4 T 24 °C · −6 días 11.0
+   2026-10-01 PIT@CLE línea 38.5 total 51 → pierde · viento 11 · ERA5 14 rachas 20 ángulo eje 34° lluvia 0.0 T 25 °C · −6 días 9.0
+   2026-10-04 NE@BUF línea 49.5 total 55 → pierde · viento 11 · ERA5 11 rachas 26 ángulo eje nan° lluvia 0.2 T 19 °C · −6 días 3.4
+   2026-10-11 NYG@WAS línea 41.5 total 54 → pierde · viento 11 · ERA5 8 rachas 23 ángulo eje 88° lluvia 2.6 T 18 °C · −6 días 9.4
+   2026-10-18 PIT@TB línea 38.5 total 45 → pierde · viento 14 · ERA5 13 rachas 30 ángulo eje nan° lluvia 0.0 T 26 °C · −6 días 23.2
+   2026-10-18 LAC@KC línea 41.5 total 28 → GANA · viento 11 · ERA5 10 rachas 22 ángulo eje 37° lluvia 0.0 T 18 °C · −6 días 13.2
+   2026-10-19 WAS@SF línea 51.5 total 40 → GANA · viento 14 · ERA5 7 rachas 20 ángulo eje 28° lluvia 0.0 T 17 °C · −6 días 9.7
+   2026-10-25 SF@ATL línea 49.5 total 49 → GANA · viento 10 · ERA5 8 rachas 25 ángulo eje nan° lluvia 0.0 T 19 °C · −6 días 10.5
+   2026-11-01 IND@JAX línea 45.5 total 49 → pierde · viento 10 · ERA5 12 rachas 32 ángulo eje 57° lluvia 1.6 T 24 °C · −6 días 9.3
+   2026-11-01 KC@DEN línea 41.5 total 52 → pierde · viento 13 · ERA5 4 rachas 16 ángulo eje 10° lluvia 0.0 T 16 °C · −6 días 6.7
+   2026-11-08 DAL@IND línea 51.5 total 50 → GANA · viento 12 · ERA5 10 rachas 24 ángulo eje nan° lluvia 0.0 T 14 °C · −6 días 4.3
+   2026-11-08 NYG@PHI línea 38.5 total 30 → GANA · viento 10 · ERA5 9 rachas 22 ángulo eje 84° lluvia 0.0 T 15 °C · −6 días 6.3
+   2026-11-08 LA@WAS línea 48.5 total 33 → GANA · viento 10 · ERA5 7 rachas 20 ángulo eje 53° lluvia 0.0 T 15 °C · −6 días 6.1
+   2026-11-08 ARI@SEA línea 39.5 total 20 → GANA · viento 11 · ERA5 11 rachas 30 ángulo eje 20° lluvia 0.0 T 14 °C · −6 días 15.3
+   2026-11-15 HOU@CLE línea 40.5 total 51 → pierde · viento 13 · ERA5 12 rachas 18 ángulo eje 83° lluvia 0.3 T 8 °C · −6 días 11.9
+   2026-11-15 BUF@NYJ línea 50.5 total 43 → GANA · viento 10 · ERA5 8 rachas 23 ángulo eje 27° lluvia 0.0 T 10 °C · −6 días 15.2
+   2026-11-22 MIA@BUF línea 45.5 total 35 → GANA · viento 11 · ERA5 8 rachas 18 ángulo eje nan° lluvia 0.0 T 17 °C · −6 días 13.8
+   2026-11-22 NO@CHI línea 47.5 total 34 → GANA · viento 10 · ERA5 12 rachas 28 ángulo eje 47° lluvia 0.8 T 12 °C · −6 días 10.1
+   2026-11-22 ARI@KC línea 40.5 total 41 → pierde · viento 16 · ERA5 12 rachas 29 ángulo eje 23° lluvia 0.0 T 9 °C · −6 días 10.1
+   2026-11-26 KC@BUF línea 46.5 total 23 → GANA · viento 14 · ERA5 19 rachas 45 ángulo eje nan° lluvia 14.0 T 2 °C · −6 días 14.3
+   2026-11-27 DEN@PIT línea 36.5 total 32 → GANA · viento 13 · ERA5 12 rachas 30 ángulo eje nan° lluvia 0.8 T 4 °C · −6 días 9.9
+   2026-11-29 SEA@SF línea 40.5 total 37 → GANA · viento 11 · ERA5 10 rachas 25 ángulo eje 15° lluvia 0.3 T 18 °C · −6 días 12.2
+   2026-12-06 CIN@CLE línea 39.5 total 37 → GANA · viento 11 · ERA5 17 rachas 28 ángulo eje 74° lluvia 2.8 T 14 °C · −6 días 5.3
+   2026-12-06 HOU@PIT línea 36.5 total 23 → GANA · viento 11 · ERA5 13 rachas 32 ángulo eje nan° lluvia 6.5 T 14 °C · −6 días 14.0
+   2026-12-07 DAL@SEA línea 50.5 total 46 → GANA · viento 10 · ERA5 14 rachas 28 ángulo eje 0° lluvia 0.0 T 10 °C · −6 días 3.1
+   2026-12-13 TB@BAL línea 43.5 total 65 → pierde · viento 12 · ERA5 6 rachas 17 ángulo eje 89° lluvia 0.0 T 13 °C · −6 días 7.7
+   2026-12-13 ATL@CLE línea 37.5 total 40 → pierde · viento 11 · ERA5 9 rachas 16 ángulo eje 26° lluvia 0.3 T 9 °C · −6 días 12.1
+   2026-12-13 CHI@MIA línea 39.5 total 52 → pierde · viento 17 · ERA5 10 rachas 28 ángulo eje 18° lluvia 1.5 T 26 °C · −6 días 18.6
+   2026-12-13 DEN@NYJ línea 43.5 total 46 → pierde · viento 10 · ERA5 7 rachas 17 ángulo eje 2° lluvia 0.0 T 12 °C · −6 días 7.4
+   2026-12-13 HOU@WAS línea 44.5 total 41 → GANA · viento 11 · ERA5 8 rachas 21 ángulo eje 59° lluvia 0.0 T 13 °C · −6 días 9.3
