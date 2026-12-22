@@ -1,0 +1,17 @@
+KXUFCFIGHT mercados 1734 con volumen 1727 con velas 1721 7 min
+KXUFCDISTANCE mercados 590 con volumen 588 con velas 587 10 min
+KXUFCMOF mercados 2004 con volumen 1938 con velas 1935 18 min
+KXUFCROUNDS mercados 1100 con volumen 1088 con velas 1086 23 min
+KXUFCMOV mercados 4137 con volumen 4120 con velas 4114 41 min
+KXBOXING mercados 1392 con volumen 1388 con velas 1386 47 min
+KXBOXINGMOV mercados 545 con volumen 387 con velas 387 48 min
+KXBOXINGDISTANCE mercados 107 con volumen 69 con velas 69 49 min
+KXBOXINGROUNDS mercados 20 con volumen 19 con velas 19 49 min
+KXMMAFIGHT mercados 180 con volumen 180 con velas 180 49 min
+KXDARTSMATCH mercados 3432 con volumen 3208 con velas 3138 65 min
+KXBAREKNUCKLEMATCH mercados 64 con volumen 48 con velas 48 65 min
+KXPGAMAKECUT mercados 4808 con volumen 4493 con velas 4493 84 min
+KXDPWORLDTOURMAKECUT mercados 3755 con volumen 2282 con velas 2256 94 min
+KXPGAROUNDSCORE mercados 3210 con volumen 3088 con velas 3088 108 min
+KXPGA3BALL mercados 5826 con volumen 5121 con velas 5121 129 min
+kalshi 129.5 min
