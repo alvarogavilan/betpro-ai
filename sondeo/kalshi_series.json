@@ -1,0 +1,114 @@
+[
+{
+"ticker": "KXINDYCARPOLE",
+"title": "IndyCar Pole Position",
+"n": 75,
+"vol": 36664.93,
+"eventos": 3
+},
+{
+"ticker": "KXASIACUPCRICKET",
+"title": "Asia Cup Winner",
+"n": 8,
+"vol": 562422.0,
+"eventos": 1
+},
+{
+"ticker": "KXNCAAMBUAC",
+"title": "United Athletic Conference Conference Tournament",
+"n": 0,
+"vol": 0,
+"eventos": 0
+},
+{
+"ticker": "KXWOMHOCKEYSPREAD",
+"title": "Winter Olympics Men's Hockey Spread",
+"n": 125,
+"vol": 3707937.0,
+"eventos": 30
+},
+{
+"ticker": "KXBBALLUSACOACH",
+"title": "Summer Olympics USA Men's Basketball Head Coach",
+"n": 0,
+"vol": 0,
+"eventos": 0
+},
+{
+"ticker": "KXCYCLINGSTAGE",
+"title": "Cycling Stage Winner",
+"n": 7728,
+"vol": 1016838.75,
+"eventos": 42
+},
+{
+"ticker": "KXODIMATCH",
+"title": "Men's ODI Cricket Match",
+"n": 878,
+"vol": 383739398.6,
+"eventos": 391
+},
+{
+"ticker": "KXWONORDIC",
+"title": "Winter Olympics Nordic Combined",
+"n": 221,
+"vol": 167589.0,
+"eventos": 9
+},
+{
+"ticker": "KXWO-XC",
+"title": "Winter Olympics Cross Country Skiing",
+"n": 0,
+"vol": 0,
+"eventos": 0
+},
+{
+"ticker": "KXF1FASTESTLAP",
+"title": "F1 Fastest Lap",
+"n": 60,
+"vol": 124037.0,
+"eventos": 3
+},
+{
+"ticker": "KXSURFCOMPETITION",
+"title": "Surfing Competition Winner",
+"n": 196,
+"vol": 353799.38,
+"eventos": 7
+},
+{
+"ticker": "KXMLBHRDERBYQUAL",
+"title": "Pro Baseball Home Run Derby Selections",
+"n": 33,
+"vol": 213319.08000000002,
+"eventos": 1
+},
+{
+"ticker": "KXNCAAFAAC",
+"title": "American Athletic Conference Champion",
+"n": 14,
+"vol": 492516.49,
+"eventos": 1
+},
+{
+"ticker": "KXIPL",
+"title": "IPL Winner",
+"n": 10,
+"vol": 43231188.46,
+"eventos": 1
+},
+{
+"ticker": "KXMLBHRDERBYLONGEST",
+"title": "Pro Baseball Home Run Derby Player to Hit Longest",
+"n": 8,
+"vol": 1188539.29,
+"eventos": 1
+},
+{
+"ticker": "KXT20MATCH",
+"title": "Men's T20 Cricket Match",
+"n": 4796,
+"vol": 1005804281.8,
+"eventos": 2295
+}
+]

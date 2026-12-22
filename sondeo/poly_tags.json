@@ -1,0 +1,149 @@
+{
+"formula1": {
+"cerrados": 503,
+"ejemplos": [
+"Will Max Verstappen win the 2024 Spanish Grand Prix?",
+"F1 2024 Drivers Champion",
+"British Grand Prix Winner",
+"F1 Italian Grand Prix Winner ",
+"F1 Italian Grand Prix \u2013 Constructor Matchups ",
+"F1 Italian Grand Prix \u2013 Head to Head Matchups "
+]
+},
+"f1": {
+"cerrados": 487,
+"ejemplos": [
+"F1 Constructors Champion",
+"Italian Grand Prix Winner",
+"Azerbaijan Grand Prix Winner",
+"F1 Singapore Grand Prix Winner",
+"F1 Singapore Grand Prix: 2nd Place",
+"F1 Singapore Grand Prix: 3rd Place"
+]
+},
+"nascar": {
+"cerrados": 49,
+"ejemplos": [
+"NASCAR: Coca-Cola 600 Winner ",
+"NASCAR Cracker Barrel 400",
+"NASCAR The Great American Getaway 400 Winner "
+]
+},
+"indycar": {
+"cerrados": 21,
+"ejemplos": [
+"2025 Chevrolet Detroit Grand Prix Winner ",
+"2026 Indy 500: Winner",
+"IndyCar: 2026 Detroit GP Winner"
+]
+},
+"motogp": {
+"cerrados": 11,
+"ejemplos": [
+"MotoGP: Italy Grand Prix Winner ",
+"MotoGP: Netherlands Grand Prix Winner ",
+"MotoGP World Championship Winner "
+]
+},
+"motorsport": {
+"cerrados": 0,
+"ejemplos": []
+},
+"cycling": {
+"cerrados": 26,
+"ejemplos": [
+"Tour de France 2025 Winner",
+"Giro d'Italia 2025 Winner ",
+"Tour de France 2025: Will Tadej Pogacar wear the yellow jersey?"
+]
+},
+"tour-de-france": {
+"cerrados": 14,
+"ejemplos": [
+"Tour de France 2025 Winner",
+"Tour de France 2025: Will Tadej Pogacar wear the yellow jersey?",
+"Tour de France 2025: Will Jonas Vingegaard wear the yellow jersey?"
+]
+},
+"cricket": {
+"cerrados": 2100,
+"ejemplos": [
+"USA vs. India - Cricket T20 World Cup",
+"South Africa vs. Bangladesh - Cricket T20 World Cup",
+"Pakistan vs. Canada - Cricket T20 World Cup",
+"Mumbai Indians vs. Delhi Capitals",
+"Gujarat Titans vs. Lucknow Super Giants",
+"Rajasthan Royals vs. Punjab Kings"
+]
+},
+"sailing": {
+"cerrados": 2,
+"ejemplos": [
+"SailGP Championship Winner ",
+"SailGP \u2013 Emirates Great Britain winner "
+]
+},
+"sailgp": {
+"cerrados": 2,
+"ejemplos": [
+"SailGP Championship Winner ",
+"SailGP \u2013 Emirates Great Britain winner "
+]
+},
+"rowing": {
+"cerrados": 0,
+"ejemplos": []
+},
+"skiing": {
+"cerrados": 1,
+"ejemplos": [
+"Winter Games 2026: Lindsey Vonn to medal?"
+]
+},
+"alpine-skiing": {
+"cerrados": 1,
+"ejemplos": [
+"Winter Games 2026: Lindsey Vonn to medal?"
+]
+},
+"water-polo": {
+"cerrados": 0,
+"ejemplos": []
+},
+"beach-volleyball": {
+"cerrados": 0,
+"ejemplos": []
+},
+"athletics": {
+"cerrados": 0,
+"ejemplos": []
+},
+"track-and-field": {
+"cerrados": 0,
+"ejemplos": []
+},
+"marathon": {
+"cerrados": 13,
+"ejemplos": [
+"New York City Marathon Winner",
+"New York City Marathon Winner",
+"Packy vs Harry: TCS London Marathon - who beats their time by more?"
+]
+},
+"surfing": {
+"cerrados": 0,
+"ejemplos": []
+},
+"triathlon": {
+"cerrados": 0,
+"ejemplos": []
+},
+"horse-racing": {
+"cerrados": 16,
+"ejemplos": [
+"Kentucky Derby Winner",
+"2025 Preakness Stakes Winner ",
+"Will Sovereignty win the Triple Crown?"
+]
+}
+}
