@@ -1,0 +1,22 @@
+partidos: Kalshi 2105 · Polymarket 1988
+con precio temprano y a −90 min: 3820 · |Δ| medio 0.006
+   |Δ| 0.00-0.01: n 2382 · real − precio del lado que SUBE -0.3 pts
+   |Δ| 0.01-0.03: n 1392 · real − precio del lado que SUBE -0.2 pts
+   |Δ| 0.03-0.06: n 33 · real − precio del lado que SUBE -36.1 pts
+   |Δ| 0.06-1.00: n 13 · real − precio del lado que SUBE +4.2 pts
+
+== contra: comprar a −90 min el lado que ha bajado
+   |Δ| ≥0.01  ENTRENO   -3.7% n 774 z-1.00 | ELEGIR   -2.9% n 326 z-0.52 | CIEGO   -1.2% n 338 z-0.21
+   |Δ| ≥0.02  ENTRENO   +5.1% n 102 z+0.51 | ELEGIR  +10.3% n  41 z+0.58 | CIEGO  +20.7% n  42 z+1.31
+   |Δ| ≥0.03  ENTRENO   +nan% n  21 z+0.00 | ELEGIR   +nan% n  15 z+0.00 | CIEGO   +nan% n  10 z+0.00
+   |Δ| ≥0.05  ENTRENO   +nan% n   6 z+0.00 | ELEGIR   +nan% n   6 z+0.00 | CIEGO   +nan% n   3 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== sigue: comprar el lado que ha subido
+   |Δ| ≥0.01  ENTRENO   -4.7% n 774 z-1.34 | ELEGIR   -5.9% n 326 z-1.08 | CIEGO  -12.2% n 338 z-2.45
+   |Δ| ≥0.02  ENTRENO  -13.7% n 102 z-1.44 | ELEGIR  -20.1% n  41 z-1.45 | CIEGO  -35.6% n  42 z-2.71
+   |Δ| ≥0.03  ENTRENO   +nan% n  21 z+0.00 | ELEGIR   +nan% n  15 z+0.00 | CIEGO   +nan% n  10 z+0.00
+   |Δ| ≥0.05  ENTRENO   +nan% n   6 z+0.00 | ELEGIR   +nan% n   6 z+0.00 | CIEGO   +nan% n   3 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+RESUMEN: 2 familias, 8 variantes · pasan ENTRENO+ELEGIR 0 · aprueban 0: ninguna

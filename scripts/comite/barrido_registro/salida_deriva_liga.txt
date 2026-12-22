@@ -1,0 +1,171 @@
+
+######## NBA: 19817 partidos con total (2007-10-30 … 2023-01-16) · base más -5.1% menos -3.9% · cortes 2015-03-10 / 2019-01-15
+   K=50: corr(señal, total − línea del partido) = +0.008 (n 19764)
+   K=150: corr(señal, total − línea del partido) = +0.004 (n 19661)
+   K=400: corr(señal, total − línea del partido) = -0.004 (n 19413)
+
+== nba: deriva de la liga, sigue
+   K50 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -2.3% n 1539 z-0.93 | ELEGIR   -2.4% n  885 z-0.76 | CIEGO   -2.4% n  891 z-0.77
+   K50 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -1.6% n  632 z-0.43 | ELEGIR   +1.6% n  344 z+0.32 | CIEGO   -1.6% n  324 z-0.30
+   K50 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -7.8% n  174 z-1.08 | ELEGIR   -2.4% n   95 z-0.25 | CIEGO   -2.2% n   80 z-0.20
+   K150 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -4.3% n 1526 z-1.77 | ELEGIR   -9.0% n  782 z-2.66 | CIEGO   -4.8% n 1106 z-1.69
+   K150 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -2.2% n  619 z-0.57 | ELEGIR   -2.3% n  260 z-0.39 | CIEGO   -5.7% n  386 z-1.19
+   K150 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -0.9% n  241 z-0.15 | ELEGIR   +nan% n    8 z+0.00 | CIEGO   +9.4% n  178 z+1.34
+   K400 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -3.4% n 1634 z-1.46 | ELEGIR   -3.9% n  794 z-1.15 | CIEGO   -4.2% n 1297 z-1.62
+   K400 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -5.1% n  608 z-1.33 | ELEGIR   -4.0% n  229 z-0.65 | CIEGO  -12.4% n  376 z-2.53
+   K400 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -9.1% n  147 z-1.15 | ELEGIR  -10.3% n   83 z-0.98 | CIEGO  -23.6% n   50 z-1.77
+   → ninguna pasa ENTRENO+ELEGIR
+
+== nba: deriva de la liga, contra
+   K50 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -6.7% n 1539 z-2.78 | ELEGIR   -6.5% n  885 z-2.05 | CIEGO   -6.5% n  891 z-2.05
+   K50 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -7.4% n  632 z-1.95 | ELEGIR  -10.6% n  344 z-2.07 | CIEGO   -7.5% n  324 z-1.41
+   K50 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -1.3% n  174 z-0.17 | ELEGIR   -6.4% n   95 z-0.66 | CIEGO   -6.9% n   80 z-0.65
+   K150 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -4.7% n 1526 z-1.92 | ELEGIR   +0.0% n  782 z+0.01 | CIEGO   -4.1% n 1106 z-1.45
+   K150 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -6.8% n  619 z-1.78 | ELEGIR   -6.7% n  260 z-1.13 | CIEGO   -3.3% n  386 z-0.68
+   K150 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -8.1% n  241 z-1.32 | ELEGIR   +nan% n    8 z+0.00 | CIEGO  -18.4% n  178 z-2.61
+   K400 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -5.5% n 1634 z-2.36 | ELEGIR   -5.1% n  794 z-1.51 | CIEGO   -4.7% n 1297 z-1.78
+   K400 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -3.9% n  608 z-1.00 | ELEGIR   -4.9% n  229 z-0.78 | CIEGO   +3.4% n  376 z+0.69
+   K400 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   +0.0% n  147 z+0.00 | ELEGIR   +1.2% n   83 z+0.11 | CIEGO  +14.5% n   50 z+1.09
+   → ninguna pasa ENTRENO+ELEGIR
+
+######## NHL: 19154 partidos con total (2007-09-29 … 2022-11-27) · base más -4.1% menos -3.5% · cortes 2015-02-19 / 2018-11-23
+   K=50: corr(señal, total − línea del partido) = +0.007 (n 19103)
+   K=150: corr(señal, total − línea del partido) = +0.003 (n 18998)
+   K=400: corr(señal, total − línea del partido) = +0.013 (n 18749)
+
+== nhl: deriva de la liga, sigue
+   K50 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -4.0% n 1691 z-1.76 | ELEGIR   +0.2% n 1158 z+0.09 | CIEGO   -3.1% n  985 z-1.05
+   K50 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -6.4% n  618 z-1.71 | ELEGIR   +3.0% n  490 z+0.71 | CIEGO   +3.5% n  468 z+0.80
+   K50 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -4.0% n  208 z-0.61 | ELEGIR   +1.7% n  208 z+0.28 | CIEGO   +1.4% n  171 z+0.19
+   K150 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -7.0% n 2374 z-3.63 | ELEGIR   -2.0% n 1937 z-0.97 | CIEGO   +1.2% n 1485 z+0.48
+   K150 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -9.0% n  884 z-2.84 | ELEGIR   -2.9% n 1045 z-1.01 | CIEGO   +2.8% n  669 z+0.79
+   K150 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -9.2% n  340 z-1.78 | ELEGIR   -2.0% n  562 z-0.53 | CIEGO   -0.6% n  303 z-0.12
+   K400 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -6.2% n 5032 z-4.72 | ELEGIR   -2.3% n 3049 z-1.35 | CIEGO   -1.3% n 1993 z-0.62
+   K400 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -7.6% n 2709 z-4.24 | ELEGIR   -3.5% n 2459 z-1.88 | CIEGO   +0.7% n 1417 z+0.28
+   K400 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -7.7% n  876 z-2.42 | ELEGIR   -3.2% n 1799 z-1.49 | CIEGO   +4.3% n 1056 z+1.50
+   → ninguna pasa ENTRENO+ELEGIR
+
+== nhl: deriva de la liga, contra
+   K50 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -3.2% n 1691 z-1.43 | ELEGIR   -7.9% n 1158 z-2.91 | CIEGO   -4.9% n  985 z-1.64
+   K50 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -0.6% n  618 z-0.17 | ELEGIR  -10.3% n  490 z-2.48 | CIEGO  -11.5% n  468 z-2.65
+   K50 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -2.9% n  208 z-0.43 | ELEGIR  -10.0% n  208 z-1.60 | CIEGO   -9.3% n  171 z-1.27
+   K150 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -0.4% n 2374 z-0.19 | ELEGIR   -5.3% n 1937 z-2.57 | CIEGO   -9.4% n 1485 z-3.86
+   K150 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   +1.4% n  884 z+0.44 | ELEGIR   -4.7% n 1045 z-1.66 | CIEGO  -10.9% n  669 z-3.00
+   K150 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   +2.0% n  340 z+0.39 | ELEGIR   -6.2% n  562 z-1.62 | CIEGO   -7.9% n  303 z-1.44
+   K400 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -1.1% n 5032 z-0.86 | ELEGIR   -5.2% n 3049 z-3.15 | CIEGO   -7.1% n 1993 z-3.37
+   K400 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   +0.1% n 2709 z+0.08 | ELEGIR   -3.9% n 2459 z-2.11 | CIEGO   -9.2% n 1417 z-3.68
+   K400 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   +0.2% n  876 z+0.08 | ELEGIR   -4.1% n 1799 z-1.90 | CIEGO  -12.6% n 1056 z-4.37
+   → ninguna pasa ENTRENO+ELEGIR
+
+######## MLB: 27976 partidos con total (2010-04-04 … 2021-11-02) · base más -5.3% menos -3.1% · cortes 2015-08-12 / 2018-07-04
+   K=75: corr(señal, total − línea del partido) = +0.004 (n 27899)
+   K=200: corr(señal, total − línea del partido) = +0.011 (n 27768)
+   K=500: corr(señal, total − línea del partido) = +0.014 (n 27468)
+
+== mlb: deriva de la liga, sigue
+   K75 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -7.9% n 3179 z-4.79 | ELEGIR   -0.7% n 2416 z-0.35 | CIEGO   -6.1% n 1889 z-2.84
+   K75 |z|≥2.0 (alto→más, bajo→menos) ENTRENO  -10.5% n 1413 z-4.22 | ELEGIR   -0.9% n 1508 z-0.38 | CIEGO   -4.5% n  941 z-1.49
+   K75 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -9.1% n  577 z-2.32 | ELEGIR   +4.0% n  754 z+1.18 | CIEGO   -0.7% n  416 z-0.15
+   K200 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -6.3% n 5799 z-5.12 | ELEGIR   -2.0% n 3537 z-1.28 | CIEGO   -5.5% n 3588 z-3.55
+   K200 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -6.6% n 3112 z-3.93 | ELEGIR   -0.1% n 2597 z-0.05 | CIEGO   -5.6% n 2183 z-2.82
+   K200 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -7.2% n 1243 z-2.70 | ELEGIR   +0.4% n 2109 z+0.17 | CIEGO   -3.6% n 1166 z-1.31
+   K500 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -6.3% n10012 z-6.70 | ELEGIR   -4.5% n 4648 z-3.25 | CIEGO   -5.4% n 5334 z-4.26
+   K500 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -5.8% n 6498 z-5.01 | ELEGIR   -3.5% n 4189 z-2.42 | CIEGO   -5.1% n 4351 z-3.58
+   K500 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -4.8% n 4290 z-3.37 | ELEGIR   -2.7% n 3511 z-1.72 | CIEGO   -4.3% n 3297 z-2.67
+   → ninguna pasa ENTRENO+ELEGIR
+
+== mlb: deriva de la liga, contra
+   K75 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -0.5% n 3179 z-0.33 | ELEGIR   -7.7% n 2416 z-4.07 | CIEGO   -2.5% n 1889 z-1.17
+   K75 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   +2.1% n 1413 z+0.86 | ELEGIR   -7.7% n 1508 z-3.20 | CIEGO   -4.1% n  941 z-1.37
+   K75 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   +0.6% n  577 z+0.16 | ELEGIR  -12.5% n  754 z-3.68 | CIEGO   -8.0% n  416 z-1.77
+   K200 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -2.2% n 5799 z-1.76 | ELEGIR   -6.3% n 3537 z-4.03 | CIEGO   -2.9% n 3588 z-1.85
+   K200 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -1.8% n 3112 z-1.06 | ELEGIR   -8.2% n 2597 z-4.46 | CIEGO   -2.8% n 2183 z-1.42
+   K200 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -1.3% n 1243 z-0.50 | ELEGIR   -8.6% n 2109 z-4.24 | CIEGO   -4.9% n 1166 z-1.79
+   K500 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -2.1% n10012 z-2.29 | ELEGIR   -3.9% n 4648 z-2.84 | CIEGO   -3.0% n 5334 z-2.32
+   K500 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -2.6% n 6498 z-2.22 | ELEGIR   -4.8% n 4189 z-3.34 | CIEGO   -3.4% n 4351 z-2.39
+   K500 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -3.6% n 4290 z-2.53 | ELEGIR   -5.6% n 3511 z-3.54 | CIEGO   -4.0% n 3297 z-2.49
+   → ninguna pasa ENTRENO+ELEGIR
+
+######## NCAAB: 53935 partidos con total (2007-11-05 … 2021-04-05) · base más -5.3% menos -3.6% · cortes 2015-03-26 / 2018-12-08
+   K=150: corr(señal, total − línea del partido) = +0.015 (n 53784)
+   K=400: corr(señal, total − línea del partido) = +0.016 (n 53487)
+   K=1000: corr(señal, total − línea del partido) = +0.011 (n 52926)
+
+== ncaab: deriva de la liga, sigue
+   K150 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -2.8% n 5132 z-2.09 | ELEGIR   -1.5% n 3172 z-0.90 | CIEGO   -6.5% n 2271 z-3.25
+   K150 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -2.0% n 2247 z-0.99 | ELEGIR   -1.1% n 1546 z-0.46 | CIEGO   -7.1% n  944 z-2.31
+   K150 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -2.2% n  907 z-0.69 | ELEGIR   -1.6% n  897 z-0.51 | CIEGO   -1.2% n  343 z-0.23
+   K400 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -3.0% n 7886 z-2.80 | ELEGIR   -2.9% n 5130 z-2.17 | CIEGO   -4.8% n 2550 z-2.55
+   K400 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -3.3% n 3322 z-1.98 | ELEGIR   -3.6% n 3047 z-2.09 | CIEGO   -6.8% n 1200 z-2.48
+   K400 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -5.9% n 1281 z-2.23 | ELEGIR   -2.2% n 1818 z-0.98 | CIEGO   +1.4% n  405 z+0.30
+   K1000 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -4.3% n 9314 z-4.40 | ELEGIR   -4.0% n 6046 z-3.24 | CIEGO   -6.9% n 3113 z-4.05
+   K1000 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -5.9% n 4562 z-4.18 | ELEGIR   -2.9% n 4131 z-2.00 | CIEGO   -4.8% n 1840 z-2.17
+   K1000 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   -4.8% n 2537 z-2.57 | ELEGIR   -3.4% n 3067 z-1.97 | CIEGO   -8.1% n  909 z-2.56
+   → ninguna pasa ENTRENO+ELEGIR
+
+== ncaab: deriva de la liga, contra
+   K150 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -6.2% n 5132 z-4.70 | ELEGIR   -7.5% n 3172 z-4.44 | CIEGO   -2.5% n 2271 z-1.26
+   K150 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -7.0% n 2247 z-3.50 | ELEGIR   -7.9% n 1546 z-3.27 | CIEGO   -1.9% n  944 z-0.60
+   K150 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -6.8% n  907 z-2.16 | ELEGIR   -7.4% n  897 z-2.32 | CIEGO   -7.9% n  343 z-1.53
+   K400 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -6.0% n 7886 z-5.61 | ELEGIR   -6.1% n 5130 z-4.61 | CIEGO   -4.2% n 2550 z-2.23
+   K400 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -5.7% n 3322 z-3.48 | ELEGIR   -5.4% n 3047 z-3.14 | CIEGO   -2.2% n 1200 z-0.80
+   K400 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -3.1% n 1281 z-1.16 | ELEGIR   -6.8% n 1818 z-3.06 | CIEGO  -10.4% n  405 z-2.20
+   K1000 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -4.7% n 9314 z-4.73 | ELEGIR   -5.0% n 6046 z-4.12 | CIEGO   -2.1% n 3113 z-1.23
+   K1000 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -3.1% n 4562 z-2.22 | ELEGIR   -6.0% n 4131 z-4.09 | CIEGO   -4.2% n 1840 z-1.89
+   K1000 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   -4.2% n 2537 z-2.21 | ELEGIR   -5.6% n 3067 z-3.28 | CIEGO   -0.9% n  909 z-0.30
+   → ninguna pasa ENTRENO+ELEGIR
+
+######## NFL: 5655 partidos con total (2006-09-07 … 2026-12-21) · base más -3.0% menos -2.6% · cortes 2016-11-20 / 2021-12-26
+   K=16: corr(señal, total − línea del partido) = -0.003 (n 5639)
+   K=48: corr(señal, total − línea del partido) = -0.002 (n 5596)
+   K=96: corr(señal, total − línea del partido) = +0.006 (n 5556)
+
+== nfl: deriva de la liga, sigue
+   K16 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -4.3% n  439 z-0.92 | ELEGIR   -1.1% n  253 z-0.19 | CIEGO  -10.3% n  264 z-1.74
+   K16 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -0.1% n  177 z-0.01 | ELEGIR   +3.5% n   82 z+0.32 | CIEGO   -9.9% n   93 z-0.99
+   K16 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   +9.5% n   66 z+0.80 | ELEGIR   -1.7% n   42 z-0.11 | CIEGO   +nan% n    7 z+0.00
+   K48 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -6.6% n  412 z-1.40 | ELEGIR  -10.4% n  220 z-1.58 | CIEGO   -2.2% n  200 z-0.32
+   K48 |z|≥2.0 (alto→más, bajo→menos) ENTRENO  -12.1% n  121 z-1.38 | ELEGIR   -1.7% n   72 z-0.15 | CIEGO   +nan% n   39 z+0.00
+   K48 |z|≥2.5 (alto→más, bajo→menos) ENTRENO   +nan% n    2 z+0.00 | ELEGIR   +nan% n   28 z+0.00 | CIEGO   +nan% n   19 z+0.00
+   K96 |z|≥1.5 (alto→más, bajo→menos) ENTRENO   -3.9% n  631 z-1.01 | ELEGIR   -0.4% n  241 z-0.06 | CIEGO   -9.2% n  167 z-1.25
+   K96 |z|≥2.0 (alto→más, bajo→menos) ENTRENO   -8.3% n  221 z-1.28 | ELEGIR   -7.2% n  123 z-0.81 | CIEGO   +nan% n   15 z+0.00
+   K96 |z|≥2.5 (alto→más, bajo→menos) ENTRENO  -30.0% n   54 z-2.37 | ELEGIR   +nan% n   30 z+0.00 | CIEGO   +nan% n   14 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== nfl: deriva de la liga, contra
+   K16 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   +0.0% n  439 z+0.01 | ELEGIR   -3.6% n  253 z-0.60 | CIEGO   +1.9% n  264 z+0.32
+   K16 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   -4.4% n  177 z-0.60 | ELEGIR   -7.7% n   82 z-0.73 | CIEGO   +2.2% n   93 z+0.22
+   K16 |z|≥2.5 (alto→menos, bajo→más) ENTRENO  -14.4% n   66 z-1.22 | ELEGIR   -3.5% n   42 z-0.24 | CIEGO   +nan% n    7 z+0.00
+   K48 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   +2.1% n  412 z+0.44 | ELEGIR   +5.4% n  220 z+0.83 | CIEGO   -6.0% n  200 z-0.89
+   K48 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   +7.5% n  121 z+0.85 | ELEGIR   -3.1% n   72 z-0.27 | CIEGO   +nan% n   39 z+0.00
+   K48 |z|≥2.5 (alto→menos, bajo→más) ENTRENO   +nan% n    2 z+0.00 | ELEGIR   +nan% n   28 z+0.00 | CIEGO   +nan% n   19 z+0.00
+   K96 |z|≥1.5 (alto→menos, bajo→más) ENTRENO   -0.7% n  631 z-0.19 | ELEGIR   -4.6% n  241 z-0.73 | CIEGO   +0.3% n  167 z+0.04
+   K96 |z|≥2.0 (alto→menos, bajo→más) ENTRENO   +4.0% n  221 z+0.62 | ELEGIR   +2.4% n  123 z+0.28 | CIEGO   +nan% n   15 z+0.00
+   K96 |z|≥2.5 (alto→menos, bajo→más) ENTRENO  +25.6% n   54 z+2.00 | ELEGIR   +nan% n   30 z+0.00 | CIEGO   +nan% n   14 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+######## Descriptivo: 4 primeras semanas tras cambios de régimen (sin elegir nada)
+   NFL 2023 semanas 1-4: n 64 · total − línea +0.63 · más gana 45.3 %
+   NFL 2024 semanas 1-4: n 64 · total − línea -0.49 · más gana 46.9 %
+   NFL 2025 semanas 1-4: n 64 · total − línea +1.44 · más gana 50.0 %
+   NFL 2026 semanas 1-4: n 64 · total − línea +1.23 · más gana 50.0 %
+   MLB 2021 mar-abr: n 651 · total − línea +0.15 · más gana 47.0 % · ROI más -10.0 %
+   MLB 2021 may-jun: n 816 · total − línea +0.69 · más gana 52.4 % · ROI más -0.3 %
+   MLB 2021 jul-oct: n 1268 · total − línea +0.42 · más gana 48.8 % · ROI más -6.6 %
+   MLB 2022 mar-abr: n 554 · total − línea +0.11 · más gana 43.7 % · ROI más -16.5 %
+   MLB 2022 may-jun: n 822 · total − línea +0.64 · más gana 52.2 % · ROI más -0.2 %
+   MLB 2022 jul-oct: n 1328 · total − línea +0.41 · más gana 48.5 % · ROI más -7.2 %
+   MLB 2023 mar-abr: n 715 · total − línea +0.40 · más gana 47.6 % · ROI más -8.7 %
+   MLB 2023 may-jun: n 799 · total − línea +0.34 · más gana 48.9 % · ROI más -6.2 %
+   MLB 2023 jul-oct: n 1246 · total − línea +0.50 · más gana 50.0 % · ROI más -4.5 %
+   MLB 2024 mar-abr: n 685 · total − línea +0.18 · más gana 46.7 % · ROI más -10.4 %
+   MLB 2024 may-jun: n 813 · total − línea +0.46 · más gana 49.2 % · ROI más -5.1 %
+   MLB 2024 jul-oct: n 1196 · total − línea +0.53 · más gana 51.5 % · ROI más -1.1 %
+   MLB 2025 mar-abr: n 679 · total − línea +0.50 · más gana 48.9 % · ROI más -7.0 %
+   MLB 2025 may-jun: n 805 · total − línea +0.21 · más gana 46.0 % · ROI más -12.4 %
+   MLB 2025 jul-oct: n 1212 · total − línea +0.57 · más gana 49.8 % · ROI más -4.9 %
+   MLB 2026 mar-abr: n 468 · total − línea +0.77 · más gana 53.5 % · ROI más +2.2 %
+   MLB 2026 may-jun: n 807 · total − línea +0.44 · más gana 49.0 % · ROI más -6.0 %
+   MLB 2026 jul-oct: n 1195 · total − línea +0.54 · más gana 50.3 % · ROI más -3.6 %
+
+RESUMEN: 10 familias, 90 variantes · pasan ENTRENO+ELEGIR 0 (azar ~0.4) · aprueban 0 (azar ~0.02): ninguna

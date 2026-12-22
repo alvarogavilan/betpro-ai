@@ -1,0 +1,51 @@
+MLB al aire libre con línea ESPN y aire: 8795 · cortes 2024-09-03 / 2025-09-14 · base más -5.5% menos -3.1%
+   pm2_5: mediana 10.0 · p95 24.7 · corr con carreras − línea -0.015
+      ≥p90: n 882 · carreras − línea +0.28 (resto +0.49) · más gana 48.4 %
+      ≥p95: n 445 · carreras − línea +0.13 (resto +0.48) · más gana 48.4 %
+      ≥p99: n 89 · carreras − línea -0.33 (resto +0.47) · más gana 48.2 %
+   carbon_monoxide: mediana 192.0 · p95 336.0 · corr con carreras − línea -0.010
+      ≥p90: n 886 · carreras − línea +0.23 (resto +0.49) · más gana 46.3 %
+      ≥p95: n 451 · carreras − línea -0.04 (resto +0.49) · más gana 44.7 %
+      ≥p99: n 88 · carreras − línea +0.10 (resto +0.47) · más gana 51.8 %
+   ozone: mediana 98.0 · p95 152.0 · corr con carreras − línea +0.008
+      ≥p90: n 908 · carreras − línea +0.45 (resto +0.47) · más gana 49.2 %
+      ≥p95: n 454 · carreras − línea +0.41 (resto +0.47) · más gana 48.3 %
+      ≥p99: n 89 · carreras − línea +0.53 (resto +0.46) · más gana 47.1 %
+
+== pm2_5 alto → menos
+   pm2_5 ≥ p80 del ENTRENO        ENTRENO   -5.6% n  884 z-1.77 | ELEGIR   -4.9% n  374 z-0.99 | CIEGO   +1.5% n  233 z+0.24
+   pm2_5 ≥ p90 del ENTRENO        ENTRENO   -0.7% n  448 z-0.16 | ELEGIR   -2.5% n  184 z-0.35 | CIEGO   -1.3% n   94 z-0.13
+   pm2_5 ≥ p95 del ENTRENO        ENTRENO   -0.4% n  221 z-0.06 | ELEGIR   -2.0% n   67 z-0.17 | CIEGO   -2.6% n   34 z-0.16
+   → ninguna pasa ENTRENO+ELEGIR
+
+== pm2_5 alto → más
+   pm2_5 ≥ p80 del ENTRENO        ENTRENO   -2.6% n  884 z-0.82 | ELEGIR   -3.6% n  374 z-0.73 | CIEGO  -10.7% n  233 z-1.73
+   pm2_5 ≥ p90 del ENTRENO        ENTRENO   -7.7% n  448 z-1.74 | ELEGIR   -6.6% n  184 z-0.95 | CIEGO   -6.8% n   94 z-0.69
+   pm2_5 ≥ p95 del ENTRENO        ENTRENO   -7.8% n  221 z-1.25 | ELEGIR   -5.9% n   67 z-0.50 | CIEGO   -5.6% n   34 z-0.34
+   → ninguna pasa ENTRENO+ELEGIR
+
+== carbon_monoxide alto → menos
+   carbon_monoxide ≥ p80 del ENTRENO ENTRENO   -1.8% n  886 z-0.58 | ELEGIR   +4.6% n  367 z+0.91 | CIEGO   +6.9% n  165 z+0.93
+   carbon_monoxide ≥ p90 del ENTRENO ENTRENO   -2.1% n  440 z-0.47 | ELEGIR  +11.6% n  130 z+1.38 | CIEGO   +5.1% n   75 z+0.46
+   carbon_monoxide ≥ p95 del ENTRENO ENTRENO   +4.0% n  221 z+0.64 | ELEGIR  +11.8% n   40 z+0.77 | CIEGO   +nan% n   29 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== carbon_monoxide alto → más
+   carbon_monoxide ≥ p80 del ENTRENO ENTRENO   -6.5% n  886 z-2.04 | ELEGIR  -13.6% n  367 z-2.75 | CIEGO  -15.8% n  165 z-2.15
+   carbon_monoxide ≥ p90 del ENTRENO ENTRENO   -6.2% n  440 z-1.40 | ELEGIR  -20.0% n  130 z-2.43 | CIEGO  -15.0% n   75 z-1.38
+   carbon_monoxide ≥ p95 del ENTRENO ENTRENO  -12.4% n  221 z-1.98 | ELEGIR  -19.4% n   40 z-1.29 | CIEGO   +nan% n   29 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== ozone alto → menos
+   ozone ≥ p80 del ENTRENO        ENTRENO   -1.9% n  898 z-0.60 | ELEGIR   -5.4% n  534 z-1.31 | CIEGO   -6.8% n  361 z-1.39
+   ozone ≥ p90 del ENTRENO        ENTRENO   -4.0% n  460 z-0.91 | ELEGIR   -4.0% n  267 z-0.68 | CIEGO   -0.7% n  128 z-0.08
+   ozone ≥ p95 del ENTRENO        ENTRENO   -3.4% n  224 z-0.53 | ELEGIR   +8.4% n  118 z+0.96 | CIEGO  +14.6% n   32 z+0.89
+   → ninguna pasa ENTRENO+ELEGIR
+
+== ozone alto → más
+   ozone ≥ p80 del ENTRENO        ENTRENO   -6.0% n  898 z-1.89 | ELEGIR   -3.9% n  534 z-0.95 | CIEGO   -1.5% n  361 z-0.31
+   ozone ≥ p90 del ENTRENO        ENTRENO   -3.7% n  460 z-0.83 | ELEGIR   -5.4% n  267 z-0.92 | CIEGO   -7.4% n  128 z-0.90
+   ozone ≥ p95 del ENTRENO        ENTRENO   -4.8% n  224 z-0.76 | ELEGIR  -18.7% n  118 z-2.16 | CIEGO  -22.3% n   32 z-1.37
+   → ninguna pasa ENTRENO+ELEGIR
+
+RESUMEN: 6 familias, 18 variantes · pasan ENTRENO+ELEGIR 0 (azar ~0.2) · aprueban 0: ninguna
