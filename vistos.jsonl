@@ -301,3 +301,17 @@
 {"id":"401909748","t":1797905454,"nombre":"Northern Illinois Huskies at Arizona Wildcats","refs":["Clarence Armstrong","Justin Shamion","John Jenkins Jr."],"nmin":101,"pc_fta":0.2808333333333333,"pc_fou":0.35983333333333334,"min":3.3,"marcador":[9.0,3.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401922517","t":1797905454,"nombre":"Belmont Bruins at Illinois State Redbirds","refs":["Chris Merlo","Chris Pacsi","James Duke"],"nmin":172,"pc_fta":0.4048333333333333,"pc_fou":0.5523333333333333,"min":3.3,"marcador":[2.0,3.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401932059","t":1797907555,"nombre":"Kent State Golden Flashes at UTEP Miners","refs":["Wilson Holland","Casey McClellan","Glen Mayberry"],"nmin":412,"pc_fta":0.613,"pc_fou":0.9303333333333333,"min":1.8,"marcador":[3.0,2.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401926139","t":1797975648,"nombre":"UC Riverside Highlanders at UCLA Bruins","estado":"tarde","min":14.5}
+{"id":"401929376","t":1797975648,"nombre":"Southern Miss Golden Eagles at Ole Miss Rebels","estado":"tarde","min":14.7}
+{"id":"401925885","t":1797975648,"nombre":"Northwest University Eagles at Montana State Bobcats","estado":"tarde","min":40.0}
+{"id":"401925635","t":1797975648,"nombre":"Coppin State Eagles at James Madison Dukes","estado":"tarde","min":34.7}
+{"id":"401921040","t":1797975648,"nombre":"Jackson State Tigers at Louisiana Tech Bulldogs","estado":"tarde","min":36.4}
+{"id":"401920295","t":1797975648,"nombre":"Grace (CA) Talons at Cal State Fullerton Titans","estado":"tarde","min":40.0}
+{"id":"401909769","t":1797975648,"nombre":"North Dakota Fighting Hawks at Colorado Buffaloes","estado":"tarde","min":35.6}
+{"id":"401925844","t":1797975648,"nombre":"Maryland Eastern Shore Hawks at Liberty Flames","estado":"tarde","min":16.7}
+{"id":"401921823","t":1797975648,"nombre":"North Carolina Central Eagles at South Carolina Gamecocks","estado":"tarde","min":16.1}
+{"id":"401917584","t":1797975648,"nombre":"Cal State Bakersfield Roadrunners at San Diego Toreros","estado":"tarde","min":16.3}
+{"id":"401916323","t":1797975648,"nombre":"Mississippi Valley State Delta Devils at Ohio State Buckeyes","estado":"tarde","min":16.4}
+{"id":"401911317","t":1797975648,"nombre":"Stony Brook Seawolves at Brown Bears","estado":"tarde","min":17.8}
+{"id":"401909736","t":1797975648,"nombre":"Presbyterian Blue Hose at Wake Forest Demon Deacons","estado":"tarde","min":13.8}
+{"id":"401909724","t":1797975648,"nombre":"Binghamton Bearcats at Syracuse Orange","estado":"tarde","min":17.5}
