@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ind.1-401925378",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T15:38:38.911Z",
+ "inicio": "2026-12-22T15:38:38.911Z",
+ "partido": "FC GOA – Mohun Bagan Super Giant",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 79)",
+ "cuota": 1.73,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ind.1",
+  "evento": "401925378",
+  "dia": "2026-12-22",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
