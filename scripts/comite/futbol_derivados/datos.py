@@ -67,3 +67,14 @@ elif ET == 'sonda':
         r = get(f'https://gamma-api.polymarket.com/public-search?q={t.replace(" ", "%20")}&limit_per_type=20')
         print('poly busca', t, [(e.get('title'), e.get('volume')) for e in (r.get('events') or [])][:20])
     r = get('https://api.smarkets.com/v3/events/?state=upcoming&type_domain=futsal&limit=20'); print('smk futsal', str(r)[:500])
+elif ET == 'espn_props':
+    B = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues'
+    for liga, dia in (('eng.1', '20261213'), ('eng.1', '20261010'), ('esp.1', '20260920'), ('eng.1', '20260221'), ('eng.1', '20251108'), ('fifa.world', '20260620')):
+        e = get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{liga}/scoreboard?dates={dia}')
+        print('==', liga, dia, e.get('_http'), len(e.get('events') or []))
+        for ev in (e.get('events') or [])[:1]:
+            i = ev['id']; od = get(f'{B}/{liga}/events/{i}/competitions/{i}/odds?limit=50')
+            for x in od.get('items', []) or []:
+                pid = x['provider']['id']; pb = get(f'{B}/{liga}/events/{i}/competitions/{i}/odds/{pid}/propBets?limit=200')
+                print('  ', ev.get('name'), pid, x['provider'].get('name'), 'claves', sorted(x)[:25], 'props', pb.get('_http'), pb.get('count'), collections.Counter((y.get('type', {}).get('name') or '?')[:40] for y in pb.get('items', []) or []).most_common(30))
+                if pb.get('items'): print('     ej', json.dumps(pb['items'][0])[:700])
