@@ -11,6 +11,9 @@ for r in P:
     c = r['ciudad'] or r['sede'].split(',')[-1].strip()
     ciud[c] = ciud.get(c, 0) + 1
 geo = {}
+GEOF = os.path.join(OUT, 'cric_geo.json')
+if os.path.exists(GEOF):
+    geo = json.load(open(GEOF)); ciud = {}
 for c, n in sorted(ciud.items(), key=lambda x: -x[1]):
     if n < 3:
         continue
@@ -31,7 +34,11 @@ for r in P:
             need.setdefault(K(*geo[c][:2]), set()).add((d0 + dt.timedelta(days=i)).strftime('%Y%m%d'))
 coords = sorted(need)
 power = {}
+if os.path.exists(os.path.join(OUT, 'cric_power.json.gz')):
+    power = json.load(gzip.open(os.path.join(OUT, 'cric_power.json.gz'), 'rt'))
 for kk in coords:
+    if kk in power:
+        continue
     la, lo = map(float, kk.split(','))
     d = js(q('https://power.larc.nasa.gov/api/temporal/daily/point', parameters='PRECTOTCORR,CLOUD_AMT,RH2M,WS10M,T2M',
              community='RE', latitude=la, longitude=lo, start='20011201', end='20261201', format='JSON'), espera=5)
@@ -45,8 +52,12 @@ json.dump(power, gzip.open(os.path.join(OUT, 'cric_power.json.gz'), 'wt'))
 print('NASA POWER', len(power), 'de', len(coords), flush=True)
 pv = ','.join(f'{v}_previous_day{i}' for v in ('precipitation', 'cloud_cover', 'relative_humidity_2m') for i in (1, 2, 3))
 prev, n = {}, 0
+if os.path.exists(os.path.join(OUT, 'cric_prev.json.gz')):
+    prev = json.load(gzip.open(os.path.join(OUT, 'cric_prev.json.gz'), 'rt'))
+# solo partidos emparejados con un evento de Polymarket (cric_ids_poly.json), para no agotar el cupo de Open-Meteo
+IDS = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cric_ids_poly.json'))))
 for r in P:
-    if r['fecha'] < '2024-02-01':
+    if r['fecha'] < '2024-02-01' or r['id'] not in IDS or prev.get(r['id']):
         continue
     c = r['ciudad'] or r['sede'].split(',')[-1].strip()
     if c not in geo:

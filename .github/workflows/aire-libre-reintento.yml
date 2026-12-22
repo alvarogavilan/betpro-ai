@@ -1,4 +1,4 @@
-name: Aire libre motor (reintento)
+name: Aire libre (reintento por partes)
 # Descarga datos para scripts/comite/aire_libre y los guarda en la rama de datos aire-libre-datos. Solo datos.
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         default: todo
   push:
     branches: [claude/aire-libre]
-    paths: [.github/workflows/aire-libre-motor.yml]
+    paths: [.github/workflows/aire-libre-reintento.yml]
 permissions:
   contents: write
 jobs:
@@ -16,9 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [motor]
+        parte: [cricket, sondeo]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
@@ -33,13 +33,14 @@ jobs:
           mkdir -p d
           S=scripts/comite/aire_libre
           case "${{ matrix.parte }}" in
-            sondeo) python3 $S/sondeo.py d ;;
+            sondeo) timeout 70m python3 $S/sondeo.py d || true ;;
             motor) timeout 85m python3 $S/motor_datos.py d || true ;;
             poly) python3 $S/poly_ops.py d ;;
             cricket)
+              git clone -q --depth 1 -b aire-libre-datos https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} prev && cp prev/cricket/cric_geo.json prev/cricket/cric_power.json.gz prev/cricket/cric_prev.json.gz d/ 2>/dev/null || true
               gh release download biblioteca-datos -R ${{ github.repository }} -p 'cricket__cricsheet_all_json.zip' -D z
               python3 -I $S/cricket_tabla.py z/cricket__cricsheet_all_json.zip d/cric.csv
-              python3 $S/cricket_tiempo.py d/cric.csv d ;;
+              timeout 220m python3 $S/cricket_tiempo.py d/cric.csv d || true ;;
           esac
           ls -la d
       - uses: actions/upload-artifact@v4
