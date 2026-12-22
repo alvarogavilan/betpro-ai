@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T16:40:01Z",
+ "t": "2026-12-22T17:41:41Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -13,39 +13,45 @@
    "basketball_match": 83,
    "ice_hockey_match": 26,
    "horse_racing_race": 64,
-   "greyhound_racing_race": 110
+   "greyhound_racing_race": 114
   },
   "2026-12-23": {
-   "football_match": 30,
+   "football_match": 31,
    "american_football_match": 3,
-   "basketball_match": 95,
+   "basketball_match": 100,
    "ice_hockey_match": 26,
    "horse_racing_race": 39
   },
   "2026-12-24": {
-   "football_match": 5,
+   "football_match": 6,
    "american_football_match": 3,
-   "basketball_match": 1
+   "basketball_match": 2
   },
   "2026-12-25": {
    "american_football_match": 4,
    "basketball_match": 3,
    "football_match": 1
+  },
+  "2026-12-26": {
+   "american_football_match": 1,
+   "basketball_match": 1
   }
  },
  "con_prevision_por_dia": {
-  "2026-12-22": 187,
-  "2026-12-23": 58,
+  "2026-12-22": 190,
+  "2026-12-23": 59,
   "2026-12-24": 6,
-  "2026-12-25": 4
+  "2026-12-25": 4,
+  "2026-12-26": 1
  },
  "con_precio_por_dia": {
-  "2026-12-22": 294,
-  "2026-12-23": 179,
-  "2026-12-24": 8,
-  "2026-12-25": 8
+  "2026-12-22": 297,
+  "2026-12-23": 185,
+  "2026-12-24": 9,
+  "2026-12-25": 8,
+  "2026-12-26": 2
  },
- "eventos_con_resultado": 33,
+ "eventos_con_resultado": 52,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -418,8 +424,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 11,
-   "pendientes": 11,
+   "senales": 12,
+   "pendientes": 12,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -856,8 +862,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 0,
-   "pendientes": 0,
+   "senales": 1,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1146,21 +1152,52 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 20,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
+    "clv": -6.02,
+    "n_clv": 1
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": 235.2,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 2.35
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45512963",
+     "nombre": "14:30",
+     "inicio": "2026-12-22T14:30:00Z",
+     "sel": "Pop's Folly",
+     "mercado": "win None",
+     "cuota": 4.699,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.2,
+      "viento_mph": 7.6,
+      "racha_kmh": 26.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 84,
+      "lluvia_previa_24h": 3.8,
+      "lluvia_previa_72h": 27.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    }
+   ]
   },
   {
    "id": "CA-LLUVIA-PREVIA-SEGUNDO",
@@ -1172,21 +1209,52 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 20,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
+    "clv": -19.35,
+    "n_clv": 1
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45512963",
+     "nombre": "14:30",
+     "inicio": "2026-12-22T14:30:00Z",
+     "sel": "Le Galli Bier",
+     "mercado": "win None",
+     "cuota": 5.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.2,
+      "viento_mph": 7.6,
+      "racha_kmh": 26.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 84,
+      "lluvia_previa_24h": 3.8,
+      "lluvia_previa_72h": 27.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    }
+   ]
   },
   {
    "id": "CA-LLUVIA-PENDIENTE-FAVORITO",
@@ -1321,10 +1389,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 47,
+   "senales": 49,
    "pendientes": 23,
    "sin_apuesta": {
-    "sin mercado": 24
+    "sin mercado": 26
    },
    "anticipada": {
     "n": 0,
