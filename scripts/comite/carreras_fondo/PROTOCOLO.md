@@ -29,3 +29,31 @@ El mínimo en directo nunca es señal de la misma carrera, solo de carreras ANTE
 - F Directo: back al BSP y lay fijo en directo a una fracción del BSP, sobre todo en animales que en carreras anteriores salieron por delante.
 - G Jornada: primera/última carrera (las que persiguen pérdidas), noche, fin de semana.
 - H Modelo conjunto (LightGBM con el BSP como punto de partida, entrenado en ENTRENO, umbral elegido en ELEGIR).
+
+## Enmienda escrita tras ENTRENO+ELEGIR y ANTES de abrir el CIEGO (solo endurece)
+1. El historial del animal se sigue por nombre: el SELECTION_ID de Betfair cambia con el cajón (la primera pasada de la familia E no valía).
+2. Se retira «lay al BSP y back en directo a k×BSP más BAJO»: no se puede hacer con una orden fija (sería un stop con deslizamiento). Se sustituye por
+   back en reposo a m×BSP más ALTO. Las 24 variantes retiradas siguen contando en el total.
+3. Familia I: BSP con precio límite (orden «al cierre con límite» de Betfair) frente al precio justo calculado con el libro de la hora programada.
+4. **Impacto de la propia apuesta.** El BSP sale de casar los back y los lay al BSP. Con un volumen V y precio P, añadir un back de S baja el precio a
+   1+(P−1)·V/(V+S); añadir un lay con responsabilidad R lo sube a P+R/V. Si se pasa del límite solo se casa la parte que cabe, al precio límite.
+   Se usa S = R = 85 AUD (≈ 50 €). Para aprobar, la variante tiene que ser positiva y con z > 1,65 **con este impacto**, no solo al BSP publicado.
+   Es una aproximación prudente (no cuenta las órdenes límite del libro, que dan más profundidad).
+   Pasan al CIEGO solo las variantes con ROI > 0 y z > 1 en ENTRENO y en ELEGIR también con el impacto.
+
+## Candidatas congeladas antes del CIEGO
+Variantes probadas: 942 + 24 retiradas = 966. Pasan ENTRENO+ELEGIR (H y B: solo ELEGIR, porque el modelo se entrena en ENTRENO): 14.
+- Caballos back en reposo a 3×BSP, BSP 3-8, rematador
+- Caballos COLOCADO: lay al BSP con máximo −35%, 4-15
+- Trotones back en reposo a 5×BSP, BSP 8-20, todos
+- Trotones back en reposo a 5×BSP, BSP 8-20, rematador
+- Trotones ganador: lay al BSP con máximo −5% bajo la hora programada, cuota 20+
+- Trotones ganador: lay al BSP con máximo −10% bajo la hora programada, cuota 20+
+- Trotones ganador: lay al BSP con máximo −20% bajo la hora programada, cuota 20+
+- Trotones ganador: lay al BSP con máximo −35% bajo la hora programada, cuota 20+
+- Trotones colocado: back si ganador dice ventaja >35%
+- Trotones colocado: lay si ganador dice sobreprecio >35%
+- Galgos COLOCADO: back al BSP con mínimo +20% sobre lo justo (libro de ganador), <2
+- Galgos COLOCADO: back al BSP con mínimo +35% sobre lo justo (libro de ganador), <2
+- Trotones modelo, lay al BSP si ventaja >1% (BSP<30)
+- Trotones modelo, lay al BSP si ventaja >2% (BSP<30)
