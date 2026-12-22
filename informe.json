@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T17:41:41Z",
+ "t": "2026-12-22T18:06:44Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -12,7 +12,7 @@
    "tennis_match": 7,
    "basketball_match": 83,
    "ice_hockey_match": 26,
-   "horse_racing_race": 64,
+   "horse_racing_race": 65,
    "greyhound_racing_race": 114
   },
   "2026-12-23": {
@@ -38,20 +38,20 @@
   }
  },
  "con_prevision_por_dia": {
-  "2026-12-22": 190,
+  "2026-12-22": 191,
   "2026-12-23": 59,
   "2026-12-24": 6,
   "2026-12-25": 4,
   "2026-12-26": 1
  },
  "con_precio_por_dia": {
-  "2026-12-22": 297,
+  "2026-12-22": 299,
   "2026-12-23": 185,
   "2026-12-24": 9,
   "2026-12-25": 8,
   "2026-12-26": 2
  },
- "eventos_con_resultado": 52,
+ "eventos_con_resultado": 66,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -433,11 +433,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 1,
+    "n": 2,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -1.0
+    "ganancia_u": -2.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -967,7 +967,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1127,8 +1131,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 1,
-   "pendientes": 1,
+   "senales": 2,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1152,25 +1156,25 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 20,
-   "pendientes": 15,
+   "pendientes": 14,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 1,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -1.0,
-    "clv": -6.02,
-    "n_clv": 1
+    "n": 2,
+    "roi": -4.4,
+    "z": -0.05,
+    "acierto": 50.0,
+    "ganancia_u": -0.09,
+    "clv": -7.49,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 1,
-    "roi": 235.2,
-    "z": null,
+    "n": 2,
+    "roi": 172.5,
+    "z": 2.75,
     "acierto": 100.0,
-    "ganancia_u": 2.35
+    "ganancia_u": 3.45
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1196,6 +1200,28 @@
       "lluvia_previa_72h": 27.9,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45512958",
+     "nombre": "15:00",
+     "inicio": "2026-12-22T15:00:00Z",
+     "sel": "Presenting Milan",
+     "mercado": "win None",
+     "cuota": 1.93,
+     "res": "g",
+     "g": 0.911,
+     "tiempo": {
+      "viento_kmh": 10.9,
+      "viento_mph": 6.8,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.8,
+      "humedad": 88,
+      "lluvia_previa_24h": 3.2,
+      "lluvia_previa_72h": 26.8,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -1209,25 +1235,25 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 20,
-   "pendientes": 15,
+   "pendientes": 14,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 1,
+    "n": 2,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -1.0,
-    "clv": -19.35,
-    "n_clv": 1
+    "ganancia_u": -2.0,
+    "clv": -7.65,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 1,
+    "n": 2,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -1.0
+    "ganancia_u": -2.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1251,6 +1277,28 @@
       "humedad": 84,
       "lluvia_previa_24h": 3.8,
       "lluvia_previa_72h": 27.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512958",
+     "nombre": "15:00",
+     "inicio": "2026-12-22T15:00:00Z",
+     "sel": "Glance Of Glory",
+     "mercado": "win None",
+     "cuota": 5.099,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 10.9,
+      "viento_mph": 6.8,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.8,
+      "humedad": 88,
+      "lluvia_previa_24h": 3.2,
+      "lluvia_previa_72h": 26.8,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -1394,6 +1442,30 @@
    "sin_apuesta": {
     "sin mercado": 26
    },
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "FU-LLUVIA-MAS25",
+   "foto": "T24/T6",
+   "control": false,
+   "deportes": [
+    "football_match"
+   ],
+   "mercado": "total:2.5",
+   "lado": "mas",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
    "anticipada": {
     "n": 0,
     "clv": null,
