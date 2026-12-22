@@ -226,12 +226,14 @@ def ciudad_equipo(equipo, cc):
     if len(toks) >= 2: cand.insert(0, ' '.join(toks[:2]))
     for t in cand[:4]:
         j = GEN.get('https://geocoding-api.open-meteo.com/v1/search?count=10&name=' + urllib.parse.quote(t))
-        for r in (j or {}).get('results') or []:
-            if r.get('country_code') == cc and norm(r.get('name')) == t:
-                return [round(r['latitude'], 4), round(r['longitude'], 4), 'ciudad-equipo:' + r.get('name', '')]
+        rs = [r for r in (j or {}).get('results') or [] if r.get('country_code') == cc and norm(r.get('name')) == t
+              and str(r.get('feature_code', '')).startswith('PPL') and (r.get('population') or 0) >= 15000]
+        if rs:
+            r = max(rs, key=lambda r: r.get('population') or 0)   # la ciudad más poblada con ese nombre (no el pueblo homónimo)
+            return [round(r['latitude'], 4), round(r['longitude'], 4), 'ciudad-equipo:' + r.get('name', '')]
     return None
 
-VS = 3   # versión de la lógica de sedes: al subirla se recalculan las sedes guardadas
+VS = 4   # versión de la lógica de sedes: al subirla se recalculan las sedes guardadas
 def resolver_sede(ev, SEDES):
     v = ev.get('venue') or {}
     dep = ev['type']
