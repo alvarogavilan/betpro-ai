@@ -51,5 +51,7 @@ for c in carreras:
         pv = ','.join(f'{v}_previous_day{i}' for v in ('precipitation', 'wind_speed_10m', 'cloud_cover') for i in range(1, 6))
         t['prev'] = js(q('https://previous-runs-api.open-meteo.com/v1/forecast', hourly='precipitation,' + pv, **base))
     tiempo[k] = t; time.sleep(0.25)
+    if len(tiempo) % 50 == 0:
+        print('tiempo', len(tiempo), flush=True); json.dump(tiempo, open(os.path.join(OUT, 'f1_tiempo.json'), 'w'))
 json.dump(tiempo, open(os.path.join(OUT, 'f1_tiempo.json'), 'w'))
 print('tiempo', len(tiempo))
