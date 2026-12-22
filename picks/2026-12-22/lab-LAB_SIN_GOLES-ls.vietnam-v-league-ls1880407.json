@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.vietnam-v-league-ls1880407",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T12:40:41.634Z",
+ "inicio": "2026-12-22T12:40:41.634Z",
+ "partido": "Ninh Binh FC – Viettel",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 83)",
+ "cuota": 1.5,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.vietnam-v-league",
+  "evento": "ls1880407",
+  "dia": "2026-12-22",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
