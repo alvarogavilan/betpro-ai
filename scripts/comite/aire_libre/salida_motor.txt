@@ -1,0 +1,26 @@
+1) EFECTO FÍSICO F1 (ERA5 −1 h…+2 h del inicio) 526 carreras
+  seca (<0,1 mm)       n 353 · gana el de la pole   53 % · parrilla media del ganador  2.1 · ganador desde ≥4.º   12 % · abandonos  4.7 · podio desde fuera del top 3 1.03
+  algo (0,1-1 mm)      n 110 · gana el de la pole   55 % · parrilla media del ganador  2.4 · ganador desde ≥4.º   16 % · abandonos  4.6 · podio desde fuera del top 3 1.04
+  mojada (≥1 mm)       n  63 · gana el de la pole   43 % · parrilla media del ganador  2.7 · ganador desde ≥4.º   17 % · abandonos  5.0 · podio desde fuera del top 3 1.21
+  muy mojada (≥3 mm)   n  29 · gana el de la pole   45 % · parrilla media del ganador  3.0 · ganador desde ≥4.º   21 % · abandonos  5.1 · podio desde fuera del top 3 1.31
+  (2000, 2013): pole gana mojada 39 % (n 36) vs seca 53 % (n 171); abandonos 6.1 vs 6.0
+  (2014, 2026): pole gana mojada 48 % (n 27) vs seca 53 % (n 182); abandonos 3.5 vs 3.5
+  Carreras mojadas por año (≥1 mm): {2000: 4, 2002: 2, 2003: 3, 2004: 1, 2005: 2, 2007: 4, 2008: 5, 2009: 3, 2010: 2, 2011: 4, 2012: 3, 2013: 3, 2014: 2, 2015: 1, 2016: 2, 2017: 3, 2018: 2, 2019: 1, 2020: 1, 2021: 1, 2022: 4, 2024: 3, 2025: 4, 2026: 3}
+
+2) POLYMARKET F1 (operaciones reales): Counter({'f1_race_winner': 40, 'f1_race_podium': 23})
+
+ f1_race_winner: 40 carreras 2024-07…2026-12; favorito gana 20 (precio medio 0.50)
+  lluvia prevista 1 día antes ≥0,5 mm en −1…+2 h: 8 · ERA5 ≥1 mm: 7
+  prevista d−1 ≥0,5                    carreras   8 · «No» al favorito n    8 ROI   +4.4 % z +0.14 · «Sí» a 0,03-0,35 n   28 ROI  +27.7 % z +0.34 · CLV fav (p−2h − p−72h) +0.149
+  prevista d−1 ≥2                      carreras   4 · «No» al favorito n    4 ROI  +33.4 % z +0.72 · «Sí» a 0,03-0,35 n   12 ROI +126.7 % z +0.69 · CLV fav (p−2h − p−72h) +0.090
+  ANTELACIÓN d−3 ≥0,5 (precio −72 h)   carreras   6 · «No» al favorito n    6 ROI  +47.0 % z +7.51 · «Sí» a 0,03-0,35 n   27 ROI   +6.1 % z +0.10 · CLV fav (p−2h − p−72h) +0.115
+  seca prevista d−1 <0,1               carreras  31 · «No» al favorito n   31 ROI  -17.9 % z -1.04 · «Sí» a 0,03-0,35 n  113 ROI  -32.9 % z -1.28 · CLV fav (p−2h − p−72h) +0.241
+  DIRECTO (tras empezar a llover)      carreras   8 · «No» al favorito n    8 ROI   -1.7 % z -0.07 · «Sí» a 0,03-0,35 n   26 ROI  -47.5 % z -1.92 · CLV fav (p−2h − p−72h) +0.140
+
+ f1_race_podium: 23 carreras 2025-11…2026-12; favorito gana 19 (precio medio 0.81)
+  lluvia prevista 1 día antes ≥0,5 mm en −1…+2 h: 3 · ERA5 ≥1 mm: 3
+  prevista d−1 ≥0,5                    carreras   3 · «No» al favorito n    3 ROI  +23.7 % z +0.19 · «Sí» a 0,03-0,35 n   15 ROI  -54.2 % z -1.18 · CLV fav (p−2h − p−72h) +0.115
+  prevista d−1 ≥2                      carreras   1 · «No» al favorito n    1 ROI -100.0 % z +0.00 · «Sí» a 0,03-0,35 n    5 ROI -100.0 % z +0.00
+  ANTELACIÓN d−3 ≥0,5 (precio −72 h)   carreras   1 · «No» al favorito n    1 ROI +212.0 % z +0.00 · «Sí» a 0,03-0,35 n    1 ROI -100.0 % z +0.00 · CLV fav (p−2h − p−72h) +0.050
+  seca prevista d−1 <0,1               carreras  18 · «No» al favorito n   18 ROI +336.5 % z +0.90 · «Sí» a 0,03-0,35 n   70 ROI  +51.4 % z +1.04 · CLV fav (p−2h − p−72h) +0.149
+  DIRECTO (tras empezar a llover)      carreras   3 · «No» al favorito n    3 ROI   -2.2 % z -0.02 · «Sí» a 0,03-0,35 n   11 ROI  -22.1 % z -0.41 · CLV fav (p−2h − p−72h) +0.050

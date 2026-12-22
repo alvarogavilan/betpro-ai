@@ -51,7 +51,7 @@ def media(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-ERA, PRE, RUN, CIE, VIS = jl('era5.jsonl.gz'), jl('prev.jsonl.gz'), jl('runs.jsonl.gz'), jl('cielo.jsonl.gz'), jl('vis.jsonl.gz')
+ERA, PRE, RUN, CIE, VIS, MET = jl('era5.jsonl.gz'), jl('prev.jsonl.gz'), jl('runs.jsonl.gz'), jl('cielo.jsonl.gz'), jl('vis.jsonl.gz'), jl('metar.jsonl.gz')
 # ---------------------------------------------------------------- eje del campo
 EJE = {}
 p = os.path.join(D, 'orient.json')
@@ -60,7 +60,7 @@ if os.path.exists(p):
 p = os.path.join(D, 'orient2.json')
 if os.path.exists(p):
     for k, v in json.load(open(p)).items():
-        c = [x for x in v['candidatos'] if x['tags'].get('leisure') == 'pitch' and 95 <= x['largo'] <= 150 and 45 <= x['ancho'] <= 85 and x['dist'] <= 400]
+        c = [x for x in v['candidatos'] if x['tags'].get('leisure') == 'pitch' and 95 <= x['largo'] <= 150 and 45 <= x['ancho'] <= 85 and x['dist'] <= 150]
         c.sort(key=lambda x: (x['tags'].get('sport') not in ('american_football', 'soccer;american_football', 'american_football;soccer', 'football'), x['dist']))
         if c: EJE[k] = c[0]['rumbo']
 print('eje del campo (rumbo del eje largo desde el norte, OSM):', {k: round(v) for k, v in sorted(EJE.items())})
@@ -141,6 +141,17 @@ for r in GAMES:
         r['c'] = {'nub': media(ci['cloud_cover'][:3]), 'baja': media(ci['cloud_cover_low'][:3]), 'dir': media(ci['direct_radiation'][:3]),
                   'hr': media(ci['relative_humidity_2m'][:3]),
                   'dpd': media([a - b for a, b in zip(ci['temperature_2m'][:3], ci['dew_point_2m'][:3]) if a is not None and b is not None])}
+    # METAR del aeropuerto más cercano (IEM), del saque a +3 h: sustituye a las nubes/visibilidad de Open-Meteo (no respondió)
+    ob = [x for x in (MET.get(r['game_id']) or {}).get('obs', []) if r['t0'] <= datetime.fromisoformat(x['valid'].replace(' ', 'T')).replace(tzinfo=UTC) <= r['t0'] + timedelta(hours=3)]
+    if ob and r['c'] is None:
+        vs = [f(x['vsby']) for x in ob if f(x['vsby']) is not None]
+        cub = {'CLR': 0, 'SKC': 0, 'NSC': 0, 'FEW': 20, 'SCT': 45, 'BKN': 75, 'OVC': 100, 'VV': 100}
+        nub = [max([cub.get(x[f'skyc{i}'], 0) for i in (1, 2, 3)]) for x in ob]
+        techo = [min([f(x[f'skyl{i}']) for i in (1, 2, 3) if x[f'skyc{i}'] in ('BKN', 'OVC', 'VV') and f(x[f'skyl{i}']) is not None] or [99999]) for x in ob]
+        dp = [(f(x['tmpf']) - f(x['dwpf'])) / 1.8 for x in ob if f(x['tmpf']) is not None and f(x['dwpf']) is not None]
+        r['c'] = {'nub': media(nub), 'baja': 100 * sum(1 for t in techo if t < 1500) / len(techo), 'dpd': media(dp), 'hr': None,
+                  'vis': min(vs) if vs else None, 'niebla': any(('FG' in (x['wxcodes'] or '')) for x in ob),
+                  'neblina': any(('BR' in (x['wxcodes'] or '') or 'FG' in (x['wxcodes'] or '')) for x in ob)}
     vi = (VIS.get(r['game_id']) or {}).get('h')
     r['vi'] = None
     if vi:
@@ -341,12 +352,26 @@ for et, cond in (('sin sol bajo por el eje', lambda r: sol_eje(r) == 0), ('20-39
 evaluar('[volumen] sol bajo alineado con el campo y cielo despejado → Menos',
         [(f'≥{m} min sol <{e}° a ±{t}° del eje', (lambda m, e, t: lambda r: (sol_eje(r, e, t) or 0) >= m)(m, e, t)) for m, e, t in ((40, 15, 25), (60, 15, 25), (40, 10, 20), (40, 20, 30))])
 C = lambda r, k: (r['c'] or {}).get(k)
-for et, cond in (('nubes bajas <20 %', lambda r: C(r, 'baja') is not None and C(r, 'baja') < 20), ('nubes bajas 20-80 %', lambda r: C(r, 'baja') is not None and 20 <= C(r, 'baja') < 80),
+for et, cond in (('METAR visibilidad <1 mi', lambda r: C(r, 'vis') is not None and C(r, 'vis') < 1), ('METAR visibilidad <3 mi', lambda r: C(r, 'vis') is not None and C(r, 'vis') < 3),
+                 ('METAR niebla (FG)', lambda r: bool(C(r, 'niebla'))), ('METAR niebla o neblina (FG/BR)', lambda r: bool(C(r, 'neblina'))),
+                 ('METAR techo <1.500 ft todo el partido', lambda r: C(r, 'baja') is not None and C(r, 'baja') >= 99), ('METAR cielo despejado (nubes ≤20)', lambda r: C(r, 'nub') is not None and C(r, 'nub') <= 20)):
+    y = [r['T'] - r['L'] for r in G if cond(r)]
+    if len(y) > 10: print(f'   {et:38s} n {len(y):4d} · puntos − línea {st.mean(y):+.2f} · menos gana {sum(1 for v in y if v < 0) / len(y):.1%}')
+evaluar('[volumen] niebla / visibilidad / techo bajo (METAR) sin viento → Menos',
+        [('visibilidad <3 mi y viento <10', lambda r: C(r, 'vis') is not None and C(r, 'vis') < 3 and not BASE(r)),
+         ('visibilidad <1 mi y viento <10', lambda r: C(r, 'vis') is not None and C(r, 'vis') < 1 and not BASE(r)),
+         ('niebla/neblina y viento <10', lambda r: bool(C(r, 'neblina')) and not BASE(r)),
+         ('techo <1.500 ft todo el partido y viento <10', lambda r: C(r, 'baja') is not None and C(r, 'baja') >= 99 and not BASE(r))])
+incremento('niebla / visibilidad / techo bajo dentro de la regla', [
+    ('visibilidad <3 mi', lambda r: None if C(r, 'vis') is None else C(r, 'vis') < 3),
+    ('techo <1.500 ft todo el partido', lambda r: None if C(r, 'baja') is None else C(r, 'baja') >= 99)])
+if 0:
+  for et, cond in (('nubes bajas <20 %', lambda r: C(r, 'baja') is not None and C(r, 'baja') < 20), ('nubes bajas 20-80 %', lambda r: C(r, 'baja') is not None and 20 <= C(r, 'baja') < 80),
                  ('nubes bajas ≥80 %', lambda r: C(r, 'baja') is not None and C(r, 'baja') >= 80), ('T − rocío ≤1 °C (niebla/neblina)', lambda r: C(r, 'dpd') is not None and C(r, 'dpd') <= 1),
                  ('HR ≥95 %', lambda r: C(r, 'hr') is not None and C(r, 'hr') >= 95)):
     y = [r['T'] - r['L'] for r in G if cond(r)]
     if len(y) > 10: print(f'   {et:32s} n {len(y):4d} · puntos − línea {st.mean(y):+.2f} · menos gana {sum(1 for v in y if v < 0) / len(y):.1%}')
-evaluar('[volumen] nubes bajas / niebla (ERA5) sin viento → Menos',
+if 0: evaluar('x',
         [('nubes bajas ≥90 % y viento <10', lambda r: C(r, 'baja') is not None and C(r, 'baja') >= 90 and not BASE(r)),
          ('T − rocío ≤1 °C y viento <10', lambda r: C(r, 'dpd') is not None and C(r, 'dpd') <= 1 and not BASE(r)),
          ('T − rocío ≤0,5 °C y viento <10', lambda r: C(r, 'dpd') is not None and C(r, 'dpd') <= 0.5 and not BASE(r)),

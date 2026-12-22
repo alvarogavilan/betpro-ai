@@ -1,0 +1,41 @@
+name: EE. UU. — props y mercados derivados (MLB, NHL, NFL, NCAAF), solo datos
+# Lanza un script de scripts/comite/eeuu_props y guarda la salida en la release eeuu-props. Solo lectura de API públicas; ni picks ni avisos.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'nombre del script (sin .py)'
+        default: 'sonda'
+      args:
+        description: 'argumentos'
+        default: ''
+permissions:
+  contents: write
+  actions: read
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+      SCRIPT: ${{ inputs.script }}
+      ARGS: ${{ inputs.args }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/eeuu_props
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ejecutar
+        run: |
+          mkdir -p sal
+          [[ "$SCRIPT" =~ ^[a-z0-9_]+$ ]] || exit 1
+          timeout 330m python3 -I "scripts/comite/eeuu_props/$SCRIPT.py" sal $ARGS 2>&1 | tee "sal/log_$SCRIPT.txt" || true
+          ls -la sal
+      - name: Guardar en la release eeuu-props
+        if: always()
+        run: |
+          gh release view eeuu-props >/dev/null 2>&1 || gh release create eeuu-props --prerelease -t 'Props EE. UU. (datos)' -n 'Datos de scripts/comite/eeuu_props. Solo investigación.'
+          gh release upload eeuu-props sal/* --clobber
