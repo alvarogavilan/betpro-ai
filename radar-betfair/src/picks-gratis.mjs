@@ -10,8 +10,9 @@ import { parseCsv, construirEstado, seleccionarPicks } from './gratis/modelo-emp
 import { stakeEur, stakeValor, eur, banca, textoParte, enPausa } from './plan.mjs';
 import { cargarSalud } from './vigilante.mjs';
 import { fichaEmpate, partidosFd } from './ficha.mjs';
-import { enviarTelegram } from './envio.mjs';
-import { anotar, deEmpate, sincronizar } from './registro.mjs';
+import * as E from './envio.mjs';
+const enviarTelegram = (...a) => E.enviarTelegram(...a);
+import { anotar, deEmpate, sincronizar, siguienteNumero } from './registro.mjs';
 import { seleccionarValor, eventosPinnacle, ligasConPartidos, eventosSmarkets } from './valor-pinnacle.mjs';
 
 export const NOMBRE = { E0: 'Premier', E1: 'Championship', E2: 'League One', E3: 'League Two', EC: 'National League', SC0: 'Escocia 1', SC1: 'Escocia 2',
@@ -130,9 +131,12 @@ async function main() {
     if (!papel && !buzon && process.env.REGISTRO && enPausa('GRATIS_EMPATE')) { console.log(`(papel, vigilante) ${p.local} – ${p.visitante}`); anotarTarde.push({ ...deEmpate(p), papel: true, importe: 0 }); }
     else if (!papel) {
       if (buzon) apuntar({ tipo: 'empate', ...p });
-      else if (await enviar(mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push(deEmpate(p)); }
       // si Telegram no lo entregó, NO se da por enviado: la próxima ejecución lo vuelve a intentar
-      else { console.log(`Telegram no entregó ${p.local} – ${p.visitante}: se reintentará`); process.exitCode = 1; continue; }
+      else {
+        const num = process.env.REGISTRO ? siguienteNumero(process.env.REGISTRO) + anotarTarde.filter((r) => !r.papel).length : null;
+        if (await enviar((num ? `🔢 <b>Pick nº ${num} de hoy</b>\n` : '') + mensajePick(p))) { if (process.env.REGISTRO) anotarTarde.push({ ...deEmpate(p), ...(num ? { num } : {}), ...(E.ultimoId ? { msg: E.ultimoId } : {}) }); }
+        else { console.log(`Telegram no entregó ${p.local} – ${p.visitante}: se reintentará`); process.exitCode = 1; continue; }
+      }
     } else console.log(`(papel) ${p.lado && p.ref ? mensajePick(p).replace(/<[^>]+>/g, '') : `${p.local} – ${p.visitante}`}`);
     st.enviados[clave(p)] = Date.now();
     st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(p.lado ? { lado: p.lado } : {}), ...(p.ref ? { ref: p.ref, cuotaRef: p.cuotaRef } : {}), ...(papel ? { papel: true } : {}) });

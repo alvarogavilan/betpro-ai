@@ -792,6 +792,37 @@ real del «Menos» de Polymarket y Kalshi. Para decidir hará falta anotar a man
 en los partidos con señal y comparar con el total esperado (~−6 pts con lluvia). Mercado Bet365 equivalente: Rugby union →
 «Total de puntos» (más/menos, y «Total de puntos – 1.ª parte»); CFL → «Total de puntos» del fútbol canadiense.
 
+## NFL viento plus: ampliaciones de la regla «viento ≥10 mph → Menos» (22/12/2026, scripts/comite/nfl_viento_plus/)
+Datos (workflow `nfl-viento-plus`, rama de datos `nfl-viento-plus-datos`): nflverse (cierre con cuota real, viento medido), ERA5 de Open-Meteo a la hora del
+saque (velocidad, dirección, rachas, lluvia, nieve, temperatura; 4.066 partidos al aire libre 2006-26), previsión archivada 2022-26 y previous-runs
+(previsión de 1 a 6 días antes, 2024-26), eje del campo de OpenStreetMap (19 estadios), SBR 2007-21 (apertura, cierre y línea de 2.ª mitad del descanso),
+ESPN core odds (apertura y cierre con cuota, ESPN BET/DraftKings 2023-26; total pre-partido de Bet365 2019-23). Fases ENTRENO 2006-15 · ELEGIR 2016-20 ·
+CIEGO 2021-26 (familia «apertura»: ENTRENO/ELEGIR con SBR y viento medido, CIEGO 2023-26 con la previsión real de 6 días antes y la apertura real).
+**19 familias, 61 variantes · pasan ENTRENO+ELEGIR 4 (azar ~0,8) · aprueban 1 (azar ~0,04), y es sospechosa.** Salidas: `salida.txt`, `salida_sbr.txt`, `salida_investigar_apertura.txt`.
+
+1) **Momento de apostar.** La línea SÍ baja hacia el Menos con viento: SBR 2007-21 (viento medido) apertura→cierre −0,17 pts en calma, −0,58 con ≥10 mph
+(z −4), −0,71 con 15-20, −1,81 con ≥20; ESPN 2023-26 (previsto) −0,5 en calma, −1,82 con ≥10 (cae ≥1 pt en el 70 %), −2,5 con ≥15. El «Menos» con viento
+≥10 gana ~3-8 puntos de ROI más a la apertura que al cierre. Pero la previsión de lejos acierta poco: ≥10 previsto a −1/−2/−3/−6 días coincide con la
+previsión final en 64/57/59/46 % (precisión). Al CIERRE, la regla con la previsión de −1 o −2 días da +7 % (n 152-174, 2024-26) y con −3 a −5 días ~0 %:
+**conviene apostar cuando la previsión a ≤2 días ya marca ≥10 (el aviso actual sale ≤30 h antes, bien) y no esperar al último momento si la línea aún no ha caído.**
+Familia apostable «previsión a −6 días ≥12 → Menos a la APERTURA»: CIEGO +32,9 % (n 95, z 3,62) → aprueba pero **>30 %: sospechosa**. Investigación: 2024 +1 %
+(n 36), 2025 +48 %, 2026 +61 %; en 2026 el Menos a la apertura de DraftKings gana +9,7 % en TODOS los partidos (aperturas altas en general) y los mismos
+partidos ganan +34/+42 % también al cierre (racha de resultados). La parte real es ~+10 pts por la caída de la línea. **Papel**, no dinero.
+2) **Filtros (mejora dentro de la regla, diferencia subconjunto − resto):** dirección respecto al eje (por el eje <30/45/60° o cruzado ≥45/60/75°), rachas ≥20/25/30,
+racha/medio, lluvia o nieve, línea alta ≥42/44/46, viento ≥13/15/18, frío ≤0/5 °C → **ninguna mejora a ciegas** («cruzado ≥45°» pasó ENTRENO+ELEGIR y a ciegas
+−4 pp). Volumen nuevo (fuera de la regla): umbral 7-9 mph (ciego −9 %), componente por el eje ≥5-8 con viento <10, rachas ≥18-25 sin viento medio, lluvia + viento
+5-10, nieve, ERA5 ≥8-12 con medido <10 → **ninguna aprueba** (algunas dan bien a ciegas sin pasar ENTRENO+ELEGIR: rachas ≥25 +31 % n 43; ERA5 ≥12 +40 % n 29 —
+para vigilar, no válidas). «Equipos de pase» no se probó (sin ritmo de pase gratis previo al partido en estos datos).
+2.ª mitad en el descanso con viento → Menos (SBR, −110): elegida ≥15, ciego +3,8 % (n 92) → no. El «Más» de 2.ª mitad con viento pierde −10 a −28 % en todas las fases.
+3) **Precio y stake** (regla vigente, CIEGO 2021-26, n 345, acierto 60,3 %): a 1,83 +10,3 %; a **1,87 +12,7 %** (z 2,58); a 1,91 +15,2 %; a 1,95 +17,6 %. Toda la
+historia 2006-26 a 1,87: +4,2 % (n 1.360). Con acierto encogido a 57 %, ¼ de Kelly = 1,9 % del banco a 1,87 (≈2 € con 100 €), 2,4 % a 1,91. Ojo: el total
+«pre-partido» de Bet365 que guarda ESPN (2019-23) está de media 1,07 pts por DEBAJO del cierre de mercado y con él la regla da +8,5 % (n 309) en vez de +20 %
+(mismos partidos): si Bet365 ya ofrece la línea baja, buscar otra casa/exchange con la línea alta o respetar el «si ya ha bajado más de 3 pts, déjalo».
+4) **Libro 2026**: en nflverse la regla lleva 23 ganadas y 16 perdidas en 2026. Las perdidas del 13/12 (ATL@CLE, CHI@MIA con 17 mph, DEN@NYJ) tenían el viento casi
+por el eje (16-26°), justo lo que en ENTRENO salía peor, pero ese filtro falló a ciegas: **ningún filtro pre-registrado las habría quitado sin ajustar a posteriori.**
+Kalshi (total, 1.ª mitad, equipo) ya estaba probado en viento_props (no). Polymarket: ver abajo si hay n.
+**Veredicto**: la regla vigente no se toca (ninguna variante la mejora a ciegas). Lo único nuevo y robusto es el **momento**: con viento la línea cae ~1-2 pts
+antes del cierre, así que apostar en cuanto la previsión a ≤2 días marque ≥10 es mejor que al final. Bet365: «Fútbol americano → Total de puntos → Menos».
 ## Rugby: búsqueda de líneas históricas de «Total de puntos» para la regla lluvia/viento → Menos (22/12/2026)
 Scripts nuevos en `scripts/comite/viento_cfl_rugby/` (sondeo3.py ESPN, sondeo4.py Kalshi/Polymarket, sondeo5.py series de
 totales de Kalshi; logs en la rama `viento-cfl-rugby-datos`). Objetivo: ≥150 partidos con línea de total para probar si las
