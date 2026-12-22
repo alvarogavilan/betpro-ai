@@ -2,7 +2,7 @@
 Amplía el comité físico del 9/12 (que usó tiempo DIARIO por ciudad y cuota previa de Bet365): aquí
 - ligas: 22 divisiones europeas (1X2 + más/menos 2,5 + hándicap asiático; cierre Pinnacle/Bet365 desde 2019-20) y las 16
   «new leagues» (ARG AUT BRA CHN DNK FIN IRL JPN MEX NOR POL ROU RUS SWE SWZ USA; solo 1X2 de cierre Pinnacle/Bet365/media);
-- sede: estadio del local (Wikipedia en inglés: club → «ground» → coordenadas; respaldo geocodificación Open-Meteo);
+- sede: ciudad del estadio del local (listas del repo + ciudades.py + geocodificación Open-Meteo por país; la API de Wikipedia daba 429 en Actions);
 - tiempo: observación HORARIA de la estación más cercana (Meteostat bulk, datos abiertos) o, si no hay estación a ≤60 km,
   reanálisis horario NASA POWER; ventana hora de inicio → +2 h: viento medio y máximo, racha, lluvia, nieve, temperatura.
 Uso: python3 -I datos.py <dir de trabajo>   (deja futbol_tiempo.csv.gz, sedes.json y estaciones.json en el directorio)"""
@@ -115,86 +115,39 @@ def sedes_conocidas():
     return out
 
 
-EXP = {'man': 'manchester', "nott'm": 'nottingham', 'nottm': 'nottingham', 'ath': 'athletic', 'weds': 'wednesday', 'wolves': 'wolverhampton',
-       'brom': 'bromwich', 'qpr': 'queens park rangers', 'mk': 'milton keynes', "m'gladbach": 'monchengladbach', 'mgladbach': 'monchengladbach',
-       'ein': 'eintracht', 'sp': 'sporting', 'utd': 'united', 'sociedad': 'real sociedad', 'betis': 'real betis', 'vallecano': 'rayo vallecano',
-       'inter': 'inter', 'psv': 'psv eindhoven', 'az': 'az alkmaar', 'nac': 'nac breda', 'st': 'st', 'fc': 'fc'}
-
-
-def expande(eq):
-    return ' '.join(EXP.get(w.lower(), w) for w in str(eq).replace('-', ' ').split())
-
-
 def en_pais(lat, lon, cc):
     b = BBOX.get(cc)
     return b is None or (b[0] <= lat <= b[1] and b[2] <= lon <= b[3])
 
 
-WK = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&'
-
-
-def wk(params):
-    time.sleep(1.0)
-    return get(WK + urllib.parse.urlencode(params), intentos=5, espera=5) or {}
-
-
-def coords_titulos(titulos):
-    out = {}
-    for i in range(0, len(titulos), 40):
-        lote = titulos[i:i + 40]
-        d = wk({'action': 'query', 'prop': 'coordinates', 'redirects': 1, 'titles': '|'.join(lote)})
-        q = d.get('query', {}); red = {r['from']: r['to'] for r in q.get('redirects', []) + q.get('normalized', [])}
-        pc = {p['title']: p['coordinates'][0] for p in q.get('pages', []) if p.get('coordinates')}
-        for t in lote:
-            t2 = red.get(t, t); t2 = red.get(t2, t2)
-            if t2 in pc: out[t] = (pc[t2]['lat'], pc[t2]['lon'])
-    return out
+def geocod(nombre, cc):
+    g = get('https://geocoding-api.open-meteo.com/v1/search?count=5&countryCode=' + cc + '&name=' + urllib.parse.quote(nombre))
+    r = [x for x in (g or {}).get('results') or [] if en_pais(x['latitude'], x['longitude'], cc)]
+    if not r: return None
+    r.sort(key=lambda x: -(x.get('population') or 0))   # la localidad más poblada con ese nombre
+    return (r[0]['latitude'], r[0]['longitude'])
 
 
 def sedes(F):
-    ruta = f'{OUT}/sedes.json'
-    S = {tuple(k.split('||')): v for k, v in json.load(open(ruta)).items()} if os.path.exists(ruta) else {}
-    S.update({k: v for k, v in sedes_conocidas().items() if k not in S})
-    equipos = sorted(set(zip(F.pais, F.local)))
-    falta = [e for e in equipos if e not in S]
-    print('sedes: equipos', len(equipos), 'conocidos', len(equipos) - len(falta), 'a buscar', len(falta), flush=True)
-    # a) búsqueda del artículo del club
-    art = {}
-    for pais, eq in falta:
-        d = wk({'action': 'query', 'list': 'search', 'srlimit': 3, 'srsearch': f'{expande(eq)} football club {pais}'})
-        art[(pais, eq)] = [r['title'] for r in d.get('query', {}).get('search', [])]
-    # b) texto de la ficha (infobox) de los candidatos → «ground»
-    titulos = sorted({t for v in art.values() for t in v})
-    ficha = {}
-    for i in range(0, len(titulos), 20):
-        lote = titulos[i:i + 20]
-        d = wk({'action': 'query', 'prop': 'revisions', 'rvprop': 'content', 'rvslots': 'main', 'redirects': 1, 'titles': '|'.join(lote)})
-        q = d.get('query', {}); red = {r['from']: r['to'] for r in q.get('redirects', []) + q.get('normalized', [])}
-        txt = {p['title']: p['revisions'][0]['slots']['main']['content'] for p in q.get('pages', []) if p.get('revisions')}
-        for t in lote:
-            c = txt.get(red.get(t, t), '')
-            if 'nfobox football club' not in c and 'nfobox Football club' not in c: continue
-            m = re.search(r'\|\s*(?:ground|stadium)\s*=\s*\[\[([^\]|#]+)', c)
-            ficha[t] = m.group(1).strip() if m else None
-    elegido = {}
-    for k, v in art.items():
-        for t in v:
-            if t in ficha: elegido[k] = (t, ficha[t]); break
-    coords = coords_titulos(sorted({g for t, g in elegido.values() if g} | {t for t, g in elegido.values()}))
-    for (pais, eq) in falta:
+    """Sede = ciudad del estadio. Listas del repo (RUS/BRA/USA/TUR/MEX/ARG) + ciudades.py (clubes cuyo nombre no es una ciudad) +
+    geocodificación del nombre del club (Open-Meteo, filtrada por país). Basta la ciudad: la rejilla del tiempo es de 25-60 km."""
+    import importlib.util as iu
+    sp = iu.spec_from_file_location('ciudades', os.path.join(AQUI, 'ciudades.py')); C = iu.module_from_spec(sp); sp.loader.exec_module(C)
+    S = sedes_conocidas(); fuentes = {}
+    for k, v in C.FIJAS.items(): S[k] = (*v, 'fija')
+    for pais, eq in sorted(set(zip(F.pais, F.local))):
+        if (pais, eq) in S: continue
         cc = CC[pais]; got = None
-        if (pais, eq) in elegido:
-            t, g = elegido[(pais, eq)]
-            for cand, fuente in ((g, 'wiki-estadio'), (t, 'wiki-club')):
-                if cand and cand in coords and en_pais(*coords[cand], cc): got = (*coords[cand], fuente); break
+        if (pais, eq) in C.CIUDAD:
+            got = geocod(C.CIUDAD[(pais, eq)], cc); fu = 'ciudad'
         if not got:
-            for nombre in (expande(eq), str(eq).split()[0]):
-                g = get('https://geocoding-api.open-meteo.com/v1/search?count=1&countryCode=' + cc + '&name=' + urllib.parse.quote(nombre))
-                r = (g or {}).get('results')
-                if r: got = (r[0]['latitude'], r[0]['longitude'], 'geocod'); break
-        if got: S[(pais, eq)] = got
-        else: print('  sin sede:', pais, eq)
-    json.dump({'||'.join(k): v for k, v in S.items()}, open(ruta, 'w'), ensure_ascii=False, indent=0)
+            limpio = re.sub(r"\b(FC|AFC|SC|SK|IF|FF|BK|United|Utd|City|Town|Rovers|Rvs|Athletic|County)\b", ' ', str(eq)).strip()
+            for nombre in (limpio, str(eq).split()[0]):
+                if nombre and (got := geocod(nombre, cc)): fu = 'nombre'; break
+        if got: S[(pais, eq)] = (*got, fu)
+        else: print('  sin sede:', pais, eq, flush=True)
+        time.sleep(0.2)
+    json.dump({'||'.join(k): v for k, v in S.items()}, open(f'{OUT}/sedes.json', 'w'), ensure_ascii=False, indent=0)
     print('sedes por fuente:', pd.Series([v[2] for v in S.values()]).value_counts().to_dict(), flush=True)
     return S
 
@@ -267,6 +220,19 @@ def tiempo(F, S):
             asign[k] = [(est[i][0], float(dd[i])) for i in orden if dd[i] <= 60]
         else: asign[k] = []
     json.dump({'||'.join(k): v for k, v in asign.items()}, open(f'{OUT}/estaciones.json', 'w'), indent=0)
+    from concurrent.futures import ThreadPoolExecutor
+    ids = sorted({st for v in asign.values() for st, d in v[:1]})
+    print('meteostat: descargando', len(ids), 'estaciones', flush=True)
+    def baja(st):
+        f = f'{OUT}/tiempo/ms_{st}.csv.gz'
+        if not os.path.exists(f):
+            b = get(f'https://bulk.meteostat.net/v2/hourly/{st}.csv.gz', binario=True, intentos=3)
+            if b: open(f, 'wb').write(b)
+    with ThreadPoolExecutor(8) as ex: list(ex.map(baja, ids))
+    print('meteostat: ficheros', len(glob.glob(f'{OUT}/tiempo/ms_*.csv.gz')), flush=True)
+    sin = [k for k in S if not any(os.path.exists(f'{OUT}/tiempo/ms_{st}.csv.gz') for st, d in asign.get(k, []))]
+    print('sedes sin estación (irán a NASA POWER):', len(sin), flush=True)
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda k: serie_power(S[k][0], S[k][1]), sin))
     F = F.copy(); F['clave'] = list(zip(F.pais, F.local))
     res = []
     cols = ['viento', 'viento_max', 'racha', 'lluvia', 'nieve', 'temp', 'nieve_coco', 'dist_est', 'fuente_t']
@@ -297,6 +263,7 @@ def tiempo(F, S):
 if __name__ == '__main__':
     F = baja_fd()
     S = sedes(F)
+    if os.environ.get('SOLO_SEDES'): sys.exit(0)
     FT = tiempo(F, S)
     FT['lat'] = [S.get((p, l), (None, None))[0] for p, l in zip(FT.pais, FT.local)]
     FT['lon'] = [S.get((p, l), (None, None))[1] for p, l in zip(FT.pais, FT.local)]
