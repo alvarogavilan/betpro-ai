@@ -6,15 +6,12 @@ name: Laboratorio en papel hacia delante (Smarkets + Open-Meteo, todas las hipó
 # Además: fotos en DIRECTO cada 12 min (partidos al aire libre en juego + tiempo observado) y carreras de caballos/galgos (ganador y colocado).
 # orden: bucle (por defecto: una vuelta cada hora y el directo entre medias durante ~5 h 30; se relanza solo; el cron es el respaldo) | una | directo | prueba | informe
 on:
-  push:
-    branches: [claude/laboratorio-futuro]
-    paths: ['scripts/comite/laboratorio_futuro/**', '.github/workflows/laboratorio-futuro.yml']
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch:
     inputs:
       orden:
-        description: 'bucle | una | directo | prueba | informe | prueba_liquidar'
+        description: 'bucle | una | directo | completa | prueba | informe | prueba_liquidar'
         default: 'bucle'
       rama:
         description: 'rama del código'
@@ -32,11 +29,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
-      ORDEN: ${{ inputs.orden || (github.event_name == 'push' && 'completa') || 'bucle' }}
+      ORDEN: ${{ inputs.orden || 'bucle' }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.rama || (github.event_name == 'push' && github.sha) || 'main' }}
+          ref: ${{ inputs.rama || 'main' }}
           sparse-checkout: "scripts/comite/laboratorio_futuro\nscripts/comite/tenis_nhl_fisico"
           path: code
       - uses: actions/setup-python@v5

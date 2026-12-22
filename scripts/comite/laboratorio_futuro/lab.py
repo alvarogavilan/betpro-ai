@@ -249,7 +249,7 @@ def resolver_sede(ev, SEDES):
         partes = str(ev.get('full_slug') or '').strip('/').split('/')
         curso = partes[2] if len(partes) > 2 else ''
         m = re.match(r'^(.*?)-([a-z]{2,3})$', curso)
-        SUF = {'ire': 'IE', 'saf': 'ZA', 'fr': 'FR', 'fra': 'FR', 'aus': 'AU', 'usa': 'US', 'us': 'US', 'jpn': 'JP', 'nz': 'NZ', 'nzl': 'NZ', 'chi': 'CL',
+        SUF = {'ire': 'IE', 'saf': 'ZA', 'rsa': 'ZA', 'za': 'ZA', 'fr': 'FR', 'fra': 'FR', 'aus': 'AU', 'usa': 'US', 'us': 'US', 'jpn': 'JP', 'nz': 'NZ', 'nzl': 'NZ', 'chi': 'CL',
                'arg': 'AR', 'bra': 'BR', 'uae': 'AE', 'swe': 'SE', 'ger': 'DE', 'ita': 'IT', 'hk': 'HK', 'sin': 'SG', 'can': 'CA', 'ind': 'IN', 'kor': 'KR'}
         if m and m.group(2) in SUF: curso, P2 = m.group(1), SUF[m.group(2)]
         elif not P2: P2 = 'GB'
@@ -574,7 +574,7 @@ def directo(D):
     E = leer_json(os.path.join(D, 'estado.json.gz'), {'ev': {}})['ev']
     vivos = [e for e in eventos(T - dt.timedelta(hours=5), T, DIRECTO, estado='live')
              if str(e['id']) in E and 'mk' in E[str(e['id'])] and (E[str(e['id'])].get('sede') or {}).get('lat') is not None
-             and (E[str(e['id'])].get('sede') or {}).get('cubierta') is False]
+             and (E[str(e['id'])].get('sede') or {}).get('cubierta') is False and (E[str(e['id'])].get('sede') or {}).get('v') == VS]
     filas = []
     if vivos:
         Q = cotizaciones([m['id'] for e in vivos for m in E[str(e['id'])]['mk']['p'] if m['tipo'] in ('tot', 'g2', 'g3')])
@@ -899,13 +899,17 @@ if __name__ == '__main__':
         import tempfile
         T = ahora(); E = {}
         for tipo in ('football_match', 'american_football_match', 'ice_hockey_match', 'tennis_match'):
-            j = SMK.get(f'{SM}/events/?state=settled&type={tipo}&start_datetime_min={iso(T - dt.timedelta(hours=40))}&start_datetime_max={iso(T - dt.timedelta(hours=4))}&limit=50') or {}
+            j = {}
+            for st in ('settled', 'ended', 'resulted', 'closed'):
+                j = SMK.get(f'{SM}/events/?state={st}&type={tipo}&start_datetime_min={iso(T - dt.timedelta(hours=40))}&start_datetime_max={iso(T - dt.timedelta(hours=4))}&limit=50') or {}
+                print('estado', st, tipo, len(j.get('events', [])))
+                if j.get('events'): break
             for e in [x for x in j.get('events', []) if ' vs ' in x['name'] or ' at ' in x['name']][:6]:
                 E[str(e['id'])] = {'nombre': e['name'], 'dep': e['type'], 'inicio': e['start_datetime'], 'tramos': ['T1']}
         md = mercados_de(list(E))
         for k in E: E[k]['mk'] = md.get(k, {'p': [], 'm': []})
-        tmp = tempfile.mkdtemp(); liquidar(tmp, E, T)
-        for f in os.listdir(os.path.join(tmp, 'resultados')):
+        tmp = tempfile.mkdtemp(); print('eventos de prueba', len(E)); liquidar(tmp, E, T)
+        for f in (os.listdir(os.path.join(tmp, 'resultados')) if os.path.isdir(os.path.join(tmp, 'resultados')) else []):
             for x in leer_jsonl(os.path.join(tmp, 'resultados', f)):
                 print(x['dep'], x['nombre'], '| marcador', x.get('marcador_smarkets'), '| ESPN', x.get('espn'), '| liquidadas', len(x['res']), collections.Counter(x['res'].values()))
     else: sys.exit('orden desconocida')
