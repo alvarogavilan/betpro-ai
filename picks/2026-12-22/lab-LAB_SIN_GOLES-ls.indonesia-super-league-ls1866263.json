@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.indonesia-super-league-ls1866263",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T10:08:42.633Z",
+ "inicio": "2026-12-22T10:08:42.633Z",
+ "partido": "PSIM Yogyakarta – Garudayaksa FC",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 77)",
+ "cuota": 1.84,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866263",
+  "dia": "2026-12-22",
+  "minuto": 77,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
