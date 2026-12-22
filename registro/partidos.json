@@ -2496,9 +2496,9 @@
 "neutral":false,
 "ciudad":"Kansas City",
 "estado":"MO",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":20.0,
+"as_":23.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
