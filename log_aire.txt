@@ -1,0 +1,46 @@
+[   0.1 min] aire Fenway Park 37992 37920
+[   1.8 min] aire Nationals Park 37992 37920
+[   3.4 min] aire Great American Ball Park 37992 37920
+[   5.0 min] aire Citi Field 37992 37920
+[   6.7 min] aire PNC Park 37992 37920
+[   8.3 min] aire Rangers Ballpark in Arlington 37992 37920
+[  10.0 min] aire U.S. Cellular Field 37992 37920
+[  11.6 min] aire Miller Park 37992 37920
+[  13.3 min] aire Kauffman Stadium 37992 37920
+[  13.4 min] aire Chase Field 37992 37920
+[  15.0 min] aire Minute Maid Park 37992 37920
+[  16.7 min] aire Oakland Coliseum 37992 37920
+[  18.3 min] aire Angel Stadium of Anaheim 37992 37920
+[  19.9 min] aire Tropicana Field 37992 37920
+[  21.6 min] aire Comerica Park 37992 37920
+[  21.7 min] aire Oriole Park at Camden Yards 37992 37920
+[  23.3 min] aire Coors Field 37992 37920
+[  25.0 min] aire AT&T Park 37992 37920
+[  26.6 min] aire Wrigley Field 37992 37920
+[  28.3 min] aire Progressive Field 37992 37920
+[  29.9 min] aire Citizens Bank Park 37992 37920
+[  31.5 min] aire Target Field 37992 37920
+[  33.2 min] aire Busch Stadium 37992 37920
+[  34.8 min] aire PETCO Park 37992 37920
+[  35.0 min] aire Safeco Field 37992 37920
+[  36.6 min] aire Rogers Centre 37992 37920
+[  38.2 min] aire Yankee Stadium 37992 37920
+[  39.9 min] aire Dodger Stadium 37992 37920
+[  41.5 min] aire Hiram Bithorn Stadium 37992 37920
+[  43.2 min] aire Tokyo Dome 37992 37920
+[  44.8 min] aire Marlins Park 37992 37920
+[  46.4 min] aire SunTrust Park 37992 37920
+[  48.1 min] aire BB&T Ballpark 37992 37920
+[  48.2 min] aire TD Ameritrade Park 37992 37920
+[  49.8 min] aire London Stadium 37992 37992
+[  51.5 min] aire Globe Life Field 37992 37920
+[  53.1 min] aire Sahlen Field 37992 37920
+[  54.8 min] aire TD Ballpark 37992 37920
+[  56.4 min] aire Field of Dreams 37992 37920
+[  58.1 min] aire Gocheok Sky Dome 37992 37920
+[  59.7 min] aire Rickwood Field 37992 37920
+[  59.8 min] aire George M. Steinbrenner Field 37992 37920
+[  61.5 min] aire Sutter Health Park 37992 37920
+[  63.1 min] aire Bristol Motor Speedway 37992 37920
+[  64.7 min] aire Las Vegas Ballpark 37992 37920
+[  65.1 min] aire 45 {'air-quality-api.open-meteo.com ok': 135, 'air-quality-api.open-meteo.com exc': 39}
