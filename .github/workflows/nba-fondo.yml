@@ -37,6 +37,7 @@ jobs:
         run: |
           mkdir -p d; sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
           cd scripts/comite/nba_fondo; read -r -a A <<< "$ORDEN"
+          if [ "${A[0]}" = kalshi_velas.py ]; then gh release download nba-fondo -R ${{ github.repository }} -p "${A[1]}"; fi
           [[ "${A[0]}" =~ ^[a-z0-9_]+\.py$ ]] || exit 1
           SALIDA="$GITHUB_WORKSPACE/d" timeout 330m python3 "${A[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/d/log_${A[0]%.py}_$TROZO.txt" || true
           ls -la "$GITHUB_WORKSPACE/d"
