@@ -36,5 +36,8 @@ test('viento NFL: precio del Menos en Smarkets para la línea del aviso y las m�
   assert.deepEqual(sm.map((x) => x.linea), [39.5, 40]);
   assert.equal(sm[0].cuota, 1.96); assert.equal(sm[0].neta, 1.94);
   assert.match(lineaSmarkets(sm), /Menos de 39,5 a <b>1,94/);
+  const { minBetfair, textoPick } = await import('../src/nfl-viento.mjs'); assert.equal(minBetfair(1.87), '1,92');
+  const t = textoPick({ total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 2, smarkets: sm }, 1, Date.parse('2026-12-26T18:00:00Z'));
+  assert.match(t, /🟡 <b>Betfair Exchange<\/b>.*≥ 1,92/); assert.match(t, /🟢 <b>Bet365<\/b>/); assert.match(t, /🟣 <b>Smarkets ahora/); assert.match(t, /MAÑANA/);
   assert.deepEqual(await smarketsMenos({ visitante: 'A', local: 'B', total: 40, inicio: '2026-12-27T18:00:00Z' }, async () => { throw new Error('red'); }), []);
 });
