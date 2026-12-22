@@ -1,0 +1,48 @@
+name: Barrido del registro mundial — datos (NHL horas y goles, aire MLB)
+# Descarga datos para scripts/comite/barrido_registro y los guarda en la rama de datos barrido-registro-datos. Solo datos.
+on:
+  workflow_dispatch:
+    inputs:
+      etapas:
+        description: 'etapas (nhl_juegos nhl_goles aire)'
+        default: 'nhl_juegos aire nhl_goles'
+permissions:
+  contents: write
+concurrency:
+  group: barrido-registro
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/barrido_registro
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p d
+          if git ls-remote --exit-code origin barrido-registro-datos >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin barrido-registro-datos && git --work-tree=d checkout FETCH_HEAD -- . || true
+          fi
+          gh api -H "Accept: application/vnd.github.raw" "repos/${{ github.repository }}/contents/estadios.json?ref=mlb-fisico-datos" > estadios.json
+          for e in ${{ inputs.etapas }}; do
+            timeout 150m python3 -I scripts/comite/barrido_registro/datos.py $e d estadios.json 2>&1 | tee d/log_$e.txt || true
+          done
+          ls -la d
+      - name: Subir a la rama barrido-registro-datos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin barrido-registro-datos; then git checkout -q -b barrido-registro-datos FETCH_HEAD; else git checkout -q --orphan barrido-registro-datos; fi
+          cp -r ../d/* . && git add -A && git commit -qm "datos barrido registro ${{ github.run_id }}" && git push -q origin HEAD:barrido-registro-datos && echo subido
