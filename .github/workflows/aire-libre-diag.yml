@@ -1,0 +1,14 @@
+name: Aire libre diagnóstico
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/aire-libre]
+    paths: [.github/workflows/aire-libre-diag.yml]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for u in "https://api.jolpi.ca/ergast/f1/2005/results.json?limit=100&offset=0" "https://archive-api.open-meteo.com/v1/archive?latitude=52&longitude=-1&start_date=2024-07-06&end_date=2024-07-07&hourly=precipitation" "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=52&longitude=-1&start_date=2024-07-06&end_date=2024-07-07&hourly=precipitation_previous_day1" "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=RE&latitude=19&longitude=72.75&start=20011201&end=20261201&format=JSON" "https://api.elections.kalshi.com/trade-api/v2/series?category=Sports"; do
+            curl -s -o /tmp/o -m 60 -w "%{http_code} %{time_total}s %{size_download}B $u\n" "$u"; head -c 200 /tmp/o; echo; done
