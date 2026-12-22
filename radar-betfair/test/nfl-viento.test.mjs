@@ -19,3 +19,22 @@ test('pick cuando el viento previsto llega a 10 mph y liquidación', async () =>
   const g = async () => ({ ok: true, json: async () => ({ events: [{ id: '1', date: '2026-12-13T18:00:00Z', competitions: [{ status: { type: { completed: true } }, competitors: [{ homeAway: 'home', score: '17' }, { homeAway: 'away', score: '13' }] }] }] }) });
   assert.equal((await resultado(r, g)).estado, 'ganada');
 });
+
+test('viento NFL: precio del Menos en Smarkets para la línea del aviso y las más altas', async () => {
+  const { smarketsMenos, lineaSmarkets } = await import('../src/nfl-viento.mjs');
+  const R = (j) => ({ ok: true, json: async () => j });
+  const f = async (u) => {
+    if (u.includes('/events/?')) return R({ events: [{ id: 9, name: 'Carolina Panthers at Pittsburgh Steelers' }] });
+    if (u.includes('/events/9/markets/')) return R({ markets: [{ id: 1, market_type: { name: 'OVER_UNDER', param: '39.5' } }, { id: 2, market_type: { name: 'OVER_UNDER', param: '40.0' } }, { id: 3, market_type: { name: 'OVER_UNDER', param: '45.5' } }] });
+    if (u.includes('/markets/1/contracts/')) return R({ contracts: [{ id: 11, slug: 'under' }, { id: 12, slug: 'over' }] });
+    if (u.includes('/markets/2/contracts/')) return R({ contracts: [{ id: 21, slug: 'under' }] });
+    if (u.includes('/markets/1/quotes/')) return R({ 11: { offers: [{ price: 5200, quantity: 1 }, { price: 5100, quantity: 1 }] } });
+    if (u.includes('/markets/2/quotes/')) return R({ 21: { offers: [{ price: 5500, quantity: 1 }] } });
+    throw new Error(u);
+  };
+  const sm = await smarketsMenos({ visitante: 'Carolina Panthers', local: 'Pittsburgh Steelers', total: 39.5, inicio: '2026-12-27T18:00:00Z' }, f);
+  assert.deepEqual(sm.map((x) => x.linea), [39.5, 40]);
+  assert.equal(sm[0].cuota, 1.96); assert.equal(sm[0].neta, 1.94);
+  assert.match(lineaSmarkets(sm), /Menos de 39,5 a <b>1,94/);
+  assert.deepEqual(await smarketsMenos({ visitante: 'A', local: 'B', total: 40, inicio: '2026-12-27T18:00:00Z' }, async () => { throw new Error('red'); }), []);
+});

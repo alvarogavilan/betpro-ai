@@ -9,6 +9,8 @@
 // Fuentes: calendario y total de ESPN (gratis), previsión de Open-Meteo. Uso: node src/nfl-viento.mjs
 import { fileURLToPath } from 'node:url';
 import * as E from './envio.mjs';
+import { SM, COMISION_SMARKETS, cuotaDe } from './smarkets.mjs';
+import { parecido } from './liquidador.mjs';
 import { stakeValor, eur, enPausa } from './plan.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
@@ -41,6 +43,34 @@ export async function vientoPrevisto(lat, lon, iso, fetchFn = globalThis.fetch) 
   const hora = iso.slice(0, 13) + ':00', i = d.hourly?.time?.indexOf(hora);
   return i >= 0 ? Number(d.hourly.wind_speed_10m[i]) : null;
 }
+/** Precio del «Menos» en Smarkets (exchange con API pública, sin clave) para la línea del aviso y las más altas (+0,5/+1).
+ *  Devuelve [{linea, cuota, neta}] ordenado por línea; vacío si no hay partido u oferta. Nunca lanza. */
+export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.now()) {
+  try {
+    const H = { headers: { 'user-agent': 'Mozilla/5.0 (betpro-avisos)', accept: 'application/json' }, signal: AbortSignal.timeout(15000) };
+    const g = async (u) => { const r = await fetchFn(SM + u, H); if (!r.ok) throw new Error(`Smarkets ${r.status}`); return r.json(); };
+    const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z', t0 = Date.parse(p.inicio);
+    const evs = (await g(`/events/?type=american_football_match&state=upcoming&start_datetime_min=${iso(t0 - 3 * 3600e3)}&start_datetime_max=${iso(t0 + 3 * 3600e3)}&limit=50`)).events || [];
+    let ev = null, pm = 0;
+    for (const e of evs) { const [a, b] = String(e.name || '').split(/\s+at\s+/i); if (!b) continue; const x = Math.min(parecido(p.visitante, a), parecido(p.local, b)); if (x > pm) { pm = x; ev = e; } }
+    if (!ev || pm < 0.5) return [];
+    const lineas = [p.total, p.total + 0.5, p.total + 1];
+    const ms = ((await g(`/events/${ev.id}/markets/`)).markets || []).filter((m) => m.market_type?.name === 'OVER_UNDER' && lineas.includes(Number(m.market_type.param)));
+    if (!ms.length) return [];
+    const out = [];
+    for (const m of ms) {
+      const cs = (await g(`/markets/${m.id}/contracts/`)).contracts || [], Q = await g(`/markets/${m.id}/quotes/`);
+      const u = cs.find((c) => /under/i.test(`${c.slug} ${c.name}`)); if (!u) continue;
+      const of = ((Q[u.id] || {}).offers || []).slice().sort((a, b) => a.price - b.price)[0]; if (!of) continue;
+      const cuota = cuotaDe(of.price); out.push({ linea: Number(m.market_type.param), cuota, neta: Math.round((1 + (cuota - 1) * (1 - COMISION_SMARKETS)) * 100) / 100 });
+    }
+    return out.sort((a, b) => a.linea - b.linea);
+  } catch (e) { console.log(`Smarkets NFL: ${e.message}`); return []; }
+}
+export function lineaSmarkets(sm) {
+  if (!sm?.length) return '';
+  return `💱 <b>Smarkets ahora</b> (exchange, comisión 2 % ya restada): ${sm.map((x) => `Menos de ${String(x.linea).replace('.', ',')} a <b>${x.neta.toFixed(2).replace('.', ',')}</b>`).join(' · ')}. Si supera lo que da Bet365, apuesta allí.\n`;
+}
 /** Cuándo se juega, sin dudas: día de la semana, fecha y hora de España, y cuánto falta. */
 export function cuando(inicio, ahora = Date.now()) {
   const tz = { timeZone: 'Europe/Madrid' }, dia = (t) => new Intl.DateTimeFormat('en-CA', { ...tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
@@ -61,6 +91,7 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
     `🎯 <b>MENOS de ${linea} puntos</b> · cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b> · importe <b>${eur(p.importe)}</b>\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
+    lineaSmarkets(p.smarkets) +
     `👉 Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> (o una línea más alta). Si Betfair paga más, mejor allí.\n` +
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
     `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
@@ -89,6 +120,7 @@ async function main() {
   const R = REG ? await import('./registro.mjs') : null;
   for (const p of ps) {
     const pausa = enPausa('NFL_VIENTO');
+    p.smarkets = await smarketsMenos(p);
     const num = R && !pausa ? R.siguienteNumero(REG) : null, rec = pausa ? { ...deNfl(p), papel: true, importe: 0 } : { ...deNfl(p), ...(num ? { num } : {}) };
     if (R && R.anotar(REG, [rec]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
     const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p, num); console.log(t.replace(/<[^>]+>/g, ''));
