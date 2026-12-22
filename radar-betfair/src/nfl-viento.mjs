@@ -41,12 +41,30 @@ export async function vientoPrevisto(lat, lon, iso, fetchFn = globalThis.fetch) 
   const hora = iso.slice(0, 13) + ':00', i = d.hourly?.time?.indexOf(hora);
   return i >= 0 ? Number(d.hourly.wind_speed_10m[i]) : null;
 }
-export function textoPick(p, num = null) {
-  return `🌬️💶 <b>APUESTA CON DINERO · MÉTODO VIENTO NFL</b>${num ? ` · <b>pick nº ${num} de hoy</b>` : ''}\n` +
-    `🏈 <b>NFL · Menos de ${String(p.total).replace('.', ',')} puntos</b>\n${p.visitante} @ ${p.local} · ${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} (hora España)\n` +
-    `Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre).\n` +
-    `Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${String(p.total).replace('.', ',')}</b> (o una línea más alta) a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>. Importe <b>${eur(p.importe)}</b>.\n` +
-    `🔎 Con el viento PREVISTO (como este aviso), 2022-25: +14,3 % a cuota 1,87 en 162 partidos. Si la línea ya ha bajado más de 3 puntos, déjalo.`;
+/** Cuándo se juega, sin dudas: día de la semana, fecha y hora de España, y cuánto falta. */
+export function cuando(inicio, ahora = Date.now()) {
+  const tz = { timeZone: 'Europe/Madrid' }, dia = (t) => new Intl.DateTimeFormat('en-CA', { ...tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+  const fecha = new Intl.DateTimeFormat('es-ES', { ...tz, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(inicio)).toUpperCase();
+  const hora = new Intl.DateTimeFormat('es-ES', { ...tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(inicio));
+  const dd = Math.round((Date.parse(dia(inicio)) - Date.parse(dia(ahora))) / 86400e3), h = Math.max(0, Math.round((Date.parse(inicio) - ahora) / 3600e3));
+  const falta = dd <= 0 ? `HOY, dentro de ${h} h` : dd === 1 ? `MAÑANA (faltan ${h} h)` : dd === 2 ? `PASADO MAÑANA (faltan ${h} h)` : `dentro de ${dd} días`;
+  return { fecha, hora, falta };
+}
+export function textoPick(p, num = null, ahora = Date.now()) {
+  const c = cuando(p.inicio, ahora), linea = String(p.total).replace('.', ',');
+  return `🚨🌬️🚨 <b>APUESTA CON DINERO · VIENTO NFL</b> 🚨🌬️🚨\n` +
+    `━━━━━━━━━━━━━━━━\n` +
+    `📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n` +
+    `⏳ <b>${c.falta}</b> · PREPARTIDO, <u>no es en directo</u>\n` +
+    (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
+    `━━━━━━━━━━━━━━━━\n` +
+    `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
+    `🎯 <b>MENOS de ${linea} puntos</b> · cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b> · importe <b>${eur(p.importe)}</b>\n` +
+    `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
+    `👉 Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> (o una línea más alta). Si Betfair paga más, mejor allí.\n` +
+    `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
+    `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
+    `🔎 Prueba a ciegas 2021-26: 60 % de acierto, +13 % a cuota 1,87.`;
 }
 export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   const evs = []; for (const d of [ahora, ahora + 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
