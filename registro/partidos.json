@@ -2713,7 +2713,12 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
-"hitos":[],
-"control":false
+"hitos":[
+"h24"
+],
+"control":false,
+"vientos":{
+"h24":null
+}
 }
 }
