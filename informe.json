@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T12:35:03Z",
+ "t": "2026-12-22T12:39:36Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -9,11 +9,11 @@
   "2026-12-22": {
    "football_match": 30,
    "american_football_match": 2,
-   "tennis_match": 3,
-   "basketball_match": 73,
+   "tennis_match": 4,
+   "basketball_match": 78,
    "ice_hockey_match": 26,
-   "horse_racing_race": 37,
-   "greyhound_racing_race": 43
+   "horse_racing_race": 38,
+   "greyhound_racing_race": 44
   },
   "2026-12-23": {
    "football_match": 30,
@@ -33,13 +33,13 @@
   }
  },
  "con_prevision_por_dia": {
-  "2026-12-22": 94,
+  "2026-12-22": 97,
   "2026-12-23": 56,
   "2026-12-24": 6,
   "2026-12-25": 3
  },
  "con_precio_por_dia": {
-  "2026-12-22": 185,
+  "2026-12-22": 191,
   "2026-12-23": 173,
   "2026-12-24": 8,
   "2026-12-25": 5
@@ -1140,10 +1140,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 14,
+   "senales": 15,
    "pendientes": 12,
    "sin_apuesta": {
-    "sin mercado": 2
+    "sin mercado": 3
    },
    "anticipada": {
     "n": 0,
@@ -1166,10 +1166,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 14,
+   "senales": 15,
    "pendientes": 12,
    "sin_apuesta": {
-    "sin mercado": 2
+    "sin mercado": 3
    },
    "anticipada": {
     "n": 0,
@@ -1316,10 +1316,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 1,
+   "senales": 2,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 1
+    "sin mercado": 2
    },
    "anticipada": {
     "n": 0,
