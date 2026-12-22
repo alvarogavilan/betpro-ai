@@ -1,0 +1,32 @@
+
+=== Esports, operaciones reales de Polymarket: 514 variantes, 291 evaluables; pasan ENTRENO+ELEGIR 5 (azar ≈ 7.3 si el margen fuese 0)
+  [E5 mismo día] 50 var. · 24 evaluables
+      cs2: ≥2 series hoy y el rival ≤1 → en contra                                     +4.4% n   99 z+0.38 |  +10.9% n   48 z+0.77
+      todos: ≥2 series hoy y el rival ≤1 → en contra                                   +2.1% n  128 z+0.21 |  +10.1% n   60 z+0.82
+      todos: jugó hace ≤3 h y el rival debuta → en contra                              -3.9% n  349 z-0.68 |   -8.6% n  198 z-1.27
+  [E9 LAN] 40 var. · 38 evaluables
+      cs2: favorito en LAN → a favor                                                   -1.2% n  398 z-0.35 |   -1.6% n  208 z-0.33
+      lol: favorito ≥0,70 en LAN → en contra                                           -5.1% n  262 z-0.36 |   +2.6% n  132 z+0.13
+      lol: favorito en LAN → en contra                                                 -3.5% n  480 z-0.41 |   -3.0% n  268 z-0.28
+  [E6 tras mapa 1] 128 var. · 124 evaluables
+      cs2: siguiente mapa, ganador era favorito ≥0,6, +5 min → ganador del mapa        +2.4% n  393 z+0.80 |   +0.1% n  337 z+0.03
+      dota2: serie, ganador era favorito ≥0,6, +1 min → ganador del mapa               -0.4% n  353 z-0.15 |   +0.8% n  180 z+0.30
+      lol: serie, ganador no favorito ≤0,4, +5 min → ganador del mapa                  +4.3% n  223 z+0.64 |   -1.7% n  122 z-0.20
+  [E6 tras mapa 2 con 1-1] 128 var. · 51 evaluables
+      todos: siguiente mapa, ganador cualquiera, +1 min → ganador del mapa            +10.5% n   80 z+0.95 |   +6.4% n   52 z+0.40
+      dota2: serie, ganador cualquiera, +1 min → ganador del mapa                      +2.0% n  259 z+0.30 |   +3.8% n  124 z+0.42
+      todos: siguiente mapa, ganador cualquiera, +5 min → ganador del mapa            +12.9% n   83 z+1.19 |   +3.8% n   52 z+0.24
+  [E6 tras mapa 2 con 2-0 (Bo5+)] 128 var. · 22 evaluables
+      todos: siguiente mapa, ganador era favorito ≥0,6, +1 min → ganador del mapa     +11.5% n   94 z+2.13 |  +13.4% n   57 z+1.99
+      todos: siguiente mapa, ganador era favorito ≥0,6, +5 min → ganador del mapa     +10.4% n   97 z+1.95 |  +13.2% n   57 z+1.97
+      todos: siguiente mapa, ganador cualquiera, +5 min → ganador del mapa             +4.5% n  148 z+0.74 |   +1.8% n   83 z+0.24
+  [E8 coherencia] 40 var. · 32 evaluables
+      total 3,5 mapas, Bo5: valor >8% frente a la serie                               +30.5% n  106 z+2.17 |  +33.1% n   73 z+1.94
+      total 3,5 mapas, Bo5: valor >3% frente a la serie                               +21.0% n  128 z+1.72 |  +28.2% n   95 z+1.95
+      total 3,5 mapas, Bo5: lado 2 sin filtro                                         +13.6% n  283 z+1.64 |  +15.7% n  198 z+1.66
+  CIEGO E6 tras mapa 2 con 2-0 (Bo5+) · todos: siguiente mapa, ganador era favorito ≥0,6, +1 min → ganador del mapa · +11.5% n94 z+2.13 | +13.4% n57 z+1.99 | -3.8% n68 z-0.54 · p media 0.73 NO
+  CIEGO E6 tras mapa 2 con 2-0 (Bo5+) · todos: siguiente mapa, ganador era favorito ≥0,6, +5 min → ganador del mapa · +10.4% n97 z+1.95 | +13.2% n57 z+1.97 | -5.0% n66 z-0.69 · p media 0.73 NO
+  CIEGO E8 coherencia · total 3,5 mapas, Bo5: lado 2 sin filtro · +13.6% n283 z+1.64 | +15.7% n198 z+1.66 | +1.8% n167 z+0.19 · p media 0.39 NO
+  CIEGO E8 coherencia · total 3,5 mapas, Bo5: valor >3% frente a la serie · +21.0% n128 z+1.72 | +28.2% n95 z+1.95 | -16.3% n79 z-1.17 · p media 0.35 NO
+  CIEGO E8 coherencia · total 3,5 mapas, Bo5: valor >8% frente a la serie · +30.5% n106 z+2.17 | +33.1% n73 z+1.94 | -15.8% n64 z-0.98 · p media 0.33 NO
+  → aprueban 0 (azar ≈ 0.37 sin corrección)

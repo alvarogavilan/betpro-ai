@@ -1,0 +1,37 @@
+name: Tenis de mesa — papel «mano caliente» (sin dinero ni Telegram)
+# Cada lunes evalúa en papel la regla congelada de scripts/comite/mesa_esports/papel_mesa.py con el registro de Smarkets
+# (rama mercados-registro, solo lectura) y guarda el resultado en la rama mesa-esports-datos.
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: mesa-papel
+  cancel-in-progress: false
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/mesa_esports
+      - uses: actions/checkout@v4
+        with:
+          ref: mercados-registro
+          path: reg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy pandas
+      - run: python3 scripts/comite/mesa_esports/papel_mesa.py "$PWD/reg" "$PWD/sal" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Subir a la rama mesa-esports-datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          if git fetch -q --depth 1 origin mesa-esports-datos; then git checkout -q -b mesa-esports-datos FETCH_HEAD; else git checkout -q --orphan mesa-esports-datos; fi
+          cp ../sal/* . && git add -A && (git diff --cached --quiet || git commit -qm "papel mano caliente ${{ github.run_id }}") && git push -q origin HEAD:mesa-esports-datos
