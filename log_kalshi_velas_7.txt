@@ -1,0 +1,8 @@
+[   0.0] partidos 196 mercados 20821
+[  34.7] [3000, 2972] {'ok api.elections.kalshi.com': 6004, '429 api.elections.kalshi.com': 76}
+[  68.0] [6000, 5961] {'ok api.elections.kalshi.com': 12002, '429 api.elections.kalshi.com': 150}
+[ 101.7] [9000, 8959] {'ok api.elections.kalshi.com': 18004, '429 api.elections.kalshi.com': 226}
+[ 134.9] [12000, 11955] {'ok api.elections.kalshi.com': 24004, '429 api.elections.kalshi.com': 298}
+[ 168.2] [15000, 14867] {'ok api.elections.kalshi.com': 30005, '429 api.elections.kalshi.com': 373}
+[ 201.4] [18000, 17867] {'ok api.elections.kalshi.com': 36004, '429 api.elections.kalshi.com': 448}
+[ 233.2] FIN [20821, 20633] {'ok api.elections.kalshi.com': 41642, '429 api.elections.kalshi.com': 519} completo
