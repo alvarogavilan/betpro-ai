@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.egypt-premier-league-ls1857574",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T15:27:42.402Z",
+ "inicio": "2026-12-22T15:27:42.402Z",
+ "partido": "Asyut Petroleum – ENPPI",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.egypt-premier-league",
+  "evento": "ls1857574",
+  "dia": "2026-12-22",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
