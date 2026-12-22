@@ -1,17 +1,82 @@
-name: Laboratorio en papel hacia delante (prueba)
+name: Laboratorio en papel hacia delante (Smarkets + Open-Meteo, todas las hipótesis)
+# Registra hacia delante, SOLO EN PAPEL (no avisa, no apuesta, no manda Telegram), los eventos de las próximas 48 h de Smarkets
+# (fútbol, NFL/NCAAF, rugby union y league, tenis, baloncesto, hockey, béisbol): precio de ganador, totales y hándicap en
+# −24 h, −6 h y −1 h, previsión de Open-Meteo en la sede y resultado; y evalúa las hipótesis registradas de antemano en
+# scripts/comite/laboratorio_futuro/hipotesis.json. Datos e informe.md: rama laboratorio-futuro-datos.
+# orden: bucle (por defecto: una vuelta cada hora durante ~5 h 30 y se relanza solo; el cron es el respaldo) | una | prueba | informe
 on:
   push:
     branches: [claude/laboratorio-futuro]
     paths: ['scripts/comite/laboratorio_futuro/**', '.github/workflows/laboratorio-futuro.yml']
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'bucle | una | prueba | informe'
+        default: 'bucle'
+      rama:
+        description: 'rama del código'
+        default: 'main'
 permissions:
-  contents: read
+  contents: write
+  actions: write
+concurrency:
+  group: laboratorio-futuro
+  cancel-in-progress: false
 jobs:
-  sonda:
+  lab:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      ORDEN: ${{ inputs.orden || (github.event_name == 'push' && 'una') || 'bucle' }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: scripts/comite/laboratorio_futuro }
+        with:
+          ref: ${{ inputs.rama || (github.event_name == 'push' && github.sha) || 'main' }}
+          sparse-checkout: "scripts/comite/laboratorio_futuro\nscripts/comite/tenis_nhl_fisico"
+          path: code
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: python3 -I scripts/comite/laboratorio_futuro/sonda.py
+        with:
+          python-version: '3.12'
+      - name: Rama de datos (laboratorio-futuro-datos)
+        run: |
+          git clone -q --depth 1 --branch laboratorio-futuro-datos "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" datos \
+            || { mkdir -p datos && cd datos && git init -q -b laboratorio-futuro-datos && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; }
+          cd $GITHUB_WORKSPACE/datos && git config user.name github-actions && git config user.email actions@github.com
+      - name: Ejecutar
+        run: |
+          guardar() { ( cd datos && git add -A && (git diff --cached --quiet || git commit -qm "laboratorio $ORDEN $(date -u +%F_%H%M)") && \
+            for i in 1 2 3 4; do git push -q origin HEAD:laboratorio-futuro-datos && break; git pull -q --rebase origin laboratorio-futuro-datos || true; sleep 7; done ) || true; }
+          resultados_md() {
+            # Una vez por semana: si alguna hipótesis tiene n ≥ 60 (o pasa), se actualiza su sección en RESULTADOS.md (main)
+            [ -f datos/informes/NUEVA_SEMANA ] || return 0
+            N=$(python3 -c "import json;J=json.load(open('datos/informe.json'));print(max([h['anticipada'].get('n',0) for h in J['hipotesis']]+[0]))" || echo 0)
+            if [ "$N" -ge 60 ]; then
+              rm -rf rmain && git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" rmain && \
+              ( cd rmain && git sparse-checkout set scripts/comite/exploracion_8dic && git config user.name github-actions && git config user.email actions@github.com && \
+                python3 -I ../code/scripts/comite/laboratorio_futuro/seccion.py scripts/comite/exploracion_8dic/RESULTADOS.md ../datos/seccion_resultados.md && \
+                git add -A && (git diff --cached --quiet || git commit -qm "laboratorio en papel: informe semanal en RESULTADOS.md") && \
+                for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main || true; sleep 5; done ) || echo "no se pudo actualizar RESULTADOS.md"
+            fi
+            rm -f datos/informes/NUEVA_SEMANA
+          }
+          L=code/scripts/comite/laboratorio_futuro/lab.py
+          if [ "$ORDEN" = "bucle" ]; then
+            FIN=$(( $(date +%s) + 330*60 ))
+            while [ $(date +%s) -lt $FIN ]; do
+              T0=$(date +%s)
+              timeout 3000 python3 -I $L vuelta datos 2>&1 | tee -a datos/log_ultimo.txt || echo "la vuelta falló"
+              tail -c 200000 datos/log_ultimo.txt > datos/log.tmp && mv datos/log.tmp datos/log_ultimo.txt
+              resultados_md; guardar
+              ESP=$(( 3600 - ($(date +%s) - T0) )); REST=$(( FIN - $(date +%s) ))
+              [ $ESP -gt $REST ] && break
+              [ $ESP -gt 0 ] && sleep $ESP || true
+            done
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/laboratorio-futuro.yml/dispatches -f ref=main -f "inputs[orden]=bucle" -f "inputs[rama]=${{ inputs.rama || 'main' }}" || true
+          else
+            timeout 3000 python3 -I $L $ORDEN datos 2>&1 | tee datos/log_$ORDEN.txt || echo "falló"
+            resultados_md; guardar
+          fi
