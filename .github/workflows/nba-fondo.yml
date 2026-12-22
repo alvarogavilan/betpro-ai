@@ -1,0 +1,51 @@
+name: NBA a fondo — datos (Kalshi, ESPN jugada a jugada, parte de lesiones)
+# Descarga datos para scripts/comite/nba_fondo y los guarda en la rama de datos nba-fondo-datos. Solo datos: no envía nada.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'script y argumentos (p. ej. "sonda.py")'
+        default: 'sonda.py'
+      trozos:
+        description: 'nº de trabajos en paralelo (cada uno recibe TROZO y TROZOS)'
+        default: '[0]'
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        trozo: ${{ fromJSON(inputs.trozos) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      TROZO: ${{ matrix.trozo }}
+      TROZOS: ${{ inputs.trozos }}
+      ORDEN: ${{ inputs.orden }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/nba_fondo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        run: |
+          mkdir -p d; pip -q install pdfplumber
+          cd scripts/comite/nba_fondo; read -r -a A <<< "$ORDEN"
+          [[ "${A[0]}" =~ ^[a-z_]+\.py$ ]] || exit 1
+          SALIDA="$GITHUB_WORKSPACE/d" timeout 330m python3 "${A[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/d/log_${A[0]%.py}_$TROZO.txt" || true
+          ls -la "$GITHUB_WORKSPACE/d"
+      - name: Subir a la rama nba-fondo-datos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          for i in 1 2 3 4 5 6; do
+            rm -rf .git/index ./*; if git fetch -q --depth 1 origin nba-fondo-datos 2>/dev/null; then git checkout -q -f -B nba-fondo-datos FETCH_HEAD; else git checkout -q --orphan nba-fondo-datos 2>/dev/null || true; fi
+            cp -r ../d/* . && git add -A && git commit -qm "datos nba fondo ${{ github.run_id }} ($TROZO)" && git push -q origin HEAD:nba-fondo-datos && echo subido && break; sleep $((RANDOM % 20 + 5))
+          done
