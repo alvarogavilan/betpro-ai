@@ -1,0 +1,2456 @@
+{
+ "||IDN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IDN",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "||THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "||GB-ENG": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "GB-ENG",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Recep Tayyip Erdoğan Stadium|Turkey|TUR": {
+  "nombre": "Recep Tayyip Erdoğan Stadium",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 14234,
+  "lat": 41.0328,
+  "lon": 28.9723,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "||IND": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IND",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "||EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Asyut University Stadium|World|EGY": {
+  "nombre": "Asyut University Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 25000,
+  "cubierta": false
+ },
+ "||AZE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "AZE",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "||TUR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUR",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Başakşehir Fatih Terim Stadium|Turkey|TUR": {
+  "nombre": "Başakşehir Fatih Terim Stadium",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 17801,
+  "lat": 41.1229,
+  "lon": 28.8086,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Ülker Stadium|Turkey|TUR": {
+  "nombre": "Ülker Stadium",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 50000,
+  "lat": 40.9878,
+  "lon": 29.0367,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "EstÃ¡dio Municipal Dr. Jorge Sampaio|Portugal|PRT": {
+  "nombre": "EstÃ¡dio Municipal Dr. Jorge Sampaio",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": null,
+  "lat": 41.0672,
+  "lon": -8.5449,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "El Mahalla Stadium|World|EGY": {
+  "nombre": "El Mahalla Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 29000,
+  "cubierta": false
+ },
+ "Estádio Municipal de Braga|Portugal|PRT": {
+  "nombre": "Estádio Municipal de Braga",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 30286,
+  "lat": 41.5625,
+  "lon": -8.4299,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Kenilworth Road Stadium|England|GB-ENG": {
+  "nombre": "Kenilworth Road Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 10226,
+  "lat": 51.8842,
+  "lon": -0.4317,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Meadow Lane|England|GB-ENG": {
+  "nombre": "Meadow Lane",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 19588,
+  "lat": 52.9426,
+  "lon": -1.1372,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "The Hive Stadium|England|GB-ENG": {
+  "nombre": "The Hive Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 5103,
+  "lat": 51.6026,
+  "lon": -0.2918,
+  "fuente": "wikipedia:The Hive Stadium",
+  "cubierta": false
+ },
+ "Adams Park|England|GB-ENG": {
+  "nombre": "Adams Park",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 10000,
+  "lat": 51.6306,
+  "lon": -0.8002,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade du 20 Aout 1955|Algeria|DZA": {
+  "nombre": "Stade du 20 Aout 1955",
+  "ciudad": "Algeria",
+  "pais": "DZA",
+  "capacidad": null,
+  "lat": 36.0667,
+  "lon": 4.7667,
+  "fuente": "wikipedia:20 August 1955 Stadium (Bordj Bou Arréridj)",
+  "discrepancia_km": 169,
+  "cubierta": false
+ },
+ "One Call Stadium|England|GB-ENG": {
+  "nombre": "One Call Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 10000,
+  "lat": 53.1381,
+  "lon": -1.2008,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Stadio Giuseppe Meazza|Italy|ITA": {
+  "nombre": "Stadio Giuseppe Meazza",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 80018,
+  "lat": 45.4781,
+  "lon": 9.124,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Estádio José Alvalade|Portugal|PRT": {
+  "nombre": "Estádio José Alvalade",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 50095,
+  "lat": 38.7612,
+  "lon": -9.1608,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Hiroshima Big Arch|Japan|JPN": {
+  "nombre": "Hiroshima Big Arch",
+  "ciudad": "Japan",
+  "pais": "JPN",
+  "capacidad": 50000,
+  "cubierta": false
+ },
+ "||JPN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JPN",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Nihondaira Sports Stadium|Japan|JPN": {
+  "nombre": "Nihondaira Sports Stadium",
+  "ciudad": "Japan",
+  "pais": "JPN",
+  "capacidad": 20339,
+  "cubierta": false
+ },
+ "Mitsuzawa Stadium|Japan|JPN": {
+  "nombre": "Mitsuzawa Stadium",
+  "ciudad": "Japan",
+  "pais": "JPN",
+  "capacidad": 15046,
+  "lat": 35.4692,
+  "lon": 139.6037,
+  "fuente": "wikipedia:NHK Spring Mitsuzawa Football Stadium",
+  "cubierta": false
+ },
+ "Sivas 4 Eylül|Turkey|TUR": {
+  "nombre": "Sivas 4 Eylül",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 16850,
+  "lat": 39.7286,
+  "lon": 36.9842,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Kleanthis Vikelidis|Greece|GRC": {
+  "nombre": "Kleanthis Vikelidis",
+  "ciudad": "Greece",
+  "pais": "GRC",
+  "capacidad": 23220,
+  "lat": 40.5998,
+  "lon": 22.9696,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Theodoros Vardinogiannis|Greece|GRC": {
+  "nombre": "Theodoros Vardinogiannis",
+  "ciudad": "Greece",
+  "pais": "GRC",
+  "capacidad": 9088,
+  "lat": 35.3381,
+  "lon": 25.1147,
+  "fuente": "wikipedia:Theodoros Vardinogiannis Stadium",
+  "cubierta": false
+ },
+ "||GRC": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "GRC",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Stade Jaber Al-Ahmad|Kuwait|SAU": {
+  "nombre": "Stade Jaber Al-Ahmad",
+  "ciudad": "Kuwait",
+  "pais": "SAU",
+  "capacidad": null,
+  "cubierta": false
+ },
+ "Toumba Stadium|Greece|GRC": {
+  "nombre": "Toumba Stadium",
+  "ciudad": "Greece",
+  "pais": "GRC",
+  "capacidad": 28701,
+  "lat": 40.6143,
+  "lon": 22.9716,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stadio Georgios Karaiskákis|Greece|GRC": {
+  "nombre": "Stadio Georgios Karaiskákis",
+  "ciudad": "Greece",
+  "pais": "GRC",
+  "capacidad": 33334,
+  "lat": 37.9467,
+  "lon": 23.6644,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Estádio Municipal de Portimão|Portugal|PRT": {
+  "nombre": "Estádio Municipal de Portimão",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 9544,
+  "lat": 37.1357,
+  "lon": -8.5398,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Cairo International Stadium|World|EGY": {
+  "nombre": "Cairo International Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 74100,
+  "lat": 30.0692,
+  "lon": 31.3122,
+  "fuente": "wikipedia:Cairo International Stadium",
+  "cubierta": false
+ },
+ "Gayfield Park|World|": {
+  "nombre": "Gayfield Park",
+  "ciudad": "World",
+  "pais": null,
+  "capacidad": 6488,
+  "cubierta": false
+ },
+ "Somerset Park|Scotland|": {
+  "nombre": "Somerset Park",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 10185,
+  "lat": 55.4694,
+  "lon": -4.62,
+  "fuente": "wikipedia:Somerset Park",
+  "cubierta": false
+ },
+ "Recreation Park|Scotland|": {
+  "nombre": "Recreation Park",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 3142,
+  "lat": 56.1167,
+  "lon": -3.7786,
+  "fuente": "wikipedia:Recreation Park, Alloa",
+  "cubierta": false
+ },
+ "Global Energy Stadium|Scotland|": {
+  "nombre": "Global Energy Stadium",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 6700,
+  "cubierta": false
+ },
+ "Borough Briggs|World|": {
+  "nombre": "Borough Briggs",
+  "ciudad": "World",
+  "pais": null,
+  "capacidad": 3927,
+  "lat": 51.45,
+  "lon": 0.05,
+  "fuente": "wikipedia:Royal Borough of Greenwich",
+  "cubierta": false
+ },
+ "Stair Park|Scotland|": {
+  "nombre": "Stair Park",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 5600,
+  "lat": 54.9022,
+  "lon": -5.0125,
+  "fuente": "wikipedia:Stair Park",
+  "cubierta": false
+ },
+ "Estádio João Cardoso|Portugal|PRT": {
+  "nombre": "Estádio João Cardoso",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 5000,
+  "lat": 40.512,
+  "lon": -8.0828,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Juan Ramon Loubriel Stadium|Bayamon|PRI": {
+  "nombre": "Juan Ramon Loubriel Stadium",
+  "ciudad": "Bayamon",
+  "pais": "PRI",
+  "capacidad": 24000,
+  "lat": 18.3932,
+  "lon": -66.1508,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Acrisure Bounce House|Orlando, FL|USA": {
+  "nombre": "Acrisure Bounce House",
+  "ciudad": "Orlando, FL",
+  "pais": "USA",
+  "capacidad": 44206,
+  "lat": 28.6082,
+  "lon": -81.1926,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Independence Stadium|Shreveport|USA": {
+  "nombre": "Independence Stadium",
+  "ciudad": "Shreveport",
+  "pais": "USA",
+  "capacidad": 49565,
+  "lat": 32.4757,
+  "lon": -93.7919,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Caesars Superdome|New Orleans|USA": {
+  "nombre": "Caesars Superdome",
+  "ciudad": "New Orleans",
+  "pais": "USA",
+  "capacidad": 76468,
+  "lat": 29.9511,
+  "lon": -90.0812,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Amon G. Carter Stadium|Fort Worth, TX|USA": {
+  "nombre": "Amon G. Carter Stadium",
+  "ciudad": "Fort Worth, TX",
+  "pais": "USA",
+  "capacidad": 45000,
+  "lat": 32.7097,
+  "lon": -97.3681,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Snapdragon Stadium|San Diego, CA|USA": {
+  "nombre": "Snapdragon Stadium",
+  "ciudad": "San Diego, CA",
+  "pais": "USA",
+  "capacidad": 35000,
+  "lat": 32.7841,
+  "lon": -117.1224,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Ford Center at The Star|Frisco, TX|USA": {
+  "nombre": "Ford Center at The Star",
+  "ciudad": "Frisco, TX",
+  "pais": "USA",
+  "capacidad": 12000,
+  "lat": 33.1105,
+  "lon": -96.8281,
+  "fuente": "wikipedia:Ford Center at The Star",
+  "discrepancia_km": 12514,
+  "cubierta": false
+ },
+ "Loughborough University - Court 07|Loughborough|ENG": {
+  "nombre": "Loughborough University - Court 07",
+  "ciudad": "Loughborough",
+  "pais": "ENG",
+  "capacidad": null,
+  "lat": 52.7667,
+  "lon": -1.2,
+  "fuente": "geocoding:Loughborough",
+  "cubierta": null
+ },
+ "Loughborough University - Court 06|Loughborough|ENG": {
+  "nombre": "Loughborough University - Court 06",
+  "ciudad": "Loughborough",
+  "pais": "ENG",
+  "capacidad": null,
+  "lat": 52.7667,
+  "lon": -1.2,
+  "fuente": "geocoding:Loughborough",
+  "cubierta": null
+ },
+ "Loughborough University - Court 08|Loughborough|ENG": {
+  "nombre": "Loughborough University - Court 08",
+  "ciudad": "Loughborough",
+  "pais": "ENG",
+  "capacidad": null,
+  "lat": 52.7667,
+  "lon": -1.2,
+  "fuente": "geocoding:Loughborough",
+  "cubierta": null
+ },
+ "Sinan Erdem Dome|Istanbul|TUR": {
+  "nombre": "Sinan Erdem Dome",
+  "ciudad": "Istanbul",
+  "pais": "TUR",
+  "capacidad": 16000,
+  "lat": 40.9885,
+  "lon": 28.8539,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kallithea Rhodes|Rhodes|GRC": {
+  "nombre": "Kallithea Rhodes",
+  "ciudad": "Rhodes",
+  "pais": "GRC",
+  "capacidad": 1400,
+  "lat": 36.347,
+  "lon": 28.1907,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palais des Sports de Nanterre|Nanterre|FRA": {
+  "nombre": "Palais des Sports de Nanterre",
+  "ciudad": "Nanterre",
+  "pais": "FRA",
+  "capacidad": 3000,
+  "lat": 48.8927,
+  "lon": 2.2111,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "National Gymnastics Arena|Baku|AZE": {
+  "nombre": "National Gymnastics Arena",
+  "ciudad": "Baku",
+  "pais": "AZE",
+  "capacidad": 10000,
+  "lat": 40.4193,
+  "lon": 49.9165,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kalnapilio Arena|Panevezys|LTU": {
+  "nombre": "Kalnapilio Arena",
+  "ciudad": "Panevezys",
+  "pais": "LTU",
+  "capacidad": 5656,
+  "lat": 55.7335,
+  "lon": 24.3398,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Basketball Development Centre|Istanbul|TUR": {
+  "nombre": "Basketball Development Centre",
+  "ciudad": "Istanbul",
+  "pais": "TUR",
+  "capacidad": 10000,
+  "lat": 40.9956,
+  "lon": 28.9191,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kaplan Arena|Williamsburg, VA|USA": {
+  "nombre": "Kaplan Arena",
+  "ciudad": "Williamsburg, VA",
+  "pais": "USA",
+  "capacidad": 8600,
+  "lat": 37.2735,
+  "lon": -76.7219,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "James T. Morris Arena|Indianapolis, IN|USA": {
+  "nombre": "James T. Morris Arena",
+  "ciudad": "Indianapolis, IN",
+  "pais": "USA",
+  "capacidad": 4500,
+  "lat": 39.7697,
+  "lon": -86.1714,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Svyturio Arena|Klaipeda|LTU": {
+  "nombre": "Svyturio Arena",
+  "ciudad": "Klaipeda",
+  "pais": "LTU",
+  "capacidad": 5500,
+  "lat": 55.6873,
+  "lon": 21.151,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Amerant Bank Arena|Sunrise|USA": {
+  "nombre": "Amerant Bank Arena",
+  "ciudad": "Sunrise",
+  "pais": "USA",
+  "capacidad": 19250,
+  "lat": 26.1585,
+  "lon": -80.3255,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Costas Papaellinas Arena|Nicosia|CYP": {
+  "nombre": "Costas Papaellinas Arena",
+  "ciudad": "Nicosia",
+  "pais": "CYP",
+  "capacidad": null,
+  "lat": 35.1522,
+  "lon": 33.3389,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tartu Ulikooli Spordihoone|Tartu|EST": {
+  "nombre": "Tartu Ulikooli Spordihoone",
+  "ciudad": "Tartu",
+  "pais": "EST",
+  "capacidad": null,
+  "lat": 58.3883,
+  "lon": 26.7226,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sala Polivalenta Dinamo|Bucharest|ROU": {
+  "nombre": "Sala Polivalenta Dinamo",
+  "ciudad": "Bucharest",
+  "pais": "ROU",
+  "capacidad": 5000,
+  "lat": 44.4053,
+  "lon": 26.1099,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tiszaligeti Sports Hall|Szolnok|HUN": {
+  "nombre": "Tiszaligeti Sports Hall",
+  "ciudad": "Szolnok",
+  "pais": "HUN",
+  "capacidad": null,
+  "lat": 47.1693,
+  "lon": 20.1975,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Brose Arena|Bamberg|DEU": {
+  "nombre": "Brose Arena",
+  "ciudad": "Bamberg",
+  "pais": "DEU",
+  "capacidad": 6150,
+  "lat": 49.8792,
+  "lon": 10.9205,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PalaWhirlpool|Varese|ITA": {
+  "nombre": "PalaWhirlpool",
+  "ciudad": "Varese",
+  "pais": "ITA",
+  "capacidad": 5107,
+  "lat": 45.8361,
+  "lon": 8.8024,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Alexandreio Melathro Arena|Thessaloniki|GRC": {
+  "nombre": "Alexandreio Melathro Arena",
+  "ciudad": "Thessaloniki",
+  "pais": "GRC",
+  "capacidad": 5138,
+  "lat": 40.6268,
+  "lon": 22.9572,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "IL T Quotidiano Arena|Trento|ITA": {
+  "nombre": "IL T Quotidiano Arena",
+  "ciudad": "Trento",
+  "pais": "ITA",
+  "capacidad": 4200,
+  "lat": 46.0417,
+  "lon": 11.1226,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Orbita|Wroclaw|POL": {
+  "nombre": "Orbita",
+  "ciudad": "Wroclaw",
+  "pais": "POL",
+  "capacidad": null,
+  "lat": 51.1325,
+  "lon": 16.9872,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lenovo Center|Raleigh, NC|USA": {
+  "nombre": "Lenovo Center",
+  "ciudad": "Raleigh, NC",
+  "pais": "USA",
+  "capacidad": 19772,
+  "lat": 35.8036,
+  "lon": -78.722,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rupp Arena|Lexington, KY|USA": {
+  "nombre": "Rupp Arena",
+  "ciudad": "Lexington, KY",
+  "pais": "USA",
+  "capacidad": 23500,
+  "lat": 38.0494,
+  "lon": -84.5028,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lundholm Gymnasium|Durham, NH|USA": {
+  "nombre": "Lundholm Gymnasium",
+  "ciudad": "Durham, NH",
+  "pais": "USA",
+  "capacidad": 3000,
+  "lat": 43.1388,
+  "lon": -70.9376,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Addition Financial Arena|Orlando, FL|USA": {
+  "nombre": "Addition Financial Arena",
+  "ciudad": "Orlando, FL",
+  "pais": "USA",
+  "capacidad": 9465,
+  "lat": 28.6072,
+  "lon": -81.1974,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sporthalle Stadtmitte|Kirchheim unter Teck|DEU": {
+  "nombre": "Sporthalle Stadtmitte",
+  "ciudad": "Kirchheim unter Teck",
+  "pais": "DEU",
+  "capacidad": 1600,
+  "lat": 48.6456,
+  "lon": 9.4468,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "SNP Dome|Heidelberg|DEU": {
+  "nombre": "SNP Dome",
+  "ciudad": "Heidelberg",
+  "pais": "DEU",
+  "capacidad": 5000,
+  "lat": 49.3959,
+  "lon": 8.6707,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sport Center Jane Sandanski|Skopje|MKD": {
+  "nombre": "Sport Center Jane Sandanski",
+  "ciudad": "Skopje",
+  "pais": "MKD",
+  "capacidad": 6500,
+  "lat": 41.9933,
+  "lon": 21.4646,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Levice Sports hall|Levice|SVK": {
+  "nombre": "Levice Sports hall",
+  "ciudad": "Levice",
+  "pais": "SVK",
+  "capacidad": 2250,
+  "lat": 48.2206,
+  "lon": 18.5974,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lotto Arena|Antwerp|BEL": {
+  "nombre": "Lotto Arena",
+  "ciudad": "Antwerp",
+  "pais": "BEL",
+  "capacidad": 5218,
+  "lat": 51.2311,
+  "lon": 4.4411,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Salohalli|Salo|FIN": {
+  "nombre": "Salohalli",
+  "ciudad": "Salo",
+  "pais": "FIN",
+  "capacidad": 2500,
+  "lat": 60.3795,
+  "lon": 23.1412,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sporthalle Am Hallo|Essen|DEU": {
+  "nombre": "Sporthalle Am Hallo",
+  "ciudad": "Essen",
+  "pais": "DEU",
+  "capacidad": 2578,
+  "lat": 51.475,
+  "lon": 7.039,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadthalle Bremerhaven|Bremerhaven|DEU": {
+  "nombre": "Stadthalle Bremerhaven",
+  "ciudad": "Bremerhaven",
+  "pais": "DEU",
+  "capacidad": 4050,
+  "lat": 53.5551,
+  "lon": 8.5908,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena Armeets Sofia|Sofia|BGR": {
+  "nombre": "Arena Armeets Sofia",
+  "ciudad": "Sofia",
+  "pais": "BGR",
+  "capacidad": null,
+  "lat": 42.6709,
+  "lon": 23.3688,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "LDLC Arena|Decines-Charpieu|FRA": {
+  "nombre": "LDLC Arena",
+  "ciudad": "Decines-Charpieu",
+  "pais": "FRA",
+  "capacidad": 12523,
+  "lat": 45.7686,
+  "lon": 4.9784,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Uber Arena|Berlin|DEU": {
+  "nombre": "Uber Arena",
+  "ciudad": "Berlin",
+  "pais": "DEU",
+  "capacidad": 14500,
+  "lat": 52.5056,
+  "lon": 13.4433,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bilbao Arena|Bilbao|ESP": {
+  "nombre": "Bilbao Arena",
+  "ciudad": "Bilbao",
+  "pais": "ESP",
+  "capacidad": null,
+  "lat": 43.2522,
+  "lon": -2.9258,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "BMW Park|Munich|DEU": {
+  "nombre": "BMW Park",
+  "ciudad": "Munich",
+  "pais": "DEU",
+  "capacidad": 6700,
+  "lat": 48.1261,
+  "lon": 11.5256,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palais des sports de Pau|Pau|FRA": {
+  "nombre": "Palais des sports de Pau",
+  "ciudad": "Pau",
+  "pais": "FRA",
+  "capacidad": 7707,
+  "lat": 43.3345,
+  "lon": -0.3627,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Littlejohn Coliseum|Clemson, SC|USA": {
+  "nombre": "Littlejohn Coliseum",
+  "ciudad": "Clemson, SC",
+  "pais": "USA",
+  "capacidad": 10000,
+  "lat": 34.6803,
+  "lon": -82.8464,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tudor Fieldhouse|Houston, TX|USA": {
+  "nombre": "Tudor Fieldhouse",
+  "ciudad": "Houston, TX",
+  "pais": "USA",
+  "capacidad": 5750,
+  "lat": 29.7154,
+  "lon": -95.4062,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "John M. Belk Arena|Davidson, NC|USA": {
+  "nombre": "John M. Belk Arena",
+  "ciudad": "Davidson, NC",
+  "pais": "USA",
+  "capacidad": 5295,
+  "lat": 35.4993,
+  "lon": -80.8405,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Coliseum Burgos|Burgos|ESP": {
+  "nombre": "Coliseum Burgos",
+  "ciudad": "Burgos",
+  "pais": "ESP",
+  "capacidad": 9352,
+  "lat": 42.3444,
+  "lon": -3.6784,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Virtus Segafredo Arena|Bologna|ITA": {
+  "nombre": "Virtus Segafredo Arena",
+  "ciudad": "Bologna",
+  "pais": "ITA",
+  "capacidad": 10000,
+  "lat": 44.5136,
+  "lon": 11.3706,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Coors Events Center|Boulder, CO|USA": {
+  "nombre": "Coors Events Center",
+  "ciudad": "Boulder, CO",
+  "pais": "USA",
+  "capacidad": 11064,
+  "lat": 40.0046,
+  "lon": -105.2606,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Thomas Assembly Center|Ruston, LA|USA": {
+  "nombre": "Thomas Assembly Center",
+  "ciudad": "Ruston, LA",
+  "pais": "USA",
+  "capacidad": 8000,
+  "lat": 32.532,
+  "lon": -92.6609,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Atlantic Union Bank Center|Harrisonburg, VA|USA": {
+  "nombre": "Atlantic Union Bank Center",
+  "ciudad": "Harrisonburg, VA",
+  "pais": "USA",
+  "capacidad": 8500,
+  "lat": 38.4308,
+  "lon": -78.8594,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lawrence Joel Veterans Memorial Coliseum|Winston Salem, NC|USA": {
+  "nombre": "Lawrence Joel Veterans Memorial Coliseum",
+  "ciudad": "Winston Salem, NC",
+  "pais": "USA",
+  "capacidad": 14665,
+  "lat": 36.1279,
+  "lon": -80.2576,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jenny Craig Pavilion|San Diego, CA|USA": {
+  "nombre": "Jenny Craig Pavilion",
+  "ciudad": "San Diego, CA",
+  "pais": "USA",
+  "capacidad": 5100,
+  "lat": 32.7745,
+  "lon": -117.1837,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Colonial Life Arena|Columbia, SC|USA": {
+  "nombre": "Colonial Life Arena",
+  "ciudad": "Columbia, SC",
+  "pais": "USA",
+  "capacidad": 18000,
+  "lat": 33.9948,
+  "lon": -81.0395,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pauley Pavilion|Los Angeles, CA|USA": {
+  "nombre": "Pauley Pavilion",
+  "ciudad": "Los Angeles, CA",
+  "pais": "USA",
+  "capacidad": 13800,
+  "lat": 34.0702,
+  "lon": -118.4468,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Paul Bailey Pizzitola Sports Center|Providence, RI|USA": {
+  "nombre": "Paul Bailey Pizzitola Sports Center",
+  "ciudad": "Providence, RI",
+  "pais": "USA",
+  "capacidad": 2800,
+  "lat": 41.8317,
+  "lon": -71.4003,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Liberty Arena|Lynchburg, VA|USA": {
+  "nombre": "Liberty Arena",
+  "ciudad": "Lynchburg, VA",
+  "pais": "USA",
+  "capacidad": 4000,
+  "lat": 37.3533,
+  "lon": -79.1769,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Value City Arena|Columbus, OH|USA": {
+  "nombre": "Value City Arena",
+  "ciudad": "Columbus, OH",
+  "pais": "USA",
+  "capacidad": 18809,
+  "lat": 40.0075,
+  "lon": -83.0248,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "JMA Wireless Dome|Syracuse, NY|USA": {
+  "nombre": "JMA Wireless Dome",
+  "ciudad": "Syracuse, NY",
+  "pais": "USA",
+  "capacidad": 35446,
+  "lat": 43.0362,
+  "lon": -76.1363,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Mississippi Coast Coliseum|Biloxi|USA": {
+  "nombre": "Mississippi Coast Coliseum",
+  "ciudad": "Biloxi",
+  "pais": "USA",
+  "capacidad": 9150,
+  "lat": 30.396,
+  "lon": -88.8853,
+  "fuente": "geocoding:Biloxi",
+  "cubierta": true
+ },
+ "LBS Financial Credit Union Pyramid|Long Beach, CA|USA": {
+  "nombre": "LBS Financial Credit Union Pyramid",
+  "ciudad": "Long Beach, CA",
+  "pais": "USA",
+  "capacidad": 4000,
+  "lat": 33.7872,
+  "lon": -118.1142,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena Unifacisa|Campina Grande|BRA": {
+  "nombre": "Arena Unifacisa",
+  "ciudad": "Campina Grande",
+  "pais": "BRA",
+  "capacidad": 2000,
+  "lat": -7.2523,
+  "lon": -35.8705,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pete Maravich Assembly Center|Baton Rouge, LA|USA": {
+  "nombre": "Pete Maravich Assembly Center",
+  "ciudad": "Baton Rouge, LA",
+  "pais": "USA",
+  "capacidad": 13215,
+  "lat": 30.4142,
+  "lon": -91.1845,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Donald L. Tucker Civic Center|Tallahassee, FL|USA": {
+  "nombre": "Donald L. Tucker Civic Center",
+  "ciudad": "Tallahassee, FL",
+  "pais": "USA",
+  "capacidad": 12100,
+  "lat": 30.4378,
+  "lon": -84.2865,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Daskalakis Athletic Center|Philadelphia, PA|USA": {
+  "nombre": "Daskalakis Athletic Center",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": 2509,
+  "lat": 39.9564,
+  "lon": -75.1907,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palestra|Philadelphia, PA|USA": {
+  "nombre": "Palestra",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": 8722,
+  "lat": 39.9514,
+  "lon": -75.1886,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dale F. Halton Arena|Charlotte, NC|USA": {
+  "nombre": "Dale F. Halton Arena",
+  "ciudad": "Charlotte, NC",
+  "pais": "USA",
+  "capacidad": 9105,
+  "lat": 35.3064,
+  "lon": -80.7366,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gersten Pavilion|Los Angeles, CA|USA": {
+  "nombre": "Gersten Pavilion",
+  "ciudad": "Los Angeles, CA",
+  "pais": "USA",
+  "capacidad": 3900,
+  "lat": 33.9675,
+  "lon": -118.4156,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Haas Pavilion|Berkeley, CA|USA": {
+  "nombre": "Haas Pavilion",
+  "ciudad": "Berkeley, CA",
+  "pais": "USA",
+  "capacidad": 11877,
+  "lat": 37.8694,
+  "lon": -122.2622,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Viejas Arena at Aztec Bowl|San Diego, CA|USA": {
+  "nombre": "Viejas Arena at Aztec Bowl",
+  "ciudad": "San Diego, CA",
+  "pais": "USA",
+  "capacidad": 12414,
+  "lat": 32.7737,
+  "lon": -117.0746,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jerry Richardson Indoor Stadium|Spartanburg, SC|USA": {
+  "nombre": "Jerry Richardson Indoor Stadium",
+  "ciudad": "Spartanburg, SC",
+  "pais": "USA",
+  "capacidad": 3300,
+  "lat": 34.9634,
+  "lon": -81.9336,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jack Breslin Students Events Center|East Lansing, MI|USA": {
+  "nombre": "Jack Breslin Students Events Center",
+  "ciudad": "East Lansing, MI",
+  "pais": "USA",
+  "capacidad": 16280,
+  "lat": 42.7282,
+  "lon": -84.4924,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Thomas F. Ryan Center|Kingston, RI|USA": {
+  "nombre": "Thomas F. Ryan Center",
+  "ciudad": "Kingston, RI",
+  "pais": "USA",
+  "capacidad": 7657,
+  "lat": 41.4875,
+  "lon": -71.5356,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Allen Fieldhouse|Lawrence, KS|USA": {
+  "nombre": "Allen Fieldhouse",
+  "ciudad": "Lawrence, KS",
+  "pais": "USA",
+  "capacidad": 16300,
+  "lat": 38.9543,
+  "lon": -95.2524,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "The William B. Finneran Pavilion|Villanova, PA|USA": {
+  "nombre": "The William B. Finneran Pavilion",
+  "ciudad": "Villanova, PA",
+  "pais": "USA",
+  "capacidad": 6500,
+  "lat": 40.0341,
+  "lon": -75.3366,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Capital One Arena|Washington, D.C.|USA": {
+  "nombre": "Capital One Arena",
+  "ciudad": "Washington, D.C.",
+  "pais": "USA",
+  "capacidad": 20356,
+  "lat": 38.8981,
+  "lon": -77.0208,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hank McCamish Pavilion|Atlanta, GA|USA": {
+  "nombre": "Hank McCamish Pavilion",
+  "ciudad": "Atlanta, GA",
+  "pais": "USA",
+  "capacidad": 8600,
+  "lat": 33.7808,
+  "lon": -84.3928,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "EagleBank Arena|Fairfax, VA|USA": {
+  "nombre": "EagleBank Arena",
+  "ciudad": "Fairfax, VA",
+  "pais": "USA",
+  "capacidad": 10000,
+  "lat": 38.8269,
+  "lon": -77.3097,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stuart C. Siegel Center|Richmond, VA|USA": {
+  "nombre": "Stuart C. Siegel Center",
+  "ciudad": "Richmond, VA",
+  "pais": "USA",
+  "capacidad": 7637,
+  "lat": 37.5529,
+  "lon": -77.4529,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jadwin Gymnasium|Princeton, NJ|USA": {
+  "nombre": "Jadwin Gymnasium",
+  "ciudad": "Princeton, NJ",
+  "pais": "USA",
+  "capacidad": 6854,
+  "lat": 40.3434,
+  "lon": -74.6486,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Knapp Center|Des Moines, IA|USA": {
+  "nombre": "Knapp Center",
+  "ciudad": "Des Moines, IA",
+  "pais": "USA",
+  "capacidad": 7152,
+  "lat": 41.6044,
+  "lon": -93.6519,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Save Mart Center|Fresno, CA|USA": {
+  "nombre": "Save Mart Center",
+  "ciudad": "Fresno, CA",
+  "pais": "USA",
+  "capacidad": 15544,
+  "lat": 36.8097,
+  "lon": -119.7386,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Freedom Hall Civic Center|Johnson City, TN|USA": {
+  "nombre": "Freedom Hall Civic Center",
+  "ciudad": "Johnson City, TN",
+  "pais": "USA",
+  "capacidad": 6149,
+  "lat": 36.3244,
+  "lon": -82.375,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "McKenzie Arena|Chattanooga, TN|USA": {
+  "nombre": "McKenzie Arena",
+  "ciudad": "Chattanooga, TN",
+  "pais": "USA",
+  "capacidad": 10928,
+  "lat": 35.0505,
+  "lon": -85.301,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Fifth Third Arena|Cincinnati, OH|USA": {
+  "nombre": "Fifth Third Arena",
+  "ciudad": "Cincinnati, OH",
+  "pais": "USA",
+  "capacidad": 13176,
+  "lat": 39.1307,
+  "lon": -84.5115,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dedmon Center|Radford, VA|USA": {
+  "nombre": "Dedmon Center",
+  "ciudad": "Radford, VA",
+  "pais": "USA",
+  "capacidad": 3205,
+  "lat": 37.1386,
+  "lon": -80.5418,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "TD Arena|Charleston, SC|USA": {
+  "nombre": "TD Arena",
+  "ciudad": "Charleston, SC",
+  "pais": "USA",
+  "capacidad": 5100,
+  "lat": 32.7854,
+  "lon": -79.9344,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bud Walton Arena|Fayetteville, AR|USA": {
+  "nombre": "Bud Walton Arena",
+  "ciudad": "Fayetteville, AR",
+  "pais": "USA",
+  "capacidad": 19368,
+  "lat": 36.0615,
+  "lon": -94.1782,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Silvio O. Conte Forum|Chestnut Hill, MA|USA": {
+  "nombre": "Silvio O. Conte Forum",
+  "ciudad": "Chestnut Hill, MA",
+  "pais": "USA",
+  "capacidad": 8606,
+  "lat": 42.3354,
+  "lon": -71.1676,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Simon Skjodt Assembly Hall|Bloomington, IN|USA": {
+  "nombre": "Simon Skjodt Assembly Hall",
+  "ciudad": "Bloomington, IN",
+  "pais": "USA",
+  "capacidad": 17222,
+  "lat": 39.1808,
+  "lon": -86.5219,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Millett Hall|Oxford, OH|USA": {
+  "nombre": "Millett Hall",
+  "ciudad": "Oxford, OH",
+  "pais": "USA",
+  "capacidad": 6400,
+  "lat": 39.516,
+  "lon": -84.738,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Giant Center|Hershey, PA|USA": {
+  "nombre": "Giant Center",
+  "ciudad": "Hershey, PA",
+  "pais": "USA",
+  "capacidad": 10500,
+  "lat": 40.2864,
+  "lon": -76.6691,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "I.D.S.C cancha de basquet|Cordoba|ARG": {
+  "nombre": "I.D.S.C cancha de basquet",
+  "ciudad": "Cordoba",
+  "pais": "ARG",
+  "capacidad": null,
+  "lat": -32.037,
+  "lon": -63.5742,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Estadio Polideportivo Islas Malvinas|Mar del Plata|ARG": {
+  "nombre": "Estadio Polideportivo Islas Malvinas",
+  "ciudad": "Mar del Plata",
+  "pais": "ARG",
+  "capacidad": 8000,
+  "lat": -38.0178,
+  "lon": -57.5744,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hooper Eblen Arena|Cookeville, TN|USA": {
+  "nombre": "Hooper Eblen Arena",
+  "ciudad": "Cookeville, TN",
+  "pais": "USA",
+  "capacidad": 9280,
+  "lat": 36.1785,
+  "lon": -85.5099,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Provident Credit Union Event Center|San Jose, CA|USA": {
+  "nombre": "Provident Credit Union Event Center",
+  "ciudad": "San Jose, CA",
+  "pais": "USA",
+  "capacidad": 5000,
+  "lat": 37.3354,
+  "lon": -121.8799,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Estadio Raul Argentino Ortiz|Corrientes|ARG": {
+  "nombre": "Estadio Raul Argentino Ortiz",
+  "ciudad": "Corrientes",
+  "pais": "ARG",
+  "capacidad": 2500,
+  "lat": -27.473,
+  "lon": -58.8417,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Paycom Center|Oklahoma City, OK|USA": {
+  "nombre": "Paycom Center",
+  "ciudad": "Oklahoma City, OK",
+  "pais": "USA",
+  "capacidad": 18203,
+  "lat": 35.4633,
+  "lon": -97.515,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Mizzou Arena|Columbia, MO|USA": {
+  "nombre": "Mizzou Arena",
+  "ciudad": "Columbia, MO",
+  "pais": "USA",
+  "capacidad": 15061,
+  "lat": 38.9324,
+  "lon": -92.333,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Grand Canyon University Arena|Phoenix, AZ|USA": {
+  "nombre": "Grand Canyon University Arena",
+  "ciudad": "Phoenix, AZ",
+  "pais": "USA",
+  "capacidad": 7000,
+  "lat": 33.5102,
+  "lon": -112.1289,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Schollmaier Arena|Fort Worth, TX|USA": {
+  "nombre": "Schollmaier Arena",
+  "ciudad": "Fort Worth, TX",
+  "pais": "USA",
+  "capacidad": 6800,
+  "lat": 32.7088,
+  "lon": -97.3668,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kohl Center|Madison, WI|USA": {
+  "nombre": "Kohl Center",
+  "ciudad": "Madison, WI",
+  "pais": "USA",
+  "capacidad": 17230,
+  "lat": 43.0694,
+  "lon": -89.3967,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Maples Pavilion|Stanford, CA|USA": {
+  "nombre": "Maples Pavilion",
+  "ciudad": "Stanford, CA",
+  "pais": "USA",
+  "capacidad": 7392,
+  "lat": 37.4296,
+  "lon": -122.1605,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Wintrust Arena|Chicago, IL|USA": {
+  "nombre": "Wintrust Arena",
+  "ciudad": "Chicago, IL",
+  "pais": "USA",
+  "capacidad": 10387,
+  "lat": 41.8536,
+  "lon": -87.6214,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "FedExForum|Memphis, TN|USA": {
+  "nombre": "FedExForum",
+  "ciudad": "Memphis, TN",
+  "pais": "USA",
+  "capacidad": 18119,
+  "lat": 35.1381,
+  "lon": -90.0504,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Neville Arena|Auburn, AL|USA": {
+  "nombre": "Neville Arena",
+  "ciudad": "Auburn, AL",
+  "pais": "USA",
+  "capacidad": 9121,
+  "lat": 32.603,
+  "lon": -85.4928,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cintas Center|Cincinnati, OH|USA": {
+  "nombre": "Cintas Center",
+  "ciudad": "Cincinnati, OH",
+  "pais": "USA",
+  "capacidad": 10250,
+  "lat": 39.1501,
+  "lon": -84.4719,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Moody Coliseum|Dallas, TX|USA": {
+  "nombre": "Moody Coliseum",
+  "ciudad": "Dallas, TX",
+  "pais": "USA",
+  "capacidad": 7000,
+  "lat": 32.8403,
+  "lon": -96.7806,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Marriott Center|Provo, UT|USA": {
+  "nombre": "Marriott Center",
+  "ciudad": "Provo, UT",
+  "pais": "USA",
+  "capacidad": 19000,
+  "lat": 40.254,
+  "lon": -111.649,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "University Credit Union Pavilion|Moraga, CA|USA": {
+  "nombre": "University Credit Union Pavilion",
+  "ciudad": "Moraga, CA",
+  "pais": "USA",
+  "capacidad": 3500,
+  "lat": 37.8417,
+  "lon": -122.1064,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jon M. Huntsman Center|Salt Lake City, UT|USA": {
+  "nombre": "Jon M. Huntsman Center",
+  "ciudad": "Salt Lake City, UT",
+  "pais": "USA",
+  "capacidad": 15000,
+  "lat": 40.762,
+  "lon": -111.839,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Athletics-Recreation Center|Valparaiso, IN|USA": {
+  "nombre": "Athletics-Recreation Center",
+  "ciudad": "Valparaiso, IN",
+  "pais": "USA",
+  "capacidad": 5000,
+  "lat": 41.4642,
+  "lon": -87.0483,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hornet Pavilion|Sacramento, CA|USA": {
+  "nombre": "Hornet Pavilion",
+  "ciudad": "Sacramento, CA",
+  "pais": "USA",
+  "capacidad": 3200,
+  "lat": 38.5608,
+  "lon": -121.424,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Redhawk Center|Seattle, WA|USA": {
+  "nombre": "Redhawk Center",
+  "ciudad": "Seattle, WA",
+  "pais": "USA",
+  "capacidad": 999,
+  "lat": 47.6073,
+  "lon": -122.314,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Galen Center|Los Angeles, CA|USA": {
+  "nombre": "Galen Center",
+  "ciudad": "Los Angeles, CA",
+  "pais": "USA",
+  "capacidad": 10258,
+  "lat": 34.0213,
+  "lon": -118.2803,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Premier America Credit Union Arena|Northridge, CA|USA": {
+  "nombre": "Premier America Credit Union Arena",
+  "ciudad": "Northridge, CA",
+  "pais": "USA",
+  "capacidad": 2400,
+  "lat": 34.242,
+  "lon": -118.5265,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Numerica Veterans Arena|Spokane, WA|USA": {
+  "nombre": "Numerica Veterans Arena",
+  "ciudad": "Spokane, WA",
+  "pais": "USA",
+  "capacidad": 12210,
+  "lat": 47.666,
+  "lon": -117.423,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Thomas & Mack Center|Las Vegas, NV|USA": {
+  "nombre": "Thomas & Mack Center",
+  "ciudad": "Las Vegas, NV",
+  "pais": "USA",
+  "capacidad": 18776,
+  "lat": 36.105,
+  "lon": -115.1442,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Chase Center|San Francisco, CA|USA": {
+  "nombre": "Chase Center",
+  "ciudad": "San Francisco, CA",
+  "pais": "USA",
+  "capacidad": 18064,
+  "lat": 37.7679,
+  "lon": -122.3873,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stan Sheriff Center|Honolulu, HI|USA": {
+  "nombre": "Stan Sheriff Center",
+  "ciudad": "Honolulu, HI",
+  "pais": "USA",
+  "capacidad": 10300,
+  "lat": 21.2943,
+  "lon": -157.8189,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Townsville Stadium|Townsville|AUS": {
+  "nombre": "Townsville Stadium",
+  "ciudad": "Townsville",
+  "pais": "AUS",
+  "capacidad": 2500,
+  "lat": -19.3079,
+  "lon": 146.8012,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "John Cain Arena|Melbourne|AUS": {
+  "nombre": "John Cain Arena",
+  "ciudad": "Melbourne",
+  "pais": "AUS",
+  "capacidad": 10500,
+  "lat": -37.8226,
+  "lon": 144.9809,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Coca-Cola Arena|Dubai|ARE": {
+  "nombre": "Coca-Cola Arena",
+  "ciudad": "Dubai",
+  "pais": "ARE",
+  "capacidad": 17000,
+  "lat": 25.2037,
+  "lon": 55.2657,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Siauliai Arena|Siauliai|LTU": {
+  "nombre": "Siauliai Arena",
+  "ciudad": "Siauliai",
+  "pais": "LTU",
+  "capacidad": 5700,
+  "lat": 55.9207,
+  "lon": 23.282,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hala Gryfia|Slupsk|POL": {
+  "nombre": "Hala Gryfia",
+  "ciudad": "Slupsk",
+  "pais": "POL",
+  "capacidad": 1500,
+  "lat": 54.4614,
+  "lon": 17.0069,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tofas Nilufer Spor Salonu|Bursa|TUR": {
+  "nombre": "Tofas Nilufer Spor Salonu",
+  "ciudad": "Bursa",
+  "pais": "TUR",
+  "capacidad": 7500,
+  "lat": 40.2271,
+  "lon": 28.9721,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena COS Torwar|Warsaw|POL": {
+  "nombre": "Arena COS Torwar",
+  "ciudad": "Warsaw",
+  "pais": "POL",
+  "capacidad": null,
+  "lat": 52.2225,
+  "lon": 21.0422,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Xiaomi Arena|Riga|LVA": {
+  "nombre": "Xiaomi Arena",
+  "ciudad": "Riga",
+  "pais": "LVA",
+  "capacidad": 12500,
+  "lat": 56.968,
+  "lon": 24.1213,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hala Sportowa Stal|Ostrów Wielkopolski|POL": {
+  "nombre": "Hala Sportowa Stal",
+  "ciudad": "Ostrów Wielkopolski",
+  "pais": "POL",
+  "capacidad": 1200,
+  "lat": 51.6508,
+  "lon": 17.8276,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dragao Arena|Porto|PRT": {
+  "nombre": "Dragao Arena",
+  "ciudad": "Porto",
+  "pais": "PRT",
+  "capacidad": 2200,
+  "lat": 41.1628,
+  "lon": -8.5819,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hayovel Herzeliya|Herzliya|ISR": {
+  "nombre": "Hayovel Herzeliya",
+  "ciudad": "Herzliya",
+  "pais": "ISR",
+  "capacidad": 1100,
+  "lat": 32.1737,
+  "lon": 34.8334,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ratiopharm Arena|Neu-Ulm|DEU": {
+  "nombre": "Ratiopharm Arena",
+  "ciudad": "Neu-Ulm",
+  "pais": "DEU",
+  "capacidad": 6200,
+  "lat": 48.3818,
+  "lon": 10.0048,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Zalgiris Arena|Kaunas|LTU": {
+  "nombre": "Zalgiris Arena",
+  "ciudad": "Kaunas",
+  "pais": "LTU",
+  "capacidad": 15688,
+  "lat": 54.8903,
+  "lon": 23.9148,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Halle am Berliner Platz|Nuremberg|DEU": {
+  "nombre": "Halle am Berliner Platz",
+  "ciudad": "Nuremberg",
+  "pais": "DEU",
+  "capacidad": 1800,
+  "lat": 49.4853,
+  "lon": 11.0953,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Paul Horn-Arena|Tubingen|DEU": {
+  "nombre": "Paul Horn-Arena",
+  "ciudad": "Tubingen",
+  "pais": "DEU",
+  "capacidad": 3132,
+  "lat": 48.5105,
+  "lon": 9.0421,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena Hohenlohe|Baden-Wurttemberg|DEU": {
+  "nombre": "Arena Hohenlohe",
+  "ciudad": "Baden-Wurttemberg",
+  "pais": "DEU",
+  "capacidad": 2080,
+  "lat": 49.1657,
+  "lon": 9.9518,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Europahalle|Karlsruhe|DEU": {
+  "nombre": "Europahalle",
+  "ciudad": "Karlsruhe",
+  "pais": "DEU",
+  "capacidad": 4600,
+  "lat": 48.997,
+  "lon": 8.3768,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palasport Taliercio|Venedig|ITA": {
+  "nombre": "Palasport Taliercio",
+  "ciudad": "Venedig",
+  "pais": "ITA",
+  "capacidad": 3509,
+  "lat": 45.4885,
+  "lon": 12.2785,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Antares|Le Mans|FRA": {
+  "nombre": "Antares",
+  "ciudad": "Le Mans",
+  "pais": "FRA",
+  "capacidad": 6003,
+  "lat": 47.9561,
+  "lon": 0.2261,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Beogradska Arena|Belgrade|SRB": {
+  "nombre": "Beogradska Arena",
+  "ciudad": "Belgrade",
+  "pais": "SRB",
+  "capacidad": 25000,
+  "lat": 44.8142,
+  "lon": 20.4214,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rasta-Dome|Vechta|DEU": {
+  "nombre": "Rasta-Dome",
+  "ciudad": "Vechta",
+  "pais": "DEU",
+  "capacidad": 1600,
+  "lat": 52.7328,
+  "lon": 8.303,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gdynia Sports Arena|Gdynia|POL": {
+  "nombre": "Gdynia Sports Arena",
+  "ciudad": "Gdynia",
+  "pais": "POL",
+  "capacidad": 5000,
+  "lat": 54.499,
+  "lon": 18.5312,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "La Meilleraie|Cholet|FRA": {
+  "nombre": "La Meilleraie",
+  "ciudad": "Cholet",
+  "pais": "FRA",
+  "capacidad": 5191,
+  "lat": 47.0579,
+  "lon": -0.8964,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Aleksandar Nikolic Hall|Belgrade|SRB": {
+  "nombre": "Aleksandar Nikolic Hall",
+  "ciudad": "Belgrade",
+  "pais": "SRB",
+  "capacidad": 5878,
+  "lat": 44.8155,
+  "lon": 20.4851,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Mediolanum Forum|Milan|ITA": {
+  "nombre": "Mediolanum Forum",
+  "ciudad": "Milan",
+  "pais": "ITA",
+  "capacidad": 12500,
+  "lat": 45.4011,
+  "lon": 9.1422,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palacio de Deportes Jose Maria Martin Carpena|Malaga|ESP": {
+  "nombre": "Palacio de Deportes Jose Maria Martin Carpena",
+  "ciudad": "Malaga",
+  "pais": "ESP",
+  "capacidad": 10699,
+  "lat": 36.6825,
+  "lon": -4.4606,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sports Hall Dasicka|Pardubice|CZE": {
+  "nombre": "Sports Hall Dasicka",
+  "ciudad": "Pardubice",
+  "pais": "CZE",
+  "capacidad": 1400,
+  "lat": 50.0363,
+  "lon": 15.7913,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Copper Box Arena|London|ENG": {
+  "nombre": "Copper Box Arena",
+  "ciudad": "London",
+  "pais": "ENG",
+  "capacidad": 6000,
+  "lat": 51.5444,
+  "lon": -0.0201,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pabellon Insular Santiago Martin|San Cristobal de La Laguna|ESP": {
+  "nombre": "Pabellon Insular Santiago Martin",
+  "ciudad": "San Cristobal de La Laguna",
+  "pais": "ESP",
+  "capacidad": 5100,
+  "lat": 28.4584,
+  "lon": -16.297,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ginasio Poliesportivo Wlamir Marques|Sao Paulo|BRA": {
+  "nombre": "Ginasio Poliesportivo Wlamir Marques",
+  "ciudad": "Sao Paulo",
+  "pais": "BRA",
+  "capacidad": 7000,
+  "lat": -23.5258,
+  "lon": -46.5667,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ginasio Antonio Prado Junior|Sao Paulo|BRA": {
+  "nombre": "Ginasio Antonio Prado Junior",
+  "ciudad": "Sao Paulo",
+  "pais": "BRA",
+  "capacidad": 1500,
+  "lat": -23.5673,
+  "lon": -46.669,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rio Arena|Rio de Janeiro|BRA": {
+  "nombre": "Rio Arena",
+  "ciudad": "Rio de Janeiro",
+  "pais": "BRA",
+  "capacidad": 15430,
+  "lat": -22.9755,
+  "lon": -43.3905,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ginasio Oscar Zelaya|Rio de Janeiro|BRA": {
+  "nombre": "Ginasio Oscar Zelaya",
+  "ciudad": "Rio de Janeiro",
+  "pais": "BRA",
+  "capacidad": 850,
+  "lat": -22.9541,
+  "lon": -43.1774,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Nilson Nelson Gym|Brasilia|BRA": {
+  "nombre": "Nilson Nelson Gym",
+  "ciudad": "Brasilia",
+  "pais": "BRA",
+  "capacidad": 11105,
+  "lat": -15.7864,
+  "lon": -47.9036,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Michalovce Ice Stadium|Michalovce|SVK": {
+  "nombre": "Michalovce Ice Stadium",
+  "ciudad": "Michalovce",
+  "pais": "SVK",
+  "capacidad": 3800,
+  "lat": 48.7618,
+  "lon": 21.9171,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Budvar Arena|Czech Budejovice|CZE": {
+  "nombre": "Budvar Arena",
+  "ciudad": "Czech Budejovice",
+  "pais": "CZE",
+  "capacidad": 6421,
+  "lat": 48.9706,
+  "lon": 14.4714,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ostravar Arena|Ostrava|CZE": {
+  "nombre": "Ostravar Arena",
+  "ciudad": "Ostrava",
+  "pais": "CZE",
+  "capacidad": 10004,
+  "lat": 49.805,
+  "lon": 18.2484,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Banska Bystrica Ice Stadium|Banska Bystrica|SVK": {
+  "nombre": "Banska Bystrica Ice Stadium",
+  "ciudad": "Banska Bystrica",
+  "pais": "SVK",
+  "capacidad": 3000,
+  "lat": 48.734,
+  "lon": 19.1554,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Garmin Arena|Zilina|SVK": {
+  "nombre": "Garmin Arena",
+  "ciudad": "Zilina",
+  "pais": "SVK",
+  "capacidad": 6200,
+  "lat": 49.2289,
+  "lon": 18.7431,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadium Liptovsky Mikulas|Liptovsky Mikulas|SVK": {
+  "nombre": "Stadium Liptovsky Mikulas",
+  "ciudad": "Liptovsky Mikulas",
+  "pais": "SVK",
+  "capacidad": 1950,
+  "lat": 49.0991,
+  "lon": 19.6342,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Zvolen Ice Stadium|Zvolen|SVK": {
+  "nombre": "Zvolen Ice Stadium",
+  "ciudad": "Zvolen",
+  "pais": "SVK",
+  "capacidad": 6390,
+  "lat": 48.5662,
+  "lon": 19.1207,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Enteria Arena|Pardubice|CZE": {
+  "nombre": "Enteria Arena",
+  "ciudad": "Pardubice",
+  "pais": "CZE",
+  "capacidad": 10194,
+  "lat": 50.0402,
+  "lon": 15.7695,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Winning Group Arena|Brno|CZE": {
+  "nombre": "Winning Group Arena",
+  "ciudad": "Brno",
+  "pais": "CZE",
+  "capacidad": 7700,
+  "lat": 49.1854,
+  "lon": 16.6021,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Home Credit Arena|Liberec|CZE": {
+  "nombre": "Home Credit Arena",
+  "ciudad": "Liberec",
+  "pais": "CZE",
+  "capacidad": 7250,
+  "lat": 50.7528,
+  "lon": 15.0497,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Merkur Eisstadion|Graz|AUT": {
+  "nombre": "Merkur Eisstadion",
+  "ciudad": "Graz",
+  "pais": "AUT",
+  "capacidad": 4126,
+  "lat": 47.0449,
+  "lon": 15.4555,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "O2 Arena|Prague|CZE": {
+  "nombre": "O2 Arena",
+  "ciudad": "Prague",
+  "pais": "CZE",
+  "capacidad": 17383,
+  "lat": 50.1048,
+  "lon": 14.4935,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Iscenter Nord|Frederikshavn|DNK": {
+  "nombre": "Iscenter Nord",
+  "ciudad": "Frederikshavn",
+  "pais": "DNK",
+  "capacidad": 2490,
+  "lat": 57.417,
+  "lon": 10.5208,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Villacher Stadthalle|Villach|AUT": {
+  "nombre": "Villacher Stadthalle",
+  "ciudad": "Villach",
+  "pais": "AUT",
+  "capacidad": 4500,
+  "lat": 46.6138,
+  "lon": 13.8315,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tiroler Wasserkraft Arena|Innsbruck|AUT": {
+  "nombre": "Tiroler Wasserkraft Arena",
+  "ciudad": "Innsbruck",
+  "pais": "AUT",
+  "capacidad": 3058,
+  "lat": 47.258,
+  "lon": 11.4106,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hala Tivoli|Ljubljana|SVN": {
+  "nombre": "Hala Tivoli",
+  "ciudad": "Ljubljana",
+  "pais": "SVN",
+  "capacidad": 5600,
+  "lat": 46.06,
+  "lon": 14.4952,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Keine Sorgen Eisarena|Linz|AUT": {
+  "nombre": "Keine Sorgen Eisarena",
+  "ciudad": "Linz",
+  "pais": "AUT",
+  "capacidad": 4863,
+  "lat": 48.3131,
+  "lon": 14.2974,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bitcoin Arena|Rungsted|DNK": {
+  "nombre": "Bitcoin Arena",
+  "ciudad": "Rungsted",
+  "pais": "DNK",
+  "capacidad": 2260,
+  "lat": 55.8962,
+  "lon": 12.5169,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bossard Arena|Zug|CHE": {
+  "nombre": "Bossard Arena",
+  "ciudad": "Zug",
+  "pais": "CHE",
+  "capacidad": 7015,
+  "lat": 47.1767,
+  "lon": 8.5078,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Vaillant Arena|Davos|CHE": {
+  "nombre": "Vaillant Arena",
+  "ciudad": "Davos",
+  "pais": "CHE",
+  "capacidad": 7080,
+  "lat": 46.7986,
+  "lon": 9.8264,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Corner Arena|Lugano|CHE": {
+  "nombre": "Corner Arena",
+  "ciudad": "Lugano",
+  "pais": "CHE",
+  "capacidad": 7800,
+  "lat": 46.0264,
+  "lon": 8.9631,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Patinoire du Voyeboeuf|Porrentruy|CHE": {
+  "nombre": "Patinoire du Voyeboeuf",
+  "ciudad": "Porrentruy",
+  "pais": "CHE",
+  "capacidad": 4200,
+  "lat": 47.4173,
+  "lon": 7.0899,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Swiss Arena|Kloten|CHE": {
+  "nombre": "Swiss Arena",
+  "ciudad": "Kloten",
+  "pais": "CHE",
+  "capacidad": 7624,
+  "lat": 47.442,
+  "lon": 8.5838,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Odyssey Complex|Belfast|NIR": {
+  "nombre": "Odyssey Complex",
+  "ciudad": "Belfast",
+  "pais": "NIR",
+  "capacidad": 11000,
+  "lat": 54.6042,
+  "lon": -5.915,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Nationwide Arena|Columbus, OH|USA": {
+  "nombre": "Nationwide Arena",
+  "ciudad": "Columbus, OH",
+  "pais": "USA",
+  "capacidad": 19500,
+  "lat": 39.9693,
+  "lon": -83.0059,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Little Caesars Arena|Detroit, MI|USA": {
+  "nombre": "Little Caesars Arena",
+  "ciudad": "Detroit, MI",
+  "pais": "USA",
+  "capacidad": 20491,
+  "lat": 42.3412,
+  "lon": -83.0549,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "UBS Arena|Elmont|USA": {
+  "nombre": "UBS Arena",
+  "ciudad": "Elmont",
+  "pais": "USA",
+  "capacidad": 17113,
+  "lat": 40.7121,
+  "lon": -73.7272,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Madison Square Garden|New York, NY|USA": {
+  "nombre": "Madison Square Garden",
+  "ciudad": "New York, NY",
+  "pais": "USA",
+  "capacidad": 19812,
+  "lat": 40.7505,
+  "lon": -73.9934,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PPG Paints Arena|Pittsburgh, PA|USA": {
+  "nombre": "PPG Paints Arena",
+  "ciudad": "Pittsburgh, PA",
+  "pais": "USA",
+  "capacidad": 19758,
+  "lat": 40.4394,
+  "lon": -79.9892,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Benchmark International Arena|Tampa, FL|USA": {
+  "nombre": "Benchmark International Arena",
+  "ciudad": "Tampa, FL",
+  "pais": "USA",
+  "capacidad": 20500,
+  "lat": 27.9428,
+  "lon": -82.4519,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Grand Casino Arena|Saint Paul, MN|USA": {
+  "nombre": "Grand Casino Arena",
+  "ciudad": "Saint Paul, MN",
+  "pais": "USA",
+  "capacidad": 18064,
+  "lat": 44.9452,
+  "lon": -93.1011,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bridgestone Arena|Nashville, TN|USA": {
+  "nombre": "Bridgestone Arena",
+  "ciudad": "Nashville, TN",
+  "pais": "USA",
+  "capacidad": 19395,
+  "lat": 36.1595,
+  "lon": -86.7784,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "American Airlines Center|Dallas, TX|USA": {
+  "nombre": "American Airlines Center",
+  "ciudad": "Dallas, TX",
+  "pais": "USA",
+  "capacidad": 19200,
+  "lat": 32.7909,
+  "lon": -96.8103,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Honda Center|Anaheim|USA": {
+  "nombre": "Honda Center",
+  "ciudad": "Anaheim",
+  "pais": "USA",
+  "capacidad": 18336,
+  "lat": 33.8081,
+  "lon": -117.8765,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Climate Pledge Arena|Seattle, WA|USA": {
+  "nombre": "Climate Pledge Arena",
+  "ciudad": "Seattle, WA",
+  "pais": "USA",
+  "capacidad": 15354,
+  "lat": 47.6225,
+  "lon": -122.3537,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Viola Arena|Cardiff|WAL": {
+  "nombre": "Viola Arena",
+  "ciudad": "Cardiff",
+  "pais": "WAL",
+  "capacidad": 3088,
+  "lat": 51.4506,
+  "lon": -3.1818,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lanxess Arena|Cologne|DEU": {
+  "nombre": "Lanxess Arena",
+  "ciudad": "Cologne",
+  "pais": "DEU",
+  "capacidad": 19500,
+  "lat": 50.9385,
+  "lon": 6.983,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "SAP Arena|Mannheim|DEU": {
+  "nombre": "SAP Arena",
+  "ciudad": "Mannheim",
+  "pais": "DEU",
+  "capacidad": 13200,
+  "lat": 49.4637,
+  "lon": 8.5176,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "SAP Garden|Munich|DEU": {
+  "nombre": "SAP Garden",
+  "ciudad": "Munich",
+  "pais": "DEU",
+  "capacidad": 11250,
+  "lat": 48.1701,
+  "lon": 11.5408,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PSD Bank Nurnberg Arena|Nuremberg|DEU": {
+  "nombre": "PSD Bank Nurnberg Arena",
+  "ciudad": "Nuremberg",
+  "pais": "DEU",
+  "capacidad": 8308,
+  "lat": 49.4275,
+  "lon": 11.1232,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Yayla-Arena|Krefeld|DEU": {
+  "nombre": "Yayla-Arena",
+  "ciudad": "Krefeld",
+  "pais": "DEU",
+  "capacidad": 8109,
+  "lat": 51.3408,
+  "lon": 6.5408,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Eisarena Bremerhaven|Bremerhaven|DEU": {
+  "nombre": "Eisarena Bremerhaven",
+  "ciudad": "Bremerhaven",
+  "pais": "DEU",
+  "capacidad": 4254,
+  "lat": 53.5552,
+  "lon": 8.5895,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Eissporthalle Iserlohn|Iserlohn|DEU": {
+  "nombre": "Eissporthalle Iserlohn",
+  "ciudad": "Iserlohn",
+  "pais": "DEU",
+  "capacidad": 4997,
+  "lat": 51.3847,
+  "lon": 7.7137,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PostFinance-Arena|Bern|CHE": {
+  "nombre": "PostFinance-Arena",
+  "ciudad": "Bern",
+  "pais": "CHE",
+  "capacidad": 17131,
+  "lat": 46.9587,
+  "lon": 7.4688,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "CIG de Malley|Lausanne|CHE": {
+  "nombre": "CIG de Malley",
+  "ciudad": "Lausanne",
+  "pais": "CHE",
+  "capacidad": 8000,
+  "lat": 46.5287,
+  "lon": 6.6001,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "St. Galler Kantonalbank Arena|Rapperswil-Jona|CHE": {
+  "nombre": "St. Galler Kantonalbank Arena",
+  "ciudad": "Rapperswil-Jona",
+  "pais": "CHE",
+  "capacidad": 6100,
+  "lat": 47.2233,
+  "lon": 8.8255,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ilfishalle|Langnau|CHE": {
+  "nombre": "Ilfishalle",
+  "ciudad": "Langnau",
+  "pais": "CHE",
+  "capacidad": 6500,
+  "lat": 46.9362,
+  "lon": 7.786,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Valascia|Ambri|CHE": {
+  "nombre": "Valascia",
+  "ciudad": "Ambri",
+  "pais": "CHE",
+  "capacidad": 7000,
+  "lat": 46.5092,
+  "lon": 8.6919,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Les Vernets|Genf|CHE": {
+  "nombre": "Les Vernets",
+  "ciudad": "Genf",
+  "pais": "CHE",
+  "capacidad": 7200,
+  "lat": 46.1946,
+  "lon": 6.1331,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hallenstadion|Zurich|CHE": {
+  "nombre": "Hallenstadion",
+  "ciudad": "Zurich",
+  "pais": "CHE",
+  "capacidad": 15000,
+  "lat": 47.4115,
+  "lon": 8.5515,
+  "fuente": "smarkets",
+  "cubierta": true
+ }
+}
