@@ -1,0 +1,23 @@
+name: Sondeo Smarkets NFL (totales; sin Telegram)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Precio real del Menos en Smarkets para partidos NFL próximos (como el aviso del viento)
+        working-directory: radar-betfair
+        run: |
+          node --input-type=module -e "
+          const { smarketsMenos, lineaSmarkets } = await import('./src/nfl-viento.mjs');
+          const casos = [['Carolina Panthers','Pittsburgh Steelers','2026-12-27T18:00:00Z'],['New England Patriots','New York Jets','2026-12-27T18:00:00Z'],['Green Bay Packers','Chicago Bears','2026-12-25T18:00:00Z']];
+          for (const [v,l,t] of casos) for (const total of [38.5, 40.5, 42.5, 44.5]) { const sm = await smarketsMenos({ visitante: v, local: l, total, inicio: t }); console.log(v,'@',l,total,JSON.stringify(sm)); if (sm.length) console.log(lineaSmarkets(sm)); }"

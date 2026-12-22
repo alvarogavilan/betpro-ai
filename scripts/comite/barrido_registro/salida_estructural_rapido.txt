@@ -1,0 +1,48 @@
+MLB con línea y cuota real: 40041 · dobles jornadas (9 entradas): 1.º 329 · 2.º 320
+   2.º partido: carreras − línea +0.44 · más gana 54.6 %
+   1.er partido: carreras − línea +0.60 · más gana 51.1 %
+
+== MLB doble jornada → más
+   2.º partido (9 ent.)                     ENTRENO   +1.9% n  160 z+0.26 | ELEGIR   +0.8% n   80 z+0.08 | CIEGO  +13.6% n   80 z+1.29
+   2.º partido «S» (dos entradas, por aplazamiento) ENTRENO  +13.2% n  107 z+1.44 | ELEGIR   +1.1% n   53 z+0.08 | CIEGO  +10.1% n   54 z+0.77
+   1.er partido (9 ent.)                    ENTRENO   +2.5% n  164 z+0.34 | ELEGIR  -11.7% n   82 z-1.11 | CIEGO   -1.6% n   83 z-0.15
+   → ninguna pasa ENTRENO+ELEGIR
+
+== MLB doble jornada → menos
+   2.º partido (9 ent.)                     ENTRENO  -10.1% n  160 z-1.37 | ELEGIR   -8.4% n   80 z-0.80 | CIEGO  -21.3% n   80 z-2.00
+   2.º partido «S»                          ENTRENO  -20.6% n  107 z-2.29 | ELEGIR   -8.5% n   53 z-0.66 | CIEGO  -17.2% n   54 z-1.30
+   1.er partido (9 ent.)                    ENTRENO  -10.5% n  164 z-1.42 | ELEGIR   +3.0% n   82 z+0.28 | CIEGO   -6.1% n   83 z-0.58
+   7 entradas (2020-21), cualquiera         ENTRENO  -14.1% n  111 z-1.60 | ELEGIR   -0.3% n   54 z-0.03 | CIEGO   -9.2% n   57 z-0.74
+   → ninguna pasa ENTRENO+ELEGIR
+NHL los dos con ≥4 días: n 559 · total − línea +0.27 · menos gana 49.4 %
+NHL los dos con ≥5 días: n 256 · total − línea +0.36 · menos gana 46.2 %
+NHL los dos con ≥7 días: n 88 · total − línea +0.77 · menos gana 36.4 %
+
+== NHL vuelta de parón (los dos equipos) → menos
+   ≥4 días                                  ENTRENO   +0.1% n  279 z+0.03 | ELEGIR   -8.0% n  140 z-1.04 | CIEGO  -14.6% n  140 z-1.88
+   ≥5 días                                  ENTRENO   -3.4% n  121 z-0.41 | ELEGIR  -21.6% n   71 z-2.01 | CIEGO  -11.3% n   64 z-0.97
+   ≥7 días                                  ENTRENO  -22.1% n   43 z-1.61 | ELEGIR   +nan% n   20 z+0.00 | CIEGO   +nan% n   25 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+
+== NHL vuelta de parón (los dos equipos) → más
+   ≥4 días                                  ENTRENO   -7.7% n  279 z-1.39 | ELEGIR   -0.6% n  140 z-0.08 | CIEGO   +5.6% n  140 z+0.73
+   ≥5 días                                  ENTRENO   -3.9% n  121 z-0.46 | ELEGIR  +10.8% n   71 z+1.03 | CIEGO   +5.1% n   64 z+0.44
+   ≥7 días                                  ENTRENO  +16.8% n   43 z+1.24 | ELEGIR   +nan% n   20 z+0.00 | CIEGO   +nan% n   25 z+0.00
+   → ninguna pasa ENTRENO+ELEGIR
+NBA los dos con ≥4 días: n 392 · total − línea +1.34 · menos gana 47.3 %
+NBA los dos con ≥5 días: n 225 · total − línea +2.06 · menos gana 44.6 %
+NBA los dos con ≥7 días: n 118 · total − línea +2.44 · menos gana 47.0 %
+
+== NBA vuelta de parón (los dos equipos) → menos
+   ≥4 días                                  ENTRENO  -11.3% n  196 z-1.67 | ELEGIR   -4.5% n   98 z-0.46 | CIEGO  -11.3% n   98 z-1.18
+   ≥5 días                                  ENTRENO  -14.2% n  109 z-1.55 | ELEGIR  -19.0% n   59 z-1.56 | CIEGO  -11.2% n   57 z-0.89
+   ≥7 días                                  ENTRENO   -6.3% n   55 z-0.48 | ELEGIR   +nan% n   29 z+0.00 | CIEGO   -1.6% n   34 z-0.10
+   → ninguna pasa ENTRENO+ELEGIR
+
+== NBA vuelta de parón (los dos equipos) → más
+   ≥4 días                                  ENTRENO   +2.4% n  196 z+0.35 | ELEGIR   -4.5% n   98 z-0.46 | CIEGO   +2.3% n   98 z+0.24
+   ≥5 días                                  ENTRENO   +5.1% n  109 z+0.56 | ELEGIR  +10.2% n   59 z+0.84 | CIEGO   +2.2% n   57 z+0.18
+   ≥7 días                                  ENTRENO   -2.8% n   55 z-0.22 | ELEGIR   +nan% n   29 z+0.00 | CIEGO   -7.2% n   34 z-0.44
+   → ninguna pasa ENTRENO+ELEGIR
+
+RESUMEN: 6 familias, 19 variantes · pasan ENTRENO+ELEGIR 0 (azar ~0.2) · aprueban 0 (azar ~0.01): ninguna
