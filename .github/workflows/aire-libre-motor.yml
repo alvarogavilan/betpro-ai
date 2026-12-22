@@ -34,7 +34,7 @@ jobs:
           S=scripts/comite/aire_libre
           case "${{ matrix.parte }}" in
             sondeo) python3 $S/sondeo.py d ;;
-            motor) timeout 80m python3 $S/motor_datos.py d || true ;;
+            motor) timeout 85m python3 $S/motor_datos.py d || true ;;
             poly) python3 $S/poly_ops.py d ;;
             cricket)
               gh release download biblioteca-datos -R ${{ github.repository }} -p 'cricket__cricsheet_all_json.zip' -D z

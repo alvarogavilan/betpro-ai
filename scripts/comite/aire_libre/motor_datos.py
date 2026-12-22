@@ -11,7 +11,7 @@ J = 'https://api.jolpi.ca/ergast/f1'
 def pag(path, clave_tabla, clave_lista):
     out, off = [], 0
     while True:
-        d = js(q(f'{J}/{path}', limit=100, offset=off)); time.sleep(0.4)
+        d = js(q(f'{J}/{path}', limit=100, offset=off)); time.sleep(1)
         if not d:
             break
         mr = d['MRData']; tot = int(mr['total'])
@@ -24,18 +24,17 @@ def pag(path, clave_tabla, clave_lista):
 
 carreras = []
 for y in range(2000, 2027):
-    rs = pag(f'{y}/results.json', 'RaceTable', 'Races')
-    qs = pag(f'{y}/qualifying.json', 'RaceTable', 'Races')
-    # las páginas cortan carreras: se juntan por ronda
-    R = {}
-    for r in rs:
-        R.setdefault(r['round'], {k: r.get(k) for k in ('season', 'round', 'raceName', 'date', 'time', 'Circuit')} | {'res': [], 'qual': []})
+    d = js(q(f'{J}/{y}.json', limit=100)); time.sleep(1)
+    races = (d or {}).get('MRData', {}).get('RaceTable', {}).get('Races') or []
+    for r in races:
+        carreras.append({k: r.get(k) for k in ('season', 'round', 'raceName', 'date', 'time', 'Circuit')} | {'res': [], 'qual': []})
+    print(y, len(races), 'carreras (calendario)', flush=True)
+# resultados de 2026 (los años anteriores vienen del conjunto 3amthoughts de la release biblioteca-datos)
+R = {c['round']: c for c in carreras if c['season'] == '2026'}
+for r in pag('2026/results.json', 'RaceTable', 'Races'):
+    if r['round'] in R:
         R[r['round']]['res'] += r.get('Results') or []
-    for r in qs:
-        if r['round'] in R:
-            R[r['round']]['qual'] += r.get('QualifyingResults') or []
-    carreras += list(R.values())
-    print(y, len(R), 'carreras', flush=True)
+print('2026 con resultados', sum(1 for c in R.values() if c['res']), flush=True)
 json.dump(carreras, open(os.path.join(OUT, 'f1_carreras.json'), 'w'))
 
 HV = 'precipitation,rain,cloud_cover,wind_speed_10m,wind_gusts_10m,temperature_2m,relative_humidity_2m'
