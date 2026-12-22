@@ -135,4 +135,3 @@
 /home/runner/work/betpro-ai/betpro-ai/code/scripts/comite/futbol_tiempo/datos.py:92: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
   hora = hora.fillna(pd.Series(np.where(F.fecha.dt.dayofweek >= 5, '15:00', '19:45'), index=F.index))
 football-data: 175028 partidos; {'europa': 111345, 'nueva': 63683}
-sedes: equipos 1128 conocidos 223 a buscar 905
