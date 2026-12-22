@@ -9,6 +9,7 @@ import { horaEspana, CUOTA_MINIMA } from './nba-avisos.mjs';
 import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
+import * as E from './envio.mjs';
 import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, rachaMala, textoRacha } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { juicio } from './arbitro.mjs';
@@ -175,17 +176,18 @@ async function main() {
   if (process.env.SIN_TELEGRAM === '1') return;   // prueba en seco: ni Telegram ni libro
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
   // el mensaje de la mañana es el más importante: si Telegram falla, se reintenta cada minuto durante 10 minutos
-  const trozos = trocear(final), hechos = new Set();
+  const trozos = trocear(final), hechos = new Set(); let msg0 = null;
   for (let intento = 0; intento < 10 && hechos.size < trozos.length; intento++) {
     if (intento) { console.log(`Telegram no respondió; reintento ${intento} en 60 s`); await new Promise((r) => setTimeout(r, 60000)); }
-    for (let i = 0; i < trozos.length; i++) if (!hechos.has(i) && (await enviarTelegram(trozos[i]))) hechos.add(i);
+    for (let i = 0; i < trozos.length; i++) if (!hechos.has(i) && (await E.enviarTelegram(trozos[i]))) { hechos.add(i); if (i === 0) msg0 = E.ultimoId; }
   }
   const ok = hechos.size === trozos.length; if (!ok) process.exitCode = 1;
   // libro de picks: lo enviado se apunta para avisar del resultado al terminar cada evento y para el resumen de la noche
   const REG = process.env.REGISTRO;
   if (REG && ok) {
     const enPapelR = (r) => ({ ...r, papel: true, importe: 0 });
-    const n = anotar(REG, [...sel.nba.map((p) => deNba(p)), ...sel.empates.map((p) => deEmpate(p)), ...sel.esports.map((p) => deEsports(p)), ...sel.tenis.map((p) => deTenis(p)),
+    const conMsg = (r) => (msg0 ? { ...r, msg: msg0 } : r);   // el resultado llegará como respuesta al resumen de la mañana
+    const n = anotar(REG, [...[...sel.nba.map((p) => deNba(p)), ...sel.empates.map((p) => deEmpate(p)), ...sel.esports.map((p) => deEsports(p)), ...sel.tenis.map((p) => deTenis(p))].map(conMsg),
       ...papel.nba.map((p) => enPapelR(deNba(p))), ...papel.empates.map((p) => enPapelR(deEmpate(p))), ...papel.esports.map((p) => enPapelR(deEsports(p))), ...papel.tenis.map((p) => enPapelR(deTenis(p)))]);
     console.log(`registro: ${n} picks apuntados`); sincronizar(REG, `Picks de la mañana ${new Date().toISOString().slice(0, 10)}`);
   }
