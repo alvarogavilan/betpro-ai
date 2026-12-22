@@ -1,0 +1,144 @@
+super_rugby 2014: eventos 125 muestra 8 -> {}
+super_rugby 2015: eventos 125 muestra 8 -> {}
+super_rugby 2016: eventos 142 muestra 8 -> {}
+super_rugby 2017: eventos 142 muestra 8 -> {}
+super_rugby 2018: eventos 127 muestra 8 -> {'con_cuotas': 6, 'prov:Bet 365': 6}
+super_rugby 2019: eventos 129 muestra 8 -> {'con_cuotas': 8, 'prov:Bet 365': 8, 'clave_total': 14}
+super_rugby 2020: eventos 46 muestra 8 -> {'con_cuotas': 8, 'prov:Bet 365': 8, 'clave_total': 56}
+super_rugby 2021: 200 sin eventos
+super_rugby 2022: eventos 91 muestra 8 -> {'con_cuotas': 2, 'prov:Bet 365': 2, 'clave_total': 14}
+super_rugby 2023: eventos 91 muestra 8 -> {'con_cuotas': 3, 'prov:Bet 365': 3, 'clave_total': 7}
+super_rugby 2024: eventos 91 muestra 8 -> {'con_cuotas': 2, 'prov:Bet 365': 2, 'clave_total': 14}
+super_rugby 2025: eventos 83 muestra 8 -> {}
+super_rugby 2026: eventos 83 muestra 8 -> {}
+mlr 2014: 200 sin eventos
+mlr 2015: 200 sin eventos
+mlr 2016: 200 sin eventos
+mlr 2017: 200 sin eventos
+mlr 2018: 200 sin eventos
+mlr 2019: eventos 75 muestra 8 -> {}
+mlr 2020: eventos 30 muestra 8 -> {}
+mlr 2021: eventos 99 muestra 8 -> {}
+mlr 2022: eventos 109 muestra 8 -> {}
+mlr 2023: eventos 101 muestra 8 -> {}
+mlr 2024: eventos 108 muestra 8 -> {}
+mlr 2025: eventos 173 muestra 8 -> {}
+mlr 2026: eventos 54 muestra 8 -> {}
+test_internacional 2014: 200 sin eventos
+test_internacional 2015: eventos 23 muestra 8 -> {}
+test_internacional 2016: eventos 55 muestra 8 -> {}
+test_internacional 2017: eventos 60 muestra 8 -> {}
+test_internacional 2018: eventos 63 muestra 8 -> {}
+test_internacional 2019: eventos 27 muestra 8 -> {}
+test_internacional 2020: eventos 25 muestra 8 -> {}
+test_internacional 2021: eventos 52 muestra 8 -> {}
+test_internacional 2022: eventos 80 muestra 8 -> {}
+test_internacional 2023: eventos 86 muestra 8 -> {}
+test_internacional 2024: eventos 170 muestra 8 -> {}
+test_internacional 2025: eventos 100 muestra 8 -> {}
+test_internacional 2026: eventos 20 muestra 8 -> {}
+rugby_championship 2014: eventos 12 muestra 8 -> {}
+rugby_championship 2015: eventos 6 muestra 6 -> {}
+rugby_championship 2016: eventos 12 muestra 8 -> {}
+rugby_championship 2017: eventos 12 muestra 8 -> {}
+rugby_championship 2018: eventos 12 muestra 8 -> {'con_cuotas': 5, 'prov:Bet 365': 5, 'clave_total': 7}
+rugby_championship 2019: eventos 6 muestra 6 -> {'con_cuotas': 6, 'prov:Bet 365': 6, 'clave_total': 42}
+rugby_championship 2020: 200 sin eventos
+rugby_championship 2021: eventos 12 muestra 8 -> {'con_cuotas': 4, 'prov:Bet 365': 4, 'clave_total': 28}
+rugby_championship 2022: eventos 12 muestra 8 -> {'con_cuotas': 8, 'prov:Bet 365': 8, 'clave_total': 56}
+rugby_championship 2023: eventos 6 muestra 6 -> {'con_cuotas': 6, 'prov:Bet 365': 6, 'clave_total': 42}
+rugby_championship 2024: eventos 12 muestra 8 -> {}
+rugby_championship 2025: eventos 12 muestra 8 -> {}
+rugby_championship 2026: 200 sin eventos
+mundial 2014: 200 sin eventos
+mundial 2015: eventos 48 muestra 8 -> {}
+mundial 2016: 200 sin eventos
+mundial 2017: 200 sin eventos
+mundial 2018: 200 sin eventos
+mundial 2019: eventos 48 muestra 8 -> {'con_cuotas': 7, 'prov:Bet 365': 7, 'clave_total': 49}
+mundial 2020: 200 sin eventos
+mundial 2021: 200 sin eventos
+mundial 2022: 200 sin eventos
+mundial 2023: eventos 48 muestra 8 -> {'con_cuotas': 6, 'prov:Bet 365': 6, 'clave_total': 35}
+mundial 2024: 200 sin eventos
+mundial 2025: 200 sin eventos
+mundial 2026: 200 sin eventos
+challenge_cup 2014: eventos 67 muestra 8 -> {}
+challenge_cup 2015: eventos 66 muestra 8 -> {}
+challenge_cup 2016: eventos 68 muestra 8 -> {}
+challenge_cup 2017: eventos 67 muestra 8 -> {}
+challenge_cup 2018: eventos 68 muestra 8 -> {'con_cuotas': 3, 'prov:Bet 365': 3, 'clave_total': 7}
+challenge_cup 2019: eventos 67 muestra 8 -> {'con_cuotas': 4, 'prov:Bet 365': 4}
+challenge_cup 2020: eventos 40 muestra 8 -> {'con_cuotas': 2, 'prov:Bet 365': 2, 'clave_total': 7}
+challenge_cup 2021: eventos 38 muestra 8 -> {}
+challenge_cup 2022: eventos 50 muestra 8 -> {}
+challenge_cup 2023: eventos 51 muestra 8 -> {}
+challenge_cup 2024: eventos 59 muestra 8 -> {'con_cuotas': 2, 'prov:Bet 365': 2, 'clave_total': 11}
+challenge_cup 2025: eventos 51 muestra 8 -> {}
+challenge_cup 2026: eventos 51 muestra 8 -> {}
+currie_cup 2014: eventos 43 muestra 8 -> {}
+currie_cup 2015: eventos 43 muestra 8 -> {}
+currie_cup 2016: eventos 39 muestra 8 -> {}
+currie_cup 2017: eventos 45 muestra 8 -> {}
+currie_cup 2018: eventos 21 muestra 8 -> {}
+currie_cup 2019: eventos 24 muestra 8 -> {}
+currie_cup 2020: eventos 13 muestra 8 -> {}
+currie_cup 2021: eventos 47 muestra 8 -> {}
+currie_cup 2022: eventos 44 muestra 8 -> {}
+currie_cup 2023: 200 sin eventos
+currie_cup 2024: 200 sin eventos
+currie_cup 2025: 200 sin eventos
+currie_cup 2026: 200 sin eventos
+npc 2014: eventos 76 muestra 8 -> {}
+npc 2015: eventos 76 muestra 8 -> {}
+npc 2016: eventos 76 muestra 8 -> {}
+npc 2017: eventos 76 muestra 8 -> {}
+npc 2018: eventos 76 muestra 8 -> {}
+npc 2019: eventos 76 muestra 8 -> {}
+npc 2020: 200 sin eventos
+npc 2021: eventos 53 muestra 8 -> {}
+npc 2022: eventos 77 muestra 8 -> {}
+npc 2023: eventos 77 muestra 8 -> {}
+npc 2024: eventos 77 muestra 8 -> {}
+npc 2025: eventos 77 muestra 8 -> {}
+npc 2026: eventos 77 muestra 8 -> {}
+champions_cup 2014: eventos 71 muestra 8 -> {}
+champions_cup 2015: eventos 62 muestra 8 -> {}
+champions_cup 2016: eventos 71 muestra 8 -> {}
+champions_cup 2017: eventos 68 muestra 8 -> {}
+champions_cup 2018: eventos 67 muestra 8 -> {'con_cuotas': 4, 'prov:Bet 365': 4, 'clave_total': 21}
+champions_cup 2019: eventos 67 muestra 8 -> {'con_cuotas': 6, 'prov:Bet 365': 6, 'clave_total': 14}
+champions_cup 2020: eventos 51 muestra 8 -> {'con_cuotas': 4, 'prov:Bet 365': 4, 'clave_total': 28}
+champions_cup 2021: eventos 54 muestra 8 -> {}
+champions_cup 2022: eventos 68 muestra 8 -> {}
+champions_cup 2023: eventos 63 muestra 8 -> {}
+champions_cup 2024: eventos 63 muestra 8 -> {'con_cuotas': 3, 'prov:Bet 365': 3, 'clave_total': 18}
+champions_cup 2025: eventos 63 muestra 8 -> {}
+champions_cup 2026: eventos 63 muestra 8 -> {}
+lions 2014: 200 sin eventos
+lions 2015: 200 sin eventos
+lions 2016: 200 sin eventos
+lions 2017: eventos 10 muestra 8 -> {}
+lions 2018: 200 sin eventos
+lions 2019: 200 sin eventos
+lions 2020: 200 sin eventos
+lions 2021: eventos 8 muestra 8 -> {'con_cuotas': 2, 'prov:Bet 365': 2, 'clave_total': 14}
+lions 2022: 200 sin eventos
+lions 2023: 200 sin eventos
+lions 2024: 200 sin eventos
+lions 2025: eventos 10 muestra 8 -> {}
+lions 2026: 200 sin eventos
+nrl 2014: 200 sin eventos
+nrl 2015: eventos 201 muestra 8 -> {}
+nrl 2016: eventos 201 muestra 8 -> {}
+nrl 2017: eventos 201 muestra 8 -> {}
+nrl 2018: eventos 201 muestra 8 -> {}
+nrl 2019: eventos 201 muestra 8 -> {}
+nrl 2020: eventos 172 muestra 8 -> {}
+nrl 2021: eventos 204 muestra 8 -> {}
+nrl 2022: eventos 204 muestra 8 -> {}
+nrl 2023: eventos 217 muestra 8 -> {}
+nrl 2024: eventos 216 muestra 8 -> {}
+nrl 2025: eventos 216 muestra 8 -> {}
+nrl 2026: eventos 216 muestra 8 -> {}
+EJEMPLOS {}
