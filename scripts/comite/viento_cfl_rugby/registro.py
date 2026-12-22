@@ -119,6 +119,24 @@ def smarkets_total(p):
             return dict(evento=e['id'], mercados=[x.get('name') for x in m.get('markets', [])][:15], total=[x.get('name') for x in tot])
     return None
 
+# Kalshi: a 22/12/2026 solo tiene GANADOR de rugby (Prem, Top 14, URC, Champions, NRL...). Si algún día abre una serie de
+# TOTAL de rugby, se detecta sola aquí y se guarda su libro (así la prueba de mercado no depende de anotar nada a mano).
+_ser = (get('https://api.elections.kalshi.com/trade-api/v2/series?limit=20000') or {}).get('series', [])
+KALSHI_RUGBY_TOTAL = [x['ticker'] for x in _ser if 'TOTAL' in (x.get('ticker') or '')
+                      and any(w in ((x.get('title') or '') + ' ' + x['ticker']).lower() for w in ('rugby', 'nrl', 'six nations', 'top 14', 'urc'))]
+print('Kalshi series de total de rugby:', KALSHI_RUGBY_TOTAL, flush=True)
+
+def kalshi_rugby_total(p):
+    out = []
+    for t in KALSHI_RUGBY_TOTAL:
+        j = get(f'https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker={t}&status=open&limit=500') or {}
+        for m in j.get('markets', []):
+            tit = (m.get('title') or '') + ' ' + (m.get('subtitle') or '')
+            if p['local'] and p['local'].split()[0].lower() in tit.lower():
+                out.append(dict(serie=t, ticker=m.get('ticker'), linea=m.get('floor_strike'), titulo=tit[:120],
+                                no_ask=m.get('no_ask_dollars') or m.get('no_ask'), yes_ask=m.get('yes_ask_dollars') or m.get('yes_ask')))
+    return out
+
 nuevos = 0
 for p in partidos:
     r = REG.setdefault(p['id'], dict(id=p['id'], liga=p['liga'], ko=p['ko'], local=p['local'], visit=p['visit'], sede=p.get('sede'), fotos=[]))
@@ -149,6 +167,7 @@ for p in partidos:
         foto['kalshi'] = kalshi_cfl(p)
     elif (ko - AHORA) < dt.timedelta(hours=30):
         foto['smarkets'] = smarkets_total(p)
+        if KALSHI_RUGBY_TOTAL: foto['kalshi_total'] = kalshi_rugby_total(p)
     foto['senal'] = bool(pv and not techo and (pv['viento'] >= 15 or pv['lluvia'] >= 1))
     r['fotos'].append(foto); nuevos += 1
     r['senal_ultima'] = foto['senal']; r['prev_ultima'] = pv
@@ -181,6 +200,7 @@ for r in sorted(REG.values(), key=lambda r: r['ko']):
         lin = ''
         if f.get('poly'): lin = ' · Polymarket ' + ', '.join(f"O/U {x['linea']} menos {x['menos_ask']}" for x in f['poly'] if x)
         if f.get('smarkets') and f['smarkets'].get('total'): lin += ' · Smarkets total ' + ', '.join(f['smarkets']['total'])
+        if f.get('kalshi_total'): lin += ' · Kalshi total ' + ', '.join(f"{x['linea']} no {x['no_ask']}" for x in f['kalshi_total'])
         L.append(f"  {'SEÑAL ' if f.get('senal') else '      '}{r['ko']} {r['liga']:13s} {r['local']} - {r['visit']} @ {r.get('sede')}{' (techo)' if r.get('techo') else ''}: "
                  f"viento {pv.get('viento')} mph, rachas {pv.get('racha')}, lluvia {pv.get('lluvia')} mm, {pv.get('temp')} °C{lin}")
 open(os.path.join(D, 'resumen.txt'), 'w').write('\n'.join(L) + '\n')

@@ -823,3 +823,38 @@ por el eje (16-26°), justo lo que en ENTRENO salía peor, pero ese filtro fall�
 Kalshi (total, 1.ª mitad, equipo) ya estaba probado en viento_props (no). Polymarket: ver abajo si hay n.
 **Veredicto**: la regla vigente no se toca (ninguna variante la mejora a ciegas). Lo único nuevo y robusto es el **momento**: con viento la línea cae ~1-2 pts
 antes del cierre, así que apostar en cuanto la previsión a ≤2 días marque ≥10 es mejor que al final. Bet365: «Fútbol americano → Total de puntos → Menos».
+## Rugby: búsqueda de líneas históricas de «Total de puntos» para la regla lluvia/viento → Menos (22/12/2026)
+Scripts nuevos en `scripts/comite/viento_cfl_rugby/` (sondeo3.py ESPN, sondeo4.py Kalshi/Polymarket, sondeo5.py series de
+totales de Kalshi; logs en la rama `viento-cfl-rugby-datos`). Objetivo: ≥150 partidos con línea de total para probar si las
+casas ya descuentan el −6,2 pts de la lluvia ≥1 mm (n 850, z −12) y el −5 de viento ≥20 mph.
+
+**Resultado: no hay ninguna línea de total de rugby (union ni league) en una fuente gratuita y permitida. No se pudo hacer
+la prueba de mercado; 0 variantes probadas.**
+- **Hugging Face** (API /api/datasets: rugby, nrl, odds, betting, bookmaker, sportsbook, over/under…): 61 datasets de
+  «rugby» (reglas de touch rugby, visión, glosarios) y ~70 de cuotas (fútbol, NBA, NFL, NHL, MLB, tenis, UFC, esports);
+  revisadas las fichas de los 12 multideporte: ninguno trae rugby.
+- **GitHub** (~35 búsquedas de repos y de código, 15 repos clonados): todo lo que tiene totales de rugby/NRL es copia de
+  AusSportsBetting (octonion/rugby `super_rugby.csv`, benlucas27/nrl-totals, stan522m, NixonS24, simpzboat, ConnorMcareavey)
+  u OddsPortal (kieranbd `super_rugby_oddsportal.csv`, 1401RavenClaw) → prohibido. Lo demás: gmalbert/rugby (DraftKings
+  vía odds-api-io, 14 filas, total vacío), iampreetdave/odds-api-data (NRL, 16 partidos de un solo día), lukepothier/bet
+  (solo 1X2 de Super Rugby), Victory-Vision (scraping de Betclic/Zebet, Mundial 2023) → inservibles.
+- **ESPN** (sondeo3: Super Rugby, Major League Rugby, test internacionales, Rugby Championship, Mundial, Challenge Cup,
+  Currie Cup, NPC, Champions Cup, Lions y NRL; 2014-2026, 8 partidos por temporada, ~900 partidos): nunca hay `overUnder`
+  con número ni total en el pickcenter. Solo Bet365 (2018-2024, irregular) con claves de total EN DIRECTO sin la línea;
+  MLR y NRL sin ninguna cuota.
+- **Kalshi** (sondeo4/5): 40 series de rugby, todas de ganador (Prem 20 partidos, Top 14 ~40, URC 32, Champions 12,
+  Nations 6, NRL 0); entre las 427 series de totales deportivos no hay rugby, NRL ni AFL. **Polymarket**: sin O/U de rugby
+  (sondeo2). Smarkets: solo ganador y hándicap.
+
+**Alternativa estudiada y descartada** (sí hay mercado de ganador/hándicap): ¿comprime el mal tiempo el margen del
+favorito? Con Elo por liga (7.487 partidos 2012-26 al aire libre): con lluvia ≥1 mm o viento ≥20 mph el favorito queda
+−1,0 pts por debajo de lo esperado frente a +0,3 en seco (diferencia 1,3 pts, z ≈ 2,7); gana el 67,8 % frente al 69,2 %.
+Son ~3 puntos de probabilidad en el hándicap, del orden de la comisión de Smarkets, y tampoco hay hándicaps históricos con
+línea para probarlo → no merece la pena.
+
+**Veredicto (sin cambios en el fondo)**: efecto físico grande y real, **ventaja NO demostrada** porque no existe la línea.
+Como el usuario no anotará nada a mano, el registro deja de depender de Bet365: `registro.py` sigue cada 3 h y ahora además
+detecta solo cualquier serie de TOTAL de rugby que abra Kalshi (y Smarkets, que ya se miraba) y guarda su libro; si
+aparece, la prueba se hará con ese precio real. Hasta entonces el rugby **no se apuesta**. La regla de dinero sigue siendo
+solo el viento NFL; lo más parecido con precio real automático ya está en papel (Kalshi total NFL con viento previsto ≥10
+mph: +19,5 %, n 72, sin aprobar; y CFL Polymarket/Kalshi desde junio de 2027).
