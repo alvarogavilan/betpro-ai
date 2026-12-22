@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 13:46 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 14:18 UTC.
 
 ## Balance
 
@@ -20,8 +20,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-22 | directo_lab | Persebaya Surabaya – Persik Kediri | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Konyaspor – Umraniyespor | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Ninh Binh FC – Viettel | Menos de 1,5 goles del partido (iba 1-0, min 83) | 1,50 | 0 € | ⏳  |  |
-| 2026-12-22 | directo_lab | Bangkok United – Chiangrai United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-22 | directo_lab | Persebaya Surabaya – Persik Kediri | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-22 | directo_lab | Bangkok United – Chiangrai United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-22 | directo_lab | Persebaya Surabaya – Persik Kediri | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-22 | directo_lab | Mes Kerman – Pars Jonoubi Jam Bushehr | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Bengaluru FC – Punjab FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-22 | directo_lab | Hoang Anh Gia Lai – Hong Linh Ha Tinh | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
