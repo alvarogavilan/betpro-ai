@@ -2770,6 +2770,46 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
+"hitos":[
+"h24"
+],
+"control":false,
+"vientos":{
+"h24":[
+14.2,
+23.7,
+0.0
+]
+},
+"wind":14.2,
+"gust":23.7,
+"lluvia":0.0
+},
+"NCAAF:401915245":{
+"id":"NCAAF:401915245",
+"liga":"NCAAF",
+"ko":1798072200.0,
+"home":"ORST",
+"away":"STAN",
+"hn":[
+"Oregon State",
+"Oregon State Beavers",
+"Oregon St",
+"Beavers"
+],
+"an":[
+"Stanford",
+"Stanford Cardinal",
+"Stanford",
+"Cardinal"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"San Diego",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
 "hitos":[],
 "control":false
 }
