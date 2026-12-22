@@ -9,7 +9,7 @@
  "partido": "Adana 1954 – Amed Sportif",
  "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 79)",
  "cuota": 1.73,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.turkiye-turkiye-cup-qualification",
   "evento": "ls1925340",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "1-3",
+ "detalle": "4 goles (línea 3,5)",
+ "liquidado": "2026-12-22T19:47:22.762Z"
 }
