@@ -1,0 +1,428 @@
+series de totales deportivos 427
+   988 eventos | KXCS2TOTALMAPS | CS2 Total Maps | desde 2026-11-18
+   514 eventos | KXVALORANTTOTALMAPS | Valorant Total Maps | desde 2026-10-21
+   449 eventos | KXNHL2PTOTAL | 2nd Period Total | desde 2026-10-21
+   131 eventos | KXNFL2HTOTAL | Pro Football 2nd Half Total | desde 2026-10-23
+   110 eventos | KXSERIEBTOTAL | Point Total | desde 2026-10-23
+   110 eventos | KXJ2LEAGUETOTAL | Point Total | desde 2026-10-21
+   106 eventos | KXEFLL1TOTAL | Point Total | desde 2026-10-21
+   106 eventos | KXEFLL11HTOTAL | 1st Half Total | desde 2026-10-21
+   105 eventos | KXNHLTOTAL | NHL Total Goals | desde 2026-12-07
+   105 eventos | KXEUROCUPTOTAL | EuroCup Basketball Total | desde 2026-10-21
+   100 eventos | KXNHLTEAMTOTAL | NHL Team Goals Scored During Game | desde 2026-12-09
+   100 eventos | KXNFL3QTOTAL | Pro Football 3rd Quarter Total | desde 2026-11-08
+   100 eventos | KXNFL2QTOTAL | Pro Football 2nd Quarter Total | desde 2026-11-08
+   100 eventos | KXNFL1QTOTAL | Pro Football 1st Quarter Total | desde 2026-11-08
+    99 eventos | KXJLEAGUETOTAL | Point Total | desde 2026-10-21
+    99 eventos | KXJLEAGUE1HTOTAL | 1st Half Total | desde 2026-10-21
+    96 eventos | KXEERSTEDIVTOTAL | Point Total | desde 2026-10-23
+    92 eventos | KXCOUPEDEFRANCETOTAL | Coupe de France Total | desde 2026-11-13
+    91 eventos | KXNCAAF4QTOTAL | College Football 4th Quarter Total | desde 2026-11-21
+    91 eventos | KXNCAAF3QTOTAL | College Football 3rd Quarter Total | desde 2026-11-21
+    91 eventos | KXNCAAF2QTOTAL | College Football 2nd Quarter Total | desde 2026-11-21
+    90 eventos | KXUECL1HTOTAL | 1st Half Total | desde 2026-10-22
+    90 eventos | KXSERIEATEAMTOTAL | Team Total | desde 2026-10-23
+    87 eventos | KXMLSTOTAL | MLS Total | desde 2026-10-21
+    83 eventos | KXLALIGA2HTOTAL | 2nd Half Total | desde 2026-10-23
+    83 eventos | KXLALIGA1HTOTAL | 1st Half Total | desde 2026-10-23
+    81 eventos | KXTFF1LIGTOTAL | Point Total | desde 2026-10-23
+    81 eventos | KXJBLEAGUETOTAL | Japan B League Total | desde 2026-12-04
+    81 eventos | KXACBTOTAL | Spain Liga ACB Total | desde 2026-10-24
+    77 eventos | KXNBA3QTOTAL | NBA 3rd Quarter Total | desde 2026-12-13
+    77 eventos | KXNBA2QTOTAL | NBA 2nd Quarter Total | desde 2026-12-13
+    75 eventos | KXEFLL2TOTAL | Total | desde 2026-11-14
+    72 eventos | KXUELTEAMTOTAL | Team Total | desde 2026-10-22
+    72 eventos | KXUEL1HTOTAL | 1st Half Total | desde 2026-10-22
+    72 eventos | KXSUPERLIGTOTAL | Point Total | desde 2026-10-23
+    72 eventos | KXNFL1HTOTAL | Pro Football 1st  Half Total Points | desde 2026-11-22
+    72 eventos | KXBUNDESLIGATEAMTOTAL | Team Total | desde 2026-10-23
+    72 eventos | KXBUNDESLIGA1HTOTAL | 1st Half Total | desde 2026-10-23
+    71 eventos | KXNCAAF2HTOTAL | College Football 2nd Half Total | desde 2026-11-22
+    71 eventos | KXEREDIVISIETOTAL | Eredivisie Total | desde 2026-10-23
+    71 eventos | KXEREDIVISIE1HTOTAL | 1st Half Total | desde 2026-10-23
+    71 eventos | KXBRASILEIROTEAMTOTAL | Team Total | desde 2026-10-24
+    71 eventos | KXBRASILEIRO1HTOTAL | 1st Half Total | desde 2026-10-23
+    70 eventos | KXNCAAMB1HTOTAL | Men's College Basketball 1st Half Total | desde 2026-12-14
+    65 eventos | KXEKSTRAKLASATOTAL | Point Total | desde 2026-10-23
+    64 eventos | KXBELGIANPLTOTAL | Point Total | desde 2026-10-23
+    64 eventos | KXBBSERIEATOTAL | Italy Serie A Total | desde 2026-10-24
+    63 eventos | KXUCL2HTOTAL | 2nd Half Total | desde 2026-10-21
+    63 eventos | KXLIGUE1TOTAL | Ligue 1 Total | desde 2026-10-23
+    63 eventos | KXLIGUE1TEAMTOTAL | Team Total | desde 2026-10-23
+    61 eventos | KXLIGAPORTUGALTOTAL | Point Total | desde 2026-10-23
+    61 eventos | KXLIGAPORTUGAL1HTOTAL | 1st Half Total | desde 2026-10-23
+    61 eventos | KXLIGAMXTOTAL | Liga MX Total | desde 2026-10-21
+    61 eventos | KXLIGAMXTEAMTOTAL | Team Total | desde 2026-10-21
+    61 eventos | KXLIGAMX2HTOTAL | 2nd Half Total | desde 2026-10-21
+    60 eventos | KXARGPREMDIVTOTAL | Argentina Premier Division Total | desde 2026-10-23
+    59 eventos | KXVLEAGUE1TOTAL | Point Total | desde 2026-10-22
+    58 eventos | KXTHAIL1TOTAL | Point Total | desde 2026-10-24
+    58 eventos | KXNFLTOTAL | Pro Football Total Points | desde 2026-11-23
+    56 eventos | KXSLGREECETOTAL | Point Total | desde 2026-10-24
+    56 eventos | KXSAUDIPL1HTOTAL | 1st Half Total | desde 2026-10-22
+    56 eventos | KXISRPLTOTAL | Point Total | desde 2026-10-24
+    56 eventos | KXCZEFLTOTAL | Point Total | desde 2026-10-24
+    54 eventos | KXLIGUE2TOTAL | Point Total | desde 2026-10-23
+    54 eventos | KXCODTOTALMAPS | COD Maps | desde 2026-11-06
+    53 eventos | KXNBA2HTOTAL | NBA 2nd Half Total | desde 2026-12-16
+    52 eventos | KXUEFANLTOTAL | Point Total | desde 2026-11-12
+    52 eventos | KXUEFANLTEAMTOTAL | Team Total | desde 2026-11-12
+    52 eventos | KXSLBTOTAL | England Super League Basketball Total | desde 2026-10-23
+    52 eventos | KXNFL1HTEAMTOTAL | Pro Football 1st Half Team Total | desde 2026-11-29
+    49 eventos | KXHUNNB1TOTAL | Total | desde 2026-10-24
+    48 eventos | KXSWISSLEAGUETOTAL | Point Total | desde 2026-10-24
+    48 eventos | KXETTANTOTAL | Point Total | desde 2026-10-23
+    48 eventos | KXALLSVENSKANTOTAL | Point Total | desde 2026-10-23
+    46 eventos | KXSRBSLTOTAL | Point Total | desde 2026-10-23
+    45 eventos | KXNCAAFTEAMTOTAL | College Football Team Total Points | desde 2026-11-29
+    45 eventos | KXMLBINNINGTOTAL | Pro Baseball Inning Total | desde 2026-10-24
+    44 eventos | KXAFCONTOTAL | Point Total | desde 2026-11-12
+    43 eventos | KXK2LEAGUETOTAL | Point Total | desde 2026-10-24
+    43 eventos | KXFRAPLWTOTAL | Total | desde 2026-10-23
+    42 eventos | KXKNVBCUPTOTAL | Point Total | desde 2026-10-27
+    42 eventos | KXAUTBUNDESTOTAL | Total | desde 2026-10-23
+    42 eventos | KXAFCONTEAMTOTAL | Team Total | desde 2026-11-12
+    41 eventos | KXHNLTOTAL | Point Total | desde 2026-10-24
+    41 eventos | KXALEAGUETOTAL | Australia A League Total | desde 2026-10-23
+    41 eventos | KXALEAGUE1HTOTAL | 1st Half Total | desde 2026-10-23
+    40 eventos | KXSBLTOTAL | Slovakia SBL Total | desde 2026-10-24
+    38 eventos | KXNFLTEAMTOTAL | Pro Football Team Total Points | desde 2026-12-01
+    37 eventos | KXNCAAWBTEAMTOTAL | Women's College Basketball Team Total | desde 2026-11-02
+    36 eventos | KXSAPSLTOTAL | Total | desde 2026-10-30
+    36 eventos | KXKLEAGUETOTAL | Point Total | desde 2026-10-24
+    36 eventos | KXKLEAGUE1HTOTAL | 1st Half Total | desde 2026-10-24
+    35 eventos | KXNBATOTAL | NBA Total | desde 2026-12-19
+    33 eventos | KXLMPTOTAL | Mexican Pacific League Total Runs | desde 2026-12-16
+    33 eventos | KXKBLTOTAL | Korea KBL Total | desde 2026-12-03
+    32 eventos | KXNCAAMBTEAMTOTAL | Men's College Basketball Team Total | desde 2026-12-12
+    32 eventos | KXLOLTOTALMAPS | League of Legends Total Games | desde 2026-10-22
+    32 eventos | KXCONCACAFNLTOTAL | Point Total | desde 2026-11-12
+    32 eventos | KXCONCACAFNL1HTOTAL | 1st Half Total | desde 2026-11-12
+    30 eventos | KXSVK1LTOTAL | Total | desde 2026-11-07
+    30 eventos | KXLIGAEXP1HTOTAL | 1st Half Total | desde 2026-10-23
+    29 eventos | KXUSL1HTOTAL | 1st Half Total | desde 2026-10-21
+    27 eventos | KXSCOCHAMPTOTAL | Point Total | desde 2026-11-14
+    24 eventos | KXDFBPOKALTOTAL | DFB Pokal Total | desde 2026-10-27
+    24 eventos | KXCHNL1TOTAL | Point Total | desde 2026-10-24
+    23 eventos | KXNCAAMB2HTOTAL | Men's College Basketball 2nd Half Total | desde 2026-11-03
+    22 eventos | KXBULFLTOTAL | Total | desde 2026-11-07
+    21 eventos | KXTACAPORTTOTAL | Taca de Portgual Total | desde 2026-11-20
+    21 eventos | KXAFCCL2TOTAL | Total | desde 2026-11-24
+    20 eventos | KXFACUPTOTAL | FA Cup Total | desde 2026-12-04
+    20 eventos | KXALEAGUEWTOTAL | Point Total | desde 2026-11-14
+    18 eventos | KXENGWLEAGUECUPTOTAL | Point Total | desde 2026-11-18
+    16 eventos | KXFIFAWTOTAL | Point Total | desde 2026-12-01
+    16 eventos | KXCHNSLTOTAL | Point Total | desde 2026-10-24
+    15 eventos | KXLVAVIRTOTAL | Point Total | desde 2026-10-24
+    12 eventos | KXSERIECCUPTOTAL | Point Total | desde 2026-10-27
+    10 eventos | KXFROPLTOTAL | Point Total | desde 2026-10-25
+     9 eventos | KXSVKCUPTOTAL | Point Total | desde 2026-10-21
+     7 eventos | KXNFLTOTALPRECISE | Total Precise | desde 2026-12-20
+     6 eventos | KXLIGAMXWTOTAL | Point Total | desde 2026-11-12
+     5 eventos | KXWNBA4QTOTAL | Women's Pro Basketball 4th Quarter Total | desde 2026-10-22
+     5 eventos | KXWNBA1QTOTAL | Women's Pro Basketball 1st Quarter Total | desde 2026-10-22
+     5 eventos | KXSAFFTOTAL | Total | desde 2026-11-08
+     5 eventos | KXMLBTOTAL | Pro Baseball Total Points | desde 2026-10-24
+     5 eventos | KXMLBTEAMTOTAL | Pro Baseball Team Total | desde 2026-10-24
+     4 eventos | KXJLEAGUECUPTOTAL | Point Total | desde 2026-11-15
+     3 eventos | KXHKPLTOTAL | Total | desde 2026-12-19
+     3 eventos | KXCONMEBOLSUDTOTAL | Point Total | desde 2026-10-21
+     3 eventos | KXCONMEBOLLIBTOTAL | Point Total | desde 2026-10-22
+     3 eventos | KXCONMEBOLLIB1HTOTAL | 1st Half Total | desde 2026-10-22
+     2 eventos | KXINTERCUPTOTAL | FIFA Intercontinental Cup Total Goals | desde 2026-12-12
+     1 eventos | KXISRPLCUPTOTAL | Point Total | desde 2026-10-29
+     1 eventos | KXCOUPEDEFRANCETEAMTOTAL | Team Total | desde 2026-11-15
+     1 eventos | KXCOUPEDEFRANCE1HTOTAL | 1st Half Total | desde 2026-11-15
+     1 eventos | KXARGSUPERCUPTOTAL | Point Total | desde 2026-11-13
+     0 eventos | KXWTAGTOTAL | WTA Total Games | desde None
+     0 eventos | KXWT20TEAMTOTAL | Women's T20 Team Total Runs | desde None
+     0 eventos | KXWOMHOCKEYTOTAL | Winter Olympics Men's Hockey Goal Total | desde None
+     0 eventos | KXWO-TOTALMEDALS | Winter Olympic Country Medal Count | desde None
+     0 eventos | KXWNBATOTAL | Women's Pro Basketball Total | desde None
+     0 eventos | KXWNBATEAMTOTAL | WNBA Team Totals | desde None
+     0 eventos | KXWNBA3QTOTAL | Women's Pro Basketball 3rd Quarter Total | desde None
+     0 eventos | KXWNBA2QTOTAL | Women's Pro Basketball 2nd Quarter Total | desde None
+     0 eventos | KXWNBA2HTOTAL | Women's Pro Basketball 2nd Half Total | desde None
+     0 eventos | KXWNBA1HTOTAL | WNBA 1st Half Total | desde None
+     0 eventos | KXWFIBATOTAL | Women's FIBA Total | desde None
+     0 eventos | KXWCTOTALGOAL | World Cup Total Goals | desde None
+     0 eventos | KXWCTOTAL | World Cup Total | desde None
+     0 eventos | KXWCTEAMTOTALGOALS | World Cup Tournament Goals | desde None
+     0 eventos | KXWCTEAMTOTAL | World Cup Team Total | desde None
+     0 eventos | KXWC2HTOTAL | World Cup 2nd Half Total | desde None
+     0 eventos | KXWC1HTOTAL | World Cup 1st Half Total | desde None
+     0 eventos | KXWBCTOTAL | World Baseball Classic Total | desde None
+     0 eventos | KXWBCF5TOTAL | First 5 Innings Total | desde None
+     0 eventos | KXVTBTOTAL | Russia VTB United Total | desde None
+     0 eventos | KXVENFUTVETOTAL | Point Total | desde None
+     0 eventos | KXUSOPENCUPTOTAL | Point Total | desde None
+     0 eventos | KXUSOPENCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXUSOPENCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXUSLTOTAL | Point Total | desde None
+     0 eventos | KXUSLTEAMTOTAL | Team Total | desde None
+     0 eventos | KXUSLSLWTOTAL | Point Total | desde None
+     0 eventos | KXUSLL1TOTAL | Point Total | desde None
+     0 eventos | KXUSLCUPTOTAL | Point Total | desde None
+     0 eventos | KXUSLCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXUSLCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXURYPDTOTAL | Point Total | desde None
+     0 eventos | KXUKRPLTOTAL | Total | desde None
+     0 eventos | KXUFLTOTAL | UFL Total | desde None
+     0 eventos | KXUELTOTAL | Europa League Total | desde None
+     0 eventos | KXUEFASCTOTAL | Point Total | desde None
+     0 eventos | KXUEFASCTEAMTOTAL | Team Total | desde None
+     0 eventos | KXUEFASC2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXUEFASC1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXUEFANL1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXUECWTOTAL | Point Total | desde None
+     0 eventos | KXUECLTOTAL | Conference League Total | desde None
+     0 eventos | KXUECLTEAMTOTAL | Team Total | desde None
+     0 eventos | KXUCLWTOTAL | Point Total | desde None
+     0 eventos | KXUCLTOTAL | Champions League Total Goals | desde None
+     0 eventos | KXUCLTEAMTOTAL | UCL Team Total | desde None
+     0 eventos | KXUCL1HTOTAL | UCL 1st Half Total | desde None
+     0 eventos | KXUAEPLTOTAL | Point Total | desde None
+     0 eventos | KXTWEEDEDIVTOTAL | Point Total | desde None
+     0 eventos | KXTESTNHLPERIODTOTAL | Period Total | desde None
+     0 eventos | KXTESTINNINGTOTAL | Test Cricket Innings Total Runs | desde None
+     0 eventos | KXTACAPORTTEAMTOTAL | Team Total | desde None
+     0 eventos | KXTACAPORT1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXT20TOTAL | T20 Total Runs | desde None
+     0 eventos | KXT20TEAMTOTAL | T20 Team Total Runs | desde None
+     0 eventos | KXSWPLTOTAL | Point Total | desde None
+     0 eventos | KXSVNPLTOTAL | Point Total | desde None
+     0 eventos | KXSVNCUPTOTAL | Point Total | desde None
+     0 eventos | KXSVK2LTOTAL | Point Total | desde None
+     0 eventos | KXSUPERETTANTOTAL | Total | desde None
+     0 eventos | KXSRBCUPTOTAL | Point Total | desde None
+     0 eventos | KXSOWBBALLTOTAL | Summer Olympics Women's Basketball Total | desde None
+     0 eventos | KXSOCCERTOTAL | Soccer Goal Total | desde None
+     0 eventos | KXSGPPLTOTAL | Point Total | desde None
+     0 eventos | KXSERIECTOTAL | Point Total | desde None
+     0 eventos | KXSERIECSCUPTOTAL | Point Total | desde None
+     0 eventos | KXSERIEATOTAL | Serie A Total | desde None
+     0 eventos | KXSERIEA2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXSERIEA1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXSCOTTISHPREMTOTAL | Point Total | desde None
+     0 eventos | KXSCOTTISHPREMTEAMTOTAL | Team Total | desde None
+     0 eventos | KXSCOTTISHPREM1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXSCOCUPTOTAL | Point Total | desde None
+     0 eventos | KXSAUDIPLTOTAL | Saudi Pro League Total | desde None
+     0 eventos | KXSAUDIPLTEAMTOTAL | Team Total | desde None
+     0 eventos | KXROML1TOTAL | Total | desde None
+     0 eventos | KXRLTOTALMAPS | Rocket League Total Games | desde None
+     0 eventos | KXR6TOTALMAPS | R6 Total Maps | desde None
+     0 eventos | KXQSTARSTOTAL | Total | desde None
+     0 eventos | KXPRYCUPTOTAL | Point Total | desde None
+     0 eventos | KXPERLIGA1TOTAL | Point Total | desde None
+     0 eventos | KXPERLEAGUECUPTOTAL | Point Total | desde None
+     0 eventos | KXPBATOTAL | Philippines PBA Total | desde None
+     0 eventos | KXOWTOTALMAPS | Overwatch Total Maps | desde None
+     0 eventos | KXNWSLTOTAL | NWSL Total | desde None
+     0 eventos | KXNPBTOTAL | Point Total | desde None
+     0 eventos | KXNOR1DIVTOTAL | Total | desde None
+     0 eventos | KXNLLTOTAL | National Lacrosse League Total | desde None
+     0 eventos | KXNHLSERIESTOTALGOALS | NHL Series Total Goals | desde None
+     0 eventos | KXNHLSERIESTOTALGOAL | NHL Series Total Goals | desde None
+     0 eventos | KXNHL3PTOTAL | 3rd Period Total | desde None
+     0 eventos | KXNHL1PTOTAL | NHL 1st Period Total | desde None
+     0 eventos | KXNFLTOTALTD | Pro Football Total Touchdowns | desde None
+     0 eventos | KXNFLFFSEASONTOTAL | Pro Football Player's Fantasy Season Total | desde None
+     0 eventos | KXNFL4QTOTAL | Pro Football 4th Quarter Total | desde None
+     0 eventos | KXNCAAWBTOTAL | Women's College Basketball Total Points | desde None
+     0 eventos | KXNCAAWB4QTOTAL | Women's College Basketball 4th Quarter Total | desde None
+     0 eventos | KXNCAAWB3QTOTAL | Women's College Basketball 3rd Quarter Total | desde None
+     0 eventos | KXNCAAWB2QTOTAL | Women's College Basketball 2nd Quarter Total | desde None
+     0 eventos | KXNCAAWB2HTOTAL | Women's College Basketball 2nd Half Total | desde None
+     0 eventos | KXNCAAWB2HTEAMTOTAL | Women's College Basketball 2nd Half Team Total | desde None
+     0 eventos | KXNCAAWB1QTOTAL | Women's College Basketball 1st Quarter Total | desde None
+     0 eventos | KXNCAAWB1HTOTAL | Women's College Basketball 1st Half Total | desde None
+     0 eventos | KXNCAAWB1HTEAMTOTAL | Women's College Basketball 1st Half Team Total | desde None
+     0 eventos | KXNCAAMBTOTAL | Men's College Basketball Total Points | desde None
+     0 eventos | KXNCAAMBHTEAMTOTAL | Mens College Basketball 1st Half Team Total | desde None
+     0 eventos | KXNCAAMB2HTEAMTOTAL | Men's College Basketball 2nd Half Team Total | desde None
+     0 eventos | KXNCAAMB1HTEAMTOTAL | Men's College Basketball 1st Half Team Total | desde None
+     0 eventos | KXNCAAFTOTALTD | College Football Total Touchdowns | desde None
+     0 eventos | KXNCAAFTOTALFG | College Football Total Field Goals | desde None
+     0 eventos | KXNCAAFTOTAL | College Football Total Points | desde None
+     0 eventos | KXNCAAF1QTOTAL | College Football 1st Quarter Total | desde None
+     0 eventos | KXNCAAF1HTOTAL | College Football 1st Half Total | desde None
+     0 eventos | KXNCAAF1HTEAMTOTAL | College Football 1st Half Team Total Points | desde None
+     0 eventos | KXNCAABBTOTAL | College Baseball Total Runs | desde None
+     0 eventos | KXNBLTOTAL | Australia NBL Total | desde None
+     0 eventos | KXNBBTOTAL | Brazil NBB Total | desde None
+     0 eventos | KXNBATOTALPRECISE | NBA Total Points Range | desde None
+     0 eventos | KXNBATEAMTOTAL | NBA Team Total | desde None
+     0 eventos | KXNBASUMMERTOTAL | Pro Basketball Summer League Total | desde None
+     0 eventos | KXNBASUMMER1HTOTAL | Pro Basketball Summer League 1st Half Total | desde None
+     0 eventos | KXNBASERIESTOTALPTS | Pro Basketball Series Total Points | desde None
+     0 eventos | KXNBA4QTOTAL | NBA 4th Quarter Total | desde None
+     0 eventos | KXNBA4QTEAMTOTAL | NBA 4th Quarter Team Total | desde None
+     0 eventos | KXNBA3QTEAMTOTAL | NBA 3rd Quarter Team Total | desde None
+     0 eventos | KXNBA2QTEAMTOTAL | NBA 2nd Quarter Team Total | desde None
+     0 eventos | KXNBA2HTEAMTOTAL | NBA 2nd Half Team Total | desde None
+     0 eventos | KXNBA1QTOTAL | NBA 1st Quarter Total | desde None
+     0 eventos | KXNBA1QTEAMTOTAL | NBA 1st Quarter Team Total | desde None
+     0 eventos | KXNBA1HTOTAL | NBA 1st Half Total | desde None
+     0 eventos | KXNBA1HTEAMTOTAL | NBA 1st Half Team Total | desde None
+     0 eventos | KXMYSLTOTAL | Point Total | desde None
+     0 eventos | KXMLSTEAMTOTAL | Team Total | desde None
+     0 eventos | KXMLSASTTOTAL | Point Total | desde None
+     0 eventos | KXMLS2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXMLS1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXMLBSERIESGAMETOTAL | Professional Baseball Series Total Games | desde None
+     0 eventos | KXMLBF5TOTAL | First 5 Innings Total | desde None
+     0 eventos | KXLVBPTOTAL | Venezuelan Winter League (LVBP) Total Runs | desde None
+     0 eventos | KXLOLTOTAL | League of Legends Total Maps Played | desde None
+     0 eventos | KXLNBPTOTAL | LNBP Total | desde None
+     0 eventos | KXLNBELITETOTAL | LNB Elite Total | desde None
+     0 eventos | KXLKLTOTAL | LKL Lithuania Total | desde None
+     0 eventos | KXLIGUE12HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXLIGUE11HTOTAL | 1st Half Total | desde None
+     0 eventos | KXLIGAPORTUGALTEAMTOTAL | Team Total | desde None
+     0 eventos | KXLIGAPORTUGAL2TOTAL | Total | desde None
+     0 eventos | KXLIGAMX1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXLIGAFTOTAL | Total | desde None
+     0 eventos | KXLIGAEXPTOTAL | Point Total | desde None
+     0 eventos | KXLIGAEXPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXLIDOMTOTAL | Dominican Winter League (LIDOM) Total Runs | desde None
+     0 eventos | KXLEAGUESCUPTOTAL | Point Total | desde None
+     0 eventos | KXLEAGUESCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXLEAGUESCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXLALIGATOTAL | La Liga Total | desde None
+     0 eventos | KXLALIGATEAMTOTAL | Team Total | desde None
+     0 eventos | KXLALIGA2TOTAL | Point Total | desde None
+     0 eventos | KXKLEAGUETEAMTOTAL | Team Total | desde None
+     0 eventos | KXKBOTOTAL | KBO Total Runs | desde None
+     0 eventos | KXJLEAGUETEAMTOTAL | Team Total | desde None
+     0 eventos | KXJ3LEAGUETOTAL | Total | desde None
+     0 eventos | KXITASUPERCUPTOTAL | Point Total | desde None
+     0 eventos | KXITASUPERCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXITASUPERCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXISRSUPCUPTOTAL | Point Total | desde None
+     0 eventos | KXISRSCUPTOTAL | Point Total | desde None
+     0 eventos | KXISRNLTOTAL | Point Total | desde None
+     0 eventos | KXISRNLCUPTOTAL | Point Total | desde None
+     0 eventos | KXISLTOTAL | Israel Super League Total | desde None
+     0 eventos | KXIPLTOTAL | IPL Total Runs | desde None
+     0 eventos | KXIPLTEAMTOTAL | IPL Team Total Runs | desde None
+     0 eventos | KXINTLFRIENDLYTOTAL | International Friendly Total | desde None
+     0 eventos | KXINTLFRIENDLYTEAMTOTAL | Team Total | desde None
+     0 eventos | KXINTLFRIENDLY1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXINTERCUP1HTOTAL | FIFA Intercontinental Cup 1st Half Total | desde None
+     0 eventos | KXINDSLTOTAL | Total | desde None
+     0 eventos | KXIDNSLTOTAL | Point Total | desde None
+     0 eventos | KXHKFACUPTOTAL | Total | desde None
+     0 eventos | KXGRECUPTOTAL | Point Total | desde None
+     0 eventos | KXGERSCTOTAL | Point Total | desde None
+     0 eventos | KXGERSCTEAMTOTAL | Team Total | desde None
+     0 eventos | KXGERSC1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXGER3LTOTAL | Point Total | desde None
+     0 eventos | KXFROCUPTOTAL | Point Total | desde None
+     0 eventos | KXFRASUPERCUPTOTAL | Point Total | desde None
+     0 eventos | KXFRASUPERCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXFRASUPERCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXFINYLTOTAL | Point Total | desde None
+     0 eventos | KXFINCUPTOTAL | Point Total | desde None
+     0 eventos | KXFINALISSIMATOTAL | Point Total | desde None
+     0 eventos | KXFINALISSIMATEAMTOTAL | Team Total | desde None
+     0 eventos | KXFINALISSIMA1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXFIFATOTAL | Fifa Total | desde None
+     0 eventos | KXFIBATOTAL | FIBA Total | desde None
+     0 eventos | KXFIBAECUPTOTAL | FIBA Europe Cup Total | desde None
+     0 eventos | KXFIBACHAMPTOTAL | FIBA Champions League Total | desde None
+     0 eventos | KXFACUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXFACUP2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXFACUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXEUROLEAGUETOTAL | EuroLeague Total | desde None
+     0 eventos | KXEUROBASKETTOTAL | EuroBasket Total | desde None
+     0 eventos | KXESPSUPERCUPTOTAL | Point Total | desde None
+     0 eventos | KXESPSUPERCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXESPSUPERCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXEREDIVISIETEAMTOTAL | Team Total | desde None
+     0 eventos | KXEPLTOTAL | English Premier League Total Goals | desde None
+     0 eventos | KXEPLTEAMTOTAL | Team Total | desde None
+     0 eventos | KXEPL2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXEPL1HTOTAL | EPL 1st Half Total | desde None
+     0 eventos | KXENGNLTOTAL | Point Total | desde None
+     0 eventos | KXENGCSTOTAL | Point Total | desde None
+     0 eventos | KXENGCSTEAMTOTAL | Team Total | desde None
+     0 eventos | KXENGCS2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXENGCS1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXELITESERIENTOTAL | Point Total | desde None
+     0 eventos | KXEGYPLTOTAL | Point Total | desde None
+     0 eventos | KXEFLTROPHYTOTAL | EFL Trophy Total | desde None
+     0 eventos | KXEFLL1TEAMTOTAL | Team Total | desde None
+     0 eventos | KXEFLCUPTOTAL | EFL Cup Total | desde None
+     0 eventos | KXEFLCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXEFLCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXEFLCHAMPIONSHIPTOTAL | EFL Championship Total | desde None
+     0 eventos | KXEFLCHAMPIONSHIPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXEFLCHAMPIONSHIP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXECULPTOTAL | Point Total | desde None
+     0 eventos | KXDOTA2TOTALMAPS | Dota 2 Total Maps | desde None
+     0 eventos | KXDIMAYORTOTAL | Point Total | desde None
+     0 eventos | KXDFBPOKALTEAMTOTAL | Team Total | desde None
+     0 eventos | KXDFBPOKAL1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXDENSUPERLIGATOTAL | Point Total | desde None
+     0 eventos | KXCZEFNLTOTAL | Point Total | desde None
+     0 eventos | KXCPLTEAMTOTAL | Caribbean Premier League Team Total Runs | desde None
+     0 eventos | KXCOPPAITALIATOTAL | Coppa Italia Total | desde None
+     0 eventos | KXCOPPAITALIATEAMTOTAL | Team Total | desde None
+     0 eventos | KXCOPPAITALIA1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCOPADOBRASILWTOTAL | Point Total | desde None
+     0 eventos | KXCOPADOBRASILTOTAL | Copa do Brasil Total | desde None
+     0 eventos | KXCOPADOBRASILTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCOPADOBRASIL1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCOPADELREYTOTAL | Copa del Rey Total | desde None
+     0 eventos | KXCOPADELREYTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCOPADELREY1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCONMEBOLSUDTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCONMEBOLSUD1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCONMEBOLLIBTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCONCACAFCCUPTOTAL | Point Total | desde None
+     0 eventos | KXCONCACAFCCUPTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCONCACAFCCUP1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCOLCUPTOTAL | Point Total | desde None
+     0 eventos | KXCLUBWCTOTAL | Point Total | desde None
+     0 eventos | KXCLUBWCTEAMTOTAL | Team Total | desde None
+     0 eventos | KXCLUBWC2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXCLUBWC1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXCLUBFTOTAL | Point Total | desde None
+     0 eventos | KXCHLLDPTOTAL | Point Total | desde None
+     0 eventos | KXCFLTOTAL | CFL Total | desde None
+     0 eventos | KXCBATOTAL | Chinese Basketball Association Total  | desde None
+     0 eventos | KXCANPLTOTAL | Point Total | desde None
+     0 eventos | KXCAFCLWTOTAL | Point Total | desde None
+     0 eventos | KXBUNDESLIGAWTOTAL | Total | desde None
+     0 eventos | KXBUNDESLIGATOTAL | Bundesliga Total | desde None
+     0 eventos | KXBUNDESLIGA2TOTAL | Point Total | desde None
+     0 eventos | KXBUNDESLIGA2HTOTAL | 2nd Half Total | desde None
+     0 eventos | KXBSLTOTAL | Turkey BSL Total | desde None
+     0 eventos | KXBRASILEIROTOTAL | Brasileiro Total | desde None
+     0 eventos | KXBRASILEIROCTOTAL | Point Total | desde None
+     0 eventos | KXBRASILEIROCTEAMTOTAL | Team Total | desde None
+     0 eventos | KXBRASILEIROC1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXBRASILEIROBTOTAL | Point Total | desde None
+     0 eventos | KXBRASILEIROBTEAMTOTAL | Team Total | desde None
+     0 eventos | KXBRASILEIROB1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXBOTOLATOTAL | Total | desde None
+     0 eventos | KXBELCHALLTOTAL | Total | desde None
+     0 eventos | KXBCLTOTAL | BCL Americas Total | desde None
+     0 eventos | KXBBLTOTAL | Germany BBL Total | desde None
+     0 eventos | KXATPTOTALSETS | ATP Total Sets | desde None
+     0 eventos | KXATPGTOTAL | ATP Total Games | desde None
+     0 eventos | KXATPGAMETOTAL | ATP Total Games | desde None
+     0 eventos | KXASEANTOTAL | Point Total | desde None
+     0 eventos | KXARGNACBTOTAL | Point Total | desde None
+     0 eventos | KXARGCUPTOTAL | Point Total | desde None
+     0 eventos | KXAPFDDHTOTAL | Point Total | desde None
+     0 eventos | KXALEAGUETEAMTOTAL | Team Total | desde None
+     0 eventos | KXAFCON1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXAFCCLTOTAL | Point Total | desde None
+     0 eventos | KXAFCCLTEAMTOTAL | Team Total | desde None
+     0 eventos | KXAFCCL1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXAFCACTOTAL | Point Total | desde None
+     0 eventos | KXAFCACTEAMTOTAL | Team Total | desde None
+     0 eventos | KXAFCAC1HTOTAL | 1st Half Total | desde None
+     0 eventos | KXABATOTAL | Adriatic ABA Total | desde None
