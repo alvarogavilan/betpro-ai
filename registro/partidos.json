@@ -2732,5 +2732,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874413":{
+"id":"NCAAF:401874413",
+"liga":"NCAAF",
+"ko":1798065000.0,
+"home":"AFA",
+"away":"UTSA",
+"hn":[
+"Air Force",
+"Air Force Falcons",
+"Air Force",
+"Falcons"
+],
+"an":[
+"UTSA",
+"UTSA Roadrunners",
+"UTSA",
+"Roadrunners"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Fort Worth",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
