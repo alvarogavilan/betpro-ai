@@ -67,9 +67,11 @@ export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.
     return out.sort((a, b) => a.linea - b.linea);
   } catch (e) { console.log(`Smarkets NFL: ${e.message}`); return []; }
 }
+/** Cuota mínima en Betfair (comisión 5 % sobre la ganancia) para igualar la cuota mínima de Bet365. */
+export const minBetfair = (c) => (Math.ceil((1 + (c - 1) / 0.95) * 100) / 100).toFixed(2).replace('.', ',');
 export function lineaSmarkets(sm) {
   if (!sm?.length) return '';
-  return `💱 <b>Smarkets ahora</b> (exchange, comisión 2 % ya restada): ${sm.map((x) => `Menos de ${String(x.linea).replace('.', ',')} a <b>${x.neta.toFixed(2).replace('.', ',')}</b>`).join(' · ')}. Si supera lo que da Bet365, apuesta allí.\n`;
+  return `🟣 <b>Smarkets ahora</b> (exchange, precio real, comisión 2 % ya restada): ${sm.map((x) => `Menos de ${String(x.linea).replace('.', ',')} a <b>${x.neta.toFixed(2).replace('.', ',')}</b>`).join(' · ')}. Betfair suele ir parecido o algo mejor.\n`;
 }
 /** Cuándo se juega, sin dudas: día de la semana, fecha y hora de España, y cuánto falta. */
 export function cuando(inicio, ahora = Date.now()) {
@@ -89,10 +91,12 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n` +
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
-    `🎯 <b>MENOS de ${linea} puntos</b> · cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b> · importe <b>${eur(p.importe)}</b>\n` +
+    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
-    lineaSmarkets(p.smarkets) +
-    `👉 Bet365 → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> (o una línea más alta). Si Betfair paga más, mejor allí.\n` +
+    `<b>DÓNDE APOSTAR</b> (busca la línea igual o más alta):\n` +
+    `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
+    `🟢 <b>Bet365</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>.\n` +
+    lineaSmarkets(p.smarkets) + '\n' +
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
     `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
     `🔎 Prueba a ciegas 2021-26: 60 % de acierto, +13 % a cuota 1,87.`;
