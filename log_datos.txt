@@ -150,3 +150,18 @@ tiempo: 300/1128 sedes, 46086 partidos
 tiempo: 350/1128 sedes, 56670 partidos
 tiempo: 400/1128 sedes, 62891 partidos
 tiempo: 450/1128 sedes, 71558 partidos
+fallo https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,WS10M,PRECTOTCORR&community=RE&time-standard=UTC&latitude=51.0&longitud HTTP Error 429: Too Many Requests
+tiempo: 500/1128 sedes, 78023 partidos
+tiempo: 550/1128 sedes, 84162 partidos
+tiempo: 600/1128 sedes, 91255 partidos
+tiempo: 650/1128 sedes, 97010 partidos
+tiempo: 700/1128 sedes, 103752 partidos
+tiempo: 750/1128 sedes, 109378 partidos
+tiempo: 800/1128 sedes, 114354 partidos
+tiempo: 850/1128 sedes, 118983 partidos
+tiempo: 900/1128 sedes, 125555 partidos
+tiempo: 950/1128 sedes, 134375 partidos
+tiempo: 1000/1128 sedes, 141795 partidos
+tiempo: 1050/1128 sedes, 147231 partidos
+tiempo: 1100/1128 sedes, 152209 partidos
+partidos con tiempo: 156903 {'europa': 100626, 'nueva': 56277} · fuente {'meteostat': 152270, 'power': 4633}
