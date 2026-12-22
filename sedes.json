@@ -37,6 +37,7 @@
   "ciudad": "Turkey",
   "pais": "TUR",
   "capacidad": 14234,
+  "intentos": 1,
   "lat": 41.0328,
   "lon": 28.9723,
   "fuente": "smarkets+wikipedia",
@@ -47,6 +48,10 @@
   "ciudad": null,
   "pais": "IND",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 15.2892,
+  "lon": 73.9622,
+  "fuente": "wiki-equipo:Jawaharlal Nehru Stadium (Margao)",
   "cubierta": false
  },
  "||EGY": {
@@ -54,6 +59,10 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
+  "intentos": 3,
+  "lat": 35.2258,
+  "lon": -80.8528,
+  "fuente": "wiki-equipo:Bank of America Stadium",
   "cubierta": false
  },
  "Asyut University Stadium|World|EGY": {
@@ -61,6 +70,7 @@
   "ciudad": "World",
   "pais": "EGY",
   "capacidad": 25000,
+  "intentos": 2,
   "cubierta": false
  },
  "||AZE": {
@@ -68,6 +78,10 @@
   "ciudad": null,
   "pais": "AZE",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 40.6013,
+  "lon": 49.6747,
+  "fuente": "wiki-equipo:Sumgayit City Stadium",
   "cubierta": false
  },
  "||TUR": {
@@ -75,6 +89,10 @@
   "ciudad": null,
   "pais": "TUR",
   "capacidad": null,
+  "intentos": 3,
+  "lat": 40.3381,
+  "lon": 27.9847,
+  "fuente": "wiki-equipo:Bandırma 17 September Stadium",
   "cubierta": false
  },
  "Başakşehir Fatih Terim Stadium|Turkey|TUR": {
@@ -82,9 +100,10 @@
   "ciudad": "Turkey",
   "pais": "TUR",
   "capacidad": 17801,
+  "intentos": 1,
   "lat": 41.1229,
   "lon": 28.8086,
-  "fuente": "smarkets+wikipedia",
+  "fuente": "smarkets",
   "cubierta": false
  },
  "Ülker Stadium|Turkey|TUR": {
@@ -92,6 +111,7 @@
   "ciudad": "Turkey",
   "pais": "TUR",
   "capacidad": 50000,
+  "intentos": 1,
   "lat": 40.9878,
   "lon": 29.0367,
   "fuente": "smarkets+wikipedia",
@@ -102,6 +122,7 @@
   "ciudad": "Portugal",
   "pais": "PRT",
   "capacidad": null,
+  "intentos": 1,
   "lat": 41.0672,
   "lon": -8.5449,
   "fuente": "smarkets",
@@ -112,6 +133,7 @@
   "ciudad": "World",
   "pais": "EGY",
   "capacidad": 29000,
+  "intentos": 2,
   "cubierta": false
  },
  "Estádio Municipal de Braga|Portugal|PRT": {
@@ -119,6 +141,7 @@
   "ciudad": "Portugal",
   "pais": "PRT",
   "capacidad": 30286,
+  "intentos": 1,
   "lat": 41.5625,
   "lon": -8.4299,
   "fuente": "smarkets+wikipedia",
@@ -129,6 +152,7 @@
   "ciudad": "England",
   "pais": "GB-ENG",
   "capacidad": 10226,
+  "intentos": 1,
   "lat": 51.8842,
   "lon": -0.4317,
   "fuente": "smarkets+wikipedia",
@@ -139,6 +163,7 @@
   "ciudad": "England",
   "pais": "GB-ENG",
   "capacidad": 19588,
+  "intentos": 1,
   "lat": 52.9426,
   "lon": -1.1372,
   "fuente": "smarkets+wikipedia",
@@ -149,6 +174,7 @@
   "ciudad": "England",
   "pais": "GB-ENG",
   "capacidad": 5103,
+  "intentos": 1,
   "lat": 51.6026,
   "lon": -0.2918,
   "fuente": "wikipedia:The Hive Stadium",
@@ -159,6 +185,7 @@
   "ciudad": "England",
   "pais": "GB-ENG",
   "capacidad": 10000,
+  "intentos": 1,
   "lat": 51.6306,
   "lon": -0.8002,
   "fuente": "smarkets+wikipedia",
@@ -169,9 +196,10 @@
   "ciudad": "Algeria",
   "pais": "DZA",
   "capacidad": null,
-  "lat": 36.0667,
-  "lon": 4.7667,
-  "fuente": "wikipedia:20 August 1955 Stadium (Bordj Bou Arréridj)",
+  "intentos": 1,
+  "lat": 36.7455,
+  "lon": 3.0763,
+  "fuente": "smarkets",
   "discrepancia_km": 169,
   "cubierta": false
  },
@@ -180,6 +208,7 @@
   "ciudad": "England",
   "pais": "GB-ENG",
   "capacidad": 10000,
+  "intentos": 1,
   "lat": 53.1381,
   "lon": -1.2008,
   "fuente": "smarkets",
@@ -190,6 +219,7 @@
   "ciudad": "Italy",
   "pais": "ITA",
   "capacidad": 80018,
+  "intentos": 1,
   "lat": 45.4781,
   "lon": 9.124,
   "fuente": "smarkets",
@@ -200,6 +230,7 @@
   "ciudad": "Portugal",
   "pais": "PRT",
   "capacidad": 50095,
+  "intentos": 1,
   "lat": 38.7612,
   "lon": -9.1608,
   "fuente": "smarkets+wikipedia",
@@ -210,6 +241,7 @@
   "ciudad": "Japan",
   "pais": "JPN",
   "capacidad": 50000,
+  "intentos": 2,
   "cubierta": false
  },
  "||JPN": {
@@ -217,6 +249,10 @@
   "ciudad": null,
   "pais": "JPN",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 35.5925,
+  "lon": 139.4389,
+  "fuente": "wiki-equipo:Machida GION Stadium",
   "cubierta": false
  },
  "Nihondaira Sports Stadium|Japan|JPN": {
@@ -224,6 +260,10 @@
   "ciudad": "Japan",
   "pais": "JPN",
   "capacidad": 20339,
+  "intentos": 1,
+  "lat": 34.7433,
+  "lon": 137.9706,
+  "fuente": "wiki-equipo:Shizuoka Stadium",
   "cubierta": false
  },
  "Mitsuzawa Stadium|Japan|JPN": {
@@ -231,6 +271,7 @@
   "ciudad": "Japan",
   "pais": "JPN",
   "capacidad": 15046,
+  "intentos": 1,
   "lat": 35.4692,
   "lon": 139.6037,
   "fuente": "wikipedia:NHK Spring Mitsuzawa Football Stadium",
@@ -241,6 +282,7 @@
   "ciudad": "Turkey",
   "pais": "TUR",
   "capacidad": 16850,
+  "intentos": 1,
   "lat": 39.7286,
   "lon": 36.9842,
   "fuente": "smarkets+wikipedia",
@@ -251,6 +293,7 @@
   "ciudad": "Greece",
   "pais": "GRC",
   "capacidad": 23220,
+  "intentos": 1,
   "lat": 40.5998,
   "lon": 22.9696,
   "fuente": "smarkets+wikipedia",
@@ -261,6 +304,7 @@
   "ciudad": "Greece",
   "pais": "GRC",
   "capacidad": 9088,
+  "intentos": 1,
   "lat": 35.3381,
   "lon": 25.1147,
   "fuente": "wikipedia:Theodoros Vardinogiannis Stadium",
@@ -271,6 +315,7 @@
   "ciudad": null,
   "pais": "GRC",
   "capacidad": null,
+  "intentos": 2,
   "cubierta": false
  },
  "Stade Jaber Al-Ahmad|Kuwait|SAU": {
@@ -278,6 +323,10 @@
   "ciudad": "Kuwait",
   "pais": "SAU",
   "capacidad": null,
+  "intentos": 1,
+  "lat": 21.4466,
+  "lon": 39.2517,
+  "fuente": "wiki-equipo:Prince Abdullah Al-Faisal Sports City Stadium",
   "cubierta": false
  },
  "Toumba Stadium|Greece|GRC": {
@@ -285,6 +334,7 @@
   "ciudad": "Greece",
   "pais": "GRC",
   "capacidad": 28701,
+  "intentos": 1,
   "lat": 40.6143,
   "lon": 22.9716,
   "fuente": "smarkets+wikipedia",
@@ -295,6 +345,7 @@
   "ciudad": "Greece",
   "pais": "GRC",
   "capacidad": 33334,
+  "intentos": 1,
   "lat": 37.9467,
   "lon": 23.6644,
   "fuente": "smarkets",
@@ -305,6 +356,7 @@
   "ciudad": "Portugal",
   "pais": "PRT",
   "capacidad": 9544,
+  "intentos": 1,
   "lat": 37.1357,
   "lon": -8.5398,
   "fuente": "smarkets+wikipedia",
@@ -315,6 +367,7 @@
   "ciudad": "World",
   "pais": "EGY",
   "capacidad": 74100,
+  "intentos": 1,
   "lat": 30.0692,
   "lon": 31.3122,
   "fuente": "wikipedia:Cairo International Stadium",
@@ -325,6 +378,10 @@
   "ciudad": "World",
   "pais": null,
   "capacidad": 6488,
+  "intentos": 1,
+  "lat": 56.5522,
+  "lon": -2.5914,
+  "fuente": "wiki-equipo:Gayfield Park",
   "cubierta": false
  },
  "Somerset Park|Scotland|": {
@@ -332,6 +389,7 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": 10185,
+  "intentos": 1,
   "lat": 55.4694,
   "lon": -4.62,
   "fuente": "wikipedia:Somerset Park",
@@ -342,6 +400,7 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": 3142,
+  "intentos": 1,
   "lat": 56.1167,
   "lon": -3.7786,
   "fuente": "wikipedia:Recreation Park, Alloa",
@@ -352,6 +411,10 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": 6700,
+  "intentos": 1,
+  "lat": 57.5958,
+  "lon": -4.4189,
+  "fuente": "wiki-equipo:Victoria Park, Dingwall",
   "cubierta": false
  },
  "Borough Briggs|World|": {
@@ -359,9 +422,10 @@
   "ciudad": "World",
   "pais": null,
   "capacidad": 3927,
-  "lat": 51.45,
-  "lon": 0.05,
-  "fuente": "wikipedia:Royal Borough of Greenwich",
+  "intentos": 1,
+  "lat": 26.4819,
+  "lon": 80.3478,
+  "fuente": "wiki-equipo:Green Park Stadium",
   "cubierta": false
  },
  "Stair Park|Scotland|": {
@@ -369,6 +433,7 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": 5600,
+  "intentos": 1,
   "lat": 54.9022,
   "lon": -5.0125,
   "fuente": "wikipedia:Stair Park",
@@ -379,6 +444,7 @@
   "ciudad": "Portugal",
   "pais": "PRT",
   "capacidad": 5000,
+  "intentos": 1,
   "lat": 40.512,
   "lon": -8.0828,
   "fuente": "smarkets+wikipedia",
@@ -389,9 +455,10 @@
   "ciudad": "Bayamon",
   "pais": "PRI",
   "capacidad": 24000,
+  "intentos": 1,
   "lat": 18.3932,
   "lon": -66.1508,
-  "fuente": "smarkets+wikipedia",
+  "fuente": "smarkets",
   "cubierta": false
  },
  "Acrisure Bounce House|Orlando, FL|USA": {
@@ -399,6 +466,7 @@
   "ciudad": "Orlando, FL",
   "pais": "USA",
   "capacidad": 44206,
+  "intentos": 1,
   "lat": 28.6082,
   "lon": -81.1926,
   "fuente": "smarkets",
@@ -409,6 +477,7 @@
   "ciudad": "Shreveport",
   "pais": "USA",
   "capacidad": 49565,
+  "intentos": 1,
   "lat": 32.4757,
   "lon": -93.7919,
   "fuente": "smarkets+wikipedia",
@@ -419,9 +488,10 @@
   "ciudad": "New Orleans",
   "pais": "USA",
   "capacidad": 76468,
+  "intentos": 1,
   "lat": 29.9511,
   "lon": -90.0812,
-  "fuente": "smarkets+wikipedia",
+  "fuente": "smarkets",
   "cubierta": true
  },
  "Amon G. Carter Stadium|Fort Worth, TX|USA": {
@@ -429,6 +499,7 @@
   "ciudad": "Fort Worth, TX",
   "pais": "USA",
   "capacidad": 45000,
+  "intentos": 1,
   "lat": 32.7097,
   "lon": -97.3681,
   "fuente": "smarkets",
@@ -439,6 +510,7 @@
   "ciudad": "San Diego, CA",
   "pais": "USA",
   "capacidad": 35000,
+  "intentos": 1,
   "lat": 32.7841,
   "lon": -117.1224,
   "fuente": "smarkets",
@@ -449,11 +521,13 @@
   "ciudad": "Frisco, TX",
   "pais": "USA",
   "capacidad": 12000,
+  "intentos": 1,
   "lat": 33.1105,
   "lon": -96.8281,
   "fuente": "wikipedia:Ford Center at The Star",
+  "smarkets_mal": true,
   "discrepancia_km": 12514,
-  "cubierta": false
+  "cubierta": true
  },
  "Loughborough University - Court 07|Loughborough|ENG": {
   "nombre": "Loughborough University - Court 07",
@@ -480,6 +554,7 @@
   "ciudad": "Loughborough",
   "pais": "ENG",
   "capacidad": null,
+  "intentos": 1,
   "lat": 52.7667,
   "lon": -1.2,
   "fuente": "geocoding:Loughborough",
@@ -2486,5 +2561,38 @@
   "lon": 121.5359,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Caernarfon Town": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "lat": 53.1347,
+  "lon": -4.2675,
+  "fuente": "wiki-equipo:The Oval, Caernarfon",
+  "cubierta": false
+ },
+ "Alanya Oba Stadium|Turkey|TUR": {
+  "nombre": "Alanya Oba Stadium",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 15000,
+  "intentos": 1,
+  "lat": 36.5626,
+  "lon": 32.0792,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Ali Sami Yen Spor Kompleksi|Turkey|TUR": {
+  "nombre": "Ali Sami Yen Spor Kompleksi",
+  "ciudad": "Turkey",
+  "pais": "TUR",
+  "capacidad": 52652,
+  "intentos": 1,
+  "lat": 41.1029,
+  "lon": 28.9904,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }

@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T11:51:33Z",
+ "t": "2026-12-22T12:01:19Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -14,7 +14,7 @@
    "ice_hockey_match": 26
   },
   "2026-12-23": {
-   "football_match": 27,
+   "football_match": 29,
    "american_football_match": 3,
    "basketball_match": 83,
    "ice_hockey_match": 26
@@ -27,12 +27,12 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 24,
-  "2026-12-23": 15,
+  "2026-12-23": 17,
   "2026-12-24": 2
  },
  "con_precio_por_dia": {
   "2026-12-22": 132,
-  "2026-12-23": 132,
+  "2026-12-23": 134,
   "2026-12-24": 4
  },
  "eventos_con_resultado": 0,
@@ -392,8 +392,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 6,
-   "pendientes": 6,
+   "senales": 8,
+   "pendientes": 8,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
