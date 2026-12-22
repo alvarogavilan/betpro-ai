@@ -1,0 +1,57 @@
+name: Tenis a fondo — datos (Polymarket ITF y previo, Kalshi con libro por minuto)
+# Solo datos para scripts/comite/tenis_fondo → release «tenis-fondo». No envía nada ni toca picks.
+on:
+  workflow_dispatch:
+    inputs:
+      modos:
+        description: 'itf pre kalshi_lista kalshi'
+        default: 'itf pre kalshi'
+  push:
+    branches: [claude/tenis-fondo]
+    paths: ['scripts/comite/tenis_fondo/pedido.txt']
+permissions:
+  contents: write
+env:
+  REL: tenis-fondo
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      modos: ${{ steps.p.outputs.modos }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/tenis_fondo }
+      - id: p
+        env: { M: '${{ inputs.modos }}' }
+        run: |
+          [ -n "$M" ] || M=$(cat scripts/comite/tenis_fondo/pedido.txt)
+          echo "modos=$(echo $M | tr ' ' '\n' | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+          gh release view "$REL" -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$REL" -R "${{ github.repository }}" -t "Tenis a fondo" -n "Datos del estudio tenis_fondo" --latest=false
+  datos:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: ${{ fromJson(needs.plan.outputs.modos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: 'scripts/comite' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Descargar
+        env: { MODO: '${{ matrix.modo }}' }
+        run: |
+          mkdir -p d; D=scripts/comite/tenis_fondo
+          case "$MODO" in
+            itf|pre) MINUTOS=310 python3 $D/descarga_poly.py $MODO d/poly_$MODO.jsonl.gz 2>&1 | tee d/log_$MODO.txt ;;
+            kalshi_lista) python3 $D/descarga_kalshi.py d lista 2>&1 | tee d/log_$MODO.txt ;;
+            kalshi) MINUTOS=320 python3 $D/descarga_kalshi.py d todo 2>&1 | tee d/log_$MODO.txt ;;
+          esac
+          ls -la d
+      - name: Subir
+        if: always()
+        run: for f in d/*; do [ -s "$f" ] && gh release upload "$REL" "$f" -R "${{ github.repository }}" --clobber || true; done
