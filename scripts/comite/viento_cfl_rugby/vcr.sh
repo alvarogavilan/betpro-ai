@@ -6,6 +6,7 @@ case "$ORD" in
   sondeo)   python3 -I "$D/sondeo.py" "$OUT/sondeo" ;;
   sondeo2)  python3 -I "$D/sondeo2.py" "$OUT/sondeo2" ;;
   sondeo3)  python3 -I "$D/sondeo3.py" "$OUT/sondeo3" ;;
+  sondeo4)  python3 -I "$D/sondeo4.py" "$OUT/sondeo4" ;;
   descarga) python3 -I "$D/descarga.py" "$OUT" "$EXTRA" ;;
   mercado)  python3 -I "$D/mercado.py" "$OUT" ;;
   analisis) python3 -I "$D/analisis.py" "$OUT" "$EXTRA" | tee "$OUT/salida_analisis.txt" ;;
