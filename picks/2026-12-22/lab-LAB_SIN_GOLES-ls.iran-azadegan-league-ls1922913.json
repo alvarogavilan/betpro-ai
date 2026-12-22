@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.iran-azadegan-league-ls1922913",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T12:12:42.882Z",
+ "inicio": "2026-12-22T12:12:42.882Z",
+ "partido": "Mes Kerman – Pars Jonoubi Jam Bushehr",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 81)",
+ "cuota": 1.62,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-azadegan-league",
+  "evento": "ls1922913",
+  "dia": "2026-12-22",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
