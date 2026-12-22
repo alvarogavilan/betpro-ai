@@ -5,6 +5,8 @@ Fases por fecha (hora del Este del partido):
   · DINERO  (ganador del partido en Polymarket, operaciones reales desde oct-2024): ENTRENO < 2026-01-01 ≤ ELEGIR < 2026-04-01 ≤ CIEGO.
   · MERCADO (todo lo que solo existe desde oct-2025: hándicap, total, partes, equipo y jugador en Polymarket y Kalshi):
             ENTRENO < 2026-03-01 ≤ ELEGIR < 2026-07-01 ≤ CIEGO (= temporada 2026-27 hasta el 21/12/2026).
+  · CUARTOS (añadido el 22/12 al ver que cuartos y mitades por equipo solo existen desde oct-2026, antes de mirar ningún resultado suyo):
+            50/25/25 % de la temporada 2026-27: ENTRENO < 2026-11-20 ≤ ELEGIR < 2026-12-07 ≤ CIEGO. Poca potencia: solo detecta ventajas enormes.
 Umbrales y elección de variantes: solo con ENTRENO+ELEGIR (z > 1 en las dos y ROI > 0). El CIEGO se mira una vez, solo para las que pasan.
 APRUEBA: CIEGO con ROI > 0, z > 1,65 (error agrupado por PARTIDO), n ≥ 80 y además p < 0,05/K, con K = nº de variantes de ese bloque que llegan al ciego.
 Precio: el que se podía coger DESPUÉS de la señal. Kalshi: ask de la vela (1 min) + comisión 0,07·p(1−p) (redondeo aparte). Polymarket: primera
@@ -25,7 +27,7 @@ Familias pre-registradas (lo NO probado antes en el repositorio):
 import math
 import numpy as np, pandas as pd
 
-CORTES = {'dinero': ('2026-01-01', '2026-04-01'), 'mercado': ('2026-03-01', '2026-07-01')}
+CORTES = {'dinero': ('2026-01-01', '2026-04-01'), 'mercado': ('2026-03-01', '2026-07-01'), 'cuartos': ('2026-11-20', '2026-12-07')}
 AZAR_PASA, Z_CIEGO = 0.159 ** 2, 1.645
 
 
