@@ -873,3 +873,47 @@ Esta sección se actualiza sola una vez por semana cuando alguna hipótesis lleg
 <!-- laboratorio-futuro:inicio -->
 En marcha desde el 22/12/2026; todavía sin n suficiente.
 <!-- laboratorio-futuro:fin -->
+## Barrido del registro mundial: todo lo que quedaba «no probado» o «parcial» + ideas nuevas en EE. UU. (22/12/2026, scripts/comite/barrido_registro/)
+Datos nuevos (workflow `barrido-registro.yml`, rama `barrido-registro-datos`): calidad del aire horaria de Open-Meteo (CAMS:
+PM2,5, CO, ozono) en 45 estadios MLB ago-2022 → nov-2026; calendario NHL 2010-27 con hora de inicio (api-web, 23.474 partidos) y
+goles de 21.057 partidos (situación de porteros y «empty-net»). El resto, con lo que ya había: SBR (NBA, NHL con puck line, MLB,
+NCAAB, NFL 2.ª mitad), nflverse, ERA5 por hora del partido (nfl-viento-plus-datos), StatsAPI + ESPN/Bet365 (mlb-fisico-datos), ESPN
+NCAAB con sede, Kalshi golf (cara a cara de 18 hoyos) y operaciones reales de Kalshi/Polymarket NHL. Protocolo de siempre: fases por
+fecha 50/25/25, umbrales solo con ENTRENO+ELEGIR, aprueba si CIEGO ROI > 0, z > 1,65 (n ≥ 80) al precio real con margen o comisión.
+
+| Prueba | Registro | Familias / variantes | Pasan ENTRENO+ELEGIR | Aprueban | Lo mejor a ciegas |
+|---|---|---|---|---|---|
+| Meta-regla: ¿va la línea de total por detrás del nivel goleador de la liga? (deriva de los últimos K partidos; sigue / contra) en NBA, NHL, MLB, NCAAB, NFL | #30, #32, #33, #43 | 10 / 90 | 0 | 0 | correlación señal–resultado ≤ 0,016 en las 5 ligas; «sigue» pierde −2 a −7 % |
+| MLB 2023 (reloj, sin shift) y NFL 2024-26 (patada nueva): primeras semanas (descriptivo) | #30, #32 | — | — | — | MLB mar-abr 2023: Más 47,6 %, −8,7 %; NFL sem. 1-4 de 2024: Más 46,9 %. El mercado no fue por detrás |
+| MLB contaminación (PM2,5, CO, ozono) a la hora del partido, estadios abiertos, cierre ESPN con cuota real 2022-26 (8.795 partidos) | #6 | 6 / 18 | 0 | 0 | CO ≥ p80 → Menos: ELEGIR +4,6 %, CIEGO +6,9 % (n 165, z 0,9) pero ENTRENO −1,8 %; «Más» con CO alto pierde en las 3 fases (−6/−14/−16 %) |
+| NHL entrenadores que retiran antes al portero (tasa previa de goles con un portero fuera) → Más / favorito −1,5 / Menos | #35 | 3 / 9 | 0 | 0 | la tasa sí predice esos goles (r 0,07) pero no el total (r 0,01); favorito −1,5 −1 a −2 % a ciegas |
+| NHL movimiento de la línea dentro del día (−6 h → −90 min), Kalshi + Polymarket 2024-27 (3.820 partidos) | #65 (llevada a la NHL) | 2 / 8 | 0 | 0 | «contra» |Δ| ≥ 2 c: +20,7 % (n 42); «sigue» pierde en todo (−12 % a ciegas) |
+| Golf: ¿pesa demasiado el mercado la ronda anterior? Cara a cara de 18 hoyos de Kalshi R2-R4 2026 (926 con precio) | #54 | 4 / 16 | 0 | 0 | comprar al que viene peor que su nivel (≥1 golpe): +18,1 % (n 53, z 1,63) sin pasar ENTRENO/ELEGIR |
+| NCAAB en estadio de la NFL (Final Four, regionales, torneos) y en el JMA/Carrier Dome de Syracuse → Menos | #12 | 3 / 6 | 0 | 0 | estadio NFL: total − línea −0,10 pts (n 131); Syracuse −0,58 (n 318). Sin efecto |
+| **Nueva** NFL 2.ª mitad cuando el viento SUBE durante el partido (ERA5 horas 2-3 − horas 0-1) → Menos (línea SBR del descanso 2007-21) | — | 4 / 16 | 0 | 0 | Δ ≥ 3 mph: CIEGO +23,8 % (n 37, z 1,57), ENTRENO −0,4 %. Δ ≥ 5 mph: 9 de 10 Menos (−6,9 pts) en 15 años → <1 apuesta por temporada |
+| **Nueva** NHL visitante del Oeste (≥2-3 husos) en partido temprano (≤13:30-15:00 local) → local / Menos | — | 2 / 8 | 0 | 0 | n 111-175 en 13 años; local gana 52,6 % con implícita 57,0 % (al revés de la idea) |
+| **Nueva** MLB doble jornada (2.º partido: bullpens gastados) → Más / Menos | — | 2 / 7 | 0 | 0 | 2.º partido → Más: CIEGO +13,6 % (n 80, z 1,29), ENTRENO +1,9 %, ELEGIR +0,8 % |
+| **Nueva** NHL y NBA vuelta de parón largo (los dos equipos ≥4/5/7 días) → Menos («óxido») / Más | — | 4 / 12 | 0 | 0 | el «óxido» no existe: con ≥5 días NBA +2,1 pts y NHL +0,4 goles sobre la línea, sin pasar fases |
+| **Total** | | **40 / 190** | **0** (azar ≈ 1,5) | **0** (azar ≈ 0,08) | |
+
+- **Trampa de método nueva (como el volumen en Polymarket):** la 1.ª pasada de la NHL dio una «aprobada» (entrenadores agresivos →
+  favorito −1,5, ciego +7,1 %, z 2,07) con el favorito −1,5 dando **+5,3 % de base**. Era falsa: se cruzaba SBR con la NHL por fecha y
+  marcador descartando marcadores repetidos el mismo día, y esos son sobre todo victorias por 1 gol (3-2, 2-1), justo las que hacen
+  perder el −1,5. Cruzando por fecha y equipos la base vuelve a −4,1 % y no pasa nada. **Nunca cruzar por marcador quitando
+  duplicados cuando la apuesta depende del marcador.**
+- Ya probado antes y que no constaba en este fichero: NCAAF lluvia ≥0,5/1 mm, frío ≤5/0 °C y calor ≥30/33 °C → Menos (run 48241140357
+  del 9/12): ninguna pasa ENTRENO+ELEGIR; nieve/césped helado en NCAAF: muy pocos partidos (y en la NFL la nieve ya dio «no» dos veces).
+
+**Estado del registro mundial tras el barrido** (72 entradas): todas las «no probadas» y «parciales» con datos gratis y precio real ya
+están resueltas. Quedan sin probar solo por falta de precio o de datos permitidos: #10 esquí alpino (dorsal + nieve blanda: sin cuotas),
+#13 críquet con nubes (sin líneas de carreras), #14 F1 con lluvia (Polymarket sin carreras de F1), #44 victorias de temporada (solo
+una temporada en Kalshi/Polymarket: 30 equipos, sin examen posible), #46 popularidad en Wikipedia en la WTA (prioridad C, la
+réplica de 2023 la desmonta y solo hay cuotas de tenis 2025-26), #58 «momentum» en fútbol en directo (no hay tiros por minuto gratis).
+#7 (contaminación en fútbol) y #31 (tiempo añadido) son de fútbol: se dejan al agente del tiempo en fútbol. #25, #53, #55, #59, #66-#69
+son contexto o no aplicables a Bet365; #61 quedó cubierta por las 451 celdas de Polymarket (17/12) y #62 sigue en «vigila».
+
+**Veredicto: 0 de 190 variantes aprueban (por azar se esperaban ~0,1). No hay ninguna regla nueva «igual o mejor que el viento NFL».**
+No se monta registro en papel (nada aprueba) y la regla de dinero sigue siendo solo «NFL, viento previsto ≥10 mph al aire libre →
+Menos del total» (Bet365: Fútbol americano → Total de puntos → Menos), ~60 apuestas por temporada (≈12 al mes de septiembre a enero).
+Scripts: `datos.py`, `deriva_liga.py`, `mlb_aire.py`, `nhl_barrido.py`, `nhl_intradia.py`, `golf_forma.py`, `ncaab_estadios.py`,
+`nfl_viento_sube.py`, `estructural_rapido.py`; salidas `salida_*.txt`.
