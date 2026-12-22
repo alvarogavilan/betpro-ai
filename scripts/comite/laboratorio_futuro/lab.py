@@ -793,4 +793,17 @@ if __name__ == '__main__':
     if orden in ('vuelta', 'una', 'bucle'): vuelta(D)
     elif orden == 'prueba': vuelta(D, prueba=True)
     elif orden == 'informe': informe(D)
+    elif orden == 'prueba_liquidar':   # comprueba la liquidación y el marcador con partidos ya jugados (no toca los datos)
+        import tempfile
+        T = ahora(); E = {}
+        for tipo in ('football_match', 'american_football_match', 'ice_hockey_match', 'tennis_match'):
+            j = SMK.get(f'{SM}/events/?state=settled&type={tipo}&start_datetime_min={iso(T - dt.timedelta(hours=40))}&start_datetime_max={iso(T - dt.timedelta(hours=4))}&limit=50') or {}
+            for e in [x for x in j.get('events', []) if ' vs ' in x['name'] or ' at ' in x['name']][:6]:
+                E[str(e['id'])] = {'nombre': e['name'], 'dep': e['type'], 'inicio': e['start_datetime'], 'tramos': ['T1']}
+        md = mercados_de(list(E))
+        for k in E: E[k]['mk'] = md.get(k, {'p': [], 'm': []})
+        tmp = tempfile.mkdtemp(); liquidar(tmp, E, T)
+        for f in os.listdir(os.path.join(tmp, 'resultados')):
+            for x in leer_jsonl(os.path.join(tmp, 'resultados', f)):
+                print(x['dep'], x['nombre'], '| marcador', x.get('marcador_smarkets'), '| ESPN', x.get('espn'), '| liquidadas', len(x['res']), collections.Counter(x['res'].values()))
     else: sys.exit('orden desconocida')
