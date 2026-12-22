@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ind.1-401925379",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-22T12:00:17.851Z",
+ "inicio": "2026-12-22T12:00:17.851Z",
+ "partido": "Bengaluru FC – Punjab FC",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ind.1",
+  "evento": "401925379",
+  "dia": "2026-12-22",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
