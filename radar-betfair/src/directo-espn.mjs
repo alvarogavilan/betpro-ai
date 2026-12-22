@@ -124,6 +124,7 @@ export function textoAviso(p, b) {
   const bajo = sm && sm < qa;
   return (enPausa('P1T_2GOLES') ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b>. El vigilante ha visto que este método pierde con los resultados reales; se sigue midiendo y vuelve solo cuando mejore.\n' : '') +
     (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(sm)} y hace falta ≥ ${c2(qa)}. Por debajo de ${c2(qa)} la ventaja desaparece.\n` : '') +
+    `🔴 <b>EN DIRECTO AHORA</b> (${new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date())}) · entra en los próximos minutos o déjalo\n` +
     `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
     `Entra si paga <b>≥ ${c2(qm)}</b> · Importe <b>${eur(stakeDirecto(b))}</b> (ideal ≥ ${c2(q)})\n` +
