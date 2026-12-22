@@ -1,0 +1,38 @@
+12syQsRH2QnKrQZTQQ6G5zyVeTG2pAYvu 2014_LoL_esports_match_data_from_OraclesElixir.csv
+1qyckLuw0-hJM8XqFhlV9l1xAbr3H78T_ 2015_LoL_esports_match_data_from_OraclesElixir.csv
+1muyfpaIqk8_0BFkgLCWXDGNgWSXoPBwG 2016_LoL_esports_match_data_from_OraclesElixir.csv
+11fx3nNjSYB0X8vKxLAbYOrS2Bu6avm9A 2017_LoL_esports_match_data_from_OraclesElixir.csv
+1GsNetJQOMx0QJ6_FN8M1kwGvU_GPPcPZ 2018_LoL_esports_match_data_from_OraclesElixir.csv
+11eKtScnZcpfZcD3w3UrD7nnpfLHvj9_t 2019_LoL_esports_match_data_from_OraclesElixir.csv
+1dlSIczXShnv1vIfGNvBjgk-thMKA5j7d 2020_LoL_esports_match_data_from_OraclesElixir.csv
+1fzwTTz77hcnYjOnO9ONeoPrkWCoOSecA 2021_LoL_esports_match_data_from_OraclesElixir.csv
+1EHmptHyzY8owv0BAcNKtkQpMwfkURwRy 2022_LoL_esports_match_data_from_OraclesElixir.csv
+1XXk2LO0CsNADBB1LRGOV5rUpyZdEZ8s2 2023_LoL_esports_match_data_from_OraclesElixir.csv
+1IjIEhLc9n8eLKeY-yh_YigKVWbhgGBsN 2024_LoL_esports_match_data_from_OraclesElixir.csv
+1v6LRphp2kYciU4SXp0PCjEMuev1bDejc 2025_LoL_esports_match_data_from_OraclesElixir.csv
+1hnpbrUpBMS1TZI7IovfpKeZfWJH1Aptm 2026_LoL_esports_match_data_from_OraclesElixir.csv
+Traceback (most recent call last):
+  File "/home/runner/work/betpro-ai/betpro-ai/scripts/comite/mesa_esports/descarga.py", line 133, in <module>
+    dict(kalshi_sondeo=kalshi_sondeo, kalshi_ops=kalshi_ops, dota=dota, oe=oe, parches=parches)[ET]()
+  File "/home/runner/work/betpro-ai/betpro-ai/scripts/comite/mesa_esports/descarga.py", line 115, in oe
+    f = gdown.download(id=x.id, output=f'/tmp/{os.path.basename(x.path)}', quiet=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gdown/download.py", line 996, in download
+    res, url = _get_download_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gdown/download.py", line 526, in _get_download_response
+    raise FileURLRetrievalError(
+gdown.exceptions.FileURLRetrievalError: Failed to retrieve file url:
+
+	Too many users have viewed or downloaded this file recently. Please
+	try accessing the file again later. If the file you are trying to
+	access is particularly large or is shared with many people, it may
+	take up to 24 hours to be able to view or download the file. If you
+	still can't access a file after 24 hours, contact your domain
+	administrator.
+
+You may still be able to access the file from the browser:
+
+	https://drive.google.com/uc?id=1v6LRphp2kYciU4SXp0PCjEMuev1bDejc
+
+but Gdown can't. Please check connections and permissions.
