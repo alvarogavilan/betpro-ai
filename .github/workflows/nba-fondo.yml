@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Descargar
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p d; pip -q install pdfplumber
           cd scripts/comite/nba_fondo; read -r -a A <<< "$ORDEN"
@@ -45,6 +47,9 @@ jobs:
         run: |
           mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
           git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          R=${{ github.repository }}
+          gh release view nba-fondo -R $R >/dev/null 2>&1 || gh release create nba-fondo -R $R --prerelease --title "NBA a fondo: datos" --notes "Datos públicos de scripts/comite/nba_fondo" || true
+          for f in ../d/*.gz; do [ -e "$f" ] && for k in 1 2 3; do gh release upload nba-fondo "$f" -R $R --clobber && rm "$f" && break; sleep 10; done; done
           for i in 1 2 3 4 5 6; do
             rm -rf .git/index ./*; if git fetch -q --depth 1 origin nba-fondo-datos 2>/dev/null; then git checkout -q -f -B nba-fondo-datos FETCH_HEAD; else git checkout -q --orphan nba-fondo-datos 2>/dev/null || true; fi
             cp -r ../d/* . && git add -A && git commit -qm "datos nba fondo ${{ github.run_id }} ($TROZO)" && git push -q origin HEAD:nba-fondo-datos && echo subido && break; sleep $((RANDOM % 20 + 5))
