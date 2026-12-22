@@ -603,7 +603,7 @@ def directo(D):
     print(f'[{iso(T)}] directo: {len(filas)} partidos en juego al aire libre ({sum(1 for f in filas if f["tiempo_actual"])} con tiempo actual) · '
           f'cierre de carreras {len(fc)} · Smarkets {SMK.n} pet. {dict(SMK.http)} · {round(time.time() - t0)} s', flush=True)
 
-OUT = {'WINNER': 'g', 'WON': 'g', 'LOSER': 'p', 'LOST': 'p', 'VOID': 'n', 'HALF_WIN': 'mg', 'HALF_WON': 'mg', 'HALF_WINNER': 'mg', 'HALF_LOSE': 'mp', 'HALF_LOST': 'mp', 'HALF_LOSER': 'mp'}
+OUT = {'WINNER': 'g', 'WON': 'g', 'LOSER': 'p', 'LOST': 'p', 'VOID': 'n', 'VOIDED': 'n', 'HALF_WIN': 'mg', 'HALF_WON': 'mg', 'HALF_WINNER': 'mg', 'HALF_LOSE': 'mp', 'HALF_LOST': 'mp', 'HALF_LOSER': 'mp'}
 def liquidar(D, E, T):
     pend = [k for k, x in E.items() if 'mk' in x and not x.get('liquidado') and pt(x['inicio']) < T - dt.timedelta(hours=3)]
     if not pend: return
