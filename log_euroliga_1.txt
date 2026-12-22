@@ -1,0 +1,26 @@
+E 2015 250
+E 2016 259
+E 2017 260
+E 2018 260
+E 2019 306
+E 2020 328
+E 2021 327
+E 2022 328
+E 2023 331
+E 2024 330
+E 2025 402
+{"id": "13302d2b-97e6-4b96-ab6a-d422324fb6f0", "identifier": "E2025_406", "gameCode": 406, "season": {"name": "EuroLeague 2025-26", "code": "E2025", "alias": "2025-26", "competitionCode": "E", "year": 2025, "startDate": "2025-07-01T00:00:00"}, "group": {"id": "1c3f93b7-fd11-438e-9d5d-77a998c1a1e9", "order": 3, "name": "Group CHAMPIONSHIP GAME ", "rawName": "CHAMPIONSHIP GAME "}, "phaseType": {"code": "FF", "alias": "FINAL FOUR", "name": "Final Four", "isGroupPhase": false}, "round": 47, "roundAlias": "Round 47", "roundName": "Round 47", "played": true, "date": "2026-05-24T20:00:00", "confirmedDate": true, "confirmedHour": true, "localTimeZone": 3, "localDate": "2026-05-24T21:00:00", "utcDate": "2026-05-24T18:00:00Z", "local": {"club": {"code": "OLY", "name": "Olympiacos Piraeus", "abbreviatedName": "Olympiacos", "editorialName": "Olympiacos", "tvCode": "OLY", "isVirtual": false, "images": {"crest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png"}}, "score": 92, "standingsScore": 92, "partials": {"partials1": 19, "partials2": 27, "partials3": 15, "partials4": 31, "extraPeriods": {}}}, "road": {"club": {"code": "MAD", "name": "Real Madrid", "abbreviatedName": "Real", "editorialName": "Real", "tvCode": "RMB", "isVirtual": false, "images": {"crest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png"}}, "score": 85, "standingsScore": 85, "partials": {"partials1": 26, "partials2": 18, "partials3": 21, "partials4": 20, "extraPeriods": {}}}, "audience": 0, "audienceConfirmed": true, "socialFeed": "", "operationsCode": null, "referee1": {"code": "OJCZ", "name": "RADOVIC, SRETEN", "alias": "RADOVIC, S.", "country": {"code": "CRO", "name": "Croatia"}, "images": {"verticalSmall": "8864r3sdiwfigeb9"}, "active": true}, "referee2": {"code": "OJCL", "name": "LOTTERMOSER, ROBERT", "alias": "LOTTERMOSER, R.", "country": {"code": "GER", "name": "Germany"}, "images": {"verticalSmall": "8845rp7o4ifpg9kf"}, "active": true}, "referee3": {"code": "OJDF", "name": "LATISEVS, OLEGS", "alias": "LATISEVS, O.", "country": {"code": "LAT", "name": "Latvia"}, "images": {"verticalSmall": "8845j7vs5indngbw"}, "active": true}, "referee4": null, "venue": {"name": "TELEKOM CENTER ATHENS", "code": "AUM6", "capacity": 18500, "address": "37 Kifisias Avenue, 15123 Marousi", "images": {"medium": null}, "active": true, "notes": ""}, "isNeutralVenue": false, "gameStatus": "Confirmed", "winner": {"code": "OLY", "name": "Olympiacos Piraeus", "a
+E 2026 380
+U 2015 306
+U 2016 146
+U 2017 184
+U 2018 186
+U 2019 180
+U 2020 185
+U 2021 195
+U 2022 195
+U 2023 195
+U 2024 196
+U 2025 195
+U 2026 224
+errores {} 0.1 min

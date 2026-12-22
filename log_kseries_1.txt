@@ -1,0 +1,471 @@
+series deportivas 4487
+elegidas 468
+{"serie": "KXA10REG", "titulo": "A10 Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 14, "convol": 14, "vol": 172832, "desde": ["2026-03-10"], "hasta": ["2026-03-10"]}
+{"serie": "KXAACREG", "titulo": "AAC Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 13, "convol": 13, "vol": 97456, "desde": ["2026-03-06"], "hasta": ["2026-03-06"]}
+{"serie": "KXABA", "titulo": "Adriatic ABA Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXABA2GAME", "titulo": "Europe Adriatic League 2 Game", "tags": ["Basketball"], "ev": 5, "n": 10, "hist": 0, "convol": 10, "vol": 6262, "desde": ["2026-11-17"], "hasta": ["2026-12-09"]}
+{"serie": "KXABAGAME", "titulo": "Adriatic ABA Game", "tags": ["Basketball"], "ev": 227, "n": 150, "hist": 330, "convol": 467, "vol": 10353045, "desde": ["2026-02-07"], "hasta": ["2026-12-21"]}
+{"serie": "KXABASPREAD", "titulo": "Adriatic ABA Spread", "tags": ["Basketball"], "ev": 108, "n": 864, "hist": 588, "convol": 1318, "vol": 562377, "desde": ["2026-09-27"], "hasta": ["2026-12-21"]}
+{"serie": "KXABATOTAL", "titulo": "Adriatic ABA Total", "tags": ["Basketball"], "ev": 108, "n": 792, "hist": 539, "convol": 1217, "vol": 452925, "desde": ["2026-09-27"], "hasta": ["2026-12-21"]}
+{"serie": "KXACBGAME", "titulo": "Spain Liga ACB Game", "tags": ["Basketball"], "ev": 276, "n": 162, "hist": 426, "convol": 588, "vol": 17640311, "desde": ["2026-02-07"], "hasta": ["2026-12-20"]}
+{"serie": "KXACBSPREAD", "titulo": "Spain Liga ACB Spread", "tags": ["Basketball"], "ev": 118, "n": 972, "hist": 660, "convol": 1533, "vol": 1054632, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXACBTOTAL", "titulo": "Spain Liga ACB Total", "tags": ["Basketball"], "ev": 118, "n": 891, "hist": 605, "convol": 1484, "vol": 1067943, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXACCREG", "titulo": "ACC Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 18, "convol": 18, "vol": 447485, "desde": ["2026-03-04"], "hasta": ["2026-03-04"]}
+{"serie": "KXAHL", "titulo": "AHL Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXAHLGAME", "titulo": "AHL Game", "tags": ["Hockey"], "ev": 1156, "n": 758, "hist": 1676, "convol": 2434, "vol": 7949020, "desde": ["2026-01-17"], "hasta": ["2026-12-22"]}
+{"serie": "KXARGLNBGAME", "titulo": "Liga Nacional de Basquetbol Game", "tags": ["Basketball"], "ev": 324, "n": 164, "hist": 508, "convol": 657, "vol": 2742457, "desde": ["2026-01-08"], "hasta": ["2026-12-22"]}
+{"serie": "KXAUTBSLGAME", "titulo": "Austria BSL Game", "tags": ["Basketball"], "ev": 68, "n": 88, "hist": 76, "convol": 164, "vol": 431195, "desde": ["2026-09-26"], "hasta": ["2026-12-13"]}
+{"serie": "KXBALGAME", "titulo": "Basketball Africa League Game", "tags": ["Basketball"], "ev": 38, "n": 0, "hist": 76, "convol": 76, "vol": 136917, "desde": ["2026-03-27"], "hasta": ["2026-05-31"]}
+{"serie": "KXBBALLTEAMUSA", "titulo": "Summer Olympics USA Men's Basketball Team", "tags": ["2028 Olympics"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXBBALLUSACOACH", "titulo": "Summer Olympics USA Men's Basketball Head Coach", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXBBINTLGAME", "titulo": "International Friendly Game", "tags": ["Basketball"], "ev": 11, "n": 0, "hist": 22, "convol": 21, "vol": 183973, "desde": ["2026-08-20"], "hasta": ["2026-08-24"]}
+{"serie": "KXBBL", "titulo": "Germany BBL Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXBBLGAME", "titulo": "Bundesliga Basketball Game", "tags": ["Basketball"], "ev": 276, "n": 128, "hist": 456, "convol": 584, "vol": 26449787, "desde": ["2026-02-07"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBLSPREAD", "titulo": "Germany BBL Spread", "tags": ["Basketball"], "ev": 105, "n": 768, "hist": 684, "convol": 1379, "vol": 942755, "desde": ["2026-09-18"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBLTOTAL", "titulo": "Germany BBL Total", "tags": ["Basketball"], "ev": 105, "n": 768, "hist": 684, "convol": 1426, "vol": 966928, "desde": ["2026-09-18"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBSERIEA2GAME", "titulo": "Italy Serie A2 Game", "tags": ["Basketball"], "ev": 160, "n": 222, "hist": 136, "convol": 353, "vol": 262596, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBSERIEAGAME", "titulo": "Italy Serie A Game", "tags": ["Basketball"], "ev": 203, "n": 128, "hist": 306, "convol": 434, "vol": 7940101, "desde": ["2026-02-07"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBSERIEASPREAD", "titulo": "Italy Serie A Spread", "tags": ["Basketball"], "ev": 96, "n": 768, "hist": 552, "convol": 1250, "vol": 389014, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBSERIEATOTAL", "titulo": "Italy Serie A Total", "tags": ["Basketball"], "ev": 96, "n": 704, "hist": 506, "convol": 1153, "vol": 427692, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXBBSERIEBGAME", "titulo": "Italy Serie B Basketball Game", "tags": ["Basketball"], "ev": 19, "n": 0, "hist": 38, "convol": 38, "vol": 373637, "desde": ["2026-05-28"], "hasta": ["2026-06-21"]}
+{"serie": "KXBBWSERIEAGAME", "titulo": "Italy Serie A (W) Game", "tags": ["Basketball"], "ev": 30, "n": 60, "hist": 0, "convol": 59, "vol": 55746, "desde": ["2026-11-21"], "hasta": ["2026-12-20"]}
+{"serie": "KXBCLGAME", "titulo": "BCL Americas Game", "tags": ["Basketball"], "ev": 1, "n": 2, "hist": 0, "convol": 2, "vol": 2244, "desde": ["2026-12-15"], "hasta": ["2026-12-15"]}
+{"serie": "KXBCLSPREAD", "titulo": "BCL Americas Spread", "tags": ["Basketball"], "ev": 1, "n": 12, "hist": 0, "convol": 1, "vol": 2, "desde": ["2026-12-15"], "hasta": ["2026-12-15"]}
+{"serie": "KXBCLTOTAL", "titulo": "BCL Americas Total", "tags": ["Basketball"], "ev": 1, "n": 9, "hist": 0, "convol": 9, "vol": 5866, "desde": ["2026-12-15"], "hasta": ["2026-12-15"]}
+{"serie": "KXBDS3PT", "titulo": "Bob Does Sports 3pt Shootout", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 74439, "desde": ["2026-05-28"], "hasta": ["2026-05-28"]}
+{"serie": "KXBDS3PTOU", "titulo": "Bob Does Sports Made 3-Pointers", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 6, "convol": 6, "vol": 124072, "desde": ["2026-05-28"], "hasta": ["2026-05-28"]}
+{"serie": "KXBDSFTCHALLENGE", "titulo": "Bob Does Sports Free Throw Challenge", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 37948, "desde": ["2026-07-01"], "hasta": ["2026-07-01"]}
+{"serie": "KXBIG10REG", "titulo": "Big Ten Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 18, "convol": 18, "vol": 1107599, "desde": ["2026-03-01"], "hasta": ["2026-03-01"]}
+{"serie": "KXBIG12REG", "titulo": "Big 12 Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 911198, "desde": ["2026-03-04"], "hasta": ["2026-03-04"]}
+{"serie": "KXBIG3", "titulo": "BIG3 Champion", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 2626, "desde": ["2026-08-22"], "hasta": ["2026-08-22"]}
+{"serie": "KXBIG3GAME", "titulo": "Big 3 Basketball Game", "tags": ["Basketball"], "ev": 35, "n": 0, "hist": 70, "convol": 70, "vol": 103823, "desde": ["2026-06-21"], "hasta": ["2026-08-22"]}
+{"serie": "KXBIGEASTREG", "titulo": "Big East Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 11, "convol": 11, "vol": 440595, "desde": ["2026-03-10"], "hasta": ["2026-03-10"]}
+{"serie": "KXBIHD1GAME", "titulo": "Bosnia Division I Game", "tags": ["Basketball"], "ev": 34, "n": 68, "hist": 0, "convol": 54, "vol": 298735, "desde": ["2026-11-14"], "hasta": ["2026-12-20"]}
+{"serie": "KXBILBASKETBALL", "titulo": "Ball is Life Basketball Game", "tags": ["Basketball"], "ev": 9, "n": 0, "hist": 18, "convol": 18, "vol": 71068, "desde": ["2026-05-24"], "hasta": ["2026-05-24"]}
+{"serie": "KXBILGAME", "titulo": "Ball is Life Basketball Game", "tags": ["Basketball"], "ev": 6, "n": 0, "hist": 12, "convol": 12, "vol": 656645, "desde": ["2026-07-11"], "hasta": ["2026-07-11"]}
+{"serie": "KXBLEAGUEONEGAME", "titulo": "Japan B.League One Game", "tags": ["Basketball"], "ev": 125, "n": 250, "hist": 0, "convol": 250, "vol": 1167628, "desde": ["2026-11-20"], "hasta": ["2026-12-20"]}
+{"serie": "KXBNBLGAME", "titulo": "Bulgaria NBL Game", "tags": ["Basketball"], "ev": 7, "n": 14, "hist": 0, "convol": 14, "vol": 14910, "desde": ["2026-12-17"], "hasta": ["2026-12-20"]}
+{"serie": "KXBNXTDGAME", "titulo": "BNXT Dutch League Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXBNXTGAME", "titulo": "BNXT League Game", "tags": ["Basketball"], "ev": 70, "n": 118, "hist": 48, "convol": 165, "vol": 471213, "desde": ["2026-10-14"], "hasta": ["2026-12-20"]}
+{"serie": "KXBSLGAME", "titulo": "Turkey BSL Game", "tags": ["Basketball"], "ev": 220, "n": 128, "hist": 338, "convol": 456, "vol": 16302503, "desde": ["2026-02-09"], "hasta": ["2026-12-20"]}
+{"serie": "KXBSLSPREAD", "titulo": "Turkey BSL Spread", "tags": ["Basketball"], "ev": 95, "n": 756, "hist": 540, "convol": 1222, "vol": 791516, "desde": ["2026-09-25"], "hasta": ["2026-12-20"]}
+{"serie": "KXBSLTOTAL", "titulo": "Turkey BSL Total", "tags": ["Basketball"], "ev": 95, "n": 693, "hist": 495, "convol": 1152, "vol": 1062249, "desde": ["2026-09-25"], "hasta": ["2026-12-20"]}
+{"serie": "KXBSNFGAME", "titulo": "Puerto Rico BSN (W) Game", "tags": ["Basketball"], "ev": 16, "n": 32, "hist": 0, "convol": 31, "vol": 19265, "desde": ["2026-11-18"], "hasta": ["2026-12-15"]}
+{"serie": "KXBSNGAME", "titulo": "Puerto Rico BSN Basketball Game", "tags": ["Basketball"], "ev": 129, "n": 0, "hist": 258, "convol": 257, "vol": 2702922, "desde": ["2026-05-22"], "hasta": ["2026-08-24"]}
+{"serie": "KXBSOUTOURNAMENT", "titulo": "Big South Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXCAATOURNAMENT", "titulo": "CAA Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXCANADACUP", "titulo": "Canada winning Stanley Cup", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXCBA", "titulo": "China CBA Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXCBAGAME", "titulo": "Chinese Basketball Association Game ", "tags": ["Basketball"], "ev": 640, "n": 264, "hist": 1096, "convol": 1360, "vol": 95373872, "desde": ["2025-12-12"], "hasta": ["2026-12-22"]}
+{"serie": "KXCBASPREAD", "titulo": "Chinese Basketball Association Spread ", "tags": ["Basketball"], "ev": 174, "n": 1584, "hist": 867, "convol": 1688, "vol": 1330109, "desde": ["2026-04-10"], "hasta": ["2026-12-22"]}
+{"serie": "KXCBATOTAL", "titulo": "Chinese Basketball Association Total ", "tags": ["Basketball"], "ev": 174, "n": 1452, "hist": 798, "convol": 1973, "vol": 1105747, "desde": ["2026-04-10"], "hasta": ["2026-12-22"]}
+{"serie": "KXCEBLGAME", "titulo": "Canadian Elite Basketball League Game", "tags": ["Basketball"], "ev": 19, "n": 0, "hist": 38, "convol": 38, "vol": 88748, "desde": ["2026-07-29"], "hasta": ["2026-08-15"]}
+{"serie": "KXCHSBLGAME", "titulo": "Switzerland SBL Game", "tags": ["Basketball"], "ev": 19, "n": 38, "hist": 0, "convol": 32, "vol": 177476, "desde": ["2026-11-21"], "hasta": ["2026-12-20"]}
+{"serie": "KXCONNSMYTHE", "titulo": "Conn Smythe trophy", "tags": ["Hockey"], "ev": 2, "n": 0, "hist": 43, "convol": 40, "vol": 1579344, "desde": ["2025-06-18"], "hasta": ["2026-06-15"]}
+{"serie": "KXCOPADELREY", "titulo": "Copa del Rey Winner", "tags": ["Soccer"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 247740, "desde": ["2026-03-08"], "hasta": ["2026-04-18"]}
+{"serie": "KXCOPADELREYADVANCE", "titulo": "Copa Del Rey To Advance", "tags": ["Soccer"], "ev": 121, "n": 180, "hist": 170, "convol": 318, "vol": 13923385, "desde": ["2025-12-16"], "hasta": ["2026-12-17"]}
+{"serie": "KXCOPADELREYGAME", "titulo": "Copa Del Rey Game", "tags": ["Soccer"], "ev": 169, "n": 345, "hist": 324, "convol": 643, "vol": 57139159, "desde": ["2025-12-16"], "hasta": ["2026-12-17"]}
+{"serie": "KXCOPADELREYSPREAD", "titulo": "Copa Del Rey Spread", "tags": ["Soccer"], "ev": 136, "n": 561, "hist": 363, "convol": 803, "vol": 6798485, "desde": ["2026-02-12"], "hasta": ["2026-12-17"]}
+{"serie": "KXCOPADELREYTOTAL", "titulo": "Copa del Rey Total", "tags": ["Soccer"], "ev": 136, "n": 791, "hist": 521, "convol": 1162, "vol": 16398464, "desde": ["2026-02-12"], "hasta": ["2026-12-17"]}
+{"serie": "KXCZENBLGAME", "titulo": "Czech NBL Game", "tags": ["Basketball"], "ev": 103, "n": 128, "hist": 106, "convol": 230, "vol": 1152976, "desde": ["2026-09-23"], "hasta": ["2026-12-22"]}
+{"serie": "KXDBBFGAME", "titulo": "Denmark Basketligaen Game", "tags": ["Basketball"], "ev": 16, "n": 28, "hist": 4, "convol": 32, "vol": 155526, "desde": ["2026-10-23"], "hasta": ["2026-12-19"]}
+{"serie": "KXDBBGAME", "titulo": "Deutscher Basketball Bund (DBB) Game", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 8, "convol": 8, "vol": 66597, "desde": ["2026-08-21"], "hasta": ["2026-08-22"]}
+{"serie": "KXDBBSUPERGAME", "titulo": "DBB Supercup Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXDEL", "titulo": "DEL Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXDELGAME", "titulo": "DEL Game", "tags": ["Hockey"], "ev": 307, "n": 240, "hist": 418, "convol": 647, "vol": 728502, "desde": ["2026-02-25"], "hasta": ["2026-12-20"]}
+{"serie": "KXDUNKMAN", "titulo": "Dunkman World Championships Winner", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 1, "vol": 580, "desde": ["2026-08-26"], "hasta": ["2026-08-26"]}
+{"serie": "KXEASLGAME", "titulo": "East Asia Super League Game", "tags": ["Basketball"], "ev": 6, "n": 12, "hist": 0, "convol": 12, "vol": 39300, "desde": ["2026-11-18"], "hasta": ["2026-12-15"]}
+{"serie": "KXEBASKETBALLGAME", "titulo": "eBasketball Game", "tags": ["Esports"], "ev": 6958, "n": 10986, "hist": 4542, "convol": 15257, "vol": 103576808, "desde": ["2026-10-07"], "hasta": ["2026-12-22"]}
+{"serie": "KXEBBALLGAME", "titulo": "eBasketball Game", "tags": null, "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXELH", "titulo": "ELH Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXELHGAME", "titulo": "ELH Game", "tags": ["Hockey"], "ev": 290, "n": 216, "hist": 418, "convol": 622, "vol": 1031981, "desde": ["2026-02-22"], "hasta": ["2026-12-21"]}
+{"serie": "KXENBLGAME", "titulo": "European North Basketball League Game", "tags": ["Basketball"], "ev": 14, "n": 28, "hist": 0, "convol": 28, "vol": 55550, "desde": ["2026-11-17"], "hasta": ["2026-12-16"]}
+{"serie": "KXEUCHLGAME", "titulo": "Champions League Hockey", "tags": ["Hockey"], "ev": 30, "n": 48, "hist": 12, "convol": 59, "vol": 45669, "desde": ["2026-10-14"], "hasta": ["2026-12-15"]}
+{"serie": "KXEUROBASKETGAME", "titulo": "EuroBasket Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXEUROBASKETSPREAD", "titulo": "EuroBasket Spread", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXEUROBASKETTOTAL", "titulo": "EuroBasket Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXEUROCUPGAME", "titulo": "EuroCup Basketball Game", "tags": ["Basketball"], "ev": 262, "n": 198, "hist": 358, "convol": 556, "vol": 29208916, "desde": ["2025-12-10"], "hasta": ["2026-12-22"]}
+{"serie": "KXEUROCUPSPREAD", "titulo": "EuroCup Basketball Spread", "tags": ["Basketball"], "ev": 152, "n": 291, "hist": 210, "convol": 501, "vol": 518391, "desde": ["2026-09-29"], "hasta": ["2026-12-22"]}
+{"serie": "KXEUROCUPTOTAL", "titulo": "EuroCup Basketball Total", "tags": ["Basketball"], "ev": 152, "n": 291, "hist": 210, "convol": 497, "vol": 785252, "desde": ["2026-09-29"], "hasta": ["2026-12-22"]}
+{"serie": "KXEUROLEAGUE", "titulo": "EuroLeague Champion", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 9, "vol": 43789, "desde": ["2026-04-22"], "hasta": ["2026-05-24"]}
+{"serie": "KXEUROLEAGUEGAME", "titulo": "Euroleague Game", "tags": ["Basketball"], "ev": 488, "n": 222, "hist": 794, "convol": 1012, "vol": 151335637, "desde": ["2025-11-12"], "hasta": ["2026-12-22"]}
+{"serie": "KXEUROLEAGUESPREAD", "titulo": "EuroLeague Spread", "tags": ["Basketball"], "ev": 200, "n": 1332, "hist": 1137, "convol": 2264, "vol": 5498395, "desde": ["2026-04-09"], "hasta": ["2026-12-22"]}
+{"serie": "KXEUROLEAGUETOTAL", "titulo": "EuroLeague Total", "tags": ["Basketball"], "ev": 200, "n": 1221, "hist": 1047, "convol": 2229, "vol": 5659909, "desde": ["2026-04-09"], "hasta": ["2026-12-22"]}
+{"serie": "KXFBUGAME", "titulo": "Ukraine SuperLeague Game", "tags": ["Basketball"], "ev": 36, "n": 66, "hist": 12, "convol": 78, "vol": 192939, "desde": ["2026-10-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXFIBACHAMPGAME", "titulo": "FIBA Champions League Game", "tags": ["Basketball"], "ev": 62, "n": 94, "hist": 44, "convol": 138, "vol": 1514271, "desde": ["2026-10-13"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBACHAMPLEAGUEGAME", "titulo": "FIBA Champions League Game", "tags": ["Basketball"], "ev": 71, "n": 0, "hist": 142, "convol": 142, "vol": 10778179, "desde": ["2026-01-08"], "hasta": ["2026-05-09"]}
+{"serie": "KXFIBACHAMPSPREAD", "titulo": "FIBA Champions League Spread", "tags": ["Basketball"], "ev": 62, "n": 564, "hist": 264, "convol": 598, "vol": 324482, "desde": ["2026-10-13"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBACHAMPTOTAL", "titulo": "FIBA Champions League Total", "tags": ["Basketball"], "ev": 62, "n": 423, "hist": 198, "convol": 571, "vol": 146040, "desde": ["2026-10-13"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBAECUPGAME", "titulo": "FIBA Europe Cup Game", "tags": ["Basketball"], "ev": 176, "n": 234, "hist": 152, "convol": 386, "vol": 4597536, "desde": ["2026-01-21"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBAECUPSPREAD", "titulo": "FIBA Europe Cup Spread", "tags": ["Basketball"], "ev": 139, "n": 1404, "hist": 468, "convol": 1217, "vol": 440563, "desde": ["2026-10-13"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBAECUPTOTAL", "titulo": "FIBA Europe Cup Total", "tags": ["Basketball"], "ev": 139, "n": 1287, "hist": 429, "convol": 1306, "vol": 246081, "desde": ["2026-10-13"], "hasta": ["2026-12-22"]}
+{"serie": "KXFIBAGAME", "titulo": "FIBA Game", "tags": ["Basketball"], "ev": 268, "n": 66, "hist": 470, "convol": 536, "vol": 40265258, "desde": ["2026-02-26"], "hasta": ["2026-12-01"]}
+{"serie": "KXFIBASPREAD", "titulo": "FIBA Spread", "tags": ["Basketball"], "ev": 39, "n": 264, "hist": 54, "convol": 256, "vol": 181451, "desde": ["2026-09-01"], "hasta": ["2026-12-01"]}
+{"serie": "KXFIBATOTAL", "titulo": "FIBA Total", "tags": ["Basketball"], "ev": 39, "n": 297, "hist": 54, "convol": 305, "vol": 328044, "desde": ["2026-09-01"], "hasta": ["2026-12-01"]}
+{"serie": "KXFINYLGAME", "titulo": "Finnish Ykkosliiga Game", "tags": ["Soccer"], "ev": 45, "n": 0, "hist": 135, "convol": 135, "vol": 3771734, "desde": ["2026-08-14"], "hasta": ["2026-10-17"]}
+{"serie": "KXGBLGAME", "titulo": "GBL Basketball Game", "tags": ["Basketball"], "ev": 107, "n": 72, "hist": 152, "convol": 222, "vol": 6097571, "desde": ["2026-02-07"], "hasta": ["2026-12-20"]}
+{"serie": "KXGEOSLGAME", "titulo": "Georgia Superleague Game", "tags": ["Basketball"], "ev": 9, "n": 18, "hist": 0, "convol": 18, "vol": 125305, "desde": ["2026-12-04"], "hasta": ["2026-12-19"]}
+{"serie": "KXHKA1", "titulo": "Hong Kong A1 Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXHKA1GAME", "titulo": "Hong Kong A1 Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXHOBEYBAKER", "titulo": "Hobey Baker Award", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXIBPLGAME", "titulo": "Men's Iceland Basketball Premier League Game", "tags": ["Basketball"], "ev": 54, "n": 84, "hist": 36, "convol": 120, "vol": 768889, "desde": ["2026-10-15"], "hasta": ["2026-12-18"]}
+{"serie": "KXIIHF", "titulo": "Who will win IIHF championship?", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 16, "convol": 10, "vol": 69519, "desde": ["2026-05-31"], "hasta": ["2026-05-31"]}
+{"serie": "KXIIHFCHAMP", "titulo": "IIHF World Championship winner", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 16, "convol": 4, "vol": 1301, "desde": ["2025-05-26"], "hasta": ["2025-05-26"]}
+{"serie": "KXIIHFGAME", "titulo": "IIHF Game", "tags": ["Hockey"], "ev": 77, "n": 0, "hist": 154, "convol": 154, "vol": 1547152, "desde": ["2025-12-30"], "hasta": ["2026-05-31"]}
+{"serie": "KXINLGAME", "titulo": "Israel National League Game", "tags": ["Basketball"], "ev": 42, "n": 84, "hist": 0, "convol": 84, "vol": 292097, "desde": ["2026-11-18"], "hasta": ["2026-12-22"]}
+{"serie": "KXINTHOCKEY", "titulo": "International Hockey", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXISL", "titulo": "Israeli Super League Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXISLGAME", "titulo": "Israel Super League Game", "tags": ["Basketball"], "ev": 171, "n": 86, "hist": 266, "convol": 303, "vol": 10263509, "desde": ["2026-03-27"], "hasta": ["2026-12-21"]}
+{"serie": "KXISLSPREAD", "titulo": "Israel Super League Spread", "tags": ["Basketball"], "ev": 48, "n": 516, "hist": 120, "convol": 305, "vol": 39684, "desde": ["2026-10-17"], "hasta": ["2026-12-21"]}
+{"serie": "KXISLTOTAL", "titulo": "Israel Super League Total", "tags": ["Basketball"], "ev": 48, "n": 473, "hist": 110, "convol": 373, "vol": 56123, "desde": ["2026-10-17"], "hasta": ["2026-12-21"]}
+{"serie": "KXJBLEAGUEGAME", "titulo": "Japan B League Game", "tags": ["Basketball"], "ev": 595, "n": 382, "hist": 894, "convol": 1276, "vol": 45178655, "desde": ["2026-01-24"], "hasta": ["2026-12-20"]}
+{"serie": "KXJBLEAGUESPREAD", "titulo": "Japan B League Spread", "tags": ["Basketball"], "ev": 81, "n": 972, "hist": 0, "convol": 604, "vol": 35270, "desde": ["2026-12-04"], "hasta": ["2026-12-20"]}
+{"serie": "KXJBLEAGUETOTAL", "titulo": "Japan B League Total", "tags": ["Basketball"], "ev": 81, "n": 891, "hist": 0, "convol": 817, "vol": 276457, "desde": ["2026-12-04"], "hasta": ["2026-12-20"]}
+{"serie": "KXJCOLECBA", "titulo": "J Cole CBA", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 1698, "desde": ["2026-05-02"], "hasta": ["2026-05-02"]}
+{"serie": "KXJUDGEMENTDAYGAME", "titulo": "Ballislife x OTD | Judgement Day 1v1 Game", "tags": ["Basketball"], "ev": 6, "n": 0, "hist": 12, "convol": 12, "vol": 179008, "desde": ["2026-03-28"], "hasta": ["2026-03-29"]}
+{"serie": "KXKBLGAME", "titulo": "Korea KBL Game", "tags": ["Basketball"], "ev": 226, "n": 156, "hist": 330, "convol": 486, "vol": 41323358, "desde": ["2026-01-08"], "hasta": ["2026-12-22"]}
+{"serie": "KXKBLSPREAD", "titulo": "Korea KBL Spread", "tags": ["Basketball"], "ev": 34, "n": 408, "hist": 0, "convol": 334, "vol": 459638, "desde": ["2026-12-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXKBLTOTAL", "titulo": "Korea KBL Total", "tags": ["Basketball"], "ev": 34, "n": 374, "hist": 0, "convol": 343, "vol": 399033, "desde": ["2026-12-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXKHL", "titulo": "KHL Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXKHLGAME", "titulo": "KHL Game", "tags": ["Hockey"], "ev": 752, "n": 410, "hist": 1168, "convol": 1564, "vol": 5509797, "desde": ["2026-01-15"], "hasta": ["2026-12-21"]}
+{"serie": "KXKLSGAME", "titulo": "Serbia KLS Game", "tags": ["Basketball"], "ev": 41, "n": 78, "hist": 4, "convol": 79, "vol": 179467, "desde": ["2026-10-23"], "hasta": ["2026-12-21"]}
+{"serie": "KXKMLGAME", "titulo": "Estonia KML Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXKNUEPPEL3PTREC", "titulo": "Kon Knueppel Rookie 3pt Record", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 27, "convol": 17, "vol": 36389, "desde": ["2026-02-28"], "hasta": ["2026-02-28"]}
+{"serie": "KXKORISLIIGAGAME", "titulo": "Finland Korisliiga Game", "tags": ["Basketball"], "ev": 97, "n": 120, "hist": 98, "convol": 214, "vol": 1093256, "desde": ["2026-09-29"], "hasta": ["2026-12-19"]}
+{"serie": "KXKXNFLTOPSALES", "titulo": "NFL Player Merchandise Top Sales", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXLATESTGAME", "titulo": "Latvian-Estonian Basketball League Game", "tags": ["Basketball"], "ev": 42, "n": 84, "hist": 0, "convol": 80, "vol": 77190, "desde": ["2026-11-14"], "hasta": ["2026-12-20"]}
+{"serie": "KXLBJRETIRE", "titulo": "LBJ Retire", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 3258263, "desde": ["2026-10-20"], "hasta": ["2026-10-20"]}
+{"serie": "KXLBLBNGAME", "titulo": "Lebanon Basketball League Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXLBLGAME", "titulo": "Latvia LBL Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXLBPGAME", "titulo": "Colombia LBP Basketball Game", "tags": ["Basketball"], "ev": 40, "n": 40, "hist": 56, "convol": 96, "vol": 402709, "desde": ["2026-05-22"], "hasta": ["2026-11-22"]}
+{"serie": "KXLEBRONPLAY", "titulo": "LeBron Next Play", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 9, "convol": 0, "vol": 0, "desde": ["2025-11-09"], "hasta": ["2025-12-01"]}
+{"serie": "KXLIGMAGGAME", "titulo": "Ligue Magnus Game", "tags": ["Hockey"], "ev": 79, "n": 148, "hist": 44, "convol": 188, "vol": 67913, "desde": ["2026-10-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXLIIGA", "titulo": "Liiga Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXLIIGAGAME", "titulo": "Liiga Game", "tags": ["Hockey"], "ev": 461, "n": 314, "hist": 668, "convol": 972, "vol": 1648494, "desde": ["2026-02-11"], "hasta": ["2026-12-21"]}
+{"serie": "KXLKLGAME", "titulo": "LKL Lithuania Game", "tags": ["Basketball"], "ev": 65, "n": 84, "hist": 62, "convol": 146, "vol": 809059, "desde": ["2026-09-22"], "hasta": ["2026-12-20"]}
+{"serie": "KXLKLSPREAD", "titulo": "LKL Lithuania Spread", "tags": ["Basketball"], "ev": 63, "n": 492, "hist": 360, "convol": 778, "vol": 181160, "desde": ["2026-09-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXLKLTOTAL", "titulo": "LKL Lithuania Total", "tags": ["Basketball"], "ev": 63, "n": 451, "hist": 330, "convol": 712, "vol": 175994, "desde": ["2026-09-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXLNBELITE2GAME", "titulo": "LNB Elite 2 Game", "tags": ["Basketball"], "ev": 150, "n": 186, "hist": 140, "convol": 326, "vol": 578590, "desde": ["2026-09-25"], "hasta": ["2026-12-18"]}
+{"serie": "KXLNBELITEGAME", "titulo": "LNB Elite Game", "tags": ["Basketball"], "ev": 251, "n": 132, "hist": 402, "convol": 532, "vol": 12702886, "desde": ["2026-01-10"], "hasta": ["2026-12-20"]}
+{"serie": "KXLNBELITESPREAD", "titulo": "LNB Elite Spread", "tags": ["Basketball"], "ev": 99, "n": 792, "hist": 588, "convol": 1264, "vol": 443652, "desde": ["2026-09-25"], "hasta": ["2026-12-20"]}
+{"serie": "KXLNBELITETOTAL", "titulo": "LNB Elite Total", "tags": ["Basketball"], "ev": 99, "n": 726, "hist": 539, "convol": 1177, "vol": 448862, "desde": ["2026-09-25"], "hasta": ["2026-12-20"]}
+{"serie": "KXLNBP", "titulo": "Mexico LNBP Champion", "tags": ["Basketball"], "ev": 1, "n": 2, "hist": 0, "convol": 0, "vol": 0, "desde": ["2026-11-23"], "hasta": ["2026-11-23"]}
+{"serie": "KXLNBPGAME", "titulo": "LNBP Basketball Game", "tags": ["Basketball"], "ev": 231, "n": 36, "hist": 438, "convol": 474, "vol": 18123131, "desde": ["2026-07-24"], "hasta": ["2026-11-23"]}
+{"serie": "KXLNBPSPREAD", "titulo": "LNBP Spread", "tags": ["Basketball"], "ev": 121, "n": 120, "hist": 888, "convol": 997, "vol": 509898, "desde": ["2026-09-10"], "hasta": ["2026-11-23"]}
+{"serie": "KXLNBPTOTAL", "titulo": "LNBP Total", "tags": ["Basketball"], "ev": 121, "n": 135, "hist": 999, "convol": 1121, "vol": 748603, "desde": ["2026-09-10"], "hasta": ["2026-11-23"]}
+{"serie": "KXLPBGAME", "titulo": "Portugal LPB Game", "tags": ["Basketball"], "ev": 38, "n": 60, "hist": 22, "convol": 82, "vol": 487894, "desde": ["2026-05-28"], "hasta": ["2026-12-19"]}
+{"serie": "KXLSBGAME", "titulo": "Liga Sudamericana Game", "tags": ["Basketball"], "ev": 4, "n": 8, "hist": 0, "convol": 7, "vol": 13195, "desde": ["2026-12-05"], "hasta": ["2026-12-07"]}
+{"serie": "KXLUBGAME", "titulo": "Uruguay LUB Basketball Game", "tags": ["Basketball"], "ev": 33, "n": 66, "hist": 0, "convol": 66, "vol": 439840, "desde": ["2026-11-12"], "hasta": ["2026-12-20"]}
+{"serie": "KXMAKEMARMAD", "titulo": "Make March Madness Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 166, "convol": 166, "vol": 3895535, "desde": ["2026-03-15"], "hasta": ["2026-03-19"]}
+{"serie": "KXMARMAD", "titulo": "Men's College Basketball Tournament Champion", "tags": ["Basketball"], "ev": 68, "n": 0, "hist": 529, "convol": 477, "vol": 696544856, "desde": ["2025-03-18"], "hasta": ["2026-04-07"]}
+{"serie": "KXMARMAD1SEED", "titulo": "March Madness 1 Seeds", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 15, "convol": 15, "vol": 466239, "desde": ["2026-03-15"], "hasta": ["2026-03-15"]}
+{"serie": "KXMARMAD3D", "titulo": "Men's March Madness Triple Double", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 138067, "desde": ["2026-04-07"], "hasta": ["2026-04-07"]}
+{"serie": "KXMARMADCONF", "titulo": "March Madness Conference", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMARMADCONFWIN", "titulo": "March Madness Conference Winner", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 6, "convol": 6, "vol": 245753, "desde": ["2026-03-27"], "hasta": ["2026-04-07"]}
+{"serie": "KXMARMADHIGHSEED", "titulo": "March Madness Highest Seed to Reach Round", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMARMADPTS", "titulo": "Men's March Madness Points", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 5, "convol": 5, "vol": 136459, "desde": ["2026-03-20"], "hasta": ["2026-04-07"]}
+{"serie": "KXMARMADREGION", "titulo": "March Madness Region Winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMARMADROUND", "titulo": "Reach March Madness Round", "tags": ["Basketball"], "ev": 5, "n": 0, "hist": 721, "convol": 626, "vol": 17421312, "desde": ["2026-03-15"], "hasta": ["2026-04-05"]}
+{"serie": "KXMARMADSEED", "titulo": "Men's College Basketball Tournament Seeds", "tags": ["Basketball"], "ev": 5, "n": 0, "hist": 59, "convol": 59, "vol": 2631349, "desde": ["2026-03-20"], "hasta": ["2026-04-07"]}
+{"serie": "KXMARMADSEEDDIF", "titulo": "March Madness Biggest Upset", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 6, "convol": 6, "vol": 207903, "desde": ["2026-03-21"], "hasta": ["2026-03-27"]}
+{"serie": "KXMARMADSEEDROUND", "titulo": "March Madness Seed Round", "tags": ["Basketball"], "ev": 5, "n": 0, "hist": 20, "convol": 20, "vol": 756990, "desde": ["2026-03-23"], "hasta": ["2026-03-29"]}
+{"serie": "KXMARMADSEEDSUM", "titulo": "March Madness Sum of Seeds", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 16, "convol": 16, "vol": 442658, "desde": ["2026-03-27"], "hasta": ["2026-04-05"]}
+{"serie": "KXMARMADSEEDWIN", "titulo": "March Madness Seed Win", "tags": ["Basketball"], "ev": 5, "n": 0, "hist": 8, "convol": 8, "vol": 1714083, "desde": ["2026-03-20"], "hasta": ["2026-03-21"]}
+{"serie": "KXMARMADUPSET", "titulo": "March Madness Upsets", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 42, "convol": 42, "vol": 2626092, "desde": ["2026-03-20"], "hasta": ["2026-03-29"]}
+{"serie": "KXMLBCBA", "titulo": "CBA", "tags": ["Baseball"], "ev": 3, "n": 2, "hist": 1, "convol": 3, "vol": 188927, "desde": ["2022-01-04"], "hasta": ["2026-12-15"]}
+{"serie": "KXMLBCBACAP", "titulo": "MLB CBA Cap", "tags": ["Baseball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMLBCBATERMS", "titulo": "MLB CBA Terms", "tags": ["Baseball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMPBLGAME", "titulo": "Philippines Maharlika Basketball League Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXMWREG", "titulo": "Mountain West Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 165778, "desde": ["2026-03-10"], "hasta": ["2026-03-10"]}
+{"serie": "KXNBBGAME", "titulo": "Brazil NBB Basketball Game", "tags": ["Basketball"], "ev": 137, "n": 224, "hist": 86, "convol": 310, "vol": 4827190, "desde": ["2026-05-22"], "hasta": ["2026-12-22"]}
+{"serie": "KXNBBSPREAD", "titulo": "Brazil NBB Spread", "tags": ["Basketball"], "ev": 54, "n": 648, "hist": 0, "convol": 419, "vol": 37282, "desde": ["2026-11-20"], "hasta": ["2026-12-22"]}
+{"serie": "KXNBBTOTAL", "titulo": "Brazil NBB Total", "tags": ["Basketball"], "ev": 54, "n": 594, "hist": 0, "convol": 431, "vol": 34324, "desde": ["2026-11-20"], "hasta": ["2026-12-22"]}
+{"serie": "KXNBIGAME", "titulo": "Hungary NB I. A Game", "tags": ["Basketball"], "ev": 21, "n": 42, "hist": 2, "convol": 44, "vol": 164746, "desde": ["2026-10-24"], "hasta": ["2026-12-19"]}
+{"serie": "KXNBL", "titulo": "Australia NBL Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNBLGAME", "titulo": "Australia NBL Game", "tags": ["Basketball"], "ev": 206, "n": 120, "hist": 316, "convol": 434, "vol": 49769342, "desde": ["2025-12-04"], "hasta": ["2026-12-22"]}
+{"serie": "KXNBLMVP", "titulo": "Australia NBL MVP", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNBLSPREAD", "titulo": "Australia NBL Spread", "tags": ["Basketball"], "ev": 99, "n": 720, "hist": 612, "convol": 1285, "vol": 2519724, "desde": ["2026-09-19"], "hasta": ["2026-12-22"]}
+{"serie": "KXNBLTOTAL", "titulo": "Australia NBL Total", "tags": ["Basketball"], "ev": 99, "n": 660, "hist": 561, "convol": 1218, "vol": 3232703, "desde": ["2026-09-19"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAABACC", "titulo": "ACC Men's Basketball Tournament", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 47, "convol": 35, "vol": 195642, "desde": ["2025-03-11"], "hasta": ["2025-03-15"]}
+{"serie": "KXNCAABASEBALL", "titulo": "College Baseball Champion", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 48, "convol": 48, "vol": 15343987, "desde": ["2026-05-26"], "hasta": ["2026-06-23"]}
+{"serie": "KXNCAABB", "titulo": "College Baseball Champion", "tags": ["Baseball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAABBCONF", "titulo": "College Baseball Conference Tournament", "tags": ["Baseball"], "ev": 9, "n": 0, "hist": 92, "convol": 92, "vol": 296395, "desde": ["2026-05-20"], "hasta": ["2026-05-25"]}
+{"serie": "KXNCAABBFINAL", "titulo": "College Baseball Final Qualifiers", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 49556, "desde": ["2026-06-14"], "hasta": ["2026-06-18"]}
+{"serie": "KXNCAABBGAME", "titulo": "College Baseball Game", "tags": ["Baseball"], "ev": 7280, "n": 0, "hist": 14560, "convol": 14336, "vol": 57610927, "desde": ["2026-02-13"], "hasta": ["2026-06-21"]}
+{"serie": "KXNCAABBGS", "titulo": "College Baseball Golden Spikes Award", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 36, "convol": 36, "vol": 64954, "desde": ["2026-06-30"], "hasta": ["2026-06-30"]}
+{"serie": "KXNCAABBHR", "titulo": "College Baseball Homeruns", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 87003, "desde": ["2026-06-23"], "hasta": ["2026-06-23"]}
+{"serie": "KXNCAABBIG10", "titulo": "Big Ten Men's Basketball Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAABBIG12", "titulo": "Big 12 Men's Basketball Tournament", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 52, "convol": 33, "vol": 171753, "desde": ["2025-03-11"], "hasta": ["2025-03-15"]}
+{"serie": "KXNCAABBIGEAST", "titulo": "Big East Men's Basketball Tournament", "tags": ["Basketball"], "ev": 3, "n": 0, "hist": 28, "convol": 18, "vol": 145938, "desde": ["2025-03-12"], "hasta": ["2025-03-15"]}
+{"serie": "KXNCAABBIGTEN", "titulo": "Big Ten Men's Basketball Tournament", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 47, "convol": 29, "vol": 412396, "desde": ["2025-03-12"], "hasta": ["2025-03-15"]}
+{"serie": "KXNCAABBPLAYOFFS", "titulo": "College Baseball Playoff Qualifiers", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 73, "convol": 68, "vol": 263368, "desde": ["2026-05-26"], "hasta": ["2026-06-08"]}
+{"serie": "KXNCAABBREG", "titulo": "Regional Winner", "tags": ["Baseball"], "ev": 24, "n": 0, "hist": 80, "convol": 80, "vol": 851699, "desde": ["2026-06-01"], "hasta": ["2026-06-08"]}
+{"serie": "KXNCAABBSPREAD", "titulo": "College Baseball Spread", "tags": ["Baseball"], "ev": 25, "n": 0, "hist": 75, "convol": 74, "vol": 1074164, "desde": ["2026-06-05"], "hasta": ["2026-06-23"]}
+{"serie": "KXNCAABBTOTAL", "titulo": "College Baseball Total Runs", "tags": ["Baseball"], "ev": 25, "n": 0, "hist": 75, "convol": 75, "vol": 1715816, "desde": ["2026-06-05"], "hasta": ["2026-06-23"]}
+{"serie": "KXNCAABGAME", "titulo": "College Basketball Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAABIVY", "titulo": "Ivy League Men's Basketball Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 4, "convol": 4, "vol": 26440, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAABSEC", "titulo": "SEC Men's Basketball Tournament", "tags": ["Basketball"], "ev": 4, "n": 0, "hist": 52, "convol": 35, "vol": 296418, "desde": ["2025-03-12"], "hasta": ["2025-03-15"]}
+{"serie": "KXNCAAH", "titulo": "College Hockey National Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAHGAME", "titulo": "College Hockey Game", "tags": ["Hockey"], "ev": 514, "n": 824, "hist": 392, "convol": 1200, "vol": 940002, "desde": ["2026-10-03"], "hasta": ["2026-12-20"]}
+{"serie": "KXNCAAHOCKEY", "titulo": "College Hockey National Champion", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 22, "convol": 22, "vol": 1154613, "desde": ["2026-03-23"], "hasta": ["2026-04-12"]}
+{"serie": "KXNCAAHOCKEYGAME", "titulo": "College Hockey Game", "tags": ["Hockey"], "ev": 433, "n": 0, "hist": 1244, "convol": 1242, "vol": 6644256, "desde": ["2026-01-16"], "hasta": ["2026-04-10"]}
+{"serie": "KXNCAAMACC", "titulo": "ACC MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 18, "convol": 18, "vol": 332474, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAAMB1H", "titulo": "Men's College Basketball 1st Half Winner", "tags": ["Basketball"], "ev": 990, "n": 2970, "hist": 3, "convol": 2887, "vol": 26807614, "desde": ["2026-11-01"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMB1HSPREAD", "titulo": "Men's College Basketball 1st Half Spread", "tags": ["Basketball"], "ev": 1420, "n": 4847, "hist": 11335, "convol": 7168, "vol": 46219463, "desde": ["2026-02-18"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMB1HTEAMTOTAL", "titulo": "Men's College Basketball 1st Half Team Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMB1HTOTAL", "titulo": "Men's College Basketball 1st Half Total", "tags": ["Basketball"], "ev": 1442, "n": 5257, "hist": 9717, "convol": 8185, "vol": 39294788, "desde": ["2026-02-18"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMB1HWINNER", "titulo": "College Basketball 1H Winner", "tags": ["Basketball"], "ev": 1159, "n": 0, "hist": 3477, "convol": 1702, "vol": 14650143, "desde": ["2026-02-18"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMB2H", "titulo": "Men's College Basketball 2nd Half Winner", "tags": ["Basketball"], "ev": 23, "n": 69, "hist": 0, "convol": 63, "vol": 79545, "desde": ["2026-11-03"], "hasta": ["2026-11-19"]}
+{"serie": "KXNCAAMB2HSPREAD", "titulo": "Men's College Basketball 2nd Half Spread", "tags": ["Basketball"], "ev": 21, "n": 275, "hist": 0, "convol": 214, "vol": 166353, "desde": ["2026-11-03"], "hasta": ["2026-11-19"]}
+{"serie": "KXNCAAMB2HTEAMTOTAL", "titulo": "Men's College Basketball 2nd Half Team Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMB2HTOTAL", "titulo": "Men's College Basketball 2nd Half Total", "tags": ["Basketball"], "ev": 23, "n": 320, "hist": 0, "convol": 316, "vol": 117777, "desde": ["2026-11-03"], "hasta": ["2026-11-19"]}
+{"serie": "KXNCAAMB2ML", "titulo": "College Basketball 2-Moneyline Combo", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 20, "convol": 20, "vol": 2817083, "desde": ["2026-04-04"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBA10", "titulo": "Atlantic-10 Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 14, "convol": 14, "vol": 3464133, "desde": ["2026-03-12"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBACC", "titulo": "ACC Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 15, "convol": 15, "vol": 12070838, "desde": ["2026-03-11"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBACCQUAL", "titulo": "Men's College Basketball ACC Championship Qualifiers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBACCREG", "titulo": "Men's College Basketball ACC Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBACCREGTOP", "titulo": "Men's College Basketball ACC Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBACHAMP", "titulo": "College Baseball Championship", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 34, "convol": 31, "vol": 5437657, "desde": ["2025-06-22"], "hasta": ["2025-06-22"]}
+{"serie": "KXNCAAMBAE", "titulo": "American East Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 7, "vol": 3253252, "desde": ["2026-03-08"], "hasta": ["2026-03-14"]}
+{"serie": "KXNCAAMBALLAMER", "titulo": "Men's College Basketball AP All American", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBAMER", "titulo": "American Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 10, "vol": 3841375, "desde": ["2026-03-13"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBAPANY", "titulo": "Men's College Basketball AP Rank Anytime in Season", "tags": ["Basketball"], "ev": 2, "n": 14, "hist": 0, "convol": 4, "vol": 2156, "desde": ["2026-11-04"], "hasta": ["2026-12-15"]}
+{"serie": "KXNCAAMBAPCHURN", "titulo": "Men's College Basketball Teams to be Ranked #1", "tags": ["Basketball"], "ev": 1, "n": 2, "hist": 0, "convol": 0, "vol": 0, "desde": ["2026-11-23"], "hasta": ["2026-12-15"]}
+{"serie": "KXNCAAMBAPRANK", "titulo": "Men's College Basketball AP Poll", "tags": ["Basketball"], "ev": 26, "n": 798, "hist": 46, "convol": 138, "vol": 114918, "desde": ["2026-03-02"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAMBASUN", "titulo": "Atlantic Sun Conference Tournament", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 17, "convol": 10, "vol": 2419328, "desde": ["2026-03-06"], "hasta": ["2026-05-01"]}
+{"serie": "KXNCAAMBAWARD", "titulo": "Men's College Basketball Awards", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIG10", "titulo": "Big Ten Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 18, "convol": 18, "vol": 14509185, "desde": ["2026-03-11"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBBIG10REG", "titulo": "Men's College Basketball Big Ten Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIG10REGTOP", "titulo": "Men's College Basketball Big Ten Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIG12", "titulo": "Big 12 Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 11034715, "desde": ["2026-03-11"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBBIG12QUAL", "titulo": "Men's College Basketball Big 12 Championship Qualifiers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIG12REG", "titulo": "Men's College Basketball Big 12 Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIG12REGTOP", "titulo": "Men's College Basketball Big 12 Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGEAST", "titulo": "Big East Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 11, "convol": 11, "vol": 8334160, "desde": ["2026-03-12"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBBIGEASTQUAL", "titulo": "Men's College Basketball Big East Championship Qualifiers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGEASTREG", "titulo": "Men's College Basketball Big East Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGEASTREGTOP", "titulo": "Men's College Basketball Big East Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGTENQUAL", "titulo": "Men's College Basketball Big Ten Championship Qualifiers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGTENREG", "titulo": "Men's College Basketball Big Ten Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBIGTENREGTOP", "titulo": "Men's College Basketball Big Ten Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBOTHQUAL", "titulo": "Men's College Basketball Both Teams to Qualify", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBSKY", "titulo": "Big Sky Conference Tournament", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 11, "convol": 10, "vol": 4161193, "desde": ["2026-03-08"], "hasta": ["2026-04-30"]}
+{"serie": "KXNCAAMBBSKYREG", "titulo": "Men's College Basketball Big Sky Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBBSOU", "titulo": "Big South Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 9, "convol": 9, "vol": 1269657, "desde": ["2026-03-06"], "hasta": ["2026-03-08"]}
+{"serie": "KXNCAAMBBWEST", "titulo": "Big West Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 6851745, "desde": ["2026-03-13"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBCAA", "titulo": "Coastal Athletic Association Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 13, "convol": 13, "vol": 1442742, "desde": ["2026-03-08"], "hasta": ["2026-03-11"]}
+{"serie": "KXNCAAMBCBC", "titulo": "Men's College Basketball Crown Winner", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 2874894, "desde": ["2026-04-03"], "hasta": ["2026-04-05"]}
+{"serie": "KXNCAAMBCOACHLEAVE", "titulo": "Men's College Basketball Coach Out By", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBCONF", "titulo": "NCAAMB Conference to Win Championship ", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBCONF1SEED", "titulo": "Men's College Basketball Conference Tournament #1 Seed", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBCONFAWARD", "titulo": "Men's College Basketball Conference Awards", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBCONFLEADER", "titulo": "Men's College Basketball Conference Stat Leader", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBCOTY", "titulo": "Men's College Basketball Naismith Coach of the Year", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 15, "vol": 56991, "desde": ["2026-04-05"], "hasta": ["2026-04-05"]}
+{"serie": "KXNCAAMBD2", "titulo": "Men's College Basketball Division II Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBD23", "titulo": "D2/D3 Tournament Champion", "tags": ["Chess"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBD3", "titulo": "Men's College Basketball Division III Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBD3GAME", "titulo": "Men's College Basketball D3 Game", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 2, "convol": 0, "vol": 0, "desde": ["2026-04-06"], "hasta": ["2026-04-06"]}
+{"serie": "KXNCAAMBEARLYTOURNEY", "titulo": "NCAAMB Early Season Tournaments", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBFIRST10", "titulo": "Men's College Basketball Race to 10 Points", "tags": ["Basketball"], "ev": 101, "n": 0, "hist": 202, "convol": 202, "vol": 8028609, "desde": ["2026-03-17"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBFIRST25", "titulo": "Men's College Basketball Race to 25 Points", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 2, "convol": 2, "vol": 114784, "desde": ["2026-04-07"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBFIRST3PT", "titulo": "Men's College Basketball First Team to Make a Three", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBFIRST50", "titulo": "Men's College Basketball Race to 50 Points", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 2, "convol": 2, "vol": 86850, "desde": ["2026-04-07"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBGAME", "titulo": "Men's College Basketball Game", "tags": ["Basketball"], "ev": 7529, "n": 4492, "hist": 10568, "convol": 15054, "vol": 7714951986, "desde": ["2025-11-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBHL", "titulo": "Horizon League conference tournament winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBHOR", "titulo": "Horizon League Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 11, "convol": 11, "vol": 1300214, "desde": ["2026-03-08"], "hasta": ["2026-03-11"]}
+{"serie": "KXNCAAMBHTEAMTOTAL", "titulo": "Mens College Basketball 1st Half Team Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBIG12", "titulo": "Big 12 MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 12, "vol": 205991, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAAMBIGEAST", "titulo": "Big East Men's basketball tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 90731, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAAMBIGTEN", "titulo": "big ten MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 18, "convol": 18, "vol": 484785, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAAMBIVY", "titulo": "Ivy League Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 4, "convol": 4, "vol": 9505370, "desde": ["2026-03-14"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBKENPOMRANK", "titulo": "Men's College Basketball KenPom Ratings", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBKENPOMTOP", "titulo": "Men's College Basketball KenPom Top Ratings", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBMAA", "titulo": "Metro Atlantic Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 9, "vol": 1284515, "desde": ["2026-03-06"], "hasta": ["2026-03-11"]}
+{"serie": "KXNCAAMBMAMER", "titulo": "Mid-American Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 4590163, "desde": ["2026-03-12"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBMEAC", "titulo": "Mid-Eastern Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 634818, "desde": ["2026-03-12"], "hasta": ["2026-03-14"]}
+{"serie": "KXNCAAMBMOP", "titulo": "Men's College Basketball Most Outstanding Player", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 42, "convol": 42, "vol": 2362491, "desde": ["2026-04-07"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBMVAL", "titulo": "Missouri Valley Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 11, "convol": 10, "vol": 1183693, "desde": ["2026-03-06"], "hasta": ["2026-03-08"]}
+{"serie": "KXNCAAMBMW", "titulo": "Mountain West Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 3303253, "desde": ["2026-03-12"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBNAISMITH", "titulo": "Men's College Basketball Naismith", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 25, "convol": 25, "vol": 644338, "desde": ["2026-04-05"], "hasta": ["2026-04-05"]}
+{"serie": "KXNCAAMBNEC", "titulo": "Northeast Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 707097, "desde": ["2026-03-06"], "hasta": ["2026-03-11"]}
+{"serie": "KXNCAAMBNEXTCOACH", "titulo": "Men's College Basketball Next Coach", "tags": ["Basketball"], "ev": 5, "n": 25, "hist": 94, "convol": 119, "vol": 5643719, "desde": ["2026-03-25"], "hasta": ["2026-11-10"]}
+{"serie": "KXNCAAMBNIT", "titulo": "Men's NIT Tournament Champion", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 32, "convol": 27, "vol": 8739009, "desde": ["2026-03-18"], "hasta": ["2026-04-06"]}
+{"serie": "KXNCAAMBOT", "titulo": "Men's College Basketball Overtime", "tags": ["Basketball"], "ev": 362, "n": 379, "hist": 1, "convol": 366, "vol": 567103, "desde": ["2026-11-01"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBOV", "titulo": "Ohio Valley Conference Tournament", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 10, "convol": 8, "vol": 585974, "desde": ["2026-03-06"], "hasta": ["2026-04-30"]}
+{"serie": "KXNCAAMBPAC12", "titulo": "Pac-12 Conference Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBPAC12REG", "titulo": "Men's College Basketball Pac-12 Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBPAT", "titulo": "Patriot League Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 10, "vol": 614769, "desde": ["2026-03-06"], "hasta": ["2026-03-12"]}
+{"serie": "KXNCAAMBPE16CHAMP", "titulo": "Players Era 16 Champ to Win National Championship", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBRACE", "titulo": "Men's College Basketball Race to Points", "tags": ["Basketball"], "ev": 158, "n": 316, "hist": 0, "convol": 314, "vol": 989439, "desde": ["2026-11-02"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBSBELT", "titulo": "Sun Belt Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 14, "convol": 14, "vol": 804663, "desde": ["2026-03-08"], "hasta": ["2026-03-10"]}
+{"serie": "KXNCAAMBSEC", "titulo": "SEC Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 11125573, "desde": ["2026-03-12"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBSECQUAL", "titulo": "Men's College Basketball SEC Championship Qualifiers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBSECREG", "titulo": "Men's College Basketball SEC Regular Season Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBSECREGTOP", "titulo": "Men's College Basketball SEC Regular Season Top Finishers", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBSGP", "titulo": "College Basketball Same Game Parlay", "tags": ["Basketball"], "ev": 9, "n": 0, "hist": 42, "convol": 42, "vol": 3894129, "desde": ["2026-04-05"], "hasta": ["2026-04-07"]}
+{"serie": "KXNCAAMBSLC", "titulo": "Southland Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 1741725, "desde": ["2026-03-09"], "hasta": ["2026-03-12"]}
+{"serie": "KXNCAAMBSOCON", "titulo": "Southern Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 10, "vol": 1487945, "desde": ["2026-03-08"], "hasta": ["2026-03-10"]}
+{"serie": "KXNCAAMBSPREAD", "titulo": "Men's College Basketball Spread", "tags": ["Basketball"], "ev": 7096, "n": 31419, "hist": 49382, "convol": 79415, "vol": 1496101118, "desde": ["2025-11-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBSTATLEADER", "titulo": "Men's College Basketball Stat Leader", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBSUM", "titulo": "Summit League Conference Tournament", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 10, "convol": 9, "vol": 913563, "desde": ["2026-03-06"], "hasta": ["2026-04-30"]}
+{"serie": "KXNCAAMBSUN", "titulo": "Atlantic Sun Conference Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBSWAC", "titulo": "Southwestern Atlantic Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 11, "convol": 11, "vol": 1692857, "desde": ["2026-03-10"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBTEAMMOSTPTS", "titulo": "College Basketball Team with the Most Points Scored", "tags": ["Basketball"], "ev": 3, "n": 0, "hist": 48, "convol": 26, "vol": 55057, "desde": ["2026-03-27"], "hasta": ["2026-04-05"]}
+{"serie": "KXNCAAMBTEAMSQUAL", "titulo": "Men's College Basketball Teams to Qualify", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBTEAMTOTAL", "titulo": "Men's College Basketball Team Total", "tags": ["Basketball"], "ev": 158, "n": 5067, "hist": 0, "convol": 4709, "vol": 5789355, "desde": ["2026-11-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBTOPAPRANK", "titulo": "Men's College Basketball AP Poll Top Rank", "tags": ["Basketball"], "ev": 23, "n": 2625, "hist": 75, "convol": 297, "vol": 62422, "desde": ["2026-10-19"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAMBTOTAL", "titulo": "Men's College Basketball Total Points", "tags": ["Basketball"], "ev": 7073, "n": 40087, "hist": 48627, "convol": 88228, "vol": 1238686038, "desde": ["2025-11-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBTOURNEY", "titulo": "Men's College Basketball Early Season Tournament", "tags": ["Basketball"], "ev": 3, "n": 32, "hist": 0, "convol": 27, "vol": 106847, "desde": ["2026-11-18"], "hasta": ["2026-11-29"]}
+{"serie": "KXNCAAMBUAC", "titulo": "United Athletic Conference Conference Tournament", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMBUNDEFEATED", "titulo": "Undefeated in College Basketball Regular Season", "tags": ["Basketball"], "ev": 2, "n": 43, "hist": 6, "convol": 38, "vol": 397840, "desde": ["2026-01-11"], "hasta": ["2026-12-14"]}
+{"serie": "KXNCAAMBUNDEFEATEDHOME", "titulo": "Men's College Basketball Teams to go Undefeated at Home", "tags": ["Basketball"], "ev": 1, "n": 16, "hist": 0, "convol": 6, "vol": 2220, "desde": ["2026-11-18"], "hasta": ["2026-12-10"]}
+{"serie": "KXNCAAMBUSA", "titulo": "Conference USA Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 10, "convol": 10, "vol": 2160187, "desde": ["2026-03-11"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBWAC", "titulo": "Western Athletic Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 7, "convol": 7, "vol": 9644425, "desde": ["2026-03-13"], "hasta": ["2026-03-15"]}
+{"serie": "KXNCAAMBWCC", "titulo": "West Coast Conference Tournament", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 8, "vol": 3993898, "desde": ["2026-03-06"], "hasta": ["2026-03-11"]}
+{"serie": "KXNCAAMBWINMARGIN", "titulo": "Men's College Basketball Winning Margin", "tags": ["Basketball"], "ev": 106, "n": 848, "hist": 0, "convol": 706, "vol": 367539, "desde": ["2026-11-03"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAMBWINS", "titulo": "Men's College Basketball Win Totals", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAMIVYLEAGUE", "titulo": "Ivy League MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 7, "vol": 96706, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAAMPAC12", "titulo": "PAC-12 MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 13, "vol": 5134, "desde": ["2025-03-11"], "hasta": ["2025-03-11"]}
+{"serie": "KXNCAAMSEC", "titulo": "SEC MEN'S BASKETBALL TOURNAMENT", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 392673, "desde": ["2025-03-16"], "hasta": ["2025-03-16"]}
+{"serie": "KXNCAANIT", "titulo": "NIT Champion", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 4, "convol": 4, "vol": 28901, "desde": ["2025-04-04"], "hasta": ["2025-04-04"]}
+{"serie": "KXNCAAWB", "titulo": "Women's March Madness Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB1H", "titulo": "Women's College Basketball 1st Half Winner", "tags": ["Basketball"], "ev": 289, "n": 867, "hist": 3, "convol": 698, "vol": 774284, "desde": ["2026-11-01"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAWB1HSPREAD", "titulo": "Women's College Basketball 1st Half Spread", "tags": ["Basketball"], "ev": 37, "n": 362, "hist": 0, "convol": 310, "vol": 366404, "desde": ["2026-11-02"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWB1HTEAMTOTAL", "titulo": "Women's College Basketball 1st Half Team Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB1HTOTAL", "titulo": "Women's College Basketball 1st Half Total", "tags": ["Basketball"], "ev": 37, "n": 380, "hist": 0, "convol": 355, "vol": 829864, "desde": ["2026-11-02"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWB1Q", "titulo": "Women's College Basketball 1st Quarter Winner", "tags": ["Basketball"], "ev": 11, "n": 33, "hist": 0, "convol": 21, "vol": 3245, "desde": ["2026-11-02"], "hasta": ["2026-11-25"]}
+{"serie": "KXNCAAWB1QSPREAD", "titulo": "Women's College Basketball 1st Quarter Spread", "tags": ["Basketball"], "ev": 10, "n": 90, "hist": 0, "convol": 66, "vol": 9437, "desde": ["2026-11-02"], "hasta": ["2026-11-25"]}
+{"serie": "KXNCAAWB1QTOTAL", "titulo": "Women's College Basketball 1st Quarter Total", "tags": ["Basketball"], "ev": 10, "n": 90, "hist": 0, "convol": 75, "vol": 12493, "desde": ["2026-11-02"], "hasta": ["2026-11-25"]}
+{"serie": "KXNCAAWB2H", "titulo": "Women's College Basketball 2nd Half Winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2HSPREAD", "titulo": "Women's College Basketball 2nd Half Spread", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2HTEAMTOTAL", "titulo": "Women's College Basketball 2nd Half Team Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2HTOTAL", "titulo": "Women's College Basketball 2nd Half Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2Q", "titulo": "Women's College Basketball 2nd Quarter Winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2QSPREAD", "titulo": "Women's College Basketball 2nd Quarter Spread", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB2QTOTAL", "titulo": "Women's College Basketball 2nd Quarter Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB3Q", "titulo": "Women's College Basketball 3rd Quarter Winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB3QSPREAD", "titulo": "Women's College Basketball 3rd Quarter Spread", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB3QTOTAL", "titulo": "Women's College Basketball 3rd Quarter Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB4Q", "titulo": "Women's College Basketball 4th Quarter Winner", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB4QSPREAD", "titulo": "Women's College Basketball 4th Quarter Spread", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWB4QTOTAL", "titulo": "Women's College Basketball 4th Quarter Total", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBACC", "titulo": "Women's College Basketball ACC Conference Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBAPRANK", "titulo": "Women's College Basketball AP Poll", "tags": ["Basketball"], "ev": 8, "n": 101, "hist": 14, "convol": 24, "vol": 19262, "desde": ["2026-10-20"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWBAWARD", "titulo": "Women's College Basketball Awards", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBBBBB", "titulo": "NCAAWB Conference Champions", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBBIG12", "titulo": "Women's College Basketball Big 12 Conference Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBBIGEAST", "titulo": "Women's College Basketball Big East Conference Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBBIGTEN", "titulo": "Women's College Basketball Big Ten Conference Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBCONF", "titulo": "NCAAWB Conference to win Championship", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBCONFSTREAK", "titulo": "Women's College Basketball Conference Championship Streak", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBFIRST3PT", "titulo": "Women's College Basketball First Team to Make a Three", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBGAME", "titulo": "Women's College Basketball Game", "tags": ["Basketball"], "ev": 6285, "n": 4414, "hist": 8158, "convol": 12570, "vol": 1027092877, "desde": ["2025-11-20"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAWBH", "titulo": "NCAA Women's Basketball Half Winners", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBMOP", "titulo": "Women's College Basketball Most Outstanding Player", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 22, "convol": 22, "vol": 86645, "desde": ["2026-04-05"], "hasta": ["2026-04-05"]}
+{"serie": "KXNCAAWBNIT", "titulo": "Women's NIT Tournament Champion", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 48, "convol": 4, "vol": 57763, "desde": ["2026-03-20"], "hasta": ["2026-04-04"]}
+{"serie": "KXNCAAWBOT", "titulo": "Women's College Basketball Overtime", "tags": ["Basketball"], "ev": 37, "n": 37, "hist": 0, "convol": 32, "vol": 18416, "desde": ["2026-11-02"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWBRACE", "titulo": "Women's College Basketball Race to Points", "tags": ["Basketball"], "ev": 10, "n": 20, "hist": 0, "convol": 18, "vol": 4386, "desde": ["2026-11-02"], "hasta": ["2026-11-25"]}
+{"serie": "KXNCAAWBSEC", "titulo": "Women's College Basketball SEC Conference Tournament Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBSPREAD", "titulo": "Women's College Basketball Spread", "tags": ["Basketball"], "ev": 1963, "n": 21638, "hist": 733, "convol": 19521, "vol": 64903285, "desde": ["2026-03-19"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAWBSTATLEADER", "titulo": "Women's College Basketball Stat Leader", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBTEAMTOTAL", "titulo": "Women's College Basketball Team Total", "tags": ["Basketball"], "ev": 37, "n": 847, "hist": 0, "convol": 745, "vol": 188460, "desde": ["2026-11-02"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWBTOPAPRANK", "titulo": "Women's College Basketball AP Poll Top Rank", "tags": ["Basketball"], "ev": 7, "n": 700, "hist": 0, "convol": 18, "vol": 3772, "desde": ["2026-11-09"], "hasta": ["2026-12-21"]}
+{"serie": "KXNCAAWBTOTAL", "titulo": "Women's College Basketball Total Points", "tags": ["Basketball"], "ev": 2253, "n": 29405, "hist": 781, "convol": 28534, "vol": 94222989, "desde": ["2026-03-19"], "hasta": ["2026-12-22"]}
+{"serie": "KXNCAAWBUNDEFEATED", "titulo": "Undefeated in Women's College Basketball Regular Season", "tags": ["Basketball"], "ev": 1, "n": 26, "hist": 0, "convol": 5, "vol": 1566, "desde": ["2026-11-18"], "hasta": ["2026-12-20"]}
+{"serie": "KXNCAAWBUNDEFEATEDHOME", "titulo": "Women's College Basketball Teams to go Undefeated at Home", "tags": ["Basketball"], "ev": 1, "n": 14, "hist": 0, "convol": 3, "vol": 567, "desde": ["2026-11-18"], "hasta": ["2026-12-20"]}
+{"serie": "KXNCAAWBWBIT", "titulo": "WBIT Winner", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 32, "convol": 2, "vol": 591, "desde": ["2026-03-31"], "hasta": ["2026-04-02"]}
+{"serie": "KXNCAAWBWINMARGIN", "titulo": "Women's College Basketball Winning Margin", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNCAAWBWINS", "titulo": "Women's College Basketball Win Totals", "tags": ["Basketball"], "ev": 2, "n": 2, "hist": 0, "convol": 2, "vol": 100, "desde": ["2026-12-21"], "hasta": ["2026-12-21"]}
+{"serie": "KXNEWCOACHLAL", "titulo": "New Lakers coach", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNEXTTEAMCHRISPAUL", "titulo": "Next Team Chris Paul", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNEXTTEAMGIANNIS", "titulo": "Giannis next team", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 60, "convol": 53, "vol": 23634829, "desde": ["2025-10-21"], "hasta": ["2026-02-06"]}
+{"serie": "KXNEXTTEAMLEBRON", "titulo": "Lebron's Next Team", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 30, "convol": 8, "vol": 43590, "desde": ["2025-10-21"], "hasta": ["2025-10-21"]}
+{"serie": "KXNKLGAME", "titulo": "Lithuania NKL Game", "tags": ["Basketball"], "ev": 90, "n": 180, "hist": 0, "convol": 172, "vol": 305329, "desde": ["2026-11-19"], "hasta": ["2026-12-19"]}
+{"serie": "KXNL", "titulo": "National League Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXNLGAME", "titulo": "National League Game", "tags": ["Hockey"], "ev": 309, "n": 232, "hist": 442, "convol": 662, "vol": 1246879, "desde": ["2026-02-24"], "hasta": ["2026-12-21"]}
+{"serie": "KXNM1GAME", "titulo": "France National Division 1 Game", "tags": ["Basketball"], "ev": 38, "n": 76, "hist": 0, "convol": 75, "vol": 63426, "desde": ["2026-11-17"], "hasta": ["2026-12-18"]}
+{"serie": "KXNZNBLGAME", "titulo": "New Zealand NBL Game", "tags": ["Basketball"], "ev": 100, "n": 0, "hist": 200, "convol": 200, "vol": 3712570, "desde": ["2026-04-23"], "hasta": ["2026-08-09"]}
+{"serie": "KXOTDBASKETBALL", "titulo": "Off The Dribble Basketball", "tags": ["Basketball"], "ev": 8, "n": 0, "hist": 17, "convol": 16, "vol": 27210, "desde": ["2026-05-31"], "hasta": ["2026-06-01"]}
+{"serie": "KXPBAGAME", "titulo": "Philippines PBA Game", "tags": ["Basketball"], "ev": 60, "n": 44, "hist": 90, "convol": 134, "vol": 2438791, "desde": ["2026-07-24"], "hasta": ["2026-12-20"]}
+{"serie": "KXPBASPREAD", "titulo": "Philippines PBA Spread", "tags": ["Basketball"], "ev": 10, "n": 120, "hist": 0, "convol": 72, "vol": 7795, "desde": ["2026-12-04"], "hasta": ["2026-12-20"]}
+{"serie": "KXPBATOTAL", "titulo": "Philippines PBA Total", "tags": ["Basketball"], "ev": 10, "n": 110, "hist": 0, "convol": 85, "vol": 7761, "desde": ["2026-12-04"], "hasta": ["2026-12-20"]}
+{"serie": "KXPHKLGAME", "titulo": "Croatia Premijer Liga Game", "tags": ["Basketball"], "ev": 76, "n": 96, "hist": 76, "convol": 168, "vol": 446552, "desde": ["2026-09-26"], "hasta": ["2026-12-20"]}
+{"serie": "KXPHLGAME", "titulo": "Polish Hockey Game", "tags": ["Hockey"], "ev": 80, "n": 142, "hist": 50, "convol": 187, "vol": 89486, "desde": ["2026-10-20"], "hasta": ["2026-12-20"]}
+{"serie": "KXPLAYTOGETHERJBJT", "titulo": "Tatum and Brown Celtics", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 2, "convol": 2, "vol": 111538, "desde": ["2026-03-07"], "hasta": ["2026-07-26"]}
+{"serie": "KXPLEAGUEGAME", "titulo": "Taiwan P. League+", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXPLKGAME", "titulo": "Poland PLK Game", "tags": ["Basketball"], "ev": 54, "n": 80, "hist": 28, "convol": 108, "vol": 1773093, "desde": ["2026-05-27"], "hasta": ["2026-12-21"]}
+{"serie": "KXQUADRUPLEDOUBLE", "titulo": "Quadruple Double", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 1, "convol": 1, "vol": 2186507, "desde": ["2026-06-14"], "hasta": ["2026-06-14"]}
+{"serie": "KXRECORDNBABEST", "titulo": "Best Pro Basketball Record", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 30, "convol": 30, "vol": 335524, "desde": ["2026-04-09"], "hasta": ["2026-04-09"]}
+{"serie": "KXROMLNBMGAME", "titulo": "Romania Division A Game", "tags": ["Basketball"], "ev": 28, "n": 56, "hist": 0, "convol": 56, "vol": 304240, "desde": ["2026-11-19"], "hasta": ["2026-12-21"]}
+{"serie": "KXSBLGAME", "titulo": "Slovakia SBL Game", "tags": ["Basketball"], "ev": 70, "n": 86, "hist": 76, "convol": 160, "vol": 526758, "desde": ["2026-05-29"], "hasta": ["2026-12-22"]}
+{"serie": "KXSBLSPREAD", "titulo": "Slovakia SBL Spread", "tags": ["Basketball"], "ev": 66, "n": 492, "hist": 420, "convol": 527, "vol": 134359, "desde": ["2026-09-24"], "hasta": ["2026-12-22"]}
+{"serie": "KXSBLTOTAL", "titulo": "Slovakia SBL Total", "tags": ["Basketball"], "ev": 66, "n": 451, "hist": 385, "convol": 623, "vol": 105967, "desde": ["2026-09-24"], "hasta": ["2026-12-22"]}
+{"serie": "KXSECREG", "titulo": "SEC Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 690200, "desde": ["2026-03-04"], "hasta": ["2026-03-04"]}
+{"serie": "KXSESBLGAME", "titulo": "Sweden SBL Game", "tags": ["Basketball"], "ev": 94, "n": 118, "hist": 86, "convol": 204, "vol": 1590348, "desde": ["2026-09-25"], "hasta": ["2026-12-19"]}
+{"serie": "KXSHAI20PTREC", "titulo": "Shai 20+ Point Streak", "tags": ["Basketball"], "ev": 2, "n": 0, "hist": 19, "convol": 19, "vol": 276886, "desde": ["2026-03-10"], "hasta": ["2026-10-23"]}
+{"serie": "KXSHL", "titulo": "SHL Champion", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSHLGAME", "titulo": "SHL Game", "tags": ["Hockey"], "ev": 350, "n": 188, "hist": 558, "convol": 737, "vol": 1392043, "desde": ["2026-01-15"], "hasta": ["2026-12-19"]}
+{"serie": "KXSKLGAME", "titulo": "Slovenia 1. SKL Game", "tags": ["Basketball"], "ev": 61, "n": 80, "hist": 58, "convol": 138, "vol": 638689, "desde": ["2026-09-22"], "hasta": ["2026-12-19"]}
+{"serie": "KXSLBGAME", "titulo": "England Super League Basketball Game", "tags": ["Basketball"], "ev": 74, "n": 100, "hist": 68, "convol": 167, "vol": 487954, "desde": ["2026-09-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXSLBSPREAD", "titulo": "England Super League Basketball Spread", "tags": ["Basketball"], "ev": 74, "n": 600, "hist": 408, "convol": 841, "vol": 240943, "desde": ["2026-09-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXSLBTOTAL", "titulo": "England Super League Basketball Total", "tags": ["Basketball"], "ev": 74, "n": 550, "hist": 374, "convol": 838, "vol": 199392, "desde": ["2026-09-23"], "hasta": ["2026-12-20"]}
+{"serie": "KXSOBBALLGAME", "titulo": "Summer Olympics Men's Basketball Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSOBBALLQUAL", "titulo": "Summer Olympics Basketball Qualification", "tags": ["2028 Olympics"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSONICS", "titulo": "Blazers become Sonics", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSOWBBALLGAME", "titulo": "Summer Olympics Women's Basketball Game", "tags": ["Basketball"], "ev": 15, "n": 0, "hist": 30, "convol": 30, "vol": 288030, "desde": ["2026-08-17"], "hasta": ["2026-08-24"]}
+{"serie": "KXSOWBBALLSPREAD", "titulo": "Summer Olympics Women's Basketball Spread", "tags": ["Basketball"], "ev": 15, "n": 0, "hist": 120, "convol": 72, "vol": 23667, "desde": ["2026-08-17"], "hasta": ["2026-08-24"]}
+{"serie": "KXSOWBBALLTOTAL", "titulo": "Summer Olympics Women's Basketball Total", "tags": ["Basketball"], "ev": 15, "n": 0, "hist": 120, "convol": 62, "vol": 27398, "desde": ["2026-08-17"], "hasta": ["2026-08-24"]}
+{"serie": "KXSPBGAME", "titulo": "Venezuela Superliga Game", "tags": ["Basketball"], "ev": 17, "n": 0, "hist": 34, "convol": 34, "vol": 448533, "desde": ["2026-05-28"], "hasta": ["2026-06-19"]}
+{"serie": "KXSPORTSIGNAHOR", "titulo": "Al Horford", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 30, "convol": 4, "vol": 9139, "desde": ["2025-10-07"], "hasta": ["2025-10-07"]}
+{"serie": "KXSPORTSIGNLBJ", "titulo": "LeBron James sign", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 30, "convol": 3, "vol": 1929, "desde": ["2025-06-30"], "hasta": ["2025-06-30"]}
+{"serie": "KXSPORTSOWNERLBJ", "titulo": "LBJ owning team", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSTEPHDEAL", "titulo": "Steph Curry Endorsement Deal", "tags": ["Basketball"], "ev": 1, "n": 1, "hist": 0, "convol": 1, "vol": 42447, "desde": ["2026-11-08"], "hasta": ["2026-11-08"]}
+{"serie": "KXSTEPHPARTERNSHIP", "titulo": "Stephen Curry Partnership", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXSTEPHSHOEDEAL", "titulo": "Steph Curry Shoe Deal", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXTATUMRETURN", "titulo": "When Will Jayson Tatum Play His Next Game", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 726892, "desde": ["2026-02-28"], "hasta": ["2026-03-07"]}
+{"serie": "KXTBLGAME", "titulo": "Turkey TBL Game", "tags": ["Basketball"], "ev": 40, "n": 80, "hist": 0, "convol": 80, "vol": 274590, "desde": ["2026-11-20"], "hasta": ["2026-12-20"]}
+{"serie": "KXTBTGAME", "titulo": "TBT Hoops Game", "tags": ["Basketball"], "ev": 22, "n": 0, "hist": 44, "convol": 38, "vol": 350640, "desde": ["2026-07-23"], "hasta": ["2026-08-02"]}
+{"serie": "KXTEAMSINNCAABBWS", "titulo": "Teams in College Baseball Finals", "tags": ["Baseball"], "ev": 1, "n": 0, "hist": 16, "convol": 16, "vol": 86113, "desde": ["2026-06-14"], "hasta": ["2026-06-18"]}
+{"serie": "KXTEAMSINSC", "titulo": "Teams in Stanley Cup", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 102, "convol": 95, "vol": 1326693, "desde": ["2026-04-16"], "hasta": ["2026-05-30"]}
+{"serie": "KXTEMPPLAYERPTS", "titulo": "Temp Player Pts", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXTEMPSAVES", "titulo": "temp goalie saves", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXTNCBASKETBALL", "titulo": "TNC Basketball", "tags": ["Basketball"], "ev": 12, "n": 0, "hist": 24, "convol": 18, "vol": 4922, "desde": ["2026-01-27"], "hasta": ["2026-04-26"]}
+{"serie": "KXTRADEOFFNBA", "titulo": "Pro basketball trades offseason", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 8, "convol": 8, "vol": 190383, "desde": ["2025-07-02"], "hasta": ["2025-10-28"]}
+{"serie": "KXUNRIVALEDGAME", "titulo": "Unrivaled Basketball Game", "tags": ["Basketball"], "ev": 41, "n": 0, "hist": 82, "convol": 82, "vol": 253702, "desde": ["2026-01-10"], "hasta": ["2026-03-05"]}
+{"serie": "KXVBAGAME", "titulo": "Vietnam VBA Game", "tags": ["Basketball"], "ev": 64, "n": 0, "hist": 128, "convol": 128, "vol": 1287035, "desde": ["2026-05-28"], "hasta": ["2026-09-27"]}
+{"serie": "KXVTB", "titulo": "Russia VTB United Champion", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXVTBGAME", "titulo": "Russia VTB United Game", "tags": ["Basketball"], "ev": 194, "n": 100, "hist": 302, "convol": 402, "vol": 9161647, "desde": ["2026-02-07"], "hasta": ["2026-12-22"]}
+{"serie": "KXVTBSPREAD", "titulo": "Russia VTB United Spread", "tags": ["Basketball"], "ev": 83, "n": 600, "hist": 480, "convol": 1012, "vol": 315122, "desde": ["2026-09-25"], "hasta": ["2026-12-22"]}
+{"serie": "KXVTBTOTAL", "titulo": "Russia VTB United Total", "tags": ["Basketball"], "ev": 83, "n": 550, "hist": 440, "convol": 941, "vol": 296456, "desde": ["2026-09-25"], "hasta": ["2026-12-22"]}
+{"serie": "KXWBBALLTEAMUSA", "titulo": "Summer Olympics USA Women's Basketball Team", "tags": ["2028 Olympics"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWCBAGAME", "titulo": "China CBA (W) Game", "tags": ["Basketball"], "ev": 75, "n": 150, "hist": 0, "convol": 145, "vol": 181535, "desde": ["2026-11-14"], "hasta": ["2026-12-22"]}
+{"serie": "KXWCCREG", "titulo": "West Coast Conference Regular Season Champions", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 12, "convol": 12, "vol": 175852, "desde": ["2026-03-10"], "hasta": ["2026-03-10"]}
+{"serie": "KXWDBBLGAME", "titulo": "Women's Bundesliga Basketball Game", "tags": ["Basketball"], "ev": 34, "n": 62, "hist": 20, "convol": 80, "vol": 134139, "desde": ["2026-10-17"], "hasta": ["2026-12-20"]}
+{"serie": "KXWEUROBASKETGAME", "titulo": "EuroBasket (W) Game", "tags": ["Basketball"], "ev": 36, "n": 72, "hist": 0, "convol": 71, "vol": 255769, "desde": ["2026-11-12"], "hasta": ["2026-11-17"]}
+{"serie": "KXWEUROCUPGAME", "titulo": "Women's FIBA EuroCup Game", "tags": ["Basketball"], "ev": 1, "n": 2, "hist": 0, "convol": 2, "vol": 480, "desde": ["2026-12-02"], "hasta": ["2026-12-02"]}
+{"serie": "KXWEUROLEAGUEGAME", "titulo": "EuroLeague (W) Game", "tags": ["Basketball"], "ev": 46, "n": 76, "hist": 32, "convol": 108, "vol": 337495, "desde": ["2026-10-21"], "hasta": ["2026-12-16"]}
+{"serie": "KXWFIBAGAME", "titulo": "Women's FIBA Game", "tags": ["Basketball"], "ev": 36, "n": 0, "hist": 72, "convol": 72, "vol": 9241695, "desde": ["2026-09-04"], "hasta": ["2026-09-13"]}
+{"serie": "KXWFIBASPREAD", "titulo": "Women's FIBA Spread", "tags": ["Basketball"], "ev": 36, "n": 0, "hist": 311, "convol": 311, "vol": 1792267, "desde": ["2026-09-04"], "hasta": ["2026-09-13"]}
+{"serie": "KXWFIBATOTAL", "titulo": "Women's FIBA Total", "tags": ["Basketball"], "ev": 36, "n": 0, "hist": 324, "convol": 324, "vol": 2507536, "desde": ["2026-09-04"], "hasta": ["2026-09-13"]}
+{"serie": "KXWFIBAWC", "titulo": "Women's FIBA World Cup Winner", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 16, "convol": 11, "vol": 135627, "desde": ["2026-09-14"], "hasta": ["2026-09-14"]}
+{"serie": "KXWIBPLGAME", "titulo": "Women's Iceland Premier League Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWINSTREAKOKC", "titulo": "OKC Win Streak", "tags": ["Basketball"], "ev": 1, "n": 0, "hist": 6, "convol": 6, "vol": 102335, "desde": ["2025-12-14"], "hasta": ["2026-03-29"]}
+{"serie": "KXWKBLGAME", "titulo": "Korea KBL (W) Game", "tags": ["Basketball"], "ev": 31, "n": 62, "hist": 0, "convol": 62, "vol": 307005, "desde": ["2026-11-16"], "hasta": ["2026-12-21"]}
+{"serie": "KXWMARMAD", "titulo": "Women's College Basketball Champion", "tags": ["Basketball"], "ev": 68, "n": 0, "hist": 484, "convol": 260, "vol": 110102841, "desde": ["2025-03-20"], "hasta": ["2026-04-05"]}
+{"serie": "KXWMARMAD1SEED", "titulo": "Women's March Madness 1 Seeds", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWMARMADROUND", "titulo": "Reach March Madness Round", "tags": ["Basketball"], "ev": 5, "n": 0, "hist": 368, "convol": 189, "vol": 440765, "desde": ["2026-03-16"], "hasta": ["2026-04-04"]}
+{"serie": "KXWMARMADSEED", "titulo": "Women's College Basketball Tournament Seeds", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWNBLGAME", "titulo": "NBL Australia (W) Game", "tags": ["Basketball"], "ev": 39, "n": 76, "hist": 2, "convol": 78, "vol": 787677, "desde": ["2026-10-23"], "hasta": ["2026-12-22"]}
+{"serie": "KXWO-HOCKEY", "titulo": "Winter Olympics Hockey", "tags": ["Olympics"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWOHOCKEY", "titulo": "Winter Olympics Hockey", "tags": ["Hockey", "Olympics"], "ev": 4, "n": 0, "hist": 44, "convol": 44, "vol": 30292794, "desde": ["2026-02-16"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOMHOCKEY", "titulo": "Winter Olympics Men's Hockey", "tags": ["Hockey", "Olympics"], "ev": 29, "n": 0, "hist": 58, "convol": 58, "vol": 27713248, "desde": ["2026-02-11"], "hasta": ["2026-02-21"]}
+{"serie": "KXWOMHOCKEYFGOAL", "titulo": "Winter Olympics Hockey First Goal", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 32, "convol": 32, "vol": 337544, "desde": ["2026-02-22"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOMHOCKEYFIRSTGOAL", "titulo": "Winter Olympics Hockey First Goal", "tags": ["Hockey"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWOMHOCKEYGOAL", "titulo": "Olympic Hockey Goalscorer", "tags": ["Hockey"], "ev": 1, "n": 0, "hist": 32, "convol": 32, "vol": 425604, "desde": ["2026-02-22"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOMHOCKEYMVP", "titulo": "Men's Winter Olympics Hockey MVP", "tags": ["Hockey", "Olympics"], "ev": 1, "n": 0, "hist": 37, "convol": 37, "vol": 3279104, "desde": ["2026-02-22"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOMHOCKEYSPREAD", "titulo": "Winter Olympics Men's Hockey Spread", "tags": ["Hockey", "Olympics"], "ev": 30, "n": 0, "hist": 125, "convol": 120, "vol": 3707937, "desde": ["2026-02-11"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOMHOCKEYTOTAL", "titulo": "Winter Olympics Men's Hockey Goal Total", "tags": ["Hockey", "Olympics"], "ev": 30, "n": 0, "hist": 210, "convol": 199, "vol": 4812049, "desde": ["2026-02-11"], "hasta": ["2026-02-22"]}
+{"serie": "KXWOWHOCKEY", "titulo": "Winter Olympics Women's Hockey", "tags": ["Hockey", "Olympics"], "ev": 27, "n": 0, "hist": 54, "convol": 54, "vol": 5020364, "desde": ["2026-02-05"], "hasta": ["2026-02-19"]}
+{"serie": "KXWSBLGAME", "titulo": "Sweden SBL Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+{"serie": "KXWSESBLGAME", "titulo": "Women's Sweden SBL Game", "tags": ["Basketball"], "ev": 0, "n": 0, "hist": 0, "convol": 0, "vol": 0, "desde": [], "hasta": []}
+errores {('api.elections.kalshi.com', 429): 174} 14.6 min
