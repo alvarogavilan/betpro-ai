@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 19:47 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 20:09 UTC.
 
 ## Balance
 
@@ -17,11 +17,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-22 | directo_lab | FC Porto B – Sporting CP B | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-22 | directo_lab | Ghazl Al Mehalla – Al Mokawloon Al Arab | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | National Bank – Olympic El Qanah FC | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Notts County – Blackpool | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Braga – Académico de Viseu | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-22 | directo_lab | Ghazl Al Mehalla – Al Mokawloon Al Arab | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-22 | directo_lab | İstanbul Başakşehir – Bursaspor | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-22 | directo_lab | İstanbul Başakşehir – Bursaspor | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-22 | directo_lab | Asyut Petroleum – ENPPI | Menos de 2,5 goles del partido (iba 1-1, min 86) | 1,39 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-22 | directo_lab | Adana 1954 – Amed Sportif | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ❌ 1-3 | 0,00 € |
 | 2026-12-22 | directo_lab | Sumqayit – FC Kapaz | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-0 | 0,00 € |
