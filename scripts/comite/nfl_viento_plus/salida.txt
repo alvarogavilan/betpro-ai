@@ -199,3 +199,9 @@ RESUMEN: 15 familias, 47 variantes · pasan ENTRENO+ELEGIR 3 (azar ~0.6) · apru
    2026-12-13 CHI@MIA línea 39.5 total 52 → pierde · viento 17 · ERA5 10 rachas 28 ángulo eje 18° lluvia 1.5 T 26 °C · −6 días 18.6
    2026-12-13 DEN@NYJ línea 43.5 total 46 → pierde · viento 10 · ERA5 7 rachas 17 ángulo eje 2° lluvia 0.0 T 12 °C · −6 días 7.4
    2026-12-13 HOU@WAS línea 44.5 total 41 → GANA · viento 11 · ERA5 8 rachas 21 ángulo eje 59° lluvia 0.0 T 13 °C · −6 días 9.3
+
+7) Polymarket (última operación real ≥30 min antes del saque, sin comisión) · «menos» en estadios al aire libre
+   first_half_team_totals temporadas ['2026'] · todos   +3.1% n 107 z+0.29 · viento ≥10  +10.0% n  36 z+0.57 · viento ≥12   +7.6% n  16 z+0.35
+   first_half_totals      temporadas ['2026'] · todos   +0.5% n 165 z+0.07 · viento ≥10   -3.4% n  45 z-0.26 · viento ≥12  -15.0% n  21 z-0.79
+   team_totals            temporadas ['2026'] · todos  +10.8% n 380 z+1.40 · viento ≥10  +20.3% n 106 z+1.21 · viento ≥12  +33.1% n  49 z+1.06
+   totals                 temporadas ['2026'] · todos   +3.6% n1856 z+1.08 · viento ≥10  +12.0% n 508 z+1.86 · viento ≥12  +18.9% n 203 z+1.57
