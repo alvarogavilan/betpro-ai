@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p d; pip -q install pdfplumber
           cd scripts/comite/nba_fondo; read -r -a A <<< "$ORDEN"
-          [[ "${A[0]}" =~ ^[a-z_]+\.py$ ]] || exit 1
+          [[ "${A[0]}" =~ ^[a-z0-9_]+\.py$ ]] || exit 1
           SALIDA="$GITHUB_WORKSPACE/d" timeout 330m python3 "${A[@]}" 2>&1 | tee "$GITHUB_WORKSPACE/d/log_${A[0]%.py}_$TROZO.txt" || true
           ls -la "$GITHUB_WORKSPACE/d"
       - name: Subir a la rama nba-fondo-datos
