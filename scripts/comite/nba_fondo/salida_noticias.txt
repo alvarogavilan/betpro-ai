@@ -166,4 +166,50 @@ props Polymarket con jugador 0.9699 ['alexandre sarr', 'nicolas claxton', 'dejou
    alta ≥20 pts, +10 min → Más                                         -17.8% n   94 z-1.83 |  -14.7% n   40 z-0.97 | ciego no mirado
    alta ≥20 pts, +10 min → Menos                                        +9.0% n  102 z+0.95 |   +6.9% n   43 z+0.47 | ciego no mirado
 
-=== L · noticia de lesión (parte oficial): 6 familias, 144 variantes (36 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~0.9) · aprueban 0 (azar ~0.05 sin corregir)
+[L hándicap (Kalshi)]
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → en contra                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → en contra                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → en contra                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → en contra               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → en contra                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → en contra                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → en contra                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → en contra               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[L hándicap (Polymarket)]
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo          -9.8% n  149 z-1.22 |   -9.7% n   72 z-0.82 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → en contra                     -5.8% n  157 z-0.79 |   -4.3% n   75 z-0.40 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo         -7.2% n  140 z-0.88 |  -10.0% n   72 z-0.88 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → en contra                    -6.6% n  147 z-0.89 |   -7.4% n   72 z-0.67 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo    -16.8% n   61 z-1.34 |  -44.9% n   24 z-2.51 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → en contra                -5.9% n   63 z-0.50 |  +29.7% n   24 z+1.70 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo    -9.0% n   63 z-0.72 |  -33.7% n   23 z-1.74 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → en contra               -0.7% n   63 z-0.06 |  +23.8% n   24 z+1.30 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          +9.6% n  113 z+1.10 |  +11.7% n   43 z+0.84 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → en contra                    -15.5% n  110 z-1.68 |  -20.0% n   44 z-1.36 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         +5.0% n  105 z+0.55 |   +9.5% n   44 z+0.68 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → en contra                   -12.7% n  114 z-1.42 |  -18.6% n   43 z-1.25 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo    +14.9% n   83 z+1.48 |   +3.0% n   36 z+0.19 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → en contra               -18.9% n   83 z-1.80 |  -12.7% n   36 z-0.77 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo   +11.2% n   82 z+1.10 |   +3.0% n   36 z+0.19 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → en contra              -20.0% n   86 z-1.96 |  -10.8% n   35 z-0.64 | ciego no mirado
+
+[L ir con la noticia (≥20 pts, última hora y media)]
+   ganador, Kalshi, +2 min                                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   ganador, Kalshi, +10 min                                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   ganador, Polymarket, +2 min                                          +6.3% n  153 z+0.78 |  +15.0% n   59 z+0.96 | ciego no mirado
+   ganador, Polymarket, +10 min                                         +5.9% n  153 z+0.74 |  +15.4% n   59 z+0.97 | ciego no mirado
+   hándicap, Kalshi, +2 min                                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, Kalshi, +10 min                                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   hándicap, Polymarket, +2 min                                         +3.4% n  139 z+0.43 |  +12.4% n   59 z+1.05 | ciego no mirado
+   hándicap, Polymarket, +10 min                                        +4.0% n  139 z+0.52 |  +10.0% n   59 z+0.83 | ciego no mirado
+
+=== L · noticia de lesión (parte oficial): 9 familias, 184 variantes (52 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~1.3) · aprueban 0 (azar ~0.07 sin corregir)

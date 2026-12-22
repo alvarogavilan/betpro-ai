@@ -37,7 +37,7 @@ for dt in (-60, -30, -15, -5, 0, 2, 5, 10, 20, 40):
         a = [KA.cot(kal_ml(r.id, r.eq == r.hid, 0) or -1, r.s + x * 60) for x in (-90, dt)]; v.append(np.mean(a[1]) - np.mean(a[0]))
     tab[dt] = (round(100 * np.nanmean(v), 2), int(np.isfinite(v).sum()))
 print('Kalshi: cambio medio (¢) del precio del equipo que pierde a un jugador ≥20 pts, contra 90 min antes del parte:', tab)
-B = Bloque('L · noticia de lesión (parte oficial)')
+B = Bloque('L · noticia de lesión (parte oficial)'); REG = []
 for casa in 'kp':
     for que in ('baja', 'alta'):
         for u in (15, 20):
@@ -50,6 +50,7 @@ for casa in 'kp':
                             esloc = r.eq == r.hid; foco = int(esloc if lado == 'favor' else not esloc); t0 = r.s + lat * 60; w = float((G.ph[r.id] > G.pa[r.id]) == bool(foco))
                             p = KA.cot(kal_ml(r.id, foco, 0) or -1, t0)[1] if casa == 'k' else poly_ml(r.id, foco, t0, t0 + 600)
                             y.append(ganancia(p, w, casa) if p == p and .03 <= p <= .97 else np.nan)
+                        if u == 20 and hmin and lado == ('contra' if que == 'baja' else 'favor'): REG += [('ganador', casa, lat, i, e, z) for i, e, z in zip(d.id, d.et, y)]
                         B.var(f'L ganador ({"Kalshi" if casa == "k" else "Polymarket"})', f'{que} ≥{u} pts, {hn}, +{lat} min → a {lado} de su equipo', y, d.id, d.et)
 # ---- props de puntos/asistencias/rebotes de los compañeros
 from cotiza import props_kalshi, props_poly
@@ -92,4 +93,33 @@ for casa in 'kp':
                 if c: x = min(c, key=lambda z: z[0]); R.append((r.id, r.et, ganancia(x[1], x[3], casa), ganancia(x[2], 1 - x[3], casa)))
             R = pd.DataFrame(R, columns='id et m n'.split())
             for l, ln in (('m', 'Más'), ('n', 'Menos')): B.var(f'L total ({"Kalshi" if casa == "k" else "Polymarket"})', f'{que} ≥20 pts, +{lat} min → {ln}', R[l], R.id, R.et)
+# ---- hándicap principal
+k3 = pd.read_parquet(S + '/km.parquet'); k3 = k3[(k3.s == 'SPREAD') & k3.id.isin(E.id) & k3.y.isin([0, 1])]; K3 = Kalshi(S, k3.tid.unique()); k3['e_'] = k3.ticker.str.rsplit('-', n=1).str[1].str.extract(r'^([A-Z]+)')[0]
+k3['ah'] = [int(e == INV.get(G.h[int(i)], G.h[int(i)])) for e, i in zip(k3.e_, k3.id)]; k3 = {int(i): d for i, d in k3.groupby('id')}
+p3 = pd.read_parquet(S + '/pmk.parquet'); p3 = p3[(p3.mt == 'spreads') & (p3.ah >= 0) & p3.gid.isin(E.id)]; P3 = Poly(S, p3.id.unique()); p3 = {i: d for i, d in p3.groupby('gid')}
+for casa in 'kp':
+    for que in ('baja', 'alta'):
+        for hn, hm in (('cualquier hora', 99), ('última hora y media', 1.5)):
+            for lat in (2, 10):
+                R = []
+                for r in E[(E.que == que) & (E.l_pts >= 20) & (E.h <= hm)].drop_duplicates('id').itertuples():
+                    d = (k3 if casa == 'k' else p3).get(r.id); t0 = r.s + lat * 60; c = []
+                    if d is None: continue
+                    for q in d.itertuples():
+                        if casa == 'k':
+                            b, a = K3.cot(q.tid, t0)
+                            if a - b <= .06: c.append((abs((a + b) / 2 - .5), a, 1 - b, q.y, q.ah))
+                        else:
+                            a, b = P3.compra(q.id, 0, t0, t0 + 1200), P3.compra(q.id, 1, t0, t0 + 1200)
+                            if a == a or b == b: c.append((abs((a if a == a else 1 - b) - .5), a, b, q.ra, q.ah))
+                    if c:
+                        x = min(c, key=lambda z: z[0]); f = ganancia(x[1], x[3], casa), ganancia(x[2], 1 - x[3], casa)
+                        if x[4] != int(r.eq == r.hid): f = f[::-1]                      # f[0] = a favor del equipo del protagonista
+                        R.append((r.id, r.et) + f)
+                R = pd.DataFrame(R, columns='id et m n'.split())
+                if hm < 9: REG += [('hándicap', casa, lat, i, e, z) for i, e, z in zip(R.id, R.et, R['n' if que == 'baja' else 'm'])]
+                for l, ln in (('m', 'a favor de su equipo'), ('n', 'en contra')): B.var(f'L hándicap ({"Kalshi" if casa == "k" else "Polymarket"})', f'{que} ≥20 pts, {hn}, +{lat} min → {ln}', R[l], R.id, R.et)
+# ---- las dos juntas: ir con la noticia (añadida con ENTRENO+ELEGIR vistos en Polymarket, antes de mirar ningún CIEGO y antes de tener Kalshi)
+REG = pd.DataFrame(REG, columns='mk casa lat id et y'.split()).drop_duplicates(['mk', 'casa', 'lat', 'id'])
+for (mk, casa, lat), d in REG.groupby(['mk', 'casa', 'lat']): B.var('L ir con la noticia (≥20 pts, última hora y media)', f'{mk}, {"Kalshi" if casa == "k" else "Polymarket"}, +{lat} min', d.y, d.id, d.et)
 B.resumen()
