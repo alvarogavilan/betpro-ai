@@ -6,9 +6,6 @@ on:
       modos:
         description: 'itf pre kalshi_lista kalshi'
         default: 'itf pre kalshi'
-  push:
-    branches: [claude/tenis-fondo]
-    paths: ['scripts/comite/tenis_fondo/pedido.txt']
 permissions:
   contents: write
 env:

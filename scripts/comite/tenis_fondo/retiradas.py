@@ -23,4 +23,4 @@ m = tasa(a).join(tasa(b), lsuffix='a', rsuffix='b', how='inner'); ra, rb = m.sum
 P(f'persistencia por jugador (≤2021 → ≥2022, {len(m)} jugadores con ≥80 partidos en cada tramo): correlación {np.corrcoef(ra, rb)[0, 1]:.2f}; tasa media {100 * rb.mean():.2f} %')
 q = pd.qcut(ra.rank(method='first'), 5, labels=False); P('quintiles por tasa pasada → tasa futura %:', {int(k): round(100 * v, 2) for k, v in (m.sumb.groupby(q).sum() / m.sizeb.groupby(q).sum()).items()})
 R = pickle.load(open(sys.argv[2], 'rb')); t = [e for e in R if not e['dobles'] and not e['junior']]; P('Polymarket: individuales', len(t), 'nulos 0,50/0,50', sum(e['nulo'] for e in t), f'({100 * np.mean([e["nulo"] for e in t]):.1f} %)')
-P('máximo valor de la norma: si la casa ANULA cuando no se completa el 1.er set, quien apuesta contra el retirado pierde ese acierto; con ~0,8 % de casos y margen de casa ≥5 %, la diferencia de norma no paga el margen')
+P('norma de liquidación: la retirada antes de acabar el 1.er set, la única que cambia entre casas, ocurre en ~0,4–0,8 % de los partidos')
