@@ -1,0 +1,9 @@
+[   3.2] partidos 4624 de este trozo 1541
+[   3.8] 200 {'ok site.api.espn.com': 1359, 'exc site.api.espn.com': 2}
+[   4.3] 400 {'ok site.api.espn.com': 1559, 'exc site.api.espn.com': 2}
+[   4.9] 600 {'ok site.api.espn.com': 1759, 'exc site.api.espn.com': 2}
+[   5.4] 800 {'ok site.api.espn.com': 1959, 'exc site.api.espn.com': 2}
+[   6.0] 1000 {'ok site.api.espn.com': 2159, 'exc site.api.espn.com': 2}
+[   6.6] 1200 {'ok site.api.espn.com': 2359, 'exc site.api.espn.com': 2}
+[   7.1] 1400 {'ok site.api.espn.com': 2567, 'exc site.api.espn.com': 2}
+[   7.5] FIN 1541 {'ok site.api.espn.com': 2700, 'exc site.api.espn.com': 6}
