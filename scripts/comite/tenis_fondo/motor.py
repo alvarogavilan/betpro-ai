@@ -77,9 +77,10 @@ ALT = {'quito': 2850, 'bogota': 2600, 'colsanitas': 2600, 'la paz': 3650, 'mexic
 
 def nivel(e):
     t = e['torneo']
-    if 'itf' in e['dep']: return 'itf_f' if e['sexo'] == 'F' else 'itf_m'
     if e['junior']: return 'junior'
     if e['dobles']: return 'dobles'
+    if 'utr' in e['dep'] or t.startswith('UTR'): return 'utr'
+    if 'itf' in e['dep']: return 'itf_f' if e['sexo'] == 'F' else 'itf_m'
     if GS.search(t): return ('gs_clasif_' if e['clasif'] else 'gs_') + ('f' if e['sexo'] == 'F' else 'm')
     pr = PRINC.search(t) or e['dep'] == 'daviscup'
     b = ('wta' if e['sexo'] == 'F' else 'atp') if pr else ('wta125' if e['sexo'] == 'F' else 'challenger')

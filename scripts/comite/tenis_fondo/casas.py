@@ -68,5 +68,5 @@ for r in C.itertuples():
     for x in J: hist[x['k']].append((r.t, r.tourney_id))
 if MET:
     f = lambda j: -np.mean([math.log(m[j]) for m in MET]); P(f'log-pérdida n {len(MET)}: Elo {f(0):.4f} · apertura {f(1):.4f} · cierre {f(2):.4f}'); P('corr(Elo−apertura, cierre−apertura)', round(float(np.corrcoef([m[0] - m[1] for m in MET], [m[2] - m[1] for m in MET])[0, 1]), 3))
-P(dict(chk)); P('\n##### A cuota de casa media'); r1 = B.examen(P, nmin=(80, 40, 40), ver_ciego='todo' if CIEGO else False); P('\n##### A la mejor cuota de cierre (optimista)'); BM.examen(P, nmin=(80, 40, 40), ver_ciego='todo' if CIEGO else False)
+P(dict(chk)); P('\n##### A cuota de casa media'); r1 = B.examen(P, nmin=(80, 40, 40), ver_ciego=bool(CIEGO)); P('\n##### A la mejor cuota de cierre (optimista)'); BM.examen(P, nmin=(80, 40, 40), ver_ciego=bool(CIEGO))
 pickle.dump(r1, open(sys.argv[2] + '.pkl', 'wb'))

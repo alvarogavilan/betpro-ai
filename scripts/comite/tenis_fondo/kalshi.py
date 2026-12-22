@@ -15,7 +15,8 @@ MK = {}
 for l in gzip.open(f'{D}/kalshi_mercados.jsonl.gz', 'rt'): m = json.loads(l); MK[m['ticker']] = m
 GAN = re.compile(r'MATCH$|WINNER$|GAME$|WINS?$')
 def niv(s):
-    s = s.upper(); return 'itf' if 'ITF' in s else 'menor' if 'CHALLENGER' in s or '125' in s else 'dobles' if 'DOUBLE' in s else 'exhib' if 'EXHIB' in s else 'principal'
+    s = s.upper(); pre = 'set ' if 'SETWINNER' in s else ''
+    return pre + ('itf' if 'ITF' in s else 'menor' if 'CHALLENGER' in s or '125' in s else 'dobles' if 'DOUBLE' in s else 'exhib' if 'EXHIB' in s else 'principal')
 BD = lambda x, cs: next((f'{a:.2f}-{b:.2f}' for a, b in zip(cs, cs[1:]) if a <= x < b), None)
 CO = [.02, .1, .2, .35, .5, .65, .8, .9, .98]
 B = Libro(); chk = Counter(); EVG = defaultdict(list)
@@ -34,10 +35,16 @@ def pon(fam, var, m, lado, p, clave=None):
     mu = float((SER.get(m['serie']) or {}).get('mult') or 1); y = float((m['result'] == 'yes') == (lado == 0))
     B.pon(fam, var, m['_i'], clave or m['event_ticker'], p, y, p + .07 * mu * p * (1 - p))
 nv = 0
-for l in gzip.open(f'{D}/kalshi_velas.jsonl.gz', 'rt'):
+def lineas(f):
+    try: yield from gzip.open(f, 'rt')
+    except EOFError: chk['fichero cortado al parar la descarga (muestra al azar)'] += 1
+for l in lineas(f'{D}/kalshi_velas.jsonl.gz'):
     x = json.loads(l); m = MK.get(x['t'])
     if not m or not x.get('m1'): chk['sin velas'] += 1; continue
-    v = np.array(x['m1'], dtype=float); m['_i'] = x['i']; nv += 1; g = niv(m['serie']); gan = GAN.search(m['serie']); chk[('ganador ' if gan else 'otro ') + g] += 1
+    v = np.array(x['m1'], dtype=float); m['_i'] = x['i']; nv += 1
+    v = v[(v[:, 1] == v[:, 1]) & (v[:, 2] == v[:, 2])]
+    if len(v) < 3: chk['sin libro'] += 1; continue
+    g = niv(m['serie']); gan = GAN.search(m['serie']); chk[('ganador ' if gan else 'otro ') + g] += 1
     if gan:
         EVG[m['event_ticker']].append((m, v, x.get('h1')))
     else:
@@ -65,7 +72,7 @@ for ev, ms in EVG.items():
             q = fila(v, mi, 6)
             if q is None or not (q[2] - q[1] <= .06): continue
             b = BD((q[1] + q[2]) / 2, CO)
-            if b: a = ask(v, mi, 0); pon('K2 mapa', f'previo {bp} ahora {b} min{mi}', m, 0, a, m['ticker']); pon('K2b mapa sin minuto', f'{g} previo {bp} ahora {b}', m, 0, a, m['ticker'])
+            if b: a = ask(v, mi, 0); pon('K2 mapa', f'{"set " if g.startswith("set") else ""}previo {bp} ahora {b} min{mi}', m, 0, a, m['ticker']); pon('K2b mapa sin minuto', f'{g} previo {bp} ahora {b}', m, 0, a, m['ticker'])
         w = v[(v[:, 0] >= 3) & (v[:, 0] <= 300)]
         if len(w) > 5:
             md = (w[:, 1] + w[:, 2]) / 2; hecho = set()
@@ -101,7 +108,7 @@ if EST != '-':
     for ev, ms in EVG.items():
         for m, v, h1 in ms:
             n = set(z(m.get('yes_sub_title') or ''))
-            if not n or not ms: continue
+            if not n or 'SETWINNER' in m['serie']: continue
             otros = [set(z(k[0].get('yes_sub_title') or '')) for k in ms if k[0] is not m]
             if len(otros) != 1: continue
             hit = None

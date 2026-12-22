@@ -11,7 +11,7 @@ from collections import Counter
 from motor import *
 R = pickle.load(open(sys.argv[1], 'rb')); CIEGO = len(sys.argv) > 3 and sys.argv[3]; LOG = open(sys.argv[2], 'w')
 def P(*a): s = ' '.join(map(str, a)); print(s, flush=True); LOG.write(s + '\n')
-GR = lambda n: 'principal' if n in ('atp', 'wta', 'gs_m', 'gs_f') else 'menor' if n in ('challenger', 'wta125') or 'clasif' in n else 'itf' if n.startswith('itf') else None
+GR = lambda n: 'principal' if n in ('atp', 'wta', 'gs_m', 'gs_f') else 'menor' if n in ('challenger', 'wta125') or 'clasif' in n else 'itf' if n.startswith('itf') or n == 'utr' else None
 B = Libro(); chk = Counter(); inicio_real = []
 bd = lambda x, cs: next((f'{a:.2f}-{b:.2f}' for a, b in zip(cs, cs[1:]) if a <= x < b), None)
 CP = [.5, .6, .7, .8, .9, 1.01]; CA = [.02, .1, .2, .35, .5, .65, .8, .9, .98]

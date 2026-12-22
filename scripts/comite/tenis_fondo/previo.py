@@ -14,7 +14,7 @@ B = Libro(); chk = Counter(); lg = lambda p: math.log(p / (1 - p))
 BP = [.02, .2, .35, .5, .65, .8, .98]; bd = lambda x, cs: next((f'{a:.2f}-{b:.2f}' for a, b in zip(cs, cs[1:]) if a <= x < b), None)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'continentes.py')).read())
 SLAM_LUNES = [T(x) for x in ('2026-01-19', '2026-05-24', '2026-06-29', '2026-08-31')]
-GR = lambda n: 'principal' if n in ('atp', 'wta', 'gs_m', 'gs_f') else 'menor' if n in ('challenger', 'wta125') or 'clasif' in n else 'itf' if n.startswith('itf') else None
+GR = lambda n: 'principal' if n in ('atp', 'wta', 'gs_m', 'gs_f') else 'menor' if n in ('challenger', 'wta125') or 'clasif' in n else 'itf' if n.startswith('itf') or n == 'utr' else None
 ELO = []; DEC = -30.   # decisión 30 min antes: el precio de referencia es ANTERIOR a la compra (la 1.ª versión usaba el de −2 min y fabricaba +30 %)
 for e in R:
     if not e.get('X'): chk['fuera'] += 1; continue
