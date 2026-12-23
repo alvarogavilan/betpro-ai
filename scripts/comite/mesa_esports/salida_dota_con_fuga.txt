@@ -1,0 +1,55 @@
+partidas 23676 con oro 0.998 con 1.er pick 0.98 · Radiant gana 0.515
+cruce mapa 1: 2228 · ganador coincide 0.9996 · inicio real − programado, mediana 0 min
+cruce mapa 2: 2137 · ganador coincide 0.9972 · inicio real − programado, mediana 71 min
+series cruzadas 2583 de 3470
+   oro min 10: logit(gana) = 0.84·precio + +0.318·(oro/1000), z del oro +11.0, n 2217 (ENTRENO+ELEGIR)
+   oro min 15: logit(gana) = 0.77·precio + +0.218·(oro/1000), z del oro +12.0, n 2301 (ENTRENO+ELEGIR)
+   oro min 20: logit(gana) = 0.71·precio + +0.202·(oro/1000), z del oro +13.1, n 2239 (ENTRENO+ELEGIR)
+   oro min 25: logit(gana) = 0.54·precio + +0.172·(oro/1000), z del oro +13.2, n 2138 (ENTRENO+ELEGIR)
+parches Dota en el periodo ['2025-12-16', '2026-03-24', '2026-11-18'] · {'7.39': 1758700831, '7.40': 1765847293, '7.41': 1774494329, '7.42': 1795094792}
+actualizaciones de juego CS2 8 de 200
+
+=== Dota 2 y parches de CS2: 102 variantes, 79 evaluables; pasan ENTRENO+ELEGIR 22 (azar ≈ 2.0 si el margen fuese 0)
+  [E4 lado/pick] 8 var. · 8 evaluables
+      Radiant + segundo pick                                                           -3.1% n  436 z-0.65 |   -9.9% n  256 z-1.48
+      segundo pick                                                                     -5.5% n  613 z-1.38 |  -11.3% n  311 z-1.92
+      Dire + primer pick                                                               -9.9% n  454 z-2.11 |  -11.2% n  262 z-1.89
+  [E3 servidor] 6 var. · 0 evaluables
+      servidor raro (≤5%) y habitual del rival (≥30%) → en contra                     +45.8% n    8 z+0.97 |  -26.0% n    4 z-0.41
+      servidor raro (≤5%) y habitual del rival (≥30%) → a favor                       -71.2% n    9 z-3.88 |  +10.3% n    5 z+0.35
+      servidor raro (≤10%) y habitual del rival (≥40%) → en contra                    -46.9% n    8 z-1.38 |  +33.5% n    4 z+0.63
+  [E2 suplente] 6 var. · 3 evaluables
+      ≥1 suplente y el rival completo → en contra (serie)                              +7.2% n   90 z+0.45 |   -3.9% n   42 z-0.27
+      ≥1 suplente y el rival completo → a favor (serie)                               +11.3% n  100 z+0.69 |   -6.2% n   42 z-0.38
+      ≥1 suplente y el rival completo → a favor (mapa)                                -12.8% n   86 z-1.28 |  -22.8% n   51 z-1.82
+  [E7 oro] 64 var. · 60 evaluables
+      min 20, ventaja 6000-∞, +30 s → el que va por delante                           +25.5% n  466 z+10.13 |  +18.9% n  196 z+6.30
+      min 20, ventaja 6000-∞, +90 s → el que va por delante                           +24.1% n  456 z+9.72 |  +16.5% n  193 z+5.58
+      min 15, ventaja 6000-∞, +30 s → el que va por delante                           +33.4% n  199 z+10.58 |  +24.1% n   93 z+5.55
+  [E1 parche] 18 var. · 8 evaluables
+      CS2 actualización de juego, ≤3 días: no favorito                                 -2.8% n   96 z-0.19 |   -9.5% n   57 z-0.59
+      CS2 actualización de juego, ≤7 días: no favorito                                 -2.8% n  192 z-0.28 |  -14.9% n  136 z-1.50
+      CS2 actualización de juego, ≤3 días: favorito                                   -12.4% n  101 z-1.93 |  -15.0% n   57 z-1.68
+  CIEGO E7 oro · min 10, ventaja 1000-3000, +30 s → el que va por delante · +10.8% n605 z+3.14 | +9.8% n251 z+1.96 | +14.1% n341 z+2.95 · p media 0.61 APRUEBA
+  CIEGO E7 oro · min 10, ventaja 3000-6000, +30 s → el que va por delante · +38.0% n239 z+10.26 | +15.2% n115 z+2.75 | +31.2% n140 z+3.73 · p media 0.69 APRUEBA
+  CIEGO E7 oro · min 10, el no favorito gana por ≥2000, +30 s → no favorito · +50.8% n99 z+4.10 | +16.8% n47 z+1.05 | +47.9% n70 z+2.68 · p media 0.48 NO
+  CIEGO E7 oro · min 10, ventaja 1000-3000, +90 s → el que va por delante · +12.6% n616 z+3.62 | +8.8% n253 z+1.76 | +11.3% n339 z+2.53 · p media 0.61 pasa sin corrección
+  CIEGO E7 oro · min 10, ventaja 3000-6000, +90 s → el que va por delante · +36.7% n244 z+9.57 | +13.5% n113 z+2.44 | +24.1% n141 z+3.53 · p media 0.70 APRUEBA
+  CIEGO E7 oro · min 15, ventaja 3000-6000, +30 s → el que va por delante · +18.2% n497 z+5.62 | +12.3% n187 z+2.53 | +24.0% n252 z+4.28 · p media 0.69 APRUEBA
+  CIEGO E7 oro · min 15, ventaja 6000-∞, +30 s → el que va por delante · +33.4% n199 z+10.58 | +24.1% n93 z+5.55 | +22.5% n107 z+4.34 · p media 0.75 APRUEBA
+  CIEGO E7 oro · min 15, ventaja 3000-6000, +90 s → el que va por delante · +18.1% n498 z+5.71 | +11.8% n186 z+2.40 | +19.7% n248 z+4.58 · p media 0.69 APRUEBA
+  CIEGO E7 oro · min 15, ventaja 6000-∞, +90 s → el que va por delante · +29.9% n198 z+9.50 | +22.9% n93 z+5.32 | +21.1% n105 z+4.24 · p media 0.76 APRUEBA
+  CIEGO E7 oro · min 20, ventaja 1000-3000, +30 s → el que va por delante · +13.3% n373 z+2.45 | +8.7% n140 z+1.14 | +11.3% n228 z+1.25 · p media 0.58 NO
+  CIEGO E7 oro · min 20, ventaja 3000-6000, +30 s → el que va por delante · +21.7% n473 z+6.06 | +13.4% n173 z+2.16 | +16.6% n234 z+3.32 · p media 0.66 APRUEBA
+  CIEGO E7 oro · min 20, ventaja 6000-∞, +30 s → el que va por delante · +25.5% n466 z+10.13 | +18.9% n196 z+6.30 | +24.6% n254 z+7.68 · p media 0.77 APRUEBA
+  CIEGO E7 oro · min 20, el no favorito gana por ≥2000, +30 s → no favorito · +46.5% n222 z+6.65 | +18.7% n82 z+1.58 | +20.3% n149 z+2.39 · p media 0.55 pasa sin corrección
+  CIEGO E7 oro · min 20, ventaja 3000-6000, +90 s → el que va por delante · +19.8% n477 z+5.72 | +12.5% n175 z+2.04 | +13.9% n231 z+3.00 · p media 0.67 APRUEBA
+  CIEGO E7 oro · min 20, ventaja 6000-∞, +90 s → el que va por delante · +24.1% n456 z+9.72 | +16.5% n193 z+5.58 | +22.4% n251 z+7.13 · p media 0.78 APRUEBA
+  CIEGO E7 oro · min 20, el no favorito gana por ≥2000, +90 s → no favorito · +43.6% n225 z+6.44 | +19.1% n81 z+1.58 | +17.1% n150 z+2.05 · p media 0.56 pasa sin corrección
+  CIEGO E7 oro · min 25, ventaja 3000-6000, +30 s → el que va por delante · +11.9% n373 z+2.69 | +29.7% n152 z+3.42 | +10.6% n202 z+1.89 · p media 0.67 pasa sin corrección
+  CIEGO E7 oro · min 25, ventaja 6000-∞, +30 s → el que va por delante · +23.5% n643 z+9.67 | +13.7% n240 z+4.65 | +16.4% n344 z+5.98 · p media 0.78 APRUEBA
+  CIEGO E7 oro · min 25, el no favorito gana por ≥2000, +30 s → no favorito · +39.0% n252 z+5.49 | +26.7% n95 z+2.08 | +25.9% n152 z+3.42 · p media 0.59 APRUEBA
+  CIEGO E7 oro · min 25, ventaja 3000-6000, +90 s → el que va por delante · +10.3% n372 z+2.39 | +26.8% n152 z+3.16 | +7.9% n203 z+1.46 · p media 0.67 NO
+  CIEGO E7 oro · min 25, ventaja 6000-∞, +90 s → el que va por delante · +20.5% n617 z+8.59 | +10.2% n241 z+3.65 | +15.2% n336 z+5.62 · p media 0.79 APRUEBA
+  CIEGO E7 oro · min 25, el no favorito gana por ≥2000, +90 s → no favorito · +33.1% n246 z+4.71 | +25.1% n95 z+1.96 | +21.9% n151 z+3.01 · p media 0.60 APRUEBA
+  → aprueban 15 (azar ≈ 0.10 sin corrección)

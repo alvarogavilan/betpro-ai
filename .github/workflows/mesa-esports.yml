@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: mesa-esports
+  group: mesa-esports-${{ inputs.etapas }}
   cancel-in-progress: false
 jobs:
   datos:
