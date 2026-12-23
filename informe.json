@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T09:59:46Z",
+ "t": "2026-12-23T10:24:32Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -18,16 +18,16 @@
   "2026-12-23": {
    "football_match": 46,
    "american_football_match": 3,
-   "basketball_match": 113,
+   "basketball_match": 114,
    "ice_hockey_match": 27,
-   "horse_racing_race": 116,
-   "greyhound_racing_race": 199,
+   "horse_racing_race": 117,
+   "greyhound_racing_race": 207,
    "tennis_match": 7
   },
   "2026-12-24": {
    "football_match": 11,
    "american_football_match": 3,
-   "basketball_match": 20
+   "basketball_match": 22
   },
   "2026-12-25": {
    "american_football_match": 4,
@@ -43,19 +43,19 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 274,
+  "2026-12-23": 282,
   "2026-12-24": 10,
   "2026-12-25": 4,
   "2026-12-26": 102
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 395,
-  "2026-12-24": 29,
+  "2026-12-23": 412,
+  "2026-12-24": 32,
   "2026-12-25": 8,
   "2026-12-26": 110
  },
- "eventos_con_resultado": 465,
+ "eventos_con_resultado": 472,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -440,8 +440,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 22,
-   "pendientes": 15,
+   "senales": 23,
+   "pendientes": 16,
    "sin_apuesta": {},
    "anticipada": {
     "n": 7,
@@ -1027,8 +1027,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 1,
-   "pendientes": 1,
+   "senales": 2,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1296,8 +1296,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 5,
-   "pendientes": 0,
+   "senales": 7,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin precio": 1
    },
@@ -3125,25 +3125,25 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 30,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin mercado": 19
    },
    "anticipada": {
-    "n": 4,
+    "n": 5,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -4.0,
-    "clv": 6.0,
-    "n_clv": 3
+    "ganancia_u": -5.0,
+    "clv": 7.06,
+    "n_clv": 4
    },
    "cierre": {
-    "n": 7,
-    "roi": -57.6,
-    "z": -1.96,
-    "acierto": 14.3,
-    "ganancia_u": -4.03
+    "n": 8,
+    "roi": -62.9,
+    "z": -2.42,
+    "acierto": 12.5,
+    "ganancia_u": -5.03
    },
    "pasa": false,
    "clv_apoya": true,
@@ -3235,6 +3235,28 @@
       "lluvia_previa_72h": 2.6,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45515590",
+     "nombre": "07:04",
+     "inicio": "2026-12-23T07:04:00Z",
+     "sel": "Where'S Granny",
+     "mercado": "win None",
+     "cuota": 2.58,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 25.8,
+      "viento_mph": 16.1,
+      "racha_kmh": 64.1,
+      "lluvia_mm": 1.1,
+      "nieve_cm": 0.0,
+      "temp_c": 10.3,
+      "humedad": 84,
+      "lluvia_previa_24h": 30.0,
+      "lluvia_previa_72h": 30.0,
+      "lluvia_pendiente_mm": 7.5
+     }
     }
    ]
   },
@@ -3247,10 +3269,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 139,
-   "pendientes": 40,
+   "senales": 144,
+   "pendientes": 42,
    "sin_apuesta": {
-    "sin mercado": 76
+    "sin mercado": 79
    },
    "anticipada": {
     "n": 23,
@@ -3614,6 +3636,54 @@
    "lado": "mas",
    "senales": 1,
    "pendientes": 1,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "RU-TEMPLADO-FRIO-MENOS",
+   "foto": "T24/T6",
+   "control": false,
+   "deportes": [
+    "rugby_union_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
+   "sin_apuesta": {},
+   "anticipada": {
+    "n": 0,
+    "clv": null,
+    "n_clv": 0
+   },
+   "cierre": {
+    "n": 0
+   },
+   "pasa": false,
+   "clv_apoya": false,
+   "ultimas": []
+  },
+  {
+   "id": "RL-NRL-INICIO-MENOS",
+   "foto": "T24/T6",
+   "control": false,
+   "deportes": [
+    "rugby_league_match"
+   ],
+   "mercado": "total_principal",
+   "lado": "menos",
+   "senales": 0,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,

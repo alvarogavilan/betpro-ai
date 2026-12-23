@@ -6139,5 +6139,41 @@
   "lon": -3.9351,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Djurslands Bank Arena|Aarhus|DNK": {
+  "nombre": "Djurslands Bank Arena",
+  "ciudad": "Aarhus",
+  "pais": "DNK",
+  "capacidad": 20032,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.1325,
+  "lon": 10.1933,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jeonju Gymnasium|Jeonju|KOR": {
+  "nombre": "Jeonju Gymnasium",
+  "ciudad": "Jeonju",
+  "pais": "KOR",
+  "capacidad": 4700,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.8442,
+  "lon": 127.1293,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sajik Arena|Busan|KOR": {
+  "nombre": "Sajik Arena",
+  "ciudad": "Busan",
+  "pais": "KOR",
+  "capacidad": 14099,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.1923,
+  "lon": 129.0605,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
