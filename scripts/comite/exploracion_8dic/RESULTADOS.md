@@ -1064,3 +1064,15 @@ Datos: nflverse games.csv (cierre y cuota real) + play-by-play 2006-26 (resumen_
 | Menos línea+10 | 1,24 | 80,2 % | −0,7 % | 64 % | −44 |
 
 Subir el acierto cuesta dinero. +3 es el último punto con ganancia clara (2021-26: +10,0 %, z 2,30) y se ofrece en el aviso como opción, a cuota ≥ 1,60. El aviso pasa de 30 a 50 h antes.
+
+## Pago anticipado con la comisión de Betfair (23/12/2026, scripts/comite/pago_anticipado/comision_betfair.py)
+El estudio del 10/12 usaba un 2 % de comisión y ponía el lay al precio de la foto. Rehecho con 5 % y un salto de cuota peor (jul-2024 a nov-2026, cierre de B365 y Betfair). La frecuencia de «2 arriba y no gana» sale solo de 2005 a mayo de 2024.
+
+| Comisión y lay | Regla | n/mes | ROI real | EV teórico | €/mes a 100 €: real / teórico |
+|---|---|---|---|---|---|
+| 2 %, precio de la foto | pérdida ≤2 % (la del 10/12) | 55 | +5,2 % | +3,4 % | +287 / +185 |
+| 5 %, precio de la foto | EV ≥1 % | 38 | +3,8 % (z 2,0) | +3,0 % | +143 / +115 |
+| 5 %, un salto peor | EV ≥1 % | 18 | +4,5 % (z 1,6) | +3,0 % | +80 / +53 |
+
+Las reglas «EV» excluyen pérdidas cualificantes por encima de +1 % (casi siempre cuotas desfasadas). El ROI real supera al teórico porque la promoción saltó más de lo esperado: la referencia es el teórico.
+Defecto del registro en papel: compara el lay de ahora con cuotas B365 de football-data (mediana 24 h de antigüedad, hasta 49 h); 32 de 66 fotos candidatas tienen ganancia segura, señal de cuota desfasada. Antes de abrir resultados se fija el corte adicional: cuota B365 de <24 h, comisión 5 %, pérdida cualificante ≤ +1 % y EV ≥ 1 %.
