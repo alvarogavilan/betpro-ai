@@ -2793,7 +2793,8 @@
 "hitos":[
 "h24",
 "h2",
-"m45"
+"m45",
+"m15"
 ],
 "control":false,
 "vientos":{
@@ -2808,6 +2809,11 @@
 0.0
 ],
 "m45":[
+14.6,
+23.7,
+0.0
+],
+"m15":[
 14.6,
 23.7,
 0.0
@@ -2844,7 +2850,8 @@
 "fin":false,
 "hitos":[
 "h24",
-"h6"
+"h6",
+"h2"
 ],
 "control":false,
 "vientos":{
@@ -2857,10 +2864,15 @@
 7.4,
 10.7,
 0.0
+],
+"h2":[
+6.4,
+9.8,
+0.0
 ]
 },
-"wind":7.4,
-"gust":10.7,
+"wind":6.4,
+"gust":9.8,
 "lluvia":0.0
 },
 "NCAAF:401874414":{
@@ -2937,5 +2949,33 @@
 "wind":9.4,
 "gust":15.0,
 "lluvia":0.0
+},
+"NCAAF:401874416":{
+"id":"NCAAF:401874416",
+"liga":"NCAAF",
+"ko":1798156800.0,
+"home":"UNLV",
+"away":"SDSU",
+"hn":[
+"UNLV",
+"UNLV Rebels",
+"UNLV",
+"Rebels"
+],
+"an":[
+"San Diego State",
+"San Diego State Aztecs",
+"San Diego St",
+"Aztecs"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Honolulu",
+"estado":"HI",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
