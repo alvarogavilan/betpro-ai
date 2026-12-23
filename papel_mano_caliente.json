@@ -1,0 +1,19 @@
+{
+ "picks": 8,
+ "regla": {
+  "n": 2,
+  "roi": 89.96,
+  "z": null
+ },
+ "sin_exigir_valor": {
+  "n": 18,
+  "roi": -13.66,
+  "z": -0.56
+ },
+ "control_rival": {
+  "n": 2,
+  "roi": -100.0,
+  "z": null
+ },
+ "examen": "pendiente: 2/3000"
+}
