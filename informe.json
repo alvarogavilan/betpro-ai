@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T02:32:54Z",
+ "t": "2026-12-23T03:32:41Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -16,15 +16,15 @@
    "greyhound_racing_race": 115
   },
   "2026-12-23": {
-   "football_match": 37,
+   "football_match": 40,
    "american_football_match": 3,
    "basketball_match": 104,
    "ice_hockey_match": 27,
-   "horse_racing_race": 53,
+   "horse_racing_race": 62,
    "greyhound_racing_race": 119
   },
   "2026-12-24": {
-   "football_match": 6,
+   "football_match": 11,
    "american_football_match": 3,
    "basketball_match": 14
   },
@@ -41,19 +41,19 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 174,
-  "2026-12-24": 6,
+  "2026-12-23": 181,
+  "2026-12-24": 10,
   "2026-12-25": 4,
   "2026-12-26": 3
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 303,
-  "2026-12-24": 20,
+  "2026-12-23": 316,
+  "2026-12-24": 23,
   "2026-12-25": 8,
   "2026-12-26": 6
  },
- "eventos_con_resultado": 306,
+ "eventos_con_resultado": 335,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -438,8 +438,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 15,
-   "pendientes": 9,
+   "senales": 16,
+   "pendientes": 10,
    "sin_apuesta": {},
    "anticipada": {
     "n": 6,
@@ -2529,21 +2529,52 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 30,
-   "pendientes": 11,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 19
    },
    "anticipada": {
-    "n": 0,
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
     "clv": null,
     "n_clv": 0
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45515495",
+     "nombre": "00:06",
+     "inicio": "2026-12-23T00:06:00Z",
+     "sel": "Mini Mitts",
+     "mercado": "win None",
+     "cuota": 1.57,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 15.0,
+      "viento_mph": 9.3,
+      "racha_kmh": 49.3,
+      "lluvia_mm": 10.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 90,
+      "lluvia_previa_24h": 2.5,
+      "lluvia_previa_72h": 2.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    }
+   ]
   },
   {
    "id": "GA-CONTROL-SECO-FAVORITO",
