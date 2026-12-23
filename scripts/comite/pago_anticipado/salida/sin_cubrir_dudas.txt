@@ -1,0 +1,62 @@
+REGLA ELEGIDA (EV≥1 %, cuota≤12) CON DATO LIMPIO
+  ENTRENO                                      n  33991 (412.5/mes) EV +4.3% · EV al cierre +3.95% (z +77.5) · real +4.15% z +4.68 · €/mes a 100 €: cierre +1629 real +1710
+  ELEGIR                                       n  18752 (321.5/mes) EV +4.3% · EV al cierre +3.45% (z +42.0) · real +3.31% z +2.65 · €/mes a 100 €: cierre +1108 real +1063
+  EXAMEN                                       n   5259 (186.6/mes) EV +3.7% · EV al cierre +2.44% (z +16.9) · real +3.72% z +1.55 · €/mes a 100 €: cierre +454 real +694
+
+MÁS EXIGENTE
+  EV≥2% ENTRENO                                n  25556 (310.8/mes) EV +5.3% · EV al cierre +4.75% (z +78.1) · real +4.93% z +4.58 · €/mes a 100 €: cierre +1475 real +1531
+  EV≥2% ELEGIR                                 n  13416 (230.0/mes) EV +5.4% · EV al cierre +4.32% (z +42.2) · real +4.49% z +2.87 · €/mes a 100 €: cierre +995 real +1033
+  EV≥2% EXAMEN                                 n   3501 (124.2/mes) EV +4.8% · EV al cierre +3.09% (z +16.4) · real +5.33% z +1.68 · €/mes a 100 €: cierre +384 real +662
+  EV≥3% ENTRENO                                n  18727 (227.7/mes) EV +6.3% · EV al cierre +5.54% (z +74.5) · real +5.99% z +4.51 · €/mes a 100 €: cierre +1262 real +1365
+  EV≥3% ELEGIR                                 n   9689 (166.1/mes) EV +6.5% · EV al cierre +5.20% (z +41.1) · real +5.61% z +2.89 · €/mes a 100 €: cierre +863 real +932
+  EV≥3% EXAMEN                                 n   2380 ( 84.4/mes) EV +5.9% · EV al cierre +3.74% (z +15.8) · real +5.61% z +1.40 · €/mes a 100 €: cierre +316 real +474
+  EV≥5% ENTRENO                                n   9820 (119.8/mes) EV +8.5% · EV al cierre +7.28% (z +64.7) · real +10.34% z +5.03 · €/mes a 100 €: cierre +872 real +1238
+  EV≥5% ELEGIR                                 n   5303 ( 90.9/mes) EV +8.6% · EV al cierre +6.94% (z +37.7) · real +7.11% z +2.47 · €/mes a 100 €: cierre +631 real +646
+  EV≥5% EXAMEN                                 n   1147 ( 40.7/mes) EV +8.0% · EV al cierre +5.04% (z +13.8) · real +8.04% z +1.25 · €/mes a 100 €: cierre +205 real +327
+
+POR CUOTA (EV≥1 %)
+  cuota 1-2 ENTRENO                            n   4715 ( 57.2/mes) EV +2.3% · EV al cierre +2.15% (z +25.9) · real +2.56% z +2.07 · €/mes a 100 €: cierre +123 real +147
+  cuota 1-2 ELEGIR                             n   2249 ( 38.6/mes) EV +2.1% · EV al cierre +1.91% (z +14.1) · real +2.21% z +1.30 · €/mes a 100 €: cierre +74 real +85
+  cuota 1-2 EXAMEN                             n    682 ( 24.4/mes) EV +1.7% · EV al cierre +1.20% (z +5.6) · real +0.14% z +0.05 · €/mes a 100 €: cierre +29 real +3
+  cuota 2-3 ENTRENO                            n  12023 (146.1/mes) EV +3.1% · EV al cierre +2.64% (z +39.8) · real +2.48% z +2.18 · €/mes a 100 €: cierre +386 real +362
+  cuota 2-3 ELEGIR                             n   5179 ( 89.2/mes) EV +2.8% · EV al cierre +2.48% (z +19.8) · real +0.94% z +0.54 · €/mes a 100 €: cierre +221 real +84
+  cuota 2-3 EXAMEN                             n   1325 ( 47.4/mes) EV +2.6% · EV al cierre +2.01% (z +8.1) · real -0.39% z -0.11 · €/mes a 100 €: cierre +96 real -19
+  cuota 3-5 ENTRENO                            n  12194 (148.3/mes) EV +4.8% · EV al cierre +4.46% (z +49.8) · real +4.40% z +2.84 · €/mes a 100 €: cierre +661 real +652
+  cuota 3-5 ELEGIR                             n   7884 (135.3/mes) EV +4.5% · EV al cierre +3.33% (z +26.1) · real +2.74% z +1.43 · €/mes a 100 €: cierre +451 real +370
+  cuota 3-5 EXAMEN                             n   2199 ( 78.7/mes) EV +3.8% · EV al cierre +2.84% (z +12.6) · real +3.53% z +0.96 · €/mes a 100 €: cierre +224 real +278
+  cuota 5-12 ENTRENO                           n   5059 ( 61.8/mes) EV +7.9% · EV al cierre +7.49% (z +39.7) · real +8.99% z +2.50 · €/mes a 100 €: cierre +463 real +555
+  cuota 5-12 ELEGIR                            n   3440 ( 59.2/mes) EV +7.3% · EV al cierre +6.17% (z +23.6) · real +8.89% z +2.05 · €/mes a 100 €: cierre +365 real +526
+  cuota 5-12 EXAMEN                            n   1053 ( 37.4/mes) EV +6.0% · EV al cierre +2.91% (z +6.9) · real +11.61% z +1.48 · €/mes a 100 €: cierre +109 real +434
+
+¿ACIERTA LA ESTIMACIÓN? por EV previsto (todos los años)
+ev      (0.01, 0.02]  (0.02, 0.03]  (0.03, 0.05]  (0.05, 0.08]  (0.08, 0.15]  (0.15, 9.0]
+n            15529.0       11677.0       14526.0        9635.0        5601.0       1034.0
+ev               1.5           2.5           3.9           6.3          10.4         18.9
+cierre           1.4           2.3           3.4           5.4           8.6         13.7
+real             1.1           2.1           2.2           5.3          14.8         14.0
+
+Por año
+fecha     2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023    2024    2025    2026
+n       1741.0  4829.0  4566.0  4893.0  4920.0  5283.0  5189.0  5095.0  2879.0  3757.0  3538.0  4053.0  3384.0  2237.0  1638.0
+cierre     3.4     3.8     3.8     3.8     4.0     4.2     4.1     4.3     4.2     3.3     3.2     3.0     2.7     2.2     2.6
+real      10.5     4.7     4.4     4.8    -0.0     3.4     3.8     6.8     7.0     5.8    -0.4     1.6    -3.1     8.2     6.9
+
+DINERO: saldo inicial fijo cada mes (lo ganado se retira), importe = fracción de Kelly, tope 100 € y como mucho el 60 % del saldo por día; máx. N apuestas al día (las de más ventaja)
+  saldo  1000 € · Kelly×0.25 · máx   5/día →    73 apuestas/mes de   8 € · según cierre   +25 · real   +33 €/mes · días verdes 45% · meses verdes 65% · peor mes -192 · peor racha -368 € · años verdes 8/8
+  saldo  1000 € · Kelly×0.25 · máx  10/día →   114 apuestas/mes de   7 € · según cierre   +34 · real   +44 €/mes · días verdes 44% · meses verdes 68% · peor mes -189 · peor racha -406 € · años verdes 8/8
+  saldo  1000 € · Kelly×0.25 · máx 999/día →   224 apuestas/mes de   5 € · según cierre   +49 · real   +60 €/mes · días verdes 45% · meses verdes 72% · peor mes -223 · peor racha -502 € · años verdes 8/8
+  saldo  1000 € · Kelly×0.5  · máx   5/día →    79 apuestas/mes de  15 € · según cierre   +50 · real   +64 €/mes · días verdes 46% · meses verdes 65% · peor mes -381 · peor racha -781 € · años verdes 7/8
+  saldo  1000 € · Kelly×0.5  · máx  10/día →   125 apuestas/mes de  13 € · según cierre   +69 · real   +83 €/mes · días verdes 45% · meses verdes 66% · peor mes -363 · peor racha -823 € · años verdes 7/8
+  saldo  1000 € · Kelly×0.5  · máx 999/día →   270 apuestas/mes de   9 € · según cierre   +97 · real  +112 €/mes · días verdes 46% · meses verdes 69% · peor mes -387 · peor racha -1038 € · años verdes 7/8
+  saldo  3000 € · Kelly×0.25 · máx   5/día →    79 apuestas/mes de  22 € · según cierre   +74 · real   +96 €/mes · días verdes 46% · meses verdes 66% · peor mes -568 · peor racha -1137 € · años verdes 7/8
+  saldo  3000 € · Kelly×0.25 · máx  10/día →   127 apuestas/mes de  19 € · según cierre  +103 · real  +123 €/mes · días verdes 45% · meses verdes 66% · peor mes -550 · peor racha -1176 € · años verdes 7/8
+  saldo  3000 € · Kelly×0.25 · máx 999/día →   279 apuestas/mes de  14 € · según cierre  +149 · real  +174 €/mes · días verdes 46% · meses verdes 67% · peor mes -664 · peor racha -1522 € · años verdes 8/8
+  saldo  3000 € · Kelly×0.5  · máx   5/día →    80 apuestas/mes de  41 € · según cierre  +142 · real  +186 €/mes · días verdes 45% · meses verdes 67% · peor mes -1083 · peor racha -2026 € · años verdes 7/8
+  saldo  3000 € · Kelly×0.5  · máx  10/día →   127 apuestas/mes de  36 € · según cierre  +200 · real  +241 €/mes · días verdes 45% · meses verdes 66% · peor mes -1053 · peor racha -2194 € · años verdes 7/8
+  saldo  3000 € · Kelly×0.5  · máx 999/día →   282 apuestas/mes de  26 € · según cierre  +285 · real  +332 €/mes · días verdes 46% · meses verdes 67% · peor mes -1099 · peor racha -2916 € · años verdes 7/8
+  saldo  5000 € · Kelly×0.25 · máx   5/día →    80 apuestas/mes de  35 € · según cierre  +120 · real  +156 €/mes · días verdes 46% · meses verdes 66% · peor mes -927 · peor racha -1718 € · años verdes 7/8
+  saldo  5000 € · Kelly×0.25 · máx  10/día →   127 apuestas/mes de  31 € · según cierre  +168 · real  +202 €/mes · días verdes 45% · meses verdes 66% · peor mes -902 · peor racha -1848 € · años verdes 7/8
+  saldo  5000 € · Kelly×0.25 · máx 999/día →   282 apuestas/mes de  22 € · según cierre  +246 · real  +287 €/mes · días verdes 46% · meses verdes 67% · peor mes -1099 · peor racha -2441 € · años verdes 7/8
+  saldo  5000 € · Kelly×0.5  · máx   5/día →    80 apuestas/mes de  61 € · según cierre  +218 · real  +290 €/mes · días verdes 45% · meses verdes 66% · peor mes -1624 · peor racha -3455 € · años verdes 6/8
+  saldo  5000 € · Kelly×0.5  · máx  10/día →   127 apuestas/mes de  56 € · según cierre  +314 · real  +382 €/mes · días verdes 44% · meses verdes 66% · peor mes -1630 · peor racha -3796 € · años verdes 7/8
+  saldo  5000 € · Kelly×0.5  · máx 999/día →   282 apuestas/mes de  41 € · según cierre  +459 · real  +536 €/mes · días verdes 45% · meses verdes 68% · peor mes -1907 · peor racha -5035 € · años verdes 7/8

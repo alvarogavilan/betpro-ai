@@ -1,0 +1,33 @@
+oferta en los elegidos: prevista / real, por periodo
+             n    pm     y      p     pc   gana
+per                                            
+ELEGIR   18752  1.90  1.92  31.44  31.24  31.15
+ENTRENO  33991  1.78  1.78  33.51  33.39  33.45
+EXAMEN    5259  2.11  2.40  31.06  30.77  30.79
+AL CIERRE con dato limpio
+  ELEGIR                                       n  16150 (276.9/mes) EV +4.4% · EV al cierre +4.37% (z +144.2) · real +4.56% z +3.33 · €/mes a 100 €: cierre +1211 real +1262
+  EXAMEN                                       n   5086 (180.6/mes) EV +3.6% · EV al cierre +3.64% (z +87.0) · real +2.67% z +1.14 · €/mes a 100 €: cierre +657 real +482
+de las tempranas del EXAMEN, siguen cumpliendo al cierre 40 % · cuota final/inicial mediana 0.985
+en alguno de los dos momentos: 292 al mes
+por día con partidos (examen): mediana 5.0 p90 28.0
+  EXAMEN 16 primeras y segundas                n   4387 (155.6/mes) EV +3.7% · EV al cierre +2.45% (z +15.4) · real +3.66% z +1.39 · €/mes a 100 €: cierre +381 real +570
+  EXAMEN resto                                 n    872 ( 31.5/mes) EV +3.7% · EV al cierre +2.38% (z +7.0) · real +3.99% z +0.70 · €/mes a 100 €: cierre +75 real +126
+DINERO: saldo inicial fijo cada mes (lo ganado se retira), importe = fracción de Kelly, tope 100 € y como mucho el 60 % del saldo por día; máx. N apuestas al día (las de más ventaja)
+  saldo  1000 € · Kelly×0.25 · máx   5/día →    58 apuestas/mes de   7 € · según cierre   +12 · real   +22 €/mes · días verdes 43% · meses verdes 57% · peor mes -145 · peor racha -368 € · años verdes 3/3
+  saldo  1000 € · Kelly×0.25 · máx  10/día →    90 apuestas/mes de   6 € · según cierre   +16 · real   +35 €/mes · días verdes 44% · meses verdes 61% · peor mes -142 · peor racha -406 € · años verdes 3/3
+  saldo  1000 € · Kelly×0.25 · máx 999/día →   142 apuestas/mes de   5 € · según cierre   +21 · real   +36 €/mes · días verdes 44% · meses verdes 64% · peor mes -169 · peor racha -502 € · años verdes 2/3
+  saldo  1000 € · Kelly×0.5  · máx   5/día →    64 apuestas/mes de  13 € · según cierre   +25 · real   +43 €/mes · días verdes 44% · meses verdes 57% · peor mes -275 · peor racha -781 € · años verdes 2/3
+  saldo  1000 € · Kelly×0.5  · máx  10/día →   100 apuestas/mes de  11 € · según cierre   +33 · real   +67 €/mes · días verdes 45% · meses verdes 57% · peor mes -284 · peor racha -823 € · años verdes 3/3
+  saldo  1000 € · Kelly×0.5  · máx 999/día →   178 apuestas/mes de   9 € · según cierre   +44 · real   +76 €/mes · días verdes 45% · meses verdes 61% · peor mes -371 · peor racha -1038 € · años verdes 2/3
+  saldo  3000 € · Kelly×0.25 · máx   5/día →    65 apuestas/mes de  19 € · según cierre   +37 · real   +64 €/mes · días verdes 44% · meses verdes 57% · peor mes -406 · peor racha -1137 € · años verdes 2/3
+  saldo  3000 € · Kelly×0.25 · máx  10/día →   101 apuestas/mes de  17 € · según cierre   +49 · real  +102 €/mes · días verdes 45% · meses verdes 57% · peor mes -435 · peor racha -1176 € · años verdes 3/3
+  saldo  3000 € · Kelly×0.25 · máx 999/día →   185 apuestas/mes de  13 € · según cierre   +66 · real  +117 €/mes · días verdes 45% · meses verdes 61% · peor mes -544 · peor racha -1522 € · años verdes 2/3
+  saldo  3000 € · Kelly×0.5  · máx   5/día →    65 apuestas/mes de  37 € · según cierre   +72 · real  +133 €/mes · días verdes 44% · meses verdes 57% · peor mes -635 · peor racha -2026 € · años verdes 3/3
+  saldo  3000 € · Kelly×0.5  · máx  10/día →   102 apuestas/mes de  32 € · según cierre   +97 · real  +209 €/mes · días verdes 46% · meses verdes 57% · peor mes -885 · peor racha -2194 € · años verdes 3/3
+  saldo  3000 € · Kelly×0.5  · máx 999/día →   188 apuestas/mes de  24 € · según cierre  +130 · real  +236 €/mes · días verdes 45% · meses verdes 61% · peor mes -1094 · peor racha -2916 € · años verdes 2/3
+  saldo  5000 € · Kelly×0.25 · máx   5/día →    65 apuestas/mes de  31 € · según cierre   +61 · real  +110 €/mes · días verdes 44% · meses verdes 57% · peor mes -568 · peor racha -1718 € · años verdes 3/3
+  saldo  5000 € · Kelly×0.25 · máx  10/día →   102 apuestas/mes de  27 € · según cierre   +82 · real  +174 €/mes · días verdes 46% · meses verdes 57% · peor mes -729 · peor racha -1848 € · años verdes 3/3
+  saldo  5000 € · Kelly×0.25 · máx 999/día →   187 apuestas/mes de  20 € · según cierre  +109 · real  +197 €/mes · días verdes 45% · meses verdes 61% · peor mes -914 · peor racha -2441 € · años verdes 2/3
+  saldo  5000 € · Kelly×0.5  · máx   5/día →    65 apuestas/mes de  55 € · según cierre  +113 · real  +203 €/mes · días verdes 44% · meses verdes 54% · peor mes -1145 · peor racha -3455 € · años verdes 2/3
+  saldo  5000 € · Kelly×0.5  · máx  10/día →   102 apuestas/mes de  50 € · según cierre  +155 · real  +330 €/mes · días verdes 45% · meses verdes 57% · peor mes -1630 · peor racha -3796 € · años verdes 3/3
+  saldo  5000 € · Kelly×0.5  · máx 999/día →   188 apuestas/mes de  38 € · según cierre  +209 · real  +375 €/mes · días verdes 45% · meses verdes 61% · peor mes -1907 · peor racha -5035 € · años verdes 2/3

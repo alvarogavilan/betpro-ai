@@ -1,0 +1,46 @@
+TODAS sin elegir:
+  ENTRENO                            n  95660 (1159.5/mes) cuota 3.35 EV -0.2% real -1.53% z -3.12 · sin oferta -6.84% · €/mes a 100 €: EV -279 real -1771 · meses verdes 33% peor -15538 €
+  ELEGIR                             n  70761 (1213.3/mes) cuota 3.28 EV -1.0% real -1.76% z -3.11 · sin oferta -7.50% · €/mes a 100 €: EV -1257 real -2134 · meses verdes 33% peor -11923 €
+  EXAMEN                             n  33184 (1177.1/mes) cuota 3.21 EV +1.4% real -3.13% z -3.92 · sin oferta -9.34% · €/mes a 100 €: EV +1646 real -3689 · meses verdes 11% peor -11963 €
+
+REJILLA (cuota temprana)
+  EV≥1% cuota≤3 ENTRENO              n  16745 (203.2/mes) cuota 2.30 EV +2.9% real +2.51% z +2.83 · sin oferta -1.15% · €/mes a 100 €: EV +588 real +509 · meses verdes 65% peor -3928 €
+  EV≥1% cuota≤3 ELEGIR               n   7438 (127.5/mes) cuota 2.29 EV +2.6% real +1.31% z +0.99 · sin oferta -3.23% · €/mes a 100 €: EV +332 real +167 · meses verdes 63% peor -3743 €
+  EV≥2% cuota≤3 ENTRENO              n  10760 (130.8/mes) cuota 2.38 EV +3.7% real +3.07% z +2.70 · sin oferta -1.03% · €/mes a 100 €: EV +481 real +402 · meses verdes 67% peor -3124 €
+  EV≥2% cuota≤3 ELEGIR               n   4083 ( 70.3/mes) cuota 2.39 EV +3.5% real +2.73% z +1.47 · sin oferta -2.40% · €/mes a 100 €: EV +249 real +192 · meses verdes 61% peor -2993 €
+  EV≥3% cuota≤3 ENTRENO              n   6339 ( 77.2/mes) cuota 2.45 EV +4.5% real +3.36% z +2.20 · sin oferta -0.67% · €/mes a 100 €: EV +349 real +259 · meses verdes 61% peor -3313 €
+  EV≥3% cuota≤3 ELEGIR               n   2134 ( 36.8/mes) cuota 2.50 EV +4.5% real +4.67% z +1.74 · sin oferta -0.39% · €/mes a 100 €: EV +167 real +172 · meses verdes 61% peor -1796 €
+  EV≥5% cuota≤3 ENTRENO              n   1723 ( 21.2/mes) cuota 2.61 EV +6.4% real +9.08% z +2.92 · sin oferta +4.09% · €/mes a 100 €: EV +135 real +192 · meses verdes 62% peor -1510 €
+  EV≥5% cuota≤3 ELEGIR               n    577 ( 10.0/mes) cuota 2.65 EV +6.5% real -0.07% z -0.01 · sin oferta -4.50% · €/mes a 100 €: EV +65 real -1 · meses verdes 49% peor -1213 €
+  EV≥8% cuota≤3 ENTRENO              n    173 (  2.2/mes) cuota 2.79 EV +9.4% real +16.10% z +1.53 · sin oferta +7.95% · €/mes a 100 €: EV +20 real +35 · meses verdes 55% peor -400 €
+  EV≥8% cuota≤3 ELEGIR               n     67 (  1.2/mes) cuota 2.70 EV +10.4% real -3.10% z -0.20 · sin oferta -3.10% · €/mes a 100 €: EV +12 real -4 · meses verdes 39% peor -200 €
+  EV≥1% cuota≤5 ENTRENO              n  28943 (351.2/mes) cuota 2.95 EV +3.7% real +3.29% z +3.97 · sin oferta -2.31% · €/mes a 100 €: EV +1305 real +1155 · meses verdes 67% peor -4833 €
+  EV≥1% cuota≤5 ELEGIR               n  15328 (262.8/mes) cuota 3.09 EV +3.6% real +2.08% z +1.77 · sin oferta -4.07% · €/mes a 100 €: EV +938 real +546 · meses verdes 54% peor -3621 €
+  EV≥2% cuota≤5 ENTRENO              n  20940 (254.6/mes) cuota 3.10 EV +4.6% real +3.85% z +3.81 · sin oferta -2.17% · €/mes a 100 €: EV +1163 real +981 · meses verdes 69% peor -3799 €
+  EV≥2% cuota≤5 ELEGIR               n  10353 (177.6/mes) cuota 3.30 EV +4.6% real +3.33% z +2.22 · sin oferta -3.57% · €/mes a 100 €: EV +813 real +592 · meses verdes 60% peor -3131 €
+  EV≥3% cuota≤5 ENTRENO              n  14578 (177.3/mes) cuota 3.27 EV +5.5% real +4.57% z +3.62 · sin oferta -1.51% · €/mes a 100 €: EV +971 real +811 · meses verdes 69% peor -3553 €
+  EV≥3% cuota≤5 ELEGIR               n   6991 (119.9/mes) cuota 3.49 EV +5.6% real +4.96% z +2.60 · sin oferta -2.21% · €/mes a 100 €: EV +670 real +594 · meses verdes 58% peor -3252 €
+  EV≥5% cuota≤5 ENTRENO              n   6570 ( 80.1/mes) cuota 3.61 EV +7.4% real +8.44% z +4.14 · sin oferta +0.93% · €/mes a 100 €: EV +594 real +676 · meses verdes 63% peor -3656 €
+  EV≥5% cuota≤5 ELEGIR               n   3276 ( 56.2/mes) cuota 3.76 EV +7.5% real +4.42% z +1.51 · sin oferta -3.77% · €/mes a 100 €: EV +423 real +248 · meses verdes 54% peor -1832 €
+  EV≥8% cuota≤5 ENTRENO              n   1916 ( 23.4/mes) cuota 3.99 EV +10.4% real +13.74% z +3.34 · sin oferta +3.75% · €/mes a 100 €: EV +242 real +321 · meses verdes 68% peor -1820 €
+  EV≥8% cuota≤5 ELEGIR               n   1015 ( 17.6/mes) cuota 4.05 EV +10.5% real +7.01% z +1.27 · sin oferta +0.48% · €/mes a 100 €: EV +185 real +123 · meses verdes 56% peor -1500 €
+  EV≥1% cuota≤12 ENTRENO             n  34003 (412.7/mes) cuota 3.58 EV +4.3% real +4.13% z +4.67 · sin oferta -2.30% · €/mes a 100 €: EV +1791 real +1706 · meses verdes 69% peor -5143 €
+  EV≥1% cuota≤12 ELEGIR              n  18770 (321.8/mes) cuota 3.83 EV +4.3% real +3.35% z +2.69 · sin oferta -3.93% · €/mes a 100 €: EV +1370 real +1079 · meses verdes 58% peor -4380 €
+  EV≥2% cuota≤12 ENTRENO             n  25564 (310.9/mes) cuota 3.83 EV +5.3% real +4.92% z +4.57 · sin oferta -2.02% · €/mes a 100 €: EV +1642 real +1528 · meses verdes 69% peor -5796 €
+  EV≥2% cuota≤12 ELEGIR              n  13429 (230.3/mes) cuota 4.17 EV +5.4% real +4.52% z +2.89 · sin oferta -3.57% · €/mes a 100 €: EV +1235 real +1041 · meses verdes 65% peor -4106 €
+  EV≥3% cuota≤12 ENTRENO             n  18735 (227.8/mes) cuota 4.14 EV +6.3% real +5.98% z +4.50 · sin oferta -1.21% · €/mes a 100 €: EV +1436 real +1362 · meses verdes 65% peor -5152 €
+  EV≥3% cuota≤12 ELEGIR              n   9697 (166.3/mes) cuota 4.52 EV +6.5% real +5.67% z +2.92 · sin oferta -3.02% · €/mes a 100 €: EV +1077 real +943 · meses verdes 63% peor -4033 €
+  EV≥5% cuota≤12 ENTRENO             n   9825 (119.9/mes) cuota 4.83 EV +8.5% real +10.31% z +5.02 · sin oferta +1.54% · €/mes a 100 €: EV +1017 real +1235 · meses verdes 68% peor -5006 €
+  EV≥5% cuota≤12 ELEGIR              n   5310 ( 91.0/mes) cuota 5.13 EV +8.6% real +7.21% z +2.51 · sin oferta -3.15% · €/mes a 100 €: EV +784 real +656 · meses verdes 70% peor -5532 €
+  EV≥8% cuota≤12 ENTRENO             n   3994 ( 48.7/mes) cuota 5.81 EV +11.7% real +15.78% z +4.30 · sin oferta +5.55% · €/mes a 100 €: EV +572 real +769 · meses verdes 72% peor -3150 €
+  EV≥8% cuota≤12 ELEGIR              n   2253 ( 38.8/mes) cuota 5.96 EV +11.8% real +11.78% z +2.38 · sin oferta +0.15% · €/mes a 100 €: EV +458 real +457 · meses verdes 70% peor -2860 €
+
+ELEGIDA: (np.float64(629.3499455451965), 0.01, 12)
+  EXAMEN                             n   6502 (230.6/mes) cuota 3.82 EV +21.8% real +1.08% z +0.51 · sin oferta -8.35% · €/mes a 100 €: EV +5023 real +248 · meses verdes 54% peor -6762 €
+  cierre 2019-may 2024               n  16156 (277.0/mes) cuota 3.92 EV +4.4% real +4.55% z +3.32 · sin oferta -3.28% · €/mes a 100 €: EV +1211 real +1259 · meses verdes 65% peor -4666 €
+  cierre EXAMEN                      n   4994 (177.4/mes) cuota 3.76 EV +3.7% real +2.55% z +1.08 · sin oferta -6.69% · €/mes a 100 €: EV +660 real +452 · meses verdes 50% peor -4899 €
+fecha    2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023    2024    2025    2026
+n      1748.0  4830.0  4566.0  4893.0  4920.0  5285.0  5189.0  5097.0  2881.0  3758.0  3539.0  4060.0  3488.0  2613.0  2408.0
+ev        3.9     4.1     4.0     4.1     4.4     4.6     4.6     4.9     4.3     4.4     3.9     4.2     8.5    32.7    14.4
+real     10.2     4.6     4.4     4.8    -0.0     3.4     3.8     6.8     6.9     5.9    -0.4     1.8    -2.6     1.8     4.4
+sin       0.3    -1.1    -1.9    -1.7    -5.5    -2.8    -2.6    -0.4     0.4    -1.3    -8.2    -6.8   -10.1    -6.8    -6.2
