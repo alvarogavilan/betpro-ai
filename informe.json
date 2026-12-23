@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T18:50:49Z",
+ "t": "2026-12-23T19:50:39Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -20,7 +20,7 @@
    "american_football_match": 3,
    "basketball_match": 121,
    "ice_hockey_match": 27,
-   "horse_racing_race": 149,
+   "horse_racing_race": 152,
    "greyhound_racing_race": 339,
    "tennis_match": 10
   },
@@ -42,16 +42,16 @@
    "basketball_match": 2,
    "football_match": 108,
    "rugby_union_match": 6,
-   "ice_hockey_match": 36
+   "ice_hockey_match": 37
   },
   "2026-12-27": {
    "american_football_match": 2,
-   "ice_hockey_match": 7
+   "ice_hockey_match": 10
   }
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 437,
+  "2026-12-23": 440,
   "2026-12-24": 45,
   "2026-12-25": 10,
   "2026-12-26": 112,
@@ -59,13 +59,13 @@
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 607,
+  "2026-12-23": 612,
   "2026-12-24": 69,
   "2026-12-25": 17,
-  "2026-12-26": 156,
-  "2026-12-27": 9
+  "2026-12-26": 157,
+  "2026-12-27": 12
  },
- "eventos_con_resultado": 695,
+ "eventos_con_resultado": 724,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -534,23 +534,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 27,
-   "pendientes": 14,
+   "pendientes": 12,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 13,
-    "roi": -34.9,
-    "z": -1.22,
-    "acierto": 30.8,
-    "ganancia_u": -4.53,
-    "clv": -0.84,
-    "n_clv": 13
+    "n": 15,
+    "roi": -32.8,
+    "z": -1.27,
+    "acierto": 33.3,
+    "ganancia_u": -4.91,
+    "clv": -3.61,
+    "n_clv": 15
    },
    "cierre": {
-    "n": 17,
-    "roi": -59.4,
-    "z": -2.61,
-    "acierto": 17.6,
-    "ganancia_u": -10.1
+    "n": 19,
+    "roi": -55.1,
+    "z": -2.58,
+    "acierto": 21.1,
+    "ganancia_u": -10.47
    },
    "pasa": false,
    "clv_apoya": false,
@@ -736,6 +736,25 @@
      }
     },
     {
+     "ev": "45515833",
+     "nombre": "Alanyaspor vs 1461 Trabzon",
+     "inicio": "2026-12-23T16:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.98,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.2,
+      "viento_mph": 4.5,
+      "racha_kmh": 14.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.8,
+      "humedad": 60
+     }
+    },
+    {
      "ev": "45513307",
      "nombre": "América Women vs Monterrey Women",
      "inicio": "2026-12-23T02:00:00Z",
@@ -822,6 +841,28 @@
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45513710",
+     "nombre": "Renaissance de Berkane vs Widad Temara",
+     "inicio": "2026-12-23T16:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.63,
+     "res": "g",
+     "g": 0.617,
+     "tiempo": {
+      "viento_kmh": 8.3,
+      "viento_mph": 5.2,
+      "racha_kmh": 26.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.3,
+      "humedad": 55,
+      "lluvia_previa_24h": 3.7,
+      "lluvia_previa_72h": 3.8,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -882,8 +923,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 0,
-   "pendientes": 0,
+   "senales": 1,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -930,8 +971,8 @@
    ],
    "mercado": "total_principal",
    "lado": "mas",
-   "senales": 3,
-   "pendientes": 3,
+   "senales": 4,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1361,11 +1402,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 25,
-    "roi": -27.3,
-    "z": -1.06,
-    "acierto": 28.0,
-    "ganancia_u": -6.83
+    "n": 28,
+    "roi": -29.3,
+    "z": -1.25,
+    "acierto": 28.6,
+    "ganancia_u": -8.2
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1526,17 +1567,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 30,
-   "pendientes": 7,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 19,
-    "roi": -23.9,
-    "z": -1.11,
-    "acierto": 42.1,
-    "ganancia_u": -4.53,
+    "n": 21,
+    "roi": -31.1,
+    "z": -1.55,
+    "acierto": 38.1,
+    "ganancia_u": -6.53,
     "clv": null,
     "n_clv": 0
    },
@@ -1546,50 +1587,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513646",
-     "nombre": "Sanfrecce Hiroshima vs Gamba Osaka",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.69,
-     "res": "g",
-     "g": 0.676,
-     "tiempo": {
-      "viento_actual_kmh": 4.0,
-      "racha_actual_kmh": 13.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.2,
-      "hora_obs": "2026-12-23T09:45",
-      "min": 30,
-      "viento_pre_kmh": 3.9,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.1
-     }
-    },
-    {
-     "ev": "45513647",
-     "nombre": "Machida Zelvia vs Kashiwa Reysol",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 4.5",
-     "cuota": 2.54,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 4.0,
-      "racha_actual_kmh": 13.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 8.3,
-      "hora_obs": "2026-12-23T09:45",
-      "min": 30,
-      "viento_pre_kmh": 3.9,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.1
-     }
-    },
     {
      "ev": "45513986",
      "nombre": "Shimizu S-Pulse vs Kashima Antlers",
@@ -1874,6 +1871,50 @@
       "viento_pre_kmh": 3.9,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.2
+     }
+    },
+    {
+     "ev": "45513710",
+     "nombre": "Renaissance de Berkane vs Widad Temara",
+     "min": 27,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 1.97,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 11.3,
+      "racha_actual_kmh": 23.4,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 13.7,
+      "hora_obs": "2026-12-23T16:15",
+      "min": 27,
+      "viento_pre_kmh": 8.7,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 2.6
+     }
+    },
+    {
+     "ev": "45515833",
+     "nombre": "Alanyaspor vs 1461 Trabzon",
+     "min": 27,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.46,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 7.0,
+      "racha_actual_kmh": 15.5,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 13.7,
+      "hora_obs": "2026-12-23T16:15",
+      "min": 27,
+      "viento_pre_kmh": 8.0,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -1.0
      }
     }
    ]
@@ -3231,11 +3272,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 51,
-   "pendientes": 21,
+   "senales": 54,
+   "pendientes": 22,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 2
+    "sin mercado": 4
    },
    "anticipada": {
     "n": 27,
@@ -3875,74 +3916,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 226,
-   "pendientes": 43,
+   "pendientes": 41,
    "sin_apuesta": {
     "sin mercado": 117,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 65,
-    "roi": -27.8,
-    "z": -2.3,
-    "acierto": 26.2,
-    "ganancia_u": -18.08,
-    "clv": -4.37,
-    "n_clv": 57
+    "n": 67,
+    "roi": -30.0,
+    "z": -2.54,
+    "acierto": 25.4,
+    "ganancia_u": -20.08,
+    "clv": -4.74,
+    "n_clv": 59
    },
    "cierre": {
-    "n": 132,
-    "roi": -13.8,
-    "z": -1.32,
-    "acierto": 34.1,
-    "ganancia_u": -18.17
+    "n": 141,
+    "roi": -15.7,
+    "z": -1.57,
+    "acierto": 33.3,
+    "ganancia_u": -22.17
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515660",
-     "nombre": "10:19",
-     "inicio": "2026-12-23T10:19:00Z",
-     "sel": "Scotch Rocket",
-     "mercado": "win None",
-     "cuota": 2.14,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 7.3,
-      "viento_mph": 4.5,
-      "racha_kmh": 20.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 24.9,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 16.7,
-      "lluvia_pendiente_mm": 0.1
-     }
-    },
-    {
-     "ev": "45515672",
-     "nombre": "10:26",
-     "inicio": "2026-12-23T10:26:00Z",
-     "sel": "Lord Skeletor",
-     "mercado": "win None",
-     "cuota": 1.38,
-     "res": "g",
-     "g": 0.372,
-     "tiempo": {
-      "viento_kmh": 13.7,
-      "viento_mph": 8.5,
-      "racha_kmh": 37.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 30.5,
-      "humedad": 19,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.6,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45515664",
      "nombre": "10:50",
@@ -4226,6 +4223,50 @@
       "humedad": 75,
       "lluvia_previa_24h": 0.1,
       "lluvia_previa_72h": 5.8,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515857",
+     "nombre": "16:26",
+     "inicio": "2026-12-23T16:26:00Z",
+     "sel": "Lonsome Boatman",
+     "mercado": "win None",
+     "cuota": 1.99,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 23.4,
+      "viento_mph": 14.5,
+      "racha_kmh": 48.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.4,
+      "humedad": 73,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 3.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517592",
+     "nombre": "16:28",
+     "inicio": "2026-12-23T16:28:00Z",
+     "sel": "Hollyhill Wolfe",
+     "mercado": "win None",
+     "cuota": 2.1,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 67.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.0,
+      "humedad": 70,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.4,
       "lluvia_pendiente_mm": 0.0
      }
     }

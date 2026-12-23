@@ -7244,5 +7244,38 @@
   "lon": 11.3294,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Manchester Storm|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "SAP Center at San Jose|San Jose, CA|USA": {
+  "nombre": "SAP Center at San Jose",
+  "ciudad": "San Jose, CA",
+  "pais": "USA",
+  "capacidad": 17562,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.3328,
+  "lon": -121.9011,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Scotiabank Saddledome|Calgary|CAN": {
+  "nombre": "Scotiabank Saddledome",
+  "ciudad": "Calgary",
+  "pais": "CAN",
+  "capacidad": 19289,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.0374,
+  "lon": -114.0521,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
