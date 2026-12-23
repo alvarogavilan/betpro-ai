@@ -7340,7 +7340,7 @@
   "ciudad": "World",
   "pais": "AZE",
   "capacidad": 5000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -7447,6 +7447,30 @@
   "lat": -30.9667,
   "lon": 150.25,
   "fuente": "wikipedia:Gunnedah",
+  "cubierta": false
+ },
+ "AAMI Park|Australia|AUS": {
+  "nombre": "AAMI Park",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": 30050,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.8253,
+  "lon": 144.9839,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "The Gardens||": {
+  "nombre": "The Gardens",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4789,
+  "lon": -0.2936,
+  "fuente": "wikipedia:Kew Gardens",
   "cubierta": false
  }
 }
