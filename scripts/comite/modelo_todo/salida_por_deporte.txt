@@ -1,0 +1,61 @@
+== todo
+             parada (visto)                         ELEGIR                                 CIEGO                                  CIEGO al peor precio
+TODOS        n 1551 acierto  66%   -1.2% z -0.61    n 1603 acierto  69%   +3.3% z +1.61    n 3391 acierto  67%   -0.9% z -0.67    n 3391 acierto  67%   -2.6% z -2.06
+futbol       n  759 acierto  61%   -2.3% z -0.72    n  617 acierto  64%   +4.0% z +1.11    n 1254 acierto  62%   -0.4% z -0.18    n 1254 acierto  62%   -2.7% z -1.12
+tenis        n  598 acierto  72%   -2.5% z -1.01    n  698 acierto  75%   +3.0% z +1.06    n 1331 acierto  72%   -2.4% z -1.45    n 1331 acierto  72%   -3.9% z -2.33
+esports      n  133 acierto  65%   +0.6% z +0.09    n  126 acierto  68%   -4.9% z -0.84    n  194 acierto  76%   +8.3% z +1.76    n  194 acierto  76%   +5.0% z +1.09
+ncaaf        n   14                                 n   61 acierto  72%   +8.4% z +0.88    n  134 acierto  57%   -6.9% z -0.88    n  134 acierto  57%   -7.6% z -0.98
+ncaab        n    0                                 n    0                                 n  177 acierto  72%   +4.7% z +0.81    n  177 acierto  72%   +3.4% z +0.60
+nfl          n    2                                 n   47 acierto  66%   +0.6% z +0.05    n   98 acierto  59%   -5.5% z -0.62    n   98 acierto  59%   -5.6% z -0.63
+basket       n    6                                 n   17                                 n   59 acierto  75%   +1.9% z +0.23    n   59 acierto  75%   +1.3% z +0.16
+ncaaw        n    0                                 n    0                                 n   64 acierto  66%  -10.5% z -1.21    n   64 acierto  66%  -12.3% z -1.46
+hockey_otros n    3                                 n    6                                 n   29 acierto  66%   -8.7% z -0.68    n   29 acierto  66%   -9.9% z -0.78
+criquet      n   15                                 n   11                                 n    7                                 n    7                      
+nhl          n    0                                 n    1                                 n   28 acierto  61%  +13.6% z +0.71    n   28 acierto  61%  +11.7% z +0.62
+futbol?      n    3                                 n    3                                 n    7                                 n    7                      
+f1           n    5                                 n    5                                 n    2                                 n    2                      
+== precio ≥0,70
+             parada (visto)                         ELEGIR                                 CIEGO                                  CIEGO al peor precio
+TODOS        n  823 acierto  77%   -2.1% z -1.14    n  901 acierto  78%   -1.2% z -0.72    n 1792 acierto  80%   +1.0% z +0.84    n 1792 acierto  80%   +0.0% z +0.04
+tenis        n  422 acierto  77%   -3.3% z -1.27    n  501 acierto  78%   -2.7% z -1.17    n  866 acierto  80%   -0.2% z -0.12    n  866 acierto  80%   -1.1% z -0.65
+futbol       n  312 acierto  77%   -1.8% z -0.59    n  247 acierto  76%   -2.7% z -0.77    n  537 acierto  79%   +1.0% z +0.45    n  537 acierto  79%   +0.1% z +0.03
+esports      n   64 acierto  79%   -0.3% z -0.05    n   69 acierto  88%  +12.6% z +2.72    n   98 acierto  90%  +13.7% z +3.57    n   98 acierto  90%  +10.8% z +2.84
+ncaab        n    0                                 n    0                                 n  104 acierto  84%   +3.5% z +0.76    n  104 acierto  84%   +3.0% z +0.66
+ncaaf        n    8                                 n   26 acierto  88%   +9.5% z +1.18    n   46 acierto  74%   -6.4% z -0.76    n   46 acierto  74%   -6.6% z -0.80
+nfl          n    0                                 n   26 acierto  69%   -8.7% z -0.72    n   46 acierto  74%   -4.0% z -0.47    n   46 acierto  74%   -4.2% z -0.49
+basket       n    3                                 n   11                                 n   34 acierto  82%   +3.5% z +0.41    n   34 acierto  82%   +2.8% z +0.34
+ncaaw        n    0                                 n    0                                 n   35 acierto  83%   +1.9% z +0.24    n   35 acierto  83%   +1.4% z +0.17
+hockey_otros n    2                                 n    4                                 n   14                                 n   14                      
+criquet      n    3                                 n    8                                 n    4                                 n    4                      
+f1           n    3                                 n    5                                 n    0                                 n    0                      
+futbol?      n    3                                 n    1                                 n    3                                 n    3                      
+ufc          n    2                                 n    0                                 n    2                                 n    2                      
+== precio ≥0,60, antes de empezar
+             parada (visto)                         ELEGIR                                 CIEGO                                  CIEGO al peor precio
+TODOS        n   89 acierto  76%   -2.2% z -0.40    n   87 acierto  80%   +3.1% z +0.60    n  163 acierto  85%  +10.4% z +2.83    n  163 acierto  85%   +9.2% z +2.54
+tenis        n   57 acierto  73%   -8.7% z -1.18    n   54 acierto  77%   -3.4% z -0.48    n  103 acierto  85%   +8.8% z +1.95    n  103 acierto  85%   +7.9% z +1.76
+esports      n   18                                 n   27 acierto  87%  +13.4% z +2.02    n   38 acierto  86%  +13.1% z +1.71    n   38 acierto  86%  +11.0% z +1.45
+futbol       n   10                                 n    2                                 n    6                                 n    6                      
+nfl          n    0                                 n    0                                 n    6                                 n    6                      
+basket       n    0                                 n    2                                 n    2                                 n    2                      
+criquet      n    2                                 n    1                                 n    1                                 n    1                      
+ncaaw        n    0                                 n    0                                 n    3                                 n    3                      
+hockey_otros n    2                                 n    1                                 n    0                                 n    0                      
+ncaab        n    0                                 n    0                                 n    2                                 n    2                      
+otros        n    0                                 n    0                                 n    2                                 n    2                      
+shape: (8, 5)
+┌──────────────────────────┬─────────────────┬─────┬──────────┬──────────┐
+│ serie                    ┆ mt              ┆ len ┆ pago     ┆ e        │
+│ ---                      ┆ ---             ┆ --- ┆ ---      ┆ ---      │
+│ cat                      ┆ cat             ┆ u32 ┆ f32      ┆ f32      │
+╞══════════════════════════╪═════════════════╪═════╪══════════╪══════════╡
+│ counter-strike           ┆ moneyline       ┆ 38  ┆ 0.907895 ┆ 0.783939 │
+│ counter-strike           ┆ child_moneyline ┆ 30  ┆ 0.9      ┆ 0.763073 │
+│ dota-2                   ┆ moneyline       ┆ 6   ┆ 0.833333 ┆ 0.790326 │
+│ valorant                 ┆ moneyline       ┆ 5   ┆ 1.0      ┆ 0.744509 │
+│ dota-2                   ┆ child_moneyline ┆ 5   ┆ 0.8      ┆ 0.759072 │
+│ valorant                 ┆ child_moneyline ┆ 4   ┆ 1.0      ┆ 0.797174 │
+│ overwatch                ┆ moneyline       ┆ 3   ┆ 1.0      ┆ 0.739932 │
+│ mobile-legends-bang-bang ┆ moneyline       ┆ 2   ┆ 1.0      ┆ 0.741514 │
+└──────────────────────────┴─────────────────┴─────┴──────────┴──────────┘
+días distintos 46

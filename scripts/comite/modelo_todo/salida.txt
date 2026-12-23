@@ -1,0 +1,40 @@
+partidos 137609 filas 5983466 cortes ['2026-07-29', '2026-09-08', '2026-10-15'] rasgos ['l', 'cp', 's', 'e', 'lp', 'age', 'p10', 'p60', 'p360', 'p1440', 'popen', 'pgi', 'hi60', 'lo60', 'utot', 'ntot', 'in10', 'out10', 'in60', 'out60', 'nin60', 'nout60', 'big60', 'sma60', 'big360', 'max60', 'racha', 'd_lp', 'd_p10', 'd_p60', 'd_p360', 'd_p1440', 'd_popen', 'd_pgi', 'hora', 'dia', 'imb10', 'imb60', 'rango', 'k_dep', 'k_serie', 'k_mt', 'k_lado']
+árboles 55
+ENTRENO  pérdida precio 0.56221 modelo 0.56025
+parada   pérdida precio 0.55307 modelo 0.55251
+ELEGIR   pérdida precio 0.54827 modelo 0.54728
+CIEGO    pérdida precio 0.54751 modelo 0.54691
+rasgos que más pesan [(2861.0, 'k_serie'), (1999.0, 'lp'), (1615.0, 'd_lp'), (1154.0, 'e'), (653.0, 'p360'), (628.0, 'lo60'), (432.0, 'k_lado'), (425.0, 'p10'), (358.0, 'k_dep'), (357.0, 'pgi'), (342.0, 'd_pgi'), (265.0, 'hi60'), (239.0, 'popen'), (212.0, 'utot')]
+ELEGIR todo ≥2%                    n   1603 precio 0.67 acierto  69.4% ROI  +3.32% z +1.61
+ELEGIR todo ≥4%                    n    337 precio 0.50 acierto  53.7% ROI +11.59% z +1.61
+  -> umbral 0.04
+CIEGO todo                         n    691 precio 0.52 acierto  52.9% ROI  +0.53% z +0.13
+  pagando 2 cént. más              n    691 precio 0.52 acierto  52.9% ROI  -3.56% z -0.94
+  al peor precio de los 2 min sig. n    691 precio 0.52 acierto  52.9% ROI  -3.31% z -0.86
+    futbol                         n    307 precio 0.48 acierto  51.5% ROI  +9.03% z +1.32
+    tenis                          n    172 precio 0.60 acierto  56.4% ROI  -9.75% z -1.65
+    nfl                            n     51 precio 0.50 acierto  43.1% ROI -19.49% z -1.43
+    esports                        n     48 precio 0.53 acierto  51.0% ROI -12.10% z -0.93
+    ncaab                          n     43 precio 0.55 acierto  72.1% ROI +42.28% z +2.52
+ELEGIR pocos fallos ≥2%            n    901 precio 0.77 acierto  78.1% ROI  -1.25% z -0.72
+  -> umbral 0.02
+CIEGO pocos fallos                 n   1792 precio 0.77 acierto  79.9% ROI  +1.01% z +0.84
+  pagando 2 cént. más              n   1792 precio 0.77 acierto  79.9% ROI  -1.49% z -1.27
+  al peor precio de los 2 min sig. n   1792 precio 0.77 acierto  79.9% ROI  +0.04% z +0.04
+    tenis                          n    866 precio 0.78 acierto  79.5% ROI  -0.22% z -0.12
+    futbol                         n    537 precio 0.76 acierto  78.8% ROI  +1.02% z +0.45
+    ncaab                          n    104 precio 0.79 acierto  83.7% ROI  +3.46% z +0.76
+    esports                        n     98 precio 0.77 acierto  89.8% ROI +13.73% z +3.57
+    ncaaf                          n     46 precio 0.76 acierto  73.9% ROI  -6.36% z -0.76
+    nfl                            n     46 precio 0.75 acierto  73.9% ROI  -3.97% z -0.47
+CIEGO todos los umbrales (solo informativo)
+  todo ≥2%                         n   3391 precio 0.66 acierto  67.5% ROI  -0.88% z -0.67
+  pocos fallos ≥2%                 n   1792 precio 0.77 acierto  79.9% ROI  +1.01% z +0.84
+  todo ≥4%                         n    691 precio 0.52 acierto  52.9% ROI  +0.53% z +0.13
+  pocos fallos ≥4%                 n     73 precio 0.72 acierto  80.1% ROI  +8.65% z +1.37
+  todo ≥6%                         n    171 precio 0.43 acierto  40.6% ROI  -9.82% z -1.11
+  pocos fallos ≥6% n 0
+  todo ≥10%                        n      7 precio 0.23 acierto  21.4% ROI -32.88% z -0.65
+  pocos fallos ≥10% n 0
+  todo ≥15% n 0
+  pocos fallos ≥15% n 0
