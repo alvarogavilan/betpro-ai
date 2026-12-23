@@ -119,8 +119,14 @@ def muestras(d):
                 continue
             fav = min(cs, key=lambda c: c['back'])['id'] if len(m.get('c') or []) >= 2 else None
             merc = norm(m.get('n'), a, b)
+            # Smarkets no devuelve las selecciones que mueren antes del final (marcador exacto, descanso/final…): si el mercado ya tiene
+            # ganadora, la que falta es perdedora; si falta alguna y no hay ganadora, no se sabe quién ganó y el mercado entero queda fuera.
+            r = {c['id']: res[ev].get(str(c['id']), res[ev].get(c['id'])) for c in m.get('c') or []}
+            hay_ganadora = any(GANA.match(str(o or '')) for o in r.values())
+            if any(o is None for o in r.values()) and not hay_ganadora:
+                continue
             for c in cs:
-                o = str(res[ev].get(str(c['id']), res[ev].get(c['id'], '')))
+                o = 'loser' if r[c['id']] is None else str(r[c['id']])
                 if GANA.match(o):
                     g = (c['back'] - 1) * (1 - COMISION)
                 elif PIERDE.match(o):
