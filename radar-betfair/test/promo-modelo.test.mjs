@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { promoModelo } from '../src/promo-modelo.mjs';
-import { filasFoto, valorPartido, valorSolo, justaPotencia, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
+import { filasFoto, filasMundo, valorPartido, valorSolo, justaPotencia, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
 const lee = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 
 test('da lo mismo que el estudio en Python (60 partidos)', () => {
@@ -44,4 +44,14 @@ test('3.ª regla, sin cubrir: justa, cuota mínima, dato malo y liquidación', (
   const P = {}; anotarFoto(P, [{ div: 'E0', fecha: '2027-01-02', local: 'A', visitante: 'B', inicio: '2027-01-02T15:00:00Z', lado: 'H', b365: 2.6, lay: null, ...a }]); const k = Object.keys(P)[0]; assert.ok(P[k].cand3.H);
   const R = { [k]: { estado: 'final', marcador: [2, 2], dos_arriba: { H: "30'", A: null } } }, e = evaluar({ ...P, x: P[k] }, { ...R, x: { ...R[k], dos_arriba: { H: null, A: null } } }, { minimo: 2, campo: 'cand3' });
   assert.equal(e.n, 2); assert.equal(e.roi_back, 0.3);
+});
+
+test('sin más/menos: igual que Python (40 partidos)', () => {
+  const m = promoModelo();
+  for (const c of JSON.parse(lee('./datos-promo-1x2.json'))) { const p = m(1 / c.pw, 1 / (1 - c.pw - c.pl), 1 / c.pl, 0, 0, c.lado === 'local'); assert.ok(Math.abs(p - c.pm) < 1e-4, `${p} ${c.pm}`); }
+});
+test('otras ligas: van a cand4 y no tocan las otras reglas', () => {
+  const fx = [{ Country: 'Japan', League: 'J1 League', Date: '19/12/2026', Time: '04:00', Home: 'Chiba', Away: 'Osaka', B365H: '2.7', B365D: '3.4', B365A: '2.6', BFEH: '2.62', BFED: '3.55', BFEA: '2.8' }, { Country: 'Russia', Date: '19/12/2026', Time: '04:00', Home: 'a', Away: 'b', B365H: '2' }];
+  const f = filasMundo(fx, { ahora: Date.parse('2026-12-18T04:00:00Z'), fdModificado: '2026-12-18T00:00:00Z' }); assert.equal(f.length, 2); assert.equal(f[0].candidato4, true); assert.equal(f[0].candidato, false); assert.ok(!f[0].candidato2 && !('candidato3' in f[0]));
+  const P = {}; assert.equal(anotarFoto(P, f), 0); const p = Object.values(P)[0]; assert.ok(p.cand4.H && !p.cand3 && !p.cand4.A);
 });
