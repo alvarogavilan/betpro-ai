@@ -2565,32 +2565,11 @@
   },
   "fotos": 2
  },
- "E2|2026-12-22|Mansfield|Leyton Orient": {
-  "div": "E2",
-  "inicio": "2026-12-22T19:45:00.000Z",
-  "local": "Mansfield",
-  "visitante": "Leyton Orient",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45509728",
-   "local": "Mansfield",
-   "visitante": "Leyton Orient"
-  },
-  "fotos": 1
- },
  "G1|2026-12-23|Olympiakos|AEK": {
   "div": "G1",
   "inicio": "2026-12-23T18:00:00.000Z",
   "local": "Olympiakos",
   "visitante": "AEK",
-  "cand": {},
-  "fotos": 1
- },
- "P1|2026-12-22|Sp Lisbon|Estoril": {
-  "div": "P1",
-  "inicio": "2026-12-22T20:45:00.000Z",
-  "local": "Sp Lisbon",
-  "visitante": "Estoril",
   "cand": {},
   "fotos": 1
  }
