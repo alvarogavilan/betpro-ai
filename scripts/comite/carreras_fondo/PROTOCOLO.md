@@ -33,7 +33,7 @@ El mínimo en directo nunca es señal de la misma carrera, solo de carreras ANTE
 ## Enmienda escrita tras ENTRENO+ELEGIR y ANTES de abrir el CIEGO (solo endurece)
 1. El historial del animal se sigue por nombre: el SELECTION_ID de Betfair cambia con el cajón (la primera pasada de la familia E no valía).
 2. Se retira «lay al BSP y back en directo a k×BSP más BAJO»: no se puede hacer con una orden fija (sería un stop con deslizamiento). Se sustituye por
-   back en reposo a m×BSP más ALTO. Las 24 variantes retiradas siguen contando en el total.
+   back en reposo a m×BSP más ALTO. Las 12 variantes retiradas siguen contando en el total.
 3. Familia I: BSP con precio límite (orden «al cierre con límite» de Betfair) frente al precio justo calculado con el libro de la hora programada.
 4. **Impacto de la propia apuesta.** El BSP sale de casar los back y los lay al BSP. Con un volumen V y precio P, añadir un back de S baja el precio a
    1+(P−1)·V/(V+S); añadir un lay con responsabilidad R lo sube a P+R/V. Si se pasa del límite solo se casa la parte que cabe, al precio límite.
@@ -42,7 +42,7 @@ El mínimo en directo nunca es señal de la misma carrera, solo de carreras ANTE
    Pasan al CIEGO solo las variantes con ROI > 0 y z > 1 en ENTRENO y en ELEGIR también con el impacto.
 
 ## Candidatas congeladas antes del CIEGO
-Variantes probadas: 942 + 24 retiradas = 966. Pasan ENTRENO+ELEGIR (H y B: solo ELEGIR, porque el modelo se entrena en ENTRENO): 14.
+Variantes probadas: 942 + 12 retiradas = 954. Pasan ENTRENO+ELEGIR (H y B: solo ELEGIR, porque el modelo se entrena en ENTRENO): 14.
 - Caballos back en reposo a 3×BSP, BSP 3-8, rematador
 - Caballos COLOCADO: lay al BSP con máximo −35%, 4-15
 - Trotones back en reposo a 5×BSP, BSP 8-20, todos

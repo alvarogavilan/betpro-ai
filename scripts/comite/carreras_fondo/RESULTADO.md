@@ -1,7 +1,7 @@
 # Carreras a fondo: precio previo, lay, colocado, directo e historial (22-23/12/2026)
 
-**Veredicto: no hay un «viento NFL» en las carreras.** De 966 variantes, solo una idea supera el CIEGO y la corrección por variantes: un lay en
-trotones australianos que rinde un 0,5 % de lo arriesgado (unos 0,25 € por cada 50 € en riesgo). Es real en los datos pero muy pequeña y exige un
+**Veredicto: no hay un «viento NFL» en las carreras.** De 954 variantes, solo una idea supera el CIEGO y la corrección por variantes: un lay en
+trotones australianos que rinde un 0,5 % de lo arriesgado (unos 0,22 € por cada 50 € en riesgo). Es real en los datos pero muy pequeña y exige un
 programa que apueste segundos antes de la salida. **Queda en papel, no va a dinero.**
 
 ## Qué era nuevo
@@ -12,16 +12,16 @@ Comisión del 5 % (y prueba al 8 %), errores agrupados por carrera e **impacto d
 
 | Familia | Variantes | Pasan al CIEGO | Aprueban | Lo que se ve |
 |---|---|---|---|---|
-| A. Acorta/alarga y dinero desproporcionado | 90 | 0 | 0 | Al BSP, los que acortan valen algo menos y los que alargan algo más (A/E 0,95-0,98 frente a 1,02-1,05), pero no paga la comisión |
+| A. Acorta/alarga y dinero desproporcionado | 90 | 0 | 0 | Al BSP, los que acortan valen menos y los que alargan más (A/E 0,91-0,98 frente a 1,00-1,11), pero no paga la comisión |
 | B. Entrar a la hora programada y cerrar al BSP | 18 | 0 | 0 | El movimiento del último minuto apenas se predice (correlación 0,08-0,16); el modelo casi nunca ve margen |
 | C. Colocado frente a ganador (BSP de los dos) | 42 | 5 | 0 | El colocado de trotones y galgos tiene ruido, pero en bolsas muy pequeñas |
-| D. Pocos corredores, retirados, favorito y 2.º favorito | 84 | 0 | 0 | Todo entre −1 y −7 %; favorito con ≤5 corredores: back −2,2 % y lay −0,2 % a ciegas |
+| D. Pocos corredores, retirados, favorito y 2.º favorito | 84 | 0 | 0 | Ninguna combinación positiva y estable; favorito con ≤5 corredores: back −2,2 % y lay −0,2 % a ciegas |
 | E. Historial: ganó la última, favorito batido, «casi gana», descanso, distancia, cajón | 192 | 0 | 0 | Lay al que ganó la última: −1 a −4 %. No están sobrevalorados |
-| F. Directo con órdenes en reposo (delanteros y rematadores) | 192 (+24 retiradas) | 3 | 0 | Back al BSP y lay a mitad de precio en directo: −9 a −11 %; en delanteros, −6 a −8 % |
+| F. Directo con órdenes en reposo (delanteros y rematadores) | 192 (+12 retiradas) | 3 | 0 | Back al BSP y lay a mitad de precio en directo: −9 a −11 %; en delanteros, −6 a −8 % |
 | G. Primera/última carrera, noche, fin de semana | 108 | 0 | 0 | No hay efecto «última carrera» |
 | H. Modelo conjunto (LightGBM sobre el BSP) | 24 | 2 | 0 | Apenas mejora al BSP: logloss 0,27247 frente a 0,27249 en caballos |
 | I. BSP con precio límite frente al libro de la hora programada | 192 | 6 | 2 (la misma idea) | Ver abajo |
-| **Total** | **966** | **16** | **2 (una idea)** | Por azar pasarían el CIEGO ≈ 0,8 de 16; con Benjamini-Hochberg al 10 % sobre 966 quedan 2 |
+| **Total** | **954** | **16** | **2 (una idea)** | Por azar pasarían el CIEGO ≈ 0,8 de 16; con Benjamini-Hochberg al 10 % sobre 954 quedan 2 |
 
 ## Lo mejor (con el impacto de 50 €)
 | Regla | ENTRENO | ELEGIR | CIEGO | Lectura |
@@ -35,8 +35,8 @@ Comisión del 5 % (y prueba al 8 %), errores agrupados por carrera e **impacto d
 | Trotones, back en reposo a 5×BSP (BSP 8-20) | +15,5 % (z 5,89) | +8,6 % (z 2,42) | +3,9 % (n 49.839, z 1,10) | Falla y se va apagando |
 
 **La regla de trotones.** El BSP exagera el acortamiento de los no favoritos en un mercado estrecho: ganan más de lo que decía el libro a la hora
-programada (A/E 1,15-1,25), pero mucho menos de lo que dice el BSP (A/E 0,72-0,85). Es positiva los 7 años y con comisión del 8 % (CIEGO +0,4 % y +0,5 %).
-- Tamaño: ~790 apuestas al mes. Arriesgando 50 € en cada una saldrían unos 190 € al mes al 5 % y unos 150 € al 8 %. Se gana ~1,5 € casi siempre y se pierden 50 € una de cada ~40 veces.
+programada (A/E 1,11-1,32), pero mucho menos de lo que dice el BSP (A/E 0,72-0,88). Es positiva los 7 años y con comisión del 8 % (CIEGO +0,4 % y +0,5 %).
+- Tamaño: ~790 apuestas al mes. Arriesgando 50 € en cada una salieron en el CIEGO unos 170 € al mes al 5 % (unos 140 € al 8 %): 17 de 21 meses en positivo, el peor −193 €. Se gana ~1,2 € casi siempre y se pierden 50 € una de cada ~50 veces.
 - El impacto es un modelo, no una prueba: el precio real de casar 50 € solo se sabe apostando o registrando en vivo.
 - Mercado exacto: Betfair Exchange → carreras de trotones (Harness) de Australia → Ganador → lay «al BSP con cuota máxima». Bet365 no tiene equivalente.
   No se ha podido comprobar que betfair.es ofrezca estos mercados.
@@ -56,7 +56,7 @@ PMU no se ha repetido: paga por bolsa común, sin precio previo cogible, y con u
   salía al +11,0 % (z 4,00) a ciegas. Con las plazas deducidas del precio previo baja a +6,5 % (z 1,96). Por esta corrección el CIEGO de las familias C e I de colocado se calculó dos veces.
 - **BSP sin impacto.** Back a trotones de cuota 20+ que alargan ≥35 %: +24 % y +42 % al BSP publicado; con 50 € propios, −8 % y −16 %.
 - **SELECTION_ID.** Cambia con el cajón: el historial de cada animal hay que seguirlo por nombre.
-- **Stop en directo.** «Lay y back más barato en directo» no es una orden fija; se retiraron sus 24 variantes, que siguen contando.
+- **Stop en directo.** «Lay y back más barato en directo» no es una orden fija; se retiraron sus 12 variantes, que siguen contando.
 
 ## Reglas exactas para seguir en papel (nada de dinero)
 **R1. Trotones Australia (Betfair, solo mercado de Ganador).** A la hora programada, precio medio = √(mejor back × mejor lay) de cada participante; probabilidad = 1/medio dividido
@@ -78,12 +78,12 @@ Archivos: `PROTOCOLO.md` (escrito antes), `cargar.py`, `base.py`, `familias.py`,
 
 ```json
 [
- ["Carreras", "Trotones Australia: lay al BSP al no favorito (cuota 20+) que acorta ≥20 % en el último momento", "registra", "966 variantes; ciego n 16.410, z 4,02 con impacto de 50 €", "+0,5 % de lo arriesgado (~0,25 € por apuesta); solo Betfair y con programa. En papel"],
+ ["Carreras", "Trotones Australia: lay al BSP al no favorito (cuota 20+) que acorta ≥20 % en el último momento", "registra", "954 variantes; ciego n 16.410, z 4,02 con impacto de 50 €", "+0,5 % de lo arriesgado (~0,22 € por apuesta); solo Betfair y con programa. En papel"],
  ["Carreras", "Galgos Australia: back a colocado al BSP con cuota ≥20 % sobre lo justo", "vigila", "ciego n 2.437, z 1,96; no supera la corrección", "+6,5 %, pero solo caben unos 10 € por apuesta"],
  ["Carreras", "Caballos, trotones y galgos: seguir o ir contra el que acorta o alarga", "no", "90 variantes, 0 pasan", "Movimiento real pero menor que la comisión"],
- ["Carreras", "Lay a favoritos, ganadores de la última, favoritos batidos, «casi gana»", "no", "276 variantes, 0 pasan", "−1 a −4 %"],
- ["Carreras", "Pocos corredores o muchos retirados: favorito y segundo favorito", "no", "84 variantes (ya incluidas en la fila anterior), 0 pasan", "−1 a −7 %"],
- ["Carreras", "Directo: delanteros y rematadores con órdenes fijas", "no", "216 variantes, 0 aprueban", "Back y lay a mitad de precio: −9 a −11 %"],
+ ["Carreras", "Lay a favoritos, ganadores de la última, favoritos batidos, «casi gana»", "no", "276 variantes, 0 pasan", "Ninguna ventaja estable"],
+ ["Carreras", "Pocos corredores o muchos retirados: favorito y segundo favorito", "no", "84 variantes (ya incluidas en la fila anterior), 0 pasan", "Ninguna ventaja estable"],
+ ["Carreras", "Directo: delanteros y rematadores con órdenes fijas", "no", "204 variantes, 0 aprueban", "Back y lay a mitad de precio: −9 a −11 %"],
  ["Carreras", "Precio de la mañana frente al BSP en Reino Unido e Irlanda", "sindatos", "La descarga oficial da 403", "Hace falta la cuenta del usuario o registro propio en Smarkets"],
  ["Carreras", "Estado de la pista con hora de publicación", "sindatos", "Sin fuente abierta", "Sin medir"]
 ]
