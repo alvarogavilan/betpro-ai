@@ -1,0 +1,11 @@
+eventos ITF totales por fase {'C': 12500, 'L': 15426, 'E': 19845} · en la muestra {'C': 1465, 'E': 2181, 'L': 1788} · espera hasta la compra (min) p50/p90 [1. 1.]
+1 regla (venta de cierre)                  ENTRENO n 1166  +0.7 % z +1.09 | ELEGIR n 1529  +1.5 % z +2.38 | CIEGO n 1277  +0.9 % z +1.21
+2 con 1 c de deslizamiento                 ENTRENO n 1166  -0.3 % z -0.45 | ELEGIR n 1529  +0.4 % z +0.65 | CIEGO n 1277  -0.2 % z -0.30
+3 solo si hubo operaciones ese minuto      ENTRENO n  703  +1.1 % z +1.23 | ELEGIR n 1091  +1.1 % z +1.48 | CIEGO n  991  +1.3 % z +1.58
+4 a la venta MÁS ALTA del minuto           ENTRENO n 1164  -0.2 % z -0.29 | ELEGIR n 1527  +0.5 % z +0.76 | CIEGO n 1275  -0.1 % z -0.21
+5 ≥50 contratos ese minuto                 ENTRENO n  497  +0.3 % z +0.24 | ELEGIR n  820  +1.5 % z +1.71 | CIEGO n  699  +1.6 % z +1.72
+diferencial > 6 c (no se compra)           ENTRENO n  184 media  94.0 % | ELEGIR n   62 media  90.3 % | CIEGO n    9 media 100.0 %
+hombres                                    ENTRENO n  545  +1.9 % z +2.10 | ELEGIR n  823  +1.5 % z +1.84 | CIEGO n  606  +1.6 % z +1.60
+mujeres                                    ENTRENO n  621  -0.3 % z -0.26 | ELEGIR n  706  +1.4 % z +1.51 | CIEGO n  671  +0.2 % z +0.21
+sin vela posterior                         ENTRENO n  160 media 100.0 % | ELEGIR n   18 media 100.0 % | CIEGO n   10 media 100.0 %
+venta > 0,98 (no se compra)                ENTRENO n  370 media  99.7 % | ELEGIR n  190 media  99.5 % | CIEGO n  179 media  99.4 %

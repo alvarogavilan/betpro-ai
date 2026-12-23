@@ -1,0 +1,61 @@
+                                               TODO | ENTRENO | ELEGIR | CIEGO
+
+totals menos (110, 180)
+    todas, primera operación                   n 13172 ROI  -1.7 z -2.7 | n  5525 ROI  -1.9 z -1.7 | n  3418 ROI  -2.7 z -2.2 | n  4229 ROI  -0.8 z -0.8
+    nf=1 (única línea con operaciones)         n  3804 ROI  +2.9 z +3.8 | n  1223 ROI  +0.1 z +0.1 | n  1159 ROI  +3.6 z +2.7 | n  1422 ROI  +4.7 z +4.3
+      ídem, precio 2-3 min después             n  2863 ROI  +2.3 z +1.2 | n  1004 ROI  -1.3 z -0.8 | n   862 ROI  +7.6 z +1.3 | n   997 ROI  +1.5 z +1.1
+    ELEGIDA por el precio tardío (todas)       n  9437 ROI  -1.9 z -2.4 | n  4156 ROI  -2.1 z -1.6 | n  2429 ROI  -2.4 z -1.6 | n  2852 ROI  -1.3 z -1.0
+    ELEGIDA por el precio tardío, nf=1         n  2295 ROI  +2.1 z +2.1 | n   824 ROI  +0.8 z +0.4 | n   707 ROI  +2.9 z +1.6 | n   764 ROI  +2.9 z +1.9
+    precio de estado (lp) en 0,35-0,95, cualquiera n 20511 ROI  -2.0 z -3.4 | n 10168 ROI  -2.1 z -2.6 | n  4709 ROI  -2.8 z -2.0 | n  5634 ROI  -1.0 z -1.0
+      ídem, con operaciones en LOS DOS lados   n  9580 ROI  -8.0 z -7.1 | n  4071 ROI  -9.6 z -5.3 | n  2399 ROI  -8.5 z -3.3 | n  3110 ROI  -5.4 z -3.5
+    lado contrario (mas) 0,05-0,65             n  8796 ROI -13.2 z -5.7 | n  3764 ROI -12.1 z -3.5 | n  2097 ROI  -9.4 z -1.8 | n  2935 ROI -17.4 z -4.4
+    salto: 1.ª operación ≥3 pts mejor que el estado n  1796 ROI  -2.6 z -1.6 | n   714 ROI  -0.8 z -0.3 | n   517 ROI  -5.9 z -1.9 | n   565 ROI  -1.8 z -0.7
+    1.ª operación ≥3 pts peor que el estado    n  8993 ROI  -1.2 z -2.0 | n  3649 ROI  -1.6 z -1.5 | n  2341 ROI  -2.0 z -1.7 | n  3003 ROI  -0.2 z -0.2
+    sin salto                                  n  2705 ROI  -2.4 z -1.7 | n  1297 ROI  -3.0 z -1.3 | n   643 ROI  -1.6 z -0.6 | n   765 ROI  -2.1 z -0.9
+      +110' (nf=1)                             n  3178 ROI  +2.7 z +3.5 | n   967 ROI  -1.4 z -0.9 | n   994 ROI  +4.4 z +3.3 | n  1217 ROI  +4.4 z +4.0
+      +120' (nf=1)                             n   398 ROI  +6.8 z +3.4 | n   158 ROI  +8.1 z +2.4 | n   106 ROI  +1.4 z +0.3 | n   134 ROI  +9.5 z +3.7
+      +130' (nf=1)                             n    74 ROI  -1.9 z -0.3 | n    32 ROI  -9.7 z -0.8 | n    23 ROI  +7.9 z +0.8 | n    19 ROI  -0.5 z -0.0
+      +140' (nf=1)                             n    47 ROI  +0.3 z +0.0 | n    18 ROI  +9.9 z +0.5 | n    11 ROI  -6.2 z -0.3 | n    18 ROI  -5.3 z -0.4
+      +150' (nf=1)                             n    37 ROI  +9.3 z +0.8 | n    16 ROI +25.7 z +1.7 | n     9 ROI -10.4 z -0.4 | n    12 ROI  +2.3 z +0.1
+      +160' (nf=1)                             n    25 ROI  -1.1 z -0.1 | n    12 ROI  -9.8 z -0.4 | n     6 ROI  +9.2 z +0.4 | n     7 ROI  +5.1 z +0.1
+      +170' (nf=1)                             n    25 ROI  +2.0 z +0.2 | n    14 ROI  +3.3 z +0.2 | n     6 ROI -24.3 z -1.0 | n     5 ROI +30.2 z +1.6
+      +180' (nf=1)                             n    20 ROI -16.2 z -1.3 | n     6 ROI  +7.0 z +0.3 | n     4 ROI -73.5 z -2.8 | n    10 ROI  -7.2 z -0.6
+
+soccer_exact_score si (110, 180)
+    todas, primera operación                   n  2258 ROI  +1.8 z +1.7 | n   477 ROI  +2.0 z +0.8 | n   824 ROI  +2.7 z +1.6 | n   957 ROI  +0.9 z +0.5
+    nf=1 (única línea con operaciones)         n   915 ROI  +7.2 z +5.3 | n   121 ROI  +3.2 z +0.8 | n   347 ROI  +7.6 z +3.2 | n   447 ROI  +7.9 z +4.5
+      ídem, precio 2-3 min después             n   631 ROI  +5.6 z +3.5 | n    89 ROI  +0.4 z +0.1 | n   245 ROI  +5.4 z +2.0 | n   297 ROI  +7.4 z +3.3
+    ELEGIDA por el precio tardío (todas)       n  1580 ROI  +1.9 z +1.5 | n   372 ROI  +3.4 z +1.2 | n   581 ROI  +2.2 z +1.0 | n   627 ROI  +0.8 z +0.4
+    ELEGIDA por el precio tardío, nf=1         n   582 ROI  +6.0 z +3.4 | n    86 ROI  +0.6 z +0.1 | n   226 ROI  +5.8 z +2.0 | n   270 ROI  +8.0 z +3.3
+    precio de estado (lp) en 0,35-0,95, cualquiera n  1985 ROI  +1.6 z +1.1 | n   484 ROI  -1.0 z -0.4 | n   711 ROI  +1.6 z +0.7 | n   790 ROI  +3.2 z +1.3
+      ídem, con operaciones en LOS DOS lados   n   551 ROI -12.0 z -4.0 | n   183 ROI  -7.6 z -1.5 | n   173 ROI -13.2 z -2.5 | n   195 ROI -15.0 z -2.9
+    lado contrario (no) 0,05-0,65              n   790 ROI -12.0 z -2.1 | n   264 ROI  -3.1 z -0.3 | n   301 ROI -24.5 z -3.1 | n   225 ROI  -5.8 z -0.5
+    salto: 1.ª operación ≥3 pts mejor que el estado n    39 ROI +17.6 z +1.3 | n    11 ROI  -5.4 z -0.2 | n    16 ROI +35.1 z +2.0 | n    12 ROI +15.3 z +0.6
+    1.ª operación ≥3 pts peor que el estado    n  2116 ROI  +1.7 z +1.6 | n   418 ROI  +2.3 z +0.9 | n   786 ROI  +2.2 z +1.3 | n   912 ROI  +0.9 z +0.6
+    sin salto                                  n   109 ROI  +0.1 z +0.0 | n    51 ROI  +4.1 z +0.4 | n    25 ROI  -0.9 z -0.1 | n    33 ROI  -5.4 z -0.5
+      +110' (nf=1)                             n   759 ROI  +6.7 z +4.8 | n    90 ROI  +4.7 z +1.0 | n   281 ROI  +6.1 z +2.4 | n   388 ROI  +7.6 z +4.4
+      +120' (nf=1)                             n   120 ROI +10.8 z +3.3 | n    24 ROI +12.0 z +7.8 | n    53 ROI +15.9 z +3.1 | n    43 ROI  +3.7 z +0.6
+      +130' (nf=1)                             n    14 ROI +29.4 z +2.2 | n     0 ROI  +nan z +0.0 | n     6 ROI +29.5 z +2.6 | n     8 ROI +29.3 z +1.3
+      +140' (nf=1)                             n     4 ROI +28.2 z +3.1 | n     1 ROI  +nan z +0.0 | n     1 ROI  +nan z +0.0 | n     2 ROI +39.4 z +3.4
+      +150' (nf=1)                             n     6 ROI  +7.0 z +0.3 | n     2 ROI +36.1 z +1.6 | n     3 ROI -13.3 z -0.3 | n     1 ROI  +nan z +0.0
+      +160' (nf=1)                             n     3 ROI -41.8 z -0.7 | n     1 ROI  +nan z +0.0 | n     1 ROI  +nan z +0.0 | n     1 ROI  +nan z +0.0
+      +170' (nf=1)                             n     5 ROI -16.6 z -0.5 | n     2 ROI -100.0 z +0.0 | n     1 ROI  +nan z +0.0 | n     2 ROI +55.3 z +3.4
+      +180' (nf=1)                             n     4 ROI -42.5 z -1.3 | n     1 ROI  +nan z +0.0 | n     1 ROI  +nan z +0.0 | n     2 ROI -45.3 z -0.8
+
+first_half_totals menos (10, 50)
+    todas, primera operación                   n 28993 ROI  -1.4 z -2.1 | n  3763 ROI  -2.3 z -1.2 | n  9203 ROI  -2.8 z -2.3 | n 16027 ROI  -0.5 z -0.5
+    nf=1 (única línea con operaciones)         n 10562 ROI  +0.8 z +0.9 | n  1290 ROI  -1.7 z -0.6 | n  3633 ROI  +0.5 z +0.4 | n  5639 ROI  +1.5 z +1.3
+      ídem, precio 2-3 min después             n  9051 ROI  +0.6 z +0.5 | n  1125 ROI  +2.5 z +0.5 | n  3128 ROI  +0.1 z +0.1 | n  4798 ROI  +0.4 z +0.3
+    ELEGIDA por el precio tardío (todas)       n 25387 ROI  -1.4 z -2.0 | n  3336 ROI  -2.5 z -1.2 | n  7931 ROI  -2.3 z -1.8 | n 14120 ROI  -0.6 z -0.7
+    ELEGIDA por el precio tardío, nf=1         n  8942 ROI  +0.0 z +0.0 | n  1103 ROI  -1.1 z -0.4 | n  3080 ROI  +0.3 z +0.2 | n  4759 ROI  +0.1 z +0.1
+    precio de estado (lp) en 0,35-0,95, cualquiera n 30353 ROI  -1.0 z -1.5 | n  4445 ROI  -2.4 z -1.3 | n  9615 ROI  -2.7 z -2.4 | n 16293 ROI  +0.3 z +0.3
+      ídem, con operaciones en LOS DOS lados   n 14870 ROI  -5.2 z -4.3 | n  2397 ROI  -7.4 z -2.6 | n  4580 ROI  -8.9 z -4.7 | n  7893 ROI  -2.4 z -1.4
+    lado contrario (mas) 0,05-0,65             n 18435 ROI -11.3 z -6.8 | n  2978 ROI  -6.6 z -1.3 | n  5957 ROI  -7.8 z -2.6 | n  9500 ROI -15.0 z -7.1
+    salto: 1.ª operación ≥3 pts mejor que el estado n  4525 ROI  -2.0 z -1.5 | n   609 ROI  -2.1 z -0.5 | n  1585 ROI  -5.8 z -2.5 | n  2331 ROI  +0.6 z +0.3
+    1.ª operación ≥3 pts peor que el estado    n 20750 ROI  -1.6 z -2.1 | n  2318 ROI  -3.5 z -1.7 | n  6635 ROI  -2.7 z -2.1 | n 11797 ROI  -0.5 z -0.6
+    sin salto                                  n  4407 ROI  +0.2 z +0.1 | n   925 ROI  +0.4 z +0.1 | n  1178 ROI  +1.9 z +0.7 | n  2304 ROI  -0.8 z -0.4
+      +10' (nf=1)                              n  1839 ROI  -3.3 z -1.6 | n   231 ROI  -4.7 z -0.8 | n   660 ROI  -4.8 z -1.4 | n   948 ROI  -1.8 z -0.6
+      +20' (nf=1)                              n  2567 ROI  -0.3 z -0.2 | n   364 ROI  -2.7 z -0.6 | n   905 ROI  +2.2 z +0.8 | n  1298 ROI  -1.4 z -0.6
+      +30' (nf=1)                              n  3035 ROI  +1.5 z +1.2 | n   383 ROI  +0.3 z +0.1 | n  1017 ROI  -1.0 z -0.4 | n  1635 ROI  +3.4 z +1.9
+      +40' (nf=1)                              n  2837 ROI  +3.2 z +3.8 | n   263 ROI  -1.2 z -0.4 | n   930 ROI  +3.7 z +2.5 | n  1644 ROI  +3.7 z +3.5
+      +50' (nf=1)                              n   284 ROI  +5.2 z +1.9 | n    49 ROI  +2.9 z +0.3 | n   121 ROI  +5.1 z +1.3 | n   114 ROI  +6.3 z +1.5
