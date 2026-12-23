@@ -1051,3 +1051,16 @@ Datos: nflverse games.csv (cierre y cuota real) + play-by-play 2006-26 (resumen_
 5) **Calma en estadios ventosos → Más** (CHI, BUF, CLE, NE, NYJ/NYG; viento <4-6, seco, templado): la línea en calma es igual que en el resto (44,5 vs 44,3: el mercado no descuenta viento «por costumbre»); ninguna pasa (ciego −5 % a +4 %).
 6) **Previsión vs viento medido** (2022-26, mismos partidos): previsión archivada a la hora del saque ≥10 +15,3 % (n 206) frente a medido +8,6 % (n 217) y ERA5 real +12,5 %; en 2024-26 la previsión de −1/−2 días da lo mismo que la del día (+4-6 %). La regla usa ya la previsión: bien; no hace falta esperar al viento real.
 **Propuesta (sin aplicar)** en radar-betfair/src/nfl-viento.mjs: calcular para cada equipo la cuota de pase de sus últimos 16 partidos con `stats_team_week_<temporada>.csv` de nflverse ((attempts + sacks_suffered) / (attempts + sacks_suffered + carries)) y la media de la liga; si la media de los dos equipos ≥ la de la liga, `importe: stakeValor('NFL_VIENTO', 0, 1.91) * 1.5` y añadir «(equipos pasadores)» al texto; si no, igual que ahora. Alternativa prudente: solo anotarlo en el pick y medirlo en papel 1 temporada. Sin hipótesis nuevas en el laboratorio: sus variables (tiempo, liga) no pueden expresar el estilo de los equipos ni el total por equipo.
+
+## Viento NFL: más aciertos y más días en verde (23/12/2026, scripts/comite/nfl_viento_fino/opcion_segura.py)
+1.328 partidos 2006-26 con viento medido ≥10 mph. No hay cuotas históricas de líneas alternativas: son **estimadas** con la distribución de los partidos sin viento y un margen del 4,5 %.
+
+| Apuesta | Cuota est. | Acierto | ROI | Días verdes | €/temporada a 100 € |
+|---|---|---|---|---|---|
+| Menos (línea) | 1,91 | 55,3 % | +5,7 % (z 2,20) | 49 % | +361 |
+| Menos línea+3 | 1,62 | 64,4 % | +3,9 % (z 1,85) | 58 % | +247 |
+| Menos línea+5 | 1,46 | 70,0 % | +2,5 % | 60 % | +156 |
+| Menos línea+7 | 1,35 | 74,4 % | +0,8 % | 65 % | +51 |
+| Menos línea+10 | 1,24 | 80,2 % | −0,7 % | 64 % | −44 |
+
+Subir el acierto cuesta dinero. +3 es el último punto con ganancia clara (2021-26: +10,0 %, z 2,30) y se ofrece en el aviso como opción, a cuota ≥ 1,60. El aviso pasa de 30 a 50 h antes.
