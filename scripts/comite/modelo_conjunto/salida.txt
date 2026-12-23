@@ -1,0 +1,16 @@
+
+== SEGURO: viento + pago anticipado: 239 apuestas/año · 0.59 unidades/mes de media
+  importe     50 €: media    +30 €/mes · año malo (1 de 10)    -246 · normal    +348 · bueno    +958 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 492 · 1 de 100 829 · llega a 1.000/mes 0%
+  importe    100 €: media    +59 €/mes · año malo (1 de 10)    -491 · normal    +696 · bueno   +1916 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 984 · 1 de 100 1657 · llega a 1.000/mes 0%
+  importe    200 €: media   +118 €/mes · año malo (1 de 10)    -983 · normal   +1392 · bueno   +3832 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 1968 · 1 de 100 3314 · llega a 1.000/mes 0%
+  importe    300 €: media   +177 €/mes · año malo (1 de 10)   -1474 · normal   +2089 · bueno   +5748 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 2952 · 1 de 100 4972 · llega a 1.000/mes 0%
+  importe    500 €: media   +296 €/mes · año malo (1 de 10)   -2457 · normal   +3481 · bueno   +9579 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 4920 · 1 de 100 8286 · llega a 1.000/mes 4%
+  importe   1691 €: media  +1000 €/mes · año malo (1 de 10)   -8307 · normal  +11770 · bueno  +32392 · años en verde 78% · meses en verde 38% · peor bache 1 de 10 años 16636 · 1 de 100 28018 · llega a 1.000/mes 49%
+
+== TODO: más las 3 pistas, si aprueban: 402 apuestas/año · 1.17 unidades/mes de media
+  importe     50 €: media    +59 €/mes · año malo (1 de 10)    -351 · normal    +714 · bueno   +1741 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 817 · 1 de 100 1476 · llega a 1.000/mes 0%
+  importe    100 €: media   +117 €/mes · año malo (1 de 10)    -703 · normal   +1427 · bueno   +3482 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 1633 · 1 de 100 2952 · llega a 1.000/mes 0%
+  importe    200 €: media   +234 €/mes · año malo (1 de 10)   -1405 · normal   +2854 · bueno   +6963 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 3267 · 1 de 100 5905 · llega a 1.000/mes 0%
+  importe    300 €: media   +351 €/mes · año malo (1 de 10)   -2108 · normal   +4281 · bueno  +10445 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 4900 · 1 de 100 8857 · llega a 1.000/mes 6%
+  importe    500 €: media   +586 €/mes · año malo (1 de 10)   -3514 · normal   +7135 · bueno  +17408 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 8167 · 1 de 100 14762 · llega a 1.000/mes 27%
+  importe    854 €: media  +1000 €/mes · año malo (1 de 10)   -5998 · normal  +12181 · bueno  +29719 · años en verde 80% · meses en verde 56% · peor bache 1 de 10 años 13942 · 1 de 100 25201 · llega a 1.000/mes 50%
