@@ -713,6 +713,7 @@ def ganancia(o, cuota_):
     return None
 
 def liga_ok(h, foto):
+    if h.get('desde') and foto['inicio'] < h['desde'] or h.get('hasta') and foto['inicio'] >= h['hasta']: return False   # ventana de fechas opcional
     lg = h.get('liga')
     if not lg: return True
     c = (foto.get('comp') or '').lower()

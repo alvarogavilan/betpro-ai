@@ -1,0 +1,15 @@
+{
+ "_nota": "Reglas EN PAPEL registradas de antemano (no se tocan después; una nueva se añade con su fecha). Las mide papel_menores.py con el registro de Smarkets que ya corre (rama mercados-registro): mejor precio de compra de la última foto antes del inicio, comisión 2 %, una apuesta por partido. Paso a estudio de dinero: n >= 300, ROI > 0 y z > 1,65 (se exige más que en el laboratorio porque nacen de solo 14 días).",
+ "reglas": [
+  {"id": "BM-EMPATE", "registrada": "2026-12-23T08:00:00Z", "deporte": "handball_match", "mercado": "Winner (only regular time)", "seleccion": "draw", "margen_max": 0.25,
+   "razon": "Con un margen del 15 %, el dinero va a los dos equipos y casi nadie compra el empate, que en balonmano no es raro. 9-22/12: +12,6 % en 239 partidos (z 0,6), mientras los demás lados pierden del 14 al 27 %."},
+  {"id": "BM-EMPATE-IGUALADO", "registrada": "2026-12-23T08:00:00Z", "deporte": "handball_match", "mercado": "Winner (only regular time)", "seleccion": "draw", "margen_max": 0.25, "favorito_min": 1.5,
+   "razon": "La misma idea solo sin favorito claro (favorito a 1,50 o más), donde el empate es más probable. En la muestra de origen salió -1,3 % (96 partidos): la ganancia de BM-EMPATE venía de empates a cuota alta, así que lo normal es que ninguna aguante."},
+  {"id": "CR-LOCAL", "registrada": "2026-12-23T08:00:00Z", "deporte": "cricket_match", "mercado": "Winner", "seleccion": "home", "margen_max": 0.15,
+   "razon": "El local conoce el campo. 9-22/12: local -1,7 % frente a visitante -17 % (236 partidos)."},
+  {"id": "CR-CONTROL-VISITANTE", "registrada": "2026-12-23T08:00:00Z", "deporte": "cricket_match", "mercado": "Winner", "seleccion": "away", "margen_max": 0.15, "control": true,
+   "razon": "Control: el lado contrario; debe perder más que el local."},
+  {"id": "VO-FAVORITO", "registrada": "2026-12-23T08:00:00Z", "deporte": "volleyball_match", "mercado": "Match winner", "seleccion": "favorito", "margen_max": 0.15,
+   "razon": "Sesgo favorito-sorpresa: 9-22/12, favorito -3 % frente a no favorito -25 % (75 partidos)."}
+ ]
+}
