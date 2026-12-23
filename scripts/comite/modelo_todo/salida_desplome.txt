@@ -1,0 +1,48 @@
+== NHL
+  venía ≥0,60 y cae -0.02 a +0.02 n  1852 cuota 1.43 ac  72% nec  72% ROI   -0.7% z -0.45 | peor ROI   -1.8% z -1.23
+  venía ≥0,60 y cae +0.02 a +0.05 n  1041 cuota 1.41 ac  70% nec  73% ROI   -4.5% z -2.24 | peor ROI   -6.1% z -3.11
+  venía ≥0,60 y cae +0.05 a +0.10 n  1127 cuota 1.49 ac  67% nec  69% ROI   -2.2% z -1.03 | peor ROI   -3.9% z -1.87
+  venía ≥0,60 y cae +0.10 a +0.15 n   967 cuota 1.64 ac  62% nec  63% ROI   -2.7% z -1.05 | peor ROI   -4.3% z -1.71
+  venía ≥0,60 y cae +0.15 a +0.25 n   915 cuota 1.85 ac  56% nec  56% ROI   -1.3% z -0.43 | peor ROI   -4.0% z -1.39
+  venía ≥0,60 y cae +0.25 a +0.60 n   741 cuota 2.29 ac  46% nec  46% ROI   -2.0% z -0.46 | peor ROI   -6.9% z -1.70
+== NHL sin operaciones viejas (último precio ≤15 min)
+  venía ≥0,60 y cae -0.02 a +0.02 n  1842 cuota 1.43 ac  71% nec  72% ROI   -1.2% z -0.81 | peor ROI   -2.4% z -1.64
+  venía ≥0,60 y cae +0.02 a +0.05 n   949 cuota 1.41 ac  71% nec  73% ROI   -3.8% z -1.85 | peor ROI   -5.6% z -2.76
+  venía ≥0,60 y cae +0.05 a +0.10 n   968 cuota 1.49 ac  67% nec  69% ROI   -3.4% z -1.48 | peor ROI   -5.3% z -2.37
+  venía ≥0,60 y cae +0.10 a +0.15 n   803 cuota 1.62 ac  61% nec  64% ROI   -3.9% z -1.42 | peor ROI   -6.1% z -2.23
+  venía ≥0,60 y cae +0.15 a +0.25 n   721 cuota 1.87 ac  55% nec  56% ROI   -2.4% z -0.70 | peor ROI   -5.5% z -1.66
+  venía ≥0,60 y cae +0.25 a +0.60 n   531 cuota 2.34 ac  44% nec  45% ROI   -3.6% z -0.70 | peor ROI  -10.3% z -2.18
+== Cae ≥0,10 viniendo de ≥0,75, todos los deportes
+  futbol        n 14303 cuota 1.67 ac  60% nec  62% ROI   -3.4% z -4.45 | peor OI   -7.6% z -10.67
+  esports       n  8050 cuota 1.56 ac  66% nec  66% ROI   +0.0% z +0.04 | peor ROI   -5.9% z -7.21
+  tenis         n  7796 cuota 1.53 ac  65% nec  68% ROI   -2.9% z -3.30 | peor ROI   -5.9% z -7.09
+  mlb           n  2347 cuota 1.62 ac  62% nec  64% ROI   -1.6% z -0.88 | peor ROI   -5.1% z -2.92
+  ncaab         n  1617 cuota 1.52 ac  65% nec  68% ROI   -4.8% z -2.46 | peor ROI   -8.0% z -4.31
+  nba           n  1407 cuota 1.62 ac  62% nec  64% ROI   -3.3% z -1.40 | peor ROI   -6.2% z -2.72
+  nhl           n   861 cuota 1.60 ac  64% nec  65% ROI   -1.7% z -0.62 | peor ROI   -5.2% z -2.04
+  basket        n   801 cuota 1.53 ac  66% nec  67% ROI   -1.8% z -0.68 | peor ROI   -5.4% z -2.19
+  ncaaf         n   660 cuota 1.59 ac  63% nec  65% ROI   -5.0% z -1.67 | peor ROI   -7.4% z -2.54
+  hockey_otros  n   390 cuota 1.56 ac  63% nec  66% ROI   -4.3% z -1.12 | peor ROI   -7.1% z -1.89
+  criquet       n   362 cuota 1.50 ac  65% nec  69% ROI   -4.2% z -0.98 | peor ROI   -9.6% z -2.76
+  nfl           n   361 cuota 1.64 ac  59% nec  63% ROI   -6.6% z -1.52 | peor ROI   -8.9% z -2.10
+  wnba          n   291 cuota 1.57 ac  61% nec  66% ROI   -7.6% z -1.69 | peor ROI  -11.0% z -2.52
+  kbo_npb       n   226 cuota 1.60 ac  60% nec  65% ROI   -7.3% z -1.31 | peor ROI  -10.6% z -2.02
+  ncaaw         n   157 cuota 1.59 ac  66% nec  65% ROI   +6.5% z +0.74 | peor ROI   +4.4% z +0.50
+  futbol?       n   145 cuota 1.58 ac  64% nec  65% ROI   -0.4% z -0.05 | peor ROI   -3.6% z -0.51
+  ufc           n    74 cuota 1.97 ac  56% nec  53% ROI  +38.3% z +1.35 | peor ROI  +11.4% z +0.48
+   NHL totals n   391 cuota 1.62 ac  68% nec  64% ROI   +6.9% z +1.70
+   NHL moneyline n   272 cuota 1.53 ac  63% nec  67% ROI   -7.6% z -1.69
+   NHL spreads n   198 cuota 1.67 ac  58% nec  62% ROI  -10.4% z -1.83
+   NHL 2025-10 n    43 cuota 1.58 ac  60% nec  65% ROI  -13.3% z -1.18
+   NHL 2025-11 n    58 cuota 1.57 ac  67% nec  66% ROI   +2.4% z +0.24
+   NHL 2025-12 n    57 cuota 1.61 ac  60% nec  64% ROI   -8.6% z -0.81
+   NHL 2026-01 n    89 cuota 1.61 ac  63% nec  64% ROI   -0.6% z -0.07
+   NHL 2026-02 n    31 cuota 1.61 ac  68% nec  64% ROI   +6.6% z +0.47
+   NHL 2026-03 n    49 cuota 1.67 ac  69% nec  62% ROI  +19.1% z +1.32
+   NHL 2026-04 n   103 cuota 1.56 ac  65% nec  66% ROI   -6.0% z -0.87
+   NHL 2026-05 n    28 cuota 1.60 ac  86% nec  64% ROI  +39.4% z +2.98
+   NHL 2026-06 n 5
+   NHL 2026-09 n    28 cuota 1.63 ac  57% nec  64% ROI  -15.5% z -1.08
+   NHL 2026-10 n   127 cuota 1.62 ac  66% nec  64% ROI   +3.2% z +0.45
+   NHL 2026-11 n   143 cuota 1.63 ac  62% nec  63% ROI   -4.8% z -0.75
+   NHL 2026-12 n   100 cuota 1.55 ac  58% nec  66% ROI  -14.7% z -1.99

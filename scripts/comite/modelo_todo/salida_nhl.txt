@@ -1,0 +1,28 @@
+NHL valor ≥-2% n 1901 cuota 1.39 acierto  72% necesita  74% ROI   -3.3% z -2.31 | peor precio  ROI   -3.5% z -2.45
+NHL valor ≥-1% n 1615 cuota 1.24 acierto  81% necesita  82% ROI   -0.9% z -0.74 | peor precio  ROI   -1.4% z -1.15
+NHL valor ≥+0% n  168 cuota 1.52 acierto  77% necesita  68% ROI  +15.8% z +2.98 | peor precio  ROI  +13.6% z +2.61
+NHL valor ≥+1% n   32 cuota 1.90 acierto  62% necesita  55% ROI  +22.3% z +1.25 | peor precio  ROI  +17.9% z +1.03
+NHL valor ≥+2% n 3 | peor precio n 3
+  spreads                n  101 cuota 1.48 acierto  77% necesita  69% ROI  +11.6% z +1.77
+  totals                 n   62 cuota 1.61 acierto  77% necesita  64% ROI  +23.1% z +2.44
+  moneyline              n 5
+  hcap+                  n   77 cuota 1.51 acierto  77% necesita  68% ROI  +13.9% z +1.78
+  menos                  n   44 cuota 1.56 acierto  80% necesita  66% ROI  +24.0% z +2.20
+  hcap-                  n   24 cuota 1.39 acierto  79% necesita  74% ROI   +4.1% z +0.36
+  mas                    n   18 cuota 1.74 acierto  72% necesita  60% ROI  +20.8% z +1.09
+  eqB                    n 4
+  eqA                    n 1
+  antes del partido n   16 cuota 1.44 acierto  81% necesita  72% ROI  +13.7% z +0.90
+  en directo        n  152 cuota 1.53 acierto  77% necesita  67% ROI  +16.1% z +2.83
+   2025-10 n   12 cuota 1.47 acierto  83% necesita  70% ROI  +23.5% z +1.26
+   2025-11 n   24 cuota 1.44 acierto  79% necesita  72% ROI   +8.9% z +0.73
+   2025-12 n 7
+   2026-01 n 6
+   2026-05 n 1
+   2026-06 n 3
+   2026-09 n 1
+   2026-10 n   20 cuota 1.28 acierto  90% necesita  80% ROI  +13.3% z +1.47
+   2026-11 n   54 cuota 1.63 acierto  72% necesita  64% ROI  +17.5% z +1.56
+   2026-12 n   40 cuota 1.60 acierto  70% necesita  64% ROI   +8.3% z +0.71
+precio previo medio 0.8887692093849182 pagado 0.6564981937408447 compras $ mediana 166.24098205566406
+deportes 11 z NHL 2.98 · azar iguala o supera 3.6 %
