@@ -1103,3 +1103,21 @@ Los 1.270 €/mes de la app (100 € fijos, ago-2025 a nov-2026) salían de liqu
 | Menos (lado contrario) | 256 | 2,21 | 45,3 % | −10,6 % (z −1,7) |
 
 Smarkets en nuestros avisos: Más +1,0 % (n 41), Menos −13,9 % (n 36). El mercado paga lo justo o menos en los dos lados. La cuota de entrada se alcanzó en 8 de 42 avisos. La app ya no suma el directo en sus previsiones.
+
+## Pago anticipado, partido a partido: APRUEBA el histórico (23/12/2026, scripts/comite/pago_anticipado/partido_a_partido.py)
+Hasta ahora la probabilidad de «va 2 arriba y no gana» era una por banda de cuota. Ahora sale de los goles esperados del partido (1X2 y más/menos 2,5) y una logística entrenada solo hasta mayo de 2024.
+Examen jul-2024 a dic-2026, 34.320 apuestas posibles: predice mejor que la banda (z +3,21). Octavo más alto: modelo 2,60 %, real 2,63 %, banda 1,69 %.
+
+| Regla (comisión 5 %, un salto peor, EV ≥ 1 %, pérdida ≤ +1 %) | n/mes | EV teórico | ROI real | €/mes a 100 €: teórico / real |
+|---|---|---|---|---|
+| Por banda | 18 | +3,0 % | +4,5 % (z 1,6) | 53 / 79 |
+| **Partido a partido** | **35** | **+3,3 %** | **+5,9 % (z 2,5)** | **116 / 206** |
+| Partido a partido con comisión del 2 % | 84 | +3,2 % | +3,8 % (z 2,9) | 272 / 322 |
+
+- Solo primeras y segundas divisiones (16 ligas): 26 al mes, EV +3,2 %, real +6,8 % (z 2,3). Positiva en 8 de 10 trimestres y 13 de 20 ligas.
+- Riesgo a 100 €: pierde unos 7 € en casi todas y gana unos 460 € en 1 de cada 40. Meses en verde 50 %; 1 de cada 10 meses pierde ≥ 282 €; años en verde 81 %.
+- Cerrar en Betfair al ponerse 2 arriba (supuesto: se deja un 15 %): meses en verde 62 %, años 92 %, pero la mitad de ganancia. Coste del cierre sin medir.
+- Dinero retenido en Betfair por día: mediana 861 €, 1 de cada 10 días ≥ 2.986 €.
+- Reservas: cuotas de cierre de las dos casas, no tomadas a la vez; el periodo ya se había usado con la regla por banda; no se sabe en qué ligas da bet365.es la oferta; la casa puede limitar la cuenta.
+
+En papel desde hoy como 2.ª regla (`cand2` en partidos.json; no toca la 1.ª). Informe con ≥ 150 liquidadas. La calculadora de la app usa este modelo.

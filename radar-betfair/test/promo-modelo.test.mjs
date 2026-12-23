@@ -1,0 +1,29 @@
+// Modelo partido a partido del pago anticipado: igual que Python, igual en la app, y la 2.ª regla en papel.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { promoModelo } from '../src/promo-modelo.mjs';
+import { valorPartido, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
+const lee = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+
+test('da lo mismo que el estudio en Python (60 partidos)', () => {
+  const m = promoModelo();
+  for (const c of JSON.parse(lee('./datos-promo.json'))) {
+    const p = m(1 / c.pw, 1 / (1 - c.pw - c.pl), 1 / c.pl, 1 / c.po, 1 / (1 - c.po), c.lado === 'local');
+    assert.ok(Math.abs(p - c.pm) < 1e-4, `${p} ${c.pm}`);
+  }
+});
+test('la app lleva el mismo código', () => {
+  const plano = (s) => s.replace(/\s+/g, ' '), f = plano(lee('../src/promo-modelo.mjs')).split('export ')[1].trim();
+  assert.ok(plano(lee('../../scripts/comite/app/plan_app.html')).includes(f));
+});
+test('2.ª regla: valor, cuota vieja, precio raro y registro aparte', () => {
+  const fx = { B365H: '4', B365D: '4', B365A: '1.8', 'B365>2.5': '1.5', 'B365<2.5': '2.6' };
+  const a = valorPartido(fx, 'H', 4.0, 5); assert.ok(a.p_promo > 0.015 && a.p_promo < 0.04); assert.equal(a.candidato2, a.ev5 >= REGLA2.ev);
+  assert.equal(valorPartido(fx, 'H', 4.0, 30).candidato2, false); assert.equal(valorPartido(fx, 'H', 3.5, 5).candidato2, false); assert.equal(valorPartido(fx, 'H', 4.6, 5).candidato2, false);
+  assert.deepEqual(valorPartido({ B365H: '4' }, 'H', 4, 5), {});
+  const base = { div: 'E0', fecha: '2027-01-02', local: 'A', visitante: 'B', inicio: '2027-01-02T15:00:00Z', lado: 'H', b365: 4, lay: 4, ql: -0.04, ql5: -0.05, candidato: false, candidato2: true };
+  const P = {}; assert.equal(anotarFoto(P, [base]), 0); const k = Object.keys(P)[0]; assert.ok(P[k].cand2.H && !P[k].cand.H);
+  const R = { [k]: { estado: 'final', marcador: [2, 2], dos_arriba: { H: "30'", A: null } } };
+  assert.equal(evaluar(P, R, { minimo: 1 }).n, 0); const e = evaluar({ ...P, x: P[k] }, { ...R, x: R[k] }, { minimo: 2, campo: 'cand2', comision: 0.05 }); assert.equal(e.n, 2); assert.ok(e.roi_matched > 3.8);
+});

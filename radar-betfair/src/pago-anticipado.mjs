@@ -32,11 +32,24 @@ import { encaja } from './cierre-smarkets.mjs';
 import { unoXdosProximos, COMISION_SMARKETS } from './smarkets.mjs';
 import { DIV_ESPN } from './liquidador.mjs';
 import { inicioFd, diaMadrid } from './registro.mjs';
+import { promoModelo } from './promo-modelo.mjs';
 
 export const FIXTURES = 'https://www.football-data.co.uk/fixtures.csv';
 export const COMISION = COMISION_SMARKETS;   // 2 %
 export const UMBRAL_QL = -0.02;               // candidato si la pérdida cualificante es ≥ −2 % del stake
 export const N_INFORME = 150;                 // hasta entonces el evaluador solo da n
+/** 2.ª regla, partido a partido (congelada el 23/12/2026; scripts/comite/pago_anticipado/partido_a_partido.py): comisión 5 %, cuota de Bet365 de < 24 h,
+ *  valor esperado ≥ 1 % y pérdida normal ≤ +1 % (por encima suele ser una cuota desfasada). Se apunta aparte en `cand2`; no toca la 1.ª regla ni manda avisos. */
+export const REGLA2 = { comision: 0.05, ev: 0.01, qlMax: 0.01, edad: 24 };
+let _promo = null;
+export function valorPartido(fx, lado, lay, edad = null) {
+  const o = lado === 'H' ? 'A' : 'H', [b, x, v, mas, menos] = [`B365${lado}`, 'B365D', `B365${o}`, 'B365>2.5', 'B365<2.5'].map((k) => num(fx[k]));
+  if (!(b > 1 && x > 1 && v > 1 && mas > 1 && menos > 1)) return {};
+  const p = (_promo ||= promoModelo())(b, x, v, mas, menos, lado === 'H'), m = lay ? matched(b, lay, REGLA2.comision) : null;
+  if (!m) return { p_promo: r4(p) };
+  const ev = r4(m.ql + p * b);
+  return { p_promo: r4(p), ql5: m.ql, ev5: ev, candidato2: ev >= REGLA2.ev && m.ql <= REGLA2.qlMax && edad != null && edad < REGLA2.edad };
+}
 /** Ligas de football-data en las que Bet365 suele ofrecer «2 goles de ventaja» (comprobar en bet365.es). */
 export const LIGAS = { E0: 'Premier League', E1: 'Championship', E2: 'League One', E3: 'League Two', SC0: 'Premiership (Escocia)',
   D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1', F2: 'Ligue 2',
@@ -84,7 +97,7 @@ export function filasFoto(fixtures, eventos, { ahora = Date.now(), horas = 36, f
       const lay = x?.lay > 0 ? r2(1 / x.lay) : null, back_sm = x?.back > 0 ? r2(1 / x.back) : null;
       const m = lay ? matched(b365, lay) : null;
       out.push({ ...base, lado, equipo: lado === 'H' ? fx.HomeTeam : fx.AwayTeam, b365, max: num(fx[`Max${lado}`]), avg: num(fx[`Avg${lado}`]),
-        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL });
+        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL, ...valorPartido(fx, lado, lay, edad) });
     }
   }
   return out;
@@ -98,6 +111,7 @@ export function anotarFoto(partidos, filas) {
     p.inicio = f.inicio; if (f.sm_evento) p.sm = { ev: f.sm_evento, local: f.sm_local, visitante: f.sm_visitante };
     p.fotos = (p.fotos || 0) + (f.lado === 'H' ? 1 : 0);
     if (f.candidato && !p.cand[f.lado]) { p.cand[f.lado] = f; nuevos++; }
+    if (f.candidato2 && !p.cand2?.[f.lado]) (p.cand2 ||= {})[f.lado] = f;
   }
   return nuevos;
 }
@@ -179,27 +193,28 @@ export async function resultadoEspn(p, { fetchFn = globalThis.fetch, ahora = Dat
   return { estado: completo ? 'final' : 'nulo', ...(completo ? {} : { motivo: 'goles incompletos en ESPN' }), marcador, goles: goles.map((g) => [g.min, g.lado]),
     dos_arriba: dosArriba(goles), espn: ev.id, nombres_espn: [h.team?.displayName, a.team?.displayName], fuente };
 }
+const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A);
 async function liquidar(dir, { fetchFn = globalThis.fetch, ahora = Date.now(), log = console.log } = {}) {
   const partidos = cargar(path.join(dir, 'partidos.json'), {}), res = cargar(path.join(dir, 'resultados.json'), {});
   // solo hace falta el resultado de los partidos con algún candidato (y de paso se limpia el resto)
-  const pend = Object.entries(partidos).filter(([k, p]) => (p.cand.H || p.cand.A) && !res[k] && ahora - Date.parse(p.inicio) > 150 * 60e3);
+  const pend = Object.entries(partidos).filter(([k, p]) => conCand(p) && !res[k] && ahora - Date.parse(p.inicio) > 150 * 60e3);
   let n = 0;
   for (const [k, p] of pend) { const r = await resultadoEspn(p, { fetchFn, ahora }); if (r) { res[k] = { ...r, t: new Date(ahora).toISOString() }; n++; } }
-  for (const [k, p] of Object.entries(partidos)) if (!(p.cand.H || p.cand.A) && ahora - Date.parse(p.inicio) > 86400e3) delete partidos[k];
+  for (const [k, p] of Object.entries(partidos)) if (!conCand(p) && ahora - Date.parse(p.inicio) > 86400e3) delete partidos[k];
   guardarJ(path.join(dir, 'resultados.json'), res); guardarJ(path.join(dir, 'partidos.json'), partidos);
   log(`liquidación: ${n} nuevos · ${pend.length - n} pendientes · ${Object.keys(res).length} en total`);
   return n;
 }
 
 // ------------------------------------------------------------------ evaluador (puro)
-export function evaluar(partidos, res, { minimo = N_INFORME } = {}) {
+export function evaluar(partidos, res, { minimo = N_INFORME, campo = 'cand', comision = COMISION } = {}) {
   const xs = [];
   for (const [k, p] of Object.entries(partidos)) for (const lado of ['H', 'A']) {
-    const c = p.cand?.[lado], r = res[k]; if (!c || r?.estado !== 'final') continue;
+    const c = p[campo]?.[lado], r = res[k]; if (!c || r?.estado !== 'final') continue;
     const gana = lado === 'H' ? r.marcador[0] > r.marcador[1] : r.marcador[1] > r.marcador[0], dos = r.dos_arriba[lado] != null;
-    xs.push({ ql: c.ql, gana, dos, ...pnl(c, { gana, dos_arriba: dos }) });
+    xs.push({ ql: campo === 'cand2' ? c.ql5 : c.ql, gana, dos, ...pnl(c, { gana, dos_arriba: dos }, comision) });
   }
-  const pendientes = Object.entries(partidos).reduce((s, [k, p]) => s + (res[k] ? 0 : (p.cand?.H ? 1 : 0) + (p.cand?.A ? 1 : 0)), 0);
+  const pendientes = Object.entries(partidos).reduce((s, [k, p]) => s + (res[k] ? 0 : (p[campo]?.H ? 1 : 0) + (p[campo]?.A ? 1 : 0)), 0);
   const n = xs.length; if (n < minimo) return { n, pendientes, minimo };
   const media = (a) => a.reduce((s, x) => s + x, 0) / a.length;
   const z = (a) => { const m = media(a), sd = Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); return sd > 0 ? r2(m / (sd / Math.sqrt(a.length))) : null; };
