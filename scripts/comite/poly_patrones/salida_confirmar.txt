@@ -1,0 +1,127 @@
+filas (1711856, 44)
+
+A NBA hándicap fav directo
+   primera foto que cumple
+    r7 (los que lo eligieron)                      n   3487 partidos    705 precio 0.678 acierto 0.675 ROI  -3.24 % z -2.06 | sin coste  -0.24 % (z -0.15) · 100 $  -3.17 · +2 min  -3.78
+    CONFIRMACIÓN (fuera de r7)                     n   6790 partidos   1145 precio 0.678 acierto 0.683 ROI  -2.16 % z -1.84 | sin coste  +0.88 % (z +0.72) · 100 $  -2.04 · +2 min  -1.45
+      posteriores al 17/12                         n    705 partidos     43 precio 0.685 acierto 0.670 ROI  -5.27 % z -1.48 | sin coste  -2.39 % (z -0.65) · 100 $  -5.24 · +2 min  -5.48
+      inicio → 01/2026                             n    399 partidos    215 precio 0.672 acierto 0.652 ROI  -5.50 % z -1.23 | sin coste  -2.52 % (z -0.55) · 100 $  -5.74 · +2 min  -5.14
+      01/2026 → 07/2026                            n   1600 partidos    497 precio 0.670 acierto 0.687 ROI  -0.45 % z -0.18 | sin coste  +2.69 % (z +1.06) · 100 $  -0.54 · +2 min  +0.18
+      07/2026 → hoy                                n   4791 partidos    433 precio 0.681 acierto 0.684 ROI  -2.45 % z -1.77 | sin coste  +0.55 % (z +0.38) · 100 $  -2.23 · +2 min  -1.71
+      una por partido (mercado con más dinero previo) n   1145 partidos   1145 precio 0.666 acierto 0.679 ROI  -1.09 % z -0.54 | sin coste  +2.06 % (z +0.99) · 100 $  -1.24 · +2 min  -1.55
+      solo NBA (sin WNBA)                          n   6441 partidos    975 precio 0.678 acierto 0.684 ROI  -1.99 % z -1.65 | sin coste  +1.05 % (z +0.84) · 100 $  -1.83 · +2 min  -1.31
+      favorito de verdad (línea negativa)          n   2599 partidos    821 precio 0.671 acierto 0.680 ROI  -1.40 % z -0.57 | sin coste  +1.72 % (z +0.68) · 100 $  -1.34 · +2 min  -0.70
+      lado con puntos (+)                          n   4191 partidos    852 precio 0.682 acierto 0.684 ROI  -2.63 % z -1.46 | sin coste  +0.35 % (z +0.19) · 100 $  -2.47 · +2 min  -1.91
+    todas las fotos fuera de r7 (sin repetir no)   n  18853 partidos   1145 precio 0.687 acierto 0.695 ROI  -1.68 % z -1.50 | sin coste  +1.31 % (z +1.13) · 100 $  -1.70 · +2 min  -1.82
+
+B Fútbol «No empate» previo
+   foto -10 min
+    r7 (los que lo eligieron)                      n   1166 partidos   1166 precio 0.735 acierto 0.738 ROI  -2.36 % z -1.38 | sin coste  +0.25 % (z +0.14) · 100 $  -2.37 · +2 min  -1.84
+    CONFIRMACIÓN (fuera de r7)                     n   1984 partidos   1984 precio 0.734 acierto 0.728 ROI  -3.51 % z -2.64 | sin coste  -0.92 % (z -0.67) · 100 $  -3.51 · +2 min  -3.81
+      posteriores al 17/12                         n     40 partidos     40 precio 0.736 acierto 0.700 ROI  -7.22 % z -0.74 | sin coste  -4.73 % (z -0.47) · 100 $  -7.22 · +2 min -12.83
+      inicio → 01/2026                             n    109 partidos    109 precio 0.728 acierto 0.798 ROI  +6.72 % z +1.29 | sin coste  +9.64 % (z +1.81) · 100 $  +6.72 · +2 min  +8.89
+      01/2026 → 07/2026                            n    870 partidos    870 precio 0.731 acierto 0.723 ROI  -3.88 % z -1.92 | sin coste  -1.28 % (z -0.61) · 100 $  -3.87 · +2 min  -5.00
+      07/2026 → hoy                                n   1005 partidos   1005 precio 0.737 acierto 0.724 ROI  -4.31 % z -2.30 | sin coste  -1.75 % (z -0.91) · 100 $  -4.31 · +2 min  -4.21
+      una por partido (mercado con más dinero previo) n   1984 partidos   1984 precio 0.734 acierto 0.728 ROI  -3.51 % z -2.64 | sin coste  -0.92 % (z -0.67) · 100 $  -3.51 · +2 min  -3.81
+      liga premier-league-2025                     n    137 partidos    137 precio 0.747 acierto 0.701 ROI  -8.48 % z -1.65 | sin coste  -6.09 % (z -1.15) · 100 $  -8.47 · +2 min  -5.61
+      liga la-liga-2025                            n    127 partidos    127 precio 0.724 acierto 0.709 ROI  -5.17 % z -0.95 | sin coste  -2.57 % (z -0.46) · 100 $  -5.16 · +2 min  -7.99
+      liga serie-a-2025                            n    101 partidos    101 precio 0.718 acierto 0.782 ROI  +5.83 % z +1.04 | sin coste  +8.79 % (z +1.52) · 100 $  +5.86 · +2 min  +3.89
+      liga ucl-2025                                n     67 partidos     67 precio 0.750 acierto 0.761 ROI  -1.30 % z -0.19 | sin coste  +1.24 % (z +0.18) · 100 $  -1.27 · +2 min  -3.82
+      liga ligue-1-2025                            n     63 partidos     63 precio 0.740 acierto 0.698 ROI  -8.30 % z -1.08 | sin coste  -5.88 % (z -0.75) · 100 $  -8.28 · +2 min  -5.29
+      liga mls-2025                                n     60 partidos     60 precio 0.755 acierto 0.767 ROI  -0.77 % z -0.11 | sin coste  +1.78 % (z +0.24) · 100 $  -0.74 · +2 min  +0.75
+   foto -60 min
+    r7 (los que lo eligieron)                      n   1435 partidos   1435 precio 0.733 acierto 0.735 ROI  -2.41 % z -1.56 | sin coste  +0.22 % (z +0.14) · 100 $  -2.43 · +2 min  -2.13
+    CONFIRMACIÓN (fuera de r7)                     n   2230 partidos   2230 precio 0.735 acierto 0.733 ROI  -2.91 % z -2.34 | sin coste  -0.31 % (z -0.24) · 100 $  -2.93 · +2 min  -3.04
+      posteriores al 17/12                         n     32 partidos     32 precio 0.737 acierto 0.781 ROI  +3.28 % z +0.33 | sin coste  +6.05 % (z +0.60) · 100 $  +3.28 · +2 min  +1.66
+   foto -360 min
+    r7 (los que lo eligieron)                      n    682 partidos    682 precio 0.732 acierto 0.735 ROI  -2.14 % z -0.95 | sin coste  +0.52 % (z +0.22) · 100 $  -2.15 · +2 min  -2.14
+    CONFIRMACIÓN (fuera de r7)                     n   1141 partidos   1141 precio 0.733 acierto 0.731 ROI  -2.93 % z -1.67 | sin coste  -0.31 % (z -0.17) · 100 $  -2.93 · +2 min  -3.09
+      posteriores al 17/12                         n     10 partidos     10 precio 0.731 acierto 0.600 ROI -19.56 % z -0.89 | sin coste -17.35 % (z -0.77) · 100 $ -19.57 · +2 min -19.56
+   foto -1440 min
+    r7 (los que lo eligieron)                      n    238 partidos    238 precio 0.733 acierto 0.714 ROI  -5.13 % z -1.31 | sin coste  -2.57 % (z -0.64) · 100 $  -5.18 · +2 min  -4.64
+    CONFIRMACIÓN (fuera de r7)                     n    386 partidos    386 precio 0.736 acierto 0.741 ROI  -1.98 % z -0.67 | sin coste  +0.65 % (z +0.21) · 100 $  -2.01 · +2 min  -1.83
+      posteriores al 17/12                         n 3
+   primera que cumple
+    r7 (los que lo eligieron)                      n   3481 partidos   3481 precio 0.733 acierto 0.729 ROI  -3.19 % z -3.17 | sin coste  -0.57 % (z -0.55) · 100 $  -3.21 · +2 min  -3.86
+    CONFIRMACIÓN (fuera de r7)                     n   5435 partidos   5435 precio 0.734 acierto 0.728 ROI  -3.37 % z -4.19 | sin coste  -0.76 % (z -0.92) · 100 $  -3.39 · +2 min  -3.31
+      posteriores al 17/12                         n     89 partidos     89 precio 0.737 acierto 0.663 ROI -12.46 % z -1.87 | sin coste -10.12 % (z -1.48) · 100 $ -12.45 · +2 min -13.38
+      inicio → 01/2026                             n    306 partidos    306 precio 0.731 acierto 0.742 ROI  -1.13 % z -0.34 | sin coste  +1.56 % (z +0.45) · 100 $  -1.13 · +2 min  -0.14
+      01/2026 → 07/2026                            n   2059 partidos   2059 precio 0.730 acierto 0.725 ROI  -3.43 % z -2.61 | sin coste  -0.81 % (z -0.60) · 100 $  -3.46 · +2 min  -3.94
+      07/2026 → hoy                                n   3070 partidos   3070 precio 0.737 acierto 0.730 ROI  -3.55 % z -3.33 | sin coste  -0.96 % (z -0.88) · 100 $  -3.56 · +2 min  -3.20
+      una por partido (mercado con más dinero previo) n   5435 partidos   5435 precio 0.734 acierto 0.728 ROI  -3.37 % z -4.19 | sin coste  -0.76 % (z -0.92) · 100 $  -3.39 · +2 min  -3.31
+      liga la-liga-2025                            n    189 partidos    189 precio 0.727 acierto 0.688 ROI  -8.25 % z -1.82 | sin coste  -5.75 % (z -1.24) · 100 $  -8.24 · +2 min  -9.59
+      liga premier-league-2025                     n    188 partidos    188 precio 0.748 acierto 0.691 ROI -10.09 % z -2.29 | sin coste  -7.77 % (z -1.72) · 100 $ -10.08 · +2 min -10.25
+      liga serie-a-2025                            n    179 partidos    179 precio 0.726 acierto 0.782 ROI  +4.90 % z +1.18 | sin coste  +7.79 % (z +1.82) · 100 $  +4.90 · +2 min  +4.50
+      liga primera-divisin-argentina               n    165 partidos    165 precio 0.688 acierto 0.733 ROI  +3.67 % z +0.75 | sin coste  +6.81 % (z +1.35) · 100 $  +3.65 · +2 min  +1.76
+      liga mls-2025                                n    157 partidos    157 precio 0.757 acierto 0.783 ROI  +0.91 % z +0.21 | sin coste  +3.46 % (z +0.79) · 100 $  +0.89 · +2 min  +2.45
+      liga la-liga-2                               n    148 partidos    148 precio 0.724 acierto 0.716 ROI  -4.01 % z -0.80 | sin coste  -1.38 % (z -0.27) · 100 $  -4.03 · +2 min  -3.81
+
+C «No empate al descanso» previo
+   foto -10 min
+    r7 (los que lo eligieron)                      n     67 partidos     67 precio 0.659 acierto 0.687 ROI  +0.31 % z +0.04 | sin coste  +3.52 % (z +0.40) · 100 $  +0.31 · +2 min  +0.31
+    CONFIRMACIÓN (fuera de r7)                     n    101 partidos    101 precio 0.655 acierto 0.644 ROI  -5.59 % z -0.79 | sin coste  -2.55 % (z -0.35) · 100 $  -5.70 · +2 min  -3.68
+      posteriores al 17/12                         n 3
+      inicio → 01/2026                             n 0
+      01/2026 → 07/2026                            n     32 partidos     32 precio 0.662 acierto 0.688 ROI  +0.56 % z +0.05 | sin coste  +3.78 % (z +0.30) · 100 $  +0.54 · +2 min  -1.95
+      07/2026 → hoy                                n     69 partidos     69 precio 0.652 acierto 0.623 ROI  -8.45 % z -0.97 | sin coste  -5.49 % (z -0.61) · 100 $  -8.60 · +2 min  -4.55
+      una por partido (mercado con más dinero previo) n    101 partidos    101 precio 0.655 acierto 0.644 ROI  -5.59 % z -0.79 | sin coste  -2.55 % (z -0.35) · 100 $  -5.70 · +2 min  -3.68
+   foto -60 min
+    r7 (los que lo eligieron)                      n     58 partidos     58 precio 0.653 acierto 0.759 ROI +12.09 % z +1.43 | sin coste +15.73 % (z +1.80) · 100 $ +12.04 · +2 min +10.52
+    CONFIRMACIÓN (fuera de r7)                     n     83 partidos     83 precio 0.654 acierto 0.602 ROI -10.47 % z -1.30 | sin coste  -7.53 % (z -0.90) · 100 $ -10.46 · +2 min  -8.03
+      posteriores al 17/12                         n 1
+   foto -360 min
+    r7 (los que lo eligieron)                      n     22 partidos     22 precio 0.672 acierto 0.682 ROI  -2.07 % z -0.14 | sin coste  +0.97 % (z +0.06) · 100 $  -2.07 · +2 min  -3.93
+    CONFIRMACIÓN (fuera de r7)                     n     27 partidos     27 precio 0.672 acierto 0.667 ROI  -3.18 % z -0.23 | sin coste  -0.11 % (z -0.01) · 100 $  -3.11 · +2 min  -3.18
+      posteriores al 17/12                         n 2
+   foto -1440 min
+    r7 (los que lo eligieron)                      n      5 partidos      5 precio 0.664 acierto 0.800 ROI +15.60 % z +0.53 | sin coste +19.23 % (z +0.64) · 100 $ +15.37 · +2 min +15.60
+    CONFIRMACIÓN (fuera de r7)                     n     10 partidos     10 precio 0.659 acierto 0.500 ROI -27.27 % z -1.12 | sin coste -24.96 % (z -1.00) · 100 $ -27.27 · +2 min -27.27
+      posteriores al 17/12                         n 0
+   primera que cumple
+    r7 (los que lo eligieron)                      n    155 partidos    155 precio 0.656 acierto 0.723 ROI  +6.36 % z +1.19 | sin coste  +9.80 % (z +1.77) · 100 $  +6.32 · +2 min  +6.36
+    CONFIRMACIÓN (fuera de r7)                     n    261 partidos    261 precio 0.653 acierto 0.628 ROI  -7.07 % z -1.59 | sin coste  -4.04 % (z -0.88) · 100 $  -7.07 · +2 min  -6.26
+      posteriores al 17/12                         n      7 partidos      7 precio 0.656 acierto 1.000 ROI +48.41 % z +11.41 | sin coste +53.27 % (z +11.60) · 100 $ +48.68 · +2 min +48.41
+      inicio → 01/2026                             n 0
+      01/2026 → 07/2026                            n     77 partidos     77 precio 0.656 acierto 0.675 ROI  +0.20 % z +0.03 | sin coste  +3.48 % (z +0.42) · 100 $  +0.20 · +2 min  -0.46
+      07/2026 → hoy                                n    184 partidos    184 precio 0.652 acierto 0.609 ROI -10.11 % z -1.89 | sin coste  -7.19 % (z -1.30) · 100 $ -10.12 · +2 min  -8.79
+      una por partido (mercado con más dinero previo) n    261 partidos    261 precio 0.653 acierto 0.628 ROI  -7.07 % z -1.59 | sin coste  -4.04 % (z -0.88) · 100 $  -7.07 · +2 min  -6.26
+
+D Tenis Menos juegos directo
+   primera foto que cumple
+    r7 (los que lo eligieron)                      n    327 partidos    291 precio 0.672 acierto 0.731 ROI  +5.29 % z +1.42 | sin coste  +8.58 % (z +2.23) · 100 $  +4.57 · +2 min  +6.24
+    CONFIRMACIÓN (fuera de r7)                     n    473 partidos    430 precio 0.672 acierto 0.682 ROI  -2.00 % z -0.62 | sin coste  +1.06 % (z +0.32) · 100 $  -3.13 · +2 min  -2.70
+      posteriores al 17/12                         n 1
+      inicio → 01/2026                             n 0
+      01/2026 → 07/2026                            n    199 partidos    178 precio 0.675 acierto 0.678 ROI  -2.79 % z -0.54 | sin coste  +0.22 % (z +0.04) · 100 $  -5.31 · +2 min  -4.23
+      07/2026 → hoy                                n    274 partidos    252 precio 0.671 acierto 0.684 ROI  -1.42 % z -0.34 | sin coste  +1.67 % (z +0.39) · 100 $  -1.55 · +2 min  -1.58
+      una por partido (mercado con más dinero previo) n    430 partidos    430 precio 0.672 acierto 0.678 ROI  -2.51 % z -0.79 | sin coste  +0.53 % (z +0.16) · 100 $  -3.74 · +2 min  -3.29
+    todas las fotos fuera de r7 (sin repetir no)   n    563 partidos    430 precio 0.675 acierto 0.692 ROI  -0.75 % z -0.22 | sin coste  +2.34 % (z +0.66) · 100 $  -2.28 · +2 min  -1.79
+
+E Esports ganador fav directo
+   primera foto que cumple
+    r7 (los que lo eligieron)                      n   6790 partidos   6770 precio 0.690 acierto 0.694 ROI  -2.34 % z -2.95 | sin coste  +0.60 % (z +0.74) · 100 $  -2.50 · +2 min  -1.66
+    CONFIRMACIÓN (fuera de r7)                     n  10585 partidos  10535 precio 0.690 acierto 0.684 ROI  -3.74 % z -5.85 | sin coste  -0.85 % (z -1.28) · 100 $  -3.72 · +2 min  -3.28
+      posteriores al 17/12                         n    193 partidos    193 precio 0.684 acierto 0.689 ROI  -2.07 % z -0.43 | sin coste  +0.92 % (z +0.19) · 100 $  -2.58 · +2 min  -0.37
+      inicio → 01/2026                             n    558 partidos    558 precio 0.691 acierto 0.667 ROI  -6.08 % z -2.14 | sin coste  -3.24 % (z -1.11) · 100 $  -6.26 · +2 min  -5.36
+      01/2026 → 07/2026                            n   4475 partidos   4462 precio 0.691 acierto 0.689 ROI  -3.08 % z -3.15 | sin coste  -0.17 % (z -0.17) · 100 $  -3.26 · +2 min  -3.12
+      07/2026 → hoy                                n   5552 partidos   5515 precio 0.689 acierto 0.681 ROI  -4.04 % z -4.56 | sin coste  -1.15 % (z -1.26) · 100 $  -3.84 · +2 min  -3.20
+      una por partido (mercado con más dinero previo) n  10535 partidos  10535 precio 0.690 acierto 0.684 ROI  -3.70 % z -5.78 | sin coste  -0.80 % (z -1.22) · 100 $  -3.68 · +2 min  -3.23
+      liga counter-strike                          n   5377 partidos   5373 precio 0.687 acierto 0.687 ROI  -2.89 % z -3.21 | sin coste  +0.06 % (z +0.06) · 100 $  -2.59 · +2 min  -1.67
+      liga dota-2                                  n   1649 partidos   1621 precio 0.689 acierto 0.687 ROI  -3.15 % z -1.95 | sin coste  -0.23 % (z -0.14) · 100 $  -3.21 · +2 min  -3.46
+      liga league-of-legends                       n   1473 partidos   1472 precio 0.697 acierto 0.682 ROI  -5.10 % z -3.00 | sin coste  -2.30 % (z -1.31) · 100 $  -5.18 · +2 min  -5.19
+      liga valorant                                n   1203 partidos   1203 precio 0.688 acierto 0.670 ROI  -5.31 % z -2.75 | sin coste  -2.44 % (z -1.23) · 100 $  -5.68 · +2 min  -5.21
+      liga rainbow-six-siege                       n    295 partidos    295 precio 0.696 acierto 0.627 ROI -12.63 % z -3.19 | sin coste -10.05 % (z -2.46) · 100 $ -13.26 · +2 min -13.25
+      liga call-of-duty                            n    131 partidos    131 precio 0.700 acierto 0.679 ROI  -5.39 % z -0.95 | sin coste  -2.60 % (z -0.44) · 100 $  -5.59 · +2 min  -4.35
+    todas las fotos fuera de r7 (sin repetir no)   n  51016 partidos  10535 precio 0.694 acierto 0.688 ROI  -3.79 % z -6.65 | sin coste  -0.92 % (z -1.57) · 100 $  -3.81 · +2 min  -3.72
+
+TODAS las compras de tomador (ponderado por dinero, comisión del catálogo; agrupado por partido):
+  A NBA hándicap fav directo           r7           compras    54590 partidos    732 dinero      4.7 M$ ROI  +4.22 % z +1.76
+  A NBA hándicap fav directo           fuera de r7  compras   101237 partidos   1193 dinero      8.8 M$ ROI  +0.44 % z +0.20
+  B Fútbol «No empate» previo          r7           compras    98371 partidos   5990 dinero     17.4 M$ ROI +10.82 % z +2.63
+  B Fútbol «No empate» previo          fuera de r7  compras   162951 partidos   9409 dinero     28.2 M$ ROI  -9.13 % z -1.71
+  C «No empate al descanso» previo     r7           compras     3656 partidos    619 dinero      0.3 M$ ROI +16.47 % z +1.51
+  C «No empate al descanso» previo     fuera de r7  compras     4548 partidos    907 dinero      0.4 M$ ROI -13.86 % z -0.98
+  D Tenis Menos juegos directo         r7           compras     1372 partidos    599 dinero      0.0 M$ ROI +23.12 % z +1.94
+  D Tenis Menos juegos directo         fuera de r7  compras     2208 partidos    870 dinero      0.1 M$ ROI  +2.50 % z +0.49
+  E Esports ganador fav directo        r7           compras   883107 partidos   7716 dinero    124.7 M$ ROI  +1.58 % z +0.95
+  E Esports ganador fav directo        fuera de r7  compras  1402363 partidos  11951 dinero    195.3 M$ ROI  +1.44 % z +0.90

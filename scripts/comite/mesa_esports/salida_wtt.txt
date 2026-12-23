@@ -1,0 +1,15 @@
+953 partidos · cortes ['2026-05-04', '2026-06-11']
+
+=== WTT, operaciones reales de Polymarket: 30 variantes, 0 evaluables; pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0 si el margen fuese 0)
+  [M5 favorito] 8 var. · 0 evaluables
+      favorito 0.5-0.97                                                                -2.7% n  158 z-0.69 |   +8.7% n   36 z+1.15
+      no favorito frente a 0.5-0.97                                                   -44.7% n  101 z-3.86 |  -56.3% n   30 z-3.33
+      favorito 0.5-0.65                                                               +14.6% n   30 z+1.08 |  +13.5% n   11 z+0.60
+  [M1 cansancio] 2 var. · 0 evaluables
+      más partidos hoy                                                                +21.3% n   16 z+1.10 |  +27.8% n    6 z+2.81
+      debuta y el rival no                                                            -62.5% n    9 z-2.46 | -100.0% n    5 z+0.00
+  [M7 favorito que cae en directo] 20 var. · 0 evaluables
+      favorito ≥0.6 cae a ≤0.5, +20 s → favorito                                       +nan% n    1 z+0.00 |   +nan% n    0 z+0.00
+      favorito ≥0.6 cae a ≤0.5, +20 s → rival                                          +nan% n    0 z+0.00 |   +nan% n    0 z+0.00
+      favorito ≥0.6 cae a ≤0.5, +60 s → favorito                                       +nan% n    1 z+0.00 |   +nan% n    0 z+0.00
+  → aprueban 0 (azar ≈ 0.00 sin corrección)

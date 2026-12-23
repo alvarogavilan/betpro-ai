@@ -1,0 +1,62 @@
+48526 partidos; {'setkameua-games': 34640, 'setkamecz-games': 7180, 'setkamemd-games': 5454, 'setkawoua-games': 1252} · nulos 411
+
+Efecto real en el ganador (logit, n 36210, ENTRENO+ELEGIR, sin precio):
+   elo                  +0.2316  z +10.7
+   partidos_hoy         +0.0093  z +0.2
+   sin_descanso         +0.0673  z +1.7
+   debut_dia            -0.1199  z -1.2
+   ultimos3d            +0.0001  z +0.0
+   racha_sesion         +0.0244  z +3.9
+   gano_ultimo_cruce    -0.0852  z -6.5
+   historial            +0.2903  z +27.5
+   cte                  -0.0160  z -1.4
+   Elo solo: 0.55 aciertos
+
+partidos con precio previo 3545 · los dos 667 · tras la señal 1904
+
+=== Setka Cup, operaciones reales de Polymarket: 101 variantes, 7 evaluables; pasan ENTRENO+ELEGIR 0 (azar ≈ 0.2 si el margen fuese 0)
+  [M1 cansancio] 22 var. · 0 evaluables
+      ≥1 partidos más que el rival hoy → a favor                                     -100.0% n    2 z+0.00 |  +15.3% n   26 z+0.86
+      ≥1 partidos más que el rival hoy → en contra                                    -48.7% n    2 z-1.34 |  -38.1% n   27 z-2.71
+      ≥2 partidos más que el rival hoy → a favor                                       +nan% n    0 z+0.00 |  +15.2% n    6 z+0.47
+  [M2 repetidos] 20 var. · 0 evaluables
+      ganó el último cruce, hoy → a favor                                              +nan% n    1 z+0.00 | +259.1% n    2 z+1.47
+      ganó el último cruce, hoy → en contra                                            +nan% n    0 z+0.00 |  +61.9% n    4 z+1.31
+      ganó el último cruce, en 3 días → a favor                                        -0.3% n   25 z-0.01 |  -19.3% n  126 z-2.27
+  [M3 sesión] 8 var. · 0 evaluables
+      gana todos (≥2) hoy → a favor                                                   -34.0% n    6 z-0.84 |  +15.5% n   51 z+0.91
+      gana todos (≥2) hoy → en contra                                                 +57.4% n    8 z+1.25 |  -10.8% n   52 z-0.73
+      pierde todos (≥2) hoy → a favor                                                 -11.5% n    9 z-0.34 |  -24.7% n   67 z-2.05
+  [M4-M5 hora y favorito] 24 var. · 7 evaluables
+      favorito, 6-11 UTC → a favor                                                     -8.1% n   88 z-0.86 |   -3.2% n  232 z-0.65
+      favorito, 6-11 UTC → en contra                                                  -13.8% n   85 z-1.23 |  -11.5% n  214 z-1.44
+      favorito, todas las horas → en contra                                            +7.2% n  181 z+0.84 |   -8.5% n  763 z-1.97
+  [M6 sets y hándicap] 24 var. · 0 evaluables
+      más 3.5 sets, todos                                                              +nan% n    0 z+0.00 |   -9.3% n   14 z-1.23
+      más 3.5 sets, Elo parejo                                                         +nan% n    0 z+0.00 |   -5.3% n   10 z-0.51
+      más 3.5 sets, Elo desigual                                                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00
+  [M7 directo] 3 var. · 0 evaluables
+      previo ≥0.6 cae a ≤0.5 → comprar al favorito                                     +nan% n    1 z+0.00 | -100.0% n    2 z+0.00
+      previo ≥0.6 cae a ≤0.35 → comprar al favorito                                    +nan% n    0 z+0.00 |   +nan% n    1 z+0.00
+      previo ≥0.7 cae a ≤0.5 → comprar al favorito                                     +nan% n    1 z+0.00 |   +nan% n    0 z+0.00
+  → aprueban 0 (azar ≈ 0.01 sin corrección)
+
+MANO CALIENTE en Setka. Efecto real (todos los partidos), por fase:
+   ENTRENO: jugó hace ≤35 min y rival ≥55: gana 0.523 (n 1811, z +2.0)
+   ENTRENO: jugó hace ≤60 min y rival ≥85: gana 0.525 (n 10448, z +5.1)
+   ENTRENO: jugó hace ≤60 min y rival ≥115: gana 0.540 (n 3481, z +4.7)
+   ELEGIR: jugó hace ≤35 min y rival ≥55: gana 0.514 (n 1913, z +1.3)
+   ELEGIR: jugó hace ≤60 min y rival ≥85: gana 0.525 (n 10779, z +5.2)
+   ELEGIR: jugó hace ≤60 min y rival ≥115: gana 0.537 (n 3571, z +4.4)
+   CIEGO: jugó hace ≤35 min y rival ≥55: gana 0.519 (n 412, z +0.8)
+   CIEGO: jugó hace ≤60 min y rival ≥85: gana 0.516 (n 2325, z +1.6)
+   CIEGO: jugó hace ≤60 min y rival ≥115: gana 0.540 (n 719, z +2.1)
+Con el precio real de Polymarket (réplica, sin elegir nada aquí):
+   ≤35/≥55 precio tras la señal hasta 21/11: -10.4% n 9 z -0.30 (gana 0.444, paga 0.523)
+   ≤35/≥55 precio tras la señal CIEGO: +24.5% n 14 z +0.97 (gana 0.643, paga 0.490)
+   ≤35/≥55 precio del día hasta 21/11: -2.9% n 84 z -0.27 (gana 0.512, paga 0.502)
+   ≤35/≥55 precio del día CIEGO: -10.1% n 89 z -0.97 (gana 0.472, paga 0.504)
+   ≤60/≥85 precio tras la señal hasta 21/11: -4.6% n 178 z -0.61 (gana 0.506, paga 0.517)
+   ≤60/≥85 precio tras la señal CIEGO: -8.5% n 223 z -1.30 (gana 0.502, paga 0.523)
+   ≤60/≥85 precio del día hasta 21/11: -1.9% n 484 z -0.41 (gana 0.528, paga 0.522)
+   ≤60/≥85 precio del día CIEGO: -4.2% n 643 z -1.12 (gana 0.534, paga 0.528)

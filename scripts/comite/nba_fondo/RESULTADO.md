@@ -85,7 +85,7 @@ Criterio propuesto en los tres: decidir a los 200 picks (el 2, a los 3.000) y so
 
 ## Reproducir
 Datos: `.github/workflows/nba-fondo.yml` (`espn.py`, `kalshi_lista.py`, `kalshi_velas.py`, `lesiones.py`), release `nba-fondo`; cierre, de `../nba_estructural/base_nba.py`;
-operaciones de Polymarket y jugada a jugada de datasets abiertos de Hugging Face (`cdechoch/nba-data-archive`, Apache-2.0).
+operaciones de Polymarket, de la release `poly-operaciones` de este repositorio; jugada a jugada 2020-24, de Hugging Face (`cdechoch/nba-data-archive`, Apache-2.0).
 Orden: `tabla_espn.py`, `tabla_lesiones.py`, `tablas_kalshi.py`, `poly_prep.py`, `modelo_directo.py`, `jugadores.py`; después `cierre`, `directo_*`, `props`, `noticias`, `partes`, `cuartos`, `creador`. Salidas completas en `salida_*.txt`.
 
 ## Filas propuestas para la app (merc-data)

@@ -55,18 +55,28 @@ export const SALUD = {};
  *  no tenga muestra para pausarlo solo. QUITAR_PAUSA_MANUAL=1 las desactiva todas.
  *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
  *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
-export const PAUSA_MANUAL = { NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel' };
+export const PAUSA_MANUAL = { NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
+  // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar
+  TENIS_ATP: 'pausa manual: el Elo pierde con datos de 2025-26 (−1 a −15 %); solo en papel hasta repetir el examen' };
 export const pausaManual = (e, env = process.env) => (env.QUITAR_PAUSA_MANUAL === '1' ? null : PAUSA_MANUAL[e] || null);
 export function fijarSalud(s = {}) { for (const k of Object.keys(SALUD)) delete SALUD[k]; Object.assign(SALUD, s); }
 export const factorSalud = (estrategia) => { if (pausaManual(estrategia)) return 0; const f = SALUD[estrategia]?.factor; return Number.isFinite(f) && f >= 0 ? f : 1; };
 export const enPausa = (estrategia) => !!pausaManual(estrategia) || SALUD[estrategia]?.decision === 'pausar';
 const conSalud = (x, est, h) => { const k = factorSalud(est); return k === 1 ? x : k === 0 ? 0 : h ? Math.max(5, Math.round((x * k) / 5) * 5) : Math.max(0.5, Math.round(x * k * 2) / 2); };
+/** Importe por confianza (petición del usuario, 22/12/2026): 50 € o 100 €, nada más, y lo decide el sistema.
+ *  ALTA (máximo de la horquilla): solo métodos con ventaja demostrada a ciegas. NORMAL (mínimo): el resto de los que se juegan.
+ *  Hoy solo el viento NFL es ALTA. El directo de la 1.ª parte baja de 150 € a 50 €: va en positivo, pero aún sin seguridad
+ *  estadística (z ≈ 1 en 124 picks); si la alcanza se sube a mano. El vigilante baja una ALTA a NORMAL, o la pausa (0). */
+export const CONFIANZA_ALTA = new Set(['NFL_VIENTO']);
+export const confianza = (e) => (CONFIANZA_ALTA.has(e) && factorSalud(e) >= 1 ? 'ALTA' : 'NORMAL');
+const importeConfianza = (e, h) => (factorSalud(e) === 0 ? 0 : confianza(e) === 'ALTA' ? h[1] : h[0] < h[1] ? h[0] : Math.round(h[1] / 2)); // horquilla vieja 100-100 → 50
 export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {
+  if (h) return importeConfianza(estrategia, h);
   const x = conPeso(deBase(importeBase(estrategia, valor, cuota), b, h), estrategia, h), k = factorArbitro(estrategia, valor, cuota);
   return conSalud(k === 1 ? x : h ? Math.round((x * k) / 5) * 5 : Math.round(x * k * 2) / 2, estrategia, h);
 }
 /** Importe del directo de la 1ª parte (base 3 € con banca 400). */
-export function stakeDirecto(b = banca(), h = horquilla()) { return conSalud(conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h), 'P1T_2GOLES', h); }
+export function stakeDirecto(b = banca(), h = horquilla()) { if (h) return importeConfianza('P1T_2GOLES', h); return conSalud(conPeso(deBase(stakeEur('P1T_2GOLES', 400), b, h), 'P1T_2GOLES', h), 'P1T_2GOLES', h); }
 /** Banca mínima recomendada para la horquilla (ruina < 2 % en 16 meses según banca_grande.py: 5.000 € para 50-100 €). */
 export function bancaMinima(h = horquilla()) { return h ? Math.round(h[1] * 50 / 500) * 500 : null; }
 export const eur = (x) => `${Number.isInteger(x) ? x : x.toFixed(2).replace('.', ',')} €`;

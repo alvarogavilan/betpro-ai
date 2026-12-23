@@ -1,0 +1,25 @@
+derivados con precio justo 596648 partidos 40665
+
+¿El desvío (justo − precio) predice el resultado? y − precio = a + b·desvío (b=1: manda el modelo; b=0: manda el precio)
+  basket   hándicap desde ganador   n    2454 partidos   1239 |desvío| medio  3.0 pts  b +0.84 (z +2.9)  sesgo del modelo -0.2 pts
+  esports  mapa 1                   n   23141 partidos  10446 |desvío| medio  3.1 pts  b +0.63 (z +8.0)  sesgo del modelo -0.8 pts
+  futbol   ambos marcan             n   33067 partidos  15027 |desvío| medio  1.8 pts  b +0.12 (z +0.7)  sesgo del modelo -1.6 pts
+  futbol   hándicap                 n   75873 partidos  14749 |desvío| medio  1.4 pts  b +0.74 (z +6.8)  sesgo del modelo +1.8 pts
+  futbol   marcador exacto          n  141618 partidos  11573 |desvío| medio  0.8 pts  b +0.83 (z +10.2)  sesgo del modelo -0.2 pts
+  futbol   otros totales            n  120437 partidos  17151 |desvío| medio  1.0 pts  b +0.69 (z +6.2)  sesgo del modelo +0.6 pts
+  futbol   resultado al descanso    n   29572 partidos   9036 |desvío| medio  1.1 pts  b +0.74 (z +3.3)  sesgo del modelo -0.3 pts
+  futbol   total 1.ª parte          n   30691 partidos   8908 |desvío| medio  1.3 pts  b +0.67 (z +3.5)  sesgo del modelo +1.1 pts
+  futbol   total de equipo          n   51886 partidos   9588 |desvío| medio  1.6 pts  b +0.81 (z +7.1)  sesgo del modelo +0.2 pts
+  nba      hándicap desde ganador   n   29040 partidos   1566 |desvío| medio  2.5 pts  b +0.22 (z +1.2)  sesgo del modelo +2.5 pts
+  ncaab    hándicap desde ganador   n   19492 partidos   4659 |desvío| medio  2.5 pts  b +0.21 (z +1.3)  sesgo del modelo +2.7 pts
+  ncaaf    hándicap desde ganador   n   17160 partidos   1459 |desvío| medio  4.2 pts  b -0.00 (z -0.0)  sesgo del modelo +7.0 pts
+  nfl      hándicap desde ganador   n   11117 partidos    487 |desvío| medio  3.9 pts  b +0.04 (z +0.2)  sesgo del modelo +6.0 pts
+  tenis    1.er set                 n    3134 partidos   1849 |desvío| medio  2.4 pts  b +1.04 (z +4.3)  sesgo del modelo -0.6 pts
+  wnba     hándicap desde ganador   n    2497 partidos    336 |desvío| medio  2.0 pts  b -0.16 (z -0.2)  sesgo del modelo -0.7 pts
+
+Comprar el derivado al precio real cuando justo/coste ≥ 1+x (una por mercado y foto; z por partido)
+       esports  mapa 1                      -60 min x≥0.08 precio 0.03-0.97 | ENTRENO n 79 (79 part.) ROI -4.8 z -0.2 | ELEGIR n 55 (54 part.) ROI +28.4 z +1.2 | CIEGO n 58 (58 part.) ROI -12.0 z -0.6
+       futbol   hándicap                    -60 min x≥0.08 precio 0.03-0.97 | ENTRENO n 88 (77 part.) ROI -16.2 z -0.8 | ELEGIR n 50 (42 part.) ROI -29.4 z -1.4 | CIEGO n 44 (42 part.) ROI -1.7 z -0.1
+       ncaaf    hándicap desde ganador      -60 min x≥0.08 precio 0.03-0.97 | ENTRENO n 372 (300 part.) ROI -10.0 z -1.7 | ELEGIR n 102 (69 part.) ROI +12.2 z +0.6 | CIEGO n 59 (47 part.) ROI -0.2 z -0.0
+       nfl      hándicap desde ganador      -60 min x≥0.08 precio 0.03-0.97 | ENTRENO n 268 (162 part.) ROI +0.1 z +0.0 | ELEGIR n 64 (38 part.) ROI -39.1 z -2.1 | CIEGO n 75 (51 part.) ROI +29.3 z +1.2
+variantes 44 · pasan ENTRENO+ELEGIR 0 (azar ≤ 1.1) · aprueban CIEGO 0

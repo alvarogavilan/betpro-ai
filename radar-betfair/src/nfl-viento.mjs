@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import * as E from './envio.mjs';
 import { SM, COMISION_SMARKETS, cuotaDe } from './smarkets.mjs';
 import { parecido } from './liquidador.mjs';
-import { stakeValor, eur, enPausa } from './plan.mjs';
+import { stakeValor, eur, enPausa, horquilla, confianza } from './plan.mjs';
+import { avisarDobles } from './dobles-viento.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
 // Estadios al aire libre (abreviatura de ESPN del equipo local → lat, lon). Cubiertos y de techo móvil: fuera.
@@ -71,7 +72,7 @@ export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.
 export const minBetfair = (c) => (Math.ceil((1 + (c - 1) / 0.95) * 100) / 100).toFixed(2).replace('.', ',');
 export function lineaSmarkets(sm) {
   if (!sm?.length) return '';
-  return `🟣 <b>Smarkets ahora</b> (exchange, precio real, comisión 2 % ya restada): ${sm.map((x) => `Menos de ${String(x.linea).replace('.', ',')} a <b>${x.neta.toFixed(2).replace('.', ',')}</b>`).join(' · ')}. Betfair suele ir parecido o algo mejor.\n`;
+  return `🟣 <b>Smarkets ahora</b> (solo de referencia; comisión 2 % ya restada): ${sm.map((x) => `Menos de ${String(x.linea).replace('.', ',')} a <b>${x.neta.toFixed(2).replace('.', ',')}</b>`).join(' · ')}. Compáralo con lo que veas en Betfair.\n`;
 }
 /** Cuándo se juega, sin dudas: día de la semana, fecha y hora de España, y cuánto falta. */
 export function cuando(inicio, ahora = Date.now()) {
@@ -91,7 +92,7 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n` +
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
-    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>\n` +
+    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>${horquilla() ? ` (confianza ${confianza('NFL_VIENTO')})` : ''}\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
     `<b>DÓNDE APOSTAR</b> (busca la línea igual o más alta):\n` +
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
@@ -130,6 +131,8 @@ async function main() {
     const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p, num); console.log(t.replace(/<[^>]+>/g, ''));
     if (process.env.SIN_TELEGRAM !== '1' && await E.enviarTelegram(t) && R) R.marcarMensaje(REG, rec.id, E.ultimoId);
   }
-  if (R && ps.length) R.sincronizar(REG, 'Picks NFL (viento)');
+  // 2 o más picks de la misma jornada: mensaje aparte con las dobles (también reintenta las que no llegaron)
+  let nd = 0; if (R && process.env.SIN_TELEGRAM !== '1') { try { nd = await avisarDobles(REG, E.enviarTelegram, () => E.ultimoId); } catch (e) { console.log(`dobles: ${e.message}`); } }
+  if (R && (ps.length || nd)) R.sincronizar(REG, 'Picks NFL (viento)');
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
