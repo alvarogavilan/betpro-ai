@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-22 23:04 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: 2026-12-23 04:24 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 | directo_lab | América – Monterrey | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-2 al descanso | 0,00 € |
 | 2026-12-22 | directo_lab | Mansfield Town – Leyton Orient | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-22 | directo_lab | Sporting CP – Estoril | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-22 | directo_lab | Notts County – Blackpool | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
