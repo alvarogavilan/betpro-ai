@@ -1076,3 +1076,17 @@ El estudio del 10/12 usaba un 2 % de comisión y ponía el lay al precio de la f
 
 Las reglas «EV» excluyen pérdidas cualificantes por encima de +1 % (casi siempre cuotas desfasadas). El ROI real supera al teórico porque la promoción saltó más de lo esperado: la referencia es el teórico.
 Defecto del registro en papel: compara el lay de ahora con cuotas B365 de football-data (mediana 24 h de antigüedad, hasta 49 h); 32 de 66 fotos candidatas tienen ganancia segura, señal de cuota desfasada. Antes de abrir resultados se fija el corte adicional: cuota B365 de <24 h, comisión 5 %, pérdida cualificante ≤ +1 % y EV ≥ 1 %.
+
+## Examen en papel de «menos goles» en directo: SUSPENDE (23/12/2026)
+La regla pedía ≥100 picks con ROI > 0 a la cuota mínima. Con 1.448 liquidados (10-23/12): acierto 58,6 % frente al 62,9 % del modelo (z −3,39), **ROI −4,0 %** (z −1,89).
+LAB_SIN_GOLES −4,8 % (n 949); LAB_HT_SIN_GOL −2,6 % (n 499). Es a la cuota mínima, que muchas veces ni se paga. No pasa a dinero.
+
+## Modelo conjunto: qué hace falta para 1.000 €/mes (23/12/2026, scripts/comite/modelo_conjunto/modelo.py)
+Simulación de 20.000 años con ventaja incierta en cada pieza (salida en salida.txt).
+
+| Cartera | €/mes a 100 € | Importe para 1.000 €/mes | Peor bache (1 de cada 10 años) con ese importe | Años en verde |
+|---|---|---|---|---|
+| Viento + pago anticipado | +59 | 1.691 € | 16.600 € | 78 % |
+| Más NCAAB femenino, hockey y NRL/AFL, si aprueban | +117 | 854 € | 13.900 € | 80 % |
+
+El pago anticipado está pendiente de examen y las otras tres pistas no han aprobado: sus ventajas entran encogidas.
