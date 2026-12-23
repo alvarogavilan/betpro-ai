@@ -4485,5 +4485,38 @@
   "lon": 152.45,
   "fuente": "wikipedia:Taree",
   "cubierta": false
+ },
+ "equipo|Rasisalai United FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Ayutthaya United FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 14.3499,
+  "lon": 100.5973,
+  "fuente": "wiki-equipo:Ayutthaya Province Stadium",
+  "cubierta": false
+ },
+ "Cannington||": {
+  "nombre": "Cannington",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -32.03,
+  "lon": 115.94,
+  "fuente": "wikipedia:Electoral district of Cannington",
+  "cubierta": false
  }
 }

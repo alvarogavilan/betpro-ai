@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T01:34:21Z",
+ "t": "2026-12-23T02:32:54Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -16,12 +16,12 @@
    "greyhound_racing_race": 115
   },
   "2026-12-23": {
-   "football_match": 35,
+   "football_match": 37,
    "american_football_match": 3,
    "basketball_match": 104,
    "ice_hockey_match": 27,
-   "horse_racing_race": 49,
-   "greyhound_racing_race": 107
+   "horse_racing_race": 53,
+   "greyhound_racing_race": 119
   },
   "2026-12-24": {
    "football_match": 6,
@@ -41,19 +41,19 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 159,
+  "2026-12-23": 174,
   "2026-12-24": 6,
   "2026-12-25": 4,
   "2026-12-26": 3
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 284,
+  "2026-12-23": 303,
   "2026-12-24": 20,
   "2026-12-25": 8,
   "2026-12-26": 6
  },
- "eventos_con_resultado": 288,
+ "eventos_con_resultado": 306,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2164,73 +2164,29 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 22,
-   "pendientes": 6,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 15,
-    "roi": 14.9,
-    "z": 0.42,
-    "acierto": 40.0,
-    "ganancia_u": 2.24,
-    "clv": -1.59,
-    "n_clv": 14
+    "n": 17,
+    "roi": 22.9,
+    "z": 0.64,
+    "acierto": 41.2,
+    "ganancia_u": 3.89,
+    "clv": -3.45,
+    "n_clv": 16
    },
    "cierre": {
-    "n": 12,
-    "roi": -20.4,
-    "z": -0.6,
-    "acierto": 33.3,
-    "ganancia_u": -2.45
+    "n": 14,
+    "roi": -0.9,
+    "z": -0.02,
+    "acierto": 35.7,
+    "ganancia_u": -0.12
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513315",
-     "nombre": "17:05",
-     "inicio": "2026-12-22T17:05:00Z",
-     "sel": "Market Maven",
-     "mercado": "win None",
-     "cuota": 2.34,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 5.4,
-      "viento_mph": 3.4,
-      "racha_kmh": 7.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.8,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45513316",
-     "nombre": "17:32",
-     "inicio": "2026-12-22T17:32:00Z",
-     "sel": "Psalmist",
-     "mercado": "win None",
-     "cuota": 2.48,
-     "res": "g",
-     "g": 1.45,
-     "tiempo": {
-      "viento_kmh": 5.4,
-      "viento_mph": 3.4,
-      "racha_kmh": 7.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.8,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513317",
      "nombre": "17:59",
@@ -2516,6 +2472,50 @@
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45514651",
+     "nombre": "22:47",
+     "inicio": "2026-12-22T22:47:00Z",
+     "sel": "Golden River",
+     "mercado": "win None",
+     "cuota": 3.7,
+     "res": "g",
+     "g": 2.646,
+     "tiempo": {
+      "viento_kmh": 24.6,
+      "viento_mph": 15.3,
+      "racha_kmh": 43.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 13.8,
+      "humedad": 14,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514644",
+     "nombre": "23:15",
+     "inicio": "2026-12-22T23:15:00Z",
+     "sel": "Travelin Witch",
+     "mercado": "win None",
+     "cuota": 2.34,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 22.4,
+      "viento_mph": 13.9,
+      "racha_kmh": 43.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.7,
+      "humedad": 14,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -2554,8 +2554,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 80,
-   "pendientes": 28,
+   "senales": 92,
+   "pendientes": 40,
    "sin_apuesta": {
     "sin mercado": 29
    },
