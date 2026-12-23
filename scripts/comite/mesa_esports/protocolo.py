@@ -31,3 +31,10 @@ N_MIN = 80
 
 
 def coste(p): return p + 0.01 + 0.05 * p * (1 - p)
+
+# ---- Añadido el 23/12/2026, ANTES de descargar las operaciones de Kalshi (el sondeo solo dio nº de mercados y volumen) ----
+# KALSHI TENIS DE MESA (KXTTELITEMATCH, KXTTSTARMATCH): réplica de la «mano caliente» con la regla YA CONGELADA en Smarkets
+# (smk_mesa.CONGELADO y valor > 4 %, solo el caliente). No se ajusta nada con Kalshi: toda la muestra es examen a ciegas.
+#  Prueba principal, una sola: KXTTELITEMATCH, última operación comprable en los 60 min previos al inicio programado, coste p + 0,01 + 0,07·p·(1-p).
+#  Aprueba si n >= 300, ROI > 0 y z > 1,65. Secundarias (solo informativas): jugó ≤60 y rival ≥85; sin exigir valor; el rival; TT Star; primera
+#  operación comprable a partir de 30 min antes. Si la muestra se divide en mitades, el signo debe coincidir en las dos.

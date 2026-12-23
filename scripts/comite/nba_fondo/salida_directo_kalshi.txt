@@ -1,0 +1,215 @@
+partidos 1840 mercados 63174
+
+[hándicap]
+   L1 favorito previo ≥5 pierde al descanso → hándicap a favor          -2.4% n   95 z-0.23 |  -13.4% n   68 z-1.18 | ciego no mirado
+   L1 favorito previo ≥5 pierde al descanso → hándicap en contra        -6.2% n   95 z-0.63 |   +2.9% n   68 z+0.24 | ciego no mirado
+   L1 favorito previo ≥5 pierde de 1-8 a falta de 6 min → hándicap a    -7.4% n   41 z-0.58 |   +3.5% n   44 z+0.25 | ciego no mirado
+   L1 favorito previo ≥5 pierde de 1-8 a falta de 6 min → hándicap en  -24.0% n   41 z-1.64 |  -17.1% n   44 z-1.11 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥10 (antes del último cuarto) → há   -4.7% n   83 z-0.45 |   -3.6% n   65 z-0.30 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥10 (antes del último cuarto) → há  -12.1% n   84 z-1.21 |   -8.3% n   65 z-0.71 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥15 (antes del último cuarto) → há   +2.7% n   44 z+0.17 |  -10.5% n   24 z-0.51 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥15 (antes del último cuarto) → há  -17.8% n   44 z-1.32 |   +0.5% n   24 z+0.03 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥5 (antes del último cuarto) → hán  -10.9% n  186 z-1.52 |   -7.0% n  141 z-0.88 | ciego no mirado
+   L1 favorito previo ≥5 pierde de ≥5 (antes del último cuarto) → hán   -5.1% n  186 z-0.77 |   -6.5% n  141 z-0.83 | ciego no mirado
+   L1 favorito previo ≥9 pierde al descanso → hándicap a favor         -13.0% n   30 z-0.73 |  -16.4% n   31 z-0.97 | ciego no mirado
+   L1 favorito previo ≥9 pierde al descanso → hándicap en contra        -1.9% n   30 z-0.11 |   +7.3% n   31 z+0.40 | ciego no mirado
+   L1 favorito previo ≥9 pierde de 1-8 a falta de 6 min → hándicap a    +nan% n   16 z+0.00 |   +nan% n   18 z+0.00 | ciego no mirado
+   L1 favorito previo ≥9 pierde de 1-8 a falta de 6 min → hándicap en   +nan% n   16 z+0.00 |   +nan% n   18 z+0.00 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥10 (antes del último cuarto) → há  -28.0% n   25 z-1.41 |  -32.9% n   28 z-1.89 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥10 (antes del último cuarto) → há  +10.8% n   25 z+0.62 |  +20.0% n   28 z+1.15 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥15 (antes del último cuarto) → há   +nan% n   12 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥15 (antes del último cuarto) → há   +nan% n   12 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥5 (antes del último cuarto) → hán   -1.3% n   76 z-0.12 |  -22.0% n   74 z-2.03 | ciego no mirado
+   L1 favorito previo ≥9 pierde de ≥5 (antes del último cuarto) → hán  -10.4% n   76 z-0.97 |   +6.2% n   74 z+0.58 | ciego no mirado
+   L2 ventaja ≥10 a falta de 12 min → hándicap a favor                  -8.3% n  227 z-1.35 |   -3.4% n  227 z-0.55 | ciego no mirado
+   L2 ventaja ≥10 a falta de 12 min → hándicap en contra               -11.6% n  225 z-1.84 |   -9.8% n  227 z-1.48 | ciego no mirado
+   L2 ventaja ≥15 antes del último cuarto → hándicap a favor            +4.9% n  297 z+0.94 |   -0.6% n  277 z-0.11 | ciego no mirado
+   L2 ventaja ≥15 antes del último cuarto → hándicap en contra         -21.1% n  296 z-3.79 |  -11.8% n  277 z-2.05 | ciego no mirado
+   L2 ventaja ≥20 antes del último cuarto → hándicap a favor            +2.3% n  154 z+0.32 |   +3.7% n  163 z+0.51 | ciego no mirado
+   L2 ventaja ≥20 antes del último cuarto → hándicap en contra         -20.7% n  154 z-2.67 |  -15.5% n  163 z-2.05 | ciego no mirado
+   L2 ventaja ≥25 antes del último cuarto → hándicap a favor            +1.1% n   55 z+0.10 |   +0.9% n   88 z+0.09 | ciego no mirado
+   L2 ventaja ≥25 antes del último cuarto → hándicap en contra         -24.8% n   55 z-1.78 |  -10.1% n   88 z-0.94 | ciego no mirado
+   L2 ventaja ≥3 a falta de 1 min → hándicap a favor                   -29.9% n   37 z-2.10 |  -15.5% n   72 z-1.46 | ciego no mirado
+   L2 ventaja ≥3 a falta de 1 min → hándicap en contra                  +1.4% n   35 z+0.08 |  -27.2% n   70 z-2.64 | ciego no mirado
+   L2 ventaja ≥5 a falta de 3 min → hándicap a favor                    -5.7% n  118 z-0.65 |  -18.5% n  199 z-2.59 | ciego no mirado
+   L2 ventaja ≥5 a falta de 3 min → hándicap en contra                 -14.3% n  119 z-1.51 |   -1.8% n  199 z-0.26 | ciego no mirado
+   L2 ventaja ≥6 a falta de 6 min → hándicap a favor                    -2.3% n  170 z-0.30 |  -13.6% n  239 z-2.19 | ciego no mirado
+   L2 ventaja ≥6 a falta de 6 min → hándicap en contra                 -12.4% n  170 z-1.65 |   -2.7% n  239 z-0.43 | ciego no mirado
+   L3 parcial de 10-0 → hándicap a favor                                +3.3% n  345 z+0.66 |   -3.8% n  305 z-0.70 | ciego no mirado
+   L3 parcial de 10-0 → hándicap en contra                             -19.6% n  345 z-3.83 |   -7.8% n  305 z-1.43 | ciego no mirado
+   L3 parcial de 10-0 y sigue por detrás → hándicap a favor            -17.5% n   83 z-1.64 |  -22.4% n   82 z-2.12 | ciego no mirado
+   L3 parcial de 10-0 y sigue por detrás → hándicap en contra           +4.3% n   83 z+0.42 |  +12.6% n   82 z+1.21 | ciego no mirado
+   L3 parcial de 14-0 → hándicap a favor                                +0.2% n   92 z+0.02 |   +8.9% n   81 z+0.85 | ciego no mirado
+   L3 parcial de 14-0 → hándicap en contra                             -19.7% n   91 z-2.07 |  -21.2% n   81 z-2.03 | ciego no mirado
+   L3 parcial de 14-0 y sigue por detrás → hándicap a favor             +nan% n   10 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   L3 parcial de 14-0 y sigue por detrás → hándicap en contra           +nan% n   10 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   L4 estrella con 3 faltas en la 1.ª parte → hándicap a favor         -23.3% n   29 z-1.34 |  -35.4% n   28 z-2.10 | ciego no mirado
+   L4 estrella con 3 faltas en la 1.ª parte → hándicap en contra        +7.2% n   29 z+0.42 |  +22.2% n   28 z+1.25 | ciego no mirado
+   L4 estrella con 4 faltas en el 3.er cuarto → hándicap a favor       -28.4% n   32 z-1.78 |  -31.9% n   32 z-1.85 | ciego no mirado
+   L4 estrella con 4 faltas en el 3.er cuarto → hándicap en contra      +4.7% n   32 z+0.30 |  +20.1% n   32 z+1.27 | ciego no mirado
+   L4 estrella con 5 faltas a más de 6 min del final → hándicap a fav   +nan% n    7 z+0.00 |   +nan% n   13 z+0.00 | ciego no mirado
+   L4 estrella con 5 faltas a más de 6 min del final → hándicap en co   +nan% n    7 z+0.00 |   +nan% n   13 z+0.00 | ciego no mirado
+   L6 local al final del 1.er cuarto → hándicap a favor                -11.0% n  571 z-2.77 |   +3.4% n  424 z+0.73 | ciego no mirado
+   L6 local al final del 1.er cuarto → hándicap en contra               -1.2% n  571 z-0.30 |  -13.3% n  424 z-2.90 | ciego no mirado
+   L6 local al final del 3.er cuarto → hándicap a favor                -11.4% n  444 z-2.56 |   +3.5% n  391 z+0.72 | ciego no mirado
+   L6 local al final del 3.er cuarto → hándicap en contra               -3.1% n  442 z-0.69 |  -13.0% n  391 z-2.68 | ciego no mirado
+   L6 local al final del descanso → hándicap a favor                    -5.3% n  537 z-1.27 |   +3.7% n  418 z+0.79 | ciego no mirado
+   L6 local al final del descanso → hándicap en contra                  -6.0% n  537 z-1.44 |  -13.1% n  418 z-2.78 | ciego no mirado
+   L6 líder al final del 1.er cuarto → hándicap a favor                 -3.8% n  540 z-0.93 |   +4.5% n  408 z+0.95 | ciego no mirado
+   L6 líder al final del 1.er cuarto → hándicap en contra               -8.5% n  540 z-2.07 |  -14.6% n  408 z-3.10 | ciego no mirado
+   L6 líder al final del 3.er cuarto → hándicap a favor                 -7.4% n  426 z-1.62 |   +5.6% n  384 z+1.14 | ciego no mirado
+   L6 líder al final del 3.er cuarto → hándicap en contra               -6.9% n  426 z-1.49 |  -15.2% n  384 z-3.09 | ciego no mirado
+   L6 líder al final del descanso → hándicap a favor                    -5.6% n  522 z-1.36 |   +6.7% n  401 z+1.39 | ciego no mirado
+   L6 líder al final del descanso → hándicap en contra                  -5.8% n  522 z-1.37 |  -16.1% n  401 z-3.39 | ciego no mirado
+   L7 prórroga: el que empató → hándicap a favor                        +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L7 prórroga: el que empató → hándicap en contra                      +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L7 prórroga: favorito previo → hándicap a favor                      +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L7 prórroga: favorito previo → hándicap en contra                    +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L7 prórroga: local → hándicap a favor                                +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   L7 prórroga: local → hándicap en contra                              +nan% n    4 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+
+[total]
+   T 1Q: anotación ≥14 bajo lo esperado → Menos                         +nan% n   10 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   T 1Q: anotación ≥14 bajo lo esperado → Más                           +nan% n   10 z+0.00 |   +nan% n   10 z+0.00 | ciego no mirado
+   T 1Q: anotación ≥14 sobre lo esperado → Menos                        +nan% n   19 z+0.00 |   +nan% n   19 z+0.00 | ciego no mirado
+   T 1Q: anotación ≥14 sobre lo esperado → Más                          +nan% n   19 z+0.00 |   +nan% n   19 z+0.00 | ciego no mirado
+   T 1Q: anotación ≥8 bajo lo esperado → Menos                         +15.9% n   66 z+1.50 |  -13.1% n   48 z-0.98 | ciego no mirado
+   T 1Q: anotación ≥8 bajo lo esperado → Más                           -32.2% n   66 z-2.75 |   +5.2% n   48 z+0.35 | ciego no mirado
+   T 1Q: anotación ≥8 sobre lo esperado → Menos                        -30.5% n   99 z-3.23 |  -17.3% n   78 z-1.61 | ciego no mirado
+   T 1Q: anotación ≥8 sobre lo esperado → Más                          +15.1% n   98 z+1.67 |   +4.7% n   78 z+0.45 | ciego no mirado
+   T 3Q: anotación ≥14 bajo lo esperado → Menos                         -8.5% n   20 z-0.44 |  -22.9% n   22 z-1.22 | ciego no mirado
+   T 3Q: anotación ≥14 bajo lo esperado → Más                           +4.5% n   20 z+0.16 |  +11.2% n   22 z+0.49 | ciego no mirado
+   T 3Q: anotación ≥14 sobre lo esperado → Menos                        +9.1% n   43 z+0.59 |  +11.3% n   46 z+0.75 | ciego no mirado
+   T 3Q: anotación ≥14 sobre lo esperado → Más                         -22.0% n   43 z-1.61 |  -23.7% n   46 z-1.80 | ciego no mirado
+   T 3Q: anotación ≥8 bajo lo esperado → Menos                          +3.3% n   65 z+0.29 |  -10.0% n   68 z-0.90 | ciego no mirado
+   T 3Q: anotación ≥8 bajo lo esperado → Más                            -8.7% n   64 z-0.62 |   +0.2% n   68 z+0.02 | ciego no mirado
+   T 3Q: anotación ≥8 sobre lo esperado → Menos                         -3.3% n   96 z-0.33 |   -4.6% n   99 z-0.47 | ciego no mirado
+   T 3Q: anotación ≥8 sobre lo esperado → Más                          -10.5% n   96 z-1.09 |   -5.7% n   99 z-0.60 | ciego no mirado
+   T a 1 min, diferencia 3-8 → Menos                                   -20.5% n   23 z-0.98 |  -39.5% n   22 z-2.33 | ciego no mirado
+   T a 1 min, diferencia 3-8 → Más                                     -12.6% n   23 z-0.65 |   +3.4% n   21 z+0.15 | ciego no mirado
+   T a 1 min, diferencia 9-14 → Menos                                   +nan% n    8 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   T a 1 min, diferencia 9-14 → Más                                     +nan% n    8 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   T a 3 min, diferencia 0-3 → Menos                                    -7.3% n   50 z-0.64 |  -27.5% n   54 z-2.53 | ciego no mirado
+   T a 3 min, diferencia 0-3 → Más                                     -29.8% n   50 z-2.30 |   -1.7% n   54 z-0.13 | ciego no mirado
+   T a 3 min, diferencia 11-15 → Menos                                 +27.1% n   28 z+0.90 |   -4.8% n   56 z-0.33 | ciego no mirado
+   T a 3 min, diferencia 11-15 → Más                                   -25.9% n   27 z-1.33 |   +4.3% n   56 z+0.28 | ciego no mirado
+   T a 3 min, diferencia 16-60 → Menos                                 -15.1% n   42 z-1.11 |  -19.7% n   99 z-2.16 | ciego no mirado
+   T a 3 min, diferencia 16-60 → Más                                   -13.6% n   43 z-0.70 |   +0.8% n   97 z+0.08 | ciego no mirado
+   T a 3 min, diferencia 4-10 → Menos                                  -13.5% n   64 z-0.87 |  -17.1% n   86 z-1.74 | ciego no mirado
+   T a 3 min, diferencia 4-10 → Más                                     +1.9% n   64 z+0.14 |   -6.1% n   85 z-0.57 | ciego no mirado
+   T descanso: anotación ≥14 bajo lo esperado → Menos                  -14.1% n   31 z-0.97 |   -8.4% n   29 z-0.53 | ciego no mirado
+   T descanso: anotación ≥14 bajo lo esperado → Más                     -4.4% n   31 z-0.22 |   -4.2% n   29 z-0.21 | ciego no mirado
+   T descanso: anotación ≥14 sobre lo esperado → Menos                  -4.6% n   40 z-0.28 |   +2.5% n   40 z+0.15 | ciego no mirado
+   T descanso: anotación ≥14 sobre lo esperado → Más                   -11.0% n   40 z-0.80 |  -11.7% n   40 z-0.81 | ciego no mirado
+   T descanso: anotación ≥8 bajo lo esperado → Menos                   -14.6% n   91 z-1.61 |  -13.0% n   78 z-1.26 | ciego no mirado
+   T descanso: anotación ≥8 bajo lo esperado → Más                      -1.6% n   91 z-0.15 |   +2.6% n   78 z+0.23 | ciego no mirado
+   T descanso: anotación ≥8 sobre lo esperado → Menos                   +5.6% n  101 z+0.57 |  -16.9% n  103 z-1.72 | ciego no mirado
+   T descanso: anotación ≥8 sobre lo esperado → Más                    -19.6% n  101 z-2.20 |   +7.9% n  103 z+0.87 | ciego no mirado
+   T estrella con 3 faltas en la 1.ª parte → Menos                     -18.3% n   29 z-1.05 |  +23.2% n   30 z+1.19 | ciego no mirado
+   T estrella con 3 faltas en la 1.ª parte → Más                        +0.2% n   29 z+0.01 |  -23.1% n   30 z-1.31 | ciego no mirado
+   T estrella con 4 faltas en el 3.er cuarto → Menos                   +23.2% n   24 z+1.24 |  +18.7% n   32 z+1.12 | ciego no mirado
+   T estrella con 4 faltas en el 3.er cuarto → Más                     -40.8% n   24 z-2.33 |  -27.1% n   32 z-1.58 | ciego no mirado
+   T estrella con 5 faltas a más de 6 min del final → Menos             +nan% n    4 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   T estrella con 5 faltas a más de 6 min del final → Más               +nan% n    4 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   T ventaja ≥15 al empezar el último cuarto → Menos                    -9.3% n  111 z-1.05 |  -10.4% n  125 z-1.21 | ciego no mirado
+   T ventaja ≥15 al empezar el último cuarto → Más                      -1.5% n  111 z-0.16 |   +2.3% n  125 z+0.26 | ciego no mirado
+   T ventaja ≥15 antes del último cuarto → Menos                        -2.0% n  283 z-0.35 |  -16.0% n  265 z-2.71 | ciego no mirado
+   T ventaja ≥15 antes del último cuarto → Más                         -13.3% n  283 z-2.44 |   +4.3% n  265 z+0.74 | ciego no mirado
+   T ventaja ≥20 antes del último cuarto → Menos                       -14.6% n  142 z-1.85 |  -11.7% n  159 z-1.52 | ciego no mirado
+   T ventaja ≥20 antes del último cuarto → Más                          -0.8% n  141 z-0.11 |   +0.1% n  159 z+0.02 | ciego no mirado
+
+=== D3 · señales simples sobre total y hándicap en directo (Kalshi): 2 familias, 114 variantes (74 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~1.9) · aprueban 0 (azar ~0.09 sin corregir)
+
+Brier modelo / punto medio (ENTRENO+ELEGIR) {'G': (np.float64(0.1815), np.float64(0.1793), 103380), 'S': (np.float64(0.171), np.float64(0.1673), 295806), 'T': (np.float64(0.1806), np.float64(0.1759), 227068)}
+
+[ganador]
+   ganador modelo ≥0.03, cualquier momento                              -3.2% n  886 z-0.81 |  -15.9% n  362 z-2.21 | ciego no mirado
+   ganador modelo ≥0.03, 1.ª parte                                      -1.6% n  806 z-0.38 |  -10.1% n  324 z-1.29 | ciego no mirado
+   ganador modelo ≥0.03, 3.er cuarto                                    +3.7% n  661 z+0.65 |  -30.4% n  247 z-4.10 | ciego no mirado
+   ganador modelo ≥0.03, último cuarto                                  -6.3% n  547 z-1.19 |  -23.5% n  207 z-2.55 | ciego no mirado
+   ganador modelo ≥0.03, precio < 0,35                                  -5.0% n  497 z-0.56 |  -29.1% n  263 z-2.28 | ciego no mirado
+   ganador modelo ≥0.03, precio 0,35-0,65                               -3.1% n  631 z-0.78 |  -11.8% n  226 z-1.82 | ciego no mirado
+   ganador modelo ≥0.03, precio > 0,65                                  -4.3% n  686 z-1.83 |   -4.2% n  238 z-1.06 | ciego no mirado
+   ganador modelo ≥0.06, cualquier momento                              +6.5% n  664 z+1.15 |  -20.1% n  238 z-2.69 | ciego no mirado
+   ganador modelo ≥0.06, 1.ª parte                                      +6.9% n  368 z+1.32 |  -18.9% n  136 z-1.91 | ciego no mirado
+   ganador modelo ≥0.06, 3.er cuarto                                   +11.5% n  350 z+1.19 |  -33.3% n  137 z-3.55 | ciego no mirado
+   ganador modelo ≥0.06, último cuarto                                  -5.7% n  369 z-0.91 |  -21.6% n  134 z-2.04 | ciego no mirado
+   ganador modelo ≥0.06, precio < 0,35                                  -0.5% n  248 z-0.03 |  -28.3% n  132 z-1.75 | ciego no mirado
+   ganador modelo ≥0.06, precio 0,35-0,65                               +4.2% n  459 z+0.90 |  -18.4% n  165 z-2.42 | ciego no mirado
+   ganador modelo ≥0.06, precio > 0,65                                  -1.5% n  355 z-0.45 |  -13.7% n  100 z-1.99 | ciego no mirado
+   ganador modelo ≥0.10, cualquier momento                             -10.2% n  296 z-1.65 |  -10.3% n  119 z-0.82 | ciego no mirado
+   ganador modelo ≥0.10, 1.ª parte                                      +0.2% n   72 z+0.02 |  -27.6% n   38 z-1.23 | ciego no mirado
+   ganador modelo ≥0.10, 3.er cuarto                                   -10.0% n   99 z-0.94 |   -9.3% n   42 z-0.41 | ciego no mirado
+   ganador modelo ≥0.10, último cuarto                                 -17.4% n  192 z-2.17 |   -8.2% n   71 z-0.61 | ciego no mirado
+   ganador modelo ≥0.10, precio < 0,35                                 -25.9% n   86 z-1.60 |  +13.3% n   46 z+0.40 | ciego no mirado
+   ganador modelo ≥0.10, precio 0,35-0,65                               -4.2% n  205 z-0.60 |  -15.1% n   79 z-1.26 | ciego no mirado
+   ganador modelo ≥0.10, precio > 0,65                                  +1.9% n   83 z+0.25 |   -7.2% n   29 z-0.56 | ciego no mirado
+
+[hándicap]
+   hándicap modelo ≥0.03, cualquier momento                             +1.7% n  764 z+0.37 |  -10.9% n  426 z-1.99 | ciego no mirado
+   hándicap modelo ≥0.03, 1.ª parte                                     +0.6% n  695 z+0.12 |  -10.9% n  426 z-1.99 | ciego no mirado
+   hándicap modelo ≥0.03, 3.er cuarto                                   -0.6% n  609 z-0.11 |  -11.0% n  419 z-2.09 | ciego no mirado
+   hándicap modelo ≥0.03, último cuarto                                 -1.9% n  500 z-0.32 |  -10.9% n  401 z-2.08 | ciego no mirado
+   hándicap modelo ≥0.03, precio < 0,35                                 +4.6% n  522 z+0.51 |   -7.4% n  417 z-0.83 | ciego no mirado
+   hándicap modelo ≥0.03, precio 0,35-0,65                              -4.9% n  688 z-1.29 |   -6.0% n  425 z-1.23 | ciego no mirado
+   hándicap modelo ≥0.03, precio > 0,65                                 +1.7% n  613 z+0.80 |   -5.4% n  420 z-1.82 | ciego no mirado
+   hándicap modelo ≥0.06, cualquier momento                             +1.4% n  637 z+0.27 |  -13.1% n  423 z-2.37 | ciego no mirado
+   hándicap modelo ≥0.06, 1.ª parte                                     -1.1% n  490 z-0.22 |   -8.8% n  371 z-1.46 | ciego no mirado
+   hándicap modelo ≥0.06, 3.er cuarto                                   -2.6% n  425 z-0.46 |  -11.4% n  369 z-1.89 | ciego no mirado
+   hándicap modelo ≥0.06, último cuarto                                 +3.3% n  355 z+0.41 |   -0.9% n  374 z-0.14 | ciego no mirado
+   hándicap modelo ≥0.06, precio < 0,35                                -11.7% n  385 z-1.28 |  -15.6% n  380 z-1.84 | ciego no mirado
+   hándicap modelo ≥0.06, precio 0,35-0,65                              -1.6% n  568 z-0.38 |  -10.5% n  416 z-2.11 | ciego no mirado
+   hándicap modelo ≥0.06, precio > 0,65                                 +1.0% n  342 z+0.30 |   -7.0% n  354 z-2.02 | ciego no mirado
+   hándicap modelo ≥0.10, cualquier momento                             -0.7% n  397 z-0.11 |   -6.3% n  366 z-0.95 | ciego no mirado
+   hándicap modelo ≥0.10, 1.ª parte                                     +0.5% n  228 z+0.07 |   -8.0% n  215 z-0.92 | ciego no mirado
+   hándicap modelo ≥0.10, 3.er cuarto                                   -0.5% n  190 z-0.06 |  -15.7% n  228 z-2.18 | ciego no mirado
+   hándicap modelo ≥0.10, último cuarto                                 -5.3% n  203 z-0.55 |   +3.1% n  281 z+0.42 | ciego no mirado
+   hándicap modelo ≥0.10, precio < 0,35                                -20.7% n  210 z-1.85 |   -6.1% n  278 z-0.51 | ciego no mirado
+   hándicap modelo ≥0.10, precio 0,35-0,65                              -0.3% n  338 z-0.06 |   -4.8% n  344 z-0.84 | ciego no mirado
+   hándicap modelo ≥0.10, precio > 0,65                                 -0.6% n   97 z-0.09 |   -6.8% n  198 z-1.39 | ciego no mirado
+
+[total]
+   total Más modelo ≥0.03, cualquier momento                            -1.0% n  569 z-0.15 |   -6.2% n  387 z-1.20 | ciego no mirado
+   total Más modelo ≥0.03, 1.ª parte                                   -12.6% n  467 z-2.82 |   -3.8% n  331 z-0.69 | ciego no mirado
+   total Más modelo ≥0.03, 3.er cuarto                                 -19.5% n  348 z-3.21 |  -16.5% n  258 z-2.69 | ciego no mirado
+   total Más modelo ≥0.03, último cuarto                               +12.6% n  327 z+0.94 |   -2.3% n  322 z-0.30 | ciego no mirado
+   total Más modelo ≥0.03, precio < 0,35                               -11.8% n  354 z-0.88 |  -12.2% n  317 z-1.35 | ciego no mirado
+   total Más modelo ≥0.03, precio 0,35-0,65                            -11.2% n  496 z-2.57 |   -3.8% n  363 z-0.72 | ciego no mirado
+   total Más modelo ≥0.03, precio > 0,65                                -4.8% n  321 z-1.38 |   -5.4% n  316 z-1.50 | ciego no mirado
+   total Más modelo ≥0.06, cualquier momento                           -11.3% n  431 z-1.47 |   -1.8% n  338 z-0.28 | ciego no mirado
+   total Más modelo ≥0.06, 1.ª parte                                   -14.4% n  304 z-2.49 |   -2.5% n  232 z-0.38 | ciego no mirado
+   total Más modelo ≥0.06, 3.er cuarto                                 -21.7% n  251 z-3.49 |  -15.5% n  206 z-2.07 | ciego no mirado
+   total Más modelo ≥0.06, último cuarto                               +19.1% n  215 z+1.04 |   +1.1% n  254 z+0.12 | ciego no mirado
+   total Más modelo ≥0.06, precio < 0,35                                -8.5% n  229 z-0.47 |   -0.5% n  259 z-0.04 | ciego no mirado
+   total Más modelo ≥0.06, precio 0,35-0,65                            -12.0% n  375 z-2.28 |   -0.3% n  304 z-0.05 | ciego no mirado
+   total Más modelo ≥0.06, precio > 0,65                                +0.5% n  163 z+0.11 |   -0.7% n  197 z-0.15 | ciego no mirado
+   total Más modelo ≥0.10, cualquier momento                           -16.6% n  241 z-2.10 |   -1.9% n  227 z-0.22 | ciego no mirado
+   total Más modelo ≥0.10, 1.ª parte                                   -14.4% n  116 z-1.52 |   -1.2% n   86 z-0.10 | ciego no mirado
+   total Más modelo ≥0.10, 3.er cuarto                                 -21.7% n  127 z-2.38 |   -9.6% n  115 z-0.90 | ciego no mirado
+   total Más modelo ≥0.10, último cuarto                                -2.0% n  105 z-0.11 |   +0.1% n  174 z+0.01 | ciego no mirado
+   total Más modelo ≥0.10, precio < 0,35                               -12.3% n  115 z-0.65 |  +11.4% n  157 z+0.65 | ciego no mirado
+   total Más modelo ≥0.10, precio 0,35-0,65                            -13.0% n  197 z-1.71 |   -0.6% n  193 z-0.08 | ciego no mirado
+   total Más modelo ≥0.10, precio > 0,65                                +7.9% n   45 z+0.84 |   -0.7% n   81 z-0.10 | ciego no mirado
+   total Menos modelo ≥0.03, cualquier momento                          -5.2% n  483 z-0.92 |   -6.4% n  360 z-1.20 | ciego no mirado
+   total Menos modelo ≥0.03, 1.ª parte                                  -3.0% n  396 z-0.49 |   -5.3% n  312 z-0.96 | ciego no mirado
+   total Menos modelo ≥0.03, 3.er cuarto                               -17.5% n  285 z-2.93 |   -4.0% n  221 z-0.42 | ciego no mirado
+   total Menos modelo ≥0.03, último cuarto                             +15.4% n  229 z+1.06 |   -5.4% n  246 z-0.68 | ciego no mirado
+   total Menos modelo ≥0.03, precio < 0,35                              -5.4% n  265 z-0.36 |   -6.7% n  277 z-0.56 | ciego no mirado
+   total Menos modelo ≥0.03, precio 0,35-0,65                           -4.8% n  396 z-1.02 |  -11.2% n  329 z-2.16 | ciego no mirado
+   total Menos modelo ≥0.03, precio > 0,65                              -1.3% n  282 z-0.37 |   +0.9% n  293 z+0.24 | ciego no mirado
+   total Menos modelo ≥0.06, cualquier momento                          -7.3% n  337 z-1.31 |   -4.1% n  273 z-0.57 | ciego no mirado
+   total Menos modelo ≥0.06, 1.ª parte                                  -3.0% n  255 z-0.52 |  -12.2% n  189 z-1.74 | ciego no mirado
+   total Menos modelo ≥0.06, 3.er cuarto                               -12.4% n  215 z-1.68 |   +1.7% n  172 z+0.17 | ciego no mirado
+   total Menos modelo ≥0.06, último cuarto                              -4.4% n  134 z-0.34 |   -4.8% n  192 z-0.51 | ciego no mirado
+   total Menos modelo ≥0.06, precio < 0,35                             -29.5% n  173 z-2.09 |   -6.5% n  204 z-0.53 | ciego no mirado
+   total Menos modelo ≥0.06, precio 0,35-0,65                           -4.6% n  286 z-0.81 |   -9.6% n  253 z-1.52 | ciego no mirado
+   total Menos modelo ≥0.06, precio > 0,65                              -1.7% n  156 z-0.31 |   -7.4% n  187 z-1.50 | ciego no mirado
+   total Menos modelo ≥0.10, cualquier momento                          -7.2% n  206 z-0.94 |   -7.7% n  199 z-0.97 | ciego no mirado
+   total Menos modelo ≥0.10, 1.ª parte                                  +9.0% n  114 z+0.87 |   -4.1% n   97 z-0.40 | ciego no mirado
+   total Menos modelo ≥0.10, 3.er cuarto                               -10.6% n  138 z-1.09 |   +2.1% n  135 z+0.19 | ciego no mirado
+   total Menos modelo ≥0.10, último cuarto                              +3.1% n   55 z+0.09 |   -8.0% n  110 z-0.65 | ciego no mirado
+   total Menos modelo ≥0.10, precio < 0,35                             -15.2% n   83 z-0.77 |  -13.7% n  141 z-1.05 | ciego no mirado
+   total Menos modelo ≥0.10, precio 0,35-0,65                           -5.5% n  186 z-0.77 |   -3.1% n  181 z-0.41 | ciego no mirado
+   total Menos modelo ≥0.10, precio > 0,65                             +13.7% n   43 z+1.49 |   -4.7% n   96 z-0.66 | ciego no mirado
+
+=== D4 · modelo contra el ask en directo (Kalshi): 3 familias, 84 variantes (83 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~2.1) · aprueban 0 (azar ~0.10 sin corregir)

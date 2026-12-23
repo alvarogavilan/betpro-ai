@@ -1,0 +1,332 @@
+et               0      1      2
+tp
+1H ganador    4239   2676   1038
+1H hándicap   3513   3065   4867
+1H total      5730   3884   8509
+asistencias   5061   7546   4148
+equipo           0      0   1941
+ganador      28814   5236   5908
+hándicap     25906  20037  66387
+puntos        6358  10920  10149
+rebotes       5188   7678   5148
+robos            0      0    287
+tapones          0      0    170
+total        37842  25282  66522
+triples          0     38   2423
+
+[M directo]
+   1H ganador directo: compran, todos los precios                       +7.4% n 1604 z+2.27 |   +4.1% n  991 z+0.97 | ciego no mirado
+   1H ganador directo: compran a <0,20                                  -1.2% n  224 z-0.43 |   +0.8% n  143 z+0.26 | ciego no mirado
+   1H ganador directo: compran a 0,20-0,40                              -0.2% n  385 z-0.05 |   -4.8% n  194 z-1.03 | ciego no mirado
+   1H ganador directo: compran a 0,40-0,60                              +1.9% n  432 z+0.53 |   -0.1% n  270 z-0.03 | ciego no mirado
+   1H ganador directo: compran a 0,60-0,80                              +6.4% n  309 z+0.75 |   +8.3% n  190 z+0.75 | ciego no mirado
+   1H ganador directo: compran a >0,80                                 +37.2% n  254 z+1.77 |  +17.1% n  194 z+0.77 | ciego no mirado
+
+[M previo]
+   1H ganador previo: compran, todos los precios                        -2.1% n 1517 z-0.82 |   +0.8% n 1080 z+0.24 | ciego no mirado
+   1H ganador previo: compran a <0,20                                   +1.2% n   29 z+0.14 |   -0.8% n   70 z-0.10 | ciego no mirado
+   1H ganador previo: compran a 0,20-0,40                               -4.7% n  396 z-1.00 |   -1.4% n  257 z-0.26 | ciego no mirado
+   1H ganador previo: compran a 0,40-0,60                               -4.1% n  573 z-1.25 |   -0.2% n  392 z-0.07 | ciego no mirado
+   1H ganador previo: compran a 0,60-0,80                               +9.3% n  455 z+0.96 |   +7.0% n  265 z+0.55 | ciego no mirado
+   1H ganador previo: compran a >0,80                                  -51.9% n   64 z-2.16 |   -4.9% n   96 z-0.17 | ciego no mirado
+
+[M directo]
+   1H hándicap directo: compran, todos los precios                     +76.2% n  262 z+3.02 |  +31.6% n  540 z+2.72 | CIEGO   -3.8% n 3254 z-1.37
+   1H hándicap directo: compran a <0,20                                 +nan% n   11 z+0.00 |  -13.4% n   36 z-1.71 | ciego no mirado
+   1H hándicap directo: compran a 0,20-0,40                             +nan% n    4 z+0.00 |  -13.5% n   41 z-1.22 | ciego no mirado
+   1H hándicap directo: compran a 0,40-0,60                             +7.0% n  121 z+0.76 |   -4.6% n  203 z-0.80 | ciego no mirado
+   1H hándicap directo: compran a 0,60-0,80                            -23.8% n   22 z-0.87 |   -6.9% n   72 z-0.40 | ciego no mirado
+   1H hándicap directo: compran a >0,80                               +192.2% n  104 z+3.17 | +103.8% n  188 z+3.02 | CIEGO   -3.0% n  513 z-0.20
+
+[M previo]
+   1H hándicap previo: compran, todos los precios                       +4.4% n 1331 z+1.61 |   +3.3% n 1290 z+1.30 | CIEGO   +1.0% n  736 z+0.23
+   1H hándicap previo: compran a <0,20                                  +nan% n    1 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   1H hándicap previo: compran a 0,20-0,40                              +nan% n    1 z+0.00 |   +nan% n   17 z+0.00 | ciego no mirado
+   1H hándicap previo: compran a 0,40-0,60                              +4.5% n 1303 z+1.66 |   +3.0% n 1253 z+1.27 | CIEGO   +1.2% n  566 z+0.30
+   1H hándicap previo: compran a 0,60-0,80                              +0.3% n   25 z+0.01 |   +nan% n   13 z+0.00 | ciego no mirado
+   1H hándicap previo: compran a >0,80                                  +nan% n    1 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+
+[M directo]
+   1H total directo: compran Más, todos los precios                    +41.9% n  180 z+1.08 |  +16.4% n  311 z+1.19 | CIEGO   -7.9% n 2759 z-1.71
+   1H total directo: compran Más a <0,20                                +nan% n   12 z+0.00 |   +6.7% n   30 z+1.72 | ciego no mirado
+   1H total directo: compran Más a 0,20-0,40                            +nan% n   10 z+0.00 |   +7.7% n   39 z+0.64 | ciego no mirado
+   1H total directo: compran Más a 0,40-0,60                           +10.0% n   70 z+0.76 |  +21.3% n  126 z+1.90 | ciego no mirado
+   1H total directo: compran Más a 0,60-0,80                            +nan% n    9 z+0.00 |  +12.8% n   28 z+0.41 | ciego no mirado
+   1H total directo: compran Más a >0,80                               +80.1% n   79 z+0.93 |  +17.8% n   88 z+0.44 | ciego no mirado
+   1H total directo: compran Menos, todos los precios                  +36.4% n  200 z+1.37 |   +2.9% n  356 z+0.22 | ciego no mirado
+   1H total directo: compran Menos a <0,20                              +nan% n   12 z+0.00 |   -1.4% n   33 z-0.18 | ciego no mirado
+   1H total directo: compran Menos a 0,20-0,40                          +nan% n    9 z+0.00 |  +12.0% n   39 z+0.98 | ciego no mirado
+   1H total directo: compran Menos a 0,40-0,60                          +5.6% n   76 z+0.43 |   -0.6% n  141 z-0.06 | ciego no mirado
+   1H total directo: compran Menos a 0,60-0,80                          +nan% n   17 z+0.00 |  -10.1% n   28 z-0.30 | ciego no mirado
+   1H total directo: compran Menos a >0,80                             +83.3% n   86 z+1.45 |   +8.4% n  115 z+0.26 | ciego no mirado
+
+[M previo]
+   1H total previo: compran Más, todos los precios                      -0.6% n 1362 z-0.13 |   +3.9% n  814 z+0.48 | ciego no mirado
+   1H total previo: compran Más a <0,20                                 +nan% n    0 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   1H total previo: compran Más a 0,20-0,40                             +nan% n    3 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   1H total previo: compran Más a 0,40-0,60                             +0.7% n 1280 z+0.15 |   -0.4% n  763 z-0.06 | ciego no mirado
+   1H total previo: compran Más a 0,60-0,80                            -28.8% n   76 z-1.71 |  +30.7% n   31 z+0.78 | ciego no mirado
+   1H total previo: compran Más a >0,80                                 +nan% n    3 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   1H total previo: compran Menos, todos los precios                    +0.1% n  817 z+0.02 |   +1.8% n  614 z+0.25 | ciego no mirado
+   1H total previo: compran Menos a <0,20                               +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   1H total previo: compran Menos a 0,20-0,40                           +nan% n    7 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+   1H total previo: compran Menos a 0,40-0,60                           -0.0% n  790 z-0.00 |   +1.6% n  588 z+0.23 | ciego no mirado
+   1H total previo: compran Menos a 0,60-0,80                           +nan% n   19 z+0.00 |   +nan% n   16 z+0.00 | ciego no mirado
+   1H total previo: compran Menos a >0,80                               +nan% n    1 z+0.00 |   +nan% n    4 z+0.00 | ciego no mirado
+
+[M directo]
+   asistencias directo: compran Más, todos los precios                  +3.5% n  209 z+0.21 |   -1.3% n  447 z-0.17 | ciego no mirado
+   asistencias directo: compran Más a <0,20                             +nan% n    4 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   asistencias directo: compran Más a 0,20-0,40                         -2.6% n   24 z-0.17 |  +13.6% n   67 z+1.63 | ciego no mirado
+   asistencias directo: compran Más a 0,40-0,60                         -5.1% n   63 z-0.35 |   +2.6% n  219 z+0.34 | ciego no mirado
+   asistencias directo: compran Más a 0,60-0,80                        +44.7% n   35 z+1.85 |  +11.9% n   87 z+0.64 | ciego no mirado
+   asistencias directo: compran Más a >0,80                             -4.8% n   83 z-0.13 |  -46.1% n   65 z-1.53 | ciego no mirado
+   asistencias directo: compran Menos, todos los precios               -14.6% n  196 z-0.75 |  -37.7% n  395 z-4.26 | ciego no mirado
+   asistencias directo: compran Menos a <0,20                           +nan% n    3 z+0.00 |  -38.2% n   30 z-3.87 | ciego no mirado
+   asistencias directo: compran Menos a 0,20-0,40                       +nan% n   16 z+0.00 |  -22.8% n   28 z-1.50 | ciego no mirado
+   asistencias directo: compran Menos a 0,40-0,60                      -28.9% n   71 z-2.15 |  -33.3% n  112 z-3.33 | ciego no mirado
+   asistencias directo: compran Menos a 0,60-0,80                      +13.7% n   20 z+0.41 |  -25.4% n   80 z-1.54 | ciego no mirado
+   asistencias directo: compran Menos a >0,80                          -11.1% n   86 z-0.27 |  -50.7% n  145 z-2.63 | ciego no mirado
+
+[M previo]
+   asistencias previo: compran Más, todos los precios                  +20.6% n  731 z+3.61 |   +9.0% n 2013 z+2.77 | CIEGO   +6.1% n 2368 z+1.86
+   asistencias previo: compran Más a <0,20                              +9.6% n   21 z+7.92 |  -22.2% n   25 z-1.98 | ciego no mirado
+   asistencias previo: compran Más a 0,20-0,40                         +13.5% n  101 z+1.85 |   -1.7% n  231 z-0.27 | ciego no mirado
+   asistencias previo: compran Más a 0,40-0,60                         +13.8% n  507 z+2.56 |  +11.0% n 1439 z+3.25 | CIEGO   +3.2% n 1436 z+1.02
+   asistencias previo: compran Más a 0,60-0,80                         +27.7% n   94 z+1.75 |   +6.4% n  267 z+0.63 | ciego no mirado
+   asistencias previo: compran Más a >0,80                              +nan% n    8 z+0.00 |  +28.9% n   51 z+0.57 | ciego no mirado
+   asistencias previo: compran Menos, todos los precios                 -1.7% n  376 z-0.10 |  -10.0% n  851 z-1.95 | ciego no mirado
+   asistencias previo: compran Menos a <0,20                            +nan% n    0 z+0.00 |   -6.9% n   29 z-1.09 | ciego no mirado
+   asistencias previo: compran Menos a 0,20-0,40                        +nan% n    6 z+0.00 |   +8.9% n   45 z+0.86 | ciego no mirado
+   asistencias previo: compran Menos a 0,40-0,60                       -12.7% n  206 z-1.51 |  -10.1% n  537 z-2.00 | ciego no mirado
+   asistencias previo: compran Menos a 0,60-0,80                       -39.8% n   51 z-2.38 |  -17.7% n  178 z-1.54 | ciego no mirado
+   asistencias previo: compran Menos a >0,80                           +36.8% n  113 z+0.77 |   -2.3% n   62 z-0.07 | ciego no mirado
+
+[M directo]
+   equipo directo: compran Más, todos los precios                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Más a <0,20                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Más a 0,20-0,40                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Más a 0,40-0,60                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Más a 0,60-0,80                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Más a >0,80                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos, todos los precios                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos a <0,20                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos a 0,20-0,40                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos a 0,40-0,60                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos a 0,60-0,80                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo directo: compran Menos a >0,80                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M previo]
+   equipo previo: compran Más, todos los precios                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Más a <0,20                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Más a 0,20-0,40                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Más a 0,40-0,60                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Más a 0,60-0,80                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Más a >0,80                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Menos, todos los precios                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Menos a 0,20-0,40                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Menos a 0,40-0,60                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Menos a 0,60-0,80                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   equipo previo: compran Menos a >0,80                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M directo]
+   ganador directo: compran, todos los precios                          -0.9% n14321 z-0.68 |   -8.8% n 2425 z-2.90 | ciego no mirado
+   ganador directo: compran a <0,20                                     -0.5% n 2374 z-0.50 |   +3.1% n  478 z+1.62 | ciego no mirado
+   ganador directo: compran a 0,20-0,40                                 -3.0% n 3159 z-1.89 |   +3.3% n  518 z+0.88 | ciego no mirado
+   ganador directo: compran a 0,40-0,60                                 -0.7% n 3106 z-1.05 |   -1.5% n  420 z-1.12 | ciego no mirado
+   ganador directo: compran a 0,60-0,80                                 +2.3% n 3203 z+0.64 |  -14.1% n  505 z-1.58 | ciego no mirado
+   ganador directo: compran a >0,80                                     -2.9% n 2479 z-0.38 |  -33.3% n  504 z-2.43 | ciego no mirado
+
+[M previo]
+   ganador previo: compran, todos los precios                           +0.1% n12377 z+0.11 |   -7.6% n 2234 z-2.58 | ciego no mirado
+   ganador previo: compran a <0,20                                      -1.7% n 1189 z-0.83 |   +0.5% n  351 z+0.17 | ciego no mirado
+   ganador previo: compran a 0,20-0,40                                  -4.2% n 3227 z-2.11 |   +2.5% n  469 z+0.53 | ciego no mirado
+   ganador previo: compran a 0,40-0,60                                  -0.6% n 3262 z-0.97 |   +1.7% n  547 z+1.07 | ciego no mirado
+   ganador previo: compran a 0,60-0,80                                  +7.8% n 3292 z+1.74 |  -17.5% n  493 z-1.64 | ciego no mirado
+   ganador previo: compran a >0,80                                      -4.7% n 1407 z-0.44 |  -28.8% n  374 z-1.56 | ciego no mirado
+
+[M directo]
+   hándicap directo: compran, todos los precios                         -0.4% n11288 z-0.27 |   -0.6% n11085 z-0.28 | ciego no mirado
+   hándicap directo: compran a <0,20                                    +2.5% n  805 z+1.52 |   -1.0% n 1000 z-0.40 | ciego no mirado
+   hándicap directo: compran a 0,20-0,40                                +2.3% n 1597 z+0.85 |   +2.7% n 1887 z+1.00 | ciego no mirado
+   hándicap directo: compran a 0,40-0,60                                -0.1% n 5412 z-0.09 |   +0.0% n 4919 z+0.03 | ciego no mirado
+   hándicap directo: compran a 0,60-0,80                                +0.0% n 2120 z+0.01 |   -9.8% n 2067 z-1.73 | ciego no mirado
+   hándicap directo: compran a >0,80                                    -7.3% n 1354 z-0.66 |   +8.1% n 1212 z+0.48 | ciego no mirado
+
+[M previo]
+   hándicap previo: compran, todos los precios                          -0.7% n12603 z-1.57 |   -2.2% n 7279 z-1.64 | ciego no mirado
+   hándicap previo: compran a <0,20                                     +nan% n    5 z+0.00 |   +9.8% n  163 z+3.92 | ciego no mirado
+   hándicap previo: compran a 0,20-0,40                                 +6.4% n  268 z+0.88 |   -0.7% n  471 z-0.10 | ciego no mirado
+   hándicap previo: compran a 0,40-0,60                                 -0.6% n11725 z-1.81 |   -1.0% n 5885 z-3.01 | ciego no mirado
+   hándicap previo: compran a 0,60-0,80                                 -6.4% n  591 z-0.69 |   +0.1% n  573 z+0.01 | ciego no mirado
+   hándicap previo: compran a >0,80                                     +nan% n   14 z+0.00 |  -64.1% n  187 z-3.14 | ciego no mirado
+
+[M directo]
+   puntos directo: compran Más, todos los precios                       -5.3% n  272 z-0.48 |  +15.2% n  667 z+2.00 | ciego no mirado
+   puntos directo: compran Más a <0,20                                  +nan% n    7 z+0.00 |  -16.4% n   20 z-1.38 | ciego no mirado
+   puntos directo: compran Más a 0,20-0,40                              -8.4% n   24 z-0.49 |   +9.1% n   64 z+1.02 | ciego no mirado
+   puntos directo: compran Más a 0,40-0,60                              +6.2% n  114 z+0.63 |   +5.9% n  357 z+0.98 | ciego no mirado
+   puntos directo: compran Más a 0,60-0,80                             +23.7% n   53 z+1.15 |  +27.2% n  148 z+1.89 | CIEGO   -3.0% n  201 z-0.29
+   puntos directo: compran Más a >0,80                                 -41.4% n   74 z-1.22 |  +47.9% n   78 z+1.10 | ciego no mirado
+   puntos directo: compran Menos, todos los precios                    -10.6% n  297 z-0.60 |  -21.5% n  595 z-2.32 | ciego no mirado
+   puntos directo: compran Menos a <0,20                                +nan% n    5 z+0.00 |  -23.0% n   47 z-2.04 | ciego no mirado
+   puntos directo: compran Menos a 0,20-0,40                           -17.8% n   20 z-0.90 |   +3.3% n   45 z+0.31 | ciego no mirado
+   puntos directo: compran Menos a 0,40-0,60                           -21.7% n   81 z-1.85 |  -23.4% n  199 z-3.06 | ciego no mirado
+   puntos directo: compran Menos a 0,60-0,80                            +1.6% n   35 z+0.08 |  -28.6% n  110 z-1.86 | ciego no mirado
+   puntos directo: compran Menos a >0,80                                -6.0% n  156 z-0.19 |  -20.7% n  194 z-0.90 | ciego no mirado
+
+[M previo]
+   puntos previo: compran Más, todos los precios                       +16.4% n 1302 z+3.91 |   +8.9% n 3495 z+3.31 | CIEGO   -0.0% n 5498 z-0.01
+   puntos previo: compran Más a <0,20                                   +1.8% n   29 z+0.36 |   +nan% n   17 z+0.00 | ciego no mirado
+   puntos previo: compran Más a 0,20-0,40                              +11.1% n  123 z+1.28 |   +0.1% n  271 z+0.01 | ciego no mirado
+   puntos previo: compran Más a 0,40-0,60                              +11.5% n 1026 z+2.79 |   +9.9% n 2827 z+3.50 | CIEGO   +1.2% n 3086 z+0.49
+   puntos previo: compran Más a 0,60-0,80                              +50.6% n  111 z+3.56 |   +0.2% n  306 z+0.02 | ciego no mirado
+   puntos previo: compran Más a >0,80                                   +nan% n   13 z+0.00 |  +47.5% n   74 z+1.13 | ciego no mirado
+   puntos previo: compran Menos, todos los precios                      +7.8% n  671 z+0.71 |   -8.3% n 1739 z-2.16 | ciego no mirado
+   puntos previo: compran Menos a <0,20                                 +nan% n    3 z+0.00 |   +0.9% n   85 z+0.22 | ciego no mirado
+   puntos previo: compran Menos a 0,20-0,40                             +nan% n   13 z+0.00 |  +12.3% n   57 z+1.26 | ciego no mirado
+   puntos previo: compran Menos a 0,40-0,60                             -1.5% n  439 z-0.27 |  -10.4% n 1328 z-2.95 | ciego no mirado
+   puntos previo: compran Menos a 0,60-0,80                            -36.7% n   73 z-2.33 |  -23.4% n  198 z-2.46 | ciego no mirado
+   puntos previo: compran Menos a >0,80                                +61.1% n  143 z+1.36 |  +46.4% n   71 z+0.95 | ciego no mirado
+
+[M directo]
+   rebotes directo: compran Más, todos los precios                     -29.0% n  191 z-2.41 |   -5.6% n  494 z-0.41 | ciego no mirado
+   rebotes directo: compran Más a <0,20                                 +nan% n    0 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   rebotes directo: compran Más a 0,20-0,40                             +nan% n   15 z+0.00 |  -19.8% n   63 z-2.11 | ciego no mirado
+   rebotes directo: compran Más a 0,40-0,60                            -15.8% n   86 z-1.35 |   -3.8% n  243 z-0.53 | ciego no mirado
+   rebotes directo: compran Más a 0,60-0,80                             +nan% n   19 z+0.00 |   -3.5% n   88 z-0.22 | ciego no mirado
+   rebotes directo: compran Más a >0,80                                -66.0% n   71 z-2.56 |   -1.7% n   94 z-0.03 | ciego no mirado
+   rebotes directo: compran Menos, todos los precios                   -11.7% n  229 z-0.62 |  -24.7% n  416 z-2.37 | ciego no mirado
+   rebotes directo: compran Menos a <0,20                               +nan% n    9 z+0.00 |  -31.0% n   27 z-2.56 | ciego no mirado
+   rebotes directo: compran Menos a 0,20-0,40                           +nan% n    7 z+0.00 |   -7.9% n   31 z-0.58 | ciego no mirado
+   rebotes directo: compran Menos a 0,40-0,60                           +0.9% n   89 z+0.07 |  -28.9% n  138 z-3.14 | ciego no mirado
+   rebotes directo: compran Menos a 0,60-0,80                          -29.2% n   24 z-1.13 |   -1.8% n   69 z-0.09 | ciego no mirado
+   rebotes directo: compran Menos a >0,80                              -12.2% n  100 z-0.29 |  -33.8% n  151 z-1.55 | ciego no mirado
+
+[M previo]
+   rebotes previo: compran Más, todos los precios                      +15.3% n  728 z+2.72 |   +5.0% n 1994 z+1.57 | CIEGO   +0.2% n 2693 z+0.08
+   rebotes previo: compran Más a <0,20                                  +4.3% n   20 z+0.76 |  -11.6% n   27 z-1.29 | ciego no mirado
+   rebotes previo: compran Más a 0,20-0,40                             +13.6% n  114 z+1.97 |   -0.1% n  242 z-0.02 | ciego no mirado
+   rebotes previo: compran Más a 0,40-0,60                             +11.5% n  529 z+2.22 |   +6.8% n 1467 z+2.02 | CIEGO   -3.0% n 1682 z-1.02
+   rebotes previo: compran Más a 0,60-0,80                              -8.6% n   61 z-0.48 |   +0.2% n  217 z+0.02 | ciego no mirado
+   rebotes previo: compran Más a >0,80                                  +nan% n    4 z+0.00 |   +2.9% n   41 z+0.06 | ciego no mirado
+   rebotes previo: compran Menos, todos los precios                    -10.2% n  438 z-1.08 |   -0.6% n  926 z-0.10 | ciego no mirado
+   rebotes previo: compran Menos a <0,20                                +nan% n    2 z+0.00 |   +5.2% n   77 z+2.71 | ciego no mirado
+   rebotes previo: compran Menos a 0,20-0,40                            +nan% n   11 z+0.00 |  -16.6% n   27 z-1.06 | ciego no mirado
+   rebotes previo: compran Menos a 0,40-0,60                            -9.3% n  260 z-1.31 |   -6.4% n  569 z-1.30 | ciego no mirado
+   rebotes previo: compran Menos a 0,60-0,80                            -7.8% n   47 z-0.37 |   -0.3% n  169 z-0.03 | ciego no mirado
+   rebotes previo: compran Menos a >0,80                                -8.8% n  118 z-0.29 |  +38.3% n   84 z+0.90 | ciego no mirado
+
+[M directo]
+   robos directo: compran Más, todos los precios                        +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Más a 0,20-0,40                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Más a 0,60-0,80                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Más a >0,80                                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Menos, todos los precios                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Menos a <0,20                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Menos a 0,60-0,80                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos directo: compran Menos a >0,80                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M previo]
+   robos previo: compran Más, todos los precios                         +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Más a <0,20                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Más a 0,20-0,40                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Más a 0,40-0,60                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Más a 0,60-0,80                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Más a >0,80                                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos, todos los precios                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos a <0,20                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos a 0,20-0,40                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos a 0,40-0,60                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos a 0,60-0,80                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   robos previo: compran Menos a >0,80                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M directo]
+   tapones directo: compran Más, todos los precios                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones directo: compran Más a >0,80                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones directo: compran Menos, todos los precios                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones directo: compran Menos a >0,80                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M previo]
+   tapones previo: compran Más, todos los precios                       +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Más a <0,20                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Más a 0,20-0,40                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Más a 0,40-0,60                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Más a 0,60-0,80                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Más a >0,80                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Menos, todos los precios                     +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Menos a 0,40-0,60                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Menos a 0,60-0,80                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   tapones previo: compran Menos a >0,80                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M directo]
+   total directo: compran Más, todos los precios                       +13.1% n 7711 z+2.47 |   +2.6% n 6824 z+0.44 | ciego no mirado
+   total directo: compran Más a <0,20                                   +0.1% n  766 z+0.02 |   -2.3% n  603 z-0.53 | ciego no mirado
+   total directo: compran Más a 0,20-0,40                               +4.6% n  965 z+1.22 |   +5.1% n 1098 z+1.16 | CIEGO   -1.0% n 4025 z-0.36
+   total directo: compran Más a 0,40-0,60                               +7.3% n 3458 z+1.68 |   -0.9% n 2969 z-0.17 | ciego no mirado
+   total directo: compran Más a 0,60-0,80                               +8.5% n 1199 z+1.02 |   -9.2% n 1252 z-1.01 | ciego no mirado
+   total directo: compran Más a >0,80                                  +46.0% n 1323 z+2.44 |  +30.7% n  902 z+1.37 | CIEGO   -9.6% n 3827 z-0.97
+   total directo: compran Menos, todos los precios                      +2.3% n 7832 z+0.47 |   +2.4% n 6906 z+0.38 | ciego no mirado
+   total directo: compran Menos a <0,20                                 -0.1% n  815 z-0.04 |   -4.1% n  686 z-1.21 | ciego no mirado
+   total directo: compran Menos a 0,20-0,40                             -2.2% n 1085 z-0.56 |   +0.6% n 1260 z+0.14 | ciego no mirado
+   total directo: compran Menos a 0,40-0,60                             -5.0% n 3270 z-1.16 |   +1.3% n 2933 z+0.25 | ciego no mirado
+   total directo: compran Menos a 0,60-0,80                             +2.4% n 1351 z+0.30 |   -4.3% n 1192 z-0.42 | ciego no mirado
+   total directo: compran Menos a >0,80                                +25.5% n 1311 z+1.54 |  +23.3% n  835 z+0.87 | ciego no mirado
+
+[M previo]
+   total previo: compran Más, todos los precios                         +1.3% n 9566 z+0.37 |   +0.4% n 4717 z+0.06 | ciego no mirado
+   total previo: compran Más a <0,20                                    +nan% n    2 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   total previo: compran Más a 0,20-0,40                                +1.3% n  221 z+0.13 |  -19.3% n  128 z-1.30 | ciego no mirado
+   total previo: compran Más a 0,40-0,60                                +0.9% n 8626 z+0.27 |   -1.1% n 4138 z-0.21 | ciego no mirado
+   total previo: compran Más a 0,60-0,80                                +1.1% n  662 z+0.11 |   +7.6% n  374 z+0.28 | ciego no mirado
+   total previo: compran Más a >0,80                                   +60.1% n   55 z+0.96 |  +76.5% n   77 z+0.65 | ciego no mirado
+   total previo: compran Menos, todos los precios                       -4.2% n 8735 z-1.18 |   +0.3% n 4546 z+0.06 | ciego no mirado
+   total previo: compran Menos a <0,20                                  +4.6% n   37 z+0.65 |  -31.0% n   48 z-1.22 | ciego no mirado
+   total previo: compran Menos a 0,20-0,40                              -1.6% n  247 z-0.22 |   -6.7% n  233 z-0.45 | ciego no mirado
+   total previo: compran Menos a 0,40-0,60                              -4.5% n 7868 z-1.27 |   -0.9% n 4044 z-0.17 | ciego no mirado
+   total previo: compran Menos a 0,60-0,80                             -10.5% n  574 z-0.93 |  +36.0% n  221 z+1.75 | ciego no mirado
+   total previo: compran Menos a >0,80                                  +nan% n    9 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M directo]
+   triples directo: compran Más, todos los precios                      +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Más a <0,20                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Más a 0,20-0,40                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Más a 0,40-0,60                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Más a 0,60-0,80                             +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Más a >0,80                                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos, todos los precios                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos a <0,20                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos a 0,20-0,40                           +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos a 0,40-0,60                           +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos a 0,60-0,80                           +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples directo: compran Menos a >0,80                               +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[M previo]
+   triples previo: compran Más, todos los precios                       +nan% n    0 z+0.00 |   +nan% n   18 z+0.00 | ciego no mirado
+   triples previo: compran Más a <0,20                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Más a 0,20-0,40                              +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Más a 0,40-0,60                              +nan% n    0 z+0.00 |   +nan% n   16 z+0.00 | ciego no mirado
+   triples previo: compran Más a 0,60-0,80                              +nan% n    0 z+0.00 |   +nan% n    2 z+0.00 | ciego no mirado
+   triples previo: compran Más a >0,80                                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Menos, todos los precios                     +nan% n    0 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   triples previo: compran Menos a <0,20                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Menos a 0,20-0,40                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Menos a 0,40-0,60                            +nan% n    0 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   triples previo: compran Menos a 0,60-0,80                            +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   triples previo: compran Menos a >0,80                                +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+=== M · creador del precio (Polymarket): 2 familias, 249 variantes (116 evaluables) · pasan ENTRENO+ELEGIR 14 (azar ~2.9) · aprueban 0 (azar ~0.15 sin corregir)
+   falla: [M directo] 1H hándicap directo: compran, todos los precios:  +76.2% n  262 z+3.02 |  +31.6% n  540 z+2.72 | CIEGO   -3.8% n 3254 z-1.37
+   falla: [M directo] 1H hándicap directo: compran a >0,80: +192.2% n  104 z+3.17 | +103.8% n  188 z+3.02 | CIEGO   -3.0% n  513 z-0.20
+   falla: [M previo] 1H hándicap previo: compran, todos los precios:   +4.4% n 1331 z+1.61 |   +3.3% n 1290 z+1.30 | CIEGO   +1.0% n  736 z+0.23
+   falla: [M previo] 1H hándicap previo: compran a 0,40-0,60:   +4.5% n 1303 z+1.66 |   +3.0% n 1253 z+1.27 | CIEGO   +1.2% n  566 z+0.30
+   falla: [M directo] 1H total directo: compran Más, todos los precios:  +41.9% n  180 z+1.08 |  +16.4% n  311 z+1.19 | CIEGO   -7.9% n 2759 z-1.71
+   pasa z pero no la corrección: [M previo] asistencias previo: compran Más, todos los precios:  +20.6% n  731 z+3.61 |   +9.0% n 2013 z+2.77 | CIEGO   +6.1% n 2368 z+1.86
+   falla: [M previo] asistencias previo: compran Más a 0,40-0,60:  +13.8% n  507 z+2.56 |  +11.0% n 1439 z+3.25 | CIEGO   +3.2% n 1436 z+1.02
+   falla: [M directo] puntos directo: compran Más a 0,60-0,80:  +23.7% n   53 z+1.15 |  +27.2% n  148 z+1.89 | CIEGO   -3.0% n  201 z-0.29
+   falla: [M previo] puntos previo: compran Más, todos los precios:  +16.4% n 1302 z+3.91 |   +8.9% n 3495 z+3.31 | CIEGO   -0.0% n 5498 z-0.01
+   falla: [M previo] puntos previo: compran Más a 0,40-0,60:  +11.5% n 1026 z+2.79 |   +9.9% n 2827 z+3.50 | CIEGO   +1.2% n 3086 z+0.49
+   falla: [M previo] rebotes previo: compran Más, todos los precios:  +15.3% n  728 z+2.72 |   +5.0% n 1994 z+1.57 | CIEGO   +0.2% n 2693 z+0.08
+   falla: [M previo] rebotes previo: compran Más a 0,40-0,60:  +11.5% n  529 z+2.22 |   +6.8% n 1467 z+2.02 | CIEGO   -3.0% n 1682 z-1.02
+   falla: [M directo] total directo: compran Más a 0,20-0,40:   +4.6% n  965 z+1.22 |   +5.1% n 1098 z+1.16 | CIEGO   -1.0% n 4025 z-0.36
+   falla: [M directo] total directo: compran Más a >0,80:  +46.0% n 1323 z+2.44 |  +30.7% n  902 z+1.37 | CIEGO   -9.6% n 3827 z-0.97

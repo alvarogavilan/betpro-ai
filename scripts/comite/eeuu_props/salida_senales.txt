@@ -1,0 +1,72 @@
+== señales nfl (ENTRENO y ELEGIR)
+                                                   s lado  pr  nE  roiE    zE  nL  roiL    zL
+         Total Tackles Plus Assists: linea sube 0.05    u ult 492 0.108 2.773 198 0.084 1.320
+                            defensa: linea sube 0.05    u ult 582 0.096 2.656 419 0.097 2.016
+                            defensa: linea sube 0.03    u ult 830 0.080 2.532 607 0.089 2.170
+                           defensa: linea sube >=10%    u ult 409 0.092 2.144 265 0.067 1.179
+         Total Tackles Plus Assists: linea sube 0.03    u ult 624 0.076 2.116 243 0.069 1.179
+Total Tackles Plus Assists: estrella (linea top 15%)    u  ap 329 0.080 1.653 201 0.022 0.347
+                         Total Kicking Points: techo    o  ap 143 0.104 1.390 126 0.040 0.419
+Total Tackles Plus Assists: estrella (linea top 15%)    u ult 319 0.070 1.377 201 0.034 0.539
+                          defensa: racha mas 10>=80%    o  ap 102 0.108 1.323  75 0.089 0.874
+              Total Rushing Yards: rival concede top    u ult 158 0.104 1.261 239 0.071 1.298
+                     Total Sacks: QB suplente propio    u  ap 174 0.060 1.222 270 0.001 0.034
+                   defensa: estrella (linea top 15%)    u  ap 681 0.036 1.212 285 0.084 1.455
+                               recep: poco historial    u  ap 158 0.113 1.183 246 0.071 0.919
+                      Total Rushing Yards: no fav>=7    u ult 114 0.113 1.165 144 0.014 0.177
+                  Total Passing Touchdowns: a ciegas    o  ap 451 0.052 1.093 374 0.012 0.162
+                               pase: ultimo muy bajo    o  ap 260 0.100 1.062 176 0.050 0.319
+              Total Rushing Yards: rival concede top    u  ap 158 0.081 0.963 239 0.059 1.132
+                     Total Carries: racha mas 5>=80%    u ult 182 0.069 0.953  95 0.041 0.424
+                        carrera: racha menos 10<=20%    u  ap 332 0.045 0.797 232 0.031 0.430
+                Total Rushing Yards: linea sube 0.03    u ult 419 0.032 0.732 423 0.021 0.455
+             Total Tackles Plus Assists: favorito>=7    u ult 262 0.047 0.727 147 0.061 0.718
+             Total Rushing Yards: racha menos 5<=20%    u ult 163 0.050 0.709 226 0.009 0.143
+             Total Tackles Plus Assists: favorito>=7    u  ap 269 0.041 0.697 148 0.055 0.596
+                               recep: poco historial    u ult 145 0.065 0.661 246 0.051 0.669
+             Total Rushing Yards: racha menos 5<=20%    u  ap 163 0.043 0.653 226 0.011 0.201
+== señales nhl (ENTRENO y ELEGIR)
+                                                     s lado  pr   nE  roiE    zE   nL  roiL    zL
+                                  Total Hits: a ciegas    u  ap  129 0.255 3.915 2787 0.029 1.587
+Total Blocked Shots: rival tira mucho y propio concede    u  ap  849 0.147 3.186  168 0.034 0.425
+Total Blocked Shots: rival tira mucho y propio concede    u ult  847 0.092 2.482  168 0.030 0.363
+          Total Blocked Shots: portero suplente propio    u  ap 1847 0.067 2.292  736 0.009 0.254
+                         Total Blocked Shots: a ciegas    u ult 7199 0.027 2.288 2494 0.007 0.391
+                                Total Saves: rival b2b    u ult  451 0.075 1.745  107 0.038 0.422
+                         Total Blocked Shots: a ciegas    u  ap 7202 0.024 1.672 2494 0.011 0.562
+              Total Blocked Shots: historial << precio    u  ap  609 0.078 1.611  369 0.141 2.906
+              Total Blocked Shots: historial << precio    u ult  608 0.061 1.547  369 0.134 2.805
+                 Total Shots on Goal: rival tira mucho    u ult  269 0.099 1.489 1052 0.024 0.802
+          Total Blocked Shots: rival no concede (tipo)    u ult 1136 0.045 1.489  293 0.099 1.679
+              Total Blocked Shots: rival concede pocos    u ult 1019 0.048 1.453  430 0.033 0.734
+          Total Blocked Shots: rival no concede (tipo)    u  ap 1137 0.048 1.339  293 0.104 1.745
+                             Total Blocked Shots: casa    u ult 3538 0.022 1.275 1213 0.028 0.989
+             Total Blocked Shots: rival concede (tipo)    u ult 1174 0.035 1.184  254 0.017 0.293
+                        Total Blocked Shots: sube 0.03    u ult 1546 0.030 1.182   97 0.019 0.187
+                      Total Blocked Shots: racha5>=80%    u  ap 1576 0.046 0.968  528 0.007 0.167
+                      Total Blocked Shots: racha5>=80%    u ult 1575 0.023 0.894  528 0.017 0.397
+                     Total Blocked Shots: racha10 alta    u ult  172 0.055 0.704  143 0.057 0.691
+                     Total Blocked Shots: racha10 alta    u  ap  172 0.043 0.492  143 0.049 0.597
+              Total Blocked Shots: rival concede pocos    u  ap 1019 0.019 0.489  430 0.029 0.619
+                             Total Blocked Shots: casa    u  ap 3539 0.008 0.384 1213 0.032 1.131
+             Total Blocked Shots: rival concede (tipo)    u  ap 1174 0.007 0.184  254 0.015 0.261
+                      Total Blocked Shots: descanso>=4    u ult  521 0.006 0.137  108 0.021 0.253
+                      Total Saves: historial >> precio    o ult  189 0.008 0.122  114 0.045 0.532
+== señales mlb (ENTRENO y ELEGIR)
+                                               s lado  pr   nE  roiE    zE  nL  roiL    zL
+         Total Stolen Bases: historial << precio    u  ap 1350 0.022 1.799 331 0.022 1.096
+                   Team Total Runs: racha10 alta    u ult  106 0.096 1.057 101 0.031 0.343
+                      Total Walks Allowed: Coors    o ult  242 0.077 1.025  63 0.186 1.671
+                  Earned Runs Allowed: sube 0.05    u ult  474 0.032 0.805 116 0.065 0.861
+                        Earned Runs Allowed: dia    u ult 2164 0.014 0.708 690 0.006 0.182
+                      Earned Runs Allowed: Coors    u ult  181 0.035 0.487  63 0.078 0.825
+                     Team Total Runs: racha5<=0%    u  ap  149 0.034 0.467  71 0.015 0.138
+                                  eq: racha5<=0%    u  ap  245 0.021 0.375  85 0.031 0.317
+Total Outs Recorded: calor>=80 y viento fuera>=8    u ult  412 0.014 0.295 102 0.031 0.339
+                                       eq: Coors    o ult  164 0.023 0.249  77 0.024 0.190
+    Earned Runs Allowed: alineacion rival K bajo    u ult  841 0.007 0.226 269 0.103 1.847
+                  Earned Runs Allowed: sube 0.03    u ult  604 0.007 0.186 233 0.027 0.491
+1st 5 Innings Total Runs: F5 alto frente a total    u  ap  233 0.007 0.121 101 0.012 0.172
+             Earned Runs Allowed: arbK+lkr altos    u  ap  605 0.003 0.088 112 0.054 0.636
+                          Team Total Runs: Coors    o ult  106 0.004 0.046  70 0.032 0.259
+                         eq: historial >> precio    u ult  504 0.002 0.044 199 0.031 0.447

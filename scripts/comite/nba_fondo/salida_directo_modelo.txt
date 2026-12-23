@@ -1,0 +1,95 @@
+candidatos 554003 {'M': 214183, 'T': 173040, 'S': 166780}
+calibración (ENTRENO+ELEGIR): Brier modelo / precio {'M': (np.float64(0.1591), np.float64(0.1596)), 'S': (np.float64(0.1921), np.float64(0.1956)), 'T': (np.float64(0.189), np.float64(0.1916))}
+
+[ganador]
+   ganador modelo ≥0.03, cualquier momento                              -4.3% n  613 z-0.86 |  -12.9% n  329 z-2.51 | ciego no mirado
+   ganador modelo ≥0.03, 1.ª parte                                      -3.9% n  554 z-0.84 |  -12.7% n  302 z-2.39 | ciego no mirado
+   ganador modelo ≥0.03, 3.er cuarto                                    +2.1% n  435 z+0.27 |   +1.8% n  196 z+0.20 | ciego no mirado
+   ganador modelo ≥0.03, último cuarto                                  +4.0% n  412 z+0.44 |  -16.2% n  168 z-2.12 | ciego no mirado
+   ganador modelo ≥0.03, precio < 0,35                                  +0.5% n  384 z+0.04 |  -30.7% n  173 z-2.53 | ciego no mirado
+   ganador modelo ≥0.03, precio 0,35-0,65                               -0.1% n  459 z-0.02 |   -9.9% n  229 z-1.57 | ciego no mirado
+   ganador modelo ≥0.03, precio > 0,65                                  -6.9% n  502 z-2.35 |   -0.5% n  251 z-0.13 | ciego no mirado
+   ganador modelo ≥0.06, cualquier momento                              -1.2% n  377 z-0.20 |  -12.0% n  209 z-1.72 | ciego no mirado
+   ganador modelo ≥0.06, 1.ª parte                                      -5.6% n  246 z-0.77 |   -9.2% n  127 z-1.11 | ciego no mirado
+   ganador modelo ≥0.06, 3.er cuarto                                    -1.6% n  207 z-0.19 |  -15.7% n  109 z-1.50 | ciego no mirado
+   ganador modelo ≥0.06, último cuarto                                 +21.2% n  280 z+1.87 |   -5.0% n  109 z-0.53 | ciego no mirado
+   ganador modelo ≥0.06, precio < 0,35                                  +3.7% n  172 z+0.22 |  -30.3% n   81 z-1.61 | ciego no mirado
+   ganador modelo ≥0.06, precio 0,35-0,65                               -3.7% n  312 z-0.65 |   -5.9% n  144 z-0.71 | ciego no mirado
+   ganador modelo ≥0.06, precio > 0,65                                  -3.5% n  242 z-0.83 |   +0.7% n  103 z+0.11 | ciego no mirado
+   ganador modelo ≥0.10, cualquier momento                             -12.9% n  200 z-1.77 |   +7.2% n   67 z+0.49 | ciego no mirado
+   ganador modelo ≥0.10, 1.ª parte                                      +0.1% n   48 z+0.01 |  +17.9% n   21 z+0.79 | ciego no mirado
+   ganador modelo ≥0.10, 3.er cuarto                                    +8.1% n   58 z+0.60 |   +nan% n   19 z+0.00 | ciego no mirado
+   ganador modelo ≥0.10, último cuarto                                  -9.3% n  160 z-0.70 |   -1.9% n   50 z-0.10 | ciego no mirado
+   ganador modelo ≥0.10, precio < 0,35                                  -6.4% n   52 z-0.17 |   +3.0% n   21 z+0.08 | ciego no mirado
+   ganador modelo ≥0.10, precio 0,35-0,65                              -11.4% n  168 z-1.51 |  +14.3% n   56 z+1.08 | ciego no mirado
+   ganador modelo ≥0.10, precio > 0,65                                  +2.4% n   63 z+0.25 |  -25.8% n   21 z-1.79 | ciego no mirado
+
+[hándicap]
+   hándicap modelo ≥0.03, cualquier momento                             +3.3% n  148 z+0.40 |   -6.5% n  151 z-0.84 | ciego no mirado
+   hándicap modelo ≥0.03, 1.ª parte                                     +1.7% n  140 z+0.21 |   -7.3% n  149 z-0.93 | ciego no mirado
+   hándicap modelo ≥0.03, 3.er cuarto                                  +11.6% n   61 z+0.86 |   -6.3% n   83 z-0.51 | ciego no mirado
+   hándicap modelo ≥0.03, último cuarto                                 -6.8% n   50 z-0.55 |   -7.6% n   71 z-0.62 | ciego no mirado
+   hándicap modelo ≥0.03, precio < 0,35                                 +2.1% n   32 z+0.07 |  -49.2% n   66 z-3.03 | ciego no mirado
+   hándicap modelo ≥0.03, precio 0,35-0,65                              +0.6% n  146 z+0.07 |   -5.1% n  153 z-0.66 | ciego no mirado
+   hándicap modelo ≥0.03, precio > 0,65                                +11.6% n   72 z+1.71 |   -3.9% n   79 z-0.51 | ciego no mirado
+   hándicap modelo ≥0.06, cualquier momento                             -1.1% n   94 z-0.10 |   -6.7% n  111 z-0.73 | ciego no mirado
+   hándicap modelo ≥0.06, 1.ª parte                                     +5.5% n   71 z+0.47 |   -6.3% n  102 z-0.64 | ciego no mirado
+   hándicap modelo ≥0.06, 3.er cuarto                                   +4.8% n   43 z+0.33 |  -19.0% n   51 z-1.38 | ciego no mirado
+   hándicap modelo ≥0.06, último cuarto                                -17.4% n   42 z-1.21 |  -23.0% n   54 z-1.79 | ciego no mirado
+   hándicap modelo ≥0.06, precio < 0,35                                -83.3% n   20 z-5.00 |  -43.8% n   48 z-2.36 | ciego no mirado
+   hándicap modelo ≥0.06, precio 0,35-0,65                              +0.6% n   91 z+0.06 |  -13.1% n  112 z-1.43 | ciego no mirado
+   hándicap modelo ≥0.06, precio > 0,65                                 +6.8% n   37 z+0.65 |   +1.4% n   52 z+0.15 | ciego no mirado
+   hándicap modelo ≥0.10, cualquier momento                             +0.1% n   42 z+0.01 |  -28.0% n   74 z-2.60 | ciego no mirado
+   hándicap modelo ≥0.10, 1.ª parte                                     -6.6% n   29 z-0.36 |  -26.9% n   51 z-2.16 | ciego no mirado
+   hándicap modelo ≥0.10, 3.er cuarto                                   +nan% n   17 z+0.00 |  -38.3% n   33 z-2.21 | ciego no mirado
+   hándicap modelo ≥0.10, último cuarto                                +12.6% n   22 z+0.59 |   +2.3% n   39 z+0.13 | ciego no mirado
+   hándicap modelo ≥0.10, precio < 0,35                                 +nan% n   10 z+0.00 |  -75.2% n   26 z-4.37 | ciego no mirado
+   hándicap modelo ≥0.10, precio 0,35-0,65                              +6.7% n   40 z+0.43 |  -33.4% n   69 z-3.10 | ciego no mirado
+   hándicap modelo ≥0.10, precio > 0,65                                 +nan% n   12 z+0.00 |  +21.5% n   22 z+1.64 | ciego no mirado
+
+[total]
+   total Más modelo ≥0.03, cualquier momento                            +1.2% n   79 z+0.10 |  -15.3% n   87 z-1.53 | ciego no mirado
+   total Más modelo ≥0.03, 1.ª parte                                    +1.8% n   66 z+0.16 |  -16.3% n   86 z-1.62 | ciego no mirado
+   total Más modelo ≥0.03, 3.er cuarto                                 -17.1% n   47 z-1.07 |   -4.0% n   54 z-0.25 | ciego no mirado
+   total Más modelo ≥0.03, último cuarto                                +0.0% n   48 z+0.00 |  -13.2% n   43 z-0.49 | ciego no mirado
+   total Más modelo ≥0.03, precio < 0,35                                -6.8% n   35 z-0.20 |  -49.2% n   45 z-2.65 | ciego no mirado
+   total Más modelo ≥0.03, precio 0,35-0,65                             +8.8% n   69 z+0.66 |  -14.7% n   87 z-1.46 | ciego no mirado
+   total Más modelo ≥0.03, precio > 0,65                                +2.6% n   41 z+0.26 |  +14.0% n   41 z+1.54 | ciego no mirado
+   total Más modelo ≥0.06, cualquier momento                            -6.5% n   55 z-0.40 |   -7.5% n   55 z-0.53 | ciego no mirado
+   total Más modelo ≥0.06, 1.ª parte                                    -5.9% n   38 z-0.37 |  -15.9% n   45 z-1.09 | ciego no mirado
+   total Más modelo ≥0.06, 3.er cuarto                                 -27.2% n   30 z-1.48 |   -7.2% n   35 z-0.33 | ciego no mirado
+   total Más modelo ≥0.06, último cuarto                                +4.2% n   37 z+0.14 |  +18.0% n   37 z+0.56 | ciego no mirado
+   total Más modelo ≥0.06, precio < 0,35                                +nan% n   18 z+0.00 |  -67.8% n   31 z-3.72 | ciego no mirado
+   total Más modelo ≥0.06, precio 0,35-0,65                             -3.6% n   49 z-0.21 |   -7.3% n   55 z-0.56 | ciego no mirado
+   total Más modelo ≥0.06, precio > 0,65                                +nan% n   18 z+0.00 |   +nan% n   19 z+0.00 | ciego no mirado
+   total Más modelo ≥0.10, cualquier momento                            +8.8% n   28 z+0.34 |  -28.1% n   34 z-1.61 | ciego no mirado
+   total Más modelo ≥0.10, 1.ª parte                                    +nan% n   12 z+0.00 |  -39.6% n   22 z-2.03 | ciego no mirado
+   total Más modelo ≥0.10, 3.er cuarto                                  +nan% n   15 z+0.00 |   +nan% n   16 z+0.00 | ciego no mirado
+   total Más modelo ≥0.10, último cuarto                               +13.3% n   23 z+0.37 |  +14.3% n   27 z+0.34 | ciego no mirado
+   total Más modelo ≥0.10, precio < 0,35                                +nan% n   13 z+0.00 |  -71.1% n   24 z-2.46 | ciego no mirado
+   total Más modelo ≥0.10, precio 0,35-0,65                            +36.0% n   25 z+1.29 |   +2.4% n   34 z+0.12 | ciego no mirado
+   total Más modelo ≥0.10, precio > 0,65                                +nan% n    8 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   total Menos modelo ≥0.03, cualquier momento                         +39.4% n   59 z+1.65 |  +47.6% n   70 z+2.03 | CIEGO   +5.4% n   39 z+0.33
+   total Menos modelo ≥0.03, 1.ª parte                                 +14.5% n   48 z+0.78 |  +42.2% n   61 z+1.65 | ciego no mirado
+   total Menos modelo ≥0.03, 3.er cuarto                               -15.8% n   36 z-0.98 |  -10.2% n   45 z-0.56 | ciego no mirado
+   total Menos modelo ≥0.03, último cuarto                             +21.4% n   29 z+0.51 |   -5.6% n   51 z-0.34 | ciego no mirado
+   total Menos modelo ≥0.03, precio < 0,35                             +36.8% n   24 z+0.65 |  +53.2% n   41 z+1.23 | ciego no mirado
+   total Menos modelo ≥0.03, precio 0,35-0,65                          +13.4% n   47 z+1.01 |   +3.4% n   67 z+0.28 | ciego no mirado
+   total Menos modelo ≥0.03, precio > 0,65                              +4.9% n   40 z+0.39 |   -1.8% n   44 z-0.18 | ciego no mirado
+   total Menos modelo ≥0.06, cualquier momento                         -11.0% n   47 z-0.84 |  +11.1% n   50 z+0.71 | ciego no mirado
+   total Menos modelo ≥0.06, 1.ª parte                                 -19.1% n   33 z-1.20 |   +5.3% n   37 z+0.34 | ciego no mirado
+   total Menos modelo ≥0.06, 3.er cuarto                                +2.6% n   30 z+0.14 |  -18.0% n   34 z-1.15 | ciego no mirado
+   total Menos modelo ≥0.06, último cuarto                              +nan% n   16 z+0.00 |   -8.6% n   38 z-0.43 | ciego no mirado
+   total Menos modelo ≥0.06, precio < 0,35                              +nan% n   14 z+0.00 |   +nan% n   17 z+0.00 | ciego no mirado
+   total Menos modelo ≥0.06, precio 0,35-0,65                          -10.4% n   41 z-0.71 |   +4.8% n   50 z+0.34 | ciego no mirado
+   total Menos modelo ≥0.06, precio > 0,65                              -2.6% n   21 z-0.19 |   +0.2% n   28 z+0.02 | ciego no mirado
+   total Menos modelo ≥0.10, cualquier momento                          +nan% n   19 z+0.00 |   +8.6% n   35 z+0.52 | ciego no mirado
+   total Menos modelo ≥0.10, 1.ª parte                                  +nan% n   10 z+0.00 |  +19.0% n   21 z+0.89 | ciego no mirado
+   total Menos modelo ≥0.10, 3.er cuarto                                +nan% n   12 z+0.00 |  -46.6% n   27 z-2.87 | ciego no mirado
+   total Menos modelo ≥0.10, último cuarto                              +nan% n   11 z+0.00 |   +nan% n   15 z+0.00 | ciego no mirado
+   total Menos modelo ≥0.10, precio < 0,35                              +nan% n    7 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   total Menos modelo ≥0.10, precio 0,35-0,65                           +nan% n   17 z+0.00 |  +12.3% n   41 z+0.76 | ciego no mirado
+   total Menos modelo ≥0.10, precio > 0,65                              +nan% n    6 z+0.00 |   +nan% n   13 z+0.00 | ciego no mirado
+
+=== D2 · modelo contra precio en directo: 3 familias, 84 variantes (53 evaluables) · pasan ENTRENO+ELEGIR 1 (azar ~1.3) · aprueban 0 (azar ~0.07 sin corregir)
+   falla: [total] total Menos modelo ≥0.03, cualquier momento:  +39.4% n   59 z+1.65 |  +47.6% n   70 z+2.03 | CIEGO   +5.4% n   39 z+0.33

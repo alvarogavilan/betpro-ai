@@ -1,0 +1,389 @@
+props Kalshi con jugador 0.9709 ['lauri markkanen', 'james harden', 'aaron gordon', 'trey murphy', 'jalen johnson', 'victor wembanyama', 'lebron james', 'josh hart', 'zach lavine', 'donovan mitchell', 'chet holmgren', 'anthony edwards']
+k props con precio 155798 partidos 1483 por fase {0: 22407, 1: 38341, 2: 95050} filas con partido por fase {0: 624, 1: 424, 2: 435}
+
+[P1 sesgo, línea principal]
+   puntos → Más                                                         -9.5% n 1984 z-4.59 |  -11.0% n 2994 z-6.35 | ciego no mirado
+   puntos → Menos                                                       -4.6% n 1984 z-2.23 |   -0.7% n 2994 z-0.41 | ciego no mirado
+
+[P1 sesgo por precio]
+   puntos, precio 0.03-0.20 → Más                                      -19.8% n 1699 z-3.05 |  -30.9% n 3262 z-6.33 | ciego no mirado
+   puntos, precio 0.20-0.40 → Más                                      -18.9% n 1541 z-5.12 |  -14.6% n 2535 z-5.17 | ciego no mirado
+   puntos, precio 0.40-0.60 → Más                                       -9.4% n 1859 z-3.77 |  -12.7% n 1974 z-5.97 | ciego no mirado
+   puntos, precio 0.60-0.80 → Más                                       -7.0% n 1384 z-3.71 |   -4.9% n 1936 z-3.20 | ciego no mirado
+   puntos, precio 0.80-0.97 → Más                                       -5.6% n  735 z-3.33 |   -1.3% n 1002 z-0.96 | ciego no mirado
+   puntos, precio 0.03-0.20 → Menos                                    -11.6% n  453 z-1.04 |  -12.5% n  674 z-1.33 | ciego no mirado
+   puntos, precio 0.20-0.40 → Menos                                    -12.6% n 1383 z-3.13 |  -12.4% n 2031 z-3.83 | ciego no mirado
+   puntos, precio 0.40-0.60 → Menos                                     -4.0% n 1918 z-1.59 |   +1.3% n 1997 z+0.61 | ciego no mirado
+   puntos, precio 0.60-0.80 → Menos                                     -2.9% n 1406 z-1.75 |   -2.1% n 2322 z-1.67 | ciego no mirado
+   puntos, precio 0.80-0.97 → Menos                                     -2.1% n 1709 z-2.26 |   -0.9% n 3170 z-1.34 | ciego no mirado
+
+[P1 sesgo, línea principal]
+   rebotes → Más                                                        -7.6% n 1660 z-3.30 |   -7.2% n 2298 z-3.45 | ciego no mirado
+   rebotes → Menos                                                      -7.7% n 1660 z-3.43 |   -4.5% n 2298 z-2.25 | ciego no mirado
+
+[P1 sesgo por precio]
+   rebotes, precio 0.03-0.20 → Más                                     -23.0% n 1270 z-3.06 |  -20.7% n 2177 z-3.43 | ciego no mirado
+   rebotes, precio 0.20-0.40 → Más                                     -10.6% n 1166 z-2.38 |  -16.9% n 1878 z-4.88 | ciego no mirado
+   rebotes, precio 0.40-0.60 → Más                                      -8.2% n 1838 z-3.18 |   -7.3% n 2624 z-3.42 | ciego no mirado
+   rebotes, precio 0.60-0.80 → Más                                      -5.0% n 1095 z-2.23 |   -5.2% n 1652 z-2.97 | ciego no mirado
+   rebotes, precio 0.80-0.97 → Más                                      -4.2% n  795 z-2.97 |   -4.9% n 1396 z-4.57 | ciego no mirado
+   rebotes, precio 0.03-0.20 → Menos                                   -36.4% n  776 z-4.95 |  -24.4% n 1325 z-3.78 | ciego no mirado
+   rebotes, precio 0.20-0.40 → Menos                                    -8.3% n  984 z-1.71 |   -6.9% n 1728 z-1.88 | ciego no mirado
+   rebotes, precio 0.40-0.60 → Menos                                    -9.5% n 1881 z-3.72 |   -4.3% n 2629 z-2.04 | ciego no mirado
+   rebotes, precio 0.60-0.80 → Menos                                    -6.2% n 1215 z-3.27 |   -3.3% n 1743 z-2.04 | ciego no mirado
+   rebotes, precio 0.80-0.97 → Menos                                    -2.4% n 1265 z-2.30 |   -1.1% n 2317 z-1.43 | ciego no mirado
+
+[P1 sesgo, línea principal]
+   asistencias → Más                                                    -7.7% n 1250 z-2.74 |  -11.4% n 1801 z-5.23 | ciego no mirado
+   asistencias → Menos                                                  -7.1% n 1250 z-2.62 |   -0.0% n 1801 z-0.01 | ciego no mirado
+
+[P1 sesgo por precio]
+   asistencias, precio 0.03-0.20 → Más                                 -14.3% n  964 z-1.68 |  -28.2% n 1879 z-4.41 | ciego no mirado
+   asistencias, precio 0.20-0.40 → Más                                  -6.5% n  782 z-1.21 |   -7.4% n 1317 z-1.77 | ciego no mirado
+   asistencias, precio 0.40-0.60 → Más                                  -6.7% n 1218 z-2.19 |  -11.9% n 1724 z-4.89 | ciego no mirado
+   asistencias, precio 0.60-0.80 → Más                                  -6.9% n  691 z-2.64 |   -9.1% n 1095 z-4.11 | ciego no mirado
+   asistencias, precio 0.80-0.97 → Más                                  -2.6% n  602 z-1.57 |   -5.6% n  920 z-3.83 | ciego no mirado
+   asistencias, precio 0.03-0.20 → Menos                               -30.6% n  619 z-3.13 |  -29.6% n  907 z-3.62 | ciego no mirado
+   asistencias, precio 0.20-0.40 → Menos                               -13.4% n  685 z-2.40 |   -2.7% n 1119 z-0.59 | ciego no mirado
+   asistencias, precio 0.40-0.60 → Menos                                -7.5% n 1220 z-2.53 |   -1.3% n 1733 z-0.53 | ciego no mirado
+   asistencias, precio 0.60-0.80 → Menos                                -9.5% n  805 z-3.84 |   -1.8% n 1289 z-1.04 | ciego no mirado
+   asistencias, precio 0.80-0.97 → Menos                                -5.1% n  909 z-3.88 |   -2.5% n 1715 z-2.74 | ciego no mirado
+
+[P1 sesgo, línea principal]
+   triples → Más                                                       -17.9% n 1133 z-6.26 |  -13.3% n 1445 z-5.26 | ciego no mirado
+   triples → Menos                                                      +0.8% n 1133 z+0.29 |   +2.5% n 1445 z+1.03 | ciego no mirado
+
+[P1 sesgo por precio]
+   triples, precio 0.03-0.20 → Más                                     -20.2% n  802 z-2.09 |  -26.8% n 1835 z-3.69 | ciego no mirado
+   triples, precio 0.20-0.40 → Más                                     -17.3% n  885 z-3.34 |  -18.7% n 1391 z-4.71 | ciego no mirado
+   triples, precio 0.40-0.60 → Más                                     -18.4% n  842 z-5.51 |  -11.9% n 1062 z-3.86 | ciego no mirado
+   triples, precio 0.60-0.80 → Más                                     -12.3% n  622 z-4.34 |   -7.5% n 1073 z-3.69 | ciego no mirado
+   triples, precio 0.80-0.97 → Más                                      -3.0% n  382 z-1.37 |   -5.8% n  932 z-4.28 | ciego no mirado
+   triples, precio 0.03-0.20 → Menos                                   -11.6% n  251 z-0.80 |   -3.8% n  729 z-0.40 | ciego no mirado
+   triples, precio 0.20-0.40 → Menos                                   -17.1% n  549 z-2.93 |   -4.4% n 1155 z-0.96 | ciego no mirado
+   triples, precio 0.40-0.60 → Menos                                    -0.2% n  798 z-0.05 |   +1.9% n 1027 z+0.64 | ciego no mirado
+   triples, precio 0.60-0.80 → Menos                                    -2.2% n  859 z-0.95 |   +0.0% n 1299 z+0.03 | ciego no mirado
+   triples, precio 0.80-0.97 → Menos                                    -5.0% n  866 z-3.51 |   -1.7% n 1795 z-1.72 | ciego no mirado
+
+[P1 sesgo, línea principal]
+   robos → Más                                                          -3.4% n  318 z-0.56 |  -13.5% n 1092 z-4.69 | ciego no mirado
+   robos → Menos                                                       -17.3% n  318 z-3.36 |   -2.5% n 1092 z-0.88 | ciego no mirado
+
+[P1 sesgo por precio]
+   robos, precio 0.03-0.20 → Más                                       +36.1% n   30 z+0.69 |  -29.4% n  576 z-3.16 | ciego no mirado
+   robos, precio 0.20-0.40 → Más                                        -4.5% n  164 z-0.39 |  -14.2% n  811 z-2.97 | ciego no mirado
+   robos, precio 0.40-0.60 → Más                                        -2.0% n  161 z-0.23 |  -12.8% n  479 z-2.78 | ciego no mirado
+   robos, precio 0.60-0.80 → Más                                        -1.2% n  148 z-0.21 |   -6.9% n  761 z-2.74 | ciego no mirado
+   robos, precio 0.80-0.97 → Más                                        +nan% n   19 z+0.00 |   -4.1% n  100 z-0.89 | ciego no mirado
+   robos, precio 0.03-0.20 → Menos                                      +nan% n    7 z+0.00 |   +1.0% n   32 z+0.03 | ciego no mirado
+   robos, precio 0.20-0.40 → Menos                                     -24.8% n  128 z-2.03 |  -13.9% n  714 z-2.64 | ciego no mirado
+   robos, precio 0.40-0.60 → Menos                                     -16.6% n  100 z-1.63 |   +4.5% n  439 z+0.98 | ciego no mirado
+   robos, precio 0.60-0.80 → Menos                                     -10.0% n  238 z-2.15 |   -5.1% n  795 z-2.37 | ciego no mirado
+   robos, precio 0.80-0.97 → Menos                                     -17.0% n   44 z-2.40 |   -1.5% n  705 z-1.10 | ciego no mirado
+
+[P1 sesgo, línea principal]
+   tapones → Más                                                        +6.0% n  120 z+0.65 |  -11.4% n  508 z-2.65 | ciego no mirado
+   tapones → Menos                                                     -25.3% n  120 z-3.17 |   -6.7% n  508 z-1.63 | ciego no mirado
+
+[P1 sesgo por precio]
+   tapones, precio 0.03-0.20 → Más                                      +nan% n   12 z+0.00 |  -11.7% n  282 z-0.76 | ciego no mirado
+   tapones, precio 0.20-0.40 → Más                                      +8.9% n   41 z+0.36 |   -4.1% n  373 z-0.51 | ciego no mirado
+   tapones, precio 0.40-0.60 → Más                                      +7.8% n   92 z+0.73 |  -18.4% n  315 z-3.40 | ciego no mirado
+   tapones, precio 0.60-0.80 → Más                                      +1.2% n   30 z+0.10 |   -1.5% n  235 z-0.36 | ciego no mirado
+   tapones, precio 0.80-0.97 → Más                                      +nan% n    5 z+0.00 |  -15.5% n   68 z-2.38 | ciego no mirado
+   tapones, precio 0.03-0.20 → Menos                                    +nan% n    3 z+0.00 |  +42.8% n   37 z+1.09 | ciego no mirado
+   tapones, precio 0.20-0.40 → Menos                                   -10.0% n   23 z-0.34 |  -13.2% n  210 z-1.37 | ciego no mirado
+   tapones, precio 0.40-0.60 → Menos                                   -30.4% n   72 z-2.78 |   -3.9% n  302 z-0.68 | ciego no mirado
+   tapones, precio 0.60-0.80 → Menos                                   -16.0% n   66 z-1.92 |   -4.5% n  361 z-1.31 | ciego no mirado
+   tapones, precio 0.80-0.97 → Menos                                    +nan% n    6 z+0.00 |   -5.3% n  322 z-2.34 | ciego no mirado
+
+[P2 compañero ausente en el parte]
+   puntos: baja de un compañero de ≥15 pts de media → Más               -9.4% n  846 z-3.09 |   -9.6% n 1169 z-3.43 | ciego no mirado
+   puntos: baja de un compañero de ≥15 pts de media → Menos             -4.5% n  846 z-1.47 |   -2.2% n 1169 z-0.78 | ciego no mirado
+   puntos: baja de un compañero de ≥20 pts de media → Más               -6.2% n  441 z-1.47 |   -6.5% n  570 z-1.65 | ciego no mirado
+   puntos: baja de un compañero de ≥20 pts de media → Menos             -7.8% n  441 z-1.82 |   -4.2% n  570 z-1.05 | ciego no mirado
+   puntos: baja de un compañero de ≥25 pts de media → Más               -1.9% n  115 z-0.23 |  -12.2% n  255 z-2.08 | ciego no mirado
+   puntos: baja de un compañero de ≥25 pts de media → Menos            -15.2% n  115 z-1.79 |   +4.1% n  255 z+0.66 | ciego no mirado
+   puntos: baja ≥15 y él es titular habitual → Más                      -9.4% n  823 z-3.00 |  -10.1% n 1078 z-3.42 | ciego no mirado
+   puntos: baja ≥15 y él es titular habitual → Menos                    -4.6% n  823 z-1.46 |   -1.6% n 1078 z-0.54 | ciego no mirado
+   puntos: baja ≥15 y él es suplente habitual → Más                    -10.8% n   22 z-0.49 |   -3.3% n   86 z-0.29 | ciego no mirado
+   puntos: baja ≥15 y él es suplente habitual → Menos                   -1.1% n   22 z-0.06 |   -9.2% n   86 z-0.93 | ciego no mirado
+   puntos: baja ≥15, línea alta (0,15-0,40) → Más                      -11.6% n  693 z-2.21 |  -10.5% n 1097 z-2.39 | ciego no mirado
+   puntos: baja ≥15, línea alta (0,15-0,40) → Menos                     -4.6% n  693 z-2.13 |   -3.9% n 1097 z-2.29 | ciego no mirado
+
+[P3 riesgo de paliza]
+   puntos: titular, hándicap ≥10 → Más                                 -12.0% n  365 z-2.19 |  -13.8% n  611 z-3.38 | ciego no mirado
+   puntos: titular, hándicap ≥10 → Menos                                -1.9% n  365 z-0.35 |   +2.6% n  611 z+0.65 | ciego no mirado
+   puntos: suplente, hándicap ≥10 → Más                                 +nan% n    4 z+0.00 |   +5.0% n   71 z+0.41 | ciego no mirado
+   puntos: suplente, hándicap ≥10 → Menos                               +nan% n    4 z+0.00 |  -11.5% n   71 z-1.05 | ciego no mirado
+   puntos: titular, hándicap ≥14 → Más                                 -19.0% n  103 z-1.64 |  -12.7% n  270 z-2.27 | ciego no mirado
+   puntos: titular, hándicap ≥14 → Menos                                +8.7% n  103 z+0.82 |   +0.9% n  270 z+0.16 | ciego no mirado
+   puntos: suplente, hándicap ≥14 → Más                                 +nan% n    1 z+0.00 |  -13.4% n   37 z-0.76 | ciego no mirado
+   puntos: suplente, hándicap ≥14 → Menos                               +nan% n    1 z+0.00 |   +0.7% n   37 z+0.04 | ciego no mirado
+   puntos: titular del que pierde por ≥10 → Más                        -20.8% n  256 z-3.06 |  -19.1% n  432 z-4.04 | ciego no mirado
+   puntos: titular del que pierde por ≥10 → Menos                       +8.6% n  256 z+1.33 |   +8.3% n  432 z+1.77 | CIEGO  -10.5% n  302 z-1.64
+
+[P4 segundo día seguido]
+   puntos: ≥34 min de media → Más                                       +6.3% n   91 z+0.69 |  -13.6% n   51 z-0.99 | ciego no mirado
+   puntos: ≥34 min de media → Menos                                    -20.4% n   91 z-2.11 |   +6.0% n   51 z+0.45 | ciego no mirado
+   puntos: <34 min → Más                                               -18.8% n  199 z-2.78 |  -13.6% n  293 z-2.58 | ciego no mirado
+   puntos: <34 min → Menos                                              +5.2% n  199 z+0.78 |   -1.0% n  293 z-0.19 | ciego no mirado
+
+[P5 rival]
+   puntos: rival que concede ≥5 % más → Más                            -23.1% n   44 z-1.52 |   +7.9% n   42 z+0.66 | ciego no mirado
+   puntos: rival que concede ≥5 % más → Menos                           +8.7% n   44 z+0.60 |  -24.3% n   42 z-1.83 | ciego no mirado
+   puntos: rival que concede ≥5 % menos → Más                           +8.3% n   46 z+0.72 |  -22.9% n  107 z-2.54 | ciego no mirado
+   puntos: rival que concede ≥5 % menos → Menos                        -23.8% n   46 z-1.96 |   +4.8% n  107 z+0.67 | ciego no mirado
+   puntos: total ≥240 → Más                                             -7.9% n  212 z-1.54 |   -1.4% n  249 z-0.22 | ciego no mirado
+   puntos: total ≥240 → Menos                                           -7.3% n  212 z-1.33 |   -8.8% n  249 z-1.34 | ciego no mirado
+   puntos: total ≤220 → Más                                             -8.3% n  200 z-1.28 |  -19.7% n  949 z-6.74 | ciego no mirado
+   puntos: total ≤220 → Menos                                           -5.9% n  200 z-0.92 |   +7.8% n  949 z+2.81 | ciego no mirado
+
+[P7 vuelta de baja]
+   puntos: primer partido tras ≥8 días → Más                           -17.5% n   76 z-1.89 |   -3.9% n   77 z-0.46 | ciego no mirado
+   puntos: primer partido tras ≥8 días → Menos                          -1.2% n   76 z-0.12 |  -10.5% n   77 z-1.18 | ciego no mirado
+   puntos: primer partido tras ≥20 días → Más                           +nan% n    9 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   puntos: primer partido tras ≥20 días → Menos                         +nan% n    9 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+
+[P9 dudoso en el parte]
+   puntos: «Questionable» en el último parte → Más                      +nan% n   13 z+0.00 |   +nan% n   14 z+0.00 | ciego no mirado
+   puntos: «Questionable» en el último parte → Menos                    +nan% n   13 z+0.00 |   +nan% n   14 z+0.00 | ciego no mirado
+   puntos: «Probable» en el último parte → Más                          +nan% n   11 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   puntos: «Probable» en el último parte → Menos                        +nan% n   11 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+
+[P11 racha reciente]
+   puntos: últimos 5 ≥25 % por encima de su media → Más                 -2.5% n   79 z-0.21 |  -15.9% n  232 z-2.31 | ciego no mirado
+   puntos: últimos 5 ≥25 % por encima de su media → Menos               -9.5% n   79 z-0.79 |   +5.3% n  232 z+0.80 | ciego no mirado
+   puntos: últimos 5 ≥25 % por debajo → Más                            -12.2% n  153 z-1.62 |  -18.8% n  266 z-3.18 | ciego no mirado
+   puntos: últimos 5 ≥25 % por debajo → Menos                           -4.3% n  153 z-0.54 |   +5.5% n  266 z+1.02 | ciego no mirado
+
+[P12 línea contra su media]
+   puntos: línea ≥15 % por encima de su media → Más                    -14.5% n  182 z-1.90 |   -8.9% n  352 z-1.54 | ciego no mirado
+   puntos: línea ≥15 % por encima de su media → Menos                   +1.0% n  182 z+0.15 |   -2.6% n  352 z-0.61 | ciego no mirado
+   puntos: línea ≥15 % por debajo → Más                                -17.5% n  147 z-2.66 |   -8.0% n  384 z-2.00 | ciego no mirado
+   puntos: línea ≥15 % por debajo → Menos                               +3.9% n  147 z+0.45 |   -1.9% n  384 z-0.34 | ciego no mirado
+
+[P2 compañero ausente en el parte]
+   rebotes: baja de un compañero de ≥15 pts de media → Más              -8.7% n  649 z-2.44 |   -8.3% n  830 z-2.48 | ciego no mirado
+   rebotes: baja de un compañero de ≥15 pts de media → Menos            -6.9% n  649 z-1.93 |   -3.1% n  830 z-0.95 | ciego no mirado
+   rebotes: baja de un compañero de ≥20 pts de media → Más              -6.7% n  346 z-1.37 |   -8.6% n  405 z-1.75 | ciego no mirado
+   rebotes: baja de un compañero de ≥20 pts de media → Menos           -10.9% n  346 z-2.24 |   -2.0% n  405 z-0.43 | ciego no mirado
+   rebotes: baja de un compañero de ≥25 pts de media → Más             -14.3% n   97 z-1.59 |  -14.6% n  186 z-2.06 | ciego no mirado
+   rebotes: baja de un compañero de ≥25 pts de media → Menos            -4.2% n   97 z-0.46 |   +3.8% n  186 z+0.57 | ciego no mirado
+   rebotes: baja ≥15 y él es titular habitual → Más                     -9.0% n  639 z-2.48 |   -8.3% n  781 z-2.37 | ciego no mirado
+   rebotes: baja ≥15 y él es titular habitual → Menos                   -6.6% n  639 z-1.85 |   -3.2% n  781 z-0.95 | ciego no mirado
+   rebotes: baja ≥15 y él es suplente habitual → Más                    +nan% n    8 z+0.00 |   -9.6% n   46 z-0.69 | ciego no mirado
+   rebotes: baja ≥15 y él es suplente habitual → Menos                  +nan% n    8 z+0.00 |   -0.5% n   46 z-0.04 | ciego no mirado
+   rebotes: baja ≥15, línea alta (0,15-0,40) → Más                     -12.4% n  504 z-2.07 |  -13.2% n  760 z-2.44 | ciego no mirado
+   rebotes: baja ≥15, línea alta (0,15-0,40) → Menos                    -5.9% n  504 z-2.29 |   -2.7% n  760 z-1.21 | ciego no mirado
+
+[P3 riesgo de paliza]
+   rebotes: titular, hándicap ≥10 → Más                                 -5.3% n  310 z-0.95 |  -11.0% n  473 z-2.30 | ciego no mirado
+   rebotes: titular, hándicap ≥10 → Menos                              -10.4% n  310 z-1.93 |   -1.0% n  473 z-0.21 | ciego no mirado
+   rebotes: suplente, hándicap ≥10 → Más                                +nan% n    1 z+0.00 |  +33.5% n   39 z+2.43 | ciego no mirado
+   rebotes: suplente, hándicap ≥10 → Menos                              +nan% n    1 z+0.00 |  -47.9% n   39 z-3.52 | ciego no mirado
+   rebotes: titular, hándicap ≥14 → Más                                -15.4% n   86 z-1.35 |   -8.9% n  215 z-1.15 | ciego no mirado
+   rebotes: titular, hándicap ≥14 → Menos                               -1.2% n   86 z-0.10 |   -5.2% n  215 z-0.71 | ciego no mirado
+   rebotes: suplente, hándicap ≥14 → Más                                +nan% n    0 z+0.00 |   +nan% n   19 z+0.00 | ciego no mirado
+   rebotes: suplente, hándicap ≥14 → Menos                              +nan% n    0 z+0.00 |   +nan% n   19 z+0.00 | ciego no mirado
+   rebotes: titular del que pierde por ≥10 → Más                        -4.3% n  220 z-0.68 |  -16.1% n  327 z-2.77 | ciego no mirado
+   rebotes: titular del que pierde por ≥10 → Menos                     -10.9% n  220 z-1.75 |   +4.4% n  327 z+0.77 | ciego no mirado
+
+[P4 segundo día seguido]
+   rebotes: ≥34 min de media → Más                                      -1.8% n   63 z-0.13 |   +4.0% n   39 z+0.26 | ciego no mirado
+   rebotes: ≥34 min de media → Menos                                   -11.0% n   63 z-0.86 |  -23.6% n   39 z-1.62 | ciego no mirado
+   rebotes: <34 min → Más                                              -15.0% n  177 z-2.16 |  -13.4% n  219 z-2.02 | ciego no mirado
+   rebotes: <34 min → Menos                                             +0.0% n  177 z+0.01 |   +1.2% n  219 z+0.17 | ciego no mirado
+
+[P5 rival]
+   rebotes: rival que concede ≥5 % más → Más                            +nan% n    5 z+0.00 |   +7.3% n   58 z+0.71 | ciego no mirado
+   rebotes: rival que concede ≥5 % más → Menos                          +nan% n    5 z+0.00 |  -20.8% n   58 z-2.29 | ciego no mirado
+   rebotes: rival que concede ≥5 % menos → Más                          -8.4% n  108 z-0.84 |  +36.2% n   37 z+3.97 | ciego no mirado
+   rebotes: rival que concede ≥5 % menos → Menos                        -8.4% n  108 z-0.85 |  -48.0% n   37 z-5.36 | ciego no mirado
+
+[P7 vuelta de baja]
+   rebotes: primer partido tras ≥8 días → Más                           -8.9% n   72 z-0.83 |   -6.3% n   64 z-0.60 | ciego no mirado
+   rebotes: primer partido tras ≥8 días → Menos                         -7.0% n   72 z-0.66 |   -4.5% n   64 z-0.46 | ciego no mirado
+   rebotes: primer partido tras ≥20 días → Más                          +nan% n    9 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   rebotes: primer partido tras ≥20 días → Menos                        +nan% n    9 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+
+[P9 dudoso en el parte]
+   rebotes: «Questionable» en el último parte → Más                     +nan% n   12 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   rebotes: «Questionable» en el último parte → Menos                   +nan% n   12 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   rebotes: «Probable» en el último parte → Más                         +nan% n    6 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   rebotes: «Probable» en el último parte → Menos                       +nan% n    6 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+
+[P11 racha reciente]
+   rebotes: últimos 5 ≥25 % por encima de su media → Más               -15.0% n   94 z-1.52 |   -5.5% n  176 z-0.76 | ciego no mirado
+   rebotes: últimos 5 ≥25 % por encima de su media → Menos              +0.3% n   94 z+0.04 |   -4.5% n  176 z-0.61 | ciego no mirado
+   rebotes: últimos 5 ≥25 % por debajo → Más                           -11.0% n  194 z-1.64 |   -3.8% n  217 z-0.58 | ciego no mirado
+   rebotes: últimos 5 ≥25 % por debajo → Menos                          -5.5% n  194 z-0.84 |   -7.4% n  217 z-1.16 | ciego no mirado
+
+[P12 línea contra su media]
+   rebotes: línea ≥15 % por encima de su media → Más                   -19.8% n   53 z-1.47 |  -11.3% n   71 z-0.89 | ciego no mirado
+   rebotes: línea ≥15 % por encima de su media → Menos                  +5.9% n   53 z+0.50 |   +3.1% n   71 z+0.30 | ciego no mirado
+   rebotes: línea ≥15 % por debajo → Más                                -3.1% n   64 z-0.29 |   +0.1% n   90 z+0.01 | ciego no mirado
+   rebotes: línea ≥15 % por debajo → Menos                             -14.8% n   64 z-1.14 |  -10.7% n   90 z-1.10 | ciego no mirado
+
+[P2 compañero ausente en el parte]
+   asistencias: baja de un compañero de ≥15 pts de media → Más         -10.5% n  544 z-2.63 |   -6.5% n  698 z-1.86 | ciego no mirado
+   asistencias: baja de un compañero de ≥15 pts de media → Menos        -4.8% n  544 z-1.22 |   -5.6% n  698 z-1.58 | ciego no mirado
+   asistencias: baja de un compañero de ≥20 pts de media → Más         -18.8% n  256 z-3.29 |  -12.8% n  351 z-2.57 | ciego no mirado
+   asistencias: baja de un compañero de ≥20 pts de media → Menos        +2.4% n  256 z+0.43 |   -1.4% n  351 z-0.28 | ciego no mirado
+   asistencias: baja de un compañero de ≥25 pts de media → Más         -12.9% n   76 z-1.09 |  -13.7% n  161 z-1.87 | ciego no mirado
+   asistencias: baja de un compañero de ≥25 pts de media → Menos        +0.5% n   76 z+0.05 |   +3.3% n  161 z+0.43 | ciego no mirado
+   asistencias: baja ≥15 y él es titular habitual → Más                 -9.2% n  531 z-2.24 |   -5.5% n  658 z-1.50 | ciego no mirado
+   asistencias: baja ≥15 y él es titular habitual → Menos               -6.1% n  531 z-1.49 |   -6.6% n  658 z-1.80 | ciego no mirado
+   asistencias: baja ≥15 y él es suplente habitual → Más                +nan% n   12 z+0.00 |  -24.9% n   38 z-1.65 | ciego no mirado
+   asistencias: baja ≥15 y él es suplente habitual → Menos              +nan% n   12 z+0.00 |  +13.4% n   38 z+0.88 | ciego no mirado
+   asistencias: baja ≥15, línea alta (0,15-0,40) → Más                  -6.9% n  390 z-0.95 |   -4.1% n  594 z-0.65 | ciego no mirado
+   asistencias: baja ≥15, línea alta (0,15-0,40) → Menos                -8.4% n  390 z-2.71 |   -6.1% n  594 z-2.46 | ciego no mirado
+
+[P3 riesgo de paliza]
+   asistencias: titular, hándicap ≥10 → Más                            -13.3% n  223 z-2.28 |   -6.1% n  438 z-1.44 | ciego no mirado
+   asistencias: titular, hándicap ≥10 → Menos                           -1.5% n  223 z-0.27 |   -5.5% n  438 z-1.26 | ciego no mirado
+   asistencias: suplente, hándicap ≥10 → Más                            +nan% n    1 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   asistencias: suplente, hándicap ≥10 → Menos                          +nan% n    1 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   asistencias: titular, hándicap ≥14 → Más                            -13.3% n   56 z-1.02 |   -1.7% n  204 z-0.27 | ciego no mirado
+   asistencias: titular, hándicap ≥14 → Menos                           -6.7% n   56 z-0.56 |  -10.1% n  204 z-1.61 | ciego no mirado
+   asistencias: suplente, hándicap ≥14 → Más                            +nan% n    0 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   asistencias: suplente, hándicap ≥14 → Menos                          +nan% n    0 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   asistencias: titular del que pierde por ≥10 → Más                    -9.2% n  153 z-1.27 |   -6.4% n  309 z-1.32 | ciego no mirado
+   asistencias: titular del que pierde por ≥10 → Menos                  -6.8% n  153 z-1.02 |   -5.2% n  309 z-1.02 | ciego no mirado
+
+[P4 segundo día seguido]
+   asistencias: ≥34 min de media → Más                                  -5.6% n   62 z-0.46 |  -31.9% n   34 z-1.77 | ciego no mirado
+   asistencias: ≥34 min de media → Menos                               -11.8% n   62 z-1.03 |  +20.9% n   34 z+1.22 | ciego no mirado
+   asistencias: <34 min → Más                                          -22.3% n  119 z-2.40 |  -10.6% n  170 z-1.44 | ciego no mirado
+   asistencias: <34 min → Menos                                         +6.5% n  119 z+0.74 |   -3.4% n  170 z-0.48 | ciego no mirado
+
+[P5 rival]
+   asistencias: rival que concede ≥5 % más → Más                        -1.7% n  253 z-0.26 |   -4.8% n  249 z-0.84 | ciego no mirado
+   asistencias: rival que concede ≥5 % más → Menos                     -12.1% n  253 z-1.91 |   -4.3% n  249 z-0.72 | ciego no mirado
+   asistencias: rival que concede ≥5 % menos → Más                     -12.1% n  293 z-2.18 |  -11.8% n  478 z-2.63 | ciego no mirado
+   asistencias: rival que concede ≥5 % menos → Menos                    -2.3% n  293 z-0.44 |   -0.9% n  478 z-0.19 | ciego no mirado
+
+[P7 vuelta de baja]
+   asistencias: primer partido tras ≥8 días → Más                       -8.8% n   49 z-0.75 |   +9.1% n   41 z+0.67 | ciego no mirado
+   asistencias: primer partido tras ≥8 días → Menos                     -3.5% n   49 z-0.32 |  -23.3% n   41 z-1.76 | ciego no mirado
+   asistencias: primer partido tras ≥20 días → Más                      +nan% n    4 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   asistencias: primer partido tras ≥20 días → Menos                    +nan% n    4 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+
+[P9 dudoso en el parte]
+   asistencias: «Questionable» en el último parte → Más                 +nan% n    9 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+   asistencias: «Questionable» en el último parte → Menos               +nan% n    9 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+   asistencias: «Probable» en el último parte → Más                     +nan% n    6 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   asistencias: «Probable» en el último parte → Menos                   +nan% n    6 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+
+[P11 racha reciente]
+   asistencias: últimos 5 ≥25 % por encima de su media → Más           -22.9% n   98 z-2.48 |   -0.9% n  182 z-0.12 | ciego no mirado
+   asistencias: últimos 5 ≥25 % por encima de su media → Menos          +4.0% n   98 z+0.42 |   -9.9% n  182 z-1.43 | ciego no mirado
+   asistencias: últimos 5 ≥25 % por debajo → Más                        +2.5% n  151 z+0.31 |  -21.3% n  282 z-3.88 | ciego no mirado
+   asistencias: últimos 5 ≥25 % por debajo → Menos                     -17.5% n  151 z-2.24 |   +9.3% n  282 z+1.62 | ciego no mirado
+
+[P12 línea contra su media]
+   asistencias: línea ≥15 % por encima de su media → Más                -2.6% n   53 z-0.17 |  -20.6% n   57 z-1.43 | ciego no mirado
+   asistencias: línea ≥15 % por encima de su media → Menos             -12.0% n   53 z-1.00 |   +5.2% n   57 z+0.46 | ciego no mirado
+   asistencias: línea ≥15 % por debajo → Más                            +6.4% n   46 z+0.55 |  -11.7% n  100 z-1.36 | ciego no mirado
+   asistencias: línea ≥15 % por debajo → Menos                         -25.7% n   46 z-1.68 |   +1.3% n  100 z+0.11 | ciego no mirado
+
+[P2 compañero ausente en el parte]
+   triples: baja de un compañero de ≥15 pts de media → Más             -20.9% n  475 z-4.42 |  -17.3% n  427 z-3.78 | ciego no mirado
+   triples: baja de un compañero de ≥15 pts de media → Menos            +3.1% n  475 z+0.70 |   +6.8% n  427 z+1.57 | ciego no mirado
+   triples: baja de un compañero de ≥20 pts de media → Más             -20.2% n  251 z-3.28 |   -9.4% n  195 z-1.35 | ciego no mirado
+   triples: baja de un compañero de ≥20 pts de media → Menos            +2.3% n  251 z+0.39 |   -1.1% n  195 z-0.17 | ciego no mirado
+   triples: baja de un compañero de ≥25 pts de media → Más             -30.2% n   67 z-2.52 |  -18.5% n   94 z-2.20 | ciego no mirado
+   triples: baja de un compañero de ≥25 pts de media → Menos            +9.2% n   67 z+0.82 |   +3.2% n   94 z+0.36 | ciego no mirado
+   triples: baja ≥15 y él es titular habitual → Más                    -20.5% n  464 z-4.28 |  -17.8% n  405 z-3.69 | ciego no mirado
+   triples: baja ≥15 y él es titular habitual → Menos                   +2.3% n  464 z+0.52 |   +7.7% n  405 z+1.70 | ciego no mirado
+   triples: baja ≥15 y él es suplente habitual → Más                    +nan% n   11 z+0.00 |   -7.1% n   20 z-0.34 | ciego no mirado
+   triples: baja ≥15 y él es suplente habitual → Menos                  +nan% n   11 z+0.00 |  -10.7% n   20 z-0.54 | ciego no mirado
+   triples: baja ≥15, línea alta (0,15-0,40) → Más                     -19.5% n  383 z-2.66 |  -24.5% n  416 z-3.52 | ciego no mirado
+   triples: baja ≥15, línea alta (0,15-0,40) → Menos                    -2.5% n  383 z-0.75 |   +2.7% n  416 z+0.90 | ciego no mirado
+
+[P3 riesgo de paliza]
+   triples: titular, hándicap ≥10 → Más                                -16.2% n  215 z-2.64 |  -17.8% n  338 z-3.53 | ciego no mirado
+   triples: titular, hándicap ≥10 → Menos                               -0.2% n  215 z-0.04 |   +7.5% n  338 z+1.50 | ciego no mirado
+   triples: suplente, hándicap ≥10 → Más                                +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   triples: suplente, hándicap ≥10 → Menos                              +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   triples: titular, hándicap ≥14 → Más                                -24.0% n   62 z-2.00 |  -23.6% n  165 z-3.39 | ciego no mirado
+   triples: titular, hándicap ≥14 → Menos                               +3.3% n   62 z+0.28 |  +13.1% n  165 z+1.87 | ciego no mirado
+   triples: suplente, hándicap ≥14 → Más                                +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   triples: suplente, hándicap ≥14 → Menos                              +nan% n    0 z+0.00 |   +nan% n    1 z+0.00 | ciego no mirado
+   triples: titular del que pierde por ≥10 → Más                       -22.3% n  154 z-3.02 |  -18.7% n  229 z-2.96 | ciego no mirado
+   triples: titular del que pierde por ≥10 → Menos                      +5.3% n  154 z+0.70 |   +9.4% n  229 z+1.52 | ciego no mirado
+
+[P4 segundo día seguido]
+   triples: ≥34 min de media → Más                                      -1.4% n   63 z-0.13 |  -18.5% n   41 z-1.16 | ciego no mirado
+   triples: ≥34 min de media → Menos                                   -16.7% n   63 z-1.49 |   +8.3% n   41 z+0.55 | ciego no mirado
+   triples: <34 min → Más                                              -22.7% n   90 z-2.19 |  -14.5% n  116 z-1.57 | ciego no mirado
+   triples: <34 min → Menos                                             +4.1% n   90 z+0.41 |   +3.2% n  116 z+0.37 | ciego no mirado
+
+[P5 rival]
+   triples: rival que concede ≥5 % más → Más                           -14.1% n  310 z-2.74 |   -7.5% n  382 z-1.55 | ciego no mirado
+   triples: rival que concede ≥5 % más → Menos                          -1.8% n  310 z-0.34 |   -0.9% n  382 z-0.18 | ciego no mirado
+   triples: rival que concede ≥5 % menos → Más                         -19.8% n  246 z-3.16 |   -7.8% n  437 z-1.73 | ciego no mirado
+   triples: rival que concede ≥5 % menos → Menos                        +1.7% n  246 z+0.29 |   -3.4% n  437 z-0.81 | ciego no mirado
+
+[P7 vuelta de baja]
+   triples: primer partido tras ≥8 días → Más                           -2.4% n   33 z-0.13 |  -15.2% n   51 z-1.31 | ciego no mirado
+   triples: primer partido tras ≥8 días → Menos                        -13.2% n   33 z-0.79 |   -1.1% n   51 z-0.08 | ciego no mirado
+   triples: primer partido tras ≥20 días → Más                          +nan% n    6 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   triples: primer partido tras ≥20 días → Menos                        +nan% n    6 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+
+[P9 dudoso en el parte]
+   triples: «Questionable» en el último parte → Más                     +nan% n    6 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   triples: «Questionable» en el último parte → Menos                   +nan% n    6 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   triples: «Probable» en el último parte → Más                         +nan% n    8 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   triples: «Probable» en el último parte → Menos                       +nan% n    8 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+
+[P11 racha reciente]
+   triples: últimos 5 ≥25 % por encima de su media → Más               -16.8% n  139 z-2.28 |  -12.2% n  267 z-2.07 | ciego no mirado
+   triples: últimos 5 ≥25 % por encima de su media → Menos              -1.7% n  139 z-0.23 |   +1.1% n  267 z+0.20 | ciego no mirado
+   triples: últimos 5 ≥25 % por debajo → Más                           -12.0% n  286 z-2.08 |  -20.3% n  321 z-3.78 | ciego no mirado
+   triples: últimos 5 ≥25 % por debajo → Menos                          -5.6% n  286 z-1.04 |   +7.0% n  321 z+1.36 | ciego no mirado
+
+[P12 línea contra su media]
+   triples: línea ≥15 % por encima de su media → Más                   -18.5% n   48 z-1.09 |  -40.8% n   45 z-2.58 | ciego no mirado
+   triples: línea ≥15 % por encima de su media → Menos                  +2.4% n   48 z+0.23 |  +18.8% n   45 z+1.82 | ciego no mirado
+   triples: línea ≥15 % por debajo → Más                               -19.3% n   58 z-1.89 |  -16.1% n   78 z-1.81 | ciego no mirado
+   triples: línea ≥15 % por debajo → Menos                              +6.0% n   58 z+0.41 |   +7.7% n   78 z+0.61 | ciego no mirado
+
+[P8 recién traspasado]
+   todas: equipo distinto al del último partido → Más                   -9.6% n 6434 z-6.88 |  -10.9% n10095 z-9.80 | ciego no mirado
+   todas: equipo distinto al del último partido → Menos                 -5.9% n 6434 z-4.36 |   -1.4% n10095 z-1.30 | ciego no mirado
+
+[P10 estrellas]
+   puntos: media ≥25 → Más                                             -10.9% n  382 z-2.32 |  -19.8% n  214 z-3.02 | ciego no mirado
+   puntos: media ≥25 → Menos                                            -3.6% n  382 z-0.74 |   +7.3% n  214 z+1.09 | ciego no mirado
+   puntos: eliminatorias → Más                                          +nan% n    0 z+0.00 |  -16.9% n  817 z-5.63 | ciego no mirado
+   puntos: eliminatorias → Menos                                        +nan% n    0 z+0.00 |   +5.1% n  817 z+1.73 | ciego no mirado
+
+[P6 proyección propia]
+   puntos: proyección − precio ≥0.03 → Más                              -9.2% n  463 z-1.53 |  -11.6% n  892 z-2.30 | ciego no mirado
+   puntos: proyección − precio ≥0.06 → Más                              -7.8% n  277 z-1.10 |   -7.1% n  549 z-1.14 | ciego no mirado
+   puntos: proyección − precio ≥0.10 → Más                             -10.9% n  134 z-1.04 |   -5.8% n  253 z-0.64 | ciego no mirado
+   puntos: proyección − precio ≥0.03 → Menos                            -3.2% n  583 z-0.58 |   +5.0% n 1011 z+1.05 | ciego no mirado
+   puntos: proyección − precio ≥0.06 → Menos                            -4.4% n  367 z-0.78 |   -0.5% n  666 z-0.11 | ciego no mirado
+   puntos: proyección − precio ≥0.10 → Menos                            +0.2% n  182 z+0.02 |   -8.4% n  371 z-1.35 | ciego no mirado
+   rebotes: proyección − precio ≥0.03 → Más                             +6.3% n  382 z+0.70 |  -11.0% n  484 z-1.65 | ciego no mirado
+   rebotes: proyección − precio ≥0.06 → Más                             +9.4% n  204 z+0.76 |   -9.9% n  265 z-1.19 | ciego no mirado
+   rebotes: proyección − precio ≥0.10 → Más                             -4.5% n   71 z-0.25 |  -16.9% n  112 z-1.32 | ciego no mirado
+   rebotes: proyección − precio ≥0.03 → Menos                           -5.8% n  402 z-1.01 |   +0.4% n  800 z+0.08 | ciego no mirado
+   rebotes: proyección − precio ≥0.06 → Menos                           +0.7% n  234 z+0.09 |   +2.9% n  522 z+0.51 | ciego no mirado
+   rebotes: proyección − precio ≥0.10 → Menos                           +7.0% n  120 z+0.65 |   +9.7% n  247 z+1.15 | ciego no mirado
+   asistencias: proyección − precio ≥0.03 → Más                        +12.7% n  253 z+1.13 |  -14.4% n  381 z-1.88 | ciego no mirado
+   asistencias: proyección − precio ≥0.06 → Más                        +14.6% n  164 z+1.05 |  -13.8% n  231 z-1.63 | ciego no mirado
+   asistencias: proyección − precio ≥0.10 → Más                        +26.3% n   75 z+1.52 |  -35.0% n   99 z-3.11 | ciego no mirado
+   asistencias: proyección − precio ≥0.03 → Menos                       -8.6% n  467 z-1.69 |   -0.7% n  773 z-0.14 | ciego no mirado
+   asistencias: proyección − precio ≥0.06 → Menos                      -10.1% n  321 z-1.60 |   +1.7% n  564 z+0.31 | ciego no mirado
+   asistencias: proyección − precio ≥0.10 → Menos                      -17.9% n  171 z-1.93 |   -5.4% n  300 z-0.86 | ciego no mirado
+   triples: proyección − precio ≥0.03 → Más                            -20.7% n  175 z-2.08 |   -9.4% n  155 z-0.87 | ciego no mirado
+   triples: proyección − precio ≥0.06 → Más                            -13.5% n   63 z-0.86 |  -11.0% n   52 z-0.60 | ciego no mirado
+   triples: proyección − precio ≥0.10 → Más                             +nan% n   17 z+0.00 |   -3.8% n   20 z-0.12 | ciego no mirado
+   triples: proyección − precio ≥0.03 → Menos                           -3.1% n  243 z-0.49 |   +5.9% n  572 z+0.97 | ciego no mirado
+   triples: proyección − precio ≥0.06 → Menos                           +2.6% n  132 z+0.28 |   +6.3% n  304 z+0.77 | ciego no mirado
+   triples: proyección − precio ≥0.10 → Menos                           +6.7% n   46 z+0.45 |   +7.1% n  110 z+0.74 | ciego no mirado
+
+=== P · props antes del partido (Kalshi): 13 familias, 290 variantes (230 evaluables) · pasan ENTRENO+ELEGIR 1 (azar ~5.8) · aprueban 0 (azar ~0.29 sin corregir)
+   falla: [P3 riesgo de paliza] puntos: titular del que pierde por ≥10 → Menos:   +8.6% n  256 z+1.33 |   +8.3% n  432 z+1.77 | CIEGO  -10.5% n  302 z-1.64

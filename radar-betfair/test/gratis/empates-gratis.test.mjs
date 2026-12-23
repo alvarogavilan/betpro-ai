@@ -178,15 +178,14 @@ test('política definitiva: fuera los picks cuyo importe según ventaja no llega
 });
 
 test('horquilla 50-100 €: base 1 € → 50, base 8 € → 100, reparto de la cartera, aviso de banca mínima', async () => {
-  const { deBase, stakeValor, stakeDirecto, bancaMinima } = await import('../../src/plan.mjs');
+  const { deBase, stakeValor, stakeDirecto, bancaMinima, fijarSalud } = await import('../../src/plan.mjs');
   const h = [50, 100];
   assert.equal(deBase(1, 5000, h), 50); assert.equal(deBase(8, 5000, h), 100); assert.equal(deBase(4.5, 5000, h), 75);
-  // reparto de la cartera (cálculo total): NBA a la mitad, directo ×1,5; CARTERA_PLANA=1 lo desactiva
-  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 5000, h), 40);
-  assert.equal(stakeDirecto(5000, h), 100);
-  process.env.CARTERA_PLANA = '1';
-  assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 5000, h), 75); assert.equal(stakeDirecto(5000, h), 65);
-  delete process.env.CARTERA_PLANA;
+  // 22/12/2026: solo 50 o 100 € según la confianza; ALTA solo el viento NFL
+  for (const e of ['NBA2_K2', 'TENIS_ATP', 'GRATIS_EMPATE', 'ESPORTS']) assert.equal(stakeValor(e, 0.2, 1.87, 5000, h), 50);
+  assert.equal(stakeDirecto(5000, h), 50); assert.equal(stakeDirecto(5000, [100, 100]), 50); assert.equal(stakeValor('NFL_VIENTO', 0, 1.91, 5000, h), 100);
+  fijarSalud({ NFL_VIENTO: { decision: 'reducir', factor: 0.5 }, P1T_2GOLES: { decision: 'pausar', factor: 0 } });
+  assert.equal(stakeValor('NFL_VIENTO', 0, 1.91, 5000, h), 50); assert.equal(stakeDirecto(5000, h), 0); fijarSalud({});
   assert.equal(bancaMinima(h), 5000); assert.equal(bancaMinima(null), null);
   assert.equal(stakeValor('NBA2_K2', 0.03, 1.87, 400, null), 4.5);   // sin horquilla, como antes
 });

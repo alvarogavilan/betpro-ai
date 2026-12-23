@@ -1,0 +1,62 @@
+n lados 9482 ; dt: {Interval(-9999.0, -60.0, closed='right'): 21, Interval(-60.0, -10.0, closed='right'): 129, Interval(-10.0, -0.5, closed='right'): 185, Interval(-0.5, 0.5, closed='right'): 1705, Interval(0.5, 10.0, closed='right'): 2027, Interval(10.0, 60.0, closed='right'): 397, Interval(60.0, 9999.0, closed='right'): 277}
+q60 media >=0 hora igual ±10 ENTRENO n   80 p 0.53 ROI   -4.0% z -0.35
+q60 media >=0 hora igual ±10 ELEGIR n   30 p 0.47 ROI  +42.5% z +1.60
+q60 media >=0 hora distinta ENTRENO n   59 p 0.48 ROI  +13.6% z +0.94
+q60 media >=0 hora distinta ELEGIR n 6
+q60 cap >=0.02 hora igual ±10 ENTRENO n  628 p 0.50 ROI   -3.1% z -0.70
+q60 cap >=0.02 hora igual ±10 ELEGIR n  280 p 0.50 ROI   -1.9% z -0.27
+q60 cap >=0.02 hora distinta ENTRENO n  216 p 0.51 ROI  +16.3% z +2.02
+q60 cap >=0.02 hora distinta ELEGIR n   28 p 0.56 ROI   +1.0% z +0.05
+q60 be >=0.02 hora igual ±10 ENTRENO n  817 p 0.44 ROI   -0.4% z -0.06
+q60 be >=0.02 hora igual ±10 ELEGIR n  360 p 0.45 ROI   -5.0% z -0.73
+q60 be >=0.02 hora distinta ENTRENO n  269 p 0.46 ROI   +5.7% z +0.73
+q60 be >=0.02 hora distinta ELEGIR n   39 p 0.47 ROI   -3.7% z -0.18
+q30 media >=0 hora igual ±10 ENTRENO n   82 p 0.50 ROI  +31.9% z +1.60
+q30 media >=0 hora igual ±10 ELEGIR n   27 p 0.48 ROI  +30.3% z +1.07
+q30 media >=0 hora distinta ENTRENO n   56 p 0.53 ROI  +13.6% z +0.97
+q30 media >=0 hora distinta ELEGIR n   17 p 0.61 ROI   -5.4% z -0.29
+q30 cap >=0.02 hora igual ±10 ENTRENO n  628 p 0.51 ROI   -4.4% z -0.93
+q30 cap >=0.02 hora igual ±10 ELEGIR n  292 p 0.50 ROI   -6.8% z -1.04
+q30 cap >=0.02 hora distinta ENTRENO n  208 p 0.52 ROI  +11.5% z +1.57
+q30 cap >=0.02 hora distinta ELEGIR n   38 p 0.58 ROI  +12.4% z +0.74
+q30 be >=0.02 hora igual ±10 ENTRENO n  819 p 0.45 ROI   +5.0% z +0.75
+q30 be >=0.02 hora igual ±10 ELEGIR n  361 p 0.46 ROI   -4.3% z -0.62
+q30 be >=0.02 hora distinta ENTRENO n  250 p 0.48 ROI  +10.8% z +1.31
+q30 be >=0.02 hora distinta ELEGIR n   45 p 0.55 ROI  +10.9% z +0.64
+q10 media >=0 hora igual ±10 ENTRENO n  106 p 0.51 ROI  +16.7% z +1.21
+q10 media >=0 hora igual ±10 ELEGIR n   30 p 0.45 ROI  +19.1% z +0.71
+q10 media >=0 hora distinta ENTRENO n  100 p 0.53 ROI  +15.9% z +1.52
+q10 media >=0 hora distinta ELEGIR n   25 p 0.58 ROI  +23.2% z +1.37
+q10 cap >=0.02 hora igual ±10 ENTRENO n  678 p 0.51 ROI   +7.6% z +1.67
+q10 cap >=0.02 hora igual ±10 ELEGIR n  291 p 0.51 ROI   +8.7% z +1.28
+q10 cap >=0.02 hora distinta ENTRENO n  235 p 0.52 ROI  +11.3% z +1.57
+q10 cap >=0.02 hora distinta ELEGIR n   37 p 0.61 ROI   +9.0% z +0.61
+q10 be >=0.02 hora igual ±10 ENTRENO n  875 p 0.45 ROI  +10.5% z +1.70
+q10 be >=0.02 hora igual ±10 ELEGIR n  372 p 0.46 ROI   +4.2% z +0.61
+q10 be >=0.02 hora distinta ENTRENO n  273 p 0.49 ROI  +15.4% z +1.88
+q10 be >=0.02 hora distinta ELEGIR n   43 p 0.56 ROI   +3.0% z +0.20
+--- control: si q10 fuera correcto, ROI esperado de media>=0
+18.557582943135063 n  261 p 0.51 ROI  +17.3% z +2.26
+             dt       cl       op      q60      q30      q10        y
+count   261.000  261.000  261.000  259.000  260.000  261.000  261.000
+mean     38.199    0.515    0.507    0.576    0.586    0.629    0.609
+std     227.526    0.182    0.176    0.211    0.219    0.218    0.489
+min    -295.000    0.095    0.068    0.060    0.110    0.110    0.000
+25%     -15.000    0.375    0.382    0.410    0.408    0.450    0.000
+50%       0.000    0.525    0.500    0.590    0.600    0.650    1.000
+75%       5.000    0.662    0.635    0.720    0.750    0.800    1.000
+max    1750.000    0.913    0.900    0.999    0.999    0.999    1.000
+mejor cuota / justa: {'count': 9482.0, 'mean': 1.021, 'std': 0.219, 'min': 0.945, '25%': 0.971, '50%': 0.985, '75%': 1.016, 'max': 8.618}
+mejor/justa 0 1.02 n  710 p 0.56 ROI  +14.6% z +3.97
+mejor/justa 1.02 1.05 n  303 p 0.46 ROI   -2.8% z -0.41
+mejor/justa 1.05 1.1 n  204 p 0.41 ROI  +14.1% z +1.19
+mejor/justa 1.1 9 n  346 p 0.28 ROI   +7.9% z +0.55
+=== ¿en juego? salto |q10-q30|
+salto 0 0.02 ENTRENO partidos 2872 | cap>=.02 n  666 p 0.52 ROI   +4.7% z +1.05 | media>=0 n   86 p 0.51 ROI  +18.5% z +1.18
+salto 0 0.02 ELEGIR partidos 1285 | cap>=.02 n  271 p 0.53 ROI  +10.8% z +1.54 | media>=0 n   28 p 0.52 ROI  +30.7% z +1.15
+salto 0.02 0.05 ENTRENO partidos 348 | cap>=.02 n  179 p 0.50 ROI  +13.5% z +1.56 | media>=0 n   58 p 0.53 ROI   -2.0% z -0.15
+salto 0.02 0.05 ELEGIR partidos 91 | cap>=.02 n   43 p 0.49 ROI   -5.1% z -0.31 | media>=0 n 14
+salto 0.05 0.1 ENTRENO partidos 37 | cap>=.02 n   34 p 0.54 ROI  +40.4% z +1.71 | media>=0 n   30 p 0.52 ROI  +46.5% z +1.96
+salto 0.05 0.1 ELEGIR partidos 8 | cap>=.02 n 7 | media>=0 n 7
+salto 0.1 1 ENTRENO partidos 32 | cap>=.02 n   31 p 0.50 ROI  +24.4% z +1.38 | media>=0 n   31 p 0.50 ROI  +19.2% z +1.15
+salto 0.1 1 ELEGIR partidos 6 | cap>=.02 n 7 | media>=0 n 6

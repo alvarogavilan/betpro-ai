@@ -1,0 +1,215 @@
+sucesos et                   0    1   2
+que  de
+alta Doubtful        0    1   0
+     Questionable  248  132  84
+baja Doubtful       65   40  21
+     Probable        2    3   1
+     Questionable  193  108  68
+     sin aviso     204   89  92
+Kalshi: cambio medio (¢) del precio del equipo que pierde a un jugador ≥20 pts, contra 90 min antes del parte: {-60: (np.float64(-0.75), 28), -30: (np.float64(-3.02), 28), -15: (np.float64(-3.59), 28), -5: (np.float64(-3.77), 28), 0: (np.float64(-4.09), 28), 2: (np.float64(-4.73), 28), 5: (np.float64(-4.86), 28), 10: (np.float64(-4.89), 28), 20: (np.float64(-5.2), 28), 40: (np.float64(-5.39), 28)}
+props Kalshi con jugador 0.9709 ['lauri markkanen', 'james harden', 'aaron gordon', 'trey murphy', 'jalen johnson', 'victor wembanyama', 'lebron james', 'josh hart', 'zach lavine', 'donovan mitchell', 'chet holmgren', 'anthony edwards']
+props Polymarket con jugador 0.9699 ['alexandre sarr', 'nicolas claxton', 'dejounte murray', 'trey murphy', 'victor wembanyama', 'kyrie irving', 'kyle kuzma', 'james harden', 'anthony davis', 'karl anthony towns', 'luka doncic', 'josh giddey']
+
+[L ganador (Kalshi)]
+   baja ≥15 pts, cualquier hora, +2 min → a contra de su equipo        +11.7% n  110 z+1.13 |  -17.7% n   75 z-1.73 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +2 min → a favor de su equipo         -21.2% n  110 z-1.95 |   -5.8% n   75 z-0.39 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +10 min → a contra de su equipo       +11.8% n  111 z+1.15 |  -18.1% n   75 z-1.80 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +10 min → a favor de su equipo        -21.4% n  111 z-1.96 |   -5.1% n   75 z-0.34 | ciego no mirado
+   baja ≥15 pts, última hora y media, +2 min → a contra de su equipo    +7.1% n  134 z+0.81 |  -14.9% n   87 z-1.72 | ciego no mirado
+   baja ≥15 pts, última hora y media, +2 min → a favor de su equipo    -17.1% n  134 z-1.71 |  -11.0% n   87 z-0.77 | ciego no mirado
+   baja ≥15 pts, última hora y media, +10 min → a contra de su equipo   +7.0% n  134 z+0.80 |  -14.9% n   87 z-1.74 | ciego no mirado
+   baja ≥15 pts, última hora y media, +10 min → a favor de su equipo   -16.8% n  134 z-1.67 |  -10.3% n   87 z-0.72 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → a contra de su equipo        +14.6% n   73 z+1.27 |  +15.5% n   27 z+0.77 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo         -28.3% n   73 z-2.18 |  -55.2% n   27 z-4.34 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a contra de su equipo       +14.9% n   74 z+1.31 |  +14.7% n   27 z+0.75 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo        -28.8% n   74 z-2.22 |  -55.1% n   27 z-4.33 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a contra de su equipo   +13.0% n   78 z+1.15 |   +4.8% n   24 z+0.28 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo    -29.5% n   78 z-2.54 |  -55.1% n   24 z-4.05 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a contra de su equipo  +13.0% n   78 z+1.16 |   +4.7% n   24 z+0.27 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo   -29.4% n   78 z-2.51 |  -55.0% n   24 z-4.04 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +2 min → a contra de su equipo         +5.0% n  149 z+0.45 |  -31.0% n   88 z-2.65 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +2 min → a favor de su equipo          -7.2% n  149 z-0.83 |   +2.2% n   87 z+0.18 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +10 min → a contra de su equipo        +5.5% n  149 z+0.49 |  -30.5% n   88 z-2.58 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +10 min → a favor de su equipo         -8.3% n  149 z-0.98 |   +1.7% n   87 z+0.14 | ciego no mirado
+   alta ≥15 pts, última hora y media, +2 min → a contra de su equipo    +3.0% n  146 z+0.27 |  -25.2% n   85 z-2.07 | ciego no mirado
+   alta ≥15 pts, última hora y media, +2 min → a favor de su equipo     -7.2% n  146 z-0.83 |   +1.1% n   84 z+0.09 | ciego no mirado
+   alta ≥15 pts, última hora y media, +10 min → a contra de su equipo   +4.0% n  147 z+0.36 |  -24.7% n   85 z-2.01 | ciego no mirado
+   alta ≥15 pts, última hora y media, +10 min → a favor de su equipo    -8.8% n  147 z-1.04 |   +0.6% n   84 z+0.05 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a contra de su equipo        +10.3% n   97 z+0.66 |  -50.6% n   44 z-4.27 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          -7.0% n   97 z-0.69 |  +46.6% n   44 z+2.07 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a contra de su equipo       +10.9% n   97 z+0.70 |  -50.6% n   44 z-4.27 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         -8.3% n   97 z-0.85 |  +45.6% n   44 z+2.06 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a contra de su equipo    +4.0% n   93 z+0.25 |  -44.9% n   43 z-3.62 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo     -4.5% n   93 z-0.44 |  +39.3% n   43 z+1.71 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a contra de su equipo   +5.4% n   94 z+0.35 |  -44.9% n   43 z-3.61 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo    -6.8% n   94 z-0.69 |  +38.3% n   43 z+1.70 | ciego no mirado
+
+[L ganador (Polymarket)]
+   baja ≥15 pts, cualquier hora, +2 min → a contra de su equipo         +0.1% n  294 z+0.02 |   -9.5% n  154 z-1.07 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +2 min → a favor de su equipo          -5.9% n  288 z-0.76 |  -12.3% n  152 z-1.29 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +10 min → a contra de su equipo        -0.1% n  291 z-0.02 |  -11.2% n  151 z-1.25 | ciego no mirado
+   baja ≥15 pts, cualquier hora, +10 min → a favor de su equipo         -2.8% n  288 z-0.36 |  -11.0% n  152 z-1.16 | ciego no mirado
+   baja ≥15 pts, última hora y media, +2 min → a contra de su equipo    +6.2% n  124 z+0.67 |  -15.8% n   81 z-1.76 | ciego no mirado
+   baja ≥15 pts, última hora y media, +2 min → a favor de su equipo    -15.0% n  122 z-1.40 |  -11.1% n   80 z-0.75 | ciego no mirado
+   baja ≥15 pts, última hora y media, +10 min → a contra de su equipo   +6.8% n  123 z+0.73 |  -16.6% n   79 z-1.86 | ciego no mirado
+   baja ≥15 pts, última hora y media, +10 min → a favor de su equipo   -13.5% n  123 z-1.26 |  -10.1% n   81 z-0.69 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → a contra de su equipo         +3.3% n  182 z+0.43 |   -0.3% n   79 z-0.03 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo          -8.1% n  174 z-0.76 |  -34.1% n   78 z-3.10 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a contra de su equipo        +3.5% n  180 z+0.46 |   -0.4% n   79 z-0.04 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo         -4.9% n  177 z-0.46 |  -33.9% n   78 z-3.06 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a contra de su equipo   +14.8% n   71 z+1.24 |   +4.2% n   24 z+0.25 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo    -33.6% n   69 z-2.84 |  -55.5% n   24 z-4.13 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a contra de su equipo  +14.5% n   71 z+1.22 |   +4.0% n   24 z+0.24 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo   -32.2% n   71 z-2.73 |  -55.2% n   24 z-4.07 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +2 min → a contra de su equipo         +3.4% n  187 z+0.36 |  -26.0% n   88 z-2.19 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +2 min → a favor de su equipo          -8.9% n  188 z-1.05 |   -0.9% n   89 z-0.08 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +10 min → a contra de su equipo        +3.9% n  188 z+0.42 |  -26.5% n   89 z-2.24 | ciego no mirado
+   alta ≥15 pts, cualquier hora, +10 min → a favor de su equipo        -10.1% n  187 z-1.20 |   -0.9% n   89 z-0.08 | ciego no mirado
+   alta ≥15 pts, última hora y media, +2 min → a contra de su equipo    -0.8% n  138 z-0.07 |  -15.8% n   72 z-1.13 | ciego no mirado
+   alta ≥15 pts, última hora y media, +2 min → a favor de su equipo     -7.2% n  138 z-0.83 |   -7.8% n   73 z-0.62 | ciego no mirado
+   alta ≥15 pts, última hora y media, +10 min → a contra de su equipo   -0.6% n  138 z-0.06 |  -16.5% n   73 z-1.19 | ciego no mirado
+   alta ≥15 pts, última hora y media, +10 min → a favor de su equipo    -7.7% n  138 z-0.89 |   -7.6% n   73 z-0.61 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a contra de su equipo         +6.4% n  122 z+0.50 |  -44.0% n   43 z-3.43 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          -5.1% n  123 z-0.48 |  +33.8% n   44 z+1.73 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a contra de su equipo        +7.1% n  123 z+0.56 |  -45.4% n   44 z-3.63 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         -5.6% n  123 z-0.53 |  +34.6% n   44 z+1.75 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a contra de su equipo    -3.5% n   89 z-0.22 |  -32.8% n   35 z-2.30 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo     +0.5% n   89 z+0.05 |  +22.6% n   36 z+0.98 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a contra de su equipo   -3.4% n   89 z-0.22 |  -34.8% n   36 z-2.48 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo    -0.1% n   89 z-0.01 |  +23.3% n   36 z+1.00 | ciego no mirado
+
+[L compañeros (Kalshi)]
+   baja ≥20 pts, +2 min, pts de los compañeros → Más                    -0.3% n   44 z-0.01 |  +26.5% n   91 z+2.00 | ciego no mirado
+   baja ≥20 pts, +2 min, pts de los compañeros → Menos                  -8.0% n   40 z-0.52 |  -24.8% n   90 z-3.16 | ciego no mirado
+   baja ≥20 pts, +2 min, reb de los compañeros → Más                    +4.1% n   42 z+0.29 |  -17.0% n   71 z-1.48 | ciego no mirado
+   baja ≥20 pts, +2 min, reb de los compañeros → Menos                 -25.5% n   42 z-1.88 |   +3.6% n   70 z+0.35 | ciego no mirado
+   baja ≥20 pts, +2 min, ast de los compañeros → Más                   -10.1% n   24 z-0.58 |  +12.0% n   44 z+0.95 | ciego no mirado
+   baja ≥20 pts, +2 min, ast de los compañeros → Menos                 -18.6% n   23 z-1.11 |  -24.0% n   44 z-2.52 | ciego no mirado
+   baja ≥20 pts, +2 min, tpm de los compañeros → Más                    +1.1% n   24 z+0.04 |  +26.5% n   34 z+1.48 | ciego no mirado
+   baja ≥20 pts, +2 min, tpm de los compañeros → Menos                 -26.6% n   23 z-1.20 |  -35.9% n   33 z-2.51 | ciego no mirado
+   baja ≥20 pts, +10 min, pts de los compañeros → Más                   -0.5% n   49 z-0.03 |   +5.6% n   92 z+0.61 | ciego no mirado
+   baja ≥20 pts, +10 min, pts de los compañeros → Menos                -18.8% n   48 z-1.24 |  -16.0% n   92 z-1.92 | ciego no mirado
+   baja ≥20 pts, +10 min, reb de los compañeros → Más                   +7.2% n   44 z+0.51 |  -17.6% n   73 z-1.71 | ciego no mirado
+   baja ≥20 pts, +10 min, reb de los compañeros → Menos                -31.8% n   44 z-2.44 |   +2.7% n   72 z+0.27 | ciego no mirado
+   baja ≥20 pts, +10 min, ast de los compañeros → Más                  -22.6% n   24 z-1.19 |   +0.6% n   44 z+0.04 | ciego no mirado
+   baja ≥20 pts, +10 min, ast de los compañeros → Menos                 +2.3% n   24 z+0.12 |  -15.0% n   44 z-1.19 | ciego no mirado
+   baja ≥20 pts, +10 min, tpm de los compañeros → Más                   -2.6% n   27 z-0.11 |  +36.5% n   33 z+1.64 | ciego no mirado
+   baja ≥20 pts, +10 min, tpm de los compañeros → Menos                -18.8% n   25 z-0.93 |  -32.7% n   33 z-2.29 | ciego no mirado
+   alta ≥20 pts, +2 min, pts de los compañeros → Más                   -17.6% n   93 z-1.84 |   -1.7% n  144 z-0.23 | ciego no mirado
+   alta ≥20 pts, +2 min, pts de los compañeros → Menos                  -7.6% n   89 z-0.75 |   -8.9% n  143 z-1.27 | ciego no mirado
+   alta ≥20 pts, +2 min, reb de los compañeros → Más                    +1.0% n   81 z+0.09 |   -2.5% n  112 z-0.29 | ciego no mirado
+   alta ≥20 pts, +2 min, reb de los compañeros → Menos                 -22.5% n   78 z-2.20 |   -5.4% n  112 z-0.69 | ciego no mirado
+   alta ≥20 pts, +2 min, ast de los compañeros → Más                    -8.6% n   50 z-0.61 |  -14.3% n   79 z-1.32 | ciego no mirado
+   alta ≥20 pts, +2 min, ast de los compañeros → Menos                 -12.7% n   49 z-0.89 |   -2.0% n   79 z-0.20 | ciego no mirado
+   alta ≥20 pts, +2 min, tpm de los compañeros → Más                   -18.2% n   54 z-1.48 |   +4.6% n   32 z+0.22 | ciego no mirado
+   alta ≥20 pts, +2 min, tpm de los compañeros → Menos                 -11.1% n   53 z-0.99 |  -24.9% n   31 z-1.32 | ciego no mirado
+   alta ≥20 pts, +10 min, pts de los compañeros → Más                   -4.4% n   95 z-0.30 |   -4.8% n  147 z-0.67 | ciego no mirado
+   alta ≥20 pts, +10 min, pts de los compañeros → Menos                 -7.5% n   91 z-0.72 |   -4.9% n  146 z-0.68 | ciego no mirado
+   alta ≥20 pts, +10 min, reb de los compañeros → Más                  +13.3% n   85 z+0.82 |   -1.8% n  114 z-0.21 | ciego no mirado
+   alta ≥20 pts, +10 min, reb de los compañeros → Menos                -17.6% n   80 z-1.67 |   -7.3% n  114 z-0.92 | ciego no mirado
+   alta ≥20 pts, +10 min, ast de los compañeros → Más                   -3.3% n   57 z-0.23 |  -12.2% n   81 z-1.15 | ciego no mirado
+   alta ≥20 pts, +10 min, ast de los compañeros → Menos                 -8.2% n   56 z-0.59 |   -1.2% n   81 z-0.13 | ciego no mirado
+   alta ≥20 pts, +10 min, tpm de los compañeros → Más                  -17.0% n   57 z-1.41 |   +3.4% n   32 z+0.17 | ciego no mirado
+   alta ≥20 pts, +10 min, tpm de los compañeros → Menos                 -4.9% n   57 z-0.42 |  -23.1% n   31 z-1.30 | ciego no mirado
+
+[L compañeros (Polymarket)]
+   baja ≥20 pts, +2 min, pts de los compañeros → Más                   -24.3% n   27 z-1.35 |   +3.6% n   61 z+0.31 | ciego no mirado
+   baja ≥20 pts, +2 min, pts de los compañeros → Menos                  +nan% n    8 z+0.00 |  -27.0% n   22 z-1.28 | ciego no mirado
+   baja ≥20 pts, +2 min, reb de los compañeros → Más                    +nan% n   19 z+0.00 |  -38.0% n   20 z-1.88 | ciego no mirado
+   baja ≥20 pts, +2 min, reb de los compañeros → Menos                  +nan% n    4 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   baja ≥20 pts, +2 min, ast de los compañeros → Más                    +nan% n   19 z+0.00 |  -33.7% n   29 z-2.05 | ciego no mirado
+   baja ≥20 pts, +2 min, ast de los compañeros → Menos                  +nan% n    7 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+   baja ≥20 pts, +2 min, tpm de los compañeros → Más                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, +2 min, tpm de los compañeros → Menos                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, +10 min, pts de los compañeros → Más                  -20.2% n   27 z-1.13 |  -10.1% n   47 z-0.93 | ciego no mirado
+   baja ≥20 pts, +10 min, pts de los compañeros → Menos                 +nan% n    8 z+0.00 |  -21.2% n   24 z-1.13 | ciego no mirado
+   baja ≥20 pts, +10 min, reb de los compañeros → Más                   +nan% n   14 z+0.00 |   +0.2% n   21 z+0.01 | ciego no mirado
+   baja ≥20 pts, +10 min, reb de los compañeros → Menos                 +nan% n    2 z+0.00 |   +nan% n   11 z+0.00 | ciego no mirado
+   baja ≥20 pts, +10 min, ast de los compañeros → Más                   +nan% n   13 z+0.00 |   -0.5% n   22 z-0.03 | ciego no mirado
+   baja ≥20 pts, +10 min, ast de los compañeros → Menos                 +nan% n    3 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   baja ≥20 pts, +10 min, tpm de los compañeros → Más                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   baja ≥20 pts, +10 min, tpm de los compañeros → Menos                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, pts de los compañeros → Más                    +nan% n    8 z+0.00 |  -23.8% n   24 z-1.24 | ciego no mirado
+   alta ≥20 pts, +2 min, pts de los compañeros → Menos                  +nan% n    5 z+0.00 |   +nan% n   15 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, reb de los compañeros → Más                    +nan% n    6 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, reb de los compañeros → Menos                  +nan% n    6 z+0.00 |   +nan% n    5 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, ast de los compañeros → Más                    +nan% n    6 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, ast de los compañeros → Menos                  +nan% n    2 z+0.00 |   +nan% n    8 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, tpm de los compañeros → Más                    +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, +2 min, tpm de los compañeros → Menos                  +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, pts de los compañeros → Más                   +nan% n   12 z+0.00 |   -4.8% n   26 z-0.23 | ciego no mirado
+   alta ≥20 pts, +10 min, pts de los compañeros → Menos                 +nan% n    4 z+0.00 |   +nan% n   12 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, reb de los compañeros → Más                   +nan% n    7 z+0.00 |   +nan% n   16 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, reb de los compañeros → Menos                 +nan% n    6 z+0.00 |   +nan% n    6 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, ast de los compañeros → Más                   +nan% n    2 z+0.00 |   +nan% n   15 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, ast de los compañeros → Menos                 +nan% n    3 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, tpm de los compañeros → Más                   +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   alta ≥20 pts, +10 min, tpm de los compañeros → Menos                 +nan% n    0 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+
+[L total (Kalshi)]
+   baja ≥20 pts, +2 min → Más                                          -22.9% n   73 z-2.10 |  +15.1% n   28 z+0.85 | ciego no mirado
+   baja ≥20 pts, +2 min → Menos                                        +11.5% n   73 z+1.05 |  -25.1% n   28 z-1.40 | ciego no mirado
+   baja ≥20 pts, +10 min → Más                                         -22.8% n   74 z-2.07 |  +16.3% n   28 z+0.90 | ciego no mirado
+   baja ≥20 pts, +10 min → Menos                                       +12.7% n   74 z+1.16 |  -25.2% n   28 z-1.41 | ciego no mirado
+   alta ≥20 pts, +2 min → Más                                          -15.7% n   97 z-1.62 |   +0.4% n   44 z+0.03 | ciego no mirado
+   alta ≥20 pts, +2 min → Menos                                         +6.4% n   97 z+0.66 |   -7.6% n   44 z-0.51 | ciego no mirado
+   alta ≥20 pts, +10 min → Más                                         -16.5% n   97 z-1.72 |   +0.3% n   44 z+0.02 | ciego no mirado
+   alta ≥20 pts, +10 min → Menos                                        +6.6% n   97 z+0.68 |   -9.4% n   44 z-0.65 | ciego no mirado
+
+[L total (Polymarket)]
+   baja ≥20 pts, +2 min → Más                                           +0.1% n  135 z+0.01 |   +3.1% n   70 z+0.27 | ciego no mirado
+   baja ≥20 pts, +2 min → Menos                                         -4.6% n  138 z-0.58 |   -8.8% n   70 z-0.77 | ciego no mirado
+   baja ≥20 pts, +10 min → Más                                          -1.4% n  128 z-0.16 |   +1.8% n   72 z+0.15 | ciego no mirado
+   baja ≥20 pts, +10 min → Menos                                        -7.3% n  120 z-0.86 |  -11.5% n   70 z-1.02 | ciego no mirado
+   alta ≥20 pts, +2 min → Más                                          -24.5% n  103 z-2.67 |  -10.4% n   40 z-0.69 | ciego no mirado
+   alta ≥20 pts, +2 min → Menos                                         +8.1% n  100 z+0.86 |   +7.7% n   41 z+0.51 | ciego no mirado
+   alta ≥20 pts, +10 min → Más                                         -17.8% n   94 z-1.83 |  -14.7% n   40 z-0.97 | ciego no mirado
+   alta ≥20 pts, +10 min → Menos                                        +9.0% n  102 z+0.95 |   +6.9% n   43 z+0.47 | ciego no mirado
+
+[L hándicap (Kalshi)]
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo         -15.2% n   73 z-1.37 |  -37.9% n   28 z-2.17 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → en contra                     +3.8% n   73 z+0.34 |  +27.3% n   28 z+1.61 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo        -13.3% n   74 z-1.21 |  -37.6% n   28 z-2.15 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → en contra                    +1.5% n   74 z+0.14 |  +27.4% n   28 z+1.61 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo    -13.0% n   78 z-1.21 |  -44.5% n   24 z-2.46 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → en contra                +1.6% n   78 z+0.15 |  +32.1% n   24 z+1.81 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo   -12.4% n   78 z-1.15 |  -44.3% n   24 z-2.44 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → en contra               +0.7% n   78 z+0.07 |  +32.6% n   24 z+1.82 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          +5.3% n   97 z+0.55 |  +22.3% n   44 z+1.58 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → en contra                    -15.9% n   97 z-1.65 |  -29.1% n   44 z-2.03 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         +4.5% n   97 z+0.46 |  +21.3% n   44 z+1.52 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → en contra                   -14.0% n   97 z-1.45 |  -28.5% n   44 z-1.97 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo     +7.7% n   93 z+0.78 |  +16.1% n   43 z+1.11 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → en contra               -18.2% n   93 z-1.85 |  -23.8% n   43 z-1.63 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo    +7.7% n   94 z+0.78 |  +15.1% n   43 z+1.05 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → en contra              -16.9% n   94 z-1.72 |  -23.1% n   43 z-1.57 | ciego no mirado
+
+[L hándicap (Polymarket)]
+   baja ≥20 pts, cualquier hora, +2 min → a favor de su equipo          -9.8% n  149 z-1.22 |   -9.7% n   72 z-0.82 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +2 min → en contra                     -5.8% n  157 z-0.79 |   -4.3% n   75 z-0.40 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → a favor de su equipo         -7.2% n  140 z-0.88 |  -10.0% n   72 z-0.88 | ciego no mirado
+   baja ≥20 pts, cualquier hora, +10 min → en contra                    -6.6% n  147 z-0.89 |   -7.4% n   72 z-0.67 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → a favor de su equipo    -16.8% n   61 z-1.34 |  -44.9% n   24 z-2.51 | ciego no mirado
+   baja ≥20 pts, última hora y media, +2 min → en contra                -5.9% n   63 z-0.50 |  +29.7% n   24 z+1.70 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → a favor de su equipo    -9.0% n   63 z-0.72 |  -33.7% n   23 z-1.74 | ciego no mirado
+   baja ≥20 pts, última hora y media, +10 min → en contra               -0.7% n   63 z-0.06 |  +23.8% n   24 z+1.30 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → a favor de su equipo          +9.6% n  113 z+1.10 |  +11.7% n   43 z+0.84 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +2 min → en contra                    -15.5% n  110 z-1.68 |  -20.0% n   44 z-1.36 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → a favor de su equipo         +5.0% n  105 z+0.55 |   +9.5% n   44 z+0.68 | ciego no mirado
+   alta ≥20 pts, cualquier hora, +10 min → en contra                   -12.7% n  114 z-1.42 |  -18.6% n   43 z-1.25 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → a favor de su equipo    +14.9% n   83 z+1.48 |   +3.0% n   36 z+0.19 | ciego no mirado
+   alta ≥20 pts, última hora y media, +2 min → en contra               -18.9% n   83 z-1.80 |  -12.7% n   36 z-0.77 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → a favor de su equipo   +11.2% n   82 z+1.10 |   +3.0% n   36 z+0.19 | ciego no mirado
+   alta ≥20 pts, última hora y media, +10 min → en contra              -20.0% n   86 z-1.96 |  -10.8% n   35 z-0.64 | ciego no mirado
+
+[L ir con la noticia (≥20 pts, última hora y media)]
+   ganador, Kalshi, +2 min                                              +2.6% n  163 z+0.33 |  +26.8% n   66 z+1.65 | ciego no mirado
+   ganador, Kalshi, +10 min                                             +1.3% n  164 z+0.17 |  +26.2% n   66 z+1.64 | ciego no mirado
+   ganador, Polymarket, +2 min                                          +6.3% n  153 z+0.78 |  +15.0% n   59 z+0.96 | ciego no mirado
+   ganador, Polymarket, +10 min                                         +5.9% n  153 z+0.74 |  +15.4% n   59 z+0.97 | ciego no mirado
+   hándicap, Kalshi, +2 min                                             +2.0% n  163 z+0.27 |  +21.0% n   66 z+1.84 | ciego no mirado
+   hándicap, Kalshi, +10 min                                            +1.7% n  164 z+0.23 |  +20.6% n   66 z+1.81 | ciego no mirado
+   hándicap, Polymarket, +2 min                                         +3.4% n  139 z+0.43 |  +12.4% n   59 z+1.05 | ciego no mirado
+   hándicap, Polymarket, +10 min                                        +4.0% n  139 z+0.52 |  +10.0% n   59 z+0.83 | ciego no mirado
+
+=== L · noticia de lesión (parte oficial): 9 familias, 184 variantes (116 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~2.9) · aprueban 0 (azar ~0.15 sin corregir)
