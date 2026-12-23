@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.albania-kategoria-superiore-ls1836803",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-23T14:09:20.816Z",
+ "inicio": "2026-12-23T14:09:20.816Z",
+ "partido": "Partizani – AF Elbasani",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 80)",
+ "cuota": 1.67,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.albania-kategoria-superiore",
+  "evento": "ls1836803",
+  "dia": "2026-12-23",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
