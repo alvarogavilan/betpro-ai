@@ -2044,6 +2044,8 @@
   "ciudad": "Bursa",
   "pais": "TUR",
   "capacidad": 7500,
+  "intentos": 1,
+  "v": 4,
   "lat": 40.2271,
   "lon": 28.9721,
   "fuente": "smarkets",
@@ -2054,6 +2056,8 @@
   "ciudad": "Warsaw",
   "pais": "POL",
   "capacidad": null,
+  "intentos": 1,
+  "v": 4,
   "lat": 52.2225,
   "lon": 21.0422,
   "fuente": "smarkets",
@@ -2076,6 +2080,8 @@
   "ciudad": "Ostrów Wielkopolski",
   "pais": "POL",
   "capacidad": 1200,
+  "intentos": 1,
+  "v": 4,
   "lat": 51.6508,
   "lon": 17.8276,
   "fuente": "smarkets",
@@ -2086,6 +2092,8 @@
   "ciudad": "Porto",
   "pais": "PRT",
   "capacidad": 2200,
+  "intentos": 1,
+  "v": 4,
   "lat": 41.1628,
   "lon": -8.5819,
   "fuente": "smarkets",
@@ -5557,7 +5565,7 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -5566,7 +5574,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -5612,7 +5620,7 @@
   "ciudad": "Scotland",
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -5801,7 +5809,7 @@
   "ciudad": null,
   "pais": "GB-ENG",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -6017,5 +6025,47 @@
   "lon": -1.3678,
   "fuente": "wiki-equipo:Kinsley Greyhound Stadium",
   "cubierta": false
+ },
+ "equipo|FAR Rabat|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.0132,
+  "lon": -6.8326,
+  "fuente": "ciudad-equipo:Rabat",
+  "cubierta": false
+ },
+ "Stadio Partenio|Italy|ITA": {
+  "nombre": "Stadio Partenio",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 26308,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9269,
+  "lon": 14.7925,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|KB Trepca|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|KB Bashkimi|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
  }
 }
