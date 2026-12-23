@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-sco.2-401878500",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-23T20:14:18.105Z",
+ "inicio": "2026-12-23T20:14:18.105Z",
+ "partido": "Ayr United – Greenock Morton",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.2",
+  "evento": "401878500",
+  "dia": "2026-12-23",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
