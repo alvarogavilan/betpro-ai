@@ -4909,5 +4909,38 @@
   "lon": -77.7536,
   "fuente": "wikipedia:Scottsville, New York",
   "cubierta": false
+ },
+ "equipo|Maghreb de Fès|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Vauxhall Road|England|GB-ENG": {
+  "nombre": "Vauxhall Road",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 3152,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.7539,
+  "lon": -0.4444,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Harlow||": {
+  "nombre": "Harlow",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.779,
+  "lon": 0.128,
+  "fuente": "wikipedia:Harlow",
+  "cubierta": false
  }
 }
