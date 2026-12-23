@@ -1335,6 +1335,41 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "razon": "Estudio futbol_tiempo (22/12): con lluvia ≥5 mm observada el Menos 2,5 sale 5 puntos por debajo del precio justo (z −3,3); Más 2,5 a cierre Bet365 +7,1 % a ciegas (582 partidos) pero pierde en ENTRENO y usa lluvia observada. Aquí se prueba con la PREVISIÓN y precio real."
+  },
+  {
+   "id": "RU-TEMPLADO-FRIO-MENOS",
+   "registrada": "2026-12-23T08:00:00Z",
+   "deportes": [
+    "rugby_union_match"
+   ],
+   "aire_libre": true,
+   "si": {
+    "todas": [
+     [
+      "temp_c",
+      "<=",
+      12
+     ]
+    ]
+   },
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Estudio deportes_menores (22/12): en Smarkets, 9-22/12, el «Más» de los totales de rugby union perdió −21 % (63 partidos, z −2,3) y el «Menos» solo −4 % con un margen del ~11 %. Idea estructural: el público compra puntos y en invierno el campo está blando. Dos semanas no prueban nada: aquí se mide a precio real."
+  },
+  {
+   "id": "RL-NRL-INICIO-MENOS",
+   "registrada": "2026-12-23T08:00:00Z",
+   "deportes": [
+    "rugby_league_match"
+   ],
+   "aire_libre": false,
+   "si": {},
+   "liga": "nrl",
+   "desde": "2027-03-01T00:00:00Z",
+   "hasta": "2027-04-01T00:00:00Z",
+   "mercado": "total_principal",
+   "lado": "menos",
+   "razon": "Estudio deportes_menores (22/12): NRL, primeras 4 semanas, Menos a −1 min en Betfair: +18,7 % (2021-22), +22,4 % (2023-24) y ciego +7,1 % (2025-26, z 0,57: NO aprueba). Positivo los seis años (174 partidos). Razón: la línea de marzo arrastra el ritmo de anotación del final de la temporada anterior. Solo si Smarkets ofrece la NRL."
   }
  ]
 }
