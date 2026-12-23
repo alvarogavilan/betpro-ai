@@ -1090,3 +1090,16 @@ Simulación de 20.000 años con ventaja incierta en cada pieza (salida en salida
 | Más NCAAB femenino, hockey y NRL/AFL, si aprueban | +117 | 854 € | 13.900 € | 80 % |
 
 El pago anticipado está pendiente de examen y las otras tres pistas no han aprobado: sus ventajas entran encogidas.
+
+## Directo «Más de 2,5 en la 1.ª parte» a precios reales (23/12/2026, scripts/comite/directo_precio_real/p1t.py)
+Los 1.270 €/mes de la app (100 € fijos, ago-2025 a nov-2026) salían de liquidar todos los avisos a la **cuota mínima**, no a un precio observado. Con compras reales de Polymarket en ese estado (2 goles, min 22-26, último gol hace ≥5 min):
+
+| Apuesta | n | Cuota media | Acierto | ROI |
+|---|---|---|---|---|
+| Más, a cualquier precio | 234 | 1,73 | 55,1 % | −6,6 % (z −1,1) |
+| Más, solo si paga ≥ 1,95 | 91 | 2,24 | 45,1 % | −2,8 % |
+| Más, solo si paga ≥ 2,05 | 60 | 2,38 | 45,0 % | +2,9 % (z 0,2) |
+| Más, solo si paga ≥ 2,15 | 42 | 2,51 | 45,2 % | +8,6 % (z 0,5) |
+| Menos (lado contrario) | 256 | 2,21 | 45,3 % | −10,6 % (z −1,7) |
+
+Smarkets en nuestros avisos: Más +1,0 % (n 41), Menos −13,9 % (n 36). El mercado paga lo justo o menos en los dos lados. La cuota de entrada se alcanzó en 8 de 42 avisos. La app ya no suma el directo en sus previsiones.
