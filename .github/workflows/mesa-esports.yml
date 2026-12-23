@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: mesa-esports-${{ inputs.etapas }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   datos:
     runs-on: ubuntu-latest

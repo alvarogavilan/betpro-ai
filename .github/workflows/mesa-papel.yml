@@ -1,15 +1,13 @@
 name: Tenis de mesa — papel «mano caliente» (sin dinero ni Telegram)
-# Cada lunes evalúa en papel la regla congelada de scripts/comite/mesa_esports/papel_mesa.py con el registro de Smarkets
+# Solo a mano (la política del repo no admite programaciones nuevas). Evalúa en papel la regla congelada de scripts/comite/mesa_esports/papel_mesa.py con el registro de Smarkets
 # (rama mercados-registro, solo lectura) y guarda el resultado en la rama mesa-esports-datos.
 on:
-  schedule:
-    - cron: '23 7 * * 1'
   workflow_dispatch: {}
 permissions:
   contents: write
 concurrency:
   group: mesa-papel
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   papel:
     runs-on: ubuntu-latest

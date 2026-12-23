@@ -23,7 +23,8 @@ incoherencias entre mercados del mismo partido, LAN/online, parche, suplente, se
 | Esports: mismo día, tras cada mapa, coherencia, LAN (Polymarket) | 514 / 291 | 5 (7,3) | 0 |
 | LoL: lado y parche (Polymarket) | 33 / 33 | 1 (0,8) | 0 |
 | Dota 2: oro, lado/pick, suplente, servidor, parche; parches CS2 (Polymarket) | 102 / 80 | 0 (2,0) | 0 |
-| **Total** | **872** | | **0** |
+| Réplica mano caliente (Kalshi) | 1 principal + 4 informativas | prueba única a ciegas | 0 |
+| **Total** | **872 + réplica** | | **0** |
 
 El «azar» supone margen cero; con el margen real se esperan menos.
 
@@ -42,9 +43,15 @@ El «azar» supone margen cero; con el margen real se esperan menos.
   (n 2.020 / 1.054 / 749; z ponderado 6,0 / 3,4 / 3,6).
 - Pero el margen de Smarkets es del 10 %, y se come casi toda la ganancia: la regla no aprueba a ciegas (+0,7 %).
 - En Setka con precio de Polymarket la réplica no gana (−1,9 % n 484 antes del ciego; −4,2 % n 643 en el ciego).
-- Réplica en Kalshi (TT Elite Series, regla ya congelada, anotada en `protocolo.py` antes de descargar): en curso.
+- **Réplica en Kalshi, la prueba decisiva** (`mesa_kalshi.py`; TT Elite Series, 11.043 partidos del 26/8 al 6/10, operaciones reales; regla congelada con
+  Smarkets y prueba única anotada en `protocolo.py` antes de descargar): el efecto se repite (el caliente gana el 54,0 %, n 7.013, z 6,7), pero la
+  regla deja **+0,9 % (n 1.091, z 0,36): no aprueba**. Mitades: −0,4 % y +2,2 %. Kalshi ya cobra casi todo el efecto: el caliente paga 0,545 y gana
+  0,556 antes de comisión. Comprando antes (primera operación desde 30 min antes) sale +4,1 % (n 1.155, z 1,64): prueba secundaria, solo pista.
+  TT Star Series: 4 apuestas, sin muestra.
+- Conclusión: el efecto existe, pero no se ha visto un precio que lo pague con claridad. Lo normal es que en papel acabe cerca de cero.
 
-**Regla exacta en papel (sin dinero ni Telegram), congelada:** `papel_mesa.py` y workflow `mesa-papel.yml` (lunes). Ganador del partido, a favor del
+**Regla exacta en papel (sin dinero ni Telegram), congelada:** `papel_mesa.py` y workflow `mesa-papel.yml`, que se lanza
+a mano (la política del repo no admite programaciones nuevas); el registro de Smarkets guarda los datos solo, así que basta lanzarlo en febrero. Ganador del partido, a favor del
 jugador que jugó hace ≤ 65 min si el rival lleva ≥ 20 min más parado o debuta ese día, solo si la cuota da valor > 4 % según el modelo congelado
 (logit = 1,249·precio + 0,387 si ≤ 35 min, + 0,173 si 36-65 min, + 0,532 si el rival debuta). Cuentan solo partidos desde el 23/12/2026. Examen
 único con las primeras 3.000 apuestas (~65 al día, unos 1.900 al mes; hacia mediados de febrero): pasa con ROI > 0 y z > 1,65.
@@ -75,12 +82,12 @@ habría valido como examen limpio.
 - Esports con operaciones de Kalshi: hay muchas (CS2, LoL, Valorant, Dota 2), pero no se han descargado; todo lo de esports usa Polymarket.
 
 Fuentes: Polymarket, Kalshi, registro propio de Smarkets, OpenDota, Leaguepedia vía gptilt/lol-esports-matches (CC BY-SA), noticias de Steam.
-Reproducir: `carga_ops.py` → `esports_base.py` → `esports_series.py`, `esports_lol.py`, `esports_dota.py`; `mesa_setka.py`, `mesa_smarkets.py`, `mesa_wtt.py`.
+Reproducir: `carga_ops.py` → `esports_base.py` → `esports_series.py`, `esports_lol.py`, `esports_dota.py`; `mesa_setka.py`, `mesa_smarkets.py`, `mesa_wtt.py`, `mesa_kalshi.py`.
 
 ## Filas propuestas para la app (`merc-data`)
 ```json
 [
-["Tenis de mesa", "Mano caliente: jugó hace ≤65 min y el rival lleva ≥20 min más parado o debuta → ganador del partido (TT Elite Series, Czech Liga Pro)", "vigila", "6.139 partidos con cuota real de Smarkets (9-22/12), 92 variantes; efecto visto también en Setka Cup sin precio", "El efecto es real (gana ~56 %, el precio dice ~50,5 %), pero con el margen del 10 % queda en +0,7 % a ciegas (n 157): no aprobada. Papel automático desde el 23/12, examen a las 3.000 apuestas. Riesgo de amaños y límites de las casas"],
+["Tenis de mesa", "Mano caliente: jugó hace ≤65 min y el rival lleva ≥20 min más parado o debuta → ganador del partido (TT Elite Series, Czech Liga Pro)", "vigila", "6.139 partidos con cuota de Smarkets (9-22/12) y 11.043 con operaciones de Kalshi (26/8-6/10)", "El efecto es real, pero el precio se lo come: +0,7 % a ciegas en Smarkets (n 157) y +0,9 % en Kalshi (n 1.091, z 0,36). No aprobada. En papel desde el 23/12, examen a las 3.000 apuestas. Riesgo de amaños y límites de las casas"],
 ["Tenis de mesa", "Cansancio, repetidos, racha, hora y favorito que cae en directo (Setka Cup, WTT, TT Elite, Czech Liga Pro)", "no", "131 variantes en Polymarket y las de Smarkets (23/12)", "0 aprueban; en Setka y WTT casi no hay operaciones: solo 7 de 131 variantes tienen muestra"],
 ["Esports", "Directo tras cada mapa, varios partidos el mismo día, incoherencia entre mercados y LAN/online (CS2, LoL, Dota 2, Valorant…)", "no", "514 variantes con operaciones reales de Polymarket (23/12)", "0 aprueban; una «aprobada» comparaba precios de horas distintas y se corrigió"],
 ["Esports", "LoL lado azul y parche nuevo; Dota 2 ventaja de oro, lado, primer pick, suplente, servidor y parche; parches de CS2", "no", "135 variantes con operaciones reales de Polymarket (23/12)", "0 aprueban; el oro de Dota 2 parecía dar +14 a +31 %, pero era un error de hora de unos 15 min"],
