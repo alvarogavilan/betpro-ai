@@ -1,0 +1,191 @@
+partidos 24841 con línea 24731 cortes 2017-02-24 2022-02-06
+
+[C1 Final de temporada: incentivos]
+   los dos eliminados → Más                                             +0.4% n  176 z+0.06 |   -1.0% n   55 z-0.08 | ciego no mirado
+   los dos eliminados → Menos                                           -9.3% n  176 z-1.31 |   -7.9% n   55 z-0.62 | ciego no mirado
+   uno eliminado → Más                                                  -5.4% n  855 z-1.66 |   -2.2% n  336 z-0.43 | ciego no mirado
+   uno eliminado → Menos                                                -3.6% n  855 z-1.11 |   -6.8% n  336 z-1.31 | ciego no mirado
+   los dos con puesto cerrado o eliminados → Más                        -0.4% n  211 z-0.06 |   +0.7% n   73 z+0.07 | ciego no mirado
+   los dos con puesto cerrado o eliminados → Menos                      -8.5% n  211 z-1.31 |   -9.7% n   73 z-0.87 | ciego no mirado
+   los dos luchan por el corte → Más                                   -19.9% n   43 z-1.40 |   +nan% n   15 z+0.00 | ciego no mirado
+   los dos luchan por el corte → Menos                                 +11.2% n   43 z+0.79 |   +nan% n   15 z+0.00 | ciego no mirado
+   alguno lucha por el corte (≤12 por jugar) → Más                      -5.8% n  367 z-1.17 |   -5.9% n  196 z-0.87 | ciego no mirado
+   alguno lucha por el corte (≤12 por jugar) → Menos                    -3.2% n  367 z-0.64 |   -3.0% n  196 z-0.44 | ciego no mirado
+   eliminado → a favor                                                  -5.5% n  855 z-1.69 |  -12.4% n  336 z-2.41 | ciego no mirado
+   eliminado → en contra                                                -3.5% n  855 z-1.07 |   +3.5% n  336 z+0.68 | ciego no mirado
+   lucha por el corte contra uno que no → a favor                       -1.2% n  324 z-0.23 |  +10.2% n  181 z+1.46 | ciego no mirado
+   lucha por el corte contra uno que no → en contra                     -7.7% n  324 z-1.46 |  -19.3% n  181 z-2.75 | ciego no mirado
+   lucha contra eliminado → a favor                                     +3.5% n  108 z+0.39 |  +11.7% n   53 z+0.89 | ciego no mirado
+   lucha contra eliminado → en contra                                  -12.4% n  108 z-1.36 |  -20.8% n   53 z-1.59 | ciego no mirado
+   puesto cerrado (≤10 por jugar) → a favor                             +6.5% n  105 z+0.71 |  -30.8% n   47 z-2.33 | ciego no mirado
+   puesto cerrado (≤10 por jugar) → en contra                          -15.3% n  105 z-1.67 |  +22.1% n   47 z+1.67 | ciego no mirado
+   eliminado y entre los 8 peores (tanking) → a favor                   -8.6% n  676 z-2.35 |  -16.3% n  219 z-2.55 | ciego no mirado
+   eliminado y entre los 8 peores (tanking) → en contra                 -0.4% n  676 z-0.10 |   +7.3% n  219 z+1.14 | ciego no mirado
+   último partido de la temporada regular → Más                         +0.7% n  131 z+0.08 |  +18.0% n   55 z+1.43 | ciego no mirado
+   último partido de la temporada regular → Menos                       -9.5% n  131 z-1.15 |  -27.1% n   55 z-2.15 | ciego no mirado
+   eliminado en casa → a favor                                         -10.3% n  425 z-2.25 |  -21.1% n  178 z-3.00 | ciego no mirado
+   eliminado en casa → en contra                                        +1.4% n  425 z+0.30 |  +12.1% n  178 z+1.72 | ciego no mirado
+   eliminado fuera → a favor                                            -0.7% n  430 z-0.15 |   -2.6% n  158 z-0.35 | ciego no mirado
+   eliminado fuera → en contra                                          -8.2% n  430 z-1.81 |   -6.2% n  158 z-0.83 | ciego no mirado
+
+[C2 Eliminatorias por nº de partido]
+   partido 1 → Más                                                      +0.6% n  133 z+0.08 |  -12.1% n   75 z-1.10 | ciego no mirado
+   partido 1 → Menos                                                    -9.4% n  133 z-1.15 |   +3.2% n   75 z+0.29 | ciego no mirado
+   partido 2 → Más                                                      -8.0% n  135 z-0.98 |   +5.7% n   75 z+0.52 | ciego no mirado
+   partido 2 → Menos                                                    -0.9% n  135 z-0.12 |  -14.7% n   75 z-1.34 | ciego no mirado
+   partido 5 → Más                                                      -7.8% n  112 z-0.88 |   -7.6% n   59 z-0.62 | ciego no mirado
+   partido 5 → Menos                                                    -1.0% n  112 z-0.11 |   -1.1% n   59 z-0.09 | ciego no mirado
+   partido 6 → Más                                                     -21.7% n   78 z-2.03 |   -4.5% n   36 z-0.28 | ciego no mirado
+   partido 6 → Menos                                                   +12.6% n   78 z+1.18 |   -4.5% n   36 z-0.28 | ciego no mirado
+   partido 7 → Más                                                     -21.0% n   29 z-1.18 |   +nan% n   16 z+0.00 | ciego no mirado
+   partido 7 → Menos                                                   +11.9% n   29 z+0.67 |   +nan% n   16 z+0.00 | ciego no mirado
+   partido 5-7 → Más                                                   -14.5% n  219 z-2.27 |   -9.6% n  111 z-1.07 | ciego no mirado
+   partido 5-7 → Menos                                                  +5.6% n  219 z+0.87 |   +0.7% n  111 z+0.08 | ciego no mirado
+   hay equipo al borde de la eliminación → Más                         -20.3% n  205 z-3.10 |   +2.8% n  105 z+0.30 | ciego no mirado
+   hay equipo al borde de la eliminación → Menos                       +11.4% n  205 z+1.74 |  -11.8% n  105 z-1.27 | ciego no mirado
+   al borde de la eliminación (solo él) → a favor                       -9.8% n  176 z-1.39 |  -12.0% n   89 z-1.19 | ciego no mirado
+   al borde de la eliminación (solo él) → en contra                     +1.0% n  176 z+0.15 |   +3.1% n   89 z+0.31 | ciego no mirado
+   partido 7: local → a favor                                          +18.5% n   29 z+1.06 |   +nan% n   16 z+0.00 | ciego no mirado
+   partido 7: local → en contra                                        -27.6% n   29 z-1.58 |   +nan% n   16 z+0.00 | ciego no mirado
+   pierde 0-2 y vuelve a casa → a favor                                 -8.4% n   69 z-0.75 |   -9.6% n   38 z-0.61 | ciego no mirado
+   pierde 0-2 y vuelve a casa → en contra                               -0.1% n   69 z-0.01 |   +0.5% n   38 z+0.03 | ciego no mirado
+
+[C3 Total frente a lo anotado en la serie]
+   línea ≥4 por encima de la media de la serie → Más                    -6.8% n  167 z-0.92 |   -3.5% n  107 z-0.38 | ciego no mirado
+   línea ≥4 por encima de la media de la serie → Menos                  -2.2% n  167 z-0.30 |   -5.3% n  107 z-0.58 | ciego no mirado
+   línea ≥4 por debajo de la media de la serie → Más                   -22.1% n  146 z-2.87 |   -9.2% n   81 z-0.87 | ciego no mirado
+   línea ≥4 por debajo de la media de la serie → Menos                 +13.2% n  146 z+1.71 |   +0.2% n   81 z+0.02 | ciego no mirado
+   línea ≥8 por encima de la media de la serie → Más                    -2.4% n   92 z-0.24 |   -3.1% n   71 z-0.27 | ciego no mirado
+   línea ≥8 por encima de la media de la serie → Menos                  -6.5% n   92 z-0.66 |   -5.8% n   71 z-0.51 | ciego no mirado
+   línea ≥8 por debajo de la media de la serie → Más                   -20.9% n   64 z-1.78 |   -6.9% n   41 z-0.46 | ciego no mirado
+   línea ≥8 por debajo de la media de la serie → Menos                 +11.9% n   64 z+1.02 |   -2.2% n   41 z-0.15 | ciego no mirado
+   línea ≥12 por encima de la media de la serie → Más                  -11.0% n   44 z-0.76 |  -11.6% n   40 z-0.77 | ciego no mirado
+   línea ≥12 por encima de la media de la serie → Menos                 +2.1% n   44 z+0.14 |   +2.7% n   40 z+0.18 | ciego no mirado
+   línea ≥12 por debajo de la media de la serie → Más                  -20.3% n   42 z-1.40 |  -14.1% n   20 z-0.65 | ciego no mirado
+   línea ≥12 por debajo de la media de la serie → Menos                +11.5% n   42 z+0.79 |   +5.0% n   20 z+0.23 | ciego no mirado
+   línea ≥5 por debajo de la del partido 1 → Más                        +1.9% n   90 z+0.19 |   -6.2% n   48 z-0.46 | ciego no mirado
+   línea ≥5 por debajo de la del partido 1 → Menos                     -10.8% n   90 z-1.08 |   -2.3% n   48 z-0.17 | ciego no mirado
+   línea ≥5 por encima de la del partido 1 → Más                       -19.1% n   39 z-1.27 |  +11.4% n   24 z+0.58 | ciego no mirado
+   línea ≥5 por encima de la del partido 1 → Menos                     +10.3% n   39 z+0.68 |  -20.5% n   24 z-1.04 | ciego no mirado
+
+[C4 Mismo rival en pocos días (liga regular)]
+   ≤3 días → Más                                                        -5.2% n  252 z-0.87 |   -9.1% n  201 z-1.38 | ciego no mirado
+   ≤3 días → Menos                                                      -3.6% n  252 z-0.61 |   +0.4% n  201 z+0.05 | ciego no mirado
+   ≤3 días, el que perdió → a favor                                     -0.7% n  252 z-0.11 |   +1.3% n  201 z+0.19 | ciego no mirado
+   ≤7 días → Más                                                        -4.1% n  631 z-1.10 |  -13.4% n  428 z-2.94 | ciego no mirado
+   ≤7 días → Menos                                                      -4.8% n  631 z-1.26 |   +4.5% n  428 z+0.99 | ciego no mirado
+   ≤7 días, el que perdió → a favor                                     -1.3% n  631 z-0.35 |   +0.5% n  428 z+0.10 | ciego no mirado
+
+[C5 Ciudades de ocio con noche libre]
+   visitante en LA/Miami con noche libre → a favor                      -0.6% n  811 z-0.18 |   -2.0% n  437 z-0.45 | ciego no mirado
+   visitante en LA/Miami con noche libre → en contra                    -8.4% n  811 z-2.51 |   -6.8% n  437 z-1.51 | ciego no mirado
+   visitante en LA/Miami con noche libre y partido ≤16 h → a favor      -6.0% n  125 z-0.71 |   +7.2% n   57 z+0.57 | ciego no mirado
+   visitante en LA/Miami con noche libre y partido ≤16 h → en contra    -3.0% n  125 z-0.35 |  -16.3% n   57 z-1.29 | ciego no mirado
+   visitante en LA/Miami, 2.ª parada seguida allí → a favor            -20.8% n   35 z-1.31 |  +15.4% n   53 z+1.22 | ciego no mirado
+   visitante en LA/Miami/NY con noche libre → a favor                   -0.7% n 1231 z-0.25 |   -1.8% n  728 z-0.52 | ciego no mirado
+   visitante en LA/Miami/NY con noche libre → en contra                 -8.3% n 1231 z-3.07 |   -7.1% n  728 z-2.02 | ciego no mirado
+   visitante en LA/Miami/NY con noche libre y partido ≤16 h → a favor   +3.3% n  196 z+0.49 |   +7.4% n  104 z+0.80 | ciego no mirado
+   visitante en LA/Miami/NY con noche libre y partido ≤16 h → en cont  -12.3% n  196 z-1.81 |  -16.4% n  104 z-1.77 | ciego no mirado
+   visitante en LA/Miami/NY, 2.ª parada seguida allí → a favor         -14.9% n   55 z-1.16 |   +6.4% n   79 z+0.61 | ciego no mirado
+   visitante en todas con noche libre → a favor                         -1.6% n 1735 z-0.69 |   -2.2% n 1028 z-0.73 | ciego no mirado
+   visitante en todas con noche libre → en contra                       -7.4% n 1735 z-3.25 |   -6.8% n 1028 z-2.30 | ciego no mirado
+   visitante en todas con noche libre y partido ≤16 h → a favor         +2.2% n  229 z+0.35 |   +6.2% n  125 z+0.73 | ciego no mirado
+   visitante en todas con noche libre y partido ≤16 h → en contra      -11.2% n  229 z-1.78 |  -15.2% n  125 z-1.79 | ciego no mirado
+   visitante en todas, 2.ª parada seguida allí → a favor               -13.0% n   56 z-1.02 |   +7.5% n   80 z+0.71 | ciego no mirado
+
+[C6 Fiestas]
+   1 de enero → Más                                                     -6.8% n   43 z-0.46 |  -17.6% n   29 z-1.00 | ciego no mirado
+   1 de enero → Menos                                                   -2.3% n   43 z-0.16 |   +8.8% n   29 z+0.50 | ciego no mirado
+   1 de enero: local → a favor                                          +2.1% n   43 z+0.14 |  -14.4% n   29 z-0.80 | ciego no mirado
+   1 de enero: local → en contra                                       -11.2% n   43 z-0.76 |   +5.3% n   29 z+0.30 | ciego no mirado
+   31 de diciembre → Más                                               -15.9% n   67 z-1.37 |  +10.3% n   39 z+0.68 | ciego no mirado
+   31 de diciembre → Menos                                              +6.9% n   67 z+0.60 |  -19.1% n   39 z-1.27 | ciego no mirado
+   31 de diciembre: local → a favor                                    -13.0% n   67 z-1.12 |  -11.9% n   39 z-0.77 | ciego no mirado
+   31 de diciembre: local → en contra                                   +4.1% n   67 z+0.35 |   +2.8% n   39 z+0.18 | ciego no mirado
+   Navidad → Más                                                       -28.2% n   40 z-1.96 |   -0.7% n   25 z-0.04 | ciego no mirado
+   Navidad → Menos                                                     +19.5% n   40 z+1.36 |   -8.4% n   25 z-0.43 | ciego no mirado
+   Navidad: local → a favor                                             -4.5% n   40 z-0.30 |  -16.0% n   25 z-0.83 | ciego no mirado
+   Navidad: local → en contra                                           -4.5% n   40 z-0.30 |   +6.9% n   25 z+0.36 | ciego no mirado
+   26 de diciembre → Más                                               -11.3% n   98 z-1.18 |   -4.5% n   42 z-0.30 | ciego no mirado
+   26 de diciembre → Menos                                              +2.3% n   98 z+0.24 |   -4.5% n   42 z-0.30 | ciego no mirado
+   26 de diciembre: local → a favor                                     +5.2% n   98 z+0.54 |   -2.2% n   42 z-0.15 | ciego no mirado
+   26 de diciembre: local → en contra                                  -14.3% n   98 z-1.48 |   -6.7% n   42 z-0.46 | ciego no mirado
+   23 de diciembre → Más                                                -6.7% n   85 z-0.65 |  +13.6% n   58 z+1.11 | ciego no mirado
+   23 de diciembre → Menos                                              -2.2% n   85 z-0.22 |  -22.6% n   58 z-1.83 | ciego no mirado
+   23 de diciembre: local → a favor                                    -13.5% n   85 z-1.31 |  -30.7% n   58 z-2.58 | ciego no mirado
+   23 de diciembre: local → en contra                                   +4.5% n   85 z+0.44 |  +21.9% n   58 z+1.84 | ciego no mirado
+   víspera de Acción de Gracias → Más                                   -2.0% n  114 z-0.22 |  +18.5% n   54 z+1.47 | ciego no mirado
+   víspera de Acción de Gracias → Menos                                 -7.0% n  114 z-0.79 |  -27.4% n   54 z-2.18 | ciego no mirado
+   víspera de Acción de Gracias: local → a favor                        -2.9% n  114 z-0.32 |  +13.1% n   54 z+1.02 | ciego no mirado
+   víspera de Acción de Gracias: local → en contra                      -6.2% n  114 z-0.69 |  -22.2% n   54 z-1.72 | ciego no mirado
+   viernes tras Acción de Gracias → Más                                 +1.5% n  111 z+0.16 |  -22.1% n   49 z-1.63 | ciego no mirado
+   viernes tras Acción de Gracias → Menos                              -10.6% n  111 z-1.16 |  +13.0% n   49 z+0.96 | ciego no mirado
+   viernes tras Acción de Gracias: local → a favor                     -13.9% n  111 z-1.55 |   -2.6% n   49 z-0.19 | ciego no mirado
+   viernes tras Acción de Gracias: local → en contra                    +5.0% n  111 z+0.56 |   -6.5% n   49 z-0.47 | ciego no mirado
+   MLK → Más                                                           -17.7% n  109 z-1.94 |  -26.2% n   57 z-2.15 | ciego no mirado
+   MLK → Menos                                                          +8.6% n  109 z+0.94 |  +17.4% n   57 z+1.43 | ciego no mirado
+   MLK: local → a favor                                                 +0.8% n  109 z+0.09 |   -7.8% n   57 z-0.62 | ciego no mirado
+   MLK: local → en contra                                               -9.7% n  109 z-1.07 |   -1.1% n   57 z-0.09 | ciego no mirado
+
+[C7 Antes del All-Star y cambio de hora]
+   los 2 últimos días antes del parón → Más                            -17.6% n  101 z-1.89 |   +nan% n   15 z+0.00 | ciego no mirado
+   los 2 últimos días antes del parón → Menos                           +8.8% n  101 z+0.95 |   +nan% n   15 z+0.00 | ciego no mirado
+   antes del parón: visitante → a favor                                 -4.5% n  101 z-0.47 |   +nan% n   15 z+0.00 | ciego no mirado
+   antes del parón: visitante → en contra                               -4.5% n  101 z-0.47 |   +nan% n   15 z+0.00 | ciego no mirado
+   antes del parón: favorito → a favor                                  -2.6% n  101 z-0.27 |   +nan% n   15 z+0.00 | ciego no mirado
+   antes del parón: favorito → en contra                                -6.4% n  101 z-0.67 |   +nan% n   15 z+0.00 | ciego no mirado
+   domingo/lunes del cambio de hora → Más                               -6.1% n  126 z-0.71 |   -1.9% n   73 z-0.17 | ciego no mirado
+   domingo/lunes del cambio de hora → Menos                             -3.0% n  126 z-0.35 |   -7.1% n   73 z-0.64 | ciego no mirado
+   cambio de hora: local → a favor                                      -0.6% n  126 z-0.08 |  +11.2% n   73 z+1.02 | ciego no mirado
+   cambio de hora: local → en contra                                    -8.2% n  126 z-0.98 |  -20.2% n   73 z-1.83 | ciego no mirado
+
+[C8 Total según el hándicap (paliza / igualdad)]
+   hándicap ≥10 → Más                                                   -7.7% n 2052 z-3.70 |   +1.2% n  982 z+0.41 | ciego no mirado
+   hándicap ≥10 → Menos                                                 -1.2% n 2052 z-0.59 |  -10.2% n  982 z-3.38 | ciego no mirado
+   hándicap ≥13 → Más                                                  -10.3% n  722 z-2.92 |   +4.7% n  289 z+0.85 | ciego no mirado
+   hándicap ≥13 → Menos                                                 +1.3% n  722 z+0.38 |  -13.7% n  289 z-2.47 | ciego no mirado
+   hándicap ≥15 → Más                                                  -14.4% n  270 z-2.50 |   +2.2% n   85 z+0.22 | ciego no mirado
+   hándicap ≥15 → Menos                                                 +5.4% n  270 z+0.93 |  -11.2% n   85 z-1.09 | ciego no mirado
+   hándicap ≤2 → Más                                                    -3.4% n 1731 z-1.49 |  -10.4% n  961 z-3.42 | ciego no mirado
+   hándicap ≤2 → Menos                                                  -5.6% n 1731 z-2.45 |   +1.5% n  961 z+0.49 | ciego no mirado
+   hándicap ≥10 y total ≥228 → Más                                     +11.1% n   37 z+0.71 |   -2.1% n  197 z-0.31 | ciego no mirado
+   hándicap ≥10 y total ≥228 → Menos                                   -19.9% n   37 z-1.29 |   -6.9% n  197 z-1.02 | ciego no mirado
+   hándicap ≥10 y total ≥235 → Más                                      +nan% n    3 z+0.00 |  +10.5% n   38 z+0.68 | ciego no mirado
+   hándicap ≥10 y total ≥235 → Menos                                    +nan% n    3 z+0.00 |  -19.6% n   38 z-1.27 | ciego no mirado
+   hándicap ≤3 y total en el 20 % bajo del mes → Más                    -0.9% n  712 z-0.24 |   -0.2% n  356 z-0.03 | ciego no mirado
+   hándicap ≤3 y total en el 20 % bajo del mes → Menos                  -8.1% n  712 z-2.28 |   -8.8% n  356 z-1.75 | ciego no mirado
+
+[C9 Sede neutral e internacional]
+   sede neutral → Más                                                   +nan% n    9 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   sede neutral → Menos                                                 +nan% n    9 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   sede neutral: favorito → a favor                                     +nan% n    9 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+   sede neutral: favorito → en contra                                   +nan% n    9 z+0.00 |   +nan% n    9 z+0.00 | ciego no mirado
+
+=== C · líneas de cierre NBA 2007-26: 9 familias, 143 variantes (113 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~2.9) · aprueban 0 (azar ~0.14 sin corregir)
+
+Copa NBA: grupos 240 eliminatoria 28
+
+[Copa]
+   grupos → Más                                                         +0.1% n  120 z+0.01 |  -20.5% n   60 z-1.67 | ciego no mirado
+   grupos → Menos                                                       -9.5% n  120 z-1.09 |  +11.4% n   60 z+0.93 | ciego no mirado
+   grupos: favorito → a favor                                           -9.3% n  120 z-1.07 |   -1.4% n   60 z-0.11 | ciego no mirado
+   grupos: favorito → en contra                                         +0.2% n  120 z+0.03 |   -7.7% n   60 z-0.62 | ciego no mirado
+   grupos: local → a favor                                              +3.4% n  120 z+0.39 |  -14.1% n   60 z-1.14 | ciego no mirado
+   grupos, hándicap ≥8 → Más                                           -10.0% n   34 z-0.60 |   +9.1% n   21 z+0.43 | ciego no mirado
+   grupos, hándicap ≥8 → Menos                                          +1.2% n   34 z+0.07 |  -18.2% n   21 z-0.86 | ciego no mirado
+   grupos, hándicap ≥8: favorito → a favor                              +1.1% n   34 z+0.06 |   -0.0% n   21 z-0.00 | ciego no mirado
+   grupos, hándicap ≥8: favorito → en contra                           -10.2% n   34 z-0.61 |   -9.1% n   21 z-0.43 | ciego no mirado
+   grupos, hándicap ≥8: local → a favor                                +29.1% n   34 z+1.87 |  -36.4% n   21 z-1.81 | ciego no mirado
+   grupos, nov-dic último partido del equipo → Más                      +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo → Menos                    +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: favorito → a favor        +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: favorito → en contra      +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   grupos, nov-dic último partido del equipo: local → a favor           +nan% n   11 z+0.00 |   +nan% n    0 z+0.00 | ciego no mirado
+   eliminatoria → Más                                                   +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria → Menos                                                 +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria: favorito → a favor                                     +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   eliminatoria: favorito → en contra                                   +nan% n   14 z+0.00 |   +nan% n    7 z+0.00 | ciego no mirado
+   partido siguiente a uno de grupos → Más                              +4.5% n  183 z+0.63 |   -5.7% n   85 z-0.54 | ciego no mirado
+   partido siguiente a uno de grupos → Menos                           -13.6% n  183 z-1.93 |   -3.5% n   85 z-0.33 | ciego no mirado
+
+=== C10 · Copa NBA: 1 familias, 21 variantes (12 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ~0.3) · aprueban 0 (azar ~0.02 sin corregir)
