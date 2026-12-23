@@ -5,13 +5,16 @@ on:
     inputs:
       script:
         description: 'nombre del script (sin .py)'
-        default: 'sonda'
+        default: 'datos_espn'
       args:
         description: 'argumentos'
         default: ''
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: eeuu-props-${{ inputs.script }}-${{ inputs.args }}
+  cancel-in-progress: true
 jobs:
   datos:
     runs-on: ubuntu-latest
