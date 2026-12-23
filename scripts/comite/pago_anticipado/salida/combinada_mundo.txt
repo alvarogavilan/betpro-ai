@@ -1,0 +1,31 @@
+Desde 15/08/2025 (16 meses). «Habría dado» usa en las ligas nuevas el resultado real + la promo prevista
+
+SALDO 1000 €
+  Europa                        161 apuestas/mes · esperado   +52 (cubiertas +34, sin cubrir +18) · habría dado  +109 €/mes · vaivén mensual ±270 · meses verdes 64% · peor mes  -155 · peor racha  -346 €
+  Europa, máx. 5/día             72 apuestas/mes · esperado   +48 (cubiertas +34, sin cubrir +14) · habría dado   +83 €/mes · vaivén mensual ±289 · meses verdes 43% · peor mes  -189 · peor racha  -518 €
+  Europa + 15 ligas             181 apuestas/mes · esperado   +60 (cubiertas +34, sin cubrir +26) · habría dado  +110 €/mes · vaivén mensual ±223 · meses verdes 71% · peor mes  -132 · peor racha  -367 €
+  Europa + 15 ligas, máx. 5/día   90 apuestas/mes · esperado   +58 (cubiertas +34, sin cubrir +24) · habría dado   +91 €/mes · vaivén mensual ±249 · meses verdes 53% · peor mes  -183 · peor racha  -527 €
+  las 15 solas                   76 apuestas/mes · esperado   +20 (cubiertas +0, sin cubrir +20) · habría dado   +20 €/mes · vaivén mensual ±46 · meses verdes 59% · peor mes   -55 · peor racha  -160 €
+
+SALDO 3000 €
+  Europa                        257 apuestas/mes · esperado  +128 (cubiertas +66, sin cubrir +62) · habría dado  +136 €/mes · vaivén mensual ±444 · meses verdes 47% · peor mes  -391 · peor racha  -881 €
+  Europa, máx. 5/día             88 apuestas/mes · esperado  +108 (cubiertas +66, sin cubrir +43) · habría dado   +86 €/mes · vaivén mensual ±461 · meses verdes 53% · peor mes  -553 · peor racha -1519 €
+  Europa + 15 ligas             346 apuestas/mes · esperado  +158 (cubiertas +66, sin cubrir +93) · habría dado  +159 €/mes · vaivén mensual ±396 · meses verdes 59% · peor mes  -362 · peor racha -1112 €
+  Europa + 15 ligas, máx. 5/día  109 apuestas/mes · esperado  +139 (cubiertas +66, sin cubrir +73) · habría dado  +110 €/mes · vaivén mensual ±406 · meses verdes 65% · peor mes  -479 · peor racha -1497 €
+  las 15 solas                  106 apuestas/mes · esperado   +62 (cubiertas +0, sin cubrir +62) · habría dado   +46 €/mes · vaivén mensual ±153 · meses verdes 65% · peor mes  -294 · peor racha  -589 €
+
+SALDO 5000 €
+  Europa                        270 apuestas/mes · esperado  +183 (cubiertas +81, sin cubrir +102) · habría dado  +191 €/mes · vaivén mensual ±637 · meses verdes 60% · peor mes  -635 · peor racha -1508 €
+  Europa, máx. 5/día             93 apuestas/mes · esperado  +149 (cubiertas +81, sin cubrir +68) · habría dado  +110 €/mes · vaivén mensual ±603 · meses verdes 53% · peor mes  -706 · peor racha -2536 €
+  Europa + 15 ligas             372 apuestas/mes · esperado  +235 (cubiertas +81, sin cubrir +154) · habría dado  +227 €/mes · vaivén mensual ±593 · meses verdes 59% · peor mes  -628 · peor racha -1684 €
+  Europa + 15 ligas, máx. 5/día  114 apuestas/mes · esperado  +200 (cubiertas +81, sin cubrir +120) · habría dado  +146 €/mes · vaivén mensual ±588 · meses verdes 53% · peor mes  -767 · peor racha -2485 €
+  las 15 solas                  108 apuestas/mes · esperado  +103 (cubiertas +0, sin cubrir +103) · habría dado   +71 €/mes · vaivén mensual ±254 · meses verdes 65% · peor mes  -495 · peor racha  -953 €
+
+SALDO 10000 €
+  Europa                        279 apuestas/mes · esperado  +294 (cubiertas +98, sin cubrir +196) · habría dado  +244 €/mes · vaivén mensual ±1091 · meses verdes 53% · peor mes -1340 · peor racha -3307 €
+  Europa, máx. 5/día            100 apuestas/mes · esperado  +213 (cubiertas +98, sin cubrir +115) · habría dado   +96 €/mes · vaivén mensual ±913 · meses verdes 40% · peor mes -1116 · peor racha -4897 €
+  Europa + 15 ligas             387 apuestas/mes · esperado  +398 (cubiertas +98, sin cubrir +300) · habría dado  +299 €/mes · vaivén mensual ±1069 · meses verdes 53% · peor mes -1819 · peor racha -3677 €
+  Europa + 15 ligas, máx. 5/día  121 apuestas/mes · esperado  +307 (cubiertas +98, sin cubrir +209) · habría dado  +137 €/mes · vaivén mensual ±955 · meses verdes 59% · peor mes -1265 · peor racha -5345 €
+  las 15 solas                  108 apuestas/mes · esperado  +196 (cubiertas +0, sin cubrir +196) · habría dado  +110 €/mes · vaivén mensual ±482 · meses verdes 59% · peor mes  -950 · peor racha -1919 €
+
+ocasiones por mes de 2026, Europa + 15: {1: 352, 2: 404, 3: 414, 4: 317, 5: 295, 6: 5, 7: 92, 8: 467, 9: 513, 10: 681, 11: 565, 12: 39}
