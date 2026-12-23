@@ -2818,5 +2818,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NCAAF:401874414":{
+"id":"NCAAF:401874414",
+"liga":"NCAAF",
+"ko":1798077600.0,
+"home":"UNM",
+"away":"LIB",
+"hn":[
+"New Mexico",
+"New Mexico Lobos",
+"New Mexico",
+"Lobos"
+],
+"an":[
+"Liberty",
+"Liberty Flames",
+"Liberty",
+"Flames"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Frisco",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
