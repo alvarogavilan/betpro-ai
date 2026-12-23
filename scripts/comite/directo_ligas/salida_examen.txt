@@ -1,0 +1,13 @@
+partidos ESPN 752 casados 533 mercados 4789
+compras reales 254851 mercados con compras 4330
+A 0-0 min 66 → Menos 3,5                                   n    4 cuota 1.05 acierto 100.0% ROI   +3.4% z +3.50
+B 0-0 min 31 → Menos 1,5 en la 1.ª parte                   n   83 cuota 1.12 acierto  89.2% ROI   -2.0% z -0.50
+C 0-0 min 51, Asia/África/Oceanía → Menos 2,5              n   17 cuota 1.16 acierto  82.4% ROI   -5.6% z -0.50
+D 1 gol min 56 → Menos 3,5                                 n   91 cuota 1.19 acierto  82.4% ROI   -4.5% z -0.95
+E 0-0 min 31, Asia/África/Oceanía → Menos 1,5              n   31 cuota 2.49 acierto  54.8% ROI  +18.1% z +0.91
+F 3 goles min 86, otras ligas → Menos 3,5                  n    3 cuota 1.57 acierto 100.0% ROI  +62.4% z +2.34
+LAS SEIS JUNTAS                                            n  229 cuota 1.25 acierto  81.7% ROI   +0.4% z +0.11
+contexto (todas las apuestas en directo):
+  Menos                                                    n 17526 cuota 1.87 acierto  54.5% ROI   -3.0% z -3.12
+  Más                                                      n 13196 cuota 1.88 acierto  51.9% ROI   -8.1% z -7.62
+  1 gol en la 1.ª parte → Más 1,5 en la 1.ª parte          n  438 cuota 1.90 acierto  59.1% ROI   +8.6% z +1.69
