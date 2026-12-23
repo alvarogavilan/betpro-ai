@@ -1,0 +1,23 @@
+tasa de retirada (partidos empezados, 2015-2026) y parte que ocurre antes de acabar el 1.er set
+                                 n   ret  antes1
+n                  surface                      
+ATP                Clay       9789  2.53    0.48
+                   Grass      3210  2.52    0.50
+                   Hard      18793  2.93    0.38
+Challenger/clasif. Clay      46803  3.78    0.66
+                   Grass      3533  1.70    0.11
+                   Hard      53787  3.37    0.61
+WTA                Clay       8066  3.03    0.48
+                   Grass      3023  2.84    0.63
+                   Hard      18549  2.91    0.51
+WTA clasif./ITF    Carpet     5750  2.80    0.83
+                   Clay     122832  2.98    0.73
+                   Grass      4220  1.97    0.45
+                   Hard     139386  3.09    0.77
+por año {2015: 3.11, 2016: 3.18, 2017: 3.39, 2018: 3.53, 2019: 3.2, 2020: 2.51, 2021: 3.17, 2022: 3.14, 2023: 3.05, 2024: 3.11, 2025: 2.8, 2026: 2.4}
+por mes {1: 2.65, 2: 2.77, 3: 2.96, 4: 3.04, 5: 3.24, 6: 3.07, 7: 3.03, 8: 3.44, 9: 3.43, 10: 3.19, 11: 3.08, 12: 3.34}
+de las retiradas, se retira el mejor clasificado: 40.0 %
+persistencia por jugador (≤2021 → ≥2022, 830 jugadores con ≥80 partidos en cada tramo): correlación 0.58; tasa media 1.84 %
+quintiles por tasa pasada → tasa futura %: {0: 0.76, 1: 1.0, 2: 1.51, 3: 2.06, 4: 3.27}
+Polymarket: individuales 59382 nulos 0,50/0,50 1605 (2.7 %)
+norma de liquidación: la retirada antes de acabar el 1.er set, la única que cambia entre casas, ocurre en ~0,4–0,8 % de los partidos

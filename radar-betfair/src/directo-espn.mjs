@@ -11,7 +11,7 @@ import { partidosLS, mismoPartido, JUVENIL } from './livescore.mjs';
 import { over25Primera } from './smarkets.mjs';
 import { anotar, deDirecto, sincronizar, siguienteNumero } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
-import { DIRECTO_1T, stakeDirecto, eur, enPausa } from './plan.mjs';
+import { DIRECTO_1T, stakeDirecto, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { cargarSalud } from './vigilante.mjs';
 import { fichaDirecto, tablaDirecto } from './ficha.mjs';
 import { enviarTelegram, credenciales, ultimoId } from './envio.mjs';
@@ -120,15 +120,16 @@ export const cuotaMedio = (q) => Math.ceil(q * 0.985 * 100) / 100;
 export const cuotaAceptable = (q) => Math.ceil(q * 0.97 * 100) / 100;
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
-  const qa = cuotaAceptable(q), qm = cuotaMedio(q), sm = p.smarkets?.cuota;
-  const bajo = sm && sm < qa;
+  const qm = cuotaMedio(q), sm = p.smarkets?.cuota, h = horquilla();
+  // con importes fijos (50/100 €) no hay «medio importe»: por debajo de la cuota de entrada no se apuesta
+  const qa = h ? qm : cuotaAceptable(q), bajo = sm && sm < cuotaAceptable(q);
   return (enPausa('P1T_2GOLES') ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b>. El vigilante ha visto que este método pierde con los resultados reales; se sigue midiendo y vuelve solo cuando mejore.\n' : '') +
-    (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(sm)} y hace falta ≥ ${c2(qa)}. Por debajo de ${c2(qa)} la ventaja desaparece.\n` : '') +
+    (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(sm)} y hace falta ≥ ${c2(qa)}. Por debajo no compensa.\n` : '') +
     `🔴 <b>EN DIRECTO AHORA</b> (${new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date())}) · entra en los próximos minutos o déjalo\n` +
     `⚽ <b>DIRECTO 1ª PARTE</b> · ${esc(p.nombreLiga)} · min ${p.minuto}\n<b>${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</b>\n` +
     `Bet365 → En directo → partido → <b>1ª parte – Goles: Más de 2,5</b>\n` +
-    `Entra si paga <b>≥ ${c2(qm)}</b> · Importe <b>${eur(stakeDirecto(b))}</b> (ideal ≥ ${c2(q)})\n` +
-    `Entre ${c2(qa)} y ${c2(qm)} también vale, con <b>medio importe</b> (${eur(stakeDirecto(b) / 2)}): la ventaja es menor pero sigue siendo positiva.\n` +
+    `Entra si paga <b>≥ ${c2(qm)}</b> · Importe <b>${eur(stakeDirecto(b))}</b> (${h ? `confianza ${confianza('P1T_2GOLES').toLowerCase()} · ` : ''}ideal ≥ ${c2(q)})\n` +
+    (h ? '' : `Entre ${c2(qa)} y ${c2(qm)} también vale, con <b>medio importe</b> (${eur(stakeDirecto(b) / 2)}): la ventaja es menor pero sigue siendo positiva.\n`) +
     `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(qm))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
     (String(p.liga).startsWith('ls.') ? `Liga menor: si Bet365 no la tiene en directo, mírala en Betfair; si no está en ninguna, déjala.\n` : '') +
     (p.smarkets?.cuota ? `📈 Precio de mercado ahora (exchange Smarkets, solo de referencia): <b>${c2(p.smarkets.cuota)}</b>${sm >= qm ? ' ✅ vale: es fácil que Bet365/Betfair la paguen' : sm >= qa ? ' 🟡 un poco por debajo de la ideal: se puede con medio importe' : ' ⚠️ por debajo de la aceptable: probablemente no se pueda'}.\n` : '') +

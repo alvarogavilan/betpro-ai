@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import * as E from './envio.mjs';
 import { SM, COMISION_SMARKETS, cuotaDe } from './smarkets.mjs';
 import { parecido } from './liquidador.mjs';
-import { stakeValor, eur, enPausa } from './plan.mjs';
+import { stakeValor, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { avisarDobles } from './dobles-viento.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
@@ -92,7 +92,7 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n` +
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
-    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>\n` +
+    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>${horquilla() ? ` (confianza ${confianza('NFL_VIENTO')})` : ''}\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
     `<b>DÓNDE APOSTAR</b> (busca la línea igual o más alta):\n` +
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
