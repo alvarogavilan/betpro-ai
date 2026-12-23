@@ -2831,7 +2831,8 @@
 "as_":0.0,
 "fin":false,
 "hitos":[
-"h24"
+"h24",
+"h6"
 ],
 "control":false,
 "vientos":{
@@ -2839,10 +2840,15 @@
 7.8,
 11.4,
 0.0
+],
+"h6":[
+7.4,
+10.7,
+0.0
 ]
 },
-"wind":7.8,
-"gust":11.4,
+"wind":7.4,
+"gust":10.7,
 "lluvia":0.0
 },
 "NCAAF:401874414":{
@@ -2877,5 +2883,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874415":{
+"id":"NCAAF:401874415",
+"liga":"NCAAF",
+"ko":1798140600.0,
+"home":"TULN",
+"away":"WYO",
+"hn":[
+"Tulane",
+"Tulane Green Wave",
+"Tulane",
+"Green Wave"
+],
+"an":[
+"Wyoming",
+"Wyoming Cowboys",
+"Wyoming",
+"Cowboys"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Albuquerque",
+"estado":"NM",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
