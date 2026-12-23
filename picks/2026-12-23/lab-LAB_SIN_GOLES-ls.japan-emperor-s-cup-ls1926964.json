@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.japan-emperor-s-cup-ls1926964",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-23T11:45:06.501Z",
+ "inicio": "2026-12-23T11:45:06.501Z",
+ "partido": "Yokohama FC – Yokohama F.Marinos",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 80)",
+ "cuota": 1.68,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-emperor-s-cup",
+  "evento": "ls1926964",
+  "dia": "2026-12-23",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
