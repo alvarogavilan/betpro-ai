@@ -1,0 +1,63 @@
+partidos 14872 apuestas posibles 717180 cortes ['2026-08-13', '2026-10-14', '2026-12-10']
+familias 14550 evaluables 3201 PASAN 70 (azar 16, p95 24) APRUEBAN 15 (azar 0.2, p95 1)
+tras corregir (BH 10 %) 7
+ft3.5|u|61|0|TODAS|todas                             n  155   +1.5% z +1.04 | n   71   +2.3% z +1.50 | n   86   +3.4% z +9.77 APRUEBA
+ft3.5|u|61|0|TODAS|favorito                          n  155   +1.5% z +1.04 | n   71   +2.3% z +1.50 | n   86   +3.4% z +9.77 APRUEBA
+ht1.5|u|31|0|TODAS|todas                             n  115   +4.7% z +1.80 | n  278   +8.6% z +1.72 | n  506   +4.0% z +3.73 APRUEBA
+ht1.5|u|31|0|TODAS|favorito                          n  113   +3.3% z +1.33 | n  275   +2.6% z +1.62 | n  502   +3.4% z +3.29 APRUEBA
+ft2.5|u|51|0|asia_africa_oceania|favorito            n   74  +11.4% z +3.08 | n   41   +5.6% z +1.15 | n   55  +10.1% z +2.66 APRUEBA
+ft1.5|u|86|1|TODAS|todas                             n  987   +9.3% z +2.76 | n  472   +3.9% z +1.34 | n  507   +7.6% z +2.49 APRUEBA
+ft2.5|u|51|0|asia_africa_oceania|todas               n   79  +13.8% z +3.28 | n   41   +5.6% z +1.15 | n   58  +11.0% z +2.43 APRUEBA
+ft3.5|u|81|2|TODAS|favorito                          n  904   +1.8% z +1.89 | n  375   +2.2% z +1.51 | n  506   +2.5% z +2.13 APRUEBA
+ft3.5|u|56|1|TODAS|todas                             n 1004   +2.3% z +1.96 | n  423   +2.5% z +1.39 | n  469   +3.6% z +2.07 APRUEBA
+ft3.5|u|86|3|inferiores|todas                        n  161   +7.8% z +1.81 | n  110  +11.9% z +1.04 | n  107  +10.3% z +1.93 APRUEBA
+ft3.5|u|56|1|TODAS|favorito                          n  994   +1.6% z +1.35 | n  421   +2.6% z +1.45 | n  464   +3.2% z +1.89 APRUEBA
+ft2.5|u|46|0|asia_africa_oceania|todas               n   89  +12.4% z +2.13 | n   36   +7.7% z +1.16 | n   60   +9.9% z +1.80 APRUEBA
+ft3.5|u|31|0|otras|todas                             n  114   +4.0% z +1.05 | n   51  +11.4% z +3.32 | n   50   +8.8% z +1.77 APRUEBA
+bttsNone|u|86|3-0|TODAS|todas                        n  160   +5.0% z +1.88 | n   66  +15.7% z +1.26 | n   72   +7.5% z +1.70 APRUEBA
+ft3.5|u|86|3|otras|todas                             n   71  +14.5% z +1.78 | n   54  +16.6% z +2.30 | n   77  +29.0% z +1.66 APRUEBA
+ft3.5|u|81|2|TODAS|todas                             n  915   +2.8% z +2.80 | n  378   +1.9% z +1.23 | n  509   +1.9% z +1.55 
+ft1.5|u|31|0|asia_africa_oceania|todas               n  163  +13.8% z +1.35 | n   48  +31.5% z +1.65 | n   82  +21.5% z +1.51 
+ft3.5|u|86|2|TODAS|todas                             n  520   +4.6% z +2.49 | n  222   +2.1% z +1.28 | n  265   +2.0% z +1.48 
+ft3.5|u|86|2|TODAS|favorito                          n  514   +2.8% z +2.96 | n  221   +1.8% z +1.09 | n  265   +2.0% z +1.48 
+ft1.5|u|81|1|TODAS|todas                             n 1134   +9.2% z +2.87 | n  490   +4.5% z +1.12 | n  580   +5.1% z +1.47 
+ft1.5|u|71|1|TODAS|alta                              n  513  +11.7% z +1.73 | n  247  +19.2% z +1.67 | n  302  +12.0% z +1.45 
+ft1.5|u|31|0|asia_africa_oceania|alta                n  123  +19.6% z +1.57 | n   31  +50.0% z +1.90 | n   56  +26.7% z +1.41 
+ft3.5|u|56|2|sudamerica|todas                        n   87  +11.3% z +1.65 | n   49  +11.2% z +1.09 | n   55  +14.4% z +1.39 
+ht0.5|u|31|0|TODAS|todas                             n  235  +13.3% z +1.21 | n  563   +4.2% z +1.01 | n  959   +3.4% z +1.35 
+ft1.5|u|56|0|asia_africa_oceania|todas               n   76  +15.1% z +1.88 | n   36  +20.9% z +1.92 | n   52  +12.9% z +1.32 
+ft2.5|u|86|2|usa_mexico|todas                        n   65  +16.9% z +1.61 | n   39  +16.5% z +1.20 | n   34  +17.4% z +1.25 
+ft1.5|u|46|0|asia_africa_oceania|todas               n  111  +17.5% z +1.77 | n   34  +17.0% z +1.28 | n   65  +13.9% z +1.21 
+ft1.5|u|61|0|asia_africa_oceania|todas               n   64  +12.7% z +1.58 | n   32  +13.5% z +1.30 | n   49  +10.7% z +1.08 
+bttsNone|u|86|2-0|TODAS|favorito                     n  329   +3.9% z +2.18 | n  144   +5.6% z +1.95 | n  142   +2.8% z +0.97 
+ft3.5|u|86|3|TODAS|todas                             n  954   +9.8% z +3.73 | n  470   +7.7% z +2.06 | n  537   +3.4% z +0.93 
+bttsNone|u|61|1-0|TODAS|todas                        n  799   +3.9% z +1.12 | n  264   +8.9% z +1.45 | n  328   +4.6% z +0.92 
+ft2.5|u|66|1|otras|todas                             n   89   +5.7% z +1.01 | n   66  +13.6% z +2.10 | n   70   +5.4% z +0.76 
+ft1.5|u|76|1|TODAS|alta                              n  235  +38.1% z +2.35 | n   91  +20.2% z +1.43 | n  126   +9.4% z +0.65 
+bttsNone|u|86|2-0|TODAS|todas                        n  342   +5.2% z +1.70 | n  150   +8.2% z +2.17 | n  149   +2.1% z +0.64 
+ft2.5|u|86|2|TODAS|todas                             n 1168   +2.3% z +1.14 | n  555   +4.6% z +1.33 | n  635   +1.5% z +0.59 
+ht0.5|u|21|0|TODAS|todas                             n  310  +11.4% z +1.49 | n  727   +8.1% z +1.61 | n 1226   +1.7% z +0.56 
+ft2.5|u|81|2|usa_mexico|todas                        n   73  +14.5% z +1.24 | n   34  +36.4% z +1.78 | n   32   +7.5% z +0.42 
+ft2.5|u|36|0|asia_africa_oceania|todas               n  138   +5.7% z +1.01 | n   35  +14.1% z +1.40 | n   67   +2.8% z +0.36 
+ft3.5|u|31|1|sudamerica|todas                        n  123   +7.6% z +1.38 | n   41  +10.1% z +1.15 | n   52   +2.9% z +0.29 
+ft1.5|u|81|1|TODAS|alta                              n   81  +75.9% z +2.35 | n   40  +56.8% z +2.07 | n   53   +4.1% z +0.20 
+ft2.5|u|81|2|TODAS|alta                              n   87  +29.8% z +1.85 | n   51  +39.3% z +1.50 | n   59   +3.0% z +0.17 
+ft1.5|u|71|1|TODAS|todas                             n 1271   +4.1% z +1.20 | n  552   +7.5% z +1.25 | n  641   +0.7% z +0.16 
+ft3.5|u|46|0|inferiores|favorito                     n  129   +2.1% z +1.44 | n   67   +4.7% z +9.60 | n   60   +0.3% z +0.09 
+ft3.5|u|46|0|inferiores|todas                        n  129   +2.1% z +1.44 | n   67   +4.7% z +9.60 | n   60   +0.3% z +0.09 
+ft3.5|u|66|3|inferiores|todas                        n   83  +26.6% z +1.73 | n   57  +17.1% z +1.05 | n   63   +1.2% z +0.08 
+
+Por tipo de liga (todo junto, ROI medio)
+                       size           mean       
+lado                      o       u      o      u
+grupo                                            
+TODAS                329958  387222 -0.097 -0.020
+asia_africa_oceania   27475   31891 -0.108 -0.002
+copas_selecciones     25512   30871 -0.107 -0.021
+europa_media          42415   49428 -0.085 -0.030
+femenino               3641    4410 -0.152  0.107
+grandes               94699  102874 -0.082 -0.039
+inferiores            48980   61558 -0.075 -0.025
+otras                 29782   36468 -0.124 -0.004
+sudamerica            38681   48134 -0.102 -0.026
+usa_mexico            18773   21588 -0.166  0.042
