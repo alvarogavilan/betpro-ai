@@ -1,0 +1,24 @@
+torneo, alguno ≥3.er día seguido     menos +5.1% n148 z+0.67 · puntos−línea -2.90 (z -2.3) · % menos 56.1
+3.er enfrentamiento                  menos +10.1% n677 z+2.86 · puntos−línea -3.10 (z -5.3) · % menos 58.9
+3.er enfrentamiento fuera de A       menos +9.7% n594 z+2.58 · puntos−línea -3.03 (z -4.8) · % menos 58.8
+las dos cosas                        menos +12.8% n83 z+1.27 · puntos−línea -3.62 (z -2.3) · % menos 60.2
+torneo 1.er día de los dos           menos +13.1% n367 z+2.75 · puntos−línea -3.58 (z -4.4) · % menos 60.5
+2007   +nan% n  0   +nan% n  0
+2008   +nan% n  0   +nan% n  0
+2009   +nan% n  0   +nan% n  0
+2010   +nan% n  0   +nan% n  0
+2011   +nan% n  0   +nan% n  0
+2012   +nan% n  0   +nan% n  0
+2013   +nan% n  0   +nan% n  0
+2014   +nan% n  0   +nan% n  0
+2015   +nan% n  0   +nan% n  0
+2016   +nan% n  0   +nan% n  0
+2017   +nan% n  0   +nan% n  0
+2018   +nan% n  0   +nan% n  0
+2019    -68% n  6    -53% n  8
+2020   +nan% n  0     +8% n 12
+2021    +26% n 26    +13% n155
+2022    -18% n 29     +4% n210
+2023     +7% n 29    +16% n151
+2024    +22% n 29    +10% n106
+2025     +5% n 29    +25% n 35

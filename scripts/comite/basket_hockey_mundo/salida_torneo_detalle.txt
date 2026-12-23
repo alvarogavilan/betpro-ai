@@ -1,0 +1,75 @@
+== ncaaw
+enfrentamiento 1                             n  8849 pts−lín +0.65 z +3.8 · menos 49.3% ROI  -8.6% z-8.77
+enfrentamiento 2                             n  2577 pts−lín -0.58 z -1.8 · menos 52.5% ROI  -2.6% z-1.41
+enfrentamiento 3                             n   671 pts−lín -3.11 z -5.3 · menos 59.2% ROI +10.6% z+2.97
+enfr. 1 en marzo                             n   474 pts−lín -0.27 z -0.4 · menos 46.0% ROI -13.7% z-3.18
+enfr. 1 en feb                               n  1043 pts−lín +0.58 z +1.2 · menos 50.4% ROI  -6.2% z-2.16
+enfr. 2 en marzo                             n   684 pts−lín -1.85 z -3.0 · menos 53.4% ROI  -0.0% z-0.00
+enfr. 2 en feb                               n  1591 pts−lín +0.02 z +0.0 · menos 51.8% ROI  -4.1% z-1.77
+3.er, neutral                                n   562 pts−lín -3.40 z -5.3 · menos 60.0% ROI +12.0% z+3.10
+3.er, en pista                               n   115 pts−lín -1.63 z -1.2 · menos 53.9% ROI  +1.1% z+0.13
+3.er en marzo                                n   663 pts−lín -3.17 z -5.4 · menos 59.4% ROI +11.1% z+3.10
+marzo neutral, enfr 1-2                      n   560 pts−lín -2.39 z -3.6 · menos 53.3% ROI  +0.0% z+0.00
+torneo todos                                 n   914 pts−lín -3.35 z -6.6 · menos 58.9% ROI +10.0% z+3.29
+torneo enfr 1-2                              n   344 pts−lín -3.37 z -4.0 · menos 57.3% ROI  +7.2% z+1.44
+neutral nov-dic                              n   638 pts−lín -0.06 z -0.1 · menos 51.8% ROI  -3.8% z-1.02
+3.er temp 2021                               n   155 pts−lín -3.40 z -2.6 · menos 58.7% ROI +13.4% z+1.74
+3.er temp 2022                               n   210 pts−lín -1.62 z -1.6 · menos 56.7% ROI  +3.9% z+0.62
+3.er temp 2023                               n   151 pts−lín -3.36 z -2.7 · menos 62.9% ROI +15.7% z+2.16
+3.er temp 2024                               n   106 pts−lín -4.25 z -3.1 · menos 58.5% ROI  +9.8% z+1.08
+3.er temp 2025                               n    35 pts−lín -6.90 z -2.6 · menos 65.7% ROI +25.2% z+1.62
+3.er BetfairSportsbook                       n   330 pts−lín -2.62 z -3.2 · menos 60.6% ROI +11.0% z+2.24
+  resto BetfairSportsbook                    n  7318 pts−lín +0.61 z +3.2 · menos 49.8% ROI  -8.8% z-8.22
+3.er DraftKings                              n   117 pts−lín -3.70 z -2.7 · menos 59.8% ROI +15.8% z+1.79
+  resto DraftKings                           n  1606 pts−lín +0.42 z +1.1 · menos 48.4% ROI  -7.1% z-2.95
+3.er ESPN BET                                n   110 pts−lín -4.20 z -3.2 · menos 59.1% ROI +10.9% z+1.23
+  resto ESPN BET                             n  1351 pts−lín +0.01 z +0.0 · menos 50.7% ROI  -5.2% z-2.03
+3.er Caesars Sportsbook                      n    81 pts−lín -3.51 z -1.8 · menos 53.1% ROI  +1.3% z+0.13
+  resto Caesars Sportsbook                   n   525 pts−lín -0.15 z -0.2 · menos 51.9% ROI  -0.9% z-0.21
+  resto Caesars Sportsbook (Colorado)        n   115 pts−lín -0.78 z -0.5 · menos 53.0% ROI  -0.3% z-0.04
+  resto Unibet                               n   242 pts−lín +0.43 z +0.5 · menos 51.5% ROI  -3.0% z-0.50
+con cuota real qu 1.0 media 1.8693962349800306
+con apertura 292 cierre−apertura -0.2602739726027397 puntos−apertura -4.366438356164384
+3.er línea alta                              n   315 pts−lín -3.85 z -4.5 · menos 61.3% ROI +14.2% z+2.78
+3.er línea baja                              n   362 pts−lín -2.45 z -3.1 · menos 56.9% ROI  +6.5% z+1.34
+== ncaab
+enfrentamiento 1                             n 58644 pts−lín +0.53 z +7.6 · menos 50.1% ROI  -4.6% z-11.81
+enfrentamiento 2                             n 21506 pts−lín +0.82 z +7.2 · menos 49.5% ROI  -5.8% z-8.94
+enfrentamiento 3                             n  3720 pts−lín -0.50 z -1.9 · menos 53.8% ROI  +2.5% z+1.62
+enfrentamiento 4                             n    56 pts−lín -0.89 z -0.5 · menos 54.7% ROI  +4.1% z+0.33
+enfr. 1 en marzo                             n  2852 pts−lín +1.13 z +3.7 · menos 48.8% ROI  -7.0% z-3.92
+enfr. 1 en feb                               n  7315 pts−lín +1.26 z +6.5 · menos 48.7% ROI  -7.3% z-6.60
+enfr. 2 en marzo                             n  4657 pts−lín +1.37 z +5.6 · menos 48.8% ROI  -7.1% z-5.11
+enfr. 2 en feb                               n 13748 pts−lín +0.83 z +5.8 · menos 49.4% ROI  -6.0% z-7.47
+3.er, neutral                                n  2984 pts−lín -0.84 z -2.8 · menos 54.7% ROI  +4.2% z+2.43
+3.er, en pista                               n   802 pts−lín +0.93 z +1.6 · menos 50.3% ROI  -4.2% z-1.26
+3.er en marzo                                n  3593 pts−lín -0.55 z -2.0 · menos 54.2% ROI  +3.2% z+2.00
+3.er antes de marzo                          n   184 pts−lín +1.09 z +0.9 · menos 46.7% ROI -11.0% z-1.57
+marzo neutral, enfr 1-2                      n  2630 pts−lín +0.80 z +2.5 · menos 49.5% ROI  -5.8% z-3.11
+torneo todos                                 n  4461 pts−lín -0.09 z -0.4 · menos 52.5% ROI  +0.1% z+0.08
+torneo enfr 1-2                              n  1439 pts−lín +1.51 z +3.4 · menos 47.8% ROI  -8.8% z-3.53
+neutral nov-dic                              n  5531 pts−lín -0.17 z -0.7 · menos 51.7% ROI  -1.6% z-1.26
+3.er temp 2018                               n   219 pts−lín +0.43 z +0.4 · menos 50.9% ROI  -2.7% z-0.42
+3.er temp 2019                               n   136 pts−lín -2.28 z -1.7 · menos 54.8% ROI  +4.6% z+0.57
+3.er temp 2020                               n   271 pts−lín +0.58 z +0.6 · menos 50.6% ROI  -3.4% z-0.59
+3.er temp 2021                               n   231 pts−lín -1.16 z -1.2 · menos 53.1% ROI  +1.3% z+0.21
+3.er temp 2022                               n   237 pts−lín +0.12 z +0.1 · menos 54.5% ROI  +2.9% z+0.48
+3.er temp 2023                               n   225 pts−lín -0.71 z -0.6 · menos 55.6% ROI  +3.5% z+0.56
+3.er temp 2024                               n   214 pts−lín -0.13 z -0.1 · menos 57.0% ROI  +9.1% z+1.41
+3.er temp 2025                               n   227 pts−lín -1.09 z -1.0 · menos 57.3% ROI  +9.3% z+1.48
+3.er ?                                       n  1821 pts−lín -0.53 z -1.3 · menos 53.3% ROI  +1.8% z+0.82
+  resto ?                                    n 33306 pts−lín +0.45 z +4.8 · menos 50.2% ROI  -4.1% z-7.89
+3.er BetfairSportsbook                       n   555 pts−lín +0.10 z +0.1 · menos 52.6% ROI  -1.0% z-0.26
+  resto BetfairSportsbook                    n 11278 pts−lín +0.99 z +6.4 · menos 48.7% ROI  -9.5% z-10.82
+3.er Caesars Sportsbook                      n   313 pts−lín -0.56 z -0.6 · menos 54.9% ROI  +4.7% z+0.88
+  resto Caesars Sportsbook                   n  5956 pts−lín +0.74 z +3.4 · menos 49.5% ROI  -5.4% z-4.36
+3.er DraftKings                              n   227 pts−lín -1.09 z -1.0 · menos 57.3% ROI  +9.3% z+1.48
+  resto DraftKings                           n  5446 pts−lín +0.57 z +2.5 · menos 50.5% ROI  -3.5% z-2.73
+3.er CG Technology                           n   219 pts−lín -0.23 z -0.2 · menos 54.0% ROI  +2.9% z+0.46
+  resto CG Technology                        n  5808 pts−lín +0.90 z +4.0 · menos 50.1% ROI  -4.3% z-3.43
+3.er ESPN BET                                n   216 pts−lín -0.22 z -0.2 · menos 57.4% ROI  +9.9% z+1.53
+  resto ESPN BET                             n  6597 pts−lín +0.68 z +3.3 · menos 49.7% ROI  -5.2% z-4.40
+con cuota real qu 1.0 media 1.905079337018518
+con apertura 3064 cierre−apertura -0.8164164490861618 puntos−apertura -1.070659268929504
+3.er línea alta                              n  1829 pts−lín -0.77 z -2.0 · menos 54.6% ROI  +4.0% z+1.82
+3.er línea baja                              n  1957 pts−lín -0.19 z -0.5 · menos 53.0% ROI  +0.9% z+0.44
