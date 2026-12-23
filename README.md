@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 17:35 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 18:19 UTC.
 
 ## Balance
 
@@ -17,10 +17,12 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 | directo_lab | Vllaznia – Vora | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | RS Berkane – Widad Temara | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-23 | nfl | Green Bay Packers @ Chicago Bears | Menos de 48,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
 | 2026-12-23 | nfl | Houston Texans @ Philadelphia Eagles | Menos de 36,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Ajman – Al-Wasl | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | RS Berkane – Widad Temara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | RS Berkane – Widad Temara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | Menos de 1,5 goles del partido (iba 0-1, min 87) | 1,34 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Al Ittihad Kalba – Baniyas | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-23 | directo_lab | Laci – Skenderbeu | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ✅ 1-1 | 0,00 € |
