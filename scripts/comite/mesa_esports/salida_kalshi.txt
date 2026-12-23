@@ -1,0 +1,16 @@
+KXTTELITEMATCH
+   11043 partidos · ['2026-08-26', '2026-10-06'] · con precio 6678 · cierre − inicio, mediana 20 min (p5 15 )
+   sin precio: el caliente gana 0.5401 (n 7013, z +6.7)
+   PRINCIPAL valor >4 %, solo el caliente: +0.9% n 1091 z +0.36 · gana 0.658, paga 0.631 · mitades -0.4% / +2.2%
+   sin exigir valor: -1.0% n 3241 z -0.54 · gana 0.556, paga 0.545 · mitades -1.1% / -0.8%
+   el rival (control): -14.5% n 578 z -2.34 · gana 0.362, paga 0.422 · mitades -7.5% / -21.5%
+   jugó ≤60 y rival ≥85: -2.9% n 1273 z -0.99 · gana 0.542, paga 0.544 · mitades -2.0% / -3.8%
+   1.ª operación desde 30 min antes, valor >4 %: +4.1% n 1155 z +1.64 · gana 0.665, paga 0.624 · mitades +2.7% / +5.5%
+KXTTSTARMATCH
+   1318 partidos · ['2026-08-27', '2026-10-16'] · con precio 596 · cierre − inicio, mediana 30 min (p5 -29 )
+   sin precio: el caliente gana 0.5500 (n 80, z +0.9)
+   PRINCIPAL valor >4 %, solo el caliente: +27.2% n 4 z +3.62 · gana 1.000, paga 0.775 · mitades +0.0% / +0.0%
+   sin exigir valor: -19.5% n 13 z -1.28 · gana 0.692, paga 0.738 · mitades -22.0% / -17.4%
+   el rival (control): -100.0% n 3 z +0.00 · gana 0.000, paga 0.273 · mitades +0.0% / +0.0%
+   jugó ≤60 y rival ≥85: -23.6% n 9 z -1.28 · gana 0.667, paga 0.742 · mitades +0.0% / +0.0%
+   1.ª operación desde 30 min antes, valor >4 %: -1.9% n 5 z -0.08 · gana 0.800, paga 0.720 · mitades +0.0% / +0.0%
