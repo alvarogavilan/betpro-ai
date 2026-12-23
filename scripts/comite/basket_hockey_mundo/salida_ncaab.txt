@@ -1,0 +1,157 @@
+cortes 2019-01-24 2023-02-02 n con línea 83936 [41938 20984 21014]
+base mas     -5.4% | -4.7% | -5.1%
+base menos   -3.5% | -5.4% | -5.9%
+base local   -5.6% | -5.1% | -5.9%
+base visita  -3.4% | -4.9% | -4.9%
+base mlloc   -3.5% | -2.5% | -3.7%
+base mlvis   -11.8% | -12.0% | -12.3%
+base fav     -4.7% | -6.0% | -6.4%
+base nofav   -4.2% | -4.0% | -4.4%
+error del nivel de mercado: hándicap dt 2.62 total dt 3.78
+
+[A1 Navidad sin estudiantes (18/12-3/1), pista propia]
+  todos → visita                                                   -4.9% n 3959 z-3.23 |   -8.7% n 1826 z-3.97 |   -5.4% n 1451 z-2.16 
+  todos → mlvis                                                   -15.0% n 3837 z-4.48 |   -6.1% n 1511 z-0.99 |  -23.3% n 1365 z-6.06 
+  todos → mas                                                      -6.7% n 3959 z-4.44 |   -2.8% n 1826 z-1.28 |   -1.4% n 1451 z-0.56 
+  todos → menos                                                    -2.3% n 3959 z-1.52 |   -8.0% n 1826 z-3.63 |   -8.5% n 1451 z-3.41 
+  conferencia → visita                                             -5.6% n 1539 z-2.34 |   -8.2% n  960 z-2.70 |   -2.5% n  678 z-0.67 
+  conferencia → menos                                              -5.0% n 1539 z-2.09 |   -7.5% n  960 z-2.47 |   -3.3% n  678 z-0.89 
+  conferencia → mas                                                -3.9% n 1539 z-1.63 |   -3.5% n  960 z-1.16 |   -6.2% n  678 z-1.71 
+  local favorito → visita                                          -5.7% n 3019 z-3.31 |   -6.6% n 1339 z-2.56 |   -4.6% n 1102 z-1.61 
+  igualado |h|≤5 → visita                                          -4.0% n 1286 z-1.52 |  -14.5% n  676 z-4.04 |   -5.2% n  485 z-1.19 
+  igualado |h|≤5 → mlvis                                           -6.1% n 1283 z-2.11 |   -4.6% n  578 z-1.06 |   -5.5% n  485 z-1.17 
+  22-30/12 → visita                                                -4.5% n 1726 z-1.96 |   -7.5% n  675 z-2.05 |   -8.3% n  501 z-1.95 
+  22-30/12 → menos                                                 -0.7% n 1726 z-0.32 |   -9.6% n  675 z-2.63 |   -9.7% n  501 z-2.29 
+  22-30/12 → mas                                                   -8.2% n 1726 z-3.62 |   -1.1% n  675 z-0.30 |   -0.3% n  501 z-0.06 
+
+[A2 Repetición del enfrentamiento]
+  2.º partido → menos                                              -5.3% n10447 z-5.71 |   -4.8% n 5593 z-3.76 |   -7.7% n 5466 z-6.04 
+  2.º partido → mas                                                -3.7% n10447 z-3.97 |   -4.5% n 5593 z-3.56 |   -4.4% n 5466 z-3.49 
+  3.er partido → menos                                             +2.1% n 2026 z+0.99 |   -0.8% n  858 z-0.25 |   +6.3% n  902 z+2.00 
+  3.er partido → mas                                              -11.1% n 2026 z-5.27 |   -8.2% n  858 z-2.53 |  -17.3% n  902 z-5.55 
+  local que perdió el anterior → local                             -3.2% n 6534 z-2.75 |   -4.2% n 3298 z-2.58 |   -4.8% n 3348 z-2.98 
+  local que perdió el anterior → visita                            -5.7% n 6534 z-4.87 |   -5.0% n 3298 z-3.06 |   -7.1% n 3348 z-4.33 
+  visitante que perdió el anterior → visita                        +0.3% n 5939 z+0.22 |   -5.0% n 3153 z-2.95 |   -2.4% n 3020 z-1.39 
+  visitante que perdió el anterior → local                         -9.2% n 5939 z-7.49 |   -4.2% n 3153 z-2.48 |   -9.2% n 3020 z-5.40 
+  3.er partido, el que perdió el último → local                    -4.3% n  473 z-0.98 |   +4.5% n  244 z+0.75 |   -6.9% n  243 z-1.14 
+  3.er partido, el que perdió el último → visita                   -4.7% n  473 z-1.07 |  -13.5% n  244 z-2.23 |   -3.6% n  243 z-0.58 
+
+[A3 Último partido en casa]
+  todos → local                                                    -6.1% n 2826 z-3.42 |   -5.0% n 1396 z-1.98 |   -5.0% n 1451 z-2.03 
+  todos → mlloc                                                    -3.2% n 2807 z-1.87 |   -6.9% n 1166 z-2.27 |   -5.6% n 1403 z-2.29 
+  todos → visita                                                   -2.8% n 2826 z-1.59 |   -3.9% n 1396 z-1.55 |   -7.0% n 1451 z-2.80 
+  todos → mas                                                      -2.7% n 2826 z-1.52 |   -0.7% n 1396 z-0.29 |   -5.1% n 1451 z-2.08 
+  todos → menos                                                    -6.3% n 2826 z-3.52 |   -8.2% n 1396 z-3.25 |   -7.0% n 1451 z-2.84 
+  local no favorito → local                                       -15.8% n  802 z-4.80 |   +2.9% n  438 z+0.64 |   -9.1% n  479 z-2.13 
+  local no favorito → mlloc                                       -18.4% n  801 z-3.78 |   -2.6% n  372 z-0.33 |  -16.0% n  469 z-2.67 
+  igualado |h|≤4 → local                                           -0.6% n 1022 z-0.20 |   -9.3% n  548 z-2.31 |   -2.6% n  515 z-0.64 
+
+[A4 Torneo de conferencia, días seguidos]
+  alguno ≥2.º día seguido → menos                                  +0.1% n 1441 z+0.03 |   -3.2% n  501 z-0.75 |   +3.9% n  648 z+1.04 
+  alguno ≥2.º día seguido → mas                                    -9.1% n 1441 z-3.63 |   -5.9% n  501 z-1.38 |  -14.7% n  648 z-3.98 
+  alguno ≥3.º día seguido → menos                                  +9.8% n  359 z+1.98 |   +7.6% n  110 z+0.84 |   +7.0% n  147 z+0.90 
+  alguno ≥3.º día seguido → mas                                   -18.9% n  359 z-3.80 |  -16.7% n  110 z-1.84 |  -17.7% n  147 z-2.29 
+  los dos ≥2.º día → menos                                         +2.4% n  698 z+0.66 |   +2.9% n  234 z+0.46 |   +2.5% n  231 z+0.41 
+  los dos ≥2.º día → mas                                          -11.3% n  698 z-3.16 |  -11.8% n  234 z-1.91 |  -13.6% n  231 z-2.19 
+  los dos ≥3.er día → menos                                       +15.2% n  194 z+2.27 |  +11.1% n   55 z+0.86 |   +3.2% n   66 z+0.27 
+  los dos ≥3.er día → mas                                         -24.2% n  194 z-3.62 |  -20.2% n   55 z-1.57 |  -14.3% n   66 z-1.22 
+  cansado ≥1 días vs descansado → descansado                       -1.6% n  743 z-0.46 |   -0.9% n  267 z-0.16 |   +2.5% n  417 z+0.54 
+  cansado ≥1 días vs descansado → el que viene jugando             -7.2% n  743 z-2.10 |   -8.0% n  267 z-1.39 |  -13.1% n  417 z-2.82 
+  cansado ≥2 días vs descansado → descansado                       -1.8% n   35 z-0.11 |  -11.0% n   14 z-0.43 |  -31.6% n   33 z-1.97 · n corta
+  cansado ≥2 días vs descansado → el que viene jugando             -7.3% n   35 z-0.44 |   +2.6% n   14 z+0.10 |  +20.9% n   33 z+1.29 · n corta
+
+[A5 Torneos de noviembre en pista neutral]
+  1.er día → mas                                                  -10.2% n 1364 z-3.99 |  -10.0% n  609 z-2.64 |   -7.9% n  814 z-2.37 
+  1.er día → menos                                                 +1.2% n 1364 z+0.48 |   -0.9% n  609 z-0.23 |   -2.3% n  814 z-0.68 
+  1.er día → fav                                                   -1.2% n 1347 z-0.47 |  -11.2% n  605 z-2.93 |   -6.2% n  811 z-1.86 
+  1.er día → nofav                                                 -7.7% n 1347 z-3.00 |   +0.7% n  605 z+0.17 |   -3.6% n  811 z-1.07 
+  2.º día → mas                                                   -11.1% n 1045 z-3.78 |   -5.7% n  445 z-1.28 |   -2.0% n  467 z-0.45 
+  2.º día → menos                                                  +2.1% n 1045 z+0.71 |   -5.1% n  445 z-1.15 |   -7.9% n  467 z-1.80 
+  2.º día → fav                                                    -3.2% n 1028 z-1.10 |   -6.5% n  439 z-1.46 |  -16.3% n  467 z-3.70 
+  2.º día → nofav                                                  -5.6% n 1028 z-1.92 |   -4.5% n  439 z-1.02 |   +6.5% n  467 z+1.49 
+  3.er día o más → mas                                            -10.7% n  441 z-2.39 |   -0.2% n  169 z-0.03 |   +6.7% n  153 z+0.87 
+  3.er día o más → menos                                           +1.8% n  441 z+0.40 |  -10.8% n  169 z-1.49 |  -16.8% n  153 z-2.20 
+  3.er día o más → fav                                             -3.8% n  432 z-0.84 |   +0.0% n  168 z+0.00 |   -6.4% n  152 z-0.83 
+  3.er día o más → nofav                                           -5.2% n  432 z-1.13 |  -11.2% n  168 z-1.54 |   -3.7% n  152 z-0.48 
+
+[A6 Primer partido de la temporada]
+  de los dos → mas                                                 -3.2% n  639 z-0.84 |  -10.2% n  482 z-2.37 |   +2.7% n  530 z+0.66 
+  de los dos → menos                                               -5.9% n  639 z-1.56 |   -0.7% n  482 z-0.17 |  -13.1% n  530 z-3.19 
+  de los dos → fav                                                 -5.5% n  634 z-1.47 |   -3.8% n  481 z-0.89 |   +4.1% n  529 z+1.01 
+  de los dos → nofav                                               -3.5% n  634 z-0.92 |   -6.9% n  481 z-1.61 |  -14.1% n  529 z-3.43 
+  solo de uno → mas                                                +7.4% n  225 z+1.17 |   -5.3% n  179 z-0.76 |   -7.7% n   70 z-0.68 
+  solo de uno → menos                                             -16.5% n  225 z-2.62 |   -4.1% n  179 z-0.58 |   -2.1% n   70 z-0.18 
+  2.º-3.º de los dos → mas                                         -7.8% n 1507 z-3.21 |   -9.9% n  913 z-3.18 |   -7.3% n 1066 z-2.51 
+  2.º-3.º de los dos → menos                                       -1.1% n 1507 z-0.46 |   -0.7% n  913 z-0.23 |   -2.7% n 1066 z-0.93 
+  2.º-3.º de los dos → fav                                         +0.7% n 1492 z+0.30 |   -7.2% n  908 z-2.31 |   -8.6% n 1063 z-2.95 
+  2.º-3.º de los dos → nofav                                       -9.6% n 1492 z-3.95 |   -3.4% n  908 z-1.10 |   -1.4% n 1063 z-0.47 
+  uno debuta y el otro ya jugó → el que ya jugó                   -13.4% n  225 z-2.12 |   +7.0% n  179 z+1.00 |   -5.3% n   70 z-0.46 
+
+[A7 Conferencias pequeñas (nivel de mercado bajo)]
+  los dos pequeños → local                                         -9.0% n 8305 z-8.70 |   -5.9% n 6168 z-4.94 |   -6.8% n 6118 z-5.62 
+  los dos pequeños → visita                                        +0.1% n 8305 z+0.10 |   -4.0% n 6168 z-3.35 |   -4.4% n 6118 z-3.65 
+  los dos pequeños → fav                                           -9.1% n 8108 z-8.71 |   -6.5% n 6059 z-5.39 |   -5.9% n 6115 z-4.86 
+  los dos pequeños → nofav                                         +0.2% n 8108 z+0.21 |   -3.4% n 6059 z-2.84 |   -5.3% n 6115 z-4.41 
+  los dos pequeños → mas                                           -2.7% n 8305 z-2.56 |   -3.7% n 6168 z-3.09 |   -5.2% n 6118 z-4.29 
+  los dos pequeños → menos                                         -6.3% n 8305 z-6.07 |   -6.4% n 6168 z-5.29 |   -6.1% n 6118 z-5.09 
+  muy pequeños → local                                             -9.7% n 2041 z-4.64 |   -6.8% n 2346 z-3.50 |   -7.3% n 2437 z-3.80 
+  muy pequeños → visita                                            +0.8% n 2041 z+0.37 |   -3.0% n 2346 z-1.55 |   -3.8% n 2437 z-2.00 
+  muy pequeños → fav                                               -8.6% n 1990 z-4.08 |   -6.5% n 2305 z-3.30 |   -4.5% n 2436 z-2.35 
+  muy pequeños → nofav                                             -0.3% n 1990 z-0.14 |   -3.4% n 2305 z-1.71 |   -6.6% n 2436 z-3.44 
+  muy pequeños → mas                                               -2.9% n 2041 z-1.40 |   -4.0% n 2346 z-2.06 |   -6.2% n 2437 z-3.25 
+  muy pequeños → menos                                             -6.0% n 2041 z-2.87 |   -6.0% n 2346 z-3.07 |   -5.0% n 2437 z-2.60 
+  pequeño que recibe a otro, local no favorito → local             -3.6% n 1904 z-1.68 |   -3.5% n 1754 z-1.57 |   -7.2% n 1820 z-3.25 
+  pequeño que recibe a otro, local no favorito → mlloc             -7.5% n 1903 z-2.54 |   -5.3% n 1477 z-1.50 |   -8.8% n 1813 z-2.95 
+  grandes (contraste) → local                                      -1.7% n 1796 z-0.74 |   -0.8% n 1463 z-0.31 |   -4.5% n 1746 z-1.99 
+  grandes (contraste) → visita                                     -7.3% n 1796 z-3.26 |   -9.0% n 1463 z-3.65 |   -6.6% n 1746 z-2.91 
+  grandes (contraste) → mas                                        -8.6% n 1796 z-3.84 |   -5.4% n 1463 z-2.18 |   -9.2% n 1746 z-4.09 
+  grandes (contraste) → menos                                      -0.4% n 1796 z-0.18 |   -4.5% n 1463 z-1.80 |   -1.8% n 1746 z-0.79 
+
+[A8 Paliza prevista]
+  |hándicap| ≥15 → mas                                             -8.7% n 5038 z-6.47 |   -3.4% n 2565 z-1.84 |   -3.2% n 3026 z-1.88 
+  |hándicap| ≥15 → menos                                           -0.4% n 5038 z-0.27 |   -6.9% n 2565 z-3.69 |   -7.0% n 3026 z-4.05 
+  |hándicap| ≥15, desde enero → mas                                -7.0% n 2063 z-3.35 |   +2.4% n  779 z+0.70 |   -2.6% n  722 z-0.74 
+  |hándicap| ≥15, desde enero → menos                              -2.0% n 2063 z-0.95 |  -12.0% n  779 z-3.53 |   -9.0% n  722 z-2.55 
+  |hándicap| ≥20 → mas                                             -8.9% n 1977 z-4.20 |   -2.4% n 1116 z-0.84 |   -4.4% n 1650 z-1.88 
+  |hándicap| ≥20 → menos                                           -0.1% n 1977 z-0.03 |   -8.1% n 1116 z-2.86 |   -5.4% n 1650 z-2.30 
+  |hándicap| ≥20, desde enero → mas                                -4.8% n  482 z-1.12 |   +5.1% n  175 z+0.72 |   +0.1% n  158 z+0.01 
+  |hándicap| ≥20, desde enero → menos                              -4.0% n  482 z-0.94 |  -14.4% n  175 z-2.01 |  -11.1% n  158 z-1.47 
+  |hándicap| ≥25 → mas                                             -4.1% n  712 z-1.15 |   +2.7% n  489 z+0.63 |   -5.9% n  929 z-1.89 
+  |hándicap| ≥25 → menos                                           -4.9% n  712 z-1.39 |  -13.3% n  489 z-3.12 |   -3.6% n  929 z-1.15 
+  |hándicap| ≥25, desde enero → mas                                +3.2% n  101 z+0.35 |  +11.5% n   42 z+0.79 |   +1.9% n   39 z+0.13 · n corta
+  |hándicap| ≥25, desde enero → menos                             -11.9% n  101 z-1.28 |  -20.3% n   42 z-1.40 |  -12.9% n   39 z-0.84 · n corta
+  igualado |h|≤2 → mas                                             -4.2% n 5743 z-3.33 |   -6.8% n 3120 z-4.02 |   -4.3% n 2782 z-2.39 
+  igualado |h|≤2 → menos                                           -4.8% n 5743 z-3.86 |   -3.2% n 3120 z-1.87 |   -6.6% n 2782 z-3.70 
+
+[A9 Parón de exámenes]
+  los dos ≥7 días → mas                                            -4.4% n 1615 z-1.86 |   -1.7% n  989 z-0.57 |   -2.4% n  832 z-0.72 
+  los dos ≥7 días → menos                                          -4.6% n 1615 z-1.96 |   -8.6% n  989 z-2.86 |   -8.3% n  832 z-2.54 
+  solo uno ≥7 días → contra el parado                              -3.0% n 4327 z-2.11 |   -1.9% n 2417 z-0.99 |   -4.0% n 2331 z-2.02 
+  solo uno ≥7 días → el parado                                     -5.9% n 4327 z-4.10 |   -7.9% n 2417 z-4.10 |   -6.6% n 2331 z-3.39 
+  los dos ≥10 días → mas                                           +3.3% n   86 z+0.32 |   +0.7% n  155 z+0.09 |   +1.7% n   93 z+0.17 
+  los dos ≥10 días → menos                                        -12.3% n   86 z-1.20 |  -10.3% n  155 z-1.34 |  -11.9% n   93 z-1.20 
+  solo uno ≥10 días → contra el parado                             -6.2% n  632 z-1.63 |   -3.3% n  648 z-0.90 |   +3.9% n  328 z+0.74 
+  solo uno ≥10 días → el parado                                    -2.8% n  632 z-0.75 |   -6.0% n  648 z-1.62 |  -13.5% n  328 z-2.58 
+
+[A10 Línea frente al nivel del propio mercado]
+  hándicap ≥2 pts más a favor de uno → seguir                      -7.5% n11742 z-8.60 |   -8.4% n 6835 z-7.37 |   -8.2% n 6939 z-7.19 
+  hándicap ≥2 pts → contra                                         -1.4% n11742 z-1.62 |   -1.5% n 6835 z-1.32 |   -2.7% n 6939 z-2.42 
+  total ≥3 por encima → mas                                        -7.9% n 6063 z-6.50 |   -5.8% n 3243 z-3.48 |   -2.3% n 3253 z-1.40 
+  total ≥3 por encima → menos                                      -1.1% n 6063 z-0.88 |   -4.3% n 3243 z-2.57 |   -8.8% n 3253 z-5.31 
+  total ≥3 por debajo → mas                                        -1.5% n 7027 z-1.29 |   -1.4% n 3316 z-0.88 |   -6.0% n 3480 z-3.78 
+  total ≥3 por debajo → menos                                      -7.5% n 7027 z-6.66 |   -8.6% n 3316 z-5.25 |   -5.0% n 3480 z-3.08 
+  hándicap ≥3 pts más a favor de uno → seguir                     -10.2% n 6081 z-8.48 |   -9.2% n 3694 z-5.93 |   -7.2% n 3758 z-4.67 
+  hándicap ≥3 pts → contra                                         +1.3% n 6081 z+1.12 |   -0.6% n 3694 z-0.39 |   -3.6% n 3758 z-2.34 
+  total ≥4 por encima → mas                                        -9.2% n 4173 z-6.31 |   -8.7% n 2116 z-4.26 |   -2.8% n 2168 z-1.38 
+  total ≥4 por encima → menos                                      +0.3% n 4173 z+0.18 |   -1.3% n 2116 z-0.65 |   -8.2% n 2168 z-4.03 
+  total ≥4 por debajo → mas                                        -1.5% n 4768 z-1.06 |   -0.6% n 2143 z-0.31 |   -5.9% n 2255 z-2.96 
+  total ≥4 por debajo → menos                                      -7.5% n 4768 z-5.49 |   -9.5% n 2143 z-4.65 |   -5.0% n 2255 z-2.50 
+  hándicap ≥4 pts más a favor de uno → seguir                     -11.7% n 2955 z-6.73 |  -14.9% n 1905 z-6.91 |   -7.5% n 1868 z-3.40 
+  hándicap ≥4 pts → contra                                         +2.7% n 2955 z+1.58 |   +5.1% n 1905 z+2.38 |   -3.2% n 1868 z-1.46 · PASA
+  total ≥5 por encima → mas                                       -11.1% n 2814 z-6.25 |   -8.8% n 1360 z-3.46 |   -0.8% n 1360 z-0.31 
+  total ≥5 por encima → menos                                      +2.2% n 2814 z+1.21 |   -1.2% n 1360 z-0.47 |  -10.2% n 1360 z-3.98 
+  total ≥5 por debajo → mas                                        +0.7% n 3188 z+0.40 |   +1.7% n 1331 z+0.65 |   -6.0% n 1389 z-2.37 
+  total ≥5 por debajo → menos                                      -9.7% n 3188 z-5.77 |  -11.8% n 1331 z-4.56 |   -4.9% n 1389 z-1.92 
+
+NCAAB masculino, línea de casa: 10 familias, 124 variantes (120 evaluables) · pasan ENTRENO+ELEGIR 1 (azar ≈ 3.0) · ciego ROI>0 y z>1,65: 0 (azar ≈ 0.15) · tras Benjamini-Hochberg 10 %: 0
+   pasa: A10 Línea frente al nivel del propio mercado · hándicap ≥4 pts → contra · CIEGO   -3.2% n 1868 z-1.46 · 98/mes

@@ -20,6 +20,9 @@ on:
         default: '&groups=50'
 permissions:
   contents: write
+concurrency:
+  group: basket-hockey-mundo
+  cancel-in-progress: true
 jobs:
   datos:
     runs-on: ubuntu-latest

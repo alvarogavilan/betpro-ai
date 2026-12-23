@@ -1,0 +1,19 @@
+ncaam calendario ESPN 6300 2025-11-03 2026-04-06
+ncaaw calendario ESPN 6029 2025-11-03 2026-04-05
+{'poly sin precio': 835, 'ncaam poly sin casar': 2318, 'ncaaw kalshi sin casar': 1582}
+ncaam Polymarket todos                      partidos 3138 · menos -3.2% n2578 z-1.74 · más -9.5% n2663 z-5.19
+ncaam Polymarket 3.er enfrentamiento        partidos   69 · menos +23.8% n63 z+2.14 · más -31.4% n62 z-2.74
+ncaam Polymarket 3.er enfr. neutral marzo   partidos   43 · menos +22.9% n41 z+1.63 · más -28.7% n39 z-1.96
+ncaam Polymarket marzo, 1.º o 2.º enfr.     partidos  197 · menos -19.1% n177 z-2.75 · más +1.9% n184 z+0.28
+ncaam Kalshi     todos                      partidos    0 · menos n0 · más n0
+ncaam Kalshi     3.er enfrentamiento        partidos    0 · menos n0 · más n0
+ncaam Kalshi     3.er enfr. neutral marzo   partidos    0 · menos n0 · más n0
+ncaam Kalshi     marzo, 1.º o 2.º enfr.     partidos    0 · menos n0 · más n0
+ncaaw Polymarket todos                      partidos    0 · menos n0 · más n0
+ncaaw Polymarket 3.er enfrentamiento        partidos    0 · menos n0 · más n0
+ncaaw Polymarket 3.er enfr. neutral marzo   partidos    0 · menos n0 · más n0
+ncaaw Polymarket marzo, 1.º o 2.º enfr.     partidos    0 · menos n0 · más n0
+ncaaw Kalshi     todos                      partidos   53 · menos -25.4% n41 z-1.88 · más -9.4% n46 z-0.67
+ncaaw Kalshi     3.er enfrentamiento        partidos    0 · menos n0 · más n0
+ncaaw Kalshi     3.er enfr. neutral marzo   partidos    0 · menos n0 · más n0
+ncaaw Kalshi     marzo, 1.º o 2.º enfr.     partidos   51 · menos -31.1% n39 z-2.29 · más -5.3% n44 z-0.37

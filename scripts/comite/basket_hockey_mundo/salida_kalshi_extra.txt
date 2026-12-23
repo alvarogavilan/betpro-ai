@@ -1,0 +1,146 @@
+orden igual que en Polymarket (1 = igual): {np.str_('LNBELITE'): (187, 0.0), np.str_('BBSERIEA'): (144, 0.1), np.str_('BBSERIEA2'): (2, 0.5)}
+base hockey: partidos 888 con precio 672 por fase [268, 98, 306] · favorito -16.0% · no favorito -2.8% · también en Polymarket 0
+base basket: partidos 1866 con precio 1630 por fase [621, 533, 476] · favorito -6.4% · no favorito -11.4% · también en Polymarket 333
+base ncaaw: partidos 0 con precio 0 por fase [0, 0, 0] · favorito +nan% · no favorito +nan% · también en Polymarket 0
+
+[K1 hockey, uno jugó ayer]
+  todas → el descansado                                                — n    1        |       — n    1        |  +83.4% n    2 z+1.84 · n corta
+  todas → el que jugó                                                  — n    1        |       — n    1        | -100.0% n    2 z+0.00 · n corta
+  sin precio en Polymarket (independiente) → el descansado             — n    1        |       — n    1        |  +83.4% n    2 z+1.84 · n corta
+  sin precio en Polymarket (independiente) → el que jugó               — n    1        |       — n    1        | -100.0% n    2 z+0.00 · n corta
+  AHL → el descansado                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  AHL → el que jugó                                                    — n    0        |       — n    0        |       — n    0        · n corta
+  KHL → el descansado                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  KHL → el que jugó                                                    — n    0        |       — n    0        |       — n    0        · n corta
+  Europa → el descansado                                               — n    1        |       — n    1        |  +83.4% n    2 z+1.84 · n corta
+  Europa → el que jugó                                                 — n    1        |       — n    1        | -100.0% n    2 z+0.00 · n corta
+  descansado en casa → el descansado                                   — n    1        |       — n    0        |       — n    0        · n corta
+  descansado en casa → el que jugó                                     — n    1        |       — n    0        |       — n    1        · n corta
+  descansado fuera → el descansado                                     — n    0        |       — n    1        |  +83.4% n    2 z+1.84 · n corta
+  descansado fuera → el que jugó                                       — n    0        |       — n    1        |       — n    1        · n corta
+  3.er partido en 4 días → el otro                                     — n    0        |       — n    0        |       — n    0        · n corta
+  3.er partido en 4 días → el cansado                                  — n    0        |       — n    0        |       — n    0        · n corta
+  los dos jugaron ayer → local                                    -23.5% n   85 z-2.50 |  -13.3% n   34 z-0.94 |   +6.3% n   99 z+0.68 
+  los dos jugaron ayer → visitante                                -31.9% n   71 z-3.02 |  -35.4% n   28 z-2.32 |  -15.2% n   94 z-1.38 · n corta
+
+[K2 Asia, uno jugó ayer]
+  KBL → el descansado                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  KBL → el que jugó                                                    — n    0        |       — n    0        |       — n    0        · n corta
+  CBA → el descansado                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  CBA → el que jugó                                                    — n    0        |       — n    0        |       — n    0        · n corta
+  NBL → el descansado                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  NBL → el que jugó                                                    — n    0        |       — n    0        |       — n    0        · n corta
+  Asia y Australia → el descansado                                     — n    0        |       — n    0        |       — n    0        · n corta
+  Asia y Australia → el que jugó                                       — n    0        |       — n    0        |       — n    0        · n corta
+
+[K3 Europa]
+  solo uno jugó ≤2 días antes → el descansado                          — n    0        |       — n    0        |       — n    0        · n corta
+  … → el que jugó                                                      — n    0        |       — n    0        |       — n    0        · n corta
+  liga nacional: solo uno jugó ≤2 días antes → el descansado           — n    0        |       — n    0        |       — n    0        · n corta
+  liga nacional: … → el que jugó                                       — n    0        |       — n    0        |       — n    0        · n corta
+
+[K4 NCAAB mujeres]
+  una jugó ayer → la descansada                                        — n    0        |       — n    0        |       — n    0        · n corta
+  una jugó ayer → la otra                                              — n    0        |       — n    0        |       — n    0        · n corta
+
+[K5 por liga]
+  ABA favorito                                                     -9.6% n   72 z-1.19 |   -6.1% n   48 z-0.67 |  -24.0% n   52 z-2.65 
+  ABA no favorito                                                 -42.5% n   66 z-3.27 |  -10.3% n   46 z-0.45 |  -16.5% n   46 z-0.81 
+  ABA local                                                        -9.5% n   70 z-1.06 |   -2.2% n   45 z-0.13 |  -16.5% n   47 z-1.11 
+  ABA visitante                                                   -41.6% n   68 z-3.44 |  -13.7% n   49 z-0.78 |  -24.1% n   51 z-1.57 
+  BBSERIEA favorito                                                +8.3% n   43 z+0.86 |  -10.4% n   67 z-1.22 |  -19.6% n   34 z-1.63 · n corta
+  BBSERIEA no favorito                                            -27.2% n   45 z-1.33 |   +6.1% n   63 z+0.34 |  +14.3% n   29 z+0.51 · n corta
+  BBSERIEA local                                                  -12.2% n   42 z-1.07 |   +4.6% n   63 z+0.40 |   +6.2% n   27 z+0.36 · n corta
+  BBSERIEA visitante                                               -7.7% n   46 z-0.39 |   -9.0% n   67 z-0.58 |  -11.7% n   36 z-0.53 · n corta
+  BBSERIEA2 favorito                                                   — n    0        |  +24.1% n   22 z+2.42 |  -17.3% n   24 z-1.14 · n corta
+  BBSERIEA2 no favorito                                                — n    0        |  +52.1% n   24 z+0.79 |  -33.8% n   26 z-1.36 · n corta
+  BBSERIEA2 local                                                      — n    0        |   -1.8% n   21 z-0.14 |   +6.4% n   21 z+0.33 · n corta
+  BBSERIEA2 visitante                                                  — n    0        |  +72.7% n   25 z+1.16 |  -49.2% n   29 z-2.43 · n corta
+  BLEAGUEONE favorito                                                  — n    0        |       — n    0        |  -10.5% n   38 z-1.10 · n corta
+  BLEAGUEONE no favorito                                               — n    0        |       — n    0        |   -7.5% n   28 z-0.25 · n corta
+  BLEAGUEONE local                                                     — n    0        |       — n    0        |   +2.6% n   31 z+0.12 · n corta
+  BLEAGUEONE visitante                                                 — n    0        |       — n    0        |  -19.7% n   35 z-1.17 · n corta
+  FIBA favorito                                                    +1.2% n   71 z+0.18 |   -7.6% n  155 z-1.73 |  -23.0% n   33 z-2.13 
+  FIBA no favorito                                                 -2.2% n   71 z-0.07 |  -15.5% n  157 z-1.06 |  +16.4% n   33 z+0.55 
+  FIBA local                                                      -32.8% n   71 z-2.92 |  -14.9% n  157 z-1.79 |   -7.6% n   33 z-0.29 
+  FIBA visitante                                                  +31.7% n   71 z+1.05 |   -8.2% n  155 z-0.63 |   +1.0% n   33 z+0.06 
+  JBLEAGUE favorito                                                -9.5% n  294 z-2.50 |   -6.6% n   93 z-0.97 |   -4.6% n  156 z-0.92 
+  JBLEAGUE no favorito                                             -5.0% n  310 z-0.56 |   -0.6% n   90 z-0.04 |  -25.6% n  154 z-2.39 
+  JBLEAGUE local                                                   -5.6% n  301 z-0.83 |  -14.3% n   93 z-1.42 |   -6.3% n  157 z-0.81 
+  JBLEAGUE visitante                                               -8.7% n  303 z-1.24 |   +7.4% n   90 z+0.53 |  -24.0% n  153 z-2.70 
+  LNBELITE favorito                                                -3.3% n   90 z-0.52 |   +5.5% n   70 z+0.70 |   -2.2% n   29 z-0.16 · n corta
+  LNBELITE no favorito                                            -21.7% n   90 z-1.00 |  -23.3% n   69 z-1.25 |   +7.8% n   29 z+0.27 · n corta
+  LNBELITE local                                                  -16.7% n   90 z-2.00 |  -21.0% n   68 z-1.92 |   +5.0% n   26 z+0.23 · n corta
+  LNBELITE visitante                                               -8.3% n   90 z-0.40 |   +2.8% n   71 z+0.17 |   +1.0% n   32 z+0.04 
+  LNBELITE2 favorito                                                   — n    0        |   -1.3% n   27 z-0.09 |   +8.4% n   28 z+0.61 · n corta
+  LNBELITE2 no favorito                                                — n    0        |  +14.8% n   20 z+0.44 |  -37.2% n   37 z-1.83 · n corta
+  LNBELITE2 local                                                      — n    0        |  +14.3% n   26 z+0.96 |   +4.9% n   25 z+0.28 · n corta
+  LNBELITE2 visitante                                                  — n    0        |   -5.2% n   21 z-0.16 |  -31.6% n   40 z-1.73 · n corta
+  NCAAH favorito                                                       — n    0        |  -17.1% n   93 z-2.36 |  -12.1% n  281 z-2.86 · n corta
+  NCAAH no favorito                                                    — n    0        |  -24.3% n   71 z-1.90 |   +6.3% n  235 z+0.64 · n corta
+  NCAAH local                                                          — n    0        |   -5.9% n   87 z-0.64 |   +1.2% n  258 z+0.20 · n corta
+  NCAAH visitante                                                      — n    0        |  -36.4% n   77 z-3.61 |   -8.7% n  258 z-1.09 · n corta
+  NCAAHOCKEY favorito                                             -19.8% n  253 z-4.59 |       — n    0        |       — n    0        · n corta
+  NCAAHOCKEY no favorito                                           -6.0% n  187 z-0.33 |       — n    0        |       — n    0        · n corta
+  NCAAHOCKEY local                                                -16.9% n  235 z-3.18 |       — n    0        |       — n    0        · n corta
+  NCAAHOCKEY visitante                                            -10.5% n  205 z-0.64 |       — n    0        |       — n    0        · n corta
+
+[K6 calibración hockey]
+  favorito 0.5-0.6                                                -22.8% n   73 z-2.35 |   -5.7% n   31 z-0.39 |  -15.9% n  103 z-1.88 
+  no favorito 0.5-0.6                                             -22.0% n   71 z-2.00 |  -35.4% n   26 z-2.14 |   +2.7% n   90 z+0.25 · n corta
+  favorito 0.6-0.7                                                -14.4% n   73 z-1.74 |  -19.6% n   27 z-1.48 |  -15.6% n   63 z-1.67 · n corta
+  no favorito 0.6-0.7                                             -34.3% n   66 z-2.63 |   -6.0% n   24 z-0.25 |  +19.2% n   56 z+1.11 · n corta
+  favorito 0.7-0.8                                                -16.6% n   41 z-1.75 |  -39.8% n   21 z-2.81 |   -2.5% n   68 z-0.36 · n corta
+  no favorito 0.7-0.8                                             +75.8% n   36 z+0.86 |  -10.1% n   16 z-0.29 |   +2.8% n   53 z+0.13 · n corta
+  favorito 0.8-0.9                                                -13.9% n   39 z-1.69 |   -7.8% n   10 z-0.51 |  -13.9% n   35 z-1.60 · n corta
+  no favorito 0.8-0.9                                              -2.3% n   14 z-0.04 | -100.0% n    5 z+0.00 |   -1.3% n   26 z-0.03 · n corta
+  favorito 0.9-1.0                                                -39.6% n   27 z-4.02 |   +7.0% n    4 z+7.16 |  -11.5% n   12 z-0.97 · n corta
+  no favorito 0.9-1.0                                                  — n    0        |       — n    0        |   +4.5% n   10 z+0.04 · n corta
+
+[K7 movimiento hockey]
+  ≥3 c → seguir                                                   +16.4% n   37 z+0.88 |  -29.0% n   14 z-1.22 |  -19.4% n   58 z-1.62 · n corta
+  ≥3 c → contra                                                   -31.3% n   34 z-1.63 |   -5.2% n   14 z-0.20 |   +6.9% n   51 z+0.42 · n corta
+  ≥6 c → seguir                                                    +9.0% n   23 z+0.33 |  -37.2% n   12 z-1.64 |  -15.1% n   39 z-0.97 · n corta
+  ≥6 c → contra                                                   -15.9% n   21 z-0.64 |   -6.8% n   12 z-0.25 |   +4.8% n   32 z+0.23 · n corta
+
+[K6 calibración basket]
+  favorito 0.5-0.6                                                -10.3% n  127 z-1.36 |   -6.2% n   82 z-0.63 |  -18.1% n   85 z-1.86 
+  no favorito 0.5-0.6                                             -10.1% n  127 z-1.12 |   -5.5% n   80 z-0.46 |   -4.6% n   73 z-0.37 
+  favorito 0.6-0.7                                                 -3.9% n  126 z-0.63 |   -2.1% n  127 z-0.33 |  -12.6% n   89 z-1.64 
+  no favorito 0.6-0.7                                             -24.1% n  129 z-2.31 |   +5.2% n  120 z+0.43 |  -11.3% n   91 z-0.84 
+  favorito 0.7-0.8                                                -10.9% n  154 z-2.24 |  -10.9% n  115 z-1.88 |  -14.8% n  108 z-2.42 
+  no favorito 0.7-0.8                                              +7.4% n  156 z+0.58 |  +16.3% n  115 z+1.00 |  +23.7% n  110 z+1.47 
+  favorito 0.8-0.9                                                 +0.4% n  110 z+0.11 |   -0.5% n   79 z-0.11 |   -0.6% n   70 z-0.12 
+  no favorito 0.8-0.9                                             -22.1% n  117 z-1.15 |   +9.3% n   76 z+0.32 |  -44.1% n   64 z-2.18 
+  favorito 0.9-1.0                                                 +1.9% n   53 z+0.66 |   +2.1% n   79 z+1.12 |   +6.1% n   42 z+16.13 · n corta
+  no favorito 0.9-1.0                                             -35.1% n   53 z-0.77 |  -69.4% n   78 z-3.20 | -100.0% n   44 z+0.00 · n corta
+
+[K7 movimiento basket]
+  ≥3 c → seguir                                                    -3.0% n  139 z-0.36 |   -0.2% n  139 z-0.02 |   -5.9% n   91 z-0.60 
+  ≥3 c → contra                                                   -19.0% n  141 z-1.19 |  -19.2% n  136 z-1.56 |  -35.4% n   81 z-2.77 
+  ≥6 c → seguir                                                   +13.5% n   95 z+1.26 |   -3.7% n   85 z-0.37 |   +6.1% n   55 z+0.61 
+  ≥6 c → contra                                                   -47.5% n  100 z-5.07 |  -17.6% n   83 z-1.17 |  -53.7% n   47 z-3.53 
+
+[K6 calibración ncaaw]
+  favorito 0.5-0.6                                                     — n    0        |       — n    0        |       — n    0        · n corta
+  no favorito 0.5-0.6                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  favorito 0.6-0.7                                                     — n    0        |       — n    0        |       — n    0        · n corta
+  no favorito 0.6-0.7                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  favorito 0.7-0.8                                                     — n    0        |       — n    0        |       — n    0        · n corta
+  no favorito 0.7-0.8                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  favorito 0.8-0.9                                                     — n    0        |       — n    0        |       — n    0        · n corta
+  no favorito 0.8-0.9                                                  — n    0        |       — n    0        |       — n    0        · n corta
+  favorito 0.9-1.0                                                     — n    0        |       — n    0        |       — n    0        · n corta
+  no favorito 0.9-1.0                                                  — n    0        |       — n    0        |       — n    0        · n corta
+
+[K7 movimiento ncaaw]
+  ≥3 c → seguir                                                        — n    0        |       — n    0        |       — n    0        · n corta
+  ≥3 c → contra                                                        — n    0        |       — n    0        |       — n    0        · n corta
+  ≥6 c → seguir                                                        — n    0        |       — n    0        |       — n    0        · n corta
+  ≥6 c → contra                                                        — n    0        |       — n    0        |       — n    0        · n corta
+
+Kalshi, ganador: 11 familias, 114 variantes (27 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.7) · ciego ROI>0 y z>1,65: 0 (azar ≈ 0.03) · tras Benjamini-Hochberg 10 %: 0
+
+Hockey, uno jugó ayer y el otro no: resultado − precio del CANSADO (sin comisión)
+  todas                n    6  -33.5 pp z -2.32
+  sin Polymarket       n    6  -33.5 pp z -2.32

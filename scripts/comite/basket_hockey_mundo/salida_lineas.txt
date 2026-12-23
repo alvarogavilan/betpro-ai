@@ -1,0 +1,111 @@
+
+[K8 CBASPREAD]
+  cubre el equipo del mercado                                     -39.2% n    8 z-1.32 |  -25.3% n   32 z-1.55 |   +4.2% n   93 z+0.42 · n corta
+  no cubre                                                        +50.4% n    3 z+0.66 |   +4.7% n   38 z+0.30 |   -6.9% n   85 z-0.67 · n corta
+  línea alta (> mediana): cubre el equipo del mercado            -100.0% n    3 z+0.00 |  -24.1% n   17 z-1.05 |   -8.1% n   35 z-0.49 · n corta
+  línea alta: no cubre                                           +125.5% n    2 z+6.16 |  -12.2% n   19 z-0.56 |   +4.4% n   36 z+0.28 · n corta
+  línea baja: cubre el equipo del mercado                          -2.7% n    5 z-0.07 |  -26.7% n   15 z-1.11 |  +11.7% n   58 z+0.93 · n corta
+  línea baja: no cubre                                                 — n    1        |  +21.6% n   19 z+0.98 |  -15.2% n   49 z-1.12 · n corta
+
+[K8 CBATOTAL]
+  más                                                              -6.3% n   10 z-0.20 |  -33.1% n   37 z-2.17 |  -13.5% n   90 z-1.33 · n corta
+  menos                                                            -2.2% n    7 z-0.06 |  +18.9% n   34 z+1.23 |   -7.0% n   77 z-0.64 · n corta
+  línea alta (> mediana): más                                     +17.1% n    8 z+0.49 |  -67.7% n   12 z-3.10 |  -20.0% n   37 z-1.30 · n corta
+  línea alta: menos                                               -13.4% n    6 z-0.34 |  +53.8% n   13 z+2.77 |   -6.3% n   30 z-0.36 · n corta
+  línea baja: más                                                -100.0% n    2 z+0.00 |  -16.5% n   25 z-0.85 |   -8.9% n   53 z-0.66 · n corta
+  línea baja: menos                                                    — n    1        |   -2.7% n   21 z-0.13 |   -7.4% n   47 z-0.53 · n corta
+
+[K8 EUROLEAGUESPREAD]
+  cubre el equipo del mercado                                     +24.6% n    6 z+0.62 |   +0.7% n   72 z+0.06 |   +4.8% n   91 z+0.47 · n corta
+  no cubre                                                       -100.0% n    2 z+0.00 |   -1.2% n   65 z-0.11 |   -2.2% n   83 z-0.21 · n corta
+  línea alta (> mediana): cubre el equipo del mercado             +30.2% n    3 z+0.46 |   -8.9% n   15 z-0.34 |  +32.1% n   15 z+1.27 · n corta
+  línea alta: no cubre                                                 — n    1        |  +14.7% n   13 z+0.55 |  -40.1% n   12 z-1.57 · n corta
+  línea baja: cubre el equipo del mercado                         +19.0% n    3 z+0.32 |   +3.2% n   57 z+0.25 |   -0.6% n   76 z-0.06 · n corta
+  línea baja: no cubre                                                 — n    1        |   -5.2% n   52 z-0.39 |   +4.3% n   71 z+0.37 · n corta
+
+[K8 EUROLEAGUETOTAL]
+  más                                                             -60.7% n    9 z-2.33 |   +1.3% n   76 z+0.11 |   -9.1% n   95 z-0.92 · n corta
+  menos                                                          +1368.2% n    7 z+1.04 |  -11.4% n   63 z-0.96 |   -1.8% n   65 z-0.15 · n corta
+  línea alta (> mediana): más                                     -53.5% n    4 z-1.15 |   +6.1% n   16 z+0.25 |   +9.8% n   32 z+0.55 · n corta
+  línea alta: menos                                              +4667.3% n    2 z+1.02 |  -13.1% n   13 z-0.48 |  -16.9% n   21 z-0.78 · n corta
+  línea baja: más                                                 -66.5% n    5 z-1.99 |   -0.0% n   60 z-0.00 |  -18.8% n   63 z-1.57 · n corta
+  línea baja: menos                                               +48.5% n    5 z+1.30 |  -11.0% n   50 z-0.83 |   +5.4% n   44 z+0.37 · n corta
+
+[K8 KBLSPREAD]
+  cubre el equipo del mercado                                          — n    0        |       — n    0        |   +0.9% n   31 z+0.05 · n corta
+  no cubre                                                             — n    0        |       — n    0        |   -9.6% n   24 z-0.50 · n corta
+  línea alta (> mediana): cubre el equipo del mercado                  — n    0        |       — n    0        |  +39.6% n    4 z+0.85 · n corta
+  línea alta: no cubre                                                 — n    0        |       — n    0        |  -57.4% n    4 z-1.35 · n corta
+  línea baja: cubre el equipo del mercado                              — n    0        |       — n    0        |   -4.8% n   27 z-0.27 · n corta
+  línea baja: no cubre                                                 — n    0        |       — n    0        |   +0.0% n   20 z+0.00 · n corta
+
+[K8 KBLTOTAL]
+  más                                                                  — n    0        |       — n    0        |  -17.5% n   27 z-0.97 · n corta
+  menos                                                                — n    0        |       — n    0        |  +16.1% n   24 z+0.78 · n corta
+  línea alta (> mediana): más                                          — n    0        |       — n    0        |  -23.6% n   15 z-0.94 · n corta
+  línea alta: menos                                                    — n    0        |       — n    0        |  +13.5% n   12 z+0.46 · n corta
+  línea baja: más                                                      — n    0        |       — n    0        |   -9.9% n   12 z-0.36 · n corta
+  línea baja: menos                                                    — n    0        |       — n    0        |  +18.8% n   12 z+0.61 · n corta
+
+[K8 NBLSPREAD]
+  cubre el equipo del mercado                                          — n    0        |  -23.1% n   42 z-1.57 |   -7.5% n   51 z-0.54 · n corta
+  no cubre                                                             — n    0        |  +10.8% n   34 z+0.71 |   +2.3% n   44 z+0.16 · n corta
+  línea alta (> mediana): cubre el equipo del mercado                  — n    0        |  -29.4% n    6 z-0.66 |  +14.1% n    5 z+0.30 · n corta
+  línea alta: no cubre                                                 — n    0        |  -31.3% n    5 z-0.74 |  -46.0% n    3 z-0.85 · n corta
+  línea baja: cubre el equipo del mercado                              — n    0        |  -22.0% n   36 z-1.40 |   -9.9% n   46 z-0.67 · n corta
+  línea baja: no cubre                                                 — n    0        |  +18.0% n   29 z+1.11 |   +5.8% n   41 z+0.39 · n corta
+
+[K8 NBLTOTAL]
+  más                                                                  — n    0        |   -3.7% n   40 z-0.25 |   +1.6% n   50 z+0.12 · n corta
+  menos                                                                — n    0        |  -18.6% n   39 z-1.23 |   -8.9% n   44 z-0.60 · n corta
+  línea alta (> mediana): más                                          — n    0        |  -74.8% n    7 z-2.97 |  +13.7% n   14 z+0.50 · n corta
+  línea alta: menos                                                    — n    0        |  +45.7% n    5 z+1.22 |  -19.8% n   13 z-0.77 · n corta
+  línea baja: más                                                      — n    0        |  +11.4% n   33 z+0.71 |   -3.1% n   36 z-0.21 · n corta
+  línea baja: menos                                                    — n    0        |  -28.0% n   34 z-1.75 |   -4.3% n   31 z-0.23 · n corta
+
+[K8 NCAAWBSPREAD]
+  cubre el equipo del mercado                                          — n    0        |   +5.5% n   58 z+0.44 |   -4.6% n  362 z-0.95 · n corta
+  no cubre                                                             — n    0        |  -27.6% n   53 z-2.20 |  -11.7% n  311 z-2.23 · n corta
+  línea alta (> mediana): cubre el equipo del mercado                  — n    0        |   +3.9% n   28 z+0.21 |  -17.4% n  157 z-2.40 · n corta
+  línea alta: no cubre                                                 — n    0        |  -38.2% n   23 z-2.08 |   -5.2% n  141 z-0.67 · n corta
+  línea baja: cubre el equipo del mercado                              — n    0        |   +6.9% n   30 z+0.42 |   +5.2% n  205 z+0.79 · n corta
+  línea baja: no cubre                                                 — n    0        |  -19.5% n   30 z-1.14 |  -17.1% n  170 z-2.40 · n corta
+
+[K8 NCAAWBTOTAL]
+  más                                                                  — n    0        |  -16.0% n   99 z-1.75 |   -7.7% n 1158 z-2.81 · n corta
+  menos                                                                — n    0        |  -14.6% n   80 z-1.50 |   -5.1% n 1065 z-1.81 · n corta
+  línea alta (> mediana): más                                          — n    0        |  -24.9% n   59 z-2.07 |   -8.3% n  432 z-1.87 · n corta
+  línea alta: menos                                                    — n    0        |   +1.1% n   49 z+0.09 |   -7.7% n  419 z-1.70 · n corta
+  línea baja: más                                                      — n    0        |   -2.8% n   40 z-0.20 |   -7.3% n  726 z-2.11 · n corta
+  línea baja: menos                                                    — n    0        |  -39.5% n   31 z-2.58 |   -3.5% n  646 z-0.95 · n corta
+
+Kalshi, totales y hándicap: 10 familias, 60 variantes (0 evaluables) · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0) · ciego ROI>0 y z>1,65: 0 (azar ≈ 0.00) · tras Benjamini-Hochberg 10 %: 0
+
+Escalera completa (z por partido): resultado − precio del «sí» por tramo
+  CBASPREAD        0.2-0.4 partidos    63  -2.1 pp z -0.40 · sí   +0.8% · no   +1.2% z +0.13
+  CBASPREAD        0.4-0.6 partidos   153  -1.6 pp z -0.41 · sí   -8.6% · no   +0.2% z +0.02
+  CBATOTAL         0.4-0.6 partidos   158  -4.2 pp z -1.12 · sí  -14.4% · no   -3.4% z -0.43
+  EUROLEAGUESPREAD 0.0-0.2 partidos   115  -0.5 pp z -0.23 · sí  -17.7% · no   -1.6% z -0.51
+  EUROLEAGUESPREAD 0.2-0.4 partidos   125  +1.2 pp z +0.34 · sí   -7.7% · no   -6.4% z -1.04
+  EUROLEAGUESPREAD 0.4-0.6 partidos   178  +2.6 pp z +0.73 · sí   +4.4% · no   -2.9% z -0.40
+  EUROLEAGUESPREAD 0.6-0.8 partidos    60  -3.5 pp z -0.56 · sí   -7.5% · no  -28.3% z -1.02
+  EUROLEAGUETOTAL  0.0-0.2 partidos    62  +9.6 pp z +1.89 · sí +580.5% · no   -2.5% z -0.48
+  EUROLEAGUETOTAL  0.2-0.4 partidos    82  -2.3 pp z -0.47 · sí  -18.7% · no   -5.4% z -0.63
+  EUROLEAGUETOTAL  0.4-0.6 partidos   177  -1.0 pp z -0.28 · sí   -6.5% · no  +57.6% z +0.89
+  EUROLEAGUETOTAL  0.6-0.8 partidos   128  -9.0 pp z -2.11 · sí  -16.0% · no   -5.8% z -0.25
+  EUROLEAGUETOTAL  0.8-1.0 partidos    90  -5.7 pp z -1.90 · sí   -6.4% · no -100.0% z +0.00
+  NBLSPREAD        0.2-0.4 partidos    71  +2.6 pp z +0.57 · sí  +13.2% · no  -17.6% z -1.75
+  NBLSPREAD        0.4-0.6 partidos    93  -1.5 pp z -0.31 · sí   -9.6% · no   +3.5% z +0.35
+  NBLTOTAL         0.4-0.6 partidos    83  +4.2 pp z +0.77 · sí   +4.1% · no  -15.6% z -1.42
+  NBLTOTAL         0.6-0.8 partidos    62  -2.7 pp z -0.44 · sí   -7.4% · no   -5.6% z -0.23
+  NBLTOTAL         0.8-1.0 partidos    68  -1.3 pp z -0.58 · sí   -1.5% · no +124.6% z +0.55
+  NCAAWBSPREAD     0.0-0.2 partidos   429  -2.4 pp z -3.69 · sí  -78.1% · no   +0.7% z +0.93
+  NCAAWBSPREAD     0.2-0.4 partidos   289  +0.4 pp z +0.15 · sí   -8.3% · no   -8.4% z -2.14
+  NCAAWBSPREAD     0.4-0.6 partidos   467  +0.8 pp z +0.37 · sí   -3.6% · no  -10.8% z -2.36
+  NCAAWBSPREAD     0.6-0.8 partidos   254  -3.0 pp z -1.02 · sí   -9.8% · no  -14.8% z -1.35
+  NCAAWBSPREAD     0.8-1.0 partidos   167  -1.4 pp z -0.68 · sí   -3.9% · no  -37.1% z -2.04
+  NCAAWBTOTAL      0.0-0.2 partidos   962  -2.4 pp z -5.03 · sí  -87.6% · no   +0.9% z +1.73
+  NCAAWBTOTAL      0.2-0.4 partidos   809  -3.6 pp z -2.39 · sí  -24.3% · no   -0.2% z -0.10
+  NCAAWBTOTAL      0.4-0.6 partidos  1527  +0.1 pp z +0.07 · sí   -8.3% · no   -6.9% z -2.67
+  NCAAWBTOTAL      0.6-0.8 partidos   809  +1.7 pp z +1.11 · sí   -4.0% · no  -38.6% z -7.00
+  NCAAWBTOTAL      0.8-1.0 partidos  1268  +1.5 pp z +3.91 · sí   +0.0% · no  -64.3% z -3.76
