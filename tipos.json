@@ -20,14 +20,14 @@
   "ultimo": "2026-12-22T23:58:49Z"
  },
  "greyhound_racing_race": {
-  "eventos": 209,
+  "eventos": 215,
   "registrado": true,
-  "ultimo": "2026-12-23T06:09:12Z"
+  "ultimo": "2026-12-23T06:19:12Z"
  },
  "horse_racing_race": {
-  "eventos": 217,
+  "eventos": 226,
   "registrado": true,
-  "ultimo": "2026-12-23T06:09:12Z"
+  "ultimo": "2026-12-23T06:19:12Z"
  },
  "american_football_match": {
   "eventos": 4,
@@ -40,13 +40,13 @@
   "ultimo": "2026-12-23T01:58:49Z"
  },
  "cricket_match": {
-  "eventos": 20,
+  "eventos": 24,
   "registrado": true,
-  "ultimo": "2026-12-23T05:49:12Z"
+  "ultimo": "2026-12-23T06:19:12Z"
  },
  "handball_match": {
-  "eventos": 1,
+  "eventos": 2,
   "registrado": true,
-  "ultimo": "2026-12-23T05:49:12Z"
+  "ultimo": "2026-12-23T06:19:12Z"
  }
 }
