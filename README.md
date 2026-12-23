@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 15:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 15:46 UTC.
 
 ## Balance
 
@@ -17,10 +17,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | Menos de 1,5 goles del partido (iba 0-1, min 87) | 1,34 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Al Ittihad Kalba – Baniyas | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Laci – Skenderbeu | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Partizani – AF Elbasani | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Shahin Bandar Ameri – Beasat Kermanshah | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Sivasspor – Samsunspor | Menos de 2,5 goles del partido (iba 0-2, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Uthai Thani FC – Buriram United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
@@ -31,7 +32,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-23 | directo_lab | Naft Gachsaran – Mes Rafsanjan | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Sukhothai FC – BG Pathum United | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Partizani – AF Elbasani | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
-| 2026-12-23 | directo_lab | Rasisalai United – Prachuap FC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Rasisalai United – Prachuap FC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-0 | 0,00 € |
 | 2026-12-23 | directo_lab | Shahin Bandar Ameri – Beasat Kermanshah | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Sivasspor – Samsunspor | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Malavan – Esteghlal | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-2 al descanso | 0,00 € |
