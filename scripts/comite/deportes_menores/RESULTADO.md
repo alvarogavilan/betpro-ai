@@ -52,6 +52,11 @@ El parche del laboratorio añade 2 hipótesis y una ventana de fechas opcional e
 - Bádminton, squash, pádel, futsal, floorball, bandy, waterpolo, curling, bolos, softball, hurling y fútbol gaélico, sumo, petanca, netball: no hay precio gratuito ni histórico ni en los tres registros propios.
 - Descartadas por margen: balonmano en Smarkets (15 %) y vóley (8 %).
 
+## Desviaciones del protocolo
+- No se probaron rachas, rocío, viaje del visitante ni State of Origin (sin rachas ni humedad en el archivo de tiempo, o sin dato fiable). Se usó ERA5 en todos los años, no previsión.
+- Se añadió, antes de mirar el ciego, un mínimo de 15 partidos en ENTRENO y en ELEGIR para ser candidata.
+- La liquidación de 2021-22 se corrigió antes de mirar el ciego (ver «Trampas»).
+
 ## Inventario
 Oferta de las casas: conocimiento público, sin entrar en sus webs; puede variar por país y fecha. «Hoy»: Smarkets 9-22/12, Polymarket y Kalshi 11-21/12 según los registros propios.
 
