@@ -1,0 +1,28 @@
+
+## comisión 5%, cogiendo el precio en contra
+  cierre                             n   710 ( 25.2/mes) EV +3.16% real +5.08% z +1.78 · salta 3.10% (esperado 2.28%) · €/mes a 100 €: EV +79 real +128 · dinero puesto 483 € · meses verdes 44%
+  días antes                         n   542 ( 19.2/mes) EV +3.24% real +4.94% z +1.27 · salta 2.77% (esperado 2.45%) · €/mes a 100 €: EV +62 real +95 · dinero puesto 516 € · meses verdes 42%
+  las dos                            n  1130 ( 40.1/mes) EV +3.12% real +5.61% z +2.25 · salta 3.01% (esperado 2.33%) · €/mes a 100 €: EV +125 real +225 · dinero puesto 485 € · meses verdes 50%
+   con saldo total de 1000 €: esperado +47, habría dado +77 €/mes · 3000 €: esperado +88, habría dado +216 €/mes · 5000 €: esperado +107, habría dado +243 €/mes
+
+## comisión 5%, pidiendo a mitad de horquilla
+  cierre                             n  1200 ( 42.6/mes) EV +3.29% real +4.37% z +2.18 · salta 2.92% (esperado 2.24%) · €/mes a 100 €: EV +140 real +186 · dinero puesto 461 € · meses verdes 44%
+  días antes                         n  1478 ( 52.4/mes) EV +3.49% real +8.84% z +3.63 · salta 3.38% (esperado 2.27%) · €/mes a 100 €: EV +183 real +463 · dinero puesto 470 € · meses verdes 63%
+  las dos                            n  2345 ( 83.2/mes) EV +3.29% real +6.61% z +3.86 · salta 3.07% (esperado 2.23%) · €/mes a 100 €: EV +274 real +550 · dinero puesto 456 € · meses verdes 67%
+   con saldo total de 1000 €: esperado +69, habría dado +92 €/mes · 3000 €: esperado +142, habría dado +186 €/mes · 5000 €: esperado +188, habría dado +254 €/mes
+
+## comisión 2%, cogiendo el precio en contra
+  cierre                             n  1785 ( 63.3/mes) EV +3.14% real +4.90% z +2.98 · salta 2.80% (esperado 2.25%) · €/mes a 100 €: EV +199 real +310 · dinero puesto 417 € · meses verdes 48%
+  días antes                         n  1467 ( 52.0/mes) EV +3.14% real +7.04% z +3.32 · salta 3.34% (esperado 2.35%) · €/mes a 100 €: EV +164 real +367 · dinero puesto 442 € · meses verdes 65%
+  las dos                            n  2829 (100.4/mes) EV +3.04% real +5.36% z +3.87 · salta 2.83% (esperado 2.26%) · €/mes a 100 €: EV +305 real +538 · dinero puesto 420 € · meses verdes 52%
+   con saldo total de 1000 €: esperado +71, habría dado +92 €/mes · 3000 €: esperado +147, habría dado +202 €/mes · 5000 €: esperado +197, habría dado +290 €/mes
+
+## comisión 2%, pidiendo a mitad de horquilla
+  cierre                             n  2896 (102.7/mes) EV +3.24% real +3.81% z +3.22 · salta 2.42% (esperado 2.19%) · €/mes a 100 €: EV +333 real +391 · dinero puesto 406 € · meses verdes 57%
+  días antes                         n  3402 (120.7/mes) EV +3.42% real +6.97% z +5.10 · salta 2.91% (esperado 2.21%) · €/mes a 100 €: EV +412 real +841 · dinero puesto 416 € · meses verdes 74%
+  las dos                            n  5294 (187.8/mes) EV +3.22% real +5.14% z +5.26 · salta 2.55% (esperado 2.16%) · €/mes a 100 €: EV +605 real +965 · dinero puesto 402 € · meses verdes 71%
+   con saldo total de 1000 €: esperado +93, habría dado +99 €/mes · 3000 €: esperado +209, habría dado +272 €/mes · 5000 €: esperado +289, habría dado +377 €/mes
+
+Papel, precio en contra real (Smarkets) y cuota de Bet365 de <24 h, comisión 5%: 16 ocasiones distintas de 286 en 5 días con fotos → unas 96 al mes
+
+Papel, precio en contra real (Smarkets) y cuota de Bet365 de <24 h, comisión 2%: 33 ocasiones distintas de 286 en 5 días con fotos → unas 198 al mes

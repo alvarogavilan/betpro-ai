@@ -1121,3 +1121,21 @@ Examen jul-2024 a dic-2026, 34.320 apuestas posibles: predice mejor que la banda
 - Reservas: cuotas de cierre de las dos casas, no tomadas a la vez; el periodo ya se había usado con la regla por banda; no se sabe en qué ligas da bet365.es la oferta; la casa puede limitar la cuenta.
 
 En papel desde hoy como 2.ª regla (`cand2` en partidos.json; no toca la 1.ª). Informe con ≥ 150 liquidadas. La calculadora de la app usa este modelo.
+
+## Corrección del coste y dos momentos (23/12/2026, pago_anticipado/{dos_equipos,dos_momentos,dos_momentos_dudas,coste_real}.py)
+**Fallo propio.** Las cuotas de Betfair del histórico son el precio **a favor** (la suma de 1/cuota da 1,019 días antes y 1,007 al cierre). En contra cuesta más. Los 116 €/mes de la sección anterior, con un solo salto, quedan en **79**.
+Con la horquilla deducida de cada partido (comisión 5 %, 100 € por apuesta):
+
+| Cuándo se mira | n/mes | EV | real | z | €/mes: esperado / habría dado |
+|---|---|---|---|---|---|
+| Cierre | 25 | +3,2 % | +5,1 % | 1,78 | 79 / 128 |
+| Días antes | 19 | +3,2 % | +4,9 % | 1,27 | 62 / 95 |
+| **Las dos, la primera que cumpla** | **40** | **+3,1 %** | **+5,6 %** | **2,25** | **125 / 225** |
+| Las dos, pidiendo a mitad de horquilla (si lo aceptan) | 83 | +3,3 % | +6,6 % | 3,86 | 274 / 550 |
+| Las dos, comisión 2 % | 100 | +3,0 % | +5,4 % | 3,87 | 305 / 538 |
+
+«Días antes» sola no llega al listón (z 1,27); la unión sí, pero se eligió después de ver el fallo, así que decide el papel. Pedir a mitad supone que siempre lo aceptan y no se ha comprobado.
+Dinero: cada apuesta de 100 € retiene unos 485 €. Esperado con saldo total de 1.000 / 3.000 / 5.000 €: 47 / 88 / 107 €/mes (5 %) y 71 / 147 / 197 €/mes (2 %).
+Más ganancia donde Bet365 es la que más paga (+8,1 %) que donde no (+2,5 %, z 1,65): parte puede venir de cuotas atrasadas que ya no estén.
+Apostar a los dos equipos en Bet365 y al empate: 103 apuestas, +4,2 % (z 1,52). No aprueba.
+El registro en papel mira ahora hasta 100 h antes y hace foto cuando football-data cambia sus cuotas; solo cuenta para la 2.ª regla.

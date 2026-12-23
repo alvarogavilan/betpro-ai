@@ -41,6 +41,7 @@ export const N_INFORME = 150;                 // hasta entonces el evaluador sol
 /** 2.ª regla, partido a partido (congelada el 23/12/2026; scripts/comite/pago_anticipado/partido_a_partido.py): comisión 5 %, cuota de Bet365 de < 24 h,
  *  valor esperado ≥ 1 % y pérdida normal ≤ +1 % (por encima suele ser una cuota desfasada). Se apunta aparte en `cand2`; no toca la 1.ª regla ni manda avisos. */
 export const REGLA2 = { comision: 0.05, ev: 0.01, qlMax: 0.01, edad: 24 };
+const HORAS2 = 100;                           // la 2.ª regla mira hasta 4 días antes: días antes hay más ocasiones que al cierre
 let _promo = null;
 export function valorPartido(fx, lado, lay, edad = null) {
   const o = lado === 'H' ? 'A' : 'H', [b, x, v, mas, menos] = [`B365${lado}`, 'B365D', `B365${o}`, 'B365>2.5', 'B365<2.5'].map((k) => num(fx[k]));
@@ -78,7 +79,7 @@ export function pnl({ b365, lay }, { gana, dos_arriba }, c = COMISION) {
 
 // ------------------------------------------------------------------ foto (puro)
 /** Filas de una foto: partidos de las ligas con inicio en (ahora, ahora + horas] × lados H/A, cruzados con Smarkets. */
-export function filasFoto(fixtures, eventos, { ahora = Date.now(), horas = 36, fdModificado = null, ligas = LIGAS } = {}) {
+export function filasFoto(fixtures, eventos, { ahora = Date.now(), horas = 36, horas1 = horas, fdModificado = null, ligas = LIGAS } = {}) {   // horas1: hasta cuándo vale la 1.ª regla
   const out = [], t = new Date(ahora).toISOString().slice(0, 19) + 'Z';
   const edad = fdModificado ? r2((ahora - Date.parse(fdModificado)) / 3600e3) : null;
   for (const fx of fixtures) {
@@ -97,7 +98,7 @@ export function filasFoto(fixtures, eventos, { ahora = Date.now(), horas = 36, f
       const lay = x?.lay > 0 ? r2(1 / x.lay) : null, back_sm = x?.back > 0 ? r2(1 / x.back) : null;
       const m = lay ? matched(b365, lay) : null;
       out.push({ ...base, lado, equipo: lado === 'H' ? fx.HomeTeam : fx.AwayTeam, b365, max: num(fx[`Max${lado}`]), avg: num(fx[`Avg${lado}`]),
-        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL, ...valorPartido(fx, lado, lay, edad) });
+        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL && ti - ahora <= horas1 * 3600e3, ...valorPartido(fx, lado, lay, edad) });
     }
   }
   return out;
@@ -250,29 +251,31 @@ async function descargarFixtures(fetchFn = globalThis.fetch) {
   const lm = r.headers?.get?.('last-modified');
   return { fixtures: parseCsv(await r.text()), modificado: lm ? new Date(lm).toISOString() : null };
 }
-async function foto(dir, { guardar = true, ahora = Date.now(), log = console.log, fetchFn = globalThis.fetch } = {}) {
+/** `extra`: foto fuera de ventana porque football-data acaba de cambiar las cuotas; solo cuenta para la 2.ª regla (la 1.ª sigue con sus dos ventanas y 36 h). */
+async function foto(dir, { guardar = true, extra = false, vista = null, ahora = Date.now(), log = console.log, fetchFn = globalThis.fetch } = {}) {
   const { fixtures, modificado } = await descargarFixtures(fetchFn);
-  const fx = fixtures.filter((f) => LIGAS[f.Div] && (() => { const t = Date.parse(inicioFd(f.Date, f.Time)); return t > ahora && t - ahora <= 36 * 3600e3; })());
-  log(`fixtures.csv: ${fixtures.length} filas · modificado ${modificado} · ${fx.length} partidos de las ligas en 36 h`);
-  const evs = fx.length ? await unoXdosProximos({ fetchFn, horas: 40, ahora, log,
+  if (extra && (!modificado || modificado === vista)) { log('cuotas de football-data sin cambios'); return { modificado, filas: null }; }
+  const fx = fixtures.filter((f) => LIGAS[f.Div] && (() => { const t = Date.parse(inicioFd(f.Date, f.Time)); return t > ahora && t - ahora <= HORAS2 * 3600e3; })());
+  log(`fixtures.csv: ${fixtures.length} filas · modificado ${modificado} · ${fx.length} partidos de las ligas en ${HORAS2} h`);
+  const evs = fx.length ? await unoXdosProximos({ fetchFn, horas: HORAS2 + 4, ahora, log,
     interesa: (e) => { const [a, b] = String(e.name).split(/\s+vs\.?\s+/i); return fx.some((f) => encaja(f.HomeTeam, a) >= 0.5 && encaja(f.AwayTeam, b) >= 0.5); } }) : [];
-  const filas = filasFoto(fixtures, evs, { ahora, fdModificado: modificado });
+  const filas = filasFoto(fixtures, evs, { ahora, horas: HORAS2, horas1: extra ? 0 : 36, fdModificado: modificado });
   const conLay = filas.filter((f) => f.lay).length, cands = filas.filter((f) => f.candidato);
-  log(`foto: ${filas.length / 2 | 0} partidos · ${filas.length} lados · con lay ${conLay} · candidatos (QL ≥ ${100 * UMBRAL_QL} %) ${cands.length}`);
+  log(`foto: ${filas.length / 2 | 0} partidos · ${filas.length} lados · con lay ${conLay} · candidatos (QL ≥ ${100 * UMBRAL_QL} %) ${cands.length} · 2.ª regla ${filas.filter((f) => f.candidato2).length}`);
   for (const f of filas.filter((x) => !x.sm_evento && x.lado === 'H')) log(`  sin Smarkets (${f.sin_smarkets}): ${f.div} ${f.local} – ${f.visitante}`);
   for (const f of [...filas].sort((a, b) => (b.ql ?? -9) - (a.ql ?? -9)).slice(0, 12))
     log(`  ${f.candidato ? '✔' : ' '} ${f.div.padEnd(3)} ${f.fecha} ${f.hora_uk} ${`${f.local} – ${f.visitante}`.slice(0, 38).padEnd(38)} ${f.lado} B365 ${f.b365} · lay ${f.lay ?? '—'} (${f.vl ?? '—'} €) · QL ${f.ql != null ? (100 * f.ql).toFixed(2) + ' %' : '—'}`);
   if (filas[0]) log('fila de muestra:', JSON.stringify(cands[0] || filas.find((f) => f.lay) || filas[0]));
-  if (!guardar) return filas;
+  if (!guardar) return { modificado, filas };
   const dia = new Date(ahora).toISOString().slice(0, 10), f = path.join(dir, 'fotos', `${dia}.jsonl`);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   if (filas.length) fs.appendFileSync(f, filas.map((x) => JSON.stringify(x)).join('\n') + '\n');
   const partidos = cargar(path.join(dir, 'partidos.json'), {}); const n = anotarFoto(partidos, filas);
   guardarJ(path.join(dir, 'partidos.json'), partidos);
-  guardarJ(path.join(dir, 'hoy.json'), { t: new Date(ahora).toISOString(), fd_modificado: modificado, candidatos: cands.map((c) => ({ div: c.div, liga: c.liga, inicio: c.inicio,
+  if (!extra) guardarJ(path.join(dir, 'hoy.json'), { t: new Date(ahora).toISOString(), fd_modificado: modificado, candidatos: cands.map((c) => ({ div: c.div, liga: c.liga, inicio: c.inicio,
     local: c.local, visitante: c.visitante, lado: c.lado, equipo: c.equipo, b365: c.b365, lay: c.lay, vl: c.vl, ql: c.ql })) });
   log(`candidatos nuevos apuntados: ${n}`);
-  return filas;
+  return { modificado, filas };
 }
 
 async function main() {
@@ -285,10 +288,13 @@ async function main() {
     try { await liquidar(dir); } catch (e) { console.log(`liquidación: ${e.message}`); }
     const v = ventanaActual(ahora);
     if (modo === 'foto' || (modo === 'auto' && v && !est.hechas[`${v.dia}/${v.nombre}`])) {
-      await foto(dir);
+      est.fd_modificado = (await foto(dir)).modificado;
       if (v) est.hechas[`${v.dia}/${v.nombre}`] = new Date(ahora).toISOString();
       for (const k of Object.keys(est.hechas)) if (ahora - Date.parse(k.slice(0, 10)) > 10 * 86400e3) delete est.hechas[k];
       guardarJ(path.join(dir, 'estado.json'), est);
+    } else if (modo === 'auto') {
+      const x = await foto(dir, { extra: true, vista: est.fd_modificado });
+      if (x.filas) { est.fd_modificado = x.modificado; guardarJ(path.join(dir, 'estado.json'), est); }
     } else console.log(`sin foto: ${v ? `ventana ${v.nombre} ya hecha` : 'fuera de ventana'}`);
   }
   const e = evaluar(cargar(path.join(dir, 'partidos.json'), {}), cargar(path.join(dir, 'resultados.json'), {}));
