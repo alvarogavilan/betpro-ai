@@ -2752,9 +2752,9 @@
 "neutral":true,
 "ciudad":"New Orleans",
 "estado":"LA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":25.0,
+"as_":31.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6"
