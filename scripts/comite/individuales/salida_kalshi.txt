@@ -1,0 +1,89 @@
+sin emparejar, ejemplos ['25AUG02MAGZAL', '25JUN14ABDBRU', '25NOV22MUHMGI', '26APR25DEOPOL', '26AUG15ABDSTO', '26AUG25BALCLA', '26DEC05SPIPIN', '26FEB28DEAREY', '26JUL18HOLSMI', '26MAR28CHICAR', '26MAY16MOKMOR', '26NOV06CACMIL', '26OCT03DOSHER', '26SEP01HOLROD', '26SEP12CORBLA', '26SEP22DEGMOR', '26SEP29ESCBOR']
+UFC Kalshi: peleas 886 sin emparejar 193 {'FIGHT': 1336, 'DISTANCE': 399, 'MOF': 681, 'ROUNDS': 573, 'MOV': 2192}
+descuadres distancia 1 de 399 [(['Ode Osbourne', 'Alibi Idiris'], 'overturned', 1.0)]
+cortes ('2026-08-01', '2026-10-03')
+
+### UFC duración y método (Kalshi): familias 49 · variantes 200 · evaluables 73 · pasan ENTRENO+ELEGIR 0 (azar ~1.8)
+  APRUEBAN antes de corregir: ninguna
+   cerca: D5 división · Decisión (luchador) mujeres → No [(37, 5.4, 0.52), (33, 13.6, 1.31)]
+   cerca: D1 asaltos acaba antes del asalto 2 → Sí [(76, 9.9, 0.52), (70, 11.0, 0.53)]
+   cerca: D5 división · KO (luchador) pesado o semipesado → Sí [(60, 7.7, 0.42), (35, 25.1, 0.55)]
+   cerca: D1 tramo · Decisión (luchador) 0.15-0.3 → Sí [(141, 3.0, 0.19), (83, 5.8, 0.29)]
+   cerca: D1 tramo · Decisión (luchador) 0.05-0.15 → No [(103, 0.4, 0.15), (68, 0.6, 0.19)]
+   cerca: D5 división · Decisión (luchador) pesado o semipesado → Sí [(59, 15.0, 0.44), (33, 7.4, 0.14)]
+
+boxeo lados con precio 902 combates 471 cortes ('2026-08-29', '2026-11-14')
+
+### Boxeo (Kalshi): familias 4 · variantes 28 · evaluables 10 · pasan ENTRENO+ELEGIR 2 (azar ~0.3)
+  B1 ganador por precio              0.05-0.15 → Sí                                 |  -83.5% n   88 z-7.48 |  -84.8% n   52 z-8.17
+  B1 ganador por precio              0.05-0.15 → No                                 |   +6.1% n   71 z+3.50 |   +6.9% n   47 z+5.53 | CIEGO   -1.2% n   47 z-0.31
+  B1 ganador por precio              0.15-0.3 → Sí                                  |  -23.9% n   63 z-1.22 |  +13.3% n   27 z+0.31
+  B1 ganador por precio              0.15-0.3 → No                                  |   +0.9% n   63 z+0.17 |   -4.4% n   27 z-0.43
+  B1 ganador por precio              0.3-0.5 → Sí                                   |   +4.1% n   63 z+0.29 |   +9.4% n   38 z+0.49
+  B1 ganador por precio              0.3-0.5 → No                                   |  -15.2% n   63 z-1.67 |  -10.6% n   38 z-0.88
+  B1 ganador por precio              0.5-0.7 → Sí                                   |  -18.1% n   63 z-2.01 |   -6.8% n   36 z-0.58
+  B1 ganador por precio              0.5-0.7 → No                                   |   +9.4% n   63 z+0.71 |   -0.3% n   36 z-0.02
+  B1 ganador por precio              0.7-0.85 → Sí                                  |   +2.4% n   51 z+0.36 |   -5.1% n   29 z-0.49
+  B1 ganador por precio              0.7-0.85 → No                                  |  -21.7% n   51 z-1.00 |   +3.9% n   29 z+0.12
+  B1 ganador por precio              0.85-0.96 → Sí                                 |   +5.2% n   88 z+2.55 |   +3.7% n   55 z+1.25 | pasa
+  B1 ganador por precio              0.85-0.96 → No                                 |  -74.8% n  102 z-6.40 |  -67.1% n   58 z-4.10
+  B2 lado del promotor               primer nombre → Sí                             |  -10.0% n  172 z-1.90 |   -1.6% n  111 z-0.26
+  B2 lado del promotor               primer nombre → No                             |  -32.1% n  183 z-3.60 |  -36.3% n  114 z-3.01
+  B2 lado del promotor               segundo nombre → Sí                            |  -27.3% n   26 z-0.92 |   +4.0% n    9 z+0.06
+  B2 lado del promotor               segundo nombre → No                            |   -3.9% n   24 z-0.24 |  -15.2% n    9 z-0.89
+  B2 lado del promotor               primero y no favorito → Sí                     |  -26.9% n   40 z-1.48 |  -20.0% n   17 z-0.64
+  B2 lado del promotor               primero y no favorito → No                     |   -1.7% n   39 z-0.18 |   -1.9% n   17 z-0.12
+  B2 lado del promotor               segundo y no favorito → Sí                     |  -32.2% n   16 z-0.69 |   +4.0% n    9 z+0.06
+  B2 lado del promotor               segundo y no favorito → No                     |   +1.5% n   14 z+0.12 |  -15.2% n    9 z-0.89
+  B3 método                          Decisión → Sí                                  |  -21.7% n    6 z-0.46 |  -65.5% n   16 z-2.93
+  B3 método                          Decisión → No                                  |  -25.4% n    4 z-0.90 |   +4.0% n   13 z+0.29
+  B3 método                          KO → Sí                                        |  -73.8% n    5 z-3.52 |  -62.1% n   29 z-2.68
+  B3 método                          KO → No                                        |   +3.2% n    4 z+0.08 |  +17.5% n   23 z+1.36
+  B3 método                          empate → Sí                                    | -100.0% n    4 z+0.00 | -100.0% n    8 z+0.00
+  B3 método                          empate → No                                    |   +5.9% n    1 z+0.00 |   +6.5% n    2 z+4.07
+  B3 distancia                       llega a la distancia → Sí                      | -100.0% n    2 z+0.00 |  +58.3% n    4 z+0.77
+  B3 distancia                       llega a la distancia → No                      |  +20.9% n    2 z+3.00 |  -58.8% n    4 z-1.43
+  APRUEBAN antes de corregir: ninguna
+
+dardos: partidos 1378 lados con precio 919 partidos con precio 528 cortes ('2026-11-20', '2026-12-14')
+
+### Dardos (Kalshi): familias 5 · variantes 38 · evaluables 20 · pasan ENTRENO+ELEGIR 0 (azar ~0.5)
+  S0 precio                          0.05-0.25 → a favor                            |  +60.5% n   37 z+1.32 |   -6.1% n   28 z-0.15
+  S0 precio                          0.05-0.25 → en contra                          |  -16.6% n   36 z-1.89 |   -8.0% n   27 z-0.92
+  S0 precio                          0.25-0.4 → a favor                             |  -24.8% n   79 z-1.76 |  +13.5% n   45 z+0.61
+  S0 precio                          0.25-0.4 → en contra                           |   +0.6% n   79 z+0.08 |  -13.5% n   45 z-1.32
+  S0 precio                          0.4-0.5 → a favor                              |   -7.6% n   76 z-0.62 |   +2.6% n   40 z+0.15
+  S0 precio                          0.4-0.5 → en contra                            |   -8.4% n   76 z-0.90 |  -14.1% n   40 z-1.07
+  S0 precio                          0.5-0.6 → a favor                              |  -22.3% n   77 z-2.50 |  -15.8% n   38 z-1.32
+  S0 precio                          0.5-0.6 → en contra                            |   +9.4% n   77 z+0.94 |   +2.5% n   38 z+0.19
+  S0 precio                          0.6-0.75 → a favor                             |   +4.3% n  121 z+0.70 |   -1.7% n   55 z-0.17
+  S0 precio                          0.6-0.75 → en contra                           |  -26.3% n  121 z-2.51 |  -11.1% n   55 z-0.66
+  S0 precio                          0.75-0.96 → a favor                            |   -7.8% n   51 z-1.07 |  -13.1% n   38 z-1.52
+  S0 precio                          0.75-0.96 → en contra                          |   +5.3% n   51 z+0.19 |   -0.9% n   40 z-0.03
+  S1 formato                         formato corto (jornada ≥30 partidos), favorito |   -5.4% n   22 z-0.34 |    —
+  S1 formato                         formato corto (jornada ≥30 partidos), favorito |  -24.8% n   22 z-1.12 |    —
+  S1 formato                         formato corto (jornada ≥30 partidos), no favor |  -38.3% n   20 z-1.53 |    —
+  S1 formato                         formato corto (jornada ≥30 partidos), no favor |   -0.3% n   19 z-0.02 |    —
+  S1 formato                         formato largo (sesión TV), favorito → a favor  |   -6.5% n  227 z-1.44 |   -9.1% n  131 z-1.54
+  S1 formato                         formato largo (sesión TV), favorito → en contr |   -7.2% n  227 z-0.83 |   -4.1% n  133 z-0.36
+  S1 formato                         formato largo (sesión TV), no favorito → a fav |   +2.8% n  172 z+0.22 |   +4.8% n  113 z+0.33
+  S1 formato                         formato largo (sesión TV), no favorito → en co |   -6.9% n  172 z-1.30 |  -12.4% n  112 z-1.90
+  S2 mismo día                       ya jugó hoy y el rival no → a favor            |  -40.0% n    5 z-1.08 |   -7.0% n    2 z-0.07
+  S2 mismo día                       ya jugó hoy y el rival no → en contra          |  +23.5% n    5 z+0.45 |  -20.2% n    2 z-0.25
+  S2 mismo día                       ≥2 partidos más que el rival → a favor         |  -16.2% n    4 z-0.33 |  +26.3% n    1 z+0.00
+  S2 mismo día                       ≥2 partidos más que el rival → en contra       |  -22.2% n    4 z-0.46 | -100.0% n    1 z+0.00
+  S2 mismo día                       ≥1 h menos de descanso → a favor               |  -31.8% n    8 z-1.15 |    —
+  S2 mismo día                       ≥1 h menos de descanso → en contra             |   +6.5% n    8 z+0.19 |    —
+  S2 mismo día                       descanso <45 min (rival más) → a favor         |  -35.3% n   24 z-1.77 |   +2.5% n   18 z+0.11
+  S2 mismo día                       descanso <45 min (rival más) → en contra       |  +14.8% n   24 z+0.78 |  -16.8% n   19 z-0.54
+  S3 orden del cartel                figura primero → a favor                       |   -5.5% n  220 z-0.76 |   -0.7% n  126 z-0.08
+  S3 orden del cartel                figura primero → en contra                     |   -5.4% n  220 z-0.64 |  -12.1% n  126 z-1.11
+  S3 orden del cartel                primero y no favorito → a favor                |   +3.0% n   56 z+0.13 |  +14.8% n   34 z+0.56
+  S3 orden del cartel                primero y no favorito → en contra              |   -5.2% n   56 z-0.55 |  -15.3% n   33 z-1.16
+  S3 orden del cartel                primero, sesión TV → a favor                   |   -4.3% n  203 z-0.56 |   -0.7% n  126 z-0.08
+  S3 orden del cartel                primero, sesión TV → en contra                 |   -4.8% n  203 z-0.54 |  -12.1% n  126 z-1.11
+  S4 inexperto contra habitual       ≤3 partidos previos, rival ≥15 → a favor       |   -6.8% n   33 z-0.23 |  -74.0% n   11 z-4.21
+  S4 inexperto contra habitual       ≤3 partidos previos, rival ≥15 → en contra     |   -7.4% n   33 z-0.61 |   +8.9% n   11 z+0.51
+  S4 inexperto contra habitual       habitual favorito → a favor                    |   +7.6% n   23 z+0.61 |  +37.3% n   11 z+4.97
+  S4 inexperto contra habitual       habitual favorito → en contra                  |  -14.1% n   23 z-0.38 | -100.0% n   11 z+0.00
+  APRUEBAN antes de corregir: ninguna
