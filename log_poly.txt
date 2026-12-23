@@ -1,0 +1,20 @@
+por bajar 8821
+500 0 min
+1000 1 min
+1500 1 min
+2000 2 min
+2500 2 min
+3000 3 min
+3500 3 min
+4000 4 min
+4500 4 min
+5000 5 min
+5500 5 min
+6000 6 min
+6500 6 min
+7000 7 min
+7500 7 min
+8000 8 min
+8500 8 min
+hecho 8821
+poly 8.5 min
