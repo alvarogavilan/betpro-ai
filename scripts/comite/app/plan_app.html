@@ -641,7 +641,7 @@ Cuota mínima 1,87 · Importe 100 €
     setTimeout(pintarDiario, 0);   // fuera del evento: el campo que se está dejando no se borra a medias
   }
 
-  var ganP = function(p){ var imp = +p.imp * fx(); return p.estado === 'ganada' ? imp * (+p.cuota - 1) : p.estado === 'perdida' ? -imp : p.estado === 'nula' ? 0 : null; };
+  var ganP = function(p){ if (p.sp) return null; var imp = +p.imp * fx(); return p.estado === 'ganada' ? imp * (+p.cuota - 1) : p.estado === 'perdida' ? -imp : p.estado === 'nula' ? 0 : null; };
   var corto = function(x){ var a = Math.abs(x), s = x >= 0 ? '+' : '−'; return a >= 9500 ? s + Math.round(a / 1000) + 'k' : a >= 1000 ? s + (a / 1000).toFixed(1).replace('.', ',') + 'k' : s + Math.round(a); };
   var colDia = function(v){ var k = fx(); if (v > 300*k) return ['var(--g3)', 1]; if (v > 100*k) return ['var(--g2)', 0]; if (v > 0) return ['var(--g1)', 0]; if (v === 0) return ['var(--zero)', 0]; if (v > -100*k) return ['var(--r1)', 0]; if (v > -300*k) return ['var(--r2)', 0]; return ['var(--r3)', 1]; };
   var fechaLarga = function(d){ return new Intl.DateTimeFormat('es-ES', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'}).format(new Date(d + 'T12:00:00Z')); };
@@ -660,7 +660,7 @@ Cuota mínima 1,87 · Importe 100 €
     var t = el('div', 't'); t.appendChild(el('b', null, (p.num ? 'nº ' + p.num + ' · ' : '') + p.partido)); t.appendChild(el('span', null, p.sel)); c.appendChild(t);
     c.appendChild(el('span', 'v ' + (x == null ? 'muted' : x >= 0 ? 'pos' : 'neg'), x == null ? '—' : eu(x)));
     var b = el('div', 'x'), izq = el('span');
-    var pill = el('span', 'pill ' + cls, p.estado === 'ganada' ? '✅ Ganada' : p.estado === 'perdida' ? '❌ Perdida' : p.estado === 'nula' ? '↩️ Nula' : p.estado === 'pendiente' ? '⏳ Pendiente' : '— Sin resultado');
+    var pill = el('span', 'pill ' + cls, p.estado === 'ganada' ? '✅ Ganada' : p.estado === 'perdida' ? '❌ Perdida' : p.estado === 'nula' ? '↩️ Nula' : p.estado === 'pendiente' ? '⏳ Pendiente' : '— Sin resultado'); if (p.sp && (p.estado === 'ganada' || p.estado === 'perdida')){ pill.className = 'pill'; pill.textContent = (p.estado === 'ganada' ? 'Acertada' : 'Fallada') + ' · no suma'; }
     izq.appendChild(pill);
     izq.appendChild(document.createTextNode(' ' + (NOMT[p.tipo] || p.tipo) + ' · cuota mín. ' + c2(p.cuota) + ' · ' + eu0(+p.imp * fx()) + (hora(p.enviado) ? ' · aviso ' + hora(p.enviado) : '') + (p.sm ? ' · Smarkets ' + c2(p.sm) : '')));
     b.appendChild(izq);

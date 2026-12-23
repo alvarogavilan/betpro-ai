@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leer, guardar, sincronizar, diaMadrid, horaMadrid, esReal } from './registro.mjs';
+import { leer, guardar, sincronizar, diaMadrid, horaMadrid, esReal, cuenta, precioConfirmado } from './registro.mjs';
 import { registro as regEspn } from './recolector.mjs';
 import { veredictoLab } from './laboratorio-directo.mjs';
 import { golesLS } from './livescore.mjs';
@@ -196,7 +196,7 @@ export function textoResultado(r) {
   const cab = (r.papel ? '📝 <i>En papel (especialista en pausa, no se apostó)</i>\n' : '') + (r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)');
   return `${cab}${r.num ? ` · <b>nº ${r.num}</b>` : ''} · ${r.tipo === 'nfl' ? '🌬️ VIENTO NFL' : (ICONO[r.tipo] || r.tipo)}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
-    `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}`;
+    (precioConfirmado(r) ? `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}` : `Solo vale si te pagaron ≥ ${c2(cuotaReal(r))}. No pude comprobar el precio, así que no suma en el balance.`);
 }
 export function textoDia(dia, recs, mes = [], total = [], corregido = false, dobles = '') {
   const f = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`));
@@ -208,12 +208,12 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   if (!recs.length) l.push('Hoy no se mandó ningún pick con dinero: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
   const linea = (r) => { const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
     return `${ic} ${r.num ? `<b>${r.num}.</b> ` : ''}${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${Math.round(r.importe)} €` +
-      (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → <b>${eu(beneficio(r))}</b>`); };
+      (r.estado === 'pendiente' ? ' · se juega más tarde: te llega el resultado al terminar' : ` · ${esc(r.marcador)} → ${precioConfirmado(r) ? `<b>${eu(beneficio(r))}</b>` : 'no suma: no consta que se pagara la cuota mínima'}`); };
   const porNum = (a, b) => (a.num ?? 999) - (b.num ?? 999) || String(a.enviado).localeCompare(String(b.enviado));
   const viento = recs.filter((r) => r.tipo === 'nfl').sort(porNum), resto = recs.filter((r) => r.tipo !== 'nfl').sort(porNum);
   if (viento.length) { l.push('🌬️ <b>MÉTODO VIENTO NFL</b> (el principal)'); for (const r of viento) l.push(linea(r)); l.push(''); }
   if (resto.length) { if (viento.length) l.push('<b>Resto de picks con dinero</b>'); for (const r of resto) l.push(linea(r)); }
-  const cer = recs.filter((r) => r.estado !== 'pendiente' && !r.papel), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
+  const cer = recs.filter((r) => r.estado !== 'pendiente' && cuenta(r)), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
   const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
   const pend = recs.filter((r) => r.estado === 'pendiente' && !r.papel).length;
   if (recs.length) {
@@ -222,12 +222,12 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
     const porTipo = {}; for (const r of cer) { const k = r.tipo; porTipo[k] = (porTipo[k] || 0) + beneficio(r); }
     if (Object.keys(porTipo).length > 1) l.push(`Por tipo: ${Object.entries(porTipo).map(([k, v]) => `${ICONO[k] || k} ${eu(v)}`).join(' · ')}`);
   }
-  const cm = mes.filter((r) => r.estado !== 'pendiente' && !r.papel);
+  const cm = mes.filter((r) => r.estado !== 'pendiente' && cuenta(r));
   if (cm.length) {
     const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => r.estado === 'ganada').length;
     l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas${am ? ` · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %` : ''}`);
   }
-  const ct = total.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula') && !r.papel);
+  const ct = total.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula') && cuenta(r));
   if (ct.length > cm.length) {
     const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => r.estado === 'ganada').length;
     l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
@@ -245,10 +245,10 @@ const md = (x) => String(x ?? '').replace(/\|/g, '/').replace(/[\r\n]+/g, ' ');
 const eur = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(2).replace('.', ',')} €`;
 /** Tabla con todos los picks enviados y su resultado, el balance por tipo y por mes. Sirve de prueba pública y comprobable. */
 export function libroMd(recs, ahora = new Date()) {
-  const cer = recs.filter((r) => ['ganada', 'perdida', 'nula'].includes(r.estado) && !r.papel);
+  const cer = recs.filter((r) => ['ganada', 'perdida', 'nula'].includes(r.estado) && cuenta(r));
   const tot = (xs) => { const b = xs.reduce((s, r) => s + beneficio(r), 0), a = xs.reduce((s, r) => s + r.importe, 0), g = xs.filter((r) => r.estado === 'ganada').length;
     return `${xs.length} | ${g} | ${xs.filter((r) => r.estado === 'perdida').length} | ${Math.round(a)} € | ${eur(b)} | ${a ? (100 * b / a).toFixed(1).replace('.', ',') : '0'} %`; };
-  const l = ['# Libro de picks', '', `Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. Actualizado: ${ahora.toISOString().slice(0, 16).replace('T', ' ')} UTC.`, '',
+  const l = ['# Libro de picks', '', `Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: ${ahora.toISOString().slice(0, 16).replace('T', ' ')} UTC.`, '',
     '## Balance', '', '| | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |', '|---|---|---|---|---|---|---|', `| **Total** | ${tot(cer)} |`];
   for (const t of [...new Set(cer.map((r) => r.tipo))].sort()) l.push(`| ${md(t)} | ${tot(cer.filter((r) => r.tipo === t))} |`);
   for (const m of [...new Set(cer.map((r) => diaMadrid(r.enviado).slice(0, 7)))].sort().reverse()) l.push(`| ${m} | ${tot(cer.filter((r) => diaMadrid(r.enviado).startsWith(m)))} |`);
@@ -257,8 +257,8 @@ export function libroMd(recs, ahora = new Date()) {
   l.push('', '## Picks', '', '| Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |', '|---|---|---|---|---|---|---|---|');
   let acum = 0;
   const filas = [...recs].filter((r) => r.estado !== 'sin_resultado').sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)))
-    .map((r) => { acum += beneficio(r); const est = { ganada: '✅', perdida: '❌', nula: '↩️' }[r.estado] || '⏳';
-      return `| ${diaMadrid(r.enviado)} | ${md(r.tipo)} | ${md(r.partido)} | ${md(r.seleccion)} | ${c2(cuotaReal(r))} | ${Math.round(r.importe)} € | ${est} ${md(r.marcador || '')} | ${r.estado === 'pendiente' ? '' : eur(beneficio(r))} |`; });
+    .map((r) => { if (cuenta(r)) acum += beneficio(r); const est = { ganada: '✅', perdida: '❌', nula: '↩️' }[r.estado] || '⏳';
+      return `| ${diaMadrid(r.enviado)} | ${md(r.tipo)} | ${md(r.partido)} | ${md(r.seleccion)} | ${c2(cuotaReal(r))} | ${Math.round(r.importe)} € | ${est} ${md(r.marcador || '')} | ${r.estado === 'pendiente' ? '' : precioConfirmado(r) ? eur(beneficio(r)) : 'no suma (precio sin confirmar)'} |`; });
   l.push(...filas.reverse(), '');
   return l.join('\n');
 }

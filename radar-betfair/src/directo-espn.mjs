@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { partidosFutbolEnJuego, GOLEADORAS, LIGAS } from './espn.mjs';
 import { partidosLS, mismoPartido, JUVENIL } from './livescore.mjs';
 import { over25Primera } from './smarkets.mjs';
-import { anotar, deDirecto, sincronizar, siguienteNumero } from './registro.mjs';
+import { anotar, deDirecto, entradaDirecto, sincronizar, siguienteNumero } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { DIRECTO_1T, stakeDirecto, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { cargarSalud } from './vigilante.mjs';
@@ -116,13 +116,13 @@ export const cuotaBetfair = (q) => Math.ceil((1 + (q - 1) / (1 - COMISION_BETFAI
 /** Tolerancia (10/12/2026): la cuota mínima ya lleva colchón (≈ +4 % en ligas europeas, +5 % en las de ESPN, +3 % en LiveScore),
  *  así que un poco por debajo la apuesta sigue teniendo valor. Hasta un 1,5 % por debajo → importe entero (p. ej. 2,02 con mínima 2,05);
  *  del 1,5 % al 3 % por debajo → medio importe; más abajo, no. */
-export const cuotaMedio = (q) => Math.ceil(q * 0.985 * 100) / 100;
+export const cuotaMedio = entradaDirecto;
 export const cuotaAceptable = (q) => Math.ceil(q * 0.97 * 100) / 100;
 export function textoAviso(p, b) {
   const q = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
   const qm = cuotaMedio(q), sm = p.smarkets?.cuota, h = horquilla();
   // con importes fijos (50/100 €) no hay «medio importe»: por debajo de la cuota de entrada no se apuesta
-  const qa = h ? qm : cuotaAceptable(q), bajo = sm && sm < cuotaAceptable(q);
+  const qa = h ? qm : cuotaAceptable(q), bajo = sm && sm < qa;
   return (enPausa('P1T_2GOLES') ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b>. El vigilante ha visto que este método pierde con los resultados reales; se sigue midiendo y vuelve solo cuando mejore.\n' : '') +
     (bajo ? `⛔ <b>HOY NO SE APUESTA</b>: el mercado paga ${c2(sm)} y hace falta ≥ ${c2(qa)}. Por debajo no compensa.\n` : '') +
     `🔴 <b>EN DIRECTO AHORA</b> (${new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date())}) · entra en los próximos minutos o déjalo\n` +
@@ -133,6 +133,7 @@ export function textoAviso(p, b) {
     `O en <b>Betfair Exchange</b> (Goles 1ª parte 2,5 → A favor de Más) a <b>≥ ${c2(cuotaBetfair(qm))}</b> (ya cuenta la comisión del ${Math.round(100 * COMISION_BETFAIR())} %).\n` +
     (String(p.liga).startsWith('ls.') ? `Liga menor: si Bet365 no la tiene en directo, mírala en Betfair; si no está en ninguna, déjala.\n` : '') +
     (p.smarkets?.cuota ? `📈 Precio de mercado ahora (exchange Smarkets, solo de referencia): <b>${c2(p.smarkets.cuota)}</b>${sm >= qm ? ' ✅ vale: es fácil que Bet365/Betfair la paguen' : sm >= qa ? ' 🟡 un poco por debajo de la ideal: se puede con medio importe' : ' ⚠️ por debajo de la aceptable: probablemente no se pueda'}.\n` : '') +
+    (sm ? '' : `⚠️ <b>No he podido comprobar el precio.</b> Casi siempre se paga menos del mínimo: míralo y, si no llega a ${c2(qm)}, no apuestes.\n`) +
     `Si paga menos de ${c2(qa)} o el minuto pasa del 26, déjalo. Apunta la cuota que te den.` +
     fichaDirecto(p, q).map((x) => `\n🔎 ${x}`).join('') +
     (Math.abs(p.gl - p.gv) === 2 ? '\n🔎 Va 2-0: el 3.er gol llega más que con 1-1 (59,6 % frente a 53,5 % en 2024-26); la cuota mínima ya lo tiene en cuenta.'
@@ -176,6 +177,14 @@ async function main() {
       // el mismo partido puede llegar por ESPN y por LiveScore con nombres distintos: un solo aviso
       if (mandados.some((q) => mismoPartido(p, q))) { env[p.id] = Date.now(); console.log(`repetido (ya avisado por otra fuente): ${p.local}-${p.visitante}`); continue; }
       try { p.smarkets = await over25Primera(p.local, p.visitante); } catch (e) { console.log(`smarkets: ${e.message}`); }
+      // si el mercado paga menos de la cuota de entrada no hay apuesta: se apunta en papel y no se molesta al usuario
+      const smq = p.smarkets?.cuota, qMin = cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv);
+      if (smq && smq < cuotaMedio(qMin)) {
+        env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
+        console.log(`sin apuesta (el mercado paga ${smq} y hace falta ${cuotaMedio(qMin)}): ${p.local}-${p.visitante}`);
+        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [{ ...deDirecto(p, qMin, b), papel: true, importe: 0 }]); sincronizar(REG, `Directo en papel ${p.local}-${p.visitante}`); }
+        continue;
+      }
       const num = REG && !enPausa('P1T_2GOLES') ? siguienteNumero(REG) : null;
       const t = (num ? `🔢 <b>Pick nº ${num} de hoy</b>\n` : '') + textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)

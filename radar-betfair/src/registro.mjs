@@ -80,6 +80,13 @@ export function leer(dir, dias = null) {
 }
 /** Pick con dinero (ni papel ni laboratorio): son los únicos que se numeran, se listan y suman en el balance. */
 export const esReal = (r) => !r.papel && r.tipo !== 'directo_lab';
+/** Cuota desde la que se puede entrar en un aviso del directo (la mínima del aviso menos un 1,5 %). */
+export const entradaDirecto = (q) => Math.ceil(q * 0.985 * 100) / 100;
+/** ¿Consta que se podía apostar a la cuota pedida? En el directo solo si el mercado (Smarkets) la pagaba en ese momento o si el usuario
+ *  apuntó la suya: el 23/12/2026 se vio que en 38 de 41 avisos con precio el mercado pagaba menos de la mínima y aun así se sumaban. */
+export const precioConfirmado = (r) => r.tipo !== 'directo' || +r.cuotaTomada > 1 || +(r.smarkets?.cuota || 0) >= entradaDirecto(+r.cuota);
+/** Los que suman en el balance: con dinero y con el precio confirmado. */
+export const cuenta = (r) => esReal(r) && precioConfirmado(r);
 /** Número que le toca al siguiente pick con dinero de ese día (hora de Madrid). */
 export function siguienteNumero(dir, ahora = new Date()) { const d = diaMadrid(ahora); return 1 + leer(dir, 3).filter((r) => esReal(r) && diaMadrid(r.enviado) === d).length; }
 /** Guarda el message_id de Telegram del aviso, para que el resultado llegue como respuesta a ese mensaje. */
@@ -103,7 +110,7 @@ export function libroApp(recs) {
     id: r.id, ...(r.num ? { num: r.num } : {}), dia: path.basename(path.dirname(r._f || '')) || String(r.enviado || '').slice(0, 10), tipo: r.tipo, partido: r.partido, sel: r.seleccion,
     cuota: r.cuotaTomada || r.cuota, imp: r.importe, estado: r.estado, marcador: r.marcador || '', detalle: r.detalle || '',
     enviado: r.enviado || null, inicio: r.inicio || null, liq: r.liquidado || null,
-    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}), ...(r.papel ? { papel: true } : {}),
+    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}), ...(r.papel ? { papel: true } : {}), ...(precioConfirmado(r) ? {} : { sp: 1 }),
     ...(ligaDe(r) ? { liga: ligaDe(r) } : {}),
     ...(Number.isFinite(r.clv) ? { clv: r.clv } : {}), ...(r.cierre?.justa ? { cierre: r.cierre.justa } : {}) })).sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)));
 }
@@ -140,7 +147,7 @@ export function sincronizar(dir, mensaje = 'Registro de picks', log = console.lo
  *  Avisa si la caída llega a 10 importes medios o hay 8 fallos seguidos (los métodos aprobados aguantan eso con normalidad;
  *  más allá conviene bajar importes a la mitad hasta recuperar la mitad de la caída). */
 export function rachaMala(recs, umbralImportes = 10, umbralSeguidos = 8) {
-  const cerr = recs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && !r.papel)
+  const cerr = recs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && cuenta(r))
     .sort((a, b) => String(a.liquidado || a.enviado).localeCompare(String(b.liquidado || b.enviado)));
   if (cerr.length < 5) return null;
   let acc = 0, max = 0, seguidos = 0, desde = 0;
