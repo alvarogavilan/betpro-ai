@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 16:40 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 16:51 UTC.
 
 ## Balance
 
@@ -23,7 +23,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-23 | directo_lab | Laci – Skenderbeu | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Partizani – AF Elbasani | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-23 | directo_lab | Shahin Bandar Ameri – Beasat Kermanshah | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Shahin Bandar Ameri – Beasat Kermanshah | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-23 | directo_lab | Sivasspor – Samsunspor | Menos de 2,5 goles del partido (iba 0-2, min 82) | 1,57 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-23 | directo_lab | Uthai Thani FC – Buriram United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-23 | directo_lab | Avenir de La Marsa – Club Africain | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
