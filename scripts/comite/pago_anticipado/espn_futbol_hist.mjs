@@ -41,7 +41,7 @@ async function main() {
     try {
       const evs = (await json(`${ESPN}/${liga}/scoreboard?dates=${ymd(d)}`)).events || [];
       for (const ev of evs) { const p = partido(ev); if (!p) continue; n++; if (p.g.length === p.gl + p.gv) completos++; out.write(JSON.stringify(p) + '\n'); }
-    } catch (e) { fallos++; if (fallos <= 5) console.log(`${liga} ${ymd(d)}: ${e.message}`); }
+    } catch (e) { fallos++; if (fallos <= 5) console.log(`${liga} ${ymd(d)}: ${e.message}`); if (!n && fallos >= 10) break; }
   }
   out.end();
   console.log(`${liga}: ${n} partidos terminados · ${completos} con todos los goles · ${fallos} días con error`);
