@@ -7322,5 +7322,17 @@
   "lon": 145.4,
   "fuente": "wikipedia:Shepparton",
   "cubierta": false
+ },
+ "Turfway Park||": {
+  "nombre": "Turfway Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.0252,
+  "lon": -84.6349,
+  "fuente": "wikipedia:Turfway Park",
+  "cubierta": false
  }
 }
