@@ -1,0 +1,18 @@
+{
+ "id": "nfl-401873141-menos",
+ "tipo": "nfl",
+ "enviado": "2026-12-23T17:16:05.853Z",
+ "inicio": "2026-12-25T18:00:00.000Z",
+ "partido": "Green Bay Packers @ Chicago Bears",
+ "seleccion": "Menos de 48,5 puntos (viento 14 mph)",
+ "cuota": 1.87,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401873141",
+  "linea": 48.5,
+  "lado": "UNDER"
+ },
+ "num": 2,
+ "msg": 417
+}
