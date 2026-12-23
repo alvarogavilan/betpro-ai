@@ -1,0 +1,68 @@
+ventaja previa N(-3%, 3%)
+
+### SALDO 1000 €
+  demostrado hoy (viento NFL): +10 €/mes de media en el año · con todo lo que apruebe su examen, 2027: +37 €/mes (de -26 a +107, 8 de cada 10 casos) · año verde 76%
+    NFL viento → Menos                                                       +126 € en 2027
+    Pago anticipado (2 goles) en fútbol                                      +313 € en 2027
+    Hockey NHL: modelo único                                                   +3 € en 2027
+    Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5                      -0 € en 2027
+    Hockey europeo y AHL: local descansado, visitante que jugó ayer            +0 € en 2027
+    Baloncesto universitario femenino: 3.er partido entre las mismas → Men     +0 € en 2027
+    NRL: primeras 4 semanas → Menos                                            -0 € en 2027
+    AFL: viento ≥15 mph → Menos                                                +0 € en 2027
+    MLB Wrigley: viento a favor → Más, en contra → Menos                       -0 € en 2027
+    MLB: local con jet lag → visitante                                         -0 € en 2027
+    por mes (demostrado, con lo que apruebe, % verde, mes malo, mes bueno): {1: (8, 8, 53, -113, 130), 2: (0, 14, 42, -119, 156), 3: (0, 13, 42, -112, 146), 4: (0, 52, 47, -188, 327), 5: (0, 34, 45, -167, 259), 6: (0, 2, 39, -44, 49), 7: (0, 3, 40, -51, 58), 8: (0, 36, 45, -173, 268), 9: (28, 71, 60, -256, 406), 10: (30, 80, 62, -227, 403), 11: (30, 65, 62, -214, 352), 12: (29, 64, 61, -217, 355)}
+
+### SALDO 3000 €
+  demostrado hoy (viento NFL): +21 €/mes de media en el año · con todo lo que apruebe su examen, 2027: +86 €/mes (de -51 a +246, 8 de cada 10 casos) · año verde 77%
+    NFL viento → Menos                                                       +251 € en 2027
+    Pago anticipado (2 goles) en fútbol                                      +772 € en 2027
+    Hockey NHL: modelo único                                                  +10 € en 2027
+    Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5                      +0 € en 2027
+    Hockey europeo y AHL: local descansado, visitante que jugó ayer            +0 € en 2027
+    Baloncesto universitario femenino: 3.er partido entre las mismas → Men     -0 € en 2027
+    NRL: primeras 4 semanas → Menos                                            -0 € en 2027
+    AFL: viento ≥15 mph → Menos                                                +0 € en 2027
+    MLB Wrigley: viento a favor → Más, en contra → Menos                       +0 € en 2027
+    MLB: local con jet lag → visitante                                         -0 € en 2027
+    por mes (demostrado, con lo que apruebe, % verde, mes malo, mes bueno): {1: (19, 19, 54, -226, 265), 2: (0, 49, 43, -307, 440), 3: (0, 40, 43, -295, 401), 4: (0, 126, 48, -433, 769), 5: (0, 81, 45, -385, 598), 6: (0, 4, 39, -103, 112), 7: (0, 5, 39, -120, 133), 8: (0, 90, 46, -386, 632), 9: (54, 151, 60, -548, 873), 10: (59, 180, 63, -487, 899), 11: (60, 143, 62, -455, 762), 12: (59, 144, 61, -459, 776)}
+
+### SALDO 5000 €
+  demostrado hoy (viento NFL): +21 €/mes de media en el año · con todo lo que apruebe su examen, 2027: +116 €/mes (de -65 a +342, 8 de cada 10 casos) · año verde 76%
+    NFL viento → Menos                                                       +248 € en 2027
+    Pago anticipado (2 goles) en fútbol                                     +1129 € en 2027
+    Hockey NHL: modelo único                                                  +17 € en 2027
+    Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5                      +0 € en 2027
+    Hockey europeo y AHL: local descansado, visitante que jugó ayer            +1 € en 2027
+    Baloncesto universitario femenino: 3.er partido entre las mismas → Men     +0 € en 2027
+    NRL: primeras 4 semanas → Menos                                            -0 € en 2027
+    AFL: viento ≥15 mph → Menos                                                -0 € en 2027
+    MLB Wrigley: viento a favor → Más, en contra → Menos                       -0 € en 2027
+    MLB: local con jet lag → visitante                                         -0 € en 2027
+    por mes (demostrado, con lo que apruebe, % verde, mes malo, mes bueno): {1: (18, 18, 54, -225, 264), 2: (0, 83, 44, -471, 689), 3: (0, 70, 43, -447, 634), 4: (0, 177, 47, -644, 1108), 5: (0, 119, 45, -557, 870), 6: (0, 6, 39, -148, 165), 7: (0, 7, 39, -176, 196), 8: (0, 124, 45, -566, 902), 9: (51, 189, 60, -677, 1116), 10: (58, 239, 62, -647, 1219), 11: (60, 178, 61, -580, 998), 12: (60, 184, 61, -591, 1021)}
+
+  PISTAS (saldo 5.000 €)
+    Hockey NHL: modelo único                                                 directo  ventaja probable +0.3% · aprueba 7% · si aprueba +36 €/mes de media en un año entero (59 € por apuesta, 26/mes) · examen 15/03/2027
+    Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5                    directo  ventaja probable -1.3% · aprueba 4% · si aprueba +0 €/mes de media en un año entero (1 € por apuesta, 22/mes) · examen 28/02/2027
+    Hockey europeo y AHL: local descansado, visitante que jugó ayer          antes    ventaja probable -1.1% · aprueba 5% · si aprueba +2 €/mes de media en un año entero (15 € por apuesta, 12/mes) · examen 12/05/2027
+    Baloncesto universitario femenino: 3.er partido entre las mismas → Menos antes    ventaja probable +2.5% · aprueba 10% · si aprueba +24 €/mes de media en un año entero (52 € por apuesta, 12/mes) · examen 14/04/2027
+    NRL: primeras 4 semanas → Menos                                          antes    ventaja probable -0.7% · aprueba 5% · si aprueba +0 €/mes de media en un año entero (3 € por apuesta, 2/mes) · examen 05/10/2027
+    AFL: viento ≥15 mph → Menos                                              antes    ventaja probable -1.6% · aprueba 4% · si aprueba +0 €/mes de media en un año entero (0 € por apuesta, 1/mes) · examen 05/10/2027
+    MLB Wrigley: viento a favor → Más, en contra → Menos                     antes    ventaja probable +1.1% · aprueba 6% · si aprueba +2 €/mes de media en un año entero (25 € por apuesta, 4/mes) · examen octubre de 2027
+    MLB: local con jet lag → visitante                                       antes    ventaja probable +0.8% · aprueba 6% · si aprueba +1 €/mes de media en un año entero (16 € por apuesta, 2/mes) · examen octubre de 2027
+  SI TODO APROBARA, año entero: +238 €/mes
+
+### SALDO 10000 €
+  demostrado hoy (viento NFL): +20 €/mes de media en el año · con todo lo que apruebe su examen, 2027: +180 €/mes (de -112 a +572, 8 de cada 10 casos) · año verde 74%
+    NFL viento → Menos                                                       +244 € en 2027
+    Pago anticipado (2 goles) en fútbol                                     +1895 € en 2027
+    Hockey NHL: modelo único                                                  +25 € en 2027
+    Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5                      +0 € en 2027
+    Hockey europeo y AHL: local descansado, visitante que jugó ayer            +1 € en 2027
+    Baloncesto universitario femenino: 3.er partido entre las mismas → Men     +0 € en 2027
+    NRL: primeras 4 semanas → Menos                                            -0 € en 2027
+    AFL: viento ≥15 mph → Menos                                                +0 € en 2027
+    MLB Wrigley: viento a favor → Más, en contra → Menos                       +0 € en 2027
+    MLB: local con jet lag → visitante                                         +0 € en 2027
+    por mes (demostrado, con lo que apruebe, % verde, mes malo, mes bueno): {1: (17, 17, 53, -223, 261), 2: (0, 157, 43, -934, 1355), 3: (0, 132, 43, -884, 1245), 4: (0, 296, 47, -1149, 1942), 5: (0, 198, 44, -1013, 1551), 6: (0, 9, 39, -269, 292), 7: (0, 12, 39, -312, 346), 8: (0, 209, 45, -1045, 1587), 9: (53, 281, 59, -1076, 1790), 10: (61, 345, 61, -1122, 1998), 11: (57, 250, 60, -990, 1616), 12: (56, 260, 60, -1009, 1650)}
