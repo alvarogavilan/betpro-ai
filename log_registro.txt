@@ -1,5 +1,5 @@
 Kalshi series de total de rugby: []
-REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · 2026-12-22 23:37 UTC
+REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · 2026-12-23 06:31 UTC
 Señal: aire libre y previsión (inicio + 2 h) viento ≥15 mph o lluvia ≥1 mm. Solo papel: no avisa ni apuesta.
 
 
@@ -8,18 +8,18 @@ Próximos con previsión:
         2026-12-26T15:05Z premiership   Bristol Rugby - Newcastle Falcons @ Ashton Gate: viento 13.9 mph, rachas 27.7, lluvia 0 mm, 9.0 °C
         2026-12-26T17:30Z premiership   Sale Sharks - Gloucester Rugby @ CorpAcq Stadium: viento 13.1 mph, rachas 27.5, lluvia 0.4 mm, 6.7 °C
   SEÑAL 2026-12-26T17:30Z urc           Ospreys - Scarlets @ St Helen's Rugby and Cricket Ground: viento 16.2 mph, rachas 32.2, lluvia 1.6 mm, 7.0 °C
-        2026-12-27T13:00Z top14         Pau - Clermont Auvergne @ Stade du Hameau: viento 10.0 mph, rachas 25.3, lluvia 0.3 mm, 30.2 °C
-        2026-12-27T13:30Z urc           Benetton Treviso - Zebre @ Stadio Comunale di Monigo: viento 3.6 mph, rachas 8.3, lluvia 0 mm, 7.9 °C
-  SEÑAL 2026-12-27T15:00Z top14         Perpignan - Lyon @ Stade Aime Giral: viento 22.7 mph, rachas 47.4, lluvia 0 mm, 10.7 °C
-        2026-12-27T15:00Z top14         Vannes - La Rochelle @ Stade de la Rabine: viento 7.9 mph, rachas 22.4, lluvia 0 mm, 11.5 °C
-        2026-12-27T15:00Z top14         Castres Olympique - Bordeaux Begles @ Stade Pierre Fabre: viento 12.7 mph, rachas 25.5, lluvia 0.1 mm, 5.9 °C
-        2026-12-27T15:00Z top14         Montpellier Herault - Bayonne @ Septeo Stadium: viento 14.1 mph, rachas 31.8, lluvia 0 mm, 9.5 °C
+        2026-12-27T13:00Z top14         Pau - Clermont Auvergne @ Stade du Hameau: viento 9.9 mph, rachas 26.2, lluvia 0.6 mm, 29.0 °C
+  SEÑAL 2026-12-27T13:30Z urc           Benetton Treviso - Zebre @ Stadio Comunale di Monigo: viento 3.6 mph, rachas 7.4, lluvia 1.2 mm, 7.2 °C
+  SEÑAL 2026-12-27T15:00Z top14         Perpignan - Lyon @ Stade Aime Giral: viento 20.2 mph, rachas 42.5, lluvia 0 mm, 11.5 °C
+        2026-12-27T15:00Z top14         Vannes - La Rochelle @ Stade de la Rabine: viento 10.2 mph, rachas 27.3, lluvia 0 mm, 12.0 °C
+        2026-12-27T15:00Z top14         Castres Olympique - Bordeaux Begles @ Stade Pierre Fabre: viento 14.8 mph, rachas 30.9, lluvia 0 mm, 6.9 °C
+        2026-12-27T15:00Z top14         Montpellier Herault - Bayonne @ Septeo Stadium: viento 14.5 mph, rachas 32.9, lluvia 0 mm, 9.7 °C
   SEÑAL 2026-12-27T15:00Z urc           Edinburgh - Glasgow Warriors @ Scottish Gas Murrayfield: viento 18.3 mph, rachas 37.4, lluvia 0.2 mm, 8.5 °C
         2026-12-27T15:05Z premiership   Exeter Chiefs - Saracens @ Sandy Park: viento 7.1 mph, rachas 13.0, lluvia 0 mm, 8.0 °C
-        2026-12-27T17:05Z top14         Racing 92 - Stade Francais Paris @ Paris La Defense Arena (techo): viento 2.4 mph, rachas 5.6, lluvia 0 mm, 5.3 °C
+        2026-12-27T17:05Z top14         Racing 92 - Stade Francais Paris @ Paris La Defense Arena (techo): viento 3.8 mph, rachas 11.0, lluvia 0 mm, 6.7 °C
         2026-12-27T17:30Z premiership   Bath Rugby - Leicester Tigers @ Recreation Ground: viento 12.0 mph, rachas 22.4, lluvia 0 mm, 5.7 °C
   SEÑAL 2026-12-27T17:30Z urc           Ulster - Connacht @ Affidea Stadium: viento 18.1 mph, rachas 33.3, lluvia 0 mm, 10.1 °C
         2026-12-27T19:45Z urc           Munster - Leinster @ Thomond Park: viento 14.2 mph, rachas 25.7, lluvia 0.3 mm, 9.5 °C
-        2026-12-27T20:05Z top14         Stade Toulousain - Toulon @ Stadium de Toulouse: viento 3.7 mph, rachas 7.8, lluvia 0 mm, 3.9 °C
+        2026-12-27T20:05Z top14         Stade Toulousain - Toulon @ Stadium de Toulouse: viento 6.8 mph, rachas 15.6, lluvia 0 mm, 4.7 °C
         2026-12-28T17:00Z premiership   Harlequins - Northampton Saints @ Allianz Stadium: viento 8.8 mph, rachas 18.1, lluvia 0 mm, 10.1 °C
 fotos nuevas 18 partidos en registro 35
