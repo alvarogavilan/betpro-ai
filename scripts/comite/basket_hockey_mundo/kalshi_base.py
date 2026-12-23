@@ -23,7 +23,8 @@ for f in sorted(glob.glob(f'{DD}/kalshi_KX*.jsonl.gz')):
         ms = [m for m in ms if not re.search(r'TIE|DRAW', m['ticker'].rsplit('-', 1)[-1])]
         if len(ms) != 2 or any(m['result'] not in ('yes', 'no') for m in ms): C[(s, 'raro')] += 1; continue
         gi = inicio(e); org = 'ticker'
-        if gi is None: gi = ts(ms[0].get('occurrence_datetime')); org = 'occ'
+        if gi is None:                                                                # comprobado con el ticker: occurrence/expected_expiration = inicio + 3 h exactas
+            gi = ts(ms[0].get('occurrence_datetime')) or ts(ms[0].get('expected_expiration_time')); org = 'occ'; gi = gi - 3 * 3600 if gi else None
         if gi is None: C[(s, 'sin hora')] += 1; continue
         cola = re.sub(r'^\d\d[A-Z]{3}\d\d(\d{4})?', '', e.split('-', 1)[1]); cod = [m['ticker'].rsplit('-', 1)[-1] for m in ms]
         if not cola.startswith(cod[0]): ms, cod = ms[::-1], cod[::-1]                 # orden del ticker: equipo 0 y equipo 1
