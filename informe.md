@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-23T15:50:47Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-23T16:50:59Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -15,16 +15,16 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | RL-LLUVIA-VIENTO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | RU-CONTROL-INVERSO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
 | RU-CONTROL-SECO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
-| FU-VIENTO-LLUVIA-U25 | T24/T6 |  | 3 | 0 | — | — | — | — | 1 | +47.0 % | 3 |  | en curso |
+| FU-VIENTO-LLUVIA-U25 | T24/T6 |  | 3 | 1 | 0.0 % | -100.0 % | — | -1.9 % | 1 | +47.0 % | 2 |  | en curso |
 | FU-VIENTO-FUERTE-U25 | T24/T6 |  | 3 | 0 | — | — | — | — | 0 | — | 2 | sin mercado 1 | en curso |
 | FU-VIENTO-EMPATE | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
 | FU-VIENTO-HANDICAP | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
 | FU-FRIO-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-CALOR-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-NIEVE-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-LLUVIA-1P-U15 | T24/T6 |  | 3 | 0 | — | — | — | — | 1 | +25.5 % | 3 |  | en curso |
-| FU-CONTROL-INVERSO | T24/T6 | sí | 3 | 0 | — | — | — | — | 1 | -100.0 % | 3 |  | control |
-| FU-CONTROL-CALMA | T24/T6 | sí | 27 | 10 | 30.0 % | -33.3 % | -1.0 | -2.1 % | 13 | -59.0 % | 17 |  | control |
+| FU-LLUVIA-1P-U15 | T24/T6 |  | 3 | 1 | 100.0 % | +46.1 % | — | +0.0 % | 1 | +25.5 % | 2 |  | en curso |
+| FU-CONTROL-INVERSO | T24/T6 | sí | 3 | 1 | 100.0 % | +72.5 % | — | -2.8 % | 1 | -100.0 % | 2 |  | control |
+| FU-CONTROL-CALMA | T24/T6 | sí | 27 | 11 | 36.4 % | -23.0 % | -0.7 | -0.5 % | 14 | -50.7 % | 16 |  | control |
 | NCAAF-VIENTO10 | T24/T6 |  | 2 | 0 | — | — | — | — | 0 | — | 2 |  | en curso |
 | NCAAF-VIENTO15 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | NFL-LLUVIA-NIEVE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
@@ -37,7 +37,7 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | BE-VIENTO-CALOR | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | BE-FRIO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | HO-AIRE-LIBRE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| ANT72-RU-LLUVIA-VIENTO | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
+| ANT72-RU-LLUVIA-VIENTO | T72 |  | 1 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 1 | en curso |
 | ANT48-RU-LLUVIA-VIENTO | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | ANT72-FU-VIENTO-LLUVIA-U25 | T72 |  | 13 | 0 | — | — | — | — | 1 | +47.0 % | 13 |  | en curso |
 | ANT48-FU-VIENTO-LLUVIA-U25 | T48 |  | 0 | 0 | — | — | — | — | 1 | +47.0 % | 0 |  | en curso |
@@ -46,23 +46,23 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | ANT72-NCAAF-VIENTO12 | T72 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
 | ANT48-TE-VIENTO | T48 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | ANT72-BE-CALOR | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| ANT72-FU-CONTROL-CALMA | T72 | sí | 3 | 0 | — | — | — | — | 20 | -17.0 % | 1 | sin mercado 2 | control |
+| ANT72-FU-CONTROL-CALMA | T72 | sí | 3 | 0 | — | — | — | — | 22 | -17.4 % | 1 | sin mercado 2 | control |
 | DIR-FU-VIENTO-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-FU-LLUVIA-EMPIEZA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-FU-AMAINA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-RU-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-AF-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-TE-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| DIR-FU-CONTROL-ESTABLE | directo | sí | 22 | 13 | 61.5 % | +11.3 % | +0.4 | — | 0 | — | 5 | sin precio 2, sin mercado 2 | control |
+| DIR-FU-CONTROL-ESTABLE | directo | sí | 25 | 16 | 50.0 % | -9.6 % | -0.4 | — | 0 | — | 5 | sin precio 2, sin mercado 2 | control |
 | CA-LLUVIA-PREVIA-FAVORITO | temprana |  | 43 | 15 | 20.0 % | -51.8 % | -2.0 | -13.1 % | 16 | -2.0 % | 23 | sin mercado 5 | en curso |
 | CA-LLUVIA-PREVIA-SEGUNDO | temprana |  | 43 | 15 | 26.7 % | -0.2 % | -0.0 | -8.3 % | 16 | -10.2 % | 23 | sin mercado 5 | en curso |
 | CA-LLUVIA-PENDIENTE-FAVORITO | temprana |  | 13 | 12 | 25.0 % | -29.4 % | -0.8 | -4.0 % | 0 | — | 0 | sin mercado 1 | en curso |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | temprana |  | 13 | 12 | 25.0 % | +7.5 % | +0.1 | -1.9 % | 0 | — | 0 | sin mercado 1 | en curso |
 | CA-VIENTO-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| CA-CONTROL-SECO-FAVORITO | temprana | sí | 49 | 22 | 31.8 % | -5.1 % | -0.2 | -15.8 % | 22 | -25.3 % | 25 | sin liquidar 1, sin mercado 1 | control |
+| CA-CONTROL-SECO-FAVORITO | temprana | sí | 49 | 24 | 29.2 % | -13.0 % | -0.5 | -22.9 % | 24 | -31.6 % | 23 | sin liquidar 1, sin mercado 1 | control |
 | GA-LLUVIA-FAVORITO | temprana |  | 30 | 11 | 0.0 % | -81.8 % | -6.7 | +3.6 % | 11 | -73.0 % | 0 | sin mercado 19 | en curso |
-| GA-CONTROL-SECO-FAVORITO | temprana | sí | 221 | 59 | 28.8 % | -20.5 % | -1.6 | -3.8 % | 89 | -9.1 % | 47 | sin mercado 114, sin precio 1 | control |
-| FU-LLUVIA-MAS25 | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
+| GA-CONTROL-SECO-FAVORITO | temprana | sí | 223 | 62 | 27.4 % | -24.3 % | -1.9 | -4.0 % | 107 | -12.0 % | 44 | sin mercado 116, sin precio 1 | control |
+| FU-LLUVIA-MAS25 | T24/T6 |  | 1 | 1 | 100.0 % | +72.5 % | — | -2.8 % | 0 | — | 0 |  | en curso |
 | RU-TEMPLADO-FRIO-MENOS | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | RL-NRL-INICIO-MENOS | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 
@@ -71,12 +71,13 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | día | total | con precio | con previsión | por deporte |
 |---|---|---|---|---|
 | 2026-12-22 | 328 | 305 | 191 | greyhound_racing_race 115, basketball 83, horse_racing_race 65, football 30, ice_hockey 26, tennis 7, american_football 2 |
-| 2026-12-23 | 676 | 583 | 418 | greyhound_racing_race 325, horse_racing_race 138, basketball 120, football 53, ice_hockey 27, tennis 10, american_football 3 |
-| 2026-12-24 | 76 | 68 | 45 | horse_racing_race 29, basketball 23, football 19, american_football 3, greyhound_racing_race 2 |
+| 2026-12-23 | 682 | 590 | 420 | greyhound_racing_race 330, horse_racing_race 138, basketball 121, football 53, ice_hockey 27, tennis 10, american_football 3 |
+| 2026-12-24 | 76 | 69 | 45 | horse_racing_race 29, basketball 23, football 19, american_football 3, greyhound_racing_race 2 |
 | 2026-12-25 | 19 | 15 | 10 | football 10, american_football 4, basketball 3, tennis 2 |
-| 2026-12-26 | 141 | 139 | 110 | football 108, ice_hockey 21, american_football 6, rugby_union 4, basketball 2 |
+| 2026-12-26 | 148 | 146 | 112 | football 108, ice_hockey 26, american_football 6, rugby_union 6, basketball 2 |
+| 2026-12-27 | 7 | 7 | 1 | ice_hockey 6, american_football 1 |
 
-Eventos con resultado liquidado: 616.
+Eventos con resultado liquidado: 648.
 
 ## Reglas registradas
 

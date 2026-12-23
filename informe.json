@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T15:50:47Z",
+ "t": "2026-12-23T16:50:59Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -18,10 +18,10 @@
   "2026-12-23": {
    "football_match": 53,
    "american_football_match": 3,
-   "basketball_match": 120,
+   "basketball_match": 121,
    "ice_hockey_match": 27,
    "horse_racing_race": 138,
-   "greyhound_racing_race": 325,
+   "greyhound_racing_race": 330,
    "tennis_match": 10
   },
   "2026-12-24": {
@@ -41,25 +41,31 @@
    "american_football_match": 6,
    "basketball_match": 2,
    "football_match": 108,
-   "rugby_union_match": 4,
-   "ice_hockey_match": 21
+   "rugby_union_match": 6,
+   "ice_hockey_match": 26
+  },
+  "2026-12-27": {
+   "american_football_match": 1,
+   "ice_hockey_match": 6
   }
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 418,
+  "2026-12-23": 420,
   "2026-12-24": 45,
   "2026-12-25": 10,
-  "2026-12-26": 110
+  "2026-12-26": 112,
+  "2026-12-27": 1
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 583,
-  "2026-12-24": 68,
+  "2026-12-23": 590,
+  "2026-12-24": 69,
   "2026-12-25": 15,
-  "2026-12-26": 139
+  "2026-12-26": 146,
+  "2026-12-27": 7
  },
- "eventos_con_resultado": 616,
+ "eventos_con_resultado": 648,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -217,12 +223,16 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 3,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
+    "clv": -1.85,
+    "n_clv": 1
    },
    "cierre": {
     "n": 1,
@@ -233,7 +243,30 @@
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514148",
+     "nombre": "Terengganu FC vs Kuching City",
+     "inicio": "2026-12-23T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.12,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 24.1,
+      "lluvia_mm": 12.2,
+      "nieve_cm": 0.0,
+      "temp_c": 24.7,
+      "humedad": 95,
+      "lluvia_previa_24h": 35.3,
+      "lluvia_previa_72h": 84.2,
+      "lluvia_pendiente_mm": 1.5
+     }
+    }
+   ]
   },
   {
    "id": "FU-VIENTO-FUERTE-U25",
@@ -391,12 +424,16 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 3,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": 46.1,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.46,
+    "clv": 0.0,
+    "n_clv": 1
    },
    "cierre": {
     "n": 1,
@@ -407,7 +444,30 @@
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514148",
+     "nombre": "Terengganu FC vs Kuching City",
+     "inicio": "2026-12-23T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.47,
+     "res": "g",
+     "g": 0.461,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 24.1,
+      "lluvia_mm": 12.2,
+      "nieve_cm": 0.0,
+      "temp_c": 24.7,
+      "humedad": 95,
+      "lluvia_previa_24h": 35.3,
+      "lluvia_previa_72h": 84.2,
+      "lluvia_pendiente_mm": 1.5
+     }
+    }
+   ]
   },
   {
    "id": "FU-CONTROL-INVERSO",
@@ -419,12 +479,16 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 3,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": 72.5,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.73,
+    "clv": -2.79,
+    "n_clv": 1
    },
    "cierre": {
     "n": 1,
@@ -435,7 +499,30 @@
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514148",
+     "nombre": "Terengganu FC vs Kuching City",
+     "inicio": "2026-12-23T13:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.74,
+     "res": "g",
+     "g": 0.725,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 24.1,
+      "lluvia_mm": 12.2,
+      "nieve_cm": 0.0,
+      "temp_c": 24.7,
+      "humedad": 95,
+      "lluvia_previa_24h": 35.3,
+      "lluvia_previa_72h": 84.2,
+      "lluvia_pendiente_mm": 1.5
+     }
+    }
+   ]
   },
   {
    "id": "FU-CONTROL-CALMA",
@@ -447,23 +534,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 27,
-   "pendientes": 17,
+   "pendientes": 16,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 10,
-    "roi": -33.3,
-    "z": -0.97,
-    "acierto": 30.0,
-    "ganancia_u": -3.33,
-    "clv": -2.07,
-    "n_clv": 10
+    "n": 11,
+    "roi": -23.0,
+    "z": -0.71,
+    "acierto": 36.4,
+    "ganancia_u": -2.53,
+    "clv": -0.5,
+    "n_clv": 11
    },
    "cierre": {
-    "n": 13,
-    "roi": -59.0,
-    "z": -2.11,
-    "acierto": 15.4,
-    "ganancia_u": -7.67
+    "n": 14,
+    "roi": -50.7,
+    "z": -1.87,
+    "acierto": 21.4,
+    "ganancia_u": -7.1
    },
    "pasa": false,
    "clv_apoya": false,
@@ -643,6 +730,28 @@
       "nieve_cm": 0.0,
       "temp_c": 14.7,
       "humedad": 75,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513760",
+     "nombre": "Al-Salt SC vs Doqarah FC",
+     "inicio": "2026-12-23T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.82,
+     "res": "g",
+     "g": 0.804,
+     "tiempo": {
+      "viento_kmh": 7.2,
+      "viento_mph": 4.5,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 17.2,
+      "humedad": 35,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -970,9 +1079,11 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 0,
+   "senales": 1,
    "pendientes": 0,
-   "sin_apuesta": {},
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
    "anticipada": {
     "n": 0,
     "clv": null,
@@ -1206,11 +1317,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 20,
-    "roi": -17.0,
-    "z": -0.55,
-    "acierto": 30.0,
-    "ganancia_u": -3.4
+    "n": 22,
+    "roi": -17.4,
+    "z": -0.61,
+    "acierto": 31.8,
+    "ganancia_u": -3.83
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1370,18 +1481,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 22,
+   "senales": 25,
    "pendientes": 5,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 13,
-    "roi": 11.3,
-    "z": 0.43,
-    "acierto": 61.5,
-    "ganancia_u": 1.47,
+    "n": 16,
+    "roi": -9.6,
+    "z": -0.4,
+    "acierto": 50.0,
+    "ganancia_u": -1.53,
     "clv": null,
     "n_clv": 0
    },
@@ -1391,28 +1502,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514525",
-     "nombre": "Istanbul Basaksehir vs Bursaspor",
-     "min": 22,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.7,
-     "res": "g",
-     "g": 0.686,
-     "tiempo": {
-      "viento_actual_kmh": 10.9,
-      "racha_actual_kmh": 24.1,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 12.3,
-      "hora_obs": "2026-12-22T15:45",
-      "min": 22,
-      "viento_pre_kmh": 11.4,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.5
-     }
-    },
     {
      "ev": "45514595",
      "nombre": "Fenerbahçe vs Erzincanspor",
@@ -1675,6 +1764,72 @@
       "viento_pre_kmh": 3.0,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.1
+     }
+    },
+    {
+     "ev": "45513760",
+     "nombre": "Al-Salt SC vs Doqarah FC",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.14,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 5.7,
+      "racha_actual_kmh": 17.6,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 18.2,
+      "hora_obs": "2026-12-23T13:15",
+      "min": 25,
+      "viento_pre_kmh": 6.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -1.1
+     }
+    },
+    {
+     "ev": "45514148",
+     "nombre": "Terengganu FC vs Kuching City",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.59,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 20.5,
+      "racha_actual_kmh": 39.2,
+      "lluvia_actual_mm": 0.05,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 28.1,
+      "hora_obs": "2026-12-23T13:15",
+      "min": 25,
+      "viento_pre_kmh": 19.0,
+      "lluvia_pre_mm": 1.5,
+      "d_viento_kmh": 1.5
+     }
+    },
+    {
+     "ev": "45515448",
+     "nombre": "Erzurum FK vs Antalyaspor",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 4.5",
+     "cuota": 2.14,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 1.1,
+      "racha_actual_kmh": 3.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": -3.1,
+      "hora_obs": "2026-12-23T13:15",
+      "min": 25,
+      "viento_pre_kmh": 1.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.8
      }
     }
    ]
@@ -3033,74 +3188,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 49,
-   "pendientes": 25,
+   "pendientes": 23,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 22,
-    "roi": -5.1,
-    "z": -0.17,
-    "acierto": 31.8,
-    "ganancia_u": -1.11,
-    "clv": -15.79,
-    "n_clv": 21
+    "n": 24,
+    "roi": -13.0,
+    "z": -0.47,
+    "acierto": 29.2,
+    "ganancia_u": -3.11,
+    "clv": -22.86,
+    "n_clv": 23
    },
    "cierre": {
-    "n": 22,
-    "roi": -25.3,
-    "z": -0.91,
-    "acierto": 27.3,
-    "ganancia_u": -5.57
+    "n": 24,
+    "roi": -31.6,
+    "z": -1.22,
+    "acierto": 25.0,
+    "ganancia_u": -7.57
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513320",
-     "nombre": "19:20",
-     "inicio": "2026-12-22T19:20:00Z",
-     "sel": "My Pretty Boy",
-     "mercado": "win None",
-     "cuota": 2.48,
-     "res": "g",
-     "g": 1.45,
-     "tiempo": {
-      "viento_kmh": 6.7,
-      "viento_mph": 4.1,
-      "racha_kmh": 13.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.4,
-      "humedad": 32,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45513321",
-     "nombre": "19:47",
-     "inicio": "2026-12-22T19:47:00Z",
-     "sel": "Prince Colton",
-     "mercado": "win None",
-     "cuota": 2.6,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 6.7,
-      "viento_mph": 4.1,
-      "racha_kmh": 13.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.4,
-      "humedad": 32,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513322",
      "nombre": "20:14",
@@ -3382,6 +3493,50 @@
       "nieve_cm": 0.0,
       "temp_c": 7.5,
       "humedad": 59,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513489",
+     "nombre": "12:55",
+     "inicio": "2026-12-23T12:55:00Z",
+     "sel": "Albert Ross",
+     "mercado": "win None",
+     "cuota": 1.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 24.8,
+      "viento_mph": 15.4,
+      "racha_kmh": 43.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 7.6,
+      "humedad": 57,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513492",
+     "nombre": "13:30",
+     "inicio": "2026-12-23T13:30:00Z",
+     "sel": "Agrado",
+     "mercado": "win None",
+     "cuota": 1.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 26.3,
+      "viento_mph": 16.4,
+      "racha_kmh": 56.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 9.2,
+      "humedad": 58,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.4,
       "lluvia_pendiente_mm": 0.0
@@ -3675,97 +3830,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 221,
-   "pendientes": 47,
+   "senales": 223,
+   "pendientes": 44,
    "sin_apuesta": {
-    "sin mercado": 114,
+    "sin mercado": 116,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 59,
-    "roi": -20.5,
-    "z": -1.58,
-    "acierto": 28.8,
-    "ganancia_u": -12.08,
-    "clv": -3.77,
-    "n_clv": 51
+    "n": 62,
+    "roi": -24.3,
+    "z": -1.95,
+    "acierto": 27.4,
+    "ganancia_u": -15.08,
+    "clv": -3.95,
+    "n_clv": 54
    },
    "cierre": {
-    "n": 89,
-    "roi": -9.1,
-    "z": -0.72,
-    "acierto": 36.0,
-    "ganancia_u": -8.12
+    "n": 107,
+    "roi": -12.0,
+    "z": -1.05,
+    "acierto": 35.5,
+    "ganancia_u": -12.89
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515625",
-     "nombre": "10:02",
-     "inicio": "2026-12-23T10:02:00Z",
-     "sel": "Star Note",
-     "mercado": "win None",
-     "cuota": 1.7,
-     "res": "g",
-     "g": 0.686,
-     "tiempo": {
-      "viento_kmh": 17.4,
-      "viento_mph": 10.8,
-      "racha_kmh": 34.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 77,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
-    {
-     "ev": "45515631",
-     "nombre": "10:22",
-     "inicio": "2026-12-23T10:22:00Z",
-     "sel": "Pure Precision",
-     "mercado": "win None",
-     "cuota": 1.99,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 17.4,
-      "viento_mph": 10.8,
-      "racha_kmh": 34.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 77,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
-    {
-     "ev": "45515657",
-     "nombre": "10:44",
-     "inicio": "2026-12-23T10:44:00Z",
-     "sel": "Who'S Idea",
-     "mercado": "win None",
-     "cuota": 2.14,
-     "res": "g",
-     "g": 1.117,
-     "tiempo": {
-      "viento_kmh": 7.3,
-      "viento_mph": 4.5,
-      "racha_kmh": 20.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 24.9,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 16.7,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
     {
      "ev": "45515628",
      "nombre": "10:47",
@@ -4029,6 +4118,72 @@
       "lluvia_previa_72h": 0.6,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45515674",
+     "nombre": "13:06",
+     "inicio": "2026-12-23T13:06:00Z",
+     "sel": "Doreen Keeping",
+     "mercado": "win None",
+     "cuota": 2.9,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.6,
+      "viento_mph": 7.8,
+      "racha_kmh": 31.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 26.1,
+      "humedad": 27,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515667",
+     "nombre": "13:23",
+     "inicio": "2026-12-23T13:23:00Z",
+     "sel": "White Keys",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.6,
+      "viento_mph": 7.8,
+      "racha_kmh": 31.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 26.1,
+      "humedad": 27,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515665",
+     "nombre": "13:39",
+     "inicio": "2026-12-23T13:39:00Z",
+     "sel": "Knot On Show",
+     "mercado": "win None",
+     "cuota": 2.36,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.6,
+      "viento_mph": 7.8,
+      "racha_kmh": 31.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 26.1,
+      "humedad": 27,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -4042,19 +4197,46 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 1,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": 72.5,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.73,
+    "clv": -2.79,
+    "n_clv": 1
    },
    "cierre": {
     "n": 0
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45514148",
+     "nombre": "Terengganu FC vs Kuching City",
+     "inicio": "2026-12-23T13:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.74,
+     "res": "g",
+     "g": 0.725,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 24.1,
+      "lluvia_mm": 12.2,
+      "nieve_cm": 0.0,
+      "temp_c": 24.7,
+      "humedad": 95,
+      "lluvia_previa_24h": 35.3,
+      "lluvia_previa_72h": 84.2,
+      "lluvia_pendiente_mm": 1.5
+     }
+    }
+   ]
   },
   {
    "id": "RU-TEMPLADO-FRIO-MENOS",
