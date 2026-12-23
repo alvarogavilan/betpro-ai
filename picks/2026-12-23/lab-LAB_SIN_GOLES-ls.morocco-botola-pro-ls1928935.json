@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.morocco-botola-pro-ls1928935",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-23T17:46:34.055Z",
+ "inicio": "2026-12-23T17:46:34.055Z",
+ "partido": "RS Berkane – Widad Temara",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
+ "cuota": 1.66,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.morocco-botola-pro",
+  "evento": "ls1928935",
+  "dia": "2026-12-23",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
