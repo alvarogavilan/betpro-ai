@@ -1,0 +1,9 @@
+promo sin más/menos, ligas europeas desde jul-2024: prevista 1.78% (con más/menos 1.78%) real 1.92% · correlación con el modelo completo 0.860 · error medio 0.19 puntos
+5529 partidos con las dos cuotas · 15/08/2025-21/12/2026 · margen mediano de Bet365 7.5%
+ELEGIDAS 1749 (108/mes) cuota 4.24 · EV +3.99% · sin contar la oferta: esperado -4.11%, real -7.61% (diferencia z -0.85) · real + promo prevista +0.49% · €/mes a 100 €: +431
+pais     USA   MEX   ARG  NOR   BRA  SWZ  CHN   JPN   SWE  DNK   POL  AUT   FIN   ROU   IRL
+n       20.1  13.4  11.1  9.9   9.7  7.6  7.4   7.2   6.0  4.4   3.3  3.2   2.2   1.3   1.0
+ev       4.1   4.0   3.9  3.5   3.6  4.0  5.5   4.3   4.1  3.2   2.6  4.2   4.4   3.4   3.8
+real0   -5.4  -6.1 -13.7 -1.2 -29.1  2.2 -3.0 -17.5  11.9 -3.3 -14.4  7.3 -31.3   3.9 -22.3
+margen   7.0   7.0   7.1  6.6   6.6  7.9  7.8   7.8   8.0  7.9   9.2  7.7   9.2  10.4   9.4
+por mes de 2026: {1: 42, 2: 82, 3: 112, 4: 60, 5: 82, 6: 5, 7: 91, 8: 221, 9: 155, 10: 222, 11: 155, 12: 39}

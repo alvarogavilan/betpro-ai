@@ -4,6 +4,14 @@
 name: pago-anticipado-datos
 on:
   workflow_dispatch:
+    inputs:
+      ligas:
+        description: 'Ligas de ESPN en JSON'
+        default: '["arg.1","aut.1","bra.1","chn.1","den.1","fin.1","irl.1","jpn.1","mex.1","nor.1","pol.1","rou.1","swe.1","sui.1","usa.1"]'
+      desde:
+        default: '2012-07-01'
+      hasta:
+        default: '2026-12-22'
   push:
     branches: [claude/pago-anticipado]
     paths: [.github/workflows/pago-anticipado.yml]
@@ -16,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        liga: [eng.1, eng.2, eng.3, eng.4, eng.5, sco.1, sco.2, ger.1, ger.2, ita.1, ita.2, esp.1, esp.2, fra.1, fra.2, ned.1, bel.1, por.1, tur.1, gre.1]
+        liga: ${{ fromJSON(inputs.ligas || '["eng.1","eng.2","eng.3","eng.4","eng.5","sco.1","sco.2","ger.1","ger.2","ita.1","ita.2","esp.1","esp.2","fra.1","fra.2","ned.1","bel.1","por.1","tur.1","gre.1"]') }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -28,6 +36,6 @@ jobs:
           node-version: '22'
       - name: ESPN ${{ matrix.liga }}
         run: |
-          node scripts/comite/pago_anticipado/espn_futbol_hist.mjs ${{ matrix.liga }} 2005-07-15 2026-12-09 "espn_${{ matrix.liga }}.jsonl"
+          node scripts/comite/pago_anticipado/espn_futbol_hist.mjs ${{ matrix.liga }} ${{ inputs.desde || '2005-07-15' }} ${{ inputs.hasta || '2026-12-09' }} "espn_${{ matrix.liga }}.jsonl"
           f="pago_anticipado__espn_${{ matrix.liga }}.jsonl.gz"; gzip -9c "espn_${{ matrix.liga }}.jsonl" > "$f"; ls -la "$f"
           gh release upload biblioteca-datos "$f" -R "${{ github.repository }}" --clobber
