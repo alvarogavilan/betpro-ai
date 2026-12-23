@@ -146,7 +146,7 @@ test('resumen único de la mañana: NBA + empates con pasos, cuota mínima e imp
   assert.match(t, /Hull – Millwall/);
   assert.match(t, /cuota ≥ <b>3,30<\/b>/);
   assert.match(t, /Championship/);
-  assert.match(t, /→ activo/);
+  assert.doesNotMatch(t, /Aprendizaje|papel|Esports liquidados/);
   const v = textoResumen({ fecha: 'x', b: 400, sinClaveNba: true });
   assert.match(v, /no hay apuestas antes del partido/);
   assert.doesNotMatch(v, /ESPN|banca/, 'sin picks de NBA no hace falta la nota de la línea pública');

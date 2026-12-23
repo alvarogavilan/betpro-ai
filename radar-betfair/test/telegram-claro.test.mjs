@@ -31,7 +31,7 @@ test('el resumen del día separa el viento y no lista las pruebas en papel', () 
   const r = (id, tipo, num, extra = {}) => ({ id, tipo, num, estado: 'ganada', enviado: '2026-12-20T12:00:00Z', inicio: '2026-12-20T18:00:00Z', partido: id, seleccion: 'Menos', cuota: 1.87, importe: 10, marcador: '20-14', ...extra });
   const recs = [r('Ravens @ Steelers', 'nfl', 1), r('Osasuna – Villarreal', 'directo', 2), ...Array.from({ length: 50 }, (_, i) => r(`lab${i}`, 'directo_lab', undefined, { papel: true, importe: 0 }))];
   const t = textoDia('2026-12-20', recs, recs, recs);
-  assert.match(t, /MÉTODO VIENTO NFL/); assert.match(t, /<b>1\.<\/b>/); assert.match(t, /50 pruebas en papel/);
+  assert.match(t, /MÉTODO VIENTO NFL/); assert.match(t, /<b>1\.<\/b>/); assert.doesNotMatch(t, /papel|laboratorio/i);
   assert.doesNotMatch(t, /lab3/); assert.ok(t.length < 2000);
   assert.match(t, /Viento NFL desde el inicio:<\/b> 1 ganadas/);
   assert.match(textoResultado(recs[0]), /nº 1.*VIENTO NFL/);

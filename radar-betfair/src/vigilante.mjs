@@ -108,14 +108,16 @@ const fmt = (x) => x.toFixed(1).replace('.', ',');
 const pct = (x) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1).replace('.', ',')} %`;
 const r2 = (x) => Math.round(x * 100) / 100, r4 = (x) => Math.round(x * 10000) / 10000;
 const ACCION = { reducir: 'importe a la mitad', pausar: 'EN PAUSA: solo en papel, no se apuesta', subir: 'sugerencia: valorar subir (no se cambia solo)' };
-export function textoSalud(salud) {
+/** A Telegram solo van los avisos de los métodos con dinero que no estén normales; con todo=true, también las pruebas y la línea compacta. */
+const CON_DINERO = new Set(['P1T_2GOLES', 'GRATIS_EMPATE', 'NFL_VIENTO']);
+export function textoSalud(salud, todo = false) {
   const xs = Object.values(salud || {}).filter((s) => s.unidades != null || s.n);
   if (!xs.length) return '';
   const l = [];
-  for (const s of xs.filter((x) => x.decision !== 'normal')) {
+  for (const s of xs.filter((x) => x.decision !== 'normal' && (todo || CON_DINERO.has(x.especialista)))) {
     l.push(`${ICONO[s.decision]} <b>${NOMBRES[s.especialista] || CORTO[s.especialista] || s.especialista}</b>: ${ACCION[s.decision]} · ${s.motivo}` +
       ` · ROI ${pct(s.roi ?? 0)}${s.clv != null ? ` · CLV ${pct(s.clv)}` : ''}.`);
   }
-  l.push(`🩺 Salud: ${xs.map((s) => `${CORTO[s.especialista] || s.especialista} ${ICONO[s.decision]}${s.n ? ` ${s.n}` : ''}`).join(' · ')}`);
+  if (todo) l.push(`🩺 Salud: ${xs.map((s) => `${CORTO[s.especialista] || s.especialista} ${ICONO[s.decision]}${s.n ? ` ${s.n}` : ''}`).join(' · ')}`);
   return l.join('\n');
 }

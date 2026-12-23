@@ -203,8 +203,8 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   const l = [`📒 <b>RESUMEN DEL DÍA</b> · ${f}${corregido ? ' · <b>CORREGIDO</b>' : ''}`, ''];
   if (corregido) l.push('<i>El primer resumen se dejó fuera algunos avisos del directo que no se guardaron a tiempo. Este es el bueno.</i>', '');
   if (dia === ARRANQUE) l.push('<i>El libro de resultados empezó hoy por la tarde: los picks de la mañana no están incluidos.</i>', '');
-  const todos = recs; recs = todos.filter(esReal);
-  const nPapel = todos.length - recs.length;
+  recs = recs.filter(esReal);
+  // las pruebas en papel no se mencionan en Telegram (petición del 23/12/2026): se ven en la app
   if (!recs.length) l.push('Hoy no se mandó ningún pick con dinero: ninguno tenía ventaja suficiente. No apostar también es parte del método.');
   const linea = (r) => { const ic = r.estado === 'ganada' ? '✅' : r.estado === 'perdida' ? '❌' : r.estado === 'nula' ? '↩️' : '⏳';
     return `${ic} ${r.num ? `<b>${r.num}.</b> ` : ''}${ICONO[r.tipo] || r.tipo} · ${esc(r.partido)}\n    ${esc(r.seleccion)} · cuota ${c2(cuotaReal(r))} · ${Math.round(r.importe)} €` +
@@ -213,7 +213,6 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   const viento = recs.filter((r) => r.tipo === 'nfl').sort(porNum), resto = recs.filter((r) => r.tipo !== 'nfl').sort(porNum);
   if (viento.length) { l.push('🌬️ <b>MÉTODO VIENTO NFL</b> (el principal)'); for (const r of viento) l.push(linea(r)); l.push(''); }
   if (resto.length) { if (viento.length) l.push('<b>Resto de picks con dinero</b>'); for (const r of resto) l.push(linea(r)); }
-  if (nPapel) l.push('', `<i>📝 Además se apuntaron ${nPapel} pruebas en papel (laboratorio, sin dinero). No hay que hacer nada con ellas: se ven en la app.</i>`);
   const cer = recs.filter((r) => r.estado !== 'pendiente' && !r.papel), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
   const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
   const pend = recs.filter((r) => r.estado === 'pendiente' && !r.papel).length;
