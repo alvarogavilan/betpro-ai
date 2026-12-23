@@ -6649,7 +6649,7 @@
   "ciudad": null,
   "pais": "BHR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -6675,6 +6675,78 @@
   "lat": 52.5999,
   "lon": -2.1282,
   "fuente": "wikipedia:Dunstall Park railway station",
+  "cubierta": false
+ },
+ "Estadio Alejandro Morera Soto|Costa Rica|CRI": {
+  "nombre": "Estadio Alejandro Morera Soto",
+  "ciudad": "Costa Rica",
+  "pais": "CRI",
+  "capacidad": 17895,
+  "intentos": 1,
+  "v": 4,
+  "lat": 10.0217,
+  "lon": -84.2092,
+  "fuente": "wikipedia:Estadio Alejandro Morera Soto",
+  "cubierta": false
+ },
+ "Lucas Oil Stadium|Indianapolis, IN|USA": {
+  "nombre": "Lucas Oil Stadium",
+  "ciudad": "Indianapolis, IN",
+  "pais": "USA",
+  "capacidad": 70000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.7601,
+  "lon": -86.1639,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Malmö Arena|Malmo|SWE": {
+  "nombre": "Malmö Arena",
+  "ciudad": "Malmo",
+  "pais": "SWE",
+  "capacidad": 12600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.5645,
+  "lon": 12.9763,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Monitor ERP Arena|Gavle|SWE": {
+  "nombre": "Monitor ERP Arena",
+  "ciudad": "Gavle",
+  "pais": "SWE",
+  "capacidad": 7909,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.6912,
+  "lon": 17.1324,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Skelleftea Kraft Arena|Skelleftea|SWE": {
+  "nombre": "Skelleftea Kraft Arena",
+  "ciudad": "Skelleftea",
+  "pais": "SWE",
+  "capacidad": 6001,
+  "intentos": 1,
+  "v": 4,
+  "lat": 64.7613,
+  "lon": 20.9672,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Yarmouth||": {
+  "nombre": "Yarmouth",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.6078,
+  "lon": 1.7331,
+  "fuente": "wikipedia:Great Yarmouth",
   "cubierta": false
  }
 }
