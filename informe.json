@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T04:59:17Z",
+ "t": "2026-12-23T05:59:43Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -20,8 +20,8 @@
    "american_football_match": 3,
    "basketball_match": 104,
    "ice_hockey_match": 27,
-   "horse_racing_race": 69,
-   "greyhound_racing_race": 124
+   "horse_racing_race": 79,
+   "greyhound_racing_race": 129
   },
   "2026-12-24": {
    "football_match": 11,
@@ -36,24 +36,24 @@
   "2026-12-26": {
    "american_football_match": 1,
    "basketball_match": 2,
-   "football_match": 13
+   "football_match": 17
   }
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 189,
+  "2026-12-23": 195,
   "2026-12-24": 10,
   "2026-12-25": 4,
-  "2026-12-26": 12
+  "2026-12-26": 16
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 332,
+  "2026-12-23": 342,
   "2026-12-24": 29,
   "2026-12-25": 8,
-  "2026-12-26": 16
+  "2026-12-26": 20
  },
- "eventos_con_resultado": 368,
+ "eventos_con_resultado": 387,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -438,24 +438,24 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 18,
+   "senales": 19,
    "pendientes": 12,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 6,
-    "roi": -57.9,
-    "z": -1.37,
-    "acierto": 16.7,
-    "ganancia_u": -3.47,
-    "clv": -2.5,
-    "n_clv": 6
+    "n": 7,
+    "roi": -63.9,
+    "z": -1.77,
+    "acierto": 14.3,
+    "ganancia_u": -4.47,
+    "clv": -1.7,
+    "n_clv": 7
    },
    "cierre": {
-    "n": 8,
-    "roi": -63.0,
-    "z": -1.7,
-    "acierto": 12.5,
-    "ganancia_u": -5.04
+    "n": 9,
+    "roi": -67.1,
+    "z": -2.04,
+    "acierto": 11.1,
+    "ganancia_u": -6.04
    },
    "pasa": false,
    "clv_apoya": false,
@@ -572,6 +572,28 @@
       "nieve_cm": 0.0,
       "temp_c": 11.8,
       "humedad": 83
+     }
+    },
+    {
+     "ev": "45513307",
+     "nombre": "América Women vs Monterrey Women",
+     "inicio": "2026-12-23T02:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 3.35,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 4.1,
+      "viento_mph": 2.6,
+      "racha_kmh": 11.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 14.7,
+      "humedad": 75,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
      }
     }
    ]
@@ -1108,11 +1130,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 11,
-    "roi": -52.8,
-    "z": -1.65,
-    "acierto": 18.2,
-    "ganancia_u": -5.81
+    "n": 12,
+    "roi": -56.7,
+    "z": -1.92,
+    "acierto": 16.7,
+    "ganancia_u": -6.81
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1406,11 +1428,11 @@
     "n_clv": 10
    },
    "cierre": {
-    "n": 9,
-    "roi": 38.9,
-    "z": 0.68,
-    "acierto": 44.4,
-    "ganancia_u": 3.5
+    "n": 10,
+    "roi": 37.6,
+    "z": 0.74,
+    "acierto": 50.0,
+    "ganancia_u": 3.76
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1661,11 +1683,11 @@
     "n_clv": 10
    },
    "cierre": {
-    "n": 9,
-    "roi": 5.0,
-    "z": 0.07,
-    "acierto": 22.2,
-    "ganancia_u": 0.45
+    "n": 10,
+    "roi": -5.5,
+    "z": -0.09,
+    "acierto": 20.0,
+    "ganancia_u": -0.55
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2163,8 +2185,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 22,
-   "pendientes": 4,
+   "senales": 24,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin liquidar": 1
    },
@@ -2529,29 +2551,51 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 30,
-   "pendientes": 10,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin mercado": 19
    },
    "anticipada": {
-    "n": 1,
+    "n": 2,
     "roi": -100.0,
     "z": null,
     "acierto": 0.0,
-    "ganancia_u": -1.0,
-    "clv": null,
-    "n_clv": 0
+    "ganancia_u": -2.0,
+    "clv": 20.45,
+    "n_clv": 1
    },
    "cierre": {
-    "n": 2,
-    "roi": -50.0,
-    "z": -1.0,
+    "n": 4,
+    "roi": -75.0,
+    "z": -3.0,
     "acierto": 0.0,
-    "ganancia_u": -1.0
+    "ganancia_u": -3.0
    },
    "pasa": false,
-   "clv_apoya": false,
+   "clv_apoya": true,
    "ultimas": [
+    {
+     "ev": "45516284",
+     "nombre": "02:48",
+     "inicio": "2026-12-23T02:48:00Z",
+     "sel": "Zipping Shamrock",
+     "mercado": "win None",
+     "cuota": 1.59,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 25.9,
+      "viento_mph": 16.1,
+      "racha_kmh": 72.0,
+      "lluvia_mm": 1.5,
+      "nieve_cm": 0.0,
+      "temp_c": 18.7,
+      "humedad": 61,
+      "lluvia_previa_24h": 17.1,
+      "lluvia_previa_72h": 17.2,
+      "lluvia_pendiente_mm": 1.0
+     }
+    },
     {
      "ev": "45515495",
      "nombre": "00:06",

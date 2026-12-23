@@ -4847,5 +4847,67 @@
   "lon": -118.3431,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "The Kuflink Stadium|England|GB-ENG": {
+  "nombre": "The Kuflink Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 5011,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4495,
+  "lon": 0.3223,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Gallagher Stadium|England|GB-ENG": {
+  "nombre": "Gallagher Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 3535,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.5199,
+  "lon": -0.718,
+  "fuente": "smarkets",
+  "discrepancia_km": 90,
+  "cubierta": false
+ },
+ "The Buzzlines Stadium|World|GB-ENG": {
+  "nombre": "The Buzzlines Stadium",
+  "ciudad": "World",
+  "pais": "GB-ENG",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.2359,
+  "lon": -2.2727,
+  "fuente": "geocoding:Worlds End",
+  "cubierta": false
+ },
+ "St. James' Park|England|GB-ENG": {
+  "nombre": "St. James' Park",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 3500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.0246,
+  "lon": -1.1441,
+  "fuente": "smarkets",
+  "discrepancia_km": 330,
+  "cubierta": false
+ },
+ "Scottsville||": {
+  "nombre": "Scottsville",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.0219,
+  "lon": -77.7536,
+  "fuente": "wikipedia:Scottsville, New York",
+  "cubierta": false
  }
 }
