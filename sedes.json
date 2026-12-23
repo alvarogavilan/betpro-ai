@@ -4008,7 +4008,7 @@
   "ciudad": "World",
   "pais": null,
   "capacidad": 21050,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -6562,7 +6562,7 @@
   "ciudad": "Belgium",
   "pais": "BEL",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -6595,7 +6595,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
  },
@@ -6604,7 +6604,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
  },
@@ -6631,5 +6631,50 @@
   "lon": 116.3933,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Prince Abdullah bin Jalawi Stadium|Saudi Arabia|SAU": {
+  "nombre": "Prince Abdullah bin Jalawi Stadium",
+  "ciudad": "Saudi Arabia",
+  "pais": "SAU",
+  "capacidad": 19096,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.305,
+  "lon": 49.6133,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|Busaiteen|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Bank of America Stadium|Charlotte, NC|USA": {
+  "nombre": "Bank of America Stadium",
+  "ciudad": "Charlotte, NC",
+  "pais": "USA",
+  "capacidad": 75419,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.2258,
+  "lon": -80.853,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Dunstall Park||": {
+  "nombre": "Dunstall Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.5999,
+  "lon": -2.1282,
+  "fuente": "wikipedia:Dunstall Park railway station",
+  "cubierta": false
  }
 }
