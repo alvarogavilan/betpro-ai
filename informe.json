@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T16:50:59Z",
+ "t": "2026-12-23T17:50:56Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -21,7 +21,7 @@
    "basketball_match": 121,
    "ice_hockey_match": 27,
    "horse_racing_race": 138,
-   "greyhound_racing_race": 330,
+   "greyhound_racing_race": 338,
    "tennis_match": 10
   },
   "2026-12-24": {
@@ -33,7 +33,7 @@
   },
   "2026-12-25": {
    "american_football_match": 4,
-   "basketball_match": 3,
+   "basketball_match": 5,
    "football_match": 10,
    "tennis_match": 2
   },
@@ -42,16 +42,16 @@
    "basketball_match": 2,
    "football_match": 108,
    "rugby_union_match": 6,
-   "ice_hockey_match": 26
+   "ice_hockey_match": 33
   },
   "2026-12-27": {
-   "american_football_match": 1,
-   "ice_hockey_match": 6
+   "american_football_match": 2,
+   "ice_hockey_match": 7
   }
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 420,
+  "2026-12-23": 426,
   "2026-12-24": 45,
   "2026-12-25": 10,
   "2026-12-26": 112,
@@ -59,13 +59,13 @@
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 590,
+  "2026-12-23": 595,
   "2026-12-24": 69,
-  "2026-12-25": 15,
-  "2026-12-26": 146,
-  "2026-12-27": 7
+  "2026-12-25": 17,
+  "2026-12-26": 153,
+  "2026-12-27": 9
  },
- "eventos_con_resultado": 648,
+ "eventos_con_resultado": 669,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -534,23 +534,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 27,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 11,
-    "roi": -23.0,
-    "z": -0.71,
-    "acierto": 36.4,
-    "ganancia_u": -2.53,
-    "clv": -0.5,
-    "n_clv": 11
+    "n": 12,
+    "roi": -29.4,
+    "z": -0.97,
+    "acierto": 33.3,
+    "ganancia_u": -3.53,
+    "clv": -0.07,
+    "n_clv": 12
    },
    "cierre": {
-    "n": 14,
-    "roi": -50.7,
-    "z": -1.87,
-    "acierto": 21.4,
-    "ganancia_u": -7.1
+    "n": 15,
+    "roi": -54.0,
+    "z": -2.12,
+    "acierto": 20.0,
+    "ganancia_u": -8.1
    },
    "pasa": false,
    "clv_apoya": false,
@@ -711,6 +711,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 12.5,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515459",
+     "nombre": "Fatih Karagümrük Istanbul vs Caykur Rizespor",
+     "inicio": "2026-12-23T14:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 2.1,
+      "viento_mph": 1.3,
+      "racha_kmh": 5.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 14.1,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.4,
+      "lluvia_previa_72h": 2.5,
+      "lluvia_pendiente_mm": 0.1
      }
     },
     {
@@ -1317,11 +1339,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 22,
-    "roi": -17.4,
-    "z": -0.61,
-    "acierto": 31.8,
-    "ganancia_u": -3.83
+    "n": 23,
+    "roi": -21.0,
+    "z": -0.76,
+    "acierto": 30.4,
+    "ganancia_u": -4.83
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1481,18 +1503,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 25,
+   "senales": 26,
    "pendientes": 5,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 16,
-    "roi": -9.6,
-    "z": -0.4,
-    "acierto": 50.0,
-    "ganancia_u": -1.53,
+    "n": 17,
+    "roi": -14.9,
+    "z": -0.64,
+    "acierto": 47.1,
+    "ganancia_u": -2.53,
     "clv": null,
     "n_clv": 0
    },
@@ -1502,28 +1524,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514595",
-     "nombre": "Fenerbahçe vs Erzincanspor",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 4.5",
-     "cuota": 1.87,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 5.2,
-      "racha_actual_kmh": 11.2,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 13.1,
-      "hora_obs": "2026-12-22T17:45",
-      "min": 24,
-      "viento_pre_kmh": 5.9,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.7
-     }
-    },
     {
      "ev": "45502015",
      "nombre": "Braga vs Académico de Viseu",
@@ -1830,6 +1830,28 @@
       "viento_pre_kmh": 1.9,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.8
+     }
+    },
+    {
+     "ev": "45515459",
+     "nombre": "Fatih Karagümrük Istanbul vs Caykur Rizespor",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 5.5",
+     "cuota": 1.89,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 0.8,
+      "racha_actual_kmh": 2.9,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 14.5,
+      "hora_obs": "2026-12-23T14:15",
+      "min": 25,
+      "viento_pre_kmh": 2.0,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -1.2
      }
     }
    ]
@@ -3188,74 +3210,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 49,
-   "pendientes": 23,
+   "pendientes": 21,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 24,
-    "roi": -13.0,
-    "z": -0.47,
-    "acierto": 29.2,
-    "ganancia_u": -3.11,
-    "clv": -22.86,
-    "n_clv": 23
+    "n": 26,
+    "roi": -19.7,
+    "z": -0.76,
+    "acierto": 26.9,
+    "ganancia_u": -5.11,
+    "clv": -24.08,
+    "n_clv": 25
    },
    "cierre": {
-    "n": 24,
-    "roi": -31.6,
-    "z": -1.22,
-    "acierto": 25.0,
-    "ganancia_u": -7.57
+    "n": 26,
+    "roi": -36.8,
+    "z": -1.52,
+    "acierto": 23.1,
+    "ganancia_u": -9.57
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513322",
-     "nombre": "20:14",
-     "inicio": "2026-12-22T20:14:00Z",
-     "sel": "Basgiath",
-     "mercado": "win None",
-     "cuota": 2.84,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 6.9,
-      "viento_mph": 4.3,
-      "racha_kmh": 13.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.6,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45513325",
-     "nombre": "19:15",
-     "inicio": "2026-12-22T19:15:00Z",
-     "sel": "Dolly's Guitar",
-     "mercado": "win None",
-     "cuota": 3.949,
-     "res": "g",
-     "g": 2.89,
-     "tiempo": {
-      "viento_kmh": 14.6,
-      "viento_mph": 9.1,
-      "racha_kmh": 26.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.4,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513326",
      "nombre": "19:43",
@@ -3537,6 +3515,50 @@
       "nieve_cm": 0.0,
       "temp_c": 9.2,
       "humedad": 58,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513488",
+     "nombre": "14:05",
+     "inicio": "2026-12-23T14:05:00Z",
+     "sel": "Miss World",
+     "mercado": "win None",
+     "cuota": 2.48,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.2,
+      "viento_mph": 17.5,
+      "racha_kmh": 57.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.4,
+      "humedad": 60,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513486",
+     "nombre": "14:40",
+     "inicio": "2026-12-23T14:40:00Z",
+     "sel": "Rags To Riches",
+     "mercado": "win None",
+     "cuota": 2.18,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.2,
+      "viento_mph": 17.5,
+      "racha_kmh": 57.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.4,
+      "humedad": 60,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.4,
       "lluvia_pendiente_mm": 0.0
@@ -3830,97 +3852,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 223,
-   "pendientes": 44,
+   "senales": 226,
+   "pendientes": 43,
    "sin_apuesta": {
-    "sin mercado": 116,
+    "sin mercado": 117,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 62,
-    "roi": -24.3,
-    "z": -1.95,
-    "acierto": 27.4,
-    "ganancia_u": -15.08,
-    "clv": -3.95,
-    "n_clv": 54
+    "n": 65,
+    "roi": -27.8,
+    "z": -2.3,
+    "acierto": 26.2,
+    "ganancia_u": -18.08,
+    "clv": -4.37,
+    "n_clv": 57
    },
    "cierre": {
-    "n": 107,
-    "roi": -12.0,
-    "z": -1.05,
-    "acierto": 35.5,
-    "ganancia_u": -12.89
+    "n": 119,
+    "roi": -6.3,
+    "z": -0.56,
+    "acierto": 37.0,
+    "ganancia_u": -7.47
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515628",
-     "nombre": "10:47",
-     "inicio": "2026-12-23T10:47:00Z",
-     "sel": "Collessie",
-     "mercado": "win None",
-     "cuota": 2.52,
-     "res": "g",
-     "g": 1.49,
-     "tiempo": {
-      "viento_kmh": 17.4,
-      "viento_mph": 10.8,
-      "racha_kmh": 34.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 77,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
-    {
-     "ev": "45515627",
-     "nombre": "11:04",
-     "inicio": "2026-12-23T11:04:00Z",
-     "sel": "Smuggled In Rio",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 20.2,
-      "viento_mph": 12.5,
-      "racha_kmh": 50.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.3,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
-    {
-     "ev": "45515630",
-     "nombre": "11:25",
-     "inicio": "2026-12-23T11:25:00Z",
-     "sel": "Starlet Bale",
-     "mercado": "win None",
-     "cuota": 1.96,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 20.2,
-      "viento_mph": 12.5,
-      "racha_kmh": 50.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.3,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
     {
      "ev": "45515660",
      "nombre": "10:19",
@@ -4182,6 +4138,72 @@
       "humedad": 27,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515671",
+     "nombre": "13:55",
+     "inicio": "2026-12-23T13:55:00Z",
+     "sel": "Knot Personal",
+     "mercado": "win None",
+     "cuota": 2.14,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.6,
+      "viento_mph": 7.8,
+      "racha_kmh": 31.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 26.1,
+      "humedad": 27,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514258",
+     "nombre": "13:52",
+     "inicio": "2026-12-23T13:52:00Z",
+     "sel": "Bredinthe Purple",
+     "mercado": "win None",
+     "cuota": 2.9,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 18.0,
+      "viento_mph": 11.2,
+      "racha_kmh": 41.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.8,
+      "humedad": 75,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 5.8,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514260",
+     "nombre": "14:09",
+     "inicio": "2026-12-23T14:09:00Z",
+     "sel": "Salacres Amara",
+     "mercado": "win None",
+     "cuota": 2.72,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 16.7,
+      "viento_mph": 10.4,
+      "racha_kmh": 38.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.0,
+      "humedad": 75,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 5.8,
       "lluvia_pendiente_mm": 0.0
      }
     }

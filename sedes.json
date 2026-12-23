@@ -7127,5 +7127,86 @@
   "lon": -73.5693,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "U.S. Bank Stadium|Minneapolis, MN|USA": {
+  "nombre": "U.S. Bank Stadium",
+  "ciudad": "Minneapolis, MN",
+  "pais": "USA",
+  "capacidad": 66655,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.9737,
+  "lon": -93.2575,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "equipo|Kk Hercegovac|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Veliki Park Sports Hall|Uzice|SRB": {
+  "nombre": "Veliki Park Sports Hall",
+  "ciudad": "Uzice",
+  "pais": "SRB",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.8483,
+  "lon": 19.8459,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Behrn Arena (ice hockey)|Orebro|SWE": {
+  "nombre": "Behrn Arena (ice hockey)",
+  "ciudad": "Orebro",
+  "pais": "SWE",
+  "capacidad": 4400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.2661,
+  "lon": 15.2259,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Löfbergs Lila Arena|Karlstad|SWE": {
+  "nombre": "Löfbergs Lila Arena",
+  "ciudad": "Karlstad",
+  "pais": "SWE",
+  "capacidad": 8647,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.4077,
+  "lon": 13.5008,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kinnarps Arena|Jonkoping|SWE": {
+  "nombre": "Kinnarps Arena",
+  "ciudad": "Jonkoping",
+  "pais": "SWE",
+  "capacidad": 7038,
+  "intentos": 1,
+  "v": 4,
+  "lat": 57.7873,
+  "lon": 14.2323,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Intercable Arena|Bruneck|ITA": {
+  "nombre": "Intercable Arena",
+  "ciudad": "Bruneck",
+  "pais": "ITA",
+  "capacidad": 2000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.7881,
+  "lon": 11.929,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
