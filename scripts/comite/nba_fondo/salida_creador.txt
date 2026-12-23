@@ -1,5 +1,5 @@
 et               0      1      2
-tp                              
+tp
 1H ganador    4239   2676   1038
 1H hándicap   3513   3065   4867
 1H total      5730   3884   8509

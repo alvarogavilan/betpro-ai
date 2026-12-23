@@ -11,6 +11,9 @@ on:
         default: '[0]'
 permissions:
   contents: write
+concurrency:
+  group: nba-fondo-${{ inputs.orden }}
+  cancel-in-progress: true
 jobs:
   datos:
     runs-on: ubuntu-latest

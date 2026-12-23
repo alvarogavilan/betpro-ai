@@ -1,5 +1,5 @@
 et                  0    1    2
-casa tp                        
+casa tp
 k    1H ganador    60  394    0
      1H hándicap   69  408  435
      1H total      66  426  435

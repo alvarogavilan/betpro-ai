@@ -1,5 +1,5 @@
 sucesos et                   0    1   2
-que  de                        
+que  de
 alta Doubtful        0    1   0
      Questionable  248  132  84
 baja Doubtful       65   40  21
