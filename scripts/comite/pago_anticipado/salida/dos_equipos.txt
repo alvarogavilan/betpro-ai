@@ -1,0 +1,42 @@
+
+## comisión 5%, 1 salto peor (EV y real en % de lo que se cobra)
+dos equipos + empate · todas las ligas               n   103 (  3.7/mes) EV +1.46% real +4.20% z +1.52 · salta 8.7% · con 400 € puestos: EV +20 real +58 €/mes · meses verdes 22% de 23
+en contra en Betfair · todas las ligas               n   990 ( 35.1/mes) EV +0.76% real +1.85% z +3.25 · salta 3.3% · con 400 € puestos: EV +106 real +256 €/mes · meses verdes 52% de 27
+LA MEJOR de las tres · todas las ligas               n  1027 ( 36.4/mes) EV +0.82% real +1.99% z +3.40 · salta 3.7% · con 400 € puestos: EV +118 real +284 €/mes · meses verdes 56% de 27
+dos equipos + empate · 16 primeras y segundas        n   100 (  3.5/mes) EV +1.46% real +3.43% z +1.27 · salta 8.0% · con 400 € puestos: EV +20 real +46 €/mes · meses verdes 17% de 23
+en contra en Betfair · 16 primeras y segundas        n   723 ( 25.6/mes) EV +0.73% real +2.03% z +2.93 · salta 3.6% · con 400 € puestos: EV +74 real +205 €/mes · meses verdes 52% de 27
+LA MEJOR de las tres · 16 primeras y segundas        n   761 ( 27.0/mes) EV +0.81% real +2.21% z +3.10 · salta 4.1% · con 400 € puestos: EV +86 real +233 €/mes · meses verdes 56% de 27
+  coste medio 4.53 % · promo esperada 5.99 % real 8.74 % · empate en Betfair 45 %
+Div     D1    N1   E0   SP1   D2    EC    F1   T1   I1   F2  SP2
+n     42.0  30.0  9.0   6.0  5.0   3.0   2.0  2.0  2.0  1.0  1.0
+ev     1.4   1.4  1.4   1.6  1.5   1.2   1.9  1.5  1.3  1.9  1.6
+real   4.7  -1.0  6.4  11.3 -4.7  30.0  46.1 -2.8 -4.3 -1.7 -4.7
+fecha  2024Q3  2024Q4  2025Q1  2025Q2  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+n         9.0     8.0     4.0    14.0     2.0     8.0     5.0    18.0    16.0    19.0
+real     -4.0     8.1    -4.4    16.9    -3.9    -4.7    -3.8    17.4    -4.6     0.6
+
+## comisión 5%, 0 salto peor (EV y real en % de lo que se cobra)
+dos equipos + empate · todas las ligas               n   161 (  5.7/mes) EV +1.51% real +1.97% z +1.04 · salta 6.2% · con 400 € puestos: EV +33 real +43 €/mes · meses verdes 24% de 25
+en contra en Betfair · todas las ligas               n  1894 ( 67.2/mes) EV +0.81% real +1.35% z +3.59 · salta 2.7% · con 400 € puestos: EV +216 real +358 €/mes · meses verdes 56% de 27
+LA MEJOR de las tres · todas las ligas               n  1899 ( 67.4/mes) EV +0.86% real +1.40% z +3.62 · salta 2.9% · con 400 € puestos: EV +228 real +371 €/mes · meses verdes 52% de 27
+dos equipos + empate · 16 primeras y segundas        n   153 (  5.4/mes) EV +1.52% real +1.60% z +0.85 · salta 5.9% · con 400 € puestos: EV +32 real +33 €/mes · meses verdes 20% de 25
+en contra en Betfair · 16 primeras y segundas        n  1409 ( 50.0/mes) EV +0.80% real +1.39% z +3.14 · salta 2.8% · con 400 € puestos: EV +158 real +274 €/mes · meses verdes 63% de 27
+LA MEJOR de las tres · 16 primeras y segundas        n  1418 ( 50.3/mes) EV +0.86% real +1.45% z +3.17 · salta 3.1% · con 400 € puestos: EV +171 real +287 €/mes · meses verdes 63% de 27
+
+## comisión 2%, 1 salto peor (EV y real en % de lo que se cobra)
+dos equipos + empate · todas las ligas               n   182 (  6.5/mes) EV +1.51% real +2.95% z +1.55 · salta 7.1% · con 400 € puestos: EV +38 real +73 €/mes · meses verdes 32% de 25
+en contra en Betfair · todas las ligas               n  2369 ( 84.0/mes) EV +0.84% real +1.12% z +3.49 · salta 2.5% · con 400 € puestos: EV +281 real +372 €/mes · meses verdes 52% de 27
+LA MEJOR de las tres · todas las ligas               n  2340 ( 83.0/mes) EV +0.88% real +1.21% z +3.61 · salta 2.7% · con 400 € puestos: EV +289 real +395 €/mes · meses verdes 52% de 27
+dos equipos + empate · 16 primeras y segundas        n   174 (  6.2/mes) EV +1.51% real +2.66% z +1.39 · salta 6.9% · con 400 € puestos: EV +36 real +62 €/mes · meses verdes 28% de 25
+en contra en Betfair · 16 primeras y segundas        n  1766 ( 62.6/mes) EV +0.83% real +1.18% z +3.11 · salta 2.6% · con 400 € puestos: EV +207 real +291 €/mes · meses verdes 59% de 27
+LA MEJOR de las tres · 16 primeras y segundas        n  1744 ( 61.9/mes) EV +0.88% real +1.29% z +3.23 · salta 2.9% · con 400 € puestos: EV +215 real +314 €/mes · meses verdes 56% de 27
+
+## comisión 2%, 0 salto peor (EV y real en % de lo que se cobra)
+dos equipos + empate · todas las ligas               n   312 ( 11.1/mes) EV +1.61% real +2.92% z +2.06 · salta 6.7% · con 400 € puestos: EV +69 real +124 €/mes · meses verdes 48% de 25
+en contra en Betfair · todas las ligas               n  4088 (145.0/mes) EV +0.91% real +1.21% z +4.99 · salta 2.4% · con 400 € puestos: EV +524 real +691 €/mes · meses verdes 68% de 28
+LA MEJOR de las tres · todas las ligas               n  3946 (140.0/mes) EV +0.95% real +1.24% z +4.93 · salta 2.6% · con 400 € puestos: EV +526 real +684 €/mes · meses verdes 75% de 28
+dos equipos + empate · 16 primeras y segundas        n   294 ( 10.4/mes) EV +1.62% real +2.95% z +2.01 · salta 6.8% · con 400 € puestos: EV +65 real +118 €/mes · meses verdes 48% de 25
+en contra en Betfair · 16 primeras y segundas        n  3149 (111.7/mes) EV +0.90% real +1.29% z +4.58 · salta 2.6% · con 400 € puestos: EV +399 real +570 €/mes · meses verdes 71% de 28
+LA MEJOR de las tres · 16 primeras y segundas        n  3026 (107.3/mes) EV +0.95% real +1.36% z +4.59 · salta 2.7% · con 400 € puestos: EV +402 real +575 €/mes · meses verdes 75% de 28
+
+Margen de Bet365 al cierre (1X2), mediana por liga: {'D1': 5.6, 'E0': 5.6, 'I1': 5.6, 'F1': 5.6, 'SP1': 5.6, 'N1': 5.7, 'D2': 6.7, 'G1': 7.1, 'SC0': 7.1, 'E1': 7.1, 'P1': 7.2, 'I2': 7.2, 'SP2': 7.3, 'B1': 7.4, 'T1': 7.6, 'E2': 8.0, 'E3': 8.0, 'F2': 9.1, 'EC': 9.2, 'SC1': 10.2}

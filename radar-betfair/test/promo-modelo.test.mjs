@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { promoModelo } from '../src/promo-modelo.mjs';
-import { valorPartido, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
+import { filasFoto, valorPartido, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
 const lee = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 
 test('da lo mismo que el estudio en Python (60 partidos)', () => {
@@ -26,4 +26,12 @@ test('2.ª regla: valor, cuota vieja, precio raro y registro aparte', () => {
   const P = {}; assert.equal(anotarFoto(P, [base]), 0); const k = Object.keys(P)[0]; assert.ok(P[k].cand2.H && !P[k].cand.H);
   const R = { [k]: { estado: 'final', marcador: [2, 2], dos_arriba: { H: "30'", A: null } } };
   assert.equal(evaluar(P, R, { minimo: 1 }).n, 0); const e = evaluar({ ...P, x: P[k] }, { ...R, x: R[k] }, { minimo: 2, campo: 'cand2', comision: 0.05 }); assert.equal(e.n, 2); assert.ok(e.roi_matched > 3.8);
+});
+
+test('la foto larga solo cuenta para la 2.ª regla', () => {
+  const fx = [{ Div: 'E0', Date: '12/12/2026', Time: '15:00', HomeTeam: 'Everton', AwayTeam: 'Fulham', B365H: '2.5', B365D: '3.6', B365A: '2.9', 'B365>2.5': '1.6', 'B365<2.5': '2.3' }];
+  const ev = [{ id: 'x', home_team: 'Everton', away_team: 'Fulham', commence_time: '2026-12-12T15:00:00Z', sm: { H: { back: 0.41, lay: 1 / 2.5, vl: 100 } } }];
+  const o = { ahora: Date.parse('2026-12-09T15:00:00Z'), fdModificado: '2026-12-09T12:00:00Z', horas: 100 };
+  assert.equal(filasFoto(fx, ev, o)[0].candidato, true); const f = filasFoto(fx, ev, { ...o, horas1: 36 })[0];
+  assert.equal(f.candidato, false); assert.equal(f.candidato2, true); assert.equal(filasFoto(fx, ev, { ...o, horas: 36 }).length, 0);
 });

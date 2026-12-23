@@ -1,0 +1,42 @@
+suma 1/cuota de Betfair (1 = sin horquilla; >1 = son precios «a favor»): temprana [1.0054, 1.0189, 1.0705] cierre [1.0032, 1.0074, 1.0145]
+TEMPRANA, comisión 5 %, según lo que cueste de verdad la cuota en contra
+  0 saltos peor                                              n  4304 (152.7/mes) EV +3.65% real +5.38% z +5.16 · €/mes: EV +558 real +821
+  1 saltos peor                                              n  2844 (100.9/mes) EV +3.59% real +4.98% z +3.89 · €/mes: EV +362 real +502
+  2 saltos peor                                              n  1875 ( 66.5/mes) EV +3.58% real +5.63% z +3.35 · €/mes: EV +238 real +374
+  3 saltos peor                                              n  1307 ( 46.4/mes) EV +3.59% real +5.85% z +2.98 · €/mes: EV +166 real +271
+  4 saltos peor                                              n   914 ( 32.4/mes) EV +3.75% real +4.29% z +1.88 · €/mes: EV +122 real +139
+  horquilla deducida de la suma (doble del exceso repartido) n   597 ( 21.2/mes) EV +3.31% real +4.86% z +1.36 · €/mes: EV +70 real +103
+¿CUOTA DE BET365 ATRASADA? comparada con la media de casas a la misma hora
+  Bet365 paga entre -100% y +0% sobre la media               n   468 ( 16.6/mes) EV +3.25% real -0.00% z -0.00 · €/mes: EV +54 real -0
+  Bet365 paga entre +0% y +2% sobre la media                 n   531 ( 18.8/mes) EV +2.76% real +1.43% z +0.88 · €/mes: EV +52 real +27
+  Bet365 paga entre +2% y +4% sobre la media                 n   626 ( 22.2/mes) EV +3.14% real +2.27% z +1.05 · €/mes: EV +70 real +50
+  Bet365 paga entre +4% y +8% sobre la media                 n   802 ( 28.4/mes) EV +3.70% real +12.53% z +3.71 · €/mes: EV +105 real +357
+  Bet365 paga entre +8% y +900% sobre la media               n   417 ( 14.8/mes) EV +5.50% real +4.62% z +1.23 · €/mes: EV +81 real +68
+  Bet365 NO es la que más paga (cuota normal de mercado)     n  1599 ( 56.7/mes) EV +3.28% real +2.52% z +1.65 · €/mes: EV +186 real +143
+  Bet365 es la que más paga                                  n  1245 ( 44.2/mes) EV +3.99% real +8.12% z +3.76 · €/mes: EV +176 real +359
+movimiento posterior en Betfair de las elegidas (mediana): 6.33 % · de todas: 2.19 %
+por liga (temprana, 1 salto):
+Div     EC    N1   D2   E3   I2  SP2    E2   B1    D1    T1   F1  SC0   G1   E0  SC1   F2   P1   SP1   I1    E1
+n     17.1  11.5  8.3  7.6  6.1  5.9   5.3  4.9   4.4   4.2  4.0  3.9  3.3  2.9  2.7  2.2  2.1   2.1  1.3   1.2
+ev     3.9   4.5  3.1  3.4  3.3  3.7   3.6  3.6   3.4   3.4  3.0  3.7  3.3  3.1  3.4  3.1  3.2   3.3  3.6   3.2
+real   4.0   2.0  1.7  3.6  4.8  1.0  13.7  5.2  11.4  10.7  0.4  0.4  9.6 -0.8 -2.5  6.7  7.3  14.3 -7.8  52.9
+
+DINERO: con un saldo total fijo entre las dos casas, eligiendo en cada tanda (fin de semana / entre semana) las que más rinden por euro retenido
+  máx. 100 € por apuesta, saldo   1000 € → esperado   +90 €/mes (9.0 %/mes) · habría dado  +161 · meses verdes 58% · peor mes -57 €
+  máx. 100 € por apuesta, saldo   2000 € → esperado  +148 €/mes (7.4 %/mes) · habría dado  +206 · meses verdes 63% · peor mes -112 €
+  máx. 100 € por apuesta, saldo   3000 € → esperado  +194 €/mes (6.5 %/mes) · habría dado  +215 · meses verdes 67% · peor mes -162 €
+  máx. 100 € por apuesta, saldo   5000 € → esperado  +261 €/mes (5.2 %/mes) · habría dado  +354 · meses verdes 78% · peor mes -206 €
+  máx. 100 € por apuesta, saldo  10000 € → esperado  +361 €/mes (3.6 %/mes) · habría dado  +521 · meses verdes 74% · peor mes -447 €
+  máx. 100 € por apuesta, saldo  20000 € → esperado  +422 €/mes (2.1 %/mes) · habría dado  +594 · meses verdes 70% · peor mes -639 €
+  máx. 200 € por apuesta, saldo   1000 € → esperado  +102 €/mes (10.2 %/mes) · habría dado  +154 · meses verdes 35% · peor mes -62 €
+  máx. 200 € por apuesta, saldo   2000 € → esperado  +179 €/mes (9.0 %/mes) · habría dado  +323 · meses verdes 58% · peor mes -114 €
+  máx. 200 € por apuesta, saldo   3000 € → esperado  +242 €/mes (8.1 %/mes) · habría dado  +378 · meses verdes 58% · peor mes -178 €
+  máx. 200 € por apuesta, saldo   5000 € → esperado  +344 €/mes (6.9 %/mes) · habría dado  +394 · meses verdes 67% · peor mes -272 €
+  máx. 200 € por apuesta, saldo  10000 € → esperado  +521 €/mes (5.2 %/mes) · habría dado  +708 · meses verdes 78% · peor mes -411 €
+  máx. 200 € por apuesta, saldo  20000 € → esperado  +722 €/mes (3.6 %/mes) · habría dado +1042 · meses verdes 74% · peor mes -893 €
+
+REGISTRO EN PAPEL (cuota en contra de verdad, Smarkets): pérdida normal con 5 % según la edad de la cuota de Bet365
+  3-8 h: n 204 pérdida normal mediana -10.8% · cumplirían (promo 2 %) 5% · «ganancia segura» >1 % (cuota desfasada) 1%
+  8-24 h: n 252 pérdida normal mediana -10.4% · cumplirían (promo 2 %) 9% · «ganancia segura» >1 % (cuota desfasada) 0%
+  24-99 h: n 376 pérdida normal mediana -10.7% · cumplirían (promo 2 %) 10% · «ganancia segura» >1 % (cuota desfasada) 3%
+  histórico temprano: pérdida normal mediana -8.4% · cumplen 9% · «ganancia segura» >1 % 4.6%

@@ -1,0 +1,39 @@
+con cuota temprana en las dos casas 33209 de 34320
+
+## todas · comisión 5%, 1 salto peor · coinciden 357
+  temprana                           n  2844 (100.9/mes) EV +3.59% real +4.98% z +3.89 · salta 2.50% (esperado 2.11%) · €/mes a 100 €: EV +362 real +502 · dinero puesto 410 € · meses verdes 63%
+  cierre                             n   990 ( 35.1/mes) EV +3.31% real +5.87% z +2.48 · salta 3.33% (esperado 2.25%) · €/mes a 100 €: EV +116 real +206 · dinero puesto 474 € · meses verdes 44%
+  las dos (primera que cumple)       n  3477 (123.3/mes) EV +3.47% real +4.85% z +4.21 · salta 2.56% (esperado 2.12%) · €/mes a 100 €: EV +428 real +598 · dinero puesto 416 € · meses verdes 70%
+fecha  2024Q3  2024Q4  2025Q1  2025Q2  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+n       333.0   455.0   403.0   287.0   222.0   354.0   387.0   220.0   345.0   471.0
+real      1.3     2.1     8.2     5.0    13.1    -0.5     4.6     9.7     6.7     3.8
+  temprana por diferencia entre casas:
+ev    (0.0, 0.02]  (0.02, 0.04]  (0.04, 0.08]  (0.08, 9.0]
+n           906.0        1033.0         739.0        166.0
+ev            1.5           2.9           5.6         10.8
+real          1.3           3.9          10.9          5.4
+
+## todas · comisión 5%, 0 salto peor · coinciden 759
+  temprana                           n  4304 (152.7/mes) EV +3.65% real +5.38% z +5.16 · salta 2.53% (esperado 2.09%) · €/mes a 100 €: EV +558 real +821 · dinero puesto 405 € · meses verdes 74%
+  cierre                             n  1894 ( 67.2/mes) EV +3.39% real +4.59% z +2.85 · salta 2.75% (esperado 2.21%) · €/mes a 100 €: EV +228 real +309 · dinero puesto 450 € · meses verdes 48%
+  las dos (primera que cumple)       n  5439 (192.9/mes) EV +3.51% real +4.93% z +5.44 · salta 2.52% (esperado 2.09%) · €/mes a 100 €: EV +678 real +952 · dinero puesto 407 € · meses verdes 74%
+
+## todas · comisión 2%, 1 salto peor · coinciden 981
+  temprana                           n  5278 (187.2/mes) EV +3.51% real +5.12% z +5.72 · salta 2.44% (esperado 2.10%) · €/mes a 100 €: EV +658 real +959 · dinero puesto 379 € · meses verdes 74%
+  cierre                             n  2369 ( 84.0/mes) EV +3.23% real +3.83% z +2.89 · salta 2.49% (esperado 2.22%) · €/mes a 100 €: EV +272 real +322 · dinero puesto 411 € · meses verdes 48%
+  las dos (primera que cumple)       n  6666 (236.5/mes) EV +3.39% real +4.56% z +5.91 · salta 2.39% (esperado 2.10%) · €/mes a 100 €: EV +802 real +1079 · dinero puesto 380 € · meses verdes 78%
+
+## 16 ligas · comisión 5%, 1 salto peor · coinciden 251
+  temprana                           n  1922 ( 68.2/mes) EV +3.53% real +4.99% z +3.00 · salta 2.60% (esperado 2.15%) · €/mes a 100 €: EV +241 real +340 · dinero puesto 435 € · meses verdes 52%
+  cierre                             n   723 ( 25.6/mes) EV +3.22% real +6.83% z +2.30 · salta 3.60% (esperado 2.30%) · €/mes a 100 €: EV +83 real +175 · dinero puesto 485 € · meses verdes 48%
+  las dos (primera que cumple)       n  2394 ( 84.9/mes) EV +3.38% real +5.07% z +3.41 · salta 2.72% (esperado 2.16%) · €/mes a 100 €: EV +287 real +431 · dinero puesto 436 € · meses verdes 56%
+
+## 16 ligas · comisión 5%, 0 salto peor · coinciden 562
+  temprana                           n  3045 (108.0/mes) EV +3.64% real +5.80% z +4.39 · salta 2.73% (esperado 2.13%) · €/mes a 100 €: EV +394 real +626 · dinero puesto 427 € · meses verdes 67%
+  cierre                             n  1409 ( 50.0/mes) EV +3.36% real +5.12% z +2.57 · salta 2.84% (esperado 2.25%) · €/mes a 100 €: EV +168 real +256 · dinero puesto 457 € · meses verdes 52%
+  las dos (primera que cumple)       n  3892 (138.1/mes) EV +3.48% real +5.19% z +4.58 · salta 2.65% (esperado 2.13%) · €/mes a 100 €: EV +480 real +717 · dinero puesto 424 € · meses verdes 67%
+
+## 16 ligas · comisión 2%, 1 salto peor · coinciden 737
+  temprana                           n  3759 (133.3/mes) EV +3.49% real +5.55% z +4.93 · salta 2.66% (esperado 2.14%) · €/mes a 100 €: EV +466 real +741 · dinero puesto 396 € · meses verdes 67%
+  cierre                             n  1766 ( 62.6/mes) EV +3.19% real +4.29% z +2.63 · salta 2.60% (esperado 2.26%) · €/mes a 100 €: EV +200 real +269 · dinero puesto 415 € · meses verdes 52%
+  las dos (primera que cumple)       n  4788 (169.8/mes) EV +3.35% real +4.73% z +4.94 · salta 2.51% (esperado 2.14%) · €/mes a 100 €: EV +568 real +803 · dinero puesto 393 € · meses verdes 70%
