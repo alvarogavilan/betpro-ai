@@ -1,0 +1,33 @@
+KXAHLGAME 2312 mercados 36641 operaciones  7 min
+KXKHLGAME 1506 mercados 27235 operaciones  11 min
+KXSHLGAME 700 mercados 6688 operaciones  13 min
+KXDELGAME 614 mercados 3540 operaciones  14 min
+KXLIIGAGAME 922 mercados 5649 operaciones  17 min
+KXELHGAME 584 mercados 3713 operaciones  19 min
+KXSWISSNLGAME 0 mercados 0 operaciones  19 min
+KXNLGAME 618 mercados 2642 operaciones  21 min
+KXIIHFGAME 154 mercados 8075 operaciones  21 min
+KXHOCKEYCHLGAME 0 mercados 0 operaciones  21 min
+KXCHLGAME 0 mercados 0 operaciones  21 min
+KXCBAGAME 1280 mercados 497758 operaciones  25 min
+KXKBLGAME 452 mercados 153899 operaciones  26 min
+KXNBLGAME 412 mercados 289570 operaciones  28 min
+KXEUROLEAGUEGAME 976 mercados 677864 operaciones  31 min
+KXACBGAME 552 mercados 14177 operaciones  33 min
+KXBBLGAME 552 mercados 18425 operaciones  34 min
+KXBSLGAME 440 mercados 14562 operaciones  35 min
+KXLNBGAME 0 mercados 0 operaciones  35 min
+KXBCLGAME 2 mercados 51 operaciones  35 min
+KXEUROCUPGAME 526 mercados 199025 operaciones  37 min
+KXCBATOTAL 1810 mercados 4758 operaciones  44 min
+KXCBASPREAD 1971 mercados 6556 operaciones  50 min
+KXKBLTOTAL 374 mercados 1217 operaciones  51 min
+KXKBLSPREAD 408 mercados 1101 operaciones  53 min
+KXEUROLEAGUETOTAL 2048 mercados 10449 operaciones  60 min
+KXEUROLEAGUESPREAD 2229 mercados 8144 operaciones  67 min
+KXNBLTOTAL 1089 mercados 8101 operaciones  71 min
+KXNBLSPREAD 1188 mercados 4755 operaciones  75 min
+KXNCAAWBGAME 12590 mercados 10856329 operaciones  137 min
+KXNCAAWBTOTAL 30338 mercados 2538610 operaciones  271 min
+KXNCAAWBSPREAD 22559 mercados 709807 operaciones PARCIAL 300 min
+errores {('api.elections.kalshi.com', 429): 8911} 300.0 min
