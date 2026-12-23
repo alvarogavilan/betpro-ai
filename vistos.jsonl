@@ -372,3 +372,4 @@
 {"id":"401925666","t":1798002663,"nombre":"Alabama State Hornets at Hawai'i Rainbow Warriors","refs":["Alfred Smith","Luke Schumer","Sutton Simon"],"nmin":72,"pc_fta":0.8693333333333333,"pc_fou":0.9648333333333333,"min":3.1,"marcador":[4.0,6.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401920578","t":1798061026,"nombre":"Georgetown Hoyas at UConn Huskies","estado":"tarde","min":24.2}
 {"id":"401929173","t":1798061026,"nombre":"New Mexico Lobos at Boise State Broncos","estado":"tarde","min":20.0}
+{"id":"401920576","t":1798067026,"nombre":"Marquette Golden Eagles at Butler Bulldogs","refs":["Brian  O'Connell","John Gaffney","Tony Henderson"],"nmin":948,"pc_fta":0.131,"pc_fou":0.201,"min":0.8,"marcador":[2.0,2.0],"cumple":false,"estado":"a tiempo"}
