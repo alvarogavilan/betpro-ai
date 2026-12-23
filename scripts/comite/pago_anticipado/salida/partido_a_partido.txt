@@ -1,0 +1,52 @@
+entrena 256780 examen 34320 base 1.92% · mejora de pérdida z +3.21
+modelo {"b0": -4.117208757737798, "b": [0.11199949851548598, -0.1132356747595524, -0.01357921749455725, 0.016324143591299398, 0.02280318042008801], "mu": [-4.275256061348459, 18.348226801521363, 0.5, 0.9628589734155426, -0.6153021839144873], "sd": [0.26535337085700056, 2.309732990273647, 0.5, 0.1100952508054368, 0.7611804414065761]}
+                      n  modelo  banda  real
+pm                                          
+(0.00302, 0.0128]  4290    1.10   1.53  1.52
+(0.0128, 0.0146]   4290    1.37   1.61  1.17
+(0.0146, 0.016]    4290    1.53   1.64  1.91
+(0.016, 0.0173]    4290    1.66   1.65  1.84
+(0.0173, 0.0188]   4290    1.81   1.66  1.61
+(0.0188, 0.0206]   4290    1.97   1.67  2.05
+(0.0206, 0.0231]   4290    2.17   1.67  2.63
+(0.0231, 0.0432]   4290    2.60   1.69  2.63
+
+## comisión 5%, lay 0 salto peor
+  por banda          EV≥0% n  2009 (  71/mes) cuota 3.95 pérdida normal -4.83% salta 2.24% (esperado 1.66%) EV +1.82% ROI real +3.65% z +2.68 · €/mes a 100 €: EV +129 real +260 · lay medio 300 €
+  por banda          EV≥1% n  1080 (  38/mes) cuota 4.65 pérdida normal -4.85% salta 2.13% (esperado 1.70%) EV +3.03% ROI real +3.61% z +1.94 · €/mes a 100 €: EV +116 real +138 · lay medio 370 €
+  por banda          EV≥2% n   659 (  23/mes) cuota 4.98 pérdida normal -4.37% salta 1.97% (esperado 1.72%) EV +4.07% ROI real +3.38% z +1.50 · €/mes a 100 €: EV +95 real +79 · lay medio 402 €
+  por banda          EV≥3% n   437 (  16/mes) cuota 5.39 pérdida normal -4.09% salta 1.60% (esperado 1.71%) EV +4.93% ROI real +3.15% z +1.13 · €/mes a 100 €: EV +76 real +49 · lay medio 443 €
+  partido a partido  EV≥0% n  2995 ( 106/mes) cuota 3.95 pérdida normal -6.21% salta 2.44% (esperado 2.15%) EV +2.31% ROI real +3.06% z +2.61 · €/mes a 100 €: EV +245 real +325 · lay medio 301 €
+  partido a partido  EV≥1% n  1894 (  67/mes) cuota 4.44 pérdida normal -6.31% salta 2.75% (esperado 2.21%) EV +3.39% ROI real +4.59% z +2.85 · €/mes a 100 €: EV +228 real +309 · lay medio 350 €
+  partido a partido  EV≥2% n  1164 (  41/mes) cuota 4.95 pérdida normal -6.31% salta 2.66% (esperado 2.24%) EV +4.59% ROI real +5.09% z +2.33 · €/mes a 100 €: EV +190 real +210 · lay medio 402 €
+  partido a partido  EV≥3% n   772 (  27/mes) cuota 5.42 pérdida normal -6.29% salta 2.72% (esperado 2.25%) EV +5.68% ROI real +6.21% z +2.18 · €/mes a 100 €: EV +156 real +170 · lay medio 448 €
+
+## comisión 5%, lay 1 salto peor
+  por banda          EV≥0% n   927 (  33/mes) cuota 4.04 pérdida normal -5.01% salta 2.16% (esperado 1.67%) EV +1.79% ROI real +2.68% z +1.47 · €/mes a 100 €: EV +59 real +88 · lay medio 309 €
+  por banda          EV≥1% n   503 (  18/mes) cuota 4.63 pérdida normal -4.90% salta 2.39% (esperado 1.70%) EV +2.96% ROI real +4.45% z +1.57 · €/mes a 100 €: EV +53 real +79 · lay medio 368 €
+  por banda          EV≥2% n   303 (  11/mes) cuota 4.87 pérdida normal -4.34% salta 2.64% (esperado 1.72%) EV +3.99% ROI real +7.22% z +1.71 · €/mes a 100 €: EV +43 real +78 · lay medio 392 €
+  por banda          EV≥3% n   198 (   7/mes) cuota 5.28 pérdida normal -4.06% salta 2.53% (esperado 1.71%) EV +4.84% ROI real +8.31% z +1.49 · €/mes a 100 €: EV +34 real +58 · lay medio 432 €
+  partido a partido  EV≥0% n  1636 (  58/mes) cuota 4.12 pérdida normal -6.97% salta 2.75% (esperado 2.22%) EV +2.18% ROI real +3.36% z +2.05 · €/mes a 100 €: EV +126 real +195 · lay medio 319 €
+  partido a partido  EV≥1% n   990 (  35/mes) cuota 4.67 pérdida normal -7.10% salta 3.33% (esperado 2.25%) EV +3.31% ROI real +5.87% z +2.48 · €/mes a 100 €: EV +116 real +206 · lay medio 374 €
+  partido a partido  EV≥2% n   615 (  22/mes) cuota 5.21 pérdida normal -7.22% salta 3.09% (esperado 2.27%) EV +4.46% ROI real +6.12% z +1.93 · €/mes a 100 €: EV +97 real +133 · lay medio 428 €
+  partido a partido  EV≥3% n   399 (  14/mes) cuota 5.70 pérdida normal -7.42% salta 3.51% (esperado 2.30%) EV +5.55% ROI real +8.99% z +2.00 · €/mes a 100 €: EV +78 real +127 · lay medio 478 €
+
+## comisión 2%, lay 0 salto peor
+  por banda          EV≥0% n  4660 ( 165/mes) cuota 3.74 pérdida normal -4.41% salta 2.12% (esperado 1.69%) EV +1.96% ROI real +3.85% z +4.26 · €/mes a 100 €: EV +323 real +637 · lay medio 278 €
+  por banda          EV≥1% n  2747 (  97/mes) cuota 4.15 pérdida normal -4.04% salta 2.11% (esperado 1.70%) EV +3.02% ROI real +4.91% z +3.89 · €/mes a 100 €: EV +294 real +479 · lay medio 319 €
+  por banda          EV≥2% n  1721 (  61/mes) cuota 4.53 pérdida normal -3.73% salta 2.56% (esperado 1.72%) EV +3.96% ROI real +7.31% z +4.12 · €/mes a 100 €: EV +242 real +446 · lay medio 356 €
+  por banda          EV≥3% n  1014 (  36/mes) cuota 5.02 pérdida normal -3.53% salta 2.27% (esperado 1.73%) EV +5.02% ROI real +6.76% z +2.98 · €/mes a 100 €: EV +181 real +243 · lay medio 405 €
+  partido a partido  EV≥0% n  6234 ( 221/mes) cuota 3.55 pérdida normal -5.04% salta 2.29% (esperado 2.09%) EV +2.40% ROI real +3.56% z +4.47 · €/mes a 100 €: EV +530 real +788 · lay medio 260 €
+  partido a partido  EV≥1% n  4088 ( 145/mes) cuota 3.95 pérdida normal -5.03% salta 2.45% (esperado 2.15%) EV +3.41% ROI real +4.76% z +4.50 · €/mes a 100 €: EV +494 real +690 · lay medio 300 €
+  partido a partido  EV≥2% n  2617 (  93/mes) cuota 4.37 pérdida normal -5.00% salta 2.56% (esperado 2.21%) EV +4.50% ROI real +5.36% z +4.00 · €/mes a 100 €: EV +418 real +497 · lay medio 342 €
+  partido a partido  EV≥3% n  1749 (  62/mes) cuota 4.77 pérdida normal -4.95% salta 2.74% (esperado 2.24%) EV +5.50% ROI real +6.29% z +3.67 · €/mes a 100 €: EV +341 real +390 · lay medio 382 €
+
+## comisión 2%, lay 1 salto peor
+  por banda          EV≥0% n  2520 (  89/mes) cuota 3.79 pérdida normal -4.71% salta 2.10% (esperado 1.70%) EV +1.77% ROI real +3.20% z +2.81 · €/mes a 100 €: EV +158 real +286 · lay medio 284 €
+  por banda          EV≥1% n  1429 (  51/mes) cuota 4.20 pérdida normal -4.35% salta 2.24% (esperado 1.71%) EV +2.80% ROI real +4.02% z +2.57 · €/mes a 100 €: EV +142 real +204 · lay medio 324 €
+  por banda          EV≥2% n   793 (  28/mes) cuota 4.60 pérdida normal -3.92% salta 2.27% (esperado 1.72%) EV +3.91% ROI real +4.70% z +2.23 · €/mes a 100 €: EV +110 real +132 · lay medio 364 €
+  por banda          EV≥3% n   490 (  17/mes) cuota 5.04 pérdida normal -3.77% salta 1.84% (esperado 1.72%) EV +4.82% ROI real +3.80% z +1.44 · €/mes a 100 €: EV +84 real +66 · lay medio 408 €
+  partido a partido  EV≥0% n  3867 ( 137/mes) cuota 3.63 pérdida normal -5.69% salta 2.30% (esperado 2.16%) EV +2.16% ROI real +2.54% z +2.70 · €/mes a 100 €: EV +297 real +348 · lay medio 269 €
+  partido a partido  EV≥1% n  2369 (  84/mes) cuota 4.05 pérdida normal -5.68% salta 2.49% (esperado 2.22%) EV +3.23% ROI real +3.83% z +2.89 · €/mes a 100 €: EV +272 real +322 · lay medio 311 €
+  partido a partido  EV≥2% n  1482 (  53/mes) cuota 4.52 pérdida normal -5.75% salta 2.77% (esperado 2.26%) EV +4.30% ROI real +4.84% z +2.76 · €/mes a 100 €: EV +226 real +254 · lay medio 357 €
+  partido a partido  EV≥3% n   926 (  33/mes) cuota 4.98 pérdida normal -5.76% salta 3.13% (esperado 2.28%) EV +5.41% ROI real +7.43% z +2.90 · €/mes a 100 €: EV +178 real +244 · lay medio 404 €
