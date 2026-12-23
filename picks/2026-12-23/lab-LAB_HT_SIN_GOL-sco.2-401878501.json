@@ -9,7 +9,7 @@
  "partido": "Arbroath – Inverness Caledonian Thistle",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "sco.2",
   "evento": "401878501",
@@ -17,5 +17,8 @@
   "minuto": 29,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-0 al descanso",
+ "detalle": "0 goles (línea 0,5)",
+ "liquidado": "2026-12-23T21:40:07.793Z"
 }
