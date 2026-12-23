@@ -1,0 +1,104 @@
+/home/user/betpro-ai/scripts/comite/especialistas/seguir.py:14: DeprecationWarning: `cut` is deprecated; use `bin_intervals` instead
+  N=N.with_columns(antel=pl.col('h').cut([.25,1,3,12,24,72],labels=['<15 min','15-60 min','1-3 h','3-12 h','12-24 h','1-3 días','>3 días']).cast(pl.String),precio=pl.col('e').cut([.1,.3,.45,.55,.7,.9],labels=['<0,10','0,10-0,30','0,30-0,45','0,45-0,55','0,55-0,70','0,70-0,90','>0,90']).cast(pl.String),dinero=pl.col('usd').cut([10,100,500,5000],labels=['<10 $','10-100 $','100-500 $','500-5.000 $','>5.000 $']).cast(pl.String))
+
+DEPORTE                            especialistas: %notas  puntos  neto%   resto: %notas  puntos  neto%
+  futbol                                   76.6    +0.87    +0.4             48.4    -0.74    -5.7
+  tenis                                     7.3    +2.52   +13.6              8.9    -0.49    -2.0
+  esports                                   5.5    +2.84    +7.3             12.6    -1.16    -4.3
+  nba                                       3.6    +1.61    +1.8             12.3    -0.72    -3.9
+  ncaab                                     3.2    +0.68    -1.1              2.3    -0.30    -4.3
+  mlb                                       1.5    +0.16    -1.7              5.4    -0.68    -3.2
+  ncaaf                                     1.0    +1.81    +1.9              0.8    +0.15    -1.5
+  nfl                                       0.4    +2.09    +3.7              1.7    -1.21    -5.6
+  basket                                    0.2    +2.12    +0.1              0.7    -0.54    -3.4
+  nhl                                       0.2    +1.02    -1.8              3.1    -0.09    -3.0
+  criquet                                   0.1    +1.07    +1.0              0.8    -0.93    -2.6
+  futbol?                                   0.1    +3.06   +12.3              0.4    -1.30    -6.6
+
+MERCADO                            especialistas: %notas  puntos  neto%   resto: %notas  puntos  neto%
+  moneyline                                33.5    +1.09    +1.8             58.9    -0.66    -4.3
+  totals                                   22.7    +0.99    +0.6             14.2    -0.56    -3.4
+  spreads                                  13.7    +1.30    +1.1              8.3    -0.66    -4.4
+  soccer_exact_score                        7.1    +0.61    +4.9              4.5    -0.57   -10.7
+  soccer_team_totals                        6.7    +0.81    -0.7              1.0    -0.81    -4.8
+  both_teams_to_score                       3.1    +0.90    -0.4              2.2    +0.79    -1.0
+  first_half_totals                         2.4    +0.97    +0.6              0.7    -0.78    -4.1
+  soccer_halftime_result                    2.3    +0.51    -1.4              0.7    -0.46    -3.4
+  soccer_first_half_team_totals             1.2    +0.87    +2.2              0.2    -0.82    -4.6
+  child_moneyline                           1.2    +3.50   +13.5              1.6    -1.39    -4.6
+  total_corners                             1.0    +0.34    -0.5              0.6    -2.09    -6.7
+  map_handicap                              0.9    +2.32    +4.9              1.2    -1.44    -4.3
+
+ANTELACIÓN                         especialistas: %notas  puntos  neto%   resto: %notas  puntos  neto%
+  3-12 h                                   27.8    +1.00    +0.8             30.9    -0.57    -4.2
+  15-60 min                                17.5    +0.96    +0.0             14.6    -0.68    -4.8
+  12-24 h                                  15.7    +1.21    +2.8             15.4    -0.70    -4.4
+  1-3 h                                    13.9    +0.90    +0.7             16.1    -0.68    -4.7
+  1-3 días                                 11.2    +1.61    +5.1              9.2    -0.98    -5.2
+  <15 min                                   7.7    +0.94    +1.2              9.8    -0.64    -4.6
+  >3 días                                   6.0    +1.87    +5.2              4.1    -2.37    -5.9
+
+PRECIO                             especialistas: %notas  puntos  neto%   resto: %notas  puntos  neto%
+  0,30-0,45                                19.1    +0.99    -0.5             18.3    -0.65    -4.7
+  0,45-0,55                                17.1    +1.18    -0.1             22.8    -0.50    -3.3
+  0,55-0,70                                17.0    +1.14    -0.1             23.8    -0.41    -2.6
+  0,10-0,30                                16.9    +1.10    +1.9             13.4    -1.27    -8.3
+  0,70-0,90                                14.9    +1.47    +0.9             14.1    -0.87    -2.0
+  >0,90                                     8.8    +0.59    +0.4              4.1    -1.93    -2.3
+  <0,10                                     6.2    +1.41   +22.7              3.6    -1.22   -24.8
+
+DINERO                             especialistas: %notas  puntos  neto%   resto: %notas  puntos  neto%
+  <10 $                                    39.8    +1.30    +4.3             55.6    -0.76    -5.1
+  10-100 $                                 33.9    +0.86    -0.2             30.0    -0.68    -4.1
+  100-500 $                                15.2    +1.17    +0.7              9.2    -0.90    -4.0
+  500-5.000 $                               9.3    +1.29    +0.1              4.4    -0.64    -3.2
+  >5.000 $                                  1.9    +1.13    +0.4              0.8    -0.51    -3.1
+
+carteras especialistas distintas 889 notas por cartera y mes 23
+[   9s] descripción
+[  19s] compras 38096124
+[  20s] compras de especialistas 4862046
+/home/user/betpro-ai/scripts/comite/especialistas/seguir.py:29: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  x=w.filter(pl.col('k')==k).select('mid','s','e0',key=pl.col('mid').cast(pl.Int64)*2+pl.col('s'),t=pl.col('t').cast(pl.Int64)+dl).sort('t').join_asof(Q,on='t',by='key',strategy='forward',tolerance=3600).drop_nulls('pe').filter(pl.col('pe').is_between(.05,.95)).join(MK,on='mid')
+[  52s] variantes 274
+
+TODOS LOS DEPORTES (tipo, $ mínimo, n.º cartera, minutos)
+   ('TA', 0, 1, 1, 'TODOS')           n  24401   -1.9% z -2.85 | n  12987   -3.4% z -3.39 | n   9517   -0.2% z -0.21 su precio 0.515 pagado 0.526
+   ('TA', 0, 1, 5, 'TODOS')           n  23148   -2.5% z -3.67 | n  12254   -3.8% z -3.65 | n   8869   -0.6% z -0.51 su precio 0.515 pagado 0.527
+   ('TA', 0, 2, 1, 'TODOS')           n  12584   -3.4% z -3.58 | n   6855   -4.1% z -3.34 | n   5426   -2.7% z -1.69 su precio 0.519 pagado 0.526
+   ('TA', 0, 2, 5, 'TODOS')           n  12011   -3.7% z -3.90 | n   6396   -5.6% z -4.45 | n   5015   -3.7% z -2.24 su precio 0.519 pagado 0.527
+   ('TA', 0, 3, 1, 'TODOS')           n   6724   -3.3% z -2.69 | n   3442   -4.8% z -2.83 | n   2786   -1.0% z -0.45 su precio 0.536 pagado 0.541
+   ('TA', 0, 3, 5, 'TODOS')           n   6456   -4.1% z -3.23 | n   3252   -3.7% z -2.09 | n   2628   -2.3% z -1.06 su precio 0.535 pagado 0.541
+   ('TA', 500, 1, 1, 'TODOS')         n   7444   -3.9% z -3.67 | n   4890   -4.5% z -3.39 | n   3040   -2.1% z -1.20 su precio 0.560 pagado 0.569
+   ('TA', 500, 1, 5, 'TODOS')         n   7052   -4.4% z -4.08 | n   4602   -4.4% z -3.22 | n   2857   -4.1% z -2.24 su precio 0.558 pagado 0.568
+   ('TA', 500, 2, 1, 'TODOS')         n   1449   -2.2% z -0.92 | n   1243   -1.5% z -0.54 | n    909   -5.3% z -1.66 su precio 0.547 pagado 0.554
+   ('TA', 500, 2, 5, 'TODOS')         n   1376   -3.5% z -1.38 | n   1175   -2.7% z -0.94 | n    854   -5.2% z -1.57 su precio 0.544 pagado 0.552
+   ('TA', 500, 3, 1, 'TODOS')         n    348   -2.0% z -0.39 | n    346   -0.4% z -0.08 | n    267   -9.1% z -1.63 su precio 0.559 pagado 0.565
+   ('TA', 500, 3, 5, 'TODOS')         n    330   -0.2% z -0.03 | n    334   -1.8% z -0.38 | n    251   -7.8% z -1.38 su precio 0.559 pagado 0.565
+   ('TB', 0, 1, 1, 'TODOS')           n  30545   -1.5% z -2.36 | n  14407   -2.8% z -2.77 | n  11507   -2.2% z -2.03 su precio 0.513 pagado 0.524
+   ('TB', 0, 1, 5, 'TODOS')           n  28714   -2.3% z -3.62 | n  13481   -3.2% z -3.07 | n  10677   -2.6% z -2.32 su precio 0.511 pagado 0.523
+   ('TB', 0, 2, 1, 'TODOS')           n  20379   -2.9% z -3.87 | n   9997   -3.6% z -3.20 | n   7376   -1.5% z -1.04 su precio 0.507 pagado 0.517
+   ('TB', 0, 2, 5, 'TODOS')           n  19259   -3.5% z -4.50 | n   9318   -4.8% z -4.13 | n   6877   -2.0% z -1.36 su precio 0.506 pagado 0.516
+   ('TB', 0, 3, 1, 'TODOS')           n  14405   -3.1% z -3.64 | n   6679   -6.6% z -4.98 | n   4946   -1.9% z -1.08 su precio 0.510 pagado 0.518
+   ('TB', 0, 3, 5, 'TODOS')           n  13590   -3.0% z -3.45 | n   6208   -6.8% z -4.87 | n   4597   -2.7% z -1.53 su precio 0.511 pagado 0.520
+   ('TB', 500, 1, 1, 'TODOS')         n  12881   -3.1% z -3.86 | n   6609   -3.4% z -2.99 | n   4212   -5.0% z -3.42 su precio 0.559 pagado 0.568
+   ('TB', 500, 1, 5, 'TODOS')         n  12169   -3.3% z -3.92 | n   6209   -3.3% z -2.77 | n   3948   -5.7% z -3.77 su precio 0.557 pagado 0.567
+   ('TB', 500, 2, 1, 'TODOS')         n   5890   -3.2% z -2.68 | n   2795   -2.1% z -1.16 | n   1891   -0.6% z -0.26 su precio 0.552 pagado 0.559
+   ('TB', 500, 2, 5, 'TODOS')         n   5607   -2.9% z -2.34 | n   2619   -3.3% z -1.78 | n   1778   -1.4% z -0.59 su precio 0.552 pagado 0.559
+   ('TB', 500, 3, 1, 'TODOS')         n   2792   -2.5% z -1.49 | n   1239   -1.9% z -0.70 | n    862   -2.8% z -0.90 su precio 0.556 pagado 0.562
+   ('TB', 500, 3, 5, 'TODOS')         n   2678   -2.6% z -1.52 | n   1176   -3.1% z -1.15 | n    807   -2.3% z -0.73 su precio 0.555 pagado 0.563
+   ('TC', 0, 1, 1, 'TODOS')           n  24315   -1.2% z -1.71 | n  13205   -3.0% z -3.01 | n  10159   -1.4% z -1.18 su precio 0.504 pagado 0.518
+   ('TC', 0, 1, 5, 'TODOS')           n  22730   -2.1% z -2.91 | n  12280   -3.9% z -3.78 | n   9435   -1.9% z -1.56 su precio 0.503 pagado 0.518
+   ('TC', 0, 2, 1, 'TODOS')           n  12113   -2.5% z -2.63 | n   7855   -3.0% z -2.40 | n   5675   +0.1% z +0.08 su precio 0.504 pagado 0.514
+   ('TC', 0, 2, 5, 'TODOS')           n  11339   -3.0% z -3.01 | n   7292   -4.6% z -3.56 | n   5262   -1.4% z -0.85 su precio 0.504 pagado 0.515
+   ('TC', 0, 3, 1, 'TODOS')           n   5950   -1.4% z -1.01 | n   4191   -5.9% z -3.61 | n   2903   +0.3% z +0.14 su precio 0.520 pagado 0.528
+   ('TC', 0, 3, 5, 'TODOS')           n   5591   -2.1% z -1.52 | n   3873   -5.4% z -3.19 | n   2698   -2.4% z -1.02 su precio 0.520 pagado 0.530
+   ('TC', 500, 1, 1, 'TODOS')         n   7749   -2.9% z -2.81 | n   5202   -3.5% z -2.67 | n   3467   -4.0% z -2.45 su precio 0.554 pagado 0.564
+   ('TC', 500, 1, 5, 'TODOS')         n   7279   -3.2% z -2.97 | n   4862   -3.1% z -2.29 | n   3241   -5.2% z -3.11 su precio 0.552 pagado 0.564
+   ('TC', 500, 2, 1, 'TODOS')         n   1743   -3.5% z -1.64 | n   1747   +0.8% z +0.36 | n   1154   -2.0% z -0.69 su precio 0.550 pagado 0.558
+   ('TC', 500, 2, 5, 'TODOS')         n   1652   -4.6% z -2.17 | n   1643   +0.8% z +0.34 | n   1084   -2.3% z -0.79 su precio 0.549 pagado 0.557
+   ('TC', 500, 3, 1, 'TODOS')         n    413   -2.5% z -0.54 | n    667   -6.2% z -1.68 | n    425   -4.1% z -0.92 su precio 0.551 pagado 0.558
+   ('TC', 500, 3, 5, 'TODOS')         n    394   -2.8% z -0.58 | n    630   -7.6% z -1.99 | n    402   -4.4% z -0.97 su precio 0.549 pagado 0.558
+
+PASAN 0 (azar a la par: media 4.0, p95 9) APRUEBAN 0 (azar 0.1, p95 1) tras BH 0
+[  53s] fin
