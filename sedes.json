@@ -7277,5 +7277,50 @@
   "lon": -114.0521,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Afterpay Arena|Sydney|AUS": {
+  "nombre": "Afterpay Arena",
+  "ciudad": "Sydney",
+  "pais": "AUS",
+  "capacidad": 18200,
+  "intentos": 1,
+  "v": 4,
+  "lat": -33.85,
+  "lon": 151.0667,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Coventry Blaze|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Merchant Crane Centrium|Red Deer|CAN": {
+  "nombre": "Merchant Crane Centrium",
+  "ciudad": "Red Deer",
+  "pais": "CAN",
+  "capacidad": 7111,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.2283,
+  "lon": -113.8059,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Shepparton||": {
+  "nombre": "Shepparton",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -36.3833,
+  "lon": 145.4,
+  "fuente": "wikipedia:Shepparton",
+  "cubierta": false
  }
 }
