@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 22:47 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 23:21 UTC.
 
 ## Balance
 
@@ -19,7 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-23 | directo_lab | Tondela – Benfica B | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | FAR Rabat – US Amal Tiznit | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | Ayr United – Greenock Morton | Menos de 1,5 goles del partido (iba 1-0, min 88) | 1,30 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Ayr United – Greenock Morton | Menos de 1,5 goles del partido (iba 1-0, min 88) | 1,30 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-23 | directo_lab | Alloa Athletic – East Fife | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-23 | directo | Tondela – Benfica B | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,50 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-23 | directo_lab | FAR Rabat – US Amal Tiznit | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
