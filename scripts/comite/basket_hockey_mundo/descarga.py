@@ -44,7 +44,7 @@ def get(url, n=6, paso=0.1, callar=False):
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 
 
-def pag(path, params, clave, tope=10 ** 9, paso=0.12):
+def pag(path, params, clave, tope=10 ** 9, paso=0.25):
     cur, out = None, []
     while len(out) < tope:
         d = get(f'{K}{path}?' + urllib.parse.urlencode(dict(params, **({'cursor': cur} if cur else {}))), paso=paso)
