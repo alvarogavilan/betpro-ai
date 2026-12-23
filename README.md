@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 18:29 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 19:47 UTC.
 
 ## Balance
 
@@ -17,8 +17,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 | directo_lab | El Zamalek – El Geish | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | MAS Fes – MAT Tetouan | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Olympiacos – AEK Athens | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Portimonense – Lusitania Lourosa | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Vllaznia – Vora | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Portimonense – Lusitania Lourosa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | Vllaznia – Vora | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Vllaznia – Vora | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | RS Berkane – Widad Temara | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-23 | nfl | Green Bay Packers @ Chicago Bears | Menos de 48,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
 | 2026-12-23 | nfl | Houston Texans @ Philadelphia Eagles | Menos de 36,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
