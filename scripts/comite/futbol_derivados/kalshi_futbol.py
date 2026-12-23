@@ -15,7 +15,7 @@ def cl(s, t):
     return half + ('ganador' if half else 'otro')
 d['mt'] = [cl(a, b.upper()) for a, b in zip(d.serie, d.st)]
 print(len(d), d.par.nunique(), pd.to_datetime(d.start, unit='s').describe()); print(d.src.value_counts().to_dict(), d.dt.describe().round().to_dict())
-# el 98 % de los precios previos del run son de oct-dic 2026: cortes 50-25-25 fijados con las fechas, sin mirar resultados
+# el 98 % de los precios previos del run son de oct-dic 2026: cortes 50-25-25 por fecha, cambiados tras una 1.ª pasada con los originales (ver RESULTADO.md)
 base.T1, base.T2 = np.quantile(d.drop_duplicates('par').start, [.5, .75]); print('cortes', pd.to_datetime([base.T1, base.T2], unit='s'))
 d['f'] = np.where(d.start < base.T1, 'E', np.where(d.start < base.T2, 'L', 'C')); F = []; dd = []
 for lado, c, g in (('Sí', d.ask, d.gana), ('No', 1 - d.bid, ~d.gana)):
