@@ -110,6 +110,8 @@ for tipo in NOM:
     v = X.ok & X.n.between(5, 24) & (np_ >= 2) & (np_ <= 4) & (X.pbsp > 1); full = X.groupby('mk').ok.transform('all')
     print(f'\n[{t}] colocados por carrera', pd.Series(np_[(X.rk == 1).values]).value_counts().head(5).to_dict())
     Y = X[v & full & (np_ == np.bincount(X.mk, X.pl)[X.mk])].copy(); Y['K'] = np.bincount(X.mk, X.pl)[Y.mk].astype(int)
+    # plazas conocidas ANTES (suma de 1/VWAP de colocado); usar las observadas inflaba la regla con los empates en meta
+    Y['Kobs'] = Y.K; sv = (1 / Y.pvwap).groupby(Y.mk).transform('sum').round(); Y = Y[sv.isin([2, 3]) & Y.pvwap.notna().groupby(Y.mk).transform('all')].copy(); Y['K'] = sv[Y.index].astype(int)
     # solo carreras con el nº habitual de plazas (2 si 5-7 al declararse, 3 si 8+; con retirados quedan 3 plazas con 7: se conoce antes de la salida)
     P = np.zeros((Y.mk.max() + 1, 25)); ix = Y.groupby('mk').cumcount().values; P[Y.mk.values, ix] = Y.p.values
     def colocado(P, lam, tau, K):
@@ -133,8 +135,8 @@ for tipo in NOM:
     for i in range(0, len(mks), 20000):
         q = mks[i:i + 20000]; pq = P[q]; a = Y.mk.isin(q).values; kk = np.searchsorted(q, Y.mk.values[a]); q2, q3 = colocado(pq, *mejor[1:], 2), colocado(pq, *mejor[1:], 3)
         pp[a] = np.where(Y.K.values[a] == 2, q2[kk, ix[a]], q3[kk, ix[a]])
-    Y['pp'] = pp; Y['fpl'] = Y.pl.astype(float); o = Y.pbsp.values
-    Yb = np.where(Y.pl, (o - 1) * (1 - COM), -1.0); Yl = np.where(Y.pl, -1.0, (1 - COM) / (o - 1)); ev = Y.pp.values * o - 1; bl = (o < 15) & (Y.PLACE_BSP_VOLUME.values > 20)
+    Y['pp'] = pp; Y['fpl'] = np.where(Y.pl, np.minimum(1, Y.K / Y.Kobs), 0.0); o = Y.pbsp.values
+    fp = Y.fpl.values; Yb = fp * (o - 1) * (1 - COM) - (1 - fp); Yl = np.where(fp > 0, -(fp * (o - 1) - (1 - fp)) / (o - 1), (1 - COM) / (o - 1)); ev = Y.pp.values * o - 1; bl = (o < 15) & (Y.PLACE_BSP_VOLUME.values > 20)
     L.mide('C', f'{t} colocado: back a todos (<15)', Y, bl, Yb); L.mide('C', f'{t} colocado: lay a todos (<15)', Y, bl, Yl)
     for th in (.05, .10, .20, .35): L.mide('C', f'{t} colocado: back si ganador dice ventaja >{th:.0%}', Y, bl & (ev > th), Yb, imp=back_imp(Y.fpl, o, Y.PLACE_BSP_VOLUME, (1 + th) / Y.pp))
     for th in (.05, .10, .20, .35): L.mide('C', f'{t} colocado: lay si ganador dice sobreprecio >{th:.0%}', Y, bl & (ev < -th), Yl, imp=lay_imp(Y.fpl, o, Y.PLACE_BSP_VOLUME, (1 - th) / Y.pp))
