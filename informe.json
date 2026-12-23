@@ -1,5 +1,5 @@
 {
- "t": "2026-12-23T15:25:44Z",
+ "t": "2026-12-23T15:50:47Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -20,8 +20,8 @@
    "american_football_match": 3,
    "basketball_match": 120,
    "ice_hockey_match": 27,
-   "horse_racing_race": 137,
-   "greyhound_racing_race": 324,
+   "horse_racing_race": 138,
+   "greyhound_racing_race": 325,
    "tennis_match": 10
   },
   "2026-12-24": {
@@ -47,19 +47,19 @@
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
-  "2026-12-23": 417,
+  "2026-12-23": 418,
   "2026-12-24": 45,
   "2026-12-25": 10,
   "2026-12-26": 110
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
-  "2026-12-23": 581,
+  "2026-12-23": 583,
   "2026-12-24": 68,
   "2026-12-25": 15,
   "2026-12-26": 139
  },
- "eventos_con_resultado": 599,
+ "eventos_con_resultado": 616,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -459,11 +459,11 @@
     "n_clv": 10
    },
    "cierre": {
-    "n": 12,
-    "roi": -55.6,
-    "z": -1.84,
-    "acierto": 16.7,
-    "ganancia_u": -6.67
+    "n": 13,
+    "roi": -59.0,
+    "z": -2.11,
+    "acierto": 15.4,
+    "ganancia_u": -7.67
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1206,11 +1206,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 19,
-    "roi": -12.6,
-    "z": -0.39,
-    "acierto": 31.6,
-    "ganancia_u": -2.4
+    "n": 20,
+    "roi": -17.0,
+    "z": -0.55,
+    "acierto": 30.0,
+    "ganancia_u": -3.4
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1370,18 +1370,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 21,
+   "senales": 22,
    "pendientes": 5,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 12,
-    "roi": 20.6,
-    "z": 0.77,
-    "acierto": 66.7,
-    "ganancia_u": 2.47,
+    "n": 13,
+    "roi": 11.3,
+    "z": 0.43,
+    "acierto": 61.5,
+    "ganancia_u": 1.47,
     "clv": null,
     "n_clv": 0
    },
@@ -1653,6 +1653,28 @@
       "viento_pre_kmh": 4.8,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.5
+     }
+    },
+    {
+     "ev": "45517503",
+     "nombre": "Partizani Tirana vs AF Elbasani",
+     "min": 22,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.36,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 2.9,
+      "racha_actual_kmh": 8.3,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 13.9,
+      "hora_obs": "2026-12-23T12:45",
+      "min": 22,
+      "viento_pre_kmh": 3.0,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
      }
     }
    ]
@@ -3010,8 +3032,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 48,
-   "pendientes": 24,
+   "senales": 49,
+   "pendientes": 25,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 1
@@ -3654,74 +3676,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 221,
-   "pendientes": 49,
+   "pendientes": 47,
    "sin_apuesta": {
     "sin mercado": 114,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 57,
-    "roi": -19.4,
-    "z": -1.46,
-    "acierto": 29.8,
-    "ganancia_u": -11.08,
-    "clv": -3.84,
-    "n_clv": 50
+    "n": 59,
+    "roi": -20.5,
+    "z": -1.58,
+    "acierto": 28.8,
+    "ganancia_u": -12.08,
+    "clv": -3.77,
+    "n_clv": 51
    },
    "cierre": {
-    "n": 82,
-    "roi": -18.1,
-    "z": -1.46,
-    "acierto": 34.1,
-    "ganancia_u": -14.84
+    "n": 89,
+    "roi": -9.1,
+    "z": -0.72,
+    "acierto": 36.0,
+    "ganancia_u": -8.12
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515632",
-     "nombre": "09:42",
-     "inicio": "2026-12-23T09:42:00Z",
-     "sel": "Dewana Family",
-     "mercado": "win None",
-     "cuota": 1.76,
-     "res": "g",
-     "g": 0.745,
-     "tiempo": {
-      "viento_kmh": 15.9,
-      "viento_mph": 9.9,
-      "racha_kmh": 34.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.7,
-      "humedad": 80,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 4.2,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
-    {
-     "ev": "45515656",
-     "nombre": "09:59",
-     "inicio": "2026-12-23T09:59:00Z",
-     "sel": "Swan'S Spirit",
-     "mercado": "win None",
-     "cuota": 1.99,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 8.7,
-      "viento_mph": 5.4,
-      "racha_kmh": 25.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 25.3,
-      "humedad": 86,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 16.9,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
     {
      "ev": "45515625",
      "nombre": "10:02",
@@ -3995,6 +3973,50 @@
      "cuota": 2.14,
      "res": "p",
      "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 11.3,
+      "viento_mph": 7.0,
+      "racha_kmh": 32.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 27.2,
+      "humedad": 24,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515670",
+     "nombre": "12:26",
+     "inicio": "2026-12-23T12:26:00Z",
+     "sel": "Stubborn Mouse",
+     "mercado": "win None",
+     "cuota": 1.76,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 11.3,
+      "viento_mph": 7.0,
+      "racha_kmh": 32.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 27.2,
+      "humedad": 24,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515673",
+     "nombre": "12:50",
+     "inicio": "2026-12-23T12:50:00Z",
+     "sel": "West On Donny",
+     "mercado": "win None",
+     "cuota": 1.32,
+     "res": "n",
+     "g": 0.0,
      "tiempo": {
       "viento_kmh": 11.3,
       "viento_mph": 7.0,
