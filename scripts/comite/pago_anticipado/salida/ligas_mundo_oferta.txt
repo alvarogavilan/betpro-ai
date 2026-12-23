@@ -1,0 +1,12 @@
+promo sin más/menos, ligas europeas desde jul-2024: prevista 1.78% (con más/menos 1.78%) real 1.92% · correlación con el modelo completo 0.860 · error medio 0.19 puntos
+partidos 60267 · casados con todos los goles 44802 (74%)
+A) todos: previsto 1.72% real 1.66% · real/previsto 0.97 (cota baja 0.93) → SE MANTIENE
+fecha     (2011, 2016]  (2016, 2020]  (2020, 2024]  (2024, 2026]
+n             22234.00      24980.00      29004.00      13364.00
+previsto          1.65          1.73          1.73          1.80
+real              1.53          1.57          1.71          1.96
+Div            ARG      AUT       BRA      CHN      DNK      IRL      JPN      MEX      NOR      ROU      SWE      SWZ       USA
+n         11340.00  4430.00  11178.00  5034.00  3938.00  1832.00  7176.00  9464.00  6964.00  5442.00  6564.00  3956.00  12264.00
+previsto      1.40     1.83      1.53     1.80     1.87     1.54     1.78     1.73     1.89     1.48     1.78     1.97      1.93
+real          1.16     1.74      1.15     2.05     1.80     1.09     1.55     1.72     1.94     1.30     1.80     1.87      2.35
+B) elegidas con goles 1499 de 1749 · la oferta salta sin ganar 2.33% (previsto 1.94%) · esperado +4.06% · real +2.25% (z +0.48; frente a lo esperado -0.39)
