@@ -25,7 +25,7 @@ d['qbs']=[s1.get(x,False) for x in zip(d.e,d.equipo)]; d['qbr']=[s1.get(x,False)
 # receptor nº1 ausente (sin acta hoy)
 w=ju.copy(); w['tg']=[R.get((e,q,'TGT'),0) for e,q in zip(w.e,w.quien)]; hoy=set(zip(w.e,w.quien)); w=w[w.tg>0].sort_values('t'); wt={k:v for k,v in w.groupby('eq')}
 def aus(e,t,q):
-    v=wt.get(q); 
+    v=wt.get(q);
     if v is None: return False
     v=v[v.t<t]; es=v.e.drop_duplicates().tolist()[-4:]
     if len(es)<3: return False

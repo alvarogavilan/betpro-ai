@@ -4,7 +4,7 @@ for l in('nfl','mlb26'):
     d['po']=(1/d.oo)/(1/d.oo+1/d.ou); d['pv']=(1/d.vo)/(1/d.vo+1/d.vu)
     for tp,g in d.groupby('tipo'):
         if len(g)<700 or 'Inter' in tp: continue
-        dl=g.lv-g.lo; 
+        dl=g.lv-g.lo;
         s=g[(dl==0)]; dp=s.pv-s.po; ov=(s.y>s.lo)-s.po
         m=g[dl!=0]
         c1=np.polyfit(m.lv-m.lo,m.y-m.lo,1)[0] if len(m)>50 else np.nan; r1=np.corrcoef(m.lv-m.lo,m.y-m.lo)[0,1]**2 if len(m)>50 else np.nan

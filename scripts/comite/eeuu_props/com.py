@@ -13,7 +13,7 @@ def carga(l):
 def gan(y,L,c,lado):
     g=np.where(lado=='o',y>L,y<L); return np.where(y==L,0.,np.where(g,c-1,-1.))
 def z(x,e):
-    x=np.asarray(x,float); 
+    x=np.asarray(x,float);
     if len(x)<2: return len(x),np.nan,np.nan
     m=x.mean(); s=pd.Series(x-m).groupby(np.asarray(e)).sum(); v=np.sqrt((s**2).sum())/len(x)
     return len(x),m,(m/v if v>0 else np.nan)

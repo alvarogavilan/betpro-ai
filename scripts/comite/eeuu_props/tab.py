@@ -7,7 +7,7 @@ import collections; st=collections.Counter()
 seen=set()
 for f in sys.argv[2:]:
   for l in gzip.open(f,'rt'):
-    r=json.loads(l); 
+    r=json.loads(l);
     if r['e'] in seen: continue
     seen.add(r['e'])
     for pv,ps in r['props'].items():
@@ -23,7 +23,7 @@ for f in sys.argv[2:]:
                     for j,y in enumerate(v):
                         if y[3]==a[3] and y[3] is not None and (not a[4] or not y[4] or a[4]!=y[4]): b=v.pop(j); a=a[:]; b=b[:]; a[5]=a[6]=b[5]=b[6]=None; break
                 if b is None:
-                    if 'Milestones' in tp or 'corer' in tp or tp.startswith(('Player to','To ')) : 
+                    if 'Milestones' in tp or 'corer' in tp or tp.startswith(('Player to','To ')) :
                         o.writerow([r['e'],r['t'],pv,tp,q,a[3],a[2],'',a[6],a[5],'',int((a[7]or'9')<=r['t'])]); st['uno']+=1
                     else: st['suelto']+=1
                     continue

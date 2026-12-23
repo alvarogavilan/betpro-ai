@@ -18,10 +18,10 @@ for r in p.itertuples():
     nb={}
     for s in('home','away'):
         for b in g[s]['bat']: nb[(s,N(b[1]))]=b
-        for b in g[s]['pit']: nb.setdefault((s,N(b[1])),b); 
+        for b in g[s]['pit']: nb.setdefault((s,N(b[1])),b);
     for k in J.get_group(r.e).itertuples():
         s='home' if k.eq==r.h else 'away'; tot+=1; b=nb.get((s,N(k.nombre)))
-        if not b: 
+        if not b:
             mal+=0; idm.setdefault('sin',[]).append(k.nombre); continue
         idm[k.quien]=b[0]
         if len(b)==16:

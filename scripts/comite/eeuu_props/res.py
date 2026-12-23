@@ -34,7 +34,7 @@ for fn in sys.argv[2:]:
                 s=ba[0]; H,Ru,Bi,K,BB,HR,AB=[f(s.get(k)) or 0 for k in('H','R','RBI','K','BB','HR','AB')]
                 o.update({'Total Hits':H,'Total Runs Scored':Ru,'Total RBIs':Bi,'Total Hits + Runs + RBIs':H+Ru+Bi,'Total Walks (Batter)':BB,'Total Home Runs Hit':HR,'Kb':K,'AB':AB,'orden':ba[2],'tit':ba[1]})
             if pi:
-                s=pi[0]; ip=(s.get('IP') or '0.0').split('.'); 
+                s=pi[0]; ip=(s.get('IP') or '0.0').split('.');
                 o.update({'Total Outs Recorded':int(ip[0])*3+int((ip+['0'])[1]),'Total Strikeouts':f(s.get('K')),'Total Hits Allowed':f(s.get('H')),'Earned Runs Allowed':f(s.get('ER')),'Total Walks Allowed':f(s.get('BB')),'ptit':pi[1]})
         elif dep=='nhl':
             for g,x in d.items():

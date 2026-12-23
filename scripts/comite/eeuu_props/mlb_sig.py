@@ -12,10 +12,10 @@ class Acu:
     def m(s,k,x,n,dec=1.): v=s.d[k]; v[0]=v[0]*dec+x; v[1]=v[1]*dec+n
 uK,parkHR,pK,pHR,bK,bHR,parkR=Acu(),Acu(),Acu(),Acu(),Acu(),Acu(),Acu(); KP=.222; HRP=.031; C={}; ordu=collections.defaultdict(list); ult={}
 for g in gs:
-    pk=g['pk']; T=g.get('tiempo') or {}; 
+    pk=g['pk']; T=g.get('tiempo') or {};
     try: tf=float(T.get('temp'))
     except Exception: tf=np.nan
-    w=T.get('wind') or ''; 
+    w=T.get('wind') or '';
     try: mph=float(w.split(' ')[0])
     except Exception: mph=0.
     dr=1 if 'Out To' in w else -1 if 'In From' in w else 0; techo=T.get('condition') in('Dome','Roof Closed')

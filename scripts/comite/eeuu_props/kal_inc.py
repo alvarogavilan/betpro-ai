@@ -2,7 +2,7 @@
 from com import *; import lightgbm as lgb,sys
 d=pd.read_pickle('kal.pkl'); d['y']=d.y.astype(int); d=d[(d.ask-d.bid<=.08)&(d.bid>0)&(d.ask<1)&(d.age<=7200)]; d['mid']=(d.bid+d.ask)/2; d['k']=pd.to_numeric(d.k,errors='coerce')
 def med(g):
-    g=g.sort_values('k'); 
+    g=g.sort_values('k');
     if len(g)<2 or g.mid.max()<.5 or g.mid.min()>.5: return np.nan
     return np.interp(-.5,-g.mid.values,g.k.values)
 TOT=0;PAS=[]
