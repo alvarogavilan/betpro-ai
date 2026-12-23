@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.turkiye-turkiye-cup-qualification-ls1925339",
+ "tipo": "directo",
+ "enviado": "2026-12-23T13:24:09.432Z",
+ "inicio": "2026-12-23T13:24:09.432Z",
+ "partido": "Erzurumspor FK – Antalyaspor",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 1.94,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-turkiye-cup-qualification",
+  "evento": "ls1925339",
+  "dia": "2026-12-23",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Erzurum FK vs Antalyaspor",
+  "cuota": 1.51,
+  "cuotaNeta": 1.5,
+  "importe": 1253,
+  "cuotaMenos": 2.76,
+  "cuotaMenosNeta": 2.72
+ },
+ "papel": true
+}
