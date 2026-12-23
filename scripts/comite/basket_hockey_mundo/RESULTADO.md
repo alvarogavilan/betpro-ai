@@ -4,7 +4,7 @@ Protocolo fijado en `protocolo.py` y fusionado (PR #1948) antes de mirar resulta
 
 ## Veredicto
 
-**Ninguna regla aprobada: 0 de 648 variantes (402 con muestra suficiente).** Pasan ENTRENO+ELEGIR 1 (por azar se esperaban unas 10) y esa falla en CIEGO. Quedan **dos pistas serias para papel**, no para dinero.
+**Ninguna regla aprobada: 0 de 762 variantes (429 con muestra suficiente).** Pasan ENTRENO+ELEGIR 1 (por azar se esperaban unas 11) y esa falla en CIEGO. Quedan **dos pistas serias para papel**, no para dinero.
 
 | Bloque | Precio | Partidos | Variantes (evaluables) | Pasan | Aprueban | Azar esperado (pasan / aprueban) |
 |---|---|---|---|---|---|---|
@@ -12,6 +12,7 @@ Protocolo fijado en `protocolo.py` y fusionado (PR #1948) antes de mirar resulta
 | NCAAB mujeres 2019-26 | cuota de casa publicada por ESPN | 12.103 | 124 (88) | 0 | 0 | 2,2 / 0,11 |
 | Polymarket, ganador | operaciones reales previas | 16.565 | 194 (111) | 0 | 0 | 2,8 / 0,14 |
 | Kalshi, ganador | operaciones reales previas | 11.616 | 146 (83) | 0 | 0 | 2,1 / 0,10 |
+| Kalshi, hockey universitario, B.League, LNB, ABA, Serie A y FIBA | operaciones reales previas | 2.302 | 114 (27) | 0 | 0 | 0,7 / 0,03 |
 | Kalshi, totales y hándicap | operaciones reales previas | unos 2.000 | 60 (0) | – | – | falta historia |
 
 La que pasó y falló en CIEGO: NCAAB hombres, hándicap ≥4 puntos lejos del nivel de mercado, ir contra: +2,7 % (n 2.955) | +5,1 % (n 1.905) | **−3,2 % (n 1.868, z −1,46)**.
@@ -69,6 +70,8 @@ NCAAB: Navidad sin estudiantes, parón de exámenes, estreno, último partido en
 3. **Euroliga**, no favorito infravalorado 4,5-4,8 puntos (z 2,2-2,3), justo lo que se come el coste.
 4. Aperturas que más se corrigen: KBL, CBA, BSL turca, Lega italiana, LNB, ACB y NCAAB femenino.
 
+La liga adriática (ABA), la B.League, la LNB y la Serie A en Kalshi tampoco dejan nada tras el coste.
+
 Bien calibradas: KHL, BBL, CBA (salvo el local), NCAAB hombres.
 
 ## Qué no se pudo probar
@@ -78,7 +81,8 @@ Bien calibradas: KHL, BBL, CBA (salvo el local), NCAAB hombres.
 - **Cambio de entrenador**: no hay lista fechada y fiable.
 - **Pista propia extrema por equipo y principio de temporada en Europa**: solo una temporada y media con precio.
 - **Ligas sin precio histórico gratis suficiente**: griega, israelí, polaca, lituana, G League, CHL canadiense. En general no hay precio gratis antes de octubre de 2025 fuera de la NCAAB. No se ha forzado.
-- **Total de la 1.ª parte NCAAB y hockey universitario**: los datos se están descargando de Kalshi y no han entrado en esta entrega.
+- **Total de la 1.ª parte NCAAB**: Kalshi sí lo tiene (unos 1.440 partidos, desde 2026), pero corté la descarga porque los límites de su API la alargaban varias horas. Es lo primero que queda por hacer: workflow `basket-hockey-mundo`, etapa `kops`, series `KXNCAAMB1HTOTAL KXNCAAMB1HSPREAD`.
+- **Pista 2 en hockey universitario**: no sirve para confirmarla. Los dos equipos suelen jugar las mismas noches; solo hubo 6 partidos con uno cansado y otro no.
 
 ## Trampas detectadas y corregidas
 
