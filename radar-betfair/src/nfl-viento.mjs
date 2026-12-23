@@ -14,7 +14,10 @@ import { parecido } from './liquidador.mjs';
 import { stakeValor, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { avisarDobles } from './dobles-viento.mjs';
 
-export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 30 };
+export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 50 };   // 23/12: de 30 a 50 h; la previsión de −2 días rinde igual que la de −1 (+4,7 % n 175 frente a +4,4 % n 154) y la línea aún no ha bajado
+// Opción segura (23/12/2026, 1.328 partidos 2006-26 con viento ≥10): «Menos» con 3 puntos más acierta el 64,4 % (55,3 % la normal) y deja
+// el 58 % de los días en verde (49 %), con algo menos de ganancia. Umbral de rentabilidad 1,55; se pide 1,60. Más puntos (+7, +10) ya no ganan.
+export const SEGURA = { puntos: 3, cuotaMin: 1.60 };
 // Estadios al aire libre (abreviatura de ESPN del equipo local → lat, lon). Cubiertos y de techo móvil: fuera.
 export const ESTADIOS = {
   BUF: [42.774, -78.787], MIA: [25.958, -80.239], NE: [42.091, -71.264], NYJ: [40.814, -74.074], NYG: [40.814, -74.074],
@@ -98,12 +101,13 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
     `🟢 <b>Bet365</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>.\n` +
     lineaSmarkets(p.smarkets) + '\n' +
+    `🛡️ <b>¿Prefieres acertar más?</b> En vez de la normal: <b>Menos de ${String(p.total + SEGURA.puntos).replace('.', ',')}</b> (Bet365 → Totales alternativos) a cuota ≥ <b>${SEGURA.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(SEGURA.cuotaMin)}), mismo importe. Acierta unas 64 de cada 100, frente a 55 la normal, pero gana algo menos. <b>Una u otra, no las dos.</b>\n\n` +
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
     `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
-    `🔎 Prueba a ciegas 2021-26: 60 % de acierto, +13 % a cuota 1,87.`;
+    `🔎 En 1.328 partidos con viento desde 2006 acertó el 55 %. Ganancia esperada: unos 4 € por cada 100 €.`;
 }
 export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
-  const evs = []; for (const d of [ahora, ahora + 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
+  const evs = []; for (const d of [ahora, ahora + 86400e3, ahora + 2 * 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
   const vistos = new Set(), out = [];
   for (const c of candidatos(evs, ahora)) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);

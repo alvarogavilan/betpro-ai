@@ -41,3 +41,11 @@ test('viento NFL: precio del Menos en Smarkets para la línea del aviso y las m�
   assert.match(t, /🟡 <b>Betfair Exchange<\/b>.*≥ 1,92/); assert.match(t, /🟢 <b>Bet365<\/b>/); assert.match(t, /🟣 <b>Smarkets ahora/); assert.match(t, /MAÑANA/);
   assert.deepEqual(await smarketsMenos({ visitante: 'A', local: 'B', total: 40, inicio: '2026-12-27T18:00:00Z' }, async () => { throw new Error('red'); }), []);
 });
+
+test('viento NFL: avisa hasta 50 h antes y ofrece la opción segura con 3 puntos más', async () => {
+  const { textoPick, SEGURA, REGLA } = await import('../src/nfl-viento.mjs');
+  const t0 = Date.parse('2026-12-25T17:00:00Z'), e = (h) => [ev('9', 'BUF', new Date(t0 + h * 3600e3).toISOString())];
+  assert.equal(REGLA.horas, 50); assert.equal(candidatos(e(49), t0).length, 1); assert.equal(candidatos(e(51), t0).length, 0);
+  const t = textoPick({ total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 100 }, 1, t0);
+  assert.equal(SEGURA.puntos, 3); assert.match(t, /Menos de 42,5<\/b>.*≥ <b>1,60/); assert.match(t, /no las dos/);
+});
