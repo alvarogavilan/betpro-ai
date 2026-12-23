@@ -1,0 +1,3 @@
+KXTTSTARMATCH 2636 mercados 63968 operaciones
+KXTTELITEMATCH 22086 mercados 450729 operaciones
+kalshi_ops 51.6 min
