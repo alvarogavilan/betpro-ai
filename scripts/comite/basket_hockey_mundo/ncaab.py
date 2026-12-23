@@ -109,4 +109,4 @@ for u in (2, 3, 4):
     x = nm >= 5; probar('A10 Línea frente al nivel del propio mercado', f'hándicap ≥{u} pts más a favor de uno → seguir', np.where(eS >= u, P['local'], np.where(eS <= -u, P['visita'], np.nan)), L & x, fase); probar('A10 Línea frente al nivel del propio mercado', f'hándicap ≥{u} pts → contra', np.where(eS >= u, P['visita'], np.where(eS <= -u, P['local'], np.nan)), L & x, fase)
     S('A10 Línea frente al nivel del propio mercado', f'total ≥{u + 1} por encima', x & (eT >= u + 1), 'mas menos'); S('A10 Línea frente al nivel del propio mercado', f'total ≥{u + 1} por debajo', x & (eT <= -u - 1), 'mas menos')
 meses = len({(d.year, d.month) for d, k in zip(fe, fase) if k == 2 and d.month in (11, 12, 1, 2, 3)})
-informe('NCAAB masculino, línea de casa', meses)
+informe(sys.argv[2] if len(sys.argv) > 2 else 'NCAAB masculino, línea de casa', meses)
