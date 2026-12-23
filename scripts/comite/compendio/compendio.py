@@ -4,6 +4,7 @@
  2) Solo se juega si aprueba SU examen en papel (ROI > 0 y z > 1,65, n previsto) y desde la fecha del examen. Se simula: ventaja verdadera → examen → meses jugados.
  3) Importe: 1/4 de Kelly sobre la ventaja encogida tras el examen, tope 100 €. Viento NFL: importe fijo (100 €; 50 € con saldo de 1.000).
  4) Pago anticipado: de combinada.py (±vaivén mensual incluido), × 0,83 por contar solo 1.ª y 2.ª división; prob. de que se confirme en papel 75 % (SUPUESTO mío, no medido); sin cubrir desde feb., cubierto desde abr.
+ 5) Las 15 ligas de fuera (combinada_mundo.txt, ligas_mundo_oferta.txt) suman aparte, desde abril; solo si se confirma Europa y, además, 80 % (SUPUESTO) de que Bet365 España ofrezca ahí el pago anticipado; × 0,83.
  No suma: Más de 2,5 en la 1.ª parte (−6,6 % a precios reales), modelo único general, tenis, NBA, esports, tenis de mesa… (sin ventaja).
  Uso: python3 compendio.py [desviación previa, 0.05]"""
 import sys,json,os,numpy as np
@@ -21,12 +22,14 @@ C=[
 ('MLB: local con jet lag → visitante','antes',.101,2.14,.101,2.1,{m:5 for m in(4,5,6,7,8,9)},30,13,'octubre de 2027')]
 NFL={1:(18,190),9:(55,375),10:(59,300),11:(59,300),12:(58,300)}   # €/mes y desviación con 100 € (los de la app)
 PA={1000:(34,19,206),3000:(64,64,475),5000:(79,106,691),10000:(92,206,1234)}; EST=meses({1:1.13,2:1.21,3:1.05,4:1.54,5:1.05,6:.05,7:.07,8:1.11,9:1.22,10:1.5,11:1.01,12:1.06}); COB,CONF=.83,.75
+MUN={1000:(8,46),3000:(31,153),5000:(52,254),10000:(104,482)}; EM=meses({1:42,2:82,3:112,4:60,5:82,6:5,7:91,8:221,9:155,10:222,11:155,12:39}); EM=EM/EM.mean(); CM=.8
 def simula(K,dibuja=False):
     nfl=.5 if K==1000 else 1; T={}; tot=np.zeros((S,12)); cierto=np.zeros((S,12)); info=[]
     a=np.zeros((S,12))
     for m,(e,s) in NFL.items(): a[:,m-1]=r.normal(e*nfl,s*nfl,S)
     T['NFL viento → Menos']=a; cierto+=a; tot+=a
     c,s,v=PA[K]; ok=r.random(S)<CONF; mc=np.array([0]*3+[1]*9)*EST*c*COB; ms=np.array([0]+[1]*11)*EST*s*COB; mu=mc+ms; sd=v*np.sqrt(COB)*np.sqrt(np.clip(mu/(c+s)/COB,0,None)); a=ok[:,None]*r.normal(mu,np.maximum(sd,1e-9),(S,12)); T['Pago anticipado (2 goles) en fútbol']=a; tot+=a; info.append(('Pago anticipado (2 goles) en fútbol','antes',None,CONF,mu.sum(),'01/02 y 06/04/2027'))
+    s,v=MUN[K]; o2=ok&(r.random(S)<CM); mu=np.array([0]*3+[1]*9)*EM*s*COB; a=o2[:,None]*r.normal(mu,np.maximum(v*np.sqrt(COB)*np.sqrt(mu/s/COB),1e-9),(S,12)); T['Pago anticipado en 15 ligas de fuera']=a; tot+=a
     for nom,mom,roi,z,bruto,o,nm,ne,d,ex in C:
         nm=meses(nm); se=bruto/z; w=TAU**2/(TAU**2+se**2); post=MU+w*(roi-MU); ps=TAU*np.sqrt(1-w); sd1=np.sqrt(o-1); e=r.normal(post,ps,S); x=r.normal(e,sd1/np.sqrt(ne)); ap=(x>0)&(x/(sd1/np.sqrt(ne))>1.65)
         w2=ps**2/(ps**2+sd1**2/ne); p2=post+w2*(x-post); st=np.where(ap,np.clip(.25*K*p2/(o-1),0,100),0); q=nm*(np.arange(1,13)>=d)
@@ -44,5 +47,5 @@ for K in(1000,3000,5000,10000):
         print('\n  PISTAS (saldo 5.000 €)'); 
         for i in info[1:]: print(f'    {i[0][:72]:72} {i[1]:8} ventaja probable {100*i[2]:+.1f}% · aprueba {100*i[3]:.0f}% · si aprueba {i[4]:+.0f} €/mes de media en un año entero ({i[7]:.0f} € por apuesta, {i[8]:.0f}/mes) · examen {i[5]}')
         out['pistas']=[dict(n=i[0],mom=i[1],ventaja=round(100*i[2],1),aprueba=round(100*i[3]),si=round(i[4]),examen=i[5]) for i in info[1:]]
-        full=ci.mean(0).sum()/12+sum(PA[K][:2])*COB*EST.sum()/12+sum(i[4] for i in info[1:]); print(f'  SI TODO APROBARA, año entero: {full:+.0f} €/mes'); out['techo5000']=round(full)
+        full=ci.mean(0).sum()/12+sum(PA[K][:2])*COB*EST.sum()/12+MUN[K][0]*COB+sum(i[4] for i in info[1:]); print(f'  SI TODO APROBARA, año entero: {full:+.0f} €/mes'); out['techo5000']=round(full)
 json.dump(out,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'salida_{int(TAU*100)}.json'),'w'),ensure_ascii=False)

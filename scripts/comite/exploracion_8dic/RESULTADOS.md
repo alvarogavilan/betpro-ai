@@ -1164,3 +1164,12 @@ Tendencia a la baja: del 3,8-4,3 % en 2013-2020 al 2,2-2,7 % en 2024-2026. El 40
 
 Combinada: unas 270 apuestas al mes, 46-54 % de meses verdes, peor racha de −970 € con 3.000 € y −1.508 € con 5.000 €. Riesgo de límites en Bet365 mayor que cubriendo: son muchas apuestas a buen precio.
 Papel: 3.ª regla (`cand3`) desde hoy, sin avisos. Examen fijado: n ≥ 150, EV al cierre ≥ +1 % con z > 1,65 agrupada por día, y sin alarma en la ganancia real.
+
+## Pago anticipado sin cubrir en 15 ligas de fuera (23/12/2026, pago_anticipado/{ligas_mundo,ligas_mundo_oferta}.py)
+Argentina, Austria, Brasil, China, Dinamarca, EE. UU., Finlandia, Irlanda, Japón, México, Noruega, Polonia, Rumanía, Suecia y Suiza. Misma regla congelada, solo cuota de cierre, desde ago-2025. La promo sale del 1X2 (no hay cuota de goles), con un modelo entrenado solo en Europa.
+- Oferta: listón fijado antes de ver los goles (real/previsto ≥ 0,85 y cota baja ≥ 0,75). Con 44.802 partidos desde 2012: 1,66 % real y 1,72 % previsto, **0,97 (cota baja 0,93): se mantiene**.
+- Por liga hay diferencias: salta más en EE. UU. (2,35 frente a 1,93) y China; menos en Brasil (1,15 frente a 1,53), Argentina e Irlanda. No se quitan ligas a posteriori. Finlandia y Polonia no están en ESPN: sin comprobar.
+- Elegidas: 1.749 (108 al mes), EV al cierre +4,0 %. Con goles conocidos (1.499): real +2,3 % (z 0,48), compatible con lo esperado pero sin demostrar.
+- Cartera combinada, €/mes esperados con y sin ellas (`salida/combinada_mundo.txt`): 1.000 € 52→60, 3.000 € 128→158, 5.000 € 183→235, 10.000 € 294→398.
+Límites: el EV de estas ligas se mide con la misma cuota de Betfair que las elige, así que no es una comprobación independiente. Falta saber si Bet365 España ofrece ahí la promo.
+Papel: `cand4`, examen el 06/04/2027 con el mismo criterio que la 3.ª regla.

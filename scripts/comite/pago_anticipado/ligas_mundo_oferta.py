@@ -17,7 +17,7 @@ T=pd.concat(T,ignore_index=True); T['Date']=pd.to_datetime(T.Date,dayfirst=True)
 M,_=f.cruzar(T,E); M=M[M.marcador_ok&M.completo].reset_index(drop=True); u=[f.dos_arriba(x) for x in M.seq]; M['uH']=[a for a,_ in u]; M['uA']=[b for _,b in u]; print(f'partidos {len(T)} · casados con todos los goles {len(M)} ({100*len(M)/len(T):.0f}%)')
 V=[]
 for l,o,r in(('H','A','H'),('A','H','A')):
-    g=M[['AvgC'+l,'AvgCD','AvgC'+o]].astype(float).values.T; ok=np.isfinite(g).all(0)&(g.min(0)>1.01); q=1/g[:,ok]; q=q/q.sum(0); pm=m.predict_proba((rasgos(rap(q[0],q[2]),q[0],np.full(ok.sum(),l=='H'))-mu)/sd)[:,1]
+    g=M[['AvgC'+l,'AvgCD','AvgC'+o]].apply(pd.to_numeric,errors='coerce').values.T; ok=np.isfinite(g).all(0)&(g.min(0)>1.01); q=1/g[:,ok]; q=q/q.sum(0); pm=m.predict_proba((rasgos(rap(q[0],q[2]),q[0],np.full(ok.sum(),l=='H'))-mu)/sd)[:,1]
     V.append(pd.DataFrame(dict(Div=M.Div[ok],fecha=M.Date[ok],idx=M.idx[ok],pm=pm,y=(M['u'+l][ok]&(M.Res[ok]!=r)).astype(int))))
 V=pd.concat(V); ra=V.y.mean()/V.pm.mean(); se=np.sqrt(V.y.mean()/len(V))/V.pm.mean(); print(f'A) todos: previsto {100*V.pm.mean():.2f}% real {100*V.y.mean():.2f}% · real/previsto {ra:.2f} (cota baja {ra-1.65*se:.2f}) → {"SE MANTIENE" if ra>=.85 and ra-1.65*se>=.75 else "NO se mantiene"}')
 print(V.groupby(pd.cut(V.fecha.dt.year,[2011,2016,2020,2024,2026])).agg(n=('y','size'),previsto=('pm','mean'),real=('y','mean')).mul([1,100,100]).round(2).T.to_string()); print(V.groupby('Div').agg(n=('y','size'),previsto=('pm','mean'),real=('y','mean')).mul([1,100,100]).round(2).T.to_string())
