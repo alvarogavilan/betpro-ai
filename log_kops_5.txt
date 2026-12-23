@@ -1,0 +1,10 @@
+KXNCAAHGAME 1028 mercados 42648 operaciones  4 min
+KXNCAAHOCKEYGAME 1244 mercados 17576 operaciones  9 min
+KXFIBAGAME 536 mercados 47902 operaciones  12 min
+KXJBLEAGUEGAME 1190 mercados 105427 operaciones  17 min
+KXBLEAGUEONEGAME 250 mercados 3767 operaciones  18 min
+KXLNBELITEGAME 504 mercados 26379 operaciones  20 min
+KXLNBELITE2GAME 320 mercados 1199 operaciones  21 min
+KXABAGAME 454 mercados 19032 operaciones  23 min
+KXBBSERIEAGAME 406 mercados 8976 operaciones  25 min
+KXBBSERIEA2GAME 320 mercados 1100 operaciones  26 min
