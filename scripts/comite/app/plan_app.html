@@ -205,6 +205,17 @@ Cuota mínima 1,87 · Importe 100 €
     <h1>Cuotas: cuándo sí y cuándo no</h1>
     <p class="lead">La cuota mínima es el precio por debajo del cual la apuesta pierde su ventaja. Si Bet365 paga eso o más, apuestas; si paga menos, no.</p>
   </section>
+  <section class="box" id="pa-box">
+    <h2>Pago anticipado: ¿compensa? <span class="tag w">En pruebas</span></h2>
+    <p class="small">Partido de fútbol con la señal «Pago anticipado» en Bet365, antes de que empiece. A favor del equipo en Bet365 y en contra del mismo equipo en Betfair Exchange.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.7rem">
+      <label class="f">Cuota en Bet365<input id="pa-b" inputmode="decimal" placeholder="2,50"></label>
+      <label class="f">Cuota «En contra» en Betfair<input id="pa-l" inputmode="decimal" placeholder="2,52"></label>
+      <label class="f">Importe en Bet365 (€)<input id="pa-i" inputmode="decimal" value="50"></label>
+      <label class="f">Comisión de Betfair (%)<input id="pa-c" inputmode="decimal" value="5"></label>
+    </div>
+    <div id="pa-r" aria-live="polite" style="margin-top:.8rem"><p class="small">Escribe las dos cuotas y te digo si compensa.</p></div>
+  </section>
   <section class="box">
     <h2>Comprobar una cuota</h2>
     <div class="form">
@@ -942,6 +953,25 @@ Cuota mínima 1,87 · Importe 100 €
     c.checked = store.get('plan-' + c.id) !== '0';
     c.addEventListener('change', function(){ store.set('plan-' + c.id, c.checked ? '1' : '0'); });
   });
+  // Pago anticipado: a favor en Bet365 y en contra en Betfair. PA_P = veces que un equipo va 2 arriba y no gana, por cuota
+  // (250.922 apuestas 2005-may 2024, scripts/comite/pago_anticipado/comision_betfair.py)
+  var PA_P = [[1.2, .0091], [1.35, .0095], [1.5, .0163], [1.75, .0148], [2, .0156], [2.5, .0170], [3, .0174], [4, .0171], [6, .0181], [10, .0153], [1e9, .0117]];
+  function pagoAnticipado(){
+    var b = num($('pa-b').value), l = num($('pa-l').value), i = num($('pa-i').value), c = num($('pa-c').value) / 100, r = $('pa-r');
+    r.textContent = '';
+    if (!(b > 1 && l > 1 && i > 0 && c >= 0 && c < .2)){ r.appendChild(el('p', 'small', 'Escribe las dos cuotas y te digo si compensa.')); return; }
+    var ls = b / (l - c), ql = ls * (1 - c) - 1, p = PA_P.filter(function(x){ return b <= x[0]; })[0][1], ev = ql + p * b;
+    var d2 = function(x){ return x.toFixed(2).replace('.', ',') + ' €'; };
+    var raro = ql > .01, ok = !raro && ev >= .01, justo = !raro && !ok && ev >= 0;
+    var h = el('p'); h.appendChild(el('b', null, raro ? '⚠️ Demasiado bueno: comprueba que es el mismo equipo, partido y mercado' : ok ? '✅ Compensa' : justo ? '🟡 Muy justo: mejor déjalo' : '⛔ No compensa')); r.appendChild(h);
+    var u = el('ul');
+    ['En Betfair, en contra: ' + d2(ls * i) + ' a cuota ' + c2(l) + '. Necesitas ' + d2(ls * (l - 1) * i) + ' de saldo allí.',
+     (ql < 0 ? 'Lo normal: pierdes ' + d2(-ql * i) : 'Lo normal: ganas ' + d2(ql * i)) + ', gane quien gane.',
+     'Si tu equipo va 2 goles arriba y no gana (unas ' + (100 * p).toFixed(1).replace('.', ',') + ' de cada 100 veces): ganas ' + d2((ql + b) * i) + '.',
+     'De media por apuesta: ' + (ev >= 0 ? '+' : '−') + d2(Math.abs(ev * i)) + '.'].forEach(function(t){ u.appendChild(el('li', null, t)); });
+    r.appendChild(u);
+  }
+  ['pa-b', 'pa-l', 'pa-i', 'pa-c'].forEach(function(id){ $(id).addEventListener('input', pagoAnticipado); });
 })();
 </script>
 
