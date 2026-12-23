@@ -1139,3 +1139,28 @@ Dinero: cada apuesta de 100 € retiene unos 485 €. Esperado con saldo total d
 Más ganancia donde Bet365 es la que más paga (+8,1 %) que donde no (+2,5 %, z 1,65): parte puede venir de cuotas atrasadas que ya no estén.
 Apostar a los dos equipos en Bet365 y al empate: 103 apuestas, +4,2 % (z 1,52). No aprueba.
 El registro en papel mira ahora hasta 100 h antes y hace foto cuando football-data cambia sus cuotas; solo cuenta para la 2.ª regla.
+
+## Pago anticipado SIN cubrir (23/12/2026, pago_anticipado/{sin_cubrir,sin_cubrir_dudas,sin_cubrir_extra,combinada,examen_sin_cubrir}.py)
+Si la cuota de Bet365 ya es casi la justa, la oferta la hace ganadora sin pagar comisión ni horquilla ni retener saldo en Betfair. EV = cuota·(justa + promo) − 1 ≥ 1 %, cuota ≤ 12 (elegida entre 15 variantes).
+
+| Periodo | n | EV al coger | EV con la justa del cierre | real | z real |
+|---|---|---|---|---|---|
+| Entreno 2012-19 | 33.991 | +4,3 % | +3,95 % | +4,15 % | 4,68 |
+| Elegir 2019-24 | 18.752 | +4,3 % | +3,45 % | +3,31 % | 2,65 |
+| Examen jul-2024 a hoy, dato limpio | 5.259 | +3,7 % | +2,44 % (z 16,9) | +3,72 % | 1,55 |
+
+**El examen, tal como se escribió, NO aprobó**: +1,1 % (z 0,51), con precios de Betfair sin dinero detrás (EV medio de +22 %). La limpieza (1/cuota suma 0,995-1,03) se fijó después y sin mirar ganancias, pero es una segunda mirada. La ganancia real sigue sin llegar a z 1,65.
+A favor: el EV al cierre es positivo los 15 años; la oferta saltó 2,40 % (previsto 2,11 %). El z del EV al cierre supone que la promo está bien estimada y no agrupa por día.
+Tendencia a la baja: del 3,8-4,3 % en 2013-2020 al 2,2-2,7 % en 2024-2026. El 40 % de las tempranas sigue cumpliendo al cierre.
+
+**Con el mismo saldo** (jul-2024 a hoy, comisión 5 %, €/mes esperados; entre paréntesis, lo que habría dado):
+
+| Saldo | Solo cubrir | Solo sin cubrir (1/4 Kelly) | Combinada | Combinada, máx. 5 sin cubrir al día |
+|---|---|---|---|---|
+| 1.000 € | 47 (77) | 40 (44) | 52 (91) | 48 (68) |
+| 3.000 € | 88 (216) | 125 (130) | 128 (184) | 107 (130) |
+| 5.000 € | 107 (243) | 204 (203) | 184 (263) | 146 (170) |
+| 10.000 € | 123 (239) | 377 (355) | 298 (420) | 205 (213) |
+
+Combinada: unas 270 apuestas al mes, 46-54 % de meses verdes, peor racha de −970 € con 3.000 € y −1.508 € con 5.000 €. Riesgo de límites en Bet365 mayor que cubriendo: son muchas apuestas a buen precio.
+Papel: 3.ª regla (`cand3`) desde hoy, sin avisos. Examen fijado: n ≥ 150, EV al cierre ≥ +1 % con z > 1,65 agrupada por día, y sin alarma en la ganancia real.

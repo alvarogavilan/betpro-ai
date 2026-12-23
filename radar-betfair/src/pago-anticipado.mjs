@@ -51,6 +51,22 @@ export function valorPartido(fx, lado, lay, edad = null) {
   const ev = r4(m.ql + p * b);
   return { p_promo: r4(p), ql5: m.ql, ev5: ev, candidato2: ev >= REGLA2.ev && m.ql <= REGLA2.qlMax && edad != null && edad < REGLA2.edad };
 }
+/** 3.ª regla, SIN cubrir (congelada el 23/12/2026; scripts/comite/pago_anticipado/sin_cubrir.py): la cuota de Bet365 ya es casi la justa y la oferta la hace ganadora.
+ *  Justa = 1X2 de Betfair de la misma descarga, sin margen (método de potencia), solo si 1/cuota suma entre 0,995 y 1,03. EV = cuota·(justa + promo) − 1 ≥ 1 %, cuota ≤ 12, cuotas de < 24 h.
+ *  Se apunta en `cand3`. Vara del examen: EV con la justa del cierre (BFEC* de football-data). Sin avisos. */
+export const REGLA3 = { ev: 0.01, cuotaMax: 12, suma: [0.995, 1.03], edad: 24 };
+export function justaPotencia(cuotas) {
+  const q = cuotas.map((c) => 1 / c), s = q.reduce((a, b) => a + b, 0);
+  if (!cuotas.every((c) => c > 1) || s < REGLA3.suma[0] || s > REGLA3.suma[1]) return null;
+  let lo = 0.5, hi = 2; for (let i = 0; i < 45; i++) { const m = (lo + hi) / 2; if (q.reduce((a, b) => a + b ** m, 0) > 1) lo = m; else hi = m; }
+  return q[0] ** ((lo + hi) / 2);
+}
+export function valorSolo(fx, lado, promo, edad = null) {
+  const o = lado === 'H' ? 'A' : 'H', b = num(fx[`B365${lado}`]), j = justaPotencia([`BFE${lado}`, 'BFED', `BFE${o}`].map((k) => num(fx[k]) || 0));
+  if (!(b > 1) || j == null || !(promo > 0)) return {};
+  const ev = r4(b * (j + promo) - 1);
+  return { justa: r4(j), ev3: ev, cuota_min3: Math.ceil(100 * (1 + REGLA3.ev) / (j + promo)) / 100, candidato3: ev >= REGLA3.ev && b <= REGLA3.cuotaMax && edad != null && edad < REGLA3.edad };
+}
 /** Ligas de football-data en las que Bet365 suele ofrecer «2 goles de ventaja» (comprobar en bet365.es). */
 export const LIGAS = { E0: 'Premier League', E1: 'Championship', E2: 'League One', E3: 'League Two', SC0: 'Premiership (Escocia)',
   D1: 'Bundesliga', D2: '2. Bundesliga', I1: 'Serie A', I2: 'Serie B', SP1: 'LaLiga', SP2: 'LaLiga 2', F1: 'Ligue 1', F2: 'Ligue 2',
@@ -97,8 +113,9 @@ export function filasFoto(fixtures, eventos, { ahora = Date.now(), horas = 36, h
       const x = ev?.sm?.[lado];
       const lay = x?.lay > 0 ? r2(1 / x.lay) : null, back_sm = x?.back > 0 ? r2(1 / x.back) : null;
       const m = lay ? matched(b365, lay) : null;
+      const v2 = valorPartido(fx, lado, lay, edad);
       out.push({ ...base, lado, equipo: lado === 'H' ? fx.HomeTeam : fx.AwayTeam, b365, max: num(fx[`Max${lado}`]), avg: num(fx[`Avg${lado}`]),
-        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL && ti - ahora <= horas1 * 3600e3, ...valorPartido(fx, lado, lay, edad) });
+        bfe_fd: num(fx[`BFE${lado}`]), lay, vl: x?.vl ?? null, back_sm, ...(m || {}), candidato: !!m && m.ql >= UMBRAL_QL && ti - ahora <= horas1 * 3600e3, ...v2, ...valorSolo(fx, lado, v2.p_promo, edad) });
     }
   }
   return out;
@@ -113,6 +130,7 @@ export function anotarFoto(partidos, filas) {
     p.fotos = (p.fotos || 0) + (f.lado === 'H' ? 1 : 0);
     if (f.candidato && !p.cand[f.lado]) { p.cand[f.lado] = f; nuevos++; }
     if (f.candidato2 && !p.cand2?.[f.lado]) (p.cand2 ||= {})[f.lado] = f;
+    if (f.candidato3 && !p.cand3?.[f.lado]) (p.cand3 ||= {})[f.lado] = f;
   }
   return nuevos;
 }
@@ -194,7 +212,7 @@ export async function resultadoEspn(p, { fetchFn = globalThis.fetch, ahora = Dat
   return { estado: completo ? 'final' : 'nulo', ...(completo ? {} : { motivo: 'goles incompletos en ESPN' }), marcador, goles: goles.map((g) => [g.min, g.lado]),
     dos_arriba: dosArriba(goles), espn: ev.id, nombres_espn: [h.team?.displayName, a.team?.displayName], fuente };
 }
-const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A);
+const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A || p.cand3?.H || p.cand3?.A);
 async function liquidar(dir, { fetchFn = globalThis.fetch, ahora = Date.now(), log = console.log } = {}) {
   const partidos = cargar(path.join(dir, 'partidos.json'), {}), res = cargar(path.join(dir, 'resultados.json'), {});
   // solo hace falta el resultado de los partidos con algún candidato (y de paso se limpia el resto)
@@ -213,7 +231,7 @@ export function evaluar(partidos, res, { minimo = N_INFORME, campo = 'cand', com
   for (const [k, p] of Object.entries(partidos)) for (const lado of ['H', 'A']) {
     const c = p[campo]?.[lado], r = res[k]; if (!c || r?.estado !== 'final') continue;
     const gana = lado === 'H' ? r.marcador[0] > r.marcador[1] : r.marcador[1] > r.marcador[0], dos = r.dos_arriba[lado] != null;
-    xs.push({ ql: campo === 'cand2' ? c.ql5 : c.ql, gana, dos, ...pnl(c, { gana, dos_arriba: dos }, comision) });
+    xs.push({ ql: campo === 'cand2' ? c.ql5 : campo === 'cand3' ? c.ev3 : c.ql, gana, dos, ...(campo === 'cand3' ? { matched: 0, back: gana || dos ? r4(c.b365 - 1) : -1 } : pnl(c, { gana, dos_arriba: dos }, comision)) });
   }
   const pendientes = Object.entries(partidos).reduce((s, [k, p]) => s + (res[k] ? 0 : (p[campo]?.H ? 1 : 0) + (p[campo]?.A ? 1 : 0)), 0);
   const n = xs.length; if (n < minimo) return { n, pendientes, minimo };
@@ -261,7 +279,7 @@ async function foto(dir, { guardar = true, extra = false, vista = null, ahora = 
     interesa: (e) => { const [a, b] = String(e.name).split(/\s+vs\.?\s+/i); return fx.some((f) => encaja(f.HomeTeam, a) >= 0.5 && encaja(f.AwayTeam, b) >= 0.5); } }) : [];
   const filas = filasFoto(fixtures, evs, { ahora, horas: HORAS2, horas1: extra ? 0 : 36, fdModificado: modificado });
   const conLay = filas.filter((f) => f.lay).length, cands = filas.filter((f) => f.candidato);
-  log(`foto: ${filas.length / 2 | 0} partidos · ${filas.length} lados · con lay ${conLay} · candidatos (QL ≥ ${100 * UMBRAL_QL} %) ${cands.length} · 2.ª regla ${filas.filter((f) => f.candidato2).length}`);
+  log(`foto: ${filas.length / 2 | 0} partidos · ${filas.length} lados · con lay ${conLay} · candidatos (QL ≥ ${100 * UMBRAL_QL} %) ${cands.length} · 2.ª regla ${filas.filter((f) => f.candidato2).length} · 3.ª ${filas.filter((f) => f.candidato3).length}`);
   for (const f of filas.filter((x) => !x.sm_evento && x.lado === 'H')) log(`  sin Smarkets (${f.sin_smarkets}): ${f.div} ${f.local} – ${f.visitante}`);
   for (const f of [...filas].sort((a, b) => (b.ql ?? -9) - (a.ql ?? -9)).slice(0, 12))
     log(`  ${f.candidato ? '✔' : ' '} ${f.div.padEnd(3)} ${f.fecha} ${f.hora_uk} ${`${f.local} – ${f.visitante}`.slice(0, 38).padEnd(38)} ${f.lado} B365 ${f.b365} · lay ${f.lay ?? '—'} (${f.vl ?? '—'} €) · QL ${f.ql != null ? (100 * f.ql).toFixed(2) + ' %' : '—'}`);

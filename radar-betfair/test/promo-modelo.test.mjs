@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { promoModelo } from '../src/promo-modelo.mjs';
-import { filasFoto, valorPartido, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
+import { filasFoto, valorPartido, valorSolo, justaPotencia, anotarFoto, evaluar, REGLA2 } from '../src/pago-anticipado.mjs';
 const lee = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 
 test('da lo mismo que el estudio en Python (60 partidos)', () => {
@@ -34,4 +34,14 @@ test('la foto larga solo cuenta para la 2.ª regla', () => {
   const o = { ahora: Date.parse('2026-12-09T15:00:00Z'), fdModificado: '2026-12-09T12:00:00Z', horas: 100 };
   assert.equal(filasFoto(fx, ev, o)[0].candidato, true); const f = filasFoto(fx, ev, { ...o, horas1: 36 })[0];
   assert.equal(f.candidato, false); assert.equal(f.candidato2, true); assert.equal(filasFoto(fx, ev, { ...o, horas: 36 }).length, 0);
+});
+
+test('3.ª regla, sin cubrir: justa, cuota mínima, dato malo y liquidación', () => {
+  const j = justaPotencia([2.5, 3.5, 3.1]); assert.ok(j > 0.38 && j < 0.4); assert.equal(justaPotencia([2.5, 3.5, 2]), null); assert.equal(justaPotencia([2.5, 3.5, 0]), null);
+  const fx = { B365H: '2.6', BFEH: '2.5', BFED: '3.5', BFEA: '3.1' }, a = valorSolo(fx, 'H', 0.02, 5);
+  assert.equal(a.candidato3, true); assert.ok(Math.abs(a.ev3 - (2.6 * (j + 0.02) - 1)) < 1e-3); assert.ok(a.cuota_min3 <= 2.6 && a.cuota_min3 > 2.4);
+  assert.equal(valorSolo(fx, 'H', 0.02, 30).candidato3, false); assert.equal(valorSolo({ ...fx, B365H: '2.4' }, 'H', 0.02, 5).candidato3, false); assert.deepEqual(valorSolo({ B365H: '2.6' }, 'H', 0.02, 5), {});
+  const P = {}; anotarFoto(P, [{ div: 'E0', fecha: '2027-01-02', local: 'A', visitante: 'B', inicio: '2027-01-02T15:00:00Z', lado: 'H', b365: 2.6, lay: null, ...a }]); const k = Object.keys(P)[0]; assert.ok(P[k].cand3.H);
+  const R = { [k]: { estado: 'final', marcador: [2, 2], dos_arriba: { H: "30'", A: null } } }, e = evaluar({ ...P, x: P[k] }, { ...R, x: { ...R[k], dos_arriba: { H: null, A: null } } }, { minimo: 2, campo: 'cand3' });
+  assert.equal(e.n, 2); assert.equal(e.roi_back, 0.3);
 });
