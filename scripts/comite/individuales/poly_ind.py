@@ -65,3 +65,17 @@ lad('U6 Apex', '≥8 cm más alto', lambda x, k: x['apex'] and None not in x['al
 lad('U8 edad', '≥5 años más joven', lambda x, k: ed(x) and x['edad'][1 - k] - x['edad'][k] >= 5); lad('U8 inactividad', '≥365 d y el rival no', lambda x, k: (paro(x)[k] or 0) >= 365)
 for a, z in ((.05, .2), (.2, .35), (.35, .5), (.5, .65), (.65, .8), (.8, .95)): E.anadir('D1 precio', f'{a}-{z}', [(r['f'], r['g'], r['c'][j], r['v'][j]) for r in L for j in (0, 1) if r['c'][j] and a <= r['p'][j] < z])
 E.cerrar(True, sys.argv[3] + '_poml.json')
+# dardos y boxeo: ganador por tramo de precio, orden del cartel y partidos del mismo día
+print('\nsin ninguna operación en la ventana', collections.Counter(S[c]['d'] for c, r in OPS.items() if not r['t']), 'de', collections.Counter(m['d'] for m in S.values()))
+for ds, nom in (({'darts', 'dardos', 'modus'}, 'Dardos'), ({'boxing', 'boxeo'}, 'Boxeo')):
+    L = [r for r in R if r['m']['d'] in ds and r['m']['mt'] in (None, 'moneyline') and not {norm(str(z)) for z in r['m']['lados']} & {'yes', 'no', 'over', 'under'}]
+    print(nom, 'mercados de ganador con precio', len(L))
+    if len(L) < 40: continue
+    c = cortes([r['f'] for r in L]); print('cortes', c); E = Estudio(nom + ' ganador (Polymarket)', c); J = collections.defaultdict(list)
+    for r in sorted(L, key=lambda r: r['m']['gi']):
+        n = [norm(str(z)) for z in r['m']['lados']]; r['hoy'] = [sum(r['m']['gi'] - 14 * 3600 < t < r['m']['gi'] for t in J[k]) for k in n]
+        for k in n: J[k].append(r['m']['gi'])
+    for a, z in ((.05, .25), (.25, .4), (.4, .5), (.5, .6), (.6, .75), (.75, .95)): E.anadir('S0 precio', f'{a}-{z}', [(r['f'], r['g'], r['c'][j], r['v'][j]) for r in L for j in (0, 1) if r['c'][j] and a <= r['p'][j] < z])
+    for j, n in ((0, 'primero'), (1, 'segundo')): E.anadir('S3 orden del cartel', n, [(r['f'], r['g'], r['c'][j], r['v'][j]) for r in L if r['c'][j]])
+    for i, n in ((0, 'a favor'), (1, 'en contra')): E.anadir('S2 mismo día', 'más partidos hoy que el rival → ' + n, [(r['f'], r['g'], r['c'][j], r['v'][j]) for r in L for s in (0, 1) if r['hoy'][s] > r['hoy'][1 - s] for j in [s if i == 0 else 1 - s] if r['c'][j]])
+    E.cerrar(True, f'{sys.argv[3]}_{nom}.json')

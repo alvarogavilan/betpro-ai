@@ -6,9 +6,6 @@ on:
       etapa:
         description: 'sondeo | kalshi | poly | espn'
         default: sondeo
-  push:
-    branches: [claude/individuales]
-    paths: [scripts/comite/individuales/orden.txt]
 permissions:
   contents: write
 jobs:
