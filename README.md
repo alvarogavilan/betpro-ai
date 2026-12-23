@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 20:54 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 21:17 UTC.
 
 ## Balance
 
@@ -17,7 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-23 | directo | Tondela – Benfica B | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,50 | 0 € | ⏳  |  |
+| 2026-12-23 | directo | Tondela – Benfica B | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,50 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-23 | directo_lab | FAR Rabat – US Amal Tiznit | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Ayr United – Greenock Morton | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Ross County – Montrose | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
