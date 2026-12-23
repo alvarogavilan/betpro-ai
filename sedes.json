@@ -4119,7 +4119,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -4317,7 +4317,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -6175,5 +6175,155 @@
   "lon": 129.0605,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Portmore United FC|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 17.971,
+  "lon": -76.8869,
+  "fuente": "ciudad-equipo:Portmore",
+  "cubierta": false
+ },
+ "Fenway Park|Boston, MA|USA": {
+  "nombre": "Fenway Park",
+  "ciudad": "Boston, MA",
+  "pais": "USA",
+  "capacidad": 37755,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.3458,
+  "lon": -71.0988,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Walsh Gymnasium|South Orange, NJ|USA": {
+  "nombre": "Walsh Gymnasium",
+  "ciudad": "South Orange, NJ",
+  "pais": "USA",
+  "capacidad": 2600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.7417,
+  "lon": -74.2463,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "McDonough Gymnasium|Washington, D.C.|USA": {
+  "nombre": "McDonough Gymnasium",
+  "ciudad": "Washington, D.C.",
+  "pais": "USA",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.9077,
+  "lon": -77.0774,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "New Plymouth||": {
+  "nombre": "New Plymouth",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -39.0578,
+  "lon": 174.0742,
+  "fuente": "wikipedia:New Plymouth",
+  "cubierta": false
+ },
+ "Wagga||": {
+  "nombre": "Wagga",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.1189,
+  "lon": 147.3689,
+  "fuente": "wikipedia:Wagga Wagga",
+  "cubierta": false
+ },
+ "Beaudesert||": {
+  "nombre": "Beaudesert",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -27.988,
+  "lon": 152.9958,
+  "fuente": "wikipedia:Beaudesert, Queensland",
+  "cubierta": false
+ },
+ "Werribee||": {
+  "nombre": "Werribee",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.9,
+  "lon": 144.664,
+  "fuente": "wikipedia:Werribee",
+  "cubierta": false
+ },
+ "Ballarat Extra||": {
+  "nombre": "Ballarat Extra",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Hove||": {
+  "nombre": "Hove",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.8352,
+  "lon": -0.1758,
+  "fuente": "wikipedia:Hove",
+  "cubierta": false
+ },
+ "Doncaster DG||": {
+  "nombre": "Doncaster DG",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.5228,
+  "lon": -1.1312,
+  "fuente": "ciudad-equipo:Doncaster",
+  "cubierta": false
+ },
+ "Angle Park||": {
+  "nombre": "Angle Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.86,
+  "lon": 138.56,
+  "fuente": "wikipedia:Angle Park, South Australia",
+  "cubierta": false
+ },
+ "Q2 Parklands||": {
+  "nombre": "Q2 Parklands",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
