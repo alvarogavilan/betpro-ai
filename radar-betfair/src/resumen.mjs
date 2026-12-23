@@ -14,7 +14,6 @@ import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, rachaMa
 import { ciclo as liquidar } from './liquidador.mjs';
 import { juicio } from './arbitro.mjs';
 import { cargarSalud, textoSalud } from './vigilante.mjs';
-import { candidatosHoy, lineaResumen } from './pago-anticipado.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
@@ -102,7 +101,8 @@ export function apartarPausados(sel) {
   return { sel: out, papel, nPapel: Object.values(papel).reduce((s, x) => s + x.length, 0) };
 }
 
-export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], esportsParte = null, parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, enPapel = 0, papel2up = [], b = banca() }) {
+/** Mensaje de la mañana: SOLO apuestas con dinero (petición del 23/12/2026); las pruebas en papel se ven en la app. */
+export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
     esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0) + tenis.reduce((s, p) => s + stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b), 0);
   const n = nba.length + empates.length + esports.length + tenis.length;
@@ -116,17 +116,13 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
     for (const p of empates) l.push(m(bloqueEmpate(p, i++, b), p), '');
     for (const p of esports) l.push(m(bloqueEsports(p, i++, b), p), '');
     for (const p of tenis) l.push(m(bloqueTenis(p, i++, b), p), '');
-    if (enPapel) l.push(`⏸️ ${enPapel} ${enPapel > 1 ? 'picks más' : 'pick más'} de especialistas <b>en pausa</b>: no se apuestan, solo se apuntan en papel.`, '');
     if (descartadas) l.push(`(Había ${descartadas} más con algo de ventaja; se dejan por el tope del día.)`, '');
     if (sinClaveNba && nba.length) l.push('🏀 Línea NBA: la pública de ESPN (DraftKings, apertura y actual; fuente gratis sin clave). Comprueba en Bet365 que la línea y la cuota llegan al mínimo.', '');
     l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
   } else {
     l.push('Hoy <b>no hay apuestas antes del partido</b>: ninguna tiene ventaja suficiente.');
-    if (enPapel) l.push(`⏸️ ${enPapel} ${enPapel > 1 ? 'picks' : 'pick'} de especialistas en pausa: solo en papel, no se apuestan.`);
   }
   l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
-  // registro en papel del pago anticipado de Bet365 + lay: solo informa (no suma al total, no entra en el libro de picks)
-  const l2up = lineaResumen(papel2up); if (l2up) l.push('', esc(l2up));
   for (const t of avisosNba) l.push('', esc(t));
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
@@ -136,13 +132,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
       for (const x of bal.ayer) l.push(`${x.gano ? '✅' : '❌'} ${esc(x.local)} ${x.goles} ${esc(x.visitante)} · ${x.pnl >= 0 ? '+' : ''}${eur(x.pnl)}`);
     }
     if (bal.n) l.push(`Acumulado empates: ${bal.ganadas}/${bal.n} · ${bal.eur >= 0 ? '+' : ''}${eur(Math.round(bal.eur * 100) / 100)}`);
-    if (a && a.n) l.push(`🧠 Aprendizaje (${a.n} empates vs cierre): ${(100 * a.media).toFixed(1).replace('.', ',')} % → ${a.pausa ? '<b>EN PAUSA</b> (sigue en papel)' : 'activo'}` +
-      (a.ligasFuera.length ? ` · ligas apartadas: ${a.ligasFuera.map((x) => esc(NOMBRE[x] || x)).join(', ')}` : ''));
-  }
-  if (esportsParte) {
-    const { liq = [], bal } = esportsParte;
-    if (liq.length) { l.push('', '🎮 <b>Esports liquidados</b>'); for (const x of liq) l.push(`${x.estado === 'ganado' ? '✅' : '❌'} ${esc(x.equipo)} (${esc(x.local)} – ${esc(x.visitante)})`); }
-    if (bal && bal.n) l.push(`Acumulado esports: ${bal.ganadas}/${bal.n} acertados.`);
+    if (a && a.n && a.pausa) l.push('⏸️ Empates <b>en pausa</b>: hoy no se apuestan.');
   }
   return l.join('\n');
 }
@@ -155,24 +145,21 @@ async function main() {
   const empates = buzon.filter((x) => x.tipo === 'empate').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
   const parte = buzon.find((x) => x.tipo === 'parte') || null;
   // del NBA solo se añaden los avisos que no son picks (balance de anoche, créditos…); los picks ya van en bloques
-  const avisosNba = buzon.filter((x) => x.tipo === 'nba-texto' && !x.texto.startsWith('🏀 NBA ·')).map((x) => x.texto);
+  const avisosNba = enPausa('NBA2_K2') ? [] : buzon.filter((x) => x.tipo === 'nba-texto' && !x.texto.startsWith('🏀 NBA ·')).map((x) => x.texto);
   const fecha = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: '2-digit', month: '2-digit' }).format(new Date());
   const esp = buzon.filter((x) => x.tipo === 'esports').sort((a, b) => a.inicio.localeCompare(b.inicio));
-  const esportsParte = { liq: buzon.filter((x) => x.tipo === 'esports-liq').flatMap((x) => x.liq), bal: buzon.find((x) => x.tipo === 'esports-bal') || null };
   const ten = buzon.filter((x) => x.tipo === 'tenis').sort((a, b) => a.inicio.localeCompare(b.inicio));
   // vigilante de la cartera: salud de cada especialista con el libro real → importes ×½ o pausa (antes de calcular importes)
   const salud = cargarSalud(process.env.REGISTRO);
-  const { sel, papel, nPapel } = apartarPausados(elegirMejores(nba, empates, undefined, undefined, esp, ten));
-  // 📝 2UP + lay (rama pago-anticipado-registro → hoy.json): informativo; NO se pasa a anotar() ni al vigilante
-  let papel2up = []; try { if (process.env.PAGO2UP) papel2up = candidatosHoy(JSON.parse(fs.readFileSync(process.env.PAGO2UP, 'utf8'))); } catch {}
-  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, esportsParte, descartadas: sel.descartadas, enPapel: nPapel, parte, avisosNba, papel2up, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  const { sel, papel } = apartarPausados(elegirMejores(nba, empates, undefined, undefined, esp, ten));
+  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   let racha = ''; try { if (process.env.REGISTRO) racha = textoRacha(rachaMala(leer(process.env.REGISTRO))); } catch {}
   let vig = ''; try { vig = textoSalud(salud); } catch {}
   const final0 = [texto, racha, vig].filter(Boolean).join('\n\n');
   const final = fallos.length ? `${final0}\n\n⚠️ Hoy no se pudo revisar: ${fallos.join(', ')}. Lo estoy mirando; el resto de apuestas es válido.` : final0;
-  if (vig) console.log(vig.replace(/<[^>]+>/g, ''));
+  try { console.log(textoSalud(salud, true).replace(/<[^>]+>/g, '')); } catch {}   // la salud de las pruebas solo va al registro del job
   if (process.env.SIN_TELEGRAM === '1') return;   // prueba en seco: ni Telegram ni libro
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
   // el mensaje de la mañana es el más importante: si Telegram falla, se reintenta cada minuto durante 10 minutos

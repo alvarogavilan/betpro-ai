@@ -101,12 +101,16 @@ test('resumen: los picks de un especialista en pausa se apartan a papel', () => 
 
 test('texto de la mañana: línea por especialista no normal y línea compacta', () => {
   const s = saludEspecialistas([...picks('directo', 20, 40, 1.8), ...picks('nba', 12, 23, 1.87), ...picks('tenis', 3, 2, 2)]);
-  const t = textoSalud(s);
+  // a Telegram solo va el método con dinero que no está normal (el directo), sin NBA, tenis ni línea de salud
+  const tg = textoSalud(s);
+  assert.match(tg, /EN PAUSA/); assert.doesNotMatch(tg, /NBA|Tenis|Salud|Lab/); assert.equal(tg.split('\n').length, 1);
+  assert.equal(textoSalud(saludEspecialistas([])), '');
+  const t = textoSalud(s, true);
   assert.match(t, /EN PAUSA/); assert.match(t, /mitad/);
   assert.match(t, /Salud: P1T ⏸️ 60 · NBA ⚠️ 35 · Tenis ✅ 5 · Empates ✅ · Esports ✅ · NFL ✅/);
   assert.equal(t.split('\n').length, 3);
   // todo normal: solo la línea compacta
-  assert.equal(textoSalud(saludEspecialistas([])).split('\n').length, 1);
+  assert.equal(textoSalud(saludEspecialistas([]), true).split('\n').length, 1);
 });
 
 test('la racha mala no cuenta los picks en papel', () => {

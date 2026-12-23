@@ -83,14 +83,13 @@ test('2UP: ventanas de foto (mañana y 1 h antes) y siguiente ventana', () => {
   assert.deepEqual([s.dia, s.nombre], ['2026-12-10', 'previa']);
 });
 
-test('2UP: línea del resumen solo con candidatos de hoy, aparte del total y del libro', () => {
+test('2UP: los candidatos en papel no salen en el mensaje de la mañana', () => {
   const ahora = new Date('2026-12-12T08:00:00Z');
   const hoy = { candidatos: [{ inicio: '2026-12-12T15:00:00Z', equipo: 'Everton', local: 'Man United', visitante: 'Everton', b365: 4.5, lay: 4.6, ql: -0.0198 },
     { inicio: '2026-12-13T15:00:00Z', equipo: 'Otro', local: 'A', visitante: 'B', b365: 2, lay: 2, ql: -0.01 }] };
   const c = candidatosHoy(hoy, ahora); assert.equal(c.length, 1);
   assert.match(lineaResumen(c), /^📝 en papel \(2 goles de ventaja Bet365 \+ lay\): 1 hoy — Everton .*B365 4,50 · lay 4,60 · QL -2,0 %/);
   assert.equal(lineaResumen([]), '');
-  const base = textoResumen({ fecha: 'sáb 12/12' }), con = textoResumen({ fecha: 'sáb 12/12', papel2up: c });
-  assert.ok(!base.includes('📝 en papel')); assert.ok(con.includes('📝 en papel (2 goles de ventaja Bet365 + lay)'));
-  assert.ok(con.includes('no hay apuestas antes del partido'), 'no cuenta como apuesta del día');
+  const t = textoResumen({ fecha: 'sáb 12/12' });
+  assert.doesNotMatch(t, /papel/i); assert.match(t, /no hay apuestas antes del partido/);
 });

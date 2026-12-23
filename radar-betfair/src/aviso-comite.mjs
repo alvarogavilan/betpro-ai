@@ -23,7 +23,7 @@ export function textoComite(salida, fecha = new Date().toISOString().slice(0, 10
   if (aprueban.length) {
     out.push(`⚠️ <b>${aprueban.length} regla(s) aprueban el examen ciego</b> (no se activan solas: hay que revisarlas antes):`);
     for (const a of aprueban.slice(0, 5)) out.push(`• ${esc(a)}`);
-  } else out.push('✅ Ninguna regla nueva supera el examen: el plan sigue igual (NBA + empates + directo).');
+  } else out.push('✅ Ninguna regla nueva supera el examen: el plan sigue igual (viento NFL + directo + empates).');
   if (ciegoEmp) out.push('', `Regla del empate (Bet365 paga más que Pinnacle) en el examen ciego: ${ciegoEmp[1].replace('.', ',')} en ${ciegoEmp[2]} apuestas.`,
     Number.parseFloat(ciegoEmp[1]) < 0 ? '⚠️ Ha dejado de ganar en el examen ciego: vigilar el método de empates.' : 'Sigue en positivo: el método de empates se mantiene.');
   out.push('', 'No hace falta que hagas nada.');
