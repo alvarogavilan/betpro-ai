@@ -1,0 +1,33 @@
+partidas 23676 con oro 0.998 con 1.er pick 0.98 · Radiant gana 0.515
+cruce mapa 1: 2228 · ganador coincide 0.9996 · inicio real − programado, mediana 0 min
+cruce mapa 2: 2137 · ganador coincide 0.9972 · inicio real − programado, mediana 71 min
+series cruzadas 2583 de 3470
+   oro min 10: logit(gana) = 1.13·precio + +0.001·(oro/1000), z del oro +0.0, n 2241 (ENTRENO+ELEGIR)
+   oro min 15: logit(gana) = 1.05·precio + +0.025·(oro/1000), z del oro +1.1, n 2213 (ENTRENO+ELEGIR)
+   oro min 20: logit(gana) = 0.99·precio + +0.031·(oro/1000), z del oro +1.6, n 2123 (ENTRENO+ELEGIR)
+   oro min 25: logit(gana) = 1.03·precio + +0.024·(oro/1000), z del oro +1.5, n 1957 (ENTRENO+ELEGIR)
+parches Dota en el periodo ['2025-12-16', '2026-03-24', '2026-11-18'] · {'7.39': 1758700831, '7.40': 1765847293, '7.41': 1774494329, '7.42': 1795094792}
+actualizaciones de juego CS2 8 de 200
+
+=== Dota 2 y parches de CS2: 102 variantes, 80 evaluables; pasan ENTRENO+ELEGIR 0 (azar ≈ 2.0 si el margen fuese 0)
+  [E4 lado/pick] 8 var. · 8 evaluables
+      Radiant + segundo pick                                                           -0.4% n  771 z-0.12 |   -5.2% n  327 z-0.86
+      segundo pick                                                                     -6.3% n  982 z-1.89 |   -4.5% n  372 z-0.78
+      Radiant                                                                          -1.6% n 1009 z-0.51 |  -11.4% n  373 z-2.04
+  [E3 servidor] 6 var. · 0 evaluables
+      servidor raro (≤5%) y habitual del rival (≥30%) → en contra                     +49.9% n   20 z+1.07 |  -49.6% n    6 z-1.08
+      servidor raro (≤5%) y habitual del rival (≥30%) → a favor                       -50.0% n   18 z-3.28 |  +15.9% n    6 z+0.67
+      servidor raro (≤10%) y habitual del rival (≥40%) → en contra                    -39.7% n   14 z-1.70 |   +6.7% n    5 z+0.14
+  [E2 suplente] 6 var. · 4 evaluables
+      ≥1 suplente y el rival completo → a favor (serie)                                -1.1% n  129 z-0.08 |  +12.1% n   54 z+0.56
+      ≥1 suplente y el rival completo → a favor (mapa)                                 -8.0% n  149 z-0.87 |   +5.2% n   69 z+0.37
+      ≥1 suplente y el rival completo → en contra (mapa)                              +13.7% n  147 z+1.33 |  -14.1% n   69 z-1.22
+  [E7 oro] 64 var. · 60 evaluables
+      min 10, el no favorito gana por ≥2000, +30 s → no favorito                       +2.1% n   98 z+0.24 |   +5.2% n   49 z+0.33
+      min 25, ventaja 1000-3000, +90 s → el que va por delante                        +13.9% n  265 z+1.78 |   +0.5% n   99 z+0.06
+      min 10, el no favorito gana por ≥2000, +90 s → no favorito                       +0.4% n   99 z+0.04 |   +4.6% n   49 z+0.31
+  [E1 parche] 18 var. · 8 evaluables
+      CS2 actualización de juego, ≤3 días: no favorito                                 -2.8% n   96 z-0.19 |   -9.5% n   57 z-0.59
+      CS2 actualización de juego, ≤7 días: no favorito                                 -2.8% n  192 z-0.28 |  -14.9% n  136 z-1.50
+      CS2 actualización de juego, ≤3 días: favorito                                   -12.4% n  101 z-1.93 |  -15.0% n   57 z-1.68
+  → aprueban 0 (azar ≈ 0.10 sin corrección)
