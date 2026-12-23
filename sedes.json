@@ -1996,6 +1996,8 @@
   "ciudad": "Melbourne",
   "pais": "AUS",
   "capacidad": 10500,
+  "intentos": 1,
+  "v": 4,
   "lat": -37.8226,
   "lon": 144.9809,
   "fuente": "smarkets",
@@ -4348,5 +4350,38 @@
   "lon": 150.5136,
   "fuente": "wikipedia:Rockhampton",
   "cubierta": false
+ },
+ "equipo|Java United FC|IDN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IDN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Bali United|IDN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IDN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -8.5468,
+  "lon": 115.3065,
+  "fuente": "wiki-equipo:Kapten I Wayan Dipta Stadium",
+  "cubierta": false
+ },
+ "Fiserv Forum|Milwaukee, WI|USA": {
+  "nombre": "Fiserv Forum",
+  "ciudad": "Milwaukee, WI",
+  "pais": "USA",
+  "capacidad": 17500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.045,
+  "lon": -87.9182,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
