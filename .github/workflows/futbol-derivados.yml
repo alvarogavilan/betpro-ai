@@ -6,15 +6,12 @@ on:
       etapas:
         description: 'etapas (kalshi_artefacto sonda)'
         default: 'sonda'
-  push:
-    branches: [claude/futbol-derivados]
-    paths: [scripts/comite/futbol_derivados/orden.txt]
 permissions:
   contents: write
   actions: read
 concurrency:
   group: futbol-derivados
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   datos:
     runs-on: ubuntu-latest
