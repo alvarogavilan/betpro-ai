@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.portugal-liga-portugal-2-ls1816812",
+ "tipo": "directo",
+ "enviado": "2026-12-23T20:41:32.336Z",
+ "inicio": "2026-12-23T20:41:32.336Z",
+ "partido": "Tondela – Benfica B",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.5,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.portugal-liga-portugal-2",
+  "evento": "ls1816812",
+  "dia": "2026-12-23",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Tondela vs Benfica B",
+  "cuota": 2.18,
+  "cuotaNeta": 2.16,
+  "importe": 81,
+  "cuotaMenos": 1.76,
+  "cuotaMenosNeta": 1.74
+ },
+ "papel": true
+}
