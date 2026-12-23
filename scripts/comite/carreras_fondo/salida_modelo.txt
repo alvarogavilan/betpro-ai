@@ -1,0 +1,9 @@
+Caballos: H árboles 23, logloss ELEGIR BSP 0.27249 modelo 0.27247
+  B árboles 226, correlación previsto-real ELEGIR 0.142
+Trotones: H árboles 199, logloss ELEGIR BSP 0.26537 modelo 0.26527
+H Trotones modelo, lay al BSP si ventaja >1% (BSP<30)       | ELE n    8531  +1.79% z +2.12 | CIE n    8727  +0.96% z +1.13 | PASA
+H Trotones modelo, lay al BSP si ventaja >2% (BSP<30)       | ELE n    3642  +3.53% z +2.05 | CIE n    3941  +1.12% z +0.68 | PASA
+  B árboles 590, correlación previsto-real ELEGIR 0.159
+Galgos: H árboles 268, logloss ELEGIR BSP 0.32110 modelo 0.32101
+  B árboles 62, correlación previsto-real ELEGIR 0.078
+variantes 42 pasan 2

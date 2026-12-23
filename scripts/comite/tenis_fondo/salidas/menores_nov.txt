@@ -1,0 +1,52 @@
+partidos 4572 2026-11-02 2026-12-01 {'ITF': 3002, 'Challenger/125': 1365, 'principal': 205} retirados en el marcador 0
+margen medio {'Challenger/125': 0.0603, 'ITF': 0.0789, 'principal': 0.0514} casas {'Challenger/125': 1.0, 'ITF': 1.0, 'principal': 1.0}
+
+== Challenger/125
+  precio 0.02-0.10 cierre media n    73 ROI  -84.2 % z -5.35 | mejor n    73 ROI  -84.2 % z -5.35
+  precio 0.10-0.20 cierre media n   187 ROI  -47.4 % z -3.68 | mejor n   187 ROI  -44.9 % z -3.30
+  precio 0.20-0.35 cierre media n   487 ROI  -11.6 % z -1.72 | mejor n   487 ROI   -9.9 % z -1.43
+  precio 0.35-0.50 cierre media n   613 ROI   -3.4 % z -0.76 | mejor n   613 ROI   -1.7 % z -0.36
+  precio 0.50-0.65 cierre media n   623 ROI   -7.2 % z -2.19 | mejor n   623 ROI   -5.0 % z -1.45
+  precio 0.65-0.80 cierre media n   487 ROI   -4.3 % z -1.62 | mejor n   487 ROI   -2.3 % z -0.78
+  precio 0.80-0.90 cierre media n   187 ROI   +1.3 % z +0.58 | mejor n   187 ROI   +2.0 % z +0.86
+  precio 0.90-0.98 cierre media n    73 ROI   +1.2 % z +0.88 | mejor n    73 ROI   +1.7 % z +1.17
+  línea sube ≥0.03: seguir al cierre n   500 ROI   -3.2 % z -0.78 | mejor n   500 ROI   -1.9 % z -0.44 | a la apertura (imposible: mira al futuro) n   500 ROI  +12.6 % z +2.46
+  Elo − apertura ≥0.03: a la apertura media n   889 ROI  -10.5 % z -2.54 | mejor n   889 ROI   -7.0 % z -1.57
+  línea sube ≥0.06: seguir al cierre n   199 ROI   +0.2 % z +0.03 | mejor n   199 ROI   +0.5 % z +0.07 | a la apertura (imposible: mira al futuro) n   199 ROI  +27.1 % z +3.02
+  Elo − apertura ≥0.06: a la apertura media n   542 ROI   -3.1 % z -0.55 | mejor n   542 ROI   +0.3 % z +0.06
+  línea sube ≥0.10: seguir al cierre n    55 ROI   -4.7 % z -0.40 | mejor n    55 ROI   -4.4 % z -0.37 | a la apertura (imposible: mira al futuro) n    55 ROI  +47.3 % z +2.18
+  Elo − apertura ≥0.10: a la apertura media n   259 ROI   -6.7 % z -0.81 | mejor n   259 ROI   -2.2 % z -0.24
+
+== ITF
+  precio 0.02-0.10 cierre media n   261 ROI  -66.9 % z -5.74 | mejor n   261 ROI  -66.9 % z -5.74
+  precio 0.10-0.20 cierre media n   668 ROI  -34.9 % z -4.77 | mejor n   668 ROI  -33.5 % z -4.49
+  precio 0.20-0.35 cierre media n  1043 ROI  -16.1 % z -3.53 | mejor n  1043 ROI  -15.0 % z -3.24
+  precio 0.35-0.50 cierre media n  1025 ROI  -10.5 % z -3.08 | mejor n  1025 ROI   -9.7 % z -2.84
+  precio 0.50-0.65 cierre media n  1035 ROI   -4.2 % z -1.67 | mejor n  1035 ROI   -3.0 % z -1.15
+  precio 0.65-0.80 cierre media n  1043 ROI   -4.4 % z -2.57 | mejor n  1043 ROI   -4.0 % z -2.29
+  precio 0.80-0.90 cierre media n   668 ROI   -3.0 % z -2.23 | mejor n   668 ROI   -2.6 % z -1.96
+  precio 0.90-0.98 cierre media n   261 ROI   -0.8 % z -0.71 | mejor n   261 ROI   -0.6 % z -0.55
+  línea sube ≥0.03: seguir al cierre n   783 ROI   -9.7 % z -2.93 | mejor n   783 ROI   -8.9 % z -2.66 | a la apertura (imposible: mira al futuro) n   783 ROI  +13.9 % z +3.20
+  Elo − apertura ≥0.03: a la apertura media n  2258 ROI  -14.9 % z -4.61 | mejor n  2258 ROI  -11.0 % z -3.22
+  línea sube ≥0.06: seguir al cierre n   353 ROI   -6.5 % z -1.40 | mejor n   353 ROI   -5.5 % z -1.18 | a la apertura (imposible: mira al futuro) n   353 ROI  +35.4 % z +5.11
+  Elo − apertura ≥0.06: a la apertura media n  1655 ROI  -12.8 % z -3.30 | mejor n  1655 ROI   -8.0 % z -1.92
+  línea sube ≥0.10: seguir al cierre n   151 ROI   -8.5 % z -1.37 | mejor n   151 ROI   -7.2 % z -1.15 | a la apertura (imposible: mira al futuro) n   151 ROI  +64.7 % z +5.70
+  Elo − apertura ≥0.10: a la apertura media n  1025 ROI   -8.6 % z -1.70 | mejor n  1025 ROI   -2.0 % z -0.36
+
+== principal
+  precio 0.02-0.10 cierre media n 12 | mejor n 12
+  precio 0.10-0.20 cierre media n    22 ROI  -50.0 % z -1.44 | mejor n    22 ROI  -50.0 % z -1.44
+  precio 0.20-0.35 cierre media n    83 ROI  -25.2 % z -1.58 | mejor n    83 ROI  -24.8 % z -1.55
+  precio 0.35-0.50 cierre media n    85 ROI   +6.4 % z +0.51 | mejor n    85 ROI   +7.0 % z +0.56
+  precio 0.50-0.65 cierre media n    91 ROI  -14.0 % z -1.62 | mejor n    91 ROI  -13.0 % z -1.48
+  precio 0.65-0.80 cierre media n    83 ROI   +2.9 % z +0.48 | mejor n    83 ROI   +3.4 % z +0.56
+  precio 0.80-0.90 cierre media n    22 ROI   +9.8 % z +0.90 | mejor n    22 ROI  +51.6 % z +1.02
+  precio 0.90-0.98 cierre media n 12 | mejor n 12
+  línea sube ≥0.03: seguir al cierre n    80 ROI   +1.3 % z +0.13 | mejor n    80 ROI  +13.1 % z +0.78 | a la apertura (imposible: mira al futuro) n    80 ROI  +26.7 % z +1.60
+  Elo − apertura ≥0.03: a la apertura media n   126 ROI   -0.0 % z -0.00 | mejor n   126 ROI  +14.6 % z +0.73
+  línea sube ≥0.06: seguir al cierre n    22 ROI   +3.2 % z +0.17 | mejor n    22 ROI  +44.9 % z +0.85 | a la apertura (imposible: mira al futuro) n    22 ROI  +74.8 % z +1.52
+  Elo − apertura ≥0.06: a la apertura media n    76 ROI  +14.2 % z +0.77 | mejor n    76 ROI  +38.1 % z +1.22
+  línea sube ≥0.10: seguir al cierre n 3 | mejor n 3 | a la apertura (imposible: mira al futuro) n 3
+  Elo − apertura ≥0.10: a la apertura media n    28 ROI  +75.3 % z +1.82 | mejor n    28 ROI +136.3 % z +1.73
+
+hándicaps y sets {('set_handicap', 'Challenger/125'): 514, ('set_handicap', 'ITF'): 287, ('set_handicap', 'principal'): 39, ('set_winner', 'Challenger/125'): 96, ('set_winner', 'ITF'): 36, ('spreads', 'Challenger/125'): 1332, ('spreads', 'ITF'): 436, ('spreads', 'principal'): 117}

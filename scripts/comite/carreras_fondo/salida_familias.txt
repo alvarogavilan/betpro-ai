@@ -1,0 +1,62 @@
+######## Caballos: 134471 carreras, válidas 134137; libro válido 0.91; apariciones por animal 14.0
+  ENTRENO: BSP back -7.1% lay -0.46% | hora programada back -10.0% lay -0.71%
+  ELEGIR: BSP back -6.4% lay -0.44% | hora programada back -9.4% lay -0.74%
+  CIEGO: BSP back -6.0% lay -0.48% | hora programada back -9.3% lay -0.76%
+  Henery: verosimilitud 0.50195 λ 0.7 τ 0.7 | la del propio BSP de colocado 0.50053
+######## Trotones: 115122 carreras, válidas 96532; libro válido 0.74; apariciones por animal 35.3
+  ENTRENO: BSP back -5.1% lay -0.56% | hora programada back -13.3% lay -0.97%
+  ELEGIR: BSP back -4.1% lay -0.60% | hora programada back -12.3% lay -0.99%
+  CIEGO: BSP back -7.2% lay -0.51% | hora programada back -14.5% lay -0.94%
+  Henery: verosimilitud 0.50896 λ 0.7 τ 0.55 | la del propio BSP de colocado 0.50695
+######## Galgos: 347138 carreras, válidas 341782; libro válido 0.91; apariciones por animal 35.8
+  ENTRENO: BSP back -5.7% lay -0.63% | hora programada back -9.8% lay -1.02%
+  ELEGIR: BSP back -7.0% lay -0.68% | hora programada back -11.1% lay -1.05%
+  CIEGO: BSP back -5.7% lay -0.59% | hora programada back -10.1% lay -1.01%
+  Henery: verosimilitud 0.55317 λ 0.7 τ 0.55 | la del propio BSP de colocado 0.55005
+      con impacto de 50 €: ENT +2.3% z +0.86 cabe 100% ELE +4.5% z +1.41 cabe 100% CIE -3.1% z -0.80 cabe 100%
+F Caballos back en reposo a 3×BSP, BSP 3-8, rematador               | ENT n    8785   +4.5% z +1.06 | ELE n    5047  +14.6% z +2.53 | CIE n    5755   +5.3% z +1.04 | PASA
+      con impacto de 50 €: ENT -0.7% z -2.79 cabe 64% ELE -0.6% z -1.45 cabe 57% CIE -0.7% z -2.18 cabe 52%
+C Caballos colocado: lay si ganador dice sobreprecio >20%           | ENT n    5940   +1.1% z +1.85 | ELE n    3135   +3.1% z +3.67 | CIE n    6657   +1.2% z +1.91 | PASA
+      con impacto de 50 €: ENT +0.7% z +1.08 cabe 66% ELE +2.9% z +2.97 cabe 59% CIE +0.1% z +0.11 cabe 56%
+C Caballos ganador: lay si el colocado va largo >20% (BSP<20)       | ENT n    3514   +0.7% z +1.11 | ELE n    2023   +0.8% z +1.02 | CIE n    3397   +1.3% z +1.84 | PASA
+      con impacto de 50 €: ENT +3.1% z +1.79 cabe 70% ELE +1.8% z +0.86 cabe 62% CIE +0.6% z +0.37 cabe 57%
+      con impacto de 50 €: ENT +1.3% z +0.85 cabe 57% ELE -0.3% z -0.14 cabe 53% CIE +0.1% z +0.08 cabe 51%
+I Caballos COLOCADO: lay al BSP con máximo −35%, 4-15               | ENT n     865   +2.6% z +1.69 | ELE n     591   +2.2% z +1.28 | CIE n    1255   -0.4% z -0.33 | PASA
+      con impacto de 50 €: ENT +3.1% z +1.82 cabe 70% ELE +2.1% z +1.03 cabe 63% CIE -0.6% z -0.37 cabe 58%
+      con impacto de 50 €: ENT +0.4% z +0.37 cabe 85% ELE +2.0% z +1.27 cabe 88% CIE +0.3% z +0.18 cabe 87%
+      con impacto de 50 €: ENT +1.6% z +0.75 cabe 77% ELE +3.5% z +1.23 cabe 77% CIE -3.2% z -1.14 cabe 77%
+      con impacto de 50 €: ENT +0.1% z +0.29 cabe 88% ELE +1.1% z +2.26 cabe 89% CIE -1.2% z -2.62 cabe 87%
+F Trotones back en reposo a 5×BSP, BSP 8-20, todos                  | ENT n   96554  +15.5% z +5.89 | ELE n   51226   +8.6% z +2.42 | CIE n   49839   +3.9% z +1.10 | PASA
+F Trotones back en reposo a 5×BSP, BSP 8-20, rematador              | ENT n    9578  +35.2% z +3.80 | ELE n    6229  +17.1% z +1.56 | CIE n    7849   -3.2% z -0.37 | PASA
+      con impacto de 50 €: ENT +0.8% z +0.43 cabe 85% ELE +1.7% z +0.71 cabe 89% CIE -3.1% z -1.31 cabe 86%
+      con impacto de 50 €: ENT -8.3% z -2.81 cabe 57% ELE -7.4% z -1.78 cabe 58% CIE -15.1% z -3.60 cabe 55%
+      con impacto de 50 €: ENT -16.5% z -4.38 cabe 25% ELE -14.4% z -3.01 cabe 19% CIE -20.9% z -4.60 cabe 22%
+I Trotones ganador: lay al BSP con máximo −5% bajo la hora programada, cuota 20+| ENT n   68859   +0.2% z +4.06 | ELE n   37171   +0.1% z +1.64 | CIE n   32520   +0.2% z +2.77 | PASA
+      con impacto de 50 €: ENT +0.2% z +3.35 cabe 96% ELE +0.1% z +1.04 cabe 96% CIE +0.2% z +2.52 cabe 97%
+      con impacto de 50 €: ENT -14.3% z -3.28 cabe 22% ELE -12.5% z -2.19 cabe 17% CIE -17.8% z -3.28 cabe 19%
+I Trotones ganador: lay al BSP con máximo −10% bajo la hora programada, cuota 20+| ENT n   56862   +0.3% z +4.49 | ELE n   29646   +0.1% z +1.17 | CIE n   26238   +0.2% z +2.61 | PASA
+      con impacto de 50 €: ENT +0.2% z +3.32 cabe 96% ELE +0.1% z +1.17 cabe 96% CIE +0.2% z +2.35 cabe 96%
+      con impacto de 50 €: ENT -10.4% z -1.80 cabe 19% ELE -10.6% z -1.33 cabe 14% CIE -11.9% z -1.54 cabe 16%
+I Trotones ganador: lay al BSP con máximo −20% bajo la hora programada, cuota 20+| ENT n   37014   +0.3% z +3.71 | ELE n   18040   +0.3% z +3.02 | CIE n   16410   +0.5% z +4.20 | PASA
+      con impacto de 50 €: ENT +0.3% z +3.51 cabe 95% ELE +0.3% z +2.61 cabe 96% CIE +0.5% z +4.02 cabe 96%
+      con impacto de 50 €: ENT -7.5% z -0.87 cabe 16% ELE -15.6% z -1.26 cabe 14% CIE -6.5% z -0.54 cabe 15%
+I Trotones ganador: lay al BSP con máximo −35% bajo la hora programada, cuota 20+| ENT n   19678   +0.5% z +4.47 | ELE n    9107   +0.4% z +2.61 | CIE n    8154   +0.7% z +4.47 | PASA
+      con impacto de 50 €: ENT +0.5% z +4.63 cabe 95% ELE +0.4% z +2.23 cabe 96% CIE +0.6% z +3.92 cabe 96%
+      con impacto de 50 €: ENT -4.9% z -5.62 cabe 45% ELE -5.2% z -4.49 cabe 31% CIE -5.3% z -4.24 cabe 19%
+      con impacto de 50 €: ENT -3.4% z -2.39 cabe 38% ELE -4.4% z -2.35 cabe 27% CIE -2.2% z -1.09 cabe 16%
+      con impacto de 50 €: ENT -0.2% z -0.07 cabe 32% ELE +0.1% z +0.03 cabe 26% CIE +4.7% z +1.24 cabe 16%
+      con impacto de 50 €: ENT +2.7% z +0.50 cabe 30% ELE +8.3% z +1.33 cabe 31% CIE +20.3% z +2.99 cabe 18%
+      con impacto de 50 €: ENT -1.3% z -1.63 cabe 70% ELE +2.2% z +2.72 cabe 54% CIE -2.0% z -2.13 cabe 44%
+C Trotones colocado: lay si ganador dice sobreprecio >35%           | ENT n    1491   +5.2% z +2.35 | ELE n    1393   +7.5% z +4.41 | CIE n    1684   +6.0% z +3.60 | PASA
+      con impacto de 50 €: ENT +1.9% z +1.19 cabe 70% ELE +4.4% z +2.35 cabe 63% CIE +3.5% z +1.87 cabe 53%
+      con impacto de 50 €: ENT -15.5% z -3.51 cabe 29% ELE -7.5% z -1.42 cabe 31% CIE -7.6% z -1.41 cabe 11%
+      con impacto de 50 €: ENT -1.8% z -0.94 cabe 62% ELE +1.8% z +0.74 cabe 47% CIE -3.6% z -1.22 cabe 30%
+      con impacto de 50 €: ENT +3.6% z +1.53 cabe 59% ELE +2.6% z +0.99 cabe 69% CIE -1.2% z -0.50 cabe 58%
+      con impacto de 50 €: ENT +31.3% z +2.15 cabe 36% ELE +0.5% z +0.03 cabe 54% CIE -5.6% z -0.40 cabe 38%
+C Galgos ganador: lay si el colocado va largo >10% (BSP<20)         | ENT n   55659   +0.5% z +1.91 | ELE n   56739   +0.3% z +1.27 | CIE n   31231   +0.0% z +0.03 | PASA
+C Galgos ganador: back si el colocado va corto >20% (BSP<20)        | ENT n    9871   +5.8% z +1.59 | ELE n    9728   +4.2% z +1.17 | CIE n    6722  +12.5% z +2.83 | PASA
+      con impacto de 50 €: ENT -1.7% z -2.71 cabe 61% ELE -1.5% z -2.56 cabe 54% CIE -3.5% z -3.52 cabe 20%
+I Galgos COLOCADO: back al BSP con mínimo +20% sobre lo justo (libro de ganador), <2| ENT n    2993   +6.7% z +3.78 | ELE n    4821   +5.5% z +3.88 | CIE n    2437   +2.3% z +1.13 | PASA
+      con impacto de 50 €: ENT +4.2% z +1.98 cabe 57% ELE +4.2% z +2.39 cabe 49% CIE +6.5% z +1.96 cabe 20%
+      con impacto de 50 €: ENT -1.3% z -2.79 cabe 63% ELE -1.6% z -3.32 cabe 59% CIE -3.2% z -4.36 cabe 32%
+variantes 900, pasan ENTRENO+ELEGIR 14 (por azar ≈ 23.0 si la esperanza fuera 0)

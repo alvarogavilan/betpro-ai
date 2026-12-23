@@ -1,0 +1,48 @@
+{'tennis_set_handicap': 21743, 'tennis_completed_match': 11848, 'tennis_set_winner': 6727, 'tennis_set_games_totals': 7904, 'tennis_game_handicap': 2517}
+ejemplos [(('tennis_set_handicap', 1.5), ('Set Handicap: Musetti (-1.5) vs Minaur (+1.5)', ['Musetti', 'Minaur'])), (('tennis_set_handicap', 2.5), ('Set Handicap: Sinner (-2.5) vs Zverev (+2.5)', ['Sinner', 'Zverev'])), (('tennis_set_handicap', -1.5), ('Set Handicap: Jovic (-1.5) vs Blinkova (+1.5)', ['Jovic', 'Blinkova'])), (('tennis_completed_match', None), ('Francavilla: Completed Match: Gustavo Heide vs August Holmgren', ['Yes', 'No'])), (('tennis_set_handicap', -2.5), ('Set Handicap: Tirante (-2.5) vs Ruiz (+2.5)', ['Tirante', 'Ruiz'])), (('tennis_set_winner', 2), ('Set 2 Winner: Preston vs Tan', ['Preston', 'Tan'])), (('tennis_set_games_totals', 8.5), ('Preston vs. Tan: Set 2 Games O/U 8.5', ['Over', 'Under'])), (('tennis_set_games_totals', 9.5), ('Preston vs. Tan: Set 2 Games O/U 9.5', ['Over', 'Under'])), (('tennis_set_games_totals', 10.5), ('Preston vs. Tan: Set 2 Games O/U 10.5', ['Over', 'Under'])), (('tennis_set_winner', 3), ('Set 3 Winner: Ruiz vs Boyer', ['Ruiz', 'Boyer'])), (('tennis_set_winner', 4), ('Set 4 Winner: Safiullin vs Kym', ['Safiullin', 'Kym'])), (('tennis_game_handicap', -5.5), ('Game Spread: Vidmanova (-5.5) vs Werner (+5.5)', ['Vidmanova', 'Werner'])), (('tennis_game_handicap', -1.5), ('Game Spread: Arango (-1.5) vs Udvardy (+1.5)', ['Arango', 'Udvardy'])), (('tennis_game_handicap', -2.5), ('Game Spread: Fils (-2.5) vs Tiafoe (+2.5)', ['Fils', 'Tiafoe'])), (('tennis_game_handicap', -4.5), ('Game Spread: Vidmanova (-4.5) vs Udvardy (+4.5)', ['Vidmanova', 'Udvardy'])), (('tennis_game_handicap', -6.5), ('Game Spread: Lajal (-6.5) vs Lee (+6.5)', ['Lajal', 'Lee'])), (('tennis_game_handicap', -3.5), ('Game Spread: Svrcina (-3.5) vs Alves (+3.5)', ['Svrcina', 'Alves'])), (('tennis_game_handicap', -0.5), ('Game Spread: Buse (-0.5) vs Altmaier (+0.5)', ['Buse', 'Altmaier'])), (('tennis_game_handicap', -7.5), ('Game Spread: Paul (-7.5) vs Wong (+7.5)', ['Paul', 'Wong'])), (('tennis_game_handicap', -8.5), ('Game Spread: Medvedev (-8.5) vs Gaston (+8.5)', ['Medvedev', 'Gaston'])), (('tennis_game_handicap', -9.5), ('Game Spread: Carol Young Suh Lee (-9.5) vs Ching Laam Lai (+9.5)', ['Carol Young Suh Lee', 'Ching Laam Lai']))]
+
+== H1 antes: 175 variantes, 14 con muestra, pasan 0, aprueban 0
+  set_handicap +1.5 no favorito                        p 0.55 | ENTRENO n  1018   -6.9 % z -2.47 (-1.1 pp) | ELEGIR n   721   -9.0 % z -2.80 (-2.6 pp)
+  set_handicap +1.5 no favorito [menor]                p 0.56 | ENTRENO n   149   +5.6 % z +0.81 (+4.4 pp) | ELEGIR n   235  -15.2 % z -2.79 (-7.3 pp)
+  set_handicap +1.5 no favorito [principal]            p 0.54 | ENTRENO n   859   -9.3 % z -3.06 (-2.2 pp) | ELEGIR n   426   -6.7 % z -1.57 (-0.6 pp)
+  set_handicap -1.5 favorito                           p 0.52 | ENTRENO n  1232  -10.5 % z -3.90 (-3.4 pp) | ELEGIR n   721   -9.6 % z -2.76 (-2.3 pp)
+  set_handicap -1.5 favorito [menor]                   p 0.52 | ENTRENO n   163  -19.7 % z -2.60 (-8.7 pp) | ELEGIR n   217   -6.2 % z -0.99 (-0.6 pp)
+  set_handicap -1.5 favorito [principal]               p 0.52 | ENTRENO n  1053   -9.3 % z -3.19 (-2.7 pp) | ELEGIR n   469  -11.1 % z -2.57 (-3.1 pp)
+  set_handicap favorito 0.20-0.35                      p 0.32 | ENTRENO n    89  +14.9 % z +0.99 (+6.9 pp) | ELEGIR n    57   -9.0 % z -0.51 (-0.8 pp)
+  set_handicap favorito 0.35-0.50                      p 0.43 | ENTRENO n   529  -12.3 % z -2.66 (-3.5 pp) | ELEGIR n   304  -17.3 % z -2.89 (-5.9 pp)
+  set_handicap favorito 0.50-0.65                      p 0.56 | ENTRENO n   528  -10.8 % z -3.01 (-3.8 pp) | ELEGIR n   325   -2.2 % z -0.48 (+1.1 pp)
+  set_handicap favorito 0.65-0.80                      p 0.72 | ENTRENO n   167  -11.8 % z -2.35 (-6.3 pp) | ELEGIR n   156   -0.3 % z -0.06 (+2.2 pp)
+  set_handicap no favorito 0.20-0.35                   p 0.29 | ENTRENO n   103  -21.6 % z -1.68 (-4.0 pp) | ELEGIR n    72  -15.9 % z -0.97 (-2.5 pp)
+  set_handicap no favorito 0.35-0.50                   p 0.44 | ENTRENO n   230   -9.0 % z -1.30 (-2.1 pp) | ELEGIR n   142  -11.1 % z -1.27 (-2.7 pp)
+  set_handicap no favorito 0.50-0.65                   p 0.57 | ENTRENO n   583   -4.5 % z -1.35 (-0.5 pp) | ELEGIR n   467   -7.6 % z -2.07 (-2.3 pp)
+  set_handicap no favorito 0.65-0.80                   p 0.69 | ENTRENO n   192   -3.4 % z -0.73 (-0.4 pp) | ELEGIR n   133   -5.6 % z -0.96 (-1.8 pp)
+
+== H2 en directo: 94 variantes, 21 con muestra, pasan 0, aprueban 0
+  set_handicap favorito 0.10-0.20                      p 0.15 | ENTRENO n   123   -1.2 % z -0.07 (+2.1 pp) | ELEGIR n    72   +8.4 % z +0.31 (+2.0 pp)
+  set_handicap favorito 0.20-0.35                      p 0.29 | ENTRENO n   347  -13.5 % z -1.78 (-2.1 pp) | ELEGIR n   216  -29.4 % z -3.24 (-7.4 pp)
+  set_handicap favorito 0.35-0.50                      p 0.44 | ENTRENO n   825  -20.9 % z -5.78 (-7.6 pp) | ELEGIR n   424  -11.7 % z -2.29 (-3.1 pp)
+  set_handicap favorito 0.50-0.65                      p 0.56 | ENTRENO n  1056   -5.1 % z -2.08 (-0.6 pp) | ELEGIR n   649   -8.0 % z -2.57 (-2.4 pp)
+  set_handicap favorito 0.65-0.80                      p 0.72 | ENTRENO n   686   -1.5 % z -0.66 (+1.0 pp) | ELEGIR n   444   -7.6 % z -2.61 (-3.7 pp)
+  set_handicap favorito 0.80-0.90                      p 0.84 | ENTRENO n   432   -6.3 % z -2.87 (-3.7 pp) | ELEGIR n   277   -2.8 % z -1.12 (-0.8 pp)
+  set_handicap favorito 0.90-0.98                      p 0.94 | ENTRENO n   579   -4.1 % z -3.56 (-2.7 pp) | ELEGIR n   178   -3.6 % z -1.75 (-2.2 pp)
+  set_handicap no favorito 0.10-0.20                   p 0.15 | ENTRENO n   151  +18.3 % z +0.96 (+4.4 pp) | ELEGIR n    70  -32.1 % z -1.70 (-4.1 pp)
+  set_handicap no favorito 0.20-0.35                   p 0.29 | ENTRENO n   425  -15.9 % z -2.33 (-2.4 pp) | ELEGIR n   290  -16.0 % z -1.94 (-3.0 pp)
+  set_handicap no favorito 0.35-0.50                   p 0.43 | ENTRENO n   669  -15.0 % z -3.65 (-4.4 pp) | ELEGIR n   430   -1.0 % z -0.20 (+1.7 pp)
+  set_handicap no favorito 0.50-0.65                   p 0.56 | ENTRENO n   931   -2.5 % z -0.96 (+0.8 pp) | ELEGIR n   594   -4.1 % z -1.28 (-0.0 pp)
+  set_handicap no favorito 0.65-0.80                   p 0.71 | ENTRENO n   533   -4.7 % z -1.76 (-1.3 pp) | ELEGIR n   305   -1.3 % z -0.37 (+1.0 pp)
+  set_handicap no favorito 0.80-0.90                   p 0.85 | ENTRENO n   337   -5.9 % z -2.48 (-3.5 pp) | ELEGIR n   201   -0.5 % z -0.17 (+1.2 pp)
+  set_handicap no favorito 0.90-0.98                   p 0.95 | ENTRENO n   725   -4.0 % z -4.18 (-2.6 pp) | ELEGIR n   193   -4.2 % z -2.16 (-2.7 pp)
+  set_winner favorito 0.35-0.50                        p 0.44 | ENTRENO n   113  -14.2 % z -1.39 (-4.4 pp) | ELEGIR n   452   -6.8 % z -1.35 (-0.8 pp)
+  set_winner favorito 0.50-0.65                        p 0.58 | ENTRENO n   208   +5.4 % z +1.01 (+5.5 pp) | ELEGIR n   890  -11.0 % z -4.12 (-4.2 pp)
+  set_winner favorito 0.65-0.80                        p 0.72 | ENTRENO n   170   +1.1 % z +0.25 (+2.6 pp) | ELEGIR n   728   -4.0 % z -1.77 (-0.9 pp)
+  set_winner favorito 0.80-0.90                        p 0.85 | ENTRENO n    87   -6.1 % z -1.27 (-3.4 pp) | ELEGIR n   422   -2.7 % z -1.32 (-0.7 pp)
+  set_winner no favorito 0.20-0.35                     p 0.29 | ENTRENO n   126  -15.5 % z -1.22 (-1.8 pp) | ELEGIR n   527  -19.5 % z -3.20 (-3.8 pp)
+  set_winner no favorito 0.35-0.50                     p 0.43 | ENTRENO n   184  -13.2 % z -1.66 (-4.1 pp) | ELEGIR n   726  -10.1 % z -2.52 (-1.9 pp)
+  set_winner no favorito 0.50-0.65                     p 0.55 | ENTRENO n   148   -2.0 % z -0.30 (+1.4 pp) | ELEGIR n   663   -7.3 % z -2.22 (-2.1 pp)
+
+== H3 más barato que el teórico: 12 variantes, 3 con muestra, pasan 0, aprueban 0
+  set_handicap +1.5 ≥0.03                              p 0.58 | ENTRENO n  1994   -3.7 % z -1.91 (-0.2 pp) | ELEGIR n  1942   -4.4 % z -2.53 (-0.4 pp)
+  set_handicap +1.5 ≥0.05                              p 0.56 | ENTRENO n  1607   -3.7 % z -1.67 (+0.1 pp) | ELEGIR n  1561   -3.7 % z -1.87 (+0.1 pp)
+  set_handicap +1.5 ≥0.08                              p 0.53 | ENTRENO n   753   -4.5 % z -1.41 (-0.3 pp) | ELEGIR n   637   -3.8 % z -1.27 (+0.6 pp)
+
+TOTAL: 3 familias, 281 variantes (38 con muestra) · pasan ENTRENO+ELEGIR 0 (azar ~1.0) · aprueban 0 (azar ~0.05)

@@ -1,0 +1,109 @@
+
+## Greyhounds plazas observadas (fila) frente a deducidas del precio previo
+Knom  1.0     2.0     3.0  4.0
+K                             
+2       6  103638      52    0
+3       0     232  144529  140
+4       0       0     398    1
+  back <2 +20% original                       ENT n 3688 +1.7% z +0.96 cabe 49 AUD | ELE n 5420 +2.8% z +1.71 cabe 41 AUD | CIE n 3624 +2.6% z +1.01 cabe 16 AUD
+  back <2 +20% plazas coinciden               ENT n 2936 +4.2% z +1.96 cabe 48 AUD | ELE n 4764 +4.1% z +2.30 cabe 41 AUD | CIE n 2339 +7.5% z +2.26 cabe 17 AUD
+  back <2 +20% plazas observadas > deducidas (empates)ENT n 211 -9.7% z -2.51 cabe 69 AUD | ELE n 158 -16.7% z -3.21 cabe 64 AUD | CIE n 136 -5.5% z -0.85 cabe 32 AUD
+  back <2 +20% coinciden, sin 2020-21         ENT n 1422 +4.7% z +1.61 cabe 58 AUD | ELE n 4764 +4.1% z +2.30 cabe 41 AUD | CIE n 2339 +7.5% z +2.26 cabe 17 AUD
+  back <2 +35% original                       ENT n 447 +8.3% z +1.62 cabe 49 AUD | ELE n 637 +9.1% z +1.68 cabe 40 AUD | CIE n 732 +3.4% z +0.48 cabe 15 AUD
+  back <2 +35% plazas coinciden               ENT n 229 +21.6% z +2.41 cabe 47 AUD | ELE n 456 +11.2% z +1.63 cabe 40 AUD | CIE n 314 +11.2% z +1.00 cabe 20 AUD
+  back <2 +35% plazas observadas > deducidas (empates)ENT n 133 -4.1% z -0.65 cabe 57 AUD | ELE n 95 -8.5% z -0.92 cabe 45 AUD | CIE n 85 +15.2% z +1.36 cabe 16 AUD
+  back <2 +35% coinciden, sin 2020-21         ENT n 104 +10.4% z +0.81 cabe 62 AUD | ELE n 456 +11.2% z +1.63 cabe 40 AUD | CIE n 314 +11.2% z +1.00 cabe 20 AUD
+  C back +35% original                        ENT n 4936 -6.0% z -1.71 cabe 27 AUD | ELE n 6097 -10.8% z -3.03 cabe 20 AUD | CIE n 3635 -14.0% z -3.19 cabe 11 AUD
+  C lay −35% original                         ENT n 7010 -0.5% z -0.85 cabe 63 AUD | ELE n 5794 -0.1% z -0.09 cabe 50 AUD | CIE n 4088 +2.7% z +2.70 cabe 37 AUD
+  C back +35% plazas coinciden                ENT n 3661 -5.5% z -1.08 cabe 22 AUD | ELE n 5284 -13.3% z -3.26 cabe 19 AUD | CIE n 2625 -14.8% z -2.46 cabe 9 AUD
+  C lay −35% plazas coinciden                 ENT n 5938 -0.7% z -1.13 cabe 63 AUD | ELE n 5109 -0.2% z -0.32 cabe 51 AUD | CIE n 3048 +1.6% z +1.41 cabe 38 AUD
+  C back +35% plazas observadas > deducidas   ENT n 475 -3.6% z -0.99 cabe 64 AUD | ELE n 237 +2.0% z +0.27 cabe 50 AUD | CIE n 176 -14.0% z -1.42 cabe 26 AUD
+  C lay −35% plazas observadas > deducidas    ENT n 16 +nan% z +nan cabe 0 AUD | ELE n 11 +nan% z +nan cabe 0 AUD | CIE n 3 +nan% z +nan cabe 0 AUD
+
+## Harness plazas observadas (fila) frente a deducidas del precio previo
+Knom  1.0   2.0    3.0  4.0  5.0
+K                               
+2       2  9468      3    0    0
+3       0    29  42215   41    1
+4       0     0    109    0    0
+  back <2 +20% original                       ENT n 1494 -3.4% z -1.12 cabe 55 AUD | ELE n 984 +7.9% z +1.72 cabe 48 AUD | CIE n 1013 +1.1% z +0.22 cabe 29 AUD
+  back <2 +20% plazas coinciden               ENT n 969 -8.6% z -2.18 cabe 56 AUD | ELE n 788 +7.0% z +1.36 cabe 50 AUD | CIE n 686 +2.9% z +0.50 cabe 35 AUD
+  back <2 +20% plazas observadas > deducidas (empates)ENT n 26 -8.7% z -1.23 cabe 77 AUD | ELE n 18 +nan% z +nan cabe 0 AUD | CIE n 16 +nan% z +nan cabe 0 AUD
+  back <2 +20% coinciden, sin 2020-21         ENT n 419 -17.7% z -3.22 cabe 66 AUD | ELE n 788 +7.0% z +1.36 cabe 50 AUD | CIE n 686 +2.9% z +0.50 cabe 35 AUD
+  back <2 +35% original                       ENT n 546 -13.2% z -2.25 cabe 58 AUD | ELE n 414 +9.9% z +1.25 cabe 57 AUD | CIE n 463 +5.5% z +0.68 cabe 31 AUD
+  back <2 +35% plazas coinciden               ENT n 382 -20.3% z -2.83 cabe 59 AUD | ELE n 325 +8.0% z +0.90 cabe 61 AUD | CIE n 317 +8.2% z +0.89 cabe 40 AUD
+  back <2 +35% plazas observadas > deducidas (empates)ENT n 13 +nan% z +nan cabe 0 AUD | ELE n 14 +nan% z +nan cabe 0 AUD | CIE n 7 +nan% z +nan cabe 0 AUD
+  back <2 +35% coinciden, sin 2020-21         ENT n 156 -34.2% z -3.58 cabe 72 AUD | ELE n 325 +8.0% z +0.90 cabe 61 AUD | CIE n 317 +8.2% z +0.89 cabe 40 AUD
+  C back +35% original                        ENT n 7991 +12.5% z +3.28 cabe 24 AUD | ELE n 3290 +12.4% z +2.24 cabe 27 AUD | CIE n 3070 +18.2% z +3.06 cabe 15 AUD
+  C lay −35% original                         ENT n 2266 +2.6% z +2.04 cabe 60 AUD | ELE n 1785 +4.2% z +2.52 cabe 53 AUD | CIE n 2398 +3.3% z +2.11 cabe 44 AUD
+  C back +35% plazas coinciden                ENT n 3557 +2.0% z +0.36 cabe 25 AUD | ELE n 2522 +8.4% z +1.35 cabe 27 AUD | CIE n 2334 +20.4% z +2.99 cabe 15 AUD
+  C lay −35% plazas coinciden                 ENT n 1476 +1.8% z +1.13 cabe 59 AUD | ELE n 1368 +4.2% z +2.18 cabe 53 AUD | CIE n 1660 +3.1% z +1.63 cabe 45 AUD
+  C back +35% plazas observadas > deducidas   ENT n 48 +30.3% z +1.64 cabe 65 AUD | ELE n 33 +10.0% z +0.69 cabe 36 AUD | CIE n 23 -15.3% z -0.49 cabe 28 AUD
+  C lay −35% plazas observadas > deducidas    ENT n 25 +8.0% z +2.15 cabe 78 AUD | ELE n 18 +nan% z +nan cabe 0 AUD | CIE n 16 +nan% z +nan cabe 0 AUD
+
+## Thoroughbreds plazas observadas (fila) frente a deducidas del precio previo
+Knom    2.0     3.0  4.0
+K                       
+2     10514       1    0
+3        24  107339   10
+4         0     420    0
+  back <2 +20% original                       ENT n 499 +9.3% z +1.77 cabe 47 AUD | ELE n 296 +1.2% z +0.19 cabe 49 AUD | CIE n 814 +4.9% z +1.19 cabe 45 AUD
+  back <2 +20% plazas coinciden               ENT n 440 +13.3% z +2.33 cabe 47 AUD | ELE n 272 +2.1% z +0.30 cabe 49 AUD | CIE n 748 +5.5% z +1.27 cabe 46 AUD
+  back <2 +20% plazas observadas > deducidas (empates)ENT n 25 -22.9% z -2.18 cabe 76 AUD | ELE n 7 +nan% z +nan cabe 0 AUD | CIE n 19 +nan% z +nan cabe 0 AUD
+  back <2 +20% coinciden, sin 2020-21         ENT n 270 +15.7% z +2.11 cabe 48 AUD | ELE n 272 +2.1% z +0.30 cabe 49 AUD | CIE n 748 +5.5% z +1.27 cabe 46 AUD
+  back <2 +35% original                       ENT n 81 +35.5% z +2.56 cabe 51 AUD | ELE n 52 +18.9% z +1.07 cabe 55 AUD | CIE n 141 +34.4% z +2.92 cabe 43 AUD
+  back <2 +35% plazas coinciden               ENT n 58 +55.9% z +3.23 cabe 50 AUD | ELE n 41 +19.1% z +0.95 cabe 60 AUD | CIE n 118 +36.1% z +2.73 cabe 45 AUD
+  back <2 +35% plazas observadas > deducidas (empates)ENT n 17 +nan% z +nan cabe 0 AUD | ELE n 5 +nan% z +nan cabe 0 AUD | CIE n 14 +nan% z +nan cabe 0 AUD
+  back <2 +35% coinciden, sin 2020-21         ENT n 36 +75.2% z +3.76 cabe 49 AUD | ELE n 41 +19.1% z +0.95 cabe 60 AUD | CIE n 118 +36.1% z +2.73 cabe 45 AUD
+  C back +35% original                        ENT n 2078 +6.7% z +0.83 cabe 17 AUD | ELE n 930 -5.7% z -0.48 cabe 17 AUD | CIE n 1418 +13.2% z +1.61 cabe 18 AUD
+  C lay −35% original                         ENT n 232 +8.8% z +3.97 cabe 66 AUD | ELE n 119 +5.9% z +1.82 cabe 57 AUD | CIE n 489 +4.5% z +2.53 cabe 57 AUD
+  C back +35% plazas coinciden                ENT n 1965 +9.7% z +1.06 cabe 16 AUD | ELE n 858 -6.4% z -0.45 cabe 15 AUD | CIE n 1221 +14.4% z +1.64 cabe 19 AUD
+  C lay −35% plazas coinciden                 ENT n 230 +8.9% z +3.99 cabe 66 AUD | ELE n 109 +5.7% z +1.65 cabe 57 AUD | CIE n 423 +3.8% z +1.94 cabe 59 AUD
+  C back +35% plazas observadas > deducidas   ENT n 59 -4.8% z -0.32 cabe 63 AUD | ELE n 28 -5.2% z -0.47 cabe 69 AUD | CIE n 25 -16.4% z -1.34 cabe 34 AUD
+  C lay −35% plazas observadas > deducidas    ENT n 0 +nan% z +nan cabe 0 AUD | ELE n 1 +nan% z +nan cabe 0 AUD | CIE n 1 +nan% z +nan cabe 0 AUD
+
+## Trotones: lay al BSP acortado ≥35 % (y ≥20 %), cuota 20+ a la hora programada
+  ≥20%, comisión 5%                           ENT n 37012 +0.3% z +3.51 cabe 81 AUD | ELE n 18040 +0.3% z +2.61 cabe 81 AUD | CIE n 16410 +0.5% z +4.02 cabe 81 AUD
+  ≥20%, comisión 8%                           ENT n 37012 +0.2% z +2.50 cabe 81 AUD | ELE n 18040 +0.2% z +1.91 cabe 81 AUD | CIE n 16410 +0.4% z +3.34 cabe 81 AUD
+fecha         2020      2021      2022      2023      2024     2025     2026
+n         10857.00  10022.00  10990.00  11804.00  10175.00  9552.00  8064.00
+roi           0.18      0.33      0.31      0.28      0.37     0.44     0.40
+A/E BSP       0.88      0.84      0.86      0.85      0.80     0.79     0.80
+A/E prog      1.24      1.18      1.21      1.20      1.14     1.11     1.12
+est          ACT       NSW     NZ       QLD       SA      TAS       VIC        WA
+n         486.00  25471.00  45.00  11400.00  3928.00  2445.00  16040.00  11649.00
+roi         0.16      0.41  -3.12      0.43    -0.15     0.18      0.33      0.22
+A/E BSP     0.84      0.81   2.26      0.80     0.98     0.89      0.83      0.85
+A/E prog    1.16      1.16   3.05      1.14     1.38     1.22      1.16      1.19
+bsp       (0, 10]  (10, 15]  (15, 20]  (20, 30]  (30, 50]  (50, 1000]
+n          125.00   1993.00   8593.00  13999.00  14676.00    32078.00
+roi         -2.09      1.17      0.48      0.43      0.21        0.24
+A/E BSP      1.11      0.80      0.87      0.85      0.87        0.71
+A/E prog     3.41      1.35      1.19      1.17      1.21        1.02
+bvol      (-1.0, 20.0]  (20.0, 100.0]  (100.0, 500.0]  (500.0, 1000000000.0]
+n               914.00       26935.00        41255.00                2360.00
+roi               0.48           0.21            0.46                  -0.77
+A/E BSP           0.28           0.82            0.82                   1.11
+A/E prog          0.41           1.15            1.14                   1.70
+  ≥35%, comisión 5%                           ENT n 19676 +0.5% z +4.63 cabe 81 AUD | ELE n 9107 +0.4% z +2.23 cabe 82 AUD | CIE n 8154 +0.6% z +3.92 cabe 81 AUD
+  ≥35%, comisión 8%                           ENT n 19676 +0.4% z +3.86 cabe 81 AUD | ELE n 9107 +0.3% z +1.72 cabe 82 AUD | CIE n 8154 +0.5% z +3.44 cabe 81 AUD
+fecha        2020     2021     2022     2023     2024     2025     2026
+n         5784.00  5243.00  5965.00  6137.00  5113.00  4685.00  4012.00
+roi          0.52     0.46     0.47     0.34     0.50     0.54     0.58
+A/E BSP      0.82     0.79     0.79     0.84     0.74     0.72     0.72
+A/E prog     1.29     1.25     1.25     1.32     1.20     1.15     1.16
+est          ACT       NSW     NZ      QLD       SA      TAS      VIC       WA
+n         245.00  14059.00  26.00  5749.00  2047.00  1052.00  7849.00  5912.00
+roi        -0.53      0.63   1.39     0.57    -0.07    -0.28     0.52     0.35
+A/E BSP     1.37      0.75   1.34     0.76     0.97     1.02     0.75     0.78
+A/E prog    2.09      1.18   1.90     1.24     1.54     1.61     1.19     1.24
+bsp       (0, 10]  (10, 15]  (15, 20]  (20, 30]  (30, 50]  (50, 1000]
+n          125.00   1978.00   3956.00   6288.00   7066.00    17526.00
+roi         -2.09      1.18      0.91      0.89      0.24        0.28
+A/E BSP      1.11      0.79      0.80      0.75      0.87        0.67
+A/E prog     3.41      1.34      1.23      1.16      1.36        1.07
+bvol      (-1.0, 20.0]  (20.0, 100.0]  (100.0, 500.0]  (500.0, 1000000000.0]
+n               479.00       14148.00        20872.00                1440.00
+roi               0.39           0.35            0.62                  -0.14
+A/E BSP           0.26           0.72            0.78                   0.97
+A/E prog          0.42           1.14            1.23                   1.69

@@ -5,6 +5,10 @@ Etapas:
   cielo  : Open-Meteo archive (ERA5) a la hora del saque y 3 h siguientes, 2006-2026: nubes (total/bajas), radiación
            directa, humedad relativa, punto de rocío, temperatura                                               → cielo.jsonl.gz
   vis    : Open-Meteo historical-forecast 2022-2026: visibilidad, nubes bajas, weather_code (niebla 45/48)     → vis.jsonl.gz
+  metar  : observaciones METAR/ASOS del aeropuerto más cercano (Iowa Environmental Mesonet, gratis): visibilidad, capas de
+           nubes (tipo y altura), temperatura, rocío, viento, fenómenos (niebla FG/BR, lluvia, nieve), de −1 h a +4 h del
+           saque, 2006-2026. Una petición por estación y temporada (agosto-febrero)                         → metar.jsonl.gz
+  (22/12: Open-Meteo no respondía desde GitHub Actions —«handshake timed out»— y las etapas cielo/vis no dieron datos)
 Uso: python3 -I datos.py <etapa> <games.csv> <dir_salida>"""
 import sys, os, json, gzip, csv, time, math, urllib.request, urllib.parse, urllib.error
 from collections import Counter
@@ -24,6 +28,10 @@ EST = {'ATL97': (33.7554, -84.4008), 'BAL00': (39.2780, -76.6227), 'BOS00': (42.
        'PHI00': (39.9008, -75.1675), 'PHO00': (33.5276, -112.2626), 'PIT00': (40.4468, -80.0158), 'SDG00': (32.7831, -117.1196),
        'SEA00': (47.5952, -122.3316), 'SFO00': (37.7136, -122.3863), 'SFO01': (37.4030, -121.9700), 'TAM00': (27.9759, -82.5033),
        'WAS00': (38.9078, -76.8645)}
+METAR = {'BAL00': 'BWI', 'BOS00': 'OWD', 'BUF00': 'BUF', 'CAR00': 'CLT', 'CHI98': 'MDW', 'CIN00': 'LUK', 'CLE00': 'BKL', 'DEN00': 'DEN',
+         'GNB00': 'GRB', 'JAX00': 'JAX', 'KAN00': 'MKC', 'LAX97': 'TOA', 'LAX99': 'CQT', 'MIA00': 'OPF', 'MIN98': 'MSP', 'NAS00': 'BNA',
+         'NYC00': 'TEB', 'NYC01': 'TEB', 'OAK00': 'OAK', 'PHI00': 'PHL', 'PIT00': 'AGC', 'SDG00': 'SAN', 'SEA00': 'BFI', 'SFO00': 'SFO',
+         'SFO01': 'SJC', 'TAM00': 'TPA', 'WAS00': 'DCA'}
 FALTAN = ['BUF00', 'PIT00', 'TAM00', 'OAK00', 'SDG00', 'SFO00', 'NYC00', 'LAX97']
 NY, UTC = ZoneInfo('America/New_York'), ZoneInfo('UTC')
 
@@ -31,7 +39,7 @@ NY, UTC = ZoneInfo('America/New_York'), ZoneInfo('UTC')
 def log(*a): print(f'[{(time.time() - T0) / 60:6.1f} min]', *a, flush=True)
 
 
-def get(url, pausa=0.0, n=6, data=None):
+def get(url, pausa=0.0, n=6, data=None, texto=False):
     host = urllib.parse.urlparse(url).netloc
     for i in range(n):
         if pausa: time.sleep(pausa)
@@ -39,7 +47,7 @@ def get(url, pausa=0.0, n=6, data=None):
             with urllib.request.urlopen(urllib.request.Request(url, headers=CAB, data=data), timeout=120) as r:
                 b = r.read(); HTTP[host + ' ok'] += 1
                 if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-                return json.loads(b)
+                return b.decode() if texto else json.loads(b)
         except urllib.error.HTTPError as e:
             HTTP[f'{host} {e.code}'] += 1
             if e.code == 429: time.sleep(65 * (i + 1)); continue
@@ -108,8 +116,8 @@ if ETAPA == 'orient':
     for sid in FALTAN:
         lat, lon = EST[sid]; d = None
         q = f'[out:json][timeout:90];(way(around:900,{lat},{lon})[leisure=pitch];way(around:900,{lat},{lon})[leisure=stadium];way(around:900,{lat},{lon})[building=stadium];);out geom tags;'
-        for url in ESPEJOS:
-            d = get(url, pausa=3, n=3, data=urllib.parse.urlencode({'data': q}).encode())
+        for url in ESPEJOS * 3:
+            d = get(url, pausa=5, n=2, data=urllib.parse.urlencode({'data': q}).encode())
             if d and d.get('elements'): break
         cand = []
         for w in (d or {}).get('elements', []):
@@ -129,4 +137,28 @@ elif ETAPA == 'cielo':
 elif ETAPA == 'vis':
     V = ['visibility', 'cloud_cover_low', 'cloud_cover', 'weather_code', 'direct_radiation', 'wind_speed_10m', 'wind_direction_10m']
     wjsonl('vis.jsonl.gz', meteo('https://historical-forecast-api.open-meteo.com/v1/forecast', V, 2022, nombre='vis'))
+elif ETAPA == 'metar':
+    G = [r for r in partidos(2006) if r['stadium_id'] in METAR]
+    por = {}
+    for r in G:
+        t = r['t0']; temp = t.year if t.month >= 7 else t.year - 1
+        por.setdefault((METAR[r['stadium_id']], temp), []).append(r)
+    log('metar: partidos', len(G), 'estación-temporada', len(por))
+    out = []
+    for j, ((est, temp), rs) in enumerate(sorted(por.items())):
+        q = [('station', est)] + [('data', v) for v in ('vsby', 'skyc1', 'skyl1', 'skyc2', 'skyl2', 'skyc3', 'skyl3', 'tmpf', 'dwpf', 'sknt', 'drct', 'gust', 'wxcodes')] + \
+            [('year1', temp), ('month1', 8), ('day1', 1), ('year2', temp + 1), ('month2', 2), ('day2', 28), ('tz', 'Etc/UTC'), ('format', 'onlycomma'),
+             ('latlon', 'no'), ('missing', 'M'), ('trace', 'T'), ('direct', 'no'), ('report_type', 3), ('report_type', 4)]
+        txt = get('https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?' + urllib.parse.urlencode(q), pausa=1.5, texto=True) or ''
+        filas = list(csv.DictReader(txt.splitlines()))
+        obs = []
+        for x in filas:
+            try: obs.append((datetime.fromisoformat(x['valid'].replace(' ', 'T')).replace(tzinfo=UTC), x))
+            except Exception: pass
+        for r in rs:
+            a, b = r['t0'] - timedelta(hours=1), r['t0'] + timedelta(hours=4)
+            o = [{k: v for k, v in x.items() if k != 'station'} for t, x in obs if a <= t <= b]
+            out.append({'game_id': r['game_id'], 'est': est, 'obs': o})
+        if j % 25 == 0: log('metar', j, '/', len(por), est, temp, 'filas', len(filas), dict(HTTP))
+    wjsonl('metar.jsonl.gz', out)
 log('fin', dict(HTTP))
