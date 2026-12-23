@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 14:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-23 14:40 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 | directo_lab | Al Ittihad Kalba – Baniyas | Menos de 2,5 goles del partido (iba 1-1, min 78) | 1,75 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Laci – Skenderbeu | Menos de 2,5 goles del partido (iba 1-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Partizani – AF Elbasani | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -39,8 +40,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-23 | directo_lab | Sukhothai FC – BG Pathum United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Naft Masjed Soleyman FC – Havadar SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 3-2 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Yokohama FC – Yokohama F.Marinos | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | Bandirmaspor – Gençlerbirliği | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-23 | directo_lab | Shimizu S-Pulse – Kashima Antlers | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-23 | directo_lab | Bandirmaspor – Gençlerbirliği | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 0-2 | 0,00 € |
+| 2026-12-23 | directo_lab | Shimizu S-Pulse – Kashima Antlers | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-23 | directo_lab | Rasisalai United – Prachuap FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Sanfrecce Hiroshima – Gamba Osaka | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-23 | directo_lab | Niroye Zamini – Naft Bandar Abbas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
