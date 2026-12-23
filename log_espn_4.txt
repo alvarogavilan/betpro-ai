@@ -1,0 +1,10 @@
+womens-college-basketball 2026 partidos 2611 con cuotas 365 2 min
+womens-college-basketball 2025 partidos 6030 con cuotas 1078 8 min
+womens-college-basketball 2024 partidos 5968 con cuotas 1509 13 min
+womens-college-basketball 2023 partidos 5908 con cuotas 3464 18 min
+womens-college-basketball 2022 partidos 5828 con cuotas 5165 24 min
+womens-college-basketball 2021 partidos 5534 con cuotas 4563 29 min
+womens-college-basketball 2020 partidos 3823 con cuotas 1143 32 min
+womens-college-basketball 2019 partidos 5434 con cuotas 1394 37 min
+womens-college-basketball 2018 partidos 5658 con cuotas 171 42 min
+errores {} 42.3 min
