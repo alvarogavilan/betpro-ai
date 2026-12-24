@@ -1,0 +1,59 @@
+variantes 93 · pasan ENTRENO y ELEGIR 61
+
+Las 8 primeras (solo ENTRENO y ELEGIR)
+k=2 EV≥0% cuota≤12
+    ENTRENO n 16197 (197.0/mes) cuota  14.28 acierta 12.5% · EV  +10.8% · cierre  +9.89% (z +79.7) · real   +7.99% (z +2.63; frente a lo esperado -0.63) · crece 1451.37
+    ELEGIR n 10567 (181.2/mes) cuota  15.00 acierta 12.2% · EV   +9.7% · cierre  +8.08% (z +43.2) · real   +9.98% (z +2.59; frente a lo esperado +0.49) · crece 844.18
+k=2 EV≥1% cuota≤12
+    ENTRENO n 13630 (165.7/mes) cuota  15.51 acierta 11.2% · EV  +12.3% · cierre +11.15% (z +82.8) · real   +9.08% (z +2.62; frente a lo esperado -0.60) · crece 1420.36
+    ELEGIR n  8213 (140.8/mes) cuota  16.89 acierta 10.5% · EV  +11.6% · cierre  +9.69% (z +45.3) · real  +10.64% (z +2.23; frente a lo esperado +0.20) · crece 832.22
+k=2 EV≥-1% cuota≤12
+    ENTRENO n 18733 (227.7/mes) cuota  13.28 acierta 13.6% · EV   +9.5% · cierre  +8.65% (z +73.4) · real   +6.58% (z +2.41; frente a lo esperado -0.76) · crece 1387.98
+    ELEGIR n 12838 (220.1/mes) cuota  13.61 acierta 13.5% · EV   +8.2% · cierre  +6.88% (z +40.8) · real   +7.82% (z +2.36; frente a lo esperado +0.29) · crece 825.89
+k=2 EV≥-2% cuota≤12
+    ENTRENO n 20762 (251.7/mes) cuota  12.62 acierta 14.2% · EV   +8.5% · cierre  +7.76% (z +68.4) · real   +4.61% (z +1.84; frente a lo esperado -1.26) · crece 1302.07
+    ELEGIR n 14677 (251.7/mes) cuota  12.74 acierta 14.4% · EV   +7.1% · cierre  +5.80% (z +37.4) · real   +6.67% (z +2.24; frente a lo esperado +0.29) · crece 720.77
+k=2 EV≥1% cuota≤3
+    ENTRENO n  5651 ( 68.7/mes) cuota   5.50 acierta 21.2% · EV   +8.7% · cierre  +7.42% (z +50.0) · real   +7.50% (z +2.52; frente a lo esperado +0.03) · crece 839.34
+    ELEGIR n  2722 ( 47.1/mes) cuota   5.51 acierta 22.2% · EV   +7.7% · cierre  +7.08% (z +26.9) · real  +10.59% (z +2.55; frente a lo esperado +0.85) · crece 523.02
+k=2 EV≥0% cuota≤3
+    ENTRENO n  7442 ( 90.5/mes) cuota   5.23 acierta 22.6% · EV   +7.3% · cierre  +6.25% (z +47.9) · real   +6.89% (z +2.84; frente a lo esperado +0.27) · crece 835.06
+    ELEGIR n  4265 ( 73.4/mes) cuota   5.16 acierta 23.3% · EV   +6.0% · cierre  +5.44% (z +28.2) · real   +6.77% (z +2.07; frente a lo esperado +0.41) · crece 521.64
+k=2 EV≥-1% cuota≤3
+    ENTRENO n  9339 (113.5/mes) cuota   5.02 acierta 23.6% · EV   +6.1% · cierre  +5.02% (z +42.6) · real   +4.89% (z +2.36; frente a lo esperado -0.06) · crece 710.95
+    ELEGIR n  5889 (101.0/mes) cuota   4.92 acierta 24.3% · EV   +4.7% · cierre  +4.25% (z +26.2) · real   +4.79% (z +1.76; frente a lo esperado +0.20) · crece 464.17
+k=3 EV≥0% cuota≤3
+    ENTRENO n  4683 ( 57.3/mes) cuota  12.18 acierta 10.4% · EV  +12.9% · cierre +11.18% (z +53.4) · real   +9.02% (z +1.74; frente a lo esperado -0.42) · crece 640.90
+    ELEGIR n  2656 ( 45.7/mes) cuota  11.93 acierta 10.8% · EV  +10.8% · cierre  +9.77% (z +30.7) · real   +4.54% (z +0.70; frente a lo esperado -0.81) · crece 399.56
+
+Mejor de cada tamaño, con su EXAMEN
+k=2 EV≥0% cuota≤12
+    ENTRENO n 16197 (197.0/mes) cuota  14.28 acierta 12.5% · EV  +10.8% · cierre  +9.89% (z +79.7) · real   +7.99% (z +2.63; frente a lo esperado -0.63) · crece 1451.37
+    ELEGIR n 10567 (181.2/mes) cuota  15.00 acierta 12.2% · EV   +9.7% · cierre  +8.08% (z +43.2) · real   +9.98% (z +2.59; frente a lo esperado +0.49) · crece 844.18
+    EXAMEN n  3227 (114.9/mes) cuota  14.88 acierta 13.6% · EV   +8.0% · cierre  +5.55% (z +20.3) · real  +15.83% (z +2.23; frente a lo esperado +1.45) · crece 255.45
+k=3 EV≥0% cuota≤3
+    ENTRENO n  4683 ( 57.3/mes) cuota  12.18 acierta 10.4% · EV  +12.9% · cierre +11.18% (z +53.4) · real   +9.02% (z +1.74; frente a lo esperado -0.42) · crece 640.90
+    ELEGIR n  2656 ( 45.7/mes) cuota  11.93 acierta 10.8% · EV  +10.8% · cierre  +9.77% (z +30.7) · real   +4.54% (z +0.70; frente a lo esperado -0.81) · crece 399.56
+    EXAMEN n   797 ( 28.6/mes) cuota  10.70 acierta 14.1% · EV   +9.2% · cierre  +7.46% (z +15.0) · real  +25.23% (z +1.90; frente a lo esperado +1.33) · crece 163.92
+k=4 EV≥0% cuota≤3
+    ENTRENO n  3351 ( 41.0/mes) cuota  28.56 acierta  4.8% · EV  +18.7% · cierre +16.17% (z +53.6) · real  +12.15% (z +1.21; frente a lo esperado -0.40) · crece 388.52
+    ELEGIR n  1848 ( 32.0/mes) cuota  27.64 acierta  4.8% · EV  +15.7% · cierre +14.24% (z +30.8) · real   -0.77% (z -0.07; frente a lo esperado -1.28) · crece 243.22
+    EXAMEN n   533 ( 19.1/mes) cuota  24.07 acierta  8.4% · EV  +13.6% · cierre +11.24% (z +16.5) · real  +53.82% (z +1.72; frente a lo esperado +1.36) · crece 104.75
+k=5 EV≥-1% cuota≤3
+    ENTRENO n  3287 ( 40.2/mes) cuota  61.11 acierta  2.5% · EV  +21.2% · cierre +18.08% (z +51.5) · real   -2.67% (z -0.20; frente a lo esperado -1.57) · crece 218.48
+    ELEGIR n  2030 ( 35.1/mes) cuota  57.39 acierta  3.0% · EV  +16.8% · cierre +15.24% (z +31.1) · real   +1.15% (z +0.07; frente a lo esperado -0.85) · crece 144.52
+    EXAMEN n   692 ( 24.8/mes) cuota  46.22 acierta  4.5% · EV  +13.7% · cierre +10.71% (z +15.3) · real  +57.46% (z +1.41; frente a lo esperado +1.15) · crece 63.01
+k=6 EV≥-2% cuota≤3
+    ENTRENO n  3109 ( 38.0/mes) cuota 132.13 acierta  1.4% · EV  +23.4% · cierre +19.70% (z +47.9) · real  +13.22% (z +0.59; frente a lo esperado -0.29) · crece 112.57
+    ELEGIR n  2043 ( 35.3/mes) cuota 122.49 acierta  1.9% · EV  +17.6% · cierre +15.74% (z +27.9) · real   +3.37% (z +0.16; frente a lo esperado -0.59) · crece 71.98
+    EXAMEN n   767 ( 27.5/mes) cuota  95.55 acierta  2.3% · EV  +13.4% · cierre  +9.77% (z +13.7) · real  +76.95% (z +1.02; frente a lo esperado +0.89) · crece 27.75
+k=8 EV≥-1% cuota≤2
+    ENTRENO n   402 (  5.0/mes) cuota  65.88 acierta  1.2% · EV  +31.5% · cierre +28.11% (z +25.1) · real  -18.10% (z -0.48; frente a lo esperado -1.23) · crece 60.72
+    ELEGIR n   256 (  4.5/mes) cuota  48.18 acierta  5.1% · EV  +26.7% · cierre +24.21% (z +16.6) · real  +76.42% (z +1.38; frente a lo esperado +0.94) · crece 55.66
+    EXAMEN n   127 (  4.6/mes) cuota  36.08 acierta  2.4% · EV  +21.5% · cierre +17.95% (z  +9.6) · real  +20.71% (z +0.30; frente a lo esperado +0.04) · crece 42.23
+k=10 EV≥-2% cuota≤12
+    ENTRENO n  3512 ( 43.1/mes) cuota 4026497.44 acierta  0.0% · EV  +72.6% · cierre +64.34% (z +64.0) · real   -6.63% (z -0.07; frente a lo esperado -0.76) · crece 0.04
+    ELEGIR n  2446 ( 42.3/mes) cuota 3324147.53 acierta  0.1% · EV  +59.5% · cierre +47.34% (z +37.4) · real +802.45% (z +1.01; frente a lo esperado +0.95) · crece 0.03
+    EXAMEN n   860 ( 30.8/mes) cuota 2118278.50 acierta  0.0% · EV  +41.8% · cierre +28.32% (z +20.0) · real -100.00% (z -860000000.00; frente a lo esperado -90.59) · crece 0.01
+
+ELEGIDA k=2 EV≥0% cuota≤12 · EXAMEN n  3227 (114.9/mes) cuota  14.88 acierta 13.6% · EV   +8.0% · cierre  +5.55% (z +20.3) · real  +15.83% (z +2.23; frente a lo esperado +1.45) · crece 255.45 → APRUEBA

@@ -1173,3 +1173,14 @@ Argentina, Austria, Brasil, China, Dinamarca, EE. UU., Finlandia, Irlanda, Japó
 - Cartera combinada, €/mes esperados con y sin ellas (`salida/combinada_mundo.txt`): 1.000 € 52→60, 3.000 € 128→158, 5.000 € 183→235, 10.000 € 294→398.
 Límites: el EV de estas ligas se mide con la misma cuota de Betfair que las elige, así que no es una comprobación independiente. Falta saber si Bet365 España ofrece ahí la promo.
 Papel: `cand4`, examen el 06/04/2027 con el mismo criterio que la 3.ª regla.
+
+## Comisión del 2 %, combinadas aumentadas y NFL a 17 puntos (24/12/2026, pago_anticipado/)
+**Comisión.** La ayuda de Betfair (support.betfair.com/es, respuesta 3214, y betfair.es/es/conocenos) da una tasa base del 2 % a residentes en España; otras webs dicen 5 %. Leído en resúmenes de búsqueda, sin comprobar en la cuenta. Hasta hoy se calculaba con el 5 %.
+Cartera combinada, €/mes esperados jul-2024 a hoy, 5 % → 2 %: 1.000 € 52→66, 3.000 € 128→159, 5.000 € 184→227, 10.000 € 298→351. Con las 15 ligas (desde ago-2025): 60→77, 158→199, 235→293, 398→483. En esos 16 meses lo real queda por debajo de lo esperado (3.000 €: +76). Papel: `cand5` = 2.ª regla con el 2 %, examen aparte.
+
+**Combinadas aumentadas** (combinadas_bono.py, combinadas_dinero.py, sistema_bono.py, sistema_dudas.py). Tabla de guías y bet365 Alemania: 2,5 % dobles, 5 % triples, 7,5 % cuádruples, 10 % quíntuples… 100 % con 20. No se paga si solo gana por el pago anticipado. En España, sin confirmar la tabla.
+- Dobles con EV ≥ 0: esperado al cierre +9,9 / +8,1 / +5,6 %; real +8,0 / +10,0 / +15,8 % (z 2,63 / 2,59 / 2,23). Pasan el examen fijado antes de mirar.
+- Pero con el mismo riesgo rinden menos que las sencillas (49 frente a 61 €/mes con 3.000 €): una doble repite el riesgo de las sencillas y solo añade el bono.
+- Añadir un sistema (N 14, EV ≥ 0, cuota ≤ 2): primera pasada 44→56 €/mes, justo por encima del listón (+11 %). Repetido con más simulaciones: 40→49, mejora por riesgo del 7-9 %, y 3-4 % con las 15 ligas. **No llega al listón del 10 %**: no se suma a ninguna cifra.
+
+**NFL, 17 puntos** (nfl_17.py, nfl_nba_bet365.py, nfl_bet365_dudas.py). La oferta salta sin ganar en el 1,03 % de las apuestas y vale 2,7 puntos, casi el margen. Con las cuotas de Bet365 del archivo de ESPN salía EV +4,5 % y real +11,7 % (z 2,71): **falso**. El hándicap guardado de Bet365 solo coincide con el cierre en el 24 % (las otras casas, 63 %): es de otra hora. Con la foto buena quedan 32 partidos. Sin datos para demostrarlo. NBA: el archivo no trae moneyline de Bet365 utilizable.

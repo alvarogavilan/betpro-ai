@@ -1,0 +1,21 @@
+bono 1.0 
+SOLO SENCILLAS
+   ENTRENO esperado  +169 €/mes ±  350 (ratio 0.483) · dio  +152 (z frente a lo esperado -0.45) · meses verdes 67% · días verdes 50% · racha -1187 · apostado/mes S 3676 D 0 T 0 C 0 · 18 días/mes
+   ELEGIR esperado  +123 €/mes ±  317 (ratio 0.388) · dio  +105 (z frente a lo esperado -0.44) · meses verdes 61% · días verdes 48% · racha -921 · apostado/mes S 2917 D 0 T 0 C 0 · 18 días/mes
+   EXAMEN esperado   +44 €/mes ±  226 (ratio 0.196) · dio   +67 (z frente a lo esperado +0.54) · meses verdes 48% · días verdes 47% · racha -1409 · apostado/mes S 1545 D 0 T 0 C 0 · 14 días/mes
+
+Mejores en ELEGIR
+ N 14 EV≥0% cuota≤2
+    ENTRENO esperado  +181 €/mes ±  371 (ratio 0.488) · dio  +182 (z frente a lo esperado +0.02) · meses verdes 69% · días verdes 48% · racha -1263 · apostado/mes S 3486 D 117 T 72 C 66 · 18 días/mes · A IGUAL VAIVÉN +171 €/mes
+    ELEGIR esperado  +133 €/mes ±  339 (ratio 0.392) · dio  +152 (z frente a lo esperado +0.43) · meses verdes 68% · días verdes 48% · racha -1012 · apostado/mes S 2726 D 140 T 59 C 66 · 19 días/mes · A IGUAL VAIVÉN +124 €/mes
+ N 10 EV≥0% cuota≤2
+    ENTRENO esperado  +181 €/mes ±  373 (ratio 0.486) · dio  +175 (z frente a lo esperado -0.14) · meses verdes 67% · días verdes 48% · racha -1216 · apostado/mes S 3486 D 124 T 75 C 56 · 18 días/mes · A IGUAL VAIVÉN +170 €/mes
+    ELEGIR esperado  +132 €/mes ±  338 (ratio 0.390) · dio  +157 (z frente a lo esperado +0.57) · meses verdes 70% · días verdes 48% · racha -978 · apostado/mes S 2743 D 133 T 58 C 57 · 19 días/mes · A IGUAL VAIVÉN +124 €/mes
+ N 14 EV≥1% cuota≤3
+    ENTRENO esperado  +180 €/mes ±  370 (ratio 0.487) · dio  +200 (z frente a lo esperado +0.49) · meses verdes 69% · días verdes 47% · racha -1164 · apostado/mes S 3174 D 180 T 88 C 31 · 18 días/mes · A IGUAL VAIVÉN +170 €/mes
+    ELEGIR esperado  +131 €/mes ±  337 (ratio 0.389) · dio  +134 (z frente a lo esperado +0.06) · meses verdes 70% · días verdes 44% · racha -789 · apostado/mes S 2481 D 155 T 80 C 26 · 18 días/mes · A IGUAL VAIVÉN +124 €/mes
+ N 10 EV≥1% cuota≤3
+    ENTRENO esperado  +178 €/mes ±  368 (ratio 0.485) · dio  +202 (z frente a lo esperado +0.57) · meses verdes 70% · días verdes 47% · racha -1137 · apostado/mes S 3269 D 169 T 60 C 23 · 18 días/mes · A IGUAL VAIVÉN +170 €/mes
+    ELEGIR esperado  +130 €/mes ±  335 (ratio 0.388) · dio  +128 (z frente a lo esperado -0.05) · meses verdes 63% · días verdes 45% · racha -912 · apostado/mes S 2527 D 163 T 56 C 17 · 18 días/mes · A IGUAL VAIVÉN +123 €/mes
+
+ELEGIDA N 14 EV≥0% cuota≤2 · EXAMEN esperado   +56 €/mes ±  256 (ratio 0.218) · dio   +81 (z frente a lo esperado +0.53) · meses verdes 56% · días verdes 46% · racha -1433 · apostado/mes S 1383 D 91 T 71 C 80 · 14 días/mes · A IGUAL VAIVÉN +49 €/mes → APRUEBA

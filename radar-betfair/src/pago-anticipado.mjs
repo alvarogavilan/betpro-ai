@@ -52,6 +52,8 @@ export const N_INFORME = 150;                 // hasta entonces el evaluador sol
 /** 2.ª regla, partido a partido (congelada el 23/12/2026; scripts/comite/pago_anticipado/partido_a_partido.py): comisión 5 %, cuota de Bet365 de < 24 h,
  *  valor esperado ≥ 1 % y pérdida normal ≤ +1 % (por encima suele ser una cuota desfasada). Se apunta aparte en `cand2`; no toca la 1.ª regla ni manda avisos. */
 export const REGLA2 = { comision: 0.05, ev: 0.01, qlMax: 0.01, edad: 24 };
+/** 2.ª regla con la comisión que Betfair publica para residentes en España (2 %). Todo lo demás igual; se apunta en `cand5` y se examina aparte (24/12/2026). */
+export const REGLA5 = { ...REGLA2, comision: 0.02 };
 const HORAS2 = 100;                           // la 2.ª regla mira hasta 4 días antes: días antes hay más ocasiones que al cierre
 let _promo = null;
 export function valorPartido(fx, lado, lay, edad = null) {
@@ -61,7 +63,8 @@ export function valorPartido(fx, lado, lay, edad = null) {
   const p = (_promo ||= promoModelo())(b, x, v, con ? mas : 0, menos, lado === 'H'), m = lay ? matched(b, lay, REGLA2.comision) : null;
   if (!m) return { p_promo: r4(p) };
   const ev = r4(m.ql + p * b);
-  return { p_promo: r4(p), ql5: m.ql, ev5: ev, candidato2: ev >= REGLA2.ev && m.ql <= REGLA2.qlMax && edad != null && edad < REGLA2.edad };
+  const pasa = (q, e) => e >= REGLA2.ev && q <= REGLA2.qlMax && edad != null && edad < REGLA2.edad, q2 = matched(b, lay, REGLA5.comision).ql, e2 = r4(q2 + p * b);
+  return { p_promo: r4(p), ql5: m.ql, ev5: ev, candidato2: pasa(m.ql, ev), ql2: q2, ev2: e2, candidato5: pasa(q2, e2) };
 }
 /** 3.ª regla, SIN cubrir (congelada el 23/12/2026; scripts/comite/pago_anticipado/sin_cubrir.py): la cuota de Bet365 ya es casi la justa y la oferta la hace ganadora.
  *  Justa = 1X2 de Betfair de la misma descarga, sin margen (método de potencia), solo si 1/cuota suma entre 0,995 y 1,03. EV = cuota·(justa + promo) − 1 ≥ 1 %, cuota ≤ 12, cuotas de < 24 h.
@@ -144,6 +147,7 @@ export function anotarFoto(partidos, filas) {
     if (f.candidato2 && !p.cand2?.[f.lado]) (p.cand2 ||= {})[f.lado] = f;
     if (f.candidato3 && !p.cand3?.[f.lado]) (p.cand3 ||= {})[f.lado] = f;
     if (f.candidato4 && !p.cand4?.[f.lado]) (p.cand4 ||= {})[f.lado] = f;
+    if (f.candidato5 && !p.cand5?.[f.lado]) (p.cand5 ||= {})[f.lado] = f;
   }
   return nuevos;
 }
@@ -225,7 +229,7 @@ export async function resultadoEspn(p, { fetchFn = globalThis.fetch, ahora = Dat
   return { estado: completo ? 'final' : 'nulo', ...(completo ? {} : { motivo: 'goles incompletos en ESPN' }), marcador, goles: goles.map((g) => [g.min, g.lado]),
     dos_arriba: dosArriba(goles), espn: ev.id, nombres_espn: [h.team?.displayName, a.team?.displayName], fuente };
 }
-const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A || p.cand3?.H || p.cand3?.A || p.cand4?.H || p.cand4?.A);
+const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A || p.cand3?.H || p.cand3?.A || p.cand4?.H || p.cand4?.A || p.cand5?.H || p.cand5?.A);
 async function liquidar(dir, { fetchFn = globalThis.fetch, ahora = Date.now(), log = console.log } = {}) {
   const partidos = cargar(path.join(dir, 'partidos.json'), {}), res = cargar(path.join(dir, 'resultados.json'), {});
   // solo hace falta el resultado de los partidos con algún candidato (y de paso se limpia el resto)
@@ -244,7 +248,7 @@ export function evaluar(partidos, res, { minimo = N_INFORME, campo = 'cand', com
   for (const [k, p] of Object.entries(partidos)) for (const lado of ['H', 'A']) {
     const c = p[campo]?.[lado], r = res[k]; if (!c || r?.estado !== 'final') continue;
     const gana = lado === 'H' ? r.marcador[0] > r.marcador[1] : r.marcador[1] > r.marcador[0], dos = r.dos_arriba[lado] != null;
-    xs.push({ ql: campo === 'cand2' ? c.ql5 : /^cand[34]$/.test(campo) ? c.ev3 : c.ql, gana, dos, ...(/^cand[34]$/.test(campo) ? { matched: 0, back: gana || dos ? r4(c.b365 - 1) : -1 } : pnl(c, { gana, dos_arriba: dos }, comision)) });
+    xs.push({ ql: campo === 'cand2' ? c.ql5 : campo === 'cand5' ? c.ql2 : /^cand[34]$/.test(campo) ? c.ev3 : c.ql, gana, dos, ...(/^cand[34]$/.test(campo) ? { matched: 0, back: gana || dos ? r4(c.b365 - 1) : -1 } : pnl(c, { gana, dos_arriba: dos }, comision)) });
   }
   const pendientes = Object.entries(partidos).reduce((s, [k, p]) => s + (res[k] ? 0 : (p[campo]?.H ? 1 : 0) + (p[campo]?.A ? 1 : 0)), 0);
   const n = xs.length; if (n < minimo) return { n, pendientes, minimo };

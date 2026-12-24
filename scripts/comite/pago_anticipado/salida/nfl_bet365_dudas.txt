@@ -1,0 +1,27 @@
+cuota de Bet365 «live» = «prematch»: 0 % · margen Bet365 4.1 %
+hándicap de Bet365 frente al cierre: igual 24 % · dif media abs 1.16
+hándicap de las otras casas frente al cierre: igual 63 % · dif 0.21
+season    2019    2020    2021    2022    2023   2024
+n       267.00  237.00  251.00  250.00  251.00  26.00
+b365      0.92    0.99    1.17    1.30    1.33   1.83
+otras     0.24    0.22    0.23    0.21    0.16    NaN
+
+  EV≥1 % todas                                   n  522 · EV +4.5% · cierre +4.1% · sin oferta: real +10.3% · real +11.7% (z +2.71) · 104/temporada
+  … misma línea que el cierre                    n  113 · EV +4.6% · cierre +4.3% · sin oferta: real +22.1% · real +22.1% (z +1.89) · 23/temporada
+  … línea distinta                               n  409 · EV +4.5% · cierre +4.1% · sin oferta: real +7.0% · real +8.8% (z +1.97) · 82/temporada
+  todas las apuestas, misma línea                n  510 · EV -1.7% · cierre -1.6% · sin oferta: real -1.5% · real +1.5% (z +0.31) · 102/temporada
+  temporada 2019                                 n  141 · EV +4.2% · cierre +3.4% · sin oferta: real +9.4% · real +10.6% (z +1.40) · 28/temporada
+  temporada 2020                                 n   94 · EV +4.5% · cierre +4.6% · sin oferta: real +18.1% · real +21.9% (z +1.83) · 19/temporada
+  temporada 2021                                 n   95 · EV +4.1% · cierre +3.4% · sin oferta: real +8.2% · real +8.2% (z +0.81) · 19/temporada
+  temporada 2022                                 n  101 · EV +5.1% · cierre +4.9% · sin oferta: real +14.0% · real +15.9% (z +1.62) · 20/temporada
+  temporada 2023                                 n   91 · EV +4.6% · cierre +4.6% · sin oferta: real +1.5% · real +1.5% (z +0.16) · 18/temporada
+  cuota 1-1.5, misma línea                       n   17 · EV +2.3% · cierre +0.6% · sin oferta: real +4.5% · real +4.5% (z +0.37) · 3/temporada
+  cuota 1.5-2, misma línea                       n   21 · EV +2.6% · cierre +1.6% · sin oferta: real -19.5% · real -19.5% (z -0.93) · 4/temporada
+  cuota 2-3, misma línea                         n   57 · EV +5.0% · cierre +5.1% · sin oferta: real +39.1% · real +39.1% (z +2.28) · 11/temporada
+  cuota 3-12, misma línea                        n   18 · EV +7.9% · cierre +8.3% · sin oferta: real +33.6% · real +33.6% (z +0.82) · 4/temporada
+
+¿Y la otra foto de Bet365 («live»)?
+con moneyline «live»: 32 · margen 4.1 % · hándicap = cierre 62 % · dif media abs 0.27 · cuota del ganador <1,1: 3 %
+  «live», línea a ≤ 0,5 del cierre: todas        n   53 · EV -2.0% · cierre -1.7% · sin oferta: real -5.8% · real -2.7% (z -0.20) · 11/temporada
+  EV≥1 %                                         n    8 · EV +2.1% · cierre +1.0% · sin oferta: real +27.6% · real +27.6% (z +1.33) · 2/temporada
+  EV≥2 %                                         n    4 · EV +2.9% · cierre +3.1% · sin oferta: real +22.2% · real +22.2% (z +0.51) · 1/temporada

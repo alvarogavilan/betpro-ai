@@ -1,0 +1,25 @@
+ocasiones al mes: cubiertas 100 · sin cubrir 292 · en la combinación {'sin': 211.0, 'cub': 83.0}
+
+SALDO 1000 €
+  solo cubrir                 18 apuestas/mes · esperado   +71 (cubiertas +71, sin cubrir +0) · habría dado   +92 €/mes · vaivén mensual ±233 · meses verdes 35% · peor mes   -92 · peor racha  -471 €
+  solo sin cubrir, 1/4       220 apuestas/mes · esperado   +40 (cubiertas +0, sin cubrir +40) · habría dado   +44 €/mes · vaivén mensual ±116 · meses verdes 48% · peor mes   -89 · peor racha  -547 €
+  COMBINADA                  144 apuestas/mes · esperado   +66 (cubiertas +52, sin cubrir +14) · habría dado   +75 €/mes · vaivén mensual ±193 · meses verdes 52% · peor mes  -113 · peor racha  -727 €
+  combinada, máx. 5 al día    74 apuestas/mes · esperado   +62 (cubiertas +52, sin cubrir +10) · habría dado   +68 €/mes · vaivén mensual ±191 · meses verdes 52% · peor mes  -135 · peor racha  -678 €
+
+SALDO 3000 €
+  solo cubrir                 38 apuestas/mes · esperado  +147 (cubiertas +147, sin cubrir +0) · habría dado  +202 €/mes · vaivén mensual ±522 · meses verdes 44% · peor mes  -228 · peor racha  -832 €
+  solo sin cubrir, 1/4       287 apuestas/mes · esperado  +125 (cubiertas +0, sin cubrir +125) · habría dado  +130 €/mes · vaivén mensual ±370 · meses verdes 54% · peor mes  -323 · peor racha -1595 €
+  COMBINADA                  234 apuestas/mes · esperado  +159 (cubiertas +113, sin cubrir +46) · habría dado  +129 €/mes · vaivén mensual ±378 · meses verdes 50% · peor mes  -414 · peor racha -1481 €
+  combinada, máx. 5 al día    99 apuestas/mes · esperado  +142 (cubiertas +113, sin cubrir +29) · habría dado  +115 €/mes · vaivén mensual ±322 · meses verdes 54% · peor mes  -411 · peor racha -1318 €
+
+SALDO 5000 €
+  solo cubrir                 54 apuestas/mes · esperado  +197 (cubiertas +197, sin cubrir +0) · habría dado  +290 €/mes · vaivén mensual ±559 · meses verdes 59% · peor mes  -317 · peor racha  -938 €
+  solo sin cubrir, 1/4       291 apuestas/mes · esperado  +204 (cubiertas +0, sin cubrir +204) · habría dado  +203 €/mes · vaivén mensual ±607 · meses verdes 50% · peor mes  -569 · peor racha -2609 €
+  COMBINADA                  252 apuestas/mes · esperado  +227 (cubiertas +151, sin cubrir +76) · habría dado  +253 €/mes · vaivén mensual ±586 · meses verdes 50% · peor mes  -396 · peor racha -1597 €
+  combinada, máx. 5 al día   112 apuestas/mes · esperado  +197 (cubiertas +151, sin cubrir +46) · habría dado  +227 €/mes · vaivén mensual ±471 · meses verdes 61% · peor mes  -461 · peor racha -1377 €
+
+SALDO 10000 €
+  solo cubrir                 82 apuestas/mes · esperado  +267 (cubiertas +267, sin cubrir +0) · habría dado  +463 €/mes · vaivén mensual ±878 · meses verdes 59% · peor mes  -542 · peor racha -1412 €
+  solo sin cubrir, 1/4       292 apuestas/mes · esperado  +377 (cubiertas +0, sin cubrir +377) · habría dado  +355 €/mes · vaivén mensual ±1186 · meses verdes 50% · peor mes -1309 · peor racha -5316 €
+  COMBINADA                  276 apuestas/mes · esperado  +351 (cubiertas +209, sin cubrir +141) · habría dado  +404 €/mes · vaivén mensual ±1152 · meses verdes 54% · peor mes -1127 · peor racha -3105 €
+  combinada, máx. 5 al día   134 apuestas/mes · esperado  +284 (cubiertas +209, sin cubrir +75) · habría dado  +356 €/mes · vaivén mensual ±816 · meses verdes 68% · peor mes  -851 · peor racha -2609 €
