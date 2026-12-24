@@ -8501,5 +8501,101 @@
   "lon": 15.8855,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "King Fahd International Stadium|Saudi Arabia|": {
+  "nombre": "King Fahd International Stadium",
+  "ciudad": "Saudi Arabia",
+  "pais": null,
+  "capacidad": 67000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.7887,
+  "lon": 46.839,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Shenzhen Universiade Sports Centre|Shenzhen|CHN": {
+  "nombre": "Shenzhen Universiade Sports Centre",
+  "ciudad": "Shenzhen",
+  "pais": "CHN",
+  "capacidad": 18000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 22.6971,
+  "lon": 114.2122,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Shanghai Indoor Stadium|Shanghai|CHN": {
+  "nombre": "Shanghai Indoor Stadium",
+  "ciudad": "Shanghai",
+  "pais": "CHN",
+  "capacidad": 13000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.1855,
+  "lon": 121.4358,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Wenjiang District Gymnasium|Chengdu|CHN": {
+  "nombre": "Wenjiang District Gymnasium",
+  "ciudad": "Chengdu",
+  "pais": "CHN",
+  "capacidad": 4500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.694,
+  "lon": 103.8338,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jonavos Sporto Arena|Jonava|LTU": {
+  "nombre": "Jonavos Sporto Arena",
+  "ciudad": "Jonava",
+  "pais": "LTU",
+  "capacidad": 2200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.0768,
+  "lon": 24.2744,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadion FK Banik Sokolov|Sokolov|CZE": {
+  "nombre": "Stadion FK Banik Sokolov",
+  "ciudad": "Sokolov",
+  "pais": "CZE",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.171,
+  "lon": 12.6567,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kolin Ice Stadium|Kolin|CZE": {
+  "nombre": "Kolin Ice Stadium",
+  "ciudad": "Kolin",
+  "pais": "CZE",
+  "capacidad": 5500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.0322,
+  "lon": 15.1994,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gulfstream Park||": {
+  "nombre": "Gulfstream Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.9785,
+  "lon": -80.138,
+  "fuente": "wikipedia:Gulfstream Park",
+  "cubierta": false
  }
 }
