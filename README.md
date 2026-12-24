@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 19:51 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 20:13 UTC.
 
 ## Balance
 
@@ -21,7 +21,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-24 | directo_lab | FC Dinamo City – KF Tirana | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ⏳  |  |
 | 2026-12-24 | directo_lab | Teuta Durres – KF Egnatia | Menos de 3,5 goles del partido (iba 3-0, min 82) | 1,57 | 0 € | ⏳  |  |
 | 2026-12-24 | directo_lab | Beşiktaş – Eskisehirspor | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-24 | directo_lab | Petrojet – Modern Sport FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-24 | directo_lab | Petrojet – Modern Sport FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-24 | directo_lab | FC Dinamo City – KF Tirana | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-24 | directo_lab | Teuta Durres – KF Egnatia | 1ª parte: Menos de 0,5 goles (iba 0-0, min 28) | 1,70 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-24 | directo_lab | Trabzonspor – Sebat Genclik Spor | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
