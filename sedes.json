@@ -7577,5 +7577,14 @@
   "lon": 101.2501,
   "fuente": "ciudad-equipo:Pattani",
   "cubierta": false
+ },
+ "equipo|Khaitan|KWT": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "KWT",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
