@@ -1,0 +1,19 @@
+{
+ "id": "dir-ls.iran-persian-gulf-pro-league-ls1918643",
+ "tipo": "directo",
+ "enviado": "2026-12-24T11:58:54.528Z",
+ "inicio": "2026-12-24T11:58:54.528Z",
+ "partido": "Fajr Sepasi – Shams Azar Qazvin",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.59,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-persian-gulf-pro-league",
+  "evento": "ls1918643",
+  "dia": "2026-12-24",
+  "minuto": 26
+ },
+ "msg": 420,
+ "num": 1
+}
