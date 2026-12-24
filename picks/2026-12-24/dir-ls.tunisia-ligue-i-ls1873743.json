@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.tunisia-ligue-i-ls1873743",
+ "tipo": "directo",
+ "enviado": "2026-12-24T13:28:07.646Z",
+ "inicio": "2026-12-24T13:28:07.646Z",
+ "partido": "Olympique de Beja – CS Sfaxien",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.51,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.tunisia-ligue-i",
+  "evento": "ls1873743",
+  "dia": "2026-12-24",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Olympique Béja vs Club Sportif Sfaxien",
+  "cuota": 2.16,
+  "cuotaNeta": 2.14,
+  "importe": 94,
+  "cuotaMenos": 1.58,
+  "cuotaMenosNeta": 1.57
+ },
+ "papel": true
+}
