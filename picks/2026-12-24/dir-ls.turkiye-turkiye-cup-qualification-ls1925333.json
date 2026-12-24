@@ -1,0 +1,27 @@
+{
+ "id": "dir-ls.turkiye-turkiye-cup-qualification-ls1925333",
+ "tipo": "directo",
+ "enviado": "2026-12-24T12:27:11.993Z",
+ "inicio": "2026-12-24T12:27:11.993Z",
+ "partido": "Keciorengucu – Kocaelispor",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 24)",
+ "cuota": 1.86,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-turkiye-cup-qualification",
+  "evento": "ls1925333",
+  "dia": "2026-12-24",
+  "minuto": 24
+ },
+ "smarkets": {
+  "evento": "Keciörengücü vs Kocaelispor",
+  "cuota": 2.02,
+  "cuotaNeta": 2,
+  "importe": 25,
+  "cuotaMenos": 1.9,
+  "cuotaMenosNeta": 1.88
+ },
+ "msg": 421,
+ "num": 2
+}
