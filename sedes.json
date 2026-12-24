@@ -8825,5 +8825,53 @@
   "lon": 8.7529,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Stadthalle Weissenfels|Weissenfels|DEU": {
+  "nombre": "Stadthalle Weissenfels",
+  "ciudad": "Weissenfels",
+  "pais": "DEU",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.2019,
+  "lon": 11.9568,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Unipol Arena|Bologna|ITA": {
+  "nombre": "Unipol Arena",
+  "ciudad": "Bologna",
+  "pais": "ITA",
+  "capacidad": 11000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.4858,
+  "lon": 11.2481,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PalaOlimpia|Verona|ITA": {
+  "nombre": "PalaOlimpia",
+  "ciudad": "Verona",
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.4374,
+  "lon": 10.9648,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ricoh Coliseum|Toronto, ON|CAN": {
+  "nombre": "Ricoh Coliseum",
+  "ciudad": "Toronto, ON",
+  "pais": "CAN",
+  "capacidad": 7851,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.6356,
+  "lon": -79.415,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

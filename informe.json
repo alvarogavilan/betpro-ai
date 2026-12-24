@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T18:48:58Z",
+ "t": "2026-12-24T19:49:02Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -39,14 +39,14 @@
   },
   "2026-12-26": {
    "american_football_match": 6,
-   "basketball_match": 17,
+   "basketball_match": 23,
    "football_match": 108,
    "rugby_union_match": 6,
    "ice_hockey_match": 42
   },
   "2026-12-27": {
    "american_football_match": 10,
-   "ice_hockey_match": 32,
+   "ice_hockey_match": 33,
    "rugby_union_match": 18,
    "football_match": 33,
    "tennis_match": 2
@@ -66,13 +66,13 @@
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
-  "2026-12-24": 408,
+  "2026-12-24": 409,
   "2026-12-25": 20,
-  "2026-12-26": 177,
-  "2026-12-27": 93,
+  "2026-12-26": 183,
+  "2026-12-27": 94,
   "2026-12-28": 1
  },
- "eventos_con_resultado": 1264,
+ "eventos_con_resultado": 1278,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -779,51 +779,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 32,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin precio": 1
    },
    "anticipada": {
-    "n": 26,
-    "roi": -7.1,
-    "z": -0.37,
-    "acierto": 50.0,
-    "ganancia_u": -1.85,
-    "clv": -6.08,
-    "n_clv": 26
+    "n": 27,
+    "roi": -10.5,
+    "z": -0.57,
+    "acierto": 48.1,
+    "ganancia_u": -2.85,
+    "clv": -7.44,
+    "n_clv": 27
    },
    "cierre": {
-    "n": 31,
-    "roi": -25.9,
-    "z": -1.45,
-    "acierto": 38.7,
-    "ganancia_u": -8.01
+    "n": 32,
+    "roi": -28.2,
+    "z": -1.62,
+    "acierto": 37.5,
+    "ganancia_u": -9.01
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45504529",
-     "nombre": "Tondela vs Benfica B",
-     "inicio": "2026-12-23T20:15:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.98,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 7.9,
-      "viento_mph": 4.9,
-      "racha_kmh": 18.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 2.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45515833",
      "nombre": "Alanyaspor vs 1461 Trabzon",
@@ -969,6 +947,28 @@
       "humedad": 52,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 3.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45516332",
+     "nombre": "Trabzonspor vs Sebat Genclik Spor",
+     "inicio": "2026-12-24T16:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 4.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.0,
+      "viento_mph": 5.6,
+      "racha_kmh": 16.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 14.5,
+      "humedad": 48,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -1732,11 +1732,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 41,
-    "roi": -12.9,
-    "z": -0.71,
-    "acierto": 41.5,
-    "ganancia_u": -5.27
+    "n": 42,
+    "roi": -14.9,
+    "z": -0.84,
+    "acierto": 40.5,
+    "ganancia_u": -6.27
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1897,17 +1897,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 59,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 45,
-    "roi": -17.2,
-    "z": -1.21,
-    "acierto": 44.4,
-    "ganancia_u": -7.75,
+    "n": 46,
+    "roi": -15.3,
+    "z": -1.08,
+    "acierto": 45.7,
+    "ganancia_u": -7.03,
     "clv": null,
     "n_clv": 0
    },
@@ -1917,28 +1917,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513811",
-     "nombre": "FAR Rabat vs US Amal Tiznit",
-     "min": 27,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 1.22,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 7.1,
-      "racha_actual_kmh": 18.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 14.7,
-      "hora_obs": "2026-12-23T20:15",
-      "min": 27,
-      "viento_pre_kmh": 7.8,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.7
-     }
-    },
     {
      "ev": "45514762",
      "nombre": "Portmore United FC vs Cavalier",
@@ -2245,6 +2223,28 @@
       "viento_pre_kmh": 3.7,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.4
+     }
+    },
+    {
+     "ev": "45516332",
+     "nombre": "Trabzonspor vs Sebat Genclik Spor",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 6.5",
+     "cuota": 1.74,
+     "res": "g",
+     "g": 0.725,
+     "tiempo": {
+      "viento_actual_kmh": 9.4,
+      "racha_actual_kmh": 16.9,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 14.0,
+      "hora_obs": "2026-12-24T16:15",
+      "min": 24,
+      "viento_pre_kmh": 9.5,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
      }
     }
    ]
@@ -3984,11 +3984,11 @@
     "n_clv": 7
    },
    "cierre": {
-    "n": 19,
-    "roi": -48.4,
-    "z": -2.49,
-    "acierto": 21.1,
-    "ganancia_u": -9.19
+    "n": 22,
+    "roi": -32.3,
+    "z": -1.51,
+    "acierto": 27.3,
+    "ganancia_u": -7.11
    },
    "pasa": false,
    "clv_apoya": true,
@@ -4247,52 +4247,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 317,
-   "pendientes": 4,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 158,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 154,
-    "roi": -27.7,
-    "z": -3.77,
-    "acierto": 26.0,
-    "ganancia_u": -42.72,
-    "clv": -7.87,
-    "n_clv": 140
+    "n": 155,
+    "roi": -26.8,
+    "z": -3.63,
+    "acierto": 26.5,
+    "ganancia_u": -41.51,
+    "clv": -7.97,
+    "n_clv": 141
    },
    "cierre": {
-    "n": 281,
-    "roi": -17.4,
-    "z": -2.55,
-    "acierto": 31.7,
-    "ganancia_u": -48.92
+    "n": 288,
+    "roi": -16.9,
+    "z": -2.47,
+    "acierto": 31.6,
+    "ganancia_u": -48.63
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516885",
-     "nombre": "11:41",
-     "inicio": "2026-12-24T11:41:00Z",
-     "sel": "Springvale Benji",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "g",
-     "g": 1.215,
-     "tiempo": {
-      "viento_kmh": 7.8,
-      "viento_mph": 4.8,
-      "racha_kmh": 28.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 15.5,
-      "humedad": 74,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 13.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45516897",
      "nombre": "09:11",
@@ -4598,6 +4576,28 @@
       "humedad": 49,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517612",
+     "nombre": "16:41",
+     "inicio": "2026-12-24T16:41:00Z",
+     "sel": "Lynnia Da Devil",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "g",
+     "g": 1.215,
+     "tiempo": {
+      "viento_kmh": 11.5,
+      "viento_mph": 7.1,
+      "racha_kmh": 25.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.3,
+      "humedad": 87,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.0,
       "lluvia_pendiente_mm": 0.0
      }
     }
