@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T20:49:02Z",
+ "t": "2026-12-24T21:48:58Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -46,7 +46,7 @@
   },
   "2026-12-27": {
    "american_football_match": 10,
-   "ice_hockey_match": 39,
+   "ice_hockey_match": 40,
    "rugby_union_match": 18,
    "football_match": 33,
    "tennis_match": 2
@@ -69,10 +69,10 @@
   "2026-12-24": 409,
   "2026-12-25": 20,
   "2026-12-26": 183,
-  "2026-12-27": 100,
+  "2026-12-27": 101,
   "2026-12-28": 1
  },
- "eventos_con_resultado": 1294,
+ "eventos_con_resultado": 1300,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -779,51 +779,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 32,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 1
    },
    "anticipada": {
-    "n": 29,
-    "roi": -9.5,
-    "z": -0.52,
-    "acierto": 48.3,
-    "ganancia_u": -2.75,
-    "clv": -8.9,
-    "n_clv": 29
+    "n": 30,
+    "roi": -12.5,
+    "z": -0.71,
+    "acierto": 46.7,
+    "ganancia_u": -3.75,
+    "clv": -8.42,
+    "n_clv": 30
    },
    "cierre": {
-    "n": 34,
-    "roi": -26.1,
-    "z": -1.53,
-    "acierto": 38.2,
-    "ganancia_u": -8.88
+    "n": 35,
+    "roi": -28.2,
+    "z": -1.69,
+    "acierto": 37.1,
+    "ganancia_u": -9.88
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45507839",
-     "nombre": "El-Ittihad vs FC Masr",
-     "inicio": "2026-12-24T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.48,
-     "res": "g",
-     "g": 0.47,
-     "tiempo": {
-      "viento_kmh": 7.4,
-      "viento_mph": 4.6,
-      "racha_kmh": 18.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.4,
-      "humedad": 42,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513307",
      "nombre": "América Women vs Monterrey Women",
@@ -1129,6 +1107,28 @@
       "humedad": 49,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513812",
+     "nombre": "Raja Casablanca vs Wydad Casablanca",
+     "inicio": "2026-12-24T18:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.53,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 4.0,
+      "viento_mph": 2.5,
+      "racha_kmh": 18.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.3,
+      "humedad": 68,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -1738,11 +1738,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 44,
-    "roi": -13.9,
-    "z": -0.8,
-    "acierto": 40.9,
-    "ganancia_u": -6.14
+    "n": 45,
+    "roi": -15.9,
+    "z": -0.93,
+    "acierto": 40.0,
+    "ganancia_u": -7.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1903,17 +1903,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 60,
-   "pendientes": 3,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 51,
-    "roi": -20.4,
-    "z": -1.55,
-    "acierto": 43.1,
-    "ganancia_u": -10.43,
+    "n": 53,
+    "roi": -19.6,
+    "z": -1.5,
+    "acierto": 43.4,
+    "ganancia_u": -10.37,
     "clv": null,
     "n_clv": 0
    },
@@ -1923,50 +1923,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514147",
-     "nombre": "Pattani FC vs Chonburi",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.56,
-     "res": "g",
-     "g": 0.549,
-     "tiempo": {
-      "viento_actual_kmh": 17.4,
-      "racha_actual_kmh": 36.4,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 28.2,
-      "hora_obs": "2026-12-24T11:15",
-      "min": 24,
-      "viento_pre_kmh": 17.7,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.3
-     }
-    },
-    {
-     "ev": "45513978",
-     "nombre": "Lamphun Warrior vs Ratchaburi",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.99,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 0.9,
-      "racha_actual_kmh": 6.1,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 24.1,
-      "hora_obs": "2026-12-24T12:15",
-      "min": 24,
-      "viento_pre_kmh": 2.7,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -1.8
-     }
-    },
     {
      "ev": "45514142",
      "nombre": "Al-Jazeera Amman vs Al-Arabi Irbid",
@@ -2251,6 +2207,50 @@
       "viento_pre_kmh": 10.9,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.1
+     }
+    },
+    {
+     "ev": "45507965",
+     "nombre": "Petrojet vs Modern Sport FC",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.08,
+     "res": "g",
+     "g": 1.058,
+     "tiempo": {
+      "viento_actual_kmh": 18.6,
+      "racha_actual_kmh": 29.5,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 22.9,
+      "hora_obs": "2026-12-24T18:15",
+      "min": 24,
+      "viento_pre_kmh": 18.7,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
+     }
+    },
+    {
+     "ev": "45513812",
+     "nombre": "Raja Casablanca vs Wydad Casablanca",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 2.04,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 4.0,
+      "racha_actual_kmh": 9.0,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 16.9,
+      "hora_obs": "2026-12-24T18:15",
+      "min": 24,
+      "viento_pre_kmh": 3.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.2
      }
     }
    ]
@@ -3610,74 +3610,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 67,
-   "pendientes": 8,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 7
    },
    "anticipada": {
-    "n": 51,
-    "roi": -39.1,
-    "z": -2.4,
-    "acierto": 21.6,
-    "ganancia_u": -19.94,
-    "clv": -19.57,
-    "n_clv": 49
+    "n": 53,
+    "roi": -36.3,
+    "z": -2.25,
+    "acierto": 22.6,
+    "ganancia_u": -19.25,
+    "clv": -19.52,
+    "n_clv": 51
    },
    "cierre": {
-    "n": 56,
-    "roi": -28.6,
-    "z": -1.72,
-    "acierto": 26.8,
-    "ganancia_u": -16.01
+    "n": 58,
+    "roi": -31.1,
+    "z": -1.92,
+    "acierto": 25.9,
+    "ganancia_u": -18.01
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514812",
-     "nombre": "19:20",
-     "inicio": "2026-12-23T19:20:00Z",
-     "sel": "Beachfront Runner",
-     "mercado": "win None",
-     "cuota": 1.85,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 20.8,
-      "viento_mph": 12.9,
-      "racha_kmh": 58.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 16.6,
-      "humedad": 80,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45516231",
-     "nombre": "19:32",
-     "inicio": "2026-12-23T19:32:00Z",
-     "sel": "Stillthinkingofyou",
-     "mercado": "win None",
-     "cuota": 2.98,
-     "res": "g",
-     "g": 1.94,
-     "tiempo": {
-      "viento_kmh": 25.9,
-      "viento_mph": 16.1,
-      "racha_kmh": 52.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 25.7,
-      "humedad": 84,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45516228",
      "nombre": "20:02",
@@ -3959,6 +3915,50 @@
       "nieve_cm": 0.0,
       "temp_c": 25.5,
       "humedad": 90,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517758",
+     "nombre": "18:03",
+     "inicio": "2026-12-24T18:03:00Z",
+     "sel": "Timely Reward",
+     "mercado": "win None",
+     "cuota": 2.88,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 26.1,
+      "viento_mph": 16.2,
+      "racha_kmh": 53.3,
+      "lluvia_mm": 1.8,
+      "nieve_cm": 0.0,
+      "temp_c": 23.1,
+      "humedad": 92,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517773",
+     "nombre": "18:33",
+     "inicio": "2026-12-24T18:33:00Z",
+     "sel": "Perfect Twirl",
+     "mercado": "win None",
+     "cuota": 2.72,
+     "res": "g",
+     "g": 1.686,
+     "tiempo": {
+      "viento_kmh": 26.1,
+      "viento_mph": 16.2,
+      "racha_kmh": 53.3,
+      "lluvia_mm": 1.8,
+      "nieve_cm": 0.0,
+      "temp_c": 23.1,
+      "humedad": 92,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0

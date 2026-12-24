@@ -8945,5 +8945,17 @@
   "lon": -75.8485,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Allstate Arena|Chicago, IL|USA": {
+  "nombre": "Allstate Arena",
+  "ciudad": "Chicago, IL",
+  "pais": "USA",
+  "capacidad": 16692,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.0053,
+  "lon": -87.8879,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
