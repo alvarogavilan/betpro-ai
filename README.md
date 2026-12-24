@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 01:03 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 12:31 UTC.
 
 ## Balance
 
@@ -17,6 +17,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-24 | directo | Keciorengucu – Kocaelispor | Más de 2,5 goles en la 1ª parte (iba 0-2, min 24) | 1,86 | 50 € | ⏳  |  |
+| 2026-12-24 | directo | Fajr Sepasi – Shams Azar Qazvin | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 50 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
+| 2026-12-24 | directo_lab | Borneo FC Samarinda – Arema FC | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Tondela – Benfica B | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-23 | directo_lab | FAR Rabat – US Amal Tiznit | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-23 | directo_lab | Ayr United – Greenock Morton | Menos de 1,5 goles del partido (iba 1-0, min 88) | 1,30 | 0 € | ✅ 1-0 | 0,00 € |

@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.59,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.iran-persian-gulf-pro-league",
   "evento": "ls1918643",
@@ -15,5 +15,9 @@
   "minuto": 26
  },
  "msg": 420,
- "num": 1
+ "num": 1,
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 15', 23') · aviso en el min 26",
+ "liquidado": "2026-12-24T12:31:50.190Z",
+ "avisado": "2026-12-24T12:31:50.190Z"
 }
