@@ -8957,5 +8957,41 @@
   "lon": -87.8879,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|FK Zaqatala|AZE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "AZE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.6316,
+  "lon": 46.6448,
+  "fuente": "ciudad-equipo:Zaqatala",
+  "cubierta": false
+ },
+ "Pamukkale University Arena|Denizli|TUR": {
+  "nombre": "Pamukkale University Arena",
+  "ciudad": "Denizli",
+  "pais": "TUR",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.7379,
+  "lon": 29.095,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "BMO Harris Bank Center|Rockford|USA": {
+  "nombre": "BMO Harris Bank Center",
+  "ciudad": "Rockford",
+  "pais": "USA",
+  "capacidad": 5767,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.2702,
+  "lon": -89.0962,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
