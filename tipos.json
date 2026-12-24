@@ -1,8 +1,8 @@
 {
  "table_tennis_match": {
-  "eventos": 2746,
+  "eventos": 2764,
   "registrado": true,
-  "ultimo": "2026-12-24T22:21:57Z"
+  "ultimo": "2026-12-24T22:31:57Z"
  },
  "basketball_match": {
   "eventos": 554,
@@ -65,8 +65,8 @@
   "ultimo": "2026-12-23T22:09:59Z"
  },
  "boxing_match": {
-  "eventos": 14,
+  "eventos": 15,
   "registrado": true,
-  "ultimo": "2026-12-24T22:01:57Z"
+  "ultimo": "2026-12-24T22:31:57Z"
  }
 }
