@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.turkiye-turkiye-cup-qualification-ls1925338",
+ "tipo": "directo",
+ "enviado": "2026-12-24T16:24:38.744Z",
+ "inicio": "2026-12-24T16:24:38.744Z",
+ "partido": "Trabzonspor – Sebat Genclik Spor",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 1.99,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.turkiye-turkiye-cup-qualification",
+  "evento": "ls1925338",
+  "dia": "2026-12-24",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Trabzonspor vs Sebat Genclik Spor",
+  "cuota": 1.29,
+  "cuotaNeta": 1.28,
+  "importe": 185,
+  "cuotaMenos": 3.9,
+  "cuotaMenosNeta": 3.84
+ },
+ "papel": true
+}
