@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.51,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.tunisia-ligue-i",
   "evento": "ls1873743",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.58,
   "cuotaMenosNeta": 1.57
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 6', 14') · aviso en el min 25",
+ "liquidado": "2026-12-24T13:59:11.620Z"
 }
