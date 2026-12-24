@@ -8801,5 +8801,29 @@
   "lon": 8.7223,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Kraljevo Sports Hall|Kraljevo|SRB": {
+  "nombre": "Kraljevo Sports Hall",
+  "ciudad": "Kraljevo",
+  "pais": "SRB",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.7213,
+  "lon": 20.6867,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sportzentrum am Maspernplatz|Paderborn|DEU": {
+  "nombre": "Sportzentrum am Maspernplatz",
+  "ciudad": "Paderborn",
+  "pais": "DEU",
+  "capacidad": 3040,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.7246,
+  "lon": 8.7529,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
