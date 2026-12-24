@@ -2,11 +2,11 @@
  si compensa cubierta (2.ª regla) → cubierta, hasta 100 €, usando como mucho el 75 % del saldo por tanda (fin de semana / entre semana); si no, y cumple la 3.ª → sin cubrir, 1/4 de Kelly, como mucho el 25 % del saldo por tanda.
  «Esperado» = con la justa del cierre en las tempranas sin cubrir, y el EV de la regla en lo demás. Uso: python3 -W ignore combinada.py <dir espn> <pp.pkl> <sincub.pkl> [mundo.pkl de ligas_mundo.py: compara con y sin las 15 ligas de fuera, solo desde ago-2025]"""
 import sys,os,numpy as np,pandas as pd
-AQ=os.path.dirname(os.path.abspath(__file__)); H,PP,SC=sys.argv[1:4]; MU=sys.argv[4] if len(sys.argv)>4 else None; NM=28.2; _=0
+AQ=os.path.dirname(os.path.abspath(__file__)); H,PP,SC=sys.argv[1:4]; MU=sys.argv[4] if len(sys.argv)>4 else None; NM=28.2; _=0; CM=float(os.environ.get('COMISION','.05'))
 a=open(AQ+'/sin_cubrir_dudas.py').read().replace('os.path.dirname(os.path.abspath(__file__))','AQ',1); a=a[:a.index("print('REGLA")]; sys.argv=['x',PP,SC]; g1=dict(AQ=AQ); exec(a,g1); U1=g1['A']
 g2=dict(AQ=AQ); exec(a.replace("R['temprana'].copy()","R['cierre'].copy()").replace("fuente('PS',1,1.08),fuente('BFE',.995,1.03)","fuente('PSC',1,1.08),fuente('BFEC',.995,1.03)",1),g2); U2=g2['A']
 b=open(AQ+'/coste_real.py').read().replace('os.path.dirname(os.path.abspath(__file__))','AQ',1); b=b[:b.index("def dinero")]; sys.argv=['x',H,PP]; exec(b,globals())
-c1=sel(P.Ot,L(P.Lt,et,2),P.pt,.05); c2=sel(P.O,L(P.L,ec,2),P.pm,.05); k=['partido','lado']
+c1=sel(P.Ot,L(P.Lt,et,2),P.pt,CM); c2=sel(P.O,L(P.L,ec,2),P.pm,CM); k=['partido','lado']
 sin=lambda u,e:u[(u.per=='EXAMEN')&(u.ev>=.01)&(u.O<=12)].assign(tipo='sin',v=lambda d:d.ev,e=lambda d:d[e].fillna(d.ev),cap=1.)[k+['fecha','tipo','v','e','pn','cap','O']]
 cub=lambda c:c.assign(tipo='cub',v=c.ev,e=c.ev,O=c.Oa)[k+['fecha','tipo','v','e','pn','cap','O']]
 def junta(modo):

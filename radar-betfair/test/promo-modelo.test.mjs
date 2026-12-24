@@ -20,6 +20,8 @@ test('la app lleva el mismo código', () => {
 test('2.ª regla: valor, cuota vieja, precio raro y registro aparte', () => {
   const fx = { B365H: '4', B365D: '4', B365A: '1.8', 'B365>2.5': '1.5', 'B365<2.5': '2.6' };
   const a = valorPartido(fx, 'H', 4.0, 5); assert.ok(a.p_promo > 0.015 && a.p_promo < 0.04); assert.equal(a.candidato2, a.ev5 >= REGLA2.ev);
+  assert.ok(a.ev2 > a.ev5 && a.ql2 > a.ql5); assert.equal(a.candidato5, a.ev2 >= REGLA2.ev && a.ql2 <= REGLA2.qlMax); assert.equal(valorPartido(fx, 'H', 4.0, 30).candidato5, false);
+  { const Q = {}; anotarFoto(Q, [{ div: 'E0', fecha: '2027-01-02', local: 'A', visitante: 'B', inicio: '2027-01-02T15:00:00Z', lado: 'H', b365: 4, lay: 4, ql2: -0.02, candidato5: true }]); const q = Object.values(Q)[0]; assert.ok(q.cand5.H && !q.cand2 && !q.cand.H); }
   assert.equal(valorPartido(fx, 'H', 4.0, 30).candidato2, false); assert.equal(valorPartido(fx, 'H', 3.5, 5).candidato2, false); assert.equal(valorPartido(fx, 'H', 4.6, 5).candidato2, false);
   assert.deepEqual(valorPartido({ B365H: '4' }, 'H', 4, 5), {});
   const base = { div: 'E0', fecha: '2027-01-02', local: 'A', visitante: 'B', inicio: '2027-01-02T15:00:00Z', lado: 'H', b365: 4, lay: 4, ql: -0.04, ql5: -0.05, candidato: false, candidato2: true };

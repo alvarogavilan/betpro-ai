@@ -1,0 +1,45 @@
+
+ENTRENO · saldo 3000 €, 1/4 de Kelly
+  sencillas EV≥1 %             341/mes ·  14.5 € · acierta 33.5% · esperado   +231 €/mes ±  440 · dio   +260 · meses verdes 71% · racha  -1130 · esperado/vaivén 0.524 · AL MISMO RIESGO que sencillas +231 €/mes
+  dobles EV≥0 (la elegida)     196/mes ·   8.0 € · acierta 12.5% · esperado   +144 €/mes ±  344 · dio   +116 · meses verdes 56% · racha  -2038 · esperado/vaivén 0.417 · AL MISMO RIESGO que sencillas +184 €/mes
+  dobles EV≥0 sin el bono      196/mes ·   8.0 € · acierta 12.5% · esperado   +112 €/mes ±  344 · dio    +85 · meses verdes 51% · racha  -2733 · esperado/vaivén 0.325 · AL MISMO RIESGO que sencillas +143 €/mes
+  dobles cuota≤3                90/mes ·  13.8 € · acierta 22.6% · esperado    +88 €/mes ±  282 · dio    +97 · meses verdes 59% · racha  -1163 · esperado/vaivén 0.311 · AL MISMO RIESGO que sencillas +137 €/mes
+  dobles cuota≤2                25/mes ·  22.5 € · acierta 37.6% · esperado    +29 €/mes ±  162 · dio    +15 · meses verdes 49% · racha  -1692 · esperado/vaivén 0.179 · AL MISMO RIESGO que sencillas +79 €/mes
+  triples cuota≤3               57/mes ·   8.8 € · acierta 10.4% · esperado    +56 €/mes ±  215 · dio    +49 · meses verdes 53% · racha   -958 · esperado/vaivén 0.260 · AL MISMO RIESGO que sencillas +114 €/mes
+  cuádruples cuota≤3            41/mes ·   4.7 € · acierta  4.8% · esperado    +29 €/mes ±  144 · dio    +22 · meses verdes 50% · racha   -963 · esperado/vaivén 0.198 · AL MISMO RIESGO que sencillas +87 €/mes
+
+ELEGIR · saldo 3000 €, 1/4 de Kelly
+  sencillas EV≥1 %             293/mes ·  13.6 € · acierta 31.9% · esperado   +169 €/mes ±  395 · dio   +186 · meses verdes 67% · racha  -1031 · esperado/vaivén 0.429 · AL MISMO RIESGO que sencillas +169 €/mes
+  dobles EV≥0 (la elegida)     181/mes ·   6.7 € · acierta 12.2% · esperado    +95 €/mes ±  286 · dio   +103 · meses verdes 56% · racha  -1511 · esperado/vaivén 0.331 · AL MISMO RIESGO que sencillas +131 €/mes
+  dobles EV≥0 sin el bono      181/mes ·   6.7 € · acierta 12.2% · esperado    +71 €/mes ±  286 · dio    +79 · meses verdes 56% · racha  -1584 · esperado/vaivén 0.247 · AL MISMO RIESGO que sencillas +98 €/mes
+  dobles cuota≤3                73/mes ·  12.4 € · acierta 23.3% · esperado    +56 €/mes ±  219 · dio    +73 · meses verdes 61% · racha  -1469 · esperado/vaivén 0.255 · AL MISMO RIESGO que sencillas +101 €/mes
+  dobles cuota≤2                22/mes ·  23.3 € · acierta 42.9% · esperado    +22 €/mes ±  141 · dio    +40 · meses verdes 61% · racha   -817 · esperado/vaivén 0.159 · AL MISMO RIESGO que sencillas +63 €/mes
+  triples cuota≤3               46/mes ·   8.4 € · acierta 10.8% · esperado    +38 €/mes ±  177 · dio    +26 · meses verdes 48% · racha  -1314 · esperado/vaivén 0.216 · AL MISMO RIESGO que sencillas +85 €/mes
+  cuádruples cuota≤3            32/mes ·   4.9 € · acierta  4.8% · esperado    +21 €/mes ±  125 · dio     +3 · meses verdes 39% · racha  -1143 · esperado/vaivén 0.165 · AL MISMO RIESGO que sencillas +65 €/mes
+
+EXAMEN · saldo 3000 €, 1/4 de Kelly
+  sencillas EV≥1 %             169/mes ·  12.1 € · acierta 31.5% · esperado    +61 €/mes ±  261 · dio   +100 · meses verdes 61% · racha  -1557 · esperado/vaivén 0.234 · AL MISMO RIESGO que sencillas +61 €/mes
+  dobles EV≥0 (la elegida)     114/mes ·   6.2 € · acierta 13.6% · esperado    +37 €/mes ±  197 · dio    +91 · meses verdes 63% · racha   -718 · esperado/vaivén 0.187 · AL MISMO RIESGO que sencillas +49 €/mes
+  dobles EV≥0 sin el bono      114/mes ·   6.2 € · acierta 13.6% · esperado    +24 €/mes ±  197 · dio    +78 · meses verdes 63% · racha   -748 · esperado/vaivén 0.122 · AL MISMO RIESGO que sencillas +32 €/mes
+  dobles cuota≤3                46/mes ·  12.1 € · acierta 26.5% · esperado    +23 €/mes ±  152 · dio    +35 · meses verdes 58% · racha   -726 · esperado/vaivén 0.150 · AL MISMO RIESGO que sencillas +39 €/mes
+  dobles cuota≤2                16/mes ·  22.3 € · acierta 42.8% · esperado    +10 €/mes ±  104 · dio    -15 · meses verdes 36% · racha  -1010 · esperado/vaivén 0.096 · AL MISMO RIESGO que sencillas +25 €/mes
+  triples cuota≤3               28/mes ·   9.1 € · acierta 14.1% · esperado    +19 €/mes ±  131 · dio    +38 · meses verdes 56% · racha   -662 · esperado/vaivén 0.143 · AL MISMO RIESGO que sencillas +37 €/mes
+  cuádruples cuota≤3            19/mes ·   6.1 € · acierta  8.4% · esperado    +12 €/mes ±  101 · dio    +33 · meses verdes 54% · racha   -361 · esperado/vaivén 0.119 · AL MISMO RIESGO que sencillas +31 €/mes
+
+¿Se equivoca la estimación? Acierto previsto (con la justa del cierre) frente a real, dobles EV≥0
+                      n  prev  real  cuota   ROI   esp
+pcob                                                  
+(0.00414, 0.0413]  3749   2.9   3.2   42.1  21.5  10.5
+(0.0413, 0.0613]   3749   5.1   4.8   21.2   1.6  10.1
+(0.0613, 0.0801]   3749   7.1   7.6   15.3  16.0   9.3
+(0.0801, 0.101]    3749   9.0   9.1   11.9   8.7   8.9
+(0.101, 0.126]     3748  11.3  11.0    9.5   5.9   8.7
+(0.126, 0.16]      3749  14.2  13.3    7.5   1.2   8.1
+(0.16, 0.219]      3749  18.7  19.3    5.7  13.0   8.0
+(0.219, 0.862]     3749  31.1  31.6    3.6   8.3   6.7
+
+Por año, dobles EV≥0
+fecha    2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023    2024    2025   2026
+n      1064.0  2232.0  2116.0  2323.0  2335.0  2460.0  2477.0  2457.0  1683.0  2249.0  2047.0  2246.0  1946.0  1429.0  927.0
+esp       7.5     9.7     9.5     9.6    10.2    10.7    10.1    10.9     9.3     7.9     7.0     7.4     6.4     4.8    6.1
+real     14.3     3.0     3.9     2.2    12.1    12.6    11.7    10.2    25.7     5.0     6.4    13.0    -7.6    25.5   20.7

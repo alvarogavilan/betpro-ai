@@ -1,0 +1,22 @@
+  bono 1 semilla 1 saldo 3000 · solo sencillas                     esperado   +40 €/mes ±  191 (ratio 0.211) · dio   +61 · apostado/mes sencillas 1400, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 3000 · sencillas + sistema                esperado   +49 €/mes ±  218 (ratio 0.226) · dio   +22 · apostado/mes sencillas 1339, dobles 44, triples 53, cuádruples 76
+  bono 0 semilla 1 saldo 3000 · solo sencillas                     esperado   +40 €/mes ±  191 (ratio 0.211) · dio   +61 · apostado/mes sencillas 1400, dobles 0, triples 0, cuádruples 0
+  bono 0 semilla 1 saldo 3000 · sencillas + sistema                esperado   +42 €/mes ±  204 (ratio 0.206) · dio   +26 · apostado/mes sencillas 1402, dobles 79, triples 7, cuádruples 17
+  bono 1 semilla 2 saldo 3000 · solo sencillas                     esperado   +41 €/mes ±  198 (ratio 0.205) · dio   +62 · apostado/mes sencillas 1414, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 2 saldo 3000 · sencillas + sistema                esperado   +48 €/mes ±  216 (ratio 0.224) · dio   +54 · apostado/mes sencillas 1293, dobles 62, triples 40, cuádruples 80
+  bono 1 semilla 1 saldo 1000 · solo sencillas                     esperado   +13 €/mes ±   64 (ratio 0.211) · dio   +20 · apostado/mes sencillas 466, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 1000 · sencillas + sistema                esperado   +16 €/mes ±   73 (ratio 0.226) · dio    +7 · apostado/mes sencillas 446, dobles 14, triples 18, cuádruples 25
+  bono 1 semilla 1 saldo 5000 · solo sencillas                     esperado   +67 €/mes ±  318 (ratio 0.211) · dio  +102 · apostado/mes sencillas 2333, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 5000 · sencillas + sistema                esperado   +82 €/mes ±  363 (ratio 0.226) · dio   +36 · apostado/mes sencillas 2231, dobles 73, triples 89, cuádruples 127
+  bono 1 semilla 1 saldo 10000 · solo sencillas                     esperado  +134 €/mes ±  636 (ratio 0.211) · dio  +205 · apostado/mes sencillas 4667, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 10000 · sencillas + sistema                esperado  +164 €/mes ±  727 (ratio 0.226) · dio   +72 · apostado/mes sencillas 4462, dobles 145, triples 178, cuádruples 254
+  bono 0 semilla 2 saldo 3000 · solo sencillas                     esperado   +41 €/mes ±  198 (ratio 0.205) · dio   +62 · apostado/mes sencillas 1414, dobles 0, triples 0, cuádruples 0
+  bono 0 semilla 2 saldo 3000 · sencillas + sistema                esperado   +42 €/mes ±  202 (ratio 0.207) · dio   +56 · apostado/mes sencillas 1360, dobles 87, triples 9, cuádruples 13
+  bono 1 semilla 1 saldo 1000 · Europa + 15, solo sencillas        esperado   +16 €/mes ±   69 (ratio 0.225) · apostado/mes sencillas 486, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 1000 · Europa + 15, sencillas + sistema   esperado   +17 €/mes ±   75 (ratio 0.233) · apostado/mes sencillas 453, dobles 19, triples 17, cuádruples 15
+  bono 1 semilla 1 saldo 3000 · Europa + 15, solo sencillas        esperado   +47 €/mes ±  207 (ratio 0.225) · apostado/mes sencillas 1460, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 3000 · Europa + 15, sencillas + sistema   esperado   +52 €/mes ±  224 (ratio 0.233) · apostado/mes sencillas 1361, dobles 56, triples 52, cuádruples 44
+  bono 1 semilla 1 saldo 5000 · Europa + 15, solo sencillas        esperado   +78 €/mes ±  345 (ratio 0.225) · apostado/mes sencillas 2433, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 5000 · Europa + 15, sencillas + sistema   esperado   +87 €/mes ±  374 (ratio 0.233) · apostado/mes sencillas 2268, dobles 93, triples 87, cuádruples 73
+  bono 1 semilla 1 saldo 10000 · Europa + 15, solo sencillas        esperado  +155 €/mes ±  689 (ratio 0.225) · apostado/mes sencillas 4866, dobles 0, triples 0, cuádruples 0
+  bono 1 semilla 1 saldo 10000 · Europa + 15, sencillas + sistema   esperado  +174 €/mes ±  748 (ratio 0.233) · apostado/mes sencillas 4536, dobles 185, triples 174, cuádruples 146

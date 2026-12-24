@@ -5,6 +5,7 @@
  3) Importe: 1/4 de Kelly sobre la ventaja encogida tras el examen, tope 100 €. Viento NFL: importe fijo (100 €; 50 € con saldo de 1.000).
  4) Pago anticipado: de combinada.py (±vaivén mensual incluido), × 0,83 por contar solo 1.ª y 2.ª división; prob. de que se confirme en papel 75 % (SUPUESTO mío, no medido); sin cubrir desde feb., cubierto desde abr.
  5) Las 15 ligas de fuera (combinada_mundo.txt, ligas_mundo_oferta.txt) suman aparte, desde abril; solo si se confirma Europa y, además, 80 % (SUPUESTO) de que Bet365 España ofrezca ahí el pago anticipado; × 0,83.
+ 6) Desde el 24/12: comisión de Betfair del 2 % (la que su ayuda oficial da para residentes en España); antes, 5 %.
  No suma: Más de 2,5 en la 1.ª parte (−6,6 % a precios reales), modelo único general, tenis, NBA, esports, tenis de mesa… (sin ventaja).
  Uso: python3 compendio.py [desviación previa, 0.05]"""
 import sys,json,os,numpy as np
@@ -21,8 +22,8 @@ C=[
 ('MLB Wrigley: viento a favor → Más, en contra → Menos','antes',.084,2.1,.084,1.91,{m:7 for m in(4,5,6,7,8,9)},40,13,'octubre de 2027'),
 ('MLB: local con jet lag → visitante','antes',.101,2.14,.101,2.1,{m:5 for m in(4,5,6,7,8,9)},30,13,'octubre de 2027')]
 NFL={1:(18,190),9:(55,375),10:(59,300),11:(59,300),12:(58,300)}   # €/mes y desviación con 100 € (los de la app)
-PA={1000:(34,19,206),3000:(64,64,475),5000:(79,106,691),10000:(92,206,1234)}; EST=meses({1:1.13,2:1.21,3:1.05,4:1.54,5:1.05,6:.05,7:.07,8:1.11,9:1.22,10:1.5,11:1.01,12:1.06}); COB,CONF=.83,.75
-MUN={1000:(8,46),3000:(31,153),5000:(52,254),10000:(104,482)}; EM=meses({1:42,2:82,3:112,4:60,5:82,6:5,7:91,8:221,9:155,10:222,11:155,12:39}); EM=EM/EM.mean(); CM=.8
+PA={1000:(52,14,193),3000:(113,46,378),5000:(151,76,586),10000:(209,141,1152)}; EST=meses({1:1.13,2:1.21,3:1.05,4:1.54,5:1.05,6:.05,7:.07,8:1.11,9:1.22,10:1.5,11:1.01,12:1.06}); COB,CONF=.83,.75
+MUN={1000:(12,46),3000:(41,153),5000:(69,254),10000:(139,482)}; EM=meses({1:42,2:82,3:112,4:60,5:82,6:5,7:91,8:221,9:155,10:222,11:155,12:39}); EM=EM/EM.mean(); CM=.8
 def simula(K,dibuja=False):
     nfl=.5 if K==1000 else 1; T={}; tot=np.zeros((S,12)); cierto=np.zeros((S,12)); info=[]
     a=np.zeros((S,12))
