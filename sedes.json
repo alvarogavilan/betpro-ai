@@ -7484,5 +7484,86 @@
   "lon": 35.945,
   "fuente": "ciudad-equipo:Amman",
   "cubierta": false
+ },
+ "equipo|Tanta|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.7885,
+  "lon": 31.0019,
+  "fuente": "ciudad-equipo:Tanta",
+  "cubierta": false
+ },
+ "Harras El-Hedoud Stadium|World|EGY": {
+  "nombre": "Harras El-Hedoud Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 22000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Military Production Stadium|World|EGY": {
+  "nombre": "Military Production Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 30000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|La Viena FC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Ismailia Stadium|World|EGY": {
+  "nombre": "Ismailia Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 16000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.5833,
+  "lon": 32.2667,
+  "fuente": "wikipedia:Ismailia",
+  "cubierta": false
+ },
+ "Al-Maktoum Stadium|World|ARE": {
+  "nombre": "Al-Maktoum Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 12000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Bhayangkara FC|IDN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IDN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Coopers Stadium|Australia|AUS": {
+  "nombre": "Coopers Stadium",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": 17000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.9073,
+  "lon": 138.5683,
+  "fuente": "smarkets",
+  "cubierta": false
  }
 }
