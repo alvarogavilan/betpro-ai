@@ -8345,5 +8345,53 @@
   "lon": 1.4156,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "equipo|Espérance Sportive de Zarzis|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.504,
+  "lon": 11.1121,
+  "fuente": "ciudad-equipo:Zarzis",
+  "cubierta": false
+ },
+ "Allegiant Stadium|Paradise|USA": {
+  "nombre": "Allegiant Stadium",
+  "ciudad": "Paradise",
+  "pais": "USA",
+  "capacidad": 65000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.0909,
+  "lon": -115.1833,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Curt-Frenzel-Stadion|Augsburg|DEU": {
+  "nombre": "Curt-Frenzel-Stadion",
+  "ciudad": "Augsburg",
+  "pais": "DEU",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.374,
+  "lon": 10.8865,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "EisArena Wolfsburg|Wolfsburg|DEU": {
+  "nombre": "EisArena Wolfsburg",
+  "ciudad": "Wolfsburg",
+  "pais": "DEU",
+  "capacidad": 4668,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.4373,
+  "lon": 10.8137,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
