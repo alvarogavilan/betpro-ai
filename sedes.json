@@ -8993,5 +8993,50 @@
   "lon": -89.0962,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Dhaka Wanderers Club|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 23.7104,
+  "lon": 90.4074,
+  "fuente": "ciudad-equipo:Dhaka",
+  "cubierta": false
+ },
+ "equipo|PWD Sports Club|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Mohammedan Dhaka|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 23.7104,
+  "lon": 90.4074,
+  "fuente": "ciudad-equipo:Dhaka",
+  "cubierta": false
+ },
+ "Acrisure Arena|Palm Desert|USA": {
+  "nombre": "Acrisure Arena",
+  "ciudad": "Palm Desert",
+  "pais": "USA",
+  "capacidad": 10815,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.7792,
+  "lon": -116.3389,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
