@@ -1,23 +1,24 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 12:31 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 13:04 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 23 | 8 | 15 | 2400 € | −789,00 € | -32,9 % |
-| directo | 8 | 2 | 6 | 1150 € | −567,50 € | -49,3 % |
+| **Total** | 24 | 9 | 15 | 2450 € | −746,00 € | -30,4 % |
+| directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 10 | 6 | 4 | 950 € | +78,50 € | 8,3 % |
-| 2026-12 | 23 | 8 | 15 | 2400 € | −789,00 € | -32,9 % |
+| 2026-12 | 24 | 9 | 15 | 2450 € | −746,00 € | -30,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-24 | directo | Keciorengucu – Kocaelispor | Más de 2,5 goles en la 1ª parte (iba 0-2, min 24) | 1,86 | 50 € | ⏳  |  |
+| 2026-12-24 | directo_lab | Pattani FC – Chonburi | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-24 | directo | Keciorengucu – Kocaelispor | Más de 2,5 goles en la 1ª parte (iba 0-2, min 24) | 1,86 | 50 € | ✅ 1-3 al descanso | +43,00 € |
 | 2026-12-24 | directo | Fajr Sepasi – Shams Azar Qazvin | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,59 | 50 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-24 | directo_lab | Borneo FC Samarinda – Arema FC | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-23 | directo_lab | Tondela – Benfica B | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ❌ 2-2 | 0,00 € |

@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 24)",
  "cuota": 1.86,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.turkiye-turkiye-cup-qualification",
   "evento": "ls1925333",
@@ -23,5 +23,9 @@
   "cuotaMenosNeta": 1.88
  },
  "msg": 421,
- "num": 2
+ "num": 2,
+ "marcador": "1-3 al descanso",
+ "detalle": "4 goles en la 1ª parte (min 2', 7', 30', 45') · aviso en el min 24",
+ "liquidado": "2026-12-24T13:04:32.695Z",
+ "avisado": "2026-12-24T13:04:32.695Z"
 }
