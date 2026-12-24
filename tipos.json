@@ -20,14 +20,14 @@
   "ultimo": "2026-12-24T00:00:28Z"
  },
  "greyhound_racing_race": {
-  "eventos": 1422,
+  "eventos": 1429,
   "registrado": true,
-  "ultimo": "2026-12-24T06:30:48Z"
+  "ultimo": "2026-12-24T06:40:48Z"
  },
  "horse_racing_race": {
-  "eventos": 689,
+  "eventos": 692,
   "registrado": true,
-  "ultimo": "2026-12-24T06:30:48Z"
+  "ultimo": "2026-12-24T06:40:48Z"
  },
  "american_football_match": {
   "eventos": 19,
