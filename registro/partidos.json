@@ -2950,9 +2950,9 @@
 "neutral":true,
 "ciudad":"Albuquerque",
 "estado":"NM",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":26.0,
+"as_":34.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
@@ -3020,7 +3020,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
@@ -3035,6 +3036,11 @@
 0.1
 ],
 "h2":[
+9.8,
+25.3,
+0.1
+],
+"m45":[
 9.8,
 25.3,
 0.1
