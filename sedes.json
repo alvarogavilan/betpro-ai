@@ -7472,5 +7472,17 @@
   "lon": -0.2936,
   "fuente": "wikipedia:Kew Gardens",
   "cubierta": false
+ },
+ "equipo|Al-Jazeera Amman|JOR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JOR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.9552,
+  "lon": 35.945,
+  "fuente": "ciudad-equipo:Amman",
+  "cubierta": false
  }
 }
