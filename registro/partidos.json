@@ -3053,5 +3053,33 @@
 "wind":10.5,
 "gust":20.8,
 "lluvia":1.4
+},
+"NFL:401873141":{
+"id":"NFL:401873141",
+"liga":"NFL",
+"ko":1798221600.0,
+"home":"CHI",
+"away":"GB",
+"hn":[
+"Chicago",
+"Chicago Bears",
+"Bears",
+"Bears"
+],
+"an":[
+"Green Bay",
+"Green Bay Packers",
+"Packers",
+"Packers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Chicago",
+"estado":"IL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
