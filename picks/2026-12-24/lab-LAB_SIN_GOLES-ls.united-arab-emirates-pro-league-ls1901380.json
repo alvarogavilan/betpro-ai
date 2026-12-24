@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.united-arab-emirates-pro-league-ls1901380",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-24T17:19:31.893Z",
+ "inicio": "2026-12-24T17:19:31.893Z",
+ "partido": "Sharjah Cultural Club – Al-Ain",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 80)",
+ "cuota": 1.68,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.united-arab-emirates-pro-league",
+  "evento": "ls1901380",
+  "dia": "2026-12-24",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
