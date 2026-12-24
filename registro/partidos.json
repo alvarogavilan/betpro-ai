@@ -3181,5 +3181,33 @@
 "wind":2.3,
 "gust":16.3,
 "lluvia":0.0
+},
+"NFL:401873143":{
+"id":"NFL:401873143",
+"liga":"NFL",
+"ko":1798247700.0,
+"home":"SEA",
+"away":"LAR",
+"hn":[
+"Seattle",
+"Seattle Seahawks",
+"Seahawks",
+"Seahawks"
+],
+"an":[
+"Los Angeles",
+"Los Angeles Rams",
+"Rams",
+"Rams"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Seattle",
+"estado":"WA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
