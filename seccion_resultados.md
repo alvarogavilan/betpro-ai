@@ -6,8 +6,8 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 |---|---|---|---|---|
 | FU-CONTROL-CALMA (control) | 22 | -14.5 % | -0.7 | -6.0 % |
 | DIR-FU-CONTROL-ESTABLE (control) | 33 | -21.2 % | -1.3 | — |
-| CA-LLUVIA-PREVIA-FAVORITO | 25 | -58.5 % | -3.0 | -21.4 % |
-| CA-LLUVIA-PREVIA-SEGUNDO | 26 | +5.7 % | +0.2 | -9.2 % |
+| CA-LLUVIA-PREVIA-FAVORITO | 30 | -31.8 % | -1.4 | -16.7 % |
+| CA-LLUVIA-PREVIA-SEGUNDO | 31 | -11.4 % | -0.4 | -4.9 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 12 | -29.4 % | -0.8 | -4.0 % |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 12 | +7.5 % | +0.1 | -1.9 % |
 | CA-CONTROL-SECO-FAVORITO (control) | 48 | -38.0 % | -2.2 | -19.1 % |
