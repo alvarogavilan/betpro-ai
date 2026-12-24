@@ -8024,5 +8024,41 @@
   "lon": -3.9656,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Stadio Dino Manuzzi|Italy|ITA": {
+  "nombre": "Stadio Dino Manuzzi",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 23860,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.1406,
+  "lon": 12.2619,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Old Trafford|England|GB-ENG": {
+  "nombre": "Old Trafford",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 75643,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.4631,
+  "lon": -2.2914,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Center Stage|Riyadh|SAU": {
+  "nombre": "Center Stage",
+  "ciudad": "Riyadh",
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.6877,
+  "lon": 46.7219,
+  "fuente": "geocoding:Riyadh",
+  "cubierta": null
  }
 }
