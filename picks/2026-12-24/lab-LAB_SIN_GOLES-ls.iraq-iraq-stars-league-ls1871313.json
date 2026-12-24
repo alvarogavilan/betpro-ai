@@ -9,7 +9,7 @@
  "partido": "Al Kahrabaa – Al-Mosul",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 80)",
  "cuota": 1.65,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.iraq-iraq-stars-league",
   "evento": "ls1871313",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-24T17:49:10.296Z"
 }
