@@ -3123,5 +3123,33 @@
 "wind":15.6,
 "gust":29.8,
 "lluvia":0.0
+},
+"NFL:401873142":{
+"id":"NFL:401873142",
+"liga":"NFL",
+"ko":1798234200.0,
+"home":"DEN",
+"away":"BUF",
+"hn":[
+"Denver",
+"Denver Broncos",
+"Broncos",
+"Broncos"
+],
+"an":[
+"Buffalo",
+"Buffalo Bills",
+"Bills",
+"Bills"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Denver",
+"estado":"CO",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
