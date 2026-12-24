@@ -374,3 +374,5 @@
 {"id":"401929173","t":1798061026,"nombre":"New Mexico Lobos at Boise State Broncos","estado":"tarde","min":20.0}
 {"id":"401920576","t":1798067026,"nombre":"Marquette Golden Eagles at Butler Bulldogs","refs":["Brian  O'Connell","John Gaffney","Tony Henderson"],"nmin":948,"pc_fta":0.131,"pc_fou":0.201,"min":0.8,"marcador":[2.0,2.0],"cumple":false,"estado":"a tiempo"}
 {"id":"401917589","t":1798067626,"nombre":"Santa Clara Broncos at Oregon State Beavers","refs":["Tony Padilla","Gregory Nixon","Nomi Kidwai"],"nmin":265,"pc_fta":0.9383333333333334,"pc_fou":0.9935,"min":0.9,"marcador":[0.0,2.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401920863","t":1798070627,"nombre":"WVU Tech Golden Bears at Marshall Thundering Herd","refs":["Josh White","Jesse Joseph","Tariq Lucas"],"nmin":129,"pc_fta":0.654,"pc_fou":0.666,"min":0.6,"marcador":[2.0,0.0],"cumple":false,"estado":"a tiempo"}
+{"id":"401911194","t":1798070627,"nombre":"SE Louisiana Lions at Dayton Flyers","refs":["Bert Smith","Brent Hampton","Nick Terry"],"nmin":91,"pc_fta":0.412,"pc_fou":0.49933333333333335,"min":0.6,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo"}
