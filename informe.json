@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T16:24:22Z",
+ "t": "2026-12-24T17:24:19Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -33,23 +33,26 @@
   },
   "2026-12-25": {
    "american_football_match": 4,
-   "basketball_match": 16,
+   "basketball_match": 17,
    "football_match": 10,
    "tennis_match": 2
   },
   "2026-12-26": {
    "american_football_match": 6,
-   "basketball_match": 9,
+   "basketball_match": 11,
    "football_match": 108,
    "rugby_union_match": 6,
    "ice_hockey_match": 42
   },
   "2026-12-27": {
    "american_football_match": 10,
-   "ice_hockey_match": 26,
+   "ice_hockey_match": 30,
    "rugby_union_match": 18,
-   "football_match": 32,
+   "football_match": 33,
    "tennis_match": 2
+  },
+  "2026-12-28": {
+   "american_football_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -58,17 +61,18 @@
   "2026-12-24": 310,
   "2026-12-25": 10,
   "2026-12-26": 112,
-  "2026-12-27": 53
+  "2026-12-27": 54
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
-  "2026-12-24": 407,
+  "2026-12-24": 408,
   "2026-12-25": 20,
-  "2026-12-26": 169,
-  "2026-12-27": 86
+  "2026-12-26": 171,
+  "2026-12-27": 91,
+  "2026-12-28": 1
  },
- "eventos_con_resultado": 1228,
+ "eventos_con_resultado": 1244,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -775,51 +779,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 32,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin precio": 1
    },
    "anticipada": {
-    "n": 23,
-    "roi": -10.7,
-    "z": -0.53,
-    "acierto": 47.8,
-    "ganancia_u": -2.45,
-    "clv": -5.91,
-    "n_clv": 23
+    "n": 24,
+    "roi": -5.5,
+    "z": -0.27,
+    "acierto": 50.0,
+    "ganancia_u": -1.32,
+    "clv": -6.49,
+    "n_clv": 24
    },
    "cierre": {
-    "n": 28,
-    "roi": -32.5,
-    "z": -1.79,
-    "acierto": 35.7,
-    "ganancia_u": -9.1
+    "n": 29,
+    "roi": -25.6,
+    "z": -1.37,
+    "acierto": 37.9,
+    "ganancia_u": -7.44
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515459",
-     "nombre": "Fatih Karagümrük Istanbul vs Caykur Rizespor",
-     "inicio": "2026-12-23T14:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.7,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 2.1,
-      "viento_mph": 1.3,
-      "racha_kmh": 5.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.1,
-      "humedad": 64,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 2.5,
-      "lluvia_pendiente_mm": 0.1
-     }
-    },
     {
      "ev": "45504528",
      "nombre": "Portimonense vs Lusitânia de Lourosa",
@@ -981,6 +963,28 @@
       "humedad": 75,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 2.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45516328",
+     "nombre": "Göztepe vs Çorum Belediyespor",
+     "inicio": "2026-12-24T14:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.16,
+     "res": "g",
+     "g": 1.137,
+     "tiempo": {
+      "viento_kmh": 5.7,
+      "viento_mph": 3.6,
+      "racha_kmh": 10.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.6,
+      "humedad": 52,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 3.9,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -1711,10 +1715,10 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 18,
+   "senales": 19,
    "pendientes": 15,
    "sin_apuesta": {
-    "sin mercado": 3
+    "sin mercado": 4
    },
    "anticipada": {
     "n": 0,
@@ -1722,11 +1726,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 38,
-    "roi": -16.7,
-    "z": -0.89,
-    "acierto": 39.5,
-    "ganancia_u": -6.36
+    "n": 39,
+    "roi": -12.0,
+    "z": -0.64,
+    "acierto": 41.0,
+    "ganancia_u": -4.69
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1886,18 +1890,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 50,
+   "senales": 51,
    "pendientes": 3,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 42,
-    "roi": -19.8,
-    "z": -1.34,
-    "acierto": 42.9,
-    "ganancia_u": -8.32,
+    "n": 43,
+    "roi": -17.3,
+    "z": -1.17,
+    "acierto": 44.2,
+    "ganancia_u": -7.42,
     "clv": null,
     "n_clv": 0
    },
@@ -1907,28 +1911,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511594",
-     "nombre": "Ayr vs Morton",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.68,
-     "res": "g",
-     "g": 0.666,
-     "tiempo": {
-      "viento_actual_kmh": 25.2,
-      "racha_actual_kmh": 47.2,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.9,
-      "hora_obs": "2026-12-23T20:00",
-      "min": 30,
-      "viento_pre_kmh": 26.4,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -1.2
-     }
-    },
     {
      "ev": "45511702",
      "nombre": "Alloa vs East Fife",
@@ -2235,6 +2217,28 @@
       "viento_pre_kmh": 26.0,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 1.0
+     }
+    },
+    {
+     "ev": "45516328",
+     "nombre": "Göztepe vs Çorum Belediyespor",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.92,
+     "res": "g",
+     "g": 0.902,
+     "tiempo": {
+      "viento_actual_kmh": 5.2,
+      "racha_actual_kmh": 10.4,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 16.8,
+      "hora_obs": "2026-12-24T14:15",
+      "min": 24,
+      "viento_pre_kmh": 5.7,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.5
      }
     }
    ]
@@ -3974,11 +3978,11 @@
     "n_clv": 7
    },
    "cierre": {
-    "n": 13,
-    "roi": -65.6,
-    "z": -3.46,
-    "acierto": 15.4,
-    "ganancia_u": -8.53
+    "n": 14,
+    "roi": -68.1,
+    "z": -3.85,
+    "acierto": 14.3,
+    "ganancia_u": -9.53
    },
    "pasa": false,
    "clv_apoya": true,
@@ -4252,11 +4256,11 @@
     "n_clv": 140
    },
    "cierre": {
-    "n": 269,
-    "roi": -16.8,
-    "z": -2.41,
+    "n": 272,
+    "roi": -16.9,
+    "z": -2.44,
     "acierto": 32.0,
-    "ganancia_u": -45.14
+    "ganancia_u": -45.9
    },
    "pasa": false,
    "clv_apoya": false,

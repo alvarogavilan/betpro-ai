@@ -8645,5 +8645,101 @@
   "lon": 17.9906,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Kashima Soccer Stadium|Japan|JPN": {
+  "nombre": "Kashima Soccer Stadium",
+  "ciudad": "Japan",
+  "pais": "JPN",
+  "capacidad": 40728,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.9917,
+  "lon": 140.6405,
+  "fuente": "wikipedia:Kashima Soccer Stadium",
+  "cubierta": false
+ },
+ "AT&T Stadium|Arlington, TX|USA": {
+  "nombre": "AT&T Stadium",
+  "ciudad": "Arlington, TX",
+  "pais": "USA",
+  "capacidad": 80000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.748,
+  "lon": -97.0934,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rhenus Sport|Strasbourg|FRA": {
+  "nombre": "Rhenus Sport",
+  "ciudad": "Strasbourg",
+  "pais": "FRA",
+  "capacidad": 6200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.6001,
+  "lon": 7.7649,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena Torun|Torun|POL": {
+  "nombre": "Arena Torun",
+  "ciudad": "Torun",
+  "pais": "POL",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.0178,
+  "lon": 18.5887,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hovet|Stockholm|SWE": {
+  "nombre": "Hovet",
+  "ciudad": "Stockholm",
+  "pais": "SWE",
+  "capacidad": 8094,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.2949,
+  "lon": 18.0818,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Fjallraven Center|Ornskoldsvik|SWE": {
+  "nombre": "Fjallraven Center",
+  "ciudad": "Ornskoldsvik",
+  "pais": "SWE",
+  "capacidad": 7600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 63.2838,
+  "lon": 18.7249,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "IFFE Hallen|Kalmar|SWE": {
+  "nombre": "IFFE Hallen",
+  "ciudad": "Kalmar",
+  "pais": "SWE",
+  "capacidad": 2600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.6686,
+  "lon": 16.3468,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jalas Arena|Mora|SWE": {
+  "nombre": "Jalas Arena",
+  "ciudad": "Mora",
+  "pais": "SWE",
+  "capacidad": 4500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 61.0069,
+  "lon": 14.5308,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
