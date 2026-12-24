@@ -1,0 +1,32 @@
+
+### jul-2024 a jun-2025 (11 meses) · comisión 2%
+  Bet365                             cubiertas   83/mes (EV +2.9%, real +4.6%) · sin cubrir  241/mes (EV cierre +1.9%, real +3.2%)
+      1000 €:  167 apuestas/mes · esperado   +69 (cubiertas +54, sin cubrir +15) · habría dado  +121 €/mes · vaivén mensual ±204 · meses verdes 67% · peor mes  -113 · peor racha  -267 €
+      3000 €:  264 apuestas/mes · esperado  +165 (cubiertas +114, sin cubrir +51) · habría dado  +257 €/mes · vaivén mensual ±441 · meses verdes 58% · peor mes  -232 · peor racha  -784 €
+      5000 €:  285 apuestas/mes · esperado  +238 (cubiertas +153, sin cubrir +85) · habría dado  +395 €/mes · vaivén mensual ±703 · meses verdes 58% · peor mes  -375 · peor racha  -941 €
+  Betfair                            cubiertas  105/mes (EV +3.6%, real +3.8%) · sin cubrir  288/mes (EV cierre +2.0%, real +4.8%)
+      1000 €:  198 apuestas/mes · esperado   +91 (cubiertas +68, sin cubrir +23) · habría dado  +202 €/mes · vaivén mensual ±263 · meses verdes 83% · peor mes   -77 · peor racha   -89 €
+      3000 €:  310 apuestas/mes · esperado  +219 (cubiertas +146, sin cubrir +73) · habría dado  +471 €/mes · vaivén mensual ±590 · meses verdes 75% · peor mes  -152 · peor racha  -322 €
+      5000 €:  330 apuestas/mes · esperado  +320 (cubiertas +200, sin cubrir +120) · habría dado  +602 €/mes · vaivén mensual ±752 · meses verdes 75% · peor mes  -292 · peor racha  -513 €
+  Bet365 + Betfair                   cubiertas  148/mes (EV +3.4%, real +4.3%) · sin cubrir  388/mes (EV cierre +2.1%, real +1.5%)
+      1000 €:  196 apuestas/mes · esperado   +95 (cubiertas +74, sin cubrir +21) · habría dado  +184 €/mes · vaivén mensual ±227 · meses verdes 92% · peor mes    -8 · peor racha  -115 €
+      3000 €:  395 apuestas/mes · esperado  +241 (cubiertas +163, sin cubrir +78) · habría dado  +512 €/mes · vaivén mensual ±554 · meses verdes 75% · peor mes   -58 · peor racha  -429 €
+      5000 €:  433 apuestas/mes · esperado  +357 (cubiertas +228, sin cubrir +129) · habría dado  +559 €/mes · vaivén mensual ±669 · meses verdes 75% · peor mes  -203 · peor racha  -761 €
+  Bet365 + Betfair, Betfair −3 %     cubiertas  107/mes (EV +3.2%, real +5.5%) · sin cubrir  283/mes (EV cierre +2.0%, real +2.1%)
+      1000 €:  178 apuestas/mes · esperado   +81 (cubiertas +63, sin cubrir +18) · habría dado  +157 €/mes · vaivén mensual ±189 · meses verdes 83% · peor mes   -72 · peor racha  -230 €
+      3000 €:  303 apuestas/mes · esperado  +199 (cubiertas +136, sin cubrir +63) · habría dado  +294 €/mes · vaivén mensual ±422 · meses verdes 75% · peor mes  -301 · peor racha  -705 €
+      5000 €:  327 apuestas/mes · esperado  +291 (cubiertas +187, sin cubrir +104) · habría dado  +545 €/mes · vaivén mensual ±892 · meses verdes 75% · peor mes  -531 · peor racha -1201 €
+  Bet365 + Betfair, Betfair −6 %     cubiertas   93/mes (EV +3.0%, real +6.0%) · sin cubrir  255/mes (EV cierre +1.9%, real +3.0%)
+      1000 €:  170 apuestas/mes · esperado   +75 (cubiertas +59, sin cubrir +17) · habría dado   +93 €/mes · vaivén mensual ±126 · meses verdes 67% · peor mes   -55 · peor racha  -224 €
+      3000 €:  276 apuestas/mes · esperado  +179 (cubiertas +123, sin cubrir +56) · habría dado  +378 €/mes · vaivén mensual ±570 · meses verdes 75% · peor mes  -238 · peor racha  -683 €
+      5000 €:  299 apuestas/mes · esperado  +261 (cubiertas +167, sin cubrir +93) · habría dado  +533 €/mes · vaivén mensual ±879 · meses verdes 67% · peor mes  -399 · peor racha  -742 €
+
+### jul-2024 a mar-2025 (8 meses) · comisión 2%
+  Bet365                             cubiertas   89/mes (EV +2.8%, real +2.5%) · sin cubrir  259/mes (EV cierre +2.0%, real -1.2%)
+      1000 €:  182 apuestas/mes · esperado   +74 (cubiertas +57, sin cubrir +17) · habría dado  +150 €/mes · vaivén mensual ±214 · meses verdes 67% · peor mes   -44 · peor racha  -267 €
+      3000 €:  283 apuestas/mes · esperado  +177 (cubiertas +120, sin cubrir +57) · habría dado  +194 €/mes · vaivén mensual ±441 · meses verdes 56% · peor mes  -232 · peor racha  -784 €
+      5000 €:  305 apuestas/mes · esperado  +256 (cubiertas +161, sin cubrir +95) · habría dado  +319 €/mes · vaivén mensual ±663 · meses verdes 56% · peor mes  -375 · peor racha  -941 €
+  Bet365 + Betfair + W. Hill + bwin  cubiertas  243/mes (EV +3.0%, real +2.4%) · sin cubrir  599/mes (EV cierre +2.2%, real +0.9%)
+      1000 €:  236 apuestas/mes · esperado  +128 (cubiertas +91, sin cubrir +38) · habría dado  +184 €/mes · vaivén mensual ±164 · meses verdes 78% · peor mes  -107 · peor racha  -133 €
+      3000 €:  551 apuestas/mes · esperado  +339 (cubiertas +209, sin cubrir +130) · habría dado  +392 €/mes · vaivén mensual ±503 · meses verdes 78% · peor mes  -332 · peor racha  -438 €
+      5000 €:  643 apuestas/mes · esperado  +499 (cubiertas +293, sin cubrir +206) · habría dado  +490 €/mes · vaivén mensual ±616 · meses verdes 67% · peor mes  -364 · peor racha  -872 €
