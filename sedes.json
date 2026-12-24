@@ -8228,7 +8228,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -8237,7 +8237,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -8258,7 +8258,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -8321,5 +8321,29 @@
   "lon": 15.5238,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "EstÃ¡dio de SÃ£o LuÃ­s|Portugal|PRT": {
+  "nombre": "EstÃ¡dio de SÃ£o LuÃ­s",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 30002,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.0228,
+  "lon": -7.9284,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Stade Ernest-Wallon|Toulouse|FRA": {
+  "nombre": "Stade Ernest-Wallon",
+  "ciudad": "Toulouse",
+  "pais": "FRA",
+  "capacidad": 19500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.6218,
+  "lon": 1.4156,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
