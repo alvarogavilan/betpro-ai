@@ -1184,3 +1184,20 @@ Cartera combinada, €/mes esperados jul-2024 a hoy, 5 % → 2 %: 1.000 € 52�
 - Añadir un sistema (N 14, EV ≥ 0, cuota ≤ 2): primera pasada 44→56 €/mes, justo por encima del listón (+11 %). Repetido con más simulaciones: 40→49, mejora por riesgo del 7-9 %, y 3-4 % con las 15 ligas. **No llega al listón del 10 %**: no se suma a ninguna cifra.
 
 **NFL, 17 puntos** (nfl_17.py, nfl_nba_bet365.py, nfl_bet365_dudas.py). La oferta salta sin ganar en el 1,03 % de las apuestas y vale 2,7 puntos, casi el margen. Con las cuotas de Bet365 del archivo de ESPN salía EV +4,5 % y real +11,7 % (z 2,71): **falso**. El hándicap guardado de Bet365 solo coincide con el cierre en el 24 % (las otras casas, 63 %): es de otra hora. Con la foto buena quedan 32 partidos. Sin datos para demostrarlo. NBA: el archivo no trae moneyline de Bet365 utilizable.
+
+## Pago anticipado en otras casas (24/12/2026, pago_anticipado/casas.py)
+La ayuda de Betfair España tiene página propia de «2 Goles de Ventaja» (prepartido, sencillas y múltiples). Según las fichas de sus partidos es un mercado aparte («Resultado – 2 Goles de Ventaja»), distinto de «Cuotas de partido»; su cuota no está en ningún histórico. Otras fuentes dicen que William Hill también lo tiene aparte; bwin, sin detalle.
+Mismas reglas congeladas, comisión 2 %, con la cuota NORMAL de cada casa (football-data), €/mes esperados:
+
+| Casas | 1.000 € | 3.000 € | 5.000 € |
+|---|---|---|---|
+| Bet365 (jul-2024 a jun-2025) | 69 | 165 | 238 |
+| + Betfair a su cuota normal | 95 | 241 | 357 |
+| + Betfair con la cuota un 3 % más baja | 81 | 199 | 291 |
+| + Betfair con la cuota un 6 % más baja | 75 | 179 | 261 |
+| Bet365 (jul-2024 a mar-2025) | 74 | 177 | 256 |
+| + Betfair, William Hill y bwin a cuota normal | 128 | 339 | 499 |
+
+No se suma a ninguna previsión: falta la cuota real de esos mercados. Solo 8-11 meses de datos.
+**Riesgos de la oferta de Bet365** (leídos en resúmenes de búsqueda): no vale en «Cuotas mejoradas» (Enhanced Prices), ni hay aumento de combinadas ahí; sus condiciones ponen fecha «hasta el 31/12/2026» y otra versión anuncia cambios desde el 01/06/2026. Si no se renueva, las reglas de pago anticipado dejan de existir.
+Comprobado: el margen de las cuotas de Bet365 del histórico no ha bajado (5,0 % en 2015-17, 5,4-5,6 % desde 2020), así que no parecen las mejoradas.
