@@ -9,7 +9,7 @@
  "partido": "Sharjah Cultural Club – Al-Ain",
  "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 80)",
  "cuota": 1.68,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.united-arab-emirates-pro-league",
   "evento": "ls1901380",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2026-12-24T20:24:07.782Z"
 }
