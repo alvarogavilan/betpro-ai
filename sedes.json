@@ -7583,8 +7583,68 @@
   "ciudad": null,
   "pais": "KWT",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
+  "cubierta": false
+ },
+ "equipo|Lamphun Warrior|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 18.5805,
+  "lon": 99.0075,
+  "fuente": "ciudad-equipo:Lamphun",
+  "cubierta": false
+ },
+ "Sharjah Football Stadium|World|ARE": {
+  "nombre": "Sharjah Football Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 12000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.3095,
+  "lon": 55.4246,
+  "fuente": "wikipedia:Sharjah Industrial area",
+  "cubierta": false
+ },
+ "Estadio Municipal Eng. Manuel Branco Teixeira|Portugal|PRT": {
+  "nombre": "Estadio Municipal Eng. Manuel Branco Teixeira",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 8000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.7506,
+  "lon": -7.465,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stadio Alberto Braglia|Italy|ITA": {
+  "nombre": "Stadio Alberto Braglia",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 20507,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.6536,
+  "lon": 10.9233,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Sale||": {
+  "nombre": "Sale",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4314,
+  "lon": -0.1867,
+  "fuente": "wiki-equipo:Wimbledon Stadium",
   "cubierta": false
  }
 }
