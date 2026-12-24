@@ -7145,7 +7145,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -7250,7 +7250,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -8126,7 +8126,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -8219,8 +8219,107 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
+ },
+ "equipo|Tru-Juice FC|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Racing United FC|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Dunbeholden FC|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 17.9926,
+  "lon": -76.9506,
+  "fuente": "wiki-equipo:Prison Oval",
+  "cubierta": false
+ },
+ "equipo|Molynes United FC|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Selhurst Park|England|GB-ENG": {
+  "nombre": "Selhurst Park",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 26309,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.3983,
+  "lon": -0.0855,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Thomond Park|Limerick|IRL": {
+  "nombre": "Thomond Park",
+  "ciudad": "Limerick",
+  "pais": "IRL",
+  "capacidad": 23630,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.6743,
+  "lon": -8.6425,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Changwon Gymnasium|Changwon|KOR": {
+  "nombre": "Changwon Gymnasium",
+  "ciudad": "Changwon",
+  "pais": "KOR",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.2328,
+  "lon": 128.6663,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jamsil Arena|Seoul|KOR": {
+  "nombre": "Jamsil Arena",
+  "ciudad": "Seoul",
+  "pais": "KOR",
+  "capacidad": 11000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.5162,
+  "lon": 127.0759,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hala CRS Zielona Gora|Zielona Gora|POL": {
+  "nombre": "Hala CRS Zielona Gora",
+  "ciudad": "Zielona Gora",
+  "pais": "POL",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.9566,
+  "lon": 15.5238,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
