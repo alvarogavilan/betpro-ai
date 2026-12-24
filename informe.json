@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T03:42:47Z",
+ "t": "2026-12-24T04:42:51Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -25,15 +25,15 @@
    "tennis_match": 10
   },
   "2026-12-24": {
-   "football_match": 31,
+   "football_match": 33,
    "american_football_match": 3,
    "basketball_match": 23,
-   "horse_racing_race": 41,
-   "greyhound_racing_race": 115
+   "horse_racing_race": 46,
+   "greyhound_racing_race": 121
   },
   "2026-12-25": {
    "american_football_match": 4,
-   "basketball_match": 6,
+   "basketball_match": 7,
    "football_match": 10,
    "tennis_match": 2
   },
@@ -48,26 +48,26 @@
    "american_football_match": 2,
    "ice_hockey_match": 11,
    "rugby_union_match": 4,
-   "football_match": 5
+   "football_match": 8
   }
  },
  "con_prevision_por_dia": {
   "2026-12-22": 191,
   "2026-12-23": 444,
-  "2026-12-24": 149,
+  "2026-12-24": 153,
   "2026-12-25": 10,
   "2026-12-26": 112,
-  "2026-12-27": 9
+  "2026-12-27": 12
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
-  "2026-12-24": 204,
+  "2026-12-24": 213,
   "2026-12-25": 17,
   "2026-12-26": 162,
-  "2026-12-27": 22
+  "2026-12-27": 25
  },
- "eventos_con_resultado": 953,
+ "eventos_con_resultado": 974,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -1558,8 +1558,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 1,
-   "pendientes": 1,
+   "senales": 4,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
     "n": 0,
@@ -1710,8 +1710,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 4,
-   "pendientes": 2,
+   "senales": 5,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 2
    },
@@ -3592,11 +3592,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 55,
+   "senales": 56,
    "pendientes": 2,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 4
+    "sin mercado": 5
    },
    "anticipada": {
     "n": 48,
@@ -3608,11 +3608,11 @@
     "n_clv": 46
    },
    "cierre": {
-    "n": 52,
-    "roi": -27.1,
-    "z": -1.55,
-    "acierto": 26.9,
-    "ganancia_u": -14.11
+    "n": 53,
+    "roi": -28.5,
+    "z": -1.65,
+    "acierto": 26.4,
+    "ganancia_u": -15.11
    },
    "pasa": false,
    "clv_apoya": false,

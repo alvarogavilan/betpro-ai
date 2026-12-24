@@ -7646,5 +7646,68 @@
   "lon": -0.1867,
   "fuente": "wiki-equipo:Wimbledon Stadium",
   "cubierta": false
+ },
+ "equipo|Buri|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Qalali|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Tynecastle Stadium|Scotland|": {
+  "nombre": "Tynecastle Stadium",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 17480,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.9392,
+  "lon": -3.2322,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Constant Vanden Stock|Belgium|BEL": {
+  "nombre": "Constant Vanden Stock",
+  "ciudad": "Belgium",
+  "pais": "BEL",
+  "capacidad": 26361,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.8342,
+  "lon": 4.2983,
+  "fuente": "wikipedia:Constant Vanden Stock Stadium",
+  "cubierta": false
+ },
+ "Turffontein||": {
+  "nombre": "Turffontein",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -26.2446,
+  "lon": 28.0397,
+  "fuente": "wikipedia:Turffontein",
+  "cubierta": false
+ },
+ "Casino||": {
+  "nombre": "Casino",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
