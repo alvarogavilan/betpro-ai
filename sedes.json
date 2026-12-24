@@ -8060,5 +8060,53 @@
   "lon": 46.7219,
   "fuente": "geocoding:Riyadh",
   "cubierta": null
+ },
+ "Arteveldestadion|Belgium|BEL": {
+  "nombre": "Arteveldestadion",
+  "ciudad": "Belgium",
+  "pais": "BEL",
+  "capacidad": 20000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.0161,
+  "lon": 3.7342,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Paris La Defense Arena|Paris|FRA": {
+  "nombre": "Paris La Defense Arena",
+  "ciudad": "Paris",
+  "pais": "FRA",
+  "capacidad": 30681,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.8958,
+  "lon": 2.2302,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Recreation Ground|Bath|ENG": {
+  "nombre": "Recreation Ground",
+  "ciudad": "Bath",
+  "pais": "ENG",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.3822,
+  "lon": -2.3554,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Kingspan|Belfast|NIR": {
+  "nombre": "Kingspan",
+  "ciudad": "Belfast",
+  "pais": "NIR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.5766,
+  "lon": -5.9044,
+  "fuente": "smarkets",
+  "cubierta": false
  }
 }
