@@ -2845,9 +2845,9 @@
 "neutral":true,
 "ciudad":"San Diego",
 "estado":"CA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":35.0,
+"as_":50.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
