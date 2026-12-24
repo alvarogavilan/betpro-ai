@@ -1,0 +1,17 @@
+{
+ "id": "emp-I2-Sudtirol-Carrarese-2026-12-27",
+ "tipo": "empate",
+ "enviado": "2026-12-24T17:14:26.130Z",
+ "inicio": "2026-12-27T14:00:00.000Z",
+ "partido": "Sudtirol – Carrarese",
+ "seleccion": "Empate (X)",
+ "cuota": 3.02,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "div": "I2",
+  "local": "Sudtirol",
+  "visitante": "Carrarese"
+ },
+ "num": 3
+}
