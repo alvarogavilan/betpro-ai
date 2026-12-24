@@ -8393,5 +8393,113 @@
   "lon": 10.8137,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Kashiwa no Ha Park Stadium|Japan|JPN": {
+  "nombre": "Kashiwa no Ha Park Stadium",
+  "ciudad": "Japan",
+  "pais": "JPN",
+  "capacidad": 20000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.8622,
+  "lon": 139.9773,
+  "fuente": "ciudad-equipo:Kashiwa",
+  "cubierta": false
+ },
+ "Arrowhead Stadium|Kansas City, MO|USA": {
+  "nombre": "Arrowhead Stadium",
+  "ciudad": "Kansas City, MO",
+  "pais": "USA",
+  "capacidad": 73426,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.049,
+  "lon": -94.4841,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Ischelandhalle|Hagen|DEU": {
+  "nombre": "Ischelandhalle",
+  "ciudad": "Hagen",
+  "pais": "DEU",
+  "capacidad": 2100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.371,
+  "lon": 7.4771,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "StadtHalle Rostock|Rostock|DEU": {
+  "nombre": "StadtHalle Rostock",
+  "ciudad": "Rostock",
+  "pais": "DEU",
+  "capacidad": 4500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.0775,
+  "lon": 12.1258,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Scaniarinken|Sodertalje|SWE": {
+  "nombre": "Scaniarinken",
+  "ciudad": "Sodertalje",
+  "pais": "SWE",
+  "capacidad": 6200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.1894,
+  "lon": 17.5703,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "ABB Arena Nord|Vasteras|SWE": {
+  "nombre": "ABB Arena Nord",
+  "ciudad": "Vasteras",
+  "pais": "SWE",
+  "capacidad": 4900,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.6264,
+  "lon": 16.5286,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Liljas Arena|Nybro|SWE": {
+  "nombre": "Liljas Arena",
+  "ciudad": "Nybro",
+  "pais": "SWE",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.7381,
+  "lon": 15.9122,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Zimni Stadion Havirov|Havirov|CZE": {
+  "nombre": "Zimni Stadion Havirov",
+  "ciudad": "Havirov",
+  "pais": "CZE",
+  "capacidad": 5100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.7698,
+  "lon": 18.4455,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "KHNP Arena|Trebic|CZE": {
+  "nombre": "KHNP Arena",
+  "ciudad": "Trebic",
+  "pais": "CZE",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.2134,
+  "lon": 15.8855,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
