@@ -8597,5 +8597,53 @@
   "lon": -80.138,
   "fuente": "wikipedia:Gulfstream Park",
   "cubierta": false
+ },
+ "Saturn-Arena|Ingolstadt|DEU": {
+  "nombre": "Saturn-Arena",
+  "ciudad": "Ingolstadt",
+  "pais": "DEU",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.7593,
+  "lon": 11.4391,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Eisstadion am Pulverturm|Straubing|DEU": {
+  "nombre": "Eisstadion am Pulverturm",
+  "ciudad": "Straubing",
+  "pais": "DEU",
+  "capacidad": 5800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.883,
+  "lon": 12.5618,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kalich Arena|Litomerice|CZE": {
+  "nombre": "Kalich Arena",
+  "ciudad": "Litomerice",
+  "pais": "CZE",
+  "capacidad": 1750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.5331,
+  "lon": 14.1235,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Na Lapaci|Vsetin|CZE": {
+  "nombre": "Na Lapaci",
+  "ciudad": "Vsetin",
+  "pais": "CZE",
+  "capacidad": 1700,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.3342,
+  "lon": 17.9906,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
