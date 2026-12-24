@@ -8873,5 +8873,77 @@
   "lon": -79.415,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Mystate Bank Arena|Hobart|AUS": {
+  "nombre": "Mystate Bank Arena",
+  "ciudad": "Hobart",
+  "pais": "AUS",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -42.8242,
+  "lon": 147.2827,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Adirondack Bank Center|New York, NY|USA": {
+  "nombre": "Adirondack Bank Center",
+  "ciudad": "New York, NY",
+  "pais": "USA",
+  "capacidad": 5700,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.1049,
+  "lon": -75.2335,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Blue Cross Arena|Rochester, NY|USA": {
+  "nombre": "Blue Cross Arena",
+  "ciudad": "Rochester, NY",
+  "pais": "USA",
+  "capacidad": 12428,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.1538,
+  "lon": -77.6108,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "PPL Center|Allentown|USA": {
+  "nombre": "PPL Center",
+  "ciudad": "Allentown",
+  "pais": "USA",
+  "capacidad": 8420,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.6084,
+  "lon": -75.4902,
+  "fuente": "geocoding:Allentown",
+  "cubierta": true
+ },
+ "MassMutual Center|Springfield, MA|USA": {
+  "nombre": "MassMutual Center",
+  "ciudad": "Springfield, MA",
+  "pais": "USA",
+  "capacidad": 7552,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.1022,
+  "lon": -72.5872,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Mohegan Sun Arena at Casey Plaza|Wilkes-Barre|USA": {
+  "nombre": "Mohegan Sun Arena at Casey Plaza",
+  "ciudad": "Wilkes-Barre",
+  "pais": "USA",
+  "capacidad": 8300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.2405,
+  "lon": -75.8485,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
