@@ -8741,5 +8741,65 @@
   "lon": 14.5308,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Sport center \"Bastilija\"|Taurage|LTU": {
+  "nombre": "Sport center \"Bastilija\"",
+  "ciudad": "Taurage",
+  "pais": "LTU",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.2467,
+  "lon": 22.3135,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Adidas Arena|Paris|FRA": {
+  "nombre": "Adidas Arena",
+  "ciudad": "Paris",
+  "pais": "FRA",
+  "capacidad": 8000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.8981,
+  "lon": 2.3441,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Halle Andre Vacheresse|Roanne|FRA": {
+  "nombre": "Halle Andre Vacheresse",
+  "ciudad": "Roanne",
+  "pais": "FRA",
+  "capacidad": 4989,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.0313,
+  "lon": 4.0516,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "MHPArena|Ludwigsburg|DEU": {
+  "nombre": "MHPArena",
+  "ciudad": "Ludwigsburg",
+  "pais": "DEU",
+  "capacidad": 4700,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.891,
+  "lon": 9.1826,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Eissporthalle Frankfurt|Frankfurt|DEU": {
+  "nombre": "Eissporthalle Frankfurt",
+  "ciudad": "Frankfurt",
+  "pais": "DEU",
+  "capacidad": 6946,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.1255,
+  "lon": 8.7223,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

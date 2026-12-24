@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T17:24:19Z",
+ "t": "2026-12-24T18:24:10Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -39,14 +39,14 @@
   },
   "2026-12-26": {
    "american_football_match": 6,
-   "basketball_match": 11,
+   "basketball_match": 15,
    "football_match": 108,
    "rugby_union_match": 6,
    "ice_hockey_match": 42
   },
   "2026-12-27": {
    "american_football_match": 10,
-   "ice_hockey_match": 30,
+   "ice_hockey_match": 32,
    "rugby_union_match": 18,
    "football_match": 33,
    "tennis_match": 2
@@ -68,11 +68,11 @@
   "2026-12-23": 620,
   "2026-12-24": 408,
   "2026-12-25": 20,
-  "2026-12-26": 171,
-  "2026-12-27": 91,
+  "2026-12-26": 175,
+  "2026-12-27": 93,
   "2026-12-28": 1
  },
- "eventos_con_resultado": 1244,
+ "eventos_con_resultado": 1258,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -779,48 +779,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 32,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin precio": 1
    },
    "anticipada": {
-    "n": 24,
-    "roi": -5.5,
-    "z": -0.27,
-    "acierto": 50.0,
-    "ganancia_u": -1.32,
-    "clv": -6.49,
-    "n_clv": 24
+    "n": 25,
+    "roi": -3.4,
+    "z": -0.17,
+    "acierto": 52.0,
+    "ganancia_u": -0.85,
+    "clv": -6.09,
+    "n_clv": 25
    },
    "cierre": {
-    "n": 29,
-    "roi": -25.6,
-    "z": -1.37,
-    "acierto": 37.9,
-    "ganancia_u": -7.44
+    "n": 30,
+    "roi": -23.4,
+    "z": -1.28,
+    "acierto": 40.0,
+    "ganancia_u": -7.01
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45504528",
-     "nombre": "Portimonense vs Lusitânia de Lourosa",
-     "inicio": "2026-12-23T18:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.72,
-     "res": "g",
-     "g": 0.706,
-     "tiempo": {
-      "viento_kmh": 5.5,
-      "viento_mph": 3.4,
-      "racha_kmh": 11.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 13.4,
-      "humedad": 76
-     }
-    },
     {
      "ev": "45506145",
      "nombre": "Zamalek vs El Geish",
@@ -898,6 +879,28 @@
       "nieve_cm": 0.0,
       "temp_c": 10.3,
       "humedad": 83
+     }
+    },
+    {
+     "ev": "45507839",
+     "nombre": "El-Ittihad vs FC Masr",
+     "inicio": "2026-12-24T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.48,
+     "res": "g",
+     "g": 0.47,
+     "tiempo": {
+      "viento_kmh": 7.4,
+      "viento_mph": 4.6,
+      "racha_kmh": 18.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 22.4,
+      "humedad": 42,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
      }
     },
     {
@@ -1726,11 +1729,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 39,
-    "roi": -12.0,
-    "z": -0.64,
-    "acierto": 41.0,
-    "ganancia_u": -4.69
+    "n": 40,
+    "roi": -10.7,
+    "z": -0.58,
+    "acierto": 42.5,
+    "ganancia_u": -4.27
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1890,18 +1893,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 51,
-   "pendientes": 3,
+   "senales": 57,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin precio": 3,
-    "sin mercado": 2
+    "sin mercado": 3
    },
    "anticipada": {
-    "n": 43,
-    "roi": -17.3,
-    "z": -1.17,
-    "acierto": 44.2,
-    "ganancia_u": -7.42,
+    "n": 44,
+    "roi": -19.1,
+    "z": -1.32,
+    "acierto": 43.2,
+    "ganancia_u": -8.42,
     "clv": null,
     "n_clv": 0
    },
@@ -1911,28 +1914,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511702",
-     "nombre": "Alloa vs East Fife",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.34,
-     "res": "g",
-     "g": 1.313,
-     "tiempo": {
-      "viento_actual_kmh": 27.4,
-      "racha_actual_kmh": 51.5,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 8.6,
-      "hora_obs": "2026-12-23T20:00",
-      "min": 30,
-      "viento_pre_kmh": 27.6,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.2
-     }
-    },
     {
      "ev": "45511705",
      "nombre": "Elgin vs Forfar",
@@ -2239,6 +2220,28 @@
       "viento_pre_kmh": 5.7,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.5
+     }
+    },
+    {
+     "ev": "45507839",
+     "nombre": "El-Ittihad vs FC Masr",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 1.88,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 4.8,
+      "racha_actual_kmh": 9.4,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 22.0,
+      "hora_obs": "2026-12-24T15:15",
+      "min": 24,
+      "viento_pre_kmh": 5.2,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.4
      }
     }
    ]
@@ -3978,11 +3981,11 @@
     "n_clv": 7
    },
    "cierre": {
-    "n": 14,
-    "roi": -68.1,
-    "z": -3.85,
-    "acierto": 14.3,
-    "ganancia_u": -9.53
+    "n": 18,
+    "roi": -45.5,
+    "z": -2.24,
+    "acierto": 22.2,
+    "ganancia_u": -8.19
    },
    "pasa": false,
    "clv_apoya": true,
@@ -4256,11 +4259,11 @@
     "n_clv": 140
    },
    "cierre": {
-    "n": 272,
-    "roi": -16.9,
-    "z": -2.44,
-    "acierto": 32.0,
-    "ganancia_u": -45.9
+    "n": 278,
+    "roi": -17.8,
+    "z": -2.6,
+    "acierto": 31.7,
+    "ganancia_u": -49.37
    },
    "pasa": false,
    "clv_apoya": false,
