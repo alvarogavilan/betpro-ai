@@ -1201,3 +1201,14 @@ Mismas reglas congeladas, comisión 2 %, con la cuota NORMAL de cada casa (footb
 No se suma a ninguna previsión: falta la cuota real de esos mercados. Solo 8-11 meses de datos.
 **Riesgos de la oferta de Bet365** (leídos en resúmenes de búsqueda): no vale en «Cuotas mejoradas» (Enhanced Prices), ni hay aumento de combinadas ahí; sus condiciones ponen fecha «hasta el 31/12/2026» y otra versión anuncia cambios desde el 01/06/2026. Si no se renueva, las reglas de pago anticipado dejan de existir.
 Comprobado: el margen de las cuotas de Bet365 del histórico no ha bajado (5,0 % en 2015-17, 5,4-5,6 % desde 2020), así que no parecen las mejoradas.
+
+## Tenis: «garantía por abandono» de Bet365 (25/12/2026, scripts/comite/tenis_abandono/)
+Oferta (leída en resúmenes de búsqueda de las páginas de bet365): apuesta previa a ganador, cuadro final ATP/WTA/Grand Slam. Se retira el rival → gana (en sencillas, la ganancia en créditos de 7 días; aquí valen el 80 %). Se retira el mío → anulada. Falta confirmar en la cuenta que sigue activa.
+- **Las retiradas se prevén**: modelo entrenado hasta 2018; ciego 2022-26 AUC 0,663; 5 % de más riesgo: previsto 3,7-5,1 %, real 4,4-6,6 %. Manda la tasa de retiradas del jugador en su carrera; después, los juegos de la última semana.
+- Valor de la oferta en ciego: +1,22 puntos reales, +1,21 previstos. No cubre el margen de Bet365 (−6,7 %) si se apuesta a todo.
+- **Sin cubrir** (elegida entre 27: EV ≥ 2 %, cuota ≤ 3): ENTRENO +2,7 % (n 1.470), ELEGIR +9,7 % (n 1.019), **CIEGO +2,35 % (n 1.052, z 0,81; EV +3,7 %) → no aprueba**. Con la media de todas las casas como cuota justa, el EV de esas mismas apuestas es 0: parte de la ventaja puede ser solo discrepancia con Pinnacle.
+- **Cubierta en Betfair** (exploratoria, 6 variantes, sin histórico de Betfair: en contra = justa de Pinnacle + 0,5 %, comisión 2 %, EV ≥ 1 %, cuota ≤ 6): ENTRENO +0,4 % (z 1,3), ELEGIR +1,6 % (z 2,5), CIEGO +2,8 % (z 4,0; n 613, 13/mes). EV +1,75 % → unos 23 €/mes a 100 €. El z alto es de esperar: con precio supuesto solo varía por las retiradas.
+- Con en contra +2 % quedan 5 al mes. WTA solo hasta 2023 en los datos. Calculadora en la app; no entra en ninguna previsión.
+
+## NFL: teasers de 6 puntos con viento (25/12/2026, scripts/comite/nfl_teaser_viento/)
+24 variantes. «Menos» +6 con viento ≥ 10: 68,1 / 74,2 / 73,8 % (hace falta 73,9 % a 1,83) → no. No favorito +1,5/+2,5 con viento ≥ 12: 82,8 / 79,6 / 78,0 %; pasa entreno y elegir solo a 1,91, ciego z 0,81 con 41 partidos → vigilar, unas 6 patas por temporada.
