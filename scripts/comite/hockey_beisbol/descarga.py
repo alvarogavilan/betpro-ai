@@ -1,6 +1,7 @@
 """Descarga (solo desde GitHub Actions). Uso: python3 -I descarga.py <etapa> <salida.jsonl.gz>
 primavera : MLB StatsAPI, partidos de entrenamiento (S y E) 2015-26 con tiempo oficial, sede, árbitro y entradas + Open-Meteo por sede (ERA5 y previsión archivada 2022+)
 espn      : líneas de ESPN de los partidos de febrero a abril (2015-19 y 2026, los que faltan)
+nhl       : ganador (línea de dinero) de ESPN, oct-2022 a feb-2024
 series    : lista de series de béisbol y hockey de Kalshi con nº de mercados
 kalshi:SERIE,SERIE : mercados liquidados de esas series con velas horarias de las 48 h previas"""
 import sys, json, gzip, time, threading, datetime as dt, urllib.request, urllib.parse, urllib.error
@@ -57,6 +58,17 @@ def espn():
             y = e['date'][:4]; c.setdefault(y, [0, 0]); c[y][0] += 1; c[y][1] += bool(it)
             w(dict(id=e['id'], t=e['date'], est=e['status']['type']['name'], sede=(C.get('venue') or {}).get('fullName'), h=q['home']['team']['displayName'], a=q['away']['team']['displayName'], gl=q['home'].get('score'), gv=q['away'].get('score'), el=[x.get('value') for x in q['home'].get('linescores') or []], ev=[x.get('value') for x in q['away'].get('linescores') or []], odds=it))
     log('con líneas por año', c)
+def nhl():
+    dias = [dt.date(2022, 10, 7) + dt.timedelta(k) for k in range(512)]; J = []
+    with ThreadPoolExecutor(6) as ex:
+        for r in ex.map(lambda d: get(f'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={d:%Y%m%d}&limit=100', 6), dias): J += [e for e in (r or {}).get('events') or [] if (e.get('season') or {}).get('type') in (2, 3)]
+        log('partidos', len(J)); c = {}
+        for e, o in zip(J, ex.map(lambda e: get(f"https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/{e['id']}/competitions/{e['id']}/odds?limit=50", 8), J)):
+            C = e['competitions'][0]; q = {x['homeAway']: x for x in C['competitors']}
+            it = [dict(casa=(x.get('provider') or {}).get('name'), ml=(x.get('homeTeamOdds') or {}).get('moneyLine'), mv=(x.get('awayTeamOdds') or {}).get('moneyLine')) for x in (o or {}).get('items') or []]
+            for x in it: c[x['casa']] = c.get(x['casa'], 0) + 1
+            w(dict(id=e['id'], t=e['date'], est=e['status']['type']['name'], h=q['home']['team']['abbreviation'], a=q['away']['team']['abbreviation'], gl=q['home'].get('score'), gv=q['away'].get('score'), odds=it))
+    log('casas', c)
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 def mercados(s, tope=99):
     for p in ('markets', 'historical/markets'):
@@ -92,5 +104,5 @@ def kalshi(L):
         for i, ((s, h, m), v) in enumerate(zip(M, ex.map(velas, M))):
             w(dict(serie=s, hist=h, **{k: m.get(k) for k in ('ticker', 'event_ticker', 'title', 'yes_sub_title', 'floor_strike', 'strike_type', 'result', 'open_time', 'close_time', 'occurrence_datetime', 'expected_expiration_time', 'volume_fp', 'volume')}, velas=v))
             if i % 3000 == 0: log(i, len(M))
-kalshi(ET[7:]) if ET.startswith('kalshi:') else {'primavera': primavera, 'espn': espn, 'series': series}[ET]()
+kalshi(ET[7:]) if ET.startswith('kalshi:') else {'primavera': primavera, 'espn': espn, 'series': series, 'nhl': nhl}[ET]()
 F.close(); log('hecho', N)
