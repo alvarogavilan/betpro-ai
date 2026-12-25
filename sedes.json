@@ -10123,5 +10123,50 @@
   "lon": 13.795,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Ford Field|Detroit, MI|USA": {
+  "nombre": "Ford Field",
+  "ciudad": "Detroit, MI",
+  "pais": "USA",
+  "capacidad": 65000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.34,
+  "lon": -83.0456,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Hala Sportowo-Widowiskowa Globus|Lublin|POL": {
+  "nombre": "Hala Sportowo-Widowiskowa Globus",
+  "ciudad": "Lublin",
+  "pais": "POL",
+  "capacidad": 4119,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.2387,
+  "lon": 22.5324,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadium Arena|Norrkoping|SWE": {
+  "nombre": "Stadium Arena",
+  "ciudad": "Norrkoping",
+  "pais": "SWE",
+  "capacidad": 4500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 58.5871,
+  "lon": 16.1434,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Sbb Borde Baskets|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
  }
 }

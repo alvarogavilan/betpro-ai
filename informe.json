@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T16:29:42Z",
+ "t": "2026-12-25T17:29:53Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -54,13 +54,16 @@
    "rugby_union_match": 18,
    "football_match": 35,
    "tennis_match": 2,
-   "basketball_match": 38
+   "basketball_match": 43
   },
   "2026-12-28": {
    "american_football_match": 3,
    "football_match": 10,
    "ice_hockey_match": 3,
    "rugby_union_match": 1
+  },
+  "2026-12-29": {
+   "american_football_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -77,11 +80,12 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 79,
-  "2026-12-26": 271,
-  "2026-12-27": 141,
-  "2026-12-28": 17
+  "2026-12-26": 278,
+  "2026-12-27": 146,
+  "2026-12-28": 17,
+  "2026-12-29": 1
  },
- "eventos_con_resultado": 1374,
+ "eventos_con_resultado": 1376,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -3814,11 +3818,11 @@
     "n_clv": 58
    },
    "cierre": {
-    "n": 67,
-    "roi": -32.7,
-    "z": -2.2,
-    "acierto": 25.4,
-    "ganancia_u": -21.92
+    "n": 68,
+    "roi": -33.7,
+    "z": -2.29,
+    "acierto": 25.0,
+    "ganancia_u": -22.92
    },
    "pasa": false,
    "clv_apoya": false,
