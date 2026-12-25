@@ -1209,6 +1209,9 @@ Oferta (leída en resúmenes de búsqueda de las páginas de bet365): apuesta pr
 - **Sin cubrir** (elegida entre 27: EV ≥ 2 %, cuota ≤ 3): ENTRENO +2,7 % (n 1.470), ELEGIR +9,7 % (n 1.019), **CIEGO +2,35 % (n 1.052, z 0,81; EV +3,7 %) → no aprueba**. Con la media de todas las casas como cuota justa, el EV de esas mismas apuestas es 0: parte de la ventaja puede ser solo discrepancia con Pinnacle.
 - **Cubierta en Betfair** (exploratoria, 6 variantes, sin histórico de Betfair: en contra = justa de Pinnacle + 0,5 %, comisión 2 %, EV ≥ 1 %, cuota ≤ 6): ENTRENO +0,4 % (z 1,3), ELEGIR +1,6 % (z 2,5), CIEGO +2,8 % (z 4,0; n 613, 13/mes). EV +1,75 % → unos 23 €/mes a 100 €. El z alto es de esperar: con precio supuesto solo varía por las retiradas.
 - Con en contra +2 % quedan 5 al mes. WTA solo hasta 2023 en los datos. Calculadora en la app; no entra en ninguna previsión.
+- **Confirmado (25/12): la oferta le aparece al usuario en su cuenta de bet365.es.**
+- Coste real de ir en contra en Smarkets, 11-24/12 (sobre la justa, 80-300 min antes): ATP Next Gen mediana +1,8 % (23 precios), Challenger +2,9 %; más de 5 h antes, +9 %. Con +2 % la cubierta queda en unas 5 apuestas al mes (ciego +3,0 %, z 2,5): entre 9 y 23 €/mes. Betfair no está medido.
+- Lista automática en la app (scripts/comite/app/tenis_lista.mjs, dentro de sync_db.mjs): próximas 26 h, cuota mínima de Bet365 por jugador. Informa; no es un pick ni va a Telegram.
 
 ## NFL: teasers de 6 puntos con viento (25/12/2026, scripts/comite/nfl_teaser_viento/)
 24 variantes. «Menos» +6 con viento ≥ 10: 68,1 / 74,2 / 73,8 % (hace falta 73,9 % a 1,83) → no. No favorito +1,5/+2,5 con viento ≥ 12: 82,8 / 79,6 / 78,0 %; pasa entreno y elegir solo a 1,91, ciego z 0,81 con 41 partidos → vigilar, unas 6 patas por temporada.

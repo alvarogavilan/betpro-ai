@@ -234,6 +234,7 @@ Cuota mínima 1,87 · Importe 100 €
       <label class="f">Importe en Bet365 (€)<input id="te-i" inputmode="decimal" value="50"></label>
       <label class="f">Comisión de Betfair (%)<input id="te-c" inputmode="decimal" value="2"></label>
     </div>
+    <div id="te-hoy" style="margin-top:.8rem"></div>
     <datalist id="te-lista"></datalist>
     <div id="te-r" aria-live="polite" style="margin-top:.8rem"><p class="small">Elige los dos jugadores, escribe las dos cuotas y te digo si compensa.</p></div>
     <p class="small muted">Riesgo calculado con los partidos hasta mayo de 2026: no sabe si alguien llega tocado esta semana.</p>
@@ -976,7 +977,7 @@ Cuota mínima 1,87 · Importe 100 €
         if (metPrimera && !snap.metadata.fromCache){ metPrimera = false; Object.keys(MET).forEach(function(id){ if (!nuevo[id]){ nuevo[id] = MET[id]; db.doc('metidas/' + id).set(MET[id]).catch(function(){}); } }); }
         MET = nuevo; store.set('plan-metidas', JSON.stringify(MET)); pintarDiario();
       }, function(){});
-      db.doc('libro/actual').onSnapshot(function(d){ var m = d && d.exists && d.data(); if (m && m.picks) meter(m.picks, 'tu cuenta', m.actualizado); }, function(){});
+      db.doc('libro/actual').onSnapshot(function(d){ var m = d && d.exists && d.data(); if (m && m.picks) meter(m.picks, 'tu cuenta', m.actualizado); if (m && m.tenis && window.tenisHoy) window.tenisHoy(m.tenis); }, function(){});
       var col = db.collection('apuestas');
       back = {
         add: function(o){ col.add(o).catch(function(e){ alert('No se pudo guardar: ' + (e && e.message || e)); }); },
@@ -1097,6 +1098,17 @@ Cuota mínima 1,87 · Importe 100 €
       'De media por apuesta: ' + eu(q.cub * i) + '.']).forEach(function(t){ u.appendChild(el('li', null, t)); }); r.appendChild(u);
     if (!raro) r.appendChild(el('p', 'small', 'Sin cubrir en Betfair: ' + (q.sin >= .01 ? 'ventaja de ' + pc(q.sin) + '. Se gana o se pierde entera: como mucho, el ' + pc(Math.min(q.sin, .15) / (O - 1) / 4) + ' de tu saldo.' : 'no compensa' + (ms ? '. Tendría que pagar al menos ' + c2(ms) : '') + '.')));
   }
+  // lista automática (sync_db.mjs): partidos donde haría falta una cuota de Bet365 más baja que la justa
+  window.tenisHoy = function(xs){
+    var h = $('te-hoy'); h.textContent = ''; xs = (Array.isArray(xs) ? xs : []).filter(function(x){ return x && Date.parse(x.inicio) > Date.now(); });
+    h.appendChild(el('p', 'small', xs.length ? 'Partidos para mirar ahora. Toca uno y se rellena solo:' : 'Aquí saldrán solos los partidos que merezca la pena mirar. Ahora mismo no hay ninguno.'));
+    xs.forEach(function(x){
+      var b = el('button', null, new Date(x.inicio).toLocaleString('es-ES', {weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid'}) + ' · ' + x.juega + ' contra ' + x.rival + ': apuesta a ' + x.juega + ' si Bet365 paga ' + Number(x.min || x.minSin).toFixed(2).replace('.', ',') + ' o más');
+      b.type = 'button'; b.style.cssText = 'display:block;width:100%;text-align:left;margin:.35rem 0;white-space:normal;padding:.6rem .7rem;font:inherit';
+      b.addEventListener('click', function(){ $('te-a').value = x.juega; $('te-z').value = x.rival; $('te-b').value = ''; $('te-l').value = ''; tenis(); $('te-b').focus(); }); h.appendChild(b);
+    });
+  };
+  window.tenisHoy([]);
   ['te-a', 'te-z', 'te-b', 'te-l', 'te-i', 'te-c'].forEach(function(id){ $(id).addEventListener('input', tenis); });
 })();
 })();
