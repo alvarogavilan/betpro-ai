@@ -9274,7 +9274,7 @@
   "ciudad": null,
   "pais": "BHR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9298,5 +9298,86 @@
   "lon": 138.5461,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Al Tadamun|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Stade Omar Hamadi|Algeria|DZA": {
+  "nombre": "Stade Omar Hamadi",
+  "ciudad": "Algeria",
+  "pais": "DZA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.8013,
+  "lon": 3.0457,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Al-Khawr Stadium|World|QAT": {
+  "nombre": "Al-Khawr Stadium",
+  "ciudad": "World",
+  "pais": "QAT",
+  "capacidad": 20000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.6794,
+  "lon": 51.4926,
+  "fuente": "wiki-equipo:Al-Khor SC Stadium",
+  "cubierta": false
+ },
+ "Sporthalle Walfersam|Kapfenberg|AUT": {
+  "nombre": "Sporthalle Walfersam",
+  "ciudad": "Kapfenberg",
+  "pais": "AUT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.4465,
+  "lon": 15.308,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Raiffeisen Arena|Wels|AUT": {
+  "nombre": "Raiffeisen Arena",
+  "ciudad": "Wels",
+  "pais": "AUT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.1552,
+  "lon": 14.0071,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lions Dome|Traiskirchen|AUT": {
+  "nombre": "Lions Dome",
+  "ciudad": "Traiskirchen",
+  "pais": "AUT",
+  "capacidad": 1200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.0159,
+  "lon": 16.2888,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cagnes-Sur-Mer||": {
+  "nombre": "Cagnes-Sur-Mer",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.6644,
+  "lon": 7.1489,
+  "fuente": "wikipedia:Cagnes-sur-Mer",
+  "cubierta": false
  }
 }
