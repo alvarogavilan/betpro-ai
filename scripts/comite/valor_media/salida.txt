@@ -1,0 +1,30 @@
+
+== 1X2: 475414 cuotas, EV medio -6.9%, ROI a todo -7.0%
+  EV ≥0%: ENTRENO n 3777 +2.0% z +0.81 | ELEGIR n 4067 -0.7% z -0.25  (no sirve)
+  EV ≥1%: ENTRENO n 1841 +1.5% z +0.39 | ELEGIR n 2061 +1.7% z +0.44
+  EV ≥2%: ENTRENO n 982 +4.1% z +0.75 | ELEGIR n 1112 -1.7% z -0.32  (no sirve)
+  EV ≥3%: ENTRENO n 560 +4.1% z +0.55 | ELEGIR n 620 -4.8% z -0.64  (no sirve)
+  EV ≥4%: ENTRENO n 339 +6.8% z +0.69 | ELEGIR n 348 +2.8% z +0.27
+  EV ≥5%: ENTRENO n 207 +11.0% z +0.85 | ELEGIR n 202 -8.6% z -0.65  (no sirve)
+  EV ≥7%: ENTRENO n 97 +20.5% z +1.01 | ELEGIR n 74 -12.5% z -0.57  (no sirve)
+  ELEGIDO ≥1% → CIEGO n 1042 (14/mes) acierta 26% cuota 4.27 ROI +0.0% z +0.00 | contra el cierre justo +1.4% z +3.8 → NO APRUEBA
+
+== goles 2,5: 112040 cuotas, EV medio -5.5%, ROI a todo -5.5%
+  EV ≥0%: ENTRENO n 28 +6.3% z +0.37 | ELEGIR n 101 +15.5% z +1.68  (no sirve)
+  EV ≥1%: ENTRENO n 11 -1.8% z -0.06 | ELEGIR n 37 +16.1% z +1.06  (no sirve)
+  EV ≥2%: ENTRENO n 5 +18.6% z +nan | ELEGIR n 16 +10.4% z +0.41  (no sirve)
+  EV ≥3%: ENTRENO n 2 +0.0% z +nan | ELEGIR n 8 +26.3% z +nan  (no sirve)
+  EV ≥4%: ENTRENO n 2 +0.0% z +nan | ELEGIR n 5 +20.4% z +nan  (no sirve)
+  EV ≥5%: ENTRENO n 1 -100.0% z +nan | ELEGIR n 2 +1.0% z +nan  (no sirve)
+  EV ≥7%: ENTRENO n 1 -100.0% z +nan | ELEGIR n 1 -100.0% z +nan  (no sirve)
+  ningún umbral pasa ENTRENO+ELEGIR → NO APRUEBA
+
+== hándicap: 111295 cuotas, EV medio -3.7%, ROI a todo -3.2%
+  EV ≥0%: ENTRENO n 104 +0.0% z +0.00 | ELEGIR n 301 +5.2% z +0.99
+  EV ≥1%: ENTRENO n 46 +23.9% z +1.50 | ELEGIR n 125 +9.8% z +1.20  (no sirve)
+  EV ≥2%: ENTRENO n 36 +23.4% z +1.20 | ELEGIR n 65 +0.1% z +0.01  (no sirve)
+  EV ≥3%: ENTRENO n 24 +23.4% z +0.87 | ELEGIR n 31 -15.8% z -0.99  (no sirve)
+  EV ≥4%: ENTRENO n 19 +13.7% z +0.42 | ELEGIR n 16 -18.8% z -0.78  (no sirve)
+  EV ≥5%: ENTRENO n 15 -9.9% z -0.25 | ELEGIR n 12 -25.3% z -0.93  (no sirve)
+  EV ≥7%: ENTRENO n 9 +10.8% z +nan | ELEGIR n 9 -39.2% z +nan  (no sirve)
+  ELEGIDO ≥0% → CIEGO n 177 (5/mes) acierta 51% cuota 1.98 ROI +10.3% z +1.60 | contra el cierre justo -0.7% z -1.4 → NO APRUEBA

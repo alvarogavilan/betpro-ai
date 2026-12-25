@@ -1273,3 +1273,11 @@ y dato de estación, solo 136 pasaron de 5 mm. Con ≥1 mm los goles suben ~4 % 
 **Límites:** solo la pasada de las 00 UTC de un modelo; la pista ya se había visto con parte de estos partidos.
 5) **NFL, viento ≥10 con dos equipos pasadores y la línea segura (`viento_handicap/pasadores.py`):** no aprueba. Con +5 a 1,48 los pasadores dan +4,1 % (n 416, z 1,25) y el resto +6,8 %
 (n 474, z 2,25). Con la línea normal van mejor (+7,7 % frente a +1,9 %), pero la diferencia no es clara (z 0,94) y casi todo sale del ciego ya visto. **Se retira la propuesta de subir ×1,5 en esos partidos.**
+
+## Valor contra la media del mercado, y el directo deja de enviarse (25/12/2026, scripts/comite/valor_media/)
+El `fixtures.csv` gratuito de football-data trae antes del partido las cuotas de Bet365, la media de casas y Betfair: la regla de valor se podría usar sin clave. **9 pruebas, 0 aprobadas.**
+- **Bet365 contra la media** (precio justo por potencia; ENTRENO/ELEGIR/CIEGO): 1X2 con EV ≥1 %: ciego 0,0 % (n 1.042), aunque gana +1,4 % al cierre justo.
+Goles 2,5: muy pocas apuestas, ningún umbral vale. Hándicap con EV ≥0: ciego +10,3 % (n 177, z 1,60), pero −0,7 % contra el cierre: no aprueba.
+- **Betfair contra la media o contra Bet365** (2024-26, comisión 5 %): 0 de 6. 1X2 −6,8 % y −12,8 % con EV ≥0 en ELEGIR: cuando Betfair se separa de las casas, suele acertar Betfair.
+- **Directo «Más de 2,5 en la 1.ª parte»: en pausa.** Acertó 62 de 122; a precios reales −6,6 % (n 234) y solo pagaba la cuota mínima en 8 de 42. Se mide en papel, sin Telegram.
+Desde hoy, en los días sin nada que apostar no se manda ni el mensaje de la mañana ni el resumen de la noche (los fallos sí se avisan).

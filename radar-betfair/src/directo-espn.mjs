@@ -185,13 +185,20 @@ async function main() {
         if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [{ ...deDirecto(p, qMin, b), papel: true, importe: 0 }]); sincronizar(REG, `Directo en papel ${p.local}-${p.visitante}`); }
         continue;
       }
-      const num = REG && !enPausa('P1T_2GOLES') ? siguienteNumero(REG) : null;
+      // en pausa no se manda nada: solo se apunta en papel para seguir midiéndolo
+      if (enPausa('P1T_2GOLES')) {
+        env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
+        console.log(`en pausa (solo papel): ${p.local}-${p.visitante}`);
+        if (REG && process.env.SIN_TELEGRAM !== '1') { anotar(REG, [{ ...deDirecto(p, qMin, b), papel: true, importe: 0 }]); sincronizar(REG, `Directo en papel ${p.local}-${p.visitante}`); }
+        continue;
+      }
+      const num = REG ? siguienteNumero(REG) : null;
       const t = (num ? `🔢 <b>Pick nº ${num} de hoy</b>\n` : '') + textoAviso(p, b); console.log(t.replace(/<[^>]+>/g, ''));
       // solo se da por avisado si llegó: si Telegram falla, se reintenta en la siguiente vuelta (si aún está en minuto)
       if (process.env.SIN_TELEGRAM === '1' || await enviarTelegram(t)) {
         const msg = ultimoId;
         env[p.id] = Date.now(); mandados.push({ local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv });
-        if (REG && process.env.SIN_TELEGRAM !== '1') { const r = { ...deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b), ...(msg ? { msg } : {}) }; anotar(REG, [enPausa('P1T_2GOLES') ? { ...r, papel: true, importe: 0 } : { ...r, ...(num ? { num } : {}) }]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
+        if (REG && process.env.SIN_TELEGRAM !== '1') { const r = { ...deDirecto(p, cuotaMinima(p.minuto, GOLEADORAS.has(p.liga), p.liga, p.gl - p.gv), b), ...(msg ? { msg } : {}) }; anotar(REG, [{ ...r, ...(num ? { num } : {}) }]); sincronizar(REG, `Aviso directo ${p.local}-${p.visitante}`); }
       }
       else { fallosSeguidos++; if (fallosSeguidos >= 5) { console.error('Telegram falla una y otra vez'); process.exitCode = 1; } }
     }
