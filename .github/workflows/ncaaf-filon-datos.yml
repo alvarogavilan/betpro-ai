@@ -1,0 +1,25 @@
+# Universitario de fútbol americano: árbitros, sede, césped, cuotas y tiempo (ESPN y NASA/Open-Meteo). scripts/comite/ncaaf_filon/
+name: ncaaf-filon-datos
+on:
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'sondeo, espn, tiempo o viento', default: 'sondeo' }
+      temporadas: { description: 'lista JSON', default: '[2025]' }
+permissions: { contents: write, actions: read }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { y: "${{ fromJSON(inputs.temporadas) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", Y: "${{ matrix.y }}", MODO: "${{ inputs.modo }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/ncaaf_filon }
+      - run: |
+          set -e; S=scripts/comite/ncaaf_filon/descarga.py
+          case "$MODO" in
+            sondeo) python3 -I $S sondeo ;;
+            espn) F=ncaaf__espn_$Y.jsonl.gz; python3 -I $S espn "$Y" $F; gh release upload biblioteca-datos $F -R "$R" --clobber ;;
+            tiempo) E=ncaaf__espn_$Y.jsonl.gz; F=ncaaf__tiempo_$Y.json.gz; gh release download biblioteca-datos -p $E -R "$R"; python3 -I $S tiempo "$Y" $E $F; gh release upload biblioteca-datos $F -R "$R" --clobber ;;
+            viento) gh run download 48241140357 -n ncaaf -D v -R "$R"; ls -la v; tar czf ncaaf__viento_9dic.tgz -C v .; gh release upload biblioteca-datos ncaaf__viento_9dic.tgz -R "$R" --clobber ;;
+          esac
