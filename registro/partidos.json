@@ -3212,7 +3212,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
@@ -3230,10 +3231,15 @@
 3.8,
 11.0,
 0.0
+],
+"m45":[
+4.8,
+10.3,
+0.0
 ]
 },
-"wind":3.8,
-"gust":11.0,
+"wind":4.8,
+"gust":10.3,
 "lluvia":0.0
 },
 "NFL:401873143":{
@@ -3387,8 +3393,20 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
-"hitos":[],
-"control":false
+"hitos":[
+"h24"
+],
+"control":false,
+"vientos":{
+"h24":[
+4.3,
+7.2,
+0.0
+]
+},
+"wind":4.3,
+"gust":7.2,
+"lluvia":0.0
 },
 "NFL:401873145":{
 "id":"NFL:401873145",
@@ -3417,5 +3435,33 @@
 "fin":false,
 "hitos":[],
 "control":true
+},
+"NCAAF:401874420":{
+"id":"NCAAF:401874420",
+"liga":"NCAAF",
+"ko":1798324200.0,
+"home":"CMU",
+"away":"MRSH",
+"hn":[
+"Central Michigan",
+"Central Michigan Chippewas",
+"C Michigan",
+"Chippewas"
+],
+"an":[
+"Marshall",
+"Marshall Thundering Herd",
+"Marshall",
+"Thundering Herd"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Mobile",
+"estado":"AL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
