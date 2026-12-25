@@ -29,3 +29,29 @@ No se repite lo ya probado: tendencias del trío NBA (puntos, tiros libres, falt
 **H. Inicio**: WNBA y pretemporada: primeros 7/14 días → Menos/Más. Ligas de verano: primeros 3 días, primer partido de cada equipo, 2.º día o más seguido, pista principal frente a secundaria, altitud (Salt Lake City) → Menos/Más.
 **I. Euroliga/Eurocup**: ¿el trío mueve los puntos una vez descontados los equipos? Modelo con días anteriores. Si el efecto quintil a quintil es ≥ 3 puntos y estable en dos mitades, se prueba en Kalshi/registro en papel.
 Todo a Total de puntos salvo B5. Se anota el número de variantes de cada familia en la salida.
+
+## Resultado A y A2 (26/12/2026): no. 96 variantes, 0 llegan al ciego. En NBA la memoria de pista no predice nada (corr −0,002 a +0,003 con 16.575 partidos) y la puntería de los visitantes apenas se repite (0,03-0,06)
+
+## Añadido antes de calcular la familia C
+ C2. La misma causa al revés: NHL (total de goles) cuando en esa pista hubo baloncesto NBA el día anterior o el mismo día (hielo tapado y peor) → Menos/Más. Fases como la NBA.
+ C3. Universitario masculino jugado en pabellón de la NHL con hockey allí el día anterior / el mismo día / en 2 días → Menos/Más. Fases del universitario: ≤ 2015-16, 2016-17 a 2019-20, ciego desde 2020-21.
+
+## Resultado C, D, E, F, G y H en NBA, WNBA, pretemporada, NHL y universitario (26/12/2026): no. 98 variantes, 0 llegan al ciego
+El suelo sobre hielo NO resta puntos (NBA +0,77 sobre la línea con hockey la víspera; justo al revés de la idea).
+
+## Añadido antes de calcular las ligas menores
+- Línea encontrada: Las Vegas 2021-26 (413 partidos), Sacramento/San Francisco (17), NBL 2023-25 (306), JJ. OO. masculinos 2021 y 2024 (36). G League, Utah y FIBA no tienen línea en ESPN: no se pueden probar.
+- Ligas de verano (todas juntas): familia H tal cual + partido tardío (≥ 19 h local) y movimiento de la línea (seguir / ir contra si ≥ 2 puntos). Fases 40/30/30 por fecha.
+- NBL: **confirmación independiente, un solo intento**, de la pista de `basket_hockey_mundo` («no favorito a ganador», +20 % con 205 partidos de oct-2025 en adelante): el no favorito con la cuota real de ESPN BET en los partidos ANTERIORES a octubre de 2025. Confirma con ROI > 0 y z > 1,65. Además, memoria de pista y de equipo local (K 10), Menos/Más.
+
+## Resultado de las ligas menores (26/12/2026): no. 41 variantes, 0 llegan al ciego. NBL no favorito: +11,5 % (n 224, z 1,01), mismo signo en 3 temporadas pero NO confirma (pedía z > 1,65): sigue en papel
+
+## Resultado de los tríos (26/12/2026): no. 54 variantes, 0 llegan al ciego. Euroliga/Eurocup: el quintil de tríos que más «suben» anota +0,6 puntos (error 0,7) sobre el que menos: el trío no mueve el marcador en Europa, no hay nada que buscar ahí
+
+## Dos familias más, escritas antes de tener los datos
+**N. Temporal de nieve o frío extremo en la ciudad del partido** (causa: viaje en autobús del visitante, grada vacía, pabellón frío; previsión pública). Datos: estaciones GHCN de la NOAA a ≤ 30 km del pabellón (mediana entre estaciones).
+- Universitario masculino y NBA por separado, fases ya fijadas. Nieve del día anterior + la del día ≥ 5, 10 y 20 cm → Menos, Más, local, visitante (3 × 4). Mínima del día ≤ −10 y ≤ −18 °C → lo mismo (2 × 4). Total 20 por liga. Femenino solo confirma si algo aprueba.
+- Placebo: la misma nieve 7 días después (no puede influir).
+**K. Ligas del mundo en Kalshi** (totales de unas 20 ligas, desde septiembre de 2026; precio real de compra previo, comisión incluida). Línea principal = mercado con precio más cercano a 0,50 entre 6 h y 10 min antes. Fases por fecha 40/30/30.
+- Memoria de (puntos − línea) de los dos equipos (media encogida K 3, sumada): 20 % más bajo → Menos, más alto → Más. Solo local en casa: igual. Pista: igual.
+- Todo Menos / todo Más; nivel de la liga: media de (puntos − línea) de los 10 últimos días de la liga, 20 % extremo, seguir. Total 10 variantes. Un «pasa» con una sola media temporada es pista para papel, no dinero.

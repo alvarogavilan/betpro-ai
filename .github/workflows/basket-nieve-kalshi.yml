@@ -1,0 +1,34 @@
+# Datos del comité basket_pistas: nieve por pabellón (NOAA GHCN) y totales de Kalshi de ligas del mundo → release biblioteca-datos. Solo datos.
+name: basket-nieve-kalshi
+on:
+  push:
+    branches: [agente-basket]
+    paths: ['.github/workflows/basket-nieve-kalshi.yml', 'scripts/comite/basket_pistas/nieve.py', 'scripts/comite/basket_pistas/kalshi_totales.py']
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  nieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/comite/basket_pistas}
+      - run: python3 scripts/comite/basket_pistas/nieve.py scripts/comite/basket_pistas/sedes.json basket__nieve_pabellon.csv.gz
+      - run: gh release upload biblioteca-datos basket__nieve_pabellon.csv.gz -R "${{ github.repository }}" --clobber
+  kalshi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {n: a, s: KXEUROLEAGUETOTAL KXACBTOTAL KXBBLTOTAL KXBBSERIEATOTAL KXBSLTOTAL KXLNBELITETOTAL KXABATOTAL}
+          - {n: b, s: KXNBLTOTAL KXCBATOTAL KXEUROCUPTOTAL KXLNBPTOTAL KXVTBTOTAL KXLKLTOTAL KXSLBTOTAL KXSBLTOTAL KXFIBACHAMPTOTAL KXFIBAECUPTOTAL KXISLTOTAL KXKBLTOTAL KXJBLEAGUETOTAL KXNBBTOTAL}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/comite/basket_pistas}
+      - run: python3 scripts/comite/basket_pistas/kalshi_totales.py basket__kalshi_totales_${{ matrix.n }}.jsonl.gz ${{ matrix.s }}
+      - run: gh release upload biblioteca-datos basket__kalshi_totales_${{ matrix.n }}.jsonl.gz -R "${{ github.repository }}" --clobber
