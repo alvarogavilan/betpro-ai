@@ -23,6 +23,9 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 DIR, MODO = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_arbitros'))
+import afinada as AF   # regla afinada, aprobada el 25/12/2026 (se apunta en picks_af.jsonl)
+EST_AF = os.path.join(DIR, 'estado_af.json.gz')
 os.makedirs(DIR, exist_ok=True)
 ET = ZoneInfo('America/New_York')
 B = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball'
@@ -151,7 +154,8 @@ def de_espn(r):
     bh, ba = (r.get('box') or {}).get('home') or {}, (r.get('box') or {}).get('away') or {}
     fh, fa = par(bh.get('freeThrowsMade-freeThrowsAttempted'))[1], par(ba.get('freeThrowsMade-freeThrowsAttempted'))[1]
     ph, pa = num(bh.get('fouls')), num(ba.get('fouls'))
-    return dict(id=str(r['id']), fecha=fecha_et(r['fecha']), refs=[o['n'] for o in r.get('ofic') or [] if o.get('n')],
+    eqs = r.get('eq') or {}
+    return dict(id=str(r['id']), fecha=fecha_et(r['fecha']), eq=[str((eqs.get(k) or {}).get('id')) for k in ('home', 'away')], refs=[o['n'] for o in r.get('ofic') or [] if o.get('n')],
                 fta=(fh + fa) if fh is not None and fa is not None else None, fou=(ph + pa) if ph is not None and pa is not None else None)
 
 
@@ -192,7 +196,7 @@ def resumen(eid):
     st = c.get('status') or {}
     return dict(id=eid, fecha=c.get('date'), neutral=c.get('neutralSite'), box=box,
                 ofic=[dict(n=o.get('displayName') or o.get('fullName')) for o in (j.get('gameInfo') or {}).get('officials') or []],
-                eq={k: dict(nom=(v.get('team') or {}).get('displayName'), loc=(v.get('team') or {}).get('location'),
+                eq={k: dict(id=(v.get('team') or {}).get('id'), nom=(v.get('team') or {}).get('displayName'), loc=(v.get('team') or {}).get('location'),
                             abr=(v.get('team') or {}).get('abbreviation'), pts=num(v.get('score'))) for k, v in eq.items()},
                 estado=(st.get('type') or {}).get('state'), fin=(st.get('type') or {}).get('completed'),
                 periodo=st.get('period'), reloj=st.get('displayClock'), pc=j.get('pickcenter') or [])
@@ -205,7 +209,7 @@ def lineas(eid, pc):
     for it in o.get('items') or []:
         nom = str((it.get('provider') or {}).get('name'))
         cl = it.get('close') or {}
-        d = dict(casa=nom, total=num(it.get('overUnder')), q_under=num((cl.get('under') or {}).get('american')) or num(it.get('underOdds')),
+        d = dict(casa=nom, total=num(it.get('overUnder')), sp=num(it.get('spread')), q_under=num((cl.get('under') or {}).get('american')) or num(it.get('underOdds')),
                  q_over=num((cl.get('over') or {}).get('american')) or num(it.get('overOdds')))
         if d['total'] is None:
             continue
@@ -216,7 +220,7 @@ def lineas(eid, pc):
     if not out['pre']:
         for p in pc:
             if num(p.get('overUnder')) is not None:
-                out['pre'] = dict(casa=(p.get('provider') or {}).get('name'), total=num(p.get('overUnder')),
+                out['pre'] = dict(casa=(p.get('provider') or {}).get('name'), total=num(p.get('overUnder')), sp=num(p.get('spread')),
                                   q_under=num(p.get('underOdds')), q_over=num(p.get('overOdds')))
                 break
     return out
@@ -277,6 +281,17 @@ def scoreboard(d):
     return j.get('events') or []
 
 
+def poner_dia_af(A, d):
+    P = []
+    for e in scoreboard(d):
+        if ((e.get('status') or {}).get('type') or {}).get('completed'):
+            r = resumen(e['id'])
+            if r and r['fecha']:
+                P.append(de_espn(r))
+    AF.dia(A, P, temp_de(d), d); AF.guardar(A, EST_AF)
+    print(f'afinada al día: {d} con {len(P)} partidos')
+
+
 def vuelta():
     E = cargar_estado()
     if E is None:
@@ -285,6 +300,9 @@ def vuelta():
     # 1) poner al día el estado con los días terminados
     d = datetime.fromisoformat(E['ultimo']).date() + timedelta(days=1) if E['ultimo'] else hoy - timedelta(days=1)
     hechos = set(E['hechos'])
+    A = AF.leer(EST_AF); da = datetime.fromisoformat(A['ultimo']).date() + timedelta(days=1) if A else hoy
+    while da < min(d, hoy):      # la afinada se pone al día por su cuenta hasta alcanzar a la primera regla
+        poner_dia_af(A, da); da += timedelta(days=1)
     while d < hoy:
         P = []
         for e in scoreboard(d):
@@ -294,11 +312,14 @@ def vuelta():
             if r and r['fecha']:
                 P.append(de_espn(r)); hechos.add(e['id']); E['hechos'].append(e['id'])
         procesar_dia(E, P); E['ultimo'] = str(d)
+        if A and A['ultimo'] < str(d):
+            AF.dia(A, P, temp_de(d), d); AF.guardar(A, EST_AF)
         print(f'estado al día: {d} con {len(P)} partidos'); d += timedelta(days=1)
     guardar_estado(E)
     # 2) partidos en juego
     vistos = {r['id'] for r in leer('vistos.jsonl')}
     picks = leer('picks.jsonl'); liq = {r['id'] for r in leer('liquidados.jsonl')}
+    picks_af = leer('picks_af.jsonl'); liq_af = {r['id'] for r in leer('liquidados_af.jsonl')}; nuevos_af = []
     eventos = scoreboard(hoy) + scoreboard(hoy - timedelta(days=1))
     if not eventos and not scoreboard(hoy + timedelta(days=1)):
         print('sin partidos NCAAB hoy ni mañana'); return 4
@@ -330,22 +351,38 @@ def vuelta():
                     marcador=[r['eq'].get('home', {}).get('pts'), r['eq'].get('away', {}).get('pts')], cumple=cumple,
                     estado='a tiempo' if mins is not None and mins <= MAXMIN else 'tarde')
         nuevos_v.append(fila)
-        if cumple and mins is not None and mins <= MAXMIN:
+        aviso = False
+        if mins is not None and mins <= MAXMIN:
             try:
                 L = lineas(e['id'], r['pc'])
             except Exception as ex:
                 L = {'pre': None, 'vivo': None, 'error': str(ex)[:200]}
+            pre = L['pre'] or {}
+            fila['pred'] = pr = AF.prediccion(A, refs, [r['eq'].get(k, {}).get('id') for k in ('home', 'away')], pre.get('total'), pre.get('sp'), temp_de(hoy)) if A else None
+            fila['linea'] = pre.get('total'); aviso = pr is not None and pr <= AF.COEF['umbral']
+        if (cumple or aviso) and mins is not None and mins <= MAXMIN:
             try:
                 mk = mercados(r)
             except Exception as ex:
                 mk = [{'error': str(ex)[:200]}]
-            nuevos_p.append(dict(fila, regla='trío ≤10 % TL o faltas → Menos', local=r['eq'].get('home'), visitante=r['eq'].get('away'),
+            comun = dict(local=r['eq'].get('home'), visitante=r['eq'].get('away'), neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk)
+            if aviso:
+                nuevos_af.append(dict(fila, regla='afinada', **comun))
+            if cumple: nuevos_p.append(dict(fila, regla='trío ≤10 % TL o faltas → Menos', local=r['eq'].get('home'), visitante=r['eq'].get('away'),
                                  neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk))
-    anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p)
-    print(f'en juego sin ver {en_juego} · a punto {pronto} · evaluados {len(nuevos_v)} · picks nuevos {len(nuevos_p)}')
+    anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p); anexar('picks_af.jsonl', nuevos_af)
+    print(f'en juego sin ver {en_juego} · a punto {pronto} · evaluados {len(nuevos_v)} · picks nuevos {len(nuevos_p)} · afinada {len(nuevos_af)}')
     # 3) liquidar
+    nl = liquidar(picks + nuevos_p, liq); anexar('liquidados.jsonl', nl)
+    na = liquidar(picks_af + nuevos_af, liq_af); anexar('liquidados_af.jsonl', na)
+    if nl or na:
+        print('liquidados', len(nl), 'afinada', len(na))
+    return 0 if (en_juego or pronto) else 3
+
+
+def liquidar(lista, liq):
     nl = []
-    for p in picks + nuevos_p:
+    for p in lista:
         if p['id'] in liq:
             continue
         r = resumen(p['id'])
@@ -360,18 +397,16 @@ def vuelta():
                 ben = (100 / abs(q) if q < 0 else q / 100)
                 res[k] = 0.0 if tot == L['total'] else (ben if tot < L['total'] else -1.0)
         nl.append(res)
-    anexar('liquidados.jsonl', nl)
-    if nl:
-        print('liquidados', len(nl))
-    return 0 if (en_juego or pronto) else 3
+    return nl
 
 
 def evaluar():
     P = {p['id']: p for p in leer('picks.jsonl')}; L = leer('liquidados.jsonl')
-    for k in ('linea_pre', 'linea_vivo'):
-        v = [r[k] for r in L if r.get(k) is not None]
+    for nom, LL in (('primera', L), ('AFINADA', leer('liquidados_af.jsonl'))):
+      for k in ('linea_pre', 'linea_vivo'):
+        v = [r[k] for r in LL if r.get(k) is not None]
         if v:
-            print(f'{k}: n {len(v)} · ROI {100 * sum(v) / len(v):+.1f}% · ganadas {sum(1 for x in v if x > 0)}')
+            print(f'{nom} {k}: n {len(v)} · ROI {100 * sum(v) / len(v):+.1f}% · ganadas {sum(1 for x in v if x > 0)}')
     print(f'picks {len(P)} · liquidados {len(L)} · vistos {len(leer("vistos.jsonl"))}')
 
 

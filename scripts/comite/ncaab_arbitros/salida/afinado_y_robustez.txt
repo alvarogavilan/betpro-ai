@@ -1,0 +1,33 @@
+validación cruzada <2018 {0.05: 'n  1415 acierta 54.3% ROI +3.6% z 1.45', 0.1: 'n  2830 acierta 54.9% ROI +4.8% z 2.70'}
+elegido 0.1 umbral -1.12
+{'r_fta_rec': np.float64(0.49), 'r_fou_rec': np.float64(0.14), 'r_fta_car': np.float64(0.38), 'r_fou_car': np.float64(0.13), 'e_r_fta': np.float64(-0.48), 'e_r_fou': np.float64(0.28), 'to': np.float64(-0.04), 'abs_sp': np.float64(-0.45), 'x1': np.float64(0.14), 'x2': np.float64(0.21)}
+EXAMEN Menos n  3085 acierta 56.0% ROI +6.3% z 3.73
+z por días 3.56
+18-21 n   848 acierta 55.6% ROI +6.1% z 1.88 | 21-26 n  2237 acierta 56.1% ROI +6.4% z 3.21
+2018:+8%(254) 2019:+11%(420) 2020:-7%(174) 2021:+16%(334) 2022:-10%(319) 2023:+0%(321) 2024:+12%(430) 2025:+10%(500) 2026:+6%(333)
+espejo, Más con predicción alta (informativo) antes n  2830 acierta 54.6% ROI +4.1% z 2.33 | después n  6738 acierta 53.8% ROI +1.7% z 1.48
+informativo entreno+elegir los dos ≤10% n  2389 acierta 54.0% ROI +3.0% z 1.55 | solo TL n  3380 acierta 54.6% ROI +4.2% z 2.57 | solo faltas n  3496 acierta 53.6% ROI +2.3% z 1.43
+informativo después los dos ≤10% n  2838 acierta 55.6% ROI +5.3% z 3.00 | solo TL n  3962 acierta 55.0% ROI +4.2% z 2.79 | solo faltas n  3884 acierta 55.0% ROI +4.1% z 2.75
+precio real Kalshi: +0: acierta 56.0% ROI +4.9% | +2: acierta 61.1% ROI +4.9% | +4: acierta 65.3% ROI +3.5% | +6: acierta 69.0% ROI +0.8% | +8: acierta 73.5% ROI +2.1% |
+
+=== ROBUSTEZ
+apertura y cierre casi iguales (|dif|<=3) n  1976 acierta 56.9% ROI +8.2% z 3.88
+a la línea de APERTURA (−110) 2385 +7.4%
+sin partidos a más de 45 puntos de la línea n  3055 acierta 56.3% ROI +6.9% z 4.07
+línea 1 / 2 puntos peor: ['+1.9%', '-3.0%', '-7.8%']
+a cuota fija 1,83 / 1,87: ['+2.5%', '+4.7%']
+solo árbitros mismo nº de apuestas: n  3085 acierta 55.5% ROI +5.4% z 3.18
+árbitros y equipos, sin línea ni hándicap mismo nº de apuestas: n  3085 acierta 57.1% ROI +8.3% z 4.89
+SIN árbitros (equipos, línea, hándicap) mismo nº de apuestas: n  3085 acierta 49.6% ROI -5.7% z -3.31
+exigiendo además trío en la mitad que menos pita n  2942 acierta 56.1% ROI +6.5% z 3.76 | trío en la mitad que más pita n   143 acierta 53.5% ROI +2.0% z 0.25
+azar -4.6 % veces que iguala 0.0
+sin 3 mejores semanas n  2950 acierta 55.4% ROI +5.1% z 2.94
+hora de España 0-2h n  1230 acierta 57.5% ROI +9.1% z 3.38
+hora de España 12-23h n   911 acierta 55.9% ROI +6.0% z 1.94
+hora de España 2-7h n   839 acierta 54.4% ROI +3.5% z 1.06
+hora de España 23-24h n   105 acierta 52.4% ROI -0.6% z -0.06
+por mes desde 2024 {'2024-11': 166, '2024-12': 104, '2025-01': 69, '2025-02': 57, '2025-03': 34, '2025-11': 180, '2025-12': 114, '2026-01': 91, '2026-02': 71, '2026-03': 44, '2026-11': 250, '2026-12': 83}
+ídem antes de las 24 h {'2024-11': 43, '2024-12': 49, '2025-01': 20, '2025-02': 17, '2025-03': 17, '2025-11': 47, '2025-12': 37, '2026-01': 48, '2026-02': 24, '2026-03': 19, '2026-11': 53, '2026-12': 29}
+todas meses verdes 74% de 39 días verdes 50% peor mes -14.0 importes; media/mes 5.03
+hasta las 24 h meses verdes 72% de 32 días verdes 48% peor mes -12.5 importes; media/mes 1.91
+4 puntos de margen: acierto por tramo ['0-2h 66.1% (1230)', '12-23h 65.2% (911)', '2-7h 65.1% (839)', '23-24h 59.0% (105)']

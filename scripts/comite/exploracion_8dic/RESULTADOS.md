@@ -1301,3 +1301,22 @@ Regla congelada (Bet365 + en contra en Betfair, coste completo en contra, EV ≥
 **Avisos activados (25/12/2026, permiso del usuario):** `radar-betfair/src/cubierto-aviso.mjs`, 100 € en Bet365 y el importe exacto en contra. Cálculo con el 5 % de comisión. El aviso lleva la cuota mínima de Bet365 y la máxima de Betfair; solo se entra si se cumplen las dos y sale el icono. El balance suma el neto de las dos apuestas, aparte del porcentaje de aciertos. Las ligas de fuera se apuntan en `cand6`; los registros en papel anteriores no cambian. Para pararlo: `PAUSA_MANUAL.PAGO_CUBIERTO` en plan.mjs.
 
 **Parados el mismo 25/12/2026:** al usuario no le gusta este tipo de apuesta (en contra, muchas pérdidas pequeñas). `PAUSA_MANUAL.PAGO_CUBIERTO`; los dos avisos enviados pasan a papel.
+
+## NCAAB: trío arbitral que pita poco → Menos puntos. Regla afinada: APRUEBA (25/12/2026, scripts/comite/ncaab_arbitros/)
+La mejor ventaja encontrada fuera del viento de la NFL, con la misma idea: una causa medible que el mercado no mueve. Protocolo escrito antes de cada parte.
+| Regla | Antes de dic-2018 | Examen dic-2018 a dic-2026 | Veredicto |
+|---|---|---|---|
+| Congelada el 15/12 (TL o faltas ≤ 10 %) | +4,6 % / +1,5 % | +3,5 % (n 5.008, z 2,65) | no: pedía z ≥ 2,8 |
+| **Afinada (trío + faltas que provocan los equipos + línea)** | +4,8 % (validación cruzada, n 2.830) | **+6,3 % (n 3.085, z 3,73; por días 3,56), acierta el 56,0 %** | **sí** |
+
+- **Tramos:** 2018-21 +6,1 % (n 848), 2021-26 +6,4 % (n 2.237). Temporadas perdedoras claras: 2020 (−7 %) y 2022 (−10 %).
+- **La causa es el árbitro:** el mismo modelo sin árbitros pierde un 5,7 %; solo con árbitros gana un 5,4 %. Menos al azar: −4,6 %, y 0 de 3.000 sorteos lo igualan.
+- **Precio real (Kalshi, 27-29 partidos en papel, minutos 0-4, comisión incluida):** línea normal +4,9 %; +2 puntos +4,9 % (acierta 61 %); +4 puntos +3,5 % (acierta 65 %).
+- **Muy sensible a la línea:** 1 punto peor +1,9 %, 2 puntos peor −3,0 %. A cuota fija 1,83, +2,5 %; a 1,87, +4,7 %.
+- **Ejecutable:** ESPN enseña al trío en los minutos 0-4. En 8 partidos con línea en directo, era 0,1 puntos más baja que la previa.
+- **Volumen y horario:** unas 79 al mes de noviembre a marzo; unas 32 antes de medianoche en España. Meses verdes 74 %, días verdes 50 %, peor mes −14 importes.
+- **Lo que falta:** el precio en directo de Bet365 no se puede comprobar; la primera regla (no la afinada) lleva 31 liquidadas en papel, 18 ganadas. Los datos ya se habían mirado con reglas parecidas el 15/12, aunque no con esta.
+- El registro en papel apunta también la afinada (`picks_af.jsonl`) y mira cada 90 s. Sin avisos hasta tener permiso del usuario.
+
+## NFL y NCAAF: líneas seguras con precio real (25/12/2026, scripts/comite/nfl_margen/)
+0 de 179 combinaciones de hándicap y total con margen; de media −3,3 % en el tramo ciego. Dar margen no gana por sí solo. Pista en papel: no favorito +1,5/+2,5 con total < 45 y 4-5 puntos más (positivo desde 2013; todo el histórico +2,5 a +3,5 %, z ~1).
