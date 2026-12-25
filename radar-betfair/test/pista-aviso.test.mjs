@@ -22,7 +22,7 @@ test('texto claro, con fecha española y escapado', () => {
   assert.ok(!/undefined|NaN|null/.test(t));
 });
 test('en pausa solo papel; con permiso avisa una vez y se liquida', async () => {
-  assert.match(pausaManual(EST, {}), /permiso/);
+  assert.equal(pausaManual(EST, {}), null);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pista-')), l1 = path.join(d, 'l1'), l2 = path.join(d, 'l2'); fs.mkdirSync(l1); fs.mkdirSync(l2); fs.writeFileSync(path.join(d, 'picks_pista.jsonl'), JSON.stringify(P()) + '\n');
   let env = 0; const o = { ahora: T, enviar: async () => { env++; return true; }, id: () => 5, sinc: () => {}, log: () => {} };
   assert.equal(await avisar(d, l1, { ...o, pausa: 'x' }), 0); assert.equal(env, 0); assert.equal(leer(l1, 3000)[0].papel, true);
