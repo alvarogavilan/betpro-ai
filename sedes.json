@@ -6463,7 +6463,7 @@
   "ciudad": null,
   "pais": "ISR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -6496,7 +6496,7 @@
   "ciudad": null,
   "pais": "ISR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9011,7 +9011,7 @@
   "ciudad": null,
   "pais": "BGD",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9038,5 +9038,28 @@
   "lon": -116.3389,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Ayeyawady United FC|MMR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MMR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Allianz Stadium|Australia|AUS": {
+  "nombre": "Allianz Stadium",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": 45500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.2188,
+  "lon": 11.6248,
+  "fuente": "wikipedia:Allianz Arena",
+  "smarkets_mal": true,
+  "discrepancia_km": 16326,
+  "cubierta": false
  }
 }

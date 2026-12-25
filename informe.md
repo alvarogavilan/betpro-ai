@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-24T23:49:02Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-25T00:14:07Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -73,12 +73,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | 2026-12-22 | 328 | 305 | 191 | greyhound_racing_race 115, basketball 83, horse_racing_race 65, football 30, ice_hockey 26, tennis 7, american_football 2 |
 | 2026-12-23 | 709 | 620 | 444 | greyhound_racing_race 339, horse_racing_race 156, basketball 121, football 53, ice_hockey 27, tennis 10, american_football 3 |
 | 2026-12-24 | 442 | 409 | 310 | greyhound_racing_race 262, horse_racing_race 112, football 42, basketball 23, american_football 3 |
-| 2026-12-25 | 37 | 23 | 13 | basketball 17, football 14, american_football 4, tennis 2 |
+| 2026-12-25 | 38 | 23 | 13 | basketball 17, football 15, american_football 4, tennis 2 |
 | 2026-12-26 | 187 | 183 | 112 | football 108, ice_hockey 42, basketball 25, american_football 6, rugby_union 6 |
 | 2026-12-27 | 105 | 103 | 54 | ice_hockey 42, football 33, rugby_union 18, american_football 10, tennis 2 |
-| 2026-12-28 | 1 | 1 | 0 | american_football 1 |
+| 2026-12-28 | 2 | 2 | 1 | american_football 1, football 1 |
 
-Eventos con resultado liquidado: 1313.
+Eventos con resultado liquidado: 1314.
 
 ## Reglas registradas
 
