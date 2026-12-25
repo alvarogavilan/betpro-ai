@@ -10111,5 +10111,17 @@
   "intentos": 2,
   "v": 4,
   "cubierta": true
+ },
+ "Pala Trieste|Trieste|ITA": {
+  "nombre": "Pala Trieste",
+  "ciudad": "Trieste",
+  "pais": "ITA",
+  "capacidad": 6943,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.6228,
+  "lon": 13.795,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
