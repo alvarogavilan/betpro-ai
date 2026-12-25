@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 04:23 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 13:17 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-25 | directo_lab | Al Shorta – Al Quwa Al Jawiya | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-25 | directo_lab | Al Shorta – Al Quwa Al Jawiya | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-24 | directo_lab | Petrojet – Modern Sport FC | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-24 | directo_lab | FC Dinamo City – KF Tirana | Menos de 1,5 goles del partido (iba 1-0, min 85) | 1,42 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-24 | directo_lab | Teuta Durres – KF Egnatia | Menos de 3,5 goles del partido (iba 3-0, min 82) | 1,57 | 0 € | ✅ 3-0 | 0,00 € |
