@@ -1,0 +1,27 @@
+name: Tenis en directo · libro de Kalshi de dobles, juegos y sets (solo datos)
+# Solo datos para scripts/comite/tenis_vivo → release «biblioteca-datos» (ficheros tv__*). A mano. No envía nada ni toca picks.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [dobles, totales, sets]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/tenis_vivo }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Descargar y subir
+        run: |
+          gh release download tenis-fondo -R "${{ github.repository }}" -p kalshi_mercados.jsonl.gz
+          MINUTOS=200 python3 scripts/comite/tenis_vivo/descarga_kalshi_vivo.py kalshi_mercados.jsonl.gz ${{ matrix.modo }} tv__kalshi_${{ matrix.modo }}.jsonl.gz
+          gh release upload biblioteca-datos tv__kalshi_${{ matrix.modo }}.jsonl.gz -R "${{ github.repository }}" --clobber
