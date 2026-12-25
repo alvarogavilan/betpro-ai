@@ -57,3 +57,12 @@ Aviso: el tramo de CIEGO ya lo abrió `tenis_fondo` para otras 13 reglas; ningun
 
 Sin datos: pausa médica exacta, techo que se cierra y porcentaje de primeros saques en directo de todos los partidos (solo los anotados a mano).
 Umbrales de quintos y tercios: calculados en ENTRENO y fijos después. Se cuenta todo lo que se pruebe.
+
+## Ampliación (escrita antes de tener los datos: libro por minuto de Kalshi de dobles, juegos y sets)
+Precio: oferta de venta real (para el «no», 1 − demanda) de la primera vela cerrada ≥ 1 min después de la señal, diferencial ≤ 6 céntimos, 0,02–0,98, comisión 0,07·p(1−p). Una por partido y variante.
+Mismas exigencias (z > 1 en las dos primeras fases; CIEGO una vez, z ≥ 2,4, n ≥ 100). Juegos y sets: mismas fechas. Dobles (casi todo desde agosto de 2026): fases por fecha 50/25/25 % de los partidos.
+- **E dobles** (el 1-1 se decide en un supertanteo de 10 puntos, mucho más igualado que un set: el precio podría dar demasiado al favorito). Favorito previo ≥ 0,60.
+  E1 minuto 45 / 60 / 75 / 90 × precio actual del favorito (0,10-0,35-0,50-0,65-0,80-0,95) → favorito y → no favorito. E2 min 60-90 e igualado (0,35-0,65), por circuito (ITF hombres, ITF mujeres, resto) → no favorito y → favorito.
+  E3 favorito que cae a 0,20-0,40 antes del min 45 → favorito y → no favorito.
+- **H juegos** tras el 1.er set: H1 modelo de juegos que faltan (entrenado con 2025: previo, marcador del set, sexo) con ventaja ≥ 0 / 0,03 / 0,06 → más y → menos; H2 set 7-6 → más / menos; set 6-0 o 6-1 → más / menos; H3 torneo con más / menos juegos de lo esperado (tercio extremo) → más / menos; H4 al 1-1 → más / menos. Línea más cercana a 0,50.
+- **I 2.º set** tras el 1.er set: el favorito que perdió el 1.º → él / el rival (todos, hombres, mujeres); perdió en el desempate → él; perdió 0-6 a 2-6 → él; quinto que más remonta → él; ganador del 1.er set → él / rival.
