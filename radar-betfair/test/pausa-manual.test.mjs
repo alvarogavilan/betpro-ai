@@ -10,13 +10,39 @@ test('NBA en pausa manual: papel, importe 0', () => {
   assert.equal(factorSalud('NBA2_K2'), 0);
   assert.equal(enPausa('GRATIS_EMPATE'), true);   // 25/12: nada en prueba en Telegram
   assert.equal(enPausa('NFL_VIENTO'), false);
-  assert.equal(enPausa('P1T_2GOLES'), false);
+  assert.equal(enPausa('P1T_2GOLES'), true);     // 25/12: a precios reales pierde
   const s = saludEspecialistas([]);
   assert.equal(s.NBA2_K2.decision, 'pausar');
   assert.equal(s.NBA2_K2.factor, 0);
-  assert.equal(s.P1T_2GOLES.decision, 'normal');
+  assert.equal(s.P1T_2GOLES.decision, 'pausar');
+  assert.equal(s.NFL_VIENTO.decision, 'normal');
 });
 
 test('QUITAR_PAUSA_MANUAL=1 la desactiva', () => {
   assert.equal(pausaManual('NBA2_K2', { QUITAR_PAUSA_MANUAL: '1' }), null);
+});
+
+test('sin nada que apostar no hay mensaje por la mañana', async () => {
+  const { hayQueMandar, textoResumen } = await import('../src/resumen.mjs');
+  assert.equal(hayQueMandar({ sel: { nba: [], empates: [] } }), false);
+  assert.equal(hayQueMandar({ sel: {}, previas: [{}] }), true);
+  assert.equal(hayQueMandar({ sel: {}, fallos: ['NFL'] }), true);
+  assert.equal(hayQueMandar({ sel: { nba: [{}] } }), true);
+  assert.doesNotMatch(textoResumen({ fecha: 'hoy' }), /directo/);
+});
+
+test('un día sin picks con dinero se cierra sin mensaje', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const { ciclo } = await import('../src/liquidador.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reg-')); const mandados = [];
+  const o = { enviar: async (t) => { mandados.push(t); return true; }, fetchFn: async () => { throw new Error('x'); }, log: () => {} };
+  await ciclo(dir, { ...o, ahora: new Date('2026-12-26T22:50:00Z') });
+  assert.equal(mandados.length, 0);
+  assert.ok(fs.existsSync(path.join(dir, 'resumenes', '2026-12-26.json')));
+});
+
+test('el directo en pausa no manda nada: apunta en papel antes de llegar al envío', async () => {
+  const fs = await import('node:fs'); const s = fs.readFileSync(new URL('../src/directo-espn.mjs', import.meta.url), 'utf8');
+  const pausa = s.indexOf("if (enPausa('P1T_2GOLES')) {"), envio = s.indexOf('await enviarTelegram(t)');
+  assert.ok(pausa > 0 && pausa < envio); assert.match(s.slice(pausa, envio), /papel: true, importe: 0[\s\S]*continue;/);
 });

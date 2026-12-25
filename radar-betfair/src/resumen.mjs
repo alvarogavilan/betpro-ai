@@ -106,6 +106,9 @@ export const yaEnviadas = (libro, ahora = new Date(), horas = 24) => libro.filte
   .sort((a, b) => a.inicio.localeCompare(b.inicio));
 const horaDe = (t) => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
 
+/** ¿Hay algo que contar por la mañana? Apuestas nuevas, apuestas ya enviadas que se juegan hoy o un fallo. */
+export const hayQueMandar = ({ sel = {}, previas = [], fallos = [] }) => ['nba', 'empates', 'esports', 'tenis'].some((k) => (sel[k] || []).length) || previas.length > 0 || fallos.length > 0;
+
 /** Mensaje de la mañana: SOLO apuestas con dinero (petición del 23/12/2026); las pruebas en papel se ven en la app. */
 export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, previas = [], b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
@@ -132,7 +135,7 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
     for (const p of previas) l.push(`• ${horaDe(p.inicio)} · <b>${esc(p.partido)}</b>\n   ${esc(p.seleccion)} · ${eur(p.importe)}`);
     l.push('');
   }
-  l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
+  if (!enPausa('P1T_2GOLES')) l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
   for (const t of avisosNba) l.push('', esc(t));
   if (parte) {
     const { bal = {}, aprendizaje: a, enJuego = 0 } = parte;
@@ -174,7 +177,10 @@ async function main() {
   if (process.env.SIN_TELEGRAM === '1') return;   // prueba en seco: ni Telegram ni libro
   if (!credenciales().ok) { console.log('Falta Telegram: no se envía'); process.exitCode = 1; return; }
   // el mensaje de la mañana es el más importante: si Telegram falla, se reintenta cada minuto durante 10 minutos
-  const trozos = trocear(final), hechos = new Set(); let msg0 = null;
+  // sin nada que apostar no se manda nada (petición del 25/12/2026), salvo que algo haya fallado
+  const hayMensaje = hayQueMandar({ sel, previas, fallos });
+  if (!hayMensaje) console.log('Hoy no hay nada que apostar: no se envía mensaje');
+  const trozos = hayMensaje ? trocear(final) : [], hechos = new Set(); let msg0 = null;
   for (let intento = 0; intento < 10 && hechos.size < trozos.length; intento++) {
     if (intento) { console.log(`Telegram no respondió; reintento ${intento} en 60 s`); await new Promise((r) => setTimeout(r, 60000)); }
     for (let i = 0; i < trozos.length; i++) if (!hechos.has(i) && (await E.enviarTelegram(trozos[i]))) { hechos.add(i); if (i === 0) msg0 = E.ultimoId; }

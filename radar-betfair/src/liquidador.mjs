@@ -298,8 +298,10 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
     const delMes = leer(dir, 40).filter((r) => diaMadrid(r.enviado).slice(0, 7) === dia.slice(0, 7) && diaMadrid(r.enviado) <= dia);
     const fc = path.join(dir, 'resumenes', `${dia}.corregir`), corregido = fs.existsSync(fc);
     const t = textoDia(dia, delDia, delMes, leer(dir).filter((r) => diaMadrid(r.enviado) <= dia), corregido, lineaDobles(dir, dia));
-    let ok = true; for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
-    if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length, corregido }) + '\n'); if (corregido) fs.rmSync(fc, { force: true }); resumen = true; log(`liquidador: resumen del ${dia} enviado`); }
+    // el usuario solo quiere lo que hay que apostar (25/12/2026): un día sin picks con dinero se cierra sin mensaje
+    const conDinero = delDia.some(esReal);
+    let ok = true; if (conDinero) for (const x of trocear(t)) if (!(await enviar(x))) ok = false;
+    if (ok) { fs.mkdirSync(path.dirname(fr), { recursive: true }); fs.writeFileSync(fr, JSON.stringify({ enviado: ahora.toISOString(), picks: delDia.length, corregido }) + '\n'); if (corregido) fs.rmSync(fc, { force: true }); resumen = true; log(`liquidador: resumen del ${dia} ${conDinero ? 'enviado' : 'cerrado sin mensaje (ningún pick con dinero)'}`); }
   }
   if (nuevos.length || resumen || nd) {
     try { fs.writeFileSync(path.join(dir, 'README.md'), libroMd(leer(dir), ahora)); } catch (e) { log(`liquidador: README no actualizado (${e.message})`); }
