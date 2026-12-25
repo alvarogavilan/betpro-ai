@@ -1,0 +1,27 @@
+name: Fútbol · árbitros de ESPN (descarga)
+# Solo descarga: árbitro y estadio de segundas divisiones y ligas de fuera, para scripts/comite/futbol_memoria.
+on:
+  push:
+    branches: [agente-futbol]
+    paths: ['.github/workflows/futbol-arbitros-espn.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        liga: [esp.2, ita.2, ger.2, fra.2, sco.2, arg.1, bra.1, mex.1, usa.1, jpn.1, nor.1, swe.1, den.1, rou.1, rus.1, aut.1, sui.1, chn.1, irl.1, pol.1, fin.1, tur.1, gre.1, por.1, ned.1, bel.1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/futbol_memoria
+      - run: python3 scripts/comite/futbol_memoria/espn_arbitros.py ${{ matrix.liga }} 2010 futbol_arbitros__${{ matrix.liga }}.jsonl.gz
+      - if: always()
+        run: gh release upload biblioteca-datos futbol_arbitros__${{ matrix.liga }}.jsonl.gz -R "${{ github.repository }}" --clobber

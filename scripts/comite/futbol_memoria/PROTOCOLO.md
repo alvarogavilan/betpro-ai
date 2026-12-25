@@ -17,3 +17,10 @@ Altitud y césped quedan dentro de «estadio» y de «visitante × viaje» (ya s
 **Diagnóstico** (sin dinero, no decide): correlación memoria → residuo en 2008-19 y en cada fase NO ciega.
 
 **Bloque 2, modelo conjunto (4 variantes por mercado).** Regresión con todas las memorias a la vez, ajustada solo con partidos anteriores a la fase, que predice el residuo; se apuesta si la probabilidad corregida × cuota − 1 > 0 % o > 3 %, a cierre de Bet365. Mismas fases y listón.
+
+## Resultado del bloque 1 (26/12/2026)
+756 variantes, 589 con muestra: pasa 1 (por azar, sin ventaja, saldrían 15) y falla a ciegas: «local × mes, memoria baja → Menos» +5,6 % (n 137, z 0,68). Correlaciones memoria → residuo casi nulas; la única con el mismo signo y z ≥ 2 en dos fases es el **árbitro de ligas pequeñas** (empate +0,015 y +0,016).
+
+## Bloques 3 y 4 (escritos antes de calcularlos)
+**Bloque 3, precio temprano.** Las mismas memorias, a la cuota de Bet365 recogida 1-2 días antes (columnas B365H, B365>2.5, B365AHH), que es más blanda y se puede jugar. Solo Europa. Misma selección y mismo listón. Ganador: ENTRENO jul-2008 a jun-2014, ELEGIR jul-2014 a jun-2020, CIEGO jul-2020 en adelante; goles y hándicap con las fases del bloque 1. El árbitro no siempre se conoce 2 días antes: si algo de árbitro pasa, se dice.
+**Bloque 4, árbitro en muchas más ligas.** La única pista. Se amplía con los árbitros que publica ESPN en segundas divisiones y ligas de fuera de Europa (descarga con workflow). Hipótesis fijadas: memoria del árbitro alta en empates → Empate; memoria de goles alta → Más; baja → Menos; memoria de victorias locales alta → Local. Categoría «árbitro» en ligas fuera de E0-E1, SP1, D1, I1, F1; cortes 10 % y 3 %; vida media 2 años o sin olvido (16 variantes). Mismas fases y listón. **Confirmación independiente:** las ligas nuevas por separado, que no se han mirado nunca.
