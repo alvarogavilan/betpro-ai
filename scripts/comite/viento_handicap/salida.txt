@@ -1,0 +1,32 @@
+
+VIENTO ≥ 10 890
+  no fav. con hándicap: todos        n  890 acierta 50.8% | E  +4.0% L  -4.2% (z +0.03) | CIEGO n 280  -4.0% z -0.71 | todo -1.2% z -0.37 
+    +0,5 a +3                        n  315 acierta 53.5% | E  +8.6% L  +9.7% (z +1.35) | CIEGO n 109  -2.1% z -0.23 | todo +5.2% z +0.96 
+    +3,5 a +6,5                      n  297 acierta 52.7% | E  +6.9% L  -2.0% (z +0.34) | CIEGO n 88  +2.2% z +0.22 | todo +2.3% z +0.40 
+    +7 o más                         n  278 acierta 45.6% | E  -5.4% L -17.4% (z -1.72) | CIEGO n 83 -13.2% z -1.25 | todo -12.1% z -2.13 
+    en casa                          n  328 acierta 52.3% | E +11.6% L  -7.4% (z +0.25) | CIEGO n 107  +1.5% z +0.16 | todo +1.6% z +0.29 
+    fuera                            n  562 acierta 49.8% | E  +0.3% L  -2.0% (z -0.16) | CIEGO n 173  -7.4% z -1.02 | todo -2.8% z -0.69 
+    viento ≥15                       n  193 acierta 56.1% | E +28.1% L  -2.8% (z +1.19) | CIEGO n 56  +8.4% z +0.66 | todo +9.4% z +1.36 
+    total ≤42                        n  325 acierta 50.5% | E  +0.6% L  +1.2% (z +0.13) | CIEGO n 115  -6.5% z -0.73 | todo -1.8% z -0.33 
+    total >42                        n  565 acierta 50.9% | E  +6.3% L  -6.3% (z -0.06) | CIEGO n 165  -2.3% z -0.31 | todo -0.9% z -0.22 
+  no fav. ganador: todos             n  890 acierta 34.6% | E +10.9% L  -8.7% (z +0.25) | CIEGO n 280  -0.7% z -0.08 | todo +0.8% z +0.16 
+    hasta +3                         n  315 acierta 46.7% | E  +6.8% L  +6.5% (z +0.86) | CIEGO n 109  -1.5% z -0.14 | todo +3.8% z +0.61 
+    +3,5 o más                       n  575 acierta 28.0% | E +13.6% L -14.5% (z -0.13) | CIEGO n 171  -0.1% z -0.01 | todo -0.8% z -0.11 
+  contra visitante de cúpula         n  261 acierta 53.3% | E +14.2% L  +1.7% (z +1.15) | CIEGO n 100  -4.6% z -0.48 | todo +3.6% z +0.60 
+    si además es favorito            n   99 acierta 52.6% | E +13.1% L +12.6% (z +1.08) | CIEGO n 36 -17.4% z -1.10 | todo +1.9% z +0.19 
+
+CONTROL viento < 10 2563
+  no fav. con hándicap: todos        n 2559 acierta 51.2% | E  -2.0% L  +2.3% (z -0.15) | CIEGO n 826  -0.7% z -0.22 | todo -0.5% z -0.24 
+    +0,5 a +3                        n  936 acierta 51.6% | E  +1.3% L  +2.3% (z +0.45) | CIEGO n 305  +2.0% z +0.36 | todo +1.8% z +0.57 
+    +3,5 a +6,5                      n  853 acierta 50.4% | E  -9.1% L  +7.3% (z -0.59) | CIEGO n 285  -2.3% z -0.40 | todo -2.4% z -0.72 
+    +7 o más                         n  770 acierta 51.6% | E  +1.2% L  -3.7% (z -0.14) | CIEGO n 236  -2.3% z -0.38 | todo -1.1% z -0.32 
+    en casa                          n  934 acierta 49.4% | E -11.1% L  +0.0% (z -1.68) | CIEGO n 316  +1.3% z +0.25 | todo -3.9% z -1.23 
+    fuera                            n 1625 acierta 52.2% | E  +2.7% L  +3.7% (z +1.07) | CIEGO n 510  -2.0% z -0.47 | todo +1.5% z +0.63 
+    viento ≥15                       n    0 acierta 0.0% | E  +nan% L  +nan% (z +0.00) | CIEGO n 0  +nan% z +0.00 | todo +nan% z +0.00 
+    total ≤42                        n  759 acierta 52.7% | E  -0.2% L  +3.5% (z +0.22) | CIEGO n 253  +6.0% z +1.02 | todo +2.6% z +0.76 
+    total >42                        n 1800 acierta 50.5% | E  -3.0% L  +2.0% (z -0.31) | CIEGO n 573  -3.7% z -0.92 | todo -1.8% z -0.78 
+  no fav. ganador: todos             n 2545 acierta 33.1% | E  -9.9% L  -2.4% (z -2.00) | CIEGO n 826  -3.1% z -0.61 | todo -5.7% z -2.00 
+    hasta +3                         n  932 acierta 45.3% | E  +0.9% L  +5.0% (z +0.56) | CIEGO n 305  +0.1% z +0.02 | todo +1.7% z +0.47 
+    +3,5 o más                       n 1613 acierta 26.1% | E -16.0% L  -6.8% (z -2.57) | CIEGO n 521  -5.0% z -0.71 | todo -10.0% z -2.52 
+  contra visitante de cúpula         n  746 acierta 47.2% | E  -8.8% L  -5.1% (z -1.64) | CIEGO n 273  -8.3% z -1.45 | todo -7.7% z -2.19 
+    si además es favorito            n  278 acierta 47.2% | E -14.3% L  -9.8% (z -1.72) | CIEGO n 103  +0.2% z +0.03 | todo -7.8% z -1.35 

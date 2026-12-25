@@ -1,0 +1,46 @@
+partidos 34051 {'CI': 18430, 'EL': 15621} días 1326
+correlación prevista-medida 0.63
+lluvia       (-1, 0]  (0, 1]  (1, 2]  (2, 5]  (5, 99]
+ll                                                   
+(-1.0, 0.0]    17586    1547     192     103       27
+(0.0, 0.5]      3391    2277     554     477      123
+(0.5, 1.0]       298     508     258     277       66
+(1.0, 2.0]       224     362     215     286      103
+(2.0, 3.0]        60     125      88     163       96
+(3.0, 5.0]        31      68      54     147      121
+(5.0, 99.0]       17      30      22      89      136
+
+EL
+seco (<0,1)                    n 11569 goles  -0.6% z -1.11 | B365 n 11568 -6.5% z -7.04 | Pinn n 11553 -4.8% z -5.07 | previa B365 n 11548 -7.0% z -7.70 | acierta 48.5%
+prevista ≥1 mm                 n  1187 goles  +4.1% z +2.29 | B365 n 1187 -1.3% z -0.45 | Pinn n 1184 +0.7% z +0.24 | previa B365 n 1185 -1.3% z -0.47 | acierta 51.6%
+prevista ≥2 mm                 n   554 goles  +4.8% z +1.85 | B365 n 554 -2.2% z -0.54 | Pinn n 553 -0.5% z -0.13 | previa B365 n 552 -2.1% z -0.52 | acierta 51.4%
+prevista ≥3 mm                 n   314 goles  +6.9% z +2.04 | B365 n 314 +0.7% z +0.13 | Pinn n 314 +2.5% z +0.45 | previa B365 n 314 +0.9% z +0.16 | acierta 53.2%
+prevista ≥4 mm                 n   202 goles +10.8% z +2.55 | B365 n 202 +7.2% z +1.06 | Pinn n 202 +8.9% z +1.29 | previa B365 n 202 +7.6% z +1.12 | acierta 56.4%
+prevista ≥5 mm                 n   143 goles +12.3% z +2.46 | B365 n 143 +6.5% z +0.81 | Pinn n 143 +8.4% z +1.02 | previa B365 n 143 +6.8% z +0.84 | acierta 55.9%
+ELEGIDO: ≥ 4 mm
+
+CI
+seco (<0,1)                    n 13448 goles  -0.5% z -0.90 | B365 n 13448 -4.1% z -4.96 | Pinn n 12725 -2.5% z -2.92 | previa B365 n 13427 -4.5% z -5.52 | Betfair 5% n 8036 -4.1% z -3.70 | acierta 51.4%
+prevista ≥1 mm                 n  1670 goles  +3.9% z +2.59 | B365 n 1670 +1.2% z +0.53 | Pinn n 1580 +3.0% z +1.21 | previa B365 n 1667 +1.4% z +0.59 | Betfair 5% n 807 +3.7% z +1.08 | acierta 54.5%
+prevista ≥2 mm                 n   871 goles  +1.8% z +0.90 | B365 n 871 +0.3% z +0.09 | Pinn n 824 +2.9% z +0.85 | previa B365 n 871 +0.5% z +0.16 | Betfair 5% n 411 +1.1% z +0.24 | acierta 54.1%
+prevista ≥3 mm                 n   507 goles  +4.5% z +1.74 | B365 n 507 +4.5% z +1.05 | Pinn n 480 +7.1% z +1.58 | previa B365 n 507 +4.9% z +1.15 | Betfair 5% n 257 +4.2% z +0.69 | acierta 55.6%
+prevista ≥4 mm                 n   304 goles  +3.3% z +0.96 | B365 n 304 +0.2% z +0.04 | Pinn n 294 +3.6% z +0.62 | previa B365 n 304 +0.6% z +0.11 | Betfair 5% n 150 -3.2% z -0.40 | acierta 53.3%
+prevista ≥5 mm                 n   199 goles  +6.0% z +1.37 | B365 n 199 +2.0% z +0.29 | Pinn n 193 +4.6% z +0.65 | previa B365 n 199 +2.9% z +0.42 | Betfair 5% n 101 +0.3% z +0.04 | acierta 54.3%
+
+CIEGO con el umbral elegido → NO APRUEBA
+
+PARTE VIRGEN (sin dato de estación)
+  ≥1 mm todo                   n   298 goles  +3.4% z +0.95 | B365 n 298 +7.8% z +1.32 | Pinn n 296 +9.6% z +1.57 | previa B365 n 298 +7.6% z +1.30 | Betfair 5% n 41 +9.1% z +0.52 | acierta 54.0%
+  ≥2 mm todo                   n   136 goles  +7.5% z +1.44 | B365 n 136 +14.3% z +1.65 | Pinn n 134 +15.6% z +1.74 | previa B365 n 136 +13.9% z +1.62 | Betfair 5% n 17 +31.4% z +1.11 | acierta 57.4%
+  ≥3 mm todo                   n    83 goles  +3.4% z +0.57 | B365 n 83 +9.0% z +0.80 | Pinn n 82 +10.4% z +0.89 | previa B365 n 83 +9.5% z +0.84 | Betfair 5% n 13 +34.1% z +0.96 | acierta 54.2%
+  ≥5 mm todo                   n    38 goles  +6.8% z +0.91 | B365 n 38 +9.0% z +0.56 | Pinn n 38 +11.7% z +0.71 | previa B365 n 38 +9.6% z +0.60 | acierta 55.3%
+
+SECUNDARIO
+máximo de la zona ≥5           n   835 goles  +7.2% z +3.40 | B365 n 835 +3.5% z +1.03 | Pinn n 814 +5.7% z +1.64 | previa B365 n 833 +3.8% z +1.15 | Betfair 5% n 236 +2.5% z +0.40 | acierta 54.9%
+≥2 prevista y ≥2 medida        n   792 goles  +4.9% z +2.32 | B365 n 792 +0.7% z +0.21 | Pinn n 763 +2.6% z +0.73 | previa B365 n 792 +0.9% z +0.27 | Betfair 5% n 265 -0.0% z -0.01 | acierta 54.0%
+<0,5 prevista y ≥3 medida      n   417 goles  +4.1% z +1.41 | B365 n 417 +1.7% z +0.37 | Pinn n 404 +2.9% z +0.59 | previa B365 n 417 +0.9% z +0.20 | Betfair 5% n 112 +7.7% z +0.84 | acierta 54.0%
+≥2 prevista y <0,5 medida      n   219 goles  +2.3% z +0.55 | B365 n 219 -4.8% z -0.74 | Pinn n 213 -1.0% z -0.15 | previa B365 n 218 -3.6% z -0.56 | Betfair 5% n 63 -2.2% z -0.18 | acierta 51.1%
+≥2 con ≥12 °C                  n   728 goles  +2.8% z +1.24 | B365 n 728 -1.4% z -0.41 | Pinn n 716 +0.8% z +0.22 | previa B365 n 728 -1.0% z -0.29 | Betfair 5% n 220 +0.6% z +0.10 | acierta 52.9%
+medida ≥5 (la pista)           n   698 goles +11.1% z +4.74 | B365 n 698 +7.9% z +2.18 | Pinn n 672 +9.5% z +2.52 | previa B365 n 697 +8.3% z +2.29 | Betfair 5% n 217 +11.6% z +1.79 | acierta 57.6%
+por temporada: 2021: n 128 +10% · 2022: n 74 +12% · 2023: n 153 +7% · 2024: n 98 +6% · 2025: n 51 -11% · 2026: n 2 -18%
+al mes: 7.8

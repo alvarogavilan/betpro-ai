@@ -1,0 +1,37 @@
+con dato de lluvia 46133 {'C': 25627, 'E': 10991, 'L': 9515}
+0 mm                       goles frente al mercado: E -0.4% (z -0.60, n 8169) · L -0.8% (z -1.14, n 6636) · C -0.7% (z -1.51, n 18494) · TODO -0.6% z -1.93
+0-0,5                      goles frente al mercado: E +2.7% (z +1.57, n 1253) · L +1.4% (z +0.84, n 1281) · C +1.0% (z +0.92, n 2889) · TODO +1.5% z +1.83
+0,5-1                      goles frente al mercado: E +1.4% (z +0.50, n 498) · L -2.1% (z -0.82, n 447) · C -0.2% (z -0.12, n 1193) · TODO -0.2% z -0.19
+1-2                        goles frente al mercado: E -1.4% (z -0.49, n 427) · L +2.4% (z +0.83, n 447) · C -0.9% (z -0.49, n 1199) · TODO -0.3% z -0.20
+2-3                        goles frente al mercado: E -4.0% (z -0.98, n 225) · L +1.1% (z +0.28, n 250) · C +6.3% (z +2.64, n 632) · TODO +3.1% z +1.67
+3-5                        goles frente al mercado: E +1.1% (z +0.27, n 200) · L +3.9% (z +0.93, n 225) · C +0.6% (z +0.27, n 638) · TODO +1.4% z +0.77
+5-8                        goles frente al mercado: E +4.1% (z +0.77, n 139) · L +7.4% (z +1.49, n 142) · C +10.0% (z +3.11, n 374) · TODO +8.2% z +3.41
+≥8                         goles frente al mercado: E -0.6% (z -0.08, n 80) · L +14.6% (z +2.28, n 87) · C +10.6% (z +2.43, n 208) · TODO +9.1% z +2.82
+≥2                         goles frente al mercado: E +1.2% (z +0.51, n 702) · L +4.8% (z +2.17, n 746) · C +5.3% (z +3.82, n 1945) · TODO +4.3% z +4.14
+≥3                         goles frente al mercado: E +1.4% (z +0.49, n 449) · L +6.2% (z +2.24, n 474) · C +5.0% (z +2.92, n 1260) · TODO +4.5% z +3.48
+≥5                         goles frente al mercado: E +2.4% (z +0.55, n 219) · L +10.1% (z +2.58, n 229) · C +10.2% (z +3.95, n 582) · TODO +8.5% z +4.42
+≥5 hora real               goles frente al mercado: E +nan% (z +nan, n 0) · L +10.1% (z +2.58, n 229) · C +10.2% (z +3.95, n 582) · TODO +10.2% z +4.71
+≥5 hora supuesta           goles frente al mercado: E +2.4% (z +0.55, n 219) · L +nan% (z +nan, n 0) · C +nan% (z +nan, n 0) · TODO +2.4% z +0.55
+≥5 estación <12 km         goles frente al mercado: E -0.1% (z -0.02, n 169) · L +14.6% (z +2.66, n 109) · C +9.1% (z +2.61, n 293) · TODO +7.5% z +3.01
+≥5 estación ≥12 km         goles frente al mercado: E +10.7% (z +1.09, n 50) · L +5.8% (z +1.03, n 120) · C +11.3% (z +2.96, n 289) · TODO +9.8% z +3.26
+≥5 temp ≥12                goles frente al mercado: E +7.2% (z +1.01, n 84) · L +16.2% (z +2.57, n 103) · C +13.0% (z +3.47, n 277) · TODO +12.7% z +4.32
+≥5 temp <12                goles frente al mercado: E +0.2% (z +0.05, n 132) · L +5.2% (z +1.05, n 126) · C +7.7% (z +2.15, n 305) · TODO +5.4% z +2.10
+≥5 viento <20              goles frente al mercado: E +0.7% (z +0.14, n 162) · L +8.3% (z +1.70, n 144) · C +14.7% (z +4.47, n 364) · TODO +10.0% z +4.15
+≥5 viento ≥20              goles frente al mercado: E +7.0% (z +0.86, n 57) · L +13.4% (z +2.00, n 85) · C +2.8% (z +0.66, n 218) · TODO +5.9% z +1.82
+por país, ≥3 mm
+  Belgium: n 69 -4.3% ·  England: n 559 +2.8% ·  France: n 346 +1.4% ·  Germany: n 316 +4.8% ·  Italy: n 155 +1.6% ·  Netherlands: n 131 +6.9% ·  Portugal: n 136 +2.5% ·  Scotland: n 225 +8.1% ·  Spain: n 144 +13.8% ·  Turkey: n 73 +14.0% ·
+por temporada, ≥3 mm
+  2012: n 65 +4.8% ·  2013: n 47 -5.2% ·  2014: n 56 -15.3% ·  2015: n 73 +16.9% ·  2016: n 58 -5.9% ·  2017: n 60 +3.6% ·  2018: n 90 +2.9% ·  2019: n 94 +5.1% ·  2020: n 139 -1.6% ·  2021: n 241 +11.3% ·  2022: n 295 +4.4% ·  2023: n 500 +5.1% ·  2024: n 302 +6.3% ·  2025: n 159 +3.1% ·
+≥5 mm intervalo 95 %: [0.053 0.123]
+al azar, máximo de 400 sorteos del mismo tamaño: 0.058
+Más 2,5 ≥3 mm a Bet365 cierre: n 1734 acierta 54.2% cuota 1.92 +1.0% z +0.45
+Más 2,5 ≥5 mm a Bet365 cierre: n 811 acierta 57.6% cuota 1.92 +7.2% z +2.16
+Más 2,5 ≥3 mm a Pinnacle cierre: n 1674 acierta 53.9% cuota 1.96 +2.3% z +0.95
+Más 2,5 ≥5 mm a Pinnacle cierre: n 785 acierta 57.3% cuota 1.96 +8.9% z +2.54
+Más 2,5 ≥3 mm a mejor cuota: n 1734 acierta 54.2% cuota 2.00 +5.2% z +2.18
+Más 2,5 ≥5 mm a mejor cuota: n 811 acierta 57.6% cuota 2.01 +11.9% z +3.39
+Más 2,5 ≥3 mm a Betfair real (sin com.): n 463 acierta 57.0% cuota 1.99 +10.7% z +2.32
+Más 2,5 ≥5 mm a Betfair real (sin com.): n 217 acierta 59.4% cuota 1.97 +14.4% z +2.16
+goles 1.ª parte 1.31 2.ª 1.644 | normal 1.ª 1.192 2.ª 1.494
+estadísticas ≥5 mm frente al resto: {'HS': np.float64(0.023), 'AS': np.float64(-0.008), 'HST': np.float64(0.043), 'AST': np.float64(0.03), 'HC': np.float64(0.026), 'AC': np.float64(0.001)}
+partidos al mes ≥5 (con dato): 11.0 fuentes {'meteostat': 43168, 'power': 2965}
