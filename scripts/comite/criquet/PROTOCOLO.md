@@ -35,6 +35,15 @@ línea. Mercados (8): 1.ª entrada 6, 10, 15 y 20 overs; 2.ª entrada 6 y 20 ove
 **C. En directo, descanso entre entradas (sin hora de bola: se usa un momento TARDÍO, cuando la 1.ª entrada seguro que ha acabado).** Modelo propio de victoria del que persigue según objetivo,
  par del estadio con memoria, y fuerza de los equipos. Ventaja ≥5 y ≥10 puntos en T20 (+115 min) y en ODI (+255 min); y solo por estadio: objetivo frente a la media del formato correcto
  pero estadio de muchas/pocas carreras (|par del estadio − par general| ≥10 en T20 / ≥20 en ODI) → el lado que favorece el estadio.
+**E. En directo con precio real de Betfair en momentos conocidos (añadido antes de mirar ninguna ganancia).** Los ficheros «Match_Odds» de BBL10-16 (310 partidos) y WBBL08-12 (229) traen la mejor
+ compra y venta en la primera bola, tras los overs 4, 6, 10, 15 y final de la 1.ª entrada, y tras los overs 4, 6, 10 y 15 de la 2.ª. Fases por temporada: BBL10-11 (120) · BBL12-13 y WBBL08-09 (210) ·
+ BBL14-16 y WBBL10-12 (209). Precio: la compra (back) del equipo, comisión 5 %; se descarta el momento si 1/compra A + 1/compra B está fuera de 0,97-1,06. Una apuesta por partido y regla (el primer momento que la cumple).
+ Riesgo: que la foto del precio se tome antes que la última bola del over; por eso toda regla debe aguantar también con el estado de UN OVER ANTES y con la cuota un 3 % peor.
+ E1 modelo propio (regresión logística con cricsheet T20 anterior a cada temporada: carreras, wickets, bolas, objetivo, par del estadio con memoria, Elo) frente al precio: ventaja ≥3, ≥5 y ≥8 puntos; 1.ª entrada, 2.ª, ambas; precio <0,5 y ≥0,5.
+ E2 señales, SIEMPRE los dos lados: (1) powerplay ±10 carreras frente al par del estadio, over 6 de cada entrada; (2) ≥2 wickets en los dos últimos overs; (3) final de la 1.ª entrada con par del estadio ≥5 por encima/debajo del general;
+ (4) ritmo necesario ≥ +1,5 / ≤ −1,5 por over frente a lo que se anota desde ese punto en ese estadio; (5) lanzadores que quedan: calidad media de los overs restantes en el cuartil malo/bueno (over 10 y 15);
+ (6) bateadores que quedan (≥3 wickets caídos) en el cuartil bueno/malo; (7) el precio cae o sube ≥15 puntos entre dos momentos seguidos; (8) favorito claro del inicio (≥60 %) que ahora está <45 %;
+ (9) últimos 5 overs de la 1.ª entrada ≥60 / ≤35 carreras; (10) Power Surge (2 overs con campo cerrado que elige quien batea desde el over 11): ya gastado o sin gastar en el over 15 de cada entrada.
 **D. Mercados derivados de Polymarket.** Más seises: modelo de seises por equipo (memoria k = 5, estadio y quién batea primero) frente al precio, ventaja ≥5 y ≥10 puntos. Doble sorteo+partido: precio frente a 0,5 × ganador, ventaja ≥3 y ≥6.
  Mejor bateador: once inicial/puesto en el orden no publicado en los datos → no se prueba.
 
