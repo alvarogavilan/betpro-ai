@@ -1,0 +1,23 @@
+{
+ "id": "cub-E0-Newcastle-Man_City-H-2026-12-26",
+ "tipo": "cubierto",
+ "enviado": "2026-12-25T21:17:20.776Z",
+ "inicio": "2026-12-26T20:00:00.000Z",
+ "partido": "Newcastle – Man City",
+ "seleccion": "Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10)",
+ "cuota": 3.9,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "div": "E0",
+  "local": "Newcastle",
+  "visitante": "Man City",
+  "lado": "H",
+  "lay": 3.8,
+  "lay_max": 4.1,
+  "en_contra": 104,
+  "ev": 0.0888
+ },
+ "num": 1,
+ "msg": 429
+}
