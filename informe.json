@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T03:14:04Z",
+ "t": "2026-12-25T04:14:20Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -34,14 +34,14 @@
   "2026-12-25": {
    "american_football_match": 4,
    "basketball_match": 17,
-   "football_match": 27,
+   "football_match": 30,
    "tennis_match": 2,
-   "horse_racing_race": 3
+   "horse_racing_race": 8
   },
   "2026-12-26": {
    "american_football_match": 6,
    "basketball_match": 27,
-   "football_match": 108,
+   "football_match": 109,
    "rugby_union_match": 6,
    "ice_hockey_match": 42
   },
@@ -51,11 +51,11 @@
    "rugby_union_match": 18,
    "football_match": 33,
    "tennis_match": 2,
-   "basketball_match": 1
+   "basketball_match": 2
   },
   "2026-12-28": {
    "american_football_match": 1,
-   "football_match": 2,
+   "football_match": 3,
    "ice_hockey_match": 2
   }
  },
@@ -63,21 +63,21 @@
   "2026-12-22": 191,
   "2026-12-23": 444,
   "2026-12-24": 310,
-  "2026-12-25": 16,
+  "2026-12-25": 20,
   "2026-12-26": 112,
   "2026-12-27": 54,
-  "2026-12-28": 2
+  "2026-12-28": 3
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
   "2026-12-24": 409,
-  "2026-12-25": 38,
-  "2026-12-26": 183,
-  "2026-12-27": 104,
-  "2026-12-28": 5
+  "2026-12-25": 45,
+  "2026-12-26": 184,
+  "2026-12-27": 105,
+  "2026-12-28": 6
  },
- "eventos_con_resultado": 1317,
+ "eventos_con_resultado": 1318,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -785,8 +785,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 40,
-   "pendientes": 7,
+   "senales": 41,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 1
@@ -1152,23 +1152,23 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 3,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 2,
-    "roi": -8.8,
-    "z": -0.1,
-    "acierto": 50.0,
-    "ganancia_u": -0.18,
-    "clv": -0.93,
-    "n_clv": 2
+    "n": 3,
+    "roi": -39.2,
+    "z": -0.65,
+    "acierto": 33.3,
+    "ganancia_u": -1.18,
+    "clv": -1.8,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 1,
-    "roi": 86.2,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 0.86
+    "n": 2,
+    "roi": -6.9,
+    "z": -0.07,
+    "acierto": 50.0,
+    "ganancia_u": -0.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1215,6 +1215,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.4,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45487732",
+     "nombre": "San Diego State Aztecs at UNLV Rebels",
+     "inicio": "2026-12-25T00:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 50.5",
+     "cuota": 1.91,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 16.7,
+      "viento_mph": 10.4,
+      "racha_kmh": 45.7,
+      "lluvia_mm": 0.2,
+      "nieve_cm": 0.0,
+      "temp_c": 25.3,
+      "humedad": 64,
+      "lluvia_previa_24h": 1.2,
+      "lluvia_previa_72h": 5.8,
+      "lluvia_pendiente_mm": 1.3
      }
     }
    ]
@@ -1301,23 +1323,23 @@
    "mercado": "total_principal",
    "lado": "mas",
    "senales": 5,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 2,
-    "roi": -8.8,
-    "z": -0.1,
-    "acierto": 50.0,
-    "ganancia_u": -0.18,
-    "clv": -5.88,
-    "n_clv": 2
+    "n": 3,
+    "roi": 20.9,
+    "z": 0.35,
+    "acierto": 66.7,
+    "ganancia_u": 0.63,
+    "clv": -5.98,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 1,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -1.0
+    "n": 2,
+    "roi": -3.9,
+    "z": -0.04,
+    "acierto": 50.0,
+    "ganancia_u": -0.08
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1364,6 +1386,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.4,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45487732",
+     "nombre": "San Diego State Aztecs at UNLV Rebels",
+     "inicio": "2026-12-25T00:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 50.5",
+     "cuota": 1.82,
+     "res": "g",
+     "g": 0.804,
+     "tiempo": {
+      "viento_kmh": 16.7,
+      "viento_mph": 10.4,
+      "racha_kmh": 45.7,
+      "lluvia_mm": 0.2,
+      "nieve_cm": 0.0,
+      "temp_c": 25.3,
+      "humedad": 64,
+      "lluvia_previa_24h": 1.2,
+      "lluvia_previa_72h": 5.8,
+      "lluvia_pendiente_mm": 1.3
      }
     }
    ]

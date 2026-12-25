@@ -3753,7 +3753,7 @@
   "ciudad": null,
   "pais": "MAR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9229,7 +9229,7 @@
   "ciudad": null,
   "pais": "BHR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9242,6 +9242,60 @@
   "v": 4,
   "lat": 41.0868,
   "lon": 29.0231,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Cong An Ha Noi|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 21.0297,
+  "lon": 105.8331,
+  "fuente": "wiki-equipo:Hàng Đẫy Stadium",
+  "cubierta": false
+ },
+ "equipo|Shabab Al-Ahli Dubai FC|ARE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ARE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.0772,
+  "lon": 55.3093,
+  "fuente": "ciudad-equipo:Dubai",
+  "cubierta": false
+ },
+ "equipo|Etihad Al Reef|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al Waab Sports Club|QAT": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "QAT",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Titanium Security Arena|Adelaide|AUS": {
+  "nombre": "Titanium Security Arena",
+  "ciudad": "Adelaide",
+  "pais": "AUS",
+  "capacidad": 7800,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.9003,
+  "lon": 138.5461,
   "fuente": "smarkets",
   "cubierta": true
  }
