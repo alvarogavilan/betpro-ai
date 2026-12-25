@@ -1231,3 +1231,7 @@ Idea común: lo que paga la casa cuando pasa algo raro es previsible y puede no 
 - **Modelo 2 (quién entra por quién)**: predice mejor al suplente a ciegas (AUC faltas recibidas 0,643 → 0,772; remates 0,558 → 0,727), pero ningún mercado aprueba. Todos juntos ≥1,05: +13,8 % / +9,7 % / **−8,8 %** (626 a ciegas).
 - Paradas del portero: pierde 12 % (nov–dic) y 16,5 % (abr–jul).
 - Queda en papel diario (jugadores-proximos.yml), examen el 01/04/2027.
+
+## Viento en pretemporada de la NFL y ligas de primavera (25/12/2026, scripts/comite/viento_primavera/)
+Regla de la NFL sin tocar, protocolo escrito antes de descargar. 627 partidos al aire libre con total (pretemporada 2014-26; XFL 2020 y 2023; UFL 2024-26; AAF y USFL sin partidos en ESPN).
+**No aprueba:** ≥10 mph −5,6 % (n 99, z −0,59); con menos viento −3,0 % (n 528). Pretemporada −5,0 % (61), primavera −6,5 % (38). La regla se queda solo en la temporada de la NFL.
