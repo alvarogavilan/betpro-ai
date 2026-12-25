@@ -37,3 +37,14 @@ Total previsto: 82 variantes. Por azar, con cuota −4,5 %, pasarían al ciego u
 21. **Mujeres** (12; ENTRENO 2021-22 y 2022-23 hasta 1/1/2023 · ELEGIR hasta el final de 2022-23 · CIEGO 2023-24 en adelante): neutral → Menos, Más; dos o más días seguidos → Menos, Más; tercer partido → Menos; memoria MASCULINA de esa misma pista (todas) 20 % baja → Menos, 20 % alta → Más; memoria femenina de la pista (todas) 20 % baja → Menos, alta → Más; favorito ≥ 20 → a favor, en contra; memoria del hándicap del local 20 % alta → local.
 Al terminar la ronda 2 se abre el ciego, una vez, solo para lo que haya pasado en cualquiera de las dos. Total 120 variantes.
 22. **Apertura frente a cierre en la pista aprobada, también en el ciego** (informativo): se cambia el consejo de hora solo si la apertura gana más que el cierre también después de 2020.
+
+## Ronda 2: resultado de las dos primeras fases (ciego sin abrir)
+38 variantes, pasan 0. Lo más parecido a una pista: en mujeres, todo lo de torneo tira a Menos (neutral 54,1 % y 57,6 %; tercer partido 58,7 % y 56,7 %), pero a cuota 1,83 no llega.
+## Ronda 3, la última (escrita antes de calcularla; el ciego sigue cerrado)
+23. **Todo junto** (4): regresión regularizada de (puntos − línea) sobre tendencia del trío en tiros libres, memoria de la pista neutral (puntos y triples), memoria de 10 días del trío, neutral, días seguidos, tercer partido, revancha ≤ 14 días, uso del triple, línea y hándicap. ENTRENO se evalúa dejando fuera cada temporada; ELEGIR con lo ajustado en ENTRENO; el ciego, con las dos. Menos 10 %, Menos 5 %, Más 10 % y **Menos 10 % quitando los partidos que ya eligen las dos reglas aprobadas** (la única que sería una baza nueva).
+24. **Árbitros nuevos** (2): alguno del trío con < 15 partidos en los datos (desde 2014) → Menos, Más.
+25. **Árbitro conocido de la casa** (2): partidos del trío con el local menos con el visitante en los 2 últimos años, 10 % alto → local; 10 % bajo → visitante.
+26. **El descanso del entrenador** (4; línea de 2.ª parte, fases ≤ 2012-13, 2013-14 a 2016-17, 2017-18 en adelante): memoria del equipo en la 2.ª parte frente a la línea de 2.ª parte (vida media 730, K 20): total 10 % bajo → Menos, alto → Más; hándicap, diferencia 10 % alta → local, baja → visitante.
+27. **Recién llegados a la primera división** (2): local o visitante en su primera temporada con datos de casa (desde 2010) → a favor, en contra.
+28. **Marzo grande** (2): partidos de postemporada (tipo 3) → Menos, Más.
+Total final: 136 variantes. Después se abre el ciego, una sola vez.

@@ -1,0 +1,45 @@
+16 local que rinde de más en casa → local                    | n  2589 49.3%  -5.7% z -3.09 | n  1834 51.4%  -1.8% z -0.80
+16 local que rinde de menos en casa → visitante              | n  2589 52.1%  -0.5% z -0.29 | n  1091 50.5%  -3.6% z -1.26
+16 visitante que rinde de más fuera → visitante              | n  2588 49.6%  -5.3% z -2.84 | n  1269 49.9%  -4.7% z -1.77
+16 visitante que rinde de menos fuera → local                | n  2588 47.8%  -8.4% z -4.57 | n  2332 51.1%  -2.5% z -1.27
+16 neutral: diferencia alta → local                          | n   427 51.7%  -1.3% z -0.29 | n   303 47.8%  -8.6% z -1.58
+16 neutral: diferencia baja → visitante                      | n   427 51.1%  -2.4% z -0.53 | n   272 51.7%  -1.3% z -0.23
+16 equipo en ese mes: diferencia alta → local                | n  2959 47.7%  -8.7% z -5.02 | n  2033 50.4%  -3.7% z -1.79
+16 equipo en ese mes: diferencia baja → visitante            | n  2959 51.3%  -2.1% z -1.20 | n  1955 49.4%  -5.6% z -2.64
+17 equipos en ese mes, total bajo → Menos                    | n  2959 49.7%  -5.1% z -2.91 | n  1737 51.9%  -1.0% z -0.42
+17 ídem, total alto → Más                                    | n  2959 49.6%  -5.2% z -2.96 | n  2181 51.3%  -2.0% z -0.96
+con dato de plantilla 10437 continuidad media por temporada {2012: np.float64(0.58), 2013: np.float64(0.6), 2014: np.float64(0.58), 2015: np.float64(0.59), 2016: np.float64(0.59), 2017: np.float64(0.57), 2018: np.float64(0.56), 2019: np.float64(0.55), 2020: np.float64(0.55), 2021: np.float64(0.6), 2022: np.float64(0.49), 2023: np.float64(0.46), 2024: np.float64(0.4), 2025: np.float64(0.29), 2026: np.float64(0.26)}
+18 inicio: a favor de la plantilla que sigue                 | n   356 50.1%  -4.2% z -0.83 | n   611 48.4%  -7.5% z -1.95
+18 inicio: en contra                                         | n   356 49.9%  -4.7% z -0.94 | n   611 51.6%  -1.5% z -0.40
+18 inicio: los dos muy nuevos → Menos                        | n   356 51.7%  -1.3% z -0.25 | n   749 54.8%  +4.6% z +1.33
+18 inicio: los dos muy nuevos → Más                          | n   356 48.3%  -7.7% z -1.53 | n   749 45.2% -13.5% z -3.93
+18 inicio: los dos muy hechos → Menos                        | n   356 50.4%  -3.7% z -0.73 | n   447 53.9%  +2.8% z +0.62
+18 inicio: los dos muy hechos → Más                          | n   356 49.6%  -5.3% z -1.05 | n   447 46.1% -11.7% z -2.63
+19 se vieron hace ≤ 14 días → Menos                          | n  1485 53.0%  +1.2% z +0.49 | n   820 51.6%  -1.5% z -0.44
+19 ídem → Más                                                | n  1485 47.0% -10.2% z -4.15 | n   820 48.4%  -7.5% z -2.27
+19 el previo quedó muy por debajo de la línea → Menos        | n   933 48.4%  -7.6% z -2.43 | n   528 51.8%  -1.1% z -0.26
+19 el previo quedó muy por encima → Más                      | n   913 50.8%  -3.0% z -0.96 | n   590 49.1%  -6.1% z -1.56
+19 a favor del que mejor lo hizo en el previo                | n  1801 48.8%  -6.6% z -2.98 | n  1181 48.1%  -7.9% z -2.89
+19 en contra del que mejor lo hizo                           | n  1801 51.2%  -2.3% z -1.02 | n  1181 51.9%  -1.0% z -0.36
+20 neutral, primer partido del día → Menos                   | n  1336 50.5%  -3.6% z -1.38 | n   811 49.3%  -5.9% z -1.77
+20 neutral, primer partido del día → Más                     | n  1336 49.5%  -5.4% z -2.09 | n   811 50.7%  -3.1% z -0.93
+20 neutral, cuarto partido o posterior → Menos               | n   492 51.7%  -1.4% z -0.32 | n   281 52.0%  -0.7% z -0.13
+20 neutral, cuarto partido o posterior → Más                 | n   492 48.3%  -7.6% z -1.77 | n   281 48.0%  -8.2% z -1.45
+mujeres con línea 12103 a ciegas (2 fases): Menos n  6136 50.5%  -6.6% z -5.60 Más n  6136 49.5%  -8.6% z -7.31 neutral Menos n   702 55.5%  +3.5% z +1.01
+21 mujeres, neutral → Menos                                  | n   424 54.1%  +2.3% z +0.51 | n   278 57.6%  +5.4% z +1.00
+21 mujeres, neutral → Más                                    | n   424 45.9% -14.1% z -3.11 | n   278 42.4% -22.2% z -4.09
+21 mujeres, 2+ días seguidos → Menos                         | n   240 56.9%  +6.9% z +1.15 | n   149 53.0%  -2.9% z -0.38
+21 ídem → Más                                                | n   240 43.1% -19.5% z -3.27 | n   149 47.0% -13.8% z -1.84
+21 mujeres, tercer partido → Menos                           | n   155 58.7% +13.4% z +1.74 | n   210 56.7%  +3.9% z +0.62
+21 mujeres, pista que resta a los hombres → Menos            | n   572 52.3%  -2.1% z -0.53 | n   545 53.9%  -1.2% z -0.30
+21 mujeres, pista que suma a los hombres → Más               | n   610 49.8%  -7.6% z -2.04 | n   741 51.3%  -6.0% z -1.79
+21 mujeres, memoria de su pista baja → Menos                 | n   562 48.4%  -9.6% z -2.44 | n   741 53.2%  -2.6% z -0.76
+21 mujeres, memoria de su pista alta → Más                   | n   591 53.6%  -0.8% z -0.20 | n   765 52.7%  -3.4% z -1.04
+21 mujeres, favorito ≥ 20 → a favor                          | n   460 52.4%  -3.5% z -0.82 | n   191 42.9% -21.6% z -3.29
+21 ídem → en contra                                          | n   460 47.6% -12.1% z -2.81 | n   191 57.1%  +4.6% z +0.70
+21 mujeres, local que rinde de más en casa → local           | n   510 51.4%  -4.8% z -1.16 | n   591 48.7% -10.9% z -2.90
+variantes 38 pasan 0
+
+real	1m26.922s
+user	1m2.405s
+sys	0m0.488s
