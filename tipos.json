@@ -1,8 +1,8 @@
 {
  "table_tennis_match": {
-  "eventos": 3200,
+  "eventos": 3205,
   "registrado": true,
-  "ultimo": "2026-12-25T06:12:18Z"
+  "ultimo": "2026-12-25T06:22:19Z"
  },
  "basketball_match": {
   "eventos": 563,
@@ -25,9 +25,9 @@
   "ultimo": "2026-12-24T17:21:33Z"
  },
  "horse_racing_race": {
-  "eventos": 945,
+  "eventos": 948,
   "registrado": true,
-  "ultimo": "2026-12-25T06:12:18Z"
+  "ultimo": "2026-12-25T06:22:19Z"
  },
  "american_football_match": {
   "eventos": 36,
@@ -40,9 +40,9 @@
   "ultimo": "2026-12-25T06:12:18Z"
  },
  "cricket_match": {
-  "eventos": 95,
+  "eventos": 98,
   "registrado": true,
-  "ultimo": "2026-12-25T06:12:18Z"
+  "ultimo": "2026-12-25T06:22:19Z"
  },
  "handball_match": {
   "eventos": 101,
