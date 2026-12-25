@@ -3337,5 +3337,33 @@
 "fin":false,
 "hitos":[],
 "control":true
+},
+"NCAAF:401874419":{
+"id":"NCAAF:401874419",
+"liga":"NCAAF",
+"ko":1798317000.0,
+"home":"UNC",
+"away":"ILL",
+"hn":[
+"North Carolina",
+"North Carolina Tar Heels",
+"North Carolina",
+"Tar Heels"
+],
+"an":[
+"Illinois",
+"Illinois Fighting Illini",
+"Illinois",
+"Fighting Illini"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Charlotte",
+"estado":"NC",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
