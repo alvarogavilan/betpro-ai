@@ -14,11 +14,11 @@ const P = (x = {}) => ({ id: '7', t: T / 1000, inicio: '2027-03-10T23:30Z', sede
 const J = (h, a) => ({ header: { competitions: [{ status: { type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } });
 test('línea a ,5 y nunca más alta que la del mercado; mínimos con ganancia', () => {
   assert.equal(preparar(P()).base, 128.5); assert.equal(preparar(P({ linea_pre: { total: 129 } })).base, 128.5); assert.equal(preparar(P({ linea_pre: null })), null);
-  for (const e of ESCALERA) assert.ok(e.cuotaMin * e.acierto / 100 > 1.05);
+  for (const e of ESCALERA) assert.ok(e.cuotaMin * e.acierto / 100 > 1.01);
 });
 test('texto claro, con fecha española y escapado', () => {
   const t = texto(preparar(P()), 50, 2);
-  for (const x of ['MENOS de 132,5', '1,55', 'Jueves, 11 de marzo', '00:30', 'Siena &amp; Co', 'Boardwalk &lt;Hall&gt;', 'nº 2', 'Solo una']) assert.ok(t.includes(x), x + '\n' + t);
+  for (const x of ['MENOS de 132,5', '1,60', 'Jueves, 11 de marzo', '00:30', 'Siena &amp; Co', 'Boardwalk &lt;Hall&gt;', 'nº 2', 'Solo una']) assert.ok(t.includes(x), x + '\n' + t);
   assert.ok(!/undefined|NaN|null/.test(t));
 });
 test('en pausa solo papel; con permiso avisa una vez y se liquida', async () => {

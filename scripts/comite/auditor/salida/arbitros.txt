@@ -1,0 +1,12 @@
+a) réplica examen n  3085 acierta 56.0% ROI +6.3% z +3.73 (z por día +3.56)
+   cuota: real 73% {'espn': 2239, 'sbr': 846} | sólo ESPN (cuota real) n  2239 acierta 56.1% ROI +6.4% z +3.21 | SBR n   846 acierta 55.6% ROI +6.1% z +1.89 | fija 1,909 n  3085 acierta 56.0% ROI +6.9% z +4.03
+   ventana 2018:+8(254) 2019:+11(420) 2020:-7(174) 2021:+16(334) 2022:-10(319) 2023:+0(321) 2024:+12(430) 2025:+10(500) 2026:+6(333)
+b) regla n 2385 pendiente resultado~movimiento 1.00 ± 0.12, movimiento +0.13, puntos−línea -1.38, mediana -2.5
+b) resto n 25783 pendiente resultado~movimiento 1.08 ± 0.04, movimiento +0.12, puntos−línea +0.88, mediana +0.5
+   apertura n  2385 acierta 56.3% ROI +7.4% z +3.85 | esos al cierre n  2385 acierta 56.6% ROI +7.7% z +3.99
+   casas: peor n  1833 acierta 52.5% ROI +0.2% z +0.08 | mediana n  1833 acierta 54.8% ROI +4.6% z +2.10 | mejor n  1833 acierta 57.1% ROI +9.0% z +4.08
+h) regresión examen n 38097: pendiente 0.80 ± 0.07; cola pred media -1.81 → esperado -1.28, real -1.38
+   tramos -99.0:55.1%(185) -3.0:55.1%(714) -2.0:56.5%(2197) -1.1:53.5%(3418) -0.5:52.0%(4452) 0.0:50.1%(5702) 0.5:48.7%(6375) 1.0:48.0%(9788) 2.0:46.1%(5266)
+reparto del efecto: 1.ª parte − 0.471·línea: regla -0.41 puntos frente a resto +0.01; 2.ª -0.97 frente a +0.87
+nº de árbitros en las apuestas {3: 3049, 2: 36}
++0: 56.0% (resto 49.8%) +2: 61.1% (resto 54.7%) +4: 65.3% (resto 59.6%) +6: 69.0% (resto 64.1%) 

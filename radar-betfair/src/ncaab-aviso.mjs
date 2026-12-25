@@ -14,7 +14,7 @@ import { cargarSalud } from './vigilante.mjs';
 
 export const EST = 'NCAAB_ARBITROS', CADUCA_MIN = 5;
 /** De más segura a menos. Aciertos del examen 2018-26; la cuota mínima deja al menos un 2,5 % de ganancia en las tres. */
-export const ESCALERA = [{ puntos: 4, cuotaMin: 1.57, acierto: 65 }, { puntos: 2, cuotaMin: 1.68, acierto: 61 }, { puntos: 0, cuotaMin: 1.83, acierto: 56 }];
+export const ESCALERA = [{ puntos: 4, cuotaMin: 1.57, acierto: 65 }, { puntos: 2, cuotaMin: 1.7, acierto: 60 }, { puntos: 0, cuotaMin: 1.87, acierto: 55 }];   // 26/12: mínimas del auditor (2-3 % de ganancia contando el 80 % de la ventaja del examen)
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const medio = (x) => Math.round(x - 0.5) + 0.5;   // las líneas se redondean a ,5: sin empates posibles
 /** Escalera de Kalshi en ese momento: [{linea, p}] con p = precio medio del Menos. */

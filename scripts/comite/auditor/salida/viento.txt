@@ -1,0 +1,38 @@
+partidos al aire libre 4077 | viento nflverse que falta por temporada {2018: 0.03, 2019: 0.04, 2020: 0.0, 2021: 0.06, 2022: 0.45, 2023: 0.19, 2024: 0.02, 2025: 0.02, 2026: 0.72}
+a) señal wind ≥10 al cierre, 1,87: 2006-15 n   720 acierta 53.2% ROI -0.5% z -0.15 | 2016-20 n   311 acierta 56.5% ROI +5.5% z +1.05 | 2021-26 n   297 acierta 59.0% ROI +10.3% z +1.93
+a) señal era ≥10 al cierre, 1,87: 2006-15 n   488 acierta 53.8% ROI +0.5% z +0.12 | 2016-20 n   292 acierta 55.3% ROI +3.4% z +0.63 | 2021-26 n   317 acierta 59.1% ROI +10.4% z +2.02
+   medido ≥10 o previsto si falta, 2021-26 n   352 acierta 60.1% ROI +12.2% z +2.50 | contraste <10 todas las épocas n  2599 acierta 48.1% ROI -9.9% z -5.42
+   total de nflverse menos otras casas (2019+): 0.97 Bet365; 0.08 mediana de casas; por temporada (mediana) {2019: 0.26, 2020: 0.04, 2021: 0.05, 2022: 0.0, 2023: -0.02, 2024: 0.1}
+   mismos partidos: nflverse n   315 acierta 61.9% ROI +15.5% z +3.04 | Bet365 n   315 acierta 56.6% ROI +5.8% z +1.12 | Bet365 cuota real n   315 acierta 56.6% ROI +8.3% z +1.57 | mediana n   315 acierta 61.9% ROI +15.5% z +3.04 | peor n   315 acierta 55.3% ROI +3.3% z +0.64
+   en todos los partidos nflverse − mediana casas 0.056 · |dif|>1.5 0.01
+
+b) señal que se tenía (previous-runs), partidos 525 {2023: 5, 2024: 182, 2025: 187, 2026: 151}
+  −2 días ≥10                            cierre n   179 acierta 55.6% ROI +4.0% z +0.57 | apertura n   176 acierta 60.8% ROI +13.7% z +1.98 | a mitad de camino n   176 acierta 59.2% ROI +10.6% z +1.53 | mov -1.48 | puntos−cierre -0.76 | por temp {2023: '+44', 2024: '-12', 2025: '+7', 2026: '+20'}
+  −1 día ≥10                             cierre n   158 acierta 55.4% ROI +3.6% z +0.49 | apertura n   155 acierta 60.0% ROI +12.2% z +1.65 | a mitad de camino n   155 acierta 57.5% ROI +7.5% z +1.01 | mov -1.41 | puntos−cierre -0.79 | por temp {2023: '-4', 2024: '-18', 2025: '+9', 2026: '+26'}
+  día 0 ≥10                              cierre n   129 acierta 56.7% ROI +5.9% z +0.73 | apertura n   124 acierta 63.7% ROI +19.1% z +2.36 | a mitad de camino n   124 acierta 59.5% ROI +11.0% z +1.35 | mov -1.69 | puntos−cierre -1.84 | por temp {2023: '+0', 2024: '-18', 2025: '+22', 2026: '+11'}
+  primer aviso (−2, −1 ó 0 llega a 10)   cierre n   232 acierta 52.2% ROI -2.4% z -0.39 | apertura n   227 acierta 57.3% ROI +7.1% z +1.15 | a mitad de camino n   227 acierta 54.5% ROI +1.8% z +0.30 | mov -1.44 | puntos−cierre -0.29 | por temp {2023: '-4', 2024: '-19', 2025: '+3', 2026: '+12'}
+  −2 y −1 las dos ≥10                    cierre n   117 acierta 61.2% ROI +14.3% z +1.70 | apertura n   114 acierta 65.8% ROI +23.0% z +2.76 | a mitad de camino n   114 acierta 64.3% ROI +19.9% z +2.38 | mov -1.51 | puntos−cierre -1.68 | por temp {2023: '+44', 2024: '-9', 2025: '+22', 2026: '+32'}
+  llega a 10 solo en una                 cierre n   115 acierta 43.0% ROI -19.5% z -2.25 | apertura n   113 acierta 48.7% ROI -9.0% z -1.02 | a mitad de camino n   113 acierta 44.6% ROI -16.4% z -1.87 | mov -1.37 | puntos−cierre +1.12 | por temp {2023: '-100', 2024: '-28', 2025: '-16', 2026: '-10'}
+  −2 ≥12                                 cierre n    98 acierta 54.6% ROI +2.2% z +0.23 | apertura n    97 acierta 63.9% ROI +19.5% z +2.13 | a mitad de camino n    97 acierta 60.0% ROI +11.9% z +1.29 | mov -1.86 | puntos−cierre -1.93 | por temp {2023: '+0', 2024: '-20', 2025: '+12', 2026: '+18'}
+  −2 ≥8                                  cierre n   258 acierta 52.9% ROI -1.0% z -0.17 | apertura n   252 acierta 57.1% ROI +6.9% z +1.17 | a mitad de camino n   252 acierta 55.0% ROI +2.9% z +0.49 | mov -1.28 | puntos−cierre -0.43 | por temp {2023: '+44', 2024: '-15', 2025: '+1', 2026: '+14'}
+  ninguna ≥10                            cierre n   293 acierta 42.1% ROI -21.2% z -3.92 | apertura n   287 acierta 44.9% ROI -15.9% z -2.90 | a mitad de camino n   287 acierta 44.5% ROI -16.5% z -3.02 | mov -0.54 | puntos−cierre +2.23 | por temp {2023: '-6', 2024: '-13', 2025: '-25', 2026: '-26'}
+
+c) efecto por viento real (ERA5) 2006-23
+ t  (-1.0, 5.0]  (5.0, 7.5]  (7.5, 10.0]  (10.0, 12.5]  (12.5, 15.0]  (15.0, 99.0]
+z        1.088       1.523       -0.078        -1.123        -1.589        -0.993
+w        0.492       0.460        0.540         0.566         0.592         0.529
+n     1000.000     862.000      741.000       463.000       265.000       225.000
+  −2 días ≥10: viento real medio 10.8, ≥10 de verdad 56% → acierto esperado 53.7% y -0.38 puntos
+  primer aviso: viento real medio 10.3, ≥10 de verdad 50% → acierto esperado 53.4% y -0.25 puntos
+  dos avisos: viento real medio 12.4, ≥10 de verdad 74% → acierto esperado 55.3% y -0.85 puntos
+
+d) escalera, precio justo = curva de todos los partidos sin viento (centrada en 50 %)
+  +0  justa 2.00 casa(5%) 1.90 | viento medido 2006-26 acierta 55.7% n  1383 acierta 55.7% ROI +6.0% z +2.37 | 2021-26 n   352 acierta 60.1% ROI +14.2% z +2.87 | aviso real 2024-26 acierta 52.2% n   232 acierta 52.2% ROI -0.6% z -0.10 | equilibrio 1.80
+  +1  justa 1.89 casa(5%) 1.80 | viento medido 2006-26 acierta 58.8% n  1383 acierta 58.8% ROI +5.5% z +2.35 | 2021-26 n   352 acierta 63.1% ROI +13.4% z +2.90 | aviso real 2024-26 acierta 54.8% n   232 acierta 54.8% ROI -1.5% z -0.26 | equilibrio 1.70
+  +2  justa 1.78 casa(5%) 1.69 | viento medido 2006-26 acierta 61.4% n  1383 acierta 61.4% ROI +4.0% z +1.82 | 2021-26 n   352 acierta 65.4% ROI +10.7% z +2.50 | aviso real 2024-26 acierta 59.1% n   232 acierta 59.1% ROI +0.2% z +0.04 | equilibrio 1.63
+  +3  justa 1.69 casa(5%) 1.61 | viento medido 2006-26 acierta 64.7% n  1383 acierta 64.7% ROI +3.8% z +1.87 | 2021-26 n   352 acierta 68.9% ROI +10.5% z +2.65 | aviso real 2024-26 acierta 63.6% n   232 acierta 63.6% ROI +2.2% z +0.43 | equilibrio 1.55
+  +4  justa 1.60 casa(5%) 1.53 | viento medido 2006-26 acierta 68.0% n  1383 acierta 68.0% ROI +3.7% z +1.93 | 2021-26 n   352 acierta 71.7% ROI +9.3% z +2.55 | aviso real 2024-26 acierta 67.2% n   232 acierta 67.2% ROI +2.5% z +0.54 | equilibrio 1.47
+  +5  justa 1.53 casa(5%) 1.46 | viento medido 2006-26 acierta 70.2% n  1383 acierta 70.2% ROI +2.3% z +1.27 | 2021-26 n   352 acierta 72.4% ROI +5.4% z +1.56 | aviso real 2024-26 acierta 67.7% n   232 acierta 67.7% ROI -1.4% z -0.31 | equilibrio 1.42
+  +6  justa 1.47 casa(5%) 1.40 | viento medido 2006-26 acierta 72.5% n  1383 acierta 72.5% ROI +1.4% z +0.82 | 2021-26 n   352 acierta 74.3% ROI +3.8% z +1.18 | aviso real 2024-26 acierta 71.5% n   232 acierta 71.5% ROI -0.0% z -0.01 | equilibrio 1.38
+  +7  justa 1.42 casa(5%) 1.35 | viento medido 2006-26 acierta 74.7% n  1383 acierta 74.7% ROI +0.7% z +0.45 | 2021-26 n   352 acierta 77.1% ROI +3.9% z +1.28 | aviso real 2024-26 acierta 74.0% n   232 acierta 74.0% ROI -0.2% z -0.06 | equilibrio 1.34
+  +10 justa 1.29 casa(5%) 1.23 | viento medido 2006-26 acierta 80.3% n  1383 acierta 80.3% ROI -1.0% z -0.75 | 2021-26 n   352 acierta 84.1% ROI +3.7% z +1.52 | aviso real 2024-26 acierta 80.4% n   232 acierta 80.4% ROI -0.8% z -0.26 | equilibrio 1.25

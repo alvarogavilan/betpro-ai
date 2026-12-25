@@ -12,8 +12,8 @@ import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
 export const EST = 'NCAAB_PISTA';
-/** Aciertos de las 891 apuestas del estudio; la cuota mínima deja al menos un 5 % de ganancia en las tres. */
-export const ESCALERA = [{ puntos: 4, cuotaMin: 1.55, acierto: 68 }, { puntos: 2, cuotaMin: 1.68, acierto: 63 }, { puntos: 0, cuotaMin: 1.8, acierto: 59 }];
+/** Peldaños: primero el más seguro. */
+export const ESCALERA = [{ puntos: 4, cuotaMin: 1.6, acierto: 64 }, { puntos: 2, cuotaMin: 1.72, acierto: 59 }, { puntos: 0, cuotaMin: 1.87, acierto: 55 }];   // 26/12: acierto PRUDENTE del auditor (el histórico es 68/63/59) y mínimas para ganar ~2 % con él
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nombre = (e) => e?.nom || '¿?';
 const cuando = (t) => { const s = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t)); return s[0].toUpperCase() + s.slice(1); };
