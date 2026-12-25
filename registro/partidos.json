@@ -3389,5 +3389,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873145":{
+"id":"NFL:401873145",
+"liga":"NFL",
+"ko":1798320600.0,
+"home":"IND",
+"away":"CIN",
+"hn":[
+"Indianapolis",
+"Indianapolis Colts",
+"Colts",
+"Colts"
+],
+"an":[
+"Cincinnati",
+"Cincinnati Bengals",
+"Bengals",
+"Bengals"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Indianapolis",
+"estado":"IN",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
