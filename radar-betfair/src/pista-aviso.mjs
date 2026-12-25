@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Aviso a Telegram de «NCAAB: pista neutral donde siempre se anota menos de lo que dice la línea → MENOS puntos», ANTES del partido.
-// Regla aprobada el 26/12/2026 (scripts/comite/ncaab_memoria: 891 apuestas 2007-26, 59,2 %, +12,6 %, z 4,0). Mientras esté en PAUSA_MANUAL (plan.mjs)
-// solo se apunta en papel. Lo llama papel_ncaab_arbitros.py. Uso: node src/pista-aviso.mjs <dir datos> <libro> [--prueba]
+// Regla aprobada el 26/12/2026 (scripts/comite/ncaab_memoria: 891 apuestas 2007-26, 59,2 %, +12,6 %, z 4,0). Activada por el usuario el 26/12/2026.
+// Lo llama papel_ncaab_arbitros.py. Uso: node src/pista-aviso.mjs <dir datos> <libro> [--prueba]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
