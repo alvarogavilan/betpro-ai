@@ -102,7 +102,7 @@ const ID_GIT = ['-c', 'user.name=registro-picks[bot]', '-c', 'user.email=4189828
 /** Competición del pick para el desglose de la app (código de liga, torneo o juego). */
 export function ligaDe(r) {
   const x = r.resolver || {};
-  return x.liga || x.torneo || x.juego || (r.tipo === 'nba' ? 'NBA' : r.tipo === 'nfl' ? 'NFL' : r.tipo === 'ncaab' ? 'NCAAB' : '') || '';
+  return x.liga || x.torneo || x.juego || (r.tipo === 'nba' ? 'NBA' : r.tipo === 'nfl' ? 'NFL' : r.tipo === 'ncaab' || r.tipo === 'pista' ? 'NCAAB' : '') || '';
 }
 /** Copia compacta del libro para la app (app/libro.json): un objeto por pick, sin los retirados. */
 export function libroApp(recs) {
