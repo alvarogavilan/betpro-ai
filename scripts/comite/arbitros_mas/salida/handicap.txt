@@ -1,0 +1,5 @@
+media margen+hándicap (≈0) 0.03 66379
+VC 0.05 n 1416 acierta 48.7% ROI -6.8% z -2.72
+VC 0.1 n 2830 acierta 50.7% ROI -3.2% z -1.77
+{'x1': np.float64(-0.06), 'x2': np.float64(-0.13), 'dft': np.float64(-0.02), 'dfo': np.float64(-0.1), 'sp': np.float64(-0.11)}
+EXAMEN 0.1 n 3871 acierta 48.4% ROI -7.5% z -4.89 | 18-21 n 967 acierta 49.1% ROI -6.2% z -2.05 | 21-26 n 2904 acierta 48.2% ROI -7.9% z -4.46

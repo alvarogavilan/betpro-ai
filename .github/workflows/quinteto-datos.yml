@@ -1,0 +1,23 @@
+# Quintetos, minutos y puntos por jugador del baloncesto universitario (ESPN): scripts/comite/quinteto/PROTOCOLO.md
+name: quinteto-datos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        include: [{l: ncaab, y: 2010}, {l: ncaab, y: 2011}, {l: ncaab, y: 2012}, {l: ncaab, y: 2013}, {l: ncaab, y: 2014}, {l: ncaab, y: 2015}, {l: ncaab, y: 2016}, {l: ncaab, y: 2017}, {l: ncaab, y: 2018}, {l: ncaab, y: 2019}, {l: ncaab, y: 2020}, {l: ncaab, y: 2021}, {l: ncaab, y: 2022}, {l: ncaab, y: 2023}, {l: ncaab, y: 2024}, {l: ncaab, y: 2025}, {l: ncaab, y: 2026}, {l: ncaaw, y: 2018}, {l: ncaaw, y: 2019}, {l: ncaaw, y: 2020}, {l: ncaaw, y: 2021}, {l: ncaaw, y: 2022}, {l: ncaaw, y: 2023}, {l: ncaaw, y: 2024}, {l: ncaaw, y: 2025}, {l: ncaaw, y: 2026}]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      F: quinteto__${{ matrix.l }}_${{ matrix.y }}.jsonl.gz
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/quinteto }
+      - run: python3 -I scripts/comite/quinteto/descarga.py ${{ matrix.l }} ${{ matrix.y }} $F
+      - run: gh release upload biblioteca-datos $F -R "${{ github.repository }}" --clobber
