@@ -8,6 +8,8 @@ test('NBA en pausa manual: papel, importe 0', () => {
   assert.ok(pausaManual('NBA2_K2'));
   assert.equal(enPausa('NBA2_K2'), true);
   assert.equal(factorSalud('NBA2_K2'), 0);
+  assert.equal(enPausa('GRATIS_EMPATE'), true);   // 25/12: nada en prueba en Telegram
+  assert.equal(enPausa('NFL_VIENTO'), false);
   assert.equal(enPausa('P1T_2GOLES'), false);
   const s = saludEspecialistas([]);
   assert.equal(s.NBA2_K2.decision, 'pausar');

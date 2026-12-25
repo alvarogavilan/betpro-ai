@@ -15,11 +15,15 @@ import { stakeValor, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { avisarDobles } from './dobles-viento.mjs';
 
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 50 };   // 23/12: de 30 a 50 h; la previsión de −2 días rinde igual que la de −1 (+4,7 % n 175 frente a +4,4 % n 154) y la línea aún no ha bajado
-// Opción segura (23/12/2026, 1.328 partidos 2006-26 con viento ≥10): «Menos» con 3 puntos más acierta el 64,4 % (55,3 % la normal) y deja
-// el 58 % de los días en verde (49 %), con algo menos de ganancia. Umbral de rentabilidad 1,55; se pide 1,60. Más puntos (+7, +10) ya no ganan.
-export const SEGURA = { puntos: 3, cuotaMin: 1.60 };
-// Más seguras todavía (25/12/2026, scripts/comite/pocos_fallos/lineas_viento.py): aciertan más, pero la casa suele pagar justo el mínimo o menos.
-export const MAS_SEGURAS = [{ puntos: 5, cuotaMin: 1.48, de10: 7 }, { puntos: 10, cuotaMin: 1.28, de10: 8 }];
+// ESCALERA (25/12/2026, scripts/comite/pocos_fallos/): se apuesta la PRIMERA que pague su mínimo, de más segura a menos.
+// 890 partidos 2009-26 a la cuota mínima: +5 puntos 71 % de aciertos y +5,6 % (z 2,49, positiva en las 3 épocas, peor bache 15 importes);
+// +3 puntos 65 % y +4,1 %; línea normal 56 % y +4,6 % (bache 26). Mismo dinero, muchos menos fallos. `acierto` = el más bajo de los dos estudios.
+// Precio real en Smarkets (dic 2026): mediana 1,48 con +5 (n 20) y 1,60 con +3 (n 31).
+export const ESCALERA = [{ puntos: 5, cuotaMin: 1.48, acierto: 70 }, { puntos: 3, cuotaMin: 1.60, acierto: 64 }, { puntos: 0, cuotaMin: 1.87, acierto: 55 }];
+/** Peldaño que se recomienda: el primero cuyo precio real en Smarkets llega al mínimo (o del que no hay precio). */
+export function elegir(p) {
+  return ESCALERA.find((e) => { const x = (p.smarkets || []).find((y) => y.linea === p.total + e.puntos); return !x || x.cuota >= e.cuotaMin; }) || ESCALERA[ESCALERA.length - 1];
+}
 // Estadios al aire libre (abreviatura de ESPN del equipo local → lat, lon). Cubiertos y de techo móvil: fuera.
 export const ESTADIOS = {
   BUF: [42.774, -78.787], MIA: [25.958, -80.239], NE: [42.091, -71.264], NYJ: [40.814, -74.074], NYG: [40.814, -74.074],
@@ -60,7 +64,7 @@ export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.
     let ev = null, pm = 0;
     for (const e of evs) { const [a, b] = String(e.name || '').split(/\s+at\s+/i); if (!b) continue; const x = Math.min(parecido(p.visitante, a), parecido(p.local, b)); if (x > pm) { pm = x; ev = e; } }
     if (!ev || pm < 0.5) return [];
-    const lineas = [p.total, p.total + 0.5, p.total + 1];
+    const lineas = [p.total, p.total + 0.5, p.total + 1, p.total + 3, p.total + 5];
     const ms = ((await g(`/events/${ev.id}/markets/`)).markets || []).filter((m) => m.market_type?.name === 'OVER_UNDER' && lineas.includes(Number(m.market_type.param)));
     if (!ms.length) return [];
     const out = [];
@@ -88,8 +92,10 @@ export function cuando(inicio, ahora = Date.now()) {
   const falta = dd <= 0 ? `HOY, dentro de ${h} h` : dd === 1 ? `MAÑANA (faltan ${h} h)` : dd === 2 ? `PASADO MAÑANA (faltan ${h} h)` : `dentro de ${dd} días`;
   return { fecha, hora, falta };
 }
+const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ',');
 export function textoPick(p, num = null, ahora = Date.now()) {
-  const c = cuando(p.inicio, ahora), linea = String(p.total).replace('.', ',');
+  const c = cuando(p.inicio, ahora), m = elegir(p), i = ESCALERA.indexOf(m), resto = ESCALERA.slice(i + 1);
+  const peldano = (e) => `<b>Menos de ${coma(p.total + e.puntos)}</b> a cuota ≥ <b>${coma(e.cuotaMin, 2)}</b> en Bet365 (Betfair ≥ ${minBetfair(e.cuotaMin)}) · acierta ${e.acierto} de cada 100`;
   return `🚨🌬️🚨 <b>APUESTA CON DINERO · VIENTO NFL</b> 🚨🌬️🚨\n` +
     `━━━━━━━━━━━━━━━━\n` +
     `📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n` +
@@ -97,18 +103,17 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n` +
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
-    `🎯 <b>MENOS de ${linea} puntos</b> · importe <b>${eur(p.importe)}</b>${horquilla() ? ` (confianza ${confianza('NFL_VIENTO')})` : ''}\n` +
+    `🎯 <b>MENOS de ${coma(p.total + m.puntos)} puntos</b> · importe <b>${eur(p.importe)}</b>${horquilla() ? ` (confianza ${confianza('NFL_VIENTO')})` : ''}\n` +
+    `🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
-    `<b>DÓNDE APOSTAR</b> (busca la línea igual o más alta):\n` +
-    `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
-    `🟢 <b>Bet365</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>.\n` +
+    `<b>DÓNDE APOSTAR</b> (la que pague más de las dos):\n` +
+    `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${minBetfair(m.cuotaMin)}</b> (ya cuenta su comisión del 5 %).\n` +
+    `🟢 <b>Bet365</b> → Fútbol americano → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'} → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${coma(m.cuotaMin, 2)}</b>.\n` +
     lineaSmarkets(p.smarkets) + '\n' +
-    `🛡️ <b>¿Prefieres acertar más?</b> En vez de la normal: <b>Menos de ${String(p.total + SEGURA.puntos).replace('.', ',')}</b> (Bet365 → Totales alternativos) a cuota ≥ <b>${SEGURA.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(SEGURA.cuotaMin)}), mismo importe. Acierta unas 64 de cada 100, frente a 55 la normal, pero gana algo menos.\n` +
-    MAS_SEGURAS.map((m) => `🛡️ Aún más segura: <b>Menos de ${String(p.total + m.puntos).replace('.', ',')}</b> a cuota ≥ <b>${m.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(m.cuotaMin)}). Acierta ${m.de10} de cada 10.\n`).join('') +
-    `Si pagan menos del mínimo, no compensa. <b>Elige solo una, no las sumes.</b>\n\n` +
+    (resto.length ? `<b>¿No llega al mínimo?</b> Prueba, en este orden:\n${resto.map((e, k) => `${k + 2}ª ${peldano(e)}`).join('\n')}\n` : '') +
+    `👉 <b>Elige solo una, no las sumes.</b> Si ninguna llega a su mínimo, déjala pasar.\n\n` +
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
-    `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
-    `🔎 En 1.328 partidos con viento desde 2006 acertó el 55 %. Ganancia esperada: unos 4 € por cada 100 €.`;
+    `🔎 En 890 partidos con viento desde 2009 la ganancia fue de unos 4 € por cada 100 €, con cualquiera de las tres a su cuota mínima.`;
 }
 export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   const evs = []; for (const d of [ahora, ahora + 86400e3, ahora + 2 * 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
@@ -121,9 +126,10 @@ export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   }
   return out;
 }
-export const deNfl = (p, ahora = new Date()) => ({ id: `nfl-${p.id}-menos`, tipo: 'nfl', enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`,
-  seleccion: `Menos de ${String(p.total).replace('.', ',')} puntos (viento ${Math.round(p.viento)} mph)`, cuota: p.cuotaMin, importe: p.importe, estado: 'pendiente',
-  resolver: { evento: p.id, linea: p.total, lado: 'UNDER' } });
+export const deNfl = (p, ahora = new Date()) => { const m = elegir(p), linea = p.total + m.puntos;
+  return { id: `nfl-${p.id}-menos`, tipo: 'nfl', enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`,
+    seleccion: `Menos de ${coma(linea)} puntos (viento ${Math.round(p.viento)} mph)`, cuota: m.cuotaMin, importe: p.importe, estado: 'pendiente',
+    resolver: { evento: p.id, linea, lado: 'UNDER', otras: ESCALERA.filter((e) => e !== m).map((e) => p.total + e.puntos) } }; };
 
 async function main() {
   if (process.env.REGISTRO) (await import('./vigilante.mjs')).cargarSalud(process.env.REGISTRO);

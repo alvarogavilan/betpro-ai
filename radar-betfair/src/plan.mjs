@@ -58,6 +58,8 @@ export const SALUD = {};
 export const PAUSA_MANUAL = { NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
   // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar
   TENIS_ATP: 'pausa manual: el Elo pierde con datos de 2025-26 (−1 a −15 %); solo en papel hasta repetir el examen',
+  // 25/12/2026: el usuario no quiere nada en prueba en Telegram; el empate no tiene ventaja demostrada (la encogida es +0,2 %)
+  GRATIS_EMPATE: 'pausa manual: en prueba, sin ventaja demostrada; solo en papel',
   ESPORTS: 'pausa manual: no supera el margen (872 variantes, 0 aprobadas; scripts/comite/mesa_esports); solo en papel' };
 export const pausaManual = (e, env = process.env) => (env.QUITAR_PAUSA_MANUAL === '1' ? null : PAUSA_MANUAL[e] || null);
 export function fijarSalud(s = {}) { for (const k of Object.keys(SALUD)) delete SALUD[k]; Object.assign(SALUD, s); }

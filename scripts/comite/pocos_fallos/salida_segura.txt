@@ -1,0 +1,9 @@
+normal 1,87  n 890 acierta 56.0% rinde +4.6% z +1.48 | días verdes 52% meses 56% temporadas 11/18 | peor bache 26.0 importes, racha de fallos 7 | por fase -0.5% / +3.4% / +11.6%
+normal 1,92  n 890 acierta 56.0% rinde +7.4% z +2.32 | días verdes 52% meses 58% temporadas 11/18 | peor bache 23.3 importes, racha de fallos 7 | por fase +2.1% / +6.2% / +14.6%
++3 a 1,55    n 890 acierta 65.1% rinde +0.9% z +0.36 | días verdes 61% meses 53% temporadas 9/18 | peor bache 26.3 importes, racha de fallos 5 | por fase -3.1% / -1.7% / +8.1%
++3 a 1,60    n 890 acierta 65.1% rinde +4.1% z +1.61 | días verdes 61% meses 61% temporadas 11/18 | peor bache 21.2 importes, racha de fallos 5 | por fase +0.0% / +1.4% / +11.6%
++3 a 1,65    n 890 acierta 65.1% rinde +7.3% z +2.79 | días verdes 61% meses 61% temporadas 14/18 | peor bache 18.0 importes, racha de fallos 5 | por fase +3.1% / +4.5% / +15.0%
++5 a 1,48    n 890 acierta 71.4% rinde +5.6% z +2.49 | días verdes 60% meses 62% temporadas 14/18 | peor bache 15.1 importes, racha de fallos 5 | por fase +2.7% / +5.1% / +9.2%
+dobles normal 1,87: 1109 parejas, acierta 32.1%, rinde +10.8%
+dobles +3 a 1,60: 1109 parejas, acierta 43.4%, rinde +8.4%
+dobles +5 a 1,48: 1109 parejas, acierta 50.4%, rinde +9.3%

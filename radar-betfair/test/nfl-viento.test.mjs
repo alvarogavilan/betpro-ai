@@ -38,15 +38,25 @@ test('viento NFL: precio del Menos en Smarkets para la línea del aviso y las m�
   assert.match(lineaSmarkets(sm), /Menos de 39,5 a <b>1,94/);
   const { minBetfair, textoPick } = await import('../src/nfl-viento.mjs'); assert.equal(minBetfair(1.87), '1,92');
   const t = textoPick({ total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 2, smarkets: sm }, 1, Date.parse('2026-12-26T18:00:00Z'));
-  assert.match(t, /🟡 <b>Betfair Exchange<\/b>.*≥ 1,92/); assert.match(t, /🟢 <b>Bet365<\/b>/); assert.match(t, /🟣 <b>Smarkets ahora/); assert.match(t, /MAÑANA/);
+  assert.match(t, /🟡 <b>Betfair Exchange<\/b>.*Menos de 44,5<\/b> a cuota ≥ <b>1,51/); assert.match(t, /3ª <b>Menos de 39,5<\/b>.*1,87.*1,92/); assert.match(t, /🟢 <b>Bet365<\/b>/); assert.match(t, /🟣 <b>Smarkets ahora/); assert.match(t, /MAÑANA/);
   assert.deepEqual(await smarketsMenos({ visitante: 'A', local: 'B', total: 40, inicio: '2026-12-27T18:00:00Z' }, async () => { throw new Error('red'); }), []);
 });
 
-test('viento NFL: avisa hasta 50 h antes y ofrece la opción segura con 3 puntos más', async () => {
-  const { textoPick, SEGURA, REGLA } = await import('../src/nfl-viento.mjs');
+test('viento NFL: avisa hasta 50 h antes y recomienda la línea más segura que pague su mínimo', async () => {
+  const { textoPick, elegir, deNfl, ESCALERA, REGLA } = await import('../src/nfl-viento.mjs');
   const t0 = Date.parse('2026-12-25T17:00:00Z'), e = (h) => [ev('9', 'BUF', new Date(t0 + h * 3600e3).toISOString())];
   assert.equal(REGLA.horas, 50); assert.equal(candidatos(e(49), t0).length, 1); assert.equal(candidatos(e(51), t0).length, 0);
-  const t = textoPick({ total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 100 }, 1, t0);
-  assert.equal(SEGURA.puntos, 3); assert.match(t, /Menos de 42,5<\/b>.*≥ <b>1,60/); assert.match(t, /Elige solo una/);
-  assert.match(t, /Menos de 44,5<\/b> a cuota ≥ <b>1,48/); assert.match(t, /Menos de 49,5<\/b> a cuota ≥ <b>1,28/); assert.ok(t.length < 4096);
+  const p = { id: '9', total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 100 }, t = textoPick(p, 1, t0);
+  assert.deepEqual(ESCALERA.map((x) => [x.puntos, x.cuotaMin]), [[5, 1.48], [3, 1.6], [0, 1.87]]);
+  assert.match(t, /🎯 <b>MENOS de 44,5 puntos/); assert.match(t, /2ª <b>Menos de 42,5<\/b> a cuota ≥ <b>1,60/); assert.match(t, /Elige solo una/); assert.ok(t.length < 4096); assert.doesNotMatch(t, /prueba<|en prueba/);
+  const con = (a, b) => ({ ...p, smarkets: [{ linea: 44.5, cuota: a, neta: a }, { linea: 42.5, cuota: b, neta: b }] });
+  assert.equal(elegir(con(1.5, 1.6)).puntos, 5); assert.equal(elegir(con(1.45, 1.62)).puntos, 3); assert.equal(elegir(con(1.45, 1.55)).puntos, 0);
+  assert.match(textoPick(con(1.45, 1.55), 1, t0), /MENOS de 39,5/);
+  const r = deNfl(p); assert.equal(r.resolver.linea, 44.5); assert.equal(r.cuota, 1.48); assert.deepEqual(r.resolver.otras, [42.5, 39.5]);
+});
+
+test('viento NFL: el resultado dice también cómo acabaron las otras líneas', async () => {
+  const { textoResultado } = await import('../src/liquidador.mjs');
+  const r = { tipo: 'nfl', estado: 'ganada', partido: 'A @ B', seleccion: 'Menos de 44,5 puntos', marcador: '21-20', detalle: '41 puntos (línea 44.5)', importe: 100, cuota: 1.48, otras: [{ linea: 42.5, estado: 'ganada' }, { linea: 39.5, estado: 'perdida' }] };
+  assert.match(textoResultado(r), /Menos de 42,5 ✅ · Menos de 39,5 ❌/);
 });
