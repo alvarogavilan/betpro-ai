@@ -7,12 +7,16 @@
  "seleccion": "Menos de 36,5 puntos (viento 14 mph)",
  "cuota": 1.87,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "evento": "401873140",
   "linea": 36.5,
   "lado": "UNDER"
  },
  "num": 1,
- "msg": 416
+ "msg": 416,
+ "marcador": "13-17",
+ "detalle": "30 puntos (línea 36.5)",
+ "liquidado": "2026-12-25T04:23:47.875Z",
+ "avisado": "2026-12-25T04:23:47.875Z"
 }

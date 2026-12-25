@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-24 22:49 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 04:23 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 24 | 9 | 15 | 2450 € | −746,00 € | -30,4 % |
+| **Total** | 25 | 10 | 15 | 2550 € | −659,00 € | -25,8 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 10 | 6 | 4 | 950 € | +78,50 € | 8,3 % |
-| 2026-12 | 24 | 9 | 15 | 2450 € | −746,00 € | -30,4 % |
+| nfl | 11 | 7 | 4 | 1050 € | +165,50 € | 15,8 % |
+| 2026-12 | 25 | 10 | 15 | 2550 € | −659,00 € | -25,8 % |
 
 ## Picks
 
@@ -63,7 +63,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-23 | directo_lab | Vllaznia – Vora | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | RS Berkane – Widad Temara | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-23 | nfl | Green Bay Packers @ Chicago Bears | Menos de 48,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
-| 2026-12-23 | nfl | Houston Texans @ Philadelphia Eagles | Menos de 36,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-23 | nfl | Houston Texans @ Philadelphia Eagles | Menos de 36,5 puntos (viento 14 mph) | 1,87 | 100 € | ✅ 13-17 | +87,00 € |
 | 2026-12-23 | directo_lab | Ajman – Al-Wasl | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-23 | directo_lab | RS Berkane – Widad Temara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Aluminium Arak – Tractor FC | Menos de 1,5 goles del partido (iba 0-1, min 87) | 1,34 | 0 € | ✅ 0-1 | 0,00 € |
