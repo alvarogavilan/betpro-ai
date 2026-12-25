@@ -9304,7 +9304,7 @@
   "ciudad": null,
   "pais": "BHR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9379,5 +9379,29 @@
   "lon": 7.1489,
   "fuente": "wikipedia:Cagnes-sur-Mer",
   "cubierta": false
+ },
+ "Sport Zentrum NO St. Polten|Sankt Polten|AUT": {
+  "nombre": "Sport Zentrum NO St. Polten",
+  "ciudad": "Sankt Polten",
+  "pais": "AUT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.2181,
+  "lon": 15.648,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cayırova Belediyesi Spor Kompleksi|Kocaeli|TUR": {
+  "nombre": "Cayırova Belediyesi Spor Kompleksi",
+  "ciudad": "Kocaeli",
+  "pais": "TUR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.625,
+  "lon": 27.5114,
+  "fuente": "geocoding:Kocaeli",
+  "cubierta": true
  }
 }
