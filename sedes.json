@@ -6529,7 +6529,7 @@
   "ciudad": null,
   "pais": "TUN",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9044,7 +9044,7 @@
   "ciudad": null,
   "pais": "MMR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9061,5 +9061,125 @@
   "smarkets_mal": true,
   "discrepancia_km": 16326,
   "cubierta": false
+ },
+ "equipo|Proxy Work Club|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|El Seka Elhadeed|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Dayrout|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Delta United|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Emirates Club Stadium|World|ARE": {
+  "nombre": "Emirates Club Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 3000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Al Jazira Mohammed Bin Zayed Stadium|World|ARE": {
+  "nombre": "Al Jazira Mohammed Bin Zayed Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 42000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al-Arabi Umm Al Quwain|ARE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ARE",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Club Athletic Bizertin|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Arema|IDN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IDN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -8.1503,
+  "lon": 112.5739,
+  "fuente": "wiki-equipo:Kanjuruhan Stadium disaster",
+  "cubierta": false
+ },
+ "Sinam Erdem Spor Salonu|Istanbul|TUR": {
+  "nombre": "Sinam Erdem Spor Salonu",
+  "ciudad": "Istanbul",
+  "pais": "TUR",
+  "capacidad": 16500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9886,
+  "lon": 28.8539,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pechanga Arena|San Diego, CA|USA": {
+  "nombre": "Pechanga Arena",
+  "ciudad": "San Diego, CA",
+  "pais": "USA",
+  "capacidad": 14500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.7553,
+  "lon": -117.2123,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dignity Health Arena|Bakersfield, CA|USA": {
+  "nombre": "Dignity Health Arena",
+  "ciudad": "Bakersfield, CA",
+  "pais": "USA",
+  "capacidad": 10400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.3721,
+  "lon": -119.0137,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
