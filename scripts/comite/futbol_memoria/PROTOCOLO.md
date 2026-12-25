@@ -1,0 +1,19 @@
+# Memoria por categoría en fútbol (26/12/2026; escrito ANTES de mirar ningún resultado)
+Idea que ya ganó en baloncesto universitario: la costumbre de una categoría (pista, trío) frente a la línea se repite y la línea no la usa. Se prueba en fútbol.
+
+**Datos.** football-data.co.uk: 22 ligas europeas 2005-dic 2026 y 16 países extra 2012-dic 2026 (solo ganador). transfermarkt-datasets (tabla pública `games`, release): árbitro, estadio y entrenador de 14 primeras divisiones 2012-2026 (Inglaterra, España, Italia, Alemania, Francia, Países Bajos, Bélgica, Portugal, Turquía, Grecia, Escocia, Dinamarca, Rusia, …). Inglaterra 1.ª-5.ª y Escocia: árbitro de football-data.
+**Residuo** (resultado − línea): goles − λ (λ = Poisson que iguala el Más 2,5 sin margen); hándicap: margen + línea, recortado a ±3; ganador: 1(local) − p, 1(empate) − p. p sin margen por el método de potencia, con el cierre de Pinnacle; si falta, la media de cierre; si falta, la media previa.
+**Memoria** = suma(residuo con olvido)/(n con olvido + 20), SOLO días anteriores. Vida media: 2 años o sin olvido.
+
+**Categorías (causa visible, conocida antes del partido)**
+1 estadio (equipo en su casa) · 2 visitante (equipo fuera) · 3 pareja de equipos en esa casa · 4 pareja en cualquier campo · 5 árbitro · 6 árbitro por liga pequeña (fuera de las 5 grandes) · 7 árbitro × equipo local · 8 entrenador local (toda su carrera) · 9 entrenador visitante · 10 entrenador local recién llegado (≤ 10 partidos en el club, memoria de sus clubes anteriores) · 11 lo mismo visitante · 12 suma de los dos entrenadores · 13 estadio por nombre (incluye compartidos) · 14 estadio compartido por dos equipos · 15 equipo × mes en su casa · 16 equipo × entre semana en su casa · 17 liga × hora · 18 liga × día de la semana · 19 liga × mes · 20 liga × tramo de jornada (1-5, 6-10, …, últimas 5) · 21 liga × primer partido tras parón de ≥ 12 días · 22 liga × recién ascendido en casa / fuera · 23 liga × distancia del viaje (<50 km derbi, 50-300, 300-1000, >1000) · 24 visitante × viaje largo (>800 km) · 25 liga con memoria corta (vida media 60 y 180 días: puerta cerrada, balón o reglas nuevas) · 26 suma estadio + visitante.
+Altitud y césped quedan dentro de «estadio» y de «visitante × viaje» (ya se probaron como factor fijo y no aprobaron). Dimensiones del campo: van dentro de «estadio».
+
+**Apuestas.** Más/Menos 2,5, hándicap local/visitante, local, empate, visitante. Se apuesta si la memoria está en el 10 % o el 3 % más extremo de la fase ANTERIOR (umbral en valor, nunca de la propia fase). Con menos de 8 partidos efectivos en la categoría no se apuesta.
+**Precio real.** Goles y hándicap: cierre de Bet365. Ganador: cierre de Bet365; si no existe, cierre de Pinnacle (dicho en el informe). Betfair con 2 % de comisión: cierre de Betfair Exchange (solo existe desde 2024-25: informativo dentro del ciego).
+**Fases.** Goles y hándicap: ENTRENO jul-2019 a jun-2022, ELEGIR jul-2022 a jun-2024, CIEGO jul-2024 a dic-2026 (umbral de ENTRENO = 2012-2019). Ganador: ENTRENO jul-2012 a jun-2018, ELEGIR jul-2018 a jun-2022, CIEGO jul-2022 a dic-2026 (umbral de ENTRENO: 2005-2012; si no hay, el propio ENTRENO).
+**Paso al ciego.** z > 1 y ROI > 0 en ENTRENO y en ELEGIR, n ≥ 60 en cada una. El ciego se abre una vez, sin retoques.
+**Aprueba.** ROI > 0 y z ≥ 2,4 en ciego, n ≥ 100, mayoría de temporadas en positivo; y luego umbrales vecinos (5, 15, 20 %), quitar las 3 mejores categorías, cuota un 3 % peor y 500 repartos al azar.
+**Diagnóstico** (sin dinero, no decide): correlación memoria → residuo en 2008-19 y en cada fase NO ciega.
+
+**Bloque 2, modelo conjunto (4 variantes por mercado).** Regresión con todas las memorias a la vez, ajustada solo con partidos anteriores a la fase, que predice el residuo; se apuesta si la probabilidad corregida × cuota − 1 > 0 % o > 3 %, a cierre de Bet365. Mismas fases y listón.
