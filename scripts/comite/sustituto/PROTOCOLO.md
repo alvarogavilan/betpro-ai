@@ -12,3 +12,13 @@ Si no llega por el margen de DraftKings, se publica la cuota mínima: 1,03 / pro
 ## Añadido el 25/12/2026, tras ver que la regla sola no aprueba a cuota DraftKings
 **Modelo + regla.** Por jugador: ritmo por 90 min (encogido hacia su posición), minutos que suele jugar, rival y campo, más lo que aporta el suplente. Se combina con la cuota en una regresión ajustada solo en ENTRENO.
 Se apuesta si probabilidad × cuota ≥ umbral (1,00 / 1,05 / 1,10 / 1,20); el umbral se elige en ELEGIR por mercado (z máximo, n ≥ 60) y CIEGO se mira una vez. Se prueba con la cuota de apertura y con la última, y con liquidación A y B.
+
+## Papel hacia delante, congelado el 25/12/2026 (papel.py, jugadores-proximos.yml)
+Motivo: fueras de juego por jugador, última cuota, umbral 1,05: ENTRENO +27,0 % (n 135), ELEGIR +73,9 % (n 66), CIEGO +75,8 % (n 32, z 1,13). NO aprueba (se exige z ≥ 1,65) y sale de probar muchos mercados. A cuotas de 6 a 16 sin Sustituto+ pierde (−22,4 %), y no está confirmado que ese mercado tenga Sustituto+.
+- **Principal:** fueras de juego, probabilidad × cuota ≥ 1,05, pesos.json fijo (hasta 30/09/2026), probable titular (3 de los 5 últimos).
+- **Vigilancia:** los otros mercados con el mismo umbral; ya fallaron a ciegas y solo se siguen.
+- Se liquida a cuota DraftKings, con y sin Sustituto+. Nula si no juega; si entra de suplente, cuentan solo sus números.
+- **Examen:** 01/04/2027, o antes con 150 cerradas de fueras de juego. Aprueba si rinde > 0 con z ≥ 1,65, también SIN Sustituto+ salvo que se confirme que lo tiene. Nada va a Telegram antes.
+
+## Bet365 frente a DraftKings (un partido, 25/12/2026)
+Aston Villa – Leeds, cuota Bet365 / DraftKings. Gol: Jackson 2,37 / 2,30, Wilson 4,00 / 4,70, McGinn 4,75 / 7,50. Asistencia: 6,50 / 8,00, 6,00 / 5,50, 5,00 / 5,50. Media geométrica 0,87: Bet365 paga igual o menos. Solo seis cuotas; faltas y remates sin comparar.

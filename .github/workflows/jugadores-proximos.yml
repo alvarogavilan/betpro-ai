@@ -1,10 +1,11 @@
-name: Jugadores · cuotas de los próximos partidos (ESPN)
-# scripts/comite/sustituto/proximos.py. Deja proximos.jsonl.gz en la rama jugadores-proximos-datos. Solo datos, sin avisos.
+name: Jugadores · papel diario (cuotas ESPN + modelo)
+# scripts/comite/sustituto/proximos.py. Deja proximos.jsonl.gz en la rama jugadores-proximos-datos. registro.jsonl es el papel. Sin avisos.
 on:
   workflow_dispatch:
   push:
     branches: [claude/jugadores-proximos]
-    paths: ['scripts/comite/sustituto/proximos.py', '.github/workflows/jugadores-proximos.yml']
+    paths: ['scripts/comite/sustituto/*.py', '.github/workflows/jugadores-proximos.yml']
+concurrency: { group: jugadores-papel, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
@@ -13,12 +14,24 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "scripts/comite/sustituto\nradar-betfair" }
-      - name: Descargar y guardar
+        with: { sparse-checkout: scripts/comite/sustituto }
+      - name: Cuotas, resultados y papel
         env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
         run: |
           U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          mkdir sal && python3 scripts/comite/sustituto/proximos.py sal/proximos.jsonl.gz 3 | tee sal/log.txt
-          (cd radar-betfair && node --input-type=module -e "import {vientoPrevisto as v, ESTADIOS as E} from './src/nfl-viento.mjs'; console.log('viento Chicago 25/12 18 UTC', await v(...E.CHI,'2026-12-25T18:00:00Z'), '21 UTC', await v(...E.CHI,'2026-12-25T21:00:00Z'))") | tee -a sal/log.txt || true
+          D=scripts/comite/sustituto; pip -q install numpy pandas scipy scikit-learn
+          git clone -q --depth 1 --branch sustituto-datos "$U" h
+          git clone -q --depth 1 --branch jugadores-proximos-datos "$U" sal; rm -rf sal/.git
+          python3 $D/proximos.py sal/proximos.jsonl.gz 3 > sal/log.txt; tail -1 sal/log.txt
+          python3 $D/actualiza.py sal/nuevos.jsonl.gz 2026-12-21 | tee -a sal/log.txt
+          python3 - <<'PY'
+          import gzip,json
+          V={}
+          for f in ('h/sustituto.jsonl.gz','sal/nuevos.jsonl.gz'):
+              for l in gzip.open(f,'rt'): V[json.loads(l)['ev']]=l
+          gzip.open('todo.jsonl.gz','wt').writelines(V.values())
+          PY
+          python3 -W ignore $D/papel.py dia todo.jsonl.gz sal/proximos.jsonl.gz sal/registro.jsonl | tee -a sal/log.txt
           cd sal && git init -q -b jugadores-proximos-datos && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com"
-          git add -A && git commit -qm "cuotas de jugadores de los próximos partidos" && git push -qf "$U" jugadores-proximos-datos
+          git add -A && git commit -qm "papel de jugadores" && git push -qf "$U" jugadores-proximos-datos
