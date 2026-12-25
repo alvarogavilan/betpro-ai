@@ -1,0 +1,49 @@
+name: Baloncesto en directo — precios por minuto de Kalshi (solo datos)
+# Descarga para scripts/comite/basket_vivo y lo sube a la release biblioteca-datos. No envía avisos ni toca nada más.
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: 'series de Kalshi separadas por espacios'
+        default: 'KXNCAAMBTOTAL'
+      trozos:
+        description: 'trabajos en paralelo'
+        default: '[0,1,2,3,4,5,6,7]'
+permissions:
+  contents: write
+concurrency:
+  group: basket-vivo-${{ inputs.series }}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        trozo: ${{ fromJSON(inputs.trozos) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      TROZO: ${{ matrix.trozo }}
+      TROZOS: ${{ inputs.trozos }}
+      SERIES: ${{ inputs.series }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/comite/basket_vivo
+            scripts/comite/nba_fondo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        run: |
+          mkdir -p d; read -r -a A <<< "$SERIES"
+          for s in "${A[@]}"; do [[ "$s" =~ ^KX[A-Z0-9]+$ ]] || exit 1; done
+          SALIDA="$GITHUB_WORKSPACE/d" python3 scripts/comite/basket_vivo/descarga_kalshi.py "${A[@]}"
+      - name: Subir a la release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la d; for f in d/*.gz; do for k in 1 2 3; do gh release upload biblioteca-datos "$f" -R ${{ github.repository }} --clobber && break; sleep 10; done; done
