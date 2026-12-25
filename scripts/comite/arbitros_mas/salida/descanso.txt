@@ -1,0 +1,9 @@
+partidos con línea al descanso 36870 media 2.ª − línea 0.73
+{2007: 1476, 2008: 114, 2010: 2546, 2011: 2859, 2012: 2073, 2013: 2873, 2014: 2437, 2015: 3472, 2016: 3499, 2017: 3557, 2018: 4407, 2019: 4283, 2020: 3274}
+{'r_fta_rec': np.float64(0.25), 'r_fou_rec': np.float64(0.3), 'r_fta_car': np.float64(0.2), 'r_fou_car': np.float64(-0.06), 'e_r_fta': np.float64(-0.11), 'e_r_fou': np.float64(0.08), 'l2': np.float64(-0.02), 'd1': np.float64(0.05), 'abs_sp': np.float64(-0.6)}
+Menos 0.05 umbral -0.92 | entreno VC n   719 acierta 52.8% ROI +0.7% z 0.20 | elegir n   881 acierta 53.5% ROI +2.2% z 0.68
+Menos 0.1 umbral -0.53 | entreno VC n  1438 acierta 52.9% ROI +0.9% z 0.36 | elegir n  1518 acierta 52.3% ROI -0.2% z -0.07
+  >>> EXAMEN Menos 0.05 n   492 acierta 50.4% ROI -3.7% z -0.87 2018:-1%(113) 2019:+8%(245) 2020:-27%(134)
+Más 0.05 umbral 2.05 | entreno VC n   719 acierta 57.5% ROI +9.7% z 2.76 | elegir n   452 acierta 56.0% ROI +6.7% z 1.52
+Más 0.1 umbral 1.76 | entreno VC n  1438 acierta 55.4% ROI +5.7% z 2.28 | elegir n   912 acierta 54.3% ROI +3.6% z 1.14
+  >>> EXAMEN Más 0.05 n   984 acierta 51.8% ROI -1.0% z -0.34 2018:+4%(258) 2019:+5%(406) 2020:-12%(320)

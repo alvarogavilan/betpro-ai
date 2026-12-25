@@ -3,7 +3,7 @@ import sys,os,glob,re
 a=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ncaab_arbitros'); __file__=a+'/afinado.py'; src=open(a+'/afinado.py').read().split('def fit(')[0]
 exec(compile(src,'af','exec'))
 import pickle
-PC='/tmp/claude-0/s/121186258727/scratchpad/sbr2h.pkl'
+PC=os.environ.get('CACHE_2H','sbr2h.pkl')
 def n(x):
     s=str(x).strip().lower().replace('½','.5')
     if s in('pk','p'): return 0.
