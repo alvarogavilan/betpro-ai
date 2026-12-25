@@ -1,0 +1,102 @@
+
+===== UNIV: por fase {0: 16259, 1: 10490, 2: 12491} · correlación con (2.ª parte − línea) en ENTRENO:
+  total   {'rit': 0.065, 'Ts3': -0.032, 'Ts2': -0.021, 'TsL': -0.011, 'Tsu': -0.039, 'Ttpa': 0.01, 'Tore': 0.018, 'Ttov': 0.021, 'Tpf': 0.049, 'Tfta': 0.037, 'Tcg': 0.035, 'p1': 0.009, 'l2': 0.007}
+  hándicap {'Dpos': 0.0, 'Ds3': -0.005, 'Ds2': 0.017, 'DsL': 0.003, 'Dsu': 0.009, 'Dore': 0.009, 'Dtov': -0.02, 'Dpf': -0.002, 'Dfta': 0.017, 'Dcg': -0.001, 'mar': 0.022, 's2': 0.023}
+>> UNIV T1 ritmo alto + mala puntería → Más (10%·2,5)             ENT n  717   +8.6% z+2.45 | ELE n  967   +6.2% z+2.04
+   UNIV T1 ritmo bajo + buena puntería → Menos (10%·2,5)          ENT n  705   -1.4% z-0.38 | ELE n  311   +8.2% z+1.54
+   UNIV T2 triples muy bajo → Más (10%)                           ENT n 1626   -1.5% z-0.65 | ELE n 1211   +2.7% z+1.00
+   UNIV T2 triples muy alto → Menos (10%)                         ENT n 1626   +0.4% z+0.17 | ELE n 1227   -0.3% z-0.10
+   UNIV T3 puntería total muy bajo → Más (10%)                    ENT n 1626   +0.5% z+0.21 | ELE n 1085   +1.1% z+0.37
+   UNIV T3 puntería total muy alto → Menos (10%)                  ENT n 1626   -0.0% z-0.01 | ELE n 1188   +1.6% z+0.57
+   UNIV T4 ritmo muy bajo → Menos (10%)                           ENT n 1204   +1.5% z+0.54 | ELE n  440   +2.0% z+0.45
+>> UNIV T4 ritmo muy alto → Más (10%)                             ENT n 1204   +8.6% z+3.18 | ELE n 1806   +5.4% z+2.42
+   UNIV T5 faltas muy bajo → Menos (10%)                          ENT n 1838   +1.6% z+0.73 | ELE n 1141   -3.2% z-1.14
+   UNIV T5 faltas muy alto → Más (10%)                            ENT n 1655   +1.4% z+0.59 | ELE n 1329   -0.1% z-0.03
+   UNIV H1 contra el que acertó triples (10% por lado)            ENT n 3252   -0.8% z-0.50 | ELE n 2446   -3.7% z-1.94
+   UNIV H2 contra el que tuvo puntería (10% por lado)             ENT n 3252   -4.2% z-2.54 | ELE n 2271   -7.1% z-3.56
+   UNIV H5 a favor del más castigado en faltas (10% por lado)     ENT n 4647   -4.8% z-3.49 | ELE n 2996   -3.5% z-2.01
+>> UNIV T1 ritmo alto + mala puntería → Más (5%·2,5)              ENT n  198   +7.6% z+1.14 | ELE n  270  +19.9% z+3.54
+   UNIV T1 ritmo bajo + buena puntería → Menos (5%·2,5)           ENT n  152   +1.1% z+0.15 | ELE n   68  +13.9% z+1.24
+   UNIV T2 triples muy bajo → Más (5%)                            ENT n  813   -2.0% z-0.60 | ELE n  682   -1.9% z-0.54
+   UNIV T2 triples muy alto → Menos (5%)                          ENT n  813   +6.7% z+2.02 | ELE n  622   +2.7% z+0.73
+   UNIV T3 puntería total muy bajo → Más (5%)                     ENT n  813   +1.1% z+0.32 | ELE n  533   +0.2% z+0.05
+   UNIV T3 puntería total muy alto → Menos (5%)                   ENT n  813   +0.1% z+0.02 | ELE n  579   +4.4% z+1.12
+   UNIV T4 ritmo muy bajo → Menos (5%)                            ENT n  602   +5.5% z+1.43 | ELE n  207   +0.6% z+0.09
+>> UNIV T4 ritmo muy alto → Más (5%)                              ENT n  602   +6.2% z+1.61 | ELE n  954  +12.1% z+4.00
+   UNIV T5 faltas muy bajo → Menos (5%)                           ENT n 1057   +5.9% z+2.04 | ELE n  739   -3.8% z-1.09
+   UNIV T5 faltas muy alto → Más (5%)                             ENT n 1124   +0.6% z+0.22 | ELE n  925   +1.7% z+0.55
+   UNIV H1 contra el que acertó triples (5% por lado)             ENT n 1626   -0.7% z-0.32 | ELE n 1274   -6.7% z-2.53
+   UNIV H2 contra el que tuvo puntería (5% por lado)              ENT n 1626   -1.7% z-0.73 | ELE n 1200   -5.8% z-2.13
+   UNIV H5 a favor del más castigado en faltas (5% por lado)      ENT n 2442   -2.6% z-1.34 | ELE n 1620   -4.7% z-2.02
+   UNIV T6 ≥3 jugadores importantes cargados de faltas → Más      ENT n 3014   -0.2% z-0.10 | ELE n 2527   -3.4% z-1.81
+   UNIV T7 igualado (≤5) con favorito ≤5 → Más                    ENT n 3174   -2.3% z-1.36 | ELE n 1977   +0.9% z+0.41
+   UNIV T7 diferencia ≥20 → Menos                                 ENT n  920   -7.8% z-2.50 | ELE n  719   -8.2% z-2.32
+   UNIV T8 pista neutral + mala puntería → Menos                  ENT n  602   -9.2% z-2.39 | ELE n  371   -4.4% z-0.90
+   UNIV H3 favorito ≥8 que no gana, con triples del rival → favorito ENT n  528   -5.2% z-1.26 | ELE n  350   -8.3% z-1.64
+   UNIV H4 dos o más jugadores cargados que el rival → contra él  ENT n 2313   -6.4% z-3.29 | ELE n 1683   -2.3% z-0.99
+   UNIV T9 modelo total {'rit': 0.8, 'Ts3': -0.36, 'Ts2': -0.45, 'TsL': -0.16, 'Ttpa': 0.11, 'Tore': 0.04, 'Tpf': 0.47, 'Tfta': -0.4, 'Tcg': 0.23, 'p1': 0.56, 'l2': -0.55, 'to': -0.03, 'amar': -0.06, 'asp': -0.57}
+>> UNIV T9 modelo total → Menos (10%)                             ENT n 1204   +5.4% z+1.98 | ELE n  786   +8.5% z+2.55
+>> UNIV T9 modelo total → Más (10%)                               ENT n 1204  +10.8% z+4.03 | ELE n 1424   +7.2% z+2.88
+>> UNIV T9 modelo total → Menos (5%)                              ENT n  602   +8.8% z+2.31 | ELE n  444   +7.1% z+1.60
+>> UNIV T9 modelo total → Más (5%)                                ENT n  602  +10.0% z+2.62 | ELE n  673  +11.3% z+3.13
+   UNIV H6 modelo hándicap {'Ds3': -0.21, 'Ds2': 0.09, 'DsL': -0.04, 'Dore': 0.02, 'Dtov': -0.09, 'Dpf': 0.05, 'Dfta': 0.17, 'Dcg': 0.05, 'mar': 0.01, 's2': 0.56, 'sp': -0.37}
+   UNIV H6 modelo hándicap (20% más claro)                        ENT n 2407   -0.3% z-0.18 | ELE n 1993   +0.9% z+0.44
+   UNIV H6 modelo hándicap (10% más claro)                        ENT n 1204   +2.7% z+0.98 | ELE n  910   +0.8% z+0.26
+
+===== NBA: por fase {0: 10079, 1: 4850, 2: 4264} · correlación con (2.ª parte − línea) en ENTRENO:
+  total   {'rit': 0.053, 'Ts3': 0.01, 'Ts2': -0.002, 'TsL': 0.02, 'Tsu': 0.008, 'Ttpa': 0.012, 'Tore': -0.016, 'Ttov': 0.001, 'Tpf': -0.01, 'Tfta': -0.01, 'Tcg': -0.006, 'p1': 0.009, 'l2': -0.035}
+  hándicap {'Dpos': 0.008, 'Ds3': 0.007, 'Ds2': 0.003, 'DsL': 0.01, 'Dsu': 0.008, 'Dore': 0.006, 'Dtov': -0.005, 'Dpf': 0.023, 'Dfta': -0.016, 'Dcg': 0.015, 'mar': 0.013, 's2': 0.046}
+   NBA T1 ritmo alto + mala puntería → Más (10%·2,5)              ENT n  559   -5.0% z-1.24 | ELE n  295   -7.1% z-1.28
+   NBA T1 ritmo bajo + buena puntería → Menos (10%·2,5)           ENT n  535   +9.8% z+2.42 | ELE n  285   +5.3% z+0.94
+   NBA T2 triples muy bajo → Más (10%)                            ENT n 1008   -9.9% z-3.31 | ELE n  675   -7.6% z-2.08
+   NBA T2 triples muy alto → Menos (10%)                          ENT n 1008   -5.0% z-1.68 | ELE n  687   -1.3% z-0.36
+   NBA T3 puntería total muy bajo → Más (10%)                     ENT n 1008   -7.9% z-2.67 | ELE n  526   -3.4% z-0.82
+   NBA T3 puntería total muy alto → Menos (10%)                   ENT n 1008   +0.6% z+0.19 | ELE n  556   +2.4% z+0.61
+>> NBA T4 ritmo muy bajo → Menos (10%)                            ENT n 1008   +7.4% z+2.50 | ELE n  412   +8.5% z+1.84
+   NBA T4 ritmo muy alto → Más (10%)                              ENT n 1008   -2.9% z-0.99 | ELE n  449   -2.6% z-0.57
+   NBA T5 faltas muy bajo → Menos (10%)                           ENT n 1524   -3.5% z-1.43 | ELE n  868   +3.9% z+1.21
+   NBA T5 faltas muy alto → Más (10%)                             ENT n 1275   -7.8% z-2.93 | ELE n  571   -2.1% z-0.54
+   NBA H1 contra el que acertó triples (10% por lado)             ENT n 2016   -4.1% z-1.94 | ELE n 1434   -3.5% z-1.38
+   NBA H2 contra el que tuvo puntería (10% por lado)              ENT n 2016   -2.6% z-1.23 | ELE n 1091   -2.6% z-0.92
+   NBA H5 a favor del más castigado en faltas (10% por lado)      ENT n 2275   -2.3% z-1.17 | ELE n 1049   -3.0% z-1.03
+   NBA T1 ritmo alto + mala puntería → Más (5%·2,5)               ENT n  134  -14.5% z-1.77 | ELE n   70   +7.8% z+0.69
+>> NBA T1 ritmo bajo + buena puntería → Menos (5%·2,5)            ENT n  117  +12.6% z+1.44 | ELE n   75  +18.4% z+1.72
+   NBA T2 triples muy bajo → Más (5%)                             ENT n  504   -6.5% z-1.55 | ELE n  419   -5.4% z-1.16
+   NBA T2 triples muy alto → Menos (5%)                           ENT n  504   -6.9% z-1.64 | ELE n  401   +0.2% z+0.05
+   NBA T3 puntería total muy bajo → Más (5%)                      ENT n  504   -8.2% z-1.96 | ELE n  299   +0.0% z+0.01
+   NBA T3 puntería total muy alto → Menos (5%)                    ENT n  504   +1.2% z+0.30 | ELE n  314   +5.6% z+1.05
+>> NBA T4 ritmo muy bajo → Menos (5%)                             ENT n  504  +10.7% z+2.58 | ELE n  204   +8.2% z+1.25
+   NBA T4 ritmo muy alto → Más (5%)                               ENT n  504   +0.6% z+0.15 | ELE n  218   +1.3% z+0.20
+   NBA T5 faltas muy bajo → Menos (5%)                            ENT n  595   -6.7% z-1.73 | ELE n  334   +5.0% z+0.96
+   NBA T5 faltas muy alto → Más (5%)                              ENT n  557   -4.9% z-1.24 | ELE n  260   -4.8% z-0.82
+   NBA H1 contra el que acertó triples (5% por lado)              ENT n 1008   -3.8% z-1.27 | ELE n  900   -2.1% z-0.67
+   NBA H2 contra el que tuvo puntería (5% por lado)               ENT n 1008   -3.5% z-1.17 | ELE n  592   -5.8% z-1.48
+   NBA H5 a favor del más castigado en faltas (5% por lado)       ENT n 1328   -2.1% z-0.83 | ELE n  621   -7.7% z-2.03
+   NBA T6 ≥3 jugadores importantes cargados de faltas → Más       ENT n   45  -10.7% z-0.76 | ELE n   31   +1.8% z+0.10
+   NBA T7 igualado (≤5) con favorito ≤5 → Más                     ENT n 1948   -7.4% z-3.45 | ELE n  958   -8.6% z-2.83
+   NBA T7 diferencia ≥20 → Menos                                  ENT n  627   -6.3% z-1.67 | ELE n  362   -8.4% z-1.69
+   NBA T8 pista neutral + mala puntería → Menos                   ENT n    1   +nan% z+0.00 | ELE n    3   +nan% z+0.00
+   NBA H3 favorito ≥8 que no gana, con triples del rival → favorito ENT n  246   +3.4% z+0.57 | ELE n  155  -17.9% z-2.40
+   NBA H4 dos o más jugadores cargados que el rival → contra él   ENT n  147  -10.8% z-1.41 | ELE n   85   +7.8% z+0.76
+   NBA T9 modelo total {'rit': 0.58, 'Ts3': -0.03, 'Ts2': -0.17, 'TsL': 0.04, 'Ttpa': 0.24, 'Tore': 0.02, 'Tpf': -0.07, 'Tfta': -0.17, 'Tcg': 0.02, 'p1': 0.35, 'l2': -0.33, 'to': -0.28, 'amar': 0.11, 'asp': -0.21}
+>> NBA T9 modelo total → Menos (10%)                              ENT n 1008   +4.0% z+1.34 | ELE n  582   +5.5% z+1.42
+   NBA T9 modelo total → Más (10%)                                ENT n 1008   +1.4% z+0.48 | ELE n  283   -0.4% z-0.07
+   NBA T9 modelo total → Menos (5%)                               ENT n  504   +4.1% z+0.97 | ELE n  281   +5.8% z+1.03
+   NBA T9 modelo total → Más (5%)                                 ENT n  504   +0.8% z+0.20 | ELE n  124   +6.3% z+0.74
+   NBA H6 modelo hándicap {'Ds3': -0.24, 'Ds2': -0.28, 'DsL': 0.01, 'Dore': 0.01, 'Dtov': 0.09, 'Dpf': 0.17, 'Dfta': -0.05, 'Dcg': 0.13, 'mar': -0.33, 's2': 1.27, 'sp': -0.89}
+   NBA H6 modelo hándicap (20% más claro)                         ENT n 2015   -3.2% z-1.53 | ELE n 1245   +2.2% z+0.83
+   NBA H6 modelo hándicap (10% más claro)                         ENT n 1008   +0.0% z+0.01 | ELE n  727   +1.2% z+0.34
+
+Variantes 76, pasan las dos primeras fases 12 (azar con apuestas justas ~1.9)
+CIEGO UNIV T1 ritmo alto + mala puntería → Más (10%·2,5) n 1084 acierta 54.3% ROI +3.6% z +1.24 2018:+1(432) 2019:+3(357) 2020:+7(295)
+CIEGO UNIV T4 ritmo muy alto → Más (10%) n 1992 acierta 52.3% ROI -0.2% z -0.11 2018:-3(792) 2019:+4(677) 2020:-0(523)
+CIEGO UNIV T1 ritmo alto + mala puntería → Más (5%·2,5) n 299 acierta 55.7% ROI +6.1% z +1.14 2018:+2(113) 2019:+11(98) 2020:+5(88)
+CIEGO UNIV T4 ritmo muy alto → Más (5%) n 992 acierta 52.2% ROI -0.4% z -0.14 2018:-5(391) 2019:+7(323) 2020:-2(278)
+CIEGO UNIV T9 modelo total → Menos (10%) n 720 acierta 56.7% ROI +8.0% z +2.29 2018:+11(296) 2019:+7(260) 2020:+4(164)
+CIEGO UNIV T9 modelo total → Más (10%) n 1734 acierta 54.6% ROI +4.1% z +1.80 2018:+6(634) 2019:+6(630) 2020:-2(470)
+CIEGO UNIV T9 modelo total → Menos (5%) n 342 acierta 57.1% ROI +8.9% z +1.75 2018:+9(152) 2019:+6(115) 2020:+15(75)
+CIEGO UNIV T9 modelo total → Más (5%) n 785 acierta 53.5% ROI +2.1% z +0.64 2018:-0(277) 2019:+5(293) 2020:+1(215)
+CIEGO NBA T4 ritmo muy bajo → Menos (10%) n 558 acierta 51.9% ROI -0.9% z -0.22 2019:-11(85) 2020:+14(168) 2021:-5(202) 2022:-8(103)
+CIEGO NBA T1 ritmo bajo + buena puntería → Menos (5%·2,5) n 97 acierta 56.7% ROI +8.2% z +0.85 2019:-11(15) 2020:+34(30) 2021:+1(34) 2022:-5(18)
+CIEGO NBA T4 ritmo muy bajo → Menos (5%) n 322 acierta 53.6% ROI +2.3% z +0.44 2019:-21(47) 2020:+23(90) 2021:+1(120) 2022:-7(65)
+CIEGO NBA T9 modelo total → Menos (10%) n 741 acierta 53.2% ROI +1.5% z +0.43 2019:+1(168) 2020:+15(199) 2021:-0(215) 2022:-13(159)

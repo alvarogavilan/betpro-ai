@@ -28,3 +28,15 @@ En T1-T5, H1, H2 y H5 se prueban dos cortes: el 10 % y el 5 % más extremo de ca
 - Universitario: ENTRENO ≤ 2014-15; ELEGIR 2015-16 a 2017-18; CIEGO 2018-19 a 2020-21. NBA: ENTRENO ≤ 2014-15; ELEGIR 2015-16 a 2018-19; CIEGO 2019-20 a 2022-23.
 - Los modelos se ajustan en ENTRENO; en ENTRENO se mide por validación cruzada por temporadas.
 - Al ciego solo lo que gane con z > 1 en las dos primeras fases. Aprueba con ROI > 0, z ≥ 2,4, n ≥ 100 y mayoría de temporadas positivas; después, umbrales vecinos, línea un punto peor, sin la mejor temporada y 500 repartos al azar.
+
+## Resultado del estudio 1 (26/12/2026)
+76 variantes; 12 pasan entreno y elegir (por azar ~2) y se abrió el ciego una vez. Lo mejor: modelo del total universitario, Menos 10 % +8,0 % (n 720, z 2,29) y Más 10 % +4,1 % (n 1.734, z 1,80). Ninguna llega a z 2,4 por separado: **no aprueba sola**. En la NBA nada se confirma (+1,5 %).
+La causa sale clara: lo que pesa es el RITMO (posesiones), no los triples ni las faltas.
+## Estudio 2: confirmación con precio real (escrito antes de tener los datos)
+Kalshi universitario masculino, total del partido, nov-2025 a dic-2026, compra y venta por minuto (descarga nueva). Nadie ha mirado estos precios en directo en el repositorio. Es el segundo ciego, independiente.
+- Momento: última jugada de la 1.ª parte (hora real de ESPN) + 60 s. Línea de la 2.ª parte = total mediano que dan los precios medios de Kalshi − puntos ya hechos.
+- Se compra el mercado con precio medio más cercano a 0,50, al ask (Más) o a 1 − bid (Menos), con horquilla ≤ 5 céntimos, + comisión 0,07·p·(1−p). Una apuesta por partido.
+- **R1 (principal):** el mismo modelo, reajustado con todo SBR 2008-21, y los mismos cortes (10 % de cada lado). El ritmo esperado se calcula con los partidos con línea de los 365 días anteriores (la línea sube y baja con los años).
+- **R2:** modelo mejorado elegido solo con SBR (validación por temporadas).
+- **Confirma** si ROI > 0 con z ≥ 1,96 en R1 o R2, con las dos temporadas en positivo y n ≥ 100. **Aprueba** si además la regla juntada (Más y Menos) tiene z ≥ 2,4 en el ciego de SBR.
+- Después, solo informativo: a 0, 2 y 5 minutos; +2 y +4 puntos de margen; mujeres con la misma fórmula.
