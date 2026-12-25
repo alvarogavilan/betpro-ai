@@ -9910,5 +9910,47 @@
   "lon": 8.6914,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Cruzeiro Basquete|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Ginasio Lineu de Moura|Sao Jose dos Campos|BRA": {
+  "nombre": "Ginasio Lineu de Moura",
+  "ciudad": "Sao Jose dos Campos",
+  "pais": "BRA",
+  "capacidad": 2620,
+  "intentos": 1,
+  "v": 4,
+  "lat": -23.1901,
+  "lon": -45.8865,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ginasio Poliesportivo Henrique Villaboim|Sao Paulo|BRA": {
+  "nombre": "Ginasio Poliesportivo Henrique Villaboim",
+  "ciudad": "Sao Paulo",
+  "pais": "BRA",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -23.582,
+  "lon": -46.6913,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Basquete Osasco|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
  }
 }
