@@ -1281,3 +1281,19 @@ Goles 2,5: muy pocas apuestas, ningún umbral vale. Hándicap con EV ≥0: ciego
 - **Betfair contra la media o contra Bet365** (2024-26, comisión 5 %): 0 de 6. 1X2 −6,8 % y −12,8 % con EV ≥0 en ELEGIR: cuando Betfair se separa de las casas, suele acertar Betfair.
 - **Directo «Más de 2,5 en la 1.ª parte»: en pausa.** Acertó 62 de 122; a precios reales −6,6 % (n 234) y solo pagaba la cuota mínima en 8 de 42. Se mide en papel, sin Telegram.
 Desde hoy, en los días sin nada que apostar no se manda ni el mensaje de la mañana ni el resumen de la noche (los fallos sí se avisan).
+
+## Pago anticipado CUBIERTO: examen limpio en 15 ligas de fuera, APRUEBA (25/12/2026, pago_anticipado/{mundo_cubierto,cubierto_todo}.py)
+Regla congelada (Bet365 + en contra en Betfair, coste completo en contra, EV ≥ 1 %, pérdida normal ≤ +1 %, cuota < 12) en ligas donde nunca se había probado cubierta. Protocolo escrito antes: `PROTOCOLO_mundo_cubierto.md`.
+| Comisión | Zona | n | EV | real | z | saltos: reales / previstos / para empatar |
+|---|---|---|---|---|---|---|
+| **5 % (principal)** | **15 ligas de fuera, ago-2025 a dic-2026** | **246** | **+3,4 %** | **+15,2 %** | **2,28** | **10 / 4,9 / 2,6** |
+| 5 % | Europa, dos momentos | 1.130 | +3,1 % | +5,6 % | 2,25 | 34 / 26,3 / 19,8 |
+| 5 % | Todo | 1.376 | +3,2 % | +7,3 % | 3,09 | 44 / 31,1 / 22,1 |
+| 2 % | 15 ligas de fuera | 568 | +3,4 % | +10,6 % | 2,91 | 20 / 11,2 / 6,5 |
+| 2 % | Todo | 3.397 | +3,1 % | +6,2 % | 4,78 | 100 / 75,1 / 49,1 |
+
+- **Intentos de tumbarla (5 %):** sin las 3 mayores ganancias +5,3 % (z 2,58); cuando Bet365 no paga más que Betfair +8,8 % (z 2,48), así que no depende de cuotas atrasadas; solo Argentina, Brasil, México y EE. UU. +14,0 % (z 1,62). Lo más flojo: cuotas 2-3, 0,0 %.
+- **La referencia es el EV (+3 %), no lo real:** la oferta saltó más de lo previsto, y eso es suerte.
+- **Dinero esperado con 100 € por apuesta** (desde ago-2025, las dos zonas), por saldo total entre las dos casas. Comisión 5 %: 1.000 € → 59 €/mes, 3.000 € → 113, 5.000 € → 139, 10.000 € → 170. Comisión 2 %: 83 / 180 / 241 / 340.
+- **Riesgo:** casi todas pierden unos euros y 2-3 de cada 100 ganan varios cientos. Meses verdes 28-57 % (5 %) o 33-66 % (2 %); años verdes 79-89 % o 89-97 %. Cada 100 € retienen unos 450.
+- **Límites:** cuotas de cierre de las dos casas, no cogidas a la vez; el precio en contra se deduce; sin cubrir ya se habían mirado estas ligas el 23/12 (+2,3 %, parte de los mismos partidos); falta ver el icono de la oferta en cada partido y que siga en 2027. El registro en papel con precios reales sigue sin cambios.
