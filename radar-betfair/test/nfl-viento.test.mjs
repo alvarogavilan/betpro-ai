@@ -5,15 +5,15 @@ import { candidatos, picks, deNfl } from '../src/nfl-viento.mjs';
 const ev = (id, home, date, extra = {}) => ({ id, date, competitions: [{ venue: { indoor: false }, odds: [{ overUnder: 44.5 }], competitors: [
   { homeAway: 'home', team: { abbreviation: home, displayName: home + ' local' } }, { homeAway: 'away', team: { abbreviation: 'XX', displayName: 'Visitante' } }], ...extra }] });
 const ahora = Date.parse('2026-12-13T10:00:00Z');
-test('solo estadios al aire libre, en las próximas 30 h y con total', () => {
+test('solo estadios al aire libre, en las próximas 28 h y con total', () => {
   const c = candidatos([ev('1', 'BUF', '2026-12-13T18:00Z'), ev('2', 'DET', '2026-12-13T18:00Z'), ev('3', 'GB', '2026-12-16T18:00Z'), ev('4', 'CHI', '2026-12-13T21:00Z', { odds: [] })], ahora);
   assert.deepEqual(c.map((x) => x.id), ['1']);
 });
-test('pick cuando el viento previsto llega a 10 mph y liquidación', async () => {
-  const f = async (u) => ({ ok: true, json: async () => u.includes('espn') ? { events: [ev('1', 'BUF', '2026-12-13T18:00:00Z'), ev('5', 'MIA', '2026-12-13T18:00:00Z')] }
-    : { hourly: { time: ['2026-12-13T18:00'], wind_speed_10m: [u.includes('42.774') ? 16 : 6] } } });
+test('pick solo si las previsiones de −2 y −1 días dan las dos 10 mph, y liquidación', async () => {
+  const f = async (u) => ({ ok: true, json: async () => u.includes('espn') ? { events: [ev('1', 'BUF', '2026-12-13T18:00:00Z'), ev('5', 'MIA', '2026-12-13T18:00:00Z'), ev('6', 'CLE', '2026-12-13T18:00:00Z'), ev('7', 'KC', '2026-12-13T18:00:00Z')] }
+    : { hourly: { time: ['2026-12-13T18:00'], wind_speed_10m_previous_day1: [u.includes('42.774') ? 16 : u.includes('41.506') ? 14 : 6], wind_speed_10m_previous_day2: [u.includes('42.774') ? 12 : u.includes('39.049') ? 14 : 6] } } });
   const ps = await picks(f, ahora);
-  assert.deepEqual(ps.map((p) => p.abr), ['BUF']); assert.equal(ps[0].viento, 16);
+  assert.deepEqual(ps.map((p) => p.abr), ['BUF']); assert.equal(ps[0].viento, 16); assert.equal(ps[0].vientoAntes, 12);
   const r = deNfl(ps[0]); assert.equal(r.tipo, 'nfl');
   const { resultado } = await import('../src/liquidador.mjs');
   const g = async () => ({ ok: true, json: async () => ({ events: [{ id: '1', date: '2026-12-13T18:00:00Z', competitions: [{ status: { type: { completed: true } }, competitors: [{ homeAway: 'home', score: '17' }, { homeAway: 'away', score: '13' }] }] }] }) });
@@ -42,10 +42,11 @@ test('viento NFL: precio del Menos en Smarkets para la línea del aviso y las m�
   assert.deepEqual(await smarketsMenos({ visitante: 'A', local: 'B', total: 40, inicio: '2026-12-27T18:00:00Z' }, async () => { throw new Error('red'); }), []);
 });
 
-test('viento NFL: avisa hasta 50 h antes y recomienda la línea más segura que pague su mínimo', async () => {
+test('viento NFL: avisa hasta 28 h antes y recomienda la línea más segura que pague su mínimo', async () => {
   const { textoPick, elegir, deNfl, ESCALERA, REGLA } = await import('../src/nfl-viento.mjs');
   const t0 = Date.parse('2026-12-25T17:00:00Z'), e = (h) => [ev('9', 'BUF', new Date(t0 + h * 3600e3).toISOString())];
-  assert.equal(REGLA.horas, 50); assert.equal(candidatos(e(49), t0).length, 1); assert.equal(candidatos(e(51), t0).length, 0);
+  assert.equal(REGLA.horas, 28); assert.equal(candidatos(e(27), t0).length, 1); assert.equal(candidatos(e(29), t0).length, 0);
+  const { confirmado } = await import('../src/nfl-viento.mjs'); assert.ok(confirmado({ d2: 10, d1: 10 })); assert.ok(!confirmado({ d2: null, d1: 15 })); assert.ok(!confirmado(null));
   const p = { id: '9', total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 100 }, t = textoPick(p, 1, t0);
   assert.deepEqual(ESCALERA.map((x) => [x.puntos, x.cuotaMin]), [[5, 1.48], [3, 1.6], [0, 1.87]]);
   assert.match(t, /🎯 <b>MENOS de 44,5 puntos/); assert.match(t, /2ª <b>Menos de 42,5<\/b> a cuota ≥ <b>1,60/); assert.match(t, /Elige solo una/); assert.ok(t.length < 4096); assert.doesNotMatch(t, /prueba<|en prueba/);

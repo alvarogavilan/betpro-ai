@@ -1332,3 +1332,11 @@ La mejor ventaja encontrada fuera del viento de la NFL, con la misma idea: una c
 - Aviso listo (radar-betfair/src/pista-aviso.mjs), en papel (PAUSA_MANUAL) hasta el permiso.
 ## Árbitros con más exigencia (26/12/2026): se queda como está
 - 25 combinaciones de corte (10 % a 1 %) y margen (0 a +10): el acierto no sube con un corte más duro; más margen acierta más, pero la cuota se come la ganancia. Tope real de 3 al día con la línea segura: días rojos del 42 % al 33 % en dos temporadas, y la ganancia baja un 30 %.
+
+## 26/12/2026 · Auditoría de las tres bazas (`scripts/comite/auditor`)
+Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, sin fuga. Cambios aplicados:
+- **Viento:** el aviso saltaba la primera vez que la previsión llegaba a 10 mph. Con la previsión de verdad (2023-26, cierre, 1,87) eso da −1,8 % (n 220). Con −2 y −1 días las dos ≥ 10: +14,3 % (n 117, z 1,71; 2024 −9 %, 2025 +22 %, 2026 +32 %). Solo la de −1: −27 % (n 41). Solo la de −2: −15 % (n 62). Repetido aparte en `viento_repetido.py`. El filtro es posterior a los datos: se vigila. Aviso a ≤ 28 h con las dos previsiones de previous-runs, la misma fuente del estudio.
+- **Mínimas** para ganar ~2-3 % con la ventaja encogida: pista 1,60 / 1,72 / 1,87 (antes 1,55 / 1,68 / 1,80); árbitros 1,57 / 1,70 / 1,87 (antes 1,57 / 1,68 / 1,83).
+- **Pista:** futuro esperado +4 % (−1 a +9). Solo el 31 % de sus cuotas son reales; el resto se supuso 1,909. Con línea de apertura +16,5 %.
+- **Reparto:** 24 esquemas, ninguno sube a la vez ganancia y días verdes. Los dobles no quitan días rojos y oscilan más del doble.
+- **Calendario simulado:** el viento ya usa la previsión de la víspera y no el viento medido (`calendario.py`).

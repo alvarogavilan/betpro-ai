@@ -1,0 +1,30 @@
+Bet365 (ESPN) frente a nflverse, todos los partidos: 1.13 mediana 1.0 | por temporada {2019: 0.99, 2020: 1.2, 2021: 0.89, 2022: 1.31, 2023: 1.43, 2024: -0.02} | iguales 0.2
+  con viento ≥10: 0.97 sin: 1.19 | Más/Menos todos a Bet365 n  1282 acierta 48.9% ROI -8.5% z -3.28 | nflverse n  1282 acierta 52.6% ROI -1.5% z -0.60
+  cuota Bet365 Menos media 1.917 | diferencias {-2.0: 3, -1.0: 1, 0.0: 166, 1.0: 41, 2.0: 70, 3.0: 9, 4.0: 12, 6.0: 1, 7.0: 1}
+  sin las diferencias de más de 2 n   266 acierta 57.9% ROI +8.0% z +1.43 | nflverse n   266 acierta 62.4% ROI +16.4% z +2.97
+    2019 Bet365 n    66 acierta 61.5% ROI +14.8% z +1.33 | nflverse n    66 acierta 62.1% ROI +16.2% z +1.44
+    2020 Bet365 n    55 acierta 48.1% ROI -9.8% z -0.78 | nflverse n    55 acierta 54.5% ROI +2.0% z +0.16
+    2021 Bet365 n    70 acierta 56.5% ROI +5.6% z +0.51 | nflverse n    70 acierta 62.3% ROI +16.3% z +1.50
+    2022 Bet365 n    54 acierta 62.3% ROI +16.1% z +1.31 | nflverse n    54 acierta 64.8% ROI +21.2% z +1.73
+    2023 Bet365 n    54 acierta 51.9% ROI -2.8% z -0.22 | nflverse n    54 acierta 65.4% ROI +21.4% z +1.79
+    2024 Bet365 n     5 acierta 40.0% ROI -25.2% z -0.55 | nflverse n     5 acierta 40.0% ROI -25.2% z -0.55
+solo los 21 estadios del aviso: 516
+  −2 ≥10 (primer aviso a 48 h, sin mirar después)    cierre n   177 acierta 55.1% ROI +3.0% z +0.44 | medio n   174 acierta 59.3% ROI +10.8% z +1.55 | apertura n   174 acierta 60.9% ROI +13.9% z +2.01 | real≥10 56% | +3 66.5% +5 70.6%
+  −2 <10 y −1 ≥10 (salta a 24 h)                     cierre n    41 acierta 39.0% ROI -27.0% z -1.87 | medio n    41 acierta 39.0% ROI -27.0% z -1.87 | apertura n    41 acierta 43.9% ROI -17.9% z -1.22 | real≥10 24% | +3 51.2% +5 56.1%
+  −2 y −1 <10, día 0 ≥10 (salta el mismo día)        cierre n    12 acierta 45.5% ROI -13.7% z -0.51 | medio n    10 acierta 33.3% ROI -33.9% z -1.21 | apertura n    10 acierta 50.0% ROI -6.5% z -0.21 | real≥10 33% | +3 58.3% +5 58.3%
+  −2 ≥10 pero −1 <10 (se deshace)                    cierre n    62 acierta 45.2% ROI -15.5% z -1.30 | medio n    62 acierta 50.0% ROI -6.5% z -0.54 | apertura n    62 acierta 51.6% ROI -3.5% z -0.29 | real≥10 24% | +3 58.1% +5 64.5%
+  −2 y −1 ≥10 (confirmado)                           cierre n   115 acierta 60.5% ROI +13.1% z +1.53 | medio n   112 acierta 64.5% ROI +20.3% z +2.41 | apertura n   112 acierta 66.1% ROI +23.6% z +2.80 | real≥10 74% | +3 71.1% +5 73.9%
+  todos los avisos de ahora                          cierre n   230 acierta 51.8% ROI -3.2% z -0.52 | medio n   225 acierta 54.5% ROI +1.9% z +0.31 | apertura n   225 acierta 57.3% ROI +7.2% z +1.17 | real≥10 50% | +3 63.3% +5 67.4%
+  −2 y −1 y 0                                        cierre n    87 acierta 59.3% ROI +10.8% z +1.09 | medio n    84 acierta 64.6% ROI +20.4% z +2.10 | apertura n    84 acierta 67.9% ROI +26.9% z +2.81 | real≥10 83% | +3 70.9% +5 74.7%
+  media de −2 y −1 ≥10                               cierre n   153 acierta 55.9% ROI +4.5% z +0.61 | medio n   150 acierta 59.5% ROI +11.0% z +1.48 | apertura n   150 acierta 61.3% ROI +14.7% z +1.97 | real≥10 64% | +3 65.8% +5 69.9%
+  media de −2 y −1 ≥11                               cierre n   121 acierta 55.0% ROI +2.8% z +0.33 | medio n   119 acierta 59.8% ROI +11.7% z +1.40 | apertura n   119 acierta 61.3% ROI +14.7% z +1.76 | real≥10 75% | +3 65.0% +5 69.4%
+  media de −2 y −1 ≥9                                cierre n   194 acierta 53.4% ROI -0.2% z -0.03 | medio n   190 acierta 55.9% ROI +4.4% z +0.65 | apertura n   190 acierta 58.9% ROI +10.2% z +1.53 | real≥10 55% | +3 65.3% +5 69.6%
+  −1 ≥10                                             cierre n   156 acierta 54.8% ROI +2.5% z +0.34 | medio n   153 acierta 57.6% ROI +7.6% z +1.03 | apertura n   153 acierta 60.1% ROI +12.4% z +1.68 | real≥10 61% | +3 65.8% +5 69.2%
+  −1 ≥11                                             cierre n   127 acierta 54.0% ROI +0.9% z +0.11 | medio n   125 acierta 57.7% ROI +7.8% z +0.95 | apertura n   125 acierta 60.0% ROI +12.2% z +1.48 | real≥10 70% | +3 65.1% +5 68.5%
+  −1 ≥12                                             cierre n    95 acierta 53.7% ROI +0.4% z +0.04 | medio n    94 acierta 58.1% ROI +8.5% z +0.89 | apertura n    94 acierta 60.6% ROI +13.4% z +1.41 | real≥10 79% | +3 64.9% +5 69.5%
+viento real ≈ [-0.15  0.48  0.43] (cte, −1, −2)
+puntos − cierre ~ −1, −2: [ 4.21 -0.11 -0.27] z [ 3.14 -0.55 -1.44]
+  por mph de la media [-0.38   4.207]
+  2006-23 medido y ERA5 ≥10 n   704 acierta 56.1% ROI +4.9% z +1.40 | ≤2015 n   369 acierta 53.6% ROI +0.2% z +0.04 | 2016-23 n   335 acierta 58.9% ROI +10.0% z +2.01
+  2006-23 solo uno ≥10 n   600 acierta 55.3% ROI +3.4% z +0.91 | ≤2015 n   366 acierta 54.4% ROI +1.6% z +0.34 | 2016-23 n   234 acierta 56.8% ROI +6.3% z +1.04
+  2006-23 ninguno n  1742 acierta 47.7% ROI -10.6% z -4.76 | ≤2015 n   997 acierta 47.0% ROI -11.8% z -4.03 | 2016-23 n   745 acierta 48.6% ROI -8.9% z -2.62

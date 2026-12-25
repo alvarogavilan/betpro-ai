@@ -21,3 +21,6 @@ jobs:
           const { smarketsMenos, lineaSmarkets } = await import('./src/nfl-viento.mjs');
           const casos = [['Carolina Panthers','Pittsburgh Steelers','2026-12-27T18:00:00Z'],['New England Patriots','New York Jets','2026-12-27T18:00:00Z'],['Green Bay Packers','Chicago Bears','2026-12-25T18:00:00Z']];
           for (const [v,l,t] of casos) for (const total of [38.5, 40.5, 42.5, 44.5]) { const sm = await smarketsMenos({ visitante: v, local: l, total, inicio: t }); console.log(v,'@',l,total,JSON.stringify(sm)); if (sm.length) console.log(lineaSmarkets(sm)); }"
+      - name: Las dos previsiones de viento de los próximos partidos (como el aviso; sin enviar nada)
+        working-directory: radar-betfair
+        run: node --input-type=module -e "const { picks } = await import('./src/nfl-viento.mjs'); console.log(JSON.stringify(await picks()));"

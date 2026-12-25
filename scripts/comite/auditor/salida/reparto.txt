@@ -1,0 +1,61 @@
+ANTES por regla {'a': (2714, '+3.4% / segura -0.0%', '63%'), 'p': (479, '+13.1% / segura +6.8%', '68%'), 'v': (732, '+0.5% / segura +0.7%', '61%')}
+DESPUÉS por regla {'a': (2411, '+4.5% / segura +1.9%', '65%'), 'p': (297, '+12.9% / segura +8.4%', '69%'), 'v': (352, '+12.2% / segura +10.1%', '68%')}
+duplicados árbitros+pista mismo día 52
+ventaja encogida con lo anterior {('a', 'u0'): '+2.3%', ('p', 'u0'): '+4.5%', ('v', 'u0'): '-1.0%', ('a', 'us'): '-0.4%', ('p', 'us'): '+2.8%', ('v', 'us'): '-0.5%'}
+24 esquemas (importe medio 100 €): roi %, gan = €/año, verde = % días, sem, mes, bache €, racha días rojos, rel = ganancia anual/bache
+     linea             peso          tope  roi_A   gan_A  verde_A  sem_A  mes_A  bache_A  racha_A  rel_A    n_A
+0   normal  plano 100/50/50      sin tope    3.5  1299.3     51.4   52.0   59.2   3732.0       10    0.3  374.2
+1   normal  plano 100/50/50      3 al día    4.2  1025.3     53.7   50.3   55.3   3897.6        8    0.3  244.5
+2   normal  plano 100/50/50  bolsa diaria    4.7  1746.1     51.4   52.3   55.3   3648.6       10    0.5  374.2
+3   normal            igual      sin tope    4.0  1506.5     51.2   52.0   61.8   2897.0       10    0.5  374.2
+4   normal            igual      3 al día    4.7  1149.6     53.9   50.0   55.3   2574.0        8    0.4  244.5
+5   normal            igual  bolsa diaria    5.1  1904.5     51.2   53.0   57.9   2769.7       10    0.7  374.2
+6   normal          ventaja      sin tope    5.5  2040.7     52.1   51.7   63.2   2543.2       10    0.8  374.2
+7   normal          ventaja      3 al día    5.6  1358.0     53.7   50.0   57.9   2724.2        8    0.5  244.5
+8   normal          ventaja  bolsa diaria    5.6  2113.3     52.1   53.7   63.2   2239.4       10    0.9  374.2
+9   normal            Kelly      sin tope    5.3  1972.3     51.8   51.7   63.2   2494.8       10    0.8  374.2
+10  normal            Kelly      3 al día    5.4  1324.0     53.7   50.7   57.9   2602.8        8    0.5  244.5
+11  normal            Kelly  bolsa diaria    5.4  2013.6     51.8   53.7   61.8   2172.8       10    0.9  374.2
+12  segura  plano 100/50/50      sin tope    0.9   332.5     58.2   54.0   55.3   4387.7        7    0.1  374.2
+13  segura  plano 100/50/50      3 al día    1.2   296.3     63.8   55.0   55.3   4218.1        7    0.1  244.5
+14  segura  plano 100/50/50  bolsa diaria    1.5   559.7     58.2   55.4   52.6   4302.9        7    0.1  374.2
+15  segura            igual      sin tope    0.9   346.8     57.9   55.7   53.9   4750.0        7    0.1  374.2
+16  segura            igual      3 al día    1.2   287.2     64.6   54.7   53.9   2847.0        7    0.1  244.5
+17  segura            igual  bolsa diaria    1.6   589.5     57.9   55.7   52.6   4126.6        7    0.1  374.2
+18  segura          ventaja      sin tope    2.0   742.6     57.4   56.0   59.2   3099.5        7    0.2  374.2
+19  segura          ventaja      3 al día    1.5   378.3     62.6   54.7   56.6   3095.7        8    0.1  244.5
+20  segura          ventaja  bolsa diaria    1.4   541.9     57.4   56.0   56.6   2798.9        7    0.2  374.2
+21  segura            Kelly      sin tope    2.2   824.5     57.7   55.0   59.2   2797.9        7    0.3  374.2
+22  segura            Kelly      3 al día    1.6   397.9     62.6   54.7   57.9   3153.4        8    0.1  244.5
+23  segura            Kelly  bolsa diaria    1.5   567.6     57.7   55.4   56.6   2758.1        7    0.2  374.2
+--- CONFIRMACIÓN (posterior)
+     linea             peso          tope  roi_D   gan_D  verde_D  sem_D  mes_D  bache_D  racha_D  rel_D    n_D
+0   normal  plano 100/50/50      sin tope    6.8  3436.1     53.5   59.2   70.5   1909.4        8    1.8  504.1
+1   normal  plano 100/50/50      3 al día    8.1  2395.3     54.4   56.3   65.9   1953.4        8    1.2  295.4
+2   normal  plano 100/50/50  bolsa diaria    6.9  3469.8     53.5   57.5   63.6   2765.4        8    1.3  504.1
+3   normal            igual      sin tope    6.2  3125.8     53.0   58.0   68.2   2460.0        8    1.3  504.1
+4   normal            igual      3 al día    7.2  2135.3     54.8   54.6   65.9   2099.0        8    1.0  295.4
+5   normal            igual  bolsa diaria    6.5  3277.8     53.0   56.9   63.6   3233.4        8    1.0  504.1
+6   normal          ventaja      sin tope    6.4  3243.6     52.9   56.9   72.7   3332.7        8    1.0  504.1
+7   normal          ventaja      3 al día    7.4  2176.2     54.7   56.3   65.9   2484.0        8    0.9  295.4
+8   normal          ventaja  bolsa diaria    6.8  3447.7     52.9   56.3   65.9   3730.7        8    0.9  504.1
+9   normal            Kelly      sin tope    6.5  3268.1     53.0   57.5   72.7   3094.9        8    1.1  504.1
+10  normal            Kelly      3 al día    7.5  2203.2     54.7   55.7   65.9   2367.9        8    0.9  295.4
+11  normal            Kelly  bolsa diaria    7.0  3528.7     53.0   55.7   70.5   3461.9        8    1.0  504.1
+12  segura  plano 100/50/50      sin tope    4.2  2101.8     58.6   60.9   70.5   1666.3        5    1.3  504.1
+13  segura  plano 100/50/50      3 al día    4.0  1175.4     64.0   59.8   68.2   1787.0        4    0.7  295.4
+14  segura  plano 100/50/50  bolsa diaria    3.9  1983.8     58.6   59.8   70.5   2160.5        5    0.9  504.1
+15  segura            igual      sin tope    3.5  1757.1     58.6   61.5   68.2   1930.0        5    0.9  504.1
+16  segura            igual      3 al día    3.1   921.9     64.5   61.5   68.2   2173.0        4    0.4  295.4
+17  segura            igual  bolsa diaria    3.5  1781.0     58.6   58.6   70.5   2592.5        5    0.7  504.1
+18  segura          ventaja      sin tope    4.2  2121.5     58.4   62.1   70.5   1823.4        5    1.2  504.1
+19  segura          ventaja      3 al día    3.9  1153.9     63.8   62.1   75.0   1886.1        5    0.6  295.4
+20  segura          ventaja  bolsa diaria    4.4  2220.7     58.4   62.6   68.2   2307.1        5    1.0  504.1
+21  segura            Kelly      sin tope    4.4  2200.5     58.8   62.1   70.5   1861.8        5    1.2  504.1
+22  segura            Kelly      3 al día    4.1  1206.0     63.8   62.6   72.7   1821.5        5    0.7  295.4
+23  segura            Kelly  bolsa diaria    4.5  2267.8     58.8   62.6   68.2   2281.4        5    1.0  504.1
+dobles ANTES línea u0: días 828 · sencillas +4.4% por € verdes 48% · dobles +9.3% verdes 47% desv 2.3× · 75/25 +5.6% verdes 48%
+dobles ANTES línea us: días 828 · sencillas +0.4% por € verdes 54% · dobles +0.1% verdes 41% desv 2.2× · 75/25 +0.3% verdes 45%
+dobles DESPUÉS línea u0: días 578 · sencillas +8.7% por € verdes 53% · dobles +20.2% verdes 52% desv 2.4× · 75/25 +11.6% verdes 53%
+dobles DESPUÉS línea us: días 578 · sencillas +4.9% por € verdes 58% · dobles +10.4% verdes 44% desv 2.3× · 75/25 +6.3% verdes 49%
+apuestas por día (posterior) {1: 199, 2: 140, 3: 117, 4: 86, 5: 49, 6: 59, 7: 33, 8: 18, 9: 16, 10: 15, 11: 11, 12: 9, 13: 8, 14: 5, 15: 2, 16: 3, 17: 1, 18: 3, 19: 1, 20: 1, 27: 1}

@@ -14,7 +14,11 @@ import { parecido } from './liquidador.mjs';
 import { stakeValor, eur, enPausa, horquilla, confianza } from './plan.mjs';
 import { avisarDobles } from './dobles-viento.mjs';
 
-export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 50 };   // 23/12: de 30 a 50 h; la previsión de −2 días rinde igual que la de −1 (+4,7 % n 175 frente a +4,4 % n 154) y la línea aún no ha bajado
+// 26/12/2026 (scripts/comite/auditor, repetido aparte): con la previsión que de verdad había antes del partido (2023-26, cierre a 1,87),
+// avisar la PRIMERA vez que llega a 10 mph no ganaba (−1,8 %, n 220). Si las previsiones de −2 y −1 días dan las dos 10+, +14,3 % (n 117, z 1,7);
+// si solo lo da una, −27 % (n 41) o −15 % (n 62). Se acaba con 10+ mph de verdad en el 74 % de los confirmados y en la mitad de los otros.
+// Por eso se avisa a unas 24 h, con las DOS. Elegida después de ver los datos: hay que seguirla.
+export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 28 };
 // ESCALERA (25/12/2026, scripts/comite/pocos_fallos/): se apuesta la PRIMERA que pague su mínimo, de más segura a menos.
 // 890 partidos 2009-26 a la cuota mínima: +5 puntos 71 % de aciertos y +5,6 % (z 2,49, positiva en las 3 épocas, peor bache 15 importes);
 // +3 puntos 65 % y +4,1 %; línea normal 56 % y +4,6 % (bache 26). Mismo dinero, muchos menos fallos. `acierto` = el más bajo de los dos estudios.
@@ -47,12 +51,14 @@ export function candidatos(evs, ahora = Date.now(), horas = REGLA.horas) {
   }
   return out;
 }
-/** Viento previsto (mph, 10 m) a la hora del saque. */
+/** Viento previsto (mph, 10 m) a la hora del saque con 2 días y con 1 día de antelación: { d2, d1 } (misma fuente que el estudio). */
 export async function vientoPrevisto(lat, lon, iso, fetchFn = globalThis.fetch) {
-  const d = await json(fetchFn, `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=wind_speed_10m&wind_speed_unit=mph&timezone=UTC&forecast_days=4`);
-  const hora = iso.slice(0, 13) + ':00', i = d.hourly?.time?.indexOf(hora);
-  return i >= 0 ? Number(d.hourly.wind_speed_10m[i]) : null;
+  const d = await json(fetchFn, `https://previous-runs-api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=wind_speed_10m_previous_day1,wind_speed_10m_previous_day2&wind_speed_unit=mph&timezone=UTC&forecast_days=4`);
+  const i = d.hourly?.time?.indexOf(iso.slice(0, 13) + ':00') ?? -1, v = (k) => { const x = i >= 0 ? d.hourly[`wind_speed_10m_previous_day${k}`]?.[i] : null; return x == null ? null : Number(x); };
+  return { d2: v(2), d1: v(1) };
 }
+/** Viento confirmado: las dos previsiones llegan al mínimo. */
+export const confirmado = (v, min = REGLA.vientoMin) => v?.d2 != null && v?.d1 != null && v.d2 >= min && v.d1 >= min;
 /** Precio del «Menos» en Smarkets (exchange con API pública, sin clave) para la línea del aviso y las más altas (+0,5/+1).
  *  Devuelve [{linea, cuota, neta}] ordenado por línea; vacío si no hay partido u oferta. Nunca lanza. */
 export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.now()) {
@@ -105,7 +111,8 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `🏈 <b>${p.visitante} @ ${p.local}</b>\n` +
     `🎯 <b>MENOS de ${coma(p.total + m.puntos)} puntos</b> · importe <b>${eur(p.importe)}</b>${horquilla() ? ` (confianza ${confianza('NFL_VIENTO')})` : ''}\n` +
     `🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n` +
-    `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n\n` +
+    `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n` +
+    (p.vientoAntes ? `✔️ <b>Confirmado</b>: la previsión del día anterior ya daba ${Math.round(p.vientoAntes)} mph\n` : '') + '\n' +
     `<b>DÓNDE APOSTAR</b> (la que pague más de las dos):\n` +
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${minBetfair(m.cuotaMin)}</b> (ya cuenta su comisión del 5 %).\n` +
     `🟢 <b>Bet365</b> → Fútbol americano → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'} → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${coma(m.cuotaMin, 2)}</b>.\n` +
@@ -121,8 +128,8 @@ export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   for (const c of candidatos(evs, ahora)) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);
     let v = null; try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); }
-    console.log(`· ${c.visitante} @ ${c.local}: total ${c.total} · viento previsto ${v ?? '?'} mph`);
-    if (v != null && v >= REGLA.vientoMin) out.push({ ...c, viento: v, cuotaMin: REGLA.cuotaMin, importe: stakeValor('NFL_VIENTO', 0, 1.91) });
+    console.log(`· ${c.visitante} @ ${c.local}: total ${c.total} · viento previsto hace un día ${v?.d2 ?? '?'} mph, ahora ${v?.d1 ?? '?'} mph${confirmado(v) ? ' → CONFIRMADO' : ''}`);
+    if (confirmado(v)) out.push({ ...c, viento: v.d1, vientoAntes: v.d2, cuotaMin: REGLA.cuotaMin, importe: stakeValor('NFL_VIENTO', 0, 1.91) });
   }
   return out;
 }
