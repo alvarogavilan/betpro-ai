@@ -1299,3 +1299,5 @@ Regla congelada (Bet365 + en contra en Betfair, coste completo en contra, EV ≥
 - **Límites:** cuotas de cierre de las dos casas, no cogidas a la vez; el precio en contra se deduce; sin cubrir ya se habían mirado estas ligas el 23/12 (+2,3 %, parte de los mismos partidos); falta ver el icono de la oferta en cada partido y que siga en 2027. El registro en papel con precios reales sigue sin cambios.
 
 **Avisos activados (25/12/2026, permiso del usuario):** `radar-betfair/src/cubierto-aviso.mjs`, 100 € en Bet365 y el importe exacto en contra. Cálculo con el 5 % de comisión. El aviso lleva la cuota mínima de Bet365 y la máxima de Betfair; solo se entra si se cumplen las dos y sale el icono. El balance suma el neto de las dos apuestas, aparte del porcentaje de aciertos. Las ligas de fuera se apuntan en `cand6`; los registros en papel anteriores no cambian. Para pararlo: `PAUSA_MANUAL.PAGO_CUBIERTO` en plan.mjs.
+
+**Parados el mismo 25/12/2026:** al usuario no le gusta este tipo de apuesta (en contra, muchas pérdidas pequeñas). `PAUSA_MANUAL.PAGO_CUBIERTO`; los dos avisos enviados pasan a papel.

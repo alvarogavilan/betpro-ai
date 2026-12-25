@@ -63,6 +63,8 @@ export const PAUSA_MANUAL = { NBA2_K2: 'pausa manual: esta temporada pierde (−
   // 25/12/2026: el usuario solo quiere recibir lo que debe apostar y delega la decisión. Acierta 62 de 122, solo paga la cuota mínima
   // en 8 de 42 avisos y a precios reales pierde un 6,6 % (scripts/comite/directo_precio_real)
   P1T_2GOLES: 'pausa manual: a precios reales pierde (−6,6 % en 234 avisos); solo en papel hasta que apruebe',
+  // 25/12/2026: aprobado, pero al usuario no le gusta apostar en contra ni las muchas pérdidas pequeñas: no se le envía
+  PAGO_CUBIERTO: 'pausa manual: el usuario no quiere este tipo de apuesta (dos casas, muchas pérdidas pequeñas)',
   ESPORTS: 'pausa manual: no supera el margen (872 variantes, 0 aprobadas; scripts/comite/mesa_esports); solo en papel' };
 export const pausaManual = (e, env = process.env) => (env.QUITAR_PAUSA_MANUAL === '1' ? null : PAUSA_MANUAL[e] || null);
 export function fijarSalud(s = {}) { for (const k of Object.keys(SALUD)) delete SALUD[k]; Object.assign(SALUD, s); }
