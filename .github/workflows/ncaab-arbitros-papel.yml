@@ -36,7 +36,7 @@ jobs:
           if [ $H -ge 16 ] || [ $H -lt 6 ] || [ "${{ inputs.modo }}" = "evaluar" ] || [ "${{ inputs.modo }}" = "prueba" ] || [ "${{ inputs.modo }}" = "historico" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "fuera de horario ($H UTC)"; fi
       - uses: actions/checkout@v4
         if: steps.hora.outputs.ok == '1'
-        with: { sparse-checkout: "scripts/comite/nba_estructural\nscripts/comite/ncaab_arbitros\nradar-betfair" }
+        with: { sparse-checkout: "scripts/comite/nba_estructural\nscripts/comite/ncaab_arbitros\nscripts/comite/ncaab_memoria\nradar-betfair" }
       - name: Traer la rama de datos
         if: steps.hora.outputs.ok == '1'
         run: |

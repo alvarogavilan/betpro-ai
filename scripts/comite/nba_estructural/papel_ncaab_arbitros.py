@@ -25,6 +25,8 @@ from zoneinfo import ZoneInfo
 
 DIR, MODO = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_arbitros'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_memoria'))
+import pistas as PI   # pista neutral que resta puntos, aprobada el 26/12/2026 (antes del partido, picks_pista.jsonl)
 import afinada as AF   # regla afinada, aprobada el 25/12/2026 (se apunta en picks_af.jsonl)
 EST_AF = os.path.join(DIR, 'estado_af.json.gz')
 os.makedirs(DIR, exist_ok=True)
@@ -300,6 +302,14 @@ def poner_dia_af(A, d):
     print(f'afinada al día: {d} con {len(P)} partidos')
 
 
+def vuelta_pistas(hoy):
+    n = PI.vuelta(DIR, hoy, datetime.now(timezone.utc), scoreboard, lineas, anexar, leer, os.path.join(os.path.dirname(os.path.abspath(PI.__file__)), 'estado_pista.json'))
+    if n:
+        print('pista neutral:', len(n), 'picks', [(p['pista'], p['memoria']) for p in n])
+        if os.environ.get('AVISO'):
+            subprocess.run(['node', os.path.join(os.path.dirname(os.environ['AVISO']), 'pista-aviso.mjs'), DIR, os.environ.get('LIBRO', 'registro')], timeout=120)
+
+
 def vuelta():
     E = cargar_estado()
     if E is None:
@@ -324,6 +334,10 @@ def vuelta():
             AF.dia(A, P, temp_de(d), d); AF.guardar(A, EST_AF)
         print(f'estado al día: {d} con {len(P)} partidos'); d += timedelta(days=1)
     guardar_estado(E)
+    try:
+        vuelta_pistas(hoy)
+    except Exception as ex:      # nunca debe parar los avisos de árbitros
+        print('pistas:', str(ex)[:300])
     # 2) partidos en juego
     vistos = {r['id'] for r in leer('vistos.jsonl')}
     picks = leer('picks.jsonl'); liq = {r['id'] for r in leer('liquidados.jsonl')}
