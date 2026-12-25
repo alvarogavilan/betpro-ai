@@ -3014,9 +3014,9 @@
 "neutral":true,
 "ciudad":"Honolulu",
 "estado":"HI",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":47.0,
+"as_":25.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
