@@ -1,7 +1,7 @@
 # Fútbol americano universitario: ¿hay otra baza como el viento? (26/12/2026; escrito antes de calcular ningún resultado)
 **Datos.** Líneas de cierre de cfbfastR-data 2006-2025 (mediana de las casas) y ESPN «core» para 2026; resultado, sede, césped y estadísticas de ESPN; tiempo de NASA POWER (medido) y Open-Meteo (previsto). Cuota supuesta 1,909 (−110) salvo que se diga otra cosa; en la robustez, línea y cuota de UNA casa concreta.
 **Árbitros.** ESPN no da el cuerpo arbitral del universitario en ninguna temporada (sondeo del 26/12: 0 de 34) y no hay otra fuente gratis y permitida. Lo más parecido: la conferencia del local, que es la que nombra el cuerpo arbitral.
-**Fases por temporada.** ENTRENO 2006-2015 · ELEGIR 2016-2019 · CIEGO 2020-2026. Para lo que solo exista desde 2022 (líneas de FCS): ENTRENO 2022-23 · ELEGIR 2024 · CIEGO 2025-26.
+**Fases por temporada.** ENTRENO 2006-2015 · ELEGIR 2016-2019 · CIEGO 2020-2026. Para lo que solo exista desde 2022 (líneas de FCS): ENTRENO 2021-23 · ELEGIR 2024 · CIEGO 2025-26 (ESPN trae líneas de FCS desde 2021).
 **Filtro.** Al ciego solo pasa lo que tenga n ≥ 40 y z > 1 en las dos primeras fases. Aprueba con ROI > 0 y z ≥ 2,4 en ciego, n ≥ 100 y mayoría de temporadas en positivo; después umbrales vecinos, quitar las 3 mejores categorías, línea un punto peor y 500 repartos al azar.
 **Partidos.** Terminados, con línea de total 25-95; z de memoria = puntos − línea, recortada a ±40; hándicap: margen del local + línea del local, recortado a ±40.
 
@@ -19,7 +19,7 @@ Hándicap: estadio (lado local) · visitante fuera de casa · conferencia del lo
 6. Césped: visitante que juega en casa en artificial y viene a natural, y al revés: total y hándicap.
 7. Triple opción con el reloj de 2023: academias y total, solo desde 2023; y dos equipos que corren ≥ 60 %.
 8. Regla del reloj de 2023: semanas 1-4 de 2023 (n pequeño, solo descriptivo) → si la línea tardó en bajar, el patrón valdría para el próximo cambio de regla.
-9. FCS contra FBS: total y hándicap; FCS contra FCS: total y hándicap (fases de 2022).
+9. FCS contra FBS: total y hándicap; FCS contra FCS: total y hándicap (fases de FCS).
 10. Desacuerdo entre casas (máximo − mínimo del total ≥ 2/3): hacia la casa más baja o más alta (línea floja), pagando la línea peor.
 11. Ritmo: los dos equipos con muchas/pocas jugadas por partido (10 % extremo de días anteriores).
 12. Suerte de campo corto: puntos por yarda de los dos equipos muy por encima/debajo de lo normal en sus partidos anteriores (≥ 3 partidos): el marcador reciente engaña → Menos / Más.
@@ -30,3 +30,10 @@ Hándicap: estadio (lado local) · visitante fuera de casa · conferencia del lo
 17. Frío para equipo de casa cálida: temperatura ≤ 5 °C y visitante de latitud < 33: hándicap y total.
 18. Prórroga del partido anterior: total del siguiente.
 Ya probado antes y NO se repite: viento, lluvia, frío y calor solos; academias solas; altitud por lista de equipos; descanso; entre semana; grandes favoritos; totales extremos; bowls a secas; semana 0-1; hora; Kalshi por partes; teasers.
+
+## Precisiones añadidas el 26/12 antes de calcular nada
+- Los bloques A y B (menos la regla 9) usan solo partidos entre dos equipos FBS. División de cada equipo y temporada: calendario de cfbfastR-data; 2026 hereda la de 2025.
+- La memoria también se prueba en FCS (los dos equipos FCS) con sus fases: solo «conferencia del local», «local en la temporada» y «visitante en la temporada».
+- Lo que use la línea de apertura (solo 2023-26) no puede pasar las tres fases con muestra: no se prueba.
+- Desde 2021 hay línea y cuota reales de DraftKings/ESPN BET (cierre): se usan para medir el precio real de lo que llegue al ciego.
+- La temperatura y el punto de rocío del ciego son medidos, no previstos: a su favor; si algo aprueba por ahí hay que repetirlo con previsión.
