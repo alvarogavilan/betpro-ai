@@ -1258,3 +1258,16 @@ La parte de la 3.ª regla que menos falla: 7.404 apuestas, 61,3 % cobradas, +2,1
 
 Precio real en Smarkets justo antes del partido (31 partidos NFL, dic 2026, con o sin viento; a favor, sin comisión): +5 mediana 1,48 (llega a 1,48 en 11 de 20), +3 mediana 1,60. En 17 de 31 paga una de las dos. Con el otro estudio (1.328 partidos, viento medido) +5 acierta el 70,0 %: +3,6 % a 1,48. **Límites:** la línea +5 se eligió viendo estos datos, no hay historial de su cuota y no se sabe el margen de Bet365. Por eso el aviso es una escalera con cuotas mínimas: +5 a 1,48, si no +3 a 1,60, si no la normal a 1,87.
 El **empate** pasa a papel: seguía enviándose marcado como «prueba» y su ventaja encogida es del +0,2 %.
+
+## Buscando otro filón como el viento: hándicap, más partidos, viento en Betfair y lluvia prevista (25/12/2026)
+**Cuatro estudios, 0 aprobadas.** Carpetas `viento_handicap/`, `viento_futbol_betfair/`, `lluvia_goles/`, con el protocolo escrito antes de mirar.
+1) **NFL, viento en hándicap y ganador:** 0 de 14. Lo mejor (no favorito +0,5 a +3) falla a ciegas (−2,1 %).
+2) **NFL, ampliar a más partidos con la línea segura (+5 a 1,48):** 0 de 12. Sin viento, +5 pierde un 4,2 % (2.563 partidos): la ventaja viene del viento, no de la línea.
+Con 9-10 mph da +3,4 % (n 253, z 0,78), con 8-9 mph −0,3 % y −12,5 % a ciegas. Frío, calor, total alto, total bajo y diciembre-febrero: nada. El corte de 10 mph se queda.
+3) **Fútbol, viento ≥30 km/h → Menos 2,5 en Betfair:** 0 de 12 y el modelo tampoco. El efecto existe (−2,3 % de goles frente al mercado, z −3,30, mismo signo en las tres fases),
+pero es pequeño: con la comisión del 5 % se esperaba −0,2 % y con la del 2 % +1,4 %. En 640 partidos con precio real de Betfair salió +3,8 % y +5,4 % (z 0,93 con el 5 %): puede ser suerte.
+4) **Fútbol, lluvia PREVISTA → Más 2,5:** la pista era muy fuerte con lluvia medida (≥5 mm: +8,5 % de goles, z 4,42; 1.030 partidos). Se bajó la previsión del GFS de las 00 UTC
+del día del partido (1.326 días, 34.051 partidos). Umbral elegido ≥4 mm: ELEGIR +7,2 % (n 202), **CIEGO +0,2 % a Bet365 (n 304, z 0,04) y −3,2 % a Betfair con el 5 %** → **no aprueba**.
+Goles frente al mercado con ≥4 mm previstos: +10,8 % en ELEGIR y +3,3 % a ciegas. La previsión acierta poco la lluvia fuerte de un sitio y una hora: de 294 partidos con >5 mm previstos
+y dato de estación, solo 136 pasaron de 5 mm. Con ≥1 mm los goles suben ~4 % en las dos fases, pero no paga el margen (+1,2 % a ciegas, z 0,53).
+**Límites:** solo la pasada de las 00 UTC de un modelo; la pista ya se había visto con parte de estos partidos.
