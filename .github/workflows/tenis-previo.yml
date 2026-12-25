@@ -1,0 +1,27 @@
+name: Tenis antes del partido — libro de Kalshi hora a hora
+# Solo datos para scripts/comite/tenis_previo → release «tenis-fondo». No envía nada ni toca picks.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: tenis-previo-datos
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/tenis_previo }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Descargar
+        run: |
+          mkdir -p d
+          gh release download tenis-fondo -R "${{ github.repository }}" -p kalshi_mercados.jsonl.gz -D .
+          MINUTOS=325 python3 scripts/comite/tenis_previo/descarga_kalshi_previo.py kalshi_mercados.jsonl.gz d/kalshi_previo.jsonl.gz 2>&1 | tee d/log_kalshi_previo.txt
+      - name: Subir
+        if: always()
+        run: for f in d/*; do [ -s "$f" ] && gh release upload tenis-fondo "$f" -R "${{ github.repository }}" --clobber || true; done
