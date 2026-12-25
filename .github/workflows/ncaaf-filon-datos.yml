@@ -20,6 +20,9 @@ jobs:
           case "$MODO" in
             sondeo) python3 -I $S sondeo ;;
             espn) F=ncaaf__espn_$Y.jsonl.gz; python3 -I $S espn "$Y" $F; gh release upload biblioteca-datos $F -R "$R" --clobber ;;
-            tiempo) E=ncaaf__espn_$Y.jsonl.gz; F=ncaaf__tiempo_$Y.json.gz; gh release download biblioteca-datos -p $E -R "$R"; python3 -I $S tiempo "$Y" $E $F; gh release upload biblioteca-datos $F -R "$R" --clobber ;;
+            sedes) gh release download biblioteca-datos -p 'ncaaf__espn_*.jsonl.gz' -R "$R"; python3 -I $S sedes ncaaf__sedes.json ncaaf__espn_*.jsonl.gz; gh release upload biblioteca-datos ncaaf__sedes.json -R "$R" --clobber ;;
+            tiempo) E=ncaaf__espn_$Y.jsonl.gz; F=ncaaf__tiempo_$Y.json.gz; gh release download biblioteca-datos -p $E -p ncaaf__sedes.json -R "$R"
+              curl -sfL -m 120 -o l.csv.gz https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/betting/csv/cfb_line_odds.csv.gz
+              python3 -I $S tiempo "$Y" $E ncaaf__sedes.json l.csv.gz $F; gh release upload biblioteca-datos $F -R "$R" --clobber ;;
             viento) gh run download 48241140357 -n ncaaf -D v -R "$R"; ls -la v; tar czf ncaaf__viento_9dic.tgz -C v .; gh release upload biblioteca-datos ncaaf__viento_9dic.tgz -R "$R" --clobber ;;
           esac

@@ -1,0 +1,32 @@
+# Fútbol americano universitario: ¿hay otra baza como el viento? (26/12/2026; escrito antes de calcular ningún resultado)
+**Datos.** Líneas de cierre de cfbfastR-data 2006-2025 (mediana de las casas) y ESPN «core» para 2026; resultado, sede, césped y estadísticas de ESPN; tiempo de NASA POWER (medido) y Open-Meteo (previsto). Cuota supuesta 1,909 (−110) salvo que se diga otra cosa; en la robustez, línea y cuota de UNA casa concreta.
+**Árbitros.** ESPN no da el cuerpo arbitral del universitario en ninguna temporada (sondeo del 26/12: 0 de 34) y no hay otra fuente gratis y permitida. Lo más parecido: la conferencia del local, que es la que nombra el cuerpo arbitral.
+**Fases por temporada.** ENTRENO 2006-2015 · ELEGIR 2016-2019 · CIEGO 2020-2026. Para lo que solo exista desde 2022 (líneas de FCS): ENTRENO 2022-23 · ELEGIR 2024 · CIEGO 2025-26.
+**Filtro.** Al ciego solo pasa lo que tenga n ≥ 40 y z > 1 en las dos primeras fases. Aprueba con ROI > 0 y z ≥ 2,4 en ciego, n ≥ 100 y mayoría de temporadas en positivo; después umbrales vecinos, quitar las 3 mejores categorías, línea un punto peor y 500 repartos al azar.
+**Partidos.** Terminados, con línea de total 25-95; z de memoria = puntos − línea, recortada a ±40; hándicap: margen del local + línea del local, recortado a ±40.
+
+## Bloque A: memoria (media encogida S/(n+K) de días anteriores; vida media 2 años o sin olvido; K 5 o 20; dos lados; 10 % extremo de la fase anterior)
+Total: estadio · sede neutral · local en su estadio · local en la temporada · visitante en la temporada · pareja · conferencia del local (cuerpo arbitral) · conferencia del local en la temporada · estado · hora local · tipo de césped × estado.
+Hándicap: estadio (lado local) · visitante fuera de casa · conferencia del local contra visitante de otra conferencia.
+«En la temporada» y «sede neutral» usan los mismos parámetros. Percentil del corte: el de la fase anterior.
+
+## Bloque B: reglas físicas y humanas (una por línea, umbrales fijados aquí; cada una en los dos lados, Menos y Más, o los dos lados del hándicap)
+1. Viento ≥ 10/15 mph y los dos equipos corren poco/mucho (pase esperado de los dos ≥ 55 % o ≤ 45 % de jugadas, media de días anteriores de la temporada).
+2. Ráfagas ≥ 25/30/35 mph; ráfaga ≥ 15 mph por encima del viento.
+3. Calor húmedo: punto de rocío ≥ 21/23 °C y temperatura ≥ 27/30 °C.
+4. Bowls (postemporada sin eliminatoria): total; línea de total que sube/baja; favorito ≥ 7; entrenador nuevo no se conoce en los datos (no se prueba).
+5. Altitud ≥ 1.300 m con visitante de < 500 m: total y hándicap; total de 1.ª mitad no hay línea.
+6. Césped: visitante que juega en casa en artificial y viene a natural, y al revés: total y hándicap.
+7. Triple opción con el reloj de 2023: academias y total, solo desde 2023; y dos equipos que corren ≥ 60 %.
+8. Regla del reloj de 2023: semanas 1-4 de 2023 (n pequeño, solo descriptivo) → si la línea tardó en bajar, el patrón valdría para el próximo cambio de regla.
+9. FCS contra FBS: total y hándicap; FCS contra FCS: total y hándicap (fases de 2022).
+10. Desacuerdo entre casas (máximo − mínimo del total ≥ 2/3): hacia la casa más baja o más alta (línea floja), pagando la línea peor.
+11. Ritmo: los dos equipos con muchas/pocas jugadas por partido (10 % extremo de días anteriores).
+12. Suerte de campo corto: puntos por yarda de los dos equipos muy por encima/debajo de lo normal en sus partidos anteriores (≥ 3 partidos): el marcador reciente engaña → Menos / Más.
+13. Pérdidas de balón: diferencia media por partido extrema (suerte) → contra el equipo afortunado al hándicap.
+14. Público: estadio a < 50 % de lo habitual no se conoce antes; no se prueba.
+15. Partido con viaje de ≥ 2/3 husos y saque a mediodía local (visitante del oeste): hándicap y total.
+16. Descanso corto de los dos (≤ 6 días) y semana de descanso de los dos (≥ 12): total.
+17. Frío para equipo de casa cálida: temperatura ≤ 5 °C y visitante de latitud < 33: hándicap y total.
+18. Prórroga del partido anterior: total del siguiente.
+Ya probado antes y NO se repite: viento, lluvia, frío y calor solos; academias solas; altitud por lista de equipos; descanso; entre semana; grandes favoritos; totales extremos; bowls a secas; semana 0-1; hora; Kalshi por partes; teasers.

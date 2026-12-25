@@ -76,7 +76,62 @@ def sondeo():
             o = get(f'{CORE}/events/{e["id"]}/competitions/{e["id"]}/officials'); print('     core/officials', str((o or {}).get('items'))[:260], flush=True)
 
 
+EST = dict(AL='Alabama',AK='Alaska',AZ='Arizona',AR='Arkansas',CA='California',CO='Colorado',CT='Connecticut',DE='Delaware',FL='Florida',GA='Georgia',HI='Hawaii',ID='Idaho',IL='Illinois',IN='Indiana',IA='Iowa',KS='Kansas',KY='Kentucky',LA='Louisiana',ME='Maine',MD='Maryland',MA='Massachusetts',MI='Michigan',MN='Minnesota',MS='Mississippi',MO='Missouri',MT='Montana',NE='Nebraska',NV='Nevada',NH='New Hampshire',NJ='New Jersey',NM='New Mexico',NY='New York',NC='North Carolina',ND='North Dakota',OH='Ohio',OK='Oklahoma',OR='Oregon',PA='Pennsylvania',RI='Rhode Island',SC='South Carolina',SD='South Dakota',TN='Tennessee',TX='Texas',UT='Utah',VT='Vermont',VA='Virginia',WA='Washington',WV='West Virginia',WI='Wisconsin',WY='Wyoming',DC='District of Columbia')
+
+
+def lee(f): return [json.loads(l) for l in gzip.open(f, 'rt')]
+
+
+def sedes(fs, out):
+    """coordenadas, altitud, huso y si es cubierto, de cada estadio (sin adivinar: estado o país tienen que coincidir)"""
+    V = {}
+    for f in sorted(fs):
+        for g in lee(f):
+            if g['sede'].get('id'): V[g['sede']['id']] = g['sede']
+    for i, v in V.items():
+        c = get(f'{CORE}/venues/{i}'); v['cubierto'] = (c or {}).get('indoor'); v['aforo'] = (c or {}).get('capacity')
+        if not v.get('ciudad'): continue
+        r = (get('https://geocoding-api.open-meteo.com/v1/search?count=20&name=' + urllib.parse.quote(v['ciudad'].replace('St. ', 'Saint '))) or {}).get('results') or []
+        if v.get('estado') in EST: r = [x for x in r if x.get('country_code') == 'US' and x.get('admin1') == EST[v['estado']]]
+        if r: v.update(lat=r[0]['latitude'], lon=r[0]['longitude'], alt=r[0].get('elevation'), tz=r[0].get('timezone'), geo=f"{r[0]['name']}, {r[0].get('admin1')}, {r[0].get('country_code')}")
+        time.sleep(.1)
+    print('sedes', len(V), 'con coordenadas', sum('lat' in v for v in V.values()), 'cubiertas', sum(v['cubierto'] is True for v in V.values()), flush=True)
+    json.dump(V, open(out, 'w'), ensure_ascii=False)
+
+
+def tiempo(y, fe, fs, fl, out):
+    """NASA POWER por estadio y temporada (medido, 2006-2026) y ráfagas de Open-Meteo por partido (archivo 2015-21; previsión 2026)"""
+    import csv
+    V = json.load(open(fs)); L = set()
+    for r in csv.DictReader(gzip.open(fl, 'rt')):
+        if r['market_type'] == 'total':
+            try: L.add(str(int(float(r['game_id']))))
+            except ValueError: pass
+    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core'))) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
+    G = {}; W = {}
+    for g in P: v = V[g['sede']['id']]; G.setdefault((round(v['lat'], 2), round(v['lon'], 2)), []).append(g)
+    print(y, 'partidos', len(P), 'puntos', len(G), flush=True)
+    for (la, lo), gs in G.items():
+        f = sorted(g['fecha'][:10].replace('-', '') for g in gs); a = min(f); b = min((dt.datetime.strptime(max(f), '%Y%m%d') + dt.timedelta(days=1)).strftime('%Y%m%d'), dt.date.today().strftime('%Y%m%d'))
+        d = get(f'https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,T2M,T2MDEW,RH2M,PRECTOTCORR,PS&community=RE&latitude={la}&longitude={lo}&start={a}&end={b}&format=JSON&time-standard=UTC')
+        pa = ((d or {}).get('properties') or {}).get('parameter') or {}
+        for g in gs:
+            t = g['fecha'][:13].replace('-', '').replace('T', ''); h1 = (dt.datetime.strptime(t, '%Y%m%d%H') + dt.timedelta(hours=1)).strftime('%Y%m%d%H')
+            W[g['id']] = {k: [None if (pa.get(k) or {}).get(h) in (None, -999, -999.0) else pa[k][h] for h in (t, h1)] for k in pa}
+        time.sleep(.5)
+    if 2015 <= y <= 2021 or y >= 2026:
+        for g in P:
+            v = V[g['sede']['id']]; d1 = g['fecha'][:10]; h = 'archive-api.open-meteo.com/v1/archive' if y <= 2021 else 'historical-forecast-api.open-meteo.com/v1/forecast'
+            d = (get(f"https://{h}?latitude={v['lat']}&longitude={v['lon']}&start_date={d1}&end_date={d1}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m,precipitation&wind_speed_unit=mph&timezone=UTC") or {}).get('hourly')
+            if d: i = int(g['fecha'][11:13]); W.setdefault(g['id'], {})['om'] = {k: d[k][i] for k in d if k != 'time'}
+            time.sleep(.8)
+    print(y, 'con tiempo', len(W), 'con ráfaga', sum('om' in w for w in W.values()), flush=True)
+    json.dump(W, gzip.open(out, 'wt'))
+
+
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'sondeo': sondeo()
     elif m == 'espn': espn(int(sys.argv[2]), sys.argv[3])
+    elif m == 'sedes': sedes(sys.argv[3:], sys.argv[2])
+    elif m == 'tiempo': tiempo(int(sys.argv[2]), *sys.argv[3:7])
