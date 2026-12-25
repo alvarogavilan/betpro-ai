@@ -1,17 +1,17 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 20:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 21:16 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 25 | 10 | 15 | 2550 € | −659,00 € | -25,8 % |
+| **Total** | 26 | 11 | 15 | 2650 € | −572,00 € | -21,6 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| nfl | 11 | 7 | 4 | 1050 € | +165,50 € | 15,8 % |
-| 2026-12 | 25 | 10 | 15 | 2550 € | −659,00 € | -25,8 % |
+| nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
+| 2026-12 | 26 | 11 | 15 | 2650 € | −572,00 € | -21,6 % |
 
 ## Picks
 
@@ -77,7 +77,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-23 | directo_lab | Portimonense – Lusitania Lourosa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | Vllaznia – Vora | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-23 | directo_lab | RS Berkane – Widad Temara | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
-| 2026-12-23 | nfl | Green Bay Packers @ Chicago Bears | Menos de 48,5 puntos (viento 14 mph) | 1,87 | 100 € | ⏳  |  |
+| 2026-12-23 | nfl | Green Bay Packers @ Chicago Bears | Menos de 48,5 puntos (viento 14 mph) | 1,87 | 100 € | ✅ 21-19 | +87,00 € |
 | 2026-12-23 | nfl | Houston Texans @ Philadelphia Eagles | Menos de 36,5 puntos (viento 14 mph) | 1,87 | 100 € | ✅ 13-17 | +87,00 € |
 | 2026-12-23 | directo_lab | Ajman – Al-Wasl | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-23 | directo_lab | RS Berkane – Widad Temara | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
