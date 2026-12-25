@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T01:14:31Z",
+ "t": "2026-12-25T02:14:17Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -34,7 +34,7 @@
   "2026-12-25": {
    "american_football_match": 4,
    "basketball_match": 17,
-   "football_match": 23,
+   "football_match": 24,
    "tennis_match": 2
   },
   "2026-12-26": {
@@ -49,7 +49,8 @@
    "ice_hockey_match": 42,
    "rugby_union_match": 18,
    "football_match": 33,
-   "tennis_match": 2
+   "tennis_match": 2,
+   "basketball_match": 1
   },
   "2026-12-28": {
    "american_football_match": 1,
@@ -70,9 +71,9 @@
   "2026-12-22": 305,
   "2026-12-23": 620,
   "2026-12-24": 409,
-  "2026-12-25": 31,
+  "2026-12-25": 32,
   "2026-12-26": 183,
-  "2026-12-27": 103,
+  "2026-12-27": 104,
   "2026-12-28": 5
  },
  "eventos_con_resultado": 1317,

@@ -9067,7 +9067,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9076,7 +9076,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9085,7 +9085,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9094,7 +9094,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9103,7 +9103,7 @@
   "ciudad": "World",
   "pais": "ARE",
   "capacidad": 3000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9112,7 +9112,7 @@
   "ciudad": "World",
   "pais": "ARE",
   "capacidad": 42000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9121,7 +9121,7 @@
   "ciudad": null,
   "pais": "ARE",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9130,7 +9130,7 @@
   "ciudad": null,
   "pais": "TUN",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9180,6 +9180,24 @@
   "lat": 35.3721,
   "lon": -119.0137,
   "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Al-Ramtha|JOR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JOR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Tasmania Jewels|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
   "cubierta": true
  }
 }
