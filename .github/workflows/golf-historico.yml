@@ -1,0 +1,16 @@
+# Golf: rondas de ESPN anteriores a 2023 (memoria de campo). scripts/comite/golf_olas/historico.py
+name: golf-historico
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { b: ['pga:2018-2022', 'pga:2013-2017', 'eur:2019-2023', 'eur:2014-2018'] } }
+    env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/golf_olas }
+      - run: python3 -I -c "import sys; sys.path.insert(0, 'scripts/comite/golf_olas'); import historico; historico.main('d', '${{ matrix.b }}')"
+      - if: always()
+        run: F="golfhist__$(echo '${{ matrix.b }}' | tr ':-' '__').tar"; tar -cf "$F" -C d hist && ls -la "$F" && gh release upload biblioteca-datos "$F" -R "${{ github.repository }}" --clobber
