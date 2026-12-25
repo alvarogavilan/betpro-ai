@@ -22,3 +22,11 @@ Explicación posible (a posteriori): la «nueva» mezcla suplencias por decisió
 - **Dos pruebas y nada más**, con baja confirmada (faltó el partido anterior y no sale en el quinteto), peso ≥ 20 %: (H) contra su equipo al hándicap de cierre; (T) Menos del total.
 - Como la hipótesis ha cambiado al ver datos, cada una aprueba solo con z ≥ 2,24, ≥ 3 de 5 temporadas positivas y ganancia también en el femenino (mismo cálculo, sin elegir nada).
 - Los otros pesos (15 % y 25 %) se enseñan solo como información.
+
+## Resultado del examen masculino (25/12/2026, abierto una vez): NO aprueba
+- (H) contra su equipo, peso ≥ 20 %: **+0,7 %** (n 679, z 0,19). (T) Menos del total ≥ 20 %: **−3,0 %** (n 782, z −0,90). Pedían z ≥ 2,24.
+- La línea masculina ya cuenta casi toda la baja: el equipo sin su estrella solo rinde 1,3 puntos peor que la línea.
+## Pistas que quedan en papel (reglas congeladas; examen el 13/04/2027 con partidos del 26/12/2026 al 10/04/2027)
+- **F. Femenino, falta una titular fija con peso ≥ 20 % (baja nueva o ya conocida) → contra su equipo al hándicap de cierre.** Hasta 2023: +11,7 % (n 473, z 2,81). Desde 2024: +4,3 % (n 261, z 0,74). El equipo rinde 2,6 puntos peor que la línea. No aprueba: era solo la confirmación de una regla masculina que ha fallado, y lo reciente es flojo.
+- **M. Masculino, baja que ya venía del partido anterior con peso ≥ 25 % → Menos del total.** +9,3 % (n 152), +15,0 % (n 171) y +7,7 % (n 236, z 1,27). No aprueba: es uno de los pesos que se miraban solo como información.
+- Cada una aprueba con n ≥ 60 en los partidos nuevos, ganancia > 0 y z ≥ 1,96 juntando los nuevos con los de 2024 en adelante (F) o de 2022 en adelante (M). Antes de avisar, comprobar el precio real en directo.

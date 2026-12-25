@@ -1,0 +1,21 @@
+ncaaw partidos con quinteto 46054 con hándicap 12092 con total 12092 {2019: np.int64(1), 2020: np.int64(270), 2021: np.int64(328), 2022: np.int64(1274), 2023: np.int64(4859), 2024: np.int64(2908), 2025: np.int64(1201), 2026: np.int64(899), 2027: np.int64(352)}
+== nueva 
+contra, hándicap  ≥15% 3 examen n   965 acierta 55.1% ROI +2.0% z 0.68 | 2020:-17(16) 2021:+39(28) 2022:+11(89) 2023:-2(483) 2024:-6(188) 2025:+24(78) 2026:+7(68) 2027:-11(15)
+Menos total       ≥15% 3 examen n  1036 acierta 54.7% ROI +1.3% z 0.47 | 2020:-6(16) 2021:-11(29) 2022:+19(99) 2023:+3(522) 2024:-2(196) 2025:-1(85) 2026:-22(71) 2027:+6(18)
+    margen medio a favor de la apuesta +1.52 puntos · total − línea -1.12
+contra, hándicap  ≥20% 3 examen n   433 acierta 58.9% ROI +9.2% z 2.09 | 2020:-5(6) 2021:+19(14) 2022:+18(49) 2023:+9(222) 2024:-4(82) 2025:+42(25) 2026:+16(28) 2027:-45(7)
+Menos total       ≥20% 3 examen n   471 acierta 57.4% ROI +6.5% z 1.55 | 2020:-38(6) 2021:-14(15) 2022:+29(54) 2023:+6(240) 2024:+4(88) 2025:+14(28) 2026:-11(30) 2027:+15(10)
+    margen medio a favor de la apuesta +2.25 puntos · total − línea -1.66
+contra, hándicap  ≥25% 3 examen n   191 acierta 59.2% ROI +9.6% z 1.45 | 2020:-100(1) 2021:+31(7) 2022:+27(20) 2023:+6(97) 2024:+6(40) 2025:+48(10) 2026:+17(13) 2027:-100(3)
+Menos total       ≥25% 3 examen n   210 acierta 56.7% ROI +5.3% z 0.83 | 2020:-100(1) 2021:-31(8) 2022:+46(24) 2023:+1(105) 2024:-2(43) 2025:+54(11) 2026:-12(13) 2027:-24(5)
+    margen medio a favor de la apuesta +2.03 puntos · total − línea -1.24
+== vieja (control)
+contra, hándicap  ≥15% 3 examen n   583 acierta 54.7% ROI +1.4% z 0.37 | 2020:+8(14) 2021:+13(13) 2022:+13(66) 2023:+3(274) 2024:-3(118) 2025:-17(50) 2026:+4(35) 2027:+3(13)
+Menos total       ≥15% 3 examen n   624 acierta 55.5% ROI +2.9% z 0.79 | 2020:+35(14) 2021:-14(13) 2022:+1(75) 2023:+8(296) 2024:-3(123) 2025:-6(52) 2026:-5(36) 2027:-11(15)
+    margen medio a favor de la apuesta +1.90 puntos · total − línea -2.07
+contra, hándicap  ≥20% 3 examen n   269 acierta 59.1% ROI +9.5% z 1.70 | 2020:+34(7) 2021:+32(7) 2022:+17(26) 2023:+13(120) 2024:+9(59) 2025:-6(22) 2026:-14(20) 2027:-4(8)
+Menos total       ≥20% 3 examen n   289 acierta 55.4% ROI +2.7% z 0.49 | 2020:+35(7) 2021:-47(7) 2022:-16(32) 2023:+6(128) 2024:+7(62) 2025:+6(23) 2026:-5(20) 2027:+14(10)
+    margen medio a favor de la apuesta +3.22 puntos · total − línea -2.18
+contra, hándicap  ≥25% 3 examen n   109 acierta 64.2% ROI +18.8% z 2.20 | 2020:-6(2) 2021:+48(5) 2022:+8(7) 2023:+21(47) 2024:+21(29) 2025:+5(9) 2026:+9(7) 2027:+27(3)
+Menos total       ≥25% 3 examen n   117 acierta 51.3% ROI -5.4% z -0.63 | 2020:-7(2) 2021:-25(5) 2022:-100(8) 2023:+4(51) 2024:+7(31) 2025:+25(9) 2026:-18(7) 2027:-52(4)
+    margen medio a favor de la apuesta +4.71 puntos · total − línea -1.82

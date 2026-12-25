@@ -1320,3 +1320,7 @@ La mejor ventaja encontrada fuera del viento de la NFL, con la misma idea: una c
 
 ## NFL y NCAAF: líneas seguras con precio real (25/12/2026, scripts/comite/nfl_margen/)
 0 de 179 combinaciones de hándicap y total con margen; de media −3,3 % en el tramo ciego. Dar margen no gana por sí solo. Pista en papel: no favorito +1,5/+2,5 con total < 45 y 4-5 puntos más (positivo desde 2013; todo el histórico +2,5 a +3,5 %, z ~1).
+
+## Más bazas «que se ven al empezar»: árbitro en otros mercados y estrella fuera del quinteto (25/12/2026): 0 aprueban
+- **Árbitro** (scripts/comite/arbitros_mas/): 2.ª parte al descanso −3,7 % y −1,0 %; femenino −3,3 % (n 1.104); WNBA −12,0 % (n 115); hándicap −7,5 % (n 3.871). Solo vale para el total del universitario masculino.
+- **Estrella fuera del quinteto** (scripts/comite/quinteto/): 17 temporadas masculinas y 9 femeninas. Masculino, examen 2021-26: contra su equipo +0,7 % (n 679), Menos −3,0 % (n 782). Dos pistas en papel (femenino al hándicap y masculino ≥ 25 % al Menos) con examen el 13/04/2027.
