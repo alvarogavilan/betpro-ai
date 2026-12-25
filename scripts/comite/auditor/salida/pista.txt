@@ -1,0 +1,51 @@
+a) réplica n   887 acierta 59.2% ROI +12.5% z +3.99 (z por día +4.23) 
+   antes n   590 acierta 59.1% ROI +12.7% z +3.31 | 2020-26 n   297 acierta 59.2% ROI +12.0% z +2.23 (z por día +2.41)
+d) cuota real en 31% fuentes {'sbr': 616, 'espn': 271} | a 1,909 fija n   887 acierta 59.2% ROI +12.7% z +4.07 | cuota media ciego 1.894
+        count      mean       min       max
+fuente                                     
+espn    271.0  1.893004  1.724638  1.952381
+sbr     616.0  1.909000  1.909000  1.909000
+b) neutrales sbr  n 6325 pendiente resultado~movimiento 1.09 ± 0.07 · movimiento medio -0.38 · |mov|>8: 0.9%
+b) neutrales espn n 2498 pendiente resultado~movimiento 1.14 ± 0.12 · movimiento medio -0.46 · |mov|>8: 0.6%
+b) regla     sbr  n 580 pendiente resultado~movimiento 1.16 ± 0.26 · movimiento medio -1.11 · |mov|>8: 0.5%
+b) regla     espn n 161 pendiente resultado~movimiento 0.95 ± 0.40 · movimiento medio -0.93 · |mov|>8: 1.2%
+b) todos     sbr  n 46149 pendiente resultado~movimiento 1.11 ± 0.03 · movimiento medio +0.18 · |mov|>8: 0.6%
+b) todos     espn n 19114 pendiente resultado~movimiento 1.02 ± 0.05 · movimiento medio +0.09 · |mov|>8: 0.5%
+   SBR y ESPN a la vez 18492 dif media -0.0 |dif|>2 0.011626649361886222
+c) neutrales en la pista habitual del local (regla) 0.014 n    12 acierta 54.5% ROI +3.8% z +0.14 | resto n   875 acierta 59.2% ROI +12.6% z +4.00
+   en esas sedes, partidos NO marcados neutral 4636
+e) apertura n   741 acierta 61.1% ROI +16.5% z +4.83 (z por día +4.96) | 2020-26 n   188 acierta 62.8% ROI +19.8% z +2.94 | movimiento -1.07 | mismos al cierre n   741 acierta 59.4% ROI +12.9% z +3.79
+    BetfairSportsbook n    90 acierta 56.7% ROI +4.6% z +0.48 dif con cierre 0.03
+    CG Technology n   106 acierta 56.3% ROI +7.3% z +0.80 dif con cierre 0.1
+    Caesar's n   114 acierta 53.5% ROI +2.2% z +0.24 dif con cierre 0.07
+    Caesars (New Jersey) n   120 acierta 55.6% ROI +5.9% z +0.69 dif con cierre -0.0
+    Caesars Sportsbook n   260 acierta 54.3% ROI +3.5% z +0.60 dif con cierre -0.01
+    Caesars Sportsbook (Colorado) n   138 acierta 55.6% ROI +6.0% z +0.74 dif con cierre -0.12
+    Caesars Sportsbook (New Jersey) n   129 acierta 54.4% ROI +3.8% z +0.46 dif con cierre -0.08
+    Caesars Sportsbook (Pennsylvania) n    85 acierta 59.8% ROI +13.6% z +1.35 dif con cierre 0.04
+    Caesars Sportsbook (Tennessee) n    65 acierta 51.6% ROI -3.0% z -0.26 dif con cierre -0.28
+    DraftKings n   229 acierta 58.8% ROI +12.3% z +1.99 dif con cierre -0.16
+    ESPN BET n   145 acierta 60.7% ROI +15.6% z +2.02 dif con cierre 0.01
+    MGM n   123 acierta 52.0% ROI -0.5% z -0.05 dif con cierre -0.0
+    PointsBet n   106 acierta 54.3% ROI +3.5% z +0.38 dif con cierre -0.12
+    SugarHouse n   171 acierta 56.5% ROI +7.6% z +1.05 dif con cierre 0.06
+    Unibet n   345 acierta 57.4% ROI +8.4% z +1.68 dif con cierre 0.21
+    Westgate n   237 acierta 58.3% ROI +10.9% z +1.80 dif con cierre 0.05
+    Wynn n    76 acierta 47.4% ROI -9.6% z -0.87 dif con cierre 0.13
+   varias casas: peor línea n   382 acierta 54.2% ROI +3.5% z +0.72 | mediana n   382 acierta 57.3% ROI +9.3% z +1.93 | mejor n   382 acierta 61.4% ROI +17.0% z +3.60
+f) memoria solo mismo torneo (≤30 días) ≤-3.19 n   382 acierta 55.7% ROI +6.3% z +1.30 | 2020-26 n   236 acierta 53.0% ROI +0.4% z +0.07 | r [0.012 0.049 0.027]
+f) memoria solo temporadas anteriores (>200 días) ≤-3.19 n   404 acierta 57.2% ROI +9.2% z +1.96 | 2020-26 n   236 acierta 56.2% ROI +6.7% z +1.09 | r [0.042 0.05  0.041]
+f) memoria solo año anterior (200-500) ≤-3.19 n   318 acierta 56.1% ROI +6.9% z +1.32 | 2020-26 n   227 acierta 50.7% ROI -3.8% z -0.60 | r [0.029 0.033 0.028]
+f) memoria solo más viejo (>500) ≤-3.19 n   177 acierta 61.4% ROI +17.0% z +2.44 | 2020-26 n   102 acierta 68.7% ROI +28.9% z +3.36 | r [0.052 0.052 0.036]
+h) ≤2019: n 5913 pendiente 0.35 ± 0.09, constante -0.36; en la cola memoria media -4.34 → esperado -1.89 puntos, real -2.54 ± 0.69; desv 16.6
+h) 2020-26: n 4210 pendiente 0.34 ± 0.12, constante +0.26; en la cola memoria media -4.37 → esperado -1.23 puntos, real -3.15 ± 0.87; desv 15.0
+i) P(≤11 de 26 | 59%) = 0.061 · i) P(≤11 de 26 | 56%) = 0.114 · i) P(≤11 de 26 | 54%) = 0.159 · i) P(≤11 de 26 | 50%) = 0.279 · 
+                               n         u         z
+pista                                               
+Acrisure Arena                14 -4.533597  3.035714
+Hard Rock Hotel Riviera Maya   4 -2.107143  9.250000
+Paycom Center                  1 -1.000000  5.500000
+Suncoast Credit Union Arena    7  2.665705 -2.785714
+temporadas ciego temp    2020    2021    2022    2023    2024    2025    2026
+size  28.000  59.000  49.000  43.000  40.000  52.000  26.000
+mean   0.159   0.119  -0.046   0.079   0.283   0.321  -0.191
