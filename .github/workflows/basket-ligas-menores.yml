@@ -1,0 +1,38 @@
+# Descarga ESPN de ligas de baloncesto menores (comité basket_pistas) → release biblioteca-datos, basketmenor__<liga>_<años>.jsonl.gz. Solo datos.
+name: basket-ligas-menores
+on:
+  push:
+    branches: [agente-basket]
+    paths: ['.github/workflows/basket-ligas-menores.yml', 'scripts/comite/basket_pistas/descarga_ligas.py']
+permissions:
+  contents: write
+jobs:
+  ligas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {l: nba-summer-las-vegas, a: 2015, b: 2026}
+          - {l: nba-summer-utah, a: 2015, b: 2026}
+          - {l: nba-summer-california, a: 2018, b: 2026}
+          - {l: nba-summer-sacramento, a: 2018, b: 2026}
+          - {l: nba-summer-golden-state, a: 2018, b: 2026}
+          - {l: nba-summer-orlando, a: 2014, b: 2018}
+          - {l: nba-development, a: 2017, b: 2020}
+          - {l: nba-development, a: 2021, b: 2023}
+          - {l: nba-development, a: 2024, b: 2026}
+          - {l: nbl, a: 2017, b: 2026}
+          - {l: fiba, a: 2014, b: 2026}
+          - {l: mens-olympics-basketball, a: 2016, b: 2026}
+          - {l: womens-olympics-basketball, a: 2016, b: 2026}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      F: basketmenor__${{ matrix.l }}_${{ matrix.a }}.jsonl.gz
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/comite/basket_pistas}
+      - run: python3 -I scripts/comite/basket_pistas/descarga_ligas.py ${{ matrix.l }} ${{ matrix.a }} ${{ matrix.b }} "$F"
+      - run: gh release upload biblioteca-datos "$F" -R "${{ github.repository }}" --clobber
