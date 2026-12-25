@@ -1,0 +1,40 @@
+
+#### comisión 5%
+Europa                                       n 1130 EV +3.12% real +5.61% z +2.25 · salta 34 (previsto 26.3, para empatar 19.8, prob. por azar 0.002)
+15 ligas de fuera                            n  246 EV +3.43% real +15.22% z +2.28 · salta 10 (previsto 4.9, para empatar 2.6, prob. por azar 0.000)
+TODO                                         n 1376 EV +3.17% real +7.33% z +3.09 · salta 44 (previsto 31.1, para empatar 22.1, prob. por azar 0.000)
+sin las 3 mayores ganancias                  n 1373 EV +3.17% real +5.34% z +2.58 · salta 41 (previsto 31.1, para empatar 23.7, prob. por azar 0.001)
+Bet365 NO supera a Betfair a favor           n  811 EV +2.77% real +8.76% z +2.48 · salta 31 (previsto 19.9, para empatar 16.2, prob. por azar 0.001)
+Bet365 supera a Betfair (¿atrasada?)         n  565 EV +3.75% real +5.28% z +1.92 · salta 13 (previsto 11.2, para empatar 5.7, prob. por azar 0.006)
+Bet365 ≥ 2 % por debajo de Betfair           n  441 EV +2.91% real +4.29% z +0.85 · salta 12 (previsto 11.3, para empatar 8.8, prob. por azar 0.182)
+fuera: solo ARG BRA MEX USA (oferta citada)  n  138 EV +3.35% real +14.02% z +1.62 · salta 5 (previsto 2.6, para empatar 1.3, prob. por azar 0.012)
+fuera: el resto                              n  108 EV +3.54% real +16.76% z +1.60 · salta 5 (previsto 2.2, para empatar 1.2, prob. por azar 0.009)
+cuota 1-2                                    n   85 EV +1.80% real +2.50% z +0.97 · salta 2 (previsto 1.6, para empatar 0.6, prob. por azar 0.134)
+cuota 2-3                                    n  202 EV +2.32% real -0.01% z -0.01 · salta 3 (previsto 5.0, para empatar 3.0, prob. por azar 0.582)
+cuota 3-5                                    n  612 EV +2.96% real +10.03% z +3.13 · salta 26 (previsto 14.2, para empatar 10.1, prob. por azar 0.000)
+cuota 5-12                                   n  477 EV +4.06% real +7.83% z +1.47 · salta 13 (previsto 10.3, para empatar 7.6, prob. por azar 0.048)
+  desde ago-2025, las dos zonas: 57 al mes
+  saldo  1000 €: esperado +59 €/mes, habría dado +97 · 15 apuestas/mes · meses verdes 28% · peor mes de cada 20: -80 € · años verdes 79%
+  saldo  3000 €: esperado +113 €/mes, habría dado +344 · 30 apuestas/mes · meses verdes 46% · peor mes de cada 20: -193 € · años verdes 86%
+  saldo  5000 €: esperado +139 €/mes, habría dado +423 · 39 apuestas/mes · meses verdes 53% · peor mes de cada 20: -269 € · años verdes 89%
+  saldo 10000 €: esperado +170 €/mes, habría dado +582 · 50 apuestas/mes · meses verdes 57% · peor mes de cada 20: -372 € · años verdes 88%
+
+#### comisión 2%
+Europa                                       n 2829 EV +3.04% real +5.36% z +3.87 · salta 80 (previsto 63.9, para empatar 42.9, prob. por azar 0.000)
+15 ligas de fuera                            n  568 EV +3.35% real +10.55% z +2.91 · salta 20 (previsto 11.2, para empatar 6.5, prob. por azar 0.000)
+TODO                                         n 3397 EV +3.09% real +6.23% z +4.78 · salta 100 (previsto 75.1, para empatar 49.1, prob. por azar 0.000)
+sin las 3 mayores ganancias                  n 3394 EV +3.09% real +5.41% z +4.46 · salta 97 (previsto 75.1, para empatar 51.0, prob. por azar 0.000)
+Bet365 NO supera a Betfair a favor           n 2669 EV +2.76% real +6.42% z +4.17 · salta 84 (previsto 61.0, para empatar 43.3, prob. por azar 0.000)
+Bet365 supera a Betfair (¿atrasada?)         n  728 EV +4.33% real +5.53% z +2.45 · salta 16 (previsto 14.1, para empatar 5.7, prob. por azar 0.000)
+Bet365 ≥ 2 % por debajo de Betfair           n 1529 EV +2.77% real +5.68% z +2.56 · salta 47 (previsto 36.6, para empatar 28.3, prob. por azar 0.001)
+fuera: solo ARG BRA MEX USA (oferta citada)  n  322 EV +3.31% real +9.27% z +2.01 · salta 10 (previsto 6.1, para empatar 3.5, prob. por azar 0.003)
+fuera: el resto                              n  246 EV +3.42% real +12.23% z +2.11 · salta 10 (previsto 5.1, para empatar 3.1, prob. por azar 0.001)
+cuota 1-2                                    n  275 EV +1.71% real +2.19% z +1.47 · salta 6 (previsto 5.5, para empatar 2.4, prob. por azar 0.036)
+cuota 2-3                                    n  719 EV +2.28% real +1.88% z +1.29 · salta 16 (previsto 17.4, para empatar 10.9, prob. por azar 0.088)
+cuota 3-5                                    n 1596 EV +3.01% real +8.16% z +4.43 · salta 57 (previsto 35.7, para empatar 23.6, prob. por azar 0.000)
+cuota 5-12                                   n  807 EV +4.46% real +7.65% z +1.99 · salta 21 (previsto 16.6, para empatar 11.8, prob. por azar 0.010)
+  desde ago-2025, las dos zonas: 136 al mes
+  saldo  1000 €: esperado +83 €/mes, habría dado +73 · 19 apuestas/mes · meses verdes 33% · peor mes de cada 20: -72 € · años verdes 89%
+  saldo  3000 €: esperado +180 €/mes, habría dado +229 · 42 apuestas/mes · meses verdes 58% · peor mes de cada 20: -187 € · años verdes 96%
+  saldo  5000 €: esperado +241 €/mes, habría dado +332 · 60 apuestas/mes · meses verdes 65% · peor mes de cada 20: -284 € · años verdes 97%
+  saldo 10000 €: esperado +340 €/mes, habría dado +595 · 95 apuestas/mes · meses verdes 66% · peor mes de cada 20: -495 € · años verdes 97%
