@@ -1,0 +1,51 @@
+name: Directo · sucesos (datos)
+# Solo descarga datos públicos para scripts/comite/directo_sucesos y los sube a la release biblioteca-datos (prefijo dsuc__).
+# No envía avisos, no toca otras ramas y no tiene horario.
+on:
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: 'argumentos de descarga.py (p. ej. "mlb 2025-04-01 2026-11-05")'
+        required: true
+      trozos:
+        description: 'trabajos en paralelo'
+        default: '[0]'
+      minutos:
+        description: 'minutos máximos por trabajo'
+        default: '320'
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        trozo: ${{ fromJSON(inputs.trozos) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      TROZO: ${{ matrix.trozo }}
+      TROZOS: ${{ inputs.trozos }}
+      MINUTOS: ${{ inputs.minutos }}
+      ORDEN: ${{ inputs.orden }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/directo_sucesos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar y subir
+        run: |
+          mkdir -p sal; read -r -a A <<< "$ORDEN"
+          for x in "${A[@]}"; do [[ "$x" =~ ^[A-Za-z0-9_.-]+$ ]] || exit 1; done
+          if [ "${A[0]}" = futbol ]; then gh release download laboratorio-directo -R "$GITHUB_REPOSITORY" -p "${A[1]}"; fi
+          SALIDA="$PWD/sal" python3 scripts/comite/directo_sucesos/descarga.py "${A[@]}" || true
+          ls -la sal
+          for f in sal/*.gz; do
+            mv "$f" "sal/dsuc__$(basename "$f")"; g="sal/dsuc__$(basename "$f")"
+            for k in 1 2 3; do gh release upload biblioteca-datos "$g" -R "$GITHUB_REPOSITORY" --clobber && break; sleep 10; done
+          done
