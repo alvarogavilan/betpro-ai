@@ -1,8 +1,8 @@
 {
  "table_tennis_match": {
-  "eventos": 2989,
+  "eventos": 2995,
   "registrado": true,
-  "ultimo": "2026-12-25T02:01:57Z"
+  "ultimo": "2026-12-25T02:11:57Z"
  },
  "basketball_match": {
   "eventos": 554,
@@ -40,9 +40,9 @@
   "ultimo": "2026-12-24T20:01:34Z"
  },
  "cricket_match": {
-  "eventos": 86,
+  "eventos": 87,
   "registrado": true,
-  "ultimo": "2026-12-25T02:01:57Z"
+  "ultimo": "2026-12-25T02:11:57Z"
  },
  "handball_match": {
   "eventos": 96,
