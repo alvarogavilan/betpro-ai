@@ -1,0 +1,132 @@
+SBR casados 18199 marcador distinto 8
+partidos 25088 {'z': {1: 7752, 2: 6668, 3: 9324}, 'qh': {1: 7752, 2: 6668, 3: 7172}}
+  base Menos n  7752 51.3%   -2.7% z -2.56 | n  6668 50.5%   -3.7% z -3.37
+  base Más n  7752 48.7%   -4.8% z -4.46 | n  6668 49.5%   -3.8% z -3.37
+  base local n  7752 54.7%   -4.8% z -4.76 | n  6668 54.5%   -4.4% z -4.02
+  base visitante n  7752 45.3%   -1.9% z -1.50 | n  6668 45.5%   -2.5% z -1.84
+porteros casados 0.999
+mem pista vm 365 K 10 Menos                                    | n   824 48.5%   -8.0% z -2.59 | n   342 52.8%   +0.5% z +0.10
+mem pista vm 365 K 10 Más                                      | n   801 48.8%   -6.5% z -1.97 | n  1039 50.0%   -3.3% z -1.14
+mem pista+mes vm 365 K 10 Menos                                | n   787 50.5%   -5.0% z -1.59 | n   579 50.9%   -2.8% z -0.74
+mem pista+mes vm 365 K 10 Más                                  | n   818 47.6%   -8.1% z -2.47 | n   823 48.3%   -6.2% z -1.89
+mem día de la semana vm 365 K 10 Menos                         | n   872 50.7%   -3.5% z -1.14 | n   211 46.4%  -11.3% z -1.80
+mem día de la semana vm 365 K 10 Más                           | n   869 48.8%   -4.6% z -1.44 | n  1156 47.4%   -8.1% z -2.94
+mem portero local vm 365 K 10 Menos                            | n   795 52.2%   -1.9% z -0.62 | n   385 53.0%   +0.3% z +0.06
+mem portero local vm 365 K 10 Más                              | n   825 45.1%  -13.2% z -4.04 | n   662 51.8%   -1.2% z -0.32
+mem portero visitante vm 365 K 10 Menos                        | n   799 51.6%   -3.0% z -0.95 | n   398 50.0%   -4.7% z -1.05
+mem portero visitante vm 365 K 10 Más                          | n   818 45.8%  -11.8% z -3.64 | n   711 46.8%   -9.8% z -2.79
+mem suma porteros vm 365 K 10 Menos                            | n   778 50.9%   -4.2% z -1.33 | n   330 51.9%   -1.7% z -0.34
+mem suma porteros vm 365 K 10 Más                              | n   806 48.8%   -7.3% z -2.21 | n   886 52.3%   -0.2% z -0.07
+mem jueces de línea vm 365 K 10 Menos                          | n   793 50.8%   -3.8% z -1.18 | n   192 48.2%   -8.0% z -1.24
+mem jueces de línea vm 365 K 10 Más                            | n   830 47.7%   -6.7% z -2.04 | n   896 49.4%   -4.1% z -1.33
+mem pista vm 365 K 40 Menos                                    | n   813 49.1%   -6.8% z -2.22 | n   425 51.5%   -1.7% z -0.40
+mem pista vm 365 K 40 Más                                      | n   811 48.8%   -6.5% z -1.97 | n  1304 51.4%   -0.9% z -0.33
+mem pista+mes vm 365 K 40 Menos                                | n   788 50.4%   -5.3% z -1.68 | n   654 51.0%   -2.7% z -0.76
+mem pista+mes vm 365 K 40 Más                                  | n   817 48.3%   -7.0% z -2.15 | n   895 49.5%   -3.7% z -1.17
+mem día de la semana vm 365 K 40 Menos                         | n   871 50.8%   -3.3% z -1.06 | n   211 46.4%  -11.3% z -1.80
+mem día de la semana vm 365 K 40 Más                           | n   870 48.3%   -5.2% z -1.62 | n  1398 46.9%   -9.3% z -3.70
+mem portero local vm 365 K 40 Menos                            | n   750 50.9%   -4.0% z -1.25 | n   325 54.1%   +1.9% z +0.39
+mem portero local vm 365 K 40 Más                              | n   820 46.5%  -10.7% z -3.24 | n   909 50.4%   -3.5% z -1.15
+mem portero visitante vm 365 K 40 Menos                        | n   744 51.4%   -3.4% z -1.04 | n   339 49.3%   -6.1% z -1.28
+mem portero visitante vm 365 K 40 Más                          | n   816 48.3%   -6.9% z -2.09 | n   924 49.0%   -5.7% z -1.82
+mem suma porteros vm 365 K 40 Menos                            | n   768 51.0%   -4.0% z -1.29 | n   307 52.8%   -0.4% z -0.08
+mem suma porteros vm 365 K 40 Más                              | n   803 49.0%   -6.8% z -2.03 | n  1122 50.5%   -3.4% z -1.21
+mem jueces de línea vm 365 K 40 Menos                          | n   797 49.8%   -5.4% z -1.68 | n   192 49.1%   -6.5% z -1.00
+mem jueces de línea vm 365 K 40 Más                            | n   835 47.9%   -6.4% z -1.95 | n  1029 49.5%   -3.9% z -1.33
+mem pista vm 730 K 10 Menos                                    | n   835 50.1%   -5.0% z -1.63 | n   334 51.8%   -0.6% z -0.13
+mem pista vm 730 K 10 Más                                      | n   764 47.3%   -9.1% z -2.69 | n  1049 50.6%   -2.5% z -0.87
+mem pista+temporada vm 730 K 10 Menos                          | n   756 50.2%   -5.9% z -1.84 | n   443 50.8%   -3.4% z -0.82
+mem pista+temporada vm 730 K 10 Más                            | n   759 51.6%   -0.7% z -0.21 | n   619 48.5%   -6.4% z -1.70
+mem pista+mes vm 730 K 10 Menos                                | n   778 50.8%   -4.4% z -1.39 | n   479 48.9%   -6.1% z -1.49
+mem pista+mes vm 730 K 10 Más                                  | n   772 46.9%   -9.6% z -2.85 | n   733 47.0%   -8.3% z -2.39
+mem visitante temporada vm 730 K 10 Menos                      | n   757 51.5%   -2.8% z -0.88 | n   543 50.8%   -3.5% z -0.91
+mem visitante temporada vm 730 K 10 Más                        | n   759 46.6%  -10.2% z -2.99 | n   694 49.1%   -5.8% z -1.64
+mem día de la semana vm 730 K 10 Menos                         | n   873 50.4%   -4.2% z -1.37 | n    45 45.2%  -12.9% z -0.93
+mem día de la semana vm 730 K 10 Más                           | n   869 48.3%   -5.6% z -1.72 | n   771 46.1%  -11.0% z -3.31
+mem portero local vm 730 K 10 Menos                            | n   828 51.3%   -3.6% z -1.16 | n   400 53.3%   +0.9% z +0.20
+mem portero local vm 730 K 10 Más                              | n   793 44.5%  -13.9% z -4.16 | n   696 50.0%   -3.8% z -1.08
+mem portero visitante vm 730 K 10 Menos                        | n   822 51.8%   -2.7% z -0.88 | n   412 49.7%   -5.2% z -1.18
+mem portero visitante vm 730 K 10 Más                          | n   797 46.2%  -11.1% z -3.39 | n   720 48.5%   -6.6% z -1.88
+mem suma porteros vm 730 K 10 Menos                            | n   783 50.5%   -4.7% z -1.49 | n   310 53.6%   +1.7% z +0.33
+mem suma porteros vm 730 K 10 Más                              | n   790 48.8%   -7.0% z -2.08 | n   842 51.8%   -0.8% z -0.26
+mem jueces de línea vm 730 K 10 Menos                          | n   824 48.7%   -7.3% z -2.33 | n   116 47.1%  -10.7% z -1.28
+mem jueces de línea vm 730 K 10 Más                            | n   823 47.3%   -7.5% z -2.28 | n   759 49.1%   -4.9% z -1.45
+mem pista vm 730 K 40 Menos                                    | n   830 48.9%   -7.1% z -2.33 | n   417 54.7%   +4.0% z +0.93
+mem pista vm 730 K 40 Más                                      | n   762 48.3%   -7.0% z -2.07 | n  1347 51.4%   -0.8% z -0.33
+mem pista+temporada vm 730 K 40 Menos                          | n   752 48.1%   -9.4% z -2.92 | n   427 47.5%   -8.5% z -2.00
+mem pista+temporada vm 730 K 40 Más                            | n   750 51.6%   -0.7% z -0.20 | n   679 48.4%   -6.4% z -1.80
+mem pista+mes vm 730 K 40 Menos                                | n   769 51.7%   -2.7% z -0.84 | n   622 51.8%   -1.2% z -0.32
+mem pista+mes vm 730 K 40 Más                                  | n   769 47.4%   -8.6% z -2.54 | n   972 48.2%   -6.3% z -2.08
+mem visitante temporada vm 730 K 40 Menos                      | n   746 50.5%   -4.3% z -1.32 | n   522 51.3%   -2.6% z -0.67
+mem visitante temporada vm 730 K 40 Más                        | n   750 47.2%   -8.8% z -2.58 | n   693 49.8%   -4.3% z -1.22
+mem día de la semana vm 730 K 40 Menos                         | n   872 50.5%   -4.0% z -1.29 | n    40 45.9%  -11.3% z -0.76
+mem día de la semana vm 730 K 40 Más                           | n   871 48.2%   -5.2% z -1.62 | n  1284 47.5%   -8.3% z -3.19
+mem portero local vm 730 K 40 Menos                            | n   751 51.7%   -2.8% z -0.85 | n   331 54.2%   +2.6% z +0.52
+mem portero local vm 730 K 40 Más                              | n   802 46.3%  -10.7% z -3.21 | n   932 50.4%   -3.2% z -1.06
+mem portero visitante vm 730 K 40 Menos                        | n   750 50.5%   -4.7% z -1.45 | n   336 50.0%   -4.9% z -1.02
+mem portero visitante vm 730 K 40 Más                          | n   795 47.1%   -9.3% z -2.80 | n   964 49.4%   -4.7% z -1.55
+mem suma porteros vm 730 K 40 Menos                            | n   759 51.2%   -3.5% z -1.12 | n   274 54.2%   +2.9% z +0.54
+mem suma porteros vm 730 K 40 Más                              | n   778 49.4%   -5.8% z -1.71 | n  1149 50.8%   -2.4% z -0.88
+mem jueces de línea vm 730 K 40 Menos                          | n   824 48.6%   -7.2% z -2.30 | n   106 48.9%   -7.7% z -0.91
+mem jueces de línea vm 730 K 40 Más                            | n   810 47.9%   -6.5% z -1.95 | n   976 49.1%   -4.7% z -1.59
+mem pista vm 1000000000 K 10 Menos                             | n   865 50.3%   -5.0% z -1.63 | n   173 55.5%   +4.6% z +0.69
+mem pista vm 1000000000 K 10 Más                               | n   792 48.4%   -6.8% z -2.05 | n   447 47.7%   -8.2% z -1.88
+mem pista+mes vm 1000000000 K 10 Menos                         | n   761 49.9%   -5.8% z -1.80 | n   341 48.4%   -6.4% z -1.34
+mem pista+mes vm 1000000000 K 10 Más                           | n   750 48.4%   -6.7% z -1.97 | n   659 50.0%   -2.9% z -0.81
+mem día de la semana vm 1000000000 K 10 Menos                  | n   869 50.8%   -3.3% z -1.08 | n     0  nan%   +nan% z  +nan
+mem día de la semana vm 1000000000 K 10 Más                    | n   874 46.5%   -9.1% z -2.84 | n   203 46.8%   -9.2% z -1.42
+mem portero local vm 1000000000 K 10 Menos                     | n   828 52.6%   -1.2% z -0.40 | n   423 53.7%   +1.8% z +0.42
+mem portero local vm 1000000000 K 10 Más                       | n   776 44.8%  -13.1% z -3.91 | n   591 46.2%  -10.7% z -2.84
+mem portero visitante vm 1000000000 K 10 Menos                 | n   823 50.7%   -4.3% z -1.38 | n   429 49.7%   -5.0% z -1.16
+mem portero visitante vm 1000000000 K 10 Más                   | n   774 45.8%  -11.6% z -3.49 | n   612 49.6%   -4.2% z -1.11
+mem suma porteros vm 1000000000 K 10 Menos                     | n   781 50.9%   -4.1% z -1.30 | n   296 52.1%   -0.3% z -0.07
+mem suma porteros vm 1000000000 K 10 Más                       | n   778 47.8%   -8.5% z -2.52 | n   732 50.7%   -2.6% z -0.74
+mem jueces de línea vm 1000000000 K 10 Menos                   | n   823 49.6%   -5.7% z -1.82 | n    67 44.3%  -16.4% z -1.51
+mem jueces de línea vm 1000000000 K 10 Más                     | n   820 48.4%   -5.2% z -1.57 | n   515 48.1%   -7.1% z -1.74
+mem pista vm 1000000000 K 40 Menos                             | n   817 49.4%   -6.4% z -2.08 | n   253 55.5%   +4.7% z +0.84
+mem pista vm 1000000000 K 40 Más                               | n   763 49.0%   -5.5% z -1.61 | n  1169 49.2%   -5.5% z -2.05
+mem pista+mes vm 1000000000 K 40 Menos                         | n   727 51.0%   -3.7% z -1.12 | n   659 49.7%   -4.9% z -1.41
+mem pista+mes vm 1000000000 K 40 Más                           | n   723 48.5%   -6.1% z -1.74 | n  1181 48.9%   -4.9% z -1.79
+mem día de la semana vm 1000000000 K 40 Menos                  | n   869 50.8%   -3.3% z -1.08 | n     0  nan%   +nan% z  +nan
+mem día de la semana vm 1000000000 K 40 Más                    | n   872 47.6%   -6.8% z -2.13 | n   752 49.8%   -4.0% z -1.17
+mem portero local vm 1000000000 K 40 Menos                     | n   778 52.3%   -1.9% z -0.59 | n   356 56.3%   +6.2% z +1.31
+mem portero local vm 1000000000 K 40 Más                       | n   753 47.1%   -9.0% z -2.60 | n  1009 49.2%   -5.3% z -1.81
+mem portero visitante vm 1000000000 K 40 Menos                 | n   774 51.0%   -3.9% z -1.24 | n   371 48.9%   -6.6% z -1.43
+mem portero visitante vm 1000000000 K 40 Más                   | n   754 46.9%   -9.7% z -2.83 | n  1046 48.8%   -5.6% z -1.93
+mem suma porteros vm 1000000000 K 40 Menos                     | n   768 51.2%   -3.3% z -1.04 | n   288 52.2%   +0.1% z +0.02
+mem suma porteros vm 1000000000 K 40 Más                       | n   754 49.7%   -4.5% z -1.29 | n  1104 50.4%   -3.1% z -1.09
+mem jueces de línea vm 1000000000 K 40 Menos                   | n   828 49.3%   -6.1% z -1.96 | n    43 38.5%  -26.3% z -1.98
+mem jueces de línea vm 1000000000 K 40 Más                     | n   792 48.0%   -6.1% z -1.82 | n   673 49.9%   -3.7% z -1.05
+portero local ≤0 titularidades → visitante                     | n    18  nan%   +nan% z  +nan | n    23 56.5%   +5.5% z +0.27
+portero local ≤0 → local                                       | n    18  nan%   +nan% z  +nan | n    23 43.5%  -10.7% z -0.48
+portero visitante ≤0 → local                                   | n    31 45.2%  -24.2% z -1.53 | n    35 48.6%  -26.4% z -2.01
+portero visitante ≤0 → visitante                               | n    31 54.8%  +24.8% z +1.17 | n    35 51.4%  +14.7% z +0.74
+algún portero ≤0 → Más                                         | n    49 41.3%  -17.1% z -1.25 | n    60 45.3%  -12.0% z -1.02
+algún portero ≤0 → Menos                                       | n    49 58.7%  +11.8% z +0.89 | n    60 54.7%   +5.0% z +0.42
+portero local ≤3 titularidades → visitante                     | n    74 52.7%   +3.2% z +0.27 | n    87 49.4%   -5.8% z -0.54
+portero local ≤3 → local                                       | n    74 47.3%  -11.0% z -0.96 | n    87 50.6%   -2.9% z -0.28
+portero visitante ≤3 → local                                   | n   105 45.7%  -21.1% z -2.41 | n   120 54.2%  -13.4% z -1.80
+portero visitante ≤3 → visitante                               | n   105 54.3%  +25.9% z +2.20 | n   120 45.8%   +3.5% z +0.33
+algún portero ≤3 → Más                                         | n   181 48.5%   -5.7% z -0.82 | n   214 47.9%   -6.5% z -1.03
+algún portero ≤3 → Menos                                       | n   181 51.5%   -1.3% z -0.18 | n   214 52.1%   -0.6% z -0.09
+portero local ≤10 titularidades → visitante                    | n   197 46.7%   -4.5% z -0.60 | n   231 46.8%   -8.4% z -1.25
+portero local ≤10 → local                                      | n   197 53.3%   -3.2% z -0.48 | n   231 53.2%   -0.8% z -0.13
+portero visitante ≤10 → local                                  | n   242 49.6%  -14.0% z -2.43 | n   276 54.7%  -10.5% z -2.09
+portero visitante ≤10 → visitante                              | n   242 50.4%  +10.9% z +1.48 | n   276 45.3%   +1.3% z +0.18
+algún portero ≤10 → Más                                        | n   458 47.6%   -7.1% z -1.63 | n   525 48.9%   -5.4% z -1.32
+algún portero ≤10 → Menos                                      | n   458 52.4%   -0.4% z -0.08 | n   525 51.1%   -2.8% z -0.71
+tercer portero local → visitante                               | n   345 47.0%   -5.2% z -0.94 | n   295 50.2%   +2.6% z +0.41
+tercer portero local → local                                   | n   345 53.0%   -1.8% z -0.35 | n   295 49.8%   -8.9% z -1.63
+tercer portero visitante → local                               | n   489 54.2%   -8.0% z -2.03 | n   445 56.0%   -8.0% z -2.02
+tercer portero visitante → visitante                           | n   489 45.8%   +2.4% z +0.46 | n   445 44.0%   -0.3% z -0.06
+tercer portero alguno → Más                                    | n   883 49.7%   -3.1% z -0.96 | n   783 49.9%   -3.2% z -0.96
+tercer portero alguno → Menos                                  | n   883 50.3%   -4.0% z -1.26 | n   783 50.1%   -4.8% z -1.46
+árbitro principal < 20 partidos → Más                          | n   167 51.3%   +0.7% z +0.10 | n   289 49.4%   -4.4% z -0.81
+árbitro principal < 20 partidos → Menos                        | n   167 48.7%   -7.0% z -0.98 | n   289 50.6%   -4.4% z -0.83
+árbitro principal < 60 partidos → Más                          | n   486 50.8%   +0.1% z +0.02 | n   861 52.8%   +2.4% z +0.76
+árbitro principal < 60 partidos → Menos                        | n   486 49.2%   -6.4% z -1.54 | n   861 47.2%   -9.7% z -3.15
+aire libre casados 44 de 44 faltan []
+aire libre → Menos                                             | n    12  nan%   +nan% z  +nan | n    13  nan%   +nan% z  +nan
+aire libre → Más                                               | n    12  nan%   +nan% z  +nan | n    13  nan%   +nan% z  +nan
+
+NHL: variantes 122 · pasan ENTRENO+ELEGIR 0 (azar ~3.1)

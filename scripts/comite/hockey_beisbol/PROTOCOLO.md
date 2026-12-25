@@ -19,3 +19,9 @@ Pretemporada NHL: Más/Menos, local, visitante, no favorito, sede neutral, memor
 Partidos MLB de 7 entradas (2020-21); corredor fantasma; bolas y strikes automáticos en 2026 por mes; sedes Praga, Tokio, Londres, Seúl, México, Field of Dreams, Rickwood.
 ## D. Hockey fuera de la NHL, local descansado contra visitante que jugó ayer
 El examen en papel de mayo de 2027 no se abre ni se toca. Aquí solo se mide cuánto descuenta el precio: regresión logística de la victoria sobre logit(precio) y ventaja de descanso, encogida con el mismo efecto en la NHL (2007-26), para estimar el tamaño creíble de la ventaja.
+
+## Anexo 1 (escrito antes de ver el tiempo de la primavera y las series de Kalshi)
+Visto ya: MLB regular y NHL no dan nada. En primavera el Menos gana algo (todo +3,5 / +2,1 %; pasan ENTRENO+ELEGIR «Arizona → Menos» y «línea alta → Menos», y en ciego dan +5,3 % con z 0,84 y 0,86: **no aprueban**).
+- **Tiempo en primavera** (18 variantes, fases de siempre): viento oficial hacia fuera ≥ 10 y ≥ 15 → Más; hacia dentro ≥ 10 y ≥ 15 → Menos; viento previsto (Open-Meteo, dirección por el azimut del campo) lo mismo desde 2022 y, antes, ERA5; temperatura ≥ 80 °F → Más, < 65 °F → Menos; viento ≥ 10 en cualquier dirección → Menos; y el lado contrario de cada una como control. Partidos con lanzador probable desconocido → Más / Menos.
+- **Corea y Japón, total de carreras en Kalshi**, si existe la serie: SOLO las reglas ya fijadas en `mercados_nicho` (18/12): Más con ≥ 30 °C en estadio abierto o ≥ 6 m/s en Koshien, Jingu, Sajik o ZOZO; Menos con < 12 °C. Compra al «ask» de la última vela que acaba antes del inicio, con comisión. Como la regla viene fijada, todo es examen: aprueba con n ≥ 100, ROI > 0 y z ≥ 2,4.
+- **Primavera 2026 en Kalshi**, si existe el total: confirmación única de «Arizona → Menos» y «línea alta → Menos».
