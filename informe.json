@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T20:29:57Z",
+ "t": "2026-12-25T21:29:43Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -44,7 +44,7 @@
    "football_match": 110,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 150,
+   "horse_racing_race": 151,
    "tennis_match": 2,
    "greyhound_racing_race": 1
   },
@@ -71,7 +71,7 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 43,
-  "2026-12-26": 259,
+  "2026-12-26": 260,
   "2026-12-27": 54,
   "2026-12-28": 10
  },
@@ -80,12 +80,12 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 79,
-  "2026-12-26": 312,
+  "2026-12-26": 318,
   "2026-12-27": 160,
   "2026-12-28": 21,
   "2026-12-29": 1
  },
- "eventos_con_resultado": 1393,
+ "eventos_con_resultado": 1403,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -1370,23 +1370,23 @@
    "mercado": "total_principal",
    "lado": "mas",
    "senales": 6,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 4,
-    "roi": -9.3,
-    "z": -0.18,
-    "acierto": 50.0,
-    "ganancia_u": -0.37,
-    "clv": -5.27,
-    "n_clv": 4
+    "n": 5,
+    "roi": -27.5,
+    "z": -0.62,
+    "acierto": 40.0,
+    "ganancia_u": -1.37,
+    "clv": -4.64,
+    "n_clv": 5
    },
    "cierre": {
-    "n": 3,
-    "roi": -36.0,
-    "z": -0.56,
-    "acierto": 33.3,
-    "ganancia_u": -1.08
+    "n": 4,
+    "roi": -52.0,
+    "z": -1.08,
+    "acierto": 25.0,
+    "ganancia_u": -2.08
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1477,6 +1477,28 @@
       "lluvia_previa_24h": 54.1,
       "lluvia_previa_72h": 54.1,
       "lluvia_pendiente_mm": 54.1
+     }
+    },
+    {
+     "ev": "45078614",
+     "nombre": "Green Bay Packers at Chicago Bears",
+     "inicio": "2026-12-25T18:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 48.0",
+     "cuota": 1.84,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 25.9,
+      "viento_mph": 16.1,
+      "racha_kmh": 52.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": -1.8,
+      "humedad": 44,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 13.7,
+      "lluvia_pendiente_mm": 0.0
      }
     }
    ]
@@ -1769,19 +1791,50 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 2,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": 82.3,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.82,
+    "clv": 8.24,
+    "n_clv": 1
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": 94.1,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.94
    },
    "pasa": false,
-   "clv_apoya": false,
-   "ultimas": []
+   "clv_apoya": true,
+   "ultimas": [
+    {
+     "ev": "45078614",
+     "nombre": "Green Bay Packers at Chicago Bears",
+     "inicio": "2026-12-25T18:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 49.5",
+     "cuota": 1.84,
+     "res": "g",
+     "g": 0.823,
+     "tiempo": {
+      "viento_kmh": 21.0,
+      "viento_mph": 13.0,
+      "racha_kmh": 49.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 1.6,
+      "humedad": 52,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 11.3,
+      "lluvia_pendiente_mm": 11.3
+     }
+    }
+   ]
   },
   {
    "id": "ANT48-NFL-VIENTO12",
@@ -1793,19 +1846,23 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 3,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 1,
+    "n": 2,
     "roi": 86.2,
     "z": null,
     "acierto": 100.0,
-    "ganancia_u": 0.86,
-    "clv": 8.67,
-    "n_clv": 1
+    "ganancia_u": 1.72,
+    "clv": 5.98,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": 94.1,
+    "z": null,
+    "acierto": 100.0,
+    "ganancia_u": 0.94
    },
    "pasa": false,
    "clv_apoya": true,
@@ -1830,6 +1887,28 @@
       "lluvia_previa_24h": 40.0,
       "lluvia_previa_72h": 40.0,
       "lluvia_pendiente_mm": 40.0
+     }
+    },
+    {
+     "ev": "45078614",
+     "nombre": "Green Bay Packers at Chicago Bears",
+     "inicio": "2026-12-25T18:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 48.0",
+     "cuota": 1.88,
+     "res": "g",
+     "g": 0.862,
+     "tiempo": {
+      "viento_kmh": 21.9,
+      "viento_mph": 13.6,
+      "racha_kmh": 50.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 0.9,
+      "humedad": 34,
+      "lluvia_previa_24h": 1.9,
+      "lluvia_previa_72h": 14.3,
+      "lluvia_pendiente_mm": 13.5
      }
     }
    ]
@@ -3801,28 +3880,28 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 135,
-   "pendientes": 37,
+   "senales": 136,
+   "pendientes": 35,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 36,
+    "sin mercado": 37,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 60,
-    "roi": -40.9,
-    "z": -2.8,
-    "acierto": 21.7,
-    "ganancia_u": -24.55,
-    "clv": -22.63,
-    "n_clv": 58
+    "n": 62,
+    "roi": -38.5,
+    "z": -2.64,
+    "acierto": 22.6,
+    "ganancia_u": -23.86,
+    "clv": -22.13,
+    "n_clv": 60
    },
    "cierre": {
-    "n": 69,
-    "roi": -34.7,
-    "z": -2.39,
-    "acierto": 24.6,
-    "ganancia_u": -23.92
+    "n": 71,
+    "roi": -27.7,
+    "z": -1.85,
+    "acierto": 26.8,
+    "ganancia_u": -19.66
    },
    "pasa": false,
    "clv_apoya": false,
