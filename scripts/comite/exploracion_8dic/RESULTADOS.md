@@ -1224,3 +1224,14 @@ Idea común: lo que paga la casa cuando pasa algo raro es previsible y puede no 
 - **Mejor cuota garantizada** en caballos (Reino Unido e Irlanda): 338 carreras, valor +5 puntos desde 50-75 min antes, +4 desde 10-25 min; diferencia real con resultados +3 a +5. Con salida oficial −7 % y Bet365 un 2 % por debajo de la justa: +0,9 a +4,3 % para probabilidad 6-33 %; a −8 % casi todo pierde. Cubrir en la bolsa no compensa. Desde hoy se guardan precios desde la mañana (smarkets_apertura.mjs).
 - **Aces** (scripts/comite/tenis_aces/): modelo jugador × rival × torneo, correlación ATP 0,683 frente a 0,613 con solo la media; calibrado a ciegas. Sin cuotas históricas.
 - **Primeras cuotas de bet365.es con Sustituto+** (capturas del usuario, Aston Villa – Leeds, 25/12). El icono sale en goleadores, anotará o asistirá, remates, remates a puerta, tarjetas, faltas concedidas y recibirá falta. Contra el modelo sin cuota (minimas.py, calibrado a ciegas en los 12 mercados): goleador 4 de 4 y anotar o asistir 4 de 4 por debajo de la mínima, valor esperado −12 a −28 % ya con el sustituto. Faltan las cuotas de faltas y remates.
+
+## Jugadores: fueras de juego, segundo examen y «quién entra por quién» (25/12/2026, scripts/comite/sustituto/)
+- **Bet365 frente a DraftKings** (6 cuotas de gol y asistencia de un partido): media geométrica 0,87. DraftKings sirve de aproximación sin pedir capturas.
+- **Fueras de juego por jugador**, umbral 1,05, última cuota, con Sustituto+: ENTRENO +27,0 % (135), ELEGIR +73,9 % (66), CIEGO +75,8 % (32, z 1,13). Segundo examen con meses sin usar (abr–jul 2026, ESPN conserva cuotas de jugadores desde abril): **+27,6 % (74, z 0,74); sin Sustituto+ −12,8 %**. No aprueba. Cuota media 11.
+- **Modelo 2 (quién entra por quién)**: predice mejor al suplente a ciegas (AUC faltas recibidas 0,643 → 0,772; remates 0,558 → 0,727), pero ningún mercado aprueba. Todos juntos ≥1,05: +13,8 % / +9,7 % / **−8,8 %** (626 a ciegas).
+- Paradas del portero: pierde 12 % (nov–dic) y 16,5 % (abr–jul).
+- Queda en papel diario (jugadores-proximos.yml), examen el 01/04/2027.
+
+## Viento en pretemporada de la NFL y ligas de primavera (25/12/2026, scripts/comite/viento_primavera/)
+Regla de la NFL sin tocar, protocolo escrito antes de descargar. 627 partidos al aire libre con total (pretemporada 2014-26; XFL 2020 y 2023; UFL 2024-26; AAF y USFL sin partidos en ESPN).
+**No aprueba:** ≥10 mph −5,6 % (n 99, z −0,59); con menos viento −3,0 % (n 528). Pretemporada −5,0 % (61), primavera −6,5 % (38). La regla se queda solo en la temporada de la NFL.

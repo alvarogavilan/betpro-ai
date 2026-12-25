@@ -1,0 +1,32 @@
+name: Jugadores · historia de cuotas (ESPN)
+# scripts/comite/sustituto/historia.py: segundo examen a ciegas (10/03-31/07/2026). Rama jugadores-historia-datos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/jugadores-historia]
+    paths: ['scripts/comite/sustituto/historia.py']
+permissions: { contents: write }
+jobs:
+  baja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        ligas: ['eng.1,ger.1,uefa.champions', 'eng.2,uefa.europa', 'esp.1,fra.1,uefa.europa.conf', 'ita.1,conmebol.libertadores,conmebol.sudamericana', 'usa.1,mex.1,bra.1']
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/sustituto }
+      - run: mkdir sal && python3 -u scripts/comite/sustituto/historia.py sal "${{ matrix.ligas }}" 2025-12-01 2026-03-10 2026-07-31
+      - uses: actions/upload-artifact@v4
+        with: { name: "h-${{ strategy.job-index }}", path: sal }
+  junta:
+    needs: baja
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: sal, merge-multiple: true }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd sal && ls -la && git init -q -b jugadores-historia-datos && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "historia de cuotas de jugadores" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" jugadores-historia-datos

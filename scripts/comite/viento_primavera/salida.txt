@@ -1,0 +1,13 @@
+PRINCIPAL ≥10 mph: -5.6% (n 99, gana 50, z -0.59) | control <10: -3.0% (n 528, gana 269, z -0.75)
+  pretemporada NFL ≥10 -5.0% (n 61, gana 31, z -0.41) | <10 -0.5% (n 443, gana 232, z -0.11) | años ['2014', '2015', '2016', '2017', '2018', '2019', '2021', '2022', '2023', '2024', '2025', '2026']
+  primavera ≥10 -6.5% (n 38, gana 19, z -0.43) | <10 -16.2% (n 85, gana 37, z -1.63) | años ['2020', '2023', '2024', '2025', '2026']
+  secundario ≥ 8 -7.8% (n 214, gana 105, z -1.22)
+  secundario ≥ 12 -2.4% (n 46, gana 24, z -0.18)
+  secundario ≥ 15 +15.1% (n 13, gana 8, z 0.60)
+  secundario apertura ≥10 -11.2% (n 40, gana 19, z -0.76) | <10 -4.6% (n 145, gana 74, z -0.59)
+  secundario solo ERA5 ≥10 -0.3% (n 105, gana 56, z -0.03)
+  puntos menos línea, viento 0 5 -0.61 207
+  puntos menos línea, viento 5 10 0.84 321
+  puntos menos línea, viento 10 15 1.49 86
+  puntos menos línea, viento 15 40 -2.27 13
+
