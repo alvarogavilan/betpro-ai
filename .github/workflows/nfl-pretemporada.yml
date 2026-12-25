@@ -3,7 +3,7 @@ on:
   push:
     branches: [agente-nfl]
     paths: ['scripts/comite/nfl_memoria/pretemporada_datos.py']
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   datos:
     runs-on: ubuntu-latest
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/comite/nfl_memoria }
       - run: python3 -u scripts/comite/nfl_memoria/pretemporada_datos.py pre.json
-      - uses: actions/upload-artifact@v4
-        with: { name: nfl-pretemporada, path: pre.json }
+      - run: gzip -c pre.json > nfl_pretemporada__espn.json.gz && gh release upload biblioteca-datos nfl_pretemporada__espn.json.gz -R ${{ github.repository }}
+        env: { GH_TOKEN: '${{ github.token }}' }

@@ -1,4 +1,4 @@
-"""Pretemporada NFL 2010-26 de ESPN: marcador por equipo, hándicap y total publicados con su cuota (sin directo). Uso: python3 pretemporada_datos.py <salida.json>"""
+"""Pretemporada NFL 2010-26 de ESPN: marcador por equipo, hándicap y total publicados con su cuota (las líneas en directo se quitan al analizar). Uso: python3 pretemporada_datos.py <salida.json>"""
 import sys, json, time, threading, urllib.request, datetime as dt, concurrent.futures as cf
 lk = threading.Lock(); paso = [0.]
 def g(u):
@@ -21,7 +21,7 @@ with cf.ThreadPoolExecutor(6) as ex:
     print('partidos', len(E))
     def cuota(e):
         o = g(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{e['id']}/competitions/{e['id']}/odds?limit=50")
-        e['cu'] = [dict(casa=x['provider']['name'], hcp=x.get('spread'), tot=x.get('overUnder'), qo=x.get('overOdds'), qu=x.get('underOdds'), qh=(x.get('homeTeamOdds') or {}).get('spreadOdds'), qa=(x.get('awayTeamOdds') or {}).get('spreadOdds')) for x in o.get('items') or [] if 'live' in x['provider']['name'].lower() or True]
+        e['cu'] = [dict(casa=x['provider']['name'], hcp=x.get('spread'), tot=x.get('overUnder'), qo=x.get('overOdds'), qu=x.get('underOdds'), qh=(x.get('homeTeamOdds') or {}).get('spreadOdds'), qa=(x.get('awayTeamOdds') or {}).get('spreadOdds')) for x in o.get('items') or []]
         return e
     L = list(ex.map(cuota, E.values()))
 n = {}
