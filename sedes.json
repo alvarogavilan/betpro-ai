@@ -9808,5 +9808,59 @@
   "lon": 116.2812,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Club Sportif Sfaxien|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Union Sportive Monastirienne|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Estádio do Dragão|Portugal|PRT": {
+  "nombre": "Estádio do Dragão",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 50,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.1618,
+  "lon": -8.5839,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Changchun Gymnasium|Changchun|CHN": {
+  "nombre": "Changchun Gymnasium",
+  "ciudad": "Changchun",
+  "pais": "CHN",
+  "capacidad": 4299,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.8824,
+  "lon": 125.3238,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Shanxi Sports Centre|Taiyuan|CHN": {
+  "nombre": "Shanxi Sports Centre",
+  "ciudad": "Taiyuan",
+  "pais": "CHN",
+  "capacidad": 8000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.7561,
+  "lon": 112.5298,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
