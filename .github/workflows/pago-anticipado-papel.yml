@@ -1,4 +1,4 @@
-# Pago anticipado de Bet365 (2 goles de ventaja) + lay en Smarkets: registro EN PAPEL hacia delante (no se apuesta nada).
+# Pago anticipado de Bet365 (2 goles de ventaja) + lay en Smarkets: registro en papel y, desde el 25/12/2026, AVISOS a Telegram de la regla cubierta (cubierto-aviso.mjs).
 # Fotos dos veces al día (mañana, antes del resumen de las ~08:30 España, y ~1 h antes de los partidos principales de
 # Europa: lun-vie 18:30 UTC, sáb-dom 14:00 UTC) + liquidación con ESPN en cada pasada. Datos: rama pago-anticipado-registro.
 # Código: radar-betfair/src/pago-anticipado.mjs. Estudio: scripts/comite/pago_anticipado/ y exploracion_8dic/RESULTADOS.md.
@@ -50,6 +50,14 @@ jobs:
           cd reg && git config user.name "betpro-registro" && git config user.email "actions@users.noreply.github.com"
           git add -A && (git diff --cached --quiet || git commit -qm "2UP papel $(date -u +%FT%H:%M)")
           for i in 1 2 3; do git push -q origin HEAD:pago-anticipado-registro && break; git pull -q --rebase origin pago-anticipado-registro || true; sleep 5; done
+      - name: Avisos del pago anticipado cubierto (Telegram y libro de picks)
+        if: inputs.modo != 'prueba' && inputs.modo != 'evaluar'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git clone -q --depth 20 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+          node radar-betfair/src/cubierto-aviso.mjs reg registro
   relevo:
     needs: registro
     if: always() && inputs.relevo != '0' && inputs.modo != 'prueba' && inputs.modo != 'evaluar'

@@ -110,7 +110,7 @@ export function libroApp(recs) {
     id: r.id, ...(r.num ? { num: r.num } : {}), dia: path.basename(path.dirname(r._f || '')) || String(r.enviado || '').slice(0, 10), tipo: r.tipo, partido: r.partido, sel: r.seleccion,
     cuota: r.cuotaTomada || r.cuota, imp: r.importe, estado: r.estado, marcador: r.marcador || '', detalle: r.detalle || '',
     enviado: r.enviado || null, inicio: r.inicio || null, liq: r.liquidado || null,
-    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}), ...(r.papel ? { papel: true } : {}), ...(precioConfirmado(r) ? {} : { sp: 1 }),
+    ...(r.smarkets?.cuota ? { sm: r.smarkets.cuota } : {}), ...(r.papel ? { papel: true } : {}), ...(Number.isFinite(r.neto) ? { neto: r.neto } : {}), ...(r.premio ? { premio: 1 } : {}), ...(precioConfirmado(r) ? {} : { sp: 1 }),
     ...(ligaDe(r) ? { liga: ligaDe(r) } : {}),
     ...(Number.isFinite(r.clv) ? { clv: r.clv } : {}), ...(r.cierre?.justa ? { cierre: r.cierre.justa } : {}) })).sort((a, b) => String(a.enviado).localeCompare(String(b.enviado)));
 }
@@ -147,7 +147,7 @@ export function sincronizar(dir, mensaje = 'Registro de picks', log = console.lo
  *  Avisa si la caída llega a 10 importes medios o hay 8 fallos seguidos (los métodos aprobados aguantan eso con normalidad;
  *  más allá conviene bajar importes a la mitad hasta recuperar la mitad de la caída). */
 export function rachaMala(recs, umbralImportes = 10, umbralSeguidos = 8) {
-  const cerr = recs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && cuenta(r))
+  const cerr = recs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && r.tipo !== 'cubierto' && cuenta(r))
     .sort((a, b) => String(a.liquidado || a.enviado).localeCompare(String(b.liquidado || b.enviado)));
   if (cerr.length < 5) return null;
   let acc = 0, max = 0, seguidos = 0, desde = 0;

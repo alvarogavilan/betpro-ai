@@ -41,10 +41,10 @@ export const MUNDO = { Argentina: ['ARG', 'arg.1', 'Liga Profesional (Argentina)
   Denmark: ['DNK', 'den.1', 'Superliga (Dinamarca)'], Finland: ['FIN', 'fin.1', 'Veikkausliiga'], Ireland: ['IRL', 'irl.1', 'Premier Division (Irlanda)'], Japan: ['JPN', 'jpn.1', 'J1 League'], Mexico: ['MEX', 'mex.1', 'Liga MX'],
   Norway: ['NOR', 'nor.1', 'Eliteserien'], Poland: ['POL', 'pol.1', 'Ekstraklasa'], Romania: ['ROU', 'rou.1', 'Superliga (Rumanía)'], Sweden: ['SWE', 'swe.1', 'Allsvenskan'], Switzerland: ['SWZ', 'sui.1', 'Super League (Suiza)'], USA: ['USA', 'usa.1', 'MLS'] };
 const ESPN_MUNDO = Object.fromEntries(Object.values(MUNDO).map(([c, e]) => [c, e]));
-export function filasMundo(fixtures, { ahora = Date.now(), horas = 100, fdModificado = null } = {}) {
+export function filasMundo(fixtures, { eventos = [], ahora = Date.now(), horas = 100, fdModificado = null } = {}) {
   const fx = fixtures.filter((f) => MUNDO[f.Country]).map((f) => ({ ...f, Div: MUNDO[f.Country][0], HomeTeam: f.Home, AwayTeam: f.Away }));
-  return filasFoto(fx, [], { ahora, horas, horas1: 0, fdModificado, ligas: Object.fromEntries(Object.values(MUNDO).map(([c, , n]) => [c, n])) })
-    .map(({ sin_smarkets, candidato3, ...f }) => ({ ...f, candidato4: !!candidato3 }));
+  return filasFoto(fx, eventos, { ahora, horas, horas1: 0, fdModificado, ligas: Object.fromEntries(Object.values(MUNDO).map(([c, , n]) => [c, n])) })
+    .map(({ sin_smarkets, candidato3, candidato2, candidato5, ...f }) => ({ ...f, candidato: false, candidato4: !!candidato3, ...(candidato2 ? { candidato6: true } : {}) }));   // cand6: la 2.ª regla (cubierta) en estas ligas
 }
 export const COMISION = COMISION_SMARKETS;   // 2 %
 export const UMBRAL_QL = -0.02;               // candidato si la pérdida cualificante es ≥ −2 % del stake
@@ -148,6 +148,7 @@ export function anotarFoto(partidos, filas) {
     if (f.candidato3 && !p.cand3?.[f.lado]) (p.cand3 ||= {})[f.lado] = f;
     if (f.candidato4 && !p.cand4?.[f.lado]) (p.cand4 ||= {})[f.lado] = f;
     if (f.candidato5 && !p.cand5?.[f.lado]) (p.cand5 ||= {})[f.lado] = f;
+    if (f.candidato6 && !p.cand6?.[f.lado]) (p.cand6 ||= {})[f.lado] = f;
   }
   return nuevos;
 }
@@ -229,7 +230,7 @@ export async function resultadoEspn(p, { fetchFn = globalThis.fetch, ahora = Dat
   return { estado: completo ? 'final' : 'nulo', ...(completo ? {} : { motivo: 'goles incompletos en ESPN' }), marcador, goles: goles.map((g) => [g.min, g.lado]),
     dos_arriba: dosArriba(goles), espn: ev.id, nombres_espn: [h.team?.displayName, a.team?.displayName], fuente };
 }
-const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A || p.cand3?.H || p.cand3?.A || p.cand4?.H || p.cand4?.A || p.cand5?.H || p.cand5?.A);
+const conCand = (p) => !!(p.cand?.H || p.cand?.A || p.cand2?.H || p.cand2?.A || p.cand3?.H || p.cand3?.A || p.cand4?.H || p.cand4?.A || p.cand5?.H || p.cand5?.A || p.cand6?.H || p.cand6?.A);
 async function liquidar(dir, { fetchFn = globalThis.fetch, ahora = Date.now(), log = console.log } = {}) {
   const partidos = cargar(path.join(dir, 'partidos.json'), {}), res = cargar(path.join(dir, 'resultados.json'), {});
   // solo hace falta el resultado de los partidos con algún candidato (y de paso se limpia el resto)
@@ -293,11 +294,12 @@ async function foto(dir, { guardar = true, extra = false, vista = null, vistaMun
   const cambio = (m, v) => !!m && m !== v;
   if (extra && !cambio(modificado, vista) && !cambio(mundo.modificado, vistaMundo)) { log('cuotas de football-data sin cambios'); return { modificado, mundo: mundo.modificado, filas: null }; }
   const fx = fixtures.filter((f) => LIGAS[f.Div] && (() => { const t = Date.parse(inicioFd(f.Date, f.Time)); return t > ahora && t - ahora <= HORAS2 * 3600e3; })());
+  const fxm = mundo.fixtures.filter((f) => MUNDO[f.Country] && (() => { const t = Date.parse(inicioFd(f.Date, f.Time)); return t > ahora && t - ahora <= HORAS2 * 3600e3; })()).map((f) => ({ HomeTeam: f.Home, AwayTeam: f.Away }));
   log(`fixtures.csv: ${fixtures.length} filas · modificado ${modificado} · ${fx.length} partidos de las ligas en ${HORAS2} h`);
-  const evs = fx.length ? await unoXdosProximos({ fetchFn, horas: HORAS2 + 4, ahora, log,
-    interesa: (e) => { const [a, b] = String(e.name).split(/\s+vs\.?\s+/i); return fx.some((f) => encaja(f.HomeTeam, a) >= 0.5 && encaja(f.AwayTeam, b) >= 0.5); } }) : [];
+  const evs = fx.length + fxm.length ? await unoXdosProximos({ fetchFn, horas: HORAS2 + 4, ahora, log,
+    interesa: (e) => { const [a, b] = String(e.name).split(/\s+vs\.?\s+/i); return [...fx, ...fxm].some((f) => encaja(f.HomeTeam, a) >= 0.5 && encaja(f.AwayTeam, b) >= 0.5); } }) : [];
   const filas = filasFoto(fixtures, evs, { ahora, horas: HORAS2, horas1: extra ? 0 : 36, fdModificado: modificado });
-  const fm = filasMundo(mundo.fixtures, { ahora, horas: HORAS2, fdModificado: mundo.modificado }); log(`otras ligas: ${fm.length / 2 | 0} partidos en ${HORAS2} h · modificado ${mundo.modificado} · 3.ª regla ${fm.filter((f) => f.candidato4).length}`);
+  const fm = filasMundo(mundo.fixtures, { eventos: evs, ahora, horas: HORAS2, fdModificado: mundo.modificado }); log(`otras ligas: ${fm.length / 2 | 0} partidos en ${HORAS2} h · modificado ${mundo.modificado} · 3.ª regla ${fm.filter((f) => f.candidato4).length}`);
   const conLay = filas.filter((f) => f.lay).length, cands = filas.filter((f) => f.candidato);
   log(`foto: ${filas.length / 2 | 0} partidos · ${filas.length} lados · con lay ${conLay} · candidatos (QL ≥ ${100 * UMBRAL_QL} %) ${cands.length} · 2.ª regla ${filas.filter((f) => f.candidato2).length} · 3.ª ${filas.filter((f) => f.candidato3).length}`);
   for (const f of filas.filter((x) => !x.sm_evento && x.lado === 'H')) log(`  sin Smarkets (${f.sin_smarkets}): ${f.div} ${f.local} – ${f.visitante}`);
