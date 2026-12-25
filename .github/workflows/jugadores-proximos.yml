@@ -1,0 +1,24 @@
+name: Jugadores · cuotas de los próximos partidos (ESPN)
+# scripts/comite/sustituto/proximos.py. Deja proximos.jsonl.gz en la rama jugadores-proximos-datos. Solo datos, sin avisos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/jugadores-proximos]
+    paths: ['scripts/comite/sustituto/proximos.py', '.github/workflows/jugadores-proximos.yml']
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts/comite/sustituto\nradar-betfair" }
+      - name: Descargar y guardar
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          mkdir sal && python3 scripts/comite/sustituto/proximos.py sal/proximos.jsonl.gz 3 | tee sal/log.txt
+          (cd radar-betfair && node --input-type=module -e "import {vientoPrevisto as v, ESTADIOS as E} from './src/nfl-viento.mjs'; console.log('viento Chicago 25/12 18 UTC', await v(...E.CHI,'2026-12-25T18:00:00Z'), '21 UTC', await v(...E.CHI,'2026-12-25T21:00:00Z'))") | tee -a sal/log.txt || true
+          cd sal && git init -q -b jugadores-proximos-datos && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "cuotas de jugadores de los próximos partidos" && git push -qf "$U" jugadores-proximos-datos
