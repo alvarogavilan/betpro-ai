@@ -25,3 +25,15 @@ ncaab.pkl (línea de cierre y de apertura 2007-26), caja de ESPN (triples, tiros
 14. **Neutral que no lo es** (2): uno de los dos juega en su estado y el otro no → a favor, en contra.
 15. **¿Apostar pronto?** (informativo, no aprueba nada): regla ya aprobada de la pista con la línea de apertura frente al cierre.
 Total previsto: 82 variantes. Por azar, con cuota −4,5 %, pasarían al ciego una o dos.
+
+## Ronda 1: resultado de las dos primeras fases (ciego sin abrir)
+82 variantes, pasa 1: tercer partido entre los mismos con un trío que pita menos que la mediana → Menos (+6,3 % y +5,1 %). El balón ajeno, la suerte del rival, el cansancio del trío, el homenaje, los exámenes y el banquillo corto no pasan. Informativo: la regla de la pista gana +15,5 % con la línea de apertura y +12,0 % con la de cierre (la línea baja 1,1 puntos de media).
+## Ronda 2 (escrita antes de calcularla; mismas fases, mismo criterio, el ciego sigue cerrado)
+16. **Memoria del hándicap** (margen + hándicap, que nunca se había probado; sólo totales) (8): local en su pista, visitante fuera, equipo en neutral, equipo en ese mes del año (entrenadores que arrancan bien o mal) → 10 % alto a favor, 10 % bajo en contra. Vida media 730 días, K 20.
+17. **Equipo en ese mes, total** (2): memoria (puntos − línea) sumada de los dos en ese mes de años anteriores → Menos, Más.
+18. **Plantilla nueva** (6): parte de los minutos del año pasado que sigue en la plantilla (lista del primer partido). Los dos con ≤ 5 partidos jugados: diferencia 20 % alta → a favor del que sigue, en contra; los dos muy nuevos (suma 20 % baja) → Menos, Más; los dos muy hechos (20 % alta) → Menos, Más.
+19. **Revancha de esta temporada** (6): partido previo entre los mismos en los últimos 14 días → Menos, Más; resultado del previo frente a la línea: total 10 % bajo → Menos, 10 % alto → Más; hándicap: a favor del que mejor lo hizo (20 % extremo), en contra.
+20. **Turno en el pabellón neutral** (4): primer partido del día allí → Menos, Más; cuarto o posterior → Menos, Más.
+21. **Mujeres** (12; ENTRENO 2021-22 y 2022-23 hasta 1/1/2023 · ELEGIR hasta el final de 2022-23 · CIEGO 2023-24 en adelante): neutral → Menos, Más; dos o más días seguidos → Menos, Más; tercer partido → Menos; memoria MASCULINA de esa misma pista (todas) 20 % baja → Menos, 20 % alta → Más; memoria femenina de la pista (todas) 20 % baja → Menos, alta → Más; favorito ≥ 20 → a favor, en contra; memoria del hándicap del local 20 % alta → local.
+Al terminar la ronda 2 se abre el ciego, una vez, solo para lo que haya pasado en cualquiera de las dos. Total 120 variantes.
+22. **Apertura frente a cierre en la pista aprobada, también en el ciego** (informativo): se cambia el consejo de hora solo si la apertura gana más que el cierre también después de 2020.
