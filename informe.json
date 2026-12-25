@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T13:04:59Z",
+ "t": "2026-12-25T14:04:44Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -45,7 +45,7 @@
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
    "horse_racing_race": 148,
-   "tennis_match": 1,
+   "tennis_match": 2,
    "greyhound_racing_race": 1
   },
   "2026-12-27": {
@@ -54,10 +54,10 @@
    "rugby_union_match": 18,
    "football_match": 35,
    "tennis_match": 2,
-   "basketball_match": 10
+   "basketball_match": 13
   },
   "2026-12-28": {
-   "american_football_match": 2,
+   "american_football_match": 3,
    "football_match": 10,
    "ice_hockey_match": 3,
    "rugby_union_match": 1
@@ -68,20 +68,20 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 43,
-  "2026-12-26": 255,
+  "2026-12-26": 256,
   "2026-12-27": 54,
-  "2026-12-28": 9
+  "2026-12-28": 10
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 79,
-  "2026-12-26": 270,
-  "2026-12-27": 113,
-  "2026-12-28": 16
+  "2026-12-26": 271,
+  "2026-12-27": 116,
+  "2026-12-28": 17
  },
- "eventos_con_resultado": 1346,
+ "eventos_con_resultado": 1349,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -3798,53 +3798,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 133,
-   "pendientes": 38,
+   "pendientes": 37,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 36,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 57,
-    "roi": -37.8,
-    "z": -2.48,
-    "acierto": 22.8,
-    "ganancia_u": -21.55,
-    "clv": -19.47,
-    "n_clv": 55
+    "n": 58,
+    "roi": -38.9,
+    "z": -2.58,
+    "acierto": 22.4,
+    "ganancia_u": -22.55,
+    "clv": -20.18,
+    "n_clv": 56
    },
    "cierre": {
-    "n": 62,
-    "roi": -27.3,
-    "z": -1.72,
-    "acierto": 27.4,
-    "ganancia_u": -16.92
+    "n": 63,
+    "roi": -28.5,
+    "z": -1.81,
+    "acierto": 27.0,
+    "ganancia_u": -17.92
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514816",
-     "nombre": "21:08",
-     "inicio": "2026-12-23T21:08:00Z",
-     "sel": "Bourbon Aficionado",
-     "mercado": "win None",
-     "cuota": 2.62,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 18.7,
-      "viento_mph": 11.6,
-      "racha_kmh": 52.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.9,
-      "humedad": 84,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45516236",
      "nombre": "21:40",
@@ -4150,6 +4128,28 @@
       "humedad": 94,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517991",
+     "nombre": "11:00",
+     "inicio": "2026-12-25T11:00:00Z",
+     "sel": "Pascialella",
+     "mercado": "win None",
+     "cuota": 1.35,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 1.0,
+      "viento_mph": 0.6,
+      "racha_kmh": 3.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.8,
+      "humedad": 45,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.5,
       "lluvia_pendiente_mm": 0.0
      }
     }

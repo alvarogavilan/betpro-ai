@@ -9862,5 +9862,53 @@
   "lon": 112.5298,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Naver Arena at Inspire|Incheon|KOR": {
+  "nombre": "Naver Arena at Inspire",
+  "ciudad": "Incheon",
+  "pais": "KOR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.4565,
+  "lon": 126.7052,
+  "fuente": "geocoding:Incheon",
+  "cubierta": null
+ },
+ "Inselpark Arena|Hamburg|DEU": {
+  "nombre": "Inselpark Arena",
+  "ciudad": "Hamburg",
+  "pais": "DEU",
+  "capacidad": 3400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.4956,
+  "lon": 10.0024,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Oberfrankenhalle|Bayreuth|DEU": {
+  "nombre": "Oberfrankenhalle",
+  "ciudad": "Bayreuth",
+  "pais": "DEU",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.9444,
+  "lon": 11.585,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sporthalle Giessen Ost|Giessen|DEU": {
+  "nombre": "Sporthalle Giessen Ost",
+  "ciudad": "Giessen",
+  "pais": "DEU",
+  "capacidad": 4003,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.5775,
+  "lon": 8.6914,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
