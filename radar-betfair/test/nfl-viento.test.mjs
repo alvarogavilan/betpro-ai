@@ -47,5 +47,6 @@ test('viento NFL: avisa hasta 50 h antes y ofrece la opción segura con 3 puntos
   const t0 = Date.parse('2026-12-25T17:00:00Z'), e = (h) => [ev('9', 'BUF', new Date(t0 + h * 3600e3).toISOString())];
   assert.equal(REGLA.horas, 50); assert.equal(candidatos(e(49), t0).length, 1); assert.equal(candidatos(e(51), t0).length, 0);
   const t = textoPick({ total: 39.5, visitante: 'A', local: 'B', inicio: '2026-12-27T18:00:00Z', viento: 14, cuotaMin: 1.87, importe: 100 }, 1, t0);
-  assert.equal(SEGURA.puntos, 3); assert.match(t, /Menos de 42,5<\/b>.*≥ <b>1,60/); assert.match(t, /no las dos/);
+  assert.equal(SEGURA.puntos, 3); assert.match(t, /Menos de 42,5<\/b>.*≥ <b>1,60/); assert.match(t, /Elige solo una/);
+  assert.match(t, /Menos de 44,5<\/b> a cuota ≥ <b>1,48/); assert.match(t, /Menos de 49,5<\/b> a cuota ≥ <b>1,28/); assert.ok(t.length < 4096);
 });

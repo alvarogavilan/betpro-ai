@@ -1244,3 +1244,7 @@ Regla de la NFL sin tocar, protocolo escrito antes de descargar. 627 partidos al
 
 ## Pocos fallos: pago anticipado sin cubrir con cuota ≤ 2 (25/12/2026, scripts/comite/pocos_fallos/)
 La parte de la 3.ª regla que menos falla: 7.404 apuestas, 61,3 % cobradas, +2,12 % (z 2,26 por día); con cuota ≤ 1,60, 72-77 % cobradas. En el examen con la limpieza oficial da −2,71 % (431, z −0,76), así que **no está aprobada**. Papel congelado, ver PROTOCOLO.md. La captura del usuario confirma que en la Premier la etiqueta «2 goles de ventaja» está en «Resultado final».
+
+## ¿Cuota menor y más segura? (25/12/2026, scripts/comite/pocos_fallos/{lineas_viento,bandas}.py)
+- **Viento NFL (890, 2009-26, viento de modelo, cuota alternativa ESTIMADA con margen del 5 %):** línea 56,0 % y +4,6 %; +3 puntos 65,1 % y +2,8 %; +5 71,4 % y +2,3 %; +7 76,1 % y +1,2 %; +10 82,5 % y +1,3 %; +14 88,8 % y −0,8 %. Ninguna llega a z 1,65 por separado. El aviso añade +5 (≥ 1,48) y +10 (≥ 1,28), mínimos calculados con el acierto más bajo de los dos estudios.
+- **Sin ventaja detrás, bajar la cuota no gana:** fútbol 1X2 en Bet365 (493.643): cuota ≤ 1,30 rinde de −0,8 a −1,0 %; 1,50-1,60 −3,9 %; > 3,50 −11,4 %. Más/Menos 2,5 (112.046): −1,9 a −23 %. NFL ganador (11.038): ≤ 1,40 entre 0,0 y −2,8 %. Se pierde menos, no se gana.
