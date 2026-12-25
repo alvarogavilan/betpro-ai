@@ -1,0 +1,8 @@
+CRUCE
+pista mala y árbitros que pitan poco n    52 61.2% +15.4% z +1.22
+pista mala SIN la regla de árbitros n   835 59.0% +12.3% z +3.80 | de ellos sin trío conocido 203
+árbitro entre -99 -1.12 n    52 61.2% +15.4% z +1.22
+árbitro entre -1.12 0 n   174 55.0% +4.6% z +0.64
+árbitro entre 0 1 n   244 62.6% +19.1% z +3.24
+árbitro entre 1 99 n   214 59.0% +12.2% z +1.92
+línea de apertura: n 741 acierta 61.1 % · movimiento medio -1.07

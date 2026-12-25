@@ -1,0 +1,8 @@
+# Uso: confirmar.py <ncaab.pkl> <ncaaw.pkl>     (regla fija; un solo intento)
+import sys,os; exec(compile(open(os.path.dirname(os.path.abspath(__file__))+'/memoria.py').read().split("if __name__")[0],'m','exec'))
+H=D[D.neu.astype(bool)&D.sede.notna()][['id','fecha','sede','z','uM','pts','to','temp']].assign(l='m')
+W=pd.read_pickle(sys.argv[2]); W['pts']=W.ph+W.pa; W=W[W.to.between(80,200)&(W.pts>=60)&W.neu.astype(bool)&W.sede.notna()].copy(); W['fecha']=pd.to_datetime(W.fecha); W['z']=(W.pts-W.to).clip(-45,45); q=W.qu.where(W.qu.between(1.6,2.3),1.909); W['uM']=np.where(W.pts<W.to,q-1,np.where(W.pts>W.to,-1,0))
+T=pd.concat([H,W[['id','fecha','sede','z','uM','pts','to','temp']].assign(l='f')]).sort_values('fecha').reset_index(drop=True); T['sede']=T.sede.map(lambda x:str(int(float(x))))
+D=T; dia=(D.fecha-pd.Timestamp('2000-01-01')).dt.days.values; zz=D.z.values; T['p']=memo(T.sede,730,10); F=T[(T.l=='f')]; print('femenino neutral con línea',len(F),'con memoria',F.p.notna().sum(),'| Menos a ciegas',tx(inf(F.uM)))
+for v in(-3.19,-2.15,-1.42,0): x=F[F.p<=v]; print(f'femenino memoria ≤ {v}: {tx(inf(x.uM))}, z medio {x.z.mean():+.2f}, {x.groupby("temp").size().to_dict()}')
+print('correlación memoria-residuo en femenino',round(F[['p','z']].corr().iloc[0,1],3)); M=T[T.l=='m']; print('masculino con las dos memorias ≤ -3.19:',tx(inf(M.uM[M.p<=-3.19])))
