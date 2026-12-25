@@ -1235,3 +1235,9 @@ Idea común: lo que paga la casa cuando pasa algo raro es previsible y puede no 
 ## Viento en pretemporada de la NFL y ligas de primavera (25/12/2026, scripts/comite/viento_primavera/)
 Regla de la NFL sin tocar, protocolo escrito antes de descargar. 627 partidos al aire libre con total (pretemporada 2014-26; XFL 2020 y 2023; UFL 2024-26; AAF y USFL sin partidos en ESPN).
 **No aprueba:** ≥10 mph −5,6 % (n 99, z −0,59); con menos viento −3,0 % (n 528). Pretemporada −5,0 % (61), primavera −6,5 % (38). La regla se queda solo en la temporada de la NFL.
+
+## NFL: viento calibrado por estadio, precio y tamaño de apuesta (25/12/2026, scripts/comite/nfl_viento_estadio/)
+- **Viento corregido por estadio** (aprendido solo con temporadas anteriores): acierta más el viento medido (error 2,58 → 2,37 mph a ciegas) pero no gana más: ciego +7,8 % (335, z 1,55) frente a +11,6 % (280, z 2,13) de la regla vigente. **No aprueba**, la regla no se toca.
+- **Toda la historia de la regla con viento de modelo, 2009-26:** 890 apuestas, 55,4 % de aciertos, **+4,6 % a 1,87 (z 1,48)**, 11 de 18 temporadas en verde. Por fases −0,5 / +3,4 / +11,6 %. La cifra a ciegas es optimista: para prever, usar ~5 %.
+- **Precio:** a 1,83 +2,4 %, 1,87 +4,6 %, 1,91 +6,8 %, 1,95 +9,0 %, 2,00 +11,8 %. Pasar de 1,87 a 1,95 dobla la ganancia.
+- **Saldo:** ¼ de Kelly = 1,3 % del saldo a 1,87 y 2,4 % a 1,95. Con 360 € de saldo y 100 € por apuesta, 52 % de quedarse sin saldo en 44 apuestas aunque la ventaja sea real; con 10 €, 0 %.
