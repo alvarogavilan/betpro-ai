@@ -84,7 +84,7 @@ export const esReal = (r) => !r.papel && r.tipo !== 'directo_lab';
 export const entradaDirecto = (q) => Math.ceil(q * 0.985 * 100) / 100;
 /** ¿Consta que se podía apostar a la cuota pedida? En el directo solo si el mercado (Smarkets) la pagaba en ese momento o si el usuario
  *  apuntó la suya: el 23/12/2026 se vio que en 38 de 41 avisos con precio el mercado pagaba menos de la mínima y aun así se sumaban. */
-export const precioConfirmado = (r) => r.tipo !== 'directo' || +r.cuotaTomada > 1 || +(r.smarkets?.cuota || 0) >= entradaDirecto(+r.cuota);
+export const precioConfirmado = (r) => (r.tipo === 'ncaab' && +(r.mercado || 0) >= entradaDirecto(+r.cuota)) || !['directo', 'ncaab'].includes(r.tipo) || +r.cuotaTomada > 1 || +(r.smarkets?.cuota || 0) >= entradaDirecto(+r.cuota);
 /** Los que suman en el balance: con dinero y con el precio confirmado. */
 export const cuenta = (r) => esReal(r) && precioConfirmado(r);
 /** Número que le toca al siguiente pick con dinero de ese día (hora de Madrid). */
@@ -102,7 +102,7 @@ const ID_GIT = ['-c', 'user.name=registro-picks[bot]', '-c', 'user.email=4189828
 /** Competición del pick para el desglose de la app (código de liga, torneo o juego). */
 export function ligaDe(r) {
   const x = r.resolver || {};
-  return x.liga || x.torneo || x.juego || (r.tipo === 'nba' ? 'NBA' : r.tipo === 'nfl' ? 'NFL' : '') || '';
+  return x.liga || x.torneo || x.juego || (r.tipo === 'nba' ? 'NBA' : r.tipo === 'nfl' ? 'NFL' : r.tipo === 'ncaab' ? 'NCAAB' : '') || '';
 }
 /** Copia compacta del libro para la app (app/libro.json): un objeto por pick, sin los retirados. */
 export function libroApp(recs) {

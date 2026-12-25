@@ -21,7 +21,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
+const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -115,6 +115,10 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const [hs, as] = goles(ev), tot = hs + as, d = R.lado === 'UNDER' ? R.linea - tot : tot - R.linea;
     return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: `${tot} puntos (línea ${R.linea})`,
       ...(R.otras?.length ? { otras: R.otras.map((l) => ({ linea: l, estado: tot < l ? 'ganada' : tot > l ? 'perdida' : 'nula' })) } : {}) };
+  }
+  if (r.tipo === 'ncaab') {   // árbitros: total de puntos con el resumen de ESPN del propio partido
+    let j; try { j = await json(fetchFn, `${ESPN}/basketball/mens-college-basketball/summary?event=${R.evento}`); } catch { return null; }
+    return (await import('./ncaab-aviso.mjs')).veredicto(j, R);
   }
   if (r.tipo === 'valor') {
     const lg = DIV_ESPN[R.div]; if (!lg) return null;
@@ -251,6 +255,8 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   const vt = total.filter((r) => r.tipo === 'nfl' && !r.papel && ['ganada', 'perdida', 'nula'].includes(r.estado));
   if (vt.length) { const gv = vt.filter((r) => r.estado === 'ganada').length, pv = vt.filter((r) => r.estado === 'perdida').length, bv = vt.reduce((s, r) => s + beneficio(r), 0), av = vt.reduce((s, r) => s + r.importe, 0);
     l.push(`🌬️ <b>Viento NFL desde el inicio:</b> ${gv} ganadas · ${pv} perdidas · ${eu(bv)}${av ? ` (${(100 * bv / av).toFixed(1).replace('.', ',')} %)` : ''}`); }
+  const at2 = ct.filter((r) => r.tipo === 'ncaab');
+  if (at2.length) l.push(`👨‍⚖️ <b>Árbitros NCAAB desde el inicio:</b> ${at2.filter((r) => r.estado === 'ganada').length} de ${at2.length} acertadas · ${eu(at2.reduce((s, r) => s + beneficio(r), 0))}`);
   const cb = ct.filter((r) => r.tipo === 'cubierto');
   if (cb.length) l.push(`💰 <b>Pago anticipado cubierto desde el inicio:</b> ${cb.filter((r) => r.premio).length} premios en ${cb.length} · ${eu(cb.reduce((s, r) => s + beneficio(r), 0))}`);
   if (dobles) l.push(dobles);

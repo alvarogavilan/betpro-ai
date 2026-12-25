@@ -17,8 +17,9 @@ Modos (python3 -I papel_ncaab_arbitros.py <dir_datos> <modo> [dir_release]):
   evaluar: resumen de picks liquidados.
 Ficheros en <dir_datos>: estado.json.gz, vistos.jsonl (todos los partidos evaluados con su percentil),
 picks.jsonl (picks en papel), liquidados.jsonl."""
-import glob, gzip, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
+import glob, gzip, json, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -281,6 +282,13 @@ def scoreboard(d):
     return j.get('events') or []
 
 
+def seguro(f, *a):
+    try:
+        return f(*a)
+    except Exception as ex:
+        return {'pre': None, 'vivo': None, 'error': str(ex)[:200]}
+
+
 def poner_dia_af(A, d):
     P = []
     for e in scoreboard(d):
@@ -325,6 +333,13 @@ def vuelta():
         print('sin partidos NCAAB hoy ni mañana'); return 4
     nuevos_v, nuevos_p, ahora = [], [], datetime.now(timezone.utc)
     en_juego = pronto = 0
+    # se piden a la vez los partidos recién empezados: con 20 saltos a la misma hora, de uno en uno se pasaban los 4 minutos
+    nuevos = [e for e in {x['id']: x for x in eventos}.values() if e['id'] not in vistos and ((e.get('status') or {}).get('type') or {}).get('state') == 'in'
+              and (minutos((e.get('status') or {}).get('period'), (e.get('status') or {}).get('displayClock')) or 0) <= MAXMIN + 1]
+    with ThreadPoolExecutor(8) as ex:
+        RES = dict(zip([e['id'] for e in nuevos], ex.map(lambda e: resumen(e['id']), nuevos)))
+        con = [i for i, r in RES.items() if r and r['ofic']]
+        LIN = dict(zip(con, ex.map(lambda i: seguro(lineas, i, RES[i]['pc']), con)))
     for e in eventos:
         st = (e.get('status') or {}); tipo = st.get('type') or {}
         ko = datetime.fromisoformat(e['date'].replace('Z', '+00:00'))
@@ -336,7 +351,7 @@ def vuelta():
         mins = minutos(st.get('period'), st.get('displayClock'))
         if mins is not None and mins > 12:          # ya no se puede apuntar: se registra como tarde
             nuevos_v.append(dict(id=e['id'], t=round(time.time()), nombre=e.get('name'), estado='tarde', min=round(mins, 1))); continue
-        r = resumen(e['id'])
+        r = RES.get(e['id']) or resumen(e['id'])
         if not r:
             continue
         refs = [o['n'] for o in r['ofic'] if o.get('n')]
@@ -353,10 +368,7 @@ def vuelta():
         nuevos_v.append(fila)
         aviso = False
         if mins is not None and mins <= MAXMIN:
-            try:
-                L = lineas(e['id'], r['pc'])
-            except Exception as ex:
-                L = {'pre': None, 'vivo': None, 'error': str(ex)[:200]}
+            L = LIN.get(e['id']) or seguro(lineas, e['id'], r['pc'])
             pre = L['pre'] or {}
             fila['pred'] = pr = AF.prediccion(A, refs, [r['eq'].get(k, {}).get('id') for k in ('home', 'away')], pre.get('total'), pre.get('sp'), temp_de(hoy)) if A else None
             fila['linea'] = pre.get('total'); aviso = pr is not None and pr <= AF.COEF['umbral']
@@ -367,10 +379,15 @@ def vuelta():
                 mk = [{'error': str(ex)[:200]}]
             comun = dict(local=r['eq'].get('home'), visitante=r['eq'].get('away'), neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk)
             if aviso:
-                nuevos_af.append(dict(fila, regla='afinada', **comun))
+                nuevos_af.append(dict(fila, regla='afinada', **comun)); anexar('picks_af.jsonl', nuevos_af[-1:])
+                if os.environ.get('AVISO'):      # aviso inmediato a Telegram, sin esperar al resto de partidos
+                    try:
+                        subprocess.run(['node', os.environ['AVISO'], DIR, os.environ.get('LIBRO', 'registro')], timeout=90)
+                    except Exception as ex:
+                        print('aviso:', str(ex)[:200])
             if cumple: nuevos_p.append(dict(fila, regla='trío ≤10 % TL o faltas → Menos', local=r['eq'].get('home'), visitante=r['eq'].get('away'),
                                  neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk))
-    anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p); anexar('picks_af.jsonl', nuevos_af)
+    anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p)
     print(f'en juego sin ver {en_juego} · a punto {pronto} · evaluados {len(nuevos_v)} · picks nuevos {len(nuevos_p)} · afinada {len(nuevos_af)}')
     # 3) liquidar
     nl = liquidar(picks + nuevos_p, liq); anexar('liquidados.jsonl', nl)
@@ -378,6 +395,21 @@ def vuelta():
     if nl or na:
         print('liquidados', len(nl), 'afinada', len(na))
     return 0 if (en_juego or pronto) else 3
+
+
+def historico():
+    """qué habría elegido la regla afinada en los días posteriores al estado guardado (sin apuntar nada): una línea por partido"""
+    A = AF.leer(EST_AF); d = datetime.fromisoformat(A['ultimo']).date() + timedelta(days=1); hoy = datetime.now(ET).date()
+    while d < hoy:
+        ids = [e['id'] for e in scoreboard(d) if ((e.get('status') or {}).get('type') or {}).get('completed')]
+        with ThreadPoolExecutor(8) as ex:
+            R = [r for r in ex.map(resumen, ids) if r and r['fecha']]; LS = list(ex.map(lambda r: seguro(lineas, r['id'], r['pc']), R))
+        for r, L in zip(R, LS):
+            pre = L['pre'] or {}; refs = [o['n'] for o in r['ofic'] if o.get('n')]
+            pr = AF.prediccion(A, refs, [r['eq'].get(k, {}).get('id') for k in ('home', 'away')], pre.get('total'), pre.get('sp'), temp_de(d))
+            if pr is not None and pr <= AF.COEF['umbral']:
+                print('HIST', json.dumps(dict(id=r['id'], fecha=str(d), inicio=r['fecha'], pred=round(pr, 2), to=pre['total'], qu=pre.get('q_under'), pts=sum(r['eq'][k]['pts'] or 0 for k in ('home', 'away')))))
+        AF.dia(A, [de_espn(r) for r in R], temp_de(d), d); print(f'{d}: {len(R)} partidos'); d += timedelta(days=1)
 
 
 def liquidar(lista, liq):
@@ -415,5 +447,7 @@ if __name__ == '__main__':
         inicial(sys.argv[3])
     elif MODO == 'vuelta':
         sys.exit(vuelta())
+    elif MODO == 'historico':
+        historico()
     elif MODO == 'evaluar':
         evaluar()
