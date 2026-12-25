@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T18:29:50Z",
+ "t": "2026-12-25T19:29:49Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -44,7 +44,7 @@
    "football_match": 110,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 149,
+   "horse_racing_race": 150,
    "tennis_match": 2,
    "greyhound_racing_race": 1
   },
@@ -54,12 +54,12 @@
    "rugby_union_match": 18,
    "football_match": 35,
    "tennis_match": 2,
-   "basketball_match": 53
+   "basketball_match": 55
   },
   "2026-12-28": {
    "american_football_match": 3,
    "football_match": 10,
-   "ice_hockey_match": 5,
+   "ice_hockey_match": 7,
    "rugby_union_match": 1
   },
   "2026-12-29": {
@@ -71,7 +71,7 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 43,
-  "2026-12-26": 257,
+  "2026-12-26": 258,
   "2026-12-27": 54,
   "2026-12-28": 10
  },
@@ -80,12 +80,12 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 79,
-  "2026-12-26": 290,
-  "2026-12-27": 155,
-  "2026-12-28": 19,
+  "2026-12-26": 304,
+  "2026-12-27": 157,
+  "2026-12-28": 21,
   "2026-12-29": 1
  },
- "eventos_con_resultado": 1379,
+ "eventos_con_resultado": 1382,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -817,11 +817,11 @@
     "n_clv": 37
    },
    "cierre": {
-    "n": 42,
-    "roi": -30.3,
-    "z": -1.99,
-    "acierto": 35.7,
-    "ganancia_u": -12.73
+    "n": 43,
+    "roi": -31.9,
+    "z": -2.13,
+    "acierto": 34.9,
+    "ganancia_u": -13.73
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1930,11 +1930,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 53,
-    "roi": -20.7,
-    "z": -1.35,
-    "acierto": 37.7,
-    "ganancia_u": -10.99
+    "n": 54,
+    "roi": -22.2,
+    "z": -1.46,
+    "acierto": 37.0,
+    "ganancia_u": -11.99
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2095,17 +2095,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 71,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 7
    },
    "anticipada": {
-    "n": 58,
-    "roi": -20.9,
-    "z": -1.7,
-    "acierto": 43.1,
-    "ganancia_u": -12.15,
+    "n": 59,
+    "roi": -22.3,
+    "z": -1.83,
+    "acierto": 42.4,
+    "ganancia_u": -13.15,
     "clv": null,
     "n_clv": 0
    },
@@ -2115,28 +2115,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45507839",
-     "nombre": "El-Ittihad vs FC Masr",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 1.88,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 4.8,
-      "racha_actual_kmh": 9.4,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 22.0,
-      "hora_obs": "2026-12-24T15:15",
-      "min": 24,
-      "viento_pre_kmh": 5.2,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.4
-     }
-    },
     {
      "ev": "45507857",
      "nombre": "Al-Sharjah vs Al-Ain",
@@ -2443,6 +2421,28 @@
       "viento_pre_kmh": 3.1,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.1
+     }
+    },
+    {
+     "ev": "45509612",
+     "nombre": "Shabab Al-Ahli Dubai FC vs Al-Wahda Abu Dhabi",
+     "min": 30,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.53,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 9.3,
+      "racha_actual_kmh": 19.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 17.9,
+      "hora_obs": "2026-12-25T16:00",
+      "min": 30,
+      "viento_pre_kmh": 9.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.5
      }
     }
    ]
@@ -3801,8 +3801,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 134,
-   "pendientes": 36,
+   "senales": 135,
+   "pendientes": 37,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 36,

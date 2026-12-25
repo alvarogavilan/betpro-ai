@@ -10312,5 +10312,41 @@
   "lon": -118.0444,
   "fuente": "wikipedia:Santa Anita Park",
   "cubierta": false
+ },
+ "Artego Arena|Bydgoszcz|POL": {
+  "nombre": "Artego Arena",
+  "ciudad": "Bydgoszcz",
+  "pais": "POL",
+  "capacidad": 1470,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.1196,
+  "lon": 18.0277,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ostersunds Sporthall|Ostersund|SWE": {
+  "nombre": "Ostersunds Sporthall",
+  "ciudad": "Ostersund",
+  "pais": "SWE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 63.1792,
+  "lon": 14.6432,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rødovre Skøjte Arena|Rodovre|DNK": {
+  "nombre": "Rødovre Skøjte Arena",
+  "ciudad": "Rodovre",
+  "pais": "DNK",
+  "capacidad": 3600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.6799,
+  "lon": 12.4414,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
