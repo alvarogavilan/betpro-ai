@@ -22,3 +22,9 @@ Motivo: fueras de juego por jugador, última cuota, umbral 1,05: ENTRENO +27,0 %
 
 ## Bet365 frente a DraftKings (un partido, 25/12/2026)
 Aston Villa – Leeds, cuota Bet365 / DraftKings. Gol: Jackson 2,37 / 2,30, Wilson 4,00 / 4,70, McGinn 4,75 / 7,50. Asistencia: 6,50 / 8,00, 6,00 / 5,50, 5,00 / 5,50. Media geométrica 0,87: Bet365 paga igual o menos. Solo seis cuotas; faltas y remates sin comparar.
+
+## Segundo examen a ciegas: 10/03 a 31/07/2026 (escrito el 25/12/2026 ANTES de descargar)
+ESPN conserva cuotas de jugadores de DraftKings desde alrededor de abril de 2026; no se habían usado (la descarga empezaba el 01/08; del Mundial había 104 partidos, que se excluyen aquí por haber estado en ELEGIR/ENTRENO).
+- **Única hipótesis principal:** fueras de juego, titulares, última cuota, pesos.json sin tocar, probabilidad × cuota ≥ 1,05, liquidación A. Historia de cada jugador desde el 01/12/2025.
+- **Aprueba** si rinde > 0 con z ≥ 1,65 (agrupado por partido) y n ≥ 60. Se da también sin Sustituto+; si solo gana con Sustituto+, no se puede usar hasta confirmar que ese mercado lo tiene.
+- Secundario, sin valor de prueba: umbral 1,00 y los demás mercados con sus pesos.
