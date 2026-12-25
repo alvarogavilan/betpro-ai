@@ -1248,3 +1248,13 @@ La parte de la 3.ª regla que menos falla: 7.404 apuestas, 61,3 % cobradas, +2,1
 ## ¿Cuota menor y más segura? (25/12/2026, scripts/comite/pocos_fallos/{lineas_viento,bandas}.py)
 - **Viento NFL (890, 2009-26, viento de modelo, cuota alternativa ESTIMADA con margen del 5 %):** línea 56,0 % y +4,6 %; +3 puntos 65,1 % y +2,8 %; +5 71,4 % y +2,3 %; +7 76,1 % y +1,2 %; +10 82,5 % y +1,3 %; +14 88,8 % y −0,8 %. Ninguna llega a z 1,65 por separado. El aviso añade +5 (≥ 1,48) y +10 (≥ 1,28), mínimos calculados con el acierto más bajo de los dos estudios.
 - **Sin ventaja detrás, bajar la cuota no gana:** fútbol 1X2 en Bet365 (493.643): cuota ≤ 1,30 rinde de −0,8 a −1,0 %; 1,50-1,60 −3,9 %; > 3,50 −11,4 %. Más/Menos 2,5 (112.046): −1,9 a −23 %. NFL ganador (11.038): ≤ 1,40 entre 0,0 y −2,8 %. Se pierde menos, no se gana.
+
+### La línea segura, a precios reales, pasa a ser la principal (25/12/2026, scripts/comite/pocos_fallos/{segura_principal,precio_real_alternativas}.py)
+| 890 partidos, 2009-26 | Acierto | Rinde | z | Días verdes | Temporadas verdes | Peor bache | Por época |
+|---|---|---|---|---|---|---|---|
+| Línea a 1,87 | 56,0 % | +4,6 % | 1,48 | 52 % | 11/18 | 26,0 | −0,5 / +3,4 / +11,6 % |
+| +3 a 1,60 | 65,1 % | +4,1 % | 1,61 | 61 % | 11/18 | 21,2 | 0,0 / +1,4 / +11,6 % |
+| **+5 a 1,48** | **71,4 %** | **+5,6 %** | **2,49** | 60 % | 14/18 | **15,1** | +2,7 / +5,1 / +9,2 % |
+
+Precio real en Smarkets justo antes del partido (31 partidos NFL, dic 2026, con o sin viento; a favor, sin comisión): +5 mediana 1,48 (llega a 1,48 en 11 de 20), +3 mediana 1,60. En 17 de 31 paga una de las dos. Con el otro estudio (1.328 partidos, viento medido) +5 acierta el 70,0 %: +3,6 % a 1,48. **Límites:** la línea +5 se eligió viendo estos datos, no hay historial de su cuota y no se sabe el margen de Bet365. Por eso el aviso es una escalera con cuotas mínimas: +5 a 1,48, si no +3 a 1,60, si no la normal a 1,87.
+El **empate** pasa a papel: seguía enviándose marcado como «prueba» y su ventaja encogida es del +0,2 %.

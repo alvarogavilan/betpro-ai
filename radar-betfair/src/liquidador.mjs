@@ -112,7 +112,8 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const ev = (await eventosDia(fetchFn, 'football/nfl', t)).find((e) => String(e.id) === String(R.evento));
     if (!ev || !terminado(ev)) return null;
     const [hs, as] = goles(ev), tot = hs + as, d = R.lado === 'UNDER' ? R.linea - tot : tot - R.linea;
-    return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: `${tot} puntos (línea ${R.linea})` };
+    return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: `${tot} puntos (línea ${R.linea})`,
+      ...(R.otras?.length ? { otras: R.otras.map((l) => ({ linea: l, estado: tot < l ? 'ganada' : tot > l ? 'perdida' : 'nula' })) } : {}) };
   }
   if (r.tipo === 'valor') {
     const lg = DIV_ESPN[R.div]; if (!lg) return null;
@@ -196,6 +197,7 @@ export function textoResultado(r) {
   const cab = (r.papel ? '📝 <i>En papel (especialista en pausa, no se apostó)</i>\n' : '') + (r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)');
   return `${cab}${r.num ? ` · <b>nº ${r.num}</b>` : ''} · ${r.tipo === 'nfl' ? '🌬️ VIENTO NFL' : (ICONO[r.tipo] || r.tipo)}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
+    (r.otras?.length ? `Si echaste otra: ${r.otras.map((x) => `Menos de ${String(x.linea).replace('.', ',')} ${{ ganada: '✅', perdida: '❌', nula: '↩️' }[x.estado]}`).join(' · ')}\n` : '') +
     (precioConfirmado(r) ? `${eu(beneficio(r))} con ${Math.round(r.importe)} € a cuota ${c2(cuotaReal(r))}` : `Solo vale si te pagaron ≥ ${c2(cuotaReal(r))}. No pude comprobar el precio, así que no suma en el balance.`);
 }
 export function textoDia(dia, recs, mes = [], total = [], corregido = false, dobles = '') {

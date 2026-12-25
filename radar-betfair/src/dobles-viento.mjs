@@ -10,7 +10,7 @@ import { leer, esReal, diaMadrid } from './registro.mjs';
 import { eur, enPausa } from './plan.mjs';
 
 export const EXTRA = 0.25;      // parte del total de las sencillas de la jornada que va, además, a dobles
-export const CUOTA_PATA = 1.87;
+export const CUOTA_PATA = 1.87;   // solo para picks antiguos sin cuota; desde el 25/12 cada pata usa la suya (escalera de nfl-viento.mjs)
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Jornada: día del partido en la costa este de EE. UU. (el Monday Night de las 2:15 en España es lunes, no martes). */
@@ -36,7 +36,7 @@ export function planDobles(recs, yaHechas = [], ahora = Date.now()) {
     const total = ps.reduce((s, r) => s + r.importe, 0) * EXTRA, todas = ps.length * (ps.length - 1) / 2;
     const importe = Math.max(0.1, Math.round((total / todas) * 10) / 10);
     const n = 1 + yaHechas.filter((d) => d.jornada === dia).length;
-    out.push({ id: `dobles-${dia}-${n}`, jornada: dia, parejas, importe, cuota: CUOTA_PATA, estado: 'pendiente', picks: ps });
+    out.push({ id: `dobles-${dia}-${n}`, jornada: dia, parejas, importe, cuota: Math.min(...ps.map((r) => r.cuota || CUOTA_PATA)), estado: 'pendiente', picks: ps });
   }
   return out;
 }
@@ -45,7 +45,7 @@ export function textoDobles(d) {
   const fecha = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d.jornada}T12:00:00Z`)).toUpperCase();
   const letra = (id) => 'ABCDEFGHIJKLMNOPQRST'[d.picks.findIndex((r) => r.id === id)], sel = (r) => String(r.seleccion).replace(/ \(viento.*$/, '');
   const l = ['🔗🌬️ <b>DOBLES DEL VIENTO NFL</b> · extra opcional', `📅 Jornada del <b>${fecha}</b> · PREPARTIDO`, '',
-    '<b>1º LAS SENCILLAS</b> (ya enviadas): son la base. Ponlas enteras, primero en 🟡 <b>Betfair</b> si paga ≥ 1,92; si no, en 🟢 Bet365.', '',
+    '<b>1º LAS SENCILLAS</b> (ya enviadas): son la base. Ponlas enteras, cada una donde llegue a su cuota mínima.', '',
     `<b>2º LAS DOBLES</b> → 🟢 <b>Bet365</b> (en Betfair Exchange no se pueden hacer)`];
   for (const r of d.picks) l.push(`<b>${letra(r.id)}</b> · ${esc(r.partido)} · ${esc(sel(r))}`);
   l.push('');
