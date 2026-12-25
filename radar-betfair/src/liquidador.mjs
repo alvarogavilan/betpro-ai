@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pausaManual } from './plan.mjs';
 import { leer, guardar, sincronizar, diaMadrid, horaMadrid, esReal, cuenta, precioConfirmado } from './registro.mjs';
 import { registro as regEspn } from './recolector.mjs';
 import { veredictoLab } from './laboratorio-directo.mjs';
@@ -286,6 +287,8 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
   // primero se trae lo que hayan apuntado otros procesos (picks de la mañana, de la tarde, del directo…) y se sube lo pendiente
   sincronizar(dir, `Libro ${ahora.toISOString().slice(0, 16)}Z`, log);
   const recs = leer(dir, 40), nuevos = [];
+  // si el usuario para las cubiertas, las que ya estaban enviadas pasan a papel: ni mensaje ni balance
+  if (pausaManual('PAGO_CUBIERTO')) for (const r of recs) if (r.tipo === 'cubierto' && r.estado === 'pendiente' && !r.papel) { r.papel = true; guardar(r); }
   for (const r of recs.filter((x) => x.estado === 'pendiente')) {
     const ini = Date.parse(r.inicio || r.enviado);
     if (Number.isFinite(ini) && ahora - ini < (r.tipo === 'directo' ? 30 * 60000 : 100 * 60000)) continue;   // aún no puede haber acabado

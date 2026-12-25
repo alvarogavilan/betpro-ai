@@ -46,3 +46,18 @@ test('el directo en pausa no manda nada: apunta en papel antes de llegar al envÃ
   const pausa = s.indexOf("if (enPausa('P1T_2GOLES')) {"), envio = s.indexOf('await enviarTelegram(t)');
   assert.ok(pausa > 0 && pausa < envio); assert.match(s.slice(pausa, envio), /papel: true, importe: 0[\s\S]*continue;/);
 });
+
+test('pago anticipado cubierto en pausa: no manda ni apunta nada', async () => {
+  const { avisar } = await import('../src/cubierto-aviso.mjs'); let n = 0;
+  assert.equal(await avisar('/no/existe', '/no/existe', { enviar: async () => { n++; return true; }, sinc: () => { n++; }, log: () => {} }), 0);
+  assert.equal(n, 0);
+});
+
+test('las cubiertas ya enviadas pasan a papel: sin mensaje y fuera del balance', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const { ciclo } = await import('../src/liquidador.mjs'), { anotar, leer, esReal } = await import('../src/registro.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reg-')); let n = 0;
+  anotar(dir, [{ id: 'cub-x', tipo: 'cubierto', enviado: '2026-12-25T21:17:00Z', inicio: '2026-12-26T20:00:00Z', partido: 'A â€“ B', seleccion: 'x', cuota: 3.9, importe: 100, estado: 'pendiente', resolver: {} }]);
+  await ciclo(dir, { enviar: async () => { n++; return true; }, fetchFn: async () => { throw new Error('x'); }, log: () => {}, ahora: new Date('2026-12-25T21:30:00Z') });
+  const [r] = leer(dir); assert.equal(r.papel, true); assert.equal(r.importe, 100); assert.equal(esReal(r), false); assert.equal(n, 0);
+});
