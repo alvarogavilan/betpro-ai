@@ -9403,5 +9403,74 @@
   "lon": 27.5114,
   "fuente": "geocoding:Kocaeli",
   "cubierta": true
+ },
+ "Down Royal||": {
+  "nombre": "Down Royal",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.491,
+  "lon": -6.12,
+  "fuente": "wikipedia:Down Royal Racecourse",
+  "cubierta": false
+ },
+ "Wetherby||": {
+  "nombre": "Wetherby",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.9276,
+  "lon": -1.3839,
+  "fuente": "wikipedia:Wetherby",
+  "cubierta": false
+ },
+ "Fontwell||": {
+  "nombre": "Fontwell",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.8525,
+  "lon": -0.6564,
+  "fuente": "wikipedia:Fontwell Park Racecourse",
+  "cubierta": false
+ },
+ "Aintree||": {
+  "nombre": "Aintree",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.4793,
+  "lon": -2.9373,
+  "fuente": "wikipedia:Aintree",
+  "cubierta": false
+ },
+ "Leopardstown||": {
+  "nombre": "Leopardstown",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.2583,
+  "lon": -6.1984,
+  "fuente": "wikipedia:Leopardstown Valley Luas stop",
+  "cubierta": false
+ },
+ "Limerick||": {
+  "nombre": "Limerick",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
