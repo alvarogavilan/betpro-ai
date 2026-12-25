@@ -1,5 +1,5 @@
 """Béisbol universitario: partidos con línea de total (ESPN core), sede y tiempo a la hora del partido (Open-Meteo: previsión archivada y ERA5).
-Uso: descarga.py <año> <salida.jsonl.gz>. Corre en Actions."""
+Solo la previsión archivada: pedir también ERA5 agotaba el límite por minuto. Uso: descarga.py <año> <salida.jsonl.gz>. Corre en Actions."""
 import gzip,json,sys,time,urllib.request,urllib.parse,datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 Y=int(sys.argv[1]); OUT=sys.argv[2]; UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) research-script'}; SB='https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball'; CO='https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball'
@@ -39,13 +39,24 @@ def geo(k):
 ks={((p['sede'].get('address') or {}).get('city'),(p['sede'].get('address') or {}).get('state')) for p in P}-{(None,None)}
 with ThreadPoolExecutor(3) as ex: G=dict(ex.map(geo,[k for k in ks if k[0]]))
 print('ciudades',len(ks),'situadas',sum(v is not None for v in G.values()),flush=True)
+with gzip.open('sin_tiempo_'+OUT,'wt') as f:
+    for p in P: f.write(json.dumps(p,separators=(',',':'))+'\n')
+import subprocess; subprocess.run(['gh','release','upload','biblioteca-datos','sin_tiempo_'+OUT,'-R',__import__('os').environ.get('GITHUB_REPOSITORY',''),'--clobber'])
 HV='temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
-def tiempo(a):
-    k,g=a; o={}
-    for n,b in(('prev','https://historical-forecast-api.open-meteo.com/v1/forecast'),('era5','https://archive-api.open-meteo.com/v1/archive')):
-        j=get(f'{b}?latitude={g[0]}&longitude={g[1]}&start_date={Y}-02-13&end_date={Y}-06-28&hourly={HV}&wind_speed_unit=mph&timezone=UTC'); o[n]=(j or {}).get('hourly')
-    return k,o
-with ThreadPoolExecutor(2) as ex: W=dict(ex.map(tiempo,[(k,g) for k,g in G.items() if g]))
+def tiempo(k,g,ds):
+    """previsión solo de los días con partido, agrupados en tramos de hasta 14 días (cada tramo gasta 1 petición del límite)"""
+    o={'time':[],**{v:[] for v in HV.split(',')}}; ds=sorted(ds)
+    while ds:
+        a=ds[0]; b=[d for d in ds if (d-a).days<13]; ds=ds[len(b):]
+        j=get(f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={g[0]}&longitude={g[1]}&start_date={a}&end_date={b[-1]+dt.timedelta(days=1)}&hourly={HV}&wind_speed_unit=mph&timezone=UTC'); time.sleep(.35)
+        for v in o: o[v]+=((j or {}).get('hourly') or {}).get(v) or []
+    return {'prev':o if o['time'] else None}
+DK={}
+for p in P:
+    k=((p['sede'].get('address') or {}).get('city'),(p['sede'].get('address') or {}).get('state')); DK.setdefault(k,set()).add(dt.date.fromisoformat(p['t'][:10]))
+for n,(k,g) in enumerate(G.items()):
+    if g: W[k]=tiempo(k,g,DK[k])
+    if n%20==0: print('tiempo',n,'de',len(G),flush=True)
 con=0
 with gzip.open(OUT,'wt') as f:
     for p in P:

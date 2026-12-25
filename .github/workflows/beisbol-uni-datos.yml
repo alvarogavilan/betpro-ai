@@ -6,7 +6,7 @@ jobs:
   datos:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { y: [2023, 2024, 2025, 2026] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { y: [2024, 2025, 2026] } }
     env: { GH_TOKEN: "${{ github.token }}", F: "beisuni__${{ matrix.y }}.jsonl.gz" }
     steps:
       - uses: actions/checkout@v4
