@@ -1,0 +1,14 @@
+# Motor, ciclismo, invierno, bádminton y snooker: precios de Kalshi y carreras de ESPN. scripts/comite/individuales_memoria/
+name: individuales-motor
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    env: { GH_TOKEN: "${{ github.token }}", MINUTOS: '200', PYTHONUNBUFFERED: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/individuales_memoria }
+      - run: python3 -I scripts/comite/individuales_memoria/descarga_motor.py d
+      - run: gh release upload biblioteca-datos d/* -R "${{ github.repository }}" --clobber
