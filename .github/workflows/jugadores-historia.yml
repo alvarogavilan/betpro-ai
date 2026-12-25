@@ -1,0 +1,15 @@
+name: Jugadores · historia de cuotas (ESPN)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/jugadores-historia]
+    paths: ['scripts/comite/sustituto/sonda_historia.py']
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/sustituto }
+      - run: python3 -u scripts/comite/sustituto/sonda_historia.py
