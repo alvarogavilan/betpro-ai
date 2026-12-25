@@ -1,0 +1,64 @@
+['partido', 'fecha', 'Div', 'lado', 'gana', 'y', 'per', 'O', 'p', 'p2', 'pm', 'ev', 'ev0', 'cobra', 'pn', 'pn0'] {'ENTRENO': 95660, 'ELEGIR': 70761, 'EXAMEN': 33184}
+cuota 1-1.4 EV≥0% ENTRENO                  n   1094 ( 14.8/mes) cuota 1.29 acierta 79.2% EV +1.1% real +1.3% z +0.84 | días verdes 69% meses 61%
+cuota 1-1.4 EV≥0% ELEGIR                   n   1034 ( 18.8/mes) cuota 1.28 acierta 79.1% EV +1.2% real +0.6% z +0.38 | días verdes 65% meses 51%
+cuota 1-1.4 EV≥0% EXAMEN                   n    476 ( 19.8/mes) cuota 1.29 acierta 78.8% EV +1.1% real +1.3% z +0.53 | días verdes 66% meses 50%
+cuota 1-1.4 EV≥1% ENTRENO                  n    453 (  6.5/mes) cuota 1.30 acierta 78.8% EV +1.9% real +2.1% z +0.82 | días verdes 74% meses 61%
+cuota 1-1.4 EV≥1% ELEGIR                   n    491 ( 10.0/mes) cuota 1.29 acierta 79.2% EV +1.9% real +1.2% z +0.50 | días verdes 70% meses 51%
+cuota 1-1.4 EV≥1% EXAMEN                   n    187 (  7.8/mes) cuota 1.31 acierta 82.4% EV +2.2% real +7.3% z +2.00 | días verdes 77% meses 71%
+cuota 1-1.4 EV≥2% ENTRENO                  n    162 (  2.6/mes) cuota 1.32 acierta 74.7% EV +2.7% real -1.4% z -0.32 | días verdes 72% meses 60%
+cuota 1-1.4 EV≥2% ELEGIR                   n    178 (  4.1/mes) cuota 1.29 acierta 79.8% EV +2.8% real +2.5% z +0.64 | días verdes 76% meses 53%
+cuota 1-1.4 EV≥2% EXAMEN                   n 57
+cuota 1-1.6 EV≥0% ENTRENO                  n   2321 ( 30.9/mes) cuota 1.41 acierta 71.7% EV +1.2% real -0.2% z -0.17 | días verdes 59% meses 47%
+cuota 1-1.6 EV≥0% ELEGIR                   n   1886 ( 33.1/mes) cuota 1.38 acierta 74.5% EV +1.1% real +2.0% z +1.41 | días verdes 64% meses 60%
+cuota 1-1.6 EV≥0% EXAMEN                   n    865 ( 34.6/mes) cuota 1.38 acierta 73.5% EV +1.1% real +0.8% z +0.40 | días verdes 58% meses 48%
+cuota 1-1.6 EV≥1% ENTRENO                  n   1121 ( 15.4/mes) cuota 1.43 acierta 71.5% EV +2.0% real +1.3% z +0.66 | días verdes 61% meses 49%
+cuota 1-1.6 EV≥1% ELEGIR                   n    847 ( 16.3/mes) cuota 1.38 acierta 74.5% EV +1.9% real +1.4% z +0.68 | días verdes 63% meses 58%
+cuota 1-1.6 EV≥1% EXAMEN                   n    333 ( 13.9/mes) cuota 1.39 acierta 76.6% EV +2.2% real +5.6% z +1.72 | días verdes 68% meses 67%
+cuota 1-1.6 EV≥2% ENTRENO                  n    436 (  6.1/mes) cuota 1.44 acierta 72.2% EV +2.8% real +3.8% z +1.23 | días verdes 66% meses 59%
+cuota 1-1.6 EV≥2% ELEGIR                   n    315 (  6.8/mes) cuota 1.38 acierta 74.3% EV +2.8% real +1.7% z +0.51 | días verdes 68% meses 59%
+cuota 1-1.6 EV≥2% EXAMEN                   n    107 (  4.7/mes) cuota 1.39 acierta 77.6% EV +4.0% real +7.0% z +1.22 | días verdes 73% meses 61%
+cuota 1.4-1.8 EV≥0% ENTRENO                n   3900 ( 50.6/mes) cuota 1.65 acierta 62.1% EV +1.6% real +1.9% z +1.49 | días verdes 54% meses 60%
+cuota 1.4-1.8 EV≥0% ELEGIR                 n   2259 ( 41.1/mes) cuota 1.63 acierta 63.4% EV +1.2% real +2.7% z +1.65 | días verdes 56% meses 53%
+cuota 1.4-1.8 EV≥0% EXAMEN                 n    946 ( 36.4/mes) cuota 1.62 acierta 62.8% EV +1.3% real +1.0% z +0.40 | días verdes 54% meses 46%
+cuota 1.4-1.8 EV≥1% ENTRENO                n   2372 ( 31.6/mes) cuota 1.66 acierta 61.7% EV +2.2% real +1.8% z +1.11 | días verdes 54% meses 53%
+cuota 1.4-1.8 EV≥1% ELEGIR                 n   1033 ( 19.1/mes) cuota 1.64 acierta 63.3% EV +2.0% real +3.1% z +1.27 | días verdes 58% meses 56%
+cuota 1.4-1.8 EV≥1% EXAMEN                 n    403 ( 16.1/mes) cuota 1.63 acierta 62.8% EV +2.4% real +1.3% z +0.33 | días verdes 56% meses 52%
+cuota 1.4-1.8 EV≥2% ENTRENO                n   1185 ( 16.0/mes) cuota 1.67 acierta 63.4% EV +3.0% real +5.2% z +2.23 | días verdes 57% meses 58%
+cuota 1.4-1.8 EV≥2% ELEGIR                 n    417 (  8.3/mes) cuota 1.64 acierta 64.0% EV +2.8% real +4.8% z +1.24 | días verdes 61% meses 60%
+cuota 1.4-1.8 EV≥2% EXAMEN                 n    150 (  6.2/mes) cuota 1.64 acierta 64.0% EV +4.1% real +4.2% z +0.65 | días verdes 61% meses 50%
+cuota 1-2 EV≥0% ENTRENO                    n   7986 ( 99.8/mes) cuota 1.70 acierta 61.5% EV +1.5% real +2.7% z +2.93 | días verdes 56% meses 57%
+cuota 1-2 EV≥0% ELEGIR                     n   4664 ( 81.8/mes) cuota 1.64 acierta 63.8% EV +1.2% real +1.9% z +1.64 | días verdes 55% meses 56%
+cuota 1-2 EV≥0% EXAMEN                     n   1797 ( 69.1/mes) cuota 1.59 acierta 64.3% EV +1.3% real -0.1% z -0.04 | días verdes 53% meses 50%
+cuota 1-2 EV≥1% ENTRENO                    n   4717 ( 60.5/mes) cuota 1.73 acierta 60.2% EV +2.3% real +2.6% z +2.08 | días verdes 53% meses 58%
+cuota 1-2 EV≥1% ELEGIR                     n   2254 ( 40.2/mes) cuota 1.65 acierta 63.4% EV +2.1% real +2.1% z +1.23 | días verdes 54% meses 55%
+cuota 1-2 EV≥1% EXAMEN                     n    754 ( 30.2/mes) cuota 1.61 acierta 65.8% EV +2.4% real +3.4% z +1.21 | días verdes 58% meses 56%
+cuota 1-2 EV≥2% ENTRENO                    n   2372 ( 31.6/mes) cuota 1.76 acierta 59.9% EV +3.0% real +3.9% z +2.20 | días verdes 54% meses 61%
+cuota 1-2 EV≥2% ELEGIR                     n    920 ( 17.7/mes) cuota 1.67 acierta 62.2% EV +2.9% real +1.2% z +0.45 | días verdes 56% meses 62%
+cuota 1-2 EV≥2% EXAMEN                     n    274 ( 11.4/mes) cuota 1.63 acierta 68.2% EV +4.0% real +9.5% z +2.04 | días verdes 61% meses 58%
+cuota 2-3 EV≥0% ENTRENO                    n  15713 (198.9/mes) cuota 2.51 acierta 40.9% EV +2.5% real +1.6% z +1.60 | días verdes 49% meses 58%
+cuota 2-3 EV≥0% ELEGIR                     n   7878 (138.2/mes) cuota 2.54 acierta 40.1% EV +2.0% real +0.6% z +0.41 | días verdes 49% meses 51%
+cuota 2-3 EV≥0% EXAMEN                     n   2495 ( 92.4/mes) cuota 2.54 acierta 41.7% EV +1.9% real +4.7% z +1.86 | días verdes 51% meses 70%
+cuota 2-3 EV≥1% ENTRENO                    n  12026 (152.2/mes) cuota 2.53 acierta 41.0% EV +3.1% real +2.5% z +2.20 | días verdes 50% meses 63%
+cuota 2-3 EV≥1% ELEGIR                     n   5179 ( 92.5/mes) cuota 2.57 acierta 39.8% EV +2.8% real +1.0% z +0.57 | días verdes 48% meses 59%
+cuota 2-3 EV≥1% EXAMEN                     n   1529 ( 58.8/mes) cuota 2.58 acierta 39.6% EV +2.8% real +0.5% z +0.16 | días verdes 48% meses 58%
+cuota 2-3 EV≥2% ENTRENO                    n   8386 (108.9/mes) cuota 2.55 acierta 40.8% EV +3.9% real +2.9% z +2.09 | días verdes 49% meses 60%
+cuota 2-3 EV≥2% ELEGIR                     n   3158 ( 56.4/mes) cuota 2.60 acierta 40.1% EV +3.7% real +3.2% z +1.41 | días verdes 48% meses 59%
+cuota 2-3 EV≥2% EXAMEN                     n    913 ( 36.5/mes) cuota 2.63 acierta 39.4% EV +3.7% real +2.4% z +0.57 | días verdes 43% meses 52%
+cuota 3-12 EV≥0% ENTRENO                   n  18975 (237.2/mes) cuota 4.65 acierta 24.5% EV +4.7% real +3.8% z +2.71 | días verdes 44% meses 60%
+cuota 3-12 EV≥0% ELEGIR                    n  12940 (227.0/mes) cuota 4.69 acierta 24.6% EV +4.2% real +4.7% z +2.76 | días verdes 43% meses 65%
+cuota 3-12 EV≥0% EXAMEN                    n   4269 (152.5/mes) cuota 4.74 acierta 23.6% EV +3.6% real +2.1% z +0.71 | días verdes 41% meses 50%
+cuota 3-12 EV≥1% ENTRENO                   n  16620 (207.8/mes) cuota 4.70 acierta 24.6% EV +5.2% real +5.3% z +3.51 | días verdes 45% meses 65%
+cuota 3-12 EV≥1% ELEGIR                    n  10988 (192.8/mes) cuota 4.75 acierta 24.3% EV +4.9% real +4.6% z +2.44 | días verdes 44% meses 61%
+cuota 3-12 EV≥1% EXAMEN                    n   3422 (122.2/mes) cuota 4.83 acierta 23.5% EV +4.3% real +2.7% z +0.80 | días verdes 39% meses 39%
+cuota 3-12 EV≥2% ENTRENO                   n  14166 (177.1/mes) cuota 4.77 acierta 24.4% EV +5.9% real +5.8% z +3.50 | días verdes 45% meses 65%
+cuota 3-12 EV≥2% ELEGIR                    n   9002 (157.9/mes) cuota 4.85 acierta 24.0% EV +5.7% real +5.2% z +2.46 | días verdes 42% meses 63%
+cuota 3-12 EV≥2% EXAMEN                    n   2717 ( 97.0/mes) cuota 4.90 acierta 23.4% EV +5.1% real +3.2% z +0.85 | días verdes 40% meses 46%
+
+LAS MEJORES DEL DÍA, cuota ≤ 2 y EV ≥ 0: máximo k al día, por mayor probabilidad de cobrar
+top 1 al día                               n   2651 ( 16.3/mes) cuota 1.46 acierta 71.7% EV +1.2% real +1.7% z +1.30 | días verdes 72% meses 56%
+top 2 al día                               n   4595 ( 28.2/mes) cuota 1.50 acierta 69.1% EV +1.3% real +0.8% z +0.79 | días verdes 53% meses 51%
+top 3 al día                               n   6122 ( 37.6/mes) cuota 1.52 acierta 68.0% EV +1.3% real +1.3% z +1.36 | días verdes 53% meses 52%
+top 5 al día                               n   8456 ( 51.9/mes) cuota 1.56 acierta 66.7% EV +1.3% real +2.1% z +2.53 | días verdes 55% meses 54%
+
+CONTROL sin ventaja: cuota ≤ 1,6 y EV < 0
+control                                    n  12435 ( 75.8/mes) cuota 1.38 acierta 72.6% EV -2.1% real -0.6% z -1.12 | días verdes 56% meses 48%

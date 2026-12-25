@@ -1241,3 +1241,6 @@ Regla de la NFL sin tocar, protocolo escrito antes de descargar. 627 partidos al
 - **Toda la historia de la regla con viento de modelo, 2009-26:** 890 apuestas, 55,4 % de aciertos, **+4,6 % a 1,87 (z 1,48)**, 11 de 18 temporadas en verde. Por fases −0,5 / +3,4 / +11,6 %. La cifra a ciegas es optimista: para prever, usar ~5 %.
 - **Precio:** a 1,83 +2,4 %, 1,87 +4,6 %, 1,91 +6,8 %, 1,95 +9,0 %, 2,00 +11,8 %. Pasar de 1,87 a 1,95 dobla la ganancia.
 - **Saldo:** ¼ de Kelly = 1,3 % del saldo a 1,87 y 2,4 % a 1,95. Con 360 € de saldo y 100 € por apuesta, 52 % de quedarse sin saldo en 44 apuestas aunque la ventaja sea real; con 10 €, 0 %.
+
+## Pocos fallos: pago anticipado sin cubrir con cuota ≤ 2 (25/12/2026, scripts/comite/pocos_fallos/)
+La parte de la 3.ª regla que menos falla: 7.404 apuestas, 61,3 % cobradas, +2,12 % (z 2,26 por día); con cuota ≤ 1,60, 72-77 % cobradas. En el examen con la limpieza oficial da −2,71 % (431, z −0,76), así que **no está aprobada**. Papel congelado, ver PROTOCOLO.md. La captura del usuario confirma que en la Premier la etiqueta «2 goles de ventaja» está en «Resultado final».
