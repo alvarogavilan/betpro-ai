@@ -20,7 +20,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis' };
+const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -122,6 +122,15 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     const [hs, as] = goles(ev), ok = R.lado === 'H' ? hs > as : as > hs;
     return { estado: ok ? 'ganada' : 'perdida', marcador: `${hs}-${as}`, detalle: hs === as ? 'empate' : hs > as ? 'ganó el local' : 'ganó el visitante' };
   }
+  if (r.tipo === 'cubierto') {   // dos apuestas (Bet365 a favor + Betfair en contra): el neto sale del marcador y de si llegó a ir 2 goles arriba
+    const { resultadoEspn } = await import('./pago-anticipado.mjs'), { netoCubierto } = await import('./cubierto-aviso.mjs');
+    const x = await resultadoEspn({ div: R.div, inicio: r.inicio, local: R.local, visitante: R.visitante }, { fetchFn });
+    if (!x) return null;
+    if (x.estado !== 'final') return /ESPN/.test(x.motivo || '') ? null : { estado: 'nula', neto: 0, marcador: '', detalle: 'aplazado o suspendido: las dos casas devuelven' };
+    const n = netoCubierto(r, x);
+    return { estado: n.neto > 0 ? 'ganada' : 'perdida', neto: n.neto, premio: n.premio, marcador: x.marcador.join('-'),
+      detalle: n.premio ? 'se puso 2 goles arriba y no ganó: cobras en las dos casas' : n.dos ? 'se puso 2 arriba y ganó: una casa compensa a la otra' : 'no llegó a ir 2 goles arriba' };
+  }
   if (r.tipo === 'empate') {
     const lg = DIV_ESPN[R.div]; if (!lg) return null;
     const ev = buscarEvento(await eventosDia(fetchFn, `soccer/${lg}`, t), R.local, R.visitante);
@@ -190,10 +199,14 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
 }
 /** Si apuntaste la cuota que cogiste de verdad (cuotaTomada), el beneficio se calcula con ella. */
 export const cuotaReal = (r) => r.cuotaTomada || r.cuota;
-export const beneficio = (r) => (r.estado === 'ganada' ? r.importe * (cuotaReal(r) - 1) : r.estado === 'perdida' ? -r.importe : 0);
+export const beneficio = (r) => (Number.isFinite(r.neto) ? r.neto : r.estado === 'ganada' ? r.importe * (cuotaReal(r) - 1) : r.estado === 'perdida' ? -r.importe : 0);
 
+/** Las cubiertas suman dinero pero no cuentan como acierto o fallo: perder unos euros es su resultado normal. */
+const sencilla = (r) => r.tipo !== 'cubierto';
 // ------------------------------------------------------------------ mensajes
 export function textoResultado(r) {
+  if (r.tipo === 'cubierto') return `${r.premio ? '🎉 <b>PREMIO</b>' : r.estado === 'nula' ? '↩️ <b>NULA</b>' : '▫️ <b>SIN PREMIO</b> (lo normal)'}${r.num ? ` · <b>nº ${r.num}</b>` : ''} · 💰 PAGO ANTICIPADO CUBIERTO\n` +
+    `<b>${esc(r.partido)}</b>\nResultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\nEntre las dos casas: <b>${eu(beneficio(r))}</b>`;
   const cab = (r.papel ? '📝 <i>En papel (especialista en pausa, no se apostó)</i>\n' : '') + (r.estado === 'ganada' ? '✅ <b>GANADA</b>' : r.estado === 'perdida' ? '❌ <b>PERDIDA</b>' : '↩️ <b>NULA</b> (se devuelve)');
   return `${cab}${r.num ? ` · <b>nº ${r.num}</b>` : ''} · ${r.tipo === 'nfl' ? '🌬️ VIENTO NFL' : (ICONO[r.tipo] || r.tipo)}\n<b>${esc(r.partido)}</b> · ${esc(r.seleccion)}\n` +
     `Resultado: ${esc(r.marcador)}${r.detalle ? ` (${esc(r.detalle)})` : ''}\n` +
@@ -215,28 +228,30 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   const viento = recs.filter((r) => r.tipo === 'nfl').sort(porNum), resto = recs.filter((r) => r.tipo !== 'nfl').sort(porNum);
   if (viento.length) { l.push('🌬️ <b>MÉTODO VIENTO NFL</b> (el principal)'); for (const r of viento) l.push(linea(r)); l.push(''); }
   if (resto.length) { if (viento.length) l.push('<b>Resto de picks con dinero</b>'); for (const r of resto) l.push(linea(r)); }
-  const cer = recs.filter((r) => r.estado !== 'pendiente' && cuenta(r)), g = cer.filter((r) => r.estado === 'ganada').length, p = cer.filter((r) => r.estado === 'perdida').length;
+  const cer = recs.filter((r) => r.estado !== 'pendiente' && cuenta(r)), sen = cer.filter(sencilla), g = sen.filter((r) => r.estado === 'ganada').length, p = sen.filter((r) => r.estado === 'perdida').length;
   const bal = cer.reduce((s, r) => s + beneficio(r), 0), ap = cer.reduce((s, r) => s + r.importe, 0);
   const pend = recs.filter((r) => r.estado === 'pendiente' && !r.papel).length;
   if (recs.length) {
-    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${cer.length - g - p ? ` · ${cer.length - g - p} nulas` : ''}${pend ? ` · ${pend} pendientes` : ''}`);
+    l.push('', `<b>Hoy:</b> ${g} ganadas · ${p} perdidas${sen.length - g - p ? ` · ${sen.length - g - p} nulas` : ''}${cer.length > sen.length ? ` · ${cer.length - sen.length} de pago anticipado (${cer.filter((r) => r.premio).length} con premio)` : ''}${pend ? ` · ${pend} pendientes` : ''}`);
     l.push(`<b>Balance del día:</b> ${eu(bal)}${ap ? ` sobre ${Math.round(ap).toLocaleString('es-ES')} € apostados (${(100 * bal / ap).toFixed(1).replace('.', ',')} %)` : ''}`);
     const porTipo = {}; for (const r of cer) { const k = r.tipo; porTipo[k] = (porTipo[k] || 0) + beneficio(r); }
     if (Object.keys(porTipo).length > 1) l.push(`Por tipo: ${Object.entries(porTipo).map(([k, v]) => `${ICONO[k] || k} ${eu(v)}`).join(' · ')}`);
   }
   const cm = mes.filter((r) => r.estado !== 'pendiente' && cuenta(r));
   if (cm.length) {
-    const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => r.estado === 'ganada').length;
-    l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.length} acertadas${am ? ` · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %` : ''}`);
+    const bm = cm.reduce((s, r) => s + beneficio(r), 0), am = cm.reduce((s, r) => s + r.importe, 0), gm = cm.filter((r) => sencilla(r) && r.estado === 'ganada').length;
+    l.push(`<b>Mes en curso:</b> ${eu(bm)} · ${gm} de ${cm.filter(sencilla).length} acertadas${am ? ` · rendimiento ${(100 * bm / am).toFixed(1).replace('.', ',')} %` : ''}`);
   }
   const ct = total.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida' || r.estado === 'nula') && cuenta(r));
   if (ct.length > cm.length) {
-    const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => r.estado === 'ganada').length;
-    l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
+    const bt = ct.reduce((s, r) => s + beneficio(r), 0), at = ct.reduce((s, r) => s + r.importe, 0), gt = ct.filter((r) => sencilla(r) && r.estado === 'ganada').length;
+    l.push(`<b>Desde el inicio:</b> ${eu(bt)} · ${gt} de ${ct.filter(sencilla).length} acertadas${at ? ` · rendimiento ${(100 * bt / at).toFixed(1).replace('.', ',')} %` : ''}`);
   }
   const vt = total.filter((r) => r.tipo === 'nfl' && !r.papel && ['ganada', 'perdida', 'nula'].includes(r.estado));
   if (vt.length) { const gv = vt.filter((r) => r.estado === 'ganada').length, pv = vt.filter((r) => r.estado === 'perdida').length, bv = vt.reduce((s, r) => s + beneficio(r), 0), av = vt.reduce((s, r) => s + r.importe, 0);
     l.push(`🌬️ <b>Viento NFL desde el inicio:</b> ${gv} ganadas · ${pv} perdidas · ${eu(bv)}${av ? ` (${(100 * bv / av).toFixed(1).replace('.', ',')} %)` : ''}`); }
+  const cb = ct.filter((r) => r.tipo === 'cubierto');
+  if (cb.length) l.push(`💰 <b>Pago anticipado cubierto desde el inicio:</b> ${cb.filter((r) => r.premio).length} premios en ${cb.length} · ${eu(cb.reduce((s, r) => s + beneficio(r), 0))}`);
   if (dobles) l.push(dobles);
   l.push('', '<i>Cálculo a la cuota mínima de cada pick. Si te dieron más, ganaste algo más: apúntalo en la app (Mis apuestas).</i>');
   return l.join('\n');
