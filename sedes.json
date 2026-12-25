@@ -9538,5 +9538,26 @@
   "lon": 127.942,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Twickenham Stadium|London|ENG": {
+  "nombre": "Twickenham Stadium",
+  "ciudad": "London",
+  "pais": "ENG",
+  "capacidad": 82000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4561,
+  "lon": -0.3417,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|Elena Rybakina|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": null
  }
 }
