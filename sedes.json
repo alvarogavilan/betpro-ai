@@ -10384,5 +10384,53 @@
   "lon": -46.1862,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Tseung Kwan O Sports Ground|Hong Kong|HKG": {
+  "nombre": "Tseung Kwan O Sports Ground",
+  "ciudad": "Hong Kong",
+  "pais": "HKG",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 22.3114,
+  "lon": 114.2636,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Wingatui||": {
+  "nombre": "Wingatui",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -45.877,
+  "lon": 170.385,
+  "fuente": "wikipedia:Wingatui",
+  "cubierta": false
+ },
+ "Nakayama||": {
+  "nombre": "Nakayama",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.7256,
+  "lon": 139.9625,
+  "fuente": "wiki-equipo:Nakayama Racecourse",
+  "cubierta": false
+ },
+ "Cranbourne||": {
+  "nombre": "Cranbourne",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -38.105,
+  "lon": 145.279,
+  "fuente": "wikipedia:Cranbourne, Victoria",
+  "cubierta": false
  }
 }
