@@ -1,6 +1,6 @@
 # Uso: estudio.py <ncaab.pkl> <caja.pkl> <dir xlsx sbr> [ciego]
 import sys,os; exec(compile(open(os.path.dirname(os.path.abspath(__file__))+'/base.py').read(),'base','exec'))
-CIEGO=len(sys.argv)>4 and sys.argv[4]=='ciego'; V=[]; f=D.f.values; ok=val.values
+CIEGO=len(sys.argv)>4 and sys.argv[4]=='ciego'; V=[]; G_={}; f=D.f.values; ok=val.values
 def pr(fam,nom,sel,u,fases=None):
     """sel(fase)-> máscara; con percentiles el umbral se fija en la fase anterior"""
     ff=f if fases is None else fases; U=D[u].values if isinstance(u,str) else u
@@ -9,6 +9,7 @@ def pr(fam,nom,sel,u,fases=None):
         l+=' *PASA*'
         if CIEGO: s3=np.asarray(sel(2) if callable(sel) else sel,bool)&(ff==3); l+=f' | CIEGO {tx(inf(U[s3]))} '+' '.join(f'{y}:{100*np.nanmean(U[s3&(D.temp.values==y)]):+.0f}' for y in sorted(set(D.temp.values[s3])))
     V.append(pasa); print(l,flush=True)
+    if pasa and CIEGO: G_[nom]=(np.asarray(sel(2) if callable(sel) else sel,bool),U)
 def cola(x,p,alto,base=True):
     x=np.asarray(x,float); b=np.asarray(base)&ok if base is not True else ok
     def s(fase):
@@ -115,3 +116,4 @@ for t,p,b in (('neutral',pn,N),('todas',pm,ok)):
 # 15 apertura frente a cierre (informativo; hasta 2019-20)
 s=N&ok&(pn<=-3.19)&D.too.notna().values&(f<3); ua=np.where(D.pts<D.too,.909,np.where(D.pts>D.too,-1.,0)); uc=np.where(D.pts<D.to,.909,np.where(D.pts>D.to,-1.,0)); print('15 pista aprobada, línea de apertura',tx(inf(ua[s])),'| de cierre',tx(inf(uc[s])),'| cierre − apertura',round((D.to-D.too)[s].mean(),2))
 print('variantes',len(V),'pasan',sum(V))
+if CIEGO and G_: pd.to_pickle(dict(sel={k:v[0] for k,v in G_.items()},id=D.id.values),os.environ['SALIDA_SEL'])

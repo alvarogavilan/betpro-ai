@@ -48,3 +48,9 @@ Al terminar la ronda 2 se abre el ciego, una vez, solo para lo que haya pasado e
 27. **Recién llegados a la primera división** (2): local o visitante en su primera temporada con datos de casa (desde 2010) → a favor, en contra.
 28. **Marzo grande** (2): partidos de postemporada (tipo 3) → Menos, Más.
 Total final: 136 variantes. Después se abre el ciego, una sola vez.
+
+## Ronda 3: resultado de las dos primeras fases (ciego sin abrir)
+16 variantes, pasan 2: «todo junto → Menos» al 10 % (+2,2 % y +5,0 %) y al 5 % (+3,2 % y +6,2 %). Sin los partidos de las dos reglas aprobadas no pasa (−2,0 % y +1,8 %).
+## Apertura del ciego (escrito antes de abrirlo)
+Se abre para 3 variantes de 136: tercer partido con trío que pita poco → Menos, y «todo junto» al 10 % y al 5 %. Listón: ROI > 0, z ≥ 2,4, n ≥ 100, mayoría de temporadas positivas.
+Las tres llevan dentro al trío de árbitros. Para llamarlas **baza nueva** tienen que ganar también (ROI > 0 y z ≥ 1,65) en los partidos que NO elige ya la regla de árbitros ni la de la pista; si no, son la misma baza con otro nombre. Se mira también apertura frente a cierre en la pista aprobada (punto 22).
