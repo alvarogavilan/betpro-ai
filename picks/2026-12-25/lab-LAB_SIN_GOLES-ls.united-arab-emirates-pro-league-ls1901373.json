@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.united-arab-emirates-pro-league-ls1901373",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-25T17:11:24.024Z",
+ "inicio": "2026-12-25T17:11:24.024Z",
+ "partido": "Shabab Al-Ahli Dubai FC – Al-Wahda",
+ "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.united-arab-emirates-pro-league",
+  "evento": "ls1901373",
+  "dia": "2026-12-25",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
