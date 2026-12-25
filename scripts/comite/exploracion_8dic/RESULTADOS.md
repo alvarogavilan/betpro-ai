@@ -1324,3 +1324,11 @@ La mejor ventaja encontrada fuera del viento de la NFL, con la misma idea: una c
 ## Más bazas «que se ven al empezar»: árbitro en otros mercados y estrella fuera del quinteto (25/12/2026): 0 aprueban
 - **Árbitro** (scripts/comite/arbitros_mas/): 2.ª parte al descanso −3,7 % y −1,0 %; femenino −3,3 % (n 1.104); WNBA −12,0 % (n 115); hándicap −7,5 % (n 3.871). Solo vale para el total del universitario masculino.
 - **Estrella fuera del quinteto** (scripts/comite/quinteto/): 17 temporadas masculinas y 9 femeninas. Masculino, examen 2021-26: contra su equipo +0,7 % (n 679), Menos −3,0 % (n 782). Dos pistas en papel (femenino al hándicap y masculino ≥ 25 % al Menos) con examen el 13/04/2027.
+
+## La pista neutral que resta puntos en el universitario (26/12/2026, scripts/comite/ncaab_memoria/): APRUEBA
+- Memoria de cada pista neutral = media encogida de (puntos − línea) de sus partidos anteriores. Si es ≤ −3,19 → Menos. 891 apuestas, 59,2 %, +12,6 %, z 4,04 (por día 4,29; por pista 4,52); ciego 2020-26 +12,0 % (n 297, z 2,23). Unas 45 por temporada, casi todas en noviembre y marzo.
+- Aguanta: umbrales vecinos, quitar las 3 mejores pistas (+8,1 %), un punto peor (+8,9 %), 0 de 394 repartos al azar, sin los partidos de árbitros (+12,3 %), femenino (57,1 %, n 140). Con +4 puntos acierta el 68,2 %.
+- En contra: esta temporada (2026-27) va mal, 11 de 26 (−19 %). El femenino es un apoyo flojo (z 0,86).
+- Aviso listo (radar-betfair/src/pista-aviso.mjs), en papel (PAUSA_MANUAL) hasta el permiso.
+## Árbitros con más exigencia (26/12/2026): se queda como está
+- 25 combinaciones de corte (10 % a 1 %) y margen (0 a +10): el acierto no sube con un corte más duro; más margen acierta más, pero la cuota se come la ganancia. Tope real de 3 al día con la línea segura: días rojos del 42 % al 33 % en dos temporadas, y la ganancia baja un 30 %.
