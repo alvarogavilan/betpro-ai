@@ -3245,5 +3245,33 @@
 "wind":8.8,
 "gust":23.0,
 "lluvia":0.0
+},
+"NCAAF:401874417":{
+"id":"NCAAF:401874417",
+"liga":"NCAAF",
+"ko":1798304400.0,
+"home":"NU",
+"away":"UVA",
+"hn":[
+"Northwestern",
+"Northwestern Wildcats",
+"Northwestern",
+"Wildcats"
+],
+"an":[
+"Virginia",
+"Virginia Cavaliers",
+"Virginia",
+"Cavaliers"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Bronx",
+"estado":"NY",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
