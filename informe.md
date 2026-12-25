@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-25T02:14:17Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-25T03:14:04Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -15,16 +15,16 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | RL-LLUVIA-VIENTO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | RU-CONTROL-INVERSO | T24/T6 | sí | 0 | 0 | — | — | — | — | 0 | — | 0 |  | control |
 | RU-CONTROL-SECO | T24/T6 | sí | 1 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 1 | control |
-| FU-VIENTO-LLUVIA-U25 | T24/T6 |  | 3 | 3 | 66.7 % | +87.2 % | +0.8 | -7.4 % | 3 | +159.4 % | 0 |  | en curso |
-| FU-VIENTO-FUERTE-U25 | T24/T6 |  | 3 | 2 | 100.0 % | +181.3 % | +2.1 | -8.1 % | 5 | +24.7 % | 0 | sin mercado 1 | en curso |
-| FU-VIENTO-EMPATE | T24/T6 |  | 1 | 1 | 100.0 % | +842.5 % | — | -26.2 % | 1 | +1176.4 % | 0 |  | en curso |
-| FU-VIENTO-HANDICAP | T24/T6 |  | 1 | 1 | 100.0 % | +89.2 % | — | -11.6 % | 1 | +113.7 % | 0 |  | en curso |
+| FU-VIENTO-LLUVIA-U25 | T24/T6 |  | 4 | 3 | 66.7 % | +87.2 % | +0.8 | -7.4 % | 3 | +159.4 % | 1 |  | en curso |
+| FU-VIENTO-FUERTE-U25 | T24/T6 |  | 4 | 2 | 100.0 % | +181.3 % | +2.1 | -8.1 % | 5 | +24.7 % | 1 | sin mercado 1 | en curso |
+| FU-VIENTO-EMPATE | T24/T6 |  | 2 | 1 | 100.0 % | +842.5 % | — | -26.2 % | 1 | +1176.4 % | 1 |  | en curso |
+| FU-VIENTO-HANDICAP | T24/T6 |  | 2 | 1 | 100.0 % | +89.2 % | — | -11.6 % | 1 | +113.7 % | 1 |  | en curso |
 | FU-FRIO-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-CALOR-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | FU-NIEVE-U25 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| FU-LLUVIA-1P-U15 | T24/T6 |  | 3 | 3 | 100.0 % | +56.5 % | +4.9 | -6.5 % | 3 | +62.7 % | 0 |  | en curso |
-| FU-CONTROL-INVERSO | T24/T6 | sí | 3 | 3 | 33.3 % | -42.5 % | -0.7 | +0.3 % | 3 | -100.0 % | 0 |  | control |
-| FU-CONTROL-CALMA | T24/T6 | sí | 34 | 30 | 46.7 % | -12.5 % | -0.7 | -8.4 % | 35 | -28.2 % | 1 | sin precio 2, sin mercado 1 | control |
+| FU-LLUVIA-1P-U15 | T24/T6 |  | 4 | 3 | 100.0 % | +56.5 % | +4.9 | -6.5 % | 3 | +62.7 % | 1 |  | en curso |
+| FU-CONTROL-INVERSO | T24/T6 | sí | 4 | 3 | 33.3 % | -42.5 % | -0.7 | +0.3 % | 3 | -100.0 % | 1 |  | control |
+| FU-CONTROL-CALMA | T24/T6 | sí | 40 | 30 | 46.7 % | -12.5 % | -0.7 | -8.4 % | 35 | -28.2 % | 7 | sin precio 2, sin mercado 1 | control |
 | NCAAF-VIENTO10 | T24/T6 |  | 3 | 2 | 50.0 % | -8.8 % | -0.1 | -0.9 % | 1 | +86.2 % | 1 |  | en curso |
 | NCAAF-VIENTO15 | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | NFL-LLUVIA-NIEVE | T24/T6 |  | 1 | 0 | — | — | — | — | 0 | — | 1 |  | en curso |
@@ -73,8 +73,8 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | 2026-12-22 | 328 | 305 | 191 | greyhound_racing_race 115, basketball 83, horse_racing_race 65, football 30, ice_hockey 26, tennis 7, american_football 2 |
 | 2026-12-23 | 709 | 620 | 444 | greyhound_racing_race 339, horse_racing_race 156, basketball 121, football 53, ice_hockey 27, tennis 10, american_football 3 |
 | 2026-12-24 | 442 | 409 | 310 | greyhound_racing_race 262, horse_racing_race 112, football 42, basketball 23, american_football 3 |
-| 2026-12-25 | 47 | 32 | 13 | football 24, basketball 17, american_football 4, tennis 2 |
-| 2026-12-26 | 188 | 183 | 112 | football 108, ice_hockey 42, basketball 26, american_football 6, rugby_union 6 |
+| 2026-12-25 | 53 | 38 | 16 | football 27, basketball 17, american_football 4, horse_racing_race 3, tennis 2 |
+| 2026-12-26 | 189 | 183 | 112 | football 108, ice_hockey 42, basketball 27, american_football 6, rugby_union 6 |
 | 2026-12-27 | 106 | 104 | 54 | ice_hockey 42, football 33, rugby_union 18, american_football 10, tennis 2, basketball 1 |
 | 2026-12-28 | 5 | 5 | 2 | football 2, ice_hockey 2, american_football 1 |
 
