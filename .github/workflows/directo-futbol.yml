@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para poner en marcha los avisos de árbitros NCAAB a su hora
 
 concurrency:
   group: directo-futbol
@@ -67,8 +68,16 @@ jobs:
       - name: Vigilar marcadores (se recarga solo si se publica código nuevo)
         env:
           AUTO_ACTUALIZAR: '1'
+          GH_TOKEN: ${{ github.token }}
         run: |
           fin=$(( $(date +%s) + 60 * DURACION_MIN ))
+          # El cron de GitHub se retrasa horas: cada 30 min, en temporada (nov-abr) y horario de partidos, se comprueba que los árbitros NCAAB estén en marcha
+          ( while :; do H=$((10#$(date -u +%H))); M=$((10#$(date -u +%m)))
+              if { [ $M -ge 11 ] || [ $M -le 4 ]; } && { [ $H -ge 16 ] || [ $H -lt 5 ]; }; then
+                W=repos/${{ github.repository }}/actions/workflows/ncaab-arbitros-papel.yml
+                N=$(gh api "$W/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
+                [ "$N" = 0 ] && gh api -X POST "$W/dispatches" -f ref=main -f 'inputs[modo]=registro' >/dev/null 2>&1 && echo "árbitros NCAAB: en marcha"
+              fi; sleep 1800; done ) & VIGIA=$!; trap 'kill $VIGIA 2>/dev/null || true' EXIT
           while :; do
             rm -f actualizar
             DURACION_MIN=$(( (fin - $(date +%s)) / 60 )) node radar-betfair/src/directo-espn.mjs enviados-directo.json
