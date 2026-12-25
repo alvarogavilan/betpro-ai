@@ -1,0 +1,36 @@
+# Galgos y trotones: memoria por categoría y sesgo del mismo día — protocolo escrito ANTES de mirar resultados (26/12/2026)
+
+**Datos.** Betfair Australia/N. Zelanda (Betfair Data Scientists, release `biblioteca-datos`), galgos y trotones ene-2020 → nov-2026; tiempo horario
+(lluvia, viento, dirección) de `carreras_tiempo_*`; trote francés (`caballos_francia`). No hay entrenador, conductor, tiempos parciales ni hora de retirada.
+
+**Fases** (las de los dos estudios anteriores): ENTRENO < 17-06-2023 · ELEGIR < 10-03-2025 · CIEGO desde 10-03-2025. 2020 solo alimenta la memoria.
+Aviso: el CIEGO de «cajón×sede×distancia, celdas fijas, lay» ya se abrió el 15/12 (+0,7 %); aquí la regla es otra (memoria que se actualiza) y se dirá si se parece.
+
+**Memoria.** Para cada corredor e = gana − p (p = 1/BSP normalizado). Para una categoría c y un día d:
+m = Σ e (días < d) / (Σ p (días < d) + K). K = 20 y 60 victorias esperadas. Ventana: toda la historia o últimos 120 días.
+Regla: a favor si m ≥ +0,10 / +0,20; en contra si m ≤ −0,10 / −0,20. Solo BSP < 30. La regla depende de la categoría, no del BSP: se puede dejar puesta la
+orden «al BSP» antes de la salida (el tope BSP < 30 se pone como límite).
+
+**Precio.** BSP con comisión 10 % (NSW y ACT) y 8 % (el resto): supuesto prudente del rango 7-10 %. Se informa también al 5 %. Errores agrupados por carrera (y por
+jornada en las del mismo día). Lay: ROI sobre la responsabilidad. Empates: fracción. Impacto de la propia apuesta (20 € y 50 €) con `carreras_fondo/base.py`.
+
+**Categorías (galgos).** g1 cajón×pista×distancia · g2 ídem×mojado (≥2 mm en 24 h) · g3 cajón×pista×distancia×dirección del viento (4 cuadrantes, ≥15 km/h) ·
+g4 cajón×pista×vecino vacío (izq/der) · g5 cajón×fuerza de los dos vecinos (muy por encima/por debajo) · g6 cajón×pista×rango de favorito ·
+g7 reserva (9-10) × pista · g8 galgo nuevo en la pista × cajón × pista · g9 pista × banda de cuota · g10 cajón×pista×nº de corredores ·
+g11 pista × cambio de distancia · g12 pista × reaparición.
+**Categorías (trotones).** t1 número×pista×salida(autostart M / parada S)×distancia · t2 ídem×mojado · t3 número×pista×viento (4 cuadrantes ≥15 km/h) ·
+t4 número × retirados por dentro × pista · t5 fila (1.ª/2.ª) × tipo de salida × pista × rango de favorito · t6 pista×banda de cuota ·
+t7 nuevo en la pista×número×pista · t8 pista×reaparición · t9 salida parada: número (metros de handicap) × distancia · t10 cambio de tipo de salida/paso (M↔S).
+Mercados: ganador y colocado (p de colocado = 1/BSP colocado normalizado a las plazas pagadas; memoria propia).
+
+**Mismo día (S).** Tras ≥ 4 carreras de la jornada (solo las anteriores, y dejando fuera la inmediatamente anterior): s = Σe/(Σp+2) del grupo en esa jornada. Grupos galgos:
+cajones 1-2, 7-8, favorito; trotones: números 1-3, segunda fila (≥8), favorito. Regla: s ≥ +0,3 / +0,6 a favor del grupo; s ≤ −0,3 / −0,6 en contra.
+
+**Causas sueltas (U).** Retraso de la salida (≥3 y ≥6 min sobre lo programado) × favorito / BSP 8-30; pista recién abierta (primeros 60 días) × cajones 1-2, 7-8, favorito, cuota 8-30;
+pista reabierta tras ≥ 30 días cerrada (primeras 3 jornadas), ídem; poco dinero (tercil bajo de volumen BSP de la carrera) × favorito / 3-8 / 8-30; a favor y en contra.
+
+**Pasa al CIEGO** si en ENTRENO (desde 2021) y ELEGIR ROI > 0 y z > 1, n ≥ 300 en cada una. Se abre UNA vez para las que pasen, juntas.
+**Aprueba** si CIEGO ROI > 0, z ≥ 2,4, n ≥ 100, mayoría de años en positivo, y aguanta: K y umbral vecinos, sin las 5 mejores categorías, cuota 3 % peor, 500 repartos
+al azar y el impacto de 20 €. Se cuenta todo lo probado.
+
+**Trote francés.** Sin precio de Betfair: solo cuota final PMU (retención 16-28 %). Se mide A/E por puesto×hipódromo×autostart/volte y por metros de handicap; solo interesaría A/E > 1,2 estable.
