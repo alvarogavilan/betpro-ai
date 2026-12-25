@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 18:22 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 19:48 UTC.
 
 ## Balance
 
@@ -18,8 +18,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
 | 2026-12-25 | directo_lab | Shabab Al-Ahli Dubai FC – Al-Wahda | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-25 | directo_lab | Port City – All Blacks | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-25 | directo_lab | Al Minaa – Al-Jolan SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-25 | directo_lab | Port City – All Blacks | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-25 | directo_lab | Al Minaa – Al-Jolan SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-25 | directo_lab | KACM – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-25 | directo_lab | Shabab Al-Ahli Dubai FC – Al-Wahda | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-25 | directo_lab | Al Minaa – Al-Jolan SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
