@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 21:16 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-25 22:54 UTC.
 
 ## Balance
 
@@ -17,6 +17,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-25 | cubierto | Newcastle – Man City | Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10) | 3,90 | 100 € | ⏳  |  |
+| 2026-12-25 | cubierto | Man United – Nott'm Forest | Nott'm Forest: a favor en Bet365 (≥ 3,60) y en contra en Betfair (≤ 3,75) | 3,60 | 100 € | ⏳  |  |
 | 2026-12-25 | directo_lab | Shabab Al-Ahli Dubai FC – Al-Wahda | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-25 | directo_lab | Port City – All Blacks | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-25 | directo_lab | Al Minaa – Al-Jolan SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
