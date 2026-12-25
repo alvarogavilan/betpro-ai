@@ -1,0 +1,31 @@
+tal cual
+  ENTRENO                          n  4717 cuota 1.73 acierta 60.2% (previsto 60.0%) real +2.58% z por día +2.19 · sin la oferta +0.08% · EV al cierre +nan%
+  ELEGIR                           n  2256 cuota 1.65 acierta 63.3% (previsto 63.3%) real +2.08% z por día +1.20 · sin la oferta -0.48% · EV al cierre +1.86%
+  EXAMEN                           n   896 cuota 1.62 acierta 64.1% (previsto 68.3%) real +1.45% z por día +0.58 · sin la oferta -2.44% · EV al cierre +0.34%
+  TODO                             n  7869 cuota 1.70 acierta 61.5% (previsto 61.9%) real +2.31% z por día +2.54 · sin la oferta -0.37% · EV al cierre +1.43%
+EV<15 %
+  ENTRENO                          n  4717 cuota 1.73 acierta 60.2% (previsto 60.0%) real +2.58% z por día +2.19 · sin la oferta +0.08% · EV al cierre +nan%
+  ELEGIR                           n  2254 cuota 1.65 acierta 63.4% (previsto 63.3%) real +2.08% z por día +1.21 · sin la oferta -0.47% · EV al cierre +1.85%
+  EXAMEN                           n   754 cuota 1.61 acierta 65.8% (previsto 64.9%) real +3.38% z por día +1.26 · sin la oferta -0.58% · EV al cierre +0.72%
+  TODO                             n  7725 cuota 1.70 acierta 61.7% (previsto 61.5%) real +2.51% z por día +2.74 · sin la oferta -0.14% · EV al cierre +1.56%
+EV<10 %
+  ENTRENO                          n  4716 cuota 1.73 acierta 60.2% (previsto 60.0%) real +2.60% z por día +2.21 · sin la oferta +0.10% · EV al cierre +nan%
+  ELEGIR                           n  2254 cuota 1.65 acierta 63.4% (previsto 63.3%) real +2.08% z por día +1.21 · sin la oferta -0.47% · EV al cierre +1.85%
+  EXAMEN                           n   726 cuota 1.61 acierta 65.2% (previsto 64.7%) real +2.19% z por día +0.82 · sin la oferta -1.66% · EV al cierre +0.84%
+  TODO                             n  7696 cuota 1.70 acierta 61.6% (previsto 61.4%) real +2.41% z por día +2.63 · sin la oferta -0.23% · EV al cierre +1.60%
+EV<6 %
+  ENTRENO                          n  4689 cuota 1.73 acierta 60.3% (previsto 60.0%) real +2.78% z por día +2.36 · sin la oferta +0.27% · EV al cierre +nan%
+  ELEGIR                           n  2242 cuota 1.65 acierta 63.4% (previsto 63.3%) real +2.15% z por día +1.24 · sin la oferta -0.42% · EV al cierre +1.83%
+  EXAMEN                           n   709 cuota 1.61 acierta 65.0% (previsto 64.6%) real +1.99% z por día +0.73 · sin la oferta -1.95% · EV al cierre +0.85%
+  TODO                             n  7640 cuota 1.70 acierta 61.7% (previsto 61.4%) real +2.52% z por día +2.74 · sin la oferta -0.14% · EV al cierre +1.59%
+suma Betfair disponible 0.16069737732020742
+limpieza oficial EXAMEN            n   431 cuota 1.61 acierta 62.4% (previsto 64.9%) real -2.71% z por día -0.76 · sin la oferta -6.14% · EV al cierre +0.94%
+limpieza oficial TODO              n  7404 cuota 1.70 acierta 61.3% (previsto 61.3%) real +2.12% z por día +2.26 · sin la oferta -0.45% · EV al cierre +1.71%
+tem      2012     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025     2026
+n     639.000  692.000  762.000  675.000  674.000  657.000  617.000  410.000  229.000  472.000  441.000  702.000  373.000  240.000  113.000
+real    4.793    1.886   -1.634    1.613    6.513    4.018    1.673   -1.515    7.489    4.587    4.256   -0.632    2.949   -0.692    5.814
+ac      0.609    0.597    0.575    0.591    0.626    0.612    0.611    0.598    0.651    0.646    0.646    0.632    0.668    0.625    0.655
+temporadas en verde 11 de 15
+local                              n  5889 cuota 1.69 acierta 62.2% (previsto 61.9%) real +2.64% z por día +2.51 · sin la oferta +0.25% · EV al cierre +1.57%
+visitante                          n  1807 cuota 1.73 acierta 59.6% (previsto 60.0%) real +1.68% z por día +0.80 · sin la oferta -1.79% · EV al cierre +1.67%
+ligas en verde 12 de 20
