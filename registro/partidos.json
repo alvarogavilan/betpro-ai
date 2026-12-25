@@ -3439,8 +3439,13 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
-"hitos":[],
-"control":true
+"hitos":[
+"h24"
+],
+"control":true,
+"vientos":{
+"h24":null
+}
 },
 "NCAAF:401874420":{
 "id":"NCAAF:401874420",
