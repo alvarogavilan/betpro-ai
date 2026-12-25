@@ -1215,3 +1215,11 @@ Oferta (leída en resúmenes de búsqueda de las páginas de bet365): apuesta pr
 
 ## NFL: teasers de 6 puntos con viento (25/12/2026, scripts/comite/nfl_teaser_viento/)
 24 variantes. «Menos» +6 con viento ≥ 10: 68,1 / 74,2 / 73,8 % (hace falta 73,9 % a 1,83) → no. No favorito +1,5/+2,5 con viento ≥ 12: 82,8 / 79,6 / 78,0 %; pasa entreno y elegir solo a 1,91, ciego z 0,81 con 41 partidos → vigilar, unas 6 patas por temporada.
+
+## Ventajas por reglas de la casa (25/12/2026)
+Idea común: lo que paga la casa cuando pasa algo raro es previsible y puede no estar en la cuota.
+- **Ligas menores de tenis** (Challenger, ITF, WTA 125, previas; ahí Bet365 anula si hay retirada, según guías): AUC 0,64-0,69 a ciegas y valor bruto real igual al previsto (diferencia de riesgo ≥ 5 %: +5 %). Con el coste medido en Smarkets (+3 %) la cuota de Bet365 tendría que superar la justa: 0 partidos en 4 días de Challenger. No.
+- **Sustituto+** (bet365.es y Betfair.es; scripts/comite/sustituto/): Transfermarkt, 1,3 M titulares: marcar él o su sustituto sube +12 % (3 cambios) → +18 % (5 cambios); se prevé quién sube más (ciego 2025-26, delanteros: previsto 24 / 34 %, real 25 / 34 %). A cuota DraftKings, 6.418 partidos: ninguna aprueba. Subida: tiros a puerta 1+ +17 %, faltas cometidas 1+ +14 %, tarjeta +17 %, goleador +17 %. Rendimiento normal −26 a −44 % → −18 a −42 %. Con modelo por jugador (calibrado a ciegas) tampoco aprueba nada.
+  Falta el margen de Bet365 y Betfair: la regla compensa si es menor que la subida.
+- **Mejor cuota garantizada** en caballos (Reino Unido e Irlanda): 338 carreras, valor +5 puntos desde 50-75 min antes, +4 desde 10-25 min; diferencia real con resultados +3 a +5. Con salida oficial −7 % y Bet365 un 2 % por debajo de la justa: +0,9 a +4,3 % para probabilidad 6-33 %; a −8 % casi todo pierde. Cubrir en la bolsa no compensa. Desde hoy se guardan precios desde la mañana (smarkets_apertura.mjs).
+- **Aces** (scripts/comite/tenis_aces/): modelo jugador × rival × torneo, correlación ATP 0,683 frente a 0,613 con solo la media; calibrado a ciegas. Sin cuotas históricas.
