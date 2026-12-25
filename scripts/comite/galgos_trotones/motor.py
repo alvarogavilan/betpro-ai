@@ -1,5 +1,5 @@
 """Memoria por categoría y sesgo del mismo día en galgos y trotones (ver PROTOCOLO.md).
-Uso: python3 -I motor.py <dir parquet galgos> <dir parquet trotones> <dir tiempo> <Greyhounds|Harness> <salida.json> [--ciego nombres.json]
+Uso: python3 -I motor.py <dir parquet galgos> <dir parquet trotones> <dir tiempo> <Greyhounds|Harness> <salida.json> [--ronda=1|2|12] [--ciego]
 Sin --ciego los datos desde 10-03-2025 no se cargan."""
 import sys, json, glob, gzip, numpy as np, pandas as pd
 from pathlib import Path
@@ -18,12 +18,12 @@ def tiempo(X, DT):
     for e, p, d, h in u.itertuples(index=False):
         v = W.get(('NZ' if e in ('NZ', 'NZL') else 'AU') + f'|{e}|{p}')
         a = v['dias'].get(d.strftime('%Y-%m-%d')) if v and v['geo'] else None; b = v['dias'].get((d - pd.Timedelta(days=1)).strftime('%Y-%m-%d')) if a else None
-        if not a or not b: out.append((np.nan,) * 3); continue
-        ll = [x or 0 for x in b[0][h:] + a[0][:h]]; out.append((sum(ll), a[1][h] if a[1][h] is not None else np.nan, a[2][h] if a[2][h] is not None else np.nan))
-    u[['ll', 'vi', 'di']] = out; r = R.merge(u, on=['est', 'pista', 'fecha', 'h'], how='left'); return r.ll.values, r.vi.values, r.di.values
+        if not a or not b: out.append((np.nan,) * 4); continue
+        ll = [x or 0 for x in b[0][h:] + a[0][:h]]; out.append((sum(ll), a[1][h] if a[1][h] is not None else np.nan, a[2][h] if a[2][h] is not None else np.nan, a[3][h] if a[3][h] is not None else np.nan))
+    u[['ll', 'vi', 'di', 'te']] = out; r = R.merge(u, on=['est', 'pista', 'fecha', 'h'], how='left'); return r.ll.values, r.vi.values, r.di.values, r.te.values
 def prepara(tipo, DG, DH, DT, ciego):
-    X = cargar(DG if tipo == 'Greyhounds' else DH, tipo, ciego); k = X.mk.values
-    X['ll'], X['vi'], X['di'] = tiempo(X, DT); X['c'] = com(X); X['fase2'] = np.where(X.fecha < '2021-01-01', 'MEM', X.fase)
+    X = cargar(DG if tipo == 'Greyhounds' else DH, tipo, ciego); k = X.mk.values; X['pl'] = X.pl.fillna(False).astype(bool); X['w'] = X.w.fillna(False).astype(bool)
+    X['ll'], X['vi'], X['di'], X['te'] = tiempo(X, DT); X['c'] = com(X); X['fase2'] = np.where(X.fecha < '2021-01-01', 'MEM', X.fase)
     X['e'] = np.where(X.ok, X.f - X.p, 0.0); X['pp'] = np.where(X.ok, X.p, 0.0)
     # colocado: plazas = suma redondeada de 1/VWAP colocado (se conoce antes de la salida)
     q = 1 / X.pvwap.where(X.pvwap > 1); sv = np.bincount(k, np.nan_to_num(q))[k]; K = np.round(sv); tod = np.bincount(k, q.isna())[k] == 0
@@ -80,16 +80,26 @@ class Reg:
             if q.sum() < 20: r[F] = dict(n=int(q.sum()), roi=np.nan, z=np.nan); continue
             r[F] = est(fn(f[q], o[q], c[q]), k[q]); r[F]['roi5'] = float(fn(f[q], o[q], .05).mean() * 100); r[F]['roi0'] = float(fn(f[q], o[q], 0.).mean() * 100)
         pa = all(r[F]['n'] >= 300 and r[F]['roi'] > 0 and r[F]['z'] > 1 for F in FASES[:2]); s.v.append(dict(nombre=f'{nom} · {merc} · {lado}', pasa=pa, **r)); return m
-def variantes(X, tipo, R):
-    for nom, (cl, mk) in cats(X, tipo).items():
+def cats2(X, tipo):
+    T = np.ones(len(X), bool); np_ = X.np.values; X['pref'] = X.SELECTION_NAME.str.upper().str.replace(r'^\d+\.\s*', '', regex=True).str.split().str[0].fillna('')
+    X['zona'] = np.where(X.tab <= (2 if tipo == 'Greyhounds' else 3), 0, np.where(X.tab <= (6 if tipo == 'Greyhounds' else 7), 1, 2)); X['dow'] = X.fecha.dt.dayofweek; X['esf'] = (X.rk == 1).astype(int); X['rn2'] = X.rno.clip(upper=12)
+    X['tb4'] = pd.cut(X.te, [-99, 10, 20, 30, 99], labels=False); X['dz2'] = pd.cut(X.dist, [0, 350, 430, 500, 580, 9999] if tipo == 'Greyhounds' else [0, 1800, 2100, 2400, 9999], labels=False); a = (1, 3); b = (20, 60)
+    return {'a1 animal': (['sel'], np_ > 0, a), 'a2 animal×pista×dist': (['sel', 'pista', 'd10'], np_ > 0, a), 'a3 animal×mojado': (['sel', 'mojado'], (np_ > 0) & (X.mojado != 'x').values, a), 'a4 animal×zona': (['sel', 'zona'], np_ > 0, a),
+            'c1 criadero': (['pref'], T, b), 'c2 criadero×pista': (['pref', 'pista'], T, b), 'c3 criadero, ≤5 carreras': (['pref'], (np_ <= 5) & (X.fecha >= '2020-07-01').values, b), 'p1 pista×clase×banda': (['pista', 'clase', 'ban'], T, b),
+            'p2 pista×día×banda': (['pista', 'dow', 'ban'], T, b), 'p3 pista×nº carrera×fav': (['pista', 'rn2', 'esf'], T, b), 'p4 temperatura×dist×banda×estado': (['tb4', 'dz2', 'ban', 'est'], X.te.notna().values, b),
+            'p5 debutante×pista×banda': (['pista', 'ban'], (np_ == 0) & (X.fecha >= '2020-07-01').values, b)}
+def rejilla(X, C, R):
+    for nom, v in C.items():
+        cl, mk = v[:2]
         for merc, e, p in [('gan', X.e.values, X.pp.values), ('col', X.epl.values, X.ppl.values)]:
             for ven in (None, 120):
                 se, sp, _ = memoria(X, cl, np.asarray(mk), e, p, ven)
-                for K in (20, 60):
+                for K in (v[2] if len(v) > 2 else (20, 60)):
                     with np.errstate(invalid='ignore'):
                         mm = se / (sp + K)
                         for u in (.10, .20):
                             nm = f"{nom} K{K} {'todo' if not ven else '120d'}"; R.pon(f'{nm} ≥+{u}', mm >= u, 'back', merc); R.pon(f'{nm} ≤−{u}', mm <= -u, 'lay', merc)
+def dia_y_causas(X, tipo, R):
     # mismo día
     gr = {'cajones 1-2': X.tab <= 2, 'cajones 7-8': X.tab.between(7, 8), 'favorito': X.rk == 1} if tipo == 'Greyhounds' else {'números 1-3': X.tab <= 3, 'segunda fila': X.tab >= 8, 'favorito': X.rk == 1}
     orden = X.groupby('jor').mk.transform(lambda s: pd.factorize(s)[0]).values; j = R.jor; nj = j.max() + 1; no = orden.max() + 1
@@ -120,9 +130,12 @@ def imprime(V, solo=None):
     for v in V:
         if solo and not solo(v): continue
         print(f"{v['nombre']:<72}" + ''.join(f"| {F[:3]} n{v[F]['n']:>7} {v[F]['roi']:+6.2f}% z{v[F]['z']:+5.2f} (5%: {v[F].get('roi5', np.nan):+5.2f}; sin com {v[F].get('roi0', np.nan):+5.2f}) " for F in FASES if F in v) + ('| PASA' if v['pasa'] else ''))
+def variantes(X, tipo, R, ronda):
+    if '1' in ronda: rejilla(X, cats(X, tipo), R); dia_y_causas(X, tipo, R)
+    if '2' in ronda: rejilla(X, cats2(X, tipo), R)
 if __name__ == '__main__':
     DG, DH, DT, tipo, SAL = sys.argv[1:6]; ci = '--ciego' in sys.argv
-    X = prepara(tipo, DG, DH, DT, ci); print(tipo, len(X), 'colocado válido', round(X.okp.mean(), 2), 'con tiempo', round(1 - np.isnan(X.ll).mean(), 2), flush=True)
-    R = Reg(X, ci); variantes(X, tipo, R); json.dump(R.v, open(SAL, 'w'), ensure_ascii=False)
+    RO = next((a.split('=')[1] for a in sys.argv if a.startswith('--ronda=')), '12'); X = prepara(tipo, DG, DH, DT, ci); print(tipo, len(X), 'colocado válido', round(X.okp.mean(), 2), 'con tiempo', round(1 - np.isnan(X.ll).mean(), 2), flush=True)
+    R = Reg(X, ci); variantes(X, tipo, R, RO); json.dump(R.v, open(SAL, 'w'), ensure_ascii=False)
     print('variantes', len(R.v), 'pasan', sum(v['pasa'] for v in R.v)); a = sorted(R.v, key=lambda v: -np.nan_to_num(min(v['ENTRENO']['z'], v['ELEGIR']['z']), nan=-99))
     imprime(a[:45])

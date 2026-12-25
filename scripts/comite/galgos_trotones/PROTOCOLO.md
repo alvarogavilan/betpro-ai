@@ -34,3 +34,12 @@ pista reabierta tras ≥ 30 días cerrada (primeras 3 jornadas), ídem; poco din
 al azar y el impacto de 20 €. Se cuenta todo lo probado.
 
 **Trote francés.** Sin precio de Betfair: solo cuota final PMU (retención 16-28 %). Se mide A/E por puesto×hipódromo×autostart/volte y por metros de handicap; solo interesaría A/E > 1,2 estable.
+
+## Enmienda 1, escrita tras ENTRENO+ELEGIR de la primera ronda (868 variantes, pasan 3) y ANTES de abrir el CIEGO
+El CIEGO sigue cerrado; se abrirá una sola vez con lo que pase de las dos rondas. Se añaden causas que faltaban, con la misma rejilla (K, ventana, umbral, ganador/colocado, a favor/en contra):
+- a1 animal (sesgo crónico del propio animal, K = 1 y 3) · a2 animal×pista×distancia (K 1 y 3) · a3 animal×mojado (K 1 y 3) · a4 animal×zona de salida (galgos cuerda/centro/fuera; trotones 1-3/4-7/8+) (K 1 y 3).
+- c1 criadero/cuadra: primera palabra del nombre (los datos no traen entrenador) · c2 ídem×pista · c3 ídem, solo con ≤ 5 carreras del animal.
+- p1 pista×clase×banda de cuota · p2 pista×día de la semana×banda · p3 pista×número de carrera×favorito o no · p4 temperatura (<10, 10-20, 20-30, ≥30 °C)×distancia×banda×estado · p5 debutante (desde 2021)×pista×banda.
+- M modelo conjunto: LightGBM con el BSP (o el BSP de colocado) como punto de partida y TODAS las memorias como variables (la H anterior no las tenía). Se entrena
+  2021 → 09-2022, para con 10-2022 → 06-2023, umbral en ELEGIR (a favor si ventaja > 0/3/6/10 %; en contra > 0/1/2/4 % de la responsabilidad); pasa si ELEGIR ROI > 0, z > 1,65, n ≥ 300.
+  Para el CIEGO se usa el modelo tal cual, sin reentrenar.
