@@ -1,0 +1,24 @@
+name: Sustituto+ · alineaciones, cambios y tiros (ESPN)
+# Estudio scripts/comite/sustituto. Una sola descarga; deja sustituto.jsonl.gz en la rama sustituto-datos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/sustituto]
+    paths: ['scripts/comite/sustituto/descarga.py']
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/sustituto }
+      - name: Descargar y guardar
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 --branch futbol-derivados-datos "$U" fd
+          mkdir sal && python3 scripts/comite/sustituto/descarga.py fd/espn_dk.jsonl.gz sal/sustituto.jsonl.gz | tee sal/log.txt
+          cd sal && git init -q -b sustituto-datos && git config user.name "betpro-biblioteca" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "alineaciones, cambios y tiros" && git push -qf "$U" sustituto-datos
