@@ -10,7 +10,7 @@ import { NOMBRE } from './picks-gratis.mjs';
 import { texto as textoEsports } from './esports.mjs';
 import { enviarTelegram, trocear, credenciales } from './envio.mjs';
 import * as E from './envio.mjs';
-import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, rachaMala, textoRacha } from './registro.mjs';
+import { anotar, deNba, deEmpate, deEsports, deTenis, sincronizar, leer, esReal, rachaMala, textoRacha } from './registro.mjs';
 import { ciclo as liquidar } from './liquidador.mjs';
 import { juicio } from './arbitro.mjs';
 import { cargarSalud, textoSalud } from './vigilante.mjs';
@@ -101,8 +101,13 @@ export function apartarPausados(sel) {
   return { sel: out, papel, nPapel: Object.values(papel).reduce((s, x) => s + x.length, 0) };
 }
 
+/** Apuestas enviadas en días anteriores (viento NFL, empates…) que aún no han empezado y se juegan en las próximas 24 h. */
+export const yaEnviadas = (libro, ahora = new Date(), horas = 24) => libro.filter((r) => esReal(r) && r.estado === 'pendiente' && Date.parse(r.inicio) > +ahora && Date.parse(r.inicio) <= +ahora + horas * 3600_000)
+  .sort((a, b) => a.inicio.localeCompare(b.inicio));
+const horaDe = (t) => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
+
 /** Mensaje de la mañana: SOLO apuestas con dinero (petición del 23/12/2026); las pruebas en papel se ven en la app. */
-export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, b = banca() }) {
+export function textoResumen({ fecha, nba = [], empates = [], esports = [], tenis = [], parte = null, avisosNba = [], sinClaveNba = false, descartadas = 0, previas = [], b = banca() }) {
   const total = nba.reduce((s, p) => s + stakeValor('NBA2_K2', p.ev_prev, CUOTA_MINIMA, b), 0) + empates.reduce((s, p) => s + stakeValor('GRATIS_EMPATE', p.valor, p.cuota, b), 0) +
     esports.reduce((s, p) => s + stakeValor('ESPORTS', p.valor, p.cuotaMinima, b), 0) + tenis.reduce((s, p) => s + stakeValor('TENIS_ATP', p.valor, p.cuotaMinima, b), 0);
   const n = nba.length + empates.length + esports.length + tenis.length;
@@ -120,7 +125,12 @@ export function textoResumen({ fecha, nba = [], empates = [], esports = [], teni
     if (sinClaveNba && nba.length) l.push('🏀 Línea NBA: la pública de ESPN (DraftKings, apertura y actual; fuente gratis sin clave). Comprueba en Bet365 que la línea y la cuota llegan al mínimo.', '');
     l.push('✔️ Si la cuota está por debajo del mínimo, <b>no apuestes</b>.');
   } else {
-    l.push('Hoy <b>no hay apuestas antes del partido</b>: ninguna tiene ventaja suficiente.');
+    l.push(previas.length ? 'Hoy <b>no hay apuestas nuevas</b> antes del partido.' : 'Hoy <b>no hay apuestas antes del partido</b>: ninguna tiene ventaja suficiente.');
+  }
+  if (previas.length) {
+    l.push('', '📌 <b>Ya enviadas, se juegan hoy</b> (no las repitas):');
+    for (const p of previas) l.push(`• ${horaDe(p.inicio)} · <b>${esc(p.partido)}</b>\n   ${esc(p.seleccion)} · ${eur(p.importe)}`);
+    l.push('');
   }
   l.push('⏱️ Los avisos en directo llegan aparte, solo si se da la jugada.');
   for (const t of avisosNba) l.push('', esc(t));
@@ -152,7 +162,8 @@ async function main() {
   // vigilante de la cartera: salud de cada especialista con el libro real → importes ×½ o pausa (antes de calcular importes)
   const salud = cargarSalud(process.env.REGISTRO);
   const { sel, papel } = apartarPausados(elegirMejores(nba, empates, undefined, undefined, esp, ten));
-  const texto = textoResumen({ fecha, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
+  let previas = []; try { if (process.env.REGISTRO) previas = yaEnviadas(leer(process.env.REGISTRO, 10)); } catch (e) { console.log(`ya enviadas: ${e.message}`); }
+  const texto = textoResumen({ fecha, previas, nba: sel.nba, empates: sel.empates, esports: sel.esports, tenis: sel.tenis, descartadas: sel.descartadas, parte, avisosNba, sinClaveNba: process.env.SIN_CLAVE_NBA === '1' });
   console.log(texto.replace(/<[^>]+>/g, ''));
   const fallos = String(process.env.FALLOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   let racha = ''; try { if (process.env.REGISTRO) racha = textoRacha(rachaMala(leer(process.env.REGISTRO))); } catch {}
