@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T17:29:53Z",
+ "t": "2026-12-25T18:29:50Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -44,7 +44,7 @@
    "football_match": 110,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 148,
+   "horse_racing_race": 149,
    "tennis_match": 2,
    "greyhound_racing_race": 1
   },
@@ -54,12 +54,12 @@
    "rugby_union_match": 18,
    "football_match": 35,
    "tennis_match": 2,
-   "basketball_match": 43
+   "basketball_match": 53
   },
   "2026-12-28": {
    "american_football_match": 3,
    "football_match": 10,
-   "ice_hockey_match": 3,
+   "ice_hockey_match": 5,
    "rugby_union_match": 1
   },
   "2026-12-29": {
@@ -71,7 +71,7 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 43,
-  "2026-12-26": 256,
+  "2026-12-26": 257,
   "2026-12-27": 54,
   "2026-12-28": 10
  },
@@ -80,12 +80,12 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 79,
-  "2026-12-26": 278,
-  "2026-12-27": 146,
-  "2026-12-28": 17,
+  "2026-12-26": 290,
+  "2026-12-27": 155,
+  "2026-12-28": 19,
   "2026-12-29": 1
  },
- "eventos_con_resultado": 1376,
+ "eventos_con_resultado": 1379,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -802,52 +802,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 42,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 36,
-    "roi": -16.1,
-    "z": -1.0,
-    "acierto": 44.4,
-    "ganancia_u": -5.81,
-    "clv": -8.0,
-    "n_clv": 36
+    "n": 37,
+    "roi": -18.4,
+    "z": -1.16,
+    "acierto": 43.2,
+    "ganancia_u": -6.81,
+    "clv": -7.91,
+    "n_clv": 37
    },
    "cierre": {
-    "n": 41,
-    "roi": -28.6,
-    "z": -1.85,
-    "acierto": 36.6,
-    "ganancia_u": -11.73
+    "n": 42,
+    "roi": -30.3,
+    "z": -1.99,
+    "acierto": 35.7,
+    "ganancia_u": -12.73
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45506062",
-     "nombre": "Ajman vs Al-Wasl",
-     "inicio": "2026-12-23T15:35:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 3.15,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 4.4,
-      "viento_mph": 2.7,
-      "racha_kmh": 15.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 18.7,
-      "humedad": 53,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513710",
      "nombre": "Renaissance de Berkane vs Widad Temara",
@@ -1131,6 +1109,28 @@
       "humedad": 68,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45514157",
+     "nombre": "Manama Club vs Al-Najma",
+     "inicio": "2026-12-25T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.38,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.4,
+      "viento_mph": 2.1,
+      "racha_kmh": 10.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -1930,11 +1930,11 @@
     "n_clv": 0
    },
    "cierre": {
-    "n": 52,
-    "roi": -19.2,
-    "z": -1.23,
-    "acierto": 38.5,
-    "ganancia_u": -9.99
+    "n": 53,
+    "roi": -20.7,
+    "z": -1.35,
+    "acierto": 37.7,
+    "ganancia_u": -10.99
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2094,18 +2094,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 70,
+   "senales": 71,
    "pendientes": 3,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 7
    },
    "anticipada": {
-    "n": 57,
-    "roi": -19.6,
-    "z": -1.57,
-    "acierto": 43.9,
-    "ganancia_u": -11.15,
+    "n": 58,
+    "roi": -20.9,
+    "z": -1.7,
+    "acierto": 43.1,
+    "ganancia_u": -12.15,
     "clv": null,
     "n_clv": 0
    },
@@ -2115,28 +2115,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516328",
-     "nombre": "Göztepe vs Çorum Belediyespor",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.92,
-     "res": "g",
-     "g": 0.902,
-     "tiempo": {
-      "viento_actual_kmh": 5.2,
-      "racha_actual_kmh": 10.4,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 16.8,
-      "hora_obs": "2026-12-24T14:15",
-      "min": 24,
-      "viento_pre_kmh": 5.7,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.5
-     }
-    },
     {
      "ev": "45507839",
      "nombre": "El-Ittihad vs FC Masr",
@@ -2443,6 +2421,28 @@
       "viento_pre_kmh": 6.6,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 0.6
+     }
+    },
+    {
+     "ev": "45514157",
+     "nombre": "Manama Club vs Al-Najma",
+     "min": 29,
+     "sel": "UNDER",
+     "mercado": "tot 4.5",
+     "cuota": 1.62,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 3.0,
+      "racha_actual_kmh": 5.4,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 17.2,
+      "hora_obs": "2026-12-25T15:15",
+      "min": 29,
+      "viento_pre_kmh": 3.1,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
      }
     }
    ]
@@ -3801,8 +3801,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 133,
-   "pendientes": 35,
+   "senales": 134,
+   "pendientes": 36,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 36,
@@ -3818,11 +3818,11 @@
     "n_clv": 58
    },
    "cierre": {
-    "n": 68,
-    "roi": -33.7,
-    "z": -2.29,
-    "acierto": 25.0,
-    "ganancia_u": -22.92
+    "n": 69,
+    "roi": -34.7,
+    "z": -2.39,
+    "acierto": 24.6,
+    "ganancia_u": -23.92
    },
    "pasa": false,
    "clv_apoya": false,
