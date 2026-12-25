@@ -9,7 +9,7 @@
  "partido": "Shabab Al-Ahli Dubai FC – Al-Wahda",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 79)",
  "cuota": 1.72,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.united-arab-emirates-pro-league",
   "evento": "ls1901373",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2026-12-25T20:21:22.343Z"
 }
