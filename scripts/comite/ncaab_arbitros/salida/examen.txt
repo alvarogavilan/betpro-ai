@@ -1,0 +1,24 @@
+partidos con trío y línea 65998
+1 entreno n  2639 acierta 54.8% ROI +4.6% z 2.51 | todos los Menos n 15745 acierta 50.4% ROI -3.7% z -4.85
+2 elegir n  1848 acierta 53.2% ROI +1.5% z 0.68 | todos los Menos n 12156 acierta 50.0% ROI -4.5% z -5.24
+3 ciego 18-21 n  1487 acierta 53.7% ROI +2.4% z 0.98 | todos los Menos n 11566 acierta 50.6% ROI -3.4% z -3.81
+4 fuera 21-26 n  3521 acierta 55.1% ROI +4.0% z 2.52 | todos los Menos n 26531 acierta 49.4% ROI -6.5% z -11.20
+POSTERIOR A LA ELECCIÓN n  5008 acierta 54.7% ROI +3.5% z 2.65
+z por días 2.55
+espejo (trío que pita mucho → Más) posterior n  5877 acierta 54.1% ROI +2.3% z 1.85
+por temporada 2007:+4%(136) 2008:+27%(9) 2010:+1%(562) 2011:+3%(509) 2012:+10%(230) 2013:+10%(630) 2014:+4%(505) 2015:-3%(576) 2016:+2%(558) 2017:+3%(641) 2018:+3%(656) 2019:+5%(440) 2020:+0%(522) 2021:+6%(621) 2022:-4%(540) 2023:-2%(794) 2024:+3%(728) 2025:+12%(638) 2026:+20%(200)
+por mes (posterior) 1:+3%(1291) 2:+2%(1252) 3:+3%(645) 4:-5%(4) 11:+6%(948) 12:+3%(868)
+los dos percentiles <=10%: n  2838 acierta 55.6% ROI +5.3% z 3.00 | <=5% alguno n  2704 acierta 55.6% ROI +5.3% z 2.94
+azar: media -5.32 % · veces que iguala 0.0
+sin 3 mejores semanas n  4876 acierta 54.2% ROI +2.6% z 1.90
+sin los 10 árbitros más rentables n  3122 acierta 51.7% ROI -2.1% z -1.22
+sin los 15 locales más rentables n  4438 acierta 52.8% ROI -0.0% z -0.01
+puntos − línea: con la regla -1.14 resto 0.97
+partidos en papel con precio Kalshi 29 | línea en directo − previa {'count': 8.0, 'mean': -0.12}
+línea justa Kalshi − previa: media -0.26 mediana 0.4 n 29
++0: precio Kalshi con comisión 0.534 (cuota 1.87, 28 partidos) | aciertos 1 entre 54.8% 2 elegi 53.2% 3 ciego 53.7% 4 fuera 55.1% post 54.7% | equilibrio cuota 1.83 | ROI posterior +2.3%
++2: precio Kalshi con comisión 0.582 (cuota 1.72, 29 partidos) | aciertos 1 entre 59.4% 2 elegi 58.8% 3 ciego 58.8% 4 fuera 60.0% post 59.7% | equilibrio cuota 1.68 | ROI posterior +2.5%
++4: precio Kalshi con comisión 0.631 (cuota 1.58, 29 partidos) | aciertos 1 entre 64.0% 2 elegi 63.5% 3 ciego 63.5% 4 fuera 64.5% post 64.2% | equilibrio cuota 1.56 | ROI posterior +1.7%
++6: precio Kalshi con comisión 0.685 (cuota 1.46, 29 partidos) | aciertos 1 entre 68.2% 2 elegi 67.5% 3 ciego 68.3% 4 fuera 68.4% post 68.4% | equilibrio cuota 1.46 | ROI posterior -0.1%
++8: precio Kalshi con comisión 0.720 (cuota 1.39, 27 partidos) | aciertos 1 entre 72.6% 2 elegi 71.9% 3 ciego 72.2% 4 fuera 72.6% post 72.5% | equilibrio cuota 1.38 | ROI posterior +0.7%
++10: precio Kalshi con comisión 0.780 (cuota 1.28, 27 partidos) | aciertos 1 entre 76.5% 2 elegi 76.0% 3 ciego 77.1% 4 fuera 76.9% post 77.0% | equilibrio cuota 1.30 | ROI posterior -1.3%

@@ -1,0 +1,23 @@
+NCAAF 14264 el local cubre 0.486 corr 0.72
+celdas con muestra 179
+llegan a ciego 0
+-- mejores en el total de los datos (informativo)
+NFL dog 3.5-6.5 total alto +7 | E n208 +6.1% z1.59 ac79% | L n178 -3.1% z-0.69 ac72% | C n199 +5.2% z1.31 ac78% | todo n585 +3.0% z1.26 ac77% | cuota 1.34
+NCAAF dog 1-2.5 total alto +6 | E n129 -3.6% z-0.63 ac69% | L n123 +4.5% z0.82 ac75% | C n186 +7.6% z1.75 ac77% | todo n438 +3.4% z1.17 ac74% | cuota 1.4
+NFL dog 1-2.5 total bajo +4 | E n269 -1.2% z-0.28 ac66% | L n98 +9.0% z1.32 ac72% | C n167 +7.9% z1.50 ac72% | todo n534 +3.5% z1.16 ac69% | cuota 1.5
+NFL dog 1-2.5 total bajo +5 | E n269 -0.7% z-0.18 ac71% | L n98 +5.9% z0.96 ac76% | C n167 +5.8% z1.24 ac75% | todo n534 +2.5% z0.94 ac73% | cuota 1.4
+NCAAF dog 1-2.5 total alto +4 | E n169 -2.9% z-0.50 ac63% | L n178 +5.3% z0.97 ac68% | C n271 +4.6% z1.04 ac68% | todo n618 +2.8% z0.94 ac66% | cuota 1.55
+NFL mas total 40-44 háncicap largo +7 | E n289 +1.6% z0.44 ac72% | L n111 -1.0% z-0.17 ac71% | C n135 +6.8% z1.34 ac77% | todo n535 +2.4% z0.89 ac73% | cuota 1.4
+NFL mas total 40-44 háncicap largo +5 | E n289 +1.7% z0.39 ac66% | L n111 +2.3% z0.33 ac68% | C n135 +5.0% z0.83 ac70% | todo n535 +2.6% z0.85 ac67% | cuota 1.52
+NFL mas total 40-44 háncicap largo +3 | E n289 +2.1% z0.43 ac62% | L n111 -3.6% z-0.47 ac59% | C n135 +9.5% z1.42 ac67% | todo n535 +2.8% z0.80 ac62% | cuota 1.65
+NFL dog 3-3 total bajo +4 | E n510 -0.3% z-0.09 ac65% | L n111 +10.9% z1.65 ac72% | C n145 +2.8% z0.47 ac67% | todo n766 +1.9% z0.73 ac66% | cuota 1.54
+NFL dog 1-2.5 total alto +7 | E n53 -2.7% z-0.33 ac74% | L n68 +9.0% z1.46 ac82% | C n110 +1.1% z0.20 ac76% | todo n231 +2.5% z0.70 ac77% | cuota 1.32
+NFL menos total 47-200 háncicap largo +5 | E n195 -4.3% z-0.84 ac64% | L n143 +8.7% z1.55 ac73% | C n170 +2.2% z0.40 ac68% | todo n508 +1.5% z0.48 ac68% | cuota 1.5
+NFL menos total 47-200 háncicap largo +7 | E n195 -2.1% z-0.45 ac70% | L n143 +8.2% z1.64 ac77% | C n170 -1.1% z-0.22 ac71% | todo n508 +1.1% z0.41 ac72% | cuota 1.4
+NCAAF dog 1-2.5 total alto +5 | E n167 -8.2% z-1.49 ac63% | L n175 +6.0% z1.22 ac73% | C n270 +3.6% z0.88 ac71% | todo n612 +1.1% z0.39 ac69% | cuota 1.46
+NFL menos total 47-200 háncicap largo +3 | E n196 -4.2% z-0.73 ac59% | L n143 +9.7% z1.53 ac68% | C n170 +0.4% z0.07 ac62% | todo n509 +1.3% z0.36 ac62% | cuota 1.62
+NFL dog 3-3 total bajo +5 | E n510 -1.8% z-0.61 ac70% | L n111 +13.3% z2.47 ac80% | C n145 -0.7% z-0.13 ac70% | todo n766 +0.6% z0.27 ac71% | cuota 1.41
+NFL dog 1-2.5 total bajo +7 | E n149 -0.8% z-0.17 ac75% | L n74 -5.4% z-0.77 ac72% | C n101 +7.2% z1.40 ac81% | todo n324 +0.7% z0.21 ac76% | cuota 1.32
+NCAAF dog 3-3 total alto +6 | E n101 +7.6% z1.23 ac75% | L n76 -7.9% z-0.99 ac64% | C n107 +0.2% z0.03 ac70% | todo n284 +0.7% z0.17 ac70% | cuota 1.43
+NCAAF dog 1-2.5 total alto +7 | E n86 -6.2% z-0.89 ac69% | L n84 +10.7% z1.81 ac81% | C n158 -1.3% z-0.27 ac72% | todo n328 +0.5% z0.14 ac73% | cuota 1.37
+media de todas las celdas en ciego -3.34 %

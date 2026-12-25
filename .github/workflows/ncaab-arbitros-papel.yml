@@ -31,7 +31,7 @@ jobs:
           if [ $H -ge 16 ] || [ $H -lt 6 ] || [ "${{ inputs.modo }}" = "evaluar" ] || [ "${{ inputs.modo }}" = "prueba" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "fuera de horario ($H UTC)"; fi
       - uses: actions/checkout@v4
         if: steps.hora.outputs.ok == '1'
-        with: { sparse-checkout: scripts/comite/nba_estructural }
+        with: { sparse-checkout: "scripts/comite/nba_estructural\nscripts/comite/ncaab_arbitros" }
       - name: Traer la rama de datos
         if: steps.hora.outputs.ok == '1'
         run: |
@@ -43,6 +43,9 @@ jobs:
         run: |
           mkdir -p rel && gh release download biblioteca-datos -R "${{ github.repository }}" -p 'nbaest__espn_ncaab_*.jsonl.gz' -D rel --clobber
           python3 -I $S datos inicial rel
+      - name: Estado inicial de la regla afinada
+        if: steps.hora.outputs.ok == '1' && hashFiles('datos/estado_af.json.gz') == ''
+        run: cp scripts/comite/ncaab_arbitros/estado_inicial.json.gz datos/estado_af.json.gz
       - name: Evaluar
         if: steps.hora.outputs.ok == '1' && inputs.modo == 'evaluar'
         run: python3 -I $S datos evaluar
@@ -64,7 +67,7 @@ jobs:
             [ $RC -eq 4 ] && { echo "sin partidos NCAAB: fin"; break; }
             H=$((10#$(date -u +%H))); if [ $H -ge 6 ] && [ $H -lt 16 ]; then echo "fuera de horario: fin"; break; fi
             if [ $(date +%s) -ge $FIN ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/ncaab-arbitros-papel.yml/dispatches -f ref=main -f inputs[modo]=registro || true; break; fi
-            PASO=300; [ $RC -eq 3 ] && PASO=600
+            PASO=90; [ $RC -eq 3 ] && PASO=600
             ESP=$(( PASO - ($(date +%s) - T0) )); [ $ESP -gt 0 ] && sleep $ESP || true
           done
           python3 -I $S datos evaluar || true
