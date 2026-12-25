@@ -1,5 +1,97 @@
 {
- "t": "2026-12-24T18:55:40.692Z",
+ "t": "2026-12-25T18:49:34.295Z",
  "fd_modificado": "2026-12-24T14:45:11.000Z",
- "candidatos": []
+ "candidatos": [
+  {
+   "div": "B1",
+   "liga": "Pro League (Bélgica)",
+   "inicio": "2026-12-26T12:30:00.000Z",
+   "local": "Club Brugge",
+   "visitante": "Charleroi",
+   "lado": "H",
+   "equipo": "Club Brugge",
+   "b365": 1.38,
+   "lay": 1.38,
+   "vl": 3,
+   "ql": -0.0056
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Fulham",
+   "visitante": "Brighton",
+   "lado": "A",
+   "equipo": "Brighton",
+   "b365": 1.91,
+   "lay": 1.91,
+   "vl": 5231,
+   "ql": -0.0096
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-26T17:30:00.000Z",
+   "local": "Hull",
+   "visitante": "Liverpool",
+   "lado": "A",
+   "equipo": "Liverpool",
+   "b365": 1.57,
+   "lay": 1.53,
+   "vl": 5881,
+   "ql": 0.0189
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Preston",
+   "visitante": "Derby",
+   "lado": "A",
+   "equipo": "Derby",
+   "b365": 2.88,
+   "lay": 2.9,
+   "vl": 32,
+   "ql": -0.02
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Wolves",
+   "visitante": "Swansea",
+   "lado": "H",
+   "equipo": "Wolves",
+   "b365": 1.55,
+   "lay": 1.57,
+   "vl": 291,
+   "ql": -0.02
+  },
+  {
+   "div": "E3",
+   "liga": "League Two",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Barnet",
+   "visitante": "Colchester",
+   "lado": "H",
+   "equipo": "Barnet",
+   "b365": 1.53,
+   "lay": 1.53,
+   "vl": 53,
+   "ql": -0.007
+  },
+  {
+   "div": "SC0",
+   "liga": "Premiership (Escocia)",
+   "inicio": "2026-12-26T17:45:00.000Z",
+   "local": "Kilmarnock",
+   "visitante": "Rangers",
+   "lado": "A",
+   "equipo": "Rangers",
+   "b365": 1.3,
+   "lay": 1.32,
+   "vl": 30,
+   "ql": -0.02
+  }
+ ]
 }
