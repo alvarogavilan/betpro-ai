@@ -3520,5 +3520,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873147":{
+"id":"NFL:401873147",
+"liga":"NFL",
+"ko":1798333200.0,
+"home":"MIN",
+"away":"WSH",
+"hn":[
+"Minnesota",
+"Minnesota Vikings",
+"Vikings",
+"Vikings"
+],
+"an":[
+"Washington",
+"Washington Commanders",
+"Commanders",
+"Commanders"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Minneapolis",
+"estado":"MN",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
