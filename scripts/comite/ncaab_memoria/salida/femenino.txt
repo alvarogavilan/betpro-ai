@@ -1,0 +1,7 @@
+femenino neutral con línea 1787 con memoria 1698 | Menos a ciegas n  1787 55.0% +2.6% z +1.19
+femenino memoria ≤ -3.19: n   140 57.1% +6.8% z +0.86, z medio -3.06, {2019: 4, 2021: 18, 2022: 31, 2023: 38, 2024: 25, 2025: 16, 2026: 8}
+femenino memoria ≤ -2.15: n   311 53.1% -1.0% z -0.19, z medio -1.71, {2019: 7, 2021: 41, 2022: 71, 2023: 94, 2024: 48, 2025: 38, 2026: 12}
+femenino memoria ≤ -1.42: n   453 53.9% +0.5% z +0.10, z medio -1.87, {2019: 8, 2020: 2, 2021: 62, 2022: 111, 2023: 127, 2024: 71, 2025: 53, 2026: 19}
+femenino memoria ≤ 0: n   988 55.3% +3.2% z +1.07, z medio -2.11, {2019: 20, 2020: 29, 2021: 129, 2022: 242, 2023: 286, 2024: 145, 2025: 96, 2026: 41}
+correlación memoria-residuo en femenino 0.022
+masculino con las dos memorias ≤ -3.19: n   890 58.6% +11.4% z +3.64

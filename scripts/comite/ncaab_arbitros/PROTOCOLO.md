@@ -16,3 +16,9 @@ En el punto 5 la conferencia no está en los datos; se miraron en su lugar los �
 - **Ajuste** solo con partidos anteriores al 16/12/2018. Umbral: el que deje el 5 % o el 10 % de los partidos con predicción más baja; se elige el mejor en validación cruzada por temporadas ANTES de 2018.
 - **Examen, una sola vez:** 16/12/2018 a 14/12/2026. Aprueba con z ≥ 2,8, los dos tramos positivos, ≥ 2 de cada 3 temporadas positivas y beneficio > 0 al precio real de Kalshi.
 - Comparación informativa: «los dos percentiles ≤ 10 %» (ya vista en el examen: +5,3 %, z 3,00, así que no puede aprobar por sí sola).
+
+## Más exigencia y menos fallos (26/12/2026, petición del usuario; escrito antes de calcular)
+Misma fórmula congelada. Se cruzan umbral (10 %, 5 %, 3 %, 2 %, 1 % de predicciones más bajas, fijado con partidos anteriores al 16/12/2018) y margen (0, +4, +6, +8, +10), con el precio real de Kalshi al avisar.
+- **Se elige con los partidos anteriores a dic-2018** (validación cruzada): la combinación con más acierto entre las que rinden ≥ +3 % a precio real. Los posteriores solo la confirman: tiene que rendir > 0 y acertar más que la actual (+4 y 10 %: 65 %).
+- También se mira el tope de apuestas al día (las 1, 2 o 3 de predicción más baja) y el porcentaje de días y meses verdes. El tope solo se pone si mejora los días verdes en las dos etapas.
+- **Corrección antes de decidir:** el tope «las N de predicción más baja del día» no se puede jugar (los tríos salen partido a partido). Se mide el tope real: las N PRIMERAS del día por hora de inicio que cumplen el umbral, día de España. Mismo criterio: mejora de días verdes en las dos etapas sin rendir menos que sin tope.

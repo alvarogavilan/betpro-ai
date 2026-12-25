@@ -1,0 +1,12 @@
+# Sonda: ¿ESPN guarda totales de béisbol universitario? scripts/comite/beisbol_universitario/
+name: sonda-beisbol-uni
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/beisbol_universitario }
+      - run: python3 -I scripts/comite/beisbol_universitario/sonda.py
