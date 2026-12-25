@@ -11,7 +11,7 @@ def g(u):
             if getattr(e,'code',0) in (403,404): return {}
             time.sleep(2*(i+1))
     return {}
-Q=['totalShots','shotsOnTarget','foulsCommitted','foulsSuffered','totalGoals','goalAssists','yellowCards','redCards','ownGoals']
+Q=['totalShots','shotsOnTarget','foulsCommitted','foulsSuffered','totalGoals','goalAssists','yellowCards','redCards','ownGoals','offsides','saves']
 def uno(e):
     if time.time()-T0>3000: return None
     l,i,f=e; s=g(f'{S}/{l}/summary?event={i}'); J=[]

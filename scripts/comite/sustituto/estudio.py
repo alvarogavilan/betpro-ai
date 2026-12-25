@@ -34,7 +34,7 @@ for l in gzip.open(sys.argv[1],'rt'):
         if not x or x[4]!=1 or not o or o<=1 or (c<4 and not st): continue
         s=J.get(cam[x[0]][0]) if x[0] in cam else None; q=v(x,c)+(v(x,7) if c==6 else 0); qs=(v(s,c)+(v(s,7) if c==6 else 0)) if s else 0
         pr=prev.get((d['ev'],x[0]),(np.nan,0)); R.append((d['ev'],d['l'],f,x[0],x[5],nom,float(t),float(o),q>=t,q>=t or qs>=t,q+qs>=t,s is not None,pr[0],pr[1]))
-R=pd.DataFrame(R,columns='ev l f a pos mk t o solo A B sus resto nh'.split()).drop_duplicates(['ev','a','mk','t']); R['per']=np.where(R.f<'2026-10-01','E',np.where(R.f<'2026-11-15','L','C')); R.to_pickle('/tmp/sus_R.pkl')
+R=pd.DataFrame(R,columns='ev l f a pos mk t o solo A B sus resto nh'.split()).drop_duplicates(['ev','a','mk','t']); R['per']=np.where(R.f<'2026-10-01','E',np.where(R.f<'2026-11-15','L','C')); R.to_pickle(sys.argv[2]+'.pkl')
 def z(d,c):
     g=pd.DataFrame(dict(e=d.ev,x=np.where(d[c],d.o,0)-1)).groupby('e').x.agg(['sum','size']); r=g['sum'].sum()/g['size'].sum(); e=g['sum']-r*g['size']; return 100*r,r*g['size'].sum()/((e**2).sum()**.5+1e-9)
 print('\nA cuota DraftKings, titulares. normal → con Sustituto+ (A)')
