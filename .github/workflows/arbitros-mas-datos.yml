@@ -1,0 +1,23 @@
+# Árbitros, tiros libres y faltas del baloncesto femenino (NCAAW y WNBA), ESPN: scripts/comite/arbitros_mas/PROTOCOLO.md
+name: arbitros-mas-datos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: [{l: ncaaw, y: 2018}, {l: ncaaw, y: 2019}, {l: ncaaw, y: 2020}, {l: ncaaw, y: 2021}, {l: ncaaw, y: 2022}, {l: ncaaw, y: 2023}, {l: ncaaw, y: 2024}, {l: ncaaw, y: 2025}, {l: ncaaw, y: 2026}, {l: wnba, y: 2017}, {l: wnba, y: 2018}, {l: wnba, y: 2019}, {l: wnba, y: 2020}, {l: wnba, y: 2021}, {l: wnba, y: 2022}, {l: wnba, y: 2023}, {l: wnba, y: 2024}, {l: wnba, y: 2025}, {l: wnba, y: 2026}]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      F: nbaest__espn_${{ matrix.l }}_${{ matrix.y }}.jsonl.gz
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/nba_estructural }
+      - run: python3 -I scripts/comite/nba_estructural/descarga_espn.py ${{ matrix.l }} ${{ matrix.y }} $F
+      - run: gh release upload biblioteca-datos $F -R "${{ github.repository }}" --clobber
