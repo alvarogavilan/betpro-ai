@@ -1,0 +1,16 @@
+name: NFL pretemporada · datos (solo descarga)
+on:
+  push:
+    branches: [agente-nfl]
+    paths: ['scripts/comite/nfl_memoria/pretemporada_datos.py']
+permissions: { contents: read }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/nfl_memoria }
+      - run: python3 -u scripts/comite/nfl_memoria/pretemporada_datos.py pre.json
+      - uses: actions/upload-artifact@v4
+        with: { name: nfl-pretemporada, path: pre.json }

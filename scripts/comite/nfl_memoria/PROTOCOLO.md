@@ -29,3 +29,12 @@ Sin prueba posible: césped recién puesto (sin fechas públicas), coordinador q
 
 ## Criterio
 Pasa al ciego solo con ROI > 0 y **z > 1 en ENTRENO y en ELEGIR** (n ≥ 30 en cada una). Aprueba con ROI > 0, **z ≥ 2,4**, n ≥ 100 y mayoría de temporadas positivas; después umbrales vecinos, quitar las mejores categorías, línea un punto peor y 500 repartos al azar. El ciego no se imprime para lo que no pase. Se cuentan todas las variantes.
+
+## Resultado de la 1.ª ronda: 169 variantes, 1 llega al ciego (receptores ≥ 2 bajas → Menos) y falla (−1,6 %, n 156). La memoria no predice nada en el total de la NFL (correlación entre −0,02 y +0,02 en las 14 categorías).
+
+# 2.ª ronda: mercados de la NFL con menos ojos (escrita el 26/12/2026 antes de bajar o mirar nada)
+**R. Segunda mitad, en el descanso** (línea «2H» de SBR 2007-21, −110). Causa: el cansancio y las bajas pesan al final. Fases ENTRENO 2007-13 · ELEGIR 2014-17 · CIEGO 2018-21; mismo criterio (n ciego ≥ 100, z ≥ 2,4).
+Memoria (K 20, vida media 2 años, 15 %) de (puntos 2.ª mitad − línea 2H) por estadio, dos entrenadores, dos QB → Menos/Más (6). Defensa ≥ 3 bajas → Más; línea ofensiva ≥ 2 bajas → Menos; ≥ 2 con enfermedad → Menos; defendió ≥ 75 jugadas la semana anterior con ≤ 7 días → Más; visitante en Denver → Más; Florida en sep-oct a las 13 h → Más; lluvia ≥ 3 mm → Menos (7). Total 13.
+**S. Pretemporada.** Causa: cada entrenador decide si se la juega o no y lo repite cada agosto; el mercado es pequeño. Datos: ESPN (workflow propio en esta rama, solo lectura pública). El entrenador es el de la semana 1 de esa temporada en nflverse. Las reglas van fijas, sin nada que ajustar, así que **todo el periodo es ciego**: memoria con días anteriores, vida media 4 años, K = 6, y se apuesta si |memoria| ≥ 1 punto.
+S1 hándicap: seguir a (memoria del entrenador local − la del visitante). S2 total: suma de las dos memorias → Más/Menos según signo. S3 primera semana de pretemporada (y partido del Salón de la Fama) → Menos. S4 última semana de pretemporada → Menos.
+Cuota real de ESPN o 1,909. Aprueba con z ≥ 2,4, n ≥ 100, mayoría de temporadas y aguantando umbral 0,5 y 1,5, vida media 2 y 8, y sin los 3 mejores entrenadores.
