@@ -9796,5 +9796,17 @@
   "lon": 13.2019,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Cadillac Arena|Beijing|CHN": {
+  "nombre": "Cadillac Arena",
+  "ciudad": "Beijing",
+  "pais": "CHN",
+  "capacidad": 17178,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9101,
+  "lon": 116.2812,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
