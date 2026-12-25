@@ -1,0 +1,83 @@
+
+### teaser de 2 patas a 1.91 (equilibrio 72.4 %)
+    Menos +6                       viento  0-10: ENT 65.9% n1713 ROI -17.0% z -5.97 · ELE 67.7% n1020 ROI -12.3% z -3.29 · CIE 65.8% n 564 ROI -17.4% z -3.49
+    Menos +6                       viento 10-99: ENT 68.1% n1071 ROI -11.5% z -3.14 · ELE 74.2% n 516 ROI  +5.2% z +0.95 · CIE 73.8% n 298 ROI  +4.1% z +0.57
+    Menos +6                       viento 12-99: ENT 69.9% n 734 ROI  -6.7% z -1.49 · ELE 73.0% n 344 ROI  +1.7% z +0.25 · CIE 77.3% n 207 ROI +14.1% z +1.59
+    Menos +6                       viento 15-99: ENT 71.5% n 410 ROI  -2.5% z -0.40 · ELE 72.1% n 172 ROI  -0.7% z -0.08 · CIE 80.0% n  95 ROI +22.2% z +1.67
+    Más −6                         viento  0-10: ENT 68.4% n1693 ROI -10.6% z -3.64 · ELE 68.9% n1026 ROI  -9.3% z -2.47 · CIE 68.0% n 563 ROI -11.6% z -2.30
+    Más −6                         viento 10-99: ENT 65.3% n1058 ROI -18.5% z -5.12 · ELE 63.6% n 516 ROI -22.8% z -4.47 · CIE 65.1% n 295 ROI -19.1% z -2.79
+    Más −6                         viento 12-99: ENT 63.6% n 729 ROI -22.6% z -5.26 · ELE 62.4% n 346 ROI -25.6% z -4.13 · CIE 63.9% n 205 ROI -22.0% z -2.71
+    Más −6                         viento 15-99: ENT 59.0% n 405 ROI -33.5% z -6.01 · ELE 65.5% n 174 ROI -18.0% z -2.02 · CIE 62.0% n  92 ROI -26.7% z -2.23
+    No favorito +6                 viento  0-10: ENT 69.0% n1709 ROI  -9.1% z -3.11 · ELE 68.7% n1024 ROI -10.0% z -2.65 · CIE 70.8% n 571 ROI  -4.4% z -0.86
+    No favorito +6                 viento 10-99: ENT 68.1% n1071 ROI -11.5% z -3.14 · ELE 72.8% n 515 ROI  +1.3% z +0.23 · CIE 70.2% n 299 ROI  -5.8% z -0.82
+    No favorito +6                 viento 12-99: ENT 67.5% n 733 ROI -12.9% z -2.92 · ELE 74.1% n 347 ROI  +4.8% z +0.71 · CIE 68.3% n 208 ROI -11.0% z -1.32
+    No favorito +6                 viento 15-99: ENT 71.3% n 407 ROI  -3.0% z -0.50 · ELE 73.6% n 174 ROI  +3.4% z +0.36 · CIE 64.9% n  94 ROI -19.6% z -1.62
+    Favorito −6                    viento  0-10: ENT 68.1% n1686 ROI -11.3% z -3.86 · ELE 69.4% n1018 ROI  -8.1% z -2.14 · CIE 69.4% n 562 ROI  -8.0% z -1.57
+    Favorito −6                    viento 10-99: ENT 66.6% n1051 ROI -15.3% z -4.17 · ELE 69.3% n 514 ROI  -8.4% z -1.57 · CIE 67.9% n 296 ROI -11.9% z -1.71
+    Favorito −6                    viento 12-99: ENT 65.0% n 723 ROI -19.3% z -4.42 · ELE 68.0% n 347 ROI -11.7% z -1.81 · CIE 67.8% n 205 ROI -12.2% z -1.46
+    Favorito −6                    viento 15-99: ENT 63.1% n 404 ROI -23.9% z -4.15 · ELE 65.7% n 175 ROI -17.5% z -1.97 · CIE 73.1% n  93 ROI  +2.1% z +0.16
+    Wong no favorito +1,5 a +2,5   viento  0-10: ENT 71.9% n 167 ROI  -1.4% z -0.14 · ELE 74.2% n 124 ROI  +5.1% z +0.46 · CIE 73.6% n 110 ROI  +3.6% z +0.30
+    Wong no favorito +1,5 a +2,5   viento 10-99: ENT 78.5% n  93 ROI +17.7% z +1.32 · ELE 75.8% n  66 ROI  +9.6% z +0.62 · CIE 82.8% n  64 ROI +31.0% z +1.87
+  ✔ Wong no favorito +1,5 a +2,5   viento 12-99: ENT 82.8% n  64 ROI +31.0% z +1.87 · ELE 79.6% n  49 ROI +21.0% z +1.13 · CIE 78.0% n  41 ROI +16.3% z +0.81
+  ✔ Wong no favorito +1,5 a +2,5   viento 15-99: ENT 83.8% n  37 ROI +34.1% z +1.55 · ELE 89.3% n  28 ROI +52.3% z +2.00 · CIE 78.6% n  14 ROI +17.9% z +0.52
+    Wong favorito −7,5 a −8,5      viento  0-10: ENT 73.7% n  95 ROI  +3.7% z +0.29 · ELE 75.6% n  78 ROI  +9.3% z +0.65 · CIE 70.6% n  51 ROI  -4.8% z -0.28
+    Wong favorito −7,5 a −8,5      viento 10-99: ENT 69.0% n  58 ROI  -9.2% z -0.58 · ELE 72.5% n  51 ROI  +0.5% z +0.03 · CIE 78.6% n  28 ROI +17.9% z +0.74
+    Wong favorito −7,5 a −8,5      viento 12-99: ENT 72.1% n  43 ROI  -0.7% z -0.04 · ELE 75.0% n  36 ROI  +7.4% z +0.35 · CIE 84.2% n  19 ROI +35.4% z +1.16
+    Wong favorito −7,5 a −8,5      viento 15-99: ENT 74.1% n  27 ROI  +4.8% z +0.20 · ELE 77.8% n  18 ROI +15.5% z +0.51 · CIE 100.0% n  11 ROI +91.0% z +2.05
+  pasan entreno y elegir: 2 de 24
+
+### teaser de 2 patas a 1.83 (equilibrio 73.9 %)
+    Menos +6                       viento  0-10: ENT 65.9% n1713 ROI -20.5% z -7.55 · ELE 67.7% n1020 ROI -16.0% z -4.49 · CIE 65.8% n 564 ROI -20.8% z -4.40
+    Menos +6                       viento 10-99: ENT 68.1% n1071 ROI -15.2% z -4.36 · ELE 74.2% n 516 ROI  +0.8% z +0.16 · CIE 73.8% n 298 ROI  -0.3% z -0.04
+    Menos +6                       viento 12-99: ENT 69.9% n 734 ROI -10.6% z -2.49 · ELE 73.0% n 344 ROI  -2.6% z -0.40 · CIE 77.3% n 207 ROI  +9.3% z +1.11
+    Menos +6                       viento 15-99: ENT 71.5% n 410 ROI  -6.5% z -1.13 · ELE 72.1% n 172 ROI  -4.9% z -0.55 · CIE 80.0% n  95 ROI +17.1% z +1.35
+    Más −6                         viento  0-10: ENT 68.4% n1693 ROI -14.4% z -5.18 · ELE 68.9% n1026 ROI -13.1% z -3.66 · CIE 68.0% n 563 ROI -15.3% z -3.19
+    Más −6                         viento 10-99: ENT 65.3% n1058 ROI -21.9% z -6.38 · ELE 63.6% n 516 ROI -26.1% z -5.36 · CIE 65.1% n 295 ROI -22.5% z -3.46
+    Más −6                         viento 12-99: ENT 63.6% n 729 ROI -25.9% z -6.32 · ELE 62.4% n 346 ROI -28.7% z -4.87 · CIE 63.9% n 205 ROI -25.3% z -3.27
+    Más −6                         viento 15-99: ENT 59.0% n 405 ROI -36.3% z -6.83 · ELE 65.5% n 174 ROI -21.4% z -2.53 · CIE 62.0% n  92 ROI -29.8% z -2.61
+    No favorito +6                 viento  0-10: ENT 69.0% n1709 ROI -12.9% z -4.65 · ELE 68.7% n1024 ROI -13.7% z -3.84 · CIE 70.8% n 571 ROI  -8.4% z -1.72
+    No favorito +6                 viento 10-99: ENT 68.1% n1071 ROI -15.2% z -4.36 · ELE 72.8% n 515 ROI  -3.0% z -0.57 · CIE 70.2% n 299 ROI  -9.7% z -1.45
+    No favorito +6                 viento 12-99: ENT 67.5% n 733 ROI -16.5% z -3.94 · ELE 74.1% n 347 ROI  +0.4% z +0.06 · CIE 68.3% n 208 ROI -14.7% z -1.86
+    No favorito +6                 viento 15-99: ENT 71.3% n 407 ROI  -7.1% z -1.23 · ELE 73.6% n 174 ROI  -1.0% z -0.11 · CIE 64.9% n  94 ROI -22.9% z -1.99
+    Favorito −6                    viento  0-10: ENT 68.1% n1686 ROI -15.0% z -5.40 · ELE 69.4% n1018 ROI -12.0% z -3.32 · CIE 69.4% n 562 ROI -11.9% z -2.44
+    Favorito −6                    viento 10-99: ENT 66.6% n1051 ROI -18.8% z -5.40 · ELE 69.3% n 514 ROI -12.2% z -2.41 · CIE 67.9% n 296 ROI -15.6% z -2.36
+    Favorito −6                    viento 12-99: ENT 65.0% n 723 ROI -22.7% z -5.46 · ELE 68.0% n 347 ROI -15.4% z -2.51 · CIE 67.8% n 205 ROI -15.9% z -1.99
+    Favorito −6                    viento 15-99: ENT 63.1% n 404 ROI -27.1% z -4.95 · ELE 65.7% n 175 ROI -21.0% z -2.47 · CIE 73.1% n  93 ROI  -2.2% z -0.18
+    Wong no favorito +1,5 a +2,5   viento  0-10: ENT 71.9% n 167 ROI  -5.5% z -0.61 · ELE 74.2% n 124 ROI  +0.7% z +0.07 · CIE 73.6% n 110 ROI  -0.8% z -0.07
+    Wong no favorito +1,5 a +2,5   viento 10-99: ENT 78.5% n  93 ROI +12.8% z +1.00 · ELE 75.8% n  66 ROI  +5.0% z +0.34 · CIE 82.8% n  64 ROI +25.5% z +1.62
+    Wong no favorito +1,5 a +2,5   viento 12-99: ENT 82.8% n  64 ROI +25.5% z +1.62 · ELE 79.6% n  49 ROI +15.9% z +0.90 · CIE 78.0% n  41 ROI +11.5% z +0.60
+  ✔ Wong no favorito +1,5 a +2,5   viento 15-99: ENT 83.8% n  37 ROI +28.5% z +1.37 · ELE 89.3% n  28 ROI +45.9% z +1.85 · CIE 78.6% n  14 ROI +13.0% z +0.40
+    Wong favorito −7,5 a −8,5      viento  0-10: ENT 73.7% n  95 ROI  -0.6% z -0.05 · ELE 75.6% n  78 ROI  +4.7% z +0.35 · CIE 70.6% n  51 ROI  -8.8% z -0.54
+    Wong favorito −7,5 a −8,5      viento 10-99: ENT 69.0% n  58 ROI -13.0% z -0.86 · ELE 72.5% n  51 ROI  -3.7% z -0.22 · CIE 78.6% n  28 ROI +13.0% z +0.56
+    Wong favorito −7,5 a −8,5      viento 12-99: ENT 72.1% n  43 ROI  -4.9% z -0.27 · ELE 75.0% n  36 ROI  +2.9% z +0.15 · CIE 84.2% n  19 ROI +29.8% z +1.02
+    Wong favorito −7,5 a −8,5      viento 15-99: ENT 74.1% n  27 ROI  +0.4% z +0.02 · ELE 77.8% n  18 ROI +10.7% z +0.37 · CIE 100.0% n  11 ROI +83.0% z +1.97
+  pasan entreno y elegir: 1 de 24
+
+### teaser de 2 patas a 1.8 (equilibrio 74.5 %)
+    Menos +6                       viento  0-10: ENT 65.9% n1713 ROI -21.8% z -8.20 · ELE 67.7% n1020 ROI -17.4% z -4.98 · CIE 65.8% n 564 ROI -22.1% z -4.77
+    Menos +6                       viento 10-99: ENT 68.1% n1071 ROI -16.6% z -4.86 · ELE 74.2% n 516 ROI  -0.8% z -0.16 · CIE 73.8% n 298 ROI  -1.9% z -0.28
+    Menos +6                       viento 12-99: ENT 69.9% n 734 ROI -12.1% z -2.89 · ELE 73.0% n 344 ROI  -4.2% z -0.67 · CIE 77.3% n 207 ROI  +7.5% z +0.91
+    Menos +6                       viento 15-99: ENT 71.5% n 410 ROI  -8.1% z -1.43 · ELE 72.1% n 172 ROI  -6.4% z -0.74 · CIE 80.0% n  95 ROI +15.2% z +1.22
+    Más −6                         viento  0-10: ENT 68.4% n1693 ROI -15.8% z -5.80 · ELE 68.9% n1026 ROI -14.5% z -4.14 · CIE 68.0% n 563 ROI -16.7% z -3.54
+    Más −6                         viento 10-99: ENT 65.3% n1058 ROI -23.2% z -6.89 · ELE 63.6% n 516 ROI -27.3% z -5.72 · CIE 65.1% n 295 ROI -23.8% z -3.73
+    Más −6                         viento 12-99: ENT 63.6% n 729 ROI -27.1% z -6.75 · ELE 62.4% n 346 ROI -29.8% z -5.17 · CIE 63.9% n 205 ROI -26.5% z -3.49
+    Más −6                         viento 15-99: ENT 59.0% n 405 ROI -37.3% z -7.17 · ELE 65.5% n 174 ROI -22.7% z -2.73 · CIE 62.0% n  92 ROI -30.9% z -2.77
+    No favorito +6                 viento  0-10: ENT 69.0% n1709 ROI -14.3% z -5.26 · ELE 68.7% n1024 ROI -15.2% z -4.32 · CIE 70.8% n 571 ROI  -9.9% z -2.07
+    No favorito +6                 viento 10-99: ENT 68.1% n1071 ROI -16.6% z -4.86 · ELE 72.8% n 515 ROI  -4.6% z -0.90 · CIE 70.2% n 299 ROI -11.2% z -1.71
+    No favorito +6                 viento 12-99: ENT 67.5% n 733 ROI -17.9% z -4.35 · ELE 74.1% n 347 ROI  -1.3% z -0.20 · CIE 68.3% n 208 ROI -16.1% z -2.07
+    No favorito +6                 viento 15-99: ENT 71.3% n 407 ROI  -8.6% z -1.52 · ELE 73.6% n 174 ROI  -2.6% z -0.29 · CIE 64.9% n  94 ROI -24.2% z -2.15
+    Favorito −6                    viento  0-10: ENT 68.1% n1686 ROI -16.4% z -6.02 · ELE 69.4% n1018 ROI -13.4% z -3.80 · CIE 69.4% n 562 ROI -13.3% z -2.80
+    Favorito −6                    viento 10-99: ENT 66.6% n1051 ROI -20.2% z -5.90 · ELE 69.3% n 514 ROI -13.7% z -2.75 · CIE 67.9% n 296 ROI -17.0% z -2.62
+    Favorito −6                    viento 12-99: ENT 65.0% n 723 ROI -23.9% z -5.88 · ELE 68.0% n 347 ROI -16.7% z -2.79 · CIE 67.8% n 205 ROI -17.2% z -2.21
+    Favorito −6                    viento 15-99: ENT 63.1% n 404 ROI -28.3% z -5.27 · ELE 65.7% n 175 ROI -22.3% z -2.68 · CIE 73.1% n  93 ROI  -3.8% z -0.31
+    Wong no favorito +1,5 a +2,5   viento  0-10: ENT 71.9% n 167 ROI  -7.1% z -0.79 · ELE 74.2% n 124 ROI  -0.9% z -0.09 · CIE 73.6% n 110 ROI  -2.4% z -0.22
+    Wong no favorito +1,5 a +2,5   viento 10-99: ENT 78.5% n  93 ROI +10.9% z +0.88 · ELE 75.8% n  66 ROI  +3.3% z +0.23 · CIE 82.8% n  64 ROI +23.4% z +1.52
+    Wong no favorito +1,5 a +2,5   viento 12-99: ENT 82.8% n  64 ROI +23.4% z +1.52 · ELE 79.6% n  49 ROI +14.0% z +0.81 · CIE 78.0% n  41 ROI  +9.6% z +0.52
+  ✔ Wong no favorito +1,5 a +2,5   viento 15-99: ENT 83.8% n  37 ROI +26.4% z +1.29 · ELE 89.3% n  28 ROI +43.5% z +1.79 · CIE 78.6% n  14 ROI +11.1% z +0.35
+    Wong favorito −7,5 a −8,5      viento  0-10: ENT 73.7% n  95 ROI  -2.3% z -0.19 · ELE 75.6% n  78 ROI  +3.0% z +0.22 · CIE 70.6% n  51 ROI -10.3% z -0.65
+    Wong favorito −7,5 a −8,5      viento 10-99: ENT 69.0% n  58 ROI -14.4% z -0.97 · ELE 72.5% n  51 ROI  -5.3% z -0.33 · CIE 78.6% n  28 ROI +11.1% z +0.49
+    Wong favorito −7,5 a −8,5      viento 12-99: ENT 72.1% n  43 ROI  -6.4% z -0.37 · ELE 75.0% n  36 ROI  +1.3% z +0.06 · CIE 84.2% n  19 ROI +27.6% z +0.97
+    Wong favorito −7,5 a −8,5      viento 15-99: ENT 74.1% n  27 ROI  -1.2% z -0.06 · ELE 77.8% n  18 ROI  +8.9% z +0.32 · CIE 100.0% n  11 ROI +80.0% z +1.94
+  pasan entreno y elegir: 1 de 24
+
+Mismo partido, viento ≥10: Menos +6 y no favorito +6 a la vez (si la casa lo dejara): {'ENTRENO': '45.8% (n 1085; independientes 45.1%)', 'ELEGIR': '52.6% (n 523; independientes 52.5%)', 'CIEGO': '52.3% (n 300; independientes 51.3%)'} · equilibrio a 1,83: 54.6%
