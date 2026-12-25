@@ -2,7 +2,7 @@ import sys,json,re,time,threading,urllib.request,urllib.parse,statistics as st,c
 lk=threading.Lock(); paso=[0.]
 def g(u):
     for i in range(5):
-        with lk: t=max(time.time(),paso[0]); paso[0]=t+.12
+        with lk: t=max(time.time(),paso[0]); paso[0]=t+.07
         time.sleep(max(0,t-time.time()))
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'betpro-biblioteca/1.0'}),timeout=40).read())
         except Exception as e:
@@ -10,8 +10,11 @@ def g(u):
             time.sleep(3*(i+1))
     return {}
 S='https://site.api.espn.com/apis/site/v2/sports/football'; B='https://sports.core.api.espn.com/v2/sports/football/leagues'; E={}
-F=[('nfl',f'{y}0801-{y}0912&seasontype=1') for y in range(2010,2027)]+[(l,f'{y}0201-{y}0720') for l in ('ufl','xfl','usfl','aaf') for y in range(2019,2027)]
-with cf.ThreadPoolExecutor(6) as ex:
+import datetime as dt; from collections import Counter
+def dias(a,b,sem): a,b=dt.date.fromisoformat(a),dt.date.fromisoformat(b); return [f'{a+dt.timedelta(k):%Y%m%d}' for k in range((b-a).days+1) if (a+dt.timedelta(k)).weekday() in sem]
+F=[('nfl',d) for y in range(2010,2027) for d in dias(f'{y}-08-01',f'{y}-09-08',range(7))]+[(l,d) for l,y,m in (('aaf',2019,'02'),('xfl',2020,'02'),('usfl',2022,'04'),('usfl',2023,'04'),('xfl',2023,'02'),('ufl',2024,'03'),('ufl',2025,'03'),('ufl',2026,'03')) for d in dias(f'{y}-{m}-01',f'{y}-07-10',(0,3,4,5,6))]
+N=Counter()
+with cf.ThreadPoolExecutor(10) as ex:
     for (l,d),r in zip(F,ex.map(lambda x:g(f'{S}/{x[0]}/scoreboard?dates={x[1]}&limit=500'),F)):
         n=0
         for e in r.get('events') or []:
@@ -19,7 +22,8 @@ with cf.ThreadPoolExecutor(6) as ex:
             if not e['status']['type'].get('completed') or (l=='nfl' and (e.get('season') or {}).get('type')!=1): continue
             v=c.get('venue') or {}; a=v.get('address') or {}; p=[int(float(q.get('score') or 0)) for q in c['competitors']]
             if sum(p)>0: E[e['id']]=dict(l=l,id=e['id'],f=e['date'],n=e['name'],pts=sum(p),campo=v.get('fullName'),ci=a.get('city'),es=a.get('state'),dentro=v.get('indoor')); n+=1
-        if n: print(l,d,n)
+        N[l,d[:4]]+=n
+print(dict(N))
 def cuota(e):
     o=g(f"{B}/{e['l']}/events/{e['id']}/competitions/{e['id']}/odds?limit=50"); T=[]
     for x in o.get('items') or []:
