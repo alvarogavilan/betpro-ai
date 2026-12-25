@@ -1271,3 +1271,5 @@ del día del partido (1.326 días, 34.051 partidos). Umbral elegido ≥4 mm: ELE
 Goles frente al mercado con ≥4 mm previstos: +10,8 % en ELEGIR y +3,3 % a ciegas. La previsión acierta poco la lluvia fuerte de un sitio y una hora: de 294 partidos con >5 mm previstos
 y dato de estación, solo 136 pasaron de 5 mm. Con ≥1 mm los goles suben ~4 % en las dos fases, pero no paga el margen (+1,2 % a ciegas, z 0,53).
 **Límites:** solo la pasada de las 00 UTC de un modelo; la pista ya se había visto con parte de estos partidos.
+5) **NFL, viento ≥10 con dos equipos pasadores y la línea segura (`viento_handicap/pasadores.py`):** no aprueba. Con +5 a 1,48 los pasadores dan +4,1 % (n 416, z 1,25) y el resto +6,8 %
+(n 474, z 2,25). Con la línea normal van mejor (+7,7 % frente a +1,9 %), pero la diferencia no es clara (z 0,94) y casi todo sale del ciego ya visto. **Se retira la propuesta de subir ×1,5 en esos partidos.**
