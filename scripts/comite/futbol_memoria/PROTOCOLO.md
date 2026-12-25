@@ -24,3 +24,13 @@ Altitud y césped quedan dentro de «estadio» y de «visitante × viaje» (ya s
 ## Bloques 3 y 4 (escritos antes de calcularlos)
 **Bloque 3, precio temprano.** Las mismas memorias, a la cuota de Bet365 recogida 1-2 días antes (columnas B365H, B365>2.5, B365AHH), que es más blanda y se puede jugar. Solo Europa. Misma selección y mismo listón. Ganador: ENTRENO jul-2008 a jun-2014, ELEGIR jul-2014 a jun-2020, CIEGO jul-2020 en adelante; goles y hándicap con las fases del bloque 1. El árbitro no siempre se conoce 2 días antes: si algo de árbitro pasa, se dice.
 **Bloque 4, árbitro en muchas más ligas.** La única pista. Se amplía con los árbitros que publica ESPN en segundas divisiones y ligas de fuera de Europa (descarga con workflow). Hipótesis fijadas: memoria del árbitro alta en empates → Empate; memoria de goles alta → Más; baja → Menos; memoria de victorias locales alta → Local. Categoría «árbitro» en ligas fuera de E0-E1, SP1, D1, I1, F1; cortes 10 % y 3 %; vida media 2 años o sin olvido (16 variantes). Mismas fases y listón. **Confirmación independiente:** las ligas nuevas por separado, que no se han mirado nunca.
+
+## Resultado de los bloques 2 y 3
+Modelo conjunto: 14 variantes, 0 pasan. Precio temprano: 756 variantes, 550 con muestra, pasa la misma (local × mes → Menos) y falla a ciegas igual (+5,6 %, z 0,68).
+
+## Bloque 5, «local fuera de su casa» y «puertas cerradas por sanción» (escrito antes de calcularlo)
+**Causa:** la pista neutral del baloncesto. Un club que juega de local en un campo que no es el suyo (obras, sanción, venta del partido) pierde parte de la ventaja de casa.
+- 5a **campo prestado**: el estadio de hoy no es el habitual (el más usado en sus 19 partidos anteriores de casa, con ≥ 10 jugados y ≥ 60 % en él) y ya había recibido antes a otro club.
+- 5b **campo nunca visto** en los datos (mudanza o cambio de nombre; primeros 10 partidos en él).
+- 5c **sin público fuera de la pandemia**: partido sin asistencia en una liga-temporada con ≥ 90 % de asistencias publicadas (se sabe antes por la sanción; el dato en sí es posterior: aproximación).
+Apuestas: los 7 lados. 21 variantes. Datos transfermarkt 2012-2026; cierre de Bet365 (o Pinnacle en ganador antes de 2019). Fases y listón como en el bloque 1, con n ≥ 40 en entreno y elegir. **Confirmación:** los mismos 5a y 5b con los estadios de ESPN en las ligas que transfermarkt no cubre.

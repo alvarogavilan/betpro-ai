@@ -14,12 +14,10 @@ def j(u):
             time.sleep(2*(i+1))
         except Exception: time.sleep(2*(i+1))
     return {}
-def lista(y):
-    o={}
-    for m in range(1,13):
-        a=dt.date(y,m,1); b=(a+dt.timedelta(days=32)).replace(day=1)-dt.timedelta(days=1)
-        if a>dt.date.today(): break
-        for e in j(f'{B}scoreboard?dates={a:%Y%m%d}-{b:%Y%m%d}&limit=900').get('events',[]):
+def lista(y):  # la API de fútbol no admite rangos (400): día a día
+    o={}; ds=[dt.date(y,1,1)+dt.timedelta(days=i) for i in range(366)]; ds=[d for d in ds if d.year==y and d<dt.date.today()]
+    for r in EX.map(lambda d:j(f'{B}scoreboard?dates={d:%Y%m%d}&limit=300').get('events',[]),ds):
+        for e in r:
             c=e['competitions'][0]
             if not e.get('status',{}).get('type',{}).get('completed'): continue
             t={x['homeAway']:x for x in c['competitors']}
@@ -28,8 +26,8 @@ def lista(y):
 def det(p):
     g=j(f'{B}summary?event={p["id"]}').get('gameInfo') or {}; v=g.get('venue') or {}
     return {**p,'arb':[[o.get('displayName') or o.get('fullName'),(o.get('position') or {}).get('name')] for o in g.get('officials') or []],'estadio':v.get('fullName'),'eid':v.get('id'),'ciudad':(v.get('address') or {}).get('city'),'cesped':v.get('grass'),'publico':g.get('attendance')}
-n=c=0
-with gzip.open(S,'wt') as f,ThreadPoolExecutor(5) as ex:
+n=c=0; ex=EX=ThreadPoolExecutor(6)
+with gzip.open(S,'wt') as f:
     for y in range(A0,2027):
         if PARA: break
         q=lista(y); m=q[::max(1,len(q)//6)][:6]; s=sum(bool(d['arb']) for d in ex.map(det,m))

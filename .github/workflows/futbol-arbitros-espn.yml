@@ -5,6 +5,7 @@ on:
     branches: [agente-futbol]
     paths: ['.github/workflows/futbol-arbitros-espn.yml']
   workflow_dispatch:
+# segunda versión: calendario día a día
 permissions:
   contents: write
 env:
