@@ -9577,7 +9577,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9688,5 +9688,113 @@
   "lon": 153.0933,
   "fuente": "wikipedia:Sunshine Coast, Queensland",
   "cubierta": false
+ },
+ "Estádio Cidade de Barcelos|Portugal|PRT": {
+  "nombre": "Estádio Cidade de Barcelos",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 12374,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.5511,
+  "lon": -8.623,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Navy-Marine Corps Memorial Stadium|Annapolis, MD|USA": {
+  "nombre": "Navy-Marine Corps Memorial Stadium",
+  "ciudad": "Annapolis, MD",
+  "pais": "USA",
+  "capacidad": 34000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.9848,
+  "lon": -76.5071,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Naver Arena At Inspire|Incheon|KOR": {
+  "nombre": "Naver Arena At Inspire",
+  "ciudad": "Incheon",
+  "pais": "KOR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.4565,
+  "lon": 126.7052,
+  "fuente": "geocoding:Incheon",
+  "cubierta": null
+ },
+ "Sunel Arena|Ano Liosia|GRC": {
+  "nombre": "Sunel Arena",
+  "ciudad": "Ano Liosia",
+  "pais": "GRC",
+  "capacidad": 8327,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.0817,
+  "lon": 23.6866,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Peristeri Arena Andreas Papandreou|Peristeri|GRC": {
+  "nombre": "Peristeri Arena Andreas Papandreou",
+  "ciudad": "Peristeri",
+  "pais": "GRC",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.004,
+  "lon": 23.689,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palau Municipal d'Esports de Badalona|Badalona|ESP": {
+  "nombre": "Palau Municipal d'Esports de Badalona",
+  "ciudad": "Badalona",
+  "pais": "ESP",
+  "capacidad": 12760,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.4424,
+  "lon": 2.2321,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Fernando Buesa Arena|Vitoria-Gasteiz|ESP": {
+  "nombre": "Fernando Buesa Arena",
+  "ciudad": "Vitoria-Gasteiz",
+  "pais": "ESP",
+  "capacidad": 15504,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.8644,
+  "lon": -2.6416,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palazzetto dello Sport di Roma|Rome|ITA": {
+  "nombre": "Palazzetto dello Sport di Roma",
+  "ciudad": "Rome",
+  "pais": "ITA",
+  "capacidad": 3500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.8919,
+  "lon": 12.5113,
+  "fuente": "geocoding:Rome",
+  "cubierta": true
+ },
+ "Palasport Primo Carnera|Udine|ITA": {
+  "nombre": "Palasport Primo Carnera",
+  "ciudad": "Udine",
+  "pais": "ITA",
+  "capacidad": 3800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.0821,
+  "lon": 13.2019,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
