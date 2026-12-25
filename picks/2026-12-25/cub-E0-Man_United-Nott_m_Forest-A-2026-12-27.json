@@ -1,0 +1,23 @@
+{
+ "id": "cub-E0-Man_United-Nott_m_Forest-A-2026-12-27",
+ "tipo": "cubierto",
+ "enviado": "2026-12-25T21:17:20.776Z",
+ "inicio": "2026-12-27T16:30:00.000Z",
+ "partido": "Man United – Nott'm Forest",
+ "seleccion": "Nott'm Forest: a favor en Bet365 (≥ 3,60) y en contra en Betfair (≤ 3,75)",
+ "cuota": 3.6,
+ "importe": 100,
+ "estado": "pendiente",
+ "resolver": {
+  "div": "E0",
+  "local": "Man United",
+  "visitante": "Nott'm Forest",
+  "lado": "A",
+  "lay": 3.65,
+  "lay_max": 3.75,
+  "en_contra": 100,
+  "ev": 0.0389
+ },
+ "num": 2,
+ "msg": 430
+}
