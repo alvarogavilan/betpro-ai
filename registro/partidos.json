@@ -3472,6 +3472,46 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
+"hitos":[
+"h24"
+],
+"control":false,
+"vientos":{
+"h24":[
+5.2,
+13.2,
+0.0
+]
+},
+"wind":5.2,
+"gust":13.2,
+"lluvia":0.0
+},
+"NCAAF:401874422":{
+"id":"NCAAF:401874422",
+"liga":"NCAAF",
+"ko":1798331400.0,
+"home":"UCF",
+"away":"MINN",
+"hn":[
+"UCF",
+"UCF Knights",
+"UCF",
+"Knights"
+],
+"an":[
+"Minnesota",
+"Minnesota Golden Gophers",
+"Minnesota",
+"Golden Gophers"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Tempe",
+"estado":"AZ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
 "hitos":[],
 "control":false
 }
