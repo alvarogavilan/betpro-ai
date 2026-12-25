@@ -3,7 +3,7 @@
 // y liquida todo; esto añade las fotos de 26 h → 80 min antes, con los MISMOS ids de evento, mercado y contrato, de modo
 // que apertura (primera foto), horas antes y cierre se cruzan con los resultados de mercados-registro.
 //   Deportes: los de partido (fútbol, baloncesto, tenis, hockey, NFL, béisbol, críquet, dardos, snooker, voleibol,
-//   balonmano, rugby, boxeo, MMA, esports…). Las carreras y el tenis de mesa (miles de eventos) se quedan solo con la
+//   balonmano, rugby, boxeo, MMA, esports…). Caballos solo de Reino Unido e Irlanda. Los galgos, el resto de carreras y el tenis de mesa (miles de eventos) se quedan solo con la
 //   foto de cierre del registro de siempre.
 //   Se guarda una fila por evento con el mismo formato que mercados-registro (merc → c: back/lay/vb), pero SOLO los
 //   contratos cuyo precio cambió desde la foto anterior de este relevo (la primera foto de cada relevo va completa).
@@ -17,16 +17,18 @@ import { todo, mercadosDe, contratosDe, cotizaciones, filasFoto, estado } from '
 const [, , DIR = 'reg', MODO = 'fotos', DESDE = '80', HASTA = '1560'] = process.argv;
 const TIPOS = (process.env.TIPOS || 'football_match,basketball_match,tennis_match,ice_hockey_match,american_football_match,baseball_match,' +
   'cricket_match,darts_match,snooker_match,volleyball_match,handball_match,rugby_union_match,rugby_league_match,boxing_match,mma_match,' +
-  'csgo_match,dota_2_match,league_of_legends_match,valorant_match,aussie_rules_match,futsal_match,floorball_match,badminton_match').split(',');
+  'horse_racing_race,csgo_match,dota_2_match,league_of_legends_match,valorant_match,aussie_rules_match,futsal_match,floorball_match,badminton_match').split(',');
 const EST = path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'smk_apertura_estado.json');
 const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
 
+// caballos: solo Reino Unido e Irlanda (los hipódromos de fuera llevan el país al final), para medir la «mejor cuota garantizada»
+const ukIrlanda = (e) => !/^\/sport\/horse-racing\/[^/]*-(usa|jpn|fra|nz|aus|rsa|hkg|uae|kor|bhr|sgp|qat|ksa|arg|chi|uru|per|ger|ita|swe|nor|den|ind|can|bra|tur)\//.test(e.full_slug || '');
 async function main() {
   const ahora = Date.now(), t0 = ahora + (+DESDE) * 60000, t1 = ahora + (+HASTA) * 60000;
   const evs = [], porTipo = {};
   for (const tipo of TIPOS) {
     const r = await todo(`/events/?state=upcoming&type=${tipo}&start_datetime_min=${iso(t0)}&start_datetime_max=${iso(t1)}&sort=start_datetime,id&limit=50`, 'events', 40) || [];
-    const ok = r.filter((e) => e.type === tipo && Date.parse(e.start_datetime) >= t0 && Date.parse(e.start_datetime) <= t1);
+    const ok = r.filter((e) => e.type === tipo && Date.parse(e.start_datetime) >= t0 && Date.parse(e.start_datetime) <= t1 && (tipo !== 'horse_racing_race' || ukIrlanda(e)));
     porTipo[tipo] = ok.length; evs.push(...ok);
   }
   console.log(`ventana ${DESDE}-${HASTA} min · eventos ${evs.length}`, JSON.stringify(Object.fromEntries(Object.entries(porTipo).filter(([, n]) => n))));
