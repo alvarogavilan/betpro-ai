@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T07:39:45Z",
+ "t": "2026-12-25T08:39:03Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -36,15 +36,15 @@
    "basketball_match": 17,
    "football_match": 32,
    "tennis_match": 2,
-   "horse_racing_race": 35
+   "horse_racing_race": 43
   },
   "2026-12-26": {
    "american_football_match": 6,
-   "basketball_match": 32,
+   "basketball_match": 34,
    "football_match": 110,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 31
+   "horse_racing_race": 50
   },
   "2026-12-27": {
    "american_football_match": 10,
@@ -64,8 +64,8 @@
   "2026-12-22": 191,
   "2026-12-23": 444,
   "2026-12-24": 310,
-  "2026-12-25": 36,
-  "2026-12-26": 141,
+  "2026-12-25": 40,
+  "2026-12-26": 159,
   "2026-12-27": 54,
   "2026-12-28": 3
  },
@@ -73,12 +73,12 @@
   "2026-12-22": 305,
   "2026-12-23": 620,
   "2026-12-24": 409,
-  "2026-12-25": 65,
-  "2026-12-26": 216,
+  "2026-12-25": 71,
+  "2026-12-26": 237,
   "2026-12-27": 105,
   "2026-12-28": 8
  },
- "eventos_con_resultado": 1323,
+ "eventos_con_resultado": 1327,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -237,8 +237,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 7,
-   "pendientes": 4,
+   "senales": 8,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
     "n": 3,
@@ -333,8 +333,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 10,
-   "pendientes": 7,
+   "senales": 11,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -412,8 +412,8 @@
    ],
    "mercado": "ganador:empate",
    "lado": "empate",
-   "senales": 4,
-   "pendientes": 3,
+   "senales": 5,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
     "n": 1,
@@ -467,9 +467,11 @@
    ],
    "mercado": "handicap_principal",
    "lado": "no_favorito",
-   "senales": 4,
+   "senales": 5,
    "pendientes": 3,
-   "sin_apuesta": {},
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
    "anticipada": {
     "n": 1,
     "roi": 89.2,
@@ -594,8 +596,8 @@
    ],
    "mercado": "total1p:1.5",
    "lado": "menos",
-   "senales": 7,
-   "pendientes": 4,
+   "senales": 8,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
     "n": 3,
@@ -690,8 +692,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 7,
-   "pendientes": 4,
+   "senales": 8,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
     "n": 3,
@@ -2441,8 +2443,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 60,
-   "pendientes": 3,
+   "senales": 62,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 5,
     "sin liquidar": 1
@@ -2457,11 +2459,11 @@
     "n_clv": 47
    },
    "cierre": {
-    "n": 60,
-    "roi": -5.5,
-    "z": -0.31,
-    "acierto": 36.7,
-    "ganancia_u": -3.29
+    "n": 61,
+    "roi": -7.0,
+    "z": -0.41,
+    "acierto": 36.1,
+    "ganancia_u": -4.29
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2807,8 +2809,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 60,
-   "pendientes": 3,
+   "senales": 62,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 5
    },
@@ -2822,11 +2824,11 @@
     "n_clv": 50
    },
    "cierre": {
-    "n": 60,
-    "roi": 28.3,
-    "z": 1.01,
-    "acierto": 28.3,
-    "ganancia_u": 16.95
+    "n": 61,
+    "roi": 26.2,
+    "z": 0.95,
+    "acierto": 27.9,
+    "ganancia_u": 15.95
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3172,8 +3174,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 17,
-   "pendientes": 4,
+   "senales": 21,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -3467,8 +3469,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 17,
-   "pendientes": 4,
+   "senales": 21,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -3786,11 +3788,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 88,
-   "pendientes": 20,
+   "senales": 98,
+   "pendientes": 28,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 9,
+    "sin mercado": 11,
     "sin precio": 1
    },
    "anticipada": {
