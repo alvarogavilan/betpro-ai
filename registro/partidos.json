@@ -3142,9 +3142,9 @@
 "neutral":false,
 "ciudad":"Chicago",
 "estado":"IL",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":21.0,
+"as_":19.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
