@@ -18,6 +18,8 @@ export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 50 };   // 23/12: d
 // Opción segura (23/12/2026, 1.328 partidos 2006-26 con viento ≥10): «Menos» con 3 puntos más acierta el 64,4 % (55,3 % la normal) y deja
 // el 58 % de los días en verde (49 %), con algo menos de ganancia. Umbral de rentabilidad 1,55; se pide 1,60. Más puntos (+7, +10) ya no ganan.
 export const SEGURA = { puntos: 3, cuotaMin: 1.60 };
+// Más seguras todavía (25/12/2026, scripts/comite/pocos_fallos/lineas_viento.py): aciertan más, pero la casa suele pagar justo el mínimo o menos.
+export const MAS_SEGURAS = [{ puntos: 5, cuotaMin: 1.48, de10: 7 }, { puntos: 10, cuotaMin: 1.28, de10: 8 }];
 // Estadios al aire libre (abreviatura de ESPN del equipo local → lat, lon). Cubiertos y de techo móvil: fuera.
 export const ESTADIOS = {
   BUF: [42.774, -78.787], MIA: [25.958, -80.239], NE: [42.091, -71.264], NYJ: [40.814, -74.074], NYG: [40.814, -74.074],
@@ -101,7 +103,9 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b>: entra si ves <b>≥ ${minBetfair(p.cuotaMin)}</b> (tras su comisión del 5 % equivale a ${p.cuotaMin.toFixed(2).replace('.', ',')}). Suele pagar más que Bet365 → <b>primera opción</b>.\n` +
     `🟢 <b>Bet365</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${linea}</b> a cuota ≥ <b>${p.cuotaMin.toFixed(2).replace('.', ',')}</b>.\n` +
     lineaSmarkets(p.smarkets) + '\n' +
-    `🛡️ <b>¿Prefieres acertar más?</b> En vez de la normal: <b>Menos de ${String(p.total + SEGURA.puntos).replace('.', ',')}</b> (Bet365 → Totales alternativos) a cuota ≥ <b>${SEGURA.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(SEGURA.cuotaMin)}), mismo importe. Acierta unas 64 de cada 100, frente a 55 la normal, pero gana algo menos. <b>Una u otra, no las dos.</b>\n\n` +
+    `🛡️ <b>¿Prefieres acertar más?</b> En vez de la normal: <b>Menos de ${String(p.total + SEGURA.puntos).replace('.', ',')}</b> (Bet365 → Totales alternativos) a cuota ≥ <b>${SEGURA.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(SEGURA.cuotaMin)}), mismo importe. Acierta unas 64 de cada 100, frente a 55 la normal, pero gana algo menos.\n` +
+    MAS_SEGURAS.map((m) => `🛡️ Aún más segura: <b>Menos de ${String(p.total + m.puntos).replace('.', ',')}</b> a cuota ≥ <b>${m.cuotaMin.toFixed(2).replace('.', ',')}</b> (Betfair ≥ ${minBetfair(m.cuotaMin)}). Acierta ${m.de10} de cada 10.\n`).join('') +
+    `Si pagan menos del mínimo, no compensa. <b>Elige solo una, no las sumes.</b>\n\n` +
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
     `⛔ Si la línea ya ha bajado más de 3 puntos, déjalo.\n` +
     `🔎 En 1.328 partidos con viento desde 2006 acertó el 55 %. Ganancia esperada: unos 4 € por cada 100 €.`;

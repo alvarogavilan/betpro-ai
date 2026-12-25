@@ -1,0 +1,37 @@
+
+Futbol 1X2 Bet365 493643
+  1.00-1.10 n    370 acierta 92.7% hace falta 93.4% rinde -0.8% z -0.6
+  1.10-1.20 n   2613 acierta 86.2% hace falta 87.0% rinde -1.0% z -1.3
+  1.20-1.30 n   5585 acierta 79.2% hace falta 79.8% rinde -0.8% z -1.2
+  1.30-1.40 n   6549 acierta 71.7% hace falta 73.1% rinde -2.1% z -2.7
+  1.40-1.50 n   7166 acierta 66.6% hace falta 68.1% rinde -2.4% z -2.9
+  1.50-1.60 n   7019 acierta 61.9% hace falta 64.4% rinde -3.9% z -4.3
+  1.60-1.80 n  26697 acierta 56.0% hace falta 58.6% rinde -4.5% z -8.8
+  1.80-2.00 n  28907 acierta 49.0% hace falta 52.0% rinde -5.8% z -10.2
+  2.00-2.50 n  69849 acierta 41.5% hace falta 43.9% rinde -5.9% z -13.9
+  2.50-3.50 n 189788 acierta 29.9% hace falta 31.8% rinde -6.7% z -20.2
+  3.50-20.00 n 148374 acierta 19.5% hace falta 19.5% rinde -11.4% z -22.9
+
+Futbol 2,5 goles Bet365 112046
+  1.20-1.30 n    522 acierta 77.6% hace falta 78.9% rinde -1.9% z -0.8
+  1.30-1.40 n   1817 acierta 69.1% hace falta 72.8% rinde -5.1% z -3.4
+  1.40-1.50 n   4522 acierta 65.4% hace falta 67.9% rinde -3.7% z -3.6
+  1.50-1.60 n   6154 acierta 61.4% hace falta 64.5% rinde -4.8% z -5.0
+  1.60-1.80 n  30398 acierta 56.5% hace falta 58.7% rinde -4.0% z -8.2
+  1.80-2.00 n  27518 acierta 49.9% hace falta 51.9% rinde -4.0% z -6.9
+  2.00-2.50 n  35536 acierta 42.0% hace falta 45.5% rinde -8.0% z -13.9
+  2.50-3.50 n   5120 acierta 32.5% hace falta 35.2% rinde -8.0% z -4.3
+  3.50-20.00 n    410 acierta 19.3% hace falta 24.2% rinde -23.1% z -2.9
+
+NFL ganador 11038
+  1.00-1.10 n    123 acierta 92.7% hace falta 92.6% rinde +0.0% z +0.0
+  1.10-1.20 n    434 acierta 85.5% hace falta 86.3% rinde -0.9% z -0.4
+  1.20-1.30 n    724 acierta 77.2% hace falta 79.8% rinde -2.8% z -1.4
+  1.30-1.40 n    849 acierta 72.9% hace falta 74.1% rinde -1.3% z -0.6
+  1.40-1.50 n    754 acierta 67.5% hace falta 69.0% rinde -2.1% z -0.8
+  1.50-1.60 n    820 acierta 60.1% hace falta 64.5% rinde -6.6% z -2.5
+  1.60-1.80 n   1282 acierta 55.5% hace falta 59.0% rinde -5.8% z -2.4
+  1.80-2.00 n    713 acierta 51.1% hace falta 52.8% rinde -3.2% z -0.9
+  2.00-2.50 n   1694 acierta 44.2% hace falta 44.4% rinde -0.4% z -0.1
+  2.50-3.50 n   1962 acierta 34.7% hace falta 34.2% rinde +0.0% z +0.0
+  3.50-20.00 n   1681 acierta 19.9% hace falta 19.7% rinde -8.8% z -1.9
