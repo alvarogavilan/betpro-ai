@@ -1,0 +1,17 @@
+name: Viento · pretemporada NFL y ligas de primavera (examen)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/jugadores-historia]
+    paths: ['scripts/comite/viento_primavera/datos.py']
+permissions: { contents: read }
+jobs:
+  examen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/viento_primavera }
+      - run: python3 -u scripts/comite/viento_primavera/datos.py d.json && python3 scripts/comite/viento_primavera/examen.py d.json
+      - uses: actions/upload-artifact@v4
+        with: { name: viento-primavera, path: d.json }
