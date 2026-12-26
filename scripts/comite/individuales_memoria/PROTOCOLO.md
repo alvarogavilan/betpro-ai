@@ -42,3 +42,8 @@ adicionales, no solo donde parece ir bien). Mismas exigencias de paso, y para ab
 **Examen único, regla congelada:** mercado «top 20» de Kalshi 2026 (PGA y DP World Tour); memoria = Σ(golpes − media de la ronda − nivel previo de 730 días) / (n + 8) en todas las ediciones anteriores del
 campo (≥ 60 días antes, desde 2013), con n ≥ 4 rondas; si es ≥ +0,3 se compra el No, con el mismo precio y comisión de antes. Cuentan SOLO las apuestas que no estaban en el conjunto original de 396.
 Aprueba si n ≥ 100, ROI > 0 y z ≥ 2,4 (agrupado por torneo); además se informa del conjunto completo. Si n < 100, queda en papel. No se prueba ningún otro umbral ni mercado para decidir.
+
+## Enmienda 3 (escrita antes de tener los años 2013-2022)
+G8 debutante en el campo: 0 rondas del jugador en ese campo desde 2013, campo con ≥ 3 ediciones anteriores y jugador con ≥ 40 rondas en la base → No (corte, top 20, top 10) y contra él en los duelos con un
+rival que tenga ≥ 8 rondas allí. G9 memoria larga buena (≤ −0,3, n ≥ 8 rondas) → Sí (corte, top 20, top 10) y a favor en duelos por ≥ 0,3. G10 memoria larga mala (≥ +0,3, n ≥ 4) → No en corte y top 10, y en contra en
+los duelos (mejor rival por ≥ 0,3). Fases y criterio de siempre; el CIEGO solo si pasan.
