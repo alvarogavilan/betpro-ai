@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 18:48 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 19:10 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 | directo_lab | Hull City – Liverpool | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Zakho – Duhok | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Hull City – Liverpool | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | OH Leuven – KVC Westerlo | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -91,10 +92,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-26 | directo_lab | Notts County – Cambridge United | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-26 | directo_lab | Union Touarga Sport – Renaissance Club Zemamra | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Connah's Quay – TNS | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Haverfordwest – Ammanford | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Holywell Town – Flint Town United | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Llandudno FC – Colwyn Bay | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Cambrian & Clydach – Cardiff Met University | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Haverfordwest – Ammanford | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 4-0 | 0,00 € |
+| 2026-12-26 | directo_lab | Holywell Town – Flint Town United | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ✅ 0-2 | 0,00 € |
+| 2026-12-26 | directo_lab | Llandudno FC – Colwyn Bay | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ✅ 0-2 | 0,00 € |
+| 2026-12-26 | directo_lab | Cambrian & Clydach – Cardiff Met University | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-26 | directo_lab | Rotherham United – Rochdale | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Real Bedford – Hitchin Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Farnborough – Farnham Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
