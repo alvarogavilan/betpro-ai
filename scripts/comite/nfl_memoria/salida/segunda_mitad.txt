@@ -1,0 +1,20 @@
+partidos con línea 2H 3903 {1: 1817, 2: 1040, 3: 1046} | control: total final < puntos 1.ª mitad: 0 | puntos 2H − línea 0.58
+base Menos n 1817 49.4%   -5.6% z -2.55 | n 1040 54.8%   +4.4% z +1.52
+base Más n 1817 50.6%   -3.2% z -1.46 | n 1040 45.2%  -13.2% z -4.55
+memoria estadio r 0.032
+memoria estadio → 2.ª mitad Menos                                  | n  267 54.2%   +3.4% z +0.59 | n  248 57.9%  +10.2% z +1.73
+memoria estadio → 2.ª mitad Más                                    | n  267 51.4%   -1.9% z -0.33 | n  151 47.3%   -9.5% z -1.24
+memoria dos entrenadores r 0.009
+memoria dos entrenadores → 2.ª mitad Menos                         | n  264 52.7%   +0.6% z +0.11 | n  261 52.4%   -0.0% z -0.01
+memoria dos entrenadores → 2.ª mitad Más                           | n  264 52.3%   -0.1% z -0.02 | n   40 50.0%   -4.3% z -0.29
+memoria dos QB r -0.003
+memoria dos QB → 2.ª mitad Menos                                   | n  255 52.2%   -0.4% z -0.06 | n  220 55.7%   +6.0% z +0.96
+memoria dos QB → 2.ª mitad Más                                     | n  255 47.2%   -9.6% z -1.64 | n   40 47.4%   -9.1% z -0.61
+defensa ≥ 3 bajas → 2.ª mitad Más                                  | n  201 52.0%   -0.7% z -0.10 | n  199 40.3%  -22.1% z -3.39
+línea ofensiva ≥ 2 bajas → 2.ª mitad Menos                         | n  187 48.4%   -7.5% z -1.09 | n  198 60.2%  +14.4% z +2.20
+≥ 2 con enfermedad → 2.ª mitad Menos                               | n  115 57.9%  +10.4% z +1.19 | n  111 56.5%   +7.6% z +0.86
+defendió ≥ 75 jugadas y ≤ 7 días → 2.ª mitad Más                   | n  254 50.8%   -3.0% z -0.50 | n  149 46.2%  -11.5% z -1.49
+visitante en Denver → 2.ª mitad Más                                | n   56 67.9%  +28.1% z +2.40 | n   33 50.0%   -4.4% z -0.27
+Florida sep-oct 13 h → 2.ª mitad Más                               | n   46 51.1%   -2.4% z -0.17 | n   25  0.0%   +0.0% z +0.00
+lluvia ≥ 3 mm → 2.ª mitad Menos                                    | n   67 52.4%   -0.0% z -0.00 | n   32 64.5%  +22.4% z +1.39
+variantes 13 pasan 0
