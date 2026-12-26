@@ -136,4 +136,50 @@ for e in E.values():
             ou(e, 'W1 tiempo', nm); 
             if q is not None: fv = 0 if q >= .5 else 1; par(e, 'W1 tiempo', nm + ', favorito', fv, False); hs(e, 'W1 tiempo', nm + ', favorito', fv); hs(e, 'W1 tiempo', nm + ', no favorito', 1 - fv)
             if None not in s and abs(s[0][0] - s[1][0]) >= .4: par(e, 'W1 tiempo', nm + ', sacador', 0 if s[0][0] > s[1][0] else 1, False)
+    # N: memorias largas
+    me = e['mem'];
+    if None not in me and q is not None:
+        a, b = me; fv = 0 if q >= .5 else 1
+        for l in (0, 1):
+            x, y = me[l], me[1 - l]; pj = q if l == 0 else 1 - q; fa = 'fav' if l == fv else 'nofav'
+            if x['arr'] is not None and y['arr'] is not None:
+                d = x['arr'] - y['arr']
+                for th in (.04, .08, .12):
+                    if d >= th:
+                        pon(e, 'N1 arranque', f'arranca mejor ≥{th} → gana 1.er set', 'first_set_winner', l); pon(e, 'N1 arranque', f'arranca mejor ≥{th} → rival gana 1.er set', 'first_set_winner', 1 - l); pon(e, 'N1 arranque', f'arranca mejor ≥{th} → +1,5 sets', 'set_handicap', l, 1.5); pon(e, 'N1 arranque', f'arranca mejor ≥{th} → rival −1,5', 'set_handicap', 1 - l, -1.5)
+            if x['zur'] is not None and e['mano'][1 - l] == 'L':
+                for th in (.04, .08):
+                    if x['zur'] >= th: par(e, 'N4 memoria contra zurdos', f'rinde más contra zurdos ≥{th}', l)
+                    if x['zur'] <= -th: par(e, 'N4 memoria contra zurdos', f'rinde menos contra zurdos ≤−{th}', l)
+            if x['ciu'] is not None:
+                for th in (.06, .12):
+                    if x['ciu'] >= th and (y['ciu'] or 0) < .03: par(e, 'N5 memoria en la ciudad', f'rinde más aquí ≥{th}', l)
+                    if x['ciu'] <= -th and (y['ciu'] or 0) > -.03: par(e, 'N5 memoria en la ciudad', f'rinde menos aquí ≤−{th}', l)
+            if e['niv'] == 'gs_m' and x['b5'] is not None and y['b5'] is not None:
+                if x['b5'] - y['b5'] >= .08: par(e, 'N6 cinco sets', 'mejor a cinco sets ≥0,08', l)
+            if x['sue'] is not None:
+                for th in (.1, .2):
+                    if x['sue'] >= th and (y['sue'] is None or y['sue'] < th / 2): par(e, 'N7 suerte reciente', f'gana más de lo que juega ≥{th}', l)
+                    if x['sue'] <= -th and (y['sue'] is None or y['sue'] > -th / 2): par(e, 'N7 suerte reciente', f'gana menos de lo que juega ≤−{th}', l)
+            if x['pico'] and x['rk']:
+                for pi, hoy in ((10, 40), (20, 60), (50, 150)):
+                    if x['pico'] <= pi and x['rk'] > hoy and not (y['pico'] and y['pico'] <= pi): par(e, 'N8 nombre famoso', f'fue top-{pi} y hoy >{hoy}', l)
+            if x['rev'] is not None: par(e, 'N9 revancha', 'ganó el último duelo hace ≤60 días' if x['rev'] == 1 else 'perdió el último duelo hace ≤60 días', l)
+            if x['sorp'] and not y['sorp']: par(e, 'N10 tras sorpresa', 'viene de dar una gran sorpresa', l)
+            if x['dec'] and not y['dec']: par(e, 'N10 tras sorpresa', 'viene de perder siendo muy favorito', l)
+        if a['tres'] is not None and b['tres'] is not None:
+            m = a['tres'] + b['tres']
+            for th in (.04, .08, .12):
+                if abs(m) >= th:
+                    nm = f'costumbre de 3 sets {"≥+" if m > 0 else "≤−"}{th}'; pon(e, 'N2 tres sets', nm + ' → Más sets', 'set_totals', 'M'); pon(e, 'N2 tres sets', nm + ' → Menos sets', 'set_totals', 'm'); pon(e, 'N2 tres sets', nm + ' → no fav +1,5', 'set_handicap', 1 - fv, 1.5); pon(e, 'N2 tres sets', nm + ' → fav −1,5', 'set_handicap', fv, -1.5)
+        if a['jue'] is not None and b['jue'] is not None:
+            m = a['jue'] + b['jue']
+            for th in (.5, 1, 1.5):
+                if abs(m) >= th: ou(e, 'N3 partidos largos', f'juegos de costumbre {"≥+" if m > 0 else "≤−"}{th}')
+    if None not in s and vv is not None:
+        I = (s[0][0] - s[1][0]) * vv
+        for th in (.1, .15, .25):
+            if abs(I) >= th:
+                j = 0 if I > 0 else 1; par(e, 'I índice pista × saque', f'I ≥{th}', j); hs(e, 'I índice pista × saque', f'I ≥{th}', j); hs(e, 'I índice pista × saque', f'I ≥{th}, el perjudicado', 1 - j)
+                if e['sx'] == 'M': par(e, 'I índice pista × saque', f'I ≥{th} hombres', j)
 r = B.examen(P, ver_ciego=CIEGO, zmin=.8); pickle.dump(r, open(sys.argv[2] + '.pkl', 'wb'))

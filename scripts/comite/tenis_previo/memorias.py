@@ -42,9 +42,19 @@ class Memoria:
         z = [x for x in L[-40:] if x[14] == o and x[0] > t - 60 * D]; f['rev'] = None if not z else z[-1][1]; f['ndias'] = None if not z else (t - z[-1][0]) / D
         y = L[-1]; f['sorp'] = y[1] == 1 and y[13] <= -200 and t - y[0] < 10 * D; f['dec'] = y[1] == 0 and y[13] >= 200 and t - y[0] < 21 * D
         return f
-def desde_sackmann(F):
-    M = Memoria(); t = F.f.values.astype('datetime64[s]').astype(float) + F.o.values.astype(float) * D
-    B5 = F.bo.astype(str).str.startswith('5').values
-    for x, tt, b in sorted(zip(zip(F.sx, F.w, F.l, F.E, F.score, F.su, F.c, F.wh, F.lh, F.rw, F.rl, F.niv), t, B5), key=lambda z: z[1]):
-        sx, w, l, E, sc, su, c, hw, hl, rw, rl, nv = x; M.mete(sx, w, l, tt + (4 * D if str(nv) == 'G' else 0), E, sc, b, su, c, hw, hl, rw, rl)
-    return M
+class Cinta:
+    """va metiendo partidos por orden: Sackmann entra 16 días después de empezar el torneo (nunca ve el partido que se predice); si el mismo partido está en Polymarket con marcador, se usa ese"""
+    def __init__(s, F, pares):
+        s.M = Memoria(); t = F.f.values.astype('datetime64[s]').astype(float); B5 = F.bo.astype(str).str.startswith('5').values; s.Q = []; s.i = 0
+        for sx, w, l, E, sc, su, c, hw, hl, rw, rl, o, tt, b in zip(F.sx, F.w, F.l, F.E, F.score, F.su, F.c, F.wh, F.lh, F.rw, F.rl, F.o, t, B5):
+            if any(-2 * D < x - tt < 16 * D for x in pares.get((sx, frozenset((w, l))), ())): continue
+            s.Q.append((tt + 16 * D + o * 3600, sx, w, l, E, sc, b, su, c, hw, hl, rw, rl))
+        s.Q.sort(key=lambda z: z[0]); s.P = []
+    def hasta(s, t):
+        while True:
+            a = s.Q[s.i][0] if s.i < len(s.Q) else 9e12; b = s.P[0][0] if s.P else 9e12
+            if min(a, b) > t: return
+            if a <= b: x = s.Q[s.i]; s.i += 1
+            else: x = s.P.pop(0)
+            s.M.mete(x[1], x[2], x[3], *((x[0],) + x[4:]))
+    def pon(s, x): bisect.insort(s.P, x, key=lambda z: z[0])

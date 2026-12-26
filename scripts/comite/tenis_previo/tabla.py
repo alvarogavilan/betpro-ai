@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from motor import compra, ultimo, coste, nivel
 from base_nombres import casa
 from sitios import sitio, nn
+from memorias import Cinta, exp10, marcador
 V = pickle.load(open(sys.argv[2], 'rb')); TI = json.load(gzip.open(sys.argv[3]))['datos']; R = pickle.load(open(sys.argv[1], 'rb')); R.sort(key=lambda e: e['ini']); D = 86400.
 F = V['F']; FT = F.f.values.astype('datetime64[s]').astype(float); JH = defaultdict(list)
 for t, sx, w, l, a, b in zip(FT, F.sx, F.w, F.l, F[['wsa', 'wra', 'wsw', 'wrw', 'wn', 'nw']].values.tolist(), F[['lsa', 'lra', 'lsw', 'lrw', 'ln', 'nl']].values.tolist()): JH[(sx, w)].append((t, a)); JH[(sx, l)].append((t, b))
@@ -41,6 +42,10 @@ def tiempo(s, t):
         h = [TI.get(f'{z}|{datetime.fromtimestamp(t + 3600 * k, timezone.utc):%Y-%m-%dT%H}') for k in (0, 1)]; h = [x for x in h if x]
         if h: return [float(np.mean([x[i] for x in h])) for i in range(4)]
     return None
+PARES = defaultdict(list)
+for e in R:
+    if not e['dobles'] and not e['junior'] and e['gana'] is not None and len(marcador(e.get('marcador') or '')) >= 2: PARES[(e['sexo'], frozenset(map(nn, e['jug'])))].append(e['ini'])
+CIN = Cinta(F, PARES); MANO = V['MANO']
 BETS = defaultdict(list); E = {}; ch = Counter()
 MJ = defaultdict(lambda: [0., 0]); MO = defaultdict(lambda: [0., 0]); MC = defaultdict(lambda: [0., 0]); ULTV = {}; FINP = {}; pend = []
 def fin_real(e):
@@ -59,6 +64,10 @@ for e in R:
     f['h2h'] = [sum(x < t - 16 * D for x in HH.get((sx, J[i], J[1 - i]), [])) for i in (0, 1)]; f['esp'] = [especial(sx, p, v[0], su, t) if v and not e['dobles'] else None for p in J]
     f['vant'] = [None if (sx, p) not in ULTV or t - ULTV[(sx, p)][0] > 21 * D else ULTV[(sx, p)][1:] for p in J]; f['finp'] = [FINP.get((sx, p)) for p in J]; f['met'] = tiempo(sede, t) if sede else None
     k_ = lambda p: (sx, e['dobles'], p); f['mj'] = [tuple(MJ[k_(p)]) for p in J]; f['mo'] = [tuple(MO[k_(p)]) for p in J]; f['mc'] = tuple(MC[(sx, c)]); f['mano'] = [str(V['MANO'].get((sx, p))) for p in J]
+    CIN.hasta(t); f['mem'] = [CIN.M.rasgos(sx, J[i], J[1 - i], t, c, str(MANO.get((sx, J[1 - i])))) for i in (0, 1)] if not e['dobles'] else [None, None]
+    sc = marcador(e.get('marcador') or ''); X = e.get('X')
+    if not e['dobles'] and X and e['gana'] is not None and len(sc) >= 2:
+        w = e['gana']; bo5 = n == 'gs_m'; CIN.pon((t + 4 * 3600, sx, J[w], J[1 - w], X[w]['elo'] - X[1 - w]['elo'], ' '.join(f'{a}-{b}' if w == 0 else f'{b}-{a}' for a, b in sc), bo5, (su or '')[:5], c, str(MANO.get((sx, J[w]))), str(MANO.get((sx, J[1 - w]))), X[w]['rank'], X[1 - w]['rank']))
     q = ultimo(e['ml']['ops'], -1, 1440, 0); q = q if q is not None else None; f['q'] = q; E[e['id']] = f; ch[n] += 1; upd = []
     for m in e['M'].values():
         tp = m['tipo'].replace('tennis_', ''); o = m['ops']
