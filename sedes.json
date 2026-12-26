@@ -10960,5 +10960,38 @@
   "lon": 130.3,
   "fuente": "ciudad-equipo:Saga",
   "cubierta": false
+ },
+ "equipo|Wadi Degla SC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Kochi||": {
+  "nombre": "Kochi",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 9.9312,
+  "lon": 76.2673,
+  "fuente": "wikipedia:Kochi",
+  "cubierta": false
+ },
+ "Dubbo||": {
+  "nombre": "Dubbo",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -32.2569,
+  "lon": 148.6011,
+  "fuente": "wikipedia:Dubbo",
+  "cubierta": false
  }
 }
