@@ -51,4 +51,4 @@ r('17 frío ≤5 y visitante de lat <33', al & (D.tc <= 5) & (D.v_lat < 33), TT 
 r('18 uno viene de prórroga', (D.hot1 == 1) | (D.aot1 == 1), TT + FN)
 print('variantes', NV, 'pasan', len(PAS), PAS)
 aca = D.h.isin(['349', '2426', '2005']) | D.a.isin(['349', '2426', '2005']); print('descriptivo 7: academias 2023+ Menos', tx(inf(D.uM[FB & aca & (D.temp >= 2023)])), '| 2015-22', tx(inf(D.uM[FB & aca & D.temp.between(2015, 2022)])))
-for y in range(2019, 2027): print('descriptivo 8: semanas 1-4 de', y, 'puntos-línea', round((D.pts - D.tot)[FB & (D.temp == y) & (D.sem <= 4) & ~post].mean(), 2), tx(inf(D.uM[FB & (D.temp == y) & (D.sem <= 4) & ~post])))
+for y in range(2019, 2027): print('descriptivo 8: semanas 1-4 de', y, 'puntos-línea', round((D.pts - D.tot)[FB & (D.temp == y) & (D['sem'] <= 4) & ~post].mean(), 2), tx(inf(D.uM[FB & (D.temp == y) & (D['sem'] <= 4) & ~post])))
