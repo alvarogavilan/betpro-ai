@@ -11667,5 +11667,41 @@
   "lon": -64.2441,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Estadio José Rafael Fello Meza Ivankovich|Costa Rica|CRI": {
+  "nombre": "Estadio José Rafael Fello Meza Ivankovich",
+  "ciudad": "Costa Rica",
+  "pais": "CRI",
+  "capacidad": 18000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 9.8585,
+  "lon": -83.9187,
+  "fuente": "wikipedia:Estadio José Rafael Fello Meza Ivankovich",
+  "cubierta": false
+ },
+ "Binjiang District Gymnasium|Hangzhou|CHN": {
+  "nombre": "Binjiang District Gymnasium",
+  "ciudad": "Hangzhou",
+  "pais": "CHN",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.1954,
+  "lon": 120.204,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Suzhou Sports Center Gymnasium|Suzhou|CHN": {
+  "nombre": "Suzhou Sports Center Gymnasium",
+  "ciudad": "Suzhou",
+  "pais": "CHN",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.2945,
+  "lon": 120.5773,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

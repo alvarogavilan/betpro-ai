@@ -1,5 +1,5 @@
 {
- "t": "2026-12-26T13:49:20Z",
+ "t": "2026-12-26T14:06:15Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -52,9 +52,9 @@
    "american_football_match": 10,
    "ice_hockey_match": 43,
    "rugby_union_match": 18,
-   "football_match": 38,
+   "football_match": 39,
    "tennis_match": 3,
-   "basketball_match": 70,
+   "basketball_match": 73,
    "horse_racing_race": 53,
    "greyhound_racing_race": 1
   },
@@ -78,7 +78,7 @@
   "2026-12-24": 310,
   "2026-12-25": 44,
   "2026-12-26": 505,
-  "2026-12-27": 103,
+  "2026-12-27": 104,
   "2026-12-28": 11,
   "2026-12-29": 44
  },
@@ -87,12 +87,12 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 82,
-  "2026-12-26": 615,
-  "2026-12-27": 221,
+  "2026-12-26": 619,
+  "2026-12-27": 222,
   "2026-12-28": 23,
   "2026-12-29": 51
  },
- "eventos_con_resultado": 1599,
+ "eventos_con_resultado": 1608,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2396,17 +2396,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 87,
-   "pendientes": 10,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 11
    },
    "anticipada": {
-    "n": 63,
-    "roi": -21.5,
-    "z": -1.83,
-    "acierto": 42.9,
-    "ganancia_u": -13.55,
+    "n": 64,
+    "roi": -22.7,
+    "z": -1.95,
+    "acierto": 42.2,
+    "ganancia_u": -14.55,
     "clv": null,
     "n_clv": 0
    },
@@ -2416,28 +2416,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45517512",
-     "nombre": "Maccabi Yavne vs Maccabi Herzliya",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.61,
-     "res": "g",
-     "g": 0.598,
-     "tiempo": {
-      "viento_actual_kmh": 4.1,
-      "racha_actual_kmh": 7.2,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 18.0,
-      "hora_obs": "2026-12-24T17:15",
-      "min": 24,
-      "viento_pre_kmh": 3.5,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.6
-     }
-    },
     {
      "ev": "45516331",
      "nombre": "Besiktas vs Eskisehirspor",
@@ -2744,6 +2722,28 @@
       "viento_pre_kmh": 6.0,
       "lluvia_pre_mm": 2.5,
       "d_viento_kmh": 0.4
+     }
+    },
+    {
+     "ev": "45515465",
+     "nombre": "Buriram United vs Bangkok United",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.66,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 22.9,
+      "racha_actual_kmh": 42.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 22.7,
+      "hora_obs": "2026-12-26T11:15",
+      "min": 25,
+      "viento_pre_kmh": 23.3,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.4
      }
     }
    ]
@@ -4119,11 +4119,11 @@
     "n_clv": 63
    },
    "cierre": {
-    "n": 103,
-    "roi": -9.2,
-    "z": -0.65,
-    "acierto": 31.1,
-    "ganancia_u": -9.45
+    "n": 105,
+    "roi": -10.9,
+    "z": -0.78,
+    "acierto": 30.5,
+    "ganancia_u": -11.45
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4835,52 +4835,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 370,
-   "pendientes": 13,
+   "pendientes": 12,
    "sin_apuesta": {
     "sin mercado": 190,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 166,
-    "roi": -25.5,
-    "z": -3.53,
-    "acierto": 27.7,
-    "ganancia_u": -42.32,
-    "clv": -8.07,
-    "n_clv": 152
+    "n": 167,
+    "roi": -25.9,
+    "z": -3.6,
+    "acierto": 27.5,
+    "ganancia_u": -43.32,
+    "clv": -8.0,
+    "n_clv": 153
    },
    "cierre": {
-    "n": 304,
-    "roi": -17.2,
-    "z": -2.6,
+    "n": 307,
+    "roi": -17.7,
+    "z": -2.7,
     "acierto": 31.9,
-    "ganancia_u": -52.44
+    "ganancia_u": -54.39
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516912",
-     "nombre": "11:19",
-     "inicio": "2026-12-24T11:19:00Z",
-     "sel": "Speedy Deville",
-     "mercado": "win None",
-     "cuota": 2.58,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 5.2,
-      "viento_mph": 3.2,
-      "racha_kmh": 17.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 26.2,
-      "humedad": 49,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45516909",
      "nombre": "11:35",
@@ -5188,6 +5166,28 @@
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45519821",
+     "nombre": "10:56",
+     "inicio": "2026-12-26T10:56:00Z",
+     "sel": "Southbound Train",
+     "mercado": "win None",
+     "cuota": 2.52,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.2,
+      "viento_mph": 7.6,
+      "racha_kmh": 40.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 23.6,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -5251,10 +5251,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 19,
+   "senales": 20,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 19
+    "sin mercado": 20
    },
    "anticipada": {
     "n": 0,
