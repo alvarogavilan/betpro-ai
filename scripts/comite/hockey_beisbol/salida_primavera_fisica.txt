@@ -1,0 +1,12 @@
+            n  prev    of          c
+e                                   
+2015-19  2556     0  2520  10.003521
+2020-25  2473  1826  2406   9.661949
+2026      489     0   486  10.267894
+previsto ≥6 en contra   2020-25  n en contra  251 carreras -1.89 ± 0.38
+oficial ≥5 en contra    2015-19  n en contra  398 carreras -0.86 ± 0.30
+oficial ≥5 en contra    2020-25  n en contra  428 carreras -1.26 ± 0.30
+oficial ≥5 en contra    2026     n en contra  110 carreras -0.67 ± 0.64
+oficial ≥8 en contra    2015-19  n en contra  267 carreras -1.03 ± 0.34
+oficial ≥8 en contra    2020-25  n en contra  277 carreras -1.50 ± 0.35
+oficial ≥8 en contra    2026     n en contra   64 carreras -0.46 ± 0.78
