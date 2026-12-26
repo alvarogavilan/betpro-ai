@@ -12376,5 +12376,77 @@
   "intentos": 2,
   "v": 4,
   "cubierta": true
+ },
+ "Vida Arena|Vaxjo|SWE": {
+  "nombre": "Vida Arena",
+  "ciudad": "Vaxjo",
+  "pais": "SWE",
+  "capacidad": 5229,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.8802,
+  "lon": 14.7738,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Avicii Arena|Stockholm|SWE": {
+  "nombre": "Avicii Arena",
+  "ciudad": "Stockholm",
+  "pais": "SWE",
+  "capacidad": 13850,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.3294,
+  "lon": 18.0687,
+  "fuente": "geocoding:Stockholm",
+  "cubierta": true
+ },
+ "Visionite Arena|Umea|SWE": {
+  "nombre": "Visionite Arena",
+  "ciudad": "Umea",
+  "pais": "SWE",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 63.8158,
+  "lon": 20.2421,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Catena Arena|Angelholm|SWE": {
+  "nombre": "Catena Arena",
+  "ciudad": "Angelholm",
+  "pais": "SWE",
+  "capacidad": 6310,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.2259,
+  "lon": 12.8448,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ifjabb Ocskay Gabor Ice Hall|Szekesfehervar|HUN": {
+  "nombre": "Ifjabb Ocskay Gabor Ice Hall",
+  "ciudad": "Szekesfehervar",
+  "pais": "HUN",
+  "capacidad": 4500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.1856,
+  "lon": 18.4482,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadio del Ghiaccio Agora|Milan|ITA": {
+  "nombre": "Stadio del Ghiaccio Agora",
+  "ciudad": "Milan",
+  "pais": "ITA",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.4555,
+  "lon": 9.1288,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
