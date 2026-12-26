@@ -52,3 +52,15 @@ Fases: ENTRENO nov-2025 a ene-2026, ELEGIR feb a abr-2026, CIEGO nov y dic-2026.
 ### Resultado del estudio 3 (26/12): 30 variantes, 0 pasan las dos primeras fases; el ciego no se abre. V2 (1.ª parte) no se puede probar: hasta nov-2026 no hay horquilla jugable.
 Mujeres (informativo, misma fórmula sin tocar): R1 +6,9 % (n 112, z 0,76). Muy poca muestra.
 ## Veredicto: nada aprueba con precio real. En papel: anotar la línea de 2.ª parte de Bet365 al descanso y compararla con la fórmula R1.
+
+# Anexo: el modelo del descanso junto a las dos reglas activas (26/12/2026, escrito y subido ANTES de calcular)
+Se une R1 (sin tocar sus variables) con la regla de árbitros (coeficientes y corte de ncaab_arbitros; predicción por validación cruzada antes del 16/12/2018, como allí) y con la pista neutral (memoria con vida media 730 días y K 10, corte −3,19). Total de la 2.ª parte, línea del descanso.
+En SBR el modelo se ajusta solo con ENTRENO (≤ 2014-15; dentro de él, validación por temporadas) y sus percentiles también salen de ahí. En Kalshi se usa R1 congelado y sus percentiles de SBR.
+**11 variantes, ni una más:**
+ A1 trío bajo + modelo en el 20 % más bajo → Menos. A2 trío alto (el 10 % que más pita, el espejo de la regla) + modelo en el 20 % más alto → Más. A3 trío bajo + modelo < 0 puntos → Menos. A4 trío alto + modelo > 0 → Más.
+ B1 pista neutral con memoria ≤ −3,19 + modelo < 0 → Menos. B2 la misma pista sola, apostada al descanso → Menos.
+ C1 trío bajo solo, al descanso → Menos.
+ D1/D2 modelo ≥ 2 puntos por debajo / por encima de la línea → Menos / Más. D3/D4 lo mismo con ≥ 3 puntos.
+**Fases:** ENTRENO ≤ 2014-15; ELEGIR 2015-16 a 2017-18; CIEGO 2018-19 a 2020-21. **Aviso honesto:** el ciego de SBR ya se abrió para R1, y la pista se eligió con datos hasta 2020; por eso aquí el ciego de SBR solo filtra y el examen de verdad es Kalshi (aunque R1 también se miró allí).
+**Pasa a Kalshi** lo que tenga z > 1 en ENTRENO y en ELEGIR y ROI > 0 en el CIEGO. **Aprueba** con ROI > 0 a precio real, z ≥ 2,4, n ≥ 100 y las dos temporadas positivas. Con ROI > 0 pero n < 100 queda como mucho en papel.
+Informativo, sin elegir nada: acierto de R1 y de lo que pase contra la línea media viva con 0 a 3 puntos de ventaja, para saber qué línea y cuota harían falta en Bet365; y femenino con R1 y las variantes D. WNBA no: no tengo su jugada a jugada.
