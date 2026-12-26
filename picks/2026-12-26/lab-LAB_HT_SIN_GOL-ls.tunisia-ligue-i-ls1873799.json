@@ -9,7 +9,7 @@
  "partido": "ES Hamam Sousse – Avenir de La Marsa",
  "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
  "cuota": 1.61,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.tunisia-ligue-i",
   "evento": "ls1873799",
@@ -17,5 +17,8 @@
   "minuto": 30,
   "mercado": "ht",
   "linea": 0.5
- }
+ },
+ "marcador": "0-0 al descanso",
+ "detalle": "0 goles (línea 0,5)",
+ "liquidado": "2026-12-26T15:11:05.526Z"
 }
