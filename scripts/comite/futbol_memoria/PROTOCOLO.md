@@ -34,3 +34,9 @@ Modelo conjunto: 14 variantes, 0 pasan. Precio temprano: 756 variantes, 550 con 
 - 5b **campo nunca visto** en los datos (mudanza o cambio de nombre; primeros 10 partidos en él).
 - 5c **sin público fuera de la pandemia**: partido sin asistencia en una liga-temporada con ≥ 90 % de asistencias publicadas (se sabe antes por la sanción; el dato en sí es posterior: aproximación).
 Apuestas: los 7 lados. 21 variantes. Datos transfermarkt 2012-2026; cierre de Bet365 (o Pinnacle en ganador antes de 2019). Fases y listón como en el bloque 1, con n ≥ 40 en entreno y elegir. **Confirmación:** los mismos 5a y 5b con los estadios de ESPN en las ligas que transfermarkt no cubre.
+
+## Resultado de los bloques 4 y 5 y veredicto (26/12/2026): NO APRUEBA NADA
+- **Bloque 4 (árbitro):** ESPN añade 25.421 partidos con árbitro, casi todos desde 2022: las ligas nuevas apenas tienen muestra en ENTRENO y ELEGIR. De 16 variantes pasan 2, las dos de empate, y fallan a ciegas: 2 años y 10 % −7,2 % (n 3.776, z −2,74; Betfair −4,8 %); sin olvido y 3 % −8,9 % (n 1.189, z −1,88; Betfair −6,5 %).
+- **Bloque 5 (local fuera de su casa, sin público):** 21 variantes, 0 pasan. Con ESPN (14 más), 0 pasan y el signo sale al revés: el local en campo prestado ganó más de lo esperado al elegir.
+- **Total: 1.577 variantes, 4 llegan al ciego (la de local × mes, dos veces con distinta cuota) y 0 aprueban.** Sin robustez porque nada llegó a ella.
+- No cubierto: dimensiones y césped híbrido como dato propio (solo dentro de la memoria del estadio); goles y hándicap en los 16 países extra (no hay cuotas); Betfair antes de 2024-25.
