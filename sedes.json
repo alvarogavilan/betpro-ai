@@ -10099,7 +10099,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -10108,7 +10108,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -11026,5 +11026,118 @@
   "lon": 126.7377,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "CB Smith Reserve|Australia|AUS": {
+  "nombre": "CB Smith Reserve",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.7044,
+  "lon": 144.9689,
+  "fuente": "wikipedia:CB Smith Reserve",
+  "smarkets_mal": true,
+  "discrepancia_km": 8385,
+  "cubierta": false
+ },
+ "My Racecourse|England|GB-ENG": {
+  "nombre": "My Racecourse",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 10771,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.0519,
+  "lon": -3.0036,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Estádio Municipal 25 de Abril|Portugal|PRT": {
+  "nombre": "Estádio Municipal 25 de Abril",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 7000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.2117,
+  "lon": -8.2778,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|FC Masr|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Military Academy Stadium|World|EGY": {
+  "nombre": "Military Academy Stadium",
+  "ciudad": "World",
+  "pais": "EGY",
+  "capacidad": 65000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.3976,
+  "lon": -73.9797,
+  "fuente": "wikipedia:United States Military Academy Preparatory School",
+  "cubierta": false
+ },
+ "equipo|Modern Sport FC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Seymour||": {
+  "nombre": "Seymour",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 3,
+  "v": 4,
+  "cubierta": false
+ },
+ "Kerang||": {
+  "nombre": "Kerang",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.7167,
+  "lon": 143.9167,
+  "fuente": "wikipedia:Kerang",
+  "cubierta": false
+ },
+ "Townsville||": {
+  "nombre": "Townsville",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -19.25,
+  "lon": 146.8167,
+  "fuente": "wikipedia:Townsville",
+  "cubierta": false
+ },
+ "Orange||": {
+  "nombre": "Orange",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -33.284,
+  "lon": 149.1002,
+  "fuente": "ciudad-equipo:Orange",
+  "cubierta": false
  }
 }
