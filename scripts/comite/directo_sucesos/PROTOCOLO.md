@@ -40,3 +40,6 @@ Los umbrales por percentil se fijan con ENTRENO. El CIEGO se abre una vez, con l
 - A. Añadido anunciado ≥ 8 min en la 2.ª parte → Más (línea siguiente al marcador).
 
 Si algo no se puede calcular con los datos se dice y no se sustituye. Cualquier idea nueva que salga al mirar ENTRENO se cuenta aparte y como nueva variante.
+
+## Añadido antes de tener los datos de la NFL
+- W. Viento ≥ 10 mph a la hora del saque (ERA5, estadio al aire libre) → T Menos al final del 1.er cuarto y al descanso, con precio real. (En la 2.ª mitad con línea de SBR ya se probó y no aprobó.)
