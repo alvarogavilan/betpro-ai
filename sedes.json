@@ -12097,5 +12097,98 @@
   "lon": -81.4028,
   "fuente": "smarkets",
   "cubierta": false
+ },
+ "The New Lawn|England|GB-ENG": {
+  "nombre": "The New Lawn",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 5147,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.699,
+  "lon": -2.2379,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "The Jakemans Stadium|England|GB-ENG": {
+  "nombre": "The Jakemans Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 6643,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.9768,
+  "lon": -0.0188,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Grosvenor Vale|England|GB-ENG": {
+  "nombre": "Grosvenor Vale",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 2387,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.7543,
+  "lon": -0.3252,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|Chinnor|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Logspeed CZ Arena|Plzen|CZE": {
+  "nombre": "Logspeed CZ Arena",
+  "ciudad": "Plzen",
+  "pais": "CZE",
+  "capacidad": 8236,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.7367,
+  "lon": 13.3775,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Belmont Park||": {
+  "nombre": "Belmont Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.715,
+  "lon": -73.7228,
+  "fuente": "wikipedia:Belmont Park",
+  "cubierta": false
+ },
+ "Oaklawn Park||": {
+  "nombre": "Oaklawn Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.485,
+  "lon": -93.0571,
+  "fuente": "wikipedia:Oaklawn Racing Casino Resort",
+  "cubierta": false
+ },
+ "Fair Grounds||": {
+  "nombre": "Fair Grounds",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 29.983,
+  "lon": -90.0813,
+  "fuente": "wikipedia:Fair Grounds Race Course",
+  "cubierta": false
  }
 }
