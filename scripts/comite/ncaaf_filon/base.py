@@ -29,9 +29,9 @@ for fn in sorted(glob.glob(DE + '/*.jsonl.gz')):
             p = dk[0]; r.update(dtot=p['overUnder'], dqo=dec(p.get('overOdds')), dqu=dec(p.get('underOdds')), dqh=dec((p.get('homeTeamOdds') or {}).get('spreadOdds')), dqa=dec((p.get('awayTeamOdds') or {}).get('spreadOdds')), dhl=p.get('spread'))
             op = (p.get('open') or {}).get('total') or {}; r['otot'] = num((op.get('american') if isinstance(op, dict) else None)) if op else np.nan
         w = T.get(x['id']) or {}; g = lambda k: np.nanmean([z for z in w.get(k) or [] if z is not None] or [np.nan])
-        r.update(v=g('WS10M') * 2.237, tc=g('T2M'), td=g('T2MDEW'), ll=g('PRECTOTCORR'), pr=g('PS')); om = w.get('om') or {}; r.update(raf=om.get('wind_gusts_10m'), vo=om.get('wind_speed_10m'))
+        r.update(v=g('WS10M') * 2.237, tc=g('T2M'), td=g('T2MDEW'), ll=g('PRECTOTCORR'), pr=g('PS')); om = w.get('om') or {}; r.update(raf=om.get('wind_gusts_10m'), vo=om.get('wind_speed_10m'), v=om.get('wind_speed_10m'), tc=om.get('temperature_2m'), td=om.get('dew_point_2m'), ll=om.get('precipitation'))
         z = W9.get(x['id'])
-        if z and z.get('f') == 'previsto': r['raf'], r['vo'] = z.get('r'), z.get('v')
+        if z and z.get('f') == 'previsto': r['raf'], r['vo'], r['v'], r['tc'] = z.get('r'), z.get('v'), z.get('v'), z.get('tc')
         v = V.get(x['sede'].get('id')) or {}; r.update(lat=v.get('lat'), lon=v.get('lon'), alt=v.get('alt'), tz=v.get('tz'), cub=v.get('cubierto'), aforo=v.get('aforo')); R.append(r)
 D = pd.DataFrame(R).drop_duplicates('gid').join(G, on='gid'); D['t'] = pd.to_datetime(D.t, utc=True); D['pts'] = D.ph + D.pa
 D['csv'] = D.tot.notna(); D['tot'] = D.tot.fillna(D.ctot); D['hl'] = D.hl.fillna(D.chl); D = D.sort_values(['t', 'gid']).reset_index(drop=True)

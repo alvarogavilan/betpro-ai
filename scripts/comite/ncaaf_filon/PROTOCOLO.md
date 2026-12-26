@@ -37,3 +37,6 @@ Ya probado antes y NO se repite: viento, lluvia, frío y calor solos; academias 
 - Lo que use la línea de apertura (solo 2023-26) no puede pasar las tres fases con muestra: no se prueba.
 - Desde 2021 hay línea y cuota reales de DraftKings/ESPN BET (cierre): se usan para medir el precio real de lo que llegue al ciego.
 - La temperatura y el punto de rocío del ciego son medidos, no previstos: a su favor; si algo aprueba por ahí hay que repetirlo con previsión.
+
+## Cambio en el tiempo (26/12, sin haber visto más que las ráfagas de 2015)
+La NASA se quedaba colgada. El tiempo sale solo de Open-Meteo (reanálisis hasta 2021, previsión guardada desde 2022, que es como se apostaría), una petición por partido y sin pasar su límite diario. Para las reglas 1, 2, 3 y 17: ENTRENO 2012-2015, ELEGIR 2016-2019, CIEGO 2022-2025 (2020-21 y 2026 solo si algo llega al ciego). Los umbrales no cambian.

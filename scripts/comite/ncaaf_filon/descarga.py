@@ -106,7 +106,7 @@ def sedes(fs, out):
 
 
 def tiempo(y, fe, fs, fl, out):
-    """NASA POWER por estadio y temporada (medido, 2006-2026) y ráfagas de Open-Meteo por partido (archivo 2015-21; previsión 2026)"""
+    """Tiempo de la hora del saque, Open-Meteo: archivo hasta 2021 y previsión guardada desde 2022"""
     import csv
     V = json.load(open(fs)); L = set()
     for r in csv.DictReader(gzip.open(fl, 'rt')):
@@ -117,20 +117,14 @@ def tiempo(y, fe, fs, fl, out):
     G = {}; W = {}
     for g in P: v = V[g['sede']['id']]; G.setdefault((round(v['lat'], 2), round(v['lon'], 2)), []).append(g)
     print(y, 'partidos', len(P), 'puntos', len(G), flush=True)
-    for (la, lo), gs in G.items():
-        f = sorted(g['fecha'][:10].replace('-', '') for g in gs); a = min(f); b = min((dt.datetime.strptime(max(f), '%Y%m%d') + dt.timedelta(days=1)).strftime('%Y%m%d'), dt.date.today().strftime('%Y%m%d'))
-        d = get(f'https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,T2M,T2MDEW,RH2M,PRECTOTCORR,PS&community=RE&latitude={la}&longitude={lo}&start={a}&end={b}&format=JSON&time-standard=UTC')
-        pa = ((d or {}).get('properties') or {}).get('parameter') or {}
-        for g in gs:
-            t = g['fecha'][:13].replace('-', '').replace('T', ''); h1 = (dt.datetime.strptime(t, '%Y%m%d%H') + dt.timedelta(hours=1)).strftime('%Y%m%d%H')
-            W[g['id']] = {k: [None if (pa.get(k) or {}).get(h) in (None, -999, -999.0) else pa[k][h] for h in (t, h1)] for k in pa}
+    # 26/12: la NASA se quedaba colgada; todo sale del archivo de Open-Meteo (reanálisis), una petición por partido
+    def uno(g):
+        v = V[g['sede']['id']]; d1 = g['fecha'][:10]; h = 'archive-api.open-meteo.com/v1/archive' if y <= 2021 else 'historical-forecast-api.open-meteo.com/v1/forecast'
+        d = (get(f"https://{h}?latitude={v['lat']}&longitude={v['lon']}&start_date={d1}&end_date={d1}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m,precipitation&wind_speed_unit=mph&timezone=UTC", 2, 20) or {}).get('hourly')
+        if d: i = int(g['fecha'][11:13]); W[g['id']] = {'om': {k: d[k][i] for k in d if k != 'time'}}
         time.sleep(.5)
-    if 2015 <= y <= 2021 or y >= 2026:
-        for g in P:
-            v = V[g['sede']['id']]; d1 = g['fecha'][:10]; h = 'archive-api.open-meteo.com/v1/archive' if y <= 2021 else 'historical-forecast-api.open-meteo.com/v1/forecast'
-            d = (get(f"https://{h}?latitude={v['lat']}&longitude={v['lon']}&start_date={d1}&end_date={d1}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m,precipitation&wind_speed_unit=mph&timezone=UTC") or {}).get('hourly')
-            if d: i = int(g['fecha'][11:13]); W.setdefault(g['id'], {})['om'] = {k: d[k][i] for k in d if k != 'time'}
-            time.sleep(.8)
+        if len(W) % 100 == 0: print(len(W), dt.datetime.now().strftime('%H:%M:%S'), flush=True)
+    with ThreadPoolExecutor(2) as ex: list(ex.map(uno, P))
     print(y, 'con tiempo', len(W), 'con ráfaga', sum('om' in w for w in W.values()), flush=True)
     json.dump(W, gzip.open(out, 'wt'))
 
