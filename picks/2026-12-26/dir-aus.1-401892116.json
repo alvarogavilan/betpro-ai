@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.17,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "aus.1",
   "evento": "401892116",
@@ -18,5 +18,8 @@
   "evento": "Western Sydney Wanderers vs Newcastle United Jets",
   "sinMercado": true
  },
- "papel": true
+ "papel": true,
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 4', 12', 42') · aviso en el min 26",
+ "liquidado": "2026-12-26T09:45:39.476Z"
 }
