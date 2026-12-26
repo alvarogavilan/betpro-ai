@@ -31,3 +31,4 @@ El apartado D (medido con lo que ya había) da un hallazgo no buscado: en la NHL
 - Regla fija: temporada regular y eliminatorias, el visitante jugó el día anterior y el local no → local en la línea de dinero (con prórroga), cuota de cierre real.
 - Confirma si en esos partidos (unos 300) el ROI es > 0 y el visitante cansado gana menos de lo que dice el precio; con esa muestra no se puede exigir z 2,4. Si confirma, queda como pista en papel con examen a futuro; nunca aprobado, porque ENTRENO (2007-13) no gana.
 - Se dará también, sin valor de prueba: con portero suplente visitante, y la cuota un 3 % peor.
+- Nota (antes de ver ningún resultado; la 1.ª pasada dio 0 casos): en ESPN la «moneyLine» de Bet365 y otras casas europeas en la NHL de 2022-24 es el 1X2 de 60 minutos (probabilidades que suman < 1). Se usa la primera casa de la lista cuyo ganador es de dos vías (suma entre 1 y 1,10): ESPN BET, DraftKings o Caesars.
