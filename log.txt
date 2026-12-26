@@ -1,0 +1,61 @@
+2026-12-26T12:30Z eng.1 Leeds United at Aston Villa 1434
+2026-12-26T15:00Z eng.1 Sunderland at Everton 1346
+2026-12-26T15:00Z eng.1 Brighton & Hove Albion at Fulham 1375
+2026-12-26T15:00Z eng.1 Brentford at Ipswich Town 1423
+2026-12-26T15:00Z eng.1 AFC Bournemouth at Tottenham Hotspur 1436
+2026-12-26T17:30Z eng.1 Liverpool at Hull City 1384
+2026-12-26T20:00Z eng.1 Manchester City at Newcastle United 1160
+2026-12-27T14:00Z eng.1 Chelsea at Coventry City 1231
+2026-12-27T16:30Z eng.1 Nottingham Forest at Manchester United 1339
+2026-12-27T19:00Z eng.1 Arsenal at Crystal Palace 1286
+2026-12-26T12:30Z eng.2 Burnley at Bolton Wanderers 921
+2026-12-26T12:30Z eng.2 Middlesbrough at Sheffield United 860
+2026-12-26T15:00Z eng.2 Birmingham City at Blackburn Rovers 1095
+2026-12-26T15:00Z eng.2 Millwall at Cardiff City 969
+2026-12-26T15:00Z eng.2 Southampton at Charlton Athletic 921
+2026-12-26T15:00Z eng.2 West Bromwich Albion at Lincoln City 561
+2026-12-26T15:00Z eng.2 Watford at Portsmouth 817
+2026-12-26T15:00Z eng.2 Derby County at Preston North End 919
+2026-12-26T15:00Z eng.2 Bristol City at Queens Park Rangers 959
+2026-12-26T15:00Z eng.2 Wrexham at Stoke City 1027
+2026-12-26T15:00Z eng.2 Norwich City at West Ham United 860
+2026-12-26T15:00Z eng.2 Swansea City at Wolverhampton Wanderers 856
+2026-12-27T15:30Z por.1 Estrela at Santa Clara 212
+2026-12-28T18:00Z por.1 Braga at Maritimo 260
+2026-12-28T18:45Z por.1 Arouca at Gil Vicente 225
+2026-12-28T20:45Z por.1 C.D. Nacional at FC Porto 285
+2026-12-26T16:15Z ita.2 Juve Stabia at US Avellino 183
+2026-12-27T11:30Z ita.2 Palermo at Modena 207
+2026-12-27T14:00Z ita.2 Vicenza at Arezzo 167
+2026-12-27T14:00Z ita.2 Empoli at Catanzaro 192
+2026-12-27T14:00Z ita.2 Ascoli at Cremonese 222
+2026-12-27T14:00Z ita.2 Padova at Mantova 205
+2026-12-27T14:00Z ita.2 Carrarese at Sudtirol 175
+2026-12-27T14:00Z ita.2 Benevento at Virtus Entella 170
+2026-12-27T16:15Z ita.2 Pisa at Cesena 257
+2026-12-27T18:30Z ita.2 Hellas Verona at Sampdoria 253
+2026-12-26T12:30Z bel.1 Royal Charleroi SC at Club Brugge 297
+2026-12-26T15:00Z bel.1 Cercle Brugge KSV at KV Kortrijk 230
+2026-12-26T17:15Z bel.1 KVC Westerlo at Oud-Heverlee Leuven 232
+2026-12-26T19:45Z bel.1 Waasland-Beveren at RAAL La Louvière 241
+2026-12-26T19:45Z bel.1 Union St.-Gilloise at Standard Liege 301
+2026-12-27T12:30Z bel.1 Sint-Truidense at Anderlecht 316
+2026-12-27T15:00Z bel.1 Lommel SK at Racing Genk 210
+2026-12-27T17:30Z bel.1 Antwerp at KAA Gent 294
+2026-12-27T18:15Z bel.1 Zulte-Waregem at KV Mechelen 239
+2026-12-26T15:00Z sco.1 Motherwell at Celtic 371
+2026-12-26T15:00Z sco.1 St Mirren at Dundee 221
+2026-12-26T15:00Z sco.1 Dundee United at Falkirk 240
+2026-12-26T15:00Z sco.1 Aberdeen at St Johnstone 215
+2026-12-26T17:45Z sco.1 Rangers at Kilmarnock 326
+2026-12-27T12:00Z sco.1 Hibernian at Heart of Midlothian 272
+2026-12-27T07:00Z aus.1 Auckland FC at Melbourne City FC 300
+2026-12-27T09:00Z aus.1 Central Coast Mariners FC at Adelaide United FC 224
+2026-12-28T08:00Z aus.1 Macarthur FC at Sydney FC 224
+partidos 54 con cuotas de jugadores 54 0.5 min
+acabados nuevos 1 de 1 total 13
+cuotas miradas 4271 nuevas 0 liquidadas ahora 0 total 39
+fueras de juego pendientes 2 cerradas 0
+goleador pendientes 1 cerradas 0
+tarjeta pendientes 34 cerradas 0
+tiros a puerta pendientes 2 cerradas 0
