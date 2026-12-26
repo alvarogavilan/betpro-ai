@@ -88,6 +88,7 @@ Ficheros `futbol/minmaxxxer_premier_league_2025_26_closing_odds.parquet` (380 pa
 
 ### 2.2 Cuotas de apertura y cierre 2025-26: `tenis/cuotas_atp_wta_2025_2026.parquet`
 - **Fuente**: HF `minmaxxxer/atp-wta-matches-with-odds`. **Licencia CC BY 4.0.**
+- **Aviso (26/12/2026)**: quien lo subió no dice de qué web salen las cuotas, y los identificadores de torneo y jugador recuerdan a los de Flashscore/OddsPortal. Sin aclararlo, no usarlo en estudios nuevos. Ningún aviso activo depende de él.
 - **Cobertura**: 11.455 partidos ATP y WTA de 2025-2026, con el esquema de Sackmann más `winner_open_prob, winner_close_prob, *_close_fair_odds, *_best_close_odds, bookmakers`.
 
 ### 2.3 Live Tennis API, índice de partidos: `tenis/livetennis_partidos_2023_2026.parquet`
