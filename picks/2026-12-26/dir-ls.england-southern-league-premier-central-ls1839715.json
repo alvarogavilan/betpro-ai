@@ -7,12 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.1,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "nula",
  "resolver": {
   "liga": "ls.england-southern-league-premier-central",
   "evento": "ls1839715",
   "dia": "2026-12-26",
   "minuto": 26
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 6', 10', 22') · aviso en el min 26 · el 3.er gol fue antes del aviso: no se podía apostar a esa cuota",
+ "liquidado": "2026-12-26T16:05:41.164Z"
 }

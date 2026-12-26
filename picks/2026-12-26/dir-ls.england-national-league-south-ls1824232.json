@@ -7,12 +7,15 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.33,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.england-national-league-south",
   "evento": "ls1824232",
   "dia": "2026-12-26",
   "minuto": 26
  },
- "papel": true
+ "papel": true,
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 6', 24', 29') · aviso en el min 26",
+ "liquidado": "2026-12-26T16:05:41.164Z"
 }
