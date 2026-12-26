@@ -10936,5 +10936,29 @@
   "lon": 31.0139,
   "fuente": "wikipedia:Greyville Racecourse",
   "cubierta": false
+ },
+ "equipo|Moghreb Athletic Tétouan|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.5784,
+  "lon": -5.3684,
+  "fuente": "ciudad-equipo:Tétouan",
+  "cubierta": false
+ },
+ "Saga||": {
+  "nombre": "Saga",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.2333,
+  "lon": 130.3,
+  "fuente": "ciudad-equipo:Saga",
+  "cubierta": false
  }
 }
