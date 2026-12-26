@@ -1,0 +1,17 @@
+1. cortes vecinos: SBR todo (cada partido con el modelo de entreno) | Kalshi
+  modelo 30% alto n 1526 ac 56.4% +7.5% z+3.14 | n  277 ac 61.7% +17.0% z+3.03
+  modelo 25% alto n 1320 ac 56.2% +7.2% z+2.80 | n  223 ac 62.3% +17.5% z+2.83
+  modelo 20% alto n 1093 ac 57.6% +9.9% z+3.49 | n  169 ac 62.7% +18.3% z+2.57
+  modelo 15% alto n  846 ac 58.6% +11.6% z+3.62 | n  118 ac 64.4% +20.7% z+2.46
+  modelo 10% alto n  563 ac 60.2% +14.4% z+3.72 | n   81 ac 66.7% +24.6% z+2.46
+  trío 20% que más pita (+1.29) n 1989 ac 56.4% +7.6% z+3.63 | n  265 ac 61.9% +16.7% z+2.93
+  trío 15% que más pita (+1.50) n 1578 ac 57.0% +8.6% z+3.65 | n  232 ac 63.4% +19.4% z+3.22
+  trío 10% que más pita (+1.77) n 1139 ac 57.4% +9.5% z+3.41 | n  172 ac 62.8% +18.6% z+2.64
+  trío 5% que más pita (+2.18) n  642 ac 58.2% +10.9% z+2.95 | n  106 ac 59.4% +12.7% z+1.38
+2. por separado: trío alto solo n 3210 ac 53.9% +2.8% z+1.68 | n  779 ac 54.7% +2.9% z+0.85
+   modelo 20% alto sin trío alto n 6222 ac 53.3% +1.7% z+1.42 | n  487 ac 51.1% -3.9% z-0.91
+   Más a ciegas Kalshi n 4068 ac 50.2% -5.6% z-3.75
+3. precio 3 % peor n  169 ac 62.7% +14.9% z+2.15 | espera 2/4/9 min más ['n  169 ac 63.9% +20.0% z+2.85', 'n  167 ac 60.5% +13.4% z+1.87', 'n  162 ac 59.3% +11.8% z+1.61'] | línea 3 puntos más segura n   77 ac 71.4% +12.6% z+1.54 | horquilla ≤2 / ≤10 n  101 ac 63.4% +22.2% z+2.35 n  200 ac 60.5% +12.4% z+1.91
+4. z por días 2.67 días 81 verdes 63% sin los 3 mejores días n  153 ac 59.5% +12.5% z+1.65 por mes {'2025-11': '+10%(7)', '2025-12': '-100%(1)', '2026-01': '+5%(25)', '2026-02': '+29%(49)', '2026-03': '+8%(19)', '2026-11': '+5%(45)', '2026-12': '+52%(23)'} precio medio 0.51
+   SBR por temporada {2010: '+16%(47)', 2011: '+2%(43)', 2012: '+91%(4)', 2013: '+10%(85)', 2014: '+30%(44)', 2015: '-2%(69)', 2016: '+15%(120)', 2017: '+14%(93)', 2018: '+12%(186)', 2019: '+12%(211)', 2020: '-3%(191)'} línea 1 punto peor n 1093 ac 54.1% +3.3% z+1.14
+5. azar, 2.000 repartos por mes: barajando los tríos media +1.7%, igualan 1.4% · eligiendo partidos al azar media -5.0%, igualan 0.00%
