@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 23)",
  "cuota": 1.85,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.wales-cymru-premier",
   "evento": "ls1813212",
@@ -18,5 +18,8 @@
   "evento": "Llandudno Town vs Colwyn Bay",
   "sinMercado": true
  },
- "papel": true
+ "papel": true,
+ "marcador": "0-2 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 9', 16') · aviso en el min 23",
+ "liquidado": "2026-12-26T15:32:38.486Z"
 }
