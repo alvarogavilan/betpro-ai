@@ -1,0 +1,18 @@
+{
+ "id": "dir-ls.england-southern-league-premier-central-ls1839715",
+ "tipo": "directo",
+ "enviado": "2026-12-26T15:26:57.748Z",
+ "inicio": "2026-12-26T15:26:57.748Z",
+ "partido": "Bury Town – Peterborough Sports",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.1,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-southern-league-premier-central",
+  "evento": "ls1839715",
+  "dia": "2026-12-26",
+  "minuto": 26
+ },
+ "papel": true
+}
