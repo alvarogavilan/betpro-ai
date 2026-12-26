@@ -1,0 +1,22 @@
+{
+ "id": "dir-ls.wales-cymru-premier-ls1813212",
+ "tipo": "directo",
+ "enviado": "2026-12-26T14:53:55.225Z",
+ "inicio": "2026-12-26T14:53:55.225Z",
+ "partido": "Llandudno FC – Colwyn Bay",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 23)",
+ "cuota": 1.85,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.wales-cymru-premier",
+  "evento": "ls1813212",
+  "dia": "2026-12-26",
+  "minuto": 23
+ },
+ "smarkets": {
+  "evento": "Llandudno Town vs Colwyn Bay",
+  "sinMercado": true
+ },
+ "papel": true
+}
