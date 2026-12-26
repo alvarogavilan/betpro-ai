@@ -1,0 +1,32 @@
+partidos 1878 Kalshi 2668 casados 1446 con total 1324 cuadran 1.0 malos 0
+cortes 2026-09-05T23:30Z 2026-10-18T02:00Z
+puntos por yarda/jugada/zona roja tras el cuarto 1 [ 0.081 -0.012  0.415] -4.55 1031
+puntos por yarda/jugada/zona roja tras el cuarto 2 [ 0.085 -0.141  0.53 ] -1.09 979
+puntos por yarda/jugada/zona roja tras el cuarto 3 [ 0.084 -0.199  0.437] 4.5 1030
+   diag yardas 1 → Más                                n   583  sesgo del Más -0.6 pts · efecto por 1 desv. -3.03 pts (z -1.49)
+   diag yardas 2 → Más                                n   550  sesgo del Más +2.2 pts · efecto por 1 desv. -0.13 pts (z -0.06)
+   diag ritmo 2 → Más                                 n   550  sesgo del Más +2.2 pts · efecto por 1 desv. +4.99 pts (z +2.40)
+   diag yardas 3 → Más                                n   504  sesgo del Más +5.9 pts · efecto por 1 desv. -1.32 pts (z -0.62)
+cambios de mariscal detectados 131
+K patada corta o extra fallada en la 1.ª parte → T Menos         +2.5% n49   z+0.21 |   +8.1% n54   z+0.63 | ciego n54
+Q mariscal cambiado → T Menos                                   +11.1% n24   z+0.39 |  +13.0% n36   z+0.81 | ciego n63
+Q mariscal cambiado → ganador en contra                         +11.7% n57   z+0.77 |  -53.4% n17   z-3.34 | ciego n38
+Q mariscal cambiado → hándicap a favor                           -7.5% n10   z-0.17 |   -4.1% n23   z-0.19 | ciego n46
+Q mariscal cambiado → hándicap en contra                         +8.4% n24   z+0.43 |  -32.0% n28   z-1.76 | ciego n56
+ritmo: alto 10 % tras el cuarto 2 → T Más                        +5.1% n22   z+0.26 |  +17.4% n25   z+0.95 | ciego n29
+ritmo: alto 20 % tras el cuarto 2 → T Más                        +6.3% n39   z+0.40 |   +9.6% n50   z+0.71 | ciego n50
+ritmo: bajo 10 % tras el cuarto 2 → T Menos                      +1.1% n29   z+0.07 |  +24.4% n28   z+1.47 | ciego n34
+ritmo: bajo 20 % tras el cuarto 2 → T Menos                      +4.0% n62   z+0.34 |   +6.1% n64   z+0.51 | ciego n87
+yardas: alto 10 % tras el cuarto 1 → T Más                      -43.0% n28   z-2.66 |  -16.9% n30   z-0.96 | ciego n20
+yardas: alto 10 % tras el cuarto 2 → T Más                       -8.4% n21   z-0.34 |  +56.9% n21   z+3.32 | ciego n26
+yardas: alto 10 % tras el cuarto 3 → T Más                       +3.7% n13   z+0.12 |   -1.3% n21   z-0.06 | ciego n21
+yardas: alto 20 % tras el cuarto 1 → T Más                      -24.9% n56   z-1.91 |   -7.7% n58   z-0.60 | ciego n51
+yardas: alto 20 % tras el cuarto 2 → T Más                       +9.3% n45   z+0.58 |  +14.2% n50   z+1.06 | ciego n52
+yardas: alto 20 % tras el cuarto 3 → T Más                      -14.6% n29   z-0.78 |  +11.6% n57   z+0.90 | ciego n59
+yardas: bajo 10 % tras el cuarto 1 → T Menos                     -0.9% n27   z-0.04 |  -68.9% n23   z-4.75 | ciego n24
+yardas: bajo 10 % tras el cuarto 2 → T Menos                    -47.7% n18   z-2.33 |  -18.3% n31   z-1.03 | ciego n26
+yardas: bajo 10 % tras el cuarto 3 → T Menos                    -14.4% n15   z-0.34 |   -8.7% n29   z-0.45 | ciego n32
+yardas: bajo 20 % tras el cuarto 1 → T Menos                     +5.8% n44   z+0.32 |  -31.8% n69   z-2.90 | ciego n59
+yardas: bajo 20 % tras el cuarto 2 → T Menos                    -33.1% n33   z-1.64 |  -15.4% n69   z-1.29 | ciego n50
+yardas: bajo 20 % tras el cuarto 3 → T Menos                     +2.3% n36   z+0.09 |  -29.0% n64   z-2.39 | ciego n64
+variantes 21 · con muestra 5 · pasan ENTRENO+ELEGIR 0

@@ -40,3 +40,15 @@ Los umbrales por percentil se fijan con ENTRENO. El CIEGO se abre una vez, con l
 - A. Añadido anunciado ≥ 8 min en la 2.ª parte → Más (línea siguiente al marcador).
 
 Si algo no se puede calcular con los datos se dice y no se sustituye. Cualquier idea nueva que salga al mirar ENTRENO se cuenta aparte y como nueva variante.
+
+## Añadido antes de tener los datos de la NFL
+- W. Viento ≥ 10 mph a la hora del saque (ERA5, estadio al aire libre) → T Menos al final del 1.er cuarto y al descanso, con precio real. (En la 2.ª mitad con línea de SBR ya se probó y no aprobó.)
+
+## Resultado (26/12/2026): 0 de 146 variantes pasan ENTRENO+ELEGIR. El CIEGO no se ha abierto en ninguna.
+92 variantes tienen muestra (fútbol 27 de 34, NHL 17 de 26, NFL 6 de 23, NCAAF 5 de 21, MLB 37 de 42; ver `salida/`; el recuento de fútbol puede variar en una por el arreglo del portero).
+Correcciones hechas tras ver ENTRENO+ELEGIR y sin abrir el CIEGO:
+- Una apuesta por partido y variante (el código contaba dos si bajaban los dos abridores). Antes de corregirlo, «V −1,0 mph tras 2 entradas → T Más» pasaba
+  (+7,8 % z 1,04 y +9,8 % z 1,13); corregido queda en +6,2 % (n 151, z 0,79) y +8,7 % (n 115, z 0,97): no pasa.
+- El mariscal de NCAAF no se detectaba con el formato de texto de 2026, y el portero sustituido de fútbol tampoco (ESPN no da la posición del suplente).
+- MLB: el modelo de contacto se rehízo antes de ver ningún resultado de MLB.
+Pista congelada para 2027: recta del abridor ≥ 1,0 mph por debajo de su media de las 3-10 salidas anteriores de la temporada, tras 2 entradas → Más del total.

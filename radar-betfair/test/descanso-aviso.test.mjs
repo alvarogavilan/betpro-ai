@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { preparar, texto, avisar, ESCALERA, EST } from '../src/descanso-aviso.mjs';
+import { resultado, textoResultado, textoDia } from '../src/liquidador.mjs';
+import { leer, precioConfirmado } from '../src/registro.mjs';
+import { especialistaDe } from '../src/vigilante.mjs';
+
+const T = new Date('2027-01-10T21:00:00Z');
+const P = (x = {}) => ({ id: '9', t: T / 1000, inicio: '2027-01-10T20:05Z', nombre: 'A at B', ph: 35, pa: 33, total: 143.5, local: { nom: 'Iona' }, visitante: { nom: 'Texas A&M' }, ...x });
+const J = (h, a) => ({ header: { competitions: [{ status: { type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } });
+test('descanso: la línea del «Más» nunca queda por debajo de la del mercado y las mínimas dejan ganancia', () => {
+  assert.equal(preparar(P()).base, 143.5); assert.equal(preparar(P({ total: 143 })).base, 143.5); assert.equal(preparar(P({ total: 143.7 })).base, 144.5); assert.equal(preparar(P({ total: null })), null);
+  assert.deepEqual(preparar(P()).pel.map((e) => e.linea), [139.5, 141.5, 143.5]); for (const e of ESCALERA) assert.ok(e.cuotaMin * e.acierto / 100 > 1.02);
+});
+test('descanso: texto claro y escapado', () => {
+  const t = texto(preparar(P()), 50, 3);
+  for (const x of ['MÁS de 139,5', '1,49', '22:10', 'Texas A&amp;M', 'van 68 puntos', 'nº 3', '3ª <b>Más de 143,5</b> a <b>1,86</b>', 'Solo una']) assert.ok(t.includes(x), x + '\n' + t);
+  assert.ok(!/undefined|NaN|null/.test(t)); assert.ok(t.length < 4096);
+});
+test('descanso: en pausa solo papel; con permiso avisa una vez y se liquida como «Más»', async () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'desc-')), l1 = path.join(d, 'l1'), l2 = path.join(d, 'l2'); fs.mkdirSync(l1); fs.mkdirSync(l2); fs.writeFileSync(path.join(d, 'picks_descanso.jsonl'), JSON.stringify(P()) + '\n');
+  let env = 0; const o = { ahora: T, enviar: async () => { env++; return true; }, id: () => 5, sinc: () => {}, log: () => {} };
+  assert.equal(await avisar(d, l1, { ...o, pausa: 'x' }), 0); assert.equal(env, 0); assert.equal(leer(l1, 3000)[0].papel, true);
+  assert.equal(await avisar(d, l2, { ...o, pausa: null }), 1); assert.equal(await avisar(d, l2, { ...o, pausa: null }), 0); assert.equal(env, 1);
+  assert.equal(await avisar(d, l2, { ...o, ahora: new Date(+T + 600e3), pausa: null }), 0);
+  const r = leer(l2, 3000)[0]; assert.equal(especialistaDe(r), EST); assert.ok(r.importe > 0); assert.equal(precioConfirmado(r), true);
+  const f = (j) => async () => ({ ok: true, json: async () => j }), x = await resultado(r, f(J(72, 70)));
+  assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((e) => e.estado), ['ganada', 'perdida']); assert.equal((await resultado(r, f(J(60, 70)))).estado, 'perdida');
+  assert.match(textoResultado({ ...r, ...x }), /GANADA/); assert.match(textoDia('2027-01-10', [{ ...r, ...x }], [{ ...r, ...x }], [{ ...r, ...x }]), /Descanso NCAAB desde el inicio:<\/b> 1 de 1/);
+});

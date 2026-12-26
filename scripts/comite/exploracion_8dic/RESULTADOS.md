@@ -1350,3 +1350,5 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 - **Sesgo del día en Francia:** señal real (z 3,9 a ciegas) que el 17,7 % del PMU se come; modelo conjunto +3,6 % a ciegas (n 1.082, z 0,40).
 - **Galgos en contra por cajón:** +4,5 % a ciegas (n 1.313, z 3,11), concentrado en 18 celdas (sin las 5 mejores, −2,1 %); la mitad ya estaba en papel. No jugable en Bet365.
 - Fuga anulada: en Betfair Australia, precio medio, mínimo y volumen «previos» incluyen lo casado tras la hora programada.
+- **APROBADO, en pausa hasta el permiso del usuario: descanso del universitario, trío que pita mucho + ritmo alto → Más** (`basket_vivo`, anexo y réplica): +15,2 / +10,7 / +7,4 % con líneas de casas (n 1.093) y +18,3 % a precio real de Kalshi 2025-26 (n 169, z 2,57); réplica con otro modelo +11,9 % a ciegas y +13,1 %. Contra: su gemela al Menos falla y con un punto peor de línea queda en +3,5 %.
+- `directo_sucesos` (146, 0): fútbol, NHL, NFL, NCAAF y MLB en directo a precio real. A vigilar: abridor de MLB que pierde velocidad y ritmo de la NCAAF al descanso.

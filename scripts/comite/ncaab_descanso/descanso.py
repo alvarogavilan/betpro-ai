@@ -42,7 +42,19 @@ def prevision(r):
     return round(p, 2), ('menos' if p <= M['lo'] else 'mas' if p >= M['hi'] else None)
 
 
-def vuelta(eventos, resumen, lineas, mercados, anexar, leer):
+ALTO, CORTE = 1.789619244971559, 1.537523968442799   # A2 (basket_vivo, 26/12): trío en el 10 % que más pita y modelo en el 20 % alto
+
+
+def justa(k):
+    """total que Kalshi ve al 50 %: [linea, sí_ask, no_ask] → línea"""
+    x = sorted((L, (y + 1 - n) / 2) for L, y, n in k if L and y and n and 0 < y < 1 and 0 < n < 1 and y + n < 1.13)
+    for (a, p), (b, q) in zip(x, x[1:]):
+        if p >= .5 > q:
+            return a + (p - .5) / (p - q) * (b - a)
+    return None
+
+
+def vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio=None, avisar=None):
     """graba los partidos en el descanso; devuelve cuántos partidos conviene seguir de cerca"""
     ya = {}
     for x in leer('descanso.jsonl'):
@@ -68,16 +80,23 @@ def vuelta(eventos, resumen, lineas, mercados, anexar, leer):
         L = lineas(e['id'], r['pc']); pre, vivo = L.get('pre') or {}, L.get('vivo') or {}
         ph, pa = [(r['eq'].get(q) or {}).get('pts') for q in ('home', 'away')]
         f = dict(id=e['id'], t=round(time.time()), foto=len(v) + 1, nombre=e.get('name'), neutral=r['neutral'], ph=ph, pa=pa, pre=pre, vivo=vivo, box=r['box'], refs=[o['n'] for o in r['ofic'] if o.get('n')])
-        if vivo.get('total') and None not in (ph, pa):
-            x = rasgos(r['box'], ph, pa, pre.get('total'), pre.get('sp'), vivo['total'] - ph - pa)
-            if x:
-                f['p'], f['lado'] = prevision(x)
         if len(v) == 0:
             try:
                 f['kalshi'] = [[m.get('linea'), m.get('yes_ask'), m.get('no_ask')] for m in mercados(r) if m.get('f') == 'kalshi' and .25 < (m.get('no_ask') or 0) < .78]
             except Exception as ex:
-                f['kalshi'] = str(ex)[:100]
+                f['kalshi'] = []; f['error'] = str(ex)[:100]
+        f['total'] = vivo.get('total') or justa(f.get('kalshi') or [])
+        if f['total'] and None not in (ph, pa):
+            x = rasgos(r['box'], ph, pa, pre.get('total'), pre.get('sp'), f['total'] - ph - pa)
+            if x:
+                f['p'], f['lado'] = prevision(x)
+        f['trio'] = trio(r, pre) if trio else None
+        f['cumple'] = (f['trio'] or -9) >= ALTO and f.get('p', -9) >= CORTE
         anexar('descanso.jsonl', [f]); n += 1
+        if f['cumple'] and len(v) == 0:
+            anexar('picks_descanso.jsonl', [dict(id=f['id'], t=f['t'], nombre=f['nombre'], inicio=r['fecha'], ph=int(ph), pa=int(pa), total=round(f['total'], 1), trio=round(f['trio'], 2), p=f['p'], pre=pre, vivo=vivo, kalshi=f.get('kalshi'), local=r['eq'].get('home'), visitante=r['eq'].get('away'))])
+            if avisar:
+                avisar()
     if n:
         print('descansos grabados', n)
     return cerca

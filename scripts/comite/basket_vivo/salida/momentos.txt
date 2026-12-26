@@ -1,0 +1,31 @@
+   V1 modelo min 8 → Menos (10%)                              ENT n   55  -12.4% z-0.97 | ELE n   73   +0.8% z+0.07
+   V1 modelo min 8 → Más (10%)                                ENT n   57   -8.8% z-0.73 | ELE n   45  +33.4% z+2.59
+   V1 modelo min 12 → Menos (10%)                             ENT n   80  -15.6% z-1.51 | ELE n   77   +1.6% z+0.15
+   V1 modelo min 12 → Más (10%)                               ENT n   71  -13.7% z-1.22 | ELE n  187   +5.3% z+0.78
+   V1 modelo min 16 → Menos (10%)                             ENT n   77   +0.6% z+0.06 | ELE n   41   +6.6% z+0.44
+   V1 modelo min 16 → Más (10%)                               ENT n   62  -11.6% z-0.98 | ELE n  107  +16.5% z+1.86
+   V1 modelo min 24 → Menos (10%)                             ENT n   65  +18.1% z+1.63 | ELE n   58   +1.1% z+0.08
+   V1 modelo min 24 → Más (10%)                               ENT n   57  -11.2% z-0.89 | ELE n  198   -0.1% z-0.02
+   V1 modelo min 28 → Menos (10%)                             ENT n   59  +33.9% z+2.96 | ELE n   36  -18.4% z-1.18
+   V1 modelo min 28 → Más (10%)                               ENT n   51   +0.1% z+0.01 | ELE n  158   +7.4% z+1.01
+   V1 modelo min 32 → Menos (10%)                             ENT n   30  -18.2% z-1.10 | ELE n   26  -15.4% z-0.83
+   V1 modelo min 32 → Más (10%)                               ENT n   32  -14.9% z-0.91 | ELE n  240   +0.1% z+0.01
+   V2 1.ª parte min 8: ritmo alto y mala puntería → Más       ENT n    0   +nan% z+0.00 | ELE n    1   +nan% z+0.00
+   V2 1.ª parte min 8: ritmo bajo y buena puntería → Menos    ENT n    0   +nan% z+0.00 | ELE n    0   +nan% z+0.00
+   V2 1.ª parte min 10: ritmo alto y mala puntería → Más      ENT n    0   +nan% z+0.00 | ELE n    1   +nan% z+0.00
+   V2 1.ª parte min 10: ritmo bajo y buena puntería → Menos   ENT n    0   +nan% z+0.00 | ELE n    1   +nan% z+0.00
+   V3 a 4 min, diferencia 4-10 → Más                          ENT n  108  -19.9% z-2.19 | ELE n  282   -5.9% z-1.02
+   V3 a 3 min, diferencia 4-10 → Más                          ENT n   70   +5.7% z+0.47 | ELE n  212   -8.6% z-1.30
+   V3 a 2 min, diferencia 4-10 → Más                          ENT n   40   +6.9% z+0.45 | ELE n  187   -1.6% z-0.23
+   V3 a 1 min, diferencia 4-10 → Más                          ENT n    9   +nan% z+0.00 | ELE n   45  +17.4% z+1.12
+   V4 a 2 min, diferencia 0-3 → Más                           ENT n   23  -40.1% z-2.27 | ELE n  144  -14.0% z-1.76
+   V4 a 1 min, diferencia 0-3 → Más                           ENT n   10   +nan% z+0.00 | ELE n   42   +0.5% z+0.03
+   V5 a 8 min, diferencia ≥18 → Menos                         ENT n   66  -25.5% z-2.19 | ELE n  145   -0.1% z-0.01
+   V5 a 4 min, diferencia ≥18 → Menos                         ENT n   14   +nan% z+0.00 | ELE n   61   -4.5% z-0.38
+   V6 min 10: un equipo con ≥7 faltas → Más                   ENT n   53   +8.1% z+0.63 | ELE n   52  +31.7% z+2.68
+   V6 min 10: los dos con ≤2 faltas → Menos                   ENT n   86   -6.6% z-0.66 | ELE n  253   -6.4% z-1.08
+   V6 min 30: un equipo con ≥7 faltas → Más                   ENT n  102  -10.3% z-1.09 | ELE n  219   +4.9% z+0.76
+   V6 min 30: los dos con ≤2 faltas → Menos                   ENT n   13   +nan% z+0.00 | ELE n   29  +23.8% z+1.35
+   V7 favorito ≥8 que no gana por triples del rival → favorito ENT n   33   +0.4% z+0.02 | ELE n   32   -9.5% z-0.54
+   V8 modelo hándicap al descanso (20% más claro)             ENT n  133   -5.3% z-0.65 | ELE n  260   -5.3% z-0.91
+Variantes 30, pasan 0 (azar sin coste ~0.8)
