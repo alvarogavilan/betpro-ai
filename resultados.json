@@ -2624,5 +2624,77 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-26T20:11:55.893Z"
+ },
+ "E0|2026-12-26|Newcastle|Man City": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "17'",
+    "v"
+   ],
+   [
+    "41'",
+    "l"
+   ],
+   [
+    "44'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878732",
+  "nombres_espn": [
+   "Newcastle United",
+   "Manchester City"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-26T23:45:18.880Z"
+ },
+ "SC0|2026-12-26|Kilmarnock|Rangers": {
+  "estado": "final",
+  "marcador": [
+   1,
+   4
+  ],
+  "goles": [
+   [
+    "6'",
+    "v"
+   ],
+   [
+    "32'",
+    "v"
+   ],
+   [
+    "56'",
+    "v"
+   ],
+   [
+    "70'",
+    "v"
+   ],
+   [
+    "75'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "32'"
+  },
+  "espn": "401878298",
+  "nombres_espn": [
+   "Kilmarnock",
+   "Rangers"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-26T23:45:18.880Z"
  }
 }
