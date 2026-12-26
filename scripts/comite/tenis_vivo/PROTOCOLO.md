@@ -66,3 +66,8 @@ Mismas exigencias (z > 1 en las dos primeras fases; CIEGO una vez, z ≥ 2,4, n 
   E3 favorito que cae a 0,20-0,40 antes del min 45 → favorito y → no favorito.
 - **H juegos** tras el 1.er set: H1 modelo de juegos que faltan (entrenado con 2025: previo, marcador del set, sexo) con ventaja ≥ 0 / 0,03 / 0,06 → más y → menos; H2 set 7-6 → más / menos; set 6-0 o 6-1 → más / menos; H3 torneo con más / menos juegos de lo esperado (tercio extremo) → más / menos; H4 al 1-1 → más / menos. Línea más cercana a 0,50.
 - **I 2.º set** tras el 1.er set: el favorito que perdió el 1.º → él / el rival (todos, hombres, mujeres); perdió en el desempate → él; perdió 0-6 a 2-6 → él; quinto que más remonta → él; ganador del 1.er set → él / rival.
+
+### Corrección de cobertura (26/12, tras ver solo recuentos en H y ENTRENO/ELEGIR en E; el CIEGO sigue cerrado)
+- Velas: un tramo largo con el mismo precio (se guardan solo la primera y la última vela) se daba por «hueco»; ahora vale si las dos coinciden.
+- Dobles: casi ningún partido tenía libro estrecho antes de empezar (100 de 5.000). «Previo» pasa a ser el último punto medio con diferencial ≤ 0,10 entre −15 y +5 min.
+- H juegos: Kalshi casi no tenía libro estrecho antes de julio (9 apuestas en ENTRENO). Sus fases pasan a ser 50/25/25 % por fecha, como los dobles. No se había visto ningún resultado de H.

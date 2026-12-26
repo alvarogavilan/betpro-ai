@@ -26,12 +26,14 @@ def lee(f):
 def libro(v, t):
     """primera vela cerrada en t o después (minutos desde el inicio), a ≤ 10 min: (demanda, oferta) con diferencial ≤ 6 c"""
     i = v[:, 0].searchsorted(t - 1e-6)
-    if i >= len(v) or v[i, 0] - t > 10: return None
+    if i >= len(v) or v[i, 0] - t > 10 and not (i and (v[i, 1:] == v[i - 1, 1:]).all()): return None
     b, a = v[i, 1], v[i, 2]; return (b, a) if 0 < b < a < 1 and a - b <= .0601 else None
 def medio(v, t, atras=30):
     i = v[:, 0].searchsorted(t, 'right') - 1
     if i < 0 or t - v[i, 0] > atras: return None
     b, a = v[i, 1], v[i, 2]; return (a + b) / 2 if a - b <= .1 and a > 0 else None
+def previo(v):
+    w = v[(v[:, 0] <= 5) & (v[:, 2] - v[:, 1] <= .1001) & (v[:, 1] > 0)]; return float(w[-1, 1] + w[-1, 2]) / 2 if len(w) else None
 DET = defaultdict(list)
 def pon(B, fam, var, ini, clave, tor, p, y):
     p = min(p * (1 + PEOR), .99)
@@ -44,7 +46,7 @@ if Dd:
     f0 = motor.fase; q1, q2 = Dd[len(Dd) // 2][1], Dd[3 * len(Dd) // 4][1]; motor.fase = lambda t: 'E' if t < q1 else 'L' if t < q2 else 'C'
     P('Dobles', len(Dd), Counter(m['serie'] for m, _, _ in Dd), 'cortes', pd.Timestamp(q1, unit='s'), pd.Timestamp(q2, unit='s')); B = Libro(); CO = (.1, .35, .5, .65, .8, .95)
     for m, ini, v in Dd:
-        p0 = medio(v, -1, 60)
+        p0 = previo(v)
         if p0 is None or max(p0, 1 - p0) < .6: continue
         f = 0 if p0 >= .5 else 1; y = float(m['result'] == 'yes'); ci = 'ITF hombres' if m['serie'] == 'KXITFDOUBLES' else 'ITF mujeres' if m['serie'] == 'KXITFWDOUBLES' else 'ATP, WTA y Challenger'
         def par(t, fam, var):
@@ -80,6 +82,8 @@ B = Libro(); chk = Counter(); LT = defaultdict(list)
 sexo = lambda s: 'F' if 'WTA' in s or 'ITFW' in s else 'M'
 # ================= H juegos
 for m, ini, v in lee(f'{TV}/tv__kalshi_totales.jsonl.gz') or []: LT[(sexo(m['serie']), m['event_ticker'].split('-')[1])].append((m, ini, v))
+BI, B = B, Libro(); f0 = motor.fase; hi = sorted(COD[k]['ini'] for k in LT if k in COD) or [0]; h1, h2 = hi[len(hi) // 2], hi[3 * len(hi) // 4]; motor.fase = lambda t: 'E' if t < h1 else 'L' if t < h2 else 'C'
+QJ = [float(np.quantile([COD[k]['mj'][0] for k in LT if k in COD and COD[k]['ini'] < h1 and COD[k]['mj'][1] >= 5] or [0], q)) for q in (1 / 3, 2 / 3)]
 for k, ms in LT.items():
     o = COD.get(k)
     if o is None or o['niv'] == 'gs_m' or not o['sets']: chk['H sin cruce'] += 1; continue
@@ -101,6 +105,7 @@ for k, ms in LT.items():
         c = linea(o['t2'][0] + aj)
         if c:
             _, m, (b, a) = c; y = float(m['result'] == 'yes'); pon(B, 'H4 juegos al 1-1', '→ más', o['ini'], o['id'], o['torneo'], a, y); pon(B, 'H4 juegos al 1-1', '→ menos', o['ini'], o['id'], o['torneo'], 1 - b, 1 - y)
+P('Juegos: cortes', pd.Timestamp(h1, unit='s'), pd.Timestamp(h2, unit='s')); B.examen(P, nmin=(60, 40, 100), ver_ciego=CIEGO); motor.fase = f0; B = BI
 # ================= I segundo set
 vistos = set()
 def sets2():
