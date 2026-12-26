@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 21:10 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 22:04 UTC.
 
 ## Balance
 
@@ -17,9 +17,12 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 | directo_lab | Newcastle United – Manchester City | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Standard Liege – Union St.-Gilloise | Menos de 1,5 goles del partido (iba 0-1, min 84) | 1,46 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | RAAL La Louvière – Waasland-Beveren | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | COD Meknes – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Standard Liege – Union St.-Gilloise | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | RAAL La Louvière – Waasland-Beveren | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Standard Liege – Union St.-Gilloise | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-26 | directo_lab | RAAL La Louvière – Waasland-Beveren | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | MAT Tetouan – FAR Rabat | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Hull City – Liverpool | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-26 | directo_lab | Zakho – Duhok | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
@@ -185,7 +188,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-26 | directo_lab | Buriram United – Bangkok United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Bali United – Persebaya Surabaya | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 4-0 | 0,00 € |
 | 2026-12-26 | directo | Western Sydney Wanderers FC – Newcastle Jets | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,17 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
-| 2026-12-25 | cubierto | Newcastle – Man City | Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10) | 3,90 | 100 € | ⏳  |  |
+| 2026-12-25 | cubierto | Newcastle – Man City | Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10) | 3,90 | 100 € | ❌ 1-2 | −1,20 € |
 | 2026-12-25 | cubierto | Man United – Nott'm Forest | Nott'm Forest: a favor en Bet365 (≥ 3,60) y en contra en Betfair (≤ 3,75) | 3,60 | 100 € | ⏳  |  |
 | 2026-12-25 | directo_lab | Shabab Al-Ahli Dubai FC – Al-Wahda | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-25 | directo_lab | Port City – All Blacks | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |

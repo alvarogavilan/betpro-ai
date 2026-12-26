@@ -7,7 +7,7 @@
  "seleccion": "Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10)",
  "cuota": 3.9,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "div": "E0",
   "local": "Newcastle",
@@ -20,5 +20,10 @@
  },
  "num": 1,
  "msg": 429,
- "papel": true
+ "papel": true,
+ "neto": -1.2,
+ "premio": false,
+ "marcador": "1-2",
+ "detalle": "no llegó a ir 2 goles arriba",
+ "liquidado": "2026-12-26T22:04:58.099Z"
 }
