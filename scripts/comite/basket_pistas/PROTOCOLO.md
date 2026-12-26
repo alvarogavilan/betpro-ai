@@ -58,3 +58,8 @@ El suelo sobre hielo NO resta puntos (NBA +0,77 sobre la línea con hockey la v�
 **M. Memoria del hándicap y del mes** (NBA y WNBA; escrito antes de calcular): (margen + hándicap) de días anteriores por local en su pista, visitante fuera y equipo en ese mes del año → 10 % alto a favor, 10 % bajo en contra; total: equipos en ese mes (suma de los dos) → Menos/Más. Vida media 730 días, K 20. 8 variantes por liga.
 
 ## Resultado M y N (26/12/2026): no. Hándicap y mes: 16 variantes, 0 al ciego. Nieve y frío: 40 variantes, 0 al ciego (NBA con ≥ 10 cm, local al hándicap +5,6 % y +15,8 %, z 0,77 y 1,36: no pasa). En el universitario nieva y se anota MÁS que la línea en entreno y MENOS en elegir: ruido
+
+## Resultado K (26/12/2026): no. 1.163 partidos de 21 ligas con precio real, 10 variantes, 0 al ciego (la memoria de los equipos no predice nada: corr 0,00-0,07)
+Corrección de datos hecha tras la primera pasada, con el ciego cerrado: 9 compras con precio imposible (0,01 o 0,99 con el mercado en 0,50) inflaban «Menos» a +22 %; sin ellas, −9,8 %.
+## Balance: 355 variantes, 0 abren el ciego, 0 aprueban
+Sin muestra para decidir (no es un «no» demostrado): NBA en pista neutral (60 y 19 partidos), WNBA fuera de su pista (34 y 13), matinal WNBA (31 y 21), estreno de las ligas de verano. Sin línea gratis: G League, Utah, FIBA, y Euroliga/ACB antes de 2026.

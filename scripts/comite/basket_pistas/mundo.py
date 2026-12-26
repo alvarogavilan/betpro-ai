@@ -26,11 +26,15 @@ for f in sys.argv[1:]:
         try: pts = float(m['expiration_value'])
         except Exception: continue
         E[m['event_ticker']].append(dict(serie=m['serie'], g=g, to=float(m['floor_strike']), p=p, pts=pts, yes=Y and Y[1], no=No and No[1], e=m['event_ticker'], w=m['result'] == 'yes'))
-R = []
+R = []; MAL = []
 for e, L in E.items():
     b = min(L, key=lambda o: abs(o['p'] - .5))
-    if abs(b['p'] - .5) <= .12: R.append(b)
-D = pd.DataFrame(R).sort_values('g').reset_index(drop=True); D['fecha'] = pd.to_datetime(D.g, unit='s').dt.normalize(); D['dia'] = (D.fecha - pd.Timestamp('2000-01-01')).dt.days
+    # precio de compra fuera de 0,30-0,70 con centro cerca de 0,50 = operación vieja o ya en juego: ese lado no se usa
+    if abs(b['p'] - .5) <= .12:
+        for q in ('yes', 'no'):
+            if b[q] and not .3 <= b[q] <= .7: MAL.append((b['e'], q, b[q], b['p'])); b[q] = None
+        if b['yes'] or b['no']: R.append(b)
+print('compras descartadas por precio incoherente', len(MAL), MAL[:4]); D = pd.DataFrame(R).sort_values('g').reset_index(drop=True); D['fecha'] = pd.to_datetime(D.g, unit='s').dt.normalize(); D['dia'] = (D.fecha - pd.Timestamp('2000-01-01')).dt.days
 eq = D.e.str.extract(r'-\d\d[A-Z]{3}\d\d(?:\d{4})?([A-Z0-9]+)$')[0]; D['a'], D['b'] = eq.str[:3], eq.str[3:]  # tres letras + resto
 D['temp'] = D.fecha.dt.strftime('%m'); D['z'] = (D.pts - (D.to + (D.p - .5) * 40)).clip(-45, 45)   # línea justa ≈ línea + (precio − 0,5) · 40 puntos
 ok = (D.pts > D.to) == D.w; print('partidos', len(D), D.serie.value_counts().to_dict(), 'marcador coherente', ok.mean().round(3)); D = D[ok].reset_index(drop=True)
