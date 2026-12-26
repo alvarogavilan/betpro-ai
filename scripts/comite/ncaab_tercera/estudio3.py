@@ -74,5 +74,5 @@ if CIEGO:
     for p in (.1,.05): sl[f'todo junto → Menos {p:.0%}']=cola(P,p,False)(2)
     b=ok&(f==3); print('ciego a ciegas Menos',tx(inf(D.uM.values[b])),'| regla de árbitros',tx(inf(D.uM.values[b&(af<=UM)])),'| pista',tx(inf(D.uM.values[b&N&(pn<=-3.19)])))
     for k,s in sl.items(): s=s&b; print(k,'\n   en las reglas ya aprobadas',tx(inf(D.uM.values[s&ya])),'| FUERA de ellas',tx(inf(D.uM.values[s&~ya])))
-    pd.to_pickle(dict(id=D.id.values,sel=sl,P=P,ya=ya,af=af),os.environ['SALIDA_SEL']+'.fin')
+    pd.to_pickle(dict(id=D.id.values,sel=sl,P=P,ya=ya,af=af,X=X,nom=nom,pn=pn,zt=zt,ok=b|(ok&(f<3)),dia=dia),os.environ['SALIDA_SEL']+'.fin')
 print('variantes',len(V),'pasan',sum(V))

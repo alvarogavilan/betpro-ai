@@ -54,3 +54,11 @@ Total final: 136 variantes. Después se abre el ciego, una sola vez.
 ## Apertura del ciego (escrito antes de abrirlo)
 Se abre para 3 variantes de 136: tercer partido con trío que pita poco → Menos, y «todo junto» al 10 % y al 5 %. Listón: ROI > 0, z ≥ 2,4, n ≥ 100, mayoría de temporadas positivas.
 Las tres llevan dentro al trío de árbitros. Para llamarlas **baza nueva** tienen que ganar también (ROI > 0 y z ≥ 1,65) en los partidos que NO elige ya la regla de árbitros ni la de la pista; si no, son la misma baza con otro nombre. Se mira también apertura frente a cierre en la pista aprobada (punto 22).
+
+## Resultado del ciego (26/12/2026, abierto una vez)
+- **Todo junto → Menos 10 %: +5,7 % (n 2.510, z 3,05), 5 de 7 temporadas positivas. Supera el listón**, y fuera de las dos reglas gana +7,2 % (n 1.114, z 2,55).
+- Todo junto 5 %: +4,0 % (z 1,46), no llega. Tercer partido con trío bajo: +8,4 % (n 601, z 2,20), no llega a 2,4: papel.
+- La pista aprobada gana más con la línea de apertura en las tres fases (ciego +19,8 % frente a +16,8 %, n 188, a cuota supuesta 1,909).
+## Intentos de tumbar «todo junto 10 %» (escritos antes de hacerlos)
+1. Umbrales vecinos 3, 7, 15 y 20 %. 2. Línea 1 y 2 puntos peor y cuota 3 % peor. 3. Quitar los 3 árbitros y los 3 equipos que más suman. 4. z agrupado por día. 5. 500 repartos al azar del trío entre los partidos del mismo día, reajustando el modelo. 6. Quitar causas una a una: sin trío, sin pista, solo línea y hándicap. 7. Los partidos de fuera de las dos reglas en las tres fases y por qué la regla de árbitros no los elige (falta de historial o puntuación). 8. Conjunto de las tres reglas frente a las dos de ahora: apuestas, rendimiento y días verdes.
+**Se cae** si pierde en algún vecino, si con 1 punto peor pierde, si el azar lo iguala más del 1 % de las veces o si sin el trío gana lo mismo. Solo se propone como baza nueva si lo de fuera de las reglas gana en el conjunto de las tres fases; en ENTRENO daba −2,0 % y en ELEGIR +1,8 %, así que se dirá tal cual.
