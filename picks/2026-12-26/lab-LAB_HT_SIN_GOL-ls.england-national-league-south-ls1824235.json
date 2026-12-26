@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-national-league-south-ls1824235",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T15:30:54.426Z",
+ "inicio": "2026-12-26T15:30:54.426Z",
+ "partido": "Walton and Hersham – Hampton & Richmond",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-national-league-south",
+  "evento": "ls1824235",
+  "dia": "2026-12-26",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
