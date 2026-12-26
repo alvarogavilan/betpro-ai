@@ -22,7 +22,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor as HG
 def arb(F):
     def aj(d): m = HG(max_iter=80, learning_rate=.05, max_leaf_nodes=8, min_samples_leaf=300, l2_regularization=50, random_state=0).fit(d[F], d.z.clip(-30, 30)); return lambda q: m.predict(q[F])
     return aj
-for n in ('R1', 'B equipos'): R['árboles ' + n] = cv(arb(CJ[n])); ver('árboles ' + n, R['árboles ' + n])
-ver('media R1 + árboles', (R['B equipos'] + R['árboles B equipos']) / 2)
+
+
 p = R['R1']; lo, hi = np.quantile(p, .1), np.quantile(p, .9); print('por temporada R1 10%+10%:', {int(t): tuple(np.round(est(np.r_[pg(-g.z)[p[g.index] <= lo], pg(g.z)[p[g.index] >= hi]])[:2], 1)) for t, g in D.groupby('temp')})
 f, c = ridge(D, F1); print('R1', c, 'cortes', round(lo, 2), round(hi, 2)); D.to_pickle(OUT)
