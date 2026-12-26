@@ -12139,7 +12139,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -12190,5 +12190,17 @@
   "lon": -90.0813,
   "fuente": "wikipedia:Fair Grounds Race Course",
   "cubierta": false
+ },
+ "Enterprise Center|St. Louis, MO|USA": {
+  "nombre": "Enterprise Center",
+  "ciudad": "St. Louis, MO",
+  "pais": "USA",
+  "capacidad": 21000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.6267,
+  "lon": -90.2025,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
