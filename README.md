@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 13:10 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 14:16 UTC.
 
 ## Balance
 
@@ -17,16 +17,34 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 | directo_lab | Club Brugge – Royal Charleroi SC | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Bolton Wanderers – Burnley | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Chiangrai United – Rayong FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Eastleigh – Worthing | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Aldershot Town – Woking | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Aston Villa – Leeds United | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Hebburn Town – South Shields | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Sheffield United – Middlesbrough | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Ho Chi Minh City FC – Binh Phuoc | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Barry Town – Penybont | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Port FC – Uthai Thani FC | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Persijap Jepara – PSM Makassar | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Ben Guerdane – Esperance | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | PSS Sleman – Persija Jakarta | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Garudayaksa FC – Isenmulang Kalteng | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | ES Hamam Sousse – Avenir de La Marsa | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Ebbsfleet United – Dagenham & Redbridge | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Brackley Town – Oxford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Club Brugge – Royal Charleroi SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Chiangrai United – Rayong FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Eastleigh – Worthing | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Bolton Wanderers – Burnley | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Buriram United – Bangkok United | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Barry Town – Penybont | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Port FC – Uthai Thani FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Persijap Jepara – PSM Makassar | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | PSS Sleman – Persija Jakarta | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Garudayaksa FC – Isenmulang Kalteng | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Barry Town – Penybont | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-26 | directo_lab | Port FC – Uthai Thani FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-26 | directo_lab | Persijap Jepara – PSM Makassar | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
+| 2026-12-26 | directo_lab | PSS Sleman – Persija Jakarta | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
+| 2026-12-26 | directo_lab | Garudayaksa FC – Isenmulang Kalteng | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-26 | directo | Prachuap FC – Ayutthaya United FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,23 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-26 | directo_lab | Buriram United – Bangkok United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Bali United – Persebaya Surabaya | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 4-0 | 0,00 € |
