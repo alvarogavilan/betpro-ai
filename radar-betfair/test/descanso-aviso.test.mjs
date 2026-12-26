@@ -7,6 +7,7 @@ import { preparar, texto, avisar, ESCALERA, EST } from '../src/descanso-aviso.mj
 import { resultado, textoResultado, textoDia } from '../src/liquidador.mjs';
 import { leer, precioConfirmado } from '../src/registro.mjs';
 import { especialistaDe } from '../src/vigilante.mjs';
+import { pausaManual } from '../src/plan.mjs';
 
 const T = new Date('2027-01-10T21:00:00Z');
 const P = (x = {}) => ({ id: '9', t: T / 1000, inicio: '2027-01-10T20:05Z', nombre: 'A at B', ph: 35, pa: 33, total: 143.5, local: { nom: 'Iona' }, visitante: { nom: 'Texas A&M' }, ...x });
@@ -21,6 +22,7 @@ test('descanso: texto claro y escapado', () => {
   assert.ok(!/undefined|NaN|null/.test(t)); assert.ok(t.length < 4096);
 });
 test('descanso: en pausa solo papel; con permiso avisa una vez y se liquida como «Más»', async () => {
+  assert.equal(pausaManual(EST, {}), null);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'desc-')), l1 = path.join(d, 'l1'), l2 = path.join(d, 'l2'); fs.mkdirSync(l1); fs.mkdirSync(l2); fs.writeFileSync(path.join(d, 'picks_descanso.jsonl'), JSON.stringify(P()) + '\n');
   let env = 0; const o = { ahora: T, enviar: async () => { env++; return true; }, id: () => 5, sinc: () => {}, log: () => {} };
   assert.equal(await avisar(d, l1, { ...o, pausa: 'x' }), 0); assert.equal(env, 0); assert.equal(leer(l1, 3000)[0].papel, true);

@@ -2,6 +2,7 @@
 // Aviso a Telegram de «NCAAB al descanso: trío que pita mucho + ritmo alto → MÁS puntos», EN DIRECTO (entre las dos partes).
 // Estudio: scripts/comite/basket_vivo (anexo del 26/12/2026). 1.093 apuestas con líneas de casas 2008-21 (+15 / +11 / +7 % por épocas)
 // y 169 a precio real de Kalshi 2025-26 (+18,3 %, z 2,57). Repetido aparte con un modelo de 5 variables: +13,1 % (n 198).
+// Activado por el usuario el 26/12/2026.
 // Lo llama ncaab_descanso/descanso.py en cuanto ve un descanso que cumple. Uso: node src/descanso-aviso.mjs <dir datos> <libro> [--prueba]
 import fs from 'node:fs';
 import path from 'node:path';
