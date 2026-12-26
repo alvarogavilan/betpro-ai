@@ -1,0 +1,45 @@
+7 entradas 2020                                      n   111 · resultado − línea +1.42 · Menos -15% · Más +5%
+7 entradas 2021                                      n   119 · resultado − línea +0.52 · Menos -7% · Más -4%
+parejo (cuotas ≤ 2,1) y línea ≤ 8, 2017-2019         n   440 · resultado − línea +0.74 · Menos -13% · Más +5%
+parejo (cuotas ≤ 2,1) y línea ≤ 8, 2020-2022         n   559 · resultado − línea +0.65 · Menos -6% · Más -2%
+parejo (cuotas ≤ 2,1) y línea ≤ 8, 2023-2025         n   874 · resultado − línea +0.66 · Menos -3% · Más -5%
+parejo (cuotas ≤ 2,1) y línea ≤ 8, 2026-2026         n   430 · resultado − línea +0.67 · Menos -5% · Más -3%
+2024, mes 3                                          n    55 · resultado − línea +1.75 · Menos -30% · Más +22%
+2024, mes 4                                          n   393 · resultado − línea +0.13 · Menos +3% · Más -12%
+2024, mes 5                                          n   407 · resultado − línea +0.34 · Menos -2% · Más -6%
+2024, mes 6                                          n   397 · resultado − línea +0.57 · Menos -3% · Más -5%
+2024, mes 7                                          n   361 · resultado − línea +0.70 · Menos -15% · Más +6%
+2024, mes 8                                          n   410 · resultado − línea +0.56 · Menos -8% · Más -0%
+2024, mes 9                                          n   379 · resultado − línea +0.32 · Menos +1% · Más -11%
+2025, mes 3                                          n    67 · resultado − línea +0.87 · Menos -7% · Más -1%
+2025, mes 4                                          n   391 · resultado − línea +0.43 · Menos -1% · Más -8%
+2025, mes 5                                          n   411 · resultado − línea +0.12 · Menos +6% · Más -15%
+2025, mes 6                                          n   396 · resultado − línea +0.31 · Menos -1% · Más -9%
+2025, mes 7                                          n   367 · resultado − línea +0.37 · Menos -3% · Más -7%
+2025, mes 8                                          n   420 · resultado − línea +0.85 · Menos -10% · Más +1%
+2025, mes 9                                          n   374 · resultado − línea +0.44 · Menos +1% · Más -10%
+2026, mes 3                                          n    76 · resultado − línea +0.47 · Menos +6% · Más -14%
+2026, mes 4                                          n   392 · resultado − línea +0.83 · Menos -14% · Más +5%
+2026, mes 5                                          n   419 · resultado − línea +0.28 · Menos -1% · Más -7%
+2026, mes 6                                          n   393 · resultado − línea +0.65 · Menos -6% · Más -3%
+2026, mes 7                                          n   371 · resultado − línea +0.25 · Menos +6% · Más -15%
+2026, mes 8                                          n   417 · resultado − línea +0.42 · Menos -4% · Más -5%
+2026, mes 9                                          n   360 · resultado − línea +0.98 · Menos -16% · Más +8%
+Tokio                                                n     6 · resultado − línea +0.00 · Menos +11% · Más -23%
+Londres                                              n     6 · resultado − línea +3.17 · Menos +13% · Más -19%
+Ciudad de México                                     n     4 · resultado − línea +0.12 · Menos -6% · Más -5%
+Monterrey                                            n     7 · resultado − línea +0.14 · Menos -21% · Más +6%
+San Juan                                             n     5 · resultado − línea +0.60 · Menos -24% · Más +13%
+Seúl                                                 n     2 · resultado − línea +8.00 · Menos -2% · Más -10%
+Globe Life 2020-26                                   n   538 · resultado − línea +0.38 · Menos -4% · Más -5%
+Búfalo                                               n    49 · resultado − línea +1.34 · Menos -18% · Más +9%
+Dunedin 2021                                         n    21 · resultado − línea +1.33 · Menos -28% · Más +18%
+Sacramento                                           n   156 · resultado − línea +0.89 · Menos -20% · Más +12%
+Tampa Steinbrenner 2025                              n    81 · resultado − línea +0.44 · Menos +3% · Más -11%
+Las Vegas                                            n     6 · resultado − línea +3.42 · Menos +28% · Más -36%
+Field of Dreams                                      n     3 · resultado − línea +1.17 · Menos +22% · Más -40%
+Rickwood                                             n     1 · resultado − línea +1.50 · Menos -100% · Más +110%
+Williamsport                                         n     9 · resultado − línea -1.44 · Menos +47% · Más -57%
+NHL al aire libre 2008-26                            n    43 · resultado − línea +0.41 · Menos -13% · Más +8%
+  desde 2014                                         n    31 · resultado − línea +0.63 · Menos -26% · Más +20%
+NHL Series Globales en Europa 2007-25                n    38 · resultado − línea -0.42 · Menos +14% · Más -21%
