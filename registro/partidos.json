@@ -3398,9 +3398,9 @@
 "neutral":true,
 "ciudad":"Boston",
 "estado":"MA",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":17.0,
+"as_":31.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
