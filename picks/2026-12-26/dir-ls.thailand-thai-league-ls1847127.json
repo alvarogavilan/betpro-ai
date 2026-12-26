@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.thailand-thai-league-ls1847127",
+ "tipo": "directo",
+ "enviado": "2026-12-26T11:55:55.146Z",
+ "inicio": "2026-12-26T11:55:55.146Z",
+ "partido": "Prachuap FC – Ayutthaya United FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.23,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.thailand-thai-league",
+  "evento": "ls1847127",
+  "dia": "2026-12-26",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Prachuap FC vs Ayutthaya United FC",
+  "cuota": 1.78,
+  "cuotaNeta": 1.76,
+  "importe": 116,
+  "cuotaMenos": 1.88,
+  "cuotaMenosNeta": 1.86
+ },
+ "papel": true
+}
