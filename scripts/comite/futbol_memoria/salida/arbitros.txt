@@ -1,0 +1,114 @@
+arg.1 ESPN 6681 cruzados 5650 de 6490 | con árbitro 2507 árbitros 63 | con estadio 2671
+aut.1 ESPN 3168 cruzados 2716 de 2734 | con árbitro 871 árbitros 30 | con estadio 1114
+bel.1 ESPN 5115 cruzados 4231 de 5814 | con árbitro 1324 árbitros 26 | con estadio 1479
+bra.1 ESPN 6458 cruzados 5698 de 5699 | con árbitro 2663 árbitros 114 | con estadio 3417
+chn.1 ESPN 2562 cruzados 2038 de 3048 | con árbitro 1252 árbitros 82 | con estadio 1340
+den.1 ESPN 3507 cruzados 3020 de 3054 | con árbitro 887 árbitros 22 | con estadio 872
+esp.2 ESPN 7950 cruzados 7810 de 9895 | con árbitro 2212 árbitros 71 | con estadio 2716
+fra.2 ESPN 6150 cruzados 6141 de 7833 | con árbitro 1506 árbitros 51 | con estadio 1694
+ger.2 ESPN 5016 cruzados 5005 de 6570 | con árbitro 1610 árbitros 90 | con estadio 1962
+gre.1 ESPN 4261 cruzados 4034 de 5264 | con árbitro 1032 árbitros 111 | con estadio 1406
+irl.1 ESPN 2763 cruzados 2403 de 2744 | con árbitro 0 árbitros 0 | con estadio 0
+ita.2 ESPN 7282 cruzados 7123 de 9188 | con árbitro 2288 árbitros 115 | con estadio 2623
+jpn.1 ESPN 5315 cruzados 4511 de 4722 | con árbitro 1404 árbitros 53 | con estadio 1567
+mex.1 ESPN 5657 cruzados 4820 de 4822 | con árbitro 1875 árbitros 53 | con estadio 2931
+ned.1 ESPN 5198 cruzados 5087 de 6471 | con árbitro 1402 árbitros 36 | con estadio 2116
+nor.1 ESPN 3984 cruzados 3562 de 3622 | con árbitro 1981 árbitros 63 | con estadio 2356
+por.1 ESPN 4888 cruzados 4888 de 6000 | con árbitro 1394 árbitros 61 | con estadio 1718
+rou.1 ESPN 2739 cruzados 2573 de 4341 | con árbitro 1142 árbitros 38 | con estadio 1184
+rus.1 ESPN 4091 cruzados 3357 de 3416 | con árbitro 1417 árbitros 71 | con estadio 1654
+sco.2 ESPN 3013 cruzados 2961 de 3788 | con árbitro 1736 árbitros 90 | con estadio 1967
+sui.1 ESPN 2876 cruzados 2453 de 2782 | con árbitro 868 árbitros 28 | con estadio 1306
+swe.1 ESPN 4100 cruzados 3591 de 3624 | con árbitro 1845 árbitros 46 | con estadio 2354
+tur.1 ESPN 5518 cruzados 5485 de 6854 | con árbitro 1475 árbitros 56 | con estadio 1993
+usa.1 ESPN 6940 cruzados 6353 de 6354 | con árbitro 3057 árbitros 103 | con estadio 3419
+árbitros nuevos 25421 total pequeñas 97868
+mismo árbitro en las dos fuentes (muestra) [['X_DNK|jacob karlsen', 'Jacob Karlsen'], ['X_DNK|aydin uslu', 'Aydin Uslu'], ['P1|rui costa', 'Rui Manuel Gomes Costa'], ['X_DNK|jakob sundberg', 'Jakob Sundberg'], ['X_USA|armando villarreal', 'Armando Villarreal'], ['X_NOR|mischa kellerhals', 'Mischa Kellerhals']]
+vm 730 Empate  todas              ['r +0.019 n 19853', 'r +0.011 n 15496']
+     corte 0.9 n  2055   +5.2% z +1.31 | n  1162   +5.2% z +1.05 | CIEGO n  3776   -7.2% z -2.74 Betfair n  1993   -4.8% z -1.28
+     corte 0.97 n   680   +3.7% z +0.54 | n   283   +6.7% z +0.67 
+vm 730 Empate  solo ligas nuevas  ['r +0.043 n 2329', 'r -0.009 n 741']
+     corte 0.9 n   417   +6.6% z +0.80 | n    91  +24.1% z +1.24 
+     corte 0.97 n   221  +10.7% z +0.93 | n    33  -34.4% z -1.42 
+vm 730 Más     todas              ['r -0.002 n 9910', 'r +0.008 n 8680']
+     corte 0.9 n   513  -12.6% z -3.01 | n   976   -0.9% z -0.28 
+     corte 0.97 n   104  -27.4% z -2.98 | n   351   +3.1% z +0.63 
+vm 730 Más     solo ligas nuevas  ['sin muestra', 'r +0.027 n 1786']
+     corte 0.9 n     0   +0.0% z +0.00 | n   221   -6.5% z -0.91 
+     corte 0.97 n     0   +0.0% z +0.00 | n    72  +17.7% z +1.50 
+vm 730 Menos   todas              ['r -0.002 n 9910', 'r +0.008 n 8680']
+     corte 0.9 n   986   -6.6% z -2.16 | n   728   -5.7% z -1.62 
+     corte 0.97 n   218   -7.4% z -1.16 | n   259   +2.9% z +0.50 
+vm 730 Menos   solo ligas nuevas  ['sin muestra', 'r +0.027 n 1786']
+     corte 0.9 n     2   +0.0% z +0.00 | n   232   -0.0% z -0.00 
+     corte 0.97 n     0   +0.0% z +0.00 | n   120   +5.7% z +0.76 
+vm 730 Local   todas              ['r +0.009 n 19853', 'r +0.007 n 15496']
+     corte 0.9 n  1771   +0.3% z +0.11 | n  1570   -5.1% z -1.64 
+     corte 0.97 n   453   -3.5% z -0.61 | n   466   -0.7% z -0.13 
+vm 730 Local   solo ligas nuevas  ['r -0.022 n 2329', 'r -0.029 n 741']
+     corte 0.9 n   161  -12.1% z -1.43 | n   137   -7.8% z -0.87 
+     corte 0.97 n    24  -33.5% z -1.85 | n    58  -24.6% z -2.03 
+vm 1000000000 Empate  todas              ['r +0.017 n 20676', 'r +0.012 n 16096']
+     corte 0.9 n  2162   +3.4% z +0.88 | n  1059   +0.6% z +0.12 
+     corte 0.97 n   759   +9.6% z +1.41 | n   336  +15.6% z +1.66 | CIEGO n  1189   -8.9% z -1.88 Betfair n   613   -6.5% z -0.94
+vm 1000000000 Empate  solo ligas nuevas  ['r +0.034 n 2507', 'r -0.024 n 1067']
+     corte 0.9 n   473   +4.7% z +0.60 | n   116   -0.4% z -0.03 
+     corte 0.97 n   254  +15.9% z +1.46 | n    33  -16.5% z -0.64 
+vm 1000000000 Más     todas              ['r +0.007 n 10093', 'r +0.009 n 9189']
+     corte 0.9 n   642  -13.4% z -3.56 | n   842   -1.4% z -0.42 
+     corte 0.97 n   152  -17.8% z -2.29 | n   270  +11.4% z +1.99 
+vm 1000000000 Más     solo ligas nuevas  ['sin muestra', 'r +0.022 n 2128']
+     corte 0.9 n     3   +0.0% z +0.00 | n   233   -6.2% z -0.90 
+     corte 0.97 n     1   +0.0% z +0.00 | n    80  +12.0% z +1.07 
+vm 1000000000 Menos   todas              ['r +0.007 n 10093', 'r +0.009 n 9189']
+     corte 0.9 n   898   -8.2% z -2.57 | n   872   -6.2% z -1.94 
+     corte 0.97 n   309   -2.0% z -0.37 | n   278   -3.9% z -0.71 
+vm 1000000000 Menos   solo ligas nuevas  ['sin muestra', 'r +0.022 n 2128']
+     corte 0.9 n     6   +0.0% z +0.00 | n   310   -1.3% z -0.27 
+     corte 0.97 n     1   +0.0% z +0.00 | n   126   -1.2% z -0.16 
+vm 1000000000 Local   todas              ['r +0.010 n 20676', 'r +0.005 n 16096']
+     corte 0.9 n  1726   -2.4% z -0.81 | n  1536   -3.9% z -1.20 
+     corte 0.97 n   436   -0.5% z -0.09 | n   506   +0.5% z +0.10 
+vm 1000000000 Local   solo ligas nuevas  ['r -0.021 n 2507', 'r -0.032 n 1067']
+     corte 0.9 n   171  -14.3% z -1.73 | n   183  -14.5% z -1.87 
+     corte 0.97 n    21  -19.8% z -0.93 | n    72  -19.8% z -1.65 
+variantes bloque 4 16
+
+BLOQUE 5 con ESPN, solo donde transfermarkt no llega: 32858
+{'casa': 23558, 'nuevo': 1694, 'prestado': 468}
+
+[prestado] partidos 468 · residuos sin ciego: gol -0.109 (z -0.2) ah +0.438 (z +1.2) H +0.054 (z +1.4) D +0.021 (z +0.6) A -0.075 (z -2.3)
+  Más           n     8   +0.0% z +0.00 | n     5   +0.0% z +0.00 
+  Menos         n     8   +0.0% z +0.00 | n     5   +0.0% z +0.00 
+  AH local      n     8   +0.0% z +0.00 | n     5   +0.0% z +0.00 
+  AH visitante  n     8   +0.0% z +0.00 | n     5   +0.0% z +0.00 
+  Local         n    60  -17.6% z -1.21 | n    98  +34.9% z +2.22 
+  Empate        n    60  +16.0% z +0.72 | n    98   -5.1% z -0.33 
+  Visitante     n    60   -5.0% z -0.23 | n    98  -41.9% z -2.91 
+variantes 7
+
+[nuevo] partidos 1694 · residuos sin ciego: gol -0.038 (z -0.2) ah +0.037 (z +0.2) H +0.008 (z +0.4) D -0.014 (z -0.7) A +0.006 (z +0.3)
+  Más           n    42   -7.3% z -0.48 | n    40  +25.0% z +1.67 
+  Menos         n    42   -7.0% z -0.50 | n    40  -37.8% z -2.77 
+  AH local      n    42  +14.6% z +1.07 | n    40  -19.8% z -1.37 
+  AH visitante  n    42  -22.3% z -1.64 | n    40  +13.5% z +0.91 
+  Local         n   212   -4.6% z -0.54 | n   215   +8.2% z +0.92 
+  Empate        n   212   -7.7% z -0.66 | n   215   -6.8% z -0.59 
+  Visitante     n   212   -1.2% z -0.10 | n   215   -8.0% z -0.69 
+variantes 7
+          div      fecha                     h                                       est
+203992  X_BRA 2024-11-07              Cruzeiro  Estádio Raimundo Sampaio (Independência)
+224691  X_JPN 2026-08-09                 Verdy                             Tokyo Stadium
+186896  X_BRA 2023-06-11            America MG                          Estadio Mineirão
+188962  X_BRA 2023-09-03            Fluminense               Estádio Raulino de Oliveira
+130624  X_MEX 2018-10-06             Cruz Azul                           Estadio Banorte
+188458     F2 2023-08-26              Paris FC                           Stade de l'Aube
+127901  X_MEX 2018-08-05             Cruz Azul                           Estadio Banorte
+191578  X_BRA 2023-11-05             Palmeiras                             Arena Barueri
+174485  X_CHN 2022-07-03  Tianjin Jinmen Tiger                       Zeng Xianzi Stadium
+217827  X_ARG 2025-12-14           Racing Club          'Estadio Único Madre de Ciudades
+199908  X_BRA 2024-07-21             Juventude                  Arena BRB Mané Garrincha
+67702   X_BRA 2013-08-18           Flamengo RJ                  Arena BRB Mané Garrincha
+202929  X_BRA 2024-10-17             Sao Paulo                Brinco de Ouro da Princesa
+226643  X_MEX 2026-09-20                 Atlas                           Estadio Jalisco
+203172     I2 2024-10-20                Cesena             Orogel Stadium - Dino Manuzzi

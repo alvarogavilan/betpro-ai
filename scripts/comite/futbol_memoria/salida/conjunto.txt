@@ -1,0 +1,49 @@
+BLOQUE 2: modelo conjunto
+   gol desde 2019-07-01: r 0.0098
+   gol desde 2022-07-01: r 0.0148
+   gol desde 2024-07-01: r (ciego, no se enseña)
+   ah desde 2019-07-01: r 0.011
+   ah desde 2022-07-01: r 0.0097
+   ah desde 2024-07-01: r (ciego, no se enseña)
+   H desde 2012-07-01: r 0.0026
+   H desde 2018-07-01: r -0.0017
+   H desde 2022-07-01: r (ciego, no se enseña)
+   D desde 2012-07-01: r 0.002
+   D desde 2018-07-01: r -0.0023
+   D desde 2022-07-01: r (ciego, no se enseña)
+   A desde 2012-07-01: r 0.0055
+   A desde 2018-07-01: r -0.0011
+   A desde 2022-07-01: r (ciego, no se enseña)
+  Más           EV>0 n  2213   -3.1% z -1.48 | n   451   +6.1% z +1.35 
+  Más           EV>0.03 n   540   -6.7% z -1.51 | n    57   +8.1% z +0.60 
+  Menos         EV>0 n  1548   +0.2% z +0.10 | n   754   -3.8% z -1.02 
+  Menos         EV>0.03 n   422   +2.9% z +0.53 | n   162  -10.7% z -1.25 
+  AH local      EV>0 n  1622   -4.5% z -2.05 | n   578   -1.2% z -0.33 
+  AH local      EV>0.03 n   225   -6.0% z -1.01 | n    33   +6.6% z +0.44 
+  AH visitante  EV>0 n  2396   -1.3% z -0.72 | n   866   +2.9% z +0.95 
+  AH visitante  EV>0.03 n   456   +7.3% z +1.79 | n    65  -10.0% z -0.88 
+  Local         EV>0 n 21695   -1.0% z -1.15 | n  4269   -0.5% z -0.23 
+  Local         EV>0.03 n  8840   -0.3% z -0.17 | n   925   +2.3% z +0.39 
+  Empate        EV>0 n 19918   -1.6% z -1.33 | n  7415   -2.5% z -1.33 
+  Empate        EV>0.03 n  8769   -3.9% z -2.17 | n  2824   -5.1% z -1.66 
+  Visitante     EV>0 n 17286   -4.4% z -3.27 | n  9761   -6.4% z -3.70 
+  Visitante     EV>0.03 n  7167   -2.9% z -1.23 | n  5526   -9.5% z -3.89 
+
+BLOQUE 3: precio temprano de Bet365
+  todo Más n 22289   -6.2% z -9.48 n 15581   -4.5% z -5.91
+  todo Menos n 22289   -5.0% z -7.83 n 15581   -6.7% z -8.53
+  todo AH local n 22129   -4.2% z -7.09 n 15536   -3.3% z -4.69
+  todo AH visitante n 22128   -1.8% z -3.07 n 15536   -2.9% z -4.12
+  todo Local n 46361   -5.4% z -9.97 n 45251   -4.5% z -7.62
+  todo Empate n 46363   -7.8% z -10.82 n 45257   -5.7% z -7.47
+  todo Visitante n 46363   -8.7% z -11.15 n 45257   -8.3% z -10.46
+  15 local x mes vm 730 Menos 0.9: n   100  +18.2% z +1.98 | n    68  +17.5% z +1.56 | CIEGO n   137   +5.6% z +0.68 2024:+14 2025:+2 2026:+6
+variantes 756 evaluables 550 pasan 1 por azar 13.9
+   casi: ('15 local x mes', 730, 'Menos', 0.9, (100, np.float64(18.169999361038208), np.float64(1.97634290002837)), (68, np.float64(17.45588235995349), np.float64(1.5616787164752735)))
+   casi: ('07 árbitro x local', 1000000000.0, 'Local', 0.9, (73, np.float64(17.643836426408324), np.float64(1.0794197468786233)), (281, np.float64(8.338078357995194), np.float64(0.9679622830014167)))
+   casi: ('26 estadio + visitante', 1000000000.0, 'AH visitante', 0.97, (443, np.float64(6.897290861633508), np.float64(1.6846615535790246)), (435, np.float64(2.8517238710118438), np.float64(0.6946218134405757)))
+   casi: ('06 árbitro liga pequeña', 1000000000.0, 'Local', 0.97, (253, np.float64(4.2648227789656445), np.float64(0.6052002663842008)), (460, np.float64(6.786956864854564), np.float64(1.1509664785288432)))
+   casi: ('21 liga tras parón', 730, 'Menos', 0.97, (104, np.float64(6.865384601629697), np.float64(0.8038970113829699)), (89, np.float64(4.157303960135813), np.float64(0.46115179724483024)))
+   casi: ('19 liga x mes', 730, 'Más', 0.97, (515, np.float64(2.1145630345761197), np.float64(0.5484342863134724)), (536, np.float64(1.7332092372339163), np.float64(0.46014963047222124)))
+   casi: ('23 liga x distancia', 1000000000.0, 'AH visitante', 0.97, (533, np.float64(3.811444216329206), np.float64(1.0103922425411225)), (516, np.float64(1.7451548761175586), np.float64(0.45010922414648824)))
+   casi: ('24 visitante viaje largo', 730, 'Empate', 0.9, (108, np.float64(15.537036569030196), np.float64(0.9036153021245559)), (85, np.float64(6.070588336271398), np.float64(0.3578714922039352)))

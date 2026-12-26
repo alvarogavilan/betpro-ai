@@ -1,0 +1,12 @@
+T a,b [-0.03  0.99] t [-0.1  2.3] n 187
+T a,b [0.82 0.87] t [1.8 1.7] n 184
+E a,b [0.39 0.89] t [1.3 2.8] n 371
+a,b ENTRENO+ELEGIR [0.782 0.396] [5.4 3. ]
+T log-pérdida precio 0.4972 modelo 0.4906 mezcla 0.5179 371
+E log-pérdida precio 0.4912 modelo 0.5091 mezcla 0.4991 633
+descanso 0.03 {'T': (88, np.float64(0.009), np.float64(0.09)), 'E': (146, np.float64(-0.071), np.float64(-0.95))} cuota 1.63
+descanso 0.06 {'T': (71, np.float64(-0.0), np.float64(-0.0)), 'E': (116, np.float64(-0.12), np.float64(-1.41))} cuota 1.73
+descanso 0.1 {'T': (56, np.float64(-0.133), np.float64(-0.85)), 'E': (79, np.float64(-0.112), np.float64(-1.02))} cuota 1.98
+descanso+2.ª 0.03 {'T': (108, np.float64(-0.033), np.float64(-0.35)), 'E': (178, np.float64(-0.017), np.float64(-0.24))} cuota 1.61
+descanso+2.ª 0.06 {'T': (100, np.float64(-0.137), np.float64(-1.35)), 'E': (149, np.float64(-0.083), np.float64(-1.04))} cuota 1.79
+descanso+2.ª 0.1 {'T': (83, np.float64(-0.165), np.float64(-1.43)), 'E': (118, np.float64(-0.084), np.float64(-0.95))} cuota 1.86

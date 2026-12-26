@@ -1,0 +1,45 @@
+{'casa': 49840, 'nuevo': 1117, 'prestado': 235}
+          div      fecha              h                                          est
+214304     G1 2025-09-20        Kifisia                           Gipedo Panetolikou
+203845     B1 2024-11-03  Cercle Brugge                           Jan Breydelstadion
+223822  X_BRA 2026-05-17         Santos                            Neo Química Arena
+109752     B1 2017-01-22       Mechelen                                 AFAS Stadion
+139051     I1 2019-05-26       Atalanta          Mapei Stadium - Città del Tricolore
+167027     G1 2021-11-22          Lamia                         Panthessaliko Stadio
+151648    SP1 2020-10-04        Levante                                  La Cerámica
+200374     B1 2024-08-11  Cercle Brugge                           Jan Breydelstadion
+176793    SP1 2022-09-04     Villarreal                           Ciutat de València
+176145     T1 2022-08-26      Gaziantep                          Yeni Hatay Stadyumu
+130934     G1 2018-10-20  Panathinaikos      Olympiakó Stádio Athinon "Spyros Louis"
+222870  X_BRA 2026-04-25    Botafogo RJ  Estádio Nacional de Brasília Mané Garrincha
+sin público 290 {'G1': 78, 'T1': 60, 'F1': 28, 'D1': 18, 'X_RUS': 16, 'E0': 14, 'B1': 13, 'X_ROU': 12, 'N1': 11, 'X_MEX': 10, 'SC0': 8, 'X_USA': 7, 'I1': 5, 'P1': 4, 'X_DNK': 2, 'SP1': 1, 'X_NOR': 1, 'X_SWZ': 1, 'X_SWE': 1}
+
+[nuevo] partidos 1117 · residuos sin ciego: gol -0.084 (z -1.2) ah -0.026 (z -0.4) H -0.012 (z -0.7) D +0.009 (z +0.6) A +0.003 (z +0.2)
+  Más           n   204   -7.6% z -1.13 | n    90   -1.5% z -0.15 
+  Menos         n   204   -0.9% z -0.12 | n    90  -10.4% z -0.98 
+  AH local      n   204   -4.4% z -0.72 | n    90  -13.4% z -1.43 
+  AH visitante  n   204   -0.6% z -0.09 | n    90   +8.7% z +0.92 
+  Local         n   364   +1.1% z +0.17 | n   366   -8.9% z -1.22 
+  Empate        n   364   +5.7% z +0.60 | n   366   -5.7% z -0.64 
+  Visitante     n   364  -15.3% z -1.67 | n   366   +6.4% z +0.58 
+variantes 7
+
+[prestado] partidos 235 · residuos sin ciego: gol -0.163 (z -0.9) ah -0.025 (z -0.2) H -0.037 (z -0.9) D +0.015 (z +0.4) A +0.022 (z +0.6)
+  Más           n    37  -12.1% z -0.79 | n    26  -12.8% z -0.73 
+  Menos         n    37   -3.4% z -0.21 | n    26   +7.0% z +0.32 
+  AH local      n    37  -22.6% z -1.76 | n    26   -3.5% z -0.21 
+  AH visitante  n    37  +17.1% z +1.32 | n    26   -5.8% z -0.36 
+  Local         n    53   +7.9% z +0.28 | n    65  -24.7% z -1.92 
+  Empate        n    53  -16.2% z -0.75 | n    65   +3.1% z +0.16 
+  Visitante     n    53   +1.5% z +0.08 | n    65   +8.2% z +0.31 
+variantes 7
+
+[sin público] partidos 290 · residuos sin ciego: gol -0.005 (z -0.0) ah -0.087 (z -0.7) H -0.015 (z -0.4) D -0.008 (z -0.3) A +0.023 (z +0.7)
+  Más           n    74   +9.4% z +0.90 | n    20   +0.0% z +0.00 
+  Menos         n    74  -19.6% z -1.64 | n    20   +0.0% z +0.00 
+  AH local      n    74   +1.0% z +0.10 | n    20   +0.0% z +0.00 
+  AH visitante  n    74   -8.3% z -0.79 | n    20   +0.0% z +0.00 
+  Local         n    83   -7.6% z -0.60 | n    84   -3.4% z -0.21 
+  Empate        n    83   +1.7% z +0.09 | n    84  -21.2% z -1.21 
+  Visitante     n    83  -16.5% z -0.91 | n    84  +40.7% z +1.45 
+variantes 7

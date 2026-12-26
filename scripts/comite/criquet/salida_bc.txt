@@ -1,0 +1,50 @@
+mercados {('kalshi', 'ODI', 'male'): 155, ('kalshi', 'T20', 'female'): 1, ('poly', 'ODI', 'female'): 45, ('poly', 'ODI', 'male'): 134, ('poly', 'T20', 'female'): 374, ('poly', 'T20', 'male'): 933} incoherentes 6
+partidos 1543 cortes 2026-07-03 2026-09-03 {'T': 768, 'C': 388, 'E': 387}
+descanso T20 n 582 log-pérdida precio 0.5174 modelo 0.5903
+descanso ODI n 139 log-pérdida precio 0.5542 modelo 0.6278
+44 variantes; pasan 0
+                             regla  nT   roiT    zT  nE   roiE    zE  pasa
+ B1 estadio persigue ≥4 → persigue 128 -0.055 -0.68  78 -0.155 -1.52 False
+ B1 estadio defiende ≥4 → defiende  83 -0.008 -0.06  39 -0.002 -0.01 False
+                B1 los dos lados 4 211 -0.037 -0.50 117 -0.104 -1.21 False
+ B1 estadio persigue ≥8 → persigue  25 -0.142 -0.87  16 -0.187 -0.75 False
+ B1 estadio defiende ≥8 → defiende  18 -0.004 -0.02   8  0.130  0.39 False
+                B1 los dos lados 8  43 -0.084 -0.58  24 -0.081 -0.41 False
+ B2 decisión equivocada ≥4 → rival  67  0.275  1.73  39 -0.006 -0.04 False
+ B2 decisión equivocada ≥8 → rival   8 -0.257 -0.81   9  0.262  0.82 False
+         B3 desgaste ≥4 → defiende 186 -0.293 -4.37  84 -0.133 -1.25 False
+         B3 desgaste ≥4 → persigue 180 -0.036 -0.47  86 -0.138 -1.41 False
+         B3 desgaste ≥7 → defiende  75 -0.310 -2.55  30  0.003  0.02 False
+         B3 desgaste ≥7 → persigue  77  0.049  0.41  29 -0.179 -1.09 False
+                   B4 modelo ≥0.05 310 -0.193 -2.09 138 -0.237 -2.49 False
+       B4 modelo ≥0.05 no favorito 255 -0.202 -1.84  82 -0.389 -2.84 False
+          B4 modelo ≥0.05 favorito  55 -0.153 -1.32  56 -0.015 -0.12 False
+                    B4 modelo ≥0.1 197 -0.300 -2.32  70 -0.363 -2.53 False
+        B4 modelo ≥0.1 no favorito 181 -0.290 -2.07  48 -0.501 -2.66 False
+           B4 modelo ≥0.1 favorito  16 -0.421 -2.16  22 -0.062 -0.33 False
+                C T20 modelo ≥0.05 245 -0.091 -0.70 104 -0.189 -1.64 False
+    C T20 modelo ≥0.05 no favorito 169 -0.138 -0.75  62 -0.383 -2.18 False
+       C T20 modelo ≥0.05 favorito  76  0.014  0.17  42  0.097  0.92 False
+                 C T20 modelo ≥0.1 156 -0.149 -0.88  66 -0.161 -0.97 False
+     C T20 modelo ≥0.1 no favorito 121 -0.215 -1.01  49 -0.308 -1.44 False
+        C T20 modelo ≥0.1 favorito  35  0.081  0.62  17  0.265  1.71 False
+                C T20 mezcla ≥0.03 178  0.004  0.02  84  0.000  0.00 False
+                C T20 mezcla ≥0.06 123  0.076  0.37  53 -0.103 -0.61 False
+                 C T20 mezcla ≥0.1  94  0.132  0.50  30 -0.311 -1.72 False
+C T20 estadio de muchas → defiende  73 -0.131 -0.97  27 -0.095 -0.47 False
+C T20 estadio de muchas → persigue  78 -0.068 -0.49  29 -0.131 -0.70 False
+ C T20 estadio de pocas → defiende  33 -0.384 -2.72  10  0.182  0.31 False
+ C T20 estadio de pocas → persigue  29  0.300  0.55  13  0.037  0.14 False
+                C ODI modelo ≥0.05  29  0.047  0.20  65 -0.221 -1.35 False
+    C ODI modelo ≥0.05 no favorito  19  0.261  0.78  45 -0.165 -0.73 False
+       C ODI modelo ≥0.05 favorito  10 -0.361 -1.66  20 -0.346 -2.05 False
+                 C ODI modelo ≥0.1  17  0.341  0.98  36 -0.088 -0.35 False
+     C ODI modelo ≥0.1 no favorito  14  0.511  1.29  28 -0.044 -0.14 False
+        C ODI modelo ≥0.1 favorito   3 -0.455 -0.84   8 -0.244 -0.85 False
+                C ODI mezcla ≥0.03  19  0.333  1.12  46 -0.127 -0.74 False
+                C ODI mezcla ≥0.06  14  0.567  1.51  28 -0.019 -0.08 False
+                 C ODI mezcla ≥0.1  12  0.715  1.71  19  0.049  0.15 False
+C ODI estadio de muchas → defiende   2    NaN   NaN  16  0.004  0.01 False
+C ODI estadio de muchas → persigue   2    NaN   NaN  15 -0.325 -1.17 False
+ C ODI estadio de pocas → defiende   1    NaN   NaN   4 -0.456 -1.45 False
+ C ODI estadio de pocas → persigue   1    NaN   NaN   3 -0.321 -0.47 False

@@ -1,0 +1,28 @@
+
+=== NBA
+local en su pista corr 0.0113
+NBA hándicap: local en su pista [alto 10%]                     uH | n  1142 49.9%  -4.7% z -1.69 | n   402 49.1%  -6.2% z -1.32
+NBA hándicap: local en su pista [bajo 10%]                     uV | n  1142 50.9%  -2.8% z -1.00 | n   276 52.0%  -0.6% z -0.11
+visitante fuera corr -0.0103
+NBA hándicap: visitante fuera [alto 10%]                       uH | n  1148 49.3%  -5.7% z -2.05 | n   344 50.1%  -4.2% z -0.82
+NBA hándicap: visitante fuera [bajo 10%]                       uV | n  1148 48.9%  -6.6% z -2.35 | n   144 50.4%  -3.8% z -0.48
+equipo en ese mes (local − visitante) corr -0.007
+NBA hándicap: equipo en ese mes (local − visitante) [alto 10%] uH | n  1137 48.9%  -6.6% z -2.34 | n   407 50.3%  -4.0% z -0.85
+NBA hándicap: equipo en ese mes (local − visitante) [bajo 10%] uV | n  1137 48.6%  -7.1% z -2.52 | n   420 47.8%  -8.5% z -1.84
+NBA total: equipos en ese mes [bajo 10%]                       uM | n  1137 51.7%  -1.4% z -0.49 | n   495 53.8%  +2.7% z +0.63
+NBA total: equipos en ese mes [alto 10%]                       uO | n  1137 46.9% -10.3% z -3.66 | n   556 51.7%  -1.3% z -0.32
+
+=== WNBA
+local en su pista corr -0.0113
+WNBA hándicap: local en su pista [alto 10%]                    uH | n    80 49.4%  -5.7% z -0.54 | n    14  0.0%  +0.0% z +0.00
+WNBA hándicap: local en su pista [bajo 10%]                    uV | n    80 43.6% -16.6% z -1.59 | n    13  0.0%  +0.0% z +0.00
+visitante fuera corr 0.0068
+WNBA hándicap: visitante fuera [alto 10%]                      uH | n    83 50.6%  -3.4% z -0.33 | n    43 46.3% -11.0% z -0.77
+WNBA hándicap: visitante fuera [bajo 10%]                      uV | n    83 48.2%  -8.2% z -0.78 | n    67 50.8%  -2.9% z -0.25
+equipo en ese mes (local − visitante) corr -0.0096
+WNBA hándicap: equipo en ese mes (local − visitante) [alto 10%] uH | n    80 48.7%  -7.1% z -0.67 | n    51 49.0%  -6.2% z -0.46
+WNBA hándicap: equipo en ese mes (local − visitante) [bajo 10%] uV | n    80 51.3%  -2.2% z -0.20 | n    42 47.5%  -9.0% z -0.62
+WNBA total: equipos en ese mes [bajo 10%]                      uM | n    80 55.7%  +6.0% z +0.57 | n    42 36.6% -29.4% z -2.07
+WNBA total: equipos en ese mes [alto 10%]                      uO | n    80 50.0%  -4.7% z -0.44 | n    37 47.2%  -9.6% z -0.61
+
+variantes 16 · pasan a ciego 0 (por azar ~0.4)

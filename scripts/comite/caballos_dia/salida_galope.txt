@@ -1,0 +1,203 @@
+A día delantero (y1) top 5% · back                                  | ENT n   15217   -4.9% z -1.97 | ELE n    7972   -0.9% z -0.25 
+A día delantero (y1) bottom 5% · lay                                | ENT n   15217   -0.9% z -2.87 | ELE n    8163   -0.4% z -0.96 
+A día delantero (y1) top 10% · back                                 | ENT n   30433   -5.1% z -2.98 | ELE n   16043   -3.0% z -1.28 
+A día delantero (y1) bottom 10% · lay                               | ENT n   30433   -0.5% z -2.52 | ELE n   16378   -0.5% z -1.58 
+A día peso (y1) top 5% · back                                       | ENT n   17035   -2.5% z -1.07 | ELE n    8724   +0.4% z +0.12 
+A día peso (y1) bottom 5% · lay                                     | ENT n   17035   -0.4% z -1.39 | ELE n    9028   -0.3% z -0.75 
+A día peso (y1) top 10% · back                                      | ENT n   34070   -1.8% z -1.10 | ELE n   17370   -3.6% z -1.59 
+A día peso (y1) bottom 10% · lay                                    | ENT n   34070   -0.6% z -3.09 | ELE n   17839   -0.5% z -1.96 
+A día favoritismo (y1) top 5% · back                                | ENT n   17329   -4.1% z -2.56 | ELE n    7893   -0.2% z -0.10 
+A día favoritismo (y1) bottom 5% · lay                              | ENT n   17329   -0.8% z -2.40 | ELE n    8162   -1.1% z -2.17 
+A día favoritismo (y1) top 10% · back                               | ENT n   34657   -5.6% z -5.14 | ELE n   16297   -3.4% z -2.10 
+A día favoritismo (y1) bottom 10% · lay                             | ENT n   34657   -0.7% z -3.46 | ELE n   16734   -1.1% z -3.84 
+A día cambio dist (y1) top 5% · back                                | ENT n   16271   -3.6% z -1.48 | ELE n    8391   -7.6% z -2.31 
+A día cambio dist (y1) bottom 5% · lay                              | ENT n   16271   -0.5% z -1.79 | ELE n    8297   -0.4% z -1.06 
+A día cambio dist (y1) top 10% · back                               | ENT n   32543   -6.6% z -4.01 | ELE n   16749   -2.7% z -1.14 
+A día cambio dist (y1) bottom 10% · lay                             | ENT n   32542   -0.8% z -4.20 | ELE n   16614   -0.5% z -1.86 
+A día descanso (y1) top 5% · back                                   | ENT n   16282   -3.7% z -1.50 | ELE n    8261   -2.4% z -0.68 
+A día descanso (y1) bottom 5% · lay                                 | ENT n   16282   -0.5% z -1.89 | ELE n    8367   -1.4% z -3.39 
+A día descanso (y1) top 10% · back                                  | ENT n   32562   -5.0% z -3.02 | ELE n   16584   -5.9% z -2.55 
+A día descanso (y1) bottom 10% · lay                                | ENT n   32562   -0.6% z -2.84 | ELE n   16743   -0.8% z -2.71 
+A día experiencia (y1) top 5% · back                                | ENT n   16150   -4.5% z -1.91 | ELE n    7981   -7.3% z -2.21 
+A día experiencia (y1) bottom 5% · lay                              | ENT n   16151   -0.8% z -2.75 | ELE n    8384   -0.7% z -1.77 
+A día experiencia (y1) top 10% · back                               | ENT n   32299   -5.4% z -3.32 | ELE n   16542   -4.9% z -2.14 
+A día experiencia (y1) bottom 10% · lay                             | ENT n   32302   -0.6% z -2.97 | ELE n   16114   -0.4% z -1.59 
+A día delantero (y2) top 5% · back                                  | ENT n   15217   -4.7% z -1.89 | ELE n    8154   -1.0% z -0.29 
+A día delantero (y2) bottom 5% · lay                                | ENT n   15217   -0.6% z -2.03 | ELE n    8222   +0.1% z +0.21 
+A día delantero (y2) top 10% · back                                 | ENT n   30433   -3.1% z -1.79 | ELE n   16184   -3.9% z -1.64 
+A día delantero (y2) bottom 10% · lay                               | ENT n   30433   -0.5% z -2.35 | ELE n   16245   -0.3% z -1.10 
+A día peso (y2) top 5% · back                                       | ENT n   17035   -1.8% z -0.78 | ELE n    8719   -1.3% z -0.39 
+A día peso (y2) bottom 5% · lay                                     | ENT n   17035   -0.5% z -1.56 | ELE n    9051   -0.4% z -1.00 
+A día peso (y2) top 10% · back                                      | ENT n   34070   -3.2% z -2.01 | ELE n   17227   -2.3% z -1.01 
+A día peso (y2) bottom 10% · lay                                    | ENT n   34070   -0.4% z -2.15 | ELE n   17662   -0.4% z -1.49 
+A día favoritismo (y2) top 5% · back                                | ENT n   17329   -2.5% z -1.68 | ELE n    8270   -4.0% z -2.05 
+A día favoritismo (y2) bottom 5% · lay                              | ENT n   17329   -0.4% z -1.35 | ELE n    8331   -0.5% z -1.14 
+A día favoritismo (y2) top 10% · back                               | ENT n   34657   -4.0% z -4.06 | ELE n   16985   -3.7% z -2.64 
+A día favoritismo (y2) bottom 10% · lay                             | ENT n   34657   -0.6% z -3.21 | ELE n   16658   -0.5% z -1.84 
+A día cambio dist (y2) top 5% · back                                | ENT n   16271   -6.7% z -2.79 | ELE n    8265   -3.9% z -1.13 
+A día cambio dist (y2) bottom 5% · lay                              | ENT n   16271   -0.5% z -1.75 | ELE n    8347   -0.7% z -1.68 
+A día cambio dist (y2) top 10% · back                               | ENT n   32541   -5.8% z -3.51 | ELE n   16768   -4.5% z -1.93 
+A día cambio dist (y2) bottom 10% · lay                             | ENT n   32541   -0.8% z -4.20 | ELE n   16713   -0.5% z -1.96 
+A día descanso (y2) top 5% · back                                   | ENT n   16281   -2.6% z -1.06 | ELE n    8182   -1.2% z -0.36 
+A día descanso (y2) bottom 5% · lay                                 | ENT n   16281   -0.4% z -1.33 | ELE n    8155   -1.0% z -2.37 
+A día descanso (y2) top 10% · back                                  | ENT n   32562   -4.5% z -2.72 | ELE n   16373   -5.3% z -2.29 
+A día descanso (y2) bottom 10% · lay                                | ENT n   32562   -0.5% z -2.60 | ELE n   16478   -0.9% z -3.18 
+A día experiencia (y2) top 5% · back                                | ENT n   16150   -4.9% z -2.09 | ELE n    7968   -5.3% z -1.59 
+A día experiencia (y2) bottom 5% · lay                              | ENT n   16151   -0.4% z -1.43 | ELE n    8306   -0.4% z -1.13 
+A día experiencia (y2) top 10% · back                               | ENT n   32302   -4.7% z -2.87 | ELE n   16386   -4.1% z -1.79 
+A día experiencia (y2) bottom 10% · lay                             | ENT n   32301   -0.3% z -1.51 | ELE n   16105   -0.3% z -0.93 
+A día de rematadores × delantero top 5% · back                      | ENT n   15228   -3.5% z -1.37 | ELE n    7819   -3.5% z -0.97 
+A día de rematadores × delantero bottom 5% · lay                    | ENT n   15228   -0.2% z -0.80 | ELE n    7668   -1.0% z -2.26 
+A día de rematadores × delantero top 10% · back                     | ENT n   30456   -3.4% z -1.92 | ELE n   15958   -7.1% z -2.96 
+A día de rematadores × delantero bottom 10% · lay                   | ENT n   30456   -0.5% z -2.07 | ELE n   15554   -1.0% z -3.20 
+A favoritos ganando ese día (≥0.5) → favorito · back                | ENT n    8735   -2.4% z -1.49 | ELE n    4348   -4.4% z -1.92 
+A favoritos perdiendo ese día (≤−0.5) → favorito · lay              | ENT n    7748   -2.0% z -2.57 | ELE n    3859   -3.1% z -2.90 
+A favoritos perdiendo ese día (≤−0.5) → favorito · back             | ENT n    7748   -1.8% z -1.01 | ELE n    3859   -0.7% z -0.30 
+A favoritos ganando ese día (≥1.0) → favorito · back                | ENT n    1246   -2.1% z -0.48 | ELE n     561   -9.0% z -1.42 
+A favoritos perdiendo ese día (≤−1.0) → favorito · lay              | ENT n     176   -0.9% z -0.17 | ELE n      72  -15.5% z -1.87 
+A favoritos perdiendo ese día (≤−1.0) → favorito · back             | ENT n     176   -1.3% z -0.11 | ELE n      72  +24.8% z +1.30 
+B viento ≥20 km/h, delantero · back                                 | ENT n   13997   -9.0% z -3.64 | ELE n    7687   -6.3% z -1.84 
+B viento ≥20 km/h, delantero · lay                                  | ENT n   13997   -0.3% z -1.00 | ELE n    7687   -0.3% z -0.64 
+B viento ≥20 km/h, rematador · back                                 | ENT n   13074   -1.2% z -0.45 | ELE n    6825   -0.7% z -0.18 
+B viento ≥20 km/h, rematador · lay                                  | ENT n   13074   -0.5% z -1.52 | ELE n    6825   -1.1% z -2.38 
+B viento ≥30 km/h, delantero · back                                 | ENT n    1735   -7.4% z -0.97 | ELE n     878   -2.4% z -0.23 
+B viento ≥30 km/h, delantero · lay                                  | ENT n    1735   +0.8% z +0.84 | ELE n     878   -1.1% z -0.81 
+B viento ≥30 km/h, rematador · back                                 | ENT n    1580  +20.2% z +2.24 | ELE n     774  -24.9% z -2.81 
+B viento ≥30 km/h, rematador · lay                                  | ENT n    1580   -2.4% z -2.30 | ELE n     774   +1.3% z +0.94 
+B pista×sector viento×delantero k5 top 5% · back                    | ENT n   10307   -0.7% z -0.22 | ELE n    3873   -7.8% z -1.58 
+B pista×sector viento×delantero k5 bottom 5% · lay                  | ENT n   10307   -0.3% z -0.73 | ELE n    4022   -1.8% z -2.89 
+B pista×sector viento×delantero k5 top 10% · back                   | ENT n   20613   -2.6% z -1.25 | ELE n    9033   -9.2% z -2.95 
+B pista×sector viento×delantero k5 bottom 10% · lay                 | ENT n   20613   -0.6% z -2.18 | ELE n    8959   -1.5% z -3.65 
+B pista×sector viento×delantero k20 top 5% · back                   | ENT n   10307   -0.6% z -0.19 | ELE n    6186   -6.4% z -1.62 
+B pista×sector viento×delantero k20 bottom 5% · lay                 | ENT n   10307   -0.1% z -0.15 | ELE n    6238   -1.9% z -3.74 
+B pista×sector viento×delantero k20 top 10% · back                  | ENT n   20613   -3.1% z -1.48 | ELE n   12359   -8.1% z -3.09 
+B pista×sector viento×delantero k20 bottom 10% · lay                | ENT n   20613   -0.6% z -2.34 | ELE n   12413   -1.0% z -3.03 
+B pista×sector viento×favoritismo k20 top 5% · back                 | ENT n   11945   -2.2% z -1.43 | ELE n    7289   -3.4% z -1.96 
+B pista×sector viento×favoritismo k20 bottom 5% · lay               | ENT n   11945   -0.9% z -2.56 | ELE n    5831   -0.4% z -0.78 
+B pista×sector viento×favoritismo k20 top 10% · back                | ENT n   23890   -3.4% z -3.10 | ELE n   14404   -4.1% z -3.21 
+B pista×sector viento×favoritismo k20 bottom 10% · lay              | ENT n   23890   -0.6% z -2.48 | ELE n   11826   -0.0% z -0.12 
+C único delantero · back                                            | ENT n   19026   -5.0% z -2.31 | ELE n   10152   -2.5% z -0.83 
+C ≥3 delanteros → rematador · back                                  | ENT n    5131   -6.5% z -1.46 | ELE n    3101  -10.2% z -1.82 
+C ≥3 delanteros → delantero · back                                  | ENT n    8570   -6.3% z -1.92 | ELE n    5383   -6.6% z -1.56 
+C único delantero en mojado (≥5 mm) · back                          | ENT n    2727  +10.3% z +1.66 | ELE n    1149  -11.9% z -1.50 
+C único delantero en corta (≤1250) · back                           | ENT n    7671   -1.6% z -0.46 | ELE n    4288   -1.8% z -0.40 
+C único delantero · lay                                             | ENT n   19026   -1.0% z -3.06 | ELE n   10152   -1.0% z -2.39 
+C ≥3 delanteros → rematador · lay                                   | ENT n    5131   -0.2% z -0.50 | ELE n    3101   +0.3% z +0.42 
+C ≥3 delanteros → delantero · lay                                   | ENT n    8570   -0.3% z -0.71 | ELE n    5383   -0.4% z -0.80 
+C único delantero en mojado (≥5 mm) · lay                           | ENT n    2727   -2.9% z -3.38 | ELE n    1149   +0.0% z +0.03 
+C único delantero en corta (≤1250) · lay                            | ENT n    7671   -1.5% z -2.93 | ELE n    4288   -1.7% z -2.51 
+D memoria de mojado del caballo, hoy mojado top 5% · back           | ENT n    1737   -5.4% z -0.73 | ELE n     771   +7.4% z +0.62 
+D memoria de mojado del caballo, hoy mojado bottom 5% · lay         | ENT n    1737   +0.2% z +0.18 | ELE n     907   -1.1% z -0.83 
+D memoria de mojado del caballo, hoy mojado top 10% · back          | ENT n    3473   -2.1% z -0.41 | ELE n    1643   -8.9% z -1.22 
+D memoria de mojado del caballo, hoy mojado bottom 10% · lay        | ENT n    3473   +0.5% z +0.79 | ELE n    1757   -0.9% z -0.93 
+D memoria de mojado, llueve durante la jornada top 5% · back        | ENT n      92  -26.2% z -1.20 | ELE n      47  -73.5% z -4.87 
+D memoria de mojado, llueve durante la jornada bottom 5% · lay      | ENT n      92   +2.9% z +0.68 | ELE n      40  +11.0% z +3.02 
+D memoria de mojado, llueve durante la jornada top 10% · back       | ENT n     184  -11.0% z -0.54 | ELE n      89   +2.6% z +0.08 
+D memoria de mojado, llueve durante la jornada bottom 10% · lay     | ENT n     184   -1.4% z -0.47 | ELE n      76   +5.4% z +1.80 
+D debut en mojado (≥5 carreras) · back                              | ENT n    8298   -1.5% z -0.45 | ELE n    3377   -0.8% z -0.16 
+D llueve durante la jornada, favorito · back                        | ENT n     374   -8.4% z -1.09 | ELE n     150  -14.1% z -1.13 
+D llueve durante la jornada, 8-30 · back                            | ENT n    1804   +8.3% z +1.05 | ELE n     768   +9.8% z +0.84 
+D debut en mojado (≥5 carreras) · lay                               | ENT n    8298   -1.0% z -2.35 | ELE n    3377   -0.3% z -0.44 
+D llueve durante la jornada, favorito · lay                         | ENT n     374   -0.0% z -0.01 | ELE n     150   +3.8% z +0.75 
+D llueve durante la jornada, 8-30 · lay                             | ENT n    1804   -1.0% z -1.85 | ELE n     768   -1.5% z -1.78 
+E memoria pista×dist×fav top 5% · back                              | ENT n   12542   +0.6% z +0.16 | ELE n   16824   -2.5% z -0.86 
+E memoria pista×dist×fav bottom 5% · lay                            | ENT n   12541   -1.1% z -2.14 | ELE n    5918   -0.9% z -1.22 
+E memoria pista×dist×fav top 10% · back                             | ENT n   25085   -4.0% z -1.68 | ELE n   29558   -2.9% z -1.34 
+E memoria pista×dist×fav bottom 10% · lay                           | ENT n   25083   -0.9% z -2.45 | ELE n   13880   -0.7% z -1.43 
+E memoria pista×fav top 5% · back                                   | ENT n   19303   -4.8% z -1.71 | ELE n   22664   -1.1% z -0.40 
+E memoria pista×fav bottom 5% · lay                                 | ENT n   19293   -1.1% z -2.62 | ELE n    6338   -0.3% z -0.35 
+E memoria pista×fav top 10% · back                                  | ENT n   38606   -3.1% z -1.60 | ELE n   33401   -2.5% z -1.17 
+E memoria pista×fav bottom 10% · lay                                | ENT n   38584   -1.1% z -3.73 | ELE n   13346   -1.1% z -2.07 
+E memoria pista×peso top 5% · back                                  | ENT n   19879   -7.2% z -3.35 | ELE n   14865   -1.4% z -0.55 
+E memoria pista×peso bottom 5% · lay                                | ENT n   19879   -0.4% z -1.46 | ELE n    3854   -0.4% z -0.59 
+E memoria pista×peso top 10% · back                                 | ENT n   39755   -6.7% z -4.52 | ELE n   26402   -3.5% z -1.88 
+E memoria pista×peso bottom 10% · lay                               | ENT n   39745   -0.5% z -3.02 | ELE n    9050   -0.6% z -1.48 
+E memoria pista×dist×peso top 5% · back                             | ENT n   14220   -1.3% z -0.49 | ELE n   13602   -5.4% z -2.12 
+E memoria pista×dist×peso bottom 5% · lay                           | ENT n   14221   -0.8% z -2.58 | ELE n    5575   -1.4% z -2.62 
+E memoria pista×dist×peso top 10% · back                            | ENT n   28442   -3.3% z -1.87 | ELE n   29314   -4.5% z -2.63 
+E memoria pista×dist×peso bottom 10% · lay                          | ENT n   28439   -0.5% z -2.29 | ELE n   12128   -0.8% z -2.38 
+E memoria pista×mes×fav top 5% · back                               | ENT n    6437   -5.3% z -1.17 | ELE n   10815   +1.2% z +0.34 
+E memoria pista×mes×fav bottom 5% · lay                             | ENT n    6430   -2.8% z -3.71 | ELE n    5434   -1.2% z -1.52 
+E memoria pista×mes×fav top 10% · back                              | ENT n   12842   -2.4% z -0.75 | ELE n   19449   -1.3% z -0.49 
+E memoria pista×mes×fav bottom 10% · lay                            | ENT n   12822   -1.7% z -3.21 | ELE n   11402   -1.3% z -2.37 
+E memoria pista×lluvia×fav top 5% · back                            | ENT n   15257   -1.2% z -0.39 | ELE n   18260   -3.3% z -1.13 
+E memoria pista×lluvia×fav bottom 5% · lay                          | ENT n   15258   -0.8% z -1.71 | ELE n    6684   -0.6% z -0.79 
+E memoria pista×lluvia×fav top 10% · back                           | ENT n   30522   -4.3% z -1.99 | ELE n   32712   -3.8% z -1.82 
+E memoria pista×lluvia×fav bottom 10% · lay                         | ENT n   30517   -0.8% z -2.51 | ELE n   13744   -0.8% z -1.52 
+E memoria pista×lluvia×peso top 5% · back                           | ENT n   16304   -4.3% z -1.79 | ELE n   14452   -2.5% z -1.00 
+E memoria pista×lluvia×peso bottom 5% · lay                         | ENT n   16312   -0.8% z -2.85 | ELE n    5443   -1.0% z -1.92 
+E memoria pista×lluvia×peso top 10% · back                          | ENT n   32608   -3.0% z -1.81 | ELE n   27849   -4.5% z -2.52 
+E memoria pista×lluvia×peso bottom 10% · lay                        | ENT n   32613   -0.5% z -2.53 | ELE n   11278   -0.5% z -1.31 
+E memoria pista×hora×fav top 5% · back                              | ENT n   14211   -4.0% z -1.24 | ELE n   19572   -2.7% z -0.96 
+E memoria pista×hora×fav bottom 5% · lay                            | ENT n   14210   -0.9% z -1.99 | ELE n    6097   -1.3% z -1.77 
+E memoria pista×hora×fav top 10% · back                             | ENT n   28418   -4.9% z -2.20 | ELE n   35244   -5.1% z -2.59 
+E memoria pista×hora×fav bottom 10% · lay                           | ENT n   28418   -0.8% z -2.31 | ELE n   12890   -1.1% z -2.13 
+E memoria clase×fav top 5% · back                                   | ENT n   22091   -1.7% z -0.61 | ELE n   12474   -4.3% z -1.18 
+E memoria clase×fav bottom 5% · lay                                 | ENT n   22092   -1.2% z -2.81 | ELE n    6461   -1.5% z -1.78 
+E memoria clase×fav top 10% · back                                  | ENT n   44188   -1.9% z -1.03 | ELE n   27635   -3.1% z -1.33 
+E memoria clase×fav bottom 10% · lay                                | ENT n   44239   -1.5% z -4.70 | ELE n   12531   -1.2% z -1.96 
+E memoria clase×dist×peso top 5% · back                             | ENT n   21417   -3.9% z -1.91 | ELE n    9517   -1.4% z -0.44 
+E memoria clase×dist×peso bottom 5% · lay                           | ENT n   21413   -1.1% z -4.74 | ELE n    4303   -0.9% z -1.69 
+E memoria clase×dist×peso top 10% · back                            | ENT n   42825   -3.5% z -2.48 | ELE n   21072   -3.0% z -1.45 
+E memoria clase×dist×peso bottom 10% · lay                          | ENT n   42825   -0.7% z -3.97 | ELE n    9068   -0.4% z -1.03 
+E memoria estado×lluvia×peso top 5% · back                          | ENT n   21847   -1.3% z -0.61 | ELE n   10173   -1.5% z -0.47 
+E memoria estado×lluvia×peso bottom 5% · lay                        | ENT n   21842   -0.5% z -2.10 | ELE n    3240   -1.0% z -1.41 
+E memoria estado×lluvia×peso top 10% · back                         | ENT n   43680   -1.9% z -1.25 | ELE n   33213   -4.6% z -2.77 
+E memoria estado×lluvia×peso bottom 10% · lay                       | ENT n   43683   -0.4% z -2.56 | ELE n    6339   -0.8% z -1.69 
+E memoria pista anterior→pista top 5% · back                        | ENT n   13434   -0.4% z -0.17 | ELE n    8616   -5.9% z -1.86 
+E memoria pista anterior→pista bottom 5% · lay                      | ENT n   13434   -0.5% z -1.61 | ELE n    6420   +0.4% z +0.76 
+E memoria pista anterior→pista top 10% · back                       | ENT n   26873   -2.1% z -1.22 | ELE n   19592   -6.1% z -3.06 
+E memoria pista anterior→pista bottom 10% · lay                     | ENT n   26881   -0.6% z -2.57 | ELE n   11694   -0.5% z -1.36 
+E memoria caballo top 5% · back                                     | ENT n   19005   -0.9% z -0.46 | ELE n    8132   -4.6% z -1.53 
+E memoria caballo bottom 5% · lay                                   | ENT n   19005   -1.1% z -3.61 | ELE n    8249   -0.5% z -1.11 
+E memoria caballo top 10% · back                                    | ENT n   38009   -3.7% z -2.62 | ELE n   17394   -5.5% z -2.69 
+E memoria caballo bottom 10% · lay                                  | ENT n   38009   -0.6% z -3.02 | ELE n   16436   -1.0% z -3.05 
+E memoria caballo×pista top 5% · back                               | ENT n    7429   +3.4% z +1.04 | ELE n    4459   -7.8% z -1.87 
+E memoria caballo×pista bottom 5% · lay                             | ENT n    7429   -0.6% z -1.23 | ELE n    4378   -1.1% z -1.84 
+E memoria caballo×pista top 10% · back                              | ENT n   14858   +2.4% z +1.00 | ELE n    9175   -5.4% z -1.81 
+E memoria caballo×pista bottom 10% · lay                            | ENT n   14858   -0.6% z -1.99 | ELE n    8752   -0.8% z -1.98 
+E memoria caballo×distancia top 5% · back                           | ENT n   13543   -0.3% z -0.13 | ELE n    7259   -5.7% z -1.70 
+E memoria caballo×distancia bottom 5% · lay                         | ENT n   13543   -0.6% z -1.57 | ELE n    7871   -0.1% z -0.16 
+E memoria caballo×distancia top 10% · back                          | ENT n   27086   -2.8% z -1.56 | ELE n   15191   -6.6% z -2.90 
+E memoria caballo×distancia bottom 10% · lay                        | ENT n   27086   -0.7% z -3.01 | ELE n   15149   -0.2% z -0.61 
+F salida retrasada ≥3 min, favorito · back                          | ENT n    3814   -3.1% z -1.27 | ELE n    2276   -6.4% z -2.03 
+F salida retrasada ≥3 min, favorito · lay                           | ENT n    3814   -1.7% z -1.50 | ELE n    2276   -0.4% z -0.28 
+F salida retrasada ≥3 min, 3-8 · back                               | ENT n    7472   -7.3% z -3.44 | ELE n    4589   -4.7% z -1.77 
+F salida retrasada ≥3 min, 3-8 · lay                                | ENT n    7472   -0.3% z -0.63 | ELE n    4589   -0.9% z -1.53 
+F salida retrasada ≥3 min, 8-30 · back                              | ENT n   17711   -1.7% z -0.67 | ELE n   10309   -1.5% z -0.46 
+F salida retrasada ≥3 min, 8-30 · lay                               | ENT n   17711   -0.5% z -2.84 | ELE n   10309   -0.5% z -2.32 
+F salida retrasada ≥6 min, favorito · back                          | ENT n     565   -8.3% z -1.36 | ELE n     309  -15.0% z -1.82 
+F salida retrasada ≥6 min, favorito · lay                           | ENT n     565   -0.4% z -0.15 | ELE n     309   +4.2% z +1.13 
+F salida retrasada ≥6 min, 3-8 · back                               | ENT n    1092   -5.7% z -1.06 | ELE n     626   +0.0% z +0.00 
+F salida retrasada ≥6 min, 3-8 · lay                                | ENT n    1092   -1.1% z -0.91 | ELE n     626   -1.3% z -0.79 
+F salida retrasada ≥6 min, 8-30 · back                              | ENT n    2594   +2.9% z +0.45 | ELE n    1394   -3.8% z -0.46 
+F salida retrasada ≥6 min, 8-30 · lay                               | ENT n    2594   -0.8% z -1.82 | ELE n    1394   -0.6% z -0.93 
+F salida retrasada ≥10 min, favorito · back                         | ENT n     123   -1.2% z -0.09 | ELE n      41  -34.7% z -1.71 
+F salida retrasada ≥10 min, favorito · lay                          | ENT n     123   +0.0% z +0.01 | ELE n      41  +11.2% z +1.17 
+F salida retrasada ≥10 min, 3-8 · back                              | ENT n     228   +7.4% z +0.60 | ELE n      80  -10.2% z -0.52 
+F salida retrasada ≥10 min, 3-8 · lay                               | ENT n     228   -3.7% z -1.33 | ELE n      80   -2.1% z -0.44 
+F salida retrasada ≥10 min, 8-30 · back                             | ENT n     545   -0.0% z -0.00 | ELE n     196  +15.0% z +0.63 
+F salida retrasada ≥10 min, 8-30 · lay                              | ENT n     545   -0.1% z -0.06 | ELE n     196   -2.4% z -1.36 
+G jornada grande, favorito · back                                   | ENT n    1433   +0.5% z +0.11 | ELE n     696   -3.2% z -0.52 
+G jornada grande, favorito · lay                                    | ENT n    1433   -3.4% z -1.98 | ELE n     696   -0.3% z -0.13 
+G jornada grande, 2-5 · back                                        | ENT n    1779   -2.2% z -0.70 | ELE n     971   -6.0% z -1.37 
+G jornada grande, 2-5 · lay                                         | ENT n    1779   -2.4% z -1.82 | ELE n     971   +0.0% z +0.01 
+G jornada grande, 5-12 · back                                       | ENT n    4819   -8.6% z -3.04 | ELE n    2185   -4.5% z -1.04 
+G jornada grande, 5-12 · lay                                        | ENT n    4819   -0.1% z -0.16 | ELE n    2185   -0.7% z -1.12 
+G jornada grande, 12-30 · back                                      | ENT n    5130   -6.5% z -1.30 | ELE n    2413   -3.9% z -0.51 
+G jornada grande, 12-30 · lay                                       | ENT n    5130   -0.3% z -1.07 | ELE n    2413   -0.4% z -0.81 
+H cambia de estado · back                                           | ENT n   28000   -1.5% z -0.84 | ELE n   16416   -2.6% z -1.13 
+H cambia de estado · lay                                            | ENT n   28000   -1.1% z -4.79 | ELE n   16416   -0.8% z -2.75 
+H NZ → Australia · back                                             | ENT n    1163  -11.6% z -1.32 | ELE n     573   +6.3% z +0.48 
+H NZ → Australia · lay                                              | ENT n    1163   +1.6% z +1.34 | ELE n     573   -4.7% z -2.60 
+H Australia → NZ · back                                             | ENT n     886  +26.3% z +2.03 | ELE n     566  -32.2% z -3.18 
+H Australia → NZ · lay                                              | ENT n     886   -2.0% z -1.44 | ELE n     566   +1.6% z +1.01 
+H primera vez en la pista (≥5 carreras) · back                      | ENT n   96471   -3.8% z -4.20 | ELE n   53888   -3.0% z -2.56 
+H primera vez en la pista (≥5 carreras) · lay                       | ENT n   96471   -0.7% z -7.04 | ELE n   53888   -0.9% z -6.30 
+H ≥5 veces en la pista · back                                       | ENT n   53629   -4.0% z -3.26 | ELE n   40058   -6.4% z -4.55 
+H ≥5 veces en la pista · lay                                        | ENT n   53629   -0.7% z -5.11 | ELE n   40058   -0.3% z -2.14 
+
+variantes 198, pasan ENTRENO+ELEGIR 0 (por azar ≈ 5.1 si la esperanza fuera 0)
+
+Caen solo por el z de jornada: []
+PASAN: []

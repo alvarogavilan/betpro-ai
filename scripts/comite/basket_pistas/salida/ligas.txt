@@ -1,0 +1,61 @@
+== Ligas de verano 430 {2021: 75, 2022: 75, 2023: 76, 2024: 85, 2025: 82, 2026: 37} fases {1: 172, 2: 129, 3: 129} puntos − línea medio (1 y 2) 1.1 desv 17.5 movimiento medio 0.0
+Verano: todos                                                  uM | n   172 47.1% -10.6% z -1.47 | n   129 50.4%  -5.7% z -0.70
+Verano: todos                                                  uO | n   172 52.9%  +0.5% z +0.07 | n   129 49.6%  -6.8% z -0.82
+Verano Las Vegas primeros 1 días                               uM | n    17  0.0%  +0.0% z +0.00 | n     6  0.0%  +0.0% z +0.00
+Verano Las Vegas primeros 1 días                               uO | n    17  0.0%  +0.0% z +0.00 | n     6  0.0%  +0.0% z +0.00
+Verano Las Vegas primeros 2 días                               uM | n    41 43.6% -16.6% z -1.14 | n    14  0.0%  +0.0% z +0.00
+Verano Las Vegas primeros 2 días                               uO | n    41 56.4%  +6.7% z +0.46 | n    14  0.0%  +0.0% z +0.00
+Verano Las Vegas primeros 3 días                               uM | n    61 45.8% -12.8% z -1.06 | n    24 54.2%  +0.8% z +0.04
+Verano Las Vegas primeros 3 días                               uO | n    61 54.2%  +2.7% z +0.23 | n    24 45.8% -14.5% z -0.75
+Verano Las Vegas primeros 4 días                               uM | n    76 47.3% -10.0% z -0.93 | n    36 55.6%  +3.9% z +0.25
+Verano Las Vegas primeros 4 días                               uO | n    76 52.7%  -0.0% z -0.00 | n    36 44.4% -16.8% z -1.07
+Verano: estreno de alguno                                      uM | n    45 41.9% -19.8% z -1.43 | n    17  0.0%  +0.0% z +0.00
+Verano: estreno de alguno                                      uO | n    45 58.1%  +9.8% z +0.71 | n    17  0.0%  +0.0% z +0.00
+Verano: ninguno estrena                                        uM | n   127 48.8%  -7.3% z -0.87 | n   112 49.1%  -8.0% z -0.90
+Verano: ninguno estrena                                        uO | n   127 51.2%  -2.7% z -0.32 | n   112 50.9%  -4.3% z -0.48
+Verano: los dos con ≥3 partidos                                uM | n    61 47.5%  -9.7% z -0.79 | n    54 44.4% -16.7% z -1.31
+Verano: los dos con ≥3 partidos                                uO | n    61 52.5%  -0.4% z -0.03 | n    54 55.6%  +4.6% z +0.36
+Verano: alguno jugó ayer                                       uM | n    48 47.9%  -8.7% z -0.63 | n    39 56.4%  +5.3% z +0.35
+Verano: alguno jugó ayer                                       uO | n    48 52.1%  -1.4% z -0.10 | n    39 43.6% -18.2% z -1.21
+Verano: los dos jugaron ayer                                   uM | n     6  0.0%  +0.0% z +0.00 | n     9  0.0%  +0.0% z +0.00
+Verano: los dos jugaron ayer                                   uO | n     6  0.0%  +0.0% z +0.00 | n     9  0.0%  +0.0% z +0.00
+Verano: pista principal                                        uM | n    91 49.4%  -6.1% z -0.62 | n    64 56.2%  +5.3% z +0.45
+Verano: pista principal                                        uO | n    91 50.6%  -4.0% z -0.40 | n    64 43.8% -17.6% z -1.49
+Verano: pista pequeña                                          uM | n    81 44.4% -15.6% z -1.48 | n    55 36.4% -31.8% z -2.59
+Verano: pista pequeña                                          uO | n    81 55.6%  +5.6% z +0.53 | n    55 63.6% +19.3% z +1.57
+Verano: ≥19 h                                                  uM | n    28 46.4% -12.2% z -0.67 | n    26 65.4% +22.4% z +1.26
+Verano: ≥19 h                                                  uO | n    28 53.6%  +1.3% z +0.07 | n    26 34.6% -34.9% z -1.95
+Verano: antes de las 15 h                                      uM | n    57 41.8% -19.8% z -1.61 | n    36 36.1% -32.6% z -2.16
+Verano: antes de las 15 h                                      uO | n    57 58.2% +10.2% z +0.83 | n    36 63.9% +20.1% z +1.32
+Verano: línea sube ≥2                                          uM | n     0  0.0%  +0.0% z +0.00 | n     0  0.0%  +0.0% z +0.00
+Verano: línea sube ≥2                                          uO | n     0  0.0%  +0.0% z +0.00 | n     0  0.0%  +0.0% z +0.00
+Verano: línea baja ≥2                                          uM | n     0  0.0%  +0.0% z +0.00 | n     0  0.0%  +0.0% z +0.00
+Verano: línea baja ≥2                                          uO | n     0  0.0%  +0.0% z +0.00 | n     0  0.0%  +0.0% z +0.00
+
+== NBL
+800 con dinero 295 con cierre 275 {2023: 60, 2024: 118, 2025: 117} margen 0.063
+  sospecha de directo: calibración del favorito               n      p      w
+   b                            
+   (0.5, 0.6]   90  0.558  0.467
+   (0.6, 0.7]  111  0.649  0.649
+   (0.7, 0.8]   74  0.740  0.703
+   (0.8, 0.9]   15  0.838  0.800
+   (0.9, 1.0]    2  0.927  0.500
+  CONFIRMACIÓN no favorito, antes de oct-2025, última cuota: n   224 37.9% +11.5% z +1.01 {2023: 0.07, 2024: 0.05, 2025: 0.34}
+  informativo a la cuota de apertura: n   214 39.3%  +3.3% z +0.35
+  totales 300 desv 18.5
+NBL todos                                                      uM | n   120 47.5% -10.2% z -1.18 | n    90 50.0%  -6.3% z -0.63
+NBL todos                                                      uO | n   120 52.5%  -0.4% z -0.05 | n    90 50.0%  -6.1% z -0.61
+NBL local [bajo 10%]                                           uM | n    12  0.0%  +0.0% z +0.00 | n    18  0.0%  +0.0% z +0.00
+NBL local [alto 10%]                                           uO | n    12  0.0%  +0.0% z +0.00 | n    16  0.0%  +0.0% z +0.00
+NBL visitante [bajo 10%]                                       uM | n    12  0.0%  +0.0% z +0.00 | n    15  0.0%  +0.0% z +0.00
+NBL visitante [alto 10%]                                       uO | n    12  0.0%  +0.0% z +0.00 | n    34 61.8% +15.8% z +0.99
+NBL pista [bajo 10%]                                           uM | n    11  0.0%  +0.0% z +0.00 | n    13  0.0%  +0.0% z +0.00
+NBL pista [alto 10%]                                           uO | n    11  0.0%  +0.0% z +0.00 | n    20 55.0%  +3.8% z +0.18
+
+== JJ. OO. (36, solo se mira) n    36 52.8%  +1.6% z +0.10
+
+variantes 41 · pasan a ciego 0 (por azar ~1.0)
+
+NBL, solo para entender la causa (no cuenta para aprobar): no favorito al hándicap n   295 52.2%  -1.3% z -0.24 | no favorito en casa n   102 38.2%  -3.2% z -0.25 | fuera n   193 38.9% +16.4% z +1.30 | cuota < 2,75 n   154 45.5%  +2.4% z +0.26 | ≥ 2,75 n   141 31.2% +17.6% z +1.04
+sin las 3 mejores 1.5 % | cuota 3 % peor 6.4 %

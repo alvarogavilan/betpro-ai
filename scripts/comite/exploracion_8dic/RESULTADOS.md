@@ -1344,3 +1344,9 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 - NFL: la única que llegó al ciego (2+ receptores de baja → Menos) da −1,6 % (n 156). Ojo: `weekly_rosters` hasta 2015 filtra el futuro.
 - NCAAB: «todo junto» pasa el ciego (+5,7 %, n 2.510, z 3,05) pero sin el trío da −3,5 % y con 1 punto peor de línea se cae: es la regla de los árbitros. Tercer partido + trío bajo: +8,4 % (n 601, z 2,20; pedía 2,4), a papel.
 - Pista: la línea de apertura rinde 3,4 puntos más que la de cierre (761 partidos, z 2,55). El aviso sale ahora en cuanto hay línea (hasta 40 h antes, eran 22).
+## 26/12/2026 · Agentes: segunda tanda (ninguna aprueba)
+- `basket_pistas` (355), `tenis_vivo` (167), `futbol_memoria` (1.577), `criquet` (220), `caballos_dia` (1.146), `galgos_trotones` (1.738).
+- **A papel:** descanso del universitario por ritmo (`ncaab_descanso`): +8,9 % con líneas de casas 2008-21 y +0,5 % con Kalshi 2025-26; se graba la línea en directo de DraftKings. Examen 01/03/2027.
+- **Sesgo del día en Francia:** señal real (z 3,9 a ciegas) que el 17,7 % del PMU se come; modelo conjunto +3,6 % a ciegas (n 1.082, z 0,40).
+- **Galgos en contra por cajón:** +4,5 % a ciegas (n 1.313, z 3,11), concentrado en 18 celdas (sin las 5 mejores, −2,1 %); la mitad ya estaba en papel. No jugable en Bet365.
+- Fuga anulada: en Betfair Australia, precio medio, mínimo y volumen «previos» incluyen lo casado tras la hora programada.

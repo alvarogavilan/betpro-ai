@@ -1,0 +1,83 @@
+"""Papel: línea en directo al descanso del universitario frente al modelo de ritmo (PROTOCOLO.md). Lo llama papel_ncaab_arbitros.py; no avisa a nadie."""
+import json, os, time
+M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modelo.json'))); K = M['K']
+
+
+def _n(b, *ks):
+    for k in ks:
+        try:
+            return float(b[k])
+        except Exception:
+            pass
+    return None
+
+
+def _par(b, k):
+    try:
+        a, c = str(b[k]).split('-'); return float(a), float(c)
+    except Exception:
+        return None, None
+
+
+def rasgos(box, ph, pa, total, sp, l2):
+    """variables del modelo con la estadística acumulada de los dos equipos; None si falta algo"""
+    T = dict.fromkeys(('fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'ore', 'tov', 'pf'), 0.0)
+    for q in ('home', 'away'):
+        b = box.get(q) or {}
+        v = [*_par(b, 'fieldGoalsMade-fieldGoalsAttempted'), *_par(b, 'threePointFieldGoalsMade-threePointFieldGoalsAttempted'), *_par(b, 'freeThrowsMade-freeThrowsAttempted'),
+             _n(b, 'offensiveRebounds'), _n(b, 'totalTurnovers', 'turnovers'), _n(b, 'fouls')]
+        if any(x is None for x in v):
+            return None
+        for k, x in zip(T, v):
+            T[k] += x
+    if T['fga'] < 30 or None in (ph, pa, total, l2):
+        return None
+    pos = T['fga'] - T['ore'] + T['tov'] + .44 * T['fta']
+    return dict(rit=pos - (K['a'] + K['b'] * total), Ts3=3 * (T['tpm'] - K['p3'] * T['tpa']), Ts2=2 * ((T['fgm'] - T['tpm']) - K['p2'] * (T['fga'] - T['tpa'])), TsL=T['ftm'] - K['pL'] * T['fta'],
+                Ttpa=T['tpa'], Tore=T['ore'], Tpf=T['pf'], Tfta=T['fta'], p1=ph + pa, l2=l2, to=total, amar=abs(ph - pa), asp=abs(sp or 0))
+
+
+def prevision(r):
+    p = M['m'] + sum(b * (r[f] - m) / s for f, m, s, b in zip(M['F'], M['mu'], M['sd'], M['b']))
+    return round(p, 2), ('menos' if p <= M['lo'] else 'mas' if p >= M['hi'] else None)
+
+
+def vuelta(eventos, resumen, lineas, mercados, anexar, leer):
+    """graba los partidos en el descanso; devuelve cuántos partidos conviene seguir de cerca"""
+    ya = {}
+    for x in leer('descanso.jsonl'):
+        ya.setdefault(x['id'], []).append(x['t'])
+    cerca, n = 0, 0
+    for e in {x['id']: x for x in eventos}.values():
+        st = e.get('status') or {}; ty = st.get('type') or {}; per = st.get('period')
+        if ty.get('state') != 'in':
+            continue
+        try:
+            mm = int(str(st.get('displayClock')).split(':')[0]) if ':' in str(st.get('displayClock')) else 0
+        except ValueError:
+            mm = 20
+        medio = ty.get('name') == 'STATUS_HALFTIME'
+        if medio or (per == 1 and mm < 8):
+            cerca += 1
+        v = ya.get(e['id'], [])
+        if not medio or len(v) >= 2 or (v and time.time() - v[-1] < 330):
+            continue
+        r = resumen(e['id'])
+        if not r:
+            continue
+        L = lineas(e['id'], r['pc']); pre, vivo = L.get('pre') or {}, L.get('vivo') or {}
+        ph, pa = [(r['eq'].get(q) or {}).get('pts') for q in ('home', 'away')]
+        f = dict(id=e['id'], t=round(time.time()), foto=len(v) + 1, nombre=e.get('name'), neutral=r['neutral'], ph=ph, pa=pa, pre=pre, vivo=vivo, box=r['box'], refs=[o['n'] for o in r['ofic'] if o.get('n')])
+        if vivo.get('total') and None not in (ph, pa):
+            x = rasgos(r['box'], ph, pa, pre.get('total'), pre.get('sp'), vivo['total'] - ph - pa)
+            if x:
+                f['p'], f['lado'] = prevision(x)
+        if len(v) == 0:
+            try:
+                f['kalshi'] = [[m.get('linea'), m.get('yes_ask'), m.get('no_ask')] for m in mercados(r) if m.get('f') == 'kalshi' and .25 < (m.get('no_ask') or 0) < .78]
+            except Exception as ex:
+                f['kalshi'] = str(ex)[:100]
+        anexar('descanso.jsonl', [f]); n += 1
+    if n:
+        print('descansos grabados', n)
+    return cerca

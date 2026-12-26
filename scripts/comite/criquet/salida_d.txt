@@ -1,0 +1,8 @@
+male 7089 empates 0.123
+female 2291 empates 0.379
+sin partido 120 {'cricket_most_sixes': {'n': 62, 'partidos': 40}, 'cricket_toss_match_double': {'n': 109, 'partidos': 61}}
+cricket_most_sixes 0.05 T (5, np.float64(2.082), np.float64(1.55)) E (5, np.float64(3.466), np.float64(4.58))
+cricket_most_sixes 0.1 T (3, np.float64(2.677), np.float64(1.4)) E (5, np.float64(3.466), np.float64(4.58))
+cricket_toss_match_double 0.03 T (4, np.float64(1.734), np.float64(2.01)) E (4, np.float64(0.194), np.float64(0.54))
+cricket_toss_match_double 0.06 T (4, np.float64(2.038), np.float64(1.85)) E (3, np.float64(0.153), np.float64(0.32))
+4 variantes

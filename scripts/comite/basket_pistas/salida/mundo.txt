@@ -1,0 +1,42 @@
+compras descartadas por precio incoherente 9 [('KXEUROLEAGUETOTAL-26APR101430BVGVIB', 'yes', 0.01, 0.5), ('KXEUROLEAGUETOTAL-26APR101430BVGVIB', 'no', 0.010000000000000009, 0.5), ('KXLNBPTOTAL-26SEP212115DIACAL', 'no', 0.26, 0.605), ('KXLNBPTOTAL-26SEP152200ABELOB', 'yes', 0.99, 0.615)]
+partidos 1163 {'KXEUROLEAGUETOTAL': 188, 'KXCBATOTAL': 173, 'KXEUROCUPTOTAL': 135, 'KXNBLTOTAL': 93, 'KXFIBAECUPTOTAL': 73, 'KXACBTOTAL': 60, 'KXBSLTOTAL': 58, 'KXBBLTOTAL': 52, 'KXBBSERIEATOTAL': 40, 'KXKBLTOTAL': 36, 'KXJBLEAGUETOTAL': 36, 'KXLNBELITETOTAL': 35, 'KXLNBPTOTAL': 32, 'KXNBBTOTAL': 31, 'KXVTBTOTAL': 26, 'KXISLTOTAL': 21, 'KXABATOTAL': 20, 'KXFIBACHAMPTOTAL': 18, 'KXSLBTOTAL': 14, 'KXLKLTOTAL': 13, 'KXSBLTOTAL': 9} marcador coherente 1.0
+fases {1: 463, 3: 351, 2: 349} z medio (1 y 2) 0.28 desv 17.2
+Mundo: todos                                                   uM | n   272 48.5%  -9.8% z -1.72 | n   196 52.6%  -1.4% z -0.20
+Mundo: todos                                                   uO | n   410 51.5%  -2.3% z -0.48 | n   299 48.8%  -8.8% z -1.62
+Mundo: memoria de los dos equipos corr 0.004
+Mundo: memoria de los dos equipos [bajo 20%]                   uM | n    45 48.9%  -8.3% z -0.59 | n    33 54.5%  -0.4% z -0.03
+Mundo: memoria de los dos equipos [alto 20%]                   uO | n    48 58.3% +15.4% z +1.07 | n    76 46.1% -14.8% z -1.37
+Mundo: local corr 0.026
+Mundo: local [bajo 20%]                                        uM | n    43 46.5% -14.3% z -1.01 | n    32 56.2%  +8.4% z +0.48
+Mundo: local [alto 20%]                                        uO | n    45 60.0% +14.7% z +1.03 | n    66 56.1%  +3.5% z +0.31
+Mundo: visitante corr 0.072
+Mundo: visitante [bajo 20%]                                    uM | n    33 42.4% -21.5% z -1.32 | n    50 56.0%  +3.6% z +0.27
+Mundo: visitante [alto 20%]                                    uO | n    42 50.0%  -6.9% z -0.47 | n    74 47.3% -10.6% z -0.96
+Mundo: nivel reciente de la liga corr 0.001
+Mundo: nivel reciente de la liga [bajo 20%]                    uM | n    60 41.7% -23.0% z -1.92 | n    52 48.1%  -6.7% z -0.48
+Mundo: nivel reciente de la liga [alto 20%]                    uO | n    79 46.8% -10.8% z -1.00 | n    61 47.5% -11.2% z -0.92
+                     n      z     M     O
+serie                                    
+KXABATOTAL          15  -1.85 -0.04 -0.03
+KXACBTOTAL          46   5.94  0.12  0.25
+KXBBLTOTAL          47  -0.62  0.03  0.02
+KXBBSERIEATOTAL     31   4.53 -0.35 -0.01
+KXBSLTOTAL          45  -1.71  0.08 -0.27
+KXCBATOTAL         101   0.52 -0.04 -0.13
+KXEUROCUPTOTAL     104  -2.88  0.04 -0.15
+KXEUROLEAGUETOTAL  152  -0.36 -0.06 -0.08
+KXFIBACHAMPTOTAL    11  -9.72  0.49 -0.37
+KXFIBAECUPTOTAL     36   0.97 -0.19 -0.06
+KXISLTOTAL          14  -0.69 -0.11  0.31
+KXJBLEAGUETOTAL      6  11.12 -0.63  0.94
+KXKBLTOTAL          11  -6.39  0.71 -0.63
+KXLKLTOTAL          10  -1.16 -0.65  0.01
+KXLNBELITETOTAL     30   6.15 -0.22  0.02
+KXLNBPTOTAL         32   2.89 -0.69  0.20
+KXNBBTOTAL           4  -4.55  0.91 -0.33
+KXNBLTOTAL          77  -0.65 -0.14 -0.01
+KXSBLTOTAL           9   8.79 -0.24  0.51
+KXSLBTOTAL          11   2.85 -0.57 -0.09
+KXVTBTOTAL          20   1.30  0.13  0.00
+
+variantes 10 · pasan a ciego 0 (por azar ~0.2)
