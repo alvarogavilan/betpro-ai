@@ -1,5 +1,5 @@
 {
- "t": "2026-12-26T10:48:30Z",
+ "t": "2026-12-26T11:47:30Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -44,18 +44,18 @@
    "football_match": 149,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 253,
+   "horse_racing_race": 256,
    "tennis_match": 2,
-   "greyhound_racing_race": 162
+   "greyhound_racing_race": 188
   },
   "2026-12-27": {
    "american_football_match": 10,
    "ice_hockey_match": 43,
    "rugby_union_match": 18,
    "football_match": 36,
-   "tennis_match": 2,
+   "tennis_match": 3,
    "basketball_match": 69,
-   "horse_racing_race": 47
+   "horse_racing_race": 51
   },
   "2026-12-28": {
    "american_football_match": 3,
@@ -64,8 +64,8 @@
    "rugby_union_match": 1
   },
   "2026-12-29": {
-   "american_football_match": 1,
-   "football_match": 7,
+   "american_football_match": 2,
+   "football_match": 10,
    "ice_hockey_match": 1,
    "basketball_match": 1
   }
@@ -75,22 +75,22 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 44,
-  "2026-12-26": 461,
-  "2026-12-27": 94,
+  "2026-12-26": 478,
+  "2026-12-27": 99,
   "2026-12-28": 10,
-  "2026-12-29": 4
+  "2026-12-29": 7
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 82,
-  "2026-12-26": 549,
-  "2026-12-27": 213,
+  "2026-12-26": 573,
+  "2026-12-27": 218,
   "2026-12-28": 22,
-  "2026-12-29": 10
+  "2026-12-29": 14
  },
- "eventos_con_resultado": 1545,
+ "eventos_con_resultado": 1566,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -261,23 +261,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 19,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 3,
-    "roi": 87.2,
-    "z": 0.82,
-    "acierto": 66.7,
-    "ganancia_u": 2.62,
-    "clv": -7.41,
-    "n_clv": 3
+    "n": 4,
+    "roi": 40.4,
+    "z": 0.46,
+    "acierto": 50.0,
+    "ganancia_u": 1.62,
+    "clv": -9.73,
+    "n_clv": 4
    },
    "cierre": {
-    "n": 3,
-    "roi": 159.4,
-    "z": 1.9,
-    "acierto": 100.0,
-    "ganancia_u": 4.78
+    "n": 4,
+    "roi": 94.5,
+    "z": 1.08,
+    "acierto": 75.0,
+    "ganancia_u": 3.78
    },
    "pasa": false,
    "clv_apoya": false,
@@ -324,6 +324,28 @@
      }
     },
     {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 3.5,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
+     }
+    },
+    {
      "ev": "45514148",
      "nombre": "Terengganu FC vs Kuching City",
      "inicio": "2026-12-23T13:00:00Z",
@@ -357,25 +379,25 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 38,
-   "pendientes": 35,
+   "pendientes": 34,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 2,
-    "roi": 181.3,
-    "z": 2.06,
-    "acierto": 100.0,
-    "ganancia_u": 3.63,
-    "clv": -8.12,
-    "n_clv": 2
+    "n": 3,
+    "roi": 87.5,
+    "z": 0.82,
+    "acierto": 66.7,
+    "ganancia_u": 2.63,
+    "clv": -10.97,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 5,
-    "roi": 24.7,
-    "z": 0.29,
-    "acierto": 40.0,
-    "ganancia_u": 1.23
+    "n": 6,
+    "roi": 3.9,
+    "z": 0.05,
+    "acierto": 33.3,
+    "ganancia_u": 0.23
    },
    "pasa": false,
    "clv_apoya": false,
@@ -400,6 +422,28 @@
       "lluvia_previa_24h": 9.0,
       "lluvia_previa_72h": 10.7,
       "lluvia_pendiente_mm": 9.0
+     }
+    },
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 3.5,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
      }
     },
     {
@@ -436,23 +480,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 10,
-   "pendientes": 9,
+   "pendientes": 8,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 1,
-    "roi": 842.5,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 8.43,
-    "clv": -26.2,
-    "n_clv": 1
+    "n": 2,
+    "roi": 371.3,
+    "z": 0.79,
+    "acierto": 50.0,
+    "ganancia_u": 7.43,
+    "clv": -13.1,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 1,
-    "roi": 1176.4,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 11.76
+    "n": 2,
+    "roi": 538.2,
+    "z": 0.84,
+    "acierto": 50.0,
+    "ganancia_u": 10.76
    },
    "pasa": false,
    "clv_apoya": false,
@@ -478,6 +522,28 @@
       "lluvia_previa_72h": 10.7,
       "lluvia_pendiente_mm": 9.0
      }
+    },
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 4.699,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
+     }
     }
    ]
   },
@@ -491,25 +557,25 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 10,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 1,
-    "roi": 89.2,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 0.89,
-    "clv": -11.57,
-    "n_clv": 1
+    "n": 2,
+    "roi": -5.4,
+    "z": -0.06,
+    "acierto": 50.0,
+    "ganancia_u": -0.11,
+    "clv": -3.2,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 1,
-    "roi": 113.7,
-    "z": null,
-    "acierto": 100.0,
-    "ganancia_u": 1.14
+    "n": 2,
+    "roi": 6.8,
+    "z": 0.06,
+    "acierto": 50.0,
+    "ganancia_u": 0.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -534,6 +600,28 @@
       "lluvia_previa_24h": 9.0,
       "lluvia_previa_72h": 10.7,
       "lluvia_pendiente_mm": 9.0
+     }
+    },
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "Newcastle United Jets +1.0",
+     "mercado": "hc -1.0",
+     "cuota": 1.83,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
      }
     }
    ]
@@ -620,23 +708,23 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 19,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 3,
-    "roi": 56.5,
-    "z": 4.94,
-    "acierto": 100.0,
-    "ganancia_u": 1.7,
-    "clv": -6.51,
-    "n_clv": 3
+    "n": 4,
+    "roi": 17.4,
+    "z": 0.44,
+    "acierto": 75.0,
+    "ganancia_u": 0.7,
+    "clv": -9.21,
+    "n_clv": 4
    },
    "cierre": {
-    "n": 3,
-    "roi": 62.7,
-    "z": 2.38,
-    "acierto": 100.0,
-    "ganancia_u": 1.88
+    "n": 4,
+    "roi": 22.0,
+    "z": 0.49,
+    "acierto": 75.0,
+    "ganancia_u": 0.88
    },
    "pasa": false,
    "clv_apoya": false,
@@ -683,6 +771,28 @@
      }
     },
     {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.77,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
+     }
+    },
+    {
      "ev": "45514148",
      "nombre": "Terengganu FC vs Kuching City",
      "inicio": "2026-12-23T13:00:00Z",
@@ -716,23 +826,23 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 19,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 3,
-    "roi": -42.5,
-    "z": -0.74,
-    "acierto": 33.3,
-    "ganancia_u": -1.27,
-    "clv": 0.33,
-    "n_clv": 3
+    "n": 4,
+    "roi": -23.5,
+    "z": -0.52,
+    "acierto": 50.0,
+    "ganancia_u": -0.94,
+    "clv": 1.42,
+    "n_clv": 4
    },
    "cierre": {
-    "n": 3,
-    "roi": -100.0,
-    "z": null,
-    "acierto": 0.0,
-    "ganancia_u": -3.0
+    "n": 4,
+    "roi": -68.1,
+    "z": -2.14,
+    "acierto": 25.0,
+    "ganancia_u": -2.73
    },
    "pasa": false,
    "clv_apoya": true,
@@ -776,6 +886,28 @@
       "lluvia_previa_24h": 9.0,
       "lluvia_previa_72h": 10.7,
       "lluvia_pendiente_mm": 9.0
+     }
+    },
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.34,
+     "res": "g",
+     "g": 0.333,
+     "tiempo": {
+      "viento_kmh": 41.1,
+      "viento_mph": 25.5,
+      "racha_kmh": 56.5,
+      "lluvia_mm": 0.6,
+      "nieve_cm": 0.0,
+      "temp_c": 19.5,
+      "humedad": 80,
+      "lluvia_previa_24h": 22.8,
+      "lluvia_previa_72h": 47.0,
+      "lluvia_pendiente_mm": 22.8
      }
     },
     {
@@ -1745,23 +1877,72 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 15,
-   "pendientes": 15,
+   "pendientes": 13,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 2,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -2.0,
+    "clv": -26.34,
+    "n_clv": 2
    },
    "cierre": {
-    "n": 3,
-    "roi": 159.4,
-    "z": 1.9,
-    "acierto": 100.0,
-    "ganancia_u": 4.78
+    "n": 4,
+    "roi": 94.5,
+    "z": 1.08,
+    "acierto": 75.0,
+    "ganancia_u": 3.78
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45515836",
+     "nombre": "Bali United vs Persebaya Surabaya",
+     "inicio": "2026-12-26T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.04,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 1.4,
+      "viento_mph": 0.9,
+      "racha_kmh": 19.8,
+      "lluvia_mm": 4.8,
+      "nieve_cm": 0.0,
+      "temp_c": 26.8,
+      "humedad": 89,
+      "lluvia_previa_24h": 7.3,
+      "lluvia_previa_72h": 20.5,
+      "lluvia_pendiente_mm": 21.0
+     }
+    },
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.76,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 34.4,
+      "viento_mph": 21.4,
+      "racha_kmh": 46.8,
+      "lluvia_mm": 2.2,
+      "nieve_cm": 0.0,
+      "temp_c": 19.4,
+      "humedad": 85,
+      "lluvia_previa_24h": 38.1,
+      "lluvia_previa_72h": 70.3,
+      "lluvia_pendiente_mm": 70.3
+     }
+    }
+   ]
   },
   {
    "id": "ANT48-FU-VIENTO-LLUVIA-U25",
@@ -1773,23 +1954,50 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 16,
-   "pendientes": 16,
+   "pendientes": 15,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
+    "clv": -17.88,
+    "n_clv": 1
    },
    "cierre": {
-    "n": 3,
-    "roi": 159.4,
-    "z": 1.9,
-    "acierto": 100.0,
-    "ganancia_u": 4.78
+    "n": 4,
+    "roi": 94.5,
+    "z": 1.08,
+    "acierto": 75.0,
+    "ganancia_u": 3.78
    },
    "pasa": false,
    "clv_apoya": false,
-   "ultimas": []
+   "ultimas": [
+    {
+     "ev": "45500101",
+     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
+     "inicio": "2026-12-26T08:40:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 3.449,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 40.5,
+      "viento_mph": 25.1,
+      "racha_kmh": 55.1,
+      "lluvia_mm": 0.4,
+      "nieve_cm": 0.0,
+      "temp_c": 19.4,
+      "humedad": 81,
+      "lluvia_previa_24h": 21.4,
+      "lluvia_previa_72h": 40.9,
+      "lluvia_pendiente_mm": 40.9
+     }
+    }
+   ]
   },
   {
    "id": "ANT72-NFL-VIENTO12",
@@ -2183,18 +2391,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 73,
+   "senales": 75,
    "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 3,
-    "sin mercado": 7
+    "sin mercado": 8
    },
    "anticipada": {
-    "n": 62,
-    "roi": -20.2,
-    "z": -1.7,
-    "acierto": 43.5,
-    "ganancia_u": -12.55,
+    "n": 63,
+    "roi": -21.5,
+    "z": -1.83,
+    "acierto": 42.9,
+    "ganancia_u": -13.55,
     "clv": null,
     "n_clv": 0
    },
@@ -2204,28 +2412,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45517510",
-     "nombre": "Hapoel Acre vs Maccabi Ahi Nazareth",
-     "min": 24,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.56,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 26.2,
-      "racha_actual_kmh": 50.8,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 23.7,
-      "hora_obs": "2026-12-24T17:15",
-      "min": 24,
-      "viento_pre_kmh": 27.1,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.9
-     }
-    },
     {
      "ev": "45517512",
      "nombre": "Maccabi Yavne vs Maccabi Herzliya",
@@ -2532,6 +2718,28 @@
       "viento_pre_kmh": 17.7,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 0.0
+     }
+    },
+    {
+     "ev": "45515836",
+     "nombre": "Bali United vs Persebaya Surabaya",
+     "min": 27,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 1.74,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 6.4,
+      "racha_actual_kmh": 21.6,
+      "lluvia_actual_mm": 0.03,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 26.7,
+      "hora_obs": "2026-12-26T08:45",
+      "min": 27,
+      "viento_pre_kmh": 6.0,
+      "lluvia_pre_mm": 2.5,
+      "d_viento_kmh": 0.4
      }
     }
    ]
@@ -4257,19 +4465,19 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 93,
-   "pendientes": 10,
+   "senales": 105,
+   "pendientes": 9,
    "sin_apuesta": {
-    "sin mercado": 70
+    "sin mercado": 82
    },
    "anticipada": {
-    "n": 13,
-    "roi": -70.4,
-    "z": -4.26,
-    "acierto": 7.7,
-    "ganancia_u": -9.16,
-    "clv": -0.57,
-    "n_clv": 9
+    "n": 14,
+    "roi": -72.6,
+    "z": -4.7,
+    "acierto": 7.1,
+    "ganancia_u": -10.16,
+    "clv": -0.24,
+    "n_clv": 10
    },
    "cierre": {
     "n": 26,
@@ -4566,6 +4774,28 @@
       "lluvia_previa_72h": 5.2,
       "lluvia_pendiente_mm": 3.3
      }
+    },
+    {
+     "ev": "45519754",
+     "nombre": "08:03",
+     "inicio": "2026-12-26T08:03:00Z",
+     "sel": "I'M Fabulous",
+     "mercado": "win None",
+     "cuota": 1.91,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 18.1,
+      "viento_mph": 11.2,
+      "racha_kmh": 33.1,
+      "lluvia_mm": 1.8,
+      "nieve_cm": 0.0,
+      "temp_c": 18.5,
+      "humedad": 89,
+      "lluvia_previa_24h": 3.4,
+      "lluvia_previa_72h": 5.0,
+      "lluvia_pendiente_mm": 3.4
+     }
     }
    ]
   },
@@ -4579,96 +4809,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 370,
-   "pendientes": 20,
+   "pendientes": 17,
    "sin_apuesta": {
     "sin mercado": 190,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 159,
-    "roi": -27.4,
-    "z": -3.78,
-    "acierto": 26.4,
-    "ganancia_u": -43.62,
-    "clv": -8.49,
-    "n_clv": 145
+    "n": 162,
+    "roi": -27.0,
+    "z": -3.76,
+    "acierto": 27.2,
+    "ganancia_u": -43.69,
+    "clv": -8.29,
+    "n_clv": 148
    },
    "cierre": {
-    "n": 293,
-    "roi": -17.7,
+    "n": 296,
+    "roi": -17.5,
     "z": -2.61,
-    "acierto": 31.4,
-    "ganancia_u": -51.74
+    "acierto": 31.8,
+    "ganancia_u": -51.81
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516916",
-     "nombre": "08:44",
-     "inicio": "2026-12-24T08:44:00Z",
-     "sel": "Just A Duke",
-     "mercado": "win None",
-     "cuota": 1.99,
-     "res": "g",
-     "g": 0.97,
-     "tiempo": {
-      "viento_kmh": 11.6,
-      "viento_mph": 7.2,
-      "racha_kmh": 31.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 29.5,
-      "humedad": 41,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45516917",
-     "nombre": "09:08",
-     "inicio": "2026-12-24T09:08:00Z",
-     "sel": "Sunset Claudius",
-     "mercado": "win None",
-     "cuota": 2.36,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 9.1,
-      "viento_mph": 5.7,
-      "racha_kmh": 25.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.4,
-      "humedad": 46,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45516915",
-     "nombre": "09:32",
-     "inicio": "2026-12-24T09:32:00Z",
-     "sel": "Zambora Bliss",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "g",
-     "g": 1.215,
-     "tiempo": {
-      "viento_kmh": 9.1,
-      "viento_mph": 5.7,
-      "racha_kmh": 25.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.4,
-      "humedad": 46,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45516914",
      "nombre": "09:56",
@@ -4932,6 +5096,72 @@
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45519787",
+     "nombre": "07:58",
+     "inicio": "2026-12-26T07:58:00Z",
+     "sel": "Paw Harkonnen",
+     "mercado": "win None",
+     "cuota": 1.76,
+     "res": "g",
+     "g": 0.745,
+     "tiempo": {
+      "viento_kmh": 25.7,
+      "viento_mph": 15.9,
+      "racha_kmh": 49.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.4,
+      "humedad": 80,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45519769",
+     "nombre": "08:17",
+     "inicio": "2026-12-26T08:17:00Z",
+     "sel": "Opawa Fannin",
+     "mercado": "win None",
+     "cuota": 1.48,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 26.7,
+      "viento_mph": 16.6,
+      "racha_kmh": 55.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.3,
+      "humedad": 78,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45519767",
+     "nombre": "08:39",
+     "inicio": "2026-12-26T08:39:00Z",
+     "sel": "Secret Bandit",
+     "mercado": "win None",
+     "cuota": 1.18,
+     "res": "g",
+     "g": 0.176,
+     "tiempo": {
+      "viento_kmh": 26.7,
+      "viento_mph": 16.6,
+      "racha_kmh": 55.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.3,
+      "humedad": 78,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -4995,10 +5225,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 17,
+   "senales": 19,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 17
+    "sin mercado": 19
    },
    "anticipada": {
     "n": 0,
