@@ -1,0 +1,21 @@
+física, debutante: +0.144 golpes (n 16379, z +4.81)
+física, ya jugó allí: -0.033 golpes (n 71051, z -2.51)
+
+### Golf corte (memoria larga) · cortes ('2026-07-02', '2026-09-03') · variantes 3 · evaluables 3 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.1)
+  G8 debutante                       debutante → No                                                 |  -14.4% n  216 z-1.62 |   -8.5% n  129 z-1.17
+  G9 memoria larga buena             ≤−0,3 → Sí                                                     |  -14.8% n  252 z-3.46 |  -15.9% n  135 z-2.31
+  G10 memoria larga mala             ≥+0,3 → No                                                     |   -7.1% n  294 z-1.13 |  -15.4% n  108 z-1.61
+
+### Golf top 20 (memoria larga) · cortes ('2026-06-18', '2026-08-20') · variantes 2 · evaluables 2 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.1)
+  G8 debutante                       debutante → No                                                 |   -4.3% n  308 z-1.23 |   -4.6% n  154 z-1.21
+  G9 memoria larga buena             ≤−0,3 → Sí                                                     |  -33.2% n  277 z-3.82 |   -6.1% n  144 z-0.74
+
+### Golf top 10 (memoria larga) · cortes ('2026-06-18', '2026-08-20') · variantes 3 · evaluables 3 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.1)
+  G8 debutante                       debutante → No                                                 |   -2.8% n  220 z-1.19 |   +0.6% n  104 z+0.29
+  G9 memoria larga buena             ≤−0,3 → Sí                                                     |  -39.5% n  234 z-3.80 |  +24.6% n  121 z+0.77
+  G10 memoria larga mala             ≥+0,3 → No                                                     |   -2.0% n  256 z-0.64 |   -4.1% n   87 z-0.95
+
+### Golf duelos (memoria larga) · cortes ('2026-07-17', '2026-08-29') · variantes 3 · evaluables 3 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.1)
+  G8 debutante                       a favor del que tiene ≥8 rondas allí                           |   -7.4% n  199 z-0.91 |  -13.1% n  118 z-1.81
+  G9 memoria larga buena             mejor por ≥0,3                                                 |   +2.5% n  114 z+0.23 |  +16.1% n   62 z+1.11
+  G10 memoria larga mala             rival con mala memoria                                         |   -7.8% n  134 z-0.67 |   -5.0% n   85 z-0.54

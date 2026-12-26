@@ -52,3 +52,8 @@ los duelos (mejor rival por ≥ 0,3). Fases y criterio de siempre; el CIEGO solo
 Foto: última vela de Kalshi cerrada ≥ 10 min antes de la hora de ESPN (≤ 12 h), horquilla ≤ 0,10. M1: memoria del piloto en el circuito = Σ(puesto − su puesto medio en las 36 carreras previas) / (n + 4), años
 anteriores (≥ 60 días), n ≥ 3; buena (≤ −2 y ≤ −4 puestos) → Sí, mala → No. M2: circuitos de pelotón (Daytona, Talladega, Atlanta), donde el caos iguala: No a los que cotizan ≥ 0,40 y Sí a los de < 0,40 (top 3/5/10/20).
 M3: memoria del piloto contra el precio (u 0,03 y 0,06), a favor y en contra. M4: Sí y No por tramo de precio. NASCAR (tres series juntas) y F1 por separado; ciclismo, MotoGP e IndyCar solo M4.
+
+## Enmienda 5 (datos del examen de golf; escrita antes de correrlo)
+El examen de la enmienda 2 se corre UNA vez, al acabar esta descarga (PGA 2013-26 y circuito europeo 2015-26), con lo que ESPN haya dado; no se repite con más ni con menos años.
+Nota: el primer intento del examen se cortó por un error de programa sin imprimir nada; al revisarlo faltaba PGA 2023 (no pedido por error mío) y se baja antes de correrlo. ESPN no da jugadores del circuito europeo de casi todo 2018 y de 2019.
+La enmienda 3 (G8-G10) sí se había visto sin PGA 2023 (0 pasan); se repite igual con los datos completos.

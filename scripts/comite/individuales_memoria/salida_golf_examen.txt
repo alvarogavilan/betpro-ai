@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/ag/individuales/scripts/comite/individuales_memoria/golf_examen.py", line 11, in <module>
+    A, _, na = conj(sys.argv[1]); B, X, nb = conj(sys.argv[2]); OR = {x['k'] for x in A if x['m'] is not None and x['m'] >= .3}; S = [x for x in B if x['m'] is not None and x['m'] >= .3]; N = [x for x
+                                                  ~~~~~~~~^^^
+IndexError: list index out of range
