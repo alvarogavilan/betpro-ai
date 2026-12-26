@@ -11631,5 +11631,41 @@
   "lon": -2.716,
   "fuente": "wikipedia:Hereford",
   "cubierta": false
+ },
+ "Woodside Road|World|GB-ENG": {
+  "nombre": "Woodside Road",
+  "ciudad": "World",
+  "pais": "GB-ENG",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.2359,
+  "lon": -2.2727,
+  "fuente": "geocoding:Worlds End",
+  "cubierta": false
+ },
+ "Estadio da Luz|Portugal|PRT": {
+  "nombre": "Estadio da Luz",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 64642,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.7527,
+  "lon": -9.1847,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estadio Vicente Rosales|Santiago del Estero|ARG": {
+  "nombre": "Estadio Vicente Rosales",
+  "ciudad": "Santiago del Estero",
+  "pais": "ARG",
+  "capacidad": 3900,
+  "intentos": 1,
+  "v": 4,
+  "lat": -27.7305,
+  "lon": -64.2441,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
