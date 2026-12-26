@@ -6,7 +6,7 @@ jobs:
   datos:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { b: ['pga:2020-2022', 'pga:2017-2019', 'pga:2013-2016', 'eur:2020-2023', 'eur:2015-2019'] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { b: ['pga:2013-2016', 'eur:2015-2019', 'eur:2020-2020'] } }
     env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: '1' }
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,9 @@ jobs:
           def http(u, n=4):
               d = pide(u, n)
               if d and 'scoreboard' in u: d['events'] = [e for e in d.get('events') or [] if e.get('id')]
+              if d and 'scoreboard' in u:
+                  for e in d['events']:
+                      for c in e.get('competitions') or []: c['competitors'] = [k for k in c.get('competitors') or [] if k.get('id')]
               return d
           h.http = http; h.main('d', '${{ matrix.b }}')
           P
