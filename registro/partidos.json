@@ -3909,5 +3909,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873153":{
+"id":"NFL:401873153",
+"liga":"NFL",
+"ko":1798406700.0,
+"home":"KC",
+"away":"SF",
+"hn":[
+"Kansas City",
+"Kansas City Chiefs",
+"Chiefs",
+"Chiefs"
+],
+"an":[
+"San Francisco",
+"San Francisco 49ers",
+"49ers",
+"49ers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Kansas City",
+"estado":"MO",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
