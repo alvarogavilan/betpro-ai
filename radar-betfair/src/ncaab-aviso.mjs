@@ -60,7 +60,7 @@ export function veredicto(j, R) {
   const c = j?.header?.competitions?.[0]; if (!c) return null;
   const st = c.status?.type?.name || ''; if (/CANCEL|POSTPON|FORFEIT/i.test(st)) return { estado: 'nula', marcador: '', detalle: 'suspendido: se devuelve' };
   if (!c.status?.type?.completed) return null;
-  const de = (l) => Number(c.competitors?.find((x) => x.homeAway === l)?.score), h = de('home'), a = de('away'); if (!(h > 0 && a > 0)) return null;
+  const de = (l) => Number(c.competitors?.find((x) => x.homeAway === l)?.score), h = de('home'), a = de('away'); if (!(h >= 0 && a >= 0 && h + a > 0)) return null;   // en béisbol un equipo puede quedarse a 0
   const tot = h + a, mas = R.lado === 'OVER', e = (l) => (tot === l ? 'nula' : (tot < l) !== mas ? 'ganada' : 'perdida');
   return { estado: e(R.linea), marcador: `${h}-${a}`, detalle: `${tot} puntos (línea ${coma(R.linea)})`, ...(R.otras?.length ? { otras: R.otras.map((l) => ({ linea: l, estado: e(l) })) } : {}) };
 }

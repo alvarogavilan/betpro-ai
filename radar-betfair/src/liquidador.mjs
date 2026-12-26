@@ -21,7 +21,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', pista: '🏟️ Pista NCAAB', descanso: '⏸️ Descanso NCAAB', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
+const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', pista: '🏟️ Pista NCAAB', descanso: '⏸️ Descanso NCAAB', beisbol: '⚾ Béisbol', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -119,6 +119,12 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
   if (r.tipo === 'ncaab' || r.tipo === 'pista' || r.tipo === 'descanso') {   // árbitros, pista y descanso: total de puntos con el resumen de ESPN del propio partido
     let j; try { j = await json(fetchFn, `${ESPN}/basketball/mens-college-basketball/summary?event=${R.evento}`); } catch { return null; }
     return (await import('./ncaab-aviso.mjs')).veredicto(j, R);
+  }
+  if (r.tipo === 'beisbol') {   // frío y viento: total de carreras con el resumen de ESPN
+    let j; try { j = await json(fetchFn, `${ESPN}/baseball/${R.liga}/summary?event=${R.evento}`); } catch { return null; }
+    const v = (await import('./ncaab-aviso.mjs')).veredicto(j, R); if (!v || v.estado === 'nula') return v;
+    v.detalle = v.detalle.replace('puntos', 'carreras');
+    return (await import('./beisbol-tiempo.mjs')).nulo(j, R) ? { estado: 'nula', marcador: v.marcador, detalle: 'no se jugaron 9 entradas: se devuelve' } : v;
   }
   if (r.tipo === 'valor') {
     const lg = DIV_ESPN[R.div]; if (!lg) return null;
@@ -261,6 +267,8 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   if (pi.length) l.push(`🏟️ <b>Pista NCAAB desde el inicio:</b> ${pi.filter((r) => r.estado === 'ganada').length} de ${pi.length} acertadas · ${eu(pi.reduce((s, r) => s + beneficio(r), 0))}`);
   const de = ct.filter((r) => r.tipo === 'descanso' && !r.papel);
   if (de.length) l.push(`⏸️ <b>Descanso NCAAB desde el inicio:</b> ${de.filter((r) => r.estado === 'ganada').length} de ${de.length} acertadas · ${eu(de.reduce((s, r) => s + beneficio(r), 0))}`);
+  const bb = ct.filter((r) => r.tipo === 'beisbol' && !r.papel);
+  if (bb.length) l.push(`⚾ <b>Béisbol (frío y viento) desde el inicio:</b> ${bb.filter((r) => r.estado === 'ganada').length} de ${bb.length} acertadas · ${eu(bb.reduce((s, r) => s + beneficio(r), 0))}`);
   const cb = ct.filter((r) => r.tipo === 'cubierto');
   if (cb.length) l.push(`💰 <b>Pago anticipado cubierto desde el inicio:</b> ${cb.filter((r) => r.premio).length} premios en ${cb.length} · ${eu(cb.reduce((s, r) => s + beneficio(r), 0))}`);
   if (dobles) l.push(dobles);

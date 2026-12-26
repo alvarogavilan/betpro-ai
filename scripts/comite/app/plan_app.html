@@ -702,8 +702,8 @@ Cuota mínima 1,87 · Importe 100 €
   // varias veces al día) y, si el navegador lo permite, el libro público de GitHub (se reescribe al cerrar cada pick).
   var PK = {}, LIBRO_URL = 'https://raw.githubusercontent.com/alvarogavilan/betpro-ai/registro-picks/app/libro.json';
   var ACT = {t: null, fuente: 'copia de la app'}, vm = hoyISO().slice(0, 7), selDia = null, DB = null;
-  var ICO = {directo: '⏱️', empate: '⚽', nba: '🏀', nfl: '🌬️', ncaab: '👨‍⚖️', pista: '🏟️', descanso: '⏸️', esports: '🎮', valor: '💶', tenis: '🎾', cubierto: '💰'};
-  var NOMT = {directo: 'Directo', empate: 'Empate', nba: 'NBA', nfl: 'Viento NFL', ncaab: 'Árbitros NCAAB', pista: 'Pista NCAAB', descanso: 'Descanso NCAAB', esports: 'Esports', valor: 'Valor', tenis: 'Tenis', cubierto: 'Pago anticipado cubierto'};
+  var ICO = {directo: '⏱️', empate: '⚽', nba: '🏀', nfl: '🌬️', ncaab: '👨‍⚖️', pista: '🏟️', descanso: '⏸️', beisbol: '⚾', esports: '🎮', valor: '💶', tenis: '🎾', cubierto: '💰'};
+  var NOMT = {directo: 'Directo', empate: 'Empate', nba: 'NBA', nfl: 'Viento NFL', ncaab: 'Árbitros NCAAB', pista: 'Pista NCAAB', descanso: 'Descanso NCAAB', beisbol: 'Béisbol (frío y viento)', esports: 'Esports', valor: 'Valor', tenis: 'Tenis', cubierto: 'Pago anticipado cubierto'};
   var rango = function(p){ return (p.estado === 'pendiente' ? 0 : 1e13) + (Date.parse(p.liq || p.enviado || 0) || 0); };
   function meter(lista, fuente, t){
     var cambio = false;
