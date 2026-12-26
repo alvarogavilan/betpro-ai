@@ -38,3 +38,9 @@ Memoria (K 20, vida media 2 años, 15 %) de (puntos 2.ª mitad − línea 2H) po
 **S. Pretemporada.** Causa: cada entrenador decide si se la juega o no y lo repite cada agosto; el mercado es pequeño. Datos: ESPN (workflow propio en esta rama, solo lectura pública). El entrenador es el de la semana 1 de esa temporada en nflverse. Las reglas van fijas, sin nada que ajustar, así que **todo el periodo es ciego**: memoria con días anteriores, vida media 4 años, K = 6, y se apuesta si |memoria| ≥ 1 punto.
 S1 hándicap: seguir a (memoria del entrenador local − la del visitante). S2 total: suma de las dos memorias → Más/Menos según signo. S3 primera semana de pretemporada (y partido del Salón de la Fama) → Menos. S4 última semana de pretemporada → Menos.
 Cuota real de ESPN o 1,909. Aprueba con z ≥ 2,4, n ≥ 100, mayoría de temporadas y aguantando umbral 0,5 y 1,5, vida media 2 y 8, y sin los 3 mejores entrenadores.
+
+## Veredicto final (26/12/2026): NO aprueba nada. 186 variantes (169 + 13 + 4)
+- 1.ª ronda: por azar deberían haber pasado ENTRENO+ELEGIR ~3,8 de 149 evaluables; pasó 1 y falló a ciegas. 2.ª mitad: 0 de 13 pasan. Pretemporada (939 partidos, 678 con total; todo ciego): S1 −0,3 % (n 572), S2 −3,3 % (n 480), S3 −3,9 % (n 222), S4 −2,2 % (n 203).
+- **La memoria que funciona en universitario no existe en la NFL**: la línea ya recoge estadio, techo, entrenador, QB, superficie y pateador.
+- Límite: con ~270 partidos por temporada, llegar a z 2,4 exige un ROI de +13 % en 290 apuestas. Se descartan ventajas grandes, no una de 2-4 %.
+- Avisos de datos: el estado de `weekly_rosters` hasta 2015 filtra el futuro (jugadores «RES» que sí jugaron ese día) y no se ha usado. El techo abierto o cerrado se anota al empezar, así que esa prueba era optimista. La lluvia y el viento de 2006-21 son ERA5 (tiempo real, no previsión).
