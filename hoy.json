@@ -1,19 +1,45 @@
 {
- "t": "2026-12-25T21:17:02.419Z",
+ "t": "2026-12-26T14:58:01.179Z",
  "fd_modificado": "2026-12-24T14:45:11.000Z",
  "candidatos": [
   {
    "div": "B1",
    "liga": "Pro League (Bélgica)",
-   "inicio": "2026-12-26T12:30:00.000Z",
-   "local": "Club Brugge",
-   "visitante": "Charleroi",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Kortrijk",
+   "visitante": "Cercle Brugge",
+   "lado": "A",
+   "equipo": "Cercle Brugge",
+   "b365": 2.6,
+   "lay": 2.52,
+   "vl": 107,
+   "ql": 0.0192
+  },
+  {
+   "div": "B1",
+   "liga": "Pro League (Bélgica)",
+   "inicio": "2026-12-27T17:30:00.000Z",
+   "local": "Gent",
+   "visitante": "Antwerp",
    "lado": "H",
-   "equipo": "Club Brugge",
-   "b365": 1.38,
-   "lay": 1.38,
-   "vl": 34,
-   "ql": -0.0056
+   "equipo": "Gent",
+   "b365": 1.67,
+   "lay": 1.67,
+   "vl": 100,
+   "ql": -0.0081
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Everton",
+   "visitante": "Sunderland",
+   "lado": "H",
+   "equipo": "Everton",
+   "b365": 1.85,
+   "lay": 1.85,
+   "vl": 6432,
+   "ql": -0.0093
   },
   {
    "div": "E0",
@@ -24,9 +50,9 @@
    "lado": "A",
    "equipo": "Brighton",
    "b365": 1.91,
-   "lay": 1.92,
-   "vl": 1559,
-   "ql": -0.0148
+   "lay": 1.76,
+   "vl": 3671,
+   "ql": 0.0757
   },
   {
    "div": "E0",
@@ -38,7 +64,7 @@
    "equipo": "Liverpool",
    "b365": 1.57,
    "lay": 1.53,
-   "vl": 409,
+   "vl": 17864,
    "ql": 0.0189
   },
   {
@@ -50,9 +76,100 @@
    "lado": "H",
    "equipo": "Newcastle",
    "b365": 3.9,
-   "lay": 3.8,
-   "vl": 1349,
-   "ql": 0.0111
+   "lay": 3.75,
+   "vl": 2568,
+   "ql": 0.0247
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-27T16:30:00.000Z",
+   "local": "Man United",
+   "visitante": "Nott'm Forest",
+   "lado": "A",
+   "equipo": "Nott'm Forest",
+   "b365": 3.6,
+   "lay": 3.6,
+   "vl": 882,
+   "ql": -0.0145
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2026-12-27T19:00:00.000Z",
+   "local": "Crystal Palace",
+   "visitante": "Arsenal",
+   "lado": "A",
+   "equipo": "Arsenal",
+   "b365": 1.44,
+   "lay": 1.44,
+   "vl": 5061,
+   "ql": -0.0062
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Blackburn",
+   "visitante": "Birmingham",
+   "lado": "H",
+   "equipo": "Blackburn",
+   "b365": 3.6,
+   "lay": 3.6,
+   "vl": 204,
+   "ql": -0.0145
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Cardiff",
+   "visitante": "Millwall",
+   "lado": "H",
+   "equipo": "Cardiff",
+   "b365": 2.1,
+   "lay": 1.99,
+   "vl": 1,
+   "ql": 0.0447
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Lincoln",
+   "visitante": "West Brom",
+   "lado": "H",
+   "equipo": "Lincoln",
+   "b365": 4.2,
+   "lay": 4.1,
+   "vl": 1343,
+   "ql": 0.0088
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Portsmouth",
+   "visitante": "Watford",
+   "lado": "A",
+   "equipo": "Watford",
+   "b365": 4,
+   "lay": 4,
+   "vl": 73,
+   "ql": -0.0151
+  },
+  {
+   "div": "E1",
+   "liga": "Championship",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "QPR",
+   "visitante": "Bristol City",
+   "lado": "H",
+   "equipo": "QPR",
+   "b365": 1.67,
+   "lay": 1.66,
+   "vl": 58,
+   "ql": -0.0021
   },
   {
    "div": "E1",
@@ -60,25 +177,90 @@
    "inicio": "2026-12-26T15:00:00.000Z",
    "local": "Wolves",
    "visitante": "Swansea",
+   "lado": "A",
+   "equipo": "Swansea",
+   "b365": 6,
+   "lay": 5.8,
+   "vl": 116,
+   "ql": 0.0173
+  },
+  {
+   "div": "E2",
+   "liga": "League One",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Mansfield",
+   "visitante": "Barnsley",
    "lado": "H",
-   "equipo": "Wolves",
-   "b365": 1.55,
-   "lay": 1.56,
-   "vl": 37,
-   "ql": -0.0136
+   "equipo": "Mansfield",
+   "b365": 1.95,
+   "lay": 1.96,
+   "vl": 192,
+   "ql": -0.0149
+  },
+  {
+   "div": "E2",
+   "liga": "League One",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Milton Keynes Dons",
+   "visitante": "Leyton Orient",
+   "lado": "A",
+   "equipo": "Leyton Orient",
+   "b365": 4.2,
+   "lay": 4,
+   "vl": 649,
+   "ql": 0.0342
+  },
+  {
+   "div": "E2",
+   "liga": "League One",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Notts County",
+   "visitante": "Cambridge",
+   "lado": "A",
+   "equipo": "Cambridge",
+   "b365": 4.1,
+   "lay": 3.9,
+   "vl": 764,
+   "ql": 0.0356
+  },
+  {
+   "div": "E2",
+   "liga": "League One",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Peterboro",
+   "visitante": "Wycombe",
+   "lado": "A",
+   "equipo": "Wycombe",
+   "b365": 2.4,
+   "lay": 2.36,
+   "vl": 216,
+   "ql": 0.0051
   },
   {
    "div": "E3",
    "liga": "League Two",
    "inicio": "2026-12-26T15:00:00.000Z",
-   "local": "Barnet",
-   "visitante": "Colchester",
-   "lado": "H",
-   "equipo": "Barnet",
-   "b365": 1.53,
-   "lay": 1.53,
-   "vl": 10,
-   "ql": -0.007
+   "local": "Cheltenham",
+   "visitante": "Port Vale",
+   "lado": "A",
+   "equipo": "Port Vale",
+   "b365": 1.85,
+   "lay": 1.85,
+   "vl": 2018,
+   "ql": -0.0093
+  },
+  {
+   "div": "E3",
+   "liga": "League Two",
+   "inicio": "2026-12-26T15:00:00.000Z",
+   "local": "Tranmere",
+   "visitante": "Accrington",
+   "lado": "A",
+   "equipo": "Accrington",
+   "b365": 3.5,
+   "lay": 3.25,
+   "vl": 253,
+   "ql": 0.0619
   },
   {
    "div": "SC0",
@@ -89,9 +271,9 @@
    "lado": "H",
    "equipo": "Celtic",
    "b365": 1.2,
-   "lay": 1.22,
-   "vl": 90,
-   "ql": -0.02
+   "lay": 1.21,
+   "vl": 2862,
+   "ql": -0.0118
   }
  ]
 }
