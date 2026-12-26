@@ -9,7 +9,7 @@
  "partido": "Dunfermline Athletic – Raith Rovers",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 81)",
  "cuota": 1.6,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "sco.2",
   "evento": "401878499",
@@ -17,5 +17,8 @@
   "minuto": 81,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-0",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2026-12-26T18:27:07.968Z"
 }
