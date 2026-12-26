@@ -44,6 +44,11 @@ línea. Mercados (8): 1.ª entrada 6, 10, 15 y 20 overs; 2.ª entrada 6 y 20 ove
  (4) ritmo necesario ≥ +1,5 / ≤ −1,5 por over frente a lo que se anota desde ese punto en ese estadio; (5) lanzadores que quedan: calidad media de los overs restantes en el cuartil malo/bueno (over 10 y 15);
  (6) bateadores que quedan (≥3 wickets caídos) en el cuartil bueno/malo; (7) el precio cae o sube ≥15 puntos entre dos momentos seguidos; (8) favorito claro del inicio (≥60 %) que ahora está <45 %;
  (9) últimos 5 overs de la 1.ª entrada ≥60 / ≤35 carreras; (10) Power Surge (2 overs con campo cerrado que elige quien batea desde el over 11): ya gastado o sin gastar en el over 15 de cada entrada.
+**E3 (añadido tras ver ENTRENO y ELEGIR de E1/E2, con el CIEGO cerrado).** La foto del precio incluye todo el over N y parte del N+1 (`alineacion.py`): el precio ya sabe MÁS que nuestro estado. Desde el descanso el modelo
+ propio añade información al precio en las dos fases. Regla nueva: p = logística(a·logit(precio) + b·logit(modelo)), con a y b ajustados solo con fases anteriores (ENTRENO → se prueba en ELEGIR; ENTRENO+ELEGIR → CIEGO), en el
+ descanso y tras los overs 4, 6 y 10 de la 2.ª entrada; se compra si p × cuota neta ≥ 1 + e, e ∈ {0,03; 0,06; 0,10}; una apuesta por partido (primer momento). El modelo se mejora mirando SOLO la log-pérdida en cricsheet (sin precios) en otras ligas.
+ Contraste independiente: la misma receta en el descanso con Polymarket T20 (antes solo previsto con el modelo solo) y Kalshi ODI.
+
 **D. Mercados derivados de Polymarket.** Más seises: modelo de seises por equipo (memoria k = 5, estadio y quién batea primero) frente al precio, ventaja ≥5 y ≥10 puntos. Doble sorteo+partido: precio frente a 0,5 × ganador, ventaja ≥3 y ≥6.
  Mejor bateador: once inicial/puesto en el orden no publicado en los datos → no se prueba.
 
