@@ -1,0 +1,45 @@
+name: Críquet - descarga de datos (bola a bola con hora y precios de Kalshi)
+# Solo datos públicos sin clave para scripts/comite/criquet. Los guarda en la release biblioteca-datos.
+on:
+  workflow_dispatch:
+    inputs:
+      parte:
+        description: 'espn | kalshi'
+        required: true
+      desde:
+        description: 'AAAAMMDD (espn)'
+        default: '20251001'
+      hasta:
+        description: 'AAAAMMDD (espn)'
+        default: '20261225'
+      muestra:
+        description: 'máximo de partidos o mercados (0 = todos; con muestra no se sube nada)'
+        default: '0'
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      MINUTOS: '240'
+      PARTE: ${{ inputs.parte }}
+      DESDE: ${{ inputs.desde }}
+      HASTA: ${{ inputs.hasta }}
+      MUESTRA: ${{ inputs.muestra }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/criquet
+      - run: |
+          mkdir d
+          if [ "$PARTE" = espn ]; then python3 scripts/comite/criquet/descarga.py espn d "$DESDE" "$HASTA" "$MUESTRA"
+          else python3 scripts/comite/criquet/descarga.py kalshi d "$MUESTRA"; fi
+          ls -la d
+      - if: inputs.muestra == '0'
+        run: |
+          cd d; S=""; [ "$PARTE" = espn ] && S="_${DESDE}"
+          for f in *.gz; do mv "$f" "criquet__${f%.jsonl.gz}${S}.jsonl.gz"; done
+          gh release upload biblioteca-datos criquet__* --clobber -R ${{ github.repository }}
