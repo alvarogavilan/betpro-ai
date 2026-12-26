@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+// Béisbol y tiempo → MENOS carreras, ANTES del partido. Dos reglas congeladas el 26/12/2026:
+//  · frío:   universitario de EE. UU. con ≤ 10 °C previstos (scripts/comite/beisbol_universitario: 396 apuestas 2024-26, 63,0 %, +17,8 %, z 3,92).
+//  · viento: primavera de la MLB, ≥ 6 mph en contra del bateador (scripts/comite/hockey_beisbol: 142 apuestas 2020-25, 70,8 %, +33,8 %, z 4,69).
+// Avisa entre 1 y 7 horas antes, con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
+import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
+import { minBetfair, cuando } from './nfl-viento.mjs';
+import { enviarTelegram, ultimoId } from './envio.mjs';
+import { cargarSalud } from './vigilante.mjs';
+
+/** Aciertos prudentes (60-70 % de la ventaja medida); la cuota mínima deja al menos un 3 %. De más segura a menos. */
+export const REGLAS = {
+  frio: { est: 'BEISBOL_FRIO', titulo: 'BÉISBOL CON FRÍO', ico: '🥶', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', max: 10,
+    escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 72 }, { puntos: 1, cuotaMin: 1.57, acierto: 66 }, { puntos: 0, cuotaMin: 1.73, acierto: 60 }] },
+  viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
+    escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] } };
+const PARQUES = JSON.parse(fs.readFileSync(new URL('./beisbol-parques.json', import.meta.url), 'utf8'));
+const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/baseball', CORE = 'https://sports.core.api.espn.com/v2/sports/baseball/leagues';
+const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const js = async (f, u) => { const r = await f(u, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u.split('?')[0]}`); return r.json(); };
+const ymd = (t) => new Date(t).toISOString().slice(0, 10);
+/** Componente del viento hacia fuera (mph): negativa = en contra del bateador. dir = de dónde sopla. */
+export const haciaFuera = (v, dir, grados) => v * Math.cos(((dir + 180 - grados) * Math.PI) / 180);
+/** Media de 3 horas desde el inicio + 30 min (como en el estudio del frío). */
+export function mediaTemp(h, inicio) {
+  const i = h?.time?.indexOf(new Date(Date.parse(inicio) + 30 * 60e3).toISOString().slice(0, 13) + ':00') ?? -1; if (i < 0) return null;
+  const x = h.temperature_2m.slice(i, i + 3).filter((v) => v != null); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : null;
+}
+/** Hora más cercana al inicio (como en el estudio del viento). */
+export function vientoEn(h, inicio, grados) {
+  const i = h?.time?.indexOf(new Date(Math.round(Date.parse(inicio) / 3600e3) * 3600e3).toISOString().slice(0, 13) + ':00') ?? -1;
+  return i < 0 || h.wind_speed_10m[i] == null || h.wind_direction_10m[i] == null ? null : haciaFuera(h.wind_speed_10m[i], h.wind_direction_10m[i], grados);
+}
+const previsiones = new Map();
+async function prevision(f, lat, lon) {
+  const k = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+  if (!previsiones.has(k)) previsiones.set(k, js(f, `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=mph&timezone=UTC&forecast_days=3`).then((d) => d.hourly).catch(() => null));
+  return previsiones.get(k);
+}
+const ESTADOS = Object.fromEntries('AL:Alabama,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming,DC:District of Columbia'.split(',').map((x) => x.split(':')));
+const lugares = new Map();
+async function lugar(f, ciudad, estado) {
+  const k = `${ciudad}|${estado}`; if (!ciudad || !estado) return null;
+  if (!lugares.has(k)) lugares.set(k, js(f, `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ciudad)}&count=20&countryCode=US`).then((d) => (d.results || []).find((x) => x.admin1 === (ESTADOS[estado] || estado)) || null).catch(() => null));
+  return lugares.get(k);
+}
+/** Total de carreras previo (mediana de casas, sin las «Live»). */
+export function totalDe(items) {
+  const x = (items || []).filter((o) => !/live/i.test(o.provider?.name || '')).map((o) => Number(o.overUnder)).filter((t) => t >= 5 && t <= 30).sort((a, b) => a - b);
+  return x.length ? x[Math.floor((x.length - 1) / 2)] : null;
+}
+/** Partidos de una liga que empiezan dentro de [min, max] horas, sin techo. */
+export async function proximos(liga, ahora, f = globalThis.fetch, min = 1, max = 7) {
+  const V = new Map();
+  for (const d of new Set([ymd(ahora - 12 * 3600e3), ymd(ahora), ymd(+ahora + 12 * 3600e3)])) for (const e of (await js(f, `${ESPN}/${liga}/scoreboard?dates=${d.replace(/-/g, '')}&limit=400`)).events || []) V.set(e.id, e);
+  return [...V.values()].flatMap((e) => { const c = e.competitions?.[0], h = (Date.parse(e.date) - ahora) / 3600e3, eq = (l) => c?.competitors?.find((x) => x.homeAway === l)?.team;
+    return c && h >= min && h <= max && e.status?.type?.state === 'pre' && c.venue?.indoor !== true && eq('home') && eq('away') ? [{ id: String(e.id), inicio: new Date(e.date).toISOString(), tipo: e.season?.type, local: eq('home').displayName, localId: eq('home').id, visitante: eq('away').displayName, sede: c.venue, odds: c.odds }] : []; });
+}
+const linea = async (f, liga, p) => totalDe((p.odds || []).map((o) => ({ ...o }))) ?? totalDe((await js(f, `${CORE}/${liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items);
+export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, log = console.log) {
+  const R = REGLAS[clave], P = await proximos(R.liga, ahora, f), out = [], C = { partidos: P.length, conSitio: 0, cumplen: 0, conLinea: 0 };
+  for (const p of P) {
+    let dato = null;
+    if (clave === 'frio') {
+      let a = p.sede?.address; if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
+      const g = await lugar(f, a?.city, a?.state); if (!g) continue; C.conSitio++;
+      dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`;
+    } else {
+      if (p.tipo !== 1) continue; const n = norm(p.sede?.fullName), g = Object.values(PARQUES).find((x) => n && (n.startsWith(norm(x[0])) || norm(x[0]).startsWith(n))); if (!g) continue; C.conSitio++;
+      const w = vientoEn(await prevision(f, g[1], g[2]), p.inicio, g[3]); if (w == null || w > -R.min) continue; dato = -w; p.ciudad = g[0];
+    }
+    C.cumplen++; const to = await linea(f, R.liga, p); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; } C.conLinea++;
+    out.push({ clave, id: p.id, inicio: p.inicio, local: p.local, visitante: p.visitante, ciudad: p.ciudad, total: to, dato: Math.round(dato * 10) / 10 });
+  }
+  log(`${clave}: ${JSON.stringify(C)}`); return out;
+}
+export function preparar(p) { const base = Math.floor(p.total - 0.5) + 0.5, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
+export function texto(a, importe, num = null, ahora = Date.now()) {
+  const { p, pel } = a, R = REGLAS[p.clave], m = pel[0], c = cuando(p.inicio, ahora);
+  return `🚨${R.ico}🚨 <b>APUESTA CON DINERO · ${R.titulo}</b> 🚨${R.ico}🚨\n━━━━━━━━━━━━━━━━\n📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n⏳ <b>${c.falta}</b> · PREPARTIDO, <u>no es en directo</u>\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
+    `━━━━━━━━━━━━━━━━\n⚾ <b>${esc(p.visitante)} @ ${esc(p.local)}</b>\n${R.nombre} · ${esc(p.ciudad)}\n\n` +
+    `🎯 <b>MENOS de ${coma(m.linea)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
+    `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → ${R.ruta} → partido → Total de carreras (alternativos)\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\nSi te dan una línea más alta con esa cuota, mejor. Más baja, no.\n\n` +
+    `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>Menos de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n` +
+    (p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
+}
+export function ficha(a, importe, ahora = new Date()) {
+  const { p, elegida: m, pel } = a, R = REGLAS[p.clave];
+  return { id: `beis-${p.id}-${p.clave}`, tipo: 'beisbol', especialista: R.est, enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`, seleccion: `Menos de ${coma(m.linea)} carreras (${p.clave})`, cuota: m.cuotaMin, importe, estado: 'pendiente',
+    resolver: { evento: p.id, liga: R.liga, linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total } };
+}
+/** En primavera un partido cortado antes de 9 entradas se devuelve; en el universitario la paliza (7 entradas) cuenta. */
+export const nulo = (j, R) => R.liga === 'mlb' && Number(j?.header?.competitions?.[0]?.status?.period || 9) < 9;
+export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = (e) => enPausa(e) } = {}) {
+  const hechos = new Set(leer(libro, 4).map((r) => r.id)); let n = 0, papel = 0;
+  for (const clave of Object.keys(REGLAS)) {
+    let xs = []; try { xs = await buscar(clave, +ahora, f, log); } catch (e) { log(`${clave}: ${e.message}`); }
+    for (const p of xs) {
+      const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; hechos.add(r.id);
+      if (prueba) { log(texto(a, importe, 1, +ahora).replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
+      if (q) { anotar(libro, [{ ...r, papel: true }]); papel++; continue; }
+      const num = siguienteNumero(libro, ahora); if (!(await enviar(texto(a, importe, num, +ahora), { intentos: 2 }))) { log(`Telegram no respondió: ${r.id}`); continue; }
+      anotar(libro, [{ ...r, num }]); marcarMensaje(libro, r.id, id()); n++;
+    }
+  }
+  if (!prueba && n + papel) sinc(libro, 'Picks béisbol (tiempo)');
+  log(`béisbol y tiempo: ${n} avisos, ${papel} en papel`); return n;
+}
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) { const L = process.argv[2] || 'registro'; cargarSalud(L); avisar(L, { prueba: process.argv.includes('--prueba') }).catch((e) => { console.error(e.message); process.exitCode = 1; }); }

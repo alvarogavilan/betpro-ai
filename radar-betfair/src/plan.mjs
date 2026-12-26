@@ -36,7 +36,7 @@ export function deBase(x, b = banca(), h = horquilla()) {
  *  scripts/comite/calculo_total). Sobre la base de 100 €: el directo, que es el más fiable, va a 150 €; el resto a 50 €.
  *  Frente a todo a 100 €: +24 % de beneficio esperado, más probabilidad de acabar en verde (71 % frente a 68 %) y menos bache.
  *  CARTERA_PLANA=1 vuelve a 100 € en todo. */
-export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5, NFL_VIENTO: 1, NCAAB_ARBITROS: 0.5, NCAAB_PISTA: 0.5, NCAAB_DESCANSO: 0.5 };
+export const CARTERA = { P1T_2GOLES: 1.5, NBA2_K2: 0.5, TENIS_ATP: 0.5, GRATIS_EMPATE: 0.5, ESPORTS: 0.5, NFL_VIENTO: 1, NCAAB_ARBITROS: 0.5, NCAAB_PISTA: 0.5, NCAAB_DESCANSO: 0.5, BEISBOL_FRIO: 0.5, BEISBOL_VIENTO: 0.5 };
 export function pesoCartera(estrategia, h = horquilla(), env = process.env) { return h && env.CARTERA_PLANA !== '1' ? (CARTERA[estrategia] ?? 1) : 1; }
 const conPeso = (x, est, h) => { const k = pesoCartera(est, h); return k === 1 ? x : Math.max(5, Math.round((x * k) / 5) * 5); };
 /** Política final (scripts/comite/arbitro/politica_final.py, a ciegas dic 2025–dic 2026, picks que se envían hoy):
@@ -55,7 +55,11 @@ export const SALUD = {};
  *  no tenga muestra para pausarlo solo. QUITAR_PAUSA_MANUAL=1 las desactiva todas.
  *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
  *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
-export const PAUSA_MANUAL = {  NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
+export const PAUSA_MANUAL = {
+  // 26/12/2026: señales muy fuertes con pocos casos en el ciego (85 y 38); se decide antes de febrero de 2027
+  BEISBOL_FRIO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
+  BEISBOL_VIENTO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
+   NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
   // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar
   TENIS_ATP: 'pausa manual: el Elo pierde con datos de 2025-26 (−1 a −15 %); solo en papel hasta repetir el examen',
   // 25/12/2026: el usuario no quiere nada en prueba en Telegram; el empate no tiene ventaja demostrada (la encogida es +0,2 %)

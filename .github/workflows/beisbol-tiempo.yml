@@ -1,0 +1,28 @@
+# Béisbol con frío (universitario) y con viento en contra (primavera de la MLB) → Menos carreras. radar-betfair/src/beisbol-tiempo.mjs
+# En pausa solo apunta en papel. De febrero a mayo, cada 2 horas en horario de partidos.
+name: beisbol-tiempo
+on:
+  workflow_dispatch:
+    inputs:
+      prueba: { description: 'si = enseña lo que haría, sin enviar ni apuntar', default: 'no' }
+  schedule:
+    - cron: '17 12-22/2 * 2-5 *'
+permissions: { contents: write }
+concurrency: { group: beisbol-tiempo, cancel-in-progress: false }
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BANCA: ${{ vars.BANCA || '10000' }}
+      APUESTA_MIN: ${{ vars.APUESTA_MIN || '50' }}
+      APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - run: git clone -q --depth 5 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+      - env:
+          PRUEBA: ${{ inputs.prueba }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+        run: node radar-betfair/src/beisbol-tiempo.mjs registro $([ "$PRUEBA" = si ] && echo --prueba)
