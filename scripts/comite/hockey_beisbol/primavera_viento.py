@@ -18,6 +18,7 @@ O = {}
 for s, x in S.items():
     c, q = sum(v * np.cos(b) for v, b in x), sum(v * np.sin(b) for v, b in x); R_ = np.hypot(c, q) / sum(v for v, _ in x)
     if len(x) >= 15 and R_ >= .5: O[s] = np.arctan2(q, c)
+N = {r['sede']: (r['sn'], r['lat'], r['lon']) for r in P}; json.dump({str(s): dict(nombre=N[s][0], lat=N[s][1], lon=N[s][2], grados_hacia_centro=round(float(np.degrees(o) % 360), 1), muestras=len(S[s])) for s, o in O.items()}, open(os.path.join(A, 'orientaciones_primavera.json'), 'w'), ensure_ascii=False, indent=0)
 print('parques con orientación', len(O), 'de', len(S)); sal, of = [], []
 for r in D.itertuples():
     c = [x for x in idx.get((r.dd, r.hh.replace('Oakland ', '')), []) if x[0]['rl'] == r.gl and x[0]['rv'] == r.gv]; y = (np.nan, np.nan)
