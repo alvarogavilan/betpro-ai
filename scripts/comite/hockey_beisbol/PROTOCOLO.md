@@ -51,3 +51,7 @@ En primavera el viento hacia dentro ≥ 10 → Menos da +32 % (n 58) en ENTRENO,
 - **Etiqueta oficial del estadio** (no usa previsión ni orientación deducida): hacia dentro ≥ 5 mph → Menos +17,5 % (n 194, z 2,62), las seis primaveras en positivo; ≥ 8 +24,9 % (n 97, z 2,71). En 2024-25: +15,0 % (n 70) y −5,0 % (n 24).
 - **Escalonado:** carreras − línea va de −2,0 (dentro 6-10 mph) y −1,2 (dentro > 10) a +1,7 (fuera 6-10) y +1,3 (fuera > 10).
 - Dudas: en 61 de 142 partidos la etiqueta oficial dice lo contrario que la previsión (y aun así ganan +22,5 %); casi todo sale de Florida (+37,1 %, n 109) frente a Arizona (+15,9 %, n 25); 2025 es flojo con las dos medidas.
+
+### Prueba en años no usados (26/12, `primavera_fisica.py`)
+Kalshi no tuvo totales de primavera en 2026 (solo ganador), así que no hay prueba de precio nueva. Efecto en carreras dentro del mismo campo y año, con la etiqueta oficial ≥ 5 mph en contra: **2015-19 −0,86 ± 0,30** (n 398), 2020-25 −1,26 ± 0,30, 2026 −0,67 ± 0,64 (n 110).
+El efecto existe, pero en los años limpios es más o menos la mitad que en los de la regla (previsto ≥ 6: −1,89). Lo esperable es bastante menos que +33,8 %. **Sigue en papel en 2027.**
