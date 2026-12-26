@@ -8,14 +8,14 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | FU-VIENTO-FUERTE-U25 | 32 | +0.6 % | +0.0 | -3.3 % |
 | FU-LLUVIA-1P-U15 | 14 | +9.1 % | +0.5 | -4.6 % |
 | FU-CONTROL-INVERSO (control) | 14 | -11.7 % | -0.5 | -4.0 % |
-| FU-CONTROL-CALMA (control) | 44 | -21.4 % | -1.4 | -8.1 % |
+| FU-CONTROL-CALMA (control) | 45 | -19.9 % | -1.4 | -7.8 % |
 | ANT72-FU-VIENTO-LLUVIA-U25 | 13 | -30.3 % | -1.3 | -12.2 % |
 | ANT48-FU-VIENTO-LLUVIA-U25 | 11 | -42.6 % | -1.4 | -9.1 % |
-| DIR-FU-CONTROL-ESTABLE (control) | 108 | -10.4 % | -1.1 | — |
-| CA-LLUVIA-PREVIA-FAVORITO | 73 | -34.4 % | -2.3 | -12.7 % |
-| CA-LLUVIA-PREVIA-SEGUNDO | 74 | -26.7 % | -1.5 | -6.2 % |
+| DIR-FU-CONTROL-ESTABLE (control) | 110 | -8.7 % | -1.0 | — |
+| CA-LLUVIA-PREVIA-FAVORITO | 77 | -37.8 % | -2.6 | -12.6 % |
+| CA-LLUVIA-PREVIA-SEGUNDO | 78 | -30.4 % | -1.8 | -5.3 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 23 | -46.0 % | -2.1 | -19.2 % |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 23 | -4.1 % | -0.1 | -17.8 % |
-| CA-CONTROL-SECO-FAVORITO (control) | 96 | -29.3 % | -2.4 | -18.7 % |
+| CA-CONTROL-SECO-FAVORITO (control) | 101 | -27.8 % | -2.3 | -17.8 % |
 | GA-LLUVIA-FAVORITO | 30 | -45.3 % | -2.7 | -6.5 % |
 | GA-CONTROL-SECO-FAVORITO (control) | 179 | -27.5 % | -4.0 | -7.7 % |

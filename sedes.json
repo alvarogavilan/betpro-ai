@@ -12568,5 +12568,17 @@
   "lon": 147.5333,
   "fuente": "wikipedia:Temora, New South Wales",
   "cubierta": false
+ },
+ "Lloyd Noble Center|Norman, OK|USA": {
+  "nombre": "Lloyd Noble Center",
+  "ciudad": "Norman, OK",
+  "pais": "USA",
+  "capacidad": 11562,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.1874,
+  "lon": -97.4445,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
