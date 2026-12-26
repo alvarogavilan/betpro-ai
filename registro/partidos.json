@@ -3996,5 +3996,33 @@
 "wind":3.1,
 "gust":4.9,
 "lluvia":0.0
+},
+"NFL:401873154":{
+"id":"NFL:401873154",
+"liga":"NFL",
+"ko":1798420800.0,
+"home":"DAL",
+"away":"JAX",
+"hn":[
+"Dallas",
+"Dallas Cowboys",
+"Cowboys",
+"Cowboys"
+],
+"an":[
+"Jacksonville",
+"Jacksonville Jaguars",
+"Jaguars",
+"Jaguars"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Arlington",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
