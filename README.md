@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 17:21 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 17:32 UTC.
 
 ## Balance
 
@@ -94,7 +94,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-26 | directo_lab | Cambrian & Clydach – Cardiff Met University | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Rotherham United – Rochdale | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Real Bedford – Hitchin Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Farnborough – Farnham Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Farnborough – Farnham Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-1 al descanso | 0,00 € |
 | 2026-12-26 | directo_lab | Naft Maysan – Al-Gharraf | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Hemel Hempstead – Chesham United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Vision FC – Asante Kotoko SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
@@ -144,7 +144,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-26 | directo_lab | Folkestone Invicta – Dover Athletic | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Maidstone United – Billericay | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Ebbsfleet United – Dagenham & Redbridge | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-26 | directo_lab | Trefelin BGC – Briton Ferry | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Trefelin BGC – Briton Ferry | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-26 | directo_lab | Club Brugge – Royal Charleroi SC | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-26 | directo_lab | Bolton Wanderers – Burnley | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ✅ 2-1 | 0,00 € |
 | 2026-12-26 | directo_lab | Chiangrai United – Rayong FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
