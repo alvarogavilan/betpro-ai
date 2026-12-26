@@ -9,7 +9,7 @@
  "partido": "Hamilton Academical – Airdrieonians",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
  "cuota": 1.66,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.scotland-league-1",
   "evento": "ls1793431",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-26T19:43:38.453Z"
 }
