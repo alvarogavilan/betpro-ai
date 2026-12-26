@@ -9,7 +9,27 @@ from motor import compra, ultimo, coste, nivel
 from base_nombres import casa
 from sitios import sitio, nn
 from memorias import Cinta, exp10, marcador
-V = pickle.load(open(sys.argv[2], 'rb')); TI = json.load(gzip.open(sys.argv[3]))['datos']; R = pickle.load(open(sys.argv[1], 'rb')); R.sort(key=lambda e: e['ini']); D = 86400.
+V = pickle.load(open(sys.argv[2], 'rb')); TI = json.load(gzip.open(sys.argv[3]))['datos']; R = pickle.load(open(sys.argv[1], 'rb')); D = 86400.
+# Kalshi (opcional, 5.º argumento): casa por jugadores y fecha; lo que no está en Polymarket se añade con el torneo de Sackmann
+KB = {}
+if len(sys.argv) > 5:
+    KE = pickle.load(open(sys.argv[5], 'rb')); IX = defaultdict(list); SX = defaultdict(list); nk = Counter(); F_ = V['F']
+    for e in R:
+        if not e['dobles'] and not e['junior']: IX[(e['sexo'], frozenset(map(nn, e['jug'])))].append(e)
+    for sx_, w_, l_, f_, c_, su_, nv_, pr_ in zip(F_.sx, F_.w, F_.l, F_.f.values.astype('datetime64[s]').astype(float), F_.c, F_.su, F_.niv, F_.prin): SX[(sx_, frozenset((w_, l_)))].append((f_, c_, su_, str(nv_), pr_))
+    TORN = {}
+    for (k, sx_, dob), v in KE.items():
+        v['id'] = 'K' + k + sx_ + str(dob); a = [e for e in IX.get((sx_, frozenset(v['J'])), []) if abs(e['ini'] - v['ini']) < 2 * D] if not dob else []
+        s_ = v['serie']; niv = 'dobles' if dob else 'challenger' if s_ == 'KXATPCHALLENGERMATCH' else 'wta125' if 'CHALLENGER' in s_ else 'wta' if 'WTA' in s_ else 'atp'
+        if a:
+            e = min(a, key=lambda e: abs(e['ini'] - v['ini'])); inv = nn(e['jug'][0]) != v['J'][0]; nk['en Polymarket'] += 1
+            KB[e['id']] = [(t, (1 - w if inv else w) if w in (0, 1) else w, l, p, c, y) for t, w, l, p, c, y in v['bets']]; e['kq'] = None if v['q'] is None else 1 - v['q'] if inv else v['q']; continue
+        z = [x for x in SX.get((sx_, frozenset(v['J'])), []) if -3 * D < v['ini'] - x[0] < 18 * D] if not dob else []
+        z = z[0] if z else None; nk['Sackmann' if z else 'dobles' if dob else 'sin torneo'] += 1
+        if z and z[3] == 'G': niv = 'gs_f' if sx_ == 'F' else 'gs_m'
+        KB[v['id']] = v['bets']; R.append(dict(id=v['id'], ini=v['ini'], junior=False, dobles=dob, sexo=sx_, jug=v['J'], torneo='=' + (z[1] if z else '?'), sup2=z[2] if z else None, sup=None, pais=None, alt=0, clasif=False, dep='kalshi', niv=niv, X=None, gana=v.get('gana'), nulo=False, ml=dict(ops=np.zeros((0, 4), np.float32), lados=v['J']), M={}, kq=v['q']))
+    print('Kalshi', nk)
+R.sort(key=lambda e: e['ini'])
 F = V['F']; FT = F.f.values.astype('datetime64[s]').astype(float); JH = defaultdict(list)
 for t, sx, w, l, a, b in zip(FT, F.sx, F.w, F.l, F[['wsa', 'wra', 'wsw', 'wrw', 'wn', 'nw']].values.tolist(), F[['lsa', 'lra', 'lsw', 'lrw', 'ln', 'nl']].values.tolist()): JH[(sx, w)].append((t, a)); JH[(sx, l)].append((t, b))
 HH = defaultdict(list)
@@ -58,7 +78,7 @@ for e in R:
     while pend and pend[0][0] <= t - 2 * 3600:          # memoria: solo partidos empezados ≥2 h antes… y con final conocido (+4 h)
         _, upd = pend.pop(0)
         for d_, k, x in upd: d_[k][0] += x; d_[k][1] += 1
-    sx = e['sexo']; J = [nn(x) for x in e['jug']]; n = 'dobles' if e['dobles'] else (e.get('niv') or nivel(e)); c, sede = sitio(e['torneo']); su = e.get('sup2') or e.get('sup')
+    sx = e['sexo']; J = [nn(x) for x in e['jug']]; n = 'dobles' if e['dobles'] else (e.get('niv') or nivel(e)); c, sede = (e['torneo'][1:], None) if e['torneo'][:1] == '=' else sitio(e['torneo']); su = e.get('sup2') or e.get('sup')
     f = dict(id=e['id'], ini=t, tor=e['torneo'], sx=sx, J=J, niv=n, c=c, su=su, pais=e.get('pais'), alt=e.get('alt') or 0, clasif=e['clasif'], dep=e['dep'], X=e.get('X'), gana=e['gana'], nulo=e['nulo'])
     v = vel(sx, c, su, t); f['v'] = v[0] if v else None; f['vn'] = v[1] if v else 0; f['est'] = [estilo(sx, p, t) for p in J] if not e['dobles'] else [None, None]
     f['h2h'] = [sum(x < t - 16 * D for x in HH.get((sx, J[i], J[1 - i]), [])) for i in (0, 1)]; f['esp'] = [especial(sx, p, v[0], su, t) if v and not e['dobles'] else None for p in J]
@@ -68,7 +88,7 @@ for e in R:
     sc = marcador(e.get('marcador') or ''); X = e.get('X')
     if not e['dobles'] and X and e['gana'] is not None and len(sc) >= 2:
         w = e['gana']; bo5 = n == 'gs_m'; CIN.pon((t + 4 * 3600, sx, J[w], J[1 - w], X[w]['elo'] - X[1 - w]['elo'], ' '.join(f'{a}-{b}' if w == 0 else f'{b}-{a}' for a, b in sc), bo5, (su or '')[:5], c, str(MANO.get((sx, J[w]))), str(MANO.get((sx, J[1 - w]))), X[w]['rank'], X[1 - w]['rank']))
-    q = ultimo(e['ml']['ops'], -1, 1440, 0); q = q if q is not None else None; f['q'] = q; E[e['id']] = f; ch[n] += 1; upd = []
+    q = ultimo(e['ml']['ops'], -1, 1440, 0); q = q if q is not None else None; q = e.get('kq') if q is None else q; f['q'] = q; E[e['id']] = f; ch[n] += 1; upd = []
     for m in e['M'].values():
         tp = m['tipo'].replace('tennis_', ''); o = m['ops']
         if not len(o) or not m['lados'] or len(m['lados']) != 2: continue
@@ -96,5 +116,5 @@ for e in R:
         ps = [p] if not e['dobles'] else p.split()   # dobles: apellidos
         if v and not e['dobles']: ULTV[(sx, p)] = (t, v[0], su, e['torneo'])
         if fr: FINP[(sx, p)] = (t, t + fr * 60, e['torneo'])
-pickle.dump(dict(E=E, B=dict(BETS)), open(sys.argv[4], 'wb'), protocol=4)
+pickle.dump(dict(E=E, B=dict(BETS), K=KB), open(sys.argv[4], 'wb'), protocol=4)
 print(ch); print('con velocidad', sum(f['v'] is not None for f in E.values()), 'con estilo ambos', sum(None not in f['est'] for f in E.values()), 'tiempo', sum(f['met'] is not None for f in E.values()), 'apuestas', Counter(x[0] for v in BETS.values() for x in v))

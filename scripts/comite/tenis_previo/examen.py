@@ -1,14 +1,26 @@
 """Examen ENTRENO/ELEGIR de las familias del protocolo. El CIEGO no se imprime salvo con el argumento «ciego» (solo para lo que pasa).
+FUENTE (env): P = Polymarket, K = Kalshi, PK = Polymarket y, si no hay compra ahí, Kalshi.
 Uso: python3 -W ignore examen.py <tab.pkl> <salida.txt> [ciego]"""
-import sys, os, pickle, math
+import sys, os, pickle, math, re
 A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [A, os.path.join(A, '..', 'tenis_fondo')]
 from collections import defaultdict, Counter
 from datetime import datetime, timezone
 from motor import Libro
-T = pickle.load(open(sys.argv[1], 'rb')); E, BT = T['E'], T['B']; CIEGO = len(sys.argv) > 3; LOG = open(sys.argv[2], 'w')
+T = pickle.load(open(sys.argv[1], 'rb')); E, BT = T['E'], T['B']; CIEGO = len(sys.argv) > 3; FU = os.environ.get('FUENTE', 'P'); KT = T.get('K', {}); BT = KT if FU == 'K' else BT if FU == 'P' else {i: BT.get(i, []) + KT.get(i, []) for i in set(BT) | set(KT)}; LOG = open(sys.argv[2], 'w')
 def P(*a): s = ' '.join(map(str, a)); print(s); LOG.write(s + '\n')
 B = Libro(); GR = lambda n: 'principal' if n in ('atp', 'wta', 'gs_m', 'gs_f') else 'itf' if n in ('itf_m', 'itf_f', 'utr') else 'dobles' if n == 'dobles' else 'menor'
-LONG = {}   # huso aproximado por país para la hora local
+# tiempo por ciudad (Challenger, ITF): solo si la hora local del partido es creíble (8-24 h); si no, la ciudad está mal localizada
+MET = {}
+if os.environ.get('TIEMPO'):
+    import gzip, json; from zoneinfo import ZoneInfo
+    TC = json.load(gzip.open(os.environ['TIEMPO'])); mal = Counter(); bien = Counter(); TMP = {}
+    for e in E.values():
+        n = re.sub(r', Qualification.*|\b(M|W)\d+\b|\bITF\b|\d+|\bIndoors?\b|\+H', '', e['tor']).strip()
+        if e['met'] or n not in TC['sitio'] or 'Indoor' in e['tor']: continue
+        z = TC['sitio'][n][4]; h = datetime.fromtimestamp(e['ini'], ZoneInfo(z)).hour; (bien if 8 <= h <= 23 else mal)[n] += 1
+        x = [TC['datos'].get(f'{n}|{datetime.fromtimestamp(e["ini"] + 3600 * k, timezone.utc):%Y-%m-%dT%H}') for k in (0, 1)]; x = [y for y in x if y and None not in y]
+        if x: TMP[e['id']] = (n, [sum(y[i] for y in x) / len(x) for i in range(5)])
+    MET = {i: v for i, (n, v) in TMP.items() if mal[n] <= .1 * (bien[n] + mal[n])}; P('tiempo por ciudad', len(TMP), 'usables', len(MET))
 HUSO = dict(USA=-5, CAN=-5, MEX=-6, BRA=-3, ARG=-3, CHI=-3, COL=-5, PER=-5, ECU=-5, GBR=1, ESP=2, FRA=2, ITA=2, GER=2, SUI=2, AUT=2, NED=2, BEL=2, SWE=2, CZE=2, POL=2, CRO=2, SRB=2, HUN=2, ROU=3, GRE=3, TUR=3, EGY=3, TUN=1, MAR=1, KAZ=5, UZB=5, IND=5.5, CHN=8, JPN=9, KOR=9, HKG=8, TPE=8, THA=7, AUS=10, NZL=12, QAT=3, UAE=4, KSA=3, POR=1, SVK=2, SLO=2, BUL=3, RSA=2)
 def pon(e, fam, var, tp, who, li=None, lo=.05, hi=.95, grupos=True, inv=False):
     """compra real de «who» (0/1 jugador, 'M' más, 'm' menos) en el mercado tp"""
@@ -129,7 +141,7 @@ for e in E.values():
                 par(e, 'R1 riesgo de retirada', f'tasa ≥{th} y rival <0,03', 0 if r[0] >= r[1] else 1) if min(r) < .03 else None
         if max(r) < .02: pon(e, 'R1 riesgo de retirada', 'nadie se retira → Sí se completa', 'completed_match', 'M', hi=.995); pon(e, 'R1 riesgo de retirada', 'nadie se retira → No se completa', 'completed_match', 'm', lo=.005)
     # W1 tiempo
-    m = e['met']
+    m = e['met'] or MET.get(e['id'])
     if m and not e['niv'] == 'dobles':
         for nm, c in (('viento ≥15 km/h', m[2] >= 15), ('viento ≥20', m[2] >= 20), ('viento ≥25', m[2] >= 25), ('racha ≥40', m[3] >= 40), ('viento <8', m[2] < 8), ('calor ≥30', m[0] >= 30), ('frío <14', m[0] < 14), ('humedad ≥75', m[1] >= 75), ('humedad <35', m[1] < 35)):
             if not c: continue
@@ -182,4 +194,27 @@ for e in E.values():
             if abs(I) >= th:
                 j = 0 if I > 0 else 1; par(e, 'I índice pista × saque', f'I ≥{th}', j); hs(e, 'I índice pista × saque', f'I ≥{th}', j); hs(e, 'I índice pista × saque', f'I ≥{th}, el perjudicado', 1 - j)
                 if e['sx'] == 'M': par(e, 'I índice pista × saque', f'I ≥{th} hombres', j)
+    # K1 calibración por mercado, banda de precio y nivel (las dos fuentes)
+    if e['niv'] != 'dobles':
+        for t_, w, li, p, c, y in BT.get(e['id'], ()):
+            if t_ == 'completed_match' or not .05 <= p <= .95: continue
+            b = next((f'{x:.2f}-{z:.2f}' for x, z in zip((.05, .15, .3, .45, .55, .7, .85), (.15, .3, .45, .55, .7, .85, .96)) if x <= p < z), None)
+            who = {'M': 'Más', 'm': 'Menos'}.get(w) or ('' if q is None else 'fav' if (w == 0) == (q >= .5) else 'nofav')
+            sg = '' if t_ != 'game_handicap' or li is None else ' −' if li < 0 else ' +'
+            B.pon('K1 calibración', f'{t_}{sg} {who} {b}', e['ini'], e['id'], p, y, c); B.pon('K1 calibración', f'{t_}{sg} {who} {b} [{GR(e["niv"])}]', e['ini'], e['id'], p, y, c)
+            if e['sx']: B.pon('K1 calibración', f'{t_}{sg} {who} {e["sx"]}', e['ini'], e['id'], p, y, c)
+# D1 dobles con fases propias (50/25/25 % por fecha)
+DO = sorted([e for e in E.values() if e['niv'] == 'dobles' and any(b[0] in ('moneyline', 'set_handicap') for b in BT.get(e['id'], ()))], key=lambda e: e['ini'])
+if DO:
+    import motor
+    a, b = DO[len(DO) // 2]['ini'], DO[3 * len(DO) // 4]['ini']; f0 = motor.fase; motor.fase = lambda t: 'E' if t < a else 'L' if t < b else 'C'; P('dobles', len(DO), 'cortes', datetime.fromtimestamp(a, timezone.utc).date(), datetime.fromtimestamp(b, timezone.utc).date())
+    for e in DO:
+        circ = 'principal' if re.search('ATP|WTA|Open|Garros|Wimbledon|Masters', e['tor']) or 'KXATPDOUBLES' in e['tor'] else 'resto'
+        for l, (t_, w, li, p, c, y) in enumerate(BT[e['id']]):
+            if w not in (0, 1) or not .05 <= p <= .95: continue
+            b = next(f'{x:.2f}-{z:.2f}' for x, z in zip((.05, .2, .35, .5, .65, .8), (.2, .35, .5, .65, .8, .96)) if x <= p < z); n_ = t_ + ('' if li is None else f' {li:+g}')
+            for v in (b, f'{e["sx"]} {b}', 'favorito' if p > .55 else 'no favorito' if p < .45 else 'igualado', f'lado {w + 1}.º'): B.pon('D1b dobles', f'{n_} {v}', e['ini'], e['id'] + str(w), p, y, c)
+            m_ = e['mj'][w]
+            if m_[1] >= 5 and abs(m_[0] / (m_[1] + 10)) >= .05: B.pon('D1b dobles', f'{n_} memoria de la pareja {"≥+" if m_[0] > 0 else "≤−"}0,05', e['ini'], e['id'], p, y, c)
+    motor.fase = f0
 r = B.examen(P, ver_ciego=CIEGO, zmin=.8); pickle.dump(r, open(sys.argv[2] + '.pkl', 'wb'))
