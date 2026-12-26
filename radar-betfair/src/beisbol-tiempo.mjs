@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Béisbol y tiempo → MENOS carreras, ANTES del partido. Dos reglas congeladas el 26/12/2026:
-//  · frío:   universitario de EE. UU. con ≤ 10 °C previstos (scripts/comite/beisbol_universitario: 396 apuestas 2024-26, 63,0 %, +17,8 %, z 3,92).
+//  · frío:   universitario de EE. UU. con ≤ 10 °C previstos (scripts/comite/beisbol_universitario: 396 apuestas 2024-26, 63,0 %, +17,8 %, z 3,92;
+//            con la previsión del día antes 490, 61,8 %, +15,3 %, z 3,73). ACTIVA con dinero desde el 26/12/2026 (permiso del usuario).
 //  · viento: primavera de la MLB, ≥ 6 mph en contra del bateador (scripts/comite/hockey_beisbol: 142 apuestas 2020-25, 70,8 %, +33,8 %, z 4,69).
 // Avisa entre 1 y 7 horas antes, con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
