@@ -1,0 +1,22 @@
+{
+ "id": "dir-aus.1-401892116",
+ "tipo": "directo",
+ "enviado": "2026-12-26T09:05:51.356Z",
+ "inicio": "2026-12-26T09:05:51.356Z",
+ "partido": "Western Sydney Wanderers FC – Newcastle Jets",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.17,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.1",
+  "evento": "401892116",
+  "dia": "2026-12-26",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Western Sydney Wanderers vs Newcastle United Jets",
+  "sinMercado": true
+ },
+ "papel": true
+}
