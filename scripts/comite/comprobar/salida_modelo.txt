@@ -1,0 +1,53 @@
+exponente 0.92
+partidos 143914 ajuste 79402 comprobación 52158
+goles 1T/2T previstos y reales (comprobación) 2.682 2.735 | 1.193 1.21
+con todos los minutos 76395 de ellos en comprobación 24226
+goles en 45+ y 90+: 0.087 0.151
+a = 24.5
+
+minuto a minuto, partidos 24226
+gol más en la 1.ª parte      min 10: 53→57 | 59→61 | 64→65 | 70→70  todo 61.7→63.3
+gol más en la 1.ª parte      min 15: 48→52 | 54→57 | 59→60 | 66→65  todo 56.7→58.3
+gol más en la 1.ª parte      min 20: 43→47 | 49→51 | 53→54 | 60→60  todo 51.0→52.8
+gol más en la 1.ª parte      min 25: 37→41 | 42→45 | 47→47 | 53→53  todo 44.6→46.5
+gol más en la 1.ª parte      min 30: 31→34 | 35→38 | 39→40 | 45→45  todo 37.3→39.2
+gol más en la 1.ª parte      min 35: 23→27 | 27→29 | 30→31 | 35→35  todo 28.7→30.3
+2 goles más en la 1.ª parte  min 10: 18→20 | 23→24 | 27→28 | 35→34  todo 25.5→26.3
+2 goles más en la 1.ª parte  min 15: 14→16 | 18→20 | 23→23 | 29→28  todo 20.9→21.6
+2 goles más en la 1.ª parte  min 20: 11→12 | 14→15 | 18→18 | 23→22  todo 16.4→16.7
+2 goles más en la 1.ª parte  min 25: 8→9 | 11→11 | 13→13 | 17→17  todo 12.2→12.3
+2 goles más en la 1.ª parte  min 30: 5→6 | 7→7 | 9→8 | 12→12  todo 8.2→8.2
+2 goles más en la 1.ª parte  min 35: 3→3 | 4→4 | 5→5 | 7→6  todo 4.7→4.6
+gol más en el partido        min 15: 84→86 | 88→89 | 91→92 | 94→94  todo 89.7→90.2
+gol más en el partido        min 30: 79→81 | 84→85 | 87→88 | 91→91  todo 85.2→86.4
+gol más en el partido        min 45: 69→74 | 75→79 | 79→82 | 84→86  todo 76.8→80.1
+gol más en el partido        min 60: 57→61 | 62→65 | 67→68 | 74→74  todo 65.0→67.1
+gol más en el partido        min 70: 45→50 | 51→53 | 56→57 | 62→63  todo 53.5→55.7
+gol más en el partido        min 80: 32→36 | 36→39 | 40→41 | 46→47  todo 38.5→40.5
+2 goles más en el partido    min 15: 55→61 | 64→66 | 71→72 | 79→78  todo 66.9→69.1
+2 goles más en el partido    min 30: 46→52 | 54→57 | 61→63 | 70→70  todo 57.7→60.2
+2 goles más en el partido    min 45: 33→40 | 40→45 | 46→51 | 55→57  todo 43.5→48.2
+2 goles más en el partido    min 60: 20→24 | 26→27 | 31→31 | 39→38  todo 28.8→29.7
+2 goles más en el partido    min 70: 12→15 | 16→17 | 20→19 | 25→24  todo 18.3→18.5
+2 goles más en el partido    min 80: 6→6 | 8→7 | 9→9 | 13→11  todo 8.8→8.3
+temporada 2026-27, 0-0 en el 10: 55→57 | 61→65 | 64→66 | 70→71  todo 62.6→64.9 n 9059
+temporada 2026-27, 0-0 en el 15: 50→52 | 55→60 | 59→61 | 65→66  todo 57.3→59.7 n 7908
+temporada 2026-27, 0-0 en el 20: 44→46 | 49→54 | 53→54 | 59→60  todo 51.2→53.6 n 6855
+temporada 2026-27, 0-0 en el 25: 38→40 | 43→47 | 46→47 | 51→53  todo 44.5→46.7 n 5972
+temporada 2026-27, 0-0 en el 30: 31→32 | 35→39 | 38→39 | 43→43  todo 36.9→38.6 n 5183
+temporada 2026-27, 0-0 en el 35: 24→25 | 27→29 | 29→30 | 33→34  todo 28.3→29.6 n 4519
+
+solo con descanso/final, todos los partidos de comprobación
+gol en la 1.ª parte      ≥1: 58→61 | 64→66 | 69→70 | 74→74 | 80→80
+gol en la 1.ª parte      ≥2: 21→24 | 27→29 | 33→34 | 39→38 | 47→46
+goles en la 2.ª parte    ≥1: 65→69 | 72→75 | 77→79 | 81→82 | 87→86
+goles en la 2.ª parte    ≥2: 29→34 | 37→40 | 43→45 | 50→51 | 60→57
+antes       gana local     23→19 | 35→33 | 44→43 | 53→54 | 66→70
+antes       empate         18→17 | 23→23 | 25→26 | 28→29 | 31→32
+antes       gana visitante 14→11 | 23→20 | 30→29 | 38→39 | 53→57
+antes       ambos marcan   36→42 | 45→49 | 52→53 | 58→58 | 66→62
+al descanso gana local     3→4 | 18→18 | 38→39 | 74→71 | 95→94
+al descanso empate         3→3 | 14→15 | 25→26 | 37→37 | 43→43
+al descanso gana visitante 1→1 | 7→8 | 24→23 | 53→51 | 86→85
+al descanso ambos marcan   18→21 | 28→29 | 46→49 | 60→62 | 100→100
+4780 equipos 170 ligas 266 KB

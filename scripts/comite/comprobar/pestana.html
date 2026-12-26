@@ -1,0 +1,55 @@
+<div role="tabpanel" id="comp-ap" aria-labelledby="t-comp-ap" hidden>
+  <section>
+    <h1>Comprueba tu apuesta</h1>
+    <p class="lead">Sube la captura de Bet365 y te digo qué probabilidad tiene, cuándo falla y desde qué cuota compensa.</p>
+    <div class="box">
+      <label class="btn ca-sub" for="ca-file">📷 Subir captura</label>
+      <input id="ca-file" type="file" accept="image/*" multiple class="ca-file">
+      <img id="ca-img" alt="Captura elegida" hidden>
+      <p id="ca-st" class="small muted" role="status">Mejor si se ven el minuto, el marcador y la cuota. Puedes elegir dos capturas a la vez: cuotas y estadísticas.</p>
+    </div>
+  </section>
+  <section id="ca-res" hidden>
+    <div id="ca-v" class="verdict na"></div>
+    <div class="kpis" id="ca-k"></div>
+    <div class="box" id="ca-falla-box"><h3>Cuándo falla</h3><ul id="ca-falla"></ul></div>
+  </section>
+  <section id="ca-op-box" hidden>
+    <h2>Otras opciones del mismo partido</h2>
+    <p class="small muted">De más segura a menos. «Desde» es la cuota a partir de la que compensa. Toca una para verla arriba.</p>
+    <div class="tablewrap"><table class="ca-t"><thead><tr><th>Apuesta</th><th class="n">Sale</th><th class="n">Desde</th><th class="n">Pagan</th></tr></thead><tbody id="ca-op"></tbody></table></div>
+  </section>
+  <section id="ca-esp-box" hidden>
+    <h2>Si esperas y todo sigue igual</h2>
+    <div class="tablewrap"><table><thead><tr><th>Minuto</th><th class="n">Sale</th><th class="n">Compensa desde</th></tr></thead><tbody id="ca-esp"></tbody></table></div>
+  </section>
+  <section id="ca-eq-box" hidden>
+    <h2>Los equipos</h2>
+    <div class="tablewrap"><table class="ca-t"><thead><tr><th id="ca-eq-l">Desde julio de 2025</th><th class="n" id="ca-eq-a"></th><th class="n" id="ca-eq-b"></th></tr></thead><tbody id="ca-eq"></tbody></table></div>
+    <p class="small muted" id="ca-eq-n"></p>
+  </section>
+  <section id="ca-ia-box" hidden>
+    <h2>Segunda opinión</h2>
+    <button type="button" class="btn sec" id="ca-ia-b">Pedir opinión y buscar bajas y noticias</button>
+    <div class="box" id="ca-ia" hidden></div>
+    <ul class="small" id="ca-ia-f" hidden></ul>
+  </section>
+  <details id="ca-det">
+    <summary>Datos del partido (revisar o escribir a mano)</summary>
+    <div class="form">
+      <label class="f">Deporte<select id="ca-dep"><option value="futbol">Fútbol</option><option value="otro">Otro deporte</option></select></label>
+      <label class="f">Momento<select id="ca-parte"><option value="0">Sin empezar</option><option value="1" selected>1.ª parte</option><option value="d">Descanso</option><option value="2">2.ª parte</option></select></label>
+      <label class="f" style="grid-column:1/-1">Liga<input id="ca-liga" autocomplete="off"></label>
+      <label class="f">Local<input id="ca-l" autocomplete="off"></label>
+      <label class="f">Visitante<input id="ca-vi" autocomplete="off"></label>
+      <label class="f">Minuto<input id="ca-min" inputmode="numeric"></label>
+      <label class="f">Marcador<input id="ca-mar" placeholder="0-0"></label>
+      <label class="f">Remates en total (los dos)<input id="ca-rem" inputmode="numeric"></label>
+      <label class="f" style="grid-column:1/-1">Apuesta<select id="ca-mk"></select></label>
+      <label class="f">Cuota que te dan<input id="ca-q" inputmode="decimal"></label>
+      <button type="button" class="btn" id="ca-calc">Calcular</button>
+    </div>
+  </details>
+  <button type="button" class="btn sec" id="ca-apuntar" hidden>Apuntar en Mis apuestas</button>
+  <p class="small muted" id="ca-pie"></p>
+</div>
