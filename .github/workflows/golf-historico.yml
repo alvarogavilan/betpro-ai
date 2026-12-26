@@ -6,7 +6,7 @@ jobs:
   datos:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { b: ['pga:2013-2016', 'eur:2015-2019', 'eur:2020-2020'] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { b: ['pga:2023-2023'] } }
     env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: '1' }
     steps:
       - uses: actions/checkout@v4
