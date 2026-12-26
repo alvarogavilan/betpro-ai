@@ -1,0 +1,27 @@
+# Solo descarga: censo de cuotas de ESPN y partidos de las ligas elegidas. scripts/comite/mapa_lineas/
+name: mapa-lineas
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "censo.py o ligas.py", default: censo.py, type: choice, options: [censo.py, ligas.py] }
+      trozos: { description: "lista JSON de trozos", default: "[0,1,2,3]" }
+      total: { description: "número total de trozos", default: "4" }
+      nombre: { description: "nombre de la tanda", default: censo }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { k: "${{ fromJSON(inputs.trozos) }}" } }
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      SCRIPT: "${{ inputs.script }}"
+      TOTAL: "${{ inputs.total }}"
+      NOMBRE: "${{ inputs.nombre }}"
+      K: "${{ matrix.k }}"
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/mapa_lineas }
+      - run: python3 -I "scripts/comite/mapa_lineas/$SCRIPT" "$K" "$TOTAL" "mapa__${NOMBRE}_${K}.jsonl.gz" 36
+      - if: always()
+        run: gh release upload biblioteca-datos "mapa__${NOMBRE}_${K}.jsonl.gz" -R "$GITHUB_REPOSITORY" --clobber
