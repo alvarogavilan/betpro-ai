@@ -1,0 +1,33 @@
+partidos 2087 Kalshi 2196 casados 2079 con total 1940 cuadran 1.0 malos 0
+cortes 2026-03-19T23:00Z 2026-10-16T00:00Z
+tiros 94814 goles 0.07
+   diag ('pen', 1) → Más                              n  1027  sesgo del Más +1.5 pts · efecto por 1 desv. -0.27 pts (z -0.18)
+   diag ('xg', 1) → Más                               n  1027  sesgo del Más +1.5 pts · efecto por 1 desv. +2.47 pts (z +1.60)
+   diag ('xg', 2) → Más                               n   922  sesgo del Más -0.1 pts · efecto por 1 desv. +0.03 pts (z +0.02)
+E a falta de 3 min, diferencia 1 → T Menos                      -28.0% n55   z-2.17 |   +3.6% n79   z+0.28 | ciego n141
+E a falta de 3 min, diferencia 1 → T Más                        +23.9% n55   z+1.50 |   +0.9% n80   z+0.07 | ciego n141
+E a falta de 3 min, diferencia 2 → T Menos                      +11.6% n13   z+0.30 |  +10.4% n34   z+0.50 | ciego n61
+E a falta de 3 min, diferencia 2 → T Más                        -27.5% n14   z-1.35 |  -32.5% n38   z-2.19 | ciego n68
+E a falta de 4 min, diferencia 1 → T Menos                      -17.5% n78   z-1.49 |   -7.7% n93   z-0.72 | ciego n156
+E a falta de 4 min, diferencia 1 → T Más                         +3.8% n78   z+0.33 |   -9.5% n93   z-0.90 | ciego n156
+E a falta de 4 min, diferencia 2 → T Menos                      -38.2% n38   z-1.91 |   +3.6% n49   z+0.18 | ciego n78
+E a falta de 4 min, diferencia 2 → T Más                        +43.1% n37   z+1.81 |  -36.0% n43   z-3.25 | ciego n77
+E a falta de 5 min, diferencia 1 → T Menos                      -19.2% n99   z-1.85 |   +6.6% n101  z+0.65 | ciego n158
+E a falta de 5 min, diferencia 1 → T Más                         +2.0% n99   z+0.21 |  -22.1% n102  z-2.24 | ciego n158
+E a falta de 5 min, diferencia 2 → T Menos                      -28.9% n59   z-1.77 |  -24.0% n59   z-1.73 | ciego n91
+E a falta de 5 min, diferencia 2 → T Más                         -8.5% n50   z-0.55 |  -20.8% n53   z-1.53 | ciego n91
+F 0 menores en el P1 → T Menos                                  -26.4% n66   z-2.09 |  -11.7% n40   z-0.82 | ciego n78
+F ≤1 menores en el P1 → T Menos                                 -13.2% n259  z-2.23 |   -3.5% n152  z-0.46 | ciego n196
+F ≥5 menores en el P1 → T Más                                   -12.6% n36   z-0.75 |  +13.9% n29   z+0.64 | ciego n29
+G portero cambiado en los 2 primeros periodos → T Más           -39.0% n20   z-1.93 |  -21.0% n29   z-1.22 | ciego n36
+G portero cambiado → G en contra                                -26.6% n37   z-2.00 |   -5.9% n23   z-0.36 | ciego n14
+G portero cambiado → T Más                                      -25.6% n33   z-1.48 |  -11.5% n48   z-0.78 | ciego n55
+X goles sin ocasiones, 10 % tras P1 → T Menos                   +30.2% n41   z+1.25 |  -18.4% n39   z-1.19 | ciego n57
+X goles sin ocasiones, 10 % tras P2 → T Menos                   -54.0% n25   z-3.09 |  -15.6% n46   z-1.12 | ciego n57
+X goles sin ocasiones, 20 % tras P1 → T Menos                    +2.1% n91   z+0.16 |   -0.3% n85   z-0.03 | ciego n116
+X goles sin ocasiones, 20 % tras P2 → T Menos                   -35.6% n59   z-3.02 |   -9.3% n94   z-0.96 | ciego n118
+X ocasiones sin gol, 10 % más alto tras P1 → T Más               +5.0% n70   z+0.42 |   +7.7% n33   z+0.42 | ciego n56
+X ocasiones sin gol, 10 % más alto tras P2 → T Más               +8.8% n51   z+0.53 |   -9.6% n33   z-0.53 | ciego n51
+X ocasiones sin gol, 20 % más alto tras P1 → T Más               +8.3% n135  z+0.96 |   -6.1% n75   z-0.52 | ciego n85
+X ocasiones sin gol, 20 % más alto tras P2 → T Más               -2.5% n105  z-0.23 |   -4.0% n88   z-0.37 | ciego n87
+variantes 26 · con muestra 17 · pasan ENTRENO+ELEGIR 0

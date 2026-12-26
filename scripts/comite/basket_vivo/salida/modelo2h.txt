@@ -1,0 +1,10 @@
+partidos 33891 {2009: 1617, 2010: 2179, 2011: 1948, 2012: 230, 2013: 2852, 2014: 2291, 2015: 3488, 2016: 3487, 2017: 3319, 2018: 4512, 2019: 4549, 2020: 3419}
+sin elegir: siempre Más (33891, -5.168172832154419, -10.054591077372113) siempre Menos (33891, -3.76554783919571, -7.325898547617483)
+R1                                            corr 0.0936 | 5%: Menos +13.2 Más +9.3 juntos +11.3 z7.0 | 10%: Menos +9.9 Más +7.9 juntos +8.9 z7.8 | 20%: Menos +6.1 Más +5.6 juntos +5.8 z7.2
+B equipos                                     corr 0.0996 | 5%: Menos +12.0 Más +10.4 juntos +11.2 z7.0 | 10%: Menos +11.7 Más +7.4 juntos +9.5 z8.4 | 20%: Menos +6.6 Más +4.8 juntos +5.7 z7.1
+C mínimo (ritmo, puntos, línea, hándicap)     corr 0.0824 | 5%: Menos +10.2 Más +8.9 juntos +9.5 z5.9 | 10%: Menos +6.9 Más +6.1 juntos +6.5 z5.7 | 20%: Menos +5.4 Más +2.6 juntos +4.0 z5.0
+D solo ritmo                                  corr 0.0528 | 5%: Menos +2.7 Más +7.8 juntos +5.3 z3.2 | 10%: Menos +1.5 Más +5.6 juntos +3.6 z3.1 | 20%: Menos +1.0 Más +2.6 juntos +1.8 z2.2
+E solo marcador                               corr 0.0455 | 5%: Menos +1.6 Más +0.6 juntos +1.1 z0.7 | 10%: Menos +0.4 Más -2.1 juntos -0.8 z-0.7 | 20%: Menos -0.4 Más -2.0 juntos -1.2 z-1.5
+F ritmo+equipos+final                         corr 0.1003 | 5%: Menos +11.7 Más +10.7 juntos +11.2 z7.0 | 10%: Menos +10.4 Más +7.6 juntos +9.0 z7.9 | 20%: Menos +6.9 Más +5.1 juntos +6.0 z7.4
+por temporada R1 10%+10%: {2009: (388.0, 3.9), 2010: (456.0, 19.6), 2011: (375.0, 7.3), 2012: (55.0, 14.5), 2013: (600.0, 10.3), 2014: (473.0, 11.3), 2015: (706.0, 6.1), 2016: (712.0, 10.0), 2017: (629.0, 6.6), 2018: (885.0, 9.5), 2019: (869.0, 9.3), 2020: (632.0, 4.7)}
+R1 {'rit': 0.56, 'Ts3': -0.77, 'Ts2': -0.54, 'TsL': -0.15, 'Ttpa': 0.03, 'Tore': -0.08, 'Tpf': 0.59, 'Tfta': -0.56, 'p1': 1.49, 'l2': -2.66, 'to': 2.02, 'amar': -0.19, 'asp': -0.54} cortes -0.84 1.87

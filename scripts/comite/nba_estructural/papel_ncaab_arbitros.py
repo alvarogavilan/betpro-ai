@@ -407,7 +407,13 @@ def vuelta():
     descansos = 0
     try:                          # papel: línea al descanso frente al ritmo (scripts/comite/ncaab_descanso)
         import descanso as DE
-        descansos = DE.vuelta(eventos, resumen, lineas, mercados, anexar, leer)
+        def trio_de(r, pre):
+            return AF.prediccion(A, [o['n'] for o in r['ofic'] if o.get('n')], [r['eq'].get(k, {}).get('id') for k in ('home', 'away')], pre.get('total'), pre.get('sp'), temp_de(hoy)) if A else None
+
+        def avisa_descanso():
+            if os.environ.get('AVISO'):
+                subprocess.run(['node', os.path.join(os.path.dirname(os.environ['AVISO']), 'descanso-aviso.mjs'), DIR, os.environ.get('LIBRO', 'registro')], timeout=90)
+        descansos = DE.vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio_de, avisa_descanso)
     except Exception as ex:
         print('descanso:', str(ex)[:300])
     # 3) liquidar

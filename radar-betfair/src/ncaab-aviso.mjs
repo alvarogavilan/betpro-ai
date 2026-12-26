@@ -61,7 +61,7 @@ export function veredicto(j, R) {
   const st = c.status?.type?.name || ''; if (/CANCEL|POSTPON|FORFEIT/i.test(st)) return { estado: 'nula', marcador: '', detalle: 'suspendido: se devuelve' };
   if (!c.status?.type?.completed) return null;
   const de = (l) => Number(c.competitors?.find((x) => x.homeAway === l)?.score), h = de('home'), a = de('away'); if (!(h > 0 && a > 0)) return null;
-  const tot = h + a, e = (l) => (tot < l ? 'ganada' : tot > l ? 'perdida' : 'nula');
+  const tot = h + a, mas = R.lado === 'OVER', e = (l) => (tot === l ? 'nula' : (tot < l) !== mas ? 'ganada' : 'perdida');
   return { estado: e(R.linea), marcador: `${h}-${a}`, detalle: `${tot} puntos (línea ${coma(R.linea)})`, ...(R.otras?.length ? { otras: R.otras.map((l) => ({ linea: l, estado: e(l) })) } : {}) };
 }
 export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar } = {}) {

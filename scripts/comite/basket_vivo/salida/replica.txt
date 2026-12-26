@@ -1,0 +1,15 @@
+cortes trío -1.1217897481493453 1.789619244971559 cols ['id', 'pista', 'trio']
+mi modelo (5 variables, ≤2014-15) [ 3.65   0.107 -0.09   0.129 -0.608  0.241]
+entreno | trío alto+mío n  160 acierta 60.3% ROI +14.7% z +2.01 | solo mío n 2224 acierta 54.7% ROI +4.4% z +2.22 | solo trío n  955 acierta 56.1% ROI +6.8% z +2.26 | trío bajo+mío bajo → Menos n   88 acierta 65.1% ROI +23.8% z +2.48
+elegir | trío alto+mío n  100 acierta 60.6% ROI +15.5% z +1.67 | solo mío n 1992 acierta 56.0% ROI +6.7% z +3.19 | solo trío n  751 acierta 55.3% ROI +5.6% z +1.62 | trío bajo+mío bajo → Menos n  133 acierta 68.9% ROI +31.4% z +4.11
+ciego 2018-21 | trío alto+mío n  276 acierta 58.8% ROI +11.9% z +2.13 | solo mío n 2547 acierta 54.1% ROI +3.2% z +1.74 | solo trío n 1504 acierta 51.8% ROI -1.2% z -0.48 | trío bajo+mío bajo → Menos n   62 acierta 58.3% ROI +11.0% z +0.93
+ciego: puntos−línea = -0.93 + 1.19(±0.13)·modelo + 0.59(±0.10)·trío
+fotos 228634 [0, 4, 8, 10, 12, 16, 20, 24, 28] [0, 60, 120, 180, 300, 600]
+coherencia: resultado del mercado = marcador final > línea 1.0
+Kalshi 60s | trío+mío n  198 acierta 60.6% ROI +13.1% z +2.00 | solo mío n 1428 acierta 53.8% ROI +0.2% z +0.07 | solo trío n  864 acierta 54.1% ROI +0.8% z +0.25 | todo n 4904 acierta 50.0% ROI -6.2% z -4.60
+Kalshi 180s | trío+mío n  201 acierta 62.2% ROI +15.8% z +2.46 | solo mío n 1440 acierta 54.4% ROI +1.4% z +0.58 | solo trío n  889 acierta 54.6% ROI +1.9% z +0.61 | todo n 4946 acierta 50.4% ROI -5.5% z -4.11
+Kalshi 300s | trío+mío n  203 acierta 62.1% ROI +15.9% z +2.47 | solo mío n 1434 acierta 54.7% ROI +2.1% z +0.83 | solo trío n  891 acierta 54.8% ROI +2.3% z +0.74 | todo n 4956 acierta 50.2% ROI -5.8% z -4.34
+Kalshi 600s | trío+mío n  196 acierta 59.7% ROI +11.5% z +1.74 | solo mío n 1401 acierta 53.2% ROI -0.5% z -0.19 | solo trío n  887 acierta 53.6% ROI -0.0% z -0.00 | todo n 4924 acierta 49.7% ROI -6.7% z -4.98
+por mes {'2025-11': (7, 37), '2025-12': (6, -37), '2026-01': (32, -22), '2026-02': (59, 21), '2026-03': (21, 17), '2026-11': (53, 17), '2026-12': (20, 40)}
+contra la línea media a 1,83: n  198 acierta 60.4% ROI +10.5% z +1.65  1 punto peor n  198 acierta 56.6% ROI +3.5% z +0.55
+Kalshi: puntos−línea = -0.28 + 0.65(±0.15)·modelo + 0.65(±0.13)·trío  n 4210

@@ -1,0 +1,9 @@
+Kalshi, precio real de compra + comisión
+D1 modelo ≥2 puntos → Menos        n   48 ac 64.6% +21.7% z+1.63 {'2026-27': 'n   48 ac 64.6% +21.7% z+1.63'}
+D2 modelo ≥2 puntos → Más          n   27 ac 51.9% +1.0% z+0.05 {'2025-26': 'n    4 (pocas)', '2026-27': 'n   23 ac 56.5% +9.8% z+0.47'}
+D3 modelo ≥3 puntos → Menos        n   16 (pocas) {'2026-27': 'n   16 (pocas)'}
+D4 modelo ≥3 puntos → Más          n    6 (pocas) {'2025-26': 'n    1 (pocas)', '2026-27': 'n    5 (pocas)'}
+
+Contra la línea MEDIA viva (sin horquilla), acierto según la ventaja en puntos de la línea que se consiga → cuota para empatar y para ganar un 5 %
+R1 10%: Menos                      n  110 | -1: 52.3% 1.91/2.01 | +0: 60.6% 1.65/1.73 | +1: 63.6% 1.57/1.65 | +2: 67.0% 1.49/1.57 | +3: 70.9% 1.41/1.48
+D1 modelo ≥2 puntos → Menos        n   65 | -1: 54.7% 1.83/1.92 | +0: 64.6% 1.55/1.62 | +1: 66.2% 1.51/1.59 | +2: 70.3% 1.42/1.49 | +3: 73.8% 1.35/1.42
