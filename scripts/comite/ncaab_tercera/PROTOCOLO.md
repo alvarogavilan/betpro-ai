@@ -62,3 +62,10 @@ Las tres llevan dentro al trío de árbitros. Para llamarlas **baza nueva** tien
 ## Intentos de tumbar «todo junto 10 %» (escritos antes de hacerlos)
 1. Umbrales vecinos 3, 7, 15 y 20 %. 2. Línea 1 y 2 puntos peor y cuota 3 % peor. 3. Quitar los 3 árbitros y los 3 equipos que más suman. 4. z agrupado por día. 5. 500 repartos al azar del trío entre los partidos del mismo día, reajustando el modelo. 6. Quitar causas una a una: sin trío, sin pista, solo línea y hándicap. 7. Los partidos de fuera de las dos reglas en las tres fases y por qué la regla de árbitros no los elige (falta de historial o puntuación). 8. Conjunto de las tres reglas frente a las dos de ahora: apuestas, rendimiento y días verdes.
 **Se cae** si pierde en algún vecino, si con 1 punto peor pierde, si el azar lo iguala más del 1 % de las veces o si sin el trío gana lo mismo. Solo se propone como baza nueva si lo de fuera de las reglas gana en el conjunto de las tres fases; en ENTRENO daba −2,0 % y en ELEGIR +1,8 %, así que se dirá tal cual.
+
+## Veredicto (26/12/2026): NO hay tercera baza
+- «Todo junto → Menos 10 %» supera el listón del ciego (+5,7 %, n 2.510, z 3,05; por día 2,87), gana en todos los cortes vecinos y el azar no lo iguala nunca (0 de 500). Pero **es la misma baza de los árbitros**: sin el trío, el ciego pasa a −3,5 %.
+- Lo que añade a las dos reglas no está probado: −2,0 % / +1,8 % / +7,2 %; en total +1,7 % (n 3.950, z 1,11).
+- **No aguanta un punto peor de línea**: −1,9 % / −0,2 % / +1,2 %, unos −0,4 % en conjunto. Según lo escrito antes («se cae si con 1 punto peor pierde»), se cae.
+- Queda en papel: los partidos de «todo junto» que no elige ninguna regla, y tercer partido entre los mismos con trío que pita poco (+6,3 / +5,1 / +8,4 %, z 2,20 en ciego).
+- **Mejora de la regla de la pista: apostar con la línea de apertura.** Rinde 3,4 puntos más que al cierre en los mismos partidos (n 761, z 2,55) y gana en las tres fases. Cuota supuesta 1,909 en las dos; falta comprobar que Bet365 abra con la misma línea.
