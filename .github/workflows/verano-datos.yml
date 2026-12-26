@@ -1,0 +1,20 @@
+# Solo descarga de datos públicos para scripts/comite/verano. No envía avisos ni toca nada más.
+name: verano-datos
+on:
+  workflow_dispatch:
+    inputs:
+      tarea: { description: 'guion de scripts/comite/verano, sin .py', default: 'sonda' }
+      trozos: { description: 'argumentos en paralelo (lista JSON)', default: '["0"]' }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { t: "${{ fromJSON(inputs.trozos) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", TAREA: "${{ inputs.tarea }}", T: "${{ matrix.t }}", PYTHONUNBUFFERED: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/verano }
+      - run: '[[ "$TAREA" =~ ^[a-z_0-9]+$ ]] || exit 1; timeout 2400 python3 -I "scripts/comite/verano/$TAREA.py" $T'
+      - if: always()
+        run: for f in verano__*.gz; do for k in 1 2 3; do gh release upload biblioteca-datos "$f" -R "${{ github.repository }}" --clobber && break; sleep 10; done; done
