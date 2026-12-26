@@ -1,0 +1,6 @@
+partidos 2359 con cuota y no vistos 2016 2022-10-07 2024-03-01 {'ESPN BET': 1921, 'Caesars Sportsbook (New Jersey)': 94, 'Bet365': 1}
+todos los locales n  2016 52.5%   -6.0% z -2.83 
+CONFIRMACIÓN local fresco contra visitante cansado → local n   295 59.0%   -0.4% z -0.08 gana 59.0% · precio 56.6% 
+  cuota 3 % peor n   295 59.0%   -3.4% z -0.68 
+  por temporada {2022: (167, -1), 2023: (128, 0)}
+al revés: local cansado contra visitante fresco → visitante n    99 57.6%  +16.2% z +1.43

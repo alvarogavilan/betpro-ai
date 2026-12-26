@@ -1,0 +1,22 @@
+StatsAPI primavera {2015: 502, 2016: 501, 2017: 551, 2018: 503, 2019: 499, 2020: 316, 2021: 417, 2022: 281, 2023: 491, 2024: 485, 2025: 483, 2026: 489} con viento {2015: 498, 2016: 485, 2017: 549, 2018: 499, 2019: 490, 2020: 303, 2021: 415, 2022: 268, 2023: 483, 2024: 467, 2025: 470, 2026: 486}
+casados 1543 de 1567
+correlación (solo ENTRENO y ELEGIR) con carreras − línea: {'componente oficial': 0.093, 'componente prevista': 0.231, 'temperatura': 0.018} nº con viento oficial 1463 previsto 189
+viento oficial hacia fuera ≥10 → Más                           | n    97 47.9%   -9.3% z -0.97 | n    41 57.5%   +9.5% z +0.64
+viento oficial hacia dentro ≥10 → Menos                        | n    58 69.0%  +32.1% z +2.73 | n    18  nan%   +nan% z  +nan
+viento previsto hacia fuera ≥10 → Más                          | n    10  nan%   +nan% z  +nan | n     3  nan%   +nan% z  +nan
+viento previsto hacia dentro ≥10 → Menos                       | n     8  nan%   +nan% z  +nan | n     2  nan%   +nan% z  +nan
+viento oficial hacia fuera ≥15 → Más                           | n    30 46.7%  -11.3% z -0.64 | n     7  nan%   +nan% z  +nan
+viento oficial hacia dentro ≥15 → Menos                        | n    25 72.0%  +37.6% z +2.14 | n     3  nan%   +nan% z  +nan
+viento previsto hacia fuera ≥15 → Más                          | n     2  nan%   +nan% z  +nan | n     0  nan%   +nan% z  +nan
+viento previsto hacia dentro ≥15 → Menos                       | n     1  nan%   +nan% z  +nan | n     1  nan%   +nan% z  +nan
+calor ≥80 °F → Más                                             | n   125 46.3%  -11.5% z -1.36 | n    69 57.6%  +10.1% z +0.89
+frío <65 °F → Menos                                            | n    57 52.7%   +1.9% z +0.15 | n    47 50.0%   -4.4% z -0.31
+viento ≥10 en cualquier dirección → Menos                      | n   176 52.9%   +1.9% z +0.27 | n    66 39.7%  -23.3% z -2.06
+control: hacia fuera ≥10 → Menos                               | n    97 52.1%   +0.2% z +0.02 | n    41 42.5%  -18.1% z -1.22
+control: hacia dentro ≥10 → Más                                | n    58 31.0%  -40.7% z -3.47 | n    18  nan%   +nan% z  +nan
+control: calor ≥80 → Menos                                     | n   125 53.7%   +3.4% z +0.40 | n    69 42.4%  -18.4% z -1.65
+control: frío <65 → Más                                        | n    57 47.3%   -8.9% z -0.71 | n    47 50.0%   -4.5% z -0.33
+algún lanzador sin anunciar → Más                              | n     2  nan%   +nan% z  +nan | n     0  nan%   +nan% z  +nan
+algún lanzador sin anunciar → Menos                            | n     2  nan%   +nan% z  +nan | n     0  nan%   +nan% z  +nan
+
+Primavera, tiempo: variantes 17 · pasan ENTRENO+ELEGIR 0 (azar ~0.4)

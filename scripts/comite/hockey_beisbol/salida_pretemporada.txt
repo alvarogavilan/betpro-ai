@@ -1,0 +1,52 @@
+PRIMAVERA MLB 1567 {2020: 219, 2021: 208, 2022: 236, 2023: 335, 2024: 259, 2025: 229} {'Bet365': 1064, 'ESPN BET': 450, 'BetfairSportsbook': 29, 'Westgate': 11, 'Caesars Sportsbook': 11, 'Caesars Sportsbook (New Jersey)': 2} {'FL': 732, 'AZ': 705, '?': 66, 'MLB': 64}
+primavera todo → Más                                           | n   663 46.1%  -11.7% z -3.25 | n   335 46.6%  -10.6% z -2.09
+primavera todo → Menos                                         | n   663 53.9%   +3.5% z +0.96 | n   335 53.4%   +2.1% z +0.41
+primavera Arizona → Más                                        | n   286 44.2%  -15.4% z -2.82 | n   152 42.0%  -19.0% z -2.56
+primavera Arizona → Menos                                      | n   286 55.8%   +7.2% z +1.30 | n   152 58.0%  +10.5% z +1.41 | CIEGO n   231 55.0%   +5.3% z +0.84 2024:+5(128) 2025:+6(103)
+primavera Florida → Más                                        | n   287 45.5%  -12.7% z -2.29 | n   164 52.2%   -0.2% z -0.03
+primavera Florida → Menos                                      | n   287 54.5%   +4.3% z +0.77 | n   164 47.8%   -8.4% z -1.14
+primavera antes del 10/3 → Más                                 | n   194 44.0%  -15.3% z -2.31 | n   141 50.4%   -4.0% z -0.51
+primavera antes del 10/3 → Menos                               | n   194 56.0%   +6.6% z +1.00 | n   141 49.6%   -4.9% z -0.62
+primavera desde el 10/3 → Más                                  | n   469 46.9%  -10.2% z -2.38 | n   194 43.9%  -15.5% z -2.30
+primavera desde el 10/3 → Menos                                | n   469 53.1%   +2.2% z +0.50 | n   194 56.1%   +7.1% z +1.06
+primavera línea alta → Más                                     | n   374 44.5%  -14.8% z -3.05 | n   184 43.8%  -16.1% z -2.35
+primavera línea alta → Menos                                   | n   374 55.5%   +6.5% z +1.33 | n   184 56.2%   +7.4% z +1.07 | CIEGO n   237 55.3%   +5.3% z +0.86 2024:+1(125) 2025:+10(112)
+primavera línea baja → Más                                     | n   240 47.3%   -9.2% z -1.55 | n   151 50.0%   -3.9% z -0.52
+primavera línea baja → Menos                                   | n   240 52.7%   +1.0% z +0.16 | n   151 50.0%   -4.4% z -0.59
+primavera local                                                | n   739 56.8%   +0.7% z +0.21 | n   336 52.3%   -7.8% z -1.68
+primavera visitante                                            | n   739 43.2%   -7.2% z -1.93 | n   336 47.7%   +2.4% z +0.42
+primavera no favorito                                          | n   739 43.3%   -2.9% z -0.75 | n   336 45.8%   +1.8% z +0.31
+primavera favorito                                             | n   739 56.7%   -3.6% z -1.24 | n   336 54.2%   -7.2% z -1.61
+mem estadio primavera vm 365 K 10 Menos                        | n    58 51.9%   -1.4% z -0.12 | n    14  nan%   +nan% z  +nan
+mem estadio primavera vm 365 K 10 Más                          | n    54 37.7%  -27.4% z -2.17 | n    70 58.5%  +10.9% z +0.99
+mem equipos primavera vm 365 K 10 Menos                        | n    63 53.3%   +1.4% z +0.12 | n     9  nan%   +nan% z  +nan
+mem equipos primavera vm 365 K 10 Más                          | n    64 39.7%  -24.8% z -2.14 | n   104 52.0%   -0.4% z -0.04
+mem estadio primavera vm 365 K 40 Menos                        | n    59 59.3%  +11.9% z +1.01 | n    33 54.5%   +4.6% z +0.27
+mem estadio primavera vm 365 K 40 Más                          | n    57 45.6%  -12.5% z -0.98 | n    80 56.0%   +6.4% z +0.62
+mem equipos primavera vm 365 K 40 Menos                        | n    65 52.4%   -0.2% z -0.02 | n    21 52.6%   +1.2% z +0.06
+mem equipos primavera vm 365 K 40 Más                          | n    62 44.3%  -15.6% z -1.30 | n   120 51.3%   -1.8% z -0.21
+mem estadio primavera vm 1000000000 K 10 Menos                 | n    49 53.2%   +1.2% z +0.09 | n    11  nan%   +nan% z  +nan
+mem estadio primavera vm 1000000000 K 10 Más                   | n    57 40.0%  -22.7% z -1.84 | n    57 60.0%  +14.3% z +1.16
+mem equipos primavera vm 1000000000 K 10 Menos                 | n    58 57.1%   +9.6% z +0.78 | n     3  nan%   +nan% z  +nan
+mem equipos primavera vm 1000000000 K 10 Más                   | n    62 36.2%  -29.9% z -2.66 | n    84 46.2%  -10.7% z -1.04
+mem estadio primavera vm 1000000000 K 40 Menos                 | n    59 51.8%   -1.4% z -0.11 | n    41 61.0%  +16.7% z +1.13
+mem estadio primavera vm 1000000000 K 40 Más                   | n    57 33.9%  -34.3% z -2.85 | n    77 58.1%  +10.9% z +1.02
+mem equipos primavera vm 1000000000 K 40 Menos                 | n    60 55.9%   +7.8% z +0.63 | n    26 52.0%   -0.3% z -0.02
+mem equipos primavera vm 1000000000 K 40 Más                   | n    62 32.8%  -37.6% z -3.34 | n   108 53.4%   +2.1% z +0.24
+PRETEMPORADA NHL 408 {'z': {2022: 53, 2023: 110, 2024: 96, 2025: 100, 2026: 49}, 'uL': {2022: 0, 2023: 0, 2024: 94, 2025: 100, 2026: 0}} {'ESPN BET': 196, 'BetfairSportsbook': 127, 'Draft Kings': 49, 'Bet365': 36}
+pretemporada NHL todo → Más                                    | n   163 44.3%  -13.4% z -1.78 | n    96 49.0%   -8.0% z -0.83
+pretemporada NHL todo → Menos                                  | n   163 55.7%   +4.7% z +0.64 | n    96 51.0%   -2.2% z -0.22
+pretemporada NHL línea ≥ 6 → Más                               | n   125 45.0%  -11.2% z -1.29 | n    53 37.7%  -24.0% z -1.76
+pretemporada NHL línea ≥ 6 → Menos                             | n   125 55.0%   +1.5% z +0.19 | n    53 62.3%  +14.6% z +1.18
+pretemporada NHL línea < 6 → Más                               | n    38 42.1%  -20.5% z -1.34 | n    43 62.8%  +11.6% z +0.88
+pretemporada NHL línea < 6 → Menos                             | n    38 57.9%  +15.0% z +0.93 | n    43 37.2%  -22.9% z -1.48
+pretemporada NHL local                                         | n     0  nan%   +nan% z  +nan | n    94 58.5%   -7.5% z -0.89
+pretemporada NHL visitante                                     | n     0  nan%   +nan% z  +nan | n    94 41.5%   +3.7% z +0.27
+pretemporada NHL no favorito                                   | n     0  nan%   +nan% z  +nan | n    94 34.0%   -4.9% z -0.35
+pretemporada NHL favorito                                      | n     0  nan%   +nan% z  +nan | n    94 66.0%   +1.2% z +0.16
+mem equipos pretemporada NHL K 10 Menos                        | n    15  nan%   +nan% z  +nan | n    17  nan%   +nan% z  +nan
+mem equipos pretemporada NHL K 10 Más                          | n    15  nan%   +nan% z  +nan | n     9  nan%   +nan% z  +nan
+mem equipos pretemporada NHL K 40 Menos                        | n    15  nan%   +nan% z  +nan | n    23 60.9%  +15.1% z +0.76
+mem equipos pretemporada NHL K 40 Más                          | n    15  nan%   +nan% z  +nan | n    12  nan%   +nan% z  +nan
+
+Pretemporadas: variantes 48 · pasan ENTRENO+ELEGIR 2 (azar ~1.2)
