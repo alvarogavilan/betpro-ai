@@ -1,0 +1,26 @@
+{
+ "id": "dir-eng.5-401889129",
+ "tipo": "directo",
+ "enviado": "2026-12-26T15:26:53.129Z",
+ "inicio": "2026-12-26T15:26:53.129Z",
+ "partido": "Hartlepool United – Boston United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.24,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.5",
+  "evento": "401889129",
+  "dia": "2026-12-26",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Hartlepool United vs Boston United",
+  "cuota": 1.98,
+  "cuotaNeta": 1.96,
+  "importe": 102,
+  "cuotaMenos": 1.73,
+  "cuotaMenosNeta": 1.72
+ },
+ "papel": true
+}
