@@ -52,3 +52,8 @@ Se cuentan todas las variantes.
 `pmu_final.py --arbol`: reentrenado cada año solo con años anteriores. **Ganador si probabilidad × cuota ≥ 1,10 (cuota ≤ 40), apuesta plana,
 dividendo PMU.** ENTRENO (2016-18) +17,4 % z 2,53 (n 2.934); ELEGIR +13,3 % z 1,76 (n 2.239). Vecinos informativos: 1,05 y 1,15.
 Variantes hasta aquí: 198 (ANZ) + 810 (AFL/NRL) + 54 (señales PMU) + unas 45 celdas de modelo/umbral = 1.107. Señales del cajón sueltas: solo A/E.
+
+## Tras abrir el CIEGO (correcciones de cuenta, no de reglas)
+- Celdas de modelo/umbral realmente miradas: unas 84, no 45. Total ≈ 1.146 variantes.
+- La prueba «cuota con ruido» no vale: el error se cancela en la fórmula y casi no cambia la selección. Queda SIN comprobar qué pasa eligiendo con la cuota de minutos antes.
+- Regla única en CIEGO: +3,6 %, z 0,40, n 1.082 → no aprueba.

@@ -1,0 +1,13 @@
+2010-07-03 2026-10-05 610602
+2016 (1232, np.float64(7.2), np.float64(0.73))
+2017 (1085, np.float64(16.5), np.float64(1.51))
+2018 (915, np.float64(27.8), np.float64(2.05))
+2019 (614, np.float64(12.5), np.float64(0.84))
+2020 (490, np.float64(7.7), np.float64(0.5))
+2021 (535, np.float64(21.4), np.float64(1.36))
+2022 (412, np.float64(19.2), np.float64(1.17))
+2023 (263, np.float64(-12.1), np.float64(-0.72))
+2024 (241, np.float64(16.3), np.float64(0.75))
+2025 (241, np.float64(18.7), np.float64(0.85))
+2026 (227, np.float64(-15.6), np.float64(-0.91))
+ciego (1082, np.float64(3.6), np.float64(0.4)) solo Francia (936, np.float64(5.0), np.float64(0.51)) dividendo −3% 0.5 al mes 22.309278350515463 todo fuera de muestra (6255, np.float64(13.6), np.float64(3.01))
