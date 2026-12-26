@@ -1340,3 +1340,7 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 - **Pista:** futuro esperado +4 % (−1 a +9). Solo el 31 % de sus cuotas son reales; el resto se supuso 1,909. Con línea de apertura +16,5 %.
 - **Reparto:** 24 esquemas, ninguno sube a la vez ganancia y días verdes. Los dobles no quitan días rojos y oscilan más del doble.
 - **Calendario simulado:** el viento ya usa la previsión de la víspera y no el viento medido (`calendario.py`).
+## 26/12/2026 · Agentes: NFL (`nfl_memoria`, 186 variantes) y NCAAB (`ncaab_tercera`, 136): 0 aprueban
+- NFL: la única que llegó al ciego (2+ receptores de baja → Menos) da −1,6 % (n 156). Ojo: `weekly_rosters` hasta 2015 filtra el futuro.
+- NCAAB: «todo junto» pasa el ciego (+5,7 %, n 2.510, z 3,05) pero sin el trío da −3,5 % y con 1 punto peor de línea se cae: es la regla de los árbitros. Tercer partido + trío bajo: +8,4 % (n 601, z 2,20; pedía 2,4), a papel.
+- Pista: la línea de apertura rinde 3,4 puntos más que la de cierre (761 partidos, z 2,55). El aviso sale ahora en cuanto hay línea (hasta 40 h antes, eran 22).

@@ -3,7 +3,7 @@ Memoria de cada pista = Σ(puntos − línea de cierre) de sus partidos neutrale
 Lo llama papel_ncaab_arbitros.py en cada vuelta. Construir el estado desde el histórico: pistas.py inicial <ncaab.pkl> <salida.json>"""
 import json, os, sys
 from datetime import date, datetime, timedelta, timezone
-K, VM, UMBRAL, HORAS, MARGEN_MIN = 10, 730, -3.19, 22, 15
+K, VM, UMBRAL, HORAS, MARGEN_MIN = 10, 730, -3.19, 40, 15   # 26/12: de 22 a 40 h, en cuanto hay línea: la de apertura rinde 3,4 puntos más que la de cierre (761 partidos, z 2,55; ncaab_tercera)
 
 
 def memoria(H, sede, d):

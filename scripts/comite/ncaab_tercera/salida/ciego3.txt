@@ -1,0 +1,27 @@
+regla de árbitros, partidos que elige 5734 | pista 907
+pesos ENTRENO {'trío': np.float64(0.74), 'pista': np.float64(0.18), 'pista3': np.float64(0.14), 'trío10': np.float64(0.07), 'neutral': np.float64(-0.12), '2días': np.float64(-0.11), '3días': np.float64(-0.04), 'tercero': np.float64(-0.13), 'revancha': np.float64(-0.01), 'triple': np.float64(0.21), 'línea': np.float64(-0.35), 'hándicap': np.float64(-0.39)} | r en ELEGIR 0.064
+23 todo junto → Menos 10 %                                   | n  3075 53.5%  +2.2% z +1.27 | n  2362 55.1%  +5.0% z +2.60 *PASA* | CIEGO n  2510 55.8%  +5.7% z +3.05 2020:-4 2021:+2 2022:-1 2023:+7 2024:+15 2025:+9 2026:+6
+23 todo junto → Menos 5 %                                    | n  1538 54.1%  +3.2% z +1.33 | n  1174 55.7%  +6.2% z +2.24 *PASA* | CIEGO n  1183 54.8%  +4.0% z +1.46 2020:-1 2021:-1 2022:-2 2023:+5 2024:+9 2025:+7 2026:+5
+23 todo junto → Más 10 %                                     | n  3075 52.5%  +0.2% z +0.12 | n  1770 54.1%  +3.3% z +1.45
+23 todo junto, sin los de las dos reglas → Menos 10 %        | n  1720 51.3%  -2.0% z -0.88 | n  1116 53.4%  +1.8% z +0.65
+24 trío con un árbitro nuevo → Menos                         | n   452 49.0%  -6.4% z -1.43 | n  1658 49.2%  -5.9% z -2.55
+24 trío con un árbitro nuevo → Más                           | n   452 51.0%  -2.6% z -0.58 | n  1658 50.8%  -3.1% z -1.31
+25 trío conocido del local → local                           | n  2660 52.4%  -0.0% z -0.01 | n  3907 51.1%  -2.4% z -1.56
+25 trío conocido del visitante → visitante                   | n  2387 52.8%  +0.8% z +0.43 | n  2037 50.0%  -4.5% z -2.16
+27 recién llegado a primera → a favor                        | n     3 0.0%  +0.0% z +0.00 | n    85 56.1%  +6.8% z +0.67
+27 recién llegado a primera → en contra                      | n     3 0.0%  +0.0% z +0.00 | n    85 43.9% -15.6% z -1.54
+28 postemporada → Menos                                      | n  1149 48.4%  -7.5% z -2.67 | n   399 50.5%  -3.5% z -0.74
+28 postemporada → Más                                        | n  1149 51.6%  -1.5% z -0.53 | n   399 49.5%  -5.4% z -1.15
+2.ª parte con línea 46993 a ciegas Menos n 30278 50.2%  -4.0% z -7.43 local n 30278 49.3%  -5.7% z -10.59
+26 equipos de 2.ª parte floja → Menos en la 2.ª              | n  1720 53.3%  +1.8% z +0.77 | n   472 50.4%  -3.7% z -0.84
+26 equipos de 2.ª parte fuerte → Más en la 2.ª               | n  1720 54.5%  +4.0% z +1.78 | n  1648 53.1%  +1.3% z +0.55
+26 el local mejora tras el descanso → local en la 2.ª        | n  1720 46.9% -10.2% z -4.50 | n   879 47.1%  -9.8% z -3.07
+26 el visitante mejora tras el descanso → visitante en la 2.ª| n  1720 52.2%  -0.3% z -0.15 | n   800 49.6%  -5.3% z -1.59
+ciego a ciegas Menos n 34175 49.6%  -6.1% z -12.02 | regla de árbitros n  2408 55.6%  +5.4% z +2.81 | pista n   297 59.2% +12.0% z +2.23
+tercer partido entre los mismos y trío que pita poco → Menos 
+   en las reglas ya aprobadas n   108 62.0% +17.6% z +1.98 | FUERA de ellas n   493 56.1%  +6.4% z +1.51
+todo junto → Menos 10% 
+   en las reglas ya aprobadas n  1396 55.1%  +4.6% z +1.81 | FUERA de ellas n  1114 56.6%  +7.2% z +2.55
+todo junto → Menos 5% 
+   en las reglas ya aprobadas n   746 53.3%  +1.3% z +0.38 | FUERA de ellas n   437 57.4%  +8.6% z +1.92
+variantes 16 pasan 2

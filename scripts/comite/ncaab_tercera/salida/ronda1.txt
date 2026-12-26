@@ -1,0 +1,93 @@
+1
+partidos con línea 83932 a ciegas, 2 primeras fases: Menos n 49757 50.5%  -3.5% z -8.33 Más n 49757 49.5%  -5.4% z -12.80 local n 49757 49.6%  -5.2% z -12.26
+ 1 balón UA y visitante de otra marca → local                | n   818 51.0%  -2.6% z -0.78 | n   990 49.9%  -4.6% z -1.55
+ 1 balón UA y visitante de otra marca → Menos                | n   818 51.5%  -1.6% z -0.48 | n   990 48.2%  -7.9% z -2.61
+ 1 balón Adidas y visitante de otra marca → local            | n  1494 52.8%  +0.7% z +0.30 | n   643 52.1%  -0.6% z -0.16
+ 1 balón Adidas y visitante de otra marca → Menos            | n  1494 50.3%  -3.9% z -1.58 | n   643 51.8%  -1.1% z -0.29
+ 1 balón UA o Adidas y visitante de otra marca → local       | n  2312 52.1%  -0.4% z -0.22 | n  1633 50.8%  -3.0% z -1.30
+ 1 balón UA o Adidas y visitante de otra marca → Menos       | n  2312 50.8%  -3.1% z -1.55 | n  1633 49.6%  -5.2% z -2.21
+ 2 su_t contra el afortunado 10%                             | n  2633 53.3%  +1.7% z +0.91 | n  2124 50.6%  -3.4% z -1.65
+ 2 su_t suma alta 10% → Más                                  | n  2633 53.7%  +2.4% z +1.30 | n  2908 51.5%  -1.6% z -0.91
+ 2 su_t suma baja 10% → Menos                                | n  2633 51.5%  -1.6% z -0.86 | n  1213 51.2%  -2.3% z -0.84
+ 2 su_t contra el afortunado 5%                              | n  1317 55.3%  +5.4% z +2.10 | n  1136 50.3%  -3.9% z -1.38
+ 2 su_t suma alta 5% → Más                                   | n  1317 53.5%  +2.2% z +0.82 | n  1729 51.8%  -1.2% z -0.51
+ 2 su_t suma baja 5% → Menos                                 | n  1317 53.3%  +1.7% z +0.64 | n   647 53.1%  +1.4% z +0.37
+ 2 su_5 contra el afortunado 10%                             | n  2566 53.0%  +1.2% z +0.63 | n  2037 51.9%  -0.9% z -0.41
+ 2 su_5 suma alta 10% → Más                                  | n  2566 52.5%  +0.2% z +0.12 | n  2633 50.8%  -3.0% z -1.62
+ 2 su_5 suma baja 10% → Menos                                | n  2566 53.3%  +1.6% z +0.88 | n  1497 51.5%  -1.7% z -0.68
+ 2 su_5 contra el afortunado 5%                              | n  1283 53.6%  +2.3% z +0.88 | n  1097 53.3%  +1.6% z +0.57
+ 2 su_5 suma alta 5% → Más                                   | n  1283 53.4%  +1.9% z +0.73 | n  1491 50.7%  -3.2% z -1.30
+ 2 su_5 suma baja 5% → Menos                                 | n  1283 50.9%  -2.9% z -1.08 | n   781 53.4%  +2.0% z +0.59
+ 3 neutral, memoria x3 baja → Menos                          | n   394 57.0%  +8.8% z +1.85 | n   301 55.1%  +5.1% z +0.94
+ 3 neutral, memoria x3 alta → Más                            | n   396 54.8%  +4.4% z +0.94 | n   159 54.4%  +3.9% z +0.51
+ 3 casa, visitantes x3 bajo → local                          | n  2605 50.0%  -4.4% z -2.40 | n  2497 50.7%  -3.1% z -1.66
+ 3 casa, visitantes x3 bajo → Menos                          | n  2605 50.8%  -3.0% z -1.62 | n  2497 53.4%  +1.9% z +1.02
+ 3 neutral, memoria xf baja → Menos                          | n   394 55.0%  +4.9% z +1.03 | n    52 53.8%  +2.8% z +0.21
+ 3 neutral, memoria xf alta → Más                            | n   394 53.2%  +1.6% z +0.33 | n   253 47.8%  -8.6% z -1.45
+ 3 casa, visitantes xf bajo → local                          | n  2605 49.3%  -5.7% z -3.08 | n  1777 54.7%  +4.3% z +1.92
+ 3 casa, visitantes xf bajo → Menos                          | n  2605 51.7%  -1.3% z -0.68 | n  1777 52.9%  +0.9% z +0.41
+ 3 neutral, memoria xt baja → Menos                          | n   395 57.1%  +9.0% z +1.89 | n   221 52.3%  -0.1% z -0.01
+ 3 neutral, memoria xt alta → Más                            | n   394 53.1%  +1.3% z +0.28 | n    88 51.1%  -2.4% z -0.24
+ 3 casa, visitantes xt bajo → local                          | n  2605 50.1%  -4.2% z -2.29 | n  2124 51.6%  -1.5% z -0.73
+ 3 casa, visitantes xt bajo → Menos                          | n  2605 51.2%  -2.3% z -1.23 | n  2124 51.9%  -0.9% z -0.46
+ 4 los dos tiran de tres, neutral → Menos                    | n   654 51.6%  -1.5% z -0.42 | n   937 52.5%  +0.2% z +0.06
+ 4 los dos tiran de tres, neutral grande → Menos             | n   292 52.6%  +0.5% z +0.08 | n   406 51.8%  -1.2% z -0.25
+ 4 los dos tiran de tres, 2+ días seguidos → Menos           | n   362 54.9%  +4.7% z +0.95 | n   539 51.7%  -1.3% z -0.32
+ 4 contra el más dependiente, neutral                        | n   607 50.1%  -4.3% z -1.12 | n   293 49.0%  -6.4% z -1.16
+ 4 contra el más dependiente, neutral grande                 | n   245 51.7%  -1.4% z -0.23 | n   112 48.2%  -7.9% z -0.88
+ 5 visitante sin jugar allí en 5 años, conferencia → local   | n  1248 49.8%  -4.8% z -1.81 | n   379 53.2%  +1.6% z +0.33
+ 5 ídem → Menos                                              | n  1248 50.7%  -3.2% z -1.19 | n   379 49.1%  -6.2% z -1.28
+ 5 neutral: a favor del que ya jugó allí                     | n   651 48.0%  -8.1% z -2.19 | n   272 50.4%  -3.8% z -0.66
+ 5 neutral: en contra del que ya jugó allí                   | n   651 52.0%  -0.7% z -0.20 | n   272 49.6%  -5.2% z -0.90
+ 5 neutral: ninguno ha jugado nunca allí → Menos             | n   552 51.9%  -0.8% z -0.21 | n   430 51.1%  -2.5% z -0.55
+ 5 ídem → Más                                                | n   552 48.1%  -8.1% z -2.01 | n   430 48.9%  -6.5% z -1.42
+ 6 local fuera de su pista habitual → en contra              | n   311 52.5%  +0.1% z +0.03 | n   253 51.6%  -1.4% z -0.24
+ 6 ídem → Menos                                              | n   311 50.8%  -3.0% z -0.55 | n   253 52.2%  -0.4% z -0.06
+ 6 ídem → Más                                                | n   311 49.2%  -6.0% z -1.12 | n   253 47.8%  -8.7% z -1.45
+ 6 primera temporada en pabellón nuevo → en contra           | n   728 49.2%  -6.0% z -1.72 | n   275 49.6%  -5.1% z -0.90
+ 6 ídem → Menos                                              | n   728 53.3%  +1.8% z +0.51 | n   275 46.6% -10.7% z -1.89
+ 7 tercer partido entre los mismos → Menos                   | n  1584 53.4%  +1.9% z +0.78 | n   796 53.2%  +1.5% z +0.46
+ 7 tercer partido entre los mismos → Más                     | n  1584 46.6% -10.9% z -4.57 | n   796 46.8% -10.5% z -3.13
+ 7 tercer partido entre los mismos y trío que pita poco → Menos| n   598 55.7%  +6.3% z +1.64 | n   439 55.1%  +5.1% z +1.13 *PASA*
+ 7 tercer partido entre los mismos y pista que resta → Menos | n   731 53.4%  +2.0% z +0.57 | n   438 54.1%  +3.2% z +0.70
+ 7 tercer día seguido → Menos                                | n   513 55.1%  +5.2% z +1.24 | n   251 52.0%  -0.7% z -0.12
+ 7 tercer día seguido → Más                                  | n   513 44.9% -14.2% z -3.40 | n   251 48.0%  -8.3% z -1.38
+ 7 tercer día seguido y trío que pita poco → Menos           | n   195 58.2% +11.1% z +1.65 | n   142 49.3%  -5.8% z -0.73
+ 7 tercer día seguido y pista que resta → Menos              | n   235 52.8%  +0.8% z +0.12 | n   168 53.6%  +2.3% z +0.32
+ 8 trío cansado (3 días) 10 % → Menos                        | n  3807 51.3%  -2.0% z -1.33 | n  3253 52.4%  +0.0% z +0.03
+ 8 trío cansado (3 días) 10 % → Más                          | n  3807 48.7%  -7.0% z -4.52 | n  3253 47.6%  -9.1% z -5.44
+ 8 los tres pitaron ayer → Menos                             | n  3347 50.6%  -3.3% z -2.01 | n  2881 52.5%  +0.2% z +0.14
+ 8 los tres pitaron ayer → Más                               | n  3347 49.4%  -5.7% z -3.47 | n  2881 47.5%  -9.2% z -5.23
+ 8 trío con 10 días de pocos puntos → Menos                  | n  1900 50.7%  -3.2% z -1.49 | n  1584 51.1%  -2.5% z -1.05
+ 8 mismo oficial y misma pista en 10 días, pocos puntos → Menos| n   255 50.8%  -2.9% z -0.50 | n   214 53.6%  +2.2% z +0.34
+ 9 jugaron ayer, los dos con banquillo corto → Menos         | n   237 50.4%  -3.7% z -0.60 | n   191 51.3%  -2.0% z -0.29
+ 9 ídem → Más                                                | n   237 49.6%  -5.3% z -0.86 | n   191 48.7%  -7.0% z -1.02
+ 9 los dos jugaron ayer, contra el de banquillo más corto    | n   143 61.7% +17.5% z +2.27 | n    96 38.9% -25.4% z -2.67
+ 9 ídem, a favor                                             | n   143 38.3% -26.5% z -3.43 | n    96 61.1% +16.4% z +1.72
+10 exámenes → Menos                                          | n   372 47.8%  -8.6% z -1.75 | n   303 49.2%  -6.0% z -1.11
+10 exámenes → Más                                            | n   372 52.2%  -0.4% z -0.08 | n   303 50.8%  -2.9% z -0.53
+10 exámenes → contra el favorito                             | n   372 50.4%  -3.7% z -0.75 | n   303 47.3%  -9.5% z -1.75
+10 sin estudiantes → visitante                               | n  3606 51.2%  -2.2% z -1.37 | n  2338 49.3%  -5.8% z -2.97
+10 sin estudiantes → local                                   | n  3606 48.8%  -6.8% z -4.30 | n  2338 50.7%  -3.1% z -1.59
+10 sin estudiantes → Menos                                   | n  3606 50.9%  -2.8% z -1.79 | n  2338 50.3%  -3.8% z -1.96
+11 último partido en casa → local                            | n  2170 48.9%  -6.5% z -3.22 | n  1250 50.2%  -4.1% z -1.52
+11 último partido en casa → visitante                        | n  2170 51.1%  -2.4% z -1.18 | n  1250 49.8%  -4.8% z -1.81
+11 último partido en casa → Menos                            | n  2170 48.7%  -7.0% z -3.42 | n  1250 49.1%  -6.3% z -2.33
+11 último partido en casa → Más                              | n  2170 51.3%  -2.0% z -1.00 | n  1250 50.9%  -2.7% z -1.02
+13 neutral, memoria de 5 días baja → Menos                   | n   405 53.2%  +1.6% z +0.35 | n   233 58.7% +11.9% z +1.94
+13 neutral, memoria de 5 días alta → Más                     | n   405 45.2% -13.4% z -2.86 | n   171 51.8%  -1.1% z -0.16
+13 todas, memoria de 20 días baja → Menos                    | n  3010 52.4%  +0.1% z +0.05 | n  1966 53.1%  +1.3% z +0.60
+13 todas, memoria de 20 días alta → Más                      | n  3010 50.4%  -3.8% z -2.17 | n  2132 51.7%  -1.3% z -0.64
+14 neutral: a favor del que juega en su estado               | n  1010 50.2%  -4.2% z -1.40 | n   464 45.3% -13.3% z -3.04
+14 ídem, en contra                                           | n  1010 49.8%  -4.7% z -1.59 | n   464 54.7%  +4.3% z +0.99
+con línea de 2.ª parte 48411 Menos a ciegas n 31168 50.2%  -4.0% z -7.53
+12 pista que resta (neutral) → Menos en la 2.ª parte         | n   246 55.2%  +5.2% z +0.87 | n   156 59.4% +13.2% z +1.76
+12 pista que resta (todas) → Menos en la 2.ª parte           | n  1769 54.1%  +3.2% z +1.42 | n   932 51.1%  -2.5% z -0.79
+15 pista aprobada, línea de apertura n   573 60.6% +15.5% z +3.99 | de cierre n   573 58.8% +12.0% z +3.09 | cierre − apertura -1.11
+variantes 82 pasan 1
+
+real	2m49.884s
+user	1m49.383s
+sys	0m0.674s
+
+[exited with code 0]
