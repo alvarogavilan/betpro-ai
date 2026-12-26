@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.3-401880043",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T16:41:47.927Z",
+ "inicio": "2026-12-26T16:41:47.927Z",
+ "partido": "Mansfield Town – Barnsley",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 84)",
+ "cuota": 1.5,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.3",
+  "evento": "401880043",
+  "dia": "2026-12-26",
+  "minuto": 84,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
