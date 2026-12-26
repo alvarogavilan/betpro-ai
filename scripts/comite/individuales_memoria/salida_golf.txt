@@ -1,0 +1,152 @@
+campo corto < 7353 · largo ≥ 7569
+torneos 267 con edición anterior en el campo 130 continente Counter({'AM': 151, 'RE': 64, 'EU': 51, None: 1})
+mercados por jugador 15216 Counter({'top 20': 4356, 'corte': 4146, 'top 10': 3394, 'top 5': 2025, 'R1 top 10': 1295}) duelos 3199 sin torneo {'KXPGAMAKECUT': 195, 'KXDPWORLDTOURMAKECUT': 196, 'KXPGATOP20': 204, 'KXDPWTTOP20': 50, 'KXPGATOP10': 204, 'KXDPWTTOP10': 50, 'KXPGATOP5': 218, 'KXPGAR1TOP10': 185}
+
+### Golf corte · cortes ('2026-07-02', '2026-09-03') · variantes 18 · evaluables 12 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.3)
+  G1 memoria de campo                G1 memoria de campo ≥0,3 bueno → Sí                            |   -3.2% n  336 z-0.66 |  -11.0% n  183 z-1.95
+  G1 memoria de campo                G1 memoria de campo ≥0,3 malo → No                             |   -1.6% n  195 z-0.18 |   -8.6% n   72 z-0.96
+  G1 memoria de campo                G1 memoria de campo ≥0,6 bueno → Sí                            |   -6.4% n  146 z-1.27 |  -14.6% n   97 z-1.84
+  G1 memoria de campo                G1 memoria de campo ≥0,6 malo → No                             |   -2.1% n   84 z-0.19 |   -6.2% n   34 z-0.53
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → Sí                                       |   +5.6% n  234 z+1.48 |   -2.6% n  217 z-0.43
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → No                                       |  -12.2% n  234 z-2.25 |   -7.6% n  217 z-1.31
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → Sí                                       |  +28.0% n   44 z+2.89 |   +0.7% n   59 z+0.15
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → No                                       |  -51.6% n   44 z-4.14 |   -8.2% n   59 z-0.97
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → Sí                                    |  -13.9% n  353 z-3.53 |   -1.5% n  176 z-0.15
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → No                                    |   +0.2% n  353 z+0.03 |   -4.1% n  176 z-0.72
+  G6 viene de otro continente        viene de otro continente → Sí                                  |  -14.7% n   15 z-0.47 |   -5.0% n   81 z-1.02
+  G6 viene de otro continente        viene de otro continente → No                                  |   +1.8% n   15 z+0.05 |   -9.0% n   81 z-0.99
+  G7 resaca de top 5                 resaca de top 5 → Sí                                           |   -2.5% n   63 z-0.32 |   -5.4% n   26 z-0.72
+  G7 resaca de top 5                 resaca de top 5 → No                                           |   -0.5% n   64 z-0.02 |  -15.4% n   26 z-1.04
+  G4 memoria del jugador             memoria ≥0.03                                                  |   -6.9% n  461 z-2.04 |   +1.9% n  396 z+0.80
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |   -5.8% n  461 z-1.52 |  -11.0% n  396 z-3.09
+  G4 memoria del jugador             memoria ≥0.06                                                  |   -7.4% n  209 z-1.32 |   +3.0% n  170 z+0.67
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |   -0.2% n  209 z-0.04 |  -18.2% n  170 z-2.88
+
+### Golf top 20 · cortes ('2026-06-18', '2026-08-20') · variantes 18 · evaluables 14 · pasan ENTRENO+ELEGIR 1 (azar ≈ 0.4)
+  G1 memoria de campo                G1 memoria de campo ≥0,3 bueno → Sí                            |   -6.4% n  376 z-0.49 |   -3.9% n  209 z-0.46
+  G1 memoria de campo                G1 memoria de campo ≥0,3 malo → No                             |   +3.6% n  239 z+1.52 |   +8.0% n   99 z+1.37  PASA
+  G1 memoria de campo                G1 memoria de campo ≥0,6 bueno → Sí                            |   -5.3% n  166 z-0.32 |  -11.3% n  105 z-1.09
+  G1 memoria de campo                G1 memoria de campo ≥0,6 malo → No                             |  +11.6% n   96 z+2.68 |   +5.3% n   50 z+0.62
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → Sí                                       |   -5.6% n  270 z-0.43 |   +0.8% n  268 z+0.04
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → No                                       |   +0.7% n  266 z+0.22 |   -7.5% n  255 z-2.75
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → Sí                                       |  -25.6% n   48 z-1.23 |  -20.7% n   66 z-0.92
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → No                                       |   +2.3% n   48 z+0.43 |   -7.3% n   61 z-1.43
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → Sí                                    |   +7.7% n  364 z+1.38 |  -24.1% n  159 z-2.10
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → No                                    |   -7.2% n  353 z-2.61 |   -6.0% n  148 z-1.79
+  G6 viene de otro continente        viene de otro continente → Sí                                  | -100.0% n   11 z+0.00 |   +2.5% n   96 z+0.12
+  G6 viene de otro continente        viene de otro continente → No                                  |  +25.4% n   11 z+3.58 |   -2.9% n   92 z-1.42
+  G7 resaca de top 5                 resaca de top 5 → Sí                                           |   -1.8% n   66 z-0.10 |  -32.3% n   38 z-1.50
+  G7 resaca de top 5                 resaca de top 5 → No                                           |   -9.9% n   66 z-0.84 |   -2.4% n   38 z-0.26
+  G4 memoria del jugador             memoria ≥0.03                                                  |  -15.8% n  525 z-3.05 |  -10.0% n  450 z-1.68
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |   +3.9% n  526 z+0.69 |   -6.5% n  455 z-0.60
+  G4 memoria del jugador             memoria ≥0.06                                                  |  -12.7% n  155 z-1.27 |   -7.5% n  130 z-0.54
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |   +1.6% n  155 z+0.15 |   -5.9% n  130 z-0.35
+  CIEGO G1 memoria de campo · G1 memoria de campo ≥0,3 malo → No:   +3.6% n  239 z+1.52 |   +8.0% n   99 z+1.37 |  +20.9% n   58 z+4.10 NO
+
+### Golf top 10 · cortes ('2026-06-18', '2026-08-20') · variantes 18 · evaluables 12 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.3)
+  G1 memoria de campo                G1 memoria de campo ≥0,3 bueno → Sí                            |  -25.8% n  318 z-1.75 |  +18.0% n  169 z+0.86
+  G1 memoria de campo                G1 memoria de campo ≥0,3 malo → No                             |   -0.2% n  182 z-0.12 |   +1.4% n   78 z+0.33
+  G1 memoria de campo                G1 memoria de campo ≥0,6 bueno → Sí                            |  -31.8% n  136 z-1.48 |   +7.8% n   86 z+0.39
+  G1 memoria de campo                G1 memoria de campo ≥0,6 malo → No                             |   +3.0% n   72 z+1.03 |   -0.1% n   38 z-0.03
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → Sí                                       |   -5.6% n  211 z-0.38 |  -11.6% n  175 z-0.60
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → No                                       |   -0.9% n  191 z-0.43 |   -2.4% n  164 z-0.82
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → Sí                                       |  -43.8% n   43 z-1.54 |  +23.5% n   38 z+0.68
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → No                                       |   +1.6% n   35 z+0.31 |  -10.1% n   35 z-2.06
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → Sí                                    |   +3.0% n  283 z+0.19 |   +0.5% n  113 z+0.03
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → No                                    |   +1.9% n  270 z+0.24 |   -4.8% n  101 z-4.92
+  G6 viene de otro continente        viene de otro continente → Sí                                  | -100.0% n    5 z+0.00 |   -9.1% n   71 z-0.32
+  G6 viene de otro continente        viene de otro continente → No                                  |  +17.1% n    5 z+10.11 |   -0.4% n   67 z-0.17
+  G7 resaca de top 5                 resaca de top 5 → Sí                                           |  +30.6% n   65 z+0.89 |  -36.8% n   33 z-1.46
+  G7 resaca de top 5                 resaca de top 5 → No                                           |   -7.2% n   65 z-0.80 |   +0.5% n   30 z+0.07
+  G4 memoria del jugador             memoria ≥0.03                                                  |  -19.5% n  316 z-2.38 |  -26.4% n  261 z-4.50
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |   -6.5% n  323 z-0.75 |  +11.4% n  266 z+0.91
+  G4 memoria del jugador             memoria ≥0.06                                                  |  -45.2% n   53 z-3.32 |   -5.2% n   47 z-0.21
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |   +2.9% n   52 z+0.24 |  -28.3% n   47 z-4.38
+
+### Golf top 5 · cortes ('2026-06-11', '2026-08-06') · variantes 18 · evaluables 8 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.2)
+  G1 memoria de campo                G1 memoria de campo ≥0,3 bueno → Sí                            |  -53.8% n  223 z-4.24 |   -1.3% n   96 z-0.05
+  G1 memoria de campo                G1 memoria de campo ≥0,3 malo → No                             |   -3.7% n   95 z-0.93 |   -6.0% n   27 z-0.69
+  G1 memoria de campo                G1 memoria de campo ≥0,6 bueno → Sí                            |  -30.8% n   95 z-1.15 |  +13.2% n   52 z+0.30
+  G1 memoria de campo                G1 memoria de campo ≥0,6 malo → No                             |   +3.3% n   33 z+0.62 |   -8.0% n   12 z-0.49
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → Sí                                       |  -26.0% n  115 z-0.99 |  -79.7% n   68 z-4.40
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → No                                       |   +1.1% n   90 z+0.34 |   +4.6% n   55 z+1.52
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → Sí                                       |  +40.0% n   19 z+0.41 | -100.0% n    4 z+0.00
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → No                                       |   -0.6% n   14 z-0.07 |   +6.2% n    4 z+7.64
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → Sí                                    |  -31.2% n  195 z-2.03 |  -30.3% n   44 z-1.25
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → No                                    |   +2.5% n  174 z+0.65 |   +4.5% n   32 z+0.54
+  G6 viene de otro continente        viene de otro continente → Sí                                  | -100.0% n    6 z+0.00 |  -19.9% n   43 z-0.70
+  G6 viene de otro continente        viene de otro continente → No                                  |   +8.1% n    6 z+10.45 |   -3.6% n   34 z-0.79
+  G7 resaca de top 5                 resaca de top 5 → Sí                                           |  -33.8% n   52 z-1.20 |   -2.1% n   27 z-0.05
+  G7 resaca de top 5                 resaca de top 5 → No                                           |   -4.6% n   47 z-0.59 |   -4.1% n   26 z-0.57
+  G4 memoria del jugador             memoria ≥0.03                                                  |  -21.9% n  127 z-1.75 |   -3.8% n   81 z-0.19
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |   +2.1% n  126 z+0.10 |  -18.2% n   80 z-1.39
+  G4 memoria del jugador             memoria ≥0.06                                                  |  -36.2% n   21 z-1.32 |   +2.3% n   13 z+0.04
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |   +2.3% n   19 z+0.26 |   -0.5% n   13 z-0.05
+
+### Golf R1 top 10 · cortes ('2026-07-02', '2026-08-06') · variantes 18 · evaluables 7 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.2)
+  G1 memoria de campo                G1 memoria de campo ≥0,3 bueno → Sí                            |  -25.5% n   93 z-1.63 |  -19.4% n   84 z-1.85
+  G1 memoria de campo                G1 memoria de campo ≥0,3 malo → No                             |   +3.4% n   71 z+0.63 |   +1.5% n   24 z+0.21
+  G1 memoria de campo                G1 memoria de campo ≥0,6 bueno → Sí                            |   +1.9% n   38 z+0.06 |  -23.1% n   50 z-1.45
+  G1 memoria de campo                G1 memoria de campo ≥0,6 malo → No                             |  -10.7% n   27 z-1.11 |  -10.8% n   13 z-0.84
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → Sí                                       |  -49.4% n   64 z-2.12 |  -27.5% n   78 z-0.83
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → No                                       |   +9.1% n   64 z+1.62 |   +4.0% n   77 z+0.68
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → Sí                                       | -100.0% n    8 z+0.00 |  +20.8% n    6 z+0.26
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → No                                       |  +18.2% n    8 z+14.98 |   -6.0% n    6 z-0.36
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → Sí                                    |   -9.2% n   84 z-0.60 |   +6.1% n   37 z+0.26
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → No                                    |   -0.2% n   84 z-0.03 |  +42.3% n   37 z+0.73
+  G6 viene de otro continente        viene de otro continente → Sí                                  | -100.0% n    2 z+0.00 |  -13.3% n   38 z-2.40
+  G6 viene de otro continente        viene de otro continente → No                                  |  +18.5% n    2 z+1.99 |   -1.9% n   38 z-1.37
+  G7 resaca de top 5                 resaca de top 5 → Sí                                           |  -46.5% n   36 z-1.58 |  -30.1% n   18 z-1.33
+  G7 resaca de top 5                 resaca de top 5 → No                                           |  +16.2% n   36 z+1.72 |   -1.3% n   18 z-0.24
+  G4 memoria del jugador             memoria ≥0.03                                                  |   +3.1% n   63 z+0.18 |   -7.3% n   74 z-0.54
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |  -36.4% n   63 z-3.79 |  -21.8% n   74 z-2.95
+  G4 memoria del jugador             memoria ≥0.06                                                  |  -13.7% n   19 z-0.35 |   +8.3% n   25 z+0.25
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |  -12.8% n   19 z-1.60 |  -21.5% n   25 z-1.41
+
+### Golf duelos de una ronda · cortes ('2026-07-17', '2026-08-29') · variantes 16 · evaluables 12 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.3)
+  G1 memoria de campo                mejor en este campo por ≥0.3                                   |   -5.0% n  220 z-0.65 |   +9.9% n   94 z+1.20
+  G1 memoria de campo                peor en este campo por ≥0.3 (control)                          |   -6.9% n  203 z-0.78 |  -22.3% n  110 z-2.87
+  G1 memoria de campo                mejor en este campo por ≥0.6                                   |   -6.5% n  110 z-0.59 |   +4.7% n   52 z+0.40
+  G1 memoria de campo                peor en este campo por ≥0.6 (control)                          |  -12.3% n   94 z-0.92 |  -17.5% n   59 z-1.47
+  G1 memoria de campo                mejor en este campo por ≥1.0                                   |  -42.2% n   26 z-2.72 |   -8.3% n   15 z-0.57
+  G1 memoria de campo                peor en este campo por ≥1.0 (control)                          |  +14.4% n   22 z+0.71 |   -8.3% n   20 z-0.49
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → a favor                                  |   -9.5% n  212 z-1.20 |   -5.1% n  344 z-0.81
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → en contra                                |   -9.8% n  267 z-1.55 |   -3.8% n  405 z-0.67
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → a favor                                  |  -58.8% n   23 z-2.51 |  -11.3% n  119 z-1.19
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → en contra                                |  +21.3% n   31 z+1.45 |   -1.5% n  141 z-0.29
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → a favor                               |   -0.4% n  417 z-0.07 |   -8.9% n  135 z-1.17
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → en contra                             |  -11.9% n  542 z-2.33 |   -3.6% n  158 z-0.59
+  G6 viene de otro continente        viene de otro continente → a favor                             |  -18.1% n   79 z-2.68 |  +14.5% n   64 z+2.16
+  G6 viene de otro continente        viene de otro continente → en contra                           |   +5.0% n   86 z+0.42 |  -30.7% n   66 z-4.44
+  G7 resaca de top 5                 resaca de top 5 → a favor                                      |   -8.3% n  124 z-1.02 |   -8.7% n   67 z-0.92
+  G7 resaca de top 5                 resaca de top 5 → en contra                                    |   -4.0% n  151 z-0.41 |   -0.3% n   77 z-0.03
+
+### Golf golpes de ronda · cortes ('2026-06-28', '2026-08-15') · variantes 26 · evaluables 16 · pasan ENTRENO+ELEGIR 2 (azar ≈ 0.4)
+  G2 memoria del torneo              memoria ≥0.03                                                  |   +2.3% n  460 z+0.36 |   +0.3% n  299 z+0.04
+  G2 memoria del torneo · CONTRA     memoria ≥0.03                                                  |   +2.4% n  461 z+0.28 |   -8.4% n  300 z-0.93
+  G2 memoria del torneo              memoria ≥0.06                                                  |   -5.1% n  241 z-0.76 |   -2.7% n  153 z-0.16
+  G2 memoria del torneo · CONTRA     memoria ≥0.06                                                  |   +8.5% n  241 z+0.80 |   -7.1% n  154 z-0.43
+  G2 memoria del torneo              memoria ≥0.12                                                  |  +15.2% n   56 z+0.72 |  -21.8% n   82 z+0.00
+  G2 memoria del torneo · CONTRA     memoria ≥0.12                                                  |   +7.6% n   56 z+0.28 |  +12.0% n   83 z+0.00
+  G4 memoria del jugador             memoria ≥0.03                                                  |  -19.8% n  284 z-4.65 |   -7.9% n  280 z-1.48
+  G4 memoria del jugador · CONTRA    memoria ≥0.03                                                  |  +19.3% n  284 z+2.57 |   +3.2% n  280 z+0.60
+  G4 memoria del jugador             memoria ≥0.06                                                  |  -23.4% n   74 z-2.82 |  -14.1% n   87 z-1.40
+  G4 memoria del jugador · CONTRA    memoria ≥0.06                                                  |  +29.2% n   74 z+2.05 |  +14.1% n   87 z+1.19  PASA
+  G3 dificultad del campo            fácil: esperado ≤ línea −0.5 → por debajo                      |   +1.9% n  164 z+0.36 |   -4.6% n  135 z-0.48
+  G3 dificultad del campo            difícil: esperado ≥ línea +0.5 → por encima                    |  +16.1% n  187 z+1.05 |   +0.5% n  105 z+0.05
+  G3 dificultad del campo            fácil: esperado ≤ línea −1.0 → por debajo                      |  +11.3% n   82 z+1.43 |   -5.7% n   62 z-0.43
+  G3 dificultad del campo            difícil: esperado ≥ línea +1.0 → por encima                    |  +18.9% n   89 z+0.86 |   -2.5% n   52 z-0.22
+  G3 dificultad del campo            fácil: esperado ≤ línea −1.5 → por debajo                      |   +9.1% n   44 z+1.02 |   -8.3% n   17 z-0.62
+  G3 dificultad del campo            difícil: esperado ≥ línea +1.5 → por encima                    |  +25.7% n   32 z+1.32 |  +13.5% n   18 z+0.77
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → por debajo                               |   -1.5% n   71 z-0.13 |   -2.8% n  100 z-0.24
+  G5 ≥4 semanas seguidas             ≥4 semanas seguidas → por encima                               |   -1.0% n   71 z-0.06 |   -5.4% n   99 z-0.43
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → por debajo                               |   -5.3% n   10 z-0.19 |  +12.0% n   15 z+0.51
+  G5 ≥6 semanas seguidas             ≥6 semanas seguidas → por encima                               |  +22.0% n   10 z+0.82 |  +22.8% n   15 z+0.52
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → por debajo                            |   +6.3% n  234 z+0.52 |  -24.2% n  119 z-3.42
+  G5 vuelve tras ≥3 semanas          vuelve tras ≥3 semanas → por encima                            |   +9.0% n  233 z+1.01 |  +15.8% n  119 z+2.07  PASA
+  G6 viene de otro continente        viene de otro continente → por debajo                          |  -59.5% n    8 z-4.59 |   -9.8% n   50 z-0.62
+  G6 viene de otro continente        viene de otro continente → por encima                          |  +47.4% n    8 z+2.06 |   +0.1% n   50 z+0.01
+  G7 resaca de top 5                 resaca de top 5 → por debajo                                   |  -14.9% n   51 z-1.24 |   -9.0% n   31 z-0.72
+  G7 resaca de top 5                 resaca de top 5 → por encima                                   |  +22.9% n   51 z+1.61 |   -1.5% n   31 z-0.13
+  CIEGO G4 memoria del jugador · CONTRA · memoria ≥0.06:  +29.2% n   74 z+2.05 |  +14.1% n   87 z+1.19 |  -10.4% n  167 z-1.04 NO
+  CIEGO G5 vuelve tras ≥3 semanas · vuelve tras ≥3 semanas → por encima:   +9.0% n  233 z+1.01 |  +15.8% n  119 z+2.07 |   +3.9% n  190 z+0.41 NO
