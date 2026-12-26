@@ -38,14 +38,13 @@ for sx in 'mw':
         for mid, g in d.groupby('match_id', sort=False):
             r = IN.get(mid)
             if r is None: continue
-            a = g[['Set1', 'Set2', 'Gm1', 'Gm2', 'Svr', 'PtWinner']].values.astype(int); s = a[:, 0] + a[:, 1]; bo = 5 if str(r[13]) == '5' or '5' == str(getattr(r, '_13', '')) else 3
+            a = g[['Set1', 'Set2', 'Gm1', 'Gm2', 'Svr', 'PtWinner']].values.astype(int); s = a[:, 0] + a[:, 1]
             try: t = pd.Timestamp(str(r.Date))
             except Exception: continue
-            bo5 = '5' in str(m.loc[m.match_id == mid, 'Best of'].iloc[0]) if False else None
             j1, j2 = nn(r[2]), nn(r[3]); e1, e2 = elo((sx, j1), t), elo((sx, j2), t)
             if e1 is None or e2 is None: continue
             u = a[-1]; gan = 1 if u[5] == 1 else 2       # el último punto lo gana el ganador
-            if s.max() < 1 or a[:, 0].max() > 1 and a[:, 1].max() > 1: bo_dec = 4
+            if s.max() < 1: continue
             l = math.log(10) * (e1 - e2) / 400; F = float(sx == 'w')
             # set 1: puntos y juegos
             q1 = a[s == 0]; q2 = a[s == 1]

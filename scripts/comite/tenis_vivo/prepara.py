@@ -122,7 +122,7 @@ for e in R:
             if a is None: continue
             cod = k[7:]; ap = [x.split()[-1][:3] if x.split() else '?' for x in e['jug']]
             if not all(any(w[:3].upper() in cod for w in x.split()) for x in e['jug']): continue
-            o['t1'] = ((q[1][0] - t) / 60, a); o['fte'] = 'K'
+            o['t1'] = ((q[1][0] - t) / 60, a); o['fte'] = 'K'; o['cod'] = k
             if 2 in q and g(q[2][1]) is not None: o['t2'] = ((q[2][0] - t) / 60, g(q[2][1]))
     from base_nombres import casa
     for m in e['M'].values():

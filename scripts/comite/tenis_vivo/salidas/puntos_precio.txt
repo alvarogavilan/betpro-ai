@@ -1,0 +1,6 @@
+{'cruzados': 445, 'ganador del set no casa': 10} con precio 382
+Resultado ~ precio + puntos de más de lo que dice el marcador /10: coef [0.334 1.039 0.123] z [1.34 5.98 0.18]
+  ≥2 puntos: el ganador del set dominó más → él n 68 ROI +0.0 % z +0.01 | dominó menos → el otro n 75 ROI -24.9 % z -1.34
+  ≥4 puntos: el ganador del set dominó más → él n 13 ROI +0.3 % z +0.02 | dominó menos → el otro n 16 ROI +14.9 % z +0.29
+  ≥6 puntos: el ganador del set dominó más → él n 3 ROI -29.0 % z -0.82 | dominó menos → el otro n 3 ROI +241.4 % z +1.12
+  perdió el set con más puntos → él n 8 ROI +108.3 % z +1.16

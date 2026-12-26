@@ -1,0 +1,3 @@
+falta /tmp/claude-0/s/121186258727/scratchpad/tv/kd/tv__kalshi_dobles.jsonl.gz
+falta /tmp/claude-0/s/121186258727/scratchpad/tv/kd/tv__kalshi_totales.jsonl.gz
+falta /tmp/claude-0/s/121186258727/scratchpad/tv/kd/tv__kalshi_sets.jsonl.gz
