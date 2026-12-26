@@ -1,0 +1,27 @@
+partidos con todo 4925 {'2025-26': 3173, '2026-27': 1752} · 2.ª parte real − línea viva 0.84 desv 12.3
+línea viva ~ [ 2.441  0.047  0.487  0.042 -0.015] puntos reales ~ [10.087  0.158  0.388  0.056 -0.086] (cte, puntos 1.ª, total previo, ritmo, puntería)
+sin elegir (coste medio) 8136 ac 50.0% -6.1% z-5.83
+
+R1: corr con (real − línea) 0.066, media 0.59
+  >>> 10%:  876 ac 53.8% +0.5% z+0.16 | precio medio 0.514 {'2025-26': ' 433 ac 55.4% +2.5% z+0.55', '2026-27': ' 443 ac 52.1% -1.4% z-0.31'} {'Menos': ' 429 ac 52.4% -2.5% z-0.54', 'Más': ' 447 ac 55.0% +3.4% z+0.75'}
+  informativo 5%:  482 ac 55.0% +3.1% z+0.71
+  informativo a 3 min:  865 ac 54.0% +0.6% z+0.19
+  informativo a 5 min:  854 ac 52.9% -1.3% z-0.42
+  informativo a 10 min:  837 ac 53.5% -0.3% z-0.10
+  informativo +3 puntos:  412 ac 64.8% +2.4% z+0.64
+  informativo +6 puntos:  273 ac 72.2% -0.1% z-0.02
+
+R2: corr con (real − línea) 0.068, media 0.46
+  >>> 10%:  825 ac 51.5% -3.5% z-1.07 | precio medio 0.514 {'2025-26': ' 387 ac 54.0% -0.3% z-0.06', '2026-27': ' 438 ac 49.3% -6.4% z-1.39'} {'Menos': ' 474 ac 49.8% -7.1% z-1.64', 'Más': ' 351 ac 53.8% +1.3% z+0.26'}
+  informativo 5%:  455 ac 53.4% -0.1% z-0.02
+  informativo a 3 min:  809 ac 51.5% -3.6% z-1.09
+  informativo a 5 min:  810 ac 50.5% -5.6% z-1.68
+  informativo a 10 min:  794 ac 51.5% -3.7% z-1.10
+  informativo +3 puntos:  366 ac 64.2% +1.5% z+0.37
+  informativo +6 puntos:  245 ac 73.1% +1.2% z+0.29
+
+T4 ritmo muy alto → Más (10%):  397 ac 54.7% +2.6% z+0.55
+T1 ritmo alto + mala puntería → Más (10%·2,5):  314 ac 51.3% -2.8% z-0.52
+T4 ritmo muy alto → Más (5%):  181 ac 54.1% +1.2% z+0.17
+T1 ritmo alto + mala puntería → Más (5%·2,5):   80 ac 57.5% +9.9% z+0.92
+R1 contra la línea mediana viva, sin horquilla y a 1,909: 1095 ac 54.0% +4.1% z+1.45

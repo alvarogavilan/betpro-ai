@@ -48,3 +48,7 @@ Fases: ENTRENO nov-2025 a ene-2026, ELEGIR feb a abr-2026, CIEGO nov y dic-2026.
  V1 modelo (mismas variables + línea viva) en los minutos 8, 12, 16, 24, 28 y 32, ajustado en ENTRENO (validación cruzada por meses): 10 % de cada lado. V2 el mismo R1 aplicado al total de la 1.ª parte en el minuto 8 y 10.
  V3 a 4, 3, 2 y 1 min del final con 4-10 de diferencia → Más (faltas). V4 a 2 y 1 min con 0-3 → Más (prórroga). V5 a 8 y 4 min con ≥ 18 → Menos. V6 algún equipo con ≥ 7 faltas en el minuto 10 de cada parte → Más; los dos con ≤ 2 → Menos.
  V7 hándicap al descanso: favorito ≥ 8 que no gana por los triples del rival → favorito. V8 modelo de hándicap al descanso (H6 de SBR).
+### Resultado del estudio 2 (26/12): NO confirma. R1 +0,5 % (n 876, z 0,16; 2025-26 +2,5 %, 2026-27 −1,4 %), R2 −3,5 % (n 825). Comprar sin elegir pierde un 6,1 %: el modelo mejora la elección, pero solo da para pagar el coste. No se retoca.
+### Resultado del estudio 3 (26/12): 30 variantes, 0 pasan las dos primeras fases; el ciego no se abre. V2 (1.ª parte) no se puede probar: hasta nov-2026 no hay horquilla jugable.
+Mujeres (informativo, misma fórmula sin tocar): R1 +6,9 % (n 112, z 0,76). Muy poca muestra.
+## Veredicto: nada aprueba con precio real. En papel: anotar la línea de 2.ª parte de Bet365 al descanso y compararla con la fórmula R1.

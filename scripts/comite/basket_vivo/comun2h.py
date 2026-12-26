@@ -2,10 +2,12 @@
 import glob, re, os
 import numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 ST = ['fga', 'fgm', 'tpa', 'tpm', 'fta', 'ftm', 'ore', 'dre', 'tov', 'pf', 'pts']
+DESDE = 0
 def carga(DT, lg='m', corte=20, T=40):
     """estadísticas acumuladas hasta el minuto `corte` y del partido entero (40 min)"""
     B = []
     for f in sorted(glob.glob(f'{DT}/{lg}20*.npz')):
+        if int(re.search(r'(\d{4})', os.path.basename(f)).group(1)) < DESDE: continue
         z = np.load(f); X = z['X']; d = pd.DataFrame(dict(id=z['ids'].astype(int), h=z['h'], a=z['a'], nj=z['n'], fecha=pd.to_datetime(z['f']), ty=int(re.search(r'(\d{4})', os.path.basename(f)).group(1))))
         for j, l in enumerate('hv'):
             for i, s in enumerate(ST): d[f'{l}_{s}'] = X[:, corte, j, i].astype(float); d[f'{l}_{s}T'] = X[:, T, j, i].astype(float); d[f'{l}_{s}M'] = X[:, max(corte - 8, 0), j, i].astype(float)
