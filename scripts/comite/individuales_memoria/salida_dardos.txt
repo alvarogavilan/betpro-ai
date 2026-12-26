@@ -1,0 +1,15 @@
+partidos con horquilla ≤0,10: 674
+
+### Dardos · cortes ('2026-11-15', '2026-12-11') · variantes 12 · evaluables 4 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.1)
+  D1 jugador                         dif de memoria ≥0.03                                           |  -23.2% n   39 z-1.81 |  +25.2% n   10 z+0.65
+  D1 jugador · CONTRA                dif de memoria ≥0.03                                           |   +5.6% n   39 z+0.27 |   +0.5% n   10 z+0.01
+  D1 jugador                         dif de memoria ≥0.06                                           |  -34.9% n   19 z-2.12 |   -6.8% n    4 z-0.13
+  D1 jugador · CONTRA                dif de memoria ≥0.06                                           |  +26.6% n   19 z+0.80 |  +60.0% n    4 z+0.51
+  D2 favorito · franja del día       memoria ≥0.03                                                  |  -19.7% n  113 z-1.76 |   -9.3% n   60 z-0.59
+  D2 favorito · franja del día · CON memoria ≥0.03                                                  |   +8.3% n  113 z+0.71 |  +10.6% n   60 z+0.65
+  D2 favorito · franja del día       memoria ≥0.06                                                  |  -40.1% n    8 z-1.34 | -100.0% n    7 z+0.00
+  D2 favorito · franja del día · CON memoria ≥0.06                                                  |  +27.9% n    8 z+0.70 |  +50.3% n    7 z+6.38
+  D2 favorito · día de la semana     memoria ≥0.03                                                  |  -14.6% n  121 z-1.67 |  -19.5% n   59 z-1.24
+  D2 favorito · día de la semana · C memoria ≥0.03                                                  |   +5.7% n  122 z+0.47 |   -5.0% n   58 z-0.42
+  D2 favorito · día de la semana     memoria ≥0.06                                                  |  -10.0% n   49 z-0.90 |   -1.8% n   38 z-0.08
+  D2 favorito · día de la semana · C memoria ≥0.06                                                  |   -1.3% n   49 z-0.06 |   -9.0% n   38 z-0.55

@@ -1,0 +1,13 @@
+torneos 267 → 1025 · conjunto original 395 · con memoria larga 549 · de ellas nuevas 286
+  física: memoria -9…-0.3: -0.188 golpes (n 33787, z -11.02)
+  física: memoria -0.3…+0.3: +0.015 golpes (n 42096, z +0.98)
+  física: memoria +0.3…+0.6: +0.176 golpes (n 11870, z +6.47)
+  física: memoria +0.6…+9: +0.408 golpes (n 8918, z +12.60)
+
+EXAMEN (solo nuevas): -1.9% n286 z-0.49 · coste medio 0.764 · gana 0.759 · torneos 42 → NO APRUEBA
+Conjunto completo con memoria larga: -0.5% n549 z-0.22 · precio 3 % peor -3.4% n549 z-1.44 · No a todos -1.1% n4254 z-1.67
+Original que sigue en la regla: +0.9% n263 z+0.32 · original que sale +19.7% n133 z+4.77
+Informativo: precio 3 % peor en nuevas -4.8% n286 z-1.25 · PGA -1.9% n279 z-0.48 · DPWT -1.6% n7 z-0.12
+por mes (todas): 2026-01 +3.2% n26 z+0.43; 2026-02 -6.6% n70 z-0.71; 2026-03 +1.9% n94 z+0.42; 2026-04 -1.4% n65 z-0.19; 2026-05 +1.2% n61 z+0.38; 2026-06 -9.4% n44 z-0.60; 2026-07 +1.5% n63 z+0.31; 2026-08 -4.8% n63 z-0.44; 2026-09 +2.2% n6 z+0.12; 2026-10 +0.8% n27 z+0.14; 2026-11 +21.7% n22 z+2.88; 2026-12 +3.7% n8 z+0.00;
+azar mismo torneo y precio parecido, nuevas p = 0.7875
+azar mismo torneo y precio parecido, todas p = 0.704

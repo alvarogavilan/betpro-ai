@@ -1,0 +1,145 @@
+combates 6851 con árbitro 6743 hora 5821 [('6', 566), ('3', 566), ('1', 566), ('2', 566)]
+
+### UFC total de asaltos · cortes ('2023-02-25', '2024-08-03') · variantes 56 · evaluables 47 · pasan ENTRENO+ELEGIR 0 (azar ≈ 1.2)
+  A1 árbitro contra la línea         memoria ≥0.03                                                  |  -11.7% n  435 z-2.97 |  -17.7% n  119 z-2.38
+  A1 árbitro contra la línea · CONTR memoria ≥0.03                                                  |   +0.5% n  435 z+0.12 |   -2.8% n  119 z-0.37
+  A1 árbitro contra la línea         memoria ≥0.06                                                  |   -9.3% n   76 z-0.78 |  -36.6% n   17 z-1.44
+  A1 árbitro contra la línea · CONTR memoria ≥0.06                                                  |   -0.4% n   76 z-0.03 |  +11.9% n   17 z+0.40
+  A1 árbitro contra la línea         memoria ≥0.03 solo Más                                         |  -11.2% n  272 z-2.51 |   -1.0% n   80 z-0.12
+  A1 árbitro contra la línea         memoria ≥0.03 solo Menos                                       |  -12.4% n  163 z-1.60 |  -52.1% n   39 z-4.63
+  A2 árbitro que para                costumbre ≥0.02 → según signo                                  |   -7.3% n  525 z-1.57 |  -20.0% n  317 z-4.09
+  A2 árbitro que para · CONTRA       costumbre ≥0.02 → según signo                                  |   -4.0% n  525 z-0.97 |   +1.3% n  317 z+0.29
+  A2 árbitro que para                para mucho ≥0.02 → Menos                                       |   -7.6% n  314 z-1.15 |  -26.1% n  214 z-3.93
+  A2 árbitro que para                deja seguir ≥0.02 → Más                                        |   -6.8% n  211 z-1.12 |   -7.1% n  103 z-1.10
+  A2 árbitro que para                costumbre ≥0.04 → según signo                                  |  -11.5% n  232 z-1.76 |  -31.1% n  108 z-3.48
+  A2 árbitro que para · CONTRA       costumbre ≥0.04 → según signo                                  |   +1.2% n  232 z+0.21 |   +7.1% n  108 z+0.87
+  A2 árbitro que para                para mucho ≥0.04 → Menos                                       |   -7.3% n  178 z-1.00 |  -32.2% n   99 z-3.31
+  A2 árbitro que para                deja seguir ≥0.04 → Más                                        |  -25.2% n   54 z-2.40 |  -19.2% n    9 z-0.99
+  A3 ciudad                          memoria ≥0.03                                                  |   -9.4% n  336 z-1.99 |   -1.7% n  133 z-0.16
+  A3 ciudad · CONTRA                 memoria ≥0.03                                                  |   -1.5% n  336 z-0.27 |  -18.3% n  133 z-1.63
+  A3 ciudad                          memoria ≥0.06                                                  |  -22.4% n   73 z-1.84 |  +19.7% n   59 z+1.64
+  A3 ciudad · CONTRA                 memoria ≥0.06                                                  |   +4.8% n   73 z+0.58 |  -34.4% n   59 z-2.37
+  A3 ciudad                          memoria ≥0.03 solo Más                                         |   -6.8% n  264 z-1.40 |  +21.5% n   58 z+1.90
+  A3 ciudad                          memoria ≥0.03 solo Menos                                       |  -19.1% n   72 z-1.41 |  -19.7% n   75 z-1.47
+  A4 comisión                        memoria ≥0.03                                                  |   -9.6% n  409 z-2.03 |  -10.6% n  142 z-1.02
+  A4 comisión · CONTRA               memoria ≥0.03                                                  |   -1.6% n  409 z-0.30 |   -9.4% n  142 z-0.88
+  A4 comisión                        memoria ≥0.06                                                  |  -16.7% n   68 z-1.34 |   +8.1% n   47 z+0.82
+  A4 comisión · CONTRA               memoria ≥0.06                                                  |   +5.8% n   68 z+0.38 |  -29.1% n   47 z-2.15
+  A4 comisión                        memoria ≥0.03 solo Más                                         |   -8.8% n  324 z-1.87 |  +16.6% n   56 z+1.88
+  A4 comisión                        memoria ≥0.03 solo Menos                                       |  -12.4% n   85 z-0.84 |  -28.4% n   86 z-2.19
+  A5 división                        memoria ≥0.03                                                  |   -1.6% n  743 z-0.50 |   -3.2% n  338 z-0.57
+  A5 división · CONTRA               memoria ≥0.03                                                  |  -11.5% n  743 z-3.28 |  -12.0% n  338 z-1.94
+  A5 división                        memoria ≥0.06                                                  |   -2.4% n  438 z-0.58 |   +7.9% n  153 z+1.07
+  A5 división · CONTRA               memoria ≥0.06                                                  |  -12.7% n  438 z-2.66 |  -21.9% n  153 z-2.54
+  A5 división                        memoria ≥0.03 solo Más                                         |   -1.6% n  495 z-0.43 |   +6.5% n  229 z+1.09
+  A5 división                        memoria ≥0.03 solo Menos                                       |   -1.7% n  248 z-0.27 |  -23.5% n  109 z-2.73
+  A6 hora local                      memoria ≥0.03                                                  |   -4.0% n  795 z-1.21 |   -5.5% n  282 z-1.17
+  A6 hora local · CONTRA             memoria ≥0.03                                                  |   -7.8% n  795 z-1.93 |   -9.9% n  282 z-1.91
+  A6 hora local                      memoria ≥0.06                                                  |   -5.4% n  203 z-0.84 |   +8.8% n   23 z+0.24
+  A6 hora local · CONTRA             memoria ≥0.06                                                  |   -5.7% n  203 z-0.67 |   -0.3% n   23 z-0.01
+  A6 hora local                      memoria ≥0.03 solo Más                                         |   -5.0% n  650 z-1.37 |   -2.0% n  225 z-0.49
+  A6 hora local                      memoria ≥0.03 solo Menos                                       |   +0.5% n  145 z+0.06 |  -19.5% n   57 z-1.15
+  A8 puesto en el cartel             memoria ≥0.03                                                  |   -9.4% n  584 z-2.65 |   +2.5% n  339 z+0.55
+  A8 puesto en el cartel · CONTRA    memoria ≥0.03                                                  |   -2.4% n  584 z-0.59 |  -20.2% n  339 z-4.16
+  A8 puesto en el cartel             memoria ≥0.06                                                  |  -12.2% n  152 z-1.76 |   +9.4% n   25 z+0.50
+  A8 puesto en el cartel · CONTRA    memoria ≥0.06                                                  |   +0.4% n  152 z+0.05 |  -12.9% n   25 z-0.57
+  A8 puesto en el cartel             memoria ≥0.03 solo Más                                         |   -9.3% n  502 z-2.50 |   +5.5% n  276 z+1.24
+  A8 puesto en el cartel             memoria ≥0.03 solo Menos                                       |   -9.8% n   82 z-0.81 |  -11.0% n   63 z-0.88
+  A7 los dos luchadores              suma ≥0.05                                                     |   -2.1% n  313 z-0.39 |  -13.4% n  342 z-2.88
+  A7 los dos luchadores · CONTRA     suma ≥0.05                                                     |   -8.1% n  313 z-1.31 |   -4.2% n  342 z-0.67
+  A7 los dos luchadores              suma ≥0.15                                                     |   -2.1% n  151 z-0.24 |  -14.0% n  162 z-1.89
+  A7 los dos luchadores · CONTRA     suma ≥0.15                                                     |   -2.6% n  151 z-0.25 |   -2.5% n  162 z-0.26
+  A9 cambio de división              alguno sube → Más                                              |   +3.0% n   94 z+0.33 |   -2.3% n   43 z-0.22
+  A9 cambio de división              alguno sube → Menos                                            |  -17.6% n   94 z-1.52 |  -15.1% n   43 z-1.10
+  A9 cambio de división              alguno baja → Más                                              |   -8.5% n  143 z-1.18 |   -8.6% n   59 z-0.81
+  A9 cambio de división              alguno baja → Menos                                            |   -6.2% n  143 z-0.67 |   -3.8% n   59 z-0.29
+  A10 vuelta rápida                  ≤45 d → Más                                                    |  -14.7% n   42 z-1.18 |  +21.2% n    8 z+0.76
+  A10 vuelta rápida                  ≤45 d → Menos                                                  |   -7.5% n   42 z-0.50 |  -63.9% n    8 z-2.69
+  A11 castigo reciente               ≥90 golpes <150 d → Más                                        |   -8.8% n   82 z-1.04 |  +14.6% n   36 z+1.03
+  A11 castigo reciente               ≥90 golpes <150 d → Menos                                      |   -0.1% n   82 z-0.01 |  -29.9% n   36 z-1.80
+
+### UFC ganador a la peor cuota · cortes ('2020-01-01', '2023-01-01') · variantes 84 · evaluables 53 · pasan ENTRENO+ELEGIR 0 (azar ≈ 1.3)
+  W1 favorito · árbitro              memoria ≥0.03 según signo                                      |  -10.2% n  926 z-2.86 |   -3.9% n  507 z-0.88
+  W1 favorito · árbitro · CONTRA     memoria ≥0.03 según signo                                      |   -0.8% n  926 z-0.20 |  -19.8% n  507 z-4.54
+  W1 favorito · árbitro              memoria ≥0.03 solo a favor                                     |  -10.5% n  442 z-3.08 |   +5.4% n  251 z+1.31
+  W1 favorito · árbitro              memoria ≥0.03 solo en contra                                   |   -9.9% n  484 z-1.63 |  -13.0% n  256 z-1.69
+  W1 favorito · árbitro              memoria ≥0.06 según signo                                      |  -29.0% n  213 z-4.56 |   -3.6% n  150 z-0.51
+  W1 favorito · árbitro · CONTRA     memoria ≥0.06 según signo                                      |   +4.7% n  213 z+0.67 |  -13.0% n  150 z-1.25
+  W1 favorito · árbitro              memoria ≥0.06 solo a favor                                     |   -6.7% n   94 z-0.90 |   -2.9% n  137 z-0.50
+  W1 favorito · árbitro              memoria ≥0.06 solo en contra                                   |  -46.6% n  119 z-4.94 |  -10.8% n   13 z-0.19
+  W2 favorito · ciudad               memoria ≥0.03 según signo                                      |   -6.1% n  836 z-1.86 |   -8.5% n  260 z-1.64
+  W2 favorito · ciudad · CONTRA      memoria ≥0.03 según signo                                      |   -7.1% n  836 z-1.69 |   -7.9% n  260 z-1.08
+  W2 favorito · ciudad               memoria ≥0.03 solo a favor                                     |   -4.3% n  566 z-1.47 |   -6.6% n  208 z-1.34
+  W2 favorito · ciudad               memoria ≥0.03 solo en contra                                   |  -10.0% n  270 z-1.21 |  -16.1% n   52 z-0.95
+  W2 favorito · ciudad               memoria ≥0.06 según signo                                      |  -10.0% n  305 z-1.67 |   +9.0% n   37 z+0.57
+  W2 favorito · ciudad · CONTRA      memoria ≥0.06 según signo                                      |   -3.1% n  305 z-0.46 |  -26.0% n   37 z-1.46
+  W2 favorito · ciudad               memoria ≥0.06 solo a favor                                     |   -4.9% n  162 z-0.88 |   +0.2% n   23 z+0.01
+  W2 favorito · ciudad               memoria ≥0.06 solo en contra                                   |  -15.9% n  143 z-1.41 |  +23.4% n   14 z+0.67
+  W3 favorito · comisión             memoria ≥0.03 según signo                                      |   -9.2% n  995 z-3.02 |   -3.7% n  199 z-0.66
+  W3 favorito · comisión · CONTRA    memoria ≥0.03 según signo                                      |   -1.3% n  995 z-0.32 |  -15.2% n  199 z-1.79
+  W3 favorito · comisión             memoria ≥0.03 solo a favor                                     |   -8.1% n  651 z-2.90 |   -2.0% n  173 z-0.38
+  W3 favorito · comisión             memoria ≥0.03 solo en contra                                   |  -11.2% n  344 z-1.60 |  -14.7% n   26 z-0.60
+  W3 favorito · comisión             memoria ≥0.06 según signo                                      |   -1.7% n  371 z-0.31 |   +0.2% n   23 z+0.01
+  W3 favorito · comisión · CONTRA    memoria ≥0.06 según signo                                      |   -6.0% n  371 z-0.91 |  -21.1% n   23 z-0.79
+  W3 favorito · comisión             memoria ≥0.06 solo a favor                                     |   -3.4% n  216 z-0.73 |   +0.2% n   23 z+0.01
+  W3 favorito · comisión             memoria ≥0.06 solo en contra                                   |   +0.7% n  155 z+0.07 | —
+  W4 favorito · división             memoria ≥0.03 según signo                                      |  -10.9% n  702 z-2.75 |  -42.6% n   55 z-3.10
+  W4 favorito · división · CONTRA    memoria ≥0.03 según signo                                      |   +3.7% n  702 z+0.82 |  +15.1% n   55 z+1.25
+  W4 favorito · división             memoria ≥0.03 solo a favor                                     |  -12.1% n  407 z-3.42 |  -12.8% n   15 z-0.67
+  W4 favorito · división             memoria ≥0.03 solo en contra                                   |   -9.1% n  295 z-1.13 |  -53.7% n   40 z-3.11
+  W4 favorito · división             memoria ≥0.06 según signo                                      |   -8.3% n  115 z-0.78 |   +nan% n    1 z+0.00
+  W4 favorito · división · CONTRA    memoria ≥0.06 según signo                                      |   -0.4% n  115 z-0.05 |   +nan% n    1 z+0.00
+  W4 favorito · división             memoria ≥0.06 solo a favor                                     |   -4.4% n   45 z-0.40 | —
+  W4 favorito · división             memoria ≥0.06 solo en contra                                   |  -10.8% n   70 z-0.67 |   +nan% n    1 z+0.00
+  W5 favorito · hora local           memoria ≥0.03 según signo                                      |   -7.2% n  718 z-1.81 |   -4.3% n   85 z-0.47
+  W5 favorito · hora local · CONTRA  memoria ≥0.03 según signo                                      |   +2.3% n  718 z+0.46 |  -25.4% n   85 z-2.30
+  W5 favorito · hora local           memoria ≥0.03 solo a favor                                     |   -7.9% n  442 z-2.30 |   +6.2% n   62 z+0.75
+  W5 favorito · hora local           memoria ≥0.03 solo en contra                                   |   -6.3% n  276 z-0.71 |  -32.5% n   23 z-1.31
+  W5 favorito · hora local           memoria ≥0.06 según signo                                      |  -34.0% n   57 z-2.81 | —
+  W5 favorito · hora local · CONTRA  memoria ≥0.06 según signo                                      |   +2.8% n   57 z+0.24 | —
+  W5 favorito · hora local           memoria ≥0.06 solo a favor                                     |  -25.0% n   23 z-1.60 | —
+  W5 favorito · hora local           memoria ≥0.06 solo en contra                                   |  -40.2% n   34 z-2.30 | —
+  W6 favorito · cartel               memoria ≥0.03 según signo                                      |   -5.0% n 1094 z-1.54 |   -9.1% n  462 z-1.73
+  W6 favorito · cartel · CONTRA      memoria ≥0.03 según signo                                      |   -3.8% n 1094 z-1.08 |  -13.1% n  462 z-3.18
+  W6 favorito · cartel               memoria ≥0.03 solo a favor                                     |   -9.1% n  615 z-3.20 |   -1.7% n  174 z-0.34
+  W6 favorito · cartel               memoria ≥0.03 solo en contra                                   |   +0.2% n  479 z+0.03 |  -13.6% n  288 z-1.72
+  W6 favorito · cartel               memoria ≥0.06 según signo                                      |  -11.7% n  171 z-1.77 |   +5.2% n   12 z+0.28
+  W6 favorito · cartel · CONTRA      memoria ≥0.06 según signo                                      |   -6.5% n  171 z-0.72 |  -43.5% n   12 z-1.46
+  W6 favorito · cartel               memoria ≥0.06 solo a favor                                     |   -6.3% n  121 z-1.01 |   +5.2% n   12 z+0.28
+  W6 favorito · cartel               memoria ≥0.06 solo en contra                                   |  -25.0% n   50 z-1.47 | —
+  W7 derribador · árbitro            memoria ≥0.03 según signo                                      |   -9.4% n  302 z-1.49 |   +1.3% n  417 z+0.26
+  W7 derribador · árbitro · CONTRA   memoria ≥0.03 según signo                                      |   -4.7% n  302 z-0.81 |  -20.8% n  417 z-4.13
+  W7 derribador · árbitro            memoria ≥0.03 solo a favor                                     |   -8.9% n  125 z-0.98 |   +4.6% n  380 z+0.90
+  W7 derribador · árbitro            memoria ≥0.03 solo en contra                                   |   -9.8% n  177 z-1.12 |  -32.9% n   37 z-2.47
+  W7 derribador · árbitro            memoria ≥0.06 según signo                                      |   -4.4% n   95 z-0.38 |  +10.6% n  183 z+1.42
+  W7 derribador · árbitro · CONTRA   memoria ≥0.06 según signo                                      |   -7.8% n   95 z-0.79 |  -27.3% n  183 z-3.66
+  W7 derribador · árbitro            memoria ≥0.06 solo a favor                                     |   -2.8% n   22 z-0.11 |  +12.3% n  179 z+1.63
+  W7 derribador · árbitro            memoria ≥0.06 solo en contra                                   |   -4.9% n   73 z-0.38 |  -67.1% n    4 z-2.04
+  W8 derribador · comisión           memoria ≥0.03 según signo                                      |   -5.9% n  269 z-0.82 |   +8.0% n  415 z+1.59
+  W8 derribador · comisión · CONTRA  memoria ≥0.03 según signo                                      |   -3.3% n  269 z-0.54 |  -24.7% n  415 z-5.03
+  W8 derribador · comisión           memoria ≥0.03 solo a favor                                     |  -14.1% n   74 z-1.13 |   +5.9% n  383 z+1.15
+  W8 derribador · comisión           memoria ≥0.03 solo en contra                                   |   -2.8% n  195 z-0.32 |  +32.9% n   32 z+1.58
+  W8 derribador · comisión           memoria ≥0.06 según signo                                      |  -10.2% n  101 z-0.92 |   -5.9% n  161 z-0.72
+  W8 derribador · comisión · CONTRA  memoria ≥0.06 según signo                                      |   +3.0% n  101 z+0.28 |   -7.5% n  161 z-0.88
+  W8 derribador · comisión           memoria ≥0.06 solo a favor                                     |  +10.0% n    6 z+0.20 |  -12.9% n  149 z-1.63
+  W8 derribador · comisión           memoria ≥0.06 solo en contra                                   |  -11.5% n   95 z-1.01 |  +81.5% n   12 z+2.04
+  W9 volumen · comisión              memoria ≥0.03 según signo                                      |   +5.4% n  311 z+0.91 |  -12.0% n  255 z-2.01
+  W9 volumen · comisión · CONTRA     memoria ≥0.03 según signo                                      |  -12.7% n  311 z-1.92 |   -5.5% n  255 z-0.78
+  W9 volumen · comisión              memoria ≥0.03 solo a favor                                     |   +7.9% n  172 z+1.03 |  -13.0% n  212 z-2.05
+  W9 volumen · comisión              memoria ≥0.03 solo en contra                                   |   +2.3% n  139 z+0.25 |   -6.7% n   43 z-0.41
+  W9 volumen · comisión              memoria ≥0.06 según signo                                      |   +3.6% n  143 z+0.42 |   +4.4% n   45 z+0.26
+  W9 volumen · comisión · CONTRA     memoria ≥0.06 según signo                                      |  -17.1% n  143 z-1.81 |   -7.5% n   45 z-0.37
+  W9 volumen · comisión              memoria ≥0.06 solo a favor                                     |   +0.9% n   49 z+0.07 |  +12.2% n   11 z+0.33
+  W9 volumen · comisión              memoria ≥0.06 solo en contra                                   |   +5.0% n   94 z+0.46 |   +1.8% n   34 z+0.10
+  W10 memoria del luchador           dif ≥0.1 a favor de la mejor memoria                           |   -6.8% n  394 z-1.31 |  -13.7% n  194 z-2.14
+  W10 memoria del luchador           dif ≥0.1 en contra                                             |   -2.3% n  394 z-0.39 |   -7.1% n  194 z-0.86
+  W10 memoria del luchador           dif ≥0.2 a favor de la mejor memoria                           |   -2.1% n   87 z-0.20 |   -6.2% n   20 z-0.38
+  W10 memoria del luchador           dif ≥0.2 en contra                                             |   -8.2% n   87 z-0.66 |  -31.1% n   20 z-1.38
+  W11 cambio de división             sube → a favor                                                 |   +4.8% n  135 z+0.50 |  -19.9% n   83 z-2.06
+  W11 cambio de división             sube → en contra                                               |  -12.9% n  135 z-1.47 |   -8.9% n   83 z-0.82
+  W11 cambio de división             baja → a favor                                                 |   +0.4% n  235 z+0.05 |  -27.3% n  135 z-3.27
+  W11 cambio de división             baja → en contra                                               |  -10.6% n  235 z-1.49 |   +3.0% n  135 z+0.36
+  W12 vuelta rápida                  ≤45 d → a favor                                                |  -18.7% n   52 z-1.48 |  -14.4% n   54 z-1.09
+  W12 vuelta rápida                  ≤45 d → en contra                                              |   -1.9% n   52 z-0.12 |   -7.6% n   54 z-0.53
+  W13 castigo reciente               ≥90 golpes <150 d → a favor                                    |  -30.1% n   94 z-3.01 |   -3.3% n   77 z-0.28
+  W13 castigo reciente               ≥90 golpes <150 d → en contra                                  |  +16.8% n   94 z+1.49 |   -8.5% n   77 z-0.70

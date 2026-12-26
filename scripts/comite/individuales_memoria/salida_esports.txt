@@ -1,0 +1,202 @@
+61187                      n      y      p
+T                                   
+hándicap mapas    7891  0.454  0.450
+hándicap rondas   1240  0.442  0.455
+kills             1726  0.480  0.509
+mapa1            10798  0.545  0.537
+mapa2             7943  0.548  0.545
+primera sangre     547  0.472  0.511
+rondas            1157  0.485  0.503
+serie            22440  0.549  0.551
+total mapas       7445  0.411  0.445
+
+### Esports, memoria · cortes ('2026-06-12', '2026-09-10') · variantes 188 · evaluables 122 · pasan ENTRENO+ELEGIR 1 (azar ≈ 3.1)
+  E1 torneo · serie                  memoria ≥0.03                                                  |   -8.9% n 2082 z-3.64 |   -6.9% n 1408 z-2.38
+  E1 torneo · serie · CONTRA         memoria ≥0.03                                                  |   -8.1% n 2083 z-3.18 |   -7.0% n 1402 z-2.31
+  E1 torneo · serie                  memoria ≥0.06                                                  |   -7.7% n  833 z-1.87 |  -15.6% n  506 z-3.30
+  E1 torneo · serie · CONTRA         memoria ≥0.06                                                  |   -7.2% n  849 z-1.95 |   -6.0% n  521 z-1.30
+  E2 juego×formato · serie           memoria ≥0.03                                                  |  -18.4% n 1258 z-5.68 |   -7.1% n  327 z-1.16
+  E2 juego×formato · serie · CONTRA  memoria ≥0.03                                                  |  -10.8% n 1311 z-4.22 |  -21.8% n  360 z-4.82
+  E2 juego×formato · serie           memoria ≥0.06                                                  |  -12.4% n  354 z-2.18 |   +1.0% n  210 z+0.12
+  E2 juego×formato · serie · CONTRA  memoria ≥0.06                                                  |  -16.2% n  397 z-3.59 |  -23.7% n  253 z-5.47
+  E5 hora · serie                    memoria ≥0.03                                                  |  -11.4% n 3188 z-5.79 |   -5.6% n 1441 z-2.06
+  E5 hora · serie · CONTRA           memoria ≥0.03                                                  |  -12.9% n 3234 z-7.19 |  -16.3% n 1462 z-5.01
+  E5 hora · serie                    memoria ≥0.06                                                  |   -9.2% n  843 z-2.11 |  -22.3% n  217 z-2.91
+  E5 hora · serie · CONTRA           memoria ≥0.06                                                  |   -9.6% n  850 z-2.74 |   -9.1% n  247 z-1.53
+  E6 línea · serie                   memoria ≥0.03                                                  |  -13.4% n 2562 z-6.70 |  -11.9% n 1128 z-4.09
+  E6 línea · serie · CONTRA          memoria ≥0.03                                                  |  -11.8% n 2621 z-5.57 |  -14.8% n 1160 z-3.97
+  E6 línea · serie                   memoria ≥0.06                                                  |  -10.6% n  742 z-2.63 |   -8.5% n  179 z-0.95
+  E6 línea · serie · CONTRA          memoria ≥0.06                                                  |   -4.4% n  767 z-1.32 |  -16.0% n  196 z-3.13
+  E3 equipo · serie                  dif de memoria ≥0.03                                           |   -8.8% n 4119 z-5.52 |   -5.8% n 2628 z-2.60
+  E3 equipo · serie · CONTRA         dif de memoria ≥0.03                                           |   -9.9% n 4134 z-5.40 |   -9.6% n 2628 z-4.28
+  E3 equipo · serie                  dif de memoria ≥0.06                                           |  -10.0% n 2246 z-4.72 |   -5.6% n 1474 z-1.90
+  E3 equipo · serie · CONTRA         dif de memoria ≥0.06                                           |   -9.5% n 2271 z-3.72 |  -11.4% n 1471 z-3.84
+  E4 pareja · serie                  memoria ≥0.06 (n≥2, k 5)                                       |   -7.5% n  759 z-2.24 |   -7.0% n  800 z-2.03
+  E4 pareja · serie · CONTRA         memoria ≥0.06 (n≥2, k 5)                                       |   -7.5% n  762 z-1.64 |   -8.8% n  792 z-2.13
+  E1 torneo · mapa1                  memoria ≥0.03                                                  |  -16.7% n  581 z-4.18 |   -1.5% n  554 z-0.34
+  E1 torneo · mapa1 · CONTRA         memoria ≥0.03                                                  |   -1.3% n  578 z-0.32 |  -10.7% n  563 z-2.31
+  E1 torneo · mapa1                  memoria ≥0.06                                                  |  -17.7% n  198 z-2.62 |   +6.3% n  171 z+0.78
+  E1 torneo · mapa1 · CONTRA         memoria ≥0.06                                                  |   +7.0% n  202 z+0.90 |  -10.9% n  170 z-1.37
+  E2 juego×formato · mapa1           memoria ≥0.03                                                  |  -18.8% n  592 z-4.37 |  -10.5% n  157 z-1.52
+  E2 juego×formato · mapa1 · CONTRA  memoria ≥0.03                                                  |   +1.3% n  579 z+0.34 |   -9.3% n  160 z-1.06
+  E2 juego×formato · mapa1           memoria ≥0.06                                                  |  -18.9% n  111 z-2.01 |  -19.0% n   22 z-0.98
+  E2 juego×formato · mapa1 · CONTRA  memoria ≥0.06                                                  |   -8.6% n   96 z-0.92 |  +12.1% n   20 z+0.52
+  E5 hora · mapa1                    memoria ≥0.03                                                  |  -13.7% n 1391 z-5.23 |   -5.8% n  443 z-1.15
+  E5 hora · mapa1 · CONTRA           memoria ≥0.03                                                  |   -6.8% n 1406 z-2.46 |   -6.9% n  459 z-1.32
+  E5 hora · mapa1                    memoria ≥0.06                                                  |  -16.4% n  228 z-2.55 |  +10.9% n   61 z+0.92
+  E5 hora · mapa1 · CONTRA           memoria ≥0.06                                                  |   +1.7% n  223 z+0.24 |  -21.1% n   72 z-1.83
+  E6 línea · mapa1                   memoria ≥0.03                                                  |   -8.0% n 1316 z-2.60 |  -14.1% n  436 z-2.99
+  E6 línea · mapa1 · CONTRA          memoria ≥0.03                                                  |   -9.0% n 1341 z-3.39 |   -0.9% n  443 z-0.16
+  E6 línea · mapa1                   memoria ≥0.06                                                  |  -11.6% n  366 z-2.26 |  -15.0% n   38 z-1.13
+  E6 línea · mapa1 · CONTRA          memoria ≥0.06                                                  |   -4.4% n  362 z-0.90 |   -2.1% n   33 z-0.11
+  E3 equipo · mapa1                  dif de memoria ≥0.03                                           |   -5.7% n 1466 z-2.30 |   -5.5% n 1410 z-2.17
+  E3 equipo · mapa1 · CONTRA         dif de memoria ≥0.03                                           |   -8.1% n 1451 z-2.83 |   -6.4% n 1424 z-2.16
+  E3 equipo · mapa1                  dif de memoria ≥0.06                                           |   -4.8% n  825 z-1.44 |   -6.3% n  849 z-1.93
+  E3 equipo · mapa1 · CONTRA         dif de memoria ≥0.06                                           |   -5.8% n  822 z-1.48 |   -5.6% n  874 z-1.47
+  E4 pareja · mapa1                  memoria ≥0.06 (n≥2, k 5)                                       |   -7.1% n  279 z-1.28 |   -9.1% n  360 z-1.84
+  E4 pareja · mapa1 · CONTRA         memoria ≥0.06 (n≥2, k 5)                                       |   -3.2% n  282 z-0.48 |   -3.6% n  369 z-0.62
+  E1 torneo · total mapas            memoria ≥0.03                                                  |   -0.9% n  577 z-0.23 |   -0.3% n  336 z-0.05
+  E1 torneo · total mapas · CONTRA   memoria ≥0.03                                                  |  -10.2% n  587 z-2.40 |  -12.8% n  334 z-2.02
+  E1 torneo · total mapas            memoria ≥0.06                                                  |   -7.9% n  272 z-1.48 |   -3.4% n  150 z-0.45
+  E1 torneo · total mapas · CONTRA   memoria ≥0.06                                                  |   -4.8% n  280 z-0.76 |  -11.6% n  153 z-1.41
+  E2 juego×formato · total mapas     memoria ≥0.03                                                  |   -0.5% n 1723 z-0.22 |   -1.3% n  738 z-0.40
+  E2 juego×formato · total mapas · C memoria ≥0.03                                                  |  -15.7% n 2007 z-6.64 |  -10.0% n  804 z-2.49
+  E2 juego×formato · total mapas     memoria ≥0.06                                                  |   -2.0% n  167 z-0.31 |  +12.8% n  137 z+1.57
+  E2 juego×formato · total mapas · C memoria ≥0.06                                                  |  -13.1% n  199 z-1.88 |  -28.8% n  156 z-3.66
+  E5 hora · total mapas              memoria ≥0.03                                                  |   -0.3% n 1429 z-0.10 |   +0.3% n  948 z+0.08
+  E5 hora · total mapas · CONTRA     memoria ≥0.03                                                  |  -15.1% n 1537 z-5.73 |  -13.4% n 1013 z-3.85
+  E5 hora · total mapas              memoria ≥0.06                                                  |   +1.6% n  714 z+0.41 |   +4.5% n  351 z+1.03
+  E5 hora · total mapas · CONTRA     memoria ≥0.06                                                  |  -15.1% n  778 z-3.97 |  -13.0% n  400 z-2.14
+  E6 línea · total mapas             memoria ≥0.03                                                  |   +1.1% n 1717 z+0.50 |   -0.4% n  719 z-0.11
+  E6 línea · total mapas · CONTRA    memoria ≥0.03                                                  |  -17.2% n 2009 z-7.42 |   -9.8% n  801 z-2.51
+  E6 línea · total mapas             memoria ≥0.06                                                  |   +8.9% n  226 z+1.35 |  +28.3% n  165 z+3.25  PASA
+  E6 línea · total mapas · CONTRA    memoria ≥0.06                                                  |  -19.1% n  259 z-3.30 |  -32.1% n  198 z-5.32
+  E1 torneo · hándicap mapas         memoria ≥0.03                                                  |   -2.9% n  478 z-0.65 |   -7.3% n  499 z-1.59
+  E1 torneo · hándicap mapas · CONTR memoria ≥0.03                                                  |   -8.4% n  483 z-1.60 |   -7.7% n  490 z-1.73
+  E1 torneo · hándicap mapas         memoria ≥0.06                                                  |   -5.1% n  222 z-0.78 |   -9.1% n  198 z-1.31
+  E1 torneo · hándicap mapas · CONTR memoria ≥0.06                                                  |   -6.6% n  225 z-0.95 |  -10.9% n  197 z-1.60
+  E2 juego×formato · hándicap mapas  memoria ≥0.03                                                  |  -19.6% n  462 z-4.84 |   +2.7% n  115 z+0.26
+  E2 juego×formato · hándicap mapas  memoria ≥0.03                                                  |   -4.8% n  487 z-0.97 |   -5.7% n  116 z-0.65
+  E2 juego×formato · hándicap mapas  memoria ≥0.06                                                  |  -31.7% n   86 z-2.94 |  +11.8% n   56 z+0.73
+  E2 juego×formato · hándicap mapas  memoria ≥0.06                                                  |  +11.8% n   79 z+1.18 |  -10.9% n   62 z-1.03
+  E5 hora · hándicap mapas           memoria ≥0.03                                                  |  -13.5% n  975 z-4.14 |   -6.7% n  828 z-1.89
+  E5 hora · hándicap mapas · CONTRA  memoria ≥0.03                                                  |   -2.5% n  954 z-0.77 |   -9.5% n  811 z-2.86
+  E5 hora · hándicap mapas           memoria ≥0.06                                                  |  -15.1% n  323 z-2.76 |   -0.2% n  160 z-0.03
+  E5 hora · hándicap mapas · CONTRA  memoria ≥0.06                                                  |   -2.8% n  322 z-0.47 |  -14.3% n  163 z-1.79
+  E6 línea · hándicap mapas          memoria ≥0.03                                                  |  -16.7% n  404 z-3.82 |   +7.3% n   42 z+0.40
+  E6 línea · hándicap mapas · CONTRA memoria ≥0.03                                                  |   -7.5% n  433 z-1.47 |  -11.0% n   48 z-0.94
+  E6 línea · hándicap mapas          memoria ≥0.06                                                  |  -23.4% n   58 z-1.78 |  -23.5% n   24 z-1.14
+  E6 línea · hándicap mapas · CONTRA memoria ≥0.06                                                  |   -1.5% n   56 z-0.12 |   +2.0% n   32 z+0.15
+  E3 equipo · hándicap mapas         dif de memoria ≥0.03                                           |   -6.5% n  927 z-1.99 |   -7.4% n 1088 z-2.50
+  E3 equipo · hándicap mapas · CONTR dif de memoria ≥0.03                                           |   -4.7% n  932 z-1.34 |   -5.0% n 1075 z-1.58
+  E3 equipo · hándicap mapas         dif de memoria ≥0.06                                           |   -8.9% n  545 z-2.11 |  -12.7% n  627 z-3.27
+  E3 equipo · hándicap mapas · CONTR dif de memoria ≥0.06                                           |   -2.9% n  547 z-0.64 |   +0.3% n  620 z+0.06
+  E4 pareja · hándicap mapas         memoria ≥0.06 (n≥2, k 5)                                       |   -0.3% n  163 z-0.04 |  -17.2% n  256 z-2.87
+  E4 pareja · hándicap mapas · CONTR memoria ≥0.06 (n≥2, k 5)                                       |  -12.1% n  163 z-1.46 |   +7.3% n  255 z+1.08
+  E1 torneo · kills                  memoria ≥0.03                                                  |   -6.9% n  206 z-1.12 |   -8.4% n  273 z-1.50
+  E1 torneo · kills · CONTRA         memoria ≥0.03                                                  |   -8.8% n  211 z-1.30 |   -7.2% n  297 z-1.29
+  E1 torneo · kills                  memoria ≥0.06                                                  |   -6.7% n   99 z-0.80 |  -12.7% n  120 z-1.61
+  E1 torneo · kills · CONTRA         memoria ≥0.06                                                  |   -8.6% n   90 z-0.84 |   +0.2% n  131 z+0.02
+  E2 juego×formato · kills           memoria ≥0.03                                                  |  -11.2% n  198 z-1.69 |   -8.5% n  283 z-1.46
+  E2 juego×formato · kills · CONTRA  memoria ≥0.03                                                  |   -8.5% n  225 z-1.36 |   -7.2% n  307 z-1.27
+  E2 juego×formato · kills           memoria ≥0.06                                                  |  -10.4% n   57 z-0.87 |  -14.5% n   60 z-1.20
+  E2 juego×formato · kills · CONTRA  memoria ≥0.06                                                  |   -7.0% n   49 z-0.52 |   -9.4% n   72 z-0.84
+  E5 hora · kills                    memoria ≥0.03                                                  |   -4.8% n  267 z-0.84 |   -8.4% n  388 z-1.68
+  E5 hora · kills · CONTRA           memoria ≥0.03                                                  |  -12.4% n  293 z-2.36 |  -10.5% n  446 z-2.19
+  E5 hora · kills                    memoria ≥0.06                                                  |   -5.0% n   93 z-0.53 |   -7.6% n   99 z-0.75
+  E5 hora · kills · CONTRA           memoria ≥0.06                                                  |  -23.1% n   96 z-2.38 |   -7.3% n  110 z-0.76
+  E6 línea · kills                   memoria ≥0.03                                                  |   -8.2% n  225 z-1.28 |  -16.7% n  253 z-2.92
+  E6 línea · kills · CONTRA          memoria ≥0.03                                                  |  -15.3% n  251 z-2.76 |   +6.0% n  268 z+1.08
+  E6 línea · kills                   memoria ≥0.06                                                  |  -13.3% n  107 z-1.44 |  -38.9% n   44 z-2.94
+  E6 línea · kills · CONTRA          memoria ≥0.06                                                  |  -11.0% n  125 z-1.36 |  +21.0% n   45 z+1.63
+  E1 torneo · rondas                 memoria ≥0.03                                                  |  +82.8% n    2 z+16.57 |  -16.2% n   91 z-1.63
+  E1 torneo · rondas · CONTRA        memoria ≥0.03                                                  | -100.0% n    4 z+0.00 |  -12.6% n   99 z-1.16
+  E1 torneo · rondas                 memoria ≥0.06                                                  | — |  -32.8% n   29 z-1.88
+  E1 torneo · rondas · CONTRA        memoria ≥0.06                                                  | — |  +13.2% n   28 z+0.58
+  E2 juego×formato · rondas          memoria ≥0.03                                                  |  +25.3% n    9 z+0.80 |   -8.6% n  208 z-0.85
+  E2 juego×formato · rondas · CONTRA memoria ≥0.03                                                  |  -36.2% n   12 z-1.33 |   -6.9% n  206 z-1.01
+  E2 juego×formato · rondas          memoria ≥0.06                                                  |   +8.9% n    7 z+0.23 |  -28.5% n   60 z-2.41
+  E2 juego×formato · rondas · CONTRA memoria ≥0.06                                                  |  -14.9% n    9 z-0.44 |   -3.1% n   65 z-0.25
+  E5 hora · rondas                   memoria ≥0.03                                                  |   +3.0% n    7 z+0.09 |   +1.1% n  289 z+0.14
+  E5 hora · rondas · CONTRA          memoria ≥0.03                                                  |  -17.4% n    7 z-0.45 |  -16.5% n  290 z-2.76
+  E5 hora · rondas                   memoria ≥0.06                                                  |  +33.4% n    4 z+0.66 |   +6.6% n  188 z+0.61
+  E5 hora · rondas · CONTRA          memoria ≥0.06                                                  |  -61.7% n    5 z-1.61 |  -15.5% n  188 z-2.10
+  E6 línea · rondas                  memoria ≥0.03                                                  |  +31.9% n   15 z+1.48 |   +4.5% n  168 z+0.37
+  E6 línea · rondas · CONTRA         memoria ≥0.03                                                  |  -40.2% n   22 z-2.10 |  -11.6% n  157 z-1.45
+  E6 línea · rondas                  memoria ≥0.06                                                  |  +25.3% n    9 z+0.80 |  -14.3% n   95 z-1.28
+  E6 línea · rondas · CONTRA         memoria ≥0.06                                                  |  -36.2% n   12 z-1.33 |  -13.7% n   94 z-1.35
+  E1 torneo · hándicap rondas        memoria ≥0.03                                                  |   +0.6% n   24 z+0.04 |   -7.0% n   65 z-0.65
+  E1 torneo · hándicap rondas · CONT memoria ≥0.03                                                  |   +2.6% n   23 z+0.13 |   -9.7% n   66 z-0.74
+  E1 torneo · hándicap rondas        memoria ≥0.06                                                  |   +0.6% n   24 z+0.04 |   -7.5% n   21 z-0.47
+  E1 torneo · hándicap rondas · CONT memoria ≥0.06                                                  |   +2.6% n   23 z+0.13 |  -12.7% n   22 z-0.85
+  E2 juego×formato · hándicap rondas memoria ≥0.03                                                  |  -59.8% n    4 z-1.49 |   -9.5% n  233 z-1.42
+  E2 juego×formato · hándicap rondas memoria ≥0.03                                                  |  +88.3% n    5 z+1.78 |  -10.4% n  214 z-1.61
+  E2 juego×formato · hándicap rondas memoria ≥0.06                                                  |  -46.4% n    3 z-0.87 |   -5.9% n  115 z-0.63
+  E2 juego×formato · hándicap rondas memoria ≥0.06                                                  |  +46.8% n    3 z+0.62 |   -6.9% n  103 z-0.74
+  E5 hora · hándicap rondas          memoria ≥0.03                                                  |  +13.4% n   15 z+0.47 |   +2.6% n  240 z+0.40
+  E5 hora · hándicap rondas · CONTRA memoria ≥0.03                                                  |   -6.7% n   14 z-0.36 |   -9.0% n  241 z-1.43
+  E5 hora · hándicap rondas          memoria ≥0.06                                                  |  -11.5% n    7 z-0.34 |   +1.5% n  142 z+0.19
+  E5 hora · hándicap rondas · CONTRA memoria ≥0.06                                                  |   +1.2% n    5 z+0.04 |   -8.2% n  134 z-1.15
+  E6 línea · hándicap rondas         memoria ≥0.03                                                  |  -13.1% n   25 z-0.85 |  -11.5% n  191 z-1.63
+  E6 línea · hándicap rondas · CONTR memoria ≥0.03                                                  |   +8.1% n   25 z+0.32 |   +1.0% n  165 z+0.12
+  E6 línea · hándicap rondas         memoria ≥0.06                                                  |   -9.1% n   22 z-0.54 |   -5.9% n   57 z-0.41
+  E6 línea · hándicap rondas · CONTR memoria ≥0.06                                                  |   +2.7% n   22 z+0.11 |   +9.5% n   41 z+0.73
+  E3 equipo · hándicap rondas        dif de memoria ≥0.03                                           | — |   -5.4% n  156 z-0.66
+  E3 equipo · hándicap rondas · CONT dif de memoria ≥0.03                                           | — |  +10.7% n  148 z+1.21
+  E3 equipo · hándicap rondas        dif de memoria ≥0.06                                           | — |   -8.1% n  104 z-0.85
+  E3 equipo · hándicap rondas · CONT dif de memoria ≥0.06                                           | — |   +5.0% n   86 z+0.41
+  E4 pareja · hándicap rondas        memoria ≥0.06 (n≥2, k 5)                                       | — |   -6.8% n   27 z-0.34
+  E4 pareja · hándicap rondas · CONT memoria ≥0.06 (n≥2, k 5)                                       | — |   -3.3% n   29 z-0.16
+  E1 torneo · primera sangre         memoria ≥0.03                                                  |  -34.2% n   13 z-1.46 |  +10.5% n   63 z+0.83
+  E1 torneo · primera sangre · CONTR memoria ≥0.03                                                  |  -16.8% n   29 z-1.00 |  -24.4% n   86 z-2.47
+  E1 torneo · primera sangre         memoria ≥0.06                                                  |  -29.8% n    8 z-0.90 |  +19.4% n   39 z+1.20
+  E1 torneo · primera sangre · CONTR memoria ≥0.06                                                  |  -26.1% n   14 z-1.03 |  -26.8% n   53 z-2.28
+  E2 juego×formato · primera sangre  memoria ≥0.03                                                  |  -36.2% n   36 z-2.49 |   +1.3% n   97 z+0.13
+  E2 juego×formato · primera sangre  memoria ≥0.03                                                  |   +4.4% n   57 z+0.37 |  -15.0% n  133 z-1.88
+  E2 juego×formato · primera sangre  memoria ≥0.06                                                  |  -33.6% n    7 z-1.03 |  +11.1% n   30 z+0.61
+  E2 juego×formato · primera sangre  memoria ≥0.06                                                  |  -33.9% n    8 z-1.05 |  -19.8% n   39 z-1.38
+  E5 hora · primera sangre           memoria ≥0.03                                                  |  -17.9% n   83 z-1.68 |   +6.8% n   68 z+0.61
+  E5 hora · primera sangre · CONTRA  memoria ≥0.03                                                  |  -10.9% n  106 z-1.27 |  -26.5% n   99 z-3.02
+  E5 hora · primera sangre           memoria ≥0.06                                                  |  -17.7% n   37 z-1.23 |  +18.3% n   34 z+1.20
+  E5 hora · primera sangre · CONTRA  memoria ≥0.06                                                  |   -3.3% n   46 z-0.25 |  -30.7% n   44 z-2.45
+  E6 línea · primera sangre          memoria ≥0.03                                                  |  -17.7% n   62 z-1.46 |   -1.4% n   49 z-0.10
+  E6 línea · primera sangre · CONTRA memoria ≥0.03                                                  |   +0.7% n   73 z+0.06 |  -13.7% n   71 z-1.20
+  E6 línea · primera sangre          memoria ≥0.06                                                  |  -12.1% n   22 z-0.64 |   -3.2% n   14 z-0.12
+  E6 línea · primera sangre · CONTRA memoria ≥0.06                                                  |   +7.2% n   28 z+0.39 |  -10.8% n   20 z-0.61
+  E3 equipo · primera sangre         dif de memoria ≥0.03                                           |   -1.7% n   27 z-0.09 |   +2.0% n  108 z+0.23
+  E3 equipo · primera sangre · CONTR dif de memoria ≥0.03                                           |  -43.0% n   35 z-2.89 |  -25.3% n  115 z-3.15
+  E3 equipo · primera sangre         dif de memoria ≥0.06                                           |  -31.7% n   12 z-1.22 |   +0.3% n   78 z+0.03
+  E3 equipo · primera sangre · CONTR dif de memoria ≥0.06                                           |  -13.4% n   19 z-0.68 |  -26.9% n   83 z-2.94
+  E4 pareja · primera sangre         memoria ≥0.06 (n≥2, k 5)                                       |  +24.2% n    3 z+0.38 |  -15.6% n   33 z-0.88
+  E4 pareja · primera sangre · CONTR memoria ≥0.06 (n≥2, k 5)                                       |  -80.9% n    9 z-4.42 |   +7.8% n   28 z+0.42
+  E3 equipo · total mapas            suma de memorias ≥0.03                                         |   -6.1% n  909 z-2.00 |   -7.0% n  910 z-2.25
+  E3 equipo · total mapas · CONTRA   suma de memorias ≥0.03                                         |   -8.0% n  931 z-2.37 |   -4.4% n  918 z-1.28
+  E3 equipo · total mapas            suma de memorias ≥0.06                                         |   -6.9% n  537 z-1.74 |   -5.3% n  553 z-1.31
+  E3 equipo · total mapas · CONTRA   suma de memorias ≥0.06                                         |   -7.4% n  543 z-1.68 |   -5.2% n  567 z-1.16
+  E3 equipo · kills                  suma de memorias ≥0.03                                         |   -1.2% n  229 z-0.19 |   -3.4% n  389 z-0.69
+  E3 equipo · kills · CONTRA         suma de memorias ≥0.03                                         |  -17.8% n  242 z-3.13 |  -12.8% n  411 z-2.55
+  E3 equipo · kills                  suma de memorias ≥0.06                                         |   +0.5% n  142 z+0.06 |   -4.6% n  264 z-0.76
+  E3 equipo · kills · CONTRA         suma de memorias ≥0.06                                         |  -16.2% n  162 z-2.33 |  -11.6% n  291 z-1.88
+  E3 equipo · rondas                 suma de memorias ≥0.03                                         | — |  -15.5% n  120 z-1.93
+  E3 equipo · rondas · CONTRA        suma de memorias ≥0.03                                         | — |   -8.6% n  125 z-1.01
+  E3 equipo · rondas                 suma de memorias ≥0.06                                         | — |  -25.4% n   72 z-2.48
+  E3 equipo · rondas · CONTRA        suma de memorias ≥0.06                                         | — |   +2.4% n   82 z+0.24
+  E7 mapa 2 tras mapa 1              torneo ≥0.03                                                   |   -8.8% n  440 z-1.89 |   +4.9% n  311 z+0.84
+  E7 mapa 2 tras mapa 1 · CONTRA     torneo ≥0.03                                                   |   -2.9% n  448 z-0.52 |  -14.1% n  321 z-1.82
+  E7 mapa 2 tras mapa 1              torneo ≥0.06                                                   |   -3.7% n  222 z-0.58 |   -3.3% n  139 z-0.40
+  E7 mapa 2 tras mapa 1 · CONTRA     torneo ≥0.06                                                   |   -8.5% n  218 z-0.98 |  -15.8% n  141 z-1.89
+  E7 mapa 2 tras mapa 1              juego×formato ≥0.03                                            |   -0.7% n  898 z-0.24 |   -7.0% n  395 z-1.64
+  E7 mapa 2 tras mapa 1 · CONTRA     juego×formato ≥0.03                                            |  -14.7% n  882 z-3.65 |   -5.4% n  393 z-0.73
+  E7 mapa 2 tras mapa 1              juego×formato ≥0.06                                            |   -2.0% n  176 z-0.27 |   -2.6% n  129 z-0.34
+  E7 mapa 2 tras mapa 1 · CONTRA     juego×formato ≥0.06                                            |  -16.2% n  175 z-2.02 |  -15.0% n  128 z-1.40
+  E7 mapa 2 tras mapa 1              ganador del mapa 1 ≥0.03                                       |   -9.5% n  670 z-2.50 |   -3.9% n  654 z-0.96
+  E7 mapa 2 tras mapa 1 · CONTRA     ganador del mapa 1 ≥0.03                                       |   -4.6% n  677 z-1.03 |   -4.5% n  649 z-0.84
+  E7 mapa 2 tras mapa 1              ganador del mapa 1 ≥0.06                                       |  -11.5% n  264 z-1.78 |   +1.7% n  266 z+0.25
+  E7 mapa 2 tras mapa 1 · CONTRA     ganador del mapa 1 ≥0.06                                       |   +2.3% n  263 z+0.30 |  -13.6% n  262 z-2.02
+  E7 mapa 2 tras mapa 1              perdedor del mapa 1 ≥0.03                                      |   -8.1% n  619 z-2.02 |   -6.7% n  641 z-1.61
+  E7 mapa 2 tras mapa 1 · CONTRA     perdedor del mapa 1 ≥0.03                                      |   -6.5% n  617 z-1.45 |   +1.7% n  630 z+0.33
+  E7 mapa 2 tras mapa 1              perdedor del mapa 1 ≥0.06                                      |   +0.9% n  284 z+0.15 |   -0.7% n  267 z-0.11
+  E7 mapa 2 tras mapa 1 · CONTRA     perdedor del mapa 1 ≥0.06                                      |  -16.2% n  281 z-2.40 |   -4.1% n  262 z-0.58
+  E8 carga 72 h                      por el cargado                                                 |  -13.9% n  972 z-4.27 |   +0.6% n  508 z+0.12
+  E8 carga 72 h                      por el descansado                                              |   -8.6% n  960 z-2.35 |  -17.7% n  503 z-4.10
+  CIEGO E6 línea · total mapas · memoria ≥0.06:   +8.9% n  226 z+1.35 |  +28.3% n  165 z+3.25 |   +7.8% n  110 z+0.73 NO

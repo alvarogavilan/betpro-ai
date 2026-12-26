@@ -1,0 +1,64 @@
+6139 partidos {'tt-elite-series': 3701, 'czech-liga-pro': 2438} · con resultado 5782 · con precio 6111 · margen mediano 0.102 · min antes 5.5
+Kalshi 7270 jugadores 414
+
+### Tenis de mesa · Kalshi · cortes ('2026-09-18', '2026-09-25') · variantes 18 · evaluables 18 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.5)
+  T1 jugador                         dif de memoria ≥0.03                                           |  -10.0% n 1084 z-3.21 |  -14.4% n  682 z-4.04
+  T1 jugador                         dif de memoria ≥0.06                                           |  -12.1% n  635 z-2.86 |  -13.4% n  366 z-2.81
+  T1 jugador                         dif de memoria ≥0.12                                           |  -10.3% n  168 z-1.59 |  -14.0% n   74 z-1.38
+  T1b contra la memoria del jugador  dif de memoria ≥0.03                                           |   -3.4% n 1033 z-0.99 |   +2.5% n  648 z+0.53
+  T1b contra la memoria del jugador  dif de memoria ≥0.06                                           |   -2.4% n  586 z-0.47 |   +6.0% n  350 z+0.87
+  T1b contra la memoria del jugador  dif de memoria ≥0.12                                           |  -10.4% n  140 z-0.98 |  +12.9% n   66 z+0.66
+  T2 pareja                          memoria ≥0.06 (n≥2, k 5)                                       |  -16.6% n  187 z-2.36 |  -18.0% n  208 z-2.86
+  T2 pareja                          memoria ≥0.12 (n≥2, k 5)                                       |  -17.9% n   88 z-1.63 |  -26.9% n   95 z-2.97
+  T2b contra la memoria de la pareja memoria ≥0.06 (n≥2, k 5)                                       |   +8.7% n  192 z+1.12 |   +0.5% n  187 z+0.07
+  T2b contra la memoria de la pareja memoria ≥0.12 (n≥2, k 5)                                       |   +3.5% n   91 z+0.35 |   +3.1% n   85 z+0.32
+  T3 favorito · hora local           memoria ≥0.015                                                 |   -4.7% n 1181 z-1.30 |   -6.3% n  678 z-1.30
+  T3 favorito · hora local · contra  contra la memoria ≥0.015                                       |   -7.1% n 1342 z-3.22 |   -7.9% n  705 z-2.43
+  T3 favorito · hora local           memoria ≥0.03                                                  |  -14.8% n  566 z-3.12 |   +3.9% n  329 z+0.48
+  T3 favorito · hora local · contra  contra la memoria ≥0.03                                        |   -2.7% n  635 z-0.88 |  -11.3% n  338 z-2.54
+  T4 favorito · día de la semana     memoria ≥0.015                                                 |   -8.4% n 1062 z-2.51 |   -8.5% n  594 z-1.73
+  T4 favorito · día de la semana · c contra la memoria ≥0.015                                       |   -7.5% n 1174 z-2.77 |   -8.9% n  667 z-2.54
+  T4 favorito · día de la semana     memoria ≥0.03                                                  |   -7.0% n  890 z-1.93 |  -10.2% n  219 z-1.15
+  T4 favorito · día de la semana · c contra la memoria ≥0.03                                        |   -8.6% n  996 z-2.83 |   -8.0% n  264 z-1.21
+Smarkets 5743 jugadores 515
+
+### Tenis de mesa · Smarkets · cortes ('2026-12-15', '2026-12-18') · variantes 18 · evaluables 12 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.3)
+  T1 jugador                         dif de memoria ≥0.03                                           |   -8.1% n  539 z-2.07 |  -11.7% n  718 z-3.51
+  T1 jugador                         dif de memoria ≥0.06                                           |   -7.3% n  331 z-1.49 |   -9.4% n  469 z-2.31
+  T1 jugador                         dif de memoria ≥0.12                                           |   -2.6% n   74 z-0.28 |   -1.6% n  112 z-0.18
+  T1b contra la memoria del jugador  dif de memoria ≥0.03                                           |  -12.8% n  539 z-2.95 |  -13.9% n  718 z-3.86
+  T1b contra la memoria del jugador  dif de memoria ≥0.06                                           |  -14.4% n  331 z-2.56 |  -17.8% n  469 z-4.06
+  T1b contra la memoria del jugador  dif de memoria ≥0.12                                           |  -25.0% n   74 z-2.10 |  -19.7% n  112 z-2.01
+  T2 pareja                          memoria ≥0.06 (n≥2, k 5)                                       |  -22.7% n  106 z-2.87 |  -11.7% n  195 z-1.96
+  T2 pareja                          memoria ≥0.12 (n≥2, k 5)                                       |  -25.3% n   54 z-2.06 |  -19.8% n   91 z-2.21
+  T2b contra la memoria de la pareja memoria ≥0.06 (n≥2, k 5)                                       |  -12.9% n  106 z-1.45 |  -14.0% n  195 z-1.96
+  T2b contra la memoria de la pareja memoria ≥0.12 (n≥2, k 5)                                       |   +5.1% n   54 z+0.40 |   -5.9% n   91 z-0.60
+  T3 favorito · hora local           memoria ≥0.015                                                 |  -12.7% n 1466 z-5.51 |   -9.5% n  930 z-3.55
+  T3 favorito · hora local · contra  contra la memoria ≥0.015                                       |   -9.6% n 1466 z-3.63 |  -15.7% n  930 z-4.70
+  T3 favorito · hora local           memoria ≥0.03                                                  |  -10.8% n  788 z-3.54 |   -8.4% n  607 z-2.67
+  T3 favorito · hora local · contra  contra la memoria ≥0.03                                        |  -12.4% n  788 z-3.45 |  -14.6% n  607 z-3.36
+  T4 favorito · día de la semana     memoria ≥0.015                                                 | — |   -4.8% n  644 z-1.63
+  T4 favorito · día de la semana · c contra la memoria ≥0.015                                       | — |  -19.6% n  644 z-4.67
+  T4 favorito · día de la semana     memoria ≥0.03                                                  | — |   -3.5% n  359 z-0.87
+  T4 favorito · día de la semana · c contra la memoria ≥0.03                                        | — |  -19.0% n  359 z-3.42
+Setka 2940 jugadores 622
+
+### Tenis de mesa · Setka · cortes ('2026-11-22', '2026-11-27') · variantes 18 · evaluables 10 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.3)
+  T1 jugador                         dif de memoria ≥0.03                                           |   +8.9% n   60 z+0.75 |   -1.6% n  150 z-0.21
+  T1 jugador                         dif de memoria ≥0.06                                           |   +2.3% n   32 z+0.14 |   +3.3% n   90 z+0.35
+  T1 jugador                         dif de memoria ≥0.12                                           |  +11.0% n   11 z+0.38 |   +6.5% n   17 z+0.32
+  T1b contra la memoria del jugador  dif de memoria ≥0.03                                           |   -3.9% n   94 z-0.41 |   -2.9% n  174 z-0.39
+  T1b contra la memoria del jugador  dif de memoria ≥0.06                                           |   +4.4% n   56 z+0.36 |   -4.2% n  108 z-0.46
+  T1b contra la memoria del jugador  dif de memoria ≥0.12                                           |   +9.2% n   15 z+0.38 |   +5.8% n   36 z+0.32
+  T2 pareja                          memoria ≥0.06 (n≥2, k 5)                                       |  -34.6% n   17 z-1.71 |   +3.3% n   38 z+0.25
+  T2 pareja                          memoria ≥0.12 (n≥2, k 5)                                       |  -33.5% n   10 z-1.18 |  -33.9% n   14 z-1.36
+  T2b contra la memoria de la pareja memoria ≥0.06 (n≥2, k 5)                                       |  +42.0% n   27 z+2.67 |   -9.9% n   39 z-0.58
+  T2b contra la memoria de la pareja memoria ≥0.12 (n≥2, k 5)                                       |  +23.2% n   14 z+1.05 |   +5.8% n   24 z+0.26
+  T3 favorito · hora local           memoria ≥0.015                                                 |   -4.7% n  555 z-1.03 |   -1.5% n  309 z-0.29
+  T3 favorito · hora local · contra  contra la memoria ≥0.015                                       |  -11.8% n  585 z-3.14 |  -11.6% n  300 z-2.01
+  T3 favorito · hora local           memoria ≥0.03                                                  |   -6.9% n  455 z-1.38 |   -1.3% n  235 z-0.22
+  T3 favorito · hora local · contra  contra la memoria ≥0.03                                        |  -11.1% n  465 z-2.61 |  -11.9% n  234 z-1.84
+  T4 favorito · día de la semana     memoria ≥0.015                                                 |  -11.8% n  567 z-2.46 |   -1.7% n  263 z-0.27
+  T4 favorito · día de la semana · c contra la memoria ≥0.015                                       |   -4.4% n  593 z-1.29 |   -5.9% n  288 z-1.10
+  T4 favorito · día de la semana     memoria ≥0.03                                                  |  -13.4% n  475 z-2.59 |   -1.7% n  263 z-0.27
+  T4 favorito · día de la semana · c contra la memoria ≥0.03                                        |   -4.7% n  496 z-1.24 |   -5.9% n  288 z-1.10
