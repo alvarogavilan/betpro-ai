@@ -11,3 +11,17 @@ Con 2023-25 pasan dos de las diez: **6 (≤ 10 °C → Menos)**: +18,8 % (n 145,
 Comprobado sin tocar 2026 (`comprobar.py`): gana en cada casa, con línea de apertura, de cierre, más alta y más baja; con todas las cuotas reales (media 1,86); z por días 3,0 y 3,7. Los partidos cortados por paliza (7-8 entradas) van en contra y están contados.
 Se abre 2026 **una sola vez** con las dos reglas y sus cortes sin cambiar (la memoria sigue acumulando día a día). Aprueba cada una por separado con ROI > 0, z ≥ 2 y n ≥ 100.
 Informativo, visto en entreno y no previsto en el protocolo: «Menos» a todo +5,2 % en 3.900 partidos (la línea está en la media y no en la mediana). Se mira en el ciego, pero no aprueba por sí solo sin una segunda confirmación.
+
+## Resultado del ciego (26/12/2026)
+- **6 (≤ 10 °C → Menos): +18,1 % (n 85, acierta 63,1 %, z 1,85).** Los tres años juntos: **396 apuestas, 63,0 %, +17,8 %, z 3,92** (por días 3,49). No llega a z 2 ni a n 100 en el ciego: por la letra del protocolo **no aprueba aún**, pero es la señal más regular después del viento de la NFL.
+- 9 (pista baja → Menos): −8,5 % (n 64). **Descartada.** «Menos» a todo: +0,6 % (n 1.383). Descartado.
+- `robustez_frio.py`: cuanto más frío, mejor (≤ 4 °C +20,6 %, ≤ 10 °C +17,8 %, 10-15 °C +8,1 %, 15-25 °C +2 %); los cinco nombres de casa ganan; cuota 3 % peor +14,4 %; medio punto peor de línea acierta 61,0 % y un punto peor 57,1 %; sin los 5 mejores días +10,8 %; repartos al azar dentro del mismo mes igualan el 0,05 %.
+- En contra: febrero tira mucho (+37 %, n 90) y marzo da +7,9 % (n 162); la temperatura es de previsión archivada a la hora del partido, no la del día antes; en 2026 ESPN solo trae líneas desde abril.
+
+## Prueba con precio real de Kalshi (escrito antes de tener los datos)
+Serie KXNCAABBTOTAL. Se compra «No» (Menos) en la línea con precio medio más cercano a 0,50 en la última vela antes de la hora oficial de inicio, a 1 − bid + comisión 0,07·p·(1−p), horquilla ≤ 6 céntimos. Regla sin tocar: temperatura prevista ≤ 10 °C.
+Es la **segunda confirmación**: cuenta si n ≥ 60 y ROI > 0. Los partidos que también están en ESPN no son independientes en el resultado (solo en el precio); se dará por separado lo que sea nuevo.
+**Kalshi (26/12):** solo tiene 75 mercados, todos de junio de 2026, sin frío. No sirve; la prueba queda sin hacer.
+
+## Prueba con la previsión del día antes (escrita antes de tener los datos)
+Misma regla y mismo corte (≤ 10 °C) con la temperatura que se preveía 24 h y 48 h antes (previous-runs). Es la que se tendría al apostar. Se mantiene solo si con la del día antes el conjunto 2024-26 sigue en ROI > 0 y z ≥ 2 y los tres años ganan. Informativo: las dos previsiones ≤ 10 °C y solo una.

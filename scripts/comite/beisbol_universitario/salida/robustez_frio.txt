@@ -1,0 +1,23 @@
+todo junto n  396 63.0% ROI +17.8% z +3.92
+por año {2024: 'n  145 63.4% ROI +18.8% z +2.49', 2025: 'n  166 62.7% ROI +16.7% z +2.38', 2026: 'n   85 63.1% ROI +18.1% z +1.85'}
+cortes
+  ≤4 °C n   68 64.7% ROI +20.6% z +1.89 | 2026 n   28 67.9% ROI +26.7% z +1.59
+  ≤6 °C n  135 63.7% ROI +18.7% z +2.41 | 2026 n   34 64.7% ROI +20.8% z +1.34
+  ≤8 °C n  247 64.2% ROI +19.9% z +3.49 | 2026 n   55 66.7% ROI +24.2% z +2.03
+  ≤10 °C n  396 63.0% ROI +17.8% z +3.92 | 2026 n   85 63.1% ROI +18.1% z +1.85
+  ≤12 °C n  623 61.8% ROI +15.1% z +4.15 | 2026 n  119 62.1% ROI +16.1% z +1.94
+  ≤14 °C n  930 60.5% ROI +12.9% z +4.32 | 2026 n  179 62.1% ROI +16.1% z +2.39
+  ≤16 °C n 1323 59.4% ROI +10.7% z +4.26 | 2026 n  261 57.9% ROI +8.3% z +1.47
+  ≤18 °C n 1789 58.5% ROI +9.1% z +4.20 | 2026 n  352 56.3% ROI +5.4% z +1.11
+tramos {'-5-0': 'n   12 75.0% ROI +39.9% z +1.64', '0-5': 'n   82 61.0% ROI +13.3% z +1.32', '5-10': 'n  298 63.0% ROI +17.8% z +3.40', '10-15': 'n  715 58.0% ROI +8.1% z +2.37', '15-20': 'n 1170 55.0% ROI +2.3% z +0.87', '20-25': 'n 1363 54.9% ROI +2.1% z +0.86', '25-30': 'n 1035 53.3% ROI -0.5% z -0.19', '30-35': 'n  238 59.9% ROI +11.7% z +1.97'}
+mes: frío | no frío {'02': ('n   90 73.3% ROI +37.4% z +4.25', 'n  442 56.9% ROI +6.2% z +1.41'), '03': ('n  162 58.0% ROI +7.9% z +1.09', 'n  990 52.7% ROI -2.1% z -0.72'), '04': ('n  111 61.3% ROI +15.0% z +1.72', 'n 1295 56.2% ROI +4.7% z +1.84'), '05': ('n   33 65.6% ROI +22.0% z +1.42', 'n 1510 55.2% ROI +2.9% z +1.24')}
+cuota 3 % peor n  396 63.0% ROI +14.4% z +3.26
+  línea 0.5 mejor: acierta 66.3% (base sin frío 59.1%)  línea 0.5 peor: acierta 61.0% (base sin frío 51.7%)
+  línea 1 mejor: acierta 68.3% (base sin frío 62.1%)  línea 1 peor: acierta 57.1% (base sin frío 48.1%)
+  línea 2 mejor: acierta 73.7% (base sin frío 68.1%)  línea 2 peor: acierta 48.1% (base sin frío 41.0%)
+  línea 3 mejor: acierta 77.8% (base sin frío 73.5%)  línea 3 peor: acierta 39.5% (base sin frío 33.5%)
+z por días 3.49 días 125 verdes 0.58 sin los 5 mejores n  340 59.3% ROI +10.8% z +2.16
+sedes 126 sin las 5 mejores n  347 60.4% ROI +12.8% z +2.61
+viento en contra / a favor con frío n  193 64.2% ROI +19.8% z +3.06 n  203 61.9% ROI +15.9% z +2.48 | casas {'ESPN BET': 'n  180 62.2% ROI +15.8% z +2.34', 'DraftKings': 'n   85 63.1% ROI +18.1% z +1.85', 'BetfairSportsbook': 'n   49 65.3% ROI +22.4% z +1.73', 'Caesars Sportsbook (Colorado)': 'n   30 56.7% ROI +6.5% z +0.38', 'DraftKings (old)': 'n   31 71.0% ROI +32.9% z +2.12'}
+azar dentro del mismo mes: media +3.7%, igualan 0.05%
+partidos por mes de temporada {'2024-02': 32, '2024-03': 86, '2024-04': 24, '2024-05': 3, '2025-02': 58, '2025-03': 76, '2025-04': 30, '2025-05': 2, '2026-04': 57, '2026-05': 28}

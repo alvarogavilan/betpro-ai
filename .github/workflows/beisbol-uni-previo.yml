@@ -1,0 +1,15 @@
+# Temperatura prevista el día antes para el béisbol universitario (solo descarga). scripts/comite/beisbol_universitario/previo.py
+name: beisbol-uni-previo
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/beisbol_universitario }
+      - run: gh release download biblioteca-datos -p 'beisuni__202[456].jsonl.gz' -R "${{ github.repository }}"
+      - run: python3 -I scripts/comite/beisbol_universitario/previo.py beisuni_previo.json beisuni__202*.jsonl.gz
+      - run: gh release upload biblioteca-datos beisuni_previo.json -R "${{ github.repository }}" --clobber
