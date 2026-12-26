@@ -12481,5 +12481,92 @@
   "lon": -73.2536,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Toyota Center|Houston, TX|USA": {
+  "nombre": "Toyota Center",
+  "ciudad": "Houston, TX",
+  "pais": "USA",
+  "capacidad": 18500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 29.7508,
+  "lon": -95.362,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Humphrey Coliseum|Starkville, MS|USA": {
+  "nombre": "Humphrey Coliseum",
+  "ciudad": "Starkville, MS",
+  "pais": "USA",
+  "capacidad": 10575,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.4617,
+  "lon": -88.7944,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Alaska Airlines Arena at Hec Edmundson Pavilion|Seattle, WA|USA": {
+  "nombre": "Alaska Airlines Arena at Hec Edmundson Pavilion",
+  "ciudad": "Seattle, WA",
+  "pais": "USA",
+  "capacidad": 10000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.652,
+  "lon": -122.302,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Dundee Stars|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Guildford Flames|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Arizona State Sun Devils|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Healesville||": {
+  "nombre": "Healesville",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.6561,
+  "lon": 145.5139,
+  "fuente": "wikipedia:Healesville",
+  "cubierta": false
+ },
+ "Temora||": {
+  "nombre": "Temora",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.4333,
+  "lon": 147.5333,
+  "fuente": "wikipedia:Temora, New South Wales",
+  "cubierta": false
  }
 }
