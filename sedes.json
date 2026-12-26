@@ -10669,7 +10669,7 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10678,7 +10678,7 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10687,7 +10687,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10732,7 +10732,7 @@
   "ciudad": "Northern Ireland",
   "pais": "IRL",
   "capacidad": 3960,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10753,7 +10753,7 @@
   "ciudad": "Northern Ireland",
   "pais": "IRL",
   "capacidad": 6500,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10762,7 +10762,7 @@
   "ciudad": null,
   "pais": "BHR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10771,7 +10771,7 @@
   "ciudad": "World",
   "pais": "BHR",
   "capacidad": 15000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10780,7 +10780,7 @@
   "ciudad": null,
   "pais": "JOR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10818,6 +10818,99 @@
   "lat": 51.4275,
   "lon": 6.8825,
   "fuente": "wikipedia:Mülheim",
+  "cubierta": false
+ },
+ "equipo|Muang Loei United FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 17.4905,
+  "lon": 101.7275,
+  "fuente": "ciudad-equipo:Loei",
+  "cubierta": false
+ },
+ "equipo|Chiangrai United|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 19.9569,
+  "lon": 99.8747,
+  "fuente": "wiki-equipo:Singha Chiangrai Stadium",
+  "cubierta": false
+ },
+ "equipo|Al-Shamal|QAT": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "QAT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 26.1333,
+  "lon": 51.2167,
+  "fuente": "wiki-equipo:Al-Shamal Stadium",
+  "cubierta": false
+ },
+ "equipo|Union de Touarga|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "United Center|Chicago, IL|USA": {
+  "nombre": "United Center",
+  "ciudad": "Chicago, IL",
+  "pais": "USA",
+  "capacidad": 20917,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.8807,
+  "lon": -87.6741,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "WIN Entertainment Centre|Wollongong|AUS": {
+  "nombre": "WIN Entertainment Centre",
+  "ciudad": "Wollongong",
+  "pais": "AUS",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.4267,
+  "lon": 150.9028,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kufstein Arena|Kufstein|AUT": {
+  "nombre": "Kufstein Arena",
+  "ciudad": "Kufstein",
+  "pais": "AUT",
+  "capacidad": 1200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.5886,
+  "lon": 12.1675,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sunshine Coast Poly||": {
+  "nombre": "Sunshine Coast Poly",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -26.6568,
+  "lon": 153.0795,
+  "fuente": "ciudad-equipo:Sunshine Coast",
   "cubierta": false
  }
 }
