@@ -1,10 +1,14 @@
 name: Tenis antes del partido — libro de Kalshi hora a hora
 # Solo datos para scripts/comite/tenis_previo → release «tenis-fondo». No envía nada ni toca picks.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'kalshi, set1 o tiempo'
+        default: kalshi
 permissions:
   contents: write
-concurrency: tenis-previo-datos
+concurrency: tenis-previo-${{ inputs.modo }}
 jobs:
   datos:
     runs-on: ubuntu-latest
@@ -12,6 +16,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: '1'
+      MODO: ${{ inputs.modo }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/comite/tenis_previo }
@@ -21,7 +26,12 @@ jobs:
         run: |
           mkdir -p d
           gh release download tenis-fondo -R "${{ github.repository }}" -p kalshi_mercados.jsonl.gz -D .
-          MINUTOS=325 python3 scripts/comite/tenis_previo/descarga_kalshi_previo.py kalshi_mercados.jsonl.gz d/kalshi_previo.jsonl.gz 2>&1 | tee d/log_kalshi_previo.txt
+          P=scripts/comite/tenis_previo
+          case "$MODO" in
+            kalshi) MINUTOS=325 python3 $P/descarga_kalshi_previo.py kalshi_mercados.jsonl.gz d/kalshi_previo.jsonl.gz 2>&1 | tee d/log_kalshi_previo.txt ;;
+            set1) SOLO=set1 MINUTOS=325 python3 $P/descarga_kalshi_previo.py kalshi_mercados.jsonl.gz d/kalshi_set1.jsonl.gz 2>&1 | tee d/log_kalshi_set1.txt ;;
+            tiempo) python3 $P/tiempo_ciudades.py $P/ciudades.json d/tiempo_ciudades.json.gz 2>&1 | tee d/log_tiempo.txt ;;
+          esac
       - name: Subir
         if: always()
         run: for f in d/*; do [ -s "$f" ] && gh release upload tenis-fondo "$f" -R "${{ github.repository }}" --clobber || true; done
