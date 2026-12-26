@@ -1,0 +1,56 @@
+con comentario 7993 con precio 7983
+cortes 2026-05-30 2026-09-30 [('eng.2', 632), ('all', 541), ('arg.1', 470), ('ita.1', 440), ('usa.1', 434), ('esp.1', 428), ('eng.1', 428), ('bra.1', 340), ('mex.1', 327), ('ned.1', 321), ('fra.1', 316), ('ger.1', 303)]
+tiros 99149 gol 0.104 {'very close ran': np.float64(-0.75), 'six yard box': np.float64(-2.19), 'centre of the ': np.float64(-2.47), 'side of the bo': np.float64(-3.72), 'outside the bo': np.float64(-4.11), 'long range|mor': np.float64(-4.0), 'difficult angl': np.float64(-3.25), 'cabeza': np.float64(-0.64), 'penalti': np.float64(0.49), 'contra': np.float64(1.29), 'pase': np.float64(1.29), 'centro': np.float64(-0.24), 'parado': np.float64(0.0)}
+   diag ocas 30 → Más                                 n  3196  sesgo del Más +0.8 pts · efecto por 1 desv. +0.37 pts (z +0.43)
+   diag ocas 30 → Menos                               n  3650  sesgo del Más -1.2 pts · efecto por 1 desv. +0.20 pts (z +0.26)
+   diag faltas 30 → Más                               n  3196  sesgo del Más +0.8 pts · efecto por 1 desv. +1.77 pts (z +2.06)
+   diag faltas 30 → Menos                             n  3650  sesgo del Más -1.2 pts · efecto por 1 desv. -0.78 pts (z -0.98)
+   diag tiros 30 → Más                                n  3196  sesgo del Más +0.8 pts · efecto por 1 desv. -0.06 pts (z -0.07)
+   diag tiros 30 → Menos                              n  3650  sesgo del Más -1.2 pts · efecto por 1 desv. +0.10 pts (z +0.13)
+   diag ocas 45 → Más                                 n  3029  sesgo del Más -0.4 pts · efecto por 1 desv. -0.15 pts (z -0.17)
+   diag ocas 45 → Menos                               n  2788  sesgo del Más -1.2 pts · efecto por 1 desv. -0.58 pts (z -0.64)
+   diag faltas 45 → Más                               n  3029  sesgo del Más -0.4 pts · efecto por 1 desv. +1.49 pts (z +1.69)
+   diag faltas 45 → Menos                             n  2788  sesgo del Más -1.2 pts · efecto por 1 desv. -0.69 pts (z -0.75)
+   diag tiros 45 → Más                                n  3029  sesgo del Más -0.4 pts · efecto por 1 desv. -0.66 pts (z -0.75)
+   diag tiros 45 → Menos                              n  2788  sesgo del Más -1.2 pts · efecto por 1 desv. -0.15 pts (z -0.17)
+   diag ocas 60 → Más                                 n  3393  sesgo del Más -1.4 pts · efecto por 1 desv. +1.29 pts (z +1.61)
+   diag ocas 60 → Menos                               n  3613  sesgo del Más +1.0 pts · efecto por 1 desv. -0.57 pts (z -0.73)
+   diag faltas 60 → Más                               n  3393  sesgo del Más -1.4 pts · efecto por 1 desv. +0.31 pts (z +0.39)
+   diag faltas 60 → Menos                             n  3613  sesgo del Más +1.0 pts · efecto por 1 desv. -0.36 pts (z -0.46)
+   diag tiros 60 → Más                                n  3393  sesgo del Más -1.4 pts · efecto por 1 desv. -0.97 pts (z -1.21)
+   diag tiros 60 → Menos                              n  3613  sesgo del Más +1.0 pts · efecto por 1 desv. +0.58 pts (z +0.75)
+A añadido ≥8 → Más (siguiente gol)                              -28.1% n166  z-2.56 |  +15.8% n87   z+0.85 | ciego n74
+D ≥3 parones en la 2.ª parte antes del 80 → Menos              +111.7% n1    z +nan |   -7.0% n112  z-0.76 | ciego n61
+D ≥3 parones en la 2.ª parte antes del 80 → Más                -100.0% n1    z +nan |   -8.5% n103  z-0.92 | ciego n51
+PO portero sustituido → Más                                     -27.8% n47   z-1.90 |   +1.6% n50   z+0.12 | ciego n22
+R roja antes del 70 → Menos                                     +10.0% n227  z+1.36 |  -23.4% n127  z-2.44 | ciego n145
+R roja antes del 70 → Más                                       -14.6% n212  z-2.12 |  +24.1% n110  z+2.56 | ciego n125
+faltas: alto 10 % min 30 → Menos                                -19.9% n231  z-3.03 |   -3.9% n126  z-0.45 | ciego n170
+faltas: alto 10 % min 45 → Menos                                -10.6% n213  z-1.64 |   +1.3% n108  z+0.15 | ciego n121
+faltas: alto 10 % min 60 → Menos                                 -9.9% n274  z-1.66 |   +9.4% n177  z+1.11 | ciego n256
+faltas: alto 20 % min 30 → Menos                                 -6.8% n683  z-1.74 |   -9.8% n389  z-1.93 | ciego n430
+faltas: alto 20 % min 45 → Menos                                -10.1% n458  z-2.25 |  -13.9% n230  z-2.20 | ciego n211
+faltas: alto 20 % min 60 → Menos                                 -5.8% n536  z-1.33 |   +4.4% n342  z+0.72 | ciego n408
+faltas: bajo 10 % min 30 → Más                                   -9.1% n240  z-1.46 |   -9.1% n87   z-0.92 | ciego n31
+faltas: bajo 10 % min 45 → Más                                   +1.8% n237  z+0.27 |  -12.9% n103  z-1.44 | ciego n64
+faltas: bajo 10 % min 60 → Más                                   -7.7% n298  z-1.23 |  -10.1% n128  z-1.18 | ciego n71
+faltas: bajo 20 % min 30 → Más                                   -5.9% n610  z-1.49 |   +0.5% n268  z+0.09 | ciego n217
+faltas: bajo 20 % min 45 → Más                                   -4.0% n474  z-0.84 |   -4.5% n230  z-0.71 | ciego n181
+faltas: bajo 20 % min 60 → Más                                   -5.6% n552  z-1.17 |  -10.0% n247  z-1.62 | ciego n213
+ocas: alto 10 % min 30 → 1.ª parte Más                           +nan% n0    z +nan |  -25.0% n82   z-2.08 | ciego n165
+ocas: alto 10 % min 30 → Más                                     +5.2% n260  z+0.81 |   +3.3% n96   z+0.31 | ciego n147
+ocas: alto 10 % min 45 → Más                                     +0.9% n249  z+0.14 |  -16.2% n122  z-1.86 | ciego n141
+ocas: alto 10 % min 60 → Más                                     -1.0% n239  z-0.12 |   -9.7% n135  z-0.95 | ciego n168
+ocas: alto 20 % min 30 → 1.ª parte Más                           +nan% n0    z +nan |  -17.4% n162  z-1.88 | ciego n274
+ocas: alto 20 % min 30 → Más                                     +2.8% n510  z+0.60 |   -4.2% n194  z-0.57 | ciego n248
+ocas: alto 20 % min 45 → Más                                     +0.3% n493  z+0.07 |  -14.1% n251  z-2.24 | ciego n278
+ocas: alto 20 % min 60 → Más                                     -3.8% n487  z-0.62 |   -7.9% n266  z-1.10 | ciego n305
+ocas: bajo 10 % min 30 → 1.ª parte Menos                         +nan% n0    z +nan |   +6.0% n52   z+0.52 | ciego n88
+ocas: bajo 10 % min 30 → Menos                                   -9.5% n169  z-0.91 |  -30.5% n103  z-2.52 | ciego n89
+ocas: bajo 10 % min 45 → Menos                                   +7.3% n105  z+0.45 |  -20.2% n49   z-0.86 | ciego n39
+ocas: bajo 10 % min 60 → Menos                                   -0.1% n68   z-0.00 |  -21.1% n48   z-1.16 | ciego n39
+ocas: bajo 20 % min 30 → 1.ª parte Menos                         +nan% n0    z +nan |   -5.6% n123  z-0.73 | ciego n195
+ocas: bajo 20 % min 30 → Menos                                  -10.0% n391  z-1.57 |  -19.6% n227  z-2.47 | ciego n199
+ocas: bajo 20 % min 45 → Menos                                   +4.1% n276  z+0.44 |   -7.2% n135  z-0.62 | ciego n99
+ocas: bajo 20 % min 60 → Menos                                   +7.7% n267  z+0.94 |   -6.4% n169  z-0.61 | ciego n160
+variantes 34 · con muestra 28 · pasan ENTRENO+ELEGIR 0

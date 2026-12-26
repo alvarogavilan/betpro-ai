@@ -1,0 +1,55 @@
+partidos 4938 con Kalshi 4701 casados 4647 con total 2489 mercados que cuadran 0.9982842813778541 partidos malos 11
+cortes 2026-06-26T23:10:00Z 2026-08-15T22:10:00Z
+carreras tras 3 entradas = [ 0.71 -2.78] · corr 0.76
+carreras tras 5 entradas = [ 0.7  -4.49] · corr 0.75
+zona: cantados 561419 acierto 0.93854
+   diag zona 2 → Más                                  n  1835  sesgo del Más -0.6 pts · efecto por 1 desv. +0.67 pts (z +0.58)
+   diag zona 3 → Más                                  n  1827  sesgo del Más -0.1 pts · efecto por 1 desv. +0.95 pts (z +0.81)
+   diag cont 3 → Más                                  n  1827  sesgo del Más -0.1 pts · efecto por 1 desv. -1.05 pts (z -0.91)
+   diag cont 5 → Más                                  n  1825  sesgo del Más -0.7 pts · efecto por 1 desv. +0.91 pts (z +0.78)
+   diag lanz 3 → Más                                  n  1827  sesgo del Más -0.1 pts · efecto por 1 desv. +0.74 pts (z +0.64)
+   diag vel 1 → Más                                   n  2705  sesgo del Más -1.2 pts · efecto por 1 desv. -1.32 pts (z -1.38)
+   diag vel 2 → Más                                   n  2703  sesgo del Más +0.2 pts · efecto por 1 desv. -1.36 pts (z -1.42)
+C contacto con poco premio: alto 10 % tras 3 ent. → T Más        +3.6% n121  z+0.41 |   -3.2% n39   z-0.21 | ciego n51
+C contacto con poco premio: alto 10 % tras 5 ent. → T Más       +14.4% n123  z+1.62 |   -1.5% n44   z-0.10 | ciego n51
+C contacto con poco premio: alto 20 % tras 3 ent. → T Más        +2.1% n230  z+0.33 |  -23.9% n95   z-2.48 | ciego n110
+C contacto con poco premio: alto 20 % tras 5 ent. → T Más        -1.7% n238  z-0.26 |   +0.3% n100  z+0.03 | ciego n109
+C contacto con poco premio: bajo 10 % tras 3 ent. → T Menos      -5.1% n135  z-0.56 |  -25.8% n69   z-2.30 | ciego n87
+C contacto con poco premio: bajo 10 % tras 5 ent. → T Menos      -1.8% n121  z-0.19 |   +1.8% n64   z+0.14 | ciego n72
+C contacto con poco premio: bajo 20 % tras 3 ent. → T Menos      -0.9% n249  z-0.14 |  -17.9% n149  z-2.32 | ciego n136
+C contacto con poco premio: bajo 20 % tras 5 ent. → T Menos      +1.3% n250  z+0.20 |  -12.2% n137  z-1.45 | ciego n152
+L parón ≥25 min → T Menos                                       -20.8% n9    z-0.66 |  +44.0% n9    z+1.56 | ciego n3
+L parón ≥25 min → T Más                                          +0.5% n9    z+0.02 |  -59.0% n9    z-2.18 | ciego n3
+P lanzamientos: alto 10 % tras 3 ent. → T Más                    -2.0% n125  z-0.23 |   -1.4% n66   z-0.12 | ciego n81
+P lanzamientos: alto 20 % tras 3 ent. → T Más                    -8.0% n262  z-1.34 |   -3.0% n125  z-0.35 | ciego n144
+P lanzamientos: bajo 10 % tras 3 ent. → T Menos                  +0.8% n152  z+0.11 |   -1.1% n69   z-0.10 | ciego n69
+P lanzamientos: bajo 20 % tras 3 ent. → T Menos                  +1.4% n258  z+0.24 |   +0.1% n135  z+0.01 | ciego n145
+S abridor fuera antes de acabar la 3.ª → G en contra             -0.0% n288  z-0.01 |   +8.7% n79   z+0.75 | ciego n98
+S abridor fuera antes de acabar la 3.ª → T Más                  -12.7% n178  z-1.80 |  -30.0% n94   z-3.16 | ciego n125
+S2 y ≤45 lanzamientos (abridor de verdad) → G en contra          -5.7% n81   z-0.52 |   +1.2% n41   z+0.08 | ciego n51
+S2 y ≤45 lanzamientos (abridor de verdad) → T Más               -11.4% n72   z-1.01 |  -18.2% n46   z-1.30 | ciego n58
+V abridor +1,0 mph tras 1 ent. → G a favor                       -1.9% n654  z-0.48 |  -11.7% n149  z-1.40 | ciego n130
+V abridor +1,0 mph tras 1 ent. → T Menos                         -7.7% n222  z-1.20 |   +6.0% n149  z+0.76 | ciego n131
+V abridor +1,0 mph tras 2 ent. → G a favor                       +3.6% n510  z+0.76 |   +2.4% n109  z+0.25 | ciego n89
+V abridor +1,0 mph tras 2 ent. → T Menos                         -7.8% n189  z-1.12 |   +1.2% n116  z+0.13 | ciego n98
+V abridor −1.0 mph tras 1 ent. → G en contra                     -3.9% n611  z-0.94 |   +3.8% n146  z+0.45 | ciego n155
+V abridor −1.0 mph tras 1 ent. → T Más                           +0.6% n198  z+0.08 |   +4.5% n146  z+0.56 | ciego n159
+V abridor −1.0 mph tras 2 ent. → G en contra                     +4.7% n466  z+0.86 |  +12.7% n107  z+1.41 | ciego n113
+V abridor −1.0 mph tras 2 ent. → T Más                           +6.2% n151  z+0.79 |   +8.7% n115  z+0.97 | ciego n124
+V abridor −1.5 mph tras 1 ent. → G en contra                    -10.4% n296  z-1.76 |  +10.0% n75   z+0.86 | ciego n63
+V abridor −1.5 mph tras 1 ent. → T Más                           +3.7% n89   z+0.36 |   +2.1% n76   z+0.19 | ciego n64
+V abridor −1.5 mph tras 2 ent. → G en contra                     -4.9% n166  z-0.54 |  +20.0% n43   z+1.51 | ciego n41
+V abridor −1.5 mph tras 2 ent. → T Más                          +12.4% n52   z+0.95 |   +4.0% n45   z+0.27 | ciego n49
+V abridor −2.0 mph tras 1 ent. → G en contra                    -22.6% n114  z-2.47 |  +11.8% n33   z+0.70 | ciego n18
+V abridor −2.0 mph tras 1 ent. → T Más                          +22.3% n28   z+1.27 |  -11.5% n33   z-0.67 | ciego n18
+V abridor −2.0 mph tras 2 ent. → G en contra                    -14.9% n66   z-1.23 |  +18.9% n12   z+0.87 | ciego n11
+V abridor −2.0 mph tras 2 ent. → T Más                          +20.8% n20   z+1.01 |  -21.4% n13   z-0.75 | ciego n14
+Z zona ancha: alto 10 % tras 2 ent. → T Menos                    -2.5% n130  z-0.30 |   +0.6% n77   z+0.06 | ciego n89
+Z zona ancha: alto 10 % tras 3 ent. → T Menos                    -8.3% n137  z-1.03 |   -4.9% n89   z-0.48 | ciego n85
+Z zona ancha: alto 20 % tras 2 ent. → T Menos                    -7.8% n251  z-1.30 |   -4.8% n161  z-0.64 | ciego n186
+Z zona ancha: alto 20 % tras 3 ent. → T Menos                    -5.0% n272  z-0.87 |   -4.9% n165  z-0.67 | ciego n168
+Z zona ancha: bajo 10 % tras 2 ent. → T Más                     -11.8% n78   z-1.08 |   +0.9% n25   z+0.05 | ciego n25
+Z zona ancha: bajo 10 % tras 3 ent. → T Más                      +1.9% n64   z+0.15 |  -27.5% n21   z-1.33 | ciego n26
+Z zona ancha: bajo 20 % tras 2 ent. → T Más                      -4.0% n185  z-0.57 |   -9.4% n79   z-0.86 | ciego n70
+Z zona ancha: bajo 20 % tras 3 ent. → T Más                      -7.8% n172  z-1.05 |  -24.7% n64   z-2.08 | ciego n74
+variantes 42 · con muestra 37 · pasan ENTRENO+ELEGIR 0

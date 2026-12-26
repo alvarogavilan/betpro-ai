@@ -63,7 +63,7 @@ def res(ap):
 
 def examen(A, abrir=False, nmin=(40, 20)):
     """A: {variante: [(fase 0/1/2, coste, ganó, medio, línea, partido)]}. El CIEGO (2) solo se enseña de las que pasan y con abrir=True."""
-    pas = []; ev = 0
+    pas = []; ev = 0; A = {v: list({x[-1]: x for x in reversed(L)}.values()) for v, L in A.items()}      # una por partido: la primera
     for v in sorted(A):
         R = [res([x[1:] for x in A[v] if x[0] == f]) for f in range(3)]
         ev += R[0][0] >= nmin[0] and R[1][0] >= nmin[1]

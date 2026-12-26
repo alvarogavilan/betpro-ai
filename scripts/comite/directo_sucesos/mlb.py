@@ -16,7 +16,7 @@ G = dict(sorted(G.items(), key=lambda x: x[1]['t']))
 porkey = defaultdict(list)
 import re
 for j in K.m:
-    m = re.match(r'(\d\d[A-Z]{3}\d\d)(\d{4})?([A-Z]+?)(G\d)?$', j); porkey[(m[1], m[3])].append((j, m[2]))
+    m = re.match(r'(\d\d[A-Z]{3}\d\d)(\d{4})?([A-Z]+?)(G?\d)?$', j); porkey[(m[1], m[3])].append((j, m[2]))
 MES = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split()
 from datetime import timedelta, timezone
 ALT = {'AZ': ('AZ', 'ARI'), 'ATH': ('ATH', 'OAK'), 'CWS': ('CWS', 'CHW'), 'WSH': ('WSH', 'WAS'), 'TB': ('TB', 'TBR'), 'KC': ('KC', 'KCR'), 'SD': ('SD', 'SDP'), 'SF': ('SF', 'SFG')}
@@ -46,29 +46,34 @@ def ap(v, i, t, clase, si, eq=None):
 # ---- modelos con ENTRENO (y todo lo anterior a c1)
 CA = {'B': 0, '*B': 0, 'C': 1}; X = []; Y = []
 def zona(e, bat): return [e[4], (e[5] - e[7]) / max(e[6] - e[7], .5), bat == 'L'] if None not in (e[4], e[5], e[6], e[7]) else None
+PESO = dict(walk=.69, intent_walk=.69, hit_by_pitch=.72, single=.89, double=1.27, triple=1.62, home_run=2.1)
 def tipo(p):
-    """fila de contacto: [K, BB/HBP, contacto por velocidad × ángulo (8 clases)]"""
-    x = [0] * 10; ev = p[4] or ''
-    if 'strikeout' in ev: x[0] = 1; return x
-    if ev in ('walk', 'intent_walk', 'hit_by_pitch', 'catcher_interf'): x[1] = 1; return x
-    b = [e for e in p[10] if e[0] == 'P' and e[9]]
-    if b:
-        v, a = b[-1][9], b[-1][10] or 0
-        x[2 + (0 if v < 80 else 1 if v < 95 else 2 if a < 8 else 3 if a < 20 else 4 if a < 38 and v < 100 else 5 if a < 38 else 6)] = 1
+    """fila de la jugada: [K, BB/HBP, contacto por velocidad × ángulo (6 × 6)], sin mirar si fue hit"""
+    x = np.zeros(38); ev = p[4] or ''
+    if 'strikeout' in ev: x[0] = 1
+    elif ev in ('walk', 'intent_walk', 'hit_by_pitch', 'catcher_interf'): x[1] = 1
+    else:
+        q = [e for e in p[10] if e[0] == 'P' and e[9]]
+        if q: x[2 + 6 * int(np.digitize(q[-1][9], (80, 88, 95, 100, 105))) + int(np.digitize(q[-1][10] or 0, (0, 8, 20, 32, 45)))] = 1
     return x
+VS, VN = np.zeros(38), np.zeros(38)
 for i, r in G.items():
-    r['ini'] = defaultdict(lambda: [np.zeros(10), 0, 0, 0]); pa = ph = 0      # por media entrada: contacto, carreras, fin, exceso de strikes
+    r['ini'] = defaultdict(lambda: [np.zeros(38), 0, 0, 0]); pa = ph = 0      # por media entrada: contacto, carreras, fin, exceso de strikes
     for p in r['p']:
-        q = r['ini'][(p[0], p[1])]; q[0] += tipo(p); a, h = p[5] or pa, p[6] or ph; q[1] += a + h - pa - ph; pa, ph = max(a, pa), max(h, ph); q[2] = ts(p[8]) or q[2]
+        q = r['ini'][(p[0], p[1])]; q0 = tipo(p); q[0] += q0; a, h = p[5] or pa, p[6] or ph; q[1] += a + h - pa - ph; pa, ph = max(a, pa), max(h, ph); q[2] = ts(p[8]) or q[2]
         if r['t'] < c1:
+            VS += q0 * PESO.get(p[4], 0); VN += q0
             for e in p[10]:
                 if e[0] == 'P' and e[8] in CA:
                     z = zona(e, p[3])
                     if z: X.append(z); Y.append(CA[e[8]])
-R0 = [q for r in G.values() if r['t'] < c1 for q in r['ini'].values()]
-mc = Ridge(1.0).fit(np.array([q[0] for q in R0]), [q[1] for q in R0]); print('valor en carreras (K, BB, contactos):', mc.coef_.round(2))
+VAL = VS / np.maximum(VN, 1)          # valor medio de cada tipo de contacto (ENTRENO)
+acum = lambda r, m: (sum(float(r['ini'][n, x][0] @ VAL) for n in range(1, m + 1) for x in (0, 1)), sum(r['ini'][n, x][1] for n in range(1, m + 1) for x in (0, 1)))
+MC = {}
+for m in (3, 5):
+    q = np.array([acum(r, m) for r in G.values() if r['t'] < c1]); MC[m] = np.polyfit(q[:, 0], q[:, 1], 1); print(f'carreras tras {m} entradas = {MC[m].round(2)} · corr {np.corrcoef(q.T)[0, 1]:.2f}')
 k = np.random.default_rng(1).permutation(len(X))[:400000]; mz = HistGradientBoostingClassifier(max_iter=150).fit(np.array(X, float)[k], np.array(Y)[k])
-print('zona: cantados', len(X), 'acierto', mz.score(np.array(X, float)[k[:50000]], np.array(Y)[k[:50000]]).round(3)); X = Y = None
+print('zona: cantados', len(X), 'acierto', mz.score(np.array(X, float)[k[:50000]], np.array(Y)[k[:50000]])); X = Y = None
 Z = []; W = []
 for i, r in G.items():
     for p in r['p']:
@@ -116,7 +121,7 @@ for i, r in G.items():
         if fin.get((m, 0)): F['zona', m][i] = (EX[i, m], fin[m, 0])
     for m in (3, 5):
         if fin.get((m, 0)):
-            q = [r['ini'][n, x] for n in range(1, m + 1) for x in (0, 1)]; F['cont', m][i] = (sum(mc.predict(np.array([z[0] for z in q]))) - sum(z[1] for z in q), fin[m, 0])
+            q = acum(r, m); F['cont', m][i] = (np.polyval(MC[m], q[0]) - q[1], fin[m, 0])
     if fin.get((3, 0)): F['lanz', 3][i] = (lz[0] + lz[1], fin[3, 0])
     T = [(ts(e[1]), p[0]) for p in P for e in p[10] if e[0] == 'P' and e[1]]
     for (a, _), (b, n) in zip(T, T[1:]):

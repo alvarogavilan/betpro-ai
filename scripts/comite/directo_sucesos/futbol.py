@@ -68,7 +68,7 @@ for i, r in G.items():
     for _, m, w, tp, x in r['c']:
         if tp == 'Substitution' and w and (mn(m) or 0) < 85:
             q = re.search(r'\. (.+?) replaces (.+?)( because of an injury)?\.', x)
-            if q and q[1] in r['por']: ap('PO portero sustituido → Más', i, ts(w), 'o'); break
+            if q and (q[1] in r['por'] or q[2] in r['por']): ap('PO portero sustituido → Más', i, ts(w), 'o'); break
     d = [ts(w) for _, m, w, tp, x in r['c'] if tp == 'Start Delay' and w and 46 <= (mn(m) or 0) < 80]
     if len(d) >= 3: ap('D ≥3 parones en la 2.ª parte antes del 80 → Más', i, d[2], 'o'); ap('D ≥3 parones en la 2.ª parte antes del 80 → Menos', i, d[2], 'u')
     for _, m, w, tp, x in r['c']:

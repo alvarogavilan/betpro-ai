@@ -35,7 +35,7 @@ def ap(v, i, t, clase, si, eq=None):
     if q: A[v].append((fase(G[i]['t']), *q, i))
 
 
-PAS = re.compile(r"(?:\)\s*|^\s*|Shotgun\)\s*)?([A-Z][A-Za-z.'\- ]{1,28}?) (?:pass|sacked)\b") if NFL else re.compile(r"^([A-Z][A-Za-z.'\- ]{2,30}?) (?:pass|sacked)\b")
+PAS = re.compile(r"(?:\)\s*|^\s*|Shotgun\)\s*)?([A-Z][A-Za-z.'\- ]{1,28}?) (?:pass|sacked)\b") if NFL else re.compile(r"(?:^|#\d+\s+)([A-Z][A-Za-z.'\- ]{2,30}?) (?:pass|sacked)\b")
 F = defaultdict(dict); fil = []
 NJ = {'Kickoff', 'Official Timeout', 'Timeout', 'End Period', 'Two-minute warning', 'End of Half', 'End of Game', 'Punt', 'End of Regulation', 'Coin Toss', 'Penalty'}
 for i, r in G.items():
