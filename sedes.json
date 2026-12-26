@@ -12202,5 +12202,74 @@
   "lon": -90.2025,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Alamodome|San Antonio, TX|USA": {
+  "nombre": "Alamodome",
+  "ciudad": "San Antonio, TX",
+  "pais": "USA",
+  "capacidad": 52295,
+  "intentos": 1,
+  "v": 4,
+  "lat": 29.4183,
+  "lon": -98.4785,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Sportski Centar Kolubara|Lazarevac|SRB": {
+  "nombre": "Sportski Centar Kolubara",
+  "ciudad": "Lazarevac",
+  "pais": "SRB",
+  "capacidad": 1700,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.3841,
+  "lon": 20.2633,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|KK Borac Zemun|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Kisapuisto|Lappeenranta|FIN": {
+  "nombre": "Kisapuisto",
+  "ciudad": "Lappeenranta",
+  "pais": "FIN",
+  "capacidad": 4847,
+  "intentos": 1,
+  "v": 4,
+  "lat": 61.0575,
+  "lon": 28.2278,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Saab Arena|Linkoping|SWE": {
+  "nombre": "Saab Arena",
+  "ciudad": "Linkoping",
+  "pais": "SWE",
+  "capacidad": 8500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 58.4174,
+  "lon": 15.6356,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "NHK Arena|Timrå|SWE": {
+  "nombre": "NHK Arena",
+  "ciudad": "Timrå",
+  "pais": "SWE",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 62.5062,
+  "lon": 17.3495,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
