@@ -1,0 +1,26 @@
+{
+ "id": "dir-eng.2-401880071",
+ "tipo": "directo",
+ "enviado": "2026-12-26T15:25:18.198Z",
+ "inicio": "2026-12-26T15:25:18.198Z",
+ "partido": "Portsmouth – Watford",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.09,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880071",
+  "dia": "2026-12-26",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Portsmouth vs Watford",
+  "cuota": 2.06,
+  "cuotaNeta": 2.04,
+  "importe": 131,
+  "cuotaMenos": 1.68,
+  "cuotaMenosNeta": 1.67
+ },
+ "papel": true
+}
