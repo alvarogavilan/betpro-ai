@@ -10861,7 +10861,7 @@
   "ciudad": null,
   "pais": "MAR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10911,6 +10911,30 @@
   "lat": -26.6568,
   "lon": 153.0795,
   "fuente": "ciudad-equipo:Sunshine Coast",
+  "cubierta": false
+ },
+ "Chantilly||": {
+  "nombre": "Chantilly",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.1917,
+  "lon": 2.475,
+  "fuente": "wiki-equipo:Chantilly Racecourse",
+  "cubierta": false
+ },
+ "Greyville||": {
+  "nombre": "Greyville",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -29.8447,
+  "lon": 31.0139,
+  "fuente": "wikipedia:Greyville Racecourse",
   "cubierta": false
  }
 }
