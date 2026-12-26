@@ -37,7 +37,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: radar-betfair
+          sparse-checkout: |
+            radar-betfair
+            scripts/biblioteca_fc
+            scripts/comite/comprobar
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -90,6 +93,22 @@ jobs:
             node radar-betfair/src/historial-esports.mjs vivo/datos/polymarket_esports_historial.jsonl 2024-01-01
             wc -l vivo/datos/polymarket_esports_historial.jsonl
           fi
+      - name: Goles por minuto de la temporada y datos de la pestaña «Comprobar» (una vez al día)
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Football Charts (CC BY 4.0) permite 25 consultas al día sin clave: 23 ligas por día, las más atrasadas primero.
+          mkdir -p fc && R="${{ github.repository }}"
+          gh release download biblioteca-datos -R "$R" -D fc -p 'fc_vivo.json.gz' -p 'fc_vivo_estado.json' || true
+          if [ -s fc/fc_vivo.json.gz ]; then gunzip -kf fc/fc_vivo.json.gz; else cp radar-betfair/analizador/fc.json fc/fc_vivo.json; cp radar-betfair/analizador/fc_estado.json fc/fc_vivo_estado.json; fi
+          if grep -q "$(date -u +%Y-%m-%d)" fc/fc_vivo_estado.json; then echo "Hoy ya está hecho"; exit 0; fi
+          python3 -I scripts/biblioteca_fc/actualizar.py fc/fc_vivo.json fc/fc_vivo_estado.json 23
+          pip install -q numpy scipy
+          python3 scripts/comite/comprobar/modelo.py fc/fc_vivo.json fc/comprobar.json | tee fc/comprobar_salida.txt | tail -5
+          gzip -kf fc/fc_vivo.json
+          gh release upload biblioteca-datos -R "$R" --clobber fc/fc_vivo.json.gz fc/fc_vivo_estado.json fc/comprobar.json fc/comprobar_salida.txt
       - name: Guardar en la rama biblioteca-viva
         run: |
           cd vivo
