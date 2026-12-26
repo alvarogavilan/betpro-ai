@@ -43,3 +43,12 @@ El CIEGO sigue cerrado; se abrirá una sola vez con lo que pase de las dos ronda
 - M modelo conjunto: LightGBM con el BSP (o el BSP de colocado) como punto de partida y TODAS las memorias como variables (la H anterior no las tenía). Se entrena
   2021 → 09-2022, para con 10-2022 → 06-2023, umbral en ELEGIR (a favor si ventaja > 0/3/6/10 %; en contra > 0/1/2/4 % de la responsabilidad); pasa si ELEGIR ROI > 0, z > 1,65, n ≥ 300.
   Para el CIEGO se usa el modelo tal cual, sin reentrenar.
+
+## Enmienda 2, escrita tras ver M en ELEGIR y ANTES de abrir el CIEGO (endurece)
+M decide mirando el propio BSP y su volumen, que solo se conocen en la salida: no se puede ordenar así, y con 50 € propios el lado «a favor» pasa a −13 %. M queda contada (32 variantes)
+pero NO puede aprobar. La sustituye **M2**, que sí se puede ejecutar:
+- Probabilidad de partida = libro a la hora programada (`pprog`); memorias calculadas contra ese libro; sin BSP ni su volumen entre las variables.
+- Orden (i): «al BSP con cuota límite», límite = la cuota que deja una ventaja u según el modelo; se casa solo lo que cabe (impacto de 20 € y de 50 €, con límite).
+- Orden (ii): coger el mejor precio a favor / en contra que había a la hora programada (no se sabe cuánto dinero había).
+- Umbrales iguales que M. Pasa si en ELEGIR, con comisión por estado, ROI > 0, z > 1,65, n ≥ 300; la orden (i) tiene que cumplirlo CON el impacto de 20 €.
+- Contraste obligado en trotones: tiene que ganar también fuera de la regla ya conocida (en contra de cuota ≥ 20 que acorta ≥ 20 %).
