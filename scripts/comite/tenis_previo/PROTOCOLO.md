@@ -31,3 +31,11 @@ Se mide si la causa física existe con cientos de miles de partidos: velocidad d
 - Z1 zurdo × superficie × mano del rival. R1 riesgo de retirada → «partido completado», ganador del rival y Menos juegos.
 - K1 calibración por serie de Kalshi (totales, hándicap, marcador exacto, aces, dobles, Challenger).
 Cada variante se prueba en los dos sentidos. Se cuenta todo lo probado.
+
+## Ampliación 1 (26/12/2026, antes de calcular ninguna de estas; el CIEGO sigue cerrado)
+Primera pasada con Polymarket: 15 familias, 1.884 variantes (642 con muestra), pasan 0 en ENTRENO+ELEGIR. Se añaden memorias largas (Sackmann 2009-2026 + marcadores de Polymarket, siempre con partidos anteriores):
+- N1 «arranque»: gana el 1.er set más/menos de lo que toca por su nivel → 1.er set. N2 costumbre de ir a 3 sets de los dos → sets y hándicap ±1,5. N3 costumbre de partidos largos (juegos − esperados) → total de juegos.
+- N4 memoria contra zurdos. N5 memoria del jugador en esa ciudad (ediciones anteriores). N6 cinco sets. N7 suerte reciente: gana más partidos de los que tocan por juegos ganados → en contra.
+- N8 nombre famoso: mejor ranking histórico ≤ 20 y hoy > 60 → en contra. N9 revancha: jugaron hace ≤ 60 días. N10 después de una gran sorpresa.
+- Índice único I = (diferencia de log-aces al saque) × (log-velocidad de la ciudad), umbrales 0,10 / 0,15 / 0,25, a favor de quien beneficia la pista. Y «≥2-0 en directos» en contra. Las dos se miran también en Kalshi con las mismas fases.
+- Dobles: precio casi solo desde mayo de 2026, así que llevan fases propias por fecha: 50 / 25 / 25 % de los partidos.
