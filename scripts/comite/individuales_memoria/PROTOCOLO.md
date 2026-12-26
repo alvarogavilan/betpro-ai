@@ -47,3 +47,8 @@ Aprueba si n ≥ 100, ROI > 0 y z ≥ 2,4 (agrupado por torneo); además se info
 G8 debutante en el campo: 0 rondas del jugador en ese campo desde 2013, campo con ≥ 3 ediciones anteriores y jugador con ≥ 40 rondas en la base → No (corte, top 20, top 10) y contra él en los duelos con un
 rival que tenga ≥ 8 rondas allí. G9 memoria larga buena (≤ −0,3, n ≥ 8 rondas) → Sí (corte, top 20, top 10) y a favor en duelos por ≥ 0,3. G10 memoria larga mala (≥ +0,3, n ≥ 4) → No en corte y top 10, y en contra en
 los duelos (mejor rival por ≥ 0,3). Fases y criterio de siempre; el CIEGO solo si pasan.
+
+## Enmienda 4 (motor; escrita tras ver solo nombres de series y número de mercados, sin precios ni resultados)
+Foto: última vela de Kalshi cerrada ≥ 10 min antes de la hora de ESPN (≤ 12 h), horquilla ≤ 0,10. M1: memoria del piloto en el circuito = Σ(puesto − su puesto medio en las 36 carreras previas) / (n + 4), años
+anteriores (≥ 60 días), n ≥ 3; buena (≤ −2 y ≤ −4 puestos) → Sí, mala → No. M2: circuitos de pelotón (Daytona, Talladega, Atlanta), donde el caos iguala: No a los que cotizan ≥ 0,40 y Sí a los de < 0,40 (top 3/5/10/20).
+M3: memoria del piloto contra el precio (u 0,03 y 0,06), a favor y en contra. M4: Sí y No por tramo de precio. NASCAR (tres series juntas) y F1 por separado; ciclismo, MotoGP e IndyCar solo M4.

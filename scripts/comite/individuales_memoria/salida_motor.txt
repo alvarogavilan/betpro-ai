@@ -1,0 +1,59 @@
+mercados con foto [(('NASCAR', 'gana'), 2214), (('NASCAR', 'top 10'), 956), (('F1', 'gana'), 895), (('NASCAR', 'top 3'), 859), (('F1', 'top 3'), 751), (('NASCAR', 'top 5'), 419), (('F1'
+
+### NASCAR · cortes ('2026-08-22', '2026-10-09') · variantes 16 · evaluables 7 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.2)
+  M4 tramo de precio                 0.05-0.2 → Sí                                                  |  -22.9% n  355 z-1.79 |  -32.8% n  488 z-4.28
+  M4 tramo de precio                 0.05-0.2 → No                                                  |   -3.0% n  262 z-1.71 |   -1.5% n  412 z-1.12
+  M4 tramo de precio                 0.2-0.5 → Sí                                                   |  -12.5% n  147 z-1.93 |  -10.0% n  301 z-1.47
+  M4 tramo de precio                 0.2-0.5 → No                                                   |   -7.9% n  147 z-1.67 |   -6.3% n  301 z-1.94
+  M4 tramo de precio                 0.5-0.95 → Sí                                                  |   -1.9% n   62 z-0.19 |   -4.1% n  149 z-0.56
+  M4 tramo de precio                 0.5-0.95 → No                                                  |  -15.5% n   62 z-0.99 |  -16.1% n  149 z-1.18
+  M1 circuito                        buena ≤−2 → Sí                                                 |  -30.1% n   80 z-2.49 |  -28.9% n  175 z-2.75
+  M1 circuito                        mala ≥+2 → No                                                  |  +15.8% n   16 z+1.09 |   +0.8% n  128 z+0.16
+  M1 circuito                        buena ≤−4 → Sí                                                 |  -30.9% n   24 z-0.78 |  -10.7% n   33 z-0.37
+  M1 circuito                        mala ≥+4 → No                                                  |  +32.4% n    4 z+1.91 |   -6.4% n   42 z-0.67
+  M3 piloto                          ≥0.03                                                          |  -19.4% n   40 z-0.65 |  -26.5% n  135 z-3.95
+  M3 piloto · CONTRA                 ≥0.03                                                          |  -37.5% n   42 z-3.65 |   +3.8% n  136 z+0.21
+  M3 piloto                          ≥0.06                                                          | -100.0% n    5 z+0.00 |  -19.4% n   19 z-0.68
+  M3 piloto · CONTRA                 ≥0.06                                                          |  +19.6% n    5 z+4.09 |   -8.0% n   19 z-0.38
+  M2 pelotón                         ≥0,40 → No                                                     | — |  -16.2% n   23 z-1.32
+  M2 pelotón                         <0,40 → Sí                                                     | — |  -10.2% n  147 z-0.90
+
+### F1 · cortes ('2025-12-07', '2026-08-23') · variantes 14 · evaluables 1 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0)
+  M4 tramo de precio                 0.05-0.2 → Sí                                                  |  -18.3% n   71 z-0.55 |  -12.8% n   99 z-0.41
+  M4 tramo de precio                 0.05-0.2 → No                                                  |   -4.7% n   51 z-0.83 |   -6.3% n   79 z-1.31
+  M4 tramo de precio                 0.2-0.5 → Sí                                                   |  -36.0% n   47 z-2.14 |  +14.5% n   63 z+1.15
+  M4 tramo de precio                 0.2-0.5 → No                                                   |  +12.3% n   47 z+1.58 |  -18.8% n   63 z-3.38
+  M4 tramo de precio                 0.5-0.95 → Sí                                                  |   +2.5% n   53 z+0.36 |   -9.5% n  132 z-2.47
+  M4 tramo de precio                 0.5-0.95 → No                                                  |  -21.0% n   53 z-1.20 |   +1.9% n  133 z+0.10
+  M1 circuito                        buena ≤−2 → Sí                                                 |  -27.6% n   12 z-0.68 |  -77.6% n   11 z-3.29
+  M1 circuito                        mala ≥+2 → No                                                  |  -54.6% n    3 z-0.90 |  +57.6% n    3 z+1.78
+  M1 circuito                        buena ≤−4 → Sí                                                 | — | —
+  M1 circuito                        mala ≥+4 → No                                                  | — | —
+  M3 piloto                          ≥0.03                                                          |  -38.7% n   25 z-4.12 |  -37.4% n   53 z-4.41
+  M3 piloto · CONTRA                 ≥0.03                                                          |  -37.3% n   30 z-3.33 |  +24.5% n   47 z+0.90
+  M3 piloto                          ≥0.06                                                          |   +nan% n    1 z+0.00 |  -83.9% n    7 z-4.60
+  M3 piloto · CONTRA                 ≥0.06                                                          |   +nan% n    1 z+0.00 |  +52.0% n    7 z+1.24
+
+### MOTOGP · cortes ('2026-08-09', '2026-10-12') · variantes 6 · evaluables 0 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0)
+  M4 tramo de precio                 0.05-0.2 → Sí                                                  |   +4.7% n   17 z+0.11 | -100.0% n    6 z+0.00
+  M4 tramo de precio                 0.05-0.2 → No                                                  |  -19.9% n   11 z-1.88 |  +10.3% n    3 z+0.00
+  M4 tramo de precio                 0.2-0.5 → Sí                                                   |  -25.9% n    7 z-0.58 | -100.0% n    3 z+0.00
+  M4 tramo de precio                 0.2-0.5 → No                                                   |   -2.1% n    7 z-0.10 |  +44.0% n    3 z+10.69
+  M4 tramo de precio                 0.5-0.95 → Sí                                                  |  -35.3% n    2 z-0.55 |   +nan% n    1 z+0.00
+  M4 tramo de precio                 0.5-0.95 → No                                                  |   -3.4% n    2 z-0.03 |   +nan% n    1 z+0.00
+
+### INDYCAR · cortes ('2026-06-08', '2026-08-16') · variantes 6 · evaluables 0 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0)
+  M4 tramo de precio                 0.05-0.2 → Sí                                                  |  -77.8% n   54 z-5.47 |  -64.0% n   30 z-1.74
+  M4 tramo de precio                 0.05-0.2 → No                                                  |   +2.7% n   40 z+0.84 |   +2.7% n   25 z+0.26
+  M4 tramo de precio                 0.2-0.5 → Sí                                                   |  +25.4% n   23 z+0.80 |  -42.5% n   11 z-0.97
+  M4 tramo de precio                 0.2-0.5 → No                                                   |  -20.5% n   23 z-1.49 |  +13.8% n   11 z+0.78
+  M4 tramo de precio                 0.5-0.95 → Sí                                                  |  -15.3% n   12 z-1.21 |   -2.5% n   15 z-0.07
+  M4 tramo de precio                 0.5-0.95 → No                                                  |  +14.9% n   12 z+0.55 |   -6.7% n   15 z-0.09
+
+### CYCLINGSTAGE · cortes ('2026-07-25', '2026-09-01') · variantes 6 · evaluables 0 · pasan ENTRENO+ELEGIR 0 (azar ≈ 0.0)
+  M4 tramo de precio                 0.05-0.2 → Sí                                                  |  -79.6% n   33 z-3.94 | -100.0% n   12 z+0.00
+  M4 tramo de precio                 0.05-0.2 → No                                                  |   +3.2% n   17 z+0.55 |   +9.3% n    5 z+10.03
+  M4 tramo de precio                 0.2-0.5 → Sí                                                   |  -13.9% n    9 z-0.35 |  +33.0% n    5 z+0.86
+  M4 tramo de precio                 0.2-0.5 → No                                                   |  -11.8% n    9 z-0.63 |  -41.5% n    5 z-1.37
+  M4 tramo de precio                 0.5-0.95 → Sí                                                  |  +20.8% n    4 z+0.51 |  -28.7% n    4 z-0.68
+  M4 tramo de precio                 0.5-0.95 → No                                                  |  -48.7% n    4 z-0.95 |   +3.9% n    4 z+0.07
