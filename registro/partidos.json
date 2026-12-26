@@ -3340,7 +3340,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
@@ -3358,10 +3359,15 @@
 9.5,
 19.5,
 0.0
+],
+"m45":[
+9.9,
+18.1,
+0.0
 ]
 },
-"wind":9.5,
-"gust":19.5,
+"wind":9.9,
+"gust":18.1,
 "lluvia":0.0
 },
 "NCAAF:401874418":{
@@ -3603,5 +3609,173 @@
 "vientos":{
 "h24":null
 }
+},
+"NFL:401873146":{
+"id":"NFL:401873146",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"ATL",
+"away":"TB",
+"hn":[
+"Atlanta",
+"Atlanta Falcons",
+"Falcons",
+"Falcons"
+],
+"an":[
+"Tampa Bay",
+"Tampa Bay Buccaneers",
+"Buccaneers",
+"Buccaneers"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Atlanta",
+"estado":"GA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873150":{
+"id":"NFL:401873150",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"MIA",
+"away":"LAC",
+"hn":[
+"Miami",
+"Miami Dolphins",
+"Dolphins",
+"Dolphins"
+],
+"an":[
+"Los Angeles",
+"Los Angeles Chargers",
+"Chargers",
+"Chargers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Miami Gardens",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873148":{
+"id":"NFL:401873148",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"NO",
+"away":"ARI",
+"hn":[
+"New Orleans",
+"New Orleans Saints",
+"Saints",
+"Saints"
+],
+"an":[
+"Arizona",
+"Arizona Cardinals",
+"Cardinals",
+"Cardinals"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"New Orleans",
+"estado":"LA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NFL:401873151":{
+"id":"NFL:401873151",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"NYJ",
+"away":"NE",
+"hn":[
+"New York",
+"New York Jets",
+"Jets",
+"Jets"
+],
+"an":[
+"New England",
+"New England Patriots",
+"Patriots",
+"Patriots"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"East Rutherford",
+"estado":"NJ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873144":{
+"id":"NFL:401873144",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"PIT",
+"away":"CAR",
+"hn":[
+"Pittsburgh",
+"Pittsburgh Steelers",
+"Steelers",
+"Steelers"
+],
+"an":[
+"Carolina",
+"Carolina Panthers",
+"Panthers",
+"Panthers"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Pittsburgh",
+"estado":"PA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
+},
+"NFL:401873149":{
+"id":"NFL:401873149",
+"liga":"NFL",
+"ko":1798394400.0,
+"home":"BAL",
+"away":"CLE",
+"hn":[
+"Baltimore",
+"Baltimore Ravens",
+"Ravens",
+"Ravens"
+],
+"an":[
+"Cleveland",
+"Cleveland Browns",
+"Browns",
+"Browns"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Baltimore",
+"estado":"MD",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
