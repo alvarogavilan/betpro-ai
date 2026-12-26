@@ -38,3 +38,11 @@ En primavera el viento hacia dentro ≥ 10 → Menos da +32 % (n 58) en ENTRENO,
 
 ## Anexo 4 (escrito antes de bajar lo que falta): confirmación con partidos nuevos
 «Previsto, los dos lados ≥ 6 mph» pasa ENTRENO (+21,1 %, z 2,64) y ELEGIR (+33,5 %, z 2,91), y en ciego da +6,8 % (n 85, z 0,67): **no aprueba**. Pero la descarga del tiempo se cortó por el tope y faltan parques-temporada enteros. Se baja el resto y la MISMA regla (≥ 6 mph de componente: hacia fuera → Más, hacia dentro → Menos) se mide una sola vez en los partidos que no tenían viento. Confirma con ROI > 0 y z > 1,65; aprobar exige además que el ciego 2024-25 completo dé n ≥ 100 y z ≥ 2,4. Después, solo robustez: umbrales 4, 5, 7, 8, 10; sin los 3 mejores parques; media carrera peor; 1.000 repartos al azar del viento dentro de cada parque.
+
+## Veredicto (26/12/2026): no aprueba nada; una pista muy fuerte
+- 363 variantes (MLB 166, NHL 122, pretemporadas 48, tiempo 17, viento 8, Japón 2) más dos confirmaciones únicas.
+- NHL local fresco contra visitante cansado: la confirmación sale −0,4 % (n 295). Cerrado.
+- Primavera, viento a los dos lados: la confirmación con partidos nuevos sale +1,8 % (n 113, z 0,20). No confirma: el lado «hacia fuera → Más» no vale nada (+2,7 %).
+- **Primavera, viento hacia dentro ≥ 6 mph → Menos**: ENTRENO +39,9 % (n 70, z 4,03), ELEGIR +31,0 % (n 34, z 2,07), CIEGO 2024-25 +25,2 % (n 38, z 1,69); partidos nuevos +34,2 % (n 40, z 2,51). No aprueba: el ciego se queda en 38 partidos y z 1,69, y separar los dos lados se decidió como lectura después de fallar la conjunta (aunque era una de las 8 variantes escritas y pasó sola).
+- **Regla congelada para febrero-marzo de 2027:** partido de entrenamiento de la MLB en un parque de `orientaciones_primavera.json`; componente = velocidad prevista (Open-Meteo, 10 m, mph, hora más cercana al inicio) × cos(dirección + 180° − grados_hacia_centro); si ≤ −6 → Menos en «Total de carreras», línea principal, cuota ≥ 1,80. Nulo si no se juegan 9 entradas de visitante. Examen único al acabar la primavera; nada de tocar el umbral.
+- Corea: la descarga de Kalshi sigue en marcha; se abre con `python3 asia.py <dir> <KBO> <NPB>` y no cambia la regla. Japón solo: +3,0 % (n 32).
