@@ -113,7 +113,10 @@ def tiempo(y, fe, fs, fl, out):
         if r['market_type'] == 'total':
             try: L.add(str(int(float(r['game_id']))))
             except ValueError: pass
-    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core'))) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
+    FB = set()
+    for r in csv.DictReader(gzip.open(fl, 'rt')):
+        if r['season'][:4] == '2021' and r['home_team_id']: FB.add(str(int(float(r['home_team_id']))))   # hasta 2021 solo hay líneas de FBS
+    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core') and (g['eq'].get('home') or {}).get('id') in FB)) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
     G = {}; W = {}
     for g in P: v = V[g['sede']['id']]; G.setdefault((round(v['lat'], 2), round(v['lon'], 2)), []).append(g)
     print(y, 'partidos', len(P), 'puntos', len(G), flush=True)

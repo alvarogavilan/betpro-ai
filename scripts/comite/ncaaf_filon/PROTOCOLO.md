@@ -40,3 +40,9 @@ Ya probado antes y NO se repite: viento, lluvia, frío y calor solos; academias 
 
 ## Cambio en el tiempo (26/12, sin haber visto más que las ráfagas de 2015)
 La NASA se quedaba colgada. El tiempo sale solo de Open-Meteo (reanálisis hasta 2021, previsión guardada desde 2022, que es como se apostaría), una petición por partido y sin pasar su límite diario. Para las reglas 1, 2, 3 y 17: ENTRENO 2012-2015, ELEGIR 2016-2019, CIEGO 2022-2025 (2020-21 y 2026 solo si algo llega al ciego). Los umbrales no cambian.
+
+## Resultado hasta aquí (26/12) y lo que falta, escrito antes de mirarlo
+- Bloque A: 116 variantes, pasan 2 (la misma idea: local de conferencia con costumbre de cubrir contra otras conferencias) y **fallan a ciegas** (−3,5 % y +0,4 %).
+- Bloque B: 134 variantes, pasa 1: **ráfagas ≥ 30 mph → Menos** (+7,2 % n 172, +9,8 % n 193); en 2022-25, con previsión, +6,3 % pero n 53 (z 0,49). Muestra insuficiente.
+- Se completa el ciego como estaba escrito: 2020 y 2021 (reanálisis) y 2026 (previsión). Confirmación aparte, un solo intento: 2010 y 2011, sin mirar hasta ahora. Regla fija: ráfaga a la hora del saque ≥ 30 mph, aire libre, dos equipos FBS, Menos. El listón no cambia (z ≥ 2,4 y n ≥ 100 en ciego).
+- Robustez que se mirará: 25-28-32-35, un punto peor de línea, precio real de DraftKings/ESPN BET, y frente al azar.
