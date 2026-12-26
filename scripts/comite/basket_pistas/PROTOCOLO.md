@@ -55,3 +55,6 @@ El suelo sobre hielo NO resta puntos (NBA +0,77 sobre la línea con hockey la v�
 **K. Ligas del mundo en Kalshi** (totales de unas 20 ligas, desde septiembre de 2026; precio real de compra previo, comisión incluida). Línea principal = mercado con precio más cercano a 0,50 entre 6 h y 10 min antes. Fases por fecha 40/30/30.
 - Memoria de (puntos − línea) de los dos equipos (media encogida K 3, sumada): 20 % más bajo → Menos, más alto → Más. Solo local en casa: igual. Pista: igual.
 - Todo Menos / todo Más; nivel de la liga: media de (puntos − línea) de los 10 últimos días de la liga, 20 % extremo, seguir. Total 10 variantes. Un «pasa» con una sola media temporada es pista para papel, no dinero.
+**M. Memoria del hándicap y del mes** (NBA y WNBA; escrito antes de calcular): (margen + hándicap) de días anteriores por local en su pista, visitante fuera y equipo en ese mes del año → 10 % alto a favor, 10 % bajo en contra; total: equipos en ese mes (suma de los dos) → Menos/Más. Vida media 730 días, K 20. 8 variantes por liga.
+
+## Resultado M y N (26/12/2026): no. Hándicap y mes: 16 variantes, 0 al ciego. Nieve y frío: 40 variantes, 0 al ciego (NBA con ≥ 10 cm, local al hándicap +5,6 % y +15,8 %, z 0,77 y 1,36: no pasa). En el universitario nieva y se anota MÁS que la línea en entreno y MENOS en elegir: ruido

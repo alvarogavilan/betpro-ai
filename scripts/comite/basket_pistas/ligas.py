@@ -38,3 +38,6 @@ L = L[L.to.between(130, 230) & (L.pts > 90)].reset_index(drop=True); cu = L.t.qu
 cola('NBL local', L, memo(L.h.astype(str), L.dia, L.z), siempre=True, nmin=20); cola('NBL visitante', L, memo(L.a.astype(str), L.dia, L.z), siempre=True, nmin=20); cola('NBL pista', L, memo(L.nom.where(L.nom != ''), L.dia, L.z), siempre=True, nmin=20)
 O = apuestas(D[D.liga.str.contains('olymp') & D.to.notna()].reset_index(drop=True)); print('\n== JJ. OO. (36, solo se mira)', tx(inf(O.uM)))
 fin()
+X['ax'] = X.ph - X.pa + X.sp; fav = X.mh < X.ma; X['uhd'] = np.where(X.sp.isna(), np.nan, np.where(np.where(fav, -X.ax, X.ax) > 0, np.where(fav, X.qa, X.qh) - 1, np.where(X.ax == 0, 0, -1)))
+print('\nNBL, solo para entender la causa (no cuenta para aprobar): no favorito al hándicap', tx(inf(X.uhd)), '| no favorito en casa', tx(inf(X.ud[~fav])), '| fuera', tx(inf(X.ud[fav])), '| cuota < 2,75', tx(inf(X.ud[q < 2.75])), '| ≥ 2,75', tx(inf(X.ud[q >= 2.75])))
+v = np.sort(X.ud.values)[::-1]; print('sin las 3 mejores', round(100 * v[3:].mean(), 1), '%', '| cuota 3 % peor', round(100 * (np.where(X.ud > 0, (X.ud + 1) * .97 - 1, -1)).mean(), 1), '%')
