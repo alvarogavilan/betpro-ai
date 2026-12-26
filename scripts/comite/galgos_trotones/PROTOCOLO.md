@@ -52,3 +52,8 @@ pero NO puede aprobar. La sustituye **M2**, que sí se puede ejecutar:
 - Orden (ii): coger el mejor precio a favor / en contra que había a la hora programada (no se sabe cuánto dinero había).
 - Umbrales iguales que M. Pasa si en ELEGIR, con comisión por estado, ROI > 0, z > 1,65, n ≥ 300; la orden (i) tiene que cumplirlo CON el impacto de 20 €.
 - Contraste obligado en trotones: tiene que ganar también fuera de la regla ya conocida (en contra de cuota ≥ 20 que acorta ≥ 20 %).
+
+## Candidatas congeladas antes del CIEGO
+Probadas: 868 + 768 + 32 (M, sin derecho a aprobar) + 32 (M2) = 1.700 variantes. Pasan al CIEGO 11:
+t3 trotones número×pista×viento K20 todo ≤−0,2 colocado en contra · g9 galgos pista×banda K60 todo ≤−0,1 colocado en contra · g1 galgos cajón×pista×dist K20 todo ≤−0,2 ganador en contra ·
+p5 galgos debutante×pista×banda K20 todo ≤−0,1 colocado en contra · M2 al libro de la hora programada: trotones a favor >0,10; trotones en contra >0, >0,01, >0,02, >0,04; galgos a favor >0 y >0,03.
