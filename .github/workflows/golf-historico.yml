@@ -6,11 +6,21 @@ jobs:
   datos:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, max-parallel: 2, matrix: { b: ['pga:2018-2022', 'pga:2013-2017', 'eur:2019-2023', 'eur:2014-2018'] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { b: ['pga:2020-2022', 'pga:2017-2019', 'pga:2013-2016', 'eur:2020-2023', 'eur:2015-2019'] } }
     env: { GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: '1' }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/comite/golf_olas }
-      - run: python3 -I -c "import sys; sys.path.insert(0, 'scripts/comite/golf_olas'); import historico; historico.main('d', '${{ matrix.b }}')"
+      - name: Descarga (salta los torneos que ESPN da sin identificador)
+        run: |
+          python3 -I - <<'P'
+          import sys; sys.path.insert(0, 'scripts/comite/golf_olas'); import historico as h
+          pide = h.http
+          def http(u, n=4):
+              d = pide(u, n)
+              if d and 'scoreboard' in u: d['events'] = [e for e in d.get('events') or [] if e.get('id')]
+              return d
+          h.http = http; h.main('d', '${{ matrix.b }}')
+          P
       - if: always()
         run: F="golfhist__$(echo '${{ matrix.b }}' | tr ':-' '__').tar"; tar -cf "$F" -C d hist && ls -la "$F" && gh release upload biblioteca-datos "$F" -R "${{ github.repository }}" --clobber
