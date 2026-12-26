@@ -12367,5 +12367,14 @@
   "lon": 24.4319,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Nottingham Panthers|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
  }
 }

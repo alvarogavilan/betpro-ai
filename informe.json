@@ -1,5 +1,5 @@
 {
- "t": "2026-12-26T19:02:38Z",
+ "t": "2026-12-26T19:27:34Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -44,13 +44,13 @@
    "football_match": 149,
    "rugby_union_match": 6,
    "ice_hockey_match": 42,
-   "horse_racing_race": 322,
+   "horse_racing_race": 323,
    "tennis_match": 2,
    "greyhound_racing_race": 217
   },
   "2026-12-27": {
    "american_football_match": 10,
-   "ice_hockey_match": 46,
+   "ice_hockey_match": 47,
    "rugby_union_match": 19,
    "football_match": 39,
    "tennis_match": 3,
@@ -81,7 +81,7 @@
   "2026-12-23": 444,
   "2026-12-24": 310,
   "2026-12-25": 44,
-  "2026-12-26": 572,
+  "2026-12-26": 573,
   "2026-12-27": 137,
   "2026-12-28": 42,
   "2026-12-29": 48
@@ -91,13 +91,13 @@
   "2026-12-23": 620,
   "2026-12-24": 409,
   "2026-12-25": 82,
-  "2026-12-26": 699,
-  "2026-12-27": 260,
+  "2026-12-26": 700,
+  "2026-12-27": 261,
   "2026-12-28": 49,
   "2026-12-29": 58,
   "2026-12-30": 3
  },
- "eventos_con_resultado": 1975,
+ "eventos_con_resultado": 1985,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -3977,17 +3977,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 128,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 16
    },
    "anticipada": {
-    "n": 103,
-    "roi": -11.0,
-    "z": -1.19,
-    "acierto": 48.5,
-    "ganancia_u": -11.38,
+    "n": 104,
+    "roi": -11.9,
+    "z": -1.29,
+    "acierto": 48.1,
+    "ganancia_u": -12.38,
     "clv": null,
     "n_clv": 0
    },
@@ -3997,28 +3997,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511652",
-     "nombre": "Shrewsbury vs Swindon",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.62,
-     "res": "g",
-     "g": 1.588,
-     "tiempo": {
-      "viento_actual_kmh": 24.1,
-      "racha_actual_kmh": 44.3,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.0,
-      "hora_obs": "2026-12-26T15:30",
-      "min": 30,
-      "viento_pre_kmh": 21.3,
-      "lluvia_pre_mm": 0.3,
-      "d_viento_kmh": 2.8
-     }
-    },
     {
      "ev": "45511656",
      "nombre": "Exeter vs Newport County",
@@ -4326,6 +4304,28 @@
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -2.0
      }
+    },
+    {
+     "ev": "45511685",
+     "nombre": "Avellino vs Juve Stabia",
+     "min": 24,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 1.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 18.7,
+      "racha_actual_kmh": 41.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 7.9,
+      "hora_obs": "2026-12-26T16:30",
+      "min": 24,
+      "viento_pre_kmh": 18.3,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.4
+     }
     }
    ]
   },
@@ -4354,11 +4354,11 @@
     "n_clv": 59
    },
    "cierre": {
-    "n": 94,
-    "roi": -10.8,
-    "z": -0.8,
-    "acierto": 35.1,
-    "ganancia_u": -10.14
+    "n": 95,
+    "roi": -11.7,
+    "z": -0.87,
+    "acierto": 34.7,
+    "ganancia_u": -11.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4719,11 +4719,11 @@
     "n_clv": 62
    },
    "cierre": {
-    "n": 94,
-    "roi": 4.1,
-    "z": 0.2,
-    "acierto": 24.5,
-    "ganancia_u": 3.83
+    "n": 95,
+    "roi": 3.0,
+    "z": 0.15,
+    "acierto": 24.2,
+    "ganancia_u": 2.83
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5815,8 +5815,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 189,
-   "pendientes": 52,
+   "senales": 190,
+   "pendientes": 53,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 40,
@@ -6183,95 +6183,29 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 121,
-   "pendientes": 6,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 91
    },
    "anticipada": {
-    "n": 24,
-    "roi": -45.1,
-    "z": -2.31,
-    "acierto": 20.8,
-    "ganancia_u": -10.82,
-    "clv": -6.2,
-    "n_clv": 18
+    "n": 27,
+    "roi": -39.2,
+    "z": -2.14,
+    "acierto": 25.9,
+    "ganancia_u": -10.58,
+    "clv": -5.25,
+    "n_clv": 20
    },
    "cierre": {
-    "n": 72,
-    "roi": -25.2,
-    "z": -1.94,
-    "acierto": 31.9,
-    "ganancia_u": -18.18
+    "n": 77,
+    "roi": -21.6,
+    "z": -1.69,
+    "acierto": 33.8,
+    "ganancia_u": -16.66
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515593",
-     "nombre": "07:27",
-     "inicio": "2026-12-23T07:27:00Z",
-     "sel": "Sugars",
-     "mercado": "win None",
-     "cuota": 1.53,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 25.8,
-      "viento_mph": 16.1,
-      "racha_kmh": 64.1,
-      "lluvia_mm": 1.1,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 84,
-      "lluvia_previa_24h": 30.0,
-      "lluvia_previa_72h": 30.0,
-      "lluvia_pendiente_mm": 7.9
-     }
-    },
-    {
-     "ev": "45516290",
-     "nombre": "07:47",
-     "inicio": "2026-12-23T07:47:00Z",
-     "sel": "Land The Plane",
-     "mercado": "win None",
-     "cuota": 1.44,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 25.8,
-      "viento_mph": 16.1,
-      "racha_kmh": 64.1,
-      "lluvia_mm": 1.1,
-      "nieve_cm": 0.0,
-      "temp_c": 10.3,
-      "humedad": 84,
-      "lluvia_previa_24h": 30.0,
-      "lluvia_previa_72h": 30.0,
-      "lluvia_pendiente_mm": 7.9
-     }
-    },
-    {
-     "ev": "45517525",
-     "nombre": "16:53",
-     "inicio": "2026-12-24T16:53:00Z",
-     "sel": "Pearces Turbo",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 32.2,
-      "viento_mph": 20.0,
-      "racha_kmh": 66.6,
-      "lluvia_mm": 8.0,
-      "nieve_cm": 0.0,
-      "temp_c": 15.6,
-      "humedad": 90,
-      "lluvia_previa_24h": 20.4,
-      "lluvia_previa_72h": 30.5,
-      "lluvia_pendiente_mm": 1.3
-     }
-    },
     {
      "ev": "45519748",
      "nombre": "07:42",
@@ -6534,6 +6468,72 @@
       "lluvia_previa_24h": 3.6,
       "lluvia_previa_72h": 3.6,
       "lluvia_pendiente_mm": 3.6
+     }
+    },
+    {
+     "ev": "45520641",
+     "nombre": "16:03",
+     "inicio": "2026-12-26T16:03:00Z",
+     "sel": "The Other Winx",
+     "mercado": "win None",
+     "cuota": 1.59,
+     "res": "g",
+     "g": 0.578,
+     "tiempo": {
+      "viento_kmh": 17.0,
+      "viento_mph": 10.6,
+      "racha_kmh": 37.4,
+      "lluvia_mm": 1.8,
+      "nieve_cm": 0.0,
+      "temp_c": 6.1,
+      "humedad": 82,
+      "lluvia_previa_24h": 5.1,
+      "lluvia_previa_72h": 5.1,
+      "lluvia_pendiente_mm": 5.1
+     }
+    },
+    {
+     "ev": "45517590",
+     "nombre": "16:16",
+     "inicio": "2026-12-26T16:16:00Z",
+     "sel": "Savana Perama",
+     "mercado": "win None",
+     "cuota": 2.72,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 19.7,
+      "viento_mph": 12.2,
+      "racha_kmh": 43.6,
+      "lluvia_mm": 1.2,
+      "nieve_cm": 0.0,
+      "temp_c": 6.5,
+      "humedad": 86,
+      "lluvia_previa_24h": 2.1,
+      "lluvia_previa_72h": 2.1,
+      "lluvia_pendiente_mm": 2.1
+     }
+    },
+    {
+     "ev": "45521219",
+     "nombre": "16:22",
+     "inicio": "2026-12-26T16:22:00Z",
+     "sel": "Droopys Bluberry",
+     "mercado": "win None",
+     "cuota": 1.67,
+     "res": "g",
+     "g": 0.657,
+     "tiempo": {
+      "viento_kmh": 17.3,
+      "viento_mph": 10.7,
+      "racha_kmh": 38.5,
+      "lluvia_mm": 1.4,
+      "nieve_cm": 0.0,
+      "temp_c": 6.4,
+      "humedad": 83,
+      "lluvia_previa_24h": 5.0,
+      "lluvia_previa_72h": 5.0,
+      "lluvia_pendiente_mm": 4.5
      }
     }
    ]
