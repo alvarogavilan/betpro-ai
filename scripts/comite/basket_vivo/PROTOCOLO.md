@@ -40,3 +40,11 @@ Kalshi universitario masculino, total del partido, nov-2025 a dic-2026, compra y
 - **R2:** modelo mejorado elegido solo con SBR (validación por temporadas).
 - **Confirma** si ROI > 0 con z ≥ 1,96 en R1 o R2, con las dos temporadas en positivo y n ≥ 100. **Aprueba** si además la regla juntada (Más y Menos) tiene z ≥ 2,4 en el ciego de SBR.
 - Después, solo informativo: a 0, 2 y 5 minutos; +2 y +4 puntos de margen; mujeres con la misma fórmula.
+**Congelado (26/12, antes de tener precios de Kalshi).** Validación por temporadas en SBR (33.887 partidos): R1 +8,9 % en el 10 %+10 % (z 7,8; las 12 temporadas ganan). El marcador solo no gana (−0,8 %): la línea del descanso es casi una fórmula (7,8 + 0,136 × puntos 1.ª + 0,415 × total previo; se aparta 0,9 puntos) y no mira el ritmo ni la puntería.
+- **R1** = regresión con F1 (comun2h.py); **R2** = «B equipos» (F1 + tendencias de los dos equipos), la mejor al 10 % en SBR. Cortes: percentiles 10 y 90 de la validación en SBR.
+- Las dos se ajustan con todo SBR 2009-21 y no se tocan. Si las dos coinciden en casi todo, manda R1.
+## Estudio 3: otros momentos del universitario con precio real de Kalshi (escrito antes de mirar)
+Fases: ENTRENO nov-2025 a ene-2026, ELEGIR feb a abr-2026, CIEGO nov y dic-2026. Mismo precio real (60-120 s después, ask + comisión, horquilla ≤ 5 céntimos, línea más cercana a 0,50).
+ V1 modelo (mismas variables + línea viva) en los minutos 8, 12, 16, 24, 28 y 32, ajustado en ENTRENO (validación cruzada por meses): 10 % de cada lado. V2 el mismo R1 aplicado al total de la 1.ª parte en el minuto 8 y 10.
+ V3 a 4, 3, 2 y 1 min del final con 4-10 de diferencia → Más (faltas). V4 a 2 y 1 min con 0-3 → Más (prórroga). V5 a 8 y 4 min con ≥ 18 → Menos. V6 algún equipo con ≥ 7 faltas en el minuto 10 de cada parte → Más; los dos con ≤ 2 → Menos.
+ V7 hándicap al descanso: favorito ≥ 8 que no gana por los triples del rival → favorito. V8 modelo de hándicap al descanso (H6 de SBR).

@@ -14,7 +14,7 @@ for y in sys.argv[4:]:
     d = pd.read_parquet(f, columns=C).drop_duplicates(['game_id', 'id']); d = d[d.period_number.between(1, nper)]
     ck = d.clock_display_value.astype(str).str.extract(r'^(?:(\d+):)?(\d+)'); s = ck[0].astype(float).fillna(0) * 60 + ck[1].astype(float)
     el = (d.period_number - 1) * lper * 60 + lper * 60 - s; d = d[el.between(0, T * 60)]; el = el[d.index]
-    d['k'] = np.ceil(el / 60).clip(1, T).astype(int); d['lado'] = np.where(d.team_id == d.home_team_id, 0, np.where(d.team_id == d.away_team_id, 1, -1))
+    d['k'] = np.minimum(np.maximum(np.ceil(el / 60), (d.period_number - 1) * lper + 1), d.period_number * lper).astype(int); d['lado'] = np.where(d.team_id == d.home_team_id, 0, np.where(d.team_id == d.away_team_id, 1, -1))
     ty = d.type_text.fillna(''); tx = d.text.fillna('').str.lower(); b = lambda c: d[c].fillna(False).astype(bool)
     ft = ty.str.contains('free throw|freethrow', case=False) | b('is_free_throw'); met = b('scoring_play')
     fg = b('shooting_play') & ~ft; tr = fg & (tx.str.contains('three point|3-pt|3pt|26-foot three|three-pointer|3-point') | (d.score_value == 3) | (tx.str.extract(r'(\d+)-foot')[0].astype(float).fillna(0) >= (24 if L == 'n' else 99)))
