@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 09:45 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 12:26 UTC.
 
 ## Balance
 
@@ -17,6 +17,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 | directo | Prachuap FC – Ayutthaya United FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,23 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
+| 2026-12-26 | directo_lab | Buriram United – Bangkok United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Bali United – Persebaya Surabaya | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-26 | directo | Western Sydney Wanderers FC – Newcastle Jets | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,17 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-25 | cubierto | Newcastle – Man City | Newcastle: a favor en Bet365 (≥ 3,90) y en contra en Betfair (≤ 4,10) | 3,90 | 100 € | ⏳  |  |
 | 2026-12-25 | cubierto | Man United – Nott'm Forest | Nott'm Forest: a favor en Bet365 (≥ 3,60) y en contra en Betfair (≤ 3,75) | 3,60 | 100 € | ⏳  |  |

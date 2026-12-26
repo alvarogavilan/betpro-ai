@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.23,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.thailand-thai-league",
   "evento": "ls1847127",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.88,
   "cuotaMenosNeta": 1.86
  },
- "papel": true
+ "papel": true,
+ "marcador": "2-1 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 14', 19', 43') · aviso en el min 26",
+ "liquidado": "2026-12-26T12:26:51.549Z"
 }
