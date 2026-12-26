@@ -74,5 +74,5 @@ Modelo hecho de cero con 5 variables (ritmo, puntería, puntos de la 1.ª parte,
 - Precio real de Kalshi 2025-26: **+13,1 %** (n 198, z 2,00) a 1 min; +15,8 / +15,9 / +11,5 % a 3, 5 y 10 min.
 - Las dos señales suman por separado contra la línea: casas 1,19 ± 0,13 (modelo) y 0,59 ± 0,10 (trío); Kalshi 0,65 ± 0,15 y 0,65 ± 0,13.
 - En contra: contra la línea media a 1,83 queda en +10,5 % (z 1,65) y con un punto peor en +3,5 %. Enero de 2026 fue malo (−22 % en 32).
-**Conclusión:** la regla se sostiene con otro código. Aviso construido (`radar-betfair/src/descanso-aviso.mjs`) y en pausa hasta que el usuario dé permiso. Mientras, se graba con la línea en directo de DraftKings.
+**Conclusión:** la regla se sostiene con otro código. Aviso construido (`radar-betfair/src/descanso-aviso.mjs`) y activado el 26/12 con permiso del usuario. Mientras, se graba con la línea en directo de DraftKings.
 Escalera con el 70 % de la ventaja (ciego + Kalshi, 796 partidos): 4 puntos de margen 69 % (≥ 1,49), 2 puntos 63 % (≥ 1,63), línea 55 % (≥ 1,86).

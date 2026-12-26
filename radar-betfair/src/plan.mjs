@@ -55,10 +55,7 @@ export const SALUD = {};
  *  no tenga muestra para pausarlo solo. QUITAR_PAUSA_MANUAL=1 las desactiva todas.
  *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
  *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
-export const PAUSA_MANUAL = {
-  // 26/12/2026: aprobado (scripts/comite/basket_vivo), a la espera del permiso del usuario
-  NCAAB_DESCANSO: 'pausa manual: aprobado el 26/12, falta el permiso del usuario',
-   NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
+export const PAUSA_MANUAL = {  NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
   // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar
   TENIS_ATP: 'pausa manual: el Elo pierde con datos de 2025-26 (−1 a −15 %); solo en papel hasta repetir el examen',
   // 25/12/2026: el usuario no quiere nada en prueba en Telegram; el empate no tiene ventaja demostrada (la encogida es +0,2 %)
