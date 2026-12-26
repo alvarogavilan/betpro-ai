@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.northern-ireland-premiership-ls1806099",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T16:40:01.737Z",
+ "inicio": "2026-12-26T16:40:01.737Z",
+ "partido": "Crusaders – Cliftonville",
+ "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 84)",
+ "cuota": 1.47,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.northern-ireland-premiership",
+  "evento": "ls1806099",
+  "dia": "2026-12-26",
+  "minuto": 84,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
