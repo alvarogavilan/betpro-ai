@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-southern-league-premier-central-ls1839696",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T15:30:56.532Z",
+ "inicio": "2026-12-26T15:30:56.532Z",
+ "partido": "Kettering Town – Banbury United",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-southern-league-premier-central",
+  "evento": "ls1839696",
+  "dia": "2026-12-26",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
