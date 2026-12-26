@@ -9283,7 +9283,7 @@
   "ciudad": null,
   "pais": "QAT",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10489,7 +10489,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10498,7 +10498,7 @@
   "ciudad": null,
   "pais": "ARE",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10507,7 +10507,7 @@
   "ciudad": null,
   "pais": "ARE",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10520,6 +10520,51 @@
   "v": 4,
   "lat": 38.4745,
   "lon": 27.0768,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Khankhedi|AZE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "AZE",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|US Ben Guerdane|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.1528,
+  "lon": 11.2061,
+  "fuente": "wiki-equipo:7 March Stadium",
+  "cubierta": false
+ },
+ "equipo|ES Hammam-Sousse|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.8609,
+  "lon": 10.6031,
+  "fuente": "ciudad-equipo:Hammam Sousse",
+  "cubierta": false
+ },
+ "Delta Center|Salt Lake City, UT|USA": {
+  "nombre": "Delta Center",
+  "ciudad": "Salt Lake City, UT",
+  "pais": "USA",
+  "capacidad": 18300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.7683,
+  "lon": -111.9011,
   "fuente": "smarkets",
   "cubierta": true
  }
