@@ -46,3 +46,11 @@ La NASA se quedaba colgada. El tiempo sale solo de Open-Meteo (reanálisis hasta
 - Bloque B: 134 variantes, pasa 1: **ráfagas ≥ 30 mph → Menos** (+7,2 % n 172, +9,8 % n 193); en 2022-25, con previsión, +6,3 % pero n 53 (z 0,49). Muestra insuficiente.
 - Se completa el ciego como estaba escrito: 2020 y 2021 (reanálisis) y 2026 (previsión). Confirmación aparte, un solo intento: 2010 y 2011, sin mirar hasta ahora. Regla fija: ráfaga a la hora del saque ≥ 30 mph, aire libre, dos equipos FBS, Menos. El listón no cambia (z ≥ 2,4 y n ≥ 100 en ciego).
 - Robustez que se mirará: 25-28-32-35, un punto peor de línea, precio real de DraftKings/ESPN BET, y frente al azar.
+
+## Examen de las ráfagas (26/12, 22:05 UTC): NO aprueba, pero es la pista más seria
+Ráfaga ≥ 30 mph → Menos: ciego 2020-26 +9,8 % (n 107, **z 1,07**, pedía 2,4); confirmación 2010-11 +15,4 % (n 101, z 1,67). Todo 2010-26: n 573, 57,7 %, +10,0 %, z 2,55 (por día 2,18), 15 de 17 temporadas positivas. Con un punto peor de línea +5,8 %; con dos, +0,8 %. El viento sin ráfaga fuerte no gana (≥ 10 mph y ráfaga < 30: −0,6 %, n 1.969).
+
+## Segunda confirmación, un solo intento (escrita antes de bajar los datos)
+Misma regla sin tocar (≥ 30 mph a la hora del saque, aire libre, Menos a la línea mediana, 1,909) en partidos que nadie ha mirado con ráfagas: **FBS 2006-2009** (reanálisis) y **partidos con un equipo FCS 2021-2026** (2021 reanálisis, desde 2022 previsión).
+- Confirma si, todo junto, ROI > 0 y z ≥ 1,65 con n ≥ 100. Se da también cada parte por separado.
+- Pase lo que pase, el listón original (z ≥ 2,4 en ciego) no se ha cumplido: con confirmación queda recomendada para PAPEL con regla congelada; sin ella, se descarta.

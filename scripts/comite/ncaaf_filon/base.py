@@ -13,7 +13,7 @@ def f(x, k=0):
     except (ValueError, IndexError): return np.nan
 R = []
 for fn in sorted(glob.glob(DE + '/*.jsonl.gz')):
-    y = int(os.path.basename(fn)[:4]); tf = f'{DT}/{y}.json.gz'; T = json.load(gzip.open(tf, 'rt')) if os.path.exists(tf) else {}
+    y = int(os.path.basename(fn)[:4]); tf = f'{DT}/{y}.json.gz'; T = json.load(gzip.open(tf, 'rt')) if os.path.exists(tf) else {}; tf = f'{DT}/fcs_{y}.json.gz'; T.update(json.load(gzip.open(tf, 'rt')) if os.path.exists(tf) else {})
     for l in gzip.open(fn, 'rt'):
         x = json.loads(l); h, a = x['eq'].get('home'), x['eq'].get('away')
         if not h or not a or h['pts'] is None or a['pts'] is None: continue

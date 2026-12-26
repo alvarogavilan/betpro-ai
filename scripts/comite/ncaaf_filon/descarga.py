@@ -105,7 +105,7 @@ def sedes(fs, out):
     json.dump(V, open(out, 'w'), ensure_ascii=False)
 
 
-def tiempo(y, fe, fs, fl, out):
+def tiempo(y, fe, fs, fl, out, fcs=False):
     """Tiempo de la hora del saque, Open-Meteo: archivo hasta 2021 y previsión guardada desde 2022"""
     import csv
     V = json.load(open(fs)); L = set()
@@ -116,7 +116,8 @@ def tiempo(y, fe, fs, fl, out):
     FB = set()
     for r in csv.DictReader(gzip.open(fl, 'rt')):
         if r['season'][:4] == '2021' and r['home_team_id']: FB.add(str(int(float(r['home_team_id']))))   # hasta 2021 solo hay líneas de FBS
-    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core') and (g['eq'].get('home') or {}).get('id') in FB)) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
+    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core') and (g['eq'].get('home') or {}).get('id') in FB) or (fcs and g.get('core') and (g['eq'].get('home') or {}).get('id') not in FB)) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
+    if fcs: P = [g for g in P if (g['eq'].get('home') or {}).get('id') not in FB]
     G = {}; W = {}
     for g in P: v = V[g['sede']['id']]; G.setdefault((round(v['lat'], 2), round(v['lon'], 2)), []).append(g)
     print(y, 'partidos', len(P), 'puntos', len(G), flush=True)
@@ -137,4 +138,4 @@ if __name__ == '__main__':
     if m == 'sondeo': sondeo()
     elif m == 'espn': espn(int(sys.argv[2]), sys.argv[3])
     elif m == 'sedes': sedes(sys.argv[3:], sys.argv[2])
-    elif m == 'tiempo': tiempo(int(sys.argv[2]), *sys.argv[3:7])
+    elif m == 'tiempo': tiempo(int(sys.argv[2]), *sys.argv[3:7], fcs='tiempofcs' in sys.argv[6])
