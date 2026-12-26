@@ -1,0 +1,32 @@
+entradas {9: 3298, 7: 275, 10: 112, 8: 100, 11: 59, 12: 37, 13: 7, 14: 5, 15: 3, 16: 2, 6: 2}
+7 n  275 29.8% ROI -44.3% z -8.68 z medio 3.13 línea 13.7 pts 16.8
+8 n  100 38.0% ROI -29.6% z -3.27 z medio 1.98 línea 13.8 pts 15.8
+9 n 3298 59.4% ROI +10.5% z +6.58 z medio -0.64 línea 13.0 pts 12.4
+10 n  112 60.4% ROI +11.4% z +1.33 z medio -0.41 línea 13.0 pts 12.6
+11 n   59 54.2% ROI +1.6% z +0.13 z medio 0.24 línea 12.5 pts 12.7
+q1 -1.1747868240030956
+== todo
+ solo 9+ entradas n 3523 59.2% ROI +10.0% z +6.49 | 7-8 (paliza o partido corto) n  375 32.0% ROI -40.4% z -9.05 | <7 n 2
+ por casa {'ESPN BET': 'n 2433 56.2% ROI +4.6% z +2.47', 'BetfairSportsbook': 'n  721 55.9% ROI +3.0% z +0.87', 'Caesars Sportsbook (Colorado)': 'n  331 58.1% ROI +8.4% z +1.68', 'DraftKings (old)': 'n  267 62.5% ROI +16.4% z +3.00', 'Caesars Sportsbook': 'n   46 61.0% ROI +12.5% z +0.97'}
+ con cuota real 1.0 cuota media 1.862
+ por año {2023: 'n  256 59.4% ROI +10.1% z +1.79', 2024: 'n 1871 56.4% ROI +4.7% z +2.23', 2025: 'n 1773 56.4% ROI +5.0% z +2.26'}
+ z por días 3.38 días 254
+ línea más baja de las casas n 3900 acierta 55.8% | más alta n 3900 acierta 57.4% | apertura n 3644 acierta 55.4% | cierre n 1928 acierta 55.8% | dif cierre-apertura 0.11
+== frío
+ solo 9+ entradas n  278 65.8% ROI +23.0% z +4.30 | 7-8 (paliza o partido corto) n   33 39.4% ROI -26.7% z -1.66 | <7 n 0
+ por casa {'ESPN BET': 'n  180 62.2% ROI +15.8% z +2.34', 'BetfairSportsbook': 'n   49 65.3% ROI +22.4% z +1.73', 'Caesars Sportsbook (Colorado)': 'n   30 56.7% ROI +6.5% z +0.38', 'DraftKings (old)': 'n   31 71.0% ROI +32.9% z +2.12', 'Caesars Sportsbook': 'n 0'}
+ con cuota real 1.0 cuota media 1.867
+ por año {2023: 'n 0', 2024: 'n  145 63.4% ROI +18.8% z +2.49', 2025: 'n  166 62.7% ROI +16.7% z +2.38'}
+ z por días 3.02 días 94
+ línea más baja de las casas n 311 acierta 62.7% | más alta n 311 acierta 64.0% | apertura n 311 acierta 63.0% | cierre n 143 acierta 67.1% | dif cierre-apertura -0.11
+== pista baja
+ solo 9+ entradas n  360 64.5% ROI +19.4% z +4.16 | 7-8 (paliza o partido corto) n   33 39.4% ROI -27.1% z -1.69 | <7 n 1
+ por casa {'ESPN BET': 'n  268 63.4% ROI +17.8% z +3.24', 'BetfairSportsbook': 'n   67 61.2% ROI +11.8% z +1.07', 'Caesars Sportsbook (Colorado)': 'n   25 58.3% ROI +8.6% z +0.47', 'DraftKings (old)': 'n   19 57.9% ROI +7.8% z +0.36', 'Caesars Sportsbook': 'n 4'}
+ con cuota real 1.0 cuota media 1.852
+ por año {2023: 'n   17 68.8% ROI +27.0% z +1.27', 2024: 'n  175 59.2% ROI +9.2% z +1.35', 2025: 'n  202 64.9% ROI +20.3% z +3.24'}
+ z por días 3.66 días 152
+ línea más baja de las casas n 394 acierta 61.6% | más alta n 394 acierta 62.8% | apertura n 377 acierta 61.3% | cierre n 231 acierta 64.5% | dif cierre-apertura 0.08
+mes {'02': 'n  538 59.8% ROI +11.6% z +2.96', '03': 'n 1152 53.5% ROI -0.7% z -0.25', '04': 'n  941 58.0% ROI +7.9% z +2.62', '05': 'n  992 56.5% ROI +4.9% z +1.69', '06': 'n  277 58.8% ROI +9.0% z +1.65'}
+hora UTC {'15 16 17 18': 'n  867 54.1% ROI +0.7% z +0.23', '19 20 21': 'n 1095 54.9% ROI +2.4% z +0.85', '22 23': 'n 1219 57.2% ROI +6.0% z +2.29', '00 01 02 03': 'n  676 60.5% ROI +12.4% z +3.55'}
+línea {'7': 'n   16 25.0% ROI -52.4% z -2.46', '9': 'n  383 50.1% ROI -6.2% z -1.30', '11': 'n 1408 57.2% ROI +6.7% z +2.74', '13': 'n 1695 57.7% ROI +6.9% z +3.12', '15': 'n  366 57.7% ROI +6.6% z +1.40', '17': 'n   27 55.6% ROI +3.9% z +0.21'}
+{'count': 3900.0, 'mean': -0.28, 'std': 5.71, 'min': -14.5, '25%': -4.5, '50%': -0.5, '75%': 3.5, 'max': 25.5}
