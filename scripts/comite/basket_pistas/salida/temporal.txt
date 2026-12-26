@@ -1,0 +1,70 @@
+
+=== NBA: 24842 partidos, con dato 92%, por fase {5: {1: 377, 2: 154, 3: 190}, 10: {1: 171, 2: 62, 3: 80}, 20: {1: 40, 2: 9, 3: 23}} | frío {-10: 1492, -18: 244}
+  nieve ≥5 cm: puntos − línea -0.45 ± 0.75; margen local + hándicap +0.38
+NBA nieve ≥5 cm                                                uM | n   375 52.3%  -0.1% z -0.03 | n   153 54.0%  +3.0% z +0.39
+NBA nieve ≥5 cm                                                uO | n   375 47.7%  -8.8% z -1.80 | n   153 46.0% -11.9% z -1.56
+NBA nieve ≥5 cm                                                uH | n   375 50.4%  -3.7% z -0.76 | n   153 54.1%  +3.2% z +0.42
+NBA nieve ≥5 cm                                                uV | n   375 49.6%  -5.3% z -1.07 | n   153 45.9% -11.9% z -1.57
+  nieve ≥10 cm: puntos − línea +0.77 ± 1.14; margen local + hándicap +1.24
+NBA nieve ≥10 cm                                               uM | n   170 50.3%  -3.9% z -0.54 | n    62 51.7%  -1.4% z -0.12
+NBA nieve ≥10 cm                                               uO | n   170 49.7%  -5.0% z -0.69 | n    62 48.3%  -7.5% z -0.62
+NBA nieve ≥10 cm                                               uH | n   170 55.4%  +5.6% z +0.77 | n    62 61.0% +15.8% z +1.36
+NBA nieve ≥10 cm                                               uV | n   170 44.6% -14.6% z -2.01 | n    62 39.0% -24.3% z -2.09
+  nieve ≥20 cm: puntos − línea -1.02 ± 2.42; margen local + hándicap +0.47
+NBA nieve ≥20 cm                                               uM | n    40 52.5%  +0.2% z +0.01 | n     9  0.0%  +0.0% z +0.00
+NBA nieve ≥20 cm                                               uO | n    40 47.5%  -9.3% z -0.61 | n     9  0.0%  +0.0% z +0.00
+NBA nieve ≥20 cm                                               uH | n    40 60.0% +14.5% z +0.97 | n     9  0.0%  +0.0% z +0.00
+NBA nieve ≥20 cm                                               uV | n    40 40.0% -23.6% z -1.58 | n     9  0.0%  +0.0% z +0.00
+  mínima ≤-10 °C: puntos − línea -0.62 ± 0.51; margen local + hándicap +0.07
+NBA mínima ≤-10 °C                                             uM | n   806 52.1%  -0.6% z -0.17 | n   276 51.5%  -1.8% z -0.31
+NBA mínima ≤-10 °C                                             uO | n   806 47.9%  -8.4% z -2.51 | n   276 48.5%  -7.3% z -1.27
+NBA mínima ≤-10 °C                                             uH | n   806 49.2%  -6.0% z -1.80 | n   275 51.5%  -1.6% z -0.29
+NBA mínima ≤-10 °C                                             uV | n   806 50.8%  -2.9% z -0.88 | n   275 48.5%  -7.2% z -1.26
+  mínima ≤-18 °C: puntos − línea -1.31 ± 1.27; margen local + hándicap +0.51
+NBA mínima ≤-18 °C                                             uM | n   138 58.1% +10.7% z +1.34 | n    47 55.3%  +5.6% z +0.40
+NBA mínima ≤-18 °C                                             uO | n   138 41.9% -19.7% z -2.47 | n    47 44.7% -14.7% z -1.05
+NBA mínima ≤-18 °C                                             uH | n   138 44.5% -14.9% z -1.84 | n    47 50.0%  -4.4% z -0.31
+NBA mínima ≤-18 °C                                             uV | n   138 55.5%  +5.9% z +0.73 | n    47 50.0%  -4.4% z -0.32
+  placebo (nieve 7 días después, no cuenta como variante)
+    ≥5 cm uM n   392 49.1%  -6.2% z -1.29 | n   144 52.1%  -0.6% z -0.08
+    ≥5 cm uH n   392 46.5% -11.0% z -2.31 | n   144 47.9%  -8.4% z -1.07
+    ≥5 cm uV n   392 53.5%  +2.1% z +0.44 | n   144 52.1%  -0.4% z -0.05
+    ≥10 cm uM n   185 50.8%  -3.0% z -0.42 | n    59 52.5%  +0.3% z +0.02
+    ≥10 cm uH n   185 51.9%  -0.8% z -0.12 | n    59 51.7%  -1.2% z -0.10
+    ≥10 cm uV n   185 48.1%  -8.1% z -1.16 | n    59 48.3%  -7.6% z -0.61
+
+=== NCAAB: 83932 partidos, con dato 95%, por fase {5: {1: 1466, 2: 675, 3: 1068}, 10: {1: 649, 2: 267, 3: 413}, 20: {1: 149, 2: 65, 3: 90}} | frío {-10: 7905, -18: 1511}
+  nieve ≥5 cm: puntos − línea +0.91 ± 0.35; margen local + hándicap -0.04
+NCAAB nieve ≥5 cm                                              uM | n  1466 48.8%  -6.8% z -2.76 | n   675 50.7%  -3.2% z -0.88
+NCAAB nieve ≥5 cm                                              uO | n  1466 51.2%  -2.2% z -0.87 | n   675 49.3%  -5.8% z -1.58
+NCAAB nieve ≥5 cm                                              uH | n  1466 49.7%  -5.0% z -2.01 | n   675 49.8%  -4.7% z -1.30
+NCAAB nieve ≥5 cm                                              uV | n  1466 50.3%  -3.9% z -1.59 | n   675 50.2%  -4.1% z -1.14
+  nieve ≥10 cm: puntos − línea +1.42 ± 0.53; margen local + hándicap +0.09
+NCAAB nieve ≥10 cm                                             uM | n   649 46.9% -10.4% z -2.79 | n   267 54.6%  +4.1% z +0.71
+NCAAB nieve ≥10 cm                                             uO | n   649 53.1%  +1.4% z +0.38 | n   267 45.4% -13.0% z -2.26
+NCAAB nieve ≥10 cm                                             uH | n   649 51.1%  -2.4% z -0.65 | n   267 51.5%  -1.6% z -0.27
+NCAAB nieve ≥10 cm                                             uV | n   649 48.9%  -6.5% z -1.76 | n   267 48.5%  -7.3% z -1.26
+  nieve ≥20 cm: puntos − línea +1.92 ± 1.11; margen local + hándicap -0.01
+NCAAB nieve ≥20 cm                                             uM | n   149 42.8% -17.9% z -2.33 | n    65 54.8%  +4.5% z +0.39
+NCAAB nieve ≥20 cm                                             uO | n   149 57.2%  +9.0% z +1.18 | n    65 45.2% -13.2% z -1.13
+NCAAB nieve ≥20 cm                                             uH | n   149 51.0%  -2.5% z -0.32 | n    65 40.6% -22.1% z -1.90
+NCAAB nieve ≥20 cm                                             uV | n   149 49.0%  -6.3% z -0.82 | n    65 59.4% +13.1% z +1.13
+  mínima ≤-10 °C: puntos − línea +0.66 ± 0.23; margen local + hándicap -0.04
+NCAAB mínima ≤-10 °C                                           uM | n  3648 50.3%  -3.9% z -2.46 | n  1663 49.6%  -5.2% z -2.25
+NCAAB mínima ≤-10 °C                                           uO | n  3648 49.7%  -5.1% z -3.26 | n  1663 50.4%  -3.8% z -1.61
+NCAAB mínima ≤-10 °C                                           uH | n  3648 48.6%  -7.1% z -4.54 | n  1663 52.4%  +0.0% z +0.00
+NCAAB mínima ≤-10 °C                                           uV | n  3648 51.4%  -1.8% z -1.16 | n  1663 47.6%  -8.9% z -3.86
+  mínima ≤-18 °C: puntos − línea +0.39 ± 0.52; margen local + hándicap -0.27
+NCAAB mínima ≤-18 °C                                           uM | n   682 50.9%  -2.8% z -0.78 | n   339 54.8%  +4.6% z +0.89
+NCAAB mínima ≤-18 °C                                           uO | n   682 49.1%  -6.2% z -1.70 | n   339 45.2% -13.5% z -2.63
+NCAAB mínima ≤-18 °C                                           uH | n   682 46.8% -10.4% z -2.90 | n   339 51.0%  -2.5% z -0.49
+NCAAB mínima ≤-18 °C                                           uV | n   682 53.2%  +1.6% z +0.44 | n   339 49.0%  -6.5% z -1.25
+  placebo (nieve 7 días después, no cuenta como variante)
+    ≥5 cm uM n  1473 50.5%  -3.6% z -1.45 | n   740 49.7%  -5.0% z -1.44
+    ≥5 cm uH n  1473 50.4%  -3.7% z -1.49 | n   740 50.0%  -4.5% z -1.28
+    ≥5 cm uV n  1473 49.6%  -5.2% z -2.12 | n   740 50.0%  -4.5% z -1.28
+    ≥10 cm uM n   652 49.7%  -5.1% z -1.36 | n   299 50.8%  -2.9% z -0.53
+    ≥10 cm uH n   652 48.7%  -6.9% z -1.88 | n   299 50.3%  -3.9% z -0.70
+    ≥10 cm uV n   652 51.3%  -2.0% z -0.53 | n   299 49.7%  -5.1% z -0.93
+
+variantes 40 · pasan a ciego 0 (por azar ~1.0)

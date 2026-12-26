@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 DIR, MODO = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_arbitros'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_memoria'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_descanso'))
 import pistas as PI   # pista neutral que resta puntos, aprobada el 26/12/2026 (antes del partido, picks_pista.jsonl)
 import afinada as AF   # regla afinada, aprobada el 25/12/2026 (se apunta en picks_af.jsonl)
 EST_AF = os.path.join(DIR, 'estado_af.json.gz')
@@ -403,12 +404,18 @@ def vuelta():
                                  neutral=r['neutral'], linea_pre=L['pre'], linea_vivo=L['vivo'], mercados=mk))
     anexar('vistos.jsonl', nuevos_v); anexar('picks.jsonl', nuevos_p)
     print(f'en juego sin ver {en_juego} · a punto {pronto} · evaluados {len(nuevos_v)} · picks nuevos {len(nuevos_p)} · afinada {len(nuevos_af)}')
+    descansos = 0
+    try:                          # papel: línea al descanso frente al ritmo (scripts/comite/ncaab_descanso)
+        import descanso as DE
+        descansos = DE.vuelta(eventos, resumen, lineas, mercados, anexar, leer)
+    except Exception as ex:
+        print('descanso:', str(ex)[:300])
     # 3) liquidar
     nl = liquidar(picks + nuevos_p, liq); anexar('liquidados.jsonl', nl)
     na = liquidar(picks_af + nuevos_af, liq_af); anexar('liquidados_af.jsonl', na)
     if nl or na:
         print('liquidados', len(nl), 'afinada', len(na))
-    return 0 if (en_juego or pronto) else 3
+    return 0 if (en_juego or pronto or descansos) else 3
 
 
 def historico():

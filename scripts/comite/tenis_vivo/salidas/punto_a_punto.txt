@@ -1,0 +1,6 @@
+{'perdió el set con más puntos': np.int64(149), 'decisivos': 2393}
+Sacar primero en el 3.er set: n 2393, gana 50.5 % · a igualdad de Elo 50.3 % (z +0.3)
+Tras el 1.er set (n 7895) coef (z): cte +1.125 (+14.3) mujer +0.015 (+0.2) Elo +0.810 (+23.6) margen de juegos +0.050 (+1.2) ventaja de puntos /10 +0.405 (+3.1)
+  ganó el set con MENOS puntos: n 149, gana el partido 67.8 %; resto 84.7 %
+  con la cuota de cierre en vez del Elo (n 1201): cte +1.306 (+5.8) mujer +0.085 (+0.5) cuota +0.934 (+9.2) margen de juegos -0.057 (-0.5) ventaja de puntos /10 +0.694 (+1.9)
+Al 1-1 (n 2393): coef (z) ganador del 2.º set +0.032 (+0.7) Elo +0.536 (+12.0) puntos totales de más /10 +0.064 (+0.9)

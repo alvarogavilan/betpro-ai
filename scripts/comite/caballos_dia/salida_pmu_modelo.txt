@@ -1,0 +1,28 @@
+carreras 59778 participantes 681804 retención media 0.176 ROI a todo -23.7 cuota=dividendo? 1.0
+coeficientes (por desviación típica): {'logp': np.float64(0.956), 'logp2': np.float64(-0.025), 'cajon_habitual': np.float64(0.035), 'cajon_dia': np.float64(0.011), 'jinete_mem': np.float64(0.025), 'jinete_pista': np.float64(0.014), 'jinete_dia': np.float64(0.015), 'entrenador_mem': np.float64(0.041), 'entrenador_pista': np.float64(0.033), 'entrenador_dia': np.float64(0.03), 'pareja': np.float64(0.015), 'caballo': np.float64(0.006), 'ult': np.float64(-0.01), 'peso': np.float64(-0.008), 'descanso': np.float64(-0.002), 'debuta': np.float64(0.007), 'entr_30d': np.float64(0.026), 'jin_30d': np.float64(-0.005), 'cambio_jin': np.float64(0.033), 'dia_dentro': np.float64(0.032), 'hab_dentro': np.float64(0.006), 'dia_fuera': np.float64(0.011), 'hab_fuera': np.float64(0.004), 'cajon_dia_dist': np.float64(0.008), 'cajon_15d': np.float64(0.016), 'cab_pista': np.float64(0.017), 'cab_dist': np.float64(-0.001), 'sube_clase': np.float64(-0.024), 'alarga': np.float64(-0.007), 'favdia': np.float64(0.008)}
+ENTRENO logloss mercado 2.0532 modelo 2.0447 carreras 40262
+ELEGIR logloss mercado 2.0185 modelo 2.0119 carreras 19516
+ev 0.9   | ENT n  82659 ROI  -3.4% z -3.11 A/E 1.14 cuota 10.9 | ELE n  33682 ROI  -6.1% z -3.69 A/E 1.12 cuota 10.2
+ev 1     | ENT n  22999 ROI  +7.1% z +3.24 A/E 1.24 cuota 10.9 | ELE n   8173 ROI  +6.1% z +1.71 A/E 1.24 cuota 10.2
+ev 1.05  | ENT n  11191 ROI +13.9% z +4.25 A/E 1.31 cuota 11.1 | ELE n   3761 ROI  +7.5% z +1.43 A/E 1.28 cuota 10.4
+ev 1.1   | ENT n   5225 ROI +17.6% z +3.61 A/E 1.38 cuota 11.3 | ELE n   1674 ROI +16.5% z +1.91 A/E 1.35 cuota 10.6
+ev 1.15  | ENT n   2373 ROI +23.7% z +3.19 A/E 1.47 cuota 11.7 | ELE n    717 ROI +13.9% z +1.13 A/E 1.40 cuota 11.0
+ev 1.2   | ENT n   1061 ROI +34.4% z +2.88 A/E 1.55 cuota 12.1 | ELE n    288 ROI +31.1% z +1.37 A/E 1.53 cuota 11.5
+ev 1.3   | ENT n    229 ROI +52.6% z +1.87 A/E 1.75 cuota 13.2 | ELE n     59 ROI +105.3% z +1.49 A/E 1.77 cuota 12.7
+ev 1.5   | ENT n 10 | ELE n 1
+vent 1.1   | ENT n  67524 ROI  -2.0% z -1.63 A/E 1.17 cuota 10.6 | ELE n  30593 ROI  -5.8% z -3.34 A/E 1.14 cuota 10.1
+vent 1.2   | ENT n  21951 ROI  +6.7% z +3.06 A/E 1.27 cuota 10.7 | ELE n   9215 ROI  +6.2% z +1.85 A/E 1.26 cuota 10.0
+vent 1.3   | ENT n   6118 ROI +15.6% z +3.52 A/E 1.37 cuota 11.1 | ELE n   2435 ROI +13.4% z +1.93 A/E 1.34 cuota 10.4
+vent 1.4   | ENT n   1593 ROI +29.8% z +3.14 A/E 1.52 cuota 11.6 | ELE n    566 ROI +14.5% z +1.01 A/E 1.41 cuota 11.3
+vent 1.5   | ENT n    407 ROI +63.0% z +2.86 A/E 1.85 cuota 12.5 | ELE n    143 ROI +33.2% z +0.96 A/E 1.38 cuota 12.0
+vent 1.7   | ENT n     39 ROI +33.8% z +0.46 A/E 1.41 cuota 15.4 | ELE n 6
+cuota con error 0.1
+evr 1     | ENT n  23049 ROI  +6.9% z +3.14 A/E 1.24 cuota 10.9 | ELE n   8205 ROI  +5.6% z +1.59 A/E 1.24 cuota 10.2
+evr 1.05  | ENT n  11230 ROI +13.5% z +4.16 A/E 1.31 cuota 11.1 | ELE n   3772 ROI  +7.2% z +1.36 A/E 1.27 cuota 10.4
+evr 1.1   | ENT n   5231 ROI +16.8% z +3.45 A/E 1.37 cuota 11.3 | ELE n   1687 ROI +17.4% z +2.02 A/E 1.34 cuota 10.6
+cuota con error 0.2
+evr 1     | ENT n  23231 ROI  +7.0% z +3.22 A/E 1.23 cuota 10.9 | ELE n   8255 ROI  +6.7% z +1.87 A/E 1.24 cuota 10.2
+evr 1.05  | ENT n  11262 ROI +13.1% z +4.05 A/E 1.30 cuota 11.1 | ELE n   3799 ROI  +7.7% z +1.47 A/E 1.28 cuota 10.4
+evr 1.1   | ENT n   5273 ROI +15.5% z +3.24 A/E 1.35 cuota 11.2 | ELE n   1704 ROI +14.7% z +1.76 A/E 1.34 cuota 10.6
+
+por año, ev ≥ 1: {'2010': {'size': 962.0, 'mean': -0.006}, '2011': {'size': 3157.0, 'mean': 0.037}, '2012': {'size': 3260.0, 'mean': 0.142}, '2013': {'size': 3419.0, 'mean': 0.051}, '2014': {'size': 2653.0, 'mean': 0.055}, '2015': {'size': 2321.0, 'mean': 0.065}, '2016': {'size': 2511.0, 'mean': 0.022}, '2017': {'size': 2824.0, 'mean': 0.042}, '2018': {'size': 2824.0, 'mean': 0.129}, '2019': {'size': 2033.0, 'mean': 0.068}, '2020': {'size': 1905.0, 'mean': 0.06}, '2021': {'size': 2006.0, 'mean': 0.113}, '2022': {'size': 1297.0, 'mean': 0.046}}

@@ -1,0 +1,133 @@
+NHL 25088 2007-09-29 2026-12-15
+
+== C NBA
+NBA: en pista de la NHL 10026 · hockey ayer 3167 · hoy 296
+   puntos − línea medio +0.77
+NBA hockey ayer                                                uM | n  1414 49.1%  -6.1% z -2.42 | n   715 48.0%  -8.2% z -2.30
+NBA hockey ayer                                                uO | n  1414 50.9%  -2.9% z -1.14 | n   715 52.0%  -0.7% z -0.21
+   puntos − línea medio -0.33
+NBA hockey hoy                                                 uM | n   140 53.6%  +2.3% z +0.28 | n    83 42.0% -19.3% z -1.87
+NBA hockey hoy                                                 uO | n   140 46.4% -11.4% z -1.41 | n    83 58.0% +10.5% z +1.02
+   puntos − línea medio +0.65
+NBA hockey ayer u hoy                                          uM | n  1551 49.6%  -5.3% z -2.20 | n   794 47.5%  -9.1% z -2.71
+NBA hockey ayer u hoy                                          uO | n  1551 50.4%  -3.7% z -1.53 | n   794 52.5%  +0.2% z +0.07
+   puntos − línea medio +0.42
+NBA hockey en los 2 días previos                               uM | n  1887 50.4%  -3.7% z -1.71 | n   965 48.8%  -6.7% z -2.21
+NBA hockey en los 2 días previos                               uO | n  1887 49.6%  -5.2% z -2.40 | n   965 51.2%  -2.2% z -0.72
+   puntos − línea medio +0.65
+NBA ayer y anteayer                                            uM | n    14  0.0%  +0.0% z +0.00 | n     6  0.0%  +0.0% z +0.00
+NBA ayer y anteayer                                            uO | n    14  0.0%  +0.0% z +0.00 | n     6  0.0%  +0.0% z +0.00
+   puntos − línea medio -0.48
+NBA placebo: pista NHL sin hockey ±2 días                      uM | n  1853 51.5%  -1.6% z -0.73 | n   751 53.2%  +1.6% z +0.46
+NBA placebo: pista NHL sin hockey ±2 días                      uO | n  1853 48.5%  -7.4% z -3.35 | n   751 46.8% -10.7% z -3.08
+   puntos − línea medio +0.18
+NBA placebo: hockey mañana y no antes                          uM | n   637 50.3%  -3.9% z -1.04 | n   312 49.4%  -5.7% z -1.06
+NBA placebo: hockey mañana y no antes                          uO | n   637 49.7%  -5.1% z -1.35 | n   312 50.6%  -3.2% z -0.60
+
+== D pista rara NBA
+NBA neutral o no habitual, sin burbuja                         uM | n    60 54.2%  +3.5% z +0.28 | n    19  0.0%  +0.0% z +0.00
+NBA neutral o no habitual, sin burbuja                         uO | n    60 45.8% -12.4% z -1.01 | n    19  0.0%  +0.0% z +0.00
+NBA burbuja                                                    uM | n     0  0.0%  +0.0% z +0.00 | n   172 50.0%  -4.4% z -0.62
+NBA burbuja                                                    uO | n     0  0.0%  +0.0% z +0.00 | n   172 50.0%  -4.4% z -0.62
+NBA pabellón nuevo, primeros 20 partidos                       uM | n    79 55.7%  +6.3% z +0.59 | n    80 51.2%  -2.2% z -0.21
+NBA pabellón nuevo, primeros 20 partidos                       uO | n    79 44.3% -15.4% z -1.44 | n    80 48.8%  -6.9% z -0.65
+NBA pabellón nuevo, primeros 41 partidos                       uM | n   162 57.5%  +9.6% z +1.31 | n   156 51.0%  -2.6% z -0.34
+NBA pabellón nuevo, primeros 41 partidos                       uO | n   162 42.5% -18.6% z -2.52 | n   156 49.0%  -6.3% z -0.83
+
+== E cambio de hora
+NBA días 0-1 tras el cambio de hora                            uM | n   126 50.8%  -3.0% z -0.36 | n    56 48.2%  -8.0% z -0.62
+NBA días 0-1 tras el cambio de hora                            uO | n   126 49.2%  -6.1% z -0.71 | n    56 51.8%  -1.1% z -0.09
+NBA días 0-3 tras el cambio de hora                            uM | n   282 50.0%  -4.5% z -0.80 | n   112 52.7%  +0.6% z +0.07
+NBA días 0-3 tras el cambio de hora                            uO | n   282 50.0%  -4.5% z -0.80 | n   112 47.3%  -9.6% z -1.07
+NBA días 1-3 tras el cambio de hora                            uM | n   218 49.5%  -5.4% z -0.83 | n    77 52.0%  -0.7% z -0.07
+NBA días 1-3 tras el cambio de hora                            uO | n   218 50.5%  -3.6% z -0.56 | n    77 48.0%  -8.1% z -0.75
+NBA días 0-3 tras el cambio de noviembre                       uM | n   231 55.9%  +6.6% z +1.07 | n   115 55.3%  +5.5% z +0.62
+NBA días 0-3 tras el cambio de noviembre                       uO | n   231 44.1% -15.7% z -2.52 | n   115 44.7% -14.5% z -1.63
+
+== G mismo rival
+NBA mismo rival y pista ≤3 días, el anterior quedó ≥0 por encima uO | n   130 48.0%  -8.1% z -0.98 | n    72 50.7%  -3.7% z -0.33
+NBA ídem                                                       uM | n   130 52.0%  -0.8% z -0.09 | n    72 49.3%  -6.2% z -0.56
+NBA mismo rival y pista ≤3 días, el anterior quedó ≥0 por debajo uM | n   142 50.7%  -3.2% z -0.40 | n    78 49.4%  -5.0% z -0.46
+NBA ídem                                                       uO | n   142 49.3%  -5.9% z -0.73 | n    78 50.6%  -4.5% z -0.42
+NBA mismo rival y pista ≤3 días, el anterior quedó ≥10 por encima uO | n    68 43.9% -15.6% z -1.37 | n    39 48.7%  -7.5% z -0.49
+NBA ídem                                                       uM | n    68 56.1%  +6.8% z +0.60 | n    39 51.3%  -2.6% z -0.17
+NBA mismo rival y pista ≤3 días, el anterior quedó ≥10 por debajo uM | n    78 48.7%  -7.0% z -0.64 | n    43 59.5% +14.0% z +0.97
+NBA ídem                                                       uO | n    78 51.3%  -2.1% z -0.19 | n    43 40.5% -22.7% z -1.60
+WNBA mismo rival y pista ≤3 días, el anterior quedó ≥0 por encima uO | n    33 48.5%  -7.5% z -0.45 | n    24 56.5%  +7.6% z +0.39
+WNBA ídem                                                      uM | n    33 51.5%  -1.8% z -0.11 | n    24 43.5% -16.3% z -0.84
+WNBA mismo rival y pista ≤3 días, el anterior quedó ≥0 por debajo uM | n    24 58.3% +11.0% z +0.56 | n    21 57.1%  +9.1% z +0.43
+WNBA ídem                                                      uO | n    24 41.7% -20.6% z -1.05 | n    21 42.9% -18.2% z -0.86
+WNBA mismo rival y pista ≤3 días, el anterior quedó ≥10 por encima uO | n    15  0.0%  +0.0% z +0.00 | n    13  0.0%  +0.0% z +0.00
+WNBA ídem                                                      uM | n    15  0.0%  +0.0% z +0.00 | n    13  0.0%  +0.0% z +0.00
+WNBA mismo rival y pista ≤3 días, el anterior quedó ≥10 por debajo uM | n    12  0.0%  +0.0% z +0.00 | n    15  0.0%  +0.0% z +0.00
+WNBA ídem                                                      uO | n    12  0.0%  +0.0% z +0.00 | n    15  0.0%  +0.0% z +0.00
+
+== D/F/H WNBA
+WNBA pista no habitual                                         uM | n    34 48.5%  -7.3% z -0.45 | n    13  0.0%  +0.0% z +0.00
+WNBA pista no habitual                                         uO | n    34 51.5%  -1.8% z -0.11 | n    13  0.0%  +0.0% z +0.00
+WNBA pabellón pequeño                                          uM | n   215 52.6%  +0.2% z +0.04 | n   129 48.1%  -8.2% z -0.98
+WNBA pabellón pequeño                                          uO | n   215 47.4%  -9.5% z -1.46 | n   129 51.9%  -0.8% z -0.10
+WNBA pabellón grande de NBA                                    uM | n   261 54.8%  +4.4% z +0.76 | n   187 47.0% -10.2% z -1.46
+WNBA pabellón grande de NBA                                    uO | n   261 45.2% -13.8% z -2.35 | n   187 53.0%  +1.1% z +0.16
+WNBA matinal en laborable (< 14 h)                             uM | n    31 51.6%  -1.7% z -0.09 | n    21 52.4%  +0.0% z +0.00
+WNBA matinal en laborable (< 14 h)                             uO | n    31 48.4%  -7.9% z -0.45 | n    21 47.6%  -9.1% z -0.43
+WNBA antes de las 14 h, todos                                  uM | n    77 55.3%  +5.2% z +0.48 | n    72 51.4%  -1.9% z -0.17
+WNBA antes de las 14 h, todos                                  uO | n    77 44.7% -14.6% z -1.35 | n    72 48.6%  -7.2% z -0.64
+WNBA fin de semana por la tarde (12-16 h)                      uM | n   200 57.1%  +8.6% z +1.30 | n   128 52.3%  -0.1% z -0.01
+WNBA fin de semana por la tarde (12-16 h)                      uO | n   200 42.9% -18.0% z -2.70 | n   128 47.7%  -9.0% z -1.07
+WNBA primeros 7 días                                           uM | n    55 50.9%  -3.0% z -0.23 | n    27 55.6%  +6.1% z +0.33
+WNBA primeros 7 días                                           uO | n    55 49.1%  -6.6% z -0.51 | n    27 44.4% -15.2% z -0.81
+WNBA primeros 14 días                                          uM | n   113 53.2%  +1.2% z +0.14 | n    55 48.1%  -7.9% z -0.62
+WNBA primeros 14 días                                          uO | n   113 46.8% -10.6% z -1.19 | n    55 51.9%  -1.0% z -0.08
+WNBA primeros 21 días                                          uM | n   177 53.1%  +1.2% z +0.17 | n    83 43.9% -16.0% z -1.54
+WNBA primeros 21 días                                          uO | n   177 46.9% -10.7% z -1.50 | n    83 56.1%  +7.0% z +0.67
+
+== H/D pretemporada NBA {3: 203, 2: 142, 1: 115} puntos − línea medio (fases 1 y 2) -0.75
+Pretemporada: todos                                            uM | n   115 51.8%  -1.2% z -0.13 | n   142 49.3%  -5.8% z -0.73
+Pretemporada: todos                                            uO | n   115 48.2%  -7.8% z -0.88 | n   142 50.7%  -3.0% z -0.37
+Pretemporada primeros 4 días                                   uM | n    45 47.7%  -8.7% z -0.61 | n    22 59.1% +13.2% z +0.64
+Pretemporada primeros 4 días                                   uO | n    45 52.3%  -0.2% z -0.01 | n    22 40.9% -21.5% z -1.04
+Pretemporada primeros 7 días                                   uM | n    72 49.3%  -5.8% z -0.52 | n    52 51.9%  -0.6% z -0.05
+Pretemporada primeros 7 días                                   uO | n    72 50.7%  -3.2% z -0.28 | n    52 48.1%  -7.9% z -0.59
+Pretemporada: alguno estrena                                   uM | n    31 48.4%  -7.6% z -0.44 | n    39 46.2% -11.7% z -0.75
+Pretemporada: alguno estrena                                   uO | n    31 51.6%  -1.5% z -0.08 | n    39 53.8%  +3.0% z +0.20
+Pretemporada: los dos con ≥3 partidos                          uM | n    18  0.0%  +0.0% z +0.00 | n    34 47.1% -10.4% z -0.63
+Pretemporada: los dos con ≥3 partidos                          uO | n    18  0.0%  +0.0% z +0.00 | n    34 52.9%  +1.2% z +0.07
+Pretemporada neutral o pista rara                              uM | n     0  0.0%  +0.0% z +0.00 | n    27 59.3% +13.3% z +0.72
+Pretemporada neutral o pista rara                              uO | n     0  0.0%  +0.0% z +0.00 | n    27 40.7% -22.1% z -1.20
+
+== C2 NHL 21969 NBA ayer 3260 hoy 358 por fase {1: 9561, 3: 8079, 2: 4329}
+NHL NBA ayer                                                   uM | n  1493 52.8%  +0.3% z +0.12 | n   743 48.8%  -6.8% z -2.00
+NHL NBA ayer                                                   uO | n  1493 47.2%  -7.6% z -3.14 | n   743 51.2%  -1.0% z -0.30
+NHL NBA hoy                                                    uM | n   198 52.3%  -0.7% z -0.12 | n    86 44.3% -15.0% z -1.53
+NHL NBA hoy                                                    uO | n   198 47.7%  -6.4% z -0.97 | n    86 55.7%  +9.3% z +0.90
+NHL NBA ayer u hoy                                             uM | n  1636 52.6%  -0.1% z -0.03 | n   809 48.1%  -8.1% z -2.48
+NHL NBA ayer u hoy                                             uO | n  1636 47.4%  -7.2% z -3.13 | n   809 51.9%  +0.4% z +0.11
+NHL NBA ayer y anteayer                                        uM | n    87 52.5%  +0.1% z +0.01 | n    42 53.8%  -0.2% z -0.01
+NHL NBA ayer y anteayer                                        uO | n    87 47.5%  -7.8% z -0.78 | n    42 46.2%  -7.8% z -0.52
+
+== C3 universitario; pistas NHL {'Madison Square Garden': 578, 'Capital One Arena': 390, 'Prudential Center': 301, 'Lenovo Center': 297, 'Barclays Center': 285, 'Enterprise Center': 234, 'Bridgestone Arena': 180, 'T-Mobile Arena': 163, 'Xfinity Mobile Arena': 124, 'United Center': 122, 'Honda Center': 100, 'PPG Paints Arena': 81, 'crypto.com Arena': 67, 'Benchmark International Arena': 65, 'Delta Center': 58, 'Little Caesars Arena': 32, 'Ball Arena': 31, 'KeyBank Center': 30, 'Climate Pledge Arena': 30, 'Nationwide Arena': 28, 'Amerant Bank Arena': 26, 'TD Garden': 20, 'American Airlines Center': 19, 'SAP Center at San Jose': 18, 'Scotiabank Arena': 3}
+NCAAB: en pista de la NHL 3282 · hockey ayer 468 · hoy 173
+   puntos − línea medio -0.71
+NCAAB hockey ayer                                              uM | n   208 49.5%  -5.5% z -0.82 | n   129 56.6%  +8.0% z +0.96
+NCAAB hockey ayer                                              uO | n   208 50.5%  -3.6% z -0.55 | n   129 43.4% -17.1% z -2.05
+   puntos − línea medio +3.23
+NCAAB hockey hoy                                               uM | n    59 54.2%  +3.5% z +0.28 | n    54 48.1%  -8.1% z -0.62
+NCAAB hockey hoy                                               uO | n    59 45.8% -12.6% z -1.01 | n    54 51.9%  -1.0% z -0.08
+   puntos − línea medio +0.11
+NCAAB hockey ayer u hoy                                        uM | n   263 50.6%  -3.5% z -0.59 | n   181 54.7%  +4.4% z +0.62
+NCAAB hockey ayer u hoy                                        uO | n   263 49.4%  -5.6% z -0.96 | n   181 45.3% -13.5% z -1.91
+   puntos − línea medio -1.24
+NCAAB hockey en los 2 días previos                             uM | n   409 53.1%  +1.3% z +0.28 | n   232 57.1%  +9.0% z +1.46
+NCAAB hockey en los 2 días previos                             uO | n   409 46.9% -10.4% z -2.20 | n   232 42.9% -18.1% z -2.92
+   puntos − línea medio -0.50
+NCAAB ayer y anteayer                                          uM | n     2  0.0%  +0.0% z +0.00 | n     3  0.0%  +0.0% z +0.00
+NCAAB ayer y anteayer                                          uO | n     2  0.0%  +0.0% z +0.00 | n     3  0.0%  +0.0% z +0.00
+   puntos − línea medio -0.71
+NCAAB placebo: pista NHL sin hockey ±2 días                    uM | n   856 54.1%  +3.3% z +1.03 | n   460 52.2%  -0.3% z -0.07
+NCAAB placebo: pista NHL sin hockey ±2 días                    uO | n   856 45.9% -12.3% z -3.80 | n   460 47.8%  -8.6% z -1.95
+   puntos − línea medio -1.16
+NCAAB placebo: hockey mañana y no antes                        uM | n    97 47.4%  -9.4% z -0.97 | n    65 65.6% +24.9% z +2.21
+NCAAB placebo: hockey mañana y no antes                        uO | n    97 52.6%  +0.5% z +0.05 | n    65 34.4% -33.8% z -3.01
+
+variantes 98 · pasan a ciego 0 (por azar ~2.5)

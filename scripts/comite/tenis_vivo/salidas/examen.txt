@@ -1,0 +1,127 @@
+Modelo tras 1.er set, n 5059 | coef (z): cte +1.13 (+8.9) mujer +0.11 (+1.5) previo +0.84 (+12.5) previo×mujer +0.05 (+0.5) margen +0.05 (+1.2) desempate -0.02 (-0.2) tierra +0.02 (+0.2) hierba +0.28 (+2.0) edad/10 -0.07 (-1.1) ayer 3 sets +0.06 (+0.5)
+Modelo al 1-1, n 1733 | coef (z): cte +0.20 (+2.8) mujer -0.06 (-0.6) previo +0.60 (+6.5) previo×mujer +0.01 (+0.0) juegos de más +0.01 (+0.4) edad/10 -0.04 (-0.5) ayer 3 sets +0.17 (+1.1)
+Umbrales de ENTRENO: remontar [-0.01009237087754056, 0.0437256165253782] cerrar [-0.007196452004053537, 0.030924410488198318] decisivo 0.047005207301483214 juegos [-0.46131329486859035, 0.30970246637586607] 3 sets [-0.023740678985494406, 0.03628398488811776]
+{'sin compra': 21156, '1.er set E': 8204, '1-1 E': 2629, '1.er set L': 3402, '1-1 L': 861}
+
+== A1 favorito pierde el desempate: 7 variantes, 6 con muestra, pasan 0, aprueban —
+  favorito que gana ≥80 % de sus saques → favorito     p 0.41 | ENTRENO n   124  -14.1 % z -1.19 (-2.7 pp) | ELEGIR n    41   -6.6 % z -0.36 (-0.5 pp)
+  hombres → favorito                                   p 0.39 | ENTRENO n   251   -4.9 % z -0.58 (+0.1 pp) | ELEGIR n    81  -14.3 % z -1.04 (-2.9 pp)
+  menor → favorito                                     p 0.38 | ENTRENO n   183  -11.7 % z -1.27 (-1.7 pp) | ELEGIR n    52  -12.4 % z -0.66 (-4.7 pp)
+  mujeres → favorito                                   p 0.39 | ENTRENO n    94  -16.2 % z -1.34 (-3.1 pp) | ELEGIR n    45  -41.2 % z -2.58 (-12.8 pp)
+  principal → favorito                                 p 0.40 | ENTRENO n   162   -3.7 % z -0.35 (+0.3 pp) | ELEGIR n    74  -32.0 % z -2.64 (-7.7 pp)
+  todos → favorito                                     p 0.39 | ENTRENO n   345   -8.0 % z -1.15 (-0.7 pp) | ELEGIR n   126  -23.9 % z -2.27 (-6.4 pp)
+
+== A2 favorito pierde 0-6 a 2-6: 6 variantes, 6 con muestra, pasan 0, aprueban —
+  hombres → favorito                                   p 0.31 | ENTRENO n   198  -16.8 % z -1.63 (-2.8 pp) | ELEGIR n    61   +5.4 % z +0.22 (+2.7 pp)
+  hombres → no favorito                                p 0.71 | ENTRENO n   207   +0.1 % z +0.03 (+1.1 pp) | ELEGIR n    65   -7.0 % z -0.83 (-3.3 pp)
+  mujeres → favorito                                   p 0.32 | ENTRENO n   160   -8.1 % z -0.65 (-0.5 pp) | ELEGIR n    73   +3.5 % z +0.17 (+2.2 pp)
+  mujeres → no favorito                                p 0.69 | ENTRENO n   167   -5.3 % z -1.05 (-1.7 pp) | ELEGIR n    77   -9.8 % z -1.10 (-4.6 pp)
+  todos → favorito                                     p 0.31 | ENTRENO n   358  -12.9 % z -1.63 (-1.8 pp) | ELEGIR n   134   +4.3 % z +0.28 (+2.4 pp)
+  todos → no favorito                                  p 0.70 | ENTRENO n   374   -2.3 % z -0.65 (-0.2 pp) | ELEGIR n   142   -8.5 % z -1.38 (-4.0 pp)
+
+== A3 favorito gana el desempate: 2 variantes, 2 con muestra, pasan 0, aprueban —
+  → favorito                                           p 0.83 | ENTRENO n   437   +1.5 % z +0.76 (+2.8 pp) | ELEGIR n   188   +0.5 % z +0.15 (+2.5 pp)
+  → no favorito                                        p 0.18 | ENTRENO n   403  -30.5 % z -3.20 (-3.3 pp) | ELEGIR n   177  -24.5 % z -1.60 (-2.1 pp)
+
+== A4 set de 6-0 o 6-1: 4 variantes, 4 con muestra, pasan 0, aprueban —
+  hombres → ganador                                    p 0.85 | ENTRENO n   379   -3.3 % z -1.43 (-1.7 pp) | ELEGIR n   108   -9.1 % z -1.92 (-5.3 pp)
+  hombres → perdedor                                   p 0.17 | ENTRENO n   305  -14.6 % z -1.09 (-0.6 pp) | ELEGIR n   100  -11.9 % z -0.60 (+3.7 pp)
+  mujeres → ganador                                    p 0.85 | ENTRENO n   346   -1.4 % z -0.60 (+1.1 pp) | ELEGIR n   154   -0.4 % z -0.11 (+1.9 pp)
+  mujeres → perdedor                                   p 0.17 | ENTRENO n   274  -25.5 % z -1.78 (-2.3 pp) | ELEGIR n   129  -41.6 % z -2.77 (-2.4 pp)
+
+== A5 cuerpo: 5 variantes, 5 con muestra, pasan 0, aprueban —
+  1.er set ≥55 min y ≥7 años → joven                   p 0.55 | ENTRENO n   544  -11.3 % z -2.35 (-0.1 pp) | ELEGIR n   300   +4.2 % z +0.47 (+2.6 pp)
+  ganador del set jugó ayer 3 sets → perdedor          p 0.26 | ENTRENO n   376  -20.0 % z -2.10 (-3.0 pp) | ELEGIR n   161  -14.3 % z -0.95 (-1.2 pp)
+  perdedor del set jugó ayer 3 sets → ganador          p 0.81 | ENTRENO n   489   -2.4 % z -1.04 (-0.3 pp) | ELEGIR n   201   +1.1 % z +0.31 (+3.0 pp)
+  ≥7 años más joven y ganó el set → joven              p 0.80 | ENTRENO n   811   +0.3 % z +0.17 (+1.7 pp) | ELEGIR n   296   +1.0 % z +0.31 (+2.0 pp)
+  ≥7 años más joven y perdió el set → joven            p 0.24 | ENTRENO n   649  -23.2 % z -3.48 (-1.5 pp) | ELEGIR n   266   +0.2 % z +0.02 (+2.7 pp)
+
+== A6 calor ≥30: 3 variantes, 3 con muestra, pasan 0, aprueban —
+  → ganador del set                                    p 0.78 | ENTRENO n   302   +0.9 % z +0.26 (+2.4 pp) | ELEGIR n   188   +4.2 % z +0.99 (+3.2 pp)
+  → perdedor del set                                   p 0.23 | ENTRENO n   287  -26.3 % z -2.33 (-3.2 pp) | ELEGIR n   174  -16.9 % z -1.01 (-3.9 pp)
+  ≥5 años → joven                                      p 0.53 | ENTRENO n   106   +3.4 % z +0.22 (+4.0 pp) | ELEGIR n    71   -8.2 % z -0.61 (+4.3 pp)
+
+== A7 favorito pierde el 1.er set: 12 variantes, 10 con muestra, pasan 0, aprueban —
+  3.er partido o más → favorito                        p 0.36 | ENTRENO n   474   -9.4 % z -1.56 (-0.7 pp) | ELEGIR n   189  -18.4 % z -1.74 (-5.1 pp)
+  3.er partido o más → no favorito                     p 0.65 | ENTRENO n   498   -3.0 % z -0.88 (-0.2 pp) | ELEGIR n   197   +4.1 % z +0.74 (+4.1 pp)
+  clay → favorito                                      p 0.36 | ENTRENO n  1020  -11.6 % z -2.74 (-2.0 pp) | ELEGIR n   205   -6.2 % z -0.58 (+0.1 pp)
+  clay → no favorito                                   p 0.65 | ENTRENO n  1046   -2.0 % z -0.84 (+1.1 pp) | ELEGIR n   208   -7.5 % z -1.47 (-0.9 pp)
+  debut en el torneo → favorito                        p 0.37 | ENTRENO n   958   -8.1 % z -1.84 (-0.2 pp) | ELEGIR n   358   -8.3 % z -1.10 (-1.1 pp)
+  debut en el torneo → no favorito                     p 0.64 | ENTRENO n   985   -6.2 % z -2.49 (-1.1 pp) | ELEGIR n   361   -2.6 % z -0.62 (+0.9 pp)
+  grass → favorito                                     p 0.37 | ENTRENO n   243  -18.9 % z -2.22 (-3.3 pp) | ELEGIR n    46  -22.7 % z -1.55 (-3.5 pp)
+  grass → no favorito                                  p 0.63 | ENTRENO n   248   +1.9 % z +0.39 (+3.7 pp) | ELEGIR n    46   -2.9 % z -0.22 (+2.9 pp)
+  hard → favorito                                      p 0.37 | ENTRENO n   678   -9.9 % z -1.94 (-1.1 pp) | ELEGIR n   469  -10.5 % z -1.62 (-2.0 pp)
+  hard → no favorito                                   p 0.64 | ENTRENO n   698   -5.2 % z -1.80 (-0.6 pp) | ELEGIR n   474   -0.7 % z -0.20 (+1.3 pp)
+
+== B1 domina en juegos: 5 variantes, 3 con muestra, pasan 0, aprueban —
+  ≥3 y acaba de perder el 2.º → el que domina          p 0.56 | ENTRENO n   201   +7.9 % z +1.05 (+4.5 pp) | ELEGIR n    61  -31.2 % z -2.84 (-9.7 pp)
+  ≥3 → el otro                                         p 0.41 | ENTRENO n   357   -8.2 % z -1.18 (-0.6 pp) | ELEGIR n   120   +3.0 % z +0.28 (+7.1 pp)
+  ≥3 → el que domina                                   p 0.59 | ENTRENO n   371   -3.0 % z -0.61 (+0.2 pp) | ELEGIR n   123  -23.9 % z -3.14 (-7.0 pp)
+
+== B2 1-1: 4 variantes, 4 con muestra, pasan 0, aprueban —
+  hombres → ganador del 2.º                            p 0.53 | ENTRENO n  1355   -7.9 % z -2.94 (-0.7 pp) | ELEGIR n   351   +4.3 % z +0.66 (+2.9 pp)
+  hombres → perdedor del 2.º                           p 0.48 | ENTRENO n  1339   -7.0 % z -2.43 (+0.5 pp) | ELEGIR n   342  -13.8 % z -2.43 (-2.7 pp)
+  mujeres → ganador del 2.º                            p 0.54 | ENTRENO n   787  -11.9 % z -3.40 (-3.6 pp) | ELEGIR n   364  -10.4 % z -2.11 (-0.6 pp)
+  mujeres → perdedor del 2.º                           p 0.47 | ENTRENO n   778   +4.5 % z +1.01 (+3.6 pp) | ELEGIR n   362   -6.0 % z -0.81 (+0.7 pp)
+
+== B3 cuerpo al 1-1: 5 variantes, 5 con muestra, pasan 0, aprueban —
+  solo uno jugó ayer 3 sets → el fresco                p 0.52 | ENTRENO n   310   -8.8 % z -1.60 (-1.0 pp) | ELEGIR n    83  -26.7 % z -2.75 (-5.8 pp)
+  ≥100 min y ≥5 años → joven                           p 0.52 | ENTRENO n   413   -4.5 % z -0.86 (+1.5 pp) | ELEGIR n   184   -0.3 % z -0.04 (+6.3 pp)
+  ≥2 partidos más en 4 días → el fresco                p 0.53 | ENTRENO n   292  -18.0 % z -2.90 (-6.5 pp) | ELEGIR n    82  -12.4 % z -1.32 (+0.8 pp)
+  ≥5 años → joven                                      p 0.52 | ENTRENO n   767   -4.7 % z -1.24 (+0.9 pp) | ELEGIR n   269   -1.3 % z -0.21 (+4.8 pp)
+  ≥8 años → joven                                      p 0.51 | ENTRENO n   355   -4.0 % z -0.72 (+0.8 pp) | ELEGIR n   123  +12.9 % z +1.31 (+12.4 pp)
+
+== B4 calor ≥30 al 1-1: 2 variantes, 0 con muestra, pasan 0, aprueban —
+
+== B5 favorito al 1-1: 4 variantes, 4 con muestra, pasan 0, aprueban —
+  menor → favorito                                     p 0.61 | ENTRENO n  1083   -2.7 % z -1.02 (+0.8 pp) | ELEGIR n   221   -6.8 % z -1.14 (-1.4 pp)
+  menor → no favorito                                  p 0.40 | ENTRENO n  1032  -11.5 % z -3.03 (-1.4 pp) | ELEGIR n   213   +2.7 % z +0.26 (+1.9 pp)
+  principal → favorito                                 p 0.63 | ENTRENO n   732   -6.2 % z -2.00 (-2.0 pp) | ELEGIR n   360   -2.5 % z -0.54 (+1.5 pp)
+  principal → no favorito                              p 0.38 | ENTRENO n   721   -5.4 % z -1.11 (+1.7 pp) | ELEGIR n   360  -16.8 % z -2.41 (-1.8 pp)
+
+== B6 parón en el 2.º set: 2 variantes, 2 con muestra, pasan 0, aprueban —
+  → ganador del 2.º                                    p 0.55 | ENTRENO n   183  -20.6 % z -3.01 (-5.3 pp) | ELEGIR n    48   -1.2 % z -0.08 (-1.6 pp)
+  → perdedor del 2.º                                   p 0.47 | ENTRENO n   180   +6.1 % z +0.60 (+5.3 pp) | ELEGIR n    46   +5.3 % z +0.24 (+0.8 pp)
+
+== C1 memoria de remontar: 2 variantes, 2 con muestra, pasan 0, aprueban —
+  quinto mejor → él                                    p 0.25 | ENTRENO n  1034  -25.5 % z -5.03 (-2.4 pp) | ELEGIR n   409  -12.0 % z -1.15 (-2.1 pp)
+  quinto peor → el rival                               p 0.80 | ENTRENO n  1072   +1.4 % z +0.94 (+2.9 pp) | ELEGIR n   385   +0.9 % z +0.34 (+2.8 pp)
+
+== C2 memoria del set decisivo: 1 variantes, 1 con muestra, pasan 0, aprueban —
+  diferencia grande → el mejor                         p 0.53 | ENTRENO n   659  -10.0 % z -2.46 (-2.6 pp) | ELEGIR n   228   -2.5 % z -0.38 (+1.5 pp)
+
+== C3 memoria de cerrar: 2 variantes, 2 con muestra, pasan 0, aprueban —
+  quinto mejor → él                                    p 0.80 | ENTRENO n  1149   -0.7 % z -0.40 (+1.1 pp) | ELEGIR n   435   +2.4 % z +0.97 (+3.1 pp)
+  quinto peor → el rival                               p 0.25 | ENTRENO n   947  -23.9 % z -4.10 (-3.2 pp) | ELEGIR n   440   -2.6 % z -0.29 (+3.5 pp)
+
+== C4 torneo: 4 variantes, 4 con muestra, pasan 0, aprueban —
+  min 30, favoritos por debajo → no favorito           p 0.33 | ENTRENO n  1070   -4.9 % z -0.88 (+1.0 pp) | ELEGIR n   833   -8.3 % z -1.67 (+1.7 pp)
+  min 30, favoritos por encima → favorito              p 0.69 | ENTRENO n  1634   -2.5 % z -1.32 (+0.7 pp) | ELEGIR n  1015   +0.9 % z +0.37 (+2.1 pp)
+  tras 1.er set, favoritos por debajo → no favorito    p 0.35 | ENTRENO n   870  -10.8 % z -1.63 (-0.2 pp) | ELEGIR n   440   -7.3 % z -0.90 (+2.0 pp)
+  tras 1.er set, favoritos por encima → favorito       p 0.69 | ENTRENO n  1364   -3.5 % z -1.46 (+0.4 pp) | ELEGIR n   473   +2.8 % z +0.67 (+3.0 pp)
+
+== C5 torneo, totales tras 1.er set: 4 variantes, 0 con muestra, pasan 0, aprueban —
+
+== D modelo al 1-1: 9 variantes, 9 con muestra, pasan 0, aprueban —
+  menor ventaja ≥0.00                                  p 0.38 | ENTRENO n   779   -4.3 % z -0.91 (+1.2 pp) | ELEGIR n   223   +6.3 % z +0.56 (+3.2 pp)
+  menor ventaja ≥0.02                                  p 0.36 | ENTRENO n   610   -2.3 % z -0.41 (+2.6 pp) | ELEGIR n   196   +7.7 % z +0.62 (+4.1 pp)
+  menor ventaja ≥0.04                                  p 0.34 | ENTRENO n   457   -0.5 % z -0.08 (+3.7 pp) | ELEGIR n   175  +12.3 % z +0.90 (+5.8 pp)
+  principal ventaja ≥0.00                              p 0.37 | ENTRENO n   615  -11.0 % z -2.19 (-0.1 pp) | ELEGIR n   356  -12.7 % z -1.70 (+2.1 pp)
+  principal ventaja ≥0.02                              p 0.34 | ENTRENO n   491  -13.3 % z -2.28 (-0.1 pp) | ELEGIR n   309  -17.2 % z -2.08 (+0.6 pp)
+  principal ventaja ≥0.04                              p 0.32 | ENTRENO n   385  -12.0 % z -1.75 (+1.9 pp) | ELEGIR n   277  -19.4 % z -2.16 (+0.2 pp)
+  todos ventaja ≥0.00                                  p 0.38 | ENTRENO n  1394   -7.3 % z -2.11 (+0.7 pp) | ELEGIR n   579   -5.4 % z -0.85 (+2.5 pp)
+  todos ventaja ≥0.02                                  p 0.35 | ENTRENO n  1101   -7.2 % z -1.78 (+1.4 pp) | ELEGIR n   505   -7.5 % z -1.07 (+1.9 pp)
+  todos ventaja ≥0.04                                  p 0.33 | ENTRENO n   842   -5.8 % z -1.19 (+2.9 pp) | ELEGIR n   452   -7.1 % z -0.93 (+2.4 pp)
+
+== D modelo tras 1.er set: 9 variantes, 9 con muestra, pasan 0, aprueban —
+  menor ventaja ≥0.00                                  p 0.51 | ENTRENO n  1759   -4.3 % z -1.34 (+1.9 pp) | ELEGIR n   777   -5.4 % z -1.00 (+2.8 pp)
+  menor ventaja ≥0.02                                  p 0.49 | ENTRENO n  1054   -5.4 % z -1.34 (+1.8 pp) | ELEGIR n   546   -5.4 % z -0.85 (+3.4 pp)
+  menor ventaja ≥0.04                                  p 0.47 | ENTRENO n   707   -6.9 % z -1.54 (+1.9 pp) | ELEGIR n   393   -7.8 % z -1.02 (+3.2 pp)
+  principal ventaja ≥0.00                              p 0.49 | ENTRENO n  1427   +1.9 % z +0.40 (+3.4 pp) | ELEGIR n   854  -13.6 % z -2.46 (-0.6 pp)
+  principal ventaja ≥0.02                              p 0.47 | ENTRENO n   978   -4.5 % z -0.99 (+2.8 pp) | ELEGIR n   666  -12.3 % z -1.86 (-1.0 pp)
+  principal ventaja ≥0.04                              p 0.46 | ENTRENO n   640   -6.5 % z -1.17 (+2.2 pp) | ELEGIR n   531  -10.5 % z -1.37 (+0.1 pp)
+  todos ventaja ≥0.00                                  p 0.50 | ENTRENO n  3186   -1.5 % z -0.54 (+2.6 pp) | ELEGIR n  1631   -9.7 % z -2.51 (+1.0 pp)
+  todos ventaja ≥0.02                                  p 0.48 | ENTRENO n  2032   -4.9 % z -1.64 (+2.3 pp) | ELEGIR n  1212   -9.2 % z -1.99 (+1.0 pp)
+  todos ventaja ≥0.04                                  p 0.47 | ENTRENO n  1347   -6.7 % z -1.90 (+2.0 pp) | ELEGIR n   924   -9.4 % z -1.71 (+1.4 pp)
+
+TOTAL: 20 familias, 92 variantes (81 con muestra) · pasan ENTRENO+ELEGIR 0 (azar ~2.0)

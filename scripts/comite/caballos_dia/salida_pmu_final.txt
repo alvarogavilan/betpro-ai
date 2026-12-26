@@ -1,0 +1,20 @@
+carreras 79627 participantes 903992 retención media 0.177 ROI a todo -23.7 cuota=dividendo? 1.0
+coef. último año {'logp': 0.984, 'logp2': -0.015, 'cajon_habitual': 0.029, 'cajon_dia': 0.014, 'jinete_mem': 0.031, 'jinete_pista': 0.007, 'jinete_dia': 0.012, 'entrenador_mem': 0.034, 'entrenador_pista': 0.029, 'entrenador_dia': 0.03, 'pareja': 0.014, 'caballo': 0.003, 'ult': -0.014, 'peso': -0.011, 'descanso': -0.005, 'debuta': 0.015, 'entr_30d': 0.022, 'jin_30d': 0.002, 'cambio_jin': 0.026, 'dia_dentro': 0.027, 'hab_dentro': 0.01, 'dia_fuera': -0.001, 'hab_fuera': 0.008, 'cajon_dia_dist': 0.012, 'cajon_15d': 0.018, 'cab_pista': 0.016, 'cab_dist': -0.007, 'sube_clase': -0.018, 'alarga': -0.004, 'favdia': 0.01}
+ENTRENO logloss mercado 2.0234 modelo 2.0157 carreras 15224
+  ev≥1     n  10466 plana  +0.3% z +0.09 | a ganar fijo  -3.1% z -1.32 | Kelly  +4.4% z +1.31 | A/E 1.18 cuota mediana 8.8
+  ev≥1.05  n   5635 plana  +8.2% z +1.79 | a ganar fijo  +4.9% z +1.40 | Kelly  +8.2% z +2.06 | A/E 1.27 cuota mediana 9.2
+  ev≥1.1   n   2934 plana +17.4% z +2.53 | a ganar fijo +11.1% z +2.23 | Kelly +13.8% z +2.53 | A/E 1.35 cuota mediana 9.5
+  ev≥1.15  n   1474 plana +26.1% z +2.58 | a ganar fijo +21.4% z +2.79 | Kelly +22.2% z +2.76 | A/E 1.47 cuota mediana 10.2
+  ev≥1.2   n    733 plana +38.9% z +2.49 | a ganar fijo +29.5% z +2.53 | Kelly +28.2% z +2.38 | A/E 1.59 cuota mediana 10.8
+ELEGIR logloss mercado 2.0185 modelo 2.011 carreras 19516
+  ev≥1     n   9794 plana  +2.0% z +0.62 | a ganar fijo  +1.6% z +0.62 | Kelly  +9.8% z +2.63 | A/E 1.22 cuota mediana 9.0
+  ev≥1.05  n   4657 plana  +7.7% z +1.52 | a ganar fijo  +6.9% z +1.79 | Kelly +12.3% z +2.68 | A/E 1.29 cuota mediana 9.4
+  ev≥1.1   n   2239 plana +13.3% z +1.76 | a ganar fijo +12.4% z +2.10 | Kelly +16.8% z +2.55 | A/E 1.35 cuota mediana 9.8
+  ev≥1.15  n   1041 plana +21.1% z +1.78 | a ganar fijo +18.1% z +1.96 | Kelly +22.9% z +2.27 | A/E 1.41 cuota mediana 10.0
+  ev≥1.2   n    453 plana +26.9% z +1.45 | a ganar fijo +23.1% z +1.60 | Kelly +29.7% z +1.88 | A/E 1.47 cuota mediana 10.6
+CIEGO logloss mercado 2.0015 modelo 1.993 carreras 19849
+  ev≥1     n   7095 plana  -1.1% z -0.30 | a ganar fijo  -3.2% z -1.22 | Kelly  +0.0% z +0.01 | A/E 1.15 cuota mediana 7.5
+  ev≥1.05  n   2845 plana  +6.5% z +1.07 | a ganar fijo  +1.8% z +0.42 | Kelly  +1.1% z +0.23 | A/E 1.21 cuota mediana 7.8
+  ev≥1.1   n   1082 plana  +3.6% z +0.40 | a ganar fijo  +6.4% z +0.86 | Kelly  +4.4% z +0.57 | A/E 1.26 cuota mediana 8.3
+  ev≥1.15  n    411 plana  +6.2% z +0.40 | a ganar fijo  -1.6% z -0.13 | Kelly  -7.2% z -0.58 | A/E 1.15 cuota mediana 8.7
+  ev≥1.2   n    163 plana  -6.4% z -0.27 | a ganar fijo -17.2% z -0.85 | Kelly -22.9% z -1.17 | A/E 0.96 cuota mediana 9.3
