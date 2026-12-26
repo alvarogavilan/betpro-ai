@@ -12271,5 +12271,101 @@
   "lon": 17.3495,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Artland-Arena|Quakenbruck|DEU": {
+  "nombre": "Artland-Arena",
+  "ciudad": "Quakenbruck",
+  "pais": "DEU",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.6775,
+  "lon": 7.9651,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rundsporthalle Bochum|Bochum|DEU": {
+  "nombre": "Rundsporthalle Bochum",
+  "ciudad": "Bochum",
+  "pais": "DEU",
+  "capacidad": 1532,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4908,
+  "lon": 7.2353,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "LahiTapiola Areena|Jyvaskyla|FIN": {
+  "nombre": "LahiTapiola Areena",
+  "ciudad": "Jyvaskyla",
+  "pais": "FIN",
+  "capacidad": 4618,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.1628,
+  "lon": 24.5365,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Lumon Areena|Kouvola|FIN": {
+  "nombre": "Lumon Areena",
+  "ciudad": "Kouvola",
+  "pais": "FIN",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.8725,
+  "lon": 26.7108,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Äijänsuo Arena|Rauma|FIN": {
+  "nombre": "Äijänsuo Arena",
+  "ciudad": "Rauma",
+  "pais": "FIN",
+  "capacidad": 5400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 61.1206,
+  "lon": 21.5031,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pavol Demitra Ice Stadium|Trencin|SVK": {
+  "nombre": "Pavol Demitra Ice Stadium",
+  "ciudad": "Trencin",
+  "pais": "SVK",
+  "capacidad": 6150,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.9006,
+  "lon": 18.0571,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Enersense Areena|Pori|FIN": {
+  "nombre": "Enersense Areena",
+  "ciudad": "Pori",
+  "pais": "FIN",
+  "capacidad": 6150,
+  "intentos": 1,
+  "v": 4,
+  "lat": 61.4736,
+  "lon": 21.7653,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ritarihalli|Hämeenlinna|FIN": {
+  "nombre": "Ritarihalli",
+  "ciudad": "Hämeenlinna",
+  "pais": "FIN",
+  "capacidad": 5360,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.995,
+  "lon": 24.4319,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
