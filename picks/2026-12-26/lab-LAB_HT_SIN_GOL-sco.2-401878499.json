@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-sco.2-401878499",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T15:30:21.570Z",
+ "inicio": "2026-12-26T15:30:21.570Z",
+ "partido": "Dunfermline Athletic – Raith Rovers",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.2",
+  "evento": "401878499",
+  "dia": "2026-12-26",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
