@@ -1,5 +1,5 @@
 """Familia M2: modelo ejecutable (ver PROTOCOLO.md, enmienda 2). Todo lo que usa se conoce a la hora programada; la orden va al BSP con límite o al libro.
-Uso: python3 -I modelo2.py <dir galgos> <dir trotones> <dir tiempo> <Greyhounds|Harness> <salida.json> [--ciego]"""
+Uso: python3 -I modelo2.py <dir galgos> <dir trotones> <dir tiempo> <Greyhounds|Harness> <salida.json> [--limpio] [--ciego]"""
 import sys, json, numpy as np, pandas as pd, lightgbm as lgb
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,6 +15,8 @@ for nom, v in C.items():
 F['lk'] = np.log(X.mid_prog).astype('float32'); F['mov'] = np.log(X.mid_prog / X.vwap).astype('float32'); F['spr'] = np.log(X.ly / X.bk).astype('float32'); F['pos'] = np.log(X.mid_prog / X.pmin).astype('float32'); F['hora'] = (X.prog / 3600).astype('float32')
 tv = np.bincount(k, X.vol.fillna(0))[k]; F['tvol'] = np.log1p(tv).astype('float32'); F['din'] = np.log((X.vol / tv).clip(lower=1e-6) * X.vwap).astype('float32')
 for c in ['tab', 'n', 'gaps', 'dist', 'rno', 'np', 'dias', 'll', 'vi', 'te', 'rk']: F[c] = X[c].astype('float32').values
+if '--limpio' in sys.argv:  # vwap, mínimo y volumen previos incluyen lo casado DESPUÉS de la hora programada: fuga
+    for c_ in ('mov', 'pos', 'tvol', 'din'): F.pop(c_)
 A = pd.DataFrame(F); del F; f = X.f.values; p = np.clip(p0, 1e-4, .995); of = np.log(p / (1 - p)); y = (f > 0).astype(int)
 a = ok & (X.fecha >= '2021-01-01').values & (X.fecha < '2022-10-01').values; b = ok & (X.fase == 'ENTRENO').values & (X.fecha >= '2022-10-01').values
 da = lgb.Dataset(A[a], y[a], init_score=of[a]); db = lgb.Dataset(A[b], y[b], init_score=of[b], reference=da)

@@ -57,3 +57,10 @@ pero NO puede aprobar. La sustituye **M2**, que sí se puede ejecutar:
 Probadas: 868 + 768 + 32 (M, sin derecho a aprobar) + 32 (M2) = 1.700 variantes. Pasan al CIEGO 11:
 t3 trotones número×pista×viento K20 todo ≤−0,2 colocado en contra · g9 galgos pista×banda K60 todo ≤−0,1 colocado en contra · g1 galgos cajón×pista×dist K20 todo ≤−0,2 ganador en contra ·
 p5 galgos debutante×pista×banda K20 todo ≤−0,1 colocado en contra · M2 al libro de la hora programada: trotones a favor >0,10; trotones en contra >0, >0,01, >0,02, >0,04; galgos a favor >0 y >0,03.
+
+## Enmienda 3, escrita DESPUÉS de abrir el CIEGO (corrige una fuga; solo puede quitar aprobados)
+En M2 «al libro de la hora programada» se colaron cuatro variables (movimiento frente al VWAP, distancia al mínimo, volumen total y cuota de volumen) que en los ficheros de Betfair
+abarcan hasta la salida REAL, unos 57 s después de la hora programada. Es información futura: todos los resultados de M2 al libro quedan ANULADOS, incluido el que pasaba el CIEGO.
+Se repite sin ellas (`--limpio`), 32 variantes más; con 6 celdas de trote francés, el total es 1.738. Se mira primero ELEGIR; el CIEGO solo si pasa ELEGIR, avisando de que ya se había abierto.
+Desenlace: sin las variables con fuga, 0 de 32 pasan ELEGIR. De las 4 reglas de memoria, solo g1 gana a ciegas (+4,5 %, z 3,11, n 1.313), pero cae a −2,1 % sin sus 5 mejores celdas y su umbral
+vecino (−0,15) pierde en ENTRENO: NO aprueba, queda como candidata para papel. Las tres de colocado pierden de −3 % a −13 % con 20 € propios (volumen BSP mediano 22-25 AUD).
