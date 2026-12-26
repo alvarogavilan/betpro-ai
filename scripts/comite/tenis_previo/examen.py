@@ -207,7 +207,7 @@ for e in E.values():
 DO = sorted([e for e in E.values() if e['niv'] == 'dobles' and any(b[0] in ('moneyline', 'set_handicap') for b in BT.get(e['id'], ()))], key=lambda e: e['ini'])
 if DO:
     import motor
-    a, b = DO[len(DO) // 2]['ini'], DO[3 * len(DO) // 4]['ini']; f0 = motor.fase; motor.fase = lambda t: 'E' if t < a else 'L' if t < b else 'C'; P('dobles', len(DO), 'cortes', datetime.fromtimestamp(a, timezone.utc).date(), datetime.fromtimestamp(b, timezone.utc).date())
+    DA, DB = DO[len(DO) // 2]['ini'], DO[3 * len(DO) // 4]['ini']; f0 = motor.fase; motor.fase = lambda t: 'E' if t < DA else 'L' if t < DB else 'C'; P('dobles', len(DO), 'cortes', datetime.fromtimestamp(DA, timezone.utc).date(), datetime.fromtimestamp(DB, timezone.utc).date())
     for e in DO:
         circ = 'principal' if re.search('ATP|WTA|Open|Garros|Wimbledon|Masters', e['tor']) or 'KXATPDOUBLES' in e['tor'] else 'resto'
         for l, (t_, w, li, p, c, y) in enumerate(BT[e['id']]):

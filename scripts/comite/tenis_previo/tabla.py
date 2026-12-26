@@ -88,7 +88,7 @@ for e in R:
     sc = marcador(e.get('marcador') or ''); X = e.get('X')
     if not e['dobles'] and X and e['gana'] is not None and len(sc) >= 2:
         w = e['gana']; bo5 = n == 'gs_m'; CIN.pon((t + 4 * 3600, sx, J[w], J[1 - w], X[w]['elo'] - X[1 - w]['elo'], ' '.join(f'{a}-{b}' if w == 0 else f'{b}-{a}' for a, b in sc), bo5, (su or '')[:5], c, str(MANO.get((sx, J[w]))), str(MANO.get((sx, J[1 - w]))), X[w]['rank'], X[1 - w]['rank']))
-    q = ultimo(e['ml']['ops'], -1, 1440, 0); q = q if q is not None else None; q = e.get('kq') if q is None else q; f['q'] = q; E[e['id']] = f; ch[n] += 1; upd = []
+    q = ultimo(e['ml']['ops'], -120.01, 2880, 0); q = q if q is not None else None; q = e.get('kq') if q is None else q; f['q'] = q; E[e['id']] = f; ch[n] += 1; upd = []
     for m in e['M'].values():
         tp = m['tipo'].replace('tennis_', ''); o = m['ops']
         if not len(o) or not m['lados'] or len(m['lados']) != 2: continue

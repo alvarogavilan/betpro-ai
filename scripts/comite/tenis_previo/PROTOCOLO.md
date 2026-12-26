@@ -39,3 +39,7 @@ Primera pasada con Polymarket: 15 familias, 1.884 variantes (642 con muestra), p
 - N8 nombre famoso: mejor ranking histórico ≤ 20 y hoy > 60 → en contra. N9 revancha: jugaron hace ≤ 60 días. N10 después de una gran sorpresa.
 - Índice único I = (diferencia de log-aces al saque) × (log-velocidad de la ciudad), umbrales 0,10 / 0,15 / 0,25, a favor de quien beneficia la pista. Y «≥2-0 en directos» en contra. Las dos se miran también en Kalshi con las mismas fases.
 - Dobles: precio casi solo desde mayo de 2026, así que llevan fases propias por fecha: 50 / 25 / 25 % de los partidos.
+
+## Antes de abrir el CIEGO (26/12/2026)
+Recuento definitivo en `salida/`: 3.434 variantes distintas con las dos fuentes juntas (3.154 solo Polymarket, 2.166 solo Kalshi). Corregido un sesgo: «favorito» se definía con el precio de −1 min (posterior a la compra) y fabricaba +56 %; ahora es el de −120 min.
+Se abre una sola vez para las 5 que pasan: «rinde menos en esta ciudad → en contra» [principal]; «más aces en pista lenta → en contra» [principal]; «viento ≥ 15 km/h, contra el favorito» [ITF]; «humedad ≥ 75 %, favorito gana el 1.er set» (todos y [principal]).
