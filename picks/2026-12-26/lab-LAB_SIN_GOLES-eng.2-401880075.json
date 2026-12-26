@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.2-401880075",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T14:09:58.986Z",
+ "inicio": "2026-12-26T14:09:58.986Z",
+ "partido": "Bolton Wanderers – Burnley",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 83)",
+ "cuota": 1.54,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880075",
+  "dia": "2026-12-26",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
