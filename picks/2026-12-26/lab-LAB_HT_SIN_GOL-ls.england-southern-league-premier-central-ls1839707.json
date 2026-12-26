@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.england-southern-league-premier-central-ls1839707",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-26T16:01:04.045Z",
+ "inicio": "2026-12-26T16:01:04.045Z",
+ "partido": "Real Bedford – Hitchin Town",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.england-southern-league-premier-central",
+  "evento": "ls1839707",
+  "dia": "2026-12-26",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
