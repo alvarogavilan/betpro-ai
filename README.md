@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 16:50 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-26 17:01 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 | directo_lab | Farnborough – Farnham Town | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Warrington Rylands – Warrington Town | Menos de 1,5 goles del partido (iba 0-1, min 87) | 1,34 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Spartans – Edinburgh City | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Yate Town – Bath City | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
@@ -149,7 +150,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-26 | directo_lab | Aston Villa – Leeds United | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2026-12-26 | directo_lab | Hebburn Town – South Shields | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-26 | directo_lab | Sheffield United – Middlesbrough | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
-| 2026-12-26 | directo_lab | Ho Chi Minh City FC – Binh Phuoc | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-26 | directo_lab | Ho Chi Minh City FC – Binh Phuoc | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-26 | directo_lab | Barry Town – Penybont | Menos de 2,5 goles del partido (iba 0-2, min 83) | 1,52 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-26 | directo_lab | Port FC – Uthai Thani FC | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-26 | directo_lab | Persijap Jepara – PSM Makassar | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
