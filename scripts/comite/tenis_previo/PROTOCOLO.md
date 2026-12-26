@@ -43,3 +43,8 @@ Primera pasada con Polymarket: 15 familias, 1.884 variantes (642 con muestra), p
 ## Antes de abrir el CIEGO (26/12/2026)
 Recuento definitivo en `salida/`: 3.434 variantes distintas con las dos fuentes juntas (3.154 solo Polymarket, 2.166 solo Kalshi). Corregido un sesgo: «favorito» se definía con el precio de −1 min (posterior a la compra) y fabricaba +56 %; ahora es el de −120 min.
 Se abre una sola vez para las 5 que pasan: «rinde menos en esta ciudad → en contra» [principal]; «más aces en pista lenta → en contra» [principal]; «viento ≥ 15 km/h, contra el favorito» [ITF]; «humedad ≥ 75 %, favorito gana el 1.er set» (todos y [principal]).
+
+## Cierre (26/12/2026): no aprueba nada
+Las 5 candidatas fallan a ciegas (−2,0 a −22,9 %; `salida/`). Pasaron 5 donde por azar se esperaban unas 30: el coste pesa más que cualquier señal.
+Hipótesis para papel, con su CIEGO **sin abrir** porque no pasó ENTRENO: índice pista × saque ≥ 0,25 → a favor del beneficiado (`examen.py`, familia I). Contra el precio medio +4,7 pp (n 579, z 2,5), pero con coste +1,2 % (n 360, z 0,2) y +12,8 % (n 149, z 1,5).
+Reproducir: `velocidad.py` → `fisico.py`; `kalshi_prep.py` → `tabla.py` → `examen.py` (FUENTE=P|K|PK, TIEMPO=…) y `sin_coste.py`. Datos: release `tenis-fondo` (kalshi_previo, kalshi_set1, tiempo_ciudades).

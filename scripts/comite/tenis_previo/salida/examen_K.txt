@@ -1,0 +1,141 @@
+tiempo por ciudad 40071 usables 38097
+dobles 1645 cortes 2026-10-20 2026-11-17
+
+== D1 dobles: 20 variantes, 0 con muestra, pasan 0, aprueban 0
+
+== D1b dobles: 23 variantes, 19 con muestra, pasan 0, aprueban 0
+
+== H1 horas reales de descanso: 30 variantes, 2 con muestra, pasan 0, aprueban 0
+  ≤20 h y el rival ≥5 h más → a favor                  p 0.47 | ENTRENO n   131   -4.5 % z -0.44 (-1.7 pp) | ELEGIR n    87  +11.7 % z +0.90 (+10.3 pp)
+
+== H2 hora local: 66 variantes, 44 con muestra, pasan 0, aprueban 0
+
+== I índice pista × saque: 120 variantes, 58 con muestra, pasan 0, aprueban 0
+  I ≥0.1 hombres → a favor [principal]                 p 0.53 | ENTRENO n   239   -3.4 % z -0.47 (-1.4 pp) | ELEGIR n    47  +18.4 % z +1.09 (+9.7 pp)
+  I ≥0.15, el perjudicado → 1.er set                   p 0.49 | ENTRENO n   102  -11.6 % z -1.16 (-3.6 pp) | ELEGIR n    99  +14.3 % z +1.22 (+8.4 pp)
+  I ≥0.25 (fav) → a favor                              p 0.68 | ENTRENO n   146   -2.0 % z -0.36 (+0.8 pp) | ELEGIR n    65  +10.6 % z +1.24 (+7.3 pp)
+  I ≥0.25 (nofav) → a favor                            p 0.32 | ENTRENO n   190   +4.8 % z +0.41 (+3.6 pp) | ELEGIR n    52  +22.4 % z +1.06 (+9.0 pp)
+  I ≥0.25 hombres (fav) → a favor                      p 0.68 | ENTRENO n    80   -5.1 % z -0.66 (-0.9 pp) | ELEGIR n    45  +16.1 % z +1.65 (+10.8 pp)
+  I ≥0.25 hombres → a favor                            p 0.50 | ENTRENO n   195   -4.5 % z -0.51 (+0.1 pp) | ELEGIR n    74  +25.4 % z +1.95 (+12.4 pp)
+  I ≥0.25 hombres → a favor [menor]                    p 0.50 | ENTRENO n   175   -5.5 % z -0.58 (-0.7 pp) | ELEGIR n    64  +26.1 % z +1.82 (+12.2 pp)
+  I ≥0.25 → a favor                                    p 0.50 | ENTRENO n   336   +1.8 % z +0.26 (+2.4 pp) | ELEGIR n   117  +15.8 % z +1.51 (+8.0 pp)
+  I ≥0.25 → a favor [menor]                            p 0.49 | ENTRENO n   268   +1.0 % z +0.13 (+1.8 pp) | ELEGIR n    87  +20.6 % z +1.63 (+10.3 pp)
+
+== K1 calibración: 511 variantes, 91 con muestra, pasan 0, aprueban 0
+  first_set_winner fav 0.70-0.85 [menor]               p 0.76 | ENTRENO n   126   -9.9 % z -1.84 (-6.1 pp) | ELEGIR n   127   +3.9 % z +0.82 (+4.1 pp)
+  game_handicap − fav 0.55-0.70                        p 0.59 | ENTRENO n   128   -3.7 % z -0.51 (-0.4 pp) | ELEGIR n   215   +6.5 % z +1.21 (+5.7 pp)
+  game_handicap − fav 0.55-0.70 [principal]            p 0.59 | ENTRENO n    88   -3.3 % z -0.37 (-0.3 pp) | ELEGIR n   159   +7.6 % z +1.22 (+6.3 pp)
+  match_totals Menos 0.55-0.70                         p 0.59 | ENTRENO n   125  +12.7 % z +1.76 (+9.1 pp) | ELEGIR n   535   -0.8 % z -0.22 (+1.3 pp)
+  match_totals Menos 0.55-0.70 [principal]             p 0.60 | ENTRENO n    84  +17.5 % z +2.02 (+11.8 pp) | ELEGIR n   373   -3.2 % z -0.77 (-0.3 pp)
+  moneyline fav 0.85-0.96 [principal]                  p 0.90 | ENTRENO n   606   -1.4 % z -1.01 (-0.7 pp) | ELEGIR n   173   +3.2 % z +1.49 (+3.5 pp)
+
+== M1 memoria del jugador: 112 variantes, 106 con muestra, pasan 0, aprueban 0
+  diferencia de memorias ≥0.15 (nofav) → en contra     p 0.68 | ENTRENO n   276   -7.3 % z -1.66 (-3.6 pp) | ELEGIR n   240   +3.8 % z +0.87 (+4.1 pp)
+  diferencia de memorias ≥0.15 → en contra             p 0.49 | ENTRENO n   623   -6.9 % z -1.38 (-1.3 pp) | ELEGIR n   523   +6.1 % z +1.04 (+3.1 pp)
+  diferencia de memorias ≥0.15 → en contra [principal] p 0.47 | ENTRENO n   314   -6.3 % z -0.80 (-1.4 pp) | ELEGIR n   151  +21.2 % z +1.62 (+7.3 pp)
+  rinde menos que su precio ≤−0.05 (k10, n≥15) (fav) → en contra p 0.32 | ENTRENO n   443   +6.4 % z +0.82 (+2.1 pp) | ELEGIR n   687  -19.2 % z -3.60 (-4.0 pp)
+  rinde menos que su precio ≤−0.05 (k10, n≥15) → en contra p 0.47 | ENTRENO n   711   +4.1 % z +0.81 (+2.1 pp) | ELEGIR n  1153  -10.1 % z -2.95 (-1.3 pp)
+  rinde menos que su precio ≤−0.05 (k10, n≥15) → en contra [principal] p 0.51 | ENTRENO n   342   +8.6 % z +1.26 (+3.6 pp) | ELEGIR n   350  -13.0 % z -2.32 (-2.6 pp)
+  rinde menos que su precio ≤−0.05 (k10, n≥5) (fav) → a favor p 0.69 | ENTRENO n  1284   -5.7 % z -2.91 (-2.6 pp) | ELEGIR n  1029   +2.6 % z +1.19 (+2.9 pp)
+  rinde menos que su precio ≤−0.05 (k10, n≥5) → en contra [principal] p 0.51 | ENTRENO n   829   +6.0 % z +1.33 (+3.0 pp) | ELEGIR n   396   -8.6 % z -1.56 (-1.5 pp)
+  rinde menos que su precio ≤−0.05 (k20, n≥15) → en contra p 0.47 | ENTRENO n   478   +7.9 % z +1.27 (+2.6 pp) | ELEGIR n   807  -12.7 % z -3.31 (-2.1 pp)
+  rinde menos que su precio ≤−0.05 (k20, n≥15) → en contra [principal] p 0.50 | ENTRENO n   258  +11.6 % z +1.41 (+3.4 pp) | ELEGIR n   246  -18.0 % z -2.73 (-4.5 pp)
+  rinde menos que su precio ≤−0.05 (k20, n≥5) → en contra [principal] p 0.51 | ENTRENO n   550   +5.6 % z +0.94 (+2.0 pp) | ELEGIR n   273  -12.0 % z -1.81 (-2.4 pp)
+  rinde menos que su precio ≤−0.1 (k10, n≥15) → en contra [principal] p 0.50 | ENTRENO n   145   +9.1 % z +0.82 (+2.2 pp) | ELEGIR n    91  -13.2 % z -1.16 (-2.6 pp)
+
+== M2 memoria de juegos de los dos: 62 variantes, 14 con muestra, pasan 0, aprueban 0
+  suma ≥+0.05 → Menos match_totals                     p 0.54 | ENTRENO n   128   +8.8 % z +1.07 (+6.9 pp) | ELEGIR n   455   -0.2 % z -0.04 (+2.0 pp)
+  suma ≥+0.05 → Menos match_totals [principal]         p 0.54 | ENTRENO n    94  +11.9 % z +1.23 (+8.6 pp) | ELEGIR n   315   -2.9 % z -0.57 (+0.4 pp)
+  suma ≥+0.1 → Menos match_totals                      p 0.54 | ENTRENO n    91  +20.7 % z +2.18 (+13.1 pp) | ELEGIR n   310   +1.5 % z +0.29 (+3.1 pp)
+
+== M3 memoria del torneo: 30 variantes, 4 con muestra, pasan 0, aprueban 0
+
+== M4 enfrentamientos previos: 40 variantes, 36 con muestra, pasan 0, aprueban 0
+  gana los directos por ≥2 → en contra [menor]         p 0.43 | ENTRENO n   331   +5.6 % z +0.81 (+4.9 pp) | ELEGIR n   146  -11.0 % z -1.19 (-0.1 pp)
+  gana los directos por ≥2 → en contra [principal]     p 0.38 | ENTRENO n   790   -6.8 % z -1.16 (-1.6 pp) | ELEGIR n   206  +15.2 % z +1.58 (+9.0 pp)
+  gana los directos por ≥3 (fav) → en contra           p 0.29 | ENTRENO n   289   +0.7 % z +0.06 (+0.9 pp) | ELEGIR n    83  +24.7 % z +1.32 (+10.2 pp)
+  gana los directos por ≥3 → en contra                 p 0.35 | ENTRENO n   352   -0.9 % z -0.09 (+0.1 pp) | ELEGIR n   104  +18.6 % z +1.21 (+7.9 pp)
+  gana los directos por ≥3 → en contra [principal]     p 0.33 | ENTRENO n   289   -1.9 % z -0.16 (-0.8 pp) | ELEGIR n    73  +28.1 % z +1.41 (+10.2 pp)
+  ≥2-0 en directos → en contra [principal]             p 0.38 | ENTRENO n   539   -4.3 % z -0.62 (-0.1 pp) | ELEGIR n   146  +12.3 % z +1.13 (+8.8 pp)
+
+== N1 arranque: 38 variantes, 8 con muestra, pasan 0, aprueban 0
+  arranca mejor ≥0.08 → gana 1.er set                  p 0.55 | ENTRENO n    86   +8.8 % z +0.82 (+5.1 pp) | ELEGIR n   101   -0.1 % z -0.01 (+3.6 pp)
+
+== N10 tras sorpresa: 20 variantes, 16 con muestra, pasan 0, aprueban 0
+  viene de dar una gran sorpresa → a favor [principal] p 0.36 | ENTRENO n   123  -23.2 % z -1.85 (-5.2 pp) | ELEGIR n    58  +30.2 % z +1.01 (+7.1 pp)
+
+== N2 tres sets: 30 variantes, 12 con muestra, pasan 0, aprueban 0
+  costumbre de 3 sets ≤−0.04 → no fav +1,5 [principal] p 0.57 | ENTRENO n   114  +10.1 % z +1.08 (+6.7 pp) | ELEGIR n   405   -5.5 % z -1.26 (-1.1 pp)
+  costumbre de 3 sets ≤−0.08 → no fav +1,5 [principal] p 0.57 | ENTRENO n   102  +11.6 % z +1.16 (+6.5 pp) | ELEGIR n   374   -5.0 % z -1.11 (-0.6 pp)
+
+== N3 partidos largos: 52 variantes, 12 con muestra, pasan 0, aprueban 0
+
+== N4 memoria contra zurdos: 40 variantes, 32 con muestra, pasan 0, aprueban 0
+  rinde menos contra zurdos ≤−0.04 (nofav) → en contra p 0.66 | ENTRENO n   315   +1.3 % z +0.34 (+2.5 pp) | ELEGIR n   100   +6.5 % z +0.87 (+5.4 pp)
+  rinde más contra zurdos ≥0.04 (fav) → a favor        p 0.68 | ENTRENO n   269   +3.7 % z +0.90 (+3.4 pp) | ELEGIR n   125   +4.4 % z +0.72 (+3.6 pp)
+  rinde más contra zurdos ≥0.04 (nofav) → en contra    p 0.66 | ENTRENO n   236   -5.2 % z -1.08 (-1.5 pp) | ELEGIR n    86   +6.9 % z +0.93 (+6.2 pp)
+  rinde más contra zurdos ≥0.08 (fav) → a favor        p 0.69 | ENTRENO n   113  +11.8 % z +1.97 (+8.6 pp) | ELEGIR n    40   -2.2 % z -0.22 (+0.7 pp)
+
+== N5 memoria en la ciudad: 40 variantes, 40 con muestra, pasan 0, aprueban 0
+  rinde menos aquí ≤−0.12 → en contra [principal]      p 0.50 | ENTRENO n   255   +4.2 % z +0.43 (+0.9 pp) | ELEGIR n    44  +34.7 % z +1.29 (+4.0 pp)
+
+== N6 cinco sets: 8 variantes, 0 con muestra, pasan 0, aprueban 0
+
+== N7 suerte reciente: 40 variantes, 40 con muestra, pasan 0, aprueban 0
+  gana menos de lo que juega ≤−0.2 (fav) → a favor     p 0.70 | ENTRENO n   727   -3.8 % z -1.51 (-1.0 pp) | ELEGIR n   262   +3.6 % z +0.92 (+3.6 pp)
+  gana más de lo que juega ≥0.1 (fav) → a favor        p 0.66 | ENTRENO n  1022   -4.7 % z -2.06 (-1.9 pp) | ELEGIR n   502   +4.9 % z +1.52 (+4.5 pp)
+  gana más de lo que juega ≥0.2 (nofav) → en contra    p 0.69 | ENTRENO n   438   -3.6 % z -1.14 (-0.9 pp) | ELEGIR n   182   +4.0 % z +0.81 (+4.6 pp)
+
+== N8 nombre famoso: 30 variantes, 26 con muestra, pasan 0, aprueban 0
+  fue top-10 y hoy >40 (fav) → en contra               p 0.33 | ENTRENO n   247   +8.2 % z +0.86 (+4.2 pp) | ELEGIR n    88  -13.8 % z -0.92 (-0.8 pp)
+  fue top-20 y hoy >60 (fav) → en contra               p 0.33 | ENTRENO n   367   +6.2 % z +0.84 (+3.9 pp) | ELEGIR n   109  -20.5 % z -1.56 (-3.9 pp)
+  fue top-50 y hoy >150 (fav) → a favor                p 0.69 | ENTRENO n   393   +0.2 % z +0.06 (+2.0 pp) | ELEGIR n   171   +7.2 % z +1.46 (+5.3 pp)
+
+== N9 revancha: 20 variantes, 20 con muestra, pasan 0, aprueban 0
+
+== R1 riesgo de retirada: 32 variantes, 8 con muestra, pasan 0, aprueban 0
+
+== V1 sacador × pista: 176 variantes, 148 con muestra, pasan 1, aprueban 0
+  más aces ≥0.25 en lenta ≤−0,10 → en contra [principal] p 0.44 | ENTRENO n   562   +6.2 % z +1.00 (+2.8 pp) | ELEGIR n    83  +18.8 % z +1.19 (+5.5 pp)
+  más aces ≥0.5 en lenta ≤−0,10 → en contra [principal] p 0.42 | ENTRENO n   368   +9.3 % z +1.12 (+3.1 pp) | ELEGIR n    56  +33.8 % z +1.60 (+9.9 pp) | CIEGO n    62  -19.4 % z -0.72 (-9.3 pp)  ← pasa
+  más aces ≥0.5 en muy rápida ≥+0,20 (fav) → a favor   p 0.70 | ENTRENO n   168   -1.9 % z -0.37 (+0.3 pp) | ELEGIR n    66   +8.2 % z +1.01 (+6.8 pp)
+  más aces ≥0.5 en rápida ≥+0,10 (fav) → a favor       p 0.69 | ENTRENO n   590   -6.8 % z -2.38 (-3.1 pp) | ELEGIR n   228   +5.2 % z +1.17 (+5.2 pp)
+  más aces ≥0.8 en lenta ≤−0,10 → en contra            p 0.43 | ENTRENO n   491   -5.9 % z -0.94 (-0.8 pp) | ELEGIR n   181  +13.7 % z +1.35 (+5.9 pp)
+  más aces ≥0.8 en lenta ≤−0,10 → en contra [menor]    p 0.44 | ENTRENO n   304   -5.8 % z -0.75 (-0.6 pp) | ELEGIR n   152  +16.1 % z +1.45 (+7.0 pp)
+  más aces ≥0.8 en muy lenta ≤−0,20 → en contra        p 0.43 | ENTRENO n   239   -7.6 % z -0.90 (-0.8 pp) | ELEGIR n    47  +61.7 % z +2.54 (+21.1 pp)
+  más aces ≥0.8 en muy lenta ≤−0,20 → en contra [menor] p 0.43 | ENTRENO n   189  -11.2 % z -1.28 (-1.5 pp) | ELEGIR n    47  +61.7 % z +2.54 (+21.1 pp)
+  más aces ≥0.8 en muy rápida ≥+0,20 → a favor         p 0.58 | ENTRENO n   123  +11.3 % z +1.33 (+8.7 pp) | ELEGIR n    63   +2.6 % z +0.21 (+2.3 pp)
+
+== V2 pista → juegos y sets: 84 variantes, 10 con muestra, pasan 0, aprueban 0
+
+== V3 hándicap × pista: 112 variantes, 17 con muestra, pasan 0, aprueban 0
+  dos sacadores, fav → 1.er set [menor]                p 0.64 | ENTRENO n   108   +6.6 % z +0.91 (+5.3 pp) | ELEGIR n    98   -1.2 % z -0.17 (+0.4 pp)
+  restador en lenta ≤−0,10 → 1.er set                  p 0.46 | ENTRENO n   136   +2.4 % z +0.26 (+4.6 pp) | ELEGIR n    72  +29.1 % z +1.74 (+10.6 pp)
+  restador en lenta ≤−0,10 → 1.er set [principal]      p 0.44 | ENTRENO n   100   +4.3 % z +0.38 (+5.8 pp) | ELEGIR n    52  +41.2 % z +2.05 (+15.8 pp)
+
+== V4 cambio de velocidad: 32 variantes, 16 con muestra, pasan 0, aprueban 0
+  pasa a pista más rápida ≥0.2 y el rival ya adaptado (fav) → en contra p 0.33 | ENTRENO n   130  -20.6 % z -1.84 (-3.9 pp) | ELEGIR n    46  +58.7 % z +2.39 (+21.6 pp)
+  pasa a pista más rápida ≥0.2 y el rival ya adaptado → en contra p 0.50 | ENTRENO n   219  -12.4 % z -1.71 (-1.6 pp) | ELEGIR n   112  +24.4 % z +2.12 (+9.9 pp)
+
+== V5 especialista de esa velocidad: 22 variantes, 22 con muestra, pasan 0, aprueban 0
+
+== W1 tiempo: 340 variantes, 112 con muestra, pasan 2, aprueban 0
+  humedad <35, sacador → a favor [principal]           p 0.60 | ENTRENO n   266  -10.8 % z -1.94 (-3.7 pp) | ELEGIR n    62  +16.2 % z +1.47 (+11.9 pp)
+  humedad ≥75, favorito → 1.er set                     p 0.65 | ENTRENO n   111   +7.2 % z +1.03 (+6.1 pp) | ELEGIR n   350   +8.5 % z +2.22 (+6.4 pp) | CIEGO n   278   -2.0 % z -0.47 (+0.1 pp)  ← pasa
+  humedad ≥75, favorito → 1.er set [principal]         p 0.66 | ENTRENO n    95  +10.3 % z +1.41 (+8.1 pp) | ELEGIR n   292   +8.1 % z +1.96 (+6.3 pp) | CIEGO n   119   -3.8 % z -0.58 (-0.8 pp)  ← pasa
+  humedad ≥75, sacador → a favor [menor]               p 0.54 | ENTRENO n   221   -3.5 % z -0.50 (-0.6 pp) | ELEGIR n   175  +13.0 % z +1.45 (+5.2 pp)
+  racha ≥40, no favorito → 1.er set                    p 0.38 | ENTRENO n   175   -4.5 % z -0.50 (+1.8 pp) | ELEGIR n   122  +11.4 % z +0.88 (+3.5 pp)
+  viento <8 → Más match_totals [principal]             p 0.45 | ENTRENO n    82   +8.6 % z +0.84 (+6.7 pp) | ELEGIR n   454   -7.3 % z -1.43 (-0.8 pp)
+  viento <8, favorito → 1.er set                       p 0.65 | ENTRENO n   471   -6.8 % z -1.98 (-3.1 pp) | ELEGIR n   643   +4.2 % z +1.45 (+4.1 pp)
+  viento <8, favorito → 1.er set [principal]           p 0.65 | ENTRENO n   392   -9.7 % z -2.59 (-5.0 pp) | ELEGIR n   533   +3.8 % z +1.18 (+4.2 pp)
+  viento <8, favorito → a favor                        p 0.68 | ENTRENO n  2134   -3.2 % z -2.14 (-0.7 pp) | ELEGIR n  1613   +1.8 % z +1.01 (+2.3 pp)
+  viento <8, favorito → a favor [menor]                p 0.68 | ENTRENO n  1216   -3.3 % z -1.64 (-0.5 pp) | ELEGIR n  1058   +3.7 % z +1.70 (+3.5 pp)
+  viento ≥15 km/h, no favorito → 1.er set              p 0.38 | ENTRENO n   209   -6.6 % z -0.80 (+0.5 pp) | ELEGIR n   137  +21.4 % z +1.56 (+5.4 pp)
+  viento ≥15 km/h, no favorito → 1.er set [principal]  p 0.39 | ENTRENO n   179   -7.6 % z -0.87 (-0.1 pp) | ELEGIR n   131  +16.6 % z +1.21 (+4.1 pp)
+  viento ≥15 km/h, sacador → en contra [menor]         p 0.46 | ENTRENO n   353   +6.5 % z +0.83 (+1.2 pp) | ELEGIR n   230   -1.1 % z -0.12 (-2.3 pp)
+  viento ≥20, sacador → en contra [menor]              p 0.45 | ENTRENO n   152  +14.3 % z +1.12 (+3.1 pp) | ELEGIR n    56   +4.1 % z +0.25 (+4.5 pp)
+
+== Z1 zurdo contra diestro: 36 variantes, 18 con muestra, pasan 0, aprueban 0
+  zurdo (hard) (fav) → a favor                         p 0.67 | ENTRENO n   268   +2.1 % z +0.49 (+2.8 pp) | ELEGIR n   212   +6.7 % z +1.37 (+5.2 pp)
+
+TOTAL: 28 familias, 2166 variantes (931 con muestra) · pasan ENTRENO+ELEGIR 3 (azar ~23.5) · aprueban 0 (azar ~1.18)
