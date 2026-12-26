@@ -38,10 +38,10 @@ def primavera():
         log(y, n)
     V = 'temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation'
     for (la, lo), ys in S.items():
-        for y in sorted(ys):
+        for y in sorted(ys & set(range(2020, 2026))):
             for q, u in (('era5', 'https://archive-api.open-meteo.com/v1/archive'), ('prev', 'https://historical-forecast-api.open-meteo.com/v1/forecast')):
-                if q == 'prev' and y < 2022: continue
-                d = get(f'{u}?latitude={la}&longitude={lo}&start_date={y}-02-18&end_date={y}-04-07&hourly={V}&wind_speed_unit=mph&timezone=UTC', .4)
+                if (q == 'prev') != (y >= 2022) or time.time() - T0 > 3000: continue
+                d = get(f'{u}?latitude={la}&longitude={lo}&start_date={y}-02-18&end_date={y}-04-07&hourly={V}&wind_speed_unit=mph&timezone=UTC', .25, 2)
                 if d and d.get('hourly'): w(dict(q=q, lat=la, lon=lo, temp=y, **d['hourly']))
     log('sedes', len(S))
 def espn():
