@@ -10528,7 +10528,7 @@
   "ciudad": null,
   "pais": "AZE",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10567,5 +10567,101 @@
   "lon": -111.9011,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Buriram United|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 14.9943,
+  "lon": 103.1039,
+  "fuente": "ciudad-equipo:Buriram",
+  "cubierta": false
+ },
+ "equipo|Phrae United|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 18.1459,
+  "lon": 100.141,
+  "fuente": "ciudad-equipo:Phrae",
+  "cubierta": false
+ },
+ "equipo|Kanchanaburi Power FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 14.0041,
+  "lon": 99.5483,
+  "fuente": "ciudad-equipo:Kanchanaburi",
+  "cubierta": false
+ },
+ "equipo|Prachuap FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Deeside Stadium|Wales|": {
+  "nombre": "Deeside Stadium",
+  "ciudad": "Wales",
+  "pais": null,
+  "capacidad": 420,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.2253,
+  "lon": -3.077,
+  "fuente": "wikipedia:Deeside Stadium",
+  "cubierta": false
+ },
+ "equipo|Holywell Town|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Llandudno Town|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.325,
+  "lon": -3.8315,
+  "fuente": "ciudad-equipo:Llandudno",
+  "cubierta": false
+ },
+ "equipo|Cambrian United F.C|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Bridge Meadow Stadium|World|": {
+  "nombre": "Bridge Meadow Stadium",
+  "ciudad": "World",
+  "pais": null,
+  "capacidad": 2000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
