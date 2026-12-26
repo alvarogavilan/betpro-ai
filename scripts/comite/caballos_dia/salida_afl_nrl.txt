@@ -1,0 +1,35 @@
+variantes 810 pasan 4 por azar ≈ 20
+NRL T mes 5 2 ambos | ENT n 162 ROI +10.1% z +1.39 | ELE n 113 ROI +9.8% z +1.10 | CIE n 59 ROI -9.5% z -0.76
+NRL T mes 5 2 Menos/visita | ENT n 110 ROI +14.5% z +1.65 | ELE n 64 ROI +18.8% z +1.62 | CIE n 41 ROI -6.8% z -0.45
+NRL T mes 10 2 Menos/visita | ENT n 88 ROI +11.4% z +1.14 | ELE n 64 ROI +18.8% z +1.62 | CIE n 40 ROI -9.3% z -0.61
+NRL T mes 20 1 Menos/visita | ENT n 127 ROI +9.2% z +1.12 | ELE n 91 ROI +13.2% z +1.34 | CIE n 91 ROI +8.3% z +0.84
+   AFL T estadio | ENT n 81 ROI -1.7% z -0.16 | ELE n 33 ROI +8.5% z +0.51
+   AFL T estadio×noche | ENT n 91 ROI -10.0% z -1.00 | ELE n 68 ROI -5.3% z -0.46
+   AFL T estadio×viento | ENT n 60 ROI -5.4% z -0.43 | ELE n 46 ROI +3.4% z +0.24
+   AFL T estadio×lluvia | ENT n 78 ROI +4.6% z +0.43 | ELE n 30 ROI +13.1% z +0.76
+   AFL T local | ENT n 97 ROI -4.4% z -0.46 | ELE n 87 ROI -6.3% z -0.62
+   AFL T pareja | ENT n 20 ROI -15.0% z -0.70 | ELE n 87 ROI -7.4% z -0.72
+   AFL T día de semana×noche | ENT n 20 ROI -33.4% z -1.60 | ELE n 7 ROI -17.6% z -0.45
+   AFL T mes | ENT n 53 ROI -2.5% z -0.19 | ELE n 1 ROI +nan% z +nan
+   AFL T equipos | ENT n 131 ROI -13.1% z -1.58 | ELE n 94 ROI +1.6% z +0.16
+   AFL M estadio | ENT n 74 ROI -8.7% z -0.77 | ELE n 43 ROI -5.9% z -0.40
+   AFL M estadio×noche | ENT n 69 ROI -16.0% z -1.38 | ELE n 62 ROI -6.7% z -0.54
+   AFL M estadio×viento | ENT n 110 ROI -16.0% z -1.75 | ELE n 60 ROI -10.0% z -0.80
+   AFL M estadio×lluvia | ENT n 75 ROI -10.0% z -0.89 | ELE n 47 ROI -17.9% z -1.27
+   AFL M local | ENT n 85 ROI -20.4% z -1.97 | ELE n 60 ROI -19.7% z -1.59
+   AFL M día de semana×noche | ENT n 32 ROI -27.8% z -1.66 | ELE n 51 ROI +24.7% z +1.89
+   NRL T estadio | ENT n 77 ROI +0.1% z +0.01 | ELE n 52 ROI -19.2% z -1.45
+   NRL T estadio×noche | ENT n 56 ROI +2.9% z +0.24 | ELE n 68 ROI -9.2% z -0.79
+   NRL T estadio×viento | ENT n 69 ROI +3.2% z +0.29 | ELE n 76 ROI -19.8% z -1.82
+   NRL T estadio×lluvia | ENT n 82 ROI +5.8% z +0.55 | ELE n 59 ROI -16.0% z -1.29
+   NRL T local | ENT n 133 ROI +4.0% z +0.49 | ELE n 96 ROI -10.8% z -1.11
+   NRL T pareja | ENT n 29 ROI -35.2% z -2.08 | ELE n 98 ROI -2.2% z -0.22
+   NRL T día de semana×noche | ENT n 22 ROI -5.0% z -0.24 | ELE n 15 ROI -48.3% z -2.11
+   NRL T mes | ENT n 109 ROI +10.5% z +1.18 | ELE n 93 ROI +6.6% z +0.66
+   NRL T equipos | ENT n 149 ROI -10.7% z -1.40 | ELE n 107 ROI -14.4% z -1.56
+   NRL M estadio | ENT n 100 ROI -8.5% z -0.88 | ELE n 115 ROI -8.1% z -0.90
+   NRL M estadio×noche | ENT n 103 ROI -11.5% z -1.22 | ELE n 106 ROI -15.1% z -1.63
+   NRL M estadio×viento | ENT n 74 ROI -14.4% z -1.29 | ELE n 107 ROI -2.4% z -0.25
+   NRL M estadio×lluvia | ENT n 110 ROI -1.1% z -0.12 | ELE n 145 ROI -6.1% z -0.76
+   NRL M local | ENT n 134 ROI -3.5% z -0.42 | ELE n 80 ROI +0.8% z +0.07
+   NRL M día de semana×noche | ENT n 214 ROI +4.1% z +0.64 | ELE n 132 ROI -14.1% z -1.69
