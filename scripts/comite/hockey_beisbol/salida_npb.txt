@@ -1,0 +1,8 @@
+npb eventos 374 descartes {'sin partido único': 1}
+partidos con precio 373 margen medio entre compra y venta 0.062 sin tiempo 2
+REGLA Más: ≥30 °C abierto o viento ≥6 en los 4 n    32 59.4%   +3.0% z +0.19 · carreras − línea 0.91
+REGLA Menos: <12 °C                            n     0  nan%   +nan% z  +nan · carreras − línea 
+  solo calor                                   n    31 61.3%   +6.3% z +0.40 · carreras − línea 1.02
+  solo viento                                  n     1  nan%   +nan% z  +nan · carreras − línea -2.5
+control: todo Más                              n   373 47.2%  -12.5% z -2.55 · carreras − línea 0.29
+control: todo Menos                            n   373 52.8%   -4.1% z -0.86 · carreras − línea 0.29

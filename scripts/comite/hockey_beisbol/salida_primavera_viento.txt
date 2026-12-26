@@ -1,0 +1,12 @@
+parques con orientación 12 de 16
+con viento previsto 544 · correlación con carreras − línea (ENTRENO y ELEGIR) {1: {'s': 0.165, 'o': 0.09}, 2: {'s': 0.207, 'o': 0.093}}
+previsto hacia fuera ≥6 → Más                                  | n    82 58.0%  +10.0% z +0.97 | n    36 66.7%  +27.8% z +1.82
+previsto hacia dentro ≥6 → Menos                               | n    48 73.9%  +40.0% z +3.30 | n    22 76.2%  +43.0% z +2.47 | CIEGO n    32 62.5%  +17.9% z +1.09 2024:+35(21) 2025:-15(11)
+previsto, los dos lados ≥6                                     | n   130 63.8%  +21.1% z +2.64 | n    58 70.2%  +33.5% z +2.91 | CIEGO n    85 56.5%   +6.8% z +0.67 2024:+28(46) 2025:-18(39)
+previsto hacia fuera ≥10 → Más                                 | n    40 64.1%  +22.0% z +1.51 | n    12  nan%   +nan% z  +nan
+previsto hacia dentro ≥10 → Menos                              | n    19  nan%   +nan% z  +nan | n     8  nan%   +nan% z  +nan
+previsto, los dos lados ≥10                                    | n    59 67.2%  +27.9% z +2.38 | n    20  nan%   +nan% z  +nan
+etiqueta oficial, los dos lados ≥8                             | n   212 55.0%   +4.7% z +0.73 | n    85 51.8%   -1.3% z -0.12
+etiqueta oficial, los dos lados ≥10                            | n   155 55.8%   +6.2% z +0.82 | n    59 56.1%   +6.6% z +0.54
+
+Primavera, viento: variantes 8 · pasan ENTRENO+ELEGIR 2 (azar ~0.2)

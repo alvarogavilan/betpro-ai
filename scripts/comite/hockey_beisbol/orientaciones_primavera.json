@@ -1,0 +1,121 @@
+{
+"4309": {
+"nombre": "JetBlue Park",
+"lat": 26.55092,
+"lon": -81.76225,
+"grados_hacia_centro": 101.7,
+"muestras": 75
+},
+"2511": {
+"nombre": "Publix Field at Joker Marchant Stadium",
+"lat": 28.074822,
+"lon": -81.9508415,
+"grados_hacia_centro": 33.5,
+"muestras": 65
+},
+"2603": {
+"nombre": "Surprise Stadium",
+"lat": 33.62762,
+"lon": -112.37849,
+"grados_hacia_centro": 37.4,
+"muestras": 76
+},
+"2862": {
+"nombre": "Lee Health Sports Complex",
+"lat": 26.537803,
+"lon": -81.841973,
+"grados_hacia_centro": 28.7,
+"muestras": 66
+},
+"2520": {
+"nombre": "Roger Dean Chevrolet Stadium",
+"lat": 26.890957,
+"lon": -80.116365,
+"grados_hacia_centro": 76.9,
+"muestras": 129
+},
+"5380": {
+"nombre": "CoolToday Park",
+"lat": 27.04422,
+"lon": -82.23593,
+"grados_hacia_centro": 36.1,
+"muestras": 73
+},
+"2523": {
+"nombre": "George M. Steinbrenner Field",
+"lat": 27.97997,
+"lon": -82.50702,
+"grados_hacia_centro": 60.3,
+"muestras": 69
+},
+"2856": {
+"nombre": "Clover Park",
+"lat": 27.3249268,
+"lon": -80.4068854,
+"grados_hacia_centro": 36.8,
+"muestras": 69
+},
+"2532": {
+"nombre": "Scottsdale Stadium",
+"lat": 33.48869,
+"lon": -111.92099,
+"grados_hacia_centro": 19.3,
+"muestras": 37
+},
+"4629": {
+"nombre": "Sloan Park",
+"lat": 33.43081,
+"lon": -111.882,
+"grados_hacia_centro": 353.9,
+"muestras": 24
+},
+"5000": {
+"nombre": "CACTI Park of the Palm Beaches",
+"lat": 26.75475,
+"lon": -80.11316,
+"grados_hacia_centro": 35.9,
+"muestras": 114
+},
+"2700": {
+"nombre": "BayCare Ballpark",
+"lat": 27.97159,
+"lon": -82.731714,
+"grados_hacia_centro": 48.1,
+"muestras": 70
+},
+"3809": {
+"nombre": "Camelback Ranch",
+"lat": 33.51434,
+"lon": -112.29612,
+"grados_hacia_centro": 128.5,
+"muestras": 58
+},
+"3834": {
+"nombre": "Goodyear Ballpark",
+"lat": 33.42892,
+"lon": -112.39027,
+"grados_hacia_centro": 41.9,
+"muestras": 75
+},
+"2536": {
+"nombre": "TD Ballpark",
+"lat": 27.9745812,
+"lon": -82.7913301,
+"grados_hacia_centro": 150.1,
+"muestras": 66
+},
+"2530": {
+"nombre": "Peoria Stadium",
+"lat": 33.63187,
+"lon": -112.23359,
+"grados_hacia_centro": 62.8,
+"muestras": 63
+},
+"2507": {
+"nombre": "Hohokam Stadium",
+"lat": 33.43831,
+"lon": -111.82973,
+"grados_hacia_centro": 36.3,
+"muestras": 18
+}
+}

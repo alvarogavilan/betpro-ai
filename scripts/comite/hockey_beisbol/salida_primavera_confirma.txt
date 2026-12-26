@@ -1,0 +1,33 @@
+CONFIRMACIÓN, solo partidos nuevos           n   113 53.6%   +1.8% z +0.20
+  nuevos hasta 2023                          n    84 53.1%   +0.1% z +0.01
+  nuevos 2024-25                             n    29 55.2%   +6.5% z +0.36
+CIEGO completo 2024-25                       n   114 56.1%   +6.8% z +0.76
+TODO                                         n   386 60.2%  +14.2% z +3.01
+  hacia fuera → Más                          n   244 54.1%   +2.7% z +0.45
+  hacia dentro → Menos                       n   142 70.8%  +33.8% z +4.69
+  dentro → Menos: ENTRENO                    n    70 74.2%  +39.9% z +4.03
+  dentro → Menos: ELEGIR                     n    34 69.7%  +31.0% z +2.07
+  dentro → Menos: CIEGO 2024-25              n    38 65.8%  +25.2% z +1.69
+  dentro → Menos: solo partidos nuevos       n    40 71.1%  +34.2% z +2.51
+  dentro → Menos, umbral 4                   n   239 68.3%  +29.1% z +5.14
+  dentro → Menos, umbral 5                   n   193 70.7%  +34.2% z +5.50
+  dentro → Menos, umbral 7                   n   114 68.5%  +29.5% z +3.58
+  dentro → Menos, umbral 8                   n    90 65.2%  +23.5% z +2.46
+  dentro → Menos, umbral 10                  n    50 65.3%  +24.2% z +1.88
+  dentro → Menos, sin los 3 mejores parques  n    76 69.9%  +32.9% z +3.28
+  dentro → Menos, media carrera peor         n   142 67.6%  +28.3% z +3.79
+  dentro por temporada {2020: (36, 38.5), 2021: (18, 39.6), 2022: (16, 43.3), 2023: (34, 31.0), 2024: (24, 34.7), 2025: (14, 8.9)}
+por temporada {2020: (66, 19.7), 2021: (57, 7.9), 2022: (56, 21.9), 2023: (93, 18.6), 2024: (57, 23.9), 2025: (57, -10.4)} 
+por casa {'Bet365': (267, 18.6), 'BetfairSportsbook': (7, 12.4), 'Caesars Sportsbook': (0, nan), 'Caesars Sportsbook (New Jersey)': (1, -100.0), 'ESPN BET': (110, 5.5), 'Westgate': (1, -100.0)} 
+por zona {'?': (15, 15.7), 'AZ': (114, 2.6), 'FL': (256, 19.0), 'MLB': (1, 90.9)}
+  umbral 4                                   n   581 59.1%  +12.3% z +3.21
+  umbral 5                                   n   470 60.3%  +14.6% z +3.41
+  umbral 7                                   n   329 60.5%  +14.7% z +2.88
+  umbral 8                                   n   265 56.9%   +7.8% z +1.36
+  umbral 10                                  n   158 58.7%  +11.7% z +1.58
+control: viento < 3, Menos                   n   410 52.4%   +0.2% z +0.05
+control: al revés                            n   386 39.8%  -23.1% z -4.85
+sin los 3 mejores parques                    n   302 55.3%   +5.1% z +0.95
+media carrera peor                           n   386 57.8%   +9.5% z +2.01
+azar dentro de cada parque: 0 de 1000 igualan +14.2%
+z por día 2.93 · días 129
