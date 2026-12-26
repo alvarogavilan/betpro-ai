@@ -2572,5 +2572,57 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-26T18:45:11.787Z"
+ },
+ "SP1|2026-12-20|La Coruna|Real Madrid": {
+  "estado": "nulo",
+  "motivo": "no está en ESPN",
+  "t": "2026-12-26T20:11:55.893Z"
+ },
+ "B1|2026-12-26|Oud-Heverlee Leuven|Westerlo": {
+  "estado": "final",
+  "marcador": [
+   0,
+   0
+  ],
+  "goles": [],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878902",
+  "nombres_espn": [
+   "OH Leuven",
+   "KVC Westerlo"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-26T20:11:55.893Z"
+ },
+ "E0|2026-12-26|Hull|Liverpool": {
+  "estado": "final",
+  "marcador": [
+   1,
+   1
+  ],
+  "goles": [
+   [
+    "45'+1'",
+    "v"
+   ],
+   [
+    "60'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878733",
+  "nombres_espn": [
+   "Hull City",
+   "Liverpool"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-26T20:11:55.893Z"
  }
 }
