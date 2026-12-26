@@ -12448,5 +12448,38 @@
   "lon": 9.1288,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Spis Arena|Spisska Nova Ves|SVK": {
+  "nombre": "Spis Arena",
+  "ciudad": "Spisska Nova Ves",
+  "pais": "SVK",
+  "capacidad": 5503,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.9431,
+  "lon": 20.5597,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Western Michigan Broncos|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Martire Family Arena|Fairfield, CT|USA": {
+  "nombre": "Martire Family Arena",
+  "ciudad": "Fairfield, CT",
+  "pais": "USA",
+  "capacidad": 3600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.2173,
+  "lon": -73.2536,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
