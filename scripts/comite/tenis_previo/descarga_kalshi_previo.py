@@ -45,11 +45,14 @@ def limpia(cs, ini):
 DOS = ('MATCH', 'DOUBLES')   # un lado basta
 PRIO = {s: i for i, s in enumerate(['KXATPACES', 'KXATPTOTALSETS', 'KXATPSSPREAD', 'KXATPGAMETOTAL', 'KXDAVISCUPMATCH', 'KXUNITEDCUPMATCH', 'KXATPGTOTAL', 'KXWTAGTOTAL', 'KXATPMATCH', 'KXWTAMATCH',
         'KXATPGSPREAD', 'KXWTACHALLENGERMATCH', 'KXATPCHALLENGERMATCH', 'KXATPDOUBLES', 'KXWTADOUBLES', 'KXATPCHALLENGERDOUBLES', 'KXITFDOUBLES', 'KXITFWDOUBLES', 'KXATPEXACTMATCH', 'KXWTAEXACTMATCH', 'KXITFWMATCH', 'KXITFMATCH'])}
+SETS = os.environ.get('SOLO') == 'set1'   # segunda tanda: solo el ganador del 1.er set
+if SETS: PRIO = {s: i for i, s in enumerate(['KXATPSETWINNER', 'KXWTASETWINNER', 'KXATPCHALLENGERSETWINNER', 'KXWTACHALLENGERSETWINNER', 'KXITFWSETWINNER', 'KXITFSETWINNER'])}
 M, visto = [], set()
 for l in gzip.open(sys.argv[1], 'rt'):
     m = json.loads(l); s = m['serie']; i = m.get('ini') or ts(m.get('occurrence_datetime'))
     if s not in PRIO or not i or m.get('result') not in ('yes', 'no', 'scalar'): continue
-    if s.endswith(DOS) and 'EXACT' not in s:
+    if SETS and m['ticker'].split('-')[2] != '1': continue
+    if SETS or (s.endswith(DOS) and 'EXACT' not in s):
         if m['event_ticker'] in visto: continue
         visto.add(m['event_ticker'])
     M.append((PRIO[s], random.Random(m['ticker']).random(), m['ticker'], i, bool(m.get('hist')), s))
