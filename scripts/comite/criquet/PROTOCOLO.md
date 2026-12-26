@@ -55,3 +55,7 @@ línea. Mercados (8): 1.ª entrada 6, 10, 15 y 20 overs; 2.ª entrada 6 y 20 ove
 ## Aprobación
 z > 1 y ROI > 0 en ENTRENO y en ELEGIR (n ≥ 30 y ≥ 15); el CIEGO se abre una vez solo para esas. Aprueba con ROI > 0 y z ≥ 2,4 en ciego, n ≥ 100, mayoría de temporadas (o trimestres) en positivo, y
 aguanta: umbrales vecinos, quitar las 2 mejores categorías, línea un punto (cuota un 3 %) peor y ≥ 500 repartos al azar. Se cuenta el total de variantes.
+
+**Detalles de E3 fijados antes de calcular su ROI (26/12):** modelo «log por over» (el de menor log-pérdida en los 10 casos de cricsheet sin precios). a y b se ajustan juntos para todos los momentos; en ENTRENO, cruzado
+(BBL10 → BBL11 y al revés). Tres variantes (e = 0,03/0,06/0,10) por dos alcances (solo descanso; descanso + 2.ª entrada) = 6. En Polymarket/Kalshi: a y b de Betfair ENTRENO+ELEGIR, sin tocar nada, primera
+operación ejecutable entre +115 y +125 min (T20) y entre +255 y +270 min (50 overs) del inicio, cada lado con su coste; fases 50/25/25 por fecha. Sin nada que pase, no se abre el CIEGO.
