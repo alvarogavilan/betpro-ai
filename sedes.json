@@ -10609,7 +10609,7 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10630,7 +10630,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10651,7 +10651,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -10660,8 +10660,164 @@
   "ciudad": "World",
   "pais": null,
   "capacidad": 2000,
+  "intentos": 3,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Port FC|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
   "intentos": 2,
   "v": 4,
+  "cubierta": false
+ },
+ "equipo|Muangthong United|THA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "THA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Ho Chi Minh City FC|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Clandeboye Park|Northern Ireland|IRL": {
+  "nombre": "Clandeboye Park",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 2850,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.642,
+  "lon": -5.717,
+  "fuente": "wikipedia:Clandeboye Estate",
+  "cubierta": false
+ },
+ "Inver Park|World|IRL": {
+  "nombre": "Inver Park",
+  "ciudad": "World",
+  "pais": "IRL",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.8483,
+  "lon": -5.8264,
+  "fuente": "wikipedia:Inver, County Antrim",
+  "cubierta": false
+ },
+ "Stangmore Park|Northern Ireland|IRL": {
+  "nombre": "Stangmore Park",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 2154,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.4895,
+  "lon": -6.746,
+  "fuente": "wikipedia:Stangmore Park",
+  "cubierta": false
+ },
+ "Coleraine Showgrounds|Northern Ireland|IRL": {
+  "nombre": "Coleraine Showgrounds",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 3960,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "The Oval|Northern Ireland|IRL": {
+  "nombre": "The Oval",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 15250,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.603,
+  "lon": -5.8913,
+  "fuente": "wikipedia:The Oval (Belfast)",
+  "cubierta": false
+ },
+ "Seaview|Northern Ireland|IRL": {
+  "nombre": "Seaview",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 6500,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Malkiya FC|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Al Ahli Stadium|World|BHR": {
+  "nombre": "Al Ahli Stadium",
+  "ciudad": "World",
+  "pais": "BHR",
+  "capacidad": 15000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al Faisaly SC|JOR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JOR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Bandirma 17 Eylul Universitesi Spor Salonu|Balikesir|TUR": {
+  "nombre": "Bandirma 17 Eylul Universitesi Spor Salonu",
+  "ciudad": "Balikesir",
+  "pais": "TUR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.6492,
+  "lon": 27.8861,
+  "fuente": "geocoding:Balıkesir",
+  "cubierta": true
+ },
+ "Mizusawa||": {
+  "nombre": "Mizusawa",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.1438,
+  "lon": 141.139,
+  "fuente": "wikipedia:Mizusawa, Iwate",
+  "cubierta": false
+ },
+ "Mulheim||": {
+  "nombre": "Mulheim",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4275,
+  "lon": 6.8825,
+  "fuente": "wikipedia:Mülheim",
   "cubierta": false
  }
 }
