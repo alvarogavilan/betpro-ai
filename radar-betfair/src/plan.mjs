@@ -56,8 +56,7 @@ export const SALUD = {};
  *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
  *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
 export const PAUSA_MANUAL = {
-  // 26/12/2026: señales muy fuertes con pocos casos en el ciego (85 y 38); se decide antes de febrero de 2027
-  BEISBOL_FRIO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
+  // 26/12/2026: señal muy fuerte con pocos casos en el ciego (38); se decide antes de que empiece
   BEISBOL_VIENTO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
    NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
   // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar

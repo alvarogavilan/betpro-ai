@@ -25,3 +25,7 @@ Es la **segunda confirmación**: cuenta si n ≥ 60 y ROI > 0. Los partidos que 
 
 ## Prueba con la previsión del día antes (escrita antes de tener los datos)
 Misma regla y mismo corte (≤ 10 °C) con la temperatura que se preveía 24 h y 48 h antes (previous-runs). Es la que se tendría al apostar. Se mantiene solo si con la del día antes el conjunto 2024-26 sigue en ROI > 0 y z ≥ 2 y los tres años ganan. Informativo: las dos previsiones ≤ 10 °C y solo una.
+### Resultado con la previsión del día antes (26/12, `examen_previo.py`): SE MANTIENE
+Día antes ≤ 10 °C: **+15,3 % (n 490, 61,8 %, z 3,73; por días 3,41)**; 2024 +13,7 %, 2025 +15,2 %, 2026 +18,7 % (n 90, z 1,98). Dos días antes: +17,3 % (n 479, z 4,22). El error de la previsión es de 1,8 °C. Al revés que en la NFL, aquí la previsión apenas quita ventaja.
+**Decisión:** el ciego se queda a las puertas del listón (n 90 de 100, z 1,98 de 2), y todo lo demás se cumple. Se activa con 50 € con el permiso general del usuario del 26/12. Revisión tras los primeros 60 avisos: si van por debajo de −5 %, a papel.
+Sin comprobar: que Bet365 España ofrezca estos partidos y cómo liquida los que acaban por paliza (aquí cuentan, y van en contra).
