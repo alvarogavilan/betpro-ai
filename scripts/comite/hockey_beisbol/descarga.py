@@ -58,6 +58,14 @@ def espn():
             y = e['date'][:4]; c.setdefault(y, [0, 0]); c[y][0] += 1; c[y][1] += bool(it)
             w(dict(id=e['id'], t=e['date'], est=e['status']['type']['name'], sede=(C.get('venue') or {}).get('fullName'), h=q['home']['team']['displayName'], a=q['away']['team']['displayName'], gl=q['home'].get('score'), gv=q['away'].get('score'), el=[x.get('value') for x in q['home'].get('linescores') or []], ev=[x.get('value') for x in q['away'].get('linescores') or []], odds=it))
     log('con líneas por año', c)
+def viento():                                                               # todos los parques de primavera de una vez, 2020-25
+    A = [[25.78,-80.22],[26.54,-81.84],[26.55,-81.76],[26.75,-80.11],[26.89,-80.12],[27.0,-82.18],[27.04,-82.24],[27.32,-80.41],[27.35,-82.52],[27.49,-82.57],[27.77,-82.65],[27.97,-82.79],[27.97,-82.73],[27.98,-82.51],[28.07,-81.95],[28.34,-81.56],[29.62,-95.65],[29.76,-95.36],[32.71,-117.16],[32.75,-97.08],[33.4,-111.97],[33.43,-112.39],[33.43,-111.88],[33.44,-111.83],[33.45,-112.07],[33.49,-112.17],[33.49,-111.92],[33.51,-112.3],[33.55,-111.89],[33.63,-112.38],[33.63,-112.23],[33.8,-117.88],[34.07,-118.24],[35.14,-90.05],[35.71,139.75],[36.15,-115.33],[36.16,-94.19],[37.5,126.87],[37.75,-122.2],[37.78,-122.39],[38.58,-121.51],[38.87,-77.01],[39.76,-84.19]]
+    for y in range(2020, 2026):
+        for i in range(0, len(A), 12):
+            B = A[i:i + 12]; u = 'https://historical-forecast-api.open-meteo.com/v1/forecast' if y >= 2022 else 'https://archive-api.open-meteo.com/v1/archive'
+            d = get(f"{u}?latitude={','.join(str(a) for a, _ in B)}&longitude={','.join(str(b) for _, b in B)}&start_date={y}-02-20&end_date={y}-04-06&hourly=temperature_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=mph&timezone=UTC", .03)
+            for (a, b), h in zip(B, d if isinstance(d, list) else [d] if d else []): w(dict(q='v', lat=a, lon=b, temp=y, **h['hourly']))
+            log(y, i, bool(d), N)
 def nhl():
     dias = [dt.date(2022, 10, 7) + dt.timedelta(k) for k in range(512)]; J = []
     with ThreadPoolExecutor(6) as ex:
@@ -104,5 +112,5 @@ def kalshi(L):
         for i, ((s, h, m), v) in enumerate(zip(M, ex.map(velas, M))):
             w(dict(serie=s, hist=h, **{k: m.get(k) for k in ('ticker', 'event_ticker', 'title', 'yes_sub_title', 'floor_strike', 'strike_type', 'result', 'open_time', 'close_time', 'occurrence_datetime', 'expected_expiration_time', 'volume_fp', 'volume')}, velas=v))
             if i % 3000 == 0: log(i, len(M))
-kalshi(ET[7:]) if ET.startswith('kalshi:') else {'primavera': primavera, 'espn': espn, 'series': series, 'nhl': nhl}[ET]()
+kalshi(ET[7:]) if ET.startswith('kalshi:') else {'primavera': primavera, 'espn': espn, 'series': series, 'nhl': nhl, 'viento': viento}[ET]()
 F.close(); log('hecho', N)
