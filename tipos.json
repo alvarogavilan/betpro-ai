@@ -1,18 +1,18 @@
 {
  "table_tennis_match": {
-  "eventos": 7211,
+  "eventos": 7232,
   "registrado": true,
-  "ultimo": "2026-12-27T19:38:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "basketball_match": {
-  "eventos": 1069,
+  "eventos": 1074,
   "registrado": true,
-  "ultimo": "2026-12-27T19:18:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "ice_hockey_match": {
-  "eventos": 385,
+  "eventos": 393,
   "registrado": true,
-  "ultimo": "2026-12-27T19:18:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "current_affairs": {
   "eventos": 36,
@@ -20,24 +20,24 @@
   "ultimo": "2026-12-26T23:52:50Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3579,
+  "eventos": 3593,
   "registrado": true,
-  "ultimo": "2026-12-27T19:38:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "horse_racing_race": {
-  "eventos": 2882,
+  "eventos": 2900,
   "registrado": true,
-  "ultimo": "2026-12-27T19:38:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "american_football_match": {
-  "eventos": 103,
+  "eventos": 104,
   "registrado": true,
-  "ultimo": "2026-12-27T17:58:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "football_match": {
-  "eventos": 1230,
+  "eventos": 1236,
   "registrado": true,
-  "ultimo": "2026-12-27T19:18:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "cricket_match": {
   "eventos": 220,
@@ -50,14 +50,14 @@
   "ultimo": "2026-12-27T16:55:50Z"
  },
  "tennis_match": {
-  "eventos": 121,
+  "eventos": 122,
   "registrado": true,
-  "ultimo": "2026-12-27T19:38:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "darts_match": {
-  "eventos": 82,
+  "eventos": 84,
   "registrado": true,
-  "ultimo": "2026-12-27T19:18:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "generic": {
   "eventos": 42,
@@ -75,13 +75,13 @@
   "ultimo": "2026-12-26T23:52:50Z"
  },
  "rugby_union_match": {
-  "eventos": 98,
+  "eventos": 99,
   "registrado": true,
-  "ultimo": "2026-12-27T19:38:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  },
  "snooker_match": {
-  "eventos": 14,
+  "eventos": 15,
   "registrado": true,
-  "ultimo": "2026-12-27T19:18:10Z"
+  "ultimo": "2026-12-27T19:48:10Z"
  }
 }
