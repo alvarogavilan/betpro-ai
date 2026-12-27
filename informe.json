@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T17:14:54Z",
+ "t": "2026-12-27T18:14:57Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -55,8 +55,8 @@
    "football_match": 69,
    "tennis_match": 7,
    "basketball_match": 79,
-   "horse_racing_race": 235,
-   "greyhound_racing_race": 264
+   "horse_racing_race": 237,
+   "greyhound_racing_race": 268
   },
   "2026-12-28": {
    "american_football_match": 3,
@@ -64,13 +64,13 @@
    "ice_hockey_match": 46,
    "rugby_union_match": 1,
    "basketball_match": 17,
-   "horse_racing_race": 26
+   "horse_racing_race": 60
   },
   "2026-12-29": {
    "american_football_match": 3,
    "football_match": 53,
-   "ice_hockey_match": 11,
-   "basketball_match": 18
+   "ice_hockey_match": 18,
+   "basketball_match": 20
   },
   "2026-12-30": {
    "basketball_match": 2,
@@ -99,13 +99,13 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 643,
-  "2026-12-28": 130,
-  "2026-12-29": 81,
+  "2026-12-27": 649,
+  "2026-12-28": 164,
+  "2026-12-29": 90,
   "2026-12-30": 33,
   "2026-12-31": 1
  },
- "eventos_con_resultado": 2472,
+ "eventos_con_resultado": 2523,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -4230,18 +4230,18 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 26,
-   "pendientes": 14,
+   "pendientes": 13,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 8,
-    "roi": 63.1,
-    "z": 2.62,
-    "acierto": 87.5,
-    "ganancia_u": 5.05,
-    "clv": -12.19,
-    "n_clv": 8
+    "n": 9,
+    "roi": 74.1,
+    "z": 3.1,
+    "acierto": 88.9,
+    "ganancia_u": 6.67,
+    "clv": -12.85,
+    "n_clv": 9
    },
    "cierre": {
     "n": 81,
@@ -4427,6 +4427,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 12.9,
       "lluvia_pendiente_mm": 12.9
+     }
+    },
+    {
+     "ev": "45513109",
+     "nombre": "Genk vs Lommel SK",
+     "inicio": "2026-12-27T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.66,
+     "res": "g",
+     "g": 1.627,
+     "tiempo": {
+      "viento_kmh": 7.0,
+      "viento_mph": 4.3,
+      "racha_kmh": 16.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 6.1,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.9,
+      "lluvia_previa_72h": 4.0,
+      "lluvia_pendiente_mm": 4.3
      }
     }
    ]
@@ -4659,17 +4681,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 155,
-   "pendientes": 6,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 18
    },
    "anticipada": {
-    "n": 127,
-    "roi": -7.4,
-    "z": -0.9,
-    "acierto": 51.2,
-    "ganancia_u": -9.43,
+    "n": 129,
+    "roi": -5.4,
+    "z": -0.66,
+    "acierto": 51.9,
+    "ganancia_u": -6.98,
     "clv": null,
     "n_clv": 0
    },
@@ -4679,50 +4701,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45518910",
-     "nombre": "Kashima Antlers vs Yokohama FC",
-     "min": 25,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.66,
-     "res": "g",
-     "g": 0.647,
-     "tiempo": {
-      "viento_actual_kmh": 10.7,
-      "racha_actual_kmh": 22.7,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.3,
-      "hora_obs": "2026-12-27T06:15",
-      "min": 25,
-      "viento_pre_kmh": 8.6,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 2.1
-     }
-    },
-    {
-     "ev": "45500058",
-     "nombre": "Melbourne City FC vs Auckland FC",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.56,
-     "res": "g",
-     "g": 0.549,
-     "tiempo": {
-      "viento_actual_kmh": 11.1,
-      "racha_actual_kmh": 29.9,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 21.7,
-      "hora_obs": "2026-12-27T07:30",
-      "min": 30,
-      "viento_pre_kmh": 11.1,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.0
-     }
-    },
     {
      "ev": "45500061",
      "nombre": "Adelaide United vs Central Coast Mariners",
@@ -5007,6 +4985,50 @@
       "viento_pre_kmh": 6.7,
       "lluvia_pre_mm": 0.2,
       "d_viento_kmh": 0.3
+     }
+    },
+    {
+     "ev": "45513109",
+     "nombre": "Genk vs Lommel SK",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.18,
+     "res": "g",
+     "g": 1.156,
+     "tiempo": {
+      "viento_actual_kmh": 11.5,
+      "racha_actual_kmh": 26.3,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 7.4,
+      "hora_obs": "2026-12-27T15:15",
+      "min": 21,
+      "viento_pre_kmh": 11.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.4
+     }
+    },
+    {
+     "ev": "45516212",
+     "nombre": "ENPPI vs National Bank",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.32,
+     "res": "g",
+     "g": 1.294,
+     "tiempo": {
+      "viento_actual_kmh": 24.5,
+      "racha_actual_kmh": 42.1,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 15.9,
+      "hora_obs": "2026-12-27T15:15",
+      "min": 21,
+      "viento_pre_kmh": 22.4,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 2.1
      }
     }
    ]
@@ -6514,11 +6536,11 @@
     "n_clv": 134
    },
    "cierre": {
-    "n": 189,
-    "roi": -15.5,
-    "z": -1.52,
-    "acierto": 30.2,
-    "ganancia_u": -29.34
+    "n": 191,
+    "roi": -16.4,
+    "z": -1.62,
+    "acierto": 29.8,
+    "ganancia_u": -31.34
    },
    "pasa": false,
    "clv_apoya": false,
