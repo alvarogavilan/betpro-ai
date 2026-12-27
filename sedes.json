@@ -9814,7 +9814,7 @@
   "ciudad": null,
   "pais": "TUN",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -9823,7 +9823,7 @@
   "ciudad": null,
   "pais": "TUN",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -12655,7 +12655,7 @@
   "ciudad": null,
   "pais": "ARE",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -12693,6 +12693,69 @@
   "lat": 32.2303,
   "lon": -110.9459,
   "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Gulf United|ARE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ARE",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Club Africain|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Thani Bin Jassim Stadium|World|QAT": {
+  "nombre": "Thani Bin Jassim Stadium",
+  "ciudad": "World",
+  "pais": "QAT",
+  "capacidad": 25000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.2674,
+  "lon": 51.4843,
+  "fuente": "wikipedia:Jassim bin Hamad Stadium",
+  "cubierta": false
+ },
+ "Frost Bank Center|San Antonio, TX|USA": {
+  "nombre": "Frost Bank Center",
+  "ciudad": "San Antonio, TX",
+  "pais": "USA",
+  "capacidad": 18581,
+  "intentos": 1,
+  "v": 4,
+  "lat": 29.4269,
+  "lon": -98.4375,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ball Arena|Denver, CO|USA": {
+  "nombre": "Ball Arena",
+  "ciudad": "Denver, CO",
+  "pais": "USA",
+  "capacidad": 19520,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.749,
+  "lon": -105.0076,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Wisconsin Badgers|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
   "cubierta": true
  }
 }

@@ -16,6 +16,6 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | CA-LLUVIA-PREVIA-SEGUNDO | 81 | -33.0 % | -2.0 | -4.8 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 23 | -46.0 % | -2.1 | -19.2 % |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 23 | -4.1 % | -0.1 | -17.8 % |
-| CA-CONTROL-SECO-FAVORITO (control) | 113 | -29.2 % | -2.6 | -17.6 % |
+| CA-CONTROL-SECO-FAVORITO (control) | 120 | -28.8 % | -2.6 | -17.6 % |
 | GA-LLUVIA-FAVORITO | 30 | -45.3 % | -2.7 | -6.5 % |
 | GA-CONTROL-SECO-FAVORITO (control) | 179 | -27.5 % | -4.0 | -7.7 % |
