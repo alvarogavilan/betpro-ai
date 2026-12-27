@@ -2808,32 +2808,6 @@
    }
   }
  },
- "B1|2026-12-26|RAAL La Louviere|Beveren": {
-  "div": "B1",
-  "inicio": "2026-12-26T19:45:00.000Z",
-  "local": "RAAL La Louviere",
-  "visitante": "Beveren",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45511821",
-   "local": "RAAL La Louviere",
-   "visitante": "Waasland-Beveren"
-  },
-  "fotos": 4
- },
- "B1|2026-12-26|Standard|St. Gilloise": {
-  "div": "B1",
-  "inicio": "2026-12-26T19:45:00.000Z",
-  "local": "Standard",
-  "visitante": "St. Gilloise",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513150",
-   "local": "Standard de Liège",
-   "visitante": "Union Saint Gilloise"
-  },
-  "fotos": 4
- },
  "B1|2026-12-27|Anderlecht|St Truiden": {
   "div": "B1",
   "inicio": "2026-12-27T12:30:00.000Z",

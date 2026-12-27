@@ -2891,5 +2891,65 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-27T18:47:40.220Z"
+ },
+ "B1|2026-12-27|Gent|Antwerp": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "9'",
+    "l"
+   ],
+   [
+    "70'",
+    "l"
+   ],
+   [
+    "87'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "70'",
+   "A": null
+  },
+  "espn": "401878904",
+  "nombres_espn": [
+   "KAA Gent",
+   "Antwerp"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-27T20:45:51.450Z"
+ },
+ "E0|2026-12-27|Man United|Nott'm Forest": {
+  "estado": "final",
+  "marcador": [
+   2,
+   0
+  ],
+  "goles": [
+   [
+    "47'",
+    "l"
+   ],
+   [
+    "51'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "51'",
+   "A": null
+  },
+  "espn": "401879195",
+  "nombres_espn": [
+   "Manchester United",
+   "Nottingham Forest"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-27T20:45:51.450Z"
  }
 }
