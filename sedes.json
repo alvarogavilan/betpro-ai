@@ -13761,5 +13761,14 @@
   "lon": 14.6389,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Carlos Alcaraz|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": null
  }
 }
