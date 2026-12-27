@@ -12580,5 +12580,62 @@
   "lon": -97.4445,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Chartway Arena|Norfolk, VA|USA": {
+  "nombre": "Chartway Arena",
+  "ciudad": "Norfolk, VA",
+  "pais": "USA",
+  "capacidad": 8472,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.8841,
+  "lon": -76.3035,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "EECU Center|Stephenville, TX|USA": {
+  "nombre": "EECU Center",
+  "ciudad": "Stephenville, TX",
+  "pais": "USA",
+  "capacidad": 8000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.2128,
+  "lon": -98.2229,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Canada Life Centre|Winnipeg|CAN": {
+  "nombre": "Canada Life Centre",
+  "ciudad": "Winnipeg",
+  "pais": "CAN",
+  "capacidad": 15321,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.8927,
+  "lon": -97.1437,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Michigan State Spartans|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Rotorua||": {
+  "nombre": "Rotorua",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -38.1378,
+  "lon": 176.2514,
+  "fuente": "wikipedia:Rotorua",
+  "cubierta": false
  }
 }
