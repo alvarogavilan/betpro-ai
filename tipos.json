@@ -1,18 +1,18 @@
 {
  "table_tennis_match": {
-  "eventos": 6754,
+  "eventos": 6772,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "basketball_match": {
-  "eventos": 877,
+  "eventos": 887,
   "registrado": true,
-  "ultimo": "2026-12-27T12:25:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "ice_hockey_match": {
-  "eventos": 276,
+  "eventos": 281,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "current_affairs": {
   "eventos": 36,
@@ -20,14 +20,14 @@
   "ultimo": "2026-12-26T23:52:50Z"
  },
  "greyhound_racing_race": {
-  "eventos": 3243,
+  "eventos": 3258,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "horse_racing_race": {
-  "eventos": 2592,
+  "eventos": 2609,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "american_football_match": {
   "eventos": 75,
@@ -35,14 +35,14 @@
   "ultimo": "2026-12-27T00:53:15Z"
  },
  "football_match": {
-  "eventos": 1082,
+  "eventos": 1091,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "cricket_match": {
-  "eventos": 213,
+  "eventos": 214,
   "registrado": true,
-  "ultimo": "2026-12-27T12:35:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "handball_match": {
   "eventos": 140,
@@ -55,14 +55,14 @@
   "ultimo": "2026-12-27T04:53:15Z"
  },
  "darts_match": {
-  "eventos": 67,
+  "eventos": 68,
   "registrado": true,
-  "ultimo": "2026-12-27T12:45:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "generic": {
-  "eventos": 26,
+  "eventos": 29,
   "registrado": false,
-  "ultimo": "2026-12-27T12:45:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "boxing_match": {
   "eventos": 17,
@@ -75,13 +75,13 @@
   "ultimo": "2026-12-26T23:52:50Z"
  },
  "rugby_union_match": {
-  "eventos": 44,
+  "eventos": 46,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  },
  "snooker_match": {
-  "eventos": 4,
+  "eventos": 5,
   "registrado": true,
-  "ultimo": "2026-12-27T12:55:50Z"
+  "ultimo": "2026-12-27T13:05:50Z"
  }
 }
