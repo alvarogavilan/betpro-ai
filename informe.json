@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T02:52:44Z",
+ "t": "2026-12-27T03:52:56Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -52,10 +52,10 @@
    "american_football_match": 10,
    "ice_hockey_match": 50,
    "rugby_union_match": 19,
-   "football_match": 50,
+   "football_match": 55,
    "tennis_match": 3,
    "basketball_match": 79,
-   "horse_racing_race": 122,
+   "horse_racing_race": 126,
    "greyhound_racing_race": 58
   },
   "2026-12-28": {
@@ -84,7 +84,7 @@
   "2026-12-24": 310,
   "2026-12-25": 44,
   "2026-12-26": 576,
-  "2026-12-27": 209,
+  "2026-12-27": 212,
   "2026-12-28": 42,
   "2026-12-29": 48,
   "2026-12-30": 1
@@ -95,12 +95,12 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 370,
+  "2026-12-27": 378,
   "2026-12-28": 69,
   "2026-12-29": 70,
   "2026-12-30": 7
  },
- "eventos_con_resultado": 2123,
+ "eventos_con_resultado": 2146,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -271,68 +271,27 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 8,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 14,
-    "roi": 2.1,
-    "z": 0.06,
-    "acierto": 42.9,
-    "ganancia_u": 0.3,
-    "clv": -4.61,
-    "n_clv": 14
+    "n": 17,
+    "roi": 6.8,
+    "z": 0.23,
+    "acierto": 47.1,
+    "ganancia_u": 1.16,
+    "clv": -5.22,
+    "n_clv": 17
    },
    "cierre": {
-    "n": 11,
-    "roi": -11.7,
-    "z": -0.28,
-    "acierto": 36.4,
-    "ganancia_u": -1.29
+    "n": 14,
+    "roi": -0.9,
+    "z": -0.03,
+    "acierto": 42.9,
+    "ganancia_u": -0.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45487546",
-     "nombre": "Olympiacos vs AEK Athens",
-     "inicio": "2026-12-23T18:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.94,
-     "res": "g",
-     "g": 0.921,
-     "tiempo": {
-      "viento_kmh": 3.7,
-      "viento_mph": 2.3,
-      "racha_kmh": 17.3,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 94
-     }
-    },
-    {
-     "ev": "45511704",
-     "nombre": "Ross County vs Montrose",
-     "inicio": "2026-12-23T19:45:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 3.75,
-     "res": "g",
-     "g": 2.695,
-     "tiempo": {
-      "viento_kmh": 34.5,
-      "viento_mph": 21.5,
-      "racha_kmh": 62.6,
-      "lluvia_mm": 0.1,
-      "nieve_cm": 0.0,
-      "temp_c": 8.2,
-      "humedad": 77,
-      "lluvia_previa_24h": 9.0,
-      "lluvia_previa_72h": 10.7,
-      "lluvia_pendiente_mm": 9.0
-     }
-    },
     {
      "ev": "45500101",
      "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
@@ -419,6 +378,50 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.95,
+     "res": "g",
+     "g": 0.931,
+     "tiempo": {
+      "viento_kmh": 30.4,
+      "viento_mph": 18.9,
+      "racha_kmh": 58.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512986",
+     "nombre": "Hemel Hempstead Town vs Chesham United",
+     "inicio": "2026-12-26T14:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.95,
+     "res": "g",
+     "g": 0.931,
+     "tiempo": {
+      "viento_kmh": 31.3,
+      "viento_mph": 19.5,
+      "racha_kmh": 77.8,
+      "lluvia_mm": 3.3,
+      "nieve_cm": 0.0,
+      "temp_c": 9.7,
+      "humedad": 88,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.1
      }
     },
     {
@@ -576,6 +579,28 @@
      }
     },
     {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.18,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -609,51 +634,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 40,
-   "pendientes": 7,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 32,
-    "roi": 0.6,
-    "z": 0.03,
-    "acierto": 43.8,
-    "ganancia_u": 0.2,
-    "clv": -3.32,
-    "n_clv": 32
+    "n": 35,
+    "roi": 3.0,
+    "z": 0.15,
+    "acierto": 45.7,
+    "ganancia_u": 1.06,
+    "clv": -3.72,
+    "n_clv": 35
    },
    "cierre": {
-    "n": 33,
-    "roi": 13.1,
-    "z": 0.57,
-    "acierto": 45.5,
-    "ganancia_u": 4.31
+    "n": 36,
+    "roi": 15.2,
+    "z": 0.71,
+    "acierto": 47.2,
+    "ganancia_u": 5.47
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511603",
-     "nombre": "Luton vs Bromley",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.88,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 25.7,
-      "viento_mph": 15.9,
-      "racha_kmh": 61.9,
-      "lluvia_mm": 2.3,
-      "nieve_cm": 0.0,
-      "temp_c": 8.6,
-      "humedad": 89,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45511634",
      "nombre": "Harrogate Town vs FC Halifax Town",
@@ -875,6 +878,28 @@
      }
     },
     {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.18,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
+     }
+    },
+    {
      "ev": "45513059",
      "nombre": "Marine vs Southport",
      "inicio": "2026-12-26T15:00:00Z",
@@ -974,23 +999,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 12,
-   "pendientes": 7,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 5,
-    "roi": 88.5,
-    "z": 0.47,
-    "acierto": 20.0,
-    "ganancia_u": 4.43,
-    "clv": -7.49,
-    "n_clv": 5
+    "n": 8,
+    "roi": 57.3,
+    "z": 0.48,
+    "acierto": 25.0,
+    "ganancia_u": 4.58,
+    "clv": -8.36,
+    "n_clv": 8
    },
    "cierre": {
-    "n": 8,
-    "roi": 143.1,
-    "z": 0.85,
-    "acierto": 25.0,
-    "ganancia_u": 11.45
+    "n": 11,
+    "roi": 109.0,
+    "z": 0.87,
+    "acierto": 27.3,
+    "ganancia_u": 11.99
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1062,6 +1087,50 @@
      }
     },
     {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 3.25,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 30.4,
+      "viento_mph": 18.9,
+      "racha_kmh": 58.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512986",
+     "nombre": "Hemel Hempstead Town vs Chesham United",
+     "inicio": "2026-12-26T14:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 3.2,
+     "res": "g",
+     "g": 2.156,
+     "tiempo": {
+      "viento_kmh": 31.3,
+      "viento_mph": 19.5,
+      "racha_kmh": 77.8,
+      "lluvia_mm": 3.3,
+      "nieve_cm": 0.0,
+      "temp_c": 9.7,
+      "humedad": 88,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.1
+     }
+    },
+    {
      "ev": "45511596",
      "nombre": "Southend United vs AFC Hornchurch",
      "inicio": "2026-12-26T15:00:00Z",
@@ -1081,6 +1150,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 4.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
      }
     },
     {
@@ -1117,25 +1208,25 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 12,
-   "pendientes": 5,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 5,
-    "roi": -26.9,
-    "z": -0.6,
-    "acierto": 40.0,
-    "ganancia_u": -1.34,
-    "clv": -3.69,
-    "n_clv": 5
+    "n": 7,
+    "roi": -23.4,
+    "z": -0.65,
+    "acierto": 42.9,
+    "ganancia_u": -1.64,
+    "clv": -5.46,
+    "n_clv": 7
    },
    "cierre": {
-    "n": 8,
-    "roi": -12.0,
-    "z": -0.34,
-    "acierto": 37.5,
-    "ganancia_u": -0.96
+    "n": 10,
+    "roi": -8.3,
+    "z": -0.26,
+    "acierto": 40.0,
+    "ganancia_u": -0.83
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1207,6 +1298,28 @@
      }
     },
     {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "Brackley Town +0.5",
+     "mercado": "hc 0.5",
+     "cuota": 1.56,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 30.4,
+      "viento_mph": 18.9,
+      "racha_kmh": 58.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
      "ev": "45511596",
      "nombre": "Southend United vs AFC Hornchurch",
      "inicio": "2026-12-26T15:00:00Z",
@@ -1226,6 +1339,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "Braintree Town +1.0",
+     "mercado": "hc -1.0",
+     "cuota": 1.72,
+     "res": "g",
+     "g": 0.706,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
      }
     },
     {
@@ -1334,70 +1469,29 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 7,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 14,
-    "roi": 9.1,
-    "z": 0.47,
-    "acierto": 71.4,
-    "ganancia_u": 1.27,
-    "clv": -4.62,
-    "n_clv": 14
+    "n": 17,
+    "roi": -1.7,
+    "z": -0.09,
+    "acierto": 64.7,
+    "ganancia_u": -0.29,
+    "clv": -3.91,
+    "n_clv": 17
    },
    "cierre": {
-    "n": 11,
-    "roi": -0.5,
-    "z": -0.02,
-    "acierto": 63.6,
-    "ganancia_u": -0.05
+    "n": 14,
+    "roi": -11.7,
+    "z": -0.54,
+    "acierto": 57.1,
+    "ganancia_u": -1.64
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45487546",
-     "nombre": "Olympiacos vs AEK Athens",
-     "inicio": "2026-12-23T18:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.45,
-     "res": "g",
-     "g": 0.441,
-     "tiempo": {
-      "viento_kmh": 3.7,
-      "viento_mph": 2.3,
-      "racha_kmh": 17.3,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 94
-     }
-    },
-    {
-     "ev": "45511704",
-     "nombre": "Ross County vs Montrose",
-     "inicio": "2026-12-23T19:45:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.81,
-     "res": "g",
-     "g": 0.794,
-     "tiempo": {
-      "viento_kmh": 34.5,
-      "viento_mph": 21.5,
-      "racha_kmh": 62.6,
-      "lluvia_mm": 0.1,
-      "nieve_cm": 0.0,
-      "temp_c": 8.2,
-      "humedad": 77,
-      "lluvia_previa_24h": 9.0,
-      "lluvia_previa_72h": 10.7,
-      "lluvia_pendiente_mm": 9.0
-     }
-    },
     {
      "ev": "45500101",
      "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
@@ -1484,6 +1578,50 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.45,
+     "res": "g",
+     "g": 0.441,
+     "tiempo": {
+      "viento_kmh": 30.4,
+      "viento_mph": 18.9,
+      "racha_kmh": 58.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512986",
+     "nombre": "Hemel Hempstead Town vs Chesham United",
+     "inicio": "2026-12-26T14:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.45,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 31.3,
+      "viento_mph": 19.5,
+      "racha_kmh": 77.8,
+      "lluvia_mm": 3.3,
+      "nieve_cm": 0.0,
+      "temp_c": 9.7,
+      "humedad": 88,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.1
      }
     },
     {
@@ -1641,6 +1779,28 @@
      }
     },
     {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.54,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1674,68 +1834,27 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 22,
-   "pendientes": 8,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 14,
-    "roi": -11.7,
-    "z": -0.54,
-    "acierto": 57.1,
-    "ganancia_u": -1.64,
-    "clv": -3.97,
-    "n_clv": 14
+    "n": 17,
+    "roi": -20.9,
+    "z": -1.09,
+    "acierto": 52.9,
+    "ganancia_u": -3.55,
+    "clv": -5.15,
+    "n_clv": 17
    },
    "cierre": {
-    "n": 11,
-    "roi": 1.4,
-    "z": 0.06,
-    "acierto": 63.6,
-    "ganancia_u": 0.16
+    "n": 14,
+    "roi": -10.4,
+    "z": -0.47,
+    "acierto": 57.1,
+    "ganancia_u": -1.45
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45487546",
-     "nombre": "Olympiacos vs AEK Athens",
-     "inicio": "2026-12-23T18:00:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.88,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 3.7,
-      "viento_mph": 2.3,
-      "racha_kmh": 17.3,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 94
-     }
-    },
-    {
-     "ev": "45511704",
-     "nombre": "Ross County vs Montrose",
-     "inicio": "2026-12-23T19:45:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.27,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 34.5,
-      "viento_mph": 21.5,
-      "racha_kmh": 62.6,
-      "lluvia_mm": 0.1,
-      "nieve_cm": 0.0,
-      "temp_c": 8.2,
-      "humedad": 77,
-      "lluvia_previa_24h": 9.0,
-      "lluvia_previa_72h": 10.7,
-      "lluvia_pendiente_mm": 9.0
-     }
-    },
     {
      "ev": "45500101",
      "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
@@ -1822,6 +1941,50 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.58,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 30.4,
+      "viento_mph": 18.9,
+      "racha_kmh": 58.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.9,
+      "humedad": 81,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512986",
+     "nombre": "Hemel Hempstead Town vs Chesham United",
+     "inicio": "2026-12-26T14:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.74,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 31.3,
+      "viento_mph": 19.5,
+      "racha_kmh": 77.8,
+      "lluvia_mm": 3.3,
+      "nieve_cm": 0.0,
+      "temp_c": 9.7,
+      "humedad": 88,
+      "lluvia_previa_24h": 0.1,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.1
      }
     },
     {
@@ -1979,6 +2142,28 @@
      }
     },
     {
+     "ev": "45512987",
+     "nombre": "Chelmsford City vs Braintree Town",
+     "inicio": "2026-12-26T15:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.09,
+     "res": "g",
+     "g": 0.088,
+     "tiempo": {
+      "viento_kmh": 28.7,
+      "viento_mph": 17.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 2.5,
+      "nieve_cm": 0.0,
+      "temp_c": 9.5,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.2
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -2012,74 +2197,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 61,
-   "pendientes": 12,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 45,
-    "roi": -19.9,
-    "z": -1.37,
-    "acierto": 42.2,
-    "ganancia_u": -8.95,
-    "clv": -7.85,
-    "n_clv": 45
+    "n": 47,
+    "roi": -23.3,
+    "z": -1.65,
+    "acierto": 40.4,
+    "ganancia_u": -10.95,
+    "clv": -7.65,
+    "n_clv": 47
    },
    "cierre": {
-    "n": 54,
-    "roi": -20.1,
-    "z": -1.32,
-    "acierto": 38.9,
-    "ganancia_u": -10.84
+    "n": 56,
+    "roi": -22.9,
+    "z": -1.55,
+    "acierto": 37.5,
+    "ganancia_u": -12.84
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45517519",
-     "nombre": "Maccabi Netanya vs Hapoel Kfar Saba",
-     "inicio": "2026-12-25T12:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 3.1,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 7.5,
-      "viento_mph": 4.7,
-      "racha_kmh": 16.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.0,
-      "humedad": 59,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45517531",
-     "nombre": "Maccabi Haifa vs Hapoel Ra'anana",
-     "inicio": "2026-12-26T15:30:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.74,
-     "res": "g",
-     "g": 1.705,
-     "tiempo": {
-      "viento_kmh": 6.2,
-      "viento_mph": 3.8,
-      "racha_kmh": 18.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 17.0,
-      "humedad": 78,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 0.3,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
     {
      "ev": "45517535",
      "nombre": "Beitar Jerusalem vs FC Ashdod",
@@ -2273,6 +2414,50 @@
       "nieve_cm": 0.0,
       "temp_c": 20.0,
       "humedad": 63,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515831",
+     "nombre": "Phrae United vs Chiangmai United",
+     "inicio": "2026-12-26T11:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.84,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.1,
+      "viento_mph": 4.4,
+      "racha_kmh": 21.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 22.3,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45515701",
+     "nombre": "Muang Loei United FC vs Mahasarakham CC FC",
+     "inicio": "2026-12-26T12:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.79,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.0,
+      "viento_mph": 1.8,
+      "racha_kmh": 7.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 18.9,
+      "humedad": 59,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -3001,11 +3186,11 @@
     "n_clv": 12
    },
    "cierre": {
-    "n": 11,
-    "roi": -11.7,
-    "z": -0.28,
-    "acierto": 36.4,
-    "ganancia_u": -1.29
+    "n": 14,
+    "roi": -0.9,
+    "z": -0.03,
+    "acierto": 42.9,
+    "ganancia_u": -0.13
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3308,25 +3493,25 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 18,
-   "pendientes": 5,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 11,
-    "roi": -42.6,
-    "z": -1.43,
-    "acierto": 27.3,
-    "ganancia_u": -4.69,
-    "clv": -9.1,
-    "n_clv": 11
+    "n": 13,
+    "roi": -23.5,
+    "z": -0.83,
+    "acierto": 38.5,
+    "ganancia_u": -3.05,
+    "clv": -9.65,
+    "n_clv": 13
    },
    "cierre": {
-    "n": 11,
-    "roi": -11.7,
-    "z": -0.28,
-    "acierto": 36.4,
-    "ganancia_u": -1.29
+    "n": 14,
+    "roi": -0.9,
+    "z": -0.03,
+    "acierto": 42.9,
+    "ganancia_u": -0.13
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3461,6 +3646,50 @@
       "lluvia_previa_24h": 1.2,
       "lluvia_previa_72h": 1.4,
       "lluvia_pendiente_mm": 1.4
+     }
+    },
+    {
+     "ev": "45513020",
+     "nombre": "Brackley Town vs Oxford City",
+     "inicio": "2026-12-26T13:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.77,
+     "res": "g",
+     "g": 0.755,
+     "tiempo": {
+      "viento_kmh": 32.5,
+      "viento_mph": 20.2,
+      "racha_kmh": 58.7,
+      "lluvia_mm": 2.4,
+      "nieve_cm": 0.0,
+      "temp_c": 10.1,
+      "humedad": 90,
+      "lluvia_previa_24h": 0.5,
+      "lluvia_previa_72h": 0.6,
+      "lluvia_pendiente_mm": 0.6
+     }
+    },
+    {
+     "ev": "45512986",
+     "nombre": "Hemel Hempstead Town vs Chesham United",
+     "inicio": "2026-12-26T14:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.9,
+     "res": "g",
+     "g": 0.882,
+     "tiempo": {
+      "viento_kmh": 29.3,
+      "viento_mph": 18.2,
+      "racha_kmh": 57.6,
+      "lluvia_mm": 1.7,
+      "nieve_cm": 0.0,
+      "temp_c": 10.3,
+      "humedad": 89,
+      "lluvia_previa_24h": 1.4,
+      "lluvia_previa_72h": 1.5,
+      "lluvia_pendiente_mm": 1.5
      }
     },
     {
@@ -3834,11 +4063,11 @@
     "n_clv": 1
    },
    "cierre": {
-    "n": 68,
-    "roi": -14.7,
-    "z": -1.02,
-    "acierto": 39.7,
-    "ganancia_u": -9.97
+    "n": 70,
+    "roi": -17.1,
+    "z": -1.22,
+    "acierto": 38.6,
+    "ganancia_u": -11.97
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5934,53 +6163,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 191,
-   "pendientes": 20,
+   "pendientes": 19,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 40,
     "sin precio": 5
    },
    "anticipada": {
-    "n": 125,
-    "roi": -31.7,
-    "z": -2.98,
-    "acierto": 24.8,
-    "ganancia_u": -39.58,
-    "clv": -17.44,
-    "n_clv": 119
+    "n": 126,
+    "roi": -32.2,
+    "z": -3.05,
+    "acierto": 24.6,
+    "ganancia_u": -40.58,
+    "clv": -17.11,
+    "n_clv": 120
    },
    "cierre": {
-    "n": 172,
-    "roi": -17.0,
-    "z": -1.57,
-    "acierto": 29.1,
-    "ganancia_u": -29.17
+    "n": 173,
+    "roi": -17.4,
+    "z": -1.63,
+    "acierto": 28.9,
+    "ganancia_u": -30.17
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45519723",
-     "nombre": "22:45",
-     "inicio": "2026-12-26T22:45:00Z",
-     "sel": "Soloist",
-     "mercado": "win None",
-     "cuota": 2.82,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.8,
-      "viento_mph": 7.9,
-      "racha_kmh": 36.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.7,
-      "humedad": 87,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45519729",
      "nombre": "22:54",
@@ -6108,6 +6315,28 @@
       "nieve_cm": 0.0,
       "temp_c": 19.4,
       "humedad": 22,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45519969",
+     "nombre": "00:22",
+     "inicio": "2026-12-27T00:22:00Z",
+     "sel": "Tam Tam",
+     "mercado": "win None",
+     "cuota": 1.99,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 6.7,
+      "viento_mph": 4.1,
+      "racha_kmh": 18.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.9,
+      "humedad": 34,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
