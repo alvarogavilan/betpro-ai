@@ -4273,5 +4273,33 @@
 "wind":8.2,
 "gust":11.0,
 "lluvia":0.0
+},
+"NFL:401873155":{
+"id":"NFL:401873155",
+"liga":"NFL",
+"ko":1798506900.0,
+"home":"DET",
+"away":"NYG",
+"hn":[
+"Detroit",
+"Detroit Lions",
+"Lions",
+"Lions"
+],
+"an":[
+"New York",
+"New York Giants",
+"Giants",
+"Giants"
+],
+"indoor":true,
+"neutral":false,
+"ciudad":"Detroit",
+"estado":"MI",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
