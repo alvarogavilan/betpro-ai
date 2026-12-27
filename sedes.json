@@ -12637,5 +12637,62 @@
   "lon": 176.2514,
   "fuente": "wikipedia:Rotorua",
   "cubierta": false
+ },
+ "equipo|Dibba Al Fujairah|ARE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ARE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.1164,
+  "lon": 56.3414,
+  "fuente": "ciudad-equipo:Fujairah",
+  "cubierta": false
+ },
+ "equipo|AL-Ittifaq|ARE": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ARE",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Suncorp Stadium|Australia|AUS": {
+  "nombre": "Suncorp Stadium",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": 52500,
+  "intentos": 1,
+  "v": 4,
+  "lat": -27.4647,
+  "lon": 153.0094,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "The Sandy and John Black Pavilion at Ole Miss|Oxford, MS|USA": {
+  "nombre": "The Sandy and John Black Pavilion at Ole Miss",
+  "ciudad": "Oxford, MS",
+  "pais": "USA",
+  "capacidad": 9500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.3627,
+  "lon": -89.5357,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "McKale Center|Tucson, AZ|USA": {
+  "nombre": "McKale Center",
+  "ciudad": "Tucson, AZ",
+  "pais": "USA",
+  "capacidad": 14644,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.2303,
+  "lon": -110.9459,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

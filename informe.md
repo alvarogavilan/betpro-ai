@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-27T00:27:36Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-27T00:52:35Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -54,12 +54,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | DIR-AF-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-TE-ARRECIA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-FU-CONTROL-ESTABLE | directo | sí | 130 | 110 | 50.0 % | -8.7 % | -1.0 | — | 0 | — | 0 | sin precio 4, sin mercado 16 | control |
-| CA-LLUVIA-PREVIA-FAVORITO | temprana |  | 119 | 80 | 20.0 % | -37.7 % | -2.7 | -13.7 % | 115 | -11.5 % | 10 | sin mercado 28, sin liquidar 1 | no pasa |
-| CA-LLUVIA-PREVIA-SEGUNDO | temprana |  | 119 | 81 | 18.5 % | -33.0 % | -2.0 | -4.8 % | 115 | -10.8 % | 10 | sin mercado 28 | no pasa |
+| CA-LLUVIA-PREVIA-FAVORITO | temprana |  | 119 | 80 | 20.0 % | -37.7 % | -2.7 | -13.7 % | 116 | -10.4 % | 10 | sin mercado 28, sin liquidar 1 | no pasa |
+| CA-LLUVIA-PREVIA-SEGUNDO | temprana |  | 119 | 81 | 18.5 % | -33.0 % | -2.0 | -4.8 % | 116 | -11.6 % | 10 | sin mercado 28 | no pasa |
 | CA-LLUVIA-PENDIENTE-FAVORITO | temprana |  | 36 | 23 | 21.7 % | -46.0 % | -2.1 | -19.2 % | 0 | — | 2 | sin mercado 11 | en curso |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | temprana |  | 36 | 23 | 21.7 % | -4.1 % | -0.1 | -17.8 % | 0 | — | 2 | sin mercado 11 | en curso |
 | CA-VIENTO-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| CA-CONTROL-SECO-FAVORITO | temprana | sí | 191 | 110 | 26.4 % | -27.2 % | -2.4 | -17.2 % | 157 | -14.0 % | 35 | sin liquidar 1, sin mercado 40, sin precio 5 | control |
+| CA-CONTROL-SECO-FAVORITO | temprana | sí | 191 | 113 | 25.7 % | -29.2 % | -2.6 | -17.6 % | 160 | -15.6 % | 32 | sin liquidar 1, sin mercado 40, sin precio 5 | control |
 | GA-LLUVIA-FAVORITO | temprana |  | 123 | 30 | 23.3 % | -45.3 % | -2.7 | -6.5 % | 81 | -25.5 % | 2 | sin mercado 91 | en curso |
 | GA-CONTROL-SECO-FAVORITO | temprana | sí | 395 | 179 | 26.8 % | -27.5 % | -4.0 | -7.7 % | 341 | -17.3 % | 24 | sin mercado 191, sin precio 1 | control |
 | FU-LLUVIA-MAS25 | T24/T6 |  | 2 | 2 | 100.0 % | +67.1 % | +12.4 | -3.5 % | 0 | — | 0 |  | en curso |
@@ -75,12 +75,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | 2026-12-24 | 442 | 409 | 310 | greyhound_racing_race 262, horse_racing_race 112, football 42, basketball 23, american_football 3 |
 | 2026-12-25 | 109 | 82 | 44 | horse_racing_race 54, football 32, basketball 17, american_football 4, tennis 2 |
 | 2026-12-26 | 789 | 705 | 576 | horse_racing_race 326, greyhound_racing_race 217, football 149, ice_hockey 42, basketball 41, american_football 6, rugby_union 6, tennis 2 |
-| 2026-12-27 | 353 | 332 | 193 | horse_racing_race 105, basketball 74, greyhound_racing_race 53, ice_hockey 50, football 39, rugby_union 19, american_football 10, tennis 3 |
+| 2026-12-27 | 360 | 338 | 196 | horse_racing_race 108, basketball 75, greyhound_racing_race 54, ice_hockey 50, football 41, rugby_union 19, american_football 10, tennis 3 |
 | 2026-12-28 | 100 | 63 | 42 | football 45, ice_hockey 42, basketball 9, american_football 3, rugby_union 1 |
-| 2026-12-29 | 66 | 66 | 48 | football 50, basketball 7, ice_hockey 6, american_football 3 |
-| 2026-12-30 | 5 | 5 | 0 | basketball 2, ice_hockey 2, american_football 1 |
+| 2026-12-29 | 69 | 69 | 48 | football 50, basketball 10, ice_hockey 6, american_football 3 |
+| 2026-12-30 | 6 | 6 | 1 | basketball 2, ice_hockey 2, american_football 1, football 1 |
 
-Eventos con resultado liquidado: 2097.
+Eventos con resultado liquidado: 2103.
 
 ## Reglas registradas
 
