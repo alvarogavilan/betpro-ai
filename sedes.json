@@ -13665,5 +13665,101 @@
   "lon": 8.5291,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Pavello Nou Congost|Manresa|ESP": {
+  "nombre": "Pavello Nou Congost",
+  "ciudad": "Manresa",
+  "pais": "ESP",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.7253,
+  "lon": 1.8093,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "WiZink Center|Madrid|ESP": {
+  "nombre": "WiZink Center",
+  "ciudad": "Madrid",
+  "pais": "ESP",
+  "capacidad": 13109,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.4239,
+  "lon": -3.6717,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Horacky zimni stadion Jihlava|Jihlava|CZE": {
+  "nombre": "Horacky zimni stadion Jihlava",
+  "ciudad": "Jihlava",
+  "pais": "CZE",
+  "capacidad": 7504,
+  "intentos": 1,
+  "v": 4,
+  "lat": 49.3983,
+  "lon": 15.5833,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tegera Arena|Leksand|SWE": {
+  "nombre": "Tegera Arena",
+  "ciudad": "Leksand",
+  "pais": "SWE",
+  "capacidad": 7650,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.7351,
+  "lon": 14.9865,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Vimmerby Ishall|Vimmerby|SWE": {
+  "nombre": "Vimmerby Ishall",
+  "ciudad": "Vimmerby",
+  "pais": "SWE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 57.6719,
+  "lon": 15.8714,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Nobelhallen|Karlskoga|SWE": {
+  "nombre": "Nobelhallen",
+  "ciudad": "Karlskoga",
+  "pais": "SWE",
+  "capacidad": 5600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.3366,
+  "lon": 14.5204,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Granby Ishallar|Uppsala|SWE": {
+  "nombre": "Granby Ishallar",
+  "ciudad": "Uppsala",
+  "pais": "SWE",
+  "capacidad": 2800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 59.8803,
+  "lon": 17.6566,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Z-Hallen|Ostersund|SWE": {
+  "nombre": "Z-Hallen",
+  "ciudad": "Ostersund",
+  "pais": "SWE",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 63.1905,
+  "lon": 14.6389,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
