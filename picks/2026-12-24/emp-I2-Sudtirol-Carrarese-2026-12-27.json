@@ -7,11 +7,15 @@
  "seleccion": "Empate (X)",
  "cuota": 3.02,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "div": "I2",
   "local": "Sudtirol",
   "visitante": "Carrarese"
  },
- "num": 3
+ "num": 3,
+ "marcador": "0-3",
+ "detalle": "ganó el visitante",
+ "liquidado": "2026-12-27T17:07:32.069Z",
+ "avisado": "2026-12-27T17:07:32.069Z"
 }

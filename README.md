@@ -1,25 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 10:40 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 17:07 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 26 | 11 | 15 | 2650 € | −572,00 € | -21,6 % |
+| **Total** | 27 | 11 | 16 | 2700 € | −622,00 € | -23,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
-| empate | 1 | 0 | 1 | 100 € | −100,00 € | -100,0 % |
+| empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 26 | 11 | 15 | 2650 € | −572,00 € | -21,6 % |
+| 2026-12 | 27 | 11 | 16 | 2700 € | −622,00 € | -23,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-27 | directo_lab | Adelaide United FC – Central Coast Mariners FC | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
+| 2026-12-27 | directo_lab | Adelaide United FC – Central Coast Mariners FC | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Melbourne City FC – Auckland FC | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ✅ 3-0 | 0,00 € |
-| 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Adelaide United W – Central Coast Mariners W | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-27 | directo_lab | Adelaide United W – Central Coast Mariners W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
@@ -224,7 +224,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-24 | directo_lab | Sharjah Cultural Club – Al-Ain | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-24 | directo_lab | Al-Ittihad Alexandria – ZED FC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-0 | 0,00 € |
 | 2026-12-24 | directo_lab | Karbalaa – Diyala | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
-| 2026-12-24 | empate | Sudtirol – Carrarese | Empate (X) | 3,02 | 50 € | ⏳  |  |
+| 2026-12-24 | empate | Sudtirol – Carrarese | Empate (X) | 3,02 | 50 € | ❌ 0-3 | −50,00 € |
 | 2026-12-24 | directo | Trabzonspor – Sebat Genclik Spor | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 1,99 | 0 € | ❌ 2-0 al descanso | no suma (precio sin confirmar) |
 | 2026-12-24 | directo_lab | Al Talaba – Erbil | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-24 | directo_lab | Karbalaa – Diyala | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
