@@ -12916,5 +12916,53 @@
   "intentos": 3,
   "v": 4,
   "cubierta": false
+ },
+ "equipo|Widad Temara|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.9287,
+  "lon": -6.9066,
+  "fuente": "ciudad-equipo:Temara",
+  "cubierta": false
+ },
+ "equipo|Wydad Casablanca|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.5883,
+  "lon": -7.6114,
+  "fuente": "ciudad-equipo:Casablanca",
+  "cubierta": false
+ },
+ "Bloomfield Stadium|Israel|ISR": {
+  "nombre": "Bloomfield Stadium",
+  "ciudad": "Israel",
+  "pais": "ISR",
+  "capacidad": 15473,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.0517,
+  "lon": 34.7614,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Brydens Stadium|Sydney|AUS": {
+  "nombre": "Brydens Stadium",
+  "ciudad": "Sydney",
+  "pais": "AUS",
+  "capacidad": 1500,
+  "intentos": 1,
+  "v": 4,
+  "lat": -33.8914,
+  "lon": 151.1924,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
