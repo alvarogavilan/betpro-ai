@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T03:52:56Z",
+ "t": "2026-12-27T04:52:38Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -52,10 +52,10 @@
    "american_football_match": 10,
    "ice_hockey_match": 50,
    "rugby_union_match": 19,
-   "football_match": 55,
+   "football_match": 59,
    "tennis_match": 3,
    "basketball_match": 79,
-   "horse_racing_race": 126,
+   "horse_racing_race": 133,
    "greyhound_racing_race": 58
   },
   "2026-12-28": {
@@ -63,7 +63,7 @@
    "football_match": 45,
    "ice_hockey_match": 42,
    "rugby_union_match": 1,
-   "basketball_match": 15
+   "basketball_match": 16
   },
   "2026-12-29": {
    "american_football_match": 3,
@@ -84,7 +84,7 @@
   "2026-12-24": 310,
   "2026-12-25": 44,
   "2026-12-26": 576,
-  "2026-12-27": 212,
+  "2026-12-27": 217,
   "2026-12-28": 42,
   "2026-12-29": 48,
   "2026-12-30": 1
@@ -95,12 +95,12 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 378,
+  "2026-12-27": 390,
   "2026-12-28": 69,
   "2026-12-29": 70,
   "2026-12-30": 7
  },
- "eventos_con_resultado": 2146,
+ "eventos_con_resultado": 2159,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2196,8 +2196,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 61,
-   "pendientes": 10,
+   "senales": 62,
+   "pendientes": 11,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
@@ -6162,8 +6162,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 191,
-   "pendientes": 19,
+   "senales": 192,
+   "pendientes": 20,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 40,
@@ -6895,52 +6895,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 395,
-   "pendientes": 24,
+   "pendientes": 23,
    "sin_apuesta": {
     "sin mercado": 191,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 179,
-    "roi": -27.5,
-    "z": -3.98,
-    "acierto": 26.8,
-    "ganancia_u": -49.14,
-    "clv": -7.67,
-    "n_clv": 163
+    "n": 180,
+    "roi": -27.1,
+    "z": -3.95,
+    "acierto": 27.2,
+    "ganancia_u": -48.86,
+    "clv": -7.54,
+    "n_clv": 164
    },
    "cierre": {
-    "n": 341,
+    "n": 342,
     "roi": -17.3,
     "z": -2.77,
-    "acierto": 32.3,
-    "ganancia_u": -59.15
+    "acierto": 32.5,
+    "ganancia_u": -59.02
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45519768",
-     "nombre": "09:22",
-     "inicio": "2026-12-26T09:22:00Z",
-     "sel": "Speedy Jude",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "g",
-     "g": 1.686,
-     "tiempo": {
-      "viento_kmh": 28.2,
-      "viento_mph": 17.5,
-      "racha_kmh": 55.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.4,
-      "humedad": 76,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45519774",
      "nombre": "10:21",
@@ -7246,6 +7224,28 @@
       "humedad": 74,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45520744",
+     "nombre": "01:32",
+     "inicio": "2026-12-27T01:32:00Z",
+     "sel": "Kuebiko",
+     "mercado": "win None",
+     "cuota": 1.28,
+     "res": "g",
+     "g": 0.274,
+     "tiempo": {
+      "viento_kmh": 5.0,
+      "viento_mph": 3.1,
+      "racha_kmh": 24.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 27.2,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.6,
       "lluvia_pendiente_mm": 0.0
      }
     }

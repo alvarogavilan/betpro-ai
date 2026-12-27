@@ -12841,7 +12841,7 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -12875,6 +12875,45 @@
   "pais": "QAT",
   "capacidad": 20000,
   "intentos": 3,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Kelantan Red Warrior FC|MYS": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MYS",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|US Amal Tiznit|MAR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MAR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 29.6974,
+  "lon": -9.7316,
+  "fuente": "ciudad-equipo:Tiznit",
+  "cubierta": false
+ },
+ "equipo|Al Khalidiyah|BHR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BHR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Al Muharraq Stadium|World|BHR": {
+  "nombre": "Al Muharraq Stadium",
+  "ciudad": "World",
+  "pais": "BHR",
+  "capacidad": 20000,
+  "intentos": 2,
   "v": 4,
   "cubierta": false
  }
