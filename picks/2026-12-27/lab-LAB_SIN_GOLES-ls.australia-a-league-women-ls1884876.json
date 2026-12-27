@@ -9,7 +9,7 @@
  "partido": "Adelaide United W – Central Coast Mariners W",
  "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 79)",
  "cuota": 1.69,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.australia-a-league-women",
   "evento": "ls1884876",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "2-1",
+ "detalle": "3 goles (línea 1,5)",
+ "liquidado": "2026-12-27T10:40:26.151Z"
 }
