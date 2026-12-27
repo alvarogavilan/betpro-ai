@@ -13824,5 +13824,29 @@
   "intentos": 3,
   "v": 4,
   "cubierta": false
+ },
+ "FirstOntario Centre|Hamilton|CAN": {
+  "nombre": "FirstOntario Centre",
+  "ciudad": "Hamilton",
+  "pais": "CAN",
+  "capacidad": 17383,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.2592,
+  "lon": -79.8725,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Launceston||": {
+  "nombre": "Launceston",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.637,
+  "lon": -4.36,
+  "fuente": "wikipedia:Launceston, Cornwall",
+  "cubierta": false
  }
 }
