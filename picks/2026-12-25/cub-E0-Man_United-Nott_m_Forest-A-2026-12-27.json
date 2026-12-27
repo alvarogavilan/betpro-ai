@@ -7,7 +7,7 @@
  "seleccion": "Nott'm Forest: a favor en Bet365 (≥ 3,60) y en contra en Betfair (≤ 3,75)",
  "cuota": 3.6,
  "importe": 100,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "div": "E0",
   "local": "Man United",
@@ -20,5 +20,10 @@
  },
  "num": 2,
  "msg": 430,
- "papel": true
+ "papel": true,
+ "neto": -5,
+ "premio": false,
+ "marcador": "2-0",
+ "detalle": "no llegó a ir 2 goles arriba",
+ "liquidado": "2026-12-27T18:34:42.563Z"
 }
