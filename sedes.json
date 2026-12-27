@@ -13057,5 +13057,29 @@
   "lon": -81.6373,
   "fuente": "smarkets",
   "cubierta": false
+ },
+ "Caixa Futebol Campus|Portugal|PRT": {
+  "nombre": "Caixa Futebol Campus",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.6393,
+  "lon": -9.0911,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Estádio Marcolino de Castro|Portugal|PRT": {
+  "nombre": "Estádio Marcolino de Castro",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 4667,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9267,
+  "lon": -8.5458,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
