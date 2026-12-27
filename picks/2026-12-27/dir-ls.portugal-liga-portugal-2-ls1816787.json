@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.portugal-liga-portugal-2-ls1816787",
+ "tipo": "directo",
+ "enviado": "2026-12-27T18:25:24.892Z",
+ "inicio": "2026-12-27T18:25:24.892Z",
+ "partido": "Felgueiras 1932 – Academica",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.54,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.portugal-liga-portugal-2",
+  "evento": "ls1816787",
+  "dia": "2026-12-27",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Felgueiras 1932 vs Académica de Coimbra",
+  "cuota": 2.18,
+  "cuotaNeta": 2.16,
+  "importe": 35,
+  "cuotaMenos": 1.78,
+  "cuotaMenosNeta": 1.76
+ },
+ "papel": true
+}
