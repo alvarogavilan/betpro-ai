@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.japan-emperor-s-cup-ls1932845",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-27T04:38:30.966Z",
+ "inicio": "2026-12-27T04:38:30.966Z",
+ "partido": "Kashiwa Reysol – Gamba Osaka",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-emperor-s-cup",
+  "evento": "ls1932845",
+  "dia": "2026-12-27",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
