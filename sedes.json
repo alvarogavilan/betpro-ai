@@ -12373,7 +12373,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -12964,5 +12964,29 @@
   "lon": 151.1924,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Lithgow||": {
+  "nombre": "Lithgow",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.8383,
+  "lon": -4.2289,
+  "fuente": "wiki-equipo:Shawfield Stadium",
+  "cubierta": false
+ },
+ "Gawler||": {
+  "nombre": "Gawler",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.5981,
+  "lon": 138.745,
+  "fuente": "wikipedia:Gawler",
+  "cubierta": false
  }
 }
