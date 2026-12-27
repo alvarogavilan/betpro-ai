@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.54,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.portugal-liga-portugal-2",
   "evento": "ls1816787",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.78,
   "cuotaMenosNeta": 1.76
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 11', 21') · aviso en el min 26",
+ "liquidado": "2026-12-27T18:56:09.792Z"
 }

@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 18:34 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 18:56 UTC.
 
 ## Balance
 
@@ -17,14 +17,15 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-27 | directo_lab | KV Mechelen – Zulte-Waregem | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Wydad Casablanca – Hassania Agadir | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Widad Temara – Ittihad Tanger | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-27 | directo | Felgueiras 1932 – Academica | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,54 | 0 € | ⏳  |  |
+| 2026-12-27 | directo | Felgueiras 1932 – Academica | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,54 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-27 | directo_lab | Manchester United – Nottingham Forest | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Cesena – Pisa | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | US Amal Tiznit – Raja Casablanca | Menos de 3,5 goles del partido (iba 2-1, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Al Nassr – Al Wasl | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-27 | directo_lab | Santa Clara – Estrela | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
+| 2026-12-27 | directo_lab | Santa Clara – Estrela | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ❌ 4-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Adelaide United FC – Central Coast Mariners FC | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Melbourne City FC – Auckland FC | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
