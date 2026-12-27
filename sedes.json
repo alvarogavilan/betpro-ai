@@ -12466,7 +12466,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -13195,5 +13195,139 @@
   "intentos": 2,
   "v": 4,
   "cubierta": false
+ },
+ "equipo|Jordan U20|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Marconi Stadium|Australia|AUS": {
+  "nombre": "Marconi Stadium",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -33.8635,
+  "lon": 150.8804,
+  "fuente": "wikipedia:Marconi Stadium",
+  "smarkets_mal": true,
+  "discrepancia_km": 7531,
+  "cubierta": false
+ },
+ "equipo|Al Bukayriyah|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Pittodrie Stadium|Scotland|": {
+  "nombre": "Pittodrie Stadium",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 20866,
+  "intentos": 1,
+  "v": 4,
+  "lat": 57.1592,
+  "lon": -2.0889,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Easter Road|Scotland|": {
+  "nombre": "Easter Road",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 17500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.9603,
+  "lon": -3.1703,
+  "fuente": "wiki-equipo:Hibernian Park",
+  "cubierta": false
+ },
+ "Tannadice Park|Scotland|": {
+  "nombre": "Tannadice Park",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 14209,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.4747,
+  "lon": -2.9689,
+  "fuente": "wikipedia:Tannadice Park",
+  "cubierta": false
+ },
+ "Ibrox Stadium|Scotland|": {
+  "nombre": "Ibrox Stadium",
+  "ciudad": "Scotland",
+  "pais": null,
+  "capacidad": 50817,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.8532,
+  "lon": -4.3093,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estádio António Coimbra da Mota|Portugal|PRT": {
+  "nombre": "Estádio António Coimbra da Mota",
+  "ciudad": "Portugal",
+  "pais": "PRT",
+  "capacidad": 8015,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.7158,
+  "lon": -9.4064,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estádio do Lusitânia|World|PRT": {
+  "nombre": "Estádio do Lusitânia",
+  "ciudad": "World",
+  "pais": "PRT",
+  "capacidad": 11000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Nissan Stadium|Nashville, TN|USA": {
+  "nombre": "Nissan Stadium",
+  "ciudad": "Nashville, TN",
+  "pais": "USA",
+  "capacidad": 69143,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.1665,
+  "lon": -86.7713,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|Racing de Chivilcoy|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "UW-Milwaukee Panther Arena|Milwaukee, WI|USA": {
+  "nombre": "UW-Milwaukee Panther Arena",
+  "ciudad": "Milwaukee, WI",
+  "pais": "USA",
+  "capacidad": 10783,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.0422,
+  "lon": -87.9169,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
