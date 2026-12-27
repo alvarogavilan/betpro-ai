@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T18:14:57Z",
+ "t": "2026-12-27T19:14:53Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -55,27 +55,27 @@
    "football_match": 69,
    "tennis_match": 7,
    "basketball_match": 79,
-   "horse_racing_race": 237,
-   "greyhound_racing_race": 268
+   "horse_racing_race": 245,
+   "greyhound_racing_race": 269
   },
   "2026-12-28": {
    "american_football_match": 3,
    "football_match": 50,
    "ice_hockey_match": 46,
    "rugby_union_match": 1,
-   "basketball_match": 17,
-   "horse_racing_race": 60
+   "basketball_match": 25,
+   "horse_racing_race": 62
   },
   "2026-12-29": {
    "american_football_match": 3,
    "football_match": 53,
-   "ice_hockey_match": 18,
-   "basketball_match": 20
+   "ice_hockey_match": 26,
+   "basketball_match": 26
   },
   "2026-12-30": {
    "basketball_match": 2,
    "american_football_match": 3,
-   "ice_hockey_match": 10,
+   "ice_hockey_match": 11,
    "football_match": 18
   },
   "2026-12-31": {
@@ -99,13 +99,13 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 649,
-  "2026-12-28": 164,
-  "2026-12-29": 90,
-  "2026-12-30": 33,
+  "2026-12-27": 663,
+  "2026-12-28": 169,
+  "2026-12-29": 104,
+  "2026-12-30": 34,
   "2026-12-31": 1
  },
- "eventos_con_resultado": 2523,
+ "eventos_con_resultado": 2571,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2312,52 +2312,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 72,
-   "pendientes": 13,
+   "pendientes": 12,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 55,
-    "roi": -16.8,
-    "z": -1.27,
-    "acierto": 43.6,
-    "ganancia_u": -9.22,
-    "clv": -8.24,
-    "n_clv": 55
+    "n": 56,
+    "roi": -18.3,
+    "z": -1.4,
+    "acierto": 42.9,
+    "ganancia_u": -10.22,
+    "clv": -7.83,
+    "n_clv": 56
    },
    "cierre": {
-    "n": 64,
-    "roi": -17.4,
-    "z": -1.27,
-    "acierto": 40.6,
-    "ganancia_u": -11.13
+    "n": 65,
+    "roi": -18.7,
+    "z": -1.37,
+    "acierto": 40.0,
+    "ganancia_u": -12.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513072",
-     "nombre": "Catanzaro vs Empoli",
-     "inicio": "2026-12-27T14:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.16,
-     "res": "g",
-     "g": 1.137,
-     "tiempo": {
-      "viento_kmh": 6.7,
-      "viento_mph": 4.2,
-      "racha_kmh": 33.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.4,
-      "humedad": 57,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513128",
      "nombre": "Virtus Entella vs Benevento",
@@ -2661,6 +2639,28 @@
       "nieve_cm": 0.0,
       "temp_c": 23.3,
       "humedad": 61,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45516086",
+     "nombre": "US Amal Tiznit vs Raja Casablanca",
+     "inicio": "2026-12-27T16:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.77,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 9.4,
+      "viento_mph": 5.8,
+      "racha_kmh": 20.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 17.6,
+      "humedad": 52,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -4244,11 +4244,11 @@
     "n_clv": 9
    },
    "cierre": {
-    "n": 81,
-    "roi": -8.5,
-    "z": -0.65,
-    "acierto": 43.2,
-    "ganancia_u": -6.86
+    "n": 82,
+    "roi": -9.6,
+    "z": -0.75,
+    "acierto": 42.7,
+    "ganancia_u": -7.86
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4681,17 +4681,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 155,
-   "pendientes": 4,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 18
    },
    "anticipada": {
-    "n": 129,
-    "roi": -5.4,
-    "z": -0.66,
-    "acierto": 51.9,
-    "ganancia_u": -6.98,
+    "n": 132,
+    "roi": -4.2,
+    "z": -0.51,
+    "acierto": 52.3,
+    "ganancia_u": -5.49,
     "clv": null,
     "n_clv": 0
    },
@@ -4701,72 +4701,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45500061",
-     "nombre": "Adelaide United vs Central Coast Mariners",
-     "min": 20,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.14,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 41.2,
-      "racha_actual_kmh": 68.4,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.2,
-      "hora_obs": "2026-12-27T09:15",
-      "min": 20,
-      "viento_pre_kmh": 39.2,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 2.0
-     }
-    },
-    {
-     "ev": "45513126",
-     "nombre": "Modena FC 2018 vs Palermo",
-     "min": 27,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.58,
-     "res": "g",
-     "g": 0.568,
-     "tiempo": {
-      "viento_actual_kmh": 3.7,
-      "racha_actual_kmh": 11.2,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 3.9,
-      "hora_obs": "2026-12-27T11:45",
-      "min": 27,
-      "viento_pre_kmh": 3.4,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.3
-     }
-    },
-    {
-     "ev": "45498927",
-     "nombre": "Hearts vs Hibernian",
-     "min": 21,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.88,
-     "res": "g",
-     "g": 0.862,
-     "tiempo": {
-      "viento_actual_kmh": 25.9,
-      "racha_actual_kmh": 53.3,
-      "lluvia_actual_mm": 0.03,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.9,
-      "hora_obs": "2026-12-27T12:15",
-      "min": 21,
-      "viento_pre_kmh": 27.1,
-      "lluvia_pre_mm": 0.2,
-      "d_viento_kmh": -1.2
-     }
-    },
     {
      "ev": "45517542",
      "nombre": "Persib Bandung vs PSIM Yogyakarta",
@@ -5029,6 +4963,72 @@
       "viento_pre_kmh": 22.4,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 2.1
+     }
+    },
+    {
+     "ev": "45513112",
+     "nombre": "Santa Clara vs Estrela Amadora",
+     "min": 27,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.24,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 12.9,
+      "racha_actual_kmh": 28.4,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 18.5,
+      "hora_obs": "2026-12-27T15:45",
+      "min": 27,
+      "viento_pre_kmh": 12.5,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.4
+     }
+    },
+    {
+     "ev": "45487532",
+     "nombre": "Al-Nassr Riyadh vs Al-Wasl",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 2.08,
+     "res": "g",
+     "g": 1.058,
+     "tiempo": {
+      "viento_actual_kmh": 13.9,
+      "racha_actual_kmh": 21.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 16.0,
+      "hora_obs": "2026-12-27T16:15",
+      "min": 21,
+      "viento_pre_kmh": 13.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.1
+     }
+    },
+    {
+     "ev": "45516086",
+     "nombre": "US Amal Tiznit vs Raja Casablanca",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 2.46,
+     "res": "g",
+     "g": 1.431,
+     "tiempo": {
+      "viento_actual_kmh": 11.2,
+      "racha_actual_kmh": 18.7,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 19.2,
+      "hora_obs": "2026-12-27T16:15",
+      "min": 21,
+      "viento_pre_kmh": 9.0,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 2.2
      }
     }
    ]
