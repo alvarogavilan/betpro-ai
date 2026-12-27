@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 08:47 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-27 10:28 UTC.
 
 ## Balance
 
@@ -17,7 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-27 | directo_lab | Melbourne City FC – Auckland FC | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ⏳  |  |
+| 2026-12-27 | directo_lab | Melbourne City FC – Auckland FC | Menos de 3,5 goles del partido (iba 3-0, min 84) | 1,47 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Adelaide United W – Central Coast Mariners W | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-27 | directo_lab | Kashima Antlers – Yokohama FC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
