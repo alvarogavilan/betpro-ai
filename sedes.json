@@ -13087,7 +13087,7 @@
   "ciudad": null,
   "pais": "ALB",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13096,7 +13096,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13105,7 +13105,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13114,7 +13114,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13185,6 +13185,15 @@
   "lat": 52.4172,
   "lon": -1.9186,
   "fuente": "wikipedia:Lifford, Birmingham",
+  "cubierta": false
+ },
+ "equipo|Al Shahaniya|QAT": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "QAT",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
   "cubierta": false
  }
 }
