@@ -4215,5 +4215,33 @@
 "wind":23.4,
 "gust":55.7,
 "lluvia":1.1
+},
+"NCAAF:401915453":{
+"id":"NCAAF:401915453",
+"liga":"NCAAF",
+"ko":1798495200.0,
+"home":"ARIZ",
+"away":"DUKE",
+"hn":[
+"Arizona",
+"Arizona Wildcats",
+"Arizona",
+"Wildcats"
+],
+"an":[
+"Duke",
+"Duke Blue Devils",
+"Duke",
+"Blue Devils"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"San Diego",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
