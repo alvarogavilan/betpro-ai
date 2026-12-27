@@ -13371,5 +13371,26 @@
   "intentos": 3,
   "v": 4,
   "cubierta": false
+ },
+ "equipo|Montego Bay United|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Laurel Park||": {
+  "nombre": "Laurel Park",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.1039,
+  "lon": -76.8308,
+  "fuente": "wikipedia:Laurel Park (race track)",
+  "cubierta": false
  }
 }

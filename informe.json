@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T14:44:42Z",
+ "t": "2026-12-27T15:44:41Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -55,12 +55,12 @@
    "football_match": 68,
    "tennis_match": 3,
    "basketball_match": 79,
-   "horse_racing_race": 181,
-   "greyhound_racing_race": 234
+   "horse_racing_race": 213,
+   "greyhound_racing_race": 257
   },
   "2026-12-28": {
    "american_football_match": 3,
-   "football_match": 49,
+   "football_match": 50,
    "ice_hockey_match": 45,
    "rugby_union_match": 1,
    "basketball_match": 17,
@@ -85,7 +85,7 @@
   "2026-12-24": 310,
   "2026-12-25": 44,
   "2026-12-26": 576,
-  "2026-12-27": 384,
+  "2026-12-27": 436,
   "2026-12-28": 62,
   "2026-12-29": 49,
   "2026-12-30": 19
@@ -96,12 +96,12 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 567,
-  "2026-12-28": 127,
+  "2026-12-27": 615,
+  "2026-12-28": 128,
   "2026-12-29": 77,
   "2026-12-30": 26
  },
- "eventos_con_resultado": 2366,
+ "eventos_con_resultado": 2401,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -272,16 +272,16 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 19,
-    "roi": -4.4,
-    "z": -0.16,
-    "acierto": 42.1,
-    "ganancia_u": -0.84,
-    "clv": -5.18,
-    "n_clv": 19
+    "n": 20,
+    "roi": 3.0,
+    "z": 0.11,
+    "acierto": 45.0,
+    "ganancia_u": 0.59,
+    "clv": -5.22,
+    "n_clv": 20
    },
    "cierre": {
     "n": 16,
@@ -293,28 +293,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511482",
-     "nombre": "Bolton vs Burnley",
-     "inicio": "2026-12-26T12:30:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.34,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 25.2,
-      "viento_mph": 15.7,
-      "racha_kmh": 56.9,
-      "lluvia_mm": 8.7,
-      "nieve_cm": 0.0,
-      "temp_c": 7.1,
-      "humedad": 95,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 0.4,
-      "lluvia_pendiente_mm": 0.4
-     }
-    },
     {
      "ev": "45512995",
      "nombre": "Maidstone United vs Billericay Town",
@@ -580,6 +558,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.46,
+     "res": "g",
+     "g": 1.431,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -635,51 +635,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 41,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 37,
-    "roi": -2.5,
-    "z": -0.13,
-    "acierto": 43.2,
-    "ganancia_u": -0.94,
-    "clv": -3.78,
-    "n_clv": 37
+    "n": 38,
+    "roi": 1.3,
+    "z": 0.07,
+    "acierto": 44.7,
+    "ganancia_u": 0.49,
+    "clv": -3.84,
+    "n_clv": 38
    },
    "cierre": {
-    "n": 38,
-    "roi": 9.1,
-    "z": 0.44,
-    "acierto": 44.7,
-    "ganancia_u": 3.47
+    "n": 39,
+    "roi": 13.0,
+    "z": 0.63,
+    "acierto": 46.2,
+    "ganancia_u": 5.06
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511659",
-     "nombre": "Partick vs Queens Park",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.5,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 20.0,
-      "viento_mph": 12.4,
-      "racha_kmh": 58.0,
-      "lluvia_mm": 1.0,
-      "nieve_cm": 0.0,
-      "temp_c": 5.2,
-      "humedad": 80,
-      "lluvia_previa_24h": 12.4,
-      "lluvia_previa_72h": 21.6,
-      "lluvia_pendiente_mm": 13.6
-     }
-    },
     {
      "ev": "45511661",
      "nombre": "Livingston vs Stenhousemuir",
@@ -923,6 +901,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.46,
+     "res": "g",
+     "g": 1.431,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1000,16 +1000,16 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 12,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 10,
-    "roi": 25.8,
-    "z": 0.27,
-    "acierto": 20.0,
-    "ganancia_u": 2.58,
-    "clv": -7.05,
-    "n_clv": 10
+    "n": 11,
+    "roi": 14.4,
+    "z": 0.16,
+    "acierto": 18.2,
+    "ganancia_u": 1.58,
+    "clv": -6.8,
+    "n_clv": 11
    },
    "cierre": {
     "n": 13,
@@ -1198,6 +1198,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 4.399,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1253,18 +1275,18 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 12,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 8,
-    "roi": -33.0,
+    "n": 9,
+    "roi": -29.3,
     "z": -1.01,
-    "acierto": 37.5,
+    "acierto": 33.3,
     "ganancia_u": -2.64,
-    "clv": -5.68,
-    "n_clv": 8
+    "clv": -5.5,
+    "n_clv": 9
    },
    "cierre": {
     "n": 11,
@@ -1431,6 +1453,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "Hibernian +1.0",
+     "mercado": "hc -1.0",
+     "cuota": 1.92,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1536,18 +1580,18 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 18,
-    "roi": 1.2,
-    "z": 0.07,
-    "acierto": 66.7,
-    "ganancia_u": 0.21,
-    "clv": -4.59,
-    "n_clv": 18
+    "n": 19,
+    "roi": 4.3,
+    "z": 0.26,
+    "acierto": 68.4,
+    "ganancia_u": 0.82,
+    "clv": -4.44,
+    "n_clv": 19
    },
    "cierre": {
     "n": 15,
@@ -1559,28 +1603,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45514148",
-     "nombre": "Terengganu FC vs Kuching City",
-     "inicio": "2026-12-23T13:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.47,
-     "res": "g",
-     "g": 0.461,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 24.1,
-      "lluvia_mm": 12.2,
-      "nieve_cm": 0.0,
-      "temp_c": 24.7,
-      "humedad": 95,
-      "lluvia_previa_24h": 35.3,
-      "lluvia_previa_72h": 84.2,
-      "lluvia_pendiente_mm": 1.5
-     }
-    },
     {
      "ev": "45511482",
      "nombre": "Bolton vs Burnley",
@@ -1868,6 +1890,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.62,
+     "res": "g",
+     "g": 0.608,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1901,16 +1945,16 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 22,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 19,
-    "roi": -12.2,
-    "z": -0.68,
-    "acierto": 57.9,
-    "ganancia_u": -2.33,
-    "clv": -4.82,
-    "n_clv": 19
+    "n": 20,
+    "roi": -16.6,
+    "z": -0.94,
+    "acierto": 55.0,
+    "ganancia_u": -3.33,
+    "clv": -4.45,
+    "n_clv": 20
    },
    "cierre": {
     "n": 16,
@@ -1922,28 +1966,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511482",
-     "nombre": "Bolton vs Burnley",
-     "inicio": "2026-12-26T12:30:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.63,
-     "res": "g",
-     "g": 0.617,
-     "tiempo": {
-      "viento_kmh": 25.2,
-      "viento_mph": 15.7,
-      "racha_kmh": 56.9,
-      "lluvia_mm": 8.7,
-      "nieve_cm": 0.0,
-      "temp_c": 7.1,
-      "humedad": 95,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 0.4,
-      "lluvia_pendiente_mm": 0.4
-     }
-    },
     {
      "ev": "45512995",
      "nombre": "Maidstone United vs Billericay Town",
@@ -2209,6 +2231,28 @@
      }
     },
     {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.6,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 28.9,
+      "viento_mph": 18.0,
+      "racha_kmh": 67.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 8.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 4.0,
+      "lluvia_previa_72h": 18.8,
+      "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -2263,51 +2307,51 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 71,
+   "senales": 72,
    "pendientes": 16,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 51,
-    "roi": -22.1,
-    "z": -1.64,
-    "acierto": 41.2,
-    "ganancia_u": -11.27,
-    "clv": -7.85,
-    "n_clv": 51
+    "n": 52,
+    "roi": -19.3,
+    "z": -1.43,
+    "acierto": 42.3,
+    "ganancia_u": -10.04,
+    "clv": -7.81,
+    "n_clv": 52
    },
    "cierre": {
-    "n": 60,
-    "roi": -21.7,
-    "z": -1.54,
-    "acierto": 38.3,
-    "ganancia_u": -13.05
+    "n": 61,
+    "roi": -19.1,
+    "z": -1.35,
+    "acierto": 39.3,
+    "ganancia_u": -11.68
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
     {
-     "ev": "45513178",
-     "nombre": "Chaves vs SC União Torreense",
-     "inicio": "2026-12-27T11:00:00Z",
+     "ev": "45517542",
+     "nombre": "Persib Bandung vs PSIM Yogyakarta",
+     "inicio": "2026-12-27T12:00:00Z",
      "sel": "UNDER",
      "mercado": "tot 2.5",
-     "cuota": 1.81,
+     "cuota": 2.26,
      "res": "g",
-     "g": 0.794,
+     "g": 1.235,
      "tiempo": {
-      "viento_kmh": 2.7,
-      "viento_mph": 1.7,
-      "racha_kmh": 10.1,
+      "viento_kmh": 9.8,
+      "viento_mph": 6.1,
+      "racha_kmh": 24.8,
       "lluvia_mm": 0.0,
       "nieve_cm": 0.0,
-      "temp_c": 10.6,
+      "temp_c": 23.4,
       "humedad": 82,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
+      "lluvia_previa_24h": 3.0,
+      "lluvia_previa_72h": 23.0,
+      "lluvia_pendiente_mm": 3.0
      }
     },
     {
@@ -4160,25 +4204,25 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 26,
-   "pendientes": 20,
+   "pendientes": 19,
    "sin_apuesta": {
     "sin mercado": 4
    },
    "anticipada": {
-    "n": 2,
-    "roi": 86.2,
-    "z": 8.8,
+    "n": 3,
+    "roi": 94.1,
+    "z": 9.73,
     "acierto": 100.0,
-    "ganancia_u": 1.72,
-    "clv": -10.54,
-    "n_clv": 2
+    "ganancia_u": 2.82,
+    "clv": -10.92,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 75,
-    "roi": -14.9,
-    "z": -1.11,
-    "acierto": 40.0,
-    "ganancia_u": -11.15
+    "n": 76,
+    "roi": -12.9,
+    "z": -0.96,
+    "acierto": 40.8,
+    "ganancia_u": -9.78
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4225,6 +4269,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45517542",
+     "nombre": "Persib Bandung vs PSIM Yogyakarta",
+     "inicio": "2026-12-27T12:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.12,
+     "res": "g",
+     "g": 1.098,
+     "tiempo": {
+      "viento_kmh": 6.6,
+      "viento_mph": 4.1,
+      "racha_kmh": 15.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 22.8,
+      "humedad": 86,
+      "lluvia_previa_24h": 6.8,
+      "lluvia_previa_72h": 29.7,
+      "lluvia_pendiente_mm": 39.3
      }
     }
    ]
@@ -4456,18 +4522,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 149,
+   "senales": 151,
    "pendientes": 11,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 18
    },
    "anticipada": {
-    "n": 116,
-    "roi": -9.3,
-    "z": -1.08,
-    "acierto": 50.0,
-    "ganancia_u": -10.79,
+    "n": 118,
+    "roi": -7.8,
+    "z": -0.91,
+    "acierto": 50.8,
+    "ganancia_u": -9.19,
     "clv": null,
     "n_clv": 0
    },
@@ -4477,50 +4543,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513085",
-     "nombre": "King's Lynn Town vs Spalding United",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 2.34,
-     "res": "g",
-     "g": 1.313,
-     "tiempo": {
-      "viento_actual_kmh": 23.0,
-      "racha_actual_kmh": 42.5,
-      "lluvia_actual_mm": 0.03,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.1,
-      "hora_obs": "2026-12-26T15:30",
-      "min": 30,
-      "viento_pre_kmh": 22.1,
-      "lluvia_pre_mm": 1.1,
-      "d_viento_kmh": 0.9
-     }
-    },
-    {
-     "ev": "45513108",
-     "nombre": "Kortrijk vs Cercle Brugge",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 2.28,
-     "res": "g",
-     "g": 1.254,
-     "tiempo": {
-      "viento_actual_kmh": 25.2,
-      "racha_actual_kmh": 45.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.2,
-      "hora_obs": "2026-12-26T15:30",
-      "min": 30,
-      "viento_pre_kmh": 27.2,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -2.0
-     }
-    },
     {
      "ev": "45511685",
      "nombre": "Avellino vs Juve Stabia",
@@ -4806,6 +4828,50 @@
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 0.3
      }
+    },
+    {
+     "ev": "45498927",
+     "nombre": "Hearts vs Hibernian",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.88,
+     "res": "g",
+     "g": 0.862,
+     "tiempo": {
+      "viento_actual_kmh": 25.9,
+      "racha_actual_kmh": 53.3,
+      "lluvia_actual_mm": 0.03,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 7.9,
+      "hora_obs": "2026-12-27T12:15",
+      "min": 21,
+      "viento_pre_kmh": 27.1,
+      "lluvia_pre_mm": 0.2,
+      "d_viento_kmh": -1.2
+     }
+    },
+    {
+     "ev": "45517542",
+     "nombre": "Persib Bandung vs PSIM Yogyakarta",
+     "min": 21,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.76,
+     "res": "g",
+     "g": 0.745,
+     "tiempo": {
+      "viento_actual_kmh": 10.6,
+      "racha_actual_kmh": 24.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 24.3,
+      "hora_obs": "2026-12-27T12:15",
+      "min": 21,
+      "viento_pre_kmh": 9.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.8
+     }
     }
    ]
   },
@@ -4818,10 +4884,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 120,
-   "pendientes": 3,
+   "senales": 138,
+   "pendientes": 16,
    "sin_apuesta": {
-    "sin mercado": 28,
+    "sin mercado": 33,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -4834,11 +4900,11 @@
     "n_clv": 81
    },
    "cierre": {
-    "n": 131,
-    "roi": -9.5,
-    "z": -0.84,
-    "acierto": 35.9,
-    "ganancia_u": -12.43
+    "n": 132,
+    "roi": -10.2,
+    "z": -0.9,
+    "acierto": 35.6,
+    "ganancia_u": -13.43
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5184,10 +5250,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 120,
-   "pendientes": 3,
+   "senales": 138,
+   "pendientes": 16,
    "sin_apuesta": {
-    "sin mercado": 28
+    "sin mercado": 33
    },
    "anticipada": {
     "n": 89,
@@ -5199,11 +5265,11 @@
     "n_clv": 83
    },
    "cierre": {
-    "n": 131,
-    "roi": -10.4,
-    "z": -0.66,
-    "acierto": 21.4,
-    "ganancia_u": -13.58
+    "n": 132,
+    "roi": -11.0,
+    "z": -0.7,
+    "acierto": 21.2,
+    "ganancia_u": -14.58
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6296,53 +6362,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 215,
-   "pendientes": 17,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 52,
     "sin precio": 5
    },
    "anticipada": {
-    "n": 140,
-    "roi": -29.9,
-    "z": -2.99,
-    "acierto": 25.7,
-    "ganancia_u": -41.81,
-    "clv": -18.21,
-    "n_clv": 133
+    "n": 141,
+    "roi": -30.4,
+    "z": -3.05,
+    "acierto": 25.5,
+    "ganancia_u": -42.81,
+    "clv": -18.8,
+    "n_clv": 134
    },
    "cierre": {
-    "n": 185,
-    "roi": -16.0,
-    "z": -1.55,
-    "acierto": 29.7,
-    "ganancia_u": -29.65
+    "n": 187,
+    "roi": -15.8,
+    "z": -1.54,
+    "acierto": 29.9,
+    "ganancia_u": -29.54
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45519735",
-     "nombre": "21:37",
-     "inicio": "2026-12-26T21:37:00Z",
-     "sel": "Explora",
-     "mercado": "win None",
-     "cuota": 1.51,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 5.2,
-      "viento_mph": 3.2,
-      "racha_kmh": 10.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 21.7,
-      "humedad": 15,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45519957",
      "nombre": "23:16",
@@ -6649,6 +6693,28 @@
       "lluvia_previa_24h": 0.2,
       "lluvia_previa_72h": 0.2,
       "lluvia_pendiente_mm": 0.1
+     }
+    },
+    {
+     "ev": "45520465",
+     "nombre": "12:03",
+     "inicio": "2026-12-27T12:03:00Z",
+     "sel": "Charmingstar",
+     "mercado": "win None",
+     "cuota": 1.09,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 11.9,
+      "viento_mph": 7.4,
+      "racha_kmh": 25.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.0,
+      "humedad": 73,
+      "lluvia_previa_24h": 0.2,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.0
      }
     }
    ]
@@ -7027,8 +7093,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 400,
-   "pendientes": 0,
+   "senales": 403,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 196,
     "sin precio": 1
