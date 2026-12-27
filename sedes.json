@@ -13293,7 +13293,7 @@
   "ciudad": "World",
   "pais": "PRT",
   "capacidad": 11000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13327,6 +13327,27 @@
   "v": 4,
   "lat": 43.0422,
   "lon": -87.9169,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Arnett Gardens|JAM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JAM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Microestadio Ciudad de Vicente Lopez|Buenos Aires|ARG": {
+  "nombre": "Microestadio Ciudad de Vicente Lopez",
+  "ciudad": "Buenos Aires",
+  "pais": "ARG",
+  "capacidad": 2000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.5402,
+  "lon": -58.4816,
   "fuente": "smarkets",
   "cubierta": true
  }
