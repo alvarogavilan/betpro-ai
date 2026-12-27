@@ -12622,7 +12622,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -13377,7 +13377,7 @@
   "ciudad": null,
   "pais": "JAM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13392,5 +13392,53 @@
   "lon": -76.8308,
   "fuente": "wikipedia:Laurel Park (race track)",
   "cubierta": false
+ },
+ "State Farm Stadium|Glendale|USA": {
+  "nombre": "State Farm Stadium",
+  "ciudad": "Glendale",
+  "pais": "USA",
+  "capacidad": 63400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.5276,
+  "lon": -112.2626,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": true
+ },
+ "Jim and Nell Hawkins Indoor Tennis Center - Court 6|Waco, TX|USA": {
+  "nombre": "Jim and Nell Hawkins Indoor Tennis Center - Court 6",
+  "ciudad": "Waco, TX",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.5493,
+  "lon": -97.1467,
+  "fuente": "geocoding:Waco",
+  "cubierta": true
+ },
+ "Jim and Nell Hawkins Indoor Tennis Center - Court 4|Waco, TX|USA": {
+  "nombre": "Jim and Nell Hawkins Indoor Tennis Center - Court 4",
+  "ciudad": "Waco, TX",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.5493,
+  "lon": -97.1467,
+  "fuente": "geocoding:Waco",
+  "cubierta": true
+ },
+ "Ankara Arena|Ankara|TUR": {
+  "nombre": "Ankara Arena",
+  "ciudad": "Ankara",
+  "pais": "TUR",
+  "capacidad": 10400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9378,
+  "lon": 32.8439,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
