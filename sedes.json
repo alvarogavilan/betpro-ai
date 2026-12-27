@@ -13440,5 +13440,14 @@
   "lon": 32.8439,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|IAPE FC|BRA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BRA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
