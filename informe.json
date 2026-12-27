@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T08:17:44Z",
+ "t": "2026-12-27T09:19:50Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -55,8 +55,8 @@
    "football_match": 63,
    "tennis_match": 3,
    "basketball_match": 79,
-   "horse_racing_race": 162,
-   "greyhound_racing_race": 103
+   "horse_racing_race": 167,
+   "greyhound_racing_race": 130
   },
   "2026-12-28": {
    "american_football_match": 3,
@@ -64,17 +64,17 @@
    "ice_hockey_match": 45,
    "rugby_union_match": 1,
    "basketball_match": 16,
-   "horse_racing_race": 5
+   "horse_racing_race": 8
   },
   "2026-12-29": {
    "american_football_match": 3,
-   "football_match": 50,
+   "football_match": 51,
    "ice_hockey_match": 6,
    "basketball_match": 13
   },
   "2026-12-30": {
    "basketball_match": 2,
-   "american_football_match": 1,
+   "american_football_match": 2,
    "ice_hockey_match": 3,
    "football_match": 1
   }
@@ -85,10 +85,10 @@
   "2026-12-24": 310,
   "2026-12-25": 44,
   "2026-12-26": 576,
-  "2026-12-27": 266,
-  "2026-12-28": 46,
-  "2026-12-29": 48,
-  "2026-12-30": 1
+  "2026-12-27": 287,
+  "2026-12-28": 49,
+  "2026-12-29": 49,
+  "2026-12-30": 2
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -96,12 +96,12 @@
   "2026-12-24": 409,
   "2026-12-25": 82,
   "2026-12-26": 705,
-  "2026-12-27": 427,
-  "2026-12-28": 76,
-  "2026-12-29": 72,
-  "2026-12-30": 7
+  "2026-12-27": 441,
+  "2026-12-28": 105,
+  "2026-12-29": 73,
+  "2026-12-30": 8
  },
- "eventos_con_resultado": 2243,
+ "eventos_con_resultado": 2258,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -272,49 +272,27 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 17,
-    "roi": 6.8,
-    "z": 0.23,
-    "acierto": 47.1,
-    "ganancia_u": 1.16,
-    "clv": -5.22,
-    "n_clv": 17
+    "n": 18,
+    "roi": 0.9,
+    "z": 0.03,
+    "acierto": 44.4,
+    "ganancia_u": 0.16,
+    "clv": -5.09,
+    "n_clv": 18
    },
    "cierre": {
-    "n": 14,
-    "roi": -0.9,
-    "z": -0.03,
-    "acierto": 42.9,
-    "ganancia_u": -0.13
+    "n": 15,
+    "roi": -7.5,
+    "z": -0.22,
+    "acierto": 40.0,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45500101",
-     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
-     "inicio": "2026-12-26T08:40:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 3.5,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 41.1,
-      "viento_mph": 25.5,
-      "racha_kmh": 56.5,
-      "lluvia_mm": 0.6,
-      "nieve_cm": 0.0,
-      "temp_c": 19.5,
-      "humedad": 80,
-      "lluvia_previa_24h": 22.8,
-      "lluvia_previa_72h": 47.0,
-      "lluvia_pendiente_mm": 22.8
-     }
-    },
     {
      "ev": "45514148",
      "nombre": "Terengganu FC vs Kuching City",
@@ -622,6 +600,28 @@
       "lluvia_previa_72h": 0.2,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45512080",
+     "nombre": "Adelaide United Women vs Central Coast Mariners Women",
+     "inicio": "2026-12-27T05:50:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 40.7,
+      "viento_mph": 25.3,
+      "racha_kmh": 64.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.0,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 27.7,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -634,52 +634,30 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 40,
+   "senales": 41,
    "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 35,
-    "roi": 3.0,
-    "z": 0.15,
-    "acierto": 45.7,
-    "ganancia_u": 1.06,
-    "clv": -3.72,
-    "n_clv": 35
+    "n": 36,
+    "roi": 0.2,
+    "z": 0.01,
+    "acierto": 44.4,
+    "ganancia_u": 0.06,
+    "clv": -3.7,
+    "n_clv": 36
    },
    "cierre": {
-    "n": 36,
-    "roi": 15.2,
-    "z": 0.71,
-    "acierto": 47.2,
-    "ganancia_u": 5.47
+    "n": 37,
+    "roi": 12.1,
+    "z": 0.57,
+    "acierto": 45.9,
+    "ganancia_u": 4.47
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511634",
-     "nombre": "Harrogate Town vs FC Halifax Town",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.3,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 21.1,
-      "viento_mph": 13.1,
-      "racha_kmh": 56.5,
-      "lluvia_mm": 0.6,
-      "nieve_cm": 0.0,
-      "temp_c": 5.8,
-      "humedad": 80,
-      "lluvia_previa_24h": 1.7,
-      "lluvia_previa_72h": 2.6,
-      "lluvia_pendiente_mm": 1.7
-     }
-    },
     {
      "ev": "45511654",
      "nombre": "Crawley Town vs Gillingham",
@@ -987,6 +965,28 @@
       "lluvia_previa_72h": 29.0,
       "lluvia_pendiente_mm": 15.4
      }
+    },
+    {
+     "ev": "45512080",
+     "nombre": "Adelaide United Women vs Central Coast Mariners Women",
+     "inicio": "2026-12-27T05:50:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.0,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 40.7,
+      "viento_mph": 25.3,
+      "racha_kmh": 64.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.0,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 27.7,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -1000,23 +1000,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 12,
-   "pendientes": 4,
+   "pendientes": 3,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 8,
-    "roi": 57.3,
-    "z": 0.48,
-    "acierto": 25.0,
-    "ganancia_u": 4.58,
-    "clv": -8.36,
-    "n_clv": 8
+    "n": 9,
+    "roi": 39.8,
+    "z": 0.37,
+    "acierto": 22.2,
+    "ganancia_u": 3.58,
+    "clv": -7.58,
+    "n_clv": 9
    },
    "cierre": {
-    "n": 11,
-    "roi": 109.0,
-    "z": 0.87,
-    "acierto": 27.3,
-    "ganancia_u": 11.99
+    "n": 12,
+    "roi": 91.6,
+    "z": 0.79,
+    "acierto": 25.0,
+    "ganancia_u": 10.99
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1194,6 +1194,28 @@
       "humedad": 89,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45512080",
+     "nombre": "Adelaide United Women vs Central Coast Mariners Women",
+     "inicio": "2026-12-27T05:50:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 3.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 40.7,
+      "viento_mph": 25.3,
+      "racha_kmh": 64.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.0,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 27.7,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -1835,49 +1857,27 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 22,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 17,
-    "roi": -20.9,
-    "z": -1.09,
-    "acierto": 52.9,
-    "ganancia_u": -3.55,
-    "clv": -5.15,
-    "n_clv": 17
+    "n": 18,
+    "roi": -15.3,
+    "z": -0.81,
+    "acierto": 55.6,
+    "ganancia_u": -2.75,
+    "clv": -5.02,
+    "n_clv": 18
    },
    "cierre": {
-    "n": 14,
-    "roi": -10.4,
-    "z": -0.47,
-    "acierto": 57.1,
-    "ganancia_u": -1.45
+    "n": 15,
+    "roi": -4.0,
+    "z": -0.19,
+    "acierto": 60.0,
+    "ganancia_u": -0.6
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45500101",
-     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
-     "inicio": "2026-12-26T08:40:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.34,
-     "res": "g",
-     "g": 0.333,
-     "tiempo": {
-      "viento_kmh": 41.1,
-      "viento_mph": 25.5,
-      "racha_kmh": 56.5,
-      "lluvia_mm": 0.6,
-      "nieve_cm": 0.0,
-      "temp_c": 19.5,
-      "humedad": 80,
-      "lluvia_previa_24h": 22.8,
-      "lluvia_previa_72h": 47.0,
-      "lluvia_pendiente_mm": 22.8
-     }
-    },
     {
      "ev": "45514148",
      "nombre": "Terengganu FC vs Kuching City",
@@ -2185,6 +2185,28 @@
       "lluvia_previa_72h": 0.2,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45512080",
+     "nombre": "Adelaide United Women vs Central Coast Mariners Women",
+     "inicio": "2026-12-27T05:50:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.82,
+     "res": "g",
+     "g": 0.804,
+     "tiempo": {
+      "viento_kmh": 40.7,
+      "viento_mph": 25.3,
+      "racha_kmh": 64.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 8.0,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 27.7,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -2197,53 +2219,31 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 65,
+   "senales": 66,
    "pendientes": 13,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 48,
-    "roi": -24.9,
-    "z": -1.79,
-    "acierto": 39.6,
-    "ganancia_u": -11.95,
+    "n": 49,
+    "roi": -22.6,
+    "z": -1.64,
+    "acierto": 40.8,
+    "ganancia_u": -11.07,
     "clv": -7.86,
-    "n_clv": 48
+    "n_clv": 49
    },
    "cierre": {
-    "n": 57,
-    "roi": -24.3,
-    "z": -1.67,
-    "acierto": 36.8,
-    "ganancia_u": -13.84
+    "n": 58,
+    "roi": -22.1,
+    "z": -1.52,
+    "acierto": 37.9,
+    "ganancia_u": -12.8
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516268",
-     "nombre": "Alajuelense vs C.S. Cartaginés",
-     "inicio": "2026-12-24T02:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.82,
-     "res": "g",
-     "g": 0.804,
-     "tiempo": {
-      "viento_kmh": 0.8,
-      "viento_mph": 0.5,
-      "racha_kmh": 11.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 21.9,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.7,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45514142",
      "nombre": "Al-Jazeera Amman vs Al-Arabi Irbid",
@@ -2351,6 +2351,28 @@
       "humedad": 46,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 14.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45518910",
+     "nombre": "Kashima Antlers vs Yokohama FC",
+     "inicio": "2026-12-27T06:05:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.9,
+     "res": "g",
+     "g": 0.882,
+     "tiempo": {
+      "viento_kmh": 8.3,
+      "viento_mph": 5.2,
+      "racha_kmh": 19.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 5.7,
+      "humedad": 58,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 27.1,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -3187,11 +3209,11 @@
     "n_clv": 12
    },
    "cierre": {
-    "n": 14,
-    "roi": -0.9,
-    "z": -0.03,
-    "acierto": 42.9,
-    "ganancia_u": -0.13
+    "n": 15,
+    "roi": -7.5,
+    "z": -0.22,
+    "acierto": 40.0,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3508,11 +3530,11 @@
     "n_clv": 13
    },
    "cierre": {
-    "n": 14,
-    "roi": -0.9,
-    "z": -0.03,
-    "acierto": 42.9,
-    "ganancia_u": -0.13
+    "n": 15,
+    "roi": -7.5,
+    "z": -0.22,
+    "acierto": 40.0,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4064,11 +4086,11 @@
     "n_clv": 1
    },
    "cierre": {
-    "n": 71,
-    "roi": -18.3,
-    "z": -1.31,
-    "acierto": 38.0,
-    "ganancia_u": -12.97
+    "n": 72,
+    "roi": -16.6,
+    "z": -1.2,
+    "acierto": 38.9,
+    "ganancia_u": -11.93
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4325,17 +4347,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 134,
-   "pendientes": 3,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 16
    },
    "anticipada": {
-    "n": 111,
-    "roi": -9.5,
-    "z": -1.07,
-    "acierto": 49.5,
-    "ganancia_u": -10.56,
+    "n": 113,
+    "roi": -9.7,
+    "z": -1.1,
+    "acierto": 49.6,
+    "ganancia_u": -10.91,
     "clv": null,
     "n_clv": 0
    },
@@ -4345,50 +4367,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511805",
-     "nombre": "East Kilbride vs Queen of the South",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 6.5",
-     "cuota": 1.69,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 18.0,
-      "racha_actual_kmh": 35.6,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 5.3,
-      "hora_obs": "2026-12-26T15:30",
-      "min": 30,
-      "viento_pre_kmh": 17.3,
-      "lluvia_pre_mm": 0.9,
-      "d_viento_kmh": 0.7
-     }
-    },
-    {
-     "ev": "45512979",
-     "nombre": "Dorking Wanderers FC vs Horsham",
-     "min": 30,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.74,
-     "res": "g",
-     "g": 0.725,
-     "tiempo": {
-      "viento_actual_kmh": 22.3,
-      "racha_actual_kmh": 42.8,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 6.2,
-      "hora_obs": "2026-12-26T15:30",
-      "min": 30,
-      "viento_pre_kmh": 21.7,
-      "lluvia_pre_mm": 0.1,
-      "d_viento_kmh": 0.6
-     }
-    },
     {
      "ev": "45513048",
      "nombre": "Chorley vs Morecambe",
@@ -4673,6 +4651,50 @@
       "viento_pre_kmh": 14.8,
       "lluvia_pre_mm": 0.3,
       "d_viento_kmh": -0.4
+     }
+    },
+    {
+     "ev": "45512080",
+     "nombre": "Adelaide United Women vs Central Coast Mariners Women",
+     "min": 28,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.22,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 41.5,
+      "racha_actual_kmh": 69.5,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 8.3,
+      "hora_obs": "2026-12-27T06:15",
+      "min": 28,
+      "viento_pre_kmh": 43.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -2.3
+     }
+    },
+    {
+     "ev": "45518910",
+     "nombre": "Kashima Antlers vs Yokohama FC",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.66,
+     "res": "g",
+     "g": 0.647,
+     "tiempo": {
+      "viento_actual_kmh": 10.7,
+      "racha_actual_kmh": 22.7,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 7.3,
+      "hora_obs": "2026-12-27T06:15",
+      "min": 25,
+      "viento_pre_kmh": 8.6,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 2.1
      }
     }
    ]
@@ -6163,11 +6185,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 198,
+   "senales": 200,
    "pendientes": 12,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 43,
+    "sin mercado": 45,
     "sin precio": 5
    },
    "anticipada": {
@@ -6180,11 +6202,11 @@
     "n_clv": 130
    },
    "cierre": {
-    "n": 180,
-    "roi": -16.5,
-    "z": -1.57,
-    "acierto": 29.4,
-    "ganancia_u": -29.69
+    "n": 181,
+    "roi": -17.0,
+    "z": -1.62,
+    "acierto": 29.3,
+    "ganancia_u": -30.69
    },
    "pasa": false,
    "clv_apoya": false,
