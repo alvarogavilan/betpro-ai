@@ -14264,5 +14264,41 @@
   "intentos": 2,
   "v": 4,
   "cubierta": false
+ },
+ "Rick Macci Tennis Center - Court 10|Boca Raton, FL|USA": {
+  "nombre": "Rick Macci Tennis Center - Court 10",
+  "ciudad": "Boca Raton, FL",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 26.3587,
+  "lon": -80.0831,
+  "fuente": "geocoding:Boca Raton",
+  "cubierta": null
+ },
+ "Rick Macci Tennis Center - Court 12|Boca Raton, FL|USA": {
+  "nombre": "Rick Macci Tennis Center - Court 12",
+  "ciudad": "Boca Raton, FL",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 26.3587,
+  "lon": -80.0831,
+  "fuente": "geocoding:Boca Raton",
+  "cubierta": null
+ },
+ "Petersen Events Center|Pittsburgh, PA|USA": {
+  "nombre": "Petersen Events Center",
+  "ciudad": "Pittsburgh, PA",
+  "pais": "USA",
+  "capacidad": 12508,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.4438,
+  "lon": -79.9623,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
