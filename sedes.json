@@ -14333,5 +14333,77 @@
   "intentos": 3,
   "v": 4,
   "cubierta": false
+ },
+ "Paycor Stadium|Cincinnati, OH|USA": {
+  "nombre": "Paycor Stadium",
+  "ciudad": "Cincinnati, OH",
+  "pais": "USA",
+  "capacidad": 65515,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.0954,
+  "lon": -84.5162,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Jim and Nell Hawkins Indoor Tennis Center - Court 2|Waco, TX|USA": {
+  "nombre": "Jim and Nell Hawkins Indoor Tennis Center - Court 2",
+  "ciudad": "Waco, TX",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.5493,
+  "lon": -97.1467,
+  "fuente": "geocoding:Waco",
+  "cubierta": true
+ },
+ "Hala Widowiskowa Walbrzych|Walbrzych|POL": {
+  "nombre": "Hala Widowiskowa Walbrzych",
+  "ciudad": "Walbrzych",
+  "pais": "POL",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.7847,
+  "lon": 16.2517,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "BT Arena|Cluj Napoca|ROU": {
+  "nombre": "BT Arena",
+  "ciudad": "Cluj Napoca",
+  "pais": "ROU",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.7667,
+  "lon": 23.6,
+  "fuente": "geocoding:Cluj-Napoca",
+  "cubierta": true
+ },
+ "Arena Stozice|Ljubljana|SVN": {
+  "nombre": "Arena Stozice",
+  "ciudad": "Ljubljana",
+  "pais": "SVN",
+  "capacidad": 12480,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.0811,
+  "lon": 14.5214,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Canadian Tire Centre|Ottawa|CAN": {
+  "nombre": "Canadian Tire Centre",
+  "ciudad": "Ottawa",
+  "pais": "CAN",
+  "capacidad": 18572,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.2969,
+  "lon": -75.927,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
