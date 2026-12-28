@@ -1,0 +1,26 @@
+{
+ "id": "dir-por.1-401885352",
+ "tipo": "directo",
+ "enviado": "2026-12-28T21:14:37.120Z",
+ "inicio": "2026-12-28T21:14:37.120Z",
+ "partido": "FC Porto – C.D. Nacional",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.38,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "por.1",
+  "evento": "401885352",
+  "dia": "2026-12-28",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "FC Porto vs Nacional da Madeira",
+  "cuota": 1.76,
+  "cuotaNeta": 1.74,
+  "importe": 95,
+  "cuotaMenos": 2.22,
+  "cuotaMenosNeta": 2.2
+ },
+ "papel": true
+}
