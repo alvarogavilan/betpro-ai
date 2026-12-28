@@ -14846,5 +14846,71 @@
   "lon": 22.1484,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Edward Leede Arena|Hanover, NH|USA": {
+  "nombre": "Edward Leede Arena",
+  "ciudad": "Hanover, NH",
+  "pais": "USA",
+  "capacidad": 2100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.7024,
+  "lon": -72.2837,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pesterzsebet Ice Arena|Budapest|HUN": {
+  "nombre": "Pesterzsebet Ice Arena",
+  "ciudad": "Budapest",
+  "pais": "HUN",
+  "capacidad": 2400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.4326,
+  "lon": 19.0951,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Eisarena Salzburg|Salzburg|AUT": {
+  "nombre": "Eisarena Salzburg",
+  "ciudad": "Salzburg",
+  "pais": "AUT",
+  "capacidad": 3200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.7979,
+  "lon": 13.0597,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Corowa||": {
+  "nombre": "Corowa",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.9986,
+  "lon": 146.3911,
+  "fuente": "wikipedia:Corowa",
+  "cubierta": false
+ },
+ "Geelong Extra||": {
+  "nombre": "Geelong Extra",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Bulli||": {
+  "nombre": "Bulli",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 3,
+  "v": 4,
+  "cubierta": false
  }
 }
