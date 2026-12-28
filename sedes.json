@@ -13910,5 +13910,17 @@
   "lon": 136.7675,
   "fuente": "wikipedia:Kasamatsu Racecourse",
   "cubierta": false
+ },
+ "Scotiabank Arena|Toronto, ON|CAN": {
+  "nombre": "Scotiabank Arena",
+  "ciudad": "Toronto, ON",
+  "pais": "CAN",
+  "capacidad": 19800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.6433,
+  "lon": -79.3792,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
