@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.indonesia-super-league-ls1866287",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-28T10:06:13.340Z",
+ "inicio": "2026-12-28T10:06:13.340Z",
+ "partido": "Arema FC – Persita Tangerang",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 78)",
+ "cuota": 1.74,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.indonesia-super-league",
+  "evento": "ls1866287",
+  "dia": "2026-12-28",
+  "minuto": 78,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
