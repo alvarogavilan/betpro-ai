@@ -13934,5 +13934,29 @@
   "lon": -7.9325,
   "fuente": "wikipedia:Lismore Castle",
   "cubierta": false
+ },
+ "Estadio Victoria|Mexico|": {
+  "nombre": "Estadio Victoria",
+  "ciudad": "Mexico",
+  "pais": null,
+  "capacidad": 25000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 21.8808,
+  "lon": -102.2755,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Tucson Convention Center|Tucson, AZ|USA": {
+  "nombre": "Tucson Convention Center",
+  "ciudad": "Tucson, AZ",
+  "pais": "USA",
+  "capacidad": 8962,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.2183,
+  "lon": -110.9742,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
