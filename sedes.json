@@ -13964,7 +13964,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13979,5 +13979,41 @@
   "lon": -1.566,
   "fuente": "wikipedia:Kenilworth",
   "cubierta": false
+ },
+ "KVIK Hockey Arena|Herning|DNK": {
+  "nombre": "KVIK Hockey Arena",
+  "ciudad": "Herning",
+  "pais": "DNK",
+  "capacidad": 4105,
+  "intentos": 1,
+  "v": 4,
+  "lat": 56.1573,
+  "lon": 8.9665,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gigantium|Aalborg|DNK": {
+  "nombre": "Gigantium",
+  "ciudad": "Aalborg",
+  "pais": "DNK",
+  "capacidad": 6500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 57.0183,
+  "lon": 9.9624,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Granly Hockey Arena|Esbjerg|DNK": {
+  "nombre": "Granly Hockey Arena",
+  "ciudad": "Esbjerg",
+  "pais": "DNK",
+  "capacidad": 4195,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.4826,
+  "lon": 8.4378,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
