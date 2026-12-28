@@ -4388,5 +4388,33 @@
 "wind":11.3,
 "gust":21.0,
 "lluvia":0.0
+},
+"NCAAF:401874425":{
+"id":"NCAAF:401874425",
+"liga":"NCAAF",
+"ko":1798583400.0,
+"home":"CLEM",
+"away":"OKST",
+"hn":[
+"Clemson",
+"Clemson Tigers",
+"Clemson",
+"Tigers"
+],
+"an":[
+"Oklahoma State",
+"Oklahoma State Cowboys",
+"Oklahoma St",
+"Cowboys"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Orlando",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
