@@ -17,5 +17,15 @@
  "marcador": "0-3",
  "detalle": "ganó el visitante",
  "liquidado": "2026-12-27T17:07:32.069Z",
- "avisado": "2026-12-27T17:07:32.069Z"
+ "avisado": "2026-12-27T17:07:32.069Z",
+ "cierre_sm": 2.84,
+ "clv_sm": 0.0634,
+ "sm": {
+  "evento": "FC Sudtirol vs Carrarese",
+  "inicio": "2026-12-27T14:00:00Z",
+  "mercado": "Full-time result",
+  "contrato": "Draw",
+  "foto": "2026-12-27T13:55:50.179Z",
+  "faltan": 4
+ }
 }
