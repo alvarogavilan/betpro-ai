@@ -4179,9 +4179,9 @@
 "neutral":false,
 "ciudad":"Arlington",
 "estado":"TX",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":24.0,
+"as_":30.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
