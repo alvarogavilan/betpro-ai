@@ -2951,5 +2951,33 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-27T20:45:51.450Z"
+ },
+ "E0|2026-12-27|Crystal Palace|Arsenal": {
+  "estado": "final",
+  "marcador": [
+   1,
+   1
+  ],
+  "goles": [
+   [
+    "71'",
+    "v"
+   ],
+   [
+    "80'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878735",
+  "nombres_espn": [
+   "Crystal Palace",
+   "Arsenal"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-28T06:55:55.763Z"
  }
 }

@@ -1,32 +1,5 @@
 {
- "t": "2026-12-27T15:27:14.062Z",
+ "t": "2026-12-28T06:55:56.088Z",
  "fd_modificado": "2026-12-27T10:58:04.000Z",
- "candidatos": [
-  {
-   "div": "E0",
-   "liga": "Premier League",
-   "inicio": "2026-12-27T19:00:00.000Z",
-   "local": "Crystal Palace",
-   "visitante": "Arsenal",
-   "lado": "A",
-   "equipo": "Arsenal",
-   "b365": 1.44,
-   "lay": 1.42,
-   "vl": 9256,
-   "ql": 0.008
-  },
-  {
-   "div": "I2",
-   "liga": "Serie B",
-   "inicio": "2026-12-27T16:15:00.000Z",
-   "local": "Cesena",
-   "visitante": "Pisa",
-   "lado": "H",
-   "equipo": "Cesena",
-   "b365": 3.4,
-   "lay": 3.1,
-   "vl": 539,
-   "ql": 0.0818
-  }
- ]
+ "candidatos": []
 }
