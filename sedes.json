@@ -14159,5 +14159,53 @@
   "lon": 115.7865,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Sun Bowl Stadium|El Paso, TX|USA": {
+  "nombre": "Sun Bowl Stadium",
+  "ciudad": "El Paso, TX",
+  "pais": "USA",
+  "capacidad": 51500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.7733,
+  "lon": -106.5079,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Taupo||": {
+  "nombre": "Taupo",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -38.6875,
+  "lon": 176.0694,
+  "fuente": "wikipedia:Taupō",
+  "cubierta": false
+ },
+ "Bowraville||": {
+  "nombre": "Bowraville",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -30.6333,
+  "lon": 152.85,
+  "fuente": "wikipedia:Bowraville, New South Wales",
+  "cubierta": false
+ },
+ "Geelong||": {
+  "nombre": "Geelong",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 3,
+  "v": 4,
+  "lat": -38.1492,
+  "lon": 144.3597,
+  "fuente": "wikipedia:Geelong",
+  "cubierta": false
  }
 }

@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T10:18:16Z",
+ "t": "2026-12-28T11:18:35Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -64,25 +64,26 @@
    "ice_hockey_match": 46,
    "rugby_union_match": 1,
    "basketball_match": 26,
-   "horse_racing_race": 115,
+   "horse_racing_race": 117,
    "tennis_match": 5,
-   "greyhound_racing_race": 150
+   "greyhound_racing_race": 173
   },
   "2026-12-29": {
    "american_football_match": 3,
    "football_match": 53,
    "ice_hockey_match": 39,
    "basketball_match": 47,
-   "horse_racing_race": 7
+   "horse_racing_race": 19,
+   "greyhound_racing_race": 2
   },
   "2026-12-30": {
    "basketball_match": 3,
    "american_football_match": 3,
    "ice_hockey_match": 20,
-   "football_match": 18
+   "football_match": 20
   },
   "2026-12-31": {
-   "american_football_match": 2,
+   "american_football_match": 3,
    "football_match": 4,
    "ice_hockey_match": 3
   }
@@ -94,10 +95,10 @@
   "2026-12-25": 44,
   "2026-12-26": 576,
   "2026-12-27": 464,
-  "2026-12-28": 235,
-  "2026-12-29": 56,
-  "2026-12-30": 19,
-  "2026-12-31": 3
+  "2026-12-28": 249,
+  "2026-12-29": 69,
+  "2026-12-30": 21,
+  "2026-12-31": 4
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -106,12 +107,12 @@
   "2026-12-25": 82,
   "2026-12-26": 705,
   "2026-12-27": 678,
-  "2026-12-28": 335,
-  "2026-12-29": 144,
+  "2026-12-28": 349,
+  "2026-12-29": 158,
   "2026-12-30": 44,
-  "2026-12-31": 9
+  "2026-12-31": 10
  },
- "eventos_con_resultado": 2878,
+ "eventos_con_resultado": 2892,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -282,49 +283,27 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 20,
-    "roi": 3.0,
-    "z": 0.11,
-    "acierto": 45.0,
-    "ganancia_u": 0.59,
-    "clv": -5.22,
-    "n_clv": 20
+    "n": 21,
+    "roi": 8.1,
+    "z": 0.3,
+    "acierto": 47.6,
+    "ganancia_u": 1.69,
+    "clv": -5.5,
+    "n_clv": 21
    },
    "cierre": {
-    "n": 16,
-    "roi": -13.3,
-    "z": -0.41,
-    "acierto": 37.5,
-    "ganancia_u": -2.13
+    "n": 17,
+    "roi": -4.6,
+    "z": -0.15,
+    "acierto": 41.2,
+    "ganancia_u": -0.78
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512995",
-     "nombre": "Maidstone United vs Billericay Town",
-     "inicio": "2026-12-26T13:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.98,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 28.3,
-      "viento_mph": 17.6,
-      "racha_kmh": 55.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 76,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513020",
      "nombre": "Brackley Town vs Oxford City",
@@ -590,6 +569,28 @@
      }
     },
     {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.12,
+     "res": "g",
+     "g": 1.098,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -645,51 +646,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 42,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 38,
-    "roi": 1.3,
-    "z": 0.07,
-    "acierto": 44.7,
-    "ganancia_u": 0.49,
-    "clv": -3.84,
-    "n_clv": 38
+    "n": 39,
+    "roi": 4.1,
+    "z": 0.22,
+    "acierto": 46.2,
+    "ganancia_u": 1.59,
+    "clv": -4.02,
+    "n_clv": 39
    },
    "cierre": {
-    "n": 39,
-    "roi": 13.0,
-    "z": 0.63,
-    "acierto": 46.2,
-    "ganancia_u": 5.06
+    "n": 40,
+    "roi": 16.0,
+    "z": 0.79,
+    "acierto": 47.5,
+    "ganancia_u": 6.41
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511661",
-     "nombre": "Livingston vs Stenhousemuir",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.06,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 25.6,
-      "viento_mph": 15.9,
-      "racha_kmh": 60.1,
-      "lluvia_mm": 0.9,
-      "nieve_cm": 0.0,
-      "temp_c": 4.0,
-      "humedad": 87,
-      "lluvia_previa_24h": 21.0,
-      "lluvia_previa_72h": 26.8,
-      "lluvia_pendiente_mm": 21.0
-     }
-    },
     {
      "ev": "45511669",
      "nombre": "Boreham Wood vs Wealdstone",
@@ -933,6 +912,28 @@
      }
     },
     {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.12,
+     "res": "g",
+     "g": 1.098,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1010,23 +1011,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 12,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 11,
-    "roi": 14.4,
-    "z": 0.16,
-    "acierto": 18.2,
-    "ganancia_u": 1.58,
-    "clv": -6.8,
-    "n_clv": 11
+    "n": 12,
+    "roi": 36.0,
+    "z": 0.43,
+    "acierto": 25.0,
+    "ganancia_u": 4.32,
+    "clv": -6.45,
+    "n_clv": 12
    },
    "cierre": {
-    "n": 13,
-    "roi": 76.9,
-    "z": 0.72,
-    "acierto": 23.1,
-    "ganancia_u": 9.99
+    "n": 14,
+    "roi": 91.7,
+    "z": 0.91,
+    "acierto": 28.6,
+    "ganancia_u": 12.84
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1230,6 +1231,28 @@
      }
     },
     {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 3.799,
+     "res": "g",
+     "g": 2.743,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1285,25 +1308,25 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 12,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 9,
-    "roi": -29.3,
-    "z": -1.01,
-    "acierto": 33.3,
-    "ganancia_u": -2.64,
-    "clv": -5.5,
-    "n_clv": 9
+    "n": 10,
+    "roi": -16.6,
+    "z": -0.57,
+    "acierto": 40.0,
+    "ganancia_u": -1.66,
+    "clv": -4.95,
+    "n_clv": 10
    },
    "cierre": {
-    "n": 11,
-    "roi": -16.6,
-    "z": -0.55,
-    "acierto": 36.4,
-    "ganancia_u": -1.83
+    "n": 12,
+    "roi": -7.0,
+    "z": -0.24,
+    "acierto": 41.7,
+    "ganancia_u": -0.85
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1485,6 +1508,28 @@
      }
     },
     {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "Macarthur FC +0.5",
+     "mercado": "hc -0.5",
+     "cuota": 2.0,
+     "res": "g",
+     "g": 0.98,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1590,51 +1635,29 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 22,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 19,
-    "roi": 4.3,
-    "z": 0.26,
-    "acierto": 68.4,
-    "ganancia_u": 0.82,
-    "clv": -4.44,
-    "n_clv": 19
+    "n": 20,
+    "roi": 4.4,
+    "z": 0.28,
+    "acierto": 70.0,
+    "ganancia_u": 0.89,
+    "clv": -5.84,
+    "n_clv": 20
    },
    "cierre": {
-    "n": 15,
-    "roi": -5.7,
-    "z": -0.27,
-    "acierto": 60.0,
-    "ganancia_u": -0.85
+    "n": 16,
+    "roi": -1.8,
+    "z": -0.09,
+    "acierto": 62.5,
+    "ganancia_u": -0.29
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511482",
-     "nombre": "Bolton vs Burnley",
-     "inicio": "2026-12-26T12:30:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.53,
-     "res": "g",
-     "g": 0.519,
-     "tiempo": {
-      "viento_kmh": 25.2,
-      "viento_mph": 15.7,
-      "racha_kmh": 56.9,
-      "lluvia_mm": 8.7,
-      "nieve_cm": 0.0,
-      "temp_c": 7.1,
-      "humedad": 95,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 0.4,
-      "lluvia_pendiente_mm": 0.4
-     }
-    },
     {
      "ev": "45512995",
      "nombre": "Maidstone United vs Billericay Town",
@@ -1922,6 +1945,28 @@
      }
     },
     {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.07,
+     "res": "g",
+     "g": 0.069,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1955,49 +2000,27 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 22,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 20,
-    "roi": -16.6,
-    "z": -0.94,
-    "acierto": 55.0,
-    "ganancia_u": -3.33,
-    "clv": -4.45,
-    "n_clv": 20
+    "n": 21,
+    "roi": -20.6,
+    "z": -1.19,
+    "acierto": 52.4,
+    "ganancia_u": -4.33,
+    "clv": -4.02,
+    "n_clv": 21
    },
    "cierre": {
-    "n": 16,
-    "roi": -1.0,
-    "z": -0.05,
-    "acierto": 62.5,
-    "ganancia_u": -0.16
+    "n": 17,
+    "roi": -6.8,
+    "z": -0.34,
+    "acierto": 58.8,
+    "ganancia_u": -1.16
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512995",
-     "nombre": "Maidstone United vs Billericay Town",
-     "inicio": "2026-12-26T13:00:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.29,
-     "res": "g",
-     "g": 0.284,
-     "tiempo": {
-      "viento_kmh": 28.3,
-      "viento_mph": 17.6,
-      "racha_kmh": 55.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 76,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513020",
      "nombre": "Brackley Town vs Oxford City",
@@ -2260,6 +2283,28 @@
       "lluvia_previa_24h": 4.0,
       "lluvia_previa_72h": 18.8,
       "lluvia_pendiente_mm": 11.4
+     }
+    },
+    {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "inicio": "2026-12-28T08:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.77,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 32.6,
+      "viento_mph": 20.3,
+      "racha_kmh": 56.9,
+      "lluvia_mm": 0.9,
+      "nieve_cm": 0.0,
+      "temp_c": 6.0,
+      "humedad": 83,
+      "lluvia_previa_24h": 4.8,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 4.9
      }
     },
     {
@@ -3307,11 +3352,11 @@
     "n_clv": 13
    },
    "cierre": {
-    "n": 16,
-    "roi": -13.3,
-    "z": -0.41,
-    "acierto": 37.5,
-    "ganancia_u": -2.13
+    "n": 17,
+    "roi": -4.6,
+    "z": -0.15,
+    "acierto": 41.2,
+    "ganancia_u": -0.78
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3650,11 +3695,11 @@
     "n_clv": 15
    },
    "cierre": {
-    "n": 16,
-    "roi": -13.3,
-    "z": -0.41,
-    "acierto": 37.5,
-    "ganancia_u": -2.13
+    "n": 17,
+    "roi": -4.6,
+    "z": -0.15,
+    "acierto": 41.2,
+    "ganancia_u": -0.78
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4863,17 +4908,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 157,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 18
    },
    "anticipada": {
-    "n": 134,
-    "roi": -4.3,
-    "z": -0.53,
-    "acierto": 52.2,
-    "ganancia_u": -5.78,
+    "n": 135,
+    "roi": -3.9,
+    "z": -0.48,
+    "acierto": 52.6,
+    "ganancia_u": -5.22,
     "clv": null,
     "n_clv": 0
    },
@@ -4883,28 +4928,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45518762",
-     "nombre": "Espérance Sportive de Zarzis vs Étoile Sportive du Sahel",
-     "min": 25,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 1.81,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 13.1,
-      "racha_actual_kmh": 29.9,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 16.7,
-      "hora_obs": "2026-12-27T13:15",
-      "min": 25,
-      "viento_pre_kmh": 11.8,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 1.3
-     }
-    },
     {
      "ev": "45520168",
      "nombre": "Al-Gharafa SC vs Al-Ahli",
@@ -5211,6 +5234,28 @@
       "viento_pre_kmh": 13.0,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 1.6
+     }
+    },
+    {
+     "ev": "45500140",
+     "nombre": "Sydney FC vs Macarthur FC",
+     "min": 30,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.57,
+     "res": "g",
+     "g": 0.559,
+     "tiempo": {
+      "viento_actual_kmh": 26.8,
+      "racha_actual_kmh": 48.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 5.9,
+      "hora_obs": "2026-12-28T08:30",
+      "min": 30,
+      "viento_pre_kmh": 28.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -2.1
      }
     }
    ]
@@ -7433,75 +7478,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 468,
-   "pendientes": 22,
+   "senales": 477,
+   "pendientes": 21,
    "sin_apuesta": {
-    "sin mercado": 228,
+    "sin mercado": 236,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 217,
-    "roi": -27.1,
-    "z": -4.31,
-    "acierto": 28.6,
-    "ganancia_u": -58.75,
-    "clv": -6.98,
-    "n_clv": 200
+    "n": 219,
+    "roi": -26.0,
+    "z": -4.15,
+    "acierto": 29.2,
+    "ganancia_u": -56.95,
+    "clv": -6.86,
+    "n_clv": 202
    },
    "cierre": {
-    "n": 384,
-    "roi": -16.5,
-    "z": -2.85,
+    "n": 389,
+    "roi": -16.4,
+    "z": -2.86,
     "acierto": 33.9,
-    "ganancia_u": -63.41
+    "ganancia_u": -63.82
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45520809",
-     "nombre": "09:49",
-     "inicio": "2026-12-27T09:49:00Z",
-     "sel": "Canya Azure",
-     "mercado": "win None",
-     "cuota": 1.47,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 10.0,
-      "viento_mph": 6.2,
-      "racha_kmh": 27.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 26.5,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 2.4,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45516049",
-     "nombre": "21:04",
-     "inicio": "2026-12-27T21:04:00Z",
-     "sel": "Sure Exile",
-     "mercado": "win None",
-     "cuota": 1.67,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 23.9,
-      "viento_mph": 14.9,
-      "racha_kmh": 51.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.7,
-      "humedad": 84,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 1.7,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
     {
      "ev": "45516051",
      "nombre": "21:39",
@@ -7631,6 +7632,50 @@
       "humedad": 32,
       "lluvia_previa_24h": 0.1,
       "lluvia_previa_72h": 0.8,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45522059",
+     "nombre": "07:22",
+     "inicio": "2026-12-28T07:22:00Z",
+     "sel": "Rovaniemi",
+     "mercado": "win None",
+     "cuota": 1.7,
+     "res": "g",
+     "g": 0.686,
+     "tiempo": {
+      "viento_kmh": 10.9,
+      "viento_mph": 6.8,
+      "racha_kmh": 26.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.4,
+      "humedad": 91,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45522054",
+     "nombre": "07:40",
+     "inicio": "2026-12-28T07:40:00Z",
+     "sel": "Trimbole",
+     "mercado": "win None",
+     "cuota": 2.14,
+     "res": "g",
+     "g": 1.117,
+     "tiempo": {
+      "viento_kmh": 10.9,
+      "viento_mph": 6.8,
+      "racha_kmh": 26.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.4,
+      "humedad": 91,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     },
