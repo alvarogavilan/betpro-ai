@@ -4328,5 +4328,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874424":{
+"id":"NCAAF:401874424",
+"liga":"NCAAF",
+"ko":1798570800.0,
+"home":"SC",
+"away":"ECU",
+"hn":[
+"South Carolina",
+"South Carolina Gamecocks",
+"South Carolina",
+"Gamecocks"
+],
+"an":[
+"East Carolina",
+"East Carolina Pirates",
+"East Carolina",
+"Pirates"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Birmingham",
+"estado":"AL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
