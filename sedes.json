@@ -14207,5 +14207,62 @@
   "lon": 144.3597,
   "fuente": "wikipedia:Geelong",
   "cubierta": false
+ },
+ "Cassell Coliseum|Blacksburg, VA|USA": {
+  "nombre": "Cassell Coliseum",
+  "ciudad": "Blacksburg, VA",
+  "pais": "USA",
+  "capacidad": 8925,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.2222,
+  "lon": -80.4189,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Memorial Coliseum|Lexington, KY|USA": {
+  "nombre": "Memorial Coliseum",
+  "ciudad": "Lexington, KY",
+  "pais": "USA",
+  "capacidad": 10000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.0395,
+  "lon": -84.5003,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cameron Indoor Stadium|Durham, NC|USA": {
+  "nombre": "Cameron Indoor Stadium",
+  "ciudad": "Durham, NC",
+  "pais": "USA",
+  "capacidad": 9314,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.9979,
+  "lon": -78.9446,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gimnasio Angel Sandrin|Cordoba|ARG": {
+  "nombre": "Gimnasio Angel Sandrin",
+  "ciudad": "Cordoba",
+  "pais": "ARG",
+  "capacidad": 2000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -31.3845,
+  "lon": -64.1807,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Q Straight Extra||": {
+  "nombre": "Q Straight Extra",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }

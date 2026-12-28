@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T11:18:35Z",
+ "t": "2026-12-28T12:18:36Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -63,21 +63,21 @@
    "football_match": 53,
    "ice_hockey_match": 46,
    "rugby_union_match": 1,
-   "basketball_match": 26,
-   "horse_racing_race": 117,
+   "basketball_match": 29,
+   "horse_racing_race": 118,
    "tennis_match": 5,
-   "greyhound_racing_race": 173
+   "greyhound_racing_race": 189
   },
   "2026-12-29": {
    "american_football_match": 3,
    "football_match": 53,
-   "ice_hockey_match": 39,
-   "basketball_match": 47,
+   "ice_hockey_match": 40,
+   "basketball_match": 48,
    "horse_racing_race": 19,
    "greyhound_racing_race": 2
   },
   "2026-12-30": {
-   "basketball_match": 3,
+   "basketball_match": 5,
    "american_football_match": 3,
    "ice_hockey_match": 20,
    "football_match": 20
@@ -95,7 +95,7 @@
   "2026-12-25": 44,
   "2026-12-26": 576,
   "2026-12-27": 464,
-  "2026-12-28": 249,
+  "2026-12-28": 263,
   "2026-12-29": 69,
   "2026-12-30": 21,
   "2026-12-31": 4
@@ -107,12 +107,12 @@
   "2026-12-25": 82,
   "2026-12-26": 705,
   "2026-12-27": 678,
-  "2026-12-28": 349,
-  "2026-12-29": 158,
+  "2026-12-28": 364,
+  "2026-12-29": 159,
   "2026-12-30": 44,
   "2026-12-31": 10
  },
- "eventos_con_resultado": 2892,
+ "eventos_con_resultado": 2915,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -282,50 +282,28 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 22,
+   "senales": 23,
    "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 21,
-    "roi": 8.1,
-    "z": 0.3,
-    "acierto": 47.6,
-    "ganancia_u": 1.69,
-    "clv": -5.5,
-    "n_clv": 21
+    "n": 22,
+    "roi": 13.8,
+    "z": 0.53,
+    "acierto": 50.0,
+    "ganancia_u": 3.04,
+    "clv": -5.25,
+    "n_clv": 22
    },
    "cierre": {
-    "n": 17,
-    "roi": -4.6,
-    "z": -0.15,
-    "acierto": 41.2,
-    "ganancia_u": -0.78
+    "n": 18,
+    "roi": 3.2,
+    "z": 0.1,
+    "acierto": 44.4,
+    "ganancia_u": 0.57
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513020",
-     "nombre": "Brackley Town vs Oxford City",
-     "inicio": "2026-12-26T13:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.95,
-     "res": "g",
-     "g": 0.931,
-     "tiempo": {
-      "viento_kmh": 30.4,
-      "viento_mph": 18.9,
-      "racha_kmh": 58.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.9,
-      "humedad": 81,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512986",
      "nombre": "Hemel Hempstead Town vs Chesham United",
@@ -588,6 +566,28 @@
       "lluvia_previa_24h": 4.8,
       "lluvia_previa_72h": 9.8,
       "lluvia_pendiente_mm": 4.9
+     }
+    },
+    {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.38,
+     "res": "g",
+     "g": 1.352,
+     "tiempo": {
+      "viento_kmh": 5.1,
+      "viento_mph": 3.1,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 11.0,
+      "nieve_cm": 0.0,
+      "temp_c": 25.2,
+      "humedad": 96,
+      "lluvia_previa_24h": 22.2,
+      "lluvia_previa_72h": 55.0,
+      "lluvia_pendiente_mm": 29.9
      }
     },
     {
@@ -1634,52 +1634,30 @@
    ],
    "mercado": "total1p:1.5",
    "lado": "menos",
-   "senales": 22,
-   "pendientes": 1,
+   "senales": 23,
+   "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 1
+    "sin mercado": 2
    },
    "anticipada": {
-    "n": 20,
-    "roi": 4.4,
-    "z": 0.28,
-    "acierto": 70.0,
-    "ganancia_u": 0.89,
-    "clv": -5.84,
-    "n_clv": 20
+    "n": 21,
+    "roi": 6.6,
+    "z": 0.43,
+    "acierto": 71.4,
+    "ganancia_u": 1.39,
+    "clv": -5.83,
+    "n_clv": 21
    },
    "cierre": {
-    "n": 16,
-    "roi": -1.8,
-    "z": -0.09,
-    "acierto": 62.5,
-    "ganancia_u": -0.29
+    "n": 17,
+    "roi": 1.8,
+    "z": 0.09,
+    "acierto": 64.7,
+    "ganancia_u": 0.3
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512995",
-     "nombre": "Maidstone United vs Billericay Town",
-     "inicio": "2026-12-26T13:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.45,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 28.3,
-      "viento_mph": 17.6,
-      "racha_kmh": 55.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.2,
-      "humedad": 76,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45513020",
      "nombre": "Brackley Town vs Oxford City",
@@ -1967,6 +1945,28 @@
      }
     },
     {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.51,
+     "res": "g",
+     "g": 0.5,
+     "tiempo": {
+      "viento_kmh": 5.1,
+      "viento_mph": 3.1,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 11.0,
+      "nieve_cm": 0.0,
+      "temp_c": 25.2,
+      "humedad": 96,
+      "lluvia_previa_24h": 22.2,
+      "lluvia_previa_72h": 55.0,
+      "lluvia_pendiente_mm": 29.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -1999,50 +1999,28 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 22,
+   "senales": 23,
    "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 21,
-    "roi": -20.6,
-    "z": -1.19,
-    "acierto": 52.4,
-    "ganancia_u": -4.33,
-    "clv": -4.02,
-    "n_clv": 21
+    "n": 22,
+    "roi": -24.2,
+    "z": -1.43,
+    "acierto": 50.0,
+    "ganancia_u": -5.33,
+    "clv": -4.05,
+    "n_clv": 22
    },
    "cierre": {
-    "n": 17,
-    "roi": -6.8,
-    "z": -0.34,
-    "acierto": 58.8,
-    "ganancia_u": -1.16
+    "n": 18,
+    "roi": -12.0,
+    "z": -0.62,
+    "acierto": 55.6,
+    "ganancia_u": -2.16
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513020",
-     "nombre": "Brackley Town vs Oxford City",
-     "inicio": "2026-12-26T13:00:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.58,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 30.4,
-      "viento_mph": 18.9,
-      "racha_kmh": 58.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.9,
-      "humedad": 81,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512986",
      "nombre": "Hemel Hempstead Town vs Chesham United",
@@ -2308,6 +2286,28 @@
      }
     },
     {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.57,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.1,
+      "viento_mph": 3.1,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 11.0,
+      "nieve_cm": 0.0,
+      "temp_c": 25.2,
+      "humedad": 96,
+      "lluvia_previa_24h": 22.2,
+      "lluvia_previa_72h": 55.0,
+      "lluvia_pendiente_mm": 29.9
+     }
+    },
+    {
      "ev": "45515456",
      "nombre": "Barry Town vs Penybont FC",
      "inicio": "2026-12-26T12:00:00Z",
@@ -2362,8 +2362,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 73,
-   "pendientes": 8,
+   "senales": 74,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
@@ -3340,23 +3340,23 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 19,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 14,
-    "roi": -35.3,
-    "z": -1.62,
-    "acierto": 28.6,
-    "ganancia_u": -4.94,
-    "clv": -12.82,
-    "n_clv": 13
+    "n": 15,
+    "roi": -25.5,
+    "z": -1.13,
+    "acierto": 33.3,
+    "ganancia_u": -3.83,
+    "clv": -12.63,
+    "n_clv": 14
    },
    "cierre": {
-    "n": 17,
-    "roi": -4.6,
-    "z": -0.15,
-    "acierto": 41.2,
-    "ganancia_u": -0.78
+    "n": 18,
+    "roi": 3.2,
+    "z": 0.1,
+    "acierto": 44.4,
+    "ganancia_u": 0.57
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3668,6 +3668,28 @@
       "lluvia_previa_72h": 24.0,
       "lluvia_pendiente_mm": 24.0
      }
+    },
+    {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.14,
+     "res": "g",
+     "g": 1.117,
+     "tiempo": {
+      "viento_kmh": 3.2,
+      "viento_mph": 2.0,
+      "racha_kmh": 15.8,
+      "lluvia_mm": 6.5,
+      "nieve_cm": 0.0,
+      "temp_c": 25.0,
+      "humedad": 97,
+      "lluvia_previa_24h": 9.0,
+      "lluvia_previa_72h": 40.0,
+      "lluvia_pendiente_mm": 44.2
+     }
     }
    ]
   },
@@ -3681,51 +3703,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 29,
-   "pendientes": 12,
+   "pendientes": 11,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 15,
-    "roi": -23.1,
-    "z": -0.91,
-    "acierto": 40.0,
-    "ganancia_u": -3.46,
-    "clv": -9.47,
-    "n_clv": 15
+    "n": 16,
+    "roi": -14.7,
+    "z": -0.58,
+    "acierto": 43.8,
+    "ganancia_u": -2.35,
+    "clv": -9.51,
+    "n_clv": 16
    },
    "cierre": {
-    "n": 17,
-    "roi": -4.6,
-    "z": -0.15,
-    "acierto": 41.2,
-    "ganancia_u": -0.78
+    "n": 18,
+    "roi": 3.2,
+    "z": 0.1,
+    "acierto": 44.4,
+    "ganancia_u": 0.57
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45500101",
-     "nombre": "Western Sydney Wanderers vs Newcastle United Jets",
-     "inicio": "2026-12-26T08:40:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 3.449,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 40.5,
-      "viento_mph": 25.1,
-      "racha_kmh": 55.1,
-      "lluvia_mm": 0.4,
-      "nieve_cm": 0.0,
-      "temp_c": 19.4,
-      "humedad": 81,
-      "lluvia_previa_24h": 21.4,
-      "lluvia_previa_72h": 40.9,
-      "lluvia_pendiente_mm": 40.9
-     }
-    },
     {
      "ev": "45515838",
      "nombre": "Persijap Jepara vs PSM Makassar",
@@ -4032,6 +4032,28 @@
       "lluvia_previa_24h": 1.3,
       "lluvia_previa_72h": 1.3,
       "lluvia_pendiente_mm": 1.3
+     }
+    },
+    {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.14,
+     "res": "g",
+     "g": 1.117,
+     "tiempo": {
+      "viento_kmh": 2.4,
+      "viento_mph": 1.5,
+      "racha_kmh": 15.8,
+      "lluvia_mm": 5.6,
+      "nieve_cm": 0.0,
+      "temp_c": 24.8,
+      "humedad": 97,
+      "lluvia_previa_24h": 22.4,
+      "lluvia_previa_72h": 58.3,
+      "lluvia_pendiente_mm": 43.5
      }
     }
    ]
@@ -7478,53 +7500,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 477,
-   "pendientes": 21,
+   "senales": 487,
+   "pendientes": 20,
    "sin_apuesta": {
-    "sin mercado": 236,
+    "sin mercado": 246,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 219,
-    "roi": -26.0,
-    "z": -4.15,
-    "acierto": 29.2,
-    "ganancia_u": -56.95,
-    "clv": -6.86,
-    "n_clv": 202
+    "n": 220,
+    "roi": -25.6,
+    "z": -4.09,
+    "acierto": 29.5,
+    "ganancia_u": -56.29,
+    "clv": -6.93,
+    "n_clv": 203
    },
    "cierre": {
-    "n": 389,
-    "roi": -16.4,
-    "z": -2.86,
-    "acierto": 33.9,
-    "ganancia_u": -63.82
+    "n": 393,
+    "roi": -16.1,
+    "z": -2.82,
+    "acierto": 34.4,
+    "ganancia_u": -63.16
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516051",
-     "nombre": "21:39",
-     "inicio": "2026-12-27T21:39:00Z",
-     "sel": "Betgoodwin Bob",
-     "mercado": "win None",
-     "cuota": 1.86,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 23.9,
-      "viento_mph": 14.9,
-      "racha_kmh": 51.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.7,
-      "humedad": 84,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 1.7,
-      "lluvia_pendiente_mm": 0.3
-     }
-    },
     {
      "ev": "45516054",
      "nombre": "21:54",
@@ -7676,6 +7676,28 @@
       "humedad": 91,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45522091",
+     "nombre": "08:18",
+     "inicio": "2026-12-28T08:18:00Z",
+     "sel": "White Lotus",
+     "mercado": "win None",
+     "cuota": 1.67,
+     "res": "g",
+     "g": 0.657,
+     "tiempo": {
+      "viento_kmh": 15.9,
+      "viento_mph": 9.9,
+      "racha_kmh": 31.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 9.4,
+      "humedad": 80,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -7844,20 +7866,24 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 3,
+   "senales": 4,
    "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 2,
-    "roi": 67.1,
-    "z": 12.45,
-    "acierto": 100.0,
-    "ganancia_u": 1.34,
-    "clv": -3.46,
-    "n_clv": 2
+    "n": 3,
+    "roi": 11.4,
+    "z": 0.2,
+    "acierto": 66.7,
+    "ganancia_u": 0.34,
+    "clv": -3.92,
+    "n_clv": 3
    },
    "cierre": {
-    "n": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7904,6 +7930,28 @@
       "lluvia_previa_24h": 0.4,
       "lluvia_previa_72h": 0.4,
       "lluvia_pendiente_mm": 0.4
+     }
+    },
+    {
+     "ev": "45518006",
+     "nombre": "Arema vs Persita Tangerang",
+     "inicio": "2026-12-28T08:30:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.57,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.1,
+      "viento_mph": 3.1,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 11.0,
+      "nieve_cm": 0.0,
+      "temp_c": 25.2,
+      "humedad": 96,
+      "lluvia_previa_24h": 22.2,
+      "lluvia_previa_72h": 55.0,
+      "lluvia_pendiente_mm": 29.9
      }
     }
    ]
