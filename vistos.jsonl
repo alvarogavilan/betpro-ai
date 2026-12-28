@@ -382,3 +382,6 @@
 {"id":"401911260","t":1798402007,"nombre":"Missouri Baptist Spartans at Saint Louis Billikens","refs":["Brent Hampton","Ed Crenshaw Jr.","Jeff  Pon"],"nmin":95,"pc_fta":0.14183333333333334,"pc_fou":0.2145,"min":0.3,"marcador":[0.0,2.0],"cumple":false,"estado":"a tiempo","pred":null,"linea":null}
 {"id":"401928799","t":1798403507,"nombre":"Our Lady of the Lake Saints at Sam Houston Bearkats","refs":["Shaun Seales","Damien Richard","John Johnson"],"nmin":113,"pc_fta":0.646,"pc_fou":0.176,"min":0.0,"marcador":[null,null],"cumple":false,"estado":"a tiempo","pred":null,"linea":null}
 {"id":"401920083","t":1798405368,"nombre":"McDaniel Green Terror at George Mason Patriots","refs":["Mike Millione","Ryan Sassano","Joe Switzer"],"nmin":177,"pc_fta":0.6195,"pc_fou":0.6076666666666667,"min":0.0,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo","pred":null,"linea":null}
+{"id":"401928393","t":1798492287,"nombre":"College of Biblical Studies Ambassadors at Grambling Tigers","estado":"tarde","min":23.1}
+{"id":"401928363","t":1798492287,"nombre":"Southern New Orleans Knights at Southern Jaguars","estado":"tarde","min":20.5}
+{"id":"401925716","t":1798492287,"nombre":"Morris Hornets at Winthrop Eagles","estado":"tarde","min":21.6}
