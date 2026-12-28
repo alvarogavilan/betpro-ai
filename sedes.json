@@ -13848,5 +13848,43 @@
   "lon": -4.36,
   "fuente": "wikipedia:Launceston, Cornwall",
   "cubierta": false
+ },
+ "Central Coast Stadium|Australia|AUS": {
+  "nombre": "Central Coast Stadium",
+  "ciudad": "Australia",
+  "pais": "AUS",
+  "capacidad": 20059,
+  "intentos": 1,
+  "v": 4,
+  "lat": -33.4283,
+  "lon": 151.3381,
+  "fuente": "wikipedia:Central Coast Stadium",
+  "smarkets_mal": true,
+  "discrepancia_km": 7434,
+  "cubierta": false
+ },
+ "Hume Tennis & Community Centre - Court 01|Craigieburn|AUS": {
+  "nombre": "Hume Tennis & Community Centre - Court 01",
+  "ciudad": "Craigieburn",
+  "pais": "AUS",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.6,
+  "lon": 144.95,
+  "fuente": "geocoding:Craigieburn",
+  "cubierta": null
+ },
+ "Place Bell Arena|Laval|CAN": {
+  "nombre": "Place Bell Arena",
+  "ciudad": "Laval",
+  "pais": "CAN",
+  "capacidad": 10062,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.556,
+  "lon": -73.7217,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
