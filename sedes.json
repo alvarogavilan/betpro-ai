@@ -11187,7 +11187,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -11196,7 +11196,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13886,5 +13886,29 @@
   "lon": -73.7217,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Casey's Center|Des Moines, IA|USA": {
+  "nombre": "Casey's Center",
+  "ciudad": "Des Moines, IA",
+  "pais": "USA",
+  "capacidad": 16110,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.5927,
+  "lon": -93.6211,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Kasamatsu||": {
+  "nombre": "Kasamatsu",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.3722,
+  "lon": 136.7675,
+  "fuente": "wikipedia:Kasamatsu Racecourse",
+  "cubierta": false
  }
 }
