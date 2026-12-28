@@ -4115,9 +4115,9 @@
 "neutral":false,
 "ciudad":"Kansas City",
 "estado":"MO",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":20.0,
+"as_":9.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
@@ -4185,13 +4185,15 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":false,
 "vientos":{
 "h24":null,
 "h6":null,
-"h2":null
+"h2":null,
+"m45":null
 }
 },
 "NCAAF:401874423":{
