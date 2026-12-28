@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T02:28:14Z",
+ "t": "2026-12-28T03:28:28Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -64,15 +64,15 @@
    "ice_hockey_match": 46,
    "rugby_union_match": 1,
    "basketball_match": 26,
-   "horse_racing_race": 72,
+   "horse_racing_race": 76,
    "tennis_match": 5,
-   "greyhound_racing_race": 52
+   "greyhound_racing_race": 54
   },
   "2026-12-29": {
    "american_football_match": 3,
    "football_match": 53,
    "ice_hockey_match": 34,
-   "basketball_match": 41
+   "basketball_match": 42
   },
   "2026-12-30": {
    "basketball_match": 2,
@@ -93,7 +93,7 @@
   "2026-12-25": 44,
   "2026-12-26": 576,
   "2026-12-27": 464,
-  "2026-12-28": 110,
+  "2026-12-28": 121,
   "2026-12-29": 49,
   "2026-12-30": 19,
   "2026-12-31": 1
@@ -105,12 +105,12 @@
   "2026-12-25": 82,
   "2026-12-26": 705,
   "2026-12-27": 678,
-  "2026-12-28": 231,
-  "2026-12-29": 126,
+  "2026-12-28": 236,
+  "2026-12-29": 127,
   "2026-12-30": 41,
   "2026-12-31": 4
  },
- "eventos_con_resultado": 2794,
+ "eventos_con_resultado": 2804,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -643,8 +643,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 41,
-   "pendientes": 2,
+   "senales": 42,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -6700,54 +6700,32 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 239,
-   "pendientes": 23,
+   "senales": 241,
+   "pendientes": 24,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 56,
     "sin precio": 5
    },
    "anticipada": {
-    "n": 154,
-    "roi": -32.2,
-    "z": -3.44,
-    "acierto": 24.7,
-    "ganancia_u": -49.65,
-    "clv": -19.0,
-    "n_clv": 147
+    "n": 155,
+    "roi": -31.5,
+    "z": -3.38,
+    "acierto": 25.2,
+    "ganancia_u": -48.88,
+    "clv": -19.01,
+    "n_clv": 148
    },
    "cierre": {
-    "n": 214,
-    "roi": -17.8,
-    "z": -1.89,
-    "acierto": 29.4,
-    "ganancia_u": -38.13
+    "n": 215,
+    "roi": -17.2,
+    "z": -1.82,
+    "acierto": 29.8,
+    "ganancia_u": -36.92
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45520468",
-     "nombre": "11:31",
-     "inicio": "2026-12-27T11:31:00Z",
-     "sel": "Arven Glaz",
-     "mercado": "win None",
-     "cuota": 1.09,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.2,
-      "viento_mph": 7.6,
-      "racha_kmh": 25.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.2,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.1
-     }
-    },
     {
      "ev": "45520465",
      "nombre": "12:03",
@@ -7051,6 +7029,28 @@
       "nieve_cm": 0.0,
       "temp_c": 12.2,
       "humedad": 74,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45521367",
+     "nombre": "23:32",
+     "inicio": "2026-12-27T23:32:00Z",
+     "sel": "Vanta",
+     "mercado": "win None",
+     "cuota": 1.79,
+     "res": "g",
+     "g": 0.774,
+     "tiempo": {
+      "viento_kmh": 4.0,
+      "viento_mph": 2.5,
+      "racha_kmh": 7.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.6,
+      "humedad": 15,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7432,10 +7432,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 424,
+   "senales": 425,
    "pendientes": 21,
    "sin_apuesta": {
-    "sin mercado": 196,
+    "sin mercado": 197,
     "sin precio": 1
    },
    "anticipada": {
