@@ -2808,19 +2808,6 @@
    }
   }
  },
- "B1|2026-12-27|Anderlecht|St Truiden": {
-  "div": "B1",
-  "inicio": "2026-12-27T12:30:00.000Z",
-  "local": "Anderlecht",
-  "visitante": "St Truiden",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513107",
-   "local": "Anderlecht",
-   "visitante": "Sint-Truiden"
-  },
-  "fotos": 4
- },
  "B1|2026-12-27|Genk|Lommel SK": {
   "div": "B1",
   "inicio": "2026-12-27T15:00:00.000Z",
@@ -5272,19 +5259,6 @@
   },
   "fotos": 4
  },
- "I2|2026-12-27|Modena|Palermo": {
-  "div": "I2",
-  "inicio": "2026-12-27T11:30:00.000Z",
-  "local": "Modena",
-  "visitante": "Palermo",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513126",
-   "local": "Modena FC 2018",
-   "visitante": "Palermo"
-  },
-  "fotos": 4
- },
  "I2|2026-12-27|Arezzo|Vicenza": {
   "div": "I2",
   "inicio": "2026-12-27T14:00:00.000Z",
@@ -5387,19 +5361,6 @@
    }
   }
  },
- "I2|2026-12-27|Cremonese|Ascoli": {
-  "div": "I2",
-  "inicio": "2026-12-27T14:00:00.000Z",
-  "local": "Cremonese",
-  "visitante": "Ascoli",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513086",
-   "local": "Cremonese",
-   "visitante": "Ascoli"
-  },
-  "fotos": 5
- },
  "I2|2026-12-27|Mantova|Padova": {
   "div": "I2",
   "inicio": "2026-12-27T14:00:00.000Z",
@@ -5454,32 +5415,6 @@
     "candidato3": true
    }
   }
- },
- "I2|2026-12-27|Sudtirol|Carrarese": {
-  "div": "I2",
-  "inicio": "2026-12-27T14:00:00.000Z",
-  "local": "Sudtirol",
-  "visitante": "Carrarese",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45517620",
-   "local": "FC Sudtirol",
-   "visitante": "Carrarese"
-  },
-  "fotos": 5
- },
- "I2|2026-12-27|Virtus Entella|Benevento": {
-  "div": "I2",
-  "inicio": "2026-12-27T14:00:00.000Z",
-  "local": "Virtus Entella",
-  "visitante": "Benevento",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513128",
-   "local": "Virtus Entella",
-   "visitante": "Benevento"
-  },
-  "fotos": 5
  },
  "I2|2026-12-27|Cesena|Pisa": {
   "div": "I2",
@@ -5818,19 +5753,6 @@
    "ev": "sm-45498928",
    "local": "Kilmarnock",
    "visitante": "Rangers"
-  },
-  "fotos": 4
- },
- "SC0|2026-12-27|Hearts|Hibernian": {
-  "div": "SC0",
-  "inicio": "2026-12-27T12:00:00.000Z",
-  "local": "Hearts",
-  "visitante": "Hibernian",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45498927",
-   "local": "Hearts",
-   "visitante": "Hibernian"
   },
   "fotos": 4
  }
