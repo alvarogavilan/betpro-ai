@@ -13192,7 +13192,7 @@
   "ciudad": null,
   "pais": "QAT",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -13922,5 +13922,17 @@
   "lon": -79.3792,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Lismore||": {
+  "nombre": "Lismore",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.1406,
+  "lon": -7.9325,
+  "fuente": "wikipedia:Lismore Castle",
+  "cubierta": false
  }
 }
