@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T19:45:12Z",
+ "t": "2026-12-28T20:10:03Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -65,7 +65,7 @@
    "rugby_union_match": 1,
    "basketball_match": 31,
    "horse_racing_race": 140,
-   "tennis_match": 22,
+   "tennis_match": 23,
    "greyhound_racing_race": 274
   },
   "2026-12-29": {
@@ -74,10 +74,10 @@
    "ice_hockey_match": 42,
    "basketball_match": 50,
    "horse_racing_race": 57,
-   "greyhound_racing_race": 2
+   "greyhound_racing_race": 3
   },
   "2026-12-30": {
-   "basketball_match": 32,
+   "basketball_match": 34,
    "american_football_match": 3,
    "ice_hockey_match": 36,
    "football_match": 20
@@ -89,7 +89,8 @@
   },
   "2027-01-01": {
    "american_football_match": 2,
-   "tennis_match": 3
+   "tennis_match": 3,
+   "football_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -100,7 +101,7 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 382,
-  "2026-12-29": 93,
+  "2026-12-29": 94,
   "2026-12-30": 21,
   "2026-12-31": 4,
   "2027-01-01": 4
@@ -112,13 +113,13 @@
   "2026-12-25": 82,
   "2026-12-26": 705,
   "2026-12-27": 678,
-  "2026-12-28": 510,
+  "2026-12-28": 511,
   "2026-12-29": 199,
-  "2026-12-30": 86,
+  "2026-12-30": 88,
   "2026-12-31": 12,
-  "2027-01-01": 5
+  "2027-01-01": 6
  },
- "eventos_con_resultado": 3146,
+ "eventos_con_resultado": 3164,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -7506,10 +7507,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 552,
+   "senales": 553,
    "pendientes": 37,
    "sin_apuesta": {
-    "sin mercado": 274,
+    "sin mercado": 275,
     "sin precio": 1
    },
    "anticipada": {
@@ -7522,11 +7523,11 @@
     "n_clv": 221
    },
    "cierre": {
-    "n": 458,
-    "roi": -14.7,
-    "z": -2.78,
-    "acierto": 34.9,
-    "ganancia_u": -67.54
+    "n": 462,
+    "roi": -14.3,
+    "z": -2.7,
+    "acierto": 35.1,
+    "ganancia_u": -65.97
    },
    "pasa": false,
    "clv_apoya": false,

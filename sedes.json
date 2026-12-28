@@ -14645,5 +14645,26 @@
   "lon": 25.6389,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Auckland FC|AUS": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "AUS",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Accor Arena|Paris|FRA": {
+  "nombre": "Accor Arena",
+  "ciudad": "Paris",
+  "pais": "FRA",
+  "capacidad": 20300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.8387,
+  "lon": 2.3785,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
