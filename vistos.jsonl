@@ -385,3 +385,6 @@
 {"id":"401928393","t":1798492287,"nombre":"College of Biblical Studies Ambassadors at Grambling Tigers","estado":"tarde","min":23.1}
 {"id":"401928363","t":1798492287,"nombre":"Southern New Orleans Knights at Southern Jaguars","estado":"tarde","min":20.5}
 {"id":"401925716","t":1798492287,"nombre":"Morris Hornets at Winthrop Eagles","estado":"tarde","min":21.6}
+{"id":"401922053","t":1798495408,"nombre":"Lynchburg Hornets at Longwood Lancers","refs":["Scott Bennett","Anthony Eades"],"nmin":183,"pc_fta":0.4885,"pc_fou":0.5245,"min":0.1,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo","pred":null,"linea":null}
+{"id":"401917590","t":1798495408,"nombre":"Evergreen State Geoducks at Portland Pilots","refs":["Tony Padilla","Jimmy Casas","Kirk Smith"],"nmin":153,"pc_fta":0.8135,"pc_fou":0.9638333333333333,"min":0.9,"marcador":[3.0,2.0],"cumple":false,"estado":"a tiempo","pred":null,"linea":null}
+{"id":"401911388","t":1798495408,"nombre":"Charleston Southern Buccaneers at Old Dominion Monarchs","refs":["Chuck Jones","Garrick Shannon","Mike Terry"],"nmin":243,"pc_fta":0.707,"pc_fou":0.4135,"min":0.1,"marcador":[0.0,0.0],"cumple":false,"estado":"a tiempo","pred":1.0020976477877277,"linea":146.5}
