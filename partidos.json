@@ -2909,19 +2909,6 @@
   },
   "fotos": 6
  },
- "B1|2026-12-27|Mechelen|Waregem": {
-  "div": "B1",
-  "inicio": "2026-12-27T18:15:00.000Z",
-  "local": "Mechelen",
-  "visitante": "Waregem",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513143",
-   "local": "KV Mechelen",
-   "visitante": "Zulte Waregem"
-  },
-  "fotos": 6
- },
  "E0|2026-12-26|Everton|Sunderland": {
   "div": "E0",
   "inicio": "2026-12-26T15:00:00.000Z",
@@ -5504,19 +5491,6 @@
    }
   }
  },
- "I2|2026-12-27|Sampdoria|Verona": {
-  "div": "I2",
-  "inicio": "2026-12-27T18:30:00.000Z",
-  "local": "Sampdoria",
-  "visitante": "Verona",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45513142",
-   "local": "Sampdoria",
-   "visitante": "Verona"
-  },
-  "fotos": 6
- },
  "P1|2026-12-27|Santa Clara|Estrela": {
   "div": "P1",
   "inicio": "2026-12-27T15:30:00.000Z",
@@ -5604,7 +5578,7 @@
   "local": "Porto",
   "visitante": "Nacional",
   "cand": {},
-  "fotos": 7
+  "fotos": 8
  },
  "SC0|2026-12-26|Celtic|Motherwell": {
   "div": "SC0",
