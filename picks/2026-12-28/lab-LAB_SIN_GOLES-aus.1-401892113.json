@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-aus.1-401892113",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-28T09:36:58.002Z",
+ "inicio": "2026-12-28T09:36:58.002Z",
+ "partido": "Sydney FC – Macarthur FC",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
+ "cuota": 1.66,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.1",
+  "evento": "401892113",
+  "dia": "2026-12-28",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
