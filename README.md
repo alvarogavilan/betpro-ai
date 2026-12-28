@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-28 21:11 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-28 21:44 UTC.
 
 ## Balance
 
@@ -17,6 +17,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 | directo | FC Porto – C.D. Nacional | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,38 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-28 | directo_lab | Arema FC – Persita Tangerang | Menos de 1,5 goles del partido (iba 1-0, min 78) | 1,74 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-28 | directo_lab | Sydney FC – Macarthur FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-28 | directo_lab | Arema FC – Persita Tangerang | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
