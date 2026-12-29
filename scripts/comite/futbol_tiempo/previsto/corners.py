@@ -23,12 +23,12 @@ print('\nPor liga, lluvia ≥2'); [fila('  '+d,M[(C['lluvia≥2']&(M['div']==d))
 # ---- Kalshi
 R=[]
 for s,dv in(('KXEPLCORNERS','E0'),('KXLALIGACORNERS','SP1')):
-    g=M[(M['div']==dv)&(M.fecha>='2026-08-01')]; ev={}
+    g=M[(M['div']==dv)&(M.fecha>='2026-04-01')]; ev={}
     for l in gzip.open(f'{D}/k/{s}.gz','rt'): x=json.loads(l); ev.setdefault(x['k'].split('-')[1],[]).append(x)
     q=lambda s:re.sub('[^A-Z]','',s.upper())
     def sub(c,n):
         it=iter(n); return all(ch in it for ch in c)
-    AL={'MCI':'Man City','MUN':'Man United','NFO':"Nott'm Forest",'WOL':'Wolves','RMA':'Real Madrid','ATM':'Ath Madrid','ATH':'Ath Bilbao','RSO':'Sociedad','RVC':'Vallecano','ESP':'Espanol','LEE':'Leeds','CFC':'Chelsea','CHE':'Chelsea','BAR':'Barcelona','RAC':'Santander','DEP':'La Coruna','VCF':'Valencia','VIL':'Villarreal','CEL':'Celta','OVI':'Oviedo','BUR':'Burnley','COV':'Coventry','HUL':'Hull','IPS':'Ipswich','LFC':'Liverpool','LIV':'Liverpool','AVL':'Aston Villa','BRI':'Brighton','BHA':'Brighton'}
+    AL={'RBB':'Betis','MCF':'Malaga','RCC':'Celta','ALA':'Alaves','ELC':'Elche','OSA':'Osasuna','GET':'Getafe','MCI':'Man City','MUN':'Man United','NFO':"Nott'm Forest",'WOL':'Wolves','RMA':'Real Madrid','ATM':'Ath Madrid','ATH':'Ath Bilbao','RSO':'Sociedad','RVC':'Vallecano','ESP':'Espanol','LEE':'Leeds','CFC':'Chelsea','CHE':'Chelsea','BAR':'Barcelona','RAC':'Santander','DEP':'La Coruna','VCF':'Valencia','VIL':'Villarreal','CEL':'Celta','OVI':'Oviedo','BUR':'Burnley','COV':'Coventry','HUL':'Hull','IPS':'Ipswich','LFC':'Liverpool','LIV':'Liverpool','AVL':'Aston Villa','BRI':'Brighton','BHA':'Brighton'}
     ok=0; mal=[]
     for e,ms in ev.items():
         d=pd.to_datetime(e[:7],format='%y%b%d'); a,b=e[7:10],e[10:13]; t=lambda c,n:(AL.get(c)==n) if c in AL else sub(c,q(n)) and q(n)[0]==c[0]
@@ -43,9 +43,9 @@ for s,dv in(('KXEPLCORNERS','E0'),('KXLALIGACORNERS','SP1')):
         o=[k for k in o if k[2]-k[1]<=.06]
         if not o: continue
         L_,bi,as_,_=min(o,key=lambda k:abs((k[1]+k[2])/2-.5)); R.append(dict(div=dv,fecha=z.fecha,r=z.rA,v=z.vA,c=z.c,e=z.e,L=L_,bid=bi,ask=as_,nivel=L_-.5+((bi+as_)/2-.5)*8,ini=z.ini))
-    print('\n',s,'partidos',len(ev),'cruzados',ok,'fallos',mal[:12],len(mal))
+    print('\n',s,'partidos',len(ev),'cruzados',ok,'fallos',[x for x in mal if x[0]!='LIQ'][:12],'sin cruzar',sum(x[0]!='LIQ' for x in mal),'liquidación distinta',[x for x in mal if x[0]=='LIQ'])
 R=pd.DataFrame(R); R=R[R.c.notna()]; w=R.c>=R.L; com=lambda p:.07*p*(1-p); R['mas']=np.where(w,1-R.ask,-R.ask)-com(R.ask); R['mas']/=R.ask+com(R.ask); n=1-R.bid; R['menos']=(np.where(~w,1-n,-n)-com(n))/(n+com(n))
 print('Kalshi con precio',len(R),'horquilla media',(R.ask-R.bid).mean().round(3))
 for nm,m in(('seco',R.r<.1),('lluvia≥2',R.r>=2),('lluvia≥5',R.r>=5),('temporal',(R.r>=2)&(R.v>=25)),('todos',R.r>=0)):
     q=R[m]; print(f"  {nm:10s} n {len(q):4d} córners {q.c.mean():.2f} · nivel mercado {q.nivel.mean():.2f} · modelo sin tiempo {q.e.mean():.2f} · Más {q.mas.mean():+.1%} z {zd(q.mas,q.fecha)[2]:+.2f} · Menos {q.menos.mean():+.1%}")
-k=np.linalg.lstsq(np.c_[np.ones(len(R)),R.e,np.log1p(R.r)],R.nivel,rcond=None)[0]; print('nivel del mercado ~ cte, esperado, log(1+lluvia):',k.round(3)); R.drop(columns='ini').round(3).to_csv(__file__.rsplit('/',1)[0]+'/kalshi_corners.csv',index=False)
+A=np.c_[np.ones(len(R)),R.e,np.log1p(R.r)]; k,ss,*_=np.linalg.lstsq(A,R.nivel,rcond=None); se=np.sqrt(np.diag(np.linalg.inv(A.T@A))*ss[0]/(len(R)-3)); print('nivel del mercado ~ cte, esperado, log(1+lluvia):',k.round(3),'error',se.round(3)); R.drop(columns='ini').round(3).to_csv(__file__.rsplit('/',1)[0]+'/kalshi_corners.csv',index=False)
