@@ -1381,3 +1381,7 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 
 ## Críquet T20 en directo con hora de cada bola (29/12/2026): descartado
 854 partidos enlazados (Kalshi por minuto + ESPN bola a bola); 302 con hora exacta. 46 reglas (wickets, overs de 18+ o de 2-, subidas de 15 puntos, favoritos y no favoritos, mezcla con modelo propio): ninguna gana con z > 1 en ENTRENO y ELEGIR. El modelo no añade nada al precio (log-pérdida 0,628 frente a 0,532). CIEGO sin abrir. Detalle: `scripts/comite/criquet/salida_f.txt`.
+
+## Examen en papel de raqueta y esports (29/12/2026): ninguna aprueba
+Reglas congeladas el 5/12, 3.447 partidos posteriores. Setka masculina −6,0 % (n 61), Setka femenina −4,5 % (n 5), todo el tenis de mesa +0,2 % (n 248), Honor of Kings −33,8 % (n 10), esports −5,3 % (n 50). No pasan a dinero.
+Los precios posteriores al 5/12 salen de la última operación real (la serie de precios del CLOB se retiró), no del punto medio.
