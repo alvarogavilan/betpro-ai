@@ -4609,5 +4609,33 @@
 "wind":2.1,
 "gust":4.3,
 "lluvia":0.0
+},
+"NCAAF:401874299":{
+"id":"NCAAF:401874299",
+"liga":"NCAAF",
+"ko":1798677000.0,
+"home":"UTAH",
+"away":"MIA",
+"hn":[
+"Utah",
+"Utah Utes",
+"Utah",
+"Utes"
+],
+"an":[
+"Miami",
+"Miami Hurricanes",
+"Miami",
+"Hurricanes"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Glendale",
+"estado":"AZ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
