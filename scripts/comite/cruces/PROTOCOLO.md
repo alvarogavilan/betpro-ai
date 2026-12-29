@@ -31,3 +31,13 @@ Solo si se consigue la línea «2H». Mismas A1-A2, A6-A11 con el tiempo de la s
 ## F. Reglas activas que coinciden (universitario, total del partido, línea de cierre)
 Trío bajo (≤ −1,12), pista neutral (≤ −3,19). F1 las dos → Menos, frente a cada una sola. F2 se contradicen (trío alto ≥ 1,79 y pista baja) → ¿se anula? F3 importe según la suma de las dos señales (recta de ENTRENO) frente a importe fijo. F4 trío bajo + segundo partido en dos días de los dos. F5 apuesta Menos previa por trío o pista y, al descanso, modelo del descanso ≥ 20 % alto: ¿conviene cubrirse? Fases: ≤ 2015-16 · 2016-17 a 2019-20 · 2020-21 en adelante.
 Solo se recomienda subir el importe si la coincidencia rinde más que cada regla sola en las tres fases y z de la diferencia ≥ 2. Es la unión de reglas ya vistas: no es un ciego puro y se dice.
+
+# Resultados y añadidos
+**A (29/12):** 24 variantes, 0 pasan. **B:** 6 variantes, 2 pasan (azar ~0,2). B5 Menos falla en el ciego (+1,6 %). B4 (trío que pita poco + modelo en el 20 % bajo → Menos) +12,8 / +8,7 / +9,3 % (n 320, z 1,77): **no llega a z 2**. Corregida una constante que usaba años posteriores (media de triples); antes daba z 1,83.
+## Examen independiente de B4 en la NBA (escrito ANTES de mirar ningún precio de estos)
+Datos ya bajados por `nba_fondo`: velas de Kalshi (KXNBATOTAL, 2025-26 y 2026-27) y operaciones de Polymarket (totales, 2024-25 en adelante). Nunca se han mirado con esta regla.
+- **Regla congelada:** mismas variables, modelo ajustado con todo SBR 2007-23; corte = percentil 20 de su validación por temporadas; trío = suma tipificada de tiros libres y faltas recientes, corte = percentil 20 de ENTRENO (el mismo número que en B4). Nada se ajusta con estos precios.
+- **Línea de la 2.ª parte** = total mediano de los precios medios − puntos al descanso. **Compra** del Menos 60 s después de la última jugada del 2.º cuarto: Kalshi al ask, horquilla ≤ 5; si ese partido no tiene Kalshi, primera compra real del Menos en Polymarket entre 60 s y 6 min (p + 0,01 + 0,05·p·(1−p)). Mercado más cercano a 0,50. Una apuesta por partido.
+- **Aprueba** si todo junto da ROI > 0, z ≥ 2 y n ≥ 100, y cada temporada con n ≥ 20 es positiva. Con menos de 100 apuestas queda como mucho en papel.
+- Informativo: el espejo (Más), modelo solo, trío solo, y la recta (puntos − línea) sobre modelo y trío.
+- Con los mismos precios se hacen D1-D4 para la NBA, en fases 50/25/25.
