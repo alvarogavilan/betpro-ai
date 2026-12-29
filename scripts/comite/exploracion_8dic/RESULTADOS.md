@@ -1397,3 +1397,8 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 - **Minero antes del partido** (minero, 128.759 partidos de 7 ligas, 62 pistas, 3 modelos, 126 combinaciones): 6 a ciego, 0 aprueban. La línea de cierre se deja mejorar menos que el margen de la casa.
 - **Minero al descanso** (33.891 NCAAB y 19.193 NBA): NBA nada; NCAAB total con árboles +12,5 % elegir, +9,3 % ciego, +13,1 % a precio real; lo que no manda ya la regla activa, +10,6 / +2,7 / +10,1 % (z 1,27). Papel, examen el 9/03/2027.
 - **Rastreo mundial** (rastreo, 73 ideas nuevas en 9 idiomas, 10 probadas, 84 variantes): 1 a ciego (NCAAB desde las 21 h → Menos) y falla, −1,2 %.
+
+## Mapa de líneas flojas (29/12/2026): 0 de 38, pero sirve de guía
+- **mapa_lineas**, 360 ligas revisadas, 91 medidas, 262.301 partidos. Mide dónde se equivoca más la casa y solo después busca la causa. Encuentra solo las dos reglas del NCAAB que ya usamos (árbitros y pista): el método funciona.
+- 74 señales fuertes, repiten 30 (por azar 12). Fuera del NCAAB repiten Turquía, Portugal, China, total de Francia, total del NCAAB femenino.
+- 38 causas probadas, 0 llegan al examen ciego. La más cercana, NCAAB femenino con pista + equipos + árbitros (≥ 4 puntos): +14,7 % (n 45) y +9,1 % (n 87), se queda en z 0,92 cuando pedía 1. A papel, examen el 14/04/2027.
