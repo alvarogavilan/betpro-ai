@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401919855-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-29T19:04:22.015Z",
+ "inicio": "2026-12-29T19:04:22.000Z",
+ "partido": "Stonehill Skyhawks @ Dartmouth Big Green",
+ "seleccion": "Menos de 141,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.57,
+ "resolver": {
+  "evento": "401919855",
+  "linea": 141.5,
+  "otras": [
+   139.5,
+   137.5
+  ]
+ },
+ "num": 5,
+ "msg": 442
+}
