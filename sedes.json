@@ -15796,7 +15796,7 @@
   "ciudad": null,
   "pais": "TTO",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15805,7 +15805,7 @@
   "ciudad": null,
   "pais": "TTO",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15820,5 +15820,50 @@
   "lon": -61.6841,
   "fuente": "ciudad-equipo:Point Fortin",
   "cubierta": false
+ },
+ "equipo|Sampaio Corrêa FC|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Purcell Pavilion at Edmund P. Joyce Center|Notre Dame, IN|USA": {
+  "nombre": "Purcell Pavilion at Edmund P. Joyce Center",
+  "ciudad": "Notre Dame, IN",
+  "pais": "USA",
+  "capacidad": 9149,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.6984,
+  "lon": -86.2313,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dean Smith Center|Chapel Hill, NC|USA": {
+  "nombre": "Dean Smith Center",
+  "ciudad": "Chapel Hill, NC",
+  "pais": "USA",
+  "capacidad": 21750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.8997,
+  "lon": -79.0439,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Amica Mutual Pavilion|Providence, RI|USA": {
+  "nombre": "Amica Mutual Pavilion",
+  "ciudad": "Providence, RI",
+  "pais": "USA",
+  "capacidad": 12410,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.8236,
+  "lon": -71.4183,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

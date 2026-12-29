@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T18:54:41Z",
+ "t": "2026-12-29T19:52:43Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -73,15 +73,15 @@
    "football_match": 76,
    "ice_hockey_match": 42,
    "basketball_match": 68,
-   "horse_racing_race": 171,
+   "horse_racing_race": 179,
    "greyhound_racing_race": 255,
-   "tennis_match": 28
+   "tennis_match": 33
   },
   "2026-12-30": {
-   "basketball_match": 97,
+   "basketball_match": 103,
    "american_football_match": 3,
    "ice_hockey_match": 61,
-   "football_match": 22,
+   "football_match": 23,
    "tennis_match": 2,
    "horse_racing_race": 42
   },
@@ -89,7 +89,7 @@
    "american_football_match": 4,
    "football_match": 8,
    "ice_hockey_match": 12,
-   "basketball_match": 3
+   "basketball_match": 6
   },
   "2027-01-01": {
    "american_football_match": 4,
@@ -100,7 +100,7 @@
   },
   "2027-01-02": {
    "american_football_match": 1,
-   "tennis_match": 3
+   "tennis_match": 4
   }
  },
  "con_prevision_por_dia": {
@@ -111,11 +111,11 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 384,
+  "2026-12-29": 395,
   "2026-12-30": 67,
   "2026-12-31": 6,
   "2027-01-01": 47,
-  "2027-01-02": 4
+  "2027-01-02": 5
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -125,13 +125,13 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 601,
-  "2026-12-30": 205,
-  "2026-12-31": 23,
+  "2026-12-29": 614,
+  "2026-12-30": 212,
+  "2026-12-31": 26,
   "2027-01-01": 52,
-  "2027-01-02": 4
+  "2027-01-02": 5
  },
- "eventos_con_resultado": 3653,
+ "eventos_con_resultado": 3680,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2382,52 +2382,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 81,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 70,
-    "roi": -19.5,
-    "z": -1.7,
-    "acierto": 42.9,
-    "ganancia_u": -13.63,
-    "clv": -6.88,
-    "n_clv": 69
+    "n": 71,
+    "roi": -18.6,
+    "z": -1.64,
+    "acierto": 43.7,
+    "ganancia_u": -13.18,
+    "clv": -6.8,
+    "n_clv": 70
    },
    "cierre": {
-    "n": 78,
-    "roi": -18.7,
-    "z": -1.55,
-    "acierto": 41.0,
-    "ganancia_u": -14.55
+    "n": 79,
+    "roi": -17.8,
+    "z": -1.5,
+    "acierto": 41.8,
+    "ganancia_u": -14.08
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45518982",
-     "nombre": "Al-Shamal vs Al-Wakra",
-     "inicio": "2026-12-26T15:30:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.79,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 2.7,
-      "viento_mph": 1.7,
-      "racha_kmh": 12.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 18.4,
-      "humedad": 80,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512001",
      "nombre": "CR Belouizdad vs Olympique Akbou",
@@ -2731,6 +2709,28 @@
       "nieve_cm": 0.0,
       "temp_c": 22.7,
       "humedad": 35,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524041",
+     "nombre": "CR Témouchent vs USM Alger",
+     "inicio": "2026-12-29T16:45:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.46,
+     "res": "g",
+     "g": 0.451,
+     "tiempo": {
+      "viento_kmh": 4.5,
+      "viento_mph": 2.8,
+      "racha_kmh": 14.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 13.7,
+      "humedad": 78,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -4458,10 +4458,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 2,
+   "senales": 3,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 2
+    "sin mercado": 3
    },
    "anticipada": {
     "n": 0,
@@ -4523,11 +4523,11 @@
     "n_clv": 19
    },
    "cierre": {
-    "n": 96,
-    "roi": -11.2,
-    "z": -0.97,
-    "acierto": 42.7,
-    "ganancia_u": -10.71
+    "n": 97,
+    "roi": -10.6,
+    "z": -0.92,
+    "acierto": 43.3,
+    "ganancia_u": -10.24
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6931,8 +6931,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 296,
-   "pendientes": 12,
+   "senales": 300,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 65,
@@ -7313,11 +7313,11 @@
     "n_clv": 32
    },
    "cierre": {
-    "n": 95,
-    "roi": -17.3,
-    "z": -1.5,
-    "acierto": 35.8,
-    "ganancia_u": -16.47
+    "n": 98,
+    "roi": -16.4,
+    "z": -1.45,
+    "acierto": 36.7,
+    "ganancia_u": -16.08
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7679,11 +7679,11 @@
     "n_clv": 305
    },
    "cierre": {
-    "n": 559,
-    "roi": -17.0,
-    "z": -3.61,
-    "acierto": 34.2,
-    "ganancia_u": -94.84
+    "n": 562,
+    "roi": -17.4,
+    "z": -3.72,
+    "acierto": 34.0,
+    "ganancia_u": -97.84
    },
    "pasa": false,
    "clv_apoya": false,
