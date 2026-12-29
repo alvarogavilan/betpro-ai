@@ -4395,7 +4395,8 @@
 "hitos":[
 "h24",
 "h6",
-"h2"
+"h2",
+"m45"
 ],
 "control":true,
 "vientos":{
@@ -4413,10 +4414,15 @@
 8.3,
 17.4,
 0.0
+],
+"m45":[
+8.6,
+16.6,
+0.0
 ]
 },
-"wind":8.3,
-"gust":17.4,
+"wind":8.6,
+"gust":16.6,
 "lluvia":0.0
 },
 "NCAAF:401874425":{
@@ -4537,5 +4543,33 @@
 "wind":5.6,
 "gust":10.1,
 "lluvia":0.0
+},
+"NCAAF:401874428":{
+"id":"NCAAF:401874428",
+"liga":"NCAAF",
+"ko":1798660800.0,
+"home":"UK",
+"away":"PSU",
+"hn":[
+"Kentucky",
+"Kentucky Wildcats",
+"Kentucky",
+"Wildcats"
+],
+"an":[
+"Penn State",
+"Penn State Nittany Lions",
+"Penn State",
+"Nittany Lions"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Nashville",
+"estado":"TN",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
