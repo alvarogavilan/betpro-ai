@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T06:36:47Z",
+ "t": "2026-12-29T07:02:16Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -73,8 +73,8 @@
    "football_match": 68,
    "ice_hockey_match": 42,
    "basketball_match": 62,
-   "horse_racing_race": 124,
-   "greyhound_racing_race": 96,
+   "horse_racing_race": 129,
+   "greyhound_racing_race": 99,
    "tennis_match": 5
   },
   "2026-12-30": {
@@ -92,7 +92,7 @@
   "2027-01-01": {
    "american_football_match": 2,
    "tennis_match": 6,
-   "football_match": 6,
+   "football_match": 35,
    "ice_hockey_match": 2
   }
  },
@@ -104,10 +104,10 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 213,
+  "2026-12-29": 218,
   "2026-12-30": 23,
   "2026-12-31": 4,
-  "2027-01-01": 11
+  "2027-01-01": 40
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 372,
+  "2026-12-29": 380,
   "2026-12-30": 153,
   "2026-12-31": 14,
-  "2027-01-01": 15
+  "2027-01-01": 44
  },
- "eventos_con_resultado": 3382,
+ "eventos_con_resultado": 3387,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -6936,11 +6936,11 @@
     "n_clv": 181
    },
    "cierre": {
-    "n": 254,
-    "roi": -18.4,
-    "z": -2.14,
-    "acierto": 29.5,
-    "ganancia_u": -46.69
+    "n": 255,
+    "roi": -18.7,
+    "z": -2.19,
+    "acierto": 29.4,
+    "ganancia_u": -47.69
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7286,8 +7286,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 129,
-   "pendientes": 4,
+   "senales": 130,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 91
    },
@@ -7652,52 +7652,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 609,
-   "pendientes": 46,
+   "pendientes": 45,
    "sin_apuesta": {
     "sin mercado": 278,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 284,
-    "roi": -23.9,
-    "z": -4.3,
-    "acierto": 30.3,
-    "ganancia_u": -67.93,
-    "clv": -7.75,
-    "n_clv": 259
+    "n": 285,
+    "roi": -24.2,
+    "z": -4.36,
+    "acierto": 30.2,
+    "ganancia_u": -68.93,
+    "clv": -7.67,
+    "n_clv": 260
    },
    "cierre": {
-    "n": 514,
-    "roi": -16.9,
-    "z": -3.41,
+    "n": 515,
+    "roi": -17.0,
+    "z": -3.44,
     "acierto": 34.2,
-    "ganancia_u": -86.79
+    "ganancia_u": -87.79
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521555",
-     "nombre": "21:26",
-     "inicio": "2026-12-28T21:26:00Z",
-     "sel": "Savana Bueno",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.1,
-      "viento_mph": 7.5,
-      "racha_kmh": 24.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.5,
-      "humedad": 79,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 3.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45524049",
      "nombre": "18:46",
@@ -7957,6 +7935,28 @@
       "nieve_cm": 0.0,
       "temp_c": 24.2,
       "humedad": 57,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45523585",
+     "nombre": "03:53",
+     "inicio": "2026-12-29T03:53:00Z",
+     "sel": "Toora Gracie",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 23.8,
+      "viento_mph": 14.8,
+      "racha_kmh": 65.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 23.5,
+      "humedad": 56,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
