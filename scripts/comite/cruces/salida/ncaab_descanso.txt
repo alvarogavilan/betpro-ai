@@ -1,0 +1,26 @@
+local de altura: partidos 4969 con el estado de la sede correcto 4835 sin estado 129
+  nombres sin partidos: []
+recta modelo + trío {'pm': 1.03, 'trio': 0.53}
+{'pj5': -1.38, 'pj10': -0.89, 'PJ5': 2.65, 'PJ10': 2.24, 't5': -1.43, 'm10': -0.81, 'r80': 3.97}
+mejor jugador identificado 0.87 los dos ayer 1787 altura 1016
+>> C1 modelo con trío 5 % → Menos                             ENT n  414  +14.7% z+3.23 ac 60.2% | ELE n  495  +10.2% z+2.41 ac 57.8% | CIEGO n  469   +7.5% z+1.74 ac 56.4% {2018: 11, 2019: 10, 2020: -5} | cuota-3% +4.4 medio punto +4.1
+>> C1 modelo con trío 5 % → Más                               ENT n  414  +16.7% z+3.70 ac 61.3% | ELE n  598   +9.6% z+2.49 ac 57.5% | CIEGO n  925   +6.9% z+2.25 ac 56.1% {2018: 9, 2019: 11, 2020: -1} | cuota-3% +3.8 medio punto +2.9
+>> C1 modelo con trío 10 % → Menos                            ENT n  827  +13.2% z+4.09 ac 59.4% | ELE n  897   +4.6% z+1.45 ac 54.8% | CIEGO n  826   +8.4% z+2.57 ac 56.9% {2018: 12, 2019: 10, 2020: -3} | cuota-3% +5.2 medio punto +4.9
+>> C1 modelo con trío 10 % → Más                              ENT n  827  +11.8% z+3.63 ac 58.7% | ELE n 1149   +8.8% z+3.16 ac 57.0% | CIEGO n 1672   +3.7% z+1.60 ac 54.4% {2018: 5, 2019: 10, 2020: -6} | cuota-3% +0.7 medio punto -0.2
+>> C2 trío 5 % bajo + modelo 10 % bajo → Menos                ENT n   83  +14.1% z+1.41 ac 60.3% | ELE n  184  +23.6% z+3.54 ac 65.0% | CIEGO n  161   +0.2% z+0.03 ac 52.5% {2018: -13, 2019: 22, 2020: -25} | cuota-3% -2.8 medio punto -2.1
+   C3 pista ≤ −1 + modelo < 0 → Menos                         ENT n  114   +4.8% z+0.54 ac 55.0% | ELE n   73  +20.4% z+1.91 ac 63.4%
+   C4 pista ≤ −1 + trío < 0 + modelo < 0 → Menos              ENT n   35   +6.5% z+0.40 ac 55.9% | ELE n   33   +4.4% z+0.27 ac 54.8%
+   C5 altitud → local 2.ª mitad                               ENT n  364   -1.0% z-0.20 ac 51.8% | ELE n  341   -1.0% z-0.21 ac 51.8%
+   C6 altitud + ritmo alto → local                            ENT n   67   +2.6% z+0.22 ac 53.7% | ELE n   61   -7.5% z-0.62 ac 48.3%
+   C7 altitud + ritmo alto → Más                              ENT n   67  -14.5% z-1.24 ac 44.8% | ELE n   61  +31.4% z+2.75 ac 68.9%
+   C8 altitud + ritmo alto → Menos                            ENT n   67   +5.4% z+0.46 ac 55.2% | ELE n   61  -40.5% z-3.55 ac 31.1%
+   C9 los dos jugaron ayer → Menos                            ENT n  515   +2.7% z+0.65 ac 53.8% | ELE n  436   -1.8% z-0.41 ac 51.4%
+>> C10 los dos + modelo < 0 → Menos                           ENT n  140  +11.2% z+1.42 ac 58.4% | ELE n   74  +17.4% z+1.62 ac 61.6% | CIEGO n  138   +2.4% z+0.30 ac 53.7% {2018: -4, 2019: -18, 2020: 8} | cuota-3% -0.6 medio punto -0.3
+   C11 los dos + ritmo alto → Menos                           ENT n   89   +1.9% z+0.19 ac 53.4% | ELE n   70   -4.6% z-0.40 ac 50.0%
+   C12 solo uno jugó ayer → contra él                         ENT n  267   -3.0% z-0.52 ac 50.8% | ELE n  251   -4.0% z-0.68 ac 50.2%
+   C13 solo uno + ritmo alto → contra él                      ENT n   45   +6.5% z+0.47 ac 56.1% | ELE n   40  +17.0% z+1.16 ac 61.5%
+   C14 mejor jugador con ≥3 faltas → contra                   ENT n  185  -13.7% z-1.99 ac 45.0% | ELE n  196   +6.3% z+0.93 ac 55.7%
+   C15 y aporta ≥25 % → contra                                ENT n   46  -25.3% z-1.82 ac 39.1% | ELE n   37  +36.8% z+2.61 ac 72.2%
+   C16 mejor jugador con ≥3 faltas → Menos                    ENT n  185   -5.5% z-0.79 ac 49.4% | ELE n  196   +3.8% z+0.55 ac 54.4%
+
+variantes 19 · pasan las dos primeras 6 · por azar se esperan ~0.5
