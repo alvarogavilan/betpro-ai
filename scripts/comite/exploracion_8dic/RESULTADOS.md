@@ -871,7 +871,29 @@ directo cada 12 min con el tiempo observado (el viento/lluvia arrecia o amaina f
 Esta sección se actualiza sola una vez por semana cuando alguna hipótesis llega a n ≥ 60.
 
 <!-- laboratorio-futuro:inicio -->
-En marcha desde el 22/12/2026; todavía sin n suficiente.
+Actualizado automáticamente: 2026-12-28 (workflow laboratorio-futuro.yml; informe completo en la rama laboratorio-futuro-datos, informe.md).
+
+Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 204.
+
+| hipótesis | n | ROI | z | CLV |
+|---|---|---|---|---|
+| FU-VIENTO-LLUVIA-U25 | 20 | +3.0 % | +0.1 | -5.2 % |
+| FU-VIENTO-FUERTE-U25 | 38 | +1.3 % | +0.1 | -3.8 % |
+| FU-VIENTO-EMPATE | 11 | +14.4 % | +0.2 | -6.8 % |
+| FU-LLUVIA-1P-U15 | 19 | +4.3 % | +0.3 | -4.4 % |
+| FU-CONTROL-INVERSO (control) | 20 | -16.6 % | -0.9 | -4.5 % |
+| FU-CONTROL-CALMA (control) | 61 | -19.9 % | -1.6 | -7.2 % |
+| ANT72-FU-VIENTO-LLUVIA-U25 | 14 | -35.3 % | -1.6 | -12.8 % |
+| ANT48-FU-VIENTO-LLUVIA-U25 | 15 | -23.1 % | -0.9 | -9.5 % |
+| ANT72-FU-CONTROL-CALMA (control) | 15 | +26.7 % | +1.1 | -11.1 % |
+| DIR-FU-CONTROL-ESTABLE (control) | 133 | -3.6 % | -0.4 | — |
+| CA-LLUVIA-PREVIA-FAVORITO | 102 | -35.0 % | -2.9 | -13.8 % |
+| CA-LLUVIA-PREVIA-SEGUNDO | 103 | -34.4 % | -2.4 | -6.3 % |
+| CA-LLUVIA-PENDIENTE-FAVORITO | 24 | -42.7 % | -2.0 | -19.4 % |
+| CA-LLUVIA-PENDIENTE-SEGUNDO | 24 | -8.1 % | -0.2 | -16.1 % |
+| CA-CONTROL-SECO-FAVORITO (control) | 150 | -32.0 % | -3.4 | -18.8 % |
+| GA-LLUVIA-FAVORITO | 34 | -34.4 % | -2.1 | -7.5 % |
+| GA-CONTROL-SECO-FAVORITO (control) | 204 | -26.3 % | -4.1 | -7.2 % |
 <!-- laboratorio-futuro:fin -->
 ## Barrido del registro mundial: todo lo que quedaba «no probado» o «parcial» + ideas nuevas en EE. UU. (22/12/2026, scripts/comite/barrido_registro/)
 Datos nuevos (workflow `barrido-registro.yml`, rama `barrido-registro-datos`): calidad del aire horaria de Open-Meteo (CAMS:
@@ -1356,3 +1378,6 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 - `tenis_previo` (3.434 variantes, 0): 5 llegan al ciego y las 5 pierden. El viento no mueve el acierto del favorito en 19.886 partidos. A vigilar sin dinero: pista extrema × gran sacador o restador (+4,7 puntos contra el precio medio, n 579, z 2,5; ciego cerrado).
 - **`beisbol_universitario`: con ≤ 10 °C → Menos carreras.** +18,8 / +16,7 / +18,1 % (2024, 2025 y 2026 a ciegas); junto n 396, 63 %, z 3,92; al azar se iguala el 0,05 %. **Con la previsión del día antes +15,3 % (n 490, z 3,73): ACTIVADA con 50 € para febrero de 2027.** Descartados viento, calor y memoria del campo.
 - **`hockey_beisbol` (363, 0 aprobadas): primavera de la MLB, viento ≥ 6 mph hacia dentro → Menos.** +39,9 / +31,0 / +25,2 % (n 70, 34 y 38); junto n 142, 70,8 %, z 4,69; con la etiqueta oficial del estadio +17,5 % (n 194, z 2,62). Le falta muestra en el ciego. NHL y MLB en temporada, nada.
+
+## Críquet T20 en directo con hora de cada bola (29/12/2026): descartado
+854 partidos enlazados (Kalshi por minuto + ESPN bola a bola); 302 con hora exacta. 46 reglas (wickets, overs de 18+ o de 2-, subidas de 15 puntos, favoritos y no favoritos, mezcla con modelo propio): ninguna gana con z > 1 en ENTRENO y ELEGIR. El modelo no añade nada al precio (log-pérdida 0,628 frente a 0,532). CIEGO sin abrir. Detalle: `scripts/comite/criquet/salida_f.txt`.

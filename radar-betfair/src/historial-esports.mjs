@@ -51,26 +51,28 @@ export async function historial({ desde = '2024-01-01', fetchFn = globalThis.fet
     log(`${j}: ${n} partidos cerrados con resultado desde ${desde}`);
   }
   // series de precios (de 7 días antes hasta el inicio, puntos cada hora; si no da nada, todo el historial)
-  let hechos = 0, sinPrecio = 0;
+  let hechos = 0, sinPrecio = 0, vistos = 0, parar = false;
+  const muestra = (p, q, x) => { if (vistos < 6) { vistos++; log(`  sin precio (${p.juego} ${new Date(p.inicio).toISOString()} token ${String(p.tok).slice(0, 24)}… ${q}): ${String(x).slice(0, 200)}`); } };
   const out = new Array(partidos.length);
   let i = 0;
   async function trabajador() {
-    while (i < partidos.length) {
+    while (i < partidos.length && !parar) {
       const k = i++, p = partidos[k], ini = Math.floor(p.inicio / 1000);
       let pc = null;
       for (const q of [`startTs=${ini - 7 * 86400}&endTs=${ini}&fidelity=60`, `interval=max&fidelity=60`, `interval=max&fidelity=720`]) {
-        try { pc = preciosClave((await json(fetchFn, `${CLOB}/prices-history?market=${p.tok}&${q}`)).history, ini); } catch { pc = null; }
+        try { const r = await json(fetchFn, `${CLOB}/prices-history?market=${p.tok}&${q}`); pc = preciosClave(r.history, ini); if (!pc) muestra(p, q, JSON.stringify(r)); } catch (e) { pc = null; muestra(p, q, e.message); }
         if (pc) break;
       }
       if (!pc) sinPrecio++;
       out[k] = { id: `${p.juego}:${p.id}`, juego: p.juego, inicio: new Date(p.inicio).toISOString(), equipos: p.eq, bo: p.bo, torneo: p.torneo,
         ganador: p.ganador, volumen: p.volumen, precio_eq1: pc };
       if (++hechos % 500 === 0) log(`  precios: ${hechos}/${partidos.length} (sin precio ${sinPrecio})`);
+      if (hechos >= 1000 && sinPrecio === hechos) parar = true;   // la API no da nada: no gastar 15 minutos más
     }
   }
   await Promise.all(Array.from({ length: paralelo }, trabajador));
-  log(`Total: ${out.length} partidos · con precio antes de empezar: ${out.length - sinPrecio}`);
-  return out.sort((a, b) => a.inicio.localeCompare(b.inicio));
+  log(`Total: ${out.length} partidos · con precio antes de empezar: ${hechos - sinPrecio}`);
+  return out.filter(Boolean).sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 
 async function main() {
