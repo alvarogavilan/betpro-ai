@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 20:15 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 20:27 UTC.
 
 ## Balance
 
@@ -19,6 +19,16 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | directo_lab | Casa Pia – FC Famalicao | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Portadown – Larne | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Linfield – Coleraine | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Derby County – Sheffield United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Burnley – Lincoln City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Swindon Town – Exeter City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Rochdale – Salford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Newport County – Shrewsbury Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Sheffield Wednesday – Mansfield Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Leyton Orient – Leicester City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Limavady – Crusaders | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Walsall – Chesterfield | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Port Vale – Bristol Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
@@ -49,7 +59,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-29 | directo | Hapoel Petah Tikva – Maccabi Haifa | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,45 | 0 € | ✅ 1-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-29 | directo_lab | Ironi Tiberias – Maccabi Petach Tikva | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo_lab | Hapoel Ironi Kiryat Shmona – Hapoel Jerusalem | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-29 | directo_lab | Al-Ain – Ajman | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Al-Ain – Ajman | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ❌ 3-0 | 0,00 € |
 | 2026-12-29 | directo_lab | Al Talaba – Al-Mosul | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-29 | directo_lab | El Geish – Ceramica Cleopatra | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
 | 2026-12-29 | directo_lab | Wadi Degla FC – Asyut Petroleum | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
