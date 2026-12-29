@@ -14960,5 +14960,50 @@
   "lon": 145.9333,
   "fuente": "wikipedia:Warragul",
   "cubierta": false
+ },
+ "equipo|Bashundhara Kings|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Spectrum Center|Charlotte, NC|USA": {
+  "nombre": "Spectrum Center",
+  "ciudad": "Charlotte, NC",
+  "pais": "USA",
+  "capacidad": 19077,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.2251,
+  "lon": -80.8392,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gainbridge Fieldhouse|Indianapolis, IN|USA": {
+  "nombre": "Gainbridge Fieldhouse",
+  "ciudad": "Indianapolis, IN",
+  "pais": "USA",
+  "capacidad": 20000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.764,
+  "lon": -86.1554,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pegula Ice Arena|University Park|USA": {
+  "nombre": "Pegula Ice Arena",
+  "ciudad": "University Park",
+  "pais": "USA",
+  "capacidad": 6014,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.8068,
+  "lon": -77.857,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
