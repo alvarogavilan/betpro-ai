@@ -7,7 +7,7 @@
  "seleccion": "Más de 137,5 puntos (descanso)",
  "cuota": 1.49,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "evento": "401922258",
   "linea": 137.5,
@@ -18,5 +18,19 @@
   ]
  },
  "num": 2,
- "msg": 436
+ "msg": 436,
+ "marcador": "77-70",
+ "detalle": "147 puntos (línea 137,5)",
+ "otras": [
+  {
+   "linea": 139.5,
+   "estado": "ganada"
+  },
+  {
+   "linea": 141.5,
+   "estado": "ganada"
+  }
+ ],
+ "liquidado": "2026-12-29T03:12:28.835Z",
+ "avisado": "2026-12-29T03:12:28.835Z"
 }
