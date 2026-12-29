@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T01:11:06Z",
+ "t": "2026-12-29T01:35:58Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -73,9 +73,9 @@
    "football_match": 58,
    "ice_hockey_match": 42,
    "basketball_match": 57,
-   "horse_racing_race": 70,
-   "greyhound_racing_race": 50,
-   "tennis_match": 1
+   "horse_racing_race": 75,
+   "greyhound_racing_race": 51,
+   "tennis_match": 5
   },
   "2026-12-30": {
    "basketball_match": 59,
@@ -104,7 +104,7 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 144,
+  "2026-12-29": 153,
   "2026-12-30": 23,
   "2026-12-31": 4,
   "2027-01-01": 8
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 269,
+  "2026-12-29": 278,
   "2026-12-30": 133,
   "2026-12-31": 12,
   "2027-01-01": 10
  },
- "eventos_con_resultado": 3300,
+ "eventos_con_resultado": 3305,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -6876,70 +6876,48 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 269,
-   "pendientes": 19,
+   "pendientes": 17,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 56,
     "sin precio": 5
    },
    "anticipada": {
-    "n": 188,
-    "roi": -33.2,
-    "z": -3.98,
-    "acierto": 25.0,
-    "ganancia_u": -62.36,
-    "clv": -18.64,
-    "n_clv": 178
+    "n": 190,
+    "roi": -33.9,
+    "z": -4.1,
+    "acierto": 24.7,
+    "ganancia_u": -64.36,
+    "clv": -18.41,
+    "n_clv": 180
    },
    "cierre": {
-    "n": 246,
-    "roi": -18.0,
-    "z": -2.06,
-    "acierto": 29.7,
-    "ganancia_u": -44.27
+    "n": 248,
+    "roi": -18.7,
+    "z": -2.16,
+    "acierto": 29.4,
+    "ganancia_u": -46.27
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
     {
-     "ev": "45521813",
-     "nombre": "10:30",
-     "inicio": "2026-12-28T10:30:00Z",
-     "sel": "Rana Rosa",
+     "ev": "45522754",
+     "nombre": "22:15",
+     "inicio": "2026-12-28T22:15:00Z",
+     "sel": "Jubilate",
      "mercado": "win None",
-     "cuota": 2.72,
+     "cuota": 3.2,
      "res": "p",
      "g": -1.0,
      "tiempo": {
-      "viento_kmh": 14.3,
-      "viento_mph": 8.9,
-      "racha_kmh": 9.7,
+      "viento_kmh": 5.9,
+      "viento_mph": 3.7,
+      "racha_kmh": 16.6,
       "lluvia_mm": 0.0,
       "nieve_cm": 0.0,
-      "temp_c": 8.1,
-      "humedad": 52,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45521809",
-     "nombre": "11:10",
-     "inicio": "2026-12-28T11:10:00Z",
-     "sel": "Wide Valiente",
-     "mercado": "win None",
-     "cuota": 2.38,
-     "res": "g",
-     "g": 1.352,
-     "tiempo": {
-      "viento_kmh": 13.1,
-      "viento_mph": 8.1,
-      "racha_kmh": 10.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.6,
-      "humedad": 54,
+      "temp_c": 10.2,
+      "humedad": 75,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7216,6 +7194,28 @@
      "sel": "Snazzy Gal",
      "mercado": "win None",
      "cuota": 2.22,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.7,
+      "viento_mph": 2.3,
+      "racha_kmh": 10.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.9,
+      "humedad": 55,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45521587",
+     "nombre": "22:31",
+     "inicio": "2026-12-28T22:31:00Z",
+     "sel": "Kaydences Calamity",
+     "mercado": "win None",
+     "cuota": 2.98,
      "res": "p",
      "g": -1.0,
      "tiempo": {
