@@ -47,3 +47,6 @@ Dudas que hay que despejar, sin tocar la regla (coeficientes, corte y normales q
 - **2022 y 2023**, sin apertura: la misma regla (previsión archivada) contra el CIERRE de ESPN, con Bet365 si está. La prueba es dura, porque la regla es de apertura.
 - **Campos de techo móvil con el techo abierto**, 2011-26, misma regla y apertura (y cierre en 2022-23). Orientación de `orientacion_estadios.json`.
 Cada una se mira una vez. Refuerzan si el ROI es > 0; si las dos salen negativas, la regla baja a papel.
+
+## Anexo A0: sedes del fútbol (escrito antes de mirar resultados por tiempo)
+La ciudad que da ESPN está mal en bastantes estadios (Barcelona y Emelec en «Quito», Sucre en «Cochabamba», Unión de Santa Fe en «Rosario», Aldosivi en «Buenos Aires»…). `sedes.py` sitúa las ciudades con geonamescache, `sedes_fijas.json` corrige a mano las dudosas y `sedes_clave.py` corrige por estadio. Los estadios con techo no llevan tiempo. Las sedes que no salen se descartan.

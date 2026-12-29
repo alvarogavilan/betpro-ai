@@ -1,12 +1,13 @@
 """Estudio A: fútbol de verano y americano, tiempo previsto, altitud y viaje. Uso: python3 fut_analisis.py <dir datos> [--ciego]"""
 import sys,os,json,gzip,glob,numpy as np,pandas as pd,warnings; warnings.filterwarnings('ignore')
 A=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,A); from fut_base import *
-D=sys.argv[1]; d=carga(D); S=json.load(open(A+'/sedes_ok.json')); W={}
-for f in glob.glob(D+'/verano__futt_*.json.gz'): W.update(json.load(gzip.open(f,'rt')))
-d['k']=d.ci.astype(str)+'|'+d.pa.astype(str); xy=d.k.map(lambda k:S.get(k)); 
+D=sys.argv[1]; d=carga(D); S=json.load(open(A+'/sedes_ok.json')); W={}; EL={}
+for f in glob.glob(D+'/verano__futt_*.json.gz'): J_=json.load(gzip.open(f,'rt')); W.update(J_['t']); EL.update(J_['el'])
+[S.__setitem__(k,list(x)) for k,x in zip(d.k,d.xy) if x]; S={k:v[:2]+[EL.get(k,np.nan) if EL.get(k) is not None else np.nan] for k,v in S.items()}; xy=d.k.map(lambda k:S.get(k))
 for i,c in enumerate(('la','lo','el')): d[c]=[x[i] if x else np.nan for x in xy]
 m=lambda v,f:[(lambda q:f([x for x in q if x is not None]) if q and any(x is not None for x in q) else np.nan)((W.get(i) or {}).get(v)) for i in d.id]
 d['T'],d['ST'],d['ro'],d['ll'],d['vi'],d['ra']=m('temperature_2m',np.mean),m('apparent_temperature',np.mean),m('dew_point_2m',np.mean),m('precipitation',lambda q:sum(q[-2:])),m('wind_speed_10m',np.mean),m('wind_gusts_10m',max)
+d.loc[d.techo,['T','ST','ro','ll','vi','ra']]=np.nan   # estadios con techo
 casa=d[~d.neu&d.la.notna()].groupby('h').k.agg(lambda s:s.value_counts().index[0]); v=d.a.map(casa).map(lambda k:S.get(k) if isinstance(k,str) else None)
 la,lo,ea=[np.array([x[i] if x else np.nan for x in v]) for i in range(3)]; r=np.radians; h=np.sin(r(d.la-la)/2)**2+np.cos(r(d.la))*np.cos(r(la))*np.sin(r(d.lo-lo)/2)**2; d['km']=12742*np.arcsin(np.sqrt(h)); d['ea']=ea
 L=pd.concat([d[['t','h','id']].rename(columns={'h':'e'}),d[['t','a','id']].rename(columns={'a':'e'})]).sort_values('t'); L['de']=L.groupby('e').t.diff().dt.total_seconds()/86400; de=L.set_index(['id','e']).de; de=de[~de.index.duplicated()]

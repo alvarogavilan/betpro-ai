@@ -1,4 +1,5 @@
 """Tabla de partidos de fútbol con una casa previa por partido (total y hándicap con las dos cuotas, cierre y apertura). Uso como módulo: carga(dir)."""
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from sedes_clave import *
 import gzip,json,glob,re,numpy as np,pandas as pd
 def dec(a):
     try: a=float(str(a).replace('EVEN','100').replace('+','')); return 1+(a/100 if a>=100 else 100/-a) if abs(a)>=100 else np.nan
@@ -15,7 +16,7 @@ def carga(D):
             p=json.loads(l)
             if p['est'] not in('STATUS_FULL_TIME','STATUS_FINAL_AET','STATUS_FINAL_PEN') : continue
             e=p['eq']; a=(p['sede'] or {}).get('address') or {}
-            r=dict(id=p['id'],l=p['l'],t=p['t'],est=p['est'],h=e['home']['id'],a=e['away']['id'],hn=e['home']['nom'],an=e['away']['nom'],gh=num(e['home']['g']),ga=num(e['away']['g']),neu=bool(p['neu']),ci=a.get('city'),pa=a.get('country'),campo=(p['sede'] or {}).get('fullName'),arb=(p.get('arb') or [None])[0])
+            r=dict(id=p['id'],l=p['l'],t=p['t'],est=p['est'],h=e['home']['id'],a=e['away']['id'],hn=e['home']['nom'],an=e['away']['nom'],gh=num(e['home']['g']),ga=num(e['away']['g']),neu=bool(p['neu']),ci=a.get('city'),pa=a.get('country'),k=clave(p)[0],xy=clave(p)[1],techo=techo(p),campo=(p['sede'] or {}).get('fullName'),arb=(p.get('arb') or [None])[0])
             od=sorted(p['od'],key=lambda o:PREF.index(o['c']) if o['c'] in PREF else 9)
             for o in od:
                 qo,qu,to=dec(o['qo']),dec(o['qu']),num(o['to'])
