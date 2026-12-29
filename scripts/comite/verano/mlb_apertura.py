@@ -46,6 +46,7 @@ for f in(1,2,3):
     if f==1: bb=b
 J['pm']=X(J)@bb; J['uM']=np.where(J.runs>J.ap,J.qo-1,np.where(J.runs<J.ap,-1,0)); J['um']=np.where(J.runs<J.ap,J.qu-1,np.where(J.runs>J.ap,-1,0))
 def inf(u): u=np.asarray(u,float); return f'n {len(u):5d} {100*u.mean():+5.1f}% z {u.mean()/(u.std()/len(u)**.5):+.2f}' if len(u)>9 else f'n {len(u)}'
+if len(sys.argv)>3: J.to_pickle(sys.argv[3])
 q=lambda p:J[J.f==1].pm.quantile(p)
 V=[(f'mov previsto ≥ p{p}',J.pm>=q(p/100),'uM') for p in(90,95)]+[(f'mov previsto ≤ p{100-p}',J.pm<=q(1-p/100),'um') for p in(90,95)]+[('viento fuera ≥10',J.out>=10,'uM'),('viento dentro ≥10',J.out<=-10,'um'),('temp ≥ +8',J.ta>=8,'uM'),('temp ≤ −8',J.ta<=-8,'um')]
 print('base Más',[inf(J[J.f==f].uM) for f in(1,2)],'Menos',[inf(J[J.f==f].um) for f in(1,2)])

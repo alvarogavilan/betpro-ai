@@ -32,3 +32,10 @@ Variantes: K 20 y 60; vida media sin olvido y 730 días; 10 % más bajo → Meno
 ## D. Pretemporada de la NFL: la costumbre del entrenador
 Causa: hay entrenadores que se toman agosto en serio y otros que no. ESPN 2014-26. Memoria del entrenador jefe en pretemporadas ANTERIORES: margen + hándicap y puntos − total, S/(n+K), K 4 y 10. Diferencia entre los dos en el 20 % más alto → ese equipo al hándicap (2); suma en el 20 % bajo / alto → Menos / Más (4). Entrenador en su primer año en el club contra uno que no → a favor (1). Primera semana y última semana → Menos y Más (4).
 Fases: ENTRENO ≤ 2019 · ELEGIR 2021-23 · CIEGO 2024-26.
+
+## Resultado B (29/12/2026) y anexo B2 (escrito antes de bajar la previsión de la víspera y los precios de Kalshi)
+La línea se mueve hacia el tiempo (t 25 en cada fase). De 8 variantes pasa una y su ciego, abierto una vez, da **+15,6 % (n 265, z 2,74)**: «movimiento previsto ≥ percentil 95 (+0,152 carreras) → Más a la apertura»; en la práctica, unos 17 °F (9-10 °C) más de lo normal en ese estadio y mes. Entreno +14,4 % (391), elegir +6,7 % (416).
+Dudas que hay que despejar, sin tocar la regla (coeficientes, corte y normales quedan congelados en `mlb_apertura.py`):
+- **B2a. Previsión de la VÍSPERA** (Open-Meteo previous-runs, valor pronosticado 1 día antes; y 2 días antes, informativo): el ciego 2024-26 repetido con ella. Se mantiene si ROI > 0 y z ≥ 2 con n ≥ 100.
+- **B2b. Precio real de Kalshi 2025-26** (KXMLBTOTAL), partidos con señal según la previsión de la víspera: a 12 horas del inicio (principal), línea con precio medio más cercano a 0,50, compra del Más al ask + comisión 0,07·p·(1−p), horquilla ≤ 6 céntimos. Informativo a 24, 18, 6, 3 y 1 h. Control: el Más en partidos sin señal. Confirma si ROI > 0 y mejora al control en ≥ 5 puntos.
+- **B2c. Misma idea, hacia fuera de la MLB** solo si B2a y B2b aguantan.
