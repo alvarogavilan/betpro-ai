@@ -1,0 +1,9 @@
+todo n  818  58.1%  +10.8% z +3.28 | un punto peor n  818  55.4%   +5.8% z +1.74 | dos n  818  52.8%   +0.7% z +0.22
+fuera de lo usado para elegir n  429  58.5%  +11.5% z +2.54 | un punto peor n  429  55.3%   +5.5% z +1.21 | cuota 3 % peor n  429  58.5%   +8.2% z +1.86
+solo con previsión (2022-26) n  146  60.7%  +15.7% z +2.04 | un punto peor n  146  56.8%   +8.5% z +1.09 | por temporada {2022: 36, 2023: 29, 2024: 27, 2025: 28, 2026: 26} | por mes {8: 1, 9: 30, 10: 44, 11: 66, 12: 5}
+todo sin los 3 mejores estadios n  784  57.0%   +8.8% z +2.61
+todo z por día 2.8
+todo temporadas positivas 17 de 21
+no usado sin los 3 mejores estadios n  413  57.3%   +9.3% z +2.02
+no usado z por día 2.16
+no usado temporadas positivas 10 de 13

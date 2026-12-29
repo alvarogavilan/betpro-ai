@@ -1385,3 +1385,10 @@ Reprogramadas desde cero: pista 887 apuestas +12,5 % y árbitros 3.085 +6,3 %, s
 ## Examen en papel de raqueta y esports (29/12/2026): ninguna aprueba
 Reglas congeladas el 5/12, 3.447 partidos posteriores. Setka masculina −6,0 % (n 61), Setka femenina −4,5 % (n 5), todo el tenis de mesa +0,2 % (n 248), Honor of Kings −33,8 % (n 10), esports −5,3 % (n 50). No pasan a dinero.
 Los precios posteriores al 5/12 salen de la última operación real (la serie de precios del CLOB se retiró), no del punto medio.
+
+## Resumen del 29/12/2026: cuatro estudios, ninguno pasa a dinero
+- **NCAAF a fondo** (ncaaf_filon, 250 variantes): ráfagas ≥ 30 mph → Menos +10,8 % con el tiempo guardado (n 818, z 3,28), pero con la previsión real de la víspera +5,1 % (n 210, z 0,78) y −0,9 % con un punto peor. Papel desde agosto de 2027.
+- **Fútbol con tiempo previsto** (futbol_tiempo/previsto, 1.008 variantes): 0. Lluvia ≥ 5 mm → +3,6 % de córners, sin margen a cuotas normales.
+- **Cruces al descanso** (cruces, 69 variantes): la ampliación del aviso NCAAB y el Menos de la NBA, en papel.
+- **Sófbol y árbitros de béisbol universitario:** ESPN no da los datos.
+**Lección:** toda regla de tiempo se examina con la previsión de la víspera, no con el tiempo guardado.

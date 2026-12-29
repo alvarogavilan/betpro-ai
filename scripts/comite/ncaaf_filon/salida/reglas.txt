@@ -1,0 +1,145 @@
+1 viento≥10 y los dos pasan ≥50 %            Menos     | n   46  45.7%  -12.9% z -0.91 | n   43  53.5%   +2.1% z +0.14
+1 viento≥10 y los dos pasan ≥50 %            Más       | n   46  54.3%   +3.8% z +0.26 | n   43  46.5%  -11.2% z -0.76
+1 viento≥10 y los dos pasan ≤45 %            Menos     | n  125  61.5%  +16.9% z +2.05 | n  164  53.1%   +1.3% z +0.18
+1 viento≥10 y los dos pasan ≤45 %            Más       | n  125  38.5%  -25.8% z -3.13 | n  164  46.9%  -10.3% z -1.39
+1 viento≥10 y suma de pase ≥55 %             Menos     | n   23  69.6%  +32.8% z +1.75 | n   13  61.5%  +17.5% z +0.65
+1 viento≥10 y suma de pase ≥55 %             Más       | n   23  30.4%  -41.9% z -2.24 | n   13  38.5%  -26.6% z -0.99
+1 viento≥15 y los dos pasan ≥50 %            Menos     | n   16  37.5%  -28.4% z -1.19 | n    7  71.4%  +36.4% z +1.03
+1 viento≥15 y los dos pasan ≥50 %            Más       | n   16  62.5%  +19.3% z +0.81 | n    7  28.6%  -45.5% z -1.29
+1 viento≥15 y los dos pasan ≤45 %            Menos     | n   33  68.8%  +30.3% z +1.96 | n   42  64.3%  +22.7% z +1.59
+1 viento≥15 y los dos pasan ≤45 %            Más       | n   33  31.2%  -39.1% z -2.53 | n   42  35.7%  -31.8% z -2.23
+1 viento≥15 y suma de pase ≥55 %             Menos     | n    6  50.0%   -4.6% z -0.11 | n    3 100.0%  +90.9% z +11578935940651858.00
+1 viento≥15 y suma de pase ≥55 %             Más       | n    6  50.0%   -4.5% z -0.11 | n    3   nan%   +nan% z +0.00
+2 ráfagas≥25                                 Menos     | n  418  55.6%   +6.0% z +1.31 | n  443  54.2%   +3.4% z +0.76
+2 ráfagas≥25                                 Más       | n  418  44.4%  -15.0% z -3.25 | n  443  45.8%  -12.5% z -2.77
+2 ráfagas≥30                                 Menos     | n  172  56.2%   +7.2% z +1.00 | n  193  57.5%   +9.8% z +1.44 | PASA
+      CIEGO n   53  55.8%   +6.3% z +0.49 2022:+9(21) 2023:-36(9) 2024:+5(10) 2025:+32(13)
+2 ráfagas≥30                                 Más       | n  172  43.8%  -16.1% z -2.25 | n  193  42.5%  -18.9% z -2.77
+2 ráfagas≥35                                 Menos     | n   55  47.3%   -9.8% z -0.75 | n   86  61.6%  +17.6% z +1.75
+2 ráfagas≥35                                 Más       | n   55  52.7%   +0.7% z +0.05 | n   86  38.4%  -26.7% z -2.66
+2 ráfaga ≥15 sobre el viento                 Menos     | n  327  54.3%   +3.7% z +0.70 | n  290  55.6%   +6.0% z +1.08
+2 ráfaga ≥15 sobre el viento                 Más       | n  327  45.7%  -12.7% z -2.42 | n  290  44.4%  -15.1% z -2.71
+3 rocío≥21 y temp≥27                         Menos     | n   91  52.7%   +0.7% z +0.07 | n  134  56.2%   +7.0% z +0.86
+3 rocío≥21 y temp≥27                         Más       | n   91  47.3%   -9.8% z -0.97 | n  134  43.8%  -15.8% z -1.95
+3 rocío≥21 y temp≥30                         Menos     | n   19  63.2%  +20.6% z +0.95 | n   27  52.0%   -0.7% z -0.04
+3 rocío≥21 y temp≥30                         Más       | n   19  36.8%  -29.7% z -1.37 | n   27  48.0%   -7.7% z -0.43
+3 rocío≥23 y temp≥27                         Menos     | n   30  56.7%   +8.2% z +0.47 | n   45  60.0%  +14.5% z +1.03
+3 rocío≥23 y temp≥27                         Más       | n   30  43.3%  -17.3% z -0.98 | n   45  40.0%  -23.6% z -1.68
+3 rocío≥23 y temp≥30                         Menos     | n    8  62.5%  +19.3% z +0.55 | n    4  50.0%   -4.5% z -0.08
+3 rocío≥23 y temp≥30                         Más       | n    8  37.5%  -28.4% z -0.81 | n    4  50.0%   -4.5% z -0.08
+3 rocío≥21, temp≥27 y ritmo alto             Menos     | n   18  61.1%  +16.7% z +0.74 | n   36  58.8%  +11.6% z +0.75
+3 rocío≥21, temp≥27 y ritmo alto             Más       | n   18  38.9%  -25.8% z -1.14 | n   36  41.2%  -20.2% z -1.31
+4 bowl sin eliminatoria                      Menos     | n  226  47.3%   -9.5% z -1.51 | n  136  51.1%   -2.4% z -0.29
+4 bowl sin eliminatoria                      Más       | n  226  52.7%   +0.6% z +0.10 | n  136  48.9%   -6.6% z -0.81
+4 bowl y favorito ≥7                         Menos     | n   82  39.5%  -24.3% z -2.36 | n   47  48.9%   -6.6% z -0.47
+4 bowl y favorito ≥7                         Más       | n   82  60.5%  +15.3% z +1.48 | n   47  51.1%   -2.5% z -0.18
+4 bowl sin eliminatoria                      Favorito  | n  222  51.6%   -1.5% z -0.23 | n  136  44.8%  -14.3% z -1.76
+4 bowl sin eliminatoria                      No favorito | n  222  48.4%   -7.5% z -1.18 | n  136  55.2%   +5.3% z +0.66
+4 bowl y favorito ≥7                         Favorito  | n   82  52.4%   +0.1% z +0.01 | n   47  37.0%  -28.8% z -2.14
+4 bowl y favorito ≥7                         No favorito | n   82  47.6%   -9.2% z -0.87 | n   47  63.0%  +19.9% z +1.48
+5 altitud ≥1300 y visitante <500             Menos     | n  136  52.3%   -0.2% z -0.03 | n   67  50.7%   -3.1% z -0.27
+5 altitud ≥1300 y visitante <500             Más       | n  136  47.7%   -8.6% z -1.07 | n   67  49.3%   -6.0% z -0.51
+5 altitud ≥1300 y visitante <500             Local     | n  136  45.9%  -12.2% z -1.50 | n   67  51.5%   -1.6% z -0.14
+5 altitud ≥1300 y visitante <500             Visitante | n  136  54.1%   +3.2% z +0.39 | n   67  48.5%   -7.3% z -0.63
+5 altitud ≥1900 y visitante <500             Menos     | n   12  54.5%   +3.8% z +0.14 | n    8  50.0%   -4.5% z -0.13
+5 altitud ≥1900 y visitante <500             Más       | n   12  45.5%  -12.1% z -0.44 | n    8  50.0%   -4.5% z -0.13
+5 altitud ≥1900 y visitante <500             Local     | n   12  27.3%  -43.9% z -1.77 | n    8  62.5%  +19.3% z +0.55
+5 altitud ≥1900 y visitante <500             Visitante | n   12  72.7%  +35.6% z +1.44 | n    8  37.5%  -28.4% z -0.81
+5 local de altura fuera <500                 Menos     | n  179  53.1%   +1.4% z +0.19 | n   81  55.6%   +6.1% z +0.57
+5 local de altura fuera <500                 Más       | n  179  46.9%  -10.4% z -1.46 | n   81  44.4%  -15.2% z -1.43
+5 local de altura fuera <500                 Local     | n  179  55.6%   +6.1% z +0.87 | n   81  53.1%   +1.3% z +0.13
+5 local de altura fuera <500                 Visitante | n  179  44.4%  -15.2% z -2.14 | n   81  46.9%  -10.4% z -0.98
+6 visitante de artificial en natural         Menos     | n 1141  51.9%   -0.8% z -0.29 | n  530  53.2%   +1.5% z +0.36
+6 visitante de artificial en natural         Más       | n 1141  48.1%   -8.2% z -2.91 | n  530  46.8%  -10.4% z -2.54
+6 visitante de artificial en natural         Local     | n 1141  50.7%   -3.2% z -1.13 | n  530  49.8%   -4.8% z -1.18
+6 visitante de artificial en natural         Visitante | n 1141  49.3%   -5.8% z -2.08 | n  530  50.2%   -4.1% z -1.00
+6 visitante de natural en artificial         Menos     | n  954  52.6%   +0.4% z +0.13 | n  414  52.8%   +0.8% z +0.17
+6 visitante de natural en artificial         Más       | n  954  47.4%   -9.4% z -3.06 | n  414  47.2%   -9.8% z -2.10
+6 visitante de natural en artificial         Local     | n  954  47.4%   -9.4% z -3.06 | n  416  47.4%   -9.2% z -2.00
+6 visitante de natural en artificial         Visitante | n  954  52.6%   +0.4% z +0.14 | n  416  52.6%   +0.4% z +0.08
+7 los dos corren ≥60 %                       Menos     | n  309  49.7%   -5.1% z -0.94 | n  196  48.5%   -7.5% z -1.09
+7 los dos corren ≥60 %                       Más       | n  309  50.3%   -3.9% z -0.72 | n  196  51.5%   -1.6% z -0.24
+7 los dos corren ≥60 %                       Favorito  | n  308  49.3%   -5.7% z -1.05 | n  196  49.2%   -5.9% z -0.88
+7 los dos corren ≥60 %                       No favorito | n  308  50.7%   -3.2% z -0.59 | n  196  50.8%   -3.0% z -0.45
+7 los dos corren ≥55 %                       Menos     | n 1152  52.2%   -0.3% z -0.12 | n  631  50.4%   -3.7% z -0.99
+7 los dos corren ≥55 %                       Más       | n 1152  47.8%   -8.6% z -3.09 | n  631  49.6%   -5.2% z -1.39
+7 los dos pasan ≥55 %                        Menos     | n   70  56.5%   +7.8% z +0.69 | n   21  57.1%   +9.1% z +0.43
+7 los dos pasan ≥55 %                        Más       | n   70  43.5%  -16.8% z -1.48 | n   21  42.9%  -18.2% z -0.86
+9 FCS en casa de FBS                         Menos     | n 1145  47.9%   -8.4% z -3.00 | n  107  51.4%   -1.9% z -0.20
+9 FCS en casa de FBS                         Más       | n 1145  52.1%   -0.6% z -0.21 | n  107  48.6%   -7.2% z -0.78
+9 FCS en casa de FBS                         Local     | n 1362  47.8%   -8.5% z -3.33 | n  107  54.2%   +3.5% z +0.38
+9 FCS en casa de FBS                         Visitante | n 1362  52.2%   -0.4% z -0.16 | n  107  45.8%  -12.6% z -1.36
+9 FCS en casa de FBS y hándicap ≥28          Menos     | n  644  44.8%  -14.3% z -3.84 | n   67  49.3%   -6.0% z -0.51
+9 FCS en casa de FBS y hándicap ≥28          Más       | n  644  55.2%   +5.3% z +1.42 | n   67  50.7%   -3.1% z -0.27
+9 FCS en casa de FBS y hándicap ≥28          Local     | n  764  46.3%  -11.5% z -3.36 | n   67  55.2%   +5.4% z +0.46
+9 FCS en casa de FBS y hándicap ≥28          Visitante | n  764  53.7%   +2.5% z +0.74 | n   67  44.8%  -14.5% z -1.24
+9 FCS contra FCS                             Menos     | n 1861  50.5%   -3.6% z -1.63 | n  652  52.3%   -0.2% z -0.04
+9 FCS contra FCS                             Más       | n 1861  49.5%   -5.4% z -2.47 | n  652  47.7%   -8.9% z -2.39
+9 FCS contra FCS                             Local     | n 1861  50.0%   -4.5% z -2.04 | n  652  50.2%   -4.2% z -1.13
+9 FCS contra FCS                             Visitante | n 1861  50.0%   -4.5% z -2.04 | n  652  49.8%   -4.8% z -1.28
+9 FCS contra FCS, total ≥55                  Menos     | n  685  52.1%   -0.6% z -0.17 | n  179  50.8%   -3.0% z -0.41
+9 FCS contra FCS, total ≥55                  Más       | n  685  47.9%   -8.4% z -2.32 | n  179  49.2%   -6.1% z -0.86
+9 FCS contra FCS, total ≤45                  Menos     | n  346  47.7%   -8.9% z -1.75 | n   59  35.6%  -32.1% z -2.67
+9 FCS contra FCS, total ≤45                  Más       | n  346  52.3%   -0.1% z -0.02 | n   59  64.4%  +23.0% z +1.91
+9 FCS, favorito ≥14                          Favorito  | n  669  51.4%   -1.9% z -0.53 | n  217  52.6%   +0.4% z +0.06
+9 FCS, favorito ≥14                          No favorito | n  669  48.6%   -7.1% z -1.93 | n  217  47.4%   -9.3% z -1.45
+9 FCS, favorito ≥14                          Menos     | n  669  48.7%   -6.9% z -1.89 | n  216  44.4%  -15.2% z -2.34
+9 FCS, favorito ≥14                          Más       | n  669  51.3%   -2.1% z -0.56 | n  216  55.6%   +6.1% z +0.94
+10 casas separadas ≥2 (línea peor)           Menos     | n 1128  46.8%  -10.5% z -3.72 | n 1450  49.0%   -6.4% z -2.57
+10 casas separadas ≥2 (línea peor)           Más       | n 1128  46.3%  -11.4% z -4.06 | n 1450  42.8%  -18.1% z -7.32
+10 casas separadas ≥3 (línea peor)           Menos     | n  262  42.4%  -18.7% z -3.23 | n  684  44.7%  -14.5% z -4.03
+10 casas separadas ≥3 (línea peor)           Más       | n  262  44.6%  -14.7% z -2.52 | n  684  43.6%  -16.5% z -4.59
+11 ritmo bajo (129)                          Menos     | n  419  50.4%   -3.8% z -0.82 | n   43  48.8%   -6.8% z -0.46
+11 ritmo bajo (129)                          Más       | n  419  49.6%   -5.1% z -1.11 | n   43  51.2%   -2.3% z -0.16
+11 ritmo alto (149)                          Menos     | n  543  48.9%   -6.6% z -1.62 | n  211  55.5%   +5.9% z +0.91
+11 ritmo alto (149)                          Más       | n  543  51.1%   -2.4% z -0.58 | n  211  44.5%  -14.9% z -2.29
+12 puntos por yarda bajo (0.0639)            Menos     | n  502  52.2%   -0.3% z -0.07 | n  184  51.1%   -2.4% z -0.35
+12 puntos por yarda bajo (0.0639)            Más       | n  502  47.8%   -8.7% z -2.05 | n  184  48.9%   -6.6% z -0.94
+12 puntos por yarda alto (0.0764)            Menos     | n  438  51.3%   -2.1% z -0.46 | n  245  53.7%   +2.5% z +0.41
+12 puntos por yarda alto (0.0764)            Más       | n  438  48.7%   -6.9% z -1.52 | n  245  46.3%  -11.5% z -1.90
+13 local con más suerte en pérdidas ≥1,5     Local     | n  507  46.0%  -12.0% z -2.86 | n  195  50.3%   -4.0% z -0.58
+13 local con más suerte en pérdidas ≥1,5     Visitante | n  507  54.0%   +3.0% z +0.72 | n  195  49.7%   -4.9% z -0.73
+13 visitante con más suerte ≥1,5             Local     | n  495  46.4%  -11.2% z -2.64 | n  180  52.8%   +0.8% z +0.11
+13 visitante con más suerte ≥1,5             Visitante | n  495  53.6%   +2.3% z +0.53 | n  180  47.2%   -9.8% z -1.38
+15 visitante del oeste ≥2 husos, saque ≤13 h Menos     | n   55  50.9%   -2.6% z -0.21 | n   20  45.0%  -14.1% z -0.65
+15 visitante del oeste ≥2 husos, saque ≤13 h Más       | n   55  49.1%   -6.1% z -0.48 | n   20  55.0%   +5.0% z +0.23
+15 visitante del oeste ≥2 husos, saque ≤13 h Local     | n   55  48.1%   -7.9% z -0.62 | n   20  50.0%   -4.5% z -0.21
+15 visitante del oeste ≥2 husos, saque ≤13 h Visitante | n   55  51.9%   -1.0% z -0.08 | n   20  50.0%   -4.6% z -0.21
+15 visitante del este ≥2 husos, saque ≥18 h  Menos     | n  120  54.2%   +3.5% z +0.40 | n   56  44.6%  -14.8% z -1.15
+15 visitante del este ≥2 husos, saque ≥18 h  Más       | n  120  45.8%  -12.4% z -1.44 | n   56  55.4%   +5.7% z +0.44
+15 visitante del este ≥2 husos, saque ≥18 h  Local     | n  120  55.5%   +5.8% z +0.67 | n   56  49.1%   -6.2% z -0.48
+15 visitante del este ≥2 husos, saque ≥18 h  Visitante | n  120  44.5%  -14.9% z -1.71 | n   56  50.9%   -2.8% z -0.22
+15 visitante del oeste ≥3 husos, saque ≤13 h Menos     | n   11  63.6%  +21.5% z +0.74 | n    5  20.0%  -61.8% z -1.62
+15 visitante del oeste ≥3 husos, saque ≤13 h Más       | n   11  36.4%  -30.6% z -1.05 | n    5  80.0%  +52.7% z +1.38
+15 visitante del oeste ≥3 husos, saque ≤13 h Local     | n   11  72.7%  +38.8% z +1.44 | n    5  60.0%  +14.5% z +0.31
+15 visitante del oeste ≥3 husos, saque ≤13 h Visitante | n   11  27.3%  -47.9% z -1.78 | n    5  40.0%  -23.6% z -0.51
+15 visitante del este ≥3 husos, saque ≥18 h  Menos     | n   19  47.4%   -9.6% z -0.43 | n    7  57.1%   +9.1% z +0.24
+15 visitante del este ≥3 husos, saque ≥18 h  Más       | n   19  52.6%   +0.5% z +0.02 | n    7  42.9%  -18.2% z -0.47
+15 visitante del este ≥3 husos, saque ≥18 h  Local     | n   19  47.4%   -9.6% z -0.43 | n    7  57.1%   +9.1% z +0.24
+15 visitante del este ≥3 husos, saque ≥18 h  Visitante | n   19  52.6%   +0.5% z +0.02 | n    7  42.9%  -18.2% z -0.47
+16 los dos con ≤6 días                       Menos     | n  258  50.4%   -3.7% z -0.63 | n  164  54.7%   +4.3% z +0.58
+16 los dos con ≤6 días                       Más       | n  258  49.6%   -5.2% z -0.88 | n  164  45.3%  -13.2% z -1.79
+16 los dos con ≥12 días                      Menos     | n  156  53.2%   +1.6% z +0.21 | n   97  46.3%  -11.3% z -1.18
+16 los dos con ≥12 días                      Más       | n  156  46.8%  -10.6% z -1.40 | n   97  53.7%   +2.4% z +0.25
+17 frío ≤5 y visitante de lat <33            Menos     | n   25  68.0%  +29.8% z +1.64 | n   21  57.1%   +9.1% z +0.43
+17 frío ≤5 y visitante de lat <33            Más       | n   25  32.0%  -38.9% z -2.14 | n   21  42.9%  -18.2% z -0.86
+17 frío ≤5 y visitante de lat <33            Local     | n   25  52.0%   -0.7% z -0.04 | n   21  61.9%  +18.2% z +0.88
+17 frío ≤5 y visitante de lat <33            Visitante | n   25  48.0%   -8.4% z -0.43 | n   21  38.1%  -27.3% z -1.32
+17 frío ≤10 y visitante de lat <33           Menos     | n   66  53.0%   +1.2% z +0.10 | n   78  53.9%   +2.9% z +0.27
+17 frío ≤10 y visitante de lat <33           Más       | n   66  47.0%  -10.3% z -0.87 | n   78  46.1%  -11.8% z -1.10
+17 frío ≤10 y visitante de lat <33           Local     | n   66  56.9%   +8.5% z +0.73 | n   78  65.3%  +23.8% z +2.34
+17 frío ≤10 y visitante de lat <33           Visitante | n   66  43.1%  -17.5% z -1.50 | n   78  34.7%  -32.5% z -3.19
+18 uno viene de prórroga                     Menos     | n  465  51.4%   -1.8% z -0.41 | n  226  51.1%   -2.4% z -0.38
+18 uno viene de prórroga                     Más       | n  465  48.6%   -7.1% z -1.63 | n  226  48.9%   -6.6% z -1.04
+18 uno viene de prórroga                     Favorito  | n  463  50.0%   -4.5% z -1.02 | n  225  52.3%   -0.2% z -0.03
+18 uno viene de prórroga                     No favorito | n  463  50.0%   -4.5% z -1.02 | n  225  47.7%   -8.7% z -1.38
+variantes 134 pasan 1 [('2 ráfagas≥30', 'Menos')]
+descriptivo 7: academias 2023+ Menos n  126  43.9%  -15.8% z -1.89 | 2015-22 n  237  48.9%   -6.5% z -1.05
+descriptivo 8: semanas 1-4 de 2019 puntos-línea 0.16 n  183  50.3%   -3.9% z -0.56
+descriptivo 8: semanas 1-4 de 2020 puntos-línea 1.09 n   61  48.3%   -7.6% z -0.62
+descriptivo 8: semanas 1-4 de 2021 puntos-línea -2.45 n  205  56.4%   +7.6% z +1.16
+descriptivo 8: semanas 1-4 de 2022 puntos-línea 0.32 n  210  51.5%   -1.7% z -0.27
+descriptivo 8: semanas 1-4 de 2023 puntos-línea -0.03 n  216  52.6%   +0.4% z +0.06
+descriptivo 8: semanas 1-4 de 2024 puntos-línea 0.6 n  194  52.1%   -0.6% z -0.08
+descriptivo 8: semanas 1-4 de 2025 puntos-línea 0.65 n  195  48.4%   -7.4% z -1.09
+descriptivo 8: semanas 1-4 de 2026 puntos-línea 0.34 n  215  49.3%   -5.9% z -0.90

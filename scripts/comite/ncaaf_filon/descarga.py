@@ -7,11 +7,11 @@ BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football'
 CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football'
 
 
-def get(u, n=4):
+def get(u, n=4, seg=60):
     err = None
     for i in range(n):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-comite/1.0'}), timeout=60) as r: return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-comite/1.0'}), timeout=seg) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code in (400, 404): return None
             if e.code in (403, 429): print('LÍMITE', e.code, u[:110], flush=True); sys.exit(3)   # no se insiste
@@ -76,7 +76,66 @@ def sondeo():
             o = get(f'{CORE}/events/{e["id"]}/competitions/{e["id"]}/officials'); print('     core/officials', str((o or {}).get('items'))[:260], flush=True)
 
 
+EST = dict(AL='Alabama',AK='Alaska',AZ='Arizona',AR='Arkansas',CA='California',CO='Colorado',CT='Connecticut',DE='Delaware',FL='Florida',GA='Georgia',HI='Hawaii',ID='Idaho',IL='Illinois',IN='Indiana',IA='Iowa',KS='Kansas',KY='Kentucky',LA='Louisiana',ME='Maine',MD='Maryland',MA='Massachusetts',MI='Michigan',MN='Minnesota',MS='Mississippi',MO='Missouri',MT='Montana',NE='Nebraska',NV='Nevada',NH='New Hampshire',NJ='New Jersey',NM='New Mexico',NY='New York',NC='North Carolina',ND='North Dakota',OH='Ohio',OK='Oklahoma',OR='Oregon',PA='Pennsylvania',RI='Rhode Island',SC='South Carolina',SD='South Dakota',TN='Tennessee',TX='Texas',UT='Utah',VT='Vermont',VA='Virginia',WA='Washington',WV='West Virginia',WI='Wisconsin',WY='Wyoming',DC='District of Columbia')
+
+
+def lee(f): return [json.loads(l) for l in gzip.open(f, 'rt')]
+
+
+def sedes(fs, out):
+    """coordenadas, altitud, huso y si es cubierto, de cada estadio (sin adivinar: estado o país tienen que coincidir)"""
+    V = {}
+    for f in sorted(fs):
+        for g in lee(f):
+            if g['sede'].get('id') and (g.get('core') or g['sede'].get('estado') in EST): V[g['sede']['id']] = g['sede']
+    print('sedes por mirar', len(V), flush=True); t0 = time.time()
+    def una(i):
+        v = V[i]; c = get(f'{CORE}/venues/{i}', 2, 15); v['cubierto'] = (c or {}).get('indoor'); v['aforo'] = (c or {}).get('capacity')
+    with ThreadPoolExecutor(8) as ex: list(ex.map(una, V))
+    print('ESPN', round(time.time() - t0), 's', flush=True); C = {}
+    for i, v in V.items():
+        if not v.get('ciudad'): continue
+        q = v['ciudad'].replace('St. ', 'Saint ')
+        if q not in C: C[q] = (get('https://geocoding-api.open-meteo.com/v1/search?count=20&name=' + urllib.parse.quote(q), 2, 15) or {}).get('results') or []; time.sleep(.1)
+        r = C[q]
+        if v.get('estado') in EST: r = [x for x in r if x.get('country_code') == 'US' and x.get('admin1') == EST[v['estado']]]
+        if r: v.update(lat=r[0]['latitude'], lon=r[0]['longitude'], alt=r[0].get('elevation'), tz=r[0].get('timezone'), geo=f"{r[0]['name']}, {r[0].get('admin1')}, {r[0].get('country_code')}")
+    print('mapas', round(time.time() - t0), 's', flush=True)
+    print('sedes', len(V), 'con coordenadas', sum('lat' in v for v in V.values()), 'cubiertas', sum(v['cubierto'] is True for v in V.values()), flush=True)
+    json.dump(V, open(out, 'w'), ensure_ascii=False)
+
+
+def tiempo(y, fe, fs, fl, out, fcs=False):
+    """Tiempo de la hora del saque, Open-Meteo: archivo hasta 2021 y previsión guardada desde 2022"""
+    import csv
+    V = json.load(open(fs)); L = set()
+    for r in csv.DictReader(gzip.open(fl, 'rt')):
+        if r['market_type'] == 'total':
+            try: L.add(str(int(float(r['game_id']))))
+            except ValueError: pass
+    FB = set()
+    for r in csv.DictReader(gzip.open(fl, 'rt')):
+        if r['season'][:4] == '2021' and r['home_team_id']: FB.add(str(int(float(r['home_team_id']))))   # hasta 2021 solo hay líneas de FBS
+    P = [g for g in lee(fe) if (g['id'] in L or (y >= 2026 and g.get('core') and (g['eq'].get('home') or {}).get('id') in FB) or (fcs and g.get('core') and (g['eq'].get('home') or {}).get('id') not in FB)) and V.get(g['sede'].get('id'), {}).get('lat') is not None and V[g['sede']['id']].get('cubierto') is not True]
+    if fcs: P = [g for g in P if (g['eq'].get('home') or {}).get('id') not in FB]
+    G = {}; W = {}
+    for g in P: v = V[g['sede']['id']]; G.setdefault((round(v['lat'], 2), round(v['lon'], 2)), []).append(g)
+    print(y, 'partidos', len(P), 'puntos', len(G), flush=True)
+    # 26/12: la NASA se quedaba colgada; todo sale del archivo de Open-Meteo (reanálisis), una petición por partido
+    def uno(g):
+        v = V[g['sede']['id']]; d1 = g['fecha'][:10]; h = 'archive-api.open-meteo.com/v1/archive' if y <= 2021 else 'historical-forecast-api.open-meteo.com/v1/forecast'
+        d = (get(f"https://{h}?latitude={v['lat']}&longitude={v['lon']}&start_date={d1}&end_date={d1}&hourly=wind_speed_10m,wind_gusts_10m,temperature_2m,dew_point_2m,precipitation&wind_speed_unit=mph&timezone=UTC", 2, 20) or {}).get('hourly')
+        if d: i = int(g['fecha'][11:13]); W[g['id']] = {'om': {k: d[k][i] for k in d if k != 'time'}}
+        time.sleep(.5)
+        if len(W) % 100 == 0: print(len(W), dt.datetime.now().strftime('%H:%M:%S'), flush=True)
+    with ThreadPoolExecutor(2) as ex: list(ex.map(uno, P))
+    print(y, 'con tiempo', len(W), 'con ráfaga', sum('om' in w for w in W.values()), flush=True)
+    json.dump(W, gzip.open(out, 'wt'))
+
+
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'sondeo': sondeo()
     elif m == 'espn': espn(int(sys.argv[2]), sys.argv[3])
+    elif m == 'sedes': sedes(sys.argv[3:], sys.argv[2])
+    elif m == 'tiempo': tiempo(int(sys.argv[2]), *sys.argv[3:7], fcs='tiempofcs' in sys.argv[6])

@@ -1,0 +1,24 @@
+ESTA SALIDA TIENE UNA FUGA: el modelo «p» usaba la cuota de CIERRE para calcular lo justo y apostaba a la cuota PREVIA. Corregido en salida_mercado.txt. El ciego no se había abierto.
+modelo c L coef {'cte': np.float64(0.002), 'v': np.float64(-0.002), 'v2': np.float64(-0.0), 'racha': np.float64(-0.026), 'lluvia': np.float64(0.025), '48h': np.float64(0.002), '≤0': np.float64(-0.029), 'calor': np.float64(0.062), 'nieve': np.float64(0.017)}
+modelo p L coef {'cte': np.float64(0.003), 'v': np.float64(-0.004), 'v2': np.float64(0.001), 'racha': np.float64(-0.024), 'lluvia': np.float64(0.019), '48h': np.float64(0.002), '≤0': np.float64(-0.033), 'calor': np.float64(0.05), 'nieve': np.float64(0.011)}
+variantes 1008 evaluables 852 pasan 1 (azar sin margen ~21; con margen de la casa, menos)
+                variante  nE  roiE    zE   nL  roiL    zL  pasa
+modelo EV>0% · menos · p  91 0.216 1.768 5696 0.043 3.368  True
+
+Mejores por suma de z (no pasan)
+                                  variante   nE   roiE     zE   nL   roiL     zL  pasa     s
+     racha≥80 · poco vigiladas · nofav · p  131  0.335  2.088   68  0.065  0.343 False 2.431
+         ≥27°C · países extra · empate · c 1886  0.078  1.860  943  0.020  0.358 False 2.218
+             racha≥80 · Europa · nofav · p  162  0.296  2.104   85  0.014  0.102 False 2.206
+                    modelo EV>0% · mas · p   72 -0.200 -1.878 4289  0.060  3.896 False 2.017
+  mar+viento≥35 · poco vigiladas · fav · c  740  0.032  0.861  471  0.060  1.146 False 2.007
+                  modelo EV>0% · menos · c   99  0.213  1.691 1140  0.008  0.275 False 1.966
+         ≥30°C · países extra · empate · c  633  0.059  0.821  314  0.076  0.842 False 1.663
+      lluvia≥10 · poco vigiladas · mas · p  269  0.059  1.025  132  0.040  0.539 False 1.563
+        lluvia≥5 · ING/ESC bajas · fav · c  403  0.045  0.956  202  0.020  0.430 False 1.386
+       pesado≥30 · ING/ESC bajas · mas · c  130  0.036  0.547  124  0.050  0.559 False 1.106
+       pesado≥30 · ING/ESC bajas · mas · p  130  0.036  0.547  124  0.044  0.474 False 1.020
+mar+viento≥35 · ING/ESC bajas · ah_loc · p  470  0.016  0.388  296  0.034  0.598 False 0.986
+            ≤−5°C · países extra · fav · c  226  0.082  1.167   96 -0.021 -0.234 False 0.933
+  nieve/hielo · poco vigiladas · nofav · p  207  0.077  0.686   91  0.041  0.240 False 0.925
+         temporal · países extra · fav · c  406  0.060  1.209  179 -0.020 -0.287 False 0.922

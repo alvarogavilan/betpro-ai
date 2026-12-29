@@ -1,0 +1,24 @@
+E0 football-data 5490 ESPN 4574 | hora igual (±15 min) donde hay las dos: 1.0
+E1 football-data 8004 ESPN 5780 | hora igual (±15 min) donde hay las dos: 0.999
+E2 football-data 7820 ESPN 5865 | hora igual (±15 min) donde hay las dos: 0.999
+E3 football-data 7866 ESPN 6131 | hora igual (±15 min) donde hay las dos: 0.999
+EC football-data 7793 ESPN 5547 | hora igual (±15 min) donde hay las dos: 1.0
+SC0 football-data 3260 ESPN 2474 | hora igual (±15 min) donde hay las dos: 1.0
+SC1 football-data 2531 ESPN 2200 | hora igual (±15 min) donde hay las dos: 1.0
+SC2 football-data 2509 ESPN 2011 | hora igual (±15 min) donde hay las dos: 0.998
+SC3 football-data 2501 ESPN 1987 | hora igual (±15 min) donde hay las dos: 0.999
+D1 football-data 4410 ESPN 4099 | hora igual (±15 min) donde hay las dos: 1.0
+D2 football-data 4428 ESPN 3896 | hora igual (±15 min) donde hay las dos: 0.999
+I1 football-data 5480 ESPN 4801 | hora igual (±15 min) donde hay las dos: 0.997
+I2 football-data 5964 ESPN 4942 | hora igual (±15 min) donde hay las dos: 0.995
+SP1 football-data 5492 ESPN 4769 | hora igual (±15 min) donde hay las dos: 1.0
+SP2 football-data 6677 ESPN 6032 | hora igual (±15 min) donde hay las dos: 0.999
+F1 football-data 5123 ESPN 4658 | hora igual (±15 min) donde hay las dos: 0.999
+F2 football-data 5205 ESPN 4645 | hora igual (±15 min) donde hay las dos: 0.998
+N1 football-data 4361 ESPN 4074 | hora igual (±15 min) donde hay las dos: 0.999
+B1 football-data 3909 ESPN 3342 | hora igual (±15 min) donde hay las dos: 0.999
+P1 football-data 4290 ESPN 3994 | hora igual (±15 min) donde hay las dos: 0.999
+T1 football-data 4762 ESPN 4154 | hora igual (±15 min) donde hay las dos: 0.991
+G1 football-data 3584 ESPN 2919 | hora igual (±15 min) donde hay las dos: 0.995
+sin sede: {}
+175142 partidos | hora {('europa', 'espn'): 46675, ('europa', 'fd'): 56911, ('europa', 'supuesta'): 7873, ('nueva', 'fd'): 63638, ('nueva', 'supuesta'): 45} | excluidos 745 techo 3421
