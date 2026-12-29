@@ -14,3 +14,8 @@
 
 ## Congelado antes del ciego
 Pasan 5 de 68: densidad ≥ p90, frío con línea ≥ 13, martes-miércoles, ≤ 5 marzo (sin ciego posible) y noche (≥ 18 h local), todas a Menos. Se abre 2026 una sola vez.
+
+## Resultado del ciego (29/12/2026): no aprueba ninguna
+Noche +1,1 % (n 469, z 0,26); martes-miércoles +2,3 % (n 258, z 0,40); densidad +0,2 % (n 13); frío con línea ≥ 13, n 2; ≤ 5 marzo, sin ciego.
+**La regla vigente (≤ 10 °C → Menos) se queda sin confirmación en 2026**: con el sitio bueno solo hay 10 partidos (4 aciertos, −25 %). El +18,1 % (n 85) y el +18,7 % (n 90, día antes) de 2026 usaban temperaturas de otras ciudades. En 2024-25, con el sitio bueno, sigue en +18,0 % (n 307, z 3,50).
+**Prueba pendiente, congelada**: `tiempo26.py` baja la previsión de 2026 en la sede buena; se aplica ≤ 10 °C → Menos (día antes y hora del partido) sin tocar nada. Mantiene la regla solo con ROI > 0; con ROI ≤ 0, a papel. Sin resultados mirados para esos partidos fríos.

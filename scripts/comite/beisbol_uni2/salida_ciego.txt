@@ -1,0 +1,10 @@
+variantes 68 | base Menos {1: np.float64(5.4), 2: np.float64(5.0), 3: np.float64(0.6)}
+densidad ≥p90 → Menos               | n  213 64.0% ROI +19.2% z +3.13 | n  193 64.2% ROI +20.0% z +3.08 | CIEGO n   13 53.8% ROI +0.2% z +0.01
+frío línea ≥13 → Menos              | n   92 64.1% ROI +20.1% z +2.13 | n   75 66.7% ROI +24.0% z +2.35 | CIEGO n 2
+martes-miércoles → Menos            | n  485 57.1% ROI +5.8% z +1.41 | n  443 57.1% ROI +6.3% z +1.44 | CIEGO n  258 54.5% ROI +2.3% z +0.40
+≤ 5 marzo → Menos                   | n  402 58.2% ROI +8.7% z +1.91 | n  330 59.7% ROI +11.2% z +2.22 | CIEGO n 0
+noche → Menos                       | n  779 61.1% ROI +13.1% z +4.06 | n  631 59.4% ROI +10.4% z +2.87 | CIEGO n  469 53.9% ROI +1.1% z +0.26
+pasan 5
+
+Regla vigente ≤ 10 °C, 2026 solo con el sitio bueno: n   10 40.0% ROI -25.2% z -0.83 | ≤ 12 n   15 46.7% ROI -13.4% z -0.54 | ≤ 14 n   30 60.0% ROI +12.4% z +0.73 | todo lo fiable n  388 50.0% ROI -5.4% z -1.16
+2024-25 con el sitio bueno n  307 63.2% ROI +18.0% z +3.50
