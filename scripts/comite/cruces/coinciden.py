@@ -1,0 +1,15 @@
+"""Bloque F: reglas activas del universitario que coinciden (total del partido, línea y cuota de cierre). Uso: python3 -I coinciden.py <ncaab.pkl> <extra_m.pkl> <c_sbr.pkl> <c_kalshi.pkl>"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from motor import *
+N = pd.read_pickle(sys.argv[1]); N['id'] = N.id.astype(int); N = N.drop_duplicates('id'); X = pd.read_pickle(sys.argv[2]).drop(columns=['hn', 'an', 'neu']); D = N.merge(X, on='id'); D['fecha'] = pd.to_datetime(D.fecha); D['pts'] = D.ph + D.pa; D = D[D.to.between(90, 220) & (D.pts >= 70) & D.trio.notna()].copy(); D['z'] = D.pts - D.to
+qu = D.qu.where(D.qu.between(1.6, 2.3), 1.909); D['u'] = np.where(D.z < 0, qu - 1, np.where(D.z > 0, -1., 0.)); f = np.where(D.temp <= 2015, 1, np.where(D.temp <= 2019, 2, 3)); q = lambda u: tx(est(u)); tb, ta = D.trio <= -1.1218, D.trio >= 1.7896; pb = D.neu.astype(bool) & (D.pista <= -3.19); dos = D.ay_h & D.ay_a
+def linea(n, m): print(f'{n:44s}', ' | '.join(q(D.u[m & (f == k)]) for k in (1, 2, 3)), '| todo', q(D.u[m]))
+print('partidos', len(D), '· fases ≤2015-16, 2016-17 a 2019-20, 2020-21+ · apuesta Menos al cierre'); linea('trío bajo sin pista', tb & ~pb); linea('pista baja sin trío bajo', pb & ~tb); linea('F1 las dos', tb & pb); linea('F2 pista baja y trío ALTO (se contradicen)', pb & ta); linea('   pista baja y trío por encima de la mediana', pb & (D.trio > D.trio.median())); linea('   pista baja y trío por debajo', pb & (D.trio <= D.trio.median())); linea('F4 trío bajo + los dos jugaron ayer', tb & dos); linea('   trío bajo, nadie jugó ayer', tb & ~D.ay_h & ~D.ay_a)
+a, b = D.u[tb & pb], D.u[(tb | pb) & ~(tb & pb)]; print('F1 diferencia coincidir − una sola: %+.1f puntos de ROI, z %.2f' % (100 * (a.mean() - b.mean()), (a.mean() - b.mean()) / (a.var() / len(a) + b.var() / len(b)) ** .5))
+s = pd.Series(np.where(D.neu.astype(bool), D.pista.fillna(0), 0), D.index); E = f == 1; M = np.c_[np.ones(E.sum()), D.trio[E], s[E]]; co = np.linalg.lstsq(M, D.z.clip(-45, 45)[E], rcond=None)[0]; D['pr'] = co[0] + co[1] * D.trio + co[2] * s; print('F3 recta de ENTRENO: %.2f + %.2f·trío + %.2f·pista' % tuple(co)); ac = tb | pb; med = (-D.pr[ac & E]).mean()
+for k in (1, 2, 3):
+    m = ac & (f == k); w = (-D.pr[m]).clip(lower=0) / med; u = D.u[m]; w = w.clip(.5, 2); print(f'   fase {k}: importe fijo {q(u)} | según la señal (0,5 a 2 importes) ROI {100 * (u * w).sum() / w.sum():+.1f} % z {(u * w).sum() / ((u * w) ** 2).sum() ** .5:+.2f}')
+    t = pd.qcut(-D.pr[m], 3, labels=['floja', 'media', 'fuerte']); print('      por fuerza', {n: q(g) for n, g in u.groupby(t)})
+print('\nF5 con Menos previo (trío o pista) y el modelo del descanso en contra'); S = pd.read_pickle(sys.argv[3]); K = pd.read_pickle(sys.argv[4]); D = D.set_index('id'); act = set(D.index[(tb | pb).values])
+for n, x, u in (('SBR', S, paga(S.z.values)), ('Kalshi', K, K.mas.values)):
+    m = x.id.isin(act).values & (x.pm >= (1.54)).values; print(f'  {n}: Más 2.ª parte', q(u[m]), '| el Menos previo de esos partidos', q(D.u.reindex(x.id[m]).values), '| de los demás', q(D.u.reindex(x.id[x.id.isin(act).values & ~m]).values))
