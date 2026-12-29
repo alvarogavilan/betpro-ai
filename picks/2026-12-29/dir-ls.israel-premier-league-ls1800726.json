@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.israel-premier-league-ls1800726",
+ "tipo": "directo",
+ "enviado": "2026-12-29T18:10:45.676Z",
+ "inicio": "2026-12-29T18:10:45.676Z",
+ "partido": "Hapoel Petah Tikva – Maccabi Haifa",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.45,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.israel-premier-league",
+  "evento": "ls1800726",
+  "dia": "2026-12-29",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Hapoel Petah Tikva vs Maccabi Haifa",
+  "cuota": 1.83,
+  "cuotaNeta": 1.81,
+  "importe": 50,
+  "cuotaMenos": 2.02,
+  "cuotaMenosNeta": 2
+ },
+ "papel": true
+}
