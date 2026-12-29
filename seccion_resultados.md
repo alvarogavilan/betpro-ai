@@ -1,6 +1,6 @@
 Actualizado automáticamente: 2026-12-29 (workflow laboratorio-futuro.yml; informe completo en la rama laboratorio-futuro-datos, informe.md).
 
-Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 329.
+Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 331.
 
 | hipótesis | n | ROI | z | CLV |
 |---|---|---|---|---|
@@ -19,6 +19,6 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | CA-LLUVIA-PREVIA-SEGUNDO | 104 | -35.0 % | -2.4 | -6.7 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 24 | -42.7 % | -2.0 | -19.4 % |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 24 | -8.1 % | -0.2 | -16.1 % |
-| CA-CONTROL-SECO-FAVORITO (control) | 210 | -34.8 % | -4.5 | -18.2 % |
+| CA-CONTROL-SECO-FAVORITO (control) | 213 | -35.7 % | -4.6 | -18.8 % |
 | GA-LLUVIA-FAVORITO | 39 | -31.9 % | -2.1 | -5.5 % |
-| GA-CONTROL-SECO-FAVORITO (control) | 329 | -20.7 % | -4.0 | -6.2 % |
+| GA-CONTROL-SECO-FAVORITO (control) | 331 | -21.1 % | -4.2 | -6.3 % |

@@ -15706,5 +15706,89 @@
   "lon": -96.7133,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Park Hall|Wales|": {
+  "nombre": "Park Hall",
+  "ciudad": "Wales",
+  "pais": null,
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.659,
+  "lon": -3.5063,
+  "fuente": "wikipedia:Parc and Dare Hall",
+  "cubierta": false
+ },
+ "equipo|Ammanford AFC|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.7928,
+  "lon": -3.9883,
+  "fuente": "ciudad-equipo:Ammanford",
+  "cubierta": false
+ },
+ "Rose Bowl|Pasadena|USA": {
+  "nombre": "Rose Bowl",
+  "ciudad": "Pasadena",
+  "pais": "USA",
+  "capacidad": 92542,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.1613,
+  "lon": -118.1676,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Pazo Provincial dos Deportes|Lugo|ESP": {
+  "nombre": "Pazo Provincial dos Deportes",
+  "ciudad": "Lugo",
+  "pais": "ESP",
+  "capacidad": 5310,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.9912,
+  "lon": -7.5452,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Palacio de Deportes de Murcia|Murcia|ESP": {
+  "nombre": "Palacio de Deportes de Murcia",
+  "ciudad": "Murcia",
+  "pais": "ESP",
+  "capacidad": 7454,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.994,
+  "lon": -1.1128,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Haydock||": {
+  "nombre": "Haydock",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.4678,
+  "lon": -2.6609,
+  "fuente": "wikipedia:Haydock",
+  "cubierta": false
+ },
+ "Taunton||": {
+  "nombre": "Taunton",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.0147,
+  "lon": -3.1031,
+  "fuente": "wikipedia:Taunton",
+  "cubierta": false
  }
 }
