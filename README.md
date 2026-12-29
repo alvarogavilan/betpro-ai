@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 12:58 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 15:10 UTC.
 
 ## Balance
 
@@ -19,6 +19,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | directo_lab | United FC – Khorfakkan | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Kheybar Khorramabad – Esteghlal | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Kagera Sugar – Pamba SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-29 | directo_lab | United FC – Khorfakkan | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo | Kheybar Khorramabad – Esteghlal | Más de 2,5 goles en la 1ª parte (iba 2-0, min 26) | 2,59 | 0 € | ❌ 2-0 al descanso | no suma (precio sin confirmar) |
 | 2026-12-29 | directo_lab | Melbourne Victory – Wellington Phoenix | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-29 | directo | Melbourne Victory – Wellington Phoenix | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 1,95 | 0 € | ❌ 0-2 al descanso | no suma (precio sin confirmar) |
