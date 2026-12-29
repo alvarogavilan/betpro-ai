@@ -63,3 +63,8 @@ Todos los partidos al aire libre con línea de total, de agosto de 2021 a diciem
 - **Principal:** el umbral de GFS que elige el mismo número de partidos que Open-Meteo ≥ 30 mph en los partidos con ambos datos (se fija sin mirar puntos). Menos a la línea mediana, 1,909.
 - Informativo: GFS ≥ 30 fijo; las que coinciden y las que no; medio punto y un punto peor; cuota real.
 - **Pasa a dinero** solo si la principal da ROI > 0 con z ≥ 2 y n ≥ 100, y sigue en positivo con un punto peor. Si no, papel.
+
+### Resultado (29/12): NO pasa; papel
+Principal (GFS víspera ≥ 30,8 mph): n 210, 55,1 %, +5,1 %, z 0,78; con medio punto peor +1,9 %, con uno −0,9 %; cuota real +3,1 % (n 209). Sin 2025 no gana. Con el tiempo guardado de Open-Meteo, los mismos partidos daban +9,6 %: casi la mitad de la ventaja venía de una previsión más fresca que la que se ve al apostar.
+Solo para vigilar (elegido después de mirar, no vale como prueba): víspera ≥ 35 mph +19,1 % (n 97, z 2,04), unas 16 por temporada. Regla congelada para papel desde agosto de 2027: víspera ≥ 30,8 y, aparte, ≥ 35.
+Sedes: las 204 con ráfaga ≥ 30 comprobadas contra el estado de ESPN, sin fallos.
