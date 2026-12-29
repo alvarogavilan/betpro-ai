@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 export const TAREAS = [
   { w: 'resumen-del-dia', horas: ['08:25'] },
   { w: 'picks-gratis', horas: ['12:07', '18:07'] },                       // aquí va el viento de la NFL
+  { w: 'avisos-nba', horas: ['00:41'], inputs: { modo: 'cierre' } },      // foto de cierre de la NBA (papel, sin Telegram)
   { w: 'biblioteca-viva', horas: ['06:17', '14:47', '21:27'] },
   { w: 'app-web', horas: ['07:40'] },
   { w: 'poly-ganadores', horas: ['11:50'], inputs: { modo: 'diario' } },
