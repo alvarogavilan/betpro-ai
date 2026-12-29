@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T17:54:25Z",
+ "t": "2026-12-29T18:54:41Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -70,18 +70,18 @@
   },
   "2026-12-29": {
    "american_football_match": 3,
-   "football_match": 74,
+   "football_match": 76,
    "ice_hockey_match": 42,
    "basketball_match": 68,
    "horse_racing_race": 171,
    "greyhound_racing_race": 255,
-   "tennis_match": 23
+   "tennis_match": 28
   },
   "2026-12-30": {
    "basketball_match": 97,
    "american_football_match": 3,
-   "ice_hockey_match": 59,
-   "football_match": 21,
+   "ice_hockey_match": 61,
+   "football_match": 22,
    "tennis_match": 2,
    "horse_racing_race": 42
   },
@@ -89,7 +89,7 @@
    "american_football_match": 4,
    "football_match": 8,
    "ice_hockey_match": 12,
-   "basketball_match": 2
+   "basketball_match": 3
   },
   "2027-01-01": {
    "american_football_match": 4,
@@ -100,7 +100,7 @@
   },
   "2027-01-02": {
    "american_football_match": 1,
-   "tennis_match": 1
+   "tennis_match": 3
   }
  },
  "con_prevision_por_dia": {
@@ -111,11 +111,11 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 379,
-  "2026-12-30": 66,
+  "2026-12-29": 384,
+  "2026-12-30": 67,
   "2026-12-31": 6,
   "2027-01-01": 47,
-  "2027-01-02": 2
+  "2027-01-02": 4
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -125,13 +125,13 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 593,
-  "2026-12-30": 201,
+  "2026-12-29": 601,
+  "2026-12-30": 205,
   "2026-12-31": 23,
   "2027-01-01": 52,
-  "2027-01-02": 2
+  "2027-01-02": 4
  },
- "eventos_con_resultado": 3626,
+ "eventos_con_resultado": 3653,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -4458,9 +4458,11 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 0,
+   "senales": 2,
    "pendientes": 0,
-   "sin_apuesta": {},
+   "sin_apuesta": {
+    "sin mercado": 2
+   },
    "anticipada": {
     "n": 0,
     "clv": null,
@@ -5089,18 +5091,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 196,
-   "pendientes": 2,
+   "senales": 200,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin precio": 4,
-    "sin mercado": 20
+    "sin mercado": 21
    },
    "anticipada": {
-    "n": 170,
-    "roi": -1.6,
-    "z": -0.22,
+    "n": 172,
+    "roi": -1.8,
+    "z": -0.26,
     "acierto": 54.1,
-    "ganancia_u": -2.72,
+    "ganancia_u": -3.11,
     "clv": null,
     "n_clv": 0
    },
@@ -5110,50 +5112,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521275",
-     "nombre": "Dover Athletic vs Ebbsfleet United",
-     "min": 21,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.85,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 7.9,
-      "racha_actual_kmh": 16.9,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 9.4,
-      "hora_obs": "2026-12-28T15:15",
-      "min": 21,
-      "viento_pre_kmh": 10.3,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -2.4
-     }
-    },
-    {
-     "ev": "45521277",
-     "nombre": "Oxford City vs Hereford United",
-     "min": 21,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.54,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 15.1,
-      "racha_actual_kmh": 28.8,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 9.4,
-      "hora_obs": "2026-12-28T15:15",
-      "min": 21,
-      "viento_pre_kmh": 13.0,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 2.1
-     }
-    },
     {
      "ev": "45521278",
      "nombre": "Scarborough Athletic vs Worksop Town",
@@ -5438,6 +5396,50 @@
       "viento_pre_kmh": 16.2,
       "lluvia_pre_mm": 0.4,
       "d_viento_kmh": 1.5
+     }
+    },
+    {
+     "ev": "45518929",
+     "nombre": "El Geish vs Ceramica Cleopatra",
+     "min": 28,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 1.74,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 15.8,
+      "racha_actual_kmh": 30.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 3.0,
+      "hora_obs": "2026-12-29T15:15",
+      "min": 28,
+      "viento_pre_kmh": 14.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.9
+     }
+    },
+    {
+     "ev": "45522718",
+     "nombre": "Al-Wehda Mecca vs Jeddah Club",
+     "min": 27,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.62,
+     "res": "g",
+     "g": 0.608,
+     "tiempo": {
+      "viento_actual_kmh": 15.9,
+      "racha_actual_kmh": 37.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 24.1,
+      "hora_obs": "2026-12-29T15:45",
+      "min": 27,
+      "viento_pre_kmh": 15.1,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.8
      }
     }
    ]
@@ -7311,11 +7313,11 @@
     "n_clv": 32
    },
    "cierre": {
-    "n": 92,
-    "roi": -14.6,
-    "z": -1.24,
-    "acierto": 37.0,
-    "ganancia_u": -13.47
+    "n": 95,
+    "roi": -17.3,
+    "z": -1.5,
+    "acierto": 35.8,
+    "ganancia_u": -16.47
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7677,11 +7679,11 @@
     "n_clv": 305
    },
    "cierre": {
-    "n": 556,
-    "roi": -16.5,
-    "z": -3.5,
-    "acierto": 34.4,
-    "ganancia_u": -91.84
+    "n": 559,
+    "roi": -17.0,
+    "z": -3.61,
+    "acierto": 34.2,
+    "ganancia_u": -94.84
    },
    "pasa": false,
    "clv_apoya": false,

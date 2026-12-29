@@ -15790,5 +15790,35 @@
   "lon": -3.1031,
   "fuente": "wikipedia:Taunton",
   "cubierta": false
+ },
+ "equipo|Club Sando|TTO": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TTO",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Morvant Caledonia United|TTO": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TTO",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Point Fortin FC|TTO": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TTO",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 10.1741,
+  "lon": -61.6841,
+  "fuente": "ciudad-equipo:Point Fortin",
+  "cubierta": false
  }
 }
