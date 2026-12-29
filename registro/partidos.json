@@ -4348,9 +4348,9 @@
 "neutral":false,
 "ciudad":"Detroit",
 "estado":"MI",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":17.0,
+"as_":10.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
