@@ -411,12 +411,9 @@ Cuota mínima 1,87 · Importe 100 €
 <div role="tabpanel" id="cuentas" aria-labelledby="t-cuentas" hidden>
   <section>
     <h1>Las cuentas del método</h1>
-    <div class="note"><b>Corregido el 23/12/2026.</b> Aquí salían unos 1.270 € al mes con 100 € por apuesta. Era un error: suponía que el directo siempre se pagaba a la cuota mínima.</div>
-    <div class="tablewrap"><table style="white-space:normal;table-layout:fixed;width:100%;min-width:0;font-size:.85rem"><thead><tr><th style="width:43%;white-space:normal">Con 100 € por apuesta</th><th class="n" style="white-space:normal">Media al mes</th><th class="n" style="white-space:normal">Bache fuerte</th></tr></thead><tbody>
-      <tr><td style="white-space:normal">Viento NFL y pago anticipado (en examen)</td><td class="n pos">+59 €</td><td class="n neg">−984 €</td></tr>
-      <tr><td style="white-space:normal">Todo, si aprueban también las 3 pistas</td><td class="n pos">+117 €</td><td class="n neg">−1.633 €</td></tr>
-    </tbody></table></div>
-    <p class="small muted">Simulación de 20.000 años. Media repartida entre los 12 meses. Unos 8 de cada 10 años acaban en verde; el bache fuerte llega 1 de cada 10 años.</p>
+    <div class="note"><b>Actualizado el 29/12/2026.</b> Con los cinco métodos aprobados, 100 € en el viento y 50 € en los demás. Es una estimación, no una promesa.</div>
+    <div class="tablewrap"><table class="cmp"><thead><tr><th>Media al mes</th><th class="n">€</th></tr></thead><tbody><tr><td><b>Prudente</b> (con lo que hay que contar)</td><td class="n pos"><b>+114 €</b></td></tr><tr><td>Prudente, sin los avisos de madrugada</td><td class="n pos">+71 €</td></tr><tr><td>Si todo fuera como en el pasado</td><td class="n">+365 €</td></tr></tbody></table></div>
+    <p class="small muted">Media repartida entre los 12 meses: noviembre es el más fuerte (+364 €) y octubre el más flojo (+20 €). Prudente, 86 de cada 100 años acabarían en verde. Mes a mes, en Calendario → Próximos 12 meses.</p>
   </section>
   <details class="box"><summary>Cálculo antiguo (no válido)</summary>
   <section>
@@ -448,20 +445,14 @@ Cuota mínima 1,87 · Importe 100 €
     <p class="small muted">Todo recalculado con <b class="stxt">100 €</b> por apuesta (<span class="vtxt">importe fijo</span>). Con importe fijo las ganancias y las pérdidas crecen en proporción: el doble de importe, el doble de todo, también de los baches.</p>
   </section>
   <section id="c-prox" hidden>
-    <div class="note"><b>Corregido el 23/12/2026.</b> Antes ponía unos 750-820 € al mes porque daba por hecho que el directo siempre se pagaba a la cuota mínima. En los avisos con precio comprobado solo pasó en 8 de 42. Ahora solo suma el viento de la NFL. Los árbitros se sumarán cuando haya resultados reales.</div>
-    <p>El directo de «Más goles» no se suma porque pierde a precios reales.</p>
+    <div class="note"><b>Actualizado el 29/12/2026: los cinco métodos juntos.</b> Son cuentas prudentes: parten de una ventaja menor que la vista en la historia y de la cuota segura. Viento a <b class="stxt">100 €</b> por apuesta; los demás, a la mitad.</div>
+    <p>Cuenta con que haces todos los avisos, también los de madrugada. El directo de «Más goles» no suma: sigue en pausa.</p>
     <div class="tablewrap"><table><thead><tr><th>Mes</th><th class="n">Media</th><th class="n">Prob. verde</th><th class="n">Mes malo (1 de 10)</th><th class="n">Mes bueno (1 de 10)</th><th class="n">Tú</th></tr></thead><tbody id="proxb"></tbody></table></div>
     <p id="anual"></p>
     <section class="box" id="comp">
-      <h2>Todo junto en 2027 <span class="tag w">Estimación</span></h2>
-      <p class="small">Directo y antes del partido, con un mismo saldo. Cada pista cuenta según lo probada que está y solo desde que apruebe su examen.</p>
-      <label class="f" style="max-width:16rem">Saldo entre Bet365 y Betfair<select id="comp-s"><option value="1000">1.000 €</option><option value="3000">3.000 €</option><option value="5000" selected>5.000 €</option><option value="10000">10.000 €</option></select></label>
-      <div id="comp-r" aria-live="polite" style="margin:.8rem 0"></div>
-      <p class="small muted"><b>Hoy</b>: lo ya demostrado (viento NFL). <b>Todo</b>: sumando lo que apruebe. <b>Malo</b> y <b>Bueno</b>: 1 de cada 10 meses.</p>
-      <div class="tablewrap"><table class="cmp"><thead><tr><th>Mes</th><th class="n">Hoy</th><th class="n">Todo</th><th class="n">Malo</th><th class="n">Bueno</th></tr></thead><tbody id="comp-b"></tbody></table></div>
-      <h3>Pistas que esperan examen</h3>
-      <p class="small muted">Media al mes durante un año, con 5.000 € de saldo, solo si aprueba.</p>
-      <ul id="comp-p"></ul>
+      <h2>Método a método, en un año <span class="tag w">Estimación</span></h2>
+      <div class="tablewrap"><table class="cmp"><thead><tr><th>Método</th><th class="n">Apuestas</th><th class="n">Prudente</th><th class="n">Como el pasado</th></tr></thead><tbody><tr><td>🌬️ Viento NFL<br><span class="small muted">septiembre a enero</span></td><td class="n">40</td><td class="n pos">+119 €</td><td class="n">+579 €</td></tr><tr><td>👨‍⚖️ Árbitros NCAAB<br><span class="small muted">noviembre a marzo</span></td><td class="n">462</td><td class="n pos">+569 €</td><td class="n">+1.458 €</td></tr><tr><td>🏟️ La pista NCAAB<br><span class="small muted">noviembre, diciembre y marzo</span></td><td class="n">51</td><td class="n pos">+76 €</td><td class="n">+320 €</td></tr><tr><td>🏀 Descanso NCAAB<br><span class="small muted">noviembre a marzo</span></td><td class="n">131</td><td class="n pos">+330 €</td><td class="n">+1.204 €</td></tr><tr><td>☀️ Calor MLB<br><span class="small muted">abril a septiembre</span></td><td class="n">114</td><td class="n pos">+277 €</td><td class="n">+817 €</td></tr><tr><td><b>Total</b></td><td class="n">798</td><td class="n pos"><b>+1.371 €</b></td><td class="n">+4.378 €</td></tr></tbody></table></div>
+      <p class="small muted">Con 100 € en el viento y 50 € en los demás. «Como el pasado» repite la ventaja vista en los datos a la línea normal: casi nunca se mantiene entera. Prudente, 8 de cada 10 años acabarían entre −277 € y +3.020 €. Sin los avisos de madrugada, la media baja a +846 €.</p>
     </section>
   </section>
   <section id="c-real">
@@ -677,8 +668,8 @@ Cuota mínima 1,87 · Importe 100 €
   })();
 
   // ---------------------------------------------------------------- cuentas + calendario
-  // solo viento NFL (lo único con dinero y precio comprobado); modelo_conjunto, 23/12/2026
-  var PROX27 = {"1": {"media": 18, "p_verde": 39, "p10": -209, "p90": 173}, "2": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "3": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "4": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "5": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "6": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "7": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "8": {"media": 0, "p_verde": 0, "p10": 0, "p90": 0}, "9": {"media": 55, "p_verde": 52, "p10": -436, "p90": 519}, "10": {"media": 59, "p_verde": 63, "p10": -345, "p90": 419}, "11": {"media": 59, "p_verde": 64, "p10": -345, "p90": 419}, "12": {"media": 58, "p_verde": 64, "p10": -345, "p90": 419}};
+  // los cinco métodos con dinero, cuenta prudente: scripts/comite/calendario_2027/cinco.py
+  var PROX27 = {"1": {"media": 169, "p_verde": 67, "p10": -358, "p90": 669}, "2": {"media": 196, "p_verde": 71, "p10": -313, "p90": 708}, "3": {"media": 125, "p_verde": 67, "p10": -310, "p90": 565}, "4": {"media": 72, "p_verde": 58, "p10": -150, "p90": 300}, "5": {"media": 51, "p_verde": 55, "p10": -150, "p90": 225}, "6": {"media": 57, "p_verde": 62, "p10": -175, "p90": 275}, "7": {"media": 27, "p_verde": 57, "p10": -100, "p90": 200}, "8": {"media": 34, "p_verde": 58, "p10": -175, "p90": 200}, "9": {"media": 54, "p_verde": 64, "p10": -200, "p90": 325}, "10": {"media": 20, "p_verde": 62, "p10": -250, "p90": 200}, "11": {"media": 364, "p_verde": 72, "p10": -484, "p90": 1206}, "12": {"media": 202, "p_verde": 68, "p10": -447, "p90": 808}};
   var PREF = {plano100: 'plano 100', escala: 'escala'}, BREF = {plano100: 10000, escala: 5000}, NOMB = {plano100: 'importe fijo', escala: 'importe según ventaja, de la mitad al total'};
   var NOMV = {'escala': 'Escala por ventaja (50 → 100 €)', 'plano 50': 'Siempre 50 €', 'plano 100': 'Siempre 100 €', 'proporcional': 'Proporcional (12,5 → 100 €)'};
   var col = function(v, k){ if (v > 150*k) return 'var(--g3)'; if (v > 50*k) return 'var(--g2)'; if (v > 0) return 'var(--g1)'; if (v > -50*k) return 'var(--r1)'; if (v > -150*k) return 'var(--r2)'; return 'var(--r3)'; };
@@ -716,11 +707,11 @@ Cuota mínima 1,87 · Importe 100 €
     for (var k = 0; k < 12; k++){
       var m = ((11 + k) % 12) + 1, y = m === 12 ? 2026 : 2027, a = [PROX27[m]], med = avg(a, 'media'); total += med;
       var key = y + '-' + String(m).padStart(2, '0'), tu = mis[key];
-      var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med*f), 'n ' + (med >= 0 ? 'pos' : 'neg')], [med ? Math.round(avg(a, 'p_verde')) + ' %' : 'sin NFL', 'n'], [eu(avg(a, 'p10')*f), 'n neg'], [eu(avg(a, 'p90')*f), 'n pos'],
+      var tr = el('tr'); [[MES[m-1] + ' ' + y, ''], [eu(med*f), 'n ' + (med >= 0 ? 'pos' : 'neg')], [med ? Math.round(avg(a, 'p_verde')) + ' %' : '—', 'n'], [eu(avg(a, 'p10')*f), 'n neg'], [eu(avg(a, 'p90')*f), 'n pos'],
         [tu == null ? '—' : eu(tu), 'n ' + (tu == null ? 'muted' : tu >= 0 ? 'pos' : 'neg')]]
         .forEach(function(c){ tr.appendChild(el('td', c[1], c[0])); }); pb.appendChild(tr);
     }
-    $('anual').textContent = 'De diciembre de 2026 a noviembre de 2027: unos ' + eu(total*f) + ' de media con ' + eu0(stake) + ' por apuesta. De febrero a agosto no hay NFL. Puede acabar bastante por encima o por debajo.';
+    $('anual').textContent = 'De diciembre de 2026 a noviembre de 2027: unos ' + eu(total*f) + ' de media con ' + eu0(stake) + ' en el viento y la mitad en los demás. Puede acabar bastante por encima o por debajo.';
     pintarSim();
   }
   // Calendario simulado: {día: {v|a: [€ línea normal con 100 €, ganadas, apuestas, …]}} (scripts/comite/app/calendario_simulado.py)
@@ -1093,7 +1084,10 @@ Cuota mínima 1,87 · Importe 100 €
         pintar();
       }, function(){ clearTimeout(t0); $('mis-alm').textContent = 'Guardadas solo en este móvil (sin conexión con tu cuenta).'; back = local; });
     });
-  } else $('mis-alm').textContent = 'Guardadas en este móvil.';
+  } else {   // versión web, sin Claude
+    $('mis-alm').textContent = 'Guardadas en este dispositivo.';
+    if (/^http/.test(location.protocol) && window.fetch) fetch('tenis.json', {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(x){ if (x && window.tenisHoy) window.tenisHoy(x); }).catch(function(){});
+  }
 
   // ---------------------------------------------------------------- ajustes
   document.querySelectorAll('.check input').forEach(function(c){
@@ -1136,19 +1130,6 @@ Cuota mínima 1,87 · Importe 100 €
       return 1 / (1 + Math.exp(-r));
     };
   }
-  // Compendio (scripts/comite/compendio/compendio.py)
-  (function(){
-    var D = {"s":{"1000":{"m":[[9,9,53,-113,130],[0,10,42,-85,113],[0,10,43,-80,107],[0,83,54,-152,364],[0,47,49,-140,266],[0,2,40,-41,48],[0,8,43,-53,76],[0,58,50,-139,292],[28,90,63,-233,423],[30,122,68,-191,462],[30,100,66,-190,401],[29,92,65,-195,394]],"a":632,"v":83,"lo":-171,"hi":1516,"d":124},"3000":{"m":[[18,18,53,-227,261],[0,36,45,-178,274],[0,32,45,-173,254],[0,209,57,-281,806],[0,121,51,-248,574],[0,7,41,-82,99],[0,25,44,-126,196],[0,156,53,-245,659],[55,207,65,-443,887],[59,296,69,-377,1032],[59,239,68,-372,896],[58,220,67,-376,854]],"a":1564,"v":86,"lo":-215,"hi":3509,"d":249},"5000":{"m":[[18,18,55,-224,260],[0,59,44,-300,455],[0,54,45,-286,428],[0,284,56,-444,1155],[0,177,51,-412,872],[0,8,40,-130,151],[0,41,44,-204,317],[0,229,52,-407,1017],[55,280,65,-542,1194],[59,405,70,-470,1414],[59,316,68,-467,1186],[58,278,67,-479,1112]],"a":2150,"v":86,"lo":-252,"hi":4920,"d":249},"10000":{"m":[[18,18,53,-227,259],[0,113,44,-672,970],[0,95,44,-634,885],[0,431,53,-948,2076],[0,283,48,-881,1639],[0,15,40,-257,296],[0,76,44,-390,599],[0,387,50,-873,1907],[55,429,64,-915,2016],[59,591,67,-881,2366],[59,444,66,-832,1906],[58,384,64,-846,1774]],"a":3264,"v":83,"lo":-539,"hi":8168,"d":249}},"p":[{"n":"Hockey NHL: modelo único","mom":"directo","ventaja":3.5,"aprueba":16,"si":162,"examen":"15/03/2027"},{"n":"Fútbol Asia/África/Oceanía: 0-0 al min 31 → Menos 1,5","mom":"directo","ventaja":0.7,"aprueba":7,"si":25,"examen":"28/02/2027"},{"n":"Hockey europeo y AHL: local descansado, visitante que jugó ayer","mom":"antes","ventaja":1.7,"aprueba":10,"si":57,"examen":"12/05/2027"},{"n":"Baloncesto universitario femenino: 3.er partido entre las mismas → Menos","mom":"antes","ventaja":5.7,"aprueba":20,"si":89,"examen":"14/04/2027"},{"n":"NRL: primeras 4 semanas → Menos","mom":"antes","ventaja":2.3,"aprueba":7,"si":6,"examen":"05/10/2027"},{"n":"AFL: viento ≥15 mph → Menos","mom":"antes","ventaja":0.5,"aprueba":5,"si":1,"examen":"05/10/2027"},{"n":"MLB Wrigley: viento a favor → Más, en contra → Menos","mom":"antes","ventaja":4.0,"aprueba":9,"si":12,"examen":"octubre de 2027"},{"n":"MLB: local con jet lag → visitante","mom":"antes","ventaja":3.9,"aprueba":8,"si":7,"examen":"octubre de 2027"}]}, N = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-    var e = function(x){ return (x > 0 ? '+' : x < 0 ? '−' : '') + String(Math.abs(Math.round(x))).replace(/\B(?=(\d{3})+$)/g, '.') + ' €'; };
-    function pinta(){
-      var x = D.s[$('comp-s').value], r = $('comp-r'), b = $('comp-b'); r.textContent = ''; b.textContent = '';
-      var h = el('p'); h.appendChild(el('b', null, 'Media esperada: ' + e(x.a / 12) + ' al mes')); r.appendChild(h);
-      r.appendChild(el('p', 'small', 'Lo normal es acabar el año entre ' + e(x.lo) + ' y ' + e(x.hi) + ' (8 de cada 10 casos). Probabilidad de acabarlo en verde: ' + x.v + ' %. Lo ya demostrado son ' + e(x.d) + ' en el año.'));
-      x.m.forEach(function(m, i){ var t = el('tr'); t.appendChild(el('td', null, N[i])); [m[0], m[1], m[3], m[4]].forEach(function(v){ t.appendChild(el('td', 'n', e(v))); }); b.appendChild(t); });
-    }
-    D.p.forEach(function(p){ $('comp-p').appendChild(el('li', null, p.n + '. Probabilidad de aprobar: ' + p.aprueba + ' %. Si aprueba: ' + e(p.si) + ' al mes. Examen: ' + p.examen + '.')); });
-    $('comp-s').addEventListener('change', pinta); pinta();
-  })();
   var PROMO = null;
   function pagoAnticipado(){
     var b = num($('pa-b').value), l = num($('pa-l').value), i = num($('pa-i').value), c = num($('pa-c').value) / 100, r = $('pa-r'), x = num($('pa-x').value), v = num($('pa-v').value), o = num($('pa-o').value), un = num($('pa-u').value);

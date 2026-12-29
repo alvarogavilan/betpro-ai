@@ -1,0 +1,25 @@
+# La app como página web gratuita: copia plan_app.html a la rama «web» con los datos de «Comprobar» al día. Los resultados los lee sola de la rama registro-picks.
+name: app-web
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/comite/app/plan_app.html', 'scripts/comite/comprobar/**', '.github/workflows/app-web.yml']
+permissions: { contents: write }
+concurrency: { group: app-web, cancel-in-progress: false }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: scripts/comite }
+      - name: Datos de «Comprobar» al día (si no se pueden bajar, se quedan los de la app)
+        run: gh release download biblioteca-datos -R "$GITHUB_REPOSITORY" -p comprobar.json -D /tmp && python3 -I scripts/comite/comprobar/montar.py /tmp/comprobar.json || git checkout -- scripts/comite/app/plan_app.html
+      - name: Subir a la rama web
+        run: |
+          mkdir /tmp/web && python3 -I scripts/comite/app/web.py scripts/comite/app/plan_app.html /tmp/web
+          git fetch -q --depth 1 origin smarkets-apertura-registro:refs/remotes/origin/smarkets-apertura-registro && node scripts/comite/app/tenis_web.mjs "$PWD" /tmp/web/tenis.json || echo "sin lista de tenis"
+          cd /tmp/web && git init -q -b web && git add -A && git -c user.name=betpro -c user.email=betpro@users.noreply.github.com commit -qm "App $(date -u +%F)"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" web && ls -la

@@ -21,7 +21,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # para poner en marcha los avisos de árbitros NCAAB a su hora
+  actions: write   # el reloj lanza las demás tareas a su hora
 
 concurrency:
   group: directo-futbol
@@ -71,13 +71,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           fin=$(( $(date +%s) + 60 * DURACION_MIN ))
-          # El cron de GitHub se retrasa horas: cada 30 min, en temporada (nov-abr) y horario de partidos, se comprueba que los árbitros NCAAB estén en marcha
-          ( while :; do H=$((10#$(date -u +%H))); M=$((10#$(date -u +%m)))
-              if { [ $M -ge 11 ] || [ $M -le 4 ]; } && { [ $H -ge 16 ] || [ $H -lt 5 ]; }; then
-                W=repos/${{ github.repository }}/actions/workflows/ncaab-arbitros-papel.yml
-                N=$(gh api "$W/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
-                [ "$N" = 0 ] && gh api -X POST "$W/dispatches" -f ref=main -f 'inputs[modo]=registro' >/dev/null 2>&1 && echo "árbitros NCAAB: en marcha"
-              fi; sleep 1800; done ) & VIGIA=$!; trap 'kill $VIGIA 2>/dev/null || true' EXIT
+          # Reloj propio: cada 10 min pone en marcha lo que toque a su hora (árbitros NCAAB, viento, resumen, béisbol…), sin depender del cron de GitHub ni de Claude
+          ( while :; do node radar-betfair/src/reloj.mjs || true; sleep 600; done ) & VIGIA=$!; trap 'kill $VIGIA 2>/dev/null || true' EXIT
           while :; do
             rm -f actualizar
             DURACION_MIN=$(( (fin - $(date +%s)) / 60 )) node radar-betfair/src/directo-espn.mjs enviados-directo.json
@@ -91,6 +86,12 @@ jobs:
         with:
           path: enviados-directo.json
           key: directo-futbol-${{ github.run_id }}
+      - name: Encadenar el siguiente turno (la vigilancia no se corta)
+        if: always() && inputs.prueba != 'si'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ $(( $(date +%s) - $(date -d "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID --jq .run_started_at)" +%s) )) -gt 1800 ] || { echo "turno corto: no encadeno"; exit 0; }
+          gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/directo-futbol.yml/dispatches -f ref=main -f 'inputs[duracion]=350' || true
       - name: Avisar por Telegram si algo ha fallado
         if: failure()
         run: node radar-betfair/src/avisar-fallo.mjs "el vigilante del directo"
