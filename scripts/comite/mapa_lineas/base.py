@@ -5,7 +5,7 @@ import pandas as pd, numpy as np
 DIR,NFL,OUT=sys.argv[1:4]
 PREF=['ESPN BET','ESPN Bet','DraftKings','Bet365','Bet 365','DraftKings (old)','Unibet','BetfairSportsbook','FanDuel','consensus','Consensus','Westgate']
 OPIN={'teamrankings','numberfire','accuscore','accuScore','TeamRankings','numberFire'}
-C=collections.Counter()
+C=collections.Counter(); PP=collections.Counter()
 def num(x):
     try: x=float(str(x).replace('EVEN','100').replace('+','')); return x if np.isfinite(x) else np.nan
     except Exception: return np.nan
@@ -32,9 +32,11 @@ def core(it):
     return o
 F=[]   # ojo: en béisbol universitario ESPN da los lados de la cuota cambiados (corr. −0,34 con el resultado); aquí se giran
 def lee(f):
-    for l in gzip.open(f,'rt'):
-        try: yield json.loads(l)
-        except ValueError: C['roto']+=1
+    try:
+        for l in gzip.open(f,'rt'):
+            try: yield json.loads(l)
+            except ValueError: C['roto']+=1
+    except EOFError: print('OJO fichero cortado',f)
 for f in sorted(glob.glob(DIR+'/us/*.gz')):
     b=os.path.basename(f); 
     if b.startswith('beisuni__') and '2023' not in b: continue
@@ -55,7 +57,7 @@ for f in sorted(glob.glob(DIR+'/ligas/*.gz')):
         if r['s']=='soccer':
             if r['st'] not in('STATUS_FULL_TIME','STATUS_FINAL','STATUS_FINAL_AET','STATUS_FINAL_PEN'): C[r['st']]+=1; continue
             if r['st'] in('STATUS_FINAL_AET','STATUS_FINAL_PEN') :
-                if len(h['lin'])<2 or len(a['lin'])<2: C['prórroga sin partes']+=1; continue
+                if len(h['lin'])<2 or len(a['lin'])<2: C['prórroga sin partes']+=1; PP[l]+=1; continue
                 ph,pa=sum(map(num,h['lin'][:2])),sum(map(num,a['lin'][:2]))
         elif 'POSTPONED' in r['st'] or 'CANCEL' in r['st'] or 'SUSPEND' in r['st']: C[r['st']]+=1; continue
         od=[dict(c=x['c'],to=num(x['to']),qo=dec(x['qo']),qu=dec(x['qu']),sp=num(x['sp']),qh=dec(x['h'].get('so')),qa=dec(x['a'].get('so')),ml=dec(x['h'].get('ml')),mx=dec(x['em']),ma=dec(x['a'].get('ml')),toap=num((x.get('ap') or {}).get('total'))) for x in r['od']]
@@ -78,7 +80,9 @@ g=pd.read_csv(NFL,low_memory=False); g=g[g.result.notna()&g.total_line.notna()&(
 for r in g.itertuples():
     F.append(dict(liga='nfl',dep='football',id=r.game_id,t=f'{r.gameday}T18:00Z',tipo=2,h=r.home_team,a=r.away_team,hn=r.home_team,an=r.away_team,ph=r.home_score,pa=r.away_score,ven=r.stadium_id,ciu=None,neu=r.location=='Neutral',arb=[r.referee] if isinstance(r.referee,str) else [],to=r.total_line,qo=dec(r.over_odds),qu=dec(r.under_odds),sp=-r.spread_line,qh=dec(r.home_spread_odds),qa=dec(r.away_spread_odds),mh=dec(r.home_moneyline),ma=dec(r.away_moneyline),mx=np.nan,cto='nflverse'))
 D=pd.DataFrame([x for x in F if x]); D['t']=pd.to_datetime(D.t,utc=True,format='ISO8601'); D=D.dropna(subset=['ph','pa']).drop_duplicates(['liga','id']).sort_values('t').reset_index(drop=True); D['d']=(D.t-pd.Timedelta(hours=9)).dt.strftime('%Y-%m-%d')
-D.to_pickle(OUT); print(len(D),dict(C)); print(D.groupby('liga').agg(n=('id','size'),desde=('d','min'),to=('to','count'),qo=('qo','count'),sp=('sp','count'),ml=('mh','count')).sort_values('n').tail(25).to_string())
+# líneas imposibles fuera (errores de la fuente)
+LIM=dict(soccer=(.5,7.5),hockey=(4,9.5),baseball=(5,30),basketball=(90,280),football=(25,95)); lo=D.dep.map(lambda d:LIM.get(d,(0,999))[0]); hi=D.dep.map(lambda d:LIM.get(d,(0,999))[1]); m=D.to.notna()&((D.to<lo)|(D.to>hi)); print('totales imposibles',int(m.sum()),D[m].groupby('liga').size().sort_values().tail(6).to_dict()); D.loc[m,['to','qo','qu']]=np.nan
+n=D.groupby('liga').size(); D['perd']=D.liga.map(lambda l:PP[l]/(n[l]+PP[l])); print('prórrogas perdidas',{l:(k,round(k/(n.get(l,0)+k),3)) for l,k in PP.most_common()}); D.to_pickle(OUT); print(len(D),dict(C)); print(D.groupby('liga').agg(n=('id','size'),desde=('d','min'),to=('to','count'),qo=('qo','count'),sp=('sp','count'),ml=('mh','count')).sort_values('n').tail(25).to_string())
 
 # comprobación de lados: la cuota del local tiene que ir con las victorias del local
 D['w']=(D.ph>D.pa)*1.; D['p']=1/D.mh

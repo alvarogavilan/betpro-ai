@@ -54,7 +54,7 @@ def previa(cl,r,td,signo=None,k0=10):
         i=j
     return o,ok
 def mide(l,G,merc):
-    G=G.copy(); med=G.t.quantile(.5); n0=len(G); A=G[G.t<=med]; y0=A.d.min(); r=dict(liga=l,dep=G.dep.iloc[0],mercado=merc,n_total=n0,desde=G.d.min(),hasta=G.d.max(),n=len(A),mitad=str(med)[:10])
+    G=G.copy(); med=G.t.quantile(.5); n0=len(G); A=G[G.t<=med]; y0=A.d.min(); r=dict(liga=l,dep=G.dep.iloc[0],mercado=merc,nota='SESGADA: faltan prórrogas' if G.perd.iloc[0]>.01 else '',n_total=n0,desde=G.d.min(),hasta=G.d.max(),n=len(A),mitad=str(med)[:10])
     td=A.t.values.astype('datetime64[D]').astype(int); d=A.d.values
     if merc=='total':
         pto=(A.ph+A.pa-A.to).values; tot=(A.ph+A.pa).values; L=A.to.values.copy(); po=(1/A.qo/(1/A.qo+1/A.qu)).values.astype(float); sd=np.std(pto); po=np.where(np.isfinite(po),po,.5); L=np.array([lam(float(a),round(float(b),3)) for a,b in zip(L,po)]) if A.dep.iloc[0] in('soccer','hockey') else L+sd*IN(np.clip(po,.02,.98)); y=tot-L; ses=np.where(pto!=0,(pto>0)-po,0.); M=(A.eh+A.ea).values
