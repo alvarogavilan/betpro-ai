@@ -3215,5 +3215,117 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-29T22:16:27.592Z"
+ },
+ "E1|2026-12-29|Birmingham|Cardiff": {
+  "estado": "final",
+  "marcador": [
+   3,
+   4
+  ],
+  "goles": [
+   [
+    "26'",
+    "v"
+   ],
+   [
+    "32'",
+    "l"
+   ],
+   [
+    "45'",
+    "v"
+   ],
+   [
+    "46'",
+    "l"
+   ],
+   [
+    "62'",
+    "v"
+   ],
+   [
+    "69'",
+    "v"
+   ],
+   [
+    "90'+2'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "69'"
+  },
+  "espn": "401879677",
+  "nombres_espn": [
+   "Birmingham City",
+   "Cardiff City"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-29T23:54:38.060Z"
+ },
+ "E1|2026-12-29|Southampton|West Ham": {
+  "estado": "final",
+  "marcador": [
+   0,
+   3
+  ],
+  "goles": [
+   [
+    "59'",
+    "v"
+   ],
+   [
+    "81'",
+    "v"
+   ],
+   [
+    "88'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "81'"
+  },
+  "espn": "401879670",
+  "nombres_espn": [
+   "Southampton",
+   "West Ham United"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-29T23:54:38.060Z"
+ },
+ "E2|2026-12-29|Reading|Peterboro": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "30'",
+    "l"
+   ],
+   [
+    "88'",
+    "v"
+   ],
+   [
+    "89'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401880026",
+  "nombres_espn": [
+   "Reading",
+   "Peterborough United"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-29T23:54:38.060Z"
  }
 }
