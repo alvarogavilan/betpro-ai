@@ -1,0 +1,35 @@
+corte 0.152
+percentil 0.88                     n  938 56.2%  +7.4% z +2.44 | n 1146 52.7%  +0.9% z +0.33 | n  735 55.4%  +5.9% z +1.69
+percentil 0.9                      n  782 56.7%  +8.2% z +2.45 | n  895 53.0%  +1.4% z +0.46 | n  591 57.1%  +9.2% z +2.38
+percentil 0.92                     n  625 57.9% +10.5% z +2.83 | n  698 52.7%  +0.9% z +0.26 | n  466 57.6% +10.5% z +2.39
+percentil 0.94                     n  469 59.3% +13.0% z +3.04 | n  493 55.0%  +5.1% z +1.23 | n  327 58.3% +11.5% z +2.22
+percentil 0.95                     n  391 60.1% +14.4% z +3.08 | n  416 55.9%  +6.7% z +1.49 | n  265 60.6% +15.6% z +2.74
+percentil 0.96                     n  313 59.3% +12.8% z +2.45 | n  337 56.1%  +6.9% z +1.38 | n  221 60.9% +16.5% z +2.65
+percentil 0.97                     n  235 57.2%  +9.1% z +1.49 | n  279 56.8%  +7.9% z +1.45 | n  186 61.9% +18.0% z +2.66
+percentil 0.98                     n  157 55.9%  +6.6% z +0.88 | n  181 56.7%  +7.7% z +1.13 | n  137 63.6% +21.7% z +2.78
+cuota −3 %                         n  391 60.1% +11.0% z +2.44 | n  416 55.9%  +3.7% z +0.85 | n  265 60.6% +12.2% z +2.21
+media carrera peor                 n  391 55.3%  +5.5% z +1.17 | n  416 50.5%  -3.0% z -0.65 | n  265 56.5%  +7.7% z +1.36
+al CIERRE, cuota de cierre         n  391 57.9%  +9.2% z +2.00 | n  416 52.5%  -0.4% z -0.08 | n  265 58.1% +10.0% z +1.75
+línea media entre apertura y cierre n  391 59.5% +13.6% z +2.88 | n  416 53.8%  +3.1% z +0.67 | n  265 58.7% +12.1% z +2.11
+jun-ago                            n   87 57.5%  +9.9% z +0.97 | n  110 63.1% +19.5% z +2.28 | n   73 64.8% +22.0% z +2.09
+abr-may                            n  213 61.1% +16.9% z +2.65 | n  240 54.0%  +3.4% z +0.57 | n  158 57.8% +11.0% z +1.46
+sep-oct                            n   91 60.0% +12.8% z +1.39 | n   66 50.8%  -2.5% z -0.21 | n   34 64.7% +23.8% z +1.51
+sin Wrigley                        n  366 61.2% +16.7% z +3.47 | n  378 57.1%  +8.8% z +1.86 | n  242 59.7% +13.9% z +2.33
+solo línea que ya subió            n  192 64.5% +21.8% z +3.37 | n  218 59.9% +12.9% z +2.12 | n   97 64.9% +20.9% z +2.33
+línea que no subió                 n  199 55.7%  +7.2% z +1.08 | n  198 51.6%  -0.1% z -0.01 | n  168 58.2% +12.6% z +1.72
+fase 1 z por día 2.97 mov medio 0.27 % sube/baja 0.49 0.06 carreras−apertura 1.46 carreras−cierre 1.19 temp−normal 17.4 viento 3.5 cuota 1.916
+fase 2 z por día 1.49 mov medio 0.27 % sube/baja 0.52 0.15 carreras−apertura 0.98 carreras−cierre 0.71 temp−normal 17.6 viento 4.8 cuota 1.916
+fase 3 z por día 2.61 mov medio 0.19 % sube/baja 0.37 0.19 carreras−apertura 1.8 carreras−cierre 1.6 temp−normal 18.2 viento 4.6 cuota 1.92
+sin los 3 mejores fecha fase 1 n  377 58.8% +12.0% z +2.52
+sin los 3 mejores fecha fase 2 n  407 54.9%  +4.8% z +1.04
+sin los 3 mejores fecha fase 3 n  252 58.5% +11.7% z +1.99
+sin los 3 mejores loc fase 1 n  317 57.5%  +9.4% z +1.81
+sin los 3 mejores loc fase 2 n  339 51.4%  -1.4% z -0.27
+sin los 3 mejores loc fase 3 n  210 58.0% +10.8% z +1.66
+por año {2011: 'n   25 62.5% +18.8% z +1.03', 2012: 'n  134 60.3% +14.5% z +1.82', 2013: 'n   79 55.8%  +6.6% z +0.62', 2014: 'n   68 62.5% +19.0% z +1.73', 2015: 'n   85 61.0% +16.4% z +1.64', 2016: 'n   78 58.4% +12.2% z +1.14', 2017: 'n  106 61.2% +15.9% z +1.82', 2018: 'n   93 49.4%  -5.0% z -0.53', 2019: 'n   52 59.6% +12.4% z +1.01', 2021: 'n   87 51.8%  -0.1% z -0.01', 2024: 'n   74 47.3% -10.2% z -0.93', 2025: 'n   67 67.2% +29.6% z +2.65', 2026: 'n  124 65.3% +23.6% z +2.95'}
+sedes loc     NYY    CIN    OAK    PHI   MIN    DET    PIT    BOS    COL    CWS    CHC    CLE
+size  41.00  44.00  46.00  48.00  50.0  53.00  53.00  71.00  82.00  85.00  86.00  86.00
+mean   0.23  -0.03   0.23   0.16   0.4  -0.08   0.14   0.19  -0.06   0.04  -0.03   0.32
+fase 1 barajado dentro de sede-mes-año: real +0.144, azar media -0.006, igualan 0.0000
+fase 2 barajado dentro de sede-mes-año: real +0.067, azar media -0.036, igualan 0.0060
+fase 3 barajado dentro de sede-mes-año: real +0.156, azar media +0.041, igualan 0.0100

@@ -1402,3 +1402,10 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 - **mapa_lineas**, 360 ligas revisadas, 91 medidas, 262.301 partidos. Mide dónde se equivoca más la casa y solo después busca la causa. Encuentra solo las dos reglas del NCAAB que ya usamos (árbitros y pista): el método funciona.
 - 74 señales fuertes, repiten 30 (por azar 12). Fuera del NCAAB repiten Turquía, Portugal, China, total de Francia, total del NCAAB femenino.
 - 38 causas probadas, 0 llegan al examen ciego. La más cercana, NCAAB femenino con pista + equipos + árbitros (≥ 4 puntos): +14,7 % (n 45) y +9,1 % (n 87), se queda en z 0,92 cuando pedía 1. A papel, examen el 14/04/2027.
+
+## APROBADO: MLB con calor anormal → Más carreras a la apertura (29/12/2026, verano)
+- Campo abierto y unos 14 °F (8 °C) sobre lo normal en ese campo y mes. Entreno +14,4 % (n 391), elegir +6,7 % (416), **ciego 2024-26 +15,6 % (n 265, z 2,74)**.
+- Con la previsión de la víspera +14,3 % (n 342, z 2,84); con otro modelo (GFS) +16,2 % (n 202, z 2,53); Kalshi 2026 a precio real +15,9 % (n 133, z 1,93). 11 de 13 años en verde.
+- Contras: con media carrera peor +4 %; 2018, 2021 y 2024 a cero o en negativo; al cierre solo +5,8 %. Lo prudente es esperar un +4 a +6 %. Bet365 sin comprobar.
+- **Activada a 50 €** desde abril de 2027 (`beisbol-tiempo.mjs`, BEISBOL_CALOR). Entre 91 y 148 apuestas por temporada en 2024-26.
+- Resto de `verano`: fútbol de verano y americano con el tiempo (50 variantes, 33.985 partidos) y árbitros de la WNBA (14): 0.

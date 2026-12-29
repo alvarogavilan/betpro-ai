@@ -1,0 +1,15 @@
+todo junto (2011-21 medido + 2024-26 previsión de la víspera) n 1149 58.5% +11.6% z +4.24
+  jun-ago n  342 58.9% +12.6% z +2.50 | por mes {4: 'n  280 59.5% +13.9% z +2.49', 5: 'n  325 57.1%  +8.8% z +1.72', 6: 'n  179 57.2%  +9.0% z +1.29', 7: 'n   75 56.2%  +7.5% z +0.69', 8: 'n   88 64.4% +24.4% z +2.47', 9: 'n  199 59.0% +11.9% z +1.85', 10: 'n 3'}
+  años positivos 11 de 13 | señales por temporada 2024-26 mes     3     4     5     6     7     8     9
+temp                                         
+2024  NaN  18.0  25.0  26.0   7.0  20.0   7.0
+2025  NaN  21.0  16.0  28.0   7.0  14.0   5.0
+2026  0.0  51.0  21.0  16.0  18.0   9.0  33.0
+  días con señal al año 51 días en verde 0.53
+regla simple en 2024-26, temperatura prevista la víspera − normal, sin viento: {10: 'n  754 54.4%  +4.2% z +1.21', 12: 'n  514 56.6%  +8.4% z +2.02', 14: 'n  322 59.1% +13.2% z +2.53', 16: 'n  207 61.2% +17.3% z +2.67', 18: 'n  121 65.3% +25.3% z +3.05', 20: 'n   69 65.2% +24.7% z +2.26'}
+barajado dentro de sede-mes-año, víspera: igualan 0.003 azar medio 0.018
+Kalshi 2026 a 10-15 h, línea 0 carreras más baja: n  135 61.5% +18.2% z +2.25 cuota media 1.93 mínima rentable con el acierto visto 1.63
+Kalshi 2026 a 10-15 h, línea 1 carreras más baja: n  134 70.9% +16.1% z +2.50 cuota media 1.64 mínima rentable con el acierto visto 1.41
+Kalshi 2026 a 10-15 h, línea 2 carreras más baja: n  134 76.1%  +8.2% z +1.56 cuota media 1.43 mínima rentable con el acierto visto 1.31
+Kalshi 2026 a 10-15 h, línea 3 carreras más baja: n  134 82.8%  +5.2% z +1.25 cuota media 1.27 mínima rentable con el acierto visto 1.21
+normales guardadas 193

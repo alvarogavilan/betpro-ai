@@ -1,12 +1,12 @@
-# Béisbol con frío (universitario) y con viento en contra (primavera de la MLB) → Menos carreras. radar-betfair/src/beisbol-tiempo.mjs
-# En pausa solo apunta en papel. De febrero a mayo, cada 2 horas en horario de partidos.
+# Béisbol con frío (universitario) y viento en contra (primavera de la MLB) → Menos; MLB con calor anormal → Más (con dinero). radar-betfair/src/beisbol-tiempo.mjs
+# Las reglas en pausa solo apuntan en papel. De febrero a octubre, varias pasadas: el calor avisa entre 3 y 22 h antes.
 name: beisbol-tiempo
 on:
   workflow_dispatch:
     inputs:
       prueba: { description: 'si = enseña lo que haría, sin enviar ni apuntar', default: 'no' }
   schedule:
-    - cron: '17 12-22/2 * 2-5 *'
+    - cron: '17 6-22/2 * 2-10 *'
 permissions: { contents: write }
 concurrency: { group: beisbol-tiempo, cancel-in-progress: false }
 jobs:

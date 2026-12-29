@@ -1,0 +1,19 @@
+sin previsión de la víspera {2024: 0.0, 2025: 0.0, 2026: 0.0} corr temp víspera-oficial 0.948 sesgo 0.17
+B2a referencia (previsión archivada) n  265 60.6% +15.6% z +2.74
+B2a previsión 1 día(s) antes n  342 59.8% +14.3% z +2.84 {2024: 'n  103 52.4%  +0.6% z +0.07', 2025: 'n   91 63.7% +23.9% z +2.42', 2026: 'n  148 62.6% +18.0% z +2.45'}
+  jun-ago n  145 56.6%  +9.1% z +1.15 | cuota −3 % n  342 59.8% +11.0% z +2.24 | media carrera peor n  342 54.3%  +4.1% z +0.82 | al cierre n  342 57.8%  +9.5% z +1.90 | movimiento 0.19
+  vecino p0.9 n  731 54.9%  +5.0% z +1.43
+  vecino p0.93 n  511 58.0% +11.0% z +2.65
+  vecino p0.97 n  217 58.5% +12.2% z +1.90
+  sin 3 mejores fecha n  325 58.0% +11.1% z +2.14
+  sin 3 mejores loc n  279 57.5%  +9.9% z +1.75
+B2a previsión 2 día(s) antes n  294 58.4% +11.5% z +2.12 {2024: 'n   86 51.2%  -2.5% z -0.24', 2025: 'n   67 67.2% +29.7% z +2.65', 2026: 'n  141 58.6% +11.5% z +1.49'}
+dobles jornadas (fuera) 166
+eventos sin cruce 7 cruzados 536 por año {2026: 536}
+B2b 24 h antes: señal n   66 62.1% +17.4% z +1.53 {2026: 'n   66 62.1% +17.4% z +1.53'} | control n  170 45.9% -11.8% z -1.60 | línea−apertura 0.01 horquilla 0.021
+B2b 18 h antes: señal n  121 59.5% +15.1% z +1.74 {2026: 'n  121 59.5% +15.1% z +1.74'} | control n  277 45.1% -13.5% z -2.35 | línea−apertura 0.1 horquilla 0.013
+B2b 12 h antes: señal n  133 60.2% +15.9% z +1.93 {2026: 'n  133 60.2% +15.9% z +1.93'} | control n  302 44.0% -15.4% z -2.79 | línea−apertura 0.1 horquilla 0.012
+B2b  6 h antes: señal n  135 60.7% +15.5% z +1.93 {2026: 'n  135 60.7% +15.5% z +1.93'} | control n  307 45.0% -13.6% z -2.49 | línea−apertura 0.08 horquilla 0.011
+B2b  3 h antes: señal n  135 61.5% +17.0% z +2.13 {2026: 'n  135 61.5% +17.0% z +2.13'} | control n  307 45.3% -12.7% z -2.31 | línea−apertura 0.11 horquilla 0.011
+B2b  1 h antes: señal n  135 60.7% +15.7% z +1.95 {2026: 'n  135 60.7% +15.7% z +1.95'} | control n  307 45.6% -12.6% z -2.31 | línea−apertura 0.14 horquilla 0.011
+jun-ago n   35 60.0% +14.8% z +0.93
