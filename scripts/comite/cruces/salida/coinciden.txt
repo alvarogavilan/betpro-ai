@@ -1,0 +1,21 @@
+partidos 66393 · fases ≤2015-16, 2016-17 a 2019-20, 2020-21+ · apuesta Menos al cierre
+trío bajo sin pista                          n 1671   +5.5% z+2.40 ac 55.3% | n 1795   +5.4% z+2.44 ac 55.3% | n 2397   +5.5% z+2.87 ac 55.6% | todo n 5863   +5.5% z+4.46 ac 55.4%
+pista baja sin trío bajo                     n  193  +17.2% z+2.58 ac 61.5% | n  204   +6.3% z+0.96 ac 55.8% | n  235  +14.7% z+2.44 ac 60.5% | todo n  632  +12.8% z+3.45 ac 59.3%
+F1 las dos                                   n   19  +35.9% z+1.82 ac 72.2% | n   19  +15.8% z+0.74 ac 61.1% | n   14  -12.8% z-0.51 ac 46.2% | todo n   52  +15.4% z+1.22 ac 61.2%
+F2 pista baja y trío ALTO (se contradicen)   n   17  +12.3% z+0.52 ac 58.8% | n   13  -18.9% z-0.72 ac 41.7% | n   40  +11.4% z+0.78 ac 59.0% | todo n   70   +6.0% z+0.54 ac 55.9%
+   pista baja y trío por encima de la mediana n   99  +30.2% z+3.38 ac 68.4% | n   94   +8.8% z+0.91 ac 57.1% | n  126  +21.3% z+2.62 ac 64.0% | todo n  319  +20.4% z+3.99 ac 63.4%
+   pista baja y trío por debajo              n  113   +9.0% z+1.01 ac 57.1% | n  129   +5.9% z+0.71 ac 55.6% | n  123   +4.9% z+0.57 ac 55.4% | todo n  365   +6.5% z+1.33 ac 56.0%
+F4 trío bajo + los dos jugaron ayer          n   55   +0.7% z+0.05 ac 52.7% | n   44   -4.5% z-0.31 ac 50.0% | n   70   -6.0% z-0.52 ac 49.3% | todo n  169   -3.4% z-0.47 ac 50.6%
+   trío bajo, nadie jugó ayer                n 1605   +6.3% z+2.68 ac 55.7% | n 1750   +5.6% z+2.48 ac 55.3% | n 2291   +5.9% z+3.00 ac 55.9% | todo n 5646   +5.9% z+4.72 ac 55.7%
+F1 diferencia coincidir − una sola: +9.2 puntos de ROI, z 0.73
+F3 recta de ENTRENO: -0.07 + 1.01·trío + 0.31·pista
+   fase 1: importe fijo n 1883   +7.0% z+3.24 ac 56.1% | según la señal (0,5 a 2 importes) ROI +5.9 % z +2.58
+      por fuerza {'floja': 'n  628  +13.1% z+3.52 ac 59.3%', 'media': 'n  627   +1.3% z+0.34 ac 53.1%', 'fuerte': 'n  628   +6.7% z+1.79 ac 55.9%'}
+   fase 2: importe fijo n 2018   +5.6% z+2.68 ac 55.4% | según la señal (0,5 a 2 importes) ROI +5.6 % z +2.53
+      por fuerza {'floja': 'n  673   +3.6% z+0.98 ac 54.3%', 'media': 'n  672   +6.7% z+1.85 ac 55.9%', 'fuerte': 'n  673   +6.6% z+1.81 ac 55.9%'}
+   fase 3: importe fijo n 2646   +6.2% z+3.41 ac 56.0% | según la señal (0,5 a 2 importes) ROI +5.9 % z +3.04
+      por fuerza {'floja': 'n  882   +6.1% z+1.92 ac 56.0%', 'media': 'n  882   +9.4% z+2.98 ac 57.7%', 'fuerte': 'n  882   +3.2% z+1.02 ac 54.4%'}
+
+F5 con Menos previo (trío o pista) y el modelo del descanso en contra
+  SBR: Más 2.ª parte n  535   -3.2% z-0.79 ac 50.7% | el Menos previo de esos partidos n  535   +1.2% z+0.29 ac 53.0% | de los demás n 2508   +6.7% z+3.53 ac 55.9%
+  Kalshi: Más 2.ª parte n   72  -25.0% z-2.29 ac 40.3% | el Menos previo de esos partidos n   85   +5.3% z+0.51 ac 55.3% | de los demás n  533  +12.8% z+3.14 ac 59.1%

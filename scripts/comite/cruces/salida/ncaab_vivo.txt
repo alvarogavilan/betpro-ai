@@ -1,0 +1,23 @@
+recta congelada (ENTRENO): -0.06 + 0.91·modelo + 0.47·trío
+partidos con todo 4925 {'2025-26': 3173, '2026-27': 1752} · 2.ª parte real − línea viva 0.84 desv 12.3
+línea viva ~ [ 2.441  0.047  0.487  0.042 -0.015] puntos reales ~ [10.087  0.158  0.388  0.056 -0.086] (cte, puntos 1.ª, total previo, ritmo, puntería)
+sin elegir Más n 4068   -5.6% z-3.75 ac 50.2% Menos n 4068   -6.7% z-4.50 ac 49.8%
+C1 modelo con trío 5 % → Menos                 n  280   -2.6% z-0.47 ac 52.1% {'2025-26': 'n   94   +4.2% z+0.43 ac 56.4%', '2026-27': 'n  186   -6.1% z-0.87 ac 50.0%'}
+      contra la línea media a 1,909 n  360   +1.6% z+0.32 ac 53.2% | a 1,83 n  360   -2.5% z-0.53 ac 53.2% | ½ punto peor a 1,87 n  360   -5.7% z-1.16 ac 50.4%
+C1 modelo con trío 5 % → Más                   n  227  +14.8% z+2.38 ac 60.8% {'2025-26': 'n  128  +18.3% z+2.21 ac 62.5%', '2026-27': 'n   99  +10.2% z+1.08 ac 58.6%'}
+      contra la línea media a 1,909 n  295  +15.5% z+2.86 ac 60.5% | a 1,83 n  295  +10.8% z+2.07 ac 60.5% | ½ punto peor a 1,87 n  295   +7.1% z+1.32 ac 57.3%
+      sin las que ya elige la regla activa A2  n  107   +5.6% z+0.61 ac 56.1% {'2025-26': 'n   57  +15.7% z+1.26 ac 61.4%', '2026-27': 'n   50   -5.8% z-0.43 ac 50.0%'}
+C1 modelo con trío 10 % → Menos                n  456   -7.0% z-1.58 ac 49.6% {'2025-26': 'n  181   -3.4% z-0.48 ac 51.9%', '2026-27': 'n  275   -9.4% z-1.64 ac 48.0%'}
+      contra la línea media a 1,909 n  565   -3.3% z-0.83 ac 50.6% | a 1,83 n  565   -7.3% z-1.90 ac 50.6% | ½ punto peor a 1,87 n  565   -9.8% z-2.49 ac 48.2%
+C1 modelo con trío 10 % → Más                  n  436  +14.0% z+3.15 ac 60.6% {'2025-26': 'n  252  +15.2% z+2.59 ac 61.1%', '2026-27': 'n  184  +12.4% z+1.81 ac 59.8%'}
+      contra la línea media a 1,909 n  536  +14.2% z+3.50 ac 59.8% | a 1,83 n  536   +9.4% z+2.44 ac 59.8% | ½ punto peor a 1,87 n  536   +6.2% z+1.56 ac 56.8%
+      sin las que ya elige la regla activa A2  n  268  +10.9% z+1.91 ac 59.0% {'2025-26': 'n  152  +13.7% z+1.82 ac 60.5%', '2026-27': 'n  116   +7.3% z+0.83 ac 56.9%'}
+C2 trío 5 % bajo + modelo 10 % bajo → Menos    n   89   -3.8% z-0.37 ac 50.6% {'2025-26': 'n   24  +19.6% z+1.00 ac 62.5%', '2026-27': 'n   65  -12.4% z-1.05 ac 46.2%'}
+      contra la línea media a 1,909 n  112   -2.0% z-0.22 ac 51.4% | a 1,83 n  112   -6.0% z-0.69 ac 51.4% | ½ punto peor a 1,87 n  112   -6.5% z-0.73 ac 50.0%
+C10 los dos + modelo < 0 → Menos               n   18   -8.9% z-0.40 ac 50.0% {'2025-26': 'n   12   +7.6% z+0.27 ac 58.3%', '2026-27': 'n    6  -41.7% z-1.13 ac 33.3%'}
+      contra la línea media a 1,909 n   24  -12.5% z-0.63 ac 45.8% | a 1,83 n   24  -16.1% z-0.85 ac 45.8% | ½ punto peor a 1,87 n   24  -14.3% z-0.74 ac 45.8%
+Kalshi: puntos − línea = 0.38 + 0.62(±0.11)·predicción
+  informativo, Más con predicción 0-1 n 1060  -10.3% z-3.54 ac 47.7% | Menos con − n  628   +0.6% z+0.17 ac 53.8%
+  informativo, Más con predicción 1-2 n 1069   -4.5% z-1.54 ac 50.9% | Menos con − n  257  -10.6% z-1.81 ac 47.9%
+  informativo, Más con predicción 2-3 n  481   +8.0% z+1.87 ac 57.6% | Menos con − n  112   +0.8% z+0.09 ac 53.6%
+  informativo, Más con predicción 3-99 n  130  +16.5% z+2.01 ac 61.5% | Menos con − n   44   -6.3% z-0.44 ac 50.0%

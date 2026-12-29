@@ -1,0 +1,22 @@
+
+NBA: 1276 partidos, fases [639, 324, 313] 2025-05-11 2026-12-14 | sin elegir Más n 1276   -7.2% z-2.73 ac 49.1% Menos n 1276   -3.2% z-1.18 ac 50.9%
+   D1 ritmo 20 % alto → Más                   ENT n  128   -6.8% z-0.82 ac 50.0% | ELE n   68   +3.3% z+0.29 ac 54.4%
+   D2 ritmo 20 % bajo → Menos                 ENT n  128   -4.0% z-0.48 ac 51.6% | ELE n   51  +17.2% z+1.28 ac 60.8%
+   D3 ritmo alto + mala puntería → Más        ENT n  170   -3.1% z-0.42 ac 51.8% | ELE n   94  -14.2% z-1.43 ac 44.7%
+   D4 ritmo bajo + buena puntería → Menos     ENT n  171   +5.0% z+0.68 ac 55.0% | ELE n   84   +3.5% z+0.33 ac 53.6%
+  control liquidación 1.0
+
+WNBA: 309 partidos, fases [154, 78, 77] 2026-05-10 2026-10-29 | sin elegir Más n  309   +6.1% z+1.12 ac 55.7% Menos n  309  -14.9% z-2.71 ac 44.3%
+   D1 ritmo 20 % alto → Más                   ENT n   31  +10.6% z+0.61 ac 58.1% | ELE n    8  +21.4% z+0.60 ac 62.5%
+   D2 ritmo 20 % bajo → Menos                 ENT n   31   -8.8% z-0.50 ac 48.4% | ELE n   21  -15.5% z-0.70 ac 42.9%
+   D3 ritmo alto + mala puntería → Más        ENT n   37  +13.3% z+0.84 ac 59.5% | ELE n   13  +35.1% z+1.34 ac 69.2%
+   D4 ritmo bajo + buena puntería → Menos     ENT n   37  -20.4% z-1.25 ac 40.5% | ELE n   28  -14.7% z-0.78 ac 42.9%
+  control liquidación 1.0
+
+NCAA femenino: 258 partidos, fases [136, 67, 55] 2026-03-20 2026-12-22 | sin elegir Más n  258   -6.2% z-1.05 ac 49.6% Menos n  258   -4.7% z-0.79 ac 50.4%
+   D1 ritmo 20 % alto → Más                   ENT n   28  +20.3% z+1.17 ac 64.3% | ELE n   14   -6.8% z-0.26 ac 50.0%
+   D2 ritmo 20 % bajo → Menos                 ENT n   28   -0.8% z-0.04 ac 53.6% | ELE n   18   -4.5% z-0.19 ac 50.0%
+   D3 ritmo alto + mala puntería → Más        ENT n   35   +7.0% z+0.43 ac 57.1% | ELE n   17   +1.3% z+0.05 ac 52.9%
+   D4 ritmo bajo + buena puntería → Menos     ENT n   35   +3.0% z+0.18 ac 54.3% | ELE n   20   -7.2% z-0.33 ac 50.0%
+
+variantes 12 · pasan las dos primeras 0 · por azar se esperan ~0.3
