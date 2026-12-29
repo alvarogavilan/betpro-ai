@@ -15203,5 +15203,29 @@
   "lon": -122.6667,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Al-Wehda Mecca|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 21.4266,
+  "lon": 39.8256,
+  "fuente": "ciudad-equipo:Mecca",
+  "cubierta": false
+ },
+ "Seawolf Sports Complex|Anchorage|USA": {
+  "nombre": "Seawolf Sports Complex",
+  "ciudad": "Anchorage",
+  "pais": "USA",
+  "capacidad": 750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 61.1903,
+  "lon": -149.8281,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
