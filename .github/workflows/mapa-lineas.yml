@@ -3,7 +3,7 @@ name: mapa-lineas
 on:
   workflow_dispatch:
     inputs:
-      script: { description: "censo.py o ligas.py", default: censo.py, type: choice, options: [censo.py, ligas.py] }
+      script: { description: "censo.py o ligas.py", default: censo.py, type: choice, options: [censo.py, ligas.py, sonda.py] }
       trozos: { description: "lista JSON de trozos", default: "[0,1,2,3]" }
       total: { description: "número total de trozos", default: "4" }
       nombre: { description: "nombre de la tanda", default: censo }
