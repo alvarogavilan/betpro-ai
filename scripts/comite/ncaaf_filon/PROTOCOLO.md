@@ -57,3 +57,9 @@ Misma regla sin tocar (≥ 30 mph a la hora del saque, aire libre, Menos a la l�
 
 ## Segunda confirmación (29/12): confirma por los pelos; sigue sin aprobar
 FBS 2006-09 +12,2 % (n 97, z 1,27); con equipo FCS 2021-26 +9,3 % (n 124, z 1,09); juntos **+10,6 %, n 221, z 1,66** (pedía 1,65). Umbrales vecinos: ≥ 28 solo +1,6 %, ≥ 32 +15,3 %. El listón original (z ≥ 2,4 en ciego) no se cumplió: **solo papel, regla congelada**. Resumen conjunto en salida/rafagas_resumen.txt.
+
+## Revisión aparte con la previsión de la víspera (escrita el 29/12 ANTES de ver resultados)
+Todos los partidos al aire libre con línea de total, de agosto de 2021 a diciembre de 2026 (FBS y con equipo FCS). Previsión GFS de las 12 UTC del día anterior, ráfaga en superficie a la hora del saque, en las coordenadas de la sede (quitando sedes cuyo estado no coincide con el que da ESPN).
+- **Principal:** el umbral de GFS que elige el mismo número de partidos que Open-Meteo ≥ 30 mph en los partidos con ambos datos (se fija sin mirar puntos). Menos a la línea mediana, 1,909.
+- Informativo: GFS ≥ 30 fijo; las que coinciden y las que no; medio punto y un punto peor; cuota real.
+- **Pasa a dinero** solo si la principal da ROI > 0 con z ≥ 2 y n ≥ 100, y sigue en positivo con un punto peor. Si no, papel.
