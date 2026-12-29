@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.4-401880684",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-29T21:23:32.529Z",
+ "inicio": "2026-12-29T21:23:32.529Z",
+ "partido": "Grimsby Town – Oldham Athletic",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 83)",
+ "cuota": 1.54,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.4",
+  "evento": "401880684",
+  "dia": "2026-12-29",
+  "minuto": 83,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
