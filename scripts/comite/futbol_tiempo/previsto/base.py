@@ -45,6 +45,9 @@ def cargar(D,min_fecha=None):
     for a,b in(('PC>2.5','PC<2.5'),('AvgC>2.5','AvgC<2.5'),('Avg>2.5','Avg<2.5'),('BbAv>2.5','BbAv<2.5')):   # pareja de la misma casa
         ok=(T[a]>1)&(T[b]>1)&T.oO.isna(); T['oO']=T.oO.where(~ok,T[a]); T['oU']=T.oU.where(~ok,T[b])
     T['pu']=pot(T.oO.values,T.oU.values)[1]; T['l0']=lam(T.pu)
+    a,b=pd.Series(np.nan,index=T.index),pd.Series(np.nan,index=T.index)   # lo mismo solo con cuotas previas (para apostar a la previa sin fuga)
+    for x,y in(('P>2.5','P<2.5'),('Avg>2.5','Avg<2.5'),('BbAv>2.5','BbAv<2.5')): ok=(T[x]>1)&(T[y]>1)&a.isna(); a=a.where(~ok,T[x]); b=b.where(~ok,T[y])
+    T['l0p']=lam(pot(a.values,b.values)[1])
     O=pd.DataFrame(np.nan,index=T.index,columns=list('HDA'))
     for x in('PSC','AvgC','PS','Avg','BbAv'):
         q=T[[x+c for c in 'HDA']].where(lambda z:z>1.0); q.columns=list('HDA'); O=O.where(O.notna().all(axis=1),q)

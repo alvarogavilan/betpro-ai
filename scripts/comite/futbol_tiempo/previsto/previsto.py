@@ -27,13 +27,15 @@ def trabajo(a):
     def idx(u):
         x=pide(u+'.idx'); return [l.split(':') for l in x.decode().splitlines()] if x else []
     need=set()
+    G1=fuente(d)=='g1'; r6=lambda s:max(6,6*round(s/6))   # ese archivo solo trae pasos de 6 h: se usa el más cercano
     for k,la,lo,s in Q:
+        if G1: need|={(x,r6(s)) for x in 'uvtp'}; continue
         need|={(x,s) for x in 'uvgt'}|({('p',s+3)} if s%6==3 else {('p',s),('p',s-3),('p',s+3)})
     if L24: need|={('p',h) for h in(6,12,18,24)}
     us=sorted({url(d,x,s) for x,s in need}); IDX=dict(zip(us,ex.map(idx,us)))
     def baja(xs):
         x,s=xs
-        if s<=0: return xs,None
+        if s<=0 or (x=='g' and fuente(d)=='g1'): return xs,None
         u=url(d,x,s); L=IDX[u]; s0=6*((s-1)//6); q=f'{s0}-{s} hour acc fcst' if x=='p' else f'{s} hour fcst'
         c=[i for i,l in enumerate(L) if l[3]==V[x][0] and l[4]==V[x][1] and l[5]==q]
         if not c: return xs,None
@@ -55,8 +57,10 @@ def trabajo(a):
         return float((1-fy)*((1-fx)*c[i,j%nx]+fx*c[i,j2])+fy*((1-fx)*c[i2,j%nx]+fx*c[i2,j2]))
     o=[]
     for k,la,lo,s in Q:
+        if G1: S=s; s=r6(s)
         r={x:pt((x,s),la,lo) for x in 'uvgt'}; p=[pt(('p',h),la,lo) for h in(s-3,s,s+3)]
-        if s%6==3: ll=p[2]
+        if G1: ll=p[1]; s=S
+        elif s%6==3: ll=p[2]
         else: ll=None if None in p[1:] or (p[0] is None and s>3) else p[1]-(p[0] or 0)+p[2]
         o.append([k,s]+[None if r[x] is None else round(r[x],2) for x in 'uvgt']+[None if ll is None else round(max(ll,0),2)])
     o24=[]

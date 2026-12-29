@@ -36,13 +36,13 @@ def X(q):
     n={'c':'A','p':'B'}[q]; v,g,t,r=T['v'+n],T['g'+n].fillna(T['v'+n]*1.7),T['t'+n],T['r'+n]; return np.c_[np.ones(len(T)),v/20,(v/20)**2,g/40,np.log1p(r),np.log1p(T.p48.fillna(0)),(t<=0)*1.,t.clip(lower=20)/10-2,((t<=1.5)&(r>=1))*1.]
 from scipy.stats import poisson
 for q in 'cp':
-    A=X(q); ok=np.isfinite(A).all(1)&T.l0.notna().values&eu.values; pu=np.full(len(T),np.nan); de={'E':['E'],'L':['E'],'C':['E','L']}
+    l0=T.l0 if q=='c' else T.l0p; A=X(q); ok=np.isfinite(A).all(1)&l0.notna().values&eu.values; pu=np.full(len(T),np.nan); de={'E':['E'],'L':['E'],'C':['E','L']}
     for f in 'ELC':
         if f=='C' and not CI: continue
         k=ok&T.fase.isin(de[f]).values; w=np.zeros(A.shape[1])
         for _ in range(15):
-            mu=T.l0.values[k]*np.exp(A[k]@w); w+=np.linalg.solve((A[k]*mu[:,None]).T@A[k],A[k].T@(T.g.values[k]-mu))
-        j=ok&(T.fase==f).values; pu[j]=poisson.cdf(2,T.l0.values[j]*np.exp(A[j]@w))
+            mu=l0.values[k]*np.exp(A[k]@w); w+=np.linalg.solve((A[k]*mu[:,None]).T@A[k],A[k].T@(T.g.values[k]-mu))
+        j=ok&(T.fase==f).values; pu[j]=poisson.cdf(2,l0.values[j]*np.exp(A[j]@w))
         if f!='E': print('modelo',q,f,'coef',dict(zip(['cte','v','v2','racha','lluvia','48h','≤0','calor','nieve'],w.round(3))))
     for x,p in(('menos',pu),('mas',1-pu)):
         for u in(0,.02,.04): V[f'modelo EV>{u:.0%} · {x} · {q}']=(p*T[f'{q}_{x}'].values-1>u,f'{q}:{x}')
