@@ -1,0 +1,20 @@
+FBS 14286 sin huso 304 {0.0: 8677, -1.0: 2198, 1.0: 2107, 2.0: 335, -2.0: 311, -3.0: 165, 3.0: 160, 4.0: 11, -4.0: 9, -5.0: 4, 5.0: 3, -6.0: 1, 6.0: 1} {1: 6041, 2: 2972, 3: 5273}
+visitante no favorito pierde 1 h, semana ≥ 10 → local              | n   201  51.0%   -2.6% z -0.39 | n    96  47.9%   -8.4% z -0.87
+visitante no favorito pierde 1 h, semana ≥ 10 → visitante          | n   201  49.0%   -6.4% z -0.95 | n    96  52.1%   -0.5% z -0.05
+visitante no favorito pierde 1 h, semana ≥ 10 → Menos              | n   201  45.7%  -12.6% z -1.88 | n    96  49.5%   -5.4% z -0.56
+visitante no favorito pierde 1 h, semana ≥ 10 → Más                | n   201  54.3%   +3.6% z +0.53 | n    96  50.5%   -3.4% z -0.35
+visitante no favorito pierde 1 h, todas → local                    | n   547  51.2%   -2.2% z -0.55 | n   273  48.9%   -6.6% z -1.15
+visitante no favorito pierde 1 h, todas → visitante                | n   547  48.8%   -6.8% z -1.67 | n   273  51.1%   -2.4% z -0.42
+visitante no favorito pierde 1 h, todas → Menos                    | n   547  51.6%   -1.5% z -0.37 | n   273  53.0%   +1.1% z +0.20
+visitante no favorito pierde 1 h, todas → Más                      | n   547  48.4%   -7.4% z -1.84 | n   273  47.0%  -10.1% z -1.76
+visitante húmedo en estado seco → local                            | n   343  48.1%   -8.1% z -1.58 | n   149  53.1%   +1.4% z +0.18
+visitante húmedo en estado seco → visitante                        | n   343  51.9%   -0.9% z -0.17 | n   149  46.9%  -10.1% z -1.32
+visitante húmedo en estado seco → Menos                            | n   343  50.7%   -3.1% z -0.61 | n   149  55.4%   +5.7% z +0.74
+visitante húmedo en estado seco → Más                              | n   343  49.3%   -5.9% z -1.15 | n   149  44.6%  -14.8% z -1.90
+visitante seco en estado húmedo → local                            | n   408  52.9%   +0.9% z +0.19 | n   180  51.7%   -1.3% z -0.19
+visitante seco en estado húmedo → visitante                        | n   408  47.1%   -9.9% z -2.10 | n   180  48.3%   -7.7% z -1.08
+visitante seco en estado húmedo → Menos                            | n   408  47.0%  -10.1% z -2.15 | n   180  51.4%   -1.9% z -0.26
+visitante seco en estado húmedo → Más                              | n   408  53.0%   +1.1% z +0.24 | n   180  48.6%   -7.2% z -1.01
+
+NCAAF: variantes 16 · pasan ENTRENO+ELEGIR 0 (azar ~0.4)
+

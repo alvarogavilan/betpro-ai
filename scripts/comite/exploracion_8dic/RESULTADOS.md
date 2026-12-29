@@ -1392,3 +1392,8 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 - **Cruces al descanso** (cruces, 69 variantes): la ampliación del aviso NCAAB y el Menos de la NBA, en papel.
 - **Sófbol y árbitros de béisbol universitario:** ESPN no da los datos.
 **Lección:** toda regla de tiempo se examina con la previsión de la víspera, no con el tiempo guardado.
+
+## Minero automático y rastreo mundial (29/12/2026)
+- **Minero antes del partido** (minero, 128.759 partidos de 7 ligas, 62 pistas, 3 modelos, 126 combinaciones): 6 a ciego, 0 aprueban. La línea de cierre se deja mejorar menos que el margen de la casa.
+- **Minero al descanso** (33.891 NCAAB y 19.193 NBA): NBA nada; NCAAB total con árboles +12,5 % elegir, +9,3 % ciego, +13,1 % a precio real; lo que no manda ya la regla activa, +10,6 / +2,7 / +10,1 % (z 1,27). Papel, examen el 9/03/2027.
+- **Rastreo mundial** (rastreo, 73 ideas nuevas en 9 idiomas, 10 probadas, 84 variantes): 1 a ciego (NCAAB desde las 21 h → Menos) y falla, −1,2 %.
