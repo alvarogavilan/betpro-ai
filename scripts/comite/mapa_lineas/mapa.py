@@ -4,6 +4,18 @@ import numpy as np, pandas as pd
 from statistics import NormalDist
 ND=NormalDist(); PH=np.vectorize(ND.cdf); IN=np.vectorize(ND.inv_cdf)
 B=pd.read_pickle(sys.argv[1]); MIN=int(sys.argv[3]) if len(sys.argv)>3 else 300
+from functools import lru_cache
+LG=np.array([math.lgamma(k+1) for k in range(26)]); KS=np.arange(26)
+@lru_cache(None)
+def lam(L,p):
+    """media de Poisson que da la prob. de Más p (sin nulos) en la línea L: en goles la media va por encima de la línea"""
+    a,b=.05,15.
+    for _ in range(40):
+        m=(a+b)/2; P=np.exp(KS*math.log(m)-m-LG); o=P[KS>L].sum(); u=P[KS<L].sum(); a,b=(m,b) if o/(o+u)<p else (a,m)
+    return (a+b)/2
+def cuarto(x,q):
+    """beneficio con líneas de cuarto (media apuesta a cada lado)"""
+    return np.where(x>=.5,q-1,np.where(x==.25,(q-1)/2,np.where(x==0,0,np.where(x==-.25,-.5,-1))))
 def zcl(x,y,g,cte=True):
     """pendiente de y sobre x con error agrupado por día; sin x: media"""
     if x is None: X=np.ones((len(y),1))
@@ -45,8 +57,8 @@ def mide(l,G,merc):
     G=G.copy(); med=G.t.quantile(.5); n0=len(G); A=G[G.t<=med]; y0=A.d.min(); r=dict(liga=l,dep=G.dep.iloc[0],mercado=merc,n_total=n0,desde=G.d.min(),hasta=G.d.max(),n=len(A),mitad=str(med)[:10])
     td=A.t.values.astype('datetime64[D]').astype(int); d=A.d.values
     if merc=='total':
-        pto=(A.ph+A.pa-A.to).values; tot=(A.ph+A.pa).values; L=A.to.values.copy(); po=(1/A.qo/(1/A.qo+1/A.qu)).values.astype(float); sd=np.std(pto); po=np.where(np.isfinite(po),po,.5); L=L+sd*IN(np.clip(po,.02,.98)); y=tot-L; M=(A.eh+A.ea).values
-        qo=np.where(A.qo.isna(),1.87,A.qo); qu=np.where(A.qu.isna(),1.87,A.qu); q=np.where(pto>0,qo-1,np.where(pto<0,-1,0)); u=np.where(pto<0,qu-1,np.where(pto>0,-1,0))
+        pto=(A.ph+A.pa-A.to).values; tot=(A.ph+A.pa).values; L=A.to.values.copy(); po=(1/A.qo/(1/A.qo+1/A.qu)).values.astype(float); sd=np.std(pto); po=np.where(np.isfinite(po),po,.5); L=np.array([lam(float(a),round(float(b),3)) for a,b in zip(L,po)]) if A.dep.iloc[0] in('soccer','hockey') else L+sd*IN(np.clip(po,.02,.98)); y=tot-L; ses=np.where(pto!=0,(pto>0)-po,0.); M=(A.eh+A.ea).values
+        qo=np.where(A.qo.isna(),1.87,A.qo); qu=np.where(A.qu.isna(),1.87,A.qu); q=cuarto(pto,qo); u=cuarto(-pto,qu)
         r.update(linea=round(np.mean(A.to),2),pct_mas=round(100*(pto>0).sum()/max(1,(pto!=0).sum()),1),roi_mas=round(100*q.mean(),1),roi_menos=round(100*u.mean(),1),con_cuota=round(float(A.qo.notna().mean()),2)); sg=lambda e:1
     elif merc=='handicap':
         m=(A.ph-A.pa).values; L=-A.sp.values; y=m-L; M=(A.eh-A.ea).values; sd=np.std(y); qh=np.where(A.qh.isna(),1.87,A.qh); qa=np.where(A.qa.isna(),1.87,A.qa); fh=L>0; pl=np.where(y>0,qh-1,np.where(y<0,-1,0)); pv=np.where(y<0,qa-1,np.where(y>0,-1,0)); w=L!=0
@@ -60,8 +72,8 @@ def mide(l,G,merc):
     def mete(nom,x,ok,cent=True):
         nonlocal F
         if ok.sum()<100 or (x is not None and np.std(x[ok])==0): return
-        b,s,z=zcl(None if x is None else x[ok],y[ok],d[ok]); Z[nom]=z; r['b_'+nom]=round(b,3); r['z_'+nom]=round(z,2); r['n_'+nom]=int(ok.sum()); F+=max(0,z*z-1)/ok.sum()
-    todo=np.ones(len(y),bool); ok=np.isfinite(M)&(A.ju.values>=4); mete('sesgo',None,todo)
+        b,s,z=zcl(None if x is None else x[ok],y[ok],d[ok]); Z[nom]=z; r['b_'+nom]=round(b,3); r['z_'+nom]=round(z,2); r['n_'+nom]=int(ok.sum()); F+=(max(0,z*z-1)/ok.sum() if z>0 or nom in('sesgo','favorito','modelo') else 0)   # memoria: solo cuenta si persiste (z > 0)
+    todo=np.ones(len(y),bool); ok=np.isfinite(M)&(A.ju.values>=4); y0y=y; y=ses if merc=='total' else y; mete('sesgo',None,todo); y=y0y
     if lado and merc!='ganador' : mete('favorito',L,todo)
     if merc=='ganador': mete('favorito',L,todo)
     mete('modelo',np.where(ok,M-L,0),ok)
