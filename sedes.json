@@ -15622,5 +15622,89 @@
   "lon": 120.441,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Levy Tennis Pavilion - Court 04|Philadelphia, PA|USA": {
+  "nombre": "Levy Tennis Pavilion - Court 04",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9524,
+  "lon": -75.1636,
+  "fuente": "geocoding:Philadelphia",
+  "cubierta": null
+ },
+ "Levy Tennis Pavilion - Court 03|Philadelphia, PA|USA": {
+  "nombre": "Levy Tennis Pavilion - Court 03",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9524,
+  "lon": -75.1636,
+  "fuente": "geocoding:Philadelphia",
+  "cubierta": null
+ },
+ "Levy Tennis Pavilion - Court 01|Philadelphia, PA|USA": {
+  "nombre": "Levy Tennis Pavilion - Court 01",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9524,
+  "lon": -75.1636,
+  "fuente": "geocoding:Philadelphia",
+  "cubierta": null
+ },
+ "Levy Tennis Pavilion - Court 02|Philadelphia, PA|USA": {
+  "nombre": "Levy Tennis Pavilion - Court 02",
+  "ciudad": "Philadelphia, PA",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9524,
+  "lon": -75.1636,
+  "fuente": "geocoding:Philadelphia",
+  "cubierta": null
+ },
+ "Crisler Center|Ann Arbor, MI|USA": {
+  "nombre": "Crisler Center",
+  "ciudad": "Ann Arbor, MI",
+  "pais": "USA",
+  "capacidad": 12707,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.265,
+  "lon": -83.7468,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rec Hall|University Park|USA": {
+  "nombre": "Rec Hall",
+  "ciudad": "University Park",
+  "pais": "USA",
+  "capacidad": 6502,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.7958,
+  "lon": -77.8694,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pinnacle Bank Arena|Lincoln, NE|USA": {
+  "nombre": "Pinnacle Bank Arena",
+  "ciudad": "Lincoln, NE",
+  "pais": "USA",
+  "capacidad": 15147,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.8178,
+  "lon": -96.7133,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
