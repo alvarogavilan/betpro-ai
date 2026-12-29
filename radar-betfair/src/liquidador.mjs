@@ -120,7 +120,7 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     let j; try { j = await json(fetchFn, `${ESPN}/basketball/mens-college-basketball/summary?event=${R.evento}`); } catch { return null; }
     return (await import('./ncaab-aviso.mjs')).veredicto(j, R);
   }
-  if (r.tipo === 'beisbol') {   // frío y viento: total de carreras con el resumen de ESPN
+  if (r.tipo === 'beisbol') {   // frío, viento y calor: total de carreras con el resumen de ESPN
     let j; try { j = await json(fetchFn, `${ESPN}/baseball/${R.liga}/summary?event=${R.evento}`); } catch { return null; }
     const v = (await import('./ncaab-aviso.mjs')).veredicto(j, R); if (!v || v.estado === 'nula') return v;
     v.detalle = v.detalle.replace('puntos', 'carreras');
@@ -268,7 +268,7 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   const de = ct.filter((r) => r.tipo === 'descanso' && !r.papel);
   if (de.length) l.push(`⏸️ <b>Descanso NCAAB desde el inicio:</b> ${de.filter((r) => r.estado === 'ganada').length} de ${de.length} acertadas · ${eu(de.reduce((s, r) => s + beneficio(r), 0))}`);
   const bb = ct.filter((r) => r.tipo === 'beisbol' && !r.papel);
-  if (bb.length) l.push(`⚾ <b>Béisbol (frío y viento) desde el inicio:</b> ${bb.filter((r) => r.estado === 'ganada').length} de ${bb.length} acertadas · ${eu(bb.reduce((s, r) => s + beneficio(r), 0))}`);
+  if (bb.length) l.push(`⚾ <b>Béisbol (tiempo) desde el inicio:</b> ${bb.filter((r) => r.estado === 'ganada').length} de ${bb.length} acertadas · ${eu(bb.reduce((s, r) => s + beneficio(r), 0))}`);
   const cb = ct.filter((r) => r.tipo === 'cubierto');
   if (cb.length) l.push(`💰 <b>Pago anticipado cubierto desde el inicio:</b> ${cb.filter((r) => r.premio).length} premios en ${cb.length} · ${eu(cb.reduce((s, r) => s + beneficio(r), 0))}`);
   if (dobles) l.push(dobles);

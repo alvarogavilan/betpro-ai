@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, REGLAS } from '../src/beisbol-tiempo.mjs';
+import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, empuje, aperturaDe, REGLAS } from '../src/beisbol-tiempo.mjs';
 import { resultado, textoDia } from '../src/liquidador.mjs';
 import { leer } from '../src/registro.mjs';
 import { especialistaDe } from '../src/vigilante.mjs';
@@ -37,9 +37,30 @@ test('avisa solo si se cumple, una vez, y en pausa va a papel', async () => {
   const r = leer(l2, 3000).find((x) => /viento/.test(x.id)); assert.equal(especialistaDe(r), 'BEISBOL_VIENTO');
   const J = (h, a, p = 9) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } }) });
   const x = await resultado(r, J(4, 0)); assert.equal(x.estado, 'ganada'); assert.match(x.detalle, /carreras/); assert.equal((await resultado(r, J(9, 8))).estado, 'perdida'); assert.equal((await resultado(r, J(1, 0, 6))).estado, 'nula');
-  assert.match(textoDia('2027-02-27', [{ ...r, ...x }], [{ ...r, ...x }], [{ ...r, ...x }]), /Béisbol \(frío y viento\) desde el inicio:<\/b> 1 de 1/);
+  assert.match(textoDia('2027-02-27', [{ ...r, ...x }], [{ ...r, ...x }], [{ ...r, ...x }]), /Béisbol \(tiempo\) desde el inicio:<\/b> 1 de 1/);
 });
 test('con calor y viento a favor no hay nada', async () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')); let n = 0;
   const mod = await import('../src/beisbol-tiempo.mjs?limpio'); assert.equal(await mod.avisar(d, { ahora: T, f: red(20, 9, 281.7), enviar: async () => { n++; return true; }, id: () => 1, sinc: () => {}, log: () => {}, pausa: () => false }), 0); assert.equal(n, 0); assert.equal(leer(d, 3000).length, 0);
+});
+
+test('calor en la MLB: usa la previsión de la víspera y la línea de apertura, y avisa a Más', async () => {
+  const campo = ['X', 1, 1, 0, { 6: 70 }], R = REGLAS.calor;
+  assert.ok(empuje(campo, '2027-06-10T23:05:00Z', { temp: 84, fuera: 0 }).valor < R.corte); assert.ok(empuje(campo, '2027-06-10T23:05:00Z', { temp: 84.2, fuera: 0 }).valor >= R.corte);
+  assert.equal(empuje(campo, '2027-07-10T23:05:00Z', { temp: 99, fuera: 0 }), null); assert.ok(empuje(campo, '2027-07-01T02:05:00Z', { temp: 90, fuera: 0 }));   // aún es 30 de junio allí
+  assert.equal(aperturaDe([{ provider: { name: 'DraftKings' }, open: { total: { american: '8.5' } } }]), 8.5); assert.equal(aperturaDe([{ provider: { name: 'X' }, overUnder: 9 }]), null);
+  const T6 = new Date('2027-06-10T10:00:00Z'), pedidos = [];
+  const evm = (id, o = {}) => ({ id, date: '2027-06-10T23:05Z', season: { type: 2 }, status: { type: { state: 'pre' } }, competitions: [{ venue: { fullName: 'Fenway Park' }, competitors: [{ homeAway: 'home', team: { id: '1', displayName: 'Boston Red Sox' } }, { homeAway: 'away', team: { id: '2', displayName: 'New York Yankees' } }], ...o }] });
+  const red6 = (temp, d1 = temp) => async (u) => { pedidos.push(u); const time = [...Array(48)].map((_, i) => new Date(Date.parse('2027-06-10T00:00Z') + i * 3600e3).toISOString().slice(0, 13) + ':00'), n = (x) => Array(48).fill(x);
+    return { ok: true, json: async () => (u.includes('/mlb/scoreboard') ? { events: [evm('30'), evm('31', { neutralSite: true }), evm('32', { venue: { fullName: 'Tropicana Field' } })] } : u.includes('scoreboard') ? { events: [] }
+      : u.includes('/odds') ? { items: [{ provider: { name: 'DraftKings' }, overUnder: 9.5, open: { total: { american: '9' } } }] } : { hourly: { time, temperature_2m_previous_day1: n(d1), wind_speed_10m_previous_day1: n(0), wind_direction_10m_previous_day1: n(0), temperature_2m: n(temp), wind_speed_10m: n(0), wind_direction_10m: n(0) } }) }; };
+  const L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), M = [], o = { ahora: T6, enviar: async (t) => { M.push(t); return true; }, id: () => 7, sinc: () => {}, log: () => {} };
+  assert.equal(pausaManual('BEISBOL_CALOR', {}), null);
+  const m1 = await import('../src/beisbol-tiempo.mjs?calor1'); assert.equal(await m1.avisar(L(), { ...o, f: red6(95, 74), pausa: () => false }), 0);   // la de hoy no cuenta: manda la víspera
+  const m2 = await import('../src/beisbol-tiempo.mjs?calor2'), l = L(); assert.equal(await m2.avisar(l, { ...o, f: red6(74, 90), pausa: () => false }), 1); assert.equal(await m2.avisar(l, { ...o, f: red6(74, 90), pausa: () => false }), 0);
+  assert.ok(pedidos.some((u) => u.includes('previous-runs-api')));
+  const t = M[0]; assert.ok(/MÁS de 6,5 carreras/.test(t) && /Más de 7,5/.test(t) && /Más de 8,5/.test(t) && t.includes('1,43') && !/MENOS|undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CALOR'); assert.equal(r.resolver.lado, 'OVER');
+  const J = (h, a, p = 9) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } }) });
+  const x = await resultado(r, J(4, 3)); assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((y) => y.estado), ['perdida', 'perdida']); assert.equal((await resultado(r, J(3, 3))).estado, 'perdida'); assert.equal((await resultado(r, J(9, 8, 6))).estado, 'nula');
 });

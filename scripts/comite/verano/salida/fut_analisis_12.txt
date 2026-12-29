@@ -1,0 +1,66 @@
+con total 33985 con tiempo 31279 por fase {1: 14513, 2: 8506, 3: 10966}
+efecto en goles frente a la línea (fases 1 y 2, regresión simple):
+  vi: -0.0054 por unidad, t -3.07, n 20924
+  ra: -0.0027 por unidad, t -2.89, n 20924
+  ll: +0.0031 por unidad, t +0.54, n 20924
+  T: +0.0047 por unidad, t +2.95, n 20924
+  ST: +0.0042 por unidad, t +3.41, n 20924
+  ro: +0.0029 por unidad, t +2.04, n 20924
+  km: -0.0000 por unidad, t -0.60, n 22581
+  cl: +0.0065 por unidad, t +3.77, n 16060
+base uM n 14513  -6.9% z -8.55 n  8506  -7.3% z -7.10
+base um n 14513  -5.7% z -7.34 n  8506  -7.1% z -6.92
+base uH n 14027  -5.3% z -7.03 n  7995  -6.4% z -6.03
+viento ≥20                     um n  1129  -0.9% z -0.34 n   580  -1.9% z -0.49   verano n   461  +5.8% z +1.32 
+viento ≥25                     um n   414  +3.9% z +0.86 n   182  -1.5% z -0.20   verano n   159  +6.3% z +0.85 
+viento ≥30                     um n   136  -4.4% z -0.54 n    67  -9.1% z -0.77   verano n    55 -15.8% z -1.23 
+lluvia ≥2                      uM n   552  -3.3% z -0.77 n   315  +0.4% z +0.08   verano n   221  -1.3% z -0.19 
+lluvia ≥4                      uM n   281  -7.7% z -1.27 n   178  -6.3% z -0.89   verano n   114  -5.0% z -0.55 
+lluvia ≥8                      uM n    90  +7.1% z +0.65 n    54 -24.9% z -1.97   verano n    43 -13.2% z -0.90 
+calor ≥30                      um n   523  -2.7% z -0.64 n   343  -7.4% z -1.44   verano n   361  -6.4% z -1.27 
+calor ≥30                      uM n   523  -9.8% z -2.33 n   343  -5.9% z -1.15   verano n   361  -8.4% z -1.73 
+calor ≥33                      um n   142  -4.1% z -0.50 n    82  -8.0% z -0.77   verano n   103  -4.3% z -0.45 
+calor ≥33                      uM n   142  -8.9% z -1.13 n    82  -8.2% z -0.79   verano n   103 -13.2% z -1.50 
+sensación ≥32                  um n   861  -7.2% z -2.26 n   565 -11.2% z -2.84   verano n   693 -10.1% z -2.81 
+sensación ≥32                  uM n   861  -4.8% z -1.44 n   565  -2.4% z -0.59   verano n   693  -3.4% z -0.96 
+sensación ≥36                  um n   105  -8.3% z -0.91 n    76 -17.1% z -1.59   verano n    81  -5.7% z -0.54 
+sensación ≥36                  uM n   105  -7.4% z -0.79 n    76  +2.6% z +0.24   verano n    81 -11.2% z -1.09 
+frío ≤5                        um n   331  +2.3% z +0.41 n   171  -0.5% z -0.06   verano n    14  -0.4% z -0.02 
+frío ≤5                        uM n   331 -11.9% z -2.31 n   171 -11.6% z -1.60   verano n    14 -22.6% z -0.88 
+rocío ≥22                      um n  1228  -8.0% z -3.07 n   749  -8.8% z -2.57   verano n   829  -8.7% z -2.71 
+rocío ≥22                      uM n  1228  -5.1% z -1.79 n   749  -5.5% z -1.57   verano n   829  -5.8% z -1.73 
+altitud ≥2000, visita <1000    uM n   672 -13.6% z -3.62 n   276 -11.7% z -2.02   verano n   242 -18.0% z -2.90 
+altitud ≥2000, visita <1000    um n   672  +0.7% z +0.19 n   276  -4.6% z -0.84   verano n   242  +2.9% z +0.49 
+altitud ≥2000, visita <1000    uH n   655  +2.5% z +0.73 n   197  -7.6% z -1.14   verano n   207  -8.9% z -1.44 
+altitud ≥1500, visita <1000    uM n   799 -12.1% z -3.47 n   357 -12.3% z -2.45   verano n   284 -18.1% z -3.16 
+altitud ≥1500, visita <1000    um n   799  -0.4% z -0.12 n   357  -3.5% z -0.72   verano n   284  +3.7% z +0.67 
+altitud ≥1500, visita <1000    uH n   782  +0.8% z +0.25 n   275  -4.3% z -0.77   verano n   248  -7.8% z -1.37 
+viaje ≥2000 km                 um n  1361  -6.1% z -2.33 n   805  -5.4% z -1.62   verano n   722  -4.7% z -1.31 
+viaje ≥2000 km                 uM n  1361  -6.1% z -2.35 n   805  -8.5% z -2.54   verano n   722  -7.3% z -2.07 
+viaje ≥2000 km                 uH n  1355  -8.1% z -3.33 n   802  -9.1% z -2.71   verano n   713  -8.4% z -2.42 
+viaje ≥3000 km                 um n   554  -2.8% z -0.69 n   305  -5.8% z -1.09   verano n   279  -6.2% z -1.09 
+viaje ≥3000 km                 uM n   554  -9.1% z -2.21 n   305  -9.8% z -1.80   verano n   279  -5.6% z -0.97 
+viaje ≥3000 km                 uH n   551 -10.1% z -2.67 n   303 -11.9% z -2.20   verano n   276  -8.6% z -1.54 
+viaje ≥1500 y ≤4 días          uH n   551  -9.2% z -2.44 n   268 -13.1% z -2.25   verano n   305 -10.3% z -1.97 
+viaje ≥1500 y ≤4 días          uM n   553 -12.1% z -2.95 n   269  -9.4% z -1.59   verano n   307  -6.6% z -1.17 
+10° más que en su casa         uH n   708  -1.4% z -0.44 n   496  +4.3% z +0.99   verano n   389  +3.4% z +0.73 
+10° más que en su casa         uM n   714  -6.8% z -1.86 n   533  -4.0% z -0.99   verano n   407  -3.0% z -0.64 
+10° más que en su casa         um n   714  -5.9% z -1.67 n   533 -10.8% z -2.59   verano n   407  -8.9% z -1.84 
+10° menos que en su casa       uH n   758  -6.9% z -2.18 n   522  -3.9% z -0.92   verano n   260  -3.8% z -0.65 
+10° menos que en su casa       uM n   767 -16.0% z -4.59 n   564  -8.9% z -2.22   verano n   275 -13.0% z -2.23 
+10° menos que en su casa       um n   767  +3.5% z +1.02 n   564  -3.4% z -0.84   verano n   275  +2.2% z +0.37 
+los dos ≤3 días                uM n   863  -6.0% z -1.79 n   363  -7.7% z -1.50   verano n   343  -1.5% z -0.28 
+los dos ≤3 días                um n   863  -7.6% z -2.37 n   363  -4.5% z -0.92   verano n   343 -10.6% z -2.05 
+variantes 40 pasan 0 (azar ~ 1.0 )
+A2 apertura (ELEGIR en dos mitades): movimiento de la línea y rendimiento
+  prob. de Más, cierre − apertura (misma línea): todos -0.0057
+  viento ≥20   am mov -0.0097 n   316  -1.0% z -0.19 n   253  +1.4% z +0.24 
+  viento ≥25   am mov -0.0101 n   108  -6.9% z -0.74 n    73  +8.4% z +0.79 
+  viento ≥30   am mov -0.0054 n    44 -13.7% z -0.93 n    23  +3.5% z +0.18 
+  lluvia ≥2    aM mov +0.0015 n   130  -6.6% z -0.80 n   180  +5.0% z +0.68 
+  lluvia ≥4    aM mov +0.0028 n    69 -14.8% z -1.31 n   107  +4.2% z +0.43 
+  lluvia ≥8    aM mov +0.0068 n    22 -50.2% z -2.81 n    31  -4.8% z -0.26 
+  calor ≥30    am mov -0.0041 n   214 -10.3% z -1.55 n   122  -1.4% z -0.17 
+  calor ≥30    aM mov -0.0041 n   214  -2.4% z -0.36 n   122 -15.2% z -1.77 
+  calor ≥33    am mov -0.0059 n    50 -16.1% z -1.21 n    30  -1.0% z -0.06 
+  calor ≥33    aM mov -0.0059 n    50  +0.5% z +0.04 n    30 -22.4% z -1.33 

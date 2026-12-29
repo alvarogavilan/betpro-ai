@@ -1,0 +1,16 @@
+techos {'Open': 30790, 'Retractable': 8360, 'Dome': 1279} orientaciones 33
+previsto contra oficial: corr 0.68 pendiente [0.68 0.68] temperatura 0.977
+partidos {2011: 598, 2012: 1796, 2013: 1824, 2014: 1812, 2015: 1782, 2016: 1822, 2017: 1755, 2018: 1764, 2019: 1782, 2021: 1644, 2024: 1713, 2025: 1660, 2026: 1674}
+con cuota de apertura {1: 1.0, 2: 1.0, 3: 0.92} media {'qo': 1.921, 'qu': 1.912}
+fase 1: movimiento ~ cte, viento fuera (mph), temp−normal (°F) [-0.0467  0.0016  0.0141] t [-10.    2.1  24.9] R2 0.0768 mov medio abs 0.27
+fase 2: movimiento ~ cte, viento fuera (mph), temp−normal (°F) [-0.0082  0.0051  0.0165] t [-1.5  6.3 25.3] R2 0.0773 mov medio abs 0.35
+fase 3: movimiento ~ cte, viento fuera (mph), temp−normal (°F) [0.0094 0.0103 0.0102] t [0.8 5.4 6.9] R2 0.0173 mov medio abs 0.48
+base Más ['n  7812  -5.5% z -5.16', 'n  8767  -4.9% z -4.87'] Menos ['n  7812  -2.9% z -2.72', 'n  8767  -3.7% z -3.70']
+mov previsto ≥ p90       n   782  +8.2% z +2.45 mov +0.20 n   895  +1.4% z +0.46 mov +0.24 | no pasa
+mov previsto ≥ p95       n   391 +14.4% z +3.08 mov +0.27 n   416  +6.7% z +1.49 mov +0.27 CIEGO n   265 +15.6% z +2.74 {2024: 'n    74 -10.2% z -0.93', 2025: 'n    67 +29.6% z +2.65', 2026: 'n   124 +23.6% z +2.95'}
+mov previsto ≤ p10       n   782  +4.1% z +1.22 mov -0.22 n   710  -0.5% z -0.14 mov -0.25 | no pasa
+mov previsto ≤ p5        n   391  +3.4% z +0.72 mov -0.26 n   365  +2.4% z +0.48 mov -0.32 | no pasa
+viento fuera ≥10         n   616  -3.9% z -1.03 mov -0.03 n   903  +0.7% z +0.21 mov +0.08 | no pasa
+viento dentro ≥10        n   250  +0.9% z +0.15 mov -0.11 n   273  -4.4% z -0.79 mov -0.12 | no pasa
+temp ≥ +8                n  1150  +5.5% z +1.98 mov +0.16 n  1433  +0.6% z +0.26 mov +0.21 | no pasa
+temp ≤ −8                n  1166  +1.6% z +0.59 mov -0.21 n  1050  -2.3% z -0.82 mov -0.23 | no pasa
