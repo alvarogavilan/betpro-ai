@@ -1,0 +1,13 @@
+SBR 3936 nflverse 3936 unidos 3918
+1.ª mitad SBR = nflverse 0.9997
+recibe la 2.ª: coincide con el contrario del saque inicial 0.972
+viento nflverse frente a ERA5: correlación 0.7
+                                        n     r   dif
+stadium                                              
+Sports Authority Field at Mile High  68.0  0.20  1.87
+Los Angeles Memorial Coliseum        30.0  0.21 -5.04
+Invesco Field at Mile High           28.0  0.26  0.78
+Oakland-Alameda County Coliseum      45.0  0.32  1.01
+Empower Field at Mile High           25.0  0.36  2.18
+Qualcomm Stadium                     80.0  0.46  1.08
+cierre SBR − nflverse: total 0.25 hándicap 0.29 | z total 0.57 9.7 z hcp -0.31 9.5 n 3899
