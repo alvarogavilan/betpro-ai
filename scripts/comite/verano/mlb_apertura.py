@@ -36,6 +36,7 @@ g=J[J.ab].groupby(['venue','mes','temp']).w_temp.agg(['sum','count']).reset_inde
 for (v,me),x in g.groupby(['venue','mes']):
     for y in range(2010,2027): p=x[x.temp<y]; N[v,me,y]=p['sum'].sum()/p['count'].sum() if p['count'].sum()>=15 else np.nan
 J['ta']=J.tf-[N.get((v,me,y),np.nan) for v,me,y in zip(J.venue,J.mes,J.temp)]
+G=J.copy()   # todos, para mlb_b3.py
 J=J[(J.tipo=='R')&J.ab&J.ap.between(5,16)&J.ci.between(5,16)&J.out.notna()&J.ta.notna()&~((J.temp==2020)|(J.sched_ent==7))].copy()
 J['f']=np.select([J.temp<=2015,J.temp<=2021,J.temp>=2024],[1,2,3],0); J=J[J.f>0]; J['mov']=J.ci-J.ap
 print('partidos',J.groupby('temp').size().to_dict()); print('con cuota de apertura',J.groupby('f').qu.apply(lambda s:s.notna().mean()).round(2).to_dict(),'media',J[['qo','qu']].mean().round(3).to_dict())
@@ -46,7 +47,7 @@ for f in(1,2,3):
     if f==1: bb=b
 J['pm']=X(J)@bb; J['uM']=np.where(J.runs>J.ap,J.qo-1,np.where(J.runs<J.ap,-1,0)); J['um']=np.where(J.runs<J.ap,J.qu-1,np.where(J.runs>J.ap,-1,0))
 def inf(u): u=np.asarray(u,float); return f'n {len(u):5d} {100*u.mean():+5.1f}% z {u.mean()/(u.std()/len(u)**.5):+.2f}' if len(u)>9 else f'n {len(u)}'
-if len(sys.argv)>3: J.to_pickle(sys.argv[3])
+if len(sys.argv)>3: J.to_pickle(sys.argv[3]); G.to_pickle(sys.argv[3]+'.todos')
 q=lambda p:J[J.f==1].pm.quantile(p)
 V=[(f'mov previsto ≥ p{p}',J.pm>=q(p/100),'uM') for p in(90,95)]+[(f'mov previsto ≤ p{100-p}',J.pm<=q(1-p/100),'um') for p in(90,95)]+[('viento fuera ≥10',J.out>=10,'uM'),('viento dentro ≥10',J.out<=-10,'um'),('temp ≥ +8',J.ta>=8,'uM'),('temp ≤ −8',J.ta<=-8,'um')]
 print('base Más',[inf(J[J.f==f].uM) for f in(1,2)],'Menos',[inf(J[J.f==f].um) for f in(1,2)])
