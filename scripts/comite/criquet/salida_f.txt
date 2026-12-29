@@ -1,0 +1,51 @@
+partidos 302 {'T': 151, 'E': 76, 'C': 75}
+regla                                      n, ROI, z por fase
+dos wickets e1 +180 · a favor              (222, np.float64(-0.198), np.float64(-1.54)) (102, np.float64(-0.037), np.float64(-0.13)) precio 0.37
+dos wickets e1 +180 · en contra            (222, np.float64(-0.069), np.float64(-0.71)) (102, np.float64(-0.076), np.float64(-0.63)) precio 0.65
+dos wickets e1 +60 · a favor               (227, np.float64(-0.236), np.float64(-1.95)) (103, np.float64(-0.134), np.float64(-0.55)) precio 0.35
+dos wickets e1 +60 · en contra             (227, np.float64(-0.049), np.float64(-0.51)) (103, np.float64(-0.073), np.float64(-0.6)) precio 0.66
+dos wickets e2 +180 · a favor              (94, np.float64(-0.112), np.float64(-0.62)) (56, np.float64(0.182), np.float64(0.48)) precio 0.37
+dos wickets e2 +180 · en contra            (94, np.float64(0.007), np.float64(0.05)) (56, np.float64(-0.148), np.float64(-0.91)) precio 0.66
+dos wickets e2 +60 · a favor               (100, np.float64(0.005), np.float64(0.02)) (55, np.float64(0.11), np.float64(0.28)) precio 0.39
+dos wickets e2 +60 · en contra             (100, np.float64(-0.096), np.float64(-0.71)) (55, np.float64(-0.124), np.float64(-0.71)) precio 0.62
+favorito .75-.95 descanso · compra         (48, np.float64(-0.013), np.float64(-0.22)) (27, np.float64(-0.046), np.float64(-0.52)) precio 0.85
+favorito .75-.95 over 10 · compra          (36, np.float64(-0.088), np.float64(-1.07)) (21, np.float64(-0.163), np.float64(-1.4)) precio 0.85
+no favorito .05-.25 descanso · compra      (48, np.float64(-0.379), np.float64(-1.58)) (27, np.float64(0.521), np.float64(0.73)) precio 0.15
+no favorito .05-.25 over 10 · compra       (38, np.float64(0.34), np.float64(0.76)) (22, np.float64(0.933), np.float64(1.2)) precio 0.16
+over ≤2 e1 +180 · a favor                  (139, np.float64(-0.165), np.float64(-0.93)) (83, np.float64(-0.04), np.float64(-0.15)) precio 0.34
+over ≤2 e1 +180 · en contra                (139, np.float64(-0.116), np.float64(-1.06)) (83, np.float64(-0.066), np.float64(-0.54)) precio 0.68
+over ≤2 e1 +60 · a favor                   (136, np.float64(-0.217), np.float64(-1.32)) (84, np.float64(-0.056), np.float64(-0.22)) precio 0.32
+over ≤2 e1 +60 · en contra                 (136, np.float64(-0.102), np.float64(-0.9)) (84, np.float64(-0.069), np.float64(-0.58)) precio 0.7
+over ≤2 e2 +180 · a favor                  (79, np.float64(-0.125), np.float64(-0.51)) (61, np.float64(0.043), np.float64(0.17)) precio 0.39
+over ≤2 e2 +180 · en contra                (79, np.float64(0.089), np.float64(0.53)) (61, np.float64(0.02), np.float64(0.05)) precio 0.63
+over ≤2 e2 +60 · a favor                   (82, np.float64(-0.206), np.float64(-0.96)) (62, np.float64(0.004), np.float64(0.02)) precio 0.38
+over ≤2 e2 +60 · en contra                 (82, np.float64(0.096), np.float64(0.6)) (62, np.float64(0.134), np.float64(0.27)) precio 0.62
+over ≥18 e1 +180 · a favor                 (47, np.float64(-0.017), np.float64(-0.15)) (64, np.float64(0.068), np.float64(0.44)) precio 0.68
+over ≥18 e1 +180 · en contra               (47, np.float64(-0.395), np.float64(-2.28)) (64, np.float64(-0.004), np.float64(-0.01)) precio 0.34
+over ≥18 e1 +60 · a favor                  (45, np.float64(-0.031), np.float64(-0.27)) (65, np.float64(0.087), np.float64(0.56)) precio 0.67
+over ≥18 e1 +60 · en contra                (45, np.float64(-0.386), np.float64(-2.37)) (65, np.float64(0.002), np.float64(0.0)) precio 0.34
+over ≥18 e2 +180 · a favor                 (17, np.float64(-0.168), np.float64(-0.9)) (35, np.float64(0.507), np.float64(1.37)) precio 0.6
+over ≥18 e2 +180 · en contra               (17, np.float64(0.2), np.float64(0.33)) (35, np.float64(-0.329), np.float64(-1.32)) precio 0.41
+over ≥18 e2 +60 · a favor                  (17, np.float64(-0.135), np.float64(-0.82)) (35, np.float64(0.641), np.float64(1.43)) precio 0.64
+over ≥18 e2 +60 · en contra                (17, np.float64(-0.015), np.float64(-0.03)) (35, np.float64(-0.277), np.float64(-1.02)) precio 0.37
+sube 15 e1 · a favor                       (131, np.float64(-0.049), np.float64(-0.75)) (62, np.float64(-0.08), np.float64(-0.83)) precio 0.63
+sube 15 e1 · en contra                     (131, np.float64(0.003), np.float64(0.01)) (62, np.float64(-0.047), np.float64(-0.31)) precio 0.38
+sube 15 e2 · a favor                       (173, np.float64(-0.021), np.float64(-0.31)) (104, np.float64(-0.119), np.float64(-1.79)) precio 0.67
+sube 15 e2 · en contra                     (173, np.float64(-0.006), np.float64(-0.04)) (104, np.float64(-0.073), np.float64(-0.56)) precio 0.34
+wicket e1 +180 · a favor                   (776, np.float64(-0.125), np.float64(-0.93)) (391, np.float64(-0.019), np.float64(-0.08)) precio 0.39
+wicket e1 +180 · en contra                 (776, np.float64(-0.1), np.float64(-1.19)) (391, np.float64(-0.052), np.float64(-0.39)) precio 0.62
+wicket e1 +60 · a favor                    (790, np.float64(-0.146), np.float64(-1.12)) (387, np.float64(-0.042), np.float64(-0.2)) precio 0.39
+wicket e1 +60 · en contra                  (790, np.float64(-0.081), np.float64(-0.92)) (387, np.float64(-0.049), np.float64(-0.37)) precio 0.62
+wicket e2 +180 · a favor                   (345, np.float64(-0.04), np.float64(-0.28)) (222, np.float64(0.417), np.float64(1.27)) precio 0.41
+wicket e2 +180 · en contra                 (345, np.float64(-0.04), np.float64(-0.3)) (222, np.float64(-0.094), np.float64(-0.37)) precio 0.61
+wicket e2 +60 · a favor                    (366, np.float64(-0.008), np.float64(-0.06)) (231, np.float64(0.246), np.float64(0.87)) precio 0.42
+wicket e2 +60 · en contra                  (366, np.float64(-0.091), np.float64(-0.69)) (231, np.float64(-0.041), np.float64(-0.14)) precio 0.59
+mezcla a,b [ 1.06 -0.18] t [ 7.  -1.2] fotos 385 partidos 205
+T log-pérdida precio 0.5315 modelo 0.6276 mezcla 0.555 385
+E log-pérdida precio 0.5744 modelo 0.6605 mezcla 0.5681 214
+F1 descanso 0.03 (45, np.float64(-0.541), np.float64(-3.03)) (25, np.float64(0.296), np.float64(0.4))
+F1 descanso 0.06 (30, np.float64(-0.671), np.float64(-3.88)) (19, np.float64(0.705), np.float64(0.74))
+F1 descanso 0.1 (23, np.float64(-0.758), np.float64(-5.46)) (15, np.float64(1.159), np.float64(0.99))
+F1 todo 0.03 (83, np.float64(-0.291), np.float64(-1.61)) (46, np.float64(0.32), np.float64(0.64))
+F1 todo 0.06 (69, np.float64(-0.343), np.float64(-1.64)) (42, np.float64(0.446), np.float64(0.82))
+F1 todo 0.1 (53, np.float64(-0.446), np.float64(-1.92)) (36, np.float64(0.677), np.float64(1.06))
