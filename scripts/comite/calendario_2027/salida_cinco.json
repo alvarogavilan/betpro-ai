@@ -1,0 +1,286 @@
+{
+ "apuestas": {
+  "viento": 40,
+  "arbitros": 462,
+  "pista": 51,
+  "descanso": 131,
+  "calor": 114
+ },
+ "jugado": {
+  "viento": 4000,
+  "arbitros": 23100,
+  "pista": 2550,
+  "descanso": 6550,
+  "calor": 5700
+ },
+ "prudente": {
+  "meses": {
+   "1": {
+    "media": 169,
+    "malo": -358,
+    "bueno": 669,
+    "verde": 67
+   },
+   "2": {
+    "media": 196,
+    "malo": -313,
+    "bueno": 708,
+    "verde": 71
+   },
+   "3": {
+    "media": 125,
+    "malo": -310,
+    "bueno": 565,
+    "verde": 67
+   },
+   "4": {
+    "media": 72,
+    "malo": -150,
+    "bueno": 300,
+    "verde": 58
+   },
+   "5": {
+    "media": 51,
+    "malo": -150,
+    "bueno": 225,
+    "verde": 55
+   },
+   "6": {
+    "media": 57,
+    "malo": -175,
+    "bueno": 275,
+    "verde": 62
+   },
+   "7": {
+    "media": 27,
+    "malo": -100,
+    "bueno": 200,
+    "verde": 57
+   },
+   "8": {
+    "media": 34,
+    "malo": -175,
+    "bueno": 200,
+    "verde": 58
+   },
+   "9": {
+    "media": 54,
+    "malo": -200,
+    "bueno": 325,
+    "verde": 64
+   },
+   "10": {
+    "media": 20,
+    "malo": -250,
+    "bueno": 200,
+    "verde": 62
+   },
+   "11": {
+    "media": 364,
+    "malo": -484,
+    "bueno": 1206,
+    "verde": 72
+   },
+   "12": {
+    "media": 202,
+    "malo": -447,
+    "bueno": 808,
+    "verde": 68
+   }
+  },
+  "anual": {
+   "media": 1371,
+   "malo": -277,
+   "bueno": 3020,
+   "verde": 86
+  },
+  "al_mes": 114,
+  "metodos": {
+   "viento": 119,
+   "arbitros": 569,
+   "pista": 76,
+   "descanso": 330,
+   "calor": 277
+  }
+ },
+ "prudente_sin_madrugada": {
+  "meses": {
+   "1": {
+    "media": 76,
+    "malo": -290,
+    "bueno": 410,
+    "verde": 64
+   },
+   "2": {
+    "media": 77,
+    "malo": -243,
+    "bueno": 386,
+    "verde": 58
+   },
+   "3": {
+    "media": 74,
+    "malo": -235,
+    "bueno": 410,
+    "verde": 66
+   },
+   "4": {
+    "media": 75,
+    "malo": -150,
+    "bueno": 300,
+    "verde": 59
+   },
+   "5": {
+    "media": 55,
+    "malo": -150,
+    "bueno": 225,
+    "verde": 55
+   },
+   "6": {
+    "media": 59,
+    "malo": -175,
+    "bueno": 275,
+    "verde": 62
+   },
+   "7": {
+    "media": 27,
+    "malo": -100,
+    "bueno": 200,
+    "verde": 56
+   },
+   "8": {
+    "media": 35,
+    "malo": -175,
+    "bueno": 200,
+    "verde": 58
+   },
+   "9": {
+    "media": 54,
+    "malo": -200,
+    "bueno": 325,
+    "verde": 64
+   },
+   "10": {
+    "media": 21,
+    "malo": -250,
+    "bueno": 200,
+    "verde": 62
+   },
+   "11": {
+    "media": 192,
+    "malo": -428,
+    "bueno": 814,
+    "verde": 66
+   },
+   "12": {
+    "media": 102,
+    "malo": -372,
+    "bueno": 553,
+    "verde": 63
+   }
+  },
+  "anual": {
+   "media": 846,
+   "malo": -348,
+   "bueno": 2054,
+   "verde": 82
+  },
+  "al_mes": 71,
+  "metodos": {
+   "viento": 121,
+   "arbitros": 231,
+   "pista": 76,
+   "descanso": 131,
+   "calor": 288
+  }
+ },
+ "pasado": {
+  "meses": {
+   "1": {
+    "media": 521,
+    "malo": -95,
+    "bueno": 1128,
+    "verde": 84
+   },
+   "2": {
+    "media": 639,
+    "malo": 52,
+    "bueno": 1274,
+    "verde": 91
+   },
+   "3": {
+    "media": 436,
+    "malo": -80,
+    "bueno": 960,
+    "verde": 87
+   },
+   "4": {
+    "media": 215,
+    "malo": -156,
+    "bueno": 516,
+    "verde": 81
+   },
+   "5": {
+    "media": 150,
+    "malo": -90,
+    "bueno": 390,
+    "verde": 82
+   },
+   "6": {
+    "media": 165,
+    "malo": -94,
+    "bueno": 482,
+    "verde": 82
+   },
+   "7": {
+    "media": 79,
+    "malo": -166,
+    "bueno": 314,
+    "verde": 74
+   },
+   "8": {
+    "media": 101,
+    "malo": -124,
+    "bueno": 356,
+    "verde": 68
+   },
+   "9": {
+    "media": 178,
+    "malo": -199,
+    "bueno": 549,
+    "verde": 71
+   },
+   "10": {
+    "media": 102,
+    "malo": -139,
+    "bueno": 422,
+    "verde": 74
+   },
+   "11": {
+    "media": 1155,
+    "malo": 135,
+    "bueno": 2114,
+    "verde": 93
+   },
+   "12": {
+    "media": 636,
+    "malo": -116,
+    "bueno": 1390,
+    "verde": 84
+   }
+  },
+  "anual": {
+   "media": 4378,
+   "malo": 2544,
+   "bueno": 6182,
+   "verde": 100
+  },
+  "al_mes": 365,
+  "metodos": {
+   "viento": 579,
+   "arbitros": 1458,
+   "pista": 320,
+   "descanso": 1204,
+   "calor": 817
+  }
+ }
+}

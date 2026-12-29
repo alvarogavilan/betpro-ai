@@ -1,0 +1,25 @@
+# Reserva del reloj propio (radar-betfair/src/reloj.mjs): lo normal es que lo lleve el vigilante del fútbol. Aquí entra por el cron de GitHub
+# y cada vez que termina una de las tareas que corren muchas veces al día. Tarda unos segundos.
+name: reloj
+on:
+  workflow_dispatch:
+    inputs:
+      ver: { description: 'si = solo enseña lo que lanzaría', default: 'no' }
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_run:
+    workflows: ['Registro de todos los mercados (Smarkets, todos los deportes)', 'Biblioteca · libro real de Polymarket y Kalshi (todos los deportes)', 'Pago anticipado 2UP + lay · papel', 'Directo fútbol 1ª parte (marcadores ESPN gratis)']
+    types: [completed]
+permissions: { actions: write, contents: read }
+concurrency: { group: reloj, cancel-in-progress: false }
+jobs:
+  vuelta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: radar-betfair/src }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ inputs.ver }}
+        run: node radar-betfair/src/reloj.mjs $([ "$VER" = si ] && echo --ver)
