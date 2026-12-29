@@ -1,0 +1,18 @@
+{
+ "id": "dir-ls.iran-persian-gulf-pro-league-ls1918597",
+ "tipo": "directo",
+ "enviado": "2026-12-29T12:25:54.766Z",
+ "inicio": "2026-12-29T12:25:54.766Z",
+ "partido": "Kheybar Khorramabad – Esteghlal",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.59,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.iran-persian-gulf-pro-league",
+  "evento": "ls1918597",
+  "dia": "2026-12-29",
+  "minuto": 26
+ },
+ "papel": true
+}
