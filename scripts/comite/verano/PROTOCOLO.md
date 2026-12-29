@@ -50,3 +50,13 @@ Cada una se mira una vez. Refuerzan si el ROI es > 0; si las dos salen negativas
 
 ## Anexo A0: sedes del fútbol (escrito antes de mirar resultados por tiempo)
 La ciudad que da ESPN está mal en bastantes estadios (Barcelona y Emelec en «Quito», Sucre en «Cochabamba», Unión de Santa Fe en «Rosario», Aldosivi en «Buenos Aires»…). `sedes.py` sitúa las ciudades con geonamescache, `sedes_fijas.json` corrige a mano las dudosas y `sedes_clave.py` corrige por estadio. Los estadios con techo no llevan tiempo. Las sedes que no salen se descartan.
+
+## Resultado B3 y ficha (29/12/2026)
+- 2022-23 contra el CIERRE de Bet365: −2,8 % (n 201; apostar siempre a Más −6,1 %). Techo móvil abierto, a la apertura: +25,2 % (n 60, z 2,12). No salen negativas las dos, así que la regla no baja a papel, pero **hay que jugar pronto: contra el cierre de 2022-23 pierde**.
+- Ficha con todo junto: +11,6 % (n 1.149, z 4,24), 11 de 13 años en verde; junio-agosto +12,6 % (n 342, z 2,50). Incluye las fases de entreno, no es una prueba nueva.
+- El exceso de carreras visto (~1,5) triplica lo que explica la física (~0,5): lo esperable es bastante menos.
+
+## Resultado C (WNBA, árbitro) y D (pretemporada NFL)
+- C: 14 variantes, ninguna gana con z > 1 en las dos primeras fases; no se abre el ciego. Descartado.
+- D: ya la hizo `nfl_memoria/pretemporada.py` (−0,3 a −3,9 %). No se repite. Descartado.
+- MiLB, AFL, NRL, sóftbol y lacrosse: sin línea de total en ESPN ni en Kalshi. CFL: muestra insuficiente. KBO/NPB: lo lleva otro agente, en papel.
