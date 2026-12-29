@@ -26,7 +26,7 @@ test('línea: mediana previa, sin las casas en directo', () => {
   for (const R of Object.values(REGLAS)) for (const e of R.escalera) assert.ok(e.cuotaMin * e.acierto / 100 > 1.02);
 });
 test('avisa solo si se cumple, una vez, y en pausa va a papel', async () => {
-  assert.equal(pausaManual('BEISBOL_FRIO', {}), null); assert.ok(pausaManual('BEISBOL_VIENTO', {}));
+  assert.ok(pausaManual('BEISBOL_FRIO', {})); assert.ok(pausaManual('BEISBOL_VIENTO', {}));
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), L = (x) => { const p = path.join(d, x); fs.mkdirSync(p); return p; }, l1 = L('a'), l2 = L('b'); const M = []; let enviados = 0;
   const o = { ahora: T, enviar: async (t) => { M.push(t); enviados++; return true; }, id: () => 5, sinc: () => {}, log: () => {} };
   assert.equal(await avisar(l1, { ...o, f: red(5, 9, 101.7), pausa: () => 'x' }), 0); assert.equal(enviados, 0); assert.deepEqual(leer(l1, 3000).map((r) => r.papel), [true, true]);

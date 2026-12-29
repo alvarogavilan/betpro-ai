@@ -59,3 +59,11 @@ aguanta: umbrales vecinos, quitar las 2 mejores categorías, línea un punto (cu
 **Detalles de E3 fijados antes de calcular su ROI (26/12):** modelo «log por over» (el de menor log-pérdida en los 10 casos de cricsheet sin precios). a y b se ajustan juntos para todos los momentos; en ENTRENO, cruzado
 (BBL10 → BBL11 y al revés). Tres variantes (e = 0,03/0,06/0,10) por dos alcances (solo descanso; descanso + 2.ª entrada) = 6. En Polymarket/Kalshi: a y b de Betfair ENTRENO+ELEGIR, sin tocar nada, primera
 operación ejecutable entre +115 y +125 min (T20) y entre +255 y +270 min (50 overs) del inicio, cada lado con su coste; fases 50/25/25 por fecha. Sin nada que pase, no se abre el CIEGO.
+
+**F. En directo con hora exacta de cada bola (ESPN) y precio por minuto de Kalshi T20 (escrito el 29/12/2026 tras ver solo cuántos partidos casan: 854 enlazados, 305 con hora de bola; ninguna ganancia vista).**
+ Precio: mejor venta (ask) del minuto completo que sigue a bola + 60 s (o + 180 s), más comisión 0,07·p(1−p); solo si las dos ventas suman ≤ 1,08 y el precio está entre 0,04 y 0,96. Se guarda hasta el final. Fases por fecha 50/25/25 % de los partidos con hora.
+ F1 mezcla a·logit(precio) + b·logit(modelo «log por over») en el descanso y tras los overs 4, 6, 10 y 15 de la 2.ª entrada; a y b solo con ENTRENO; e ≥ 0,03/0,06/0,10; solo descanso o todo (6). En ENTRENO la mezcla se ajusta dejando fuera cada quinta parte.
+ F2 reacción del mercado, SIEMPRE los dos lados: (1) wicket, (2) dos wickets en 12 bolas, (3) over de ≥18, (4) over de ≤2; entrada 1 y 2; retraso 60 y 180 s (32). Todas las señales del partido, con el error calculado por partido.
+ F3 el precio de un equipo sube ≥15 puntos en 10 min: seguirlo o ir en contra; 1.ª y 2.ª entrada (4).
+ F4 foto por tramos en el descanso y tras el over 10 de la 2.ª: comprar al que está en 0,75-0,95 y al que está en 0,05-0,25 (4).
+ Total 46. Mismas condiciones de aprobación; con tan pocos partidos, lo que pase va a papel, no a dinero.

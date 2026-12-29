@@ -56,6 +56,9 @@ export const SALUD = {};
  *  NBA2_K2 (11/12/2026): esta temporada pierde a ciegas (−10 % en 66 picks del estudio y 0 de 4 reales) aunque acierta la
  *  dirección del movimiento de la línea: el movimiento no basta para ganar a la cuota 1,87. Vuelve si el papel lo confirma. */
 export const PAUSA_MANUAL = {
+  // 29/12/2026: el ciego 2026 pidió el tiempo en la ciudad equivocada en 562 de 813 partidos; bien situados solo hay 9 fríos (−17 %).
+  // 2024-25 sí está bien (+18 %, n 307), pero son los años con los que se eligió. Vuelve si un ciego bien situado lo confirma.
+  BEISBOL_FRIO: 'pausa manual: la prueba a ciegas de 2026 usó estadios equivocados; solo en papel hasta repetirla',
   // 26/12/2026: señal muy fuerte con pocos casos en el ciego (38); se decide antes de que empiece
   BEISBOL_VIENTO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
    NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
