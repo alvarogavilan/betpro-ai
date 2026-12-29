@@ -11,3 +11,6 @@
 - Ayer (media del total de los dos equipos) ≥ 18 ±, ≤ 7 ±.
 - Ganador: local, visitante; favorito local, favorito visitante, no favorito local, no favorito visitante; cuota ≥ 3,5; favorito ≤ 1,25; no favorito local en domingo; favorito en viernes.
 **Pendiente de descarga** (el PR #2048, solo workflow manual, no está fusionado): viento con la orientación real de cada campo (OpenStreetMap), sede buena de 2026, sófbol. Sus reglas quedan congeladas aquí: componente real ≥ 8 mph hacia dentro → Menos (vecinos 6 y 10), ≥ 10 hacia fuera → Más; sófbol: ≤ 10 °C → Menos, sin tocar.
+
+## Congelado antes del ciego
+Pasan 5 de 68: densidad ≥ p90, frío con línea ≥ 13, martes-miércoles, ≤ 5 marzo (sin ciego posible) y noche (≥ 18 h local), todas a Menos. Se abre 2026 una sola vez.
