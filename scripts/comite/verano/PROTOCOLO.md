@@ -60,3 +60,9 @@ La ciudad que da ESPN está mal en bastantes estadios (Barcelona y Emelec en «Q
 - C: 14 variantes, ninguna gana con z > 1 en las dos primeras fases; no se abre el ciego. Descartado.
 - D: ya la hizo `nfl_memoria/pretemporada.py` (−0,3 a −3,9 %). No se repite. Descartado.
 - MiLB, AFL, NRL, sóftbol y lacrosse: sin línea de total en ESPN ni en Kalshi. CFL: muestra insuficiente. KBO/NPB: lo lleva otro agente, en papel.
+
+## Resultado A (29/12/2026): NO; el ciego no se abre
+33.985 partidos con total, 31.279 con tiempo. 40 variantes al cierre y 10 a la apertura: **0 pasan** (por azar se esperaba ~1). Salida en `salida/fut_analisis_12.txt`.
+- El tiempo sí mueve los goles respecto a la línea, pero poco: viento −0,005 goles por km/h (t −3,1); temperatura frente a la de casa del visitante +0,0065 por grado (t +3,8). El margen de estas ligas (6-7 %) se lo come.
+- Lo más cercano: viento ≥ 20 km/h → Menos, −0,9 % y −1,9 % (apostar siempre a Menos: −5,7 y −7,1). Recorta la pérdida, no gana. Solo junio-agosto da +5,8 % (n 461, z 1,32), pero es un corte mirado después: no cuenta.
+- Altitud, viaje, lluvia, calor, frío, rocío y descanso: nada.
