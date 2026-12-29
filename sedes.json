@@ -15227,5 +15227,23 @@
   "lon": -149.8281,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Sheikh Khalifa International Stadium|World|ARE": {
+  "nombre": "Sheikh Khalifa International Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 16000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al-Wehdat|JOR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JOR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }

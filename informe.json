@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T03:36:05Z",
+ "t": "2026-12-29T04:36:21Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -70,11 +70,11 @@
   },
   "2026-12-29": {
    "american_football_match": 3,
-   "football_match": 59,
+   "football_match": 61,
    "ice_hockey_match": 42,
    "basketball_match": 62,
-   "horse_racing_race": 93,
-   "greyhound_racing_race": 62,
+   "horse_racing_race": 102,
+   "greyhound_racing_race": 63,
    "tennis_match": 5
   },
   "2026-12-30": {
@@ -87,12 +87,12 @@
   "2026-12-31": {
    "american_football_match": 4,
    "football_match": 4,
-   "ice_hockey_match": 5
+   "ice_hockey_match": 6
   },
   "2027-01-01": {
    "american_football_match": 2,
    "tennis_match": 6,
-   "football_match": 3,
+   "football_match": 4,
    "ice_hockey_match": 2
   }
  },
@@ -104,10 +104,10 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 164,
+  "2026-12-29": 169,
   "2026-12-30": 23,
   "2026-12-31": 4,
-  "2027-01-01": 9
+  "2027-01-01": 10
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 308,
+  "2026-12-29": 316,
   "2026-12-30": 149,
-  "2026-12-31": 13,
-  "2027-01-01": 12
+  "2026-12-31": 14,
+  "2027-01-01": 13
  },
- "eventos_con_resultado": 3330,
+ "eventos_con_resultado": 3346,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -6919,8 +6919,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 271,
-   "pendientes": 17,
+   "senales": 272,
+   "pendientes": 18,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 57,
@@ -7652,74 +7652,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 588,
-   "pendientes": 32,
+   "pendientes": 30,
    "sin_apuesta": {
     "sin mercado": 278,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 277,
-    "roi": -24.3,
-    "z": -4.3,
-    "acierto": 29.6,
-    "ganancia_u": -67.31,
-    "clv": -7.81,
-    "n_clv": 252
+    "n": 279,
+    "roi": -23.7,
+    "z": -4.21,
+    "acierto": 30.1,
+    "ganancia_u": -66.09,
+    "clv": -7.72,
+    "n_clv": 254
    },
    "cierre": {
-    "n": 503,
-    "roi": -16.6,
-    "z": -3.3,
-    "acierto": 34.0,
-    "ganancia_u": -83.63
+    "n": 507,
+    "roi": -16.4,
+    "z": -3.29,
+    "acierto": 34.3,
+    "ganancia_u": -83.34
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521549",
-     "nombre": "19:42",
-     "inicio": "2026-12-28T19:42:00Z",
-     "sel": "Tobergal View",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.4,
-      "viento_mph": 7.7,
-      "racha_kmh": 26.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.1,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 3.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45521548",
-     "nombre": "19:58",
-     "inicio": "2026-12-28T19:58:00Z",
-     "sel": "Old Fort Oak",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 12.4,
-      "viento_mph": 7.7,
-      "racha_kmh": 26.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.1,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 3.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521551",
      "nombre": "20:16",
@@ -8003,6 +7959,50 @@
       "humedad": 78,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 2.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45523562",
+     "nombre": "00:46",
+     "inicio": "2026-12-29T00:46:00Z",
+     "sel": "Redeemer Lee",
+     "mercado": "win None",
+     "cuota": 1.76,
+     "res": "g",
+     "g": 0.745,
+     "tiempo": {
+      "viento_kmh": 26.3,
+      "viento_mph": 16.4,
+      "racha_kmh": 70.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 25.3,
+      "humedad": 56,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45523563",
+     "nombre": "01:07",
+     "inicio": "2026-12-29T01:07:00Z",
+     "sel": "Mystery Flight",
+     "mercado": "win None",
+     "cuota": 1.48,
+     "res": "g",
+     "g": 0.47,
+     "tiempo": {
+      "viento_kmh": 25.6,
+      "viento_mph": 15.9,
+      "racha_kmh": 70.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 24.6,
+      "humedad": 58,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     }
