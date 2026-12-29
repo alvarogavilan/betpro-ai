@@ -4485,5 +4485,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874427":{
+"id":"NCAAF:401874427",
+"liga":"NCAAF",
+"ko":1798648200.0,
+"home":"AUB",
+"away":"LOU",
+"hn":[
+"Auburn",
+"Auburn Tigers",
+"Auburn",
+"Tigers"
+],
+"an":[
+"Louisville",
+"Louisville Cardinals",
+"Louisville",
+"Cardinals"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Jacksonville",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
