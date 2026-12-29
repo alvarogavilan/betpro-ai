@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-eng.2-401879674",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-29T20:16:17.485Z",
+ "inicio": "2026-12-29T20:16:17.485Z",
+ "partido": "Derby County – Sheffield United",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401879674",
+  "dia": "2026-12-29",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
