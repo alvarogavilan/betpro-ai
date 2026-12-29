@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T08:02:06Z",
+ "t": "2026-12-29T09:02:00Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -73,12 +73,12 @@
    "football_match": 74,
    "ice_hockey_match": 42,
    "basketball_match": 62,
-   "horse_racing_race": 138,
-   "greyhound_racing_race": 114,
+   "horse_racing_race": 142,
+   "greyhound_racing_race": 132,
    "tennis_match": 5
   },
   "2026-12-30": {
-   "basketball_match": 80,
+   "basketball_match": 82,
    "american_football_match": 3,
    "ice_hockey_match": 58,
    "football_match": 20,
@@ -90,9 +90,9 @@
    "ice_hockey_match": 6
   },
   "2027-01-01": {
-   "american_football_match": 2,
+   "american_football_match": 3,
    "tennis_match": 6,
-   "football_match": 35,
+   "football_match": 36,
    "ice_hockey_match": 2
   }
  },
@@ -104,10 +104,10 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 233,
+  "2026-12-29": 245,
   "2026-12-30": 23,
   "2026-12-31": 4,
-  "2027-01-01": 40
+  "2027-01-01": 41
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 399,
-  "2026-12-30": 153,
+  "2026-12-29": 407,
+  "2026-12-30": 154,
   "2026-12-31": 14,
-  "2027-01-01": 44
+  "2027-01-01": 46
  },
- "eventos_con_resultado": 3400,
+ "eventos_con_resultado": 3412,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -4497,8 +4497,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 27,
-   "pendientes": 4,
+   "senales": 28,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 4
    },
@@ -6919,7 +6919,7 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 281,
+   "senales": 282,
    "pendientes": 25,
    "sin_apuesta": {
     "sin liquidar": 1,
@@ -6927,46 +6927,24 @@
     "sin precio": 5
    },
    "anticipada": {
-    "n": 192,
-    "roi": -33.6,
-    "z": -4.1,
-    "acierto": 25.0,
-    "ganancia_u": -64.57,
-    "clv": -18.34,
-    "n_clv": 182
+    "n": 193,
+    "roi": -33.1,
+    "z": -4.04,
+    "acierto": 25.4,
+    "ganancia_u": -63.85,
+    "clv": -18.03,
+    "n_clv": 183
    },
    "cierre": {
-    "n": 258,
-    "roi": -19.1,
-    "z": -2.26,
-    "acierto": 29.5,
-    "ganancia_u": -49.36
+    "n": 261,
+    "roi": -19.0,
+    "z": -2.27,
+    "acierto": 29.9,
+    "ganancia_u": -49.62
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522750",
-     "nombre": "19:15",
-     "inicio": "2026-12-28T19:15:00Z",
-     "sel": "Equilibrium",
-     "mercado": "win None",
-     "cuota": 2.22,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 15.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.4,
-      "humedad": 74,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522756",
      "nombre": "19:45",
@@ -7270,6 +7248,28 @@
       "nieve_cm": 0.0,
       "temp_c": 11.3,
       "humedad": 45,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45522977",
+     "nombre": "05:55",
+     "inicio": "2026-12-29T05:55:00Z",
+     "sel": "Kitano Tre Bone",
+     "mercado": "win None",
+     "cuota": 1.74,
+     "res": "g",
+     "g": 0.725,
+     "tiempo": {
+      "viento_kmh": 3.1,
+      "viento_mph": 1.9,
+      "racha_kmh": 21.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 11.5,
+      "humedad": 46,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7651,10 +7651,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 616,
+   "senales": 620,
    "pendientes": 45,
    "sin_apuesta": {
-    "sin mercado": 285,
+    "sin mercado": 289,
     "sin precio": 1
    },
    "anticipada": {

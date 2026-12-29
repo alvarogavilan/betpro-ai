@@ -15412,7 +15412,7 @@
   "ciudad": "Northern Ireland",
   "pais": "IRL",
   "capacidad": 15800,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15433,7 +15433,7 @@
   "ciudad": "Northern Ireland",
   "pais": "IRL",
   "capacidad": 2552,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15470,6 +15470,30 @@
   "v": 4,
   "lat": 48.3091,
   "lon": 16.3305,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "King Fahd International Stadium|Saudi Arabia|SAU": {
+  "nombre": "King Fahd International Stadium",
+  "ciudad": "Saudi Arabia",
+  "pais": "SAU",
+  "capacidad": 67000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.7887,
+  "lon": 46.839,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Dongchun Gymnasium|Ulsan|KOR": {
+  "nombre": "Dongchun Gymnasium",
+  "ciudad": "Ulsan",
+  "pais": "KOR",
+  "capacidad": 5800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.5625,
+  "lon": 129.3503,
   "fuente": "smarkets",
   "cubierta": true
  }
