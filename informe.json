@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T09:02:00Z",
+ "t": "2026-12-29T10:01:56Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -73,12 +73,12 @@
    "football_match": 74,
    "ice_hockey_match": 42,
    "basketball_match": 62,
-   "horse_racing_race": 142,
-   "greyhound_racing_race": 132,
+   "horse_racing_race": 145,
+   "greyhound_racing_race": 148,
    "tennis_match": 5
   },
   "2026-12-30": {
-   "basketball_match": 82,
+   "basketball_match": 85,
    "american_football_match": 3,
    "ice_hockey_match": 58,
    "football_match": 20,
@@ -92,7 +92,7 @@
   "2027-01-01": {
    "american_football_match": 3,
    "tennis_match": 6,
-   "football_match": 36,
+   "football_match": 37,
    "ice_hockey_match": 2
   }
  },
@@ -104,10 +104,10 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 245,
+  "2026-12-29": 255,
   "2026-12-30": 23,
   "2026-12-31": 4,
-  "2027-01-01": 41
+  "2027-01-01": 42
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 407,
-  "2026-12-30": 154,
+  "2026-12-29": 422,
+  "2026-12-30": 157,
   "2026-12-31": 14,
-  "2027-01-01": 46
+  "2027-01-01": 47
  },
- "eventos_con_resultado": 3412,
+ "eventos_con_resultado": 3420,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2373,52 +2373,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 80,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 68,
-    "roi": -20.0,
-    "z": -1.73,
-    "acierto": 42.6,
-    "ganancia_u": -13.63,
+    "n": 69,
+    "roi": -18.3,
+    "z": -1.58,
+    "acierto": 43.5,
+    "ganancia_u": -12.63,
     "clv": -7.02,
-    "n_clv": 67
+    "n_clv": 68
    },
    "cierre": {
-    "n": 76,
-    "roi": -19.3,
-    "z": -1.59,
-    "acierto": 40.8,
-    "ganancia_u": -14.69
+    "n": 77,
+    "roi": -17.6,
+    "z": -1.45,
+    "acierto": 41.6,
+    "ganancia_u": -13.55
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45515831",
-     "nombre": "Phrae United vs Chiangmai United",
-     "inicio": "2026-12-26T11:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.84,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 7.1,
-      "viento_mph": 4.4,
-      "racha_kmh": 21.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.3,
-      "humedad": 64,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45515701",
      "nombre": "Muang Loei United FC vs Mahasarakham CC FC",
@@ -2722,6 +2700,28 @@
       "nieve_cm": 0.0,
       "temp_c": 17.8,
       "humedad": 57,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45522737",
+     "nombre": "Club Necaxa vs Club Atletico Morelia",
+     "inicio": "2026-12-28T16:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.02,
+     "res": "g",
+     "g": 1.0,
+     "tiempo": {
+      "viento_kmh": 3.4,
+      "viento_mph": 2.1,
+      "racha_kmh": 20.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 13.5,
+      "humedad": 35,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -4512,11 +4512,11 @@
     "n_clv": 19
    },
    "cierre": {
-    "n": 94,
-    "roi": -11.5,
-    "z": -0.99,
-    "acierto": 42.6,
-    "ganancia_u": -10.84
+    "n": 95,
+    "roi": -10.2,
+    "z": -0.88,
+    "acierto": 43.2,
+    "ganancia_u": -9.71
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5080,8 +5080,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 192,
-   "pendientes": 0,
+   "senales": 193,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 4,
     "sin mercado": 20
@@ -6936,11 +6936,11 @@
     "n_clv": 183
    },
    "cierre": {
-    "n": 261,
-    "roi": -19.0,
-    "z": -2.27,
-    "acierto": 29.9,
-    "ganancia_u": -49.62
+    "n": 262,
+    "roi": -19.3,
+    "z": -2.31,
+    "acierto": 29.8,
+    "ganancia_u": -50.62
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7651,10 +7651,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 620,
-   "pendientes": 45,
+   "senales": 625,
+   "pendientes": 46,
    "sin_apuesta": {
-    "sin mercado": 289,
+    "sin mercado": 293,
     "sin precio": 1
    },
    "anticipada": {

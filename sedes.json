@@ -15496,5 +15496,29 @@
   "lon": 129.3503,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Volkswagenhalle|Braunschweig|DEU": {
+  "nombre": "Volkswagenhalle",
+  "ciudad": "Braunschweig",
+  "pais": "DEU",
+  "capacidad": 6600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.2575,
+  "lon": 10.5192,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Telekom Dome|Bonn|DEU": {
+  "nombre": "Telekom Dome",
+  "ciudad": "Bonn",
+  "pais": "DEU",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.7053,
+  "lon": 7.0603,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
