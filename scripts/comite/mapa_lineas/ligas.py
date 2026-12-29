@@ -25,7 +25,7 @@ for r in csv.DictReader(open(AQUI+'/censo.csv')):
     if ya or r['liga'] in YA: continue
     if e>=200 or r['liga'] in('ufl','xfl','cfl','mens-college-hockey'):
         for y in range(max(2017,int(r['total_desde'] or r['ganador_desde'])),dt.date.today().year+1): T.append((r['deporte'],r['liga'],y,int(r['partidos'])))
-T.sort(key=lambda t:(-t[3],t[1],t[2])); mias=T[K::N]; print('trozo',K,'tareas',len(mias),'de',len(T),flush=True)
+T.sort(key=lambda t:(-t[3],t[1],t[2])); mias=T[K::N]; LENTO='resto' in OUT; mias=mias[27:] if LENTO else mias; print('trozo',K,'tareas',len(mias),'de',len(T),flush=True)
 def ev(e):
     c=e['competitions'][0]; st=(c.get('status') or e.get('status') or {}); 
     if not (st.get('type') or {}).get('completed'): return None
@@ -48,7 +48,7 @@ def cuota(a):
         of=(get(B+'/officials') or {}).get('items') or []; p['arb']=[(z.get('fullName') or z.get('displayName'),(z.get('position') or {}).get('name')) for z in of]
     return p
 hechas=0
-with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(8) as ex:
+with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(3 if LENTO else 8) as ex:
     for s,l,y,_ in mias:
         if time.time()>FIN-60: print('SIN TIEMPO',s,l,y,flush=True); continue
         # ESPN ya no acepta intervalos de fechas (400); el mes entero sí, en una sola petición
