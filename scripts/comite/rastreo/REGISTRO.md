@@ -1,7 +1,7 @@
 # Rastreo mundial, segunda vuelta (29/12/2026)
 Amplía `docs/registro_investigacion_mundial.md` (72 entradas); aquí solo va lo que no estaba allí o traía una causa distinta.
 
-**Cómo leerlo.** 34 búsquedas web que devolvieron resultado (inglés, español, alemán, francés, italiano, portugués, chino, japonés y coreano), 27 en GitHub y 18 en Hugging Face. **Las cifras de «afirman» vienen del resumen del buscador, no de leer el artículo entero**: el contenedor no llega a RePEc, arXiv, Zenodo, OpenAlex ni Crossref, y no se ha rodeado ese corte. Ninguna cifra publicada se da por buena. «Propia» = idea nuestra, sin fuente que la respalde.
+**Cómo leerlo.** 47 búsquedas web que devolvieron resultado (inglés, español, alemán, francés, italiano, portugués, chino, japonés y coreano), 27 en GitHub y 18 en Hugging Face. **Las cifras de «afirman» vienen del resumen del buscador, no de leer el artículo entero**: el contenedor no llega a RePEc, arXiv, Zenodo, OpenAlex ni Crossref, y no se ha rodeado ese corte. Ninguna cifra publicada se da por buena. «Propia» = idea nuestra, sin fuente que la respalde.
 **Estado:** `hoy` = probada en este estudio (salidas en `salida/`) · `hecha` = ya estaba en RESULTADOS.md o en la app · `sin datos` = no hay cuota o dato gratis y permitido · `libre` = se podría probar.
 
 ## A. Personas que deciden (árbitros, anotadores, liga)
@@ -110,3 +110,6 @@ No ha salido **ningún** conjunto abierto con años de cuotas y árbitros que no
 1. De las causas nuevas con datos, ninguna mueve el total más que el margen de la casa. Lo que sigue funcionando necesita algo que se sepa tarde (el trío) o un sitio raro (pista neutral).
 2. Las fuentes en otros idiomas no aportan cuotas: hablan del efecto físico o del árbitro, no del precio.
 3. Para probar cuando haya datos: 12-13 (asistencias por anotador de pista, con Kalshi 2025-27), 8 (compensación de faltas en directo) y 40 (resistencia de la pelota por semanas).
+
+## G. Cómo se repite lo probado
+`ncaaf_filon/lineas.py` y `ncaaf_filon/base.py` (sin tiempo ni sedes) → `cfb.pkl`; `caja_uni.py` → `caja.pkl`; después `ncaaf.py`, `mlb.py`, `nhl.py` y `uni.py`, con el uso en la primera línea de cada uno. `mlb_ctx.pkl` y `nhl.pkl` los crean `hockey_beisbol/mlb.py` y `hockey_beisbol/nhl.py`.
