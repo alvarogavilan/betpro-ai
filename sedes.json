@@ -15610,5 +15610,17 @@
   "lon": -86.6389,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Qingdao Sports Center Guoxin Stadium|Qingdao|CHN": {
+  "nombre": "Qingdao Sports Center Guoxin Stadium",
+  "ciudad": "Qingdao",
+  "pais": "CHN",
+  "capacidad": 12500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.1047,
+  "lon": 120.441,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
