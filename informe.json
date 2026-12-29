@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T01:35:58Z",
+ "t": "2026-12-29T02:36:02Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -72,13 +72,13 @@
    "american_football_match": 3,
    "football_match": 58,
    "ice_hockey_match": 42,
-   "basketball_match": 57,
-   "horse_racing_race": 75,
-   "greyhound_racing_race": 51,
+   "basketball_match": 62,
+   "horse_racing_race": 84,
+   "greyhound_racing_race": 57,
    "tennis_match": 5
   },
   "2026-12-30": {
-   "basketball_match": 59,
+   "basketball_match": 73,
    "american_football_match": 3,
    "ice_hockey_match": 55,
    "football_match": 20,
@@ -91,7 +91,7 @@
   },
   "2027-01-01": {
    "american_football_match": 2,
-   "tennis_match": 5,
+   "tennis_match": 6,
    "football_match": 3,
    "ice_hockey_match": 1
   }
@@ -104,10 +104,10 @@
   "2026-12-26": 576,
   "2026-12-27": 464,
   "2026-12-28": 389,
-  "2026-12-29": 153,
+  "2026-12-29": 159,
   "2026-12-30": 23,
   "2026-12-31": 4,
-  "2027-01-01": 8
+  "2027-01-01": 9
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -117,12 +117,12 @@
   "2026-12-26": 705,
   "2026-12-27": 678,
   "2026-12-28": 518,
-  "2026-12-29": 278,
-  "2026-12-30": 133,
+  "2026-12-29": 294,
+  "2026-12-30": 147,
   "2026-12-31": 12,
-  "2027-01-01": 10
+  "2027-01-01": 11
  },
- "eventos_con_resultado": 3305,
+ "eventos_con_resultado": 3312,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2739,23 +2739,23 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 7,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 5,
-    "roi": -27.1,
-    "z": -0.61,
-    "acierto": 40.0,
-    "ganancia_u": -1.35,
-    "clv": 4.16,
-    "n_clv": 5
+    "n": 6,
+    "roi": -8.3,
+    "z": -0.2,
+    "acierto": 50.0,
+    "ganancia_u": -0.5,
+    "clv": 4.02,
+    "n_clv": 6
    },
    "cierre": {
-    "n": 3,
-    "roi": -37.9,
-    "z": -0.61,
-    "acierto": 33.3,
-    "ganancia_u": -1.14
+    "n": 4,
+    "roi": -4.7,
+    "z": -0.08,
+    "acierto": 50.0,
+    "ganancia_u": -0.19
    },
    "pasa": false,
    "clv_apoya": true,
@@ -2868,6 +2868,28 @@
       "lluvia_previa_24h": 45.8,
       "lluvia_previa_72h": 45.8,
       "lluvia_pendiente_mm": 45.8
+     }
+    },
+    {
+     "ev": "45487746",
+     "nombre": "Duke Blue Devils at Arizona Wildcats",
+     "inicio": "2026-12-28T22:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 51.5",
+     "cuota": 1.87,
+     "res": "g",
+     "g": 0.853,
+     "tiempo": {
+      "viento_kmh": 17.0,
+      "viento_mph": 10.5,
+      "racha_kmh": 25.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.2,
+      "humedad": 67,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
      }
     }
    ]
@@ -3016,23 +3038,23 @@
    "mercado": "total_principal",
    "lado": "mas",
    "senales": 9,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 7,
-    "roi": -20.2,
-    "z": -0.54,
-    "acierto": 42.9,
-    "ganancia_u": -1.41,
+    "n": 8,
+    "roi": -30.2,
+    "z": -0.88,
+    "acierto": 37.5,
+    "ganancia_u": -2.41,
     "clv": -5.86,
-    "n_clv": 7
+    "n_clv": 8
    },
    "cierre": {
-    "n": 5,
-    "roi": -13.0,
-    "z": -0.24,
-    "acierto": 40.0,
-    "ganancia_u": -0.65
+    "n": 6,
+    "roi": -27.5,
+    "z": -0.59,
+    "acierto": 33.3,
+    "ganancia_u": -1.65
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3189,6 +3211,28 @@
       "lluvia_previa_24h": 45.8,
       "lluvia_previa_72h": 45.8,
       "lluvia_pendiente_mm": 45.8
+     }
+    },
+    {
+     "ev": "45487746",
+     "nombre": "Duke Blue Devils at Arizona Wildcats",
+     "inicio": "2026-12-28T22:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 51.5",
+     "cuota": 1.92,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 17.0,
+      "viento_mph": 10.5,
+      "racha_kmh": 25.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.2,
+      "humedad": 67,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
      }
     }
    ]
@@ -6875,54 +6919,32 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 269,
-   "pendientes": 17,
+   "senales": 270,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 56,
+    "sin mercado": 57,
     "sin precio": 5
    },
    "anticipada": {
-    "n": 190,
-    "roi": -33.9,
-    "z": -4.1,
-    "acierto": 24.7,
-    "ganancia_u": -64.36,
-    "clv": -18.41,
-    "n_clv": 180
+    "n": 191,
+    "roi": -34.2,
+    "z": -4.16,
+    "acierto": 24.6,
+    "ganancia_u": -65.36,
+    "clv": -18.64,
+    "n_clv": 181
    },
    "cierre": {
-    "n": 248,
-    "roi": -18.7,
-    "z": -2.16,
-    "acierto": 29.4,
-    "ganancia_u": -46.27
+    "n": 249,
+    "roi": -17.4,
+    "z": -2.0,
+    "acierto": 29.7,
+    "ganancia_u": -43.33
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522754",
-     "nombre": "22:15",
-     "inicio": "2026-12-28T22:15:00Z",
-     "sel": "Jubilate",
-     "mercado": "win None",
-     "cuota": 3.2,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 5.9,
-      "viento_mph": 3.7,
-      "racha_kmh": 16.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 10.2,
-      "humedad": 75,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522751",
      "nombre": "18:45",
@@ -7216,6 +7238,28 @@
      "sel": "Kaydences Calamity",
      "mercado": "win None",
      "cuota": 2.98,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.7,
+      "viento_mph": 2.3,
+      "racha_kmh": 10.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 12.9,
+      "humedad": 55,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45521588",
+     "nombre": "22:59",
+     "inicio": "2026-12-28T22:59:00Z",
+     "sel": "Russells Hustle",
+     "mercado": "win None",
+     "cuota": 1.99,
      "res": "p",
      "g": -1.0,
      "tiempo": {
