@@ -1,0 +1,22 @@
+{
+ "id": "dir-aus.1-401892112",
+ "tipo": "directo",
+ "enviado": "2026-12-29T09:10:48.860Z",
+ "inicio": "2026-12-29T09:10:48.860Z",
+ "partido": "Melbourne Victory – Wellington Phoenix",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 1.95,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.1",
+  "evento": "401892112",
+  "dia": "2026-12-29",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Melbourne Victory vs Wellington Phoenix",
+  "sinMercado": true
+ },
+ "papel": true
+}
