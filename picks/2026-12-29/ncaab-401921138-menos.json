@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401921138-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-29T00:32:29.126Z",
+ "inicio": "2026-12-29T00:32:11.000Z",
+ "partido": "Mississippi Valley State Delta Devils @ Texas Tech Red Raiders",
+ "seleccion": "Menos de 135,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.65,
+ "resolver": {
+  "evento": "401921138",
+  "linea": 135.5,
+  "otras": [
+   133.5,
+   131.5
+  ]
+ },
+ "num": 1,
+ "msg": 435
+}
