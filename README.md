@@ -1,22 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-28 22:54 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 02:26 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 27 | 11 | 16 | 2700 € | −622,00 € | -23,0 % |
+| **Total** | 28 | 11 | 17 | 2750 € | −672,00 € | -24,4 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
+| ncaab | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 27 | 11 | 16 | 2700 € | −622,00 € | -23,0 % |
+| 2026-12 | 28 | 11 | 17 | 2750 € | −672,00 € | -24,4 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | ncaab | Incarnate Word Cardinals @ Arizona Wildcats | Menos de 156,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-29 | descanso | West Florida Argonauts @ Tarleton State Texans | Más de 137,5 puntos (descanso) | 1,49 | 50 € | ⏳  |  |
+| 2026-12-29 | ncaab | Mississippi Valley State Delta Devils @ Texas Tech Red Raiders | Menos de 135,5 puntos (árbitros) | 1,57 | 50 € | ❌ 93-55 | −50,00 € |
 | 2026-12-28 | directo | FC Porto – C.D. Nacional | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,38 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-28 | directo_lab | Arema FC – Persita Tangerang | Menos de 1,5 goles del partido (iba 1-0, min 78) | 1,74 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-28 | directo_lab | Sydney FC – Macarthur FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
