@@ -1,0 +1,15 @@
+partidos 24805 con trío 0.977 con tiros libres 0.997
+unidos 19193 con tendencia 17201
+fases [8825, 4526, 3850]
+tendencia previa frente a tiros libres de la 2.ª parte 0.06
+modelo {'pos': 0.65, 's3': -0.09, 's2': -0.28, 'pf1': -0.04, 'fta1': -0.25, 'p1': 0.51, 'l2': -0.33, 'to': -0.59, 'amar': 0.12, 'ass': -0.21} 
+trío {'r_fta_rec': -0.02, 'r_fou_rec': 0.09, 'r_fta_car': 0.15, 'r_fou_car': 0.29} corr trío ENTRENO/ELEGIR [0.022, 0.028]
+   B1 trío alto 20 % → Más                                    ENT n 1765   -2.2% z-0.99 ac 51.2% | ELE n 1213   -1.2% z-0.46 ac 51.7%
+   B2 trío bajo 20 % → Menos                                  ENT n 1765   -1.7% z-0.76 ac 51.5% | ELE n  404   -0.5% z-0.10 ac 52.1%
+   B3 trío alto + modelo 20 % alto → Más                      ENT n  294   -4.5% z-0.81 ac 50.0% | ELE n   80   +5.1% z+0.48 ac 55.1%
+>> B4 trío bajo + modelo 20 % bajo → Menos                    ENT n  299  +12.8% z+2.38 ac 59.2% | ELE n  160   +8.7% z+1.17 ac 57.1% | CIEGO n  320   +9.3% z+1.77 ac 57.3% {2019: -3, 2020: 14, 2021: 37, 2022: -100} | cuota-3% +6.0 medio punto +6.0
+modelo con trío {'pos': 0.63, 's3': -0.07, 's2': -0.29, 'pf1': -0.17, 'fta1': -0.14, 'p1': 0.48, 'l2': -0.37, 'to': -0.56, 'amar': 0.09, 'ass': -0.17, 'r_fta_rec': 0.01, 'r_fou_rec': 0.11, 'r_fta_car': 0.14, 'r_fou_car': 0.32}
+>> B5 modelo con trío 10 % → Menos                            ENT n  883   +9.3% z+2.95 ac 57.4% | ELE n  759   +5.3% z+1.57 ac 55.2% | CIEGO n 1232   +1.6% z+0.59 ac 53.2% {2019: -1, 2020: 9, 2021: 0, 2022: -6} | cuota-3% -1.4 medio punto -1.8
+   B5 modelo con trío 10 % → Más                              ENT n  883   +1.8% z+0.57 ac 53.3% | ELE n  147   -2.5% z-0.32 ac 51.0%
+
+variantes 6 · pasan las dos primeras 2 · por azar se esperan ~0.2
