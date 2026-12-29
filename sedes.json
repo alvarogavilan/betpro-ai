@@ -15251,7 +15251,7 @@
   "ciudad": null,
   "pais": "EGY",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15272,7 +15272,7 @@
   "ciudad": null,
   "pais": "ISR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -15311,5 +15311,64 @@
   "lon": 130.8411,
   "fuente": "wikipedia:Darwin, Northern Territory",
   "cubierta": false
+ },
+ "Petah Tikva Municipal Stadium|Israel|ISR": {
+  "nombre": "Petah Tikva Municipal Stadium",
+  "ciudad": "Israel",
+  "pais": "ISR",
+  "capacidad": 6768,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.0978,
+  "lon": 34.8732,
+  "fuente": "wikipedia:Petah Tikva Municipal Stadium",
+  "cubierta": false
+ },
+ "Estadio Santa Ana|Spain|": {
+  "nombre": "Estadio Santa Ana",
+  "ciudad": "Spain",
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 13.995,
+  "lon": -89.5561,
+  "fuente": "wikipedia:Santa Ana, El Salvador",
+  "smarkets_mal": true,
+  "discrepancia_km": 8861,
+  "cubierta": false
+ },
+ "equipo|Neom SC|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Sporthalle Oberwart|Oberwart|AUT": {
+  "nombre": "Sporthalle Oberwart",
+  "ciudad": "Oberwart",
+  "pais": "AUT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.282,
+  "lon": 16.2096,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Herlev Skøjtehal|Herlev|DNK": {
+  "nombre": "Herlev Skøjtehal",
+  "ciudad": "Herlev",
+  "pais": "DNK",
+  "capacidad": 1750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.7358,
+  "lon": 12.4204,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
