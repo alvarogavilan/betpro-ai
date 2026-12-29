@@ -45,7 +45,8 @@ for f in sorted(glob.glob(DIR+'/us/*.gz')):
         l='college-football' if b.startswith('ncaaf') else b.split('_')[3]; e=r['eq']; h,a=e.get('home'),e.get('away')
         if not h or not a: continue
         s=r.get('sede') or {}; pre='-pretemporada' if r.get('tipo')==1 and l in('nba','wnba') else ''
-        F.append(fila(l+pre,'football' if 'foot' in l else 'basketball',r['id'],r['fecha'],r.get('tipo'),h['id'],a['id'],h['nom'],a['nom'],num(h['pts']),num(a['pts']),s.get('id') or s.get('nom'),s.get('ciudad'),r.get('neutral'),[o['n'] for o in r.get('ofic') or [] if o.get('n')],core(r.get('core') or r.get('pc')),per=len(h.get('lin') or [])))
+        cu=[x for x in core(r.get('core') or r.get('pc')) if not(l=='ncaaw' and x['c']=='Westgate')]   # Westgate en femenino: líneas de otro partido (−13 puntos, lados al revés)
+        F.append(fila(l+pre,'football' if 'foot' in l else 'basketball',r['id'],r['fecha'],r.get('tipo'),h['id'],a['id'],h['nom'],a['nom'],num(h['pts']),num(a['pts']),s.get('id') or s.get('nom'),s.get('ciudad'),r.get('neutral'),[o['n'] for o in r.get('ofic') or [] if o.get('n')],cu,per=len(h.get('lin') or [])))
 for f in sorted(glob.glob(DIR+'/ligas/*.gz')):
     for r in lee(f):
         h,a=r['eq'].get('home'),r['eq'].get('away')
