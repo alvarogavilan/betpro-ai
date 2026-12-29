@@ -30,7 +30,7 @@ def core(it):
         h,a=x.get('homeTeamOdds') or {},x.get('awayTeamOdds') or {}
         o.append(dict(c=(x.get('provider') or {}).get('name'),to=num(x.get('overUnder')),qo=dec(x.get('overOdds')),qu=dec(x.get('underOdds')),sp=num(x.get('spread')),qh=dec(h.get('spreadOdds')),qa=dec(a.get('spreadOdds')),ml=dec(h.get('moneyLine')),ma=dec(a.get('moneyLine')),toap=num((((x.get('open') or {}).get('total')) or {}).get('american'))))
     return o
-F=[]
+F=[]   # ojo: en béisbol universitario ESPN da los lados de la cuota cambiados (corr. −0,34 con el resultado); aquí se giran
 def lee(f):
     for l in gzip.open(f,'rt'):
         try: yield json.loads(l)
@@ -40,7 +40,7 @@ for f in sorted(glob.glob(DIR+'/us/*.gz')):
     if b.startswith('beisuni__') and '2023' not in b: continue
     for r in lee(f):
         if 'beisuni' in b:
-            e=r['eq']; od=[dict(c=x['c'],to=num(x['to']),qo=dec(x['qo']),qu=dec(x['qu']),sp=num(x['sp']),qh=np.nan,qa=np.nan,ml=dec(x['mh']),ma=dec(x['ma'])) for x in r['od']]; s=r.get('sede') or {}
+            e=r['eq']; od=[dict(c=x['c'],to=num(x['to']),qo=dec(x['qo']),qu=dec(x['qu']),sp=-num(x['sp']),qh=np.nan,qa=np.nan,ml=dec(x['ma']),ma=dec(x['mh'])) for x in r['od']]; s=r.get('sede') or {}
             F.append(fila('college-baseball','baseball',r['id'],r['t'],2,e['home']['id'],e['away']['id'],e['home']['nom'],e['away']['nom'],num(e['home']['pts']),num(e['away']['pts']),s.get('id') or 'casa'+e['home']['id'],(s.get('address') or {}).get('city'),r.get('neu'),[],od,per=r.get('per'))); continue
         l='college-football' if b.startswith('ncaaf') else b.split('_')[3]; e=r['eq']; h,a=e.get('home'),e.get('away')
         if not h or not a: continue
@@ -62,8 +62,25 @@ for f in sorted(glob.glob(DIR+'/ligas/*.gz')):
         if l=='nhl' and r.get('tipo')==1: l='nhl-pretemporada'
         arb=[n for n,p in r.get('arb') or [] if n and (r['s']!='soccer' or p in(None,'Referee'))]
         F.append(fila(l,r['s'],r['id'],r['t'],r.get('tipo'),h['id'],a['id'],h['nom'],a['nom'],ph,pa,r.get('v') or r.get('vn'),r.get('vc'),r.get('neu'),arb,od,per=r.get('per')))
+for f in sorted(glob.glob(DIR+'/verano/*.gz')):
+    for r in lee(f):
+        h,a=r['eq'].get('home'),r['eq'].get('away')
+        if not h or not a or not r.get('od'): continue
+        ph,pa=num(h['g']),num(a['g'])
+        if r['est'] in('STATUS_FINAL_AET','STATUS_FINAL_PEN'):
+            if len(h['lin'])<2 or len(a['lin'])<2: continue
+            ph,pa=sum(map(num,h['lin'][:2])),sum(map(num,a['lin'][:2]))
+        elif r['est'] not in('STATUS_FULL_TIME','STATUS_FINAL'): C[r['est']]+=1; continue
+        s=r.get('sede') or {}; od=[dict(c=x['c'],to=num(x['to']),qo=dec(x['qo']),qu=dec(x['qu']),sp=num(x['sp']),qh=dec(x['qh']),qa=dec(x['qa']),ml=dec(x['mh']),mx=dec(x['md']),ma=dec(x['ma']),toap=num((x.get('open') or {}).get('to'))) for x in r['od']]
+        F.append(fila(r['l'],'soccer',r['id'],r['t'],None,h['id'],a['id'],h['nom'],a['nom'],ph,pa,s.get('id') or s.get('fullName'),(s.get('address') or {}).get('city'),r.get('neu'),r.get('arb') or [],od))
 g=pd.read_csv(NFL,low_memory=False); g=g[g.result.notna()&g.total_line.notna()&(g.season>=2006)]
 for r in g.itertuples():
     F.append(dict(liga='nfl',dep='football',id=r.game_id,t=f'{r.gameday}T18:00Z',tipo=2,h=r.home_team,a=r.away_team,hn=r.home_team,an=r.away_team,ph=r.home_score,pa=r.away_score,ven=r.stadium_id,ciu=None,neu=r.location=='Neutral',arb=[r.referee] if isinstance(r.referee,str) else [],to=r.total_line,qo=dec(r.over_odds),qu=dec(r.under_odds),sp=-r.spread_line,qh=dec(r.home_spread_odds),qa=dec(r.away_spread_odds),mh=dec(r.home_moneyline),ma=dec(r.away_moneyline),mx=np.nan,cto='nflverse'))
 D=pd.DataFrame([x for x in F if x]); D['t']=pd.to_datetime(D.t,utc=True,format='ISO8601'); D=D.dropna(subset=['ph','pa']).drop_duplicates(['liga','id']).sort_values('t').reset_index(drop=True); D['d']=(D.t-pd.Timedelta(hours=9)).dt.strftime('%Y-%m-%d')
 D.to_pickle(OUT); print(len(D),dict(C)); print(D.groupby('liga').agg(n=('id','size'),desde=('d','min'),to=('to','count'),qo=('qo','count'),sp=('sp','count'),ml=('mh','count')).sort_values('n').tail(25).to_string())
+
+# comprobación de lados: la cuota del local tiene que ir con las victorias del local
+D['w']=(D.ph>D.pa)*1.; D['p']=1/D.mh
+for (l,c),g in D[D.mh.notna()].groupby(['liga','cml']):
+    if len(g)>=60 and g.p.corr(g.w)<.05: print('OJO lados',l,c,len(g),round(g.p.corr(g.w),3))
+g=D[D.to.notna()&(D.to>0)]; m=g.groupby('liga').agg(n=('to','size'),tot=('to','mean')); m['real']=(g.ph+g.pa).groupby(g.liga).mean(); print('totales con descuadre\n',m[(m.tot-m.real).abs()/m.tot>.15].to_string()); print('repetidos por fecha y equipos',int(D.duplicated(['liga','d','h','a']).sum()))

@@ -6,21 +6,25 @@ K,N,OUT=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; FIN=time.time()+60*float(
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) research-script'}; CO='https://sports.core.api.espn.com/v2/sports'; SI='https://site.api.espn.com/apis/site/v2/sports'
 AQUI=os.path.dirname(os.path.abspath(__file__)); C=collections.Counter()
 def get(u,n=4):
+    global FIN
     for i in range(n):
         if time.time()>FIN: return None
         try: j=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read()); C['ok']+=1; return j
         except urllib.error.HTTPError as e:
             C[e.code]+=1
             if e.code in(400,404): return None
-            time.sleep(20*(i+1) if e.code in(403,429) else 2*(i+1))
+            if e.code in(403,429) and C[403]+C[429]>=25: print('ESPN corta: se para este trozo',flush=True); FIN=0; return None   # no se insiste
+            time.sleep(30 if e.code in(403,429) else 2*(i+1))
         except Exception: C['err']+=1; time.sleep(2*(i+1))
     return None
+# ya bajadas por el estudio de verano (verano__fut_*)
+YA=set('arg.1 arg.2 aut.1 bol.1 bra.1 bra.2 chi.1 chn.1 col.1 concacaf.leagues.cup conmebol.libertadores conmebol.sudamericana den.1 ecu.1 irl.1 jpn.1 mex.1 mex.2 nor.1 par.1 per.1 sui.1 swe.1 uru.1 usa.1 usa.nwsl usa.open usa.usl.1 usa.usl.l1 ven.1'.split())
 T=[]
 for r in csv.DictReader(open(AQUI+'/censo.csv')):
     e=max(int(r['est_total']),int(r['est_ganador'])); ya=r['liga'] in('college-baseball','womens-college-basketball','mens-college-basketball','college-football','nfl','nba','wnba','ufc')
-    if ya: continue
+    if ya or r['liga'] in YA: continue
     if e>=200 or r['liga'] in('ufl','xfl','cfl','mens-college-hockey'):
-        for y in range(int(r['total_desde'] or r['ganador_desde']),dt.date.today().year+1): T.append((r['deporte'],r['liga'],y,int(r['partidos'])))
+        for y in range(max(2017,int(r['total_desde'] or r['ganador_desde'])),dt.date.today().year+1): T.append((r['deporte'],r['liga'],y,int(r['partidos'])))
 T.sort(key=lambda t:(-t[3],t[1],t[2])); mias=T[K::N]; print('trozo',K,'tareas',len(mias),'de',len(T),flush=True)
 def ev(e):
     c=e['competitions'][0]; st=(c.get('status') or e.get('status') or {}); 
@@ -44,14 +48,18 @@ def cuota(a):
         of=(get(B+'/officials') or {}).get('items') or []; p['arb']=[(z.get('fullName') or z.get('displayName'),(z.get('position') or {}).get('name')) for z in of]
     return p
 hechas=0
-with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(14) as ex:
+with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(8) as ex:
     for s,l,y,_ in mias:
         if time.time()>FIN-60: print('SIN TIEMPO',s,l,y,flush=True); continue
-        paso=15 if s=='soccer' else 4; ds=[]; d=dt.date(y,1,1)
+        paso=14 if s=='soccer' else 4; ds=[]; d=dt.date(y,1,1)
         while d.year==y: e=min(d+dt.timedelta(days=paso-1),dt.date(y,12,31)); ds.append((d,e)); d=e+dt.timedelta(days=1)
         P={}
-        for j in ex.map(lambda x:get(f'{SI}/{s}/{l}/scoreboard?dates={x[0]:%Y%m%d}-{x[1]:%Y%m%d}&limit=900'),ds):
-            for e in (j or {}).get('events') or []:
+        def tramo(x):
+            a,b=x; v=(get(f'{SI}/{s}/{l}/scoreboard?dates={a:%Y%m%d}-{b:%Y%m%d}&limit=300') or {}).get('events') or []
+            if len(v)>=95: v=[e for k in range((b-a).days+1) for e in (get(f'{SI}/{s}/{l}/scoreboard?dates={a+dt.timedelta(days=k):%Y%m%d}&limit=300') or {}).get('events') or []]
+            return v
+        for v in ex.map(tramo,ds):
+            for e in v:
                 try: z=ev(e)
                 except Exception: C['malo']+=1; z=None
                 if z: P[z['id']]=z
