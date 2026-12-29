@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T22:53:12Z",
+ "t": "2026-12-29T23:18:15Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -81,10 +81,10 @@
    "basketball_match": 116,
    "american_football_match": 3,
    "ice_hockey_match": 62,
-   "football_match": 25,
+   "football_match": 26,
    "tennis_match": 2,
    "horse_racing_race": 47,
-   "greyhound_racing_race": 42
+   "greyhound_racing_race": 45
   },
   "2026-12-31": {
    "american_football_match": 4,
@@ -96,7 +96,7 @@
    "american_football_match": 4,
    "tennis_match": 8,
    "football_match": 38,
-   "ice_hockey_match": 3,
+   "ice_hockey_match": 4,
    "rugby_union_match": 1
   },
   "2027-01-02": {
@@ -114,7 +114,7 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 102,
+  "2026-12-30": 105,
   "2026-12-31": 6,
   "2027-01-01": 47,
   "2027-01-02": 8
@@ -128,12 +128,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 259,
+  "2026-12-30": 263,
   "2026-12-31": 49,
-  "2027-01-01": 53,
+  "2027-01-01": 54,
   "2027-01-02": 8
  },
- "eventos_con_resultado": 3838,
+ "eventos_con_resultado": 3851,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5138,17 +5138,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 230,
-   "pendientes": 3,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 22
    },
    "anticipada": {
-    "n": 200,
-    "roi": -1.8,
-    "z": -0.27,
-    "acierto": 53.5,
-    "ganancia_u": -3.65,
+    "n": 202,
+    "roi": -2.8,
+    "z": -0.42,
+    "acierto": 53.0,
+    "ganancia_u": -5.65,
     "clv": null,
     "n_clv": 0
    },
@@ -5158,50 +5158,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45520103",
-     "nombre": "Newport County vs Shrewsbury",
-     "min": 20,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 2.54,
-     "res": "g",
-     "g": 1.509,
-     "tiempo": {
-      "viento_actual_kmh": 24.5,
-      "racha_actual_kmh": 51.8,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.8,
-      "hora_obs": "2026-12-29T20:00",
-      "min": 20,
-      "viento_pre_kmh": 24.1,
-      "lluvia_pre_mm": 0.6,
-      "d_viento_kmh": 0.4
-     }
-    },
-    {
-     "ev": "45520105",
-     "nombre": "Gillingham vs Barnet",
-     "min": 20,
-     "sel": "UNDER",
-     "mercado": "tot 4.5",
-     "cuota": 1.6,
-     "res": "g",
-     "g": 0.588,
-     "tiempo": {
-      "viento_actual_kmh": 20.9,
-      "racha_actual_kmh": 41.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.7,
-      "hora_obs": "2026-12-29T20:00",
-      "min": 20,
-      "viento_pre_kmh": 22.0,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -1.1
-     }
-    },
     {
      "ev": "45520108",
      "nombre": "Wycombe vs Stevenage",
@@ -5486,6 +5442,50 @@
       "viento_pre_kmh": 9.8,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 0.3
+     }
+    },
+    {
+     "ev": "45516260",
+     "nombre": "Birmingham vs Cardiff",
+     "min": 29,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 1.79,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 23.0,
+      "racha_actual_kmh": 49.3,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 10.1,
+      "hora_obs": "2026-12-29T20:15",
+      "min": 29,
+      "viento_pre_kmh": 21.7,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 1.3
+     }
+    },
+    {
+     "ev": "45520122",
+     "nombre": "Reading vs Peterborough",
+     "min": 29,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.62,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 21.2,
+      "racha_actual_kmh": 38.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 10.0,
+      "hora_obs": "2026-12-29T20:15",
+      "min": 29,
+      "viento_pre_kmh": 21.3,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
      }
     }
    ]
@@ -6994,11 +6994,11 @@
     "n_clv": 204
    },
    "cierre": {
-    "n": 292,
-    "roi": -20.5,
-    "z": -2.6,
-    "acierto": 29.5,
-    "ganancia_u": -59.92
+    "n": 294,
+    "roi": -21.1,
+    "z": -2.69,
+    "acierto": 29.3,
+    "ganancia_u": -61.92
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7709,53 +7709,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 678,
-   "pendientes": 13,
+   "senales": 680,
+   "pendientes": 14,
    "sin_apuesta": {
     "sin mercado": 314,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 350,
-    "roi": -20.7,
-    "z": -4.18,
-    "acierto": 30.9,
-    "ganancia_u": -72.62,
-    "clv": -6.87,
-    "n_clv": 322
+    "n": 351,
+    "roi": -20.5,
+    "z": -4.14,
+    "acierto": 31.1,
+    "ganancia_u": -71.97,
+    "clv": -6.94,
+    "n_clv": 323
    },
    "cierre": {
-    "n": 586,
-    "roi": -15.6,
-    "z": -3.38,
+    "n": 589,
+    "roi": -15.7,
+    "z": -3.4,
     "acierto": 34.6,
-    "ganancia_u": -91.57
+    "ganancia_u": -92.4
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45523727",
-     "nombre": "18:37",
-     "inicio": "2026-12-29T18:37:00Z",
-     "sel": "Untold Kava",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.6,
-      "viento_mph": 7.8,
-      "racha_kmh": 29.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.1,
-      "humedad": 73,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45523942",
      "nombre": "18:42",
@@ -8037,6 +8015,28 @@
       "nieve_cm": 0.0,
       "temp_c": 9.7,
       "humedad": 86,
+      "lluvia_previa_24h": 0.3,
+      "lluvia_previa_72h": 0.3,
+      "lluvia_pendiente_mm": 0.1
+     }
+    },
+    {
+     "ev": "45523995",
+     "nombre": "19:58",
+     "inicio": "2026-12-29T19:58:00Z",
+     "sel": "Hi Tyson",
+     "mercado": "win None",
+     "cuota": 1.67,
+     "res": "g",
+     "g": 0.657,
+     "tiempo": {
+      "viento_kmh": 25.7,
+      "viento_mph": 15.9,
+      "racha_kmh": 49.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 9.6,
+      "humedad": 85,
       "lluvia_previa_24h": 0.3,
       "lluvia_previa_72h": 0.3,
       "lluvia_pendiente_mm": 0.1
