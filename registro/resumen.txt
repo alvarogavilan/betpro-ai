@@ -1,4 +1,4 @@
-REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · 2026-12-28 22:57 UTC
+REGISTRO EN PAPEL · viento/lluvia → «Menos» (CFL y rugby) · 2026-12-29 07:39 UTC
 Señal: aire libre y previsión (inicio + 2 h) viento ≥15 mph o lluvia ≥1 mm. Solo papel: no avisa ni apuesta.
 
 premiership     con señal n   0 total medio   nan | sin señal n    5 total medio  51.6
@@ -7,22 +7,22 @@ urc             con señal n   3 total medio  48.3 | sin señal n    3 total med
 
 Próximos con previsión:
         2027-01-01T19:45Z premiership   Gloucester Rugby - Bristol Rugby @ Kingsholm: viento 13.3 mph, rachas 30.0, lluvia 0 mm, 3.5 °C
-        2027-01-02T13:30Z top14         La Rochelle - Pau @ Stade Marcel-Deflandre: viento 8.8 mph, rachas 22.1, lluvia 0 mm, 8.2 °C
-        2027-01-02T15:00Z urc           Sharks - Lions @ Hollywoodbets Kings Park: viento 6.7 mph, rachas 25.9, lluvia 0.8 mm, 21.4 °C
-        2027-01-02T15:00Z urc           Zebre - Glasgow Warriors @ Stadio Sergio Lanfranchi: viento 4.7 mph, rachas 10.7, lluvia 0 mm, 5.1 °C
+        2027-01-02T13:30Z top14         La Rochelle - Pau @ Stade Marcel-Deflandre: viento 6.5 mph, rachas 17.7, lluvia 0 mm, 8.2 °C
+        2027-01-02T15:00Z urc           Sharks - Lions @ Hollywoodbets Kings Park: viento 7.9 mph, rachas 27.7, lluvia 0.2 mm, 22.2 °C
+        2027-01-02T15:00Z urc           Zebre - Glasgow Warriors @ Stadio Sergio Lanfranchi: viento 3.1 mph, rachas 10.3, lluvia 0 mm, 6.0 °C
         2027-01-02T15:00Z urc           Scarlets - Dragons @ Parc y Scarlets: viento 3.3 mph, rachas 8.7, lluvia 0 mm, 5.0 °C
         2027-01-02T15:05Z premiership   Saracens - Bath Rugby @ StoneX Stadium: viento 5.6 mph, rachas 11.2, lluvia 0 mm, 5.2 °C
-  SEÑAL 2027-01-02T15:35Z top14         Bordeaux Begles - Perpignan @ Stade Chaban-Delmas: viento 9.8 mph, rachas 22.1, lluvia 4.1 mm, 9.9 °C
-  SEÑAL 2027-01-02T15:35Z top14         Clermont Auvergne - Vannes @ Stade Marcel Michelin: viento 6.6 mph, rachas 19.5, lluvia 1.1 mm, 5.6 °C
-  SEÑAL 2027-01-02T15:35Z top14         Lyon - Racing 92 @ Matmut Stadium de Gerland: viento 9.4 mph, rachas 22.6, lluvia 1.2 mm, 6.6 °C
-        2027-01-02T15:35Z top14         Stade Francais Paris - Castres Olympique @ Stade Jean Bouin: viento 4.4 mph, rachas 10.5, lluvia 0.4 mm, 7.2 °C
+  SEÑAL 2027-01-02T15:35Z top14         Bordeaux Begles - Perpignan @ Stade Chaban-Delmas: viento 15.3 mph, rachas 43.0, lluvia 1.5 mm, 13.8 °C
+  SEÑAL 2027-01-02T15:35Z top14         Clermont Auvergne - Vannes @ Stade Marcel Michelin: viento 17.4 mph, rachas 46.1, lluvia 0.3 mm, 12.0 °C
+        2027-01-02T15:35Z top14         Lyon - Racing 92 @ Matmut Stadium de Gerland: viento 2.5 mph, rachas 20.1, lluvia 0.5 mm, 11.4 °C
+        2027-01-02T15:35Z top14         Stade Francais Paris - Castres Olympique @ Stade Jean Bouin: viento 0.9 mph, rachas 5.6, lluvia 0 mm, 6.4 °C
         2027-01-02T17:15Z urc           Connacht - Munster @ Dexcom Stadium: viento 7.7 mph, rachas 14.1, lluvia 0 mm, 2.5 °C
         2027-01-02T17:30Z premiership   Leicester Tigers - Exeter Chiefs @ Mattioli Woods Welford Road Stadium: viento 6.8 mph, rachas 12.8, lluvia 0 mm, 2.9 °C
-        2027-01-02T17:30Z premiership   Newcastle Falcons - Harlequins @ Kingston Park: viento 7.2 mph, rachas 17.0, lluvia 0 mm, 14.8 °C
+        2027-01-02T17:30Z premiership   Newcastle Falcons - Harlequins @ Kingston Park: viento 6.9 mph, rachas 19.7, lluvia 0 mm, 14.3 °C
         2027-01-02T17:30Z urc           Edinburgh - Benetton Treviso @ Hive Stadium: viento 6.5 mph, rachas 14.5, lluvia 0 mm, 1.9 °C
         2027-01-02T17:30Z urc           Cardiff Blues - Ospreys @ Cardiff Arms Park: viento 5.3 mph, rachas 9.6, lluvia 0 mm, 4.0 °C
         2027-01-02T19:45Z urc           Leinster - Ulster @ Laya Arena: viento 11.7 mph, rachas 19.2, lluvia 0 mm, 2.9 °C
-  SEÑAL 2027-01-02T20:00Z top14         Bayonne - Stade Toulousain @ Stade Jean Dauger: viento 7.8 mph, rachas 20.4, lluvia 2.0 mm, 9.4 °C
-  SEÑAL 2027-01-03T14:00Z urc           Stormers - Bulls @ DHL Stadium: viento 17.6 mph, rachas 53.7, lluvia 0 mm, 23.4 °C
+        2027-01-02T20:00Z top14         Bayonne - Stade Toulousain @ Stade Jean Dauger: viento 13.3 mph, rachas 30.0, lluvia 0.6 mm, 11.0 °C
+  SEÑAL 2027-01-03T14:00Z urc           Stormers - Bulls @ DHL Stadium: viento 18.4 mph, rachas 51.0, lluvia 0 mm, 24.1 °C
         2027-01-03T15:00Z premiership   Northampton Saints - Sale Sharks @ cinch Stadium at Franklin's Gardens: viento 11.7 mph, rachas 22.6, lluvia 0 mm, 2.6 °C
-  SEÑAL 2027-01-03T20:05Z top14         Toulon - Montpellier Herault @ Stade Mayol: viento 24.6 mph, rachas 61.1, lluvia 0 mm, 4.7 °C
+  SEÑAL 2027-01-03T20:05Z top14         Toulon - Montpellier Herault @ Stade Mayol: viento 20.5 mph, rachas 51.2, lluvia 0 mm, 3.9 °C
