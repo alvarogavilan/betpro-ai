@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.45,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.israel-premier-league",
   "evento": "ls1800726",
@@ -22,5 +22,8 @@
   "cuotaMenos": 2.02,
   "cuotaMenosNeta": 2
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-2 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 11', 20', 39') · aviso en el min 25",
+ "liquidado": "2026-12-29T18:48:10.773Z"
 }
