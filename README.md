@@ -1,19 +1,19 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 20:49 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 21:00 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 30 | 13 | 17 | 2850 € | −619,00 € | -21,7 % |
+| **Total** | 31 | 13 | 18 | 2900 € | −669,00 € | -23,1 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 2 | 1 | 1 | 100 € | −21,50 € | -21,5 % |
+| ncaab | 3 | 1 | 2 | 150 € | −71,50 € | -47,7 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 30 | 13 | 17 | 2850 € | −619,00 € | -21,7 % |
+| 2026-12 | 31 | 13 | 18 | 2900 € | −669,00 € | -23,1 % |
 
 ## Picks
 
@@ -53,7 +53,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-29 | directo_lab | Wrexham – Blackburn Rovers | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Ironi Tiberias – Maccabi Petach Tikva | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-29 | ncaab | Stonehill Skyhawks @ Dartmouth Big Green | Menos de 141,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-29 | ncaab | Texas A&M-Corpus Christi Islanders @ Houston Cougars | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-29 | ncaab | Texas A&M-Corpus Christi Islanders @ Houston Cougars | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ❌ 95-58 | −50,00 € |
 | 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo_lab | ZED FC – Smouha SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo_lab | Modern Sport FC – Al Masry | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
