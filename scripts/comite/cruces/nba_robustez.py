@@ -21,7 +21,7 @@ def foto(ids, seg, mas=0, fresca=1800):
 k = S.index[S.f == 'K']; x = foto(k, 60); print('edad de la foto (s) a 60 s: mediana', x.ed.median(), 'p90', x.ed.quantile(.9), '| precio medio', x.p.mean().round(3))
 for s in (60, 180, 300, 600): print(f'a {s // 60} min', f(foto(k, s).u))
 print('foto ≤ 2 min', f(foto(k, 60, 0, 120).u))
-for m in (3, 5, 8): y = foto(k, 60, m); print(f'+{m} puntos de margen', f(y.u), 'precio medio', y.p.mean().round(3))
+for m in (2, 3, 4): y = foto(k, 60, m); print(f'+{m} puntos de margen', f(y.u), 'precio medio', round(float(y.p.mean()), 3))
 for c in (.1, .15, .2, .25, .3, .4):
     a, t = np.quantile(p0, c), np.nanquantile(tr0[e1], c); m = (D.tr <= t) & (D.pm <= a); q = np.quantile(p0[e1], c); z0 = -D0.zt.values; T0 = D0.temp.values; w = (tr0 <= t) & (G2['G']['p'] <= np.nanquantile(G2['G']['p'][e1], c)); print(f'corte {c:.0%}: Kalshi', f(D.men[m]), '| SBR ≤2014-15', f(paga(z0[w & e1])), '| 2015-23', f(paga(z0[w & ~e1])))
 w = -S.z; print('línea media 1,909: justa', f(paga(w)), '| ½ punto peor', f(paga(w - .5)), '| 1 punto peor', f(paga(w - 1)), '| 2 peor', f(paga(w - 2)))

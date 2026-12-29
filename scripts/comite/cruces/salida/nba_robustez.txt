@@ -4,9 +4,15 @@ a 3 min n  173  +15.6% z+2.22 ac 61.3%
 a 5 min n  171  +14.6% z+2.06 ac 60.8%
 a 10 min n  176  +13.5% z+1.92 ac 60.2%
 foto ≤ 2 min n  172  +14.6% z+2.08 ac 61.0%
++2 puntos de margen n   27  -12.6% z-0.76 ac 51.9% precio medio 0.574
 +3 puntos de margen n  112  +12.4% z+1.75 ac 69.6% precio medio 0.601
-Traceback (most recent call last):
-  File "/home/user/ag/cruces/scripts/comite/cruces/nba_robustez.py", line 24, in <module>
-    for m in (3, 5, 8): y = foto(k, 60, m); print(f'+{m} puntos de margen', f(y.u), 'precio medio', y.p.mean().round(3))
-                                                                                                    ^^^^^^^^^^^^^^^^
-AttributeError: 'float' object has no attribute 'round'
++4 puntos de margen n   27   -3.4% z-0.24 ac 63.0% precio medio 0.636
+corte 10%: Kalshi n   47   -4.7% z-0.34 ac 51.1% | SBR ≤2014-15 n   68   -4.4% z-0.38 ac 50.0% | 2015-23 n  123  +11.9% z+1.42 ac 58.8%
+corte 15%: Kalshi n  107  +11.3% z+1.24 ac 58.9% | SBR ≤2014-15 n  159  +15.4% z+2.12 ac 60.8% | 2015-23 n  268   +4.8% z+0.84 ac 55.0%
+corte 20%: Kalshi n  173  +13.8% z+1.97 ac 60.7% | SBR ≤2014-15 n  299  +12.8% z+2.38 ac 59.2% | 2015-23 n  480   +9.1% z+2.12 ac 57.2%
+corte 25%: Kalshi n  236  +16.8% z+2.80 ac 61.9% | SBR ≤2014-15 n  485  +12.5% z+2.96 ac 59.1% | 2015-23 n  721   +7.2% z+2.06 ac 56.2%
+corte 30%: Kalshi n  296  +12.9% z+2.38 ac 59.8% | SBR ≤2014-15 n  704   +8.2% z+2.32 ac 56.8% | 2015-23 n 1015   +3.1% z+1.06 ac 54.1%
+corte 40%: Kalshi n  445   +7.9% z+1.78 ac 57.1% | SBR ≤2014-15 n 1329   +7.4% z+2.89 ac 56.4% | 2015-23 n 1747   +0.3% z+0.15 ac 52.6%
+línea media 1,909: justa n  185  +17.6% z+2.58 ac 61.6% | ½ punto peor n  185  +12.5% z+1.80 ac 58.9% | 1 punto peor n  185  +10.4% z+1.50 ac 57.8% | 2 peor n  185   +1.1% z+0.16 ac 53.0%
+sin los 3 mejores días n  162   +9.1% z+1.23 ac 58.0% | meses {'25-05': (1, -100), '25-10': (1, 70), '25-11': (1, -100), '25-12': (8, 35), '26-01': (34, 10), '26-02': (30, -6), '26-03': (52, 41), '26-04': (18, 16), '26-05': (1, 109), '26-10': (4, 41), '26-11': (14, -19), '26-12': (9, -39)}
+barajando tríos dentro del mes: al azar 5.4 % · igualan 0.066
