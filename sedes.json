@@ -16138,5 +16138,65 @@
   "lon": 145.7778,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Jack Stephens Center|Little Rock, AR|USA": {
+  "nombre": "Jack Stephens Center",
+  "ciudad": "Little Rock, AR",
+  "pais": "USA",
+  "capacidad": 5600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.7278,
+  "lon": -92.3397,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Reilly Center|St. Bonaventure|USA": {
+  "nombre": "Reilly Center",
+  "ciudad": "St. Bonaventure",
+  "pais": "USA",
+  "capacidad": 5480,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.0794,
+  "lon": -78.485,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Donald W. Reynolds Center|Tulsa, OK|USA": {
+  "nombre": "Donald W. Reynolds Center",
+  "ciudad": "Tulsa, OK",
+  "pais": "USA",
+  "capacidad": 8355,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.4832,
+  "lon": -96.1254,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Sam M. Vadalabene Center|Edwardsville, IL|USA": {
+  "nombre": "Sam M. Vadalabene Center",
+  "ciudad": "Edwardsville, IL",
+  "pais": "USA",
+  "capacidad": 4000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.796,
+  "lon": -89.9999,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Skyhawk Arena|Martin, TN|USA": {
+  "nombre": "Skyhawk Arena",
+  "ciudad": "Martin, TN",
+  "pais": "USA",
+  "capacidad": 4800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.3436,
+  "lon": -88.8681,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
