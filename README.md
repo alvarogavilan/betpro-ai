@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 09:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 12:14 UTC.
 
 ## Balance
 
@@ -19,6 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | directo_lab | Melbourne Victory – Wellington Phoenix | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-29 | directo | Melbourne Victory – Wellington Phoenix | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 1,95 | 0 € | ❌ 0-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-29 | ncaab | Incarnate Word Cardinals @ Arizona Wildcats | Menos de 156,5 puntos (árbitros) | 1,57 | 50 € | ✅ 91-61 | +28,50 € |
 | 2026-12-29 | descanso | West Florida Argonauts @ Tarleton State Texans | Más de 137,5 puntos (descanso) | 1,49 | 50 € | ✅ 77-70 | +24,50 € |
