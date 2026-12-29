@@ -5546,40 +5546,6 @@
    }
   }
  },
- "P1|2026-12-28|Maritimo|Sp Braga": {
-  "div": "P1",
-  "inicio": "2026-12-28T18:00:00.000Z",
-  "local": "Maritimo",
-  "visitante": "Sp Braga",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45514330",
-   "local": "Marítimo",
-   "visitante": "Sporting de Braga"
-  },
-  "fotos": 7
- },
- "P1|2026-12-28|Gil Vicente|Arouca": {
-  "div": "P1",
-  "inicio": "2026-12-28T18:45:00.000Z",
-  "local": "Gil Vicente",
-  "visitante": "Arouca",
-  "cand": {},
-  "sm": {
-   "ev": "sm-45514331",
-   "local": "Vicente",
-   "visitante": "Arouca"
-  },
-  "fotos": 7
- },
- "P1|2026-12-28|Porto|Nacional": {
-  "div": "P1",
-  "inicio": "2026-12-28T20:45:00.000Z",
-  "local": "Porto",
-  "visitante": "Nacional",
-  "cand": {},
-  "fotos": 8
- },
  "SC0|2026-12-26|Celtic|Motherwell": {
   "div": "SC0",
   "inicio": "2026-12-26T15:00:00.000Z",
