@@ -1,0 +1,11 @@
+cortes: modelo -0.62 / 0.67, trío -3.11 / 0.09
+partidos 3012 puntos de jugadas = marcador al descanso 1.0
+Kalshi: partidos con foto 1666
+Polymarket sin Kalshi: partidos con compras de total en la ventana 46 nombre del lado 0 {'Over': 2960, 'Thunder': 50}
+control: liquidación = marcador 1.0 | partidos 1421 {('K', 2026): 1009, ('K', 2027): 380, ('P', 2025): 16, ('P', 2026): 16} | puntos − línea 0.2 desv 13.3
+sin elegir: Más n 1293   -7.6% z-2.86 ac 48.9% | Menos n 1286   -3.0% z-1.15 ac 51.0%
+
+EXAMEN B4 trío bajo + modelo bajo → Menos: n  173  +13.8% z+1.97 ac 60.7% {2025: 'n    1   +nan% z+0.00 ac  nan%', 2026: 'n  145  +20.3% z+2.69 ac 64.1%', 2027: 'n   27  -16.7% z-0.91 ac 44.4%'}
+   contra la línea media a 1,909: n  185  +17.6% z+2.58 ac 61.6% a 1,83 n  185  +12.8% z+1.95 ac 61.6%
+informativo: modelo bajo solo n  528   +2.3% z+0.56 ac 54.2% | trío bajo solo n  417   +6.7% z+1.46 ac 56.6% | espejo Más n    8   -5.2% z-0.14 ac 50.0% | modelo alto solo n  116   +5.6% z+0.64 ac 56.0%
+puntos − línea = 1.90 + 1.26(±0.46)·modelo + 0.50(±0.22)·trío, n 1345

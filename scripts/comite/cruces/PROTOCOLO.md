@@ -41,3 +41,5 @@ Datos ya bajados por `nba_fondo`: velas de Kalshi (KXNBATOTAL, 2025-26 y 2026-27
 - **Aprueba** si todo junto da ROI > 0, z ≥ 2 y n ≥ 100, y cada temporada con n ≥ 20 es positiva. Con menos de 100 apuestas queda como mucho en papel.
 - Informativo: el espejo (Más), modelo solo, trío solo, y la recta (puntos − línea) sobre modelo y trío.
 - Con los mismos precios se hacen D1-D4 para la NBA, en fases 50/25/25.
+**Resultado del examen (29/12):** B4 +13,8 % (n 173, z 1,97; 2025-26 +20,3 % en 145, 2026-27 −16,7 % en 27). Pedía z ≥ 2 y todas las temporadas positivas: **no aprueba, por poco**. No se cambia el listón.
+Robustez (no sirve para aprobar): precio a 3, 5 y 10 min; foto fresca (≤ 2 min); cortes 15, 25, 30 %; medio punto peor; sin los 3 mejores días; meses; 1.000 repartos de tríos dentro del mes; margen de +3 y +5 puntos.

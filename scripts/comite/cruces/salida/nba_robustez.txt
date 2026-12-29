@@ -1,0 +1,12 @@
+edad de la foto (s) a 60 s: mediana 0.0 p90 0.0 | precio medio 0.513
+a 1 min n  172  +14.6% z+2.08 ac 61.0%
+a 3 min n  173  +15.6% z+2.22 ac 61.3%
+a 5 min n  171  +14.6% z+2.06 ac 60.8%
+a 10 min n  176  +13.5% z+1.92 ac 60.2%
+foto ≤ 2 min n  172  +14.6% z+2.08 ac 61.0%
++3 puntos de margen n  112  +12.4% z+1.75 ac 69.6% precio medio 0.601
+Traceback (most recent call last):
+  File "/home/user/ag/cruces/scripts/comite/cruces/nba_robustez.py", line 24, in <module>
+    for m in (3, 5, 8): y = foto(k, 60, m); print(f'+{m} puntos de margen', f(y.u), 'precio medio', y.p.mean().round(3))
+                                                                                                    ^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'round'
