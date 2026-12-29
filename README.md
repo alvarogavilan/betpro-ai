@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 19:53 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 20:15 UTC.
 
 ## Balance
 
@@ -19,16 +19,33 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | directo_lab | Limavady – Crusaders | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Walsall – Chesterfield | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Port Vale – Bristol Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Northampton Town – Cheltenham Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Colchester United – Crawley Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Watford – Wolverhampton Wanderers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Norwich City – Charlton Athletic | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Millwall – Portsmouth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Middlesbrough – Bolton Wanderers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Bristol City – Stoke City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Wycombe Wanderers – Stevenage | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Wigan Athletic – Notts County | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Stockport County – Huddersfield Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Plymouth Argyle – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Cambridge United – Doncaster Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Bromley – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo | Gillingham – Barnet | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,28 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Penafiel – Amarante FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Wrexham – Blackburn Rovers | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Ironi Tiberias – Maccabi Petach Tikva | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-29 | ncaab | Stonehill Skyhawks @ Dartmouth Big Green | Menos de 141,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-29 | ncaab | Texas A&M-Corpus Christi Islanders @ Houston Cougars | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | ZED FC – Smouha SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Modern Sport FC – Al Masry | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Wrexham – Blackburn Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-29 | directo_lab | ZED FC – Smouha SC | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-29 | directo_lab | Modern Sport FC – Al Masry | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2026-12-29 | directo_lab | Wrexham – Blackburn Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo | Hapoel Petah Tikva – Maccabi Haifa | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,45 | 0 € | ✅ 1-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-29 | directo_lab | Ironi Tiberias – Maccabi Petach Tikva | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo_lab | Hapoel Ironi Kiryat Shmona – Hapoel Jerusalem | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
