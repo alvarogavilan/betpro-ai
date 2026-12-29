@@ -18,3 +18,11 @@
 **Paso al ciego:** ROI > 0 y z > 1 en ENTRENO y ELEGIR, n ≥ 60 en cada una. z agrupando por día (el tiempo es común a los partidos de un día).
 **Aprueba:** en CIEGO ROI > 0, z ≥ 2,5 (son muchas variantes), n ≥ 100, mayoría de años positivos, ≥ 60 % de las ligas con n ≥ 15 en positivo; y luego umbrales vecinos, cuota 3 % peor, línea medio punto peor (hándicap), sin los 3 mejores días o sedes y 500 repartos al azar de la condición dentro de liga-temporada. El ciego se abre UNA vez.
 **Mercados de córners y tarjetas:** football-data no trae cuota. Si lo físico da ≥ 5 % con z ≥ 4, se mira en Kalshi (series KX…CORNERS) con la compra real y comisión, como vigilancia.
+
+## Resultado de las 1.008 variantes (29/12/2026)
+852 con muestra, **0 pasan ENTRENO+ELEGIR; el ciego no se ha abierto**. Antes de la versión buena, el modelo «previo» parecía ganar (+4,3 % y +6,0 %, z 3,4 y 3,9): era una fuga (calculaba lo justo con la cuota de cierre y apostaba a la previa). Corregido, desaparece; la salida mala se guarda como `salida_mercado_con_fuga.txt`.
+
+## Bloque 2, córners con lluvia (escrito después de ver lo físico y ANTES de mirar ningún precio de córners)
+Lo más claro de lo físico no son los goles: con lluvia prevista ≥ 2 mm hay más córners (+2,4 %, z 6) y con ≥ 5 mm +4,2 % (z 6). Se quedó por debajo del 5 % fijado, así que esto es **vigilancia, no puede aprobar nada**.
+1. **Tamaño real:** córners esperados con los últimos 20 partidos de cada equipo, liga-temporada y cuota (todo anterior al partido), modelo ajustado solo con fases anteriores; acierto del «Más» en la línea central (la x,5 más cercana al 50 %) con y sin lluvia, y cuota mínima que haría falta, por fase y por liga. Condiciones: lluvia ≥ 2, ≥ 5, temporal, viento ≥ 35, y seco como control.
+2. **Precio real:** Kalshi, córners del partido en Premier y LaLiga (ago-dic 2026): compra (ask) última ≥ 30 min antes del inicio, horquilla ≤ 6 céntimos, línea más cercana al 50 %, comisión 7 %·p·(1−p). «Más» con lluvia ≥ 2, ≥ 5 y temporal; control: seco. Y si el nivel que marca el mercado sube con la lluvia prevista. 3 variantes; con menos de 100 apuestas solo es una pista.
