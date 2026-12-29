@@ -46,3 +46,8 @@ Solo señales que repiten y no están ya en uso (fuera: pista y árbitros del NC
 | H4 | México, 2.ª división, ganador: altitud y viajes, local corto de precio | local siempre (1) |
 | H5 | Favorito a ganar en las 7 ligas donde repite (tur, ksa, ita.2, ita.1, crc, por, libertadores) | p ≥ 0,50 / 0,60 (2) |
 **11 variantes; en total 38.** Pasa a CIEGO la que tenga ROI > 0 y z > 1 en ENTRENO y ELEGIR. Si no pasa ninguna, se acaba aquí.
+## Resultado de la segunda ronda: 0 de 11 pasan; el CIEGO se queda cerrado en las 38 variantes
+La más cercana, H1 femenino ≥ 4 puntos (+14,7 % n 45; +9,1 % n 87), se queda en z 0,92 en ELEGIR: por la letra no pasa y no se abre. Es la primera candidata si alguien la sigue en papel, con los coeficientes de `salida_causas2.txt`.
+## Cómo usar el mapa
+`mapa.csv`: una fila por liga y mercado, ordenada por F. Fiarse de las filas con F > F_azar_95, `nota` vacía y algo en `repite`; F alta con n < 400 suele ser ruido. `censo.csv`: qué ligas tienen cuota y desde qué año (estimado con muestra).
+Avisos de datos: béisbol universitario trae los lados de la cuota cambiados; Westgate en el femenino es de otro partido; las copas con prórroga sin marcador por partes salen sesgadas (sin empates) y van marcadas.
