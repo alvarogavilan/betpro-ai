@@ -1,5 +1,5 @@
 {
- "t": "2026-12-29T17:27:32Z",
+ "t": "2026-12-29T17:54:25Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -87,7 +87,7 @@
   },
   "2026-12-31": {
    "american_football_match": 4,
-   "football_match": 7,
+   "football_match": 8,
    "ice_hockey_match": 12,
    "basketball_match": 2
   },
@@ -126,12 +126,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 593,
-  "2026-12-30": 200,
+  "2026-12-30": 201,
   "2026-12-31": 23,
   "2027-01-01": 52,
   "2027-01-02": 2
  },
- "eventos_con_resultado": 3616,
+ "eventos_con_resultado": 3626,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -7311,11 +7311,11 @@
     "n_clv": 32
    },
    "cierre": {
-    "n": 90,
-    "roi": -18.4,
-    "z": -1.56,
-    "acierto": 35.6,
-    "ganancia_u": -16.53
+    "n": 92,
+    "roi": -14.6,
+    "z": -1.24,
+    "acierto": 37.0,
+    "ganancia_u": -13.47
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7677,11 +7677,11 @@
     "n_clv": 305
    },
    "cierre": {
-    "n": 555,
-    "roi": -16.4,
-    "z": -3.46,
+    "n": 556,
+    "roi": -16.5,
+    "z": -3.5,
     "acierto": 34.4,
-    "ganancia_u": -90.84
+    "ganancia_u": -91.84
    },
    "pasa": false,
    "clv_apoya": false,

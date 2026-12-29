@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-29T17:27:32Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-29T17:54:25Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -60,8 +60,8 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | CA-LLUVIA-PENDIENTE-SEGUNDO | temprana |  | 36 | 24 | 20.8 % | -8.1 % | -0.2 | -16.1 % | 0 | — | 1 | sin mercado 11 | en curso |
 | CA-VIENTO-FAVORITO | temprana |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | CA-CONTROL-SECO-FAVORITO | temprana | sí | 296 | 213 | 24.4 % | -35.7 % | -4.6 | -18.8 % | 286 | -19.4 % | 12 | sin liquidar 1, sin mercado 65, sin precio 5 | control |
-| GA-LLUVIA-FAVORITO | temprana |  | 133 | 39 | 30.8 % | -31.9 % | -2.1 | -5.5 % | 90 | -18.4 % | 0 | sin mercado 94 | en curso |
-| GA-CONTROL-SECO-FAVORITO | temprana | sí | 671 | 331 | 30.8 % | -21.1 % | -4.2 | -6.3 % | 555 | -16.4 % | 25 | sin mercado 314, sin precio 1 | control |
+| GA-LLUVIA-FAVORITO | temprana |  | 133 | 39 | 30.8 % | -31.9 % | -2.1 | -5.5 % | 92 | -14.6 % | 0 | sin mercado 94 | en curso |
+| GA-CONTROL-SECO-FAVORITO | temprana | sí | 671 | 331 | 30.8 % | -21.1 % | -4.2 | -6.3 % | 556 | -16.5 % | 25 | sin mercado 314, sin precio 1 | control |
 | FU-LLUVIA-MAS25 | T24/T6 |  | 8 | 3 | 66.7 % | +11.4 % | +0.2 | -3.9 % | 1 | -100.0 % | 5 |  | en curso |
 | RU-TEMPLADO-FRIO-MENOS | T24/T6 |  | 22 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 22 | en curso |
 | RL-NRL-INICIO-MENOS | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
@@ -78,12 +78,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | 2026-12-27 | 753 | 678 | 464 | greyhound_racing_race 269, horse_racing_race 245, basketball 79, football 69, ice_hockey 50, rugby_union 19, tennis 12, american_football 10 |
 | 2026-12-28 | 580 | 518 | 389 | greyhound_racing_race 274, horse_racing_race 140, football 54, ice_hockey 46, basketball 31, tennis 31, american_football 3, rugby_union 1 |
 | 2026-12-29 | 636 | 593 | 379 | greyhound_racing_race 255, horse_racing_race 171, football 74, basketball 68, ice_hockey 42, tennis 23, american_football 3 |
-| 2026-12-30 | 224 | 200 | 66 | basketball 97, ice_hockey 59, horse_racing_race 42, football 21, american_football 3, tennis 2 |
-| 2026-12-31 | 25 | 23 | 6 | ice_hockey 12, football 7, american_football 4, basketball 2 |
+| 2026-12-30 | 224 | 201 | 66 | basketball 97, ice_hockey 59, horse_racing_race 42, football 21, american_football 3, tennis 2 |
+| 2026-12-31 | 26 | 23 | 6 | ice_hockey 12, football 8, american_football 4, basketball 2 |
 | 2027-01-01 | 53 | 52 | 47 | football 38, tennis 8, american_football 4, ice_hockey 2, rugby_union 1 |
 | 2027-01-02 | 2 | 2 | 2 | american_football 1, tennis 1 |
 
-Eventos con resultado liquidado: 3616.
+Eventos con resultado liquidado: 3626.
 
 ## Reglas registradas
 
