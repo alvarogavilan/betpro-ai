@@ -54,3 +54,6 @@ Ráfaga ≥ 30 mph → Menos: ciego 2020-26 +9,8 % (n 107, **z 1,07**, pedía 2,
 Misma regla sin tocar (≥ 30 mph a la hora del saque, aire libre, Menos a la línea mediana, 1,909) en partidos que nadie ha mirado con ráfagas: **FBS 2006-2009** (reanálisis) y **partidos con un equipo FCS 2021-2026** (2021 reanálisis, desde 2022 previsión).
 - Confirma si, todo junto, ROI > 0 y z ≥ 1,65 con n ≥ 100. Se da también cada parte por separado.
 - Pase lo que pase, el listón original (z ≥ 2,4 en ciego) no se ha cumplido: con confirmación queda recomendada para PAPEL con regla congelada; sin ella, se descarta.
+
+## Segunda confirmación (29/12): confirma por los pelos; sigue sin aprobar
+FBS 2006-09 +12,2 % (n 97, z 1,27); con equipo FCS 2021-26 +9,3 % (n 124, z 1,09); juntos **+10,6 %, n 221, z 1,66** (pedía 1,65). Umbrales vecinos: ≥ 28 solo +1,6 %, ≥ 32 +15,3 %. El listón original (z ≥ 2,4 en ciego) no se cumplió: **solo papel, regla congelada**. Resumen conjunto en salida/rafagas_resumen.txt.
