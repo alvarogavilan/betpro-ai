@@ -1,25 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 03:12 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 04:07 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 29 | 12 | 17 | 2800 € | −647,50 € | -23,1 % |
+| **Total** | 30 | 13 | 17 | 2850 € | −619,00 € | -21,7 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 1 | 0 | 1 | 50 € | −50,00 € | -100,0 % |
+| ncaab | 2 | 1 | 1 | 100 € | −21,50 € | -21,5 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 29 | 12 | 17 | 2800 € | −647,50 € | -23,1 % |
+| 2026-12 | 30 | 13 | 17 | 2850 € | −619,00 € | -21,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-29 | ncaab | Incarnate Word Cardinals @ Arizona Wildcats | Menos de 156,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-29 | ncaab | Incarnate Word Cardinals @ Arizona Wildcats | Menos de 156,5 puntos (árbitros) | 1,57 | 50 € | ✅ 91-61 | +28,50 € |
 | 2026-12-29 | descanso | West Florida Argonauts @ Tarleton State Texans | Más de 137,5 puntos (descanso) | 1,49 | 50 € | ✅ 77-70 | +24,50 € |
 | 2026-12-29 | ncaab | Mississippi Valley State Delta Devils @ Texas Tech Red Raiders | Menos de 135,5 puntos (árbitros) | 1,57 | 50 € | ❌ 93-55 | −50,00 € |
 | 2026-12-28 | directo | FC Porto – C.D. Nacional | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,38 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
