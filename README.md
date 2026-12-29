@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 23:01 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 23:13 UTC.
 
 ## Balance
 
@@ -19,29 +19,31 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | ncaab | Maine Black Bears @ Brown Bears | Menos de 137,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Delaware State Hornets @ Rutgers Scarlet Knights | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Benfica – Sporting CP | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Southampton – West Ham United | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Reading – Peterborough United | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Bristol City – Stoke City | Menos de 3,5 goles del partido (iba 0-3, min 84) | 1,47 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Leyton Orient – Leicester City | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Bristol City – Stoke City | Menos de 3,5 goles del partido (iba 0-3, min 84) | 1,47 | 0 € | ✅ 0-3 | 0,00 € |
+| 2026-12-29 | directo_lab | Leyton Orient – Leicester City | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ❌ 1-1 | 0,00 € |
 | 2026-12-29 | directo_lab | Limavady – Crusaders | Menos de 1,5 goles del partido (iba 0-1, min 83) | 1,50 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Cliftonville – Dungannon Swifts | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Swansea City – QPR | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Stockport County – Huddersfield Town | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Bromley – Oxford United | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Blackpool – Bradford City | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Wealdstone – Eastleigh | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Boston United – Harrogate Town | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Swansea City – Queens Park Rangers | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Derby County – Sheffield United | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Stockport County – Huddersfield Town | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Bromley – Oxford United | Menos de 2,5 goles del partido (iba 1-1, min 81) | 1,60 | 0 € | ❌ 2-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Blackpool – Bradford City | Menos de 3,5 goles del partido (iba 0-3, min 80) | 1,68 | 0 € | ✅ 0-3 | 0,00 € |
+| 2026-12-29 | directo_lab | Wealdstone – Eastleigh | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Boston United – Harrogate Town | Menos de 2,5 goles del partido (iba 0-2, min 81) | 1,62 | 0 € | ❌ 0-3 | 0,00 € |
+| 2026-12-29 | directo_lab | Swansea City – Queens Park Rangers | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ❌ 2-2 | 0,00 € |
+| 2026-12-29 | directo_lab | Derby County – Sheffield United | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-29 | directo_lab | South Shields – Darlington | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Walsall – Chesterfield | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Swindon Town – Exeter City | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Northampton Town – Cheltenham Town | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Grimsby Town – Oldham Athletic | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Colchester United – Crawley Town | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Norwich City – Charlton Athletic | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Burnley – Lincoln City | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Walsall – Chesterfield | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 2-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Swindon Town – Exeter City | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ✅ 0-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Northampton Town – Cheltenham Town | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-29 | directo_lab | Grimsby Town – Oldham Athletic | Menos de 3,5 goles del partido (iba 2-1, min 83) | 1,54 | 0 € | ✅ 2-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Colchester United – Crawley Town | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
+| 2026-12-29 | directo_lab | Norwich City – Charlton Athletic | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-29 | directo_lab | Burnley – Lincoln City | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-29 | directo_lab | Cambridge United – Doncaster Rovers | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-29 | directo_lab | Crewe Alexandra – Tranmere Rovers | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-29 | directo_lab | Wigan Athletic – Notts County | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ❌ 1-1 | 0,00 € |
