@@ -34,19 +34,19 @@
   "partidos": 272,
   "estados": 40,
   "menor": true,
-  "desplazamiento": 0.12
+  "desplazamiento": 0.121
  },
  "ls.germany-dfb-cup": {
   "partidos": 71,
   "estados": 17,
   "menor": true,
-  "desplazamiento": 0.413
+  "desplazamiento": 0.414
  },
  "ls.hong-kong-hong-kong-premier-league": {
   "partidos": 84,
   "estados": 6,
   "menor": true,
-  "desplazamiento": -0.152
+  "desplazamiento": -0.151
  },
  "ls.serbia-serbian-cup": {
   "partidos": 8,
@@ -60,7 +60,7 @@
   "partidos": 51,
   "estados": 7,
   "menor": true,
-  "desplazamiento": 0.3
+  "desplazamiento": 0.301
  },
  "ls.ecuador-copa-ecuador": {
   "partidos": 27,
@@ -146,7 +146,7 @@
   "partidos": 30,
   "estados": 2,
   "menor": true,
-  "desplazamiento": 0.001
+  "desplazamiento": 0.002
  },
  "ls.malawi-super-league": {
   "partidos": 3,
@@ -226,7 +226,7 @@
   "partidos": 207,
   "estados": 30,
   "menor": true,
-  "desplazamiento": 0.162
+  "desplazamiento": 0.163
  },
  "ls.international-fifa-arab-cup-final-stage": {
   "partidos": 7,
@@ -277,14 +277,14 @@
   "partidos": 55,
   "estados": 8,
   "menor": true,
-  "desplazamiento": 0.084
+  "desplazamiento": 0.085
  },
  "ls.iran-hazfi-cup": {
   "partidos": 6,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.libya-premier-league": {
-  "partidos": 166,
+  "partidos": 168,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.argentina-trofeo-de-campeones": {
@@ -338,7 +338,7 @@
   "partidos": 31,
   "estados": 3,
   "menor": true,
-  "desplazamiento": -0.015
+  "desplazamiento": -0.014
  },
  "ls.mexico-liga-mx": {
   "partidos": 334,
@@ -432,13 +432,13 @@
   "partidos": 286,
   "estados": 31,
   "menor": true,
-  "desplazamiento": -0.16
+  "desplazamiento": -0.159
  },
  "ls.argentina-primera-division": {
   "partidos": 479,
   "estados": 41,
   "menor": true,
-  "desplazamiento": -0.422
+  "desplazamiento": -0.421
  },
  "ls.colombia-primera-b": {
   "partidos": 289,
@@ -546,7 +546,7 @@
   "partidos": 37,
   "estados": 5,
   "menor": true,
-  "desplazamiento": -0.089
+  "desplazamiento": -0.088
  },
  "ls.brazil-paranaense-relegation-playoff": {
   "partidos": 3,
@@ -684,7 +684,7 @@
   "partidos": 30,
   "estados": 4,
   "menor": true,
-  "desplazamiento": -0.092
+  "desplazamiento": -0.091
  },
  "ls.greece-super-league-2-south-promotion-group": {
   "partidos": 12,
@@ -781,7 +781,7 @@
   "partidos": 239,
   "estados": 16,
   "menor": true,
-  "desplazamiento": -0.274
+  "desplazamiento": -0.273
  },
  "ls.lithuania-a-lyga": {
   "partidos": 150,
@@ -881,7 +881,7 @@
   "partidos": 180,
   "estados": 24,
   "menor": true,
-  "desplazamiento": 0.082
+  "desplazamiento": 0.083
  },
  "ls.kazakhstan-super-cup": {
   "partidos": 1,
@@ -934,7 +934,7 @@
   "partidos": 155,
   "estados": 13,
   "menor": true,
-  "desplazamiento": -0.151
+  "desplazamiento": -0.15
  },
  "ls.women-s-world-cup-qualification-women-s-uefa-world-cup-qualification": {
   "partidos": 198,
@@ -970,7 +970,7 @@
   "partidos": 240,
   "estados": 38,
   "menor": true,
-  "desplazamiento": 0.078
+  "desplazamiento": 0.079
  },
  "ls.latvia-virsliga": {
   "partidos": 179,
@@ -982,7 +982,7 @@
   "partidos": 30,
   "estados": 4,
   "menor": true,
-  "desplazamiento": 0.077
+  "desplazamiento": 0.078
  },
  "ls.australia-npl-tasmania": {
   "partidos": 45,
@@ -1158,10 +1158,10 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.egypt-premier-league": {
-  "partidos": 233,
+  "partidos": 237,
   "estados": 19,
   "menor": true,
-  "desplazamiento": -0.35
+  "desplazamiento": -0.357
  },
  "ls.australia-norzone-premier-league": {
   "partidos": 40,
@@ -1239,7 +1239,7 @@
   "partidos": 104,
   "estados": 6,
   "menor": true,
-  "desplazamiento": -0.035
+  "desplazamiento": -0.034
  },
  "ls.euro-u19-qualification-euro-u19-elite-round": {
   "partidos": 29,
@@ -1343,13 +1343,13 @@
   "partidos": 182,
   "estados": 29,
   "menor": true,
-  "desplazamiento": 0.189
+  "desplazamiento": 0.19
  },
  "ls.sweden-women-s-elitettan": {
   "partidos": 180,
   "estados": 31,
   "menor": true,
-  "desplazamiento": 0.038
+  "desplazamiento": 0.039
  },
  "ls.iceland-super-cup": {
   "partidos": 1,
@@ -1363,7 +1363,7 @@
   "partidos": 162,
   "estados": 34,
   "menor": true,
-  "desplazamiento": 0.233
+  "desplazamiento": 0.234
  },
  "ls.iceland-cup": {
   "partidos": 22,
@@ -1507,7 +1507,7 @@
   "partidos": 63,
   "estados": 9,
   "menor": true,
-  "desplazamiento": 0.142
+  "desplazamiento": 0.143
  },
  "ls.israel-premier-league-relegation-group": {
   "partidos": 28,
@@ -1537,13 +1537,13 @@
   "partidos": 169,
   "estados": 18,
   "menor": true,
-  "desplazamiento": -0.235
+  "desplazamiento": -0.234
  },
  "ls.iceland-1-deild": {
   "partidos": 132,
   "estados": 30,
   "menor": true,
-  "desplazamiento": 0.294
+  "desplazamiento": 0.295
  },
  "ls.india-i-league-promotion-group": {
   "partidos": 15,
@@ -1564,10 +1564,10 @@
   "desplazamiento": 0.199
  },
  "ls.australia-a-league-women": {
-  "partidos": 47,
+  "partidos": 48,
   "estados": 10,
   "menor": true,
-  "desplazamiento": -0.029
+  "desplazamiento": -0.032
  },
  "ls.denmark-danmarksserien-relegation-play-off": {
   "partidos": 33,
@@ -1593,25 +1593,25 @@
   "partidos": 59,
   "estados": 14,
   "menor": true,
-  "desplazamiento": 0.394
+  "desplazamiento": 0.395
  },
  "ls.england-national-league": {
-  "partidos": 283,
-  "estados": 36,
-  "menor": true,
-  "desplazamiento": 0.023
- },
- "ls.england-national-league-north": {
-  "partidos": 279,
-  "estados": 34,
-  "menor": true,
-  "desplazamiento": 0.059
- },
- "ls.england-national-league-south": {
-  "partidos": 273,
+  "partidos": 292,
   "estados": 37,
   "menor": true,
-  "desplazamiento": 0.079
+  "desplazamiento": 0.03
+ },
+ "ls.england-national-league-north": {
+  "partidos": 290,
+  "estados": 36,
+  "menor": true,
+  "desplazamiento": 0.033
+ },
+ "ls.england-national-league-south": {
+  "partidos": 285,
+  "estados": 39,
+  "menor": true,
+  "desplazamiento": 0.093
  },
  "ls.england-northern-premier-league": {
   "partidos": 263,
@@ -1630,22 +1630,22 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.england-southern-league-premier-central": {
-  "partidos": 255,
+  "partidos": 256,
   "estados": 44,
   "menor": true,
-  "desplazamiento": 0.237
+  "desplazamiento": 0.239
  },
  "ls.england-southern-league-premier-south": {
-  "partidos": 244,
+  "partidos": 246,
   "estados": 36,
   "menor": true,
-  "desplazamiento": 0.045
+  "desplazamiento": 0.037
  },
  "ls.england-isthmian-league-premier-division": {
-  "partidos": 243,
-  "estados": 38,
+  "partidos": 254,
+  "estados": 40,
   "menor": true,
-  "desplazamiento": 0.443
+  "desplazamiento": 0.419
  },
  "ls.india-i-league-championship-group": {
   "partidos": 6,
@@ -1679,13 +1679,13 @@
   "partidos": 176,
   "estados": 23,
   "menor": true,
-  "desplazamiento": 0.14
+  "desplazamiento": 0.141
  },
  "ls.australia-a-league": {
-  "partidos": 56,
+  "partidos": 57,
   "estados": 8,
   "menor": true,
-  "desplazamiento": -0.134
+  "desplazamiento": -0.135
  },
  "ls.bosnia-and-herzegovina-1st-league-rs-promotion-group": {
   "partidos": 9,
@@ -1785,7 +1785,7 @@
   "partidos": 249,
   "estados": 31,
   "menor": true,
-  "desplazamiento": -0.124
+  "desplazamiento": -0.123
  },
  "ls.argentina-liga-profesional": {
   "partidos": 30,
@@ -1817,13 +1817,13 @@
   "partidos": 255,
   "estados": 31,
   "menor": true,
-  "desplazamiento": -0.029
+  "desplazamiento": -0.028
  },
  "ls.ireland-fai-cup": {
   "partidos": 41,
   "estados": 12,
   "menor": true,
-  "desplazamiento": 0.113
+  "desplazamiento": 0.114
  },
  "ls.italy-serie-d-championship-group-2": {
   "partidos": 2,
@@ -1855,7 +1855,7 @@
   "partidos": 83,
   "estados": 9,
   "menor": true,
-  "desplazamiento": -0.149
+  "desplazamiento": -0.148
  },
  "ls.women-s-euro-u17-semi-finals": {
   "partidos": 2,
@@ -1970,7 +1970,7 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.england-baller-league-uk": {
-  "partidos": 63,
+  "partidos": 65,
   "estados": 15,
   "menor": true,
   "desplazamiento": 0.5
@@ -1991,7 +1991,7 @@
   "partidos": 64,
   "estados": 13,
   "menor": true,
-  "desplazamiento": 0.139
+  "desplazamiento": 0.14
  },
  "ls.andorra-1st-division-qualification-play-offs": {
   "partidos": 1,
@@ -2001,7 +2001,7 @@
   "partidos": 166,
   "estados": 26,
   "menor": true,
-  "desplazamiento": 0.184
+  "desplazamiento": 0.185
  },
  "ls.slovenia-prva-liga-qualification": {
   "partidos": 2,
@@ -2093,7 +2093,7 @@
   "partidos": 126,
   "estados": 16,
   "menor": true,
-  "desplazamiento": -0.205
+  "desplazamiento": -0.204
  },
  "ls.spain-laliga-2": {
   "partidos": 215,
@@ -2155,7 +2155,7 @@
   "partidos": 84,
   "estados": 9,
   "menor": true,
-  "desplazamiento": -0.053
+  "desplazamiento": -0.052
  },
  "ls.usa-women-s-nwsl-challenge-cup": {
   "partidos": 1,
@@ -2211,7 +2211,7 @@
   "partidos": 80,
   "estados": 11,
   "menor": true,
-  "desplazamiento": 0.057
+  "desplazamiento": 0.058
  },
  "ls.women-s-euro-u19-final": {
   "partidos": 1,
@@ -2235,7 +2235,7 @@
   "partidos": 31,
   "estados": 4,
   "menor": true,
-  "desplazamiento": -0.022
+  "desplazamiento": -0.021
  },
  "ls.germany-oberliga-bayern-north": {
   "partidos": 105,
@@ -2261,13 +2261,13 @@
   "partidos": 126,
   "estados": 18,
   "menor": true,
-  "desplazamiento": -0.009
+  "desplazamiento": -0.008
  },
  "ls.slovenia-prva-liga": {
   "partidos": 90,
   "estados": 10,
   "menor": true,
-  "desplazamiento": -0.161
+  "desplazamiento": -0.16
  },
  "ls.israel-toto-cup-al-uefa-qualifiers": {
   "partidos": 1,
@@ -2383,7 +2383,7 @@
   "partidos": 115,
   "estados": 13,
   "menor": true,
-  "desplazamiento": 0.013
+  "desplazamiento": 0.014
  },
  "ls.mexico-supercopa-de-la-liga-mx": {
   "partidos": 1,
@@ -2413,7 +2413,7 @@
   "partidos": 100,
   "estados": 15,
   "menor": true,
-  "desplazamiento": -0.004
+  "desplazamiento": -0.003
  },
  "ls.austria-2-liga": {
   "partidos": 128,
@@ -2431,7 +2431,7 @@
   "partidos": 168,
   "estados": 32,
   "menor": true,
-  "desplazamiento": 0.205
+  "desplazamiento": 0.206
  },
  "ls.germany-oberliga-flens": {
   "partidos": 59,
@@ -2441,7 +2441,7 @@
   "partidos": 166,
   "estados": 23,
   "menor": true,
-  "desplazamiento": -0.119
+  "desplazamiento": -0.118
  },
  "ls.england-efl-cup": {
   "partidos": 88,
@@ -2463,7 +2463,7 @@
   "partidos": 98,
   "estados": 13,
   "menor": true,
-  "desplazamiento": 0.165
+  "desplazamiento": 0.166
  },
  "ls.germany-oberliga-rheinland-pfalz-saar": {
   "partidos": 97,
@@ -2473,7 +2473,7 @@
   "partidos": 94,
   "estados": 9,
   "menor": true,
-  "desplazamiento": -0.216
+  "desplazamiento": -0.215
  },
  "ls.romania-liga-ii": {
   "partidos": 185,
@@ -2513,7 +2513,7 @@
   "partidos": 61,
   "estados": 8,
   "menor": true,
-  "desplazamiento": 0.048
+  "desplazamiento": 0.049
  },
  "ls.international-cecafa-cup-knockout-stage": {
   "partidos": 3,
@@ -2527,23 +2527,23 @@
   "partidos": 59,
   "estados": 7,
   "menor": true,
-  "desplazamiento": -0.106
+  "desplazamiento": -0.105
  },
  "ls.uruguay-primera-division-intermedio-final": {
   "partidos": 1,
   "fuera": "menos de 30 partidos"
  },
  "ls.portugal-primeira-liga": {
-  "partidos": 135,
-  "estados": 19,
+  "partidos": 138,
+  "estados": 20,
   "menor": true,
-  "desplazamiento": -0.074
+  "desplazamiento": -0.057
  },
  "ls.netherlands-eerste-divisie": {
   "partidos": 200,
   "estados": 36,
   "menor": true,
-  "desplazamiento": 0.359
+  "desplazamiento": 0.36
  },
  "ls.japan-j1-league": {
   "partidos": 199,
@@ -2555,7 +2555,7 @@
   "partidos": 90,
   "estados": 5,
   "menor": true,
-  "desplazamiento": -0.2
+  "desplazamiento": -0.199
  },
  "ls.denmark-danmarksserien": {
   "partidos": 130,
@@ -2565,7 +2565,7 @@
   "partidos": 134,
   "estados": 11,
   "menor": true,
-  "desplazamiento": -0.193
+  "desplazamiento": -0.192
  },
  "ls.germany-3-liga": {
   "partidos": 180,
@@ -2609,7 +2609,7 @@
   "partidos": 130,
   "estados": 16,
   "menor": true,
-  "desplazamiento": -0.105
+  "desplazamiento": -0.104
  },
  "ls.slovenia-2-snl": {
   "partidos": 116,
@@ -2634,7 +2634,7 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.england-isthmian-league-south-central-division": {
-  "partidos": 35,
+  "partidos": 36,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.finland-women-s-kansallinen-liiga-qualification-play-offs": {
@@ -2691,7 +2691,7 @@
   "partidos": 64,
   "estados": 15,
   "menor": true,
-  "desplazamiento": 0.33
+  "desplazamiento": 0.331
  },
  "ls.paraguay-copa-paraguay": {
   "partidos": 32,
@@ -2721,7 +2721,7 @@
   "partidos": 144,
   "estados": 21,
   "menor": true,
-  "desplazamiento": 0.219
+  "desplazamiento": 0.22
  },
  "ls.international-women-s-africa-cup-of-nations-playoff": {
   "partidos": 2,
@@ -2772,7 +2772,7 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.england-isthmian-league-northern-division": {
-  "partidos": 23,
+  "partidos": 25,
   "fuera": "menos de 30 partidos"
  },
  "ls.england-premier-league-u18": {
@@ -2837,13 +2837,13 @@
   "partidos": 136,
   "estados": 23,
   "menor": true,
-  "desplazamiento": 0.063
+  "desplazamiento": 0.064
  },
  "ls.japan-emperor-s-cup": {
   "partidos": 78,
   "estados": 7,
   "menor": true,
-  "desplazamiento": -0.165
+  "desplazamiento": -0.164
  },
  "ls.oceania-ofc-champions-league-final-stage": {
   "partidos": 2,
@@ -2914,7 +2914,7 @@
   "partidos": 229,
   "estados": 12,
   "menor": true,
-  "desplazamiento": -0.425
+  "desplazamiento": -0.424
  },
  "ls.israel-premier-league": {
   "partidos": 104,
@@ -2964,7 +2964,7 @@
   "partidos": 91,
   "estados": 7,
   "menor": true,
-  "desplazamiento": -0.16
+  "desplazamiento": -0.159
  },
  "ls.botswana-premier-league": {
   "partidos": 92,
@@ -2981,10 +2981,10 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.nigeria-npfl": {
-  "partidos": 178,
-  "estados": 12,
+  "partidos": 188,
+  "estados": 13,
   "menor": true,
-  "desplazamiento": -0.216
+  "desplazamiento": -0.186
  },
  "ls.spain-primera-division-rfef": {
   "partidos": 339,
@@ -3027,8 +3027,8 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.england-southern-league-central-divison": {
-  "partidos": 27,
-  "fuera": "ESPN no da los minutos de gol"
+  "partidos": 28,
+  "fuera": "menos de 30 partidos"
  },
  "ls.greece-greece-cup": {
   "partidos": 32,
@@ -3050,7 +3050,7 @@
   "partidos": 54,
   "estados": 9,
   "menor": true,
-  "desplazamiento": 0.025
+  "desplazamiento": 0.026
  },
  "ls.japan-j-league-cup": {
   "partidos": 60,
@@ -3111,16 +3111,16 @@
   "desplazamiento": -0.053
  },
  "ls.indonesia-super-league": {
-  "partidos": 150,
+  "partidos": 152,
   "estados": 10,
   "menor": true,
-  "desplazamiento": -0.136
+  "desplazamiento": -0.137
  },
  "ls.thailand-thai-league": {
   "partidos": 113,
   "estados": 11,
   "menor": true,
-  "desplazamiento": 0.098
+  "desplazamiento": 0.099
  },
  "ls.vietnam-v-league": {
   "partidos": 91,
@@ -3132,7 +3132,7 @@
   "partidos": 52,
   "estados": 8,
   "menor": true,
-  "desplazamiento": 0.061
+  "desplazamiento": 0.062
  },
  "ls.andorra-1st-division": {
   "partidos": 55,
@@ -3245,7 +3245,7 @@
   "partidos": 87,
   "estados": 15,
   "menor": true,
-  "desplazamiento": -0.063
+  "desplazamiento": -0.062
  },
  "ls.vietnam-cup": {
   "partidos": 7,
@@ -3255,7 +3255,7 @@
   "partidos": 30,
   "estados": 0,
   "menor": true,
-  "desplazamiento": -0.127
+  "desplazamiento": -0.126
  },
  "ls.ecuador-serie-a-placement-group": {
   "partidos": 12,
@@ -3271,7 +3271,7 @@
   "partidos": 54,
   "estados": 7,
   "menor": true,
-  "desplazamiento": 0.127
+  "desplazamiento": 0.128
  },
  "ls.chile-cup-final-stage": {
   "partidos": 29,
