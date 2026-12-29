@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Béisbol y tiempo → MENOS carreras, ANTES del partido. Dos reglas congeladas el 26/12/2026:
 //  · frío:   universitario de EE. UU. con ≤ 10 °C previstos (scripts/comite/beisbol_universitario: 396 apuestas 2024-26, 63,0 %, +17,8 %, z 3,92;
-//            con la previsión del día antes 490, 61,8 %, +15,3 %, z 3,73). ACTIVA con dinero desde el 26/12/2026 (permiso del usuario).
+//            con la previsión del día antes 490, 61,8 %, +15,3 %, z 3,73). EN PAUSA desde el 29/12/2026: el tramo de 2026 pidió el tiempo en ciudades
+//            equivocadas (ESPN no daba el estado); 2024-25 está bien (+18 %, n 307) pero son los años de elección.
 //  · viento: primavera de la MLB, ≥ 6 mph en contra del bateador (scripts/comite/hockey_beisbol: 142 apuestas 2020-25, 70,8 %, +33,8 %, z 4,69).
 // Avisa entre 1 y 7 horas antes, con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
@@ -19,6 +20,8 @@ export const REGLAS = {
   viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
     escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] } };
 const PARQUES = JSON.parse(fs.readFileSync(new URL('./beisbol-parques.json', import.meta.url), 'utf8'));
+/** Casa real de cada equipo universitario (sede con ciudad y estado más usada en 2024-25): ESPN dejó de dar el estado en 2026. */
+const CASAS = JSON.parse(fs.readFileSync(new URL('./beisbol-uni-estadios.json', import.meta.url), 'utf8'));
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/baseball', CORE = 'https://sports.core.api.espn.com/v2/sports/baseball/leagues';
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -59,7 +62,7 @@ export async function proximos(liga, ahora, f = globalThis.fetch, min = 1, max =
   const V = new Map();
   for (const d of new Set([ymd(ahora - 12 * 3600e3), ymd(ahora), ymd(+ahora + 12 * 3600e3)])) for (const e of (await js(f, `${ESPN}/${liga}/scoreboard?dates=${d.replace(/-/g, '')}&limit=400`)).events || []) V.set(e.id, e);
   return [...V.values()].flatMap((e) => { const c = e.competitions?.[0], h = (Date.parse(e.date) - ahora) / 3600e3, eq = (l) => c?.competitors?.find((x) => x.homeAway === l)?.team;
-    return c && h >= min && h <= max && e.status?.type?.state === 'pre' && c.venue?.indoor !== true && eq('home') && eq('away') ? [{ id: String(e.id), inicio: new Date(e.date).toISOString(), tipo: e.season?.type, local: eq('home').displayName, localId: eq('home').id, visitante: eq('away').displayName, sede: c.venue, odds: c.odds }] : []; });
+    return c && h >= min && h <= max && e.status?.type?.state === 'pre' && c.venue?.indoor !== true && eq('home') && eq('away') ? [{ id: String(e.id), inicio: new Date(e.date).toISOString(), tipo: e.season?.type, local: eq('home').displayName, localId: eq('home').id, visitante: eq('away').displayName, sede: c.venue, neutral: !!c.neutralSite, odds: c.odds }] : []; });
 }
 const linea = async (f, liga, p) => totalDe((p.odds || []).map((o) => ({ ...o }))) ?? totalDe((await js(f, `${CORE}/${liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items);
 export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, log = console.log) {
@@ -68,7 +71,9 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
     let dato = null;
     if (clave === 'frio') {
       let a = p.sede?.address; if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
-      const g = await lugar(f, a?.city, a?.state); if (!g) continue; C.conSitio++;
+      let g = await lugar(f, a?.city, a?.state); const h = !g && !p.neutral && CASAS[p.localId];
+      if (h) { g = { latitude: h[0], longitude: h[1] }; const [city, state] = h[2].split(', '); a = { city, state }; }
+      if (!g) continue; C.conSitio++;
       dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`;
     } else {
       if (p.tipo !== 1) continue; const n = norm(p.sede?.fullName), g = Object.values(PARQUES).find((x) => n && (n.startsWith(norm(x[0])) || norm(x[0]).startsWith(n))); if (!g) continue; C.conSitio++;
