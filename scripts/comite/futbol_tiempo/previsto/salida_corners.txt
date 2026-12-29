@@ -1,0 +1,55 @@
+seco (<0,1 mm)                     n  49853 córners 9.89 frente a 10.00 (-1.0 %, z -6.7) · Más en la línea central 48.6% frente a 50.0% (-1.4 pp, z -6.1) · cuota para empatar 2.06
+   ENTRENO                         n  17982 córners 10.23 frente a 10.31 (-0.8 %, z -3.1) · Más en la línea central 48.6% frente a 50.0% (-1.3 pp, z -3.4) · cuota para empatar 2.06
+   ELEGIR                          n  14208 córners 9.64 frente a 9.79 (-1.5 %, z -5.1) · Más en la línea central 48.3% frente a 50.0% (-1.6 pp, z -3.7) · cuota para empatar 2.07
+   CIEGO                           n  17663 córners 9.76 frente a 9.85 (-0.9 %, z -3.6) · Más en la línea central 48.7% frente a 49.9% (-1.3 pp, z -3.4) · cuota para empatar 2.06
+lluvia≥2                           n   8037 córners 10.28 frente a 10.07 (+2.1 %, z +5.5) · Más en la línea central 52.5% frente a 49.9% (+2.6 pp, z +4.7) · cuota para empatar 1.90
+   ENTRENO                         n   3124 córners 10.61 frente a 10.32 (+2.8 %, z +4.8) · Más en la línea central 52.5% frente a 50.0% (+2.5 pp, z +2.9) · cuota para empatar 1.90
+   ELEGIR                          n   2301 córners 10.12 frente a 9.91 (+2.1 %, z +3.0) · Más en la línea central 53.5% frente a 49.9% (+3.6 pp, z +3.4) · cuota para empatar 1.87
+   CIEGO                           n   2612 córners 10.02 frente a 9.91 (+1.1 %, z +1.6) · Más en la línea central 51.7% frente a 49.9% (+1.8 pp, z +1.8) · cuota para empatar 1.93
+lluvia≥5                           n   2579 córners 10.41 frente a 10.05 (+3.6 %, z +5.6) · Más en la línea central 54.4% frente a 49.9% (+4.5 pp, z +4.7) · cuota para empatar 1.84
+   ENTRENO                         n    976 córners 10.69 frente a 10.29 (+3.9 %, z +3.9) · Más en la línea central 54.2% frente a 50.0% (+4.2 pp, z +2.8) · cuota para empatar 1.84
+   ELEGIR                          n    733 córners 10.39 frente a 9.92 (+4.8 %, z +4.1) · Más en la línea central 56.2% frente a 49.9% (+6.3 pp, z +3.8) · cuota para empatar 1.78
+   CIEGO                           n    870 córners 10.12 frente a 9.90 (+2.3 %, z +1.8) · Más en la línea central 53.0% frente a 49.8% (+3.2 pp, z +1.8) · cuota para empatar 1.89
+temporal                           n   2506 córners 10.48 frente a 10.21 (+2.6 %, z +3.7) · Más en la línea central 52.5% frente a 50.0% (+2.5 pp, z +2.5) · cuota para empatar 1.91
+   ENTRENO                         n   1013 córners 10.83 frente a 10.44 (+3.7 %, z +3.6) · Más en la línea central 53.0% frente a 50.1% (+2.9 pp, z +2.0) · cuota para empatar 1.89
+   ELEGIR                          n    737 córners 10.20 frente a 10.04 (+1.6 %, z +1.4) · Más en la línea central 52.1% frente a 49.9% (+2.2 pp, z +1.2) · cuota para empatar 1.92
+   CIEGO                           n    756 córners 10.26 frente a 10.06 (+2.0 %, z +1.3) · Más en la línea central 52.1% frente a 49.8% (+2.3 pp, z +1.1) · cuota para empatar 1.92
+viento≥35                          n   3619 córners 10.33 frente a 10.22 (+1.1 %, z +1.6) · Más en la línea central 49.8% frente a 49.9% (-0.1 pp, z -0.1) · cuota para empatar 2.01
+   ENTRENO                         n   1507 córners 10.78 frente a 10.47 (+2.9 %, z +2.6) · Más en la línea central 51.4% frente a 50.0% (+1.5 pp, z +1.0) · cuota para empatar 1.94
+   ELEGIR                          n   1223 córners 10.09 frente a 10.08 (+0.1 %, z +0.1) · Más en la línea central 48.5% frente a 50.0% (-1.5 pp, z -1.1) · cuota para empatar 2.06
+   CIEGO                           n    889 córners 9.90 frente a 9.98 (-0.8 %, z -0.6) · Más en la línea central 48.8% frente a 49.8% (-1.0 pp, z -0.5) · cuota para empatar 2.05
+
+Por liga, lluvia ≥2
+  B1                               n    214 córners 10.31 frente a 10.19 (+1.2 %, z +0.6) · Más en la línea central 57.0% frente a 50.6% (+6.4 pp, z +2.0) · cuota para empatar 1.75
+  D1                               n    327 córners 10.02 frente a 10.03 (-0.1 %, z -0.0) · Más en la línea central 51.7% frente a 50.1% (+1.6 pp, z +0.6) · cuota para empatar 1.93
+  D2                               n    243 córners 10.45 frente a 10.25 (+1.9 %, z +0.9) · Más en la línea central 53.5% frente a 50.1% (+3.4 pp, z +1.1) · cuota para empatar 1.87
+  E0                               n    549 córners 10.96 frente a 10.50 (+4.4 %, z +3.2) · Más en la línea central 56.8% frente a 50.0% (+6.8 pp, z +3.2) · cuota para empatar 1.76
+  E1                               n    774 córners 10.38 frente a 10.25 (+1.2 %, z +1.1) · Más en la línea central 51.9% frente a 49.9% (+2.1 pp, z +1.1) · cuota para empatar 1.93
+  E2                               n    769 córners 10.72 frente a 10.44 (+2.7 %, z +2.1) · Más en la línea central 53.3% frente a 50.1% (+3.2 pp, z +1.7) · cuota para empatar 1.88
+  E3                               n    673 córners 10.46 frente a 10.19 (+2.7 %, z +2.0) · Más en la línea central 51.6% frente a 50.0% (+1.6 pp, z +0.8) · cuota para empatar 1.94
+  EC                               n    195 córners 10.94 frente a 10.40 (+5.1 %, z +2.4) · Más en la línea central 53.3% frente a 49.7% (+3.6 pp, z +1.0) · cuota para empatar 1.88
+  F1                               n    426 córners 9.75 frente a 9.67 (+0.8 %, z +0.5) · Más en la línea central 51.2% frente a 49.7% (+1.5 pp, z +0.6) · cuota para empatar 1.95
+  F2                               n    285 córners 9.48 frente a 9.20 (+3.0 %, z +1.5) · Más en la línea central 50.9% frente a 49.8% (+1.1 pp, z +0.4) · cuota para empatar 1.97
+  G1                               n    174 córners 9.02 frente a 8.77 (+2.8 %, z +1.0) · Más en la línea central 55.2% frente a 50.0% (+5.2 pp, z +1.4) · cuota para empatar 1.81
+  I1                               n    628 córners 10.32 frente a 10.16 (+1.5 %, z +1.1) · Más en la línea central 51.6% frente a 49.8% (+1.8 pp, z +0.9) · cuota para empatar 1.94
+  I2                               n    341 córners 10.02 frente a 9.69 (+3.4 %, z +2.0) · Más en la línea central 57.8% frente a 49.8% (+8.0 pp, z +3.2) · cuota para empatar 1.73
+  N1                               n    231 córners 10.65 frente a 10.43 (+2.1 %, z +1.0) · Más en la línea central 54.5% frente a 49.3% (+5.2 pp, z +1.7) · cuota para empatar 1.83
+  P1                               n    273 córners 10.10 frente a 9.97 (+1.3 %, z +0.6) · Más en la línea central 49.5% frente a 49.8% (-0.4 pp, z -0.1) · cuota para empatar 2.02
+  SC0                              n    433 córners 11.02 frente a 10.44 (+5.5 %, z +3.3) · Más en la línea central 55.2% frente a 49.8% (+5.4 pp, z +2.2) · cuota para empatar 1.81
+  SC1                              n    209 córners 10.40 frente a 10.33 (+0.7 %, z +0.3) · Más en la línea central 49.3% frente a 49.9% (-0.6 pp, z -0.2) · cuota para empatar 2.03
+  SC2                              n    197 córners 10.13 frente a 10.07 (+0.5 %, z +0.2) · Más en la línea central 50.8% frente a 50.0% (+0.8 pp, z +0.2) · cuota para empatar 1.97
+  SC3                              n    163 córners 9.52 frente a 9.84 (-3.3 %, z -1.6) · Más en la línea central 43.6% frente a 50.4% (-6.8 pp, z -2.0) · cuota para empatar 2.30
+  SP1                              n    384 córners 9.89 frente a 9.80 (+1.0 %, z +0.5) · Más en la línea central 51.6% frente a 50.0% (+1.6 pp, z +0.6) · cuota para empatar 1.94
+  SP2                              n    319 córners 9.59 frente a 9.36 (+2.4 %, z +1.2) · Más en la línea central 50.5% frente a 49.7% (+0.8 pp, z +0.3) · cuota para empatar 1.98
+  T1                               n    230 córners 9.64 frente a 9.78 (-1.4 %, z -0.6) · Más en la línea central 48.7% frente a 49.8% (-1.1 pp, z -0.3) · cuota para empatar 2.05
+
+ KXEPLCORNERS partidos 189 cruzados 187 fallos ['26MAY24WHULEE', '26MAY17NEWWHU'] sin cruzar 2 liquidación distinta [('LIQ', '26MAY24SUNCFC', 9, np.float64(14.0), 0.0), ('LIQ', '26MAY24SUNCFC', 11, np.float64(14.0), 0.0), ('LIQ', '26MAY24SUNCFC', 10, np.float64(14.0), 0.0), ('LIQ', '26MAY24TOTEVE', 9, np.float64(8.0), 1.0), ('LIQ', '26MAY24TOTEVE', 12, np.float64(8.0), 1.0), ('LIQ', '26MAY24TOTEVE', 11, np.float64(8.0), 1.0), ('LIQ', '26MAY24TOTEVE', 10, np.float64(8.0), 1.0)]
+
+ KXLALIGACORNERS partidos 173 cruzados 164 fallos ['26OCT18RMASEV', '26OCT10RMAVIL', '26SEP16LEVATH', '26SEP12RMARVC', '26AUG30RMAMCF', '26AUG26RMARSO', '26DEC13RMAOSA', '26NOV28RMAALA', '26NOV21RMARCC'] sin cruzar 9 liquidación distinta []
+Kalshi con precio 330 horquilla media 0.015
+  seco       n  236 córners 10.05 · nivel mercado 9.68 · modelo sin tiempo 9.97 · Más -4.1% z -0.66 · Menos -5.4%
+  lluvia≥2   n   30 córners 10.53 · nivel mercado 9.79 · modelo sin tiempo 10.13 · Más +0.4% z +0.03 · Menos -11.5%
+  lluvia≥5   n   11 córners 11.91 · nivel mercado 9.90 · modelo sin tiempo 10.22 · Más +37.3% z +1.69 · Menos -48.5%
+  temporal   n   15 córners 10.60 · nivel mercado 9.70 · modelo sin tiempo 10.01 · Más +11.2% z +0.59 · Menos -24.5%
+  todos      n  330 córners 9.98 · nivel mercado 9.72 · modelo sin tiempo 10.00 · Más -7.5% z -1.58 · Menos -2.5%
+nivel del mercado ~ cte, esperado, log(1+lluvia): [-0.167  0.989 -0.018] error [0.354 0.035 0.032]

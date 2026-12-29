@@ -1,0 +1,80 @@
+partidos con ciudad ESPN 85448 · a ≤15 km 80883 · 15-40 987 · >40 1839 · ciudad no encontrada 1739
+div          local                    ciudad   n          km      desde      hasta                             estadio
+ D1       Dortmund                       Aue 196  380.364681 2013-05-18 2026-11-29                   SIGNAL IDUNA PARK
+ E3      Morecambe                 Blackpool 186   30.561847 2012-08-25 2025-05-03               Mazuma Mobile Stadium
+SC1      Raith Rvs                      Fife 173 7211.824276 2012-08-11 2026-11-21                        Stark's Park
+ T1     Alanyaspor                   Antalya 162  123.252989 2016-08-26 2026-11-27                   GAIN Park Stadium
+ F2         Troyes                     Paris 130  141.725944 2014-08-08 2026-05-02                     Stade de l'Aube
+SP2          Cadiz La Línea de la Concepción 122   93.266257 2016-08-28 2026-11-29                    Nuevo Mirandilla
+ G1         Xanthi                   Pigadia 101  657.784363 2012-09-01 2020-03-01                  Skoda Xanthi Arena
+ F1         Troyes                     Paris  93  141.725944 2012-08-11 2026-12-06                     Stade de l'Aube
+ EC         Sutton          Sutton Coldfield  91  174.846173 2016-08-06 2026-11-21               VBS Community Stadium
+ EC Dover Athletic                      Kent  89  168.088006 2016-08-13 2022-05-15             Crabble Athletic Ground
+SP1          Cadiz La Línea de la Concepción  66   93.266257 2020-09-12 2024-05-19                    Nuevo Mirandilla
+ E3         Exeter       Newcastle-upon-Tyne  58  489.619769 2012-08-18 2015-05-02                     St. James' Park
+ E3         Sutton          Sutton Coldfield  52  174.846173 2021-08-28 2024-04-20               VBS Community Stadium
+SC2      Raith Rvs                      Fife  46 7211.824276 2017-08-12 2020-03-07                        Stark's Park
+SP2     Amorebieta                    Lezama  40   28.631543 2021-08-29 2024-05-26     Instalaciones de Lezama Campo 2
+ EC        Dorking                 Edinburgh  37  557.689235 2022-08-06 2024-04-20                  Meadowbank Stadium
+SC1          Alloa                    Darvel  34   64.101298 2013-08-10 2015-05-02                     Recreation Park
+ E2      Morecambe                 Blackpool  33   30.561847 2021-08-14 2023-04-29               Mazuma Mobile Stadium
+ I2      Pordenone        Lignano Sabbiadoro  29   47.194499 2020-10-17 2022-04-30                 Stadio Guido Teghil
+ G1      Ergotelis                     Crete  26 9074.002696 2013-08-26 2015-05-10                   Pankritio Stadium
+ F2        Chambly                  Beauvais  25   31.985498 2019-08-09 2021-05-08                Stade Pierre Brisson
+ G1      OFI Crete                     Crete  21 9074.002696 2025-09-28 2026-12-06                   Pankritio Stadium
+ EC  North Ferriby                 Yorkshire  19 5617.350022 2016-08-06 2017-04-22        The Versa Sportswear Stadium
+ F2          Arles                   Avignon  17   33.413040 2014-08-01 2015-05-15           Parc des Sports d'Avignon
+ EC      Morecambe                 Blackpool  17   30.561847 2025-08-23 2026-04-18               Mazuma Mobile Stadium
+ T1     Bodrumspor                     Mugla  17   85.351858 2024-08-12 2025-05-18          Grey Beton Bodrum Stadyumu
+ I2    FeralpiSalo                  Piacenza  17   89.375301 2023-08-26 2024-05-10                    Leonardo Garilli
+ EC          Truro                  Cornwall  16 4219.741362 2025-08-16 2026-04-18                    Truro Sports Hub
+ F1           Lens                    Amiens  16   70.191533 2014-08-16 2015-05-23 Stade Crédit Agricole de la Licorne
+SC2          Alloa                    Darvel  16   64.101298 2012-08-11 2013-04-27                     Recreation Park
+SC1    Queens Park             Stenhousemuir  16   32.950070 2022-08-05 2023-05-05                      Ochilview Park
+ E1       Coventry                Birmingham  15   27.557718 2020-09-18 2021-05-08      St. Andrew's @ Knighthead Park
+ F2       Red Star                  Beauvais  14   61.275258 2015-08-14 2016-05-06                Stade Pierre Brisson
+ EC        Chorley                 Blackpool  14   33.980082 2019-08-03 2020-03-07                        Victory Park
+ E2       Coventry                Birmingham  13   27.557718 2019-08-03 2020-03-01                St. Andrew's Stadium
+ I2      Pordenone                     Udine  12   46.211657 2019-08-26 2020-02-23                   Bluenergy Stadium
+SP2       Mirandes           Vitoria-Gasteiz   9   28.806987 2025-08-23 2025-12-21                       Mendizorrotza
+ N1     AZ Alkmaar                  Den Haag   7   68.910428 2019-08-18 2019-12-01                  WerkTalent Stadion
+ T1      Hatayspor                     Hatay   7  152.094412 2023-02-05 2023-05-21                 Yeni Hatay Stadyumu
+ EC     Hornchurch               East London   6 9785.382848 2026-08-28 2026-11-28                  Hornchurch Stadium
+ F2 Bourg Peronnas                  Gueugnon   6   99.538366 2015-08-14 2015-10-31                  Stade Jean-Laville
+ I1       Cagliari                   Trieste   6  809.256042 2013-04-14 2013-09-29                         Nereo Rocco
+ F2     Concarneau                     Brest   6   71.100625 2023-08-19 2024-04-27                Stade Francis-Le Blé
+ G1       Kalamata                    Athens   6  176.979724 2026-09-13 2026-12-06    Dimotiko Gipedo Neapolis Nikaias
+ F2          Rodez                  Toulouse   6  122.868598 2019-08-09 2019-11-11                 Stadium de Toulouse
+SP1     Villarreal                   Manises   5   58.778778 2022-09-04 2022-11-06                  Ciutat de Valencia
+ F2     Concarneau                   Lorient   5   43.229519 2023-09-23 2024-05-10  Stade du Moustoir - Yves Allainmat
+ F2 Quevilly Rouen                   Le Mans   5  173.188585 2017-08-04 2017-09-22                Stade Marie-Marvingt
+ F2      Martigues                  Gueugnon   5  363.891627 2024-10-18 2025-01-10                  Stade Jean-Laville
+ I1         Spezia                    Cesena   5  193.139934 2020-09-27 2020-12-05       Orogel Stadium - Dino Manuzzi
+ F2        Chambly                     Paris   4   35.606409 2019-11-08 2020-02-07                      Stade Charléty
+ F2      Martigues                 Marseille   4   29.065976 2024-08-19 2024-09-27                    Orange Vélodrome
+ P1     Belenenses                    Leiria   4  117.053155 2021-08-16 2021-10-03        Estádio Dr. Magalhaes Pessoa
+
+no encontradas
+div        local              ciudad   n  km      desde      hasta                              estadio
+SP1   Villarreal          Villarreal 219 NaN 2013-08-24 2026-12-05               Estadio de la Cerámica
+ D2     St Pauli Hamburg Norderstedt 151 NaN 2014-08-02 2026-12-06                   Millerntor-Stadion
+ E0     Brighton              Falmer 147 NaN 2017-08-12 2026-11-29             American Express Stadium
+ EC Forest Green        Forest Green 129 NaN 2012-08-11 2026-11-28                    The Bolt New Lawn
+SC2    East Fife           East Fife 125 NaN 2012-08-18 2025-09-20           MGM Timber Bayview Stadium
+SC0  Ross County            Dingwell 104 NaN 2016-08-06 2025-05-18                Global Energy Stadium
+ EC    Ebbsfleet          Northfleet 101 NaN 2012-08-18 2025-04-26                      Kuflink Stadium
+ E3 Forest Green        Forest Green 101 NaN 2017-08-05 2024-04-27                    The Bolt New Lawn
+ D2      Hamburg Hamburg Norderstedt  97 NaN 2018-08-03 2025-05-10                     Volksparkstadion
+ D1      Hamburg Hamburg Norderstedt  86 NaN 2013-05-18 2026-11-28                     Volksparkstadion
+SC3    East Fife           East Fife  81 NaN 2014-08-16 2025-05-03           MGM Timber Bayview Stadium
+ E1     Brighton              Falmer  66 NaN 2012-08-25 2017-04-29             American Express Stadium
+ G1 Panserraikos        Panserraikos  46 NaN 2023-09-23 2026-05-17             Serres Municipal Stadium
+ P1         Aves       Vila das Aves  42 NaN 2017-08-06 2020-03-01 Estádio do Clube Desportivo das Aves
+SP2      Andorra    Andorra la Vieja  40 NaN 2022-09-04 2026-09-19            Estadi Nacional d'Andorra
+SP2 Villarreal B          Villarreal  38 NaN 2022-08-19 2024-05-20               Estadio de la Cerámica
+ P1          AVS       Vila das Aves  34 NaN 2024-08-10 2026-05-10 Estádio do Clube Desportivo das Aves
+ D1     St Pauli Hamburg Norderstedt  33 NaN 2024-08-25 2026-05-16                   Millerntor-Stadion
+SC1  Ross County            Dingwell  33 NaN 2018-08-04 2026-04-25                Global Energy Stadium
+ P1      Alverca Alverca do Ribatejo  24 NaN 2025-08-17 2026-12-07       Complexo Desportivo FC Alverca
+SP2   Villarreal          Villarreal  20 NaN 2012-08-17 2013-05-27               Estadio de la Cerámica
+ E2 Forest Green        Forest Green  19 NaN 2022-08-06 2023-04-29                    The Bolt New Lawn

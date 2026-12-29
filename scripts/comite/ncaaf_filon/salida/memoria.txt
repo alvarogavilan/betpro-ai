@@ -1,0 +1,122 @@
+== FBS total: 14286 partidos {1: 6041, 2: 2972, 3: 5273} | lado fijo: Menos n 14286  50.8%   -2.9% z -3.69 Más n 14286  49.2%   -6.1% z -7.64
+estadio                    vm 730 K  5 Menos     r +0.006 | n  560  52.9%   +1.0% z +0.24 | n  186  51.4%   -2.0% z -0.28
+estadio                    vm 730 K  5 Más       r +0.006 | n  560  52.5%   +0.3% z +0.07 | n  255  51.8%   -1.1% z -0.18
+estadio                    vm 730 K 20 Menos     r +0.007 | n  560  52.9%   +1.0% z +0.24 | n  273  50.2%   -4.1% z -0.72
+estadio                    vm 730 K 20 Más       r +0.007 | n  560  52.3%   -0.2% z -0.06 | n  338  53.8%   +2.6% z +0.50
+estadio                    vm 1000000000 K  5 Menos     r +0.002 | n  560  49.0%   -6.4% z -1.59 | n  155  53.9%   +2.9% z +0.38
+estadio                    vm 1000000000 K  5 Más       r +0.002 | n  560  51.7%   -1.2% z -0.31 | n  173  52.6%   +0.5% z +0.06
+estadio                    vm 1000000000 K 20 Menos     r +0.005 | n  560  51.2%   -2.3% z -0.56 | n  221  55.3%   +5.4% z +0.85
+estadio                    vm 1000000000 K 20 Más       r +0.005 | n  560  52.8%   +0.8% z +0.20 | n  292  50.9%   -2.9% z -0.52
+sede neutral               vm 730 K  5 Menos     r -0.009 | n   16  62.5%  +19.3% z +0.81 | n   15  53.3%   +1.8% z +0.07
+sede neutral               vm 730 K  5 Más       r -0.009 | n   16  50.0%   -4.5% z -0.18 | n   21  50.0%   -4.3% z -0.21
+sede neutral               vm 730 K 20 Menos     r -0.012 | n   16  56.2%   +7.4% z +0.30 | n   25  48.0%   -8.4% z -0.43
+sede neutral               vm 730 K 20 Más       r -0.012 | n   16  56.2%   +7.4% z +0.30 | n   23  45.5%  -12.7% z -0.64
+sede neutral               vm 1000000000 K  5 Menos     r -0.011 | n   16  62.5%  +19.3% z +0.81 | n    8  50.0%   -4.5% z -0.13
+sede neutral               vm 1000000000 K  5 Más       r -0.011 | n   16  53.3%   +1.7% z +0.07 | n   15  42.9%  -17.0% z -0.69
+sede neutral               vm 1000000000 K 20 Menos     r -0.006 | n   16  62.5%  +19.3% z +0.81 | n   16  56.2%   +7.4% z +0.30
+sede neutral               vm 1000000000 K 20 Más       r -0.006 | n   16  60.0%  +13.6% z +0.58 | n   19  55.6%   +5.7% z +0.26
+local en su estadio        vm 730 K  5 Menos     r +0.008 | n  540  52.7%   +0.6% z +0.16 | n  168  53.9%   +2.9% z +0.39
+local en su estadio        vm 730 K  5 Más       r +0.008 | n  540  51.8%   -1.1% z -0.28 | n  237  52.2%   -0.4% z -0.07
+local en su estadio        vm 730 K 20 Menos     r +0.009 | n  540  52.9%   +1.0% z +0.24 | n  264  50.4%   -3.8% z -0.64
+local en su estadio        vm 730 K 20 Más       r +0.009 | n  540  52.0%   -0.8% z -0.20 | n  321  53.2%   +1.5% z +0.28
+local en su estadio        vm 1000000000 K  5 Menos     r +0.006 | n  540  49.9%   -4.7% z -1.14 | n  134  52.6%   +0.5% z +0.06
+local en su estadio        vm 1000000000 K  5 Más       r +0.006 | n  540  50.7%   -3.3% z -0.80 | n  161  55.0%   +5.0% z +0.66
+local en su estadio        vm 1000000000 K 20 Menos     r +0.007 | n  540  51.9%   -0.9% z -0.23 | n  246  54.3%   +3.7% z +0.61
+local en su estadio        vm 1000000000 K 20 Más       r +0.007 | n  540  53.4%   +1.9% z +0.46 | n  279  50.0%   -4.5% z -0.79
+local temporada            vm 1000000000 K  5 Menos     r +0.008 | n  487  52.3%   -0.2% z -0.04 | n  257  48.4%   -7.5% z -1.26
+local temporada            vm 1000000000 K  5 Más       r +0.008 | n  487  51.7%   -1.3% z -0.31 | n  220  47.9%   -8.4% z -1.31
+local temporada            vm 1000000000 K 20 Menos     r +0.009 | n  487  52.8%   +0.8% z +0.19 | n  255  49.2%   -6.0% z -1.01
+local temporada            vm 1000000000 K 20 Más       r +0.009 | n  487  51.1%   -2.3% z -0.54 | n  213  47.6%   -9.0% z -1.38
+visitante temporada        vm 1000000000 K  5 Menos     r -0.014 | n  487  50.4%   -3.7% z -0.87 | n  277  52.6%   +0.3% z +0.06
+visitante temporada        vm 1000000000 K  5 Más       r -0.014 | n  487  48.8%   -6.9% z -1.59 | n  239  49.2%   -6.1% z -0.99
+visitante temporada        vm 1000000000 K 20 Menos     r -0.016 | n  487  52.2%   -0.4% z -0.10 | n  305  53.3%   +1.8% z +0.32
+visitante temporada        vm 1000000000 K 20 Más       r -0.016 | n  487  47.9%   -8.4% z -1.96 | n  246  48.2%   -8.0% z -1.32
+pareja                     vm 730 K  5 Menos     r +0.014 | n  410  48.6%   -7.0% z -1.50 | n  261  55.4%   +5.7% z +0.97
+pareja                     vm 730 K  5 Más       r +0.014 | n  410  50.4%   -3.8% z -0.81 | n  267  53.2%   +1.6% z +0.27
+pareja                     vm 730 K 20 Menos     r +0.013 | n  410  48.4%   -7.5% z -1.60 | n  288  55.4%   +5.7% z +1.03
+pareja                     vm 730 K 20 Más       r +0.013 | n  410  49.8%   -5.0% z -1.06 | n  292  50.7%   -3.2% z -0.58
+pareja                     vm 1000000000 K  5 Menos     r +0.018 | n  410  49.9%   -4.7% z -1.01 | n  317  53.5%   +2.1% z +0.40
+pareja                     vm 1000000000 K  5 Más       r +0.018 | n  410  51.7%   -1.3% z -0.27 | n  298  53.4%   +1.9% z +0.35
+pareja                     vm 1000000000 K 20 Menos     r +0.018 | n  410  51.1%   -2.4% z -0.51 | n  402  51.8%   -1.2% z -0.25
+pareja                     vm 1000000000 K 20 Más       r +0.018 | n  410  50.7%   -3.1% z -0.67 | n  384  54.0%   +3.0% z +0.62
+conf. del local            vm 730 K  5 Menos     r -0.007 | n  567  48.9%   -6.5% z -1.63 | n  119  56.3%   +7.5% z +0.86
+conf. del local            vm 730 K  5 Más       r -0.007 | n  568  44.1%  -15.6% z -3.94 | n  124  45.2%  -13.8% z -1.61
+conf. del local            vm 730 K 20 Menos     r -0.007 | n  567  48.6%   -7.2% z -1.80 | n  184  53.6%   +2.2% z +0.32
+conf. del local            vm 730 K 20 Más       r -0.007 | n  567  46.2%  -11.7% z -2.95 | n  178  43.3%  -17.4% z -2.45
+conf. del local            vm 1000000000 K  5 Menos     r -0.008 | n  568  47.9%   -8.3% z -2.10 | n  109  54.6%   +4.2% z +0.47
+conf. del local            vm 1000000000 K  5 Más       r -0.008 | n  570  44.4%  -15.0% z -3.81 | n  162  45.1%  -14.0% z -1.87
+conf. del local            vm 1000000000 K 20 Menos     r -0.010 | n  567  47.3%   -9.5% z -2.40 | n  138  51.8%   -1.1% z -0.13
+conf. del local            vm 1000000000 K 20 Más       r -0.010 | n  567  43.8%  -16.3% z -4.11 | n  217  44.7%  -14.7% z -2.27
+conf. local temporada      vm 1000000000 K  5 Menos     r -0.023 | n  543  46.8%  -10.7% z -2.62 | n  337  49.9%   -4.8% z -0.93
+conf. local temporada      vm 1000000000 K  5 Más       r -0.023 | n  544  46.4%  -11.4% z -2.79 | n  192  41.7%  -20.5% z -3.00
+conf. local temporada      vm 1000000000 K 20 Menos     r -0.021 | n  546  49.8%   -4.9% z -1.20 | n  387  49.2%   -6.0% z -1.24
+conf. local temporada      vm 1000000000 K 20 Más       r -0.021 | n  544  44.3%  -15.2% z -3.75 | n  211  39.7%  -24.0% z -3.73
+estado                     vm 730 K  5 Menos     r +0.008 | n  572  52.4%   +0.0% z +0.01 | n  131  53.1%   +1.3% z +0.16
+estado                     vm 730 K  5 Más       r +0.008 | n  570  50.9%   -2.8% z -0.71 | n  228  51.3%   -2.0% z -0.31
+estado                     vm 730 K 20 Menos     r +0.006 | n  570  52.0%   -0.8% z -0.20 | n  178  52.3%   -0.2% z -0.03
+estado                     vm 730 K 20 Más       r +0.006 | n  570  50.1%   -4.4% z -1.09 | n  316  52.1%   -0.6% z -0.10
+estado                     vm 1000000000 K  5 Menos     r +0.014 | n  570  53.5%   +2.0% z +0.51 | n   52  51.9%   -0.9% z -0.07
+estado                     vm 1000000000 K  5 Más       r +0.014 | n  570  51.8%   -1.2% z -0.29 | n  108  53.3%   +1.8% z +0.19
+estado                     vm 1000000000 K 20 Menos     r +0.013 | n  570  53.1%   +1.4% z +0.34 | n   53  50.9%   -2.7% z -0.21
+estado                     vm 1000000000 K 20 Más       r +0.013 | n  570  52.7%   +0.7% z +0.17 | n  219  52.3%   -0.1% z -0.02
+hora local                 vm 730 K  5 Menos     r +0.014 | n  574  51.1%   -2.5% z -0.63 | n   32  43.8%  -16.5% z -0.97
+hora local                 vm 730 K  5 Más       r +0.014 | n  575  48.2%   -7.8% z -1.97 | n  259  46.5%  -11.1% z -1.89
+hora local                 vm 730 K 20 Menos     r +0.014 | n  577  50.0%   -4.5% z -1.14 | n   74  42.5%  -18.7% z -1.70
+hora local                 vm 730 K 20 Más       r +0.014 | n  577  46.9%  -10.3% z -2.61 | n  333  46.0%  -11.9% z -2.30
+hora local                 vm 1000000000 K  5 Menos     r +0.009 | n  580  51.3%   -2.0% z -0.51 | n    2  50.0%   -4.5% z -0.05
+hora local                 vm 1000000000 K  5 Más       r +0.009 | n  576  49.8%   -4.8% z -1.22 | n  145  46.9%  -10.4% z -1.32
+hora local                 vm 1000000000 K 20 Menos     r +0.009 | n  574  52.6%   +0.3% z +0.09 | n    2  50.0%   -4.5% z -0.05
+hora local                 vm 1000000000 K 20 Más       r +0.009 | n  574  49.8%   -4.8% z -1.22 | n  286  45.4%  -13.2% z -2.35
+césped y estado            vm 730 K  5 Menos     r +0.001 | n  571  50.0%   -4.5% z -1.13 | n  190  54.8%   +4.5% z +0.66
+césped y estado            vm 730 K  5 Más       r +0.001 | n  569  51.0%   -2.7% z -0.67 | n  200  50.0%   -4.5% z -0.67
+césped y estado            vm 730 K 20 Menos     r -0.001 | n  570  50.5%   -3.5% z -0.88 | n  257  53.9%   +2.9% z +0.50
+césped y estado            vm 730 K 20 Más       r -0.001 | n  569  50.3%   -4.0% z -1.01 | n  294  51.0%   -2.6% z -0.46
+césped y estado            vm 1000000000 K  5 Menos     r +0.004 | n  570  52.0%   -0.6% z -0.16 | n   53  50.9%   -2.7% z -0.21
+césped y estado            vm 1000000000 K  5 Más       r +0.004 | n  569  50.7%   -3.2% z -0.79 | n   90  48.9%   -6.7% z -0.66
+césped y estado            vm 1000000000 K 20 Menos     r +0.003 | n  569  51.4%   -1.8% z -0.45 | n   73  44.4%  -14.9% z -1.35
+césped y estado            vm 1000000000 K 20 Más       r +0.003 | n  569  51.2%   -2.3% z -0.59 | n  290  50.0%   -4.6% z -0.81
+== FBS hándicap: 14289 partidos {1: 6041, 2: 2975, 3: 5273} | lado fijo: Visitante n 14289  50.3%   -4.0% z -5.04 Local n 14289  49.7%   -5.0% z -6.26
+estadio (local)            vm 730 K  5 Visitante r +0.020 | n  542  51.6%   -1.5% z -0.36 | n  260  50.6%   -3.4% z -0.58
+estadio (local)            vm 730 K  5 Local     r +0.020 | n  542  51.0%   -2.6% z -0.63 | n  161  49.0%   -6.2% z -0.83
+estadio (local)            vm 730 K 20 Visitante r +0.020 | n  542  50.7%   -3.2% z -0.79 | n  338  52.2%   -0.3% z -0.05
+estadio (local)            vm 730 K 20 Local     r +0.020 | n  542  50.7%   -3.1% z -0.76 | n  255  48.2%   -7.8% z -1.32
+estadio (local)            vm 1000000000 K  5 Visitante r +0.017 | n  542  52.2%   -0.4% z -0.10 | n  153  54.3%   +3.6% z +0.47
+estadio (local)            vm 1000000000 K  5 Local     r +0.017 | n  542  50.4%   -3.8% z -0.93 | n   59  43.1%  -17.4% z -1.41
+estadio (local)            vm 1000000000 K 20 Visitante r +0.016 | n  542  50.0%   -4.4% z -1.10 | n  268  47.7%   -8.8% z -1.51
+estadio (local)            vm 1000000000 K 20 Local     r +0.016 | n  542  50.6%   -3.4% z -0.84 | n  145  44.4%  -15.0% z -1.92
+visitante fuera            vm 730 K  5 Visitante r +0.016 | n  559  54.0%   +3.1% z +0.77 | n  206  45.3%  -13.2% z -2.02
+visitante fuera            vm 730 K  5 Local     r +0.016 | n  559  50.0%   -4.5% z -1.11 | n  150  53.7%   +2.5% z +0.33
+visitante fuera            vm 730 K 20 Visitante r +0.019 | n  559  55.5%   +5.8% z +1.45 | n  306  50.0%   -4.5% z -0.82
+visitante fuera            vm 730 K 20 Local     r +0.019 | n  559  50.3%   -3.9% z -0.99 | n  214  51.7%   -1.4% z -0.21
+visitante fuera            vm 1000000000 K  5 Visitante r +0.019 | n  559  54.3%   +3.6% z +0.90 | n  187  55.2%   +5.3% z +0.77
+visitante fuera            vm 1000000000 K  5 Local     r +0.019 | n  559  48.7%   -6.8% z -1.71 | n  112  45.9%  -12.1% z -1.36
+visitante fuera            vm 1000000000 K 20 Visitante r +0.021 | n  559  54.3%   +3.6% z +0.89 | n  333  52.6%   +0.5% z +0.09
+visitante fuera            vm 1000000000 K 20 Local     r +0.021 | n  559  49.4%   -5.7% z -1.41 | n  292  50.0%   -4.5% z -0.81
+conf. local vs otra conf.  vm 730 K  5 Visitante r +0.025 | n  276  50.5%   -3.5% z -0.60 | n   27  51.9%   -1.0% z -0.05
+conf. local vs otra conf.  vm 730 K  5 Local     r +0.025 | n  276  58.7%  +11.8% z +2.11 | n   73  50.7%   -3.2% z -0.29
+conf. local vs otra conf.  vm 730 K 20 Visitante r +0.022 | n  276  51.5%   -1.7% z -0.30 | n   39  48.7%   -7.0% z -0.45
+conf. local vs otra conf.  vm 730 K 20 Local     r +0.022 | n  276  54.4%   +3.8% z +0.68 | n  101  55.1%   +5.0% z +0.54
+conf. local vs otra conf.  vm 1000000000 K  5 Visitante r +0.038 | n  277  53.1%   +1.4% z +0.24 | n    2   nan%   +nan% z +0.00
+conf. local vs otra conf.  vm 1000000000 K  5 Local     r +0.038 | n  276  59.0%  +12.5% z +2.22 | n  122  58.3%  +11.2% z +1.32 | PASA
+      CIEGO n  121  50.4%   -3.5% z -0.42 2020:-14(19) 2021:+6(18) 2022:+13(17) 2023:-4(19) 2024:-41(13) 2025:+17(18) 2026:-10(17)
+conf. local vs otra conf.  vm 1000000000 K 20 Visitante r +0.038 | n  276  52.6%   +0.4% z +0.06 | n    6  33.3%  -36.4% z -0.90
+conf. local vs otra conf.  vm 1000000000 K 20 Local     r +0.038 | n  278  55.8%   +6.5% z +1.15 | n  133  58.1%  +10.7% z +1.32 | PASA
+      CIEGO n  140  52.6%   +0.4% z +0.06 2020:-23(21) 2021:-0(21) 2022:+17(23) 2023:-12(24) 2024:+3(13) 2025:+17(18) 2026:+5(20)
+== FCS total: 3831 partidos {1: 1861, 2: 652, 3: 1318} | lado fijo: Menos n 3831  51.3%   -2.0% z -1.32 Más n 3831  48.7%   -7.0% z -4.56
+conf. del local            vm 730 K  5 Menos     r -0.000 | n  178  44.9%  -14.2% z -1.99 | n   15  46.7%  -10.9% z -0.43
+conf. del local            vm 730 K  5 Más       r -0.000 | n  178  45.5%  -13.1% z -1.84 | n   20  35.0%  -33.2% z -1.59
+conf. del local            vm 730 K 20 Menos     r +0.005 | n  178  41.8%  -20.1% z -2.84 | n   56  50.0%   -4.5% z -0.35
+conf. del local            vm 730 K 20 Más       r +0.005 | n  180  44.4%  -15.1% z -2.14 | n   30  40.0%  -23.6% z -1.36
+conf. del local            vm 1000000000 K  5 Menos     r -0.002 | n  181  46.4%  -11.4% z -1.61 | n   20  55.0%   +5.0% z +0.23
+conf. del local            vm 1000000000 K  5 Más       r -0.002 | n  180  44.4%  -15.1% z -2.14 | n   21  42.9%  -18.2% z -0.86
+conf. del local            vm 1000000000 K 20 Menos     r +0.003 | n  179  42.7%  -18.4% z -2.61 | n   70  48.6%   -7.3% z -0.63
+conf. del local            vm 1000000000 K 20 Más       r +0.003 | n  179  44.6%  -14.6% z -2.07 | n   32  43.8%  -16.5% z -0.97
+local temporada            vm 1000000000 K  5 Menos     r +0.004 | n  148  48.3%   -7.7% z -0.99 | n   46  52.2%   -0.4% z -0.03
+local temporada            vm 1000000000 K  5 Más       r +0.004 | n  148  50.3%   -3.9% z -0.49 | n   57  52.6%   +0.5% z +0.04
+local temporada            vm 1000000000 K 20 Menos     r +0.003 | n  148  49.0%   -6.5% z -0.82 | n   43  55.8%   +6.5% z +0.45
+local temporada            vm 1000000000 K 20 Más       r +0.003 | n  148  53.7%   +2.6% z +0.33 | n   59  54.2%   +3.5% z +0.28
+visitante temporada        vm 1000000000 K  5 Menos     r -0.058 | n  147  39.0%  -25.3% z -3.29 | n   48  60.4%  +15.3% z +1.13
+visitante temporada        vm 1000000000 K  5 Más       r -0.058 | n  147  44.5%  -14.9% z -1.90 | n   47  48.9%   -6.6% z -0.47
+visitante temporada        vm 1000000000 K 20 Menos     r -0.053 | n  147  39.0%  -25.3% z -3.29 | n   49  59.2%  +13.0% z +0.96
+visitante temporada        vm 1000000000 K 20 Más       r -0.053 | n  147  45.9%  -12.3% z -1.57 | n   51  45.1%  -13.9% z -1.04
+variantes 116 pasan 2 [('FBS hándicap', 'conf. local vs otra conf.', 1000000000.0, 5, 'Local'), ('FBS hándicap', 'conf. local vs otra conf.', 1000000000.0, 20, 'Local')]

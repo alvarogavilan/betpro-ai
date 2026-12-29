@@ -1,0 +1,368 @@
+{
+"nuevas": {
+"Germany||Preussen Munster": [
+51.93,
+7.62,
+"fija"
+]
+},
+"excluir": [
+[
+"China",
+"*",
+"2020-01-01",
+"2022-12-31",
+"burbujas en sedes neutrales"
+],
+[
+"United States",
+"*",
+"2020-07-01",
+"2020-08-12",
+"torneo en Orlando"
+],
+[
+"United States",
+"Toronto FC",
+"2020-08-13",
+"2021-07-16",
+"jugó en EE. UU."
+],
+[
+"United States",
+"Vancouver Whitecaps",
+"2020-08-13",
+"2021-08-20",
+"jugó en EE. UU."
+],
+[
+"United States",
+"CF Montreal",
+"2020-08-13",
+"2021-07-16",
+"jugó en EE. UU."
+]
+],
+"cambios": [
+[
+"Turkey",
+"Hatayspor",
+"2023-02-01",
+"2025-06-30",
+36.81,
+34.63
+],
+[
+"England",
+"Coventry",
+"2013-07-01",
+"2014-08-31",
+52.235,
+-0.933
+],
+[
+"Portugal",
+"Casa Pia",
+"2023-07-01",
+"2027-06-30",
+39.34,
+-8.94
+],
+[
+"Poland",
+"Rakow",
+"2019-07-01",
+"2021-04-30",
+51.36,
+19.36
+],
+[
+"Poland",
+"Warta Poznan",
+"2020-07-01",
+"2024-06-30",
+52.23,
+16.36
+]
+],
+"techo": [
+[
+"Germany",
+"Schalke 04",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Germany",
+"Fortuna Dusseldorf",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Germany",
+"Ein Frankfurt",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"France",
+"Lille",
+"2012-07-01",
+"2027-12-31"
+],
+[
+"Netherlands",
+"Ajax",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Netherlands",
+"Vitesse",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Japan",
+"Hokkaido Consadole Sapporo",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Japan",
+"Oita Trinita",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Japan",
+"Vissel Kobe",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"United States",
+"Atlanta Utd",
+"2017-01-01",
+"2027-12-31"
+],
+[
+"United States",
+"Vancouver Whitecaps",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Denmark",
+"FC Copenhagen",
+"2012-01-01",
+"2027-12-31"
+],
+[
+"Sweden",
+"AIK",
+"2013-01-01",
+"2027-12-31"
+],
+[
+"Sweden",
+"Djurgarden",
+"2013-07-01",
+"2027-12-31"
+],
+[
+"Sweden",
+"Hammarby",
+"2013-07-01",
+"2027-12-31"
+],
+[
+"Brazil",
+"Athletico-PR",
+"2015-01-01",
+"2027-12-31"
+],
+[
+"Spain",
+"Real Madrid",
+"2023-07-01",
+"2027-12-31"
+],
+[
+"Norway",
+"Stabaek",
+"2009-01-01",
+"2012-04-01"
+]
+],
+"estadio_real": [
+[
+"F1",
+"Lens",
+"Amiens",
+49.894,
+2.264
+],
+[
+"I2",
+"FeralpiSalo",
+"Piacenza",
+45.04,
+9.71
+],
+[
+"I2",
+"Pordenone",
+"Lignano Sabbiadoro",
+45.69,
+13.13
+],
+[
+"I2",
+"Pordenone",
+"Udine",
+46.08,
+13.2
+],
+[
+"F2",
+"Arles",
+"Avignon",
+43.93,
+4.84
+],
+[
+"N1",
+"AZ Alkmaar",
+"Den Haag",
+52.06,
+4.38
+],
+[
+"I1",
+"Cagliari",
+"Trieste",
+45.62,
+13.79
+],
+[
+"SP1",
+"Villarreal",
+"Manises",
+39.49,
+-0.36
+],
+[
+"F2",
+"Red Star",
+"Beauvais",
+49.43,
+2.09
+],
+[
+"F2",
+"Quevilly Rouen",
+"Le Mans",
+47.96,
+0.22
+],
+[
+"F2",
+"Bourg Peronnas",
+"Gueugnon",
+46.6,
+4.06
+],
+[
+"F2",
+"Martigues",
+"Gueugnon",
+46.6,
+4.06
+],
+[
+"F2",
+"Concarneau",
+"Brest",
+48.4,
+-4.46
+],
+[
+"F2",
+"Concarneau",
+"Lorient",
+47.75,
+-3.37
+],
+[
+"I1",
+"Spezia",
+"Cesena",
+44.14,
+12.26
+],
+[
+"F2",
+"Rodez",
+"Toulouse",
+43.58,
+1.43
+],
+[
+"F2",
+"Chambly",
+"Paris",
+48.82,
+2.35
+],
+[
+"F2",
+"Chambly",
+"Beauvais",
+49.43,
+2.09
+],
+[
+"G1",
+"Kalamata",
+"Athens",
+37.97,
+23.64
+],
+[
+"P1",
+"Belenenses",
+"Leiria",
+39.75,
+-8.81
+],
+[
+"E1",
+"Coventry",
+"Birmingham",
+52.48,
+-1.87
+],
+[
+"E2",
+"Coventry",
+"Birmingham",
+52.48,
+-1.87
+],
+[
+"SP2",
+"Mirandes",
+"Vitoria-Gasteiz",
+42.84,
+-2.69
+],
+[
+"SC1",
+"Queens Park",
+"Stenhousemuir",
+56.03,
+-3.81
+]
+]
+}
