@@ -1,0 +1,70 @@
+variantes 68 | base Menos {1: np.float64(5.4), 2: np.float64(5.0), 3: nan}
+PASA densidad ≥p90 → Menos               | n  213 64.0% ROI +19.2% z +3.13 | n  193 64.2% ROI +20.0% z +3.08
+     densidad ≤p10 → Más                 | n  213 46.9% ROI -12.4% z -1.93 | n  163 47.9% ROI -11.3% z -1.55
+     humedad ≥85 → Menos                 | n  147 55.8% ROI +3.9% z +0.51 | n  114 61.4% ROI +13.6% z +1.60
+     humedad ≤35 → Más                   | n  476 45.4% ROI -15.0% z -3.55 | n  501 44.5% ROI -17.5% z -4.25
+     altitud ≥1000 → Más                 | n   32 59.4% ROI +11.9% z +0.71 | n   42 52.4% ROI -2.6% z -0.18
+     altitud ≥1000 → Menos               | n   32 40.6% ROI -23.4% z -1.40 | n   42 47.6% ROI -10.5% z -0.72
+     lluvia → Menos                      | n   41 61.0% ROI +13.7% z +0.95 | n   30 60.0% ROI +11.6% z +0.68
+     frío noche → Menos                  | n   36 55.6% ROI +2.4% z +0.15 | n   33 69.7% ROI +29.5% z +1.95
+     frío viento en contra → Menos       | n   31 61.3% ROI +14.7% z +0.88 | n   28 64.3% ROI +18.8% z +1.10
+PASA frío línea ≥13 → Menos              | n   92 64.1% ROI +20.1% z +2.13 | n   75 66.7% ROI +24.0% z +2.35
+     frío favorito local → Menos         | n   41 65.9% ROI +24.7% z +1.74 | n   57 57.9% ROI +7.5% z +0.61
+     frío → local                        | n  145 54.5% ROI -11.7% z -1.60 | n  162 60.5% ROI -0.9% z -0.13
+     frío → visitante                    | n  145 45.5% ROI -7.5% z -0.82 | n  162 39.5% ROI -20.5% z -2.26
+     frío → favorito                     | n  145 64.1% ROI -6.5% z -1.09 | n  162 67.3% ROI -5.5% z -1.03
+     frío → no favorito                  | n  145 35.9% ROI -12.7% z -1.27 | n  162 32.7% ROI -15.9% z -1.55
+     norte en el sur → Menos             | n  109 57.5% ROI +7.6% z +0.87 | n  104 57.7% ROI +6.8% z +0.75
+     norte en el sur → visitante         | n  108 50.9% ROI +4.7% z +0.43 | n  104 39.4% ROI -15.8% z -1.43
+     norte en el sur → local             | n  108 49.1% ROI -19.3% z -2.32 | n  104 60.6% ROI -6.3% z -0.77
+     viernes → Más                       | n  536 46.0% ROI -14.0% z -3.48 | n  416 41.1% ROI -24.0% z -5.36
+     viernes → Menos                     | n  536 54.0% ROI +0.2% z +0.06 | n  416 58.9% ROI +9.4% z +2.10
+     sábado → Más                        | n  509 38.5% ROI -28.2% z -7.02 | n  440 44.8% ROI -16.9% z -3.84
+     sábado → Menos                      | n  509 61.5% ROI +13.9% z +3.49 | n  440 55.2% ROI +3.0% z +0.67
+     domingo → Más                       | n  433 48.4% ROI -9.8% z -2.19 | n  324 46.6% ROI -13.3% z -2.57
+     domingo → Menos                     | n  433 51.6% ROI -3.2% z -0.71 | n  324 53.4% ROI -0.6% z -0.11
+     martes-miércoles → Más              | n  485 42.9% ROI -19.5% z -4.70 | n  443 42.9% ROI -20.6% z -4.72
+PASA martes-miércoles → Menos            | n  485 57.1% ROI +5.8% z +1.41 | n  443 57.1% ROI +6.3% z +1.44
+     3.er partido → Más                  | n  328 47.4% ROI -11.7% z -2.27 | n  235 42.6% ROI -20.8% z -3.46
+     3.er partido → Menos                | n  328 52.6% ROI -2.0% z -0.39 | n  235 57.4% ROI +7.0% z +1.15
+     18-31 mayo → Más                    | n  258 47.3% ROI -12.0% z -2.08 | n  179 40.2% ROI -25.2% z -3.69
+     18-31 mayo → Menos                  | n  258 52.7% ROI -1.8% z -0.31 | n  179 59.8% ROI +10.3% z +1.52
+     junio → Más                         | n  213 39.5% ROI -25.9% z -4.15 | n   64 46.9% ROI -13.1% z -1.12
+     junio → Menos                       | n  213 60.5% ROI +12.0% z +1.94 | n   64 53.1% ROI -0.9% z -0.08
+     Omaha → Más                         | n   33 33.3% ROI -38.8% z -2.54 | n   14 42.9% ROI -20.2% z -0.79
+     Omaha → Menos                       | n   33 66.7% ROI +22.3% z +1.45 | n   14 57.1% ROI +6.8% z +0.26
+     ≤ 5 marzo → Más                     | n  402 41.8% ROI -21.7% z -4.79 | n  330 40.3% ROI -25.2% z -5.02
+PASA ≤ 5 marzo → Menos                   | n  402 58.2% ROI +8.7% z +1.91 | n  330 59.7% ROI +11.2% z +2.22
+     noche → Más                         | n  779 38.9% ROI -27.2% z -8.35 | n  631 40.6% ROI -25.1% z -6.96
+PASA noche → Menos                       | n  779 61.1% ROI +13.1% z +4.06 | n  631 59.4% ROI +10.4% z +2.87
+     día → Más                           | n 1164 45.4% ROI -15.3% z -5.65 | n  968 45.7% ROI -15.1% z -5.05
+     día → Menos                         | n 1164 54.6% ROI +1.8% z +0.67 | n  968 54.3% ROI +1.2% z +0.41
+     línea ≥14,5 → Más                   | n  549 42.4% ROI -20.2% z -5.14 | n  474 45.4% ROI -15.2% z -3.55
+     línea ≥14,5 → Menos                 | n  549 57.6% ROI +6.7% z +1.72 | n  474 54.6% ROI +1.4% z +0.32
+     línea ≤10,5 → Más                   | n  203 55.7% ROI +3.2% z +0.50 | n  196 45.9% ROI -15.3% z -2.32
+     línea ≤10,5 → Menos                 | n  203 44.3% ROI -17.2% z -2.64 | n  196 54.1% ROI +1.4% z +0.21
+     favorito ≥85 % → Más                | n   57 47.4% ROI -12.4% z -1.00 | n   22 31.8% ROI -41.2% z -2.19
+     favorito ≥85 % → Menos              | n   57 52.6% ROI -2.1% z -0.17 | n   22 68.2% ROI +25.8% z +1.37
+     parejo → Más                        | n  384 42.8% ROI -20.0% z -4.24 | n  304 44.4% ROI -17.8% z -3.37
+     parejo → Menos                      | n  384 57.2% ROI +6.0% z +1.28 | n  304 55.6% ROI +3.6% z +0.68
+     ayer ≥18 → Más                      | n  169 41.4% ROI -22.5% z -3.15 | n  127 47.2% ROI -12.6% z -1.52
+     ayer ≥18 → Menos                    | n  169 58.6% ROI +9.9% z +1.38 | n  127 52.8% ROI -1.6% z -0.19
+     ayer ≤7 → Más                       | n  206 39.0% ROI -27.2% z -4.29 | n  162 43.8% ROI -18.8% z -2.59
+     ayer ≤7 → Menos                     | n  206 61.0% ROI +13.5% z +2.13 | n  162 56.2% ROI +4.0% z +0.55
+     casas distintas → Menos en la alta  | n  610 59.9% ROI +12.0% z +3.24 | n 0
+     casas distintas → Más en la baja    | n  610 48.1% ROI -10.0% z -2.65 | n 0
+     sube ≥1 → Más                       | n   93 48.9% ROI -6.6% z -0.66 | n  454 44.9% ROI -16.3% z -3.73
+     sube ≥1 → Menos                     | n   93 51.1% ROI -7.1% z -0.75 | n  454 55.1% ROI +1.9% z +0.44
+     baja ≥1 → Más                       | n   50 52.0% ROI -4.1% z -0.31 | n  366 46.7% ROI -14.1% z -2.94
+     baja ≥1 → Menos                     | n   50 48.0% ROI -9.2% z -0.68 | n  366 53.3% ROI +0.2% z +0.04
+     local                               | n 2124 59.4% ROI -1.4% z -0.72 | n 1764 57.6% ROI -5.2% z -2.35
+     visitante                           | n 2124 40.6% ROI -16.5% z -6.68 | n 1764 42.4% ROI -12.5% z -4.53
+     fav local                           | n 1349 69.2% ROI -1.0% z -0.52 | n 1101 68.6% ROI -4.9% z -2.42
+     fav visitante                       | n  715 58.7% ROI -9.5% z -3.31 | n  630 61.3% ROI -8.6% z -2.90
+     no fav local                        | n  715 41.3% ROI -2.5% z -0.55 | n  630 38.7% ROI -5.9% z -1.16
+     no fav visitante                    | n 1349 30.8% ROI -20.1% z -5.71 | n 1101 31.4% ROI -14.9% z -3.66
+     cuota ≥3,5                          | n  324 17.3% ROI -23.6% z -2.41 | n  319 17.9% ROI -18.7% z -1.84
+     favorito ≤1,25                      | n  287 84.0% ROI -3.0% z -1.18 | n  399 81.5% ROI -4.9% z -2.16
+     no fav local domingo                | n  164 31.1% ROI -24.8% z -2.74 | n  132 43.2% ROI +10.6% z +0.82
+     favorito viernes                    | n  536 63.1% ROI -7.9% z -2.51 | n  415 63.1% ROI -8.4% z -2.38
+pasan 5

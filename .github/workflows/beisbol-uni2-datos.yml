@@ -1,0 +1,20 @@
+# Béisbol y sófbol universitario (ESPN, Open-Meteo, OpenStreetMap). Solo descarga y sube a biblioteca-datos. scripts/comite/beisbol_uni2/
+name: beisbol-uni2-datos
+on:
+  workflow_dispatch:
+    inputs:
+      tarea: { description: "script de scripts/comite/beisbol_uni2 (sin .py)", required: true, default: sonda }
+      partes: { description: "lista JSON de argumentos", required: true, default: '["x"]' }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { p: "${{ fromJSON(inputs.partes) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", T: "${{ inputs.tarea }}", P: "${{ matrix.p }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/beisbol_uni2 }
+      - run: python3 -I "scripts/comite/beisbol_uni2/${T//[^a-z0-9_]/}.py" "$P"
+      - run: ls -la salida 2>/dev/null && gh release upload biblioteca-datos salida/* -R "${{ github.repository }}" --clobber
+        if: always()
