@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.egypt-premier-league-ls1857595",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-29T15:28:55.510Z",
+ "inicio": "2026-12-29T15:28:55.510Z",
+ "partido": "El Geish – Ceramica Cleopatra",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.egypt-premier-league",
+  "evento": "ls1857595",
+  "dia": "2026-12-29",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
