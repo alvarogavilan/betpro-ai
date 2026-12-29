@@ -1,0 +1,45 @@
+partidos con línea 83932 {1: 30747, 2: 19010, 3: 34175} conf 0.56 trío 0.85
+corte parejas 3.0 ninguna pareja 6050 ajeno 1316
+ninguna pareja del trío ha pitado junta en 2 años → Menos          | n  1353  49.0%   -6.4% z -2.48 | n   959  46.1%  -11.9% z -3.88
+ninguna pareja del trío ha pitado junta en 2 años → Más            | n  1353  51.0%   -2.6% z -1.00 | n   959  53.9%   +2.9% z +0.94
+las tres parejas ≥ 3 partidos juntos → Menos                       | n  2745  51.3%   -2.1% z -1.16 | n  3181  51.8%   -1.0% z -0.62
+las tres parejas ≥ 3 partidos juntos → Más                         | n  2745  48.7%   -6.9% z -3.81 | n  3181  48.2%   -7.9% z -4.73
+trío ajeno a los dos equipos → Menos                               | n   484  50.3%   -3.9% z -0.90 | n    96  53.7%   +2.5% z +0.25
+trío ajeno a los dos equipos → Más                                 | n   484  49.7%   -5.1% z -1.18 | n    96  46.3%  -11.5% z -1.18
+conferencias por temporada {'2007': 29, '2008': 29, '2009': 29, '2010': 29, '2011': 29, '2012': 32, '2013': 33, '2014': 32, '2015': 32, '2016': 32, '2017': 32, '2018': 32, '2019': 32, '2020': 31, '2021': 32, '2022': 32, '2023': 32, '2024': 31, '2025': 31, '2026': 26}
+conferencia, puntos − línea, K 10, 10 % bajo → Menos               | n  2025  47.4%   -9.4% z -4.48 | n  1190  50.3%   -4.0% z -1.46
+conferencia, puntos − línea, K 10, 10 % alto → Más                 | n  2027  51.3%   -2.0% z -0.95 | n  1778  51.2%   -2.3% z -1.02
+conferencia, puntos − línea, K 40, 10 % bajo → Menos               | n  2025  48.0%   -8.3% z -3.92 | n  1121  49.4%   -5.6% z -1.98
+conferencia, puntos − línea, K 40, 10 % alto → Más                 | n  2028  51.5%   -1.7% z -0.81 | n  1983  52.0%   -0.7% z -0.35
+conferencia, tiros libres − lo esperado, K 10, 10 % bajo → Menos   | n  2036  50.6%   -3.3% z -1.58 | n  1146  51.0%   -2.7% z -0.95
+conferencia, tiros libres − lo esperado, K 10, 10 % alto → Más     | n  2037  49.3%   -5.9% z -2.81 | n  1514  52.6%   +0.3% z +0.14
+conferencia, tiros libres − lo esperado, K 40, 10 % bajo → Menos   | n  2039  49.6%   -5.3% z -2.52 | n  1230  52.4%   +0.0% z +0.00
+conferencia, tiros libres − lo esperado, K 40, 10 % alto → Más     | n  2037  49.2%   -6.1% z -2.90 | n  1409  51.8%   -1.2% z -0.47
+|h| ≤ 3, total bajo → Menos                                        | n  2108  48.9%   -6.5% z -3.14 | n  1867  50.4%   -3.8% z -1.72
+|h| ≤ 3, total bajo → Más                                          | n  2108  51.1%   -2.5% z -1.21 | n  1867  49.6%   -5.2% z -2.37
+|h| ≤ 3, total medio → Menos                                       | n  1782  50.0%   -4.5% z -2.00 | n  1455  48.6%   -7.1% z -2.86
+|h| ≤ 3, total medio → Más                                         | n  1782  50.0%   -4.5% z -2.00 | n  1455  51.4%   -1.9% z -0.76
+|h| ≤ 3, total alto → Menos                                        | n  2393  51.7%   -1.3% z -0.68 | n  1330  50.3%   -4.0% z -1.54
+|h| ≤ 3, total alto → Más                                          | n  2393  48.3%   -7.7% z -3.97 | n  1330  49.7%   -5.0% z -1.92
+|h| 3,5-9,5, total bajo → Menos                                    | n  4262  48.8%   -6.7% z -4.62 | n  3532  50.1%   -4.2% z -2.66
+|h| 3,5-9,5, total bajo → Más                                      | n  4262  51.2%   -2.3% z -1.56 | n  3532  49.9%   -4.7% z -2.96
+|h| 3,5-9,5, total medio → Menos                                   | n  3712  50.5%   -3.5% z -2.25 | n  2880  51.2%   -2.2% z -1.27
+|h| 3,5-9,5, total medio → Más                                     | n  3712  49.5%   -5.5% z -3.53 | n  2880  48.8%   -6.7% z -3.82
+|h| 3,5-9,5, total alto → Menos                                    | n  5043  50.8%   -3.0% z -2.27 | n  2508  51.5%   -1.7% z -0.90
+|h| 3,5-9,5, total alto → Más                                      | n  5043  49.2%   -5.9% z -4.45 | n  2508  48.5%   -7.3% z -3.84
+|h| ≥ 15, total bajo → Menos                                       | n   747  51.5%   -1.7% z -0.49 | n   783  48.9%   -6.6% z -1.94
+|h| ≥ 15, total bajo → Más                                         | n   747  48.5%   -7.3% z -2.10 | n   783  51.1%   -2.4% z -0.71
+|h| ≥ 15, total medio → Menos                                      | n   862  49.2%   -5.9% z -1.84 | n   775  51.4%   -1.9% z -0.56
+|h| ≥ 15, total medio → Más                                        | n   862  50.8%   -3.1% z -0.95 | n   775  48.6%   -7.1% z -2.08
+|h| ≥ 15, total alto → Menos                                       | n  1412  54.6%   +4.2% z +1.65 | n   848  53.4%   +1.9% z +0.57
+|h| ≥ 15, total alto → Más                                         | n  1412  45.4%  -13.2% z -5.23 | n   848  46.6%  -10.9% z -3.36
+hora local 0.97
+laborable antes de las 13 h en casa (no Navidad) → Menos           | n    42  48.8%   -6.7% z -0.46 | n    52  54.9%   +4.6% z +0.35
+laborable antes de las 13 h en casa (no Navidad) → Más             | n    42  51.2%   -2.2% z -0.15 | n    52  45.1%  -13.6% z -1.04
+salida ≥ 21 h locales → Menos                                      | n  1149  55.0%   +4.9% z +1.76 | n   491  56.7%   +8.1% z +1.91 | CIEGO n   742  52.1%   -1.2% z -0.36  2020:-13(108) 2021:-1(133) 2022:-6(127) 2023:-14(118) 2024:+12(115) 2025:+8(117) 2026:+35(24)
+salida ≥ 21 h locales → Más                                        | n  1149  45.0%  -13.9% z -4.98 | n   491  43.3%  -17.1% z -4.03
+domingo o lunes del cambio de hora → Menos                         | n   193  49.5%   -5.5% z -0.80 | n    89  46.0%  -12.0% z -1.19
+domingo o lunes del cambio de hora → Más                           | n   193  50.5%   -3.5% z -0.51 | n    89  54.0%   +3.1% z +0.31
+
+NCAAB: variantes 38 · pasan ENTRENO+ELEGIR 1 (azar ~1.0)
+

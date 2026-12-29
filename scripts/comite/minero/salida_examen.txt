@@ -1,0 +1,62 @@
+zt college-baseball  junto  correlación ELEGIR +0.0266 n 1579 | 10%: n   158   +6.2 % z +0.85 | 5%: n    79   +9.8 % z +0.96 | 2%: n    32  +22.6 % z +1.42 | 
+zt college-baseball  liga   correlación ELEGIR +0.0182 n 1579 | 10%: n   158   +4.1 % z +0.56 | 5%: n    79   +8.1 % z +0.78 | 2%: n    32  +21.0 % z +1.34 | 
+zt college-baseball  lineal correlación ELEGIR +0.0504 n 1579 | 10%: n   158   +5.8 % z +0.79 | 5%: n    79   +9.4 % z +0.92 | 2%: n    32   +3.5 % z +0.21 | 
+zt college-football  junto  correlación ELEGIR +0.0242 n 5519 | 10%: n   552   +1.0 % z +0.25 | 5%: n   276   +6.9 % z +1.21 | 2%: n   111   +6.1 % z +0.67 | 
+zt college-football  liga   correlación ELEGIR +0.0210 n 5519 | 10%: n   552   -0.6 % z -0.14 | 5%: n   276   +3.1 % z +0.56 | 2%: n   111  +16.2 % z +1.86 PASA | 
+zt college-football  lineal correlación ELEGIR +0.0309 n 5519 | 10%: n   552   +4.0 % z +1.01 | 5%: n   276   +4.3 % z +0.76 | 2%: n   111   +1.1 % z +0.12 | 
+zt nba               junto  correlación ELEGIR +0.0446 n 6271 | 10%: n   628   +1.6 % z +0.44 | 5%: n   314   -1.4 % z -0.27 | 2%: n   126   +3.4 % z +0.42 | 
+zt nba               liga   correlación ELEGIR +0.0560 n 6271 | 10%: n   628   +3.2 % z +0.86 | 5%: n   314   +1.7 % z +0.32 | 2%: n   126   +0.2 % z +0.03 | 
+zt nba               lineal correlación ELEGIR +0.0385 n 6271 | 10%: n   628   +2.6 % z +0.70 | 5%: n   314   +2.5 % z +0.47 | 2%: n   126   -1.4 % z -0.16 | 
+zt ncaab             junto  correlación ELEGIR +0.0345 n 25885 | 10%: n  2589   -3.4 % z -1.84 | 5%: n  1295   -3.6 % z -1.36 | 2%: n   518   -1.1 % z -0.27 | 
+zt ncaab             liga   correlación ELEGIR +0.0226 n 25885 | 10%: n  2589   -3.0 % z -1.59 | 5%: n  1295   -5.6 % z -2.12 | 2%: n   518   -5.3 % z -1.27 | 
+zt ncaab             lineal correlación ELEGIR +0.0498 n 25885 | 10%: n  2589   +2.7 % z +1.46 | 5%: n  1295   +1.0 % z +0.39 | 2%: n   518   -4.5 % z -1.09 | 
+zt ncaaw             junto  correlación ELEGIR +0.0235 n 6161 | 10%: n   617   -5.0 % z -1.34 | 5%: n   309   -1.7 % z -0.33 | 2%: n   124   -3.7 % z -0.44 | 
+zt ncaaw             liga   correlación ELEGIR +0.0136 n 6161 | 10%: n   617   -1.8 % z -0.47 | 5%: n   309   -5.2 % z -0.96 | 2%: n   124   -5.5 % z -0.64 | 
+zt ncaaw             lineal correlación ELEGIR +0.0429 n 6161 | 10%: n   617   +2.4 % z +0.62 | 5%: n   309   +1.6 % z +0.30 | 2%: n   124   -1.8 % z -0.20 | 
+zt nfl               junto  correlación ELEGIR +0.0197 n 3775 | 10%: n   378   +4.1 % z +0.82 | 5%: n   189   +9.4 % z +1.32 | 2%: n    76  +18.3 % z +1.66 | 
+zt nfl               liga   correlación ELEGIR +0.0211 n 3775 | 10%: n   378   +7.3 % z +1.46 | 5%: n   189  +11.5 % z +1.63 PASA | 2%: n    76   +8.4 % z +0.75 | 
+zt nfl               lineal correlación ELEGIR -0.0066 n 3775 | 10%: n   378   -3.6 % z -0.72 | 5%: n   189   -0.9 % z -0.13 | 2%: n    76   +3.1 % z +0.27 | 
+zt wnba              junto  correlación ELEGIR +0.0741 n 451 | 10%: n    46  +23.4 % z +1.79 | 5%: n    23  +23.7 % z +1.23 | 2%: n    10  +13.5 % z +0.44 | 
+zt wnba              liga   correlación ELEGIR +0.0416 n 451 | 10%: n    46   +7.9 % z +0.56 | 5%: n    23  -17.6 % z -0.88 | 2%: n    10  -24.4 % z -0.79 | 
+zt wnba              lineal correlación ELEGIR -0.0117 n 451 | 10%: n    46   -7.2 % z -0.51 | 5%: n    23   -9.8 % z -0.49 | 2%: n    10  +13.8 % z +0.45 | 
+zs college-baseball  junto  correlación ELEGIR -0.0029 n 1579 | 10%: n   158  -11.2 % z -1.51 | 5%: n    79   -0.6 % z -0.06 | 2%: n    32   +5.2 % z +0.31 | 
+zs college-baseball  liga   correlación ELEGIR -0.0006 n 1579 | 10%: n   158  -14.8 % z -1.99 | 5%: n    79   -7.7 % z -0.73 | 2%: n    32  +22.7 % z +1.42 | 
+zs college-baseball  lineal correlación ELEGIR +0.0557 n 1579 | 10%: n   158   -7.7 % z -1.03 | 5%: n    79  -10.1 % z -0.95 | 2%: n    32   -0.7 % z -0.04 | 
+zs college-football  junto  correlación ELEGIR +0.0225 n 10075 | 10%: n  1008   -5.8 % z -1.95 | 5%: n   504   -5.5 % z -1.33 | 2%: n   202   -6.9 % z -1.04 | 
+zs college-football  liga   correlación ELEGIR +0.0338 n 10075 | 10%: n  1008   -2.8 % z -0.94 | 5%: n   504   -0.4 % z -0.10 | 2%: n   202   -9.3 % z -1.40 | 
+zs college-football  lineal correlación ELEGIR +0.0360 n 10075 | 10%: n  1008   -1.8 % z -0.62 | 5%: n   504   -3.4 % z -0.81 | 2%: n   202   -2.5 % z -0.38 | 
+zs nba               junto  correlación ELEGIR +0.0242 n 12725 | 10%: n  1273   -0.7 % z -0.28 | 5%: n   637   -4.2 % z -1.15 | 2%: n   255  -11.2 % z -1.92 | 
+zs nba               liga   correlación ELEGIR +0.0147 n 12725 | 10%: n  1273   -5.3 % z -2.02 | 5%: n   637   -6.1 % z -1.66 | 2%: n   255   -8.9 % z -1.53 | 
+zs nba               lineal correlación ELEGIR +0.0302 n 12725 | 10%: n  1273   -2.3 % z -0.86 | 5%: n   637   -0.9 % z -0.25 | 2%: n   255   -1.1 % z -0.19 | 
+zs ncaab             junto  correlación ELEGIR +0.0335 n 44780 | 10%: n  4478   -1.8 % z -1.31 | 5%: n  2239   -0.5 % z -0.27 | 2%: n   896   -1.6 % z -0.52 | 
+zs ncaab             liga   correlación ELEGIR +0.0293 n 44780 | 10%: n  4478   -1.7 % z -1.19 | 5%: n  2239   -2.0 % z -1.00 | 2%: n   896   -4.2 % z -1.35 | 
+zs ncaab             lineal correlación ELEGIR +0.0358 n 44780 | 10%: n  4478   -0.9 % z -0.64 | 5%: n  2239   -1.6 % z -0.83 | 2%: n   896   -0.2 % z -0.07 | 
+zs ncaaw             junto  correlación ELEGIR +0.0435 n 6140 | 10%: n   614  -11.0 % z -2.95 | 5%: n   307  -11.9 % z -2.25 | 2%: n   123   -9.3 % z -1.11 | 
+zs ncaaw             liga   correlación ELEGIR +0.0187 n 6140 | 10%: n   614   -1.5 % z -0.39 | 5%: n   307   -1.8 % z -0.33 | 2%: n   123   -7.3 % z -0.84 | 
+zs ncaaw             lineal correlación ELEGIR +0.0209 n 6140 | 10%: n   614   -5.6 % z -1.48 | 5%: n   307   -0.3 % z -0.06 | 2%: n   123   +1.2 % z +0.14 | 
+zs nfl               junto  correlación ELEGIR +0.0281 n 3775 | 10%: n   378   +6.1 % z +1.22 | 5%: n   189   +8.1 % z +1.14 | 2%: n    76   +8.4 % z +0.74 | 
+zs nfl               liga   correlación ELEGIR +0.0252 n 3775 | 10%: n   378   +6.5 % z +1.31 | 5%: n   189   +7.7 % z +1.09 | 2%: n    76   -6.3 % z -0.57 | 
+zs nfl               lineal correlación ELEGIR +0.0096 n 3775 | 10%: n   378   +1.7 % z +0.34 | 5%: n   189   +6.1 % z +0.85 | 2%: n    76   +9.0 % z +0.80 | 
+zs wnba              junto  correlación ELEGIR +0.0654 n 451 | 10%: n    46   -5.6 % z -0.40 | 5%: n    23   +6.5 % z +0.33 | 2%: n    10  +31.1 % z +1.09 | 
+zs wnba              liga   correlación ELEGIR +0.0316 n 451 | 10%: n    46  +19.9 % z +1.46 | 5%: n    23  +15.8 % z +0.80 | 2%: n    10   -4.5 % z -0.14 | 
+zs wnba              lineal correlación ELEGIR -0.0130 n 451 | 10%: n    46   +3.9 % z +0.27 | 5%: n    23   -0.3 % z -0.02 | 2%: n    10  +14.6 % z +0.47 | 
+zo college-football  junto  correlación ELEGIR +0.0354 n 2364 | 10%: n   237   -3.7 % z -0.61 | 5%: n   119   +0.6 % z +0.07 | 2%: n    48   -6.5 % z -0.48 | 
+zo college-football  liga   correlación ELEGIR +0.0392 n 2364 | 10%: n   237   +3.4 % z +0.56 | 5%: n   119   +5.3 % z +0.62 | 2%: n    48  -14.3 % z -1.05 | 
+zo college-football  lineal correlación ELEGIR +0.0309 n 2364 | 10%: n   237   +4.9 % z +0.82 | 5%: n   119  +11.6 % z +1.37 | 2%: n    48  +16.9 % z +1.28 | 
+zo nba               junto  correlación ELEGIR +0.0747 n 1514 | 10%: n   152   -0.3 % z -0.05 | 5%: n    76  -11.4 % z -1.06 | 2%: n    31   -9.5 % z -0.56 | 
+zo nba               liga   correlación ELEGIR +0.0499 n 1514 | 10%: n   152   -2.8 % z -0.37 | 5%: n    76   -9.0 % z -0.83 | 2%: n    31  -15.5 % z -0.92 | 
+zo nba               lineal correlación ELEGIR +0.0610 n 1514 | 10%: n   152   +3.3 % z +0.44 | 5%: n    76   -6.5 % z -0.60 | 2%: n    31   +2.5 % z +0.15 | 
+zo ncaab             junto  correlación ELEGIR +0.0668 n 6687 | 10%: n   669   +6.5 % z +1.81 PASA | 5%: n   335   +0.5 % z +0.09 | 2%: n   134   +4.7 % z +0.58 | 
+zo ncaab             liga   correlación ELEGIR +0.0764 n 6687 | 10%: n   669   +5.7 % z +1.58 PASA | 5%: n   335   +4.9 % z +0.97 | 2%: n   134  +11.6 % z +1.46 | 
+zo ncaab             lineal correlación ELEGIR +0.0795 n 6687 | 10%: n   669   +5.1 % z +1.42 | 5%: n   335   +9.4 % z +1.87 PASA | 2%: n   134  +27.0 % z +3.57 PASA | 
+zo ncaaw             junto  correlación ELEGIR +0.0988 n 1250 | 10%: n   125   -2.8 % z -0.33 | 5%: n    63   -5.0 % z -0.42 | 2%: n    25  -10.2 % z -0.54 | 
+zo ncaaw             liga   correlación ELEGIR +0.0839 n 1250 | 10%: n   125  -11.7 % z -1.40 | 5%: n    63  -11.0 % z -0.92 | 2%: n    25  -10.2 % z -0.54 | 
+zo ncaaw             lineal correlación ELEGIR +0.1316 n 1250 | 10%: n   125   +1.7 % z +0.21 | 5%: n    63   -2.0 % z -0.17 | 2%: n    25   -2.8 % z -0.14 | 
+
+PASAN 6 [('zt', 'college-football', 'liga', 0.02, 30), ('zt', 'nfl', 'liga', 0.05, 3), ('zo', 'ncaab', 'junto', 0.1, 855), ('zo', 'ncaab', 'liga', 0.1, 51), ('zo', 'ncaab', 'lineal', 0.05, 178), ('zo', 'ncaab', 'lineal', 0.02, 71)]
+CIEGO zt college-football liga 2%: n    30   -6.0 % z -0.34 | ½ peor n    30   -6.0 % z -0.34 | sin 3 días -34.5 % | {2023: (22, 2), 2024: (7, -44), 2025: (1, 83)} | Más/local n     2   -8.3 % z +0.00 Menos/visit n    28   -5.8 % z -0.32 
+CIEGO zt nfl liga 5%: n     3  +27.3 % z +0.00 | ½ peor n     3  +27.3 % z +0.00 | sin 3 días +nan % | {2023: (1, 91), 2024: (2, -5)} | Más/local n     3  +27.3 % z +0.00 Menos/visit n     0   +nan % z +0.00 
+CIEGO zo ncaab junto 10%: n   855   -0.0 % z -0.02 | ½ peor n   855   -2.6 % z -0.82 | sin 3 días -2.3 % | {2025: (432, 3), 2026: (423, -3)} | Más/local n   736   +1.4 % z +0.40 Menos/visit n   119   -8.9 % z -1.03 
+CIEGO zo ncaab liga 10%: n    51   -8.3 % z -0.63 | ½ peor n    51  -13.5 % z -1.05 | sin 3 días -23.5 % | {2025: (33, -9), 2026: (18, -6)} | Más/local n    49   -4.6 % z -0.34 Menos/visit n     2 -100.0 % z +0.00 
+CIEGO zo ncaab lineal 5%: n   178   +1.9 % z +0.27 | ½ peor n   178   -2.0 % z -0.29 | sin 3 días -5.3 % | {2025: (104, 4), 2026: (74, -1)} | Más/local n   152   +4.6 % z +0.61 Menos/visit n    26  -13.7 % z -0.73 
+CIEGO zo ncaab lineal 2%: n    71  +10.6 % z +0.97 | ½ peor n    71   +6.9 % z +0.64 | sin 3 días +2.3 % | {2025: (39, 25), 2026: (32, -6)} | Más/local n    57  +14.8 % z +1.22 Menos/visit n    14   -6.5 % z -0.25 
