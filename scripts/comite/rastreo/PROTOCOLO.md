@@ -22,3 +22,7 @@ Salen de `REGISTRO.md` (literatura, blogs y repositorios). Ninguna consta en `RE
 10. **NHL, árbitros principales cansados** (Fatigue Science): uno pitó ayer; los dos pitaron ayer; alguno lleva ≥ 3 partidos en 4 días. → Menos, Más. (Solo se había probado la tendencia y el novato.) **6**
 
 **Total: 84 variantes.** Por azar pasarían al ciego ~2 (0,0252 × 84) y aprobarían ~0,02.
+
+## Resultado (29/12/2026)
+84 variantes: NCAAF 16, MLB 18, NHL 12, NCAAB 38. **Llega al ciego 1 y no aprueba**: NCAAB, salida ≥ 21 h locales → Menos, +4,9 % (n 1.149, z 1,76) · +8,1 % (n 491, z 1,91) · **ciego −1,2 % (n 742, z −0,36)**, 4 de 7 temporadas en negativo. Salidas completas en `salida/`.
+Arreglos hechos antes de tener resultados de esas filas: los husos de la MLB estaban vacíos (se sacan de la longitud del estadio) y `D.sem` chocaba con una función de pandas.

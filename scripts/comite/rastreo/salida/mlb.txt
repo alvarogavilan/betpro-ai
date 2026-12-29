@@ -1,0 +1,22 @@
+40429 días entre homes {4.0: 15566, 5.0: 10067, 11.0: 2214, 6.0: 2195, 3.0: 1544, 12.0: 1524} husos {0.0: 18299, 1.0: 5659, -1.0: 5228, 2.0: 2833, -2.0: 2620, -3.0: 2217, 3.0: 1930}
+árbitro repite home a ≤ 3 días → Menos                             | n   534  48.9%   -6.3% z -1.54 | n   436  54.1%   +3.2% z +0.73
+árbitro repite home a ≤ 3 días → Más                               | n   534  51.1%   -1.9% z -0.47 | n   436  45.9%  -11.3% z -2.55
+árbitro viene de ≥ 11 entradas (≤ 5 días) → Menos                  | n   525  50.2%   -4.0% z -0.99 | n   285  51.3%   -1.9% z -0.34
+árbitro viene de ≥ 11 entradas (≤ 5 días) → Más                    | n   525  49.8%   -4.6% z -1.14 | n   285  48.7%   -6.5% z -1.18
+árbitro viajado ≥ 2 husos (≤ 5 días) → Menos                       | n  1836  49.2%   -5.6% z -2.56 | n  1241  51.0%   -2.6% z -1.00
+árbitro viajado ≥ 2 husos (≤ 5 días) → Más                         | n  1836  50.8%   -2.8% z -1.31 | n  1241  49.0%   -5.8% z -2.17
+árbitro viajado al este ≥ 1 huso (≤ 5 días) → Menos                | n  2513  49.0%   -6.1% z -3.30 | n  1581  51.0%   -2.5% z -1.07
+árbitro viajado al este ≥ 1 huso (≤ 5 días) → Más                  | n  2513  51.0%   -2.4% z -1.29 | n  1581  49.0%   -6.0% z -2.57
+los dos llevan ≥ 10 días seguidos → Menos                          | n   916  50.5%   -3.1% z -1.01 | n   370  48.2%   -7.6% z -1.56
+los dos llevan ≥ 10 días seguidos → Más                            | n   916  49.5%   -5.1% z -1.64 | n   370  51.8%   -0.9% z -0.18
+los dos llevan ≥ 14 días seguidos → Menos                          | n   166  49.7%   -5.0% z -0.69 | n    45  61.4%  +16.4% z +1.19
+los dos llevan ≥ 14 días seguidos → Más                            | n   166  50.3%   -3.1% z -0.42 | n    45  38.6%  -25.7% z -1.86
+los dos libres ayer → Menos                                        | n   913  49.4%   -5.5% z -1.77 | n   713  50.4%   -3.4% z -0.96
+los dos libres ayer → Más                                          | n   913  50.6%   -3.0% z -0.98 | n   713  49.6%   -4.7% z -1.35
+fin de serie de día y los dos viajan → Menos                       | n  1498  52.2%   -0.3% z -0.13 | n  1065  50.7%   -3.0% z -1.05
+fin de serie de día y los dos viajan → Más                         | n  1498  47.8%   -7.8% z -3.24 | n  1065  49.3%   -5.3% z -1.85
+descansado (≤ 2 días) contra cansado (≥ 10) → descansado           | n   662  52.6%   +0.0% z +0.00 | n   521  50.3%   -1.3% z -0.30
+descansado (≤ 2 días) contra cansado (≥ 10) → cansado              | n   662  47.4%   -9.5% z -2.48 | n   521  49.7%   -0.3% z -0.06
+
+MLB: variantes 18 · pasan ENTRENO+ELEGIR 0 (azar ~0.5)
+
