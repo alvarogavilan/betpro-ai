@@ -1,0 +1,33 @@
+# Cruces: llevar las señales que ya funcionan a otros mercados y momentos (29/12/2026, escrito ANTES de calcular nada)
+**Ya hecho y no se repite:** viento ≥ 10 con total de 1.ª mitad, equipos y Kalshi (`viento_props`), 2.ª mitad NFL con viento a secas (`nfl_viento_plus`), triples con suerte, faltas de titulares y ritmo a secas en universitario y NBA (`basket_vivo`), trío solo al descanso (`arbitros_mas`), pista neutral sola al descanso (−4,5 % en el ciego, `basket_vivo` B2), NFL y NCAAF en directo en Kalshi (`directo_sucesos`).
+La 1.ª mitad no tiene línea histórica gratuita en ningún deporte: solo Kalshi desde nov-2026. No se inventa una línea.
+**Precio:** −110 (1,909) con la línea «2H» de SBR; en Kalshi, compra (ask) 60 s después del descanso + 0,07·p·(1−p), horquilla ≤ 5-6 céntimos, mercado más cercano a 0,50, una apuesta por partido.
+**Paso al ciego:** ROI > 0 y z > 1 en ENTRENO y en ELEGIR, con n ≥ 30 en cada una. **Aprueba:** ciego con ROI > 0, z ≥ 2, n ≥ 100, mayoría de temporadas, cortes vecinos, cuota 3 % peor, medio punto peor, sin los 3 mejores días, 500 repartos al azar. Los cortes por percentil y los modelos salen solo de ENTRENO (dentro de él, validación por temporadas).
+
+## A. NFL al descanso (SBR 2007-21; jugada a jugada de nflverse). ENTRENO 2007-13 · ELEGIR 2014-17 · CIEGO 2018-21
+Causa: la línea del descanso es casi una fórmula de marcador y total previo. No mira cómo se hicieron los puntos. El viento a esa hora ya se ha visto: vale el medido al saque (nflverse), solo al aire libre; se contrasta con ERA5 por estadio para detectar sedes mal situadas.
+Puntos merecidos = regresión (ENTRENO) de los puntos de ataque de la 1.ª mitad sobre yardas, jugadas, primeros downs y series.
+Total 2.ª mitad:
+ A1 viento ≥ 10 y 1.ª mitad por encima de total/2 → Menos. A2 viento ≥ 10 y por debajo → Menos. A3 viento ≥ 10 y los dos equipos pasadores (pase ≥ 60 % en la 1.ª) → Menos. A4 viento ≥ 10 y puntos por encima de los merecidos (tercio alto) → Menos.
+ A5 algún touchdown de defensa o equipos especiales en la 1.ª mitad → Menos. A6 puntos muy por encima de los merecidos → Menos (10 %, 20 %). A7 muy por debajo → Más (10 %, 20 %). A8 pocas jugadas → Menos (10 %, 20 %). A9 muchas jugadas → Más (10 %, 20 %). A10 modelo con todo: Menos y Más (10 %, 20 %).
+Hándicap 2.ª mitad:
+ A11 el que recibe la patada de la 2.ª mitad → a favor. A12 lo mismo y además viento ≥ 10. A13 equipo con más balones sueltos perdidos (diferencia ≥ 2) → a favor. A14 favorito ≥ 3 que no gana y ha merecido más → a favor. A15 modelo con todo (10 %, 20 %). A16 mariscal titular cambiado en la 1.ª mitad → contra su equipo.
+Total A: 24 variantes.
+## B. NBA al descanso con el trío (SBR 2007-23). ENTRENO ≤ 2014-15 · ELEGIR 2015-16 a 2018-19 · CIEGO 2019-20 a 2022-23
+El trío (tendencia en tiros libres y faltas, solo días anteriores) solo se había probado antes del partido.
+ B1 trío alto (20 %) → Más. B2 trío bajo (20 %) → Menos. B3 trío alto + modelo del descanso en el 20 % alto → Más. B4 trío bajo + modelo en el 20 % bajo → Menos. B5 modelo con el trío dentro: Menos y Más (10 %). Total B: 6.
+## C. Universitario masculino al descanso (SBR 2009-21). ENTRENO ≤ 2014-15 · ELEGIR 2015-16 a 2017-18 · CIEGO 2018-19 a 2020-21
+**Aviso:** el ciego de SBR ya se ha abierto para reglas parecidas. Aquí solo filtra; el examen que vale es Kalshi 2025-26 y 2026-27 a precio real (z ≥ 2, n ≥ 100, las dos temporadas).
+ C1 modelo con el trío dentro (recta de z sobre modelo y trío, en ENTRENO): Menos y Más (5 %, 10 %). C2 trío muy bajo (5 %) + modelo en el 10 % bajo → Menos. C3 pista neutral con memoria ≤ −1 y modelo < 0 → Menos. C4 pista neutral con memoria ≤ −1 + trío < 0 + modelo < 0 → Menos.
+ Altitud (campos propios ≥ 1.200 m, lista por equipo local y nunca en pista neutral; visitante de < 900 m): C5 hándicap 2.ª mitad del local. C6 además ritmo en el 20 % alto → local. C7 altitud + ritmo alto → Más. C8 altitud + ritmo alto → Menos.
+ Segundo partido en dos días: C9 los dos cansados → Menos. C10 los dos + modelo < 0 → Menos. C11 los dos + ritmo alto → Menos. C12 solo uno cansado → hándicap en contra. C13 solo uno, con ritmo alto → en contra.
+ Mejor jugador = más puntos por partido de su equipo antes de hoy (≥ 5 partidos). C14 con ≥ 3 faltas al descanso y el del rival con ≤ 1 → contra su equipo. C15 lo mismo si aporta ≥ 25 % de los puntos. C16 → Menos del total en C14.
+Total C: 19.
+## D. WNBA, NCAA femenino y NBA al descanso en Kalshi
+Ritmo de la 1.ª parte menos el esperado por el total previo (posesiones; recta con días anteriores), puntería menos la media, y línea viva. Partidos por fecha 50/25/25.
+ D1 ritmo 20 % alto → Más. D2 ritmo 20 % bajo → Menos. D3 ritmo alto + mala puntería (mitades) → Más. D4 ritmo bajo + buena puntería → Menos. Cuatro por liga; NBA solo si se consigue bajar KXNBATOTAL. En femenino la fórmula masculina ya se miró (n 112): se dice.
+## E. NCAAF al descanso
+Solo si se consigue la línea «2H». Mismas A1-A2, A6-A11 con el tiempo de la sede comprobada.
+## F. Reglas activas que coinciden (universitario, total del partido, línea de cierre)
+Trío bajo (≤ −1,12), pista neutral (≤ −3,19). F1 las dos → Menos, frente a cada una sola. F2 se contradicen (trío alto ≥ 1,79 y pista baja) → ¿se anula? F3 importe según la suma de las dos señales (recta de ENTRENO) frente a importe fijo. F4 trío bajo + segundo partido en dos días de los dos. F5 apuesta Menos previa por trío o pista y, al descanso, modelo del descanso ≥ 20 % alto: ¿conviene cubrirse? Fases: ≤ 2015-16 · 2016-17 a 2019-20 · 2020-21 en adelante.
+Solo se recomienda subir el importe si la coincidencia rinde más que cada regla sola en las tres fases y z de la diferencia ≥ 2. Es la unión de reglas ya vistas: no es un ciego puro y se dice.
