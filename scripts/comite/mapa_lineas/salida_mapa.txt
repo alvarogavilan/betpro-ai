@@ -1,3 +1,45 @@
+correlación z 1.ª mitad con z 3.er cuarto: 0.261 n 936
+con |z|≥2: 74 repiten 30 esperado por azar 11.8
+              n  corr  con2  repiten
+medida                              
+arbitro   114.0  0.28  12.0      4.0
+equipo    154.0  0.10  18.0      4.0
+favorito   81.0  0.32  15.0      9.0
+mes       154.0  0.08  14.0      9.0
+modelo    134.0  0.23  18.0      7.0
+sede      145.0  0.27   7.0      5.0
+sesgo     154.0  0.34  14.0      3.0
+                 liga  mercado   medida     n    z1    z3 nota
+ nba-summer-las-vegas handicap favorito   414 -2.39 -1.13     
+conmebol.libertadores  ganador favorito   704  2.34  1.54     
+                chn.1  ganador   modelo   845 -2.19 -1.07     
+                mex.2  ganador    sesgo   956  2.05  2.20     
+                crc.1  ganador favorito   960  2.50  1.52     
+                ksa.1  ganador favorito  1017  2.25  3.56     
+                tur.1  ganador   modelo  1117 -2.32 -2.09     
+                tur.1  ganador favorito  1117  5.09  2.12     
+                ita.2  ganador favorito  1327  2.09  2.61     
+                por.1  ganador favorito  1392  4.37  1.75     
+                por.1  ganador   modelo  1392 -2.94 -2.10     
+                ger.1  ganador     sede  2256  2.37  1.08     
+                ita.1  ganador favorito  2771  2.63  3.48     
+                fra.1    total   equipo  3059  3.18  1.19     
+                eng.2    total   modelo  3989 -2.23 -1.13     
+     college-baseball    total    sesgo  5283 -6.15 -5.68     
+                  nba    total   modelo 11924 -3.12 -2.08     
+                ncaaw    total     sede 12324  2.57  3.91     
+                ncaaw    total   equipo 12324  4.35  2.32     
+                ncaaw    total      mes 12324  2.36  1.40     
+     college-football handicap      mes 17148  2.52  1.28     
+                ncaab  ganador   modelo 47957 -4.40 -1.21     
+                ncaab  ganador    sesgo 47957  4.83  4.81     
+                ncaab  ganador favorito 47957  6.75  3.24     
+                ncaab    total  arbitro 48957  6.35  6.18     
+                ncaab    total     sede 48957  5.01  4.90     
+                ncaab    total   modelo 48957 -2.10 -1.36     
+                ncaab handicap     sede 67402  4.09  2.04     
+                ncaab handicap  arbitro 67402  4.09  2.36     
+                ncaab handicap      mes 67402  2.32  1.72     
                    liga  mercado     n      desde   linea  con_cuota  pct_mas  roi_mas  roi_menos  roi_local  roi_visit  roi_fav  roi_nofav  rmse_linea  rmse_modelo  z_sesgo  z_favorito  z_modelo  b_modelo  z_sede  z_equipo  z_arbitro  z_mes  F_x_umbral  F_azar_95       F
        esp.copa_del_rey    total   208 2019-12-17   2.690       1.00     52.4     -1.2      -18.0        NaN        NaN      NaN        NaN         NaN          NaN     1.35         NaN       NaN       NaN     NaN      3.52        NaN   0.12       18.17    0.03483 0.09991
              usa.usl.l1  ganador   315 2023-06-30   0.429        NaN      NaN      NaN        NaN       -7.3      -15.9     -9.0      -14.1       0.822        0.803     0.33        0.18      3.24     1.047    1.65      2.55       1.75  -2.29       16.87    0.04522 0.09277

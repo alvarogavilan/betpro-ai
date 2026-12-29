@@ -29,3 +29,20 @@ Para cada una se escribirá AQUÍ, antes de mirar resultados por causa, la lista
 | G. Conjunto | Favorito mal pagado en las 12 ligas de fútbol con z_favorito > 2 en el mapa (tur, sudamericana, chn, per, ind, esp.w, por, libertadores, crc, ksa, ita.2, ita.1) | G1/G2 favorito p ≥ 0,60 / 0,70 a ganar, fases por la fecha de cada liga |
 **27 variantes.** Pasa a CIEGO la que tenga ROI > 0 y z > 1 en ENTRENO y en ELEGIR. Ciego una vez. Listón de las normas comunes, más placebo (repartos al azar dentro de la misma liga y fase).
 **Réplica independiente** para B1, B2, B5, C1, C2, C3, solo si pasan a ciego: football-data (T1 y P1, cuota de Bet365), temporadas anteriores a los datos de ESPN; se mira después del ciego y con las mismas reglas.
+
+## Resultado de la fase 4 (29/12/2026): 0 de 27 pasan; el CIEGO no se ha abierto
+Salida en `salida_causas.txt`. Lo que salía bien en ENTRENO se da la vuelta en ELEGIR (favoritos en Portugal +5,9 % → −4,1 %; 12 ligas +3,1 % → −3,3 %; Turquía «contra la forma» +12,8 % → −13,3 %).
+## Comprobación del propio mapa (añadida después, exploratoria; escrita antes de calcularla)
+Para saber si el mapa sirve de guía se repiten las mismas medidas en el tercer cuarto (ELEGIR) de cada liga. El último cuarto no se toca. Se da la correlación entre las z de las dos partes, y se marca «repite» la medida con |z| ≥ 2 en la primera mitad y z del mismo signo ≥ 1 en el tercer cuarto. Por azar repetiría un 16 %.
+**Resultado de la comprobación:** correlación 0,26 (936 medidas); de 74 medidas fuertes repiten 30 (por azar 12). El mapa orienta. Lista en `salida_mapa.txt` y columna `repite` de `mapa.csv`.
+
+# Segunda y última ronda (29/12/2026; escrita antes de calcularla; el CIEGO sigue sin abrir)
+Solo señales que repiten y no están ya en uso (fuera: pista y árbitros del NCAAB masculino, béisbol universitario). ELEGIR ya está visto en parte, así que la única prueba limpia es el CIEGO. Mismas fases, precio y listón.
+| | Causa | Variantes |
+|---|---|---|
+| H1 | NCAAB femenino, total: aros, luz y ritmo de cada pista y equipo, árbitros; la casa los sigue poco. Regresión ajustada SOLO en ENTRENO: residuo sobre memoria de pista + memoria de los dos equipos + memoria de árbitros + noviembre | ventaja prevista ≥ 2 / 3 / 4 puntos a cada lado (3) |
+| H2 | Francia Ligue 1, total: estilo de equipo que la línea no recoge (memoria de los dos equipos, k=10) | suma ≥ +0,20 / +0,30 → Más, ≤ −0,20 / −0,30 → Menos (2) |
+| H3 | NCAAB masculino, ganador: el público paga la sorpresa | favorito p ≥ 0,80 / 0,90; local favorito p ≥ 0,80 (3) |
+| H4 | México, 2.ª división, ganador: altitud y viajes, local corto de precio | local siempre (1) |
+| H5 | Favorito a ganar en las 7 ligas donde repite (tur, ksa, ita.2, ita.1, crc, por, libertadores) | p ≥ 0,50 / 0,60 (2) |
+**11 variantes; en total 38.** Pasa a CIEGO la que tenga ROI > 0 y z > 1 en ENTRENO y ELEGIR. Si no pasa ninguna, se acaba aquí.
