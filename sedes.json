@@ -15370,5 +15370,107 @@
   "lon": 12.4204,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Stade 5 Juillet 1962|Algeria|DZA": {
+  "nombre": "Stade 5 Juillet 1962",
+  "ciudad": "Algeria",
+  "pais": "DZA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.76,
+  "lon": 2.9929,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Ballymena Showgrounds|Northern Ireland|IRL": {
+  "nombre": "Ballymena Showgrounds",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 4390,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.8701,
+  "lon": -6.2651,
+  "fuente": "wikipedia:Ballymena Showgrounds",
+  "cubierta": false
+ },
+ "The Showgrounds|Northern Ireland|IRL": {
+  "nombre": "The Showgrounds",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.8701,
+  "lon": -6.2651,
+  "fuente": "wikipedia:Ballymena Showgrounds",
+  "cubierta": false
+ },
+ "Shamrock Park|Northern Ireland|IRL": {
+  "nombre": "Shamrock Park",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 15800,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Windsor Park|Northern Ireland|IRL": {
+  "nombre": "Windsor Park",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 20332,
+  "intentos": 1,
+  "v": 4,
+  "lat": 54.5826,
+  "lon": -5.9552,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Solitude|Northern Ireland|IRL": {
+  "nombre": "Solitude",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 2552,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Allsportzentrum|Eisenstadt|AUT": {
+  "nombre": "Allsportzentrum",
+  "ciudad": "Eisenstadt",
+  "pais": "AUT",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.8467,
+  "lon": 16.5346,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Volksbank Arena Gmunden|Gmunden|AUT": {
+  "nombre": "Volksbank Arena Gmunden",
+  "ciudad": "Gmunden",
+  "pais": "AUT",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.9108,
+  "lon": 13.7754,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "FZZ - Happyland|Klosterneuburg|AUT": {
+  "nombre": "FZZ - Happyland",
+  "ciudad": "Klosterneuburg",
+  "pais": "AUT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.3091,
+  "lon": 16.3305,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
