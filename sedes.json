@@ -16198,5 +16198,17 @@
   "lon": -88.8681,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Schneider Arena|Providence, RI|USA": {
+  "nombre": "Schneider Arena",
+  "ciudad": "Providence, RI",
+  "pais": "USA",
+  "capacidad": 3030,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.8465,
+  "lon": -71.4337,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
