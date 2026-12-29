@@ -51,14 +51,9 @@ hechas=0
 with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(8) as ex:
     for s,l,y,_ in mias:
         if time.time()>FIN-60: print('SIN TIEMPO',s,l,y,flush=True); continue
-        paso=14 if s=='soccer' else 4; ds=[]; d=dt.date(y,1,1)
-        while d.year==y: e=min(d+dt.timedelta(days=paso-1),dt.date(y,12,31)); ds.append((d,e)); d=e+dt.timedelta(days=1)
+        # ESPN ya no acepta intervalos de fechas (400); el mes entero sí, en una sola petición
         P={}
-        def tramo(x):
-            a,b=x; v=(get(f'{SI}/{s}/{l}/scoreboard?dates={a:%Y%m%d}-{b:%Y%m%d}&limit=300') or {}).get('events') or []
-            if len(v)>=95: v=[e for k in range((b-a).days+1) for e in (get(f'{SI}/{s}/{l}/scoreboard?dates={a+dt.timedelta(days=k):%Y%m%d}&limit=300') or {}).get('events') or []]
-            return v
-        for v in ex.map(tramo,ds):
+        for v in ex.map(lambda m:(get(f'{SI}/{s}/{l}/scoreboard?dates={y}{m:02d}&limit=900') or {}).get('events') or [],range(1,13)):
             for e in v:
                 try: z=ev(e)
                 except Exception: C['malo']+=1; z=None
