@@ -4442,5 +4442,33 @@
 "wind":6.6,
 "gust":19.2,
 "lluvia":0.0
+},
+"NCAAF:401874426":{
+"id":"NCAAF:401874426",
+"liga":"NCAAF",
+"ko":1798596000.0,
+"home":"ORE",
+"away":"HOU",
+"hn":[
+"Oregon",
+"Oregon Ducks",
+"Oregon",
+"Ducks"
+],
+"an":[
+"Houston",
+"Houston Cougars",
+"Houston",
+"Cougars"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"San Antonio",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
