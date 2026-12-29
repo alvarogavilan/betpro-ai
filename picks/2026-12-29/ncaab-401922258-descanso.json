@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401922258-descanso",
+ "tipo": "descanso",
+ "enviado": "2026-12-29T01:48:29.763Z",
+ "inicio": "2026-12-29T01:00:00.000Z",
+ "partido": "West Florida Argonauts @ Tarleton State Texans",
+ "seleccion": "Más de 137,5 puntos (descanso)",
+ "cuota": 1.49,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401922258",
+  "linea": 137.5,
+  "lado": "OVER",
+  "otras": [
+   139.5,
+   141.5
+  ]
+ },
+ "num": 2,
+ "msg": 436
+}
