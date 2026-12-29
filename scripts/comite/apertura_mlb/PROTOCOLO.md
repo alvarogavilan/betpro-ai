@@ -7,3 +7,6 @@ Pasa a ciegas: ROI > 0 con z ≥ 1 en ENTRENO y ROI > 0 en ELEGIR. **Aprueba**: 
 
 ## Intento de tumbarlo (escrito tras ver el resultado, antes de estas pruebas)
 Principal: modelo B, 10 %, Menos. Se cae si: a) la ganancia sale de aperturas raras (|cierre − apertura| ≥ 2); b) z por días < 2; c) media carrera peor ≤ −2 %; d) no gana en Kalshi 2026 a precio real de cuando se puede apostar; e) quitando r1 y r2 (o usando solo r6) cambia de signo; f) solo gana en uno de los tres años.
+
+## La misma idea en otros deportes (escrito antes de mirar)
+Datos: `mapa/base.pkl` (91 ligas). Partido entre los mismos dos equipos ≤ 4 días después del anterior. a = línea anterior − línea de hoy; b = puntos de ayer − su línea. Puntuación = a/sd + b/sd (sd de cada liga en su primera mitad). 20 % bajo → Menos, 20 % alto → Más. Con la apertura si la hay (y aparte con el cierre). Por deporte (sin MLB): mitad antigua / cuarto / cuarto último. Mismo listón que arriba con n ≥ 100 a ciegas.
