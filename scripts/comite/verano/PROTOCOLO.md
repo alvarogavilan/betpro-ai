@@ -39,3 +39,11 @@ Dudas que hay que despejar, sin tocar la regla (coeficientes, corte y normales q
 - **B2a. Previsión de la VÍSPERA** (Open-Meteo previous-runs, valor pronosticado 1 día antes; y 2 días antes, informativo): el ciego 2024-26 repetido con ella. Se mantiene si ROI > 0 y z ≥ 2 con n ≥ 100.
 - **B2b. Precio real de Kalshi 2025-26** (KXMLBTOTAL), partidos con señal según la previsión de la víspera: a 12 horas del inicio (principal), línea con precio medio más cercano a 0,50, compra del Más al ask + comisión 0,07·p·(1−p), horquilla ≤ 6 céntimos. Informativo a 24, 18, 6, 3 y 1 h. Control: el Más en partidos sin señal. Confirma si ROI > 0 y mejora al control en ≥ 5 puntos.
 - **B2c. Misma idea, hacia fuera de la MLB** solo si B2a y B2b aguantan.
+
+## Resultado B2 (29/12/2026)
+- **B2a: se mantiene.** Con la previsión de la víspera: +14,3 % (n 342, z 2,84; 2024 +0,6, 2025 +23,9, 2026 +18,0 %). Dos días antes: +11,5 % (n 294, z 2,12).
+- **B2b: confirma.** Kalshi 2026, compra real a 12 h con comisión: +15,9 % (n 133, z 1,93); a 24, 18, 6, 3 y 1 h entre +15 y +17 %. El Más sin señal pierde un 15,4 %. (Son en parte los mismos partidos que el ciego: prueba el PRECIO, no suma suerte nueva.)
+## Anexo B3: dos muestras que no se han tocado (escrito antes de calcular)
+- **2022 y 2023**, sin apertura: la misma regla (previsión archivada) contra el CIERRE de ESPN, con Bet365 si está. La prueba es dura, porque la regla es de apertura.
+- **Campos de techo móvil con el techo abierto**, 2011-26, misma regla y apertura (y cierre en 2022-23). Orientación de `orientacion_estadios.json`.
+Cada una se mira una vez. Refuerzan si el ROI es > 0; si las dos salen negativas, la regla baja a papel.

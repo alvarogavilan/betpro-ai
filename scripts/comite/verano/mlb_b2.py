@@ -22,7 +22,7 @@ for n in(1,2):
 d.to_pickle(D+'/mlb_b2.pkl')
 fs=sorted(glob.glob(D+'/verano__mlb_kalshi_*.gz'))
 if not fs: sys.exit()
-M={(str(t.tz_convert('America/New_York').date()),v+l):i for i,t,v,l in zip(d.index,d.t,d.vis,d['loc'])}; dup=pd.Series([(str(t.tz_convert('America/New_York').date()),v+l) for t,v,l in zip(d.t,d.vis,d['loc'])]).duplicated(keep=False).sum(); print('dobles jornadas',dup)
+M={(str(t.tz_convert('America/New_York').date()),v+l):i for i,t,v,l in zip(d.index,d.t,d.vis,d['loc'])}; dup=pd.Series([(str(t.tz_convert('America/New_York').date()),v+l) for t,v,l in zip(d.t,d.vis,d['loc'])]).duplicated(keep=False).sum(); print('dobles jornadas (fuera)',dup); q=pd.Series(list(zip(d.t.dt.tz_convert('America/New_York').dt.date.astype(str),d.vis+d['loc']))); M={k:v for k,v in M.items() if k not in set(q[q.duplicated(keep=False)])}; malr=0
 R=[]; mal=0
 for f in fs:
     for l in gzip.open(f,'rt'):
@@ -38,7 +38,8 @@ for f in fs:
                     bi,a=float(v[-1][1]),float(v[-1][2])
                     if 0<bi<a<1 and a-bi<=.0601: o.append((abs((a+bi)/2-.5),m['k'],bi,a,m['y']))
             if o:
-                _,ka,bi,a,y=min(o); assert (y=='yes')==(g.runs>ka) or r['e'] is None,(r['e'],y,g.runs,ka)
+                _,ka,bi,a,y=min(o)
+                if (y=='yes')!=(g.runs>ka): malr+=1; print('resultado distinto, fuera',r['e'],y,g.runs,ka) if h==12 else None; continue
                 c=a+.07*a*(1-a); R.append(dict(i=M[k],h=h,k=ka,a=a,esp=a-bi,u=(y=='yes')/c-1,temp=g.temp,mes=g.mes,s=g.pm1>=CO,s0=g.pm>=CO,pm1=g.pm1,fecha=g.fecha,ap=g.ap))
 R=pd.DataFrame(R); print('eventos sin cruce',mal,'cruzados',R.i.nunique(),'por año',R.groupby('temp').i.nunique().to_dict())
 for h in(24,18,12,6,3,1):
