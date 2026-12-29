@@ -23,11 +23,11 @@ G={k:[x for x in L if x[1] not in O] for k,L in G.items()}; guarda=lambda:json.d
 for k,L in G.items():
     L.sort()
     while L and time.time()-T0<2250:
-        a=dt.date.fromisoformat(L[0][0][:10]); b=[x for x in L if (dt.date.fromisoformat(x[0][:10])-a).days<13]; L=L[len(b):]
+        a=dt.date.fromisoformat(L[0][0][:10]); b=[x for x in L if (dt.date.fromisoformat(x[0][:10])-a).days<100]; L=L[len(b):]
         J=(get(f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={S[k][0]}&longitude={S[k][1]}&start_date={a}&end_date={dt.date.fromisoformat(b[-1][0][:10])+dt.timedelta(days=1)}&hourly={V}&timezone=UTC') or {}); h=J.get('hourly') or {}; EL[k]=J.get('elevation',EL.get(k)); n+=1; time.sleep(.3); ix={t:i for i,t in enumerate(h.get('time') or [])}
         for t,i in b:
             q=(dt.datetime.fromisoformat(t[:16])+dt.timedelta(minutes=15)).strftime('%Y-%m-%dT%H:00')
             if q in ix: O[i]={v:h[v][ix[q]:ix[q]+3] for v in V.split(',')}
-        if n%100==0: guarda(); print(n,len(O),dict(ERR),round(time.time()-T0),flush=True)
+        if n%25==0: guarda(); print(n,len(O),dict(ERR),round(time.time()-T0),flush=True)
         if time.time()-T0>2250: break
 guarda(); print('fin',len(O),dict(ERR))
