@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 22:28 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 22:39 UTC.
 
 ## Balance
 
@@ -19,6 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-29 | directo_lab | Benfica – Sporting CP | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Southampton – West Ham United | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Reading – Peterborough United | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2026-12-29 | directo_lab | Bristol City – Stoke City | Menos de 3,5 goles del partido (iba 0-3, min 84) | 1,47 | 0 € | ⏳  |  |
@@ -76,8 +77,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-29 | directo_lab | Cambridge United – Doncaster Rovers | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-29 | directo_lab | Bromley – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-29 | directo | Gillingham – Barnet | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,28 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
-| 2026-12-29 | directo_lab | Penafiel – Amarante FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Penafiel – Amarante FC | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-29 | directo_lab | Beitar Jerusalem – Bnei Sakhnin | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 2-0 | 0,00 € |
 | 2026-12-29 | directo_lab | Wrexham – Blackburn Rovers | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-29 | directo_lab | Ironi Tiberias – Maccabi Petach Tikva | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-29 | ncaab | Stonehill Skyhawks @ Dartmouth Big Green | Menos de 141,5 puntos (árbitros) | 1,57 | 50 € | ✅ 47-55 | +28,50 € |
