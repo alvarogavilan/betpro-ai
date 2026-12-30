@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401909758-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T00:02:39.802Z",
+ "inicio": "2026-12-30T00:02:39.000Z",
+ "partido": "Mississippi Valley State Delta Devils @ Baylor Bears",
+ "seleccion": "Menos de 147,5 puntos (árbitros)",
+ "cuota": 1.7,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.7,
+ "resolver": {
+  "evento": "401909758",
+  "linea": 147.5,
+  "otras": [
+   149.5,
+   145.5
+  ]
+ },
+ "num": 3,
+ "msg": 448
+}
