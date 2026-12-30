@@ -18131,5 +18131,53 @@
   "lon": -117.0169,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Groniger Arena|Charleston, IL|USA": {
+  "nombre": "Groniger Arena",
+  "ciudad": "Charleston, IL",
+  "pais": "USA",
+  "capacidad": 5400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.4804,
+  "lon": -88.1788,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Stadthalle|Klagenfurt|AUT": {
+  "nombre": "Stadthalle",
+  "ciudad": "Klagenfurt",
+  "pais": "AUT",
+  "capacidad": 4945,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.6185,
+  "lon": 14.3052,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Houston Field House|Troy, NY|USA": {
+  "nombre": "Houston Field House",
+  "ciudad": "Troy, NY",
+  "pais": "USA",
+  "capacidad": 4780,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.7321,
+  "lon": -73.6695,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Port Lincoln||": {
+  "nombre": "Port Lincoln",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.7322,
+  "lon": 135.8586,
+  "fuente": "wikipedia:Port Lincoln",
+  "cubierta": false
  }
 }
