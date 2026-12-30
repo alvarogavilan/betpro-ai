@@ -1,0 +1,25 @@
+fases [4424, 2966, 3373] | siempre Más n 7390 47.9% ROI -8.3% z -7.60 | siempre Menos n 7390 52.1% ROI -0.5% z -0.50
+modelo {'jug': np.float64(0.47), 'yd': np.float64(0.75), 'suerte': np.float64(0.16), 'p1': np.float64(0.15), 'to2': np.float64(-2.48), 'tocx': np.float64(1.76), 'ass': np.float64(-0.34), 'mar': np.float64(-0.8), 'tov': np.float64(-0.41)} | corr con lo que sale: ENTRENO 0.099 ELEGIR 0.053
+cortes de jugadas (ENTRENO) 10/20/80/90 % [61.0, 63.0, 76.0, 80.0]
+PRINCIPALES 4
+     muchas jugadas 20 % → Más                  n  952 51.1% ROI -2.4% z -0.77 | n  940 47.6% ROI -8.9% z -2.90 | junta -2.59
+     muchas jugadas 10 % → Más                  n  491 50.0% ROI -4.5% z -1.05 | n  549 49.9% ROI -4.6% z -1.15 | junta -1.56
+     pocas jugadas 20 % → Menos                 n  913 53.9% ROI +2.8% z +0.90 | n  430 53.8% ROI +2.6% z +0.57 | junta +1.06
+     pocas jugadas 10 % → Menos                 n  535 56.1% ROI +6.8% z +1.69 | n  239 51.5% ROI -1.8% z -0.28 | junta +1.23
+SECUNDARIAS 15
+     S1 suerte alta 10% → Menos                 n  443 53.9% ROI +2.7% z +0.62 | n  291 53.4% ROI +1.8% z +0.33 | junta +0.69
+     S1 suerte baja 10% → Más                   n  443 46.7% ROI -10.4% z -2.34 | n  282 52.2% ROI -0.4% z -0.07 | junta -1.87
+     S2 modelo alto 10% → Más                   n  443 50.7% ROI -3.2% z -0.71 | n  317 47.7% ROI -8.7% z -1.63 | junta -1.59
+     S2 modelo bajo 10% → Menos                 n  443 55.0% ROI +4.7% z +1.06 | n  178 53.7% ROI +2.5% z +0.35 | junta +1.08
+     S1 suerte alta 20% → Menos                 n  885 51.9% ROI -1.0% z -0.31 | n  601 54.4% ROI +3.8% z +0.99 | junta +0.39
+     S1 suerte baja 20% → Más                   n  885 47.2% ROI -9.7% z -3.07 | n  564 53.9% ROI +2.8% z +0.72 | junta -1.95
+     S2 modelo alto 20% → Más                   n  885 51.2% ROI -2.2% z -0.70 | n  670 48.3% ROI -7.5% z -2.08 | junta -1.88
+PASA S2 modelo bajo 20% → Menos                 n  885 58.2% ROI +10.7% z +3.43 | n  397 56.0% ROI +6.6% z +1.41 | junta +3.64
+       CIEGO 2018-22: n  319 50.3% ROI -3.9% z -0.73 | por año 2018:-5%(24) 2019:+11%(70) 2020:-13%(54) 2021:-8%(99) 2022:-5%(72)
+     S3 pocas jugadas y pocos puntos → Menos    n  591 55.6% ROI +5.9% z +1.54 | n  275 54.6% ROI +4.2% z +0.73 | junta +1.68
+     S3 muchas jugadas y muchos puntos → Más    n  640 50.6% ROI -3.4% z -0.92 | n  622 47.3% ROI -9.5% z -2.52 | junta -2.41
+     S4 muchas jugadas y pocos puntos → Más     n  312 52.3% ROI -0.2% z -0.04 | n  318 48.2% ROI -7.7% z -1.46 | junta -1.06
+     S4 pocas jugadas y muchos puntos → Menos   n  322 50.8% ROI -2.9% z -0.56 | n  155 52.3% ROI -0.2% z -0.02 | junta -0.47
+     S5 margen ≥21 → Menos                      n  823 52.5% ROI +0.2% z +0.07 | n  579 53.0% ROI +1.1% z +0.27 | junta +0.23
+     S5 margen ≥21 → Más                        n  823 47.5% ROI -9.0% z -2.76 | n  579 47.0% ROI -9.8% z -2.52 | junta -3.74
+     S6 recibe la 2.ª → a favor                 n 4424 51.1% ROI -2.3% z -1.63 | n 2966 52.9% ROI +1.0% z +0.57 | junta -0.90

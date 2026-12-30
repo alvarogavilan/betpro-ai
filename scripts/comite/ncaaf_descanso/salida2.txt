@@ -1,0 +1,18 @@
+viento conocido 0.86 abiertos 0.95 media 7.2 | ≥10 mph 2081
+variantes 16
+     V1 viento ≥10 → Menos                    n  713 52.9% ROI +1.1% z +0.30 | n  635 49.9% ROI -4.6% z -1.22 | junta -0.62
+     V2 viento ≥15 → Menos                    n  180 49.4% ROI -5.4% z -0.78 | n  126 51.7% ROI -1.3% z -0.16 | junta -0.70
+     V3 viento ≥10 y muchos puntos → Menos    n  344 48.2% ROI -7.8% z -1.53 | n  328 48.4% ROI -7.4% z -1.41 | junta -2.08
+     V4 viento ≥10 y pocos puntos → Menos     n  369 57.4% ROI +9.3% z +1.91 | n  307 51.5% ROI -1.6% z -0.29 | junta +1.21
+     T1 favorito ≥21 gana de ≥21 → contra él  n  348 53.1% ROI +1.3% z +0.26 | n  239 52.5% ROI +0.3% z +0.05 | junta +0.23
+     T2 lo mismo → a favor                    n  348 46.9% ROI -10.2% z -2.02 | n  239 47.5% ROI -9.3% z -1.51 | junta -2.52
+     T3 lo mismo → Menos                      n  348 56.2% ROI +6.9% z +1.39 | n  239 48.0% ROI -7.9% z -1.31 | junta +0.22
+     T4 lo mismo → Más                        n  348 43.8% ROI -15.6% z -3.13 | n  239 52.0% ROI -0.7% z -0.12 | junta -2.48
+     T5 gana de ≥28 → contra él               n  359 49.0% ROI -6.3% z -1.27 | n  285 51.3% ROI -2.0% z -0.37 | junta -1.19
+     T6 gana de ≥28 → a favor                 n  359 51.0% ROI -2.6% z -0.52 | n  285 48.7% ROI -6.7% z -1.21 | junta -1.19
+     H1 favorito ≥7 no gana → a favor         n  696 49.5% ROI -5.3% z -1.50 | n  449 47.5% ROI -9.1% z -2.05 | junta -2.45
+     H2 y con más yardas → a favor            n  274 52.9% ROI +0.9% z +0.16 | n  171 48.5% ROI -7.2% z -1.00 | junta -0.50
+     M1 suerte extrema 10% → contra           n  443 46.1% ROI -11.8% z -2.63 | n  281 44.7% ROI -14.3% z -2.55 | junta -3.64
+     M2 modelo hándicap 10%                   n  443 50.9% ROI -2.7% z -0.61 | n  328 48.0% ROI -8.3% z -1.58 | junta -1.49
+     M1 suerte extrema 20% → contra           n  885 47.8% ROI -8.4% z -2.66 | n  562 48.4% ROI -7.5% z -1.88 | junta -3.26
+     M2 modelo hándicap 20%                   n  885 52.6% ROI +0.4% z +0.13 | n  635 52.1% ROI -0.5% z -0.15 | junta +0.01
