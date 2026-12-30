@@ -1,0 +1,17 @@
+#### nba SBR 19822 ENTRENO ≤ 2014 ELEGIR ≤ 2018 · ESPN 6990 con salida 4341
+t A coef {'t1': np.float64(0.957), 't2': np.float64(0.702), 't3': np.float64(-0.074), 't4': np.float64(0.035), 't5': np.float64(-0.047), 't6': np.float64(-0.056), 't7': np.float64(0.19), 't8': np.float64(-0.093), '1': np.float64(0.046)} corr con el movimiento {1: np.float64(0.393), 2: np.float64(0.348), 3: np.float64(0.46), 4: np.float64(0.589)}
+nba tA 0.05 t+   494   -0.6% z-0.15 |   231   -0.4% z-0.06     CIERRE  -9.9(-2.3)  -7.8(-1.3)
+nba tA 0.05 t-   494  +10.0% z+2.38 |   223   +0.6% z+0.10 | CIEGO   340   +5.3% z+1.03 FUERA   422  +18.3% z+4.04 media peor   340   +3.4% z+0.66    CIERRE  -0.6(-0.1)  -5.8(-0.9) -12.1(-2.4)  -2.3(-0.5)
+nba tA 0.10 t+   988   -2.5% z-0.81 |   503   +0.2% z+0.06     CIERRE  -9.8(-3.3)  -8.7(-2.1)
+nba tA 0.10 t-   988   +3.3% z+1.09 |   502   +4.8% z+1.15 | CIEGO   590   +2.7% z+0.70 FUERA   657  +11.8% z+3.21 media peor   590   +0.9% z+0.22    CIERRE  -5.1(-1.7)  -2.2(-0.5) -11.1(-2.9)  -6.1(-1.6)
+t B coef {'t1': np.float64(1.129), 't2': np.float64(0.703), 't3': np.float64(0.264), 't4': np.float64(0.053), 't5': np.float64(0.002), 't6': np.float64(-0.18), 't7': np.float64(0.246), 't8': np.float64(0.274), '1': np.float64(0.274)} corr con el movimiento {1: np.float64(0.354), 2: np.float64(0.333), 3: np.float64(0.427), 4: np.float64(0.567)}
+nba tB 0.05 t+   494   +8.1% z+1.90 |   251   +3.9% z+0.66 | CIEGO   301  +12.0% z+2.21 FUERA   559   +9.3% z+2.32 media peor   301  +10.4% z+1.93    CIERRE  -2.7(-0.6)  -3.0(-0.5)  -2.2(-0.4)  -4.8(-1.2)
+nba tB 0.05 t-   494   +7.9% z+1.87 |   232   +0.5% z+0.08 | CIEGO   333   -0.5% z-0.10 FUERA   390  +20.2% z+4.30 media peor   333   -2.5% z-0.48    CIERRE  -1.6(-0.4)  -4.5(-0.7) -14.0(-2.7)  -1.1(-0.2)
+nba tB 0.10 t+   988   +1.6% z+0.53 |   473   +1.6% z+0.36     CIERRE  -5.5(-1.8)  -3.5(-0.8)
+nba tB 0.10 t-   988   +5.4% z+1.80 |   507   +5.7% z+1.35 | CIEGO   616   +2.4% z+0.64 FUERA   629  +12.3% z+3.26 media peor   616   +0.6% z+0.17    CIERRE  -1.1(-0.4)  -0.3(-0.1)  -8.0(-2.1)  -5.8(-1.5)
+s A coef {'s1': np.float64(0.076), 's2': np.float64(0.113), 's3': np.float64(0.07), 's4': np.float64(0.172), 's5': np.float64(-0.304), '1': np.float64(-0.057)} corr con el movimiento {1: np.float64(0.274), 2: np.float64(0.249), 3: np.float64(0.283)}
+nba sA 0.05 h    494   -0.8% z-0.19 |   347   +0.5% z+0.10     CIERRE  -3.7(-0.9)  -7.5(-1.5)
+nba sA 0.10 h    988   +1.4% z+0.47 |   639   +1.4% z+0.37     CIERRE  -2.1(-0.7)  -3.7(-1.0)
+s B coef {'s1': np.float64(0.455), 's2': np.float64(0.205), 's3': np.float64(-0.208), 's4': np.float64(0.198), 's5': np.float64(-0.533), '1': np.float64(-0.232)} corr con el movimiento {1: np.float64(0.2), 2: np.float64(0.237), 3: np.float64(0.287)}
+nba sB 0.05 h    494   +1.3% z+0.32 |   302   +1.6% z+0.29     CIERRE  -2.5(-0.6)  -4.8(-0.9)
+nba sB 0.10 h    988   +4.9% z+1.64 |   529   -0.6% z-0.16     CIERRE  +1.4(+0.5)  -5.7(-1.4)

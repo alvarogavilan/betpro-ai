@@ -2,12 +2,12 @@ name: apertura-mlb
 on: { workflow_dispatch: }
 permissions: { contents: write }
 jobs:
-  kalshi:
-    strategy: { fail-fast: false, matrix: { n: [k0, k1, k2, k3] } }
+  ncaab:
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7] } }
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: scripts/comite/apertura_mlb }
+        with: { sparse-checkout: "scripts/comite/apertura_todo\nscripts/comite/nba_fondo" }
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: python3 scripts/comite/apertura_mlb/descarga.py ${{ matrix.n }} && gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber apertura__mlb_kalshi_*.gz
+        run: python3 scripts/comite/apertura_todo/descarga.py ${{ matrix.n }} 8 && gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber apertura__ncaab_*.gz
