@@ -1,0 +1,24 @@
+
+===== pasada 00 UTC de 1 día(s) antes · con dato 0.958 · corr con la oficial 0.903 · error medio 3.7 °F
+  ≥  10 a la apertura n 1344 ac 52.3% ROI  +0.4% z +0.15 
+  ≥  12 a la apertura n  793 ac 55.4% ROI  +6.1% z +1.83 
+  ≥14.1 a la apertura n  458 ac 54.4% ROI  +4.0% z +0.92 <<< PRINCIPAL
+  ≥  16 a la apertura n  264 ac 54.3% ROI  +3.8% z +0.66 
+  ≥  18 a la apertura n  140 ac 57.0% ROI  +8.6% z +1.10 
+  cuota −3 % n  458 ac 54.4% ROI  +1.0% z +0.23 | media carrera peor n  458 ac 50.3% ROI  -3.3% z -0.76 | al cierre n  458 ac 51.9% ROI  -0.4% z -0.09 | 2 carreras menos a 1,43 n  458 ac 74.7% ROI  +6.5% z +2.29 | todos los partidos n 18388 ac 49.5% ROI  -4.8% z -6.93
+  carreras − apertura 1.04 | la línea se mueve 0.26
+   {2011: 'n   24 ac 62.5% ROI +20.6% z +1.08', 2012: 'n  108 ac 55.1% ROI  +5.3% z +0.58', 2013: 'n   55 ac 51.9% ROI  -0.5% z -0.04', 2014: 'n   26 ac 50.0% ROI  -3.6% z -0.19', 2015: 'n   54 ac 59.6% ROI +13.9% z +1.10', 2016: 'n   54 ac 51.9% ROI  -0.9% z -0.07', 2017: 'n   63 ac 66.1% ROI +26.0% z +2.29', 2018: 'n   50 ac 40.9% ROI -18.9% z -1.50', 2019: 'n   24 ac 41.7% ROI -20.3% z -1.05'}
+   2011-15 n  267 ac 55.5% ROI  +6.3% z +1.10 | 2016-19 n  191 ac 52.7% ROI  +0.8% z +0.12
+  comparación, temperatura MEDIDA ≥14,1 n  663 ac 58.7% ROI +11.7% z +3.29
+
+===== pasada 00 UTC de 0 día(s) antes · con dato 0.958 · corr con la oficial 0.917 · error medio 3.4 °F
+  ≥  10 a la apertura n 1336 ac 53.5% ROI  +2.4% z +0.93 
+  ≥  12 a la apertura n  819 ac 55.6% ROI  +6.3% z +1.94 
+  ≥14.1 a la apertura n  458 ac 56.3% ROI  +7.5% z +1.71 
+  ≥  16 a la apertura n  269 ac 55.2% ROI  +5.5% z +0.96 
+  ≥  18 a la apertura n  134 ac 58.9% ROI +11.9% z +1.49 
+  cuota −3 % n  458 ac 56.3% ROI  +4.4% z +1.03 | media carrera peor n  458 ac 52.1% ROI  -0.3% z -0.08 | al cierre n  458 ac 53.9% ROI  +3.0% z +0.69 | 2 carreras menos a 1,43 n  458 ac 75.5% ROI  +7.7% z +2.72 | todos los partidos n 18388 ac 49.5% ROI  -4.8% z -6.93
+  carreras − apertura 1.14 | la línea se mueve 0.28
+   {2011: 'n   18 ac 38.9% ROI -24.9% z -1.12', 2012: 'n  110 ac 59.6% ROI +13.8% z +1.55', 2013: 'n   56 ac 56.4% ROI  +7.4% z +0.59', 2014: 'n   33 ac 58.1% ROI +11.0% z +0.68', 2015: 'n   59 ac 57.1% ROI  +9.3% z +0.77', 2016: 'n   48 ac 60.4% ROI +15.0% z +1.12', 2017: 'n   57 ac 64.3% ROI +22.9% z +1.90', 2018: 'n   56 ac 44.0% ROI -14.3% z -1.20', 2019: 'n   21 ac 47.6% ROI  -9.1% z -0.44'}
+   2011-15 n  276 ac 56.9% ROI  +8.7% z +1.54 | 2016-19 n  182 ac 55.4% ROI  +5.7% z +0.82
+  comparación, temperatura MEDIDA ≥14,1 n  663 ac 58.7% ROI +11.7% z +3.29

@@ -16,6 +16,7 @@ import { avisarDobles } from './dobles-viento.mjs';
 
 // 26/12/2026 (scripts/comite/auditor, repetido aparte): con la previsión que de verdad había antes del partido (2023-26, cierre a 1,87),
 // avisar la PRIMERA vez que llega a 10 mph no ganaba (−1,8 %, n 220). Si las previsiones de −2 y −1 días dan las dos 10+, +14,3 % (n 117, z 1,7);
+// 30/12 (viento_reforecast): con previsiones reales de 2006-19, +2,1 % al cierre (n 747); +5 puntos a 1,48, acierto 69 %.
 // si solo lo da una, −27 % (n 41) o −15 % (n 62). Se acaba con 10+ mph de verdad en el 74 % de los confirmados y en la mitad de los otros.
 // Por eso se avisa a unas 24 h, con las DOS. Elegida después de ver los datos: hay que seguirla.
 export const REGLA = { vientoMin: 10, cuotaMin: 1.87, horas: 28 };

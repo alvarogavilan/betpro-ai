@@ -1412,3 +1412,6 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 
 ## Viento de primavera de la MLB con previsión real y campos nuevos (30/12/2026, scripts/comite/primavera_campos/)
 1.206 partidos 2021-25 con línea, orientación de OpenStreetMap y GFS de la víspera. Viento en contra ≥6 mph → Menos: +8,1 % (n 159, z 1,08); 2024-25 −6,0 %; cuatro campos nunca mirados −35,6 % (n 15). Con la previsión de la mañana +9,9 % (z 1,35). **No se confirma**; el +33,8 % anterior venía de usar el tiempo casi real. Sigue en papel.
+
+## Previsiones reales de 2006-19 para las reglas de tiempo (30/12/2026, scripts/comite/viento_reforecast/)
+Archivo GEFSv12 de NOAA. Viento NFL activo +2,1 % al cierre (n 747, z 0,62; 2013-19 +8,0 %), línea segura +2,3 a +4,8 %. Menos a la apertura con previsión a 6 días: +0,8 % (n 526) → descartada. Universitario −2 %. Calor MLB +4,0 % (n 458, z 0,92), sigue en 50 €.
