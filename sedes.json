@@ -16303,5 +16303,143 @@
   "lon": -83.6281,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Al-Saqer FC|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|FC Masar|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Maleyet Kafr El Zayiat|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Team FC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Tersana SC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Kahraba Ismailia|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.6043,
+  "lon": 32.2722,
+  "fuente": "ciudad-equipo:Ismailia",
+  "cubierta": false
+ },
+ "equipo|Pharco FC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Baladeyet Al-Mahalla|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|El Dakhleya SC|EGY": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "EGY",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Dhamk|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Al-Nahyan Stadium|World|ARE": {
+  "nombre": "Al-Nahyan Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 12000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.4694,
+  "lon": 54.3753,
+  "fuente": "wikipedia:Al Nahyan Stadium",
+  "cubierta": false
+ },
+ "equipo|Al Baqa'a|JOR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JOR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Herb Brooks National Hockey Center|St. Cloud, MN|USA": {
+  "nombre": "Herb Brooks National Hockey Center",
+  "ciudad": "St. Cloud, MN",
+  "pais": "USA",
+  "capacidad": 5159,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.5468,
+  "lon": -94.1522,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ralph Engelstad Arena|Grand Forks, ND|USA": {
+  "nombre": "Ralph Engelstad Arena",
+  "ciudad": "Grand Forks, ND",
+  "pais": "USA",
+  "capacidad": 11640,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.9279,
+  "lon": -97.0717,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
