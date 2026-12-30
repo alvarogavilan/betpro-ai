@@ -1,25 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 03:11 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 04:05 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 39 | 17 | 22 | 3300 € | −755,00 € | -22,9 % |
+| **Total** | 40 | 17 | 23 | 3350 € | −805,00 € | -24,0 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 11 | 5 | 6 | 550 € | −157,50 € | -28,6 % |
+| ncaab | 12 | 5 | 7 | 600 € | −207,50 € | -34,6 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 39 | 17 | 22 | 3300 € | −755,00 € | -22,9 % |
+| 2026-12 | 40 | 17 | 23 | 3350 € | −805,00 € | -24,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-30 | ncaab | Southern Illinois Salukis @ Arizona State Sun Devils | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Southern Illinois Salukis @ Arizona State Sun Devils | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ❌ 92-71 | −50,00 € |
 | 2026-12-30 | ncaab | New Hampshire Wildcats @ Iowa State Cyclones | Menos de 138,5 puntos (árbitros) | 1,57 | 50 € | ✅ 97-41 | no suma (precio sin confirmar) |
 | 2026-12-30 | ncaab | Alcorn State Braves @ Vanderbilt Commodores | Menos de 170,5 puntos (árbitros) | 1,57 | 50 € | ❌ 106-71 | −50,00 € |
 | 2026-12-30 | ncaab | LSU New Orleans Privateers @ Kansas Jayhawks | Menos de 159,5 puntos (árbitros) | 1,57 | 50 € | ✅ 93-58 | +28,50 € |
