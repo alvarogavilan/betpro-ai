@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 08:03 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 09:45 UTC.
 
 ## Balance
 
@@ -19,6 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | directo | Brisbane Roar FC – Perth Glory FC | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,17 | 0 € | ✅ 1-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo_lab | Brisbane Roar FC W – Perth Glory W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | ncaab | Southern Illinois Salukis @ Arizona State Sun Devils | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ❌ 92-71 | −50,00 € |
 | 2026-12-30 | ncaab | New Hampshire Wildcats @ Iowa State Cyclones | Menos de 138,5 puntos (árbitros) | 1,57 | 50 € | ✅ 97-41 | no suma (precio sin confirmar) |
