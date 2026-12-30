@@ -22,3 +22,5 @@ k=7.2
 for y,g in U.groupby('f'): ok=g[g.c.notna()]; print({1:'2023-24',2:'2025',3:'2026 CIEGO'}[y],'base Menos',f(ok.uM),'| REGLA B',f(ok.uM[ok.c>=k]),'| resto',f(ok.uM[ok.c<k]))
 g=U[U.f==3]; print('2026 con el viento de 1 día antes:',f(g.uM[g.c1>=k]),'| vecinos 5 / 9:',f(g.uM[g.c>=5]),'/',f(g.uM[g.c>=9])); print('unidades: el corte de estudio.py venía de',round(U[U.f==1].c.quantile(.9),2))
 print('\n≤ 10 °C → Menos, 2026 en la sede buena:',f(g.uM[g['T']<=10]),'| con la de 1 día antes',f(g.uM[g.T1<=10]),'| ≤ 12',f(g.uM[g['T']<=12]),'| todos',f(g.uM[g['T'].notna()]))
+
+C=json.load(open(D+'/previo.json')); g=U[U.f==3]; print('\nfríos con cada fuente: hora del partido',set(g.id[g['T']<=10]).__len__(),'día antes',(g.T1<=10).sum(),'las dos',((g['T']<=10)&(g.T1<=10)).sum(),f(g.uM[(g['T']<=10)&(g.T1<=10)]))

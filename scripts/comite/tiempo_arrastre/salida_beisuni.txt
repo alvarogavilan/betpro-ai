@@ -1,0 +1,10 @@
+2026 con tiempo de la sede buena 1173 de 1383
+2023-24 base Menos n 1275  56.8%  +5.3% z +2.06 | REGLA B n  125  70.4% +30.4% z +3.99 | resto n 1150  55.3%  +2.6% z +0.94
+2025 base Menos n 1122  55.3%  +2.8% z +1.02 | REGLA B n  126  62.7% +16.3% z +2.03 | resto n  996  54.3%  +1.1% z +0.38
+2026 CIEGO base Menos n  677  51.4%  -3.1% z -0.88 | REGLA B n   70  53.6%  +0.2% z +0.01 | resto n  607  51.1%  -3.5% z -0.93
+2026 con el viento de 1 día antes: n   79  61.0% +13.5% z +1.33 | vecinos 5 / 9: n  126  52.5%  -1.7% z -0.20 / n   44  65.9% +23.1% z +1.71
+unidades: el corte de estudio.py venía de 7.16
+
+≤ 10 °C → Menos, 2026 en la sede buena: n   33  68.8% +27.6% z +1.83 | con la de 1 día antes n   43  68.3% +26.6% z +2.02 | ≤ 12 n   62  63.3% +17.6% z +1.55 | todos n 1173  52.6%  -1.1% z -0.40
+
+fríos con cada fuente: hora del partido 33 día antes 43 las dos 29 n   29  71.4% +32.4% z +2.06
