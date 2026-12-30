@@ -13,3 +13,8 @@ Aprueba: a 12 h, n ≥ 100, ROI > 0 y z ≥ 1,65, con las dos temporadas > 0 y u
 ## Primera mirada (30/12/2026): no llega. Segunda y última mirada con todos los partidos
 A 12 h, hueco con el modelo B: +4,4 % (n 547, z 1,10), 2025-26 +5,2 %, 2026-27 +1,9 %; a 18 h +5,0 % y a 9 h +2,7 %; desde 6 h antes, nada. El resto pierde un 5-6 %. No llega a z 1,65.
 Solo se cruzaron 1.706 partidos (señales de salida + 1 de cada 4). Se bajan **todos** los que tienen salida, con cruce de siglas más flexible (comprobado con la liquidación). Nada cambia en el modelo, los cortes ni la hora. Como es una segunda mirada, **listón más alto: a 12 h z ≥ 1,96**, las dos temporadas > 0 y 18 o 9 h > 0. Además se da aparte el resultado de los partidos nuevos (los que no estaban en la primera), que tiene que ser > 0. No habrá tercera mirada con estas temporadas.
+
+## Segunda y última mirada (30/12/2026): NO APROBADA
+5.247 partidos con precio real. Principal (12 h, hueco, modelo B, 10 %): n 838, **+1,4 %, z 0,44**; 2025-26 −1,5 %, 2026-27 +9,3 %; 18 h −0,4 %, 9 h −1,0 %. Pedía z ≥ 1,96, las dos temporadas > 0 y una hora vecina > 0: falla las tres. Partidos nuevos: −3,6 % (n 291), también falla.
+Matiz: los nuevos no son una muestra al azar, porque la primera mirada ya se llevó casi todas las señales de salida; por eso pesan más ahí los huecos aparecidos después. No cambia el veredicto: el principal falla solo.
+Lo de +4,4 % de la primera mirada era en buena parte suerte. La ventaja existe contra la línea de salida, pero a 12 h ya se ha corregido la mitad y la comisión se come el resto. El buen dato de 2026-27 (n 225, z 1,51) no se persigue: no hay tercera mirada con estas temporadas.
