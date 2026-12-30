@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:32 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:43 UTC.
 
 ## Balance
 
@@ -40,8 +40,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | directo_lab | Crystal Palace – AFC Bournemouth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo | Newcastle United – Nottingham Forest | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 0 € | ❌ 2-0 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo | Fulham – Arsenal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,28 | 0 € | ✅ 1-2 al descanso | no suma (precio sin confirmar) |
-| 2026-12-30 | directo_lab | Wydad Casablanca – FAR Rabat | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Benfica B – Sporting CP B | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Wydad Casablanca – FAR Rabat | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ✅ 1-0 | 0,00 € |
+| 2026-12-30 | directo_lab | Benfica B – Sporting CP B | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ✅ 0-2 | 0,00 € |
 | 2026-12-30 | directo_lab | Hapoel Haifa – Maccabi Netanya | Menos de 1,5 goles del partido (iba 0-1, min 84) | 1,46 | 0 € | ✅ 0-1 | 0,00 € |
 | 2026-12-30 | ncaab | New Haven Chargers @ Nebraska Cornhuskers | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ❌ 93-53 | −50,00 € |
 | 2026-12-30 | ncaab | Stanford Cardinal @ Notre Dame Fighting Irish | Menos de 144,5 puntos (árbitros) | 1,57 | 50 € | ✅ 60-49 | +28,50 € |
