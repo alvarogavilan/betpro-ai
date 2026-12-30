@@ -16216,7 +16216,7 @@
   "ciudad": null,
   "pais": "THA",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -16229,6 +16229,78 @@
   "v": 4,
   "lat": 41.6938,
   "lon": -86.231,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "The Frank L. Messa Rink at Achilles Center|Schenectady, NY|USA": {
+  "nombre": "The Frank L. Messa Rink at Achilles Center",
+  "ciudad": "Schenectady, NY",
+  "pais": "USA",
+  "capacidad": 2225,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.818,
+  "lon": -73.9247,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "George V. Meehan Auditorium|Providence, RI|USA": {
+  "nombre": "George V. Meehan Auditorium",
+  "ciudad": "Providence, RI",
+  "pais": "USA",
+  "capacidad": 3100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.8314,
+  "lon": -71.3989,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Alfond Arena|Orono, ME|USA": {
+  "nombre": "Alfond Arena",
+  "ciudad": "Orono, ME",
+  "pais": "USA",
+  "capacidad": 5641,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.9046,
+  "lon": -68.6736,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ingalls Rink|New Haven, CT|USA": {
+  "nombre": "Ingalls Rink",
+  "ciudad": "New Haven, CT",
+  "pais": "USA",
+  "capacidad": 3500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.3168,
+  "lon": -72.925,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hobey Baker Memorial Rink|Princeton, NJ|USA": {
+  "nombre": "Hobey Baker Memorial Rink",
+  "ciudad": "Princeton, NJ",
+  "pais": "USA",
+  "capacidad": 2092,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.3429,
+  "lon": -74.6578,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Slater Family Ice Arena|Bowling Green, OH|USA": {
+  "nombre": "Slater Family Ice Arena",
+  "ciudad": "Bowling Green, OH",
+  "pais": "USA",
+  "capacidad": 5000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.3792,
+  "lon": -83.6281,
   "fuente": "smarkets",
   "cubierta": true
  }
