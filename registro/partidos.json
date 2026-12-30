@@ -4841,5 +4841,33 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873156":{
+"id":"NFL:401873156",
+"liga":"NFL",
+"ko":1798766100.0,
+"home":"CIN",
+"away":"BAL",
+"hn":[
+"Cincinnati",
+"Cincinnati Bengals",
+"Bengals",
+"Bengals"
+],
+"an":[
+"Baltimore",
+"Baltimore Ravens",
+"Ravens",
+"Ravens"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Cincinnati",
+"estado":"OH",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
