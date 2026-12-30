@@ -4558,9 +4558,9 @@
 "neutral":true,
 "ciudad":"Jacksonville",
 "estado":"FL",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":61.0,
+"as_":17.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
