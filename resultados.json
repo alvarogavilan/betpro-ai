@@ -3327,5 +3327,185 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-29T23:54:38.060Z"
+ },
+ "E0|2026-12-30|Crystal Palace|Bournemouth": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "72'",
+    "v"
+   ],
+   [
+    "90'+2'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "90'+2'"
+  },
+  "espn": "401879193",
+  "nombres_espn": [
+   "Crystal Palace",
+   "AFC Bournemouth"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
+ },
+ "E0|2026-12-30|Man United|Sunderland": {
+  "estado": "final",
+  "marcador": [
+   2,
+   0
+  ],
+  "goles": [
+   [
+    "2'",
+    "l"
+   ],
+   [
+    "67'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "67'",
+   "A": null
+  },
+  "espn": "401879188",
+  "nombres_espn": [
+   "Manchester United",
+   "Sunderland"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
+ },
+ "E0|2026-12-30|Newcastle|Nott'm Forest": {
+  "estado": "final",
+  "marcador": [
+   2,
+   2
+  ],
+  "goles": [
+   [
+    "10'",
+    "l"
+   ],
+   [
+    "20'",
+    "l"
+   ],
+   [
+    "49'",
+    "v"
+   ],
+   [
+    "62'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "20'",
+   "A": null
+  },
+  "espn": "401879187",
+  "nombres_espn": [
+   "Newcastle United",
+   "Nottingham Forest"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
+ },
+ "SC0|2026-12-30|Dundee United|Celtic": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "19'",
+    "v"
+   ],
+   [
+    "42'",
+    "l"
+   ],
+   [
+    "61'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878295",
+  "nombres_espn": [
+   "Dundee United",
+   "Celtic"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
+ },
+ "SC0|2026-12-30|Hibernian|St Mirren": {
+  "estado": "final",
+  "marcador": [
+   1,
+   0
+  ],
+  "goles": [
+   [
+    "10'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401878294",
+  "nombres_espn": [
+   "Hibernian",
+   "St Mirren"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
+ },
+ "SC0|2026-12-30|Rangers|Dundee": {
+  "estado": "final",
+  "marcador": [
+   3,
+   0
+  ],
+  "goles": [
+   [
+    "15'",
+    "l"
+   ],
+   [
+    "28'",
+    "l"
+   ],
+   [
+    "71'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "28'",
+   "A": null
+  },
+  "espn": "401878292",
+  "nombres_espn": [
+   "Rangers",
+   "Dundee"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T22:15:18.474Z"
  }
 }
