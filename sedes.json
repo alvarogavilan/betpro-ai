@@ -17111,5 +17111,77 @@
   "lon": -3.1836,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Stade Paul Lignon|France|FRA": {
+  "nombre": "Stade Paul Lignon",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.3515,
+  "lon": 2.5637,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade Gaston Gérard|France|FRA": {
+  "nombre": "Stade Gaston Gérard",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 15995,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.3244,
+  "lon": 5.0683,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade Marcel-Tribut|France|FRA": {
+  "nombre": "Stade Marcel-Tribut",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 4933,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.0356,
+  "lon": 2.3903,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade Gabriel Montpied|France|FRA": {
+  "nombre": "Stade Gabriel Montpied",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 10363,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.8158,
+  "lon": 3.1216,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade de la Mosson|France|FRA": {
+  "nombre": "Stade de la Mosson",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 32900,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.6222,
+  "lon": 3.8119,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade Des Alpes|France|FRA": {
+  "nombre": "Stade Des Alpes",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 20068,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.1874,
+  "lon": 5.7401,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
