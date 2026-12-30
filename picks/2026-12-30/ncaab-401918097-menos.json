@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401918097-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T19:01:40.062Z",
+ "inicio": "2026-12-30T19:01:40.000Z",
+ "partido": "Stanford Cardinal @ Notre Dame Fighting Irish",
+ "seleccion": "Menos de 144,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.61,
+ "resolver": {
+  "evento": "401918097",
+  "linea": 144.5,
+  "otras": [
+   142.5,
+   140.5
+  ]
+ },
+ "num": 11,
+ "msg": 467
+}
