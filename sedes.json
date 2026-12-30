@@ -18179,5 +18179,17 @@
   "lon": 135.8586,
   "fuente": "wikipedia:Port Lincoln",
   "cubierta": false
+ },
+ "Baxter Arena|Omaha, NE|USA": {
+  "nombre": "Baxter Arena",
+  "ciudad": "Omaha, NE",
+  "pais": "USA",
+  "capacidad": 7500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.2361,
+  "lon": -96.013,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
