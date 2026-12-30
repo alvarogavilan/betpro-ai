@@ -16615,7 +16615,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -16780,7 +16780,7 @@
   "ciudad": "World",
   "pais": null,
   "capacidad": 3500,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -16976,5 +16976,44 @@
   "lon": 2.2529,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Taylor's Avenue|Northern Ireland|IRL": {
+  "nombre": "Taylor's Avenue",
+  "ciudad": "Northern Ireland",
+  "pais": "IRL",
+  "capacidad": 6000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Stade Francis-Le Blé|France|FRA": {
+  "nombre": "Stade Francis-Le Blé",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 10189,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.4029,
+  "lon": -4.4617,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "equipo|Al-Qadisiyah|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|USA|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
  }
 }

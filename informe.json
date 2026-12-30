@@ -1,5 +1,5 @@
 {
- "t": "2026-12-30T07:51:50Z",
+ "t": "2026-12-30T08:44:12Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -81,28 +81,28 @@
    "basketball_match": 117,
    "american_football_match": 3,
    "ice_hockey_match": 62,
-   "football_match": 51,
+   "football_match": 54,
    "tennis_match": 9,
-   "horse_racing_race": 116,
-   "greyhound_racing_race": 127
+   "horse_racing_race": 123,
+   "greyhound_racing_race": 158
   },
   "2026-12-31": {
    "american_football_match": 4,
    "football_match": 11,
-   "ice_hockey_match": 16,
+   "ice_hockey_match": 18,
    "basketball_match": 34
   },
   "2027-01-01": {
    "american_football_match": 4,
    "tennis_match": 8,
    "football_match": 38,
-   "ice_hockey_match": 7,
+   "ice_hockey_match": 8,
    "rugby_union_match": 1
   },
   "2027-01-02": {
    "american_football_match": 1,
    "tennis_match": 8,
-   "football_match": 68,
+   "football_match": 70,
    "ice_hockey_match": 8,
    "rugby_union_match": 9
   }
@@ -116,10 +116,10 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 216,
+  "2026-12-30": 246,
   "2026-12-31": 8,
   "2027-01-01": 47,
-  "2027-01-02": 82
+  "2027-01-02": 83
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -130,12 +130,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 416,
-  "2026-12-31": 60,
-  "2027-01-01": 57,
-  "2027-01-02": 93
+  "2026-12-30": 433,
+  "2026-12-31": 62,
+  "2027-01-01": 58,
+  "2027-01-02": 95
  },
- "eventos_con_resultado": 4061,
+ "eventos_con_resultado": 4075,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2385,8 +2385,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 91,
-   "pendientes": 10,
+   "senales": 92,
+   "pendientes": 11,
    "sin_apuesta": {
     "sin precio": 3,
     "sin mercado": 2
@@ -5502,52 +5502,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 154,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 116,
-    "roi": -34.3,
-    "z": -3.05,
-    "acierto": 22.4,
-    "ganancia_u": -39.76,
-    "clv": -13.66,
-    "n_clv": 106
+    "n": 117,
+    "roi": -32.5,
+    "z": -2.87,
+    "acierto": 23.1,
+    "ganancia_u": -37.97,
+    "clv": -13.55,
+    "n_clv": 107
    },
    "cierre": {
-    "n": 173,
-    "roi": -4.4,
-    "z": -0.43,
-    "acierto": 37.6,
-    "ganancia_u": -7.58
+    "n": 174,
+    "roi": -3.3,
+    "z": -0.33,
+    "acierto": 37.9,
+    "ganancia_u": -5.74
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521409",
-     "nombre": "20:40",
-     "inicio": "2026-12-27T20:40:00Z",
-     "sel": "Grace And Grit",
-     "mercado": "win None",
-     "cuota": 2.98,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 4.2,
-      "viento_mph": 2.6,
-      "racha_kmh": 10.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.5,
-      "humedad": 77,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 32.7,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521398",
      "nombre": "21:10",
@@ -5700,6 +5678,28 @@
       "lluvia_previa_24h": 6.8,
       "lluvia_previa_72h": 20.5,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524943",
+     "nombre": "05:10",
+     "inicio": "2026-12-30T05:10:00Z",
+     "sel": "Queen Of Sheba",
+     "mercado": "win None",
+     "cuota": 2.82,
+     "res": "g",
+     "g": 1.784,
+     "tiempo": {
+      "viento_kmh": 13.5,
+      "viento_mph": 8.4,
+      "racha_kmh": 40.7,
+      "lluvia_mm": 1.3,
+      "nieve_cm": 0.0,
+      "temp_c": 22.2,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.7,
+      "lluvia_previa_72h": 20.7,
+      "lluvia_pendiente_mm": 0.2
      }
     },
     {
@@ -5868,52 +5868,30 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 154,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 116,
-    "roi": -36.5,
+    "n": 117,
+    "roi": -36.2,
     "z": -2.71,
-    "acierto": 17.2,
+    "acierto": 17.1,
     "ganancia_u": -42.35,
     "clv": -8.09,
     "n_clv": 110
    },
    "cierre": {
-    "n": 173,
-    "roi": -20.4,
-    "z": -1.53,
-    "acierto": 18.5,
-    "ganancia_u": -35.36
+    "n": 174,
+    "roi": -20.9,
+    "z": -1.58,
+    "acierto": 18.4,
+    "ganancia_u": -36.36
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521374",
-     "nombre": "20:09",
-     "inicio": "2026-12-27T20:09:00Z",
-     "sel": "Repentless",
-     "mercado": "win None",
-     "cuota": 4.399,
-     "res": "g",
-     "g": 3.331,
-     "tiempo": {
-      "viento_kmh": 4.2,
-      "viento_mph": 2.6,
-      "racha_kmh": 10.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.5,
-      "humedad": 77,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 32.7,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521409",
      "nombre": "20:40",
@@ -6088,6 +6066,28 @@
       "lluvia_previa_24h": 6.8,
       "lluvia_previa_72h": 20.5,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524943",
+     "nombre": "05:10",
+     "inicio": "2026-12-30T05:10:00Z",
+     "sel": "Belle Noire",
+     "mercado": "win None",
+     "cuota": 4.399,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 13.5,
+      "viento_mph": 8.4,
+      "racha_kmh": 40.7,
+      "lluvia_mm": 1.3,
+      "nieve_cm": 0.0,
+      "temp_c": 22.2,
+      "humedad": 83,
+      "lluvia_previa_24h": 0.7,
+      "lluvia_previa_72h": 20.7,
+      "lluvia_pendiente_mm": 0.2
      }
     },
     {
@@ -6979,11 +6979,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 309,
+   "senales": 311,
    "pendientes": 9,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 70,
+    "sin mercado": 72,
     "sin precio": 5
    },
    "anticipada": {
@@ -6996,11 +6996,11 @@
     "n_clv": 214
    },
    "cierre": {
-    "n": 314,
-    "roi": -21.4,
-    "z": -2.83,
-    "acierto": 29.3,
-    "ganancia_u": -67.04
+    "n": 317,
+    "roi": -20.7,
+    "z": -2.77,
+    "acierto": 29.7,
+    "ganancia_u": -65.75
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7712,96 +7712,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 694,
-   "pendientes": 18,
+   "pendientes": 15,
    "sin_apuesta": {
     "sin mercado": 314,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 361,
-    "roi": -20.5,
-    "z": -4.21,
-    "acierto": 31.3,
-    "ganancia_u": -74.08,
-    "clv": -6.79,
-    "n_clv": 332
+    "n": 364,
+    "roi": -20.1,
+    "z": -4.12,
+    "acierto": 31.6,
+    "ganancia_u": -73.03,
+    "clv": -6.75,
+    "n_clv": 335
    },
    "cierre": {
-    "n": 602,
-    "roi": -15.5,
-    "z": -3.4,
-    "acierto": 34.9,
-    "ganancia_u": -93.33
+    "n": 605,
+    "roi": -15.2,
+    "z": -3.34,
+    "acierto": 35.0,
+    "ganancia_u": -92.01
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45523996",
-     "nombre": "19:42",
-     "inicio": "2026-12-29T19:42:00Z",
-     "sel": "Footfield Angel",
-     "mercado": "win None",
-     "cuota": 2.1,
-     "res": "g",
-     "g": 1.078,
-     "tiempo": {
-      "viento_kmh": 25.7,
-      "viento_mph": 15.9,
-      "racha_kmh": 49.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.6,
-      "humedad": 85,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 0.3,
-      "lluvia_pendiente_mm": 0.1
-     }
-    },
-    {
-     "ev": "45523725",
-     "nombre": "19:44",
-     "inicio": "2026-12-29T19:44:00Z",
-     "sel": "Homework Diary",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 11.0,
-      "viento_mph": 6.9,
-      "racha_kmh": 28.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.9,
-      "humedad": 74,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45523947",
-     "nombre": "19:49",
-     "inicio": "2026-12-29T19:49:00Z",
-     "sel": "Lessofthedrama",
-     "mercado": "win None",
-     "cuota": 2.58,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 25.3,
-      "viento_mph": 15.7,
-      "racha_kmh": 49.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.7,
-      "humedad": 86,
-      "lluvia_previa_24h": 0.3,
-      "lluvia_previa_72h": 0.3,
-      "lluvia_pendiente_mm": 0.1
-     }
-    },
     {
      "ev": "45523995",
      "nombre": "19:58",
@@ -8063,6 +7997,72 @@
       "humedad": 36,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525010",
+     "nombre": "05:17",
+     "inicio": "2026-12-30T05:17:00Z",
+     "sel": "Kraken Market",
+     "mercado": "win None",
+     "cuota": 2.9,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 15.4,
+      "viento_mph": 9.6,
+      "racha_kmh": 37.1,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 21.0,
+      "humedad": 36,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525005",
+     "nombre": "04:52",
+     "inicio": "2026-12-30T04:52:00Z",
+     "sel": "Coolabah Station",
+     "mercado": "win None",
+     "cuota": 1.86,
+     "res": "g",
+     "g": 0.843,
+     "tiempo": {
+      "viento_kmh": 15.6,
+      "viento_mph": 9.7,
+      "racha_kmh": 39.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.6,
+      "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.4,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525011",
+     "nombre": "05:38",
+     "inicio": "2026-12-30T05:38:00Z",
+     "sel": "Blackberry Juice",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "g",
+     "g": 1.215,
+     "tiempo": {
+      "viento_kmh": 15.4,
+      "viento_mph": 9.6,
+      "racha_kmh": 39.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.6,
+      "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.2,
       "lluvia_pendiente_mm": 0.0
      }
     }
