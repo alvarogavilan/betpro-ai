@@ -1,19 +1,19 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 00:32 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 00:54 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 32 | 14 | 18 | 2950 € | −640,50 € | -21,7 % |
+| **Total** | 33 | 14 | 19 | 3000 € | −690,50 € | -23,0 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 4 | 2 | 2 | 200 € | −43,00 € | -21,5 % |
+| ncaab | 5 | 2 | 3 | 250 € | −93,00 € | -37,2 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 32 | 14 | 18 | 2950 € | −640,50 € | -21,7 % |
+| 2026-12 | 33 | 14 | 19 | 3000 € | −690,50 € | -23,0 % |
 
 ## Picks
 
@@ -24,7 +24,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | ncaab | Fairleigh Dickinson Knights @ Villanova Wildcats | Menos de 150,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | Mississippi Valley State Delta Devils @ Baylor Bears | Menos de 147,5 puntos (árbitros) | 1,70 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | Maine Black Bears @ Brown Bears | Menos de 137,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-30 | ncaab | Delaware State Hornets @ Rutgers Scarlet Knights | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Delaware State Hornets @ Rutgers Scarlet Knights | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ❌ 104-51 | −50,00 € |
 | 2026-12-29 | directo_lab | Benfica – Sporting CP | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-29 | directo_lab | Southampton – West Ham United | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-29 | directo_lab | Reading – Peterborough United | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-2 | 0,00 € |
