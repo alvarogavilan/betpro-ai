@@ -25,3 +25,7 @@ Fases por fecha, 50 / 25 / 25 % de los partidos de cada liga con línea (los ár
 FCS 2021-26: **+4,5 % (n 243, z 0,73)**; pedía z ≥ 1,65. FBS 2022-26 con la misma fuente +6,3 % (n 212, z 0,97); junto +5,3 % (n 455, z 1,20). Medio punto peor +3,7 / +4,5 %. Tres de seis años en negativo en las dos divisiones. Es positiva en las cinco muestras miradas, pero demasiado floja para apostar; no se ha hecho la prueba con la víspera. Prima de `ráfagas ≥ 30 mph`, que ya está en papel.
 ## Resultado C: NADA
 0 de 32 pasan. Arrastre de árbitros y de pista en NCAAB, NCAAW, NBA y WNBA: pierde lo mismo que la comisión o más. El CIEGO no se ha abierto.
+
+## Resultado B (30/12/2026): NO APROBADA, a papel
+2026 en la sede buena: **+0,2 % (n 70, z 0,01)**; pedía n ≥ 80, ROI ≥ 3 % y z ≥ 1,65. Con el viento de 1 día antes +13,5 % (n 79, z 1,33); corte vecino 5 mph −1,7 %, 9 mph +23,1 % (n 44). El primer vistazo (+30,4 y +16,3 %) incluía años en los que «Menos a todo» ganaba un 3-5 %. Nota: el corte es 7,2 **mph**, no km/h como dice arriba.
+**Frío (≤ 10 °C → Menos), 2026 en la sede buena, con Open-Meteo:** a la hora del partido +27,6 % (n 33, z 1,83); con la previsión de 1 día antes +26,6 % (n 43, z 2,02). No es una prueba independiente: el 29/12 ya se miraron casi los mismos partidos con GFS (+12,5 %, n 39). Las dos previsiones van en la misma dirección, pero la decisión congelada pide n ≥ 100 con la previsión del día antes: **sigue en papel**. Cuenta oficial del ciego: la de GFS del 29/12 (n 39, +12,5 %) más lo que se apunte en papel desde febrero de 2027.
