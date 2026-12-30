@@ -1,0 +1,242 @@
+{
+"2700": {
+"nombre": "BayCare Ballpark",
+"lat": 27.97159,
+"lon": -82.731714,
+"n": 184
+},
+"2511": {
+"nombre": "Publix Field at Joker Marchant Stadium",
+"lat": 28.074822,
+"lon": -81.9508415,
+"n": 188
+},
+"2520": {
+"nombre": "Roger Dean Chevrolet Stadium",
+"lat": 26.890957,
+"lon": -80.116365,
+"n": 333
+},
+"4309": {
+"nombre": "JetBlue Park",
+"lat": 26.55092,
+"lon": -81.76225,
+"n": 193
+},
+"2536": {
+"nombre": "TD Ballpark",
+"lat": 27.9745812,
+"lon": -82.7913301,
+"n": 187
+},
+"3834": {
+"nombre": "Goodyear Ballpark",
+"lat": 33.42892,
+"lon": -112.39027,
+"n": 341
+},
+"2507": {
+"nombre": "Hohokam Stadium",
+"lat": 33.43831,
+"lon": -111.82973,
+"n": 169
+},
+"4249": {
+"nombre": "Salt River Fields at Talking Stick",
+"lat": 33.54523,
+"lon": -111.88552,
+"n": 365
+},
+"2508": {
+"nombre": "Ed Smith Stadium",
+"lat": 27.34795,
+"lon": -82.5174,
+"n": 178
+},
+"2526": {
+"nombre": "LECOM Park",
+"lat": 27.48553,
+"lon": -82.57038,
+"n": 177
+},
+"2504": {
+"nombre": "The Stadium at the ESPN Wide World of Sports",
+"lat": 28.33725,
+"lon": -81.55613,
+"n": 89
+},
+"2523": {
+"nombre": "George M. Steinbrenner Field",
+"lat": 27.97997,
+"lon": -82.50702,
+"n": 182
+},
+"2530": {
+"nombre": "Peoria Stadium",
+"lat": 33.63187,
+"lon": -112.23359,
+"n": 344
+},
+"2532": {
+"nombre": "Scottsdale Stadium",
+"lat": 33.48869,
+"lon": -111.92099,
+"n": 178
+},
+"2603": {
+"nombre": "Surprise Stadium",
+"lat": 33.62762,
+"lon": -112.37849,
+"n": 338
+},
+"3809": {
+"nombre": "Camelback Ranch",
+"lat": 33.51434,
+"lon": -112.29612,
+"n": 332
+},
+"2518": {
+"nombre": "American Family Fields of Phoenix",
+"lat": 33.49202,
+"lon": -112.1727,
+"n": 175
+},
+"2862": {
+"nombre": "Lee Health Sports Complex",
+"lat": 26.537803,
+"lon": -81.841973,
+"n": 188
+},
+"2534": {
+"nombre": "Charlotte Sports Park",
+"lat": 26.99888,
+"lon": -82.18212,
+"n": 154
+},
+"4629": {
+"nombre": "Sloan Park",
+"lat": 33.43081,
+"lon": -111.882,
+"n": 187
+},
+"2500": {
+"nombre": "Tempe Diablo Stadium",
+"lat": 33.40092,
+"lon": -111.9707,
+"n": 169
+},
+"2856": {
+"nombre": "Clover Park",
+"lat": 27.3249268,
+"lon": -80.4068854,
+"n": 172
+},
+"1": {
+"nombre": "Angel Stadium",
+"lat": 33.80019044,
+"lon": -117.8823996,
+"n": 17
+},
+"2395": {
+"nombre": "Oracle Park",
+"lat": 37.778383,
+"lon": -122.389448,
+"n": 16
+},
+"24": {
+"nombre": "Olympic Stadium",
+"lat": 45.558,
+"lon": -73.552,
+"n": 10
+},
+"2392": {
+"nombre": "Daikin Park",
+"lat": 29.756967,
+"lon": -95.355509,
+"n": 17
+},
+"13": {
+"nombre": "Globe Life Park in Arlington",
+"lat": 32.751321,
+"lon": -97.082682,
+"n": 10
+},
+"15": {
+"nombre": "Chase Field",
+"lat": 33.445302,
+"lon": -112.066687,
+"n": 21
+},
+"12": {
+"nombre": "Tropicana Field",
+"lat": 27.767778,
+"lon": -82.6525,
+"n": 18
+},
+"3309": {
+"nombre": "Nationals Park",
+"lat": 38.872861,
+"lon": -77.007501,
+"n": 10
+},
+"10": {
+"nombre": "Oakland Coliseum",
+"lat": 37.751511,
+"lon": -122.200698,
+"n": 7
+},
+"2680": {
+"nombre": "Petco Park",
+"lat": 32.707861,
+"lon": -117.157278,
+"n": 5
+},
+"22": {
+"nombre": "UNIQLO Field at Dodger Stadium",
+"lat": 34.07368,
+"lon": -118.24053,
+"n": 17
+},
+"2529": {
+"nombre": "Sutter Health Park",
+"lat": 38.57994,
+"lon": -121.51246,
+"n": 5
+},
+"5000": {
+"nombre": "CACTI Park of the Palm Beaches",
+"lat": 26.75475,
+"lon": -80.11316,
+"n": 270
+},
+"4705": {
+"nombre": "SunTrust Park",
+"lat": 33.890672,
+"lon": -84.467641,
+"n": 5
+},
+"2397": {
+"nombre": "Tokyo Dome",
+"lat": 35.7056,
+"lon": 139.7519,
+"n": 10
+},
+"5380": {
+"nombre": "CoolToday Park",
+"lat": 27.04422,
+"lon": -82.23593,
+"n": 99
+},
+"5355": {
+"nombre": "Las Vegas Ballpark",
+"lat": 36.152607,
+"lon": -115.329888,
+"n": 14
+},
+"5325": {
+"nombre": "Globe Life Field",
+"lat": 32.747299,
+"lon": -97.081818,
+"n": 10
+}
+}
