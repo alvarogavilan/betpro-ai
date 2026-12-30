@@ -1,0 +1,20 @@
+
+las dos ≥10: puntos − cierre -0.62 · viento medido ≥10 en 74%
+   +5 a 1.48: cierre n  747 ROI   +2.3 % z +0.93 ac 69.2 % | hasta 2012 n  392 ROI   -3.2 % z -0.91 ac 65.4 % | 2013-19 n  355 ROI   +8.4 % z +2.43 ac 73.3 % | línea media n  668 ROI   +4.8 % z +1.86 ac 70.9 %
+   +3 a 1.6: cierre n  747 ROI   +1.7 % z +0.61 ac 63.6 % | hasta 2012 n  392 ROI   -4.1 % z -1.05 ac 59.9 % | 2013-19 n  355 ROI   +8.2 % z +2.08 ac 67.7 % | línea media n  668 ROI   +5.1 % z +1.74 ac 65.7 %
+   +0 a 1.87: cierre n  747 ROI   +2.1 % z +0.62 ac 54.6 % | hasta 2012 n  392 ROI   -3.3 % z -0.70 ac 51.7 % | 2013-19 n  355 ROI   +8.0 % z +1.64 ac 57.8 % | línea media n  668 ROI   +5.2 % z +1.44 ac 56.3 %
+
+solo la de −2: puntos − cierre -0.38 · viento medido ≥10 en 40%
+   +5 a 1.48: cierre n  130 ROI   -2.5 % z -0.40 ac 65.9 % | hasta 2012 n   66 ROI  -10.3 % z -1.15 ac 60.6 % | 2013-19 n   64 ROI   +5.6 % z +0.67 ac 71.4 % | línea media n  112 ROI   +1.7 % z +0.27 ac 68.8 %
+   +3 a 1.6: cierre n  130 ROI   -3.7 % z -0.54 ac 60.2 % | hasta 2012 n   66 ROI  -11.2 % z -1.15 ac 55.4 % | 2013-19 n   64 ROI   +4.1 % z +0.43 ac 65.1 % | línea media n  112 ROI   +0.9 % z +0.12 ac 63.1 %
+   +0 a 1.87: cierre n  130 ROI   -2.8 % z -0.34 ac 52.0 % | hasta 2012 n   66 ROI  -10.7 % z -0.93 ac 47.7 % | 2013-19 n   64 ROI   +5.4 % z +0.47 ac 56.5 % | línea media n  112 ROI   +6.1 % z +0.69 ac 56.8 %
+
+solo la de −1: puntos − cierre -0.95 · viento medido ≥10 en 55%
+   +5 a 1.48: cierre n  168 ROI   +1.9 % z +0.36 ac 68.9 % | hasta 2012 n   90 ROI   +5.2 % z +0.74 ac 71.1 % | 2013-19 n   78 ROI   -1.9 % z -0.25 ac 66.2 % | línea media n  151 ROI   +2.9 % z +0.53 ac 69.6 %
+   +3 a 1.6: cierre n  168 ROI   +1.8 % z +0.30 ac 63.6 % | hasta 2012 n   90 ROI   +1.8 % z +0.22 ac 63.6 % | 2013-19 n   78 ROI   +1.8 % z +0.21 ac 63.6 % | línea media n  151 ROI   -1.5 % z -0.23 ac 61.6 %
+   +0 a 1.87: cierre n  168 ROI   +4.1 % z +0.57 ac 55.7 % | hasta 2012 n   90 ROI   +5.0 % z +0.51 ac 56.2 % | 2013-19 n   78 ROI   +3.1 % z +0.29 ac 55.1 % | línea media n  151 ROI   +2.3 % z +0.31 ac 54.7 %
+
+ninguna: puntos − cierre +1.22 · viento medido ≥10 en 15%
+   +5 a 1.48: cierre n 1747 ROI   -6.4 % z -3.76 ac 63.2 % | hasta 2012 n  861 ROI   -7.0 % z -2.91 ac 62.7 % | 2013-19 n  886 ROI   -5.7 % z -2.41 ac 63.6 % | línea media n 1604 ROI   -6.2 % z -3.48 ac 63.4 %
+   +3 a 1.6: cierre n 1747 ROI   -8.6 % z -4.56 ac 57.1 % | hasta 2012 n  861 ROI   -9.0 % z -3.34 ac 56.8 % | 2013-19 n  886 ROI   -8.2 % z -3.11 ac 57.3 % | línea media n 1604 ROI   -8.7 % z -4.41 ac 57.0 %
+   +0 a 1.87: cierre n 1747 ROI  -10.4 % z -4.72 ac 47.8 % | hasta 2012 n  861 ROI  -11.0 % z -3.50 ac 47.4 % | 2013-19 n  886 ROI   -9.9 % z -3.17 ac 48.1 % | línea media n 1604 ROI  -10.7 % z -4.58 ac 47.7 %

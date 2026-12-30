@@ -1,0 +1,44 @@
+NFL 2801 {'f1': 2792, 'f2': 2792, 'f6': 2794, 'ap': 2544, 'ci': 2801} | media prevista {'f1': 8.6, 'f2': 8.5, 'f6': 8.7} medido 8.4 | corr con el medido {'f1': 0.66, 'f2': 0.62, 'f6': 0.36}
+NCAAF 7654 {'f1': 7649, 'f2': 7651, 'f6': 7654, 'ap': 6932, 'ci': 7279} {'f1': 8.3, 'f2': 8.2, 'f6': 8.1}
+
+========== NFL
+
+### NFL A/C2 · −2 y −1 ≥ 10 → Menos al cierre
+  TODO n  747 ROI   +2.1 % z +0.62 ac 54.6 %   | hasta 2012: n  392 ROI   -3.3 % z -0.70 ac 51.7 % | después: n  355 ROI   +8.0 % z +1.64 ac 57.8 %
+  años en verde 8 de 14 | 2006:-2(65) 2007:-1(54) 2008:+10(72) 2009:-26(43) 2010:-14(59) 2011:+5(51) 2012:-3(48) 2013:+9(48) 2014:+9(53) 2015:+1(53) 2016:-12(55) 2017:+29(48) 2018:+14(42) 2019:+10(56)
+  un punto peor n  747 ROI   -2.6 % z -0.78 ac 52.0 % | el Más n  747 ROI  -14.9 % z -4.41 ac 45.4 % | sin señal, Menos n 2045 ROI   -8.8 % z -4.27 ac 48.7 %
+  misma señal: apertura n  668 ROI  +11.1 % z +3.07 ac 58.3 % | media n  668 ROI   +7.3 % z +2.01 ac 56.3 % | cierre n  747 ROI   +4.2 % z +1.21 ac 54.6 % | la línea baja -0.65 (sin señal -0.24 )
+
+### NFL B/C1 · −6 ≥ 12 → Menos a la apertura
+  TODO n  526 ROI   +0.8 % z +0.20 ac 52.8 %   | hasta 2013: n  301 ROI   +1.0 % z +0.18 ac 52.9 % | después: n  225 ROI   +0.6 % z +0.10 ac 52.7 %
+  años en verde 7 de 14 | 2006:+nan(0) 2007:-26(41) 2008:+12(53) 2009:-0(43) 2010:+11(37) 2011:-2(44) 2012:-7(43) 2013:+17(40) 2014:+7(32) 2015:+10(41) 2016:-12(41) 2017:-7(41) 2018:+5(38) 2019:+1(32)
+  un punto peor n  526 ROI   -8.3 % z -2.01 ac 48.0 % | el Más n  526 ROI   -9.7 % z -2.36 ac 47.2 % | sin señal, Menos n 2009 ROI   -2.5 % z -1.17 ac 51.1 %
+  misma señal: apertura n  526 ROI   +0.8 % z +0.20 ac 52.8 % | media n  526 ROI   -2.9 % z -0.70 ac 50.9 % | cierre n  588 ROI   -4.0 % z -1.02 ac 50.3 % | la línea baja -0.5 (sin señal -0.31 )
+  umbral 8: −6 a la apertura n 1280 ROI   -0.4 % z -0.14 ac 52.2 % | −2 y −1 al cierre n 1144 ROI   +0.2 % z +0.07 ac 53.6 %
+  umbral 10: −6 a la apertura n  830 ROI   -2.4 % z -0.73 ac 51.1 % | −2 y −1 al cierre n  747 ROI   +2.1 % z +0.62 ac 54.6 %
+  umbral 11: −6 a la apertura n  683 ROI   -1.0 % z -0.27 ac 51.9 % | −2 y −1 al cierre n  575 ROI   -0.4 % z -0.11 ac 53.3 %
+  umbral 13: −6 a la apertura n  420 ROI   -1.0 % z -0.23 ac 51.8 % | −2 y −1 al cierre n  347 ROI   -0.8 % z -0.15 ac 53.1 %
+  umbral 14: −6 a la apertura n  318 ROI   +1.2 % z +0.23 ac 53.0 % | −2 y −1 al cierre n  257 ROI   +1.5 % z +0.26 ac 54.3 %
+  umbral 16: −6 a la apertura n  164 ROI  +13.6 % z +1.87 ac 59.6 % | −2 y −1 al cierre n  137 ROI   +5.8 % z +0.74 ac 56.6 %
+
+========== NCAAF
+
+### NCAAF A/C2 · −2 y −1 ≥ 10 → Menos al cierre
+  TODO n 1798 ROI   -2.0 % z -0.87 ac 51.3 %   | hasta 2013: n  807 ROI   -1.1 % z -0.32 ac 51.8 % | después: n  991 ROI   -2.7 % z -0.89 ac 51.0 %
+  años en verde 6 de 13 | 2007:+2(95) 2008:+6(70) 2009:-5(98) 2010:-1(113) 2011:+3(158) 2012:-1(122) 2013:-8(151) 2014:-7(168) 2015:+2(175) 2016:+5(181) 2017:-13(161) 2018:-9(150) 2019:+5(156)
+  un punto peor n 1798 ROI   -5.9 % z -2.65 ac 49.2 % | el Más n 1798 ROI   -7.1 % z -3.15 ac 48.7 % | sin señal, Menos n 5476 ROI   -7.2 % z -5.63 ac 48.6 %
+  misma señal: apertura n 1716 ROI   +1.1 % z +0.47 ac 52.9 % | media n 1716 ROI   -0.1 % z -0.06 ac 52.3 % | cierre n 1798 ROI   -2.0 % z -0.87 ac 51.3 % | la línea baja -0.55 (sin señal 0.09 )
+
+### NCAAF B/C1 · −6 ≥ 12 → Menos a la apertura
+  TODO n 1283 ROI   -1.9 % z -0.71 ac 51.4 %   | hasta 2013: n  646 ROI   -2.3 % z -0.61 ac 51.2 % | después: n  637 ROI   -1.5 % z -0.40 ac 51.6 %
+  años en verde 7 de 13 | 2007:+14(62) 2008:+3(55) 2009:-17(77) 2010:-6(95) 2011:-2(131) 2012:+6(117) 2013:-10(109) 2014:+0(103) 2015:+3(103) 2016:+1(99) 2017:+5(116) 2018:-9(98) 2019:-9(118)
+  un punto peor n 1283 ROI   -6.4 % z -2.43 ac 49.0 % | el Más n 1283 ROI   -7.1 % z -2.68 ac 48.6 % | sin señal, Menos n 5644 ROI   -5.7 % z -4.51 ac 49.4 %
+  misma señal: apertura n 1283 ROI   -1.9 % z -0.71 ac 51.4 % | media n 1283 ROI   -3.9 % z -1.45 ac 50.4 % | cierre n 1339 ROI   -5.3 % z -2.04 ac 49.6 % | la línea baja -0.39 (sin señal 0.01 )
+  umbral 8: −6 a la apertura n 2972 ROI   -1.8 % z -1.04 ac 51.4 % | −2 y −1 al cierre n 2769 ROI   -2.6 % z -1.46 ac 51.0 %
+  umbral 10: −6 a la apertura n 1992 ROI   -2.0 % z -0.94 ac 51.3 % | −2 y −1 al cierre n 1798 ROI   -2.0 % z -0.87 ac 51.3 %
+  umbral 11: −6 a la apertura n 1620 ROI   -2.7 % z -1.13 ac 51.0 % | −2 y −1 al cierre n 1421 ROI   -1.8 % z -0.72 ac 51.4 %
+  umbral 13: −6 a la apertura n 1023 ROI   -3.0 % z -1.01 ac 50.8 % | −2 y −1 al cierre n  869 ROI   -1.3 % z -0.41 ac 51.7 %
+  umbral 14: −6 a la apertura n  808 ROI   -3.9 % z -1.17 ac 50.3 % | −2 y −1 al cierre n  668 ROI   +1.1 % z +0.29 ac 52.9 %
+  umbral 16: −6 a la apertura n  486 ROI   -3.3 % z -0.77 ac 50.6 % | −2 y −1 al cierre n  367 ROI   +1.7 % z +0.35 ac 53.3 %
+
+NFL, igual frecuencia −6 (18,7 %): corte 12.5 n  468 ROI   -0.4 % z -0.09 ac 52.2 %
