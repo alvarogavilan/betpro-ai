@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 23:05 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 23:16 UTC.
 
 ## Balance
 
@@ -22,7 +22,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | directo_lab | Ipswich Town – Chelsea | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Estoril – Alverca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Rangers – Dundee | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Rangers – Dundee | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2026-12-30 | directo_lab | Kilmarnock – Falkirk | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ❌ 2-1 | 0,00 € |
 | 2026-12-30 | directo_lab | Dundee United – Celtic | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-30 | directo_lab | Aberdeen – Motherwell | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
