@@ -15,3 +15,13 @@ Quedan dos sin decidir porque hay datos sin mirar. Un solo intento cada una, con
 
 **A. NCAAF, viento ≥ 10 km/h sobre lo normal del estadio → Menos** (+10,4 / +9,7 / ciego +9,9 %, n 225, z 1,59; pedía 2,33). Muestra nueva: partidos de FCS 2021-26 (~3.600 con total y tiempo de Open-Meteo), que no se han usado. Normal: media de los partidos de esa sede en OTROS años (también posteriores, es clima y no lleva resultados), ±20 días, mínimo 5, misma fuente. **Aprueba si** FCS n ≥ 100, ROI ≥ 3 % y z ≥ 1,65, y el ciego de FBS + FCS junto llega a z ≥ 2,33. Después, con el viento GFS de la víspera, ROI > 0 y z ≥ 1,65. Si FCS sale ≤ 0, se descarta también para FBS.
 **B. Béisbol universitario, viento en contra ≥ 7,2 km/h mayor que en sus últimos 10 partidos → Menos** (+31,7 / +16,6 %; el ciego 2026 solo tiene 7 partidos con el sitio bueno). Se baja 2026 en la sede buena (`beisbol_uni2/tiempo26.py`). **Aprueba si** 2026 n ≥ 80, ROI ≥ 3 % y z ≥ 1,65, y con el viento de 1 día antes ROI > 0. La base de «Menos a todo» se da al lado. Con la misma descarga se cierra la prueba pendiente y congelada de ≤ 10 °C → Menos (`beisbol_uni2/PROTOCOLO.md`).
+
+## C. Arrastre de árbitros y de pista (30/12/2026, escrito antes de mirar)
+Causa: si los últimos partidos de un equipo los pitó gente que infla (o hunde) el marcador, o se jugaron en una pista que lo hace, la línea siguiente saldría alta (o baja). Ligas: NCAAB, NCAAW, NBA y WNBA (línea de cierre, cuota real si está entre 1,7 y 2,2; si no, 1,909).
+Nota de cada árbitro y de cada pista = suma de (puntos − línea, recortado a ±40) / (n + 20) con días anteriores; la del trío es la suma. Arrastre de un equipo = media de la nota en sus últimos 5 partidos (mínimo 3, 60 días); el del partido, media de los dos. Alto → Menos; bajo → Más. Dos fuentes (árbitros, pista) × 2 lados × cortes 5 y 10 % de ENTRENO × 4 ligas = 32 variantes.
+Fases por fecha, 50 / 25 / 25 % de los partidos de cada liga con línea (los árbitros empiezan cuando los hay). Mismo listón: pasa con ENTRENO n ≥ 100, ROI > 0, z ≥ 1 y ELEGIR > 0; aprueba con CIEGO n ≥ 100, ROI ≥ 3 % y z ≥ Bonferroni (mínimo 1,65).
+
+## Resultado A: NO APROBADA, a papel (30/12/2026)
+FCS 2021-26: **+4,5 % (n 243, z 0,73)**; pedía z ≥ 1,65. FBS 2022-26 con la misma fuente +6,3 % (n 212, z 0,97); junto +5,3 % (n 455, z 1,20). Medio punto peor +3,7 / +4,5 %. Tres de seis años en negativo en las dos divisiones. Es positiva en las cinco muestras miradas, pero demasiado floja para apostar; no se ha hecho la prueba con la víspera. Prima de `ráfagas ≥ 30 mph`, que ya está en papel.
+## Resultado C: NADA
+0 de 32 pasan. Arrastre de árbitros y de pista en NCAAB, NCAAW, NBA y WNBA: pierde lo mismo que la comisión o más. El CIEGO no se ha abierto.
