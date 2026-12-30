@@ -1415,3 +1415,6 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 
 ## Previsiones reales de 2006-19 para las reglas de tiempo (30/12/2026, scripts/comite/viento_reforecast/)
 Archivo GEFSv12 de NOAA. Viento NFL activo +2,1 % al cierre (n 747, z 0,62; 2013-19 +8,0 %), línea segura +2,3 a +4,8 %. Menos a la apertura con previsión a 6 días: +0,8 % (n 526) → descartada. Universitario −2 %. Calor MLB +4,0 % (n 458, z 0,92), sigue en 50 €.
+
+## Temperatura rara para ese campo y esas fechas (30/12/2026) → `../temperatura_rara/PROTOCOLO.md`
+Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7,8 °C o más por debajo de lo normal → Menos: +20,9 % (n 168, z 2,97; por día 2,62), 2024, 2025 y 2026 en verde; pasa el anexo. ACTIVA con 50 € desde febrero.** Calor raro → Más −8,9 % (n 191): no. Primavera de la MLB: 16 y 31 partidos, no decide.

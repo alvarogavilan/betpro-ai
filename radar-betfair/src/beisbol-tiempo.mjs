@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Béisbol y tiempo → total de carreras, ANTES del partido. Tres reglas congeladas (26 y 29/12/2026):
+// Béisbol y tiempo → total de carreras, ANTES del partido. Cuatro reglas congeladas (26, 29 y 30/12/2026):
 //  · frío:   universitario de EE. UU. con ≤ 10 °C previstos (scripts/comite/beisbol_universitario: 396 apuestas 2024-26, 63,0 %, +17,8 %, z 3,92;
 //            con la previsión del día antes 490, 61,8 %, +15,3 %, z 3,73). EN PAUSA desde el 29/12/2026: el tramo de 2026 pidió el tiempo en ciudades
 //            equivocadas (ESPN no daba el estado); 2024-25 está bien (+18 %, n 307) pero son los años de elección.
@@ -8,7 +8,10 @@
 //            (scripts/comite/verano: +15,6 % a ciegas 2024-26, n 265, z 2,74; con la previsión de la víspera +14,3 %, n 342; con otro modelo,
 //            GFS, +16,2 %, n 202, z 2,53; Kalshi 2026 a precio real +15,9 %, n 133). ACTIVA. Flojea: 2018, 2021 y 2024 salen a cero o en negativo.
 //            Usa SIEMPRE la previsión de hace un día (previous_day1), la misma que se examinó: así el dato no cambia entre una pasada y otra.
-// Avisa entre 1 y 7 horas antes (el calor, entre 3 y 22), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
+//  · raro:   universitario con 7,8 °C o más POR DEBAJO de lo normal en ese campo y esas fechas → Menos (scripts/comite/temperatura_rara: previsión real de la
+//            víspera, 2024-26, +20,9 % a la cuota de apertura, n 168, z 2,97; por día z 2,62; los tres años en verde). ACTIVA con 50 €. Usa el GFS
+//            original de la víspera (gfs_campos.py) y el clima 2000-19. Se para si con n ≥ 40 el rendimiento a la cuota mínima baja del −10 %.
+// Avisa entre 1 y 7 horas antes (el calor, entre 3 y 22; el raro, entre 2 y 14), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
@@ -21,6 +24,9 @@ import { cargarSalud } from './vigilante.mjs';
 export const REGLAS = {
   frio: { est: 'BEISBOL_FRIO', titulo: 'BÉISBOL CON FRÍO', ico: '🥶', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', max: 10,
     escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 72 }, { puntos: 1, cuotaMin: 1.57, acierto: 66 }, { puntos: 0, cuotaMin: 1.73, acierto: 60 }] },
+  // Aciertos del raro: los de un partido cualquiera (67, 61 y 54 %) + un TERCIO de la ventaja vista (77, 70 y 64 %)
+  raro: { est: 'BEISBOL_RARO', titulo: 'FRÍO RARO EN EL BÉISBOL', ico: '🧊', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', horas: [2, 14], corte: -7.8,
+    escalera: [{ puntos: 2, cuotaMin: 1.47, acierto: 70 }, { puntos: 1, cuotaMin: 1.61, acierto: 64 }, { puntos: 0, cuotaMin: 1.80, acierto: 57 }] },
   viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
     escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] },
   // Aciertos del calor: normales + un TERCIO de la ventaja vista en 2011-26 (vistos 76, 69 y 60 %; un total cualquiera, 70, 61 y 51 %)
@@ -31,6 +37,8 @@ const CAMPOS = JSON.parse(fs.readFileSync(new URL('./beisbol-mlb-campos.json', i
 const PARQUES = JSON.parse(fs.readFileSync(new URL('./beisbol-parques.json', import.meta.url), 'utf8'));
 /** Casa real de cada equipo universitario (sede con ciudad y estado más usada en 2024-25): ESPN dejó de dar el estado en 2026. */
 const CASAS = JSON.parse(fs.readFileSync(new URL('./beisbol-uni-estadios.json', import.meta.url), 'utf8'));
+/** Clima 2000-19 de cada campo universitario: décimas de °C cada 5 días y 3 horas, y el ajuste por hora UTC entre los dos modelos. */
+const NORMALES = JSON.parse(fs.readFileSync(new URL('./beisbol-uni-normales.json', import.meta.url), 'utf8'));
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/baseball', CORE = 'https://sports.core.api.espn.com/v2/sports/baseball/leagues';
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -62,6 +70,21 @@ async function deVispera(f, [, lat, lon, grados], inicio) {
   const h = await vispera.get(k), i = h?.time?.indexOf(inicio.slice(0, 13) + ':00') ?? -1; if (i < 0) return null;
   const [t, v, d] = ['temperature_2m', 'wind_speed_10m', 'wind_direction_10m'].map((c) => h[`${c}_previous_day1`]?.[i]);
   return t == null || v == null || d == null ? null : { temp: t, fuera: haciaFuera(v, d, grados) };
+}
+/** Temperatura normal (°C) en ese sitio, fecha y hora, ya ajustada a la previsión GFS; null sin campo a menos de 40 km o fuera de temporada. */
+export function normalDe(lat, lon, inicio, N = NORMALES) {
+  const km = (c) => Math.hypot((c[0] - lat) * 110.5, (c[1] - lon) * 111.3 * Math.cos((lat * Math.PI) / 180)), c = N.campos.reduce((a, b) => (km(b) < km(a) ? b : a)); if (km(c) > 40) return null;
+  const t = new Date(inicio), h0 = t.getUTCHours() + t.getUTCMinutes() / 60, h = h0 < 9.5 ? h0 + 24 : h0, l = new Date(+t - 8 * 3600e3), d = Math.floor((Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate()) - Date.UTC(l.getUTCFullYear(), 0, 0)) / 86400e3);
+  const [d0, paso, n] = N.dias, i = Math.round((d - d0) / paso); if (i < 0 || i >= n) return null;
+  const j = N.horas.reduce((a, x, k) => (Math.abs(x - h) < Math.abs(N.horas[a] - h) ? k : a), 0); return c[2][i * N.horas.length + j] / 10 + (N.ajuste[t.getUTCHours()] ?? N.media);
+}
+let gfs;
+/** Temperatura (°C) que el GFS de la víspera (pasada de las 12 UTC, leída del original por gfs_campos.py) da en ese campo a la hora de inicio. El atajo de
+ *  Open-Meteo se probó el 30/12/2026 y no vale: solo coincide en 22 de 30 avisos. Sin fichero, sin dato o con una pasada que no toca → null (no avisa). */
+export function gfsVispera(lat, lon, inicio, G = gfs ??= (() => { try { return JSON.parse(fs.readFileSync(process.env.GFS_CAMPOS || 'gfs_campos.json', 'utf8')); } catch { return { horas: {} }; } })(), N = NORMALES) {
+  const km = (c) => Math.hypot((c[0] - lat) * 110.5, (c[1] - lon) * 111.3 * Math.cos((lat * Math.PI) / 180)); let i = 0; N.campos.forEach((c, k) => { if (km(c) < km(N.campos[i])) i = k; }); if (km(N.campos[i]) > 40) return null;
+  const x = Date.parse(inicio) / 3600e3, m = Math.floor(x), h = x - m > 0.5 || (x - m === 0.5 && m % 2) ? m + 1 : m;   // las y media, a la hora par: igual que en el examen
+  return G.horas?.[new Date(h * 3600e3).toISOString().slice(0, 13)]?.[i] ?? null;
 }
 /** Empuje previsto de la línea (carreras) por el calor y el viento; null si el campo o el mes no tienen normal. */
 export function empuje(campo, inicio, w, R = REGLAS.calor) {
@@ -98,12 +121,13 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
       if (p.tipo !== 2 || p.neutral) continue; const c = CAMPOS[p.local]; if (!c) continue;
       const a = norm(p.sede?.fullName), b = norm(c[0]); if (!a || !(a.includes(b) || b.includes(a))) { log(`otra sede, se deja: ${p.local} en ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = await deVispera(f, c, p.inicio), e = empuje(c, p.inicio, w); if (!e || e.valor < R.corte) continue; dato = w.temp; p.sobra = Math.round(e.sobra * 5 / 9 * 10) / 10; p.ciudad = c[0];
-    } else if (clave === 'frio') {
+    } else if (clave === 'frio' || clave === 'raro') {
       let a = p.sede?.address; if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
       let g = await lugar(f, a?.city, a?.state); const h = !g && !p.neutral && CASAS[p.localId];
       if (h) { g = { latitude: h[0], longitude: h[1] }; const [city, state] = h[2].split(', '); a = { city, state }; }
       if (!g) continue; C.conSitio++;
-      dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`;
+      if (clave === 'raro') { const n = normalDe(g.latitude, g.longitude, p.inicio); if (n == null) continue; dato = gfsVispera(g.latitude, g.longitude, p.inicio); if (dato == null || dato - n > R.corte) continue; p.sobra = Math.round((dato - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`; }
+      else { dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`; }
     } else {
       if (p.tipo !== 1) continue; const n = norm(p.sede?.fullName), g = Object.values(PARQUES).find((x) => n && (n.startsWith(norm(x[0])) || norm(x[0]).startsWith(n))); if (!g) continue; C.conSitio++;
       const w = vientoEn(await prevision(f, g[1], g[2]), p.inicio, g[3]); if (w == null || w > -R.min) continue; dato = -w; p.ciudad = g[0];
@@ -121,7 +145,7 @@ export function texto(a, importe, num = null, ahora = Date.now()) {
     `🎯 <b>${R.mas ? 'MÁS' : 'MENOS'} de ${coma(m.linea)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
     `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → ${R.ruta} → partido → Total de carreras (alternativos)\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\n${R.mas ? 'Si te dan una línea más baja con esa cuota, mejor. Más alta, no.' : 'Si te dan una línea más alta con esa cuota, mejor. Más baja, no.'}\n\n` +
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>${R.mas ? 'Más' : 'Menos'} de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n` +
-    (p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
+    (p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'raro' ? `🧊 Por qué: se esperan ${coma(Math.round(p.dato))} °C, unos ${coma(Math.round(-p.sobra))} menos de lo normal en ese campo y estas fechas. Con frío la bola vuela menos y la casa no baja bastante la línea.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
 }
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a, R = REGLAS[p.clave];

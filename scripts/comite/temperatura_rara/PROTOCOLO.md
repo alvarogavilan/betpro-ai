@@ -30,3 +30,8 @@ Línea segura (+2 a 1,47): 77,4 % de acierto, 44 de 66 días en verde.
 
 # Anexo 2: la previsión en directo (escrito antes de ver el resultado)
 El aviso usa Open-Meteo `gfs_global` `previous_day1`; el examen, el GFS de S3. Se acepta si, en los 254 partidos de `muestra2026.json`, la diferencia tiene desviación ≤ 1,5 °C y coincide al menos el 75 % de los marcados. Si no, el aviso queda en papel hasta leer el GFS original.
+
+# Resultado del anexo 2: el atajo NO vale; el aviso lee el GFS original
+Open-Meteo: desviación 1,34 °C (pasa) pero coincide en 22 de los 30 marcados, 73 % (no llega al 75 %). Por eso `radar-betfair/src/gfs_campos.py` baja el GFS de la víspera de S3, igual que `previsto.py`.
+Comprobado en 7 días de 2024-26 (181 partidos) sin tocar la regla: diferencia máxima 0,07 °C, 12 avisos en el examen y los mismos 12 en directo.
+**Decisión: ACTIVA con 50 € desde febrero de 2027** (BEISBOL_RARO). Revisión el 06/05/2027: se para si n ≥ 40 y el rendimiento a la cuota mínima es peor que −10 %.
