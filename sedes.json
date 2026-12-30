@@ -16441,5 +16441,26 @@
   "lon": -97.0717,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Al-Adalh|SAU": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "SAU",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Canberra||": {
+  "nombre": "Canberra",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.2931,
+  "lon": 149.1269,
+  "fuente": "wikipedia:Canberra",
+  "cubierta": false
  }
 }
