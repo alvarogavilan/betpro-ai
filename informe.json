@@ -1,5 +1,5 @@
 {
- "t": "2026-12-30T15:09:19Z",
+ "t": "2026-12-30T15:34:34Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -83,8 +83,8 @@
    "ice_hockey_match": 62,
    "football_match": 59,
    "tennis_match": 13,
-   "horse_racing_race": 137,
-   "greyhound_racing_race": 288
+   "horse_racing_race": 143,
+   "greyhound_racing_race": 315
   },
   "2026-12-31": {
    "american_football_match": 4,
@@ -103,7 +103,7 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 8,
+   "tennis_match": 10,
    "football_match": 102,
    "ice_hockey_match": 10,
    "rugby_union_match": 16
@@ -118,10 +118,10 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 376,
+  "2026-12-30": 408,
   "2026-12-31": 51,
   "2027-01-01": 47,
-  "2027-01-02": 125
+  "2027-01-02": 127
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -132,12 +132,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 607,
+  "2026-12-30": 637,
   "2026-12-31": 114,
   "2027-01-01": 60,
-  "2027-01-02": 139
+  "2027-01-02": 141
  },
- "eventos_con_resultado": 4206,
+ "eventos_con_resultado": 4229,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -320,11 +320,11 @@
     "n_clv": 29
    },
    "cierre": {
-    "n": 21,
-    "roi": -1.6,
-    "z": -0.06,
-    "acierto": 42.9,
-    "ganancia_u": -0.33
+    "n": 22,
+    "roi": 4.3,
+    "z": 0.16,
+    "acierto": 45.5,
+    "ganancia_u": 0.94
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1705,11 +1705,11 @@
     "n_clv": 26
    },
    "cierre": {
-    "n": 20,
-    "roi": -5.6,
-    "z": -0.31,
-    "acierto": 60.0,
-    "ganancia_u": -1.11
+    "n": 21,
+    "roi": -3.1,
+    "z": -0.18,
+    "acierto": 61.9,
+    "ganancia_u": -0.65
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2068,11 +2068,11 @@
     "n_clv": 29
    },
    "cierre": {
-    "n": 21,
-    "roi": -7.2,
-    "z": -0.39,
-    "acierto": 57.1,
-    "ganancia_u": -1.5
+    "n": 22,
+    "roi": -11.4,
+    "z": -0.63,
+    "acierto": 54.5,
+    "ganancia_u": -2.5
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3571,11 +3571,11 @@
     "n_clv": 17
    },
    "cierre": {
-    "n": 21,
-    "roi": -1.6,
-    "z": -0.06,
-    "acierto": 42.9,
-    "ganancia_u": -0.33
+    "n": 22,
+    "roi": 4.3,
+    "z": 0.16,
+    "acierto": 45.5,
+    "ganancia_u": 0.94
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3936,11 +3936,11 @@
     "n_clv": 27
    },
    "cierre": {
-    "n": 21,
-    "roi": -1.6,
-    "z": -0.06,
-    "acierto": 42.9,
-    "ganancia_u": -0.33
+    "n": 22,
+    "roi": 4.3,
+    "z": 0.16,
+    "acierto": 45.5,
+    "ganancia_u": 0.94
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5534,8 +5534,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 161,
-   "pendientes": 8,
+   "senales": 163,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin liquidar": 1
@@ -5900,8 +5900,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 161,
-   "pendientes": 8,
+   "senales": 163,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin precio": 1
@@ -7012,8 +7012,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 314,
-   "pendientes": 6,
+   "senales": 318,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 74,
@@ -7029,11 +7029,11 @@
     "n_clv": 218
    },
    "cierre": {
-    "n": 325,
-    "roi": -21.0,
-    "z": -2.85,
+    "n": 326,
+    "roi": -21.2,
+    "z": -2.89,
     "acierto": 29.8,
-    "ganancia_u": -68.09
+    "ganancia_u": -69.09
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7744,23 +7744,23 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 712,
-   "pendientes": 8,
+   "senales": 721,
+   "pendientes": 11,
    "sin_apuesta": {
-    "sin mercado": 330,
+    "sin mercado": 335,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 373,
+    "n": 374,
     "roi": -20.3,
     "z": -4.26,
-    "acierto": 31.4,
+    "acierto": 31.3,
     "ganancia_u": -75.86,
-    "clv": -6.55,
-    "n_clv": 343
+    "clv": -6.54,
+    "n_clv": 344
    },
    "cierre": {
-    "n": 621,
+    "n": 622,
     "roi": -14.1,
     "z": -3.15,
     "acierto": 35.4,
@@ -7769,28 +7769,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525003",
-     "nombre": "03:50",
-     "inicio": "2026-12-30T03:50:00Z",
-     "sel": "Aston Moss",
-     "mercado": "win None",
-     "cuota": 1.4,
-     "res": "g",
-     "g": 0.392,
-     "tiempo": {
-      "viento_kmh": 15.0,
-      "viento_mph": 9.3,
-      "racha_kmh": 37.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 20.9,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.5,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525004",
      "nombre": "04:07",
@@ -8084,6 +8062,28 @@
      "sel": "Night Lighter",
      "mercado": "win None",
      "cuota": 1.32,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 9.5,
+      "viento_mph": 5.9,
+      "racha_kmh": 29.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 23.9,
+      "humedad": 40,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525097",
+     "nombre": "12:24",
+     "inicio": "2026-12-30T12:24:00Z",
+     "sel": "Irish Exit",
+     "mercado": "win None",
+     "cuota": 1.38,
      "res": "n",
      "g": 0.0,
      "tiempo": {
