@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401920929-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T00:04:40.283Z",
+ "inicio": "2026-12-30T00:04:40.000Z",
+ "partido": "Marist Red Foxes @ Mount St. Mary's Mountaineers",
+ "seleccion": "Menos de 132,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.58,
+ "resolver": {
+  "evento": "401920929",
+  "linea": 132.5,
+  "otras": [
+   130.5,
+   128.5
+  ]
+ },
+ "num": 6,
+ "msg": 451
+}
