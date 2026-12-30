@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:09 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:20 UTC.
 
 ## Balance
 
@@ -33,7 +33,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | directo_lab | Fulham – Arsenal | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Lusitania Lourosa – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Ipswich Town – Chelsea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Difaa El Jadida – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | St Johnstone – Heart of Midlothian | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo | Aberdeen – Motherwell | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
