@@ -2,16 +2,18 @@ name: apertura-mlb
 on: { workflow_dispatch: }
 permissions: { contents: write }
 jobs:
-  beisuni:
+  sbrcfb:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "scripts/comite/beisbol_uni2" }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir -p salida; gh release download biblioteca-datos -R "$GITHUB_REPOSITORY" -p beisuni2__tiempo26.json -D salida || true
-          python3 scripts/comite/beisbol_uni2/tiempo26.py
-      - if: always()
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber salida/beisuni2__tiempo26.json
+          mkdir -p cfb; S=https://www.sportsbookreviewsonline.com; B=$S/scoresoddsarchives; A='Mozilla/5.0 (X11; Linux x86_64)'
+          for p in ncaafootball/ncaafootballoddsarchives.htm ncaa-football-odds-archives/ scoresoddsarchives.htm ""; do
+            curl -sL -m 60 -A "$A" -w "%{http_code} $p\n" -o i.html "$B/$p"; grep -oiE 'href="[^"]*(foot|ncaaf)[^"]*"' i.html | sed 's/^href="//I; s/"$//' | tee -a l.txt | head -40; sleep 1
+          done
+          sort -u l.txt | grep -iE 'ncaa' > u.txt || true
+          for y in $(seq 2007 2022); do z=$(printf %02d $(( (y+1)%100 ))); echo "/scoresoddsarchives/ncaa-football-odds-$y-$z"; echo "/scoresoddsarchives/ncaa-football-$y-$z"; echo "/scoresoddsarchives/ncaafootball/ncaa%20football%20$y-$z.xlsx"; done >> u.txt
+          while read -r u; do case "$u" in http*) x="$u";; /*) x="$S$u";; *) x="$B/ncaafootball/$u";; esac
+            f="cfb/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; c=$(curl -sL -m 120 -A "$A" -w '%{http_code}' -o "$f" "$(echo "$x" | sed 's/ /%20/g')"); [ "$c" = 200 ] && [ -s "$f" ] && echo "ok $x $(wc -c < "$f")" || { rm -f "$f"; echo "NO $c $x"; }; sleep 1; done < u.txt
+          ls -la cfb; zip -qr sbr__ncaaf.zip cfb; gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber sbr__ncaaf.zip
