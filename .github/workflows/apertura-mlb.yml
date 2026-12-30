@@ -1,14 +1,11 @@
 name: apertura-mlb
 on: { workflow_dispatch: }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
-  osm:
+  om:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "scripts/comite" }
-      - env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          mkdir -p salida; python3 scripts/comite/beisbol_uni2/osm.py scripts/comite/primavera_campos/sedes.json salida/primavera__osm.json
-          gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber salida/primavera__osm.json
+        with: { sparse-checkout: "scripts/comite/temperatura_rara" }
+      - run: python3 scripts/comite/temperatura_rara/comprueba_om.py

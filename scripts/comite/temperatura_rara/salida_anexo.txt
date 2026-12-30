@@ -1,0 +1,18 @@
+cuota de apertura real en 0.839 media 1.886 casas {'ESPN BET': 109, 'DraftKings': 30, 'DraftKings (old)': 10, 'BetfairSportsbook': 10, 'Caesars Sportsbook (Colorado)': 5, 'SugarHouse': 4}
+1. cuota real n  168 ac 64.3% ROI +20.9% z +2.97
+2. z por día (np.float64(2.62), 66) | por día y estado aproximado (np.float64(2.77), 106)
+3. previsión > 10 °C (nuevos) n   84 ac 59.5% ROI +12.3% z +1.21 z día 1.09 | ≤ 10 °C n   84 ac 69.0% ROI +29.5% z +3.06
+   ≤ 10 °C y NO raro n  346 ac 60.3% ROI +12.8% z +2.59 | ≤ 10 °C todos n  430 ac 62.0% ROI +16.1% z +3.64 | cualquiera de las dos n  514 ac 61.6% ROI +15.5% z +3.82
+4. sin los 5 mejores días n  126 ac 57.9% ROI  +8.4% z +1.01 | días 66 en verde 38 en rojo 28
+   sin la mejor zona n  137 ac 61.3% ROI +15.6% z +1.96
+5. azar: media 5.5 % · supera al real 1.4 %
+6. una carrera peor n  168 ac 59.3% ROI +11.1% z +1.55 | media peor n  168 ac 62.5% ROI +16.4% z +2.37
+
+informativo
+ escalera {'+0': np.float64(64.3), '+1': np.float64(71.1), '+2': np.float64(78.3), '+3': np.float64(81.5), '+4': np.float64(83.2)}
+ por mes {'02': 'n   36 ac 75.0% ROI +43.4% z +3.06', '03': 'n   14 ac 85.7% ROI +64.1% z +3.36', '04': 'n   52 ac 59.6% ROI  +9.4% z +0.74', '05': 'n   59 ac 55.9% ROI  +5.5% z +0.45', '06': 'n 7'}
+ línea final n  168 ac 64.3% ROI +21.6% z +3.04 | la línea baja -0.13
+ viento ≥10 mph n   76 ac 65.8% ROI +22.3% z +2.18 | <10 n   92 ac 63.0% ROI +19.8% z +2.03
+ 9 entradas n  146 ac 69.2% ROI +30.1% z +4.13 | cortados n   22 ac 31.8% ROI -40.0% z -2.06
+ carreras − apertura -1.36 | todos -0.06
+ línea ≥13 n   77 ac 62.3% ROI +15.5% z +1.50 | <13 n   91 ac 65.9% ROI +25.5% z +2.65

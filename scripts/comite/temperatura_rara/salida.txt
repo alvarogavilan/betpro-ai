@@ -1,0 +1,23 @@
+
+##### UNIVERSITARIO: 5072 partidos · rareza: desv. 4.3 °C, ≥ 7,8 en 192, ≤ −7,8 en 179 · carreras − línea por °C: +0.093 (z +5.31)
+  la línea se mueve con la rareza: corr 0.092
+Más con calor raro   línea final            n  192 ac 48.4% ROI  -9.7% z -1.44 | a todos n 5072 ac 44.3% ROI -17.3% z -13.42 | media peor n  192 ac 44.1% ROI -16.6% z -2.57
+       {2023: 'n 1', 2024: 'n   52 ac 51.9% ROI  -2.4% z -0.18', 2025: 'n   81 ac 50.6% ROI  -5.6% z -0.53', 2026: 'n   58 ac 42.9% ROI -20.3% z -1.71'}
+       cortes {5: 'n  612 ac 48.5% ROI  -9.7% z -2.60', 6: 'n  402 ac 48.6% ROI  -9.3% z -2.01', 9: 'n  105 ac 49.0% ROI  -8.3% z -0.91', 10: 'n   54 ac 43.4% ROI -19.0% z -1.52'}
+Más con calor raro   APERTURA (principal)   n  191 ac 48.7% ROI  -8.9% z -1.32 | a todos n 4816 ac 45.4% ROI -14.9% z -11.16 | media peor n  191 ac 45.3% ROI -14.4% z -2.20
+       {2023: 'n 0', 2024: 'n   52 ac 50.0% ROI  -6.5% z -0.50', 2025: 'n   81 ac 51.9% ROI  -3.0% z -0.29', 2026: 'n   58 ac 43.1% ROI -19.4% z -1.58'}
+       cortes {5: 'n  609 ac 50.4% ROI  -5.7% z -1.50', 6: 'n  399 ac 51.1% ROI  -4.3% z -0.93', 9: 'n  104 ac 50.0% ROI  -6.5% z -0.71', 10: 'n   53 ac 47.2% ROI -11.8% z -0.91'}
+Menos con frío raro  línea final            n  179 ac 63.5% ROI +18.2% z +2.71 | a todos n 5072 ac 55.7% ROI  +3.8% z +2.91 | media peor n  179 ac 61.8% ROI +14.8% z +2.21
+       {2023: 'n   11 ac 50.0% ROI  -7.8% z -0.28', 2024: 'n   49 ac 65.3% ROI +20.7% z +1.63', 2025: 'n   89 ac 66.3% ROI +24.1% z +2.55', 2026: 'n   30 ac 56.7% ROI  +6.0% z +0.35'}
+       cortes {5: 'n  594 ac 61.2% ROI +13.9% z +3.73', 6: 'n  384 ac 59.9% ROI +11.6% z +2.48', 9: 'n  103 ac 66.0% ROI +23.0% z +2.63', 10: 'n   64 ac 62.5% ROI +16.3% z +1.43'}
+Menos con frío raro  APERTURA (principal)   n  168 ac 64.3% ROI +20.2% z +2.92 | a todos n 4816 ac 54.6% ROI  +2.0% z +1.52 | media peor n  168 ac 62.5% ROI +16.1% z +2.35
+       {2023: 'n 0', 2024: 'n   49 ac 65.3% ROI +22.1% z +1.72', 2025: 'n   89 ac 64.0% ROI +19.8% z +2.07', 2026: 'n   30 ac 63.3% ROI +18.4% z +1.10'}
+       cortes {5: 'n  562 ac 60.3% ROI +12.7% z +3.30', 6: 'n  364 ac 59.8% ROI +11.8% z +2.45', 9: 'n   94 ac 69.1% ROI +29.3% z +3.27', 10: 'n   57 ac 64.9% ROI +21.4% z +1.79'}
+
+##### PRIMAVERA MLB: 1390 partidos · rareza: desv. 3.5 °C, ≥ 7,8 en 16, ≤ −7,8 en 32 · carreras − línea por °C: +0.011 (z +0.29)
+Más con calor raro   línea final            n   16 ac 60.0% ROI +13.4% z +0.57 | a todos n 1390 ac 47.6% ROI  -9.0% z -3.56 | media peor n   16 ac 53.3% ROI  +0.9% z +0.04
+       {2022: 'n 7', 2025: 'n 9'}
+       cortes {5: 'n   81 ac 46.8% ROI  -9.9% z -0.94', 6: 'n   54 ac 49.1% ROI  -6.0% z -0.46', 9: 'n 1', 10: 'n 0'}
+Menos con frío raro  línea final            n   31 ac 57.1% ROI  +7.0% z +0.43 | a todos n 1390 ac 52.4% ROI  +0.3% z +0.11 | media peor n   31 ac 48.3% ROI  -7.9% z -0.47
+       {2021: 'n 8', 2023: 'n   17 ac 62.5% ROI +17.1% z +0.77', 2024: 'n 2', 2025: 'n 4'}
+       cortes {5: 'n  119 ac 61.1% ROI +16.3% z +1.94', 6: 'n   80 ac 57.3% ROI  +9.2% z +0.89', 9: 'n   22 ac 57.9% ROI  +8.2% z +0.43', 10: 'n   14 ac 53.8% ROI  +2.2% z +0.09'}
