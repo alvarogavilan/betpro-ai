@@ -17183,5 +17183,113 @@
   "lon": 5.7401,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "equipo|Oman Club|OMN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "OMN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al-Nahda|OMN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "OMN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Al-Seeb|OMN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "OMN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 23.6703,
+  "lon": 58.1891,
+  "fuente": "ciudad-equipo:Seeb",
+  "cubierta": false
+ },
+ "equipo|Sur Club|OMN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "OMN",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Sohar Club|OMN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "OMN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.3474,
+  "lon": 56.7094,
+  "fuente": "ciudad-equipo:Sohar",
+  "cubierta": false
+ },
+ "equipo|Nagaworld FC|KHM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "KHM",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Life FC SihanoukVille|KHM": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "KHM",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 10.6093,
+  "lon": 103.5296,
+  "fuente": "ciudad-equipo:Sihanoukville",
+  "cubierta": false
+ },
+ "Van Andel Arena|Grand Rapids, MI|USA": {
+  "nombre": "Van Andel Arena",
+  "ciudad": "Grand Rapids, MI",
+  "pais": "USA",
+  "capacidad": 10834,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.9624,
+  "lon": -85.6716,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hastings||": {
+  "nombre": "Hastings",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -39.6381,
+  "lon": 176.8492,
+  "fuente": "ciudad-equipo:Hastings",
+  "cubierta": false
+ },
+ "Flemington||": {
+  "nombre": "Flemington",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -37.785,
+  "lon": 144.928,
+  "fuente": "wikipedia:Flemington, Victoria",
+  "cubierta": false
  }
 }
