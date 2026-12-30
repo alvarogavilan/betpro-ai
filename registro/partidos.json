@@ -4813,5 +4813,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874431":{
+"id":"NCAAF:401874431",
+"liga":"NCAAF",
+"ko":1798763400.0,
+"home":"MIZ",
+"away":"BAY",
+"hn":[
+"Missouri",
+"Missouri Tigers",
+"Missouri",
+"Tigers"
+],
+"an":[
+"Baylor",
+"Baylor Bears",
+"Baylor",
+"Bears"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Houston",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
