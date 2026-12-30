@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401920958-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T02:02:41.755Z",
+ "inicio": "2026-12-30T02:02:41.000Z",
+ "partido": "Southern Illinois Salukis @ Arizona State Sun Devils",
+ "seleccion": "Menos de 151,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.55,
+ "resolver": {
+  "evento": "401920958",
+  "linea": 151.5,
+  "otras": [
+   149.5,
+   147.5
+  ]
+ },
+ "num": 10,
+ "msg": 459
+}
