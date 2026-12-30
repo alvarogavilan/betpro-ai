@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-29 23:35 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 00:21 UTC.
 
 ## Balance
 
@@ -19,9 +19,13 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | ncaab | Marist Red Foxes @ Mount St. Mary's Mountaineers | Menos de 132,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Quinnipiac Bobcats @ Rider Broncs | Menos de 146,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Fairleigh Dickinson Knights @ Villanova Wildcats | Menos de 150,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | Mississippi Valley State Delta Devils @ Baylor Bears | Menos de 147,5 puntos (árbitros) | 1,70 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | Maine Black Bears @ Brown Bears | Menos de 137,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | Delaware State Hornets @ Rutgers Scarlet Knights | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-29 | directo_lab | Benfica – Sporting CP | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-29 | directo_lab | Benfica – Sporting CP | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2026-12-29 | directo_lab | Southampton – West Ham United | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ❌ 0-3 | 0,00 € |
 | 2026-12-29 | directo_lab | Reading – Peterborough United | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ❌ 1-2 | 0,00 € |
 | 2026-12-29 | directo_lab | Bristol City – Stoke City | Menos de 3,5 goles del partido (iba 0-3, min 84) | 1,47 | 0 € | ✅ 0-3 | 0,00 € |
