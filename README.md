@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 21:47 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 21:58 UTC.
 
 ## Balance
 
@@ -19,6 +19,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | directo_lab | Ipswich Town – Chelsea | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Estoril – Alverca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Rangers – Dundee | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Kilmarnock – Falkirk | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
@@ -33,7 +35,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | directo_lab | Ipswich Town – Chelsea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Difaa El Jadida – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | St Johnstone – Heart of Midlothian | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | St Johnstone – Heart of Midlothian | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo | Aberdeen – Motherwell | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo_lab | Crystal Palace – AFC Bournemouth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo | Newcastle United – Nottingham Forest | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 0 € | ❌ 2-0 al descanso | no suma (precio sin confirmar) |
