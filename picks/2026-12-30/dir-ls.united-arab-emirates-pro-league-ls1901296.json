@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
  "cuota": 2.21,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.united-arab-emirates-pro-league",
   "evento": "ls1901296",
@@ -22,5 +22,8 @@
   "cuotaMenos": 2.02,
   "cuotaMenosNeta": 2
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 10', 15') · aviso en el min 25",
+ "liquidado": "2026-12-30T13:55:39.483Z"
 }
