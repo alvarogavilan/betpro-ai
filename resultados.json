@@ -3507,5 +3507,89 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-30T22:15:18.474Z"
+ },
+ "E0|2026-12-30|Aston Villa|Liverpool": {
+  "estado": "final",
+  "marcador": [
+   2,
+   5
+  ],
+  "goles": [
+   [
+    "21'",
+    "l"
+   ],
+   [
+    "26'",
+    "l"
+   ],
+   [
+    "45'+8'",
+    "v"
+   ],
+   [
+    "62'",
+    "v"
+   ],
+   [
+    "71'",
+    "v"
+   ],
+   [
+    "87'",
+    "v"
+   ],
+   [
+    "89'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "26'",
+   "A": "87'"
+  },
+  "espn": "401879194",
+  "nombres_espn": [
+   "Aston Villa",
+   "Liverpool"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T23:58:53.360Z"
+ },
+ "E0|2026-12-30|Ipswich|Chelsea": {
+  "estado": "final",
+  "marcador": [
+   0,
+   4
+  ],
+  "goles": [
+   [
+    "37'",
+    "v"
+   ],
+   [
+    "50'",
+    "v"
+   ],
+   [
+    "78'",
+    "v"
+   ],
+   [
+    "83'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "50'"
+  },
+  "espn": "401879189",
+  "nombres_espn": [
+   "Ipswich Town",
+   "Chelsea"
+  ],
+  "fuente": "scoreboard",
+  "t": "2026-12-30T23:58:53.360Z"
  }
 }
