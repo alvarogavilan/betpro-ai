@@ -17711,5 +17711,65 @@
   "lon": -111.849,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "SoFi Stadium|Inglewood, CA|USA": {
+  "nombre": "SoFi Stadium",
+  "ciudad": "Inglewood, CA",
+  "pais": "USA",
+  "capacidad": 70240,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.9535,
+  "lon": -118.3387,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "John E. Worthen Arena|Muncie, IN|USA": {
+  "nombre": "John E. Worthen Arena",
+  "ciudad": "Muncie, IN",
+  "pais": "USA",
+  "capacidad": 11500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.2073,
+  "lon": -85.4064,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "McCarthey Athletic Center|Spokane, WA|USA": {
+  "nombre": "McCarthey Athletic Center",
+  "ciudad": "Spokane, WA",
+  "pais": "USA",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.6653,
+  "lon": -117.3992,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Uttoxeter||": {
+  "nombre": "Uttoxeter",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.898,
+  "lon": -1.86,
+  "fuente": "wikipedia:Uttoxeter",
+  "cubierta": false
+ },
+ "Warwick||": {
+  "nombre": "Warwick",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.28,
+  "lon": -1.59,
+  "fuente": "wikipedia:Warwick",
+  "cubierta": false
  }
 }
