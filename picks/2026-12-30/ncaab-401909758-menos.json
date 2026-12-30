@@ -7,7 +7,7 @@
  "seleccion": "Menos de 147,5 puntos (árbitros)",
  "cuota": 1.7,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "mercado": 1.7,
  "resolver": {
   "evento": "401909758",
@@ -18,5 +18,19 @@
   ]
  },
  "num": 3,
- "msg": 448
+ "msg": 448,
+ "marcador": "112-49",
+ "detalle": "161 puntos (línea 147,5)",
+ "otras": [
+  {
+   "linea": 149.5,
+   "estado": "perdida"
+  },
+  {
+   "linea": 145.5,
+   "estado": "perdida"
+  }
+ ],
+ "liquidado": "2026-12-30T02:12:15.279Z",
+ "avisado": "2026-12-30T02:12:15.279Z"
 }
