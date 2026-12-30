@@ -17771,5 +17771,29 @@
   "lon": -1.59,
   "fuente": "wikipedia:Warwick",
   "cubierta": false
+ },
+ "The Pit|Albuquerque, NM|USA": {
+  "nombre": "The Pit",
+  "ciudad": "Albuquerque, NM",
+  "pais": "USA",
+  "capacidad": 15411,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.067,
+  "lon": -106.6345,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Punchestown||": {
+  "nombre": "Punchestown",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.1918,
+  "lon": -6.6284,
+  "fuente": "wikipedia:Punchestown Longstone",
+  "cubierta": false
  }
 }

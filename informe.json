@@ -1,5 +1,5 @@
 {
- "t": "2026-12-30T17:36:11Z",
+ "t": "2026-12-30T18:34:38Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -82,16 +82,16 @@
    "american_football_match": 3,
    "ice_hockey_match": 62,
    "football_match": 59,
-   "tennis_match": 24,
+   "tennis_match": 26,
    "horse_racing_race": 156,
-   "greyhound_racing_race": 324
+   "greyhound_racing_race": 326
   },
   "2026-12-31": {
    "american_football_match": 4,
    "football_match": 15,
    "ice_hockey_match": 26,
-   "basketball_match": 48,
-   "horse_racing_race": 61,
+   "basketball_match": 49,
+   "horse_racing_race": 70,
    "greyhound_racing_race": 2
   },
   "2027-01-01": {
@@ -111,7 +111,7 @@
   },
   "2027-01-03": {
    "american_football_match": 2,
-   "tennis_match": 1
+   "tennis_match": 2
   }
  },
  "con_prevision_por_dia": {
@@ -123,11 +123,11 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 432,
-  "2026-12-31": 72,
+  "2026-12-30": 434,
+  "2026-12-31": 81,
   "2027-01-01": 47,
   "2027-01-02": 128,
-  "2027-01-03": 2
+  "2027-01-03": 3
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -138,13 +138,13 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 681,
-  "2026-12-31": 144,
+  "2026-12-30": 689,
+  "2026-12-31": 152,
   "2027-01-01": 65,
   "2027-01-02": 143,
-  "2027-01-03": 3
+  "2027-01-03": 4
  },
- "eventos_con_resultado": 4292,
+ "eventos_con_resultado": 4321,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5179,18 +5179,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 238,
+   "senales": 239,
    "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 22
    },
    "anticipada": {
-    "n": 210,
-    "roi": -2.6,
-    "z": -0.4,
-    "acierto": 52.9,
-    "ganancia_u": -5.53,
+    "n": 211,
+    "roi": -2.0,
+    "z": -0.3,
+    "acierto": 53.1,
+    "ganancia_u": -4.16,
     "clv": null,
     "n_clv": 0
    },
@@ -5200,28 +5200,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45520120",
-     "nombre": "Bromley vs Oxford Utd",
-     "min": 20,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.72,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 21.2,
-      "racha_actual_kmh": 42.1,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 10.6,
-      "hora_obs": "2026-12-29T20:00",
-      "min": 20,
-      "viento_pre_kmh": 22.0,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -0.8
-     }
-    },
     {
      "ev": "45521305",
      "nombre": "Boston United vs Harrogate Town",
@@ -5528,6 +5506,28 @@
       "viento_pre_kmh": 6.5,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 1.3
+     }
+    },
+    {
+     "ev": "45526547",
+     "nombre": "Al-Seeb vs Al-Shabab",
+     "min": 20,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.4,
+     "res": "g",
+     "g": 1.372,
+     "tiempo": {
+      "viento_actual_kmh": 17.9,
+      "racha_actual_kmh": 35.6,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 22.6,
+      "hora_obs": "2026-12-30T15:30",
+      "min": 20,
+      "viento_pre_kmh": 16.0,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 1.9
      }
     }
    ]
@@ -7036,11 +7036,11 @@
     "n_clv": 218
    },
    "cierre": {
-    "n": 332,
-    "roi": -22.1,
-    "z": -3.05,
-    "acierto": 29.5,
-    "ganancia_u": -73.25
+    "n": 333,
+    "roi": -22.3,
+    "z": -3.09,
+    "acierto": 29.4,
+    "ganancia_u": -74.25
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7767,11 +7767,11 @@
     "n_clv": 349
    },
    "cierre": {
-    "n": 629,
-    "roi": -14.9,
-    "z": -3.36,
-    "acierto": 35.0,
-    "ganancia_u": -93.7
+    "n": 633,
+    "roi": -15.4,
+    "z": -3.49,
+    "acierto": 34.8,
+    "ganancia_u": -97.7
    },
    "pasa": false,
    "clv_apoya": false,
