@@ -16982,7 +16982,7 @@
   "ciudad": "Northern Ireland",
   "pais": "IRL",
   "capacidad": 6000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -17003,7 +17003,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -17015,5 +17015,101 @@
   "intentos": 2,
   "v": 4,
   "cubierta": true
+ },
+ "Stadio Olimpico di Roma|Italy|ITA": {
+  "nombre": "Stadio Olimpico di Roma",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 70634,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.9339,
+  "lon": 12.4548,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Estadio Anoeta|Spain|ESP": {
+  "nombre": "Estadio Anoeta",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 32300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.3014,
+  "lon": -1.9736,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Dean Court|England|GB-ENG": {
+  "nombre": "Dean Court",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 11464,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.7353,
+  "lon": -1.8383,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estadio José Zorrilla|Spain|ESP": {
+  "nombre": "Estadio José Zorrilla",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 26512,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.644,
+  "lon": -4.763,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Dexcom Stadium|Galway|IRL": {
+  "nombre": "Dexcom Stadium",
+  "ciudad": "Galway",
+  "pais": "IRL",
+  "capacidad": 12500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.279,
+  "lon": -9.0397,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Kingston Park|Newcastle upon Tyne|ENG": {
+  "nombre": "Kingston Park",
+  "ciudad": "Newcastle upon Tyne",
+  "pais": "ENG",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.0186,
+  "lon": -1.6722,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Welford Road Stadium|Leicester|ENG": {
+  "nombre": "Welford Road Stadium",
+  "ciudad": "Leicester",
+  "pais": "ENG",
+  "capacidad": 25849,
+  "intentos": 1,
+  "v": 4,
+  "lat": 52.6242,
+  "lon": -1.1331,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Cardiff Arms Park|Cardiff|WAL": {
+  "nombre": "Cardiff Arms Park",
+  "ciudad": "Cardiff",
+  "pais": "WAL",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.4797,
+  "lon": -3.1836,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
