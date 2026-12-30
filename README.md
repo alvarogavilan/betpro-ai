@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 20:30 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 20:41 UTC.
 
 ## Balance
 
@@ -19,6 +19,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Difaa El Jadida – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | St Johnstone – Heart of Midlothian | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo | Aberdeen – Motherwell | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 0 € | ⏳  |  |
@@ -32,9 +33,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | ncaab | Stanford Cardinal @ Notre Dame Fighting Irish | Menos de 144,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Hapoel Ramat Gan – Hapoel Tel Aviv | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Hapoel Haifa – Maccabi Netanya | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
-| 2026-12-30 | directo_lab | Newroz – Erbil | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Widad Temara – Raja Casablanca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Al Quwa Al Jawiya – Al-Jolan SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Newroz – Erbil | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
+| 2026-12-30 | directo_lab | Widad Temara – Raja Casablanca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
+| 2026-12-30 | directo_lab | Al Quwa Al Jawiya – Al-Jolan SC | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ✅ 1-0 | 0,00 € |
 | 2026-12-30 | directo_lab | Widad Temara – Raja Casablanca | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Al-Jazira – Baniyas | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 2-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Al Naft – Al Zawraa | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ❌ 1-2 | 0,00 € |
