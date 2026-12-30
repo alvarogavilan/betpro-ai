@@ -1,0 +1,80 @@
+
+=== FÚTBOL: 170997 partidos, con normal 118080; base {'p:mas': '30364   -4.0% z-7.26', 'p:menos': '30364   -7.1% z-12.45', 'p:ah_loc': '30287   -3.9% z-7.71', 'p:ah_vis': '30287   -2.9% z-5.78', 'p:empate': '30364   -5.7% z-6.09', 'p:fav': '30364   -4.8% z-8.48', 'p:nofav': '30364  -13.9% z-14.25'}
+     temp ≥ normal +5       p:mas      ENTRENO  2419   -6.0% z-3.08 | ELEGIR  1914   -7.6% z-3.44
+     temp ≥ normal +5       p:menos    ENTRENO  2419   -8.4% z-4.37 | ELEGIR  1914   -5.1% z-2.32
+     temp ≥ normal +5       p:ah_loc   ENTRENO  2419   -5.8% z-3.26 | ELEGIR  1910   -2.9% z-1.46
+     temp ≥ normal +5       p:ah_vis   ENTRENO  2419   -3.7% z-2.10 | ELEGIR  1910   -3.1% z-1.54
+     temp ≥ normal +5       p:empate   ENTRENO  2419   -7.9% z-2.43 | ELEGIR  1917   -6.6% z-1.81
+     temp ≥ normal +5       p:fav      ENTRENO  2418   -3.9% z-1.92 | ELEGIR  1917   -7.3% z-3.21
+     temp ≥ normal +5       p:nofav    ENTRENO  2418   -6.0% z-1.58 | ELEGIR  1917   -4.6% z-1.10
+     temp ≥ normal +8       p:mas      ENTRENO   529   -5.0% z-1.20 | ELEGIR   395   -4.3% z-0.89
+     temp ≥ normal +8       p:menos    ENTRENO   529   -9.3% z-2.29 | ELEGIR   395   -8.0% z-1.66
+     temp ≥ normal +8       p:ah_loc   ENTRENO   529   -3.9% z-1.04 | ELEGIR   393   +2.9% z+0.67
+     temp ≥ normal +8       p:ah_vis   ENTRENO   529   -5.8% z-1.59 | ELEGIR   393   -9.0% z-2.06
+     temp ≥ normal +8       p:empate   ENTRENO   529   -1.5% z-0.21 | ELEGIR   395   -5.6% z-0.71
+     temp ≥ normal +8       p:fav      ENTRENO   529   -4.8% z-1.11 | ELEGIR   395   -4.4% z-0.86
+     temp ≥ normal +8       p:nofav    ENTRENO   529  -14.8% z-2.05 | ELEGIR   395  -13.3% z-1.51
+     temp ≤ normal −5       p:mas      ENTRENO  1589   -7.4% z-3.10 | ELEGIR  1195  -10.0% z-3.55
+     temp ≤ normal −5       p:menos    ENTRENO  1589   -6.3% z-2.60 | ELEGIR  1195   -1.8% z-0.65
+     temp ≤ normal −5       p:ah_loc   ENTRENO  1588   -3.7% z-1.71 | ELEGIR  1187   -4.6% z-1.82
+     temp ≤ normal −5       p:ah_vis   ENTRENO  1588   -5.0% z-2.32 | ELEGIR  1187   -1.0% z-0.41
+     temp ≤ normal −5       p:empate   ENTRENO  1588  -14.3% z-3.57 | ELEGIR  1195   -8.0% z-1.76
+     temp ≤ normal −5       p:fav      ENTRENO  1588   -1.5% z-0.60 | ELEGIR  1195   -4.5% z-1.58
+     temp ≤ normal −5       p:nofav    ENTRENO  1588   -6.0% z-1.28 | ELEGIR  1195  -12.1% z-2.43
+     temp ≤ normal −8       p:mas      ENTRENO   215  -14.1% z-2.16 | ELEGIR   170  -16.8% z-2.22
+     temp ≤ normal −8       p:menos    ENTRENO   215   -3.0% z-0.47 | ELEGIR   170   +5.8% z+0.80
+     temp ≤ normal −8       p:ah_loc   ENTRENO   215  -11.4% z-1.95 | ELEGIR   166  -10.3% z-1.51
+     temp ≤ normal −8       p:ah_vis   ENTRENO   215   +2.0% z+0.35 | ELEGIR   166   +4.8% z+0.72
+     temp ≤ normal −8       p:empate   ENTRENO   215   -4.7% z-0.41 | ELEGIR   170  -17.0% z-1.44
+     temp ≤ normal −8       p:fav      ENTRENO   215  -10.7% z-1.59 | ELEGIR   170   -2.3% z-0.32
+     temp ≤ normal −8       p:nofav    ENTRENO   215   +3.9% z+0.29 | ELEGIR   170  -12.2% z-0.88
+     viento ≥ normal +10    p:mas      ENTRENO  3421   -8.6% z-5.26 | ELEGIR  2961   -8.3% z-4.64
+     viento ≥ normal +10    p:menos    ENTRENO  3421   -5.6% z-3.49 | ELEGIR  2961   -2.8% z-1.60
+     viento ≥ normal +10    p:ah_loc   ENTRENO  3417   -3.6% z-2.46 | ELEGIR  2947   -1.4% z-0.90
+     viento ≥ normal +10    p:ah_vis   ENTRENO  3417   -5.7% z-3.88 | ELEGIR  2947   -5.1% z-3.21
+     viento ≥ normal +10    p:empate   ENTRENO  3420   -8.7% z-3.16 | ELEGIR  2962   -6.7% z-2.30
+     viento ≥ normal +10    p:fav      ENTRENO  3418   -5.8% z-3.46 | ELEGIR  2960   -5.6% z-3.05
+     viento ≥ normal +10    p:nofav    ENTRENO  3418   -1.8% z-0.52 | ELEGIR  2960   -9.0% z-2.75
+     viento ≥ normal +15    p:mas      ENTRENO  1674   -6.0% z-2.55 | ELEGIR  1503  -10.3% z-4.11
+     viento ≥ normal +15    p:menos    ENTRENO  1674   -6.9% z-2.94 | ELEGIR  1503   -0.8% z-0.32
+     viento ≥ normal +15    p:ah_loc   ENTRENO  1674   -6.2% z-2.93 | ELEGIR  1493   -0.2% z-0.09
+     viento ≥ normal +15    p:ah_vis   ENTRENO  1674   -3.0% z-1.43 | ELEGIR  1493   -6.5% z-2.87
+     viento ≥ normal +15    p:empate   ENTRENO  1673   -9.4% z-2.38 | ELEGIR  1503   -8.1% z-2.00
+     viento ≥ normal +15    p:fav      ENTRENO  1671   -8.2% z-3.43 | ELEGIR  1501   -3.5% z-1.38
+     viento ≥ normal +15    p:nofav    ENTRENO  1671   +3.1% z+0.64 | ELEGIR  1501  -10.7% z-2.34
+     lluvia rara ≥2 mm      p:mas      ENTRENO  1883   -3.0% z-1.35 | ELEGIR  1571   +1.0% z+0.40
+     lluvia rara ≥2 mm      p:menos    ENTRENO  1883  -11.8% z-5.45 | ELEGIR  1571  -12.2% z-5.05
+     lluvia rara ≥2 mm      p:ah_loc   ENTRENO  1883   -4.6% z-2.30 | ELEGIR  1567   -1.3% z-0.60
+     lluvia rara ≥2 mm      p:ah_vis   ENTRENO  1883   -4.8% z-2.40 | ELEGIR  1567   -4.3% z-1.97
+     lluvia rara ≥2 mm      p:empate   ENTRENO  1883  -11.2% z-3.05 | ELEGIR  1573  -10.7% z-2.72
+     lluvia rara ≥2 mm      p:fav      ENTRENO  1883   -3.3% z-1.42 | ELEGIR  1572   -4.2% z-1.71
+     lluvia rara ≥2 mm      p:nofav    ENTRENO  1883   -5.9% z-1.40 | ELEGIR  1572   -7.2% z-1.57
+NFL temporadas 2007 2021
+
+=== NFL: 2786 partidos, con normal 1963; base {'mas': '  536   -9.4% z-2.25', 'menos': '  536   +4.1% z+0.98', 'loc': '  536   -6.0% z-1.45', 'vis': '  536   +1.1% z+0.27'}
+     temp ≥ normal +5       mas        ENTRENO   126   -2.3% z-0.27 | ELEGIR   126  -11.9% z-1.38
+     temp ≥ normal +5       menos      ENTRENO   126   -1.5% z-0.17 | ELEGIR   126   +6.7% z+0.78
+     temp ≥ normal +5       loc        ENTRENO   126   -3.2% z-0.36 | ELEGIR   126   +5.6% z+0.65
+     temp ≥ normal +5       vis        ENTRENO   126   -0.8% z-0.09 | ELEGIR   126   -9.4% z-1.09
+     temp ≥ normal +8       mas        ENTRENO    55   +4.6% z+0.35 | ELEGIR    52   -2.4% z-0.18
+     temp ≥ normal +8       menos      ENTRENO    55   -8.8% z-0.67 | ELEGIR    52   -2.5% z-0.18
+     temp ≥ normal +8       loc        ENTRENO    55  +15.0% z+1.15 | ELEGIR    52   +2.5% z+0.19
+     temp ≥ normal +8       vis        ENTRENO    55  -17.3% z-1.33 | ELEGIR    52   -7.4% z-0.55
+     temp ≤ normal −5       mas        ENTRENO   112   -5.7% z-0.62 | ELEGIR    91  -10.5% z-1.03
+     temp ≤ normal −5       menos      ENTRENO   112   +1.1% z+0.12 | ELEGIR    91   +5.3% z+0.52
+     temp ≤ normal −5       loc        ENTRENO   112   -9.6% z-1.05 | ELEGIR    91   +2.2% z+0.22
+     temp ≤ normal −5       vis        ENTRENO   112   +5.9% z+0.64 | ELEGIR    91   -6.6% z-0.65
+     temp ≤ normal −8       mas        ENTRENO    35   +0.5% z+0.03 | ELEGIR    31  -25.1% z-1.46
+     temp ≤ normal −8       menos      ENTRENO    35   -5.0% z-0.31 | ELEGIR    31  +19.1% z+1.10
+     temp ≤ normal −8       loc        ENTRENO    35   -0.9% z-0.06 | ELEGIR    31  -20.9% z-1.21
+     temp ≤ normal −8       vis        ENTRENO    35   -4.8% z-0.29 | ELEGIR    31  +17.0% z+0.98
+     viento ≥ normal +10    mas        ENTRENO    86  -12.7% z-1.21 | ELEGIR    52  -20.0% z-1.52
+     viento ≥ normal +10    menos      ENTRENO    86   +8.7% z+0.82 | ELEGIR    52  +14.2% z+1.07
+     viento ≥ normal +10    loc        ENTRENO    86   +2.4% z+0.23 | ELEGIR    52  -25.9% z-1.95
+     viento ≥ normal +10    vis        ENTRENO    86   -5.2% z-0.50 | ELEGIR    52  +22.7% z+1.72
+     viento ≥ normal +15    mas        ENTRENO    36  -18.3% z-1.12 | ELEGIR    19   +0.0% z+0.00
+     viento ≥ normal +15    menos      ENTRENO    36  +15.0% z+0.91 | ELEGIR    19   +0.0% z+0.00
+     viento ≥ normal +15    loc        ENTRENO    36   +7.2% z+0.44 | ELEGIR    19   +0.0% z+0.00
+     viento ≥ normal +15    vis        ENTRENO    36   -9.1% z-0.55 | ELEGIR    19   +0.0% z+0.00
+
+Pasan 0 de 73; corte ciego z ≥ 1.65
