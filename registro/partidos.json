@@ -4704,6 +4704,46 @@
 "hs":0.0,
 "as_":0.0,
 "fin":false,
+"hitos":[
+"h24"
+],
+"control":false,
+"vientos":{
+"h24":[
+10.1,
+17.7,
+0.0
+]
+},
+"wind":10.1,
+"gust":17.7,
+"lluvia":0.0
+},
+"NCAAF:401874396":{
+"id":"NCAAF:401874396",
+"liga":"NCAAF",
+"ko":1798743600.0,
+"home":"UCLA",
+"away":"SMU",
+"hn":[
+"UCLA",
+"UCLA Bruins",
+"UCLA",
+"Bruins"
+],
+"an":[
+"SMU",
+"SMU Mustangs",
+"SMU",
+"Mustangs"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"El Paso",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
 "hitos":[],
 "control":false
 }
