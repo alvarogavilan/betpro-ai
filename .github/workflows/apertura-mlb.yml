@@ -2,12 +2,11 @@ name: apertura-mlb
 on: { workflow_dispatch: }
 permissions: { contents: write }
 jobs:
-  ncaab:
-    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+  beisuni:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "scripts/comite/apertura_todo\nscripts/comite/nba_fondo" }
+        with: { sparse-checkout: "scripts/comite/beisbol_uni2" }
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: python3 scripts/comite/apertura_todo/descarga.py ${{ matrix.n }} 16 && gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber apertura__ncaab_*.gz
+        run: python3 scripts/comite/beisbol_uni2/tiempo26.py && gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber salida/beisuni2__tiempo26.json
