@@ -4666,5 +4666,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874429":{
+"id":"NCAAF:401874429",
+"liga":"NCAAF",
+"ko":1798736400.0,
+"home":"NEB",
+"away":"FLA",
+"hn":[
+"Nebraska",
+"Nebraska Cornhuskers",
+"Nebraska",
+"Cornhuskers"
+],
+"an":[
+"Florida",
+"Florida Gators",
+"Florida",
+"Gators"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Tampa",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
