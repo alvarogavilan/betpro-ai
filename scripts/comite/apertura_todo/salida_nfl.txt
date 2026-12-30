@@ -1,0 +1,17 @@
+#### nfl SBR 4025 ENTRENO ≤ 2013 ELEGIR ≤ 2017 · ESPN 1648 con salida 0
+t A coef {'t1': np.float64(0.502), 't2': np.float64(0.425), 't3': np.float64(0.066), 't4': np.float64(-0.072), 't5': np.float64(-0.008), 't6': np.float64(0.111), 't7': np.float64(0.161), 't8': np.float64(0.0), '1': np.float64(-0.12)} corr con el movimiento {1: np.float64(0.349), 2: np.float64(0.333), 3: np.float64(0.383)}
+nfl tA 0.05 t+    77  +21.6% z+2.09 |    10   +0.0% z+0.00     CIERRE  +9.2(+0.9)  +0.0(+0.0)
+nfl tA 0.05 t-    77   +3.2% z+0.30 |    44   +2.1% z+0.15     CIERRE  -5.8(-0.5)  -6.6(-0.5)
+nfl tA 0.10 t+   153  +10.5% z+1.39 |    35   -7.3% z-0.45     CIERRE  +3.0(+0.4) -18.2(-1.1)
+nfl tA 0.10 t-   153   +8.7% z+1.17 |   109   -1.8% z-0.20     CIERRE  +1.7(+0.2) -12.3(-1.4)
+t B coef {'t1': np.float64(0.883), 't2': np.float64(0.72), 't3': np.float64(0.077), 't4': np.float64(0.182), 't5': np.float64(-0.603), 't6': np.float64(0.142), 't7': np.float64(-0.039), 't8': np.float64(0.0), '1': np.float64(0.934)} corr con el movimiento {1: np.float64(0.264), 2: np.float64(0.23), 3: np.float64(0.295)}
+nfl tB 0.05 t+    77  +11.7% z+1.10 |    37  -12.3% z-0.79     CIERRE  +6.7(+0.6) -14.7(-1.0)
+nfl tB 0.05 t-    77  +22.8% z+2.20 |    14   +0.0% z+0.00     CIERRE +14.0(+1.3)  +0.0(+0.0)
+nfl tB 0.10 t+   153  +14.3% z+1.90 |    89  -12.1% z-1.20     CIERRE  +6.8(+0.9) -18.4(-1.9)
+nfl tB 0.10 t-   153  +10.5% z+1.39 |    45   +6.1% z+0.43 | CIEGO    78  +12.7% z+1.21 FUERA     0   +0.0% z+0.00 media peor    78  +10.1% z+0.95    CIERRE  +4.2(+0.6)  -4.4(-0.3)  -0.7(-0.1)  +0.0(+0.0)
+s A coef {'s1': np.float64(0.291), 's2': np.float64(0.169), 's3': np.float64(0.229), 's4': np.float64(0.032), 's5': np.float64(0.0), '1': np.float64(-0.178)} corr con el movimiento {1: np.float64(0.214), 2: np.float64(0.196), 3: np.float64(0.408)}
+nfl sA 0.05 h     77   +8.0% z+0.76 |    17   +0.0% z+0.00     CIERRE  +2.9(+0.3)  +0.0(+0.0)
+nfl sA 0.10 h    153   -8.1% z-1.07 |    50  +18.5% z+1.45     CIERRE -14.4(-1.9) +10.9(+0.8)
+s B coef {'s1': np.float64(0.915), 's2': np.float64(0.363), 's3': np.float64(0.206), 's4': np.float64(0.325), 's5': np.float64(0.0), '1': np.float64(-0.065)} corr con el movimiento {1: np.float64(0.177), 2: np.float64(0.192), 3: np.float64(0.374)}
+nfl sB 0.05 h     77  +10.4% z+0.97 |    24   +0.0% z+0.00     CIERRE  +2.9(+0.3)  +0.0(+0.0)
+nfl sB 0.10 h    153  +13.0% z+1.73 |    54   +0.8% z+0.07 | CIEGO   133  +23.5% z+3.00 FUERA     0   +0.0% z+0.00 media peor   133  +21.3% z+2.69    CIERRE  +4.3(+0.6)  -6.2(-0.5)  +8.5(+1.0)
