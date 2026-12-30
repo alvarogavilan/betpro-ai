@@ -1,19 +1,19 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 02:12 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 03:00 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 37 | 16 | 21 | 3200 € | −733,50 € | -22,9 % |
+| **Total** | 38 | 17 | 21 | 3250 € | −705,00 € | -21,7 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 9 | 4 | 5 | 450 € | −136,00 € | -30,2 % |
+| ncaab | 10 | 5 | 5 | 500 € | −107,50 € | -21,5 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 37 | 16 | 21 | 3200 € | −733,50 € | -22,9 % |
+| 2026-12 | 38 | 17 | 21 | 3250 € | −705,00 € | -21,7 % |
 
 ## Picks
 
@@ -22,7 +22,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | ncaab | Southern Illinois Salukis @ Arizona State Sun Devils | Menos de 151,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | New Hampshire Wildcats @ Iowa State Cyclones | Menos de 138,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2026-12-30 | ncaab | Alcorn State Braves @ Vanderbilt Commodores | Menos de 170,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-30 | ncaab | LSU New Orleans Privateers @ Kansas Jayhawks | Menos de 159,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | LSU New Orleans Privateers @ Kansas Jayhawks | Menos de 159,5 puntos (árbitros) | 1,57 | 50 € | ✅ 93-58 | +28,50 € |
 | 2026-12-30 | ncaab | Marist Red Foxes @ Mount St. Mary's Mountaineers | Menos de 132,5 puntos (árbitros) | 1,57 | 50 € | ❌ 71-66 | −50,00 € |
 | 2026-12-30 | ncaab | Quinnipiac Bobcats @ Rider Broncs | Menos de 146,5 puntos (árbitros) | 1,57 | 50 € | ✅ 61-70 | +28,50 € |
 | 2026-12-30 | ncaab | Fairleigh Dickinson Knights @ Villanova Wildcats | Menos de 150,5 puntos (árbitros) | 1,57 | 50 € | ✅ 76-59 | no suma (precio sin confirmar) |
