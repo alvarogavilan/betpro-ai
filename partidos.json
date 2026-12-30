@@ -5788,7 +5788,7 @@
    "local": "Coventry",
    "visitante": "Brentford"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2026-12-30|Crystal Palace|Bournemouth": {
   "div": "E0",
@@ -5801,7 +5801,7 @@
    "local": "Crystal Palace",
    "visitante": "Bournemouth"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-29T12:47:22Z",
@@ -5896,7 +5896,7 @@
    "local": "Fulham",
    "visitante": "Arsenal"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2026-12-30|Man United|Sunderland": {
   "div": "E0",
@@ -5909,7 +5909,7 @@
    "local": "Man Utd",
    "visitante": "Sunderland"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-29T12:47:22Z",
@@ -6006,7 +6006,49 @@
    "local": "Newcastle",
    "visitante": "Nottm Forest"
   },
-  "fotos": 1
+  "fotos": 2,
+  "cand5": {
+   "H": {
+    "t": "2026-12-30T06:48:19Z",
+    "fd_modificado": "2026-12-29T11:12:24.000Z",
+    "fd_edad_h": 19.6,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2026-12-30",
+    "hora_uk": "19:30",
+    "inicio": "2026-12-30T19:30:00.000Z",
+    "local": "Newcastle",
+    "visitante": "Nott'm Forest",
+    "sm_evento": "sm-45509306",
+    "sm_local": "Newcastle",
+    "sm_visitante": "Nottm Forest",
+    "lado": "H",
+    "equipo": "Newcastle",
+    "b365": 2.1,
+    "max": 2.12,
+    "avg": 2.07,
+    "bfe_fd": 2.2,
+    "lay": 2.14,
+    "vl": 4031,
+    "back_sm": 2.12,
+    "lay_stake": 0.9906,
+    "riesgo_lay": 1.1292,
+    "ql": -0.0292,
+    "si_promo": 2.0708,
+    "candidato": false,
+    "p_promo": 0.0195,
+    "ql5": -0.0455,
+    "ev5": -0.0046,
+    "candidato2": false,
+    "ql2": -0.0292,
+    "ev2": 0.0117,
+    "candidato5": true,
+    "justa": 0.4524,
+    "ev3": -0.0089,
+    "cuota_min3": 2.15,
+    "candidato3": false
+   }
+  }
  },
  "E0|2026-12-30|Aston Villa|Liverpool": {
   "div": "E0",
@@ -6019,7 +6061,7 @@
    "local": "Aston Villa",
    "visitante": "Liverpool"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-29T12:47:22Z",
@@ -6101,6 +6143,90 @@
     "cuota_min3": 2.48,
     "candidato3": true
    }
+  },
+  "cand2": {
+   "H": {
+    "t": "2026-12-30T06:48:19Z",
+    "fd_modificado": "2026-12-29T11:12:24.000Z",
+    "fd_edad_h": 19.6,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2026-12-30",
+    "hora_uk": "20:15",
+    "inicio": "2026-12-30T20:15:00.000Z",
+    "local": "Aston Villa",
+    "visitante": "Liverpool",
+    "sm_evento": "sm-45509303",
+    "sm_local": "Aston Villa",
+    "sm_visitante": "Liverpool",
+    "lado": "H",
+    "equipo": "Aston Villa",
+    "b365": 2.55,
+    "max": 2.63,
+    "avg": 2.52,
+    "bfe_fd": 2.68,
+    "lay": 2.62,
+    "vl": 1484,
+    "back_sm": 2.6,
+    "lay_stake": 0.9808,
+    "riesgo_lay": 1.5888,
+    "ql": -0.0388,
+    "si_promo": 2.5112,
+    "candidato": false,
+    "p_promo": 0.0295,
+    "ql5": -0.0574,
+    "ev5": 0.0178,
+    "candidato2": true,
+    "ql2": -0.0388,
+    "ev2": 0.0364,
+    "candidato5": true,
+    "justa": 0.3714,
+    "ev3": 0.0223,
+    "cuota_min3": 2.52,
+    "candidato3": true
+   }
+  },
+  "cand5": {
+   "H": {
+    "t": "2026-12-30T06:48:19Z",
+    "fd_modificado": "2026-12-29T11:12:24.000Z",
+    "fd_edad_h": 19.6,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2026-12-30",
+    "hora_uk": "20:15",
+    "inicio": "2026-12-30T20:15:00.000Z",
+    "local": "Aston Villa",
+    "visitante": "Liverpool",
+    "sm_evento": "sm-45509303",
+    "sm_local": "Aston Villa",
+    "sm_visitante": "Liverpool",
+    "lado": "H",
+    "equipo": "Aston Villa",
+    "b365": 2.55,
+    "max": 2.63,
+    "avg": 2.52,
+    "bfe_fd": 2.68,
+    "lay": 2.62,
+    "vl": 1484,
+    "back_sm": 2.6,
+    "lay_stake": 0.9808,
+    "riesgo_lay": 1.5888,
+    "ql": -0.0388,
+    "si_promo": 2.5112,
+    "candidato": false,
+    "p_promo": 0.0295,
+    "ql5": -0.0574,
+    "ev5": 0.0178,
+    "candidato2": true,
+    "ql2": -0.0388,
+    "ev2": 0.0364,
+    "candidato5": true,
+    "justa": 0.3714,
+    "ev3": 0.0223,
+    "cuota_min3": 2.52,
+    "candidato3": true
+   }
   }
  },
  "E0|2026-12-30|Ipswich|Chelsea": {
@@ -6114,7 +6240,7 @@
    "local": "Ipswich",
    "visitante": "Chelsea"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-29T12:47:22Z",
@@ -7358,7 +7484,7 @@
    "local": "Estoril",
    "visitante": "Alverca"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2026-12-30|Aberdeen|Motherwell": {
   "div": "SC0",
@@ -7371,7 +7497,7 @@
    "local": "Aberdeen",
    "visitante": "Motherwell"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2026-12-30|Dundee United|Celtic": {
   "div": "SC0",
@@ -7384,7 +7510,7 @@
    "local": "Dundee United",
    "visitante": "Celtic"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-29T12:47:22Z",
@@ -7439,7 +7565,7 @@
    "local": "Hibernian",
    "visitante": "St Mirren"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-29T12:47:22Z",
@@ -7481,6 +7607,90 @@
     "cuota_min3": 4.5,
     "candidato3": true
    }
+  },
+  "cand2": {
+   "A": {
+    "t": "2026-12-30T06:48:19Z",
+    "fd_modificado": "2026-12-29T11:12:24.000Z",
+    "fd_edad_h": 19.6,
+    "div": "SC0",
+    "liga": "Premiership (Escocia)",
+    "fecha": "2026-12-30",
+    "hora_uk": "19:45",
+    "inicio": "2026-12-30T19:45:00.000Z",
+    "local": "Hibernian",
+    "visitante": "St Mirren",
+    "sm_evento": "sm-45511734",
+    "sm_local": "Hibernian",
+    "sm_visitante": "St Mirren",
+    "lado": "A",
+    "equipo": "St Mirren",
+    "b365": 4.5,
+    "max": 4.7,
+    "avg": 4.49,
+    "bfe_fd": 4.8,
+    "lay": 4.6,
+    "vl": 117,
+    "back_sm": 4.5,
+    "lay_stake": 0.9825,
+    "riesgo_lay": 3.5371,
+    "ql": -0.0371,
+    "si_promo": 4.4629,
+    "candidato": false,
+    "p_promo": 0.0218,
+    "ql5": -0.0604,
+    "ev5": 0.0378,
+    "candidato2": true,
+    "ql2": -0.0371,
+    "ev2": 0.0611,
+    "candidato5": true,
+    "justa": 0.2027,
+    "ev3": 0.0102,
+    "cuota_min3": 4.5,
+    "candidato3": true
+   }
+  },
+  "cand5": {
+   "A": {
+    "t": "2026-12-30T06:48:19Z",
+    "fd_modificado": "2026-12-29T11:12:24.000Z",
+    "fd_edad_h": 19.6,
+    "div": "SC0",
+    "liga": "Premiership (Escocia)",
+    "fecha": "2026-12-30",
+    "hora_uk": "19:45",
+    "inicio": "2026-12-30T19:45:00.000Z",
+    "local": "Hibernian",
+    "visitante": "St Mirren",
+    "sm_evento": "sm-45511734",
+    "sm_local": "Hibernian",
+    "sm_visitante": "St Mirren",
+    "lado": "A",
+    "equipo": "St Mirren",
+    "b365": 4.5,
+    "max": 4.7,
+    "avg": 4.49,
+    "bfe_fd": 4.8,
+    "lay": 4.6,
+    "vl": 117,
+    "back_sm": 4.5,
+    "lay_stake": 0.9825,
+    "riesgo_lay": 3.5371,
+    "ql": -0.0371,
+    "si_promo": 4.4629,
+    "candidato": false,
+    "p_promo": 0.0218,
+    "ql5": -0.0604,
+    "ev5": 0.0378,
+    "candidato2": true,
+    "ql2": -0.0371,
+    "ev2": 0.0611,
+    "candidato5": true,
+    "justa": 0.2027,
+    "ev3": 0.0102,
+    "cuota_min3": 4.5,
+    "candidato3": true
+   }
   }
  },
  "SC0|2026-12-30|Kilmarnock|Falkirk": {
@@ -7494,7 +7704,7 @@
    "local": "Kilmarnock",
    "visitante": "Falkirk"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2026-12-30|Rangers|Dundee": {
   "div": "SC0",
@@ -7507,7 +7717,7 @@
    "local": "Rangers",
    "visitante": "Dundee"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-29T12:47:22Z",
@@ -7604,6 +7814,6 @@
    "local": "St Johnstone",
    "visitante": "Hearts"
   },
-  "fotos": 1
+  "fotos": 2
  }
 }
