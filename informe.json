@@ -1,5 +1,5 @@
 {
- "t": "2026-12-30T03:18:35Z",
+ "t": "2026-12-30T04:18:22Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -81,10 +81,10 @@
    "basketball_match": 116,
    "american_football_match": 3,
    "ice_hockey_match": 62,
-   "football_match": 41,
+   "football_match": 45,
    "tennis_match": 9,
-   "horse_racing_race": 70,
-   "greyhound_racing_race": 90
+   "horse_racing_race": 81,
+   "greyhound_racing_race": 95
   },
   "2026-12-31": {
    "american_football_match": 4,
@@ -102,7 +102,7 @@
   "2027-01-02": {
    "american_football_match": 1,
    "tennis_match": 8,
-   "football_match": 2,
+   "football_match": 3,
    "ice_hockey_match": 8
   }
  },
@@ -115,10 +115,10 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 161,
+  "2026-12-30": 168,
   "2026-12-31": 6,
   "2027-01-01": 47,
-  "2027-01-02": 11
+  "2027-01-02": 12
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -129,12 +129,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 353,
+  "2026-12-30": 369,
   "2026-12-31": 54,
   "2027-01-01": 57,
-  "2027-01-02": 19
+  "2027-01-02": 20
  },
- "eventos_con_resultado": 3945,
+ "eventos_con_resultado": 3981,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2384,8 +2384,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 85,
-   "pendientes": 5,
+   "senales": 86,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin precio": 2,
     "sin mercado": 2
@@ -5501,52 +5501,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 154,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 111,
-    "roi": -34.6,
-    "z": -2.99,
-    "acierto": 22.5,
-    "ganancia_u": -38.42,
-    "clv": -14.11,
-    "n_clv": 102
+    "n": 112,
+    "roi": -35.2,
+    "z": -3.07,
+    "acierto": 22.3,
+    "ganancia_u": -39.42,
+    "clv": -14.06,
+    "n_clv": 103
    },
    "cierre": {
-    "n": 166,
-    "roi": -3.5,
-    "z": -0.34,
-    "acierto": 38.0,
-    "ganancia_u": -5.89
+    "n": 168,
+    "roi": -3.7,
+    "z": -0.36,
+    "acierto": 38.1,
+    "ganancia_u": -6.18
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521383",
-     "nombre": "19:16",
-     "inicio": "2026-12-27T19:16:00Z",
-     "sel": "Uncle Dar",
-     "mercado": "win None",
-     "cuota": 3.449,
-     "res": "g",
-     "g": 2.4,
-     "tiempo": {
-      "viento_kmh": 11.0,
-      "viento_mph": 6.8,
-      "racha_kmh": 17.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 25.0,
-      "humedad": 67,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 33.5,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521391",
      "nombre": "19:38",
@@ -5697,6 +5675,28 @@
       "temp_c": 25.9,
       "humedad": 53,
       "lluvia_previa_24h": 9.1,
+      "lluvia_previa_72h": 20.5,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524939",
+     "nombre": "01:04",
+     "inicio": "2026-12-30T01:04:00Z",
+     "sel": "Pure Story",
+     "mercado": "win None",
+     "cuota": 3.65,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.2,
+      "viento_mph": 2.0,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 26.6,
+      "humedad": 50,
+      "lluvia_previa_24h": 9.0,
       "lluvia_previa_72h": 20.5,
       "lluvia_pendiente_mm": 0.0
      }
@@ -5867,52 +5867,30 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 154,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 111,
-    "roi": -33.6,
-    "z": -2.4,
-    "acierto": 18.0,
-    "ganancia_u": -37.35,
-    "clv": -7.68,
-    "n_clv": 105
+    "n": 112,
+    "roi": -34.2,
+    "z": -2.47,
+    "acierto": 17.9,
+    "ganancia_u": -38.35,
+    "clv": -7.8,
+    "n_clv": 106
    },
    "cierre": {
-    "n": 166,
-    "roi": -22.8,
-    "z": -1.7,
-    "acierto": 18.1,
-    "ganancia_u": -37.86
+    "n": 168,
+    "roi": -23.7,
+    "z": -1.79,
+    "acierto": 17.9,
+    "ganancia_u": -39.86
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521370",
-     "nombre": "19:08",
-     "inicio": "2026-12-27T19:08:00Z",
-     "sel": "Utterly",
-     "mercado": "win None",
-     "cuota": 4.9,
-     "res": "g",
-     "g": 3.822,
-     "tiempo": {
-      "viento_kmh": 3.0,
-      "viento_mph": 1.9,
-      "racha_kmh": 12.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.1,
-      "humedad": 70,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 35.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521383",
      "nombre": "19:16",
@@ -6085,6 +6063,28 @@
       "temp_c": 25.9,
       "humedad": 53,
       "lluvia_previa_24h": 9.1,
+      "lluvia_previa_72h": 20.5,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524939",
+     "nombre": "01:04",
+     "inicio": "2026-12-30T01:04:00Z",
+     "sel": "Zavision",
+     "mercado": "win None",
+     "cuota": 3.75,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.2,
+      "viento_mph": 2.0,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 26.6,
+      "humedad": 50,
+      "lluvia_previa_24h": 9.0,
       "lluvia_previa_72h": 20.5,
       "lluvia_pendiente_mm": 0.0
      }
@@ -6978,11 +6978,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 300,
-   "pendientes": 5,
+   "senales": 302,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 65,
+    "sin mercado": 66,
     "sin precio": 5
    },
    "anticipada": {
@@ -7710,8 +7710,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 693,
-   "pendientes": 22,
+   "senales": 694,
+   "pendientes": 23,
    "sin_apuesta": {
     "sin mercado": 314,
     "sin precio": 1

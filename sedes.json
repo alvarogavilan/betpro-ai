@@ -16447,7 +16447,7 @@
   "ciudad": null,
   "pais": "SAU",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -16461,6 +16461,18 @@
   "lat": -35.2931,
   "lon": 149.1269,
   "fuente": "wikipedia:Canberra",
+  "cubierta": false
+ },
+ "Unipol Domus|Italy|ITA": {
+  "nombre": "Unipol Domus",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 16416,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.2,
+  "lon": 9.1375,
+  "fuente": "smarkets+wikipedia",
   "cubierta": false
  }
 }
