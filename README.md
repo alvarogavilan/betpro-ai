@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:43 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 22:54 UTC.
 
 ## Balance
 
@@ -28,9 +28,9 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-30 | directo_lab | Aberdeen – Motherwell | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Hibernian – St Mirren | Menos de 1,5 goles del partido (iba 1-0, min 78) | 1,74 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Crystal Palace – AFC Bournemouth | Menos de 1,5 goles del partido (iba 0-1, min 81) | 1,60 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Coventry City – Brentford | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Manchester United – Sunderland | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2026-12-30 | directo_lab | Fulham – Arsenal | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Coventry City – Brentford | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ❌ 1-3 | 0,00 € |
+| 2026-12-30 | directo_lab | Manchester United – Sunderland | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ✅ 2-0 | 0,00 € |
+| 2026-12-30 | directo_lab | Fulham – Arsenal | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-30 | directo_lab | Lusitania Lourosa – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Ipswich Town – Chelsea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
