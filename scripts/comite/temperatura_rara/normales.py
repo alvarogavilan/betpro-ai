@@ -1,0 +1,5 @@
+"""Normales para el aviso: por campo, cada 5 días y paso de 3 h, en décimas de °C, con el ajuste por hora del examen ya sumado aparte. Uso: normales.py <dir trara> <salida.json>"""
+import sys,json,numpy as np,pandas as pd
+T=sys.argv[1]; Z=[np.load(T+f'/c{i}.npz',allow_pickle=True) for i in(1,2)]; R=np.concatenate([z['R'] for z in Z]); dia=np.concatenate([z['dia'] for z in Z]); k=Z[0]['k']; U=pd.read_pickle(T+'/uni_x.pkl'); h=U.t.dt.hour; g=(U.Tf-U.nor).groupby(h).agg(['mean','size']); us=set(U.lat.round(2).astype(str)+'_'+U.lon.round(2).astype(str)); D=list(range(43,180,5))
+C=[[*map(float,q.split('_')),[int(round(float(np.nanmean(R[abs(dia-d)<=12][:,j,i]))*10)) for d in D for j in range(5)]] for i,q in enumerate(k) if q in us]
+json.dump(dict(dias=[D[0],5,len(D)],horas=[int(x) for x in Z[0]['H']],ajuste={int(a):round(float(b['mean']),2) for a,b in g.iterrows() if b['size']>=20},media=round(float((U.Tf-U.nor).mean()),2),campos=C),open(sys.argv[2],'w'),separators=(',',':')); print(len(C),'campos',g['size'].to_dict())
