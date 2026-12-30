@@ -1,0 +1,22 @@
+{
+ "id": "dir-aus.1-401892111",
+ "tipo": "directo",
+ "enviado": "2026-12-30T09:07:43.340Z",
+ "inicio": "2026-12-30T09:07:43.340Z",
+ "partido": "Brisbane Roar FC – Perth Glory FC",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.17,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "aus.1",
+  "evento": "401892111",
+  "dia": "2026-12-30",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Brisbane Roar vs Perth Glory",
+  "sinMercado": true
+ },
+ "papel": true
+}
