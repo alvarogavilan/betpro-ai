@@ -4622,9 +4622,9 @@
 "neutral":true,
 "ciudad":"Nashville",
 "estado":"TN",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":20.0,
+"as_":27.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
