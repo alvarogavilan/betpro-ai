@@ -17663,5 +17663,53 @@
   "lon": -117.5662,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Liberty Bowl Memorial Stadium|Memphis, TN|USA": {
+  "nombre": "Liberty Bowl Memorial Stadium",
+  "ciudad": "Memphis, TN",
+  "pais": "USA",
+  "capacidad": 62380,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.1211,
+  "lon": -89.9774,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Jim and Nell Hawkins Indoor Tennis Center - Court 1|Waco, TX|USA": {
+  "nombre": "Jim and Nell Hawkins Indoor Tennis Center - Court 1",
+  "ciudad": "Waco, TX",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.5493,
+  "lon": -97.1467,
+  "fuente": "geocoding:Waco",
+  "cubierta": true
+ },
+ "T-Mobile Arena|Paradise|USA": {
+  "nombre": "T-Mobile Arena",
+  "ciudad": "Paradise",
+  "pais": "USA",
+  "capacidad": 18000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.1028,
+  "lon": -115.1783,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Rice-Eccles Stadium|Salt Lake City, UT|USA": {
+  "nombre": "Rice-Eccles Stadium",
+  "ciudad": "Salt Lake City, UT",
+  "pais": "USA",
+  "capacidad": 51444,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.7598,
+  "lon": -111.849,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
