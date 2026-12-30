@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, empuje, aperturaDe, REGLAS } from '../src/beisbol-tiempo.mjs';
+import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, empuje, aperturaDe, normalDe, gfsVispera, REGLAS } from '../src/beisbol-tiempo.mjs';
 import { resultado, textoDia } from '../src/liquidador.mjs';
 import { leer } from '../src/registro.mjs';
 import { especialistaDe } from '../src/vigilante.mjs';
@@ -63,4 +63,18 @@ test('calor en la MLB: usa la previsión de la víspera y la línea de apertura,
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CALOR'); assert.equal(r.resolver.lado, 'OVER');
   const J = (h, a, p = 9) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } }) });
   const x = await resultado(r, J(4, 3)); assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((y) => y.estado), ['perdida', 'perdida']); assert.equal((await resultado(r, J(3, 3))).estado, 'perdida'); assert.equal((await resultado(r, J(9, 8, 6))).estado, 'nula');
+});
+
+test('frío raro: compara la previsión GFS de la víspera con lo normal de ese campo y esas fechas', async () => {
+  const ini = '2027-02-27T18:05:00.000Z', n = normalDe(36.1, -86.8, ini); assert.ok(n > 6 && n < 18, String(n)); assert.equal(normalDe(0, 0, ini), null); assert.equal(normalDe(36.1, -86.8, '2027-09-27T18:05:00.000Z'), null);
+  assert.ok(normalDe(36.1, -86.8, '2027-05-27T18:05:00.000Z') > n + 8); assert.equal(pausaManual('BEISBOL_RARO', {}), null);
+  const G = (t) => ({ horas: Object.fromEntries([...Array(72)].map((_, i) => [new Date(hora0 + i * 3600e3).toISOString().slice(0, 13), Array(400).fill(t)])) });
+  assert.equal(gfsVispera(36.1, -86.8, ini, G(3)), 3); assert.equal(gfsVispera(36.1, -86.8, ini, { horas: {} }), null); assert.equal(gfsVispera(0, 0, ini, G(3)), null);
+  const D = { horas: { '2027-02-27T18': Array(400).fill(1), '2027-02-27T19': Array(400).fill(2), '2027-02-27T20': Array(400).fill(3) } };   // y media → hora par, como en el examen
+  assert.deepEqual(['T18:30', 'T19:30', 'T18:31', 'T19:29'].map((h) => gfsVispera(36.1, -86.8, `2027-02-27${h}:00Z`, D)), [1, 3, 2, 2]);
+  const L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), M = [], o = { ahora: T, f: red(25, 0, 0), enviar: async (t) => { M.push(t); return true; }, id: () => 9, sinc: () => {}, log: () => {}, pausa: (e) => e !== 'BEISBOL_RARO' };
+  const con = async (k, t, l = L()) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); if (t != null) fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify(G(t))); const r = await (await import(`../src/beisbol-tiempo.mjs?raro${k}`)).avisar(l, o); delete process.env.GFS_CAMPOS; return r; };
+  const l = L(); assert.equal(await con(0, null), 0); assert.equal(await con(1, n - 7.5), 0); assert.equal(await con(2, n - 8.5, l), 1); assert.equal(await con(3, n - 8.5, l), 0);
+  const t = M[0]; assert.ok(/FRÍO RARO/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,47') && /menos de lo normal/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_RARO'); assert.ok(r.importe > 0);
 });

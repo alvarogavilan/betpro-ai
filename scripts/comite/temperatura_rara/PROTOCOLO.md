@@ -21,3 +21,17 @@ Dudas: (a) el frío absoluto (≤ 10 °C) ya se había visto ganar en 2023-25 co
 5. Azar: repartir la rareza entre los partidos del mismo mes y año, 2.000 veces: se supera el ROI real en ≤ 2,5 %.
 6. Una carrera peor en la línea: ROI > −3 %.
 Informativo: segunda previsión (GFS de la madrugada del mismo día); línea segura (+1, +2, +3); por mes; viento; noche; juntando las dos reglas.
+
+# Resultado del anexo 1: pasa los seis
+1. Cuota real de apertura (84 % con cuota de la casa, media 1,89): **+20,9 %**, n 168, z 2,97. 2. Por día: z 2,62 (66 días). 3. Con más de 10 °C previstos (la regla vieja no los marcaba): +12,3 %, n 84 (z 1,21).
+4. Sin los 5 mejores días +8,4 % (z 1,01); sin la mejor zona +15,6 %. 5. Azar del mismo mes: lo supera el 1,4 %. 6. Una carrera peor: +11,1 %.
+Lo que hay que saber: 2026 solo tiene de abril a junio (30 apuestas); mayo da +5,5 % y abril +9,4 %, lo grande está en febrero y marzo (50 apuestas); sin los 5 mejores días queda en +8 %; un día juntó 18.
+Línea segura (+2 a 1,47): 77,4 % de acierto, 44 de 66 días en verde.
+
+# Anexo 2: la previsión en directo (escrito antes de ver el resultado)
+El aviso usa Open-Meteo `gfs_global` `previous_day1`; el examen, el GFS de S3. Se acepta si, en los 254 partidos de `muestra2026.json`, la diferencia tiene desviación ≤ 1,5 °C y coincide al menos el 75 % de los marcados. Si no, el aviso queda en papel hasta leer el GFS original.
+
+# Resultado del anexo 2: el atajo NO vale; el aviso lee el GFS original
+Open-Meteo: desviación 1,34 °C (pasa) pero coincide en 22 de los 30 marcados, 73 % (no llega al 75 %). Por eso `radar-betfair/src/gfs_campos.py` baja el GFS de la víspera de S3, igual que `previsto.py`.
+Comprobado en 7 días de 2024-26 (181 partidos) sin tocar la regla: diferencia máxima 0,07 °C, 12 avisos en el examen y los mismos 12 en directo.
+**Decisión: ACTIVA con 50 € desde febrero de 2027** (BEISBOL_RARO). Revisión el 06/05/2027: se para si n ≥ 40 y el rendimiento a la cuota mínima es peor que −10 %.

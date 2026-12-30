@@ -1,4 +1,4 @@
-# Béisbol con frío (universitario) y viento en contra (primavera de la MLB) → Menos; MLB con calor anormal → Más (con dinero). radar-betfair/src/beisbol-tiempo.mjs
+# Frío raro en el universitario → Menos (con dinero, febrero a junio; lee el GFS original de la víspera). Béisbol con frío (universitario) y viento en contra (primavera de la MLB) → Menos; MLB con calor anormal → Más (con dinero). radar-betfair/src/beisbol-tiempo.mjs
 # Las reglas en pausa solo apuntan en papel. De febrero a octubre, varias pasadas: el calor avisa entre 3 y 22 h antes.
 name: beisbol-tiempo
 on:
@@ -21,7 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: radar-betfair }
       - run: git clone -q --depth 5 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
+      - name: GFS de la víspera en los campos universitarios
+        continue-on-error: true
+        run: |
+          [ "$(date -u +%-m)" -gt 6 ] && exit 0
+          pip install -q eccodes numpy && python3 radar-betfair/src/gfs_campos.py radar-betfair/src/beisbol-uni-normales.json "$RUNNER_TEMP/gfs_campos.json"
       - env:
+          GFS_CAMPOS: ${{ runner.temp }}/gfs_campos.json
           PRUEBA: ${{ inputs.prueba }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
