@@ -4,9 +4,14 @@ permissions: { contents: write }
 jobs:
   beisuni:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "scripts/comite/beisbol_uni2" }
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: python3 scripts/comite/beisbol_uni2/tiempo26.py && gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber salida/beisuni2__tiempo26.json
+        run: |
+          mkdir -p salida; gh release download biblioteca-datos -R "$GITHUB_REPOSITORY" -p beisuni2__tiempo26.json -D salida || true
+          python3 scripts/comite/beisbol_uni2/tiempo26.py
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload biblioteca-datos -R "$GITHUB_REPOSITORY" --clobber salida/beisuni2__tiempo26.json
