@@ -55,3 +55,6 @@ En primavera el viento hacia dentro ≥ 10 → Menos da +32 % (n 58) en ENTRENO,
 ### Prueba en años no usados (26/12, `primavera_fisica.py`)
 Kalshi no tuvo totales de primavera en 2026 (solo ganador), así que no hay prueba de precio nueva. Efecto en carreras dentro del mismo campo y año, con la etiqueta oficial ≥ 5 mph en contra: **2015-19 −0,86 ± 0,30** (n 398), 2020-25 −1,26 ± 0,30, 2026 −0,67 ± 0,64 (n 110).
 El efecto existe, pero en los años limpios es más o menos la mitad que en los de la regla (previsto ≥ 6: −1,89). Lo esperable es bastante menos que +33,8 %. **Sigue en papel en 2027.**
+
+## Nota 30/12/2026 (ver `primavera_campos/PROTOCOLO.md`)
+Rehecho el viento de primavera con la previsión real de la víspera (GFS) y cuatro campos nuevos: +8,1 % (n 159, z 1,08), 2024-25 −6,0 %; campos nuevos −35,6 % (n 15). El +33,8 % de arriba salía de un tiempo casi real que no se tenía al apostar. Sigue en papel; no activar con los números antiguos.
