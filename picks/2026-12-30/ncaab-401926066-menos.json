@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401926066-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T19:02:39.679Z",
+ "inicio": "2026-12-30T19:01:45.000Z",
+ "partido": "New Haven Chargers @ Nebraska Cornhuskers",
+ "seleccion": "Menos de 143,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.59,
+ "resolver": {
+  "evento": "401926066",
+  "linea": 143.5,
+  "otras": [
+   141.5,
+   139.5
+  ]
+ },
+ "num": 12,
+ "msg": 468
+}
