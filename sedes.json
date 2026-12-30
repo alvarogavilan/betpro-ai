@@ -17639,5 +17639,29 @@
   "lon": 113.835,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Casino Del Sol Stadium|Tucson, AZ|USA": {
+  "nombre": "Casino Del Sol Stadium",
+  "ciudad": "Tucson, AZ",
+  "pais": "USA",
+  "capacidad": 56029,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.2288,
+  "lon": -110.9488,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Toyota arena|Ontario, CA|USA": {
+  "nombre": "Toyota arena",
+  "ciudad": "Ontario, CA",
+  "pais": "USA",
+  "capacidad": 10832,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.0729,
+  "lon": -117.5662,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
