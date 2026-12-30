@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401921830-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T01:06:42.326Z",
+ "inicio": "2026-12-30T01:06:18.000Z",
+ "partido": "Alcorn State Braves @ Vanderbilt Commodores",
+ "seleccion": "Menos de 170,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.67,
+ "resolver": {
+  "evento": "401921830",
+  "linea": 170.5,
+  "otras": [
+   168.5,
+   166.5
+  ]
+ },
+ "num": 8,
+ "msg": 455
+}
