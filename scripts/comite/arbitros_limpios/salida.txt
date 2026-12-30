@@ -1,0 +1,23 @@
+partidos con trío y línea 66050 | antes / después de dic-2018 27904 38146
+1) ¿Predice el pitido? correlación de la tendencia del trío con lo que se pita (residuo sin equipos)
+   antes A r_fta: car 0.1281 rec 0.1270 r_fou: car 0.1640 rec 0.1609
+   antes B r_fta: car 0.1557 rec 0.1584 r_fou: car 0.1958 rec 0.2005
+   antes C r_fta: car 0.1575 rec 0.1614 r_fou: car 0.2018 rec 0.2079
+   después A r_fta: car 0.1206 rec 0.1233 r_fou: car 0.1634 rec 0.1555
+   después B r_fta: car 0.1598 rec 0.1721 r_fou: car 0.2060 rec 0.2266
+   después C r_fta: car 0.1631 rec 0.1743 r_fou: car 0.2113 rec 0.2307
+2) Menos, 10 % más bajo
+  A ELECCIÓN (validación cruzada <2018) n  2791 55.2% ROI +5.4% z +3.02 | total +151.1 u
+      DESPUÉS n  3093 55.9% ROI +6.4% z +3.79 total +199.1 u | 18-21 n   827 55.8% ROI +6.4% z +1.95 | 21-26 n  2266 55.9% ROI +6.5% z +3.25
+      línea +4: acierta 65.4% | por temporada 2018:+10%(234) 2019:+10%(415) 2020:-8%(178) 2021:+12%(337) 2022:-8%(333) 2023:+3%(328) 2024:+11%(447) 2025:+11%(505) 2026:+7%(316)
+  B ELECCIÓN (validación cruzada <2018) n  2791 54.6% ROI +4.2% z +2.37 | total +118.6 u
+      DESPUÉS n  5491 54.7% ROI +4.2% z +3.32 total +232.8 u | 18-21 n  1281 55.5% ROI +5.9% z +2.23 | 21-26 n  4210 54.5% ROI +3.7% z +2.56
+      línea +4: acierta 64.4% | por temporada 2018:+17%(262) 2019:+7%(562) 2020:-1%(457) 2021:+10%(643) 2022:-5%(686) 2023:+3%(728) 2024:+5%(811) 2025:+5%(867) 2026:+5%(475)
+  C ELECCIÓN (validación cruzada <2018) n  2791 55.2% ROI +5.3% z +2.95 | total +147.3 u
+      DESPUÉS n  5322 54.5% ROI +3.9% z +3.02 total +208.3 u | 18-21 n  1548 56.1% ROI +7.1% z +2.96 | 21-26 n  3774 53.9% ROI +2.6% z +1.69
+      línea +4: acierta 64.2% | por temporada 2018:+13%(357) 2019:+8%(700) 2020:+2%(491) 2021:+7%(658) 2022:-5%(658) 2023:+2%(635) 2024:+4%(657) 2025:+4%(724) 2026:+5%(442)
+3) Qué cambia respecto a la activa
+   B antes comunes n  1829 55.5% ROI +5.9% z +2.66 | añade n   962 53.0% ROI +1.1% z +0.38 | quita n   962 54.8% ROI +4.5% z +1.48
+   B después comunes n  2502 56.0% ROI +6.7% z +3.55 | añade n  2989 53.6% ROI +2.2% z +1.26 | quita n   591 55.3% ROI +5.4% z +1.38
+   C antes comunes n  1749 55.4% ROI +5.6% z +2.50 | añade n  1042 54.8% ROI +4.7% z +1.59 | quita n  1042 55.0% ROI +5.0% z +1.71
+   C después comunes n  2326 55.5% ROI +5.8% z +2.97 | añade n  2996 53.7% ROI +2.4% z +1.41 | quita n   767 56.8% ROI +8.3% z +2.44
