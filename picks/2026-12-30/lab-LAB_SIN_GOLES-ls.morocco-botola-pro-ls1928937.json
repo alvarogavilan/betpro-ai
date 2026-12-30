@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.morocco-botola-pro-ls1928937",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-30T17:38:49.292Z",
+ "inicio": "2026-12-30T17:38:49.292Z",
+ "partido": "Widad Temara – Raja Casablanca",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
+ "cuota": 1.71,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.morocco-botola-pro",
+  "evento": "ls1928937",
+  "dia": "2026-12-30",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
