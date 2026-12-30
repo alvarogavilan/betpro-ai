@@ -1,0 +1,26 @@
+orientación usada {'BayCare Ballpark': 48, 'Publix Field at ': 34, 'Roger Dean Chevr': 77, 'JetBlue Park': 102, 'TD Ballpark': 150, 'Goodyear Ballpar': 49, 'Hohokam Stadium': 36, 'Ed Smith Stadium': 135, 'George M. Steinb': 60, 'Peoria Stadium': 49, 'Scottsdale Stadi': 19, 'Surprise Stadium': 44, 'Camelback Ranch': 133, 'American Family ': 56, 'Lee Health Sport': 28, 'Charlotte Sports': 55, 'Sloan Park': 354, 'Tempe Diablo Sta': 49, 'Clover Park': 37, 'CACTI Park of th': 28, 'CoolToday Park': 36}
+partidos con todo: 1194  nuevos 155
+PRUEBA 1 · campos nuevos ≤ −6                        n   15  ROI  -37.6 %  z -1.59  acierto 33 %  carreras−línea +1.60 | 2021:-100%(2) 2022:-34%(6) 2024:-41%(3) 2025:-9%(4)
+  todos los partidos de esos campos                  n  155  ROI  -19.5 %  z -2.57  acierto 42 %  carreras−línea +1.34 | 2021:-25%(23) 2022:-7%(30) 2023:+2%(33) 2024:-25%(33) 2025:-41%(36)
+   American Family Fields of Phoenix                 n 1
+   Tempe Diablo Stadium                              n 0
+   Ed Smith Stadium                                  n    5  ROI -100.0 %  z -inf  acierto 0 %  carreras−línea +5.60 | 2021:-100%(1) 2022:-100%(4)
+   Charlotte Sports Park                             n    9  ROI  -15.7 %  z -0.47  acierto 44 %  carreras−línea -0.17 | 2021:-100%(1) 2022:+98%(2) 2024:-41%(3) 2025:-38%(3)
+  informativo: + Salt River y LECOM                  n   21  ROI  -46.1 %  z -2.42  acierto 29 %  carreras−línea +2.26 | 2021:-100%(4) 2022:-44%(7) 2023:-100%(1) 2024:-56%(4) 2025:+12%(5)
+  solo Salt River y LECOM                            n    6  ROI  -67.5 %  z -2.07  acierto 17 %  carreras−línea +3.92 | 2021:-100%(2) 2022:-100%(1) 2023:-100%(1) 2024:-100%(1) 2025:+95%(1)
+PRUEBA 2 · todos los campos ≤ −6                     n  163  ROI   +9.9 %  z +1.35  acierto 58 %  carreras−línea -0.58 | 2021:+15%(26) 2022:+6%(27) 2023:+30%(36) 2024:+7%(39) 2025:-8%(35)
+  2021-23                                            n   89  ROI  +18.2 %  z +1.86  acierto 62 %  carreras−línea -0.67 | 2021:+15%(26) 2022:+6%(27) 2023:+30%(36)
+  2024-25                                            n   74  ROI   -0.0 %  z -0.00  acierto 53 %  carreras−línea -0.47 | 2024:+7%(39) 2025:-8%(35)
+  media carrera peor                                 n  163  ROI   +5.4 %  z +0.73  acierto 55 %  carreras−línea -0.58 | 2021:+8%(26) 2022:+2%(27) 2023:+27%(36) 2024:+7%(39) 2025:-18%(35)
+  campos que ya usaba la regla                       n  148  ROI  +14.8 %  z +1.93  acierto 60 %  carreras−línea -0.80 | 2021:+25%(24) 2022:+17%(21) 2023:+30%(36) 2024:+11%(36) 2025:-7%(31)
+  umbral 4                                           n  243  ROI   +7.6 %  z +1.25  acierto 56 %  carreras−línea -0.43 | 2021:+16%(36) 2022:+7%(41) 2023:+24%(52) 2024:+7%(63) 2025:-14%(51)
+  umbral 5                                           n  198  ROI   +6.4 %  z +0.96  acierto 56 %  carreras−línea -0.49 | 2021:+10%(29) 2022:+5%(29) 2023:+26%(47) 2024:+0%(51) 2025:-9%(42)
+  umbral 8                                           n   93  ROI  +16.1 %  z +1.66  acierto 61 %  carreras−línea -0.88 | 2021:+30%(15) 2022:+10%(21) 2023:+14%(19) 2024:+29%(22) 2025:-5%(16)
+  umbral 10                                          n   58  ROI  +17.6 %  z +1.43  acierto 61 %  carreras−línea -0.92 | 2021:+63%(12) 2022:+28%(12) 2023:+2%(12) 2024:+4%(13) 2025:-15%(9)
+  FL                                                 n  147  ROI   +9.5 %  z +1.23  acierto 58 %  carreras−línea -0.56 | 2021:+13%(25) 2022:+14%(25) 2023:+28%(31) 2024:+11%(36) 2025:-17%(30)
+  AZ                                                 n   16  ROI  +13.6 %  z +0.58  acierto 60 %  carreras−línea -0.72 | 2021:+83%(1) 2022:-100%(2) 2023:+40%(5) 2024:-40%(3) 2025:+51%(5)
+  hacia fuera ≥6 → Más                               n  361  ROI   +2.5 %  z +0.50  acierto 54 %  carreras−línea +1.25 | 2021:-3%(58) 2022:+2%(65) 2023:+9%(96) 2024:+9%(70) 2025:-8%(72)
+  hacia fuera ≥10 → Más                              n  177  ROI   -4.1 %  z -0.58  acierto 51 %  carreras−línea +0.93 | 2021:-10%(35) 2022:+1%(28) 2023:+4%(44) 2024:+15%(30) 2025:-25%(40)
+  todos → Menos                                      n 1194  ROI   -1.3 %  z -0.46  acierto 52 %  carreras−línea +0.44 | 2021:+5%(170) 2022:-0%(209) 2023:+2%(285) 2024:+0%(270) 2025:-11%(260)
+carreras−línea por mph hacia fuera: +0.077 ± 0.021 (n 1194)
+casas {'Bet365': 96, 'ESPN BET': 61, 'BetfairSportsbook': 5, 'Caesars Sportsbook (New Jersey)': 1} cuota media 1.9

@@ -1409,3 +1409,6 @@ Los precios posteriores al 5/12 salen de la última operación real (la serie de
 - Contras: con media carrera peor +4 %; 2018, 2021 y 2024 a cero o en negativo; al cierre solo +5,8 %. Lo prudente es esperar un +4 a +6 %. Bet365 sin comprobar.
 - **Activada a 50 €** desde abril de 2027 (`beisbol-tiempo.mjs`, BEISBOL_CALOR). Entre 91 y 148 apuestas por temporada en 2024-26.
 - Resto de `verano`: fútbol de verano y americano con el tiempo (50 variantes, 33.985 partidos) y árbitros de la WNBA (14): 0.
+
+## Viento de primavera de la MLB con previsión real y campos nuevos (30/12/2026, scripts/comite/primavera_campos/)
+1.206 partidos 2021-25 con línea, orientación de OpenStreetMap y GFS de la víspera. Viento en contra ≥6 mph → Menos: +8,1 % (n 159, z 1,08); 2024-25 −6,0 %; cuatro campos nunca mirados −35,6 % (n 15). Con la previsión de la mañana +9,9 % (z 1,35). **No se confirma**; el +33,8 % anterior venía de usar el tiempo casi real. Sigue en papel.

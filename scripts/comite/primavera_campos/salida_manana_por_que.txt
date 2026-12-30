@@ -1,0 +1,8 @@
+fuente {'prev': 797, nan: 514, 'era5': 277}
+tiempo guardado ≤ −6 (todos los años)          n  109  ROI  +32.2 %  z +3.86
+tiempo guardado, sin 2020                      n   84  ROI  +30.4 %  z +3.14
+GFS víspera ≤ −6                               n  144  ROI  +15.3 %  z +1.97
+correlación 0.882
+los dos ≤ −6                                   n   71  ROI  +27.1 %  z +2.55
+solo tiempo guardado                           n   13  ROI  +48.2 %  z +2.06
+solo GFS víspera                               n   28  ROI  -27.4 %  z -1.55

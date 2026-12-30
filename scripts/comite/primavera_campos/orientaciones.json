@@ -1,0 +1,282 @@
+{
+"2700": {
+"nombre": "BayCare Ballpark",
+"osm": null,
+"etiqueta": 54.3,
+"acuerdo": 0.57,
+"deducida": 48.1
+},
+"2511": {
+"nombre": "Publix Field at Joker Marchant Stadium",
+"osm": null,
+"etiqueta": 22.6,
+"acuerdo": 0.55,
+"deducida": 33.5
+},
+"2520": {
+"nombre": "Roger Dean Chevrolet Stadium",
+"osm": null,
+"etiqueta": 80.8,
+"acuerdo": 0.65,
+"deducida": 76.9
+},
+"4309": {
+"nombre": "JetBlue Park",
+"osm": 35.0,
+"etiqueta": 102.0,
+"acuerdo": 0.56,
+"deducida": 101.7
+},
+"2536": {
+"nombre": "TD Ballpark",
+"osm": null,
+"etiqueta": 161.3,
+"acuerdo": 0.61,
+"deducida": 150.1
+},
+"3834": {
+"nombre": "Goodyear Ballpark",
+"osm": 49.0,
+"etiqueta": 51.0,
+"acuerdo": 0.7,
+"deducida": 41.9
+},
+"2507": {
+"nombre": "Hohokam Stadium",
+"osm": 41.0,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": 36.3
+},
+"4249": {
+"nombre": "Salt River Fields at Talking Stick",
+"osm": 79.0,
+"etiqueta": 48.0,
+"acuerdo": 0.46,
+"deducida": null
+},
+"2508": {
+"nombre": "Ed Smith Stadium",
+"osm": 135.0,
+"etiqueta": 119.7,
+"acuerdo": 0.35,
+"deducida": null
+},
+"2526": {
+"nombre": "LECOM Park",
+"osm": null,
+"etiqueta": 42.0,
+"acuerdo": 0.47,
+"deducida": null
+},
+"2504": {
+"nombre": "The Stadium at the ESPN Wide World of Sports",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2523": {
+"nombre": "George M. Steinbrenner Field",
+"osm": null,
+"etiqueta": 63.6,
+"acuerdo": 0.56,
+"deducida": 60.3
+},
+"2530": {
+"nombre": "Peoria Stadium",
+"osm": 49.0,
+"etiqueta": 53.6,
+"acuerdo": 0.55,
+"deducida": 62.8
+},
+"2532": {
+"nombre": "Scottsdale Stadium",
+"osm": 51.0,
+"etiqueta": 19.0,
+"acuerdo": 0.5,
+"deducida": 19.3
+},
+"2603": {
+"nombre": "Surprise Stadium",
+"osm": 44.0,
+"etiqueta": 42.8,
+"acuerdo": 0.52,
+"deducida": 37.4
+},
+"3809": {
+"nombre": "Camelback Ranch",
+"osm": 133.0,
+"etiqueta": 123.8,
+"acuerdo": 0.61,
+"deducida": 128.5
+},
+"2518": {
+"nombre": "American Family Fields of Phoenix",
+"osm": 56.0,
+"etiqueta": 61.5,
+"acuerdo": 0.54,
+"deducida": null
+},
+"2862": {
+"nombre": "Lee Health Sports Complex",
+"osm": 28.0,
+"etiqueta": 28.4,
+"acuerdo": 0.59,
+"deducida": 28.7
+},
+"2534": {
+"nombre": "Charlotte Sports Park",
+"osm": 55.0,
+"etiqueta": 43.6,
+"acuerdo": 0.59,
+"deducida": null
+},
+"4629": {
+"nombre": "Sloan Park",
+"osm": 29.0,
+"etiqueta": 343.9,
+"acuerdo": 0.53,
+"deducida": 353.9
+},
+"2500": {
+"nombre": "Tempe Diablo Stadium",
+"osm": 49.0,
+"etiqueta": 47.5,
+"acuerdo": 0.62,
+"deducida": null
+},
+"2856": {
+"nombre": "Clover Park",
+"osm": 336.0,
+"etiqueta": 44.1,
+"acuerdo": 0.58,
+"deducida": 36.8
+},
+"1": {
+"nombre": "Angel Stadium",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2395": {
+"nombre": "Oracle Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"24": {
+"nombre": "Olympic Stadium",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2392": {
+"nombre": "Daikin Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"13": {
+"nombre": "Globe Life Park in Arlington",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"15": {
+"nombre": "Chase Field",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"12": {
+"nombre": "Tropicana Field",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"3309": {
+"nombre": "Nationals Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"10": {
+"nombre": "Oakland Coliseum",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2680": {
+"nombre": "Petco Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"22": {
+"nombre": "UNIQLO Field at Dodger Stadium",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2529": {
+"nombre": "Sutter Health Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"5000": {
+"nombre": "CACTI Park of the Palm Beaches",
+"osm": 28.0,
+"etiqueta": 35.1,
+"acuerdo": 0.59,
+"deducida": 35.9
+},
+"4705": {
+"nombre": "SunTrust Park",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"2397": {
+"nombre": "Tokyo Dome",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"5380": {
+"nombre": "CoolToday Park",
+"osm": null,
+"etiqueta": 58.5,
+"acuerdo": 0.53,
+"deducida": 36.1
+},
+"5355": {
+"nombre": "Las Vegas Ballpark",
+"osm": 41.0,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+},
+"5325": {
+"nombre": "Globe Life Field",
+"osm": null,
+"etiqueta": null,
+"acuerdo": null,
+"deducida": null
+}
+}
