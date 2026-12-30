@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401909795-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T01:03:42.441Z",
+ "inicio": "2026-12-30T01:03:30.000Z",
+ "partido": "LSU New Orleans Privateers @ Kansas Jayhawks",
+ "seleccion": "Menos de 159,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.57,
+ "resolver": {
+  "evento": "401909795",
+  "linea": 159.5,
+  "otras": [
+   157.5,
+   155.5
+  ]
+ },
+ "num": 7,
+ "msg": 453
+}
