@@ -1,0 +1,26 @@
+{
+ "id": "dir-eng.1-401879191",
+ "tipo": "directo",
+ "enviado": "2026-12-30T19:55:21.133Z",
+ "inicio": "2026-12-30T19:55:21.133Z",
+ "partido": "Fulham – Arsenal",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 25)",
+ "cuota": 2.28,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.1",
+  "evento": "401879191",
+  "dia": "2026-12-30",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Fulham vs Arsenal",
+  "cuota": 2.06,
+  "cuotaNeta": 2.04,
+  "importe": 153,
+  "cuotaMenos": 1.87,
+  "cuotaMenosNeta": 1.85
+ },
+ "papel": true
+}
