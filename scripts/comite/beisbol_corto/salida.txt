@@ -1,0 +1,41 @@
+n por fase {1: 2127, 2: 1773, 3: 1383} mediana total 13.5 | cortos {2023: 0.035, 2024: 0.082, 2025: 0.121, 2026: 0.107} | con ganador {1: 2124, 2: 1764, 3: 1380}
+variantes 22
+PASA local ≥0.65 → Menos                            n  584 58.0% ROI +7.6% z +2.01 | n  590 58.0% ROI +7.7% z +2.04 | z conj +2.86
+      CIEGO 2026: n  345 53.5% ROI +0.6% z +0.12
+     local ≥0.70 → Menos                            n  398 57.0% ROI +5.9% z +1.28 | n  392 57.1% ROI +6.2% z +1.33 | z conj +1.85
+PASA local ≥0.75 → Menos                            n  224 59.9% ROI +11.3% z +1.85 | n  236 62.7% ROI +16.7% z +2.83 | z conj +3.32
+      CIEGO 2026: n  126 55.6% ROI +4.3% z +0.52
+PASA local ≥0.80 → Menos                            n  123 60.7% ROI +13.2% z +1.60 | n   97 67.0% ROI +23.9% z +2.69 | z conj +2.96
+      CIEGO 2026: n   53 44.2% ROI -16.6% z -1.29
+     local ≥0.85 → Menos                            n   52 55.8% ROI +3.7% z +0.29 | n   14 71.4% ROI +30.6% z +1.33 | z conj +0.83
+     local ≤0.35 → Más                              n  168 42.2% ROI -21.8% z -3.10 | n  195 45.6% ROI -15.4% z -2.32 | z conj -3.81
+     local ≤0.30 → Más                              n   72 45.8% ROI -15.1% z -1.38 | n  103 40.8% ROI -24.1% z -2.65 | z conj -2.92
+     local ≤0.25 → Más                              n   29 48.3% ROI -10.6% z -0.60 | n   51 39.2% ROI -27.1% z -2.11 | z conj -2.04
+PASA favorito ≥0.75 y total ≥13.5 → Menos           n  184 59.3% ROI +9.9% z +1.48 | n  179 63.1% ROI +16.9% z +2.52 | z conj +2.82
+      CIEGO 2026: n   67 60.0% ROI +13.3% z +1.18
+     favorito ≥0.75 y total ≥13.5 → Más             n  184 40.7% ROI -23.7% z -3.50 | n  179 36.9% ROI -31.4% z -4.67 | z conj -5.77
+PASA favorito ≥0.80 y total ≥13.5 → Menos           n  107 61.3% ROI +13.9% z +1.58 | n   85 65.9% ROI +21.7% z +2.27 | z conj +2.69
+      CIEGO 2026: n   30 48.3% ROI -8.6% z -0.50
+     favorito ≥0.80 y total ≥13.5 → Más             n  107 38.7% ROI -27.7% z -3.15 | n   85 34.1% ROI -36.7% z -3.83 | z conj -4.90
+     favorito ≥0.85 y total ≥13.5 → Menos           n   49 53.1% ROI -1.5% z -0.12 | n   17 70.6% ROI +31.0% z +1.47 | z conj +0.60
+     favorito ≥0.85 y total ≥13.5 → Más             n   49 46.9% ROI -13.3% z -1.00 | n   17 29.4% ROI -46.0% z -2.19 | z conj -1.92
+     cortos previos ≥0.134 (p80) → Menos            n  188 56.9% ROI +5.5% z +0.81 | n  381 58.3% ROI +8.7% z +1.85 | z conj +1.98
+     cortos previos ≥0.134 (p80) → Más              n  188 43.1% ROI -19.6% z -2.90 | n  381 41.7% ROI -22.5% z -4.79 | z conj -5.59
+     cortos previos ≥0.166 (p90) → Menos            n   94 55.3% ROI +2.2% z +0.23 | n  235 57.0% ROI +6.2% z +1.02 | z conj +0.98
+     cortos previos ≥0.166 (p90) → Más              n   94 44.7% ROI -16.4% z -1.70 | n  235 43.0% ROI -20.2% z -3.35 | z conj -3.74
+     2.º del día → Menos                            n 4 | n 1 | z conj +0.00
+     2.º del día → Más                              n 4 | n 1 | z conj +0.00
+     1.º del día → Menos                            n 4 | n 1 | z conj +0.00
+     1.º del día → Más                              n 4 | n 1 | z conj +0.00
+pasan a CIEGO 5 de 22
+
+descriptivo (2023-25): carreras − línea por probabilidad del local
+              size  mean   sem
+phome                         
+(0.0, 0.25]     80 -0.92  0.69
+(0.25, 0.35]   283 -0.19  0.37
+(0.35, 0.5]   1075 -0.04  0.17
+(0.5, 0.65]   1276 -0.33  0.15
+(0.65, 0.75]   715 -0.23  0.21
+(0.75, 0.85]   393 -0.75  0.31
+(0.85, 1.0]     66 -0.59  0.79
