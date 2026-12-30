@@ -1,5 +1,5 @@
 {
- "t": "2026-12-30T04:18:22Z",
+ "t": "2026-12-30T04:43:14Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -78,18 +78,18 @@
    "tennis_match": 38
   },
   "2026-12-30": {
-   "basketball_match": 116,
+   "basketball_match": 117,
    "american_football_match": 3,
    "ice_hockey_match": 62,
    "football_match": 45,
    "tennis_match": 9,
-   "horse_racing_race": 81,
-   "greyhound_racing_race": 95
+   "horse_racing_race": 88,
+   "greyhound_racing_race": 96
   },
   "2026-12-31": {
    "american_football_match": 4,
    "football_match": 8,
-   "ice_hockey_match": 15,
+   "ice_hockey_match": 16,
    "basketball_match": 32
   },
   "2027-01-01": {
@@ -102,7 +102,7 @@
   "2027-01-02": {
    "american_football_match": 1,
    "tennis_match": 8,
-   "football_match": 3,
+   "football_match": 5,
    "ice_hockey_match": 8
   }
  },
@@ -115,10 +115,10 @@
   "2026-12-27": 464,
   "2026-12-28": 389,
   "2026-12-29": 398,
-  "2026-12-30": 168,
+  "2026-12-30": 172,
   "2026-12-31": 6,
   "2027-01-01": 47,
-  "2027-01-02": 12
+  "2027-01-02": 14
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -129,12 +129,12 @@
   "2026-12-27": 678,
   "2026-12-28": 518,
   "2026-12-29": 619,
-  "2026-12-30": 369,
-  "2026-12-31": 54,
+  "2026-12-30": 379,
+  "2026-12-31": 55,
   "2027-01-01": 57,
-  "2027-01-02": 20
+  "2027-01-02": 22
  },
- "eventos_con_resultado": 3981,
+ "eventos_con_resultado": 3993,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5501,52 +5501,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 154,
-   "pendientes": 6,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 112,
-    "roi": -35.2,
-    "z": -3.07,
-    "acierto": 22.3,
-    "ganancia_u": -39.42,
-    "clv": -14.06,
-    "n_clv": 103
+    "n": 113,
+    "roi": -33.4,
+    "z": -2.9,
+    "acierto": 23.0,
+    "ganancia_u": -37.76,
+    "clv": -14.2,
+    "n_clv": 104
    },
    "cierre": {
-    "n": 168,
-    "roi": -3.7,
-    "z": -0.36,
-    "acierto": 38.1,
-    "ganancia_u": -6.18
+    "n": 169,
+    "roi": -4.2,
+    "z": -0.42,
+    "acierto": 37.9,
+    "ganancia_u": -7.18
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521391",
-     "nombre": "19:38",
-     "inicio": "2026-12-27T19:38:00Z",
-     "sel": "Erice",
-     "mercado": "win None",
-     "cuota": 2.98,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 3.0,
-      "viento_mph": 1.9,
-      "racha_kmh": 12.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 8.1,
-      "humedad": 70,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 35.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521403",
      "nombre": "19:51",
@@ -5688,6 +5666,28 @@
      "cuota": 3.65,
      "res": "p",
      "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.2,
+      "viento_mph": 2.0,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 26.6,
+      "humedad": 50,
+      "lluvia_previa_24h": 9.0,
+      "lluvia_previa_72h": 20.5,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524956",
+     "nombre": "01:38",
+     "inicio": "2026-12-30T01:38:00Z",
+     "sel": "Rosso",
+     "mercado": "win None",
+     "cuota": 2.7,
+     "res": "g",
+     "g": 1.666,
      "tiempo": {
       "viento_kmh": 3.2,
       "viento_mph": 2.0,
@@ -5867,52 +5867,30 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 154,
-   "pendientes": 6,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 112,
-    "roi": -34.2,
-    "z": -2.47,
-    "acierto": 17.9,
-    "ganancia_u": -38.35,
+    "n": 113,
+    "roi": -34.8,
+    "z": -2.53,
+    "acierto": 17.7,
+    "ganancia_u": -39.35,
     "clv": -7.8,
-    "n_clv": 106
+    "n_clv": 107
    },
    "cierre": {
-    "n": 168,
-    "roi": -23.7,
-    "z": -1.79,
-    "acierto": 17.9,
-    "ganancia_u": -39.86
+    "n": 169,
+    "roi": -22.0,
+    "z": -1.65,
+    "acierto": 18.3,
+    "ganancia_u": -37.16
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45521383",
-     "nombre": "19:16",
-     "inicio": "2026-12-27T19:16:00Z",
-     "sel": "Xy Speed",
-     "mercado": "win None",
-     "cuota": 3.449,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.0,
-      "viento_mph": 6.8,
-      "racha_kmh": 17.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 25.0,
-      "humedad": 67,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 33.5,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45521391",
      "nombre": "19:38",
@@ -6074,6 +6052,28 @@
      "sel": "Zavision",
      "mercado": "win None",
      "cuota": 3.75,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.2,
+      "viento_mph": 2.0,
+      "racha_kmh": 23.0,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 26.6,
+      "humedad": 50,
+      "lluvia_previa_24h": 9.0,
+      "lluvia_previa_72h": 20.5,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45524956",
+     "nombre": "01:38",
+     "inicio": "2026-12-30T01:38:00Z",
+     "sel": "Cognoscenti",
+     "mercado": "win None",
+     "cuota": 3.449,
      "res": "p",
      "g": -1.0,
      "tiempo": {
@@ -6978,11 +6978,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 302,
-   "pendientes": 6,
+   "senales": 304,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin liquidar": 1,
-    "sin mercado": 66,
+    "sin mercado": 67,
     "sin precio": 5
    },
    "anticipada": {
@@ -6995,11 +6995,11 @@
     "n_clv": 214
    },
    "cierre": {
-    "n": 305,
-    "roi": -20.8,
-    "z": -2.69,
-    "acierto": 29.2,
-    "ganancia_u": -63.3
+    "n": 306,
+    "roi": -21.0,
+    "z": -2.73,
+    "acierto": 29.1,
+    "ganancia_u": -64.3
    },
    "pasa": false,
    "clv_apoya": false,

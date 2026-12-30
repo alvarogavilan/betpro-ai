@@ -16474,5 +16474,17 @@
   "lon": 9.1375,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Falmer Stadium|England|GB-ENG": {
+  "nombre": "Falmer Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 30750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.864,
+  "lon": -0.079,
+  "fuente": "wikipedia:Falmer",
+  "cubierta": false
  }
 }
