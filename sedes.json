@@ -17012,7 +17012,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -17795,5 +17795,29 @@
   "lon": -6.6284,
   "fuente": "wikipedia:Punchestown Longstone",
   "cubierta": false
+ },
+ "CHI Health Center Omaha|Omaha, NE|USA": {
+  "nombre": "CHI Health Center Omaha",
+  "ciudad": "Omaha, NE",
+  "pais": "USA",
+  "capacidad": 18320,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.2627,
+  "lon": -95.9282,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Tissot Arena|Biel|CHE": {
+  "nombre": "Tissot Arena",
+  "ciudad": "Biel",
+  "pais": "CHE",
+  "capacidad": 6521,
+  "intentos": 1,
+  "v": 4,
+  "lat": 47.1529,
+  "lon": 7.2752,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
