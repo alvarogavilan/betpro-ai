@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401924864-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T00:03:41.786Z",
+ "inicio": "2026-12-30T00:03:36.000Z",
+ "partido": "Quinnipiac Bobcats @ Rider Broncs",
+ "seleccion": "Menos de 146,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.6,
+ "resolver": {
+  "evento": "401924864",
+  "linea": 146.5,
+  "otras": [
+   144.5,
+   142.5
+  ]
+ },
+ "num": 5,
+ "msg": 450
+}
