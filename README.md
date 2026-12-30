@@ -1,36 +1,38 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 20:41 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-30 20:52 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 40 | 17 | 23 | 3350 € | −805,00 € | -24,0 % |
+| **Total** | 42 | 18 | 24 | 3450 € | −826,50 € | -24,0 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 12 | 5 | 7 | 600 € | −207,50 € | -34,6 % |
+| ncaab | 14 | 6 | 8 | 700 € | −229,00 € | -32,7 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 40 | 17 | 23 | 3350 € | −805,00 € | -24,0 % |
+| 2026-12 | 42 | 18 | 24 | 3450 € | −826,50 € | -24,0 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2026-12-30 | directo_lab | Lusitania Lourosa – Uniao de Leiria | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2026-12-30 | directo_lab | Ipswich Town – Chelsea | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | RS Berkane – FUS Rabat | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Difaa El Jadida – MAS Fes | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | St Johnstone – Heart of Midlothian | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2026-12-30 | directo | Aberdeen – Motherwell | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 0 € | ⏳  |  |
+| 2026-12-30 | directo | Aberdeen – Motherwell | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,25 | 0 € | ❌ 1-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo_lab | Crystal Palace – AFC Bournemouth | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
 | 2026-12-30 | directo | Newcastle United – Nottingham Forest | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,08 | 0 € | ❌ 2-0 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo | Fulham – Arsenal | Más de 2,5 goles en la 1ª parte (iba 1-1, min 25) | 2,28 | 0 € | ✅ 1-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-30 | directo_lab | Wydad Casablanca – FAR Rabat | Menos de 1,5 goles del partido (iba 1-0, min 80) | 1,65 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Benfica B – Sporting CP B | Menos de 2,5 goles del partido (iba 0-2, min 79) | 1,72 | 0 € | ⏳  |  |
 | 2026-12-30 | directo_lab | Hapoel Haifa – Maccabi Netanya | Menos de 1,5 goles del partido (iba 0-1, min 84) | 1,46 | 0 € | ⏳  |  |
-| 2026-12-30 | ncaab | New Haven Chargers @ Nebraska Cornhuskers | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-30 | ncaab | Stanford Cardinal @ Notre Dame Fighting Irish | Menos de 144,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-30 | ncaab | New Haven Chargers @ Nebraska Cornhuskers | Menos de 143,5 puntos (árbitros) | 1,57 | 50 € | ❌ 93-53 | −50,00 € |
+| 2026-12-30 | ncaab | Stanford Cardinal @ Notre Dame Fighting Irish | Menos de 144,5 puntos (árbitros) | 1,57 | 50 € | ✅ 60-49 | +28,50 € |
 | 2026-12-30 | directo_lab | Hapoel Ramat Gan – Hapoel Tel Aviv | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Hapoel Haifa – Maccabi Netanya | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2026-12-30 | directo_lab | Newroz – Erbil | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ✅ 2-1 | 0,00 € |
