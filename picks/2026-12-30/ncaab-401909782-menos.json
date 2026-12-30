@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401909782-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-30T01:07:42.680Z",
+ "inicio": "2026-12-30T01:07:12.000Z",
+ "partido": "New Hampshire Wildcats @ Iowa State Cyclones",
+ "seleccion": "Menos de 138,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.51,
+ "resolver": {
+  "evento": "401909782",
+  "linea": 138.5,
+  "otras": [
+   136.5,
+   134.5
+  ]
+ },
+ "num": 9,
+ "msg": 456
+}
