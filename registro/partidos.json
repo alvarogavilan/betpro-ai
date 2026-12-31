@@ -5028,5 +5028,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874321":{
+"id":"NCAAF:401874321",
+"liga":"NCAAF",
+"ko":1798851600.0,
+"home":"WAKE",
+"away":"TEX",
+"hn":[
+"Wake Forest",
+"Wake Forest Demon Deacons",
+"Wake Forest",
+"Demon Deacons"
+],
+"an":[
+"Texas",
+"Texas Longhorns",
+"Texas",
+"Longhorns"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Pasadena",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
