@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401905214-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-31T19:04:43.721Z",
+ "inicio": "2026-12-31T19:04:25.000Z",
+ "partido": "North Carolina A&T Aggies @ Elon Phoenix",
+ "seleccion": "Menos de 147,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.6,
+ "resolver": {
+  "evento": "401905214",
+  "linea": 147.5,
+  "otras": [
+   145.5,
+   143.5
+  ]
+ },
+ "num": 4,
+ "msg": 477
+}
