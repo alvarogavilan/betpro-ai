@@ -12,7 +12,7 @@ const ev = (id, f, h, a, { g = [0, 0], t = [], st = 'post', fase = '' } = {}) =>
   competitors: [{ homeAway: 'home', score: String(g[0]), team: { id: String(h), displayName: EQ[h] || `E${h}` } }, { homeAway: 'away', score: String(g[1]), team: { id: String(a), displayName: EQ[a] || `E${a}` } }],
   details: t.map(([min, id, eq, q]) => ({ clock: { displayValue: min }, team: { id: String(eq) }, yellowCard: q === 'A', redCard: q === 'R', athletesInvolved: [{ id: String(id), displayName: `J${id}`, position: 'CM' }] })) }] });
 const E = (...a) => T.resumirEvento(ev(...a));
-const C = { liga: 'esp.1', nombreLiga: 'LaLiga', evento: '9', inicio: '2027-01-02T20:00:00.000Z', local: 'Grande', visitante: 'Rival', jugador: 'Pedro', jid: '7', equipo: 'Grande', eid: '1', lleva: 4, umbral: 5, tasa: 0.2, nivel: 'A',
+const C = { liga: 'esp.1', nombreLiga: 'LaLiga', evento: '9', inicio: '2027-01-02T20:00:00.000Z', local: 'Grande', visitante: 'Rival', jugador: 'Pedro', jid: '7', equipo: 'Grande', eid: '1', lleva: 4, umbral: 5, jornada: 20, grande: true, nivel: 'A', x: { dif_el: 1.5 }, ficha: { edad: 27, puesto: 'CM', amarillas: 20, minutos: 7000, ag: 0.6 },
   siguiente: { rival: 'Fácil', facil: true, casa: false, puesto: 18 }, despues: { rival: 'Otro Grande', grande: true, casa: true, puesto: 2 } };
 const T0 = Date.parse(C.inicio);
 /** Resumen de ESPN de mentira. K = [[tipo, jugador, otro, minuto, segundos desde el inicio]] */
@@ -35,7 +35,7 @@ test('Europa: la previa no cuenta', () => {
   assert.equal(T.contar(X, 0, { copa: true }).J[0].amarillas, 2);
 });
 test('a una de la sanción, con el corte de jornada de Inglaterra', () => {
-  const R = T.REGLAS.ligas; assert.equal(T.apercibido(4, 17, R['esp.1']), 5); assert.equal(T.apercibido(3, 17, R['esp.1']), null); assert.equal(T.apercibido(4, 19, R['eng.1']), 5); assert.equal(T.apercibido(4, 20, R['eng.1']), null); assert.equal(T.apercibido(9, 32, R['eng.1']), 10); assert.equal(T.apercibido(3, 9, R['tur.1']), 4);
+  const R = T.REGLAS.ligas; assert.equal(T.apercibido(4, 17, R['esp.1']), 5); assert.equal(T.apercibido(3, 17, R['esp.1']), null); assert.equal(T.apercibido(4, 19, R['eng.1']), 5); assert.equal(T.apercibido(4, 20, R['eng.1']), null); assert.equal(T.apercibido(9, 32, R['eng.1']), 10); assert.equal(T.apercibido(3, 5, R['uefa.champions']), 4); assert.equal(T.apercibido(3, 9, R['tur.1']), 4);
 });
 test('qué le conviene: fácil y después grande, solo A si el equipo es grande', () => {
   const R = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i + 1), 1700 - 10 * i])), p = (id, h, a) => ({ id, f: '2027-01-10T20:00:00Z', h: { id: String(h), n: `E${h}` }, a: { id: String(a), n: `E${a}` } }), q = (n) => ({ id: String(n), n: `E${n}` });
@@ -45,9 +45,24 @@ test('qué le conviene: fácil y después grande, solo A si el equipo es grande'
   assert.equal(v(9, 15, 12, { otros: [{ f: '2027-01-13T20:00:00Z', rival: 'X', copa: 'Champions League' }] }).nivel, 'B');
 });
 test('derbis: cada pareja con dos nombres distintos y sin repetir', () => { const k = T.REGLAS.derbis.map((x) => [...x].sort().join('|')); assert.equal(new Set(k).size, k.length); assert.ok(T.REGLAS.derbis.every((x) => x.length === 2 && x[0] !== x[1])); });
-test('probabilidad: baja con los minutos, sube con la jugada y con la tasa; cuota mínima = 1,05 / p', () => {
-  const p = (min, nivel = 'A', tasa = 0.2) => T.probabilidad({ min, nivel, tasa }); assert.ok(p(80) < p(70) && p(80) > p(80, 'B') && p(80, 'evita') < p(80, 'B') && p(80, 'A', 0.3) > p(80)); assert.ok(p(60, 'A', 9) <= T.MODELO.tope); assert.ok(Math.abs(p(80, 'B') - T.MODELO.base[80]) < 1e-9); assert.ok(p(95) > 0 && p(77.5) < p(75));
+test('probabilidad: baja con los minutos, sube con la jugada y con las tarjetas del jugador; cuota mínima = 1,05 / p', () => {
+  const p = (min, x = {}, e = {}) => T.probabilidad({ min, dif: 0, ...e }, { ...C, ...x }), D = { ...C.siguiente, facil: false, grande: true };
+  assert.ok(p(60) > p(70) && p(70) > p(80) && p(80) > p(85) && p(85) > p(88) && p(88) > 0); assert.ok(p(77) < p(75) && p(77) > p(80)); assert.ok(p(80) > 1.5 * p(80, { nivel: 'B', grande: false })); assert.ok(p(80, { nivel: 'evita', siguiente: D }) < p(80, { nivel: '-' }));
+  assert.ok(p(80, { liga: 'tur.1' }) < p(80) && p(80, { liga: 'tur.1' }) > p(80, { nivel: '-' })); assert.ok(p(80, { ficha: { ...C.ficha, amarillas: 35 } }) > p(80)); assert.ok(p(80, {}, { dif: 3 }) < p(80)); assert.ok(p(80) > 0.05 && p(80) < 0.25, String(p(80)));
   assert.equal(T.cuotaMinima(0.1), 10.5); assert.equal(T.cuotaMinima(0.105), 10);
+});
+test('mismo resultado que el modelo de Python', () => {
+  const X = JSON.parse(fs.readFileSync(new URL('./fixtures/tarjeta-forzada-ejemplo.json', import.meta.url), 'utf8')), liga = Object.fromEntries(Object.entries(T.REGLAS.modelo.ligas).map(([a, b]) => [b, a])), ESP = { POR: 'G', CEN: 'CD', LAT: 'LB', MCD: 'DM', MC: 'CM', EXT: 'LW', DEL: 'F' }; assert.ok(X.length >= 6);
+  for (const e of X) {
+    const min = 1e4, { tasa, ag, casa, ta, tr, ra, rr, camb, sup, supm, ...x } = e.x, am = (Math.exp(tasa) / 90) * (min + 900) - 900 * T.MODELO.amarillas_por_minuto_posicion[e.pos], jug = e.top && e.fa && e.desp_gr;
+    const c = { liga: liga[e.liga], lleva: e.lleva, jornada: e.jornada, grande: e.top, nivel: jug ? 'A' : e.fa && e.desp_gr ? 'B' : '-', siguiente: e.sin_sig ? null : { grande: e.sig_gr }, x, ficha: { edad: e.edad, puesto: ESP[e.pos], amarillas: am, minutos: min, ag } };
+    const p = T.probabilidad({ min: e.minuto, dif: e.gd, casa, tarjetasEquipo: ta, tarjetasRival: tr, rojasEquipo: ra, rojasRival: rr, cambios: camb, suplente: sup, entro: e.minuto - 30 * supm }, c); assert.ok(Math.abs(p - e.p) < 2e-4, `${e.minuto} ${p} ${e.p}`);
+  }
+});
+test('puestos de ESPN y ficha del jugador', async () => {
+  assert.deepEqual(['G', 'CD-L', 'RB', 'DM', 'CM-R', 'AM-L', 'LM', 'F', 'CF-R', 'SUB'].map(T.puestoDe), ['POR', 'CEN', 'LAT', 'MCD', 'MC', 'EXT', 'EXT', 'DEL', 'DEL', null]); let n = 0;
+  const f = async (u) => { n++; if (/seasons\/2024\/types/.test(u)) return { ok: false, status: 404 }; return { ok: true, status: 200, json: async () => (/statistics$/.test(u) ? { splits: { categories: [{ stats: [{ name: 'yellowCards', value: 4 }, { name: 'minutes', value: 1000 }, { name: 'starts', value: 12 }, { name: 'subOuts', value: 5 }] }] } } : { age: 30, position: { abbreviation: 'D' } }) }; }, K = {};
+  assert.deepEqual(await T.fichaJugador('esp.1', 2026, '7', K, f), { edad: 30, puesto: 'D', amarillas: 8, minutos: 2000, ag: 0.586, oficiales: 4 }); const m = n; await T.fichaJugador('esp.1', 2026, '7', K, f); assert.equal(n - m, 1);
 });
 test('no se avisa si no está en el campo, ya tiene tarjeta, acabó, es pronto, tarde o prórroga', () => {
   assert.ok(dec({}).cuota > 1); assert.match(dec({ min: 70 }).no, /pronto/); assert.ok(dec({ min: 89 }).ya); assert.ok(dec({ st: 'post' }).ya); assert.ok(dec({ parte: 3, min: 95 }).ya); assert.match(dec({ titular: false }).no, /campo/); assert.equal(dec({ titular: false }).ya, undefined);
@@ -85,7 +100,7 @@ test('el liquidador general también lo sabe', async () => {
 test('lista: descarga, caché de los meses cerrados y apercibidos', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tarj-')), ahora = Date.parse('2026-10-20T10:00:00Z'), url = []; const reglas = { ligas: { 'esp.1': { nombre: 'LaLiga', umbral: [2] } }, derbis: [['Grande', 'Otro Grande']] };
   const M = { 202609: [ev('1', '2026-09-20T18:00Z', 1, 3, { g: [5, 0], t: [["10'", 7, 1, 'A']] })], 202610: [ev('2', '2026-10-21T18:00Z', 1, 2, { st: 'pre' }), ev('3', '2026-10-28T18:00Z', 3, 1, { st: 'pre' })], 202611: [ev('4', '2026-11-04T18:00Z', 1, 4, { st: 'pre' })] };
-  const f = async (u) => { url.push(u); const m = u.match(/dates=(\d+)/)?.[1]; return { ok: true, status: 200, json: async () => (m ? { events: M[m] || [] } : { leagues: [{ season: { startDate: '2026-08-01T04:00Z', endDate: '2027-06-01T04:00Z' } }] }) }; };
+  const f = async (u) => { url.push(u); if (/sports\.core/.test(u)) return { ok: true, status: 200, json: async () => ({}) }; const m = u.match(/dates=(\d+)/)?.[1]; return { ok: true, status: 200, json: async () => (m ? { events: M[m] || [] } : { leagues: [{ season: { startDate: '2026-08-01T04:00Z', endDate: '2027-06-01T04:00Z' } }] }) }; };
   const L = await T.lista(dir, { ahora, f, log: () => {}, reglas }); assert.equal(L.apercibidos.length, 1); const a = L.apercibidos[0]; assert.deepEqual([a.jugador, a.evento, a.siguiente.rival, a.despues.rival, a.despues.derbi, a.umbral], ['J7', '2', 'Fácil', 'Otro Grande', true, 2]);
-  const n = url.length; await T.lista(dir, { ahora, f, log: () => {}, reglas }); assert.ok(url.length - n <= 5, `${url.length - n}`); assert.match(fs.readFileSync(path.join(dir, 'lista.md'), 'utf8'), /J7/);
+  const n = url.length; await T.lista(dir, { ahora, f, log: () => {}, reglas }); assert.ok(url.length - n <= 6, `${url.length - n}`); assert.match(fs.readFileSync(path.join(dir, 'lista.md'), 'utf8'), /J7/);
 });
