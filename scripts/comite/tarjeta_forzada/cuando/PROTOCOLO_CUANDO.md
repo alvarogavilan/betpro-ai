@@ -14,3 +14,18 @@
 **20 situaciones de más probabilidad.** Rejilla fija: conveniencia (C9 en grande / a una / resto) × posición (7) × tasa (3 tramos) × árbitro (3 tercios) × en directo marcador (4), para partido entero y cada m. Se ordenan por la probabilidad del modelo en ENTRENO + ELEGIR con n ≥ 200; se enseña la real en CIEGO y la cuota mínima 1,05 / probabilidad en ciego.
 **Entrega:** modelo.json (coeficientes), usar.js y ejemplo comprobado contra Python.
 **Añadido antes de calcular nada (31/12/2026):** el modelo base lleva también «aguante» (en cuántas titularidades anteriores acabó el partido, para contar el riesgo de que lo cambien) y los minutos que lleva jugados si salió del banquillo. C5 se parte en: C5a parón de invierno (el partido que se perdería cae entre el 10/12 y el 10/01), C5b otros parones, C5c el que se perdería es el último de la temporada. En Bélgica el fin de la fase regular no es fin de temporada: fuera de C5c y C8.
+**Umbrales comprobados (31/12/2026, antes de mirar ninguna tarjeta de la jugada; `salida_prepara.txt`):** España, Alemania y Bélgica 5 y 10 (y 15); Portugal **5, 9, 12 y 14**; Italia **4, 8 y 12 hasta 2014-15** (el paso 1 usó 5: mal) y 5, 10, 14, 17 y 19 desde 2015-16; Inglaterra 5 hasta la jornada 19 y solo desde 2018-19 (antes contaban también las copas y con la liga sola se acierta un 73 %: esas temporadas se quitan de la conveniencia). La 10.ª en España da un 82 %, no el 85 %, pero es reglamento y se deja.
+**z** agrupada por partido (los jugadores de un mismo partido no son independientes).
+
+# Tras ENTRENO y ELEGIR (31/12/2026). Congelado ANTES de abrir el ciego
+- Lo primero que sale: tener «una amarilla para la sanción» **baja** las tarjetas en general (0,93 y 0,90): el jugador se cuida. Solo sube en los equipos grandes con C1/C2; con el siguiente partido grande baja mucho (0,70 y 0,80).
+- Mirados 240 cortes (× 2 fases) y 10 modelos de conveniencia; por azar pasarían unos 6 cortes de 240. C3, C4 y C9 (unión) son más flojas que C2: el partido europeo o la final entre medias no suman. Se probó también un factor «tarjetas tardías de la liga» en el modelo base: calibraba peor (0,93) y se quitó.
+- **La jugada** = a una de la sanción + equipo entre los 4 mejores + siguiente partido de liga fácil + el de después grande o derbi (C2). Modelo congelado: `modelo.json` (M8).
+**Pruebas del ciego, todas a la vez y una sola vez** (`ciego.py`):
+ 1. PRINCIPAL: jugada en defensas y medios, desde el 70. Secundarias: desde el 80 y partido entero.
+ 2. Curva de la jugada (todos; y defensas y medios) en 0, 60, …, 85 y con 2 minutos de retraso.
+ 3. Jugada con tasa ≥ 0,25; jugada en jornadas 13-25; C1; C9 en grandes; evitar: C6 en grandes; a una en general; control: jugada con otras cuentas.
+ 4. Calibración del modelo: deciles de todos, y prometido frente a real en la jugada y en «a una».
+ 5. Umbrales del modelo en la jugada: ≥ 12 % y ≥ 18 % desde el 70; ≥ 25 % y ≥ 33 % partido entero.
+ 6. Las 20 situaciones: rejilla del protocolo (n ≥ 200) y, como con la jugada ninguna casilla llega a 200, una segunda rejilla solo de la jugada con dimensiones que pueden ir «sin mirar» (n ≥ 60 en 2012-22).
+ 7. Comprobación: quitando aplazados (el siguiente no es la jornada siguiente); jornadas con el partido repartido por ligas y por temporada.

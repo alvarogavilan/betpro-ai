@@ -1,0 +1,334 @@
+
+##### m 0 (0 = partido entero) · ENTRENO | ELEGIR | control (otras cuentas) ENTRENO, ELEGIR
+--- TODOS
+  C0   0.93 (z -5.8, n 23985, real 20.6 %, esp 22.1 %) | 0.90 (z -6.4, n 14027, real 18.6 %, esp 20.7 %) | control 1.01 1.00
+  C1   0.95 (z -1.3, n 2724, real 21.2 %, esp 22.3 %) | 0.94 (z -1.3, n 1693, real 19.9 %, esp 21.1 %) | control 1.03 1.01
+  C2   0.94 (z -1.6, n 2924, real 21.1 %, esp 22.3 %) | 0.96 (z -1.0, n 1819, real 20.1 %, esp 21.0 %) | control 1.03 1.01
+  C3   1.09 (z +1.6, n 1280, real 23.3 %, esp 21.4 %) | 0.99 (z -0.1, n 696, real 19.4 %, esp 19.5 %) | control 1.02 1.04
+  C4   0.87 (z -1.5, n 441, real 17.2 %, esp 19.8 %) | 0.99 (z -0.0, n 190, real 18.4 %, esp 18.6 %) | control 0.94 0.94
+  C5a  0.90 (z -1.4, n 571, real 21.4 %, esp 23.9 %) | 0.92 (z -0.7, n 216, real 20.8 %, esp 22.7 %) | control 1.05 1.06
+  C5b  0.97 (z -0.8, n 2350, real 20.9 %, esp 21.5 %) | 0.97 (z -0.5, n 1597, real 19.3 %, esp 19.8 %) | control 0.99 1.01
+  C5c  n 1 | n 1 | control 0.64 0.94
+  C6   0.89 (z -4.5, n 5338, real 19.6 %, esp 22.1 %) | 0.87 (z -3.9, n 3047, real 18.0 %, esp 20.8 %) | control 1.00 1.00
+  C7   0.94 (z -3.0, n 7891, real 21.1 %, esp 22.5 %) | 0.89 (z -3.9, n 4521, real 18.6 %, esp 20.9 %) | control 1.01 1.00
+  C8   0.78 (z -3.6, n 979, real 15.5 %, esp 19.8 %) | 0.90 (z -1.1, n 562, real 16.7 %, esp 18.6 %) | control 0.84 0.81
+  C9   0.98 (z -0.8, n 4233, real 21.5 %, esp 22.0 %) | 0.96 (z -0.9, n 2520, real 19.8 %, esp 20.6 %) | control 1.02 1.01
+--- GRANDES
+  C0   0.99 (z -0.3, n 4574, real 19.6 %, esp 19.8 %) | 0.99 (z -0.1, n 2610, real 17.4 %, esp 17.5 %) | control 1.02 1.03
+  C1   1.24 (z +2.2, n 454, real 24.2 %, esp 19.5 %) | 1.30 (z +2.3, n 313, real 23.3 %, esp 18.0 %) | control 1.03 1.07
+  C2   1.18 (z +1.8, n 513, real 23.2 %, esp 19.7 %) | 1.33 (z +2.7, n 349, real 23.8 %, esp 17.9 %) | control 1.04 1.05
+  C3   1.13 (z +1.9, n 885, real 23.2 %, esp 20.5 %) | 1.03 (z +0.3, n 402, real 18.9 %, esp 18.4 %) | control 1.02 1.09
+  C4   0.85 (z -1.3, n 272, real 16.5 %, esp 19.4 %) | 1.06 (z +0.3, n 111, real 18.9 %, esp 17.9 %) | control 0.98 0.85
+  C5a  1.05 (z +0.2, n 109, real 22.9 %, esp 21.9 %) | 1.16 (z +0.4, n 34, real 23.5 %, esp 20.2 %) | control 1.04 1.02
+  C5b  0.99 (z -0.1, n 412, real 18.4 %, esp 18.6 %) | 1.00 (z -0.0, n 262, real 16.8 %, esp 16.8 %) | control 0.99 1.11
+  C5c  n 0 | n 0 | control - -
+  C6   0.70 (z -4.8, n 849, real 13.3 %, esp 19.1 %) | 0.80 (z -2.3, n 478, real 13.8 %, esp 17.3 %) | control 1.00 0.98
+  C7   1.07 (z +1.5, n 1666, real 22.0 %, esp 20.5 %) | 0.94 (z -0.9, n 881, real 16.8 %, esp 17.9 %) | control 1.03 1.03
+  C8   1.00 (z -0.0, n 193, real 17.1 %, esp 17.2 %) | 1.06 (z +0.2, n 104, real 15.4 %, esp 14.5 %) | control 0.99 0.89
+  C9   1.12 (z +2.2, n 1404, real 22.6 %, esp 20.2 %) | 1.15 (z +1.9, n 760, real 20.9 %, esp 18.2 %) | control 1.03 1.06
+
+##### m 70 (0 = partido entero) · ENTRENO | ELEGIR | control (otras cuentas) ENTRENO, ELEGIR
+--- TODOS
+  C0   0.91 (z -4.0, n 20103, real 8.3 %, esp 9.1 %) | 0.83 (z -6.0, n 11862, real 7.3 %, esp 8.8 %) | control 1.01 1.00
+  C1   0.96 (z -0.6, n 2289, real 8.8 %, esp 9.1 %) | 0.99 (z -0.1, n 1428, real 8.9 %, esp 9.0 %) | control 1.05 1.07
+  C2   0.96 (z -0.7, n 2457, real 8.8 %, esp 9.1 %) | 1.00 (z +0.0, n 1537, real 9.0 %, esp 8.9 %) | control 1.04 1.06
+  C3   1.00 (z +0.0, n 1058, real 8.6 %, esp 8.6 %) | 0.93 (z -0.6, n 574, real 7.5 %, esp 8.1 %) | control 0.99 1.06
+  C4   1.02 (z +0.1, n 395, real 8.1 %, esp 7.9 %) | 0.92 (z -0.4, n 171, real 7.6 %, esp 8.3 %) | control 0.98 0.94
+  C5a  0.99 (z -0.1, n 463, real 9.5 %, esp 9.6 %) | 0.85 (z -0.7, n 182, real 7.7 %, esp 9.0 %) | control 1.07 1.08
+  C5b  0.95 (z -0.7, n 1971, real 8.7 %, esp 9.1 %) | 0.97 (z -0.3, n 1368, real 8.5 %, esp 8.7 %) | control 0.99 1.05
+  C5c  n 1 | n 1 | control 0.00 1.17
+  C6   0.89 (z -2.4, n 4506, real 8.1 %, esp 9.1 %) | 0.79 (z -3.7, n 2596, real 6.9 %, esp 8.8 %) | control 1.00 1.02
+  C7   0.94 (z -1.7, n 6628, real 8.7 %, esp 9.3 %) | 0.80 (z -4.1, n 3817, real 7.1 %, esp 8.8 %) | control 1.01 0.99
+  C8   0.67 (z -3.4, n 840, real 5.6 %, esp 8.3 %) | 0.72 (z -2.4, n 476, real 5.9 %, esp 8.2 %) | control 0.87 0.73
+  C9   0.97 (z -0.6, n 3563, real 8.7 %, esp 9.0 %) | 0.97 (z -0.5, n 2120, real 8.4 %, esp 8.7 %) | control 1.02 1.05
+--- GRANDES
+  C0   1.03 (z +0.5, n 3919, real 8.2 %, esp 8.0 %) | 0.94 (z -0.8, n 2246, real 6.9 %, esp 7.4 %) | control 0.99 1.06
+  C1   1.74 (z +3.1, n 378, real 13.2 %, esp 7.6 %) | 1.72 (z +2.6, n 259, real 13.1 %, esp 7.6 %) | control 1.03 1.15
+  C2   1.63 (z +3.0, n 428, real 12.6 %, esp 7.7 %) | 1.73 (z +2.8, n 289, real 13.1 %, esp 7.6 %) | control 1.04 1.11
+  C3   1.12 (z +0.9, n 749, real 9.2 %, esp 8.2 %) | 0.89 (z -0.6, n 329, real 6.7 %, esp 7.5 %) | control 0.96 1.10
+  C4   1.14 (z +0.6, n 253, real 8.7 %, esp 7.6 %) | 1.09 (z +0.2, n 96, real 8.3 %, esp 7.7 %) | control 0.97 0.88
+  C5a  1.61 (z +1.4, n 88, real 13.6 %, esp 8.5 %) | 1.54 (z +0.9, n 30, real 13.3 %, esp 8.6 %) | control 1.10 1.27
+  C5b  1.04 (z +0.2, n 363, real 8.3 %, esp 7.9 %) | 0.94 (z -0.3, n 218, real 6.9 %, esp 7.4 %) | control 0.96 1.18
+  C5c  n 0 | n 0 | control - -
+  C6   0.64 (z -3.4, n 762, real 4.9 %, esp 7.6 %) | 0.62 (z -2.6, n 427, real 4.4 %, esp 7.2 %) | control 0.94 1.07
+  C7   1.13 (z +1.4, n 1418, real 9.4 %, esp 8.3 %) | 0.90 (z -0.8, n 791, real 6.7 %, esp 7.5 %) | control 0.99 1.04
+  C8   0.90 (z -0.4, n 159, real 6.3 %, esp 7.0 %) | 0.61 (z -1.2, n 80, real 3.8 %, esp 6.1 %) | control 1.14 0.87
+  C9   1.25 (z +2.3, n 1198, real 10.1 %, esp 8.1 %) | 1.23 (z +1.5, n 632, real 9.3 %, esp 7.6 %) | control 0.98 1.09
+
+##### m 80 (0 = partido entero) · ENTRENO | ELEGIR | control (otras cuentas) ENTRENO, ELEGIR
+--- TODOS
+  C0   0.90 (z -3.7, n 19000, real 5.5 %, esp 6.1 %) | 0.89 (z -3.2, n 11176, real 5.5 %, esp 6.2 %) | control 1.00 1.03
+  C1   0.98 (z -0.2, n 2142, real 6.1 %, esp 6.2 %) | 1.10 (z +0.9, n 1350, real 7.0 %, esp 6.4 %) | control 1.01 1.12
+  C2   1.00 (z -0.0, n 2305, real 6.2 %, esp 6.2 %) | 1.09 (z +0.9, n 1452, real 7.0 %, esp 6.4 %) | control 1.01 1.10
+  C3   1.08 (z +0.6, n 1011, real 6.2 %, esp 5.8 %) | 1.05 (z +0.3, n 537, real 6.0 %, esp 5.7 %) | control 0.97 1.08
+  C4   1.22 (z +0.9, n 373, real 6.4 %, esp 5.3 %) | 0.32 (z -3.4, n 166, real 1.8 %, esp 5.7 %) | control 0.99 0.95
+  C5a  1.09 (z +0.5, n 435, real 6.9 %, esp 6.3 %) | 0.96 (z -0.2, n 169, real 5.9 %, esp 6.2 %) | control 1.00 1.06
+  C5b  0.92 (z -0.8, n 1879, real 5.6 %, esp 6.1 %) | 1.16 (z +1.4, n 1294, real 7.0 %, esp 6.1 %) | control 0.99 1.11
+  C5c  n 1 | n 1 | control 0.00 0.81
+  C6   0.87 (z -2.3, n 4272, real 5.3 %, esp 6.1 %) | 0.81 (z -2.5, n 2456, real 5.0 %, esp 6.2 %) | control 1.00 1.04
+  C7   0.94 (z -1.3, n 6282, real 5.9 %, esp 6.2 %) | 0.82 (z -3.0, n 3582, real 5.1 %, esp 6.2 %) | control 1.01 1.04
+  C8   0.57 (z -4.0, n 791, real 3.2 %, esp 5.6 %) | 0.72 (z -1.8, n 450, real 4.2 %, esp 5.8 %) | control 0.86 0.71
+  C9   1.03 (z +0.4, n 3356, real 6.2 %, esp 6.0 %) | 1.02 (z +0.2, n 2004, real 6.3 %, esp 6.2 %) | control 0.99 1.09
+--- GRANDES
+  C0   1.07 (z +0.9, n 3711, real 5.7 %, esp 5.4 %) | 0.95 (z -0.5, n 2086, real 4.9 %, esp 5.2 %) | control 1.00 1.09
+  C1   2.05 (z +3.0, n 347, real 10.4 %, esp 5.1 %) | 1.83 (z +2.2, n 233, real 9.9 %, esp 5.4 %) | control 1.01 1.26
+  C2   1.95 (z +3.0, n 398, real 10.1 %, esp 5.2 %) | 1.87 (z +2.4, n 259, real 10.0 %, esp 5.4 %) | control 1.03 1.20
+  C3   1.12 (z +0.7, n 715, real 6.2 %, esp 5.5 %) | 0.91 (z -0.4, n 296, real 4.7 %, esp 5.2 %) | control 0.94 1.15
+  C4   1.37 (z +1.0, n 238, real 6.7 %, esp 4.9 %) | 0.42 (z -1.9, n 92, real 2.2 %, esp 5.2 %) | control 0.94 1.00
+  C5a  1.58 (z +1.0, n 81, real 8.6 %, esp 5.5 %) | 1.83 (z +0.9, n 28, real 10.7 %, esp 5.9 %) | control 1.02 1.03
+  C5b  1.02 (z +0.1, n 346, real 5.5 %, esp 5.4 %) | 0.87 (z -0.5, n 205, real 4.4 %, esp 5.0 %) | control 0.94 1.25
+  C5c  n 0 | n 0 | control - -
+  C6   0.63 (z -2.8, n 728, real 3.3 %, esp 5.2 %) | 0.50 (z -3.0, n 391, real 2.6 %, esp 5.1 %) | control 0.95 1.05
+  C7   1.26 (z +2.0, n 1354, real 7.0 %, esp 5.6 %) | 0.92 (z -0.5, n 739, real 4.9 %, esp 5.3 %) | control 1.01 1.13
+  C8   0.88 (z -0.4, n 147, real 4.1 %, esp 4.7 %) | 0.80 (z -0.5, n 82, real 3.7 %, esp 4.6 %) | control 1.07 0.68
+  C9   1.39 (z +2.5, n 1132, real 7.4 %, esp 5.3 %) | 1.23 (z +1.1, n 577, real 6.4 %, esp 5.2 %) | control 0.96 1.15
+
+##### Cruces en grandes, C1 C2 C9
+
+=== C1
+ m 0: 1.24 (z +2.2, n 454, real 24.2 %, esp 19.5 %) | 1.30 (z +2.3, n 313, real 23.3 %, esp 18.0 %)
+    defensa        1.32 (z +2.0, n 192, real 26.6 %, esp 20.1 %) | 1.36 (z +1.7, n 123, real 25.2 %, esp 18.5 %)
+    medio          1.43 (z +2.3, n 118, real 33.9 %, esp 23.7 %) | 1.58 (z +2.4, n 90, real 33.3 %, esp 21.2 %)
+    delantero/ext  0.87 (z -0.6, n 141, real 13.5 %, esp 15.5 %) | 0.84 (z -0.7, n 98, real 12.2 %, esp 14.5 %)
+    portero        n 3 | n 2
+    capitán        1.34 (z +1.0, n 41, real 26.8 %, esp 20.1 %) | 1.37 (z +1.0, n 38, real 26.3 %, esp 19.2 %)
+    tasa<.15       1.55 (z +1.3, n 58, real 19.0 %, esp 12.2 %) | 0.96 (z -0.1, n 47, real 10.6 %, esp 11.1 %)
+    .15-.25        1.14 (z +0.9, n 222, real 20.3 %, esp 17.7 %) | 1.11 (z +0.6, n 160, real 18.8 %, esp 16.8 %)
+    ≥.25           1.28 (z +1.9, n 174, real 31.0 %, esp 24.2 %) | 1.58 (z +2.7, n 106, real 35.8 %, esp 22.7 %)
+    árb flojo      1.69 (z +2.6, n 138, real 29.0 %, esp 17.1 %) | 1.28 (z +1.1, n 112, real 19.6 %, esp 15.4 %)
+    árb medio      1.29 (z +1.8, n 180, real 25.6 %, esp 19.8 %) | 1.42 (z +1.9, n 115, real 26.1 %, esp 18.4 %)
+    árb duro       0.82 (z -1.1, n 136, real 17.6 %, esp 21.5 %) | 1.18 (z +0.8, n 86, real 24.4 %, esp 20.8 %)
+    casa           1.28 (z +1.6, n 222, real 22.5 %, esp 17.7 %) | 1.43 (z +2.4, n 168, real 25.0 %, esp 17.4 %)
+    fuera          1.22 (z +1.6, n 232, real 25.9 %, esp 21.2 %) | 1.15 (z +0.8, n 145, real 21.4 %, esp 18.6 %)
+    j≤12           1.05 (z +0.2, n 19, real 26.3 %, esp 25.1 %) | 0.40 (z -1.3, n 12, real 8.3 %, esp 20.7 %)
+    13-25          1.34 (z +2.3, n 240, real 27.1 %, esp 20.2 %) | 1.42 (z +2.5, n 165, real 27.3 %, esp 19.1 %)
+    ≥26            1.14 (z +0.8, n 195, real 20.5 %, esp 18.1 %) | 1.22 (z +1.0, n 136, real 19.9 %, esp 16.3 %)
+ m 70: 1.74 (z +3.1, n 378, real 13.2 %, esp 7.6 %) | 1.72 (z +2.6, n 259, real 13.1 %, esp 7.6 %)
+    defensa        1.87 (z +2.3, n 167, real 14.4 %, esp 7.7 %) | 1.85 (z +1.9, n 101, real 13.9 %, esp 7.5 %)
+    medio          2.21 (z +2.5, n 88, real 20.5 %, esp 9.2 %) | 2.30 (z +2.4, n 72, real 20.8 %, esp 9.1 %)
+    delantero/ext  1.05 (z +0.1, n 120, real 6.7 %, esp 6.4 %) | 0.91 (z -0.2, n 84, real 6.0 %, esp 6.5 %)
+    portero        n 3 | n 2
+    capitán        1.37 (z +0.5, n 30, real 10.0 %, esp 7.3 %) | 1.26 (z +0.4, n 29, real 10.3 %, esp 8.2 %)
+    tasa<.15       1.64 (z +0.8, n 48, real 8.3 %, esp 5.1 %) | 0.53 (z -0.9, n 38, real 2.6 %, esp 5.0 %)
+    .15-.25        1.40 (z +1.3, n 196, real 9.7 %, esp 6.9 %) | 1.65 (z +1.6, n 138, real 11.6 %, esp 7.0 %)
+    ≥.25           2.13 (z +2.8, n 134, real 20.1 %, esp 9.5 %) | 2.09 (z +2.4, n 83, real 20.5 %, esp 9.8 %)
+    árb flojo      1.98 (z +1.9, n 108, real 13.9 %, esp 7.0 %) | 2.02 (z +1.8, n 92, real 13.0 %, esp 6.5 %)
+    árb medio      1.97 (z +2.5, n 154, real 14.9 %, esp 7.6 %) | 1.61 (z +1.4, n 100, real 13.0 %, esp 8.1 %)
+    árb duro       1.27 (z +0.8, n 116, real 10.3 %, esp 8.1 %) | 1.58 (z +1.3, n 67, real 13.4 %, esp 8.5 %)
+    casa           1.78 (z +2.1, n 184, real 12.0 %, esp 6.7 %) | 1.75 (z +1.9, n 133, real 12.8 %, esp 7.3 %)
+    fuera          1.71 (z +2.3, n 194, real 14.4 %, esp 8.4 %) | 1.70 (z +1.8, n 126, real 13.5 %, esp 7.9 %)
+    j≤12           0.70 (z -0.5, n 16, real 6.2 %, esp 8.9 %) | 1.14 (z +0.1, n 10, real 10.0 %, esp 8.8 %)
+    13-25          2.10 (z +3.0, n 196, real 16.3 %, esp 7.8 %) | 2.20 (z +2.8, n 130, real 16.9 %, esp 7.7 %)
+    ≥26            1.41 (z +1.3, n 166, real 10.2 %, esp 7.3 %) | 1.24 (z +0.7, n 119, real 9.2 %, esp 7.4 %)
+    perdiendo      1.25 (z +0.6, n 71, real 9.9 %, esp 7.9 %) | 1.50 (z +0.6, n 28, real 10.7 %, esp 7.2 %)
+    empate         1.44 (z +1.2, n 100, real 13.0 %, esp 9.0 %) | 1.50 (z +1.2, n 81, real 13.6 %, esp 9.0 %)
+    gana de 1      1.51 (z +1.4, n 98, real 13.3 %, esp 8.8 %) | 1.74 (z +1.6, n 90, real 14.4 %, esp 8.3 %)
+    gana de 2+     3.08 (z +2.6, n 109, real 15.6 %, esp 5.1 %) | 2.41 (z +1.6, n 60, real 11.7 %, esp 4.8 %)
+ m 80: 2.05 (z +3.0, n 347, real 10.4 %, esp 5.1 %) | 1.83 (z +2.2, n 233, real 9.9 %, esp 5.4 %)
+    defensa        2.44 (z +2.6, n 159, real 11.9 %, esp 4.9 %) | 2.30 (z +2.1, n 102, real 11.8 %, esp 5.1 %)
+    medio          2.39 (z +2.0, n 76, real 14.5 %, esp 6.1 %) | 2.63 (z +2.1, n 61, real 16.4 %, esp 6.2 %)
+    delantero/ext  1.19 (z +0.4, n 109, real 5.5 %, esp 4.6 %) | 0.29 (z -2.2, n 68, real 1.5 %, esp 5.1 %)
+    portero        n 3 | n 2
+    capitán        1.58 (z +0.5, n 26, real 7.7 %, esp 4.9 %) | 1.80 (z +0.8, n 28, real 10.7 %, esp 6.0 %)
+    tasa<.15       1.84 (z +0.8, n 44, real 6.8 %, esp 3.7 %) | 0.76 (z -0.3, n 37, real 2.7 %, esp 3.6 %)
+    .15-.25        1.41 (z +1.0, n 181, real 6.6 %, esp 4.7 %) | 1.62 (z +1.2, n 123, real 8.1 %, esp 5.0 %)
+    ≥.25           2.83 (z +2.8, n 122, real 17.2 %, esp 6.1 %) | 2.35 (z +2.2, n 73, real 16.4 %, esp 7.0 %)
+    árb flojo      2.08 (z +1.5, n 104, real 9.6 %, esp 4.6 %) | 2.80 (z +2.0, n 81, real 12.3 %, esp 4.4 %)
+    árb medio      2.42 (z +2.4, n 137, real 12.4 %, esp 5.1 %) | 1.55 (z +1.0, n 86, real 9.3 %, esp 6.0 %)
+    árb duro       1.58 (z +1.1, n 106, real 8.5 %, esp 5.4 %) | 1.29 (z +0.6, n 66, real 7.6 %, esp 5.9 %)
+    casa           2.19 (z +2.1, n 170, real 10.0 %, esp 4.6 %) | 1.91 (z +1.6, n 114, real 9.6 %, esp 5.1 %)
+    fuera          1.95 (z +2.1, n 177, real 10.7 %, esp 5.5 %) | 1.76 (z +1.5, n 119, real 10.1 %, esp 5.7 %)
+    j≤12           0.00 (z -3.0, n 13, real 0.0 %, esp 5.6 %) | n 9
+    13-25          2.53 (z +2.7, n 179, real 12.8 %, esp 5.1 %) | 2.29 (z +2.2, n 116, real 12.9 %, esp 5.6 %)
+    ≥26            1.68 (z +1.5, n 155, real 8.4 %, esp 5.0 %) | 1.27 (z +0.5, n 108, real 6.5 %, esp 5.1 %)
+    perdiendo      1.04 (z +0.1, n 70, real 5.7 %, esp 5.5 %) | 2.45 (z +1.3, n 30, real 13.3 %, esp 5.4 %)
+    empate         1.81 (z +1.4, n 74, real 10.8 %, esp 6.0 %) | 1.00 (z -0.0, n 63, real 6.3 %, esp 6.4 %)
+    gana de 1      1.78 (z +1.3, n 88, real 11.4 %, esp 6.4 %) | 2.44 (z +2.0, n 75, real 16.0 %, esp 6.6 %)
+    gana de 2+     3.83 (z +2.4, n 115, real 12.2 %, esp 3.2 %) | 1.47 (z +0.6, n 65, real 4.6 %, esp 3.1 %)
+
+=== C2
+ m 0: 1.18 (z +1.8, n 513, real 23.2 %, esp 19.7 %) | 1.33 (z +2.7, n 349, real 23.8 %, esp 17.9 %)
+    defensa        1.18 (z +1.2, n 216, real 24.1 %, esp 20.4 %) | 1.35 (z +1.7, n 137, real 24.8 %, esp 18.4 %)
+    medio          1.37 (z +2.1, n 137, real 32.1 %, esp 23.5 %) | 1.61 (z +2.7, n 99, real 34.3 %, esp 21.4 %)
+    delantero/ext  0.93 (z -0.4, n 157, real 14.6 %, esp 15.7 %) | 0.95 (z -0.2, n 110, real 13.6 %, esp 14.4 %)
+    portero        n 3 | n 3
+    capitán        1.45 (z +1.4, n 48, real 29.2 %, esp 20.1 %) | 1.26 (z +0.8, n 42, real 23.8 %, esp 18.8 %)
+    tasa<.15       1.47 (z +1.2, n 66, real 18.2 %, esp 12.4 %) | 0.87 (z -0.3, n 52, real 9.6 %, esp 11.0 %)
+    .15-.25        1.06 (z +0.4, n 250, real 19.2 %, esp 18.1 %) | 1.22 (z +1.2, n 180, real 20.6 %, esp 16.8 %)
+    ≥.25           1.23 (z +1.7, n 197, real 29.9 %, esp 24.3 %) | 1.56 (z +2.7, n 117, real 35.0 %, esp 22.5 %)
+    árb flojo      1.57 (z +2.4, n 151, real 27.2 %, esp 17.3 %) | 1.31 (z +1.3, n 120, real 20.0 %, esp 15.3 %)
+    árb medio      1.21 (z +1.5, n 211, real 24.2 %, esp 20.0 %) | 1.44 (z +2.2, n 132, real 26.5 %, esp 18.4 %)
+    árb duro       0.82 (z -1.3, n 151, real 17.9 %, esp 21.8 %) | 1.23 (z +1.1, n 97, real 24.7 %, esp 20.2 %)
+    casa           1.23 (z +1.5, n 250, real 22.0 %, esp 17.9 %) | 1.42 (z +2.4, n 190, real 24.2 %, esp 17.1 %)
+    fuera          1.13 (z +1.1, n 263, real 24.3 %, esp 21.5 %) | 1.24 (z +1.3, n 159, real 23.3 %, esp 18.8 %)
+    j≤12           1.17 (z +0.6, n 21, real 28.6 %, esp 24.5 %) | 0.73 (z -0.5, n 13, real 15.4 %, esp 21.1 %)
+    13-25          1.28 (z +2.0, n 275, real 25.8 %, esp 20.2 %) | 1.47 (z +2.8, n 186, real 28.0 %, esp 19.1 %)
+    ≥26            1.04 (z +0.2, n 217, real 19.4 %, esp 18.6 %) | 1.20 (z +1.0, n 150, real 19.3 %, esp 16.1 %)
+ m 70: 1.63 (z +3.0, n 428, real 12.6 %, esp 7.7 %) | 1.73 (z +2.8, n 289, real 13.1 %, esp 7.6 %)
+    defensa        1.61 (z +1.9, n 189, real 12.7 %, esp 7.9 %) | 1.79 (z +1.8, n 113, real 13.3 %, esp 7.4 %)
+    medio          2.17 (z +2.7, n 105, real 20.0 %, esp 9.2 %) | 2.31 (z +2.6, n 80, real 21.2 %, esp 9.2 %)
+    delantero/ext  1.07 (z +0.2, n 131, real 6.9 %, esp 6.4 %) | 0.99 (z -0.0, n 93, real 6.5 %, esp 6.5 %)
+    portero        n 3 | n 3
+    capitán        1.57 (z +0.8, n 35, real 11.4 %, esp 7.3 %) | 1.13 (z +0.2, n 33, real 9.1 %, esp 8.0 %)
+    tasa<.15       1.43 (z +0.6, n 55, real 7.3 %, esp 5.1 %) | 0.46 (z -1.1, n 43, real 2.3 %, esp 5.0 %)
+    .15-.25        1.29 (z +1.1, n 218, real 9.2 %, esp 7.1 %) | 1.69 (z +1.8, n 152, real 11.8 %, esp 7.0 %)
+    ≥.25           2.03 (z +2.8, n 155, real 19.4 %, esp 9.5 %) | 2.06 (z +2.5, n 94, real 20.2 %, esp 9.8 %)
+    árb flojo      1.99 (z +2.1, n 121, real 14.0 %, esp 7.1 %) | 2.03 (z +1.9, n 100, real 13.0 %, esp 6.4 %)
+    árb medio      1.81 (z +2.4, n 179, real 14.0 %, esp 7.7 %) | 1.62 (z +1.5, n 114, real 13.2 %, esp 8.1 %)
+    árb duro       1.12 (z +0.4, n 128, real 9.4 %, esp 8.4 %) | 1.58 (z +1.3, n 75, real 13.3 %, esp 8.5 %)
+    casa           1.71 (z +2.1, n 207, real 11.6 %, esp 6.8 %) | 1.70 (z +1.9, n 153, real 12.4 %, esp 7.3 %)
+    fuera          1.58 (z +2.1, n 221, real 13.6 %, esp 8.6 %) | 1.76 (z +2.0, n 136, real 14.0 %, esp 7.9 %)
+    j≤12           1.25 (z +0.3, n 18, real 11.1 %, esp 8.9 %) | 2.03 (z +0.8, n 11, real 18.2 %, esp 9.0 %)
+    13-25          2.01 (z +3.1, n 224, real 15.6 %, esp 7.8 %) | 2.22 (z +3.0, n 146, real 17.1 %, esp 7.7 %)
+    ≥26            1.21 (z +0.7, n 186, real 9.1 %, esp 7.6 %) | 1.13 (z +0.4, n 132, real 8.3 %, esp 7.4 %)
+    perdiendo      1.28 (z +0.7, n 76, real 10.5 %, esp 8.2 %) | 1.19 (z +0.3, n 34, real 8.8 %, esp 7.4 %)
+    empate         1.37 (z +1.1, n 121, real 12.4 %, esp 9.1 %) | 1.57 (z +1.3, n 85, real 14.1 %, esp 9.0 %)
+    gana de 1      1.45 (z +1.3, n 110, real 12.7 %, esp 8.8 %) | 1.86 (z +2.0, n 104, real 15.4 %, esp 8.3 %)
+    gana de 2+     2.76 (z +2.5, n 121, real 14.0 %, esp 5.1 %) | 2.18 (z +1.5, n 66, real 10.6 %, esp 4.9 %)
+ m 80: 1.95 (z +3.0, n 398, real 10.1 %, esp 5.2 %) | 1.87 (z +2.4, n 259, real 10.0 %, esp 5.4 %)
+    defensa        2.07 (z +2.2, n 182, real 10.4 %, esp 5.0 %) | 2.27 (z +2.1, n 114, real 11.4 %, esp 5.0 %)
+    medio          2.34 (z +2.2, n 92, real 14.1 %, esp 6.0 %) | 2.63 (z +2.2, n 67, real 16.4 %, esp 6.2 %)
+    delantero/ext  1.40 (z +0.8, n 121, real 6.6 %, esp 4.7 %) | 0.53 (z -1.2, n 75, real 2.7 %, esp 5.0 %)
+    portero        n 3 | n 3
+    capitán        1.95 (z +0.9, n 31, real 9.7 %, esp 5.0 %) | 1.63 (z +0.7, n 32, real 9.4 %, esp 5.8 %)
+    tasa<.15       1.58 (z +0.7, n 51, real 5.9 %, esp 3.7 %) | 0.66 (z -0.5, n 41, real 2.4 %, esp 3.7 %)
+    .15-.25        1.41 (z +1.1, n 206, real 6.8 %, esp 4.8 %) | 1.79 (z +1.5, n 135, real 8.9 %, esp 5.0 %)
+    ≥.25           2.65 (z +2.8, n 141, real 16.3 %, esp 6.1 %) | 2.30 (z +2.2, n 83, real 15.7 %, esp 6.8 %)
+    árb flojo      2.21 (z +1.7, n 116, real 10.3 %, esp 4.7 %) | 2.87 (z +2.1, n 88, real 12.5 %, esp 4.4 %)
+    árb medio      2.27 (z +2.5, n 162, real 11.7 %, esp 5.2 %) | 1.59 (z +1.1, n 97, real 9.3 %, esp 5.8 %)
+    árb duro       1.34 (z +0.7, n 120, real 7.5 %, esp 5.6 %) | 1.37 (z +0.7, n 74, real 8.1 %, esp 5.9 %)
+    casa           2.11 (z +2.2, n 193, real 9.8 %, esp 4.7 %) | 1.95 (z +1.8, n 132, real 9.8 %, esp 5.1 %)
+    fuera          1.82 (z +2.0, n 205, real 10.2 %, esp 5.6 %) | 1.80 (z +1.6, n 127, real 10.2 %, esp 5.7 %)
+    j≤12           1.17 (z +0.2, n 15, real 6.7 %, esp 5.7 %) | n 9
+    13-25          2.49 (z +2.9, n 206, real 12.6 %, esp 5.1 %) | 2.46 (z +2.6, n 131, real 13.7 %, esp 5.6 %)
+    ≥26            1.41 (z +1.0, n 177, real 7.3 %, esp 5.2 %) | 1.15 (z +0.3, n 119, real 5.9 %, esp 5.1 %)
+    perdiendo      1.50 (z +0.9, n 73, real 8.2 %, esp 5.5 %) | 2.27 (z +1.2, n 33, real 12.1 %, esp 5.3 %)
+    empate         1.62 (z +1.3, n 92, real 9.8 %, esp 6.1 %) | 0.96 (z -0.1, n 67, real 6.0 %, esp 6.2 %)
+    gana de 1      1.60 (z +1.2, n 105, real 10.5 %, esp 6.5 %) | 2.55 (z +2.2, n 83, real 16.9 %, esp 6.6 %)
+    gana de 2+     3.42 (z +2.3, n 128, real 10.9 %, esp 3.2 %) | 1.64 (z +0.8, n 76, real 5.3 %, esp 3.2 %)
+
+=== C9
+ m 0: 1.12 (z +2.2, n 1404, real 22.6 %, esp 20.2 %) | 1.15 (z +1.9, n 760, real 20.9 %, esp 18.2 %)
+    defensa        1.13 (z +1.6, n 598, real 23.6 %, esp 20.8 %) | 1.18 (z +1.4, n 292, real 21.9 %, esp 18.5 %)
+    medio          1.16 (z +1.8, n 408, real 27.9 %, esp 24.1 %) | 1.23 (z +1.7, n 228, real 26.8 %, esp 21.8 %)
+    delantero/ext  1.03 (z +0.3, n 390, real 15.9 %, esp 15.4 %) | 1.01 (z +0.0, n 232, real 14.7 %, esp 14.6 %)
+    portero        n 8 | n 8
+    capitán        1.17 (z +0.9, n 123, real 24.4 %, esp 20.9 %) | 1.04 (z +0.2, n 82, real 20.7 %, esp 20.0 %)
+    tasa<.15       1.24 (z +1.0, n 168, real 14.9 %, esp 12.0 %) | 0.71 (z -1.4, n 122, real 8.2 %, esp 11.6 %)
+    .15-.25        1.09 (z +1.0, n 665, real 19.7 %, esp 18.1 %) | 1.15 (z +1.3, n 398, real 19.6 %, esp 17.1 %)
+    ≥.25           1.13 (z +1.7, n 571, real 28.2 %, esp 25.0 %) | 1.26 (z +2.1, n 240, real 29.6 %, esp 23.4 %)
+    árb flojo      1.23 (z +1.8, n 370, real 21.6 %, esp 17.5 %) | 1.20 (z +1.3, n 236, real 19.9 %, esp 16.6 %)
+    árb medio      1.21 (z +2.3, n 556, real 24.3 %, esp 20.1 %) | 1.22 (z +1.8, n 302, real 22.8 %, esp 18.7 %)
+    árb duro       0.96 (z -0.5, n 478, real 21.3 %, esp 22.3 %) | 1.01 (z +0.0, n 222, real 19.4 %, esp 19.2 %)
+    casa           1.05 (z +0.5, n 710, real 19.3 %, esp 18.5 %) | 1.15 (z +1.3, n 390, real 19.5 %, esp 17.0 %)
+    fuera          1.18 (z +2.5, n 694, real 25.9 %, esp 21.9 %) | 1.15 (z +1.4, n 370, real 22.4 %, esp 19.4 %)
+    j≤12           1.10 (z +0.7, n 129, real 26.4 %, esp 24.0 %) | 0.86 (z -0.6, n 66, real 18.2 %, esp 21.2 %)
+    13-25          1.13 (z +1.6, n 681, real 23.2 %, esp 20.6 %) | 1.26 (z +2.3, n 397, real 23.9 %, esp 19.0 %)
+    ≥26            1.12 (z +1.3, n 594, real 21.0 %, esp 18.9 %) | 1.07 (z +0.5, n 297, real 17.5 %, esp 16.4 %)
+ m 70: 1.25 (z +2.3, n 1198, real 10.1 %, esp 8.1 %) | 1.23 (z +1.5, n 632, real 9.3 %, esp 7.6 %)
+    defensa        1.26 (z +1.6, n 511, real 10.2 %, esp 8.1 %) | 1.37 (z +1.5, n 249, real 10.0 %, esp 7.3 %)
+    medio          1.28 (z +1.5, n 334, real 12.3 %, esp 9.6 %) | 1.45 (z +1.6, n 177, real 13.0 %, esp 9.0 %)
+    delantero/ext  1.22 (z +1.0, n 345, real 8.1 %, esp 6.6 %) | 0.84 (z -0.7, n 198, real 5.6 %, esp 6.7 %)
+    portero        n 8 | n 8
+    capitán        0.97 (z -0.1, n 88, real 8.0 %, esp 8.2 %) | 0.99 (z -0.0, n 58, real 8.6 %, esp 8.7 %)
+    tasa<.15       1.34 (z +0.8, n 153, real 6.5 %, esp 4.9 %) | 0.89 (z -0.3, n 111, real 4.5 %, esp 5.1 %)
+    .15-.25        1.13 (z +0.8, n 583, real 8.2 %, esp 7.3 %) | 1.27 (z +1.2, n 328, real 8.8 %, esp 7.0 %)
+    ≥.25           1.36 (z +2.1, n 462, real 13.6 %, esp 10.0 %) | 1.29 (z +1.2, n 193, real 13.0 %, esp 10.0 %)
+    árb flojo      1.31 (z +1.2, n 315, real 9.5 %, esp 7.3 %) | 1.36 (z +1.2, n 197, real 9.6 %, esp 7.1 %)
+    árb medio      1.33 (z +1.9, n 477, real 10.5 %, esp 7.9 %) | 1.23 (z +1.0, n 262, real 9.5 %, esp 7.7 %)
+    árb duro       1.14 (z +0.8, n 406, real 10.1 %, esp 8.9 %) | 1.10 (z +0.4, n 173, real 8.7 %, esp 7.9 %)
+    casa           1.11 (z +0.7, n 608, real 8.1 %, esp 7.2 %) | 1.18 (z +0.8, n 324, real 8.3 %, esp 7.1 %)
+    fuera          1.37 (z +2.5, n 590, real 12.2 %, esp 8.9 %) | 1.28 (z +1.3, n 308, real 10.4 %, esp 8.1 %)
+    j≤12           1.13 (z +0.4, n 108, real 11.1 %, esp 9.8 %) | 1.25 (z +0.5, n 59, real 10.2 %, esp 8.2 %)
+    13-25          1.34 (z +2.0, n 575, real 10.8 %, esp 8.0 %) | 1.41 (z +1.8, n 315, real 10.8 %, esp 7.7 %)
+    ≥26            1.19 (z +1.2, n 515, real 9.1 %, esp 7.7 %) | 1.00 (z +0.0, n 258, real 7.4 %, esp 7.3 %)
+    perdiendo      1.63 (z +2.3, n 216, real 14.4 %, esp 8.8 %) | 0.98 (z -0.0, n 87, real 8.0 %, esp 8.2 %)
+    empate         1.05 (z +0.3, n 310, real 9.7 %, esp 9.2 %) | 0.96 (z -0.2, n 189, real 8.5 %, esp 8.8 %)
+    gana de 1      0.96 (z -0.2, n 336, real 8.9 %, esp 9.3 %) | 1.39 (z +1.4, n 202, real 11.4 %, esp 8.2 %)
+    gana de 2+     1.70 (z +2.1, n 336, real 8.9 %, esp 5.3 %) | 1.73 (z +1.6, n 154, real 8.4 %, esp 4.9 %)
+ m 80: 1.39 (z +2.5, n 1132, real 7.4 %, esp 5.3 %) | 1.23 (z +1.1, n 577, real 6.4 %, esp 5.2 %)
+    defensa        1.51 (z +2.1, n 496, real 7.7 %, esp 5.1 %) | 1.65 (z +1.8, n 241, real 7.9 %, esp 4.8 %)
+    medio          1.28 (z +1.1, n 307, real 8.1 %, esp 6.4 %) | 1.40 (z +1.1, n 157, real 8.3 %, esp 5.9 %)
+    delantero/ext  1.35 (z +1.2, n 321, real 6.5 %, esp 4.9 %) | 0.56 (z -1.7, n 171, real 2.9 %, esp 5.2 %)
+    portero        n 8 | n 8
+    capitán        0.93 (z -0.2, n 77, real 5.2 %, esp 5.6 %) | 1.28 (z +0.5, n 52, real 7.7 %, esp 6.0 %)
+    tasa<.15       1.44 (z +0.8, n 143, real 4.9 %, esp 3.4 %) | 0.78 (z -0.5, n 106, real 2.8 %, esp 3.6 %)
+    .15-.25        1.24 (z +1.2, n 562, real 6.0 %, esp 4.9 %) | 1.21 (z +0.7, n 302, real 6.0 %, esp 4.9 %)
+    ≥.25           1.52 (z +2.1, n 427, real 10.1 %, esp 6.6 %) | 1.40 (z +1.2, n 169, real 9.5 %, esp 6.8 %)
+    árb flojo      1.43 (z +1.3, n 306, real 6.9 %, esp 4.8 %) | 1.61 (z +1.4, n 179, real 7.8 %, esp 4.9 %)
+    árb medio      1.61 (z +2.4, n 448, real 8.5 %, esp 5.3 %) | 1.15 (z +0.5, n 239, real 6.3 %, esp 5.5 %)
+    árb duro       1.12 (z +0.5, n 378, real 6.6 %, esp 5.9 %) | 0.95 (z -0.2, n 159, real 5.0 %, esp 5.3 %)
+    casa           1.31 (z +1.4, n 576, real 6.4 %, esp 4.9 %) | 1.25 (z +0.8, n 294, real 6.1 %, esp 4.9 %)
+    fuera          1.45 (z +2.2, n 556, real 8.5 %, esp 5.8 %) | 1.20 (z +0.7, n 283, real 6.7 %, esp 5.6 %)
+    j≤12           1.03 (z +0.1, n 105, real 6.7 %, esp 6.5 %) | 1.43 (z +0.6, n 51, real 7.8 %, esp 5.5 %)
+    13-25          1.51 (z +2.0, n 529, real 7.9 %, esp 5.3 %) | 1.59 (z +1.9, n 285, real 8.4 %, esp 5.3 %)
+    ≥26            1.36 (z +1.6, n 498, real 7.0 %, esp 5.2 %) | 0.73 (z -1.0, n 241, real 3.7 %, esp 5.1 %)
+    perdiendo      1.55 (z +1.7, n 214, real 9.3 %, esp 6.0 %) | 1.08 (z +0.2, n 82, real 6.1 %, esp 5.7 %)
+    empate         1.00 (z +0.0, n 240, real 6.2 %, esp 6.2 %) | 0.68 (z -1.2, n 146, real 4.1 %, esp 6.1 %)
+    gana de 1      1.02 (z +0.1, n 304, real 6.9 %, esp 6.8 %) | 1.58 (z +1.5, n 179, real 10.1 %, esp 6.4 %)
+    gana de 2+     2.33 (z +2.8, n 374, real 7.5 %, esp 3.2 %) | 1.51 (z +1.0, n 170, real 4.7 %, esp 3.1 %)
+
+##### Curva por minuto, una amarilla de la sanción
+C1 grandes
+   m 0: 1.24 (z +2.2, n 454, real 24.2 %, esp 19.5 %) | 1.30 (z +2.3, n 313, real 23.3 %, esp 18.0 %)
+   m 60: 1.39 (z +2.2, n 392, real 14.3 %, esp 10.3 %) | 1.57 (z +2.5, n 268, real 14.9 %, esp 9.5 %)
+   m 65: 1.58 (z +2.9, n 384, real 14.1 %, esp 8.9 %) | 1.63 (z +2.5, n 264, real 14.0 %, esp 8.6 %)
+   m 70: 1.74 (z +3.1, n 378, real 13.2 %, esp 7.6 %) | 1.72 (z +2.6, n 259, real 13.1 %, esp 7.6 %)
+   m 75: 1.88 (z +3.1, n 357, real 12.0 %, esp 6.4 %) | 1.75 (z +2.4, n 250, real 11.6 %, esp 6.6 %)
+   m 80: 2.05 (z +3.0, n 347, real 10.4 %, esp 5.1 %) | 1.83 (z +2.2, n 233, real 9.9 %, esp 5.4 %)
+   m 85: 1.88 (z +2.2, n 326, real 6.7 %, esp 3.6 %) | 1.80 (z +1.8, n 220, real 7.3 %, esp 4.0 %)
+C2 grandes
+   m 0: 1.18 (z +1.8, n 513, real 23.2 %, esp 19.7 %) | 1.33 (z +2.7, n 349, real 23.8 %, esp 17.9 %)
+   m 60: 1.33 (z +2.1, n 447, real 13.9 %, esp 10.4 %) | 1.60 (z +2.7, n 301, real 15.3 %, esp 9.6 %)
+   m 65: 1.48 (z +2.6, n 436, real 13.3 %, esp 9.0 %) | 1.66 (z +2.8, n 295, real 14.2 %, esp 8.6 %)
+   m 70: 1.63 (z +3.0, n 428, real 12.6 %, esp 7.7 %) | 1.73 (z +2.8, n 289, real 13.1 %, esp 7.6 %)
+   m 75: 1.77 (z +3.0, n 407, real 11.5 %, esp 6.5 %) | 1.74 (z +2.5, n 279, real 11.5 %, esp 6.6 %)
+   m 80: 1.95 (z +3.0, n 398, real 10.1 %, esp 5.2 %) | 1.87 (z +2.4, n 259, real 10.0 %, esp 5.4 %)
+   m 85: 1.81 (z +2.2, n 377, real 6.6 %, esp 3.7 %) | 1.82 (z +1.9, n 246, real 7.3 %, esp 4.0 %)
+C9 grandes
+   m 0: 1.12 (z +2.2, n 1404, real 22.6 %, esp 20.2 %) | 1.15 (z +1.9, n 760, real 20.9 %, esp 18.2 %)
+   m 60: 1.21 (z +2.3, n 1247, real 12.8 %, esp 10.6 %) | 1.19 (z +1.5, n 656, real 11.4 %, esp 9.6 %)
+   m 65: 1.21 (z +2.2, n 1214, real 11.3 %, esp 9.3 %) | 1.22 (z +1.6, n 638, real 10.5 %, esp 8.6 %)
+   m 70: 1.25 (z +2.3, n 1198, real 10.1 %, esp 8.1 %) | 1.23 (z +1.5, n 632, real 9.3 %, esp 7.6 %)
+   m 75: 1.37 (z +2.8, n 1163, real 9.3 %, esp 6.8 %) | 1.24 (z +1.4, n 610, real 8.0 %, esp 6.5 %)
+   m 80: 1.39 (z +2.5, n 1132, real 7.4 %, esp 5.3 %) | 1.23 (z +1.1, n 577, real 6.4 %, esp 5.2 %)
+   m 85: 1.37 (z +2.0, n 1094, real 5.1 %, esp 3.7 %) | 1.15 (z +0.7, n 553, real 4.5 %, esp 3.9 %)
+C9 todos
+   m 0: 0.98 (z -0.8, n 4233, real 21.5 %, esp 22.0 %) | 0.96 (z -0.9, n 2520, real 19.8 %, esp 20.6 %)
+   m 60: 1.00 (z -0.0, n 3731, real 11.6 %, esp 11.6 %) | 0.94 (z -1.0, n 2191, real 10.4 %, esp 11.1 %)
+   m 65: 0.99 (z -0.3, n 3661, real 10.2 %, esp 10.3 %) | 0.93 (z -1.1, n 2143, real 9.3 %, esp 10.0 %)
+   m 70: 0.97 (z -0.6, n 3563, real 8.7 %, esp 9.0 %) | 0.97 (z -0.5, n 2120, real 8.4 %, esp 8.7 %)
+   m 75: 1.01 (z +0.1, n 3469, real 7.6 %, esp 7.6 %) | 1.00 (z -0.0, n 2064, real 7.5 %, esp 7.5 %)
+   m 80: 1.03 (z +0.4, n 3356, real 6.2 %, esp 6.0 %) | 1.02 (z +0.2, n 2004, real 6.3 %, esp 6.2 %)
+   m 85: 1.01 (z +0.2, n 3222, real 4.3 %, esp 4.2 %) | 1.01 (z +0.1, n 1912, real 4.6 %, esp 4.5 %)
+C6 grandes
+   m 0: 0.70 (z -4.8, n 849, real 13.3 %, esp 19.1 %) | 0.80 (z -2.3, n 478, real 13.8 %, esp 17.3 %)
+   m 60: 0.64 (z -3.9, n 765, real 6.3 %, esp 9.9 %) | 0.60 (z -3.2, n 434, real 5.3 %, esp 8.9 %)
+   m 65: 0.64 (z -3.7, n 770, real 5.6 %, esp 8.8 %) | 0.58 (z -3.2, n 429, real 4.7 %, esp 8.1 %)
+   m 70: 0.64 (z -3.4, n 762, real 4.9 %, esp 7.6 %) | 0.62 (z -2.6, n 427, real 4.4 %, esp 7.2 %)
+   m 75: 0.58 (z -3.7, n 741, real 3.8 %, esp 6.5 %) | 0.54 (z -3.1, n 411, real 3.4 %, esp 6.3 %)
+   m 80: 0.63 (z -2.8, n 728, real 3.3 %, esp 5.2 %) | 0.50 (z -3.0, n 391, real 2.6 %, esp 5.1 %)
+   m 85: 0.62 (z -2.3, n 702, real 2.3 %, esp 3.7 %) | 0.28 (z -4.6, n 376, real 1.1 %, esp 3.8 %)
+a una, todos
+   m 0: 0.93 (z -5.8, n 23985, real 20.6 %, esp 22.1 %) | 0.90 (z -6.4, n 14027, real 18.6 %, esp 20.7 %)
+   m 60: 0.92 (z -4.2, n 20930, real 10.9 %, esp 11.8 %) | 0.83 (z -7.2, n 12324, real 9.2 %, esp 11.1 %)
+   m 65: 0.93 (z -3.8, n 20588, real 9.7 %, esp 10.4 %) | 0.82 (z -7.0, n 12116, real 8.3 %, esp 10.0 %)
+   m 70: 0.91 (z -4.0, n 20103, real 8.3 %, esp 9.1 %) | 0.83 (z -6.0, n 11862, real 7.3 %, esp 8.8 %)
+   m 75: 0.91 (z -3.8, n 19565, real 7.0 %, esp 7.7 %) | 0.87 (z -4.3, n 11545, real 6.5 %, esp 7.6 %)
+   m 80: 0.90 (z -3.7, n 19000, real 5.5 %, esp 6.1 %) | 0.89 (z -3.2, n 11176, real 5.5 %, esp 6.2 %)
+   m 85: 0.89 (z -3.2, n 18325, real 3.8 %, esp 4.3 %) | 0.88 (z -2.7, n 10716, real 4.0 %, esp 4.5 %)
+control C9 grandes, otras cuentas
+   m 0: 1.03 (z +1.8, n 19696, real 16.0 %, esp 15.5 %) | 1.06 (z +2.5, n 11884, real 15.3 %, esp 14.5 %)
+   m 60: 1.01 (z +0.6, n 18001, real 8.1 %, esp 8.0 %) | 1.05 (z +1.4, n 10999, real 8.0 %, esp 7.6 %)
+   m 65: 0.99 (z -0.2, n 17853, real 7.1 %, esp 7.1 %) | 1.07 (z +1.9, n 10949, real 7.3 %, esp 6.9 %)
+   m 70: 0.98 (z -0.6, n 17744, real 6.1 %, esp 6.3 %) | 1.09 (z +2.2, n 10884, real 6.6 %, esp 6.1 %)
+   m 75: 0.97 (z -0.9, n 17630, real 5.2 %, esp 5.3 %) | 1.13 (z +2.9, n 10882, real 6.0 %, esp 5.3 %)
+   m 80: 0.96 (z -1.0, n 17536, real 4.1 %, esp 4.2 %) | 1.15 (z +3.0, n 10824, real 5.0 %, esp 4.3 %)
+   m 85: 0.97 (z -0.6, n 17422, real 2.9 %, esp 3.0 %) | 1.08 (z +1.4, n 10716, real 3.6 %, esp 3.3 %)
+
+##### Motivo y tramo en partido entero (reparto de las amarillas, grandes)
+  C9 a una       n 476 perder tiempo/protesta/antidep 9.2 % · perder tiempo 2.7 % · falta 55.9 % · min ≤60 53 % 61-70 13 % 71-80 12 % 81-89 16 % 90+ 7 %
+  otras cuentas  n 12337 perder tiempo/protesta/antidep 10.0 % · perder tiempo 1.9 % · falta 59.2 % · min ≤60 57 % 61-70 13 % 71-80 12 % 81-89 11 % 90+ 7 %
+  C1 a una       n 183 perder tiempo/protesta/antidep 9.3 % · perder tiempo 4.4 % · falta 56.3 % · min ≤60 49 % 61-70 10 % 71-80 13 % 81-89 20 % 90+ 9 %
+
+cortes mirados 240

@@ -1,0 +1,7 @@
+0 {'una': -0.0899, 'una_top': 0.1341, 'sig_gr': -0.0147, 'sig_gr_top': -0.3987, 'sin_sig': -0.1353, 'le_conv': -0.0313, 'jug': -0.2222, 'jug_atr': 0.3894, 'jug_tasa': 0.3127, 'jug_medio': 0.2336}
+60 {'una': -0.1209, 'una_top': 0.1611, 'sig_gr': 0.0363, 'sig_gr_top': -0.5627, 'sin_sig': -0.1981, 'le_conv': 0.0263, 'jug': -0.2638, 'jug_atr': 0.4135, 'jug_tasa': 0.6411, 'jug_medio': 0.4487}
+65 {'una': -0.1231, 'una_top': 0.1258, 'sig_gr': 0.0368, 'sig_gr_top': -0.5402, 'sin_sig': -0.1928, 'le_conv': -0.0025, 'jug': -0.192, 'jug_atr': 0.4488, 'jug_tasa': 0.7341, 'jug_medio': 0.4422}
+70 {'una': -0.1441, 'una_top': 0.1299, 'sig_gr': 0.0271, 'sig_gr_top': -0.5047, 'sin_sig': -0.2374, 'le_conv': -0.0221, 'jug': -0.2053, 'jug_atr': 0.518, 'jug_tasa': 0.7132, 'jug_medio': 0.5124}
+75 {'una': -0.1442, 'una_top': 0.1307, 'sig_gr': 0.0235, 'sig_gr_top': -0.6166, 'sin_sig': -0.3458, 'le_conv': -0.0308, 'jug': -0.2271, 'jug_atr': 0.4825, 'jug_tasa': 0.875, 'jug_medio': 0.592}
+80 {'una': -0.1713, 'una_top': 0.1316, 'sig_gr': 0.0108, 'sig_gr_top': -0.5642, 'sin_sig': -0.3307, 'le_conv': 0.0101, 'jug': -0.1806, 'jug_atr': 0.5969, 'jug_tasa': 0.7182, 'jug_medio': 0.5519}
+85 {'una': -0.2387, 'una_top': 0.1676, 'sig_gr': 0.0833, 'sig_gr_top': -0.748, 'sin_sig': -0.2071, 'le_conv': 0.0693, 'jug': -0.2511, 'jug_atr': 0.6781, 'jug_tasa': 0.5209, 'jug_medio': 0.5439}

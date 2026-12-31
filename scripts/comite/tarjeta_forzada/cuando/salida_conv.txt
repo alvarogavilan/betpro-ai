@@ -1,0 +1,34 @@
+m 0 M3 M2+jugada               jugada ELEGIR: real 23.8 % prometido 21.0 % · una-0.09 una_top+0.15 sig_gr-0.02 sig_gr_top-0.48 sin_sig-0.24 le_conv-0.04 jug+0.15
+m 0 M4 M3+defensa o medio      jugada ELEGIR: real 23.8 % prometido 21.1 % · una-0.09 una_top+0.15 sig_gr-0.02 sig_gr_top-0.47 sin_sig-0.24 le_conv-0.04 jug-0.10 jug_atr+0.35
+m 0 M5 M4+tasa                 jugada ELEGIR: real 23.8 % prometido 20.9 % · una-0.09 una_top+0.15 sig_gr-0.02 sig_gr_top-0.47 sin_sig-0.24 le_conv-0.04 jug-0.12 jug_atr+0.32 jug_tasa+0.23
+m 60 M3 M2+jugada               jugada ELEGIR: real 15.3 % prometido 12.7 % · una-0.11 una_top+0.19 sig_gr+0.03 sig_gr_top-0.59 sin_sig-0.30 le_conv+0.00 jug+0.25
+m 60 M4 M3+defensa o medio      jugada ELEGIR: real 15.3 % prometido 12.7 % · una-0.11 una_top+0.19 sig_gr+0.03 sig_gr_top-0.58 sin_sig-0.30 le_conv+0.00 jug-0.14 jug_atr+0.51
+m 60 M5 M4+tasa                 jugada ELEGIR: real 15.3 % prometido 12.3 % · una-0.11 una_top+0.19 sig_gr+0.03 sig_gr_top-0.59 sin_sig-0.30 le_conv+0.00 jug-0.20 jug_atr+0.43 jug_tasa+0.71
+m 65 M3 M2+jugada               jugada ELEGIR: real 14.2 % prometido 12.5 % · una-0.10 una_top+0.16 sig_gr+0.03 sig_gr_top-0.55 sin_sig-0.28 le_conv-0.03 jug+0.38
+m 65 M4 M3+defensa o medio      jugada ELEGIR: real 14.2 % prometido 12.5 % · una-0.10 una_top+0.16 sig_gr+0.03 sig_gr_top-0.55 sin_sig-0.28 le_conv-0.03 jug+0.05 jug_atr+0.44
+m 65 M5 M4+tasa                 jugada ELEGIR: real 14.2 % prometido 12.2 % · una-0.10 una_top+0.16 sig_gr+0.03 sig_gr_top-0.55 sin_sig-0.28 le_conv-0.03 jug-0.01 jug_atr+0.36 jug_tasa+0.74
+m 70 M3 M2+jugada               jugada ELEGIR: real 13.1 % prometido 12.2 % · una-0.12 una_top+0.17 sig_gr+0.04 sig_gr_top-0.55 sin_sig-0.33 le_conv-0.07 jug+0.48
+m 70 M4 M3+defensa o medio      jugada ELEGIR: real 13.1 % prometido 12.2 % · una-0.12 una_top+0.17 sig_gr+0.04 sig_gr_top-0.55 sin_sig-0.32 le_conv-0.07 jug+0.11 jug_atr+0.51
+m 70 M5 M4+tasa                 jugada ELEGIR: real 13.1 % prometido 12.0 % · una-0.12 una_top+0.17 sig_gr+0.04 sig_gr_top-0.55 sin_sig-0.32 le_conv-0.07 jug+0.06 jug_atr+0.44 jug_tasa+0.64
+m 75 M3 M2+jugada               jugada ELEGIR: real 11.5 % prometido 11.3 % · una-0.11 una_top+0.18 sig_gr+0.02 sig_gr_top-0.63 sin_sig-0.46 le_conv-0.10 jug+0.55
+m 75 M4 M3+defensa o medio      jugada ELEGIR: real 11.5 % prometido 11.5 % · una-0.11 una_top+0.17 sig_gr+0.02 sig_gr_top-0.62 sin_sig-0.46 le_conv-0.10 jug+0.08 jug_atr+0.64
+m 75 M5 M4+tasa                 jugada ELEGIR: real 11.5 % prometido 11.3 % · una-0.11 una_top+0.17 sig_gr+0.02 sig_gr_top-0.63 sin_sig-0.46 le_conv-0.10 jug+0.03 jug_atr+0.54 jug_tasa+0.76
+m 80 M3 M2+jugada               jugada ELEGIR: real 10.0 % prometido 10.0 % · una-0.14 una_top+0.22 sig_gr+0.03 sig_gr_top-0.54 sin_sig-0.45 le_conv-0.05 jug+0.62
+m 80 M4 M3+defensa o medio      jugada ELEGIR: real 10.0 % prometido 10.2 % · una-0.14 una_top+0.21 sig_gr+0.03 sig_gr_top-0.54 sin_sig-0.45 le_conv-0.05 jug+0.31 jug_atr+0.45
+m 80 M5 M4+tasa                 jugada ELEGIR: real 10.0 % prometido 10.0 % · una-0.14 una_top+0.21 sig_gr+0.03 sig_gr_top-0.54 sin_sig-0.45 le_conv-0.05 jug+0.27 jug_atr+0.36 jug_tasa+0.66
+m 85 M3 M2+jugada               jugada ELEGIR: real 7.3 % prometido 6.9 % · una-0.18 una_top+0.26 sig_gr+0.10 sig_gr_top-0.60 sin_sig-0.35 le_conv+0.05 jug+0.51
+m 85 M4 M3+defensa o medio      jugada ELEGIR: real 7.3 % prometido 7.0 % · una-0.18 una_top+0.25 sig_gr+0.10 sig_gr_top-0.60 sin_sig-0.35 le_conv+0.05 jug+0.22 jug_atr+0.43
+m 85 M5 M4+tasa                 jugada ELEGIR: real 7.3 % prometido 7.0 % · una-0.18 una_top+0.25 sig_gr+0.10 sig_gr_top-0.60 sin_sig-0.35 le_conv+0.05 jug+0.21 jug_atr+0.40 jug_tasa+0.27
+
+mejora de -2logL en ELEGIR frente a M0 (positivo = mejor)
+                                   0     60    65    70    75    80    85
+M0 nada                           0.0   0.0   0.0   0.0   0.0   0.0   0.0
+M1 una                           34.8  32.8  29.7  25.8  15.8   9.9   7.1
+M2 +grande, sig grande, sin sig  41.1  43.0  38.8  33.6  23.8  15.1  11.0
+M3 M2+jugada                     45.4  49.9  48.2  42.8  30.9  23.2  16.7
+M3b M2+C9                        43.5  46.0  42.0  35.4  25.2  16.6  11.7
+M4 M3+defensa o medio            48.7  51.7  51.2  46.4  32.8  27.2  20.3
+M5 M4+tasa                       49.5  52.5  53.1  48.7  35.9  29.1  21.3
+M6 M4+gana de 2                   NaN  51.7  51.7  45.9  31.1  24.3  19.4
+M7 M4+jornada 13-25              50.0  54.4  54.5  49.7  37.1  29.9  21.9
+M8 M5+jornada 13-25              50.7  54.8  56.0  51.7  39.9  31.5  22.7
