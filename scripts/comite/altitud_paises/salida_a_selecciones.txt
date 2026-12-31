@@ -1,0 +1,69 @@
+selecciones 1990-2026, no neutrales 23627
+D -9000000000 a -2000    n   515 · gana  63.5 % (esperado  54.9; z +4.4) · dif. goles +1.34 (esp. +0.90; z +5.1) · total 2.87 (esp. 2.76; z +1.3)
+D    -2000 a -1000    n  1289 · gana  54.6 % (esperado  49.7; z +3.9) · dif. goles +0.79 (esp. +0.63; z +3.4) · total 2.51 (esp. 2.67; z -3.4)
+D    -1000 a -500     n  1399 · gana  53.8 % (esperado  52.6; z +1.1) · dif. goles +0.77 (esp. +0.79; z -0.5) · total 2.61 (esp. 2.77; z -3.4)
+D     -500 a 500      n 17640 · gana  49.6 % (esperado  49.7; z -0.1) · dif. goles +0.62 (esp. +0.62; z +0.0) · total 2.75 (esp. 2.74; z +0.8)
+D      500 a 1000     n  1282 · gana  46.8 % (esperado  46.9; z -0.1) · dif. goles +0.55 (esp. +0.46; z +1.8) · total 2.57 (esp. 2.72; z -2.9)
+D     1000 a 1500     n   826 · gana  58.0 % (esperado  53.3; z +3.0) · dif. goles +1.06 (esp. +0.80; z +4.2) · total 2.54 (esp. 2.71; z -2.6)
+D     1500 a 2000     n   306 · gana  50.7 % (esperado  44.3; z +2.4) · dif. goles +0.66 (esp. +0.36; z +3.4) · total 2.34 (esp. 2.64; z -3.2)
+D     2000 a 3000     n   299 · gana  59.5 % (esperado  47.4; z +4.7) · dif. goles +1.14 (esp. +0.49; z +6.1) · total 2.79 (esp. 2.66; z +1.2)
+D     3000 a 9000000000 n    71 · gana  54.9 % (esperado  27.3; z +4.8) · dif. goles +0.82 (esp. -0.48; z +5.8) · total 2.70 (esp. 2.54; z +0.7)
+
+D ≥ 2.000 por épocas
+(1990, 2000) n    83 · gana  62.7 % (esperado  49.0; z +2.7) · dif. goles +1.70 (esp. +0.59; z +4.7) · total 3.05 (esp. 2.65; z +1.6)
+(2000, 2010) n   139 · gana  65.5 % (esperado  43.3; z +5.9) · dif. goles +1.24 (esp. +0.31; z +6.3) · total 2.65 (esp. 2.60; z +0.3)
+(2010, 2020) n    96 · gana  46.9 % (esperado  40.2; z +1.5) · dif. goles +0.36 (esp. +0.12; z +1.5) · total 2.82 (esp. 2.68; z +0.8)
+(2020, 2027) n    52 · gana  55.8 % (esperado  41.8; z +2.0) · dif. goles +0.98 (esp. +0.21; z +3.1) · total 2.56 (esp. 2.64; z -0.3)
+
+Por sede (visitante con D ≥ 500)
+Andorra        Andorra la Vel 1020 m n    32 · gana  18.8 % (esperado  20.3; z -0.3) · dif. goles -1.03 (esp. -1.08; z +0.2) · total 2.09 (esp. 2.79; z -2.9)
+Armenia        Yerevan        1000 m n   109 · gana  28.4 % (esperado  32.9; z -1.1) · dif. goles -0.46 (esp. -0.25; z -1.2) · total 2.66 (esp. 2.61; z +0.3)
+Bolivia        La Paz         3640 m n    82 · gana  50.0 % (esperado  29.7; z +3.9) · dif. goles +0.71 (esp. -0.35; z +5.0) · total 2.98 (esp. 2.56; z +1.9)
+Botswana       Gaborone       1010 m n    37 · gana  18.9 % (esperado  28.8; z -1.9) · dif. goles -0.35 (esp. -0.38; z +0.1) · total 1.38 (esp. 2.52; z -5.4)
+Colombia       Bogotá         2640 m n    21 · gana  52.4 % (esperado  53.0; z -0.1) · dif. goles +0.52 (esp. +0.80; z -1.0) · total 1.95 (esp. 2.73; z -2.5)
+Costa Rica     San José       1170 m n   100 · gana  69.0 % (esperado  56.9; z +2.7) · dif. goles +1.56 (esp. +0.94; z +3.2) · total 2.72 (esp. 2.71; z +0.1)
+Ecuador        Quito          2850 m n    78 · gana  64.1 % (esperado  46.3; z +3.4) · dif. goles +1.17 (esp. +0.46; z +3.7) · total 2.65 (esp. 2.58; z +0.4)
+Ethiopia       Addis Ababa    2355 m n    82 · gana  46.3 % (esperado  40.7; z +1.1) · dif. goles +0.44 (esp. +0.19; z +1.6) · total 2.34 (esp. 2.53; z -1.1)
+Guatemala      Guatemala City 1500 m n    82 · gana  63.4 % (esperado  53.0; z +2.4) · dif. goles +1.59 (esp. +0.79; z +3.5) · total 3.20 (esp. 2.70; z +1.9)
+Iran           Tehran         1200 m n   125 · gana  71.2 % (esperado  72.5; z -0.4) · dif. goles +1.92 (esp. +1.82; z +0.6) · total 2.94 (esp. 3.08; z -0.7)
+Kenya          Nairobi        1660 m n    81 · gana  58.0 % (esperado  48.8; z +1.8) · dif. goles +0.81 (esp. +0.57; z +1.5) · total 2.47 (esp. 2.64; z -0.9)
+Lesotho        Maseru         1600 m n    58 · gana  24.1 % (esperado  35.4; z -1.9) · dif. goles +0.02 (esp. -0.09; z +0.7) · total 1.88 (esp. 2.53; z -2.7)
+Madagascar     Antananarivo   1280 m n    51 · gana  39.2 % (esperado  41.3; z -0.3) · dif. goles +0.25 (esp. +0.20; z +0.2) · total 2.25 (esp. 2.57; z -1.3)
+Malawi         Blantyre       1040 m n    40 · gana  52.5 % (esperado  35.7; z +2.5) · dif. goles +0.70 (esp. -0.06; z +4.3) · total 2.15 (esp. 2.55; z -1.4)
+Malawi         Lilongwe       1050 m n    27 · gana  37.0 % (esperado  40.3; z -0.4) · dif. goles +0.11 (esp. +0.15; z -0.2) · total 2.48 (esp. 2.57; z -0.3)
+Mexico         Mexico City    2240 m n    91 · gana  73.6 % (esperado  64.9; z +1.9) · dif. goles +2.08 (esp. +1.32; z +3.3) · total 3.11 (esp. 2.82; z +1.2)
+Namibia        Windhoek       1650 m n    67 · gana  32.8 % (esperado  37.0; z -0.7) · dif. goles +0.13 (esp. +0.02; z +0.5) · total 2.40 (esp. 2.52; z -0.5)
+Nepal          Kathmandu      1340 m n    41 · gana  39.0 % (esperado  42.0; z -0.4) · dif. goles +0.12 (esp. +0.23; z -0.4) · total 2.12 (esp. 2.56; z -1.8)
+Rwanda         Kigali         1570 m n    71 · gana  43.7 % (esperado  39.1; z +0.9) · dif. goles +0.42 (esp. +0.11; z +1.5) · total 2.39 (esp. 2.52; z -0.7)
+South Africa   Johannesburg   1750 m n    65 · gana  56.9 % (esperado  44.4; z +2.1) · dif. goles +0.71 (esp. +0.34; z +2.2) · total 1.97 (esp. 2.62; z -3.5)
+Uganda         Kampala        1190 m n    75 · gana  65.3 % (esperado  54.6; z +2.1) · dif. goles +1.17 (esp. +0.85; z +1.7) · total 2.35 (esp. 2.68; z -1.7)
+Yemen          Sana'a         2250 m n    40 · gana  45.0 % (esperado  34.7; z +1.4) · dif. goles +0.38 (esp. -0.08; z +1.8) · total 2.77 (esp. 2.53; z +1.1)
+Zambia         Lusaka         1280 m n    49 · gana  69.4 % (esperado  59.8; z +1.5) · dif. goles +1.37 (esp. +1.06; z +1.6) · total 2.51 (esp. 2.73; z -1.0)
+Zambia         Ndola          1300 m n    24 · gana  41.7 % (esperado  53.8; z -1.1) · dif. goles +0.42 (esp. +0.79; z -1.3) · total 1.92 (esp. 2.67; z -2.4)
+Zimbabwe       Harare         1490 m n    63 · gana  55.6 % (esperado  48.1; z +1.4) · dif. goles +0.73 (esp. +0.52; z +1.4) · total 2.44 (esp. 2.61; z -1.0)
+
+Mismo país, sede alta contra baja (todos los visitantes de llano)
+Bolivia ≥2000 m n    89 · gana  55.1 % (esperado  32.6; z +4.2) · dif. goles +0.97 (esp. -0.22; z +5.7) · total 2.81 (esp. 2.58; z +1.1) 
+    ≤1000 m n    16 · gana  37.5 % (esperado  46.2; z -0.8) · dif. goles +0.12 (esp. +0.44; z -1.0) · total 2.25 (esp. 2.61; z -0.8)
+Ecuador ≥2000 m n    77 · gana  67.5 % (esperado  46.8; z +3.9) · dif. goles +1.22 (esp. +0.48; z +3.9) · total 2.70 (esp. 2.59; z +0.6) 
+    ≤1000 m n    23 · gana  60.9 % (esperado  49.1; z +1.2) · dif. goles +1.09 (esp. +0.58; z +1.8) · total 2.22 (esp. 2.64; z -1.5)
+Colombia ≥2000 m n    22 · gana  50.0 % (esperado  51.5; z -0.1) · dif. goles +0.50 (esp. +0.73; z -0.8) · total 2.05 (esp. 2.70; z -1.9) 
+    ≤1200 m n    52 · gana  51.9 % (esperado  57.2; z -0.8) · dif. goles +0.94 (esp. +0.96; z -0.1) · total 2.52 (esp. 2.71; z -0.8)
+Peru ≥2000 m n 2 
+    ≤1000 m n    99 · gana  46.5 % (esperado  40.8; z +1.3) · dif. goles +0.42 (esp. +0.19; z +1.4) · total 2.36 (esp. 2.55; z -1.2)
+Mexico ≥2000 m n    85 · gana  78.8 % (esperado  66.5; z +2.8) · dif. goles +2.29 (esp. +1.41; z +3.8) · total 3.28 (esp. 2.86; z +1.8) 
+    ≤1200 m n    23 · gana  56.5 % (esperado  68.6; z -1.4) · dif. goles +1.00 (esp. +1.59; z -1.5) · total 3.17 (esp. 2.97; z +0.5)
+South Africa ≥1300 m n    82 · gana  52.4 % (esperado  43.0; z +1.7) · dif. goles +0.54 (esp. +0.28; z +1.6) · total 1.90 (esp. 2.61; z -4.3) 
+    ≤700 m n    64 · gana  48.4 % (esperado  54.8; z -1.2) · dif. goles +0.81 (esp. +0.87; z -0.3) · total 2.09 (esp. 2.71; z -3.4)
+Kenya ≥1500 m n    84 · gana  56.0 % (esperado  48.9; z +1.4) · dif. goles +0.77 (esp. +0.57; z +1.3) · total 2.39 (esp. 2.63; z -1.3) 
+    ≤1200 m n 2
+Ethiopia ≥2000 m n    56 · gana  51.8 % (esperado  40.4; z +1.9) · dif. goles +0.66 (esp. +0.17; z +2.6) · total 2.45 (esp. 2.55; z -0.5) 
+    ≤1900 m n     9 · gana  44.4 % (esperado  46.0; z -0.1) · dif. goles +0.11 (esp. +0.41; z -0.8) · total 2.11 (esp. 2.73; z -1.6)
+
+Visitante de llano (≤1.000) frente a acostumbrado (≥1.500), sede ≥ 2.200 m
+llano n   394 · gana  59.9 % (esperado  44.3; z +6.8) · dif. goles +1.10 (esp. +0.34; z +8.1) · total 2.77 (esp. 2.64; z +1.3)
+acostumbrado n    46 · gana  47.8 % (esperado  46.2; z +0.3) · dif. goles +0.37 (esp. +0.44; z -0.4) · total 2.33 (esp. 2.58; z -1.0)
+D < 500        partidos con todos los minutos 8274: local/visitante por partido · 1-45 0.66/0.43 · 46-70 0.43/0.26 · 71-90 0.41/0.28 · parte de los goles locales en 71-90: 27.5 % · visitantes 28.8 %
+D 1.000-2.000  partidos con todos los minutos 460: local/visitante por partido · 1-45 0.72/0.25 · 46-70 0.45/0.16 · 71-90 0.43/0.17 · parte de los goles locales en 71-90: 27.0 % · visitantes 29.7 %
+D ≥ 2.000      partidos con todos los minutos 230: local/visitante por partido · 1-45 0.84/0.34 · 46-70 0.53/0.19 · 71-90 0.57/0.24 · parte de los goles locales en 71-90: 29.4 % · visitantes 31.1 %
+D ≥ 3.000      partidos con todos los minutos 64: local/visitante por partido · 1-45 0.80/0.39 · 46-70 0.36/0.20 · 71-90 0.42/0.28 · parte de los goles locales en 71-90: 26.7 % · visitantes 32.1 %
