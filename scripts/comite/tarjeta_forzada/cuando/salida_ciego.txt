@@ -1,0 +1,179 @@
+CIEGO 2023-25 · cociente = real / lo normal del mismo jugador y partido sin la conveniencia
+1. PRINCIPAL
+  jugada, defensas y medios, m 70: 1.95 (z +2.0, n 96, real 15.6 %, esp 8.0 %) · prometía el modelo 14.4 % · cuota mínima 6.72
+  jugada, defensas y medios, m 80: 1.98 (z +1.6, n 85, real 11.8 %, esp 5.9 %) · prometía el modelo 12.0 % · cuota mínima 8.93
+  jugada, defensas y medios, m 0: 1.29 (z +1.3, n 115, real 24.3 %, esp 18.9 %) · prometía el modelo 25.0 % · cuota mínima 4.31
+2. Curva
+  jugada, todos
+    m 0: 1.28 (z +1.3, n 165, real 22.4 %, esp 17.5 %) · prometía el modelo 21.6 % · cuota mínima 4.68 · con 2 min de retraso 22.4 %
+    m 60: 1.82 (z +2.1, n 159, real 16.4 %, esp 9.0 %) · prometía el modelo 12.7 % · cuota mínima 6.42 · con 2 min de retraso 16.4 %
+    m 65: 1.78 (z +2.0, n 153, real 15.0 %, esp 8.4 %) · prometía el modelo 12.7 % · cuota mínima 6.98 · con 2 min de retraso 14.4 %
+    m 70: 1.90 (z +2.1, n 146, real 14.4 %, esp 7.6 %) · prometía el modelo 12.0 % · cuota mínima 7.30 · con 2 min de retraso 14.4 %
+    m 75: 2.16 (z +2.3, n 140, real 14.3 %, esp 6.6 %) · prometía el modelo 10.7 % · cuota mínima 7.35 · con 2 min de retraso 11.4 %
+    m 80: 2.03 (z +1.9, n 132, real 11.4 %, esp 5.6 %) · prometía el modelo 9.6 % · cuota mínima 9.24 · con 2 min de retraso 10.6 %
+    m 85: 2.45 (z +2.2, n 124, real 10.5 %, esp 4.3 %) · prometía el modelo 6.9 % · cuota mínima 10.02 · con 2 min de retraso 8.1 %
+  jugada, defensas y medios
+    m 0: 1.29 (z +1.3, n 115, real 24.3 %, esp 18.9 %) · prometía el modelo 25.0 % · cuota mínima 4.31 · con 2 min de retraso 24.3 %
+    m 60: 1.88 (z +2.2, n 110, real 18.2 %, esp 9.7 %) · prometía el modelo 14.9 % · cuota mínima 5.78 · con 2 min de retraso 18.2 %
+    m 65: 1.84 (z +2.0, n 103, real 16.5 %, esp 9.0 %) · prometía el modelo 15.0 % · cuota mínima 6.36 · con 2 min de retraso 15.5 %
+    m 70: 1.95 (z +2.0, n 96, real 15.6 %, esp 8.0 %) · prometía el modelo 14.4 % · cuota mínima 6.72 · con 2 min de retraso 15.6 %
+    m 75: 2.24 (z +2.2, n 90, real 15.6 %, esp 6.9 %) · prometía el modelo 12.9 % · cuota mínima 6.75 · con 2 min de retraso 11.1 %
+    m 80: 1.98 (z +1.6, n 85, real 11.8 %, esp 5.9 %) · prometía el modelo 12.0 % · cuota mínima 8.93 · con 2 min de retraso 11.8 %
+    m 85: 2.56 (z +1.9, n 81, real 11.1 %, esp 4.3 %) · prometía el modelo 8.4 % · cuota mínima 9.45 · con 2 min de retraso 8.6 %
+3. Otras
+  jugada tasa ≥0,25                    m 0: 1.57 (z +1.9, n 60, real 33.3 %, esp 21.2 %) · prometía el modelo 28.0 % · cuota mínima 3.15
+  jugada tasa ≥0,25                    m 70: 1.88 (z +1.4, n 46, real 17.4 %, esp 9.2 %) · prometía el modelo 18.1 % · cuota mínima 6.04
+  jugada tasa ≥0,25                    m 80: 2.52 (z +1.7, n 40, real 17.5 %, esp 7.0 %) · prometía el modelo 15.4 % · cuota mínima 6.00
+  jugada jornadas 13-25                m 0: 1.03 (z +0.1, n 84, real 19.0 %, esp 18.6 %) · prometía el modelo 24.6 % · cuota mínima 5.51
+  jugada jornadas 13-25                m 70: 1.06 (z +0.1, n 69, real 8.7 %, esp 8.2 %) · prometía el modelo 15.8 % · cuota mínima 12.08
+  jugada jornadas 13-25                m 80: 0.82 (z -0.4, n 62, real 4.8 %, esp 5.9 %) · prometía el modelo 12.5 % · cuota mínima 21.70
+  C1 grandes                           m 0: 1.33 (z +1.4, n 139, real 23.0 %, esp 17.3 %) · prometía el modelo 21.4 % · cuota mínima 4.56
+  C1 grandes                           m 70: 1.90 (z +1.9, n 126, real 14.3 %, esp 7.5 %) · prometía el modelo 12.0 % · cuota mínima 7.35
+  C1 grandes                           m 80: 2.16 (z +2.0, n 116, real 12.1 %, esp 5.6 %) · prometía el modelo 9.6 % · cuota mínima 8.70
+  C9 grandes                           m 0: 1.13 (z +1.2, n 492, real 19.7 %, esp 17.5 %) · prometía el modelo 19.3 % · cuota mínima 5.33
+  C9 grandes                           m 70: 1.49 (z +2.5, n 449, real 11.4 %, esp 7.6 %) · prometía el modelo 9.0 % · cuota mínima 9.24
+  C9 grandes                           m 80: 1.56 (z +2.3, n 421, real 8.8 %, esp 5.6 %) · prometía el modelo 6.7 % · cuota mínima 11.95
+  siguiente grande, grandes (evitar)   m 0: 1.07 (z +0.5, n 299, real 17.7 %, esp 16.6 %) · prometía el modelo 12.2 % · cuota mínima 5.92
+  siguiente grande, grandes (evitar)   m 70: 1.11 (z +0.5, n 261, real 8.0 %, esp 7.2 %) · prometía el modelo 4.6 % · cuota mínima 13.05
+  siguiente grande, grandes (evitar)   m 80: 0.70 (z -1.1, n 232, real 3.9 %, esp 5.5 %) · prometía el modelo 3.2 % · cuota mínima 27.07
+  a una, todos                         m 0: 0.90 (z -4.7, n 9391, real 17.6 %, esp 19.4 %) · prometía el modelo 18.1 % · cuota mínima 5.98
+  a una, todos                         m 70: 0.97 (z -0.8, n 8057, real 8.1 %, esp 8.3 %) · prometía el modelo 7.4 % · cuota mínima 12.98
+  a una, todos                         m 80: 0.94 (z -1.3, n 7478, real 5.8 %, esp 6.2 %) · prometía el modelo 5.4 % · cuota mínima 17.97
+  control: jugada con otras cuentas    m 0: 1.04 (z +0.9, n 2926, real 14.1 %, esp 13.5 %) · prometía el modelo 13.5 % · cuota mínima 7.46
+  control: jugada con otras cuentas    m 70: 1.05 (z +0.7, n 2701, real 6.2 %, esp 5.9 %) · prometía el modelo 5.9 % · cuota mínima 16.88
+  control: jugada con otras cuentas    m 80: 1.17 (z +1.7, n 2709, real 5.1 %, esp 4.4 %) · prometía el modelo 4.4 % · cuota mínima 20.46
+  jugada en equipos NO grandes         m 0: 0.90 (z -1.7, n 930, real 18.2 %, esp 20.3 %) · prometía el modelo 18.4 % · cuota mínima 5.78
+  jugada en equipos NO grandes         m 70: 0.98 (z -0.2, n 777, real 8.5 %, esp 8.7 %) · prometía el modelo 7.5 % · cuota mínima 12.36
+  jugada en equipos NO grandes         m 80: 0.88 (z -0.9, n 716, real 5.7 %, esp 6.5 %) · prometía el modelo 5.6 % · cuota mínima 18.34
+  jugada sin aplazados                 m 0: 1.30 (z +1.4, n 158, real 22.8 %, esp 17.5 %) · prometía el modelo 21.5 % · cuota mínima 4.61
+  jugada sin aplazados                 m 70: 1.91 (z +2.0, n 139, real 14.4 %, esp 7.5 %) · prometía el modelo 11.8 % · cuota mínima 7.30
+  jugada sin aplazados                 m 80: 2.03 (z +1.9, n 124, real 11.3 %, esp 5.5 %) · prometía el modelo 9.4 % · cuota mínima 9.30
+4. Calibración del modelo final (todos)
+  m 0: real/prometido 0.984 n 131378 | 4.9→5.4 8.9→9.0 11.3→10.8 13.1→13.1 14.9→14.3 16.6→16.3 18.3→17.9 20.4→19.7 23.0→22.9 28.0→27.2
+      a una: 0.969 (n 9391)  roja directa sin amarilla suma 0.39 puntos
+  m 60: real/prometido 1.018 n 121079 | 2.7→2.9 4.5→4.8 5.7→5.5 6.6→6.7 7.5→7.6 8.5→8.7 9.4→9.7 10.6→10.7 12.1→12.6 15.2→15.0
+      a una: 1.064 (n 8410)  roja directa sin amarilla suma 0.20 puntos
+  m 65: real/prometido 1.032 n 120595 | 2.5→2.5 4.2→4.4 5.3→5.6 6.1→6.0 6.9→7.3 7.8→8.1 8.6→8.9 9.7→9.7 11.0→12.0 13.9→13.9
+      a una: 1.081 (n 8276)  roja directa sin amarilla suma 0.19 puntos
+  m 70: real/prometido 1.032 n 120041 | 2.2→2.1 3.7→4.3 4.8→4.9 5.6→5.4 6.3→7.1 7.0→7.4 7.8→7.7 8.7→8.7 10.0→10.6 12.5→12.7
+      a una: 1.092 (n 8057)  roja directa sin amarilla suma 0.17 puntos
+  m 75: real/prometido 1.041 n 119570 | 1.9→1.9 3.2→3.7 4.2→4.3 4.9→5.2 5.6→6.3 6.2→6.6 6.9→6.9 7.7→7.9 8.8→9.0 11.1→11.2
+      a una: 1.109 (n 7780)  roja directa sin amarilla suma 0.16 puntos
+  m 80: real/prometido 1.054 n 119085 | 1.6→1.6 2.7→3.0 3.4→3.7 4.1→4.7 4.7→5.1 5.2→5.3 5.8→6.3 6.5→6.8 7.5→7.9 9.4→9.4
+      a una: 1.091 (n 7478)  roja directa sin amarilla suma 0.13 puntos
+  m 85: real/prometido 1.077 n 118394 | 1.1→1.3 1.9→2.1 2.5→2.7 3.1→3.4 3.6→4.3 4.1→4.4 4.6→4.8 5.1→5.4 5.9→6.4 7.5→7.5
+      a una: 1.167 (n 7105)  roja directa sin amarilla suma 0.11 puntos
+5. Umbrales del modelo en la jugada
+  m 70 p ≥ 0.12: 1.45 (z +0.9, n 66, real 13.6 %, esp 9.4 %) · prometía el modelo 18.2 % · cuota mínima 7.70
+  m 70 p ≥ 0.18: 1.17 (z +0.3, n 23, real 13.0 %, esp 11.1 %) · prometía el modelo 24.8 % · cuota mínima 8.05
+  m 80 p ≥ 0.12: 1.07 (z +0.1, n 37, real 8.1 %, esp 7.6 %) · prometía el modelo 17.9 % · cuota mínima 12.95
+  m 0 p ≥ 0.25: 1.02 (z +0.1, n 56, real 23.2 %, esp 22.8 %) · prometía el modelo 31.3 % · cuota mínima 4.52
+  m 0 p ≥ 0.33: 1.06 (z +0.1, n 18, real 27.8 %, esp 26.2 %) · prometía el modelo 38.2 % · cuota mínima 3.78
+7. Por liga y temporada (jugada defensas y medios)
+ m 0 {'GB1': 'n 3', 'L1': '0.78 (z -0.6, n 21, real 14.3 %, esp 18.3 %)', 'ES1': '1.23 (z +0.5, n 25, real 24.0 %, esp 19.5 %)', 'IT1': '0.83 (z -0.4, n 20, real 15.0 %, esp 18.1 %)', 'PO1': '2.42 (z +2.3, n 22, real 45.5 %, esp 18.8 %)', 'BE1': '1.25 (z +0.5, n 24, real 25.0 %, esp 19.9 %)'}
+    {2023: '1.36 (z +1.1, n 48, real 27.1 %, esp 19.9 %)', 2024: '1.13 (z +0.3, n 30, real 20.0 %, esp 17.7 %)', 2025: '1.30 (z +0.8, n 37, real 24.3 %, esp 18.7 %)'}
+ m 70 {'GB1': 'n 3', 'L1': '1.30 (z +0.4, n 20, real 10.0 %, esp 7.7 %)', 'ES1': '1.20 (z +0.2, n 19, real 10.5 %, esp 8.8 %)', 'IT1': '1.51 (z +0.5, n 18, real 11.1 %, esp 7.4 %)', 'PO1': '4.93 (z +2.3, n 18, real 38.9 %, esp 7.9 %)', 'BE1': '1.32 (z +0.4, n 18, real 11.1 %, esp 8.4 %)'}
+    {2023: '1.82 (z +1.2, n 38, real 15.8 %, esp 8.7 %)', 2024: '1.00 (z +0.0, n 26, real 7.7 %, esp 7.7 %)', 2025: '2.90 (z +1.9, n 32, real 21.9 %, esp 7.5 %)'}
+6a. Rejilla del protocolo, partido entero: las 20 más probables
+                                      n  prom  real   n_c  real_c  prom_c  por_temp  cuota_min
+m con   pos ta3     ar3       mar                                                             
+0 resto MCD ≥.25    árb duro       6489  30.8  32.1  1656    25.4    28.3     552.0        4.1
+  a una MCD ≥.25    árb duro       1126  29.6  29.8   236    25.4    26.9      78.7        4.1
+  resto CEN ≥.25    árb duro       6920  28.4  28.8  1802    28.0    26.1     600.7        3.8
+        MC  ≥.25    árb duro       5180  27.9  28.9  1261    24.3    25.8     420.3        4.3
+        MCD ≥.25    árb medio      9769  27.9  27.9  2452    26.1    26.5     817.3        4.0
+        LAT ≥.25    árb duro       4626  27.5  27.1   838    26.3    25.0     279.3        4.0
+  a una MCD ≥.25    árb medio      1359  27.3  28.3   336    24.7    25.1     112.0        4.3
+        CEN ≥.25    árb duro       1196  27.1  29.3   297    26.9    24.7      99.0        3.9
+        MC  ≥.25    árb duro        908  27.0  27.0   186    23.7    24.8      62.0        4.4
+        LAT ≥.25    árb duro        800  26.4  28.6    90    30.0    23.6      30.0        3.5
+  resto MCD ≥.25    árb flojo      7198  25.8  26.1  1601    23.9    24.8     533.7        4.4
+        CEN ≥.25    árb medio      9068  25.8  26.3  2404    23.7    24.5     801.3        4.4
+  a una MCD ≥.25    árb flojo      1018  25.3  23.2   228    21.9    23.4      76.0        4.8
+  resto MC  ≥.25    árb medio      7492  25.2  26.0  1623    23.0    24.0     541.0        4.6
+  a una CEN ≥.25    árb medio      1371  25.1  27.8   390    25.9    23.2     130.0        4.1
+  resto LAT ≥.25    árb medio      5803  24.9  24.9  1082    23.8    23.2     360.7        4.4
+  a una MC  ≥.25    árb medio      1122  24.9  25.6   219    16.4    23.0      73.0        6.4
+        LAT ≥.25    árb medio       824  24.1  24.2   137    22.6    21.8      45.7        4.6
+  resto CEN ≥.25    árb flojo      6869  23.8  23.9  1906    23.2    22.8     635.3        4.5
+        MCD .15-.25 árb duro       3861  23.3  23.6  1243    22.0    22.2     414.3        4.8
+  conjunto: real en ciego 24.5 prometido 26.5
+6a. desde el 60: las 8 más probables
+                                         n  prom  real  n_c  real_c  prom_c  por_temp  cuota_min
+m  con   pos ta3  ar3      mar                                                                  
+60 resto MCD ≥.25 árb duro empate     1827  17.1  17.8  460    13.5    15.4     153.3        7.8
+                           gana de 1  1101  16.8  17.3  289    13.5    15.4      96.3        7.8
+                           perdiendo  1732  16.3  18.2  472    13.8    14.9     157.3        7.6
+   a una MCD ≥.25 árb duro gana de 1   209  16.0  13.9   39     5.1    14.3      13.0       20.5
+                           empate      274  15.8  16.4   67     7.5    14.6      22.3       14.1
+   resto LAT ≥.25 árb duro empate     1349  15.7  14.8  287    15.3    13.9      95.7        6.8
+         CEN ≥.25 árb duro empate     2023  15.7  16.1  583    16.0    14.3     194.3        6.6
+         LAT ≥.25 árb duro gana de 1   860  15.6  16.2  138    16.7    14.0      46.0        6.3
+6a. desde el 70: las 8 más probables
+                                          n  prom  real  n_c  real_c  prom_c  por_temp  cuota_min
+m  con   pos ta3  ar3       mar                                                                  
+70 resto MCD ≥.25 árb duro  empate     1660  13.8  15.7  407    10.1    12.9     135.7       10.4
+                            gana de 1  1073  13.7  13.7  285    11.9    12.6      95.0        8.8
+         MC  ≥.25 árb duro  empate     1340  13.1  11.8  377    13.3    12.3     125.7        7.9
+                            gana de 1   882  12.9  13.3  233    12.9    12.0      77.7        8.2
+         MCD ≥.25 árb duro  perdiendo  1679  12.7  13.4  477    10.9    11.9     159.0        9.6
+         LAT ≥.25 árb duro  empate     1161  12.7  11.5  250    14.4    11.7      83.3        7.3
+                            gana de 1   824  12.5  11.7  154    16.2    11.4      51.3        6.5
+         MCD ≥.25 árb medio empate     2351  12.4  12.8  581    13.3    11.9     193.7        7.9
+6a. desde el 80: las 8 más probables
+                                          n  prom  real  n_c  real_c  prom_c  por_temp  cuota_min
+m  con   pos ta3  ar3       mar                                                                  
+80 resto MCD ≥.25 árb duro  gana de 1  1082  10.1  10.2  300     9.3     9.7     100.0       11.2
+                            empate     1401   9.9  10.8  360     8.3     9.5     120.0       12.6
+         MC  ≥.25 árb duro  gana de 1   883   9.9  10.3  269     9.3     9.5      89.7       11.3
+                            empate     1208   9.6   8.4  361    11.9     9.4     120.3        8.8
+         LAT ≥.25 árb duro  gana de 1   769   9.1   8.2  145    13.8     8.6      48.3        7.6
+         DEL ≥.25 árb duro  gana de 1   305   9.1   8.9   89     6.7     8.7      29.7       15.6
+         MCD ≥.25 árb medio gana de 1  1642   9.1   9.4  432    11.8     8.9     144.0        8.9
+         MC  ≥.25 árb medio gana de 1  1335   9.0   7.7  294     7.5     9.0      98.0       14.0
+6b. Solo la jugada, partido entero
+                                     n  prom  real  n_c  real_c  prom_c  por_temp  cuota_min
+m k                                                                                         
+0 medio + tasa ≥.25 + j 13-25       77  37.3  39.0   17    35.3    33.4       5.7        3.0
+  medio + tasa ≥.25                133  35.5  37.6   26    42.3    31.1       8.7        2.5
+  medio + árb duro                  65  33.8  32.3   17    17.6    26.0       5.7        6.0
+  tasa ≥.25 + árb duro              96  33.7  28.1   16    37.5    28.6       5.3        2.8
+  tasa ≥.25 + árb medio + j 13-25   64  33.2  37.5   17    29.4    30.7       5.7        3.6
+  tasa ≥.25 + j 13-25              175  32.8  34.3   37    27.0    30.2      12.3        3.9
+  defensa + tasa ≥.25              111  32.5  32.4   19    26.3    30.0       6.3        4.0
+  medio + j 13-25                  143  32.2  36.4   30    20.0    29.5      10.0        5.2
+  tasa ≥.25 + árb medio            127  31.1  32.3   27    25.9    29.3       9.0        4.1
+  tasa ≥.25                        314  31.0  31.8   60    33.3    28.0      20.0        3.2
+  medio                            236  30.5  33.1   56    25.0    26.1      18.7        4.2
+  medio + árb medio                 98  30.3  37.8   21    28.6    28.6       7.0        3.7
+  defensa + árb medio + j 13-25     73  29.5  34.2   12     8.3    27.2       4.0       12.6
+  árb duro + j 13-25               135  29.1  22.2   30    20.0    23.7      10.0        5.2
+  tasa ≥.25 + árb medio + otra j    63  29.0  27.0   10    20.0    27.0       3.3        5.2
+  defensa + árb duro                97  29.0  20.6   19    31.6    25.8       6.3        3.3
+  defensa + j 13-25                185  29.0  28.1   26    15.4    28.0       8.7        6.8
+  tasa ≥.25 + otra j               139  28.6  28.8   23    43.5    24.4       7.7        2.4
+  medio + otra j                    93  27.9  28.0   26    30.8    22.3       8.7        3.4
+  tasa ≥.25 + árb flojo             91  27.9  35.2   17    41.2    25.2       5.7        2.6
+6b. Solo la jugada, en directo
+                                    n  prom  real  n_c  real_c  prom_c  por_temp  cuota_min
+m  k                                                                                       
+60 medio + tasa ≥.25 + j 13-25     60  27.2  28.3   15    13.3    24.6       5.0        7.9
+65 tasa ≥.25 + j 13-25 + no gana   63  25.4  25.4   12     8.3    24.8       4.0       12.6
+70 tasa ≥.25 + j 13-25 + no gana   60  25.0  21.7    9     0.0    27.3       3.0        inf
+60 medio + tasa ≥.25              110  24.3  25.5   22    22.7    22.1       7.3        4.6
+65 medio + tasa ≥.25              106  23.6  25.5   22    22.7    22.4       7.3        4.6
+60 tasa ≥.25 + árb duro            77  23.4  15.6   14    28.6    19.6       4.7        3.7
+   tasa ≥.25 + j 13-25            144  23.3  25.7   31     9.7    21.6      10.3       10.9
+65 tasa ≥.25 + árb duro            73  22.6  16.4   13    23.1    19.9       4.3        4.6
+   tasa ≥.25 + j 13-25            141  22.5  24.8   31     9.7    22.4      10.3       10.9
+60 tasa ≥.25 + no gana            110  22.4  20.9   18    22.2    19.8       6.0        4.7
+70 medio + tasa ≥.25              104  22.4  24.0   19    21.1    21.2       6.3        5.0
+60 medio + j 13-25                113  22.3  24.8   29     6.9    19.2       9.7       15.2
+   defensa + tasa ≥.25             95  22.1  22.1   16    25.0    19.0       5.3        4.2
+65 tasa ≥.25 + no gana            114  21.9  23.7   20    20.0    20.3       6.7        5.2
+70 tasa ≥.25 + j 13-25            137  21.8  24.8   26     7.7    22.0       8.7       13.6
+65 medio + j 13-25                107  21.5  24.3   28     7.1    19.3       9.3       14.7
+60 tasa ≥.25 + j 13-25 + gana      86  21.4  25.6   20    10.0    20.2       6.7       10.5
+70 tasa ≥.25 + árb duro            68  21.2  13.2   12    25.0    19.9       4.0        4.2
+60 medio + no gana                 92  21.2  20.7   28    10.7    14.7       9.3        9.8
+70 tasa ≥.25 + no gana            108  21.0  21.3   17    17.6    20.4       5.7        6.0

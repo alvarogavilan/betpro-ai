@@ -7,7 +7,7 @@ for m in [0]+MS:
     else: F=foto(J,m,go,ta,ca); F['ok2']=((F.ok==1)&(F.ymin>m+2)).astype(int)
     b=S['base'][str(m)]; c=[k for k in b if k!='cte']; x=b['cte']+F[c].values.astype(float)@np.array([b[k] for k in c]); F['pb']=sg(x); k=(F.valida&(F.una==1)).values; R=rasgos(F[k]); x[k]+=sum(v*R[n].values for n,v in S['conveniencia'][str(m)].items()); F['p']=sg(x)
     F['roja_sola']=((F.ok==0)&(F.rmin>m)&(F.rdir==True)).astype(int); O.append(F[['game_id','player_id','season','competition_id','club','pos','tasa','arb','jor','j1','una','valida','top','C1','C2','C6','C9','m','ok','ok2','p','pb','gd','roja_sola','camb' if m else 'cap','sal']])
-B=pd.concat(O); B.to_pickle(D+'F.pkl'); v=B.season>=2023; V=B[v]; u=V.una.eq(1)&V.valida; dm=~V.pos.isin(['EXT','DEL','POR']); jg=u&V.top&V.C2
+B=pd.concat(O,ignore_index=True); B.to_pickle(D+'F.pkl'); v=B.season>=2023; V=B[v]; u=V.una.eq(1)&V.valida; dm=~V.pos.isin(['EXT','DEL','POR']); jg=u&V.top&V.C2
 def t1(a,p='pb'): return f"{tx(a,p=p)} · prometía el modelo {a.p.mean()*100:.1f} % · cuota mínima {1.05/max(a.ok.mean(),1e-9):.2f}" if len(a)>9 else f'n {len(a)}'
 print('CIEGO 2023-25 · cociente = real / lo normal del mismo jugador y partido sin la conveniencia\n1. PRINCIPAL'); [print(f'  jugada, defensas y medios, m {m}: {t1(V[jg&dm&(V.m==m)])}') for m in(70,80,0)]
 print('2. Curva'); 
@@ -16,7 +16,7 @@ print('3. Otras')
 for t,k in(('jugada tasa ≥0,25',jg&(np.exp(V.tasa)>=.25)),('jugada jornadas 13-25',jg&V.jor.between(13,25)),('C1 grandes',u&V.top&V.C1),('C9 grandes',u&V.top&V.C9),('siguiente grande, grandes (evitar)',u&V.top&V.C6),('a una, todos',u),('control: jugada con otras cuentas',~u&V.valida&V.top&V.C2),('jugada en equipos NO grandes',u&~V.top&V.C2),('jugada sin aplazados',jg&(V.j1==V.jor+1))): [print(f'  {t:36s} m {m}: {t1(V[k&(V.m==m)])}') for m in(0,70,80)]
 print('4. Calibración del modelo final (todos)')
 for m in [0]+MS:
-    a=V[V.m==m]; q=pd.qcut(a.p,10,duplicates='drop'); print(f"  m {m}: real/prometido {a.ok.sum()/a.p.sum():.3f} n {len(a)} | "+' '.join(f'{x*100:.1f}→{y*100:.1f}' for x,y in zip(a.p.groupby(q).mean(),a.ok.groupby(q).mean()))); w=a[u&(V.m==m)]; print(f'      a una: {w.ok.sum()/w.p.sum():.3f} (n {len(w)})  roja directa sin amarilla suma {a.roja_sola.mean()*100:.2f} puntos')
+    a=V[V.m==m]; q=pd.qcut(a.p,10,duplicates='drop'); print(f"  m {m}: real/prometido {a.ok.sum()/a.p.sum():.3f} n {len(a)} | "+' '.join(f'{x*100:.1f}→{y*100:.1f}' for x,y in zip(a.p.groupby(q).mean(),a.ok.groupby(q).mean()))); w=V[u&(V.m==m)]; print(f'      a una: {w.ok.sum()/w.p.sum():.3f} (n {len(w)})  roja directa sin amarilla suma {a.roja_sola.mean()*100:.2f} puntos')
 print('5. Umbrales del modelo en la jugada'); [print(f'  m {m} p ≥ {h}: {t1(V[jg&(V.m==m)&(V.p>=h)])}') for m,h in((70,.12),(70,.18),(80,.12),(0,.25),(0,.33))]
 print('7. Por liga y temporada (jugada defensas y medios)'); 
 for m in(0,70):
