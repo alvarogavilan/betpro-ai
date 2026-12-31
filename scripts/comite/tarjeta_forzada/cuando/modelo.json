@@ -1,4 +1,15 @@
 {
+ "version": "M3 · ajuste 2012-22, ligas ES1 GB1 IT1 L1 PO1 BE1",
+ "aviso": "El ciego 2023-25 se abrió con M8 (modelo_congelado_M8.json); M3 se eligió después porque M8 prometía de más.",
+ "minutos": [
+  0,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85
+ ],
  "base": {
   "0": {
    "cte": -0.20553,
@@ -269,87 +280,145 @@
  "conveniencia": {
   "0": {
    "una": -0.0899,
-   "una_top": 0.1341,
-   "sig_gr": -0.0147,
-   "sig_gr_top": -0.3987,
-   "sin_sig": -0.1353,
+   "una_top": 0.1353,
+   "sig_gr": -0.0148,
+   "sig_gr_top": -0.3996,
+   "sin_sig": -0.1355,
    "le_conv": -0.0313,
-   "jug": -0.2222,
-   "jug_atr": 0.3894,
-   "jug_tasa": 0.3127,
-   "jug_medio": 0.2336
+   "jug": 0.2423
   },
   "60": {
-   "una": -0.1209,
-   "una_top": 0.1611,
+   "una": -0.1208,
+   "una_top": 0.1644,
    "sig_gr": 0.0363,
-   "sig_gr_top": -0.5627,
-   "sin_sig": -0.1981,
+   "sig_gr_top": -0.5652,
+   "sin_sig": -0.1987,
    "le_conv": 0.0263,
-   "jug": -0.2638,
-   "jug_atr": 0.4135,
-   "jug_tasa": 0.6411,
-   "jug_medio": 0.4487
+   "jug": 0.3968
   },
   "65": {
    "una": -0.1231,
-   "una_top": 0.1258,
+   "una_top": 0.1297,
    "sig_gr": 0.0368,
-   "sig_gr_top": -0.5402,
-   "sin_sig": -0.1928,
-   "le_conv": -0.0025,
-   "jug": -0.192,
-   "jug_atr": 0.4488,
-   "jug_tasa": 0.7341,
-   "jug_medio": 0.4422
+   "sig_gr_top": -0.5424,
+   "sin_sig": -0.1934,
+   "le_conv": -0.0026,
+   "jug": 0.503
   },
   "70": {
-   "una": -0.1441,
-   "una_top": 0.1299,
+   "una": -0.144,
+   "una_top": 0.1349,
    "sig_gr": 0.0271,
-   "sig_gr_top": -0.5047,
-   "sin_sig": -0.2374,
+   "sig_gr_top": -0.508,
+   "sin_sig": -0.2383,
    "le_conv": -0.0221,
-   "jug": -0.2053,
-   "jug_atr": 0.518,
-   "jug_tasa": 0.7132,
-   "jug_medio": 0.5124
+   "jug": 0.5744
   },
   "75": {
    "una": -0.1442,
-   "una_top": 0.1307,
-   "sig_gr": 0.0235,
-   "sig_gr_top": -0.6166,
-   "sin_sig": -0.3458,
+   "una_top": 0.1369,
+   "sig_gr": 0.0234,
+   "sig_gr_top": -0.6202,
+   "sin_sig": -0.3468,
    "le_conv": -0.0308,
-   "jug": -0.2271,
-   "jug_atr": 0.4825,
-   "jug_tasa": 0.875,
-   "jug_medio": 0.592
+   "jug": 0.5988
   },
   "80": {
-   "una": -0.1713,
-   "una_top": 0.1316,
-   "sig_gr": 0.0108,
-   "sig_gr_top": -0.5642,
-   "sin_sig": -0.3307,
-   "le_conv": 0.0101,
-   "jug": -0.1806,
-   "jug_atr": 0.5969,
-   "jug_tasa": 0.7182,
-   "jug_medio": 0.5519
+   "una": -0.1712,
+   "una_top": 0.1397,
+   "sig_gr": 0.0107,
+   "sig_gr_top": -0.57,
+   "sin_sig": -0.3321,
+   "le_conv": 0.01,
+   "jug": 0.6722
   },
   "85": {
-   "una": -0.2387,
-   "una_top": 0.1676,
-   "sig_gr": 0.0833,
-   "sig_gr_top": -0.748,
-   "sin_sig": -0.2071,
-   "le_conv": 0.0693,
-   "jug": -0.2511,
-   "jug_atr": 0.6781,
-   "jug_tasa": 0.5209,
-   "jug_medio": 0.5439
+   "una": -0.2385,
+   "una_top": 0.1791,
+   "sig_gr": 0.083,
+   "sig_gr_top": -0.7566,
+   "sin_sig": -0.2092,
+   "le_conv": 0.0691,
+   "jug": 0.5953
   }
+ },
+ "amarillas_por_minuto_posicion": {
+  "CEN": 0.002388,
+  "DEL": 0.0018774,
+  "EXT": 0.0020167,
+  "LAT": 0.002334,
+  "MC": 0.0027963,
+  "MCD": 0.0031182,
+  "POR": 0.0006325
+ },
+ "umbrales": {
+  "ES1": [
+   5,
+   10,
+   15
+  ],
+  "L1": [
+   5,
+   10,
+   15
+  ],
+  "BE1": [
+   5,
+   10,
+   15
+  ],
+  "IT1": [
+   5,
+   10,
+   14,
+   17,
+   19
+  ],
+  "PO1": [
+   5,
+   9,
+   12,
+   14
+  ],
+  "GB1": [
+   5
+  ]
+ },
+ "gb1_ultima_jornada": 19,
+ "variables": {
+  "tasa": "ln((amarillas+900*media_pos)/(minutos+900)*90), carrera entera antes del partido",
+  "rec": "ln((a+450*e^tasa/90)/(b+450)*90)-tasa; a y b = amarillas y minutos con peso 0,93 por partido",
+  "cap": "1 si es el capitán",
+  "ed": "(edad-26)/5",
+  "ed2": "ed al cuadrado",
+  "casa": "1 en casa",
+  "dif_el": "(Elo propio - Elo rival)/100; K 20, casa +65, empieza en 1500",
+  "adif": "valor absoluto de dif_el",
+  "arb": "ln((amarillas sacadas+40)/(esperadas+40)) del árbitro en esa liga",
+  "ltar": "ln de la media (peso 0,06) de amarillas del equipo / media liga",
+  "lprov": "igual con las amarillas que ven los rivales del contrario",
+  "niv": "ln(amarillas por partido de la liga / 4,4), media con peso 0,005",
+  "jo": "jornada/38",
+  "exc": "amarillas en la liga - 0,17*jornada",
+  "ag": "(titularidades acabadas+3)/(titularidades+5)",
+  "derbi": "1 si es derbi",
+  "ta": "amarillas de su equipo ya sacadas",
+  "tr": "las del rival",
+  "ra": "rojas propias",
+  "rr": "rojas del rival",
+  "camb": "cambios ya hechos por su equipo",
+  "sup": "1 si salió del banquillo",
+  "supm": "minutos desde que salió / 30",
+  "por_gana": "portero y su equipo gana",
+  "niv_t": "(ta+tr)/4-1",
+  "m3_e3": "marcador: m3 pierde de 3+, m2, m1, e1 gana de 1, e2, e3; empate = 0"
+ },
+ "conveniencia_definicion": {
+  "una": "le falta una amarilla para un umbral de sanción",
+  "una_top": "y su equipo está entre los 4 con más Elo de la liga",
+  "sig_gr": "su siguiente partido de liga es contra uno de los 4 mejores o derbi",
+  "sin_sig": "no queda partido de liga (Bélgica no)",
+  "le_conv": "siguiente rival de la mitad de abajo y el de después entre los 4 mejores o derbi, equipo NO grande",
+  "jug": "lo mismo con equipo grande"
  }
 }

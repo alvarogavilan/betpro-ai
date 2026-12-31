@@ -11,4 +11,4 @@ for m in [0]+MS:
     for _ in range(20): p=sg(b+x[r]); b+=(F.ok.values[r]-p).sum()/(p*(1-p)).sum()
     S['base'][m]=dict(cte=round(float(b),5),**{k:round(float(v),5) for k,v in zip(c,w)}); k=(F.valida&(F.una==1)).values; R=pd.DataFrame(rasgos(F[k]))[N]; v=newton(R.values,F.ok.values[k],(b+x)[k]); S['conveniencia'][m]={a:round(float(q),4) for a,q in zip(N,v)}
     print(m,S['conveniencia'][m])
-json.dump(S,open('modelo.json','w'),ensure_ascii=False,indent=1)
+json.dump(S,open('modelo_congelado_M8.json','w'),ensure_ascii=False,indent=1)

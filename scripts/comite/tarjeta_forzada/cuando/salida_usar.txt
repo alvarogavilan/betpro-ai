@@ -1,0 +1,2 @@
+63 casos, 0 no cuadran con Python
+Ejemplo: IT1, MCD, lleva 4, jornada 29, marcador -1 → desde el 70: 16.5 %, cuota mínima 6.37; el mismo caso en el 72: 15.6 %

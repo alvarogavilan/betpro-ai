@@ -1,0 +1,54 @@
+Curva 2012-25. normal = lo esperado para esos mismos jugadores; control = mismo calendario con otras cuentas
+jugada, todos
+  m 0: 1.25 (z +3.4, n 1027, real 23.3 %, esp 18.6 %) · control 1.05 → neto 1.19 · +3.8 puntos · cuota mín 4.5 · retraso 2 min 23.3 % · por temporada 73
+  m 60: 1.53 (z +4.1, n 907, real 14.8 %, esp 9.7 %) · control 1.07 → neto 1.43 · +4.4 puntos · cuota mín 7.1 · retraso 2 min 14.4 % · por temporada 65
+  m 65: 1.61 (z +4.4, n 884, real 13.9 %, esp 8.7 %) · control 1.08 → neto 1.49 · +4.6 puntos · cuota mín 7.5 · retraso 2 min 13.2 % · por temporada 63
+  m 70: 1.70 (z +4.5, n 863, real 13.1 %, esp 7.7 %) · control 1.06 → neto 1.61 · +5.0 puntos · cuota mín 8.0 · retraso 2 min 12.4 % · por temporada 62
+  m 75: 1.79 (z +4.4, n 826, real 12.0 %, esp 6.7 %) · control 1.06 → neto 1.69 · +4.9 puntos · cuota mín 8.8 · retraso 2 min 10.8 % · por temporada 59
+  m 80: 1.86 (z +4.1, n 789, real 10.3 %, esp 5.5 %) · control 1.07 → neto 1.74 · +4.4 puntos · cuota mín 10.2 · retraso 2 min 9.0 % · por temporada 56
+  m 85: 1.82 (z +3.4, n 747, real 7.5 %, esp 4.1 %) · control 1.01 → neto 1.81 · +3.3 puntos · cuota mín 14.0 · retraso 2 min 5.9 % · por temporada 53
+jugada, defensas y medios
+  m 0: 1.34 (z +4.1, n 704, real 27.3 %, esp 20.4 %) · control 1.07 → neto 1.26 · +5.6 puntos · cuota mín 3.9 · retraso 2 min 27.3 % · por temporada 50
+  m 60: 1.66 (z +4.6, n 618, real 17.8 %, esp 10.7 %) · control 1.11 → neto 1.50 · +6.0 puntos · cuota mín 5.9 · retraso 2 min 17.3 % · por temporada 44
+  m 65: 1.77 (z +4.8, n 599, real 16.7 %, esp 9.4 %) · control 1.11 → neto 1.59 · +6.2 puntos · cuota mín 6.3 · retraso 2 min 15.7 % · por temporada 43
+  m 70: 1.91 (z +4.9, n 583, real 15.8 %, esp 8.3 %) · control 1.09 → neto 1.74 · +6.7 puntos · cuota mín 6.7 · retraso 2 min 14.9 % · por temporada 42
+  m 75: 2.01 (z +4.7, n 561, real 14.3 %, esp 7.1 %) · control 1.10 → neto 1.82 · +6.4 puntos · cuota mín 7.4 · retraso 2 min 12.8 % · por temporada 40
+  m 80: 2.12 (z +4.4, n 540, real 12.2 %, esp 5.8 %) · control 1.11 → neto 1.91 · +5.8 puntos · cuota mín 8.6 · retraso 2 min 10.7 % · por temporada 39
+  m 85: 2.16 (z +3.7, n 512, real 9.0 %, esp 4.2 %) · control 1.04 → neto 2.08 · +4.7 puntos · cuota mín 11.7 · retraso 2 min 7.0 % · por temporada 37
+¿sube el cociente al esperar al 80? cociente(80)/cociente(m): {'m 65': '1.16 (90 %: 1.03-1.28)', 'm 70': '1.09 (90 %: 0.98-1.19)', 'm 60': '1.22 (90 %: 1.07-1.36)'}
+
+Ritmo de amarillas por tramo (en 100 jugadores en el campo y sin tarjeta al empezar el tramo): jugada | normal con otras cuentas
+  60-65: 1.5 | 1.1 → ×1.39
+  65-70: 1.6 | 1.3 → ×1.24
+  70-75: 1.7 | 1.1 → ×1.54
+  75-80: 2.4 | 1.2 → ×2.03
+  80-85: 3.2 | 1.5 → ×2.08
+  85-final: 7.5 | 3.3 → ×2.26
+
+Marcador en el 70 (jugada, 2012-25)
+  pierde: 1.23 (z +0.7, n 135, real 9.6 %, esp 7.8 %)
+  empate: 1.47 (z +1.9, n 253, real 13.0 %, esp 8.8 %)
+  gana de 1: 1.76 (z +2.8, n 260, real 15.0 %, esp 8.5 %)
+  gana de 2: 2.20 (z +2.2, n 138, real 13.8 %, esp 6.3 %)
+  gana de 3+: 3.33 (z +2.2, n 77, real 11.7 %, esp 3.5 %)
+Posición en el 70
+  CEN: 1.64 (z +2.2, n 211, real 12.8 %, esp 7.8 %)
+  LAT: 1.96 (z +2.4, n 139, real 15.1 %, esp 7.7 %)
+  MCD: 2.11 (z +2.9, n 125, real 20.0 %, esp 9.5 %)
+  MC: 2.05 (z +2.4, n 108, real 17.6 %, esp 8.6 %)
+  EXT: 1.07 (z +0.2, n 185, real 7.0 %, esp 6.6 %)
+  DEL: 1.48 (z +1.0, n 86, real 9.3 %, esp 6.3 %)
+  POR: n 9
+Por temporada (m 70, todos): {2012: '5/76', 2013: '10/72', 2014: '7/58', 2015: '8/43', 2016: '12/59', 2017: '8/54', 2018: '4/66', 2019: '12/89', 2020: '9/50', 2021: '8/67', 2022: '9/83', 2023: '11/59', 2024: '2/45', 2025: '8/42'}
+Por liga: {'BE1': '1.86 (z +1.8, n 111, real 13.5 %, esp 7.2 %)', 'ES1': '2.10 (z +2.9, n 177, real 17.5 %, esp 8.3 %)', 'GB1': '0.00 (z -3.3, n 20, real 0.0 %, esp 6.7 %)', 'IT1': '1.56 (z +2.0, n 201, real 12.4 %, esp 8.0 %)', 'L1': '0.95 (z -0.2, n 129, real 6.2 %, esp 6.5 %)', 'PO1': '1.91 (z +2.8, n 225, real 15.1 %, esp 7.9 %)'}
+ciego sin Portugal: 1.46 (z +1.1, n 116, real 11.2 %, esp 7.7 %)
+cambiados después del 70: 19 % de la jugada
+
+Modelos más sencillos, ajustados en 2012-22 y mirados en ciego (A POSTERIORI)
+m 0 real en la jugada 22.4 % | M2 18.5 (mitad alta 23.0→26.5; L 8547.9) M3 21.8 (mitad alta 26.8→26.5; L 8546.8) M4 21.9 (mitad alta 28.2→24.1; L 8547.6) M5 21.7 (mitad alta 28.6→24.1; L 8547.1) M8 21.6 (mitad alta 28.7→22.9; L 8549.2) · sin conveniencia L 8571.4
+m 60 real en la jugada 16.4 % | M2 9.7 (mitad alta 12.5→17.5; L 5348.2) M3 13.0 (mitad alta 16.6→17.5; L 5344.8) M4 13.1 (mitad alta 17.8→17.5; L 5345.1) M5 12.7 (mitad alta 18.0→17.5; L 5346.9) M8 12.7 (mitad alta 18.3→16.2; L 5352.9) · sin conveniencia L 5353.9
+m 65 real en la jugada 15.0 % | M2 9.0 (mitad alta 11.5→15.6; L 4975.4) M3 13.0 (mitad alta 16.4→15.6; L 4974.0) M4 13.0 (mitad alta 17.6→15.6; L 4974.6) M5 12.7 (mitad alta 18.1→15.6; L 4976.7) M8 12.7 (mitad alta 18.5→13.0; L 4982.2) · sin conveniencia L 4979.0
+m 70 real en la jugada 14.4 % | M2 8.1 (mitad alta 10.3→15.1; L 4464.8) M3 12.4 (mitad alta 15.6→15.1; L 4463.4) M4 12.4 (mitad alta 16.8→13.7; L 4464.5) M5 12.0 (mitad alta 17.2→13.7; L 4466.3) M8 12.0 (mitad alta 17.6→12.3; L 4472.1) · sin conveniencia L 4470.5
+m 75 real en la jugada 14.3 % | M2 7.1 (mitad alta 9.1→17.1; L 3961.0) M3 11.2 (mitad alta 14.2→17.1; L 3957.8) M4 11.0 (mitad alta 15.0→12.9; L 3958.8) M5 10.8 (mitad alta 15.8→17.1; L 3959.4) M8 10.7 (mitad alta 16.1→14.3; L 3966.9) · sin conveniencia L 3965.9
+m 80 real en la jugada 11.4 % | M2 6.0 (mitad alta 7.8→12.1; L 3281.0) M3 10.0 (mitad alta 12.8→12.1; L 3278.3) M4 10.0 (mitad alta 14.0→12.1; L 3280.2) M5 9.7 (mitad alta 14.4→13.6; L 3280.6) M8 9.6 (mitad alta 14.5→10.6; L 3286.3) · sin conveniencia L 3290.8
+m 85 real en la jugada 10.5 % | M2 4.4 (mitad alta 5.9→12.9; L 2631.6) M3 7.0 (mitad alta 9.3→12.9; L 2627.4) M4 7.1 (mitad alta 10.1→9.7; L 2628.4) M5 7.0 (mitad alta 10.4→11.3; L 2628.1) M8 6.9 (mitad alta 10.4→11.3; L 2632.5) · sin conveniencia L 2635.4

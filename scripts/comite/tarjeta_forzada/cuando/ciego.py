@@ -1,7 +1,7 @@
 """CIEGO 2023-25, una sola vez, con modelo.json congelado."""
 import sys,json,itertools,numpy as np,pandas as pd; sys.path.insert(0,'.')
 from comun import *; from conv import rasgos,sg
-S=json.load(open('modelo.json')); J,C=carga(); go,ta,ca=(pd.read_pickle(D+f+'.pkl') for f in('goles','tarjetas','cambios')); O=[]
+S=json.load(open('modelo_congelado_M8.json')); J,C=carga(); go,ta,ca=(pd.read_pickle(D+f+'.pkl') for f in('goles','tarjetas','cambios')); O=[]
 for m in [0]+MS:
     if m==0: F=J[J.tit==1].copy(); F['ok']=F.y; F['ok2']=F.y; F['gd']=0; F['m']=0
     else: F=foto(J,m,go,ta,ca); F['ok2']=((F.ok==1)&(F.ymin>m+2)).astype(int)

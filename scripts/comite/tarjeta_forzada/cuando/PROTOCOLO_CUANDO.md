@@ -29,3 +29,11 @@
  5. Umbrales del modelo en la jugada: ≥ 12 % y ≥ 18 % desde el 70; ≥ 25 % y ≥ 33 % partido entero.
  6. Las 20 situaciones: rejilla del protocolo (n ≥ 200) y, como con la jugada ninguna casilla llega a 200, una segunda rejilla solo de la jugada con dimensiones que pueden ir «sin mirar» (n ≥ 60 en 2012-22).
  7. Comprobación: quitando aplazados (el siguiente no es la jornada siguiente); jornadas con el partido repartido por ligas y por temporada.
+
+# Resultado (31/12/2026): el efecto se repite, pero NO aprueba para dinero
+- **Ciego, prueba principal** (defensas y medios, desde el 70): real 15,6 % frente a 8,0 % normal, ×1,95, pero n 96 y z 2,0 (se pedían n ≥ 100 y z ≥ 3). Desde el 80: 11,8 %, ×1,98, z 1,6, n 85. Partido entero: 24,3 %, ×1,29, z 1,3, n 115. Todos los puestos desde el 70: ×1,90, z 2,1, n 146. Sin Portugal baja a ×1,46 (z 1,1, n 116).
+- **No se repiten:** la ventaja de las jornadas 13-25 (×1,06) y que se cuiden cuando el siguiente es grande (1,07, antes 0,70-0,80). Sí se repite que en general, a una de la sanción, ven menos tarjetas (0,90).
+- **Modelo:** el base calibra bien (0,98-1,08 por minuto). El congelado M8 promete de más en sus casos altos (18,2 % → 13,6 %). `modelo.json` lleva la versión sencilla M3, elegida DESPUÉS de ver el ciego: no tiene prueba limpia propia.
+- **El 80:** el cociente crece hasta ahí (×1,53 en el 60, ×1,70 en el 70, ×1,86 en el 80, 2012-25), pero entre el 70 y el 80 la mejora no se distingue del azar (×1,09; 90 %: 0,98-1,19) y la probabilidad cae de 13,1 % a 10,3 %. Ventana razonable: 70-80. Después del 85 y con 2 minutos de retraso queda un 5,9 %.
+- **Fallo en la primera pasada de `ciego.py`:** se paró en el apartado 4 por un índice repetido; se corrigió la impresión y se repitió igual, sin tocar modelo ni pruebas.
+- **Error del paso 1:** en Italia el umbral hasta 2014-15 era la 4.ª amarilla, no la 5.ª.
