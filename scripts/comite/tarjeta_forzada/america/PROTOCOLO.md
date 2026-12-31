@@ -29,3 +29,12 @@ La doble amarilla no suma a la serie. **Comprobación del reglamento sin mirar l
 **Controles:** los mismos calendarios con otro número de amarillas (debe quedar en 0,90-1,10); reparto al azar de quién es apercibido entre los jugadores del mismo club y temporada (1.000 veces).
 **Aprueba** solo con n ≥ 100, cociente ≥ 1,3 con z ≥ 3, controles limpios y ciego que lo repita, y calibración con error ≤ 10 %. El precio lo estudia otro agente: aquí se da probabilidad absoluta y cuota mínima (1/probabilidad, y con un 5 % de colchón).
 **Aviso previo de potencia:** en Brasil A espero unos 1.000-1.500 casos de S1 en 8 años; un ×1,3 se vería, un ×1,1 no.
+
+# Comprobación del reglamento y correcciones (31/12/2026, antes de calcular ninguna situación)
+Ausencia en el partido siguiente tras la amarilla que completa la serie (con otro número: 8-20 %):
+- Brasil A 97 / 93 / 87 % (3.ª, 6.ª, 9.ª); Brasil B 95 / 93 / 91 %; Libertadores 96 %; Sudamericana 94 %; Argentina 90 %. Se usan tal cual.
+- México: 9-12 % en 2019-20 y 90-100 % desde el Apertura 2021. Los datos dicen que la sanción se aplica desde entonces: solo hay apercibidos desde julio de 2021; lo anterior queda como control.
+- MLS: 91 % sin restas por buena conducta y 74 % o menos con ellas (mi cuenta de restas no es exacta). Se quitan las filas con restas.
+- Copa de la Liga argentina: 2022 falla (57 %) y se quita; el resto, 90 %.
+- Colombia: 79 % (84 % en la fase regular). No llega al 85 %: fuera de las pruebas conjuntas; se enseña aparte.
+Por encargo del coordinador el peso va a las ligas donde Bet365/Betfair suelen tener tarjeta de jugador (Brasil A, Argentina, México, MLS, Libertadores/Sudamericana). Brasil B y Colombia, solo de apoyo.

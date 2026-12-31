@@ -2,8 +2,9 @@
 import sys,numpy as np,pandas as pd,warnings; warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
 from scipy.stats import norm
-T=pd.read_pickle(sys.argv[1]+'/tabla.pkl'); T=T[T.k.notna()&(T.pj>=10)].reset_index(drop=True); T['an']=T.y_ if 'y_' in T else T.f.dt.year; T['temp']=T.groupby('k').f.transform('min').dt.year
-T=T[~((T.l=='col.1')&(T.jor>17))].reset_index(drop=True)   # en Colombia la sanción falla en las finales (comprobación del reglamento)
+T=pd.read_pickle(sys.argv[1]+'/tabla.pkl'); T=T[T.k.notna()&(T.pj>=10)].reset_index(drop=True); T['temp']=T.groupby('k').f.transform('min').dt.year
+T=T[~((T.l=='col.1')&(T.jor>17))&~((T.l=='usa.1')&(T.bon>0))&~((T.l=='arg.copa_lpf')&(T.temp==2022))].reset_index(drop=True)   # correcciones de la comprobación del reglamento
+T.loc[(T.l=='mex.1')&(T.f<'2021-07-01'),'ap']=False
 T['l_']=T.l.replace({'arg.copa_lpf':'arg.1','conmebol.libertadores':'conmebol','conmebol.sudamericana':'conmebol'}); T['top']=T.qc<.2
 g=T.q1.notna()&T.q2.notna(); T['S1']=(T.q1>=.5)&(T.q2<.2)&g; T['S2']=T.q1<.2; T['S3']=T.s1.notna(); u4=T.l_.isin(['bra.1','arg.1','col.1']); T['S4']=u4&(T.cont==1); T['S4b']=u4&(T.contel==1)
 EN=T.temp<=2022; EL=T.temp.between(2023,2024); CI=T.temp>=2025
@@ -27,7 +28,7 @@ def azar(cal,v,N=1000,ex=None):
     for _ in range(N): p=np.lexsort((r.random(len(G)),G)); q=p[sel]; s.append(yv[q].sum()/ev[q].sum())
     return f'azar: media {np.mean(s):.2f}, supera al real {np.mean(np.array(s)>=r0)*100:.1f} %'
 if __name__=='__main__':
-    print('filas',len(T),dict(T.groupby('l_').size())); print('tasas por ventana',{v:round(T[w][y].mean(),3) for v,(w,y) in VE.items()}); tl=pd.Series(True,index=T.index); ligas=T.l_!='conmebol'
+    print('filas',len(T),dict(T.groupby('l_').size())); print('tasas por ventana',{v:round(T[w][y].mean(),3) for v,(w,y) in VE.items()}); tl=pd.Series(True,index=T.index); ligas=~T.l_.isin(['conmebol','col.1'])
     print('\n== Principales'); P=[('P1 ligas, equipos grandes, S1, D70',T.S1&T.top&ligas),('P2 Brasil A, todos, S1, D70',T.S1&(T.l_=='bra.1')),('P3 Brasil A, todos, S4, D70',T.S4&(T.l_=='bra.1'))]
     for t,f in P:
         r=n3(f&T.ap,'D70'); print(t,'|',tx(r),f'| p una cola {1-norm.cdf(r["z"]):.4f}\n    mismos calendarios, no apercibidos:',tx(n3(f&~T.ap,'D70')),'|',azar(f,'D70')); print('    fases:',' / '.join(tx(n3(f&T.ap&h,'D70')) for h in(EN,EL,CI)))
