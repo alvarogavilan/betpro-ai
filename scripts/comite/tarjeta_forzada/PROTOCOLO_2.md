@@ -1,0 +1,8 @@
+# Tarjeta forzada, segunda vuelta (01/2027): hacerla jugable. Escrito antes de calcular
+**Encargo del usuario:** encontrar cuándo es muy probable que un jugador concreto vea amarilla; mirar noticias y calendario; ver si el tramo desde el 80 es el bueno; avisar en directo; solo ligas donde Bet365 o Betfair dejan apostar a la tarjeta de un jugador.
+**Lo que ya se sabe** (PROTOCOLO.md): con 4 amarillas, equipo grande, siguiente partido fácil y el de después grande → ×1,31 en todo el partido y ×1,80 desde el 70. Seis ligas (ES1, GB1, IT1, L1, PO1, BE1), 2012-25. Esos datos YA están vistos: sirven para construir, no para probar.
+**Pruebas limpias (no miradas):** ligas NL1, FR1, TR1, GR1, SC1, DK1, RU1, UKR1 con su propio reglamento; CL, EL y Conferencia; Brasil, Argentina, Colombia, México y EE. UU. con ESPN.
+**Fases en las seis ligas vistas:** ENTRENO temporadas 2012-18, ELEGIR 2019-22, CIEGO 2023-25 (medio visto: vale solo como apoyo).
+**Qué se entrega:** probabilidad calibrada de que el jugador vea tarjeta (a) en todo el partido y (b) desde el minuto m en adelante, sabiendo que sigue en el campo y sin tarjeta. De ahí sale la cuota mínima: se apuesta solo si la casa paga más.
+**Aprueba para dinero** si, en datos no usados para construirla, la situación tiene n ≥ 100, lo real queda ≥ 1,3 veces lo normal con z ≥ 3 y la probabilidad prometida no supera a la real en más de un 10 %. Además hace falta prueba de precio: que alguna casa pague por encima de la cuota mínima de forma habitual. Sin prueba de precio, papel.
+**Tope de honradez:** se cuentan todas las variantes; se dice el acierto de verdad, aunque sea bajo; nada de «casi seguro» si no lo es.
