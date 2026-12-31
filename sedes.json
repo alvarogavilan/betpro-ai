@@ -18362,5 +18362,31 @@
   "lon": -111.4887,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Barasat Stadium|India|IND": {
+  "nombre": "Barasat Stadium",
+  "ciudad": "India",
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 22.7177,
+  "lon": 88.4786,
+  "fuente": "wikipedia:Barasat Stadium",
+  "smarkets_mal": true,
+  "discrepancia_km": 7413,
+  "cubierta": false
+ },
+ "Muradiye Spor Kompleksi|Manisa|TUR": {
+  "nombre": "Muradiye Spor Kompleksi",
+  "ciudad": "Manisa",
+  "pais": "TUR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.6498,
+  "lon": 27.3457,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

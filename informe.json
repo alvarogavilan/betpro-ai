@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T03:24:38Z",
+ "t": "2026-12-31T04:24:23Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -91,8 +91,8 @@
    "football_match": 19,
    "ice_hockey_match": 28,
    "basketball_match": 90,
-   "horse_racing_race": 102,
-   "greyhound_racing_race": 104,
+   "horse_racing_race": 110,
+   "greyhound_racing_race": 105,
    "tennis_match": 5
   },
   "2027-01-01": {
@@ -101,19 +101,20 @@
    "football_match": 38,
    "ice_hockey_match": 20,
    "rugby_union_match": 1,
-   "basketball_match": 18
+   "basketball_match": 19
   },
   "2027-01-02": {
    "american_football_match": 5,
    "tennis_match": 10,
    "football_match": 103,
-   "ice_hockey_match": 40,
-   "rugby_union_match": 16
+   "ice_hockey_match": 42,
+   "rugby_union_match": 16,
+   "basketball_match": 1
   },
   "2027-01-03": {
    "american_football_match": 2,
    "tennis_match": 2,
-   "football_match": 1,
+   "football_match": 4,
    "ice_hockey_match": 5
   }
  },
@@ -127,10 +128,10 @@
   "2026-12-28": 389,
   "2026-12-29": 398,
   "2026-12-30": 448,
-  "2026-12-31": 198,
+  "2026-12-31": 201,
   "2027-01-01": 47,
   "2027-01-02": 128,
-  "2027-01-03": 4
+  "2027-01-03": 7
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -142,12 +143,12 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 312,
+  "2026-12-31": 324,
   "2027-01-01": 81,
-  "2027-01-02": 172,
-  "2027-01-03": 10
+  "2027-01-02": 175,
+  "2027-01-03": 13
  },
- "eventos_con_resultado": 4659,
+ "eventos_con_resultado": 4684,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -4608,8 +4609,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 43,
-   "pendientes": 16,
+   "senales": 45,
+   "pendientes": 18,
    "sin_apuesta": {
     "sin mercado": 5
    },
@@ -7032,75 +7033,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 353,
-   "pendientes": 14,
+   "pendientes": 12,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 82,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 250,
-    "roi": -34.2,
-    "z": -4.82,
-    "acierto": 25.2,
-    "ganancia_u": -85.54,
-    "clv": -16.2,
-    "n_clv": 238
+    "n": 252,
+    "roi": -33.6,
+    "z": -4.74,
+    "acierto": 25.4,
+    "ganancia_u": -84.74,
+    "clv": -15.95,
+    "n_clv": 240
    },
    "cierre": {
-    "n": 368,
-    "roi": -18.5,
-    "z": -2.67,
-    "acierto": 31.0,
-    "ganancia_u": -68.26
+    "n": 370,
+    "roi": -18.4,
+    "z": -2.66,
+    "acierto": 31.1,
+    "ganancia_u": -68.1
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525595",
-     "nombre": "21:02",
-     "inicio": "2026-12-30T21:02:00Z",
-     "sel": "Tocayo",
-     "mercado": "win None",
-     "cuota": 2.22,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.9,
-      "viento_mph": 7.4,
-      "racha_kmh": 24.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.9,
-      "humedad": 55,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525600",
-     "nombre": "18:32",
-     "inicio": "2026-12-30T18:32:00Z",
-     "sel": "Public Knowledge",
-     "mercado": "win None",
-     "cuota": 2.34,
-     "res": "g",
-     "g": 1.313,
-     "tiempo": {
-      "viento_kmh": 17.0,
-      "viento_mph": 10.6,
-      "racha_kmh": 23.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.1,
-      "humedad": 49,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525596",
      "nombre": "19:02",
@@ -7382,6 +7339,50 @@
       "nieve_cm": 0.0,
       "temp_c": 0.0,
       "humedad": 76,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525622",
+     "nombre": "00:25",
+     "inicio": "2026-12-31T00:25:00Z",
+     "sel": "Seismic",
+     "mercado": "win None",
+     "cuota": 2.84,
+     "res": "g",
+     "g": 1.803,
+     "tiempo": {
+      "viento_kmh": 4.8,
+      "viento_mph": 3.0,
+      "racha_kmh": 7.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": -0.2,
+      "humedad": 79,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525624",
+     "nombre": "00:55",
+     "inicio": "2026-12-31T00:55:00Z",
+     "sel": "Hazy Horizon",
+     "mercado": "win None",
+     "cuota": 2.5,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 4.8,
+      "viento_mph": 3.0,
+      "racha_kmh": 7.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": -0.2,
+      "humedad": 79,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7764,118 +7765,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 770,
-   "pendientes": 44,
+   "pendientes": 40,
    "sin_apuesta": {
     "sin mercado": 337,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 388,
-    "roi": -21.8,
-    "z": -4.66,
-    "acierto": 30.7,
-    "ganancia_u": -84.57,
-    "clv": -6.47,
-    "n_clv": 358
+    "n": 392,
+    "roi": -22.0,
+    "z": -4.74,
+    "acierto": 30.6,
+    "ganancia_u": -86.35,
+    "clv": -6.35,
+    "n_clv": 362
    },
    "cierre": {
-    "n": 649,
-    "roi": -16.3,
-    "z": -3.74,
-    "acierto": 34.5,
-    "ganancia_u": -105.58
+    "n": 653,
+    "roi": -16.8,
+    "z": -3.87,
+    "acierto": 34.3,
+    "ganancia_u": -109.58
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525097",
-     "nombre": "12:24",
-     "inicio": "2026-12-30T12:24:00Z",
-     "sel": "Irish Exit",
-     "mercado": "win None",
-     "cuota": 1.38,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 29.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 23.9,
-      "humedad": 40,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525106",
-     "nombre": "13:09",
-     "inicio": "2026-12-30T13:09:00Z",
-     "sel": "White Keys",
-     "mercado": "win None",
-     "cuota": 2.52,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 8.8,
-      "viento_mph": 5.5,
-      "racha_kmh": 24.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 23.5,
-      "humedad": 34,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525094",
-     "nombre": "13:24",
-     "inicio": "2026-12-30T13:24:00Z",
-     "sel": "Knot Personal",
-     "mercado": "win None",
-     "cuota": 1.7,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 8.8,
-      "viento_mph": 5.5,
-      "racha_kmh": 24.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 23.5,
-      "humedad": 34,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525096",
-     "nombre": "13:39",
-     "inicio": "2026-12-30T13:39:00Z",
-     "sel": "Knot On Show",
-     "mercado": "win None",
-     "cuota": 1.91,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 8.8,
-      "viento_mph": 5.5,
-      "racha_kmh": 24.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 23.5,
-      "humedad": 34,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525095",
      "nombre": "13:55",
@@ -8113,6 +8026,94 @@
       "nieve_cm": 0.0,
       "temp_c": 19.0,
       "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526284",
+     "nombre": "00:24",
+     "inicio": "2026-12-31T00:24:00Z",
+     "sel": "Sonali",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "g",
+     "g": 1.215,
+     "tiempo": {
+      "viento_kmh": 14.9,
+      "viento_mph": 9.3,
+      "racha_kmh": 39.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.0,
+      "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526279",
+     "nombre": "00:42",
+     "inicio": "2026-12-31T00:42:00Z",
+     "sel": "Canya Dig Deep",
+     "mercado": "win None",
+     "cuota": 2.9,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 14.9,
+      "viento_mph": 9.3,
+      "racha_kmh": 39.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.0,
+      "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526274",
+     "nombre": "01:00",
+     "inicio": "2026-12-31T01:00:00Z",
+     "sel": "Fendi Express",
+     "mercado": "win None",
+     "cuota": 1.99,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 16.2,
+      "viento_mph": 10.1,
+      "racha_kmh": 40.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.3,
+      "humedad": 36,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526275",
+     "nombre": "01:18",
+     "inicio": "2026-12-31T01:18:00Z",
+     "sel": "Memories",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 16.2,
+      "viento_mph": 10.1,
+      "racha_kmh": 40.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.3,
+      "humedad": 36,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
