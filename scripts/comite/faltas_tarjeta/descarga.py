@@ -1,6 +1,6 @@
 """ESPN (pública): relato minuto a minuto (faltas, tarjetas con motivo, goles, cambios, avisos) con alineación, estadística de jugador y árbitro. Corre en Actions; NO calcula nada.
 Uso: descarga.py <liga,liga,…> <AAAA-MM-DD desde> <AAAA-MM-DD hasta> <salida.jsonl.gz>. Si ESPN responde 403 o 429 se para del todo (no se rodea) y guarda lo que lleve."""
-import sys,re,gzip,json,time,threading,urllib.request,urllib.error,collections,datetime as dt
+import sys,re,calendar,gzip,json,time,threading,urllib.request,urllib.error,collections,datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 B='https://site.api.espn.com/apis/site/v2/sports/soccer'; LG=sys.argv[1].split(','); A,Z=dt.date.fromisoformat(sys.argv[2]),dt.date.fromisoformat(sys.argv[3]); T0=time.time(); LIM=39*60; PASO=.12
 lk=threading.Lock(); paso=[0.]; ERR=collections.Counter(); STOP=threading.Event()
@@ -19,9 +19,9 @@ def g(u):
         except Exception as e: ERR[type(e).__name__]+=1
         time.sleep(2*(i+1))
 def tramo(z):
-    l,a,b=z; f=lambda x,y:(g(f'{B}/{l}/scoreboard?dates={x:%Y%m%d}-{y:%Y%m%d}&limit=300') or {}).get('events') or []
-    ev=f(a,b)
-    if len(ev)>=95: ev=[e for k in range((b-a).days+1) for e in f(a+dt.timedelta(k),a+dt.timedelta(k))]
+    l,m=z; f=lambda x:(g(f'{B}/{l}/scoreboard?dates={x}&limit=500') or {}).get('events') or []
+    ev=f(m)   # por mes AAAAMM: ESPN ya no admite rangos (400)
+    if len(ev)>=95: ev=[e for k in range(1,1+calendar.monthrange(int(m[:4]),int(m[4:]))[1]) for e in f(f'{m}{k:02d}')]
     o=[]
     for e in ev:
         c=e['competitions'][0]; st=(e.get('status') or c.get('status') or {}).get('type') or {}
@@ -51,8 +51,7 @@ def uno(p):
         if 'card' in t or 'ubstitution' in t or k.get('scoringPlay'): K.append([t,(k.get('period') or {}).get('number'),c.get('value'),c.get('displayValue'),(k.get('team') or {}).get('id'),[(x.get('athlete') or {}).get('id') for x in k.get('participants') or []]])
     i=s.get('gameInfo') or {}
     return dict(p,j=J,k=K,r=R,nr=len(s.get('commentary') or []),arb=[(x.get('displayName'),(x.get('position') or {}).get('name')) for x in i.get('officials') or []])
-fin=Z; T=[]; d=A
-while d<=fin: T+=[(l,d,min(d+dt.timedelta(9),fin)) for l in LG]; d+=dt.timedelta(10)
+T=[(l,f'{y}{m:02d}') for y in range(A.year,Z.year+1) for m in range(1,13) for l in LG if (A.year,A.month)<=(y,m)<=(Z.year,Z.month)]
 with ThreadPoolExecutor(6) as ex, gzip.open(sys.argv[4],'wt') as o:
     P=list({p['ev']:p for r in ex.map(tramo,T) for p in r}.values()); print('partidos',len(P),collections.Counter((p['l'],p['f'][:4]) for p in P),round(time.time()-T0),'s',flush=True); n=m=0
     for r in ex.map(uno,sorted(P,key=lambda p:p['f'])):
