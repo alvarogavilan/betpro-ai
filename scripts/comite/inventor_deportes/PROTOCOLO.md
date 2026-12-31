@@ -59,3 +59,8 @@ H1. NHL a 2 goles del número (18/28/38/48), 3 últimos → Más tiros. H2. NHL 
 H4. MLB a 1 robo de 20/30/40/50 bases robadas, 5 últimos partidos → Más robos. H5. MLB abridor con 9/14/19 victorias, última salida → Más outs.
 H6. NBA a 1-3 triples de 100/150/200/250/300, 2 últimos partidos → Más triples intentados.
 H7. NHL a un gol, SOLO último partido → Más tiros y marca (corte visto ya en los datos: posterior).
+
+## Añadido 4 (31/12/2026): reglas en papel, fijadas antes de los partidos
+- NHL (fin de liga 10/04/2027): delantero con 19, 29, 39 o 49 goles y a su equipo le quedan <= 3 partidos (principal: el último) → Más tiros a puerta, línea principal, cuota >= 1,70. Se cuentan todos los casos.
+- NFL (jornada 18): prima publicada, le falta entre 0 y 1,5 veces su media, sin sacks, titular confirmado → «X o más» justo en su número, solo si la cuota supera la justa de candidatos.py. Se cuentan todos los casos.
+- Aviso: nhl_estimado.py usa cuotas ESTIMADAS y se escribió después de haber visto el efecto en todos los años. Su tramo «CIEGO 2021-26» NO es un ciego limpio. La primera versión calibraba con solo 136 props y daba más ganancia; vale la segunda (7.596 props, que reproduce la pérdida normal de la casa).
