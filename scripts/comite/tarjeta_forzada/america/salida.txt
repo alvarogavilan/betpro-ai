@@ -1,0 +1,93 @@
+filas 508432 {'arg.1': np.int64(101086), 'bra.1': np.int64(87901), 'bra.2': np.int64(83383), 'bra.copa_do_brazil': np.int64(4925), 'col.1': np.int64(76886), 'conmebol': np.int64(15430), 'mex.1': np.int64(70278), 'usa.1': np.int64(68543)}
+tasas por ventana {'T': np.float64(0.179), 'D70': np.float64(0.079), 'D80': np.float64(0.059)}
+
+== Principales
+P1 ligas, equipos grandes, S1, D70 | n   477 real   69 esp   37.7 ×1.83 z +5.3 acierto 14.5 % | p una cola 0.0000
+    mismos calendarios, no apercibidos: n  4410 real  302 esp  309.2 ×0.98 z -0.4 acierto  6.8 % | azar: media 1.26, supera al real 0.0 %
+    fases: n   229 real   34 esp   17.6 ×1.93 z +4.1 acierto 14.8 % / n   138 real   25 esp   11.5 ×2.18 z +4.2 acierto 18.1 % / n   110 real   10 esp    8.7 ×1.15 z +0.5 acierto  9.1 %
+P2 Brasil A, todos, S1, D70 | n  1120 real  108 esp   92.6 ×1.17 z +1.7 acierto  9.6 % | p una cola 0.0464
+    mismos calendarios, no apercibidos: n  4202 real  338 esp  321.1 ×1.05 z +1.0 acierto  8.0 % | azar: media 1.09, supera al real 23.3 %
+    fases: n   523 real   47 esp   42.0 ×1.12 z +0.8 acierto  9.0 % / n   323 real   38 esp   29.0 ×1.31 z +1.8 acierto 11.8 % / n   274 real   23 esp   21.5 ×1.07 z +0.3 acierto  8.4 %
+P3 Brasil A, todos, S4, D70 | n  1779 real  150 esp  145.8 ×1.03 z +0.4 acierto  8.4 % | p una cola 0.3572
+    mismos calendarios, no apercibidos: n  7970 real  635 esp  599.0 ×1.06 z +1.5 acierto  8.0 % | azar: media 1.10, supera al real 81.4 %
+    fases: n   545 real   42 esp   43.6 ×0.96 z -0.3 acierto  7.7 % / n   541 real   53 esp   47.4 ×1.12 z +0.9 acierto  9.8 % / n   693 real   55 esp   54.8 ×1.00 z +0.0 acierto  7.9 %
+
+== Secundarias (ciego oculto salvo que pase el filtro)
+S1 todos   T   todas    2019-24 n  2666 real  558 esp  525.9 ×1.06 z +1.6 acierto 20.9 % | control n 19007 real 3289 esp 3283.6 ×1.00 z +0.1 acierto 17.3 % 
+S1 todos   T   bra.1    2019-24 n   981 real  207 esp  187.8 ×1.10 z +1.6 acierto 21.1 % | control n  3537 real  631 esp  606.9 ×1.04 z +1.1 acierto 17.8 % 
+S1 todos   T   bra.2    2019-24 n  1152 real  226 esp  218.3 ×1.04 z +0.6 acierto 19.6 % | control n  3302 real  600 esp  579.9 ×1.03 z +0.9 acierto 18.2 % 
+S1 todos   T   arg.1    2019-24 n   265 real   69 esp   62.0 ×1.11 z +1.0 acierto 26.0 % | control n  5048 real  921 esp  944.0 ×0.98 z -0.8 acierto 18.2 % 
+S1 todos   T   col.1    2019-24 n   217 real   57 esp   54.6 ×1.04 z +0.4 acierto 26.3 % | control n  3974 real  791 esp  811.6 ×0.97 z -0.8 acierto 19.9 % 
+S1 todos   T   mex.1    2019-24 n    78 real   13 esp   17.2 ×0.75 z -1.2 acierto 16.7 % | control n  3639 real  602 esp  622.3 ×0.97 z -0.9 acierto 16.5 % 
+S1 todos   T   usa.1    2019-24 n   190 real   43 esp   40.6 ×1.06 z +0.4 acierto 22.6 % | control n  3437 real  531 esp  522.4 ×1.02 z +0.4 acierto 15.4 % 
+S1 todos   D70 todas    2019-24 n  2284 real  236 esp  196.8 ×1.20 z +2.9 acierto 10.3 % | control n 17083 real 1324 esp 1286.1 ×1.03 z +1.1 acierto  7.8 % 
+S1 todos   D70 bra.1    2019-24 n   846 real   85 esp   71.0 ×1.20 z +1.7 acierto 10.0 % | control n  3182 real  265 esp  242.6 ×1.09 z +1.5 acierto  8.3 % 
+S1 todos   D70 bra.2    2019-24 n   990 real  102 esp   83.4 ×1.22 z +2.1 acierto 10.3 % | control n  3011 real  277 esp  236.5 ×1.17 z +2.8 acierto  9.2 %   >>> PASA a ciego: n   319 real   20 esp   26.5 ×0.75 z -1.3 acierto  6.3 %
+S1 todos   D70 arg.1    2019-24 n   216 real   26 esp   21.0 ×1.24 z +1.2 acierto 12.0 % | control n  4474 real  349 esp  356.5 ×0.98 z -0.4 acierto  7.8 % 
+S1 todos   D70 col.1    2019-24 n   177 real   30 esp   20.1 ×1.49 z +2.3 acierto 16.9 % | control n  3523 real  325 esp  329.9 ×0.99 z -0.3 acierto  9.2 % 
+S1 todos   D70 mex.1    2019-24 n    74 real    7 esp    7.1 ×0.98 z -0.1 acierto  9.5 % | control n  3254 real  221 esp  239.5 ×0.92 z -1.3 acierto  6.8 % 
+S1 todos   D70 usa.1    2019-24 n   158 real   16 esp   14.2 ×1.12 z +0.5 acierto 10.1 % | control n  3122 real  212 esp  208.1 ×1.02 z +0.3 acierto  6.8 % 
+S1 todos   D80 todas    2019-24 n  2184 real  169 esp  143.0 ×1.18 z +2.3 acierto  7.7 % | control n 16991 real  962 esp  957.0 ×1.01 z +0.2 acierto  5.7 % 
+S1 todos   D80 col.1    2019-24 n   166 real   27 esp   13.9 ×1.94 z +3.7 acierto 16.3 % | control n  3484 real  237 esp  242.6 ×0.98 z -0.4 acierto  6.8 %   >>> PASA a ciego: n    65 real    9 esp    5.3 ×1.69 z +1.7 acierto 13.8 %
+S1 grandes T   todas    2019-24 n   424 real  126 esp   76.8 ×1.64 z +6.3 acierto 29.7 % | control n  3645 real  577 esp  584.9 ×0.99 z -0.4 acierto 15.8 %   >>> PASA a ciego: n   133 real   30 esp   24.1 ×1.25 z +1.4 acierto 22.6 %
+S1 grandes T   bra.1    2019-24 n   144 real   47 esp   24.9 ×1.89 z +4.9 acierto 32.6 % | control n   725 real  124 esp  116.1 ×1.07 z +0.8 acierto 17.1 %   >>> PASA a ciego: n    49 real   16 esp    9.0 ×1.78 z +2.6 acierto 32.7 %
+S1 grandes D70 todas    2019-24 n   367 real   59 esp   29.1 ×2.03 z +5.8 acierto 16.1 % | control n  3308 real  230 esp  233.2 ×0.99 z -0.2 acierto  7.0 %   >>> PASA a ciego: n   110 real   10 esp    8.7 ×1.15 z +0.5 acierto  9.1 %
+S1 grandes D70 bra.1    2019-24 n   136 real   22 esp   10.8 ×2.03 z +3.6 acierto 16.2 % | control n   641 real   57 esp   46.3 ×1.23 z +1.6 acierto  8.9 %   >>> PASA a ciego: n    40 real    5 esp    2.9 ×1.70 z +1.3 acierto 12.5 %
+S1 grandes D70 bra.2    2019-24 n   152 real   17 esp   11.6 ×1.47 z +1.7 acierto 11.2 % | control n   480 real   34 esp   35.7 ×0.95 z -0.3 acierto  7.1 %   >>> PASA a ciego: n    47 real    4 esp    3.8 ×1.04 z +0.1 acierto  8.5 %
+S1 grandes D70 usa.1    2019-24 n    35 real    6 esp    2.9 ×2.04 z +1.9 acierto 17.1 % | control n   650 real   37 esp   39.7 ×0.93 z -0.4 acierto  5.7 %   >>> PASA a ciego: -
+S1 grandes D80 todas    2019-24 n   342 real   37 esp   20.4 ×1.81 z +3.8 acierto 10.8 % | control n  3272 real  157 esp  170.5 ×0.92 z -1.1 acierto  4.8 %   >>> PASA a ciego: n   102 real    8 esp    6.4 ×1.26 z +0.7 acierto  7.8 %
+S2 todos   T   todas    2019-24 n  5250 real  940 esp 1020.0 ×0.92 z -2.8 acierto 17.9 % | control n 38636 real 6690 esp 6672.9 ×1.00 z +0.2 acierto 17.3 % 
+S2 todos   T   arg.1    2019-24 n   551 real   91 esp  128.7 ×0.71 z -3.8 acierto 16.5 % | control n 10053 real 1828 esp 1879.3 ×0.97 z -1.3 acierto 18.2 %   >>> PASA a ciego: n   109 real   25 esp   25.9 ×0.97 z -0.2 acierto 22.9 %
+S2 todos   D70 todas    2019-24 n  4550 real  370 esp  390.5 ×0.95 z -1.1 acierto  8.1 % | control n 34624 real 2587 esp 2595.5 ×1.00 z -0.2 acierto  7.5 % 
+S2 todos   D80 todas    2019-24 n  4361 real  289 esp  284.9 ×1.01 z +0.3 acierto  6.6 % | control n 34500 real 1901 esp 1936.6 ×0.98 z -0.8 acierto  5.5 % 
+S2 grandes T   todas    2019-24 n   858 real  140 esp  149.5 ×0.94 z -0.9 acierto 16.3 % | control n  7813 real 1315 esp 1276.6 ×1.03 z +1.2 acierto 16.8 % 
+S2 grandes T   bra.2    2019-24 n   352 real   45 esp   59.7 ×0.75 z -2.1 acierto 12.8 % | control n  1023 real  173 esp  170.0 ×1.02 z +0.3 acierto 16.9 %   >>> PASA a ciego: n   123 real   17 esp   21.4 ×0.80 z -1.1 acierto 13.8 %
+S2 grandes D70 todas    2019-24 n   756 real   56 esp   59.5 ×0.94 z -0.5 acierto  7.4 % | control n  7016 real  500 esp  489.2 ×1.02 z +0.5 acierto  7.1 % 
+S2 grandes D80 todas    2019-24 n   725 real   45 esp   43.0 ×1.05 z +0.3 acierto  6.2 % | control n  7000 real  387 esp  364.7 ×1.06 z +1.2 acierto  5.5 % 
+S3 todos   T   todas    2019-24 n 26248 real 5011 esp 5088.4 ×0.98 z -1.2 acierto 19.1 % | control n 178655 real 30903 esp 30773.7 ×1.00 z +0.8 acierto 17.3 % 
+S3 todos   T   bra.1    2019-24 n 10510 real 1974 esp 1969.3 ×1.00 z +0.1 acierto 18.8 % | control n 34179 real 5941 esp 5876.9 ×1.01 z +0.9 acierto 17.4 % 
+S3 todos   T   bra.2    2019-24 n 10639 real 1987 esp 1985.4 ×1.00 z +0.0 acierto 18.7 % | control n 31260 real 5567 esp 5473.6 ×1.02 z +1.4 acierto 17.8 % 
+S3 todos   T   arg.1    2019-24 n  2597 real  562 esp  599.4 ×0.94 z -1.8 acierto 21.6 % | control n 46419 real 8580 esp 8653.8 ×0.99 z -0.9 acierto 18.5 % 
+S3 todos   T   col.1    2019-24 n  1964 real  505 esp  497.2 ×1.02 z +0.4 acierto 25.7 % | control n 37903 real 7704 esp 7758.6 ×0.99 z -0.7 acierto 20.3 % 
+S3 todos   T   mex.1    2019-24 n   765 real  142 esp  165.2 ×0.86 z -2.1 acierto 18.6 % | control n 33585 real 5720 esp 5651.2 ×1.01 z +1.0 acierto 17.0 % 
+S3 todos   T   usa.1    2019-24 n  1737 real  346 esp  369.1 ×0.94 z -1.4 acierto 19.9 % | control n 31672 real 4832 esp 4831.9 ×1.00 z +0.0 acierto 15.3 % 
+S3 todos   T   conmebol 2019-24 n   345 real   88 esp   78.6 ×1.12 z +1.2 acierto 25.5 % | control n  4715 real  897 esp  858.5 ×1.04 z +1.5 acierto 19.0 % 
+S3 todos   D70 todas    2019-24 n 22505 real 1973 esp 1917.6 ×1.03 z +1.3 acierto  8.8 % | control n 160484 real 12136 esp 12047.4 ×1.01 z +0.8 acierto  7.6 % 
+S3 todos   D70 bra.1    2019-24 n  9142 real  802 esp  757.3 ×1.06 z +1.7 acierto  8.8 % | control n 30814 real 2401 esp 2354.0 ×1.02 z +1.0 acierto  7.8 % 
+S3 todos   D70 bra.2    2019-24 n  9148 real  805 esp  764.8 ×1.05 z +1.5 acierto  8.8 % | control n 28374 real 2288 esp 2229.0 ×1.03 z +1.3 acierto  8.1 % 
+S3 todos   D70 arg.1    2019-24 n  2140 real  208 esp  208.1 ×1.00 z -0.0 acierto  9.7 % | control n 41152 real 3252 esp 3283.3 ×0.99 z -0.6 acierto  7.9 % 
+S3 todos   D70 col.1    2019-24 n  1561 real  172 esp  180.4 ×0.95 z -0.7 acierto 11.0 % | control n 33314 real 3118 esp 3147.3 ×0.99 z -0.6 acierto  9.4 % 
+S3 todos   D70 mex.1    2019-24 n   628 real   41 esp   57.1 ×0.72 z -2.2 acierto  6.5 % | control n 29967 real 2201 esp 2166.0 ×1.02 z +0.8 acierto  7.3 % 
+S3 todos   D70 usa.1    2019-24 n  1447 real  117 esp  130.4 ×0.90 z -1.2 acierto  8.1 % | control n 28799 real 1896 esp 1909.8 ×0.99 z -0.3 acierto  6.6 % 
+S3 todos   D70 conmebol 2019-24 n   262 real   25 esp   23.9 ×1.05 z +0.2 acierto  9.5 % | control n  4171 real  307 esp  310.7 ×0.99 z -0.2 acierto  7.4 % 
+S3 todos   D80 todas    2019-24 n 21521 real 1421 esp 1395.8 ×1.02 z +0.7 acierto  6.6 % | control n 160031 real 9062 esp 8984.9 ×1.01 z +0.8 acierto  5.7 % 
+S3 grandes T   todas    2019-24 n  5308 real 1018 esp  947.1 ×1.07 z +2.6 acierto 19.2 % | control n 39150 real 6420 esp 6323.0 ×1.02 z +1.4 acierto 16.4 % 
+S3 grandes T   bra.1    2019-24 n  1884 real  386 esp  323.2 ×1.19 z +3.9 acierto 20.5 % | control n  7114 real 1168 esp 1124.5 ×1.04 z +1.4 acierto 16.4 %   >>> PASA a ciego: n   710 real  135 esp  117.4 ×1.15 z +1.8 acierto 19.0 %
+S3 grandes T   col.1    2019-24 n   315 real   99 esp   75.8 ×1.31 z +3.1 acierto 31.4 % | control n  7803 real 1492 esp 1499.9 ×0.99 z -0.2 acierto 19.1 %   >>> PASA a ciego: n   124 real   39 esp   27.6 ×1.41 z +2.5 acierto 31.5 %
+S3 grandes D70 todas    2019-24 n  4597 real  406 esp  360.7 ×1.13 z +2.5 acierto  8.8 % | control n 35326 real 2475 esp 2479.7 ×1.00 z -0.1 acierto  7.0 % 
+S3 grandes D70 bra.1    2019-24 n  1679 real  174 esp  127.3 ×1.37 z +4.3 acierto 10.4 % | control n  6377 real  467 esp  446.4 ×1.05 z +1.0 acierto  7.3 %   >>> PASA a ciego: n   612 real   64 esp   44.1 ×1.45 z +3.1 acierto 10.5 %
+S3 grandes D80 todas    2019-24 n  4371 real  281 esp  258.5 ×1.09 z +1.4 acierto  6.4 % | control n 35269 real 1853 esp 1848.7 ×1.00 z +0.1 acierto  5.3 % 
+S3 grandes D80 bra.1    2019-24 n  1615 real  124 esp   93.5 ×1.33 z +3.3 acierto  7.7 % | control n  6355 real  344 esp  337.5 ×1.02 z +0.4 acierto  5.4 %   >>> PASA a ciego: n   577 real   38 esp   33.2 ×1.14 z +0.9 acierto  6.6 %
+S4 todos   T   todas    2019-24 n  1433 real  311 esp  278.0 ×1.12 z +2.2 acierto 21.7 % | control n  9468 real 1686 esp 1662.3 ×1.01 z +0.6 acierto 17.8 % 
+S4 todos   T   bra.1    2019-24 n  1275 real  279 esp  243.3 ×1.15 z +2.6 acierto 21.9 % | control n  5787 real 1010 esp  992.0 ×1.02 z +0.6 acierto 17.5 % 
+S4 todos   T   arg.1    2019-24 n   158 real   32 esp   34.8 ×0.92 z -0.5 acierto 20.3 % | control n  3681 real  676 esp  670.3 ×1.01 z +0.2 acierto 18.4 % 
+S4 todos   T   col.1    2019-24 n    79 real   21 esp   19.8 ×1.06 z +0.3 acierto 26.6 % | control n  2187 real  411 esp  431.8 ×0.95 z -1.1 acierto 18.8 % 
+S4 todos   D70 todas    2019-24 n  1219 real  106 esp  103.8 ×1.02 z +0.2 acierto  8.7 % | control n  8489 real  693 esp  650.7 ×1.06 z +1.7 acierto  8.2 % 
+S4 todos   D70 bra.1    2019-24 n  1086 real   95 esp   91.0 ×1.04 z +0.4 acierto  8.7 % | control n  5220 real  434 esp  396.9 ×1.09 z +1.9 acierto  8.3 % 
+S4 todos   D70 arg.1    2019-24 n   133 real   11 esp   12.8 ×0.86 z -0.5 acierto  8.3 % | control n  3269 real  259 esp  253.9 ×1.02 z +0.3 acierto  7.9 % 
+S4 todos   D70 col.1    2019-24 n    67 real    6 esp    7.9 ×0.76 z -0.7 acierto  9.0 % | control n  1913 real  147 esp  173.5 ×0.85 z -2.1 acierto  7.7 % 
+S4 todos   D80 todas    2019-24 n  1175 real   73 esp   76.2 ×0.96 z -0.4 acierto  6.2 % | control n  8433 real  529 esp  483.9 ×1.09 z +2.1 acierto  6.3 % 
+S4 grandes T   todas    2019-24 n   516 real  128 esp   93.9 ×1.36 z +3.9 acierto 24.8 % | control n  3873 real  656 esp  654.3 ×1.00 z +0.1 acierto 16.9 %   >>> PASA a ciego: n   314 real   64 esp   53.7 ×1.19 z +1.6 acierto 20.4 %
+S4 grandes T   bra.1    2019-24 n   429 real  109 esp   75.7 ×1.44 z +4.3 acierto 25.4 % | control n  1925 real  296 esp  302.5 ×0.98 z -0.4 acierto 15.4 %   >>> PASA a ciego: n   293 real   56 esp   48.6 ×1.15 z +1.2 acierto 19.1 %
+S4 grandes D70 todas    2019-24 n   443 real   47 esp   34.9 ×1.35 z +2.2 acierto 10.6 % | control n  3477 real  268 esp  255.4 ×1.05 z +0.8 acierto  7.7 % 
+S4 grandes D70 bra.1    2019-24 n   369 real   41 esp   28.2 ×1.46 z +2.5 acierto 11.1 % | control n  1752 real  131 esp  122.0 ×1.07 z +0.9 acierto  7.5 %   >>> PASA a ciego: n   251 real   27 esp   17.7 ×1.53 z +2.3 acierto 10.8 %
+S4 grandes D80 todas    2019-24 n   423 real   31 esp   25.2 ×1.23 z +1.2 acierto  7.3 % | control n  3460 real  191 esp  187.9 ×1.02 z +0.2 acierto  5.5 % 
+S4b todos   T   todas    2019-24 n   981 real  216 esp  184.7 ×1.17 z +2.6 acierto 22.0 % | control n  4618 real  811 esp  803.3 ×1.01 z +0.3 acierto 17.6 %   >>> PASA a ciego: n   386 real   55 esp   68.6 ×0.80 z -1.8 acierto 14.2 %
+S4b todos   T   bra.1    2019-24 n   938 real  206 esp  176.0 ×1.17 z +2.5 acierto 22.0 % | control n  3022 real  510 esp  508.4 ×1.00 z +0.1 acierto 16.9 %   >>> PASA a ciego: n   382 real   55 esp   67.6 ×0.81 z -1.7 acierto 14.4 %
+S4b todos   D70 todas    2019-24 n   854 real   80 esp   70.7 ×1.13 z +1.2 acierto  9.4 % | control n  4140 real  342 esp  314.2 ×1.09 z +1.6 acierto  8.3 % 
+S4b todos   D80 todas    2019-24 n   840 real   57 esp   53.5 ×1.07 z +0.5 acierto  6.8 % | control n  4104 real  257 esp  231.7 ×1.11 z +1.7 acierto  6.3 % 
+S4b grandes T   todas    2019-24 n   337 real   82 esp   58.5 ×1.40 z +3.4 acierto 24.3 % | control n  2061 real  327 esp  341.0 ×0.96 z -0.8 acierto 15.9 %   >>> PASA a ciego: n   157 real   26 esp   24.6 ×1.06 z +0.3 acierto 16.6 %
+S4b grandes T   bra.1    2019-24 n   318 real   77 esp   54.8 ×1.41 z +3.3 acierto 24.2 % | control n  1145 real  156 esp  176.2 ×0.89 z -1.7 acierto 13.6 %   >>> PASA a ciego: n   156 real   26 esp   24.3 ×1.07 z +0.4 acierto 16.7 %
+S4b grandes D70 todas    2019-24 n   300 real   30 esp   22.8 ×1.32 z +1.6 acierto 10.0 % | control n  1857 real  141 esp  134.7 ×1.05 z +0.6 acierto  7.6 %   >>> PASA a ciego: n   146 real   13 esp   10.2 ×1.28 z +0.9 acierto  8.9 %
+S4b grandes D80 todas    2019-24 n   287 real   20 esp   16.6 ×1.21 z +0.9 acierto  7.0 % | control n  1845 real  102 esp   98.0 ×1.04 z +0.4 acierto  5.5 % 
+variantes secundarias miradas 149

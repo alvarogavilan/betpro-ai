@@ -1,0 +1,10 @@
+"""Junta coeficientes y fichas de hoy (jugador, equipo, árbitro, liga) en modelo_faltas.json, y saca casos de control para comprobar el JavaScript. Uso: exporta.py <carpeta> <salida.json> <casos.json>"""
+import sys,json,numpy as np,pandas as pd
+D=sys.argv[1]; J=pd.read_pickle(D+'/J.pkl').drop_duplicates(['ev','a']); C=json.load(open(D+'/coef.json')); r1=lambda x:round(float(x),2)
+t=J[J.ok&(J.tit==1)]; v=set(J[(J.f>='2026-03-01')].a); g=t[t.a.isin(v)].groupby('a').agg(n=('y','size'),y=('y','sum'),fc=('fc','sum'),esp=('esp','sum'),gp=('gp',lambda s:s.mode()[0]),nom=('nom','last')); g=g[g.gp!='por']; g=g[g.n>=5]
+m=J[J.ok].groupby(['ev','l','f','eq']).agg(fs=('fs','sum'),y=('y','sum'),fc=('fc','sum')).reset_index(); e=m.groupby('eq').agg(n=('y','size'),y=('y','sum'),fs=('fs','sum'),u=('f','max')); e=e[e.u>='2026-03']
+x=m.groupby(['ev','l']).agg(y=('y','sum'),fc=('fc','sum')).reset_index(); l=x.groupby('l').agg(n=('y','size'),y=('y','sum'),fc=('fc','sum')); x['arb']=x.ev.map(J.drop_duplicates('ev').set_index('ev').arb); a=x[x.arb.notna()].groupby('arb').agg(n=('y','size'),y=('y','sum')); a=a[a.n>=10]
+C.update(hecho='2026-12-31',jugador={i:[int(q.n),int(q.y),int(q.fc),r1(q.esp),q.gp,q.nom] for i,q in g.iterrows()},equipo={i:[int(q.n),int(q.y),int(q.fs)] for i,q in e.iterrows()},liga={i:[int(q.n),int(q.y),int(q.fc)] for i,q in l.iterrows()},arbitro={i:[int(q.n),int(q.y)] for i,q in a.iterrows()})
+json.dump(C,open(sys.argv[2],'w'),ensure_ascii=False,separators=(',',':'))
+z=pd.read_pickle(D+'/Fa.pkl'); p=pd.read_pickle(D+'/Pfa.pkl'); q=p[p.f>='2026-07-01'].sample(300,random_state=1).merge(J[['ev','a','j_n','j_y','j_fc','j_esp','a_n','a_y','l_n','l_y','l_fc','r_n','r_fs','e_n','e_y']],on=['ev','a']).fillna(0)
+json.dump([dict(p=float(w.p3),e=dict(m=float(w.m),k=int(w.k),k10=int(w.k10),dif=int(w.dif),tm=int(w.tm),tr=int(w.tr),jug=float(w.jug),tit=int(w.tit),jf=1,am=int(w.am),puesto=w.gp),J=[w.j_n,w.j_y,w.j_fc,w.j_esp],A=[w.a_n,w.a_y],L=[w.l_n,w.l_y,w.l_fc],R=[w.r_n,0,w.r_fs],E=[w.e_n,w.e_y,0]) for w in q.itertuples()],open(sys.argv[3],'w')); print(len(g),'jugadores',len(e),'equipos',len(a),'árbitros')

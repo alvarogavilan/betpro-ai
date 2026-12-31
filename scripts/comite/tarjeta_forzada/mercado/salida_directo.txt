@@ -1,0 +1,66 @@
+titulares 421516 partidos 21076 ven tarjeta 17.5 %
+reparto de la primera tarjeta de titulares por tramo: {'0-15': 0.065, '15-30': 0.127, '30-45': 0.214, '45-60': 0.167, '60-70': 0.123, '70-75': 0.057, '75-80': 0.057, '80-85': 0.056, '85-89': 0.046, '89-130': 0.086}
+
+probabilidad de tarjeta desde el minuto m, para un titular que sigue en el campo y sin tarjeta
+p previa             n  todo     >45    >60    >70    >75    >80    >85    >88
+  6.8 %          11602   6.9%   4.3%   3.5%   3.0%   2.7%   2.2%   1.6%   1.2%
+ 10.3 %          61361  10.3%   6.6%   5.3%   4.5%   4.0%   3.5%   2.9%   2.3%
+ 14.1 %         104627  14.0%   8.9%   7.1%   5.8%   5.1%   4.3%   3.4%   2.6%
+ 17.9 %         109721  17.9%  11.6%   9.0%   7.1%   6.1%   5.1%   3.8%   2.9%
+ 22.2 %          89887  22.4%  14.7%  11.6%   9.2%   7.9%   6.4%   4.9%   3.8%
+ 27.4 %          40634  27.6%  18.4%  14.6%  11.5%   9.9%   8.2%   6.1%   4.6%
+ 34.2 %           3684  32.8%  22.3%  18.5%  15.1%  13.5%  10.8%   7.9%   6.3%
+
+por puesto
+Attacking Midfield     25435  14.5%   9.2%   7.3%   5.9%   5.5%   4.7%   4.0%   3.4% | sigue en el campo y limpio en el 80: 50%
+Central Midfield       47881  19.8%  12.7%   9.9%   8.1%   7.1%   5.8%   4.5%   3.5% | sigue en el campo y limpio en el 80: 57%
+Centre-Back            97948  20.0%  13.3%  10.4%   8.0%   6.8%   5.4%   3.9%   3.0% | sigue en el campo y limpio en el 80: 77%
+Centre-Forward         51951  12.6%   7.9%   6.3%   5.5%   5.0%   4.5%   3.7%   3.0% | sigue en el campo y limpio en el 80: 53%
+Defensive Midfield     45889  23.6%  15.2%  11.7%   9.3%   8.1%   6.6%   4.9%   3.7% | sigue en el campo y limpio en el 80: 61%
+Left Midfield          16678  14.7%   9.3%   7.3%   6.0%   5.3%   4.7%   3.6%   2.7% | sigue en el campo y limpio en el 80: 59%
+Left Winger            25652  12.6%   7.7%   6.3%   5.3%   4.8%   4.3%   3.7%   2.9% | sigue en el campo y limpio en el 80: 48%
+Left-Back              30655  18.4%  12.4%   9.7%   7.5%   6.4%   5.3%   4.0%   3.0% | sigue en el campo y limpio en el 80: 72%
+Right Midfield         16888  16.0%  10.5%   8.3%   6.8%   6.0%   5.2%   4.1%   3.3% | sigue en el campo y limpio en el 80: 58%
+Right Winger           25447  12.4%   7.7%   6.1%   5.2%   4.8%   4.2%   3.4%   2.9% | sigue en el campo y limpio en el 80: 48%
+Right-Back             30647  18.9%  12.6%   9.8%   7.5%   6.5%   5.3%   4.0%   3.0% | sigue en el campo y limpio en el 80: 71%
+
+fracción de riesgo que queda k(m), de p baja a alta: {45: [0.62, 0.63, 0.62, 0.62, 0.63, 0.63, 0.63], 60: [0.49, 0.5, 0.49, 0.48, 0.49, 0.49, 0.52], 70: [0.43, 0.42, 0.39, 0.37, 0.38, 0.38, 0.41], 75: [0.38, 0.38, 0.35, 0.32, 0.33, 0.32, 0.37], 80: [0.31, 0.33, 0.29, 0.26, 0.26, 0.26, 0.29], 85: [0.22, 0.27, 0.23, 0.2, 0.2, 0.19, 0.21], 88: [0.17, 0.22, 0.17, 0.15, 0.15, 0.14, 0.16]}
+
+CUOTA ESPERABLE EN DIRECTO (margen previo medido en DraftKings, sin porteros, 26-53 % según cuota)
+cuota previa | p justa | min 70: justa · casa +10/20/30 % | min 75: justa · casa +10/20/30 % | min 80: justa · casa +10/20/30 % | min 85: justa · casa +10/20/30 %
+     2.0     | 39.7 %  |   5.3 · 4.8/4.4/4.1 |   5.9 · 5.4/4.9/4.6 |   7.3 · 6.7/6.1/5.7 |  10.1 · 9.1/8.4/7.7
+     2.5     | 31.7 %  |   7.0 · 6.4/5.9/5.4 |   8.0 · 7.3/6.7/6.1 |   9.9 · 9.0/8.2/7.6 |  13.4 · 12.2/11.2/10.3
+     3.0     | 25.5 %  |   9.4 · 8.6/7.9/7.2 |  10.9 · 10.0/9.1/8.4 |  13.4 · 12.2/11.1/10.3 |  17.9 · 16.3/14.9/13.8
+     3.5     | 21.2 %  |  11.6 · 10.5/9.7/8.9 |  13.5 · 12.2/11.2/10.3 |  16.5 · 15.0/13.7/12.7 |  21.9 · 19.9/18.2/16.8
+     4.0     | 18.8 %  |  13.3 · 12.1/11.1/10.3 |  15.4 · 14.0/12.9/11.9 |  18.7 · 17.0/15.6/14.4 |  25.0 · 22.7/20.8/19.2
+     5.0     | 14.7 %  |  16.6 · 15.1/13.8/12.8 |  18.8 · 17.1/15.6/14.4 |  22.4 · 20.3/18.6/17.2 |  28.8 · 26.2/24.0/22.2
+     6.0     | 11.4 %  |  20.5 · 18.7/17.1/15.8 |  22.9 · 20.8/19.1/17.6 |  26.6 · 24.2/22.2/20.5 |  32.6 · 29.6/27.2/25.1
+     8.0     |  8.2 %  |  28.0 · 25.4/23.3/21.5 |  31.1 · 28.3/25.9/23.9 |  37.1 · 33.7/30.9/28.5 |  48.7 · 44.3/40.6/37.5
+    10.0     |  6.7 %  |  34.2 · 31.1/28.5/26.3 |  38.0 · 34.6/31.7/29.2 |  46.6 · 42.4/38.8/35.8 |  65.2 · 59.3/54.3/50.1
+
+Lo mismo si el margen previo fuera de solo el 10 %
+cuota previa | p justa | min 70: justa · casa +10/20/30 % | min 75: justa · casa +10/20/30 % | min 80: justa · casa +10/20/30 % | min 85: justa · casa +10/20/30 %
+     2.0     | 45.5 %  |   4.5 · 4.1/3.8/3.5 |   5.0 · 4.6/4.2/3.9 |   6.2 · 5.7/5.2/4.8 |   8.5 · 7.7/7.1/6.5
+     2.5     | 36.4 %  |   5.9 · 5.3/4.9/4.5 |   6.6 · 6.0/5.5/5.1 |   8.2 · 7.4/6.8/6.3 |  11.2 · 10.2/9.3/8.6
+     3.0     | 30.3 %  |   7.5 · 6.9/6.3/5.8 |   8.6 · 7.8/7.2/6.6 |  10.6 · 9.6/8.8/8.1 |  14.4 · 13.1/12.0/11.1
+     3.5     | 26.0 %  |   9.3 · 8.4/7.7/7.1 |  10.8 · 9.8/9.0/8.3 |  13.1 · 11.9/10.9/10.1 |  17.6 · 16.0/14.6/13.5
+     4.0     | 22.7 %  |  10.7 · 9.7/8.9/8.2 |  12.4 · 11.3/10.3/9.5 |  15.3 · 13.9/12.7/11.7 |  20.2 · 18.4/16.8/15.5
+     5.0     | 18.2 %  |  13.9 · 12.6/11.6/10.7 |  16.0 · 14.6/13.4/12.3 |  19.4 · 17.6/16.1/14.9 |  26.0 · 23.6/21.6/20.0
+     6.0     | 15.2 %  |  16.2 · 14.7/13.5/12.4 |  18.4 · 16.7/15.3/14.1 |  21.9 · 19.9/18.3/16.9 |  28.4 · 25.8/23.6/21.8
+     8.0     | 11.4 %  |  20.6 · 18.7/17.2/15.9 |  23.0 · 20.9/19.2/17.7 |  26.7 · 24.3/22.2/20.5 |  32.7 · 29.7/27.2/25.1
+    10.0     |  9.1 %  |  25.4 · 23.1/21.2/19.6 |  28.2 · 25.7/23.5/21.7 |  33.2 · 30.2/27.7/25.5 |  42.1 · 38.2/35.0/32.4
+
+LA JUGADA (datos ya vistos, solo titulares con dato): 503 · todo el partido: real 23.3 % normal 20.2 %
+desde el 45: n 461, tarjeta 76 = 16.5 % · normal 13.1 % · ×1.26 (z +2.2) · cuota mínima 6.1 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 6.9/6.4/5.9/5.1/4.4 → ROI +12%/+3%/-5%/-18%/-30% · por temporada 51 casos
+desde el 60: n 427, tarjeta 65 = 15.2 % · normal 10.3 % · ×1.48 (z +3.3) · cuota mínima 6.6 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 8.8/8.1/7.5/6.5/5.5 → ROI +29%/+18%/+9%/-6%/-19% · por temporada 47 casos
+desde el 70: n 388, tarjeta 52 = 13.4 % · normal 8.2 % · ×1.63 (z +3.7) · cuota mínima 7.5 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 11.1/10.1/9.4/8.1/7.0 → ROI +42%/+30%/+20%/+4%/-11% · por temporada 43 casos
+desde el 75: n 364, tarjeta 44 = 12.1 % · normal 7.1 % · ×1.69 (z +3.7) · cuota mínima 8.3 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 12.7/11.7/10.8/9.3/8.0 → ROI +48%/+36%/+25%/+8%/-7% · por temporada 40 casos
+desde el 80: n 329, tarjeta 36 = 10.9 % · normal 5.9 % · ×1.85 (z +3.9) · cuota mínima 9.1 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 15.4/14.1/13.0/11.3/9.7 → ROI +59%/+45%/+34%/+16%/-0% · por temporada 37 casos
+desde el 85: n 296, tarjeta 26 = 8.8 % · normal 4.5 % · ×1.97 (z +3.6) · cuota mínima 11.4 · la casa, si solo descuenta el tiempo, pagaría con margen 10/20/30/50/75 %: 20.4/18.7/17.2/14.9/12.8 → ROI +64%/+51%/+39%/+21%/+3% · por temporada 33 casos
+por mitades (2017-21 / 2022-25) desde el 80: [(20, 12.2, 204), (16, 7.2, 125)]
+
+ANTES DEL PARTIDO, ROI de la jugada según empuje y lo que pague la casa frente a DraftKings
+cuota 2,5-3,5                    ×1.31: sin S+ -3 %, con S+ +11 %, con S+ y 13 % menos de cuota -4 % | ×1.51: sin S+ +12 %, con S+ +26 %, con S+ y 13 % menos de cuota +9 %
+cuota 3,5-4,5                    ×1.31: sin S+ -1 %, con S+ +13 %, con S+ y 13 % menos de cuota -2 % | ×1.51: sin S+ +14 %, con S+ +28 %, con S+ y 13 % menos de cuota +11 %
+equipo grande, cualquier cuota   ×1.31: sin S+ -13 %, con S+ -1 %, con S+ y 13 % menos de cuota -14 % | ×1.51: sin S+ +0 %, con S+ +12 %, con S+ y 13 % menos de cuota -2 %
+jugador con 4 amarillas          ×1.31: sin S+ -15 %, con S+ -3 %, con S+ y 13 % menos de cuota -16 % | ×1.51: sin S+ -2 %, con S+ +10 %, con S+ y 13 % menos de cuota -4 %

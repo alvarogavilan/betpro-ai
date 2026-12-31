@@ -1,0 +1,27 @@
+diferencia máxima al rehacer el viento 1.8104467400803514e-06
+
+== V4 viento ≤ −10 | 0. n  192 ac 69.3% ROI +30.5% z +4.67
+1. cuota real de apertura n  171 ac 69.0% ROI +30.1% z +4.28 media 1.887 | casas {'ESPN BET': 95, 'DraftKings': 39, 'BetfairSportsbook': 25, 'DraftKings (old)': 17, 'Caesars Sportsbook (Colorado)': 10}
+2. por día y región n  192 ac 69.3% ROI +30.5% z +4.83
+3. girado {90: 'n  116 ac 50.4% ROI  -5.4% z -0.63', -90: 'n  198 ac 56.6% ROI  +6.0% z +1.05', 180: 'n  178 ac 39.8% ROI -25.3% z -3.48'}
+   barajando orientaciones: media 2.8 % · iguala o supera al real 0.0 %
+4. sin 5 mejores días n  176 ac 66.5% ROI +25.1% z +3.81 | sin 3 mejores campos n  137 ac 64.2% ROI +21.7% z +2.62 | campos 42 en verde 25 | días 100 verdes 69 rojos 31
+5. azar mismo mes: media 2.5 % · supera 0.0 %
+6. media carrera peor n  192 ac 67.6% ROI +25.6% z +3.90 | una n  192 ac 63.3% ROI +18.6% z +2.75 | línea final n  192 ac 69.3% ROI +30.8% z +4.67 | se mueve -0.36 n con cierre 114
+7. sin frío raro n  171 ac 67.3% ROI +26.8% z +3.76 | solapan 21 | frío raro en estos campos n   97 ac 63.9% ROI +21.1% z +2.14
+8. vecinos {6: 'n  412 ac 63.6% ROI +19.5% z +3.76', 7: 'n  335 ac 64.8% ROI +21.7% z +3.89', 8: 'n  273 ac 65.9% ROI +24.1% z +3.70', 9: 'n  231 ac 68.4% ROI +28.7% z +4.47', 11: 'n  154 ac 66.2% ROI +25.4% z +3.58', 12: 'n  123 ac 65.9% ROI +25.0% z +3.17', 14: 'n   74 ac 71.6% ROI +35.4% z +3.47'}
+escalera {0: np.float64(69.3), 1: np.float64(75.0), 2: np.float64(81.0), 3: np.float64(85.9), 4: np.float64(88.4)} | por mes {'02': 'n   13 ac 69.2% ROI +31.3% z +1.20', '03': 'n   52 ac 63.5% ROI +19.5% z +1.55', '04': 'n   94 ac 68.1% ROI +28.9% z +3.07', '05': 'n   33 ac 81.8% ROI +51.9% z +3.95'}
+viento absoluto en contra (dato) [-11.3 -14.5  -7.9] · por temporada {2025: 78, 2024: 75, 2026: 39}
+
+== V2 índice ≤ −29,7 | 0. n  199 ac 68.3% ROI +28.8% z +4.53
+1. cuota real de apertura n  178 ac 67.4% ROI +27.1% z +3.92 media 1.887 | casas {'ESPN BET': 103, 'DraftKings': 37, 'BetfairSportsbook': 26, 'DraftKings (old)': 17, 'Caesars Sportsbook (Colorado)': 9}
+2. por día y región n  199 ac 68.3% ROI +28.8% z +4.59
+3. girado {90: 'n  110 ac 54.1% ROI  +1.1% z +0.13', -90: 'n  216 ac 57.9% ROI  +8.2% z +1.51', 180: 'n  177 ac 41.1% ROI -23.0% z -3.27'}
+   barajando orientaciones: media 6.7 % · iguala o supera al real 0.0 %
+4. sin 5 mejores días n  181 ac 65.7% ROI +23.6% z +3.62 | sin 3 mejores campos n  141 ac 62.4% ROI +18.3% z +2.25 | campos 43 en verde 25 | días 99 verdes 64 rojos 35
+5. azar mismo mes: media 2.5 % · supera 0.0 %
+6. media carrera peor n  199 ac 66.7% ROI +24.1% z +3.76 | una n  199 ac 62.8% ROI +17.7% z +2.66 | línea final n  199 ac 68.3% ROI +29.1% z +4.43 | se mueve -0.32 n con cierre 118
+7. sin frío raro n  172 ac 66.3% ROI +25.2% z +3.58 | solapan 27 | frío raro en estos campos n   97 ac 63.9% ROI +21.1% z +2.14
+8. vecinos {6: 'n  421 ac 63.7% ROI +19.9% z +3.93', 7: 'n  343 ac 65.0% ROI +22.1% z +3.85', 8: 'n  287 ac 64.5% ROI +21.0% z +3.35', 9: 'n  235 ac 66.4% ROI +24.6% z +4.19', 11: 'n  168 ac 68.5% ROI +29.0% z +4.27', 12: 'n  134 ac 67.2% ROI +27.4% z +3.76', 14: 'n   83 ac 71.1% ROI +34.6% z +3.42'}
+escalera {0: np.float64(68.3), 1: np.float64(75.4), 2: np.float64(80.6), 3: np.float64(86.9), 4: np.float64(88.8)} | por mes {'02': 'n   13 ac 69.2% ROI +31.6% z +1.19', '03': 'n   55 ac 61.8% ROI +16.7% z +1.35', '04': 'n   94 ac 67.0% ROI +26.8% z +2.98', '05': 'n   37 ac 81.1% ROI +50.6% z +4.04'}
+viento absoluto en contra (dato) [-10.9 -14.5  -7.5] · por temporada {2025: 83, 2024: 79, 2026: 37}

@@ -1436,3 +1436,11 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 **Aviso de datos.** En `mapa/base.pkl` el ganador de la NHL (`mh`/`ma`) hasta 2022 es a 60 minutos sin el empate (las probabilidades suman 0,81). Liquidado con prórroga sale un beneficio falso. Ninguna de las siete reglas activas es de hockey, así que no les afecta. `mapa_lineas` lo usó y no aprobó nada de la NHL. No usar esos años para el ganador de la NHL.
 
 **Regla para estudios en directo.** El precio de compra tiene que ser de una vela cerrada DESPUÉS de la señal. Comprobar siempre la separación entre velas.
+
+## APROBADO: viento en contra raro para ese campo, béisbol universitario → Menos (31/12/2026) → `../viento_uni/`
+- Viento previsto la víspera 10 mph o más en contra respecto a lo normal en ese campo y fechas. 2.257 partidos de 71 campos orientados con OpenStreetMap: **+29,5 % (n 192, z por día 4,49)**, 2024 +34,6, 2025 +24,7, 2026 +29,5 %. **En campos no mirados antes, +31,4 % (n 148, z 4,35).** Pasa los ocho intentos de tumbarla. ACTIVA con 50 € desde febrero.
+- Espejo (viento a favor y calor → Más) +14,6 % (n 187, z 2,25; pedía 2,5): papel.
+- **Faltas → amarilla** (`../faltas_tarjeta/`): tras la 5.ª falta solo el 8,4 % ve amarilla después (3,1 % desde el 80). Nada paga; el modelo JSON se queda en la rama agente-ola2-faltas_tarjeta.
+- **Tarjetas en América** (`../tarjeta_forzada/america/`): grandes de Brasil ×1,86 (n 193), ligas nuevas ×1,15-1,25 a ciegas: papel. Cruce propio con cuotas reales de DraftKings: 1 solo caso con cuota; titulares de Brasil en general −43 % (n 164).
+- **Mercados y cuotas de tarjeta** (`../tarjeta_forzada/mercado/`): antes del partido no compensa; en directo desde el 80 haría falta cuota ≥ 11-12.
+- Con los ocho métodos: +157 €/mes prudente (+1.878 €/año), +521 € si se repitiera el pasado.
