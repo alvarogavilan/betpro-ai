@@ -9,7 +9,7 @@
  "partido": "Felgueiras 1932 – Estrela",
  "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 82)",
  "cuota": 1.57,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "por.taca.portugal",
   "evento": "401931826",
@@ -17,5 +17,8 @@
   "minuto": 82,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "2-0",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2026-12-31T14:29:14.025Z"
 }
