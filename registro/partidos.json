@@ -4727,9 +4727,9 @@
 "neutral":true,
 "ciudad":"Tampa",
 "estado":"FL",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":22.0,
+"as_":18.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
