@@ -48,3 +48,14 @@ P71. NBA cumpleaños: necesita fecha de nacimiento; si no hay, fuera.
 Varias ideas salen negativas en las dos fases en la dirección escrita. Se prueba la contraria, con causa: víspera de fiesta y partidos de mañana = se defiende con menos ganas, no se ataca peor.
 R1. Vísperas (la de Acción de Gracias, 23 y 31 dic.) → Más: NBA, NHL, NCAAB, junto (4). R2. Día de colegio → Más: NCAAB, NCAAW, junto (3). R3. NHL inicio ≤ 14:00 → Más (1). R4. NFL cambio de hora → Más (1). R5. NHL inicio ≥ 21:30 para el visitante → Más (1). R6. Mismo rival seguido NHL → Más (1).
 Mismo listón: z > 1 en ENTRENO y ELEGIR para abrir el CIEGO, una vez. Son 11 variantes más, nacidas de mirar: valen menos y se dirá.
+
+## Añadido 2 (nacido de mirar P6-P7: en la última salida los abridores lanzan ~7 lanzamientos menos)
+R7. MLB, 5 últimos partidos de cada equipo en liga regular, todos los abridores → Menos ponches (1) y Menos outs (1). Causa: se les cuida para eliminatorias o el año siguiente. Se enseña por año 2024 / 2025 / 2026 y equipos con y sin plaza no se separan. Es posterior a mirar el Más (−17 %): como mucho, papel.
+R8. MLB, abridor que repite rival en ≤ 7 días → Más total (1): paso 1 da +0,38 carreras frente a +0,19.
+
+## Añadido 3 (tras ver que P13 sí se nota: el que está a UN gol de 20/30/40/50 tira más en los 3 últimos partidos)
+La causa funciona cuando la marca depende de una acción que el jugador ELIGE hacer (tirar, correr a robar). Hermanas, solo con esa lógica, dirección fijada antes de calcular:
+H1. NHL a 2 goles del número (18/28/38/48), 3 últimos → Más tiros. H2. NHL a 1 punto de 50/60/70/80/90/100 → Más tiros. H3. NHL recién llegado al número (20/30/40/50) → nada (placebo).
+H4. MLB a 1 robo de 20/30/40/50 bases robadas, 5 últimos partidos → Más robos. H5. MLB abridor con 9/14/19 victorias, última salida → Más outs.
+H6. NBA a 1-3 triples de 100/150/200/250/300, 2 últimos partidos → Más triples intentados.
+H7. NHL a un gol, SOLO último partido → Más tiros y marca (corte visto ya en los datos: posterior).
