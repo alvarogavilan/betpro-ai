@@ -1,0 +1,9 @@
+27518 2072 {'CIEGO': 6505, 'ELEGIR': 7442, 'ENTRENO': 13571}
+{'LM': 2519, 'CD-R': 2464, 'RM': 2446, 'CD-L': 2405, 'G': 2195, 'F': 1971, 'LB': 1925, 'RB': 1861, 'AM': 1359, 'CM-L': 1208, 'AM-R': 1099, 'CM-R': 1090, 'AM-L': 1081, 'CF-R': 975, 'CF-L': 918, 'CD': 850, 'CM': 388, 'RF': 305, 'LF': 257, 'DM': 116, 'SW': 44, 'RCF': 32, 'M': 10}
+{'mediapunta/extremo': 8504, 'central': 5763, 'delantero': 4426, 'lateral': 3786, 'medio': 2812, 'portero': 2195, 'otro': 32}
+con apertura 27518 · sin mover 0.938
+con tarjeta movimiento medio -0.0002 percentiles [-0.121, 0.0, 0.0, 0.0, 0.0, 0.0, 0.107]
+sin tarjeta movimiento medio 0.0 percentiles [-0.123, 0.0, 0.0, 0.0, 0.0, 0.0, 0.123]
+baja>7 %: sale 0.14 impl. última 0.214 impl. apertura 0.185 n 520
+última hora de cambio frente al saque (h): {'count': 27518.0, 'mean': 2.4, 'std': 24.87, 'min': -1444.0, '25%': 3.0, '50%': 3.0, '75%': 3.0, 'max': 3.08}
+logística y ~ apertura + última [[0.58 0.58]]
