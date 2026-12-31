@@ -1,19 +1,19 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 20:50 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 21:00 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 44 | 20 | 24 | 3550 € | −769,50 € | -21,7 % |
+| **Total** | 45 | 21 | 24 | 3600 € | −741,00 € | -20,6 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 16 | 8 | 8 | 800 € | −172,00 € | -21,5 % |
+| ncaab | 17 | 9 | 8 | 850 € | −143,50 € | -16,9 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 44 | 20 | 24 | 3550 € | −769,50 € | -21,7 % |
+| 2026-12 | 45 | 21 | 24 | 3600 € | −741,00 € | -20,6 % |
 
 ## Picks
 
@@ -21,7 +21,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 |---|---|---|---|---|---|---|---|
 | 2026-12-31 | descanso | Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers | Más de 134,5 puntos (descanso) | 1,49 | 50 € | ⏳  |  |
 | 2026-12-31 | ncaab | North Carolina A&T Aggies @ Elon Phoenix | Menos de 147,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
-| 2026-12-31 | ncaab | Austin Peay Governors @ Queens University Royals | Menos de 168,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-31 | ncaab | Austin Peay Governors @ Queens University Royals | Menos de 168,5 puntos (árbitros) | 1,57 | 50 € | ✅ 86-70 | +28,50 € |
 | 2026-12-31 | directo_lab | Al Ittihad – Al Taawoun | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-31 | directo_lab | Naft Maysan – Karbalaa | Menos de 3,5 goles del partido (iba 2-1, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2026-12-31 | directo_lab | Al Ittihad – Al Taawoun | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
