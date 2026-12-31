@@ -29,3 +29,8 @@ Antes de abrir el ciego fijo las comprobaciones (`campeon.py`), todas «en contr
 - Controles que deberían salir a cero: el líder con el título a tiro (≤ 3 jornadas) que aún NO lo tiene.
 - Vecinas descriptivas: ascenso asegurado el partido anterior (sin ser campeón); descenso confirmado el partido anterior.
 - Precio 3 % peor y sin los 3 mejores. Cuota temprana de Bet365 (viernes) además del cierre.
+
+## Resultado de los jugadores y una pista nueva (31/12/2026; escrito ANTES de mirar la muestra de confirmación)
+Ninguna idea de jugador pasa con cuota. Pero el grupo de REFERENCIA de J05, el **lanzador titular de penaltis** en el once, marcó ×1,22 lo que marcan otros a la misma cuota (n 544, z 3,8, ROI +2,4 % donde todo el mercado da −32 %). Es a posteriori: no vale sin confirmar.
+Confirmación única (`lanzador.py`) en otra muestra que no he mirado: DraftKings mar-jul 2026 (Inglaterra 1 y 2, España, Italia y otras, MLS y otras), con la MISMA definición (quien marcó ≥ 2 de los últimos 5 penaltis marcados por su equipo desde dic-2025 y sale de titular → Marca). Pide: cociente ≥ 1,10 con z ≥ 2 frente a la misma cuota y ROI > 0. Se da con la última cuota y con la de apertura. Si no, papel o cerrada.
+De paso, J02 con cuota: a ≤ 1 gol del máximo goleador en las 2 últimas jornadas de may-2026 (Premier, España, Italia). Saldrán muy pocos casos: descriptivo.

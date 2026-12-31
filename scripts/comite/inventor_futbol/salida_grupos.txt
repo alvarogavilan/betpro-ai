@@ -1,0 +1,12 @@
+                            n  empates  goles  mas25
+k                                                   
+los dos lo necesitan        4    0.000  1.500  0.250
+los dos ya clasificados    46    0.217  2.652  0.543
+resto                     606    0.208  2.667  0.498
+solo a uno le hace falta   32    0.438  2.219  0.406
+los dos lo necesitan         empate n 1 ROI -100.0 % cuota media 2.95 sale 0.00 | Menos n 1 ROI -100.0 % z +nan
+los dos ya clasificados      empate n 16 ROI -50.6 % cuota media 4.13 sale 0.11 | Menos n 17 ROI +12.0 % z +0.44
+resto                        empate n 196 ROI -25.5 % cuota media 4.65 sale 0.18 | Menos n 208 ROI -5.2 % z -0.69
+solo a uno le hace falta     empate n 9 ROI +56.1 % cuota media 4.16 sale 0.45 | Menos n 10 ROI +61.0 % z +2.13
+                        k          d            h       a  gh  ga    mx   to    qo        qu    e    m
+214  los dos lo necesitan 2026-06-24  Switzerland  Canada   2   1  2.95  2.5  2.25  1.666667 -1.0 -1.0
