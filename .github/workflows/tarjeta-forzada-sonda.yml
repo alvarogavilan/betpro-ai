@@ -9,7 +9,7 @@ permissions: { contents: write }
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "radar-betfair\nscripts/comite/tarjeta_forzada" }
@@ -19,6 +19,6 @@ jobs:
         run: |
           U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; R=tarjeta-forzada-datos
           git clone -q --depth 1 --branch $R "$U" sal 2>/dev/null || { mkdir sal; git -C sal init -q -b $R; git -C sal remote add origin "$U"; }
-          mkdir -p sal/sonda; bash scripts/comite/tarjeta_forzada/directo/encargo.txt sal 2>&1 | tee sal/sonda/log.txt || true
-          cd sal && git config user.name betpro-biblioteca && git config user.email actions@users.noreply.github.com
-          git add -A && git commit -qm "sonda $(date -u +%FT%H:%M)" && for i in 1 2 3; do git push -q origin HEAD:$R && break; git pull -q --rebase -X theirs origin $R; done
+          git -C sal config user.name betpro-biblioteca; git -C sal config user.email actions@users.noreply.github.com
+          subir() { ( cd sal && git add -A && git commit -qm "sonda $(date -u +%FT%H:%M)"; for i in 1 2 3 4; do git push -q origin HEAD:$R && break; git pull -q --rebase -X theirs origin $R; done ); }
+          mkdir -p sal/sonda; . scripts/comite/tarjeta_forzada/directo/encargo.txt; subir
