@@ -15,7 +15,8 @@ def get(u, rps=8, n=4):
         with lk: t = max(time.time(), sig.get(h, 0)); sig[h] = t + 1 / rps
         time.sleep(max(0, t - time.time()))
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (investigacion-deportiva)', 'Accept': 'application/json'}), timeout=60) as r: N[h] += 1; return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (investigacion-deportiva)', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}), timeout=60) as r:
+                b = r.read(); N[h] += 1; return json.loads(gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b)
         except urllib.error.HTTPError as e:
             N[f'{h} {e.code}'] += 1
             if e.code == 429: time.sleep(20 * (i + 1)); continue
