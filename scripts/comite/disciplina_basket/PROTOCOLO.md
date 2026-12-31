@@ -38,3 +38,11 @@ Fases por fecha. **DK/ESPN BET**: ENTRENO ≤ 30/6/2025 · ELEGIR 1/10/2025-30/6
 - **V5** Modelo (ajustado con 2012-25, sin precios) del resto de puntos/rebotes/asistencias con faltas y reloj; apostar si la ventaja tras comisión ≥0,05 y ≥0,10, los dos lados (4 por estadística), solo jugadores con falta reciente.
 Aprueba: CIEGO ROI > 0, z ≥ 2 (agrupado por partido), n ≥ 100; o regla rara con z ≥ 2 de la familia entera. Al CIEGO solo pasa lo que gane con z > 1 en ENTRENO y ELEGIR; en V1/V2 pasan las dos vistas arriba. Se abre UNA vez.
 Todo lo que da > +20 % se trata primero como error. Último año (1/1-31/12/2026): beneficio con 50 € por apuesta de cada regla que llegue al ciego.
+
+## Enmienda 1 (31/12/2026, vistos solo ENTRENO y ELEGIR de Kalshi; CIEGO sin abrir)
+- **V3 y V4** (jugador en directo): antes de abril de 2026 Kalshi no tiene libro en directo de jugador (ENTRENO n ≤ 16), así que se aplica el reparto previsto: ENTRENO = todo lo anterior al 1/7/2026 (ya visto),
+  ELEGIR = 1/10/2026-14/11/2026, CIEGO = 15/11/2026-21/12/2026. Pasa a ciego lo que tenga z > 1 en las dos primeras.
+- **V1/V2 van a ciego** (temporada 2026-27, n~55 cada una) solo con la definición principal: estrella ≥20 pts y compra a +90 s: V1 4.ª falta antes de acabar el 3.º → Menos; V2 4.ª antes de acabar el 3.º → contra; V2 3.ª en la 1.ª parte → contra.
+- **Control V0**: en los mismos instantes, los demás jugadores de ≥24 min SIN problema de faltas, mismo mercado y mismo lado. Si el control gana igual, la falta no es la causa.
+- **P1, P2**: el efecto deportivo NO existe (el faltón en partido que pita juega lo mismo: +0,5 min; su suplente juega menos, no más). Se prueban con cuota solo por cerrar la idea; no se espera nada.
+- **P6**: el efecto sí existe y es grande (2.º partido tras ≥10 días: −1,8 min y −1,7 PRA con z −4 a −8 en 2023-26). Es la principal de las previas.
