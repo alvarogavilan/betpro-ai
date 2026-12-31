@@ -38,3 +38,13 @@ Ausencia en el partido siguiente tras la amarilla que completa la serie (con otr
 - Copa de la Liga argentina: 2022 falla (57 %) y se quita; el resto, 90 %.
 - Colombia: 79 % (84 % en la fase regular). No llega al 85 %: fuera de las pruebas conjuntas; se enseña aparte.
 Por encargo del coordinador el peso va a las ligas donde Bet365/Betfair suelen tener tarjeta de jugador (Brasil A, Argentina, México, MLS, Libertadores/Sudamericana). Brasil B y Colombia, solo de apoyo.
+
+# Resultado (31/12/2026)
+23.078 partidos, 508.432 actuaciones. 3 pruebas principales y 149 secundarias. Los desgloses «solo jugables», por año, por liga y sin clubes de `cierre.py` se añadieron después, como descripción.
+- **P1 (réplica de Europa) existe:** equipo grande, apercibido, siguiente fácil y después grande, desde el 70: ×1,83 (z 5,3; n 477), control 0,98, azar 0,0 %. Pero 2019-24 da ×2,03 y 2025-26 solo ×1,15 (z 0,5; n 110): **no se confirma en el tramo ciego**.
+- **P2 (Brasil A, todos los equipos)** ×1,17, z 1,7: no pasa Holm; azar 23 %. **P3 (Brasil A, Libertadores cerca)** ×1,03: no hay nada.
+- El ciclo de 3 no crea un efecto mayor: con todos los equipos, el apercibido brasileño ve las tarjetas de siempre (×1,00 en todo el partido, 2019-24). El efecto está solo en los equipos grandes.
+- **Lo que mejor aguanta:** Brasil A, equipo grande, apercibido con cualquier calendario, desde el 70: ×1,39 (z 5,3; n 2.291); ciego ×1,45 (z 3,1; n 612), calibración −2 %. Acierto 10,4 %. El control del ciego queda en 1,12 (límite 1,10) y sale de 149 variantes: no aprueba del todo.
+- **El acierto más alto:** Brasil A, equipo grande, S1, todo el partido: 32,6 % (n 193); ciego 32,7 % (n 49, menos de los 100 pedidos).
+- Desde el 80: ×1,68 pero acierto 10 %, y el ciego ×1,26 (z 0,7).
+**Nada aprueba para dinero.** En papel, a la espera de precios. Una limitación: varios apercibidos del mismo partido cuentan como casos sueltos, así que las z son algo optimistas. La Copa do Brasil no se analizó.
