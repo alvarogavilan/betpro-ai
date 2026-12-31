@@ -1,0 +1,31 @@
+base Menos                           n 1279 ac 55.4 ROI   +3.5 z +1.39 | n 1194 ac 57.0 ROI   +8.7 z +3.11
+base Mas                             n 1279 ac 44.6 ROI  -17.2 z -6.82 | n 1194 ac 43.0 ROI  -22.3 z -7.62
+base H                               n 1277 ac 60.7 ROI   -0.7 z -0.29 | n 1188 ac 58.2 ROI   -4.9 z -1.47
+base A                               n 1277 ac 39.3 ROI  -19.2 z -6.39 | n 1188 ac 41.8 ROI  -13.6 z -3.78
+base hH                              n 1245 ac 52.3 ROI   -1.5 z -0.53 | n 1192 ac 51.2 ROI   -7.0 z -2.63
+base hA                              n 1245 ac 47.7 ROI  -11.5 z -4.19 | n 1192 ac 48.8 ROI   -8.5 z -2.85
+      1 V4: no favorito gana               n   53 ac 24.5 ROI  -43.1 z -3.46 | n   55 ac 32.7 ROI  -28.2 z -1.91 | ciego n 77
+      2 V4: no favorito hándicap           n   54 ac 46.3 ROI  -19.9 z -1.98 | n   56 ac 60.7 ROI   -8.9 z -0.80 | ciego n 79
+      3 V4 o frío: no fav hándicap         n   78 ac 46.2 ROI  -21.3 z -2.17 | n  110 ac 60.9 ROI   -9.0 z -1.36 | ciego n 149
+      4 viento a favor: fav hándicap       n   49 ac 49.0 ROI   -2.6 z -0.17 | n   49 ac 36.7 ROI  -24.3 z -1.50 | ciego n 78
+      5 V4: contra el jonronero            n    5 | n   13 ac 69.2 ROI  +37.0 z +1.26 | ciego n 3
+      6 viento a favor: jonronero          n    6 | n    6 | ciego n 8
+      7 jonroneros y viento −5/−10 → Menos n    1 | n    2 | ciego n 7
+      8 humedad +25 → Menos                n  123 ac 55.4 ROI   +3.2 z +0.39 | n   85 ac 60.0 ROI  +14.5 z +1.47 | ciego n 143
+PASA  9 presión +8 → Menos                 n   60 ac 65.0 ROI  +19.3 z +1.73 | n   71 ac 60.6 ROI  +17.2 z +1.56 | ciego n 169
+     10 presión −8 → Más                   n  125 ac 44.4 ROI  -17.1 z -1.95 | n  119 ac 50.4 ROI   -7.1 z -0.80 | ciego n 166
+     11 cruzado +10 → Menos                n    3 | n    6 | ciego n 5
+     12 lluvia → Menos                     n  103 ac 50.0 ROI   -7.7 z -0.86 | n   71 ac 52.1 ROI   +2.6 z +0.22 | ciego n 147
+     13 racha +12 → Menos                  n   97 ac 49.5 ROI   -8.5 z -0.93 | n  100 ac 50.0 ROI   -2.7 z -0.25 | ciego n 127
+     14 viento gira en contra → Menos      n   31 ac 51.6 ROI   -3.6 z -0.19 | n   29 ac 65.5 ROI  +31.9 z +1.60 | ciego n 48
+     15 viento gira a favor → Más          n   16 ac 50.0 ROI   -4.3 z -0.19 | n   26 ac 23.1 ROI  -58.4 z -3.88 | ciego n 31
+     16 media −10 sin V4 → Menos           n    3 | n    3 | ciego n 4
+     17 visitante cálido: local gana       n   73 ac 58.9 ROI   +7.3 z +0.59 | n   76 ac 55.3 ROI   -7.8 z -0.92 | ciego n 126
+     18 visitante cálido: local hándicap   n   71 ac 40.8 ROI  -20.9 z -1.84 | n   75 ac 53.3 ROI   +2.8 z +0.25 | ciego n 126
+     19 visitante cálido → Menos           n   63 ac 52.4 ROI   -1.6 z -0.13 | n   54 ac 63.0 ROI  +16.8 z +1.41 | ciego n 93
+     20 4 en 4 días → Más                  n   16 ac 50.0 ROI   -2.9 z -0.11 | n   17 ac 52.9 ROI   -0.2 z -0.01 | ciego n 26
+     21 muchos lanzamientos → Más          n  120 ac 46.7 ROI  -10.7 z -1.19 | n   75 ac 40.0 ROI  -26.3 z -2.44 | ciego n 201
+     22 el más cansado pierde              n  400 ac 39.2 ROI  -14.0 z -2.44 | n  335 ac 37.0 ROI  -22.4 z -3.28 | ciego n 604
+     23 ayer 11+ entradas pierde           n    9 ac 66.7 ROI  +13.1 z +0.45 | n    4 | ciego n 14
+     24 2.º del día → Más                  n   16 ac 33.3 ROI  -34.8 z -1.87 | n   12 ac 25.0 ROI  -50.0 z -3.95 | ciego n 44
+     25 1.º de doble → Menos               n   15 ac 60.0 ROI  +13.1 z +0.77 | n   10 ac 40.0 ROI  -21.4 z -0.81 | ciego n 15

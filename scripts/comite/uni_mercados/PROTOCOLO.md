@@ -15,3 +15,10 @@
 - Doble jornada: 24. segundo partido del día → Más. 25. primero (o único a 7 entradas) → Menos.
 Son 25: por azar pasarían el primer filtro 25 × 0,16² ≈ 0,6.
 **Además, sin elegir nada:** cuánto cambia el margen y la varianza de carreras con dv (mecanismo), y cuántos partidos nuevos añade cada una a V4 y frío raro.
+
+## Primera pasada (entreno y elegir; la reserva sigue cerrada)
+Pasa 1 de 25: **9, presión ≥ +8 hPa sobre lo normal → Menos** (+19,3 % n 60; +17,2 % n 71). Efecto físico pequeño (0,8 % de densidad): sospechosa de ser frío o viento norte tras un frente, o suerte. Sin muestra (< 20): 5, 6, 7, 11, 16, 20, 23, 24, 25 en alguna fase. ESPN no trae todo el calendario de 2023-25, así que el cansancio se mide a medias.
+Corrección técnica antes de mirar: la lluvia vieja de Open-Meteo tenía el mismo nombre que la nueva; se quitó.
+## Segunda vuelta, escrita ANTES de calcularla y con la reserva cerrada
+La idea 1 salió al revés: con el viento en contra el no favorito pierde MUCHO (−43 y −28 %). Causa posible: sin jonrones de suerte manda el mejor lanzamiento. Como la idea nace de los datos, solo vale lo que diga la reserva. Dos reglas más (total 27): **26. dv ≤ −10 → favorito, ganador. 27. dv ≤ −10 → favorito dando carreras.** Mismo filtro (z > 1 en las dos) y mismos requisitos.
+En el ciego de la 9 se da además sin V4 ni frío raro: si lo que añade no gana, no sirve de nada.
