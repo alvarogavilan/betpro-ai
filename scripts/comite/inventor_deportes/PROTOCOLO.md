@@ -43,3 +43,8 @@ P62. Ayer ≥ 12 entradas (uno de los dos equipos) → Más (1).
 P70. NFL con partido el jueves siguiente → Menos total (1).
 P71. NBA cumpleaños: necesita fecha de nacimiento; si no hay, fuera.
 **Unas 55 variantes con cuota.** Por azar pasarían z ≥ 2 a una cara ≈ 1,3 y las dos primeras fases (z > 1 y z > 1) ≈ 1,4.
+
+## Añadido 1 (31/12/2026, tras ver ENTRENO y ELEGIR de la primera pasada; CIEGO sin abrir)
+Varias ideas salen negativas en las dos fases en la dirección escrita. Se prueba la contraria, con causa: víspera de fiesta y partidos de mañana = se defiende con menos ganas, no se ataca peor.
+R1. Vísperas (la de Acción de Gracias, 23 y 31 dic.) → Más: NBA, NHL, NCAAB, junto (4). R2. Día de colegio → Más: NCAAB, NCAAW, junto (3). R3. NHL inicio ≤ 14:00 → Más (1). R4. NFL cambio de hora → Más (1). R5. NHL inicio ≥ 21:30 para el visitante → Más (1). R6. Mismo rival seguido NHL → Más (1).
+Mismo listón: z > 1 en ENTRENO y ELEGIR para abrir el CIEGO, una vez. Son 11 variantes más, nacidas de mirar: valen menos y se dirá.
