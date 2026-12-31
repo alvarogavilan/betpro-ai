@@ -1,0 +1,70 @@
+== y
+n1 TODO n=   98 real=   15 esp=  17.6 coc=0.85 z=-0.69 acierto=15.3% esperado=18.0% frente a sin noticia x0.86 z=-0.63
+    ENTRENO n=   33 real=    3 esp=   6.0 coc=0.50 z=-1.35 acierto= 9.1% esperado=18.1% frente a sin noticia x0.51 z=-1.33
+    ELEGIR n=   43 real=    7 esp=   7.6 coc=0.92 z=-0.25 acierto=16.3% esperado=17.7% frente a sin noticia x0.94 z=-0.17
+    CIEGO n=   22 real=    5 esp=   4.0 coc=1.24 z= 0.54 acierto=22.7% esperado=18.3% frente a sin noticia x1.24 z= 0.53
+n2 TODO n=  242 real=   42 esp=  44.3 coc=0.95 z=-0.38 acierto=17.4% esperado=18.3% frente a sin noticia x0.96 z=-0.28
+    ENTRENO n=   56 real=   12 esp=  11.5 coc=1.04 z= 0.16 acierto=21.4% esperado=20.6% frente a sin noticia x1.05 z= 0.17
+    ELEGIR n=  103 real=   13 esp=  18.3 coc=0.71 z=-1.37 acierto=12.6% esperado=17.7% frente a sin noticia x0.73 z=-1.24
+    CIEGO n=   83 real=   17 esp=  14.5 coc=1.17 z= 0.73 acierto=20.5% esperado=17.4% frente a sin noticia x1.17 z= 0.69
+n3 TODO n=   22 real=    5 esp=   4.0 coc=1.24 z= 0.54 acierto=22.7% esperado=18.3% frente a sin noticia x1.26 z= 0.57
+    ENTRENO n=    3 real=    0 esp=   0.6 coc=0.00 z=-0.83 acierto= 0.0% esperado=18.4% frente a sin noticia x0.00 z=-0.83
+    ELEGIR n=   11 real=    2 esp=   2.1 coc=0.95 z=-0.08 acierto=18.2% esperado=19.1% frente a sin noticia x0.98 z=-0.04
+    CIEGO n=    8 real=    3 esp=   1.4 coc=2.18 z= 1.53 acierto=37.5% esperado=17.2% frente a sin noticia x2.18 z= 1.52
+n4 TODO n=   31 real=    3 esp=   5.3 coc=0.57 z=-1.09 acierto= 9.7% esperado=16.9% frente a sin noticia x0.58 z=-1.06
+    ENTRENO n=   11 real=    0 esp=   1.7 coc=0.00 z=-1.43 acierto= 0.0% esperado=15.6% frente a sin noticia x0.00 z=-1.43
+    ELEGIR n=   15 real=    2 esp=   2.7 coc=0.75 z=-0.46 acierto=13.3% esperado=17.9% frente a sin noticia x0.76 z=-0.42
+    CIEGO n=    5 real=    1 esp=   0.9 coc=1.17 z= 0.17 acierto=20.0% esperado=17.1% frente a sin noticia x1.16 z= 0.17
+sin TODO n= 5194 real=  989 esp=1001.3 coc=0.99 z=-0.44 acierto=19.0% esperado=19.3% 
+    ENTRENO n= 1934 real=  380 esp= 382.1 coc=0.99 z=-0.12 acierto=19.6% esperado=19.8% 
+    ELEGIR n= 2277 real=  432 esp= 442.6 coc=0.98 z=-0.57 acierto=19.0% esperado=19.4% 
+    CIEGO n=  983 real=  177 esp= 176.5 coc=1.00 z= 0.04 acierto=18.0% esperado=18.0% 
+== tarde
+n1 TODO n=   98 real=   11 esp=   6.3 coc=1.74 z= 1.93 acierto=11.2% esperado= 6.5% frente a sin noticia x1.66 z= 1.76
+    ENTRENO n=   33 real=    2 esp=   2.1 coc=0.95 z=-0.08 acierto= 6.1% esperado= 6.4% frente a sin noticia x0.96 z=-0.06
+    ELEGIR n=   43 real=    6 esp=   2.7 coc=2.21 z= 2.07 acierto=14.0% esperado= 6.3% frente a sin noticia x2.10 z= 1.92
+    CIEGO n=   22 real=    3 esp=   1.5 coc=1.99 z= 1.27 acierto=13.6% esperado= 6.8% frente a sin noticia x1.76 z= 1.03
+n2 TODO n=  242 real=   23 esp=  14.9 coc=1.54 z= 2.18 acierto= 9.5% esperado= 6.2% frente a sin noticia x1.48 z= 1.92
+    ENTRENO n=   56 real=    8 esp=   3.8 coc=2.11 z= 2.26 acierto=14.3% esperado= 6.8% frente a sin noticia x2.14 z= 2.26
+    ELEGIR n=  103 real=    6 esp=   6.4 coc=0.94 z=-0.15 acierto= 5.8% esperado= 6.2% frente a sin noticia x0.90 z=-0.28
+    CIEGO n=   83 real=    9 esp=   4.8 coc=1.89 z= 2.01 acierto=10.8% esperado= 5.7% frente a sin noticia x1.67 z= 1.56
+n3 TODO n=   22 real=    1 esp=   1.3 coc=0.75 z=-0.30 acierto= 4.5% esperado= 6.0% frente a sin noticia x0.72 z=-0.34
+    ENTRENO n=    3 real=    0 esp=   0.2 coc=0.00 z=-0.47 acierto= 0.0% esperado= 6.8% frente a sin noticia x0.00 z=-0.47
+    ELEGIR n=   11 real=    0 esp=   0.7 coc=0.00 z=-0.88 acierto= 0.0% esperado= 6.5% frente a sin noticia x0.00 z=-0.90
+    CIEGO n=    8 real=    1 esp=   0.4 coc=2.40 z= 0.94 acierto=12.5% esperado= 5.2% frente a sin noticia x2.12 z= 0.80
+n4 TODO n=   31 real=    2 esp=   1.7 coc=1.21 z= 0.28 acierto= 6.5% esperado= 5.3% frente a sin noticia x1.16 z= 0.22
+    ENTRENO n=   11 real=    0 esp=   0.6 coc=0.00 z=-0.80 acierto= 0.0% esperado= 5.4% frente a sin noticia x0.00 z=-0.79
+    ELEGIR n=   15 real=    2 esp=   0.8 coc=2.51 z= 1.40 acierto=13.3% esperado= 5.3% frente a sin noticia x2.38 z= 1.32
+    CIEGO n=    5 real=    0 esp=   0.3 coc=0.00 z=-0.52 acierto= 0.0% esperado= 5.1% frente a sin noticia x0.00 z=-0.56
+sin TODO n= 5194 real=  363 esp= 347.9 coc=1.04 z= 0.84 acierto= 7.0% esperado= 6.7% 
+    ENTRENO n= 1934 real=  124 esp= 125.5 coc=0.99 z=-0.14 acierto= 6.4% esperado= 6.5% 
+    ELEGIR n= 2277 real=  166 esp= 157.8 coc=1.05 z= 0.68 acierto= 7.3% esperado= 6.9% 
+    CIEGO n=  983 real=   73 esp=  64.6 coc=1.13 z= 1.09 acierto= 7.4% esperado= 6.6% 
+== por calendario
+J n1 n=   13 real=    3 esp=   2.2 coc=1.36 z= 0.59 acierto=23.1% esperado=16.9%
+J n4 n=    5 real=    1 esp=   0.8 coc=1.33 z= 0.31 acierto=20.0% esperado=15.1%
+J n2 n=   28 real=    8 esp=   5.4 coc=1.47 z= 1.23 acierto=28.6% esperado=19.4%
+J sin n=  607 real=  120 esp= 119.3 coc=1.01 z= 0.07 acierto=19.8% esperado=19.7%
+G n1 n=   24 real=    3 esp=   4.1 coc=0.73 z=-0.61 acierto=12.5% esperado=17.1%
+G n4 n=   11 real=    0 esp=   1.8 coc=0.00 z=-1.45 acierto= 0.0% esperado=16.0%
+G n2 n=   60 real=   10 esp=  10.3 coc=0.97 z=-0.10 acierto=16.7% esperado=17.1%
+G sin n= 1068 real=  189 esp= 204.4 coc=0.92 z=-1.20 acierto=17.7% esperado=19.1%
+R n1 n=   61 real=    9 esp=  11.3 coc=0.80 z=-0.76 acierto=14.8% esperado=18.5%
+R n4 n=   15 real=    2 esp=   2.7 coc=0.73 z=-0.50 acierto=13.3% esperado=18.3%
+R n2 n=  154 real=   24 esp=  28.6 coc=0.84 z=-0.95 acierto=15.6% esperado=18.5%
+R sin n= 3519 real=  680 esp= 677.6 coc=1.00 z= 0.10 acierto=19.3% esperado=19.3%
+== por liga
+ES1 n1 n=   65 real=   10 esp=  11.4 coc=0.88 z=-0.45 acierto=15.4% esperado=17.5%
+ES1 n4 n=   24 real=    2 esp=   3.8 coc=0.52 z=-1.02 acierto= 8.3% esperado=15.9%
+ES1 n2 n=  138 real=   22 esp=  25.0 coc=0.88 z=-0.67 acierto=15.9% esperado=18.1%
+ES1 sin n= 3750 real=  710 esp= 718.0 coc=0.99 z=-0.34 acierto=18.9% esperado=19.1%
+PO1 n1 n=   33 real=    5 esp=   6.2 coc=0.80 z=-0.55 acierto=15.2% esperado=18.9%
+PO1 n4 n=    7 real=    1 esp=   1.4 coc=0.70 z=-0.41 acierto=14.3% esperado=20.5%
+PO1 n2 n=  104 real=   20 esp=  19.3 coc=1.04 z= 0.18 acierto=19.2% esperado=18.6%
+PO1 sin n= 1444 real=  279 esp= 283.3 coc=0.98 z=-0.28 acierto=19.3% esperado=19.6%
+== Italia (exploratorio)
+n1 n=   74 real=    9 esp=  11.6 coc=0.77 z=-0.85 acierto=12.2% esperado=15.7% frente a sin noticia x0.76 z=-0.89
+n4 n=   57 real=    7 esp=   8.8 coc=0.80 z=-0.65 acierto=12.3% esperado=15.4% frente a sin noticia x0.78 z=-0.70
+n2 n=   91 real=   14 esp=  14.7 coc=0.95 z=-0.19 acierto=15.4% esperado=16.1% frente a sin noticia x0.94 z=-0.26
+n3 n=0 
+sin n= 2254 real=  403 esp= 395.6 coc=1.02 z= 0.41 acierto=17.9% esperado=17.5% 

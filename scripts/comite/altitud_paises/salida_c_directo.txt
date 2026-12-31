@@ -1,0 +1,31 @@
+ligas con minutos 8392 {'col.1': 2604, 'mex.1': 2019, 'per.1': 1849, 'ecu.1': 1580, 'bol.1': 340}
+{'poly': 1213, 'ok': 1105, 'hora distinta': 7, 'sin nombre': 67, 'sin fecha': 34} {'mex.1': 301, 'col.1': 254, 'conmebol.libertadores': 139, 'conmebol.sudamericana': 126, 'per.1': 122, 'bol.1': 88, 'ecu.1': 75}
+
+PRECIO REAL (Polymarket) al descanso
+  entre países · empate → local: ENTRENO n   5 ROI  +83.1 % z +1.32 | ELEGIR n  10 ROI  -11.1 % z -0.30 | 1+2 n  15 ROI  +20.3 % z +0.61 | control n  46 ROI   -4.6 % z -0.25
+  entre países · local pierde por 1 → no gana el visitante: ENTRENO n 3 | ELEGIR n 2 | 1+2 n   5 ROI   +1.4 % z +0.03 | control n  26 ROI   +2.5 % z +0.09
+  entre países · siempre → local: ENTRENO n  12 ROI   +5.8 % z +0.17 | ELEGIR n  17 ROI  -35.3 % z -1.48 | 1+2 n  29 ROI  -18.3 % z -0.92 | control n  97 ROI  -20.1 % z -1.64
+  dentro de liga · empate → local: ENTRENO n   6 ROI  -27.9 % z -0.61 | ELEGIR n  16 ROI  -18.6 % z -0.75 | 1+2 n  22 ROI  -21.1 % z -0.99 | control n  65 ROI  -47.4 % z -4.27
+  dentro de liga · local pierde por 1 → no gana el visitante: ENTRENO n 2 | ELEGIR n   5 ROI  +73.2 % z +1.46 | 1+2 n   7 ROI  +56.0 % z +1.28 | control n  20 ROI  -22.5 % z -0.76 → PASA
+      CIEGO n   6 ROI   +4.0 % z +0.08 | TODO n  13 ROI  +32.0 % z +1.00
+  dentro de liga · siempre → local: ENTRENO n  17 ROI  -20.7 % z -1.02 | ELEGIR n  31 ROI  +20.9 % z +0.66 | 1+2 n  48 ROI   +6.2 % z +0.28 | control n 126 ROI  -42.7 % z -5.44
+
+CUOTA ESTIMADA (Poisson de la cuota previa; 45 % de los goles antes del descanso; margen 6 %)
+  empate → gana el local · ALTURA: sale 48.3 % · modelo 41.7 % · n  89 ROI   +8.3 % z +0.64 · 2026: n 22 +224 €
+  empate → gana el local · control: sale 35.3 % · modelo 37.2 % · n 892 ROI  -12.8 % z -2.80 
+  pierde por 1 → no gana el visitante · ALTURA: sale 48.1 % · modelo 40.2 % · n  27 ROI  +20.3 % z +0.74 · 2026: n 6 -14 €
+  pierde por 1 → no gana el visitante · control: sale 33.4 % · modelo 29.8 % · n 386 ROI   +8.0 % z +0.82 
+  pierde → gana la 2.ª parte · ALTURA: sale 50.0 % · modelo 38.7 % · n  32 ROI  +25.4 % z +1.02 · 2026: n 7 +32 €
+  pierde → gana la 2.ª parte · control: sale 30.9 % · modelo 27.5 % · n 534 ROI   +5.0 % z +0.58 
+  siempre → el local gana la 2.ª parte · ALTURA: sale 53.1 % · modelo 43.5 % · n 226 ROI  +16.6 % z +2.09 · 2026: n 52 +405 €
+  siempre → el local gana la 2.ª parte · control: sale 37.3 % · modelo 38.2 % · n 2230 ROI   -7.4 % z -2.16 
+
+Resultado de cada parte, visitante de llano y D ≥ 2.000 (cuota ESTIMADA)
+  1.ª parte margen 6 %: ENTRENO n  71 ROI   +0.1 % z +0.00 | ELEGIR n  93 ROI  +18.6 % z +1.30 | CIEGO n  62 ROI  +20.9 % z +1.13 | TODO n 226 ROI  +13.4 % z +1.50 | 2026 n  52 ROI   +4.0 % z +0.22
+  1.ª parte margen 8 %: ENTRENO n  71 ROI   -1.8 % z -0.13 | ELEGIR n  93 ROI  +16.4 % z +1.17 | CIEGO n  62 ROI  +18.7 % z +1.03 | TODO n 226 ROI  +11.3 % z +1.29 | 2026 n  52 ROI   +2.1 % z +0.12
+  1.ª parte margen 10 %: ENTRENO n  71 ROI   -3.6 % z -0.26 | ELEGIR n  93 ROI  +14.3 % z +1.03 | CIEGO n  62 ROI  +16.5 % z +0.92 | TODO n 226 ROI   +9.3 % z +1.08 | 2026 n  52 ROI   +0.2 % z +0.01
+  2.ª parte margen 6 %: ENTRENO n  71 ROI  +13.7 % z +0.93 | ELEGIR n  93 ROI  +15.5 % z +1.28 | CIEGO n  62 ROI  +21.6 % z +1.41 | TODO n 226 ROI  +16.6 % z +2.09 | 2026 n  52 ROI  +15.6 % z +0.96
+  2.ª parte margen 8 %: ENTRENO n  71 ROI  +11.5 % z +0.80 | ELEGIR n  93 ROI  +13.3 % z +1.12 | CIEGO n  62 ROI  +19.4 % z +1.29 | TODO n 226 ROI  +14.4 % z +1.85 | 2026 n  52 ROI  +13.5 % z +0.85
+  2.ª parte margen 10 %: ENTRENO n  71 ROI   +9.5 % z +0.67 | ELEGIR n  93 ROI  +11.3 % z +0.97 | CIEGO n  62 ROI  +17.2 % z +1.16 | TODO n 226 ROI  +12.4 % z +1.61 | 2026 n  52 ROI  +11.4 % z +0.73
+  goles 2.ª parte: reales 1.44 · modelo 1.39 | local 1.03 / 0.9 | visitante 0.41 / 0.49
+  control: reales 1.36 · modelo 1.39 | local 0.79 / 0.81 | visitante 0.57 / 0.58

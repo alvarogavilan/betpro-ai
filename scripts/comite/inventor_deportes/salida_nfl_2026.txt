@@ -1,0 +1,19 @@
+Semana 17 (la regla es SOLO para la última, la 18)
+        jugador  eq     estadistica  meta  lleva  faltan  media  prob_propia                                      regla
+    Chris Olave  NO      receptions   101   89.0    12.0    5.9         0.03                           lejos o sack: no
+Jacoby Brissett BAL   passing_yards  3500 3287.0   213.0  234.8         0.70 solo mirar (no es la 18); cuota justa 1.43
+   Hunter Henry  NE      receptions    55   51.0     4.0    3.4         0.34 solo mirar (no es la 18); cuota justa 2.91
+Jonathan Taylor IND             scr  1500 1431.0    69.0   95.4         0.66 solo mirar (no es la 18); cuota justa 1.52
+ Kenneth Walker  KC             scr  1500 1418.0    82.0  118.2         0.65 solo mirar (no es la 18); cuota justa 1.53
+  Samaje Perine CIN   rushing_yards   500  456.0    44.0   30.4         0.22 solo mirar (no es la 18); cuota justa 4.57
+  Khalil Shakir BUF receiving_yards  1000  963.0    37.0   64.2         0.72 solo mirar (no es la 18); cuota justa 1.39
+ T.J. Hockenson MIN      receptions    70   67.0     3.0    4.8         0.83 solo mirar (no es la 18); cuota justa 1.20
+ T.J. Hockenson MIN receiving_yards   725  658.0    67.0   47.0         0.23 solo mirar (no es la 18); cuota justa 4.29
+   Stefon Diggs WAS      receptions    65   60.0     5.0    4.3         0.43 solo mirar (no es la 18); cuota justa 2.31
+   Stefon Diggs WAS receiving_yards   750  656.0    94.0   46.9         0.03                           lejos o sack: no
+    Jalen Coker CAR receiving_yards   850  758.0    92.0   54.1         0.23                           lejos o sack: no
+ Tyler Allgeier ARI   rushing_yards   750  749.0     1.0   49.9         0.91 solo mirar (no es la 18); cuota justa 1.10
+Carl Granderson  NO       def_sacks    12   11.5     0.5    0.8         0.57                           lejos o sack: no
+   Jacob Martin TEN       def_sacks    10    9.5     0.5    0.6         0.53                           lejos o sack: no
+    D.J. Wonnum DET       def_sacks    10    9.0     1.0    0.8         0.50                           lejos o sack: no
+  Arik Armstead JAX       def_sacks     7    1.5     5.5    0.1         0.04                           lejos o sack: no

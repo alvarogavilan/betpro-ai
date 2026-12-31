@@ -1,0 +1,56 @@
+ENTRENO 2012-18                                      n   79 ROI   +7.4 % z +0.78 | gana 51 % nula 11 % | margen frente al modelo -0.22 (z -1.35) | cuota real 0 %
+ELEGIR 2018-22                                       n   43 ROI  +40.9 % z +3.65 | gana 72 % nula 7 % | margen frente al modelo -0.81 (z -3.22) | cuota real 77 %
+C1 CIEGO 2022-26                                     n   49 ROI   +2.4 % z +0.19 | gana 49 % nula 4 % | margen frente al modelo -0.65 (z -2.47) | cuota real 100 %
+C2 2005-12 (media)                                   n   75 ROI  -14.7 % z -1.53 | gana 39 % nula 13 % | margen frente al modelo -0.06 (z -0.30) | cuota real 0 %
+C3 ligas extra 1X2: empate o rival, 1.er partido     n   25 ROI   -5.2 % z -0.28 | gana 56 % nula 0 % | margen frente al modelo -0.62 (z -1.60) | cuota real 0 %
+   todos los que le quedan                           n   60 ROI   +0.4 % z +0.03 | gana 53 % nula 0 % | margen frente al modelo -0.34 (z -1.38) | cuota real 0 %
+Europa 1X2: empate o rival, 1.er partido, 2012-26    n  164 ROI  +15.9 % z +1.63 | gana 55 % nula 0 % | margen frente al modelo -0.52 (z -4.00) | cuota real 50 %
+TODO 2012-26                                         n  171 ROI  +14.4 % z +2.21 | gana 56 % nula 8 % | margen frente al modelo -0.50 (z -3.93) | cuota real 48 %
+  solo cuota real (2019-26)                          n   82 ROI  +18.6 % z +1.93 | gana 59 % nula 5 % | margen frente al modelo -0.70 (z -3.47) | cuota real 100 %
+  todo 2005-26                                       n  246 ROI   +5.6 % z +1.02 | gana 50 % nula 10 % | margen frente al modelo -0.36 (z -3.34) | cuota real 33 %
+  cuota 3 % peor, 2012-26                            n  171 ROI  +11.4 % z +1.81 | gana 56 % nula 8 % | margen frente al modelo -0.50 (z -3.93) | cuota real 48 %
+  cuota temprana Bet365 2019-26                      n   81 ROI  +21.2 % z +2.20 | gana 58 % nula 7 % | margen frente al modelo -0.71 (z -3.49) | cuota real 99 %
+  sin los 3 mejores                                  n  168 ROI  +12.7 % z +1.93 | gana 55 % nula 8 % | margen frente al modelo -0.45 (z -3.61) | cuota real 48 %
+  1.ª división                                       n   82 ROI  +23.0 % z +2.46 | gana 60 % nula 7 % | margen frente al modelo -0.60 (z -3.32) | cuota real 50 %
+  inferiores                                         n   89 ROI   +6.5 % z +0.72 | gana 52 % nula 9 % | margen frente al modelo -0.40 (z -2.27) | cuota real 46 %
+  campeón favorito por ≥ 1                           n   75 ROI  +20.3 % z +2.03 | gana 59 % nula 9 % | margen frente al modelo -0.31 (z -1.49) | cuota real 51 %
+  campeón en casa                                    n   73 ROI  +11.0 % z +1.06 | gana 53 % nula 8 % | margen frente al modelo -0.24 (z -1.24) | cuota real 37 %
+  campeón fuera                                      n   98 ROI  +17.0 % z +2.02 | gana 57 % nula 8 % | margen frente al modelo -0.69 (z -4.17) | cuota real 56 %
+todos los que le quedan                              n  457 ROI   +9.0 % z +2.16 | gana 54 % nula 6 % | margen frente al modelo -0.29 (z -3.47) | cuota real 46 %
+  2.º partido                                        n  124 ROI   +0.0 % z +0.00 | gana 49 % nula 4 % | margen frente al modelo -0.14 (z -0.79) | cuota real 48 %
+  3.º o más                                          n  162 ROI  +10.0 % z +1.42 | gana 56 % nula 6 % | margen frente al modelo -0.19 (z -1.37) | cuota real 43 %
+lider sin titulo                                     n  269 ROI   +4.9 % z +0.87 | gana 50 % nula 8 % | margen frente al modelo +0.14 (z +1.46) | cuota real 52 %
+ascenso                                              n  113 ROI  -15.4 % z -1.90 | gana 41 % nula 6 % | margen frente al modelo -0.02 (z -0.11) | cuota real 48 %
+descenso                                             n  462 ROI   -3.4 % z -0.82 | gana 47 % nula 9 % | margen frente al modelo -0.11 (z -1.36) | cuota real 49 %
+           size   sum  mean
+temp                       
+2012-2013    15 -1.47 -0.10
+2013-2014    15  1.98  0.13
+2014-2015    13  2.74  0.21
+2015-2016    12  1.02  0.09
+2016-2017    11 -1.31 -0.12
+2017-2018    13  2.92  0.22
+2018-2019    10  3.58  0.36
+2019-2020    11  1.49  0.14
+2020-2021    11  6.15  0.56
+2021-2022    11  6.38  0.58
+2022-2023    11 -3.15 -0.29
+2023-2024    14  0.59  0.04
+2024-2025    10  4.32  0.43
+2025-2026    14 -0.56 -0.04
+2026: n 14 aciertos 7 € -28
+      div      fecha                 h              a  gh  ga  l    ls     o     p
+129    D1 2026-04-25             Mainz  Bayern Munich   3   4 -1  0.50  2.03 -1.00
+291    D2 2026-05-09          Nurnberg     Schalke 04   3   0 -1  0.00  1.80  0.80
+481    E0 2026-05-24    Crystal Palace        Arsenal   1   2 -1  0.50  2.00 -1.00
+673    E1 2026-04-26          Coventry        Wrexham   3   1  1  0.50  1.98 -1.00
+858    E2 2026-04-25           Lincoln        Wycombe   4   3  1  0.75  1.83 -0.50
+1433   F1 2026-05-17          Paris FC       Paris SG   2   1 -1  1.25  1.88  0.88
+1576   F2 2026-05-09          Grenoble         Troyes   1   0 -1  0.50  1.83  0.83
+1756   I1 2026-05-09             Lazio          Inter   0   3 -1  0.50  2.03 -1.00
+2106   N1 2026-04-11  Sparta Rotterdam  PSV Eindhoven   0   2 -1  0.50  1.93 -1.00
+2227   P1 2026-05-10               AVS          Porto   3   1 -1  1.50  1.90  0.90
+2335  SC1 2026-04-24      St Johnstone      Raith Rvs   2   0  1  0.75  2.03 -1.00
+2451  SC2 2026-04-25         East Fife    Inverness C   1   1 -1  1.25  1.78  0.78
+2692  SP1 2026-05-13            Alaves      Barcelona   1   0 -1  0.25  1.90  0.90
+3069   T1 2026-05-17         Kasimpasa    Galatasaray   1   0 -1  0.25  1.85  0.85

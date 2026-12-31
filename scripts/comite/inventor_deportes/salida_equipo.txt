@@ -1,0 +1,32 @@
+P26 NHL contra los 4 peores, 3 últimas semanas             E n124 +6.7% z+0.9 | L n41 -2.6% z-0.2
+P28 MLB contra los 3 peores, último mes                    E n294 -6.4% z-1.5 | L n166 -12.6% z-2.4
+P27 MLB contra vendedores 1-14 agosto                      E n427 +4.0% z+1.0 | L n195 -10.4% z-2.2
+P27b MLB vendedores agosto → Más                           E n427 -2.4% z-0.5 | L n195 -7.9% z-1.7
+divisiones ganadas 43
+P30 MLB contra el que ayer ganó la división                E n20 +53.7% z+1.8 | L n10 -76.0% z-3.3 | POCOS, todo n43 +8.1% z+0.4
+P30b MLB día de resaca → Menos                             E n20 +9.4% z+0.4 | L n10 -5.1% z-0.2 | POCOS, todo n43 -17.7% z-1.2
+P37 anillos: contra el campeón (hándicap NBA/NFL, ganador NHL/MLB) E n22 +14.5% z+0.5 | L n12 -34.4% z-1.3 | POCOS, todo n44 -7.6% z-0.4
+P39 día de colegio ncaab → Menos                           E n29 -1.6% z-0.1 | L n60 -39.8% z-4.2
+P39 día de colegio ncaaw → Menos                           E n168 -8.3% z-1.2 | L n125 -5.2% z-0.7
+P39 día de colegio wnba → Menos                            E n42 -0.5% z-0.0 | L n19 -1.3% z-0.1 | POCOS, todo n75 -1.6% z-0.1
+P39 junto → Menos                                          E n239 -6.1% z-1.1 | L n204 -15.0% z-2.7
+P40 NHL inicio <=14:00 → Menos                             E n341 -10.1% z-1.9 | L n191 -8.5% z-1.4
+P41 NCAAB visitante del oeste a <=10:30 de su cuerpo: en contra E n28 -5.7% z-0.3 | L n36 -6.9% z-0.5 | POCOS, todo n98 -5.7% z-0.6
+P41b → Menos                                               E n28 -4.6% z-0.3 | L n37 -28.2% z-1.8 | POCOS, todo n99 -9.5% z-1.1
+P42 NHL inicio >=21:30 cuerpo del visitante → Menos        E n317 -5.2% z-1.0 | L n166 -6.3% z-0.9
+P42 NCAAB inicio >=21:30 cuerpo del visitante → Menos      E n232 +2.0% z+0.4 | L n220 -11.1% z-1.8
+P43 NFL domingo-lunes de cambio de hora → Menos            E n144 -8.7% z-1.0 | L n63 -13.1% z-1.2
+P43 NHL cambio de hora → Menos                             E n67 -18.2% z-1.8 | L n24 +11.1% z+0.5
+P44 NHL mismo rival dos seguidos → 2.º Menos               E n466 -5.1% z-1.0 | L n45 -10.9% z-0.8
+P44 NBA mismo rival dos seguidos → 2.º Menos               E n37 +7.6% z+0.5 | L n200 -3.7% z-0.5
+P45 MLB vuelve a casa tras >=9 fuera: contra el local      E n335 +2.1% z+0.3 | L n136 -2.6% z-0.3
+P50 vísperas de fiesta nba → Menos                         E n66 -33.9% z-3.1 | L n120 -13.4% z-1.9
+P50 vísperas de fiesta nhl → Menos                         E n88 -17.3% z-3.4 | L n78 -2.7% z-0.5
+P50 vísperas de fiesta ncaab → Menos                       E n324 -7.6% z-0.8 | L n413 -12.3% z-3.6
+P51 Dallas 15:00-16:30, nov-ene → Menos                    E n0 +nan% z+nan | L n0 +nan% z+nan | POCOS, todo n0 +nan% z+nan
+P52 MLB sombras 15:00-17:30 → Menos                        E n811 +0.6% z+0.2 | L n498 -7.8% z-2.0
+aire libre 18
+P54 NHL al aire libre → Menos                              E n10 +18.2% z+0.6 | L n6 -65.8% z-2.1 | POCOS, todo n18 -22.9% z-1.0
+P62 MLB ayer >=12 entradas → Más                           E n192 -9.1% z-1.3 | L n48 -17.6% z-1.3
+P70 NFL con partido el jueves siguiente → Menos            E n248 -3.9% z-0.6 | L n153 +6.8% z+1.0
+variantes 29 pasan []

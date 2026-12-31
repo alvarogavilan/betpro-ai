@@ -1424,3 +1424,15 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - Frío raro en la MLB −2,5 %; NFL y NCAAF, temperatura rara: nada; universitario de béisbol entre 5 y 7,8 °C, +9,3 %: papel.
 - Tarjeta forzada (idea del usuario): real en equipos grandes (×1,31), no paga el margen. `../tarjeta_forzada/PROTOCOLO.md`
 - Altitud con cuota de casa (idea del usuario): +0,9 %, no aprueba. `../altitud/PROTOCOLO.md`
+
+## Segunda ola de ideas: altitud entre países, inventores, disciplina y noticias (31/12/2026). NADA APRUEBA
+- **Altitud entre países** (idea del usuario) → `../altitud_paises/`. El efecto deportivo es grande: con 3.000 m o más de subida el local gana el 54,9 % (esperado 27,3 %, n 71, z 4,8). Con cuota real, ≥ 2.000 m +6,2 % (n 227, z 0,92); ≥ 3.000 m +24,9 % (n 62, z 1,92) pero ENTRENO −11,9 %: papel, revisión 22/03/2027. Local gana la 2.ª parte +16,6 % con cuota estimada. Rugby en el Highveld contra extranjeros: +11,7 puntos (n 326), falta la línea.
+- **Inventor de fútbol** (76 ideas, 59 filas) → `../inventor_futbol/`. Lanzador titular de penaltis → Marca: +4,0 % (n 616, z 0,66; confirmación z 1,94 y pedía 2): papel. Contra el campeón recién coronado: ciego +2,4 % (n 49): papel. El resto, no.
+- **Inventor de otros deportes** (72 ideas, ~75 variantes) → `../inventor_deportes/`. NHL a un gol de 20/30/40/50 → Más tiros, últimos 3 partidos: +15,5 % con cuota estimada en 2021-26 (n 257), real 6 de 7: papel, registro desde 29/03/2027. NFL con prima a su alcance: llega el 83 % frente al 59 % (n 23): papel, 10/01/2027.
+- **Faltas en la NBA en directo** → `../disciplina_basket/`. El informe daba +13,2 % a ciegas; **ANULADA en la revisión**: las velas eran de 5 minutos y el precio era anterior a la falta el 74 % de las veces. Con precio posterior (≥ 90 s) +0,8 % (n 599), ciego −0,1 %.
+- **Castigos en otros deportes** (36 variantes) → `../disciplina_otros/`. NCAAF targeting, NHL cuentas pendientes y 5 contra 3, NFL interferencias, MLB tangana, F1 sancionado en parrilla: ninguna pasa.
+- **Noticias previas de tarjeta** → `../tarjeta_forzada/noticias/`. 98 casos con titular del jugador: 15,3 % ve amarilla frente al 19,0 % sin noticia. No sirve como señal.
+
+**Aviso de datos.** En `mapa/base.pkl` el ganador de la NHL (`mh`/`ma`) hasta 2022 es a 60 minutos sin el empate (las probabilidades suman 0,81). Liquidado con prórroga sale un beneficio falso. Ninguna de las siete reglas activas es de hockey, así que no les afecta. `mapa_lineas` lo usó y no aprobó nada de la NHL. No usar esos años para el ganador de la NHL.
+
+**Regla para estudios en directo.** El precio de compra tiene que ser de una vela cerrada DESPUÉS de la señal. Comprobar siempre la separación entre velas.

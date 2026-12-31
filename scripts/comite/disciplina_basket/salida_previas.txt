@@ -1,0 +1,250 @@
+=== dk_ap
+     P1 faltón y partido que pita: pra                          Menos             -10.5% n   61 z-0.84 |   +7.6% n   89 z+0.83 | ciego oculto n 205
+     P1 faltón y partido que pita: pra                          Más                -6.0% n   61 z-0.47 |  -20.1% n   89 z-2.22 | ciego oculto n 205
+     P1 faltón y partido que pita: pts                          Menos              -5.5% n  839 z-1.73 |  +15.3% n  134 z+1.90 | ciego oculto n 252
+     P1 faltón y partido que pita: pts                          Más                -9.5% n  839 z-2.90 |  -29.1% n  134 z-3.68 | ciego oculto n 252
+     P1 faltón y partido que pita: reb                          Menos              -3.5% n  830 z-1.09 |   -3.7% n  127 z-0.48 | ciego oculto n 235
+     P1 faltón y partido que pita: reb                          Más               -12.0% n  830 z-3.48 |  -11.6% n  127 z-1.46 | ciego oculto n 235
+     P1 riesgo de faltas ≥0,90: pra                             Menos              -9.6% n  149 z-1.21 |   -5.9% n  149 z-0.77 | ciego oculto n 485
+     P1 riesgo de faltas ≥0,90: pra                             Más                -5.5% n  149 z-0.63 |   -7.3% n  149 z-0.97 | ciego oculto n 485
+     P1 riesgo de faltas ≥0,90: pts                             Menos              -7.1% n 2062 z-3.50 |   +1.4% n  245 z+0.24 | ciego oculto n 599
+     P1 riesgo de faltas ≥0,90: pts                             Más                -7.2% n 2062 z-3.51 |  -14.0% n  245 z-2.33 | ciego oculto n 599
+     P1 riesgo de faltas ≥0,90: reb                             Menos              -1.8% n 2063 z-0.87 |   -5.9% n  221 z-0.95 | ciego oculto n 577
+     P1 riesgo de faltas ≥0,90: reb                             Más               -15.0% n 2063 z-6.90 |   -8.4% n  221 z-1.34 | ciego oculto n 577
+     P1 riesgo de faltas ≥0,95: pra                             Menos              -7.4% n   77 z-0.71 |   +0.9% n   69 z+0.09 | ciego oculto n 253
+     P1 riesgo de faltas ≥0,95: pra                             Más               -10.1% n   77 z-0.90 |  -14.0% n   69 z-1.44 | ciego oculto n 253
+     P1 riesgo de faltas ≥0,95: pts                             Menos              -1.9% n  963 z-0.66 |   +2.5% n  128 z+0.30 | ciego oculto n 329
+     P1 riesgo de faltas ≥0,95: pts                             Más               -13.6% n  963 z-4.47 |  -15.0% n  128 z-1.76 | ciego oculto n 329
+     P1 riesgo de faltas ≥0,95: reb                             Menos              -0.0% n  959 z-0.01 |   +2.6% n  115 z+0.33 | ciego oculto n 318
+     P1 riesgo de faltas ≥0,95: reb                             Más               -17.3% n  959 z-5.68 |  -15.8% n  115 z-1.97 | ciego oculto n 318
+     P2 suplente del faltón: pts                                Menos              -7.9% n  306 z-1.51 |  +32.4% n   42 z+2.48 | ciego oculto n  80
+     P2 suplente del faltón: pts                                Más                -6.4% n  306 z-1.17 |  -46.5% n   42 z-3.57 | ciego oculto n  80
+     P2 suplente del faltón: reb                                Menos              +6.6% n  310 z+1.20 |   +1.0% n   28 z+0.06 | ciego oculto n  78
+     P2 suplente del faltón: reb                                Más               -18.2% n  310 z-3.33 |  -21.9% n   28 z-1.25 | ciego oculto n  78
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Menos              +0.9% n  442 z+0.19 |  +11.7% n   59 z+1.02 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Más               -14.1% n  442 z-3.19 |  -25.9% n   59 z-2.19 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Menos              -1.7% n  838 z-0.50 |   +8.6% n   90 z+0.89 | ciego oculto n  97
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Más               -12.4% n  838 z-3.89 |  -22.2% n   90 z-2.26 | ciego oculto n  97
+     P3 vive del TL, trío que pita ≥0.8: pts                    Menos              -5.1% n  776 z-1.52 |   -6.6% n  151 z-0.92 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.8: pts                    Más                -9.7% n  776 z-2.88 |   -6.6% n  151 z-0.92 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.9: pts                    Menos              -6.0% n  378 z-1.22 |   -3.6% n   79 z-0.38 | ciego oculto n 132
+     P3 vive del TL, trío que pita ≥0.9: pts                    Más                -9.3% n  378 z-1.90 |   -9.7% n   79 z-1.01 | ciego oculto n 132
+     P4 a una técnica de la sanción: pts                        Menos              +nan% n   18 z+0.00 |   +nan% n    1 z+0.00 | ciego oculto n   0
+     P4 a una técnica de la sanción: pts                        Más                +nan% n   18 z+0.00 |   +nan% n    1 z+0.00 | ciego oculto n   0
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Menos              +0.9% n  236 z+0.15 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Más               -15.0% n  236 z-2.63 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pra                 Menos              +nan% n    8 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pra                 Más                +nan% n    8 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Menos              +0.7% n  232 z+0.10 |   +nan% n   17 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Más               -11.7% n  232 z-1.85 |   +nan% n   17 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Menos              -9.9% n  232 z-1.56 |   +nan% n    9 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Más                -4.3% n  232 z-0.63 |   +nan% n    9 z+0.00 | ciego oculto n  28
+     P6 1.º tras ≥10 días fuera: ast                            Menos              -4.7% n  214 z-0.74 |   +nan% n   14 z+0.00 | ciego oculto n  29
+     P6 1.º tras ≥10 días fuera: ast                            Más               -12.2% n  214 z-1.86 |   +nan% n   14 z+0.00 | ciego oculto n  29
+     P6 1.º tras ≥10 días fuera: pra                            Menos              +nan% n   12 z+0.00 |   +nan% n   16 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥10 días fuera: pra                            Más                +nan% n   12 z+0.00 |   +nan% n   16 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥10 días fuera: pts                            Menos             -13.9% n  198 z-2.05 |   +nan% n   16 z+0.00 | ciego oculto n  34
+     P6 1.º tras ≥10 días fuera: pts                            Más                -0.8% n  198 z-0.11 |   +nan% n   16 z+0.00 | ciego oculto n  34
+     P6 1.º tras ≥10 días fuera: reb                            Menos              -6.0% n  211 z-0.92 |   +nan% n   19 z+0.00 | ciego oculto n  33
+     P6 1.º tras ≥10 días fuera: reb                            Más               -10.8% n  211 z-1.66 |   +nan% n   19 z+0.00 | ciego oculto n  33
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Menos             -10.5% n   50 z-0.82 |   +nan% n    4 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Más                -7.2% n   50 z-0.54 |   +nan% n    4 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pra                   Menos              +nan% n    3 z+0.00 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pra                   Más                +nan% n    3 z+0.00 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Menos             -19.7% n   49 z-1.47 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Más                +7.3% n   49 z+0.54 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Menos              -8.7% n   53 z-0.66 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Más                -4.1% n   53 z-0.31 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 2.º tras ≥10 días fuera: ast                            Menos             -14.8% n  217 z-2.33 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: ast                            Más                -0.7% n  217 z-0.11 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pra                            Menos              +nan% n   15 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pra                            Más                +nan% n   15 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pts                            Menos             -15.0% n  204 z-2.36 |   +nan% n   13 z+0.00 | ciego oculto n  32
+     P6 2.º tras ≥10 días fuera: pts                            Más                +0.3% n  204 z+0.05 |   +nan% n   13 z+0.00 | ciego oculto n  32
+     P6 2.º tras ≥10 días fuera: reb                            Menos              -9.2% n  213 z-1.49 |   +nan% n   11 z+0.00 | ciego oculto n  31
+     P6 2.º tras ≥10 días fuera: reb                            Más                -6.3% n  213 z-0.85 |   +nan% n   11 z+0.00 | ciego oculto n  31
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Menos             -16.4% n   48 z-1.19 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Más                -2.6% n   48 z-0.20 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pra                   Menos              +nan% n    3 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pra                   Más                +nan% n    3 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Menos              +2.6% n   46 z+0.19 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Más               -19.0% n   46 z-1.36 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Menos              -2.3% n   46 z-0.16 |   +nan% n    5 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Más                +3.2% n   46 z+0.14 |   +nan% n    5 z+0.00 | ciego oculto n  10
+     P6 3.º tras ≥10 días fuera: ast                            Menos              -9.4% n  208 z-1.44 |   +nan% n   12 z+0.00 | ciego oculto n  27
+     P6 3.º tras ≥10 días fuera: ast                            Más                -7.9% n  208 z-1.19 |   +nan% n   12 z+0.00 | ciego oculto n  27
+     P6 3.º tras ≥10 días fuera: pra                            Menos              +nan% n   16 z+0.00 |   +nan% n   11 z+0.00 | ciego oculto n  29
+     P6 3.º tras ≥10 días fuera: pra                            Más                +nan% n   16 z+0.00 |   +nan% n   11 z+0.00 | ciego oculto n  29
+     P6 3.º tras ≥10 días fuera: pts                            Menos              -0.5% n  201 z-0.08 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 3.º tras ≥10 días fuera: pts                            Más               -13.6% n  201 z-2.01 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 3.º tras ≥10 días fuera: reb                            Menos             -11.0% n  206 z-1.77 |   +nan% n   12 z+0.00 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: reb                            Más                -6.9% n  206 z-1.10 |   +nan% n   12 z+0.00 | ciego oculto n  30
+     TODOS: ast                                                 Menos              -6.2% n27640 z-10.98 |   -1.1% n 2106 z-0.55 | ciego oculto n4655
+     TODOS: ast                                                 Más                -8.8% n27640 z-14.61 |  -12.3% n 2106 z-6.25 | ciego oculto n4655
+     TODOS: pra                                                 Menos              -6.4% n 1653 z-2.48 |   -2.2% n 1739 z-0.97 | ciego oculto n4924
+     TODOS: pra                                                 Más                -9.2% n 1653 z-3.80 |  -10.4% n 1739 z-4.39 | ciego oculto n4924
+     TODOS: pts                                                 Menos              -4.9% n26834 z-9.26 |   -3.4% n 2991 z-2.05 | ciego oculto n6177
+     TODOS: pts                                                 Más                -9.4% n26834 z-17.37 |   -9.3% n 2991 z-5.49 | ciego oculto n6177
+     TODOS: reb                                                 Menos              -3.2% n27405 z-5.76 |   -4.8% n 2663 z-2.64 | ciego oculto n5769
+     TODOS: reb                                                 Más               -12.0% n27405 z-20.92 |   -9.7% n 2663 z-5.27 | ciego oculto n5769
+variantes 88, evaluables 38, pasan 0 (por azar ~1.0)
+=== dk_ci
+     P1 faltón y partido que pita: pra                          Menos             -13.3% n   66 z-1.19 |   +6.5% n   91 z+0.69 | ciego oculto n 205
+     P1 faltón y partido que pita: pra                          Más                -1.6% n   66 z-0.14 |  -20.1% n   91 z-2.14 | ciego oculto n 205
+     P1 faltón y partido que pita: pts                          Menos              -4.9% n  785 z-1.46 |  +13.7% n  112 z+1.52 | ciego oculto n 252
+     P1 faltón y partido que pita: pts                          Más                -8.7% n  785 z-2.60 |  -26.7% n  112 z-2.94 | ciego oculto n 252
+     P1 faltón y partido que pita: reb                          Menos              -1.3% n  802 z-0.39 |   -5.9% n  121 z-0.71 | ciego oculto n 235
+     P1 faltón y partido que pita: reb                          Más               -11.7% n  802 z-3.42 |   -7.7% n  121 z-0.90 | ciego oculto n 235
+     P1 riesgo de faltas ≥0,90: pra                             Menos              -9.2% n  161 z-1.26 |   -3.1% n  156 z-0.41 | ciego oculto n 485
+     P1 riesgo de faltas ≥0,90: pra                             Más                -5.2% n  161 z-0.71 |  -10.1% n  156 z-1.34 | ciego oculto n 485
+     P1 riesgo de faltas ≥0,90: pts                             Menos              -5.2% n 1942 z-2.43 |   +1.8% n  210 z+0.27 | ciego oculto n 599
+     P1 riesgo de faltas ≥0,90: pts                             Más                -8.2% n 1942 z-3.88 |  -14.2% n  210 z-2.12 | ciego oculto n 599
+     P1 riesgo de faltas ≥0,90: reb                             Menos              +0.2% n 1989 z+0.09 |   -3.5% n  219 z-0.56 | ciego oculto n 577
+     P1 riesgo de faltas ≥0,90: reb                             Más               -13.7% n 1989 z-6.45 |  -11.5% n  219 z-1.86 | ciego oculto n 577
+     P1 riesgo de faltas ≥0,95: pra                             Menos             -17.4% n   92 z-1.79 |   +6.7% n   72 z+0.66 | ciego oculto n 253
+     P1 riesgo de faltas ≥0,95: pra                             Más                +2.8% n   92 z+0.29 |  -19.0% n   72 z-1.86 | ciego oculto n 253
+     P1 riesgo de faltas ≥0,95: pts                             Menos              -0.4% n  902 z-0.14 |   +3.2% n  105 z+0.34 | ciego oculto n 329
+     P1 riesgo de faltas ≥0,95: pts                             Más               -13.2% n  902 z-4.26 |  -13.3% n  105 z-1.41 | ciego oculto n 329
+     P1 riesgo de faltas ≥0,95: reb                             Menos              +2.0% n  923 z+0.64 |   -0.8% n  113 z-0.10 | ciego oculto n 318
+     P1 riesgo de faltas ≥0,95: reb                             Más               -15.4% n  923 z-4.97 |  -16.0% n  113 z-1.95 | ciego oculto n 318
+     P2 suplente del faltón: pts                                Menos              -4.9% n  298 z-0.91 |  +19.6% n   35 z+1.27 | ciego oculto n  80
+     P2 suplente del faltón: pts                                Más                -9.3% n  298 z-1.73 |  -30.8% n   35 z-2.06 | ciego oculto n  80
+     P2 suplente del faltón: reb                                Menos              +4.4% n  310 z+0.82 |  -12.9% n   26 z-0.74 | ciego oculto n  78
+     P2 suplente del faltón: reb                                Más               -16.7% n  310 z-3.10 |   -2.2% n   26 z-0.11 | ciego oculto n  78
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Menos              -1.8% n  414 z-0.40 |   +9.8% n   53 z+0.85 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Más               -11.5% n  414 z-2.51 |  -21.6% n   53 z-1.89 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Menos              -1.9% n  770 z-0.56 |  +11.6% n   86 z+1.24 | ciego oculto n  97
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Más               -11.2% n  770 z-3.35 |  -23.1% n   86 z-2.43 | ciego oculto n  97
+     P3 vive del TL, trío que pita ≥0.8: pts                    Menos              -3.6% n  738 z-1.03 |   -4.4% n  129 z-0.58 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.8: pts                    Más                -9.8% n  738 z-2.83 |   -7.8% n  129 z-1.01 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.9: pts                    Menos              -3.4% n  358 z-0.65 |  -10.9% n   69 z-1.14 | ciego oculto n 132
+     P3 vive del TL, trío que pita ≥0.9: pts                    Más               -10.1% n  358 z-1.93 |   -1.2% n   69 z-0.13 | ciego oculto n 132
+     P4 a una técnica de la sanción: pts                        Menos              +nan% n   18 z+0.00 |   +nan% n    1 z+0.00 | ciego oculto n   0
+     P4 a una técnica de la sanción: pts                        Más                +nan% n   18 z+0.00 |   +nan% n    1 z+0.00 | ciego oculto n   0
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Menos              -1.0% n  231 z-0.16 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Más               -12.9% n  231 z-2.25 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pra                 Menos              +nan% n    6 z+0.00 |   +nan% n    2 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pra                 Más                +nan% n    6 z+0.00 |   +nan% n    2 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Menos              +0.0% n  222 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Más               -13.0% n  222 z-2.04 |   +nan% n   14 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Menos              -5.9% n  228 z-0.93 |   +nan% n    8 z+0.00 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Más                -8.6% n  228 z-1.36 |   +nan% n    8 z+0.00 | ciego oculto n  28
+     P6 1.º tras ≥10 días fuera: ast                            Menos              -3.6% n  210 z-0.56 |   +nan% n   12 z+0.00 | ciego oculto n  29
+     P6 1.º tras ≥10 días fuera: ast                            Más               -10.0% n  210 z-1.53 |   +nan% n   12 z+0.00 | ciego oculto n  29
+     P6 1.º tras ≥10 días fuera: pra                            Menos              +nan% n   17 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥10 días fuera: pra                            Más                +nan% n   17 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥10 días fuera: pts                            Menos             -12.1% n  185 z-1.74 |   +nan% n   13 z+0.00 | ciego oculto n  34
+     P6 1.º tras ≥10 días fuera: pts                            Más                -0.7% n  185 z-0.09 |   +nan% n   13 z+0.00 | ciego oculto n  34
+     P6 1.º tras ≥10 días fuera: reb                            Menos              -2.9% n  207 z-0.44 |   +nan% n   17 z+0.00 | ciego oculto n  33
+     P6 1.º tras ≥10 días fuera: reb                            Más               -12.2% n  207 z-1.86 |   +nan% n   17 z+0.00 | ciego oculto n  33
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Menos             -10.7% n   49 z-0.81 |   +nan% n    4 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Más                -5.9% n   49 z-0.44 |   +nan% n    4 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pra                   Menos              +nan% n    4 z+0.00 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pra                   Más                +nan% n    4 z+0.00 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Menos             -14.7% n   44 z-1.03 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Más                +1.7% n   44 z+0.12 |   +nan% n    5 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Menos              -2.9% n   50 z-0.21 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Más               -12.9% n   50 z-0.99 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 2.º tras ≥10 días fuera: ast                            Menos             -12.5% n  210 z-1.91 |   +nan% n    7 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: ast                            Más                -0.2% n  210 z-0.03 |   +nan% n    7 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pra                            Menos              +nan% n   19 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pra                            Más                +nan% n   19 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  29
+     P6 2.º tras ≥10 días fuera: pts                            Menos             -18.7% n  197 z-2.86 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 2.º tras ≥10 días fuera: pts                            Más                +4.6% n  197 z+0.70 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 2.º tras ≥10 días fuera: reb                            Menos              -8.9% n  210 z-1.39 |   +nan% n   12 z+0.00 | ciego oculto n  31
+     P6 2.º tras ≥10 días fuera: reb                            Más                -3.6% n  210 z-0.57 |   +nan% n   12 z+0.00 | ciego oculto n  31
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Menos             -11.1% n   47 z-0.77 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Más                -0.6% n   47 z-0.04 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pra                   Menos              +nan% n    3 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pra                   Más                +nan% n    3 z+0.00 |   +nan% n    4 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Menos              -3.7% n   43 z-0.25 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Más                -9.7% n   43 z-0.67 |   +nan% n    3 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Menos              +0.0% n   46 z+0.00 |   +nan% n    5 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Más                -8.0% n   46 z-0.54 |   +nan% n    5 z+0.00 | ciego oculto n  10
+     P6 3.º tras ≥10 días fuera: ast                            Menos              -5.5% n  206 z-0.87 |   +nan% n   11 z+0.00 | ciego oculto n  27
+     P6 3.º tras ≥10 días fuera: ast                            Más                -8.2% n  206 z-1.26 |   +nan% n   11 z+0.00 | ciego oculto n  27
+     P6 3.º tras ≥10 días fuera: pra                            Menos             -19.6% n   21 z-0.94 |   +nan% n   11 z+0.00 | ciego oculto n  29
+     P6 3.º tras ≥10 días fuera: pra                            Más                +7.1% n   21 z+0.34 |   +nan% n   11 z+0.00 | ciego oculto n  29
+     P6 3.º tras ≥10 días fuera: pts                            Menos              -0.7% n  193 z-0.11 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 3.º tras ≥10 días fuera: pts                            Más               -13.0% n  193 z-2.01 |   +nan% n   11 z+0.00 | ciego oculto n  32
+     P6 3.º tras ≥10 días fuera: reb                            Menos              -8.6% n  197 z-1.34 |   +nan% n   12 z+0.00 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: reb                            Más                -4.5% n  197 z-0.68 |   +nan% n   12 z+0.00 | ciego oculto n  30
+     TODOS: ast                                                 Menos              -5.9% n26908 z-10.50 |   +0.4% n 1991 z+0.18 | ciego oculto n4654
+     TODOS: ast                                                 Más                -7.8% n26908 z-13.56 |  -14.3% n 1991 z-7.18 | ciego oculto n4654
+     TODOS: pra                                                 Menos              -5.0% n 1795 z-2.26 |   -1.5% n 1746 z-0.67 | ciego oculto n4922
+     TODOS: pra                                                 Más                -9.3% n 1795 z-4.20 |  -11.7% n 1746 z-5.17 | ciego oculto n4922
+     TODOS: pts                                                 Menos              -3.9% n25444 z-7.38 |   -2.5% n 2584 z-1.45 | ciego oculto n6176
+     TODOS: pts                                                 Más                -9.3% n25444 z-17.59 |   -9.5% n 2584 z-5.38 | ciego oculto n6176
+     TODOS: reb                                                 Menos              -2.4% n26566 z-4.34 |   -6.4% n 2523 z-3.31 | ciego oculto n5768
+     TODOS: reb                                                 Más               -10.9% n26566 z-19.61 |   -7.4% n 2523 z-3.90 | ciego oculto n5768
+variantes 88, evaluables 38, pasan 0 (por azar ~1.0)
+=== kalshi_ci
+     P1 faltón y partido que pita: pts                          Menos              -4.2% n   49 z-0.32 |   +5.4% n  132 z+0.59 | ciego oculto n 235
+     P1 faltón y partido que pita: pts                          Más               -11.3% n   49 z-0.82 |  -15.6% n  132 z-1.61 | ciego oculto n 235
+     P1 faltón y partido que pita: reb                          Menos              +6.1% n   51 z+0.49 |   -0.8% n  129 z-0.10 | ciego oculto n 229
+     P1 faltón y partido que pita: reb                          Más               -19.9% n   51 z-1.49 |   -8.8% n  129 z-1.05 | ciego oculto n 229
+     P1 riesgo de faltas ≥0,90: pts                             Menos              -8.9% n  102 z-1.01 |   +1.5% n  248 z+0.24 | ciego oculto n 555
+     P1 riesgo de faltas ≥0,90: pts                             Más                -5.4% n  102 z-0.55 |  -11.4% n  248 z-1.69 | ciego oculto n 555
+     P1 riesgo de faltas ≥0,90: reb                             Menos              +3.3% n  103 z+0.35 |   +1.9% n  251 z+0.32 | ciego oculto n 555
+     P1 riesgo de faltas ≥0,90: reb                             Más               -19.4% n  103 z-2.07 |  -12.0% n  251 z-1.95 | ciego oculto n 555
+     P1 riesgo de faltas ≥0,95: pts                             Menos             -10.2% n   50 z-0.82 |   +4.9% n   95 z+0.45 | ciego oculto n 311
+     P1 riesgo de faltas ≥0,95: pts                             Más                -7.5% n   50 z-0.53 |   -9.9% n   95 z-0.85 | ciego oculto n 311
+     P1 riesgo de faltas ≥0,95: reb                             Menos              +7.7% n   47 z+0.58 |   -4.1% n   99 z-0.42 | ciego oculto n 308
+     P1 riesgo de faltas ≥0,95: reb                             Más               -25.0% n   47 z-1.81 |   -3.2% n   99 z-0.31 | ciego oculto n 308
+     P2 suplente del faltón: pts                                Menos              +nan% n    0 z+0.00 |   +nan% n    3 z+0.00 | ciego oculto n  70
+     P2 suplente del faltón: pts                                Más                +nan% n    0 z+0.00 |   +nan% n    3 z+0.00 | ciego oculto n  70
+     P2 suplente del faltón: reb                                Menos              +nan% n    2 z+0.00 |   +nan% n   10 z+0.00 | ciego oculto n  71
+     P2 suplente del faltón: reb                                Más                +nan% n    2 z+0.00 |   +nan% n   10 z+0.00 | ciego oculto n  71
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Menos              -7.7% n   76 z-0.67 |  +17.4% n   77 z+1.82 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.1: pts                 Más                -1.7% n   76 z-0.15 |  -28.8% n   77 z-2.93 | ciego oculto n  33
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Menos              -3.5% n  175 z-0.46 |  +11.6% n  166 z+1.67 | ciego oculto n  96
+     P3 vive del TL, trío que no pita ≤0.2: pts                 Más                -8.4% n  175 z-1.07 |  -24.1% n  166 z-3.63 | ciego oculto n  96
+     P3 vive del TL, trío que pita ≥0.8: pts                    Menos             -11.5% n  281 z-2.07 |  -10.2% n  206 z-1.55 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.8: pts                    Más                -1.9% n  281 z-0.35 |   -0.5% n  206 z-0.07 | ciego oculto n 240
+     P3 vive del TL, trío que pita ≥0.9: pts                    Menos             -16.0% n  141 z-2.29 |  -16.3% n   99 z-1.53 | ciego oculto n 132
+     P3 vive del TL, trío que pita ≥0.9: pts                    Más                +2.5% n  141 z+0.35 |   +5.8% n   99 z+0.56 | ciego oculto n 132
+     P4 a una técnica de la sanción: pts                        Menos              +nan% n    0 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n   0
+     P4 a una técnica de la sanción: pts                        Más                +nan% n    0 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n   0
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Menos              +nan% n   17 z+0.00 |   -6.6% n   25 z-0.30 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: ast                 Más                +nan% n   17 z+0.00 |   +0.9% n   25 z+0.04 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Menos             -12.9% n   36 z-0.85 |   +9.7% n   32 z+0.54 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: pts                 Más                -1.6% n   36 z-0.12 |  -17.2% n   32 z-0.97 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Menos             +17.0% n   28 z+0.98 |   -5.6% n   29 z-0.31 | ciego oculto n  28
+     P5 ≥33 años, 2.º en dos días, ≥28 min: reb                 Más               -32.5% n   28 z-1.83 |   -5.0% n   29 z-0.26 | ciego oculto n  28
+     P6 1.º tras ≥10 días fuera: ast                            Menos              +nan% n    8 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P6 1.º tras ≥10 días fuera: ast                            Más                +nan% n    8 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  27
+     P6 1.º tras ≥10 días fuera: pts                            Menos              +nan% n   18 z+0.00 |   +nan% n   16 z+0.00 | ciego oculto n  32
+     P6 1.º tras ≥10 días fuera: pts                            Más                +nan% n   18 z+0.00 |   +nan% n   16 z+0.00 | ciego oculto n  32
+     P6 1.º tras ≥10 días fuera: reb                            Menos              +nan% n   15 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥10 días fuera: reb                            Más                +nan% n   15 z+0.00 |   +nan% n   14 z+0.00 | ciego oculto n  30
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Menos              +nan% n    3 z+0.00 |   +nan% n    3 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: ast                   Más                +nan% n    3 z+0.00 |   +nan% n    3 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Menos              +nan% n    8 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: pts                   Más                +nan% n    8 z+0.00 |   +nan% n    8 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Menos              +nan% n    8 z+0.00 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 1.º tras ≥20 días fuera, ≥28 min: reb                   Más                +nan% n    8 z+0.00 |   +nan% n    6 z+0.00 | ciego oculto n  11
+     P6 2.º tras ≥10 días fuera: ast                            Menos              -5.5% n   29 z-0.32 |   +nan% n   18 z+0.00 | ciego oculto n  27
+     P6 2.º tras ≥10 días fuera: ast                            Más               -12.6% n   29 z-0.74 |   +nan% n   18 z+0.00 | ciego oculto n  27
+     P6 2.º tras ≥10 días fuera: pts                            Menos              -0.7% n   44 z-0.05 |   +5.6% n   41 z+0.37 | ciego oculto n  30
+     P6 2.º tras ≥10 días fuera: pts                            Más               -19.7% n   44 z-1.42 |  -17.1% n   41 z-1.14 | ciego oculto n  30
+     P6 2.º tras ≥10 días fuera: reb                            Menos             +16.4% n   33 z+1.15 |   -1.2% n   32 z-0.07 | ciego oculto n  30
+     P6 2.º tras ≥10 días fuera: reb                            Más               -36.4% n   33 z-2.70 |  -16.0% n   32 z-1.02 | ciego oculto n  30
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Menos              +nan% n   12 z+0.00 |   +nan% n   10 z+0.00 | ciego oculto n   9
+     P6 2.º tras ≥20 días fuera, ≥28 min: ast                   Más                +nan% n   12 z+0.00 |   +nan% n   10 z+0.00 | ciego oculto n   9
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Menos              +nan% n   19 z+0.00 |   +nan% n   17 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: pts                   Más                +nan% n   19 z+0.00 |   +nan% n   17 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Menos              +nan% n   16 z+0.00 |   +nan% n   13 z+0.00 | ciego oculto n  10
+     P6 2.º tras ≥20 días fuera, ≥28 min: reb                   Más                +nan% n   16 z+0.00 |   +nan% n   13 z+0.00 | ciego oculto n  10
+     P6 3.º tras ≥10 días fuera: ast                            Menos              -6.3% n   24 z-0.31 |   -4.6% n   21 z-0.21 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: ast                            Más                -3.9% n   24 z-0.18 |   +3.7% n   21 z+0.18 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: pts                            Menos             +19.0% n   35 z+1.29 |   +0.9% n   42 z+0.06 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: pts                            Más               -38.3% n   35 z-2.72 |  -20.0% n   42 z-1.44 | ciego oculto n  30
+     P6 3.º tras ≥10 días fuera: reb                            Menos              -3.3% n   26 z-0.18 |   -0.5% n   35 z-0.03 | ciego oculto n  29
+     P6 3.º tras ≥10 días fuera: reb                            Más               -17.1% n   26 z-0.95 |  -14.7% n   35 z-0.94 | ciego oculto n  29
+     TODOS: ast                                                 Menos              -7.2% n 1249 z-2.64 |   +0.1% n 1794 z+0.03 | ciego oculto n4842
+     TODOS: ast                                                 Más                -7.6% n 1249 z-2.72 |  -11.4% n 1794 z-5.21 | ciego oculto n4842
+     TODOS: pts                                                 Menos              -4.6% n 1976 z-2.21 |   -0.9% n 2978 z-0.52 | ciego oculto n5673
+     TODOS: pts                                                 Más                -9.6% n 1976 z-4.60 |  -10.9% n 2978 z-6.27 | ciego oculto n5673
+     TODOS: reb                                                 Menos              -7.6% n 1654 z-3.37 |   -4.5% n 2286 z-2.24 | ciego oculto n5593
+     TODOS: reb                                                 Más                -7.7% n 1654 z-3.30 |   -7.1% n 2286 z-3.42 | ciego oculto n5593
+variantes 68, evaluables 40, pasan 0 (por azar ~1.0)

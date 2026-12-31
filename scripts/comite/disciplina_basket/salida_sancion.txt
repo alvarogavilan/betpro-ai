@@ -1,0 +1,14 @@
+NBA 15, 17… (a una)            partidos   245 jug  19 técnicas   33 esperadas   38.1 razón 0.87 | min -0.683 (z -1.8) pts -0.990 (z -2.9) pf -0.148 (z -2.0) fta -0.695 (z -5.2)
+NBA 12-14                      partidos  1308 jug  48 técnicas  190 esperadas  173.8 razón 1.09 | min -0.294 (z -1.5) pts +0.197 (z +0.9) pf -0.037 (z -1.1) fta +0.054 (z +0.5)
+NBA 9-11                       partidos  3096 jug  93 técnicas  458 esperadas  345.2 razón 1.33 | min -0.187 (z -1.5) pts +0.001 (z +0.0) pf -0.022 (z -1.3) fta +0.045 (z +0.7)
+playoffs 5-6 (cerca de la 7)   partidos    58 jug   7 técnicas    5 esperadas    6.7 razón 0.74 | min +2.953 (z +6.5) pts +0.171 (z +0.2) pf +0.443 (z +1.9) fta -0.350 (z -1.1)
+playoffs 3-4                   partidos   389 jug  50 técnicas   43 esperadas   30.8 razón 1.39 | min +1.605 (z +3.4) pts -0.162 (z -0.5) pf +0.215 (z +2.8) fta -0.095 (z -0.7)
+A3 a una, ≥28 min: partidos 221 total − cierre -0.9 equipo − hándicap 1.01 cubre 0.538
+B1 2 en 1.er cuarto           n  2854 eliminado 3.5% | minutos del partido -1.452 (z -11.8) | puntos que quedan: hechos 11.93, esperados por su media 13.31, diferencia -1.381 (z -11.2) = -10 %
+B1 3 en 1.ª parte             n  2621 eliminado 5.3% | minutos del partido -2.078 (z -16.1) | puntos que quedan: hechos 7.82, esperados por su media 9.07, diferencia -1.245 (z -11.4) = -14 %
+B1 4 antes de acabar el 3.º   n  2660 eliminado 10.0% | minutos del partido -1.520 (z -11.3) | puntos que quedan: hechos 4.10, esperados por su media 5.74, diferencia -1.636 (z -18.6) = -29 %
+B1 5 a más de 6 min           n   881 eliminado 21.8% | minutos del partido -1.970 (z -8.6) | puntos que quedan: hechos 2.04, esperados por su media 3.21, diferencia -1.167 (z -11.5) = -36 %
+control 2 en 1.er cuarto           n  26674 puntos que quedan frente a su media -0.423 (z -7.8) = -3 %
+control 3 en 1.ª parte             n  24387 puntos que quedan frente a su media -0.061 (z -1.1) = -1 %
+control 4 antes de acabar el 3.º   n  24792 puntos que quedan frente a su media -0.435 (z -8.7) = -7 %
+control 5 a más de 6 min           n   8111 puntos que quedan frente a su media -0.186 (z -4.1) = -5 %

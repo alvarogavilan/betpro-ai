@@ -1,0 +1,17 @@
+partidos 20334 expulsiones 1627 {'D1': 746, 'D2': 69, 'e_h': 368, 'e_a': 521, 'q_h': 40, 'q_a': 56}
+con cuota 19991 de 20334
+margen ganador por año {2017: 1.04, 2018: 1.043, 2019: 1.04, 2020: 1.04, 2021: 1.04, 2022: 1.041, 2023: 1.045, 2024: 1.042, 2025: 1.043} total {2017: 1.045, 2018: 1.047, 2019: 1.047, 2020: 1.049, 2021: 1.047, 2022: 1.047, 2023: 1.048, 2024: 1.045, 2025: 1.045}
+
+EFECTO frente al resto de partidos de la misma serie (media del año)
+D1 ≥3 golpeados ayer           hpt n746 +0.06 (z+1.5)  bbt n746 +0.04 (z+0.4)  dc n737 +0.23 (z+1.3)
+D2 represalia/tangana ayer     hpt n69 -0.17 (z-1.6)  bbt n69 +0.77 (z+2.2)  dc n67 +0.32 (z+0.6)
+expulsado ayer (cualquiera)    hpt n841 -0.02 (z-0.5)  bbt n841 +0.16 (z+1.7)  dc n828 -0.00 (z-0.0)
+D4 árbitro que expulsó         hpt n93 +0.18 (z+1.8)  bbt n93 +0.33 (z+1.1)  dc n93 +0.00 (z+0.0)
+
+D1 Más                                         n  231   -9.6% z-1.54 | n  224   -5.6% z-0.89 | ciego n 282 (cerrado)  
+D1 Menos                                       n  231   +1.2% z+0.20 | n  224   -3.5% z-0.55 | ciego n 282 (cerrado)  
+D2 Más                                         n   29  +18.9% z+1.07 | n   15   +0.5% z+0.02 | ciego n  23 (cerrado)  
+D2 Menos                                       n   29  -28.7% z-1.67 | n   15  -11.9% z-0.51 | ciego n  23 (cerrado)  
+D3 a favor del equipo con expulsado ayer       n  247   -9.7% z-1.39 | n  211   -9.7% z-1.38 | ciego n 324 (cerrado)  
+D3 en contra                                   n  247   +5.0% z+0.81 | n  211   +0.1% z+0.02 | ciego n 324 (cerrado)  
+D4 contra el equipo al que expulsó             n   25   -3.8% z-0.19 | n   31   +4.4% z+0.24 | ciego n  34 (cerrado)  

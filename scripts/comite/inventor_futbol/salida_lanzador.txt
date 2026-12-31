@@ -1,0 +1,32 @@
+CONFIRMACIÓN mar-jul 2026: titulares con cuota 5229 2026-04-12 19:00:00+00:00 2026-08-01 03:00:00+00:00 {'ita.1': np.int64(939), 'eng.1': np.int64(933), 'eng.2': np.int64(844), 'esp.1': np.int64(733), 'ger.1': np.int64(725), 'fra.1': np.int64(668), 'uefa.europa': np.int64(117), 'uefa.europa.conf': np.int64(92)}
+todos                                        n  5229 marca 0.106 (misma cuota 0.106, cociente 1.00, z -0.00) cuota mediana 9.50 ROI -32.9 % z -8.87 · 50 €: -86006 € · 3 % peor -34.9 %
+lanzador titular (última cuota)              n   184 marca 0.315 (misma cuota 0.255, cociente 1.24, z +1.94) cuota mediana 3.30 ROI +3.1 % z +0.25 · 50 €: +289 € · 3 % peor +0.0 %
+lanzador titular (apertura)                  n   184 marca 0.315 (misma cuota 0.254, cociente 1.24, z +1.95) cuota mediana 3.25 ROI +2.5 % z +0.20 · 50 €: +229 € · 3 % peor -0.6 %
+
+DESCUBRIMIENTO ago-dic 2026 (ya visto): 31867
+lanzador titular (última cuota)              n   432 marca 0.403 (misma cuota 0.331, cociente 1.22, z +3.34) cuota mediana 2.70 ROI +4.4 % z +0.63 · 50 €: +950 € · 3 % peor +1.3 %
+lanzador titular (apertura)                  n   432 marca 0.403 (misma cuota 0.328, cociente 1.23, z +3.50) cuota mediana 2.70 ROI +5.6 % z +0.80 · 50 €: +1213 € · 3 % peor +2.4 %
+  cuota 1-2.2 descubrimiento                 n   126 marca 0.579 (misma cuota 0.533, cociente 1.09, z +1.06) cuota mediana 1.78 ROI +0.7 % z +0.09 · 50 €: +45 € · 3 % peor -2.3 %
+  cuota 1-2.2 confirmación                   n    19 marca 0.579 (misma cuota 0.420, cociente 1.38, z +1.40) cuota mediana 2.00 ROI +8.8 % z +0.40 · 50 €: +84 € · 3 % peor +5.6 %
+  cuota 2.2-3.5 descubrimiento               n   201 marca 0.363 (misma cuota 0.292, cociente 1.24, z +2.23) cuota mediana 2.75 ROI -1.3 % z -0.14 · 50 €: -135 € · 3 % peor -4.3 %
+  cuota 2.2-3.5 confirmación                 n    80 marca 0.338 (misma cuota 0.327, cociente 1.03, z +0.20) cuota mediana 2.75 ROI -6.0 % z -0.40 · 50 €: -240 € · 3 % peor -8.8 %
+  cuota 3.5-60 descubrimiento                n   105 marca 0.267 (misma cuota 0.164, cociente 1.62, z +2.84) cuota mediana 4.10 ROI +19.8 % z +0.98 · 50 €: +1040 € · 3 % peor +16.2 %
+  cuota 3.5-60 confirmación                  n    85 marca 0.235 (misma cuota 0.150, cociente 1.56, z +2.21) cuota mediana 4.60 ROI +10.5 % z +0.46 · 50 €: +445 € · 3 % peor +7.2 %
+
+LAS DOS JUNTAS (2026)
+lanzador titular                             n   616 marca 0.377 (misma cuota 0.307, cociente 1.23, z +3.93) cuota mediana 2.85 ROI +4.0 % z +0.66 · 50 €: +1239 € · 3 % peor +0.9 %
+  cinco grandes                              n   286 marca 0.367 (misma cuota 0.282, cociente 1.30, z +3.35) cuota mediana 3.02 ROI +10.5 % z +1.06 · 50 €: +1498 € · 3 % peor +7.2 %
+  resto                                      n   330 marca 0.385 (misma cuota 0.329, cociente 1.17, z +2.28) cuota mediana 2.65 ROI -1.6 % z -0.21 · 50 €: -260 € · 3 % peor -4.5 %
+mes   2026-04  2026-05  2026-07  2026-08  2026-09  2026-10  2026-11  2026-12
+size    68.00   112.00     6.00     8.00    42.00    87.00   143.00   150.00
+sum      0.90     6.83    -3.95    -2.50     4.98     8.81     4.38     5.33
+mean     0.01     0.06    -0.66    -0.31     0.12     0.10     0.03     0.04
+control: el de menor cuota de su equipo, no lanzador n  7963 marca 0.217 (misma cuota 0.203, cociente 1.07, z +3.15) cuota mediana 3.85 ROI -22.5 % z -10.58 · 50 €: -89672 € · 3 % peor -24.8 %
+control: ≥ 4 goles sin penalti, no lanzador  n  3248 marca 0.268 (misma cuota 0.252, cociente 1.06, z +2.18) cuota mediana 3.25 ROI -18.3 % z -7.02 · 50 €: -29794 € · 3 % peor -20.8 %
+lanzador que además es el de menor cuota     n   445 marca 0.427 (misma cuota 0.354, cociente 1.21, z +3.40) cuota mediana 2.55 ROI +3.1 % z +0.50 · 50 €: +684 € · 3 % peor -0.0 %
+lanzador que NO es el de menor cuota         n   171 marca 0.246 (misma cuota 0.187, cociente 1.31, z +1.99) cuota mediana 3.90 ROI +6.5 % z +0.42 · 50 €: +555 € · 3 % peor +3.3 %
+lanzador con ≤ 2 goles de jugada             n   168 marca 0.280 (misma cuota 0.221, cociente 1.27, z +1.89) cuota mediana 3.52 ROI +2.1 % z +0.15 · 50 €: +178 € · 3 % peor -0.9 %
+lanzador con ≥ 3 goles de jugada             n   448 marca 0.413 (misma cuota 0.340, cociente 1.21, z +3.45) cuota mediana 2.60 ROI +4.7 % z +0.71 · 50 €: +1061 € · 3 % peor +1.6 %
+con Sustituto+ (cuenta el gol de su sustituto), a cuota DraftKings: marca 0.394 ROI +9.0 % z +1.46 · 50 €: +2780 € · con la cuota un 5 % peor +3.6 %
+acierto por meses y nº de partidos distintos 574 jugadores 100
+sin los 3 mejores jugadores: ROI -1.0 %

@@ -1,0 +1,18 @@
+jugador,equipo,est,meta,dinero
+Chris Olave,NO,receptions,101,400000
+Jacoby Brissett,,passing_yards,3500,1400000
+Hunter Henry,NE,receptions,55,400000
+Jonathan Taylor,IND,scr,1500,375000
+Kenneth Walker,KC,scr,1500,400000
+Samaje Perine,CIN,rushing_yards,500,100000
+Khalil Shakir,BUF,receiving_yards,1000,300000
+T.J. Hockenson,MIN,receptions,70,150000
+T.J. Hockenson,MIN,receiving_yards,725,150000
+Stefon Diggs,WAS,receptions,65,250000
+Stefon Diggs,WAS,receiving_yards,750,
+Jalen Coker,CAR,receiving_yards,850,1000000
+Tyler Allgeier,ARI,rushing_yards,750,750000
+Carl Granderson,NO,def_sacks,12,500000
+Jacob Martin,TEN,def_sacks,10,750000
+D.J. Wonnum,DET,def_sacks,10,500000
+Arik Armstead,JAX,def_sacks,7,1000000
