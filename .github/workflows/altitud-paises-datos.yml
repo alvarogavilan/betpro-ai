@@ -1,0 +1,16 @@
+# Solo descarga de datos públicos para scripts/comite/altitud_paises. No envía avisos ni toca nada más.
+name: altitud-paises-datos
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { k: [0, 1, 2, 3] } }
+    env: { GH_TOKEN: "${{ github.token }}", K: "${{ matrix.k }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/altitud_paises }
+      - run: python3 -I scripts/comite/altitud_paises/descarga.py "$K" 4 "altpaises__${K}.jsonl.gz"
+      - if: always()
+        run: for k in 1 2 3; do gh release upload biblioteca-datos "altpaises__${K}.jsonl.gz" -R "$GITHUB_REPOSITORY" --clobber && break; sleep 10; done
