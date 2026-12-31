@@ -1,0 +1,1 @@
+node scripts/comite/tarjeta_forzada/directo/sonda.mjs "$1/sonda"

@@ -1,0 +1,24 @@
+name: Tarjeta forzada · sonda y prueba (solo datos, sin avisos)
+# Corre al cambiar el fichero de encargo en la rama de trabajo. Deja la salida en la rama tarjeta-forzada-datos. No toca Telegram.
+on:
+  workflow_dispatch:
+  push:
+    branches: [agente-tarj-directo]
+    paths: ['scripts/comite/tarjeta_forzada/directo/encargo.txt']
+permissions: { contents: write }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "radar-betfair\nscripts/comite/tarjeta_forzada" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; R=tarjeta-forzada-datos
+          git clone -q --depth 1 --branch $R "$U" sal 2>/dev/null || { mkdir sal; git -C sal init -q -b $R; git -C sal remote add origin "$U"; }
+          mkdir -p sal/sonda; bash scripts/comite/tarjeta_forzada/directo/encargo.txt sal 2>&1 | tee sal/sonda/log.txt || true
+          cd sal && git config user.name betpro-biblioteca && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm "sonda $(date -u +%FT%H:%M)" && for i in 1 2 3; do git push -q origin HEAD:$R && break; git pull -q --rebase -X theirs origin $R; done
