@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T20:23:01Z",
+ "t": "2026-12-31T21:22:52Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -93,7 +93,7 @@
    "basketball_match": 130,
    "horse_racing_race": 201,
    "greyhound_racing_race": 270,
-   "tennis_match": 35
+   "tennis_match": 37
   },
   "2027-01-01": {
    "american_football_match": 4,
@@ -134,7 +134,7 @@
   "2026-12-28": 389,
   "2026-12-29": 398,
   "2026-12-30": 448,
-  "2026-12-31": 378,
+  "2026-12-31": 380,
   "2027-01-01": 133,
   "2027-01-02": 132,
   "2027-01-03": 43
@@ -149,13 +149,13 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 606,
+  "2026-12-31": 608,
   "2027-01-01": 240,
   "2027-01-02": 203,
   "2027-01-03": 76,
   "2027-01-04": 1
  },
- "eventos_con_resultado": 5102,
+ "eventos_con_resultado": 5127,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2830,23 +2830,23 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 8,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 7,
-    "roi": -21.4,
-    "z": -0.58,
-    "acierto": 42.9,
-    "ganancia_u": -1.5,
-    "clv": 2.03,
-    "n_clv": 7
+    "n": 8,
+    "roi": -7.9,
+    "z": -0.23,
+    "acierto": 50.0,
+    "ganancia_u": -0.63,
+    "clv": 0.53,
+    "n_clv": 8
    },
    "cierre": {
-    "n": 4,
-    "roi": -4.7,
-    "z": -0.08,
-    "acierto": 50.0,
-    "ganancia_u": -0.19
+    "n": 5,
+    "roi": 15.5,
+    "z": 0.33,
+    "acierto": 60.0,
+    "ganancia_u": 0.77
    },
    "pasa": false,
    "clv_apoya": true,
@@ -3004,6 +3004,28 @@
       "lluvia_previa_72h": 1.9,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45487733",
+     "nombre": "Florida Gators at Nebraska Cornhuskers",
+     "inicio": "2026-12-31T17:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 47.5",
+     "cuota": 1.89,
+     "res": "g",
+     "g": 0.872,
+     "tiempo": {
+      "viento_kmh": 17.1,
+      "viento_mph": 10.6,
+      "racha_kmh": 26.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.7,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -3151,23 +3173,23 @@
    "mercado": "total_principal",
    "lado": "mas",
    "senales": 10,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 9,
-    "roi": -17.3,
-    "z": -0.53,
-    "acierto": 44.4,
-    "ganancia_u": -1.56,
-    "clv": -4.97,
-    "n_clv": 9
+    "n": 10,
+    "roi": -25.6,
+    "z": -0.84,
+    "acierto": 40.0,
+    "ganancia_u": -2.56,
+    "clv": -3.15,
+    "n_clv": 10
    },
    "cierre": {
-    "n": 6,
-    "roi": -27.5,
-    "z": -0.59,
-    "acierto": 33.3,
-    "ganancia_u": -1.65
+    "n": 7,
+    "roi": -37.8,
+    "z": -0.93,
+    "acierto": 28.6,
+    "ganancia_u": -2.65
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3367,6 +3389,28 @@
       "humedad": 57,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 1.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45487733",
+     "nombre": "Florida Gators at Nebraska Cornhuskers",
+     "inicio": "2026-12-31T17:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 47.5",
+     "cuota": 1.97,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 17.1,
+      "viento_mph": 10.6,
+      "racha_kmh": 26.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.7,
+      "humedad": 49,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -5586,74 +5630,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 196,
-   "pendientes": 31,
+   "pendientes": 29,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 128,
-    "roi": -30.7,
-    "z": -2.85,
-    "acierto": 24.2,
-    "ganancia_u": -39.36,
-    "clv": -12.72,
-    "n_clv": 118
+    "n": 130,
+    "roi": -31.8,
+    "z": -2.99,
+    "acierto": 23.8,
+    "ganancia_u": -41.36,
+    "clv": -13.03,
+    "n_clv": 120
    },
    "cierre": {
-    "n": 192,
-    "roi": -2.0,
-    "z": -0.21,
-    "acierto": 38.5,
-    "ganancia_u": -3.92
+    "n": 194,
+    "roi": -3.1,
+    "z": -0.32,
+    "acierto": 38.1,
+    "ganancia_u": -5.92
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522869",
-     "nombre": "19:20",
-     "inicio": "2026-12-29T19:20:00Z",
-     "sel": "Ready As Ever",
-     "mercado": "win None",
-     "cuota": 3.0,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.4,
-      "viento_mph": 7.1,
-      "racha_kmh": 22.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.5,
-      "humedad": 82,
-      "lluvia_previa_24h": 1.9,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45522868",
-     "nombre": "19:47",
-     "inicio": "2026-12-29T19:47:00Z",
-     "sel": "Canuto",
-     "mercado": "win None",
-     "cuota": 2.34,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 11.4,
-      "viento_mph": 7.1,
-      "racha_kmh": 22.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.5,
-      "humedad": 82,
-      "lluvia_previa_24h": 1.9,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522870",
      "nombre": "20:41",
@@ -5939,6 +5939,50 @@
       "lluvia_previa_72h": 33.2,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45527333",
+     "nombre": "18:08",
+     "inicio": "2026-12-31T18:08:00Z",
+     "sel": "Ready Set Roll",
+     "mercado": "win None",
+     "cuota": 3.449,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 10.4,
+      "viento_mph": 6.5,
+      "racha_kmh": 28.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 5.1,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 28.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45527332",
+     "nombre": "17:39",
+     "inicio": "2026-12-31T17:39:00Z",
+     "sel": "Breslau",
+     "mercado": "win None",
+     "cuota": 3.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.2,
+      "viento_mph": 7.6,
+      "racha_kmh": 30.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.7,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 32.5,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -5952,74 +5996,30 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 196,
-   "pendientes": 31,
+   "pendientes": 29,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 128,
-    "roi": -29.3,
-    "z": -2.25,
-    "acierto": 18.8,
-    "ganancia_u": -37.47,
-    "clv": -8.38,
-    "n_clv": 119
+    "n": 130,
+    "roi": -27.0,
+    "z": -2.06,
+    "acierto": 19.2,
+    "ganancia_u": -35.14,
+    "clv": -8.72,
+    "n_clv": 121
    },
    "cierre": {
-    "n": 192,
-    "roi": -15.1,
-    "z": -1.15,
-    "acierto": 19.3,
-    "ganancia_u": -28.98
+    "n": 194,
+    "roi": -16.0,
+    "z": -1.23,
+    "acierto": 19.1,
+    "ganancia_u": -30.98
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522867",
-     "nombre": "18:53",
-     "inicio": "2026-12-29T18:53:00Z",
-     "sel": "Happyhappyboy",
-     "mercado": "win None",
-     "cuota": 2.88,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 12.3,
-      "viento_mph": 7.6,
-      "racha_kmh": 21.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.8,
-      "humedad": 80,
-      "lluvia_previa_24h": 3.3,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45522869",
-     "nombre": "19:20",
-     "inicio": "2026-12-29T19:20:00Z",
-     "sel": "Countthebrave",
-     "mercado": "win None",
-     "cuota": 3.25,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.4,
-      "viento_mph": 7.1,
-      "racha_kmh": 22.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.5,
-      "humedad": 82,
-      "lluvia_previa_24h": 1.9,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522870",
      "nombre": "20:41",
@@ -6303,6 +6303,50 @@
       "humedad": 62,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 33.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45527333",
+     "nombre": "18:08",
+     "inicio": "2026-12-31T18:08:00Z",
+     "sel": "Waltzing Home",
+     "mercado": "win None",
+     "cuota": 4.399,
+     "res": "g",
+     "g": 3.331,
+     "tiempo": {
+      "viento_kmh": 10.4,
+      "viento_mph": 6.5,
+      "racha_kmh": 28.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 5.1,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 28.9,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45527332",
+     "nombre": "17:39",
+     "inicio": "2026-12-31T17:39:00Z",
+     "sel": "Billal",
+     "mercado": "win None",
+     "cuota": 4.2,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 12.2,
+      "viento_mph": 7.6,
+      "racha_kmh": 30.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 4.7,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 32.5,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -7063,7 +7107,7 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 357,
+   "senales": 358,
    "pendientes": 9,
    "sin_apuesta": {
     "sin liquidar": 1,
@@ -7071,20 +7115,20 @@
     "sin precio": 6
    },
    "anticipada": {
-    "n": 259,
-    "roi": -30.5,
-    "z": -4.28,
-    "acierto": 26.3,
-    "ganancia_u": -79.07,
-    "clv": -15.72,
-    "n_clv": 246
+    "n": 260,
+    "roi": -29.6,
+    "z": -4.12,
+    "acierto": 26.5,
+    "ganancia_u": -76.91,
+    "clv": -15.62,
+    "n_clv": 247
    },
    "cierre": {
-    "n": 393,
-    "roi": -17.1,
-    "z": -2.55,
-    "acierto": 31.6,
-    "ganancia_u": -67.29
+    "n": 394,
+    "roi": -16.6,
+    "z": -2.47,
+    "acierto": 31.7,
+    "ganancia_u": -65.35
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7445,11 +7489,11 @@
     "n_clv": 35
    },
    "cierre": {
-    "n": 118,
-    "roi": -19.9,
-    "z": -1.95,
-    "acierto": 34.7,
-    "ganancia_u": -23.43
+    "n": 119,
+    "roi": -20.5,
+    "z": -2.03,
+    "acierto": 34.5,
+    "ganancia_u": -24.43
    },
    "pasa": false,
    "clv_apoya": false,
