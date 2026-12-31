@@ -1,0 +1,21 @@
+eng.1 38 {'erling haaland': 27} ['2026-05-24']
+eng.1 37 {'erling haaland': 26} ['2026-05-15', '2026-05-17', '2026-05-18']
+esp.1 38 {'kylian mbappe': 24} ['2026-05-23', '2026-05-24']
+esp.1 37 {'kylian mbappe': 24} ['2026-05-17']
+ita.1 38 {'lautaro martinez': 17} ['2026-05-22', '2026-05-23', '2026-05-24']
+ita.1 37 {'lautaro martinez': 17} ['2026-05-17']
+ger.1 34 {'harry kane': 33} ['2026-05-16']
+ger.1 33 {'harry kane': 33} ['2026-05-08', '2026-05-09', '2026-05-10']
+fra.1 34 {'esteban lepaul': 20} ['2026-05-17']
+fra.1 33 {'esteban lepaul': 19} ['2026-05-08', '2026-05-10']
+                   f      l               nom     o  y
+0  2026-05-19T18:30Z  eng.1    Erling Haaland   NaN  1
+1  2026-05-23T19:00Z  esp.1     Kylian Mbappé   NaN  1
+2  2026-05-17T17:00Z  esp.1     Kylian Mbappé   NaN  0
+3  2026-05-23T16:00Z  ita.1  Lautaro Martínez   NaN  0
+4  2026-05-17T13:00Z  ita.1  Lautaro Martínez   NaN  0
+5  2026-05-16T13:30Z  ger.1        Harry Kane  1.38  1
+6  2026-05-09T16:30Z  ger.1        Harry Kane  1.68  0
+7  2026-05-17T19:00Z  fra.1    Esteban Lepaul  2.55  1
+8  2026-05-10T19:00Z  fra.1    Esteban Lepaul  1.90  1
+titulares 9 marcan 5 | con cuota 4 marcan 3 unidades 1.83

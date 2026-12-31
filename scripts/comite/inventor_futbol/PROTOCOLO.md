@@ -34,3 +34,12 @@ Antes de abrir el ciego fijo las comprobaciones (`campeon.py`), todas «en contr
 Ninguna idea de jugador pasa con cuota. Pero el grupo de REFERENCIA de J05, el **lanzador titular de penaltis** en el once, marcó ×1,22 lo que marcan otros a la misma cuota (n 544, z 3,8, ROI +2,4 % donde todo el mercado da −32 %). Es a posteriori: no vale sin confirmar.
 Confirmación única (`lanzador.py`) en otra muestra que no he mirado: DraftKings mar-jul 2026 (Inglaterra 1 y 2, España, Italia y otras, MLS y otras), con la MISMA definición (quien marcó ≥ 2 de los últimos 5 penaltis marcados por su equipo desde dic-2025 y sale de titular → Marca). Pide: cociente ≥ 1,10 con z ≥ 2 frente a la misma cuota y ROI > 0. Se da con la última cuota y con la de apertura. Si no, papel o cerrada.
 De paso, J02 con cuota: a ≤ 1 gol del máximo goleador en las 2 últimas jornadas de may-2026 (Premier, España, Italia). Saldrán muy pocos casos: descriptivo.
+
+## Resultado final (31/12/2026): NO APRUEBA NADA; dos cosas a papel
+Filas probadas: 33 de partido, 16 de jugador o directo (paso 1), 9 con cuota de jugador y 1 confirmación = 59, más cortes descriptivos. Al ciego llegó 1 (por azar, ~0,8 de 30 con z > 1 dos veces).
+- **Lanzador titular de penaltis → Marca.** DraftKings, cuota real. Agosto-diciembre: ×1,22 frente a la misma cuota (z 3,3), +4,4 %. Confirmación abril-julio, no mirada antes: ×1,24 (**z 1,94; pedía 2,0**), +3,1 %. Juntas: 616 apuestas, 37,7 % de acierto, +4,0 % (z 0,66). Controles: la estrella que no los tira ×1,07 y −22,5 %. Falla por poco el listón y sin los 3 mejores jugadores da −1,0 %: papel. Los cortes «cinco grandes» (+10,5 %) y «cuota ≥ 3,5» están elegidos después de mirar.
+- **Contra el campeón recién coronado.** El efecto deportivo existe (−0,50 goles, z −3,9), pero el ciego da +2,4 % (n 49, z 0,19), 2005-12 da −14,7 % y las ligas extra −5,2 %. Con cuota real, 2019-26: +18,6 % (n 82, z 1,93), por debajo de lo pedido. Papel.
+- Se nota en el campo y la cuota ya lo sabe: portero suplente y tercer portero, sancionados, estrella vendida, 120 minutos, ≥ 6 cambios.
+- Salen AL REVÉS de lo que se cree: el ex club (×0,96) y el estreno con club nuevo (×0,88).
+- `P21`: las cuotas de 1.ª parte de DraftKings mezclan los lados Más y Menos en los datos; no se usan. En goles, la primera parte tras el parón no baja (+0,01).
+- `P01`/`P02`: el empate que vale a los dos es rarísimo con definición estricta (25 en 14 años; 4 en grupos). `P02` «solo a uno le hace falta»: 44 % de empates en 32, pero 9-10 con cuota; no es la variante anunciada.
