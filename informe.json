@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T05:24:36Z",
+ "t": "2026-12-31T06:24:39Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -91,8 +91,8 @@
    "football_match": 19,
    "ice_hockey_match": 28,
    "basketball_match": 90,
-   "horse_racing_race": 121,
-   "greyhound_racing_race": 108,
+   "horse_racing_race": 132,
+   "greyhound_racing_race": 112,
    "tennis_match": 5
   },
   "2027-01-01": {
@@ -101,7 +101,8 @@
    "football_match": 38,
    "ice_hockey_match": 20,
    "rugby_union_match": 1,
-   "basketball_match": 20
+   "basketball_match": 20,
+   "horse_racing_race": 1
   },
   "2027-01-02": {
    "american_football_match": 5,
@@ -114,8 +115,9 @@
   "2027-01-03": {
    "american_football_match": 2,
    "tennis_match": 2,
-   "football_match": 6,
-   "ice_hockey_match": 5
+   "football_match": 10,
+   "ice_hockey_match": 5,
+   "rugby_union_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -128,10 +130,10 @@
   "2026-12-28": 389,
   "2026-12-29": 398,
   "2026-12-30": 448,
-  "2026-12-31": 206,
-  "2027-01-01": 47,
+  "2026-12-31": 212,
+  "2027-01-01": 48,
   "2027-01-02": 128,
-  "2027-01-03": 9
+  "2027-01-03": 14
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -143,12 +145,12 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 336,
-  "2027-01-01": 82,
+  "2026-12-31": 346,
+  "2027-01-01": 83,
   "2027-01-02": 175,
-  "2027-01-03": 15
+  "2027-01-03": 20
  },
- "eventos_con_resultado": 4709,
+ "eventos_con_resultado": 4729,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -4609,8 +4611,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 45,
-   "pendientes": 18,
+   "senales": 48,
+   "pendientes": 21,
    "sin_apuesta": {
     "sin mercado": 5
    },
@@ -5554,8 +5556,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 165,
-   "pendientes": 2,
+   "senales": 166,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin liquidar": 1
@@ -5920,8 +5922,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 165,
-   "pendientes": 2,
+   "senales": 166,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 35,
     "sin precio": 1
@@ -6286,8 +6288,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 36,
-   "pendientes": 0,
+   "senales": 37,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 11
    },
@@ -6647,8 +6649,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 36,
-   "pendientes": 0,
+   "senales": 37,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 11
    },
@@ -7033,75 +7035,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 353,
-   "pendientes": 10,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 82,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 254,
-    "roi": -33.1,
-    "z": -4.67,
-    "acierto": 25.6,
-    "ganancia_u": -84.15,
-    "clv": -15.78,
-    "n_clv": 242
+    "n": 256,
+    "roi": -33.3,
+    "z": -4.72,
+    "acierto": 25.4,
+    "ganancia_u": -85.15,
+    "clv": -15.85,
+    "n_clv": 243
    },
    "cierre": {
-    "n": 373,
-    "roi": -18.3,
-    "z": -2.66,
-    "acierto": 31.1,
-    "ganancia_u": -68.3
+    "n": 377,
+    "roi": -17.8,
+    "z": -2.6,
+    "acierto": 31.3,
+    "ganancia_u": -67.26
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45524263",
-     "nombre": "20:11",
-     "inicio": "2026-12-30T20:11:00Z",
-     "sel": "Seriously Wicked",
-     "mercado": "win None",
-     "cuota": 2.7,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.7,
-      "viento_mph": 7.2,
-      "racha_kmh": 16.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.6,
-      "humedad": 51,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45524264",
-     "nombre": "20:39",
-     "inicio": "2026-12-30T20:39:00Z",
-     "sel": "Kingside",
-     "mercado": "win None",
-     "cuota": 1.75,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 11.7,
-      "viento_mph": 7.2,
-      "racha_kmh": 16.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.6,
-      "humedad": 51,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525593",
      "nombre": "22:19",
@@ -7383,6 +7341,50 @@
       "nieve_cm": 0.0,
       "temp_c": -0.4,
       "humedad": 83,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525620",
+     "nombre": "02:25",
+     "inicio": "2026-12-31T02:25:00Z",
+     "sel": "Take The Helm",
+     "mercado": "win None",
+     "cuota": 2.98,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 5.8,
+      "viento_mph": 3.6,
+      "racha_kmh": 11.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": -0.6,
+      "humedad": 87,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525619",
+     "nombre": "02:55",
+     "inicio": "2026-12-31T02:55:00Z",
+     "sel": "Annelle",
+     "mercado": "win None",
+     "cuota": 3.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.8,
+      "viento_mph": 3.6,
+      "racha_kmh": 11.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": -0.6,
+      "humedad": 87,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7765,16 +7767,16 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 770,
-   "pendientes": 37,
+   "pendientes": 36,
    "sin_apuesta": {
     "sin mercado": 337,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 395,
-    "roi": -21.9,
+    "n": 396,
+    "roi": -21.8,
     "z": -4.73,
-    "acierto": 30.4,
+    "acierto": 30.3,
     "ganancia_u": -86.35,
     "clv": -6.35,
     "n_clv": 362
@@ -7789,28 +7791,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525408",
-     "nombre": "19:06",
-     "inicio": "2026-12-30T19:06:00Z",
-     "sel": "Cascade Hela",
-     "mercado": "win None",
-     "cuota": 1.86,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 14.2,
-      "viento_mph": 8.8,
-      "racha_kmh": 28.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 5.6,
-      "humedad": 86,
-      "lluvia_previa_24h": 0.1,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525406",
      "nombre": "19:22",
@@ -8082,6 +8062,28 @@
      "sel": "Bit Steep",
      "mercado": "win None",
      "cuota": 2.14,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 17.1,
+      "viento_mph": 10.6,
+      "racha_kmh": 41.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.4,
+      "humedad": 35,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526283",
+     "nombre": "02:35",
+     "inicio": "2026-12-31T02:35:00Z",
+     "sel": "Delta Devere",
+     "mercado": "win None",
+     "cuota": 1.67,
      "res": "n",
      "g": 0.0,
      "tiempo": {
