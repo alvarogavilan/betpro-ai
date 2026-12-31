@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401918098-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-31T00:31:55.606Z",
+ "inicio": "2026-12-31T00:31:55.000Z",
+ "partido": "Duke Blue Devils @ Georgia Tech Yellow Jackets",
+ "seleccion": "Menos de 152,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.62,
+ "resolver": {
+  "evento": "401918098",
+  "linea": 152.5,
+  "otras": [
+   150.5,
+   148.5
+  ]
+ },
+ "num": 1,
+ "msg": 472
+}
