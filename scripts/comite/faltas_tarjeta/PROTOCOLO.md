@@ -30,3 +30,9 @@ Jugadores que ACABARON con 5 o más faltas: cuántos vieron tarjeta y qué habr�
 - Antes del partido: de 50 variantes, NINGUNA gana con z > 1 y muestra suficiente en ENTRENO y ELEGIR. No pasa nada al ciego; noviembre-diciembre solo se usa para la suma del año, sin elegir nada. ESPN dejó de publicar el árbitro en octubre de 2026: las señales con árbitro solo tienen datos hasta septiembre.
 - En directo: queda el modelo completo (mejor log-loss en ELEGIR). El ciego comprueba su calibración una vez.
 - Cambios sobre el protocolo hechos antes del ciego: sin porteros en los modelos; se añade «acaba de hacer falta» y la zona de la falta. El relato no trae avisos verbales.
+
+## Resultado (31/12/2026)
+**No aprueba nada.** 20.190 partidos con relato, 454.384 faltas. Tras la falta 1/2/3/4/5+ sin tarjeta, el jugador la ve DESPUÉS el 12,7 / 11,7 / 11,0 / 10,1 / 8,4 % de las veces (antes del 80: 14,3 / 13,6 / 13,2 / 12,9 / 11,7 %; desde el 80: 2,7 / 2,8 / 3,3 / 3,4 / 3,1 %). El 20-45 % «a partido acabado» incluye la tarjeta sacada en esa misma falta.
+Reiteración: existe pero es pequeña. A igual minuto, jugador, árbitro y puesto, los momios de tarjeta en la 4.ª falta son ×1,17 (z 4,9) y en la 5.ª ×1,24 (z 4,0) frente a la 1.ª. Pesan más el minuto y dónde fue (campo propio 21 %, presión arriba 10,5 %).
+El modelo está bien calibrado a ciegas (prevé 27,0 y sale 27,4; prevé 32,2 y sale 34,3), pero sirve para saber la cuota mínima, no hay prueba de que alguna casa la pague.
+Precios: ninguna cuota en directo real. La de DraftKings es previa y las señales son de días anteriores más la alineación; la hora que guarda ESPN es posterior al partido y no prueba cuándo se tomó, por eso se repite con la de apertura.

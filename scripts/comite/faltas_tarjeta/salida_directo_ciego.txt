@@ -1,0 +1,86 @@
+partidos 20190 {'C': 3014, 'E': 11484, 'L': 5692} faltas 453725 fotos 3387201
+
+Hizo la falta k y NO se la sacaron: % que ve tarjeta DESPUÉS (y sigue contando si lo cambian)
+k         1     2     3     4     5
+b                                  
+0-15   19.3  22.0  24.8  18.2   NaN
+15-30  16.7  19.6  22.1  21.6  37.5
+30-45  13.6  15.0  16.8  17.2  20.4
+45-60  10.9  11.6  12.9  14.0  13.4
+60-75   8.4   8.8   9.7  10.9  10.2
+75-80   7.0   7.5   6.7   7.7   6.4
+80+     2.6   2.8   3.3   3.3   3.1
+k            1        2       3       4      5
+b                                             
+0-15   58182.0   4683.0   254.0    11.0    NaN
+15-30  47293.0  12259.0  1767.0   167.0    8.0
+30-45  45747.0  20420.0  5008.0   854.0  137.0
+45-60  33742.0  19290.0  6797.0  1709.0  419.0
+60-75  28970.0  15469.0  6310.0  2000.0  591.0
+75-80  10684.0   4848.0  1876.0   637.0  235.0
+80+    36500.0  15909.0  6279.0  2168.0  839.0
+
+% de faltas que se llevan la tarjeta EN ESE lance, por orden de falta y minuto
+k         1     2     3     4     5
+b                                  
+0-15    5.7   7.3   9.9   8.3   NaN
+15-30  10.2  11.4  14.3  15.2  20.0
+30-45  13.8  14.4  16.4  20.0  16.5
+45-60  13.2  13.9  13.8  15.0  19.3
+60-75  16.5  17.7  18.0  19.6  21.4
+75-80  16.5  18.6  20.4  23.2  20.9
+80+    17.3  19.0  20.3  20.0  21.2
+
+P(tarjeta en la falta): multiplicador de momios frente a la 1.ª falta (z)
+  sin controlar                k2 ×1.27 (z +23.9) k3 ×1.47 (z +25.1) k4 ×1.66 (z +18.9) k5 ×1.84 (z +12.9)
+  minuto y marcador            k2 ×1.03 (z +2.9) k3 ×1.06 (z +3.6) k4 ×1.12 (z +4.0) k5 ×1.16 (z +3.1)
+  + jugador, árbitro, puesto   k2 ×1.03 (z +2.5) k3 ×1.07 (z +4.1) k4 ×1.16 (z +5.0) k5 ×1.25 (z +4.4)
+  resto: rapida +0.07 (z +4.3) propio +0.77 (z +69.7) banda +0.53 (z +47.2) area +0.80 (z +19.5) mano_u_otra -0.93 (z -25.6) m1 +3.29 (z +39.1) m2 -2.16 (z -25.3) m80 +0.13 (z +6.2) gan -0.07 (z -6.0) per +0.12 (z +10.4) d2 -0.15 (z -10.8) tm +0.11 (z +22.5) tr +0.03 (z +7.8) sup +0.31 (z +2.1) ly +0.49 (z +7.5) lf -0.23 (z -6.9) su -0.16 (z -2.7) ar +0.55 (z +10.3) lg +0.49 (z +12.6) ey +0.06 (z +1.8) rs -0.07 (z -1.5) p_cen +0.78 (z +5.2) p_lat +0.73 (z +4.9) p_med +0.65 (z +4.3) p_ban +0.55 (z +3.6) p_del +0.25 (z +1.6) ape -0.03 (z -1.8)
+
+El mismo jugador en sus otros partidos (≥ 20 faltas): real / esperado
+  falta 1: n 247817 real 12.2% esperado 12.7% ×0.96 z -7.7
+  falta 2: n 93739 real 15.1% esperado 14.6% ×1.04 z +4.6
+  falta 3: n 29768 real 17.2% esperado 15.4% ×1.12 z +8.9
+  falta 4: n 8191 real 19.2% esperado 15.8% ×1.22 z +8.6
+  falta 5: n 1981 real 20.9% esperado 15.9% ×1.32 z +6.3
+  falta 6: n 519 real 18.7% esperado 15.3% ×1.22 z +2.2
+
+Dónde fue la falta: % con tarjeta en el lance y % después si no
+                            n   esta  luego
+z                                          
+banda                   93064  0.174  0.128
+campo propio            84171  0.210  0.133
+campo rival (presión)  253746  0.103  0.118
+otra                    19169  0.043  0.112
+área                     3575  0.237  0.146
+
+E: log-loss solo jugador+tiempo 0.34344 · + faltas 0.34321 · + todo 0.34297 (n 1924430, real 11.58% previsto 11.58%)
+
+L: log-loss solo jugador+tiempo 0.33621 · + faltas 0.33595 · + todo 0.33580 (n 955554, real 11.24% previsto 11.18%)
+
+C: log-loss solo jugador+tiempo 0.32424 · + faltas 0.32409 · + todo 0.32404 (n 507217, real 10.64% previsto 10.89%)
+coeficientes (tipificados) {'lt': 0.526, 't': 0.046, 'sup': 0.06, 'sj': -0.011, 'ly': 0.142, 'lf': 0.149, 'ar': 0.059, 'lg': 0.133, 'ey': 0.025, 'rs': 0.059, 'p_cen': 0.092, 'p_lat': 0.041, 'p_med': 0.054, 'p_ban': -0.006, 'p_del': -0.102, 'k1': 0.046, 'k2': 0.028, 'k3': 0.015, 'k4': -0.001, 'kt': 0.006, 'k10': 0.021, 'jf': -0.016, 'jft': 0.037, 'su': -0.024, 'ksu': -0.002, 'kar': 0.009, 'gan': -0.001, 'per': 0.018, 'd2': -0.079, 'gt': 0.015, 'pt': 0.022, 'tm': 0.004, 'tr': 0.034, 'ape': -0.008}
+
+Calibración del modelo completo
+  fotos E 2.4→2.8 (53391) | 4.6→4.7 (283837) | 8.0→8.0 (501663) | 12.4→12.3 (574217) | 17.2→17.2 (354027) | 21.9→22.3 (127766) | 26.7→27.7 (26300) | 31.9→31.7 (3211)
+  fotos L 2.4→2.8 (32331) | 4.6→4.8 (155225) | 8.0→8.0 (259494) | 12.4→12.3 (276069) | 17.2→17.2 (162048) | 21.9→22.6 (56962) | 26.8→27.7 (11907) | 31.9→34.7 (1512)
+  fotos C 2.4→2.8 (18748) | 4.6→4.5 (86591) | 8.0→7.7 (141846) | 12.3→11.9 (145894) | 17.2→17.0 (81279) | 21.9→21.5 (27201) | 26.7→27.3 (5125) | 31.9→34.9 (533)
+  tras falta sin tarjeta E 2.1→1.2 (20864) | 4.5→5.1 (26048) | 8.0→8.5 (41819) | 12.5→12.7 (55138) | 17.3→16.9 (43227) | 22.2→21.7 (23873) | 27.0→27.2 (8567) | 32.3→32.5 (2237) | 42.3→38.2 (34)
+  tras falta sin tarjeta L 2.1→1.2 (10990) | 4.5→5.3 (13963) | 8.0→8.5 (22268) | 12.4→12.3 (27658) | 17.3→17.3 (20633) | 22.1→22.8 (11155) | 27.0→26.7 (3923) | 32.4→32.4 (1015)
+  tras falta sin tarjeta C 1.6→0.9 (5821) | 4.6→5.1 (7471) | 8.0→8.2 (12325) | 12.4→11.9 (14821) | 17.3→16.8 (10533) | 22.1→20.8 (5365) | 27.0→27.4 (1866) | 32.2→34.3 (431)
+
+DINERO ESTIMADO 2026 (sin cuotas reales): tras la falta k sin tarjeta, 50 € por apuesta. «Lista» = la casa cuenta las faltas; «simple» = solo mira jugador, árbitro y tiempo
+  falta 1, antes del 80                      n 64215 acierta 13.7% (modelo 13.9%) mínima  7.54 | margen 10%: lista -10% simple -6% (-193234 €, z -5.6) margen 20%: lista -17% simple -14% (-444694 €, z -14.0) margen 30%: lista -23% simple -20% (-657467 €, z -22.4)
+  falta 2, antes del 80                      n 22050 acierta 12.9% (modelo 13.1%) mínima  7.96 | margen 10%: lista -10% simple -1% (-10340 €, z -0.5) margen 20%: lista -18% simple -9% (-101353 €, z -5.2) margen 30%: lista -24% simple -16% (-178365 €, z -9.8)
+  falta 3, antes del 80                      n  6277 acierta 12.5% (modelo 12.9%) mínima  8.26 | margen 10%: lista -12% simple +3% (+9898 €, z +0.8) margen 20%: lista -19% simple -5% (-17081 €, z -1.6) margen 30%: lista -26% simple -13% (-39909 €, z -4.0)
+  falta 4, antes del 80                      n  1514 acierta 12.7% (modelo 11.8%) mínima  8.12 | margen 10%: lista +2% simple +15% (+11289 €, z +1.7) margen 20%: lista -6% simple +5% (+4040 €, z +0.7) margen 30%: lista -14% simple -3% (-2094 €, z -0.4)
+  falta 5+, antes del 80                     n   402 acierta 11.2% (modelo 11.1%) mínima  9.20 | margen 10%: lista -5% simple +7% (+1416 €, z +0.4) margen 20%: lista -13% simple -2% (-377 €, z -0.1) margen 30%: lista -19% simple -9% (-1894 €, z -0.6)
+  3+ faltas antes del 45                     n  2029 acierta 18.3% (modelo 18.2%) mínima  5.62 | margen 10%: lista -6% simple +17% (+17702 €, z +2.6) margen 20%: lista -14% simple +8% (+7773 €, z +1.2) margen 30%: lista -21% simple -1% (-629 €, z -0.1)
+  2+ faltas antes del 30                     n  5429 acierta 19.6% (modelo 19.6%) mínima  5.25 | margen 10%: lista -9% simple +10% (+28377 €, z +2.9) margen 20%: lista -16% simple +1% (+3391 €, z +0.4) margen 30%: lista -23% simple -7% (-17750 €, z -2.1)
+  2 faltas en 10 min antes del 60            n  6616 acierta 16.5% (modelo 17.2%) mínima  6.26 | margen 10%: lista -14% simple +4% (+12562 €, z +1.1) margen 20%: lista -21% simple -5% (-16051 €, z -1.5) margen 30%: lista -27% simple -12% (-40263 €, z -4.2)
+  desde el 80, cualquier falta               n 17500 acierta  2.7% (modelo  2.8%) mínima 37.47 | margen 10%: lista -31% simple -38% (-331907 €, z -11.8) margen 20%: lista -37% simple -43% (-377165 €, z -14.6) margen 30%: lista -41% simple -47% (-415460 €, z -17.4)
+  desde el 80, 3+ faltas                     n  2654 acierta  3.8% (modelo  3.2%) mínima 26.80 | margen 10%: lista -16% simple -18% (-23997 €, z -2.0) margen 20%: lista -23% simple -25% (-33056 €, z -3.0) margen 30%: lista -29% simple -31% (-40721 €, z -4.0)
+  modelo ≥ 20%                               n 15231 acierta 23.7% (modelo 23.9%) mínima  4.35 | margen 10%: lista -10% simple +1% (+7589 €, z +0.5) margen 20%: lista -18% simple -7% (-56506 €, z -4.2) margen 30%: lista -24% simple -15% (-110740 €, z -9.0)
+  modelo ≥ 25%                               n  4593 acierta 28.0% (modelo 28.0%) mínima  3.68 | margen 10%: lista -9% simple +2% (+4212 €, z +0.6) margen 20%: lista -17% simple -7% (-15276 €, z -2.4) margen 30%: lista -23% simple -14% (-31767 €, z -5.4)
+  modelo ≥ 30%                               n   875 acierta 33.3% (modelo 32.4%) mínima  3.10 | margen 10%: lista -7% simple +4% (+1968 €, z +0.7) margen 20%: lista -14% simple -4% (-1842 €, z -0.7) margen 30%: lista -21% simple -12% (-5066 €, z -2.2)
+  modelo ≥ 35%                               n    94 acierta 42.6% (modelo 37.4%) mínima  2.42 | margen 10%: lista +3% simple +16% (+763 €, z +1.0) margen 20%: lista -5% simple +7% (+308 €, z +0.4) margen 30%: lista -12% simple -2% (-78 €, z -0.1)
