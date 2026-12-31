@@ -1,0 +1,52 @@
+# Solo descarga (manual): cuotas de jugador de baloncesto de la API pública de ESPN y jugada a jugada abierto de sportsdataverse.
+# Estudio: scripts/comite/disciplina_basket. Sube a la release biblioteca-datos (discb__*). No envía nada.
+name: disciplina-basket-datos
+on:
+  workflow_dispatch:
+    inputs:
+      que:
+        description: 'props | pbp'
+        default: 'props'
+      matriz:
+        description: 'JSON. props: [{"l":"nba","a":"20251001","b":"20260630"}]. pbp: [{"l":"nba","y":"2026","m":"todo"}]'
+        default: '[]'
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        x: ${{ fromJSON(inputs.matriz) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+      QUE: ${{ inputs.que }}
+      L: ${{ matrix.x.l }}
+      A: ${{ matrix.x.a }}
+      B: ${{ matrix.x.b }}
+      Y: ${{ matrix.x.y }}
+      M: ${{ matrix.x.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/disciplina_basket }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Descargar
+        run: |
+          mkdir -p d; D=scripts/comite/disciplina_basket
+          if [ "$QUE" = props ]; then
+            python3 -I $D/descarga_props.py "$L" "$A" "$B" "d/discb__props_${L}_$A.jsonl.gz" 2>&1 | tee "d/discb__log_props_${L}_$A.txt"
+          else
+            pip -q install pandas pyarrow
+            T=espn_${L}_pbp; gh release view "$T" -R sportsdataverse/sportsdataverse-data --json assets --jq '.assets[].name' | head -40
+            mkdir e; gh release download "$T" -R sportsdataverse/sportsdataverse-data -p "play_by_play_$Y.parquet" -D e
+            python3 -I $D/descarga_pbp.py "e/play_by_play_$Y.parquet" "d/discb__pbp_${L}_$Y.parquet" "$M" 2>&1 | tee "d/discb__log_pbp_${L}_$Y.txt"
+          fi
+          ls -la d
+      - name: Subir
+        if: always()
+        run: for f in d/*; do for k in 1 2 3; do gh release upload biblioteca-datos "$f" -R "${{ github.repository }}" --clobber && break; sleep 10; done; done
