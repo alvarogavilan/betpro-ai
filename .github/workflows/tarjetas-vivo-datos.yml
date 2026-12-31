@@ -6,7 +6,7 @@ on:
       minutos: { description: 'minutos de escucha (≤ 42)', default: '40' }
   push:
     branches: [agente-tarj-mercado]
-    paths: ['scripts/comite/tarjeta_forzada/mercado/vivo200.py', '.github/workflows/tarjetas-vivo-datos.yml']
+    paths: ['scripts/comite/tarjeta_forzada/mercado/vivo.py']
 permissions:
   contents: write
 jobs:
@@ -18,8 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/comite/tarjeta_forzada/mercado }
       - name: Escuchar
-        run: |
-          if [ "${{ github.event_name }}" = push ]; then python3 scripts/comite/tarjeta_forzada/mercado/vivo200.py d; else python3 scripts/comite/tarjeta_forzada/mercado/vivo.py d "$MINUTOS"; fi
+        run: python3 scripts/comite/tarjeta_forzada/mercado/vivo.py d "$MINUTOS"
       - name: Subir a la release
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
