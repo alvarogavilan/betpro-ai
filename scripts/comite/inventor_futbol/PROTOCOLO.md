@@ -1,0 +1,20 @@
+# Protocolo del inventor de fútbol (31/12/2026, escrito y subido ANTES de mirar resultados)
+Se prueban 31 ideas de `IDEAS.md` con el lado YA fijado por la causa. Cada fila cuenta como una prueba.
+
+## Paso 1: ¿se nota en el deporte?
+- Partido: lo esperado sale de un modelo sin cuotas (goles a favor y en contra de cada equipo con olvido, Elo, liga, casa), ajustado en todos los partidos. Se mira resto de margen o de goles en la dirección anunciada. «Se nota» = z ≥ 2.
+- Jugador (TM 2012-26): lo esperado sale de una logística con su tasa de goles anterior, posición, minutos previos, casa y fuerza de los equipos. Titulares. Cociente real/esperado y z.
+## Paso 2: ¿lo descuenta la cuota?
+- Partido: cierre de Bet365; si no hay, cierre de Pinnacle (1X2, 2012-19). Goles y hándicap antes de 2019: solo existe la media del mercado → se dice «estimada».
+- Jugador: «Marca en cualquier momento» de DraftKings, ago-dic 2026, titulares. Se compara con TODOS los titulares de la misma banda de cuota (para saber si quita el margen) y se da la ganancia real.
+## Variantes (lado fijado)
+P01 empate; menos · P02 empate; menos · P03 más; en contra AH · P04 más; en contra AH · P05 en contra AH · P06 en contra AH · P07 en contra AH; más · P08 en contra AH · P09 en contra AH · P10 menos; empate · P11 en contra AH · P12 en contra AH; menos · P13 en contra AH; más · P14 menos · P15 a favor AH · P16 más; en contra del filial fuera (AH) · P17 menos; local AH · P18 en contra AH · P19 en contra AH · P20 en contra AH · P21 menos 1.ª parte · J01-J07 marca · E01-E03 solo paso 1 (no hay cuotas de directo). Total: 31 ideas, 41 filas.
+Definiciones exactas en `partidos.py` y `jugadores.py` (constantes arriba del fichero), escritas con las de `IDEAS.md`.
+- Titular habitual: ≥ 5 de los últimos 10 onces de liga. Portero titular: ≥ 60 % de los últimos 20 onces; suplente: otro distinto; tercero/debutante: no ha sido titular con el club en 365 días. Lanzador: quien marcó más de los últimos 5 penaltis del equipo en 400 días (mínimo 2); sustituto: el siguiente que haya marcado alguno en 3 años (en cualquier club) y es titular.
+- Finales: última ronda de copa nacional, liga europea o supercopa. Parón: ≥ 10 días sin liga por fechas FIFA (sep, oct, nov, mar).
+## Fases
+ENTRENO jul-2012 a jun-2018 · ELEGIR jul-2018 a jun-2022 · CIEGO jul-2022 a dic-2026. Pasa al ciego: ROI > 0 y z > 1 en ENTRENO y en ELEGIR. Regla rara (< 100 casos por fase): ENTRENO + ELEGIR juntos con z ≥ 1,5 y ROI > 0 en los dos. El ciego se enseña solo de lo que pasa; del resto se enseña al final como dato, sin valor de prueba.
+Aprueba: ciego con ROI > 0 y z ≥ 2 (n ≥ 100), o, si es rara, toda la familia z ≥ 2 con cuota real, paso 1 con z ≥ 3 y ciego en positivo. Después: cuota 3 % peor, sin los 3 mejores días, cortes vecinos.
+DraftKings (5 meses): una sola fase; nada aprueba con 5 meses, como mucho «papel».
+Último año: del 1/1/2026 al 31/12/2026 con 50 € por apuesta (TM llega a may-2026; se dice).
+Se cuentan todas las filas y cuántas saldrían por azar.
