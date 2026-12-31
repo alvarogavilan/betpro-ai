@@ -1,27 +1,119 @@
-piloto-carrera 6508 con parrilla 6050
+2026: filas 506 parrilla wiki 497 coincide con la otra fuente 0.957
+piloto-carrera 6508 con parrilla 6421
 sin casar {'schumacher': 20, 'senna': 20, 'delarosa': 20, 'vandergarde': 19, 'fittipaldi': 2, 'karthikeyan': 1, 'dambrosio': 1, 'stroll': 1}
 
 EFECTO: sancionado frente a la media de quien sale en ese mismo puesto
-todos los sancionados                          n 164  puestos ganados sobre lo normal +3.32 (z+8.2)   top 10: 46% frente a 20% normal (z+7.2)
-clasificó ≤ 10.º                               n  90  puestos ganados sobre lo normal +3.66 (z+6.0)   top 10: 61% frente a 29% normal (z+6.4)
-forma ≤ 8 (5 últimas clasificaciones)          n  68  puestos ganados sobre lo normal +4.77 (z+6.6)   top 10: 68% frente a 28% normal (z+7.0)
-forma ≤ 5                                      n  38  puestos ganados sobre lo normal +5.07 (z+4.7)   top 10: 71% frente a 30% normal (z+5.4)
-forma 8-20                                     n  91  puestos ganados sobre lo normal +2.21 (z+4.8)   top 10: 30% frente a 14% normal (z+3.4)
-forma ≤ 8, circuito fácil                      n  33  puestos ganados sobre lo normal +4.14 (z+3.9)   top 10: 64% frente a 26% normal (z+4.3)
-forma ≤ 8, circuito difícil                    n  19  puestos ganados sobre lo normal +6.18 (z+4.2)   top 10: 84% frente a 31% normal (z+5.4)
+todos los sancionados                          n 188  puestos ganados sobre lo normal +3.61 (z+9.6)   top 10: 48% frente a 20% normal (z+8.2)
+clasificó ≤ 10.º                               n 104  puestos ganados sobre lo normal +3.96 (z+7.1)   top 10: 63% frente a 30% normal (z+7.4)
+forma ≤ 8 (5 últimas clasificaciones)          n  79  puestos ganados sobre lo normal +5.23 (z+8.1)   top 10: 72% frente a 29% normal (z+8.4)
+forma ≤ 5                                      n  46  puestos ganados sobre lo normal +5.60 (z+6.0)   top 10: 76% frente a 30% normal (z+6.8)
+forma 8-20                                     n 104  puestos ganados sobre lo normal +2.37 (z+5.5)   top 10: 30% frente a 14% normal (z+3.7)
+forma ≤ 8, circuito fácil                      n  40  puestos ganados sobre lo normal +4.67 (z+5.1)   top 10: 70% frente a 28% normal (z+5.5)
+forma ≤ 8, circuito difícil                    n  23  puestos ganados sobre lo normal +6.72 (z+5.3)   top 10: 87% frente a 30% normal (z+6.6)
 
 por tramo de salida (forma ≤ 8):
            n  top10  top6  podio  normal10
 tr                                        
-(0, 10]   12   0.83  0.75   0.42      0.66
-(10, 15]  23   0.74  0.57   0.13      0.34
-(15, 25]  33   0.58  0.42   0.09      0.09
+(0, 10]   16   0.88  0.81   0.31      0.67
+(10, 15]  25   0.76  0.52   0.12      0.33
+(15, 25]  38   0.63  0.45   0.13      0.09
 
-Sancionados por circuito: {'Circuit de Spa-Francorchamps': 19, 'Autodromo Nazionale Monza': 18, 'Circuit of the Americas': 14, 'Silverstone Circuit': 13, 'Autodromo Jose Carlos Pace': 13, 'Red Bull Ring': 8, 'Suzuka International Racing Course': 7, 'Sochi Autodrom': 7}
-por año {2012: 18, 2013: 4, 2014: 14, 2015: 10, 2016: 15, 2017: 15, 2018: 12, 2019: 6, 2020: 4, 2021: 19, 2022: 27, 2023: 7, 2024: 8, 2025: 5}
-            f                          circ             piloto   q    gr  forma  position    status
-10 2025-06-15     Circuit Gilles-Villeneuve       Yuki Tsunoda  11  18.0   14.0      12.0    Lapped
-7  2025-07-06           Silverstone Circuit     Oliver Bearman   8  18.0   16.0      11.0  Finished
-4  2025-09-07     Autodromo Nazionale Monza     Lewis Hamilton   5  10.0    8.8       6.0  Finished
-6  2025-10-26  Autodromo Hermanos Rodriguez       Carlos Sainz   7  12.0   10.6      17.0   Retired
-13 2025-11-30  Lusail International Circuit  Gabriel Bortoleto  14  19.0   16.8      13.0  Finished
+Sancionados por circuito: {'Circuit de Spa-Francorchamps': 21, 'Autodromo Nazionale Monza': 20, 'Circuit of the Americas': 18, 'Autodromo Jose Carlos Pace': 17, 'Silverstone Circuit': 13, 'Baku City Circuit': 9, 'Red Bull Ring': 8, 'Suzuka International Racing Course': 7}
+por año {2012: 18, 2013: 4, 2014: 14, 2015: 10, 2016: 15, 2017: 15, 2018: 12, 2019: 6, 2020: 4, 2021: 19, 2022: 27, 2023: 7, 2024: 8, 2025: 5, 2026: 24}
+              f                          circ             piloto   q    gr  forma  position    status
+5712 2025-06-15     Circuit Gilles-Villeneuve       Yuki Tsunoda  11  18.0   14.0      12.0    Lapped
+5749 2025-07-06           Silverstone Circuit     Oliver Bearman   8  18.0   16.0      11.0  Finished
+5826 2025-09-07     Autodromo Nazionale Monza     Lewis Hamilton   5  10.0    8.8       6.0  Finished
+5908 2025-10-26  Autodromo Hermanos Rodriguez       Carlos Sainz   7  12.0   10.6      17.0   Retired
+5975 2025-11-30  Lusail International Circuit  Gabriel Bortoleto  14  19.0   16.8      13.0  Finished
+6209 2026-07-19  Circuit de Spa-Francorchamps       Isack Hadjar  10  21.0    6.2       6.0       NaN
+6202 2026-07-19  Circuit de Spa-Francorchamps       Lando Norris   3  13.0    5.4       7.0       NaN
+6279 2026-09-06     Autodromo Nazionale Monza        Liam Lawson  14  23.0    9.8      14.0       NaN
+6272 2026-09-06     Autodromo Nazionale Monza     Kimi Antonelli   7  19.0    2.6       1.0       NaN
+6318 2026-09-26             Baku City Circuit       Carlos Sainz   9  16.0   16.4      10.0       NaN
+6316 2026-09-26             Baku City Circuit       Pierre Gasly   7  12.0   10.0      18.0       NaN
+6311 2026-09-26             Baku City Circuit    Charles Leclerc   2   7.0    4.6       4.0       NaN
+6346 2026-10-04  Sepang International Circuit   Franco Colapinto  15  21.0   10.8      13.0       NaN
+6347 2026-10-04  Sepang International Circuit     Arvid Lindblad  16  22.0   10.8      10.0       NaN
+6334 2026-10-04  Sepang International Circuit       Isack Hadjar   3   8.0    7.0       5.0       NaN
+6370 2026-10-11     Marina Bay Street Circuit    Fernando Alonso  17  23.0   17.6      16.0       NaN
+6359 2026-10-11     Marina Bay Street Circuit     George Russell   6  19.0    3.8       9.0       NaN
+6388 2026-10-25       Circuit of the Americas  Gabriel Bortoleto  13  21.0   13.0      13.0       NaN
+6393 2026-10-25       Circuit of the Americas       Lance Stroll  18  23.0   19.6      15.0       NaN
+6389 2026-10-25       Circuit of the Americas   Franco Colapinto  14  20.0   11.6      21.0       NaN
+6384 2026-10-25       Circuit of the Americas     Arvid Lindblad   9  14.0   12.2      12.0       NaN
+6435 2026-11-08    Autodromo Jose Carlos Pace     Max Verstappen  16  21.0    3.2       2.0       NaN
+6421 2026-11-08    Autodromo Jose Carlos Pace     George Russell   2   7.0    4.6       4.0       NaN
+6423 2026-11-08    Autodromo Jose Carlos Pace    Charles Leclerc   4  14.0    3.2       8.0       NaN
+6430 2026-11-08    Autodromo Jose Carlos Pace     Lewis Hamilton  11  20.0    3.4       9.0       NaN
+6455 2026-11-22      Las Vegas Street Circuit       Carlos Sainz  14  20.0   15.2       8.0       NaN
+6442 2026-11-22      Las Vegas Street Circuit     Kimi Antonelli   1   6.0    3.4       4.0       NaN
+6448 2026-11-22      Las Vegas Street Circuit      Oscar Piastri   7  17.0    9.0       3.0       NaN
+6449 2026-11-22      Las Vegas Street Circuit        Liam Lawson   8  23.0   11.4      14.0       NaN
+
+MERCADO Kalshi 2025-26 (compra real, comision incluida)
+RACEPODIUM   resto      n 775 precio 0.20 sale 0.17  «Sí» -60.7% (z-11.58)  «No» n285 -8.7% (z-1.36)
+RACEPODIUM   SANCIONADO n  19 precio 0.18 sale 0.16  «Sí» +57.0% (z+0.46)  «No» n11 +16.0% (z+0.72)
+TOP10        resto      n 473 precio 0.49 sale 0.45  «Sí» -10.8% (z-0.90)  «No» n369 -14.6% (z-1.92)
+TOP10        SANCIONADO n  17 precio 0.73 sale 0.76  «Sí» +5.2% (z+0.26)  «No» n17 -52.5% (z-2.33)
+TOP5         resto      n 390 precio 0.35 sale 0.27  «Sí» -57.4% (z-12.83)  «No» n187 -20.2% (z-2.56)
+TOP5         SANCIONADO n  17 precio 0.40 sale 0.41  «Sí» -18.3% (z-0.58)  «No» n14 -28.2% (z-1.34)
+         mercado  sanc           f           piloto                          circ   q    gr   pos  bid  ask     si    gs
+191   RACEPODIUM  True  2025-09-07   Lewis Hamilton     Autodromo Nazionale Monza   5 10.00  6.00 0.04 0.07  False -1.00
+268   RACEPODIUM  True  2025-10-26     Carlos Sainz  Autodromo Hermanos Rodriguez   7 12.00 17.00 0.02 0.05  False -1.00
+933        TOP10  True  2026-07-19     Isack Hadjar  Circuit de Spa-Francorchamps  10 21.00  6.00 0.68 0.72   True  0.36
+934         TOP5  True  2026-07-19     Isack Hadjar  Circuit de Spa-Francorchamps  10 21.00  6.00 0.04 0.08  False -1.00
+935   RACEPODIUM  True  2026-07-19     Isack Hadjar  Circuit de Spa-Francorchamps  10 21.00  6.00 0.00 0.02  False -1.00
+942        TOP10  True  2026-07-19     Lando Norris  Circuit de Spa-Francorchamps   3 13.00  7.00 0.85 0.90   True  0.10
+943         TOP5  True  2026-07-19     Lando Norris  Circuit de Spa-Francorchamps   3 13.00  7.00 0.45 0.49  False -1.00
+944   RACEPODIUM  True  2026-07-19     Lando Norris  Circuit de Spa-Francorchamps   3 13.00  7.00 0.14 0.19  False -1.00
+1106       TOP10  True  2026-09-06      Liam Lawson     Autodromo Nazionale Monza  14 23.00 14.00 0.30 0.39  False -1.00
+1107        TOP5  True  2026-09-06      Liam Lawson     Autodromo Nazionale Monza  14 23.00 14.00 0.02 0.14  False -1.00
+1108  RACEPODIUM  True  2026-09-06      Liam Lawson     Autodromo Nazionale Monza  14 23.00 14.00 0.00 0.01  False -1.00
+1133       TOP10  True  2026-09-06   Kimi Antonelli     Autodromo Nazionale Monza   7 19.00  1.00 0.80 0.88   True  0.13
+1134        TOP5  True  2026-09-06   Kimi Antonelli     Autodromo Nazionale Monza   7 19.00  1.00 0.49 0.52   True  0.86
+1135  RACEPODIUM  True  2026-09-06   Kimi Antonelli     Autodromo Nazionale Monza   7 19.00  1.00 0.20 0.22   True  3.31
+1233       TOP10  True  2026-09-26     Carlos Sainz             Baku City Circuit   9 16.00 10.00 0.25 0.27   True  2.52
+1234        TOP5  True  2026-09-26     Carlos Sainz             Baku City Circuit   9 16.00 10.00 0.02 0.11  False -1.00
+1235  RACEPODIUM  True  2026-09-26     Carlos Sainz             Baku City Circuit   9 16.00 10.00 0.00 0.01  False -1.00
+1239       TOP10  True  2026-09-26     Pierre Gasly             Baku City Circuit   7 12.00 18.00 0.64 0.68  False -1.00
+1240        TOP5  True  2026-09-26     Pierre Gasly             Baku City Circuit   7 12.00 18.00 0.08 0.15  False -1.00
+1241  RACEPODIUM  True  2026-09-26     Pierre Gasly             Baku City Circuit   7 12.00 18.00 0.02 0.04  False -1.00
+1254       TOP10  True  2026-09-26  Charles Leclerc             Baku City Circuit   2  7.00  4.00 0.81 0.85   True  0.16
+1255        TOP5  True  2026-09-26  Charles Leclerc             Baku City Circuit   2  7.00  4.00 0.62 0.66   True  0.48
+1256  RACEPODIUM  True  2026-09-26  Charles Leclerc             Baku City Circuit   2  7.00  4.00 0.41 0.43  False -1.00
+1307       TOP10  True  2026-10-04     Isack Hadjar  Sepang International Circuit   3  8.00  5.00 0.79 0.85   True  0.16
+1308        TOP5  True  2026-10-04     Isack Hadjar  Sepang International Circuit   3  8.00  5.00 0.55 0.63   True  0.55
+1309  RACEPODIUM  True  2026-10-04     Isack Hadjar  Sepang International Circuit   3  8.00  5.00 0.20 0.25  False -1.00
+1364       TOP10  True  2026-10-11   George Russell     Marina Bay Street Circuit   6 19.00  9.00 0.71 0.76   True  0.29
+1365        TOP5  True  2026-10-11   George Russell     Marina Bay Street Circuit   6 19.00  9.00 0.31 0.34  False -1.00
+1366  RACEPODIUM  True  2026-10-11   George Russell     Marina Bay Street Circuit   6 19.00  9.00 0.05 0.07  False -1.00
+1422       TOP10  True  2026-10-25   Arvid Lindblad       Circuit of the Americas   9 14.00 12.00 0.35 0.42  False -1.00
+1423        TOP5  True  2026-10-25   Arvid Lindblad       Circuit of the Americas   9 14.00 12.00 0.01 0.06  False -1.00
+1424  RACEPODIUM  True  2026-10-25   Arvid Lindblad       Circuit of the Americas   9 14.00 12.00 0.00 0.06  False -1.00
+1503       TOP10  True  2026-11-08   Max Verstappen    Autodromo Jose Carlos Pace  16 21.00  2.00 0.81 0.82   True  0.20
+1504        TOP5  True  2026-11-08   Max Verstappen    Autodromo Jose Carlos Pace  16 21.00  2.00 0.56 0.63   True  0.55
+1505  RACEPODIUM  True  2026-11-08   Max Verstappen    Autodromo Jose Carlos Pace  16 21.00  2.00 0.42 0.46   True  1.09
+1523       TOP10  True  2026-11-08   George Russell    Autodromo Jose Carlos Pace   2  7.00  4.00 0.83 0.86   True  0.15
+1524        TOP5  True  2026-11-08   George Russell    Autodromo Jose Carlos Pace   2  7.00  4.00 0.64 0.74   True  0.33
+1525  RACEPODIUM  True  2026-11-08   George Russell    Autodromo Jose Carlos Pace   2  7.00  4.00 0.39 0.40  False -1.00
+1529       TOP10  True  2026-11-08  Charles Leclerc    Autodromo Jose Carlos Pace   4 14.00  8.00 0.81 0.87   True  0.14
+1530        TOP5  True  2026-11-08  Charles Leclerc    Autodromo Jose Carlos Pace   4 14.00  8.00 0.49 0.54  False -1.00
+1531  RACEPODIUM  True  2026-11-08  Charles Leclerc    Autodromo Jose Carlos Pace   4 14.00  8.00 0.19 0.20  False -1.00
+1532       TOP10  True  2026-11-08   Lewis Hamilton    Autodromo Jose Carlos Pace  11 20.00  9.00 0.80 0.83   True  0.19
+1533        TOP5  True  2026-11-08   Lewis Hamilton    Autodromo Jose Carlos Pace  11 20.00  9.00 0.45 0.54  False -1.00
+1534  RACEPODIUM  True  2026-11-08   Lewis Hamilton    Autodromo Jose Carlos Pace  11 20.00  9.00 0.15 0.18  False -1.00
+1572       TOP10  True  2026-11-22   Kimi Antonelli      Las Vegas Street Circuit   1  6.00  4.00 0.87 0.92   True  0.08
+1573        TOP5  True  2026-11-22   Kimi Antonelli      Las Vegas Street Circuit   1  6.00  4.00 0.82 0.87   True  0.14
+1574  RACEPODIUM  True  2026-11-22   Kimi Antonelli      Las Vegas Street Circuit   1  6.00  4.00 0.64 0.65  False -1.00
+1590       TOP10  True  2026-11-22    Oscar Piastri      Las Vegas Street Circuit   7 17.00  3.00 0.69 0.71   True  0.38
+1591        TOP5  True  2026-11-22    Oscar Piastri      Las Vegas Street Circuit   7 17.00  3.00 0.15 0.19   True  3.98
+1592  RACEPODIUM  True  2026-11-22    Oscar Piastri      Las Vegas Street Circuit   7 17.00  3.00 0.03 0.04   True 22.43
+1593       TOP10  True  2026-11-22      Liam Lawson      Las Vegas Street Circuit   8 23.00 14.00 0.62 0.64  False -1.00
+1594        TOP5  True  2026-11-22      Liam Lawson      Las Vegas Street Circuit   8 23.00 14.00 0.09 0.10  False -1.00
+1595  RACEPODIUM  True  2026-11-22      Liam Lawson      Las Vegas Street Circuit   8 23.00 14.00 0.00 0.03  False -1.00
+familia «Sí» completa (53, np.float64(0.1622290952093221), np.float64(0.35730069156046257)) | por carrera-piloto (19, np.float64(0.0806691587034047), np.float64(0.15729221041539654))
+2026, 50 EUR a cada «Sí»: 51 apuestas 23 aciertos 530 EUR; por mercado {'RACEPODIUM': 642, 'TOP10': 44, 'TOP5': -156}
+sancionados de 2026 sin precio de top 10: []
+C3 «No» en circuito difícil: (17, np.float64(-0.21883879013303034), np.float64(-1.0698089564731146)) [['Lewis Hamilton', 'Autodromo Nazionale Monza'], ['Carlos Sainz', 'Autodromo Hermanos Rodriguez'], ['Isack Hadjar', 'Circuit de Spa-Francorchamps'], ['Lando Norris', 'Circuit de Spa-Francorchamps'], ['Liam Lawson', 'Autodromo Nazionale Monza'], ['Kimi Antonelli', 'Autodromo Nazionale Monza'], ['Carlos Sainz', 'Baku City Circuit'], ['Pierre Gasly', 'Baku City Circuit'], ['Charles Leclerc', 'Baku City Circuit'], ['Arvid Lindblad', 'Circuit of the Americas']]
+podio 2026 sin el mejor acierto (Piastri a 0,04): -480 EUR

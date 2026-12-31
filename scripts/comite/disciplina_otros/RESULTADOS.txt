@@ -1,0 +1,26 @@
+SANCIONES, FALTAS Y ÁRBITROS EN OTROS DEPORTES (31/12/2026) — 36 variantes, 0 pasan ENTRENO+ELEGIR, ningún ciego abierto.
+
+1) TABLA DE REGLAS (C = confirmado en la web; N = no confirmado en fuente, de memoria)
+NCAAF   C  Targeting en 2.ª mitad = fuera la 1.ª mitad del siguiente (hasta 2025). 2026: solo a la 2.ª expulsión; 3.ª = partido entero (prueba de un año). ncaa.org/news/2026/3/19/...targeting...
+NFL     C  Nuevo en 2026: 3 faltas de seguridad de la misma categoría = 1 partido de sanción. cbssports.com/nfl/news/nfl-player-safety-penalties-suspension-rule-2026
+NHL     C  Instigador al final del partido: 1 partido automático, revisable; las faltas de partido acumuladas suben la sanción (texto antiguo). nhl.com/ice/page.htm?id=25010 y ?id=24977
+F1      C  12 puntos en 12 meses = 1 carrera; pieza de motor de más = 10 puestos y 5 las siguientes; más de 15 = al fondo. autosport.com/f1/news/fia-superlicence-penalty-points-whos-closest-to-an-f1-race-ban/10777907 y gpfans.com/en/f1-news/1091251
+Rugby   C  Amarilla 10 min; dos amarillas = roja de 20 min con sustituto. world.rugby/news/1000186. Acumulación en Premiership/Top 14: N
+MLB     C  Mánager 1 partido automático sin apelación; el lanzador apela y sigue jugando. mlb.com/mets/news/yohan-ramirez-disciplined-for-pitch-to-rhys-hoskins
+Balonm. C  3.ª exclusión de 2 min = descalificado. eurohandball.com/en/what-we-do/this-is-handball
+Waterp. C  3.ª falta personal = fuera del partido. swiss-aquatics.ch Water-Polo-Rules_06.25.pdf
+Críquet C  4 puntos de demérito en 24 meses = sanción; ritmo lento = multa y puntos del Mundial de Tests, ya no suspende al capitán. aljazeera.com/sports/2026/10/28/... y outlookindia.com
+MotoGP  C  Doble vuelta larga como norma; 5 límites de pista = vuelta larga. crash.net/motogp/news/1090388
+AFL     C  Sanción por jugada, no por acumulación. AFL Tribunal Guidelines 2026
+Fútbol sala, hockey hierba, tenis: N
+Mercado propio de sanciones en Bet365/Betfair para estos deportes: no se ha podido confirmar ninguno.
+
+2) RESULTADOS: ver salida_*.txt. Fases y reglas en PROTOCOLO.md
+A NCAAF targeting (272 casos): el rival marca +0,02 puntos de más en la 1.ª mitad (z 0,0). No existe efecto.
+B NHL revancha: +4,2 minutos de penalización (z 6,0) y +0,2 superioridades, pero +0,03 goles (z 0,4). Existe, no llega al marcador.
+C F1 sancionado: remonta 3,6 puestos más que quien sale ahí (z 9,6), pero Kalshi ya lo paga: puntos 0,73 de precio, sale 0,76 (n 17).
+D MLB: tras tangana hay MENOS golpeados (−0,17) y nada en carreras (z 0,6).
+E NFL: la «cuadrilla que pita interferencias» no tiene memoria (r 0,003, n 5.026); sujeción ofensiva sí (r 0,15) y no mueve el total (r −0,02).
+F NHL en directo, 5 contra 3 o doble menor: 0,74 goles en 5 min frente a ~0,5 y el precio ya ha subido al minuto.
+ERROR ENCONTRADO en base.pkl: el «ganador» de la NHL (mh/ma) hasta 2022 es a 60 minutos (suma 0,80-0,84, falta el empate). Si se liquida con prórroga sale +23 % falso.
+SIN PROBAR: rugby (no hay tarjetas ni cuotas en casa; descarga.py lo baja, pero no se ha ejecutado).
