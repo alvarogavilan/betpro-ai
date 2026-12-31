@@ -37,3 +37,9 @@ En R1, con el marcador del descanso: 2.ª parte del local (goles y resultado) fr
 ## D. Otros deportes entre países (descriptivo salvo lo que tenga cuota)
 Rugby: resultados de ESPN 2008-26, Elo propio, residuo del visitante extranjero en Johannesburgo, Pretoria y Bloemfontein frente a Durban, Ciudad del Cabo y Gqeberha. Sin cuotas libres. NBA, MLB y NFL en Ciudad de México: base.pkl, Más/Menos (n muy corto). Críquet: cricsheet, Johannesburgo y Centurion frente a la costa, visitantes de fuera.
 **No se puede probar**: día de llegada a la altura, edad de la plantilla (no hay plantillas de estos partidos).
+
+## Añadido 1 (31/12/2026, tras cerrar B y A, antes de mirar ningún precio en directo)
+B: ninguna regla pasó a ciego; R1 abierta solo a título informativo. En A salió claro que el local de altura mete más en la 2.ª parte y gana la 2.ª parte más de lo normal (sobre todo si va perdiendo). Se prueba con PRECIO REAL en directo de Polymarket 2026 (`fisico_otros__poly_fisico.jsonl.gz`, serie cada 5 min) y con cuota ESTIMADA (Poisson de la cuota previa) 2021-26.
+Precio: el último entre los minutos 55 y 60 desde la hora de inicio (descanso; antes de que arranque la 2.ª parte y después de que acabe la 1.ª), + 1,5 céntimos + comisión 0,03·p·(1−p). Se excluyen precios < 0,03 o > 0,97.
+Seis variantes: {empate al descanso → gana el local · pierde el local por 1 → no gana el visitante · cualquier marcador → gana el local} × {entre países, R1 · dentro de liga (Bolivia, Ecuador, Perú, Colombia, México), visitante de llano y D ≥ 2.000}. Control: las mismas con |D| < 500.
+Fases (solo hay 2026): ENTRENO hasta 30/04/2026 · ELEGIR hasta 31/08/2026 · CIEGO desde 01/09/2026. Mismo listón de paso (ROI > 0 en las dos y z conjunta ≥ 1). Con tan pocos meses, lo máximo que puede salir de aquí es «papel».

@@ -1,0 +1,67 @@
+partidos entre países con cuota 3904 · R11 coeficientes [ 0.093  1.206 -0.067] error [0.067 0.084 0.058]
+
+### R1 llano, D ≥ 2.000 · gana 60.4 % · cuota 54.8 % (n 164)
+  ML  ENTRENO n  71 ROI   -3.3 % z -0.28 | ELEGIR n  93 ROI  +13.4 % z +1.23 | 1+2 n 164 ROI   +6.2 % z +0.77
+      CIEGO n  63 ROI   +6.4 % z +0.50 | TRES FASES n 227 ROI   +6.2 % z +0.92 | 2026: n 52, aciertos 29, -135 € con 50 € · gana 58.7 % · cuota 53.5 % (n 63)
+  HA  ENTRENO n  71 ROI   +0.0 % z +0.00 | ELEGIR n  92 ROI   -1.6 % z -0.16 | 1+2 n 163 ROI   -0.9 % z -0.12
+      CIEGO n  63 ROI  +12.6 % z +1.06 | TRES FASES n 226 ROI   +2.9 % z +0.47 | 2026: n 52, aciertos 30, +194 € con 50 € · gana 58.7 % · cuota 53.5 % (n 63)
+
+### R2 llano, D ≥ 3.000 · gana 62.5 % · cuota 51.9 % (n 48)
+  ML  ENTRENO n  17 ROI  -11.9 % z -0.47 | ELEGIR n  31 ROI  +29.1 % z +1.72 | 1+2 n  48 ROI  +14.6 % z +1.02
+  HA  ENTRENO n  17 ROI   -1.9 % z -0.08 | ELEGIR n  30 ROI  +16.2 % z +0.97 | 1+2 n  47 ROI   +9.6 % z +0.70
+
+### R3 primera visita en 2 años · gana 61.6 % · cuota 56.9 % (n 86)
+  ML  ENTRENO n  38 ROI  -10.6 % z -0.78 | ELEGIR n  48 ROI  +18.7 % z +1.08 | 1+2 n  86 ROI   +5.8 % z +0.51
+  HA  ENTRENO n  38 ROI   -0.9 % z -0.06 | ELEGIR n  48 ROI   +6.0 % z +0.43 | 1+2 n  86 ROI   +2.9 % z +0.29
+
+### R4 jugó hace ≤ 3 días · gana 42.1 % · cuota 48.1 % (n 19)
+  ML  ENTRENO n   8 ROI   +3.0 % z +0.07 | ELEGIR n  11 ROI  -39.0 % z -1.47 | 1+2 n  19 ROI  -21.3 % z -0.92
+  HA  ENTRENO n   8 ROI  +13.4 % z +0.38 | ELEGIR n  11 ROI  -45.0 % z -1.57 | 1+2 n  19 ROI  -20.4 % z -0.90
+
+### R5 goles · gana 60.4 % · cuota 54.8 % (n 164)
+  Mas ENTRENO n  71 ROI   +1.6 % z +0.14 | ELEGIR n  93 ROI  -13.1 % z -1.24 | 1+2 n 164 ROI   -6.8 % z -0.86
+  Men ENTRENO n  71 ROI  -16.0 % z -1.47 | ELEGIR n  93 ROI   -4.2 % z -0.46 | 1+2 n 164 ROI   -9.3 % z -1.32
+
+### R6 vuelta en la altura · gana 78.3 % · cuota 68.3 % (n 23)
+  ML  ENTRENO n   6 ROI  +13.9 % z +0.55 | ELEGIR n  17 ROI   +7.6 % z +0.47 | 1+2 n  23 ROI   +9.2 % z +0.69
+  HA  ENTRENO n   6 ROI  +44.2 % z +1.14 | ELEGIR n  16 ROI  -13.8 % z -0.61 | 1+2 n  22 ROI   +2.0 % z +0.10
+
+### R7 el de altura baja · gana 57.2 % · cuota 56.4 % (n 180)
+  ML  ENTRENO n  74 ROI   -4.6 % z -0.43 | ELEGIR n 106 ROI   -7.6 % z -0.74 | 1+2 n 180 ROI   -6.4 % z -0.85
+  HA  ENTRENO n  73 ROI   -2.0 % z -0.19 | ELEGIR n 104 ROI   +2.9 % z +0.32 | 1+2 n 177 ROI   +0.9 % z +0.13
+
+### R8 selecciones, D ≥ 1.400 · gana 55.6 % · cuota 48.6 % (n 54)
+  ML  ENTRENO n  30 ROI  -12.7 % z -0.74 | ELEGIR n  24 ROI   +9.4 % z +0.45 | 1+2 n  54 ROI   -2.9 % z -0.22
+  HA  ENTRENO n  30 ROI  -13.7 % z -0.82 | ELEGIR n  24 ROI   +6.4 % z +0.31 | 1+2 n  54 ROI   -4.8 % z -0.37
+
+### R9 local no favorito · gana 41.5 % · cuota 34.9 % (n 53)
+  ML  ENTRENO n  23 ROI  +16.0 % z +0.55 | ELEGIR n  30 ROI  +14.8 % z +0.51 | 1+2 n  53 ROI  +15.3 % z +0.74
+  HA  ENTRENO n  23 ROI  +10.9 % z +0.57 | ELEGIR n  30 ROI   -3.8 % z -0.21 | 1+2 n  53 ROI   +2.6 % z +0.20
+
+### R10 local favorito · gana 69.4 % · cuota 64.2 % (n 111)
+  ML  ENTRENO n  48 ROI  -12.5 % z -1.17 | ELEGIR n  63 ROI  +12.7 % z +1.52 | 1+2 n 111 ROI   +1.8 % z +0.27
+  HA  ENTRENO n  48 ROI   -5.2 % z -0.39 | ELEGIR n  62 ROI   -0.5 % z -0.05 | 1+2 n 110 ROI   -2.6 % z -0.29
+
+### R11 cuota corregida · gana nan % · cuota nan % (n 0)
+  ML  ENTRENO n 0 | ELEGIR n 0 | 1+2 n 0
+
+PASAN []
+
+R1 por competición (fases 1+2), hándicap y ganador
+  afc.cupq                     HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  caf.champions                HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  caf.nations_qual             HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  concacaf.champions           HA n  15 ROI  -15.5 % z -0.73 · ML n  15 ROI  +11.1 % z +0.69 · gana 80.0 % · cuota 66.5 % (n 15)
+  concacaf.champions_cup       HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  concacaf.nations.league      HA n 3 · ML n 3 · gana 66.7 % · cuota 74.8 % (n 3)
+  conmebol.america             HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  conmebol.libertadores        HA n  59 ROI   +7.2 % z +0.59 · ML n  60 ROI  +15.8 % z +1.04 · gana 61.7 % · cuota 53.5 % (n 60)
+  conmebol.recopa              HA n 1 · ML n 1 · gana 100.0 % · cuota 25.4 % (n 1)
+  conmebol.sudamericana        HA n  54 ROI   -2.0 % z -0.15 · ML n  54 ROI   -5.8 % z -0.46 · gana 55.6 % · cuota 56.1 % (n 54)
+  fifa.friendly                HA n 2 · ML n 2 · gana 50.0 % · cuota 49.6 % (n 2)
+  fifa.worldq.afc              HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  fifa.worldq.caf              HA n 0 · ML n 0 · gana nan % · cuota nan % (n 0)
+  fifa.worldq.concacaf         HA n   5 ROI  -50.6 % z -1.33 · ML n   5 ROI  -25.1 % z -0.81 · gana 60.0 % · cuota 68.4 % (n 5)
+  fifa.worldq.conmebol         HA n  24 ROI   -5.3 % z -0.27 · ML n  24 ROI   +8.3 % z +0.37 · gana 54.2 % · cuota 43.8 % (n 24)
+  acostumbrado (≥1.500) en sede ≥ 2.200: n  23 ROI  -10.6 % z -0.60 gana 47.8 % · cuota 51.7 % (n 23)
+  control, todos: {'ML': 'n 2664 ROI  -10.1 % z -4.29', 'HA': 'n 2669 ROI   -8.2 % z -4.64', 'Mas': 'n 2689 ROI  -11.6 % z -5.67', 'Men': 'n 2689 ROI   -1.6 % z -0.90'}
