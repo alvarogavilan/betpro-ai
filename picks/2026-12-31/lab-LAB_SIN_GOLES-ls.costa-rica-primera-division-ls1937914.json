@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.costa-rica-primera-division-ls1937914",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2026-12-31T03:42:38.454Z",
+ "inicio": "2026-12-31T03:42:38.454Z",
+ "partido": "C.S. Cartagines – Deportivo Saprissa",
+ "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 81)",
+ "cuota": 1.6,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.costa-rica-primera-division",
+  "evento": "ls1937914",
+  "dia": "2026-12-31",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
