@@ -15,13 +15,13 @@ def g(u):
         except urllib.error.HTTPError as e:
             ERR[e.code]+=1
             if e.code in(403,429): STOP.set(); print('PARADA: ESPN responde',e.code,u,flush=True); return None
-            if e.code in(400,404): return None
+            if e.code in(400,404):
+                if ERR[e.code]<=2: print(e.code,u,e.read()[:300],flush=True)
+                return None
         except Exception as e: ERR[type(e).__name__]+=1
         time.sleep(2*(i+1))
 def tramo(z):
-    l,a,b=z; f=lambda x,y:(g(f'{B}/{l}/scoreboard?dates={x:%Y%m%d}-{y:%Y%m%d}&limit=300') or {}).get('events') or []
-    ev=f(a,b)
-    if len(ev)>=95: ev=[e for k in range((b-a).days+1) for e in f(a+dt.timedelta(k),a+dt.timedelta(k))]
+    l,a=z; ev=(g(f'{B}/{l}/scoreboard?dates={a:%Y%m%d}') or {}).get('events') or []   # día a día: con intervalos ESPN contesta 400
     o=[]
     for e in ev:
         c=e['competitions'][0]; st=(e.get('status') or c.get('status') or {}).get('type') or {}
@@ -46,7 +46,7 @@ def uno(p):
     i=s.get('gameInfo') or {}; h=(s.get('header') or {}).get('season') or {}
     return dict(p,j=J,k=K,arb=[(x.get('displayName'),(x.get('position') or {}).get('name')) for x in i.get('officials') or []],temp=[h.get('year'),h.get('type')],nc=len(s.get('commentary') or []))
 fin=min(dt.date(Z,12,31),dt.date(2027,1,31)); T=[]; d=dt.date(A,1,1)
-while d<=fin: T+=[(l,d,min(d+dt.timedelta(9),fin)) for l in LG]; d+=dt.timedelta(10)
+while d<=fin: T+=[(l,d) for l in LG]; d+=dt.timedelta(1)
 with ThreadPoolExecutor(6) as ex, gzip.open(sys.argv[4],'wt') as o:
     P=list({p['ev']:p for r in ex.map(tramo,T) for p in r}.values()); print('partidos',len(P),collections.Counter((p['l'],p['f'][:4]) for p in P),round(time.time()-T0),'s',flush=True); n=m=0
     for r in ex.map(uno,sorted(P,key=lambda p:p['f'])):
