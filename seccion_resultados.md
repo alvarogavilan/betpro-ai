@@ -14,7 +14,7 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | ANT72-FU-VIENTO-LLUVIA-U25 | 19 | -41.2 % | -2.2 | -11.7 % |
 | ANT48-FU-VIENTO-LLUVIA-U25 | 28 | -22.8 % | -1.2 | -9.7 % |
 | ANT72-FU-CONTROL-CALMA (control) | 22 | +17.7 % | +0.9 | -10.3 % |
-| DIR-FU-CONTROL-ESTABLE (control) | 227 | +1.5 % | +0.2 | — |
+| DIR-FU-CONTROL-ESTABLE (control) | 228 | +1.1 % | +0.2 | — |
 | CA-LLUVIA-PREVIA-FAVORITO | 127 | -30.2 % | -2.8 | -12.8 % |
 | CA-LLUVIA-PREVIA-SEGUNDO | 127 | -31.8 % | -2.5 | -8.2 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 25 | -38.1 % | -1.8 | -18.9 % |
