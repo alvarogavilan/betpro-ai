@@ -18622,5 +18622,65 @@
   "lon": -2.2003,
   "fuente": "smarkets",
   "cubierta": false
+ },
+ "Stadio Ennio Tardini|Italy|ITA": {
+  "nombre": "Stadio Ennio Tardini",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 27906,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.7947,
+  "lon": 10.3386,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estadio El Sardinero|Spain|ESP": {
+  "nombre": "Estadio El Sardinero",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 22271,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.4764,
+  "lon": -3.7933,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estadio La Rosaleda|Spain|ESP": {
+  "nombre": "Estadio La Rosaleda",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 30044,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.7341,
+  "lon": -4.4264,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estadio Gran Canaria|Spain|ESP": {
+  "nombre": "Estadio Gran Canaria",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 33111,
+  "intentos": 1,
+  "v": 4,
+  "lat": 28.1,
+  "lon": -15.4567,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Carlos Tartiere|Spain|ESP": {
+  "nombre": "Carlos Tartiere",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 30500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.3607,
+  "lon": -5.8703,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
