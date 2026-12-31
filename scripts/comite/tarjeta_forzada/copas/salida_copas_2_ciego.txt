@@ -1,0 +1,49 @@
+
+## D0 todo
+  todos   n  616 real 125 esp 137.7 ×0.91 z -1.2 acierto 20.3% | n  341 real  63 esp  73.6 ×0.86 z -1.4 acierto 18.5% <<< PASA
+          CIEGO n  585 real  82 esp 122.9 ×0.67 z -4.2 acierto 14.0%
+  grande  n  170 real  38 esp  40.7 ×0.93 z -0.5 acierto 22.4% | n   97 real  23 esp  21.6 ×1.06 z +0.3 acierto 23.7% 
+  peso    n  241 real  49 esp  54.4 ×0.90 z -0.8 acierto 20.3% | n  133 real  22 esp  28.4 ×0.77 z -1.4 acierto 16.5% 
+  muchas  n  204 real  63 esp  56.7 ×1.11 z +1.0 acierto 30.9% | n   94 real  27 esp  25.6 ×1.06 z +0.3 acierto 28.7% 
+  testigos {'una menos': 'n 6385 real 1176 esp 1194.4 ×0.98 z -0.6 acierto 18.4%', 'dos menos': 'n 37123 real 6072 esp 6129.5 ×0.99 z -0.8 acierto 16.4%', 'una más': 'n   24 real   4 esp   6.0 ×0.66 z -1.0 acierto 16.7%'}
+  juntas n 1542 real 270 esp 334.2 ×0.81 z -4.0 acierto 17.5% | casos por temporada {2012: 91, 2013: 106, 2014: 133, 2015: 110, 2016: 84, 2017: 92, 2018: 122, 2019: 85, 2020: 49, 2021: 85, 2022: 99, 2023: 123, 2024: 182, 2025: 181}
+  CIEGO partido: 2022-23 (grupos) n  222 real  35 esp  48.0 ×0.73 z -2.1 acierto 15.8% | 2024-25 (liguilla) n  363 real  47 esp  74.8 ×0.63 z -3.6 acierto 12.9%
+  testigos en CIEGO {'una menos': 'n 2117 real 365 esp 387.4 ×0.94 z -1.3 acierto 17.2%', 'dos menos': 'n 11756 real 1922 esp 1917.8 ×1.00 z +0.1 acierto 16.3%'}
+  las tres épocas: {'ENTRENO': 'n  616 real 125 esp 137.7 ×0.91 z -1.2 acierto 20.3%', 'ELEGIR': 'n  341 real  63 esp  73.6 ×0.86 z -1.4 acierto 18.5%', 'CIEGO': 'n  585 real  82 esp 122.9 ×0.67 z -4.2 acierto 14.0%'} 
+  sin contar previas: n 1020 real 185 esp 223.1 ×0.83 z -2.9 acierto 18.1% 
+  CIEGO {'todos': 'n  585 real  82 esp 122.9 ×0.67 z -4.2 acierto 14.0%', 'grande': 'n  169 real  20 esp  36.5 ×0.55 z -3.1 acierto 11.8%', 'peso': 'n  213 real  31 esp  43.8 ×0.71 z -2.2 acierto 14.6%', 'muchas': 'n  167 real  29 esp  44.4 ×0.65 z -2.7 acierto 17.4%'}
+
+## B1 70
+  todos   n   61 real  16 esp   6.0 ×2.69 z +4.3 acierto 26.2% | n   30 real   9 esp   2.6 ×3.47 z +4.2 acierto 30.0% <<< PASA
+          CIEGO n   95 real  14 esp   7.7 ×1.82 z +2.4 acierto 14.7%
+  grande  n   20 real   5 esp   1.8 ×2.81 z +2.5 acierto 25.0% | n    6 real   1 esp   0.5 ×2.08 z +0.8 acierto 16.7% 
+  peso    n   20 real   7 esp   2.1 ×3.31 z +3.6 acierto 35.0% | n   12 real   4 esp   1.0 ×3.99 z +3.1 acierto 33.3% <<< PASA
+          CIEGO n   39 real   5 esp   3.3 ×1.51 z +1.0 acierto 12.8%
+  muchas  n   30 real   7 esp   3.3 ×2.15 z +2.2 acierto 23.3% | n    9 real   3 esp   1.0 ×3.14 z +2.2 acierto 33.3% <<< PASA
+          CIEGO n   24 real   5 esp   2.6 ×1.92 z +1.6 acierto 20.8%
+  testigos {'una menos': 'n  875 real  76 esp  62.9 ×1.21 z +1.7 acierto  8.7%', 'dos menos': 'n 2028 real 110 esp 121.8 ×0.90 z -1.1 acierto  5.4%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  186 real  39 esp  16.3 ×2.40 z +5.9 acierto 21.0% | casos por temporada {2012: 10, 2013: 9, 2014: 11, 2015: 5, 2016: 14, 2017: 12, 2018: 15, 2019: 6, 2020: 7, 2021: 2, 2022: 13, 2023: 11, 2024: 34, 2025: 37}
+  CIEGO partido: 2022-23 (grupos) n   24 real   5 esp   1.8 ×2.75 z +2.5 acierto 20.8% | 2024-25 (liguilla) n   71 real   9 esp   5.9 ×1.53 z +1.3 acierto 12.7%
+  testigos en CIEGO {'una menos': 'n  418 real  34 esp  27.9 ×1.22 z +1.2 acierto  8.1%', 'dos menos': 'n  717 real  46 esp  43.4 ×1.06 z +0.4 acierto  6.4%'}
+  las tres épocas: {'ENTRENO': 'n   61 real  16 esp   6.0 ×2.69 z +4.3 acierto 26.2%', 'ELEGIR': 'n   30 real   9 esp   2.6 ×3.47 z +4.2 acierto 30.0%', 'CIEGO': 'n   95 real  14 esp   7.7 ×1.82 z +2.4 acierto 14.7%'} 
+  sin contar previas: n  186 real  39 esp  16.3 ×2.40 z +5.9 acierto 21.0% 
+  CIEGO {'todos': 'n   95 real  14 esp   7.7 ×1.82 z +2.4 acierto 14.7%', 'grande': 'n   26 real   5 esp   2.3 ×2.18 z +1.9 acierto 19.2%', 'peso': 'n   39 real   5 esp   3.3 ×1.51 z +1.0 acierto 12.8%', 'muchas': 'n   24 real   5 esp   2.6 ×1.92 z +1.6 acierto 20.8%'}
+
+## B1 80
+  todos   n   59 real  13 esp   4.0 ×3.23 z +4.6 acierto 22.0% | n   32 real   7 esp   2.0 ×3.52 z +3.7 acierto 21.9% <<< PASA
+          CIEGO n   92 real  10 esp   6.2 ×1.62 z +1.6 acierto 10.9%
+  grande  n   19 real   4 esp   1.2 ×3.45 z +2.7 acierto 21.1% | n    6 real   1 esp   0.3 ×3.08 z +1.2 acierto 16.7% <<< PASA
+          CIEGO n   29 real   4 esp   2.0 ×1.96 z +1.4 acierto 13.8%
+  peso    n   18 real   7 esp   1.3 ×5.23 z +5.1 acierto 38.9% | n   14 real   4 esp   0.8 ×5.02 z +3.7 acierto 28.6% <<< PASA
+          CIEGO n   38 real   3 esp   2.7 ×1.11 z +0.2 acierto  7.9%
+  muchas  n   30 real   7 esp   2.2 ×3.16 z +3.4 acierto 23.3% | n   10 real   2 esp   0.7 ×2.95 z +1.7 acierto 20.0% <<< PASA
+          CIEGO n   28 real   5 esp   2.5 ×1.99 z +1.7 acierto 17.9%
+  testigos {'una menos': 'n  863 real  52 esp  45.9 ×1.13 z +0.9 acierto  6.0%', 'dos menos': 'n 2026 real  75 esp  87.7 ×0.85 z -1.4 acierto  3.7%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  183 real  30 esp  12.2 ×2.46 z +5.3 acierto 16.4% | casos por temporada {2012: 11, 2013: 9, 2014: 11, 2015: 5, 2016: 13, 2017: 10, 2018: 14, 2019: 9, 2020: 6, 2021: 3, 2022: 10, 2023: 10, 2024: 38, 2025: 34}
+  CIEGO partido: 2022-23 (grupos) n   20 real   5 esp   1.3 ×3.74 z +3.3 acierto 25.0% | 2024-25 (liguilla) n   72 real   5 esp   4.8 ×1.04 z +0.1 acierto  6.9%
+  testigos en CIEGO {'una menos': 'n  418 real  26 esp  22.0 ×1.18 z +0.9 acierto  6.2%', 'dos menos': 'n  718 real  39 esp  33.0 ×1.18 z +1.1 acierto  5.4%'}
+  las tres épocas: {'ENTRENO': 'n   59 real  13 esp   4.0 ×3.23 z +4.6 acierto 22.0%', 'ELEGIR': 'n   32 real   7 esp   2.0 ×3.52 z +3.7 acierto 21.9%', 'CIEGO': 'n   92 real  10 esp   6.2 ×1.62 z +1.6 acierto 10.9%'} 
+  sin contar previas: n  183 real  30 esp  12.2 ×2.46 z +5.3 acierto 16.4% 
+  CIEGO {'todos': 'n   92 real  10 esp   6.2 ×1.62 z +1.6 acierto 10.9%', 'grande': 'n   29 real   4 esp   2.0 ×1.96 z +1.4 acierto 13.8%', 'peso': 'n   38 real   3 esp   2.7 ×1.11 z +0.2 acierto  7.9%', 'muchas': 'n   28 real   5 esp   2.5 ×1.99 z +1.7 acierto 17.9%'}
+
+celdas 12 pasan [('D0', 0, 'todos'), ('B1', 70, 'todos'), ('B1', 70, 'peso'), ('B1', 70, 'muchas'), ('B1', 80, 'todos'), ('B1', 80, 'grande'), ('B1', 80, 'peso'), ('B1', 80, 'muchas')]

@@ -19,3 +19,15 @@ Cortes de cada una: todos, equipo grande (20 % con más Elo de esa competición 
 Pasa a CIEGO lo que tenga z > 1 en el sentido esperado en ENTRENO y ELEGIR. Aprueba si en CIEGO n ≥ 100, cociente ≥ 1,3 con z ≥ 3 (o ≤ 0,75 con z ≤ −3 en las de MENOS), testigos ≤ 1,10 y la probabilidad prometida no pasa a la real en más de un 10 %. Celdas: 28 × 4 cortes = 112; por azar pasarían a ciego unas 3. Sin precio histórico: aunque apruebe, va a papel con cuota mínima = 1 / probabilidad.
 # Tras ENTRENO y ELEGIR, antes de abrir el CIEGO (31/12/2026)
 Celdas miradas de verdad: 84 en copas y 18 de E (el «28 × 4 = 112» de arriba estaba mal contado). Pasan 8: **B1 desde el 70** (todos ×2,69 y ×3,47; peso, muchas), **B1 desde el 80** (todos ×3,23 y ×3,52; grande, peso, muchas) y **D0** (todos, 0,91 y 0,86). La principal es B1 «todos» en 70 y 80. A1/A2 (la idea de la ida encarrilada), C y E no pasan y no se abren. Se añade, dicho de antemano: B1 en ciego se enseña junto y partido en grupos (2022-23) y liguilla de 8 jornadas (2024-25), porque en la liguilla la última jornada suele seguir contando para el puesto.
+# Resultado (31/12/2026)
+**B1 es real en el formato de grupos, pero no aprueba para dinero.** Apercibido, penúltima jornada, pase asegurado con el marcador de ese minuto:
+| tramo | ENTRENO | ELEGIR | CIEGO | ciego grupos 2022-23 | ciego liguilla 2024-25 |
+|---|---|---|---|---|---|
+| 70+ | 16 de 61 (26 %) ×2,69 z 4,3 | 9 de 30 (30 %) ×3,47 z 4,2 | 14 de 95 (15 %) ×1,82 z 2,4 | 5 de 24 (21 %) ×2,75 | 9 de 71 (13 %) ×1,53 z 1,3 |
+| 80+ | 13 de 59 (22 %) ×3,23 z 4,6 | 7 de 32 (22 %) ×3,52 z 3,7 | 10 de 92 (11 %) ×1,62 z 1,6 | 5 de 20 (25 %) ×3,74 | 5 de 72 (7 %) ×1,04 z 0,1 |
+
+- No aprueba: n 92-95 (se pedían 100), z < 3 y lo prometido (22-26 %) sale el doble que lo real (11-15 %). El bajón es de la liguilla de 8 jornadas.
+- Aguante (hecho DESPUÉS del ciego): todos los años de grupos juntos, 26 % desde el 70 (×2,89, n 115) y 23 % desde el 80 (×3,40, n 111); sin los 3 clubes que más suman, ×1,99 y ×2,09 (con la liguilla); cambiando el apercibido por un compañero al azar, 0,1 % y 0,05 %; apercibido SIN pase asegurado, ×1,20. En la liguilla solo parece vivo con 16 puntos o más (4 de 14 desde el 70, 1 de 10 desde el 80): muy pocos casos y elegido mirando.
+- **D0, al revés, sí cumple lo escrito:** apercibido titular en una ida igualada: 82 tarjetas en 585 (14 %) cuando tocaban 123: ×0,67, z −4,2 en ciego (0,91 y 0,86 antes). Sirve para NO apostarle la amarilla, o para «no verá tarjeta» si paga más de 1,17 y existe ese mercado (sin comprobar).
+- **A, la vuelta encarrilada, no pasa:** ida ganando por 2 o más, desde el 80: 10 de 127 y luego 1 de 52 (acierto 6 %); desde el 70, 9 de 89 y 2 de 40. Tampoco C (3 de 212 desde el 70: con la vuelta resuelta casi nadie la ve), B2, ni E (16 casos en E1; cedidos 40, sin señal). Sus ciegos quedan cerrados.
+- **2026-27 cambia la cuenta:** en la UEFA hace falta llegar con 3, no con 2, así que habrá muchos menos apercibidos.
