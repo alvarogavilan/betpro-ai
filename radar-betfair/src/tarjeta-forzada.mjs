@@ -4,7 +4,7 @@
 //  2) directo: en los partidos con candidatos sigue marcador, cambios y tarjetas desde el minuto 60 y calcula la probabilidad de amarilla hasta el final.
 //  3) aviso:   uno por jugador, entre los minutos de la ventana. EN PAPEL (ACTIVA = false): se apunta y se liquida solo, no se manda nada a Telegram.
 // Reglas en tarjeta-forzada-reglas.json y probabilidad en tarjeta-forzada-modelo.json. Solo información pública; «le conviene» no es «lo va a hacer».
-// Uso: node src/tarjeta-forzada.mjs lista <datos> | directo <datos> <libro> [--desde-lista]   (env DURACION_MIN)
+// Uso: node src/tarjeta-forzada.mjs lista <datos> | directo <datos> <libro> | pendientes <datos>   (env DURACION_MIN)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -115,7 +115,7 @@ export async function lista(dir, { ahora = Date.now(), f = globalThis.fetch, log
       const jornada = (jugados[j.equipo] || 0) + 1, u = apercibido(j.amarillas, jornada, reg); if (!u) continue;
       const v = valorar({ equipo: eq, P1: P[1], P2: P[2], R, otros: reg.copa ? [] : euro[j.equipo], derbis: reglas.derbis }), h = ant.get(j.id), ult = act.filter((e) => e.ok && [e.h.id, e.a.id].includes(j.equipo)).at(-1);
       out.push({ liga: l, nombreLiga: reg.nombre, evento: P[0].id, inicio: P[0].f, local: P[0].h.n, visitante: P[0].a.n, jugador: j.nombre, jid: j.id, equipo: eq.n, eid: eq.id, puesto: j.puesto || '', lleva: j.amarillas, umbral: u, jornada,
-        tasa: Math.round(1000 * ((h?.amarillas || 0) + (h?.dobles || 0) + 3 * 0.11) / ((nAnt[j.equipo] || 0) + 3)) / 1000, nivel: v.nivel, grande: v.grande, puestoEquipo: v.puestoEquipo, siguiente: v.p1, despues: v.p2, europa: v.europa,
+        tasa: Math.round(1000 * ((h?.amarillas || 0) + (h?.dobles || 0) + 3 * MODELO.tasa.previa) / ((nAnt[j.equipo] || 0) + 3)) / 1000, nivel: v.nivel, grande: v.grande, puestoEquipo: v.puestoEquipo, siguiente: v.p1, despues: v.p2, europa: v.europa,
         ...(ult && j.expulsadoEn === ult.id ? { sancionado: true } : {}), ...(j.cambioClub ? { cambioClub: true } : {}) });
     }
   }
@@ -142,7 +142,7 @@ export function estadoDe(r, c) {
   const gh = Number(h.score) || 0, ga = Number(a.score) || 0, casa = String(h.id ?? h.team?.id) === String(c.eid), clock = String(st.displayClock || ''), stats = Object.fromEntries((yo?.stats || []).map((x) => [x.name, x.value]));
   return { estado: st.type?.state, tipo: st.type?.name || '', acabado: !!st.type?.completed, parte: Number(st.period) || 0, min: Number((clock.match(/^(\d+)/) || [])[1] ?? NaN), reloj: clock, gl: gh, gv: ga, dif: casa ? gh - ga : ga - gh, casa,
     conAlineacion: ro.length > 0, campo: !!yo && (yo.starter === true || si(yo.subbedIn) || entro) && !si(yo.subbedOut) && !cambio, tarjeta: mia ? { min: mia.clock?.displayValue || '', wall: mia.wallclock || null, roja: /red/i.test(mia.type?.text || '') || !!mia.redCard } : null,
-    fuera: cambio ? { min: cambio.clock?.displayValue || '', wall: cambio.wallclock || null } : null, faltas: stats.foulsCommitted ?? null, puesto: yo?.position?.abbreviation || c.puesto || '', tarjetasEquipo: tarj.filter((k) => String(k.team?.id) === String(c.eid)).length, tarjetasRival: tarj.filter((k) => k.team?.id && String(k.team.id) !== String(c.eid)).length };
+    fuera: cambio ? { min: cambio.clock?.displayValue || '', wall: cambio.wallclock || null } : si(yo?.subbedOut) ? { min: '', wall: null } : null, faltas: stats.foulsCommitted ?? null, puesto: yo?.position?.abbreviation || c.puesto || '', tarjetasEquipo: tarj.filter((k) => String(k.team?.id) === String(c.eid)).length, tarjetasRival: tarj.filter((k) => k.team?.id && String(k.team.id) !== String(c.eid)).length };
 }
 /** Probabilidad de que vea tarjeta desde ahora hasta el final, sabiendo que sigue en el campo y sin tarjeta. e = { min, nivel, tasa, … }. */
 export function probabilidad(e, M = MODELO) {
@@ -156,7 +156,7 @@ export function decidir(c, e, M = MODELO) {
   if (!e) return { no: 'sin datos' };
   if (e.acabado || e.estado === 'post') return { no: 'partido acabado', ya: true };
   if (e.tarjeta) return { no: `ya tiene tarjeta (${e.tarjeta.min})`, ya: true };
-  if (e.fuera) return { no: `cambiado (${e.fuera.min})`, ya: true };
+  if (e.fuera) return { no: `cambiado ${e.fuera.min}`, ya: true };
   if (e.estado !== 'in' || !(e.min >= 0)) return { no: 'no está en juego' };
   if (e.parte > 2) return { no: 'prórroga', ya: true };                         // la apuesta es a los 90 minutos
   if (!e.conAlineacion) return { no: 'sin alineación' };
@@ -191,9 +191,9 @@ export function veredicto(r, R, enviado) {
   if (!e.acabado) return null;
   const s = (x) => (x?.wall ? Math.round((Date.parse(x.wall) - Date.parse(enviado)) / 1000) : null), t = s(e.tarjeta), f = s(e.fuera);
   if (e.tarjeta && t != null && t < MARGEN_S) return { estado: 'nula', marcador, detalle: `la tarjeta (${e.tarjeta.min}) llegó ${t < 0 ? 'antes del aviso' : `${t} s después del aviso`}: no daba tiempo` };
-  if (!e.tarjeta && f != null && f < MARGEN_S) return { estado: 'nula', marcador, detalle: `lo cambiaron (${e.fuera.min}) sin tiempo para entrar` };
+  if (!e.tarjeta && f != null && f < MARGEN_S) return { estado: 'nula', marcador, detalle: `lo cambiaron (${e.fuera.min}), sin tiempo para entrar` };
   if (e.tarjeta && parseInt(e.tarjeta.min, 10) < R.minuto && t == null) return { estado: 'nula', marcador, detalle: 'ya la tenía al avisar' };
-  return e.tarjeta ? { estado: 'ganada', marcador, detalle: `${e.tarjeta.roja ? 'roja' : 'amarilla'} en el ${e.tarjeta.min}${t != null ? ` (${Math.round(t / 60)} min después del aviso)` : ''}` } : { estado: 'perdida', marcador, detalle: e.fuera ? `sin tarjeta; cambiado en el ${e.fuera.min}` : 'sin tarjeta' };
+  return e.tarjeta ? { estado: 'ganada', marcador, detalle: `${e.tarjeta.roja ? 'roja' : 'amarilla'} en el ${e.tarjeta.min}${t != null ? ` (${Math.round(t / 60)} min después del aviso)` : ''}` } : { estado: 'perdida', marcador, detalle: e.fuera ? `sin tarjeta; cambiado ${e.fuera.min}` : 'sin tarjeta' };
 }
 /** Liquida lo que hay en papel. Lo que vaya con dinero lo liquida el liquidador general, que además manda el resultado. */
 export async function liquidar(libro, { ahora = new Date(), f = globalThis.fetch, log = console.log } = {}) {
@@ -218,11 +218,13 @@ export async function vuelta(C, V, { ahora = () => Date.now(), f = globalThis.fe
   }));
   return hechos;
 }
+/** Partidos con candidatos que aún están por vigilar en las próximas horas: decide si hace falta encadenar otro turno. */
+export const pendientes = (L, ahora = Date.now(), horas = 6) => new Set(vigilables(L).filter((c) => Date.parse(c.inicio) + 105 * 60e3 > ahora && Date.parse(c.inicio) < ahora + horas * 3600e3).map((c) => c.evento)).size;
 export const vigilables = (L, M = MODELO) => L.apercibidos.filter((c) => M.niveles.includes(c.nivel) && !c.sancionado);
 const mediana = (x) => { const s = [...x].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 export async function directo(dir, libro, { f = globalThis.fetch, log = console.log, minutos = Number(process.env.DURACION_MIN || 340), enviar = enviarTelegram, sinc = sincronizar, activa = ACTIVA, reloj = () => Date.now(), espera = dormir, L = null, M = MODELO } = {}) {
   L ??= JSON.parse(fs.readFileSync(path.join(dir, 'lista.json'), 'utf8')); const fin = reloj() + minutos * 60e3, hechos = new Set(leer(libro, 4).map((r) => r.id)), V = { fuera: new Set(), vistos: new Set(), retrasos: [], prox: {} }, tardanzas = [];
-  const C = vigilables(L, M).filter((c) => !hechos.has(`tarj-${c.evento}-${c.jid}`)), P = (c) => Date.parse(c.inicio) + 60 * 60e3, quedan = () => C.filter((c) => !V.fuera.has(`${c.evento}-${c.jid}`) && P(c) < fin && reloj() < Date.parse(c.inicio) + 4 * 3600e3);
+  const C = vigilables(L, M).filter((c) => !hechos.has(`tarj-${c.evento}-${c.jid}`)), P = (c) => Date.parse(c.inicio) + 60 * 60e3, quedan = () => C.filter((c) => !V.fuera.has(`${c.evento}-${c.jid}`) && P(c) + 55 * 60e3 < fin && reloj() < Date.parse(c.inicio) + 4 * 3600e3);   // el que no cabe entero, para el turno siguiente
   log(`vigilo a ${C.length} jugadores en ${new Set(C.map((c) => c.evento)).size} partidos; hoy caben ${quedan().length}`); let pend = 0;
   const avisar = async (c, e, d) => {
     const t = reloj(), ahora = new Date(t), q = !activa || enPausa(EST), importe = q ? 0 : horquilla()?.[0] || 0, r = ficha(c, e, d, ahora, importe);
@@ -244,6 +246,7 @@ export async function directo(dir, libro, { f = globalThis.fetch, log = console.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [, , modo, dir = 'tarjetas', libro = 'registro'] = process.argv;
   (async () => {
+    if (modo === 'pendientes') { console.log(pendientes(JSON.parse(fs.readFileSync(path.join(dir, 'lista.json'), 'utf8')))); return; }
     if (modo === 'lista' || !fs.existsSync(path.join(dir, 'lista.json')) || Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(dir, 'lista.json'), 'utf8')).hecha) > 5 * 3600e3) { const L = await lista(dir); console.log(textoLista(L)); }
     if (modo === 'directo') { await liquidar(libro); await directo(dir, libro); }
   })().catch((e) => { console.error(e); process.exitCode = 1; });
