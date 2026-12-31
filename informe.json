@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T16:10:04Z",
+ "t": "2026-12-31T17:09:59Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -90,19 +90,19 @@
    "american_football_match": 4,
    "football_match": 22,
    "ice_hockey_match": 28,
-   "basketball_match": 128,
-   "horse_racing_race": 195,
+   "basketball_match": 130,
+   "horse_racing_race": 199,
    "greyhound_racing_race": 270,
-   "tennis_match": 20
+   "tennis_match": 21
   },
   "2027-01-01": {
    "american_football_match": 4,
    "tennis_match": 22,
-   "football_match": 43,
-   "ice_hockey_match": 20,
+   "football_match": 44,
+   "ice_hockey_match": 25,
    "rugby_union_match": 1,
    "basketball_match": 35,
-   "horse_racing_race": 75,
+   "horse_racing_race": 99,
    "greyhound_racing_race": 4
   },
   "2027-01-02": {
@@ -110,14 +110,14 @@
    "tennis_match": 10,
    "football_match": 114,
    "ice_hockey_match": 44,
-   "rugby_union_match": 16,
-   "basketball_match": 7
+   "rugby_union_match": 17,
+   "basketball_match": 8
   },
   "2027-01-03": {
    "american_football_match": 13,
    "tennis_match": 2,
    "football_match": 28,
-   "ice_hockey_match": 26,
+   "ice_hockey_match": 28,
    "rugby_union_match": 3
   }
  },
@@ -146,12 +146,12 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 582,
-  "2027-01-01": 181,
-  "2027-01-02": 184,
-  "2027-01-03": 72
+  "2026-12-31": 589,
+  "2027-01-01": 212,
+  "2027-01-02": 186,
+  "2027-01-03": 74
  },
- "eventos_con_resultado": 4968,
+ "eventos_con_resultado": 5000,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5597,11 +5597,11 @@
     "n_clv": 117
    },
    "cierre": {
-    "n": 186,
-    "roi": -1.2,
-    "z": -0.12,
-    "acierto": 38.7,
-    "ganancia_u": -2.23
+    "n": 187,
+    "roi": -0.3,
+    "z": -0.03,
+    "acierto": 39.0,
+    "ganancia_u": -0.64
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5963,11 +5963,11 @@
     "n_clv": 118
    },
    "cierre": {
-    "n": 186,
-    "roi": -19.0,
-    "z": -1.47,
-    "acierto": 18.8,
-    "ganancia_u": -35.27
+    "n": 187,
+    "roi": -19.4,
+    "z": -1.51,
+    "acierto": 18.7,
+    "ganancia_u": -36.27
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7792,52 +7792,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 791,
-   "pendientes": 6,
+   "pendientes": 5,
    "sin_apuesta": {
     "sin mercado": 354,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 430,
+    "n": 431,
     "roi": -21.5,
     "z": -4.92,
-    "acierto": 29.8,
+    "acierto": 29.7,
     "ganancia_u": -92.51,
     "clv": -5.66,
-    "n_clv": 395
+    "n_clv": 396
    },
    "cierre": {
-    "n": 691,
-    "roi": -16.9,
-    "z": -4.09,
-    "acierto": 34.0,
-    "ganancia_u": -116.92
+    "n": 696,
+    "roi": -16.7,
+    "z": -4.07,
+    "acierto": 33.9,
+    "ganancia_u": -116.39
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45526431",
-     "nombre": "11:35",
-     "inicio": "2026-12-31T11:35:00Z",
-     "sel": "Zipping Raelene",
-     "mercado": "win None",
-     "cuota": 1.48,
-     "res": "g",
-     "g": 0.47,
-     "tiempo": {
-      "viento_kmh": 11.4,
-      "viento_mph": 7.1,
-      "racha_kmh": 32.0,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 15.9,
-      "humedad": 57,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 0.8,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45526407",
      "nombre": "11:44",
@@ -8141,6 +8119,28 @@
       "nieve_cm": 0.0,
       "temp_c": 22.4,
       "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526451",
+     "nombre": "13:14",
+     "inicio": "2026-12-31T13:14:00Z",
+     "sel": "Panthers Magic",
+     "mercado": "win None",
+     "cuota": 1.7,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 18.5,
+      "viento_mph": 11.5,
+      "racha_kmh": 33.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 21.7,
+      "humedad": 65,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0

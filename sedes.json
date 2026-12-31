@@ -19462,5 +19462,53 @@
   "lon": 14.6517,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Mynavi Sendai Women|JPN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "JPN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.2667,
+  "lon": 140.8667,
+  "fuente": "ciudad-equipo:Sendai",
+  "cubierta": false
+ },
+ "Parc Eirias|Colwyn Bay|WAL": {
+  "nombre": "Parc Eirias",
+  "ciudad": "Colwyn Bay",
+  "pais": "WAL",
+  "capacidad": 6080,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.2907,
+  "lon": -3.7149,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Bank of Colorado Arena|Greeley, CO|USA": {
+  "nombre": "Bank of Colorado Arena",
+  "ciudad": "Greeley, CO",
+  "pais": "USA",
+  "capacidad": 2734,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.4023,
+  "lon": -104.7031,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Exeter||": {
+  "nombre": "Exeter",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.7256,
+  "lon": -3.5269,
+  "fuente": "wikipedia:Exeter",
+  "cubierta": false
  }
 }
