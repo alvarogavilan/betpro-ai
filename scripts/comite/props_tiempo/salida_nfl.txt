@@ -1,0 +1,51 @@
+con cuota 8862 con resultado 8668
+
+## 10 pase
+  ENTRENO  viento → Menos n 1109 ( 25 días) ac 50.5% ROI   -7.7% z -2.28 (54 partidos) | contrario Más n 1109 ( 25 días) ac 49.5% ROI   -3.3% z -0.77
+     sin viento: Menos n 2550 ( 42 días) ac 50.8% ROI   -6.5% z -2.70 | Más n 2550 ( 42 días) ac 49.2% ROI   -6.3% z -2.44
+     resultado/línea con viento 1.14, sin viento 1.15
+       Total Passing Touchdowns     n   84 ( 23 días) ac 44.0% ROI  -20.4% z -2.28
+       Total Passing Yards          n   98 ( 24 días) ac 52.0% ROI   -2.7% z -0.29
+       Total Receiving Yards        n  392 ( 25 días) ac 50.3% ROI   -7.0% z -1.71
+       Total Receptions             n  535 ( 25 días) ac 51.4% ROI   -7.1% z -1.94
+     placebo (viento de otro estadio el mismo día): media -5.5%, iguala o supera al real el 78.2%
+  ELEGIR   viento → Menos n  845 ( 15 días) ac 59.6% ROI  +12.1% z +2.23 (34 partidos) | contrario Más n  845 ( 15 días) ac 40.4% ROI  -23.6% z -4.69
+     sin viento: Menos n 2372 ( 28 días) ac 50.3% ROI   -6.6% z -2.29 | Más n 2372 ( 28 días) ac 49.7% ROI   -5.3% z -1.74
+     resultado/línea con viento 1.02, sin viento 1.14
+       Total Passing Touchdowns     n   68 ( 15 días) ac 69.1% ROI  +29.2% z +3.01
+       Total Passing Yards          n   66 ( 15 días) ac 63.6% ROI  +18.1% z +1.75
+       Total Receiving Yards        n  355 ( 15 días) ac 57.7% ROI   +8.5% z +2.06
+       Total Receptions             n  356 ( 15 días) ac 59.0% ROI  +11.3% z +1.83
+     placebo (viento de otro estadio el mismo día): media +3.5%, iguala o supera al real el 0.2%
+
+## 11 pateador
+  ENTRENO  viento → Menos n  127 ( 24 días) ac 51.2% ROI   -6.7% z -0.71 (51 partidos) | contrario Más n  127 ( 24 días) ac 48.8% ROI   -4.6% z -0.47
+     sin viento: Menos n  307 ( 41 días) ac 47.6% ROI  -10.9% z -1.57 | Más n  307 ( 41 días) ac 52.4% ROI   -0.6% z -0.09
+     resultado/línea con viento 1.11, sin viento 1.10
+       Total Field Goals Made       n   37 ( 11 días) ac 45.9% ROI  -15.9% z -0.94
+       Total Kicking Points         n   90 ( 23 días) ac 53.3% ROI   -2.9% z -0.35
+     placebo (viento de otro estadio el mismo día): media -12.9%, iguala o supera al real el 20.6%
+  ELEGIR   viento → Menos n  124 ( 15 días) ac 56.5% ROI   +5.6% z +0.61 (34 partidos) | contrario Más n  124 ( 15 días) ac 43.5% ROI  -17.4% z -1.84
+     sin viento: Menos n  362 ( 28 días) ac 45.0% ROI  -16.4% z -2.12 | Más n  362 ( 28 días) ac 55.0% ROI   +4.0% z +0.50
+     resultado/línea con viento 1.02, sin viento 1.12
+       Total Field Goals Made       n   62 ( 15 días) ac 53.2% ROI   +0.6% z +0.06
+       Total Kicking Points         n   62 ( 15 días) ac 59.7% ROI  +10.7% z +1.07
+     placebo (viento de otro estadio el mismo día): media -7.5%, iguala o supera al real el 5.2%
+
+## 12 parciales
+  ENTRENO  viento → Menos n 4 (1 partidos) | contrario Más n 4
+     sin viento: Menos n   16 (  2 días) ac 12.5% ROI  -80.2% z -5.73 | Más n   16 (  2 días) ac 87.5% ROI  +52.2% z +6.78
+     resultado/línea con viento 0.77, sin viento 1.73
+       Team 1st Half Total Points   n 2
+       Team Total Points            n 2
+     placebo (viento de otro estadio el mismo día): media +61.1%, iguala o supera al real el 100.0%
+  ELEGIR   viento → Menos n  222 ( 15 días) ac 66.2% ROI  +21.6% z +3.24 (34 partidos) | contrario Más n  222 ( 15 días) ac 33.8% ROI  -35.5% z -5.28
+     sin viento: Menos n  630 ( 28 días) ac 51.0% ROI   -5.6% z -0.89 | Más n  630 ( 28 días) ac 49.0% ROI   -6.6% z -1.02
+     resultado/línea con viento 0.87, sin viento 1.06
+       1st Half Total               n   34 ( 15 días) ac 73.5% ROI  +36.7% z +2.44
+       1st Quarter Total            n   34 ( 15 días) ac 67.6% ROI  +26.2% z +2.19
+       2nd Quarter Total            n   11 (  6 días) ac 72.7% ROI  +32.3% z +2.01
+       3rd Quarter Total            n   11 (  6 días) ac 45.5% ROI  -14.3% z -0.72
+       Team 1st Half Total Points   n   66 ( 14 días) ac 69.7% ROI  +24.2% z +2.71
+       Team Total Points            n   66 ( 14 días) ac 60.6% ROI  +13.0% z +1.39
+     placebo (viento de otro estadio el mismo día): media +11.6%, iguala o supera al real el 6.4%
