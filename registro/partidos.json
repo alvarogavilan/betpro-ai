@@ -4910,5 +4910,33 @@
 "wind":2.5,
 "gust":4.5,
 "lluvia":0.0
+},
+"NCAAF:401874320":{
+"id":"NCAAF:401874320",
+"liga":"NCAAF",
+"ko":1798822800.0,
+"home":"ND",
+"away":"IOWA",
+"hn":[
+"Notre Dame",
+"Notre Dame Fighting Irish",
+"Notre Dame",
+"Fighting Irish"
+],
+"an":[
+"Iowa",
+"Iowa Hawkeyes",
+"Iowa",
+"Hawkeyes"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Arlington",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
