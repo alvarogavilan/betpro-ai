@@ -38,3 +38,9 @@ NBA: local que jugó ayer fuera 1 o 2 husos más al oeste y visitante con 1-2 d�
 7. Por separado FBS-FBS y FBS-FCS, y FCS-FCS (no mirado: muestra nueva con la misma regla). 8. Solo cuota real de casa (2020-26).
 9. Muestras nuevas con la misma causa y sin haberlas mirado: NFL con I ≤ 14 no procede (nunca baja de 7). No hay otra liga con cero frecuente y línea.
 **Se propone activar** solo si se cumplen 1-5 y FCS-FCS no pierde (ROI > −5 %) si tiene n ≥ 40.
+
+## Resultado de los intentos 1-8 (31/12): pasa 1-5 y 7. En el 6, solo un tercio de los puntos de más son del débil: la causa del estudio (censura) es parcial
+El débil marca 1,1-1,7 más de lo que dicen las líneas y el favorito 2,3-3,2 más; el hándicap no falla (débil −4 %). Lectura corregida: cuando la línea implica 7 puntos o menos para el débil, las dos líneas se contradicen y la que está mal es el total, baja.
+## Hermanas de E2, escritas ANTES de mirarlas (31/12)
+H1. **Fuente independiente:** hojas de SportsbookReviewsOnline 2007-21 (apertura y cierre): I ≤ 7 con sus dos líneas → Más, a cierre y a apertura, 1,909. Confirma si ROI > +5 % en cada una (mismos partidos en parte; comprueba el dato, no es muestra nueva, salvo los que no estén en la base).
+H2. **Misma contradicción en otros deportes:** I = (total − |hándicap|)/2 en el 2 % más bajo de ENTRENO → Más, línea previa y cuota real si la hay: NFL, NCAAB masculino, NCAAB femenino, NBA y WNBA. 5 variantes, fases 50/25/25 % por fecha. Pasa y aprueba igual que arriba.
