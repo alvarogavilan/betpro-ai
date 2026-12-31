@@ -1,0 +1,7 @@
+MLB, TOTAL DEL PARTIDO a la apertura en los mismos días (regla ya conocida F1/F2, para comparar)
+2024-25       alto → Más    n 156 ROI +10.5% z +1.34 | línea de salida 9.01 (normales 8.40) carreras 9.72 (8.90)
+2024-25       bajo → Menos  n 159 ROI  +1.9% z +0.25 | línea de salida 8.14 (normales 8.40) carreras 8.14 (8.90)
+jul-oct 2026  alto → Más    n  39 ROI +32.1% z +2.27 | línea de salida 9.33 (normales 8.55) carreras 11.82 (8.97)
+jul-oct 2026  bajo → Menos  n  44 ROI +35.0% z +2.82 | línea de salida 7.93 (normales 8.55) carreras 7.05 (8.97)
+mar-jun 2026  alto → Más    n  72 ROI  -9.9% z -0.90 | línea de salida 9.25 (normales 8.42) carreras 9.06 (9.08)
+mar-jun 2026  bajo → Menos  n  44 ROI -13.1% z -0.96 | línea de salida 8.05 (normales 8.42) carreras 9.00 (9.08)

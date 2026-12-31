@@ -1,0 +1,17 @@
+sin equipos 0 vela tardía 0 filas 6445 2025-11-02 2026-12-07 antigüedad mediana s 0.0 máx 11700.0
+VIENTO → Menos, parciales n  219 ( 31 partidos,  14 días) ac 58.0% ROI  +11.6% z +1.40
+  contrario Más n  219 ( 31 partidos,  14 días) ac 42.0% ROI  -20.3% z -2.46
+  sin viento Menos n  524 ( 75 partidos,  28 días) ac 41.4% ROI  -20.9% z -4.10
+  PARTIDO ENTERO, mismos partidos: Menos n   29 ( 29 partidos,  12 días) ac 69.0% ROI  +31.7% z +2.85
+    equipo             n   58 ( 29 partidos,  12 días) ac 65.5% ROI  +26.0% z +2.72
+    equipo 1.ª mitad   n   59 ( 30 partidos,  13 días) ac 55.9% ROI   +7.6% z +0.80
+    1.ª mitad          n   29 ( 29 partidos,  12 días) ac 62.1% ROI  +17.5% z +0.94
+    1.er cuarto        n   29 ( 29 partidos,  12 días) ac 55.2% ROI   +5.6% z +0.29
+    2.º cuarto         n   20 ( 20 partidos,  12 días) ac 40.0% ROI  -19.7% z -1.11
+    3.er cuarto        n   11 ( 11 partidos,   8 días) ac 54.5% ROI   +6.7% z +0.18
+    4.º cuarto         n   13 ( 13 partidos,   9 días) ac 61.5% ROI  +18.3% z +0.77
+    PARTIDO            n   29 ( 29 partidos,  12 días) ac 69.0% ROI  +31.7% z +2.85
+  placebo: media -4.4%, iguala o supera el 2.2%
+  2026: 219 apuestas, +1271 € a 50 € (parciales)
+  2026 partido entero: 29 apuestas, +460 €
+  parciales a un 3 % peor 8.3 | sin los 3 mejores días n  165 ( 24 partidos,  11 días) ac 51.5% ROI   -1.4% z -0.20
