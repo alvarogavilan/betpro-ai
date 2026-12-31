@@ -1,0 +1,15 @@
+partidos 8075 equipos sudafricanos ['Blue Bulls', 'Bulls', 'Cheetahs', 'Eastern Province Kings', 'Free State Cheetahs', 'Golden Lions', 'Leopards', 'Lions', 'Natal Sharks', 'Pumas', 'Sharks', 'South Africa', 'Southern Kings', 'Stormers', 'Western Province']
+Añadido al Elo: [extranjero en la meseta, extranjero en la costa sudafricana]
+  prob. de ganar el local: +0.07 (z +2.8, n 326) · +0.05 (z +1.8, n 295)
+  diferencia de puntos: +2.72 (z +2.7, n 326) · +1.16 (z +1.2, n 295)
+  dif. 1.ª parte: +1.17 (z +1.0, n 104) · -1.80 (z -1.5, n 80)
+  dif. 2.ª parte: +0.34 (z +0.3, n 104) · -1.11 (z -1.0, n 80)
+  puntos totales: +12.92 (z +13.5, n 326) · +1.31 (z +1.5, n 295)
+Por épocas, diferencia de puntos
+  2008 2012 +0.04 (z +0.0, n 84) · -0.54 (z -0.3, n 55)
+  2013 2017 +4.18 (z +2.3, n 88) · -4.15 (z -2.1, n 82)
+  2018 2021 -1.53 (z -0.6, n 55) · +1.15 (z +0.5, n 55)
+  2022 2026 +6.52 (z +3.5, n 99) · +6.12 (z +3.6, n 103)
+Selección sudafricana (mismo equipo): meseta y costa +2.61 (z +0.8, n 33) · +1.04 (z +0.4, n 33)
+meseta local gana 67.5 % · n 326 {'Bulls': 101, 'Lions': 93, 'Cheetahs': 63, 'South Africa': 33, 'Blue Bulls': 12, 'Free State Cheetahs': 10}
+costa local gana 69.2 % · n 295 {'Stormers': 101, 'Sharks': 96, 'Southern Kings': 34, 'South Africa': 33, 'Natal Sharks': 11, 'Western Province': 11}
