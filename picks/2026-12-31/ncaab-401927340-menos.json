@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401927340-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-31T01:05:56.508Z",
+ "inicio": "2026-12-31T01:05:38.000Z",
+ "partido": "VCU Rams @ St. Bonaventure Bonnies",
+ "seleccion": "Menos de 147,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.6,
+ "resolver": {
+  "evento": "401927340",
+  "linea": 147.5,
+  "otras": [
+   145.5,
+   143.5
+  ]
+ },
+ "num": 2,
+ "msg": 473
+}
