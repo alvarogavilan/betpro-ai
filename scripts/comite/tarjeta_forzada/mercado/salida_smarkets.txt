@@ -1,0 +1,10 @@
+england-championship partidos 24 · volumen mediano £ 41 · máximo 600 · dinero en la mejor compra: mediana £ 61 ( 939 de 1377 con precio) · jugadores con las dos caras 28 · horquilla mediana 53%
+england-league-1 partidos 1 · volumen mediano £ 0 · máximo 0 · dinero en la mejor compra: mediana £ 64 ( 34 de 48 con precio) · sin dos caras
+england-premier-league partidos 20 · volumen mediano £ 952 · máximo 3455 · dinero en la mejor compra: mediana £ 64 ( 789 de 960 con precio) · jugadores con las dos caras 289 · horquilla mediana 16%
+portugal-primeira-liga partidos 1 · volumen mediano £ 9 · máximo 9 · dinero en la mejor compra: mediana £ 69 ( 45 de 49 con precio) · sin dos caras
+scotland-premiership partidos 12 · volumen mediano £ 30 · máximo 493 · dinero en la mejor compra: mediana £ 63 ( 470 de 596 con precio) · jugadores con las dos caras 9 · horquilla mediana 38%
+
+cruce con DraftKings (30/12): 239 jugadores
+compra Smarkets / cuota DK: mediana 1.04 · mejor en Smarkets 0.65 n 218
+  a cuota DK [(2, 4, 1.18, 65), (4, 6, 1.04, 74), (6, 20, 0.98, 79)]
+con horquilla < 35 %: n 72 · probabilidad DK / probabilidad media Smarkets 1.29

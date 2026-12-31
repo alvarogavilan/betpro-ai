@@ -1,0 +1,97 @@
+
+### A · ligas de 5 amarillas: n 12784, jugadores 1469 · cambio de la cuota (%) frente a llevar 0
+   1:-0.2±0.5 2:-1.2±0.7 3:-3.2±1.0 4:-5.4±1.5 5:-3.4±1.7 · hueco del 4 frente a 3 y 5: -2.2 % (z -1.9)
+   n por amarillas {0: 6461, 1: 3333, 2: 1752, 3: 744, 4: 381, 5: 113}
+   lleva 0-3: sale 15.0 % implícita 20.1 % cociente 0.75 (±0.02) ROI -28.2 % n 12290
+   lleva 4: sale 17.3 % implícita 26.7 % cociente 0.65 (±0.08) ROI -33.8 % n 381
+   lleva 5+: sale 20.4 % implícita 27.4 % cociente 0.74 (±0.15) ROI -22.4 % n 113
+
+### A · control fra.1: n 1664, jugadores 220 · cambio de la cuota (%) frente a llevar 0
+   1:+1.4±1.5 2:-0.0±2.4 3:-5.1±3.5 4:-31.0±6.1 5:-17.7±7.5 · hueco del 4 frente a 3 y 5: -22.0 % (z -4.0)
+   n por amarillas {0: 961, 1: 450, 2: 165, 3: 67, 4: 18, 5: 3}
+   lleva 0-3: sale 14.2 % implícita 19.5 % cociente 0.73 (±0.05) ROI -26.1 % n 1643
+   lleva 4: sale 22.2 % implícita 28.4 % cociente 0.78 (±0.37) ROI -39.4 % n 18
+   lleva 5+: sale 0.0 % implícita 28.2 % cociente 0.00 (±0.91) ROI -100.0 % n 3
+
+### B · todo n 27518 sale 14.2 (imp 20.1) ROI  -31.3 z -27.7 | con Sustituto+ ROI -17.4 · sale 16.8
+
+-- bo
+[1.0, 2.5)         TODO n   134 sale 35.8 (imp 43.6) ROI  -17.6 z  -1.9 S+  -9.4 | ENT sale 41.4 (imp 43.6) ROI   -5.5 z  -0.4 | ELE                                    
+[2.5, 3.5)         TODO n  2860 sale 24.1 (imp 32.4) ROI  -25.5 z -10.3 S+ -16.6 | ENT sale 22.3 (imp 32.3) ROI  -30.6 z  -8.7 | ELE sale 25.8 (imp 32.3) ROI  -20.7 z  -4.1
+[3.5, 4.5)         TODO n  6165 sale 19.1 (imp 25.2) ROI  -24.0 z -11.6 S+ -14.1 | ENT sale 18.7 (imp 25.2) ROI  -25.9 z  -8.4 | ELE sale 19.9 (imp 25.3) ROI  -21.1 z  -5.4
+[4.5, 6.0)         TODO n  8309 sale 14.1 (imp 19.7) ROI  -28.8 z -14.8 S+ -14.9 | ENT sale 13.7 (imp 19.6) ROI  -30.3 z -10.8 | ELE sale 14.3 (imp 19.7) ROI  -27.9 z  -7.4
+[6.0, 9.0)         TODO n  7668 sale  9.3 (imp 14.6) ROI  -36.5 z -15.9 S+ -19.4 | ENT sale  8.6 (imp 14.6) ROI  -41.4 z -13.1 | ELE sale 10.2 (imp 14.6) ROI  -30.7 z  -6.9
+[9.0, 60.0)        TODO n  2382 sale  4.9 (imp  9.7) ROI  -50.2 z -11.0 S+ -29.8 | ENT sale  4.7 (imp  9.6) ROI  -51.9 z  -8.5 | ELE sale  5.7 (imp  9.9) ROI  -40.9 z  -4.1
+
+-- pu
+central            TODO n  5763 sale 17.7 (imp 22.2) ROI  -20.2 z  -8.4 S+ -14.8 | ENT sale 16.0 (imp 21.9) ROI  -25.7 z  -7.5 | ELE sale 19.3 (imp 22.4) ROI  -13.3 z  -2.7
+delantero          TODO n  4426 sale 10.1 (imp 18.2) ROI  -44.4 z -16.5 S+ -19.0 | ENT sale  9.7 (imp 17.7) ROI  -46.8 z -12.0 | ELE sale 11.0 (imp 18.6) ROI  -39.5 z  -7.4
+lateral            TODO n  3786 sale 16.8 (imp 21.1) ROI  -20.9 z  -6.8 S+ -11.4 | ENT sale 16.2 (imp 20.8) ROI  -24.5 z  -5.8 | ELE sale 18.6 (imp 21.2) ROI   -9.9 z  -1.6
+mediapunta/extremo TODO n  8504 sale 14.6 (imp 20.3) ROI  -28.2 z -13.9 S+  -9.1 | ENT sale 14.0 (imp 20.0) ROI  -31.1 z -10.6 | ELE sale 14.7 (imp 20.2) ROI  -27.3 z  -7.1
+medio              TODO n  2812 sale 17.0 (imp 23.4) ROI  -27.5 z  -8.3 S+ -13.1 | ENT sale 16.1 (imp 23.1) ROI  -29.6 z  -6.3 | ELE sale 18.1 (imp 23.5) ROI  -24.9 z  -4.0
+otro               TODO n    32 sale  3.1 (imp 18.6) ROI  -85.0 z  -5.8 S+ -68.6 | ENT                                     | ELE                                    
+portero            TODO n  2195 sale  3.9 (imp 11.7) ROI  -68.4 z -20.3 S+ -68.4 | ENT sale  3.7 (imp 11.4) ROI  -69.6 z -14.6 | ELE sale  3.3 (imp 11.7) ROI  -71.7 z -11.5
+
+-- lig
+eng.1              TODO n  3851 sale 16.5 (imp 20.9) ROI  -21.7 z  -7.3 S+  -8.9 | ENT sale 16.1 (imp 20.1) ROI  -19.4 z  -4.3 | ELE sale 17.5 (imp 21.1) ROI  -20.1 z  -3.4
+eng.2              TODO n  4765 sale 15.2 (imp 19.3) ROI  -23.9 z  -8.3 S+  -9.7 | ENT sale 14.3 (imp 19.2) ROI  -28.2 z  -7.1 | ELE sale 15.8 (imp 19.2) ROI  -18.9 z  -3.2
+esp.1              TODO n  2467 sale 16.7 (imp 22.8) ROI  -29.6 z  -8.5 S+ -12.8 | ENT sale 16.3 (imp 22.8) ROI  -31.4 z  -6.6 | ELE sale 18.2 (imp 23.1) ROI  -25.3 z  -4.1
+fifa.world         TODO n  1809 sale  9.3 (imp 17.6) ROI  -48.9 z -10.6 S+ -34.8 | ENT sale  9.3 (imp 17.6) ROI  -48.9 z -10.6 | ELE                                    
+fra.1              TODO n  2365 sale 13.9 (imp 19.8) ROI  -30.0 z  -8.3 S+ -14.3 | ENT sale 12.6 (imp 19.9) ROI  -38.3 z  -8.7 | ELE sale 15.6 (imp 19.3) ROI  -15.7 z  -2.0
+ger.1              TODO n  2553 sale 13.9 (imp 19.9) ROI  -30.4 z  -8.3 S+ -16.3 | ENT sale 12.9 (imp 19.5) ROI  -33.3 z  -6.2 | ELE sale 15.2 (imp 19.9) ROI  -25.4 z  -3.3
+ita.1              TODO n  3578 sale 12.0 (imp 19.2) ROI  -42.5 z -15.0 S+ -28.3 | ENT sale 11.6 (imp 19.2) ROI  -44.4 z -11.8 | ELE sale 11.4 (imp 19.0) ROI  -45.4 z  -7.9
+otras              TODO n  1232 sale 14.3 (imp 20.4) ROI  -32.4 z  -5.9 S+ -19.3 | ENT sale 13.5 (imp 20.7) ROI  -38.3 z  -3.8 | ELE sale 17.1 (imp 20.7) ROI  -14.2 z  -1.5
+uefa.champions     TODO n  1513 sale 14.4 (imp 20.0) ROI  -31.2 z  -6.3 S+ -21.7 | ENT sale 13.5 (imp 20.0) ROI  -37.5 z  -4.2 | ELE sale 13.6 (imp 20.0) ROI  -33.6 z  -5.1
+uefa.europa        TODO n  1247 sale 13.2 (imp 20.6) ROI  -33.5 z  -6.3 S+ -19.6 | ENT sale 12.3 (imp 20.8) ROI  -38.6 z  -3.8 | ELE sale 14.9 (imp 20.3) ROI  -22.9 z  -2.9
+uefa.europa.conf   TODO n   440 sale 15.9 (imp 20.0) ROI  -22.6 z  -2.7 S+  -8.8 | ENT sale 21.5 (imp 20.6) ROI   -4.7 z  -0.3 | ELE sale 14.2 (imp 20.0) ROI  -33.6 z  -2.3
+uefa.nations       TODO n  1698 sale 13.7 (imp 20.6) ROI  -37.7 z  -8.6 S+ -25.3 | ENT sale 14.9 (imp 20.9) ROI  -33.0 z  -4.9 | ELE sale 13.2 (imp 20.4) ROI  -40.7 z  -6.3
+
+-- gr
+grande             TODO n  5610 sale 12.3 (imp 18.5) ROI  -36.9 z -14.7 S+ -22.0 | ENT sale 12.1 (imp 18.1) ROI  -37.5 z -10.3 | ELE sale 12.3 (imp 18.3) ROI  -35.2 z  -6.7
+resto              TODO n 21908 sale 14.7 (imp 20.5) ROI  -29.9 z -24.2 S+ -16.3 | ENT sale 13.7 (imp 20.2) ROI  -33.8 z -19.5 | ELE sale 15.6 (imp 20.6) ROI  -25.6 z -10.6
+
+-- cas
+casa               TODO n 13717 sale 13.5 (imp 19.1) ROI  -32.2 z -20.4 S+ -18.6 | ENT sale 12.6 (imp 18.9) ROI  -36.6 z -16.7 | ELE sale 14.5 (imp 19.3) ROI  -25.7 z  -8.0
+fuera              TODO n 13801 sale 15.0 (imp 21.0) ROI  -30.5 z -20.7 S+ -16.2 | ENT sale 14.3 (imp 20.6) ROI  -32.4 z -15.4 | ELE sale 15.4 (imp 21.0) ROI  -29.1 z -10.2
+
+-- fav
+favorito claro     TODO n  7706 sale 11.6 (imp 17.8) ROI  -36.9 z -17.6 S+ -24.7 | ENT sale 10.3 (imp 17.2) ROI  -43.4 z -13.3 | ELE sale 12.7 (imp 17.9) ROI  -29.9 z  -7.7
+igualado           TODO n  8083 sale 15.4 (imp 20.7) ROI  -27.3 z -13.1 S+ -13.2 | ENT sale 14.3 (imp 20.3) ROI  -31.6 z  -9.5 | ELE sale 15.6 (imp 20.7) ROI  -25.7 z  -7.4
+no favorito        TODO n  6280 sale 16.0 (imp 22.0) ROI  -29.7 z -13.9 S+ -15.8 | ENT sale 14.4 (imp 21.4) ROI  -34.9 z -10.1 | ELE sale 17.0 (imp 22.2) ROI  -26.7 z  -6.7
+
+-- lle
+0                  TODO n  6461 sale 12.7 (imp 18.7) ROI  -35.6 z -16.6 S+ -19.9 | ENT sale 13.6 (imp 19.4) ROI  -33.4 z -11.0 | ELE sale 12.3 (imp 18.2) ROI  -35.3 z  -8.7
+1                  TODO n  3333 sale 16.8 (imp 20.8) ROI  -20.5 z  -6.1 S+  -5.9 | ENT sale 17.1 (imp 21.8) ROI  -22.8 z  -3.7 | ELE sale 17.1 (imp 20.7) ROI  -19.1 z  -3.5
+2                  TODO n  1752 sale 17.3 (imp 22.1) ROI  -22.9 z  -5.2 S+ -14.3 | ENT sale 18.4 (imp 23.6) ROI  -15.5 z  -1.1 | ELE sale 18.7 (imp 22.3) ROI  -19.0 z  -2.7
+3                  TODO n   744 sale 21.8 (imp 24.2) ROI  -11.0 z  -1.8 S+  -3.5 | ENT sale 11.5 (imp 25.7) ROI  -53.3 z  -2.1 | ELE sale 20.3 (imp 24.4) ROI  -17.7 z  -1.9
+4                  TODO n   381 sale 17.3 (imp 26.7) ROI  -33.8 z  -4.4 S+ -24.0 | ENT                                     | ELE sale 17.6 (imp 26.5) ROI  -34.9 z  -2.4
+5                  TODO n   113 sale 20.4 (imp 27.4) ROI  -22.4 z  -1.6 S+ -14.5 | ENT                                     | ELE                                    
+
+-- ulti
+no                 TODO n 23638 sale 13.9 (imp 19.7) ROI  -32.1 z -26.7 S+ -17.7 | ENT sale 13.2 (imp 19.4) ROI  -34.9 z -20.4 | ELE sale 14.7 (imp 19.7) ROI  -27.9 z -12.0
+sí                 TODO n  3602 sale 16.8 (imp 22.6) ROI  -24.8 z  -8.3 S+ -13.4 | ENT sale 15.6 (imp 22.3) ROI  -29.5 z  -7.0 | ELE sale 17.2 (imp 22.6) ROI  -23.3 z  -4.0
+
+-- mov
+baja               TODO n   520 sale 14.0 (imp 21.4) ROI  -39.4 z  -5.8 S+ -25.4 | ENT sale 14.9 (imp 21.5) ROI  -36.7 z  -3.2 | ELE sale 14.9 (imp 22.0) ROI  -32.6 z  -2.1
+quieta             TODO n 26450 sale 14.3 (imp 20.1) ROI  -31.2 z -27.0 S+ -17.2 | ENT sale 13.5 (imp 19.8) ROI  -34.3 z -20.8 | ELE sale 15.0 (imp 20.1) ROI  -27.5 z -12.4
+sube               TODO n   548 sale 13.0 (imp 18.3) ROI  -32.4 z  -3.9 S+ -19.1 | ENT sale 11.3 (imp 17.4) ROI  -41.6 z  -4.5 | ELE sale 15.5 (imp 19.9) ROI  -16.9 z  -0.6
+
+-- ter
+blando             TODO n    27 sale  7.4 (imp 22.5) ROI  -73.5 z  -4.1 S+ -51.3 | ENT sale  7.4 (imp 22.5) ROI  -73.5 z  -4.1 | ELE                                    
+duro               TODO n    14                                     S+ -33.9 | ENT                                     | ELE                                    
+medio              TODO n    33 sale 15.2 (imp 21.0) ROI   -5.3 z  -0.3 S+  -5.3 | ENT sale 15.2 (imp 21.0) ROI   -5.3 z  -0.3 | ELE                                    
+
+-- inf
+Q1 sobrevalorado   TODO n  3190 sale 13.4 (imp 20.2) ROI  -35.6 z -11.6 S+ -23.9 | ENT sale 13.1 (imp 21.0) ROI  -39.2 z  -7.1 | ELE sale 13.3 (imp 20.0) ROI  -34.9 z  -7.1
+Q2                 TODO n  3190 sale 10.7 (imp 16.9) ROI  -41.4 z -12.7 S+ -27.4 | ENT sale  9.2 (imp 15.8) ROI  -46.9 z  -7.8 | ELE sale 11.2 (imp 17.1) ROI  -39.1 z  -7.4
+Q3                 TODO n  3190 sale 15.5 (imp 20.3) ROI  -25.0 z  -7.5 S+ -14.3 | ENT sale 15.4 (imp 20.6) ROI  -29.2 z  -4.7 | ELE sale 16.8 (imp 20.2) ROI  -17.7 z  -3.1
+Q4                 TODO n  3190 sale 15.0 (imp 20.0) ROI  -26.3 z  -7.8 S+ -15.0 | ENT sale 12.9 (imp 18.9) ROI  -32.0 z  -5.2 | ELE sale 15.6 (imp 20.3) ROI  -23.8 z  -4.2
+Q5 infravalorado   TODO n  3190 sale 17.5 (imp 22.7) ROI  -23.5 z  -7.5 S+ -14.2 | ENT sale 16.2 (imp 21.8) ROI  -23.9 z  -3.8 | ELE sale 17.1 (imp 22.3) ROI  -25.7 z  -5.1
+
+variantes 51 pasan a ciego []
+cuota 2-3: margen M (impl/real−1) = +26% · con Sustituto+ +18% · n 968
+cuota 3-4: margen M (impl/real−1) = +35% · con Sustituto+ +19% · n 4931
+cuota 4-5: margen M (impl/real−1) = +31% · con Sustituto+ +14% · n 6420
+cuota 5-7: margen M (impl/real−1) = +47% · con Sustituto+ +19% · n 8883
+cuota 7-10: margen M (impl/real−1) = +74% · con Sustituto+ +33% · n 4961
+cuota 10-20: margen M (impl/real−1) = +92% · con Sustituto+ +37% · n 1344

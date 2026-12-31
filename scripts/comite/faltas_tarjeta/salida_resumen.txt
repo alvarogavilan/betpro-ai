@@ -1,0 +1,14 @@
+2023-26 partidos 20190
+  1: acabó con 1: 20.0% (n 176269) | en esa falta 12.3% (n 297903) | después si no 12.7% (n 261118) mín 8.1 | antes del 80 14.3% mín 7.2 | desde el 80 2.7% mín 38.8 | lo cambian después 35%
+  2: acabó con 2: 29.4% (n 76837) | en esa falta 15.2% (n 109552) | después si no 11.7% (n 92878) mín 8.8 | antes del 80 13.6% mín 7.6 | desde el 80 2.8% mín 36.9 | lo cambian después 37%
+  3: acabó con 3: 35.4% (n 26963) | en esa falta 17.2% (n 34148) | después si no 11.0% (n 28291) mín 9.4 | antes del 80 13.2% mín 7.8 | desde el 80 3.3% mín 31.4 | lo cambian después 37%
+  4: acabó con 4: 40.3% (n 8080) | en esa falta 19.0% (n 9315) | después si no 10.1% (n 7546) mín 10.2 | antes del 80 12.9% mín 8.0 | desde el 80 3.4% mín 30.6 | lo cambian después 36%
+  5+: acabó con 5: 44.6% (n 2636) | en esa falta 20.6% (n 2807) | después si no 8.4% (n 2229) mín 12.2 | antes del 80 11.7% mín 8.8 | desde el 80 3.1% mín 33.3 | lo cambian después 36%
+solo 2026 partidos 5761
+  1: acabó con 1: 18.9% (n 51580) | en esa falta 11.6% (n 84394) | después si no 12.1% (n 74622) mín 8.5 | antes del 80 13.7% mín 7.5 | desde el 80 2.6% mín 39.8 | lo cambian después 36%
+  2: acabó con 2: 28.1% (n 22648) | en esa falta 14.3% (n 30911) | después si no 11.2% (n 26489) mín 9.2 | antes del 80 12.9% mín 8.0 | desde el 80 2.5% mín 41.6 | lo cambian después 37%
+  3: acabó con 3: 33.9% (n 8023) | en esa falta 16.0% (n 9596) | después si no 10.5% (n 8065) mín 9.8 | antes del 80 12.5% mín 8.3 | desde el 80 3.6% mín 28.8 | lo cambian después 38%
+  4: acabó con 4: 39.2% (n 2444) | en esa falta 17.7% (n 2595) | después si no 10.3% (n 2136) mín 10.0 | antes del 80 12.7% mín 8.1 | desde el 80 4.3% mín 23.7 | lo cambian después 36%
+  5+: acabó con 5: 43.0% (n 814) | en esa falta 19.4% (n 801) | después si no 8.7% (n 646) mín 11.9 | antes del 80 11.2% mín 9.2 | desde el 80 4.5% mín 22.8 | lo cambian después 35%
+modelo ≥ 35 % en 2026: 94 0.425531914893617 {'uefa.nations': 5, 'mex.1': 6, 'esp.1': 12, 'bra.1': 13, 'arg.1': 39} {1: 55, 2: 26, 3: 13} minuto medio 9.774468
+  jugadores distintos 75 0.4

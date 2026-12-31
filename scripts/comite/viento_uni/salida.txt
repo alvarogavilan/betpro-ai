@@ -1,0 +1,32 @@
+en las dos pasadas 10 coinciden (≤ 20°) 10
+campos con nombre 93 · con orientación fiable 71 de 137
+reparto de orientaciones [12 15 14 17  7  1  1  4]
+partidos con todo 2257 {2024: 875, 2025: 824, 2026: 558} · desv. viento raro 7.3 mph · media -0.04
+carreras − línea por unidad de dv: +0.127 (corr z +7.95)
+carreras − línea por unidad de dt: +0.068 (corr z +4.90)
+carreras − línea por unidad de I: +0.044 (corr z +8.35)
+todos: Más n 2257 ac 45.2% ROI -15.3% z -7.29 | Menos n 2257 ac 54.8% ROI  +2.5% z +1.17
+
+V1 índice ≥ 29,7 → Más: n  187 ac 61.4% ROI +14.6% z +2.25
+   años {2024: 'n   71 ac 60.0% ROI +12.0% z +1.13', 2025: 'n   75 ac 60.0% ROI +12.2% z +1.13', 2026: 'n   41 ac 66.7% ROI +23.5% z +1.97'} 
+   una carrera peor n  187 ac 54.1% ROI  +1.1% z +0.15 | sin temperatura rara n  164 ac 59.6% ROI +11.3% z +1.68 | solo con ella n   23 ac 73.9% ROI +38.2% z +1.97
+   CAMPOS NUEVOS n  139 ac 64.2% ROI +19.8% z +2.89 {2024: 'n   57 ac 62.5% ROI +16.6% z +1.43', 2025: 'n   50 ac 66.0% ROI +23.4% z +2.06', 2026: 'n   32 ac 64.5% ROI +20.0% z +1.67'} | una carrera peor n  139 ac 55.8% ROI  +4.3% z +0.57
+   todos los partidos del mismo lado n 2257 ac 45.2% ROI -15.3% z -7.29 | campos nuevos n 1783 ac 45.0% ROI -15.8% z -6.73
+
+V2 índice ≤ −29,7 → Menos: n  199 ac 68.3% ROI +27.8% z +4.38
+   años {2024: 'n   79 ac 69.6% ROI +30.2% z +3.49', 2025: 'n   83 ac 66.3% ROI +23.9% z +2.24', 2026: 'n   37 ac 70.3% ROI +31.4% z +2.01'} 
+   una carrera peor n  199 ac 62.8% ROI +17.1% z +2.56 | sin temperatura rara n  172 ac 66.3% ROI +23.9% z +3.39 | solo con ella n   27 ac 81.5% ROI +52.4% z +4.08
+   CAMPOS NUEVOS n  156 ac 69.2% ROI +29.5% z +4.26 {2024: 'n   60 ac 66.7% ROI +24.7% z +2.15', 2025: 'n   65 ac 69.2% ROI +29.5% z +2.99', 2026: 'n   31 ac 74.2% ROI +38.7% z +2.25'} | una carrera peor n  156 ac 62.7% ROI +17.0% z +2.35
+   todos los partidos del mismo lado n 2257 ac 54.8% ROI  +2.5% z +1.17 | campos nuevos n 1783 ac 55.0% ROI  +2.9% z +1.23
+
+V3 viento ≥ +10 → Más: n  178 ac 60.2% ROI +12.5% z +1.71
+   años {2024: 'n   69 ac 57.4% ROI  +7.1% z +0.62', 2025: 'n   71 ac 62.0% ROI +15.9% z +1.30', 2026: 'n   38 ac 62.2% ROI +15.8% z +1.15'} 
+   una carrera peor n  178 ac 51.1% ROI  -4.3% z -0.57 | sin temperatura rara n  154 ac 58.6% ROI  +9.4% z +1.24 | solo con ella n   24 ac 70.8% ROI +32.5% z +1.75
+   CAMPOS NUEVOS n  133 ac 61.8% ROI +15.4% z +1.99 {2024: 'n   54 ac 60.4% ROI +12.7% z +0.96', 2025: 'n   48 ac 66.7% ROI +24.7% z +2.00', 2026: 'n   31 ac 56.7% ROI  +5.8% z +0.42'} | una carrera peor n  133 ac 51.5% ROI  -3.6% z -0.44
+   todos los partidos del mismo lado n 2257 ac 45.2% ROI -15.3% z -7.29 | campos nuevos n 1783 ac 45.0% ROI -15.8% z -6.73
+
+V4 viento ≤ −10 → Menos: n  192 ac 69.3% ROI +29.5% z +4.49
+   años {2024: 'n   75 ac 72.0% ROI +34.6% z +3.91', 2025: 'n   78 ac 66.7% ROI +24.7% z +2.25', 2026: 'n   39 ac 69.2% ROI +29.5% z +1.82'} 
+   una carrera peor n  192 ac 63.3% ROI +18.0% z +2.65 | sin temperatura rara n  170 ac 67.1% ROI +25.4% z +3.50 | solo con ella n   22 ac 86.4% ROI +61.5% z +5.12
+   CAMPOS NUEVOS n  148 ac 70.3% ROI +31.4% z +4.35 {2024: 'n   55 ac 69.1% ROI +29.2% z +2.43', 2025: 'n   62 ac 69.4% ROI +29.7% z +2.82', 2026: 'n   31 ac 74.2% ROI +38.7% z +2.27'} | una carrera peor n  148 ac 63.2% ROI +17.7% z +2.39
+   todos los partidos del mismo lado n 2257 ac 54.8% ROI  +2.5% z +1.17 | campos nuevos n 1783 ac 55.0% ROI  +2.9% z +1.23

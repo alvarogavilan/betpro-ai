@@ -93,3 +93,16 @@ test('vuelo en la MLB: viento a favor raro para ese campo → Más, sin repetir 
   const [n2, M2] = await con(4, 14, 85); assert.equal(n2, 1); assert.ok(/CALOR/.test(M2[0]));   // los dos a la vez: un solo aviso
   assert.equal(pausaManual('BEISBOL_VUELO', {}), null);
 });
+
+test('viento en contra en el universitario: 10 mph menos de lo normal en ese campo → Menos, sin repetir con el frío raro', async () => {
+  const { contraDe } = await import('../src/beisbol-tiempo.mjs'), ini = '2027-04-10T18:05:00.000Z', V = { 7: ['Campo', 36.1, -86.8, 45, Array(144).fill(2), Array(144).fill(5)] }, g = (w) => ({ uni: { '2027-04-10T18': { 7: w }, '2027-04-10T23': { 7: w } } });
+  assert.deepEqual(contraDe('7', ini, g(-9), V), { valor: -11, fuera: -9, normal: 2 }); assert.equal(contraDe('7', '2027-04-10T23:05:00.000Z', g(-9), V).valor, -14); assert.equal(contraDe('8', ini, g(-9), V), null); assert.equal(contraDe('7', ini, {}, V), null); assert.equal(contraDe('7', '2027-09-10T18:05:00.000Z', { uni: { '2027-09-10T18': { 7: 1 } } }, V), null);
+  const T5 = new Date('2027-04-10T10:00:00Z'), ev = (sede, neutralSite = false) => ({ id: '50', date: '2027-04-10T18:05Z', season: { type: 2 }, status: { type: { state: 'pre' } }, competitions: [{ neutralSite, venue: { fullName: sede }, competitors: [{ homeAway: 'home', team: { id: '126', displayName: 'Texas Longhorns' } }, { homeAway: 'away', team: { id: '2', displayName: 'Baylor Bears' } }] }] });
+  const red5 = (e) => async (u) => ({ ok: true, json: async () => (u.includes('college-baseball/scoreboard') ? { events: [e] } : u.includes('scoreboard') ? { events: [] } : u.includes('/odds') ? { items: [{ provider: { name: 'DraftKings' }, overUnder: 12.5 }] } : {}) });
+  const L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), M = [];
+  const con = async (k, w, e, l = L()) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, uni: { '2027-04-10T18': { 126: w } } })); const n = await (await import(`../src/beisbol-tiempo.mjs?contra${k}`)).avisar(l, { ahora: T5, f: red5(e), enviar: async (t) => { M.push(t); return true; }, id: () => 12, sinc: () => {}, log: () => {}, pausa: () => false }); delete process.env.GFS_CAMPOS; return n; };
+  const l = L(), S = 'UFCU Disch-Falk Field'; assert.equal(await con(1, 0, ev(S)), 0); assert.equal(await con(2, -15, ev('Otro sitio')), 0); assert.equal(await con(3, -15, ev(S, true)), 0); assert.equal(await con(4, -15, ev(S), l), 1); assert.equal(await con(5, -15, ev(S), l), 0); assert.equal(await con(6, -15, ev(null)), 1);
+  const t = M[0]; assert.ok(/VIENTO EN CONTRA/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,45') && /en contra del bateador a unos 24 km\/h/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CONTRA'); assert.ok(r.importe > 0); assert.equal(r.resolver.lado, undefined); assert.equal(pausaManual('BEISBOL_CONTRA', {}), null);
+  assert.equal(await con(7, -15, ev(S), (() => { const x = L(); fs.mkdirSync(path.join(x, 'dias'), { recursive: true }); return x; })()), 1);
+});
