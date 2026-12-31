@@ -13,7 +13,9 @@ export const FUENTES={
  de:[['Kicker','https://newsfeed.kicker.de/news/bundesliga'],['Sportschau','https://www.sportschau.de/fussball/bundesliga/index~rss2.xml']],
  fr:[["L'Équipe",'https://dwh.lequipe.fr/api/edito/rss?path=/Football/'],['RMC','https://rmcsport.bfmtv.com/rss/football/'],['Foot Mercato','https://www.footmercato.net/flux-rss']],
  nl:[['VI','https://www.vi.nl/rss'],['HLN','https://www.hln.be/voetbal/rss.xml'],['Sporza','https://sporza.be/nl.rss.xml']] };
-export const LISTAS={ es:[['FútbolFantasy apercibidos','https://www.futbolfantasy.com/laliga/apercibidos'],['Jornada Perfecta apercibidos','https://www.jornadaperfecta.com/apercibidos/']], it:[['SOS Fanta diffidati','https://www.sosfanta.com/diffidati/']] };
+// Solo FútbolFantasy da una lista limpia de apercibidos de la jornada. Las otras páginas mezclan lesionados o jornadas pasadas: se guardan en el registro, pero no marcan a nadie.
+export const LISTAS={ es:[['FútbolFantasy apercibidos','https://www.futbolfantasy.com/laliga/apercibidos']] };
+export const PAGINAS={ es:[['Jornada Perfecta apercibidos','https://www.jornadaperfecta.com/apercibidos/']], it:[['SOS Fanta diffidati','https://www.sosfanta.com/diffidati/']] };
 export const norma=s=>' '+String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/ł/gi,'l').replace(/ß/g,'ss').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
 const TARJ={ es:/ (apercibid\w*|amarillas?|tarjetas?|ciclo|sancion\w*) /, it:/ (diffidat\w*|gialli?|giallo|ammoni\w*|squalific\w*|cartellin\w*) /, pt:/ (amarel\w*|cartao|cartoes|pendurad\w*|suspens\w*|castig\w*) /, en:/ (yellow|booking\w*|booked|suspen\w*|ban|banned) /, de:/ (gelb\w*|gesperrt|sperre|verwarn\w*|\w+ gelbe) /, fr:/ (jaunes?|cartons?|suspen\w*|averti\w*) /, nl:/ (gele?n?|geel|schorsing|geschorst|kaart\w*) / };
 const FAVOR={ es:/ (para cumplir (el )?ciclo|(forzar|forzo|forzara|forzando|buscar|busca|busco|provocar|provoco)( \w+){0,2} (amarilla|tarjeta|quinta|sancion)|limpiar(se)?( \w+){0,2} (tarjetas?|amarillas?|ciclo|sancion)|limpiarse|llegar limpio|le (conviene|interesa)( \w+){0,4} (amarilla|tarjeta|quinta)) /,
