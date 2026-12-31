@@ -1,0 +1,19 @@
+2011-19 17734 con dato 0.966 corr con el viento oficial hacia fuera 0.56
+2021 y 24-26 7086 con dato 1.0 corr con el viento oficial hacia fuera 0.6
+desv viento raro 5.7 cortes índice -29.0 29.7
+F1 n 1115 ac 56.3% ROI  +7.6% z +2.73
+1. con cuota de apertura real n 1099 ac 56.1% ROI  +7.3% z +2.60 media 1.922 | sin ella n   16 ac 68.8% ROI +29.9% z +1.37
+2. z por día 2.73 días 747
+3. sin los del calor activo n  990 ac 55.6% ROI  +6.4% z +2.16 | solo viento (calor raro < 5 °F) n  534 ac 54.7% ROI  +4.9% z +1.21 | los del calor activo n  125 ac 61.2% ROI +17.3% z +2.08
+4. media carrera peor n 1115 ac 51.2% ROI  -1.8% z -0.64 | 3 % menos de cuota 4.5
+5. sin 5 mejores días n 1096 ac 55.6% ROI  +6.2% z +2.22 | sin mejor campo Citi Field n 1041 ac 55.6% ROI  +6.4% z +2.23 | días verdes 369 rojos 340 máx/día 6
+{'Kauffman Stadium': {'sum': 9.3, 'size': 106}, 'Target Field': {'sum': 9.9, 'size': 102}, 'Yankee Stadium': {'sum': 11.4, 'size': 46}, 'Busch Stadium': {'sum': 14.9, 'size': 50}, 'Progressive Field': {'sum': 17.8, 'size': 80}, 'Citi Field': {'sum': 17.9, 'size': 74}} {'Coors Field': {'sum': -19.9, 'size': 99}, 'U.S. Cellular Field': {'sum': -6.6, 'size': 61}, 'Wrigley Field': {'sum': -3.7, 'size': 169}, 'SunTrust Park': {'sum': -0.9, 'size': 25}}
+6. azar: media -4.7 supera 0.0 %
+7. normal solo con años anteriores, 2011-19 n  605 ac 56.2% ROI  +7.3% z +1.92
+7. normal solo con años anteriores, 2021 y 24-26 n  187 ac 57.4% ROI +11.1% z +1.59
+escalera (Más, línea base − p): señal / todos {0: (np.float64(53.5), np.float64(47.5)), 1: (np.float64(61.9), np.float64(56.9)), 2: (np.float64(70.0), np.float64(66.4)), 3: (np.float64(78.7), np.float64(75.7))}
+  2021-26 {0: np.float64(52.3), 1: np.float64(58.4), 2: np.float64(66.0), 3: np.float64(75.1)}
+por mes {4: 'n  279 ac 58.3% ROI +11.6% z +2.10', 5: 'n  236 ac 54.5% ROI  +4.8% z +0.80', 6: 'n  186 ac 55.7% ROI  +5.9% z +0.88', 7: 'n  113 ac 48.6% ROI  -6.6% z -0.74', 8: 'n  146 ac 59.4% ROI +14.0% z +1.80', 9: 'n  155 ac 58.5% ROI +11.0% z +1.49'}
+apuestas por año 2021-26 {2021: 98, 2024: 85, 2025: 71, 2026: 111} por mes {4: 88, 5: 72, 6: 64, 7: 31, 8: 62, 9: 48}
+cortes {20: 'n 2684 ac 53.1% ROI  +2.1% z +1.15', 25: 'n 1780 ac 54.8% ROI  +5.1% z +2.28', 35: 'n  639 ac 56.6% ROI  +8.2% z +2.22', 40: 'n  387 ac 57.3% ROI  +9.7% z +2.04', 50: 'n  100 ac 51.5% ROI  -0.9% z -0.09'}
+F2 informativo z por día 2.08 n 1089 ac 55.5% ROI  +5.7% z +2.02

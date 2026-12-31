@@ -1,0 +1,19 @@
+cuotas de titulares 22071 partidos 1704 n 22071 sale 14.2% cuota media  5.62 ROI -31.3% → hace falta ×1.46
+  cuota 1-2.5 n    98 sale 30.6% cuota media  2.30 ROI -29.0% → hace falta ×1.41
+  cuota 2.5-3.5 n  2275 sale 25.0% cuota media  3.11 ROI -23.1% → hace falta ×1.30
+  cuota 3.5-4.5 n  4956 sale 19.1% cuota media  3.98 ROI -24.3% → hace falta ×1.32
+  cuota 4.5-6 n  6683 sale 14.0% cuota media  5.11 ROI -29.3% → hace falta ×1.42
+  cuota 6-9 n  6148 sale  9.3% cuota media  6.97 ROI -36.2% → hace falta ×1.57
+  cuota 9-60 n  1911 sale  4.8% cuota media 10.51 ROI -50.9% → hace falta ×2.04
+
+ligas de 5 amarillas
+  lleva 0 n  6487 sale 12.7% cuota media  5.94 ROI -35.7% → hace falta ×1.56
+  lleva 1 n  3345 sale 16.9% cuota media  5.30 ROI -20.4% → hace falta ×1.26
+  lleva 2 n  1760 sale 17.3% cuota media  4.89 ROI -22.9% → hace falta ×1.30
+  lleva 3 n   747 sale 21.7% cuota media  4.41 ROI -11.4% → hace falta ×1.13
+  lleva 4 n   382 sale 17.3% cuota media  3.98 ROI -33.9% → hace falta ×1.51
+  lleva 5 n    81 sale 17.3% cuota media  3.91 ROI -30.2% → hace falta ×1.43
+  lleva 6 n    18 sale 33.3% cuota media  3.72 ROI +22.5% → hace falta ×0.82
+
+con 4 · equipo grande (20 %) n    68 sale 19.1% cuota media  4.07 ROI -17.9% → hace falta ×1.22 | siguiente fácil n    31 sale 12.9% cuota media  3.98 ROI -43.7% → hace falta ×1.78 | y después grande n 3
+cualquier equipo, siguiente fácil y después grande n    33 sale  6.1% cuota media  3.91 ROI -80.2% → hace falta ×5.04

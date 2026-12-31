@@ -1418,3 +1418,9 @@ Archivo GEFSv12 de NOAA. Viento NFL activo +2,1 % al cierre (n 747, z 0,62; 2013
 
 ## Temperatura rara para ese campo y esas fechas (30/12/2026) → `../temperatura_rara/PROTOCOLO.md`
 Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7,8 °C o más por debajo de lo normal → Menos: +20,9 % (n 168, z 2,97; por día 2,62), 2024, 2025 y 2026 en verde; pasa el anexo. ACTIVA con 50 € desde febrero.** Calor raro → Más −8,9 % (n 191): no. Primavera de la MLB: 16 y 31 partidos, no decide.
+
+## Viento raro en la MLB, tarjeta forzada y altitud (31/12/2026)
+- **MLB, viento hacia fuera y calor muy por encima de lo normal en ese campo → Más: +7,6 % (n 1.115, z 2,73), pasa el anexo. ACTIVA con 50 € desde abril.** El espejo (Menos), +5,7 % (z 2,02): papel. `../temperatura_rara/PROTOCOLO_2.md`
+- Frío raro en la MLB −2,5 %; NFL y NCAAF, temperatura rara: nada; universitario de béisbol entre 5 y 7,8 °C, +9,3 %: papel.
+- Tarjeta forzada (idea del usuario): real en equipos grandes (×1,31), no paga el margen. `../tarjeta_forzada/PROTOCOLO.md`
+- Altitud con cuota de casa (idea del usuario): +0,9 %, no aprueba. `../altitud/PROTOCOLO.md`

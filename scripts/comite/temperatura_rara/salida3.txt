@@ -1,0 +1,27 @@
+2011-19 17734 con dato 0.966 corr con el viento oficial hacia fuera 0.56
+2021 y 24-26 7086 con dato 1.0 corr con el viento oficial hacia fuera 0.6
+desv viento raro 5.7 cortes índice -29.0 29.7
+
+### E1 fuera ≥10 → Más: TOTAL n  986 ac 55.5% ROI  +6.3% z +2.11 | todos n 21548 ac 49.5% ROI  -4.9% z -7.59
+   {'2011-19': 'n  668 ac 56.2% ROI  +7.1% z +1.97', '2021 y 24-26': 'n  318 ac 54.2% ROI  +4.6% z +0.87'} 
+   sin Wrigley n  832 ac 56.2% ROI  +7.4% z +2.31 | cierre n  986 ac 54.1% ROI  +3.8% z +1.26 | la línea se mueve 0.13 | carreras − apertura 1.06
+   {2011: 'n   61 ac 65.5% ROI +22.6% z +2.03', 2012: 'n   73 ac 55.1% ROI  +5.1% z +0.47', 2013: 'n   84 ac 47.6% ROI  -8.5% z -0.81', 2014: 'n   70 ac 58.2% ROI +10.1% z +0.92', 2015: 'n   63 ac 43.5% ROI -16.1% z -1.35', 2016: 'n   75 ac 52.1% ROI  -0.3% z -0.03', 2017: 'n   99 ac 67.7% ROI +28.1% z +3.20', 2018: 'n   77 ac 52.8% ROI  +1.0% z +0.10', 2019: 'n   66 ac 62.3% ROI +17.6% z +1.61', 2021: 'n   91 ac 53.0% ROI  +0.3% z +0.04', 2024: 'n   75 ac 50.0% ROI  -2.3% z -0.21', 2025: 'n   63 ac 60.3% ROI +19.9% z +1.61', 2026: 'n   89 ac 54.7% ROI  +4.0% z +0.41'}
+   TROZO NUEVO 2011-19 (no visto): n  464 ac 56.8% ROI  +8.3% z +1.93 | una carrera más segura a 1,60 n  464 ac 65.4% ROI  +4.4% z +1.28
+
+### E2 dentro ≥10 → Menos: TOTAL n  851 ac 54.0% ROI  +2.9% z +0.92 | todos n 21548 ac 50.5% ROI  -3.4% z -5.39
+   {'2011-19': 'n  597 ac 54.2% ROI  +3.0% z +0.78', '2021 y 24-26': 'n  254 ac 53.8% ROI  +2.8% z +0.48'} 
+   sin Wrigley n  738 ac 55.8% ROI  +6.1% z +1.79 | cierre n  851 ac 52.0% ROI  -0.7% z -0.23 | la línea se mueve -0.13 | carreras − apertura 0.11
+   {2011: 'n   72 ac 52.1% ROI  -1.4% z -0.13', 2012: 'n   57 ac 41.1% ROI -21.3% z -1.73', 2013: 'n   56 ac 58.5% ROI +11.4% z +0.93', 2014: 'n   74 ac 50.7% ROI  -3.9% z -0.36', 2015: 'n   55 ac 58.5% ROI +11.5% z +0.92', 2016: 'n   79 ac 58.7% ROI +11.9% z +1.15', 2017: 'n   79 ac 55.4% ROI  +4.2% z +0.41', 2018: 'n   63 ac 58.1% ROI +10.3% z +0.88', 2019: 'n   62 ac 54.1% ROI  +2.9% z +0.24', 2021: 'n   51 ac 50.0% ROI  -4.3% z -0.34', 2024: 'n   66 ac 56.1% ROI  +7.2% z +0.61', 2025: 'n   62 ac 48.4% ROI  -5.9% z -0.47', 2026: 'n   75 ac 59.1% ROI +11.0% z +1.08'}
+   TROZO NUEVO 2011-19 (no visto): n  391 ac 56.4% ROI  +6.8% z +1.46 | una carrera más segura a 1,60 n  391 ac 63.3% ROI  +1.2% z +0.31
+
+### F1 índice alto → Más: TOTAL n 1115 ac 56.3% ROI  +7.6% z +2.73 | todos n 21548 ac 49.5% ROI  -4.9% z -7.59
+   {'2011-19': 'n  750 ac 57.3% ROI  +9.0% z +2.68', '2021 y 24-26': 'n  365 ac 54.3% ROI  +4.7% z +0.95'} 
+   sin Wrigley n  946 ac 57.2% ROI  +9.4% z +3.10 | cierre n 1115 ac 54.6% ROI  +4.7% z +1.68 | la línea se mueve 0.16 | carreras − apertura 1.11
+   {2011: 'n   75 ac 66.2% ROI +23.6% z +2.37', 2012: 'n   86 ac 54.2% ROI  +3.4% z +0.34', 2013: 'n   91 ac 53.3% ROI  +2.6% z +0.26', 2014: 'n   72 ac 56.9% ROI  +8.1% z +0.76', 2015: 'n   80 ac 48.7% ROI  -6.4% z -0.60', 2016: 'n   82 ac 55.1% ROI  +5.1% z +0.50', 2017: 'n  101 ac 69.1% ROI +31.0% z +3.57', 2018: 'n   86 ac 50.0% ROI  -4.3% z -0.43', 2019: 'n   77 ac 61.4% ROI +15.8% z +1.56', 2021: 'n   98 ac 50.0% ROI  -4.7% z -0.51', 2024: 'n   85 ac 53.6% ROI  +3.9% z +0.37', 2025: 'n   71 ac 59.2% ROI +18.4% z +1.56', 2026: 'n  111 ac 55.1% ROI  +4.9% z +0.55'}
+   TROZO NUEVO 2011-19 (no visto): n  527 ac 58.7% ROI +11.5% z +2.88 | una carrera más segura a 1,60 n  527 ac 67.4% ROI  +7.5% z +2.35
+
+### F2 índice bajo → Menos: TOTAL n 1089 ac 55.5% ROI  +5.7% z +2.02 | todos n 21548 ac 50.5% ROI  -3.4% z -5.39
+   {'2011-19': 'n  750 ac 54.8% ROI  +4.2% z +1.24', '2021 y 24-26': 'n  339 ac 57.1% ROI  +9.0% z +1.78'} 
+   sin Wrigley n  939 ac 56.2% ROI  +6.8% z +2.25 | cierre n 1089 ac 53.3% ROI  +1.6% z +0.56 | la línea se mueve -0.17 | carreras − apertura 0.01
+   {2011: 'n   86 ac 49.4% ROI  -6.4% z -0.63', 2012: 'n   61 ac 45.8% ROI -12.6% z -1.06', 2013: 'n   78 ac 60.0% ROI +13.9% z +1.34', 2014: 'n   86 ac 51.2% ROI  -2.9% z -0.29', 2015: 'n   82 ac 55.1% ROI  +5.3% z +0.52', 2016: 'n   85 ac 59.3% ROI +12.3% z +1.24', 2017: 'n   93 ac 55.2% ROI  +4.1% z +0.43', 2018: 'n   88 ac 59.3% ROI +13.0% z +1.32', 2019: 'n   91 ac 56.2% ROI  +6.9% z +0.71', 2021: 'n   68 ac 59.7% ROI +12.5% z +1.15', 2024: 'n   84 ac 58.3% ROI +10.6% z +1.03', 2025: 'n   92 ac 51.1% ROI  +0.1% z +0.01', 2026: 'n   95 ac 60.5% ROI +13.8% z +1.51'}
+   TROZO NUEVO 2011-19 (no visto): n  501 ac 56.0% ROI  +6.3% z +1.51 | una carrera más segura a 1,60 n  501 ac 64.2% ROI  +2.6% z +0.78

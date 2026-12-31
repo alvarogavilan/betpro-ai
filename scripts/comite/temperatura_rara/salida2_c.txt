@@ -1,0 +1,13 @@
+partidos {'NCAAF': 7654, 'NFL': 2554} con dato 0.998 desv 4.2
+
+### NCAAF · puntos − cierre por °C +0.127 (z +2.65) · la línea se mueve con la rareza: corr +0.008
+Menos con frío raro APERTURA n  266 ac 54.6% ROI  +4.1% z +0.71 | todos n 6927 ac 49.7% ROI  -5.0% z -4.38 | ≤2013 n  131 ac 57.3% ROI  +9.3% z +1.12 | después n  135 ac 51.9% ROI  -0.9% z -0.11 | cierre n  272 ac 54.3% ROI  +3.6% z +0.62 
+   cortes {5: 'n  824 ac 54.9% ROI  +4.8% z +1.45', 6: 'n  569 ac 52.8% ROI  +0.9% z +0.22', 10: 'n  105 ac 52.9% ROI  +0.9% z +0.10', 12: 'n   37 ac 54.1% ROI  +3.2% z +0.20'}
+Más con calor raro  APERTURA n  171 ac 48.8% ROI  -6.7% z -0.92 | todos n 6927 ac 50.3% ROI  -4.0% z -3.51 | ≤2013 n   79 ac 48.7% ROI  -6.8% z -0.64 | después n   92 ac 48.9% ROI  -6.6% z -0.66 | cierre n  174 ac 50.0% ROI  -4.6% z -0.63 
+   cortes {5: 'n  779 ac 51.0% ROI  -2.5% z -0.74', 6: 'n  491 ac 49.0% ROI  -6.4% z -1.50', 10: 'n   35 ac 54.3% ROI  +3.6% z +0.22', 12: 'n 7'}
+
+### NFL · puntos − cierre por °C -0.040 (z -0.67) · la línea se mueve con la rareza: corr +0.025
+Menos con frío raro APERTURA n  115 ac 50.4% ROI  -3.6% z -0.41 | todos n 2536 ac 51.4% ROI  -1.9% z -1.00 | ≤2013 n   76 ac 48.6% ROI  -6.9% z -0.64 | después n   39 ac 53.8% ROI  +2.8% z +0.18 | cierre n  115 ac 47.8% ROI  -8.7% z -0.97 
+   cortes {5: 'n  284 ac 53.9% ROI  +2.9% z +0.52', 6: 'n  197 ac 52.1% ROI  -0.6% z -0.09', 10: 'n   38 ac 55.3% ROI  +5.5% z +0.35', 12: 'n   17 ac 58.8% ROI +12.3% z +0.52'}
+Más con calor raro  APERTURA n   98 ac 49.0% ROI  -6.4% z -0.67 | todos n 2536 ac 48.6% ROI  -7.1% z -3.76 | ≤2013 n   48 ac 55.3% ROI  +5.5% z +0.40 | después n   50 ac 42.9% ROI -17.8% z -1.33 | cierre n   98 ac 50.5% ROI  -3.4% z -0.36 
+   cortes {5: 'n  336 ac 48.2% ROI  -7.9% z -1.52', 6: 'n  222 ac 48.1% ROI  -7.9% z -1.24', 10: 'n   37 ac 61.1% ROI +16.2% z +1.06', 12: 'n   16 ac 50.0% ROI  -4.6% z -0.18'}

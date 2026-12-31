@@ -1,0 +1,12 @@
+
+### GEFS 2011-19: ≤ −14,1 °F → Menos a la apertura n  453 ac 51.5% ROI  -1.9% z -0.44 | todos n 14448 ac 50.5% ROI  -3.6% z -4.67
+ cierre n  453 ac 47.7% ROI  -8.9% z -2.02 | media peor n  453 ac 46.6% ROI -10.7% z -2.46 | carreras − apertura 0.08 | la línea se mueve -0.31
+ {2011: 'n   22 ac 57.1% ROI  +9.4% z +0.48', 2012: 'n   37 ac 47.1% ROI  -9.0% z -0.60', 2013: 'n   75 ac 58.1% ROI  +9.6% z +0.90', 2014: 'n   65 ac 48.3% ROI  -7.5% z -0.66', 2015: 'n   35 ac 66.7% ROI +26.7% z +1.79', 2016: 'n   61 ac 39.0% ROI -25.2% z -2.15', 2017: 'n   40 ac 48.7% ROI  -7.1% z -0.48', 2018: 'n   77 ac 48.6% ROI  -7.3% z -0.69', 2019: 'n   41 ac 58.5% ROI +11.4% z +0.78'} 
+ cortes {8: 'n 1869 ac 51.9% ROI  -1.1% z -0.50', 10: 'n 1222 ac 52.3% ROI  -0.5% z -0.19', 12: 'n  754 ac 51.7% ROI  -1.4% z -0.43', 16: 'n  267 ac 52.3% ROI  -0.5% z -0.08', 18: 'n  152 ac 54.5% ROI  +3.3% z +0.44'}
+
+### GFS 2021, 24-26: ≤ −14,1 °F → Menos a la apertura n  178 ac 50.6% ROI  -4.0% z -0.57 | todos n 6673 ac 50.9% ROI  -2.5% z -2.11
+ cierre n  178 ac 49.7% ROI  -5.1% z -0.72 | media peor n  178 ac 45.5% ROI -12.7% z -1.86 | carreras − apertura 0.61 | la línea se mueve -0.31
+ {2021: 'n   53 ac 52.8% ROI  +0.5% z +0.04', 2024: 'n   30 ac 58.6% ROI  +9.7% z +0.59', 2025: 'n   50 ac 40.0% ROI -23.2% z -1.74', 2026: 'n   45 ac 54.8% ROI  +2.8% z +0.21'} 
+ cortes {8: 'n  742 ac 51.7% ROI  -0.7% z -0.20', 10: 'n  480 ac 50.8% ROI  -2.7% z -0.63', 12: 'n  300 ac 51.0% ROI  -2.7% z -0.50', 16: 'n  103 ac 52.0% ROI  -1.2% z -0.13', 18: 'n   48 ac 53.2% ROI  +0.9% z +0.06'}
+
+TOTAL n  631 ac 51.2% ROI  -2.5% z -0.68

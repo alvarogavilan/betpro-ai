@@ -1,0 +1,23 @@
+equipos 222 altos [('abb', 4090), ('always ready', 4090), ('nacional potosi', 3970), ('real potosi', 3970), ('deportivo binacional', 3825), ('real oruro', 3735), ('gv san jose', 3735), ('bolivar', 3640), ('the strongest', 3640), ('cusco fc', 3400), ('deportivo garcilaso', 3400), ('cienciano del cusco', 3400), ('sport huancayo', 3250), ('adt', 3050), ('universidad catolica quito', 2850), ('aucas', 2850), ('vinotinto', 2850), ('el nacional', 2850), ('cumbaya', 2850), ('liga de quito', 2850), ('independiente del valle', 2850), ('boyaca chico fc', 2780), ('patriotas', 2780), ('ayacucho fc', 2760), ('fc cajamarca', 2750), ('olmedo', 2750), ('utc', 2750), ('toluca', 2660), ('independiente santa fe', 2640), ('internacional de bogota', 2640), ('millonarios', 2640), ('fortaleza ceif', 2640), ('macara', 2580), ('tecnico universitario', 2580), ('mushuc runa', 2580), ('deportivo cuenca', 2560), ('universitario de sucre', 2560), ('wilstermann', 2560), ('aurora', 2560), ('san antonio bulo bulo', 2560), ('independiente petrolero', 2560), ('universitario de vinto', 2560), ('atletico palmaflor', 2560), ('deportivo pasto', 2530), ('pachuca', 2400), ('melgar', 2335), ('cobresal', 2260), ('pumas unam', 2240), ('america', 2240), ('cruz azul', 2240), ('atlante', 2240), ('imbabura', 2200), ('leones', 2200), ('once caldas', 2150), ('puebla', 2135), ('aguilas doradas', 2130), ('libertad ecuador', 2060)]
+ligas altas y ciudad distinta {('Barcelona SC', 'Quito'): 109, ('Emelec', 'Quito'): 89, ('Guayaquil City FC', 'Quito'): 48, ('UTC', 'Cajabamba'): 33, ('Mushuc Runa', 'Latacunga'): 10, ('Deportivo Pereira', 'Yopal'): 9, ('El Nacional', 'Latacunga'): 9, ('UTC', 'Lima'): 7, ('Águilas Doradas', 'Sincelejo'): 7, ('Ayacucho FC', 'Lima'): 7, ('Deportivo Pereira', 'Buenos Aires'): 6, ('San Antonio Bulo Bulo', 'Entre Rios'): 6, ('Melgar', 'Lima'): 5, ('Sport Huancayo', 'Lima'): 4, ('Alianza Universidad', 'Lima'): 3}
+
+### SUBE D ≥ 2.000 partidos 1337
+  ML   fase 1: n  675 ROI  +2.2% z +0.62 | fase 2: n  233 ROI  -2.9% z -0.46  | 1+2 n  908 ROI  +0.9% z +0.29
+  HA   fase 1: n  651 ROI  +4.8% z +1.38 | fase 2: n  158 ROI  -2.3% z -0.31  | 1+2 n  809 ROI  +3.4% z +1.08
+  Mas  fase 1: n  675 ROI -15.3% z -3.62 | fase 2: n  234 ROI  -7.7% z -1.22  | 1+2 n  909 ROI -13.4% z -3.77
+  Men  fase 1: n  675 ROI  -3.5% z -1.03 | fase 2: n  234 ROI  -6.3% z -0.97  | 1+2 n  909 ROI  -4.2% z -1.40
+   gana el local 58.4 % · la cuota decía 53.3 % | por liga (hándicap) {'bol.1': 'n   67 ROI +11.5% z +1.09', 'col.1': 'n  123 ROI  -1.1% z -0.15', 'conmebol.libertadores': 'n   60 ROI  +8.6% z +0.71', 'conmebol.sudamericana': 'n   61 ROI  +3.5% z +0.29', 'ecu.1': 'n  178 ROI  -1.2% z -0.17', 'mex.1': 'n  173 ROI +12.9% z +1.85', 'per.1': 'n  147 ROI  -4.3% z -0.61'}
+
+### SUBE D ≥ 3.000 partidos 322
+  ML   fase 1: n  152 ROI  +5.0% z +0.79 | fase 2: n   55 ROI  -0.7% z -0.06  | 1+2 n  207 ROI  +3.5% z +0.64
+  HA   fase 1: n  140 ROI  +4.2% z +0.58 | fase 2: n   10 ROI +34.7% z +1.14  | 1+2 n  150 ROI  +6.3% z +0.88
+   gana el local 68.3 % · la cuota decía 60.2 % | por liga (hándicap) {'bol.1': 'n   43 ROI +24.8% z +1.98', 'conmebol.libertadores': 'n   22 ROI +13.9% z +0.69', 'conmebol.sudamericana': 'n   13 ROI  -0.7% z -0.03', 'per.1': 'n   72 ROI  -5.9% z -0.59'}
+
+### BAJA: visitante de altura, D ≤ −2.000 partidos 1338
+  ML   fase 1: n  681 ROI  -3.2% z -0.77 | fase 2: n  230 ROI  -6.4% z -0.89  | 1+2 n  911 ROI  -4.0% z -1.11
+  HA   fase 1: n  653 ROI  -2.1% z -0.62 | fase 2: n  159 ROI  -3.5% z -0.47  | 1+2 n  812 ROI  -2.4% z -0.76
+  Mas  fase 1: n  681 ROI -19.5% z -4.76 | fase 2: n  230 ROI  +0.5% z +0.07  | 1+2 n  911 ROI -14.5% z -4.05
+  Men  fase 1: n  681 ROI  +1.1% z +0.33 | fase 2: n  230 ROI -11.1% z -1.83  | 1+2 n  911 ROI  -2.0% z -0.67
+   gana el local 49.6 % · la cuota decía 47.5 % | por liga (hándicap) {'bol.1': 'n   70 ROI  +1.9% z +0.19', 'col.1': 'n  128 ROI  -2.2% z -0.28', 'conmebol.libertadores': 'n   63 ROI +16.9% z +1.45', 'conmebol.sudamericana': 'n   58 ROI  -7.7% z -0.63', 'ecu.1': 'n  175 ROI  -2.7% z -0.40', 'mex.1': 'n  172 ROI -14.1% z -2.07', 'per.1': 'n  146 ROI  +3.3% z +0.47'}
+
+control, todos: {'ML': 'n 6288 ROI  -7.6% z -5.48', 'HA': 'n 5876 ROI  -6.9% z -5.92', 'Mas': 'n 6288 ROI  -9.2% z -6.10', 'Men': 'n 6288 ROI  -5.1% z -4.60'}
