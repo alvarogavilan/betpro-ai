@@ -18251,5 +18251,41 @@
   "lon": -104.8837,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Allen Arena|Nashville, TN|USA": {
+  "nombre": "Allen Arena",
+  "ciudad": "Nashville, TN",
+  "pais": "USA",
+  "capacidad": 5028,
+  "intentos": 1,
+  "v": 4,
+  "lat": 36.1037,
+  "lon": -86.8011,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Moody Coliseum (Abilene)|Abilene, TX|USA": {
+  "nombre": "Moody Coliseum (Abilene)",
+  "ciudad": "Abilene, TX",
+  "pais": "USA",
+  "capacidad": 3600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.4703,
+  "lon": -99.7092,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Northwell Health Ice Center|East Meadow|USA": {
+  "nombre": "Northwell Health Ice Center",
+  "ciudad": "East Meadow",
+  "pais": "USA",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.7267,
+  "lon": -73.5764,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
