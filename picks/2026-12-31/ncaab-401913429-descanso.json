@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401913429-descanso",
+ "tipo": "descanso",
+ "enviado": "2026-12-31T21:51:53.714Z",
+ "inicio": "2026-12-31T21:00:00.000Z",
+ "partido": "Portland State Vikings @ Montana State Bobcats",
+ "seleccion": "Más de 156,5 puntos (descanso)",
+ "cuota": 1.49,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401913429",
+  "linea": 156.5,
+  "lado": "OVER",
+  "otras": [
+   158.5,
+   160.5
+  ]
+ },
+ "num": 6,
+ "msg": 481
+}
