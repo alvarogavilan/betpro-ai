@@ -1,0 +1,6 @@
+# Viento raro en el béisbol universitario (31/12/2026, escrito antes de calcular)
+Causa: la misma de la MLB (activa, +7,6 %): viento hacia fuera muy por encima de lo normal en ESE campo → la bola vuela más; hacia dentro → menos. En el universitario la casa vigila menos. Nunca se probó con la orientación real del campo ni con lo raro frente a lo normal.
+**Datos.** Partidos con cuota de apertura 2024-26 (`uni_x.pkl`), solo en el campo habitual del local (neutrales fuera). Coordenadas: Wikipedia. Orientación: polígono de OpenStreetMap (método `primavera_campos/orienta.py`), encaje ≥ 0,75. Previsión real de la víspera: GFS 12 UTC (ya bajada). Lo normal: GFS de la víspera de 2021-26, una fecha de cada 5, mismo campo, ±12 días, 19 y 23 UTC (la más cercana), quitando el año del partido.
+**Reglas (4), a la línea de apertura, cuota 1,87 si no hay; cortes copiados de la MLB, no se tocan.** Índice = 3 × viento raro hacia fuera (mph) + 0,33 × temperatura rara (°F).
+V1 índice ≥ +29,7 → Más. V2 índice ≤ −29,7 → Menos. V3 solo viento ≥ +10 mph → Más. V4 solo viento ≤ −10 mph → Menos.
+**Aprueba** con n ≥ 100, ROI ≥ 3 %, z por día ≥ 2,5, 2024 y 2025 > 0, 5 puntos mejor que todos los partidos en el mismo lado, y en V2/V4 también > 0 sin los que ya marca el frío raro (≤ −7,8 °C). Se mira una vez. n ≥ 40 con ROI ≥ 8 %: papel.
