@@ -20,7 +20,7 @@ X['w']=np.where(X.k=='T',X.y==1,np.where(X.k=='F',X.fc>=X.tc,X.fs>=X.tc)).astype
 X.to_pickle(D+'/X.pkl')
 def roi(d,c='c',w='w',m=1.):
     if len(d)<2: return np.nan,np.nan,len(d)
-    u=d[w]*((d[c]-1)*m+1)-1; r=u.mean(); e=(u-r).groupby(d.ev.values).sum(); return 100*r,r*len(d)/((e**2).sum()**.5+1e-9),len(d)
+    u=d[w]*((d[c]-1)*m+1)-1; r=u.mean(); e=(u-r).groupby(d.ev.values).sum(); s=(e**2).sum()**.5; return 100*r,(r*len(d)/s if s>1e-6 else -len(d)**.5),len(d)
 S={'S1 mala suerte':(X.j_n>=10)&(X.fj>=1.5)&(X.suerte<=.6),'S2 regateador':X.gp.isin(['cen','lat','med'])&(X.reg>=2.5),'S3 árbitro':(X.a_n>=10)&(X.ya_arb>=X.qa),'S4 caliente':X.cal>=X.qc,'S5 duro':(X.j_n>=10)&(X.fj>=2)}
 s1,s2,s3,s4,s5=S.values(); AF=(X.a_n>=10)&(X.fa_arb>=X.qf); RR=(X.j_n>=10)&(X.sj>=2.5); RI=X.rfc>=X.qr
 V={'T':{'todo':X.c>0,**S,'S1+S2':s1&s2,'S1+S3':s1&s3,'S2+S3':s2&s3,'S3+S4':s3&s4,'S5+S3':s5&s3,'S5+S2':s5&s2,'S2+S3+S4':s2&s3&s4,'S1+S3+S4':s1&s3&s4},
@@ -37,7 +37,7 @@ from sklearn.linear_model import LogisticRegression
 lo=lambda p:np.log(p/(1-p)); L=lambda s:np.log(s.clip(lower=.05))
 for k,ls in (('T',[None]),('F',[1,2]),('R',[1,2])):
     for ln in ls:
-        d=X[(X.k==k)&((X.tc==ln) if ln else True)&(X.c<41)].copy(); n=d.j_n.clip(0,40); fl=d.fl.fillna(24)/22; yl=d.yl.fillna(4.2)/22
+        d=X[(X.k==k)&((X.tc==ln) if ln else True)&(X.c<41)&(X.gp!='por')].copy(); n=d.j_n.clip(0,40); fl=d.fl.fillna(24)/22; yl=d.yl.fillna(4.2)/22
         P=pd.DataFrame({'q':lo((1/d.c).clip(.01,.95)),'f':np.log((d.j_fc.fillna(0)+5*fl)/(d.j_n+5)/fl),'s':np.log((d.j_fs.fillna(0)+5*fl)/(d.j_n+5)/fl),'y':np.log((d.j_y.fillna(0)+15*yl)/(d.j_n+15)/yl),'su':np.log((d.j_y.fillna(0)+2)/(d.j_esp.fillna(0)+2)),
             'a':np.log((d.a_y.fillna(0)+15*yl*22)/(d.a_n.fillna(0)+15)/(yl*22)),'af':np.log((d.a_fc.fillna(0)+15*fl*22)/(d.a_n.fillna(0)+15)/(fl*22)),'reg':d.reg.fillna(1.3),'cal':d.cal.fillna(4),'rf':d.rfc.fillna(12),'rs':d.rfs.fillna(12),
             **{'p_'+g:(d.gp==g)*1. for g in ('cen','lat','med','ban')}}); mu,sd=P[d.fase=='E'].mean(),P[d.fase=='E'].std()+1e-9; Z=((P-mu)/sd).values; m=LogisticRegression(C=.05,max_iter=500).fit(Z[d.fase=='E'],d.w[d.fase=='E']); d['p']=m.predict_proba(Z)[:,1]

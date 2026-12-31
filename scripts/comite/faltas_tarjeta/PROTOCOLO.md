@@ -25,3 +25,8 @@ Al ciego pasa lo que gane con z > 1 en ENTRENO y ELEGIR (errores agrupados por p
 
 ## 3. La pregunta literal
 Jugadores que ACABARON con 5 o más faltas: cuántos vieron tarjeta y qué habría pagado la cuota previa. Se rotula «no se puede saber antes».
+
+## Congelado el 31/12/2026 antes de abrir el ciego
+- Antes del partido: de 50 variantes, NINGUNA gana con z > 1 y muestra suficiente en ENTRENO y ELEGIR. No pasa nada al ciego; noviembre-diciembre solo se usa para la suma del año, sin elegir nada. ESPN dejó de publicar el árbitro en octubre de 2026: las señales con árbitro solo tienen datos hasta septiembre.
+- En directo: queda el modelo completo (mejor log-loss en ELEGIR). El ciego comprueba su calibración una vez.
+- Cambios sobre el protocolo hechos antes del ciego: sin porteros en los modelos; se añade «acaba de hacer falta» y la zona de la falta. El relato no trae avisos verbales.
