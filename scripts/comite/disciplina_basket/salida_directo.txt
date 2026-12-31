@@ -1,3 +1,27 @@
+     V0 control ast, 2 en 1.er cuarto                           Menos              -2.1% n  278 z-0.37 |   -3.1% n  362 z-0.60 | otra:   -5.6%   -4.1% | ciego oculto n 492
+     V0 control ast, 2 en 1.er cuarto                           Más               -14.1% n  278 z-2.47 |   -7.1% n  362 z-1.22 | otra:  -17.3%   -8.3% | ciego oculto n 492
+     V0 control ast, 3 en 1.ª parte                             Menos             +12.1% n  191 z+1.84 |   -0.9% n  349 z-0.19 | otra:  +10.1%   -4.0% | ciego oculto n 558
+     V0 control ast, 3 en 1.ª parte                             Más               -32.4% n  191 z-4.71 |  -14.2% n  349 z-2.78 | otra:  -36.0%  -15.6% | ciego oculto n 558
+     V0 control ast, 4 antes de acabar el 3.º                   Menos              +3.3% n  173 z+0.53 |   +2.9% n  272 z+0.45 | otra:   +3.5%   -0.9% | ciego oculto n 401
+     V0 control ast, 4 antes de acabar el 3.º                   Más               -25.3% n  173 z-3.41 |  -14.0% n  272 z-2.12 | otra:  -27.7%  -16.6% | ciego oculto n 401
+     V0 control ast, 5 a más de 6 min                           Menos             +20.0% n   21 z+1.03 |  -15.3% n   64 z-1.42 | otra:  +15.3%  -16.8% | ciego oculto n 145
+     V0 control ast, 5 a más de 6 min                           Más               -36.2% n   21 z-1.44 |   -1.5% n   64 z-0.11 | otra:   +nan%   -5.6% | ciego oculto n 145
+     V0 control pts, 2 en 1.er cuarto                           Menos              -0.7% n  531 z-0.19 |  -11.0% n  511 z-2.57 | otra:   +0.6%  -10.8% | ciego oculto n 620
+     V0 control pts, 2 en 1.er cuarto                           Más               -14.5% n  531 z-3.71 |   -2.3% n  511 z-0.53 | otra:  -16.8%   -2.8% | ciego oculto n 620
+     V0 control pts, 3 en 1.ª parte                             Menos              +5.2% n  471 z+1.09 |   -9.2% n  515 z-2.37 | otra:   +7.6%  -10.0% | ciego oculto n 742
+     V0 control pts, 3 en 1.ª parte                             Más               -21.7% n  471 z-4.98 |   -5.3% n  515 z-1.24 | otra:  -23.3%   -5.3% | ciego oculto n 742
+     V0 control pts, 4 antes de acabar el 3.º                   Menos             +11.1% n  381 z+2.22 |  -11.7% n  455 z-2.30 | otra:   +9.9%  -11.6% | ciego oculto n 624
+     V0 control pts, 4 antes de acabar el 3.º                   Más               -20.2% n  381 z-3.72 |   -4.3% n  455 z-0.83 | otra:  -22.1%   -6.0% | ciego oculto n 624
+     V0 control pts, 5 a más de 6 min                           Menos             +11.5% n   68 z+0.95 |  -13.1% n  134 z-1.44 | otra:   +5.9%  -16.0% | ciego oculto n 234
+     V0 control pts, 5 a más de 6 min                           Más               -36.9% n   68 z-3.31 |   -0.2% n  134 z-0.02 | otra:  -38.5%   -4.0% | ciego oculto n 234
+     V0 control reb, 2 en 1.er cuarto                           Menos              -9.8% n  316 z-1.92 |   -9.0% n  406 z-1.82 | otra:  -11.4%   -9.9% | ciego oculto n 482
+     V0 control reb, 2 en 1.er cuarto                           Más                -8.5% n  316 z-1.61 |  -11.2% n  406 z-2.27 | otra:  -12.2%  -12.4% | ciego oculto n 482
+     V0 control reb, 3 en 1.ª parte                             Menos              -9.4% n  237 z-1.39 |   -8.6% n  408 z-1.79 | otra:  -10.3%   -9.5% | ciego oculto n 549
+     V0 control reb, 3 en 1.ª parte                             Más                -7.4% n  237 z-1.07 |   -2.6% n  408 z-0.49 | otra:  -10.2%   -2.8% | ciego oculto n 549
+     V0 control reb, 4 antes de acabar el 3.º                   Menos              -4.6% n  190 z-0.59 |   -4.9% n  337 z-0.76 | otra:   -6.1%   -8.3% | ciego oculto n 413
+     V0 control reb, 4 antes de acabar el 3.º                   Más                -7.0% n  190 z-0.89 |   -6.8% n  337 z-0.99 | otra:  -12.3%  -10.5% | ciego oculto n 413
+     V0 control reb, 5 a más de 6 min                           Menos             +26.8% n   20 z+0.80 |  -15.4% n   80 z-1.00 | otra:  +18.1%  -19.6% | ciego oculto n 189
+     V0 control reb, 5 a más de 6 min                           Más               -48.8% n   20 z-1.67 |   -1.1% n   80 z-0.06 | otra:   +nan%   -0.6% | ciego oculto n 189
      V1 total, estrella ≥18, 2 en 1.er cuarto                   Menos              +4.8% n   86 z+0.45 |   +9.2% n   82 z+0.80 | otra:   +1.2%  +12.8% | ciego oculto n  75
      V1 total, estrella ≥18, 2 en 1.er cuarto                   Más               -19.3% n   86 z-1.87 |  -20.4% n   82 z-1.82 | otra:  -22.7%  -19.0% | ciego oculto n  75
      V1 total, estrella ≥18, 3 en 1.ª parte                     Menos              +3.3% n   55 z+0.25 |  +13.3% n   81 z+1.13 | otra:   +1.0%  +16.2% | ciego oculto n  86
@@ -46,28 +70,28 @@
      V2 hándicap, estrella ≥23, 4 antes de acabar el 3.º        contra su equipo   -3.1% n   22 z-0.16 |   +5.9% n   21 z+0.29 | otra:   -1.4%   +2.9% | ciego oculto n  34
      V2 hándicap, estrella ≥23, 5 a más de 6 min                con su equipo      +nan% n    1 z+0.00 |   +nan% n    8 z+0.00 | otra:   +nan%   +nan% | ciego oculto n   7
      V2 hándicap, estrella ≥23, 5 a más de 6 min                contra su equipo   +nan% n    1 z+0.00 |   +nan% n    8 z+0.00 | otra:   +nan%   +nan% | ciego oculto n   7
-     V3 ast, 2 en 1.er cuarto                                   Menos              +nan% n    9 z+0.00 |  +13.9% n   26 z+0.87 | otra:   +nan%   +8.7% | ciego oculto n 140
-     V3 ast, 2 en 1.er cuarto                                   Más                +nan% n    9 z+0.00 |  -33.0% n   26 z-2.27 | otra:   +nan%  -38.6% | ciego oculto n 140
-     V3 ast, 3 en 1.ª parte                                     Menos              +nan% n    8 z+0.00 |   +nan% n   19 z+0.00 | otra:   +nan%   +nan% | ciego oculto n 144
-     V3 ast, 3 en 1.ª parte                                     Más                +nan% n    8 z+0.00 |   +nan% n   19 z+0.00 | otra:   +nan%   +nan% | ciego oculto n 144
-     V3 ast, 4 antes de acabar el 3.º                           Menos              +nan% n    5 z+0.00 |   +nan% n   17 z+0.00 | otra:   +nan%   +nan% | ciego oculto n 103
-     V3 ast, 4 antes de acabar el 3.º                           Más                +nan% n    5 z+0.00 |   +nan% n   17 z+0.00 | otra:   +nan%   +nan% | ciego oculto n 103
-     V3 ast, 5 a más de 6 min                                   Menos              +nan% n    1 z+0.00 |   +nan% n    0 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  18
-     V3 ast, 5 a más de 6 min                                   Más                +nan% n    1 z+0.00 |   +nan% n    0 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  18
-     V3 pts, 2 en 1.er cuarto                                   Menos              +nan% n   16 z+0.00 |  +21.7% n   62 z+1.86 | otra:   +nan%  +19.6% | ciego oculto n 201
-     V3 pts, 2 en 1.er cuarto                                   Más                +nan% n   16 z+0.00 |  -41.9% n   62 z-4.31 | otra:   +nan%  -42.4% | ciego oculto n 201
-     V3 pts, 3 en 1.ª parte                                     Menos              +nan% n    8 z+0.00 |  +16.7% n   63 z+1.31 | otra:   +nan%  +13.4% | ciego oculto n 216
-     V3 pts, 3 en 1.ª parte                                     Más                +nan% n    8 z+0.00 |  -31.5% n   63 z-2.98 | otra:   +nan%  -31.4% | ciego oculto n 216
-     V3 pts, 4 antes de acabar el 3.º                           Menos              +nan% n    6 z+0.00 |  +18.3% n   44 z+1.47 | otra:   +nan%  +22.2% | ciego oculto n 162
-     V3 pts, 4 antes de acabar el 3.º                           Más                +nan% n    6 z+0.00 |  -51.7% n   44 z-3.95 | otra:   +nan%  -51.8% | ciego oculto n 162
-     V3 pts, 5 a más de 6 min                                   Menos              +nan% n    2 z+0.00 |   +nan% n    7 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  32
-     V3 pts, 5 a más de 6 min                                   Más                +nan% n    2 z+0.00 |   +nan% n    7 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  32
-     V3 reb, 2 en 1.er cuarto                                   Menos              +nan% n   12 z+0.00 |  -13.3% n   39 z-0.85 | otra:   +nan%  -14.2% | ciego oculto n 142
-     V3 reb, 2 en 1.er cuarto                                   Más                +nan% n   12 z+0.00 |   +7.7% n   39 z+0.42 | otra:   +nan%   +5.1% | ciego oculto n 142
-     V3 reb, 3 en 1.ª parte                                     Menos              +nan% n    2 z+0.00 |   +3.5% n   22 z+0.18 | otra:   +nan%   +0.3% | ciego oculto n 142
-     V3 reb, 3 en 1.ª parte                                     Más                +nan% n    2 z+0.00 |  -25.6% n   22 z-1.28 | otra:   +nan%  -23.0% | ciego oculto n 142
-     V3 reb, 4 antes de acabar el 3.º                           Menos              +nan% n    4 z+0.00 |  +28.1% n   20 z+1.26 | otra:   +nan%   +nan% | ciego oculto n 100
-     V3 reb, 4 antes de acabar el 3.º                           Más                +nan% n    4 z+0.00 |  -45.8% n   20 z-2.33 | otra:   +nan%  -48.8% | ciego oculto n 100
-     V3 reb, 5 a más de 6 min                                   Menos              +nan% n    1 z+0.00 |   +nan% n    2 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  27
-     V3 reb, 5 a más de 6 min                                   Más                +nan% n    1 z+0.00 |   +nan% n    2 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  27
-variantes 72, evaluables 34, pasan 0 (por azar ~0.9)
+     V3 ast, 2 en 1.er cuarto                                   Menos             +23.9% n   35 z+1.82 |   +5.1% n   50 z+0.40 | otra:  +18.4%   +0.6% | ciego oculto n  90
+     V3 ast, 2 en 1.er cuarto                                   Más               -42.4% n   35 z-3.15 |  -30.7% n   50 z-2.25 | otra:  -49.5%  -29.5% | ciego oculto n  90
+     V3 ast, 3 en 1.ª parte                                     Menos              +0.6% n   27 z+0.04 |  +15.3% n   53 z+1.26 | otra:   -6.5%  +11.9% | ciego oculto n  91
+     V3 ast, 3 en 1.ª parte                                     Más               -27.4% n   27 z-1.44 |  -36.4% n   53 z-2.84 | otra:  -29.3%  -35.6% | ciego oculto n  91
+     V3 ast, 4 antes de acabar el 3.º                           Menos             +35.6% n   22 z+1.68 |   -2.9% n   38 z-0.22 | otra:  +27.6%   -6.0% | ciego oculto n  65
+     V3 ast, 4 antes de acabar el 3.º                           Más               -42.2% n   22 z-2.03 |  -24.9% n   38 z-1.70 | otra:  -46.8%  -17.7% | ciego oculto n  65
+     V3 ast, 5 a más de 6 min                                   Menos              +nan% n    1 z+0.00 |   +nan% n    5 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  13
+     V3 ast, 5 a más de 6 min                                   Más                +nan% n    1 z+0.00 |   +nan% n    5 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  13
+PASA V3 pts, 2 en 1.er cuarto                                   Menos             +15.9% n   78 z+1.49 |  +14.6% n   84 z+1.44 | otra:  +16.0%  +12.0% | ciego oculto n 117
+     V3 pts, 2 en 1.er cuarto                                   Más               -35.4% n   78 z-3.84 |  -27.5% n   84 z-2.51 | otra:  -38.0%  -23.4% | ciego oculto n 117
+PASA V3 pts, 3 en 1.ª parte                                     Menos             +17.9% n   71 z+1.52 |  +19.8% n   84 z+1.87 | otra:  +14.2%  +16.0% | ciego oculto n 132
+     V3 pts, 3 en 1.ª parte                                     Más               -34.9% n   71 z-3.55 |  -35.6% n   84 z-3.37 | otra:  -34.9%  -29.3% | ciego oculto n 132
+PASA V3 pts, 4 antes de acabar el 3.º                           Menos             +16.7% n   50 z+1.44 |  +14.0% n   64 z+1.30 | otra:  +19.3%  +11.7% | ciego oculto n  98
+     V3 pts, 4 antes de acabar el 3.º                           Más               -51.4% n   50 z-4.26 |  -32.8% n   64 z-2.83 | otra:  -52.1%  -29.7% | ciego oculto n  98
+     V3 pts, 5 a más de 6 min                                   Menos              +nan% n    9 z+0.00 |   +nan% n   12 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  20
+     V3 pts, 5 a más de 6 min                                   Más                +nan% n    9 z+0.00 |   +nan% n   12 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  20
+     V3 reb, 2 en 1.er cuarto                                   Menos             -13.2% n   51 z-0.98 |   +3.2% n   54 z+0.29 | otra:  -14.7%   +0.9% | ciego oculto n  88
+     V3 reb, 2 en 1.er cuarto                                   Más                +1.7% n   51 z+0.11 |  -19.7% n   54 z-1.70 | otra:   -2.9%  -17.7% | ciego oculto n  88
+     V3 reb, 3 en 1.ª parte                                     Menos              +1.3% n   24 z+0.07 |   +2.9% n   61 z+0.23 | otra:   -1.6%   -4.5% | ciego oculto n  81
+     V3 reb, 3 en 1.ª parte                                     Más               -23.1% n   24 z-1.19 |  -20.0% n   61 z-1.53 | otra:  -20.7%  -16.5% | ciego oculto n  81
+     V3 reb, 4 antes de acabar el 3.º                           Menos             +36.2% n   24 z+1.89 |   -6.2% n   37 z-0.37 | otra:  +30.2%  -10.0% | ciego oculto n  63
+     V3 reb, 4 antes de acabar el 3.º                           Más               -54.8% n   24 z-3.25 |  -22.6% n   37 z-1.63 | otra:  -57.4%  -20.1% | ciego oculto n  63
+     V3 reb, 5 a más de 6 min                                   Menos              +nan% n    3 z+0.00 |   +nan% n    7 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  20
+     V3 reb, 5 a más de 6 min                                   Más                +nan% n    3 z+0.00 |   +nan% n    7 z+0.00 | otra:   +nan%   +nan% | ciego oculto n  20
+variantes 96, evaluables 76, pasan 3 (por azar ~1.9)

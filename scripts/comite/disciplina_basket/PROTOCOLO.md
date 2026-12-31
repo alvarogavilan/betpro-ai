@@ -46,3 +46,9 @@ Todo lo que da > +20 % se trata primero como error. Último año (1/1-31/12/2026
 - **Control V0**: en los mismos instantes, los demás jugadores de ≥24 min SIN problema de faltas, mismo mercado y mismo lado. Si el control gana igual, la falta no es la causa.
 - **P1, P2**: el efecto deportivo NO existe (el faltón en partido que pita juega lo mismo: +0,5 min; su suplente juega menos, no más). Se prueban con cuota solo por cerrar la idea; no se espera nada.
 - **P6**: el efecto sí existe y es grande (2.º partido tras ≥10 días: −1,8 min y −1,7 PRA con z −4 a −8 en 2023-26). Es la principal de las previas.
+
+## Enmienda 2 (31/12/2026, vistos solo ENTRENO y ELEGIR; CIEGO sin abrir)
+Pasan las tres variantes de V3 «puntos → Menos» (2 en el 1.er cuarto: +15,9/+14,6 %; 3 en la 1.ª parte: +17,9/+19,8 %; 4 antes de acabar el 3.º: +16,7/+14,0 %). El control (compañeros y rivales sin problema de faltas) no gana: −0,7/−11,0, +5,2/−9,2, +11,1/−11,7 %.
+**Regla única que se examina a ciegas (R1):** jugador con ≥24 min de media que llega a 2 faltas en el 1.er cuarto, 3 en la 1.ª parte o 4 antes de acabar el 3.º; la PRIMERA vez que ocurra en el partido; línea de puntos de Kalshi más cercana a 50 % (entre 25 y 75 %, horquilla ≤ 8 ¢) → comprar Menos («No») con la vela de +90 s.
+Las tres variantes sueltas se enseñan también, pero decide R1. Aprueba con ROI > 0 y z ≥ 2 agrupado por partido y n ≥ 100. Robustez fijada ahora: compra a +180 s y a +300 s; cuota 3 % peor; jugadores ≥28 min; sin los 3 mejores días; tramos de precio; por mes.
+Se abren a la vez V1 y V2 con la definición de la enmienda 1.

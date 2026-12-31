@@ -18,7 +18,8 @@ def principal(w, t, hor=.05, dm=.2):
     if not c: return None
     m, q = min(c, key=lambda z: z[0]); return q if m <= dm else None
 def precio(q, t): b, a = A.cot(q.tid, t); return a, 1 - b
-def pon(v, lado, g, j, q, pa, pb, gana, extra=()): R.append((v, lado, g, j, G.fecha[g], pa, pb, gana, G.sp_c[g]) + tuple(extra))
+def pon(v, lado, g, j, q, pa, pb, gana, extra=()):
+    R.append((v, lado, g, j, G.fecha[g], pa, pb, gana, G.sp_c[g], q.tid, int(t[i]), float(s[i]), int(per[i]), q.x if 'x' in q._fields else q.L) + tuple(extra))
 K = [('2 en 1.er cuarto', 2, lambda per, s: per <= 1), ('3 en 1.ª parte', 3, lambda per, s: per <= 2), ('4 antes de acabar el 3.º', 4, lambda per, s: per <= 3), ('5 a más de 6 min', 5, lambda per, s: (per <= 4) & (s >= 360))]
 gp = lambda p: 'C' if p == 'C' else 'F' if p in ('PF', 'SF', 'F') else 'G'
 for g, d in P.items():
@@ -42,7 +43,12 @@ for g, d in P.items():
                             es = m.ah == loc; ec, ec2, gc = (b1, b2, 1 - m.y) if es else (a1, a2, m.y); ef, ef2, gf = (a1, a2, m.y) if es else (b1, b2, 1 - m.y)
                             pon(f'V2 hándicap, estrella ≥{u}, {n}', 'contra su equipo', g, j, m, ec, ec2, gc); pon(f'V2 hándicap, estrella ≥{u}, {n}', 'con su equipo', g, j, m, ef, ef2, gf)
             if r.e_min < 24 or g not in XG: continue
-            x = XG[g]
+            x = XG[g]; cu = pd.Series(d.j1.values[:i + 1][fal[:i + 1]]).value_counts()
+            for jo in q.index[(q.e_min >= 24) & (q.index != j)]:
+                if cu.get(jo, 0) >= kk - 1: continue
+                for c_ in ('pts', 'reb', 'ast'):
+                    m = principal(x[(x.j == jo) & (x.c == c_)], t[i] + 90, .08, .25)
+                    if m is not None: a1, b1 = precio(m, t[i] + 90); a2, b2 = precio(m, t[i] + 180); pon(f'V0 control {c_}, {n}', 'Menos', g, jo, m, b1, b2, 1 - m.y); pon(f'V0 control {c_}, {n}', 'Más', g, jo, m, a1, a2, m.y)
             for c_ in ('pts', 'reb', 'ast'):
                 m = principal(x[(x.j == j) & (x.c == c_)], t[i] + 90, .08, .25)
                 if m is not None: a1, b1 = precio(m, t[i] + 90); a2, b2 = precio(m, t[i] + 180); pon(f'V3 {c_}, {n}', 'Menos', g, j, m, b1, b2, 1 - m.y); pon(f'V3 {c_}, {n}', 'Más', g, j, m, a1, a2, m.y)
@@ -51,6 +57,9 @@ for g, d in P.items():
                 for c_ in ('pts', 'reb', 'ast'):
                     m = principal(x[(x.j == js) & (x.c == c_)], t[i] + 90, .08, .3)
                     if m is not None: a1, b1 = precio(m, t[i] + 90); a2, b2 = precio(m, t[i] + 180); pon(f'V4 suplente {c_}, {n}', 'Más', g, js, m, a1, a2, m.y)
-R = pd.DataFrame(R, columns='v lado g j fecha p p2 gana sp'.split()); R['et'] = fase(R.fecha, 'mercado')
+R = pd.DataFrame(R, columns='v lado g j fecha p p2 gana sp tid t s per L'.split()); R['et'] = fase(R.fecha, 'mercado')
 for a, b in (('p', 'y'), ('p2', 'y2')): R[b] = [ganancia(p, w, 'k') if p == p and .05 <= p <= .95 else np.nan for p, w in zip(R[a], R.gana)]
-R = R.drop_duplicates(['v', 'lado', 'g', 'j']); R.to_parquet(D + '/directo.parquet'); print('apuestas', len(R), 'partidos', R.g.nunique())
+k = R.v.str[:2].isin(['V0', 'V3', 'V4']); R.loc[k, 'et'] = np.where(R.fecha[k] < '2026-07-01', 0, np.where(R.fecha[k] < '2026-11-15', 1, 2))
+R = R.drop_duplicates(['v', 'lado', 'g', 'j']); 
+for h in (30, 300, 600): R[f'p{h}'] = [(lambda b, a: a if l in ('Más',) else 1 - b)(*A.cot(k, x + h)) if v[:2] in ('V0', 'V3', 'V4') else np.nan for v, l, k, x in zip(R.v, R.lado, R.tid, R.t)]
+R.to_parquet(D + '/directo.parquet'); print('apuestas', len(R), 'partidos', R.g.nunique())
