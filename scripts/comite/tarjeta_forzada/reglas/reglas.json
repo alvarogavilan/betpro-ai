@@ -1,0 +1,1468 @@
+{
+ "_leeme": "Umbral = número de amarilla que sanciona con un partido. Apercibido = lleva una menos. «desde/hasta» es el año en que empieza la temporada; hasta null = vigente hasta donde sé (31/12/2026). «comprobado_con_ausencias» = % de jugadores que faltan al partido siguiente tras esa amarilla (lo normal es 5-10 %; en copas 15-20 %). En las ligas de año natural (Brasil, MLS, Noruega, Suecia, Corea, Japón, y los torneos cortos de Argentina y México) 2024 quiere decir el año 2025. confirmado con la lista de fuentes vacía = lo confirman solo los datos. Las webs salen de búsquedas: esta máquina no pudo abrir los PDF oficiales enteros.",
+ "competiciones": {
+  "ES1": {
+   "nombre": "España 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15
+     ],
+     "ciclo_nuevo": "cada 5 vuelve a empezar",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 84-98 % falta; 10.ª: 73-100 %",
+     "fuente": [
+      "https://iusport.com/art/130062/sancion-alderete",
+      "https://www.futbolfantasy.com/laliga/noticias/144352-los-apercibidos-de-la-jornada-38-no-cumpliran-sancion-en-la-jornada-1-26-27",
+      "https://fantasymanagerapp.com/guias/apercibidos-laliga.html"
+     ],
+     "confirmado": true,
+     "nota": "Art. 119 RFEF: si el árbitro o el comité ven que la 5.ª fue provocada adrede, puede añadirse otro partido. Lo pendiente por acumulación caduca al acabar la liga."
+    }
+   ]
+  },
+  "ES2": {
+   "nombre": "España 2.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15
+     ],
+     "ciclo_nuevo": "cada 5",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://rfef.es/sites/default/files/sanciones/20251203_Segunda_Division_J_16.pdf",
+      "https://www.eldesmarque.com/futbol/20240514/jugadores-con-riesgo-de-sancion-para-el-play-off-asi-computan-las-tarjetas-amarillas_18_017218002.html"
+     ],
+     "confirmado": true,
+     "nota": "En los play-off de ascenso el umbral sería 3 con cuenta propia: solo visto en prensa de categorías inferiores, SIN confirmar para Segunda."
+    }
+   ]
+  },
+  "GB1": {
+   "nombre": "Inglaterra 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15,
+      20
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": {
+      "5": 19,
+      "10": 32,
+      "15": 38
+     },
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª hasta la jornada 19: 84-91 %; desde la 20: 0-19 %. 10.ª hasta la 32: 71-82 %; después 10 %",
+     "fuente": [
+      "https://www.thefa.com/-/media/files/thefaportal/governance-docs/player-essentials/2026-27/essential-information-for-players-2026-27---english-version.ashx",
+      "https://www.vavel.com/en/football/2026/11/19/premier-league/1279795-premier-league-yellow-card-suspension-rules-bookings-cut-off-dates.html"
+     ],
+     "confirmado": true,
+     "nota": "Sanción: 5 = 1 partido; 10 = 2; 15 = 3; 20 = comité. Pasada la jornada límite la 5.ª ya no sanciona. El límite cuenta partidos del club."
+    }
+   ]
+  },
+  "GB2": {
+   "nombre": "Inglaterra 2.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2019,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": {
+      "5": 19,
+      "10": 37,
+      "15": 46
+     },
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://totalodds.co.uk/guides/yellow-card-suspensions-english-football",
+      "https://allsportstips.com/2026/12/08/yellow-card-suspension-rules/"
+     ],
+     "confirmado": true,
+     "nota": "19 y 37 salen de guías de prensa, no del texto de la federación. Desde cuándo rige: sin confirmar."
+    }
+   ]
+  },
+  "IT1": {
+   "nombre": "Italia 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2014,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 94-98 %; 8.ª: 89-98 %; 5.ª: 5-17 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Regla sacada de los datos. El primer estudio usó 5 en estos años: estaba mal."
+    },
+    {
+     "desde_temporada": 2015,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      14,
+      17,
+      19
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 90-100 %; 10.ª: 88-100 %",
+     "fuente": [
+      "https://www.sisal.it/scommesse-matchpoint/blog/fuori-campo/come-funziona-diffida-calcio",
+      "https://www.goal.com/it/liste/regolamento-cartellini-gialli-in-serie-a-dopo-quanti-scatta-la-squalifica-come-funziona-e-diffidati-in-campionato/blt75f71d705167eef5"
+     ],
+     "confirmado": true,
+     "nota": "Desde la 19.ª, cada amarilla sanciona. 14 y 17: prensa, sin casos bastantes para comprobarlo."
+    }
+   ]
+  },
+  "IT2": {
+   "nombre": "Italia 2.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2015,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      14,
+      17,
+      19
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [],
+     "confirmado": false,
+     "nota": "Mismo código de justicia que la Serie A; no encontré fuente propia ni qué pasa en los play-off."
+    }
+   ]
+  },
+  "L1": {
+   "nombre": "Alemania 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15
+     ],
+     "ciclo_nuevo": "cada 5",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 98-100 %",
+     "fuente": [
+      "https://www.t-online.de/sport/id_74177458/bundesliga-relegation-drei-spieler-bei-hsv-und-ksc-gesperrt.html",
+      "https://www.90min.de/posts/karten-im-dfb-pokal-zahlen-sperren-auch-fur-die-bundesliga"
+     ],
+     "confirmado": true,
+     "nota": "La promoción de descenso cuenta como liga: arrastra las amarillas."
+    }
+   ]
+  },
+  "L2": {
+   "nombre": "Alemania 2.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10,
+      15
+     ],
+     "ciclo_nuevo": "cada 5",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.t-online.de/sport/id_74177458/bundesliga-relegation-drei-spieler-bei-hsv-und-ksc-gesperrt.html"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "FR1": {
+   "nombre": "Francia 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2024,
+     "umbrales": [
+      3
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "las que salen de la ventana de 10 partidos; todas al cumplir sanción y al acabar la temporada",
+     "se_cumple_en": "partido oficial de club, liga o copa, a partir de unos 10 días",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3 en 10 partidos: 62-66 % falta entre 10 y 14 días después (en los datos no están las copas)",
+     "fuente": [
+      "https://ligue1.com/fr/articles/l1_article_2826-discipline-du-changement-du-cote-de-la-suspension-automatique",
+      "https://www.eurosport.fr/football/ligue-1/2025-2026/football-petite-revolution-pour-le-systeme-des-suspensions-en-ligue-1-et-en-ligue-2-a-compter-de-la-saison-2025-26_sto23198423/story.shtml"
+     ],
+     "confirmado": true,
+     "nota": "3 amarillas dentro de 10 partidos oficiales (cuentan liga y copas)."
+    },
+    {
+     "desde_temporada": 2025,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": "cada sanción firme pone la cuenta a cero (también una por roja)",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "liga o copa: NO el siguiente partido, sino el primero a unos 10 días o más",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 59 % a 11-13 días, 74 % a 14, 88 % a 15-17; a 7 días solo 8 %",
+     "fuente": [
+      "https://ligue1.com/fr/articles/l1_article_2826-discipline-du-changement-du-cote-de-la-suspension-automatique",
+      "https://www.eurosport.fr/football/ligue-1/2025-2026/football-petite-revolution-pour-le-systeme-des-suspensions-en-ligue-1-et-en-ligue-2-a-compter-de-la-saison-2025-26_sto23198423/story.shtml",
+      "https://www.foot-sur7.fr/804573-carton-jaune-suspension-ligue-1",
+      "https://kop-lyon.store/blogs/infos/cartons-jaunes-suspension-ligue-1-coupe-europe"
+     ],
+     "confirmado": true,
+     "nota": "Suman juntas liga, Copa de Francia y Trofeo de Campeones."
+    }
+   ]
+  },
+  "FR2": {
+   "nombre": "Francia 2.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2024,
+     "umbrales": [
+      3
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "las que salen de la ventana de 10 partidos; todas al cumplir sanción y al acabar la temporada",
+     "se_cumple_en": "partido oficial de club, liga o copa, a partir de unos 10 días",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://ligue1.com/fr/articles/l1_article_2826-discipline-du-changement-du-cote-de-la-suspension-automatique",
+      "https://www.eurosport.fr/football/ligue-1/2025-2026/football-petite-revolution-pour-le-systeme-des-suspensions-en-ligue-1-et-en-ligue-2-a-compter-de-la-saison-2025-26_sto23198423/story.shtml"
+     ],
+     "confirmado": true,
+     "nota": "3 amarillas dentro de 10 partidos oficiales (cuentan liga y copas)."
+    },
+    {
+     "desde_temporada": 2025,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": "cada sanción firme pone la cuenta a cero (también una por roja)",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "liga o copa: NO el siguiente partido, sino el primero a unos 10 días o más",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://ligue1.com/fr/articles/l1_article_2826-discipline-du-changement-du-cote-de-la-suspension-automatique",
+      "https://www.eurosport.fr/football/ligue-1/2025-2026/football-petite-revolution-pour-le-systeme-des-suspensions-en-ligue-1-et-en-ligue-2-a-compter-de-la-saison-2025-26_sto23198423/story.shtml",
+      "https://www.foot-sur7.fr/804573-carton-jaune-suspension-ligue-1",
+      "https://kop-lyon.store/blogs/infos/cartons-jaunes-suspension-ligue-1-coupe-europe"
+     ],
+     "confirmado": true,
+     "nota": "Suman juntas liga, Copa de Francia y Trofeo de Campeones."
+    }
+   ]
+  },
+  "PO1": {
+   "nombre": "Portugal 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      5,
+      9,
+      12,
+      14
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 92-100 %; 9.ª: 78-100 %; 12.ª: 88 %",
+     "fuente": [
+      "https://www.ligaportugal.pt/backoffice/assets/20260701_RD_53c4500043.pdf",
+      "https://www.fpf.pt/DownloadDocument.ashx?id=14800"
+     ],
+     "confirmado": true,
+     "nota": "Copas no suman. El 14.º sale de un reglamento antiguo."
+    }
+   ]
+  },
+  "BE1": {
+   "nombre": "Bélgica 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2025,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras la jornada 30, antes de los play-off (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 79-100 %",
+     "fuente": [
+      "https://www.walfoot.be/news/2026-03-17/trois-joueurs-risquent-2-matchs-bien-dautres-menaces--le-casse-tete-des-suspensions-partout-en-pro-league",
+      "https://www.proleague.be/fr/informations/q-a-champions-en-europe-play-offs"
+     ],
+     "confirmado": true,
+     "nota": "10.ª = 2 partidos. En los play-off bastaban 3."
+    },
+    {
+     "desde_temporada": 2026,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Pro_League"
+     ],
+     "confirmado": false,
+     "nota": "Desde 2026-27 no hay play-off (18 equipos): sin borrado a media temporada. No he visto el reglamento nuevo; se supone igual umbral."
+    }
+   ]
+  },
+  "NL1": {
+   "nombre": "Países Bajos",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2013,
+     "umbrales": [
+      5,
+      7,
+      9,
+      11
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 81-89 %; 7.ª: 72-84 %",
+     "fuente": [
+      "https://www.vi.nl/nieuws/knvb-vermindert-schorsingen-voor-gele-kaarten"
+     ],
+     "confirmado": true
+    },
+    {
+     "desde_temporada": 2014,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "antes de los play-off y al acabar",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 71-97 %; 7.ª: 0-24 %; 10.ª: 81 %",
+     "fuente": [
+      "https://www.vi.nl/nieuws/knvb-vermindert-schorsingen-voor-gele-kaarten",
+      "https://www.elfvoetbal.nl/Binnenland/59395/gele-kaartenregeling-betaald-voetbal-versoepeld"
+     ],
+     "confirmado": true,
+     "nota": "Tras la 10.ª, cada amarilla sanciona. OJO: una guía de Bet365 de enero de 2026 dice 5, 7, 9, 11; los datos de 2014-26 lo desmienten."
+    }
+   ]
+  },
+  "TR1": {
+   "nombre": "Turquía",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": "cada 4",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 99-100 %; 8.ª: 98-100 %",
+     "fuente": [
+      "https://www.tff.org/Resources/TFF/Auto/e42d79a9a1f74c8ba02bec146b7cad32.pdf",
+      "https://www.milligazete.com.tr/ligde-gorulen-kart-kupada-gecerli-mi-sari-kart-ve-kirmizi-kart-cezasi-nasil-uygulaniyor"
+     ],
+     "confirmado": true,
+     "nota": "Art. 37: ver una tarjeta A PROPÓSITO para cumplir sanción se castiga con 2 partidos."
+    }
+   ]
+  },
+  "GR1": {
+   "nombre": "Grecia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2022,
+     "umbrales": [
+      4,
+      7
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "el club elige uno de los 4 partidos siguientes",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "sanción repartida entre los 4 partidos siguientes tras la 4.ª y la 7.ª",
+     "fuente": [],
+     "confirmado": false,
+     "nota": "Umbral deducido de los datos. Como el club elige, el calendario inmediato importa mucho menos."
+    },
+    {
+     "desde_temporada": 2023,
+     "hasta": null,
+     "umbrales": [
+      3,
+      6,
+      9
+     ],
+     "ciclo_nuevo": "cada 3",
+     "limites_jornada": null,
+     "borrado": "al empezar los play-off / play-out",
+     "se_cumple_en": "el club elige uno de los 4 siguientes; en play-off no puede elegir",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "sanción repartida en los 4 partidos siguientes a la 3.ª y la 6.ª",
+     "fuente": [
+      "https://www.betmarket.gr/prognostika-stoiximatos/podosfairo/super-league/stoixima-kartes-stoiximan-super-league/",
+      "https://www.gazzetta.gr/football/superleague/2311338/teleytaia-agonistiki-stoiximan-super-league-ti-ishyei-me-tis-kitrines"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "SC1": {
+   "nombre": "Escocia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": 2017,
+     "umbrales": [
+      6,
+      12
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "primer partido de liga a ≥ 14 días",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "6.ª: 73-100 % falta entre 14 y 17 días después",
+     "fuente": [
+      "https://www.pressreader.com/uk/the-sunday-post-newcastle/20180812/284601718470616"
+     ],
+     "confirmado": true,
+     "nota": "La 12.ª, con muy pocos casos."
+    },
+    {
+     "desde_temporada": 2018,
+     "hasta": 2021,
+     "umbrales": [
+      6
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": {
+      "6": 19
+     },
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "primer partido de liga a ≥ 14 días",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "6.ª hasta la jornada 19: 80-100 % a 14-17 días; después de la 19: nada",
+     "fuente": [
+      "https://historic-media.scottishfa.co.uk/media/1849/suspensions-for-players-in-mens-football-annex-c-section-4.pdf"
+     ],
+     "confirmado": true
+    },
+    {
+     "desde_temporada": 2022,
+     "hasta": null,
+     "umbrales": [
+      6
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": {
+      "6": 19
+     },
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "primer partido de liga a ≥ 7 días",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "6.ª hasta la jornada 19: 100 % a los 7 días; a los 6 o menos, 0 %",
+     "fuente": [
+      "https://onefootball.com/en/news/colby-donovan-must-avoid-motherwell-booking-to-remain-available-for-rangers-showdown-44025780",
+      "https://www.scottishfa.co.uk/en/news/scottish-fas-judicial-panel-protocol-updates-for-20242025-season"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "DK1": {
+   "nombre": "Dinamarca",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": {
+      "puntos": [
+       19,
+       36,
+       52,
+       68,
+       84,
+       100,
+       116,
+       132,
+       148
+      ],
+      "amarilla_leve": 3,
+      "amarilla_media": 4,
+      "amarilla_grave": 6,
+      "doble_amarilla": 13,
+      "roja": 30
+     },
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras la última jornada antes de los desempates europeos; una sola amarilla en la última jornada no sanciona",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "suma 13 puntos",
+     "comprobado_con_ausencias": "2012-15: la 3.ª sanciona el 62 %; 2016-21: la 4.ª el 63 %; 2022-26: la 4.ª el 45 % y la 5.ª el 50 %",
+     "fuente": [
+      "https://www.dbu.dk/media/pescokdh/de-disciplinaere-bestemmelser-2026.pdf",
+      "https://www.dbu.dk/media/17240/disciplinaere-bestemmelser-002-2020.pdf"
+     ],
+     "confirmado": true,
+     "nota": "No hay número fijo de amarillas: hacen falta los puntos del jugador. Los valores de los puntos antes de 2016 eran otros."
+    }
+   ]
+  },
+  "RU1": {
+   "nombre": "Rusia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": "cada 4",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 92-100 %; 8.ª: 87-100 %",
+     "fuente": [
+      "https://www.rfs.ru/subject/1/documents/preview?documentId=2096",
+      "https://www.sports.ru/football/blogs/3543556.html"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "UKR1": {
+   "nombre": "Ucrania",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": "cada 4",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 93-100 %; 8.ª: 80-100 %",
+     "fuente": [
+      "https://upl.ua/uploads/2609/bmqI8z4WgKZqrm2af_TDKVSgStY_DepR.pdf",
+      "https://upl.ua/uploads/2508/7sPtjWqM-nm-agqmk2IbHuv5PeluObf9.pdf"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "PL1": {
+   "nombre": "Polonia",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": "cada 4; desde la 12.ª, 2 partidos",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 97-99 %; 8.ª: 91-100 %",
+     "fuente": [
+      "https://www.squawka.com/pl/przepisy/zolta-kartka/",
+      "https://blog.etoto.pl/pauzujacy-i-zagrozeni-przed-17-kolejka-ekstraklasy-kto-nie-zagra/"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "SA1": {
+   "nombre": "Arabia Saudí",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8,
+      12
+     ],
+     "ciclo_nuevo": "cada 4",
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 95-99 %; 8.ª: 100 %",
+     "fuente": [
+      "https://www.alwatan.com.sa/ampArticle/1015406",
+      "https://resources.saudi-pro-league.pulselive.com/saudi-pro-league/document/2025/08/27/687d01e5-1eb8-4414-9beb-d6579790867d/25-26-SPL-Handbook-MASTER-EN.pdf"
+     ],
+     "confirmado": true,
+     "nota": "La prensa que da el número es antigua; lo confirman los datos de 2024-26."
+    }
+   ]
+  },
+  "BRA1": {
+   "nombre": "Brasil 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      3,
+      6,
+      9,
+      12
+     ],
+     "ciclo_nuevo": "cada 3",
+     "limites_jornada": null,
+     "borrado": "solo al acabar la liga (38 jornadas seguidas)",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª, 6.ª y 9.ª: 100 %",
+     "fuente": [
+      "https://valorfinal.com.br/guia/cartoes-amarelos-suspensao-brasileirao"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "ARG1": {
+   "nombre": "Argentina 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": "cada 5",
+     "limites_jornada": null,
+     "borrado": "al acabar cada torneo (Apertura y Clausura) y, según decida el tribunal, antes de los octavos",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 84-95 %",
+     "fuente": [
+      "https://www.elgrafico.com.ar/articulo/primera-division/88647/que-pasa-con-la-acumulacion-de-amarillas-para-los-playoff-del-apertura",
+      "https://www.ligaprofesional.ar/wp-content/uploads/2026/01/Reglamento-Torneos-LPF-Primera-2026.pdf"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "COL1": {
+   "nombre": "Colombia 1.ª",
+   "reglas": [
+    {
+     "desde_temporada": 2025,
+     "hasta": null,
+     "umbrales": [
+      5
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "antes de los cuadrangulares (indicio de prensa, sin confirmar)",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 86 %",
+     "fuente": [
+      "https://www.winsports.co/futbol-colombiano/noticias/mas-una-docena-de-jugadores-en-riesgo-de-sancion-en-liga-betplay-357680",
+      "https://www.colombia.com/futbol/liga-colombiana/sancion-a-independiente-santa-fe-por-demasiadas-amarillas-en-un-partido-464350"
+     ],
+     "confirmado": true,
+     "nota": "La prensa contó en su día que varios jugadores «limpiaron» tarjetas antes de los cuadrangulares."
+    }
+   ]
+  },
+  "MEX1": {
+   "nombre": "México",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      5
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al empezar la Liguilla; torneo corto, cuenta nueva en cada uno",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 100 % (n 21)",
+     "fuente": [
+      "https://www.record.com.mx/historia/apertura-2026-una-amarilla-mas-y-estos-jugadores-seran-suspendidos-en-liga-mx-2026101417463180665",
+      "https://www.tvazteca.com/aztecadeportes/gonzalo-piovi-tarjetas-amarillas-cruz-azul-liguilla/"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "MLS1": {
+   "nombre": "Estados Unidos",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      5
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "se perdona una por cada 5 partidos limpios (máximo 3 veces); a cero en los play-off",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 33 % en 2025 y 85 % en 2026: el número de la web no descuenta las perdonadas",
+     "fuente": [
+      "https://www.mlssoccer.com/news/2026-mls-competition-guidelines",
+      "https://www.si.com/soccer/wild-rule-helped-lionel-messi-escape-suspension-fifth-yellow-card"
+     ],
+     "confirmado": true,
+     "nota": "No confirmado cuántas hacen falta para la segunda sanción. En play-off, 2 amarillas."
+    }
+   ]
+  },
+  "A1": {
+   "nombre": "Austria",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "C1": {
+   "nombre": "Suiza",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 97-100 %; 8.ª: 83-100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "SER1": {
+   "nombre": "Serbia",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 95-100 %; 8.ª: 100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "TS1": {
+   "nombre": "Chequia",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 95-99 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "RO1": {
+   "nombre": "Rumanía",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4,
+      7
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 98-100 %; 7.ª: 100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "RSK1": {
+   "nombre": "Corea del Sur",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      5,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "5.ª: 76-100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "NO1": {
+   "nombre": "Noruega",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 100 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "SE1": {
+   "nombre": "Suecia",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      3,
+      6
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª: 84-100 %; 6.ª: 87 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "JAP1": {
+   "nombre": "Japón",
+   "reglas": [
+    {
+     "desde_temporada": 2024,
+     "hasta": null,
+     "umbrales": [
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "4.ª: 81 %",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "KR1": {
+   "nombre": "Croacia",
+   "reglas": [
+    {
+     "desde_temporada": 2025,
+     "hasta": null,
+     "umbrales": [
+      4,
+      8
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma liga",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2025: 4.ª 99 %, 8.ª 100 %; en 2024 eran 3, 6 y 9",
+     "fuente": [],
+     "confirmado": true,
+     "nota": "Sacado solo de los datos; no busqué fuente escrita."
+    }
+   ]
+  },
+  "CL": {
+   "nombre": "Champions",
+   "reglas": [
+    {
+     "desde_temporada": 2014,
+     "hasta": 2025,
+     "umbrales": [
+      3,
+      5,
+      7
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª: 89-100 %; 2.ª: 6-13 %",
+     "fuente": [
+      "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2025/26/Article-63-Yellow-and-red-cards-Online"
+     ],
+     "confirmado": true
+    },
+    {
+     "desde_temporada": 2026,
+     "hasta": null,
+     "umbrales": [
+      4,
+      6,
+      8,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.insideworldfootball.com/2026/08/06/uefa-confirms-rule-changes-on-bookings-and-timekeeping-in-champions-league/",
+      "https://www.futbolfantasy.com/laliga/noticias/148316-la-uefa-eleva-a-cuatro-amarillas-el-limite-para-cumplir-sancion-en-competicion-europea-por-ac",
+      "https://www.betmarket.gr/prognostika-stoiximatos/podosfairo/super-league/stoixima-kartes-stoiximan-super-league/"
+     ],
+     "confirmado": true,
+     "nota": "CAMBIO de 2026-27: el primer corte pasa de 3 a 4. En la previa sigue siendo 3."
+    }
+   ]
+  },
+  "EL": {
+   "nombre": "Europa League",
+   "reglas": [
+    {
+     "desde_temporada": 2014,
+     "hasta": 2025,
+     "umbrales": [
+      3,
+      5,
+      7
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª: 91-95 %",
+     "fuente": [
+      "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2025/26/Article-63-Yellow-and-red-cards-Online"
+     ],
+     "confirmado": true
+    },
+    {
+     "desde_temporada": 2026,
+     "hasta": null,
+     "umbrales": [
+      4,
+      6,
+      8,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.insideworldfootball.com/2026/08/06/uefa-confirms-rule-changes-on-bookings-and-timekeeping-in-champions-league/",
+      "https://www.futbolfantasy.com/laliga/noticias/148316-la-uefa-eleva-a-cuatro-amarillas-el-limite-para-cumplir-sancion-en-competicion-europea-por-ac",
+      "https://www.betmarket.gr/prognostika-stoiximatos/podosfairo/super-league/stoixima-kartes-stoiximan-super-league/"
+     ],
+     "confirmado": true,
+     "nota": "CAMBIO de 2026-27: el primer corte pasa de 3 a 4. En la previa sigue siendo 3."
+    }
+   ]
+  },
+  "UCOL": {
+   "nombre": "Conference",
+   "reglas": [
+    {
+     "desde_temporada": 2014,
+     "hasta": 2025,
+     "umbrales": [
+      3,
+      5,
+      7
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª: 85-93 %",
+     "fuente": [
+      "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2025/26/Article-63-Yellow-and-red-cards-Online"
+     ],
+     "confirmado": true
+    },
+    {
+     "desde_temporada": 2026,
+     "hasta": null,
+     "umbrales": [
+      4,
+      6,
+      8,
+      10
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la previa y al acabar los cuartos (la sanción ya ganada se cumple)",
+     "se_cumple_en": "siguiente partido de la misma competición",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.insideworldfootball.com/2026/08/06/uefa-confirms-rule-changes-on-bookings-and-timekeeping-in-champions-league/",
+      "https://www.futbolfantasy.com/laliga/noticias/148316-la-uefa-eleva-a-cuatro-amarillas-el-limite-para-cumplir-sancion-en-competicion-europea-por-ac",
+      "https://www.betmarket.gr/prognostika-stoiximatos/podosfairo/super-league/stoixima-kartes-stoiximan-super-league/"
+     ],
+     "confirmado": true,
+     "nota": "CAMBIO de 2026-27: el primer corte pasa de 3 a 4. En la previa sigue siendo 3."
+    }
+   ]
+  },
+  "CDR": {
+   "nombre": "Copa del Rey",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      3
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras los cuartos",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "3.ª: 68 % (n 28)",
+     "fuente": [
+      "https://www.elespanol.com/deportes/futbol/20250331/semifinales-copa-rey-puede-perderse-algun-jugador-final-acumulacion-tarjetas-amarillas/935406770_0.html",
+      "https://www.vavel.com/es/futbol/2026/11/19/1279801-tarjetas-amarillas-champions-league-laliga-copa-del-rey-sancion-cuando-limpian.html"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "FAC": {
+   "nombre": "FA Cup",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras los cuartos",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 56 % (n 57)",
+     "fuente": [
+      "https://totalodds.co.uk/guides/yellow-card-suspensions-english-football"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "CIT": {
+   "nombre": "Copa de Italia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "las de las rondas previas, al llegar a octavos (2025-27); antes de semifinales, sin confirmar",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 88 % (n 59)",
+     "fuente": [
+      "https://www.stadionews.it/regolamento-coppa-italia-pareggio-supplementari-sostituzioni-cartellini-2025-2026/",
+      "https://www.figc.it/media/277068/44-estinzione-ammonizioni-coppa-italia-primavera-lnp-serie-a-2025-2026-e-2026-2027.pdf"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "DFB": {
+   "nombre": "Copa de Alemania",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      3
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 21 %, lo mismo que tras la 1.ª (20 %): con dos NO hay sanción",
+     "fuente": [
+      "https://ran.joyn.de/sports/fussball/dfb-pokal/dfb-pokal-warum-es-noch-nie-eine-gelbsperre-gab-113230"
+     ],
+     "confirmado": false,
+     "nota": "Nadie se ha perdido un partido por amarillas de copa: aquí no hay motivo para forzar. El 3 no está confirmado."
+    }
+   ]
+  },
+  "NLP": {
+   "nombre": "Copa de Países Bajos",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2,
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 93 % (n 28)",
+     "fuente": [
+      "https://news.bet365.nl/nl-nl/article/uitleg-knvb-regels-voor-gele-kaarten-en-schorsingen-in-de-eredivisie-en-keuken-kampioen-divisie/2026010710105444079"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "RUP": {
+   "nombre": "Copa de Rusia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2,
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 59 % (n 210)",
+     "fuente": [
+      "https://www.rfs.ru/subject/1/documents/preview?documentId=2096"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "UKRP": {
+   "nombre": "Copa de Ucrania",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2,
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 87 % (n 52)",
+     "fuente": [
+      "https://isport.ua/ua/football/ukraine/7499201-polese-i-vorskla-vypustili-diskvalifitsirovannykh-igrokov-na-match-kubka-ukrainy-dejstvitelno-li-eto-tak"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "SFA": {
+   "nombre": "Copa de Escocia",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2,
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": "2.ª: 78 % (n 32)",
+     "fuente": [
+      "https://www.scottishfa.co.uk/en/news/scottish-fas-judicial-panel-protocol-updates-for-20242025-season"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "BEC": {
+   "nombre": "Copa de Bélgica",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "al acabar la temporada",
+     "se_cumple_en": "siguiente partido de la misma copa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.voetbalnieuws.be/news/649446/club-en-gent-profiteren-van-nieuwe-regels-croky-cup"
+     ],
+     "confirmado": false
+    }
+   ]
+  },
+  "FIWC": {
+   "nombre": "Mundial",
+   "reglas": [
+    {
+     "desde_temporada": 2010,
+     "hasta": 2022,
+     "umbrales": [
+      2
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "solo tras los cuartos (hasta 2022)",
+     "se_cumple_en": "siguiente partido del Mundial",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.nbcsports.com/soccer/news/world-cup-yellow-card-rules-2022-clean-slate-rule"
+     ],
+     "confirmado": true,
+     "nota": "Vale para los Mundiales hasta 2022."
+    },
+    {
+     "desde_temporada": 2026,
+     "hasta": null,
+     "umbrales": [
+      2
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras la fase de grupos y otra vez tras los cuartos",
+     "se_cumple_en": "siguiente partido del Mundial",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://www.aljazeera.com/amp/sports/2026/4/29/fifa-confirms-new-world-cup-rule-on-yellow-cards-to-reduce-suspensions",
+      "https://www.mlssoccer.com/news/2026-fifa-world-cup-yellow-card-and-suspension-rules"
+     ],
+     "confirmado": true
+    }
+   ]
+  },
+  "EURO": {
+   "nombre": "Eurocopa",
+   "reglas": [
+    {
+     "desde_temporada": 2012,
+     "hasta": null,
+     "umbrales": [
+      2,
+      4
+     ],
+     "ciclo_nuevo": null,
+     "limites_jornada": null,
+     "borrado": "tras los cuartos",
+     "se_cumple_en": "siguiente partido de la Eurocopa",
+     "doble_amarilla": "no cuenta (sanciona por la expulsión)",
+     "comprobado_con_ausencias": null,
+     "fuente": [
+      "https://worldinsport.com/uefa-yellow-card-suspension-rules/"
+     ],
+     "confirmado": true,
+     "nota": "En la clasificación, 3, 5 y siguientes. La fuente es una guía sobre 2026-28; no pude abrir el texto de la UEFA."
+    }
+   ]
+  }
+ }
+}

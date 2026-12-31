@@ -1,0 +1,152 @@
+
+######## A. LIMPIAS, regla exacta (NL TR RU UKR SC y FR 2025): 364824 actuaciones, tasa 15.9 %
+  apercibidos, cualquier calendario, contra un modelo que no sabe que lo están: todo 0.96 (z -3.6; 16.8 %) | ≥70 0.95 (z -2.3; 5.5 %) | ≥80 0.92 (z -2.7; 3.4 %)
+    ídem equipos grandes: todo 1.00 (z +0.1; 15.7 %) | ≥70 1.12 (z +2.2; 6.0 %) | ≥80 1.10 (z +1.5; 3.7 %)
+  G1 pierde fácil, después grande
+  apercibido, TODOS                  n   4604 | todo 1.02 (z +0.5; 17.2 %) | ≥70 1.00 (z +0.0; 5.6 %) | ≥80 1.05 (z +0.6; 3.6 %)
+  apercibido, GRANDES                n    794 | todo 1.06 (z +0.7; 15.9 %) | ≥70 1.17 (z +1.1; 5.9 %) | ≥80 1.33 (z +1.7; 4.2 %)
+  control, TODOS                     n  47801 | todo 1.01 (z +0.7; 16.0 %) | ≥70 1.00 (z -0.1; 5.4 %) | ≥80 1.01 (z +0.6; 3.5 %)
+  control, GRANDES                   n   8854 | todo 1.00 (z +0.2; 13.9 %) | ≥70 0.99 (z -0.3; 4.8 %) | ≥80 1.01 (z +0.2; 3.2 %)
+  G2 se perdería el grande
+  apercibido, TODOS                  n   7693 | todo 0.95 (z -1.9; 16.0 %) | ≥70 0.93 (z -1.4; 5.1 %) | ≥80 0.91 (z -1.4; 3.1 %)
+  apercibido, GRANDES                n   1225 | todo 0.85 (z -2.2; 12.6 %) | ≥70 0.92 (z -0.7; 4.5 %) | ≥80 0.93 (z -0.5; 2.8 %)
+  control, TODOS                     n  82349 | todo 1.02 (z +2.5; 16.1 %) | ≥70 1.02 (z +1.5; 5.5 %) | ≥80 1.01 (z +0.5; 3.4 %)
+  control, GRANDES                   n  13922 | todo 0.97 (z -1.2; 13.3 %) | ≥70 0.97 (z -0.8; 4.7 %) | ≥80 0.98 (z -0.4; 3.0 %)
+  control GRANDES por amarillas que faltan: faltan 2: ≥70 0.82 (z -1.5; 4.5 %) | faltan 3: ≥70 1.05 (z +0.5; 5.5 %) | faltan 4: ≥70 1.03 (z +0.3; 4.7 %) | faltan 5: ≥70 1.20 (z +1.4; 4.2 %) | ya sancionado (1.er ciclo pasado): 0.94 (z -0.5; 6.6 %)
+  FR1 G1 apercibido GRANDES          n      7 | todo (n 7) | ≥70 (n 7) | ≥80 (n 7)
+  FR1 G1 apercibido TODOS            n     39 | todo 1.16 (z +0.4; 17.9 %) | ≥70 1.53 (z +0.8; 7.7 %) | ≥80 0.79 (z -0.2; 2.6 %)
+  NL1 G1 apercibido GRANDES          n    118 | todo 0.82 (z -0.7; 9.3 %) | ≥70 1.11 (z +0.2; 4.2 %) | ≥80 0.76 (z -0.4; 1.7 %)
+  NL1 G1 apercibido TODOS            n    631 | todo 0.85 (z -1.5; 11.6 %) | ≥70 0.81 (z -1.0; 3.5 %) | ≥80 0.96 (z -0.2; 2.4 %)
+  RU1 G1 apercibido GRANDES          n    225 | todo 1.06 (z +0.4; 16.4 %) | ≥70 1.20 (z +0.7; 6.2 %) | ≥80 1.34 (z +0.9; 4.4 %)
+  RU1 G1 apercibido TODOS            n   1234 | todo 1.05 (z +0.8; 17.7 %) | ≥70 1.09 (z +0.8; 6.0 %) | ≥80 1.12 (z +0.8; 3.9 %)
+  SC1 G1 apercibido GRANDES          n     29 | todo 0.44 (z -1.3; 6.9 %) | ≥70 0.63 (z -0.5; 3.4 %) | ≥80 1.14 (z +0.1; 3.4 %)
+  SC1 G1 apercibido TODOS            n    176 | todo 1.24 (z +1.6; 23.9 %) | ≥70 1.59 (z +2.1; 10.2 %) | ≥80 1.42 (z +1.1; 5.1 %)
+  TR1 G1 apercibido GRANDES          n    247 | todo 1.15 (z +1.0; 17.4 %) | ≥70 0.91 (z -0.3; 4.9 %) | ≥80 1.34 (z +1.0; 4.5 %)
+  TR1 G1 apercibido TODOS            n   1703 | todo 0.98 (z -0.4; 16.7 %) | ≥70 0.89 (z -1.1; 5.3 %) | ≥80 0.97 (z -0.3; 3.6 %)
+  UKR1 G1 apercibido GRANDES         n    168 | todo 1.12 (z +0.7; 18.5 %) | ≥70 1.58 (z +1.8; 8.3 %) | ≥80 1.49 (z +1.2; 4.8 %)
+  UKR1 G1 apercibido TODOS           n    821 | todo 1.08 (z +1.1; 20.1 %) | ≥70 1.06 (z +0.4; 6.1 %) | ≥80 1.08 (z +0.4; 3.8 %)
+  azar G1 GRANDES: todo real 1.06, azar 1.03, lo supera el 32.5 % || ≥70 real 1.17, azar 1.04, lo supera el 16.2 % || ≥80 real 1.33, azar 1.03, lo supera el 3.8 %
+  2.º ciclo
+  G1, 2.º ciclo, TODOS               n    467 | todo 0.92 (z -0.9; 19.9 %) | ≥70 0.94 (z -0.4; 6.4 %) | ≥80 0.87 (z -0.6; 4.1 %)
+  G1, 2.º ciclo, GRANDES             n     72 | todo 0.87 (z -0.5; 16.7 %) | ≥70 0.67 (z -0.7; 4.2 %) | ≥80 0.32 (z -1.2; 1.4 %)
+  G2, 2.º ciclo, TODOS               n    747 | todo 0.99 (z -0.2; 21.2 %) | ≥70 1.04 (z +0.3; 7.2 %) | ≥80 1.11 (z +0.6; 5.2 %)
+  A por época {(2012, 2016): '1.07 (z +0.3; 5.6 %)', (2017, 2020): '1.37 (z +1.3; 7.6 %)', (2021, 2025): '1.12 (z +0.4; 5.1 %)'}
+  A desde el 0: G1+grande+apercibido 15.9 % (n 794, cuota ≥ 6.3) | G1+apercibido 17.2 % (n 4604, cuota ≥ 5.8) | cualquiera 15.9 % (n 364824, cuota ≥ 6.3)
+  A desde el 70: G1+grande+apercibido 7.5 % (n 624, cuota ≥ 13.3) | G1+apercibido 6.9 % (n 3579, cuota ≥ 14.4) | cualquiera 6.8 % (n 275623, cuota ≥ 14.8)
+  A desde el 80: G1+grande+apercibido 6.0 % (n 551, cuota ≥ 16.7) | G1+apercibido 5.0 % (n 3185, cuota ≥ 19.9) | cualquiera 4.9 % (n 243530, cuota ≥ 20.5)
+
+######## B. LIMPIAS 2024-25 (BRA PL SA SER TS): 56321 actuaciones, tasa 15.8 %
+  apercibidos, cualquier calendario, contra un modelo que no sabe que lo están: todo 0.99 (z -0.3; 16.2 %) | ≥70 0.99 (z -0.3; 5.2 %) | ≥80 0.96 (z -0.6; 3.5 %)
+    ídem equipos grandes: todo 0.95 (z -0.7; 14.4 %) | ≥70 1.05 (z +0.4; 5.1 %) | ≥80 1.04 (z +0.3; 3.4 %)
+  G1 pierde fácil, después grande
+  apercibido, TODOS                  n    791 | todo 1.09 (z +1.1; 17.7 %) | ≥70 1.14 (z +0.9; 5.9 %) | ≥80 1.08 (z +0.4; 3.8 %)
+  apercibido, GRANDES                n    154 | todo 1.25 (z +1.3; 18.2 %) | ≥70 1.68 (z +1.9; 7.8 %) | ≥80 1.68 (z +1.5; 5.2 %)
+  control, TODOS                     n   5997 | todo 1.02 (z +0.8; 15.9 %) | ≥70 1.12 (z +2.1; 5.5 %) | ≥80 1.15 (z +2.2; 3.9 %)
+  control, GRANDES                   n   1051 | todo 1.03 (z +0.4; 14.7 %) | ≥70 1.15 (z +1.1; 5.3 %) | ≥80 1.38 (z +2.3; 4.4 %)
+  G2 se perdería el grande
+  apercibido, TODOS                  n   1527 | todo 0.96 (z -0.6; 15.7 %) | ≥70 0.91 (z -0.9; 4.7 %) | ≥80 0.89 (z -0.8; 3.1 %)
+  apercibido, GRANDES                n    271 | todo 0.80 (z -1.4; 12.2 %) | ≥70 0.99 (z -0.1; 4.8 %) | ≥80 1.04 (z +0.1; 3.3 %)
+  control, TODOS                     n  11290 | todo 1.02 (z +0.8; 15.8 %) | ≥70 1.00 (z -0.1; 4.9 %) | ≥80 1.03 (z +0.5; 3.4 %)
+  control, GRANDES                   n   1758 | todo 0.94 (z -1.1; 13.3 %) | ≥70 1.01 (z +0.1; 4.6 %) | ≥80 1.13 (z +1.0; 3.5 %)
+  control GRANDES por amarillas que faltan: faltan 2: ≥70 1.10 (z +0.3; 5.1 %) | faltan 3: ≥70 0.83 (z -0.7; 3.7 %) | faltan 4: ≥70 1.09 (z +0.3; 4.0 %) | faltan 5: ≥70 (n 0) | ya sancionado (1.er ciclo pasado): 1.69 (z +2.4; 11.2 %)
+  BRA1 G1 apercibido GRANDES         n     34 | todo 0.76 (z -0.6; 11.8 %) | ≥70 1.51 (z +0.6; 5.9 %) | ≥80 2.35 (z +1.3; 5.9 %)
+  BRA1 G1 apercibido TODOS           n    179 | todo 0.98 (z -0.1; 17.9 %) | ≥70 0.78 (z -0.7; 3.9 %) | ≥80 1.03 (z +0.1; 3.4 %)
+  PL1 G1 apercibido GRANDES          n     38 | todo 1.44 (z +1.1; 21.1 %) | ≥70 2.39 (z +1.9; 10.5 %) | ≥80 0.93 (z -0.1; 2.6 %)
+  PL1 G1 apercibido TODOS            n    174 | todo 1.22 (z +1.2; 18.4 %) | ≥70 0.90 (z -0.3; 4.6 %) | ≥80 0.68 (z -0.8; 2.3 %)
+  SA1 G1 apercibido GRANDES          n     42 | todo 1.36 (z +0.9; 19.0 %) | ≥70 1.34 (z +0.5; 7.1 %) | ≥80 1.86 (z +1.1; 7.1 %)
+  SA1 G1 apercibido TODOS            n    198 | todo 0.98 (z -0.1; 15.7 %) | ≥70 1.39 (z +1.3; 7.6 %) | ≥80 1.44 (z +1.2; 5.6 %)
+  SER1 G1 apercibido GRANDES         n     17 | todo 1.88 (z +1.6; 29.4 %) | ≥70 1.29 (z +0.3; 5.9 %) | ≥80 1.97 (z +0.7; 5.9 %)
+  SER1 G1 apercibido TODOS           n    106 | todo 1.41 (z +1.9; 23.6 %) | ≥70 1.02 (z +0.1; 5.7 %) | ≥80 1.01 (z +0.0; 3.8 %)
+  TS1 G1 apercibido GRANDES          n     23 | todo 1.01 (z +0.0; 13.0 %) | ≥70 1.80 (z +0.9; 8.7 %) | ≥80 1.39 (z +0.3; 4.3 %)
+  TS1 G1 apercibido TODOS            n    134 | todo 0.99 (z -0.1; 14.9 %) | ≥70 1.60 (z +1.6; 8.2 %) | ≥80 1.12 (z +0.3; 3.7 %)
+  azar G1 GRANDES: todo real 1.25, azar 1.05, lo supera el 10.8 % || ≥70 real 1.68, azar 1.31, lo supera el 13.6 % || ≥80 real 1.68, azar 1.38, lo supera el 23.9 %
+  2.º ciclo
+  G1, 2.º ciclo, TODOS               n     90 | todo 0.99 (z -0.1; 23.3 %) | ≥70 1.04 (z +0.1; 8.9 %) | ≥80 1.16 (z +0.3; 5.6 %)
+  G1, 2.º ciclo, GRANDES             n     18 | todo 1.79 (z +1.8; 38.9 %) | ≥70 2.45 (z +2.0; 22.2 %) | ≥80 2.14 (z +1.1; 11.1 %)
+  G2, 2.º ciclo, TODOS               n    179 | todo 0.87 (z -0.9; 20.1 %) | ≥70 0.88 (z -0.5; 7.3 %) | ≥80 0.73 (z -0.8; 3.4 %)
+  B desde el 0: G1+grande+apercibido 18.2 % (n 154, cuota ≥ 5.5) | G1+apercibido 17.7 % (n 791, cuota ≥ 5.7) | cualquiera 15.8 % (n 56321, cuota ≥ 6.3)
+  B desde el 70: G1+grande+apercibido 10.7 % (n 112, cuota ≥ 9.3) | G1+apercibido 7.7 % (n 595, cuota ≥ 12.9) | cualquiera 6.6 % (n 41765, cuota ≥ 15.1)
+  B desde el 80: G1+grande+apercibido 8.5 % (n 94, cuota ≥ 11.8) | G1+apercibido 5.8 % (n 516, cuota ≥ 17.2) | cualquiera 5.2 % (n 35907, cuota ≥ 19.2)
+
+######## C. regla aproximada (FR 3 en 10, DK puntos): 143061 actuaciones, tasa 14.5 %
+  apercibidos, cualquier calendario, contra un modelo que no sabe que lo están: todo 0.95 (z -2.9; 16.3 %) | ≥70 0.95 (z -1.4; 5.1 %) | ≥80 0.94 (z -1.3; 3.1 %)
+    ídem equipos grandes: todo 1.01 (z +0.2; 16.4 %) | ≥70 0.94 (z -0.8; 4.9 %) | ≥80 0.99 (z -0.1; 3.2 %)
+  G1 pierde fácil, después grande
+  apercibido, TODOS                  n   2221 | todo 0.92 (z -1.6; 15.0 %) | ≥70 0.97 (z -0.3; 5.0 %) | ≥80 0.98 (z -0.1; 3.1 %)
+  apercibido, GRANDES                n    377 | todo 1.09 (z +0.7; 17.0 %) | ≥70 1.53 (z +2.3; 7.4 %) | ≥80 1.59 (z +2.0; 4.8 %)
+  control, TODOS                     n  17186 | todo 0.98 (z -1.1; 14.0 %) | ≥70 0.95 (z -1.4; 4.3 %) | ≥80 0.98 (z -0.4; 2.8 %)
+  control, GRANDES                   n   3207 | todo 1.00 (z -0.1; 13.6 %) | ≥70 1.04 (z +0.5; 4.6 %) | ≥80 1.04 (z +0.4; 2.9 %)
+  G2 se perdería el grande
+  apercibido, TODOS                  n   3999 | todo 0.97 (z -0.9; 15.5 %) | ≥70 0.93 (z -1.0; 4.7 %) | ≥80 0.95 (z -0.6; 3.0 %)
+  apercibido, GRANDES                n    689 | todo 0.91 (z -1.0; 14.1 %) | ≥70 0.72 (z -1.7; 3.5 %) | ≥80 0.72 (z -1.3; 2.2 %)
+  control, TODOS                     n  30393 | todo 1.01 (z +0.5; 14.3 %) | ≥70 0.99 (z -0.4; 4.5 %) | ≥80 0.97 (z -0.8; 2.7 %)
+  control, GRANDES                   n   5511 | todo 0.97 (z -0.9; 13.1 %) | ≥70 0.92 (z -1.3; 4.0 %) | ≥80 0.96 (z -0.5; 2.6 %)
+  control GRANDES por amarillas que faltan: faltan 2: ≥70 1.11 (z +0.7; 4.8 %) | faltan 3: ≥70 1.24 (z +1.7; 4.8 %) | faltan 4: ≥70 0.89 (z -0.5; 3.6 %) | faltan 5: ≥70 (n 0) | ya sancionado (1.er ciclo pasado): 0.79 (z -1.2; 4.8 %)
+  DK1 G1 apercibido GRANDES          n    172 | todo 1.17 (z +1.0; 17.4 %) | ≥70 1.31 (z +0.9; 6.4 %) | ≥80 1.14 (z +0.3; 3.5 %)
+  DK1 G1 apercibido TODOS            n    953 | todo 0.98 (z -0.3; 15.3 %) | ≥70 0.87 (z -0.9; 4.5 %) | ≥80 0.84 (z -0.9; 2.7 %)
+  FR1 G1 apercibido GRANDES          n    205 | todo 1.02 (z +0.2; 16.6 %) | ≥70 1.72 (z +2.3; 8.3 %) | ≥80 1.98 (z +2.5; 5.9 %)
+  FR1 G1 apercibido TODOS            n   1268 | todo 0.89 (z -1.8; 14.7 %) | ≥70 1.05 (z +0.4; 5.3 %) | ≥80 1.10 (z +0.6; 3.4 %)
+  azar G1 GRANDES: todo real 1.09, azar 1.00, lo supera el 19.4 % || ≥70 real 1.55, azar 1.17, lo supera el 3.5 % || ≥80 real 1.61, azar 1.07, lo supera el 2.8 %
+  2.º ciclo
+  G1, 2.º ciclo, TODOS               n      0 | todo (n 0) | ≥70 (n 0) | ≥80 (n 0)
+  G1, 2.º ciclo, GRANDES             n      0 | todo (n 0) | ≥70 (n 0) | ≥80 (n 0)
+  G2, 2.º ciclo, TODOS               n      0 | todo (n 0) | ≥70 (n 0) | ≥80 (n 0)
+
+######## D. contraste: Grecia, el club elige cuándo cumple: 63798 actuaciones, tasa 20.2 %
+  apercibidos, cualquier calendario, contra un modelo que no sabe que lo están: todo 1.00 (z +0.0; 21.5 %) | ≥70 1.03 (z +0.6; 7.4 %) | ≥80 1.07 (z +1.3; 5.0 %)
+    ídem equipos grandes: todo 0.97 (z -0.5; 18.9 %) | ≥70 1.10 (z +1.0; 7.1 %) | ≥80 0.99 (z -0.0; 4.1 %)
+  G1 pierde fácil, después grande
+  apercibido, TODOS                  n   1014 | todo 0.99 (z -0.2; 21.3 %) | ≥70 1.20 (z +1.8; 8.9 %) | ≥80 1.26 (z +1.9; 6.3 %)
+  apercibido, GRANDES                n    154 | todo 1.16 (z +1.0; 22.7 %) | ≥70 1.58 (z +1.9; 10.4 %) | ≥80 1.45 (z +1.2; 6.5 %)
+  control, TODOS                     n   6761 | todo 1.04 (z +1.8; 20.5 %) | ≥70 1.12 (z +2.5; 7.0 %) | ≥80 1.12 (z +2.0; 4.5 %)
+  control, GRANDES                   n   1266 | todo 1.06 (z +1.0; 17.9 %) | ≥70 1.04 (z +0.4; 5.8 %) | ≥80 1.03 (z +0.2; 3.7 %)
+  G2 se perdería el grande
+  apercibido, TODOS                  n   2044 | todo 0.99 (z -0.2; 21.1 %) | ≥70 1.02 (z +0.2; 7.4 %) | ≥80 0.96 (z -0.4; 4.7 %)
+  apercibido, GRANDES                n    318 | todo 0.95 (z -0.4; 18.2 %) | ≥70 1.16 (z +0.7; 7.5 %) | ≥80 0.85 (z -0.6; 3.8 %)
+  control, TODOS                     n  14242 | todo 0.96 (z -2.2; 19.2 %) | ≥70 0.97 (z -1.0; 6.2 %) | ≥80 0.94 (z -1.5; 3.9 %)
+  control, GRANDES                   n   2472 | todo 0.96 (z -1.0; 16.6 %) | ≥70 0.95 (z -0.6; 5.3 %) | ≥80 0.89 (z -1.0; 3.2 %)
+  control GRANDES por amarillas que faltan: faltan 2: ≥70 0.87 (z -0.5; 5.0 %) | faltan 3: ≥70 1.01 (z +0.0; 5.2 %) | faltan 4: ≥70 1.34 (z +1.7; 7.2 %) | faltan 5: ≥70 (n 0) | ya sancionado (1.er ciclo pasado): 0.68 (z -1.0; 4.8 %)
+  azar G1 GRANDES: todo real 1.16, azar 1.16, lo supera el 49.1 % || ≥70 real 1.58, azar 1.22, lo supera el 12.2 % || ≥80 real 1.45, azar 1.08, lo supera el 16.8 %
+  2.º ciclo
+  G1, 2.º ciclo, TODOS               n    219 | todo 1.09 (z +0.8; 26.5 %) | ≥70 1.23 (z +1.0; 9.1 %) | ≥80 1.47 (z +1.5; 6.8 %)
+  G1, 2.º ciclo, GRANDES             n     20 | todo 0.87 (z -0.3; 20.0 %) | ≥70 0.75 (z -0.3; 5.0 %) | ≥80 1.18 (z +0.2; 5.0 %)
+  G2, 2.º ciclo, TODOS               n    446 | todo 1.01 (z +0.1; 24.0 %) | ≥70 0.95 (z -0.3; 7.0 %) | ≥80 0.98 (z -0.1; 4.5 %)
+
+######## YA VISTAS (ES GB IT L1 PO BE), Italia con su umbral: 575910 actuaciones, tasa 17.1 %
+  apercibidos, cualquier calendario, contra un modelo que no sabe que lo están: todo 0.99 (z -1.4; 19.0 %) | ≥70 0.98 (z -1.0; 6.3 %) | ≥80 0.99 (z -0.3; 4.0 %)
+    ídem equipos grandes: todo 1.07 (z +2.9; 18.7 %) | ≥70 1.11 (z +2.3; 6.6 %) | ≥80 1.15 (z +2.6; 4.3 %)
+  G1 pierde fácil, después grande
+  apercibido, TODOS                  n   5124 | todo 1.02 (z +0.7; 19.5 %) | ≥70 1.06 (z +1.2; 6.7 %) | ≥80 1.07 (z +1.0; 4.3 %)
+  apercibido, GRANDES                n    828 | todo 1.31 (z +4.1; 22.6 %) | ≥70 1.78 (z +5.6; 10.4 %) | ≥80 1.94 (z +5.3; 7.2 %)
+  control, TODOS                     n  67292 | todo 1.01 (z +1.0; 17.1 %) | ≥70 1.04 (z +2.6; 5.9 %) | ≥80 1.03 (z +1.7; 3.7 %)
+  control, GRANDES                   n  12075 | todo 1.02 (z +0.9; 15.2 %) | ≥70 1.01 (z +0.3; 5.2 %) | ≥80 1.03 (z +0.6; 3.3 %)
+  G2 se perdería el grande
+  apercibido, TODOS                  n   8521 | todo 0.98 (z -1.0; 18.4 %) | ≥70 1.02 (z +0.6; 6.5 %) | ≥80 1.05 (z +1.0; 4.2 %)
+  apercibido, GRANDES                n   1202 | todo 0.84 (z -2.5; 14.1 %) | ≥70 0.82 (z -1.5; 4.7 %) | ≥80 0.72 (z -1.9; 2.6 %)
+  control, TODOS                     n 113854 | todo 1.00 (z -0.1; 16.8 %) | ≥70 1.01 (z +0.6; 5.6 %) | ≥80 1.00 (z +0.2; 3.6 %)
+  control, GRANDES                   n  19331 | todo 0.97 (z -1.8; 14.2 %) | ≥70 0.97 (z -0.9; 4.9 %) | ≥80 0.96 (z -1.0; 3.1 %)
+  control GRANDES por amarillas que faltan: faltan 2: ≥70 1.41 (z +3.8; 8.4 %) | faltan 3: ≥70 0.89 (z -1.2; 4.8 %) | faltan 4: ≥70 0.97 (z -0.4; 4.6 %) | faltan 5: ≥70 0.90 (z -1.4; 3.9 %) | ya sancionado (1.er ciclo pasado): 1.12 (z +1.1; 8.4 %)
+  BE1 G1 apercibido GRANDES          n    105 | todo 1.25 (z +1.1; 21.0 %) | ≥70 1.95 (z +2.4; 11.4 %) | ≥80 1.76 (z +1.6; 6.7 %)
+  BE1 G1 apercibido TODOS            n    618 | todo 0.96 (z -0.5; 17.2 %) | ≥70 1.17 (z +1.1; 7.1 %) | ≥80 1.11 (z +0.6; 4.4 %)
+  ES1 G1 apercibido GRANDES          n    179 | todo 1.31 (z +2.1; 25.1 %) | ≥70 1.82 (z +2.9; 11.7 %) | ≥80 2.04 (z +2.9; 8.4 %)
+  ES1 G1 apercibido TODOS            n   1146 | todo 1.07 (z +1.3; 22.3 %) | ≥70 1.20 (z +1.9; 8.4 %) | ≥80 1.20 (z +1.5; 5.3 %)
+  GB1 G1 apercibido GRANDES          n     21 | todo 0.58 (z -0.8; 9.5 %) | ≥70 0.85 (z -0.2; 4.8 %) | ≥80 1.27 (z +0.2; 4.8 %)
+  GB1 G1 apercibido TODOS            n    214 | todo 0.96 (z -0.3; 17.3 %) | ≥70 1.00 (z -0.0; 6.1 %) | ≥80 1.26 (z +0.8; 5.1 %)
+  IT1 G1 apercibido GRANDES          n    217 | todo 1.52 (z +3.5; 25.8 %) | ≥70 1.89 (z +3.1; 10.1 %) | ≥80 1.94 (z +2.6; 6.5 %)
+  IT1 G1 apercibido TODOS            n   1195 | todo 1.12 (z +2.1; 20.8 %) | ≥70 1.04 (z +0.3; 5.8 %) | ≥80 1.00 (z -0.0; 3.4 %)
+  L1 G1 apercibido GRANDES           n    104 | todo 0.92 (z -0.4; 13.5 %) | ≥70 1.32 (z +0.8; 6.7 %) | ≥80 1.81 (z +1.5; 5.8 %)
+  L1 G1 apercibido TODOS             n    845 | todo 0.82 (z -2.3; 13.8 %) | ≥70 0.88 (z -0.8; 5.0 %) | ≥80 0.88 (z -0.7; 3.1 %)
+  PO1 G1 apercibido GRANDES          n    202 | todo 1.35 (z +2.3; 23.8 %) | ≥70 1.82 (z +3.0; 11.4 %) | ≥80 2.04 (z +3.1; 8.4 %)
+  PO1 G1 apercibido TODOS            n   1106 | todo 1.02 (z +0.4; 21.2 %) | ≥70 1.02 (z +0.2; 7.3 %) | ≥80 1.05 (z +0.4; 5.0 %)
+  azar G1 GRANDES: todo real 1.31, azar 1.09, lo supera el 0.3 % || ≥70 real 1.78, azar 1.18, lo supera el 0.0 % || ≥80 real 1.94, azar 1.26, lo supera el 0.0 %
+  2.º ciclo
+  G1, 2.º ciclo, TODOS               n    489 | todo 0.98 (z -0.3; 25.8 %) | ≥70 1.18 (z +1.2; 10.0 %) | ≥80 1.12 (z +0.6; 5.7 %)
+  G1, 2.º ciclo, GRANDES             n     63 | todo 1.43 (z +1.9; 34.9 %) | ≥70 2.37 (z +3.2; 19.0 %) | ≥80 2.92 (z +3.5; 14.3 %)
+  G2, 2.º ciclo, TODOS               n    809 | todo 1.00 (z +0.0; 26.3 %) | ≥70 1.06 (z +0.5; 9.0 %) | ≥80 1.01 (z +0.1; 5.2 %)
+  IT 2012-14, umbral 4, TODOS        n    293 | todo 0.93 (z -0.6; 17.7 %) | ≥70 0.87 (z -0.6; 4.8 %) | ≥80 0.71 (z -0.9; 2.4 %)
+  IT 2012-14, umbral 4, GRANDES      n     62 | todo 0.99 (z -0.0; 17.7 %) | ≥70 1.21 (z +0.4; 6.5 %) | ≥80 1.00 (z -0.0; 3.2 %)
+  VISTAS desde el 0: G1+grande+apercibido 22.6 % (n 828, cuota ≥ 4.4) | G1+apercibido 19.5 % (n 5124, cuota ≥ 5.1) | cualquiera 17.1 % (n 575910, cuota ≥ 5.9)
+  VISTAS desde el 70: G1+grande+apercibido 13.1 % (n 647, cuota ≥ 7.6) | G1+apercibido 8.6 % (n 3896, cuota ≥ 11.6) | cualquiera 7.2 % (n 433003, cuota ≥ 13.8)
+  VISTAS desde el 80: G1+grande+apercibido 10.7 % (n 561, cuota ≥ 9.3) | G1+apercibido 6.2 % (n 3405, cuota ≥ 16.1) | cualquiera 5.2 % (n 378875, cuota ≥ 19.4)
+
+filas de resultados (×3 tramos): 95

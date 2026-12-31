@@ -1,5 +1,5 @@
 """Uso: prueba.py <dir con T8,TB,T6.pkl>  Prueba limpia escrita en PROTOCOLO_REGLAS.md"""
-import sys,numpy as np,pandas as pd
+import sys,warnings,numpy as np,pandas as pd; warnings.filterwarnings("ignore",category=FutureWarning)
 from sklearn.linear_model import LogisticRegression
 D=sys.argv[1]; V=('y','tarde','t80'); N={'y':'todo','tarde':'≥70','t80':'≥80'}; cuenta=[0]
 def modelo(A,aps=True):
