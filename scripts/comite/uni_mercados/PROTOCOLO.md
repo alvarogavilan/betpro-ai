@@ -22,3 +22,4 @@ Corrección técnica antes de mirar: la lluvia vieja de Open-Meteo tenía el mis
 ## Segunda vuelta, escrita ANTES de calcularla y con la reserva cerrada
 La idea 1 salió al revés: con el viento en contra el no favorito pierde MUCHO (−43 y −28 %). Causa posible: sin jonrones de suerte manda el mejor lanzamiento. Como la idea nace de los datos, solo vale lo que diga la reserva. Dos reglas más (total 27): **26. dv ≤ −10 → favorito, ganador. 27. dv ≤ −10 → favorito dando carreras.** Mismo filtro (z > 1 en las dos) y mismos requisitos.
 En el ciego de la 9 se da además sin V4 ni frío raro: si lo que añade no gana, no sirve de nada.
+26 (+13,4 / −0,1 %) y 27 (+9,1 / −18,3 %) no pasan. **Congelado: al ciego va solo la 9** (presión rara ≥ +8 hPa → Menos), una vez, con `robustez.py`.
