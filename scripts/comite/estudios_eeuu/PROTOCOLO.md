@@ -24,3 +24,17 @@ NCAAF temporada regular, un equipo de conferencia grande (SEC, Big Ten, Big 12, 
 ## E8. Local en segundo día seguido tras volver del oeste (Ashman, Bowman y Lambrinos 2010, NBA)
 NBA: local que jugó ayer fuera 1 o 2 husos más al oeste y visitante con 1-2 días de descanso → visitante al hándicap. 1 variante. (El descanso y los husos se probaron por separado, no así.)
 **Suma:** 6+2+3+6+2+1+1+1 = 22 variantes. Por azar pasarían al ciego unas 0,5 (0,16² × 22) y aprobaría ninguna.
+
+## Precisiones técnicas (antes de calcular; no cambian ninguna regla)
+- La previsión GEFS bajada para la NFL es solo de viento: la temperatura de la NFL es la medida al saque (nflverse), a favor de la regla. Si algo pasa, se repite con previsión de la víspera antes de creerlo.
+- NHL: el ganador de la base solo es fiable desde 2023: fases 2023-24 · 2025 · 2026 (año natural).
+- Conferencias grandes: ESPN pone a los equipos de 2006-10 en su conferencia de hoy; se corrige a mano (Utah, TCU y BYU no lo eran; Oregon St. y Washington St. sí hasta 2023).
+
+## E2 «Más» pasa el ciego (+17,8 %, n 213, z por día 2,91). Intentos de tumbarla, escritos ANTES de calcularlos (31/12)
+1. Línea «Live» colada: comparar la línea usada con la mediana de casas (ctot) y con la apertura (toap); repetir con la mediana, con la apertura y quedándose siempre con la línea MÁS ALTA de las disponibles (la peor para el Más). Tiene que quedar ROI ≥ 5 %.
+2. Cortes vecinos I ≤ 5, 6, 8, 9, 10: ROI > 0 en 6 y 8. 3. Medio punto y un punto peor; cuota 3 % peor: ROI > 0. 4. Sin los 3 mejores días, sin las 3 mejores sedes, sin las 2 mejores temporadas: ROI > 0.
+5. Azar: (a) partidos de la misma temporada con el mismo hándicap (±3) y I > 7; (b) mismo total (±3) y favorito por menos: el Más no debe ganar igual, porque la causa es la censura y no «hándicap grande» ni «total bajo» a secas. 500 repartos dentro de la temporada: lo superan ≤ 1 %.
+6. Placebo de la causa: la ganancia tiene que venir de los puntos del DÉBIL (no del favorito). Se descompone en los dos.
+7. Por separado FBS-FBS y FBS-FCS, y FCS-FCS (no mirado: muestra nueva con la misma regla). 8. Solo cuota real de casa (2020-26).
+9. Muestras nuevas con la misma causa y sin haberlas mirado: NFL con I ≤ 14 no procede (nunca baja de 7). No hay otra liga con cero frecuente y línea.
+**Se propone activar** solo si se cumplen 1-5 y FCS-FCS no pierde (ROI > −5 %) si tiene n ≥ 40.
