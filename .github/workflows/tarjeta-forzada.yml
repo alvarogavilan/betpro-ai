@@ -1,6 +1,6 @@
 name: Tarjeta forzada · apercibidos y directo (en papel)
 # radar-betfair/src/tarjeta-forzada.mjs. Hace la lista de jugadores a una amarilla de la sanción y vigila en directo los partidos con candidatos.
-# EN PAPEL: no manda nada a Telegram (ACTIVA es false en el código y aquí no se dan las claves). Sin horario: solo a mano. Si no hay candidatos acaba en un minuto.
+# EN PAPEL: no manda nada a Telegram (ACTIVA es false en el código y aquí no se dan las claves). La lanza el reloj (reloj.mjs) tres veces al día. Si no hay candidatos acaba en un minuto.
 on:
   workflow_dispatch:
     inputs:
