@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T22:23:10Z",
+ "t": "2026-12-31T23:23:06Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -103,7 +103,7 @@
    "rugby_union_match": 1,
    "basketball_match": 42,
    "horse_racing_race": 120,
-   "greyhound_racing_race": 57
+   "greyhound_racing_race": 58
   },
   "2027-01-02": {
    "american_football_match": 5,
@@ -135,7 +135,7 @@
   "2026-12-29": 398,
   "2026-12-30": 448,
   "2026-12-31": 380,
-  "2027-01-01": 181,
+  "2027-01-01": 183,
   "2027-01-02": 132,
   "2027-01-03": 43
  },
@@ -150,12 +150,12 @@
   "2026-12-29": 619,
   "2026-12-30": 710,
   "2026-12-31": 609,
-  "2027-01-01": 261,
+  "2027-01-01": 262,
   "2027-01-02": 203,
   "2027-01-03": 76,
   "2027-01-04": 1
  },
- "eventos_con_resultado": 5160,
+ "eventos_con_resultado": 5191,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5630,52 +5630,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 196,
-   "pendientes": 29,
+   "pendientes": 28,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin liquidar": 1
    },
    "anticipada": {
-    "n": 130,
-    "roi": -31.8,
-    "z": -2.99,
-    "acierto": 23.8,
-    "ganancia_u": -41.36,
-    "clv": -13.03,
-    "n_clv": 120
+    "n": 131,
+    "roi": -32.3,
+    "z": -3.06,
+    "acierto": 23.7,
+    "ganancia_u": -42.36,
+    "clv": -13.36,
+    "n_clv": 121
    },
    "cierre": {
-    "n": 195,
-    "roi": -3.6,
-    "z": -0.37,
-    "acierto": 37.9,
-    "ganancia_u": -6.92
+    "n": 196,
+    "roi": -1.3,
+    "z": -0.14,
+    "acierto": 38.3,
+    "ganancia_u": -2.61
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522870",
-     "nombre": "20:41",
-     "inicio": "2026-12-29T20:41:00Z",
-     "sel": "Nikki's Charm",
-     "mercado": "win None",
-     "cuota": 2.98,
-     "res": "g",
-     "g": 1.94,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 22.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.0,
-      "humedad": 84,
-      "lluvia_previa_24h": 1.9,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522871",
      "nombre": "21:08",
@@ -5983,6 +5961,28 @@
       "lluvia_previa_72h": 32.5,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45527339",
+     "nombre": "19:38",
+     "inicio": "2026-12-31T19:38:00Z",
+     "sel": "Freaky",
+     "mercado": "win None",
+     "cuota": 2.98,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.2,
+      "viento_mph": 5.1,
+      "racha_kmh": 27.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 5.2,
+      "humedad": 68,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 22.1,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -5996,52 +5996,30 @@
    "mercado": "ganador:segundo",
    "lado": "segundo",
    "senales": 196,
-   "pendientes": 29,
+   "pendientes": 28,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 130,
-    "roi": -27.0,
-    "z": -2.06,
-    "acierto": 19.2,
-    "ganancia_u": -35.14,
-    "clv": -8.72,
-    "n_clv": 121
+    "n": 131,
+    "roi": -27.6,
+    "z": -2.11,
+    "acierto": 19.1,
+    "ganancia_u": -36.14,
+    "clv": -8.88,
+    "n_clv": 122
    },
    "cierre": {
-    "n": 195,
-    "roi": -16.4,
-    "z": -1.27,
-    "acierto": 19.0,
-    "ganancia_u": -31.98
+    "n": 196,
+    "roi": -16.8,
+    "z": -1.3,
+    "acierto": 18.9,
+    "ganancia_u": -32.98
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45522870",
-     "nombre": "20:41",
-     "inicio": "2026-12-29T20:41:00Z",
-     "sel": "Lotsa Trouble",
-     "mercado": "win None",
-     "cuota": 3.7,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 22.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.0,
-      "humedad": 84,
-      "lluvia_previa_24h": 1.9,
-      "lluvia_previa_72h": 28.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45522871",
      "nombre": "21:08",
@@ -6347,6 +6325,28 @@
       "humedad": 64,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 32.5,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45527339",
+     "nombre": "19:38",
+     "inicio": "2026-12-31T19:38:00Z",
+     "sel": "Determinedfinisher",
+     "mercado": "win None",
+     "cuota": 4.299,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.2,
+      "viento_mph": 5.1,
+      "racha_kmh": 27.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 5.2,
+      "humedad": 68,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 22.1,
       "lluvia_pendiente_mm": 0.0
      }
     }
@@ -7108,53 +7108,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 358,
-   "pendientes": 9,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 82,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 260,
-    "roi": -29.6,
-    "z": -4.12,
-    "acierto": 26.5,
-    "ganancia_u": -76.91,
-    "clv": -15.62,
-    "n_clv": 247
+    "n": 261,
+    "roi": -29.0,
+    "z": -4.04,
+    "acierto": 26.8,
+    "ganancia_u": -75.67,
+    "clv": -15.6,
+    "n_clv": 248
    },
    "cierre": {
-    "n": 395,
-    "roi": -16.8,
-    "z": -2.5,
-    "acierto": 31.6,
-    "ganancia_u": -66.35
+    "n": 396,
+    "roi": -16.4,
+    "z": -2.44,
+    "acierto": 31.8,
+    "ganancia_u": -64.86
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525594",
-     "nombre": "23:15",
-     "inicio": "2026-12-30T23:15:00Z",
-     "sel": "Platinum Diva",
-     "mercado": "win None",
-     "cuota": 2.08,
-     "res": "g",
-     "g": 1.058,
-     "tiempo": {
-      "viento_kmh": 6.5,
-      "viento_mph": 4.0,
-      "racha_kmh": 13.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 17.3,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45524265",
      "nombre": "21:07",
@@ -7462,6 +7440,28 @@
       "lluvia_previa_72h": 0.7,
       "lluvia_pendiente_mm": 0.2
      }
+    },
+    {
+     "ev": "45527307",
+     "nombre": "20:15",
+     "inicio": "2026-12-31T20:15:00Z",
+     "sel": "Caldo Candy",
+     "mercado": "win None",
+     "cuota": 2.26,
+     "res": "g",
+     "g": 1.235,
+     "tiempo": {
+      "viento_kmh": 11.1,
+      "viento_mph": 6.9,
+      "racha_kmh": 19.1,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.0,
+      "humedad": 65,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -7474,8 +7474,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 163,
-   "pendientes": 0,
+   "senales": 164,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 121
    },
