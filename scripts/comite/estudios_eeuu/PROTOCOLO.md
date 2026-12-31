@@ -1,0 +1,26 @@
+# Estudios publicados sobre deportes americanos, repetidos con nuestros datos (31/12/2026; escrito ANTES de calcular ningún resultado)
+Se eligen 8 hallazgos publicados con causa clara, no probados en la casa (`ya_hecho.txt`) y con datos ya bajados o gratis. El lado lo fija el estudio; no se prueba el contrario. 22 variantes.
+**Fases.** NCAAF y NFL: ENTRENO 2006-14 · ELEGIR 2015-19 · CIEGO 2020-26 (por temporada). Con aire: ENTRENO 2013-18 · ELEGIR 2019-22 · CIEGO 2023-26. MLB: 2017-20 · 2021-23 · 2024-26. NHL: 2010-15 · 2015-19 · 2019-26 (solo donde el precio sea fiable). NBA: 2012-17 · 2018-21 · 2022-26. Béisbol universitario: 2023-24 · 2025 · 2026.
+**Pasa al CIEGO:** ROI > 0 y z > 1 en ENTRENO y en ELEGIR. **Aprueba:** CIEGO ROI > 0, z por día ≥ 2, n ≥ 100, mayoría de años en positivo, y luego robustez (cortes vecinos, cuota 3 % peor, medio punto peor, sin los 3 mejores días o sedes, 500 repartos al azar). Se abre una vez.
+**Precio:** línea y cuota de casa previas al partido si existen; si no, 1,909 (se dice). Nulas devueltas.
+
+## E1. Choque térmico del visitante (Borghesi 2007, NFL 1984-2004; Lackner y Sonnabend 2024, NFL, > 85 °F)
+Causa: el equipo no está aclimatado. Medida como rareza PARA EL VISITANTE: D = temperatura del partido − temperatura normal de la ciudad del visitante en esas fechas y a esa hora. Normal = clima (regresión con los campos universitarios más cercanos, todas las temporadas; es clima, no lleva resultados). Al aire libre, sin sede neutral.
+Frío: D ≤ −10 °C y T ≤ 10 °C → local al hándicap. Calor: T ≥ 29,4 °C (el corte del estudio) y D ≥ +8 °C → local al hándicap. NFL y NCAAF: 4 variantes. Béisbol universitario (temperatura prevista GFS): D ≤ −10 → gana el local; D ≥ +10 → gana el local: 2 variantes. Total 6.
+Temperatura: NFL, previsión GEFS de la víspera 2006-19; NCAAF, tiempo de la base (reanálisis hasta 2021, previsión desde 2022). Lo que pase se repite con la previsión de la víspera.
+## E2. Censura en cero (Arscott, J. of Sports Economics 2023)
+Nadie puede anotar menos de 0: si la línea da pocos puntos al débil, su media real es mayor. I = (total − |hándicap|)/2 ≤ 7 → Más; e I ≤ 7 → débil al hándicap. NCAAF. 2 variantes.
+## E3. Resaca de ciudad de fiesta (Santucci y Lax, arXiv 2412.21181, 2024; dicen ganar en la MLB)
+El visitante que jugó AYER en Las Vegas, Miami, Nueva York, Los Ángeles, Chicago, Nueva Orleans o Atlanta (lista fijada aquí; no he podido leer la suya) y juega hoy a menos de 24 h: contra él, a ganador. MLB todos; MLB solo si hoy empieza antes de las 16:00 locales (24 h → noche corta); NHL todos. 3 variantes. NBA ya hecha.
+## E4. Partículas en el aire (PMC9819793: más intercepciones y errores con mal aire; Mullins 2023, atletas universitarios)
+PM2,5 medida la VÍSPERA (AirNow, media de 24 h, estaciones a ≤ 60 km, peso 1/distancia²): conocida antes de apostar. Aire libre. Alta: ≥ 35,4 µg/m³ (norma de 24 h). Rara: ≥ 15 µg/m³ sobre la mediana del sitio en ±20 días de los demás años.
+Menos puntos con alta y con rara, en NCAAF y en NFL (4); rara → Menos carreras en béisbol universitario (1). NCAAF: rara Y ≥ 15 sobre la mediana del sitio del visitante → local al hándicap (1). 6 variantes.
+## E5. Se recuerda demasiado el año pasado (Bennett 2019, NCAAF; Fodor 2013, NFL)
+NCAAF jornadas 1-2, los dos FBS: contra el equipo cuyo % de victorias del año anterior sea ≥ 0,40 mayor. NFL jornada 1: contra el que jugó eliminatorias si el rival no. Hándicap. 2 variantes.
+## E6. Luna llena (Colton 2010, NFL 1978-2007: el local, infravalorado la víspera de luna llena)
+Víspera de luna llena (hora de EE. UU.) → local al hándicap. NFL. 1 variante; todo lo posterior a 2007 es fuera de muestra. Sirve de control de lo que da un hallazgo sin causa.
+## E7. Conferencia grande contra pequeña (Paul, Weinbach y Higger, J. Prediction Markets)
+NCAAF temporada regular, un equipo de conferencia grande (SEC, Big Ten, Big 12, ACC, Pac-10/12, Big East hasta 2012) contra otro FBS que no: el grande al hándicap. 1 variante.
+## E8. Local en segundo día seguido tras volver del oeste (Ashman, Bowman y Lambrinos 2010, NBA)
+NBA: local que jugó ayer fuera 1 o 2 husos más al oeste y visitante con 1-2 días de descanso → visitante al hándicap. 1 variante. (El descanso y los husos se probaron por separado, no así.)
+**Suma:** 6+2+3+6+2+1+1+1 = 22 variantes. Por azar pasarían al ciego unas 0,5 (0,16² × 22) y aprobaría ninguna.
