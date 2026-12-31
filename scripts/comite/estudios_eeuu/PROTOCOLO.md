@@ -44,3 +44,8 @@ El débil marca 1,1-1,7 más de lo que dicen las líneas y el favorito 2,3-3,2 m
 ## Hermanas de E2, escritas ANTES de mirarlas (31/12)
 H1. **Fuente independiente:** hojas de SportsbookReviewsOnline 2007-21 (apertura y cierre): I ≤ 7 con sus dos líneas → Más, a cierre y a apertura, 1,909. Confirma si ROI > +5 % en cada una (mismos partidos en parte; comprueba el dato, no es muestra nueva, salvo los que no estén en la base).
 H2. **Misma contradicción en otros deportes:** I = (total − |hándicap|)/2 en el 2 % más bajo de ENTRENO → Más, línea previa y cuota real si la hay: NFL, NCAAB masculino, NCAAB femenino, NBA y WNBA. 5 variantes, fases 50/25/25 % por fecha. Pasa y aprueba igual que arriba.
+
+## Resultado final (31/12)
+22 variantes del protocolo + 5 hermanas. Pasa al ciego y **aprueba 1: E2 NCAAF, I ≤ 7 → Más**. La NBA (H2) pasó a ciego con 12 casos: no cuenta (nivel de puntos de hace diez años). SBR, fuente independiente: +19,6 % a apertura (n 142) y +23,1 % a cierre (n 208), 2007-21.
+E1, E3-E8: nada; varias al revés de lo publicado. Tabla en ESTUDIOS.md; salidas en salida_*.txt.
+**Regla congelada:** fútbol americano universitario (FBS o FCS), (total − |hándicap|)/2 ≤ 7 con la línea principal de la casa → Más del partido, a la línea principal, cuota ≥ 1,83. Parada: n ≥ 40 y rendimiento peor que −10 %.
