@@ -1,3 +1,1 @@
-P=scripts/comite/tarjeta_forzada/directo
-node $P/vivo.mjs ksa.1 401900844 sal/prueba_vivo2 110 > sal/sonda/vivo_2.txt 2>&1 &
-node $P/medir.mjs sal/sonda/retraso_2.jsonl 55 5 > sal/sonda/retraso_2.txt 2>&1; subir; wait
+node radar-betfair/src/tarjeta-forzada.mjs lista sal > sal/sonda/lista_log.txt 2>&1
