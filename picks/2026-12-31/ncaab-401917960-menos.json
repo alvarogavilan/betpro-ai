@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401917960-menos",
+ "tipo": "ncaab",
+ "enviado": "2026-12-31T19:04:40.283Z",
+ "inicio": "2026-12-31T19:04:39.000Z",
+ "partido": "Austin Peay Governors @ Queens University Royals",
+ "seleccion": "Menos de 168,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.63,
+ "resolver": {
+  "evento": "401917960",
+  "linea": 168.5,
+  "otras": [
+   166.5,
+   164.5
+  ]
+ },
+ "num": 3,
+ "msg": 476
+}
