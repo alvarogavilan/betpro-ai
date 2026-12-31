@@ -19510,5 +19510,29 @@
   "lon": -3.5269,
   "fuente": "wikipedia:Exeter",
   "cubierta": false
+ },
+ "Gillette Stadium|Foxborough, MA|USA": {
+  "nombre": "Gillette Stadium",
+  "ciudad": "Foxborough, MA",
+  "pais": "USA",
+  "capacidad": 64628,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.0909,
+  "lon": -71.2643,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Sparkassen Arena|Gottingen|DEU": {
+  "nombre": "Sparkassen Arena",
+  "ciudad": "Gottingen",
+  "pais": "DEU",
+  "capacidad": 3447,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.5413,
+  "lon": 9.9228,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

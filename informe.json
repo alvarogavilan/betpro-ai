@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T17:09:59Z",
+ "t": "2026-12-31T18:09:55Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -93,7 +93,7 @@
    "basketball_match": 130,
    "horse_racing_race": 199,
    "greyhound_racing_race": 270,
-   "tennis_match": 21
+   "tennis_match": 28
   },
   "2027-01-01": {
    "american_football_match": 4,
@@ -102,7 +102,7 @@
    "ice_hockey_match": 25,
    "rugby_union_match": 1,
    "basketball_match": 35,
-   "horse_racing_race": 99,
+   "horse_racing_race": 113,
    "greyhound_racing_race": 4
   },
   "2027-01-02": {
@@ -111,14 +111,17 @@
    "football_match": 114,
    "ice_hockey_match": 44,
    "rugby_union_match": 17,
-   "basketball_match": 8
+   "basketball_match": 13
   },
   "2027-01-03": {
    "american_football_match": 13,
    "tennis_match": 2,
    "football_match": 28,
-   "ice_hockey_match": 28,
+   "ice_hockey_match": 29,
    "rugby_union_match": 3
+  },
+  "2027-01-04": {
+   "american_football_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -146,12 +149,13 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 589,
-  "2027-01-01": 212,
-  "2027-01-02": 186,
-  "2027-01-03": 74
+  "2026-12-31": 595,
+  "2027-01-01": 225,
+  "2027-01-02": 191,
+  "2027-01-03": 75,
+  "2027-01-04": 1
  },
- "eventos_con_resultado": 5000,
+ "eventos_con_resultado": 5037,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -3969,18 +3973,18 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 40,
-   "pendientes": 10,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 27,
-    "roi": -20.0,
-    "z": -1.04,
-    "acierto": 40.7,
-    "ganancia_u": -5.39,
-    "clv": -9.8,
-    "n_clv": 27
+    "n": 28,
+    "roi": -22.8,
+    "z": -1.22,
+    "acierto": 39.3,
+    "ganancia_u": -6.39,
+    "clv": -9.69,
+    "n_clv": 28
    },
    "cierre": {
     "n": 23,
@@ -3992,28 +3996,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513091",
-     "nombre": "Macclesfield Town vs Buxton",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.99,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 22.6,
-      "viento_mph": 14.0,
-      "racha_kmh": 44.6,
-      "lluvia_mm": 4.2,
-      "nieve_cm": 0.0,
-      "temp_c": 4.8,
-      "humedad": 92,
-      "lluvia_previa_24h": 10.6,
-      "lluvia_previa_72h": 10.9,
-      "lluvia_pendiente_mm": 10.9
-     }
-    },
     {
      "ev": "45500061",
      "nombre": "Adelaide United vs Central Coast Mariners",
@@ -4320,6 +4302,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.1
+     }
+    },
+    {
+     "ev": "45525548",
+     "nombre": "Ammanford AFC vs Trefelin",
+     "inicio": "2026-12-31T14:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.92,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 19.4,
+      "viento_mph": 12.1,
+      "racha_kmh": 48.6,
+      "lluvia_mm": 4.6,
+      "nieve_cm": 0.0,
+      "temp_c": 5.7,
+      "humedad": 81,
+      "lluvia_previa_24h": 6.0,
+      "lluvia_previa_72h": 13.0,
+      "lluvia_pendiente_mm": 11.1
      }
     }
    ]
@@ -5597,11 +5601,11 @@
     "n_clv": 117
    },
    "cierre": {
-    "n": 187,
-    "roi": -0.3,
-    "z": -0.03,
-    "acierto": 39.0,
-    "ganancia_u": -0.64
+    "n": 189,
+    "roi": -0.5,
+    "z": -0.05,
+    "acierto": 39.2,
+    "ganancia_u": -0.92
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5963,11 +5967,11 @@
     "n_clv": 118
    },
    "cierre": {
-    "n": 187,
-    "roi": -19.4,
-    "z": -1.51,
-    "acierto": 18.7,
-    "ganancia_u": -36.27
+    "n": 189,
+    "roi": -20.2,
+    "z": -1.59,
+    "acierto": 18.5,
+    "ganancia_u": -38.27
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7441,11 +7445,11 @@
     "n_clv": 33
    },
    "cierre": {
-    "n": 106,
-    "roi": -15.2,
-    "z": -1.4,
-    "acierto": 36.8,
-    "ganancia_u": -16.14
+    "n": 109,
+    "roi": -15.0,
+    "z": -1.39,
+    "acierto": 36.7,
+    "ganancia_u": -16.33
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7807,10 +7811,10 @@
     "n_clv": 396
    },
    "cierre": {
-    "n": 696,
-    "roi": -16.7,
+    "n": 700,
+    "roi": -16.6,
     "z": -4.07,
-    "acierto": 33.9,
+    "acierto": 33.7,
     "ganancia_u": -116.39
    },
    "pasa": false,
