@@ -12,6 +12,9 @@ for f in sorted(glob.glob(DB + '/player_box_*.parquet')):
 J = pd.concat(R, ignore_index=True)
 J.columns = [dict(game_id='id', season='ses', season_type='tipo', game_date='f', athlete_id='j', athlete_display_name='n', team_id='eq', opponent_team_id='riv', home_away='loc', starter='tit', did_not_play='dnp', reason='r', athlete_position_abbreviation='pos',
                   minutes='min', points='pts', rebounds='reb', assists='ast', three_point_field_goals_made='tpm', field_goals_attempted='fga', free_throws_attempted='fta', free_throws_made='ftm', steals='stl', blocks='blk', turnovers='tov', fouls='pf').get(c, c) for c in J.columns]
+if len(sys.argv) > 6:                                   # partidos más recientes, de nba_fondo (g.parquet y j.parquet)
+    G2 = pd.read_parquet(sys.argv[6] + '/g.parquet'); G2 = G2[~G2.id.isin(J.id) & G2.tipo.isin([2, 3, 5]) & (G2.ses == G2.ses.max())]; j2 = pd.read_parquet(sys.argv[6] + '/j.parquet').merge(G2[['id', 'fecha', 'ses', 'tipo', 'hid', 'aid']], on='id')
+    j2['f'] = j2.fecha; j2['loc'] = np.where(j2.eq == j2.hid, 'home', 'away'); j2['riv'] = np.where(j2.eq == j2.hid, j2.aid, j2.hid); print('añadidos', j2.id.nunique()); J = pd.concat([J, j2[[c for c in J.columns if c in j2]]], ignore_index=True)
 J['f'] = pd.to_datetime(J.f); J = J[J.j.notna()].drop_duplicates(['id', 'j']); J['j'] = J.j.astype('int64'); J['loc'] = (J['loc'] == 'home').astype(int); J = J[J.tipo.isin([2, 3, 5])]
 J = J.sort_values(['f', 'id']).reset_index(drop=True); J['pra'] = J.pts + J.reb + J.ast
 A = J[J['min'].fillna(0) > 0].copy(); g = A.groupby('j')
