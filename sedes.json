@@ -18586,5 +18586,41 @@
   "lon": -3.0542,
   "fuente": "wikipedia:Musselburgh",
   "cubierta": false
+ },
+ "Stade Pierre-Mauroy|France|FRA": {
+  "nombre": "Stade Pierre-Mauroy",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": 50186,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.6119,
+  "lon": 3.1304,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stade Jean Bouin|France|FRA": {
+  "nombre": "Stade Jean Bouin",
+  "ciudad": "France",
+  "pais": "FRA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.8432,
+  "lon": 2.2529,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "City of Manchester Stadium|England|GB-ENG": {
+  "nombre": "City of Manchester Stadium",
+  "ciudad": "England",
+  "pais": "GB-ENG",
+  "capacidad": 55097,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.4831,
+  "lon": -2.2003,
+  "fuente": "smarkets",
+  "cubierta": false
  }
 }
