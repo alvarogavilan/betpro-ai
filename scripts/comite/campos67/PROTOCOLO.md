@@ -12,4 +12,4 @@ Dos reglas, dos pruebas: por azar pasaría V4 un 5 % de las veces.
 ## Resultado (se miró una vez, `salida.txt`): V4 CONFIRMADA; V1 NO
 33 campos, 1.005 partidos. **V4 viento ≤ −10 → Menos: +27,5 % (n 66, acierto 68,2 %, z por día 2,54)**; con cuota real de apertura +32,6 % (n 56, z 2,85); con los 71 de antes, +29,0 % (n 258, z 5,07). Por años: +31,6, +4,7 y +60,3 %. Girado 90° −4,7 %, −90° +4,5 %, 180° −21,7 %; barajando orientaciones, media +7,7 % e iguala o supera el 2,9 %. Sin los 3 mejores campos, +13,8 % (z 1,0).
 **V1 índice ≥ +29,7 → Más: +5,2 % (n 80, z 0,47)**; total +11,8 % (n 267, z 2,14 < 2,5): no se aprueba. A la línea final, −4,2 %.
-`beisbol-uni-viento-nuevos.json`: los 33 campos con el formato de `radar-betfair/src/beisbol-uni-viento.json` (ninguno repetido).
+`beisbol-uni-viento-nuevos.json`: 30 campos con el formato de `radar-betfair/src/beisbol-uni-viento.json` (ninguno repetido). Se quitan después del examen tres equipos cuya sede de `estadios.json` es la de un torneo y no su casa (Wright State, UTSA, Tulane): en el examen el partido sí era en ese campo, en directo no lo sería.
