@@ -10,7 +10,7 @@ def base(D):
     b = dict(zip(B.player.map(nz), pd.to_datetime(B.birth_date, errors='coerce', format='%b %d, %Y'))); A['edad'] = (A.f - pd.to_datetime(A.n.map(lambda x: b.get(nz(x))))).dt.days / 365.25
     # días fuera menos lo que descansó el equipo (para no contar el parón del All-Star)
     E = A[['id', 'eq', 'f', 'ses']].drop_duplicates(['id', 'eq']).sort_values('f'); E['ge'] = (E.f - E.groupby('eq').f.shift(1)).dt.days; A = A.merge(E[['id', 'eq', 'ge']], on=['id', 'eq'], how='left')
-    A['fuera'] = np.where((A.ses_ult == A.ses) & (A.eq_ult == A.eq) & (A.desc - A.ge.clip(upper=30) >= 5), A.desc, 0); A = A.sort_values(['f', 'id']); g = A.groupby('j'); A['fuera1'] = np.where(g.ses.shift(1) == A.ses, g.fuera.shift(1), 0); A['fuera2'] = np.where(g.ses.shift(2) == A.ses, g.fuera.shift(2), 0)
+    A['fuera'] = np.where((A.ses_ult == A.ses) & (A.eq_ult == A['eq']) & (A.desc - A['ge'].clip(upper=30) >= 5), A.desc, 0); A = A.sort_values(['f', 'id']); g = A.groupby('j'); A['fuera1'] = np.where(g.ses.shift(1) == A.ses, g.fuera.shift(1), 0); A['fuera2'] = np.where(g.ses.shift(2) == A.ses, g.fuera.shift(2), 0)
     A['mult'] = A.prov_riv.fillna(1) * A.ftri; h = A[(A.e_min >= 20)]
     # percentiles con los 6.000 casos anteriores (nada posterior)
     for c in ('risk', 'mult', 'rf', 'e_fta'): A.loc[h.index, 'q_' + c] = h[c].rolling(6000, min_periods=1000).rank(pct=True)

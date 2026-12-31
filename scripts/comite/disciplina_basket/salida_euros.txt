@@ -1,0 +1,19 @@
+liquidación Kalshi = acta 1.0 sin acta 0
+R1                                  +13.3% n 171 z+1.84 |  +17.4% n 186 z+2.46 |  +13.2% n 258 z+2.16 | todo  +14.5% n 615 z+3.73
+línea 0,5 peor (empate = nulo)       +6.2% n 171 z+0.89 |  +12.0% n 186 z+1.77 |   +6.4% n 258 z+1.11 | todo   +8.0% n 615 z+2.16
+línea 1 punto peor                   -3.1% n 171 z-0.42 |   +5.5% n 186 z+0.80 |   -0.2% n 258 z-0.04 | todo   +0.7% n 615 z+0.19
+media ≥28 min                       +15.8% n 139 z+1.93 |  +25.1% n 127 z+2.87 |   +8.5% n 189 z+1.22 | todo  +15.4% n 455 z+3.39
+media <28 min                        +2.5% n  32 z+0.15 |   +1.4% n  57 z+0.13 |  +26.2% n  69 z+2.03 | todo  +12.5% n 158 z+1.62
+acierto real contra cuota fija 1.95 → 25.6 % en líneas con precio 0,45-0,60; n 264 acierto 0.644 precio medio 0.524
+acierto real contra cuota fija 1.9 → 22.3 % en líneas con precio 0,45-0,60; n 264 acierto 0.644 precio medio 0.524
+acierto real contra cuota fija 1.87 → 20.4 % en líneas con precio 0,45-0,60; n 264 acierto 0.644 precio medio 0.524
+acierto real contra cuota fija 1.83 → 17.8 % en líneas con precio 0,45-0,60; n 264 acierto 0.644 precio medio 0.524
+2026, 50 € por apuesta, compra +30 s: 609 apuestas, acierto 62.4%, +5025 € (+16.5 %), apostado 30450 €
+2026, 50 € por apuesta, compra +90 s: 612 apuestas, acierto 62.4%, +4519 € (+14.8 %), apostado 30600 €
+2026, 50 € por apuesta, compra +180 s: 608 apuestas, acierto 62.5%, +3569 € (+11.7 %), apostado 30400 €
+2026, 50 € por apuesta, compra +300 s: 604 apuestas, acierto 62.6%, +1418 € (+4.7 %), apostado 30200 €
+2026, 50 € por apuesta, compra +600 s: 595 apuestas, acierto 62.9%, -6 € (-0.0 %), apostado 29750 €
+peor bajón -686 €; por mes fecha  2026-01  2026-02  2026-03  2026-04  2026-05  2026-06  2026-10  2026-11  2026-12
+size       8.0     15.0     44.0     48.0     43.0     10.0    105.0    195.0    144.0
+sum      170.0    -14.0    546.0    200.0     49.0    245.0    788.0   1932.0    604.0
+días con apuesta 149 por día 4.1 horquilla: el Más costó de media 
