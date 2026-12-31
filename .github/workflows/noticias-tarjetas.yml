@@ -6,7 +6,7 @@ on:
       guion: { type: choice, required: true, default: sonda, options: [sonda, mapas, historico, registro], description: Guion de descarga }
       parte: { type: string, required: false, default: "0", description: Parte o temporada }
 permissions: { contents: write }
-concurrency: { group: noticias-tarjetas, cancel-in-progress: false }
+concurrency: { group: "noticias-tarjetas-${{ inputs.guion }}-${{ inputs.parte }}", cancel-in-progress: false }
 jobs:
   descarga:
     runs-on: ubuntu-latest
