@@ -7,7 +7,7 @@
  "seleccion": "Más de 156,5 puntos (descanso)",
  "cuota": 1.49,
  "importe": 50,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "evento": "401913429",
   "linea": 156.5,
@@ -18,5 +18,19 @@
   ]
  },
  "num": 6,
- "msg": 481
+ "msg": 481,
+ "marcador": "79-74",
+ "detalle": "153 puntos (línea 156,5)",
+ "otras": [
+  {
+   "linea": 158.5,
+   "estado": "perdida"
+  },
+  {
+   "linea": 160.5,
+   "estado": "perdida"
+  }
+ ],
+ "liquidado": "2026-12-31T23:10:38.437Z",
+ "avisado": "2026-12-31T23:10:38.437Z"
 }

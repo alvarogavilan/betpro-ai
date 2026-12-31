@@ -1,25 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 22:48 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 23:10 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 47 | 23 | 24 | 3700 € | −688,00 € | -18,6 % |
-| descanso | 2 | 2 | 0 | 100 € | +49,00 € | 49,0 % |
+| **Total** | 48 | 23 | 25 | 3750 € | −738,00 € | -19,7 % |
+| descanso | 3 | 2 | 1 | 150 € | −1,00 € | -0,7 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | ncaab | 18 | 10 | 8 | 900 € | −115,00 € | -12,8 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 47 | 23 | 24 | 3700 € | −688,00 € | -18,6 % |
+| 2026-12 | 48 | 23 | 25 | 3750 € | −738,00 € | -19,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-31 | descanso | Portland State Vikings @ Montana State Bobcats | Más de 156,5 puntos (descanso) | 1,49 | 50 € | ⏳  |  |
+| 2026-12-31 | descanso | Portland State Vikings @ Montana State Bobcats | Más de 156,5 puntos (descanso) | 1,49 | 50 € | ❌ 79-74 | −50,00 € |
 | 2026-12-31 | descanso | Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers | Más de 134,5 puntos (descanso) | 1,49 | 50 € | ✅ 68-86 | +24,50 € |
 | 2026-12-31 | ncaab | North Carolina A&T Aggies @ Elon Phoenix | Menos de 147,5 puntos (árbitros) | 1,57 | 50 € | ✅ 65-74 | +28,50 € |
 | 2026-12-31 | ncaab | Austin Peay Governors @ Queens University Royals | Menos de 168,5 puntos (árbitros) | 1,57 | 50 € | ✅ 86-70 | +28,50 € |
