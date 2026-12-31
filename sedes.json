@@ -19045,5 +19045,110 @@
   "lon": 10.1658,
   "fuente": "ciudad-equipo:Tunis",
   "cubierta": false
+ },
+ "Levi’s Stadium|Santa Clara, CA|USA": {
+  "nombre": "Levi’s Stadium",
+  "ciudad": "Santa Clara, CA",
+  "pais": "USA",
+  "capacidad": 68500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.403,
+  "lon": -121.97,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Harvey Hubbell Gymnasium|Bridgeport, CT|USA": {
+  "nombre": "Harvey Hubbell Gymnasium",
+  "ciudad": "Bridgeport, CT",
+  "pais": "USA",
+  "capacidad": 1600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.1641,
+  "lon": -73.1881,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Farmer's Insurance Athletic Complex|Caledonia|USA": {
+  "nombre": "Farmer's Insurance Athletic Complex",
+  "ciudad": "Caledonia",
+  "pais": "USA",
+  "capacidad": 2300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.8419,
+  "lon": -85.5138,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Dawn Tibbetts Potter Arena|Hillsdale, Michigan|USA": {
+  "nombre": "Dawn Tibbetts Potter Arena",
+  "ciudad": "Hillsdale, Michigan",
+  "pais": "USA",
+  "capacidad": 1800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.9314,
+  "lon": -84.6276,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Jerome T. Osborne Family Athletic and Wellness Center|Painesville, Ohio|USA": {
+  "nombre": "Jerome T. Osborne Family Athletic and Wellness Center",
+  "ciudad": "Painesville, Ohio",
+  "pais": "USA",
+  "capacidad": 750,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.7143,
+  "lon": -81.25,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bud Cooper Gymnasium|Sault Ste. Marie|USA": {
+  "nombre": "Bud Cooper Gymnasium",
+  "ciudad": "Sault Ste. Marie",
+  "pais": "USA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.4918,
+  "lon": -84.3639,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Osborne Hall|Canton|USA": {
+  "nombre": "Osborne Hall",
+  "ciudad": "Canton",
+  "pais": "USA",
+  "capacidad": 1200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.8269,
+  "lon": -81.3805,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cecchini Center|North Canton, Ohio|USA": {
+  "nombre": "Cecchini Center",
+  "ciudad": "North Canton, Ohio",
+  "pais": "USA",
+  "capacidad": 2000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.8743,
+  "lon": -81.3731,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gatton||": {
+  "nombre": "Gatton",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
