@@ -19660,5 +19660,14 @@
   "lon": 149.7206,
   "fuente": "wikipedia:Goulburn",
   "cubierta": false
+ },
+ "equipo|Bangladesh Police Football Club|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
