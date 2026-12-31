@@ -1,0 +1,171 @@
+apercibidos en general: {'todo': 'n 9371 real 1785 esp 1868.4 ×0.96 z -2.2 acierto 19.0%', 70: 'n 7742 real 628 esp 646.9 ×0.97 z -0.8 acierto  8.1%', 80: 'n 7353 real 421 esp 440.2 ×0.96 z -0.9 acierto  5.7%'}
+
+## A0 todo
+  todos   n  119 real  20 esp  20.7 ×0.97 z -0.2 acierto 16.8% | n   36 real   5 esp   6.5 ×0.76 z -0.7 acierto 13.9% 
+  grande  n   85 real  12 esp  14.8 ×0.81 z -0.8 acierto 14.1% | n   28 real   5 esp   5.1 ×0.97 z -0.1 acierto 17.9% 
+  peso    n   41 real   7 esp   6.6 ×1.05 z +0.2 acierto 17.1% | n   14 real   1 esp   2.5 ×0.40 z -1.0 acierto  7.1% 
+  muchas  n   44 real  12 esp   9.6 ×1.25 z +0.9 acierto 27.3% | n   16 real   3 esp   3.5 ×0.87 z -0.3 acierto 18.8% 
+  testigos {'una menos': 'n  846 real 141 esp 122.6 ×1.15 z +1.8 acierto 16.7%', 'dos menos': 'n 4990 real 606 esp 579.5 ×1.05 z +1.2 acierto 12.1%', 'una más': 'n    4 real   1 esp   1.0 ×0.98 z -0.0 acierto 25.0%'}
+  juntas n  155 real  25 esp  27.2 ×0.92 z -0.5 acierto 16.1% | casos por temporada {2012: 14, 2013: 16, 2014: 32, 2015: 32, 2016: 15, 2017: 10, 2018: 7, 2019: 13, 2020: 4, 2021: 12, 2022: 14, 2023: 8, 2024: 19, 2025: 28}
+
+## B1 todo
+  todos   n   28 real  12 esp   6.1 ×1.97 z +2.7 acierto 42.9% | n   14 real   4 esp   2.9 ×1.36 z +0.7 acierto 28.6% 
+  grande  n   11 real   5 esp   2.3 ×2.16 z +2.0 acierto 45.5% | n    6 real   2 esp   1.2 ×1.62 z +0.8 acierto 33.3% 
+  peso    n   10 real   7 esp   2.2 ×3.15 z +3.7 acierto 70.0% | n    4 real   1 esp   1.0 ×1.05 z +0.1 acierto 25.0% 
+  muchas  n    9 real   5 esp   2.3 ×2.18 z +2.1 acierto 55.6% | n    2 real   1 esp   0.6 ×1.60 z +0.6 acierto 50.0% 
+  testigos {'una menos': 'n  169 real  25 esp  31.6 ×0.79 z -1.3 acierto 14.8%', 'dos menos': 'n  636 real  78 esp  88.1 ×0.89 z -1.2 acierto 12.3%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n   42 real  16 esp   9.0 ×1.77 z +2.6 acierto 38.1% | casos por temporada {2012: 4, 2013: 6, 2014: 6, 2015: 3, 2016: 7, 2017: 2, 2018: 6, 2019: 5, 2020: 2, 2021: 1, 2022: 10, 2023: 3, 2024: 25, 2025: 25}
+
+## D0 todo
+  todos   n  616 real 125 esp 137.7 ×0.91 z -1.2 acierto 20.3% | n  341 real  63 esp  73.6 ×0.86 z -1.4 acierto 18.5% <<< PASA
+  grande  n  170 real  38 esp  40.7 ×0.93 z -0.5 acierto 22.4% | n   97 real  23 esp  21.6 ×1.06 z +0.3 acierto 23.7% 
+  peso    n  241 real  49 esp  54.4 ×0.90 z -0.8 acierto 20.3% | n  133 real  22 esp  28.4 ×0.77 z -1.4 acierto 16.5% 
+  muchas  n  204 real  63 esp  56.7 ×1.11 z +1.0 acierto 30.9% | n   94 real  27 esp  25.6 ×1.06 z +0.3 acierto 28.7% 
+  testigos {'una menos': 'n 4268 real 811 esp 807.0 ×1.00 z +0.2 acierto 19.0%', 'dos menos': 'n 25367 real 4150 esp 4211.7 ×0.99 z -1.0 acierto 16.4%', 'una más': 'n   15 real   2 esp   3.7 ×0.53 z -1.1 acierto 13.3%'}
+  juntas n  957 real 188 esp 211.3 ×0.89 z -1.8 acierto 19.6% | casos por temporada {2012: 91, 2013: 106, 2014: 133, 2015: 110, 2016: 84, 2017: 92, 2018: 122, 2019: 85, 2020: 49, 2021: 85, 2022: 99, 2023: 123, 2024: 182, 2025: 181}
+
+## A1 70
+  todos   n   89 real   9 esp   6.2 ×1.44 z +1.1 acierto 10.1% | n   40 real   2 esp   2.9 ×0.70 z -0.5 acierto  5.0% 
+  grande  n   47 real   5 esp   3.2 ×1.58 z +1.1 acierto 10.6% | n   13 real   1 esp   0.8 ×1.18 z +0.2 acierto  7.7% 
+  peso    n   26 real   2 esp   1.8 ×1.13 z +0.2 acierto  7.7% | n   15 real   0 esp   1.1 ×0.00 z -1.1 acierto  0.0% 
+  muchas  n   25 real   5 esp   2.4 ×2.09 z +1.8 acierto 20.0% | n   18 real   2 esp   1.5 ×1.32 z +0.4 acierto 11.1% 
+  testigos {'una menos': 'n  665 real  40 esp  39.8 ×1.00 z +0.0 acierto  6.0%', 'dos menos': 'n 5077 real 240 esp 254.1 ×0.94 z -0.9 acierto  4.7%', 'una más': 'n    1 real   1 esp   0.1 ×12.63 z +3.4 acierto 100.0%'}
+  juntas n  129 real  11 esp   9.1 ×1.21 z +0.7 acierto  8.5% | casos por temporada {2012: 11, 2013: 13, 2014: 21, 2015: 17, 2016: 16, 2017: 11, 2018: 11, 2019: 7, 2020: 8, 2021: 14, 2022: 7, 2023: 22, 2024: 29, 2025: 50}
+
+## A2 70
+  todos   n  273 real  26 esp  23.0 ×1.13 z +0.7 acierto  9.5% | n  151 real   7 esp  13.5 ×0.52 z -1.9 acierto  4.6% 
+  grande  n  106 real  11 esp   8.7 ×1.26 z +0.8 acierto 10.4% | n   41 real   2 esp   3.6 ×0.56 z -0.9 acierto  4.9% 
+  peso    n  101 real   9 esp   9.0 ×1.00 z +0.0 acierto  8.9% | n   62 real   2 esp   5.4 ×0.37 z -1.5 acierto  3.2% 
+  muchas  n   82 real  14 esp   9.1 ×1.54 z +1.7 acierto 17.1% | n   54 real   4 esp   5.9 ×0.68 z -0.8 acierto  7.4% 
+  testigos {'una menos': 'n 1984 real 132 esp 146.6 ×0.90 z -1.3 acierto  6.7%', 'dos menos': 'n 12589 real 766 esp 781.8 ×0.98 z -0.6 acierto  6.1%', 'una más': 'n    4 real   1 esp   0.4 ×2.41 z +1.0 acierto 25.0%'}
+  juntas n  424 real  33 esp  36.4 ×0.91 z -0.6 acierto  7.8% | casos por temporada {2012: 30, 2013: 40, 2014: 60, 2015: 59, 2016: 41, 2017: 43, 2018: 30, 2019: 36, 2020: 28, 2021: 57, 2022: 29, 2023: 50, 2024: 97, 2025: 99}
+
+## B1 70
+  todos   n   61 real  16 esp   6.0 ×2.69 z +4.3 acierto 26.2% | n   30 real   9 esp   2.6 ×3.47 z +4.2 acierto 30.0% <<< PASA
+  grande  n   20 real   5 esp   1.8 ×2.81 z +2.5 acierto 25.0% | n    6 real   1 esp   0.5 ×2.08 z +0.8 acierto 16.7% 
+  peso    n   20 real   7 esp   2.1 ×3.31 z +3.6 acierto 35.0% | n   12 real   4 esp   1.0 ×3.99 z +3.1 acierto 33.3% <<< PASA
+  muchas  n   30 real   7 esp   3.3 ×2.15 z +2.2 acierto 23.3% | n    9 real   3 esp   1.0 ×3.14 z +2.2 acierto 33.3% <<< PASA
+  testigos {'una menos': 'n  457 real  42 esp  35.0 ×1.20 z +1.2 acierto  9.2%', 'dos menos': 'n 1311 real  64 esp  78.4 ×0.82 z -1.7 acierto  4.9%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n   91 real  25 esp   8.5 ×2.92 z +5.9 acierto 27.5% | casos por temporada {2012: 10, 2013: 9, 2014: 11, 2015: 5, 2016: 14, 2017: 12, 2018: 15, 2019: 6, 2020: 7, 2021: 2, 2022: 13, 2023: 11, 2024: 34, 2025: 37}
+
+## B2 70
+  todos   n  107 real  13 esp  10.3 ×1.27 z +0.9 acierto 12.1% | n   89 real   3 esp   8.1 ×0.37 z -1.9 acierto  3.4% 
+  grande  n   20 real   2 esp   1.9 ×1.04 z +0.1 acierto 10.0% | n   20 real   1 esp   1.6 ×0.62 z -0.5 acierto  5.0% 
+  peso    n   42 real   7 esp   4.0 ×1.76 z +1.6 acierto 16.7% | n   28 real   0 esp   2.4 ×0.00 z -1.6 acierto  0.0% 
+  muchas  n   45 real   5 esp   5.2 ×0.96 z -0.1 acierto 11.1% | n   26 real   2 esp   2.8 ×0.70 z -0.5 acierto  7.7% 
+  testigos {'una menos': 'n  832 real  54 esp  66.9 ×0.81 z -1.7 acierto  6.5%', 'dos menos': 'n 2182 real 121 esp 138.0 ×0.88 z -1.5 acierto  5.5%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  196 real  16 esp  18.4 ×0.87 z -0.6 acierto  8.2% | casos por temporada {2012: 14, 2013: 17, 2014: 26, 2015: 21, 2016: 15, 2017: 14, 2018: 22, 2019: 28, 2020: 25, 2021: 14, 2022: 22, 2023: 35, 2024: 60, 2025: 86}
+
+## B3 70
+  todos   n  165 real  12 esp  15.4 ×0.78 z -0.9 acierto  7.3% | n  132 real  17 esp  12.0 ×1.42 z +1.5 acierto 12.9% 
+  grande  n    4 real   1 esp   0.4 ×2.84 z +1.1 acierto 25.0% | n    7 real   1 esp   0.6 ×1.57 z +0.5 acierto 14.3% 
+  peso    n   74 real   5 esp   6.7 ×0.75 z -0.7 acierto  6.8% | n   48 real   8 esp   4.3 ×1.86 z +1.9 acierto 16.7% 
+  muchas  n   54 real   3 esp   6.3 ×0.48 z -1.4 acierto  5.6% | n   35 real   3 esp   4.1 ×0.74 z -0.6 acierto  8.6% 
+  testigos {'una menos': 'n  915 real  70 esp  75.4 ×0.93 z -0.7 acierto  7.7%', 'dos menos': 'n 1821 real 119 esp 124.3 ×0.96 z -0.5 acierto  6.5%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  297 real  29 esp  27.4 ×1.06 z +0.3 acierto  9.8% | casos por temporada {2012: 21, 2013: 23, 2014: 39, 2015: 30, 2016: 21, 2017: 31, 2018: 39, 2019: 25, 2020: 38, 2021: 30, 2022: 31, 2023: 48, 2024: 26, 2025: 13}
+
+## C1 70
+  todos   n  128 real   2 esp   6.8 ×0.29 z -1.9 acierto  1.6% | n   84 real   1 esp   4.5 ×0.22 z -1.7 acierto  1.2% 
+  grande  n   63 real   1 esp   3.2 ×0.31 z -1.3 acierto  1.6% | n   23 real   1 esp   1.3 ×0.75 z -0.3 acierto  4.3% 
+  peso    n   45 real   0 esp   2.3 ×0.00 z -1.6 acierto  0.0% | n   33 real   1 esp   1.7 ×0.57 z -0.6 acierto  3.0% 
+  muchas  n   40 real   0 esp   2.7 ×0.00 z -1.7 acierto  0.0% | n   24 real   0 esp   1.7 ×0.00 z -1.4 acierto  0.0% 
+  testigos {'una menos': 'n 1282 real  47 esp  56.3 ×0.84 z -1.3 acierto  3.7%', 'dos menos': 'n 5876 real 224 esp 215.0 ×1.04 z +0.6 acierto  3.8%', 'una más': 'n    5 real   0 esp   0.3 ×0.00 z -0.6 acierto  0.0%'}
+  juntas n  212 real   3 esp  11.3 ×0.27 z -2.5 acierto  1.4% | casos por temporada {2012: 19, 2013: 14, 2014: 32, 2015: 37, 2016: 16, 2017: 10, 2018: 25, 2019: 22, 2020: 11, 2021: 26, 2022: 11, 2023: 16, 2024: 31, 2025: 35}
+
+## C2 70
+  todos   n  250 real  21 esp  17.5 ×1.20 z +0.9 acierto  8.4% | n  161 real   9 esp  11.1 ×0.81 z -0.7 acierto  5.6% 
+  grande  n   35 real   3 esp   2.9 ×1.04 z +0.1 acierto  8.6% | n   24 real   1 esp   1.6 ×0.62 z -0.5 acierto  4.2% 
+  peso    n   78 real   8 esp   5.8 ×1.37 z +0.9 acierto 10.3% | n   58 real   4 esp   4.0 ×0.99 z -0.0 acierto  6.9% 
+  muchas  n   50 real   6 esp   5.0 ×1.20 z +0.5 acierto 12.0% | n   31 real   2 esp   2.8 ×0.72 z -0.5 acierto  6.5% 
+  testigos {'una menos': 'n 1612 real 110 esp  99.0 ×1.11 z +1.1 acierto  6.8%', 'dos menos': 'n 4658 real 252 esp 256.6 ×0.98 z -0.3 acierto  5.4%', 'una más': 'n   18 real   1 esp   1.3 ×0.79 z -0.2 acierto  5.6%'}
+  juntas n  411 real  30 esp  28.6 ×1.05 z +0.3 acierto  7.3% | casos por temporada {2012: 20, 2013: 36, 2014: 59, 2015: 65, 2016: 43, 2017: 27, 2018: 46, 2019: 42, 2020: 16, 2021: 57, 2022: 41, 2023: 38, 2024: 55, 2025: 39}
+
+## D1 70
+  todos   n  512 real  37 esp  49.1 ×0.75 z -1.8 acierto  7.2% | n  272 real  20 esp  24.6 ×0.81 z -1.0 acierto  7.4% 
+  grande  n  126 real  12 esp  12.4 ×0.97 z -0.1 acierto  9.5% | n   79 real   7 esp   7.3 ×0.95 z -0.1 acierto  8.9% 
+  peso    n  195 real  13 esp  18.5 ×0.70 z -1.3 acierto  6.7% | n  106 real   7 esp   9.3 ×0.76 z -0.8 acierto  6.6% 
+  muchas  n  157 real  17 esp  19.5 ×0.87 z -0.6 acierto 10.8% | n   61 real   7 esp   7.2 ×0.98 z -0.1 acierto 11.5% 
+  testigos {'una menos': 'n 3579 real 306 esp 290.7 ×1.05 z +0.9 acierto  8.5%', 'dos menos': 'n 18373 real 1323 esp 1317.7 ×1.00 z +0.2 acierto  7.2%', 'una más': 'n   15 real   1 esp   1.8 ×0.55 z -0.7 acierto  6.7%'}
+  juntas n  784 real  57 esp  73.7 ×0.77 z -2.0 acierto  7.3% | casos por temporada {2012: 61, 2013: 78, 2014: 104, 2015: 110, 2016: 76, 2017: 83, 2018: 86, 2019: 73, 2020: 34, 2021: 79, 2022: 105, 2023: 88, 2024: 146, 2025: 113}
+
+## D2 70
+  todos   n  686 real  78 esp  77.5 ×1.01 z +0.1 acierto 11.4% | n  365 real  38 esp  40.5 ×0.94 z -0.4 acierto 10.4% 
+  grande  n  209 real  19 esp  24.1 ×0.79 z -1.1 acierto  9.1% | n   89 real   8 esp   9.0 ×0.88 z -0.4 acierto  9.0% 
+  peso    n  266 real  32 esp  30.3 ×1.06 z +0.3 acierto 12.0% | n  144 real  17 esp  15.2 ×1.12 z +0.5 acierto 11.8% 
+  muchas  n  189 real  18 esp  27.9 ×0.64 z -2.0 acierto  9.5% | n   93 real  14 esp  13.4 ×1.05 z +0.2 acierto 15.1% 
+  testigos {'una menos': 'n 4791 real 502 esp 476.4 ×1.05 z +1.2 acierto 10.5%', 'dos menos': 'n 13899 real 1250 esp 1224.0 ×1.02 z +0.8 acierto  9.0%', 'una más': 'n   26 real   7 esp   3.8 ×1.82 z +1.8 acierto 26.9%'}
+  juntas n 1051 real 116 esp 118.0 ×0.98 z -0.2 acierto 11.0% | casos por temporada {2012: 67, 2013: 88, 2014: 164, 2015: 128, 2016: 107, 2017: 132, 2018: 119, 2019: 87, 2020: 47, 2021: 112, 2022: 92, 2023: 138, 2024: 174, 2025: 158}
+
+## A1 80
+  todos   n  127 real  10 esp   5.9 ×1.69 z +1.7 acierto  7.9% | n   52 real   1 esp   2.5 ×0.41 z -1.0 acierto  1.9% 
+  grande  n   53 real   5 esp   2.2 ×2.24 z +1.9 acierto  9.4% | n   15 real   0 esp   0.6 ×0.00 z -0.8 acierto  0.0% 
+  peso    n   40 real   3 esp   1.9 ×1.58 z +0.8 acierto  7.5% | n   18 real   0 esp   0.9 ×0.00 z -1.0 acierto  0.0% 
+  muchas  n   34 real   5 esp   2.0 ×2.44 z +2.1 acierto 14.7% | n   23 real   0 esp   1.3 ×0.00 z -1.2 acierto  0.0% 
+  testigos {'una menos': 'n  810 real  32 esp  31.7 ×1.01 z +0.1 acierto  4.0%', 'dos menos': 'n 6107 real 200 esp 199.7 ×1.00 z +0.0 acierto  3.3%', 'una más': 'n    1 real   1 esp   0.0 ×21.57 z +4.5 acierto 100.0%'}
+  juntas n  179 real  11 esp   8.4 ×1.31 z +0.9 acierto  6.1% | casos por temporada {2012: 18, 2013: 21, 2014: 25, 2015: 27, 2016: 20, 2017: 16, 2018: 11, 2019: 12, 2020: 16, 2021: 13, 2022: 8, 2023: 22, 2024: 33, 2025: 56}
+
+## A2 80
+  todos   n  279 real  20 esp  16.7 ×1.19 z +0.8 acierto  7.2% | n  143 real   6 esp   9.1 ×0.66 z -1.1 acierto  4.2% 
+  grande  n  108 real   8 esp   6.2 ×1.28 z +0.7 acierto  7.4% | n   38 real   2 esp   2.4 ×0.85 z -0.2 acierto  5.3% 
+  peso    n  107 real   6 esp   6.8 ×0.88 z -0.3 acierto  5.6% | n   49 real   1 esp   3.1 ×0.32 z -1.2 acierto  2.0% 
+  muchas  n   87 real  11 esp   6.7 ×1.63 z +1.7 acierto 12.6% | n   51 real   1 esp   3.9 ×0.26 z -1.5 acierto  2.0% 
+  testigos {'una menos': 'n 1975 real  99 esp 103.3 ×0.96 z -0.4 acierto  5.0%', 'dos menos': 'n 12908 real 534 esp 556.9 ×0.96 z -1.0 acierto  4.1%', 'una más': 'n    4 real   1 esp   0.3 ×3.30 z +1.3 acierto 25.0%'}
+  juntas n  422 real  26 esp  25.9 ×1.00 z +0.0 acierto  6.2% | casos por temporada {2012: 39, 2013: 41, 2014: 57, 2015: 59, 2016: 43, 2017: 40, 2018: 33, 2019: 30, 2020: 30, 2021: 50, 2022: 37, 2023: 55, 2024: 97, 2025: 103}
+
+## B1 80
+  todos   n   59 real  13 esp   4.0 ×3.23 z +4.6 acierto 22.0% | n   32 real   7 esp   2.0 ×3.52 z +3.7 acierto 21.9% <<< PASA
+  grande  n   19 real   4 esp   1.2 ×3.45 z +2.7 acierto 21.1% | n    6 real   1 esp   0.3 ×3.08 z +1.2 acierto 16.7% <<< PASA
+  peso    n   18 real   7 esp   1.3 ×5.23 z +5.1 acierto 38.9% | n   14 real   4 esp   0.8 ×5.02 z +3.7 acierto 28.6% <<< PASA
+  muchas  n   30 real   7 esp   2.2 ×3.16 z +3.4 acierto 23.3% | n   10 real   2 esp   0.7 ×2.95 z +1.7 acierto 20.0% <<< PASA
+  testigos {'una menos': 'n  445 real  26 esp  24.0 ×1.09 z +0.4 acierto  5.8%', 'dos menos': 'n 1308 real  36 esp  54.7 ×0.66 z -2.6 acierto  2.8%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n   91 real  20 esp   6.0 ×3.32 z +5.9 acierto 22.0% | casos por temporada {2012: 11, 2013: 9, 2014: 11, 2015: 5, 2016: 13, 2017: 10, 2018: 14, 2019: 9, 2020: 6, 2021: 3, 2022: 10, 2023: 10, 2024: 38, 2025: 34}
+
+## B2 80
+  todos   n  107 real   7 esp   7.4 ×0.94 z -0.2 acierto  6.5% | n   99 real   3 esp   6.5 ×0.46 z -1.4 acierto  3.0% 
+  grande  n   17 real   1 esp   1.2 ×0.83 z -0.2 acierto  5.9% | n   20 real   1 esp   1.1 ×0.95 z -0.1 acierto  5.0% 
+  peso    n   35 real   3 esp   2.4 ×1.25 z +0.4 acierto  8.6% | n   30 real   0 esp   1.9 ×0.00 z -1.4 acierto  0.0% 
+  muchas  n   43 real   3 esp   3.4 ×0.87 z -0.2 acierto  7.0% | n   30 real   2 esp   2.3 ×0.87 z -0.2 acierto  6.7% 
+  testigos {'una menos': 'n  819 real  37 esp  46.5 ×0.80 z -1.4 acierto  4.5%', 'dos menos': 'n 2145 real  82 esp  94.4 ×0.87 z -1.3 acierto  3.8%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  206 real  10 esp  13.9 ×0.72 z -1.1 acierto  4.9% | casos por temporada {2012: 15, 2013: 17, 2014: 27, 2015: 19, 2016: 15, 2017: 14, 2018: 22, 2019: 32, 2020: 29, 2021: 16, 2022: 19, 2023: 35, 2024: 60, 2025: 83}
+
+## B3 80
+  todos   n  159 real  10 esp  10.5 ×0.96 z -0.1 acierto  6.3% | n  120 real  11 esp   7.9 ×1.40 z +1.2 acierto  9.2% 
+  grande  n    3 real   1 esp   0.2 ×4.95 z +1.8 acierto 33.3% | n    7 real   1 esp   0.5 ×2.02 z +0.7 acierto 14.3% 
+  peso    n   70 real   4 esp   4.6 ×0.88 z -0.3 acierto  5.7% | n   44 real   6 esp   2.9 ×2.07 z +1.9 acierto 13.6% 
+  muchas  n   54 real   3 esp   4.3 ×0.69 z -0.7 acierto  5.6% | n   33 real   3 esp   2.7 ×1.12 z +0.2 acierto  9.1% 
+  testigos {'una menos': 'n  910 real  50 esp  53.1 ×0.94 z -0.4 acierto  5.5%', 'dos menos': 'n 1852 real  77 esp  88.7 ×0.87 z -1.3 acierto  4.2%', 'una más': 'n    0 real   0 esp   0.0 ×nan z +0.0 acierto  0.0%'}
+  juntas n  279 real  21 esp  18.4 ×1.14 z +0.6 acierto  7.5% | casos por temporada {2012: 20, 2013: 25, 2014: 39, 2015: 29, 2016: 20, 2017: 26, 2018: 35, 2019: 27, 2020: 30, 2021: 28, 2022: 23, 2023: 46, 2024: 30, 2025: 14}
+
+## C1 80
+  todos   n  126 real   4 esp   5.0 ×0.80 z -0.5 acierto  3.2% | n   81 real   0 esp   2.9 ×0.00 z -1.7 acierto  0.0% 
+  grande  n   55 real   3 esp   2.3 ×1.33 z +0.5 acierto  5.5% | n   21 real   0 esp   0.8 ×0.00 z -0.9 acierto  0.0% 
+  peso    n   38 real   0 esp   1.4 ×0.00 z -1.2 acierto  0.0% | n   29 real   0 esp   1.1 ×0.00 z -1.1 acierto  0.0% 
+  muchas  n   46 real   1 esp   2.0 ×0.49 z -0.7 acierto  2.2% | n   21 real   0 esp   1.0 ×0.00 z -1.0 acierto  0.0% 
+  testigos {'una menos': 'n 1294 real  25 esp  38.5 ×0.65 z -2.2 acierto  1.9%', 'dos menos': 'n 6350 real 171 esp 157.1 ×1.09 z +1.1 acierto  2.7%', 'una más': 'n    4 real   0 esp   0.2 ×0.00 z -0.4 acierto  0.0%'}
+  juntas n  207 real   4 esp   7.9 ×0.51 z -1.4 acierto  1.9% | casos por temporada {2012: 21, 2013: 15, 2014: 29, 2015: 35, 2016: 15, 2017: 11, 2018: 29, 2019: 18, 2020: 11, 2021: 23, 2022: 8, 2023: 19, 2024: 37, 2025: 43}
+
+## C2 80
+  todos   n  239 real  16 esp  11.2 ×1.43 z +1.5 acierto  6.7% | n  162 real   6 esp   7.9 ×0.75 z -0.7 acierto  3.7% 
+  grande  n   27 real   0 esp   1.4 ×0.00 z -1.2 acierto  0.0% | n   21 real   0 esp   1.0 ×0.00 z -1.0 acierto  0.0% 
+  peso    n   74 real   5 esp   3.6 ×1.40 z +0.8 acierto  6.8% | n   50 real   2 esp   2.5 ×0.80 z -0.3 acierto  4.0% 
+  muchas  n   42 real   4 esp   2.8 ×1.43 z +0.7 acierto  9.5% | n   30 real   1 esp   1.9 ×0.53 z -0.7 acierto  3.3% 
+  testigos {'una menos': 'n 1633 real  73 esp  69.0 ×1.06 z +0.5 acierto  4.5%', 'dos menos': 'n 5091 real 177 esp 188.0 ×0.94 z -0.8 acierto  3.5%', 'una más': 'n   14 real   0 esp   0.7 ×0.00 z -0.9 acierto  0.0%'}
+  juntas n  401 real  22 esp  19.1 ×1.15 z +0.7 acierto  5.5% | casos por temporada {2012: 12, 2013: 39, 2014: 50, 2015: 67, 2016: 40, 2017: 31, 2018: 48, 2019: 40, 2020: 23, 2021: 51, 2022: 43, 2023: 42, 2024: 55, 2025: 46}
+
+## D1 80
+  todos   n  433 real  21 esp  29.9 ×0.70 z -1.7 acierto  4.8% | n  251 real  14 esp  16.9 ×0.83 z -0.7 acierto  5.6% 
+  grande  n  121 real   9 esp   8.6 ×1.05 z +0.2 acierto  7.4% | n   68 real   4 esp   4.7 ×0.86 z -0.3 acierto  5.9% 
+  peso    n  158 real   8 esp  11.0 ×0.73 z -0.9 acierto  5.1% | n  104 real   6 esp   6.9 ×0.87 z -0.4 acierto  5.8% 
+  muchas  n  125 real   9 esp  10.9 ×0.82 z -0.6 acierto  7.2% | n   56 real   5 esp   4.7 ×1.06 z +0.1 acierto  8.9% 
+  testigos {'una menos': 'n 3144 real 192 esp 184.0 ×1.04 z +0.6 acierto  6.1%', 'dos menos': 'n 16797 real 883 esp 859.1 ×1.03 z +0.8 acierto  5.3%', 'una más': 'n   15 real   1 esp   1.4 ×0.74 z -0.3 acierto  6.7%'}
+  juntas n  684 real  35 esp  46.8 ×0.75 z -1.8 acierto  5.1% | casos por temporada {2012: 42, 2013: 66, 2014: 105, 2015: 96, 2016: 58, 2017: 66, 2018: 80, 2019: 65, 2020: 33, 2021: 73, 2022: 81, 2023: 71, 2024: 137, 2025: 109}
+
+## D2 80
+  todos   n  634 real  53 esp  54.2 ×0.98 z -0.2 acierto  8.4% | n  321 real  28 esp  27.8 ×1.01 z +0.0 acierto  8.7% 
+  grande  n  200 real  16 esp  17.4 ×0.92 z -0.4 acierto  8.0% | n   78 real   7 esp   6.3 ×1.12 z +0.3 acierto  9.0% 
+  peso    n  243 real  20 esp  21.1 ×0.95 z -0.2 acierto  8.2% | n  130 real  13 esp  10.9 ×1.19 z +0.7 acierto 10.0% 
+  muchas  n  173 real  14 esp  19.0 ×0.74 z -1.2 acierto  8.1% | n   85 real   8 esp   9.0 ×0.89 z -0.4 acierto  9.4% 
+  testigos {'una menos': 'n 4321 real 350 esp 322.7 ×1.08 z +1.6 acierto  8.1%', 'dos menos': 'n 13269 real 912 esp 865.7 ×1.05 z +1.6 acierto  6.9%', 'una más': 'n   24 real   7 esp   2.6 ×2.64 z +2.8 acierto 29.2%'}
+  juntas n  955 real  81 esp  82.0 ×0.99 z -0.1 acierto  8.5% | casos por temporada {2012: 71, 2013: 79, 2014: 142, 2015: 124, 2016: 97, 2017: 121, 2018: 112, 2019: 75, 2020: 35, 2021: 99, 2022: 86, 2023: 134, 2024: 170, 2025: 147}
+
+celdas 84 pasan [('D0', 0, 'todos'), ('B1', 70, 'todos'), ('B1', 70, 'peso'), ('B1', 70, 'muchas'), ('B1', 80, 'todos'), ('B1', 80, 'grande'), ('B1', 80, 'peso'), ('B1', 80, 'muchas')]
