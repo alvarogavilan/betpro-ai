@@ -1,17 +1,18 @@
 # Solo descarga pública: sonda de fuentes de prensa, histórico de titulares y registro. scripts/comite/tarjeta_forzada/noticias/
 name: noticias-tarjetas
 on:
+  schedule: [{ cron: "23 7 * * *" }, { cron: "23 16 * * *" }]
   workflow_dispatch:
     inputs:
       guion: { type: choice, required: true, default: sonda, options: [sonda, mapas, historico, registro], description: Guion de descarga }
       parte: { type: string, required: false, default: "0", description: Parte o temporada }
 permissions: { contents: write }
-concurrency: { group: "noticias-tarjetas-${{ inputs.guion }}-${{ inputs.parte }}", cancel-in-progress: false }
+concurrency: { group: "noticias-tarjetas-${{ inputs.guion || 'registro' }}-${{ inputs.parte }}", cancel-in-progress: false }
 jobs:
   descarga:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env: { GH_TOKEN: "${{ github.token }}", GUION: "${{ inputs.guion }}", PARTE: "${{ inputs.parte }}" }
+    env: { GH_TOKEN: "${{ github.token }}", GUION: "${{ inputs.guion || 'registro' }}", PARTE: "${{ inputs.parte || '0' }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/comite/tarjeta_forzada/noticias }
@@ -19,6 +20,7 @@ jobs:
         with: { node-version: 22 }
       - run: |
           case "$PARTE" in *[!a-zA-Z0-9-]*) exit 1;; esac
+          if [ "$GUION" = registro ]; then PARTE="$(date -u +%Y-%m-%d-%H)"; fi
           F="noticiastarj__${GUION}_${PARTE}.json"
           timeout 40m node "scripts/comite/tarjeta_forzada/noticias/$GUION.mjs" "$F" "$PARTE" || echo "cortado"
           gzip -f "$F" && gh release upload biblioteca-datos "$F.gz" -R "${{ github.repository }}" --clobber
