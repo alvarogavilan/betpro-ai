@@ -4791,9 +4791,9 @@
 "neutral":true,
 "ciudad":"El Paso",
 "estado":"TX",
-"hs":0.0,
+"hs":30.0,
 "as_":0.0,
-"fin":false,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
