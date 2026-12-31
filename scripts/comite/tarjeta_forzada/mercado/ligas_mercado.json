@@ -1,0 +1,454 @@
+{
+ "fecha": "2026-12-31",
+ "aviso": "«sí» solo con fuente; «no se sabe» si no hay. Nunca se ha entrado en la web de las casas: hay que confirmarlo mirando un partido. draftkings_* y smarkets_* son otras casas y solo sirven de indicio.",
+ "ligas": {
+  "Premier League": {
+   "bet365_pre": "sí",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "capturas del usuario de bet365.es, Aston Villa-Leeds, 25/12/2026: tarjetas con icono Sustituto+",
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)",
+    "https://support.betfair.com/app/answers/detail/safe-sub/ (Betfair Reino Unido: vale antes y EN DIRECTO; Premier). En España no comprobado"
+   ],
+   "probable_sin_confirmar": "bet365_vivo y betfair_vivo probables",
+   "draftkings_pre_ago_dic_2026": "160/160",
+   "smarkets_pre_dic_2026": "sí"
+  },
+  "LaLiga": {
+   "bet365_pre": "sí",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://www.cope.es/programas/tiempo-de-juego/noticias/desvelados-whatsapp-apuestas-kike-salas-tarjetas-amarillas-deja-150-euros-20250522_3155301.html (2023-24: «¿Solo deja 150 en Bet?»); indirecta",
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": "directo probable en las dos",
+   "draftkings_pre_ago_dic_2026": "159/172",
+   "smarkets_pre_dic_2026": null
+  },
+  "Segunda División (España)": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": "bet365_pre probable solo en partidos señalados",
+   "draftkings_pre_ago_dic_2026": "0/190",
+   "smarkets_pre_dic_2026": null
+  },
+  "Champions League": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": "bet365 pre y directo probables",
+   "draftkings_pre_ago_dic_2026": "108/108",
+   "smarkets_pre_dic_2026": null
+  },
+  "Europa League": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": "bet365 pre probable",
+   "draftkings_pre_ago_dic_2026": "108/108",
+   "smarkets_pre_dic_2026": null
+  },
+  "Conference League": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings la ofrece a veces"
+   ],
+   "probable_sin_confirmar": "bet365_pre probable",
+   "draftkings_pre_ago_dic_2026": "36/102",
+   "smarkets_pre_dic_2026": null
+  },
+  "Serie A (Italia)": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings la ofrece siempre"
+   ],
+   "probable_sin_confirmar": "pre probable en las dos",
+   "draftkings_pre_ago_dic_2026": "160/160",
+   "smarkets_pre_dic_2026": null
+  },
+  "Bundesliga": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings la ofrece siempre. Alemania prohíbe el mercado a SUS casas, no a las españolas (ESPN, 2026)"
+   ],
+   "probable_sin_confirmar": "pre probable en las dos",
+   "draftkings_pre_ago_dic_2026": "116/116",
+   "smarkets_pre_dic_2026": null
+  },
+  "Ligue 1": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings la ofrece siempre"
+   ],
+   "probable_sin_confirmar": "pre probable en las dos",
+   "draftkings_pre_ago_dic_2026": "126/126",
+   "smarkets_pre_dic_2026": null
+  },
+  "Championship (Inglaterra 2.ª)": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings y Smarkets"
+   ],
+   "probable_sin_confirmar": "bet365_pre probable",
+   "draftkings_pre_ago_dic_2026": "264/264",
+   "smarkets_pre_dic_2026": "sí"
+  },
+  "Escocia Premiership": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio: DraftKings y Smarkets"
+   ],
+   "probable_sin_confirmar": "bet365_pre probable",
+   "draftkings_pre_ago_dic_2026": "51/110",
+   "smarkets_pre_dic_2026": "sí"
+  },
+  "Brasileirão": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "sí",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://www.reclameaqui.com.br/bet365/bet365-anula-indevidamente-aposta-em-mercado-jogador-para-receber-cartao-prejudicando-o-consumidor_9SJamu99-2G0EjBI/ (bet365 Brasil, Corinthians-Vasco, abr. 2026: apuesta aceptada en juego y luego anulada por tardía)",
+    "bet365 de Brasil, no de España; Betfair lo tuvo en su lista de 2025 de Sustituto+ (apuestas.betfair.es, 18/09/2025) y ya no sale en la de ayuda"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "148/168",
+   "smarkets_pre_dic_2026": null
+  },
+  "Portugal Primeira": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "Portugal prohíbe el mercado a SUS casas (ESPN, 2026); en España no se sabe"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "4/131",
+   "smarkets_pre_dic_2026": "1 partido"
+  },
+  "Copa del Rey": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "0/75",
+   "smarkets_pre_dic_2026": null
+  },
+  "FA Cup": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "Betfair la citaba en 2025 (apuestas.betfair.es, 18/09/2025); no sale en la lista de ayuda actual"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "3/59",
+   "smarkets_pre_dic_2026": null
+  },
+  "Copa de la Liga inglesa": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "24/88",
+   "smarkets_pre_dic_2026": null
+  },
+  "DFB Pokal": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "10/51",
+   "smarkets_pre_dic_2026": null
+  },
+  "Coppa Italia": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "solo indicio"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "5/33",
+   "smarkets_pre_dic_2026": null
+  },
+  "Mundial": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "sí",
+   "smarkets_pre_dic_2026": null
+  },
+  "Nations League": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "148/150",
+   "smarkets_pre_dic_2026": null
+  },
+  "Supercopa de España": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "sí",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "https://support.betfair.es/app/answers/detail/10707-sustituto/ (Betfair España: «Recibe tarjeta» con Sustituto+ en LaLiga, Segunda, Supercopa de España, Premier, Champions, Europa League, Mundial, Nations League A y Mundial de Clubes)"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": null,
+   "smarkets_pre_dic_2026": null
+  },
+  "MLS": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "La MLS pidió a las casas que lo quiten (mar. 2026, igamingbrazil.com); en España no se sabe"
+   ],
+   "probable_sin_confirmar": null,
+   "draftkings_pre_ago_dic_2026": "0/284",
+   "smarkets_pre_dic_2026": null
+  },
+  "Eredivisie": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/151",
+   "smarkets_pre_dic_2026": null
+  },
+  "Süper Lig (Turquía)": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/114",
+   "smarkets_pre_dic_2026": null
+  },
+  "Bélgica Pro League": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/135",
+   "smarkets_pre_dic_2026": null
+  },
+  "Grecia": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/104",
+   "smarkets_pre_dic_2026": null
+  },
+  "Serie B (Italia)": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/180",
+   "smarkets_pre_dic_2026": null
+  },
+  "2. Bundesliga": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/143",
+   "smarkets_pre_dic_2026": null
+  },
+  "Ligue 2": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/122",
+   "smarkets_pre_dic_2026": null
+  },
+  "Liga MX": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/146",
+   "smarkets_pre_dic_2026": null
+  },
+  "Argentina Primera": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/227",
+   "smarkets_pre_dic_2026": null
+  },
+  "Colombia Primera A": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/204",
+   "smarkets_pre_dic_2026": null
+  },
+  "Arabia Saudí": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/144",
+   "smarkets_pre_dic_2026": null
+  },
+  "Dinamarca": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/85",
+   "smarkets_pre_dic_2026": null
+  },
+  "League One / League Two": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "0/467",
+   "smarkets_pre_dic_2026": null
+  },
+  "Libertadores / Sudamericana": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; DraftKings no la ofrece"
+   ],
+   "probable_sin_confirmar": "probablemente no",
+   "draftkings_pre_ago_dic_2026": "2/56",
+   "smarkets_pre_dic_2026": null
+  },
+  "Perú Segunda y otras ligas menores": {
+   "bet365_pre": "no se sabe",
+   "bet365_vivo": "no se sabe",
+   "betfair_pre": "no se sabe",
+   "betfair_vivo": "no se sabe",
+   "fuente": [
+    "sin dato; ninguna casa pública consultada la ofrece"
+   ],
+   "probable_sin_confirmar": "no",
+   "draftkings_pre_ago_dic_2026": null,
+   "smarkets_pre_dic_2026": null
+  }
+ }
+}
