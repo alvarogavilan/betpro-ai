@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T18:23:05Z",
+ "t": "2026-12-31T19:23:12Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -91,18 +91,18 @@
    "football_match": 22,
    "ice_hockey_match": 28,
    "basketball_match": 130,
-   "horse_racing_race": 199,
+   "horse_racing_race": 200,
    "greyhound_racing_race": 270,
-   "tennis_match": 28
+   "tennis_match": 31
   },
   "2027-01-01": {
    "american_football_match": 4,
    "tennis_match": 22,
    "football_match": 44,
-   "ice_hockey_match": 25,
+   "ice_hockey_match": 26,
    "rugby_union_match": 1,
-   "basketball_match": 35,
-   "horse_racing_race": 113,
+   "basketball_match": 42,
+   "horse_racing_race": 120,
    "greyhound_racing_race": 4
   },
   "2027-01-02": {
@@ -111,7 +111,7 @@
    "football_match": 114,
    "ice_hockey_match": 45,
    "rugby_union_match": 17,
-   "basketball_match": 14
+   "basketball_match": 22
   },
   "2027-01-03": {
    "american_football_match": 13,
@@ -134,7 +134,7 @@
   "2026-12-28": 389,
   "2026-12-29": 398,
   "2026-12-30": 448,
-  "2026-12-31": 366,
+  "2026-12-31": 374,
   "2027-01-01": 132,
   "2027-01-02": 132,
   "2027-01-03": 43
@@ -149,13 +149,13 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 596,
-  "2027-01-01": 225,
-  "2027-01-02": 193,
+  "2026-12-31": 601,
+  "2027-01-01": 240,
+  "2027-01-02": 201,
   "2027-01-03": 76,
   "2027-01-04": 1
  },
- "eventos_con_resultado": 5049,
+ "eventos_con_resultado": 5075,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5601,11 +5601,11 @@
     "n_clv": 117
    },
    "cierre": {
-    "n": 190,
-    "roi": -1.0,
-    "z": -0.1,
-    "acierto": 38.9,
-    "ganancia_u": -1.92
+    "n": 191,
+    "roi": -1.5,
+    "z": -0.16,
+    "acierto": 38.7,
+    "ganancia_u": -2.92
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5967,11 +5967,11 @@
     "n_clv": 118
    },
    "cierre": {
-    "n": 190,
-    "roi": -20.7,
-    "z": -1.63,
-    "acierto": 18.4,
-    "ganancia_u": -39.27
+    "n": 191,
+    "roi": -17.7,
+    "z": -1.37,
+    "acierto": 18.8,
+    "ganancia_u": -33.78
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7063,8 +7063,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 355,
-   "pendientes": 7,
+   "senales": 356,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 82,
@@ -7431,51 +7431,29 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 153,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 111
    },
    "anticipada": {
-    "n": 40,
-    "roi": -27.3,
-    "z": -1.78,
-    "acierto": 32.5,
-    "ganancia_u": -10.94,
-    "clv": -4.75,
-    "n_clv": 33
+    "n": 41,
+    "roi": -29.1,
+    "z": -1.93,
+    "acierto": 31.7,
+    "ganancia_u": -11.94,
+    "clv": -4.68,
+    "n_clv": 34
    },
    "cierre": {
-    "n": 110,
-    "roi": -15.8,
-    "z": -1.47,
-    "acierto": 36.4,
-    "ganancia_u": -17.33
+    "n": 114,
+    "roi": -18.7,
+    "z": -1.8,
+    "acierto": 35.1,
+    "ganancia_u": -21.33
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45517590",
-     "nombre": "16:16",
-     "inicio": "2026-12-26T16:16:00Z",
-     "sel": "Savana Perama",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 19.7,
-      "viento_mph": 12.2,
-      "racha_kmh": 43.6,
-      "lluvia_mm": 1.2,
-      "nieve_cm": 0.0,
-      "temp_c": 6.5,
-      "humedad": 86,
-      "lluvia_previa_24h": 2.1,
-      "lluvia_previa_72h": 2.1,
-      "lluvia_pendiente_mm": 2.1
-     }
-    },
     {
      "ev": "45518580",
      "nombre": "16:41",
@@ -7782,6 +7760,28 @@
       "lluvia_previa_24h": 0.6,
       "lluvia_previa_72h": 3.3,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528565",
+     "nombre": "16:03",
+     "inicio": "2026-12-31T16:03:00Z",
+     "sel": "Headford Babs",
+     "mercado": "win None",
+     "cuota": 2.72,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 19.3,
+      "viento_mph": 12.0,
+      "racha_kmh": 45.4,
+      "lluvia_mm": 1.2,
+      "nieve_cm": 0.0,
+      "temp_c": 4.2,
+      "humedad": 85,
+      "lluvia_previa_24h": 5.6,
+      "lluvia_previa_72h": 8.2,
+      "lluvia_pendiente_mm": 2.0
      }
     }
    ]
