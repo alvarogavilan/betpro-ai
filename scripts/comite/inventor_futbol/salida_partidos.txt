@@ -1,0 +1,32 @@
+idea variante  | paso 1: n, efecto (goles o margen en la dirección anunciada), z | paso 2 por fase: n ROI z (% con cuota real)
+P01  empate +0 |     25 +0.053 z +0.56 | ENTRENO    12  +22.0% z +0.41 (100%) ELEGIR     8  +40.0% z +0.58 (100%) CIEGO n 5 (tapado) · E+G z +0.70
+P01  menos  +0 |     25 -0.610 z -1.58 | ENTRENO    12  -22.8% z -0.81 (0%) ELEGIR     8  -32.5% z -0.97 (88%) CIEGO n 5 (tapado) · E+G z -1.27
+P01b empate +0 |     85 +0.012 z +0.25 | ENTRENO    40   -9.9% z -0.38 (100%) ELEGIR    26  +12.7% z +0.40 (100%) CIEGO n 16 (tapado) · E+G z -0.05
+P01b menos  +0 |     85 -0.192 z -1.01 | ENTRENO    43   -3.1% z -0.22 (0%) ELEGIR    26  -16.3% z -0.89 (73%) CIEGO n 16 (tapado) · E+G z -0.72
+P03  mas    +0 |   9130 +0.095 z +5.49 | ENTRENO  2894   -5.0% z -2.86 (0%) ELEGIR  2579   -3.9% z -2.13 (76%) CIEGO n 2477 (tapado) · E+G z -3.55
+P03  ah     -1 |   9872 +0.048 z +2.92 | ENTRENO  3106   -4.0% z -2.56 (0%) ELEGIR  2812   -1.8% z -1.11 (76%) CIEGO n 2689 (tapado) · E+G z -2.62
+P04  mas    +0 |   1547 +0.162 z +3.85 | ENTRENO   459   -3.3% z -0.76 (0%) ELEGIR   457   -1.6% z -0.37 (79%) CIEGO n 426 (tapado) · E+G z -0.80
+P04  ah     -1 |   1601 +0.063 z +1.50 | ENTRENO   469   -8.5% z -2.09 (0%) ELEGIR   470   -8.1% z -1.97 (79%) CIEGO n 448 (tapado) · E+G z -2.87
+P05  ah     -1 |    136 +0.055 z +0.42 | ENTRENO    56  +10.0% z +0.85 (0%) ELEGIR    28  -15.1% z -0.88 (75%) CIEGO n 28 (tapado) · E+G z +0.17
+P06  ah     -1 |    115 -0.162 z -1.16 | ENTRENO    34   +1.0% z +0.07 (0%) ELEGIR    35  -19.0% z -1.40 (86%) CIEGO n 33 (tapado) · E+G z -0.90
+P07  ah     -1 |    829 +0.119 z +2.14 | ENTRENO   166   -2.0% z -0.29 (0%) ELEGIR   202   -1.7% z -0.28 (81%) CIEGO n 245 (tapado) · E+G z -0.40
+P07  mas    +0 |    785 +0.054 z +0.92 | ENTRENO   159   -6.2% z -0.87 (0%) ELEGIR   193   +1.1% z +0.16 (80%) CIEGO n 232 (tapado) · E+G z -0.44
+P08  ah     -1 |    306 +0.094 z +1.06 | ENTRENO   111   +2.4% z +0.29 (0%) ELEGIR    58  -23.2% z -1.97 (97%) CIEGO n 141 (tapado) · E+G z -0.93
+P09  ah     -1 |    453 -0.089 z -1.25 | ENTRENO    83   +6.6% z +0.67 (0%) ELEGIR   187   +0.5% z +0.08 (79%) CIEGO n 192 (tapado) · E+G z +0.45
+P10  menos  +0 |    314 -0.067 z -0.76 | ENTRENO   120   -7.5% z -0.83 (0%) ELEGIR    70  -14.9% z -1.24 (83%) CIEGO n 47 (tapado) · E+G z -1.42
+P10  empate +0 |    314 -0.005 z -0.22 | ENTRENO   132   -8.6% z -0.57 (100%) ELEGIR    73  +14.9% z +0.68 (100%) CIEGO n 115 (tapado) · E+G z -0.02
+P11  ah     -1 |   1553 +0.134 z +3.24 | ENTRENO   612   +0.1% z +0.03 (0%) ELEGIR   489   -0.9% z -0.22 (79%) CIEGO n 440 (tapado) · E+G z -0.13
+P12  ah     -1 |    941 +0.129 z +2.43 | ENTRENO   164   -0.1% z -0.01 (0%) ELEGIR   219   +2.2% z +0.37 (84%) CIEGO n 395 (tapado) · E+G z +0.27
+P12  menos  +0 |    927 +0.004 z +0.08 | ENTRENO   163  -15.6% z -2.05 (0%) ELEGIR   215  -12.9% z -1.95 (84%) CIEGO n 387 (tapado) · E+G z -2.82
+P13  ah     -1 |    176 +0.516 z +4.16 | ENTRENO    79   +7.4% z +0.78 (0%) ELEGIR    46  +45.2% z +4.20 (78%) CIEGO n 49 (tapado) · E+G z +2.89  <<< PASA
+P13  mas    +0 |    176 +0.407 z +3.08 | ENTRENO    79  -12.3% z -1.32 (0%) ELEGIR    46   +0.6% z +0.05 (78%) CIEGO n 49 (tapado) · E+G z -1.04
+P14  menos  +0 |    534 +0.129 z +1.80 | ENTRENO   134  +18.5% z +2.00 (0%) ELEGIR   184   -1.0% z -0.13 (90%) CIEGO n 145 (tapado) · E+G z +1.26
+P15  ah     +1 |   1422 +0.075 z +1.73 | ENTRENO   427   -3.5% z -0.83 (0%) ELEGIR   423   +1.4% z +0.34 (74%) CIEGO n 416 (tapado) · E+G z -0.35
+P16  mas    +0 |    502 +0.052 z +0.66 | ENTRENO   372   -4.8% z -0.95 (0%) ELEGIR    42   -6.9% z -0.43 (100%) CIEGO n 145 (tapado) · E+G z -1.04
+P16  ah     -1 |    253 +0.029 z +0.32 | ENTRENO   187   +6.1% z +0.96 (0%) ELEGIR    21  -15.2% z -0.77 (100%) CIEGO n 72 (tapado) · E+G z +0.66
+P17  menos  +0 |   1166 +0.037 z +0.81 | ENTRENO   395   -6.8% z -1.47 (0%) ELEGIR   349   -0.7% z -0.14 (77%) CIEGO n 439 (tapado) · E+G z -1.16
+P17  ah     +1 |   1166 -0.049 z -1.05 | ENTRENO   387   -5.4% z -1.23 (0%) ELEGIR   348   -4.6% z -0.99 (77%) CIEGO n 439 (tapado) · E+G z -1.58
+P18  ah     -1 |    390 +0.008 z +0.10 | ENTRENO    82   +0.4% z +0.04 (0%) ELEGIR   118   +0.3% z +0.04 (83%) CIEGO n 158 (tapado) · E+G z +0.06
+P19  ah     -1 |    163 -0.242 z -1.92 | ENTRENO    13   +9.1% z +0.35 (0%) ELEGIR    60  -21.4% z -1.98 (72%) CIEGO n 88 (tapado) · E+G z -1.59
+P20  ah     -1 |   3995 +0.057 z +2.27 | ENTRENO  1265   -1.7% z -0.69 (0%) ELEGIR  1188   -2.7% z -1.06 (82%) CIEGO n 1012 (tapado) · E+G z -1.24
+P21 goles 1.ª parte tras parón: n 7802 diferencia +0.014 z +1.11; total partido rG +0.074 z +3.88

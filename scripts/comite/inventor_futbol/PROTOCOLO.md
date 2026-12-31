@@ -18,3 +18,14 @@ Aprueba: ciego con ROI > 0 y z ≥ 2 (n ≥ 100), o, si es rara, toda la familia
 DraftKings (5 meses): una sola fase; nada aprueba con 5 meses, como mucho «papel».
 Último año: del 1/1/2026 al 31/12/2026 con 50 € por apuesta (TM llega a may-2026; se dice).
 Se cuentan todas las filas y cuántas saldrían por azar.
+
+## Resultado de ENTRENO + ELEGIR de las ideas de partido (31/12/2026) y examen ciego del campeón (escrito antes de abrirlo)
+Pasa 1 de 30 filas: **P13, en contra del campeón en su primer partido tras ser campeón matemático** (paso 1: margen −0,52 goles, z 4,2). Lo esperable por azar con z > 1 dos veces es ~0,5. El resto se cierra.
+Antes de abrir el ciego fijo las comprobaciones (`campeon.py`), todas «en contra al hándicap asiático, primer partido»:
+- C1 ciego jul-2022 a dic-2026, 19 divisiones, cierre de Bet365. Es el examen.
+- C2 confirmación nunca mirada: temporadas 2005-06 a 2011-12 (cuota media del mercado: estimada).
+- C3 confirmación nunca mirada: ligas extra de todos contra todos (Brasil, China, Irlanda, Japón desde 2017, Noruega, Suecia, Rusia), solo 1X2: apostar a «empate o gana el rival» repartiendo entre las dos cuotas de cierre (Bet365; si falta, Pinnacle).
+- Dosis: todos los partidos que le quedan al campeón; en 1.ª división y en inferiores; campeón favorito por ≥ 1 gol; en casa y fuera.
+- Controles que deberían salir a cero: el líder con el título a tiro (≤ 3 jornadas) que aún NO lo tiene.
+- Vecinas descriptivas: ascenso asegurado el partido anterior (sin ser campeón); descenso confirmado el partido anterior.
+- Precio 3 % peor y sin los 3 mejores. Cuota temprana de Bet365 (viernes) además del cierre.
