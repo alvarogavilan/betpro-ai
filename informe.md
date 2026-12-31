@@ -1,6 +1,6 @@
 # Laboratorio en papel hacia delante
 
-Actualizado: 2026-12-31T07:27:11Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
+Actualizado: 2026-12-31T07:40:06Z · Solo papel: no avisa ni apuesta. Precio real de Smarkets (mejor back) con su comisión del 2 %.
 Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo). Cada hipótesis se evalúa solo con partidos posteriores a su registro. «Anticipada» = la foto de la columna «foto» (T24/T6: 3-30 h antes; T72: 60-84 h; T48: 40-56 h; temprana: la primera de la carrera; directo: la primera foto en juego en que se cumple la regla), con el precio y la previsión de esa misma foto; «cierre» = última foto (≤ 2,5 h). CLV = cuota anticipada / cuota de cierre − 1.
 
 **Ninguna hipótesis pasa todavía la regla de paso a dinero.**
@@ -38,7 +38,7 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | BE-FRIO | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | HO-AIRE-LIBRE | T24/T6 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | ANT72-RU-LLUVIA-VIENTO | T72 |  | 3 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 3 | en curso |
-| ANT48-RU-LLUVIA-VIENTO | T48 |  | 8 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 8 | en curso |
+| ANT48-RU-LLUVIA-VIENTO | T48 |  | 9 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 9 | en curso |
 | ANT72-FU-VIENTO-LLUVIA-U25 | T72 |  | 27 | 18 | 27.8 % | -37.9 % | -1.9 | -11.6 % | 22 | +4.3 % | 9 |  | en curso |
 | ANT48-FU-VIENTO-LLUVIA-U25 | T48 |  | 38 | 27 | 40.7 % | -20.0 % | -1.0 | -9.8 % | 22 | +4.3 % | 8 | sin mercado 3 | en curso |
 | ANT72-NFL-VIENTO12 | T72 |  | 2 | 2 | 100.0 % | +82.3 % | — | +8.2 % | 2 | +95.1 % | 0 |  | en curso |
@@ -46,7 +46,7 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | ANT72-NCAAF-VIENTO12 | T72 |  | 4 | 2 | 50.0 % | -7.4 % | -0.1 | +16.5 % | 2 | -6.9 % | 2 |  | en curso |
 | ANT48-TE-VIENTO | T48 |  | 3 | 0 | — | — | — | — | 0 | — | 0 | sin mercado 3 | en curso |
 | ANT72-BE-CALOR | T72 |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
-| ANT72-FU-CONTROL-CALMA | T72 | sí | 49 | 22 | 63.6 % | +17.7 % | +0.9 | -10.3 % | 117 | -5.6 % | 22 | sin mercado 5 | control |
+| ANT72-FU-CONTROL-CALMA | T72 | sí | 51 | 22 | 63.6 % | +17.7 % | +0.9 | -10.3 % | 117 | -5.6 % | 24 | sin mercado 5 | control |
 | DIR-FU-VIENTO-ARRECIA | directo |  | 4 | 3 | 0.0 % | -100.0 % | — | — | 0 | — | 0 | sin precio 1 | en curso |
 | DIR-FU-LLUVIA-EMPIEZA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
 | DIR-FU-AMAINA | directo |  | 0 | 0 | — | — | — | — | 0 | — | 0 |  | en curso |
@@ -79,12 +79,12 @@ Regla de paso a dinero: n ≥ 60, ROI > 0 % y z > 1.65 (CLV positivo como apoyo)
 | 2026-12-28 | 580 | 518 | 389 | greyhound_racing_race 274, horse_racing_race 140, football 54, ice_hockey 46, basketball 31, tennis 31, american_football 3, rugby_union 1 |
 | 2026-12-29 | 661 | 619 | 398 | greyhound_racing_race 255, horse_racing_race 179, football 76, basketball 68, ice_hockey 42, tennis 38, american_football 3 |
 | 2026-12-30 | 784 | 710 | 448 | greyhound_racing_race 326, horse_racing_race 165, basketball 134, ice_hockey 62, football 59, tennis 35, american_football 3 |
-| 2026-12-31 | 419 | 360 | 228 | horse_racing_race 147, greyhound_racing_race 126, basketball 90, ice_hockey 28, football 19, tennis 5, american_football 4 |
-| 2027-01-01 | 96 | 86 | 51 | football 39, ice_hockey 20, basketball 20, tennis 8, american_football 4, horse_racing_race 4, rugby_union 1 |
+| 2026-12-31 | 425 | 361 | 233 | horse_racing_race 148, greyhound_racing_race 131, basketball 90, ice_hockey 28, football 19, tennis 5, american_football 4 |
+| 2027-01-01 | 98 | 87 | 53 | football 40, ice_hockey 20, basketball 20, tennis 8, horse_racing_race 5, american_football 4, rugby_union 1 |
 | 2027-01-02 | 177 | 175 | 128 | football 103, ice_hockey 42, rugby_union 16, tennis 10, american_football 5, basketball 1 |
-| 2027-01-03 | 24 | 24 | 17 | football 13, ice_hockey 5, american_football 2, tennis 2, rugby_union 2 |
+| 2027-01-03 | 26 | 26 | 19 | football 15, ice_hockey 5, american_football 2, tennis 2, rugby_union 2 |
 
-Eventos con resultado liquidado: 4744.
+Eventos con resultado liquidado: 4749.
 
 ## Reglas registradas
 
