@@ -52,3 +52,11 @@ Pasan las tres variantes de V3 «puntos → Menos» (2 en el 1.er cuarto: +15,9/
 **Regla única que se examina a ciegas (R1):** jugador con ≥24 min de media que llega a 2 faltas en el 1.er cuarto, 3 en la 1.ª parte o 4 antes de acabar el 3.º; la PRIMERA vez que ocurra en el partido; línea de puntos de Kalshi más cercana a 50 % (entre 25 y 75 %, horquilla ≤ 8 ¢) → comprar Menos («No») con la vela de +90 s.
 Las tres variantes sueltas se enseñan también, pero decide R1. Aprueba con ROI > 0 y z ≥ 2 agrupado por partido y n ≥ 100. Robustez fijada ahora: compra a +180 s y a +300 s; cuota 3 % peor; jugadores ≥28 min; sin los 3 mejores días; tramos de precio; por mes.
 Se abren a la vez V1 y V2 con la definición de la enmienda 1.
+
+## Revisión independiente (31/12/2026): R1 QUEDA ANULADA, no aprueba
+Las velas de Kalshi guardadas son de 5 minutos (`ts` siempre múltiplo de 300). La cotización «vigente a +90 s» era la de la última vela cerrada, y en el 74 % de los casos esa vela cerró ANTES de la falta: se compraba a un precio que ya no existía.
+Con la primera vela cerrada DESPUÉS de la falta (Menos, misma línea, con comisión):
+- ≥ 1 s después (mediana 157 s): +5,1 % (n 599, z 1,37); fase ciega +2,6 % (n 257, z 0,44).
+- ≥ 90 s después (mediana 237 s): +0,8 % (n 599, z 0,22); fase ciega −0,1 %.
+- Por retraso: 1-60 s +21,2 % (n 97, z 2,28) · 61-120 s +6,7 % · 121-200 s +4,5 % · 201-300 s −3,0 %. Corte mirado después y con 97 casos: solo dice que, si hay algo, dura menos de un minuto.
+El efecto deportivo (−10/−14/−29 % de puntos restantes) se mantiene; el mercado lo corrige en 1-3 minutos. Las cifras en euros de R1 en `salida_euros.txt` no valen. V1 y V2 usan las mismas velas y tampoco pasaron.
