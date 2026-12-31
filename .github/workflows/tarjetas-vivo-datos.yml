@@ -1,0 +1,26 @@
+name: Tarjetas de jugador en directo — ¿hay precio? (solo datos)
+# scripts/comite/tarjeta_forzada/mercado/vivo.py: API públicas de ESPN, Smarkets, Kalshi y Polymarket. Sube a la release biblioteca-datos. Sin avisos.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { description: 'minutos de escucha (≤ 42)', default: '40' }
+  push:
+    branches: [agente-tarj-mercado]
+    paths: ['scripts/comite/tarjeta_forzada/mercado/vivo.py', '.github/workflows/tarjetas-vivo-datos.yml']
+permissions:
+  contents: write
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 48
+    env: { PYTHONUNBUFFERED: '1', MINUTOS: "${{ inputs.minutos || '40' }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/tarjeta_forzada/mercado }
+      - name: Escuchar
+        run: python3 scripts/comite/tarjeta_forzada/mercado/vivo.py d "$MINUTOS" | tee d.txt
+      - name: Subir a la release
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for f in d/*.gz; do gh release upload biblioteca-datos "$f" -R ${{ github.repository }} --clobber || true; done
