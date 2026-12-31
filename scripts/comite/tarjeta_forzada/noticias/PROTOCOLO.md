@@ -9,3 +9,10 @@
 **Fases.** ENTRENO hasta 2022-23, ELEGIR 2023-24 y 2024-25, CIEGO 2025-26. No hay nada que ajustar: son 3 grupos × 2 resultados = 6 pruebas principales (más el reparto por calendario, descriptivo).
 **Dice que SÍ añaden** si N1 o N3 tiene n ≥ 100, cociente ≥ 1,15 veces el de «sin noticia» con z ≥ 2,4 (seis pruebas) y va en la misma dirección en las tres fases. Si n < 100: no se puede medir, y se deja el registro automático.
 **Fugas.** Los titulares de resumen («X ve la quinta y se pierde…») salen el mismo día o después: por eso la víspera. Un titular sobre la sanción YA cumplida del ciclo anterior entraría por error: se revisan a mano 60 titulares de N1 al azar, sin mirar si hubo tarjeta, y se dice cuántos hablan de verdad del riesgo.
+
+## Añadido antes de abrir resultados (31/12/2026)
+Revisión a ciegas de 60 titulares de N1: solo 30 hablan de verdad del riesgo de sanción; el resto son sanciones ya cumplidas, multas u homónimos. Correcciones, sin haber mirado ninguna tarjeta:
+- Se quita Sports Mole: su fecha de modificación se retrasa años (un titular de 2022 aparece en 2025). Las fuentes con número de noticia creciente (FútbolFantasy, Comuniate) se fechan con la menor fecha de las noticias posteriores.
+- «Desapercibido» no cuenta como «apercibido».
+- Se añade **N4 = N1 y además palabra de riesgo** (apercibido, en riesgo, alerta amarilla, al límite, diffidato, pendurado, cumplir ciclo…). Total: 4 grupos × 2 resultados = 8 pruebas; umbral z ≥ 2,5.
+- Italia no llega a 300 titulares por temporada: fuera de la prueba principal; se enseña aparte (exploratorio) con las temporadas de más de 250.

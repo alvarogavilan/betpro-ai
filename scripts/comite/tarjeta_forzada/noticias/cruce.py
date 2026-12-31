@@ -12,10 +12,14 @@ def fecha(r):
         if m: return '-'.join(m.group(k) for k in o),1
     return (r.mapa,1) if r.mapa else (str(r['mod'])[:10],0)
 F[['f','propia']]=F.apply(lambda r:pd.Series(fecha(r)),axis=1); F['f']=pd.to_datetime(F.f,errors='coerce'); F=F[F.f.notna()]
-F['liga']=F.fuente.map(LIGA)
+e=F[F.propia==0].copy(); 
+z=F[(F.propia==1)&(F.fuente=='estadiodeportivo')]; ret=(pd.to_datetime(z['mod'].str[:10],errors='coerce')-z.f).dt.days; print('Estadio Deportivo, retraso de la modificación en días (mediana, p90, >3 días):',ret.median(),ret.quantile(.9),round((ret>3).mean(),3))
+for q in('futbolfantasy','comuniate'):
+    k=F.fuente==q; x=F[k].assign(id=F[k].url.str.extract(r'noticias/(\d+)')[0].astype(float)).sort_values('id'); mm=x.f[::-1].cummin()[::-1]; print(q,'corregidas',round((mm!=x.f).mean(),3),'| de más de 3 días',round(((x.f-mm).dt.days>3).mean(),3)); F.loc[mm.index,'f']=mm
+F=F[F.fuente!='sportsmole']; F['liga']=F.fuente.map(LIGA)
 F['t']=[lim(re.sub(r'^https?://[^/]+','',u)) for u in F.url]
-TAR=r'apercib|amarill|tarjeta|sancion|ciclo |diffid|giall|ammoni|squalific|cartellin|amarel|cartao|cartoes|castig|pendurad|suspens|suspended|suspension|yellow|booking|booked'
-RIES=r'apercib|diffidat|pendurad| em risco|one booking|suspension risk|risk of suspension|limpi|forz[ao]|forca|cumplir ciclo|provoc|una amarilla|un giallo| um amarelo|a um cartao'
+TAR=r' apercib|amarill|tarjeta|sancion|ciclo |diffid|giall|ammoni|squalific|cartellin|amarel|cartao|cartoes|castig|pendurad|suspens|suspended|suspension|yellow|booking|booked'
+RIES=r' apercib| alerta amarel| aviso amarel| no limite| alerta amarill|al borde|suspension risk|risk suspension|diffidat|pendurad| em risco|one booking|suspension risk|risk of suspension|limpi|forz[ao]|forca|cumplir ciclo|provoc|una amarilla|un giallo| um amarelo|a um cartao'
 INT=r'forzar|forzo |forzad|limpiar|limpio de|cumplir ciclo|provoc|buscar? (la )?amarilla|forcar|forcou|forcad|limpar'
 F=F[F.t.str.contains(TAR+'|limpi|limpar')&F.liga.notna()]
 # baloncesto, motor, tenis fuera
@@ -43,19 +47,19 @@ B=A[(((A.competition_id!='GB1')&(A.lleva==4))|((A.competition_id=='GB1')&(A.llev
 B['prin']=B.lleva==4
 hay=F.groupby('liga').apply(lambda x:x.groupby(np.where(x.f.dt.month>=7,x.f.dt.year,x.f.dt.year-1)).size()); print(hay)
 if isinstance(hay,pd.DataFrame): hay=hay.stack()
-B=B[[hay.get((l,s),0)>=300 for l,s in zip(B.competition_id,B.season)]]
+B=B[[hay.get((l,s),0)>=(250 if l=='IT1' else 300) for l,s in zip(B.competition_id,B.season)]]
 G={l:x.sort_values('f').reset_index(drop=True) for l,x in F.groupby('liga')}
 o=[]
 for r in B.itertuples():
-    X=G[r.competition_id]; a,b=X.f.searchsorted(r.prev),X.f.searchsorted(r.date); V=X.iloc[a:b]; n1=n2=n3=False; tit=''
+    X=G[r.competition_id]; a,b=X.f.searchsorted(r.prev),X.f.searchsorted(r.date); V=X.iloc[a:b]; n1=n2=n3=n4=False; tit=''
     if len(V) and r.ape:
         cs=club(getattr(r,CL)); ncl=V.t.apply(lambda t:any(' '+c+' ' in t for c in cs)) if cs else pd.Series(False,index=V.index)
         full=' '+' '.join(r.tok)+' '; k=' '+r.ape+' '; m=V.t.str.contains(full,regex=False)
         if len(r.ape)>=4:
             s=V.t.str.contains(k,regex=False); m|= s if (r.rep==1 and r.ape not in COM) else s&(ncl|V.t.str.contains(' '+r.tok[0]+' ',regex=False))
-        n1=bool(m.any()); m2=ncl&V.t.str.contains(RIES); n2=bool(m2.any()); n3=bool(((m|m2)&V.t.str.contains(INT)).any()); tit=' || '.join(V.url[m|(m2)].head(3))
-    o.append((n1,n2,n3,tit))
-B[['n1','n2','n3','tit']]=pd.DataFrame(o,index=B.index)
-B.to_pickle(D+'/cruce.pkl'); print('apercibidos',len(B),B.groupby(['competition_id','season']).size().unstack(0).to_string()); print(B[['n1','n2','n3']].sum())
+        n1=bool(m.any()); n4=bool((m&V.t.str.contains(RIES)).any()); m2=ncl&V.t.str.contains(RIES); n2=bool(m2.any()); n3=bool(((m|m2)&V.t.str.contains(INT)).any()); tit=' || '.join(V.url[m|(m2)].head(3))
+    o.append((n1,n2,n3,n4,tit))
+B[['n1','n2','n3','n4','tit']]=pd.DataFrame(o,index=B.index)
+B.to_pickle(D+'/cruce.pkl'); print('apercibidos',len(B),B.groupby(['competition_id','season']).size().unstack(0).to_string()); print(B.groupby('competition_id')[['n1','n2','n3','n4']].sum())
 rng=B[B.n1].sample(min(60,int(B.n1.sum())),random_state=7)
 for r in rng.itertuples(): print(str(r.date)[:10],P.name[r.player_id],'|',re.sub(r'https?://(www\.)?','',r.tit)[:230])
