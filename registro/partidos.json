@@ -4977,5 +4977,33 @@
 "vientos":{
 "h24":null
 }
+},
+"NCAAF:401874342":{
+"id":"NCAAF:401874342",
+"liga":"NCAAF",
+"ko":1798837200.0,
+"home":"UGA",
+"away":"BYU",
+"hn":[
+"Georgia",
+"Georgia Bulldogs",
+"Georgia",
+"Bulldogs"
+],
+"an":[
+"BYU",
+"BYU Cougars",
+"BYU",
+"Cougars"
+],
+"indoor":true,
+"neutral":true,
+"ciudad":"Atlanta",
+"estado":"GA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
