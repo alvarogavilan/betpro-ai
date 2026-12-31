@@ -18388,5 +18388,29 @@
   "lon": 27.3457,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Estadio de la Cerámica|Spain|ESP": {
+  "nombre": "Estadio de la Cerámica",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 24890,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.9441,
+  "lon": -0.1035,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Nuevo Arcángel|Spain|ESP": {
+  "nombre": "Nuevo Arcángel",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 18280,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.8772,
+  "lon": -4.7641,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
