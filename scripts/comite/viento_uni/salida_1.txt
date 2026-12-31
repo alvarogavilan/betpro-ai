@@ -1,0 +1,23 @@
+campos con nombre 93 · con orientación fiable 17 de 137
+reparto de orientaciones [3 4 3 5 1 1 0 0]
+partidos con todo 474 {2025: 192, 2024: 175, 2026: 107} · desv. viento raro 7.6 mph · media 0.36
+carreras − línea por unidad de dv: +0.082 (corr z +2.47)
+carreras − línea por unidad de dt: +0.069 (corr z +2.24)
+carreras − línea por unidad de I: +0.029 (corr z +2.70)
+todos: Más n  474 ac 46.1% ROI -13.7% z -3.05 | Menos n  474 ac 53.9% ROI  +0.9% z +0.19
+
+V1 índice ≥ 29,7 → Más: n   48 ac 53.2% ROI  -0.5% z -0.04
+   años {2024: 'n   14 ac 50.0% ROI  -6.5% z -0.28', 2025: 'n   25 ac 48.0% ROI -10.2% z -0.50', 2026: 'n 9'} 
+   una carrera peor n   48 ac 48.9% ROI  -8.3% z -0.60 | sin temperatura rara n   46 ac 53.3% ROI  -0.3% z -0.02 | solo con ella n 2
+
+V2 índice ≤ −29,7 → Menos: n   43 ac 65.1% ROI +21.8% z +1.70
+   años {2024: 'n   19 ac 78.9% ROI +47.6% z +3.17', 2025: 'n   18 ac 55.6% ROI  +3.9% z +0.18', 2026: 'n 6'} 
+   una carrera peor n   43 ac 62.8% ROI +17.4% z +1.39 | sin temperatura rara n   40 ac 62.5% ROI +16.9% z +1.25 | solo con ella n 3
+
+V3 viento ≥ +10 → Más: n   45 ac 55.6% ROI  +3.9% z +0.27
+   años {2024: 'n   15 ac 46.7% ROI -12.7% z -0.57', 2025: 'n   23 ac 52.2% ROI  -2.4% z -0.12', 2026: 'n 7'} 
+   una carrera peor n   45 ac 50.0% ROI  -6.4% z -0.44 | sin temperatura rara n   42 ac 57.1% ROI  +6.9% z +0.47 | solo con ella n 3
+
+V4 viento ≤ −10 → Menos: n   44 ac 65.9% ROI +23.2% z +1.85
+   años {2024: 'n   20 ac 80.0% ROI +49.6% z +3.42', 2025: 'n   16 ac 56.2% ROI  +5.2% z +0.23', 2026: 'n 8'} 
+   una carrera peor n   44 ac 63.6% ROI +19.0% z +1.54 | sin temperatura rara n   41 ac 63.4% ROI +18.6% z +1.40 | solo con ella n 3

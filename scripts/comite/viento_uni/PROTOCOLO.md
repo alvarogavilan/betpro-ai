@@ -4,3 +4,11 @@ Causa: la misma de la MLB (activa, +7,6 %): viento hacia fuera muy por encima de
 **Reglas (4), a la línea de apertura, cuota 1,87 si no hay; cortes copiados de la MLB, no se tocan.** Índice = 3 × viento raro hacia fuera (mph) + 0,33 × temperatura rara (°F).
 V1 índice ≥ +29,7 → Más. V2 índice ≤ −29,7 → Menos. V3 solo viento ≥ +10 mph → Más. V4 solo viento ≤ −10 mph → Menos.
 **Aprueba** con n ≥ 100, ROI ≥ 3 %, z por día ≥ 2,5, 2024 y 2025 > 0, 5 puntos mejor que todos los partidos en el mismo lado, y en V2/V4 también > 0 sin los que ya marca el frío raro (≤ −7,8 °C). Se mira una vez. n ≥ 40 con ROI ≥ 8 %: papel.
+
+## Primera pasada (31/12/2026): solo 17 de 137 campos con orientación
+474 partidos. V1 −0,5 % (n 48) · V2 +21,8 % (n 43, z 1,70) · V3 +3,9 % (n 45) · V4 +23,2 % (n 44, z 1,85). No llega a los 100 casos: V2 y V4 a papel según lo escrito.
+La mayoría de los planos existía, pero la plantilla (abanico de radio fijo) no distinguía un giro de 90°.
+
+## Segunda pasada, escrita ANTES de mirarla
+`orien.py`: plantilla con medidas reales (líneas 97-104 m, centro 116-125 m, fondo del home). Calibrada solo con campos de la MLB de orientación conocida (`calib.py`), sin partidos ni dinero: con encaje ≥ 0,92 y margen ≥ 0,03 acierta 11 de 13 (≤ 20°). Con esos dos cortes se aceptan los planos universitarios.
+**Examen: los partidos de los campos que no entraron en la primera pasada**, con V1-V4 y sus cortes sin tocar. Aprueba lo que cumpla en el total (primera + segunda) todo lo pedido arriba y además gane en los campos nuevos con n ≥ 60. Si no, se queda como esté. No hay tercera pasada con otros cortes.
