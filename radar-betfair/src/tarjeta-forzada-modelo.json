@@ -1,0 +1,11 @@
+{
+ "nota": "PROVISIONAL (31/12/2026). base = de cada jugador que está en el campo y sin tarjeta en ese minuto, cuántos la ven hasta el final (22.101 partidos de España, Inglaterra, Italia, Alemania, Portugal y Bélgica, 2015-26). jugada = 1,80 veces lo normal desde el 70 en equipo grande con siguiente fácil y después grande (scripts/comite/tarjeta_forzada, z 5,7; datos ya vistos). En los demás equipos no se notó nada: 1. tasa = amarillas por partido del equipo frente a la media de la liga.",
+ "base": { "60": 0.1122, "65": 0.0999, "70": 0.0875, "75": 0.0745, "80": 0.0605, "85": 0.045, "88": 0.0354, "90": 0.0281 },
+ "jugada": { "A": 1.8, "B": 1, "evita": 0.86 },
+ "tasa": { "media": 0.11, "peso": 0.5, "min": 0.7, "max": 1.6 },
+ "tope": 0.35,
+ "margen": 1.05,
+ "ventana": [78, 88],
+ "pMin": 0.06,
+ "niveles": ["A"]
+}

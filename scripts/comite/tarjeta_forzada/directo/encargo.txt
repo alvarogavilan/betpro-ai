@@ -1,2 +1,1 @@
-P=scripts/comite/tarjeta_forzada/directo
-node $P/sonda2.mjs sal/sonda > sal/sonda/sonda2.txt 2>&1
+node radar-betfair/src/tarjeta-forzada.mjs lista sal > sal/sonda/lista_log.txt 2>&1; date -u >> sal/sonda/lista_log.txt; du -sh sal/cache >> sal/sonda/lista_log.txt

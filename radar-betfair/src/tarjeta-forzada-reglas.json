@@ -1,0 +1,30 @@
+{
+ "nota": "PROVISIONAL (31/12/2026): umbrales de amarillas por liga. Un compañero entrega el definitivo. umbral = amarillas con las que se cumple sanción; hastaJornada = ese umbral solo cuenta hasta ese partido de liga del equipo; fases = solo se cuentan las tarjetas de esas fases de ESPN.",
+ "ligas": {
+  "esp.1": { "nombre": "LaLiga", "umbral": [5, 10, 15] },
+  "eng.1": { "nombre": "Premier League", "umbral": [5, 10, 15], "hastaJornada": { "5": 19, "10": 32 } },
+  "ita.1": { "nombre": "Serie A", "umbral": [5, 10, 14, 17, 19] },
+  "ger.1": { "nombre": "Bundesliga", "umbral": [5, 10, 15] },
+  "fra.1": { "nombre": "Ligue 1", "umbral": [5, 10, 15] },
+  "por.1": { "nombre": "Liga de Portugal", "umbral": [5, 9, 12, 14] },
+  "ned.1": { "nombre": "Eredivisie", "umbral": [5, 10, 15] },
+  "bel.1": { "nombre": "Liga de Bélgica", "umbral": [5, 10, 15] },
+  "tur.1": { "nombre": "Superliga turca", "umbral": [4, 8, 12, 16] },
+  "bra.1": { "nombre": "Brasileirão", "umbral": [3, 6, 9, 12, 15] },
+  "uefa.champions": { "nombre": "Champions League", "umbral": [3, 5, 7, 9], "copa": true, "hastaFase": "quarterfinals" },
+  "uefa.europa": { "nombre": "Europa League", "umbral": [3, 5, 7, 9], "copa": true, "hastaFase": "quarterfinals" },
+  "uefa.europa.conf": { "nombre": "Conference League", "umbral": [3, 5, 7, 9], "copa": true, "hastaFase": "quarterfinals" }
+ },
+ "derbis": [
+  ["Real Madrid", "Barcelona"], ["Real Madrid", "Atlético Madrid"], ["Barcelona", "Espanyol"], ["Sevilla", "Real Betis"], ["Athletic Club", "Real Sociedad"], ["Valencia", "Levante"], ["Celta Vigo", "Deportivo La Coruña"],
+  ["Arsenal", "Tottenham Hotspur"], ["Liverpool", "Everton"], ["Manchester United", "Manchester City"], ["Manchester United", "Liverpool"], ["Newcastle United", "Sunderland"], ["Chelsea", "Tottenham Hotspur"], ["Chelsea", "Arsenal"], ["Brighton & Hove Albion", "Crystal Palace"],
+  ["Internazionale", "AC Milan"], ["Juventus", "Torino"], ["AS Roma", "Lazio"], ["Juventus", "Internazionale"], ["Genoa", "Sampdoria"], ["Napoli", "AS Roma"],
+  ["Borussia Dortmund", "Schalke 04"], ["Bayern Munich", "Borussia Dortmund"], ["FC Cologne", "Borussia Mönchengladbach"], ["Hamburg SV", "Werder Bremen"], ["Hamburg SV", "St. Pauli"],
+  ["Paris Saint-Germain", "Marseille"], ["Lyon", "Saint-Étienne"], ["Lens", "Lille"], ["Nice", "AS Monaco"], ["Paris Saint-Germain", "Paris FC"],
+  ["Benfica", "Sporting CP"], ["Benfica", "FC Porto"], ["FC Porto", "Sporting CP"], ["Braga", "Vitória de Guimarães"],
+  ["Ajax Amsterdam", "Feyenoord Rotterdam"], ["Ajax Amsterdam", "PSV Eindhoven"], ["Feyenoord Rotterdam", "PSV Eindhoven"],
+  ["Anderlecht", "Club Brugge"], ["Anderlecht", "Standard Liege"], ["Antwerp", "Beerschot"], ["Club Brugge", "Cercle Brugge KSV"],
+  ["Galatasaray", "Fenerbahce"], ["Galatasaray", "Besiktas"], ["Fenerbahce", "Besiktas"],
+  ["Flamengo", "Fluminense"], ["Flamengo", "Vasco da Gama"], ["Palmeiras", "Corinthians"], ["São Paulo", "Corinthians"], ["Palmeiras", "São Paulo"], ["Grêmio", "Internacional"], ["Atlético-MG", "Cruzeiro"], ["Santos", "Corinthians"]
+ ]
+}
