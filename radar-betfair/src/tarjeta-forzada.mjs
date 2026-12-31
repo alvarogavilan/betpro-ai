@@ -203,7 +203,7 @@ export function porque(c) {
 export function textoAviso(c, e, d, { activa = ACTIVA, num = null, importe = 0, A = AVISO } = {}) {
   return `${activa ? '' : '📝 <b>EN PAPEL: no apuestes</b>\n'}🟨 <b>${esc(c.jugador.toUpperCase())} · TARJETA</b>${num ? ` · nº ${num}` : ''}\n${esc(c.equipo)} · min ${e.min} · ${esc(c.local)} <b>${e.gl}-${e.gv}</b> ${esc(c.visitante)}\n` +
     `✅ Entra si paga <b>${c2(d.cuota)} o más</b>${activa && importe ? ` · <b>${eur(importe)}</b>` : ''} · hasta el min ${A.ventana[1]}\n\n` +
-    `<b>Bet365</b> → En directo → partido → Jugadores / Tarjetas → «Jugador recibirá tarjeta»\n<b>Betfair</b> (Apuestas deportivas, no Exchange) → En directo → partido → Tarjetas\nSi el mercado está cerrado o no sale, déjalo.\n\n` +
+    `<b>Bet365</b> → En directo → partido → Tarjetas → jugador\n<b>Betfair</b> (Apuestas deportivas, no Exchange) → En directo → partido → «Recibe tarjeta»\nSi no sale o está cerrado, déjalo.\n\n` +
     `Por qué: ${esc(porque(c))}\nAcierta unas ${Math.round(100 * d.p)} de cada 100: lo normal es fallar, por eso se pide cuota alta.`;
 }
 export function ficha(c, e, d, ahora = new Date(), importe = 0) {
