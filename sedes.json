@@ -18293,7 +18293,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
  },
@@ -18302,7 +18302,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
  },
@@ -18311,8 +18311,56 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": null
+ },
+ "Knights Hall|Louisville, KY|USA": {
+  "nombre": "Knights Hall",
+  "ciudad": "Louisville, KY",
+  "pais": "USA",
+  "capacidad": 2196,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.2216,
+  "lon": -85.7072,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Curry Arena|Charlotte, NC|USA": {
+  "nombre": "Curry Arena",
+  "ciudad": "Charlotte, NC",
+  "pais": "USA",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.2271,
+  "lon": -80.8431,
+  "fuente": "geocoding:Charlotte",
+  "cubierta": true
+ },
+ "College Park Center|Arlington, TX|USA": {
+  "nombre": "College Park Center",
+  "ciudad": "Arlington, TX",
+  "pais": "USA",
+  "capacidad": 7000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.7306,
+  "lon": -97.108,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "UWF Field House|Pensacola|USA": {
+  "nombre": "UWF Field House",
+  "ciudad": "Pensacola",
+  "pais": "USA",
+  "capacidad": 1180,
+  "intentos": 1,
+  "v": 4,
+  "lat": -1.6347,
+  "lon": -111.4887,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

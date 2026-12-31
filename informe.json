@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T02:24:13Z",
+ "t": "2026-12-31T03:24:38Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -90,9 +90,9 @@
    "american_football_match": 4,
    "football_match": 19,
    "ice_hockey_match": 28,
-   "basketball_match": 86,
-   "horse_racing_race": 96,
-   "greyhound_racing_race": 87,
+   "basketball_match": 90,
+   "horse_racing_race": 102,
+   "greyhound_racing_race": 104,
    "tennis_match": 5
   },
   "2027-01-01": {
@@ -107,14 +107,14 @@
    "american_football_match": 5,
    "tennis_match": 10,
    "football_match": 103,
-   "ice_hockey_match": 37,
+   "ice_hockey_match": 40,
    "rugby_union_match": 16
   },
   "2027-01-03": {
    "american_football_match": 2,
    "tennis_match": 2,
    "football_match": 1,
-   "ice_hockey_match": 4
+   "ice_hockey_match": 5
   }
  },
  "con_prevision_por_dia": {
@@ -127,7 +127,7 @@
   "2026-12-28": 389,
   "2026-12-29": 398,
   "2026-12-30": 448,
-  "2026-12-31": 184,
+  "2026-12-31": 198,
   "2027-01-01": 47,
   "2027-01-02": 128,
   "2027-01-03": 4
@@ -142,12 +142,12 @@
   "2026-12-28": 518,
   "2026-12-29": 619,
   "2026-12-30": 710,
-  "2026-12-31": 286,
+  "2026-12-31": 312,
   "2027-01-01": 81,
-  "2027-01-02": 169,
-  "2027-01-03": 9
+  "2027-01-02": 172,
+  "2027-01-03": 10
  },
- "eventos_con_resultado": 4628,
+ "eventos_con_resultado": 4659,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5191,8 +5191,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 250,
-   "pendientes": 0,
+   "senales": 251,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 22
@@ -7032,75 +7032,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 353,
-   "pendientes": 17,
+   "pendientes": 14,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 82,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 247,
-    "roi": -35.5,
-    "z": -5.01,
-    "acierto": 24.7,
-    "ganancia_u": -87.7,
-    "clv": -16.05,
-    "n_clv": 235
+    "n": 250,
+    "roi": -34.2,
+    "z": -4.82,
+    "acierto": 25.2,
+    "ganancia_u": -85.54,
+    "clv": -16.2,
+    "n_clv": 238
    },
    "cierre": {
-    "n": 365,
-    "roi": -19.8,
-    "z": -2.87,
-    "acierto": 30.7,
-    "ganancia_u": -72.29
+    "n": 368,
+    "roi": -18.5,
+    "z": -2.67,
+    "acierto": 31.0,
+    "ganancia_u": -68.26
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525601",
-     "nombre": "20:02",
-     "inicio": "2026-12-30T20:02:00Z",
-     "sel": "Raging Fury",
-     "mercado": "win None",
-     "cuota": 2.34,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 14.9,
-      "viento_mph": 9.3,
-      "racha_kmh": 24.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.4,
-      "humedad": 48,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525597",
-     "nombre": "20:32",
-     "inicio": "2026-12-30T20:32:00Z",
-     "sel": "Instability",
-     "mercado": "win None",
-     "cuota": 1.56,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 14.9,
-      "viento_mph": 9.3,
-      "racha_kmh": 24.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.4,
-      "humedad": 48,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525595",
      "nombre": "21:02",
@@ -7381,6 +7337,50 @@
       "lluvia_mm": 0.0,
       "nieve_cm": 0.0,
       "temp_c": 0.6,
+      "humedad": 76,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525621",
+     "nombre": "23:25",
+     "inicio": "2026-12-30T23:25:00Z",
+     "sel": "Dales Bluff",
+     "mercado": "win None",
+     "cuota": 3.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 3.9,
+      "viento_mph": 2.4,
+      "racha_kmh": 5.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 0.0,
+      "humedad": 76,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45525626",
+     "nombre": "23:55",
+     "inicio": "2026-12-30T23:55:00Z",
+     "sel": "Lovin On The Run",
+     "mercado": "win None",
+     "cuota": 3.449,
+     "res": "g",
+     "g": 2.4,
+     "tiempo": {
+      "viento_kmh": 3.9,
+      "viento_mph": 2.4,
+      "racha_kmh": 5.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 0.0,
       "humedad": 76,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
@@ -7763,53 +7763,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 758,
-   "pendientes": 33,
+   "senales": 770,
+   "pendientes": 44,
    "sin_apuesta": {
     "sin mercado": 337,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 387,
-    "roi": -22.0,
-    "z": -4.71,
-    "acierto": 30.5,
-    "ganancia_u": -85.31,
-    "clv": -6.54,
-    "n_clv": 357
+    "n": 388,
+    "roi": -21.8,
+    "z": -4.66,
+    "acierto": 30.7,
+    "ganancia_u": -84.57,
+    "clv": -6.47,
+    "n_clv": 358
    },
    "cierre": {
-    "n": 648,
-    "roi": -16.4,
-    "z": -3.76,
-    "acierto": 34.4,
-    "ganancia_u": -106.05
+    "n": 649,
+    "roi": -16.3,
+    "z": -3.74,
+    "acierto": 34.5,
+    "ganancia_u": -105.58
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525099",
-     "nombre": "12:07",
-     "inicio": "2026-12-30T12:07:00Z",
-     "sel": "Night Lighter",
-     "mercado": "win None",
-     "cuota": 1.32,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 9.5,
-      "viento_mph": 5.9,
-      "racha_kmh": 29.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 23.9,
-      "humedad": 40,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525097",
      "nombre": "12:24",
@@ -8115,6 +8093,28 @@
       "humedad": 83,
       "lluvia_previa_24h": 0.1,
       "lluvia_previa_72h": 0.1,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45526285",
+     "nombre": "00:05",
+     "inicio": "2026-12-31T00:05:00Z",
+     "sel": "Space Invader",
+     "mercado": "win None",
+     "cuota": 1.76,
+     "res": "g",
+     "g": 0.745,
+     "tiempo": {
+      "viento_kmh": 14.9,
+      "viento_mph": 9.3,
+      "racha_kmh": 39.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.0,
+      "humedad": 37,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
      }
     }
