@@ -1,1 +1,0 @@
-node radar-betfair/src/tarjeta-forzada.mjs lista sal > sal/sonda/lista_log.txt 2>&1
