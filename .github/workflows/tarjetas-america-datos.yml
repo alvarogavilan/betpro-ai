@@ -1,0 +1,28 @@
+# Tarjeta forzada en América: alineaciones, tarjetas, goles y cambios (ESPN, público). SOLO descarga. scripts/comite/tarjeta_forzada/america/
+name: tarjetas-america-datos
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 44
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { n: bra1, l: bra.1, a: 2019, z: 2026 }
+          - { n: bra2, l: bra.2, a: 2019, z: 2026 }
+          - { n: arg1, l: "arg.1,arg.copa_lpf", a: 2019, z: 2026 }
+          - { n: col1, l: col.1, a: 2019, z: 2026 }
+          - { n: mex1, l: mex.1, a: 2019, z: 2026 }
+          - { n: usa1, l: usa.1, a: 2019, z: 2026 }
+          - { n: conmebol, l: "conmebol.libertadores,conmebol.sudamericana", a: 2019, z: 2026 }
+          - { n: bracopa, l: bra.copa_do_brazil, a: 2019, z: 2026 }
+    env: { GH_TOKEN: "${{ github.token }}", F: "tarjamer__${{ matrix.n }}.jsonl.gz" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/tarjeta_forzada }
+      - run: timeout 42m python3 -I scripts/comite/tarjeta_forzada/america/descarga.py "${{ matrix.l }}" ${{ matrix.a }} ${{ matrix.z }} "$F"
+      - if: always()
+        run: gh release upload biblioteca-datos "$F" -R "${{ github.repository }}" --clobber
