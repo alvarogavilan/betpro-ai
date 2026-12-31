@@ -1,25 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 02:51 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2026-12-31 03:23 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 43 | 19 | 24 | 3500 € | −798,00 € | -22,8 % |
+| **Total** | 44 | 20 | 24 | 3550 € | −769,50 € | -21,7 % |
 | descanso | 1 | 1 | 0 | 50 € | +24,50 € | 49,0 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 15 | 7 | 8 | 750 € | −200,50 € | -26,7 % |
+| ncaab | 16 | 8 | 8 | 800 € | −172,00 € | -21,5 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2026-12 | 43 | 19 | 24 | 3500 € | −798,00 € | -22,8 % |
+| 2026-12 | 44 | 20 | 24 | 3550 € | −769,50 € | -21,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2026-12-31 | ncaab | VCU Rams @ St. Bonaventure Bonnies | Menos de 147,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2026-12-31 | ncaab | VCU Rams @ St. Bonaventure Bonnies | Menos de 147,5 puntos (árbitros) | 1,57 | 50 € | ✅ 78-64 | +28,50 € |
 | 2026-12-31 | ncaab | Duke Blue Devils @ Georgia Tech Yellow Jackets | Menos de 152,5 puntos (árbitros) | 1,57 | 50 € | ✅ 60-80 | +28,50 € |
 | 2026-12-30 | directo_lab | Ipswich Town – Chelsea | Menos de 3,5 goles del partido (iba 0-3, min 83) | 1,52 | 0 € | ❌ 0-4 | 0,00 € |
 | 2026-12-30 | directo_lab | Estoril – Alverca | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ✅ 1-1 | 0,00 € |
