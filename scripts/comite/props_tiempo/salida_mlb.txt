@@ -1,0 +1,117 @@
+
+## 1 F5
+  ENTRENO  n    76 ( 54 días) ac 44.7% ROI  -12.1% z -1.08
+     sube: n    33 ( 26 días) ac 48.5% ROI  -10.3% z -0.59 | baja: n    43 ( 35 días) ac 41.9% ROI  -13.5% z -0.93
+     normales Más: n  1052 (120 días) ac 48.9% ROI   -5.8% z -2.17 | Menos: n  1052 (120 días) ac 49.3% ROI   -6.3% z -2.43
+     línea alto/normal/bajo 5.05/4.64/4.41 · resultado 6.18/5.19/5.40
+     placebo: media -9.2%, iguala o supera al real el 60.2%
+  ELEGIR   n    31 ( 26 días) ac 45.2% ROI  -16.5% z -1.07
+     sube: n    19 ( 18 días) ac 47.4% ROI  -17.3% z -0.91 | baja: n    12 ( 10 días) ac 41.7% ROI  -15.2% z -0.54
+     normales Más: n   211 ( 73 días) ac 46.9% ROI  -13.6% z -2.15 | Menos: n   211 ( 73 días) ac 53.1% ROI   -0.3% z -0.05
+     línea alto/normal/bajo 4.87/4.54/4.25 · resultado 4.58/4.66/5.50
+     placebo: media -2.0%, iguala o supera al real el 87.8%
+  CIEGO cerrado: 26 apuestas, 22 días
+
+## 2 equipo
+  ENTRENO  n   152 ( 54 días) ac 52.6% ROI   -1.7% z -0.19
+     sube: n    66 ( 26 días) ac 53.0% ROI   -0.2% z -0.01 | baja: n    86 ( 35 días) ac 52.3% ROI   -2.8% z -0.24
+     normales Más: n  2114 (120 días) ac 49.1% ROI   -7.6% z -3.71 | Menos: n  2114 (120 días) ac 50.9% ROI   -4.7% z -2.36
+     línea alto/normal/bajo 4.56/4.12/4.06 · resultado 5.06/4.56/4.52
+     placebo: media -4.8%, iguala o supera al real el 34.8%
+  ELEGIR   n   176 ( 48 días) ac 44.9% ROI  -15.7% z -2.06
+     sube: n   112 ( 34 días) ac 44.6% ROI  -15.8% z -1.67 | baja: n    64 ( 22 días) ac 45.3% ROI  -15.7% z -1.31
+     normales Más: n  1226 ( 80 días) ac 49.5% ROI   -7.4% z -2.56 | Menos: n  1226 ( 80 días) ac 50.5% ROI   -5.4% z -1.89
+     línea alto/normal/bajo 4.48/4.01/3.92 · resultado 4.60/4.57/4.47
+     placebo: media -6.0%, iguala o supera al real el 93.6%
+  CIEGO cerrado: 166 apuestas, 47 días
+
+## 3 bases
+  ENTRENO  n  4367 (155 días) ac 52.5% ROI   -3.3% z -2.10
+     sube: n  2207 ( 83 días) ac 49.5% ROI   -5.4% z -2.43 | baja: n  2160 ( 91 días) ac 55.6% ROI   -1.1% z -0.49
+     normales Más: n 44216 (297 días) ac 47.3% ROI  -10.9% z -17.85 | Menos: n 44216 (297 días) ac 52.7% ROI   -4.1% z -7.45
+     línea alto/normal/bajo 1.20/1.09/1.14 · resultado 1.64/1.46/1.29
+     placebo: media -5.9%, iguala o supera al real el 3.2%
+  ELEGIR   n   972 ( 48 días) ac 45.4% ROI  -11.4% z -3.57
+     sube: n   688 ( 34 días) ac 39.8% ROI  -13.4% z -3.26 | baja: n   284 ( 22 días) ac 58.8% ROI   -6.7% z -1.87
+     normales Más: n  6014 ( 80 días) ac 40.1% ROI   -9.9% z -7.10 | Menos: n  6014 ( 80 días) ac 59.9% ROI   -4.2% z -4.18
+     línea alto/normal/bajo 1.50/1.50/1.50 · resultado 1.60/1.65/1.67
+     placebo: media -8.0%, iguala o supera al real el 85.6%
+  CIEGO cerrado: 764 apuestas, 47 días
+
+## 4 HRI
+  ENTRENO  n  4384 (155 días) ac 52.0% ROI   -7.0% z -3.49
+     sube: n  2223 ( 83 días) ac 45.2% ROI  -13.4% z -4.90 | baja: n  2161 ( 91 días) ac 59.0% ROI   -0.4% z -0.13
+     normales Más: n 44513 (297 días) ac 45.0% ROI  -13.1% z -17.88 | Menos: n 44513 (297 días) ac 55.0% ROI   -4.4% z -6.98
+     línea alto/normal/bajo 1.77/1.67/1.74 · resultado 1.99/1.81/1.65
+     placebo: media -7.6%, iguala o supera al real el 38.2%
+  ELEGIR   n  1571 ( 48 días) ac 50.0% ROI   -6.3% z -2.09
+     sube: n   999 ( 34 días) ac 48.8% ROI   -6.5% z -1.59 | baja: n   572 ( 22 días) ac 51.9% ROI   -6.1% z -1.43
+     normales Más: n 11002 ( 80 días) ac 48.6% ROI   -7.5% z -5.84 | Menos: n 11002 ( 80 días) ac 51.4% ROI   -6.2% z -5.17
+     línea alto/normal/bajo 1.55/1.39/1.37 · resultado 1.87/1.81/1.83
+     placebo: media -6.3%, iguala o supera al real el 51.6%
+  CIEGO cerrado: 1484 apuestas, 47 días
+
+## 5 HR
+  ENTRENO  n  2080 ( 83 días) ac 13.9% ROI  -14.1% z -2.40
+     sube: n  2080 ( 83 días) ac 13.9% ROI  -14.1% z -2.40 | baja: n 0
+     normales Más: n 43769 (298 días) ac 11.3% ROI  -25.3% z -19.66 | Menos: n 43769 (298 días) ac 88.7% ROI   -3.9% z -19.75
+     línea alto/normal/bajo 0.50/0.50/nan · resultado 0.15/0.12/nan
+     placebo: media -19.6%, iguala o supera al real el 12.2%
+  ELEGIR   n  1002 ( 34 días) ac 11.6% ROI  -22.9% z -2.59
+     sube: n  1002 ( 34 días) ac 11.6% ROI  -22.9% z -2.59 | baja: n 0
+     normales Más: n 11583 ( 80 días) ac 11.5% ROI  -20.1% z -8.06 | Menos: 
+     línea alto/normal/bajo 0.50/0.50/nan · resultado 0.13/0.12/nan
+     placebo: media -15.9%, iguala o supera al real el 86.0%
+  CIEGO cerrado: 698 apuestas, 28 días
+
+## 6 limpias
+  ENTRENO  n   393 (122 días) ac 50.9% ROI   -5.2% z -0.84
+     sube: n   206 ( 69 días) ac 45.6% ROI   -9.6% z -0.98 | baja: n   187 ( 69 días) ac 56.7% ROI   -0.5% z -0.06
+     normales Más: n  3358 (224 días) ac 44.6% ROI  -16.3% z -8.34 | Menos: n  3358 (224 días) ac 55.4% ROI   -1.6% z -0.98
+     línea alto/normal/bajo 2.90/2.55/2.44 · resultado 2.65/2.45/2.30
+     placebo: media -5.7%, iguala o supera al real el 45.8%
+  ELEGIR   n   165 ( 48 días) ac 49.1% ROI   -8.3% z -1.27
+     sube: n   104 ( 34 días) ac 48.1% ROI   -9.9% z -1.14 | baja: n    61 ( 22 días) ac 50.8% ROI   -5.5% z -0.59
+     normales Más: n  1110 ( 80 días) ac 48.1% ROI   -8.0% z -2.69 | Menos: n  1110 ( 80 días) ac 51.9% ROI   -4.3% z -1.52
+     línea alto/normal/bajo 2.48/2.33/2.25 · resultado 2.56/2.52/2.51
+     placebo: media -3.5%, iguala o supera al real el 73.8%
+  CIEGO cerrado: 151 apuestas, 47 días
+
+## 7 outs
+  ENTRENO  n   375 (141 días) ac 53.3% ROI   -5.5% z -1.19
+     sube: n   174 ( 79 días) ac 56.3% ROI   -3.9% z -0.61 | baja: n   201 ( 76 días) ac 50.7% ROI   -6.8% z -1.05
+     normales Más: n  3902 (294 días) ac 52.2% ROI   -8.6% z -5.18 | Menos: n  3902 (294 días) ac 47.8% ROI  -12.8% z -7.73
+     línea alto/normal/bajo 16.04/16.35/16.17 · resultado 15.71/16.30/16.50
+     placebo: media -9.0%, iguala o supera al real el 22.2%
+  ELEGIR   n   156 ( 47 días) ac 45.5% ROI  -13.4% z -2.11
+     sube: n    56 ( 21 días) ac 50.0% ROI   -5.9% z -0.72 | baja: n   100 ( 33 días) ac 43.0% ROI  -17.6% z -2.04
+     normales Más: n  1062 ( 80 días) ac 52.7% ROI   -2.9% z -1.07 | Menos: n  1062 ( 80 días) ac 47.3% ROI  -10.9% z -3.94
+     línea alto/normal/bajo 16.16/16.33/16.16 · resultado 16.26/16.04/15.54
+     placebo: media -12.1%, iguala o supera al real el 57.4%
+  CIEGO cerrado: 142 apuestas, 46 días
+
+## 8 ponches
+  ENTRENO  n   316 ( 90 días) ac 49.4% ROI  -11.7% z -2.26
+     sube: n   170 ( 54 días) ac 48.8% ROI  -11.3% z -1.65 | baja: n   146 ( 43 días) ac 50.0% ROI  -12.1% z -1.68
+     normales Más: n  5039 (298 días) ac 49.3% ROI   -8.0% z -6.52 | Menos: n  5039 (298 días) ac 50.7% ROI   -5.9% z -4.75
+     línea alto/normal/bajo 4.81/4.76/4.92 · resultado 4.84/4.84/4.78
+     placebo: media -11.5%, iguala o supera al real el 53.0%
+  ELEGIR   n   108 ( 31 días) ac 50.0% ROI   -5.3% z -0.58
+     sube: n    27 ( 12 días) ac 37.0% ROI  -28.2% z -2.00 | baja: n    81 ( 23 días) ac 54.3% ROI   +2.4% z +0.24
+     normales Más: n  1185 ( 78 días) ac 51.2% ROI   -3.7% z -1.26 | Menos: n  1185 ( 78 días) ac 48.8% ROI   -8.7% z -3.10
+     línea alto/normal/bajo 4.76/4.86/4.77 · resultado 3.85/4.99/4.65
+     placebo: media -3.5%, iguala o supera al real el 57.4%
+  CIEGO cerrado: 74 apuestas, 25 días
+
+## 9 RFI
+  ENTRENO  n     8 (  4 días) ac 75.0% ROI  +30.7% z +2.23
+     sube: n 0 | baja: n     8 (  4 días) ac 75.0% ROI  +30.7% z +2.23
+     normales Más: n   102 ( 12 días) ac 52.0% ROI   +3.3% z +0.45 | Menos: n   102 ( 12 días) ac 48.0% ROI  -11.6% z -1.63
+     línea alto/normal/bajo nan/0.50/0.50 · resultado nan/0.52/0.25
+     placebo: media +9.5%, iguala o supera al real el 28.6%
+  ELEGIR   n    48 ( 30 días) ac 58.3% ROI   +4.4% z +0.39
+     sube: n    28 ( 18 días) ac 60.7% ROI   +5.4% z +0.38 | baja: n    20 ( 15 días) ac 55.0% ROI   +2.9% z +0.14
+     normales Más: n   476 ( 58 días) ac 51.1% ROI   -3.3% z -0.73 | Menos: n   476 ( 58 días) ac 48.9% ROI   -6.2% z -1.38
+     línea alto/normal/bajo 0.50/0.50/0.50 · resultado 0.61/0.51/0.45
+     placebo: media +11.0%, iguala o supera al real el 70.2%
+  CIEGO cerrado: 62 apuestas, 35 días
