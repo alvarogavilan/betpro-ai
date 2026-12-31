@@ -1,0 +1,16 @@
+# Solo descarga de datos públicos para scripts/comite/poco_vigilado. No envía avisos ni toca nada más.
+name: poco-vigilado-datos
+on: { workflow_dispatch: { inputs: { etapas: { description: "etapas en JSON", default: '["poly","kalshi","espn","beisbol"]' } } } }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { e: "${{ fromJSON(inputs.etapas) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", E: "${{ matrix.e }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/poco_vigilado }
+      - run: python3 -I scripts/comite/poco_vigilado/descarga.py "$E" "pocovig__${E}.jsonl.gz" 2>&1 | tee "pocovig__log_${E}.txt"
+      - if: always()
+        run: for k in 1 2 3; do gh release upload biblioteca-datos pocovig__*"${E}"* -R "$GITHUB_REPOSITORY" --clobber && break; sleep 10; done
