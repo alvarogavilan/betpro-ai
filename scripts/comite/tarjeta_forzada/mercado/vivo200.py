@@ -5,7 +5,9 @@ from collections import Counter
 C=Counter(); T=Counter(); n=0
 for l in 'eng.1 esp.1 ita.1 ger.1 fra.1 uefa.champions uefa.europa eng.2 sco.1'.split():
     E=[]
-    for r in(f'{S}/{l}/scoreboard?dates=20261201-20261231&limit=300',): E+=g(r).get('events') or []
+    for d in(8,9,10,12,13,19,20,21,26,27,28,30):
+        r=g(f'{S}/{l}/scoreboard?dates=202612{d:02d}&limit=300'); E+=r.get('events') or []
+        if r.get('_err'): print(l,d,'error',r['_err'])
     E=[e for e in E if e.get('status',{}).get('type',{}).get('state')=='post'][-14:]
     for e in E:
         o,er=props(l,e['id'],'200'); k=Counter(x['k'] for x in o); n+=1; C[l]+=bool(o); T.update(k.keys()); t=[x for x in o if 'ard' in str(x['k'])]; w(dict(l=l,ev=e['id'],f=e['date'],n=e['name'],er=er,tipos=k,tarj=t,u=sorted({x['u'] for x in o if x['u']})[-2:]))
