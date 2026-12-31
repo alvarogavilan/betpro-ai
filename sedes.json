@@ -19639,5 +19639,26 @@
   "lon": 12.4665,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|North District|HKG": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "HKG",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Goulburn||": {
+  "nombre": "Goulburn",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": -34.7558,
+  "lon": 149.7206,
+  "fuente": "wikipedia:Goulburn",
+  "cubierta": false
  }
 }
