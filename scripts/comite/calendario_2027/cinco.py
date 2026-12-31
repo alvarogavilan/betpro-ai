@@ -1,4 +1,4 @@
-"""Cuentas de los ocho métodos con dinero (31/12/2026; con frío raro, viento en contra universitario sin repetir los del frío raro, y viento a favor en la MLB sin repetir los del calor). Uso: cinco.py → salida_cinco.json
+"""Cuentas de los nueve métodos con dinero (31/12/2026; con frío raro, viento en contra universitario sin repetir los del frío raro, viento a favor en la MLB sin repetir los del calor, y gran favorito universitario). Uso: cinco.py → salida_cinco.json
 n = apuestas por mes vistas en las dos o tres últimas temporadas. Prudente: ventaja del auditor (viento, árbitros, pista) o un tercio de la vista (descanso, calor, frío raro), en la línea segura.
 Pasado: la ventaja que dio la historia en la línea normal; no es una previsión. sd: duda sobre la ventaja prudente (compartida todo el año)."""
 import json, numpy as np
@@ -9,7 +9,8 @@ M = {  # importe, cuota segura, ventaja prudente, duda, cuota normal, ventaja de
  'descanso': (50, 1.55, .050, .050, 1.88, .183, {11: 26, 12: 12, 1: 25, 2: 49, 3: 19}),
  'calor':    (50, 1.50, .050, .040, 1.92, .143, {4: 30, 5: 21, 6: 23, 7: 11, 8: 14, 9: 15}),
  'raro':     (50, 1.50, .050, .050, 1.88, .202, {2: 18, 3: 7, 4: 17, 5: 20, 6: 2}),
- 'contra':   (50, 1.50, .065, .050, 1.88, .295, {2: 5, 3: 23, 4: 27, 5: 10}),
+ 'contra':   (50, 1.50, .065, .050, 1.88, .290, {2: 9, 3: 31, 4: 32, 5: 14}),   # 100 campos desde el 31/12
+ 'cero':     (50, 1.50, .050, .050, 1.90, .178, {8: 4, 9: 31, 10: 4, 11: 6}),
  'vuelo':    (50, 1.50, .035, .035, 1.92, .076, {4: 15, 5: 15, 6: 14, 7: 8, 8: 15, 9: 11})}
 r = np.random.default_rng(5); N = 20000
 def sim(modo, noche=1.0):

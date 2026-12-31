@@ -1,0 +1,25 @@
+campos 33 partidos 1005 {2024: 386, 2025: 364, 2026: 255} · desv. viento raro 6.9
+carreras − línea por unidad de dv: +0.152 (z +6.03)
+carreras − línea por unidad de dt: +0.052 (z +2.42)
+carreras − línea por unidad de I: +0.050 (z +6.15)
+todos: Más n 1005 ac 45.3% ROI -15.2% z -4.84 | Menos n 1005 ac 54.7% ROI  +2.3% z +0.74
+
+V4 viento ≤ −10 → Menos
+ CAMPOS NUEVOS n   66 ac 68.2% ROI +27.5% z +2.54
+ total con los 71 de antes n  258 ac 69.0% ROI +29.0% z +5.07 | años del total {2024: 'n  102 ac 71.6% ROI +33.8% z +4.18', 2025: 'n  103 ac 64.1% ROI +19.8% z +2.04', 2026: 'n   53 ac 73.6% ROI +37.6% z +2.96'} 
+ nuevos por años {2024: 'n   27 ac 70.4% ROI +31.6% z +2.02', 2025: 'n   25 ac 56.0% ROI  +4.7% z +0.27', 2026: 'n   14 ac 85.7% ROI +60.3% z +3.22'}
+ cuota real de apertura n   56 ac 71.4% ROI +32.6% z +2.85 media 1.864 | 1,87 donde falte n   66 ac 68.2% ROI +26.7% z +2.48
+ una carrera peor n   66 ac 63.5% ROI +17.9% z +1.68 | línea final n   66 ac 62.5% ROI +16.4% z +1.55
+ girado {90: 'n   53 ac 50.9% ROI  -4.7% z -0.34', -90: 'n   68 ac 55.9% ROI  +4.5% z +0.39', 180: 'n   74 ac 41.9% ROI -21.7% z -1.86'}
+ orientaciones barajadas: media 7.7 % · igualan o superan 2.9 %
+ sin 3 mejores días n   58 ac 63.8% ROI +19.3% z +1.70 | sin 3 mejores campos n   46 ac 60.9% ROI +13.8% z +1.02 | solo emparejados por nombre n   33 ac 60.6% ROI +13.3% z +0.85 | campos 23 en verde 14
+
+V1 índice ≥ 29,7 → Más
+ CAMPOS NUEVOS n   80 ac 56.2% ROI  +5.2% z +0.47
+ total con los 71 de antes n  267 ac 59.8% ROI +11.8% z +2.14 | años del total {2024: 'n  103 ac 56.9% ROI  +6.3% z +0.71', 2025: 'n   99 ac 59.6% ROI +11.4% z +1.18', 2026: 'n   65 ac 65.1% ROI +21.0% z +2.23'} 
+ nuevos por años {2024: 'n   32 ac 50.0% ROI  -6.5% z -0.34', 2025: 'n   24 ac 58.3% ROI  +9.1% z +0.42', 2026: 'n   24 ac 62.5% ROI +16.9% z +1.09'}
+ cuota real de apertura n   74 ac 55.4% ROI  +3.5% z +0.30 media 1.883 | 1,87 donde falte n   80 ac 56.2% ROI  +5.1% z +0.45
+ una carrera peor n   80 ac 50.0% ROI  -6.5% z -0.61 | línea final n   80 ac 51.2% ROI  -4.2% z -0.39
+ girado {90: 'n   63 ac 46.0% ROI -13.9% z -1.18', -90: 'n   61 ac 49.2% ROI  -8.0% z -0.66', 180: 'n   70 ac 32.9% ROI -38.6% z -3.63'}
+ orientaciones barajadas: media -9.4 % · igualan o superan 7.5 %
+ sin 3 mejores días n   74 ac 52.7% ROI  -1.4% z -0.13 | sin 3 mejores campos n   59 ac 49.2% ROI  -8.1% z -0.62 | solo emparejados por nombre n   37 ac 67.6% ROI +26.4% z +1.81 | campos 21 en verde 13

@@ -1,0 +1,14 @@
+estaciones con sitio 1583 de 2302 · medidas con sitio 0.88
+NCAAF con aire 0.821 · percentiles [7.2, 13.5, 23.0, 48.0] · altos 18 raros 80
+E4 NCAAF PM2,5 ≥ 35,4 → Menos                 | n   11  45.5%  -13.2% z -0.44/-0.51 | n    4  50.0%   -4.5% z -0.08/-0.10
+E4 NCAAF PM2,5 rara ≥ +15 → Menos             | n   37  42.9%  -17.2% z -1.12/-1.41 | n   19  31.6%  -39.6% z -1.89/-2.12
+E4 NCAAF rara y ≥ +15 sobre lo del visitante → local| n   29  48.3%   -7.8% z -0.43/-0.46 | n   17  47.1%   -9.5% z -0.40/-0.41
+   (info) puntos − línea por cada 10 µg/m³ de rareza 0.88 z 2.29 n 9002 | ≥+8 → Menos n  441  46.9%  -10.3% z -2.29/-2.19
+NFL con aire 0.967
+E4 NFL PM2,5 ≥ 35,4 → Menos                   | n    4  75.0%  +42.9% z +0.90/+1.04 | n    3 100.0% +100.1% z +33.16/+40.62
+E4 NFL PM2,5 rara ≥ +15 → Menos               | n   25  60.0%  +17.0% z +0.87/+0.85 | n   14  64.3%  +25.9% z +0.99/+1.03
+   (info) NFL ≥+8 → Menos n  186  50.3%   -2.2% z -0.32/-0.32
+béisbol uni con aire 0.897
+E4 BU PM2,5 rara ≥ +15 → Menos                | n   31  58.1%   +8.6% z +0.51/+0.57 | n   17  23.5%  -56.0% z -2.82/-3.10
+   (info) BU ≥+8 → Menos n  193  51.0%   -4.5% z -0.67/-0.58 | todos n 5072  54.8%   +2.5% z +1.90/+1.70
+[6, []]

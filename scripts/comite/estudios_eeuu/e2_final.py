@@ -1,0 +1,8 @@
+from comun import *
+c=cfb(); c['I']=(c['T']-c.H.abs())/2; B=pd.read_pickle(AD+'mapa/base.pkl'); B=B[B.liga=='college-football'].drop_duplicates('id').set_index('id'); c['ap']=c.gid.astype(str).map(B.toap); s=c[(c.I<=7)&c.uO.notna()]
+c['clase']=np.where(c.fh&c.fa,'FBS-FBS',np.where(c.fh|c.fa,'FBS-FCS','FCS')); s=s.assign(clase=c.clase)
+for a,b in((2006,2019),(2020,2025),(2026,2026),(2006,2026)): x=s[s.temp.between(a,b)]; print(a,b,'todas',tx(inf(x.uO,x.D)),'|',' | '.join(f'{k}: {tx(inf(z.uO,z.D))}' for k,z in x.groupby('clase')))
+x=s[(s.temp>=2020)]; ap=x[x.ap.notna()]; f=lambda k,l:pd.Series(pago((k.pts-l).values.astype(float),np.full(len(k),1.909)),index=k.index); print('FCS a la apertura',tx(inf(f(ap[ap.clase=='FCS'],ap.ap[ap.clase=='FCS']),ap.D)))
+y=s[(s.t>='2026-01-01')]; print('2026: €',round(50*y.uO.sum(),0),'apuestas',len(y),'aciertos',int((y.uO>0).sum()),'nulas',int((y.uO==0).sum()),'| sin FCS €',round(50*y.uO[y.clase!='FCS'].sum(),0),int((y.clase!='FCS').sum()))
+print('por mes 2020-26',{m:(len(z),round(100*z.uO.mean(),1)) for m,z in x.groupby(x.t.dt.month)}); print('línea más segura: acierto con −k puntos',{k:round(100*(x.pts>x['T']-k).mean(),1) for k in(0,3,5,7,10)}); print('años +',sum(z.uO.mean()>0 for _,z in s.groupby('temp')),'de',s.temp.nunique(),'desde 2012',sum(z.uO.mean()>0 for _,z in s[s.temp>=2012].groupby('temp')))
+q=c[(c.temp>=2006)&c.uO.notna()&(c.H.abs()>=21)]; import numpy.linalg as la; X=np.c_[np.ones(len(q)),q['T']-50,q.H.abs()-30,(q.I<=7)*1.]; r=(q.pts-q['T']).values; b=la.lstsq(X,r,rcond=None)[0]; e=r-X@b; V=la.inv(X.T@X)*(e@e)/(len(r)-4); print('regresión favoritos ≥21: puntos−línea = ',b.round(3).tolist(),'z',(b/np.sqrt(np.diag(V))).round(2).tolist(),'(const, total, hándicap, salto I≤7)')

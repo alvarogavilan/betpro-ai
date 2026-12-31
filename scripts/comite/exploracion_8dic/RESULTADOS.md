@@ -1444,3 +1444,12 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - **Tarjetas en América** (`../tarjeta_forzada/america/`): grandes de Brasil ×1,86 (n 193), ligas nuevas ×1,15-1,25 a ciegas: papel. Cruce propio con cuotas reales de DraftKings: 1 solo caso con cuota; titulares de Brasil en general −43 % (n 164).
 - **Mercados y cuotas de tarjeta** (`../tarjeta_forzada/mercado/`): antes del partido no compensa; en directo desde el 80 haría falta cuota ≥ 11-12.
 - Con los ocho métodos: +157 €/mes prudente (+1.878 €/año), +521 € si se repitiera el pasado.
+
+## APROBADO: gran favorito y total corto, fútbol americano universitario → Más (31/12/2026) → `../estudios_eeuu/`
+- (total − |hándicap|) / 2 ≤ 7. A ciegas 2020-26 **+17,8 % (n 213, z por día 2,91)**, cuota real; a la apertura +21,5 %; con la línea más alta disponible +13,4 %; otra fuente (2007-21) +19,6 %. Rehecho con código aparte desde `mapa/base.pkl`: 288 apuestas 2017-26 (con FCS), 67,9 %, +28,7 %, z 5,34. Favoritos de 21 o más sin la contradicción: +1,8 %. Flojo: 2006-11 en negativo y 2025 a cero. ACTIVA con 50 € desde finales de agosto de 2027 (NCAAF_CERO, `ncaaf-cero.mjs`). Parada: n ≥ 40 y rendimiento a la cuota mínima < −10 %.
+- Otras 21 variantes de estudios publicados: nada.
+## CONFIRMADO: viento en contra universitario en 33 campos no mirados (31/12/2026) → `../campos67/`
+- V4 +27,5 % (n 66, z 2,54; pedía 1,65). Total 104 campos: +29,0 % (n 258, z 5,07). El motor pasa de 70 a 100 campos. V1 (a favor → Más) +5,2 % en los nuevos: sigue en papel.
+## NO: mercados de jugador y parciales con tiempo raro (31/12/2026) → `../props_tiempo/`
+- 12 variantes con cuota real, ninguna aprueba. Los parciales de la NFL con viento (+11,6 %) repiten peor el total del partido (+31,7 % en esos mismos).
+- Con los nueve métodos: +172 €/mes prudente (+2.059 €/año), +577 € si se repitiera el pasado.

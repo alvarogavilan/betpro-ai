@@ -1,0 +1,7 @@
+clima local: error 4.56 sesgo -0.13 sin clima 0.0 n 12097
+E1 NCAAF frío D≤−10, T≤10 → local hcp         | n  205  51.5%   -1.7% z -0.26/-0.26 | n  113  51.4%   -1.9% z -0.22/-0.21
+E1 NCAAF calor T≥29,4, D≥+8 → local hcp       | n  106  53.8%   +2.7% z +0.29/+0.32 | n   66  55.4%   +5.6% z +0.48/+0.47
+NFL sin clima 0.0 n 4086
+E1 NFL frío D≤−10, T≤10 → local hcp           | n  174  50.0%   -2.4% z -0.33/-0.32 | n   87  58.8%  +14.9% z +1.45/+1.49
+E1 NFL calor T≥29,4, D≥+8 → local hcp         | n   34  33.3%  -33.0% z -2.06/-2.10 | n   42  41.5%  -19.5% z -1.33/-1.33
+[4, []]
