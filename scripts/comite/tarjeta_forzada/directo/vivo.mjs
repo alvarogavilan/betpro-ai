@@ -1,10 +1,10 @@
 // Prueba de punta a punta con un partido REAL en juego: mete a todos sus titulares como candidatos (inventados) y pasa el motor de verdad.
-// El libro es de mentira (carpeta de prueba): nada de Telegram ni del libro bueno. Uso: vivo.mjs <liga> <evento> <carpeta> <minutos>
+// Con pMin a 0 para que salgan avisos (es una prueba del camino, no de la jugada). El libro es de mentira (carpeta de prueba): nada de Telegram ni del libro bueno. Uso: vivo.mjs <liga> <evento> <carpeta> <minutos>
 import fs from 'node:fs'; import * as T from '../../../../radar-betfair/src/tarjeta-forzada.mjs'; import { leer } from '../../../../radar-betfair/src/registro.mjs';
 const [, , liga, evento, dir, min] = process.argv, S = 'https://site.api.espn.com/apis/site/v2/sports/soccer', r = await (await fetch(`${S}/${liga}/summary?event=${evento}`)).json(), c = r.header.competitions[0], [h, a] = ['home', 'away'].map((l) => c.competitors.find((x) => x.homeAway === l).team);
 const L = { apercibidos: r.rosters.flatMap((q) => q.roster.filter((p) => p.starter).map((p) => ({ liga, nombreLiga: liga, evento, inicio: new Date(c.date).toISOString(), local: h.displayName, visitante: a.displayName, jugador: p.athlete.displayName, jid: p.athlete.id, equipo: q.team.displayName, eid: q.team.id, puesto: p.position?.abbreviation, lleva: 4, umbral: 5, jornada: 12, nivel: 'A', grande: true, x: {}, siguiente: { rival: 'PRUEBA 1', facil: true }, despues: { rival: 'PRUEBA 2', grande: true } }))) };
 fs.mkdirSync(dir, { recursive: true }); const log = (...x) => console.log(new Date().toISOString().slice(11, 19), ...x); log('titulares', L.apercibidos.length, 'desde el 80 normal', JSON.stringify(T.probabilidad({ min: 80 }, L.apercibidos[1])));
 const t = Date.now(); await fetch('https://api.telegram.org/', { redirect: 'manual' }).catch(() => {}); log('ida y vuelta a Telegram (sin mandar nada):', Date.now() - t, 'ms');
-const R = await T.directo(dir, `${dir}/libro`, { minutos: +min, log, L }); fs.writeFileSync(`${dir}/retrasos.json`, JSON.stringify(R));
+const R = await T.directo(dir, `${dir}/libro`, { minutos: +min, log, L, A: { ...T.AVISO, pMin: 0 } }); fs.writeFileSync(`${dir}/retrasos.json`, JSON.stringify(R));
 for (let i = 0; i < 60 && leer(`${dir}/libro`).some((x) => x.estado === 'pendiente'); i++) { await new Promise((x) => setTimeout(x, 60e3)); await T.liquidar(`${dir}/libro`, { log }); }
 for (const x of leer(`${dir}/libro`)) log(x.seleccion, x.cuota, x.estado, x.detalle || '');
