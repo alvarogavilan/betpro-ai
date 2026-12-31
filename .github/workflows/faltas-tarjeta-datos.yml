@@ -1,0 +1,22 @@
+# Relato minuto a minuto (faltas y tarjetas) de las ligas con mercado de tarjeta por jugador (ESPN, público). SOLO descarga. scripts/comite/faltas_tarjeta/
+name: faltas-tarjeta-datos
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 44
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        l: ["eng.1,ger.dfb_pokal", "esp.1,eng.fa", "ita.1,ita.coppa_italia", "ger.1,uefa.nations,fifa.world", "fra.1,eng.league_cup", "eng.2", "uefa.champions,uefa.europa,uefa.europa.conf", "esp.2", "por.1,sco.1", "ned.1,bel.1", "usa.1", "bra.1", "mex.1,esp.copa_del_rey", "arg.1,tur.1"]
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/faltas_tarjeta }
+      - run: |
+          L="${{ matrix.l }}"; F="faltastarj__${L%%,*}.jsonl.gz"; echo "F=$F" >> "$GITHUB_ENV"
+          timeout 42m python3 -I scripts/comite/faltas_tarjeta/descarga.py "$L" 2023-07-01 2026-12-30 "$F"
+      - if: always()
+        run: gh release upload biblioteca-datos "$F" -R "${{ github.repository }}" --clobber
