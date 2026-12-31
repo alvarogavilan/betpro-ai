@@ -43,3 +43,12 @@ B: ninguna regla pasó a ciego; R1 abierta solo a título informativo. En A sali
 Precio: el último entre los minutos 55 y 60 desde la hora de inicio (descanso; antes de que arranque la 2.ª parte y después de que acabe la 1.ª), + 1,5 céntimos + comisión 0,03·p·(1−p). Se excluyen precios < 0,03 o > 0,97.
 Seis variantes: {empate al descanso → gana el local · pierde el local por 1 → no gana el visitante · cualquier marcador → gana el local} × {entre países, R1 · dentro de liga (Bolivia, Ecuador, Perú, Colombia, México), visitante de llano y D ≥ 2.000}. Control: las mismas con |D| < 500.
 Fases (solo hay 2026): ENTRENO hasta 30/04/2026 · ELEGIR hasta 31/08/2026 · CIEGO desde 01/09/2026. Mismo listón de paso (ROI > 0 en las dos y z conjunta ≥ 1). Con tan pocos meses, lo máximo que puede salir de aquí es «papel».
+
+# Resultado (31/12/2026): NO aprueba nada
+- **Deporte: el efecto existe y es grande.** Selecciones desde 1990: con D ≥ 3.000 m el local gana el 54,9 % y el Elo esperaba 27,3 % (n 71, z 4,8); con D 2.000-3.000, 59,5 % frente a 47,4 % (n 299, z 4,7). Clubes y selecciones ESPN: +8,6 puntos (z 4,5) y +20,9 puntos (z 6,1). Visitante acostumbrado: nada claro.
+- **Cuota: 33 combinaciones regla-apuesta con precio (21 previas, 6 en directo real, 6 estimadas). Previas: 0 pasan a ciego.** R1 informativa: gana el 59,9 % y la cuota decía 54,4 % (z 1,77); ganador +6,2 % (n 227, z 0,92), hándicap +2,9 % (z 0,47). El margen (6,2 %) se come el error.
+- D ≥ 3.000: ganador +24,9 % (n 62, z 1,92), hándicap +21,0 % (z 1,78), pero ENTRENO fue −11,9 % / −1,9 %: no pasó y su ciego se miró después de saberlo. Solo papel.
+- Directo real: en la 2.ª parte entre países, nada (n 15-29). «Dentro de liga, pierde por 1 → no gana el visitante» pasó con n 7; ciego +4,0 % (n 6): nada.
+- 2.ª parte del local, cuota ESTIMADA: +16,6 % (n 226, z 2,09); marca 1,03 goles y el modelo daba 0,90. Falta el precio real. Papel.
+- Rugby, meseta sudafricana contra extranjeros: +11,7 puntos totales a igualdad de equipos (n 326, z 10,9); en la costa +0,8. Sin línea histórica: registrar.
+- Desviación del protocolo: la altura por defecto de una ciudad sin entrada pasó de 300 a 100 m antes de mirar cuotas. R2 no tenía derecho a ciego y se miró al hacer el detalle de R1.

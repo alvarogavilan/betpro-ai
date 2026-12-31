@@ -55,3 +55,13 @@ E[['qG','q2','qN']]=R; hd=E.h1-E.a1; g2=(E.ph-E.h1)-(E.pa-E.a1); E['G']=E.ph>E.p
 for n,k,p,w in(('empate → gana el local',hd==0,'qG','G'),('pierde por 1 → no gana el visitante',hd==-1,'qN','N'),('pierde → gana la 2.ª parte',hd<0,'q2','S'),('siempre → el local gana la 2.ª parte',hd>-99,'q2','S')):
     for m,q in(('ALTURA',E[A1&k]),('control',E[CT&k])):
         c=1/(q[p]*1.06); u=pd.Series(np.where(q[w],c-1,-1.)); u26=u[(q.t>='2026-01-01').values]; print(f'  {n} · {m}: sale {q[w].mean()*100:.1f} % · modelo {q[p].mean()*100:.1f} % · {tx(u)}',f'· 2026: n {len(u26)} {u26.sum()*50:+.0f} €' if m=='ALTURA' else '')
+
+# Desglose del único que destaca (posterior a verlo: descriptivo, no es prueba) y 1.ª parte como contraste
+R=[]
+for r in E.itertuples():
+    a_,c_=lam(r.mh,r.mx,r.ma,r.to); M=np.outer(po(a_*.45),po(c_*.45)); i,k=np.indices(M.shape); R.append((M[i>k].sum(),(a_+c_)*.55,a_*.55,c_*.55))
+E[['q1','t2','l2','v2']]=R; E['F']=E.h1>E.a1; print('\nResultado de cada parte, visitante de llano y D ≥ 2.000 (cuota ESTIMADA)')
+fa=np.where(E.t<'2023-07-01',1,np.where(E.t<'2025-07-01',2,3))
+for n,p,w in(('1.ª parte','q1','F'),('2.ª parte','q2','S')):
+    for m in(6,8,10): print(' ',n,f'margen {m} %:',' | '.join(f'{t} {tx(pd.Series(np.where(z[w],1/(z[p]*(1+m/100))-1,-1.)))}' for t,z in(('ENTRENO',E[A1&(fa==1)]),('ELEGIR',E[A1&(fa==2)]),('CIEGO',E[A1&(fa==3)]),('TODO',E[A1]),('2026',E[A1&(E.t>='2026-01-01')]))))
+z=E[A1]; print('  goles 2.ª parte: reales',round(((z.ph-z.h1)+(z.pa-z.a1)).mean(),2),'· modelo',round(z.t2.mean(),2),'| local',round((z.ph-z.h1).mean(),2),'/',round(z.l2.mean(),2),'| visitante',round((z.pa-z.a1).mean(),2),'/',round(z.v2.mean(),2)); z=E[CT]; print('  control: reales',round(((z.ph-z.h1)+(z.pa-z.a1)).mean(),2),'· modelo',round(z.t2.mean(),2),'| local',round((z.ph-z.h1).mean(),2),'/',round(z.l2.mean(),2),'| visitante',round((z.pa-z.a1).mean(),2),'/',round(z.v2.mean(),2))
