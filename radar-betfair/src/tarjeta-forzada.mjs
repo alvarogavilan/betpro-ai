@@ -102,7 +102,7 @@ export function valorar({ equipo, P1, P2, R, otros = [], derbis = REGLAS.derbis 
   return { p1, p2, grande, puestoEquipo: k(equipo.id) + 1, nivel, europa: europa ? { f: europa.f, rival: europa.rival, copa: europa.copa } : null };
 }
 /** Lista de apercibidos con partido en los próximos `dias` días. */
-const PUESTO = [[/^G/, 'POR'], [/^(CD|SW|D$)/, 'CEN'], [/^(LB|RB|LWB|RWB|WB)/, 'LAT'], [/^DM/, 'MCD'], [/^CM/, 'MC'], [/^(LM|RM|AM|LW|RW)/, 'EXT'], [/^(CF|F|S$|ST|LF|RF)/, 'DEL']];
+const PUESTO = [[/^G/, 'POR'], [/^(CD|SW|D$)/, 'CEN'], [/^(LB|RB|LWB|RWB|WB)/, 'LAT'], [/^DM/, 'MCD'], [/^(CM|M$)/, 'MC'], [/^(LM|RM|AM|LW|RW)/, 'EXT'], [/^(CF|F|S$|ST|LF|RF)/, 'DEL']];
 /** Puesto de ESPN → puesto del modelo. */
 export const puestoDe = (x) => PUESTO.find(([r]) => r.test(x || ''))?.[1] || null;
 /** Edad, puesto y minutos y amarillas de las tres últimas temporadas de liga (ESPN). Las temporadas pasadas quedan en caché. */
@@ -171,7 +171,7 @@ function enMinuto(v, u, m, M) { let x = M.base[m].cte; for (const k in M.base[m]
 /** Probabilidad de que vea tarjeta desde ahora hasta el final, sabiendo que sigue en el campo y sin tarjeta. e = estado del directo, c = jugador de la lista.
  *  Modelo de scripts/comite/tarjeta_forzada/cuando (de 60 a 85; entre dos minutos se interpola y del 85 al 90 baja con el tiempo que queda). Lo que ESPN no da (árbitro, capitán, racha) va a su valor medio. */
 export function probabilidad(e, c, M = MODELO, R = REGLAS) {
-  const F = c.ficha || {}, pos = puestoDe(e.puesto) || puestoDe(F.puesto) || puestoDe(c.puesto) || 'MC', dentro = !!R.modelo.ligas[c.liga], ap = M.amarillas_por_minuto_posicion[pos], ed = ((F.edad || 26) - 26) / 5, g = Math.max(-3, Math.min(3, e.dif || 0)), ta = e.tarjetasEquipo || 0, tr = e.tarjetasRival || 0;
+  const F = c.ficha || {}, pos = puestoDe(e.puesto) || puestoDe(c.puesto) || puestoDe(F.puesto) || 'MC', dentro = !!R.modelo.ligas[c.liga], ap = M.amarillas_por_minuto_posicion[pos], ed = ((F.edad || 26) - 26) / 5, g = Math.max(-3, Math.min(3, e.dif || 0)), ta = e.tarjetasEquipo || 0, tr = e.tarjetasRival || 0;
   const v = { ...c.x, tasa: Math.log((((F.amarillas || 0) + 900 * ap) / ((F.minutos || 0) + 900)) * 90), ['p_' + pos]: 1, ed, ed2: ed * ed, casa: +!!e.casa, adif: Math.abs(c.x?.dif_el || 0), jo: (c.jornada || 19) / 38, exc: (c.lleva || 0) - 0.17 * (c.jornada || 19), ag: F.ag || 0.6,
     ta, tr, niv_t: (ta + tr) / 4 - 1, ra: e.rojasEquipo || 0, rr: e.rojasRival || 0, camb: e.cambios || 0, sup: +!!e.suplente, supm: e.suplente ? Math.max(0, e.min - e.entro) / 30 : 0, por_gana: +(pos === 'POR' && g > 0), ...(g ? { [(g < 0 ? 'm' : 'e') + Math.abs(g)]: 1 } : {}) };
   const s = c.siguiente, u = { una: 1, una_top: +c.grande, sig_gr: +!!(s && (s.grande || s.derbi)), sig_gr_top: +!!(c.grande && s && (s.grande || s.derbi)), sin_sig: +!s, le_conv: +(c.nivel === 'B' && !c.europa), jug: c.nivel === 'A' ? (dentro ? 1 : R.modelo.fueraDelAjuste) : 0 };
@@ -229,6 +229,10 @@ export async function liquidar(libro, { ahora = new Date(), f = globalThis.fetch
     try { const v = veredicto(await js(f, `${S}/${r.resolver.liga}/summary?event=${r.resolver.evento}`), r.resolver, r.enviado); if (!v) continue; Object.assign(r, v, { liquidado: ahora.toISOString() }); guardar(r); n++; log(`liquidada ${r.id}: ${v.estado} · ${v.detalle}`); } catch (e) { log(`liquidar ${r.id}: ${e.message}`); }
   } return n;
 }
+/** Última mirada antes de avisar: el marcador trae las tarjetas entre 10 y 25 s antes que el resumen (medido el 31/12/2026). Devuelve su minuto o null. */
+export async function tarjetaEnMarcador(c, f = globalThis.fetch) {
+  try { const e = ((await js(f, `${S}/${c.liga}/scoreboard`)).events || []).find((x) => String(x.id) === String(c.evento)); return (e && resumirEvento(e)?.t.find((t) => t[1] === String(c.jid))?.[0]) || null; } catch { return null; }
+}
 /** Cada cuántos segundos se mira un partido según el minuto. */
 export const ritmo = (min, A = AVISO) => (min >= A.ventana[0] - 3 ? 10 : 30);
 /** Una vuelta de vigilancia. V = memoria { fuera: Set, avisados: Set, retrasos: [], vistos: Set, prox: {evento: ms} }. Devuelve los avisos hechos. */
@@ -240,7 +244,7 @@ export async function vuelta(C, V, { ahora = () => Date.now(), f = globalThis.fe
     for (const k of r.keyEvents || []) { if (!/yellow|red card|substitution/i.test(k.type?.text || '')) continue; const id = `${ev}-${k.id}`; if (V.vistos.has(id)) continue; V.vistos.add(id); if (!nuevo && k.wallclock) V.retrasos.push({ q: /subst/i.test(k.type.text) ? 'cambio' : 'tarjeta', s: Math.round((t - Date.parse(k.wallclock)) / 1000) }); }
     let min = 0; for (const c of xs) {
       const e = estadoDe(r, c), d = decidir(c, e, A), k = `${ev}-${c.jid}`; min = Math.max(min, e?.min || 0); if (e?.estado === 'in' && e.min < 60) { continue; }
-      if (d.ya) { V.fuera.add(k); log(`${c.jugador}: se deja, ${d.no}`); } else if (d.cuota) { V.fuera.add(k); await avisar(c, e, d); hechos.push(c); } else if (V.motivo?.[k] !== d.no) { (V.motivo ||= {})[k] = d.no; log(`${c.jugador}: min ${e?.min} ${e?.gl}-${e?.gv}, ${d.no}`); }
+      if (d.ya) { V.fuera.add(k); log(`${c.jugador}: se deja, ${d.no}`); } else if (d.cuota) { V.fuera.add(k); const ya = await tarjetaEnMarcador(c, f); if (ya) { log(`${c.jugador}: se deja, ya tiene tarjeta (${ya}, marcador)`); continue; } await avisar(c, e, d); hechos.push(c); } else if (V.motivo?.[k] !== d.no) { (V.motivo ||= {})[k] = d.no; log(`${c.jugador}: min ${e?.min} ${e?.gl}-${e?.gv}, ${d.no}`); }
     }
     V.prox[ev] = ahora() + ritmo(min, A) * 1000 - 500;
   }));

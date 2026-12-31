@@ -80,7 +80,7 @@ test('liquidar: gana, pierde y nula si no daba tiempo', () => {
 });
 test('partido entero simulado: un aviso en papel, sin Telegram, y se liquida solo', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tarj-')), libro = path.join(dir, 'libro'); let t = T0 + 30 * 60e3, enviados = 0, mal = 0, consultas = 0;
-  const f = async (u) => { assert.match(u, /esp\.1\/summary\?event=9/); consultas++; if (consultas === 5) { mal++; return { ok: false, status: 429 }; } const s = (t - T0) / 1000, min = s < 2700 ? s / 60 : s < 3600 ? 45 : (s - 900) / 60, K = [['Yellow Card', 9, null, 50, 3900], ['Yellow Card', 7, null, 87, 6120]].filter((k) => k[4] < s - 20);
+  const f = async (u) => { if (/scoreboard/.test(u)) return { ok: true, status: 200, json: async () => ({ events: [] }) }; assert.match(u, /esp\.1\/summary\?event=9/); consultas++; if (consultas === 5) { mal++; return { ok: false, status: 429 }; } const s = (t - T0) / 1000, min = s < 2700 ? s / 60 : s < 3600 ? 45 : (s - 900) / 60, K = [['Yellow Card', 9, null, 50, 3900], ['Yellow Card', 7, null, 87, 6120]].filter((k) => k[4] < s - 20);
     return { ok: true, status: 200, json: async () => res({ min: Math.floor(Math.min(min, 90)), parte: s < 3600 ? 1 : 2, st: s > 6700 ? 'post' : 'in', K }) }; };
   const r = await T.directo(dir, libro, { f, log: () => {}, minutos: 300, enviar: async () => { enviados++; return true; }, sinc: () => {}, reloj: () => t, espera: async (ms) => { t += ms; }, L: { apercibidos: [C, { ...C, jid: '8', nivel: 'B' }, { ...C, jid: '5', sancionado: true }] } });
   assert.equal(enviados, 0); assert.equal(mal, 1); assert.equal(r.avisos, 1); const p = leer(libro); assert.equal(p.length, 1); assert.equal(p[0].papel, true); assert.equal(p[0].importe, 0); assert.equal(p[0].resolver.minuto, 78); assert.equal(cuenta(p[0]), false);
@@ -91,6 +91,10 @@ test('activo: se manda una vez, con número, y si Telegram falla se reintenta', 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tarj-')), libro = path.join(dir, 'libro'); let t = T0 + 95 * 60e3, n = 0; const f = async () => ({ ok: true, status: 200, json: async () => res({ min: 80 }) }); process.env.QUITAR_PAUSA_MANUAL = '1';
   await T.directo(dir, libro, { f, log: () => {}, activa: true, minutos: 40, enviar: async (x) => { n++; assert.ok(!/PAPEL/.test(x)); return n > 1; }, sinc: () => {}, reloj: () => t, espera: async (ms) => { t += ms; }, L: { apercibidos: [C] } });
   assert.equal(n, 2); const p = leer(libro); assert.equal(p.length, 1); assert.ok(p[0].num >= 1 && !p[0].papel); assert.equal(cuenta(p[0]), false);                // sin cuota confirmada no suma en el balance
+});
+test('última mirada al marcador: si ya sale la tarjeta, no se avisa', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tarj-')), libro = path.join(dir, 'libro'); let t = T0 + 95 * 60e3; const f = async (u) => ({ ok: true, status: 200, json: async () => (/scoreboard/.test(u) ? { events: [ev('9', C.inicio, 1, 2, { st: 'in', t: [["80'", 7, 1, 'A']] })] } : res({ min: 80 })) });
+  const r = await T.directo(dir, libro, { f, log: () => {}, minutos: 100, sinc: () => {}, reloj: () => t, espera: async (ms) => { t += ms; }, L: { apercibidos: [C] } }); assert.equal(r.avisos, 0); assert.equal(leer(libro).length, 0);
 });
 test('pendientes: solo los que están por jugarse o en juego', () => { const L = { apercibidos: [C, { ...C, jid: '8' }, { ...C, evento: '10', nivel: 'B' }] }, h = 3600e3; assert.equal(T.pendientes(L, T0 - 2 * h), 1); assert.equal(T.pendientes(L, T0 + h), 1); assert.equal(T.pendientes(L, T0 + 2 * h), 0); assert.equal(T.pendientes(L, T0 - 9 * h), 0); });
 test('el liquidador general también lo sabe', async () => {

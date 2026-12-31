@@ -1,12 +1,12 @@
 name: Tarjeta forzada · apercibidos y directo (en papel)
 # radar-betfair/src/tarjeta-forzada.mjs. Hace la lista de jugadores a una amarilla de la sanción y vigila en directo los partidos con candidatos.
-# EN PAPEL: no manda nada a Telegram mientras ACTIVA sea false en el código. Lo lanza el reloj; si no hay partidos acaba en un minuto.
+# EN PAPEL: no manda nada a Telegram (ACTIVA es false en el código y aquí no se dan las claves). Sin horario: solo a mano. Si no hay candidatos acaba en un minuto.
 on:
   workflow_dispatch:
     inputs:
       modo: { description: 'lista = solo la lista del día; directo = lista y vigilancia', default: 'directo' }
       duracion: { description: 'Minutos vigilando (máx. 340)', default: '340' }
-permissions: { contents: write, actions: write }
+permissions: { contents: write }
 concurrency: { group: tarjeta-forzada, cancel-in-progress: false }
 jobs:
   vigilar:
@@ -35,13 +35,4 @@ jobs:
           git add -A && git commit -qm "apercibidos $(date -u +%FT%H:%M)" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" tarjeta-forzada-datos
       - name: Directo (papel)
         if: env.MODO != 'lista'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
         run: node radar-betfair/src/tarjeta-forzada.mjs directo datos registro
-      - name: Encadenar otro turno si quedan partidos con candidatos
-        if: always() && env.MODO != 'lista'
-        run: |
-          [ $(( $(date +%s) - $(date -d "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID --jq .run_started_at)" +%s) )) -gt 1800 ] || { echo "turno corto: no encadeno"; exit 0; }
-          n=$(node radar-betfair/src/tarjeta-forzada.mjs pendientes datos); echo "pendientes: $n"; [ "${n:-0}" -gt 0 ] || exit 0
-          gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/tarjeta-forzada.yml/dispatches -f ref=main

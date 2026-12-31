@@ -13,7 +13,6 @@ export const TAREAS = [
   { w: 'app-web', horas: ['07:40'] },
   { w: 'poly-ganadores', horas: ['11:50'], inputs: { modo: 'diario' } },
   { w: 'jugadores-proximos', horas: ['11:55'] },
-  { w: 'tarjeta-forzada', horas: ['11:20', '17:05', '22:50'] },           // apercibidos y directo (papel); acaba solo si no hay partidos
   { w: 'comite-mensual', horas: ['10:17'], dia: 1 },
   { w: 'beisbol-tiempo', cada: 2, utc: [6, 23], meses: [2, 10] },         // calor en la MLB
   { w: 'ncaab-arbitros-papel', siempre: true, utc: [16, 5], meses: [11, 4], inputs: { modo: 'registro' } },   // árbitros, pista y descanso
