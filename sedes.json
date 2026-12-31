@@ -18287,5 +18287,32 @@
   "lon": -73.5764,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Dimitri Bagaric|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": null
+ },
+ "equipo|Chase Ferguson|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": null
+ },
+ "equipo|Corey Gaal|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": null
  }
 }
