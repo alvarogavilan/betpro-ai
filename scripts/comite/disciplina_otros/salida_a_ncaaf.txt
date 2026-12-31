@@ -1,0 +1,29 @@
+lineas 862 validas 793 patadas 57
+falta del ataque 52 de la defensa 684 sin equipo 0
+y     2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+half                                                                                    
+1.0      2     5     7    17    21    29    22    19    34    26    33    32    32    26
+2.0      1     5     8    33    15    31    27    21    58    35    45    40    28    32
+con linea y 1.a mitad 15648 signo de la linea: corr(hl, margen) -0.72
+puntos 1.a mitad = -2.02 + 0.598·esperado
+
+EFECTO: puntos menos lo esperado por la linea
+todos los partidos                           n31296  rival 1.a -0.00 (z-0.0)  rival 2.a +0.23 (z+5.2)  propio 1.a -0.00 (z-0.0)
+sancionado (targeting en 2.a, 2013-25)       n  272  rival 1.a +0.02 (z+0.0)  rival 2.a +0.09 (z+0.2)  propio 1.a -0.50 (z-1.0)
+  dos o mas sancionados                      n    8  rival 1.a -1.42 (z-0.5)  rival 2.a -2.16 (z-0.8)  propio 1.a -2.86 (z-0.9)
+  2013-2017                                  n   43  rival 1.a -1.87 (z-1.9)  rival 2.a +1.79 (z+1.4)  propio 1.a -1.64 (z-1.3)
+  2018-2020                                  n   61  rival 1.a +1.31 (z+1.2)  rival 2.a +0.23 (z+0.2)  propio 1.a -0.57 (z-0.7)
+  2021-2025                                  n  168  rival 1.a +0.04 (z+0.1)  rival 2.a -0.40 (z-0.7)  propio 1.a -0.19 (z-0.3)
+placebo: targeting en 1.a mitad              n  230  rival 1.a -0.73 (z-1.4)  rival 2.a -0.46 (z-1.0)  propio 1.a +0.48 (z+0.9)
+placebo: 2026 (regla nueva)                  n   26  rival 1.a +0.18 (z+0.1)  rival 2.a +0.84 (z+0.5)  propio 1.a -0.29 (z-0.2)
+
+APUESTAS
+A1 Más del total                               n   41  -25.4% z-1.72 | n   59  -12.5% z-1.01 | ciego n 166 (cerrado)  
+A2 hándicap contra el sancionado               n   43  +11.0% z+0.76 | n   61   +0.3% z+0.02 | ciego n 168 (cerrado)  
+A3 Menos en 2.a mitad (línea SBR)              n   27   -8.1% z-0.43 | n   46  +16.2% z+1.17 | ciego n  73 (cerrado)  
+signo hándicap 2.a -1.0
+A4 hándicap 2.a a favor del sancionado         n   29   -7.8% z-0.43 | n   46   -8.7% z-0.61 | ciego n  77 (cerrado)  
+A5 expulsado hoy en 1.a → Más 2.a              n   29   -1.3% z-0.07 | n   63  -19.6% z-1.65 | ciego n  67 (cerrado)  
+A6 expulsado hoy en 1.a → 2.a contra él        n   29   -7.8% z-0.43 | n   64   -1.3% z-0.11 | ciego n  68 (cerrado)  
+A7 Más 1.a mitad (línea ESTIMADA)              n   41  -20.8% z-1.40 | n   59   -6.2% z-0.49 | ciego n 166 (cerrado)  
+control A7, todos los partidos 2013-25: Más (15654, np.float64(-0.08793848217707936), np.float64(-11.53802596188898))

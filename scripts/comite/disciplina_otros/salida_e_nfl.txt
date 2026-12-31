@@ -1,0 +1,11 @@
+partidos 5671 sin arbitro {2006: 0, 2007: 0, 2008: 0, 2009: 0, 2010: 0, 2011: 0, 2012: 0, 2013: 0, 2014: 0, 2015: 0, 2016: 0, 2017: 0, 2018: 0, 2019: 0, 2020: 0, 2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0, 2026: 0}
+d: la media previa predice la de hoy r=+0.003; con puntos − línea r=-0.003 (n 5026)
+o: la media previa predice la de hoy r=+0.152; con puntos − línea r=-0.016 (n 5026)
+sal: la media previa predice la de hoy r=+0.021; con puntos − línea r=+0.008 (n 5026)
+falta de HOY con puntos − línea (sin poder saberlo antes): {'d': np.float64(0.107), 'nd': np.float64(0.118), 'o': np.float64(-0.057), 'sal': np.float64(0.121)}
+E1 interferencias alto → Más                   n  400   -4.3% z-0.89 | n  281   -0.7% z-0.12 | ciego n 264 (cerrado)  
+E1 interferencias bajo → Menos                 n  341   -1.0% z-0.19 | n  328   +4.6% z+0.86 | ciego n 320 (cerrado)  
+E2 sujeción ofensiva alto → Menos              n  492   -7.0% z-1.61 | n  280   -4.0% z-0.69 | ciego n 329 (cerrado)  
+E2 sujeción ofensiva bajo → Más                n  391   +1.2% z+0.24 | n  290   -4.4% z-0.78 | ciego n 332 (cerrado)  
+E3 saldo alto → Más                            n  420   +0.1% z+0.02 | n  268   -9.2% z-1.55 | ciego n 296 (cerrado)  
+E3 saldo bajo → Menos                          n  201   -8.8% z-1.29 | n  363   -6.5% z-1.28 | ciego n 325 (cerrado)  

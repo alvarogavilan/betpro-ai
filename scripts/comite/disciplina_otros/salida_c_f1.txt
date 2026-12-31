@@ -1,0 +1,27 @@
+piloto-carrera 6508 con parrilla 6050
+sin casar {'schumacher': 20, 'senna': 20, 'delarosa': 20, 'vandergarde': 19, 'fittipaldi': 2, 'karthikeyan': 1, 'dambrosio': 1, 'stroll': 1}
+
+EFECTO: sancionado frente a la media de quien sale en ese mismo puesto
+todos los sancionados                          n 164  puestos ganados sobre lo normal +3.32 (z+8.2)   top 10: 46% frente a 20% normal (z+7.2)
+clasificó ≤ 10.º                               n  90  puestos ganados sobre lo normal +3.66 (z+6.0)   top 10: 61% frente a 29% normal (z+6.4)
+forma ≤ 8 (5 últimas clasificaciones)          n  68  puestos ganados sobre lo normal +4.77 (z+6.6)   top 10: 68% frente a 28% normal (z+7.0)
+forma ≤ 5                                      n  38  puestos ganados sobre lo normal +5.07 (z+4.7)   top 10: 71% frente a 30% normal (z+5.4)
+forma 8-20                                     n  91  puestos ganados sobre lo normal +2.21 (z+4.8)   top 10: 30% frente a 14% normal (z+3.4)
+forma ≤ 8, circuito fácil                      n  33  puestos ganados sobre lo normal +4.14 (z+3.9)   top 10: 64% frente a 26% normal (z+4.3)
+forma ≤ 8, circuito difícil                    n  19  puestos ganados sobre lo normal +6.18 (z+4.2)   top 10: 84% frente a 31% normal (z+5.4)
+
+por tramo de salida (forma ≤ 8):
+           n  top10  top6  podio  normal10
+tr                                        
+(0, 10]   12   0.83  0.75   0.42      0.66
+(10, 15]  23   0.74  0.57   0.13      0.34
+(15, 25]  33   0.58  0.42   0.09      0.09
+
+Sancionados por circuito: {'Circuit de Spa-Francorchamps': 19, 'Autodromo Nazionale Monza': 18, 'Circuit of the Americas': 14, 'Silverstone Circuit': 13, 'Autodromo Jose Carlos Pace': 13, 'Red Bull Ring': 8, 'Suzuka International Racing Course': 7, 'Sochi Autodrom': 7}
+por año {2012: 18, 2013: 4, 2014: 14, 2015: 10, 2016: 15, 2017: 15, 2018: 12, 2019: 6, 2020: 4, 2021: 19, 2022: 27, 2023: 7, 2024: 8, 2025: 5}
+            f                          circ             piloto   q    gr  forma  position    status
+10 2025-06-15     Circuit Gilles-Villeneuve       Yuki Tsunoda  11  18.0   14.0      12.0    Lapped
+7  2025-07-06           Silverstone Circuit     Oliver Bearman   8  18.0   16.0      11.0  Finished
+4  2025-09-07     Autodromo Nazionale Monza     Lewis Hamilton   5  10.0    8.8       6.0  Finished
+6  2025-10-26  Autodromo Hermanos Rodriguez       Carlos Sainz   7  12.0   10.6      17.0   Retired
+13 2025-11-30  Lusail International Circuit  Gabriel Bortoleto  14  19.0   16.8      13.0  Finished
