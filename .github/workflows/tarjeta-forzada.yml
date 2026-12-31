@@ -1,0 +1,38 @@
+name: Tarjeta forzada · apercibidos y directo (en papel)
+# radar-betfair/src/tarjeta-forzada.mjs. Hace la lista de jugadores a una amarilla de la sanción y vigila en directo los partidos con candidatos.
+# EN PAPEL: no manda nada a Telegram (ACTIVA es false en el código y aquí no se dan las claves). La lanza el reloj (reloj.mjs) tres veces al día. Si no hay candidatos acaba en un minuto.
+on:
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'lista = solo la lista del día; directo = lista y vigilancia', default: 'directo' }
+      duracion: { description: 'Minutos vigilando (máx. 340)', default: '340' }
+permissions: { contents: write }
+concurrency: { group: tarjeta-forzada, cancel-in-progress: false }
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODO: ${{ inputs.modo || 'directo' }}
+      DURACION_MIN: ${{ inputs.duracion || '340' }}
+      APUESTA_MIN: ${{ vars.APUESTA_MIN || '50' }}
+      APUESTA_MAX: ${{ vars.APUESTA_MAX || '100' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: radar-betfair }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Traer el libro y los datos guardados
+        run: |
+          U="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 20 --branch registro-picks "$U" registro
+          git clone -q --depth 1 --branch tarjeta-forzada-datos "$U" datos || mkdir -p datos; rm -rf datos/.git
+      - name: Lista de apercibidos
+        run: |
+          node radar-betfair/src/tarjeta-forzada.mjs lista datos | tee -a "$GITHUB_STEP_SUMMARY"
+          cp -r datos subir && cd subir && git init -q -b tarjeta-forzada-datos && git config user.name betpro-biblioteca && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm "apercibidos $(date -u +%FT%H:%M)" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" tarjeta-forzada-datos
+      - name: Directo (papel)
+        if: env.MODO != 'lista'
+        run: node radar-betfair/src/tarjeta-forzada.mjs directo datos registro

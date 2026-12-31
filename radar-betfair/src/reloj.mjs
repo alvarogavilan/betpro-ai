@@ -16,6 +16,7 @@ export const TAREAS = [
   { w: 'comite-mensual', horas: ['10:17'], dia: 1 },
   { w: 'beisbol-tiempo', cada: 2, utc: [6, 23], meses: [2, 10] },         // calor en la MLB
   { w: 'ncaab-arbitros-papel', siempre: true, utc: [16, 5], meses: [11, 4], inputs: { modo: 'registro' } },   // árbitros, pista y descanso
+  { w: 'tarjeta-forzada', horas: ['11:20', '17:05', '22:50'] },            // tarjeta de jugador en directo (papel, sin Telegram)
   { w: 'directo-futbol', siempre: true, inputs: { duracion: '350' } },    // también liquida los resultados
 ];
 const ESPERA = 6 * 3600e3;      // una hora perdida se recupera hasta 6 h después; más tarde ya no

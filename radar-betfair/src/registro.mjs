@@ -84,7 +84,7 @@ export const esReal = (r) => !r.papel && r.tipo !== 'directo_lab';
 export const entradaDirecto = (q) => Math.ceil(q * 0.985 * 100) / 100;
 /** ¿Consta que se podía apostar a la cuota pedida? En el directo solo si el mercado (Smarkets) la pagaba en ese momento o si el usuario
  *  apuntó la suya: el 23/12/2026 se vio que en 38 de 41 avisos con precio el mercado pagaba menos de la mínima y aun así se sumaban. */
-export const precioConfirmado = (r) => (r.tipo === 'ncaab' && +(r.mercado || 0) >= entradaDirecto(+r.cuota)) || !['directo', 'ncaab'].includes(r.tipo) || +r.cuotaTomada > 1 || +(r.smarkets?.cuota || 0) >= entradaDirecto(+r.cuota);
+export const precioConfirmado = (r) => (r.tipo === 'ncaab' && +(r.mercado || 0) >= entradaDirecto(+r.cuota)) || !['directo', 'ncaab', 'tarjeta'].includes(r.tipo) || +r.cuotaTomada > 1 || +(r.smarkets?.cuota || 0) >= entradaDirecto(+r.cuota);
 /** Los que suman en el balance: con dinero y con el precio confirmado. */
 export const cuenta = (r) => esReal(r) && precioConfirmado(r);
 /** Número que le toca al siguiente pick con dinero de ese día (hora de Madrid). */

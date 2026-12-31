@@ -21,7 +21,7 @@ const eu = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x)).toLocaleStri
 const c2 = (x) => Number(x).toFixed(2).replace('.', ',');
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
-const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', pista: '🏟️ Pista NCAAB', descanso: '⏸️ Descanso NCAAB', beisbol: '⚾ Béisbol', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
+const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', pista: '🏟️ Pista NCAAB', descanso: '⏸️ Descanso NCAAB', beisbol: '⚾ Béisbol', tarjeta: '🟨 Tarjeta de jugador', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
 async function json(fetchFn, url) {
   const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
@@ -119,6 +119,10 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
   if (r.tipo === 'ncaab' || r.tipo === 'pista' || r.tipo === 'descanso') {   // árbitros, pista y descanso: total de puntos con el resumen de ESPN del propio partido
     let j; try { j = await json(fetchFn, `${ESPN}/basketball/mens-college-basketball/summary?event=${R.evento}`); } catch { return null; }
     return (await import('./ncaab-aviso.mjs')).veredicto(j, R);
+  }
+  if (r.tipo === 'tarjeta') {   // tarjeta forzada: ¿vio tarjeta el jugador después del aviso?
+    let j; try { j = await json(fetchFn, `${ESPN}/soccer/${R.liga}/summary?event=${R.evento}`); } catch { return null; }
+    return (await import('./tarjeta-forzada.mjs')).veredicto(j, R, r.enviado);
   }
   if (r.tipo === 'beisbol') {   // frío, viento y calor: total de carreras con el resumen de ESPN
     let j; try { j = await json(fetchFn, `${ESPN}/baseball/${R.liga}/summary?event=${R.evento}`); } catch { return null; }
