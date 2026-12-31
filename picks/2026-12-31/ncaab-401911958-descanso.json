@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401911958-descanso",
+ "tipo": "descanso",
+ "enviado": "2026-12-31T20:49:40.224Z",
+ "inicio": "2026-12-31T20:00:00.000Z",
+ "partido": "Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers",
+ "seleccion": "Más de 134,5 puntos (descanso)",
+ "cuota": 1.49,
+ "importe": 50,
+ "estado": "pendiente",
+ "resolver": {
+  "evento": "401911958",
+  "linea": 134.5,
+  "lado": "OVER",
+  "otras": [
+   136.5,
+   138.5
+  ]
+ },
+ "num": 5,
+ "msg": 478
+}
