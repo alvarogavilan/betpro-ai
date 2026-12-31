@@ -1,0 +1,13 @@
+partidos 407
+female ODI MESETA n 29 · gana Sudáfrica 60.0 % de 25 con ganador (±20) · 1.ª entrada 225 · carreras por 100 bolas 78.4 · seises por 100 bolas 0.57 · bolas por wicket 38.3
+female ODI costa  n 15 · gana Sudáfrica 42.9 % de 14 con ganador (±27) · 1.ª entrada 215 · carreras por 100 bolas 71.3 · seises por 100 bolas 0.41 · bolas por wicket 35.0
+female T20 MESETA n 23 · gana Sudáfrica 57.1 % de 21 con ganador (±22) · 1.ª entrada 150 · carreras por 100 bolas 124.4 · seises por 100 bolas 2.58 · bolas por wicket 21.0
+female T20 costa  n 25 · gana Sudáfrica 52.2 % de 23 con ganador (±21) · 1.ª entrada 127 · carreras por 100 bolas 105.7 · seises por 100 bolas 1.51 · bolas por wicket 20.2
+female Test MESETA n 1 · gana Sudáfrica 0.0 % de 1 con ganador (±100) · 1.ª entrada 395 · carreras por 100 bolas 59.1 · seises por 100 bolas 0.18 · bolas por wicket 43.5
+female Test costa  n 0 · gana Sudáfrica nan % de 0 con ganador (±100) · 1.ª entrada nan · carreras por 100 bolas nan · seises por 100 bolas nan · bolas por wicket nan
+male ODI MESETA n 71 · gana Sudáfrica 60.9 % de 69 con ganador (±12) · 1.ª entrada 277 · carreras por 100 bolas 94.8 · seises por 100 bolas 1.98 · bolas por wicket 37.9
+male ODI costa  n 76 · gana Sudáfrica 67.1 % de 70 con ganador (±12) · 1.ª entrada 255 · carreras por 100 bolas 84.9 · seises por 100 bolas 1.32 · bolas por wicket 37.1
+male T20 MESETA n 42 · gana Sudáfrica 47.6 % de 42 con ganador (±15) · 1.ª entrada 182 · carreras por 100 bolas 147.8 · seises por 100 bolas 6.83 · bolas por wicket 18.9
+male T20 costa  n 36 · gana Sudáfrica 42.9 % de 35 con ganador (±17) · 1.ª entrada 163 · carreras por 100 bolas 134.1 · seises por 100 bolas 4.98 · bolas por wicket 18.8
+male Test MESETA n 37 · gana Sudáfrica 74.3 % de 35 con ganador (±17) · 1.ª entrada 311 · carreras por 100 bolas 56.5 · seises por 100 bolas 0.37 · bolas por wicket 49.8
+male Test costa  n 52 · gana Sudáfrica 63.0 % de 46 con ganador (±15) · 1.ª entrada 333 · carreras por 100 bolas 53.7 · seises por 100 bolas 0.36 · bolas por wicket 57.2

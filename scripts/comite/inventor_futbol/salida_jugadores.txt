@@ -1,0 +1,26 @@
+titulares 976893 marca 0.103
+e   (0.00717, 0.024]  (0.024, 0.0309]  (0.0309, 0.0389]  (0.0389, 0.0487]  (0.0487, 0.0618]  (0.0618, 0.0834]  (0.0834, 0.122]  (0.122, 0.175]  (0.175, 0.249]  (0.249, 0.649]
+e              0.019            0.027             0.035             0.044             0.055             0.072            0.101           0.147           0.209           0.322
+yg             0.021            0.028             0.036             0.042             0.054             0.071            0.104           0.146           0.205           0.323
+J01 contra su ex club                                      n  12252 real 0.109 esperado 0.114 cociente 0.96 z -1.85 | épocas 0.98 0.95 0.93
+J01 … solo delanteros y extremos                           n   4684 real 0.201 esperado 0.211 cociente 0.95 z -1.75 | épocas 1.01 0.92 0.91
+idea 30: tarjeta contra su ex club                         n  12252 real 0.173 esperado 0.171 cociente 1.01 z +0.60 | épocas 1.05 0.97 1.01
+J02 a tiro del máximo goleador, 2 últimas jornadas         n    339 real 0.513 esperado 0.418 cociente 1.23 z +3.59 | épocas 1.27 1.14 1.26
+   control: lo mismo de la 3.ª a la 10.ª por el final      n   1513 real 0.447 esperado 0.408 cociente 1.10 z +3.19 | épocas 1.13 1.07 1.09
+J03 a un gol de 10, 15, 20, 25, 30 en liga                 n   8213 real 0.334 esperado 0.311 cociente 1.08 z +4.77 | épocas 1.09 1.05 1.08
+J03 a un gol de 50 o 100 con el club                       n    725 real 0.280 esperado 0.301 cociente 0.93 z -1.29 | épocas 1.11 0.85 0.90
+   control: 8, 13, 18, 23 y 11, 16, 21                     n  15463 real 0.329 esperado 0.306 cociente 1.08 z +6.39 | épocas 1.11 1.07 1.03
+J04 el día de su cumpleaños                                n   2714 real 0.104 esperado 0.099 cociente 1.04 z +0.76 | épocas 1.09 0.95 1.07
+J04 de 1 a 3 días después                                  n   8089 real 0.103 esperado 0.104 cociente 0.99 z -0.29 | épocas 1.04 0.98 0.94
+J05 lanzador suplente con el titular fuera                 n  27921 real 0.231 esperado 0.209 cociente 1.10 z +9.21 | épocas 1.12 1.12 1.07
+   referencia: lanzador titular en el once                 n  43429 real 0.284 esperado 0.247 cociente 1.15 z +18.76 | épocas 1.17 1.16 1.12
+   marca de penalti: sustituto 0.055, resto de su perfil
+J06 primer once con el club nuevo (≥ 2.000 min de historia) n  12075 real 0.100 esperado 0.114 cociente 0.88 z -4.98 | épocas 0.94 0.93 0.77
+   delanteros                                              n   3844 real 0.189 esperado 0.223 cociente 0.85 z -5.13 | épocas 0.88 0.89 0.78
+J07 contra portero suplente                                n  95207 real 0.107 esperado 0.103 cociente 1.04 z +4.10 | épocas 1.04 1.04 1.04
+J07 contra tercer portero o debutante                      n  15035 real 0.114 esperado 0.106 cociente 1.07 z +3.23 | épocas 1.09 1.06 1.07
+E03 despedida: últimos 8 días en el club, ≥ 200 partidos, mayo n    475 real 0.128 esperado 0.124 cociente 1.04 z +0.33 | épocas 0.88 0.95 1.07
+E01 lesión y cambio antes del 25: n 4121 | marca 1.16 (esp. 1.19, z -1.98) | encaja 1.25 (esp. 1.21, z +2.30) | goles 2.41 (esp. 2.40, z +0.27)
+   control: partidos cualesquiera desde el min 12: n 6445 | marca 1.24 (esp. 1.28, z -2.72) | encaja 1.23 (esp. 1.26, z -2.40) | goles 2.47 (esp. 2.54, z -3.58)
+E02 expulsan al portero: n 306 | marca 0.53 (esp. 0.78, z -5.99) | encaja 1.53 (esp. 0.86, z +10.08) | goles 2.05 (esp. 1.64, z +5.36)
+   expulsan a un jugador de campo: n 7280 | marca 0.36 (esp. 0.61, z -33.02) | encaja 1.07 (esp. 0.68, z +33.26) | goles 1.44 (esp. 1.29, z +10.64)

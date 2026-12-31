@@ -19,6 +19,8 @@ F=[('conmebol.libertadores',2003),('conmebol.sudamericana',2003),('fifa.worldq.c
    ('concacaf.leagues.cup',2019),('concacaf.central.american.cup',2023),('caf.champions',2009),('caf.confed',2009),('fifa.worldq.concacaf',2004),('concacaf.gold',2005),('concacaf.nations.league',2018),
    ('fifa.wcq.ply',2026),('fifa.worldq.caf',2006),('caf.nations_qual',2008),('caf.nations',2008),('fifa.friendly',2008),('fifa.worldq.afc',2008),('afc.cupq',2008),('afc.asian.cup',2011),('fifa.world',2006)]
 R=[(x,2008) for x in('270557','242041','289234','244293','270555','268565','271937','272073','289277')]
+import os
+if os.environ.get('DOM')=='si': F=[(x,2021) for x in('bol.1','ecu.1','per.1','col.1','mex.1')]; R=[]   # solo minutos de los goles de las ligas con equipos de altura
 T=[('soccer',l,y) for l,a in F for y in range(a,2028)]+[('rugby',l,y) for l,a in R for y in range(a,2028)]
 def ev(e):
     c=e['competitions'][0]; st=c.get('status') or e.get('status') or {}; v=c.get('venue') or e.get('venue') or {}
@@ -46,7 +48,7 @@ with gzip.open(OUT,'wt') as f, ThreadPoolExecutor(8) as ex:
             for e in v:
                 try: z=ev(e); P[z['id']]=z
                 except Exception: C['malo']+=1
-        if s=='soccer' and y>=2019: L=list(ex.map(cuota,[(l,p) for p in P.values()]))
+        if s=='soccer' and y>=2019 and R: L=list(ex.map(cuota,[(l,p) for p in P.values()]))
         else: L=list(P.values())
         for p in L: f.write(json.dumps(dict(s=s,l=l,y=y,**p),separators=(',',':'),ensure_ascii=False)+'\n')
         f.flush(); print(s,l,y,'partidos',len(P),'con cuota',sum(bool(p.get('od')) for p in L),'con sede',sum(bool(p['vc']) for p in L),'con goles',sum(bool(p['det']) for p in L),flush=True)

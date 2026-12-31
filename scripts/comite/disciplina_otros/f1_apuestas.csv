@@ -1,0 +1,54 @@
+mercado,sanc,f,piloto,circ,q,gr,pos,bid,ask,si,gs,gn
+RACEPODIUM,True,2025-09-07,Lewis Hamilton,Autodromo Nazionale Monza,5,10.0,6.0,0.04,0.07,False,-1.0,0.038758143863847926
+RACEPODIUM,True,2025-10-26,Carlos Sainz,Autodromo Hermanos Rodriguez,7,12.0,17.0,0.02,0.05,False,-1.0,
+TOP10,True,2026-07-19,Isack Hadjar,Circuit de Spa-Francorchamps,10,21.0,6.0,0.68,0.72,True,0.3621899655638377,-1.0
+TOP5,True,2026-07-19,Isack Hadjar,Circuit de Spa-Francorchamps,10,21.0,6.0,0.04,0.08,False,-1.0,0.038758143863847926
+RACEPODIUM,True,2026-07-19,Isack Hadjar,Circuit de Spa-Francorchamps,10,21.0,6.0,0.0,0.02,False,-1.0,
+TOP10,True,2026-07-19,Lando Norris,Circuit de Spa-Francorchamps,3,13.0,7.0,0.85,0.9,True,0.10338739931589978,-1.0
+TOP5,True,2026-07-19,Lando Norris,Circuit de Spa-Francorchamps,3,13.0,7.0,0.45,0.49,False,-1.0,0.7626580883973029
+RACEPODIUM,True,2026-07-19,Lando Norris,Circuit de Spa-Francorchamps,3,13.0,7.0,0.14,0.19,False,-1.0,0.1515059394676358
+TOP10,True,2026-09-06,Liam Lawson,Autodromo Nazionale Monza,14,23.0,14.0,0.3,0.39,False,-1.0,0.39918847068700164
+TOP5,True,2026-09-06,Liam Lawson,Autodromo Nazionale Monza,14,23.0,14.0,0.02,0.14,False,-1.0,
+RACEPODIUM,True,2026-09-06,Liam Lawson,Autodromo Nazionale Monza,14,23.0,14.0,0.0,0.01,False,-1.0,
+TOP10,True,2026-09-06,Kimi Antonelli,Autodromo Nazionale Monza,7,19.0,1.0,0.8,0.88,True,0.1268976957195918,-1.0
+TOP5,True,2026-09-06,Kimi Antonelli,Autodromo Nazionale Monza,7,19.0,1.0,0.49,0.52,True,0.8605620385806143,-1.0
+RACEPODIUM,True,2026-09-06,Kimi Antonelli,Autodromo Nazionale Monza,7,19.0,1.0,0.2,0.22,True,3.310121890247056,-1.0
+TOP10,True,2026-09-26,Carlos Sainz,Baku City Circuit,9,16.0,10.0,0.25,0.27,True,2.5236454226084137,-1.0
+TOP5,True,2026-09-26,Carlos Sainz,Baku City Circuit,9,16.0,10.0,0.02,0.11,False,-1.0,
+RACEPODIUM,True,2026-09-26,Carlos Sainz,Baku City Circuit,9,16.0,10.0,0.0,0.01,False,-1.0,
+TOP10,True,2026-09-26,Pierre Gasly,Baku City Circuit,7,12.0,18.0,0.64,0.68,False,-1.0,1.658669389144121
+TOP5,True,2026-09-26,Pierre Gasly,Baku City Circuit,7,12.0,18.0,0.08,0.15,False,-1.0,0.08090346234997055
+RACEPODIUM,True,2026-09-26,Pierre Gasly,Baku City Circuit,7,12.0,18.0,0.02,0.04,False,-1.0,
+TOP10,True,2026-09-26,Charles Leclerc,Baku City Circuit,2,7.0,4.0,0.81,0.85,True,0.16424600518089474,-1.0
+TOP5,True,2026-09-26,Charles Leclerc,Baku City Circuit,2,7.0,4.0,0.62,0.66,True,0.47992920018706303,-1.0
+RACEPODIUM,True,2026-09-26,Charles Leclerc,Baku City Circuit,2,7.0,4.0,0.41,0.43,False,-1.0,0.6476283214127423
+TOP10,True,2026-10-04,Isack Hadjar,Sepang International Circuit,3,8.0,5.0,0.79,0.85,True,0.16424600518089474,-1.0
+TOP5,True,2026-10-04,Isack Hadjar,Sepang International Circuit,3,8.0,5.0,0.55,0.63,True,0.5472283724550027,-1.0
+RACEPODIUM,True,2026-10-04,Isack Hadjar,Sepang International Circuit,3,8.0,5.0,0.2,0.25,False,-1.0,0.2327416173570019
+TOP10,True,2026-10-11,George Russell,Marina Bay Street Circuit,6,19.0,9.0,0.71,0.76,True,0.2940494430411197,-1.0
+TOP5,True,2026-10-11,George Russell,Marina Bay Street Circuit,6,19.0,9.0,0.31,0.34,False,-1.0,0.41849404161577825
+RACEPODIUM,True,2026-10-11,George Russell,Marina Bay Street Circuit,6,19.0,9.0,0.05,0.07,False,-1.0,0.04896021818372543
+TOP10,True,2026-10-25,Arvid Lindblad,Circuit of the Americas,9,14.0,12.0,0.35,0.42,False,-1.0,0.5016706085520141
+TOP5,True,2026-10-25,Arvid Lindblad,Circuit of the Americas,9,14.0,12.0,0.01,0.06,False,-1.0,
+RACEPODIUM,True,2026-10-25,Arvid Lindblad,Circuit of the Americas,9,14.0,12.0,0.0,0.06,False,-1.0,
+TOP10,True,2026-11-08,Max Verstappen,Autodromo Jose Carlos Pace,16,21.0,2.0,0.81,0.82,True,0.20433754209159716,-1.0
+TOP5,True,2026-11-08,Max Verstappen,Autodromo Jose Carlos Pace,16,21.0,2.0,0.56,0.63,True,0.5472283724550027,-1.0
+RACEPODIUM,True,2026-11-08,Max Verstappen,Autodromo Jose Carlos Pace,16,21.0,2.0,0.42,0.46,True,1.0947321675450579,-1.0
+TOP10,True,2026-11-08,George Russell,Autodromo Jose Carlos Pace,2,7.0,4.0,0.83,0.86,True,0.1515059394676358,-1.0
+TOP5,True,2026-11-08,George Russell,Autodromo Jose Carlos Pace,2,7.0,4.0,0.64,0.74,True,0.3271963772847686,-1.0
+RACEPODIUM,True,2026-11-08,George Russell,Autodromo Jose Carlos Pace,2,7.0,4.0,0.39,0.4,False,-1.0,0.5957794824248827
+TOP10,True,2026-11-08,Charles Leclerc,Autodromo Jose Carlos Pace,4,14.0,8.0,0.81,0.87,True,0.1390598427869605,-1.0
+TOP5,True,2026-11-08,Charles Leclerc,Autodromo Jose Carlos Pace,4,14.0,8.0,0.49,0.54,False,-1.0,0.8957597541578751
+RACEPODIUM,True,2026-11-08,Charles Leclerc,Autodromo Jose Carlos Pace,4,14.0,8.0,0.19,0.2,False,-1.0,0.2183636644967609
+TOP10,True,2026-11-08,Lewis Hamilton,Autodromo Jose Carlos Pace,11,20.0,9.0,0.8,0.83,True,0.19065053573320861,-1.0
+TOP5,True,2026-11-08,Lewis Hamilton,Autodromo Jose Carlos Pace,11,20.0,9.0,0.45,0.54,False,-1.0,0.7626580883973029
+RACEPODIUM,True,2026-11-08,Lewis Hamilton,Autodromo Jose Carlos Pace,11,20.0,9.0,0.15,0.18,False,-1.0,0.16424600518089477
+TOP10,True,2026-11-22,Kimi Antonelli,Las Vegas Street Circuit,1,6.0,4.0,0.87,0.92,True,0.08090346234997055,-1.0
+TOP5,True,2026-11-22,Kimi Antonelli,Las Vegas Street Circuit,1,6.0,4.0,0.82,0.87,True,0.1390598427869605,-1.0
+RACEPODIUM,True,2026-11-22,Kimi Antonelli,Las Vegas Street Circuit,1,6.0,4.0,0.64,0.65,False,-1.0,1.658669389144121
+TOP10,True,2026-11-22,Oscar Piastri,Las Vegas Street Circuit,7,17.0,3.0,0.69,0.71,True,0.3804280155104892,-1.0
+TOP5,True,2026-11-22,Oscar Piastri,Las Vegas Street Circuit,7,17.0,3.0,0.15,0.19,True,3.980749403555259,-1.0
+RACEPODIUM,True,2026-11-22,Oscar Piastri,Las Vegas Street Circuit,7,17.0,3.0,0.03,0.04,True,22.425787106446773,
+TOP10,True,2026-11-22,Liam Lawson,Las Vegas Street Circuit,8,23.0,14.0,0.62,0.64,False,-1.0,1.522118983485165
+TOP5,True,2026-11-22,Liam Lawson,Las Vegas Street Circuit,8,23.0,14.0,0.09,0.1,False,-1.0,0.09202136430597124
+RACEPODIUM,True,2026-11-22,Liam Lawson,Las Vegas Street Circuit,8,23.0,14.0,0.0,0.03,False,-1.0,

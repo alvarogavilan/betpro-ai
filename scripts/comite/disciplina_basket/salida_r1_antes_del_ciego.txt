@@ -1,0 +1,30 @@
+fases: ENTRENO <1/7/26 | ELEGIR 1/10-14/11/26 | CIEGO 15/11-21/12/26
+R1 a +90 s                                    +13.3% n 171 z+1.84 |  +17.4% n 186 z+2.46 | todo  +15.4% n 357 z+3.05
+control sin faltas, mismo instante             +0.5% n1001 z+0.16 |   -8.5% n 958 z-2.71 | todo   -3.9% n1959 z-1.76
+R1 a +30 s (misma línea)                      +16.9% n 169 z+2.19 |  +17.0% n 186 z+2.42 | todo  +17.0% n 355 z+3.26
+R1 a +300 s (misma línea)                      +5.8% n 163 z+0.86 |   +6.5% n 186 z+0.99 | todo   +6.2% n 349 z+1.31
+R1 a +600 s (misma línea)                      +0.4% n 156 z+0.07 |   +2.0% n 184 z+0.31 | todo   +1.3% n 340 z+0.28
+R1 a +180 s                                   +11.4% n 166 z+1.62 |  +13.9% n 186 z+2.00 | todo  +12.7% n 352 z+2.57
+R1 precio 3 % peor                            +10.2% n 171 z+1.44 |  +14.1% n 186 z+2.05 | todo  +12.2% n 357 z+2.48
+R1 precio 2 ¢ peor                             +9.2% n 171 z+1.32 |  +13.1% n 186 z+1.93 | todo  +11.2% n 357 z+2.32
+R1 precio del Menos 0.2-0.4                   -12.6% n  35 z-0.54 |   +3.1% n  24 z+0.11 | todo   -6.2% n  59 z-0.35
+R1 precio del Menos 0.4-0.5                   +11.1% n  42 z+0.70 |  +22.5% n  58 z+1.66 | todo  +17.7% n 100 z+1.72
+R1 precio del Menos 0.5-0.6                   +18.4% n  47 z+1.52 |  +25.9% n  59 z+2.24 | todo  +22.6% n 106 z+2.70
+R1 precio del Menos 0.6-0.85                  +24.2% n  60 z+3.74 |   +7.8% n  60 z+0.85 | todo  +16.0% n 120 z+2.83
+R1 V3 pts, 2 en 1.er cuarto                   +15.9% n  78 z+1.49 |  +14.6% n  84 z+1.44 | todo  +15.2% n 162 z+2.08
+R1 V3 pts, 3 en 1.ª parte                     +10.2% n  61 z+0.81 |  +20.7% n  66 z+1.77 | todo  +15.7% n 127 z+1.82
+R1 V3 pts, 4 antes de acabar el 3.º           +13.2% n  32 z+0.96 |  +17.8% n  36 z+1.18 | todo  +15.6% n  68 z+1.54
+acierto 0.639 precio medio 0.532 cuota media 1.92 jugadores 144
+fecha
+2025-12      +nan% n   3 z+0.00
+2026-01      +nan% n   8 z+0.00
+2026-02      +nan% n  15 z+0.00
+2026-03     +24.8% n  44 z+1.52
+2026-04      +8.3% n  48 z+0.67
+2026-05      +2.3% n  43 z+0.15
+2026-06      +nan% n  10 z+0.00
+2026-10     +15.0% n 105 z+1.69
+2026-11     +20.4% n  81 z+1.76
+sin los 3 mejores días  +12.8% n 321 z+2.38
+sin los 3 mejores jugadores  +10.1% n 332 z+1.96
+500 mitades al azar: positivas 0.998

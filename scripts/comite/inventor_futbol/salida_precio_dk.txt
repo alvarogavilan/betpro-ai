@@ -1,0 +1,22 @@
+titulares con cuota 31867 2026-06-11 19:00:00+00:00 2026-12-21 20:45:00+00:00
+b         (1.0, 1.7]  (1.7, 2.2]  (2.2, 2.8]  (2.8, 3.5]  (3.5, 4.5]  (4.5, 6.0]  (6.0, 8.0]  (8.0, 12.0]  (12.0, 20.0]  (20.0, 61.0]
+n            168.000     721.000    1691.000    2694.000    3461.000    3970.000    3071.000     5404.000      6538.000      4149.000
+marca          0.661       0.441       0.320       0.246       0.181       0.129       0.090        0.058         0.035         0.030
+ROI            0.024      -0.122      -0.189      -0.224      -0.279      -0.314      -0.359       -0.409        -0.445        -0.201
+necesita       0.980       1.140       1.230       1.290       1.390       1.460       1.560        1.690         1.800         1.250
+todos                                        n  31867 marca 0.117 (misma cuota 0.117, cociente 1.00, z +0.00) ROI -32.2 % z -21.96 · cuota mediana 8.50 · 50 €: -513825 €
+J07 contra portero suplente                  n   2116 marca 0.117 (misma cuota 0.121, cociente 0.97, z -0.59) ROI -39.8 % z -7.90 · cuota mediana 8.00 · 50 €: -42146 €
+J07 … delanteros con cuota ≤ 4,5             n    623 marca 0.257 (misma cuota 0.259, cociente 0.99, z -0.14) ROI -23.8 % z -4.42 · cuota mediana 3.30 · 50 €: -7428 €
+J05 lanzador suplente, titular fuera         n     79 marca 0.316 (misma cuota 0.269, cociente 1.18, z +1.00) ROI -13.6 % z -0.87 · cuota mediana 3.00 · 50 €: -538 €
+   lanzador titular                          n    544 marca 0.392 (misma cuota 0.320, cociente 1.22, z +3.79) ROI +2.4 % z +0.39 · cuota mediana 2.70 · 50 €: +647 €
+J03 a un gol de 10, 15 o 20                  n     50 marca 0.500 (misma cuota 0.402, cociente 1.24, z +1.47) ROI +9.9 % z +0.60 · cuota mediana 2.10 · 50 €: +248 €
+   control 8, 13, 11                         n     99 marca 0.455 (misma cuota 0.400, cociente 1.14, z +1.15) ROI -4.5 % z -0.40 · cuota mediana 2.25 · 50 €: -221 €
+J03b a un gol de 5                           n    519 marca 0.291 (misma cuota 0.252, cociente 1.15, z +2.10) ROI -12.8 % z -1.99 · cuota mediana 3.20 · 50 €: -3325 €
+
+P21: DraftKings solo guarda el lado Más; 1.ª parte tras el parón
+  Más de 0.5 parón=True: n 242 sale 0.727 implícita con margen 0.600 ROI Más +55.0 %
+  Más de 0.5 parón=False: n 3235 sale 0.722 implícita con margen 0.598 ROI Más +48.7 %
+  Más de 1.5 parón=True: n 176 sale 0.352 implícita con margen 0.536 ROI Más -31.1 %
+  Más de 1.5 parón=False: n 2537 sale 0.350 implícita con margen 0.515 ROI Más -27.0 %
+P03 en DraftKings (cierre), Más 2,5, portero suplente=True: n 567 ROI -8.0 % z -2.11
+P03 en DraftKings (cierre), Más 2,5, portero suplente=False: n 3764 ROI -4.5 % z -2.98

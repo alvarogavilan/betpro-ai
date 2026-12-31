@@ -1,0 +1,7 @@
+partidos 2087 casados 1940
+goles en los 5 minutos siguientes {'F1': {'size': 19, 'mean': 0.58}, 'F2': {'size': 664, 'mean': 0.74}} (lo normal ≈ 0,5)
+
+F1 Más                                         n    4  +13.6% z+0.33 | n    7  -21.8% z-0.59 | ciego n   6 (cerrado)  
+F1 ganador con ventaja                         n    4  -16.6% z-0.34 | n    6  +35.9% z+1.09 | ciego n   4 (cerrado)  
+F2 Más                                         n  141  -17.7% z-2.55 | n  256   -4.8% z-0.88 | ciego n 198 (cerrado)  
+F2 ganador con ventaja                         n  173  -11.3% z-1.57 | n  221  +29.0% z+2.07 | ciego n 167 (cerrado)  
