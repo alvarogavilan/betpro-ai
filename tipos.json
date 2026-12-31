@@ -1,23 +1,23 @@
 {
  "table_tennis_match": {
-  "eventos": 13371,
+  "eventos": 13389,
   "registrado": true,
-  "ultimo": "2026-12-31T22:38:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "basketball_match": {
-  "eventos": 2572,
+  "eventos": 2584,
   "registrado": true,
-  "ultimo": "2026-12-31T22:18:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "ice_hockey_match": {
-  "eventos": 1140,
+  "eventos": 1146,
   "registrado": true,
-  "ultimo": "2026-12-31T22:18:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "current_affairs": {
-  "eventos": 88,
+  "eventos": 94,
   "registrado": false,
-  "ultimo": "2026-12-31T22:18:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "greyhound_racing_race": {
   "eventos": 7414,
@@ -25,9 +25,9 @@
   "ultimo": "2026-12-31T17:17:48Z"
  },
  "horse_racing_race": {
-  "eventos": 5332,
+  "eventos": 5334,
   "registrado": true,
-  "ultimo": "2026-12-31T22:38:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "american_football_match": {
   "eventos": 172,
@@ -50,9 +50,9 @@
   "ultimo": "2026-12-30T17:55:35Z"
  },
  "tennis_match": {
-  "eventos": 981,
+  "eventos": 985,
   "registrado": true,
-  "ultimo": "2026-12-31T22:38:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "darts_match": {
   "eventos": 219,
@@ -60,9 +60,9 @@
   "ultimo": "2026-12-30T21:56:31Z"
  },
  "generic": {
-  "eventos": 125,
+  "eventos": 136,
   "registrado": false,
-  "ultimo": "2026-12-31T21:58:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "boxing_match": {
   "eventos": 17,
@@ -70,9 +70,9 @@
   "ultimo": "2026-12-24T22:51:57Z"
  },
  "tennis_outright": {
-  "eventos": 8,
+  "eventos": 9,
   "registrado": false,
-  "ultimo": "2026-12-26T23:52:50Z"
+  "ultimo": "2026-12-31T22:48:11Z"
  },
  "rugby_union_match": {
   "eventos": 105,
@@ -85,8 +85,13 @@
   "ultimo": "2026-12-28T18:59:57Z"
  },
  "tv_entertainment": {
-  "eventos": 4,
+  "eventos": 6,
   "registrado": false,
-  "ultimo": "2026-12-31T21:58:11Z"
+  "ultimo": "2026-12-31T22:48:11Z"
+ },
+ "politics": {
+  "eventos": 2,
+  "registrado": false,
+  "ultimo": "2026-12-31T22:48:11Z"
  }
 }
