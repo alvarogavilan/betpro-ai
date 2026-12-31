@@ -78,3 +78,18 @@ test('frío raro: compara la previsión GFS de la víspera con lo normal de ese 
   const t = M[0]; assert.ok(/FRÍO RARO/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,47') && /menos de lo normal/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_RARO'); assert.ok(r.importe > 0);
 });
+
+test('vuelo en la MLB: viento a favor raro para ese campo → Más, sin repetir si ya avisó el calor', async () => {
+  const { vueloDe } = await import('../src/beisbol-tiempo.mjs'), ini = '2027-04-10T23:05:00.000Z', V = { 'Boston Red Sox': ['Fenway Park', 42.3, -71.1, 46, { 4: [50, -2] }] }, g = (t, w) => ({ mlb: { '2027-04-10T23': { 'Boston Red Sox': [t, w] } } });
+  assert.ok(Math.abs(vueloDe('Boston Red Sox', ini, g(60, 8), V).valor - 33.3) < 1e-9); assert.equal(vueloDe('Boston Red Sox', ini, { horas: {} }, V), null); assert.equal(vueloDe('Boston Red Sox', '2027-06-10T23:05:00.000Z', g(60, 8), V), null); assert.equal(vueloDe('Otro', ini, g(60, 8), V), null);
+  const T4 = new Date('2027-04-10T10:00:00Z'), evm = { id: '40', date: '2027-04-10T23:05Z', season: { type: 2 }, status: { type: { state: 'pre' } }, competitions: [{ venue: { fullName: 'Fenway Park' }, competitors: [{ homeAway: 'home', team: { id: '1', displayName: 'Boston Red Sox' } }, { homeAway: 'away', team: { id: '2', displayName: 'New York Yankees' } }] }] };
+  const red4 = (temp) => async (u) => { const time = [...Array(48)].map((_, i) => new Date(Date.parse('2027-04-10T00:00Z') + i * 3600e3).toISOString().slice(0, 13) + ':00'), n = (x) => Array(48).fill(x);
+    return { ok: true, json: async () => (u.includes('/mlb/scoreboard') ? { events: [evm] } : u.includes('scoreboard') ? { events: [] } : u.includes('/odds') ? { items: [{ provider: { name: 'DraftKings' }, overUnder: 9, open: { total: { american: '8.5' } } }] } : { hourly: { time, temperature_2m_previous_day1: n(temp), wind_speed_10m_previous_day1: n(0), wind_direction_10m_previous_day1: n(0) } }) }; };
+  const L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), o = (M) => ({ ahora: T4, enviar: async (t) => { M.push(t); return true; }, id: () => 11, sinc: () => {}, log: () => {}, pausa: () => false });
+  const con = async (k, w, temp, l = L(), M = []) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, ...g(52, w) })); const n = await (await import(`../src/beisbol-tiempo.mjs?vuelo${k}`)).avisar(l, { ...o(M), f: red4(temp) }); delete process.env.GFS_CAMPOS; return [n, M, l]; };
+  assert.equal((await con(1, 3, 50))[0], 0);
+  const [n, M, l] = await con(2, 14, 50); assert.equal(n, 1); const t = M[0]; assert.ok(/VIENTO A FAVOR/.test(t) && /MÁS de 6,5 carreras/.test(t) && t.includes('1,44') && /empujará la bola hacia fuera a unos 23 km\/h/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_VUELO'); assert.equal(r.resolver.lado, 'OVER'); assert.equal((await con(3, 14, 50, l))[0], 0);
+  const [n2, M2] = await con(4, 14, 85); assert.equal(n2, 1); assert.ok(/CALOR/.test(M2[0]));   // los dos a la vez: un solo aviso
+  assert.equal(pausaManual('BEISBOL_VUELO', {}), null);
+});
