@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 21:17 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 22:03 UTC.
 
 ## Balance
 
@@ -20,10 +20,11 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 | directo_lab | Leeds United – Everton | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 0 € | ✅ 82-54 | no suma (precio sin confirmar) |
 | 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ❌ 89-72 | −50,00 € |
 | 2027-01-01 | ncaab | Saint Peter's Peacocks @ Quinnipiac Bobcats | Menos de 136,5 puntos (árbitros) | 1,57 | 50 € | ✅ 61-60 | +28,50 € |
-| 2027-01-01 | directo_lab | Colwyn Bay – Caernarfon | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Colwyn Bay – Caernarfon | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ✅ 3-0 | 0,00 € |
 | 2027-01-01 | directo_lab | Al Nassr – Al Hilal | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ✅ 0-1 | 0,00 € |
 | 2027-01-01 | directo | Burnley – Sheffield United | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 0 € | ❌ 0-2 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Al Nassr – Al Hilal | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
