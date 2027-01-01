@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.tanzania-premier-league-ls1861072",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T13:31:11.505Z",
+ "inicio": "2027-01-01T13:31:11.505Z",
+ "partido": "Coastal Union – Mbeya City",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 30)",
+ "cuota": 1.61,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.tanzania-premier-league",
+  "evento": "ls1861072",
+  "dia": "2027-01-01",
+  "minuto": 30,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
