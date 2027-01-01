@@ -23,3 +23,13 @@ Corrección técnica antes de mirar: la lluvia vieja de Open-Meteo tenía el mis
 La idea 1 salió al revés: con el viento en contra el no favorito pierde MUCHO (−43 y −28 %). Causa posible: sin jonrones de suerte manda el mejor lanzamiento. Como la idea nace de los datos, solo vale lo que diga la reserva. Dos reglas más (total 27): **26. dv ≤ −10 → favorito, ganador. 27. dv ≤ −10 → favorito dando carreras.** Mismo filtro (z > 1 en las dos) y mismos requisitos.
 En el ciego de la 9 se da además sin V4 ni frío raro: si lo que añade no gana, no sirve de nada.
 26 (+13,4 / −0,1 %) y 27 (+9,1 / −18,3 %) no pasan. **Congelado: al ciego va solo la 9** (presión rara ≥ +8 hPa → Menos), una vez, con `robustez.py`.
+
+## Resultado del ciego (se abrió una vez, `salida_3_ciego.txt`)
+9, presión ≥ +8 hPa → Menos: **+22,8 % (n 168, acierta 64,7 %, z por día 3,25)**; 2026 +10,0 % (n 97, z 1,10), campos reservados 2024-25 +40,3 % (n 71). «Menos» a todo −0,5 %. Cumple los números, pero la cuenta física no cuadra: 8 hPa son un 0,8 % de aire más denso. Antes de creerla:
+## Anexo: intentos de tumbarla (escrito ANTES de calcularlos, 1/1/2027)
+1. **Partidos distintos de verdad:** sin V4 (con los 33 campos nuevos de `campos67`) ni frío raro, en el ciego: ROI ≥ 5 % y z por día ≥ 1,65.
+2. **Placebo de lugar:** la presión rara de otro campo a más de 1.500 km, mismo día y hora (500 sorteos): la verdadera supera al 99 %. Informativo: de otro campo a 300-800 km (mismo anticiclón).
+3. **Partidos sin cuota** (ESPN trae miles; nunca mirados): carreras de menos frente a lo esperable por equipos y campo con presión ≥ +8. Tiene que salir negativo; z ≥ 1,65 para decir que confirma. De control, lo mismo con viento raro y frío raro.
+4. **¿Es otra cosa?** Regresión de carreras menos línea con presión, temperatura, viento en contra, velocidad, humedad raras, mes y hora: la presión conserva signo y z ≥ 1,65.
+5. Sin los 3 mejores campos y agrupando por día y zona (500 km): ROI > 0 y z ≥ 1,96.
+**Si falla 1, 2 o 3 no se propone para dinero: papel.** El corte no se cambia aunque 10 o 12 hPa hayan salido mejor.
