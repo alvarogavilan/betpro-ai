@@ -1,0 +1,16 @@
+# Solo descarga de datos públicos para scripts/comite/recorrido_cuota. No envía avisos ni toca nada más.
+name: recorrido-cuota-datos
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    env: { GH_TOKEN: "${{ github.token }}", I: "${{ matrix.i }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/comite/recorrido_cuota }
+      - run: python3 -I scripts/comite/recorrido_cuota/descarga.py "$I" 8 "recorrido__${I}.jsonl.gz" 2>&1 | tee "recorrido__log_${I}.txt"
+      - if: always()
+        run: for k in 1 2 3; do gh release upload biblioteca-datos recorrido__*"${I}".* -R "$GITHUB_REPOSITORY" --clobber && break; sleep 10; done
