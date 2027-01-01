@@ -25,6 +25,7 @@ for v in V:    # liquidar
 for lg in('LMP','LIDOM','LVBP'):
     E=collections.defaultdict(list)
     for m in get('/markets',dict(series_ticker=f'KX{lg}TOTAL',status='open',limit=1000)).get('markets') or []: E[m['event_ticker']].append(m)
+    T=sorted((inicio(e),e) for e in E if inicio(e)); print(lg,'partidos con total abierto:',len(E),'| próximos:',[f'{x:%d/%m %H:%M} {e}' for x,e in T if x>now][:4])
     for e,L in E.items():
         t=inicio(e)
         if e in ya or not t or not dt.timedelta(hours=1)<=t-now<=dt.timedelta(hours=6): continue
@@ -32,7 +33,7 @@ for lg in('LMP','LIDOM','LVBP'):
         for m in L:
             b,a=float(m.get('yes_bid_dollars') or 0),float(m.get('yes_ask_dollars') or 1)
             if b>0 and a<1 and a-b<.25: c.append((abs((a+b)/2-.5),float(m['floor_strike']),b,a,m['ticker']))
-        if not c: continue
+        if not c: print(lg,e,'sin compra y venta a menos de 25 céntimos, se deja'); continue
         d,l,b,a,tk=min(c); cod=re.sub(r'G\d$','',e.split('-')[1][11:])[-3:]; sd=S.get(cod); x=0.; f=J['campos'].get(sd)
         if f:
             z=temp(f['lat'],f['lon'],t)
