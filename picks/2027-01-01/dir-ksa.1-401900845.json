@@ -1,0 +1,26 @@
+{
+ "id": "dir-ksa.1-401900845",
+ "tipo": "directo",
+ "enviado": "2027-01-01T13:15:36.081Z",
+ "inicio": "2027-01-01T13:15:36.081Z",
+ "partido": "Abha – Al Fateh",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 1.97,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900845",
+  "dia": "2027-01-01",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Abha vs Al-Fateh Al-Hasa",
+  "cuota": 1.97,
+  "cuotaNeta": 1.95,
+  "importe": 59,
+  "cuotaMenos": 1.92,
+  "cuotaMenosNeta": 1.9
+ },
+ "papel": true
+}
