@@ -19,3 +19,6 @@
 **Fases del fútbol.** Se sortea la mitad de las ligas (semilla 20261231): esas son CIEGAS en todos los años. En las otras: ENTRENO hasta 12/2023, ELEGIR 2024, y 2025-26 CIEGO también. AFL/NRL: 2021-22 / 2023-24 / 2025-26.
 Al CIEGO pasa quien tenga ROI > 0 y z ≥ 1 (por día) en ENTRENO y en ELEGIR. **Aprueba**: ciego n ≥ 100, ROI ≥ 3 %, z por día ≥ 2, positivo en las dos partes del ciego (ligas cerradas y años nuevos), y mejor que el 99 % de 500 placebos (previsión y normal de otro estadio del mismo país, a más de 200 km, a la misma hora). Después: cuota 3 % peor, línea medio gol peor, sin los 3 mejores días.
 Se publica también el efecto en goles (goles − esperado por la línea) para saber si hay causa aunque no haya dinero. Por azar pasarían al ciego ~0,3 de 11.
+
+## Cortes (vistos solo con el clima: 98.165 partidos, `salida_clima.txt`; escritos antes de mirar resultados)
+Viento ≥ normal **+8 mph** (percentil 95). Calor: ≥ normal **+8 °C** y además ≥ **22 °C** (percentil 99; +8 en invierno no es calor). F3: lo normal esos días en casa del visitante es ≥ 10 °C menos que lo previsto. Frío: ≤ normal **−6 °C** en sitios con media anual ≥ 20 °C (percentil 2,5 de esos sitios). Lluvia: **≥ 2 mm en 6 h** donde eso pasa en ≤ 5 % de las fechas (percentil 4,5 de esos partidos).
