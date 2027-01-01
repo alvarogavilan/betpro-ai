@@ -13,7 +13,7 @@ def entradas(m):
     if len(a)<2: return
     t=a[:,0]; bh,bc,ac=a[:,1],a[:,3],a[:,6]; mid=(bc+ac)/2; falta=(m['fin']-t)/86400; vol=np.cumsum([r[7] or 0 for r in m['d']]); ok=(bc>0)&(ac>0)&(ac-bc<=.4*mid)&(ac>=bc)&(vol>0); hechos=set(); ult=len(a)-1
     for i in range(ult):
-        if not ok[i] or not(.02<=ac[i]<.2) or falta[i]<3: continue
+        if not ok[i] or not(.02<=ac[i]<.2) or falta[i]<3 or vol[i]<m.get('corte',0): continue   # corte: volumen que garantiza estar en la muestra sin mirar al futuro
         p=next(n for l,h,n in PB if l<=ac[i]<h); d=next(x for x in DB if x[0]<=falta[i]<x[1]); j=np.searchsorted(t,t[i]-7*86400); mo=mid[i]/mid[j] if i and ok[j] and t[i]-t[j]>=5*86400 else np.nan
         for c in('todas','subio','bajo'):
             if c=='subio' and not mo>=1.2 or c=='bajo' and not mo<=.8: continue
@@ -83,8 +83,11 @@ def informe(M,nom):
 if __name__=='__main__':
     M=[]
     if sys.argv[1]=='kalshi':
-        V=[json.loads(l) for f in sorted(glob.glob(DIR+'kalshi/recorrido__*.jsonl.gz')) for l in gzip.open(f,'rt')]; fin={}
+        V=[]
+        for f in sorted(glob.glob(DIR+'kalshi/recorrido__*.jsonl.gz')):
+            W=[json.loads(l) for l in gzip.open(f,'rt')]; co=np.quantile([w['v'] for w in W[-200:]],.95); print(f[-16:],len(W),'corte de volumen',round(co)); [w.update(corte=float(co)) for w in W]; V+=W
+        fin={}
         for v in V: fin[v['e']]=max(fin.get(v['e'],0),v['b'])
-        M=[dict(ev=v['e'],tipo=tipo(v['s'],v['st'],v['tg']),fin=fin[v['e']],res=float(v['r']=='yes'),d=[[c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[8]] for c in v['c']]) for v in V if v['r'] in('yes','no')]
+        M=[dict(corte=v['corte'],ev=v['e'],tipo=tipo(v['s'],v['st'],v['tg']),fin=fin[v['e']],res=float(v['r']=='yes'),d=[[c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[8]] for c in v['c']]) for v in V if v['r'] in('yes','no')]
     else: M=pickle.load(open(DIR+'poly_m.pkl','rb'))
     informe(M,sys.argv[1])

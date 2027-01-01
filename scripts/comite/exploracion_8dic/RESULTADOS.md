@@ -1496,3 +1496,13 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - Línea + temperatura rara + viento raro en una sola cuenta, P ≤ −1 → Menos. Cada año calculado sin usar ese año: n 981, +22,7 %, z 7,72; sin lo que ya avisan los métodos activos n 648, +20,6 %; a la línea de cierre +20,1 %; media carrera peor +16,7 %. **No es un ciego limpio:** las piezas se eligieron viendo 2024-26. Único examen con partidos nuevos: 2023, n 40, +24,0 %, z 2,39, por debajo de las 60 exigidas. Queda en papel (BEISBOL_FORMULA) con examen escrito para 2027.
 - Lo mismo en baloncesto universitario (83.896 partidos): 0 de 12.
 - La subida automática a 100 € cuenta ya solo apuestas enviadas con dinero, no las de papel.
+
+## APROBADO: pretemporada de la MLB, línea alta + frío + viento raros en una cuenta → Menos (1/01/2027) → `../linea_rara_primavera/`
+- Fórmula universitaria copiada sin tocar un número (solo cambia el centro de la línea). Un solo intento: n 228, **+20,7 %, z por día 3,20**, acierta 63 %; cinco años de cinco en verde; 2024-25 +13,6 %; media carrera peor +13,8 %. Solo Bet365: n 138, +23,5 %. Con las normales del motor n 220, +19,1 %.
+- Solo con años anteriores +20,7 % (n 169, z 2,99); sin los 5 mejores días ni los 3 mejores campos +9,0 %; Arizona +26,8 %, Florida +11,6 %; azar, 0 de 1.000.
+- Reserva: el viento de esta pretemporada ya se había mirado en estos datos; no hay cuotas de 2026. Activa con 50 € (BEISBOL_PRIMAVERA). Prudente: +4,5 %.
+- Cuenta prudente: 195 → 204 €/mes con importe fijo; 251 → 260 € con la subida automática.
+
+## Entrar a cuota alta y retirar antes: NO en Kalshi ni en Polymarket (1/01/2027) → `../recorrido_cuota/`
+- La cuota sí baja muchas veces (a 25-50, más de 90 días antes, 52 de 100 llegan a 1,5×), pero la horquilla y las que se pierden se lo comen: −15 a −32 %. Kalshi 0 de 189 y 0 de 36 con orden puesta; el NO, 0 de 27.
+- La primera pasada daba +25/+34 % a 3-7 días: era la muestra, ordenada por volumen final. Corregido.

@@ -1,0 +1,13 @@
+(2021, 'Bet365') 155 línea [8.27, 9.5, 11.0] desv 0.67 corr con carreras -0.02 margen 1.046 | regla n 25 ROI +34.9% z 1.85 acierta 71%
+(2022, 'Bet365') 193 línea [8.5, 10.0, 11.5] desv 0.68 corr con carreras 0.25 margen 1.046 | regla n 23 ROI +9.7% z 0.48 acierta 57%
+(2023, 'Bet365') 280 línea [7.895, 10.0, 12.5] desv 1.06 corr con carreras 0.17 margen 1.047 | regla n 70 ROI +26.8% z 2.12 acierta 67%
+(2024, 'Bet365') 73 línea [6.5, 10.0, 13.780000000000001] desv 1.81 corr con carreras 0.15 margen 1.046 | regla n 20 ROI +13.4% z 0.57 acierta 60%
+(2024, 'ESPN BET') 187 línea [7.5, 9.5, 13.5] desv 1.47 corr con carreras 0.31 margen 1.051 | regla n 27 ROI +27.5% z 1.52 acierta 67%
+(2025, 'ESPN BET') 255 línea [7.5, 9.5, 14.5] desv 1.77 corr con carreras 0.09 margen 1.051 | regla n 55 ROI +6.9% z 0.58 acierta 56%
+Bet365 n 138 ROI +23.5% z 2.66 acierta 65%
+BetfairSportsbook n 8 ROI +44.8% z 2.42 acierta 75%
+ESPN BET n 82 ROI +13.7% z 1.33 acierta 60%
+línea extrema fuera (centro ±3) n 218 ROI +21.0% z 3.20 acierta 64% | completos 9 entradas n 228 ROI +20.7% z 3.20 acierta 63% | de día n 212 ROI +20.0% z 2.88 acierta 63% noche n 16 ROI +30.6% z 1.49 acierta 69%
+{0: 'n 30 ROI -11.1% z -0.54 acierta 47%', 1: 'n 62 ROI +48.1% z 4.83 acierta 78%', 2: 'n 83 ROI +13.6% z 1.51 acierta 60%', 3: 'n 50 ROI +13.1% z 0.96 acierta 59%', 4: 'n 3'}
+sedes {'Lee Health Sports Complex': 5, 'The Ballpark of the Palm Beaches': 5, 'JetBlue Park': 6, 'Ed Smith Stadium': 6, 'CACTI Park of the Palm Beaches': 6, 'Publix Field at Joker Marchant Stadium': 6, 'Clover Park': 7, 'Roger Dean Chevrolet Stadium': 7, 'TD Ballpark': 7, 'Tempe Diablo Stadium': 9, 'George M. Steinbrenner Field': 9, 'BayCare Ballpark': 9, 'American Family Fields of Phoenix': 10, 'Scottsdale Stadium': 10, 'CoolToday Park': 10, 'Sloan Park': 17, 'Camelback Ranch': 18, 'Peoria Stadium': 20, 'Surprise Stadium': 21, 'Goodyear Ballpark': 27}
+apuestas al año {2021: 33, 2022: 23, 2023: 70, 2024: 47, 2025: 55}
