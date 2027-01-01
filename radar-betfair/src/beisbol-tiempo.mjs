@@ -200,7 +200,7 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
       if (a && !(a.includes(b) || b.includes(a))) { log(`otra sede, se deja: ${p.local} en ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = (clave === 'suma' ? sumaDe : contraDe)(p.localId, p.inicio); if (!w || w.valor > R.corte) continue; dato = w.fuera; p.normal = w.normal; p.ciudad = c[0]; if (clave === 'suma') { p.grados = Math.round(w.temp); p.sobra = Math.round(w.sobra * 10) / 10; }
     } else if (clave === 'frio' || clave === 'raro' || clave === 'formula') {
-      let a = p.sede?.address; if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
+      let a = p.sede?.address; if (!a?.city && p.neutral) { log(`campo neutral sin sede, se deja: ${p.visitante} @ ${p.local}`); continue; } if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
       let g = await lugar(f, a?.city, a?.state); const h = !g && !p.neutral && CASAS[p.localId];
       if (h) { g = { latitude: h[0], longitude: h[1] }; const [city, state] = h[2].split(', '); a = { city, state }; }
       if (!g) continue; C.conSitio++;

@@ -11,8 +11,17 @@ def nuevo():
     return dict(ref={}, eq={}, liga={}, ultimo=None)
 
 
+def limpio(r):
+    """«Tony  Crisp» y «Tony Crisp» son la misma persona (ESPN escribe a veces dos espacios)."""
+    return ' '.join(r.split())
+
+
 def leer(p):
-    return json.load(gzip.open(p, 'rt')) if os.path.exists(p) else None
+    E = json.load(gzip.open(p, 'rt')) if os.path.exists(p) else None
+    for r in [x for x in E['ref'] if x != limpio(x)] if E else []:   # une lo ya guardado: carrera sumada y tendencia reciente de la ficha con más partidos
+        a, b = E['ref'].pop(r), E['ref'].get(limpio(r), [0.0] * 8)
+        E['ref'][limpio(r)] = [v for i in (0, 4) for v in (a[i] + b[i], a[i + 1] + b[i + 1], *max(a[i + 2:i + 4], b[i + 2:i + 4], key=lambda z: z[1]))]
+    return E
 
 
 def guardar(E, p):
@@ -33,7 +42,7 @@ def dia(E, partidos, temp, fecha):
                 continue
             x = v - lg[m][0] / lg[m][1]
             for r in p['refs']:
-                a = E['ref'].setdefault(r, [0.0] * 8); b = a[4 * i:4 * i + 4]
+                a = E['ref'].setdefault(limpio(r), [0.0] * 8); b = a[4 * i:4 * i + 4]
                 a[4 * i:4 * i + 4] = [b[0] + x, b[1] + 1, b[2] * LAM + x, b[3] * LAM + 1]
             for e in p['eq']:
                 c = eq.setdefault(str(e), [0.0] * 4); c[2 * i] += x; c[2 * i + 1] += 1
@@ -48,7 +57,7 @@ def prediccion(E, refs, equipos, total, handicap, temp):
     """puntos − línea que espera el modelo (None si falta historial). Se apuesta Menos si ≤ COEF['umbral']."""
     if len(refs) < 2 or total is None or handicap is None:
         return None
-    R = [E['ref'].get(r, [0.0] * 8) for r in refs]
+    R = [E['ref'].get(limpio(r), [0.0] * 8) for r in refs]
     if min(a[1] for a in R) < NMIN:
         return None
     car = [sum(a[4 * i] / (a[4 * i + 1] + K) for a in R) for i in (0, 1)]
