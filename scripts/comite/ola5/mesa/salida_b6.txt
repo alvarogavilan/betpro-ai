@@ -1,0 +1,5 @@
+None             ambos 4+: n 4631 >75.5 0.464 5sets 0.289 3sets 0.322 | inicio: n 5114 0.501 0.336 0.288 | z total -3.7 z 5sets -5.1 | épocas 5sets ['0.289/0.338', '0.301/0.320', '0.277/0.350']
+Czech Liga Pro   ambos 4+: n 233 >75.5 0.459 5sets 0.283 3sets 0.292 | inicio: n 824 0.512 0.354 0.268 | z total -1.4 z 5sets -2.1 | épocas 5sets ['0.250/0.344', '0.246/0.379', '0.368/0.354']
+TT Elite Series  ambos 4+: n 3162 >75.5 0.461 5sets 0.286 3sets 0.324 | inicio: n 751 0.482 0.300 0.309 | z total -1.0 z 5sets -0.7 | épocas 5sets ['0.293/0.294', '0.291/0.325', '0.269/0.283']
+TT Cup           ambos 4+: n 301 >75.5 0.528 5sets 0.309 3sets 0.312 | inicio: n 829 0.543 0.373 0.262 | z total -0.4 z 5sets -2.0 | épocas 5sets ['0.311/0.378', '0.272/0.357', '0.347/0.379']
+Setka Cup        ambos 4+: n 870 >75.5 0.454 5sets 0.291 3sets 0.328 | inicio: n 1687 0.484 0.326 0.299 | z total -1.5 z 5sets -1.8 | épocas 5sets ['0.277/0.330', '0.342/0.282', '0.255/0.365']

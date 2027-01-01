@@ -1,0 +1,92 @@
+crudos 24718
+válidos 24631
+mezcla: escala 1.2 tau 0.13
+logloss ganador mezcla [np.float64(0.6809), np.float64(0.6823), np.float64(0.6806)]
+--- B1-B3 todas las ligas
+3 sets                             n  18305 real 0.308 fórmula 0.256 mezcla 0.299 z_f +16.2 z_m +2.5 | 0.312 (z +10.3) 0.307 (z +9.1) 0.303 (z +8.6) | cuota mín 3.25/1.44
+4 sets                             n  18305 real 0.379 fórmula 0.375 mezcla 0.371 z_f +1.1 z_m +2.3 | 0.377 (z +0.3) 0.383 (z +1.3) 0.377 (z +0.4) | cuota mín 2.64/1.61
+5 sets                             n  18305 real 0.313 fórmula 0.369 mezcla 0.330 z_f -15.7 z_m -4.8 | 0.311 (z -9.6) 0.310 (z -9.5) 0.319 (z -8.2) | cuota mín 3.19/1.46
+más de 69.5 puntos                 n  18305 real 0.631 fórmula 0.685 mezcla 0.634 z_f -15.8 z_m -0.9 | 0.629 (z -9.5) 0.630 (z -9.1) 0.633 (z -8.8) | cuota mín 1.59/2.71
+más de 72.5 puntos                 n  18305 real 0.559 fórmula 0.615 mezcla 0.563 z_f -15.7 z_m -1.2 | 0.559 (z -9.2) 0.559 (z -8.9) 0.559 (z -9.1) | cuota mín 1.79/2.27
+más de 74.5 puntos                 n  18305 real 0.506 fórmula 0.563 mezcla 0.511 z_f -15.5 z_m -1.5 | 0.507 (z -8.9) 0.503 (z -9.2) 0.508 (z -8.7) | cuota mín 1.98/2.02
+más de 75.5 puntos                 n  18305 real 0.481 fórmula 0.537 mezcla 0.487 z_f -15.3 z_m -1.5 | 0.482 (z -8.8) 0.478 (z -9.1) 0.483 (z -8.6) | cuota mín 2.08/1.93
+más de 76.5 puntos                 n  18305 real 0.457 fórmula 0.513 mezcla 0.463 z_f -15.1 z_m -1.7 | 0.458 (z -8.7) 0.455 (z -8.8) 0.458 (z -8.7) | cuota mín 2.19/1.84
+más de 79.5 puntos                 n  18305 real 0.395 fórmula 0.451 mezcla 0.405 z_f -15.4 z_m -2.8 | 0.393 (z -9.2) 0.393 (z -9.0) 0.398 (z -8.4) | cuota mín 2.53/1.65
+más de 85.5 puntos                 n  18305 real 0.308 fórmula 0.358 mezcla 0.318 z_f -14.2 z_m -3.0 | 0.308 (z -8.3) 0.307 (z -8.1) 0.308 (z -8.2) | cuota mín 3.25/1.44
+más de 95.5 puntos                 n  18305 real 0.129 fórmula 0.145 mezcla 0.126 z_f -6.2 z_m +1.2 | 0.131 (z -3.2) 0.128 (z -3.7) 0.128 (z -3.8) | cuota mín 7.76/1.15
+1.er set más de 16.5               n  18305 real 0.785 fórmula 0.788 mezcla 0.773 z_f -1.1 z_m +3.9 | 0.790 (z +0.4) 0.783 (z -0.9) 0.781 (z -1.4) | cuota mín 1.27/4.64
+1.er set más de 17.5               n  18305 real 0.656 fórmula 0.666 mezcla 0.648 z_f -2.7 z_m +2.2 | 0.659 (z -1.1) 0.654 (z -1.8) 0.655 (z -1.7) | cuota mín 1.52/2.91
+1.er set más de 18.5               n  18305 real 0.504 fórmula 0.517 mezcla 0.501 z_f -3.6 z_m +0.9 | 0.505 (z -1.9) 0.506 (z -1.7) 0.502 (z -2.5) | cuota mín 1.98/2.02
+1.er set más de 19.5               n  18305 real 0.343 fórmula 0.351 mezcla 0.338 z_f -2.2 z_m +1.5 | 0.341 (z -1.6) 0.344 (z -1.0) 0.344 (z -1.2) | cuota mín 2.92/1.52
+1.er set más de 21.5               n  18305 real 0.170 fórmula 0.175 mezcla 0.168 z_f -1.8 z_m +0.8 | 0.167 (z -1.8) 0.171 (z -1.0) 0.174 (z -0.3) | cuota mín 5.87/1.21
+--- por liga
+TT Elite Serie 3 sets              n   5673 real 0.322 fórmula 0.257 mezcla 0.301 z_f +11.1 z_m +3.4 | 0.320 (z +7.2) 0.310 (z +4.8) 0.335 (z +7.3) | cuota mín 3.11/1.47
+TT Elite Serie 5 sets              n   5673 real 0.293 fórmula 0.368 mezcla 0.329 z_f -11.8 z_m -5.8 | 0.298 (z -7.2) 0.295 (z -6.1) 0.283 (z -7.2) | cuota mín 3.42/1.41
+TT Elite Serie >75.5               n   5673 real 0.467 fórmula 0.536 mezcla 0.485 z_f -10.4 z_m -2.8 | 0.476 (z -6.0) 0.468 (z -5.4) 0.453 (z -6.8) | cuota mín 2.14/1.87
+TT Elite Serie 1er set >18.5       n   5673 real 0.505 fórmula 0.517 mezcla 0.500 z_f -1.8 z_m +0.7 | 0.509 (z -0.8) 0.495 (z -1.7) 0.508 (z -0.7) | cuota mín 1.98/2.02
+TT Cup 3 sets                      n   2738 real 0.291 fórmula 0.254 mezcla 0.298 z_f +4.5 z_m -0.7 | 0.302 (z +3.5) 0.305 (z +3.4) 0.266 (z +0.8) | cuota mín 3.43/1.41
+TT Cup 5 sets                      n   2738 real 0.331 fórmula 0.371 mezcla 0.331 z_f -4.4 z_m -0.1 | 0.338 (z -2.1) 0.307 (z -3.9) 0.346 (z -1.5) | cuota mín 3.03/1.49
+TT Cup >75.5                       n   2738 real 0.515 fórmula 0.539 mezcla 0.488 z_f -2.5 z_m +2.8 | 0.516 (z -1.4) 0.497 (z -2.5) 0.532 (z -0.4) | cuota mín 1.94/2.06
+TT Cup 1er set >18.5               n   2738 real 0.521 fórmula 0.518 mezcla 0.501 z_f +0.3 z_m +2.0 | 0.514 (z -0.2) 0.515 (z -0.2) 0.535 (z +1.0) | cuota mín 1.92/2.09
+Czech Liga Pro 3 sets              n   2268 real 0.289 fórmula 0.254 mezcla 0.298 z_f +3.8 z_m -0.9 | 0.275 (z +1.3) 0.300 (z +2.7) 0.293 (z +2.6) | cuota mín 3.46/1.41
+Czech Liga Pro 5 sets              n   2268 real 0.336 fórmula 0.371 mezcla 0.331 z_f -3.4 z_m +0.5 | 0.342 (z -1.7) 0.312 (z -3.1) 0.350 (z -1.2) | cuota mín 2.98/1.51
+Czech Liga Pro >75.5               n   2268 real 0.502 fórmula 0.539 mezcla 0.488 z_f -3.5 z_m +1.3 | 0.522 (z -0.9) 0.480 (z -3.1) 0.501 (z -2.1) | cuota mín 1.99/2.01
+Czech Liga Pro 1er set >18.5       n   2268 real 0.506 fórmula 0.518 mezcla 0.501 z_f -1.1 z_m +0.5 | 0.487 (z -1.7) 0.514 (z -0.2) 0.519 (z +0.1) | cuota mín 1.98/2.02
+Setka Cup 3 sets                   n   5326 real 0.306 fórmula 0.256 mezcla 0.300 z_f +8.4 z_m +1.0 | 0.318 (z +5.5) 0.307 (z +5.1) 0.296 (z +4.1) | cuota mín 3.27/1.44
+Setka Cup 5 sets                   n   5326 real 0.314 fórmula 0.369 mezcla 0.330 z_f -8.4 z_m -2.5 | 0.292 (z -6.2) 0.314 (z -5.0) 0.330 (z -3.5) | cuota mín 3.19/1.46
+Setka Cup >75.5                    n   5326 real 0.476 fórmula 0.537 mezcla 0.486 z_f -8.9 z_m -1.5 | 0.457 (z -6.2) 0.476 (z -5.3) 0.489 (z -4.2) | cuota mín 2.10/1.91
+Setka Cup 1er set >18.5            n   5326 real 0.492 fórmula 0.517 mezcla 0.501 z_f -3.7 z_m -1.3 | 0.504 (z -1.0) 0.497 (z -1.8) 0.477 (z -3.5) | cuota mín 2.03/1.97
+Liga Pro 3 sets                    n   2300 real 0.315 fórmula 0.255 mezcla 0.299 z_f +6.6 z_m +1.7 | 0.342 (z +4.6) 0.312 (z +3.8) 0.303 (z +3.4) | cuota mín 3.17/1.46
+Liga Pro 5 sets                    n   2300 real 0.320 fórmula 0.370 mezcla 0.331 z_f -4.9 z_m -1.0 | 0.323 (z -2.2) 0.329 (z -2.4) 0.311 (z -3.8) | cuota mín 3.12/1.47
+Liga Pro >75.5                     n   2300 real 0.466 fórmula 0.538 mezcla 0.487 z_f -6.9 z_m -2.0 | 0.450 (z -4.0) 0.479 (z -3.4) 0.464 (z -4.6) | cuota mín 2.15/1.87
+Liga Pro 1er set >18.5             n   2300 real 0.510 fórmula 0.518 mezcla 0.501 z_f -0.7 z_m +0.9 | 0.501 (z -0.8) 0.532 (z +0.9) 0.496 (z -1.4) | cuota mín 1.96/2.04
+--- favorito >60 %
+3 sets                             n   3913 real 0.328 fórmula 0.268 mezcla 0.313 z_f +8.4 z_m +2.0 | 0.339 (z +5.9) 0.336 (z +5.6) 0.307 (z +3.0) | cuota mín 3.05/1.49
+5 sets                             n   3913 real 0.291 fórmula 0.357 mezcla 0.318 z_f -8.6 z_m -3.6 | 0.288 (z -5.3) 0.287 (z -5.3) 0.300 (z -4.2) | cuota mín 3.43/1.41
+>75.5                              n   3913 real 0.450 fórmula 0.522 mezcla 0.471 z_f -9.0 z_m -2.6 | 0.446 (z -5.6) 0.447 (z -5.5) 0.458 (z -4.4) | cuota mín 2.22/1.82
+--- B4 el ganador del último set gana el siguiente
+todos                                        n  55017 real 0.520 modelo 0.524 z -1.9 | -0.5 -1.0 -1.8
+ganó el set por 2-2                          n  19019 real 0.489 modelo 0.508 z -5.3 | -2.7 -2.2 -4.3
+ganó el set por 3-3                          n   9023 real 0.515 modelo 0.517 z -0.3 | -0.2 -0.1 -0.2
+ganó el set por 4-6                          n  20158 real 0.536 modelo 0.532 z +1.1 | +1.2 +0.0 +0.6
+ganó el set por 7-11                         n   6817 real 0.569 modelo 0.556 z +2.0 | +1.2 +1.1 +1.2
+--- B5 marcador (visto desde el ganador del último set)
+1-0                                          n  18305 real 0.536 modelo 0.533 z +0.9 | +0.1 +0.6 +0.8
+1-1                                          n   8497 real 0.483 modelo 0.500 z -3.2 | -0.6 -2.6 -2.4
+2-0                                          n   9808 real 0.574 modelo 0.561 z +2.6 | +3.0 +1.3 +0.2
+2-1 acaba de ponerse por delante             n   8497 real 0.534 modelo 0.529 z +1.0 | +0.4 +1.5 -0.1
+1-2 acaba de recortar                        n   4175 real 0.426 modelo 0.473 z -6.1 | -4.1 -3.4 -3.0
+2-2 acaba de igualar                         n   5735 real 0.482 modelo 0.501 z -2.9 | -1.8 -1.6 -1.6
+2-2 remontando un 0-2                        n   1778 real 0.477 modelo 0.502 z -2.1 | -1.5 -1.2 -1.0
+2-2 sin remontada                            n   3957 real 0.484 modelo 0.500 z -2.0 | -1.2 -1.1 -1.2
+2-2, ganó el 4.º y suma MÁS puntos           n   2596 real 0.515 modelo 0.524 z -0.9 | -1.8 +0.7 -0.4
+2-2, ganó el 4.º y suma MENOS puntos         n   2513 real 0.444 modelo 0.477 z -3.3 | -0.7 -2.5 -2.5
+2-1/1-1 por delante en sets, menos puntos    n    721 real 0.484 modelo 0.486 z -0.1 | -0.1 -0.4 +0.4
+--- 2-2 por liga
+TT Elite Series                              n   1660 real 0.468 modelo 0.501 z -2.7 | -1.7 -0.9 -2.1
+TT Elite Series tras ganar set (todos)       n  16855 real 0.522 modelo 0.527 z -1.2 | -0.6 -1.2 -0.4
+TT Cup                                       n    905 real 0.488 modelo 0.503 z -0.9 | -0.8 -1.5 +0.8
+TT Cup tras ganar set (todos)                n   8321 real 0.514 modelo 0.522 z -1.5 | -0.3 -0.5 -1.8
+Czech Liga Pro                               n    762 real 0.466 modelo 0.499 z -1.8 | -0.9 -2.5 -0.0
+Czech Liga Pro tras ganar set (todos)        n   6911 real 0.515 modelo 0.522 z -1.2 | -1.2 -0.7 -0.1
+Setka Cup                                    n   1671 real 0.496 modelo 0.500 z -0.3 | +0.2 +1.2 -1.8
+Setka Cup tras ganar set (todos)             n  16018 real 0.522 modelo 0.525 z -0.7 | +0.3 +0.4 -1.9
+Liga Pro                                     n    737 real 0.490 modelo 0.501 z -0.6 | -0.7 -1.0 +0.5
+Liga Pro tras ganar set (todos)              n   6912 real 0.526 modelo 0.523 z +0.5 | +0.8 -0.4 +0.5
+--- siguiente set más de 18,5
+todos                                        n  55017 real 0.511 modelo 0.502 z +4.2 | +3.6 +3.0 +0.7
+tras set ajustado (2)                        n  19019 real 0.521 modelo 0.503 z +4.9 | +3.1 +2.6 +2.7
+tras paliza (>=7)                            n   6817 real 0.495 modelo 0.499 z -0.6 | +0.9 -0.3 -1.6
+5.º set                                      n   5735 real 0.525 modelo 0.505 z +3.0 | +0.9 +1.9 +2.4
+2-0 set 3                                    n   9808 real 0.504 modelo 0.499 z +1.1 | +1.0 +1.4 -0.5
+--- B7
+1.er partido de ambos 5 sets       n   2771 real 0.332 fórmula 0.370 mezcla 0.330 z_f -4.1 z_m +0.2 | 0.339 (z -1.7) 0.312 (z -3.7) 0.344 (z -1.8) | cuota mín 3.02/1.50
+1.er partido de ambos >75.5        n   2771 real 0.503 fórmula 0.537 mezcla 0.487 z_f -3.6 z_m +1.8 | 0.505 (z -1.8) 0.494 (z -2.7) 0.511 (z -1.8) | cuota mín 1.99/2.01
+ambos 2+ jugados 5 sets            n  11170 real 0.305 fórmula 0.369 mezcla 0.330 z_f -14.1 z_m -5.6 | 0.300 (z -9.2) 0.312 (z -6.9) 0.303 (z -8.2) | cuota mín 3.28/1.44
+ambos 2+ jugados >75.5             n  11170 real 0.475 fórmula 0.537 mezcla 0.486 z_f -13.2 z_m -2.5 | 0.473 (z -8.2) 0.478 (z -6.9) 0.473 (z -7.7) | cuota mín 2.11/1.90
+ambos 4+ 5 sets                    n   4211 real 0.287 fórmula 0.369 mezcla 0.329 z_f -11.0 z_m -5.8 | 0.289 (z -7.1) 0.299 (z -5.0) 0.273 (z -6.8) | cuota mín 3.48/1.40
+ambos 4+ >75.5                     n   4211 real 0.462 fórmula 0.536 mezcla 0.486 z_f -9.6 z_m -3.0 | 0.468 (z -5.8) 0.470 (z -4.6) 0.447 (z -6.2) | cuota mín 2.16/1.86
+cruce repetido 5 sets              n   4545 real 0.301 fórmula 0.369 mezcla 0.330 z_f -9.5 z_m -4.1 | 0.303 (z -6.0) 0.302 (z -5.0) 0.298 (z -5.4) | cuota mín 3.32/1.43
+cruce repetido >75.5               n   4545 real 0.470 fórmula 0.537 mezcla 0.486 z_f -9.1 z_m -2.2 | 0.473 (z -5.6) 0.470 (z -4.9) 0.466 (z -5.3) | cuota mín 2.13/1.89
+gana el que ha jugado más hoy (a)  n   1509 real 0.500 fórmula 0.499 mezcla 0.499 z_f +0.0 z_m +0.0 | 0.504 (z -0.0) 0.511 (z +0.5) 0.484 (z -0.4) | cuota mín 2.00/2.00
+gana el que ha jugado más hoy (b)  n   1965 real 0.526 fórmula 0.501 mezcla 0.501 z_f +2.3 z_m +2.3 | 0.542 (z +2.3) 0.514 (z +0.9) 0.517 (z +0.7) | cuota mín 1.90/2.11

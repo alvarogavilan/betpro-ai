@@ -1,0 +1,10 @@
+patrón desde el ganador del set 1 (1=lo gana él): prob. de ganar el siguiente
+1     n  18305 real 0.536 modelo 0.533 z +0.9 | épocas +0.1 +0.6 +0.8 | ligas Czech  -0.2 Liga P +1.2 Setka  +0.7 TT Cup -1.4 TT Eli +0.6
+10    n   8497 real 0.517 modelo 0.500 z +3.2 | épocas +0.6 +2.6 +2.4 | ligas Czech  +0.9 Liga P +4.1 Setka  +2.0 TT Cup -1.6 TT Eli +2.6
+100   n   4103 real 0.466 modelo 0.471 z -0.6 | épocas -0.2 -1.2 +0.4 | ligas Czech  -2.3 Liga P -1.2 Setka  -0.7 TT Cup +0.9 TT Eli +0.1
+1001  n   1914 real 0.484 modelo 0.501 z -1.4 | épocas -0.7 -0.8 -1.0 | ligas Czech  -4.2 Liga P -1.3 Setka  -0.3 TT Cup +1.0 TT Eli -3.5
+101   n   4394 real 0.535 modelo 0.529 z +0.9 | épocas +0.3 +0.9 +0.3 | ligas Czech  -1.8 Liga P +1.2 Setka  +0.4 TT Cup -1.6 TT Eli +2.7
+1010  n   2043 real 0.516 modelo 0.500 z +1.4 | épocas +0.9 +0.8 +0.7 | ligas Czech  +1.1 Liga P -0.1 Setka  +2.0 TT Cup +1.6 TT Eli +2.0
+11    n   9808 real 0.574 modelo 0.561 z +2.6 | épocas +3.0 +1.3 +0.2 | ligas Czech  -1.1 Liga P +2.3 Setka  +0.5 TT Cup +0.8 TT Eli +2.8
+110   n   4175 real 0.574 modelo 0.527 z +6.1 | épocas +4.1 +3.4 +3.0 | ligas Czech  -0.5 Liga P -0.7 Setka  +4.6 TT Cup +5.0 TT Eli +9.1
+1100  n   1778 real 0.523 modelo 0.498 z +2.1 | épocas +1.5 +1.2 +1.0 | ligas Czech  +4.7 Liga P +2.4 Setka  -1.5 TT Cup +4.3 TT Eli +4.8

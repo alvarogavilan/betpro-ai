@@ -1,0 +1,29 @@
+17115
+todo               venía de 2-0: n  5634 gana 4.º 0.567 partido 0.792 | 2-1 de otra forma: n 11481 0.534 0.773 | z 4.º +4.1 partido +2.9 | 5.º 0.519/0.512
+época 0            venía de 2-0: n  2505 gana 4.º 0.565 partido 0.791 | 2-1 de otra forma: n  5294 0.532 0.773 | z 4.º +2.7 partido +1.9 | 5.º 0.520/0.514
+época 1            venía de 2-0: n  1554 gana 4.º 0.571 partido 0.795 | 2-1 de otra forma: n  3096 0.544 0.776 | z 4.º +1.7 partido +1.5 | 5.º 0.523/0.508
+época 2            venía de 2-0: n  1575 gana 4.º 0.568 partido 0.790 | 2-1 de otra forma: n  3091 0.528 0.769 | z 4.º +2.6 partido +1.6 | 5.º 0.513/0.511
+Czech Liga Pro     venía de 2-0: n   803 gana 4.º 0.521 partido 0.770 | 2-1 de otra forma: n  1597 0.530 0.778 | z 4.º -0.4 partido -0.4 | 5.º 0.519/0.527
+TT Elite Series    venía de 2-0: n  1457 gana 4.º 0.608 partido 0.825 | 2-1 de otra forma: n  3067 0.550 0.787 | z 4.º +3.7 partido +3.0 | 5.º 0.553/0.528
+TT Cup             venía de 2-0: n   851 gana 4.º 0.580 partido 0.803 | 2-1 de otra forma: n  1797 0.504 0.748 | z 4.º +3.7 partido +3.2 | 5.º 0.529/0.492
+Setka Cup          venía de 2-0: n  1690 gana 4.º 0.570 partido 0.784 | 2-1 de otra forma: n  3348 0.538 0.772 | z 4.º +2.2 partido +0.9 | 5.º 0.498/0.507
+Liga Pro           venía de 2-0: n   833 gana 4.º 0.523 partido 0.761 | 2-1 de otra forma: n  1672 0.535 0.768 | z 4.º -0.6 partido -0.4 | 5.º 0.499/0.501
+TT Elite S ép 0    venía de 2-0: n   694 gana 4.º 0.588 partido 0.813 | 2-1 de otra forma: n  1509 0.555 0.793 | z 4.º +1.5 partido +1.1 | 5.º 0.545/0.534
+TT Elite S ép 1    venía de 2-0: n   409 gana 4.º 0.623 partido 0.814 | 2-1 de otra forma: n   767 0.538 0.780 | z 4.º +2.8 partido +1.4 | 5.º 0.506/0.523
+TT Elite S ép 2    venía de 2-0: n   354 gana 4.º 0.630 partido 0.862 | 2-1 de otra forma: n   791 0.551 0.785 | z 4.º +2.5 partido +3.3 | 5.º 0.626/0.521
+Setka Cup ép 0     venía de 2-0: n   669 gana 4.º 0.584 partido 0.797 | 2-1 de otra forma: n  1406 0.541 0.773 | z 4.º +1.9 partido +1.2 | 5.º 0.511/0.505
+Setka Cup ép 1     venía de 2-0: n   498 gana 4.º 0.554 partido 0.773 | 2-1 de otra forma: n   989 0.558 0.765 | z 4.º -0.1 partido +0.3 | 5.º 0.491/0.469
+Setka Cup ép 2     venía de 2-0: n   523 gana 4.º 0.566 partido 0.778 | 2-1 de otra forma: n   953 0.512 0.779 | z 4.º +2.0 partido -0.0 | 5.º 0.489/0.546
+TT Cup ép 0        venía de 2-0: n   418 gana 4.º 0.577 partido 0.797 | 2-1 de otra forma: n   872 0.482 0.737 | z 4.º +3.2 partido +2.4 | 5.º 0.520/0.493
+TT Cup ép 1        venía de 2-0: n   204 gana 4.º 0.598 partido 0.848 | 2-1 de otra forma: n   487 0.544 0.778 | z 4.º +1.3 partido +2.2 | 5.º 0.622/0.514
+TT Cup ép 2        venía de 2-0: n   229 gana 4.º 0.572 partido 0.773 | 2-1 de otra forma: n   438 0.502 0.735 | z 4.º +1.7 partido +1.1 | 5.º 0.469/0.468
+3.º perdido por 2-2: n 1981 gana 4.º 0.589
+3.º perdido por 3-5: n 2468 gana 4.º 0.567
+3.º perdido por 6-11: n 1185 gana 4.º 0.532
+puntos +-30..2     venía de 2-0: n  1997 gana 4.º 0.542 partido 0.772 | 2-1 de otra forma: n  3908 0.504 0.738 | z 4.º +2.8 partido +2.8 | 5.º 0.501/0.473
+puntos +3..6       venía de 2-0: n  2352 gana 4.º 0.563 partido 0.797 | 2-1 de otra forma: n  4851 0.543 0.785 | z 4.º +1.6 partido +1.2 | 5.º 0.535/0.529
+puntos +7..12      venía de 2-0: n  1243 gana 4.º 0.613 partido 0.814 | 2-1 de otra forma: n  2600 0.560 0.800 | z 4.º +3.2 partido +1.1 | 5.º 0.520/0.545
+puntos +13..40     venía de 2-0: n    42 gana 4.º 0.667 partido 0.833 | 2-1 de otra forma: n   122 0.607 0.811 | z 4.º +0.7 partido +0.3 | 5.º 0.500/0.521
+inicio sesión      venía de 2-0: n  2157 gana 4.º 0.556 partido 0.793 | 2-1 de otra forma: n  4505 0.521 0.764 | z 4.º +2.7 partido +2.7 | 5.º 0.533/0.507
+sesión avanzada    venía de 2-0: n  2134 gana 4.º 0.587 partido 0.805 | 2-1 de otra forma: n  4376 0.545 0.781 | z 4.º +3.2 partido +2.3 | 5.º 0.528/0.518
+por día: media 0.033 t 4.4 días + 19 de 23

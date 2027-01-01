@@ -1,0 +1,62 @@
+cortes 2025 [1.261 1.379 1.469]
+TODOS
+('2022-24',) n=56482 empate 0.303±0.003 poisson 0.225 exc 1.35 | par 0.548±0.004
+('2025',) n=40143 empate 0.234±0.004 poisson 0.179 exc 1.30 | par 0.530±0.004
+('2026 dic',) n=8766 empate 0.185±0.007 poisson 0.159 exc 1.16 | par 0.507±0.007
+('2026 ene-jul',) n=43351 empate 0.214±0.003 poisson 0.166 exc 1.29 | par 0.526±0.004
+POR ÍNDICE
+(0, '2022-24') n=16515 empate 0.287±0.006 poisson 0.237 exc 1.21 | par 0.534±0.006
+(0, '2025') n=12007 empate 0.210±0.006 poisson 0.178 exc 1.18 | par 0.516±0.007
+(0, '2026 dic') n=958 empate 0.220±0.021 poisson 0.166 exc 1.33 | par 0.543±0.024
+(0, '2026 ene-jul') n=19714 empate 0.191±0.005 poisson 0.167 exc 1.15 | par 0.509±0.006
+(1, '2022-24') n=13442 empate 0.290±0.007 poisson 0.219 exc 1.32 | par 0.541±0.007
+(1, '2025') n=12131 empate 0.238±0.007 poisson 0.182 exc 1.31 | par 0.541±0.008
+(1, '2026 dic') n=923 empate 0.208±0.028 poisson 0.157 exc 1.33 | par 0.509±0.029
+(1, '2026 ene-jul') n=8253 empate 0.228±0.008 poisson 0.165 exc 1.38 | par 0.542±0.009
+(2, '2022-24') n=10190 empate 0.307±0.008 poisson 0.214 exc 1.43 | par 0.561±0.008
+(2, '2025') n=8412 empate 0.261±0.008 poisson 0.182 exc 1.43 | par 0.539±0.009
+(2, '2026 dic') n=271 empate 0.255±0.036 poisson 0.170 exc 1.49 | par 0.546±0.056
+(2, '2026 ene-jul') n=6423 empate 0.263±0.009 poisson 0.168 exc 1.57 | par 0.551±0.010
+(3, '2022-24') n=11317 empate 0.344±0.007 poisson 0.215 exc 1.60 | par 0.577±0.008
+(3, '2025') n=3803 empate 0.270±0.013 poisson 0.168 exc 1.61 | par 0.537±0.012
+(3, '2026 dic') n=332 empate 0.313±0.038 poisson 0.167 exc 1.87 | par 0.539±0.038
+(3, '2026 ene-jul') n=2342 empate 0.312±0.018 poisson 0.168 exc 1.86 | par 0.587±0.015
+otras ligas dic
+('esportsbattle', 8) n=10315 empate 0.185±0.007 poisson 0.159 exc 1.16 | par 0.505±0.006
+('esportsbattle', 12) n=1431 empate 0.119±0.012 poisson 0.121 exc 0.99 | par 0.476±0.021
+('valhalla', 8) n=6677 empate 0.174±0.008 poisson 0.162 exc 1.08 | par 0.505±0.011
+('valkyrie', 8) n=2379 empate 0.188±0.013 poisson 0.158 exc 1.19 | par 0.527±0.018
+par con TODOS los resultados de dic                     mean   size
+src           dur              
+esportsbattle 8    0.506  12628
+              12   0.479   1734
+valhalla      8    0.508   7101
+valkyrie      8    0.525   2733
+
+ATAQUE dic, índice alto n 603 parejas 33
+                        n     E     p    x
+pareja                                    
+bomb1to|uncle          24  12.0   4.0  8.0
+dava|jekunam           61  17.0  10.3  6.7
+blackstar98|dava       14   9.0   2.6  6.4
+dava|meltosik          63  16.0  10.2  5.8
+dava|flewless_phoenix  24   8.0   4.1  3.9
+dm1trena|jekunam        7   5.0   1.3  3.7
+mko1919|uncle          20   7.0   3.4  3.6
+bomb1to|kraftvk        23   7.0   3.5  3.5
+                    n     E     p     x
+k                                      
+dava              183  53.0  30.8  22.2
+jekunam           154  48.0  27.0  21.0
+bomb1to           138  42.0  21.4  20.6
+uncle              91  33.0  15.1  17.9
+meltosik          114  31.0  19.8  11.2
+mko1919            96  26.0  15.1  10.9
+blackstar98        40  16.0   7.2   8.8
+laikingdast        39  13.0   6.5   6.5
+kraftvk            73  17.0  11.4   5.6
+flewless_phoenix   32  10.0   5.3   4.7
+todo 603 real 0.287 poisson 0.169
+sin 5 parejas 417 real 0.266 poisson 0.169
+sin 3 jugadores 211 real 0.251 poisson 0.173
+sin 5 días 391 real 0.266 poisson 0.168

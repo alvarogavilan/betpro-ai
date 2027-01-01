@@ -1,0 +1,17 @@
+coef {'precio': np.float64(1.04), 'c60': np.float64(-0.081), 'c300': np.float64(-0.152), 'previo': np.float64(0.049), 'minuto': np.float64(0.036), 'caliente': np.float64(0.077), 'npartido': np.float64(-0.039), 'cruce': np.float64(-0.152)}
+LAT 10.0 variantes 110 evaluables 99 pasan 4
+* A1 min12 0.85-0.95 n 235 ROI +4.4 z +2.22 p 0.886 g 0.932 | n 216 ROI +1.9 z +1.37 p 0.886 g 0.926
+* A1 min9 0.85-0.95 n 241 ROI +3.3 z +1.35 p 0.896 g 0.938 | n 240 ROI +4.0 z +2.18 p 0.896 g 0.946
+* A1 min15 0.7-0.85 n 251 ROI +11.6 z +3.59 p 0.798 g 0.900 | n 247 ROI +4.4 z +1.27 p 0.782 g 0.846
+* A7 >=0.9 ganador n 1175 ROI +3.9 z +3.22 p 0.867 g 0.916 | n 1106 ROI +1.3 z +1.13 p 0.875 g 0.903
+  A1 min3 0.7-0.85 n 65 ROI +4.8 z +0.78 p 0.764 g 0.815 | n 84 ROI +13.3 z +2.48 p 0.725 g 0.821
+  A6 partido 3-5 cansado n 15 ROI +13.1 z +0.76 p 0.607 g 0.733 | n 25 ROI +13.2 z +1.31 p 0.589 g 0.680
+  A3 fav>=0.7 cae a 0.4 favorito n 75 ROI +34.4 z +1.81 p 0.461 g 0.560 | n 90 ROI +7.2 z +0.75 p 0.454 g 0.522
+  A7 >=0.95 ganador n 621 ROI +4.5 z +2.06 p 0.844 g 0.897 | n 521 ROI +1.3 z +0.63 p 0.873 g 0.900
+  A1 min15 0.85-0.95 n 163 ROI +1.6 z +0.54 p 0.857 g 0.890 | n 152 ROI +0.3 z +0.09 p 0.848 g 0.882
+  A1 min12 0.7-0.85 n 255 ROI +0.3 z +0.09 p 0.805 g 0.827 | n 314 ROI +2.3 z +1.89 p 0.802 g 0.847
+  A9 previo 0.1 contra n 28 ROI +1.3 z +0.08 p 0.461 g 0.500 | n 36 ROI +8.0 z +0.18 p 0.467 g 0.361
+  A6 perdió el cruce previo n 171 ROI +9.8 z +1.31 p 0.579 g 0.649 | n 239 ROI +0.4 z +0.06 p 0.541 g 0.548
+  A1 min12 0.55-0.7 n 149 ROI +3.4 z +0.45 p 0.701 g 0.772 | n 236 ROI -0.0 z -0.00 p 0.655 g 0.674
+  A3 fav>=0.7 cae a 0.5 favorito n 84 ROI +24.1 z +1.56 p 0.514 g 0.607 | n 103 ROI -0.7 z -0.06 p 0.512 g 0.534
+todo A1 (12672, np.float64(-11.477356676154276), np.float64(-7.7056317824097365), np.float64(0.5546125315656565), np.float64(0.5441130050505051))

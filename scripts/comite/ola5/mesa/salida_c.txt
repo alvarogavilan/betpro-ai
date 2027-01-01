@@ -1,0 +1,34 @@
+partidos 10259 con otros mercados 161
+('marcador en sets', 'favorito 30-')                       n   159 margen 20.5% cuota  4.80 implícita 0.189 real 0.214 (z +0.8) ROI  -20.4% z -1.6
+('marcador en sets', 'favorito 31-')                       n   159 margen 20.5% cuota  3.90 implícita 0.217 real 0.208 (z -0.2) ROI  -21.8% z -1.8
+('marcador en sets', 'favorito 32-')                       n   159 margen 20.5% cuota  4.70 implícita 0.171 real 0.138 (z -1.1) ROI  -33.7% z -2.5
+('marcador en sets', 'otro 30-')                           n   158 margen 20.5% cuota  7.60 implícita 0.107 real 0.070 (z -1.6) ROI  -55.1% z -4.0
+('marcador en sets', 'otro 31-')                           n   159 margen 20.5% cuota  5.00 implícita 0.161 real 0.151 (z -0.3) ROI  -16.5% z -0.9
+('marcador en sets', 'otro 32-')                           n   159 margen 20.5% cuota  5.10 implícita 0.154 real 0.220 (z +2.1) ROI  +18.5% z +0.9
+('over-under', 'over')                                     n   128 margen  9.6% cuota  1.84 implícita 0.501 real 0.500 (z +0.1) ROI   -9.6% z -1.2
+('over-under', 'under')                                    n   128 margen  9.6% cuota  1.85 implícita 0.499 real 0.500 (z -0.1) ROI   -9.3% z -1.1
+('player-to-score-first-point-in-set-1', 'j0')             n   135 margen  9.6% cuota  1.85 implícita 0.502 real 0.467 (z -0.8) ROI  -15.8% z -2.0
+('player-to-score-first-point-in-set-1', 'j1')             n   135 margen  9.6% cuota  1.85 implícita 0.498 real 0.533 (z +0.8) ROI   -3.2% z -0.4
+('set-1-hándicap', 'j0')                                   n   567 margen  9.0% cuota  1.94 implícita 0.500 real 0.474 (z -1.3) ROI  -15.0% z -2.1
+('set-1-hándicap', 'j1')                                   n   567 margen  9.0% cuota  1.75 implícita 0.500 real 0.526 (z +1.3) ROI   -4.9% z -0.7
+('set-1-over-under-16.5', 'over')                          n   125 margen  9.0% cuota  1.22 implícita 0.742 real 0.768 (z +0.7) ROI   -5.9% z -1.3
+('set-1-over-under-16.5', 'under')                         n   125 margen  9.0% cuota  3.70 implícita 0.258 real 0.232 (z -0.7) ROI  -19.2% z -1.4
+('set-1-over-under-17.5', 'over')                          n   131 margen  9.3% cuota  1.45 implícita 0.633 real 0.634 (z +0.0) ROI   -8.8% z -1.4
+('set-1-over-under-17.5', 'under')                         n   131 margen  9.3% cuota  2.54 implícita 0.367 real 0.366 (z -0.0) ROI   -8.4% z -0.8
+('set-1-over-under-18.5', 'over')                          n   132 margen  9.6% cuota  1.80 implícita 0.505 real 0.515 (z +0.2) ROI   -6.6% z -0.8
+('set-1-over-under-18.5', 'under')                         n   132 margen  9.6% cuota  1.85 implícita 0.495 real 0.485 (z -0.2) ROI  -10.4% z -1.3
+('set-1-over-under-19.5', 'over')                          n   133 margen  9.2% cuota  2.54 implícita 0.359 real 0.353 (z -0.1) ROI  -10.6% z -1.0
+('set-1-over-under-19.5', 'under')                         n   133 margen  9.2% cuota  1.42 implícita 0.641 real 0.647 (z +0.1) ROI   -8.2% z -1.4
+('set-1-race-to-10-points', 'j0')                          n   147 margen  9.3% cuota  1.80 implícita 0.507 real 0.551 (z +1.1) ROI   -2.4% z -0.3
+('set-1-race-to-10-points', 'j1')                          n   147 margen  9.3% cuota  1.85 implícita 0.493 real 0.449 (z -1.1) ROI  -21.0% z -2.9
+('set-1-race-to-3-points', 'j0')                           n   138 margen  8.8% cuota  1.80 implícita 0.503 real 0.478 (z -0.6) ROI  -13.9% z -1.8
+('set-1-race-to-3-points', 'j1')                           n   138 margen  8.8% cuota  1.85 implícita 0.497 real 0.522 (z +0.6) ROI   -5.0% z -0.6
+('set-1-race-to-5-points', 'j0')                           n   141 margen  9.1% cuota  1.80 implícita 0.505 real 0.475 (z -0.7) ROI  -14.3% z -1.9
+('set-1-race-to-5-points', 'j1')                           n   141 margen  9.1% cuota  1.85 implícita 0.495 real 0.525 (z +0.7) ROI   -3.8% z -0.5
+('set-1-race-to-8-points', 'j0')                           n   142 margen  9.2% cuota  1.80 implícita 0.506 real 0.535 (z +0.7) ROI   -6.5% z -0.9
+('set-1-race-to-8-points', 'j1')                           n   142 margen  9.2% cuota  1.85 implícita 0.494 real 0.465 (z -0.7) ROI  -17.1% z -2.2
+30-                                                        n   317 margen 20.5% cuota  6.00 implícita 0.148 real 0.142 (z -0.3) ROI  -37.7% z -4.3
+31-                                                        n   318 margen 20.5% cuota  4.30 implícita 0.189 real 0.179 (z -0.4) ROI  -19.2% z -1.9
+32-                                                        n   318 margen 20.5% cuota  4.90 implícita 0.163 real 0.179 (z +0.7) ROI   -7.6% z -0.7
+('over-under-75.5', 'over')                                n    62 margen  9.6% cuota  1.80 implícita 0.503 real 0.581 (z +1.4) ROI   +4.8% z +0.4
+('over-under-75.5', 'under')                               n    62 margen  9.6% cuota  1.85 implícita 0.497 real 0.419 (z -1.4) ROI  -23.7% z -2.1

@@ -1,0 +1,12 @@
+TT Cup ép 1        venía de 2-0: n   204 gana 4.º 0.598 partido 0.848 | 2-1 de otra forma: n   487 0.544 0.778 | z 4.º +1.3 partido +2.2 | 5.º 0.622/0.514
+TT Cup ép 2        venía de 2-0: n   229 gana 4.º 0.572 partido 0.773 | 2-1 de otra forma: n   438 0.502 0.735 | z 4.º +1.7 partido +1.1 | 5.º 0.469/0.468
+3.º perdido por 2-2: n 1981 gana 4.º 0.589
+3.º perdido por 3-5: n 2468 gana 4.º 0.567
+3.º perdido por 6-11: n 1185 gana 4.º 0.532
+puntos +-30..2     venía de 2-0: n  1997 gana 4.º 0.542 partido 0.772 | 2-1 de otra forma: n  3908 0.504 0.738 | z 4.º +2.8 partido +2.8 | 5.º 0.501/0.473
+puntos +3..6       venía de 2-0: n  2352 gana 4.º 0.563 partido 0.797 | 2-1 de otra forma: n  4851 0.543 0.785 | z 4.º +1.6 partido +1.2 | 5.º 0.535/0.529
+puntos +7..12      venía de 2-0: n  1243 gana 4.º 0.613 partido 0.814 | 2-1 de otra forma: n  2600 0.560 0.800 | z 4.º +3.2 partido +1.1 | 5.º 0.520/0.545
+puntos +13..40     venía de 2-0: n    42 gana 4.º 0.667 partido 0.833 | 2-1 de otra forma: n   122 0.607 0.811 | z 4.º +0.7 partido +0.3 | 5.º 0.500/0.521
+inicio sesión      venía de 2-0: n  2157 gana 4.º 0.556 partido 0.793 | 2-1 de otra forma: n  4505 0.521 0.764 | z 4.º +2.7 partido +2.7 | 5.º 0.533/0.507
+sesión avanzada    venía de 2-0: n  2134 gana 4.º 0.587 partido 0.805 | 2-1 de otra forma: n  4376 0.545 0.781 | z 4.º +3.2 partido +2.3 | 5.º 0.528/0.518
+por día: media 0.033 t 4.4 días + 19 de 23
