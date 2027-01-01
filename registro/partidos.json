@@ -4937,9 +4937,9 @@
 "neutral":false,
 "ciudad":"Cincinnati",
 "estado":"OH",
-"hs":0.0,
-"as_":0.0,
-"fin":false,
+"hs":37.0,
+"as_":30.0,
+"fin":true,
 "hitos":[
 "h24",
 "h6",
