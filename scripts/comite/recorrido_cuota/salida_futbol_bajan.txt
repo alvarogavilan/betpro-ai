@@ -1,0 +1,41 @@
+cortes 2023-04-01 2025-02-05 | Pinnacle a la vez {'C': 17745, 'E': 84701, 'L': 42528} media {'C': 42555, 'E': 85043, 'L': 42615}
+A cuota 1-3 señal ≥0    E n  34199  -5.0% z -129.1 | L n  17104  -5.1% z -113.6  | todo: justo -6.3% final -5.7%
+A cuota 1-3 señal ≥1.0  E n    319  +0.1% z  +0.3 | L n     77  +1.4% z  +1.6  | todo: justo +0.6% final +2.6%
+A cuota 1-3 señal ≥1.03 E n     35  +4.8% z  +2.9 | L n      5  -0.7% z  -0.2  | todo: justo +5.1% final -5.7%
+A cuota 1-3 señal ≥1.06 E n      6  +9.2% z  +3.3 | L n      0  +0.0% z  +0.0  | todo: justo +8.7% final -34.5%
+A cuota 1-3 señal ≥1.1  E n      5 +11.1% z  +4.2 | L n      0  +0.0% z  +0.0  | todo: justo +12.0% final -10.0%
+A cuota 3-8 señal ≥0    E n  47865  -5.1% z -86.4 | L n  23990  -4.8% z -68.7  | todo: justo -6.0% final -7.4%
+A cuota 3-8 señal ≥1.0  E n   4392  -1.2% z  -6.7 | L n   1778  -1.6% z  -7.2  | todo: justo +0.7% final +0.2%
+A cuota 3-8 señal ≥1.03 E n   1340  +0.2% z  +0.7 | L n    522  -0.5% z  -1.0  | todo: justo +2.4% final +5.7%
+A cuota 3-8 señal ≥1.06 E n    405  +1.7% z  +2.1 | L n    146  +0.4% z  +0.4  | todo: justo +3.8% final +2.7%
+A cuota 3-8 señal ≥1.1  E n     95  +1.0% z  +0.6 | L n     31  -5.4% z  -1.8  | todo: justo +3.1% final -7.2%
+A cuota 8-15 señal ≥0    E n   2170  -2.6% z  -6.5 | L n   1179  -3.8% z  -7.2  | todo: justo -9.6% final -24.7%
+A cuota 8-15 señal ≥1.0  E n    413  +1.1% z  +1.3 | L n    238  -0.3% z  -0.3  | todo: justo -0.1% final -3.8%
+A cuota 8-15 señal ≥1.03 E n    247  +0.6% z  +0.5 | L n    137  +0.8% z  +0.6  | todo: justo +1.3% final -3.6%
+A cuota 8-15 señal ≥1.06 E n    137  +1.4% z  +0.9 | L n     90  +1.6% z  +0.8  | todo: justo +2.7% final -7.7%
+A cuota 8-15 señal ≥1.1  E n     67  +3.7% z  +1.5 | L n     49  +4.9% z  +1.7  | todo: justo +6.7% final +1.5%
+A cuota 15-999 señal ≥0    E n    467  +1.7% z  +1.4 | L n    255  +2.6% z  +1.9  | todo: justo -10.1% final -18.2%
+A cuota 15-999 señal ≥1.0  E n     80 +11.7% z  +3.5 | L n     92  +6.9% z  +2.5  | todo: justo +2.6% final +20.1%
+A cuota 15-999 señal ≥1.03 E n     61 +15.1% z  +3.8 | L n     69  +8.5% z  +2.4  | todo: justo +5.4% final +16.6%
+A cuota 15-999 señal ≥1.06 E n     49 +15.0% z  +3.3 | L n     51  +8.7% z  +2.0  | todo: justo +7.0% final +6.2%
+A cuota 15-999 señal ≥1.1  E n     31 +19.3% z  +3.0 | L n     37 +11.1% z  +2.2  | todo: justo +9.4% final -12.9%
+B cuota 1-3 señal ≥0    E n  34342  -5.0% z -130.2 | L n  17141  -5.1% z -114.0  | todo: justo -6.3% final -5.8%
+B cuota 1-3 señal ≥1.0  E n     55  +3.8% z  +2.7 | L n      9  +4.8% z  +1.2  | todo: justo +3.9% final +22.9%
+B cuota 1-3 señal ≥1.03 E n      7  +7.2% z  +2.4 | L n      0  +0.0% z  +0.0  | todo: justo +6.5% final -37.9%
+B cuota 1-3 señal ≥1.06 E n      5 +11.1% z  +4.2 | L n      0  +0.0% z  +0.0  | todo: justo +12.1% final -13.0%
+B cuota 1-3 señal ≥1.1  E n      4  +0.0% z  +0.0 | L n      0  +0.0% z  +0.0  | todo: justo +9.8% final -38.7%
+B cuota 3-8 señal ≥0    E n  48046  -5.1% z -86.9 | L n  24035  -4.8% z -68.7  | todo: justo -6.0% final -7.7%
+B cuota 3-8 señal ≥1.0  E n   4539  -1.1% z  -5.2 | L n   1611  -1.8% z  -6.5  | todo: justo -0.1% final -4.5%
+B cuota 3-8 señal ≥1.03 E n   1407  +0.6% z  +1.4 | L n    478  -1.1% z  -2.0  | todo: justo +1.8% final -0.4%
+B cuota 3-8 señal ≥1.06 E n    468  +2.1% z  +2.5 | L n    138  -1.1% z  -1.0  | todo: justo +4.2% final +0.4%
+B cuota 3-8 señal ≥1.1  E n    122  +2.9% z  +1.8 | L n     24  -3.8% z  -1.6  | todo: justo +6.3% final -6.4%
+B cuota 8-15 señal ≥0    E n   2185  -2.6% z  -6.4 | L n   1181  -3.8% z  -7.2  | todo: justo -9.6% final -25.8%
+B cuota 8-15 señal ≥1.0  E n    733  +1.6% z  +2.3 | L n    288  +0.2% z  +0.2  | todo: justo -0.7% final -17.2%
+B cuota 8-15 señal ≥1.03 E n    438  +1.2% z  +1.4 | L n    153  +1.4% z  +0.9  | todo: justo +0.8% final -9.5%
+B cuota 8-15 señal ≥1.06 E n    244  +1.6% z  +1.4 | L n     70  +4.7% z  +2.0  | todo: justo +3.1% final -19.0%
+B cuota 8-15 señal ≥1.1  E n    108  +1.0% z  +0.6 | L n     29  +7.4% z  +1.6  | todo: justo +5.0% final -11.2%
+B cuota 15-999 señal ≥0    E n    470  +2.3% z  +1.7 | L n    258  +2.1% z  +1.4  | todo: justo -10.0% final -21.6%
+B cuota 15-999 señal ≥1.0  E n    141 +14.0% z  +4.4 | L n     94  +7.0% z  +2.4 | PASA → CIEGO n 82 +3.9% z 1.7 ; con 0,90 -1.6% ; valor justo -2.9% ; al final -61.0% | todo: justo +2.6% final -12.6%
+B cuota 15-999 señal ≥1.03 E n    107 +16.2% z  +4.2 | L n     69 +10.4% z  +2.8 | PASA → CIEGO n 63 +7.1% z 2.7 ; con 0,90 +1.5% ; valor justo -0.7% ; al final -76.2% | todo: justo +6.1% final +2.5%
+B cuota 15-999 señal ≥1.06 E n     74 +19.6% z  +3.9 | L n     43 +13.0% z  +2.4  | todo: justo +9.1% final -6.7%
+B cuota 15-999 señal ≥1.1  E n     48 +23.9% z  +3.5 | L n     25 +18.3% z  +2.8  | todo: justo +13.2% final -40.4%

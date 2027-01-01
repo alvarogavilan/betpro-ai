@@ -67,11 +67,18 @@ test('pausar: 60 picks perdiendo de forma clara', () => {
   assert.equal(mejor.decision, 'normal');
 });
 
-test('subir: solo sugerencia con 100+ picks, z > 2 y CLV positivo', () => {
-  const s = saludEspecialistas(picks('tenis', 75, 45, 2, { clv_sm: 0.03 })).TENIS_ATP;
-  assert.ok(s.z0 > 2); assert.equal(s.decision, 'subir'); assert.equal(s.factor, 1);
-  // sin CLV medido no se sugiere
-  assert.equal(saludEspecialistas(picks('tenis', 75, 45, 2)).TENIS_ATP.decision, 'normal');
+test('subir: 40 picks reales con z de 1 o más, y el importe pasa de 50 a 100 €', async () => {
+  const s = saludEspecialistas(picks('ncaab', 32, 12, 1.6)).NCAAB_ARBITROS;
+  assert.ok(s.z0 >= 1); assert.equal(s.decision, 'subir'); assert.equal(s.factor, 1);
+  assert.equal(saludEspecialistas(picks('ncaab', 29, 10, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 39 picks: aún no
+  assert.equal(saludEspecialistas(picks('ncaab', 27, 17, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 44 picks sin ganar claro: no
+  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { clv_sm: -0.01 })).NCAAB_ARBITROS.decision, 'normal');   // pierde contra el cierre: no
+  const { confianza, stakeValor } = await import('../src/plan.mjs'), ant = [process.env.APUESTA_MIN, process.env.APUESTA_MAX]; process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
+  try {
+    fijarSalud({}); assert.equal(confianza('NCAAB_ARBITROS'), 'NORMAL'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 50);
+    aplicarSalud({ NCAAB_ARBITROS: s }); assert.equal(confianza('NCAAB_ARBITROS'), 'ALTA'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 100);
+    assert.equal(textoSalud({ NFL_VIENTO: { ...s, especialista: 'NFL_VIENTO' } }), '');      // no se anuncia en Telegram
+  } finally { fijarSalud({}); for (const [k, v] of [['APUESTA_MIN', ant[0]], ['APUESTA_MAX', ant[1]]]) { if (v == null) delete process.env[k]; else process.env[k] = v; } }
 });
 
 test('el multiplicador llega a los importes: reducir = mitad, pausar = 0', () => {

@@ -1,0 +1,19 @@
+apuestas 51466 partidos 19519 | cortes DatetimeIndex(['2026-07-30 09:30:00', '2026-10-11 05:00:00'], dtype='datetime64[s]', freq=None)
+
+TODOS los partidos: de cada 100 apuestas, cuántas llegan a 1,5x / 2x / 3x / 5x antes de morir, y qué queda
+ 24 h antes, cuota 25-50: n    207 | 1.5x: 28 2x: 18 3x: 12 5x: 6 | gana al final 2.4 | con costes 1.5x -55% 2x -56% 3x -56% 5x -61% pre -61% min60 -52% final -37% | sin costes 1.5x -24% 2x -29% 3x -30% 5x -41% pre -11% min60 -6% final -10%
+ 24 h antes, cuota 14-25: n    362 | 1.5x: 32 2x: 23 3x: 16 5x: 10 | gana al final 4.7 | con costes 1.5x -29% 2x -32% 3x -29% 5x -28% pre -32% min60 -28% final -27% | sin costes 1.5x -3% 2x -9% 3x -7% 5x -7% pre +4% min60 +8% final -9%
+ 24 h antes, cuota 8-14: n    832 | 1.5x: 38 2x: 28 3x: 19 5x: 11 | gana al final 9.1 | con costes 1.5x -30% 2x -26% 3x -23% 5x -23% pre -33% min60 -28% final -17% | sin costes 1.5x -12% 2x -9% 3x -7% 5x -8% pre -9% min60 -4% final -5%
+ 24 h antes, cuota 5-8: n   1738 | 1.5x: 39 2x: 29 3x: 20 5x: 10 | gana al final 14.4 | con costes 1.5x -21% 2x -23% 3x -19% 5x -18% pre -24% min60 -23% final -18% | sin costes 1.5x -7% 2x -11% 3x -8% 5x -9% pre -6% min60 -6% final -9%
+  1 h antes, cuota 25-50: n   2918 | 1.5x: 26 2x: 20 3x: 14 5x: 8 | gana al final 2.9 | con costes 1.5x -36% 2x -35% 3x -34% 5x -35% pre -37% min60 -32% final -31% | sin costes 1.5x +2% 2x +0% 3x +0% 5x -5% pre +8% min60 +19% final -4%
+  1 h antes, cuota 14-25: n   4795 | 1.5x: 29 2x: 23 3x: 16 5x: 9 | gana al final 4.7 | con costes 1.5x -29% 2x -31% 3x -27% 5x -29% pre -32% min60 -23% final -29% | sin costes 1.5x -4% 2x -7% 3x -4% 5x -9% pre -4% min60 +11% final -12%
+  1 h antes, cuota 8-14: n   9485 | 1.5x: 31 2x: 23 3x: 15 5x: 9 | gana al final 8.0 | con costes 1.5x -25% 2x -25% 3x -25% 5x -24% pre -27% min60 -24% final -25% | sin costes 1.5x -7% 2x -9% 3x -10% 5x -11% pre -8% min60 -1% final -13%
+  1 h antes, cuota 5-8: n  14128 | 1.5x: 38 2x: 29 3x: 19 5x: 8 | gana al final 15.4 | con costes 1.5x -17% 2x -16% 3x -15% 5x -12% pre -17% min60 -17% final -12% | sin costes 1.5x -3% 2x -3% 3x -3% 5x -2% pre -2% min60 +0% final -2%
+
+variantes 245
+pasan ENTRENO y ELEGIR: 0
+Empty DataFrame
+Columns: [dep, mt, t, cuota, sal, nE, rE, zE, brutoE, nL, rL, zL, brutoL, nC, rC, zC, brutoC]
+Index: []
+
+con costes, ENTRENO+ELEGIR > 0 en ROI sin pedir z: 0

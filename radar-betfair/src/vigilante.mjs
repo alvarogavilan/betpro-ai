@@ -1,5 +1,5 @@
 // Vigilante de la cartera: salud de cada especialista con sus resultados REALES (libro de picks de la rama «registro-picks»)
-// y decisión automática del importe: normal, reducir a la mitad, pausar (solo en papel) o sugerir subir.
+// y decisión automática del importe: normal, reducir a la mitad, pausar (solo en papel) o subir a confianza ALTA (1/01/2027).
 // Nadie anota nada: se usa lo que el liquidador ya ha cerrado (ganada/perdida) y el CLV que escriben clv.mjs y cierre-smarkets.mjs.
 //
 // REGLA (test secuencial sencillo y robusto con pocas apuestas):
@@ -30,10 +30,12 @@ export const REDUCIR_CLV = -0.02;     // y CLV medio por debajo de −2 %
 /** PAUSAR (solo en papel, no se apuesta): pierde dinero de verdad. */
 export const PAUSAR_N = 50;           // al menos 50 picks liquidados
 export const PAUSAR_Z = -2;           // y z frente a 0 por debajo de −2 (≈ 2 % de que sea mala suerte con ventaja nula)
-/** SUBIR: nunca automático; solo se sugiere en el resumen. */
-export const SUBIR_N = 100;           // al menos 100 picks
-export const SUBIR_Z = 2;             // z frente a 0 por encima de +2
-                                      // y CLV medio positivo (si no hay CLV medido, no se sugiere)
+/** SUBIR (1/01/2027, automático): el método pasa a confianza ALTA (100 € en vez de 50 €) mientras lo cumpla.
+ *  Solo sube lo que ya aprobó su examen y además gana con apuestas reales. scripts/comite/calendario_2027/ascenso.py:
+ *  con la ventaja prudente, de 194 a 251 € al mes de media, y el año malo (1 de cada 10) mejora de 429 a 512 €. */
+export const SUBIR_N = 40;            // al menos 40 picks reales liquidados
+export const SUBIR_Z = 1;             // z frente a 0 de +1 o más
+                                      // y, si hay CLV medido, que no sea negativo
 /** Multiplicador del importe según la decisión. */
 export const FACTOR = { normal: 1, subir: 1, reducir: 0.5, pausar: 0 };
 
@@ -59,7 +61,7 @@ export function decidir({ n, z0, zE, clv, nClv }) {
   if (n >= PAUSAR_N && z0 < PAUSAR_Z) return { decision: 'pausar', motivo: `pierde de forma clara (z ${fmt(z0)} frente a 0 en ${n} picks)` };
   if (n >= REDUCIR_N && zE < REDUCIR_Z) return { decision: 'reducir', motivo: `rinde menos de lo esperado (z ${fmt(zE)} frente al estudio en ${n} picks)` };
   if (nClv >= REDUCIR_CLV_N && clv < REDUCIR_CLV) return { decision: 'reducir', motivo: `pierde contra el cierre (CLV ${pct(clv)} en ${nClv} picks)` };
-  if (n >= SUBIR_N && z0 > SUBIR_Z && nClv > 0 && clv > 0) return { decision: 'subir', motivo: `gana de forma clara (z ${fmt(z0)}, CLV ${pct(clv)}): valorar subir el importe` };
+  if (n >= SUBIR_N && z0 >= SUBIR_Z && !(nClv > 0 && clv < 0)) return { decision: 'subir', motivo: `gana con apuestas reales (z ${fmt(z0)} en ${n} picks): confianza ALTA` };
   return { decision: 'normal', motivo: '' };
 }
 
@@ -107,14 +109,14 @@ const ICONO = { normal: '✅', reducir: '⚠️', pausar: '⏸️', subir: '⬆�
 const fmt = (x) => x.toFixed(1).replace('.', ',');
 const pct = (x) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1).replace('.', ',')} %`;
 const r2 = (x) => Math.round(x * 100) / 100, r4 = (x) => Math.round(x * 10000) / 10000;
-const ACCION = { reducir: 'importe a la mitad', pausar: 'EN PAUSA: solo en papel, no se apuesta', subir: 'sugerencia: valorar subir (no se cambia solo)' };
+const ACCION = { reducir: 'importe a la mitad', pausar: 'EN PAUSA: solo en papel, no se apuesta', subir: 'sube a confianza ALTA (importe máximo)' };
 /** A Telegram solo van los avisos de los métodos con dinero que no estén normales; con todo=true, también las pruebas y la línea compacta. */
 const CON_DINERO = new Set(['P1T_2GOLES', 'GRATIS_EMPATE', 'NFL_VIENTO']);
 export function textoSalud(salud, todo = false) {
   const xs = Object.values(salud || {}).filter((s) => s.unidades != null || s.n);
   if (!xs.length) return '';
   const l = [];
-  for (const s of xs.filter((x) => x.decision !== 'normal' && (todo || CON_DINERO.has(x.especialista)))) {
+  for (const s of xs.filter((x) => x.decision !== 'normal' && (todo || (CON_DINERO.has(x.especialista) && x.decision !== 'subir')))) {   // subir no se anuncia: el importe ya va en cada aviso
     l.push(`${ICONO[s.decision]} <b>${NOMBRES[s.especialista] || CORTO[s.especialista] || s.especialista}</b>: ${ACCION[s.decision]} · ${s.motivo}` +
       ` · ROI ${pct(s.roi ?? 0)}${s.clv != null ? ` · CLV ${pct(s.clv)}` : ''}.`);
   }

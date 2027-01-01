@@ -1485,3 +1485,7 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - **MLB, cada campo aprende su viento** (`../mlb_campo_propio/`): Menos +8,4 % (n 847, z 2,68), falla la prueba de media carrera peor (−2,7 %): papel. Más no mejora al índice activo. Todo sumado (árbitro, estadio, equipos, línea): peor.
 - **Corea y Japón** (`../asia_raro/`): el tiempo raro mueve las carreras (+0,10 por °C, z 6,0; cúpulas 0). Examen con precios en 2027.
 - **Pretemporada MLB, suma** (`../suma_primavera/`): +8,9 % (n 157, z 1,22), 2024-25 en negativo: papel.
+
+## Subida automática del importe y cuota alta con antelación (1/01/2027, noche)
+- **Subida automática** (`../calendario_2027/ascenso.py`, `radar-betfair/src/vigilante.mjs`): un método con dinero pasa de 50 a 100 € cuando lleva ≥ 40 apuestas reales con z ≥ 1 frente a 0 (y CLV no negativo si se mide). Simulado con la ventaja prudente y su duda: 194 → 251 €/mes; percentil 10 del año 429 → 512 €; 94 de 100 años en verde en los dos casos.
+- **Cuota alta con días de antelación y cerrar antes** (`../recorrido_cuota/`): partidos de Polymarket 245 variantes, 0 pasan; futuros de Polymarket 154 + 16 con orden puesta, 0 pasan; el NO, +0 a +1,7 %. Bet365 fútbol, cuota ≥ 15 y ≥ 3 % sobre la media del mercado, cerrando antes de empezar: +12,1 % (n 239, z 5,6; ciego +7,1 %), pero −0,9 % con la cuota un escalón peor: papel.
