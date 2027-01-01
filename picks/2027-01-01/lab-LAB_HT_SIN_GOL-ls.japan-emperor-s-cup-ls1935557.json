@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.japan-emperor-s-cup-ls1935557",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T05:13:31.858Z",
+ "inicio": "2027-01-01T05:13:31.858Z",
+ "partido": "Kashima Antlers – Gamba Osaka",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.japan-emperor-s-cup",
+  "evento": "ls1935557",
+  "dia": "2027-01-01",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
