@@ -1,0 +1,17 @@
+ncaaw partidos 46751 hcp 12103 corr(-sp,margen) 0.755 con caja 46448 por temporada {2019: 1, 2020: 274, 2021: 328, 2022: 1275, 2023: 4861, 2024: 2910, 2025: 1203, 2026: 899, 2027: 352} cuota real hcp 100%
+con hándicap de salida {2019: 0, 2020: 0, 2021: 0, 2022: 0, 2023: 0, 2024: 2910, 2025: 1203, 2026: 899, 2027: 352}
+R1 estrella faltó ayer contra    0 |   106   +9.2% z+1.04 | ciego n 96 tapado
+R1 estrella faltó ayer Menos    0 |   106   +4.0% z+0.45 | ciego n 96 tapado
+R2 ≥2 faltaron ayer contra    0 |    47   -2.1% z-0.17 | ciego n 73 tapado
+R2 ≥2 faltaron ayer Menos     0 |    47  -14.0% z-0.94 | ciego n 73 tapado
+R3 ≥3 faltaron ayer contra    0 |     4   -8.3% z-0.18 | ciego n 6 tapado
+R3 ≥3 faltaron ayer Menos     0 |     4   -8.3% z-0.18 | ciego n 6 tapado
+pasan: []
+--- a la línea de cierre (informativo, sin ciego)
+R1 estrella faltó ayer CIERRE contra   98  +31.4% z+3.80 |   361   +2.0% z+0.41 | ciego n 96 tapado
+R1 estrella faltó ayer CIERRE Menos   98   +3.8% z+0.37 |   361   +3.1% z+0.66 | ciego n 96 tapado
+R2 ≥2 faltaron ayer CIERRE contra   71  +18.0% z+1.77 |   226   -3.6% z-0.66 | ciego n 73 tapado
+R2 ≥2 faltaron ayer CIERRE Menos   71   +5.6% z+0.49 |   226   -8.3% z-1.33 | ciego n 73 tapado
+R3 ≥3 faltaron ayer CIERRE contra    9   +5.6% z+0.21 |    19  -13.5% z-0.69 | ciego n 6 tapado
+R3 ≥3 faltaron ayer CIERRE Menos    9  -15.3% z-0.56 |    19   -3.5% z-0.16 | ciego n 6 tapado
+pasan: []

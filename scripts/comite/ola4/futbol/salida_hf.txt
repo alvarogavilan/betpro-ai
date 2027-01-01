@@ -1,0 +1,46 @@
+casas distintas por cuota idéntica (Caesars repetidas)
+   Bet365 ESPN contra football-data previa: n 11311 igual ±1% 18% ±3% 37% mediana 0.045
+   Bet365 ESPN contra football-data cierre: n 11315 igual ±1% 94% ±3% 96% mediana 0.000
+   Más 2,5 previa: n 7958 ±3% 39%
+   Más 2,5 cierre: n 7958 ±3% 91%
+-- Bet365 1X2: 87479 cuotas, EV medio -6.6%, ROI a todo sin ciego -6.7%
+     H Bet365 1X2 EV>=0 ligas de football-data                      T n   802   -1.4% z-0.28 | E n   333  -19.7% z-3.43
+     H Bet365 1X2 EV>=0 resto del mundo                             T n   395   +8.5% z+1.16 | E n   469   -1.1% z-0.19
+     H Bet365 1X2 EV>=0.03 ligas de football-data                   T n   152  +30.2% z+2.14 | E n    29  -45.7% z-2.01
+     H Bet365 1X2 EV>=0.03 resto del mundo                          T n   103  +24.1% z+1.23 | E n    81   +2.8% z+0.17
+-- Bet365 goles: 51746 cuotas, EV medio -7.1%, ROI a todo sin ciego -5.5%
+     H Bet365 goles EV>=0 ligas de football-data                    T n   463   -2.4% z-0.54 | E n    96   -6.5% z-0.60
+     H Bet365 goles EV>=0 resto del mundo                           T n   165   +4.3% z+0.57 | E n   101   +7.0% z+0.77
+     H Bet365 goles EV>=0.03 ligas de football-data                 T n    46   -4.7% z-0.31 | E n     5  +51.5% z+1.36
+     H Bet365 goles EV>=0.03 resto del mundo                        T n    24  +16.2% z+0.71 | E n     9  +66.7% z+2.03
+-- Bet365 hándicap: 13305 cuotas, EV medio -3.2%, ROI a todo sin ciego -2.7%
+     H Bet365 hándicap EV>=0 ligas de football-data                 T n   702   -4.4% z-1.31 | E n   259  -11.4% z-1.91
+     H Bet365 hándicap EV>=0 resto del mundo                        T n   182   +5.0% z+0.72 | E n    96   +1.4% z+0.14
+     H Bet365 hándicap EV>=0.03 ligas de football-data              T n   128   +1.7% z+0.21 | E n    59   -5.3% z-0.42
+     H Bet365 hándicap EV>=0.03 resto del mundo                     T n    29  +13.7% z+0.80 | E n    21  -16.1% z-0.73
+-- BetfairSportsbook 1X2: 66779 cuotas, EV medio -10.1%, ROI a todo sin ciego -10.5%
+     H BetfairSportsbook 1X2 EV>=0 ligas de football-data           T n    96   +3.3% z+0.25 | E n    17   +8.5% z+0.24
+     H BetfairSportsbook 1X2 EV>=0 resto del mundo                  T n     8  -24.3% z-0.75 | E n    44   +1.6% z+0.06
+     H BetfairSportsbook 1X2 EV>=0.03 ligas de football-data        T n    18   -6.3% z-0.21 | E n     1   +nan% z +nan
+     H BetfairSportsbook 1X2 EV>=0.03 resto del mundo               T n     2 -100.0% z +nan | E n    12  +15.6% z+0.41
+-- BetfairSportsbook goles: 33761 cuotas, EV medio -7.2%, ROI a todo sin ciego -7.0%
+     H BetfairSportsbook goles EV>=0 ligas de football-data         T n    46  -39.2% z-2.96 | E n    23   -6.3% z-0.32
+     H BetfairSportsbook goles EV>=0 resto del mundo                T n    16  +39.6% z+1.62 | E n    67  -22.8% z-1.75
+     H BetfairSportsbook goles EV>=0.03 ligas de football-data      T n     4  +27.9% z+0.57 | E n     3  +21.1% z+0.35
+     H BetfairSportsbook goles EV>=0.03 resto del mundo             T n     6  +76.7% z+1.96 | E n    19  -44.2% z-1.92
+-- BetfairSportsbook hándicap: 0 cuotas, EV medio nan%, ROI a todo sin ciego nan%
+     H BetfairSportsbook hándicap EV>=0 ligas de football-data      T n     0   +nan% z +nan | E n     0   +nan% z +nan
+     H BetfairSportsbook hándicap EV>=0 resto del mundo             T n     0   +nan% z +nan | E n     0   +nan% z +nan
+     H BetfairSportsbook hándicap EV>=0.03 ligas de football-data   T n     0   +nan% z +nan | E n     0   +nan% z +nan
+     H BetfairSportsbook hándicap EV>=0.03 resto del mundo          T n     0   +nan% z +nan | E n     0   +nan% z +nan
+== F apertura
+   partidos 63623 control apertura sin ciego [np.float64(-7.6), np.float64(-6.8), np.float64(-7.8), np.float64(-6.6)] corr apertura-cierre 0.876 0.961 sd mov 0.229 0.242
+     F total apertura >= +0,3 -> Menos                              T n   943   -6.0% z-1.85 | E n  1757   +1.2% z+0.62
+     F total apertura <= -0,3 -> Más                                T n  2129   -1.7% z-0.80 | E n  1135   +1.4% z+0.54
+     F hándicap apertura >= +0,4 -> contra local                    T n   477   +2.6% z+0.55 | E n   486   +1.9% z+0.45
+     F hándicap apertura <= -0,4 -> contra visitante                T n   512   +0.7% z+0.16 | E n   420   +2.3% z+0.44
+   recta total [-0.002 -0.374  0.153] R 0.359
+     F movimiento previsto total >= 0,10                            T n  2947   -1.3% z-0.74 | E n  2726   +1.7% z+0.99
+   recta hándicap [ 0.001 -0.284  0.019] R 0.322
+     F movimiento previsto hándicap >= 0,10                         T n  1160   +2.6% z+0.83 | E n  1131   +3.5% z+1.24
+30 variantes, 0 pasan

@@ -1,0 +1,168 @@
+{'B1 2023': 61, 'D1 2018': 72, 'D1 2026': 63, 'D2 2018': 72, 'D2 2026': 54, 'E0 2025': 70, 'E1 2021': 132, 'E2 2021': 128, 'E3 2021': 119, 'F1 2017': 79, 'F1 2022': 90, 'F2 2017': 90, 'F2 2022': 89, 'I1 2022': 90, 'P1 2019': 64, 'SP1 2019': 80, 'SP2 2019': 121}
+4a balón nuevo Más 2,5                         ENTRENO n 313 -4.5% z -0.88 | ELEGIR n 644 -7.2% z -1.53 | no pasa (ciego sin abrir, n 517)
+4b balón nuevo Menos 2,5                       ENTRENO n 313 -8.1% z -1.44 | ELEGIR n 644 -4.3% z -1.03 | no pasa (ciego sin abrir, n 517)
+goles de más sobre la cuota (prob. de Más real − justa), ENTRENO+ELEGIR: -0.0018 n 957
+542 3169
+                  liga                            eq           f      A      B                              ciuA                              ciuB   n
+0                arg.1                       Huracán  2025-01-29   5565  10783                      Buenos Aires                      Buenos Aires   8
+1                arg.1             Sarmiento (Junín)  2025-01-28   5551  10784                             Junin                             Junin  10
+2                arg.1                         Lanús  2025-01-24   5356  10792                      Buenos Aires                      Buenos Aires  10
+3                arg.1             Newell's Old Boys  2025-01-24   5350  10794                           Rosario                           Rosario  10
+4                arg.1                   River Plate  2025-01-30   4217  10786                      Buenos Aires                      Buenos Aires   9
+5                arg.1                   River Plate  2026-05-24  10786  10782                      Buenos Aires                           Córdoba   1
+6                arg.1               Rosario Central  2025-01-28   5359  10775                           Rosario                           Rosario   8
+7                arg.1                   San Lorenzo  2025-01-25   2964  10791                      Buenos Aires                      Buenos Aires   8
+8                arg.1            Talleres (Córdoba)  2025-01-29   4623  10782                           Córdoba                           Córdoba  10
+9                arg.1              Unión (Santa Fe)  2025-01-29   5549  10790                 Rosario, Santa Fe                 Rosario, Santa Fe  10
+10               arg.1               Vélez Sarsfield  2025-01-29   5352  10761                      Buenos Aires                      Buenos Aires  10
+11               arg.1                      Banfield  2025-01-27   5564  10789                      Buenos Aires                      Buenos Aires  10
+12               arg.1           Instituto (Córdoba)  2025-07-20   5557  10782                           Córdoba                           Córdoba   2
+13               arg.1            Argentinos Juniors  2025-01-31   2652  10785                      Buenos Aires                      Buenos Aires   9
+14               arg.1            Belgrano (Córdoba)  2026-10-18   2736  10782                           Córdoba                           Córdoba   1
+15               arg.1                  Boca Juniors  2026-08-05   5348  10783                      Buenos Aires                      Buenos Aires   2
+16               arg.1       Estudiantes de La Plata  2025-01-25   8303   8296                          La Plata                          La Plata  10
+17               arg.2        Defensores de Belgrano  2025-02-17   6134   6136                      Buenos Aires                      Buenos Aires   1
+18               arg.2        Defensores de Belgrano  2026-02-22   6134  10977                      Buenos Aires                      Buenos Aires  10
+19               arg.2               Deportivo Morón  2026-02-14   5718  10568                             Morón                             Morón  10
+20               arg.2                     San Telmo  2024-09-02   6109   6135                      Buenos Aires                      Buenos Aires   2
+21               arg.2                     Temperley  2026-02-22   5909  10978  Temperley, Pcia. de Buenos Aires  Temperley, Pcia. de Buenos Aires  10
+22               arg.2                Tristán Suárez  2026-02-14   6135  10567                      Buenos Aires                      Buenos Aires  10
+23               arg.2                     Patronato  2026-02-21   5559  10979                            Parana                            Parana  10
+24               arg.2                Chaco For Ever  2026-02-22   9035  10973                       Resistencia                       Resistencia  10
+25               arg.2            Gimnasia (Mendoza)  2024-12-08   6076   2736                           Mendoza                           Córdoba   1
+26               arg.2   Mitre (Santiago del Estero)  2026-02-23   7455  10984               Santiago del Estero               Santiago del Estero  10
+27               arg.2    Estudiantes (Buenos Aires)  2026-03-01   6137  10566                           Caseros                           Caseros  10
+28               arg.2                        Güemes  2025-07-06   8656   8147               Santiago del Estero               Santiago del Estero   1
+29               arg.2                        Güemes  2026-06-21   8656  10796               Santiago del Estero               Santiago del Estero   1
+30               arg.2                       Almagro  2026-02-21   6130  10976                      Buenos Aires                      Buenos Aires  10
+31               arg.2                 Nueva Chicago  2026-02-21   5910  10980                      Buenos Aires                      Buenos Aires  10
+32               arg.2    Gimnasia y Esgrima (Jujuy)  2026-03-01   5546  10565             San Salvador de Jujuy             San Salvador de Jujuy  10
+33               arg.2             Chacarita Juniors  2026-02-15   6079  10974                      Buenos Aires                      Buenos Aires  10
+34               arg.2      Godoy Cruz Antonio Tomba  2026-11-15   8699   2736                           Mendoza                           Córdoba   1
+35               arg.2              Colón (Santa Fe)  2026-02-14   5360  10983                 Rosario, Santa Fe                 Rosario, Santa Fe  10
+36               arg.2         San Martín (San Juan)  2026-02-21   5550  10795                          San Juan                          San Juan  10
+37               arg.2               Almirante Brown  2026-02-22   5552  10975                   Isidro Casanova                   Isidro Casanova  10
+38               arg.2            Ferro Carril Oeste  2026-02-21   5547  10981                      Buenos Aires                      Buenos Aires  10
+39               arg.2              Atletico Rafaela  2026-02-14   5346  10982                           Rafaela                           Rafaela  10
+40               arg.2                      All Boys  2026-02-14   5358  10985                      Buenos Aires                      Buenos Aires  10
+41               aus.1             Melbourne City FC  2025-10-25   5571  10624                         Melbourne                         Melbourne  10
+42               aus.1                  Macarthur FC  2024-11-24   4649   5370                            Sydney                            Sydney   1
+43               aus.1            Adelaide United FC  2025-10-17   5574   1802                          Adelaide                          Adelaide  10
+44               aus.1     Central Coast Mariners FC  2025-10-19   3447   1804                   New South Wales                   New South Wales  10
+45               aus.1              Brisbane Roar FC  2025-11-09   1800  10594                          Brisbane                        Queensland   1
+46               aus.1                     Sydney FC  2025-10-25   5370   7874                            Sydney                            Sydney   4
+47               aus.1             Melbourne Victory  2025-10-18   5571  10624                         Melbourne                         Melbourne  10
+48               aus.1            Wellington Phoenix  2026-04-18   3058  11085                        Wellington                      Christchurch   1
+49               aut.1              Austria Lustenau  2023-12-09   9175   9847                          Lustenau                           Bregenz   8
+50               aut.1                 SV Josko Ried  2025-08-02   4405  10654                              Ried                              Ried  10
+51               aut.1                     LASK Linz  2025-08-01   7303  10319                              Linz                              Linz  10
+52               aut.1                  TSV Hartberg  2025-08-16   5725   6711                          Hartberg                  Maria Enzersdorf   4
+53               bel.1             Cercle Brugge KSV  2025-08-29   1809    600                            Brugge                            Brugge   5
+54               bel.1                      KAA Gent  2025-11-30   6260  10325                             Ghent                             Ghent  10
+55               bel.1                   Club Brugge  2025-11-22   1809    600                            Brugge                            Brugge  10
+56               bol.1             Oriente Petrolero  2025-07-13   5108   5438                        Santa Cruz                           Montero   3
+57               bol.1                      Blooming  2025-07-21   5108   5438                        Santa Cruz                           Montero   5
+58               bra.1                 Internacional  2024-06-13   5376   3508                      Porto Alegre                          Criciúma   2
+59               bra.1                     São Paulo  2023-11-08   5486   5480                         Sao Paulo                            Santos   1
+60               bra.1                     São Paulo  2024-09-29   5486   5189                         Sao Paulo                          Brasília   1
+61               bra.1                        Santos  2022-05-21   5480   4042                            Santos                           Barueri   1
+62               bra.1                        Santos  2025-05-12   5480   6053                            Santos                         Sao Paulo   1
+63               bra.1                        Santos  2026-05-17   5480   5375                            Santos                         Sao Paulo   1
+64               bra.1                         Goiás  2022-10-29   7140  10585                           Goiãnia                           Goiãnia   1
+65               bra.1                    Fluminense  2022-05-15   5120   5444                    Rio de Janeiro                     Volta Redonda   2
+66               bra.1                 Vasco da Gama  2026-10-29   5151  10707                    Rio de Janeiro                    Rio de Janeiro   1
+67               bra.1                      Coritiba  2023-11-11   3265   5521                          Curitiba                          Curitiba   1
+68               bra.1                  Athletico-PR  2026-02-12   5196  10771                          Curitiba                          Curitiba  10
+69               bra.1           Red Bull Bragantino  2025-05-05   5491  10289                 Bragança Paulista                 Bragança Paulista  10
+70               bra.1                      Botafogo  2023-11-09   5702   5151                    Rio de Janeiro                    Rio de Janeiro   1
+71               bra.1                      Botafogo  2024-09-29   5702   5189                    Rio de Janeiro                          Brasília   1
+72               bra.1                      Botafogo  2025-11-22   5702  10707                    Rio de Janeiro                    Rio de Janeiro   9
+73               bra.1               América Mineiro  2023-06-11   5405   5109                    Belo Horizonte                    Belo Horizonte   1
+74               bra.1                     Juventude  2024-07-16   5472   5189                     Caxias do Sul                          Brasília   2
+75               bra.1                     Fortaleza  2025-11-30   5117  10625                         Fortaleza                         Fortaleza   2
+76               bra.1                        Grêmio  2023-04-16   5115   5472                      Porto Alegre                     Caxias do Sul   1
+77               bra.1                        Grêmio  2024-06-01   5115   3265                      Porto Alegre                          Curitiba   2
+78               bra.1                        Grêmio  2025-11-26   5115   5039                      Porto Alegre                      Porto Alegre  10
+79               bra.1                   Atlético-MG  2022-04-24   5109   5405                    Belo Horizonte                    Belo Horizonte   3
+80               bra.1                   Atlético-MG  2023-08-27   5109   9663                    Belo Horizonte                    Belo Horizonte   9
+81               bra.1                      Flamengo  2022-05-08   5120   5189                    Rio de Janeiro                          Brasília   3
+82               bra.1                      Flamengo  2023-09-14   5120   6439                    Rio de Janeiro                    Espírito Santo   1
+83               bra.1                   Corinthians  2026-01-28   5375   5480                         Sao Paulo                            Santos   1
+84               bra.1                      Mirassol  2025-11-24   6936  10812                          Mirassol                          Mirassol  10
+85               bra.1                         Bahia  2025-11-20   5118  10770                          Salvador                          Salvador  10
+86               bra.1                         Ceará  2025-05-03   5117   5636                         Fortaleza                         Fortaleza   1
+87               bra.1                         Ceará  2025-10-19   5117  10625                         Fortaleza                         Fortaleza   3
+88               bra.2                   Botafogo-SP  2025-11-23   2948  10772                    Ribeirão Preto                    Ribeirão Preto  10
+89               bra.2                   Operário PR  2025-05-17   6559   3265                      Ponta Grossa                          Curitiba   1
+90               bra.2                         Goiás  2026-03-22   7140  10585                           Goiãnia                           Goiãnia  10
+91               bra.2                  Athletico-PR  2025-11-23   5196  10771                          Curitiba                          Curitiba   1
+92               bra.2                   Ponte Preta  2026-04-02   5478  10466                       Ponte Preta                       Ponte Preta  10
+93               bra.2               América Mineiro  2026-04-01   5405   9663                    Belo Horizonte                    Belo Horizonte   1
+94               bra.2                   Chapecoense  2025-11-23   5624  10773                           Chapecó                           Chapecó   1
+95               bra.2                         Ceará  2026-03-21   5117  10625                         Fortaleza                         Fortaleza   6
+96               bra.2                     Vila Nova  2026-03-21   6781  11096                           Goiãnia                           Goiãnia  10
+97    bra.camp.carioca                 Portuguesa-RJ  2025-02-05   6505   5703                Ilha do Governador                        Uberlandia   1
+98     bra.camp.gaucho                     Juventude  2026-01-22   5472  10810                     Caxias do Sul                     Caxias do Sul   2
+99     bra.camp.gaucho                        Grêmio  2026-01-17   5115   5039                      Porto Alegre                      Porto Alegre   5
+100    bra.camp.gaucho                   São Luiz-RS  2026-01-21   5471  10832                              Ljuí                              Ljuí   4
+101  bra.camp.paulista                   Botafogo-SP  2026-01-15   2948  10772                    Ribeirão Preto                    Ribeirão Preto   4
+102  bra.camp.paulista                     São Paulo  2025-02-11   5486   5189                         Sao Paulo                          Brasília   2
+103  bra.camp.paulista                     Palmeiras  2024-02-09   6053   4042                         Sao Paulo                           Barueri   6
+104  bra.camp.paulista                       Guarani  2026-01-18   7067  10464                         Sao Paulo                         Sao Paulo   3
+105  bra.camp.paulista                   Ponte Preta  2026-01-15   5478  10466                       Ponte Preta                       Ponte Preta   4
+106  bra.camp.paulista           Red Bull Bragantino  2026-01-15   5491  10420                 Bragança Paulista                 Bragança Paulista   4
+107  bra.camp.paulista                      Mirassol  2026-01-21   6936  10812                          Mirassol                          Mirassol   3
+108              chi.1               Unión La Calera  2022-04-11   5428   1820                         La Calera                      Vina del Mar   2
+109              chi.1                     Colo Colo  2025-10-27   2658   1622                          Santiago                          Santiago   1
+110              chi.1                    Everton CD  2026-02-13   1820   5428                      Vina del Mar                         La Calera   1
+111              chi.1                Unión Española  2022-08-07   5406   5514                          Santiago                          Coquimbo   1
+112              chi.1                Unión Española  2025-03-28   5406   1622                          Santiago                          Santiago   1
+113              chi.1                      Cobresal  2023-09-03   5424   1996                       El Salvador                          Rancagua   1
+114              chi.1                    Huachipato  2026-09-06   2052   5431                        Talcahuano                        Concepción   1
+115              chi.1                Audax Italiano  2024-07-28   3068   1824                          Rancagua                Estadio La Portada   1
+116              chi.1                     Palestino  2026-05-16   5429   5406                          Santiago                          Santiago   2
+117              chi.1                     O'Higgins  2024-08-28   1996   1819                          Rancagua                             Talca   1
+118              chi.1                      Ñublense  2023-03-17   5423   5431                           Chillán                        Concepción   1
+119              chi.1                      Ñublense  2024-02-17   5423  10695                           Chillán                           Chillán  10
+120              chi.1                Coquimbo Unido  2024-02-24   5514   6039                          Coquimbo                          Coquimbo  10
+121              chi.1          Universidad Católica  2022-09-14   5425   1996                          Santiago                          Rancagua   4
+122              chi.1          Universidad Católica  2024-09-25   5406   3068                          Santiago                          Santiago   4
+123              chn.1      Zhejiang Professional FC  2025-11-22   6574  10704                          Hangzhou                          Hangzhou  10
+124              chn.1             Chengdu Rongcheng  2026-03-06   9205  10831                           Chengdu                           Chengdu  10
+125              chn.1                Qingdao Hainiu  2024-09-15   9545   9903                           Qingdao                           Qingdao   2
+126              chn.1         Shenzhen Xinpengcheng  2025-03-28   8195   4638                          Shenzhen                          Shenzhen  10
+127              chn.1              Shandong Taishan  2026-03-07   6582  10407                             Jinan                             Jinan  10
+128              col.1           Jaguares de Córdoba  2026-01-18   5781  10387                          Montería                          Montería  10
+129              col.1               Unión Magdalena  2023-08-05   7667   5784                         Magdalena                        Valledupar   1
+130              col.1        Independiente Medellín  2022-04-30   5393   1842                          Medellin                          Envigado   1
+131              col.1        Independiente Medellín  2022-09-22   5393   5418                          Medellin                            Itagui   1
+132              col.1                   Once Caldas  2026-01-26   5421  10912                         Manizales                         Manizales  10
+133              col.1               Atlético Junior  2026-02-08   5096  10391                      Barranquilla                      Barranquilla  10
+134              col.1                Fortaleza CEIF  2026-04-23   3710  10553                            Bogota                            Bogota   2
+135              col.1             Atlético Nacional  2023-05-28   5393  10593                          Medellin                          Medellin   1
+136              col.1             Atlético Nacional  2024-12-05   5393   5418                          Medellin                            Itagui   1
+137              col.1               Boyacá Chicó FC  2026-01-25   5415  10388                             Tunja                             Tunja  10
+138              col.1                   Millonarios  2024-09-01   5395   5776                            Bogota                     Villavicencio   1
+139              col.1                   Millonarios  2026-01-25   5395  10553                            Bogota                            Bogota  10
+140              col.1               Deportivo Pasto  2026-01-18   5394  10908                             Pasto                             Pasto  10
+141              col.1             Deportivo Pereira  2025-08-30   5777   5779                           Pereira                      Buenos Aires   6
+142              col.1        Independiente Santa Fe  2024-10-27   5395  10553                            Bogota                            Bogota   1
+143              col.1               Deportes Tolima  2025-11-23   5420  10649                            Ibague                            Ibague  10
+144              col.1          Atlético Bucaramanga  2024-04-06   5775   1847                       Bucaramanga                       Bucaramanga   1
+145              col.1          Atlético Bucaramanga  2025-02-18   5775   5522                       Bucaramanga                     Floridablanca   2
+146              col.1       Internacional de Bogotá  2022-08-15   3710   5395                            Bogota                            Bogota   1
+147              col.1       Internacional de Bogotá  2024-07-23   3710   9720                            Bogota                            Bogota   3
+148              col.1       Internacional de Bogotá  2026-07-26   3710  10553                            Bogota                            Bogota   2
+149              col.1               América de Cali  2022-07-24   5400   5780                              Cali                             Tuluá   1
+150              col.1               América de Cali  2024-07-25   5400   6530                              Cali              Palmira, Valle Cauca   1
+151              col.1               América de Cali  2025-11-24   5400  10386                              Cali                              Cali  10
+152              col.1                    Alianza FC  2024-02-12   6094   5784                   Barrancabermeja                        Valledupar  10
+153              col.1                    Alianza FC  2026-01-28   5784  10910                        Valledupar                        Valledupar  10
+154              col.1               Águilas Doradas  2024-07-30   5778   9951                          Rionegro                         Sincelejo   7
+155              col.1               Águilas Doradas  2026-01-25   5778  11028                          Rionegro                          Medellin  10
+156              col.1                     Patriotas  2024-03-11   5415  10388                             Tunja                             Tunja   1
+157              crc.1                        Grecia  2023-07-31   7584   7587                            Grecia    Estadio Nacional de Costa Rica   5
+158              crc.1             Sporting San José  2026-01-15   8489  11014    Estadio Nacional de Costa Rica                            Grecia  10
+159              crc.1               AD Guanacasteca  2022-09-04   8746   3885                            Nicoya                           Liberia   1
+160              crc.1                 Pérez Zeledón  2025-08-10   7582  10884          San Isidro de El General          San Isidro de El General  10
+161   

@@ -1,0 +1,27 @@
+
+A2 goles+hcp EV>=0 modestas: CIEGO n 51 ROI +18.1% z +1.61 cuota 1.95 acierta 57%
+   contra el cierre justo -0.21% z -0.2 (n 29)
+   temporada {2024: (14, np.float64(41.9)), 2025: (29, np.float64(2.6)), 2026: (8, np.float64(32.8))}
+   lado {'O': (5, np.float64(-25.0)), 'U': (5, np.float64(17.2)), 'hA': (23, np.float64(28.6)), 'hH': (18, np.float64(16.9))}
+   sin 5 mejores días 3.7 | cuota -3% 14.9 | una muesca ~ -2% 16.0
+   liga {'E2': (8, np.float64(12.0)), 'E3': (14, np.float64(-6.1)), 'EC': (5, np.float64(44.5)), 'SC1': (9, np.float64(19.2)), 'SC2': (6, np.float64(34.1)), 'SC3': (9, np.float64(34.9))}
+
+A2 goles+hcp EV>=0 viernes-lunes: CIEGO n 125 ROI -0.7% z -0.11 cuota 1.87 acierta 50%
+   contra el cierre justo -1.19% z -2.6 (n 91)
+   temporada {2024: (37, np.float64(-2.1)), 2025: (67, np.float64(-2.1)), 2026: (21, np.float64(6.1))}
+   lado {'O': (26, np.float64(-7.9)), 'U': (7, np.float64(-46.4)), 'hA': (55, np.float64(-1.1)), 'hH': (37, np.float64(13.5))}
+   sin 5 mejores días -7.7 | cuota -3% -3.4 | una muesca ~ -2% -2.5
+   liga {'B1': (2, np.float64(-25.0)), 'D1': (9, np.float64(-12.0)), 'D2': (1, np.float64(40.0)), 'E0': (4, np.float64(-29.2)), 'E1': (10, np.float64(-7.4)), 'E2': (2, np.float64(-75.0)), 'E3': (9, np.float64(-14.4)), 'EC': (4, np.float64(80.6)), 'F1': (4, np.float64(-87.5)), 'F2': (4, np.float64(-100.0)), 'G1': (1, np.float64(-100.0)), 'I1': (6, np.float64(69.7)), 'I2': (5, np.float64(13.2)), 'N1': (2, np.float64(39.5)), 'P1': (11, np.float64(-40.6)), 'SC0': (6, np.float64(-0.7)), 'SC1': (8, np.float64(21.6)), 'SC2': (5, np.float64(60.9)), 'SC3': (7, np.float64(21.9)), 'SP1': (5, np.float64(25.6)), 'SP2': (6, np.float64(34.1)), 'T1': (14, np.float64(-3.8))}
+
+B2 consenso 1X2 EV>=0.02: CIEGO n 5389 ROI +2.0% z +0.91 cuota 3.46 acierta 32%
+   contra el cierre justo -2.64% z -25.4 (n 5389)
+   temporada {2020: (1318, np.float64(2.1)), 2021: (999, np.float64(-0.6)), 2022: (987, np.float64(0.1)), 2023: (884, np.float64(5.4)), 2024: (746, np.float64(4.6)), 2025: (319, np.float64(-2.8)), 2026: (136, np.float64(8.9))}
+   lado {'A': (503, np.float64(18.6)), 'D': (4186, np.float64(2.6)), 'H': (700, np.float64(-13.2))}
+   sin 5 mejores días 0.6 | cuota -3% -1.0 | una muesca ~ -2% -0.0
+   liga {'B1': (82, np.float64(19.7)), 'D1': (102, np.float64(1.8)), 'D2': (83, np.float64(14.0)), 'E0': (151, np.float64(-18.0)), 'E1': (336, np.float64(1.8)), 'E2': (144, np.float64(-11.2)), 'E3': (288, np.float64(-2.1)), 'EC': (130, np.float64(2.1)), 'F1': (143, np.float64(11.6)), 'F2': (457, np.float64(5.4)), 'G1': (301, np.float64(9.7)), 'I1': (261, np.float64(4.7)), 'I2': (489, np.float64(15.4)), 'N1': (170, np.float64(-21.7)), 'P1': (220, np.float64(-14.3)), 'SC0': (125, np.float64(3.2)), 'SC1': (29, np.float64(0.6)), 'SC2': (26, np.float64(64.4)), 'SC3': (21, np.float64(47.1)), 'SP1': (524, np.float64(-0.4)), 'SP2': (1219, np.float64(0.1)), 'T1': (88, np.float64(-0.0))}
+
+B2 consenso hándicap EV>=0.02: CIEGO n 271 ROI +2.3% z +0.40 cuota 1.97 acierta 48%
+   temporada {2024: (42, np.float64(21.6)), 2025: (147, np.float64(-1.6)), 2026: (82, np.float64(-0.6))}
+   lado {'A': (219, np.float64(-1.4)), 'H': (52, np.float64(17.9))}
+   sin 5 mejores días -4.6 | cuota -3% -0.4 | una muesca ~ -2% 0.5
+   liga {'B1': (3, np.float64(-66.7)), 'D1': (4, np.float64(-25.0)), 'D2': (2, np.float64(-100.0)), 'E0': (4, np.float64(-49.3)), 'E1': (10, np.float64(37.7)), 'E2': (31, np.float64(-3.4)), 'E3': (46, np.float64(-13.2)), 'EC': (25, np.float64(6.5)), 'F1': (3, np.float64(14.3)), 'F2': (8, np.float64(-35.9)), 'G1': (14, np.float64(-6.0)), 'I1': (3, np.float64(-0.7)), 'I2': (6, np.float64(6.7)), 'N1': (2, np.float64(96.5)), 'P1': (9, np.float64(41.6)), 'SC0': (6, np.float64(24.2)), 'SC1': (17, np.float64(12.9)), 'SC2': (28, np.float64(16.6)), 'SC3': (25, np.float64(14.1)), 'SP1': (8, np.float64(-43.9)), 'SP2': (13, np.float64(33.8)), 'T1': (4, np.float64(-13.4))}

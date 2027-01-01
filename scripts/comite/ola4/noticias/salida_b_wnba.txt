@@ -1,0 +1,16 @@
+wnba partidos 2270 hcp 2270 corr(-sp,margen) 0.484 con caja 2269 por temporada {2017: 41, 2018: 221, 2019: 219, 2020: 147, 2021: 210, 2022: 241, 2023: 262, 2024: 262, 2025: 312, 2026: 355} cuota real hcp 100%
+B1 estrella falta nueva contra   26  +20.6% z+1.23 |    30   +0.2% z+0.01 | ciego n 63 tapado
+B1 estrella falta nueva a favor   26  -29.8% z-1.77 |    30  -10.8% z-0.63 | ciego n 63 tapado
+B1 estrella falta nueva Menos   26   +2.3% z+0.12 |    30  -11.8% z-0.68 | ciego n 63 tapado
+B2 estrella sigue fuera contra   64   -9.1% z-0.80 |    54   -5.7% z-0.41 | ciego n 91 tapado
+B2 estrella sigue fuera a favor   64   -0.2% z-0.02 |    54   -5.4% z-0.39 | ciego n 91 tapado
+B2 estrella sigue fuera Menos   64   -4.7% z-0.41 |    54   -9.1% z-0.71 | ciego n 91 tapado
+B3 estrella vuelve contra     5  -24.0% z-0.58 |     3  +19.0% z+0.39 | ciego n 7 tapado
+B3 estrella vuelve a favor    5  +15.4% z+0.37 |     3  -36.4% z-0.70 | ciego n 7 tapado
+B3 estrella vuelve Menos      5  +12.9% z+0.31 |     3  +26.0% z+0.50 | ciego n 7 tapado
+B4 2.º tras volver contra     5  +52.6% z+1.54 |     2   -6.5% z-0.10 | ciego n 7 tapado
+B4 2.º tras volver a favor    5  -62.0% z-1.82 |     2   -6.5% z-0.10 | ciego n 7 tapado
+B5 ≥3 bajas contra            0 |     0 | ciego n 8 tapado
+B5 ≥3 bajas a favor           0 |     0 | ciego n 8 tapado
+B5 ≥3 bajas Menos             0 |     0 | ciego n 8 tapado
+pasan: []

@@ -1,0 +1,49 @@
+control: esperado al cierre en apuestas al azar -4.64
+1. A2 modestas, ganancia                      n   374  +12.3% z+3.05
+   esperada con el cierre                     n   373   +1.7% z+4.09
+   hH                                         n   131   +4.8% z+0.59
+   hH esperada cierre                         n   130   +0.6% z+0.87
+   hA                                         n   137  +22.7% z+3.13
+   hA esperada cierre                         n   137   +3.3% z+5.34
+   O                                          n    51   +3.3% z+0.26
+   O esperada cierre                          n    51   +0.7% z+0.94
+   U                                          n    55  +12.9% z+1.04
+   U esperada cierre                          n    55   +1.4% z+1.45
+2. escalera
+   modestas EV -0.03..-0.02                   n  5579   -2.2% z-1.95
+   modestas EV -0.02..-0.01                   n  1475   -3.8% z-1.53
+   modestas EV -0.01..0                       n   535   -2.5% z-0.60
+   modestas EV 0..0.01                        n   226   +7.2% z+1.27
+   modestas EV 0.01..0.02                     n    80  +21.1% z+2.23
+   modestas EV 0.02..0.5                      n    68  +19.1% z+1.74
+   pequeñas EV -0.03..-0.02                   n  7183   -3.2% z-3.97
+   pequeñas EV -0.02..-0.01                   n  1945   -2.3% z-1.20
+   pequeñas EV -0.01..0                       n   315   +2.2% z+0.48
+   pequeñas EV 0..0.01                        n    79   -6.0% z-0.60
+   pequeñas EV 0.01..0.02                     n    28  +21.4% z+1.24
+   pequeñas EV 0.02..0.5                      n    48  +30.4% z+2.61
+   segundas EV -0.03..-0.02                   n  7830   -3.3% z-3.79
+   segundas EV -0.02..-0.01                   n  1787   -0.6% z-0.26
+   segundas EV -0.01..0                       n   278   -3.1% z-0.60
+   segundas EV 0..0.01                        n    72   -6.8% z-0.69
+   segundas EV 0.01..0.02                     n    18   +9.7% z+0.46
+   segundas EV 0.02..0.5                      n    27  -45.3% z-2.46
+   grandes EV -0.03..-0.02                    n 14198   -1.8% z-3.45
+   grandes EV -0.02..-0.01                    n  7168   -2.4% z-2.60
+   grandes EV -0.01..0                        n  1000   -5.0% z-1.81
+   grandes EV 0..0.01                         n    89   -3.0% z-0.36
+   grandes EV 0.01..0.02                      n    18  +13.6% z+0.64
+   grandes EV 0.02..0.5                       n    10   +2.4% z+0.08
+3.
+   sin Pinnacle                               n     5   +4.2% z+0.12
+   Bet365 a <=10% de Pinnacle                 n   349  +12.7% z+3.06
+   a >10%                                     n    20   +8.7% z+0.40
+{2019: (19, np.float64(1.4)), 2020: (10, np.float64(26.4)), 2021: (45, np.float64(2.3)), 2022: (141, np.float64(15.1)), 2023: (96, np.float64(15.0)), 2024: (22, np.float64(3.0)), 2025: (12, np.float64(-6.5)), 2026: (29, np.float64(22.8))}
+4. 2003-05
+   todo                                       n 20678   -4.5% z-54.62
+   modestas EV -0.04..-0.02                   n   618   -5.0% z-1.78
+   modestas EV -0.02..0                       n   270   -4.9% z-0.89
+   modestas EV 0..0.5                         n   179   -9.8% z-1.32
+   todas EV -0.04..-0.02                      n  4622   -4.6% z-4.18
+   todas EV -0.02..0                          n  2741   -5.5% z-3.30
+   todas EV 0..0.5                            n  2468   -2.0% z-1.15

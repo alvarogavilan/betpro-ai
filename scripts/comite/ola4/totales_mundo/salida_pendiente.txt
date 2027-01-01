@@ -1,0 +1,16 @@
+béisbol universitario          n   5283 pendiente -0.173 ± 0.050 z -3.5
+pret. MLB                      n   1669 pendiente -0.884 ± 0.096 z -9.2
+C1 MLB                         n  14999 pendiente -0.069 ± 0.038 z -1.8
+C2 F5                          n   1268 pendiente -0.427 ± 0.142 z -3.0
+C3 NCAAF                       n   8297 pendiente -0.057 ± 0.027 z -2.1
+CFL                            n    117 pendiente -0.549 ± 0.431 z -1.3
+UFL                            n    110 pendiente -0.049 ± 0.311 z -0.2
+XFL                            n     58 pendiente -0.139 ± 0.359 z -0.4
+pret. NFL                      n    678 pendiente -0.579 ± 0.162 z -3.6
+C6a WNBA                       n   1340 pendiente -0.040 ± 0.055 z -0.7
+C6b Las Vegas                  n    414 pendiente -0.155 ± 0.122 z -1.3
+C6c pret. NBA                  n    330 pendiente -0.435 ± 0.168 z -2.6
+C6d NBL                        n    300 pendiente -0.240 ± 0.126 z -1.9
+C6e univ. femenino             n   9241 pendiente +0.042 ± 0.017 z +2.5
+C6f hockey univ.               n    195 pendiente -0.470 ± 0.281 z -1.7
+C6g pret. NHL                  n    509 pendiente -1.185 ± 0.209 z -5.7

@@ -1,0 +1,1 @@
+{"mercado": "universitario fútbol americano, total de cierre, Menos", "formula": "S = a + b*(linea-media365)/sd365 + c*(C raros/5) + d*(-(mph raros de viento, tope 20)/10); S <= corte", "a": 0.00636, "b": -0.00921, "c": 0.02267, "d": 0.13954, "corte": -0.07477}

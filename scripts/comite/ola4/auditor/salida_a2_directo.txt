@@ -1,0 +1,39 @@
+2021 Bet365 final                      n  247 sd 0.97 min 5.5 max 11.0 fuera 8-12:  15 | corr e1-3 +0.13 e4-6 -0.08 e7-9 +0.14 total +0.11
+2021 Bet365 «current»                  n  247 sd 0.97 min 5.5 max 11.0 fuera 8-12:  15 | corr e1-3 +0.13 e4-6 -0.08 e7-9 +0.14 total +0.11
+2022 Bet365 final                      n  239 sd 0.70 min 7.0 max 12.0 fuera 8-12:   1 | corr e1-3 +0.12 e4-6 +0.14 e7-9 +0.22 total +0.25
+2022 Bet365 «current»                  n  239 sd 0.70 min 7.0 max 12.0 fuera 8-12:   1 | corr e1-3 +0.12 e4-6 +0.14 e7-9 +0.22 total +0.25
+2023 Bet365 final                      n  335 sd 1.07 min 7.0 max 12.5 fuera 8-12:   8 | corr e1-3 +0.05 e4-6 +0.15 e7-9 +0.08 total +0.16
+2023 Bet365 «current»                  n  335 sd 1.07 min 7.0 max 12.5 fuera 8-12:   8 | corr e1-3 +0.05 e4-6 +0.15 e7-9 +0.08 total +0.16
+2023 ESPN BET final                    n  212 sd 1.01 min 7.5 max 12.5 fuera 8-12:   6 | corr e1-3 +0.16 e4-6 +0.12 e7-9 +0.13 total +0.22
+2023 ESPN BET «current»                n  212 sd 1.01 min 7.5 max 12.5 fuera 8-12:   6 | corr e1-3 +0.16 e4-6 +0.12 e7-9 +0.13 total +0.22
+2023 ESPN BET «close»                  n  212 sd 9.15 min 105.0 max 140.0 fuera 8-12: 212 | corr e1-3 -0.03 e4-6 +0.02 e7-9 +0.03 total +0.02
+2024 Bet365 final                      n   98 sd 1.77 min 6.5 max 14.5 fuera 8-12:  25 | corr e1-3 -0.05 e4-6 +0.14 e7-9 +0.17 total +0.15
+2024 Bet365 APERTURA                   n   98 sd 1.66 min 6.5 max 13.5 fuera 8-12:  23 | corr e1-3 -0.08 e4-6 +0.15 e7-9 +0.15 total +0.13
+2024 Bet365 «current»                  n   98 sd 1.77 min 6.5 max 14.5 fuera 8-12:  25 | corr e1-3 -0.05 e4-6 +0.14 e7-9 +0.17 total +0.15
+2024 Bet365 «close»                    n   30 sd 1.80 min 6.5 max 13.5 fuera 8-12:   6 | corr e1-3 -0.18 e4-6 +0.19 e7-9 -0.03 total +0.00
+2024 ESPN BET final                    n  316 sd 1.56 min 6.5 max 14.5 fuera 8-12:  66 | corr e1-3 +0.06 e4-6 +0.19 e7-9 +0.18 total +0.23
+2024 ESPN BET APERTURA                 n  316 sd 1.56 min 6.5 max 14.5 fuera 8-12:  63 | corr e1-3 +0.05 e4-6 +0.19 e7-9 +0.17 total +0.22
+2024 ESPN BET «current»                n  316 sd 1.56 min 6.5 max 14.5 fuera 8-12:  66 | corr e1-3 +0.06 e4-6 +0.19 e7-9 +0.18 total +0.23
+2024 ESPN BET «close»                  n   83 sd 1.54 min 6.5 max 13.5 fuera 8-12:  15 | corr e1-3 -0.12 e4-6 -0.12 e7-9 -0.01 total -0.12
+2024 MGM final                         n  312 sd 1.55 min 6.5 max 14.5 fuera 8-12:  52 | corr e1-3 +0.05 e4-6 +0.22 e7-9 +0.15 total +0.23
+2024 MGM APERTURA                      n  312 sd 13.51 min 6.5 max 243.5 fuera 8-12:  44 | corr e1-3 +0.13 e4-6 +0.12 e7-9 +0.03 total +0.14
+2024 MGM «current»                     n  312 sd 1.55 min 6.5 max 14.5 fuera 8-12:  52 | corr e1-3 +0.05 e4-6 +0.22 e7-9 +0.15 total +0.23
+2024 MGM «close»                       n   84 sd 1.58 min 7.0 max 14.0 fuera 8-12:  11 | corr e1-3 -0.13 e4-6 -0.00 e7-9 -0.01 total -0.06
+2024 Caesars Sportsbook (New Jersey) final n  318 sd 1.54 min 6.5 max 14.5 fuera 8-12:  52 | corr e1-3 +0.04 e4-6 +0.21 e7-9 +0.15 total +0.22
+2024 Caesars Sportsbook (New Jersey) APERTURA n  318 sd 1.45 min 6.5 max 14.0 fuera 8-12:  43 | corr e1-3 +0.05 e4-6 +0.22 e7-9 +0.15 total +0.22
+2024 Caesars Sportsbook (New Jersey) «current» n  318 sd 1.54 min 6.5 max 14.5 fuera 8-12:  52 | corr e1-3 +0.04 e4-6 +0.21 e7-9 +0.15 total +0.22
+2024 Caesars Sportsbook (New Jersey) «close» n   84 sd 1.57 min 7.0 max 14.0 fuera 8-12:  11 | corr e1-3 -0.15 e4-6 -0.02 e7-9 +0.00 total -0.08
+2025 ESPN BET final                    n  298 sd 1.79 min 6.5 max 15.5 fuera 8-12:  88 | corr e1-3 +0.17 e4-6 -0.00 e7-9 +0.03 total +0.11
+2025 ESPN BET APERTURA                 n  298 sd 2.38 min 5.5 max 17.5 fuera 8-12: 110 | corr e1-3 +0.17 e4-6 -0.02 e7-9 -0.00 total +0.08
+2025 ESPN BET «current»                n  298 sd 1.79 min 6.5 max 15.5 fuera 8-12:  88 | corr e1-3 +0.17 e4-6 -0.00 e7-9 +0.03 total +0.11
+2025 ESPN BET «close»                  n  298 sd 1.79 min 6.5 max 15.5 fuera 8-12:  88 | corr e1-3 +0.17 e4-6 -0.00 e7-9 +0.03 total +0.11
+2025 ESPN BET - Live Odds final        n  298 sd 1.79 min 6.5 max 15.5 fuera 8-12:  88 | corr e1-3 +0.17 e4-6 -0.00 e7-9 +0.03 total +0.11
+2025 ESPN BET - Live Odds APERTURA     n  298 sd 2.38 min 5.5 max 17.5 fuera 8-12: 110 | corr e1-3 +0.17 e4-6 -0.02 e7-9 -0.00 total +0.08
+2025 ESPN BET - Live Odds «current»    n  298 sd 1.79 min 6.5 max 15.5 fuera 8-12:  88 | corr e1-3 +0.17 e4-6 -0.00 e7-9 +0.03 total +0.11
+2025: la previa y la «Live» son idénticas en línea y cuotas: 1.0 | apertura = final 0.225 | cierre = final 1.0
+pretemporada frente a liga regular, ESPN BET 2025
+2021 Bet365 regular n 1580 sd 1.1 rango [ 6.  11.5] corr e1-3 / e4-6 / e7-9 [np.float64(0.117), np.float64(0.137), np.float64(0.112)]
+2023 Bet365 regular n 1563 sd 0.98 rango [ 7. 12.] corr e1-3 / e4-6 / e7-9 [np.float64(0.13), np.float64(0.143), np.float64(0.053)]
+2023 ESPN BET regular n 862 sd 0.94 rango [ 6.5 11.5] corr e1-3 / e4-6 / e7-9 [np.float64(0.112), np.float64(0.089), np.float64(0.045)]
+2024 ESPN BET regular n 1583 sd 0.89 rango [ 6.5 11.5] corr e1-3 / e4-6 / e7-9 [np.float64(0.091), np.float64(0.1), np.float64(0.092)]
+2025 ESPN BET regular n 1598 sd 0.99 rango [ 6.5 11.5] corr e1-3 / e4-6 / e7-9 [np.float64(0.172), np.float64(0.101), np.float64(0.071)]

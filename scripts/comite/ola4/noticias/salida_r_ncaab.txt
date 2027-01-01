@@ -1,0 +1,17 @@
+ncaab partidos 113508 hcp 83936 corr(-sp,margen) 0.628 con caja 94836 por temporada {2008: 3464, 2009: 3382, 2010: 3373, 2011: 3665, 2012: 3629, 2013: 2898, 2014: 3470, 2015: 2859, 2016: 4011, 2017: 4003, 2018: 4068, 2019: 5610, 2020: 5329, 2021: 3931, 2022: 5422, 2023: 5708, 2024: 5748, 2025: 5762, 2026: 5744, 2027: 1860} cuota real hcp 100%
+con hándicap de salida {2008: 3438, 2009: 3382, 2010: 3168, 2011: 2272, 2012: 3348, 2013: 1223, 2014: 1461, 2015: 1704, 2016: 3973, 2017: 3997, 2018: 3997, 2019: 5356, 2020: 5248, 2021: 3588, 2022: 0, 2023: 0, 2024: 5748, 2025: 5762, 2026: 5744, 2027: 1860}
+R1 estrella faltó ayer contra  722   +4.8% z+1.29 |   888  +10.5% z+3.66 | ciego n 971 tapado  <<< PASA
+R1 estrella faltó ayer Menos  722   +6.3% z+1.74 |   888   +1.4% z+0.45 | ciego n 971 tapado
+R2 ≥2 faltaron ayer contra  402   +3.4% z+0.72 |   664   +8.4% z+2.14 | ciego n 830 tapado
+R2 ≥2 faltaron ayer Menos   402  -13.6% z-2.64 |   664   -1.5% z-0.43 | ciego n 830 tapado
+R3 ≥3 faltaron ayer contra   26   +2.8% z+0.15 |    65   -7.4% z-0.66 | ciego n 75 tapado
+R3 ≥3 faltaron ayer Menos    26   -4.5% z-0.24 |    65   -4.5% z-0.38 | ciego n 75 tapado
+pasan: ['R1 estrella faltó ayer contra']
+--- a la línea de cierre (informativo, sin ciego)
+R1 estrella faltó ayer CIERRE contra 1081   +0.6% z+0.19 |   894   +7.1% z+2.48 | ciego n 1558 tapado
+R1 estrella faltó ayer CIERRE Menos 1081   +8.0% z+2.80 |   894   -0.5% z-0.17 | ciego n 1558 tapado
+R2 ≥2 faltaron ayer CIERRE contra  599   +3.0% z+0.74 |   667   +5.6% z+1.44 | ciego n 1429 tapado
+R2 ≥2 faltaron ayer CIERRE Menos  599  -10.6% z-2.55 |   667   +0.1% z+0.02 | ciego n 1429 tapado
+R3 ≥3 faltaron ayer CIERRE contra   40   -6.8% z-0.47 |    65  -10.4% z-0.90 | ciego n 144 tapado
+R3 ≥3 faltaron ayer CIERRE Menos   40   +9.8% z+0.64 |    65   -4.5% z-0.39 | ciego n 144 tapado
+pasan: []

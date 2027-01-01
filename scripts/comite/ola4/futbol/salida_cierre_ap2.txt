@@ -1,0 +1,13 @@
+total >= 0, las tres fases juntas (solo informa)           n 1187   +7.0% z+2.46
+   contra el cierre                                        n 1184   +1.4% z+2.58
+   sin los 5 mejores días                                  n 1161   +4.9% z+1.80
+   sin los 3 mejores equipos                               n 1168   +5.5% z+2.00
+   cuota 3 % peor                                          n 1187   +3.8% z+1.37
+total >= 0.02, las tres fases juntas (solo informa)        n  486  +10.5% z+2.29
+   contra el cierre                                        n  485   +3.3% z+2.93
+   sin los 5 mejores días                                  n  463   +5.5% z+1.31
+   sin los 3 mejores equipos                               n  479   +7.6% z+1.72
+   cuota 3 % peor                                          n  486   +7.1% z+1.61
+partidos con las dos aperturas 7090 | λ de apertura a menos de 0,1 goles: 0.58 | misma línea 0.59
+   Más: señales ESPN BET 63, también en Bet365 19%
+   Menos: señales ESPN BET 85, también en Bet365 15%

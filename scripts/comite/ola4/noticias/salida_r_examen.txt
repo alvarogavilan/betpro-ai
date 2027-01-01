@@ -1,0 +1,29 @@
+con hándicap de salida {2008: 3438, 2009: 3382, 2010: 3168, 2011: 2272, 2012: 3348, 2013: 1223, 2014: 1461, 2015: 1704, 2016: 3973, 2017: 3997, 2018: 3997, 2019: 5356, 2020: 5248, 2021: 3588, 2022: 0, 2023: 0, 2024: 5748, 2025: 5762, 2026: 5744, 2027: 1860}
+R1 estrella faltó ayer contra  722   +4.8% z+1.29 |   888  +10.5% z+3.66 | CIEGO   971   -0.7% z-0.23  <<< PASA
+R1 estrella faltó ayer Menos  722   +6.3% z+1.74 |   888   +1.4% z+0.45 | ciego n 971 tapado
+R2 ≥2 faltaron ayer contra  402   +3.4% z+0.72 |   664   +8.4% z+2.14 | ciego n 830 tapado
+R2 ≥2 faltaron ayer CIERRE Menos  599  -10.6% z-2.55 |   667   +0.1% z+0.02 | ciego n 1429 tapado
+R3 ≥3 faltaron ayer CIERRE contra   40   -6.8% z-0.47 |    65  -10.4% z-0.90 | ciego n 144 tapado
+R3 ≥3 faltaron ayer CIERRE Menos   40   +9.8% z+0.64 |    65   -4.5% z-0.39 | ciego n 144 tapado
+pasan: []
+
+== DESPUÉS DE ABRIR: R1 contra
+salida                               722   +4.8% z+1.29 |   888  +10.5% z+3.66 |   971   -0.7% z-0.23
+salida, a 1,87 fijo                  722   +2.7% z+0.74 |   888   +8.3% z+2.95 |   971   -1.8% z-0.60
+salida, media línea peor             722   +0.2% z+0.05 |   888   +6.6% z+2.27 |   971   -4.5% z-1.55
+salida, un punto peor                722   -3.9% z-1.05 |   888   +3.3% z+1.11 |   971   -8.9% z-3.02
+cierre                               722   +2.8% z+0.74 |   888   +7.4% z+2.58 |   971   -2.3% z-0.78
+movimiento medio hacia nuestro lado (puntos) {1: 0.23, 2: 0.38, 3: 0.35} margen medio {1: 0.68, 2: 1.76, 3: 1.17}
+tem     2011     2012    2013    2014    2015    2016     2017     2018     2019     2020     2021    2024     2025     2026    2027
+size  84.000  109.000  28.000  67.000  88.000  193.00  153.000  208.000  213.000  248.000  219.000  327.00  315.000  297.000  32.000
+mean   0.092    0.035  -0.045   0.141   0.119    0.06   -0.045    0.125    0.135    0.086    0.077    0.01   -0.025   -0.002  -0.044
+                     n    roi    mov
+hoy          fase                   
+juega / otra 1     246  0.006 -0.171
+             2     314  0.104  0.223
+             3     366 -0.034  0.100
+sigue fuera  1     476  0.070  0.441
+             2     574  0.105  0.470
+             3     605  0.009  0.501
+ciego sin 5 mejores días (918, np.float64(-0.033890186312423895), np.float64(-1.1607699612026505)) sin 3 mejores equipos (946, np.float64(-0.022973504423229783), np.float64(-0.7514081790468813))
+azar: media -0.053, lo iguala 6.4%

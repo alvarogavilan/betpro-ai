@@ -1,0 +1,19 @@
+equipos sin nombre set()
+ESPN sin nombre {'USA', 'Team McDavid', 'Finland', 'Sweden', 'Team Matthews', 'Canada'} ejemplo mh [1.9523809523809523, 1.6451612903225805, 2.3]
+partidos 22288 con ganador 22201 total 22283 con caja 22286 Brier 0.238
+y   2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026  2027
+qh  1317  1318  1315   806  1322  1319  1321  1317  1355  1358  1081  1082  1401  1104  1366  1398  1394   625
+to  1317  1318  1315   806  1322  1319  1321  1317  1355  1358  1081  1080  1399  1158  1398  1398  1394   625
+N1 estrella falta nueva contra  179   -2.5% z-0.34 |   159  -10.9% z-1.32 | ciego n 347 tapado
+N1 estrella falta nueva a favor  179   -5.0% z-0.73 |   159   +3.4% z+0.44 | ciego n 347 tapado
+N1 estrella falta nueva Menos  179   -1.1% z-0.16 |   159   +8.4% z+1.10 | ciego n 348 tapado
+N2 estrella sigue fuera contra  644   -6.7% z-1.67 |   460   -7.0% z-1.58 | ciego n 912 tapado
+N2 estrella sigue fuera a favor  644   -2.7% z-0.69 |   460   -1.8% z-0.38 | ciego n 912 tapado
+N2 estrella sigue fuera Menos  644   -2.0% z-0.53 |   460   +9.3% z+2.17 | ciego n 919 tapado
+N3 estrella vuelve contra    61   +0.9% z+0.06 |    46  -43.4% z-3.01 | ciego n 86 tapado
+N3 estrella vuelve a favor   61   -8.9% z-0.81 |    46  +37.1% z+2.82 | ciego n 86 tapado
+N3 estrella vuelve Menos     61   -9.6% z-0.84 |    46   +5.2% z+0.39 | ciego n 88 tapado
+N4 ≥4 bajas contra          132   +2.0% z+0.26 |   112   +0.4% z+0.05 | ciego n 143 tapado
+N4 ≥4 bajas a favor         132   -7.4% z-0.72 |   112   -8.7% z-0.81 | ciego n 143 tapado
+N4 ≥4 bajas Menos           132   -7.9% z-1.03 |   112  -10.1% z-1.17 | ciego n 143 tapado
+pasan: []

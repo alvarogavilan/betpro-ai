@@ -1,0 +1,18 @@
+nba partidos 18310 hcp 18309 corr(-sp,margen) 0.459 con caja 18295 por temporada {2013: 1240, 2014: 1305, 2015: 1236, 2016: 1316, 2017: 1285, 2018: 1312, 2019: 1312, 2020: 1143, 2021: 1171, 2022: 1324, 2023: 1321, 2024: 1319, 2025: 1322, 2026: 1322, 2027: 381} cuota real hcp 65%
+B1 estrella falta nueva contra  277   +3.9% z+0.68 |   364   -3.7% z-0.75 | ciego n 700 tapado
+B1 estrella falta nueva a favor  277  -12.7% z-2.21 |   364   -5.7% z-1.11 | ciego n 700 tapado
+B1 estrella falta nueva Menos  165   +5.1% z+0.69 |   324  -16.0% z-3.19 | ciego n 575 tapado
+B2 estrella sigue fuera contra  439   +7.0% z+1.55 |   630   -3.0% z-0.78 | ciego n 1237 tapado
+B2 estrella sigue fuera a favor  439  -16.0% z-3.52 |   630   -6.0% z-1.56 | ciego n 1237 tapado
+B2 estrella sigue fuera Menos  273   -3.5% z-0.58 |   609   -2.8% z-0.73 | ciego n 985 tapado
+B3 estrella vuelve contra    31  -10.6% z-0.65 |    47  -18.5% z-1.29 | ciego n 94 tapado
+B3 estrella vuelve a favor   31   +1.8% z+0.11 |    47   +8.9% z+0.63 | ciego n 94 tapado
+B3 estrella vuelve Menos     19   -6.0% z-0.26 |    50   -7.9% z-0.56 | ciego n 72 tapado
+B4 2.º tras volver contra    30   +1.8% z+0.11 |    47   +2.5% z+0.18 | ciego n 94 tapado
+B4 2.º tras volver a favor   30  -10.9% z-0.65 |    47  -11.8% z-0.86 | ciego n 94 tapado
+B5 ≥3 bajas contra          168   +7.5% z+1.07 |   209   -8.4% z-1.34 | ciego n 385 tapado
+B5 ≥3 bajas a favor         168  -16.4% z-2.35 |   209   -1.2% z-0.18 | ciego n 385 tapado
+B5 ≥3 bajas Menos            77   -6.0% z-0.50 |   204  -13.0% z-1.96 | ciego n 313 tapado
+B6 debut traspaso contra     50   +5.1% z+0.36 |    48   -4.6% z-0.29 | ciego n 74 tapado
+B6 debut traspaso a favor    50  -14.0% z-0.99 |    48   -5.2% z-0.35 | ciego n 74 tapado
+pasan: []

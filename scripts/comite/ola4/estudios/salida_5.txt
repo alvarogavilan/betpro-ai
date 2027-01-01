@@ -1,0 +1,8 @@
+['AvgH', 'AvgD', 'AvgA', 'BbAvH', 'BbAvD', 'BbAvA', 'AvgCH', 'AvgCD', 'AvgCA']
+fuera SWE AIK 9 10
+fuera USA Atlanta Utd 9 10
+fuera USA Los Angeles FC 0 10
+estadios 56 partidos 559 con cuota 559
+5c estadio nuevo: gana visitante               ENTRENO n 163 -21.5% z -1.54 | ELEGIR n 225 -22.6% z -2.00 | no pasa (ciego sin abrir, n 171)
+5d estadio nuevo: empate o visitante           ENTRENO n 163 -16.2% z -2.09 | ELEGIR n 225 -12.8% z -2.11 | no pasa (ciego sin abrir, n 171)
+victorias locales reales − esperadas (ENTRENO+ELEGIR) 0.0299 n 388

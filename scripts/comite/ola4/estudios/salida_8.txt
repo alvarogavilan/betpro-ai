@@ -1,0 +1,14 @@
+nba-odds-2011-12 ['Date', 'Rot', 'VH', 'Team', '1st', '2nd', '3rd', '4th', 'Final', 'Open', 'Close', 'ML', '2H']
+nhl-odds-2012-13 ['Date', 'Rot', 'VH', 'Team', '1st', '2nd', '3rd', 'Final', 'Open', 'Close', 'OpenOU', 'CloseOU']
+                    n          to         q  dia
+ev                                              
+mlb2020           257    9.025292  1.910978   21
+mlb2022           274    8.399635  1.912371   21
+nba-odds-2011-12  180  190.483333  1.909000   21
+nba2020           153  224.542484  1.911266   20
+nfl2011            48   42.885417  1.962286    7
+nfl2020            48   46.583333  1.934821    9
+nhl2021           147    5.534014  2.076845   21
+nhl2026           140    6.150000  1.930871   21
+8a Menos NBA/MLB, Más NFL/NHL                  ENTRENO n 228 +13.0% z +2.06 | ELEGIR n 605 +3.8% z +1.12 | ** CIEGO n 414 +7.6% z +1.52
+8b al revés                                    ENTRENO n 228 -21.3% z -2.93 | ELEGIR n 605 -12.7% z -3.32 | no pasa (ciego sin abrir, n 414)
