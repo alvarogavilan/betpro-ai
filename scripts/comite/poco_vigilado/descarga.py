@@ -87,7 +87,7 @@ def espn():
         s, g = l.split('/'); P = {}
         with ThreadPoolExecutor(6) as ex:
             for d in ex.map(lambda ym: get(f'{SI}/{l}/scoreboard?dates={ym[0]}{ym[1]:02d}&limit=900', 6), [(y, m) for y in (2024, 2025, 2026) for m in range(1, 13)]):
-                for e in (d or {}).get('events') or []: P[e['id']] = e
+                P.update({e['id']: e for e in (d or {}).get('events') or [] if e.get('id')})
             X = sorted(P.values(), key=lambda e: e['date'])[::paso]; n = 0
             def cu(e): return e, ((get(f"{CO}/{s}/leagues/{g}/events/{e['id']}/competitions/{e['id']}/odds?limit=50", 12) or {}).get('items') or [])
             for e, it in ex.map(cu, X):
@@ -97,6 +97,16 @@ def espn():
                 w(dict(l=g, id=e['id'], t=e['date'], est=e['status']['type']['name'], neu=C.get('neutralSite'), sede=(C.get('venue') or {}).get('fullName'), ciu=((C.get('venue') or {}).get('address') or {}).get('city'), h=q['home']['team'].get('displayName'), a=q['away']['team'].get('displayName'), gh=q['home'].get('score'), ga=q['away'].get('score'), lh=[x.get('value') for x in q['home'].get('linescores') or []], la=[x.get('value') for x in q['away'].get('linescores') or []],
                        od=[{k: x.get(k) for k in ('overUnder', 'overOdds', 'underOdds', 'spread')} | dict(c=(x.get('provider') or {}).get('name'), ho=x.get('homeTeamOdds', {}).get('moneyLine'), ao=x.get('awayTeamOdds', {}).get('moneyLine'), hs=x.get('homeTeamOdds', {}).get('spreadOdds'), as_=x.get('awayTeamOdds', {}).get('spreadOdds'), ap=(x.get('open') or {}).get('total', {}).get('american')) for x in it]))
         log(l, 'partidos', len(P), 'mirados', len(X), 'con cuota', n)
+def voley():
+    # todos los partidos de voleibol universitario 2025-26 por semanas (sin cuotas: solo calendario, sede y resultado)
+    for l in ('volleyball/womens-college-volleyball', 'volleyball/mens-college-volleyball'):
+        P = {}; dias = [dt.date(y, 8 if 'womens' in l else 1, 1) + dt.timedelta(k) for y in (2025, 2026) for k in range(150)]
+        with ThreadPoolExecutor(6) as ex:
+            for d in ex.map(lambda f: get(f'https://site.api.espn.com/apis/site/v2/sports/{l}/scoreboard?dates={f:%Y%m%d}&groups=90&limit=500', 6), dias): P.update({e['id']: e for e in (d or {}).get('events') or [] if e.get('id')})
+        for e in P.values():
+            C = e['competitions'][0]; q = {x['homeAway']: x for x in C['competitors']}; v = C.get('venue') or {}
+            if len(q) == 2: w(dict(l=l.split('/')[1], id=e['id'], t=e['date'], est=e['status']['type']['name'], neu=C.get('neutralSite'), sede=v.get('fullName'), ciu=(v.get('address') or {}).get('city'), edo=(v.get('address') or {}).get('state'), **{k + z: (q[n]['team'].get(c)) for k, n in (('h', 'home'), ('a', 'away')) for z, c in (('', 'displayName'), ('id', 'id'), ('ab', 'abbreviation'), ('loc', 'location'))}, gh=q['home'].get('score'), ga=q['away'].get('score'), lh=[x.get('value') for x in q['home'].get('linescores') or []], la=[x.get('value') for x in q['away'].get('linescores') or []], rk=[(x.get('curatedRank') or {}).get('current') for x in (q['home'], q['away'])]))
+        log(l, len(P))
 def beisbol():
     for sp in (11, 23, 17):
         for y in range(2021, 2027):
@@ -110,5 +120,5 @@ def beisbol():
                         v = g.get('venue') or {}; Lc = v.get('location') or {}; c = Lc.get('defaultCoordinates') or {}; t = g['teams']; x = g.get('weather') or {}; ls = g.get('linescore') or {}
                         w(dict(sp=sp, pk=g['gamePk'], lg=(g.get('league') or {}).get('name'), tipo=g.get('gameType'), f=g.get('officialDate'), t=g['gameDate'], dn=g.get('dayNight'), dh=g.get('doubleHeader'), gn=g.get('gameNumber'), sg=g.get('seriesGameNumber'), sn=v.get('name'), sid=v.get('id'), lat=c.get('latitude'), lon=c.get('longitude'), alt=Lc.get('elevation'), az=Lc.get('azimuthAngle'), techo=(v.get('fieldInfo') or {}).get('roofType'), h=t['home']['team'].get('name'), a=t['away']['team'].get('name'), hid=t['home']['team'].get('id'), aid=t['away']['team'].get('id'), rh=t['home'].get('score'), ra=t['away'].get('score'), ph=(t['home'].get('probablePitcher') or {}).get('id'), pa=(t['away'].get('probablePitcher') or {}).get('id'), inn=ls.get('currentInning'), prog=ls.get('scheduledInnings'), ump=[(o.get('official') or {}).get('id') for o in g.get('officials') or [] if (o.get('officialType') or '').startswith('Home')], tmp=x.get('temp'), vi=x.get('wind'), cond=x.get('condition'))); n += 1
             log(sp, y, n)
-{'poly': poly, 'kalshi': kalshi, 'espn': espn, 'beisbol': beisbol}[ET]()
+{'poly': poly, 'kalshi': kalshi, 'espn': espn, 'voley': voley, 'beisbol': beisbol}[ET]()
 F.close(); log('hecho', dict(N))
