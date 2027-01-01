@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-eng.3-401880015",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T16:44:00.599Z",
+ "inicio": "2027-01-01T16:44:00.599Z",
+ "partido": "Wigan Athletic – Bradford City",
+ "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 82)",
+ "cuota": 1.55,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.3",
+  "evento": "401880015",
+  "dia": "2027-01-01",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
