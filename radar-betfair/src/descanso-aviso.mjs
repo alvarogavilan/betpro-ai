@@ -36,7 +36,7 @@ export function texto(a, importe, num = null) {
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a;
   return { id: `ncaab-${p.id}-descanso`, tipo: 'descanso', enviado: ahora.toISOString(), inicio: new Date(p.inicio || p.t * 1000 - 50 * 60e3).toISOString(), partido: `${nombre(p.visitante)} @ ${nombre(p.local)}`,
-    seleccion: `Más de ${coma(m.linea)} puntos (descanso)`, cuota: m.cuotaMin, importe, estado: 'pendiente', casa: enCasaNcaab(p), resolver: { evento: String(p.id), linea: m.linea, lado: 'OVER', otras: pel.slice(1).map((e) => e.linea) } };
+    seleccion: `Más de ${coma(m.linea)} puntos (descanso)`, cuota: m.cuotaMin, importe, estado: 'pendiente', casa: enCasaNcaab(p), resolver: { evento: String(p.id), linea: m.linea, lado: 'OVER', dif: Math.abs(p.ph - p.pa), otras: pel.slice(1).map((e) => e.linea) } };
 }
 export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = enPausa(EST) } = {}) {
   const f = path.join(dir, 'picks_descanso.jsonl'); if (!fs.existsSync(f)) return 0;

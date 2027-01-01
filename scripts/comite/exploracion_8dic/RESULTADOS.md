@@ -1506,3 +1506,14 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 ## Entrar a cuota alta y retirar antes: NO en Kalshi ni en Polymarket (1/01/2027) → `../recorrido_cuota/`
 - La cuota sí baja muchas veces (a 25-50, más de 90 días antes, 52 de 100 llegan a 1,5×), pero la horquilla y las que se pierden se lo comen: −15 a −32 %. Kalshi 0 de 189 y 0 de 36 con orden puesta; el NO, 0 de 27.
 - La primera pasada daba +25/+34 % a 3-7 días: era la muestra, ordenada por volumen final. Corregido.
+
+## Cuarta ola: siete agentes (1/01/2027) → `../ola4/`
+- **Auditoría de la pretemporada de la MLB:** rehecha desde los datos crudos con programas propios, sale igual (228 apuestas, +20,7 %, z 3,20). Mantener con cambios: importe fijo de 50 € (hecho), línea, cuota y campo guardados en el aviso (hecho), alias del campo de Fort Myers (hecho), revisar en abril la orientación de JetBlue, Scottsdale y Sloan. Esperanza realista +5 a +10 %.
+- **Corrección de la línea alta universitaria (en papel):** se contaba la apertura a la cuota final. Bien contada, 888 apuestas, +19,9 %, z 6,40; sin lo que ya avisan los activos +16,6 %.
+- **Totales poco vigilados:** 33 variantes, 0 aprueban. La línea extrema solo falla en el béisbol sin vigilancia. En la MLB regular, el fútbol americano y el baloncesto está bien puesta. Béisbol de invierno +30 % pero con 17 apuestas: en papel (rama `beisbol-invierno-papel`).
+- **Noticias:** 109 variantes, 2 llegan al ciego y fallan. La casa cuenta las bajas antes de cerrar. La MLB no guarda la hora de las alineaciones (la sonda solo da horas posteriores al inicio): cerrado.
+- **Fútbol mundial:** 112 variantes, 5 al ciego, 0 aprueban. En papel, goles totales a la apertura (examen 1/10 y 31/12/2027).
+- **Estudios mundiales:** 61 hallazgos nuevos catalogados, 22 variantes, 0 aprueban. En papel, Menos en la MLB si el cierre patronal acorta la pretemporada.
+- **Directo:** 79 variantes, 0 aprueban. La regla activa del descanso gana casi todo con 10 puntos o menos de diferencia (+10 a +22 %, frente a entre −1 y +6 %): en papel, la diferencia se guarda en cada aviso.
+- **Cierre patronal de la MLB desde el 2/12/2026:** tres métodos (pretemporada, calor y vuelo) suman 518 de los 2.450 € anuales de la cuenta prudente. Sin MLB, 161 €/mes en vez de 204.
+- **Dónde está cada apuesta** (`radar-betfair/src/donde.mjs`): no hay fuente gratis con el catálogo de Bet365 España; el aviso dice si lo normal es que esté o si puede faltar.
