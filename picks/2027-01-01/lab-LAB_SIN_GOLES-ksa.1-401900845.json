@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ksa.1-401900845",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T14:26:48.377Z",
+ "inicio": "2027-01-01T14:26:48.377Z",
+ "partido": "Abha – Al Fateh",
+ "seleccion": "Menos de 2,5 goles del partido (iba 2-0, min 79)",
+ "cuota": 1.72,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900845",
+  "dia": "2027-01-01",
+  "minuto": 79,
+  "mercado": "ft",
+  "linea": 2.5
+ }
+}
