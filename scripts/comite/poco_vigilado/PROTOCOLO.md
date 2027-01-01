@@ -13,3 +13,7 @@
 - V2 voleibol: local a ≥ 1.400 m contra visitante de < 800 m → local. Causa: el saque y el pase se van largos con aire fino.
 **Placebos.** L1: el mismo índice con la fecha desplazada 7 días. H1: el que GANÓ ayer. W1/M1/V1/V2: cualquier local o cualquier descansado en ese mercado. Azar: 2.000 repartos eligiendo el mismo número de partidos del mismo mercado y lado.
 **También se informa** de cuánto falla la línea en cada mercado: Brier, pendiente de calibración, margen (suma de asks) y comprar todo local / no favorito.
+
+## Novena regla, escrita tras ver la calibración global del voleibol (pendiente 1,26) y antes de mirarla por fases: el ciego ya no es limpio, así que como mucho es PAPEL
+- V3 voleibol: el favorito con precio de compra entre 0,70 y 0,95 → favorito. Causa: a cinco sets la diferencia de nivel se acumula más de lo que pone el precio. Sin variantes.
+- Placebo de la altura sin dinero (V2): el mismo ajuste con 1.000 grupos de 15 equipos al azar en vez de los 15 de altura.
