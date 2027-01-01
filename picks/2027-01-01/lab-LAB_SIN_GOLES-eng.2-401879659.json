@@ -9,7 +9,7 @@
  "partido": "Norwich City – Lincoln City",
  "seleccion": "Menos de 3,5 goles del partido (iba 3-0, min 80)",
  "cuota": 1.68,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "eng.2",
   "evento": "401879659",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 3.5
- }
+ },
+ "marcador": "3-0",
+ "detalle": "3 goles (línea 3,5)",
+ "liquidado": "2027-01-01T18:18:00.427Z"
 }

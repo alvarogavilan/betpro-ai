@@ -9,7 +9,7 @@
  "partido": "Bristol City – West Ham United",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 79)",
  "cuota": 1.71,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "eng.2",
   "evento": "401879664",
@@ -17,5 +17,8 @@
   "minuto": 79,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-2",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2027-01-01T18:18:00.427Z"
 }

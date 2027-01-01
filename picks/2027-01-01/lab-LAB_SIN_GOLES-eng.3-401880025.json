@@ -9,7 +9,7 @@
  "partido": "AFC Wimbledon – Peterborough United",
  "seleccion": "Menos de 2,5 goles del partido (iba 0-2, min 80)",
  "cuota": 1.67,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "eng.3",
   "evento": "401880025",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "0-3",
+ "detalle": "3 goles (línea 2,5)",
+ "liquidado": "2027-01-01T18:18:00.427Z"
 }
