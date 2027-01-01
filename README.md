@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 15:45 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 15:56 UTC.
 
 ## Balance
 
@@ -32,7 +32,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2027-01-01 | directo_lab | AFC Wimbledon – Peterborough United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | West Bromwich Albion – Stoke City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Southampton – Cardiff City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo | Middlesbrough – Preston North End | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 0 € | ⏳  |  |
+| 2027-01-01 | directo | Middlesbrough – Preston North End | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 0 € | ✅ 4-0 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo | Penybont – Cambrian & Clydach | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 1,99 | 0 € | ✅ 3-0 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Hapoel Raanana – Hapoel Afula | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Maccabi Kiryat Gat – Ironi Modiin | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
@@ -40,7 +40,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2027-01-01 | directo_lab | Maccabi Ahi Nazareth – Maccabi Kabilio Jaffa | Menos de 1,5 goles del partido (iba 0-1, min 79) | 1,69 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Hapoel Kfar Saba – Maccabi Herzliya | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Abha – Al Fateh | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Millwall – Wolverhampton Wanderers | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Millwall – Wolverhampton Wanderers | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ✅ 2-0 | 0,00 € |
 | 2027-01-01 | directo_lab | Ghaz Al-Shamal SC – Diyala | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-2 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Coastal Union – Mbeya City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Maccabi Kiryat Gat – Ironi Modiin | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
