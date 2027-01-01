@@ -39,15 +39,17 @@ export const ESTADIOS = {
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 async function json(fetchFn, u) { const r = await fetchFn(u, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); }
+/** Primer total previo válido de la lista de casas (nunca el del directo); null si no hay. */
+export const totalPrevio = (odds) => Number((odds || []).find((o) => o && !/live/i.test(o.provider?.name || '') && Number(o.overUnder) > 20)?.overUnder) || null;
 /** Partidos de la NFL que empiezan en las próximas `horas`, en estadio al aire libre y con total publicado. */
-export function candidatos(evs, ahora = Date.now(), horas = REGLA.horas) {
+export function candidatos(evs, ahora = Date.now(), horas = REGLA.horas, sinLinea = false) {
   const out = [];
   for (const ev of evs) {
     const c = ev.competitions?.[0]; if (!c) continue;
     const t = Date.parse(ev.date); if (!(t > ahora && t - ahora < horas * 3600e3)) continue;
     const h = c.competitors?.find((x) => x.homeAway === 'home'), a = c.competitors?.find((x) => x.homeAway === 'away');
     const est = ESTADIOS[h?.team?.abbreviation]; if (!est || c.venue?.indoor === true || c.neutralSite) continue;
-    const total = Number((c.odds || [])[0]?.overUnder); if (!(total > 20)) continue;
+    const total = totalPrevio(c.odds); if (!total && !sinLinea) continue;
     out.push({ id: String(ev.id), inicio: new Date(t).toISOString(), local: h.team.displayName, visitante: a.team.displayName, abr: h.team.abbreviation, total, lat: est[0], lon: est[1] });
   }
   return out;
@@ -126,10 +128,14 @@ export function textoPick(p, num = null, ahora = Date.now()) {
 export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
   const evs = []; for (const d of [ahora, ahora + 86400e3, ahora + 2 * 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
   const vistos = new Set(), out = [];
-  for (const c of candidatos(evs, ahora)) {
+  for (const c of candidatos(evs, ahora, REGLA.horas, true)) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);
     let v = null; try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); }
-    console.log(`· ${c.visitante} @ ${c.local}: total ${c.total} · viento previsto hace un día ${v?.d2 ?? '?'} mph, ahora ${v?.d1 ?? '?'} mph${confirmado(v) ? ' → CONFIRMADO' : ''}`);
+    console.log(`· ${c.visitante} @ ${c.local}: total ${c.total ?? 'sin publicar'} · viento previsto hace un día ${v?.d2 ?? '?'} mph, ahora ${v?.d1 ?? '?'} mph${confirmado(v) ? ' → CONFIRMADO' : ''}`);
+    if (confirmado(v) && !c.total) {   // con viento y sin línea en el marcador: se busca en la ficha de cuotas antes de darlo por perdido
+      try { c.total = totalPrevio((await json(fetchFn, `https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/${c.id}/competitions/${c.id}/odds`)).items); } catch (e) { console.log(`cuotas ${c.abr}: ${e.message}`); }
+      console.log(c.total ? `  línea de repuesto: ${c.total}` : '  viento confirmado pero sin línea publicada: se vuelve a mirar en la próxima pasada'); if (!c.total) continue;
+    }
     if (confirmado(v)) out.push({ ...c, viento: v.d1, vientoAntes: v.d2, cuotaMin: REGLA.cuotaMin, importe: stakeValor('NFL_VIENTO', 0, 1.91) });
   }
   return out;

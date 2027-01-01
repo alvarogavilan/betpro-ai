@@ -61,3 +61,10 @@ test('viento NFL: el resultado dice también cómo acabaron las otras líneas', 
   const r = { tipo: 'nfl', estado: 'ganada', partido: 'A @ B', seleccion: 'Menos de 44,5 puntos', marcador: '21-20', detalle: '41 puntos (línea 44.5)', importe: 100, cuota: 1.48, otras: [{ linea: 42.5, estado: 'ganada' }, { linea: 39.5, estado: 'perdida' }] };
   assert.match(textoResultado(r), /Menos de 42,5 ✅ · Menos de 39,5 ❌/);
 });
+
+test('viento NFL: si el marcador no trae la línea, se busca en la ficha de cuotas (nunca la del directo); sin ninguna, no hay aviso', async () => {
+  const con = (items) => async (u) => ({ ok: true, json: async () => (u.includes('/odds') ? { items } : u.includes('espn') ? { events: [ev('1', 'BUF', '2026-12-13T18:00:00Z', { odds: [] })] }
+    : { hourly: { time: ['2026-12-13T18:00'], wind_speed_10m_previous_day1: [16], wind_speed_10m_previous_day2: [12] } }) });
+  const ps = await picks(con([{ provider: { name: 'DraftKings - Live Odds' }, overUnder: 30.5 }, { provider: { name: 'DraftKings' }, overUnder: 41.5 }]), ahora);
+  assert.equal(ps.length, 1); assert.equal(ps[0].total, 41.5); assert.equal((await picks(con([]), ahora)).length, 0);
+});
