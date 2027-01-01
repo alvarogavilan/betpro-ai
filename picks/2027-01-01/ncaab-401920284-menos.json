@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401920284-menos",
+ "tipo": "ncaab",
+ "enviado": "2027-01-01T19:03:16.305Z",
+ "inicio": "2027-01-01T19:03:10.000Z",
+ "partido": "Canisius Golden Griffins @ Marist Red Foxes",
+ "seleccion": "Menos de 137,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.53,
+ "resolver": {
+  "evento": "401920284",
+  "linea": 137.5,
+  "otras": [
+   135.5,
+   133.5
+  ]
+ },
+ "num": 5,
+ "msg": 491
+}
