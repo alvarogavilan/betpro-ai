@@ -1,0 +1,75 @@
+
+### vuelo MLB → Más (apertura) · avisos con observación 1047 (años 2011-2026)
+  línea apertura: TODOS n 1047 ac 56.0% ROI  +7.1% z +2.49
+     confirmado  n  549 ac 56.1% ROI  +7.5% z +1.91
+     a medias    n  261 ac 57.8% ROI  +9.7% z +1.69
+     desmentido  n  237 ac 53.8% ROI  +3.2% z +0.52
+     desmentido − resto -5.1 (z -0.74) | confirmado − resto +1.0 (z +0.16)
+     hasta 2019: confirmado n  387 ac 56.7% ROI  +7.9% z +1.75 | desmentido n  157 ac 53.1% ROI  +1.7% z +0.22
+     desde 2021: confirmado n  162 ac 54.8% ROI  +6.6% z +0.84 | desmentido n   80 ac 55.3% ROI  +6.1% z +0.59
+  línea última: TODOS n 1047 ac 54.1% ROI  +3.4% z +1.17
+     confirmado  n  549 ac 54.4% ROI  +4.0% z +1.00
+     a medias    n  261 ac 56.5% ROI  +7.8% z +1.33
+     desmentido  n  237 ac 50.9% ROI  -2.8% z -0.45
+     desmentido − resto -8.0 (z -1.14) | confirmado − resto +1.3 (z +0.21)
+     hasta 2019: confirmado n  387 ac 55.2% ROI  +5.2% z +1.12 | desmentido n  157 ac 51.0% ROI  -2.5% z -0.33
+     desde 2021: confirmado n  162 ac 52.5% ROI  +1.1% z +0.14 | desmentido n   80 ac 50.6% ROI  -3.3% z -0.31
+  placebo (lectura de 24 h antes): {'confirmado': 'n  237 ac 55.0% ROI  +5.6% z +0.93', 'desmentido': 'n  611 ac 54.8% ROI  +4.8% z +1.28'}
+  la línea ya se ha movido (última − apertura): confirmado 0.17 a medias 0.14 desmentido 0.2
+
+### calor MLB → Más (apertura) · avisos con observación 636 (años 2011-2026)
+  línea apertura: TODOS n  636 ac 55.3% ROI  +5.5% z +1.42
+     confirmado  n  397 ac 58.2% ROI +10.1% z +2.10
+     a medias    n  187 ac 52.5% ROI  +1.1% z +0.16
+     desmentido  n   52 ac 44.0% ROI -13.6% z -0.98
+     desmentido − resto -20.8 (z -1.45) | confirmado − resto +12.1 (z +1.60)
+     hasta 2019: confirmado n  276 ac 56.7% ROI  +7.8% z +1.32 | desmentido n   32 ac 45.2% ROI -11.9% z -0.65
+     desde 2021: confirmado n  121 ac 61.6% ROI +15.2% z +1.89 | desmentido n   20 ac 42.1% ROI -16.3% z -0.77
+  línea última: TODOS n  636 ac 53.5% ROI  +1.7% z +0.44
+     confirmado  n  397 ac 55.6% ROI  +5.2% z +1.13
+     a medias    n  187 ac 51.4% ROI  -2.2% z -0.33
+     desmentido  n   52 ac 46.0% ROI -11.3% z -0.83
+     desmentido − resto -14.2 (z -0.99) | confirmado − resto +9.5 (z +1.28)
+     hasta 2019: confirmado n  276 ac 53.6% ROI  +1.6% z +0.28 | desmentido n   32 ac 48.4% ROI  -7.4% z -0.41
+     desde 2021: confirmado n  121 ac 59.8% ROI +13.6% z +1.68 | desmentido n   20 ac 42.1% ROI -17.6% z -0.84
+  placebo (lectura de 24 h antes): {'confirmado': 'n  262 ac 56.0% ROI  +6.9% z +1.22', 'desmentido': 'n  163 ac 58.2% ROI +11.2% z +1.56'}
+  la línea ya se ha movido (última − apertura): confirmado 0.35 a medias 0.15 desmentido -0.08
+
+### contra uni → Menos (apertura) · avisos con observación 160 (años 2024-2026)
+  línea apertura: TODOS n  160 ac 69.4% ROI +29.9% z +3.95
+     confirmado  n   88 ac 65.9% ROI +22.6% z +2.21
+     a medias    n   44 ac 72.7% ROI +37.9% z +2.99
+     desmentido  n   28 ac 75.0% ROI +40.3% z +2.62
+     desmentido − resto +12.5 (z +0.74) | confirmado − resto -16.2 (z -1.27)
+  línea última: TODOS n  160 ac 69.4% ROI +29.8% z +3.98
+     confirmado  n   88 ac 65.9% ROI +22.3% z +2.10
+     a medias    n   44 ac 75.0% ROI +42.1% z +3.76
+     desmentido  n   28 ac 71.4% ROI +33.8% z +2.11
+     desmentido − resto +4.9 (z +0.29) | confirmado − resto -16.6 (z -1.28)
+  placebo (lectura de 24 h antes): {'confirmado': 'n   40 ac 60.0% ROI +12.8% z +0.85', 'desmentido': 'n   91 ac 72.5% ROI +36.1% z +4.01'}
+  la línea ya se ha movido (última − apertura): confirmado -0.33 a medias -0.4 desmentido -0.45
+
+### frío raro uni → Menos (apertura) · avisos con observación 61 (años 2024-2026)
+  línea apertura: TODOS n   61 ac 65.6% ROI +22.0% z +1.86
+     confirmado  n   39 ac 74.4% ROI +38.3% z +2.82
+     a medias    n   19 ac 47.4% ROI -11.8% z -0.55
+     desmentido  n 3
+     desmentido − resto +1.5 (z +0.03) | confirmado − resto +45.3 (z +1.80)
+  línea última: TODOS n   61 ac 62.3% ROI +15.8% z +1.32
+     confirmado  n   39 ac 71.8% ROI +33.4% z +2.46
+     a medias    n   19 ac 42.1% ROI -21.6% z -1.04
+     desmentido  n 3
+     desmentido − resto +8.0 (z +0.15) | confirmado − resto +48.9 (z +1.95)
+  placebo (lectura de 24 h antes): {'confirmado': 'n   23 ac 73.9% ROI +38.8% z +1.96', 'desmentido': 'n   15 ac 33.3% ROI -38.4% z -1.83'}
+  la línea ya se ha movido (última − apertura): confirmado -0.32 a medias 0.37 desmentido 0.33
+
+### viento NFL → Menos (última línea) · avisos con observación 911 (años 2006-2026)
+  línea última: TODOS n  911 ac 58.6% ROI +14.0% z +4.66
+     confirmado  n  641 ac 56.9% ROI +10.6% z +3.05
+     a medias    n  228 ac 63.3% ROI +23.2% z +3.82
+     desmentido  n   42 ac 59.5% ROI +15.4% z +1.06
+     desmentido − resto +1.5 (z +0.10) | confirmado − resto -11.5 (z -1.78)
+     hasta 2019: confirmado n  428 ac 53.9% ROI  +5.5% z +1.24 | desmentido n   25 ac 48.0% ROI  -6.8% z -0.37
+     desde 2021: confirmado n  213 ac 63.0% ROI +20.8% z +3.74 | desmentido n   17 ac 76.5% ROI +48.1% z +2.37
+  placebo (lectura de 24 h antes): {'confirmado': 'n  424 ac 58.2% ROI +12.8% z +2.78', 'desmentido': 'n  174 ac 56.4% ROI  +9.7% z +1.28'}
+  la línea ya se ha movido (última − apertura): confirmado -0.73 a medias -0.54 desmentido -0.65

@@ -1,0 +1,10 @@
+1. ciego sin V4 (101 campos) ni frío raro n  128 ac 62.2 ROI  +17.7 z +2.25 | 2026 n   78 ac 55.1 ROI   +3.2 z +0.33 | todo n  232 ac 60.6 ROI  +15.0 z +2.76 | solapan 67 de 302 | con orientación conocida y sin V4 n  177 ac 60.2 ROI  +14.1 z +1.96 | sin orientación n   55 ac 61.8 ROI  +17.8 z +1.73
+2. placebo lejos > 1.500 km: real +20.7 · media +6.8 · p99 +17.9 · igualan 0.000
+2. placebo 300-800 km: real +20.7 · media +21.0 · p99 +30.1 · igualan 0.542
+3. SIN cuota: presión ≥ +8: -0.41 carreras (n 254) · resto +0.13 (n 2836) · diferencia -0.53 z -1.54 · presión ≤ −8 +1.32 (n 215) {2024: np.float64(-1.38), 2025: np.float64(-0.8), 2026: np.float64(1.0)}
+3. con cuota: presión ≥ +8: -1.54 carreras (n 294) · resto -0.01 (n 4378) · diferencia -1.53 z -4.36 · presión ≤ −8 +1.04 (n 419) {2024: np.float64(-1.79), 2025: np.float64(-1.61), 2026: np.float64(-1.19)}
+4. regresión (coef, z): {'dpr': (np.float64(-0.067), np.float64(-4.16)), 'dt': (np.float64(0.078), np.float64(3.84)), 'dv_': (np.float64(0.117), np.float64(8.51)), 'dgu': (np.float64(-0.003), np.float64(-0.24)), 'drh': (np.float64(0.005), np.float64(0.93)), 'lnoc': (np.float64(-0.779), np.float64(-4.38))} 
+   solo presión {'dpr': (np.float64(-0.103), np.float64(-7.64))} | solo sin cortes: ciego (np.float64(-0.108), np.float64(-4.4))
+   escalón ≥ 8 con lo demás (np.float64(-0.791), np.float64(-2.77))
+5. sin los 3 mejores campos n  145 ac 61.1 ROI  +16.2 z +2.11 | por día y zona n  168 ac 64.7 ROI  +22.8 z +3.31 | días 50
+mes {2: 'n   62 ac 80.3 ROI  +49.2 z +9.09', 3: 'n   16 ac 50.0 ROI   -5.4 z -0.27', 4: 'n  157 ac 61.1 ROI  +15.1 z +2.19', 5: 'n   52 ac 59.6 ROI  +17.7 z +2.85', 6: 'n   12 ac 50.0 ROI   -4.4 z -0.42'}

@@ -1,0 +1,14 @@
+ENTRENO   27  +23.4% z+1.48 acierto 0.643 goles [-0.61, -2.2]
+ELEGIR   39  +19.0% z+1.29 acierto 0.641 goles [-0.34, -1.33]
+CIEGO-ligas  216   -6.8% z-1.06 acierto 0.537 goles [0.03, 0.26]
+CIEGO-años   86  -17.9% z-1.85 acierto 0.43 goles [0.29, 1.69]
+CIEGO entero  302   -9.9% z-1.92 acierto 0.507 cuota media 1.848 goles [0.1, 1.18]
+referencia: todo sitio cálido, Menos, ciego 12128   -7.0% z-8.81
+cuota 3 % peor -12.6 · línea un gol entero peor  302  -29.8% z-7.02
+sin 3 mejores días  291  -12.7% z-2.49
+por año (todo) {2021: '  13  +62.9% z+2.81', 2022: '  55   -0.1% z-0.01', 2023: '  34  +29.6% z+2.29', 2024: '  75   -2.5% z-0.23', 2025: '  73  -11.2% z-0.99', 2026: ' 118  -20.7% z-2.56'}
+ligas ciego {'par.1': [88.0, -0.1], 'arg.2': [36.0, -0.22], 'bra.1': [30.0, -0.04], 'mex.1': [23.0, 0.18], 'arg.1': [22.0, -0.11], 'bol.1': [19.0, 0.17], 'bra.2': [13.0, -0.16], 'conmebol.sudamericana': [8.0, -0.31], 'usa.usl.1': [8.0, -0.54], 'ksa.1': [7.0, -0.48], 'ind.1': [6.0, -0.12], 'conmebol.libertadores': [6.0, -0.37], 'usa.1': [5.0, 0.15], 'usa.usl.l1': [5.0, -1.0]} ['par.1', 'arg.2', 'bra.1', 'mex.1', 'arg.1', 'bol.1', 'bra.2', 'conmebol.sudamericana', 'usa.usl.1', 'ksa.1', 'ind.1', 'conmebol.libertadores', 'usa.1', 'usa.usl.l1']
+corte -4  748   -7.7% z-2.35 | corte -5  466   -5.6% z-1.36 | corte -7  191   -8.4% z-1.33 | corte -8  116   -6.5% z-0.75 | 
+en las ligas con placebo posible, la verdadera  281  -10.4% z-1.94
+placebo 500: n 225.0 media -8.7 % P95 0.7 superan a la verdadera 294
+2026: n 118 € con 50 -1220 aciertos 51

@@ -1453,3 +1453,11 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 ## NO: mercados de jugador y parciales con tiempo raro (31/12/2026) → `../props_tiempo/`
 - 12 variantes con cuota real, ninguna aprueba. Los parciales de la NFL con viento (+11,6 %) repiten peor el total del partido (+31,7 % en esos mismos).
 - Con los nueve métodos: +172 €/mes prudente (+2.059 €/año), +577 € si se repitiera el pasado.
+
+## Tercera oleada, 1/01/2027: cuatro estudios cerrados, nada aprueba
+- **Tiempo raro en el mundo** (`../rareza_mundo/`): 98.165 partidos de fútbol (101 ligas), AFL y NRL con GFS de la víspera. Fútbol con viento raro −3,3 / −4,2 %; frío raro en sitios cálidos +23,4 / +19,0 % y a ciegas −9,9 % (n 302). Con viento raro solo hay 0,03 goles menos.
+- **Béisbol universitario, otros mercados** (`../uni_mercados/`): 27 reglas. Presión ≥ 8 hPa sobre lo normal → Menos: +22,8 % a ciegas, pero +8,5 % en días no vistos y +0,6 % sin los partidos de V4 y frío raro: papel. **Norma nueva: si la señal es un frente o anticiclón, se reservan DÍAS, no solo campos.**
+- **Viento en contra (V4), repaso por días** (`../campos67/dias_nuevos.py`): campos nuevos en días nuevos +34,8 % (n 129, z 4,92); mismos días, campos sin viento en contra, Menos −0,8 % (n 1.981); con viento a favor ≥ 5 mph, −14,5 % (n 544). Manda la orientación, no el día. Sigue activa.
+- **Estudios de fútbol, tenis y resto** (`../estudios_mundo/`): 49 leídos, 24 reglas, ninguna llega al ciego. Líneas que se contradicen en AFL y NRL: +11,9 % (n 76), a papel. «Menos» en la NFL al aire libre sin filtro: +8,7 % en 2020-23, pero −11,0 % en 2024-26 y −1,9 % en 2006-19: no existe.
+- **Tiempo medido una hora antes contra el previsto** (`../observado/`): 8 variantes, ninguna pasa. Tampoco sirve para confirmar o anular avisos activos.
+- Comprobación de la regla de la NFL con GFS original de la víspera, una sola previsión: +18,4 % en 2021-26 (n 372, z 4,1); 2006-19, +2,1 %.

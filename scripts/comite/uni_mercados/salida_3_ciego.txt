@@ -1,0 +1,16 @@
+base Menos                           n 2343 ac 52.8 ROI   -0.5 z -0.25
+base Mas                             n 2343 ac 47.2 ROI  -11.9 z -5.60
+base H                               n 2340 ac 55.8 ROI   -1.9 z -0.93
+base A                               n 2340 ac 44.2 ROI   -9.8 z -3.93
+base hH                              n 2308 ac 50.3 ROI   -5.7 z -2.96
+base hA                              n 2308 ac 49.7 ROI   -7.5 z -3.91
+9 presión +8 → Menos CIEGO n  168 ac 64.7 ROI  +22.8 z +3.25 | 2026 n   97 ac 58.8 ROI  +10.0 z +1.10 | campos reservados n   71 ac 72.9 ROI  +40.3 z +4.89 | todo n  299 ac 63.8 ROI  +20.7 z +3.99 | última línea n  135 ac 66.4 ROI  +24.4 z +2.63
+90 (9 sin V4 ni frío raro) CIEGO n  136 ac 63.7 ROI  +19.9 z +2.43 | 2026 n   84 ac 57.1 ROI   +6.9 z +0.64 | campos reservados n   52 ac 74.5 ROI  +40.7 z +4.21 | todo n  242 ac 61.8 ROI  +16.9 z +3.02 | última línea n  112 ac 65.8 ROI  +23.5 z +2.71
+ciego n  168 ac 64.7 ROI  +22.8 z +3.25 | años {2024: 'n   25 ac 75.0 ROI  +45.1 z +3.53', 2025: 'n   46 ac 71.7 ROI  +37.6 z +3.45', 2026: 'n   97 ac 58.8 ROI  +10.0 z +1.10'}
+sin V4 ni frío raro n  136 ac 63.7 ROI  +19.9 z +2.43 | resto de partidos n 2175 ac 51.9 ROI   -2.3 z -1.06 | cuota −3 % n  168 ac 64.7 ROI  +19.1 z +2.81 | media carrera peor n  168 ac 62.0 ROI  +16.6 z +2.38 | última n  135 ac 66.4 ROI  +24.4 z +2.63 | cuota real n  168 ac 64.7 ROI  +22.8 z +3.25
+cortes {4: 'n  478 ac 57.5 ROI   +8.4 z +1.80', 6: 'n  319 ac 62.3 ROI  +16.9 z +2.92', 10: 'n   95 ac 70.5 ROI  +34.6 z +3.98', 12: 'n   46 ac 76.1 ROI  +42.7 z +3.36'}
+azar del mismo mes: lo iguala 0.0005
+sin los 3 mejores días n  146 ac 61.4 ROI  +15.2 z +2.38
+2024 € con 50 por apuesta 1143 n 85
+2025 € con 50 por apuesta 1476 n 117
+2026 € con 50 por apuesta 483 n 97

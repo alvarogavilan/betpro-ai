@@ -1,0 +1,6 @@
+duplicados 0
+control con la previsión ya guardada de futbol_tiempo: r temp 0.994 r viento 0.962 dif. media temp -0.11
+viento raro espn 328 Menos 0.1 %
+viento raro fd 1193 Menos -4.7 %
+calor raro espn 85 Menos 7.4 %
+calor raro fd 107 Menos -19.9 %
