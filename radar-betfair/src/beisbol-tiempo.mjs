@@ -30,7 +30,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
 import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
-import { minBetfair, cuando } from './nfl-viento.mjs';
+import { cuando } from './nfl-viento.mjs';
+import { dondeOtro } from './donde.mjs';
 import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
@@ -144,7 +145,7 @@ export function gfsVispera(lat, lon, inicio, G = leerGfs(), N = NORMALES) {
 /** Carreras de más (o de menos) que la fórmula congelada espera frente a la línea. Sin viento conocido, cuenta 0, como en el estudio. */
 export const formulaDe = (total, sobra, viento = 0, [a, l, t, v] = REGLAS.formula.coef, centro = 12.8) => a + l * (total - centro) + (t * sobra) / 5 + (v * Math.max(-20, Math.min(20, viento ?? 0))) / 10;
 /** Campo de pretemporada por su nombre (ESPN a veces usa el antiguo o uno más corto). */
-const ALIAS = { hammondstadium: 'leehealthsportscomplex', theballparkofthepalmbeaches: 'cactiparkofthepalmbeaches', fitteamballparkofthepalmbeaches: 'cactiparkofthepalmbeaches', rogerdeanstadium: 'rogerdeanchevroletstadium', jokermarchantstadium: 'publixfieldatjokermarchantstadium' };
+const ALIAS = { hammondstadium: 'leehealthsportscomplex', leecountysportscomplex: 'leehealthsportscomplex', theballparkofthepalmbeaches: 'cactiparkofthepalmbeaches', fitteamballparkofthepalmbeaches: 'cactiparkofthepalmbeaches', rogerdeanstadium: 'rogerdeanchevroletstadium', jokermarchantstadium: 'publixfieldatjokermarchantstadium' };
 export function campoPrimavera(nombre, V = PRIMAVERA.campos) { const a = norm(nombre), b = ALIAS[a] || a; return a ? Object.keys(V).find((k) => { const c = norm(V[k][0]); return c === b || (b.length > 8 && (c.includes(b) || b.includes(c))); }) ?? null : null; }
 /** Temperatura y viento raros de un partido de pretemporada con el GFS de la víspera; null si falta algo. */
 export function primaveraDe(sede, inicio, G = leerGfs(), V = PRIMAVERA) {
@@ -193,7 +194,7 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
     } else if (clave === 'primavera') {
       if (p.tipo !== 1) continue; const c = campoPrimavera(p.sede?.fullName); if (!c) { log(`campo sin datos: ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = primaveraDe(c, p.inicio); if (!w) continue; const to = await linea(f, R.liga, p); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; }
-      const v = w.con(to); if (v > R.corte) continue; dato = w.fuera; p.normal = w.normal; p.grados = Math.round(w.temp); p.sobra = Math.round(w.sobra * 10) / 10; p.ciudad = PRIMAVERA.campos[c][0]; p.extra = { formula: Math.round(v * 100) / 100, viento: Math.round(w.valor * 10) / 10 };
+      const v = w.con(to); if (v > R.corte) continue; dato = w.fuera; p.normal = w.normal; p.grados = Math.round(w.temp); p.sobra = Math.round(w.sobra * 10) / 10; p.ciudad = PRIMAVERA.campos[c][0]; p.extra = { formula: Math.round(v * 100) / 100, viento: Math.round(w.valor * 10) / 10, campo: PRIMAVERA.campos[c][0], casas: casasDe((await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items) };
     } else if (clave === 'contra' || clave === 'suma') {
       const c = !p.neutral && CONTRA[p.localId]; if (!c) continue; const a = norm(p.sede?.fullName), b = norm(c[0]);
       if (a && !(a.includes(b) || b.includes(a))) { log(`otra sede, se deja: ${p.local} en ${p.sede?.fullName}`); continue; } C.conSitio++;
@@ -208,7 +209,7 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
         const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items || [], to = totalDe(it) ?? totalDe(p.odds); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; }
         const c = !p.neutral && CONTRA[p.localId], a1 = norm(p.sede?.fullName), b1 = norm(c?.[0]), vi = c && (!a1 || a1.includes(b1) || b1.includes(a1)) ? contraDe(p.localId, p.inicio) : null;
         dato = formulaDe(to, w - n, vi?.valor); if (dato > R.corte) continue; p.sobra = Math.round((w - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`;
-        p.extra = { viento: vi ? Math.round(vi.valor * 10) / 10 : null, casas: it.slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]) };
+        p.extra = { viento: vi ? Math.round(vi.valor * 10) / 10 : null, casas: casasDe(it) };
       } else if (clave === 'raro') { const n = normalDe(g.latitude, g.longitude, p.inicio); if (n == null) continue; dato = gfsVispera(g.latitude, g.longitude, p.inicio); if (dato == null || dato - n > R.corte) continue; p.sobra = Math.round((dato - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`; }
       else { dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`; }
     } else {
@@ -220,6 +221,8 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
   }
   log(`${clave}: ${JSON.stringify(C)}`); return out;
 }
+/** Líneas y cuotas tal como estaban al avisar: quedan en el libro para la revisión. */
+const casasDe = (it) => (it || []).slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]);
 export function preparar(p) { const base = Math.floor(p.total - 0.5) + 0.5, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
 /** El viento del vuelo en palabras: hacia dónde sopla y cuánto es lo normal allí. */
 const porQueViento = (p) => { const k = (v) => Math.round(Math.abs(v) * 1.609), l = (v) => (k(v) < 2 ? 'casi nada' : `${k(v)} km/h ${v > 0 ? 'hacia fuera' : 'en contra'}`); if (p.clave === 'contra' || p.clave === 'suma') return p.dato < -1 ? `soplará en contra del bateador a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})` : `apenas empujará la bola, cuando lo normal ahí es ${l(p.normal)}`; return `empujará la bola hacia fuera a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})`; };
@@ -228,7 +231,8 @@ export function texto(a, importe, num = null, ahora = Date.now()) {
   return `🚨${R.ico}🚨 <b>APUESTA CON DINERO · ${R.titulo}</b> 🚨${R.ico}🚨\n━━━━━━━━━━━━━━━━\n📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n⏳ <b>${c.falta}</b> · PREPARTIDO, <u>no es en directo</u>\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n⚾ <b>${esc(p.visitante)} @ ${esc(p.local)}</b>\n${R.nombre} · ${esc(p.ciudad)}\n\n` +
     `🎯 <b>${R.mas ? 'MÁS' : 'MENOS'} de ${coma(m.linea)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
-    `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → ${R.ruta} → partido → Total de carreras (alternativos)\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\n${R.mas ? 'Si te dan una línea más baja con esa cuota, mejor. Más alta, no.' : 'Si te dan una línea más alta con esa cuota, mejor. Más baja, no.'}\n\n` +
+    dondeOtro(`${R.ruta} → partido → Total de carreras (alternativos)`, m.cuotaMin, ['calor', 'vuelo'].includes(p.clave), R.liga === 'mlb' ? 'no siempre tiene todos los de pretemporada' : 'no tiene todos los universitarios') +
+    `${R.mas ? 'Si te dan una línea más baja con esa cuota, mejor. Más alta, no.' : 'Si te dan una línea más alta con esa cuota, mejor. Más baja, no.'}\n\n` +
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>${R.mas ? 'Más' : 'Menos'} de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n${R.liga === 'college-baseball' && Date.parse(p.inicio) - ahora > 12 * 3600e3 ? '⏰ Cuanto antes, mejor: la línea suele bajar. Si Bet365 aún no tiene el partido, míralo otra vez por la mañana.\n' : ''}\n` +
     (p.clave === 'primavera' ? `🌵 Por qué: sumando la línea (${coma(p.total)}; lo normal en pretemporada es ${coma(PRIMAVERA.centro, 1)}), la temperatura (${p.grados} °C) y el viento de ese campo (${porQueViento({ ...p, clave: 'suma' })}), se esperan menos carreras de las que dice la casa.` : p.clave === 'formula' ? `📐 Por qué: la casa ha puesto la línea en ${coma(p.total)} carreras y, con el tiempo que se espera, ahí se suelen anotar menos. Las líneas tan altas se quedan cortas casi siempre porque unas pocas palizas inflan la media.` : p.clave === 'suma' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra <= -1 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(-p.sobra))} menos de lo normal` : ''}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'contra' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'vuelo' ? `💨 Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra >= 3 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(p.sobra))} más de lo normal` : ''}. La bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'raro' ? `🧊 Por qué: se esperan ${coma(Math.round(p.dato))} °C, unos ${coma(Math.round(-p.sobra))} menos de lo normal en ese campo y estas fechas. Con frío la bola vuela menos y la casa no baja bastante la línea.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
 }

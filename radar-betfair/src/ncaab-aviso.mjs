@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
 import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
-import { minBetfair } from './nfl-viento.mjs';
+import { dondeNcaab, enCasaNcaab } from './donde.mjs';
 import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
@@ -44,7 +44,7 @@ export function texto(a, importe, num = null) {
     `━━━━━━━━━━━━━━━━\n🏀 <b>${esc(nombre(p.visitante))} @ ${esc(nombre(p.local))}</b>\nBaloncesto universitario de EE. UU. (NCAAB) · minuto ${Math.floor(p.min || 0)}, van ${(Number(L) || 0) + (Number(V) || 0)} puntos\n\n` +
     `🎯 <b>MENOS de ${coma(m.linea)} puntos</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(EST)})` : ''}\n` +
     `✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
-    `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → En directo → Baloncesto → NCAAB → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'}\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\n` +
+    dondeNcaab(p, `En directo → Baloncesto → NCAAB → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'}`, m.cuotaMin) +
     `Si te dan una línea más alta con esa cuota, mejor. Más baja, no.\n\n` +
     (resto.length ? `<b>¿No está o no llega?</b> Prueba, en este orden:\n${resto.map((e, i) => `${i + 2}ª <b>Menos de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n` : '') +
     `👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n👨‍⚖️ Por qué: este trío de árbitros pita pocas faltas, hay menos tiros libres y salen menos puntos.`;
@@ -52,7 +52,7 @@ export function texto(a, importe, num = null) {
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a;
   return { id: `ncaab-${p.id}-menos`, tipo: 'ncaab', enviado: ahora.toISOString(), inicio: new Date(p.t * 1000 - (p.min || 0) * 60e3).toISOString(), partido: `${nombre(p.visitante)} @ ${nombre(p.local)}`,
-    seleccion: `Menos de ${coma(m.linea)} puntos (árbitros)`, cuota: m.cuotaMin, importe, estado: 'pendiente', ...(m.mercado ? { mercado: m.mercado } : {}),
+    seleccion: `Menos de ${coma(m.linea)} puntos (árbitros)`, cuota: m.cuotaMin, importe, estado: 'pendiente', ...(m.mercado ? { mercado: m.mercado } : {}), casa: enCasaNcaab(p),
     resolver: { evento: String(p.id), linea: m.linea, otras: pel.filter((e) => e !== m).map((e) => e.linea) } };
 }
 /** Resultado con el resumen de ESPN del partido. */
