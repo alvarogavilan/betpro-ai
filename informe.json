@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T21:06:06Z",
+ "t": "2027-01-01T21:30:54Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -119,7 +119,7 @@
    "american_football_match": 13,
    "tennis_match": 35,
    "football_match": 34,
-   "ice_hockey_match": 56,
+   "ice_hockey_match": 59,
    "rugby_union_match": 3,
    "basketball_match": 42
   },
@@ -161,12 +161,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 576,
-  "2027-01-02": 370,
-  "2027-01-03": 175,
+  "2027-01-02": 374,
+  "2027-01-03": 178,
   "2027-01-04": 13,
   "2027-01-05": 1
  },
- "eventos_con_resultado": 5762,
+ "eventos_con_resultado": 5771,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -7236,53 +7236,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 399,
-   "pendientes": 29,
+   "pendientes": 28,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 96,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 267,
-    "roi": -27.7,
-    "z": -3.88,
-    "acierto": 27.3,
-    "ganancia_u": -73.98,
-    "clv": -15.92,
-    "n_clv": 254
+    "n": 268,
+    "roi": -27.3,
+    "z": -3.83,
+    "acierto": 27.6,
+    "ganancia_u": -73.1,
+    "clv": -15.94,
+    "n_clv": 255
    },
    "cierre": {
-    "n": 407,
-    "roi": -16.1,
-    "z": -2.43,
-    "acierto": 31.9,
-    "ganancia_u": -65.65
+    "n": 408,
+    "roi": -15.7,
+    "z": -2.38,
+    "acierto": 32.1,
+    "ganancia_u": -64.26
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525624",
-     "nombre": "00:55",
-     "inicio": "2026-12-31T00:55:00Z",
-     "sel": "Hazy Horizon",
-     "mercado": "win None",
-     "cuota": 2.5,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 4.8,
-      "viento_mph": 3.0,
-      "racha_kmh": 7.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": -0.2,
-      "humedad": 79,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45525623",
      "nombre": "01:25",
@@ -7542,6 +7520,28 @@
       "nieve_cm": 0.0,
       "temp_c": 13.0,
       "humedad": 59,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528762",
+     "nombre": "18:30",
+     "inicio": "2027-01-01T18:30:00Z",
+     "sel": "Hush It Honey",
+     "mercado": "win None",
+     "cuota": 1.9,
+     "res": "g",
+     "g": 0.882,
+     "tiempo": {
+      "viento_kmh": 14.6,
+      "viento_mph": 9.1,
+      "racha_kmh": 32.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.4,
+      "humedad": 83,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
