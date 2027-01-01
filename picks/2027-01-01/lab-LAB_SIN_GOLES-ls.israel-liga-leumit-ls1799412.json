@@ -9,7 +9,7 @@
  "partido": "Hapoel Kfar Saba – Maccabi Herzliya",
  "seleccion": "Menos de 2,5 goles del partido (iba 1-1, min 80)",
  "cuota": 1.66,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.israel-liga-leumit",
   "evento": "ls1799412",
@@ -17,5 +17,8 @@
   "minuto": 80,
   "mercado": "ft",
   "linea": 2.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 2,5)",
+ "liquidado": "2027-01-01T17:46:28.896Z"
 }
