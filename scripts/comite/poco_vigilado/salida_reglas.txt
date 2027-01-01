@@ -1,0 +1,22 @@
+L1 mal tiempo raro -> no favorito: EN -36.9% n 23 z -2.19 | EL -0.4% n 5 z 0.00 | CIEGO cerrado
+      EN+EL acierto 25% precio medio 0.27 -30.4% n 28 z -2.15
+      placebo no favorito con tiempo normal -5.0% n 173 z -0.66
+L2 jugó hace <=3 días -> el descansado: EN -26.6% n 7 z -1.38 | EL +6.7% n 4 z 0.09 | CIEGO cerrado
+      EN+EL acierto 55% precio medio 0.51 -14.5% n 11 z -0.51
+H1 repetición de ayer -> el que perdió: EN -45.8% n 32 z -4.07 | EL -4.6% n 53 z -0.41 | CIEGO cerrado
+      EN+EL acierto 40% precio medio 0.45 -20.1% n 85 z -2.26
+      placebo el que ganó ayer -7.9% n 85 z -1.06
+      placebo mismo lado, partidos sin repetición (local) -3.1% n 281 z -0.61
+H2 memoria de pista EN -6.2% n 40 z -0.42
+H2 memoria de pista EL +18.8% n 31 z 1.01
+   goles por pista (local, n>=30): {'Minnesota State Mavericks': 4.5, 'Northern Michigan Wildcats': 4.9, 'Bentley Falcons': 5.1, 'Vermont Catamounts': 5.1, 'Arizona State Sun Devils': 6.5, 'Lindenwood Lions': 7.2, 'Michigan Wolverines': 7.3, 'Penn State Nittany Lions': 7.4}
+M1 altura, primer partido de la serie -> local: EN -5.4% n 10 z -0.17 | EL +31.5% n 13 z 1.58 | CIEGO cerrado
+      EN+EL acierto 61% precio medio 0.54 +15.4% n 23 z 0.77
+      placebo altura, resto de la serie +10.0% n 44 z 0.66
+      placebo local sin altura, primer partido +8.7% n 60 z 0.59
+   sin dinero 2021-26, gana el local: altura 1.º [0.593, 371.0] altura resto [0.532, 740.0] sin altura [0.538, 5560.0]
+W1 autobús de noche -> local: EN +36.6% n 14 z 1.79 | EL +21.0% n 27 z 1.19 | CI -3.7% n 42 z -0.23
+      EN+EL acierto 71% precio medio 0.54 +26.3% n 41 z 1.89
+      placebo local sin esa situación -6.6% n 449 z -1.36
+   sin dinero 2021-26 Liga Mexicana gana el local: autobús [0.584, 534.0] resto [0.537, 6137.0]
+   sin dinero 2021-26 invierno gana el local: autobús [0.539, 1040.0] resto [0.53, 5138.0]
