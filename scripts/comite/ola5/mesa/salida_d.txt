@@ -1,0 +1,6 @@
+D máx>=0.8 líder n 229 ROI +1.9 z +0.35 paga 0.717 gana 0.755 | n 294 ROI +0.3 z +0.11 paga 0.737 gana 0.765
+D máx>=0.8 rival n 165 ROI -17.4 z -2.74 paga 0.397 gana 0.382 | n 230 ROI -25.6 z -3.97 paga 0.394 gana 0.330
+D máx>=0.85 líder n 169 ROI +7.3 z +1.28 paga 0.740 gana 0.805 | n 202 ROI -1.8 z -0.49 paga 0.760 gana 0.772
+D máx>=0.85 rival n 111 ROI -29.5 z -4.40 paga 0.399 gana 0.360 | n 162 ROI -26.7 z -3.21 paga 0.384 gana 0.309
+D máx>=0.9 líder n 74 ROI +17.0 z +1.76 paga 0.748 gana 0.838 | n 94 ROI -10.2 z -3.32 paga 0.758 gana 0.702
+D máx>=0.9 rival n 46 ROI -24.1 z -2.27 paga 0.419 gana 0.391 | n 70 ROI -8.5 z -0.51 paga 0.379 gana 0.343

@@ -1,0 +1,15 @@
+retraso 10
+   A1 min12 0.85-0.95 | n 235 ROI +4.4 z +2.22 paga 0.886 gana 0.932 | n 216 ROI +1.9 z +1.37 paga 0.886 gana 0.926 | n 226 ROI -3.2 z -2.15 paga 0.892 gana 0.885
+   A1 min9 0.85-0.95 | n 241 ROI +3.3 z +1.35 paga 0.896 gana 0.938 | n 240 ROI +4.0 z +2.18 paga 0.896 gana 0.946 | n 241 ROI +1.1 z +0.57 paga 0.902 gana 0.921
+   A1 min15 0.7-0.85 | n 251 ROI +11.6 z +3.59 paga 0.798 gana 0.900 | n 247 ROI +4.4 z +1.27 paga 0.782 gana 0.846 | n 236 ROI +0.5 z +0.24 paga 0.797 gana 0.822
+   A7 >=0.9 ganador | n 1175 ROI +3.9 z +3.22 paga 0.867 gana 0.916 | n 1106 ROI +1.3 z +1.13 paga 0.875 gana 0.903 | n 986 ROI +0.7 z +0.51 paga 0.883 gana 0.896
+retraso 30
+   A1 min12 0.85-0.95 | n 179 ROI +3.7 z +1.39 paga 0.883 gana 0.922 | n 168 ROI +1.9 z +1.18 paga 0.887 gana 0.929 | n 185 ROI -2.5 z -1.58 paga 0.889 gana 0.886
+   A1 min9 0.85-0.95 | n 207 ROI +4.0 z +1.56 paga 0.891 gana 0.937 | n 198 ROI +3.4 z +1.73 paga 0.897 gana 0.939 | n 196 ROI +0.5 z +0.24 paga 0.901 gana 0.913
+   A1 min15 0.7-0.85 | n 211 ROI +12.1 z +3.32 paga 0.796 gana 0.896 | n 213 ROI +5.7 z +1.41 paga 0.782 gana 0.854 | n 200 ROI +3.2 z +1.32 paga 0.802 gana 0.845
+   A7 >=0.9 ganador | n 786 ROI +3.2 z +1.56 paga 0.861 gana 0.902 | n 827 ROI +1.6 z +1.31 paga 0.864 gana 0.892 | n 719 ROI -0.9 z -0.55 paga 0.875 gana 0.882
+retraso 60
+   A1 min12 0.85-0.95 | n 103 ROI +9.0 z +2.94 paga 0.864 gana 0.932 | n 91 ROI +2.0 z +1.03 paga 0.896 gana 0.934 | n 109 ROI -4.9 z -1.17 paga 0.880 gana 0.844
+   A1 min9 0.85-0.95 | n 117 ROI +3.3 z +1.11 paga 0.882 gana 0.923 | n 128 ROI +4.3 z +1.67 paga 0.884 gana 0.930 | n 136 ROI +1.2 z +0.70 paga 0.904 gana 0.926
+   A1 min15 0.7-0.85 | n 135 ROI +9.5 z +2.28 paga 0.803 gana 0.896 | n 156 ROI +5.0 z +0.84 paga 0.787 gana 0.840 | n 138 ROI +5.8 z +2.40 paga 0.789 gana 0.848
+   A7 >=0.9 ganador | n 428 ROI +4.7 z +1.19 paga 0.855 gana 0.902 | n 471 ROI +1.4 z +0.69 paga 0.860 gana 0.883 | n 428 ROI -4.4 z -2.01 paga 0.870 gana 0.855

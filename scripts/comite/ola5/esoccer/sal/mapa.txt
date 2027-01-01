@@ -1,0 +1,67 @@
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+/home/user/ag_datos/ola5/esoccer/prog/mapa.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  g=e[w]/p0[w]*.92-1;me=g.mean();c=np.bincount(dq[w],g-me);r[f'x{f}']=(me+1)/.92;r[f'z{f}']=me*nn/np.sqrt((c**2).sum());r[f'real{f}']=e[w].mean();r[f'p{f}']=p0[w].mean();r[f'm{f}']=p1[w].mean()
+partidos 139976 k 0.973 factores M1 {('dif', -4): np.float64(1.25), ('dif', -3): np.float64(1.21), ('dif', -2): np.float64(1.14), ('dif', -1): np.float64(1.1), ('dif', 0): np.float64(0.97), ('dif', 1): np.float64(0.95), ('dif', 2): np.float64(0.89), ('dif', 3): np.float64(0.78), ('dif', 4): np.float64(0.66), ('sorpresa', -3): np.float64(0.94), ('sorpresa', -2): np.float64(0.96), ('sorpresa', -1): np.float64(0.98), ('sorpresa', 0): np.float64(1.01), ('sorpresa', 1): np.float64(1.02), ('sorpresa', 2): np.float64(1.02), ('sorpresa', 3): np.float64(1.04), ('sorpresa', 4): np.float64(1.02)}
+media 2ª real/M0 por año {2022: (np.float64(1.55), np.float64(1.54)), 2023: (np.float64(1.67), np.float64(1.68)), 2024: (np.float64(1.8), np.float64(1.8)), 2025: (np.float64(2.58), np.float64(2.5)), 2026: (np.float64(2.81), np.float64(2.77))}
+variantes 619 pasan a ciego 55
+desc                 merc   n2    x0    x1    x2    z2  real2    p2    m2
+ 1-0       2ªp exacto 1-2 6236 1.407 1.349 1.505 7.875  0.116 0.077 0.082
+ 2-1       2ªp exacto 1-2 7917 1.574 1.356 1.478 7.740  0.116 0.078 0.084
+ 1-0              X final 6363 1.362 1.258 1.263 7.143  0.251 0.198 0.213
+ 2-1              X final 8048 1.386 1.253 1.258 6.924  0.246 0.196 0.207
+ 1-1              X final 5596 1.271 1.228 1.225 5.952  0.316 0.258 0.264
+ 1-1                2ªp X 5596 1.271 1.228 1.225 5.952  0.316 0.258 0.264
+ 3-2       2ªp exacto 1-2 2645 1.885 1.401 1.512 5.596  0.121 0.079 0.085
+ 3-0     A no gana por >2 2426 1.391 1.230 1.252 5.551  0.424 0.340 0.475
+ 3-0           2ªp gana B 2426 1.391 1.230 1.252 5.551  0.424 0.340 0.475
+ 3-0         B más 1.5 2ª 2426 1.426 1.327 1.245 5.412  0.463 0.376 0.470
+ 3-1       2ªp exacto 1-2 3687 1.433 1.380 1.423 5.320  0.111 0.078 0.087
+ 2-0 marcan los dos en 2ª 5040 1.168 1.170 1.147 5.065  0.610 0.534 0.529
+ 1-1       2ªp exacto 1-1 5596 1.414 1.294 1.285 4.988  0.153 0.119 0.122
+ 0-0              X final 1996 1.269 1.264 1.266 4.842  0.337 0.266 0.280
+ 0-0                2ªp X 1996 1.269 1.264 1.266 4.842  0.337 0.266 0.280
+ 2-1 marcan los dos en 2ª 8048 1.173 1.152 1.138 4.805  0.622 0.549 0.564
+ 3-0       2ªp exacto 1-2 2343 1.481 1.458 1.463 4.569  0.111 0.076 0.090
+ 3-2              X final 2679 1.488 1.185 1.282 4.387  0.250 0.193 0.204
+ 2-0       2ªp exacto 1-2 4935 1.332 1.388 1.302 4.114  0.100 0.076 0.085
+ 1-1 marcan los dos en 2ª 5596 1.181 1.150 1.137 3.887  0.605 0.534 0.512
+ 3-1         B más 1.5 2ª 3745 1.390 1.229 1.167 3.878  0.464 0.401 0.472
+ 3-0     A no gana por >1 2399 1.569 1.238 1.298 3.723  0.196 0.154 0.252
+ 3-0         B más 2.5 2ª 2370 1.354 1.258 1.314 3.642  0.192 0.154 0.225
+ 3-1 marcan los dos en 2ª 3745 1.195 1.179 1.140 3.468  0.644 0.566 0.578
+ 0-0       2ªp exacto 1-1 1996 1.378 1.282 1.323 3.276  0.163 0.122 0.127
+ 2-0         B más 1.5 2ª 5040 1.255 1.224 1.152 3.221  0.425 0.370 0.423
+ 3-2 marcan los dos en 2ª 2679 1.168 1.164 1.137 3.199  0.657 0.581 0.601
+ 2-2 marcan los dos en 2ª 3098 1.189 1.170 1.139 3.195  0.640 0.565 0.558
+ 2-2                2ªp X 3098 1.346 1.255 1.197 3.185  0.298 0.249 0.251
+ 2-2              X final 3098 1.346 1.255 1.197 3.185  0.298 0.249 0.251
+ 2-0              X final 4938 1.353 1.332 1.233 3.131  0.125 0.101 0.126
+ 2-0       2ªp exacto 1-1 5040 1.229 1.152 1.216 3.120  0.144 0.118 0.118
+ 3-2         B más 1.5 2ª 2679 1.189 1.155 1.160 3.070  0.482 0.422 0.478
+ 1-0 marcan los dos en 2ª 6363 1.125 1.148 1.126 3.056  0.585 0.521 0.511
+ 3-1              X final 3682 1.476 1.240 1.262 3.017  0.130 0.104 0.131
+ 2-2       2ªp exacto 1-1 3098 1.487 1.321 1.245 2.772  0.143 0.114 0.115
+ 4-0         B más 1.5 2ª  713 1.534 1.231 1.229 2.705  0.474 0.386 0.501
+ 4-1           2ªp gana B 1109 1.379 1.193 1.199 2.570  0.416 0.347 0.488
+ 4-1     A no gana por >2 1109 1.379 1.193 1.199 2.570  0.416 0.347 0.488
+ 4-0           2ªp gana B  713 1.551 1.201 1.226 2.376  0.415 0.336 0.528
+ 4-1         B más 1.5 2ª 1109 1.351 1.274 1.185 2.357  0.472 0.405 0.508
+ 3-0         B más 0.5 2ª 2426 1.201 1.131 1.110 2.198  0.799 0.721 0.788
+ 4-0         B más 0.5 2ª  713 1.204 1.135 1.122 1.636  0.818 0.729 0.806
+ 4-1     A no gana por >1 1103 1.350 1.216 1.199 1.534  0.194 0.162 0.268
+ 2-0         B más 0.5 2ª 5040 1.176 1.130 1.097 1.305  0.786 0.718 0.757
+ciego >1,03: 45  z2>=3.3: 24
+azar barajado: pasan, ciego>1,03, z>=3,3 (media) [21.4 18.4  6.7] máx [26 24 11]

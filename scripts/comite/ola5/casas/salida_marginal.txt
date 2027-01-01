@@ -1,0 +1,14 @@
+2324 cuota 1-99 Bet365 + Bwin                   sube 1.05% (±0.06) mejora en 29% n=9135
+2324 cuota 1-99 Bet365 + Interwetten            sube 0.90% (±0.06) mejora en 29% n=9135
+2324 cuota 1-99 Bet365 + WillHill               sube 0.72% (±0.06) mejora en 14% n=9135
+2425 cuota 1-99 Bet365+Betfair + Bwin                   sube 0.48% (±0.03) mejora en 20% n=11988
+2425 cuota 1-99 Bet365+Betfair + WillHill               sube 0.70% (±0.06) mejora en 21% n=11988
+2425 cuota 1-99 Bet365+Betfair + Bwin+WillHill          sube 0.95% (±0.06) mejora en 31% n=11988
+2627 cuota 1-99 Bet365+Betfair(PP) + Bwin                   sube 0.97% (±0.06) mejora en 33% n=9132
+2324 cuota 1.6-2.6 Bet365 + Bwin                   sube 0.71% (±0.06) mejora en 32% n=2302
+2324 cuota 1.6-2.6 Bet365 + Interwetten            sube 1.20% (±0.08) mejora en 48% n=2302
+2324 cuota 1.6-2.6 Bet365 + WillHill               sube 0.21% (±0.04) mejora en 7% n=2302
+2425 cuota 1.6-2.6 Bet365+Betfair + Bwin                   sube 0.62% (±0.04) mejora en 30% n=2967
+2425 cuota 1.6-2.6 Bet365+Betfair + WillHill               sube 0.97% (±0.16) mejora en 34% n=2967
+2425 cuota 1.6-2.6 Bet365+Betfair + Bwin+WillHill          sube 1.27% (±0.16) mejora en 48% n=2967
+2627 cuota 1.6-2.6 Bet365+Betfair(PP) + Bwin                   sube 1.29% (±0.10) mejora en 49% n=2331

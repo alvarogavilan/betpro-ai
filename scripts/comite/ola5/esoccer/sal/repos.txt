@@ -1,0 +1,108 @@
+## esoccer
+8nwz4fhjvz-collab/esoccer-analysetool|21889|2027-01-01|eSoccer-Analysetool: esportsbattle, Valkyrie Cup, Valhalla Cup (statische Seite, Daten all
+MYTHRAVEN/Esoccer|4790|2026-12-30|
+Jhanee01/esoccer-battle-mcp|811|2026-12-29|MCP server with the full Esoccer Battle (EA FC esports) match history for Claude Desktop, 
+tsk-brc/esoccer|138|2026-12-29|eサッカーの試合結果の検索と、選手ごとの勝敗・得失点の集計ができるアプリ — Ruby on Rails / MySQL / Ransack / Kaminari
+far2furtherdevguy/esoccer3|2043|2026-12-27|
+far2furtherdevguy/esoccer2|2042|2026-12-27|
+relderyw/rw-esoccer-scraper|107|2026-12-23|
+nicaisekassa14-eng/foot-predictor|40|2026-12-21|Dashboard Poisson Football & eSoccer).
+Bettrails/bettrails-mcp|3|2026-11-27|Remote read-only MCP server for Bettrails: eSoccer, NBA 2K, esports and table tennis stats
+hfjj2628103-commits/esoccer-2026|0|2026-11-25|
+Kaiofficiel/fifa-predictor|4|2026-11-17|Application de suivi et pronostics FIFA eSoccer
+Kaiofficiel/Fifa_Win|0|2026-11-17|Application de suivi et pronostics FIFA eSoccer
+nathycamp/forebet-esoccer-feed|512|2026-11-17|
+brayanadenon-sketch/esoccer-analyst|6|2026-11-09|
+Felipebarv25/esoccer-radar|225|2026-11-03|eSoccer Radar - análisis de eSports Battle (fuerza relativa, no pronósticos)
+tonysenna/esoccer-predictor|1611|2026-10-18|
+Bettrails/esports-stats-2026|77|2026-10-13|Open esports statistics from Bettrails: League of Legends 2026 team standings and game pac
+xrbmai-cmd/esoccer-aml-engine|268|2026-10-13|
+ismaelos-glitch/ESOCCERBET-IA|80|2026-10-06|CODIGO DOPPROJETO ESOCCERBET IA
+olavagner/esoccer-analytics|326|2026-10-05|Sistema de análise E-Soccer FIFA com Monte Carlo + Dixon-Coles
+karioknha50-jpg/esoccer-app|2|2026-09-15|
+Brathancol/esoccer-predictor|148|2026-09-13|
+renangreff-byte/esoccer-monitor|26|2026-08-19|
+rmatematico0-hue/ArenaDosGreens|0|2026-08-01|O que você encontra no Madara Tips? ⚽ Jogos de eSoccer atualizados. 🤖 Análises geradas por
+mdolchic/esoccer|1726|2026-07-20|
+yongxizzlay/EsoccerTracker|49|2026-07-19|Esoccer tracker
+Tee-Molise10/eSoccerEdge|0|2026-07-19|
+infestink/esoccer-btts|13030|2026-07-17|
+9999-prog/esoccer-live-app|1696|2026-07-13|
+Kunsito-crypto/esoccer-data|3766|2026-06-29|
+Joaopcamposs/campos-esoccer-bot|183|2026-05-19|Bot de previsao de resultados de gols em partidas esoccer FIFA Bet365
+DavidMedeiros1231/dica-certa-predictor|4|2026-05-12|Sistema de análise estatística para Esoccer com base na distribuição de Poisson
+EscaeP/eSoccer|92|2026-05-04|楚超
+apenas-dev/esoccer-battle-v3|3607|2026-03-31|
+apenas-dev/esoccer-electron-whisper|480|2026-03-26|
+apenas-dev/esoccer-battle-v2|2743|2026-03-26|
+apenas-dev/esoccer-battle|1902|2026-03-25|
+coolmint65/Esporf|453|2026-03-08|eSoccer respositor 
+RiltonMaciel/sbet-esoccer-dashboard-frontend|0|2026-02-16|Frontend web do SBetEsoccer em Angular + Bootstrap. Dashboard dark e responsivo para acomp
+Carlos10-ab/Esoccer-pagina|251|2026-01-01|
+## esoccer odds
+Jhanee01/esoccer-battle-mcp|811|2026-12-29|MCP server with the full Esoccer Battle (EA FC esports) match history for Claude Desktop, 
+## esoccer battle
+Jhanee01/esoccer-battle-mcp|811|2026-12-29|MCP server with the full Esoccer Battle (EA FC esports) match history for Claude Desktop, 
+Felipebarv25/esoccer-radar|225|2026-11-03|eSoccer Radar - análisis de eSports Battle (fuerza relativa, no pronósticos)
+apenas-dev/esoccer-battle-v3|3607|2026-03-31|
+apenas-dev/esoccer-battle-v2|2743|2026-03-26|
+apenas-dev/esoccer-battle|1902|2026-03-25|
+## esoccer live odds
+## e-soccer
+Sports-Analytics-Club-at-UTD/Soccer-Impact-Engine-Index|49271|2027-01-01|Scouting beyond goals & assists — spatial metrics for midfielders, center-backs, and GKs a
+seanprevity/EU-Soccer|6457|2027-01-01|Tracks matches and stats for the top 5 European Soccer leagues.
+JoBo2501/eh-soccer-dashboard|619|2027-01-01|2026 Emory & Henry men's soccer tracker with a dedicated Niklas Borck player watch
+KOO-SEUNGHOE/soccer_expect_project|1370|2027-01-01|
+yyjyw/english-soccer|18596|2027-01-01|
+Uyen211/SoccerNet-DeLTA-E2ESpot-Models|2150|2027-01-01|
+kacper-olenkiewicz/laliga-xgboost-soccer-engine|110|2027-01-01|
+zachzc3/soccer-cross-era-sim|13913|2027-01-01|Simulate any two soccer team-seasons across eras: big-five clubs since 1888, international
+zachzc3/national-soccer-cross-era-sim|3533|2027-01-01|Cross-era international soccer simulator: any two national teams since 1872
+Wellingtonsp34/ISS-Deluxe-HD|32508|2027-01-01|International Superstar Soccer Deluxe em HD para PC, com câmera e jogabilidade clássicas.
+evhssoccer/eastview-soccer-website|1247|2026-12-31|
+AbernathyXVII/Pro-Evolution-Soccer-2026|2476|2026-12-31|DOWNLOAD HERE: https://github.com/AbernathyXVII/Pro-Evolution-Soccer-2026/releases/latest
+Chasmet/SYNC-ELEVEN-SOCCER-|124655|2026-12-31|
+Marquez315/robot-soccer-robotica-educativa|8415|2026-12-31|
+Yousef-Elemary/European-Soccer-Data-Analysis-Project|24100|2026-12-31|European Soccer Data Analysis: Explored 2008–2016 European soccer data using Python (Panda
+footballinsightspro-code/soccerstats-advanced-extractor|3|2026-12-31|Cloud-ready data acquisition workflow that transforms soccer match pages into structured, 
+tddknpbpgf-dot/ELITE-SOCCER-LIFE|0|2026-12-31|⚽ Elite Soccer Life (ELS) é um jogo de futebol 3D em mundo aberto onde você constrói sua p
+tddknpbpgf-dot/ELITE-SOCCER-LIFE---BETA|0|2026-12-30|⚽ Elite Soccer Life (ELS) é um jogo de futebol 3D em mundo aberto onde você constrói sua p
+tddknpbpgf-dot/elite-soccer-life-BETA|0|2026-12-30|⚽ Elite Soccer Life (ELS) é um jogo de futebol 3D em mundo aberto onde você constrói sua p
+Masterllgod/pes-2013-xbox360-android|353|2026-12-30|Pro Evolution Soccer 2013 no Android, nativo: programa do Xbox 360 convertido para ARM64 e
+ulim-dev/TarkamEvolutionSoccer.github.io|13123|2026-12-30|
+JuKimpfler/2vs2-soccer-docs-en|32844|2026-12-30|
+vitaliy-kuznetsov-80/soccer-extractor|1437|2026-12-30|
+Pac-Dessert1436/VBPGE-Easy-Soccer-Game|1661|2026-12-30|A simple 2D soccer game built with `vbPixelGameEngine`, where two players control soccer p
+easolomon10-ui/Eileen-Solomon-Soccer-CV|14908|2026-12-30|Eileen Solomon's Soccer CV
+gavinhughes11/Hughes-Soccer-Analytics-Engine|80540|2026-12-29|Soccer analytics app for MLS, NWSL and USL: shot maps, percentile pizzas, leaderboards and
+yuta89freak0630-collab/Soccer-experimet|5997|2026-12-29|
+Jiinwooo/Decomp-FTS15|675|2026-12-28|Reescrita de First Touch Soccer 15 para Android e iOS pela Uvria Development. Motor em C c
+ruthiqnng/ea-sports-fc-soccer-mobile-27|3|2026-12-28|EA SPORTS FC Soccer Mobile 27
+muideenn/soccer-edge|2677|2026-12-28|
+billreno/wintl-soccer-elo|12638|2026-12-28|
+johnspacemuller/soccer-emails|430|2026-12-28|Free daily soccer email digests — MLS & Premier League
+whysixmift/soccerbot-esp32-firmware|8|2026-12-28|
+Godoy94/angular-mls-scoreboard|317|2026-12-28|Painel da Major League Soccer (MLS) com dados da ESPN: jogos e placares, consulta por data
+Zubad2/Easy-Soccer-bot|332|2026-12-28|
+hugosoccer87-oss/elite-soccer-training|273074|2026-12-28|Elite Soccer Training website and booking platform
+rbsaless/retro-soccer-manager|30356|2026-12-28|Retro Soccer com Modo Dirigente: Estadual, Séries A/B/C/D, Copa do Brasil, Libertadores e 
+rbsaless/retro-soccer-v3|33981|2026-12-27|Retro Soccer V3 — ambiente estilo Futebol 96, estádio, torcida viva, som dinâmico e aprese
+letmebesai/soccer-data-engineering|44|2026-12-27|End-to-end data engineering project using MySQL, Python, SQL, and European soccer data.
+Lecorbio/paper-soccer-strategy-engine|45059|2026-12-27|C++20 paper soccer engine with complete-turn search, neural evaluation, standalone CodinGa
+## esoccer dataset
+Bettrails/esports-stats-2026|77|2026-10-13|Open esports statistics from Bettrails: League of Legends 2026 team standings and game pac
+## esportsbattle
+8nwz4fhjvz-collab/esoccer-analysetool|21889|2027-01-01|eSoccer-Analysetool: esportsbattle, Valkyrie Cup, Valhalla Cup (statische Seite, Daten all
+akaLoginf/efootball-board|783|2027-01-01|ESportsBattle eFootball picks feed: H2H + form probabilities, backtested, auto-published t
+RastaBoy/esportsbattle_aggregator|1039|2024-01-19|
+AAKonkin/ESportsBattleParser|16|2024-01-11|
+BrennenHammer/EsportsBattles|0|2023-12-04|
+## cyber football odds
+daolenakem5-debug/Cyber-ghost-api-|24|2026-10-12|☠️ CYBER 💀 GHOST 👻 PREDICTION - AI football predictions with 60%+ confidence. Markets: HTF
+## ehockey betting
+## efootball battle prediction
+## esoccer inplay
+## futebol virtual esoccer
+## киберфутбол
+## esoccer gt leagues
+## fifa 8 minutes play bet
