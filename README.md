@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 17:13 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 17:24 UTC.
 
 ## Balance
 
@@ -46,8 +46,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2027-01-01 | directo_lab | Sheffield Wednesday – Huddersfield Town | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Bristol City – West Ham United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Penybont – Cambrian & Clydach | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Neom SC – Al Ahli | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Wigan Athletic – Bradford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Neom SC – Al Ahli | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
+| 2027-01-01 | directo_lab | Wigan Athletic – Bradford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Newport County – Barnet | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Reading – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Leyton Orient – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
