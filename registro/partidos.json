@@ -5047,12 +5047,14 @@
 "fin":false,
 "hitos":[
 "h24",
-"h6"
+"h6",
+"h2"
 ],
 "control":false,
 "vientos":{
 "h24":null,
-"h6":null
+"h6":null,
+"h2":null
 }
 },
 "NCAAF:401874321":{
@@ -5134,5 +5136,33 @@
 "wind":6.7,
 "gust":10.1,
 "lluvia":0.0
+},
+"NCAAF:401874433":{
+"id":"NCAAF:401874433",
+"liga":"NCAAF",
+"ko":1798921800.0,
+"home":"LT",
+"away":"MEM",
+"hn":[
+"Louisiana Tech",
+"Louisiana Tech Bulldogs",
+"Louisiana Tech",
+"Bulldogs"
+],
+"an":[
+"Memphis",
+"Memphis Tigers",
+"Memphis",
+"Tigers"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Dallas",
+"estado":"TX",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
