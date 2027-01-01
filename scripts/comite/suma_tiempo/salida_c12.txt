@@ -1,0 +1,7 @@
+{'nfl': 5655, 'college-football': 17163, 'nba': 18310, 'ncaab': 67466, 'wnba': 2270, 'ncaaw': 12494, 'nba-pretemporada': 460, 'nba-summer-las-vegas': 414, 'wnba-pretemporada': 21}
+C1 fase 0 -1.8% z -0.33 n 302 x medio 1.86
+C1 fase 1 +12.6% z 2.51 n 307 x medio 3.46
+  error del hándicap dentro/fuera 14.6 12.6 | cuota media Más 1.0 1.866 | ciego n 758
+C2 fase 0 +1.1% z 0.21 n 247 x medio 0.32
+C2 fase 1 -17.5% z -1.35 n 48 x medio -3.24
+  error del hándicap dentro/fuera 15.5 15.5 | cuota media Más 0.99 1.901 | ciego n 63

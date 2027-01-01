@@ -1,0 +1,14 @@
+partidos 3846 {2024: 1489, 2025: 1400, 2026: 957} activas 420 n  420 ROI  +24.5% z  5.38 acierta 66.6% dias 134
+A1 2024 n  102 ROI  +26.5% z  3.06 acierta 67.6% dias 42
+A1 2025 n   78 ROI  +31.9% z  3.17 acierta 70.5% dias 41
+A1 2026 n 54 (cerrado)
+A2 2024 n   86 ROI  +21.8% z  2.18 acierta 65.1% dias 40
+A2 2025 n   66 ROI  +24.7% z  2.13 acierta 66.7% dias 37
+A2 2026 n 43 (cerrado)
+fuera de todo, Menos 2024-25 n 2364 ROI   -0.3% z -0.13 acierta 53.3% dias 195
+A3 activas por S:
+  S -9..-2.5 n   54 ROI  +45.4% z  5.01 acierta 77.8% dias 31
+  S -2.5..-2 n   64 ROI  +31.5% z  3.08 acierta 70.3% dias 40
+  S -2..-1.5 n  104 ROI  +20.5% z  1.97 acierta 64.4% dias 67
+  S -1.5..-1 n   93 ROI  +24.7% z  2.70 acierta 66.7% dias 65
+  S -1..9 n  105 ROI  +13.2% z  1.40 acierta 60.6% dias 67

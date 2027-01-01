@@ -1,0 +1,24 @@
+base n  234 ROI  +26.7% z  4.71 acierta 67.8% dias 110
+1 cuota real n  234 ROI  +26.3% z  4.63 acierta 67.8% dias 110 con cuota propia 234
+1b qu_ n  234 ROI  +26.3% z  4.63 acierta 67.8% dias 110
+2 una carrera peor n  234 ROI   +9.6% z  1.57 acierta 67.8% dias 110
+7 línea más baja entre casas n  234 ROI  +19.5% z  3.30 acierta 63.9% dias 110
+   recalculado frente al guardado: corr 1.0 n 3846
+3 giro 0 n  234 ROI  +26.7% z  4.71 acierta 67.8% dias 110 | sin activas ni verdaderas n 0
+3 giro 90 n  156 ROI  +18.7% z  2.70 acierta 63.5% dias 93 | sin activas ni verdaderas n  113 ROI  +15.8% z  1.95 acierta 61.9% dias 79
+3 giro -90 n  271 ROI  +12.5% z  2.05 acierta 60.2% dias 112 | sin activas ni verdaderas n  169 ROI   +2.4% z  0.30 acierta 54.8% dias 98
+3 giro 180 n  164 ROI   +5.5% z  0.80 acierta 56.4% dias 87 | sin activas ni verdaderas n  164 ROI   +5.5% z  0.80 acierta 56.4% dias 87
+3b orientaciones barajadas: media 13.3%, igualan 0.3%
+4 mismo día, otros campos n 1596 ROI   -5.4% z -1.96 acierta 50.5% dias 109
+5 días sin activas n   47 ROI  +19.4% z  1.50 acierta 63.8% dias 30 | con activas n  187 ROI  +28.5% z  4.52 acierta 68.8% dias 80
+6 sin 3 campos y 3 días n  201 ROI  +19.6% z  3.24 acierta 64.0% dias 104
+  corte -0.7 n  481 ROI  +18.3% z  4.52 acierta 63.4% dias 162
+  corte -0.8 n  382 ROI  +20.9% z  4.66 acierta 64.7% dias 146
+  corte -0.9 n  292 ROI  +23.0% z  4.40 acierta 65.9% dias 130
+  corte -1.1 n  174 ROI  +19.9% z  2.99 acierta 64.2% dias 94
+  corte -1.2 n  135 ROI  +19.9% z  2.63 acierta 64.2% dias 80
+  solo franja -1..-0.7 n  247 ROI  +10.3% z  1.81 acierta 59.1% dias 125
+  por mes {2: 'n   38 ROI  +32.9% z  2.76 acierta 71.1% dias 16', 3: 'n   56 ROI  +36.9% z  2.95 acierta 73.2% dias 27', 4: 'n   70 ROI  +38.9% z  4.22 acierta 74.3% dias 36', 5: 'n   67 ROI   +2.0% z  0.20 acierta 54.5% dias 28', 6: 'n 3'}
+  Brisa sin frío (frío>0) n 0 | frío sin viento (dv>0) n 0
+  +1 carrera 0.739 +2 0.778
+  días verdes 75 rojos 35
