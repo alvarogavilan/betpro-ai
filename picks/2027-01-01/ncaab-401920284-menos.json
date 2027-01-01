@@ -6,7 +6,7 @@
  "partido": "Canisius Golden Griffins @ Marist Red Foxes",
  "seleccion": "Menos de 137,5 puntos (árbitros)",
  "cuota": 1.57,
- "importe": 50,
+ "importe": 0,
  "estado": "pendiente",
  "mercado": 1.53,
  "resolver": {
@@ -18,5 +18,7 @@
   ]
  },
  "num": 5,
- "msg": 491
+ "msg": 491,
+ "papel": true,
+ "nota": "No estaba en Bet365 (avisado por el usuario): no se apostó; no cuenta en el balance"
 }
