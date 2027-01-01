@@ -19930,5 +19930,17 @@
   "lon": -79.5681,
   "fuente": "wikipedia:Lakeview, Mississauga",
   "cubierta": false
+ },
+ "H-E-B Center at Cedar Park|Cedar Park, TX|USA": {
+  "nombre": "H-E-B Center at Cedar Park",
+  "ciudad": "Cedar Park, TX",
+  "pais": "USA",
+  "capacidad": 6778,
+  "intentos": 1,
+  "v": 4,
+  "lat": 30.5414,
+  "lon": -97.8202,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
