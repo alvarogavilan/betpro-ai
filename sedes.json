@@ -19873,5 +19873,17 @@
   "lon": 5.3597,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Llanelian Road|World|": {
+  "nombre": "Llanelian Road",
+  "ciudad": "World",
+  "pais": null,
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.0442,
+  "lon": -2.9767,
+  "fuente": "wiki-equipo:Queensway Stadium",
+  "cubierta": false
  }
 }
