@@ -9,7 +9,7 @@
  "partido": "Hapoel Raanana – Hapoel Afula",
  "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 89)",
  "cuota": 1.26,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.israel-liga-leumit",
   "evento": "ls1799413",
@@ -17,5 +17,8 @@
   "minuto": 89,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "0-1",
+ "detalle": "1 goles (línea 1,5)",
+ "liquidado": "2027-01-01T17:57:28.174Z"
 }
