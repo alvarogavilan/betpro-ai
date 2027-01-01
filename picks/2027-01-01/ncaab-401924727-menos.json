@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401924727-menos",
+ "tipo": "ncaab",
+ "enviado": "2027-01-01T01:03:53.722Z",
+ "inicio": "2027-01-01T01:03:53.000Z",
+ "partido": "Cornell Big Red @ Gonzaga Bulldogs",
+ "seleccion": "Menos de 167,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.61,
+ "resolver": {
+  "evento": "401924727",
+  "linea": 167.5,
+  "otras": [
+   165.5,
+   163.5
+  ]
+ },
+ "num": 2,
+ "msg": 486
+}
