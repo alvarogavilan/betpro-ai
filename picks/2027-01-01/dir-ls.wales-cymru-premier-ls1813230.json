@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.wales-cymru-premier-ls1813230",
+ "tipo": "directo",
+ "enviado": "2027-01-01T14:54:56.175Z",
+ "inicio": "2027-01-01T14:54:56.175Z",
+ "partido": "Penybont – Cambrian & Clydach",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 1.99,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.wales-cymru-premier",
+  "evento": "ls1813230",
+  "dia": "2027-01-01",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Penybont FC vs Cambrian United F.C",
+  "cuota": 1.79,
+  "cuotaNeta": 1.77,
+  "importe": 6,
+  "cuotaMenos": 2.18,
+  "cuotaMenosNeta": 2.16
+ },
+ "papel": true
+}
