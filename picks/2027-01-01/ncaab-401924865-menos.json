@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401924865-menos",
+ "tipo": "ncaab",
+ "enviado": "2027-01-01T19:03:09.121Z",
+ "inicio": "2027-01-01T19:03:08.000Z",
+ "partido": "Saint Peter's Peacocks @ Quinnipiac Bobcats",
+ "seleccion": "Menos de 136,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.57,
+ "resolver": {
+  "evento": "401924865",
+  "linea": 136.5,
+  "otras": [
+   134.5,
+   132.5
+  ]
+ },
+ "num": 3,
+ "msg": 489
+}
