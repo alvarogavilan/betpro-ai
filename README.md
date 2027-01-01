@@ -1,26 +1,26 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 02:18 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 03:01 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 49 | 24 | 25 | 3800 € | −709,50 € | -18,7 % |
+| **Total** | 50 | 24 | 26 | 3850 € | −759,50 € | -19,7 % |
 | descanso | 3 | 2 | 1 | 150 € | −1,00 € | -0,7 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 19 | 11 | 8 | 950 € | −86,50 € | -9,1 % |
+| ncaab | 20 | 11 | 9 | 1000 € | −136,50 € | -13,7 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2027-01 | 1 | 1 | 0 | 50 € | +28,50 € | 57,0 % |
+| 2027-01 | 2 | 1 | 1 | 100 € | −21,50 € | -21,5 % |
 | 2026-12 | 48 | 23 | 25 | 3750 € | −738,00 € | -19,7 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2027-01-01 | ncaab | Cornell Big Red @ Gonzaga Bulldogs | Menos de 167,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2027-01-01 | ncaab | Cornell Big Red @ Gonzaga Bulldogs | Menos de 167,5 puntos (árbitros) | 1,57 | 50 € | ❌ 112-66 | −50,00 € |
 | 2027-01-01 | ncaab | UConn Huskies @ Butler Bulldogs | Menos de 149,5 puntos (árbitros) | 1,57 | 50 € | ✅ 60-72 | +28,50 € |
 | 2026-12-31 | descanso | Portland State Vikings @ Montana State Bobcats | Más de 156,5 puntos (descanso) | 1,49 | 50 € | ❌ 79-74 | −50,00 € |
 | 2026-12-31 | descanso | Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers | Más de 134,5 puntos (descanso) | 1,49 | 50 € | ✅ 68-86 | +24,50 € |
