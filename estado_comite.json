@@ -1,0 +1,119 @@
+{
+ "CONTROL más goles (partido)": {
+  "regla": "CONTROL más goles (partido)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 26018,
+  "roi": -6.4,
+  "z": -11.16,
+  "estado": "control"
+ },
+ "CONTROL menos goles (partido)": {
+  "regla": "CONTROL menos goles (partido)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 26018,
+  "roi": -11.9,
+  "z": -21.04,
+  "estado": "control"
+ },
+ "CONTROL más goles (1.ª parte)": {
+  "regla": "CONTROL más goles (1.ª parte)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 17267,
+  "roi": -6.9,
+  "z": -9.71,
+  "estado": "control"
+ },
+ "CONTROL menos goles (1.ª parte)": {
+  "regla": "CONTROL menos goles (1.ª parte)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 17267,
+  "roi": -11.2,
+  "z": -16.13,
+  "estado": "control"
+ },
+ "Cara a cara alto → más (media ≥ línea+1,5)": {
+  "regla": "Cara a cara alto → más (media ≥ línea+1,5)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 974,
+  "roi": 1.1,
+  "z": 0.42,
+  "estado": "vigilando"
+ },
+ "Cara a cara bajo → menos (media ≤ línea−1,5)": {
+  "regla": "Cara a cara bajo → menos (media ≤ línea−1,5)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 296,
+  "roi": -9.3,
+  "z": -1.87,
+  "estado": "vigilando"
+ },
+ "1.ª parte: cara a cara bajo → menos (media ≤ línea−1)": {
+  "regla": "1.ª parte: cara a cara bajo → menos (media ≤ línea−1)",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 437,
+  "roi": -10.3,
+  "z": -2.66,
+  "estado": "descartada"
+ },
+ "1.ª parte menos de 2,5 con los seis jugadores": {
+  "regla": "1.ª parte menos de 2,5 con los seis jugadores",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 545,
+  "roi": -7.9,
+  "z": -2.07,
+  "estado": "descartada"
+ },
+ "Inercia: último partido ≥ línea+3 → más": {
+  "regla": "Inercia: último partido ≥ línea+3 → más",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 2383,
+  "roi": -4.1,
+  "z": -2.21,
+  "estado": "descartada"
+ },
+ "Rebote: último partido ≤ línea−3 → más": {
+  "regla": "Rebote: último partido ≤ línea−3 → más",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 1580,
+  "roi": -6.3,
+  "z": -2.65,
+  "estado": "descartada"
+ },
+ "Inercia baja: último partido ≤ línea−3 → menos": {
+  "regla": "Inercia baja: último partido ≤ línea−3 → menos",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 1580,
+  "roi": -12.2,
+  "z": -5.44,
+  "estado": "descartada"
+ },
+ "Tendencia: media de los 3 últimos ≥ línea+1,5 → más": {
+  "regla": "Tendencia: media de los 3 últimos ≥ línea+1,5 → más",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 4181,
+  "roi": -5.7,
+  "z": -4.13,
+  "estado": "descartada"
+ },
+ "Tendencia: media de los 3 últimos ≤ línea−1,5 → menos": {
+  "regla": "Tendencia: media de los 3 últimos ≤ línea−1,5 → menos",
+  "tipo": "fija",
+  "desde": "08/12",
+  "n": 2829,
+  "roi": -13.3,
+  "z": -8.0,
+  "estado": "descartada"
+ }
+}
