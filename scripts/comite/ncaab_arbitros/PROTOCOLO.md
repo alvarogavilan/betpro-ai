@@ -22,3 +22,14 @@ Misma fórmula congelada. Se cruzan umbral (10 %, 5 %, 3 %, 2 %, 1 % de predicci
 - **Se elige con los partidos anteriores a dic-2018** (validación cruzada): la combinación con más acierto entre las que rinden ≥ +3 % a precio real. Los posteriores solo la confirman: tiene que rendir > 0 y acertar más que la actual (+4 y 10 %: 65 %).
 - También se mira el tope de apuestas al día (las 1, 2 o 3 de predicción más baja) y el porcentaje de días y meses verdes. El tope solo se pone si mejora los días verdes en las dos etapas.
 - **Corrección antes de decidir:** el tope «las N de predicción más baja del día» no se puede jugar (los tríos salen partido a partido). Se mide el tope real: las N PRIMERAS del día por hora de inicio que cumplen el umbral, día de España. Mismo criterio: mejora de días verdes en las dos etapas sin rendir menos que sin tope.
+
+## Tamaño del partido (1/01/2027, tras el aviso de Canisius–Marist, que no estaba en Bet365)
+Informativo: se miró para decidir si se quitaban los partidos pequeños. Equipos «grandes» = los de las 10 conferencias grandes (lista en `radar-betfair/src/donde.mjs`).
+
+| Equipos grandes | 2018-26 | desde 2021 |
+|---|---|---|
+| 0 | 927 apuestas, +7,6 %, z 2,47 | 723, +8,2 %, z 2,33 |
+| 1 | 1.457, +3,9 %, z 1,57 | 1.090, +2,4 %, z 0,85 |
+| 2 | 709, +10,1 %, z 2,85 | 453, +13,4 %, z 3,05 |
+
+**Decisión:** no se quita ninguno; el aviso dice si el partido puede faltar. **Regla en papel, congelada hoy:** importe alto (100 €) cuando juegan dos grandes. Se ha visto después de mirar, así que solo vale con avisos desde el 2/01/2027: pasa con 60 o más liquidados, ROI ≥ 5 % y z ≥ 1. Se mira el 29/03/2027.
