@@ -33,3 +33,9 @@ En el ciego de la 9 se da además sin V4 ni frío raro: si lo que añade no gana
 4. **¿Es otra cosa?** Regresión de carreras menos línea con presión, temperatura, viento en contra, velocidad, humedad raras, mes y hora: la presión conserva signo y z ≥ 1,65.
 5. Sin los 3 mejores campos y agrupando por día y zona (500 km): ROI > 0 y z ≥ 1,96.
 **Si falla 1, 2 o 3 no se propone para dinero: papel.** El corte no se cambia aunque 10 o 12 hPa hayan salido mejor.
+
+## Resultado del anexo (1/1/2027): pasa la letra, pero NO SE PROPONE PARA DINERO. Papel
+1. Sin V4 (con los 33 campos nuevos) ni frío raro, ciego +17,7 % (n 128, z 2,25). 2. Placebo de campo lejano: media +6,8 %, p99 +17,9 %, 0 de 500 igualan +20,7 %; con un campo a 300-800 km sale igual (+21,0 %): es el anticiclón, no el sitio. 3. Partidos sin cuota: −0,53 carreras (n 254, z −1,54): buen signo, no confirma; 2026 al revés (+1,0). El control con viento y frío en esos partidos NO se hizo. 4. Regresión: −0,067 carreras por hPa (z −4,2) con lo demás dentro; es unas 4 veces lo que da la física. 5. Sin 3 mejores campos +16,2 %; por día y zona z 3,31.
+**Fallo del diseño, hallado DESPUÉS de abrir (`independencia.py`, no estaba en el protocolo):** los campos reservados de 2024-25 no eran un ciego de verdad. 66 de sus 71 apuestas caen el mismo día que una del entreno: mismo anticiclón, mismos días buenos. Sin ellos quedan 2026 y 3 partidos: **+8,5 % (n 100, z 0,94)**, y lo que añade a lo activo **+0,6 % (n 80, z 0,06)**. 2026 solo, lo nuevo: +3,2 % (n 78), y media carrera peor −1,3 %.
+**Decisión: papel desde febrero de 2027, regla congelada** (presión GFS de la víspera ≥ +8 hPa sobre lo normal del campo → Menos a la apertura, sin lo que ya avisan V4 y frío raro). Examen con ≥ 80 apuestas nuevas.
+**Para otros estudios:** reservar campos no basta cuando la señal es un frente o un anticiclón; hay que reservar DÍAS.

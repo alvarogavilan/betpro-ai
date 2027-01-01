@@ -3,7 +3,7 @@ import sys,gzip,json,glob,collections,numpy as np,pandas as pd
 from examen import U,liq,st,tx
 M='/home/user/ag_datos/ola3_uni_mercados/'; X3=pd.read_pickle(sys.argv[2]).drop_duplicates('id').set_index('id'); dv=U.dv.where(U.dv.notna(),U.id.map(X3.dv)); v4=dv<=-10; fr=U.x<=-7.8; c=U.fase==3; r=U.dpr>=8; L=liq(U,'Menos'); f=lambda m:tx(st(L[m],U.dd)); nt=~(v4|fr)
 print('1. ciego sin V4 (101 campos) ni frío raro',f(c&r&nt),'| 2026',f(c&r&nt&(U.y==2026)),'| todo',f(r&nt),'| solapan',int((r&~nt).sum()),'de',int(r.sum()),'| con orientación conocida y sin V4',f(r&nt&dv.notna()),'| sin orientación',f(r&nt&dv.isna()))
-P=np.load(M+'part.npz'); N=np.load(M+'norm.npz'); la,lo=P['lat'],P['lon']; pi={(a,int(b)):i for i,(a,b) in enumerate(zip(P['r'],P['f']))}; nd=pd.to_datetime(N['r'],format='%Y%m%d')+pd.Timedelta(days=1); ny,nj,nh=nd.year.values,nd.dayofyear.values,N['f']-12
+P={k:v for k,v in np.load(M+'part.npz').items()}; N={k:v for k,v in np.load(M+'norm.npz').items()}; la,lo=P['lat'],P['lon']; pi={(a,int(b)):i for i,(a,b) in enumerate(zip(P['r'],P['f']))}; nd=pd.to_datetime(N['r'],format='%Y%m%d')+pd.Timedelta(days=1); ny,nj,nh=nd.year.values,nd.dayofyear.values,N['f']-12
 def campo(T):
     T=pd.Timestamp(T); run=(T-pd.Timedelta(hours=8)).normalize()-pd.Timedelta(hours=12); i=pi.get((run.strftime('%Y%m%d'),round((T.round('h')-run)/pd.Timedelta(hours=1))))
     if i is None or np.isnan(P['pr'][i]).all(): return None
