@@ -1,0 +1,16 @@
+total n  2400 ROI  +7.8% z +4.25 acierta 57.9
+1 cierre n  1579 ROI  +5.1% z +2.26 {2024: 'n   361 ROI  +0.7% z +0.14', 2025: 'n   695 ROI  +6.7% z +2.00', 2026: 'n   523 ROI  +6.2% z +1.60'}
+2 sin lo activo n  2185 ROI  +6.4% z +3.30 {2024: 'n   978 ROI  +7.8% z +2.67', 2025: 'n   781 ROI  +6.9% z +2.05', 2026: 'n   426 ROI  +2.4% z +0.58'} | lo activo n   215 ROI +22.4% z +3.31
+3 línea 0.5 peor n  2400 ROI  +2.1% z +1.17
+3 línea 1 peor n  2400 ROI  -4.6% z -2.57
+   línea +1, +2 acierta [np.float64(57.9), np.float64(63.9), np.float64(69.6)] | todas [np.float64(54.6), np.float64(61.3), np.float64(67.5)]
+4 {'ESPN BET': 'n  1203 ROI  +8.6% z +3.08', 'DraftKings': 'n   459 ROI  +4.0% z +1.04', 'BetfairSportsbook': 'n   345 ROI  +8.1% z +1.79', 'DraftKings (old)': 'n   188 ROI +19.3% z +3.84', 'Caesars Sportsbook (Colorado)': 'n   143 ROI  +2.5% z +0.28'}
+5 n  2208 ROI  +4.6% z +2.57
+6 2024 pendiente -0.332 z -4.01
+6 2025 pendiente -0.404 z -6.15
+6 2026 pendiente -0.396 z -4.74
+7 z: línea media del campo 0.22 (2.2) | línea fuera de lo normal del campo -0.54 (-11.2) | rareza temp 0.11 (5.3) | temp 0.01 (0.9)
+8 2023 línea final n   108 ROI  +8.8% z +1.00
+meses {2: 'n   329 ROI +14.6% z +2.46', 3: 'n   645 ROI  +2.7% z +0.78', 4: 'n   756 ROI  +8.0% z +2.82', 5: 'n   586 ROI  +8.0% z +2.23', 6: 'n    84 ROI +17.9% z +1.72'}
+apuestas por temporada {2024: 1070, 2025: 871, 2026: 459} sin lo activo {2024: 978, 2025: 781, 2026: 426}
+días verdes 138 rojos 98

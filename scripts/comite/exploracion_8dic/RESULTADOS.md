@@ -1489,3 +1489,10 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 ## Subida automática del importe y cuota alta con antelación (1/01/2027, noche)
 - **Subida automática** (`../calendario_2027/ascenso.py`, `radar-betfair/src/vigilante.mjs`): un método con dinero pasa de 50 a 100 € cuando lleva ≥ 40 apuestas reales con z ≥ 1 frente a 0 (y CLV no negativo si se mide). Simulado con la ventaja prudente y su duda: 194 → 251 €/mes; percentil 10 del año 429 → 512 €; 94 de 100 años en verde en los dos casos.
 - **Cuota alta con días de antelación y cerrar antes** (`../recorrido_cuota/`): partidos de Polymarket 245 variantes, 0 pasan; futuros de Polymarket 154 + 16 con orden puesta, 0 pasan; el NO, +0 a +1,7 %. Bet365 fútbol, cuota ≥ 15 y ≥ 3 % sobre la media del mercado, cerrando antes de empezar: +12,1 % (n 239, z 5,6; ciego +7,1 %), pero −0,9 % con la cuota un escalón peor: papel.
+
+## Línea alta en el béisbol universitario: muy prometedora, EN PAPEL hasta 2027 (1/01/2027) → `../suelo_cero/`, `../linea_rara/`
+- Suelo del cero (lo que paga en el fútbol americano universitario) en béisbol universitario y fútbol: 0 de 6.
+- De ahí sale que la línea alta universitaria se queda por encima de la realidad. Línea ≥ 13 → Menos: +8,9 / +8,5 %, a ciegas 2026 +4,0 % (n 459, z 1,04): no aprueba sola.
+- Línea + temperatura rara + viento raro en una sola cuenta, P ≤ −1 → Menos. Cada año calculado sin usar ese año: n 981, +22,7 %, z 7,72; sin lo que ya avisan los métodos activos n 648, +20,6 %; a la línea de cierre +20,1 %; media carrera peor +16,7 %. **No es un ciego limpio:** las piezas se eligieron viendo 2024-26. Único examen con partidos nuevos: 2023, n 40, +24,0 %, z 2,39, por debajo de las 60 exigidas. Queda en papel (BEISBOL_FORMULA) con examen escrito para 2027.
+- Lo mismo en baloncesto universitario (83.896 partidos): 0 de 12.
+- La subida automática a 100 € cuenta ya solo apuestas enviadas con dinero, no las de papel.

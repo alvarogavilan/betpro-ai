@@ -73,6 +73,8 @@ test('subir: 40 picks reales con z de 1 o más, y el importe pasa de 50 a 100 �
   assert.equal(saludEspecialistas(picks('ncaab', 29, 10, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 39 picks: aún no
   assert.equal(saludEspecialistas(picks('ncaab', 27, 17, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 44 picks sin ganar claro: no
   assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { clv_sm: -0.01 })).NCAAB_ARBITROS.decision, 'normal');   // pierde contra el cierre: no
+  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { papel: true, importe: 0 })).NCAAB_ARBITROS.decision, 'normal');   // en papel no cuenta para subir
+  assert.equal(saludEspecialistas([...picks('ncaab', 20, 10, 1.6), ...picks('ncaab', 20, 2, 1.6, { papel: true, importe: 0 })]).NCAAB_ARBITROS.decision, 'normal');
   const { confianza, stakeValor } = await import('../src/plan.mjs'), ant = [process.env.APUESTA_MIN, process.env.APUESTA_MAX]; process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
   try {
     fijarSalud({}); assert.equal(confianza('NCAAB_ARBITROS'), 'NORMAL'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 50);
