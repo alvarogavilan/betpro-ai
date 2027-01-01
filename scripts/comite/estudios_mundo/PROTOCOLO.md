@@ -25,3 +25,14 @@ Se leen 30-50 estudios (tabla en `ESTUDIOS.md`) y se prueban 7 causas físicas o
 **Fases.** A, G: ENTRENO oct-2020 a dic-2022 · ELEGIR 2023 a jun-2024 · CIEGO jul-2024 a dic-2026 (A4: 2023-24 / 2025 / 2026). B, C, E: ENTRENO jul-2005 a jun-2014 · ELEGIR jul-2014 a jun-2020 · CIEGO jul-2020 en adelante. F: ENTRENO 2012-jun 2018 · ELEGIR jul-2018 a jun-2022 · CIEGO después. D: pocos casos (norma de casos raros): se juzga toda la familia junta con z ≥ 2, partida en 2005-12 y 2013-25.
 **Placebos.** A: la contaminación del mismo sitio 7 días después y sitios barajados. B: día no habitual con local favorito. E: partidos 21-25 del árbitro. D: los 90 días anteriores y el año siguiente. F: sol alto (> 30°).
 **Descriptivo aparte (no decide):** goles reales menos previstos en cada señal, para ver si el efecto existe aunque no pague.
+
+## Resultado de A (31/12): 0 de 4 pasan al ciego
+Salida en `salida_a.txt`. El ciego no se abrió.
+
+## Añadido H (1/1/2027, escrito ANTES de mirarlo): las dos líneas de la casa se contradicen
+Viene del otro equipo (`estudios_eeuu`, E2, aprobada): I = (total − |hándicap|)/2 = puntos que las líneas dejan al débil; si es casi 0, el total está bajo → Más. Aquí, en otros deportes con línea real:
+- H1 fútbol femenino (ligas y copas con línea de ESPN): I ≤ 0,25 goles → Más. H2 copas y selecciones masculinas: igual. H3 ligas masculinas de `base.pkl`: igual. Fases 50/25/25 % por fecha.
+- H4 hockey: el hándicap es siempre 1,5, así que se usa el ganador: favorito a 1,40 o menos y total ≤ 5,5 → Más. NHL desde 2023 (antes el ganador no es fiable) y universitario masculino. Fases 50/25/25 %.
+- H5 AFL y NRL, hombres y mujeres (líneas de Betfair 2021-26): I en el 5 % más bajo de ENTRENO de cada liga → Más. Fases 2021-23 / 2024 / 2025-26.
+Rugby union y balonmano: no hay línea histórica gratis con total y hándicap a la vez (solo decenas de partidos de Smarkets de diciembre de 2026): sin datos.
+Mismo listón. Total del estudio: 19 + 5 = 24 reglas.
