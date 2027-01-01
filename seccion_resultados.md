@@ -1,4 +1,4 @@
-Actualizado automáticamente: 2026-12-31 (workflow laboratorio-futuro.yml; informe completo en la rama laboratorio-futuro-datos, informe.md).
+Actualizado automáticamente: 2027-01-01 (workflow laboratorio-futuro.yml; informe completo en la rama laboratorio-futuro-datos, informe.md).
 
 Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 431.
 
@@ -20,6 +20,6 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | CA-LLUVIA-PREVIA-SEGUNDO | 131 | -27.6 % | -2.1 | -8.9 % |
 | CA-LLUVIA-PENDIENTE-FAVORITO | 25 | -38.1 % | -1.8 | -18.9 % |
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 25 | -11.8 % | -0.3 | -17.9 % |
-| CA-CONTROL-SECO-FAVORITO (control) | 262 | -29.3 % | -4.1 | -15.9 % |
+| CA-CONTROL-SECO-FAVORITO (control) | 263 | -28.1 % | -3.9 | -15.8 % |
 | GA-LLUVIA-FAVORITO | 42 | -30.8 % | -2.1 | -4.7 % |
 | GA-CONTROL-SECO-FAVORITO (control) | 431 | -21.5 % | -4.9 | -5.7 % |
