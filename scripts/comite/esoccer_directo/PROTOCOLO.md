@@ -1,0 +1,13 @@
+# Fútbol esport (1/01/2027). Escrito antes de mirar ninguna ganancia
+**Datos.** `virtuales-registro`: partidos del 8/12 al 1/01 (esportsbattle, Valhalla, Valkyrie) con la primera foto de línea y cuota ANTES del saque, y resultado (partido y 1.ª parte). Resultados 2022-26 con descanso por jugador (repositorio público infestink/esoccer-btts). No hay cuota en directo en ninguna fuente gratuita.
+**Parte A, antes del partido (cuota real).** Mercados: Más/Menos del partido, de la 1.ª parte y por jugador. Señales calculadas solo con partidos ya acabados al hacer la foto. Rejilla de una y dos señales con cortes en cuantiles de ENTRENO.
+- ENTRENO 8-16/12, ELEGIR 17-23/12, CIEGO 24/12-1/01. El ciego se abre una vez.
+- Pasa a ciego: ENTRENO n ≥ 100 y ELEGIR n ≥ 60, los dos con ROI ≥ 3 % y z por día > 1,5; como mucho las 10 mejores por la z menor de las dos.
+- Aprueba: CIEGO n ≥ 60, ROI ≥ 5 %, z por día ≥ 2,5. Además se cuenta cuántas pasarían al azar barajando resultados dentro de cada día y línea.
+**Parte B, directo al descanso.** Sin cuota no se puede aprobar ninguna apuesta. Se mide si lo que pasa en la 2.ª parte se aparta de lo que diría un modelo de Poisson con la fuerza de los dos jugadores. Solo una desviación mayor que el margen (unos 8 puntos de cuota) merecería buscar cuotas en directo. ENTRENO 2022-24, ELEGIR 2025, CIEGO 2026.
+
+# Ampliación, escrita el 1/01/2027 antes de mirar ganancias: Parte C, más/menos goles EN DIRECTO con cuota real
+**Datos.** Repositorio público Kunsito-crypto/esoccer-data: historial de la línea asiática de goles minuto a minuto, mayo-junio de 2026, Battle de 8 minutos y de 12 minutos, con marcador al descanso y final. No trae el marcador en cada foto, solo la hora, la línea y las dos cuotas.
+**Señales** (solo con fotos anteriores o iguales): minuto, línea y cuota, línea de salida, cambio de la línea desde la foto anterior y desde la salida, minutos sin cambio hacia arriba, mercado que sube o baja de golpe, goles que faltan según la línea al descanso (línea − goles del descanso), goles del descanso frente a lo esperado, diferencia al descanso, formato, hora, media de goles por encima de la línea de los dos jugadores en partidos ya acabados.
+**Compra.** A la cuota de la foto que da la señal y, como comprobación obligatoria, a la foto siguiente (retraso). Una apuesta por partido y regla (la primera).
+**Fases por fecha:** primer 45 % de los partidos ENTRENO, siguiente 25 % ELEGIR, último 30 % CIEGO. Pasa a ciego: ROI ≥ 3 % y z por bloques de 6 h > 1,5 en las dos, n ≥ 100 y ≥ 60; máximo 10. Aprueba: CIEGO n ≥ 60, ROI ≥ 5 %, z ≥ 2,5 y la compra retrasada también positiva. Se compara con resultados barajados.

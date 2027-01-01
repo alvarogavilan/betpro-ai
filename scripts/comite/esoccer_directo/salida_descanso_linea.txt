@@ -1,0 +1,8 @@
+n 16093 2.ª parte real 3.148 esperada 3.12 correlación 1.ª con 2.ª 0.017 var/media 0.779
+1.ª parte -9..-2 n 421 -0.13 goles | n 476 -0.01 goles | n 563 +0.12 goles
+1.ª parte -2..-1 n 904 +0.06 goles | n 996 -0.04 goles | n 1082 -0.06 goles
+1.ª parte -1..+0 n 1219 +0.03 goles | n 1272 +0.02 goles | n 1549 +0.05 goles
+1.ª parte +0..+1 n 1083 +0.03 goles | n 1200 +0.00 goles | n 1444 +0.06 goles
+1.ª parte +1..+2 n 684 +0.01 goles | n 717 +0.12 goles | n 922 +0.03 goles
+1.ª parte +2..+3 n 324 +0.08 goles | n 293 +0.03 goles | n 425 +0.01 goles
+1.ª parte +3..+20 n 157 +0.12 goles | n 168 +0.21 goles | n 194 +0.14 goles

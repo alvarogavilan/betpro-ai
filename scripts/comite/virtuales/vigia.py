@@ -54,9 +54,10 @@ def main():
             if not ant or fecha <= ant['fecha']: continue
             # cuántos partidos nuevos: menor desplazamiento s con ant.f[s:] == f[:-s]
             s = next((s for s in range(1, len(f) + 1) if ant['f'][s:] == f[:len(f) - s] and ant['hz'][s:] == hz[:len(hz) - s]), 1)
+            if len(f) > len(ant['f']) and ant['f'] == f[:len(ant['f'])]: s = len(f) - len(ant['f'])   # serie corta que solo crece
             s = min(s, 3)
-            for j in range(s):
-                res.append(dict(k=k, src=src, fecha_ultimo=fecha, orden=s - 1 - j, ft=f[len(f) - 1 - j], ht=hz[len(hz) - 1 - j] if hz else None, visto=ahora))
+            for j in range(s):   # j = 0 es el último partido jugado
+                res.append(dict(k=k, src=src, fecha_ultimo=fecha, orden=j, ft=f[len(f) - 1 - j], ht=hz[len(hz) - 1 - j] if hz else None, visto=ahora, v=2))
     with open(FR, 'a') as o:
         for r in res: o.write(json.dumps(r) + '\n')
     json.dump(P, open(FP, 'w'))
