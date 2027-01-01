@@ -5164,5 +5164,61 @@
 "fin":false,
 "hitos":[],
 "control":false
+},
+"NFL:401873160":{
+"id":"NFL:401873160",
+"liga":"NFL",
+"ko":1798925400.0,
+"home":"JAX",
+"away":"WSH",
+"hn":[
+"Jacksonville",
+"Jacksonville Jaguars",
+"Jaguars",
+"Jaguars"
+],
+"an":[
+"Washington",
+"Washington Commanders",
+"Commanders",
+"Commanders"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Jacksonville",
+"estado":"FL",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
+},
+"NCAAF:401923399":{
+"id":"NCAAF:401923399",
+"liga":"NCAAF",
+"ko":1798925400.0,
+"home":"NDSU",
+"away":"OHIO",
+"hn":[
+"North Dakota State",
+"North Dakota State Bison",
+"N Dakota St",
+"Bison"
+],
+"an":[
+"Ohio",
+"Ohio Bobcats",
+"Ohio",
+"Bobcats"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Tucson",
+"estado":"AZ",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
