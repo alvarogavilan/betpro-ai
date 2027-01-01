@@ -37,6 +37,8 @@ export const SUBIR_N = 40;            // al menos 40 picks reales liquidados
 export const SUBIR_Z = 1;             // z frente a 0 de +1 o más
                                       // y, si hay CLV medido, que no sea negativo
 /** Multiplicador del importe según la decisión. */
+/** Importe fijo de 50 €: con unas 45 apuestas al año subiría por pura suerte una de cada ocho primaveras (auditoría del 1/01/2027). */
+export const SIN_SUBIR = new Set(['BEISBOL_PRIMAVERA']);
 export const FACTOR = { normal: 1, subir: 1, reducir: 0.5, pausar: 0 };
 
 /** Especialista de un pick: campo «especialista» si lo trae; si no, por el tipo de ficha del libro. */
@@ -83,7 +85,7 @@ export function saludEspecialistas(recs = [], cartera = CARTERA, esperado = ROI_
     const clv = cl.length ? cl.reduce((s, x) => s + x, 0) / cl.length : null;
     const rE = esperado[e] ?? 0;
     const z0 = zFrente(picks, 0), zE = zFrente(picks, rE);
-    const pm = pausaManual(e), d = pm ? { decision: 'pausar', motivo: pm } : decidir({ n, z0, zE, clv, nClv: cl.length, nD: conDinero.length, zD: zFrente(conDinero, 0) });
+    const pm = pausaManual(e), d = pm ? { decision: 'pausar', motivo: pm } : decidir({ n, z0, zE, clv, nClv: cl.length, nD: SIN_SUBIR.has(e) ? 0 : conDinero.length, zD: zFrente(conDinero, 0) });
     out[e] = { especialista: e, unidades: cartera[e] ?? null, n, beneficio: r2(u), roi: n ? r4(u / n) : null, clv: clv == null ? null : r4(clv), nClv: cl.length,
       roiEsperado: rE, z0: r2(z0), zE: r2(zE), ...d, factor: FACTOR[d.decision] };
   }

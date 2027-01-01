@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
 import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
-import { minBetfair } from './nfl-viento.mjs';
+import { dondeNcaab, enCasaNcaab } from './donde.mjs';
 import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
@@ -27,14 +27,15 @@ export function texto(a, importe, num = null) {
   return `🚨🏟️🚨 <b>APUESTA CON DINERO · LA PISTA</b> 🚨🏟️🚨\n━━━━━━━━━━━━━━━━\n🕐 <b>Antes del partido</b>\n📅 <b>${cuando(p.inicio)}</b> (hora España)\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n🏀 <b>${esc(nombre(p.visitante))} @ ${esc(nombre(p.local))}</b>\nBaloncesto universitario de EE. UU. (NCAAB) · ${esc(p.pista || 'pista neutral')}${p.ciudad ? `, ${esc(p.ciudad)}` : ''}\n\n` +
     `🎯 <b>MENOS de ${coma(m.linea)} puntos</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(EST)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
-    `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → Baloncesto → NCAAB → partido → Totales alternativos\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\nSi te dan una línea más alta con esa cuota, mejor. Más baja, no.\n\n` +
+    dondeNcaab(p, 'Baloncesto → NCAAB → partido → Totales alternativos', m.cuotaMin) +
+    `Si te dan una línea más alta con esa cuota, mejor. Más baja, no.\n\n` +
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>Menos de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n` +
     `👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n🏟️ Por qué: en esta pista se anota menos de lo que espera la casa, por el fondo tras los aros y la luz.`;
 }
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a;
   return { id: `ncaab-${p.id}-pista`, tipo: 'pista', enviado: ahora.toISOString(), inicio: new Date(p.inicio).toISOString(), partido: `${nombre(p.visitante)} @ ${nombre(p.local)}`,
-    seleccion: `Menos de ${coma(m.linea)} puntos (pista)`, cuota: m.cuotaMin, importe, estado: 'pendiente', resolver: { evento: String(p.id), linea: m.linea, otras: pel.slice(1).map((e) => e.linea) } };
+    seleccion: `Menos de ${coma(m.linea)} puntos (pista)`, cuota: m.cuotaMin, importe, estado: 'pendiente', casa: enCasaNcaab(p), resolver: { evento: String(p.id), linea: m.linea, otras: pel.slice(1).map((e) => e.linea) } };
 }
 export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = enPausa(EST) } = {}) {
   const f = path.join(dir, 'picks_pista.jsonl'); if (!fs.existsSync(f)) return 0;

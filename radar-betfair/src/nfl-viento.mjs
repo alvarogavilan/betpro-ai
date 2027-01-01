@@ -114,9 +114,9 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n` +
     `💨 Viento previsto en el saque: <b>${Math.round(p.viento)} mph</b> (estadio al aire libre)\n` +
     (p.vientoAntes ? `✔️ <b>Confirmado</b>: la previsión del día anterior ya daba ${Math.round(p.vientoAntes)} mph\n` : '') + '\n' +
-    `<b>DÓNDE APOSTAR</b> (la que pague más de las dos):\n` +
+    `<b>DÓNDE APOSTAR</b> (la que pague más de las dos)\n🟢 <b>LO NORMAL ES QUE ESTÉ</b> en las dos casas.\n` +
     `🟡 <b>Betfair Exchange</b> → Fútbol americano → partido → Total de puntos → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${minBetfair(m.cuotaMin)}</b> (ya cuenta su comisión del 5 %).\n` +
-    `🟢 <b>Bet365</b> → Fútbol americano → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'} → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${coma(m.cuotaMin, 2)}</b>.\n` +
+    `🏠 <b>Bet365</b> → Fútbol americano → partido → ${m.puntos ? 'Totales alternativos' : 'Total de puntos'} → <b>Menos de ${coma(p.total + m.puntos)}</b> a cuota ≥ <b>${coma(m.cuotaMin, 2)}</b>.\n` +
     lineaSmarkets(p.smarkets) + '\n' +
     (resto.length ? `<b>¿No llega al mínimo?</b> Prueba, en este orden:\n${resto.map((e, k) => `${k + 2}ª ${peldano(e)}`).join('\n')}\n` : '') +
     `👉 <b>Elige solo una, no las sumes.</b> Si ninguna llega a su mínimo, déjala pasar.\n\n` +
