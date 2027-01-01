@@ -1,0 +1,23 @@
+{
+ "id": "ncaab-401924031-descanso",
+ "tipo": "descanso",
+ "enviado": "2027-01-01T22:48:44.716Z",
+ "inicio": "2027-01-01T22:00:00.000Z",
+ "partido": "Charleston Southern Buccaneers @ Longwood Lancers",
+ "seleccion": "Más de 150,5 puntos (descanso)",
+ "cuota": 1.49,
+ "importe": 50,
+ "estado": "pendiente",
+ "casa": "duda",
+ "resolver": {
+  "evento": "401924031",
+  "linea": 150.5,
+  "lado": "OVER",
+  "otras": [
+   152.5,
+   154.5
+  ]
+ },
+ "num": 5,
+ "msg": 495
+}
