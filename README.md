@@ -20,7 +20,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 0 € | ⏳  |  |
+| 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 0 € | ✅ 82-54 | no suma (precio sin confirmar) |
 | 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
 | 2027-01-01 | ncaab | Saint Peter's Peacocks @ Quinnipiac Bobcats | Menos de 136,5 puntos (árbitros) | 1,57 | 50 € | ✅ 61-60 | +28,50 € |
 | 2027-01-01 | directo_lab | Colwyn Bay – Caernarfon | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
