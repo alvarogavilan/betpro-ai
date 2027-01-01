@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T04:48:25Z",
+ "t": "2027-01-01T05:13:18Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -102,8 +102,8 @@
    "ice_hockey_match": 26,
    "rugby_union_match": 1,
    "basketball_match": 47,
-   "horse_racing_race": 136,
-   "greyhound_racing_race": 86
+   "horse_racing_race": 141,
+   "greyhound_racing_race": 91
   },
   "2027-01-02": {
    "american_football_match": 5,
@@ -111,7 +111,7 @@
    "football_match": 114,
    "ice_hockey_match": 47,
    "rugby_union_match": 17,
-   "basketball_match": 37
+   "basketball_match": 39
   },
   "2027-01-03": {
    "american_football_match": 13,
@@ -136,7 +136,7 @@
   "2026-12-29": 398,
   "2026-12-30": 448,
   "2026-12-31": 383,
-  "2027-01-01": 234,
+  "2027-01-01": 242,
   "2027-01-02": 132,
   "2027-01-03": 43
  },
@@ -151,12 +151,12 @@
   "2026-12-29": 619,
   "2026-12-30": 710,
   "2026-12-31": 609,
-  "2027-01-01": 336,
+  "2027-01-01": 343,
   "2027-01-02": 210,
   "2027-01-03": 83,
   "2027-01-04": 1
  },
- "eventos_con_resultado": 5310,
+ "eventos_con_resultado": 5329,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -3453,19 +3453,46 @@
    "mercado": "ganador:no_favorito",
    "lado": "no_favorito",
    "senales": 3,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 0,
-    "clv": null,
-    "n_clv": 0
+    "n": 1,
+    "roi": -100.0,
+    "z": null,
+    "acierto": 0.0,
+    "ganancia_u": -1.0,
+    "clv": 2.34,
+    "n_clv": 1
    },
    "cierre": {
     "n": 0
    },
    "pasa": false,
-   "clv_apoya": false,
-   "ultimas": []
+   "clv_apoya": true,
+   "ultimas": [
+    {
+     "ev": "45473490",
+     "nombre": "Dino Prizmic vs Aleksandr Shevchenko",
+     "inicio": "2027-01-01T02:00:00Z",
+     "sel": "Aleksandr Shevchenko",
+     "mercado": "g2 None",
+     "cuota": 2.62,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 25.7,
+      "viento_mph": 15.9,
+      "racha_kmh": 61.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.5,
+      "humedad": 58,
+      "lluvia_previa_24h": 8.1,
+      "lluvia_previa_72h": 9.8,
+      "lluvia_pendiente_mm": 8.8
+     }
+    }
+   ]
   },
   {
    "id": "TE-CALOR-MAS-JUEGOS",
@@ -5630,8 +5657,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 197,
-   "pendientes": 22,
+   "senales": 198,
+   "pendientes": 23,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin liquidar": 1
@@ -5646,11 +5673,11 @@
     "n_clv": 128
    },
    "cierre": {
-    "n": 203,
-    "roi": 0.8,
-    "z": 0.08,
-    "acierto": 38.9,
-    "ganancia_u": 1.56
+    "n": 204,
+    "roi": 2.9,
+    "z": 0.29,
+    "acierto": 39.2,
+    "ganancia_u": 5.87
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5996,8 +6023,8 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 197,
-   "pendientes": 22,
+   "senales": 198,
+   "pendientes": 23,
    "sin_apuesta": {
     "sin mercado": 36,
     "sin precio": 1
@@ -6012,11 +6039,11 @@
     "n_clv": 128
    },
    "cierre": {
-    "n": 203,
-    "roi": -19.7,
-    "z": -1.58,
-    "acierto": 18.2,
-    "ganancia_u": -39.98
+    "n": 204,
+    "roi": -20.1,
+    "z": -1.61,
+    "acierto": 18.1,
+    "ganancia_u": -40.98
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7841,52 +7868,30 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 814,
-   "pendientes": 17,
+   "pendientes": 16,
    "sin_apuesta": {
     "sin mercado": 365,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 431,
-    "roi": -21.5,
-    "z": -4.92,
-    "acierto": 29.7,
-    "ganancia_u": -92.51,
+    "n": 432,
+    "roi": -21.6,
+    "z": -4.97,
+    "acierto": 29.6,
+    "ganancia_u": -93.51,
     "clv": -5.66,
-    "n_clv": 396
+    "n_clv": 397
    },
    "cierre": {
-    "n": 703,
-    "roi": -16.6,
-    "z": -4.08,
-    "acierto": 33.7,
-    "ganancia_u": -116.65
+    "n": 705,
+    "roi": -16.5,
+    "z": -4.05,
+    "acierto": 33.8,
+    "ganancia_u": -116.05
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45526407",
-     "nombre": "11:44",
-     "inicio": "2026-12-31T11:44:00Z",
-     "sel": "Night Night",
-     "mercado": "win None",
-     "cuota": 1.96,
-     "res": "g",
-     "g": 0.941,
-     "tiempo": {
-      "viento_kmh": 9.1,
-      "viento_mph": 5.7,
-      "racha_kmh": 25.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 11.9,
-      "humedad": 69,
-      "lluvia_previa_24h": 0.4,
-      "lluvia_previa_72h": 1.0,
-      "lluvia_pendiente_mm": 0.4
-     }
-    },
     {
      "ev": "45526434",
      "nombre": "11:55",
@@ -8192,6 +8197,28 @@
       "humedad": 65,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45527875",
+     "nombre": "02:11",
+     "inicio": "2027-01-01T02:11:00Z",
+     "sel": "Diogo Keeping",
+     "mercado": "win None",
+     "cuota": 1.91,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 13.5,
+      "viento_mph": 8.4,
+      "racha_kmh": 34.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 22.0,
+      "humedad": 39,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.1,
       "lluvia_pendiente_mm": 0.0
      }
     }

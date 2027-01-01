@@ -19846,7 +19846,7 @@
   "ciudad": "World",
   "pais": "IRL",
   "capacidad": 2822,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -19859,6 +19859,18 @@
   "v": 4,
   "lat": 37.3193,
   "lon": -121.8641,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Gimlehallen|Bergen|NOR": {
+  "nombre": "Gimlehallen",
+  "ciudad": "Bergen",
+  "pais": "NOR",
+  "capacidad": 1000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 60.3534,
+  "lon": 5.3597,
   "fuente": "smarkets",
   "cubierta": true
  }
