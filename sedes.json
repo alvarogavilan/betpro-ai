@@ -20351,5 +20351,17 @@
   "lon": -88.0622,
   "fuente": "smarkets+wikipedia",
   "cubierta": false
+ },
+ "Telekom Center Athens|Athens|GRC": {
+  "nombre": "Telekom Center Athens",
+  "ciudad": "Athens",
+  "pais": "GRC",
+  "capacidad": 18300,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.0379,
+  "lon": 23.7847,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
