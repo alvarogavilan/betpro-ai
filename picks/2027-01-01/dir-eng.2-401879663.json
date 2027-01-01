@@ -1,0 +1,26 @@
+{
+ "id": "dir-eng.2-401879663",
+ "tipo": "directo",
+ "enviado": "2027-01-01T17:55:56.289Z",
+ "inicio": "2027-01-01T17:55:56.289Z",
+ "partido": "Burnley – Sheffield United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 0-2, min 26)",
+ "cuota": 2.12,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401879663",
+  "dia": "2027-01-01",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Burnley vs Sheff Utd",
+  "cuota": 1.97,
+  "cuotaNeta": 1.95,
+  "importe": 137,
+  "cuotaMenos": 1.96,
+  "cuotaMenosNeta": 1.94
+ },
+ "papel": true
+}
