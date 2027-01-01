@@ -4,9 +4,10 @@ jl=lambda f:[json.loads(l) for l in open(D+f)]
 EV,RES=jl('eventos.jsonl'),jl('resultados.jsonl')
 # El grabador guardaba el orden al revés cuando entraban varios resultados a la vez (arreglado el 1/01/2027): se invierte aquí
 _g=collections.defaultdict(list)
-for r in RES: _g[(r['k'],r['fecha_ultimo'],r['visto'])].append(r)
+for r in RES:
+    if 'v' not in r: _g[(r['k'],r['fecha_ultimo'],r['visto'])].append(r)
 for v in _g.values():
-    if len(v)>1 and v[0]['visto']<1798830000:
+    if len(v)>1:
         for r in v: r['orden']=len(v)-1-r['orden']
 cl=lambda e:'|'.join([e['src']]+sorted([e['h'].lower(),e['a'].lower()]))
 pp=collections.defaultdict(list)

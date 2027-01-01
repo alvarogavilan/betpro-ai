@@ -11,6 +11,12 @@ D = sys.argv[1]
 ahora = time.time()
 jl = lambda f: [json.loads(l) for l in open(os.path.join(D, f))] if os.path.exists(os.path.join(D, f)) else []
 EV, RES = jl('eventos.jsonl'), jl('resultados.jsonl')
+# Hasta el 1/01/2027 el grabador guardaba el orden al revés cuando entraban varios resultados a la vez (filas sin «v»): se invierte aquí
+_g = defaultdict(list)
+for r in RES:
+    if 'v' not in r: _g[(r['k'], r['fecha_ultimo'], r['visto'])].append(r)
+for v in _g.values():
+    for r in v: r['orden'] = len(v) - 1 - r['orden']
 clave = lambda e: '|'.join([e['src']] + sorted([e['h'].lower(), e['a'].lower()]))
 
 # ---------------------------------------------------------------- unir resultados

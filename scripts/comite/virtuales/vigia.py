@@ -57,7 +57,7 @@ def main():
             if len(f) > len(ant['f']) and ant['f'] == f[:len(ant['f'])]: s = len(f) - len(ant['f'])   # serie corta que solo crece
             s = min(s, 3)
             for j in range(s):   # j = 0 es el último partido jugado
-                res.append(dict(k=k, src=src, fecha_ultimo=fecha, orden=j, ft=f[len(f) - 1 - j], ht=hz[len(hz) - 1 - j] if hz else None, visto=ahora))
+                res.append(dict(k=k, src=src, fecha_ultimo=fecha, orden=j, ft=f[len(f) - 1 - j], ht=hz[len(hz) - 1 - j] if hz else None, visto=ahora, v=2))
     with open(FR, 'a') as o:
         for r in res: o.write(json.dumps(r) + '\n')
     json.dump(P, open(FP, 'w'))
