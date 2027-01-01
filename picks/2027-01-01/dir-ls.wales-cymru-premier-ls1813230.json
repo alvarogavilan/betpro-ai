@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 1.99,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "ganada",
  "resolver": {
   "liga": "ls.wales-cymru-premier",
   "evento": "ls1813230",
@@ -22,5 +22,8 @@
   "cuotaMenos": 2.18,
   "cuotaMenosNeta": 2.16
  },
- "papel": true
+ "papel": true,
+ "marcador": "3-0 al descanso",
+ "detalle": "3 goles en la 1ª parte (min 13', 21', 25') · aviso en el min 25",
+ "liquidado": "2027-01-01T15:34:06.023Z"
 }
