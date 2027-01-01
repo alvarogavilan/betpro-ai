@@ -1,19 +1,19 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 21:06 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 21:17 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 51 | 25 | 26 | 3900 € | −731,00 € | -18,7 % |
+| **Total** | 52 | 25 | 27 | 3950 € | −781,00 € | -19,8 % |
 | descanso | 3 | 2 | 1 | 150 € | −1,00 € | -0,7 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
-| ncaab | 21 | 12 | 9 | 1050 € | −108,00 € | -10,3 % |
+| ncaab | 22 | 12 | 10 | 1100 € | −158,00 € | -14,4 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
-| 2027-01 | 3 | 2 | 1 | 150 € | +7,00 € | 4,7 % |
+| 2027-01 | 4 | 2 | 2 | 200 € | −43,00 € | -21,5 % |
 | 2026-12 | 48 | 23 | 25 | 3750 € | −738,00 € | -19,7 % |
 
 ## Picks
@@ -21,7 +21,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
 | 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 0 € | ✅ 82-54 | no suma (precio sin confirmar) |
-| 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ❌ 89-72 | −50,00 € |
 | 2027-01-01 | ncaab | Saint Peter's Peacocks @ Quinnipiac Bobcats | Menos de 136,5 puntos (árbitros) | 1,57 | 50 € | ✅ 61-60 | +28,50 € |
 | 2027-01-01 | directo_lab | Colwyn Bay – Caernarfon | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Al Nassr – Al Hilal | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ✅ 0-1 | 0,00 € |
