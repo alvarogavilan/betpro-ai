@@ -5260,5 +5260,33 @@
 "wind":13.3,
 "gust":28.9,
 "lluvia":0.0
+},
+"NCAAF:401874395":{
+"id":"NCAAF:401874395",
+"liga":"NCAAF",
+"ko":1798936200.0,
+"home":"LSU",
+"away":"ISU",
+"hn":[
+"LSU",
+"LSU Tigers",
+"LSU",
+"Tigers"
+],
+"an":[
+"Iowa State",
+"Iowa State Cyclones",
+"Iowa State",
+"Cyclones"
+],
+"indoor":false,
+"neutral":true,
+"ciudad":"Memphis",
+"estado":"TN",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":true
 }
 }
