@@ -57,11 +57,11 @@ export function zFrente(picks, r0) {
 }
 
 /** Decisión para un especialista a partir de sus números. */
-export function decidir({ n, z0, zE, clv, nClv }) {
+export function decidir({ n, z0, zE, clv, nClv, nD = 0, zD = 0 }) {   // nD, zD: solo apuestas enviadas con importe (sin papel)
   if (n >= PAUSAR_N && z0 < PAUSAR_Z) return { decision: 'pausar', motivo: `pierde de forma clara (z ${fmt(z0)} frente a 0 en ${n} picks)` };
   if (n >= REDUCIR_N && zE < REDUCIR_Z) return { decision: 'reducir', motivo: `rinde menos de lo esperado (z ${fmt(zE)} frente al estudio en ${n} picks)` };
   if (nClv >= REDUCIR_CLV_N && clv < REDUCIR_CLV) return { decision: 'reducir', motivo: `pierde contra el cierre (CLV ${pct(clv)} en ${nClv} picks)` };
-  if (n >= SUBIR_N && z0 >= SUBIR_Z && !(nClv > 0 && clv < 0)) return { decision: 'subir', motivo: `gana con apuestas reales (z ${fmt(z0)} en ${n} picks): confianza ALTA` };
+  if (nD >= SUBIR_N && zD >= SUBIR_Z && z0 >= SUBIR_Z && !(nClv > 0 && clv < 0)) return { decision: 'subir', motivo: `gana con apuestas reales (z ${fmt(zD)} en ${nD} picks): confianza ALTA` };
   return { decision: 'normal', motivo: '' };
 }
 
@@ -76,13 +76,14 @@ export function saludEspecialistas(recs = [], cartera = CARTERA, esperado = ROI_
   const out = {};
   for (const [e, rs] of Object.entries(por)) {
     const picks = rs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && +(r.cuotaTomada || r.cuota) > 1)
-      .map((r) => { const q = +(r.cuotaTomada || r.cuota); return { q, b: r.estado === 'ganada' ? q - 1 : -1 }; });
+      .map((r) => { const q = +(r.cuotaTomada || r.cuota); return { q, b: r.estado === 'ganada' ? q - 1 : -1, dinero: !r.papel && r.importe > 0 }; });
+    const conDinero = picks.filter((x) => x.dinero);
     const n = picks.length, u = picks.reduce((s, x) => s + x.b, 0);
     const cl = rs.map(clvDe).filter((x) => x != null);
     const clv = cl.length ? cl.reduce((s, x) => s + x, 0) / cl.length : null;
     const rE = esperado[e] ?? 0;
     const z0 = zFrente(picks, 0), zE = zFrente(picks, rE);
-    const pm = pausaManual(e), d = pm ? { decision: 'pausar', motivo: pm } : decidir({ n, z0, zE, clv, nClv: cl.length });
+    const pm = pausaManual(e), d = pm ? { decision: 'pausar', motivo: pm } : decidir({ n, z0, zE, clv, nClv: cl.length, nD: conDinero.length, zD: zFrente(conDinero, 0) });
     out[e] = { especialista: e, unidades: cartera[e] ?? null, n, beneficio: r2(u), roi: n ? r4(u / n) : null, clv: clv == null ? null : r4(clv), nClv: cl.length,
       roiEsperado: rE, z0: r2(z0), zE: r2(zE), ...d, factor: FACTOR[d.decision] };
   }
