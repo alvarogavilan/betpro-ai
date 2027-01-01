@@ -11,7 +11,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url, intentos = 4) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } });
+      const r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } });
       if (r.ok) return await r.json();
       if (r.status < 500 && r.status !== 429) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
     } catch (e) { if (e.status || i >= intentos - 1) throw e; }

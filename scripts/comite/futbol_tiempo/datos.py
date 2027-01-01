@@ -11,7 +11,7 @@ import pandas as pd, numpy as np
 
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 AQUI = os.path.dirname(os.path.abspath(__file__))
-UA = 'betpro-comite/1.0 (investigacion estadistica; github actions)'
+UA = 'research-client/1.0 (investigacion estadistica; github actions)'
 
 
 def get(u, binario=False, intentos=4, espera=3):

@@ -1,6 +1,6 @@
 """Nieve (mm), mínima y lluvia por pabellón y día, estaciones GHCN de la NOAA a ≤ 30 km. En GitHub Actions. Uso: nieve.py <sedes.json> <salida.csv.gz>"""
 import sys, json, gzip, csv, io, math, zipfile, re, unicodedata, collections, statistics, urllib.request
-S = json.load(open(sys.argv[1])); UA = {'User-Agent': 'betpro-biblioteca/1.0'}
+S = json.load(open(sys.argv[1])); UA = {'User-Agent': 'research-client/1.0'}
 op = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300)
 nz = lambda s: re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', (s or '').lower().replace('saint ', 'st ').replace('st. ', 'st ').replace('mt. ', 'mount ')).encode('ascii', 'ignore').decode())
 G = {}

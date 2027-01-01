@@ -3,7 +3,7 @@ Imprime códigos HTTP, campos, límites de limit/offset, filtros de tiempo, take
 Las carteras se imprimen anonimizadas (hash)."""
 import json, gzip, hashlib, re, time, urllib.request, urllib.error
 G = 'https://gamma-api.polymarket.com'; D = 'https://data-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 H = lambda a: 'w' + hashlib.sha256(('betpro|' + str(a).lower()).encode()).hexdigest()[:12]
 ADDR = re.compile(r'0x[0-9a-fA-F]{40}')
 def http(url, data=None, cab=None):

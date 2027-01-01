@@ -1,6 +1,6 @@
 """Utilidades HTTP comunes (aire libre). Solo APIs públicas sin clave; respeta 429 con espera (nunca se salta)."""
 import json, gzip, time, urllib.request, urllib.error, urllib.parse
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 
 
 def js(url, n=6, espera=2):

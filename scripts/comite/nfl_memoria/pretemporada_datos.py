@@ -5,7 +5,7 @@ def g(u):
     for i in range(5):
         with lk: t = max(time.time(), paso[0]); paso[0] = t + .1
         time.sleep(max(0, t - time.time()))
-        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-biblioteca/1.0'}), timeout=40).read())
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client/1.0'}), timeout=40).read())
         except Exception as e:
             if getattr(e, 'code', 0) in (400, 401, 403, 404, 429): return {}   # si el servidor dice que no, no se insiste
             time.sleep(3 * (i + 1))

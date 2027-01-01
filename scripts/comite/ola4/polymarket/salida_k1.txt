@@ -1,0 +1,64 @@
+NBA: unidos 1597
+tenis: unidos 16814
+diferencia Polymarket − centro de Kalshi a -360 min: n 24126, media -0.02 pts, media en valor absoluto 0.96, ≥3 pts en 2.4 %
+diferencia Polymarket − centro de Kalshi a -60 min: n 29270, media -0.01 pts, media en valor absoluto 0.99, ≥3 pts en 2.1 %
+partidos suspendidos (Polymarket paga 0,50) entre las señales de ≥ 4 puntos: 61 %
+
+### D2 · Polymarket contra Kalshi: reglas con algún caso 46 · con muestra 9 · pasan a CIEGO 0 (azar ≈ 0.2)
+   ROI medio de todas las reglas con muestra: ENTRENO -1.1 % · ELEGIR -10.0 %
+(en este bloque se enseña con muestra mínima 50/25; aprobar sigue exigiendo 100 en CIEGO)
+shape: (48, 8)
+┌───────┬──────────────────────┬──────┬──────┬──────┬─────┬───────────┬───────────┐
+│ dep   ┆ donde                ┆ cp   ┆ u    ┆ N    ┆ G   ┆ R         ┆ z         │
+│ ---   ┆ ---                  ┆ ---  ┆ ---  ┆ ---  ┆ --- ┆ ---       ┆ ---       │
+│ str   ┆ str                  ┆ i16  ┆ f64  ┆ u32  ┆ u32 ┆ f64       ┆ f64       │
+╞═══════╪══════════════════════╪══════╪══════╪══════╪═════╪═══════════╪═══════════╡
+│ TODOS ┆ compra en Kalshi     ┆ -360 ┆ 0.0  ┆ 846  ┆ 277 ┆ -0.086979 ┆ -2.068801 │
+│ TODOS ┆ compra en Kalshi     ┆ -360 ┆ 0.02 ┆ 83   ┆ 60  ┆ 0.022741  ┆ 0.156657  │
+│ TODOS ┆ compra en Kalshi     ┆ -360 ┆ 0.04 ┆ 33   ┆ 26  ┆ -0.147337 ┆ -1.046138 │
+│ TODOS ┆ compra en Kalshi     ┆ -360 ┆ 0.06 ┆ 16   ┆ 13  ┆ -0.36836  ┆ -2.330024 │
+│ TODOS ┆ compra en Kalshi     ┆ -60  ┆ 0.0  ┆ 1027 ┆ 281 ┆ 0.000894  ┆ 0.018524  │
+│ TODOS ┆ compra en Kalshi     ┆ -60  ┆ 0.02 ┆ 111  ┆ 79  ┆ -0.09196  ┆ -1.261677 │
+│ TODOS ┆ compra en Kalshi     ┆ -60  ┆ 0.04 ┆ 62   ┆ 53  ┆ -0.122877 ┆ -2.157616 │
+│ TODOS ┆ compra en Kalshi     ┆ -60  ┆ 0.06 ┆ 51   ┆ 45  ┆ -0.082904 ┆ -1.605234 │
+│ TODOS ┆ compra en Polymarket ┆ -360 ┆ 0.0  ┆ 471  ┆ 226 ┆ 0.064298  ┆ 0.994471  │
+│ TODOS ┆ compra en Polymarket ┆ -360 ┆ 0.02 ┆ 56   ┆ 46  ┆ 0.117773  ┆ 0.91731   │
+│ TODOS ┆ compra en Polymarket ┆ -360 ┆ 0.04 ┆ 24   ┆ 19  ┆ 0.290284  ┆ 1.413652  │
+│ TODOS ┆ compra en Polymarket ┆ -360 ┆ 0.06 ┆ 12   ┆ 11  ┆ 0.161388  ┆ 0.79006   │
+│ TODOS ┆ compra en Polymarket ┆ -60  ┆ 0.0  ┆ 662  ┆ 248 ┆ -0.067751 ┆ -1.297881 │
+│ TODOS ┆ compra en Polymarket ┆ -60  ┆ 0.02 ┆ 93   ┆ 75  ┆ -0.034626 ┆ -0.498958 │
+│ TODOS ┆ compra en Polymarket ┆ -60  ┆ 0.04 ┆ 54   ┆ 47  ┆ -0.043827 ┆ -0.820413 │
+│ TODOS ┆ compra en Polymarket ┆ -60  ┆ 0.06 ┆ 47   ┆ 41  ┆ -0.077511 ┆ -2.085432 │
+│ nba   ┆ compra en Kalshi     ┆ -360 ┆ 0.0  ┆ 43   ┆ 40  ┆ 0.083252  ┆ 0.314902  │
+│ nba   ┆ compra en Kalshi     ┆ -360 ┆ 0.02 ┆ 8    ┆ 8   ┆ 0.05081   ┆ 0.105967  │
+│ nba   ┆ compra en Kalshi     ┆ -360 ┆ 0.04 ┆ 5    ┆ 5   ┆ -0.078799 ┆ -0.202722 │
+│ nba   ┆ compra en Kalshi     ┆ -360 ┆ 0.06 ┆ 3    ┆ 3   ┆ -0.459576 ┆ 0.0       │
+│ nba   ┆ compra en Kalshi     ┆ -60  ┆ 0.0  ┆ 49   ┆ 43  ┆ 0.00269   ┆ 0.014922  │
+│ nba   ┆ compra en Kalshi     ┆ -60  ┆ 0.02 ┆ 7    ┆ 7   ┆ -0.272195 ┆ -0.759117 │
+│ nba   ┆ compra en Kalshi     ┆ -60  ┆ 0.04 ┆ 4    ┆ 4   ┆ -0.145065 ┆ 0.0       │
+│ nba   ┆ compra en Kalshi     ┆ -60  ┆ 0.06 ┆ 2    ┆ 2   ┆ 0.093498  ┆ 0.0       │
+│ nba   ┆ compra en Polymarket ┆ -360 ┆ 0.0  ┆ 55   ┆ 47  ┆ -0.037048 ┆ -0.163617 │
+│ nba   ┆ compra en Polymarket ┆ -360 ┆ 0.02 ┆ 8    ┆ 8   ┆ -0.141746 ┆ -0.424124 │
+│ nba   ┆ compra en Polymarket ┆ -360 ┆ 0.04 ┆ 6    ┆ 6   ┆ -0.077926 ┆ -0.185962 │
+│ nba   ┆ compra en Polymarket ┆ -360 ┆ 0.06 ┆ 3    ┆ 3   ┆ 0.167266  ┆ 0.0       │
+│ nba   ┆ compra en Polymarket ┆ -60  ┆ 0.0  ┆ 43   ┆ 39  ┆ -0.119946 ┆ -0.50555  │
+│ nba   ┆ compra en Polymarket ┆ -60  ┆ 0.02 ┆ 7    ┆ 7   ┆ -0.124105 ┆ -0.39431  │
+│ nba   ┆ compra en Polymarket ┆ -60  ┆ 0.04 ┆ 4    ┆ 4   ┆ -0.205147 ┆ 0.0       │
+│ nba   ┆ compra en Polymarket ┆ -60  ┆ 0.06 ┆ 2    ┆ 2   ┆ -0.094949 ┆ 0.0       │
+│ tenis ┆ compra en Kalshi     ┆ -360 ┆ 0.0  ┆ 803  ┆ 259 ┆ -0.096094 ┆ -2.2393   │
+│ tenis ┆ compra en Kalshi     ┆ -360 ┆ 0.02 ┆ 75   ┆ 56  ┆ 0.019746  ┆ 0.12955   │
+│ tenis ┆ compra en Kalshi     ┆ -360 ┆ 0.04 ┆ 28   ┆ 24  ┆ -0.159576 ┆ -1.034931 │
+│ tenis ┆ compra en Kalshi     ┆ -360 ┆ 0.06 ┆ 13   ┆ 12  ┆ -0.347311 ┆ -2.063466 │
+│ tenis ┆ compra en Kalshi     ┆ -60  ┆ 0.0  ┆ 978  ┆ 262 ┆ 0.000804  ┆ 0.016126  │
+│ tenis ┆ compra en Kalshi     ┆ -60  ┆ 0.02 ┆ 104  ┆ 72  ┆ -0.079829 ┆ -1.074363 │
+│ tenis ┆ compra en Kalshi     ┆ -60  ┆ 0.04 ┆ 58   ┆ 49  ┆ -0.121347 ┆ -2.341011 │
+│ tenis ┆ compra en Kalshi     ┆ -60  ┆ 0.06 ┆ 49   ┆ 43  ┆ -0.090104 ┆ -2.090807 │
+│ tenis ┆ compra en Polymarket ┆ -360 ┆ 0.0  ┆ 416  ┆ 198 ┆ 0.077697  ┆ 1.167931  │
+│ tenis ┆ compra en Polymarket ┆ -360 ┆ 0.02 ┆ 48   ┆ 39  ┆ 0.161026  ┆ 1.161062  │
+│ tenis ┆ compra en Polymarket ┆ -360 ┆ 0.04 ┆ 18   ┆ 14  ┆ 0.413021  ┆ 1.709382  │
+│ tenis ┆ compra en Polymarket ┆ -360 ┆ 0.06 ┆ 9    ┆ 9   ┆ 0.159428  ┆ 0.727272  │
+│ tenis ┆ compra en Polymarket ┆ -60  ┆ 0.0  ┆ 619  ┆ 229 ┆ -0.064125 ┆ -1.212911 │
+│ tenis ┆ compra en Polymarket ┆ -60  ┆ 0.02 ┆ 86   ┆ 68  ┆ -0.027343 ┆ -0.384543 │
+│ tenis ┆ compra en Polymarket ┆ -60  ┆ 0.04 ┆ 50   ┆ 43  ┆ -0.030922 ┆ -0.665199 │
+│ tenis ┆ compra en Polymarket ┆ -60  ┆ 0.06 ┆ 45   ┆ 39  ┆ -0.076736 ┆ -2.943567 │
+└───────┴──────────────────────┴──────┴──────┴──────┴─────┴───────────┴───────────┘

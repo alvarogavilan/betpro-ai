@@ -8,7 +8,7 @@ import sys, os, json, gzip, time, re, urllib.request, urllib.error, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 DIR = sys.argv[1]; T0 = time.time(); LIM = 60 * float(os.environ.get('MINUTOS', '200'))
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 K = 'https://api.elections.kalshi.com/trade-api/v2'; os.makedirs(DIR, exist_ok=True)
 RX = re.compile(r'nascar|formula ?(1|one)|\bf1\b|KXF1|motogp|indy ?car|supercross|motocross|grand prix|cycl|tour de france|giro|vuelta|\bski\b|skiing|biathlon|badminton|\bbwf\b|snooker|surf|chess', re.I)
 

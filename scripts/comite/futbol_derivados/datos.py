@@ -9,7 +9,7 @@ ET, DIR = sys.argv[1], sys.argv[2]
 def get(u, n=4):
     for i in range(n):
         try:
-            r = urllib.request.Request(u, headers={'User-Agent': 'betpro-biblioteca/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'})
+            r = urllib.request.Request(u, headers={'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'})
             with urllib.request.urlopen(r, timeout=40) as f:
                 b = f.read()
                 return json.loads(gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b)

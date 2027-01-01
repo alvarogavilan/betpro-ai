@@ -27,7 +27,7 @@ for (eq, s), rs in sorted(por.items()):
     u = f'https://historical-forecast-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={d0}&end_date={d1}&hourly={VAR}&wind_speed_unit=mph&timezone=UTC'
     d = None
     for i in range(4):
-        try: d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'betpro-comite'}), timeout=60)); break
+        try: d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'research-client'}), timeout=60)); break
         except Exception as e: err = e; time.sleep(5 * (i + 1))
     if not d: print(f'{eq} {s}: sin datos ({err})'); continue
     H = d['hourly']; ix = {t: i for i, t in enumerate(H['time'])}

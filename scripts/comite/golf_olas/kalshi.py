@@ -6,7 +6,7 @@ import os, json, gzip, time, urllib.request, urllib.error, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 K = 'https://api.elections.kalshi.com/trade-api/v2'
-CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json'}
 T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 SERIES = ('KXPGAR1LEAD KXPGAR1TOP5 KXPGAR1TOP10 KXPGAR1TOP20 KXPGAR2LEAD KXPGAR2TOP5 KXPGAR2TOP10 KXPGAMAKECUT '
           'KXPGATOP5 KXPGATOP10 KXPGATOP20 KXPGATOP40 KXPGATOUR KXGOLF KXGOLFTOURN KXPGAWIN KXPGAH2H KXGOLFH2H '

@@ -5,7 +5,7 @@ import json, gzip, re, time, urllib.request, urllib.parse, urllib.error
 from collections import Counter
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 P = 'https://gamma-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 
 
 def get(url, n=4):

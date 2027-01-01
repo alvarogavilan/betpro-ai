@@ -5,7 +5,7 @@ import os, json, gzip, time, urllib.request, urllib.error, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 G, DA = 'https://gamma-api.polymarket.com', 'https://data-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 T0 = float(os.environ.get("GOLF_T0") or time.time()); LIMITE = 320 * 60
 
 

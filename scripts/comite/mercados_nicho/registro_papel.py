@@ -16,7 +16,7 @@ from calendario_asia import EST, JST, kbo_partidos, npb_partidos
 
 MODO, OUT = sys.argv[1], sys.argv[2]
 REG = os.path.join(OUT, 'registro'); os.makedirs(REG, exist_ok=True)
-UA = {'User-Agent': 'Mozilla/5.0 (betpro-registro)'}
+UA = {'User-Agent': 'Mozilla/5.0 (research-client)'}
 VENTOSOS = {'npb_koshien', 'npb_jingu', 'kbo_sajik', 'npb_chiba'}
 
 

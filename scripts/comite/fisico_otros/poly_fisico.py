@@ -7,7 +7,7 @@ import sys, os, json, gzip, time, urllib.request, urllib.error, urllib.parse, co
 from datetime import datetime
 API, CLOB = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
 OUT = sys.argv[1]; T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '150'))
-CAB = {'User-Agent': 'betpro-comite/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 FUTBOL = ['mex', 'bra', 'arg', 'mls', 'bol1', 'ecu1', 'col1', 'per1', 'chi1', 'lib', 'sud', 'con', 'ven1', 'par1', 'uru1']
 TIPOS = {'moneyline', 'child_moneyline', 'draw', 'totals', 'spreads', ''}
 

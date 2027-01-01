@@ -38,7 +38,7 @@ export const ESTADIOS = {
 };
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
 const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
-async function json(fetchFn, u) { const r = await fetchFn(u, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); }
+async function json(fetchFn, u) { const r = await fetchFn(u, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); }
 /** Partidos de la NFL que empiezan en las próximas `horas`, en estadio al aire libre y con total publicado. */
 export function candidatos(evs, ahora = Date.now(), horas = REGLA.horas) {
   const out = [];
@@ -64,7 +64,7 @@ export const confirmado = (v, min = REGLA.vientoMin) => v?.d2 != null && v?.d1 !
  *  Devuelve [{linea, cuota, neta}] ordenado por línea; vacío si no hay partido u oferta. Nunca lanza. */
 export async function smarketsMenos(p, fetchFn = globalThis.fetch, ahora = Date.now()) {
   try {
-    const H = { headers: { 'user-agent': 'Mozilla/5.0 (betpro-avisos)', accept: 'application/json' }, signal: AbortSignal.timeout(15000) };
+    const H = { headers: { 'user-agent': 'Mozilla/5.0 (research-client)', accept: 'application/json' }, signal: AbortSignal.timeout(15000) };
     const g = async (u) => { const r = await fetchFn(SM + u, H); if (!r.ok) throw new Error(`Smarkets ${r.status}`); return r.json(); };
     const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z', t0 = Date.parse(p.inicio);
     const evs = (await g(`/events/?type=american_football_match&state=upcoming&start_datetime_min=${iso(t0 - 3 * 3600e3)}&start_datetime_max=${iso(t0 + 3 * 3600e3)}&limit=50`)).events || [];

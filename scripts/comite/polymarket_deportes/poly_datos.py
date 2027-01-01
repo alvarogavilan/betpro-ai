@@ -13,8 +13,8 @@ DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2024-01-0
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '270'))
 VOL_MIN = float(os.environ.get('VOL_MIN', '2000'))   # mercados sin dinero no tienen precio ejecutable
 # dic-2026: gamma responde 406 {"error":"gzip_required"} a /events y /events/keyset con limit>50 si no se pide gzip
-CABECERAS = [{'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'},
-             {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'},
+CABECERAS = [{'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'},
+             {'User-Agent': 'research-client/1.0', 'accept': 'application/json'},
              {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)', 'Accept-Encoding': 'gzip'}]
 CAB = CABECERAS[0]
 BASICOS = {'moneyline', 'child_moneyline', 'spreads', 'totals', 'both_teams_to_score', 'draw', 'first_half_moneyline', 'first_half_spreads', 'first_half_totals'}

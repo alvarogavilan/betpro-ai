@@ -19,7 +19,7 @@ NY, UTC = ZoneInfo('America/New_York'), timezone.utc
 AHORA = time.time()
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 PG, PC = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
-CAB = {'User-Agent': 'betpro-registro/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 VIENTO_MIN = 8
 HITOS = [('h24', 24 * 3600, 20 * 3600), ('h6', 6 * 3600, 4 * 3600), ('h2', 2.5 * 3600, 1.5 * 3600), ('m45', 60 * 60, 35 * 60),
          ('m15', 25 * 60, 4 * 60)]

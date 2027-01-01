@@ -15,7 +15,7 @@ import { API as POLY, SERIES, partido } from './esports.mjs';
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 async function json(fetchFn, url) {
-  const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } });
+  const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
   return r.json();
 }

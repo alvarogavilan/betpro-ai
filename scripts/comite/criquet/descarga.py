@@ -5,7 +5,7 @@
       mercados liquidados de las series de críquet y velas de 1 minuto (compra, venta, último) de −3 h a +11 h del inicio"""
 import sys, os, json, gzip, re, time, urllib.request, urllib.error, urllib.parse, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 T0 = time.time(); LIM = 60 * float(os.environ.get('MINUTOS', '200'))
 COD = {}
 

@@ -6,7 +6,7 @@ import { parecido } from './liquidador.mjs';
 
 export const SM = 'https://api.smarkets.com/v3';
 export const COMISION_SMARKETS = 0.02;
-const CAB = { 'user-agent': 'Mozilla/5.0 (betpro-avisos)', accept: 'application/json' };
+const CAB = { 'user-agent': 'Mozilla/5.0 (research-client)', accept: 'application/json' };
 async function j(fetchFn, u) { const r = await fetchFn(SM + u, { headers: CAB, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`Smarkets ${r.status}`); return r.json(); }
 /** Precio de Smarkets (centésimas de %) → cuota decimal. */
 export const cuotaDe = (precio) => Math.round(10000 / precio * 100) / 100;

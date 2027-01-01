@@ -200,7 +200,7 @@ export function eventoEspn(evs, local, visitante) {
 }
 async function jget(fetchFn, url) {
   for (let i = 0; i < 3; i++) {
-    try { const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-papel/1.0' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.json(); if (r.status < 500 && r.status !== 429) return null; }
+    try { const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.json(); if (r.status < 500 && r.status !== 429) return null; }
     catch {}
     await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
   }
@@ -282,7 +282,7 @@ export function lineaResumen(cands) {
 
 // ------------------------------------------------------------------ red
 async function descargarFixtures(fetchFn = globalThis.fetch, url = FIXTURES) {
-  const r = await fetchFn(url, { headers: { 'user-agent': 'betpro-papel/1.0' }, signal: AbortSignal.timeout(60000) });
+  const r = await fetchFn(url, { headers: { 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`${url.split('/').pop()}: HTTP ${r.status}`);
   const lm = r.headers?.get?.('last-modified');
   return { fixtures: parseCsv(await r.text()), modificado: lm ? new Date(lm).toISOString() : null };

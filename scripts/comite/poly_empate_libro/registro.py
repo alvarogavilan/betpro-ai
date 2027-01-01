@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 API = os.environ.get('POLY_API', 'https://gamma-api.polymarket.com')
 CLOB = os.environ.get('POLY_CLOB', 'https://clob.polymarket.com')
-CAB = {'User-Agent': 'betpro-registro/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 MINUTOS = [30, 45, 60, 75]          # minutos objetivo desde el inicio programado
 VENTANA = 10                        # una foto vale si está en [M, M+VENTANA) min
 REFRESCO = 25 * 60                  # catálogo

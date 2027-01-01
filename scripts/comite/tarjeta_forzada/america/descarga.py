@@ -11,7 +11,7 @@ def g(u):
         time.sleep(max(0,t-time.time()))
         if STOP.is_set(): return None
         try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'betpro-biblioteca/1.0','Accept-Encoding':'gzip'}),timeout=30); b=r.read(); return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'research-client/1.0','Accept-Encoding':'gzip'}),timeout=30); b=r.read(); return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
         except urllib.error.HTTPError as e:
             ERR[e.code]+=1
             if e.code in(403,429): STOP.set(); print('PARADA: ESPN responde',e.code,u,flush=True); return None

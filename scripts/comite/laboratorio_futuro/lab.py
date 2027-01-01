@@ -62,9 +62,9 @@ class Cliente:
                 self.http['red'] += 1
             time.sleep(2 * (i + 1))
         return None
-SMK = Cliente(1.0, 'Mozilla/5.0 (betpro-laboratorio)')
-GEN = Cliente(0.25, 'betpro-laboratorio/1.0 (investigacion; sin fines comerciales)')
-WIKI = Cliente(2.0, 'betpro-laboratorio/1.0 (investigacion de sedes deportivas)')
+SMK = Cliente(1.0, 'Mozilla/5.0 (research-client)')
+GEN = Cliente(0.25, 'research-client/1.0 (investigacion; sin fines comerciales)')
+WIKI = Cliente(2.0, 'research-client/1.0 (investigacion de sedes deportivas)')
 
 def trozos(a, k): return [a[i:i + k] for i in range(0, len(a), k)]
 

@@ -13,7 +13,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, url, intentos = 4) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } });
+      const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } });
       if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status}`);
       if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.final = true; throw e; }
       return await r.json();

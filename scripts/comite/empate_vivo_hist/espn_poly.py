@@ -23,7 +23,7 @@ lock = threading.Lock()
 def get(url, n=4):
     for i in range(n):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'research-client/1.0', 'accept': 'application/json'}), timeout=30) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code in (400, 404): return None

@@ -61,8 +61,8 @@ jobs:
             tenis_cuotas_github) clonar gmalbert/tennis-predictions; clonar pietroschiona/trading_alpha_tennis ;;
             tenis_mesa)         clonar gmalbert/table-tennis ;;
             cricket_personas)
-              curl -sfL -m 300 -A 'betpro-biblioteca' -o people.csv https://cricsheet.org/register/people.csv || echo "FALLO cricsheet people"
-              curl -sfL -m 300 -A 'betpro-biblioteca' -o names.csv https://cricsheet.org/register/names.csv || true ;;
+              curl -sfL -m 300 -A 'research-client' -o people.csv https://cricsheet.org/register/people.csv || echo "FALLO cricsheet people"
+              curl -sfL -m 300 -A 'research-client' -o names.csv https://cricsheet.org/register/names.csv || true ;;
           esac
           cd .. && du -sh d && du -sh d/* 2>/dev/null | sort -h | tail -20
       - name: Subir al almacén

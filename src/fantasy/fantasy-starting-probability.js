@@ -166,7 +166,7 @@ async function fetchTeamProbabilities(teamSlug, env = {}) {
       method: 'GET',
       headers: {
         accept: 'text/html',
-        'user-agent': 'BetProFantasy/1.0 (private read-only fantasy assistant)'
+        'user-agent': 'research-client/1.0 (private read-only fantasy assistant)'
       },
       cache: 'no-store',
       ...(signal ? { signal } : {})

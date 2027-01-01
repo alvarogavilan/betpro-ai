@@ -23,7 +23,7 @@ import viento as VI  # geocodificación con caché
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 K = 'https://api.elections.kalshi.com/trade-api/v2'
-CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 AHORA = time.time()
 PRUEBA = False   # 'prueba': también el torneo de la semana pasada (comprobar olas y previsión), sin guardar papel
 SERIES_R1 = {'KXPGAR1LEAD', 'KXPGAR1TOP5', 'KXPGAR1TOP10', 'KXPGAR1TOP20', 'KXDPWORLDTOURR1LEAD'}

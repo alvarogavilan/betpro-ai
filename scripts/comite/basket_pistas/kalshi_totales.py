@@ -1,7 +1,7 @@
 """Kalshi (API pública): totales de ligas de baloncesto; los 6 mercados con más volumen de cada partido y sus operaciones previas.
 Uso: kalshi_totales.py <salida.jsonl.gz> <serie> [<serie> …]"""
 import sys, json, gzip, time, urllib.request, urllib.parse, urllib.error, collections, calendar
-K = 'https://api.elections.kalshi.com/trade-api/v2'; H = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json'}; ul = [0.]; T0 = time.time()
+K = 'https://api.elections.kalshi.com/trade-api/v2'; H = {'User-Agent': 'research-client/1.0', 'accept': 'application/json'}; ul = [0.]; T0 = time.time()
 def get(p, q):
     for i in range(6):
         time.sleep(max(0, ul[0] + .13 - time.time())); ul[0] = time.time()

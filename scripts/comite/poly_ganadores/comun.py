@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 G = 'https://gamma-api.polymarket.com'
 D = 'https://data-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 _hc = {}
 
 
