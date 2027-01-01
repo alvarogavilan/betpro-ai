@@ -19942,5 +19942,50 @@
   "lon": -97.8202,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Galatasaray|TUR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.0654,
+  "lon": 28.999,
+  "fuente": "wiki-equipo:Ali Sami Yen Stadium",
+  "cubierta": false
+ },
+ "Estadio Municipal de Butarque|Spain|ESP": {
+  "nombre": "Estadio Municipal de Butarque",
+  "ciudad": "Spain",
+  "pais": "ESP",
+  "capacidad": 10954,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.3405,
+  "lon": -3.7604,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Estádio do Futebol Clube de Vizela|World|PRT": {
+  "nombre": "Estádio do Futebol Clube de Vizela",
+  "ciudad": "World",
+  "pais": "PRT",
+  "capacidad": 3500,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Oncenter War Memorial Arena|Syracuse, NY|USA": {
+  "nombre": "Oncenter War Memorial Arena",
+  "ciudad": "Syracuse, NY",
+  "pais": "USA",
+  "capacidad": 6159,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.0448,
+  "lon": -76.1482,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
