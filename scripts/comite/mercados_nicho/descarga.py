@@ -11,7 +11,7 @@ from datetime import date, timedelta, datetime, timezone
 PARTE, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 AQUI = os.path.dirname(os.path.abspath(__file__))
-UA = {'User-Agent': 'Mozilla/5.0 (betpro-investigacion)', 'Accept-Encoding': 'gzip'}
+UA = {'User-Agent': 'Mozilla/5.0 (research-client)', 'Accept-Encoding': 'gzip'}
 
 
 def get(url, data=None, cab=None, n=5, crudo=False, espera=0.0):

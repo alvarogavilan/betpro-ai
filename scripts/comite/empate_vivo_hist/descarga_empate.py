@@ -7,7 +7,7 @@ import sys, os, json, gzip, time, urllib.request, urllib.error, urllib.parse, co
 from datetime import datetime
 sys.path.insert(0, __file__.rsplit('/', 3)[0] + '/comite/polymarket_deportes')
 API, CLOB = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 OUT = sys.argv[1]
 DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2025-01-01') + 'T00:00:00+00:00').timestamp()
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '200'))

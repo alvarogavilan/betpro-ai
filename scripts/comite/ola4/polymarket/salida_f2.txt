@@ -1,0 +1,15 @@
+  todo                                                       ENT n2173 +8.2% z_ev3.4 z_sem2.0 | ELE n806 +11.3% z_ev3.3 z_sem3.0 | CIE n1007 +7.5% z_ev2.5 z_sem2.2
+  grupo excluyente CON ganador ya resuelto                   ENT n1311 +3.6% z_ev1.8 z_sem1.6 | ELE n459 +10.0% z_ev2.9 z_sem2.9 | CIE n488 +6.3% z_ev1.7 z_sem1.8
+  grupo excluyente SIN ganador (torneo sin acabar)           ENT n45 +23.2% z_ev3.3 z_sem4.3 | ELE n32 +32.7% z_ev3.5 z_sem3.6 | CIE n52 +39.3% z_ev3.4 z_sem2.5
+  pregunta suelta                                            ENT n161 +7.3% z_ev0.7 z_sem0.7 | ELE n45 -18.1% z_ev-1.4 z_sem-1.3 | CIE n20 -29.4% z_ev-1.7 z_sem-1.1
+  varias preguntas no excluyentes                            ENT n658 +16.8% z_ev2.6 z_sem1.4 | ELE n271 +15.6% z_ev1.9 z_sem1.7 | CIE n447 +6.7% z_ev1.3 z_sem1.2
+    con ganador, NO a < 0,50                                 ENT n96 +51.5% z_ev2.2 z_sem1.9 | ELE n46 +49.5% z_ev1.6 z_sem1.5 | CIE n46 +37.9% z_ev1.0 z_sem1.1
+    con ganador, NO a 0,50-0,80                              ENT n323 +4.3% z_ev1.2 z_sem1.2 | ELE n121 +14.9% z_ev2.6 z_sem2.2 | CIE n134 +10.1% z_ev2.0 z_sem1.8
+    con ganador, NO a > 0,80                                 ENT n892 -1.8% z_ev-1.9 z_sem-2.2 | ELE n292 +1.7% z_ev1.1 z_sem1.3 | CIE n308 -0.0% z_ev-0.0 z_sem-0.0
+
+Placebo: el mismo «NO» en los mismos torneos acabados cuando el futuro BAJA ≥40 % en ≤6 h
+  baja ×1,4, con ganador                                     ENT n1157 -4.7% z_ev-4.4 z_sem-3.2 | ELE n347 -2.1% z_ev-0.7 z_sem-1.0 | CIE n444 -1.2% z_ev-0.6 z_sem-0.5
+
+Regla limpia (torneo acabado, sube ≥40 %), por deporte y por tamaño del grupo, todas las fases juntas (descriptivo)
+[('futbol', 0, 721, 262, 0.04337556286096242, 1.602649934510235), ('esports', 0, 637, 183, 0.10599072275206657, 3.15659851501112), ('mlb', 0, 169, 54, 0.039894160434339174, 1.3259740037637604), ('nfl', 0, 162, 65, 0.08248501059449749, 1.1506804586341206), ('nba', 0, 144, 64, -0.014733158879809909, -0.284965031635539), ('otros', 0, 86, 30, -0.0746640216472537, -1.9625521557267496), ('tenis', 0, 70, 26, 0.05196952819824219, 0.8586272372221821), ('golf', 0, 58, 18, -0.06693874967509303, -1.0603297819506037), ('ncaaf', 0, 53, 26, 0.2137440915377635, 1.1551184504099996), ('f1', 0, 50, 18, -0.021767387390136717, -0.3555107556471684), ('nhl', 0, 43, 20, 0.029509949129681256, 0.21244257746358286)]
+ganancia total 123.7 u en 2258 apuestas; sin los 5 mejores torneos 76.4 u

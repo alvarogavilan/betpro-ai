@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 ETAPA, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time(); HTTP = Counter()
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 
 
 def log(*a): print(f'[{(time.time() - T0) / 60:6.1f} min]', *a, flush=True)

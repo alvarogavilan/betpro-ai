@@ -8,8 +8,8 @@ done
 curl -s -m 60 -o asb_page.html -w "aussportsbetting página afl %{http_code}\n" "https://www.aussportsbetting.com/data/historical-afl-results-and-odds-data/"
 grep -o 'historical_data/[a-zA-Z_-]*\.xlsx' asb_page.html | sort -u
 curl -s -m 60 -o fw.html -w "footywire %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2024"
-curl -s -m 60 -A 'betpro-research' -o sq.json -w "squiggle %{http_code}\n" "https://api.squiggle.com.au/?q=games;year=2024;round=5"; head -c 600 sq.json; echo
-curl -s -m 60 -A 'betpro-research' -o sqs.json -w "squiggle sources %{http_code}\n" "https://api.squiggle.com.au/?q=sources"; head -c 1500 sqs.json; echo
+curl -s -m 60 -A 'research-client' -o sq.json -w "squiggle %{http_code}\n" "https://api.squiggle.com.au/?q=games;year=2024;round=5"; head -c 600 sq.json; echo
+curl -s -m 60 -A 'research-client' -o sqs.json -w "squiggle sources %{http_code}\n" "https://api.squiggle.com.au/?q=sources"; head -c 1500 sqs.json; echo
 # ESPN core: odds de un partido AFL y NRL recientes
 for lg in "australian-football/leagues/afl" "rugby-league/leagues/3" "rugby/leagues/242041"; do
   curl -s -m 60 -o ev.json "https://sports.core.api.espn.com/v2/sports/$lg/events?dates=2025&limit=5"; echo "== $lg"; head -c 400 ev.json; echo

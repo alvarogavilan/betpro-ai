@@ -10,7 +10,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get('POLY_DATA', 'https://data-api.polymarket.com/v2')   # dic-2026: la v1 responde 410 «retired»
 API = 'https://gamma-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 OUT = sys.argv[1]
 DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) > 2 else '2024-01-01') + 'T00:00:00+00:00').timestamp()
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '300'))

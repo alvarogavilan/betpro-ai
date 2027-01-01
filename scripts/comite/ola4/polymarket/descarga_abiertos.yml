@@ -1,0 +1,19 @@
+# PROPUESTA sin lanzar: copiar a .github/workflows/ y el programa a scripts/comite/poly_abiertos/. Solo a mano; el modo «foto» necesitaría programarse cada hora.
+name: Polymarket abiertos y no deportivos
+on:
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'foto o catalogo', default: 'foto', type: choice, options: [foto, catalogo] }
+permissions: { contents: read }
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - env: { MODO: '${{ inputs.modo }}', PYTHONUNBUFFERED: '1' }
+        run: mkdir -p salida && python scripts/comite/poly_abiertos/descarga_abiertos.py "$MODO" "salida/${MODO}_$(date -u +%Y%m%d_%H%M).jsonl.gz" 100
+      - uses: actions/upload-artifact@v4
+        with: { name: 'poly-abiertos-${{ inputs.modo }}', path: salida/ }

@@ -6,7 +6,7 @@ def g(u):
         with lk: t=max(time.time(),paso[0]); paso[0]=t+.09
         time.sleep(max(0,t-time.time()))
         try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'betpro-biblioteca/1.0','Accept-Encoding':'gzip'}),timeout=30); b=r.read(); return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'research-client/1.0','Accept-Encoding':'gzip'}),timeout=30); b=r.read(); return json.loads(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b)
         except Exception as e:
             if getattr(e,'code',0) in (403,404): return {}
             time.sleep(2*(i+1))

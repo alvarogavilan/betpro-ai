@@ -13,7 +13,7 @@ def get(u, rps=8, n=5):
         with lk: t = max(time.time(), sig.get(h, 0)); sig[h] = t + 1 / rps
         time.sleep(max(0, t - time.time()))
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-biblioteca/1.0', 'Accept': 'application/json'}), timeout=90) as r: N[h] = N.get(h, 0) + 1; return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client/1.0', 'Accept': 'application/json'}), timeout=90) as r: N[h] = N.get(h, 0) + 1; return json.loads(r.read())
         except urllib.error.HTTPError as e:
             N[f'{h} {e.code}'] = N.get(f'{h} {e.code}', 0) + 1
             if e.code == 429: time.sleep(45 * (i + 1)); continue

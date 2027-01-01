@@ -78,7 +78,7 @@ const NORMALES = JSON.parse(fs.readFileSync(new URL('./beisbol-uni-normales.json
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/baseball', CORE = 'https://sports.core.api.espn.com/v2/sports/baseball/leagues';
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const js = async (f, u) => { const r = await f(u, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u.split('?')[0]}`); return r.json(); };
+const js = async (f, u) => { const r = await f(u, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u.split('?')[0]}`); return r.json(); };
 const ymd = (t) => new Date(t).toISOString().slice(0, 10);
 /** Componente del viento hacia fuera (mph): negativa = en contra del bateador. dir = de dónde sopla. */
 export const haciaFuera = (v, dir, grados) => v * Math.cos(((dir + 180 - grados) * Math.PI) / 180);

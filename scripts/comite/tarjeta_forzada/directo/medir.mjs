@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const [, , SAL, MIN, CADA = '5', LIGAS = ''] = process.argv, S = 'https://site.api.espn.com/apis/site/v2/sports/soccer', fin = Date.now() + MIN * 60e3, paso = CADA * 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), W = (o) => { fs.appendFileSync(SAL, JSON.stringify(o) + '\n'); }, C = { n: 0, ms: 0, max: 0 }; let malo = null;
 async function g(u) {
-  const t = Date.now(), r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(15000) }), j = await r.json().catch(() => ({})), ms = Date.now() - t;
+  const t = Date.now(), r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(15000) }), j = await r.json().catch(() => ({})), ms = Date.now() - t;
   C.n++; C.ms += ms; C.max = Math.max(C.max, ms); if (r.status === 429 || r.status === 403) malo = r.status; if (!r.ok) throw new Error(String(r.status)); return { j, t: Date.now() };
 }
 const vis = new Map(), act = new Map(); let lista = 0;

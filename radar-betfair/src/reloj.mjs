@@ -40,7 +40,7 @@ export function toca(T, runs, ahora) {
   return null;
 }
 export async function vuelta({ repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN, ahora = Date.now(), f = globalThis.fetch, ver = false, log = console.log } = {}) {
-  const H = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'betpro-reloj' }, base = `https://api.github.com/repos/${repo}/actions/workflows`; let n = 0;
+  const H = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'research-client' }, base = `https://api.github.com/repos/${repo}/actions/workflows`; let n = 0;
   for (const T of TAREAS) {
     try {
       const r = await f(`${base}/${T.w}.yml/runs?per_page=10`, { headers: H, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`${r.status} al mirar`);

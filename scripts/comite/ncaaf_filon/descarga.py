@@ -11,7 +11,7 @@ def get(u, n=4, seg=60):
     err = None
     for i in range(n):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-comite/1.0'}), timeout=seg) as r: return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client/1.0'}), timeout=seg) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code in (400, 404): return None
             if e.code in (403, 429): print('LÍMITE', e.code, u[:110], flush=True); sys.exit(3)   # no se insiste

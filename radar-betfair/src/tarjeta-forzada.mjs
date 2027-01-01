@@ -25,7 +25,7 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 async function js(f, url) {
   for (let i = 0; ; i++) {
     try {
-      const r = await f(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(20000) });
+      const r = await f(url, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(20000) });
       if (!r.ok) { const e = new Error(`ESPN ${r.status} ${url.split('/soccer/')[1]}`); e.estado = r.status; throw e; }
       return await r.json();
     } catch (e) { if (i >= 1 || [400, 403, 404, 429].includes(e.estado)) throw e; await dormir(1500); }

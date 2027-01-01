@@ -8,7 +8,7 @@ import sys, os, json, gzip, time, urllib.request, urllib.error, urllib.parse, co
 from datetime import datetime
 DATA = 'https://data-api.polymarket.com/v2'
 API = 'https://gamma-api.polymarket.com'
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 T0 = time.time(); LIMITE = T0 + 60 * float(os.environ.get('MINUTOS', '300'))
 arr = lambda x: x if isinstance(x, list) else (json.loads(x) if isinstance(x, str) and x.startswith('[') else [])
 

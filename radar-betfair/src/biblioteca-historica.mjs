@@ -24,7 +24,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, url) {
   for (let i = 0; ; i++) {
     let r;
-    try { r = await fetchFn(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); }
+    try { r = await fetchFn(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } }); }
     catch (e) { if (i >= 3) throw e; await espera(2000 * 2 ** i); continue; }
     if (r.ok) return r.json();
     if (r.status < 500 && r.status !== 429) throw new Error(`HTTP ${r.status}`);
@@ -63,7 +63,7 @@ async function main() {
   if (cmd === 'espn') { const r = await historialEspn(a[0], a[1] || '2015-01-01', a[2] || 'hist'); if (!r.total) process.exitCode = 1; return; }
   if (cmd === 'enlaces') {
     for (const u of a) {
-      try { const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (betpro-biblioteca)' } });
+      try { const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (research-client)' } });
         if (!r.ok) { console.error(`${u}: HTTP ${r.status}`); continue; }
         for (const x of enlacesDatos(await r.text(), u)) console.log(x);
       } catch (e) { console.error(`${u}: ${e.message}`); }

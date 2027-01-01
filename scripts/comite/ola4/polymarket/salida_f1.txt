@@ -1,0 +1,64 @@
+futuros con operaciones desde oct-2025: 39209 mercados · 2693 eventos · horas 1356059
+
+### D4 · futuro que salta en ≤ 6 h: reglas con algún caso 285 · con muestra 77 · pasan a CIEGO 6 (azar ≈ 1.9)
+   ROI medio de todas las reglas con muestra: ENTRENO -12.8 % · ELEGIR -5.7 %
+   listón z en CIEGO 2.39 · aprueban 1
+    TODOS | sube ×1.4 | compra No | final | ENT 2173 +8.2% z3.4 | ELE 806 +11.3% z3.3 | CIEGO 1007 +7.5% z2.5 APRUEBA
+    esports | sube ×1.4 | compra No | final | ENT 348 +8.4% z1.4 | ELE 310 +13.6% z2.9 | CIEGO 304 +14.2% z2.3 
+    TODOS | sube ×1.2 | compra No | final | ENT 2391 +6.5% z2.7 | ELE 878 +9.3% z2.8 | CIEGO 1072 +6.4% z2.1 
+    esports | sube ×1.2 | compra No | final | ENT 368 +7.0% z1.3 | ELE 334 +11.2% z2.3 | CIEGO 329 +10.3% z1.9 
+    futbol | sube ×1.4 | compra No | final | ENT 927 +15.1% z3.4 | ELE 197 +7.9% z1.1 | CIEGO 299 +8.7% z1.4 
+    TODOS | sube ×1.1 | compra No | final | ENT 2511 +4.4% z1.7 | ELE 909 +7.7% z2.4 | CIEGO 1113 +2.4% z0.9 
+   de las que pasan, CIEGO positivo 6 de 6; ROI CIEGO ponderado +6.6 %
+shape: (24, 12)
+┌───────┬───────────┬───────────┬────────┬──────┬─────┬───────────┬────────────┬─────┬─────┬───────────┬───────────┐
+│ dep   ┆ regla     ┆ lado      ┆ salida ┆ N    ┆ G   ┆ R         ┆ z          ┆ N_L ┆ G_L ┆ R_L       ┆ z_L       │
+│ ---   ┆ ---       ┆ ---       ┆ ---    ┆ ---  ┆ --- ┆ ---       ┆ ---        ┆ --- ┆ --- ┆ ---       ┆ ---       │
+│ str   ┆ str       ┆ str       ┆ str    ┆ u32  ┆ u32 ┆ f64       ┆ f64        ┆ u32 ┆ u32 ┆ f64       ┆ f64       │
+╞═══════╪═══════════╪═══════════╪════════╪══════╪═════╪═══════════╪════════════╪═════╪═════╪═══════════╪═══════════╡
+│ TODOS ┆ baja ×1.1 ┆ compra No ┆ a 24 h ┆ 1468 ┆ 594 ┆ -0.092208 ┆ -6.104339  ┆ 388 ┆ 196 ┆ -0.09137  ┆ -5.112763 │
+│ TODOS ┆ baja ×1.1 ┆ compra No ┆ final  ┆ 2361 ┆ 791 ┆ 0.000159  ┆ 0.007734   ┆ 785 ┆ 286 ┆ 0.021227  ┆ 0.878329  │
+│ TODOS ┆ baja ×1.1 ┆ compra Sí ┆ a 24 h ┆ 1615 ┆ 630 ┆ -0.229686 ┆ -11.40286  ┆ 420 ┆ 200 ┆ -0.149612 ┆ -4.140698 │
+│ TODOS ┆ baja ×1.1 ┆ compra Sí ┆ final  ┆ 2281 ┆ 797 ┆ -0.174218 ┆ -5.094561  ┆ 673 ┆ 281 ┆ -0.080078 ┆ -1.218009 │
+│ TODOS ┆ baja ×1.2 ┆ compra No ┆ a 24 h ┆ 1383 ┆ 569 ┆ -0.096412 ┆ -6.208413  ┆ 355 ┆ 184 ┆ -0.090278 ┆ -4.703499 │
+│ TODOS ┆ baja ×1.2 ┆ compra No ┆ final  ┆ 2221 ┆ 761 ┆ -0.017426 ┆ -1.009101  ┆ 716 ┆ 280 ┆ 0.020175  ┆ 0.765433  │
+│ TODOS ┆ baja ×1.2 ┆ compra Sí ┆ a 24 h ┆ 1543 ┆ 605 ┆ -0.23182  ┆ -11.995807 ┆ 399 ┆ 195 ┆ -0.133351 ┆ -3.194462 │
+│ TODOS ┆ baja ×1.2 ┆ compra Sí ┆ final  ┆ 2182 ┆ 768 ┆ -0.168732 ┆ -4.881406  ┆ 622 ┆ 266 ┆ -0.103871 ┆ -1.457722 │
+│ TODOS ┆ baja ×1.4 ┆ compra No ┆ a 24 h ┆ 1241 ┆ 524 ┆ -0.095865 ┆ -6.623786  ┆ 317 ┆ 164 ┆ -0.064804 ┆ -3.484094 │
+│ TODOS ┆ baja ×1.4 ┆ compra No ┆ final  ┆ 1987 ┆ 714 ┆ -0.021179 ┆ -1.269209  ┆ 619 ┆ 248 ┆ 0.054783  ┆ 1.906684  │
+│ TODOS ┆ baja ×1.4 ┆ compra Sí ┆ a 24 h ┆ 1398 ┆ 566 ┆ -0.214557 ┆ -9.528693  ┆ 368 ┆ 185 ┆ -0.136408 ┆ -3.140244 │
+│ TODOS ┆ baja ×1.4 ┆ compra Sí ┆ final  ┆ 1985 ┆ 732 ┆ -0.175732 ┆ -4.54832   ┆ 566 ┆ 253 ┆ -0.124006 ┆ -1.683241 │
+│ TODOS ┆ sube ×1.1 ┆ compra No ┆ a 24 h ┆ 1510 ┆ 620 ┆ -0.068108 ┆ -4.183416  ┆ 413 ┆ 210 ┆ -0.108132 ┆ -4.168343 │
+│ TODOS ┆ sube ×1.1 ┆ compra No ┆ final  ┆ 2511 ┆ 832 ┆ 0.044455  ┆ 1.740459   ┆ 909 ┆ 322 ┆ 0.076982  ┆ 2.383199  │
+│ TODOS ┆ sube ×1.1 ┆ compra Sí ┆ a 24 h ┆ 1698 ┆ 646 ┆ -0.282217 ┆ -14.672842 ┆ 429 ┆ 200 ┆ -0.143481 ┆ -3.197294 │
+│ TODOS ┆ sube ×1.1 ┆ compra Sí ┆ final  ┆ 2442 ┆ 823 ┆ -0.253852 ┆ -8.309296  ┆ 752 ┆ 301 ┆ -0.127806 ┆ -2.446904 │
+│ TODOS ┆ sube ×1.2 ┆ compra No ┆ a 24 h ┆ 1442 ┆ 593 ┆ -0.064843 ┆ -4.122915  ┆ 387 ┆ 198 ┆ -0.108173 ┆ -4.131425 │
+│ TODOS ┆ sube ×1.2 ┆ compra No ┆ final  ┆ 2391 ┆ 808 ┆ 0.065296  ┆ 2.696915   ┆ 878 ┆ 311 ┆ 0.093199  ┆ 2.763261  │
+│ TODOS ┆ sube ×1.2 ┆ compra Sí ┆ a 24 h ┆ 1639 ┆ 626 ┆ -0.292222 ┆ -14.64123  ┆ 420 ┆ 195 ┆ -0.162708 ┆ -3.643371 │
+│ TODOS ┆ sube ×1.2 ┆ compra Sí ┆ final  ┆ 2352 ┆ 807 ┆ -0.276353 ┆ -9.019698  ┆ 732 ┆ 294 ┆ -0.182529 ┆ -3.502626 │
+│ TODOS ┆ sube ×1.4 ┆ compra No ┆ a 24 h ┆ 1298 ┆ 558 ┆ -0.043235 ┆ -2.654727  ┆ 343 ┆ 184 ┆ -0.111521 ┆ -4.123294 │
+│ TODOS ┆ sube ×1.4 ┆ compra No ┆ final  ┆ 2173 ┆ 772 ┆ 0.082176  ┆ 3.351159   ┆ 806 ┆ 295 ┆ 0.113258  ┆ 3.289739  │
+│ TODOS ┆ sube ×1.4 ┆ compra Sí ┆ a 24 h ┆ 1480 ┆ 585 ┆ -0.300054 ┆ -14.400347 ┆ 370 ┆ 186 ┆ -0.151591 ┆ -2.987996 │
+│ TODOS ┆ sube ×1.4 ┆ compra Sí ┆ final  ┆ 2142 ┆ 762 ┆ -0.289212 ┆ -8.921701  ┆ 654 ┆ 280 ┆ -0.1797   ┆ -3.097298 │
+└───────┴───────────┴───────────┴────────┴──────┴─────┴───────────┴────────────┴─────┴─────┴───────────┴───────────┘
+
+D3 · comprar a TODOS los candidatos el mismo día (todos con compra real ese día): 1045 días-evento, 168 eventos; suma media con costes 1.212; cuestan < 1: 46 en 25 eventos
+shape: (12, 7)
+┌────────┬───────┬─────┬─────┬──────────┬─────┬─────────────────────────────────┐
+│ ev     ┆ d     ┆ k   ┆ n   ┆ s        ┆ g   ┆ t                               │
+│ ---    ┆ ---   ┆ --- ┆ --- ┆ ---      ┆ --- ┆ ---                             │
+│ i32    ┆ i64   ┆ u32 ┆ u32 ┆ f32      ┆ f32 ┆ str                             │
+╞════════╪═══════╪═════╪═════╪══════════╪═════╪═════════════════════════════════╡
+│ 904768 ┆ 20752 ┆ 3   ┆ 3   ┆ 0.139787 ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 904768 ┆ 20755 ┆ 3   ┆ 3   ┆ 0.323388 ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 904768 ┆ 20733 ┆ 3   ┆ 3   ┆ 0.453407 ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 904768 ┆ 20726 ┆ 3   ┆ 3   ┆ 0.526806 ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 904768 ┆ 20736 ┆ 3   ┆ 3   ┆ 0.537147 ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 904768 ┆ 20777 ┆ 3   ┆ 3   ┆ 0.55396  ┆ 1.0 ┆ UFC: Who will Gregory Rodrigue… │
+│ 563694 ┆ 20628 ┆ 3   ┆ 3   ┆ 0.537777 ┆ 1.0 ┆ World Cup: Worst-Placed Non-Ho… │
+│ 199626 ┆ 20498 ┆ 4   ┆ 4   ┆ 0.12683  ┆ 1.0 ┆ 2026 NBA Rising Stars: Champio… │
+│ 203548 ┆ 20499 ┆ 4   ┆ 4   ┆ 0.363845 ┆ 1.0 ┆ 2026 NBA All-Star: Dunk Contes… │
+│ 994214 ┆ 20723 ┆ 4   ┆ 4   ┆ 0.294887 ┆ 1.0 ┆ UEFA Nations League 2026-27: G… │
+│ 199576 ┆ 20500 ┆ 3   ┆ 3   ┆ 0.454195 ┆ 1.0 ┆ 2026 NBA All-Star: Winner       │
+│ 556270 ┆ 20653 ┆ 20  ┆ 20  ┆ 0.248967 ┆ 1.0 ┆ World Cup: Golden Ball Winner   │
+└────────┴───────┴─────┴─────┴──────────┴─────┴─────────────────────────────────┘

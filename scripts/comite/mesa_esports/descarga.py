@@ -12,7 +12,7 @@ Uso: python3 descarga.py <etapa> <dir>"""
 import sys, os, json, gzip, time, re, urllib.request, urllib.error, urllib.parse, subprocess
 ET, DIR = sys.argv[1], sys.argv[2]
 T0 = time.time(); LIM = 60 * float(os.environ.get('MINUTOS', '150'))
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 os.makedirs(DIR, exist_ok=True)
 
 

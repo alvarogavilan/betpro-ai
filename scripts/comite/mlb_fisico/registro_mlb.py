@@ -17,7 +17,7 @@ from datetime import datetime, timezone, timedelta
 
 MODO, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(os.path.join(OUT, 'registro'), exist_ok=True)
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json'}
 UTC = timezone.utc
 ORI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'orientacion_estadios.json')))
 

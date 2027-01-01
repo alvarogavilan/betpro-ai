@@ -10,7 +10,7 @@ OUT = sys.argv[1]; DESDE = datetime.fromisoformat((sys.argv[2] if len(sys.argv) 
 def get(url, n=5):
     for i in range(n):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}), timeout=60) as r:
                 b = r.read()
                 return json.loads(gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b)
         except urllib.error.HTTPError as e:

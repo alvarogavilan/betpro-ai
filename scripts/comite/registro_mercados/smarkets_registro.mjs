@@ -12,7 +12,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 const SM = 'https://api.smarkets.com/v3';
 const [, , DIR = 'reg', MODO = 'fotos', VENT = '80'] = process.argv;
-const CAB = { 'user-agent': 'Mozilla/5.0 (betpro-registro)', accept: 'application/json' };
+const CAB = { 'user-agent': 'Mozilla/5.0 (research-client)', accept: 'application/json' };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 // ritmo prudente: como mucho ~3 peticiones por segundo, y si la API pide calma (429) se espera de verdad
 const HUECO = 1000; let ultima = 0; export const estado = { peticiones: 0, http: {} };

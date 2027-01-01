@@ -36,7 +36,7 @@ B = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-baske
 CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball'
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 PG, PC = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
-CAB = {'User-Agent': 'betpro-registro/1.0', 'Accept': 'application/json'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json'}
 KS, LAM, NMIN, VENT, Q, MAXMIN = 20.0, 0.98, 15, 6000, 0.10, 4.0
 METR = ('fta', 'fou')
 

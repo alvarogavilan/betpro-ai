@@ -1,7 +1,7 @@
 """Invierno · viento: utilidades comunes (HTTP con reintentos, Open-Meteo)."""
 import json, gzip, time, urllib.request, urllib.error, urllib.parse
 
-CAB = {'User-Agent': 'betpro-invierno/1.0', 'Accept': 'application/json, text/html', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json, text/html', 'Accept-Encoding': 'gzip'}
 
 
 def crudo(url, n=4, cab=None, timeout=60):

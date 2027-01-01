@@ -16,7 +16,7 @@ def leer_jsonl(f):
 def bajar():
     for i in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(URL + f'?t={int(time.time())}', headers={'User-Agent': 'betpro-vigia/1.0'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(URL + f'?t={int(time.time())}', headers={'User-Agent': 'research-client/1.0'}), timeout=60) as r:
                 return json.load(r)
         except Exception as e:
             print('fallo', e); time.sleep(5 * (i + 1))

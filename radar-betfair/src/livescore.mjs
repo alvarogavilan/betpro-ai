@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const LS = 'https://prod-public-api.livescore.com/v1/api/app';
-const CAB = { 'user-agent': 'Mozilla/5.0 (betpro-biblioteca)', accept: 'application/json' };
+const CAB = { 'user-agent': 'Mozilla/5.0 (research-client)', accept: 'application/json' };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(fetchFn, u, intentos = 3) {
   for (let i = 0; ; i++) {

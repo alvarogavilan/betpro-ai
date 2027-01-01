@@ -23,7 +23,7 @@ const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
 const ARRANQUE = '2026-12-03';   // primer día del libro (los picks de esa mañana se enviaron antes)
 const ICONO = { nfl: '🏈 NFL', nba: '🏀 NBA', ncaab: '👨‍⚖️ Árbitros NCAAB', pista: '🏟️ Pista NCAAB', descanso: '⏸️ Descanso NCAAB', beisbol: '⚾ Béisbol', ncaaf: '🏈 Gran favorito NCAAF', tarjeta: '🟨 Tarjeta de jugador', empate: '⚽ Empate', valor: '💶 Valor', directo: '⏱️ Directo', esports: '🎮 Esports', tenis: '🎾 Tenis', cubierto: '💰 Pago anticipado cubierto' };
 async function json(fetchFn, url) {
-  const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'betpro-liquidador/1.0' } });
+  const r = await fetchFn(url, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json();
 }
 // football-data (Div) → ESPN

@@ -30,7 +30,7 @@ jobs:
       - name: tennis-data 2012 a hoy
         run: |
           mkdir -p tenis
-          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
+          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (research-client)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
           for y in $(seq 2012 2026); do
             for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/$y/$y.$e" "tenis/atp_$y.$e" | grep -q '^ok' && break; done
             for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/${y}w/$y.$e" "tenis/wta_$y.$e" | grep -q '^ok' && break; done

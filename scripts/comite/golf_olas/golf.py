@@ -4,7 +4,7 @@ Uso: python3 -I golf.py <orden> <dir_datos> [extra]
 import sys, os, json, gzip, time, urllib.request, urllib.error
 ORDEN = sys.argv[1]; DIR = sys.argv[2]; EXTRA = sys.argv[3] if len(sys.argv) > 3 else ''
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CAB = {'User-Agent': 'betpro-golf/1.0', 'Accept': 'application/json'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json'}
 
 
 def http(url, n=3):

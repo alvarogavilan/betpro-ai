@@ -16,7 +16,7 @@ import { cargarSalud } from './vigilante.mjs';
 export const REGLA = { est: 'NCAAF_CERO', corte: 7, horas: [2, 20], escalera: [{ puntos: -7, cuotaMin: 1.40, acierto: 74 }, { puntos: -3, cuotaMin: 1.60, acierto: 65 }, { puntos: 0, cuotaMin: 1.78, acierto: 58 }] };
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football', CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football';
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const js = async (f, u) => { const r = await f(u, { headers: { accept: 'application/json', 'user-agent': 'betpro-avisos/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u.split('?')[0]}`); return r.json(); };
+const js = async (f, u) => { const r = await f(u, { headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`${r.status} ${u.split('?')[0]}`); return r.json(); };
 const dia = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, ''), mediana = (v) => { const x = [...v].sort((a, b) => a - b); return x.length ? x[Math.floor((x.length - 1) / 2)] : null; };
 /** Línea principal previa (mediana de casas, sin las «Live»): { total, ventaja } con la ventaja en positivo; null si falta alguna. */
 export function lineas(items) {

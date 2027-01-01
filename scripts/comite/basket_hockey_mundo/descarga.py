@@ -13,7 +13,7 @@ import sys, os, json, gzip, time, re, subprocess, calendar, collections, concurr
 import urllib.request, urllib.error, urllib.parse
 ET, DIR = sys.argv[1], sys.argv[2]
 T0 = time.time(); LIM = 60 * float(os.environ.get('MINUTOS', '300'))
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 REPO = os.environ.get('GITHUB_REPOSITORY', 'alvarogavilan/betpro-ai')
 os.makedirs(DIR, exist_ok=True)
 _l = threading.Lock(); _sig = [0.0]; VETADOS = set(); ERR = collections.Counter()

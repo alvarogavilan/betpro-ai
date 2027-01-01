@@ -19,7 +19,7 @@ PRES = float(os.environ.get('PRESUPUESTO_MIN', '300')) * 60
 NY, UTC = ZoneInfo('America/New_York'), timezone.utc
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 PG, PC = 'https://gamma-api.polymarket.com', 'https://clob.polymarket.com'
-CAB = {'User-Agent': 'betpro-comite/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}
 ANTES = 30 * 60   # precio: última vela/punto que termina 30 min (o más) antes del saque
 
 

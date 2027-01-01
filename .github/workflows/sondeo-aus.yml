@@ -13,9 +13,9 @@ jobs:
           python-version: '3.12'
       - run: pip install -q beautifulsoup4
       - run: |
-          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o /dev/null -w "aussportsbetting afl %{http_code}\n" https://www.aussportsbetting.com/historical_data/afl.xlsx || true
-          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o fw.html -w "footywire %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2015" || true
-          curl -s -m 60 -A 'Mozilla/5.0 (betpro-biblioteca)' -o fw24.html -w "footywire 2024 %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2024" || true
+          curl -s -m 60 -A 'Mozilla/5.0 (research-client)' -o /dev/null -w "aussportsbetting afl %{http_code}\n" https://www.aussportsbetting.com/historical_data/afl.xlsx || true
+          curl -s -m 60 -A 'Mozilla/5.0 (research-client)' -o fw.html -w "footywire %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2015" || true
+          curl -s -m 60 -A 'Mozilla/5.0 (research-client)' -o fw24.html -w "footywire 2024 %{http_code}\n" "https://www.footywire.com/afl/footy/afl_betting?year=2024" || true
           python3 - <<'PY'
           from bs4 import BeautifulSoup
           for f in ('fw.html', 'fw24.html'):

@@ -10,7 +10,7 @@ H, L, OUT = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
 T0 = time.time(); PRESUPUESTO = float(os.environ.get('PRESUPUESTO_MIN', 1e9)) * 60   # al pasarlo se guarda lo hecho y se sigue en otra vuelta
 def get(u, n=4):
     for i in range(n):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'betpro-comite/1.0'}), timeout=90))
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'research-client/1.0'}), timeout=90))
         except Exception as e: err = e; time.sleep(3 * (i + 1))
     print('fallo', u[:110], err, flush=True); return None
 # ---------------- partidos

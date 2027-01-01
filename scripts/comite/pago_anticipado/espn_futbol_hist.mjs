@@ -11,7 +11,7 @@ const num = (x) => { const v = Number(x); return Number.isFinite(v) ? v : null; 
 async function json(url) {
   for (let i = 0; ; i++) {
     let r;
-    try { r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'betpro-biblioteca/1.0' } }); }
+    try { r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json', 'user-agent': 'research-client/1.0' } }); }
     catch (e) { if (i >= 3) throw e; await espera(2000 * 2 ** i); continue; }
     if (r.ok) return r.json();
     if (r.status < 500 && r.status !== 429) throw new Error(`HTTP ${r.status}`);

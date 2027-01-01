@@ -32,7 +32,7 @@ jobs:
           for y in $(seq 2001 2026); do
             for v in "$y/$y.xlsx" "$y/$y.xls" "${y}w/$y.xlsx" "${y}w/$y.xls"; do
               f="td/$(echo $v | tr / _)"
-              curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$f" "http://www.tennis-data.co.uk/$v" || rm -f "$f"
+              curl -sfL -m 120 -A 'Mozilla/5.0 (research-client)' -o "$f" "http://www.tennis-data.co.uk/$v" || rm -f "$f"
             done
           done
           ls -la td | head -80; zip -qr9 tenis__tennis_data_atp_wta.zip td

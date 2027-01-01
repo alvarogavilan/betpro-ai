@@ -11,7 +11,7 @@ from datetime import datetime
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ET, DIR = sys.argv[1], sys.argv[2]
 T0 = time.time(); LIM = 60 * float(os.environ.get('MINUTOS', '150'))
-CAB = {'User-Agent': 'betpro-biblioteca/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
+CAB = {'User-Agent': 'research-client/1.0', 'accept': 'application/json', 'Accept-Encoding': 'gzip'}
 os.makedirs(DIR, exist_ok=True)
 K = 'https://api.elections.kalshi.com/trade-api/v2'
 DA = 'https://data-api.polymarket.com/v2'
@@ -203,7 +203,7 @@ def wiki():
     en bloque (la API responde 429 desde estas redes y no se fuerza). Una sola conexión: índice y luego solo los bloques necesarios."""
     import bz2
     B = 'https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream'
-    ab = lambda u, h={}: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'betpro-biblioteca/1.0', **h}), timeout=300)
+    ab = lambda u, h={}: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-client/1.0', **h}), timeout=300)
     rx = re.compile(os.environ.get('WIKI_RX', r'^(UFC \d|UFC on |UFC Fight Night|UFC Freedom|\d{4} in UFC|The Ultimate Fighter: .*Finale|UFC: )'))
     d = bz2.BZ2Decompressor(); resto = b''; off = []; q = {}; ult = None; esp = []
     with ab(B + '-index.txt.bz2') as r:

@@ -10,7 +10,7 @@ FD, TEN, OUT = sys.argv[1:4]; os.makedirs(OUT, exist_ok=True)
 def get(u, intentos=5, data=None, cab=None):
     for i in range(intentos):
         try:
-            req = urllib.request.Request(u, data=data, headers={'user-agent': 'betpro-comite/1.0', 'accept': 'application/json', **(cab or {})})
+            req = urllib.request.Request(u, data=data, headers={'user-agent': 'research-client/1.0', 'accept': 'application/json', **(cab or {})})
             return json.load(urllib.request.urlopen(req, timeout=120))
         except Exception as e:
             err = e; time.sleep(4 * (i + 1))

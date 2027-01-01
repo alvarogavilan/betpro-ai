@@ -1,0 +1,21 @@
+hándicaps en los que el equipo del texto no es el lado 0: 667 de 168004
+
+### F · líneas extremas: reglas con algún caso 281 · con muestra 61 · pasan a CIEGO 0 (azar ≈ 1.5)
+   ROI medio de todas las reglas con muestra: ENTRENO -6.5 % · ELEGIR -8.8 %
+
+### G · horario y partidos a la vez: reglas con algún caso 703 · con muestra 339 · pasan a CIEGO 1 (azar ≈ 8.6)
+   ROI medio de todas las reglas con muestra: ENTRENO -4.8 % · ELEGIR -4.9 %
+   listón z en CIEGO 2.00 · aprueban 0
+    nhl | tot | -10 | muchos a la vez | Más | ENT 220 +15.0% z2.1 | ELE 164 +8.1% z1.2 | CIEGO 180 -0.8% z-0.1 
+   de las que pasan, CIEGO positivo 0 de 1; ROI CIEGO ponderado -0.8 %
+
+mercados con primera operación ≥ 2 h antes: 793361 · mediana de horas entre el estreno y el inicio 15.959722222222222
+
+### E · recién abiertos: reglas con algún caso 1257 · con muestra 768 · pasan a CIEGO 0 (azar ≈ 19.4)
+   ROI medio de todas las reglas con muestra: ENTRENO -6.2 % · ELEGIR -5.4 %
+
+### D1 · combinaciones seguras dentro del mismo partido, con precios reales siguientes a la foto
+  1X2: comprar los tres: 9378 combinaciones, 9 cuestan < 1 (0.10 %), en 9 partidos; ganancia media de esas +1.7 % · pagan menos de 1 (la pareja no era segura): 0
+  Más L1 + Menos L2 (L1<L2): 91824 combinaciones, 16 cuestan < 1 (0.02 %), en 11 partidos; ganancia media de esas +24.3 % · pagan menos de 1 (la pareja no era segura): 0
+     solo líneas vecinas: 33313 combinaciones, 10 cuestan < 1 (0.03 %), en 9 partidos; ganancia media de esas +27.1 % · pagan menos de 1 (la pareja no era segura): 0
+  gana A + B con hándicap a favor: 27236 combinaciones, 4 cuestan < 1 (0.01 %), en 4 partidos; ganancia media de esas +9.6 % · pagan menos de 1 (la pareja no era segura): 0

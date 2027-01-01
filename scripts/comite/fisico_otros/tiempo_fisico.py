@@ -11,7 +11,7 @@ T20, FD, OUT = sys.argv[1:4]
 
 def get(u, n=5):
     for i in range(n):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'betpro-comite/1.0'}), timeout=180))
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'user-agent': 'research-client/1.0'}), timeout=180))
         except Exception as e: err = e; time.sleep(5 * (i + 1))
     print('fallo', u[:140], err, flush=True); return None
 

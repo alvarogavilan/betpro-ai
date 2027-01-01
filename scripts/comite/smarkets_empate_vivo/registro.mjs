@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SM = process.env.SM_API || 'https://api.smarkets.com/v3';
-const CAB = { 'user-agent': 'Mozilla/5.0 (betpro-registro)', accept: 'application/json' };
+const CAB = { 'user-agent': 'Mozilla/5.0 (research-client)', accept: 'application/json' };
 export const MINUTOS = [30, 45, 60, 75];   // minutos objetivo desde el inicio programado
 export const VENTANA = 10;                  // una foto vale si está en [M, M+VENTANA) min
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));

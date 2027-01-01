@@ -57,7 +57,7 @@ jobs:
       - name: Cuotas de tenis (tennis-data.co.uk)
         run: |
           mkdir -p arch/tenis_cuotas
-          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
+          bajar() { curl -sfL -m 120 -A 'Mozilla/5.0 (research-client)' -o "$2" "$1" && [ -s "$2" ] && echo "ok $1" || { rm -f "$2"; echo "NO $1"; }; }
           for y in $(seq 2001 2026); do
             for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/$y/$y.$e" "arch/tenis_cuotas/atp_$y.$e" | grep -q '^ok' && break; done
             if [ "$y" -ge 2007 ]; then for e in xlsx xls; do bajar "http://www.tennis-data.co.uk/${y}w/$y.$e" "arch/tenis_cuotas/wta_$y.$e" | grep -q '^ok' && break; done; fi
@@ -73,7 +73,7 @@ jobs:
             $B/nba-odds-archives/ $B/nhl-odds-archives/ $B/mlb-odds-archives/ $B/nfl-odds-archives/ \
             $B/ncaa-football-odds-archives/ $B/ncaa-basketball-odds-archives/ > sbr_enlaces.txt 2> sbr_errores.txt || true
           cat sbr_errores.txt; sort -u sbr_enlaces.txt > s.txt; wc -l < s.txt
-          while read -r u; do f="arch/sbr/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; curl -sfL -m 120 -A 'Mozilla/5.0 (betpro-biblioteca)' -o "$f" "$u" || rm -f "$f"; done < s.txt
+          while read -r u; do f="arch/sbr/$(basename "$u" | sed 's/%20/_/g; s/ /_/g')"; curl -sfL -m 120 -A 'Mozilla/5.0 (research-client)' -o "$f" "$u" || rm -f "$f"; done < s.txt
           cp sbr_errores.txt arch/sbr/_errores.txt; ls arch/sbr | wc -l
       - name: football-data 1993-94 a 2004-05
         run: |

@@ -8,7 +8,7 @@ import sys, os, json, gzip, glob, time, urllib.request, urllib.parse, math, csv,
 
 HIST, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
-UA = {'User-Agent': 'betpro-research (investigacion sin animo de lucro)'}
+UA = {'User-Agent': 'research-client (investigacion sin animo de lucro)'}
 
 
 def get(u, t=120, intentos=6):
