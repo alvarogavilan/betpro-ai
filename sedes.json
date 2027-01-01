@@ -20044,5 +20044,17 @@
   "intentos": 3,
   "v": 4,
   "cubierta": false
+ },
+ "Pavello Barris Nord|Lleida|ESP": {
+  "nombre": "Pavello Barris Nord",
+  "ciudad": "Lleida",
+  "pais": "ESP",
+  "capacidad": 6100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.6259,
+  "lon": 0.6316,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

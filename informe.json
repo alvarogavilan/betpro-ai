@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T10:41:13Z",
+ "t": "2027-01-01T11:41:03Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -102,26 +102,26 @@
    "ice_hockey_match": 26,
    "rugby_union_match": 1,
    "basketball_match": 47,
-   "horse_racing_race": 181,
-   "greyhound_racing_race": 175
+   "horse_racing_race": 182,
+   "greyhound_racing_race": 188
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 24,
+   "tennis_match": 37,
    "football_match": 114,
    "ice_hockey_match": 52,
    "rugby_union_match": 17,
    "basketball_match": 41,
-   "horse_racing_race": 70,
+   "horse_racing_race": 71,
    "greyhound_racing_race": 1
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 31,
+   "tennis_match": 33,
    "football_match": 29,
    "ice_hockey_match": 36,
    "rugby_union_match": 3,
-   "basketball_match": 2
+   "basketball_match": 8
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -139,9 +139,9 @@
   "2026-12-29": 398,
   "2026-12-30": 448,
   "2026-12-31": 383,
-  "2027-01-01": 359,
-  "2027-01-02": 213,
-  "2027-01-03": 72,
+  "2027-01-01": 372,
+  "2027-01-02": 227,
+  "2027-01-03": 74,
   "2027-01-04": 3
  },
  "con_precio_por_dia": {
@@ -155,12 +155,12 @@
   "2026-12-29": 619,
   "2026-12-30": 710,
   "2026-12-31": 609,
-  "2027-01-01": 431,
-  "2027-01-02": 240,
-  "2027-01-03": 108,
+  "2027-01-01": 449,
+  "2027-01-02": 254,
+  "2027-01-03": 116,
   "2027-01-04": 6
  },
- "eventos_con_resultado": 5447,
+ "eventos_con_resultado": 5461,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -304,10 +304,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 14,
+   "senales": 19,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 14
+    "sin mercado": 19
    },
    "anticipada": {
     "n": 0,
@@ -330,52 +330,30 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 33,
+   "senales": 34,
    "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 29,
-    "roi": 20.7,
-    "z": 0.96,
-    "acierto": 55.2,
-    "ganancia_u": 5.99,
-    "clv": -5.46,
-    "n_clv": 29
+    "n": 30,
+    "roi": 16.6,
+    "z": 0.79,
+    "acierto": 53.3,
+    "ganancia_u": 4.99,
+    "clv": -5.18,
+    "n_clv": 30
    },
    "cierre": {
-    "n": 23,
-    "roi": -0.2,
-    "z": -0.01,
-    "acierto": 43.5,
-    "ganancia_u": -0.06
+    "n": 24,
+    "roi": -4.4,
+    "z": -0.17,
+    "acierto": 41.7,
+    "ganancia_u": -1.06
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512983",
-     "nombre": "Slough Town vs Maidenhead United",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.28,
-     "res": "g",
-     "g": 1.254,
-     "tiempo": {
-      "viento_kmh": 22.2,
-      "viento_mph": 13.8,
-      "racha_kmh": 58.7,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 9.1,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512987",
      "nombre": "Chelmsford City vs Braintree Town",
@@ -683,6 +661,28 @@
       "lluvia_previa_72h": 7.9,
       "lluvia_pendiente_mm": 6.3
      }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.84,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 51.3,
+      "viento_mph": 31.9,
+      "racha_kmh": 73.4,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 19.9,
+      "humedad": 80,
+      "lluvia_previa_24h": 13.5,
+      "lluvia_previa_72h": 27.1,
+      "lluvia_pendiente_mm": 13.5
+     }
     }
    ]
   },
@@ -695,52 +695,30 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 50,
+   "senales": 51,
    "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 44,
-    "roi": -3.9,
-    "z": -0.22,
-    "acierto": 43.2,
-    "ganancia_u": -1.7,
-    "clv": -3.93,
-    "n_clv": 44
+    "n": 45,
+    "roi": -6.0,
+    "z": -0.35,
+    "acierto": 42.2,
+    "ganancia_u": -2.7,
+    "clv": -3.78,
+    "n_clv": 45
    },
    "cierre": {
-    "n": 48,
-    "roi": 4.3,
-    "z": 0.24,
-    "acierto": 43.8,
-    "ganancia_u": 2.09
+    "n": 49,
+    "roi": 2.2,
+    "z": 0.13,
+    "acierto": 42.9,
+    "ganancia_u": 1.09
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512983",
-     "nombre": "Slough Town vs Maidenhead United",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.28,
-     "res": "g",
-     "g": 1.254,
-     "tiempo": {
-      "viento_kmh": 22.2,
-      "viento_mph": 13.8,
-      "racha_kmh": 58.7,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 9.1,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512987",
      "nombre": "Chelmsford City vs Braintree Town",
@@ -1048,6 +1026,28 @@
       "lluvia_previa_72h": 13.8,
       "lluvia_pendiente_mm": 6.6
      }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.84,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 51.3,
+      "viento_mph": 31.9,
+      "racha_kmh": 73.4,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 19.9,
+      "humedad": 80,
+      "lluvia_previa_24h": 13.5,
+      "lluvia_previa_72h": 27.1,
+      "lluvia_pendiente_mm": 13.5
+     }
     }
    ]
   },
@@ -1061,23 +1061,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 15,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 13,
-    "roi": 25.6,
-    "z": 0.33,
-    "acierto": 23.1,
-    "ganancia_u": 3.32,
-    "clv": -7.07,
-    "n_clv": 13
+    "n": 14,
+    "roi": 16.6,
+    "z": 0.23,
+    "acierto": 21.4,
+    "ganancia_u": 2.32,
+    "clv": -6.56,
+    "n_clv": 14
    },
    "cierre": {
-    "n": 15,
-    "roi": 78.9,
-    "z": 0.84,
-    "acierto": 26.7,
-    "ganancia_u": 11.84
+    "n": 16,
+    "roi": 67.7,
+    "z": 0.76,
+    "acierto": 25.0,
+    "ganancia_u": 10.84
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1347,6 +1347,28 @@
      }
     },
     {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 4.6,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 51.3,
+      "viento_mph": 31.9,
+      "racha_kmh": 73.4,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 19.9,
+      "humedad": 80,
+      "lluvia_previa_24h": 13.5,
+      "lluvia_previa_72h": 27.1,
+      "lluvia_pendiente_mm": 13.5
+     }
+    },
+    {
      "ev": "45525482",
      "nombre": "Cardiff Metropolitan vs Barry Town",
      "inicio": "2026-12-31T12:30:00Z",
@@ -1380,25 +1402,25 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 15,
-   "pendientes": 2,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 10,
-    "roi": -16.6,
-    "z": -0.57,
-    "acierto": 40.0,
-    "ganancia_u": -1.66,
-    "clv": -4.95,
-    "n_clv": 10
+    "n": 11,
+    "roi": -24.2,
+    "z": -0.89,
+    "acierto": 36.4,
+    "ganancia_u": -2.66,
+    "clv": -3.83,
+    "n_clv": 11
    },
    "cierre": {
-    "n": 13,
-    "roi": -14.2,
-    "z": -0.51,
-    "acierto": 38.5,
-    "ganancia_u": -1.85
+    "n": 14,
+    "roi": -20.3,
+    "z": -0.77,
+    "acierto": 35.7,
+    "ganancia_u": -2.85
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1622,6 +1644,28 @@
       "lluvia_previa_72h": 0.2,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "Macarthur FC +1.0",
+     "mercado": "hc -1.0",
+     "cuota": 1.9,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 51.3,
+      "viento_mph": 31.9,
+      "racha_kmh": 73.4,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 19.9,
+      "humedad": 80,
+      "lluvia_previa_24h": 13.5,
+      "lluvia_previa_72h": 27.1,
+      "lluvia_pendiente_mm": 13.5
+     }
     }
    ]
   },
@@ -1737,8 +1781,8 @@
    ],
    "mercado": "total1p:1.5",
    "lado": "menos",
-   "senales": 33,
-   "pendientes": 2,
+   "senales": 34,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 3,
     "sin precio": 2
@@ -1753,11 +1797,11 @@
     "n_clv": 26
    },
    "cierre": {
-    "n": 22,
-    "roi": -7.5,
-    "z": -0.44,
-    "acierto": 59.1,
-    "ganancia_u": -1.65
+    "n": 23,
+    "roi": -11.5,
+    "z": -0.68,
+    "acierto": 56.5,
+    "ganancia_u": -2.65
    },
    "pasa": false,
    "clv_apoya": false,
@@ -2103,52 +2147,30 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 33,
+   "senales": 34,
    "pendientes": 3,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 29,
-    "roi": -30.1,
-    "z": -2.01,
-    "acierto": 44.8,
-    "ganancia_u": -8.74,
-    "clv": -3.55,
-    "n_clv": 29
+    "n": 30,
+    "roi": -27.6,
+    "z": -1.88,
+    "acierto": 46.7,
+    "ganancia_u": -8.29,
+    "clv": -3.58,
+    "n_clv": 30
    },
    "cierre": {
-    "n": 23,
-    "roi": -7.9,
-    "z": -0.45,
-    "acierto": 56.5,
-    "ganancia_u": -1.83
+    "n": 24,
+    "roi": -5.4,
+    "z": -0.32,
+    "acierto": 58.3,
+    "ganancia_u": -1.31
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512983",
-     "nombre": "Slough Town vs Maidenhead United",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.18,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 22.2,
-      "viento_mph": 13.8,
-      "racha_kmh": 58.7,
-      "lluvia_mm": 4.6,
-      "nieve_cm": 0.0,
-      "temp_c": 9.1,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45512987",
      "nombre": "Chelmsford City vs Braintree Town",
@@ -2456,6 +2478,28 @@
       "lluvia_previa_72h": 7.9,
       "lluvia_pendiente_mm": 6.3
      }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.46,
+     "res": "g",
+     "g": 0.451,
+     "tiempo": {
+      "viento_kmh": 51.3,
+      "viento_mph": 31.9,
+      "racha_kmh": 73.4,
+      "lluvia_mm": 0.1,
+      "nieve_cm": 0.0,
+      "temp_c": 19.9,
+      "humedad": 80,
+      "lluvia_previa_24h": 13.5,
+      "lluvia_previa_72h": 27.1,
+      "lluvia_pendiente_mm": 13.5
+     }
     }
    ]
   },
@@ -2484,11 +2528,11 @@
     "n_clv": 87
    },
    "cierre": {
-    "n": 100,
-    "roi": -8.4,
-    "z": -0.82,
-    "acierto": 48.0,
-    "ganancia_u": -8.44
+    "n": 101,
+    "roi": -9.3,
+    "z": -0.91,
+    "acierto": 47.5,
+    "ganancia_u": -9.44
    },
    "pasa": false,
    "clv_apoya": false,
@@ -3730,49 +3774,27 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 27,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 19,
-    "roi": -41.2,
-    "z": -2.16,
-    "acierto": 26.3,
-    "ganancia_u": -7.83,
-    "clv": -11.7,
-    "n_clv": 18
+    "n": 20,
+    "roi": -44.1,
+    "z": -2.41,
+    "acierto": 25.0,
+    "ganancia_u": -8.83,
+    "clv": -11.5,
+    "n_clv": 19
    },
    "cierre": {
-    "n": 23,
-    "roi": -0.2,
-    "z": -0.01,
-    "acierto": 43.5,
-    "ganancia_u": -0.06
+    "n": 24,
+    "roi": -4.4,
+    "z": -0.17,
+    "acierto": 41.7,
+    "ganancia_u": -1.06
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511567",
-     "nombre": "Preston vs Derby",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.75,
-     "res": "g",
-     "g": 0.735,
-     "tiempo": {
-      "viento_kmh": 32.6,
-      "viento_mph": 20.3,
-      "racha_kmh": 58.0,
-      "lluvia_mm": 0.9,
-      "nieve_cm": 0.0,
-      "temp_c": 6.7,
-      "humedad": 71,
-      "lluvia_previa_24h": 33.3,
-      "lluvia_previa_72h": 36.5,
-      "lluvia_pendiente_mm": 36.5
-     }
-    },
     {
      "ev": "45511572",
      "nombre": "Blackburn vs Birmingham",
@@ -4080,6 +4102,28 @@
       "lluvia_previa_72h": 8.3,
       "lluvia_pendiente_mm": 8.3
      }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.54,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 58.0,
+      "viento_mph": 36.0,
+      "racha_kmh": 95.4,
+      "lluvia_mm": 1.7,
+      "nieve_cm": 0.0,
+      "temp_c": 20.5,
+      "humedad": 87,
+      "lluvia_previa_24h": 22.3,
+      "lluvia_previa_72h": 34.9,
+      "lluvia_pendiente_mm": 37.9
+     }
     }
    ]
   },
@@ -4093,52 +4137,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 43,
-   "pendientes": 11,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 3,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 28,
-    "roi": -22.8,
-    "z": -1.22,
-    "acierto": 39.3,
-    "ganancia_u": -6.39,
-    "clv": -9.69,
-    "n_clv": 28
+    "n": 29,
+    "roi": -25.5,
+    "z": -1.4,
+    "acierto": 37.9,
+    "ganancia_u": -7.39,
+    "clv": -9.73,
+    "n_clv": 29
    },
    "cierre": {
-    "n": 23,
-    "roi": -0.2,
-    "z": -0.01,
-    "acierto": 43.5,
-    "ganancia_u": -0.06
+    "n": 24,
+    "roi": -4.4,
+    "z": -0.17,
+    "acierto": 41.7,
+    "ganancia_u": -1.06
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45500061",
-     "nombre": "Adelaide United vs Central Coast Mariners",
-     "inicio": "2026-12-27T09:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.82,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 37.9,
-      "viento_mph": 23.5,
-      "racha_kmh": 60.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 7.5,
-      "humedad": 56,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 37.3,
-      "lluvia_pendiente_mm": 30.2
-     }
-    },
     {
      "ev": "45513128",
      "nombre": "Virtus Entella vs Benevento",
@@ -4423,6 +4445,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.1,
       "lluvia_pendiente_mm": 0.1
+     }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "inicio": "2027-01-01T08:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.46,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 59.1,
+      "viento_mph": 36.7,
+      "racha_kmh": 86.4,
+      "lluvia_mm": 0.2,
+      "nieve_cm": 0.0,
+      "temp_c": 20.0,
+      "humedad": 78,
+      "lluvia_previa_24h": 12.5,
+      "lluvia_previa_72h": 26.7,
+      "lluvia_pendiente_mm": 14.8
      }
     },
     {
@@ -4776,11 +4820,11 @@
     "n_clv": 23
    },
    "cierre": {
-    "n": 120,
-    "roi": -5.5,
-    "z": -0.55,
-    "acierto": 47.5,
-    "ganancia_u": -6.59
+    "n": 121,
+    "roi": -6.3,
+    "z": -0.63,
+    "acierto": 47.1,
+    "ganancia_u": -7.59
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5345,17 +5389,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 260,
-   "pendientes": 3,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 22
    },
    "anticipada": {
-    "n": 230,
-    "roi": 1.2,
-    "z": 0.19,
-    "acierto": 54.3,
-    "ganancia_u": 2.76,
+    "n": 232,
+    "roi": 0.3,
+    "z": 0.05,
+    "acierto": 53.9,
+    "ganancia_u": 0.76,
     "clv": null,
     "n_clv": 0
    },
@@ -5365,50 +5409,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511695",
-     "nombre": "Crystal Palace vs Bournemouth",
-     "min": 29,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 2.66,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 16.9,
-      "racha_actual_kmh": 35.6,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 6.9,
-      "hora_obs": "2026-12-30T19:45",
-      "min": 29,
-      "viento_pre_kmh": 16.7,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 0.2
-     }
-    },
-    {
-     "ev": "45511697",
-     "nombre": "Fulham vs Arsenal",
-     "min": 29,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 2.54,
-     "res": "g",
-     "g": 1.509,
-     "tiempo": {
-      "viento_actual_kmh": 13.3,
-      "racha_actual_kmh": 27.0,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.5,
-      "hora_obs": "2026-12-30T19:45",
-      "min": 29,
-      "viento_pre_kmh": 15.0,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -1.7
-     }
-    },
     {
      "ev": "45511698",
      "nombre": "Coventry vs Brentford",
@@ -5693,6 +5693,50 @@
       "viento_pre_kmh": 11.5,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -2.8
+     }
+    },
+    {
+     "ev": "45512811",
+     "nombre": "Western Sydney Wanderers vs Macarthur FC",
+     "min": 26,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 1.95,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 51.9,
+      "racha_actual_kmh": 67.0,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 20.2,
+      "hora_obs": "2027-01-01T08:15",
+      "min": 26,
+      "viento_pre_kmh": 53.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -2.0
+     }
+    },
+    {
+     "ev": "45525297",
+     "nombre": "Mohammedan Dhaka vs Brothers Union",
+     "min": 20,
+     "sel": "UNDER",
+     "mercado": "tot 4.5",
+     "cuota": 1.98,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 5.6,
+      "racha_actual_kmh": 18.7,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 21.7,
+      "hora_obs": "2027-01-01T08:45",
+      "min": 20,
+      "viento_pre_kmh": 5.6,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.0
      }
     }
    ]
@@ -7201,11 +7245,11 @@
     "n_clv": 252
    },
    "cierre": {
-    "n": 402,
-    "roi": -16.2,
-    "z": -2.44,
-    "acierto": 32.1,
-    "ganancia_u": -65.08
+    "n": 403,
+    "roi": -16.4,
+    "z": -2.47,
+    "acierto": 32.0,
+    "ganancia_u": -66.08
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7916,10 +7960,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 815,
+   "senales": 818,
    "pendientes": 15,
    "sin_apuesta": {
-    "sin mercado": 366,
+    "sin mercado": 369,
     "sin precio": 1
    },
    "anticipada": {
@@ -7932,11 +7976,11 @@
     "n_clv": 398
    },
    "cierre": {
-    "n": 709,
-    "roi": -16.5,
+    "n": 711,
+    "roi": -16.4,
     "z": -4.06,
     "acierto": 33.9,
-    "ganancia_u": -116.71
+    "ganancia_u": -116.74
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8282,8 +8326,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 10,
-   "pendientes": 2,
+   "senales": 11,
+   "pendientes": 3,
    "sin_apuesta": {},
    "anticipada": {
     "n": 8,
@@ -8491,10 +8535,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 32,
+   "senales": 37,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 32
+    "sin mercado": 37
    },
    "anticipada": {
     "n": 0,
