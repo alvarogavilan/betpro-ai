@@ -3,7 +3,7 @@ import sys,json,time,urllib.request,numpy as np,pandas as pd,eccodes as ec
 from concurrent.futures import ThreadPoolExecutor
 O=sys.argv[1]; P=pd.read_pickle(O+'/m.pkl'); V=json.load(open(O+'/v.json')); la,lo=(np.array([v[i] for v in V],float) for i in(1,2)); y,x=(90-la)*4,(lo%360)*4; m,n=y.astype(int),x.astype(int); p,s=y-m,x-n
 Q=P[(P.rV>=4)&(P.lg=='cfb')]; T={}
-for i,M,d,h,k in zip(Q.index,Q['mod'],Q.dia,Q.h,Q.s): T.setdefault((M,d),{}).setdefault(h,[]).append((i,k))
+for i,M,d,h,k in zip(Q.index,Q['mod'],Q.dia,Q.hv,Q.s): T.setdefault((M,d),{}).setdefault(h,[]).append((i,k))
 def leer(u,g=None):
     for j in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers={'Range':g} if g else {}),timeout=60).read()
