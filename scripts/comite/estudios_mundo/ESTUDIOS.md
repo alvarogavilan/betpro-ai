@@ -94,10 +94,10 @@ Fútbol desde 2005 (228.607 partidos), ESPN 2020-26, GEFS-Aerosols de NOAA (prev
 | H4 hockey | −9,1 % (77) | −5,4 % (110) | no |
 | H5 AFL y NRL | +7,0 % (64, z 0,62) | +38,1 % (12, z 1,51) | no |
 
-**D, club en suspensión de pagos (31 casos 2006-25, 90 días):** contra el club al hándicap −3,3 % (n 285, z −0,63); que gane el rival +8,5 % (n 294, z 1,05); a favor −4,8 % y −13,8 %. Los 90 días ANTERIORES dan +3,6 %: el efecto, si lo hay, ya está en la cuota.
+**D, club en suspensión de pagos (32 casos en la lista, 2006-25, 90 días):** contra el club al hándicap −3,3 % (n 285, z −0,63); que gane el rival +8,5 % (n 294, z 1,05); a favor −4,8 % y −13,8 %. Los 90 días ANTERIORES dan +3,6 %: el efecto, si lo hay, ya está en la cuota.
 
 **Lecturas**
 1. El aire sucio no mueve los goles de forma estable: +0,04 goles en una fase y −0,41 en otra. El placebo (aire de 7 días después) da −1,8 %.
 2. El nivel goleador de la liga no va por detrás ni con los 5 cambios ni con el añadido largo: la desviación de los últimos 100 partidos no se repite (−0,6 y −0,8 puntos).
-3. Líneas que se contradicen: en copas y ligas se pierde 0 % con el Más cuando lo normal es perder 5-6 %. Hay algo, pero el margen se lo come. En AFL y NRL el signo es bueno y la muestra corta (76 partidos en seis años de datos, sin contar el ciego). Las entradas de 2025-26 siguen sin mirar.
+3. Líneas que se contradicen: en copas y ligas se pierde 0 % con el Más cuando lo normal es perder 5-6 %. Hay algo, pero el margen se lo come. En AFL y NRL el signo es bueno y la muestra corta (76 partidos en 2021-24, +11,9 % juntando las dos fases). Las entradas de 2025-26 siguen sin mirar.
 4. Sin querer: el Menos de la NFL al aire libre sin ningún filtro dio +10,0 % de oct-2020 a jun-2024 (n 698, z 3,0). No estaba escrito antes y no es una regla.
