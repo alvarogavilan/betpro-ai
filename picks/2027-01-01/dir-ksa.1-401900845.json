@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 1.97,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ksa.1",
   "evento": "401900845",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.92,
   "cuotaMenosNeta": 1.9
  },
- "papel": true
+ "papel": true,
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 5', 12') · aviso en el min 25",
+ "liquidado": "2027-01-01T13:55:50.633Z"
 }
