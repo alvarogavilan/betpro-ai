@@ -1,0 +1,5 @@
+comprobación con el viento de antes: corr 1.0
+partidos 1173 desv viento 7.2 temp 3.8
+REGLA n 157 ROI +8.9% z 1.22 acierta 57% | 2021-23 n 87 ROI +17.2% z 1.69 acierta 61% | 2024-25 n 70 ROI -1.4% z -0.14 acierta 51% | media peor n 157 ROI +0.6% z 0.08 acierta 52%
+control todo Menos n 1173 ROI -0.5% z -0.18 acierta 52% | S ≥ 1 Menos n 167 ROI -4.0% z -0.58 acierta 50% | S ≥ 1 Más n 167 ROI -4.9% z -0.72 acierta 50%
+{2021: 'n 24 ROI +33.7% z 2.20 acierta 70%', 2022: 'n 13 ROI +34.9% z 1.53 acierta 69%', 2023: 'n 50 ROI +4.7% z 0.34 acierta 55%', 2024: 'n 32 ROI +8.7% z 0.63 acierta 56%', 2025: 'n 38 ROI -9.9% z -0.71 acierta 47%'}

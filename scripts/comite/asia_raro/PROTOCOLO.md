@@ -1,0 +1,13 @@
+# Tiempo raro en el béisbol de Corea y Japón (1/01/2027, escrito ANTES de mirar resultados)
+Idea: lo que funciona en EE. UU. no es el calor ni el viento, sino que sean raros para ese campo y esas fechas.
+Datos: calendarios oficiales KBO y NPB 2015-26, tiempo medido por horas en cada estadio (Open-Meteo), y precio real de Kalshi solo en 2026 (885 partidos).
+**Paso 1, sin dinero (2015-2025):** carreras menos lo esperable (media de liga y año, estadio, y los dos equipos en los 60 días anteriores), en campos abiertos. Rareza = temperatura de las 3 primeras horas menos la normal del estadio (±12 días, otros años, misma hora). Grupos: ≤ −6, −6 a −4, −4 a −2, ±2, 2 a 4, 4 a 6, ≥ 6 °C. Las cúpulas son el control. Viento: eje aprendido por estadio en 2015-20 y comprobado en 2021-25.
+Se sigue solo si un grupo con ≥ 30 partidos al año se aleja ≥ 0,6 carreras de lo esperable, con z ≥ 2, en 2015-20 y en 2021-25 por separado. Menos de 0,6 no paga el margen de la casa.
+**Paso 2, una vez:** ese grupo contra el precio de 2026: compra al precio de venta con comisión, y también a cuota 1,87 con la línea de Kalshi. Aprueba con n ≥ 100, ROI > 0 y z ≥ 2. Con menos, papel.
+Ojo: es tiempo medido, no previsto: a favor de la idea.
+
+## Resultado del paso 1 y anexo (escrito antes de abrir los precios de 2026)
+Temperatura sola: +0,10 carreras por °C raro (z 6,0; cúpulas −0,01), pero ningún grupo llega a 0,6 en las dos épocas: no pasa. Viento con eje aprendido en 2015-20: en 2021-25 correlación 0,073 (z 5,3), 5 % alto +0,77 y 5 % bajo −0,79 carreras.
+**Anexo: suma de los dos.** Previsión P (carreras de más) = coeficiente de la temperatura rara + eje de viento de cada estadio. Se aprende con 2015-20 y se comprueba en 2021-25, sin dinero: se busca el corte más bajo (entre 0,3, 0,4, 0,5 y 0,6) en el que los partidos con P ≥ corte y con P ≤ −corte se alejan ≥ 0,6 carreras, con z ≥ 2 cada lado. Si ninguno lo cumple, se cierra sin abrir precios. Si lo cumple, se reaprende con 2015-25 y se mira **una vez** en 2026: Más con P ≥ corte, Menos con P ≤ −corte, contra la línea de Kalshi a 1,87 y a precio de compra con comisión. Aprueba con n ≥ 100, ROI > 0 a 1,87 y z ≥ 2; con ROI > 0 sin llegar, papel; con ROI ≤ 0, no.
+**Resultado del anexo:** ningún corte cumple en los dos lados (el bajo se queda en z 1,2-1,3): **cerrado sin abrir los precios de 2026.** El lado alto es fuerte en 2021-25: P ≥ 0,4 → +0,88 carreras (n 337, z 3,2); P ≥ 0,5 → +1,48 (n 137, z 3,2).
+**Congelado para 2027:** modelo aprendido con 2015-25, P ≥ 0,4 → Más, con la previsión de la víspera (no el tiempo medido). Examen con los precios de Kalshi de 2027, a 1,87: n ≥ 100, ROI > 0 y z ≥ 2. Los precios de 2026 siguen sin mirar con esta regla y pueden servir de segundo examen independiente.

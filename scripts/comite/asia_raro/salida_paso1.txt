@@ -1,0 +1,20 @@
+partidos 17874 abiertos con tiempo 12470 desv. rareza °C 2.61 viento km/h 2.1 2.3
+abiertos  -99 a  -6 | +0.38 z +0.6 n 70 | -0.85 z -1.7 n 53
+abiertos   -6 a  -4 | -0.56 z -1.9 n 281 | -0.68 z -1.9 n 158
+abiertos   -4 a  -2 | -0.51 z -3.6 n 1056 | -0.16 z -0.9 n 605
+abiertos   -2 a   2 | +0.06 z +0.8 n 3680 | -0.07 z -0.9 n 2987
+abiertos    2 a   4 | +0.15 z +0.9 n 725 | +0.49 z +3.3 n 1045
+abiertos    4 a   6 | +0.35 z +0.9 n 183 | +0.32 z +1.3 n 388
+abiertos    6 a  99 | +0.07 z +0.1 n 36 | +1.02 z +2.2 n 136
+abiertos carreras por °C raro 0.103 z 6.0
+cúpulas  -99 a  -6 | +0.49 z +0.8 n 43 | +1.08 z +1.3 n 25
+cúpulas   -6 a  -4 | -0.11 z -0.3 n 135 | -0.12 z -0.3 n 79
+cúpulas   -4 a  -2 | -0.23 z -1.2 n 469 | -0.20 z -0.8 n 272
+cúpulas   -2 a   2 | +0.03 z +0.3 n 1370 | +0.02 z +0.2 n 1416
+cúpulas    2 a   4 | +0.35 z +1.3 n 292 | -0.16 z -0.9 n 455
+cúpulas    4 a   6 | +0.65 z +1.0 n 65 | -0.56 z -2.3 n 205
+cúpulas    6 a  99 | -0.80 z -0.9 n 19 | -0.01 z -0.0 n 55
+cúpulas carreras por °C raro -0.007 z -0.3
+viento, eje aprendido: correlación en 2021-25 0.073 z 5.3
+  previsto alto +0.77 z +2.6 n 265
+  previsto bajo -0.79 z -2.8 n 265
