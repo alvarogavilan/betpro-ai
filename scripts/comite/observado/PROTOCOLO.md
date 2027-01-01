@@ -18,3 +18,10 @@ Sirve para ANULAR si los desmentidos pierden (ROI < 0), n ≥ 60 y la diferencia
 
 ## Ampliación, escrita antes de mirarla (01/01/2027)
 En la segunda parte el frío raro universitario solo tenía 61 avisos porque la lista venía de los campos con orientación conocida, y el frío no la necesita. Se repite esa fila, igual, con todos los partidos universitarios (`trara/uni_x.pkl`, 179 avisos). Mismos grupos, mismo listón y mismo placebo. Nada más se toca.
+
+# Resultado (01/01/2027): ninguna aprueba; el CIEGO no se ha abierto
+- **Primera parte, 0 de 8.** Ninguna da z > 1 en las dos primeras fases. La sorpresa no predice el tanteo frente a la última línea en ningún deporte (z entre −1,15 y +1,92). La previsión de la víspera sí, incluso contra la última línea (MLB z +3,5; NFL −4,5; NCAAF −3,4; universitario +3,8).
+- En la MLB el observado del aeropuerto describe el viento oficial del campo igual que la previsión (0,57 y 0,56): no añade información. En temperatura, la línea se mueve con la sorpresa (z +5,7), aunque poco.
+- **Segunda parte: no sirve para anular ni para confirmar.** Ninguna diferencia llega a z 2. Vuelo desmentido +3,2 % (n 237): no pierde. Calor confirmado +10,1 % (n 397), diferencia z 1,60; desmentido −13,6 % con 52 casos. Contra y viento NFL: los desmentidos ganan igual o más. Frío raro ampliado: diferencia z 0,98 y el placebo parte igual.
+- **El placebo no es neutro**: «ayer − previsto hoy» lleva dentro la previsión con el signo cambiado, y por eso sale negativo. Solo vale para comparar.
+- **De paso:** viento NFL (previsto ≥ 10 mph → Menos, última línea) con el GFS original de la víspera en 2021-26, una sola previsión: +18,4 % a 1,87 (n 372, z por día 4,1), las seis temporadas ≥ 0. En 2006-19 repite el +2,1 % (n 747) ya conocido.

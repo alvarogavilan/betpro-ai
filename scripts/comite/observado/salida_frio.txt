@@ -1,0 +1,25 @@
+avisos 164 con observación 101
+
+observado · línea apertura: todos n  101 ac 63.4% ROI +18.5% z +1.98
+   confirmado  n   61 ac 67.2% ROI +25.9% z +2.27 {2024: 'n   13 ac 61.5% ROI +11.9% z +0.50', 2025: 'n   34 ac 61.8% ROI +16.6% z +1.15', 2026: 'n   14 ac 85.7% ROI +61.4% z +3.73'}
+   a medias    n   36 ac 58.3% ROI  +8.9% z +0.56 {2024: 'n   16 ac 68.8% ROI +27.3% z +1.48', 2025: 'n   12 ac 58.3% ROI +10.9% z +0.37', 2026: 'n 8'}
+   desmentido  n 4 
+   confirmado − resto +18.6 (z +0.98)
+
+observado · línea última: todos n  101 ac 63.4% ROI +18.4% z +1.96
+   confirmado  n   61 ac 68.9% ROI +28.7% z +2.68 
+   a medias    n   36 ac 55.6% ROI  +3.7% z +0.23 
+   desmentido  n 4 
+   confirmado − resto +26.2 (z +1.39)
+
+PLACEBO 24 h antes · línea apertura: todos n  101 ac 63.4% ROI +18.5% z +1.98
+   confirmado  n   39 ac 69.2% ROI +29.5% z +2.30 {2024: 'n   10 ac 70.0% ROI +27.4% z +1.29', 2025: 'n   22 ac 63.6% ROI +20.5% z +1.03', 2026: 'n 7'}
+   a medias    n   33 ac 72.7% ROI +34.9% z +2.41 {2024: 'n   12 ac 75.0% ROI +37.3% z +1.73', 2025: 'n   11 ac 72.7% ROI +37.2% z +1.75', 2026: 'n   10 ac 70.0% ROI +29.5% z +0.88'}
+   desmentido  n   29 ac 44.8% ROI -15.1% z -0.86 
+   confirmado − resto +18.0 (z +1.02)
+
+PLACEBO 24 h antes · línea última: todos n  101 ac 63.4% ROI +18.4% z +1.96
+   confirmado  n   39 ac 74.4% ROI +38.9% z +3.06 
+   a medias    n   33 ac 69.7% ROI +29.2% z +1.93 
+   desmentido  n   29 ac 41.4% ROI -21.6% z -1.36 
+   confirmado − resto +33.4 (z +1.90)
