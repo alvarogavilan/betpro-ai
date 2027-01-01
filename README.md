@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 18:40 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 19:14 UTC.
 
 ## Balance
 
@@ -20,6 +20,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2027-01-01 | ncaab | Saint Peter's Peacocks @ Quinnipiac Bobcats | Menos de 136,5 puntos (árbitros) | 1,57 | 50 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Colwyn Bay – Caernarfon | Menos de 3,5 goles del partido (iba 3-0, min 81) | 1,63 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Al Nassr – Al Hilal | Menos de 1,5 goles del partido (iba 0-1, min 82) | 1,55 | 0 € | ⏳  |  |
 | 2027-01-01 | directo | Burnley – Sheffield United | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 2,12 | 0 € | ❌ 0-2 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Al Nassr – Al Hilal | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
@@ -47,7 +51,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2027-01-01 | directo_lab | Norwich City – Lincoln City | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ✅ 3-0 | 0,00 € |
 | 2027-01-01 | directo_lab | Sheffield Wednesday – Huddersfield Town | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ✅ 1-1 | 0,00 € |
 | 2027-01-01 | directo_lab | Bristol City – West Ham United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 1-2 | 0,00 € |
-| 2027-01-01 | directo_lab | Penybont – Cambrian & Clydach | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Penybont – Cambrian & Clydach | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ❌ 4-0 | 0,00 € |
 | 2027-01-01 | directo_lab | Neom SC – Al Ahli | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ❌ 2-2 | 0,00 € |
 | 2027-01-01 | directo_lab | Wigan Athletic – Bradford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2027-01-01 | directo_lab | Newport County – Barnet | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
