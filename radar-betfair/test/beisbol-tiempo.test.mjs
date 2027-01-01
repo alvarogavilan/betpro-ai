@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, empuje, aperturaDe, normalDe, gfsVispera, REGLAS } from '../src/beisbol-tiempo.mjs';
+import { haciaFuera, mediaTemp, vientoEn, totalDe, preparar, texto, avisar, empuje, aperturaDe, normalDe, gfsVispera, formulaDe, REGLAS } from '../src/beisbol-tiempo.mjs';
 import { resultado, textoDia } from '../src/liquidador.mjs';
 import { leer } from '../src/registro.mjs';
 import { especialistaDe } from '../src/vigilante.mjs';
@@ -121,4 +121,24 @@ test('viento y frío a medias en el universitario: la suma llega al corte → Me
   { const x = L(); process.env.GFS_CAMPOS = path.join(x, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, uni: { '2027-04-10T18': { 126: nv - 7 } }, uniT: { '2027-04-10T18': { 126: nt - 5 } } })); const n = async (k, h) => (await import(`../src/beisbol-tiempo.mjs?antes${k}`)).avisar(L(), { ahora: new Date(h), f: red6, enviar: async (x) => { assert.ok(/míralo otra vez por la mañana/.test(x) && /MAÑANA/.test(x), x); return true; }, id: () => 14, sinc: () => {}, log: () => {}, pausa: () => false });
     assert.equal(await n(1, '2027-04-09T18:30:00Z'), 1); assert.equal(await n(2, '2027-04-09T08:30:00Z'), 0); delete process.env.GFS_CAMPOS; }   // la tarde anterior ya avisa
   M.length = 0; assert.equal(await con(6, -12, -5), 1); assert.ok(/VIENTO EN CONTRA/.test(M[0]));   // las dos a la vez: un solo aviso
+});
+
+test('fórmula de la línea alta: la cuenta congelada, sin viento cuenta 0 y nace en papel', () => {
+  assert.ok(Math.abs(formulaDe(12.8, 0, 0) + 0.1448) < 1e-9); assert.ok(Math.abs(formulaDe(14.8, 0) - (-0.1448 - 0.8794)) < 1e-9); assert.ok(formulaDe(14.5, 0, null) > REGLAS.formula.corte && formulaDe(15, 0, null) < REGLAS.formula.corte);
+  assert.ok(Math.abs(formulaDe(12.8, -5, -10) - (-0.1448 - 0.5422 - 1.3194)) < 1e-9); assert.equal(formulaDe(12.8, 0, -50), formulaDe(12.8, 0, -20));
+  assert.ok(pausaManual('BEISBOL_FORMULA', {})); const a = preparar({ clave: 'formula', id: '9', total: 15, inicio: '2027-02-27T18:05:00Z', local: 'L', visitante: 'V', ciudad: 'X', dato: -1.2 });
+  const t = texto(a, 50, 1, +T); assert.match(t, /MENOS de 16,5/); assert.ok(!/undefined|NaN|null/.test(t), t);
+});
+test('fórmula de la línea alta de principio a fin: en papel no manda nada ni calla a las otras; línea normal, nada', async () => {
+  const ini = '2027-02-27T18:05:00.000Z', n = normalDe(36.1, -86.8, ini), d = fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')); let enviados = 0;
+  const red = (total) => async (u) => ({ ok: true, json: async () => (u.includes('college-baseball/scoreboard') ? { events: [ev('70', 2, { fullName: 'Campo', address: { city: 'Nashville', state: 'TN' } }, [])] } : u.includes('scoreboard') ? { events: [] }
+    : u.includes('geocoding') ? { results: [{ admin1: 'Tennessee', latitude: 36.1, longitude: -86.8 }] } : u.includes('/odds') ? { items: [{ provider: { name: 'DraftKings' }, overUnder: total, underOdds: -115, open: { total: { american: '16' }, under: { american: '-110' } } }] } : {}) });
+  const con = async (k, total, sobra, pausa, l = fs.mkdtempSync(path.join(d, 'x'))) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: Object.fromEntries([...Array(72)].map((_, i) => [new Date(hora0 + i * 3600e3).toISOString().slice(0, 13), Array(400).fill(n + sobra)])) })); enviados = 0;
+    await (await import(`../src/beisbol-tiempo.mjs?formula${k}`)).avisar(l, { ahora: T, f: red(total), enviar: async () => { enviados++; return true; }, id: () => 1, sinc: () => {}, log: () => {}, pausa }); delete process.env.GFS_CAMPOS; return leer(l, 3000); };
+  const papel = (e) => pausaManual(e, {});
+  assert.equal((await con(1, 13, 0, papel)).length, 0);
+  const r = await con(2, 15.5, 0, papel); assert.equal(r.length, 1); assert.equal(especialistaDe(r[0]), 'BEISBOL_FORMULA'); assert.equal(r[0].papel, true); assert.equal(r[0].importe, 0); assert.equal(enviados, 0);
+  assert.equal(r[0].resolver.total, 15.5); assert.equal(r[0].resolver.viento, null); assert.deepEqual(r[0].resolver.casas[0], ['DraftKings', 15.5, -115, '16', '-110']);
+  const dos = await con(3, 15.5, -9, papel); assert.equal(enviados, 1); assert.deepEqual(dos.map(especialistaDe).sort(), ['BEISBOL_FORMULA', 'BEISBOL_RARO']);   // el frío raro avisa igual
+  await con(4, 15.5, -9, () => false); assert.equal(enviados, 1);   // si un día está aprobada, un solo aviso por partido
 });

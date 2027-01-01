@@ -20,6 +20,9 @@
 //  · suma:   universitario, viento raro / 10 mph + temperatura rara / 7,8 °C ≤ −1 sin que ninguna llegue sola a su corte → Menos (scripts/comite/suma_tiempo, 1/01/2027:
 //            2024-26 +26,7 %, n 234, z 4,71; 2026 a ciegas +19,6 %, n 54; con las normales de este motor +17,8 %, n 239, z 3,23; pasa los siete intentos de
 //            tumbarla). ACTIVA con 50 €. Si el frío raro o el viento en contra ya avisaron de ese partido, no repite. Misma parada que el raro.
+//  · formula: universitario, línea alta + temperatura rara + viento raro en una sola cuenta (carreras de más o de menos que espera frente a la línea) ≤ −1 → Menos
+//            (scripts/comite/linea_rara, 1/01/2027: fuera de su año +23 / +18 / +20 % sin los que ya avisan las otras, n 648). EN PAPEL: las piezas se eligieron viendo
+//            los tres años y el único examen limpio (2023) tiene pocas apuestas. Pasa a dinero con ≥ 60 nuevas de 2027, ROI ≥ 5 % y z ≥ 1; se cierra con ≥ 100 y ROI ≤ 0.
 // Avisa entre 1 y 7 horas antes (el calor, entre 3 y 22; el raro, el contra y la suma, entre 2 y 30: la línea baja tras abrir y a la apertura ganan 5-7 puntos más que al cierre), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +44,9 @@ export const REGLAS = {
     escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 71 }, { puntos: 1, cuotaMin: 1.58, acierto: 65 }, { puntos: 0, cuotaMin: 1.75, acierto: 59 }] },
   // Aciertos de la suma: los de un partido cualquiera (67, 61 y 54 %) + un TERCIO de la ventaja vista (78, 74 y 68 %), un punto menos
   suma: { est: 'BEISBOL_SUMA', titulo: 'VIENTO Y FRÍO EN EL BÉISBOL', ico: '🌬️', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', horas: [2, 30], corte: -1,
+    escalera: [{ puntos: 2, cuotaMin: 1.48, acierto: 70 }, { puntos: 1, cuotaMin: 1.59, acierto: 65 }, { puntos: 0, cuotaMin: 1.78, acierto: 58 }] },
+  // Aciertos de la fórmula: los de un partido cualquiera (67, 61 y 54 %) + un TERCIO de la ventaja vista (76, 72 y 66 %). coef: [fijo, por carrera de línea sobre 12,8, por 5 °C raros, por 10 mph raros]
+  formula: { est: 'BEISBOL_FORMULA', titulo: 'LÍNEA DEMASIADO ALTA EN EL BÉISBOL', ico: '📐', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', horas: [2, 30], corte: -1, coef: [-0.1448, -0.4397, 0.5422, 1.3194],
     escalera: [{ puntos: 2, cuotaMin: 1.48, acierto: 70 }, { puntos: 1, cuotaMin: 1.59, acierto: 65 }, { puntos: 0, cuotaMin: 1.78, acierto: 58 }] },
   viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
     escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] },
@@ -128,6 +134,8 @@ export function gfsVispera(lat, lon, inicio, G = leerGfs(), N = NORMALES) {
   const km = (c) => Math.hypot((c[0] - lat) * 110.5, (c[1] - lon) * 111.3 * Math.cos((lat * Math.PI) / 180)); let i = 0; N.campos.forEach((c, k) => { if (km(c) < km(N.campos[i])) i = k; }); if (km(N.campos[i]) > 40) return null;
   return G.horas?.[horaGfs(inicio)]?.[i] ?? null;
 }
+/** Carreras de más (o de menos) que la fórmula congelada espera frente a la línea. Sin viento conocido, cuenta 0, como en el estudio. */
+export const formulaDe = (total, sobra, viento = 0, [a, l, t, v] = REGLAS.formula.coef) => a + l * (total - 12.8) + (t * sobra) / 5 + (v * Math.max(-20, Math.min(20, viento ?? 0))) / 10;
 /** Empuje previsto de la línea (carreras) por el calor y el viento; null si el campo o el mes no tienen normal. */
 export function empuje(campo, inicio, w, R = REGLAS.calor) {
   const mes = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date(inicio))), n = campo?.[4]?.[mes];
@@ -171,19 +179,25 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
       const c = !p.neutral && CONTRA[p.localId]; if (!c) continue; const a = norm(p.sede?.fullName), b = norm(c[0]);
       if (a && !(a.includes(b) || b.includes(a))) { log(`otra sede, se deja: ${p.local} en ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = (clave === 'suma' ? sumaDe : contraDe)(p.localId, p.inicio); if (!w || w.valor > R.corte) continue; dato = w.fuera; p.normal = w.normal; p.ciudad = c[0]; if (clave === 'suma') { p.grados = Math.round(w.temp); p.sobra = Math.round(w.sobra * 10) / 10; }
-    } else if (clave === 'frio' || clave === 'raro') {
+    } else if (clave === 'frio' || clave === 'raro' || clave === 'formula') {
       let a = p.sede?.address; if (!a?.city) a = (await js(f, `${CORE}/${R.liga}/seasons/${new Date(ahora).getUTCFullYear()}/teams/${p.localId}`).catch(() => ({}))).venue?.address;
       let g = await lugar(f, a?.city, a?.state); const h = !g && !p.neutral && CASAS[p.localId];
       if (h) { g = { latitude: h[0], longitude: h[1] }; const [city, state] = h[2].split(', '); a = { city, state }; }
       if (!g) continue; C.conSitio++;
-      if (clave === 'raro') { const n = normalDe(g.latitude, g.longitude, p.inicio); if (n == null) continue; dato = gfsVispera(g.latitude, g.longitude, p.inicio); if (dato == null || dato - n > R.corte) continue; p.sobra = Math.round((dato - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`; }
+      if (clave === 'formula') {
+        const n = normalDe(g.latitude, g.longitude, p.inicio), w = gfsVispera(g.latitude, g.longitude, p.inicio); if (n == null || w == null) continue;
+        const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items || [], to = totalDe(it) ?? totalDe(p.odds); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; }
+        const c = !p.neutral && CONTRA[p.localId], a1 = norm(p.sede?.fullName), b1 = norm(c?.[0]), vi = c && (!a1 || a1.includes(b1) || b1.includes(a1)) ? contraDe(p.localId, p.inicio) : null;
+        dato = formulaDe(to, w - n, vi?.valor); if (dato > R.corte) continue; p.sobra = Math.round((w - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`;
+        p.extra = { viento: vi ? Math.round(vi.valor * 10) / 10 : null, casas: it.slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]) };
+      } else if (clave === 'raro') { const n = normalDe(g.latitude, g.longitude, p.inicio); if (n == null) continue; dato = gfsVispera(g.latitude, g.longitude, p.inicio); if (dato == null || dato - n > R.corte) continue; p.sobra = Math.round((dato - n) * 10) / 10; p.ciudad = `${a.city}, ${a.state}`; }
       else { dato = mediaTemp(await prevision(f, g.latitude, g.longitude), p.inicio); if (dato == null || dato > R.max) continue; p.ciudad = `${a.city}, ${a.state}`; }
     } else {
       if (p.tipo !== 1) continue; const n = norm(p.sede?.fullName), g = Object.values(PARQUES).find((x) => n && (n.startsWith(norm(x[0])) || norm(x[0]).startsWith(n))); if (!g) continue; C.conSitio++;
       const w = vientoEn(await prevision(f, g[1], g[2]), p.inicio, g[3]); if (w == null || w > -R.min) continue; dato = -w; p.ciudad = g[0];
     }
     C.cumplen++; let to; if (R.mas) { const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items; to = aperturaDe(it) ?? totalDe(it); } else to = await linea(f, R.liga, p); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; } C.conLinea++;
-    out.push({ clave, id: p.id, inicio: p.inicio, local: p.local, visitante: p.visitante, ciudad: p.ciudad, total: to, sobra: p.sobra, ...(p.normal != null ? { normal: p.normal, grados: p.grados } : {}), dato: Math.round(dato * 10) / 10 });
+    out.push({ clave, id: p.id, inicio: p.inicio, local: p.local, visitante: p.visitante, ciudad: p.ciudad, total: to, sobra: p.sobra, ...(p.normal != null ? { normal: p.normal, grados: p.grados } : {}), dato: Math.round(dato * 10) / 10, ...(p.extra ? { extra: p.extra } : {}) });
   }
   log(`${clave}: ${JSON.stringify(C)}`); return out;
 }
@@ -197,12 +211,12 @@ export function texto(a, importe, num = null, ahora = Date.now()) {
     `🎯 <b>${R.mas ? 'MÁS' : 'MENOS'} de ${coma(m.linea)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
     `<b>DÓNDE</b>\n🟢 <b>Bet365</b> → ${R.ruta} → partido → Total de carreras (alternativos)\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(m.cuotaMin)} o más\n${R.mas ? 'Si te dan una línea más baja con esa cuota, mejor. Más alta, no.' : 'Si te dan una línea más alta con esa cuota, mejor. Más baja, no.'}\n\n` +
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>${R.mas ? 'Más' : 'Menos'} de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n${R.liga === 'college-baseball' && Date.parse(p.inicio) - ahora > 12 * 3600e3 ? '⏰ Cuanto antes, mejor: la línea suele bajar. Si Bet365 aún no tiene el partido, míralo otra vez por la mañana.\n' : ''}\n` +
-    (p.clave === 'suma' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra <= -1 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(-p.sobra))} menos de lo normal` : ''}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'contra' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'vuelo' ? `💨 Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra >= 3 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(p.sobra))} más de lo normal` : ''}. La bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'raro' ? `🧊 Por qué: se esperan ${coma(Math.round(p.dato))} °C, unos ${coma(Math.round(-p.sobra))} menos de lo normal en ese campo y estas fechas. Con frío la bola vuela menos y la casa no baja bastante la línea.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
+    (p.clave === 'formula' ? `📐 Por qué: la casa ha puesto la línea en ${coma(p.total)} carreras y, con el tiempo que se espera, ahí se suelen anotar menos. Las líneas tan altas se quedan cortas casi siempre porque unas pocas palizas inflan la media.` : p.clave === 'suma' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra <= -1 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(-p.sobra))} menos de lo normal` : ''}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'contra' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'vuelo' ? `💨 Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra >= 3 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(p.sobra))} más de lo normal` : ''}. La bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'raro' ? `🧊 Por qué: se esperan ${coma(Math.round(p.dato))} °C, unos ${coma(Math.round(-p.sobra))} menos de lo normal en ese campo y estas fechas. Con frío la bola vuela menos y la casa no baja bastante la línea.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
 }
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a, R = REGLAS[p.clave];
   return { id: `beis-${p.id}-${p.clave}`, tipo: 'beisbol', especialista: R.est, enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`, seleccion: `${R.mas ? 'Más' : 'Menos'} de ${coma(m.linea)} carreras (${p.clave})`, cuota: m.cuotaMin, importe, estado: 'pendiente',
-    resolver: { evento: p.id, liga: R.liga, ...(R.mas ? { lado: 'OVER' } : {}), linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total } };
+    resolver: { evento: p.id, liga: R.liga, ...(R.mas ? { lado: 'OVER' } : {}), linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total, ...(p.extra ? { sobra: p.sobra, ...p.extra } : {}) } };
 }
 /** En primavera un partido cortado antes de 9 entradas se devuelve; en el universitario la paliza (7 entradas) cuenta. */
 export const nulo = (j, R) => R.liga === 'mlb' && Number(j?.header?.competitions?.[0]?.status?.period || 9) < 9;
@@ -211,7 +225,7 @@ export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, 
   for (const clave of Object.keys(REGLAS)) {
     let xs = []; try { xs = await buscar(clave, +ahora, f, log); } catch (e) { log(`${clave}: ${e.message}`); }
     for (const p of xs) {
-      const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; const gemelas = { calor: ['vuelo'], vuelo: ['calor'], raro: ['contra', 'suma'], contra: ['raro', 'suma'], suma: ['raro', 'contra'] }[clave] || []; if (gemelas.some((g) => hechos.has(`beis-${p.id}-${g}`))) continue; hechos.add(r.id);
+      const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; const gemelas = { calor: ['vuelo'], vuelo: ['calor'], raro: ['contra', 'suma'], contra: ['raro', 'suma'], suma: ['raro', 'contra'], formula: q ? [] : ['raro', 'contra', 'suma'] }[clave] || []; if (['raro', 'contra', 'suma'].includes(clave) && !pausa(REGLAS.formula.est)) gemelas.push('formula'); /* en papel, la fórmula ni estorba ni se calla */ if (gemelas.some((g) => hechos.has(`beis-${p.id}-${g}`))) continue; hechos.add(r.id);
       if (prueba) { log(texto(a, importe, 1, +ahora).replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
       if (q) { anotar(libro, [{ ...r, papel: true }]); papel++; continue; }
       const num = siguienteNumero(libro, ahora); if (!(await enviar(texto(a, importe, num, +ahora), { intentos: 2 }))) { log(`Telegram no respondió: ${r.id}`); continue; }

@@ -1,0 +1,10 @@
+desv diferencia 2024 6.18 | acierto del favorito 0.643
+cortes 3.99 6.75
+UNI débil bajo → Más {2024: 'n   187 ROI  -6.7% z -0.95', 2025: 'n   267 ROI -13.7% z -2.38'}
+UNI débil alto → Menos {2024: 'n   190 ROI  -0.7% z -0.11', 2025: 'n   196 ROI  +2.1% z +0.31'}
+UNI todos → Más {2024: 'n  1869 ROI -16.8% z -7.22', 2025: 'n  1764 ROI -17.6% z -7.68'}
+fútbol 111097 {'E': 68812, 'C': 26664, 'L': 15621} {'count': 111097.0, 'mean': 1.07, 'std': 0.46, 'min': -135.58, '25%': 0.95, '50%': 1.08, '75%': 1.21, 'max': 1.9}
+FÚTBOL débil ≤ 0.55 Más {'E': 'n   542 ROI  -4.2% z -1.20', 'L': 'n    91 ROI  -6.5% z -0.82'} | Bet365 {'E': 'n    71 ROI -10.1% z -1.04', 'L': 'n    91 ROI  -6.4% z -0.81'}
+FÚTBOL débil ≤ 0.65 Más {'E': 'n  1717 ROI  -3.5% z -1.76', 'L': 'n   319 ROI  -7.4% z -1.65'} | Bet365 {'E': 'n   267 ROI  +7.4% z +1.52', 'L': 'n   319 ROI  -7.2% z -1.61'}
+FÚTBOL débil ≤ 0.75 Más {'E': 'n  4201 ROI  -4.5% z -3.32', 'L': 'n   891 ROI  -1.7% z -0.59'} | Bet365 {'E': 'n   743 ROI  -2.2% z -0.69', 'L': 'n   890 ROI  -1.5% z -0.53'}
+FÚTBOL débil ≥ 1.45 Menos {'E': 'n  1383 ROI  -9.3% z -2.93', 'L': 'n   264 ROI -16.4% z -2.36'} | Bet365 {'E': 'n   330 ROI  +1.4% z +0.20', 'L': 'n   262 ROI -16.4% z -2.36'}

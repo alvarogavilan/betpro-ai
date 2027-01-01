@@ -1,0 +1,15 @@
+fórmula {'a': np.float64(-0.156), 'linea': np.float64(-0.364), 'rareza_linea': np.float64(-0.153), 'temp/5': np.float64(0.54), 'viento/10': np.float64(1.326)}
+corr fuera de su año {2024: np.float64(0.179), 2025: np.float64(0.217), 2026: np.float64(0.194)}
+|P| ≥ 0.5 Menos: total n  1771 ROI +15.9% z +7.34 | {2024: 'n   809 ROI +15.9% z +5.02', 2025: 'n   608 ROI +17.7% z +4.92', 2026: 'n   354 ROI +12.8% z +2.50'} | sin lo activo n  1364 ROI +13.8% z +5.80 | media peor n  1771 ROI +10.4% z +4.96
+|P| ≥ 0.5 Más: total n  1258 ROI  +3.6% z +1.39 | {2024: 'n   333 ROI +11.9% z +2.26', 2025: 'n   539 ROI  -2.5% z -0.66', 2026: 'n   386 ROI  +5.0% z +1.10'} | sin lo activo n  1250 ROI  +3.6% z +1.36 | media peor n  1258 ROI  -3.8% z -1.45
+|P| ≥ 1 Menos: total n   968 ROI +21.9% z +7.33 | {2024: 'n   421 ROI +22.3% z +4.80', 2025: 'n   362 ROI +21.5% z +4.68', 2026: 'n   185 ROI +21.6% z +3.02'} | sin lo activo n   638 ROI +19.3% z +5.48 | media peor n   968 ROI +15.9% z +5.49
+|P| ≥ 1 Más: total n   663 ROI  +6.0% z +1.53 | {2024: 'n   136 ROI +21.6% z +2.55', 2025: 'n   306 ROI  -1.9% z -0.35', 2026: 'n   221 ROI  +7.3% z +1.04'} | sin lo activo n   659 ROI  +5.8% z +1.48 | media peor n   663 ROI  -0.4% z -0.10
+|P| ≥ 1.5 Menos: total n   466 ROI +24.4% z +5.79 | {2024: 'n   190 ROI +23.1% z +3.96', 2025: 'n   193 ROI +22.8% z +3.22', 2026: 'n    83 ROI +31.2% z +3.10'} | sin lo activo n   229 ROI +23.1% z +4.14 | media peor n   466 ROI +20.6% z +4.82
+|P| ≥ 1.5 Más: total n   286 ROI +18.9% z +3.64 | {2024: 'n    50 ROI +35.7% z +3.05', 2025: 'n   152 ROI +10.8% z +1.59', 2026: 'n    84 ROI +23.5% z +2.28'} | sin lo activo n   286 ROI +18.9% z +3.64 | media peor n   286 ROI +12.5% z +2.55
+|P| ≥ 2 Menos: total n   197 ROI +37.3% z +5.05 | {2024: 'n    69 ROI +37.4% z +3.79', 2025: 'n    88 ROI +31.7% z +2.43', 2026: 'n    40 ROI +49.5% z +4.18'} | sin lo activo n    53 ROI +44.0% z +3.79 | media peor n   197 ROI +35.6% z +4.77
+|P| ≥ 2 Más: total n   111 ROI +21.3% z +2.57 | {2024: 'n     9 ROI  +0.5% z +0.02', 2025: 'n    72 ROI +21.3% z +2.24', 2026: 'n    30 ROI +27.8% z +1.47'} | sin lo activo n   111 ROI +21.3% z +2.57 | media peor n   111 ROI +15.8% z +2.03
+CIERRE Menos P ≤ -1 n   563 ROI +20.1% z +4.92 {2024: 'n   127 ROI +25.7% z +3.45', 2025: 'n   245 ROI +17.2% z +2.71', 2026: 'n   191 ROI +20.1% z +2.76'}
+CIERRE Menos P ≤ -1.5 n   264 ROI +27.6% z +5.14 {2024: 'n    54 ROI +28.5% z +2.60', 2025: 'n   113 ROI +28.7% z +3.91', 2026: 'n    97 ROI +25.8% z +2.51'}
+INFORMATIVO D≥1,5 Menos {2024: 'n   115 ROI  +5.0% z +0.64', 2025: 'n   297 ROI +19.2% z +4.09', 2026: 'n   110 ROI  +8.4% z +0.87'}
+  al cierre {2024: 'n    18 ROI  -7.3% z -0.45', 2025: 'n   143 ROI  +2.0% z +0.29', 2026: 'n   132 ROI  +4.5% z +0.61'}
+  rareza 2.5 corrige al cierre -0.64 resultado−línea -1.33
