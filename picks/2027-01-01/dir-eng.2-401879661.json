@@ -1,0 +1,26 @@
+{
+ "id": "dir-eng.2-401879661",
+ "tipo": "directo",
+ "enviado": "2027-01-01T15:26:08.593Z",
+ "inicio": "2027-01-01T15:26:08.593Z",
+ "partido": "Middlesbrough – Preston North End",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.07,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401879661",
+  "dia": "2027-01-01",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Middlesbrough vs Preston",
+  "cuota": 1.69,
+  "cuotaNeta": 1.68,
+  "importe": 19,
+  "cuotaMenos": 2.32,
+  "cuotaMenosNeta": 2.29
+ },
+ "papel": true
+}
