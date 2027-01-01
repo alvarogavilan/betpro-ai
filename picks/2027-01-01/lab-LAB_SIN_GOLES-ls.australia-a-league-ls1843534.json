@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.australia-a-league-ls1843534",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T05:38:20.186Z",
+ "inicio": "2027-01-01T05:38:20.186Z",
+ "partido": "Auckland FC – Adelaide United",
+ "seleccion": "Menos de 3,5 goles del partido (iba 1-2, min 80)",
+ "cuota": 1.68,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.australia-a-league",
+  "evento": "ls1843534",
+  "dia": "2027-01-01",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
