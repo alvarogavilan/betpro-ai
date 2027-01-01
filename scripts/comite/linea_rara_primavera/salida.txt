@@ -1,0 +1,4 @@
+partidos 1173 línea media 9.86
+REGLA F ≤ −1 Menos n 228 ROI +20.7% z 3.20 acierta 63% | 2021-23 n 126 ROI +26.4% z 2.99 acierta 66% | 2024-25 n 102 ROI +13.6% z 1.44 acierta 60% | media peor n 228 ROI +13.8% z 2.21 acierta 60%
+{2021: 'n 33 ROI +37.3% z 2.52 acierta 72%', 2022: 'n 23 ROI +9.7% z 0.48 acierta 57%', 2023: 'n 70 ROI +26.8% z 2.12 acierta 67%', 2024: 'n 47 ROI +21.5% z 1.43 acierta 64%', 2025: 'n 55 ROI +6.9% z 0.58 acierta 56%'}
+control todo Menos n 1173 ROI -0.5% z -0.18 acierta 52% | F ≥ 1 Más n 153 ROI +10.6% z 1.41 acierta 58% | corr 0.152

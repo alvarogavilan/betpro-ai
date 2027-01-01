@@ -1,6 +1,7 @@
 # Frío raro en el universitario → Menos (con dinero, febrero a junio; lee el GFS original de la víspera). Béisbol con frío (universitario) y viento en contra (primavera de la MLB) → Menos; MLB con calor anormal → Más (con dinero). radar-betfair/src/beisbol-tiempo.mjs
 # Universitario con viento en contra raro para ese campo → Menos (con dinero, febrero a junio, con el mismo GFS).
 # MLB con viento a favor (y calor) raros para ese campo → Más (con dinero, con el mismo GFS).
+# Pretemporada de la MLB: línea, temperatura y viento en una cuenta → Menos (con dinero, febrero y marzo, con el mismo GFS).
 # Las reglas en pausa solo apuntan en papel. De febrero a octubre, varias pasadas: el calor avisa entre 3 y 22 h antes.
 name: beisbol-tiempo
 on:

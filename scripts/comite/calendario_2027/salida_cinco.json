@@ -8,6 +8,7 @@
   "raro": 64,
   "contra": 107,
   "suma": 96,
+  "primavera": 47,
   "cero": 45,
   "vuelo": 78
  },
@@ -20,6 +21,7 @@
   "raro": 3200,
   "contra": 5350,
   "suma": 4800,
+  "primavera": 2350,
   "cero": 2250,
   "vuelo": 3900
  },
@@ -32,28 +34,124 @@
     "verde": 67
    },
    "2": {
-    "media": 319,
-    "malo": -309,
-    "bueno": 910,
-    "verde": 74
+    "media": 339,
+    "malo": -312,
+    "bueno": 975,
+    "verde": 75
    },
    "3": {
-    "media": 344,
-    "malo": -287,
-    "bueno": 946,
-    "verde": 77
+    "media": 429,
+    "malo": -248,
+    "bueno": 1106,
+    "verde": 79
    },
    "4": {
-    "media": 321,
+    "media": 323,
     "malo": -175,
     "bueno": 875,
     "verde": 78
    },
    "5": {
-    "media": 233,
+    "media": 231,
     "malo": -225,
     "bueno": 675,
     "verde": 71
+   },
+   "6": {
+    "media": 86,
+    "malo": -225,
+    "bueno": 375,
+    "verde": 60
+   },
+   "7": {
+    "media": 40,
+    "malo": -125,
+    "bueno": 250,
+    "verde": 65
+   },
+   "8": {
+    "media": 70,
+    "malo": -225,
+    "bueno": 300,
+    "verde": 57
+   },
+   "9": {
+    "media": 152,
+    "malo": -275,
+    "bueno": 550,
+    "verde": 70
+   },
+   "10": {
+    "media": 30,
+    "malo": -225,
+    "bueno": 300,
+    "verde": 51
+   },
+   "11": {
+    "media": 379,
+    "malo": -454,
+    "bueno": 1217,
+    "verde": 72
+   },
+   "12": {
+    "media": 202,
+    "malo": -447,
+    "bueno": 808,
+    "verde": 68
+   }
+  },
+  "anual": {
+   "media": 2450,
+   "malo": 488,
+   "bueno": 4428,
+   "verde": 94
+  },
+  "al_mes": 204,
+  "metodos": {
+   "viento": 119,
+   "arbitros": 569,
+   "pista": 76,
+   "descanso": 330,
+   "calor": 277,
+   "raro": 160,
+   "contra": 348,
+   "suma": 218,
+   "primavera": 105,
+   "cero": 112,
+   "vuelo": 136
+  }
+ },
+ "prudente_sin_madrugada": {
+  "meses": {
+   "1": {
+    "media": 75,
+    "malo": -290,
+    "bueno": 410,
+    "verde": 64
+   },
+   "2": {
+    "media": 223,
+    "malo": -257,
+    "bueno": 671,
+    "verde": 72
+   },
+   "3": {
+    "media": 374,
+    "malo": -236,
+    "bueno": 996,
+    "verde": 79
+   },
+   "4": {
+    "media": 327,
+    "malo": -175,
+    "bueno": 875,
+    "verde": 78
+   },
+   "5": {
+    "media": 240,
+    "malo": -225,
+    "bueno": 675,
+    "verde": 72
    },
    "6": {
     "media": 88,
@@ -68,147 +166,53 @@
     "verde": 65
    },
    "8": {
-    "media": 68,
+    "media": 69,
     "malo": -225,
     "bueno": 300,
     "verde": 57
    },
    "9": {
-    "media": 150,
+    "media": 147,
     "malo": -275,
     "bueno": 550,
     "verde": 70
    },
    "10": {
-    "media": 30,
+    "media": 32,
     "malo": -225,
     "bueno": 300,
     "verde": 51
    },
    "11": {
-    "media": 378,
-    "malo": -457,
-    "bueno": 1217,
-    "verde": 72
+    "media": 210,
+    "malo": -426,
+    "bueno": 823,
+    "verde": 67
    },
    "12": {
-    "media": 202,
-    "malo": -447,
-    "bueno": 808,
-    "verde": 68
+    "media": 108,
+    "malo": -366,
+    "bueno": 554,
+    "verde": 64
    }
   },
   "anual": {
-   "media": 2344,
-   "malo": 413,
-   "bueno": 4274,
+   "media": 1934,
+   "malo": 315,
+   "bueno": 3552,
    "verde": 94
   },
-  "al_mes": 195,
+  "al_mes": 161,
   "metodos": {
-   "viento": 119,
-   "arbitros": 569,
-   "pista": 76,
-   "descanso": 330,
-   "calor": 277,
-   "raro": 160,
-   "contra": 348,
-   "suma": 218,
-   "cero": 111,
-   "vuelo": 136
-  }
- },
- "prudente_sin_madrugada": {
-  "meses": {
-   "1": {
-    "media": 75,
-    "malo": -290,
-    "bueno": 410,
-    "verde": 64
-   },
-   "2": {
-    "media": 204,
-    "malo": -261,
-    "bueno": 656,
-    "verde": 72
-   },
-   "3": {
-    "media": 295,
-    "malo": -232,
-    "bueno": 842,
-    "verde": 77
-   },
-   "4": {
-    "media": 325,
-    "malo": -175,
-    "bueno": 875,
-    "verde": 78
-   },
-   "5": {
-    "media": 237,
-    "malo": -225,
-    "bueno": 675,
-    "verde": 72
-   },
-   "6": {
-    "media": 87,
-    "malo": -225,
-    "bueno": 375,
-    "verde": 60
-   },
-   "7": {
-    "media": 42,
-    "malo": -125,
-    "bueno": 250,
-    "verde": 65
-   },
-   "8": {
-    "media": 68,
-    "malo": -225,
-    "bueno": 300,
-    "verde": 57
-   },
-   "9": {
-    "media": 150,
-    "malo": -275,
-    "bueno": 550,
-    "verde": 70
-   },
-   "10": {
-    "media": 33,
-    "malo": -225,
-    "bueno": 300,
-    "verde": 51
-   },
-   "11": {
-    "media": 218,
-    "malo": -418,
-    "bueno": 824,
-    "verde": 68
-   },
-   "12": {
-    "media": 101,
-    "malo": -372,
-    "bueno": 552,
-    "verde": 63
-   }
-  },
-  "anual": {
-   "media": 1837,
-   "malo": 262,
-   "bueno": 3401,
-   "verde": 93
-  },
-  "al_mes": 153,
-  "metodos": {
-   "viento": 126,
-   "arbitros": 236,
-   "pista": 78,
-   "descanso": 134,
-   "calor": 288,
-   "raro": 159,
-   "contra": 348,
-   "suma": 222,
+   "viento": 120,
+   "arbitros": 240,
+   "pista": 75,
+   "descanso": 135,
+   "calor": 287,
+   "raro": 158,
+   "contra": 355,
+   "suma": 213,
+   "primavera": 107,
    "cero": 111,
    "vuelo": 135
   }
@@ -216,22 +220,22 @@
  "pasado": {
   "meses": {
    "1": {
-    "media": 515,
+    "media": 512,
     "malo": -95,
     "bueno": 1128,
     "verde": 84
    },
    "2": {
-    "media": 1136,
-    "malo": 428,
-    "bueno": 1838,
+    "media": 1221,
+    "malo": 455,
+    "bueno": 1962,
     "verde": 98
    },
    "3": {
-    "media": 1362,
-    "malo": 629,
-    "bueno": 2047,
-    "verde": 99
+    "media": 1756,
+    "malo": 926,
+    "bueno": 2537,
+    "verde": 100
    },
    "4": {
     "media": 1225,
@@ -240,31 +244,31 @@
     "verde": 99
    },
    "5": {
-    "media": 866,
+    "media": 870,
     "malo": 310,
     "bueno": 1450,
     "verde": 97
    },
    "6": {
-    "media": 240,
-    "malo": -128,
+    "media": 238,
+    "malo": -130,
     "bueno": 638,
     "verde": 78
    },
    "7": {
-    "media": 108,
+    "media": 110,
     "malo": -182,
     "bueno": 394,
-    "verde": 76
+    "verde": 77
    },
    "8": {
-    "media": 195,
+    "media": 193,
     "malo": -117,
     "bueno": 555,
     "verde": 73
    },
    "9": {
-    "media": 490,
+    "media": 487,
     "malo": -21,
     "bueno": 1024,
     "verde": 87
@@ -276,36 +280,37 @@
     "verde": 70
    },
    "11": {
-    "media": 1176,
-    "malo": 127,
+    "media": 1181,
+    "malo": 124,
     "bueno": 2189,
     "verde": 94
    },
    "12": {
-    "media": 618,
-    "malo": -117,
-    "bueno": 1389,
+    "media": 616,
+    "malo": -116,
+    "bueno": 1388,
     "verde": 84
    }
   },
   "anual": {
-   "media": 8058,
-   "malo": 5905,
-   "bueno": 10213,
+   "media": 8535,
+   "malo": 6381,
+   "bueno": 10734,
    "verde": 100
   },
-  "al_mes": 671,
+  "al_mes": 711,
   "metodos": {
-   "viento": 511,
-   "arbitros": 1453,
-   "pista": 319,
-   "descanso": 1202,
-   "calor": 817,
-   "raro": 645,
-   "contra": 1551,
-   "suma": 863,
-   "cero": 399,
-   "vuelo": 298
+   "viento": 502,
+   "arbitros": 1452,
+   "pista": 321,
+   "descanso": 1200,
+   "calor": 815,
+   "raro": 647,
+   "contra": 1562,
+   "suma": 853,
+   "primavera": 485,
+   "cero": 403,
+   "vuelo": 295
   }
  }
 }
