@@ -1479,3 +1479,9 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - Viento raro / 10 mph + temperatura rara / 7,8 °C ≤ −1 sin que ninguna llegue sola. +26,7 % (n 234, z 4,71), 2026 a ciegas +19,6 % (n 54, z 1,90); con las normales del motor +17,8 % (n 239, z 3,23). Pasa los siete intentos de tumbarla. Décimo método: BEISBOL_SUMA, 50 €.
 - Las dos líneas juntas en baloncesto y fútbol americano: 13 variantes, 0 aprueban.
 - Calendario: +195 €/mes prudente (+2.344 €/año, 94 de 100 años en verde), +671 € si se repitiera el pasado.
+
+## Más dinero al mes: cuatro estudios (1/01/2027, tarde)
+- **Cuándo apostar en el universitario:** apertura frente a cierre, mismos partidos: viento en contra +32,7 / +27,2 % (n 186), frío raro +30,5 / +23,9 % (n 86), suma +30,0 / +24,2 % (n 146). El aviso pasa de 14 a 30 horas antes.
+- **MLB, cada campo aprende su viento** (`../mlb_campo_propio/`): Menos +8,4 % (n 847, z 2,68), falla la prueba de media carrera peor (−2,7 %): papel. Más no mejora al índice activo. Todo sumado (árbitro, estadio, equipos, línea): peor.
+- **Corea y Japón** (`../asia_raro/`): el tiempo raro mueve las carreras (+0,10 por °C, z 6,0; cúpulas 0). Examen con precios en 2027.
+- **Pretemporada MLB, suma** (`../suma_primavera/`): +8,9 % (n 157, z 1,22), 2024-25 en negativo: papel.

@@ -1,0 +1,13 @@
+1 total n  847 ROI  +8.4% z +2.68
+2 cuota real n  814 ROI  +7.7% z +2.41 media 1.917
+3 media peor n  847 ROI  -2.7% z -0.86
+4 n  744 ROI  +4.7% z +1.41
+7 cierre n  847 ROI  +2.4% z +0.75 mov -0.28
+8 n  497 ROI  +5.8% z +1.46 | n  350 ROI +12.3% z +2.38
+por mes {4: 'n  183 ROI  +1.7% z +0.26', 5: 'n  220 ROI  +3.4% z +0.56', 6: 'n  137 ROI +14.8% z +1.90', 7: 'n   95 ROI +21.7% z +2.37', 8: 'n   92 ROI  +3.4% z +0.35', 9: 'n  120 ROI +14.1% z +1.61'}
+por año {2014: 'n   82 ROI  -3.2% z -0.37', 2015: 'n   85 ROI  +6.9% z +0.73', 2016: 'n   72 ROI  +8.4% z +0.71', 2017: 'n   87 ROI +12.3% z +1.16', 2018: 'n  100 ROI  +5.3% z +0.66', 2019: 'n   71 ROI  +4.8% z +0.51', 2021: 'n   65 ROI +19.1% z +1.78', 2024: 'n   82 ROI +23.4% z +2.26', 2025: 'n  111 ROI  -2.2% z -0.22', 2026: 'n   92 ROI +14.9% z +1.57'}
+campos {4: 66, 3289: 85, 5: 88, 3: 92, 3313: 96, 2889: 123} mejor 3289
+frío raro medio °F -10.0 viento -6.0 | sin frío (dt>-3) n  119 ROI  +1.9% z +0.22 | viento no en contra (dw>-3) n  211 ROI  -1.4% z -0.23
+aciertos 0,+1,+2 [np.float64(56.8), np.float64(65.7), np.float64(74.3)] todos [np.float64(50.5), np.float64(60.0), np.float64(68.4)] control todo Menos n 16540 ROI  -3.5% z -4.76
+5 normal de años anteriores n 1057 ROI  +7.1% z +2.57 | 2021-26 n  404 ROI  +8.0% z +1.71
+6 azar: media -4.5%, lo superan 0.0% de 300
