@@ -25,7 +25,7 @@
 //            los tres años y el único examen limpio (2023) tiene pocas apuestas. Pasa a dinero con ≥ 60 nuevas de 2027, ROI ≥ 5 % y z ≥ 1; se cierra con ≥ 100 y ROI ≤ 0.
 //  · primavera: pretemporada de la MLB, la misma fórmula con el centro de la línea de esta liga (scripts/comite/linea_rara_primavera, 1/01/2027: copiada del universitario sin
 //            tocar un número, 2021-25 +20,7 %, n 228, z por día 3,20, los cinco años en verde; pasa los seis intentos de tumbarla). ACTIVA con 50 €. Misma parada que el raro.
-// Avisa entre 1 y 7 horas antes (el calor, entre 3 y 22; el raro, el contra y la suma, entre 2 y 30: la línea baja tras abrir y a la apertura ganan 5-7 puntos más que al cierre), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
+// Avisa entre 1 y 7 horas antes (el calor y el vuelo, entre 3 y 32: a la apertura +5,3 % y al cierre −0,1 %; el raro, el contra y la suma, entre 2 y 30: la línea baja tras abrir y a la apertura ganan 5-7 puntos más que al cierre), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
@@ -57,10 +57,10 @@ export const REGLAS = {
   viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
     escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] },
   // Aciertos del calor: normales + un TERCIO de la ventaja vista en 2011-26 (vistos 76, 69 y 60 %; un total cualquiera, 70, 61 y 51 %)
-  calor: { est: 'BEISBOL_CALOR', titulo: 'CALOR EN EL BÉISBOL', ico: '☀️', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 22], coef: [-0.04668, 0.00156, 0.01414], corte: 0.1522,
+  calor: { est: 'BEISBOL_CALOR', titulo: 'CALOR EN EL BÉISBOL', ico: '☀️', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 32], coef: [-0.04668, 0.00156, 0.01414], corte: 0.1522,
     escalera: [{ puntos: -2, cuotaMin: 1.43, acierto: 72 }, { puntos: -1, cuotaMin: 1.63, acierto: 63 }, { puntos: 0, cuotaMin: 1.90, acierto: 54 }] },
   // Aciertos del vuelo: normales (70, 61 y 51 %) + un TERCIO de la ventaja vista (74, 65 y 58 %)
-  vuelo: { est: 'BEISBOL_VUELO', titulo: 'VIENTO A FAVOR EN EL BÉISBOL', ico: '💨', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 26], corte: 29.7,
+  vuelo: { est: 'BEISBOL_VUELO', titulo: 'VIENTO A FAVOR EN EL BÉISBOL', ico: '💨', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 32], corte: 29.7,
     escalera: [{ puntos: -2, cuotaMin: 1.44, acierto: 72 }, { puntos: -1, cuotaMin: 1.66, acierto: 62 }, { puntos: 0, cuotaMin: 1.91, acierto: 54 }] } };
 /** Campos abiertos de la MLB para el vuelo: [sede, latitud, longitud, orientación, {mes: [temperatura °F, viento hacia fuera mph] normales del GFS}]. */
 const VUELO = JSON.parse(fs.readFileSync(new URL('./beisbol-mlb-vuelo.json', import.meta.url), 'utf8'));

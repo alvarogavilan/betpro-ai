@@ -1,0 +1,100 @@
+
+viento (posterior, n 472)
+  margen 5: acierta 74 % (prudente 70) | cuota mínima 1.48: +8.8 % → +4.41 €/apuesta | precio de referencia 1.50: +9.9 % → +4.96 €, bache 428 €, racha 5, días verdes 64 %, meses 69 %
+  margen 3: acierta 69 % (prudente 64) | cuota mínima 1.60: +9.7 % → +4.85 €/apuesta | precio de referencia 1.65: +12.8 % → +6.42 €, bache 471 €, racha 5, días verdes 66 %, meses 69 %
+  margen 0: acierta 59 % (prudente 55) | cuota mínima 1.87: +9.6 % → +4.79 €/apuesta | precio de referencia 1.94: +13.9 % → +6.96 €, bache 411 €, racha 5, días verdes 55 %, meses 57 %
+
+arbitros (posterior, n 3085)
+  margen 4: acierta 65 % (prudente 65) | cuota mínima 1.57: +2.5 % → +1.26 €/apuesta | precio de referencia 1.59: +3.7 % → +1.87 €, bache 1448 €, racha 8, días verdes 57 %, meses 71 %
+  margen 2: acierta 61 % (prudente 60) | cuota mínima 1.70: +3.8 % → +1.89 €/apuesta | precio de referencia 1.73: +5.7 % → +2.84 €, bache 1330 €, racha 8, días verdes 56 %, meses 74 %
+  margen 0: acierta 56 % (prudente 55) | cuota mínima 1.87: +4.7 % → +2.34 €/apuesta | precio de referencia 1.90: +6.3 % → +3.15 €, bache 1777 €, racha 8, días verdes 50 %, meses 74 %
+
+pista (posterior, n 297)
+  margen 4: acierta 69 % (prudente 64) | cuota mínima 1.60: +10.4 % → +5.22 €/apuesta | precio de referencia 1.59: +9.5 % → +4.77 €, bache 224 €, racha 4, días verdes 56 %, meses 72 %
+  margen 2: acierta 63 % (prudente 59) | cuota mínima 1.72: +8.9 % → +4.44 €/apuesta | precio de referencia 1.72: +9.2 % → +4.58 €, bache 302 €, racha 4, días verdes 52 %, meses 83 %
+  margen 0: acierta 59 % (prudente 55) | cuota mínima 1.87: +10.6 % → +5.28 €/apuesta | precio de referencia 1.89: +12.0 % → +6.00 €, bache 303 €, racha 6, días verdes 48 %, meses 67 %
+
+descanso (posterior, n 1039)
+  margen 4: acierta 71 % (prudente 69) | cuota mínima 1.49: +6.0 % → +2.99 €/apuesta | precio de referencia 1.50: +6.3 % → +3.17 €, bache 409 €, racha 5, días verdes 61 %, meses 68 %
+  margen 2: acierta 65 % (prudente 63) | cuota mínima 1.63: +5.9 % → +2.95 €/apuesta | precio de referencia 1.68: +8.9 % → +4.44 €, bache 619 €, racha 7, días verdes 60 %, meses 73 %
+  margen 0: acierta 58 % (prudente 55) | cuota mínima 1.86: +7.7 % → +3.86 €/apuesta | precio de referencia 1.91: +10.5 % → +5.25 €, bache 809 €, racha 7, días verdes 51 %, meses 70 %
+
+calor (posterior, n 451)
+  margen 2: acierta 73 % (prudente 72) | cuota mínima 1.43: +4.3 % → +2.13 €/apuesta | precio de referencia 1.37: +0.2 % → +0.10 €, bache 987 €, racha 5, días verdes 64 %, meses 54 %
+  margen 1: acierta 65 % (prudente 63) | cuota mínima 1.63: +5.3 % → +2.65 €/apuesta | precio de referencia 1.60: +3.4 % → +1.70 €, bache 1102 €, racha 7, días verdes 58 %, meses 63 %
+  margen 0: acierta 55 % (prudente 54) | cuota mínima 1.90: +5.0 % → +2.48 €/apuesta | precio de referencia 1.91: +5.7 % → +2.84 €, bache 1390 €, racha 9, días verdes 46 %, meses 59 %
+
+raro (posterior, n 119)
+  margen 2: acierta 79 % (prudente 70) | cuota mínima 1.47: +16.6 % → +8.28 €/apuesta | precio de referencia 1.53: +20.9 % → +10.44 €, bache 121 €, racha 2, días verdes 72 %, meses 75 %
+  margen 1: acierta 72 % (prudente 64) | cuota mínima 1.61: +15.3 % → +7.66 €/apuesta | precio de referencia 1.70: +21.6 % → +10.82 €, bache 190 €, racha 5, días verdes 63 %, meses 88 %
+  margen 0: acierta 64 % (prudente 57) | cuota mínima 1.80: +15.0 % → +7.48 €/apuesta | precio de referencia 1.93: +23.3 % → +11.67 €, bache 203 €, racha 5, días verdes 56 %, meses 88 %
+
+contra (posterior, n 174)
+  margen 2: acierta 78 % (prudente 71) | cuota mínima 1.45: +13.6 % → +6.82 €/apuesta | precio de referencia 1.50: +17.6 % → +8.78 €, bache 150 €, racha 3, días verdes 78 %, meses 100 %
+  margen 1: acierta 74 % (prudente 65) | cuota mínima 1.58: +16.2 % → +8.11 €/apuesta | precio de referencia 1.67: +23.0 % → +11.49 €, bache 150 €, racha 3, días verdes 74 %, meses 83 %
+  margen 0: acierta 68 % (prudente 59) | cuota mínima 1.75: +18.7 % → +9.34 €/apuesta | precio de referencia 1.90: +28.8 % → +14.42 €, bache 280 €, racha 5, días verdes 67 %, meses 83 %
+
+suma (posterior, n 119)
+  margen 2: acierta 76 % (prudente 70) | cuota mínima 1.48: +12.4 % → +6.18 €/apuesta | precio de referencia 1.49: +13.3 % → +6.65 €, bache 101 €, racha 2, días verdes 69 %, meses 100 %
+  margen 1: acierta 71 % (prudente 65) | cuota mínima 1.59: +12.6 % → +6.29 €/apuesta | precio de referencia 1.66: +17.7 % → +8.83 €, bache 202 €, racha 3, días verdes 72 %, meses 86 %
+  margen 0: acierta 66 % (prudente 58) | cuota mínima 1.78: +17.5 % → +8.76 €/apuesta | precio de referencia 1.89: +24.7 % → +12.35 €, bache 289 €, racha 4, días verdes 67 %, meses 86 %
+
+primavera (posterior, n 172)
+  margen 2: acierta 71 % (prudente 68) | cuota mínima 1.52: +8.4 % → +4.20 €/apuesta | precio de referencia 1.48: +5.7 % → +2.87 €, bache 433 €, racha 3, días verdes 56 %, meses 50 %
+  margen 1: acierta 69 % (prudente 63) | cuota mínima 1.64: +12.5 % → +6.26 €/apuesta | precio de referencia 1.66: +13.8 % → +6.92 €, bache 353 €, racha 5, días verdes 57 %, meses 67 %
+  margen 0: acierta 63 % (prudente 56) | cuota mínima 1.84: +15.1 % → +7.57 €/apuesta | precio de referencia 1.90: +19.0 % → +9.48 €, bache 355 €, racha 9, días verdes 56 %, meses 67 %
+
+cero (posterior, n 250)
+  margen 7: acierta 82 % (prudente 74) | cuota mínima 1.40: +14.1 % → +7.04 €/apuesta | precio de referencia 1.42: +15.6 % → +7.82 €, bache 200 €, racha 4, días verdes 75 %, meses 72 %
+  margen 3: acierta 73 % (prudente 65) | cuota mínima 1.60: +17.1 % → +8.56 €/apuesta | precio de referencia 1.67: +22.0 % → +11.00 €, bache 200 €, racha 4, días verdes 70 %, meses 64 %
+  margen 0: acierta 66 % (prudente 58) | cuota mínima 1.78: +17.3 % → +8.63 €/apuesta | precio de referencia 1.91: +25.5 % → +12.76 €, bache 255 €, racha 4, días verdes 65 %, meses 64 %
+
+vuelo (posterior, n 630)
+  margen 2: acierta 71 % (prudente 72) | cuota mínima 1.44: +2.0 % → +0.99 €/apuesta | precio de referencia 1.38: -2.1 % → -1.06 €, bache 1763 €, racha 7, días verdes 64 %, meses 46 %
+  margen 1: acierta 63 % (prudente 62) | cuota mínima 1.66: +4.9 % → +2.47 €/apuesta | precio de referencia 1.61: +1.8 % → +0.88 €, bache 1451 €, racha 7, días verdes 57 %, meses 50 %
+  margen 0: acierta 56 % (prudente 54) | cuota mínima 1.91: +5.9 % → +2.94 €/apuesta | precio de referencia 1.92: +6.6 % → +3.31 €, bache 779 €, racha 7, días verdes 49 %, meses 54 %
+
+RESUMEN a precio de referencia (media de los once, peso por apuestas al año)
+  segura  acierta 71 % · +7.1 % visto (+3.55 € por apuesta de 50) · días verdes 63 % · suma de baches 6264 € · a la cuota mínima +6.6 % · con el acierto prudente a cuota mínima +2.7 %
+  media   acierta 65 % · +10.1 % visto (+5.05 € por apuesta de 50) · días verdes 61 % · suma de baches 6368 € · a la cuota mínima +7.8 % · con el acierto prudente a cuota mínima +2.5 %
+  normal  acierta 59 % · +12.6 % visto (+6.32 € por apuesta de 50) · días verdes 54 % · suma de baches 6851 € · a la cuota mínima +9.1 % · con el acierto prudente a cuota mínima +2.9 %
+pel         media  normal  segura
+m                                
+viento      471.0   411.0   428.0
+arbitros   1330.0  1777.0  1448.0
+pista       302.0   303.0   224.0
+descanso    619.0   809.0   409.0
+calor      1102.0  1390.0   987.0
+raro        190.0   203.0   121.0
+contra      150.0   280.0   150.0
+suma        202.0   289.0   101.0
+primavera   353.0   355.0   433.0
+cero        200.0   255.0   200.0
+vuelo      1451.0   779.0  1763.0
+
+Descanso, compra real en Kalshi
+  margen 0:   169  +18.3 % z +2.67 acierta 63 % cuota 1.89 | los mismos sin margen   169  +18.3 % z +2.67
+  margen 1:     1   +nan % z +nan acierta 100 % cuota 1.65 | los mismos sin margen     1   +nan % z +nan
+  margen 2:    12  +35.4 % z +2.32 acierta 83 % cuota 1.63 | los mismos sin margen    12  +36.3 % z +1.80
+  margen 3:    77  +12.6 % z +1.60 acierta 71 % cuota 1.59 | los mismos sin margen    77   +9.2 % z +0.89
+  margen 4:    26  +16.2 % z +1.13 acierta 77 % cuota 1.52 | los mismos sin margen    26  +31.0 % z +1.69
+  margen 5:    16   -9.4 % z -0.53 acierta 62 % cuota 1.45 | los mismos sin margen    16  +17.7 % z +0.78
+  margen 6:    56   +5.0 % z +0.64 acierta 75 % cuota 1.40 | los mismos sin margen    56  +19.5 % z +1.69
+
+MLB, compra real en Kalshi del Más (señales de calor y vuelo) {'calor': 92, 'vuelo': 39}
+  calor 12 h, partidos con los tres peldaños: margen 0:    90  +13.0 % z +1.24 ac 59 % cuota 1.91 | margen 1:    90  +16.7 % z +1.97 ac 71 % cuota 1.63 | margen 2:    90   +9.5 % z +1.46 ac 77 % cuota 1.42
+  calor 3 h, partidos con los tres peldaños: margen 0:    92  +15.4 % z +1.57 ac 61 % cuota 1.91 | margen 1:    92  +13.0 % z +1.52 ac 70 % cuota 1.62 | margen 2:    92   +9.8 % z +1.64 ac 77 % cuota 1.42
+  vuelo 12 h, partidos con los tres peldaños: margen 0:    39  +12.8 % z +0.81 ac 59 % cuota 1.91 | margen 1:    39   -3.9 % z -0.29 ac 59 % cuota 1.63 | margen 2:    39  -11.8 % z -1.08 ac 62 % cuota 1.43
+  vuelo 3 h, partidos con los tres peldaños: margen 0:    39  +14.1 % z +0.89 ac 59 % cuota 1.94 | margen 1:    39   -3.3 % z -0.25 ac 59 % cuota 1.64 | margen 2:    39  -11.6 % z -1.06 ac 62 % cuota 1.44
+
+Momento, mismos partidos con las dos cuotas reales
+  calor   todo      apertura   704   +5.7 % z +1.62 | cierre   704   +0.6 % z +0.19 | diferencia +5.1 z +4.83 | la línea se mueve +0.21
+  calor   posterior apertura   437   +5.3 % z +1.17 | cierre   437   -0.1 % z -0.02 | diferencia +5.4 z +3.67 | la línea se mueve +0.20
+  vuelo   todo      apertura   986   +5.3 % z +1.78 | cierre   986   +2.8 % z +0.94 | diferencia +2.4 z +2.52 | la línea se mueve +0.12
+  vuelo   posterior apertura   619   +5.6 % z +1.46 | cierre   619   +2.9 % z +0.73 | diferencia +2.7 z +1.97 | la línea se mueve +0.16
+  raro    todo      apertura   139  +26.2 % z +3.17 | cierre   139  +26.5 % z +3.41 | diferencia -0.3 z -0.08 | la línea se mueve -0.00
+  raro    posterior apertura   103  +26.8 % z +2.65 | cierre   103  +27.2 % z +2.92 | diferencia -0.5 z -0.08 | la línea se mueve -0.02
+  contra  todo      apertura   227  +29.0 % z +4.65 | cierre   227  +24.1 % z +3.82 | diferencia +4.9 z +2.40 | la línea se mueve -0.20
+  contra  posterior apertura   146  +30.5 % z +3.88 | cierre   146  +24.0 % z +3.07 | diferencia +6.5 z +2.22 | la línea se mueve -0.27
+  suma    todo      apertura   181  +25.0 % z +3.72 | cierre   181  +23.1 % z +3.30 | diferencia +1.9 z +0.66 | la línea se mueve -0.11
+  suma    posterior apertura   108  +21.8 % z +2.59 | cierre   108  +17.1 % z +1.92 | diferencia +4.7 z +1.28 | la línea se mueve -0.20

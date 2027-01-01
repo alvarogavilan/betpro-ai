@@ -1,0 +1,23 @@
+viento     línea segura: fuerte acierta 71 %, débil 74 % | dif -4.0 ± 6.2 → encogida -2.9 | prudente fuerte +1.3 %, débil +4.2 %
+arbitros   línea segura: fuerte acierta 65 %, débil 65 % | dif -1.5 ± 2.7 → encogida -1.4 | prudente fuerte +1.8 %, débil +3.2 %
+pista      línea segura: fuerte acierta 68 %, débil 70 % | dif -3.0 ± 8.4 → encogida -1.8 | prudente fuerte +2.1 %, débil +3.9 %
+descanso   línea segura: fuerte acierta 71 %, débil 69 % | dif +4.1 ± 3.9 → encogida +3.6 | prudente fuerte +6.3 %, débil +2.8 %
+calor      línea segura: fuerte acierta 71 %, débil 70 % | dif -0.5 ± 6.2 → encogida -0.4 | prudente fuerte +4.8 %, débil +5.2 %
+raro       línea segura: fuerte acierta 80 %, débil 74 % | dif +4.6 ± 13.5 → encogida +1.6 | prudente fuerte +5.5 %, débil +3.9 %
+contra     línea segura: fuerte acierta 75 %, débil 80 % | dif -7.4 ± 10.3 → encogida -3.6 | prudente fuerte +4.6 %, débil +8.2 %
+suma       línea segura: fuerte acierta 66 %, débil 81 % | dif -21.2 ± 12.2 → encogida -8.5 | prudente fuerte -0.6 %, débil +7.8 %
+primavera  línea segura: fuerte acierta 75 %, débil 67 % | dif +12.3 ± 11.2 → encogida +5.4 | prudente fuerte +7.3 %, débil +1.9 %
+cero       línea segura: fuerte acierta 78 %, débil 84 % | dif -10.0 ± 7.3 → encogida -6.5 | prudente fuerte +2.0 %, débil +8.5 %
+vuelo      línea segura: fuerte acierta 67 %, débil 70 % | dif -5.2 ± 5.5 → encogida -4.0 | prudente fuerte +1.3 %, débil +5.3 %
+hoy (50 €, viento 100 €)                       jugado  63750 € media +2458 malo  +492 verde 94 % | por 100 € jugados +3.86 {'viento': 116, 'arbitros': 579, 'pista': 76, 'descanso': 322, 'calor': 283, 'raro': 161, 'contra': 348, 'suma': 214, 'primavera': 106, 'cero': 115, 'vuelo': 138}
+100 € las fuertes de todos                     jugado  94300 € media +3444 malo  +419 verde 93 % | por 100 € jugados +3.65 {'viento': 116, 'arbitros': 792, 'pista': 103, 'descanso': 578, 'calor': 407, 'raro': 282, 'contra': 470, 'suma': 202, 'primavera': 191, 'cero': 140, 'vuelo': 162}
+el mismo dinero de más, repartido por igual    jugado  94300 € media +3636 malo  +728 verde 94 % | por 100 € jugados +3.86 {'viento': 172, 'arbitros': 857, 'pista': 113, 'descanso': 476, 'calor': 418, 'raro': 237, 'contra': 514, 'suma': 317, 'primavera': 157, 'cero': 170, 'vuelo': 204}
+100 € las débiles de todos (control)           jugado  92950 € media +3814 malo  +871 verde 95 % | por 100 € jugados +4.10 {'viento': 116, 'arbitros': 946, 'pista': 126, 'descanso': 388, 'calor': 442, 'raro': 199, 'contra': 573, 'suma': 440, 'primavera': 127, 'cero': 203, 'vuelo': 252}
+100 € fuertes solo frío raro                   jugado  65950 € media +2580 malo  +535 verde 95 % | por 100 € jugados +3.91 {'viento': 116, 'arbitros': 579, 'pista': 76, 'descanso': 322, 'calor': 283, 'raro': 282, 'contra': 348, 'suma': 214, 'primavera': 106, 'cero': 115, 'vuelo': 138}
+100 € fuertes solo descanso                    jugado  67850 € media +2714 malo  +548 verde 94 % | por 100 € jugados +4.00 {'viento': 116, 'arbitros': 579, 'pista': 76, 'descanso': 578, 'calor': 283, 'raro': 161, 'contra': 348, 'suma': 214, 'primavera': 106, 'cero': 115, 'vuelo': 138}
+viento: 100 € fuertes y 50 € débiles           jugado  62600 € media +2410 malo  +487 verde 94 % | por 100 € jugados +3.85 {'viento': 68, 'arbitros': 579, 'pista': 76, 'descanso': 322, 'calor': 283, 'raro': 161, 'contra': 348, 'suma': 214, 'primavera': 106, 'cero': 115, 'vuelo': 138}
+todo a 100 €                                   jugado 123500 € media +4799 malo +1010 verde 95 % | por 100 € jugados +3.89 {'viento': 116, 'arbitros': 1159, 'pista': 153, 'descanso': 644, 'calor': 566, 'raro': 321, 'contra': 695, 'suma': 428, 'primavera': 212, 'cero': 229, 'vuelo': 276}
+ascenso de hoy                       {'media': 3111, 'malo': 567, 'verde': np.float64(94.8), 'jugado': 73735}
+ascenso + todas las fuertes a 100    {'media': 3767, 'malo': 542, 'verde': np.float64(93.7), 'jugado': 96027}
+ascenso + fuertes de frío raro       {'media': 3209, 'malo': 609, 'verde': np.float64(94.9), 'jugado': 75564}
+ascenso + fuertes de descanso        {'media': 3269, 'malo': 643, 'verde': np.float64(94.8), 'jugado': 76534}
