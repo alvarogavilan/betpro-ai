@@ -3591,5 +3591,413 @@
   ],
   "fuente": "scoreboard",
   "t": "2026-12-30T23:58:53.360Z"
+ },
+ "E1|2027-01-01|Bristol City|West Ham": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "3'",
+    "v"
+   ],
+   [
+    "55'",
+    "l"
+   ],
+   [
+    "84'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401879664",
+  "nombres_espn": [
+   "Bristol City",
+   "West Ham United"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E1|2027-01-01|Middlesbrough|Preston": {
+  "estado": "final",
+  "marcador": [
+   7,
+   1
+  ],
+  "goles": [
+   [
+    "16'",
+    "l"
+   ],
+   [
+    "18'",
+    "l"
+   ],
+   [
+    "35'",
+    "l"
+   ],
+   [
+    "38'",
+    "l"
+   ],
+   [
+    "48'",
+    "l"
+   ],
+   [
+    "54'",
+    "l"
+   ],
+   [
+    "77'",
+    "l"
+   ],
+   [
+    "90'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "18'",
+   "A": null
+  },
+  "espn": "401879661",
+  "nombres_espn": [
+   "Middlesbrough",
+   "Preston North End"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E1|2027-01-01|Southampton|Cardiff": {
+  "estado": "final",
+  "marcador": [
+   2,
+   1
+  ],
+  "goles": [
+   [
+    "40'",
+    "l"
+   ],
+   [
+    "53'",
+    "l"
+   ],
+   [
+    "87'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "53'",
+   "A": null
+  },
+  "espn": "401879658",
+  "nombres_espn": [
+   "Southampton",
+   "Cardiff City"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E1|2027-01-01|Watford|QPR": {
+  "estado": "final",
+  "marcador": [
+   0,
+   1
+  ],
+  "goles": [
+   [
+    "3'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401880562",
+  "nombres_espn": [
+   "Watford",
+   "Queens Park Rangers"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E2|2027-01-01|AFC Wimbledon|Peterboro": {
+  "estado": "final",
+  "marcador": [
+   0,
+   3
+  ],
+  "goles": [
+   [
+    "29'",
+    "v"
+   ],
+   [
+    "74'",
+    "v"
+   ],
+   [
+    "86'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "74'"
+  },
+  "espn": "401880025",
+  "nombres_espn": [
+   "AFC Wimbledon",
+   "Peterborough United"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E2|2027-01-01|Bromley|Stevenage": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "8'",
+    "v"
+   ],
+   [
+    "45'+7'",
+    "v"
+   ],
+   [
+    "76'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "45'+7'"
+  },
+  "espn": "401880022",
+  "nombres_espn": [
+   "Bromley",
+   "Stevenage"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E2|2027-01-01|Reading|Milton Keynes Dons": {
+  "estado": "final",
+  "marcador": [
+   0,
+   1
+  ],
+  "goles": [
+   [
+    "54'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401880018",
+  "nombres_espn": [
+   "Reading",
+   "Milton Keynes Dons"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E2|2027-01-01|Wycombe|Leicester": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "26'",
+    "v"
+   ],
+   [
+    "73'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "73'"
+  },
+  "espn": "401880014",
+  "nombres_espn": [
+   "Wycombe Wanderers",
+   "Leicester City"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E3|2027-01-01|Accrington|Shrewsbury": {
+  "estado": "final",
+  "marcador": [
+   1,
+   0
+  ],
+  "goles": [
+   [
+    "90'+2'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401880676",
+  "nombres_espn": [
+   "Accrington Stanley",
+   "Shrewsbury Town"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E3|2027-01-01|Grimsby|Tranmere": {
+  "estado": "final",
+  "marcador": [
+   3,
+   2
+  ],
+  "goles": [
+   [
+    "13'",
+    "v"
+   ],
+   [
+    "32'",
+    "v"
+   ],
+   [
+    "40'",
+    "l"
+   ],
+   [
+    "86'",
+    "l"
+   ],
+   [
+    "90'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "32'"
+  },
+  "espn": "401880672",
+  "nombres_espn": [
+   "Grimsby Town",
+   "Tranmere Rovers"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E3|2027-01-01|Newport County|Barnet": {
+  "estado": "final",
+  "marcador": [
+   2,
+   0
+  ],
+  "goles": [
+   [
+    "43'",
+    "l"
+   ],
+   [
+    "48'",
+    "l"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "48'",
+   "A": null
+  },
+  "espn": "401880671",
+  "nombres_espn": [
+   "Newport County",
+   "Barnet"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E3|2027-01-01|Rochdale|Chesterfield": {
+  "estado": "final",
+  "marcador": [
+   0,
+   2
+  ],
+  "goles": [
+   [
+    "35'",
+    "v"
+   ],
+   [
+    "44'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": "44'"
+  },
+  "espn": "401880668",
+  "nombres_espn": [
+   "Rochdale",
+   "Chesterfield"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E3|2027-01-01|York|Salford": {
+  "estado": "final",
+  "marcador": [
+   1,
+   2
+  ],
+  "goles": [
+   [
+    "2'",
+    "l"
+   ],
+   [
+    "53'",
+    "v"
+   ],
+   [
+    "77'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": null,
+   "A": null
+  },
+  "espn": "401880665",
+  "nombres_espn": [
+   "York City",
+   "Salford City"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-01T22:20:00.389Z"
  }
 }
