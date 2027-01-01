@@ -1,0 +1,54 @@
+ESPN 89063 control ROI O/U/H/A [np.float64(-6.7), np.float64(-6.8), np.float64(-6.6), np.float64(-6.2)] FD [np.float64(-6.5), np.float64(-6.2), np.float64(-3.8), np.float64(-3.5)] [ 1.0835123  -0.00585469] [0.94718615 0.27443685]
+== C1
+     C1 campo λ >= +0.35 -> Menos                                   T n  5504   -9.2% z-5.64 | E n  2042   -6.1% z-2.23
+     C1 campo λ >= +0.5 -> Menos                                    T n  2290   -7.8% z-2.82 | E n   908   -6.4% z-1.53
+     C1 campo λ <= -0.35 -> Más                                     T n  2449   -7.2% z-3.17 | E n  1523   -8.3% z-3.18
+     C1 campo λ <= -0.5 -> Más                                      T n   500   -2.4% z-0.52 | E n   348   -9.8% z-1.77
+== C2
+     C2 liga 1% más alto -> Menos                                   T n  1721   -9.8% z-3.29 | E n   410  -14.8% z-2.51
+     C2 liga 3% más alto -> Menos                                   T n  4054  -10.3% z-5.32 | E n  1003  -12.4% z-3.23
+     C2 liga 1% más bajo -> Más                                     T n  1858  -15.0% z-5.87 | E n   403   -9.9% z-1.71
+     C2 liga 3% más bajo -> Más                                     T n  4522  -11.6% z-7.02 | E n  1011  -12.0% z-3.46
+== C3
+   dif: sd S 0.203 sd λ 0.178
+     C3 supremacía >= +0.35 -> contra local                         T n  4260   -3.1% z-2.07 | E n   936   -1.2% z-0.42
+     C3 supremacía <= -0.35 -> contra visitante                     T n  3902   -5.2% z-3.45 | E n   858   -2.4% z-0.82
+     C3 supremacía >= +0.5 -> contra local                          T n  1585   -3.4% z-1.39 | E n   305   -5.0% z-1.02
+     C3 supremacía <= -0.5 -> contra visitante                      T n  1427   -6.3% z-2.46 | E n   252   -2.9% z-0.51
+     C3 λ equipos >= +0.3 -> Menos                                  T n  5204  -10.3% z-5.91 | E n  1619   -7.9% z-2.62
+     C3 λ equipos <= -0.3 -> Más                                    T n  2584   -7.4% z-3.77 | E n   971   -7.3% z-2.24
+     C3 λ equipos >= +0.45 -> Menos                                 T n  1950  -11.3% z-3.59 | E n   584   -9.0% z-1.61
+     C3 λ equipos <= -0.45 -> Más                                   T n   659   -7.9% z-2.05 | E n   242   -9.9% z-1.70
+== C4
+     C4 ESPN campo >= +0,5 -> Menos                                 T n  2398   -3.1% z-2.64 | E n  1606   -6.3% z-3.07
+     C4 ESPN campo <= -0,5 -> Más                                   T n  6181   -5.5% z-4.49 | E n  4377   -8.4% z-6.87
+     C4 ESPN equipos λ >= +0,4 -> Menos                             T n  1818   -5.6% z-2.36 | E n   973   -7.2% z-2.54
+     C4 ESPN equipos λ <= -0,4 -> Más                               T n  1399   -7.7% z-2.93 | E n   743   -2.0% z-0.55
+     C4 ESPN supremacía >= +0,5 -> contra local                     T n  1159   -9.5% z-3.48 | E n   686   -7.1% z-1.86
+     C4 ESPN supremacía <= -0,5 -> contra visitante                 T n   856   -8.6% z-2.83 | E n   575  -13.2% z-3.50
+== B3 ESPN
+     B3 ESPN favorito grande y total corto -> débil hcp             T n   936   -1.5% z-0.51 | E n  1277   -1.7% z-0.79
+     B3 ESPN igualado y total alto -> empate                        T n   744   -4.7% z-0.77 | E n     0   +nan% z +nan
+== D1
+     D1 FD liga va +0.25 goles -> Más                               T n  7487   -5.2% z-4.63 | E n  1947   -3.7% z-1.68
+     D1 FD lo mismo hasta jornada 12                                T n  2766   -6.8% z-3.60 | E n   870   -2.5% z-0.71
+     D1 FD liga va -0.25 goles -> Menos                             T n 12431   -5.2% z-6.35 | E n  3797   -5.2% z-3.35
+     D1 FD lo mismo hasta jornada 12                                T n  3582   -8.6% z-5.58 | E n  1190   -6.5% z-2.32
+     D1 ESPN liga va +0.25 goles -> Más                             T n  6591   -6.1% z-5.07 | E n  3990   -7.7% z-4.98
+     D1 ESPN lo mismo hasta jornada 12                              T n  2793   -5.8% z-3.17 | E n  1660   -3.5% z-1.46
+     D1 ESPN liga va -0.25 goles -> Menos                           T n  1842   -1.9% z-0.97 | E n   415   -9.7% z-2.20
+     D1 ESPN lo mismo hasta jornada 12                              T n  1314   -5.2% z-2.37 | E n   188   -7.9% z-1.15
+== D2
+     D2 recién descendido, 6 primeras -> en contra hcp              T n  1926   -6.2% z-3.03 | E n   554   +3.2% z+0.86
+== D3
+   casos FD 181 FDX 487 ESPN 96 {'POL': 115, 'RUS': 110, 'DNK': 86, 'AUT': 69, 'ROU': 61, 'SWZ': 46} {'aut.1': 30, 'den.1': 17, 'rus.1': 15, 'ita.1': 9, 'ned.1': 9, 'ger.1': 9, 'sco.1': 5, 'ger.2': 2}
+     D3 vuelta de invierno -> Menos                                 T n    86   +5.5% z+0.45 | E n    11  -13.4% z-0.34
+     D3 vuelta de invierno -> empate                                T n   325   -7.9% z-0.92 | E n   152   -4.5% z-0.35
+     D3 vuelta de invierno -> local                                 T n   319   -5.7% z-0.91 | E n   151   -8.2% z-0.77
+== D4
+     D4 perdió por >=3 con roja propia -> a favor                   T n  1453   -5.6% z-2.44 | E n   615   -5.4% z-1.58
+     D4 ganó por >=3 con roja del rival -> en contra                T n  1465   -3.0% z-1.27 | E n   618   -1.3% z-0.40
+== D5
+     D5 partido único del día -> Menos                              T n  7590   -5.1% z-4.83 | E n  2127   -4.2% z-1.99
+     D5 partido único -> no favorito hcp                            T n  5724   -4.0% z-3.41 | E n  1780   -2.9% z-1.32
+40 variantes, 0 pasan

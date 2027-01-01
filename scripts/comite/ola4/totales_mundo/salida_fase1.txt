@@ -1,0 +1,62 @@
+
+## C1 MLB | S-línea media 8.4 | corr P–(res−L) en fases abiertas 0.065
+  Menos n 1862 +1.1% z 0.50 ac 53% | n 1072 +7.0% z 2.57 ac 56% | juntas n 2934 +3.3% z 1.91 ac 54% | media peor n 2934 -5.3% z -3.09 ac 50% | control todo n 14999 -3.8% z -4.89 ac 50% no pasa
+  Más   n 1067 +4.1% z 1.42 ac 55% | n 515 +7.4% z 1.90 ac 57% | juntas n 1582 +5.2% z 2.22 ac 55% | media peor n 1582 -5.2% z -2.17 ac 50% | control todo n 14999 -4.7% z -6.04 ac 50% PASA
+     CIEGO n 683 +3.5% z 0.99 ac 54% | media peor n 683 -5.0% z -1.42 ac 50% | TOTAL n 2265 +4.7% z 2.40 ac 55% | por año {2011: 'n 166 +8.4% z 1.11 ac 57%', 2012: 'n 208 +0.9% z 0.14 ac 53%', 2013: 'n 227 +3.9% z 0.63 ac 54%', 2014: 'n 145 +4.2% z 0.59 ac 55%', 2015: 'n 175 +0.6% z 0.09 ac 53%', 2016: 'n 146 +8.4% z 0.96 ac 57%', 2017: 'n 180 +10.6% z 1.63 ac 58%', 2018: 'n 210 +4.4% z 0.71 ac 55%', 2019: 'n 125 +8.1% z 0.99 ac 57%', 2021: 'n 161 -11.7% z -1.70 ac 46%', 2024: 'n 174 +1.5% z 0.22 ac 54%', 2025: 'n 166 +16.5% z 2.22 ac 61%', 2026: 'n 182 +7.1% z 1.04 ac 56%'}
+     sin lo activo n 344 +4.7% z 0.93 ac 55% | cierre n 683 -6.5% z -1.81 ac 49%
+
+## C2 F5 | S-línea media 4.6 | corr P–(res−L) en fases abiertas 0.056
+  Menos n 174 -12.8% z -1.75 ac 48% | n 49 +5.5% z 0.43 ac 65% | juntas n 223 -8.8% z -1.37 ac 52% | media peor n 223 -21.7% z -3.79 ac 43% | control todo n 1268 -6.1% z -2.56 ac 50% no pasa
+  Más   n 75 -11.5% z -1.29 ac 50% | n 46 -4.2% z -0.35 ac 59% | juntas n 121 -8.7% z -1.21 ac 53% | media peor n 121 -19.4% z -2.95 ac 46% | control todo n 1268 -5.9% z -2.44 ac 50% no pasa
+
+## C3 NCAAF | S-línea media 54.2 | corr P–(res−L) en fases abiertas 0.054
+  Menos n 758 +2.3% z 0.62 ac 54% | n 874 +5.4% z 1.51 ac 55% | juntas n 1632 +4.0% z 1.53 ac 54% | media peor n 1632 +2.5% z 0.96 ac 54% | control todo n 8297 -2.5% z -2.28 ac 51% no pasa
+  Más   n 447 -1.7% z -0.39 ac 51% | n 628 -0.0% z -0.00 ac 53% | juntas n 1075 -0.7% z -0.26 ac 52% | media peor n 1075 -3.0% z -1.08 ac 51% | control todo n 8297 -6.8% z -6.25 ac 49% no pasa
+
+## C4 fútbol americano menor | S-línea media 41.2 | corr P–(res−L) en fases abiertas 0.069
+  Menos n 112 +17.4% z 1.85 ac 61% | n 101 -10.2% z -1.06 ac 47% | juntas n 213 +4.3% z 0.61 ac 54% | media peor n 213 +0.7% z 0.11 ac 52% | control todo n 1024 -0.7% z -0.21 ac 52% 
+     por liga {'CFL': 'n 57 -7.4% z -0.58 ac 47%', 'UFL': 'n 26 -12.0% z -0.58 ac 46%', 'XFL': 'n 12 -21.4% z -0.87 ac 42%', 'pret. NFL': 'n 118 +16.2% z 1.76 ac 61%'}
+  Más   n 48 -25.0% z -1.88 ac 40% | n 67 +21.8% z 2.05 ac 64% | juntas n 115 +2.3% z 0.26 ac 54% | media peor n 115 -0.9% z -0.11 ac 52% | control todo n 1033 -7.9% z -2.36 ac 48% 
+     por liga {'CFL': 'n 37 -28.5% z -1.95 ac 38%', 'UFL': 'n 21 +28.1% z 1.39 ac 67%', 'XFL': 'n 2', 'pret. NFL': 'n 55 +13.8% z 1.23 ac 60%'}
+
+## C5 béisbol invierno/Clásico | S-línea media 10.0 | corr P–(res−L) en fases abiertas 
+  Menos n 8 +35.6% z 1.52 ac 75% | n 9 +25.6% z 1.15 ac 78% | juntas n 17 +30.3% z 1.88 ac 76%   | control todo n 174 +1.0% z 0.13 ac 53% 
+     2 céntimos peor n 17 +26.0% z 1.67 ac 76%
+     por liga {'LMP': 'n 9 +30.3% z 1.28 ac 78%', 'LIDOM': 'n 2', 'LVBP': 'n 0', 'Clásico Mundial': 'n 6'}
+  Más   n 3 | n 3 | juntas n 6   | control todo n 174 -18.6% z -2.71 ac 47% 
+     2 céntimos peor n 6
+     por liga {'LMP': 'n 4', 'LIDOM': 'n 0', 'LVBP': 'n 0', 'Clásico Mundial': 'n 2'}
+
+## C6a WNBA | S-línea media 164.7 | corr P–(res−L) en fases abiertas 0.007
+  Menos n 99 -12.7% z -1.35 ac 46% | n 44 +16.1% z 1.09 ac 61% | juntas n 143 -3.8% z -0.48 ac 51% | media peor n 143 -7.1% z -0.89 ac 49% | control todo n 1340 -5.3% z -2.07 ac 50% no pasa
+  Más   n 72 -13.9% z -1.33 ac 45% | n 3 | juntas n 75 -12.2% z -1.19 ac 46% | media peor n 75 -17.2% z -1.72 ac 43% | control todo n 1340 -4.9% z -1.91 ac 50% no pasa
+
+## C6b Las Vegas | S-línea media 177.0 | corr P–(res−L) en fases abiertas 0.059
+  Menos n 37 -32.9% z -2.03 ac 35% | n 50 -5.7% z -0.38 ac 50% | juntas n 87 -17.3% z -1.54 ac 44% | media peor n 87 -18.3% z -1.65 ac 43% | control todo n 414 -12.9% z -2.46 ac 46% 
+  Más   n 65 +11.6% z 1.02 ac 58% | n 0 | juntas n 65 +11.6% z 1.02 ac 58% | media peor n 65 +8.8% z 0.75 ac 57% | control todo n 414 +2.3% z 0.44 ac 54% 
+
+## C6c pret. NBA | S-línea media 222.5 | corr P–(res−L) en fases abiertas 0.153
+  Menos n 3 | n 6 | juntas n 9 +25.6% z 0.82 ac 67% | media peor n 9 +25.6% z 0.82 ac 67% | control todo n 330 -6.1% z -1.35 ac 49% no pasa
+  Más   n 24 +16.3% z 0.89 ac 62% | n 5 | juntas n 29 +15.6% z 0.93 ac 62% | media peor n 29 +12.5% z 0.75 ac 61% | control todo n 330 -4.0% z -0.89 ac 51% no pasa
+
+## C6d NBL | S-línea media 181.9 | corr P–(res−L) en fases abiertas 0.084
+  Menos n 8 +63.2% z 3.27 ac 88% | n 35 -19.5% z -1.21 ac 43% | juntas n 43 -4.1% z -0.29 ac 51% | media peor n 43 -4.1% z -0.29 ac 51% | control todo n 300 -7.3% z -1.39 ac 49% 
+  Más   n 11 +2.4% z 0.09 ac 55% | n 4 | juntas n 15 -0.5% z -0.02 ac 53% | media peor n 15 -6.3% z -0.29 ac 50% | control todo n 300 -3.5% z -0.67 ac 51% 
+
+## C6e univ. femenino | S-línea media 131.7 | corr P–(res−L) en fases abiertas -0.026
+  Menos n 782 -11.4% z -3.48 ac 47% | n 450 -15.3% z -3.32 ac 45% | juntas n 1232 -12.8% z -4.80 ac 47% | media peor n 1232 -14.7% z -5.60 ac 46% | control todo n 9241 -6.4% z -6.44 ac 50% no pasa
+  Más   n 396 -9.1% z -1.78 ac 49% | n 141 -14.8% z -1.73 ac 46% | juntas n 537 -10.6% z -2.46 ac 48% | media peor n 537 -13.0% z -3.00 ac 47% | control todo n 9241 -7.8% z -8.19 ac 50% no pasa
+
+## C6f hockey univ. | S-línea media 5.8 | corr P–(res−L) en fases abiertas 0.111
+  Menos n 0 | n 36 +14.4% z 0.99 ac 61% | juntas n 36 +14.4% z 0.99 ac 61% | media peor n 36 -4.6% z -0.37 ac 52% | control todo n 195 -0.7% z -0.10 ac 53% 
+  Más   n 2 | n 2 | juntas n 4 | media peor n 4 | control todo n 195 -13.5% z -1.75 ac 47% 
+
+## C6g pret. NHL | S-línea media 5.9 | corr P–(res−L) en fases abiertas 0.251
+  Menos n 58 +32.9% z 3.19 ac 70% | n 76 -1.0% z -0.10 ac 54% | juntas n 134 +13.7% z 1.83 ac 61% | media peor n 134 +1.2% z 0.16 ac 54% | control todo n 509 +3.6% z 0.84 ac 53% 
+  Más   n 1 | n 0 | juntas n 1 | media peor n 1 | control todo n 509 -12.6% z -3.17 ac 47% 
+
+## C7 baloncesto mundo Kalshi | S-línea media 174.0 | corr P–(res−L) en fases abiertas 
+  Menos n 19 +1.8% z 0.08 ac 58% | n 53 +1.5% z 0.14 ac 57% | juntas n 72 +1.6% z 0.16 ac 57%   | control todo n 667 -2.6% z -0.67 ac 52% 
+     2 céntimos peor n 72 -2.0% z -0.21 ac 57%
+  Más   n 25 +5.3% z 0.29 ac 56% | n 36 -2.2% z -0.13 ac 53% | juntas n 61 +0.9% z 0.07 ac 54%   | control todo n 991 -5.0% z -1.79 ac 50% 
+     2 céntimos peor n 61 -2.8% z -0.23 ac 54%

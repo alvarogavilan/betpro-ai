@@ -1,0 +1,10 @@
+ncaaw partidos 46751 hcp 12103 corr(-sp,margen) 0.755 con caja 46448 por temporada {2019: 1, 2020: 274, 2021: 328, 2022: 1275, 2023: 4861, 2024: 2910, 2025: 1203, 2026: 899, 2027: 352} cuota real hcp 100%
+B3 estrella vuelve contra     4  +42.2% z+1.03 |    15   -2.2% z-0.08 | ciego n 1 tapado
+B3 estrella vuelve a favor    4  -52.3% z-1.26 |    15  -14.9% z-0.56 | ciego n 1 tapado
+B3 estrella vuelve Menos      4  -52.3% z-1.26 |    15  -14.7% z-0.62 | ciego n 1 tapado
+B4 2.º tras volver contra     4   -4.5% z-0.10 |    16  -31.8% z-1.54 | ciego n 1 tapado
+B4 2.º tras volver a favor    4   -5.5% z-0.12 |    16  +14.2% z+0.69 | ciego n 1 tapado
+B5 ≥3 bajas contra           10  +30.8% z+1.27 |    22   -9.3% z-0.53 | ciego n 5 tapado
+B5 ≥3 bajas a favor          10  -43.7% z-1.80 |    22   -8.5% z-0.48 | ciego n 5 tapado
+B5 ≥3 bajas Menos            10  -23.1% z-0.86 |    22  -16.7% z-0.85 | ciego n 5 tapado
+pasan: []

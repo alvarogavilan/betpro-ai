@@ -1,0 +1,23 @@
+CIEGO 2026                                 n  327   +4.4% z+0.91
+  sin correcciones > 0,75 goles            n  316   +3.6% z+0.74
+  contra el cierre                         n  327   -1.5% z-2.14
+  control 2026: Más -7.3 Menos -9.5
+  2026Q1                                   n   74   -8.1% z-0.92
+  2026Q2                                   n   77   +7.4% z+0.72
+  2026Q3                                   n   75  +21.0% z+1.90
+  2026Q4                                   n  101   -1.0% z-0.11
+  lado O                                   n  237   +1.4% z+0.24
+  lado U                                   n   90  +12.4% z+1.33
+  mov (-1.0, 0.1]                          n   98   -7.3% z-0.91
+     cierre                                n   98   -6.7% z-21.33
+  mov (0.1, 0.25]                          n  117   +7.1% z+0.87
+     cierre                                n  117   -3.6% z-5.30
+  mov (0.25, 0.5]                          n   77   +6.1% z+0.61
+     cierre                                n   77   +1.4% z+1.02
+  mov (0.5, 0.75]                          n   24  +23.8% z+1.27
+     cierre                                n   24  +12.4% z+4.75
+  mov (0.75, 3.0]                          n   10  +24.3% z+0.71
+     cierre                                n   10  +13.0% z+1.33
+  DraftKings                               n  327   +4.4% z+0.91
+  ganancia prevista >= 0.02                n  148  +11.7% z+1.80
+  ganancia prevista >= 0.04                n   72  +16.0% z+1.48

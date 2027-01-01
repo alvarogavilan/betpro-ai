@@ -1,0 +1,23 @@
+# Solo papel, sin Telegram: totales de Kalshi de las ligas de invierno (México, Dominicana, Venezuela) con la fórmula congelada el 1/01/2027
+# (scripts/comite/ola4/totales_mundo). Lo lanza el reloj cada 2 horas de octubre a enero. Datos en la rama beisbol-invierno-papel.
+name: Béisbol de invierno → Menos (papel)
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: beisbol-invierno-papel, cancel-in-progress: false}
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: {GH_TOKEN: '${{ github.token }}', PYTHONUNBUFFERED: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/comite/invierno_papel, path: code}
+      - name: Rama de datos
+        run: |
+          U=https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          git clone -q --depth 1 --branch beisbol-invierno-papel $U datos || (mkdir -p datos && cd datos && git init -q -b beisbol-invierno-papel && git remote add origin $U)
+          cd datos && git config user.name github-actions && git config user.email actions@users.noreply.github.com
+      - run: pip install -q numpy eccodes && python3 code/scripts/comite/invierno_papel/invierno_papel.py code/scripts/comite/invierno_papel/invierno.json datos/registro.jsonl
+      - name: Guardar
+        run: cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "papel invierno $(date -u +%F_%H%M)" && git push -q origin HEAD:beisbol-invierno-papel))

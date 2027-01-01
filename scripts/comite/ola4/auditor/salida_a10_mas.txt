@@ -1,0 +1,17 @@
+equipo-día con 2 partidos en StatsAPI 242
+  en la tabla 2 | apuestas con equipo dividido n 0 | sin n 228 +20.7% z 3.20 ac 63%
+partidos ESPN sin línea pero jugados, por año {'size': {2021: 415, 2022: 268, 2023: 459, 2024: 454, 2025: 458}, 'sum': {2021: 182, 2022: 193, 2023: 281, 2024: 262, 2025: 255}}
+PRIMER TOQUE 2024-25: avisa a la apertura si cumple y si no a la final n 137 +13.4% z 1.78 ac 64% {2024: 'n 55 +28.2% z 2.33 ac 69%', 2025: 'n 82 +3.5% z 0.36 ac 61%'} | solo los que dejan de cumplir n 39 +11.0% z 0.77 ac 72% | cuota media apertura 1.748 línea apertura media 10.91 carreras 8.77 línea final 9.93
+  cierto sentido: |mov| {'count': 500.0, 'mean': 0.86, 'std': 0.96, 'min': 0.0, '25%': 0.0, '50%': 0.5, '75%': 2.0, 'max': 5.0} | líneas de apertura por año {2024: {'count': 262.0, 'mean': 9.81, 'std': 1.56, 'min': 6.5, '25%': 8.5, '50%': 9.5, '75%': 10.5, 'max': 14.5}, 2025: {'count': 238.0, 'mean': 9.95, 'std': 2.18, 'min': 6.5, '25%': 8.5, '50%': 9.5, '75%': 11.5, 'max': 17.5}}
+ESCALERA +2: acierta 73.2% (motor dice 68); a la cuota mínima 1.52: n 228 +11.3% z 2.23 ac 73%; por años {2021: 88, 2022: 70, 2023: 74, 2024: 66, 2025: 71} | cualquiera 64.3 | 2024-25 68.6
+ESCALERA +1: acierta 69.7% (motor dice 63); a la cuota mínima 1.64: n 228 +14.4% z 2.58 ac 70%; por años {2021: 79, 2022: 65, 2023: 73, 2024: 64, 2025: 67} | cualquiera 58.3 | 2024-25 65.7
+ESCALERA +0: acierta 62.3% (motor dice 56); a la cuota mínima 1.84: n 228 +14.6% z 2.38 ac 62%; por años {2021: 70, 2022: 57, 2023: 64, 2024: 64, 2025: 56} | cualquiera 50.8 | 2024-25 59.8
+  línea entera: el motor pide medio punto peor; n 58 acierta 67.2 | línea .5: n 170 acierta 60.6
+  cuota final real ≥1,84 con su línea: 76 % de las apuestas n 174 +26.3% z 3.45 ac 65% | <1,84 n 54 +2.7% z 0.24 ac 57%
+carreras−línea = 0.43 + 0.75·P (± 0.14); en las elegidas media real -0.77, mediana -1.5, prevista -1.53
+  pesos propios sobre cada pieza (1 = lo que dice la fórmula universitaria): línea 1.31±0.27 temp 0.47±0.35 viento 0.75±0.16
+ya vistas por la regla antigua (viento ≤ −6): n 94 +8.9% z 1.01 ac 57% | no n 134 +29.0% z 3.26 ac 68%
+por encima de la línea mediana del año (ya visto «línea alta→Menos») n 133 +28.3% z 3.21 ac 68% | por debajo n 95 +10.0% z 1.06 ac 57%
+nueva de verdad: viento > −6 y línea < centro n 22 +21.2% z 1.03 ac 64%
+máximo beneficio repartido: apuestas/año 45.6 | ROI con cuota −3% n 228 +17.1% z 2.73 ac 63%
+línea media por año {2021: 9.74, 2022: 10.06, 2023: 10.01, 2024: 9.76, 2025: 9.73}

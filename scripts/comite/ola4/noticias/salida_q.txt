@@ -1,0 +1,17 @@
+comprobación: partidos 33635 con hl 20357 corr(-hl,margen) 0.712 con QB 16703
+Q1 se rompió ayer contra    242   -0.5% z-0.09 |   171   -5.6% z-0.81 | ciego n 212 tapado
+Q1 se rompió ayer a favor   242   -8.4% z-1.37 |   171   -3.4% z-0.49 | ciego n 212 tapado
+Q1 se rompió ayer Menos     241  -11.2% z-1.68 |   171  +13.9% z+2.04 | ciego n 212 tapado
+Q2 primer partido sin él contra  360   +1.9% z+0.39 |   331   -3.9% z-0.84 | ciego n 478 tapado
+Q2 primer partido sin él a favor  360  -10.8% z-2.22 |   331   -5.0% z-1.08 | ciego n 478 tapado
+Q2 primer partido sin él Menos  357   -8.2% z-1.65 |   331   +3.9% z+0.82 | ciego n 478 tapado
+Q3 sigue sin él contra      397   +1.8% z+0.40 |   383   -7.2% z-1.55 | ciego n 503 tapado
+Q3 sigue sin él a favor     397  -10.7% z-2.45 |   383   -1.7% z-0.37 | ciego n 503 tapado
+Q3 sigue sin él Menos       396   +0.8% z+0.17 |   382   -0.0% z-0.01 | ciego n 503 tapado
+Q4 vuelve contra            139   -7.2% z-0.90 |   131   +1.4% z+0.19 | ciego n 185 tapado
+Q4 vuelve a favor           139   -1.7% z-0.21 |   131  -10.3% z-1.42 | ciego n 185 tapado
+Q4 vuelve Menos             139   +1.0% z+0.13 |   131   -2.4% z-0.29 | ciego n 185 tapado
+Q5 bowl sin QB1 contra       31   -4.4% z-0.27 |    32  -10.5% z-0.63 | ciego n 75 tapado
+Q5 bowl sin QB1 a favor      31   -4.4% z-0.27 |    32   +1.4% z+0.08 | ciego n 75 tapado
+Q5 bowl sin QB1 Menos        31   +7.9% z+0.43 |    32  -25.3% z-1.53 | ciego n 75 tapado
+pasan: []

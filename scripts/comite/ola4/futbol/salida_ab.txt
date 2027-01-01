@@ -1,0 +1,44 @@
+== A1
+     A1 1X2 EV>=1% grandes                                          T n   178   -0.9% z-0.08 | E n   267  +35.2% z+2.58
+     A1 1X2 EV>=1% segundas                                         T n   670   +3.2% z+0.49 | E n   621   -9.0% z-1.21
+     A1 1X2 EV>=1% pequeñas                                         T n   325   -4.4% z-0.53 | E n   355   -9.9% z-1.06
+     A1 1X2 EV>=1% modestas                                         T n   673   +2.7% z+0.44 | E n   817   +4.0% z+0.66
+     A1 1X2 EV>=1% viernes-lunes                                    T n  1602   +0.6% z+0.15 | E n  1827   +3.4% z+0.80
+     A1 1X2 EV>=1% martes-jueves                                    T n   244   +5.6% z+0.49 | E n   233  -11.0% z-1.07
+     A1 1X2 EV>=1% cuota 1.1-2                                      T n   178   -5.1% z-0.87 | E n    62   -6.0% z-0.74
+     A1 1X2 EV>=1% cuota 2-3.5                                      T n   648   -8.0% z-1.54 | E n   412   +2.8% z+0.40
+     A1 1X2 EV>=1% cuota 3.5-7.001                                  T n  1020   +8.3% z+1.44 | E n  1586   +1.8% z+0.37
+== A2
+     A2 goles+hcp EV>=0 grandes                                     T n    61   -9.4% z-0.87 | E n    22  +20.3% z+1.16
+     A2 goles+hcp EV>=0 segundas                                    T n    57  -19.0% z-1.53 | E n    34   -8.5% z-0.59
+     A2 goles+hcp EV>=0 pequeñas                                    T n    66  +33.9% z+3.17 | E n    44   +3.1% z+0.23
+PASA A2 goles+hcp EV>=0 modestas                                    T n   162  +10.9% z+1.88 | E n   161  +12.0% z+1.83
+PASA A2 goles+hcp EV>=0 viernes-lunes                               T n   283   +6.9% z+1.36 | E n   226  +10.5% z+1.83
+     A2 goles+hcp EV>=0 martes-jueves                               T n    63   +6.1% z+0.52 | E n    35   -4.4% z-0.28
+== A3/A4
+     A3 1X2 Bet365 >=2% sobre todas                                 T n 16091   -6.5% z-5.33 | E n  6897   -0.7% z-0.33
+     A3 grandes                                                     T n  2864   -7.6% z-2.68 | E n   741  +10.5% z+1.43
+     A3 segundas                                                    T n  4999   -5.5% z-2.65 | E n  1652   -7.3% z-1.76
+     A3 pequeñas                                                    T n  2937   -9.5% z-3.20 | E n  1142   -4.2% z-0.81
+     A3 modestas                                                    T n  5291   -5.2% z-2.49 | E n  3362   +1.4% z+0.49
+     A4 A3 en cuota<2                                               T n   845   -4.2% z-1.46 | E n   124  -12.7% z-1.74
+== B1
+     B1a -0,5: 1X2 >= hcp -> 1X2                                    T n   980   -3.1% z-1.05 | E n   915   -8.9% z-2.92
+     B1b -0,5: hcp >= 1X2x1,05 -> hcp                               T n   399   -2.8% z-0.52 | E n    90  -23.2% z-2.25
+     B1c 0: sin empate(1X2) >= hcp -> 1X2                           T n   325   -3.9% z-0.87 | E n    76   -7.2% z-0.81
+     B1d 0: hcp >= sin empate x1,05 -> hcp                          T n  3682   -1.5% z-1.54 | E n  2107   -1.6% z-1.32
+== B2 consenso
+PASA B2 consenso 1X2 EV>=0.02                                       T n  2739   +7.6% z+2.35 | E n  6901   +3.4% z+1.82
+     B2 consenso 1X2 EV>=0.05                                       T n   552  +13.3% z+1.62 | E n  1989   +2.9% z+0.79
+     B2 consenso goles EV>=0.02                                     T n   160  +17.6% z+2.03 | E n    84   -0.7% z-0.06
+     B2 consenso goles EV>=0.05                                     T n    34  +27.0% z+1.34 | E n    17  -11.6% z-0.31
+PASA B2 consenso hándicap EV>=0.02                                  T n   496   +7.8% z+1.90 | E n   249   +7.8% z+1.10
+     B2 consenso hándicap EV>=0.05                                  T n    54  +11.2% z+0.82 | E n    30   -2.2% z-0.12
+== B3
+     B3 FD favorito grande y total corto -> débil hcp               T n   377   -1.3% z-0.27 | E n    27   -8.5% z-0.51
+     B3 FD igualado y total alto -> empate                          T n   493   -7.6% z-0.99 | E n   227  -14.9% z-1.40
+== E
+     E 1X2 parada                                                   T n  1261   -1.9% z-0.45 | E n   464  -12.6% z-1.71
+     E goles parada                                                 T n   198  -12.1% z-1.61 | E n    86   -3.2% z-0.27
+     E hándicap parada                                              T n    44   +1.7% z+0.13 | E n    54  +19.0% z+1.49
+36 variantes, 4 pasan

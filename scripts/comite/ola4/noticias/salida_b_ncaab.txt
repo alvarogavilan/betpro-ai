@@ -1,0 +1,10 @@
+ncaab partidos 113508 hcp 83936 corr(-sp,margen) 0.628 con caja 94836 por temporada {2008: 3464, 2009: 3382, 2010: 3373, 2011: 3665, 2012: 3629, 2013: 2898, 2014: 3470, 2015: 2859, 2016: 4011, 2017: 4003, 2018: 4068, 2019: 5610, 2020: 5329, 2021: 3931, 2022: 5422, 2023: 5708, 2024: 5748, 2025: 5762, 2026: 5744, 2027: 1860} cuota real hcp 100%
+B3 estrella vuelve contra    34  -32.6% z-2.05 |    25   -8.4% z-0.41 | ciego n 49 tapado
+B3 estrella vuelve a favor   34  +23.5% z+1.48 |    25   -0.7% z-0.04 | ciego n 49 tapado
+B3 estrella vuelve Menos     34   +1.1% z+0.06 |    25   -8.4% z-0.44 | ciego n 49 tapado
+B4 2.º tras volver contra    35   +6.5% z+0.41 |    27  -25.6% z-1.52 | ciego n 41 tapado
+B4 2.º tras volver a favor   35  -15.3% z-0.97 |    27  +16.8% z+1.00 | ciego n 41 tapado
+B5 ≥3 bajas contra           43  +33.2% z+2.54 |    68  +19.4% z+1.56 | ciego n 162 tapado  <<< PASA
+B5 ≥3 bajas a favor          43  -42.3% z-3.24 |    68  -28.3% z-2.28 | ciego n 162 tapado
+B5 ≥3 bajas Menos            43  -29.0% z-2.03 |    68  -11.5% z-1.05 | ciego n 162 tapado
+pasan: ['B5 ≥3 bajas contra']

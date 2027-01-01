@@ -1,0 +1,25 @@
+CASAS
+  toda la cuenta con Bet365 550 n 104 +23.1% z 2.56 ac 65% {2021: 'n 23 +33.1% z 2.30 ac 70%', 2022: 'n 19 +12.0% z 0.57 ac 58%', 2023: 'n 42 +34.1% z 2.41 ac 71%', 2024: 'n 20 -0.7% z -0.04 ac 53%'}
+  toda la cuenta con ESPN BET 639 n 136 +18.8% z 2.33 ac 62% {2023: 'n 42 +11.9% z 0.73 ac 60%', 2024: 'n 43 +24.2% z 1.83 ac 65%', 2025: 'n 51 +19.8% z 1.66 ac 63%'}
+  toda la cuenta con Caesars Sportsbook (New Jersey) 576 n 114 +25.6% z 2.83 ac 67% {2022: 'n 12 +12.1% z 0.50 ac 58%', 2023: 'n 62 +23.1% z 1.81 ac 65%', 2024: 'n 40 +33.7% z 2.17 ac 72%'}
+  toda la cuenta con MGM 387 n 81 +17.6% z 1.62 ac 62% {2023: 'n 47 +13.6% z 0.90 ac 60%', 2024: 'n 34 +23.0% z 1.57 ac 66%'}
+  toda la cuenta con DraftKings (old) 343 n 76 +15.1% z 1.34 ac 61% {2023: 'n 49 +14.6% z 1.02 ac 60%', 2024: 'n 27 +16.1% z 0.90 ac 62%'}
+APERTURA 2024-25 (centro y normales solo de esos dos años) 321 n 73 +22.7% z 2.42 ac 70% {2024: 'n 31 +36.5% z 2.68 ac 74%', 2025: 'n 42 +12.5% z 0.98 ac 67%'}
+APERTURA con normales de 5 años 500 n 113 +15.8% z 1.95 ac 66% {2024: 'n 48 +31.0% z 2.54 ac 71%', 2025: 'n 65 +4.5% z 0.43 ac 63%'} | coincide con la final 74 de 98 | movimiento apertura→final en elegidas a la apertura -0.98 y en elegidas al final 0.17
+   elegidas a la apertura, pagadas a la línea final n 113 +21.8% z 2.68 ac 64% | elegidas al final pagadas a la apertura n 98 +20.0% z 1.79 ac 59%
+con la línea más baja de todas las casas n 228 +19.4% z 3.02 ac 63%
+LÍNEA: por tramos de las elegidas {'(0.0, 8.5]': 'n 37 +2.7% z 0.20 ac 54%', '(8.5, 9.5]': 'n 58 +14.7% z 1.18 ac 60%', '(9.5, 10.5]': 'n 71 +14.7% z 1.12 ac 60%', '(10.5, 11.5]': 'n 49 +42.8% z 3.96 ac 77%', '(11.5, 12.5]': 'n 7 +65.7% z 2.47 ac 86%', '(12.5, 20.0]': 'n 6 +26.8% z 0.57 ac 67%'}
+  línea 8-12 n 203 +22.3% z 3.31 ac 64% | >12 n 12 +44.5% z 1.42 ac 75%
+CALENDARIO por semana {0: 'n 1', 1: 'n 29 -14.7% z -0.71 ac 45%', 2: 'n 37 +55.6% z 6.03 ac 83%', 3: 'n 49 +20.3% z 1.54 ac 63%', 4: 'n 72 +18.2% z 1.90 ac 62%', 5: 'n 31 +19.9% z 1.09 ac 63%', 6: 'n 9 +8.1% z 0.19 ac 56%'}
+  antes del 1/03 n 33 -2.2% z -0.10 ac 52% | 1-10/03 n 62 +45.0% z 4.54 ac 77% | 11-20/03 n 81 +11.8% z 1.26 ac 59% | desde 21/03 n 52 +20.1% z 1.49 ac 63%
+  feb por año {2023: 'n 11 -47.5% z -1.60 ac 27%', 2024: 'n 11 +54.0% z 2.68 ac 82%', 2025: 'n 11 -13.0% z -0.57 ac 45%'}
+sin 5 días y 3 campos n 151 +9.0% z 1.27 ac 57% | sin 5 días n 205 +14.3% z 2.18 ac 60%
+equipos extremos {'Baltimore Orioles': {'sum': -4.225672877846791, 'size': 10}, 'Atlanta Braves': {'sum': -2.389393939393939, 'size': 16}, 'Kansas City Royals': {'sum': -2.0093544137022397, 'size': 17}} {'San Diego Padres': {'sum': 8.79124788255223, 'size': 18}, 'Detroit Tigers': {'sum': 9.123028420854508, 'size': 14}, 'Chicago Cubs': {'sum': 13.106454427419791, 'size': 26}}
+  sin los 3 mejores equipos n 172 +10.5% z 1.37 ac 58%
+misma casa el mismo día (split squad local): 1 días-equipo en total; 0 entre las apuestas
+  apuestas con un equipo dividido n 0 | sin ellos n 228 +20.7% z 3.20 ac 63%
+entradas: visitante <9 quitados 150 | >9 dentro 0 | programados a 7 0
+a distancia: z por semana 3.58
+AZAR campo+año media +2.9% p=0.0005 z≈3.44 | año+semana media +0.1% p=0.0000 z≈3.73 | mismo día media +5.3% p=0.0003 z≈3.21 | año+línea media +1.9% p=0.0005 z≈3.59
+barajando SOLO el tiempo (la línea se queda): media +6.3% p=0.0000
+MULTIPLICIDAD: p de z 3,20 = 0.00069 {1: (0.001, 'z necesaria', 1.64), 10: (0.007, 'z necesaria', 2.58), 20: (0.014, 'z necesaria', 2.81), 40: (0.027, 'z necesaria', 3.02), 60: (0.041, 'z necesaria', 3.14), 100: (0.069, 'z necesaria', 3.29)} | corregida z 2,89 {1: 0.002, 10: 0.019, 20: 0.039, 40: 0.077, 60: 0.116}

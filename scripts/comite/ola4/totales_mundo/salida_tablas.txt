@@ -1,0 +1,51 @@
+C1 MLB 21523
+C2 F5 1551
+C3 NCAAF 17725
+CFL en base con cuota 65
+             n  tiempo          L        sd                              modo
+liga                                                                         
+CFL        190     175  50.865789  6.575901                 {'otras te': 190}
+UFL        110      79  43.131818  3.665909                 {'otras te': 110}
+XFL         58       0  41.663793  5.057900  {'misma te': 43, 'otras te': 15}
+pret. NFL  678     194  38.166667  3.029195                 {'otras te': 678}
+C4 fútbol americano menor 1036
+KXLMPGAME eventos 213 unidos 209 con precio válido 148 {'sin partido': 4}
+KXLIDOMGAME eventos 99 unidos 98 con precio válido 62 {'sin partido': 1}
+KXLVBPGAME eventos 131 unidos 131 con precio válido 90 {}
+                  n          L        sd        dT
+liga                                              
+Clásico Mundial  48   9.770833  1.975807       NaN
+LIDOM            26   9.807692  1.086986  0.995724
+LMP              69   9.804348  1.638726  2.037897
+LVBP             31  11.177419  0.747757  1.825590
+C5 béisbol invierno/Clásico 174
+wnba 164.7 7.61 {'365 días': 2169, 'otras te': 100}
+C6a WNBA 2269
+nba-summer-las-vegas 177.0 6.36 {'otras te': 364, '365 días': 50}
+C6b Las Vegas 414
+nba-pretemporada 222.5 6.6 {'otras te': 448, '365 días': 12}
+C6c pret. NBA 460
+nbl 181.9 8.14 {'365 días': 200, 'otras te': 100}
+C6d NBL 300
+ncaaw 131.7 9.88 {'365 días': 12132, 'otras te': 192}
+C6e univ. femenino 12324
+mens-college-hockey 5.8 0.51 {'otras te': 101, '365 días': 94}
+C6f hockey univ. 195
+nhl-pretemporada 5.9 0.46 {'365 días': 379, 'otras te': 130}
+C6g pret. NHL 509
+C7 baloncesto mundo Kalshi 1139
+                                 n     dT     dw  menos   mas
+m                                                            
+C1 MLB                       21523  21523  21523   4152  2265
+C2 F5                         1551   1551   1551    285   161
+C3 NCAAF                     17725  17725  17725   3465  2250
+C4 fútbol americano menor     1036    448    448    224   115
+C5 béisbol invierno/Clásico    174    126      0     17     6
+C6a WNBA                      2269      0      0    290   115
+C6b Las Vegas                  414      0      0     87    65
+C6c pret. NBA                  460      0      0     68    30
+C6d NBL                        300      0      0     43    15
+C6e univ. femenino           12324      0      0   1706   707
+C6f hockey univ.               195      0      0     36     4
+C6g pret. NHL                  509      0      0    134     1
+C7 baloncesto mundo Kalshi    1139      0      0    134    71

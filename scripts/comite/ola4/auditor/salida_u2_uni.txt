@@ -1,0 +1,26 @@
+aperturas distintas {2024: 418}          y                ak                cf    La  s_ap   fin    Lc        au     s_qu_        fu   tot
+1306  2024          ESPN BET          ESPN BET  13.5  13.0  13.5   NaN  1.869565  1.869565  1.869565  29.0
+757   2024          ESPN BET          ESPN BET  14.5  14.0  14.5   NaN  1.833333  1.869565  1.833333  12.0
+342   2024  DraftKings (old)  DraftKings (old)  14.5  15.0  14.0  14.0  1.869565  1.869565  1.869565  10.0
+501   2024          ESPN BET          ESPN BET  14.5  15.0  14.5  14.5  1.869565  1.869565  1.869565  15.0
+284   2024  DraftKings (old)  DraftKings (old)  13.0  12.5  13.0   NaN  1.869565  1.925926  1.869565   7.0
+1353  2024  DraftKings (old)  DraftKings (old)  10.0   9.5  10.0   NaN  1.869565  1.724638  1.952381   9.0
+903   2024  DraftKings (old)  DraftKings (old)  13.0  12.5  13.0   NaN  1.869565  1.833333  1.869565  13.0
+1121  2024  DraftKings (old)  DraftKings (old)  12.0  12.5  12.0   NaN  1.869565  1.724638  1.869565   8.0
+marcador igual 1.0 entradas {9: 4040, 7: 357, 10: 143, 8: 137, 11: 73, 12: 39, 13: 10, 14: 10, 15: 3, 16: 2, 6: 2}
+su cuota = la de apertura 0.348 | = la final 0.816 | de las que se mueven: 2602 usan la final 0.6
+partidos 4816 cuota de apertura válida 0.999 media 1.903 | cuota que usan ellos 1.866
+SUYA (línea de apertura, su cuota) n 982 +23.0% z 7.75 ac 66% {2024: 'n 448 +23.3% z 5.19 ac 66%', 2025: 'n 355 +22.8% z 4.73 ac 66%', 2026: 'n 179 +22.4% z 3.29 ac 65%'}
+CON LA CUOTA DE APERTURA DE VERDAD n 888 +19.9% z 6.40 ac 66% {2024: 'n 354 +24.6% z 4.79 ac 68%', 2025: 'n 355 +14.1% z 3.07 ac 66%', 2026: 'n 179 +22.0% z 3.22 ac 65%'}
+  mismos partidos con su cuota n 888 +23.8% z 7.64 ac 66% | cuota media apertura 1.815 frente a 1.867
+  media peor con cuota real n 888 +13.8% z 4.56 ac 64%
+  sin lo que avisan las activas: suya n 649 +21.0% z 5.83 ac 65% | cuota real n 585 +16.6% z 4.64 ac 65%
+LÍNEA FINAL con cuota final 4812 n 682 +19.9% z 5.87 ac 64% {2024: 'n 300 +23.5% z 5.39 ac 67%', 2025: 'n 252 +17.7% z 2.96 ac 63%', 2026: 'n 130 +15.9% z 1.77 ac 62%'}
+  sin activas n 344 +15.4% z 3.42 ac 62% {2024: 'n 172 +20.8% z 3.49 ac 65%', 2025: 'n 111 +5.4% z 0.68 ac 57%', 2026: 'n 61 +18.4% z 1.56 ac 63%'}
+ENTRADAS (regla de las 9 / carrera piadosa), su cuota {7: 'n 92 -14.7% z -1.57 ac 46%', 8: 'n 44 -20.4% z -1.60 ac 42%', 9: 'n 799 +29.5% z 9.43 ac 69%', 10: 'n 29 +27.4% z 1.78 ac 69%'} | final {7: 'n 59 -5.2% z -0.48 ac 51%', 8: 'n 31 -18.0% z -1.16 ac 43%', 9: 'n 555 +24.3% z 6.42 ac 67%', 10: 'n 21 +34.3% z 2.08 ac 71%'}
+  reparto de entradas en todos {9: 0.839, 7: 0.074, 10: 0.03, 8: 0.028, 11: 0.015} en elegidos {9: 0.814, 7: 0.094, 8: 0.045, 10: 0.03, 11: 0.007}
+¿directo? corr línea apertura/final con entradas 1-3, 4-6, 7-9: 1885 [np.float64(0.163), np.float64(0.135), np.float64(0.054)] [np.float64(0.195), np.float64(0.17), np.float64(0.078)]
+azar mismo mes, cuota real: media 4.4% p=0.0000
+ACTIVA raro x≤−7,8 su cuota n 168 +20.0% z 2.60 ac 64% | apertura real n 156 +20.7% z 2.48 ac 64% {2024: 'n 37 +21.0% z 1.49 ac 65%', 2025: 'n 89 +21.2% z 1.90 ac 64%', 2026: 'n 30 +18.7% z 0.84 ac 63%'} | final con cuota final n 168 +20.0% z 2.54 ac 64%
+ACTIVA contra dv≤−10 su cuota n 192 +29.5% z 4.53 ac 69% | apertura real n 173 +29.2% z 4.10 ac 69% {2024: 'n 56 +33.7% z 2.91 ac 71%', 2025: 'n 78 +26.1% z 2.45 ac 67%', 2026: 'n 39 +28.9% z 1.79 ac 69%'} | final con cuota final n 192 +30.3% z 4.62 ac 70%
+ACTIVA suma su cuota n 116 +17.0% z 2.01 ac 63% | apertura real n 102 +18.6% z 1.92 ac 63% {2024: 'n 42 +14.7% z 0.89 ac 62%', 2025: 'n 36 +29.2% z 2.17 ac 67%', 2026: 'n 24 +9.5% z 0.46 ac 58%'} | final con cuota final n 116 +20.4% z 2.34 ac 65%

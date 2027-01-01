@@ -1,0 +1,80 @@
+2021 frente a Bet365 {'BetfairSportsbook': (153, 'igual 89%', '|dif|≥1: 2%'), 'PointsBet': (83, 'igual 82%', '|dif|≥1: 4%')}
+2022 frente a Bet365 {'Caesars Sportsbook': (33, 'igual 100%', '|dif|≥1: 0%'), 'Caesars Sportsbook (New Jersey)': (239, 'igual 97%', '|dif|≥1: 0%'), 'Caesars Sportsbook (Pennsylvania)': (239, 'igual 86%', '|dif|≥1: 2%'), 'Holland Casino': (239, 'igual 95%', '|dif|≥1: 0%'), 'MGM': (27, 'igual 89%', '|dif|≥1: 4%'), 'PointsBet': (239, 'igual 95%', '|dif|≥1: 0%'), 'Westgate': (235, 'igual 86%', '|dif|≥1: 2%')}
+2023 frente a Bet365 {'BetfairSportsbook': (31, 'igual 71%', '|dif|≥1: 0%'), 'Caesars Sportsbook': (34, 'igual 88%', '|dif|≥1: 0%'), 'Caesars Sportsbook (New Jersey)': (332, 'igual 95%', '|dif|≥1: 0%'), 'Caesars Sportsbook (Tennessee)': (332, 'igual 95%', '|dif|≥1: 0%'), 'DraftKings (old)': (328, 'igual 81%', '|dif|≥1: 0%'), 'ESPN BET': (211, 'igual 64%', '|dif|≥1: 3%'), 'Holland Casino': (335, 'igual 95%', '|dif|≥1: 0%'), 'MGM': (328, 'igual 88%', '|dif|≥1: 0%'), 'SugarHouse': (28, 'igual 46%', '|dif|≥1: 0%'), 'Unibet': (72, 'igual 47%', '|dif|≥1: 12%')}
+2024 frente a ESPN BET {'Bet365': (96, 'igual 65%', '|dif|≥1: 4%'), 'Caesars Sportsbook (New Jersey)': (314, 'igual 53%', '|dif|≥1: 1%'), 'Caesars Sportsbook (Tennessee)': (312, 'igual 54%', '|dif|≥1: 1%'), 'DraftKings (old)': (313, 'igual 55%', '|dif|≥1: 1%'), 'MGM': (308, 'igual 56%', '|dif|≥1: 2%')}
+
+cuotas distintas entre casas 2024 (Menos):
+casa                                         Bet365  Caesars Sportsbook (Colorado)  Caesars Sportsbook (New Jersey)  Caesars Sportsbook (New Jersey) - Live Odds  Caesars Sportsbook (Tennessee)  DraftKings (old)  ESPN BET   MGM  SugarHouse  Unibet
+casa                                                                                                                                                                                                                                                  
+Bet365                                         1.00                           0.94                             0.38                                         0.28                            0.37             -0.01      0.09  0.28        -1.0    -1.0
+Caesars Sportsbook (Colorado)                  0.94                           1.00                             0.99                                         0.10                            1.00             -0.60     -0.43 -0.64         NaN     NaN
+Caesars Sportsbook (New Jersey)                0.38                           0.99                             1.00                                         0.29                            0.93              0.14     -0.01  0.59        -1.0    -1.0
+Caesars Sportsbook (New Jersey) - Live Odds    0.28                           0.10                             0.29                                         1.00                            0.24              0.21      0.35  0.15         NaN     NaN
+Caesars Sportsbook (Tennessee)                 0.37                           1.00                             0.93                                         0.24                            1.00              0.14      0.00  0.63        -1.0    -1.0
+DraftKings (old)                              -0.01                          -0.60                             0.14                                         0.21                            0.14              1.00     -0.04  0.17         1.0     1.0
+ESPN BET                                       0.09                          -0.43                            -0.01                                         0.35                            0.00             -0.04      1.00  0.02         NaN     NaN
+MGM                                            0.28                          -0.64                             0.59                                         0.15                            0.63              0.17      0.02  1.00        -1.0    -1.0
+SugarHouse                                    -1.00                            NaN                            -1.00                                          NaN                           -1.00              1.00       NaN -1.00         1.0     1.0
+Unibet                                        -1.00                            NaN                            -1.00                                          NaN                           -1.00              1.00       NaN -1.00         1.0     1.0
+casa   Bet365  Caesars Sportsbook (Colorado)  Caesars Sportsbook (New Jersey)  Caesars Sportsbook (New Jersey) - Live Odds  Caesars Sportsbook (Tennessee)  DraftKings (old)  ESPN BET     MGM  SugarHouse  Unibet
+count   98.00                           5.00                           318.00                                        14.00                          316.00            317.00    316.00  312.00        2.00    2.00
+mean     1.92                           1.96                             1.91                                         1.51                            1.91              1.92      1.92    1.91        1.91    1.89
+std      0.08                           0.07                             0.06                                         0.39                            0.06              0.05      0.09    0.06        0.05    0.02
+min      1.74                           1.87                             1.74                                         1.03                            1.77              1.77      1.71    1.77        1.88    1.88
+25%      1.87                           1.95                             1.87                                         1.22                            1.87              1.87      1.87    1.87        1.90    1.89
+50%      1.91                           1.95                             1.91                                         1.40                            1.91              1.91      1.91    1.91        1.91    1.89
+75%      1.95                           2.00                             1.95                                         1.73                            1.95              1.95      2.00    1.95        1.93    1.90
+max      2.15                           2.05                             2.10                                         2.25                            2.10              2.05      2.15    2.10        1.95    1.91
+2024
+           n  linea  carreras    e3  apert    qu  menos
+banda                                                  
+(0, 8]    37   7.31      7.57  2.65   7.77  1.95   0.54
+(8, 9]    72   8.50      8.57  3.04   8.60  1.95   0.56
+(9, 10]   67   9.50      9.91  3.58   9.65  1.89   0.57
+(10, 11]  83  10.50     10.34  3.49  10.39  1.90   0.54
+(11, 12]  28  11.50     12.07  3.39  11.43  1.89   0.46
+(12, 20]  29  12.88     11.24  3.24  12.53  1.92   0.62
+                                  t                    a                      h                                  sn    to   ato        qo        qu     ml     mv  gl  gv  e3             viento tmp
+id                                                                                                                                                                                                  
+401576311 2024-03-03 20:10:00+00:00     Seattle Mariners       San Diego Padres                      Peoria Stadium  13.5  12.5  1.952381  1.869565 -190.0  150.0  12   4   5   5 mph, Out To CF  68
+401576383 2024-03-09 18:05:00+00:00     New York Yankees        Minnesota Twins           Lee Health Sports Complex  13.5  14.5  2.050000  1.769231 -250.0  190.0  10   7   7     11 mph, R To L  83
+401576386 2024-03-09 18:05:00+00:00    Toronto Blue Jays  Philadelphia Phillies                    BayCare Ballpark  14.5  13.5  1.952381  1.869565 -130.0  105.0   5  13   2     20 mph, R To L  82
+401576563 2024-03-21 20:10:00+00:00         Chicago Cubs       Colorado Rockies  Salt River Fields at Talking Stick  13.5  12.5  2.050000  1.769231 -125.0  100.0   2   5   2        1 mph, Calm  76
+401576599 2024-03-23 20:05:00+00:00     Colorado Rockies        Cincinnati Reds                   Goodyear Ballpark  13.5  12.5  1.909091  1.909091 -155.0  125.0   6   2   2   7 mph, Out To CF  74
+401576615 2024-03-24 20:05:00+00:00  Cleveland Guardians        Cincinnati Reds                   Goodyear Ballpark  14.5  13.5  1.909091  1.909091 -125.0  100.0   7  10   2  13 mph, Out To RF  64
+401576613 2024-03-24 20:10:00+00:00    Chicago White Sox       Colorado Rockies  Salt River Fields at Talking Stick  13.5  13.5  1.869565  1.952381 -150.0  120.0   7   3   1      9 mph, L To R  60
+401576614 2024-03-24 20:10:00+00:00         Chicago Cubs       Seattle Mariners                      Peoria Stadium  13.5  13.5  1.869565  1.952381 -195.0  155.0   9   9   2  11 mph, Out To RF  63
+401576622 2024-03-25 20:10:00+00:00     Colorado Rockies      Milwaukee Brewers   American Family Fields of Phoenix  13.5  13.5  1.952381  1.869565 -175.0  140.0  10   1   2  8 mph, In From RF  64
+ganador local cuota |≥300|: 0 corr prob-local y margen 0.17
+2025
+           n  linea  carreras    e3  apert    qu  menos
+banda                                                  
+(0, 8]    58   7.43      9.53  2.47   7.50  1.92   0.38
+(8, 9]    60   8.50     10.10  3.32   8.92  1.89   0.38
+(9, 10]   44   9.50     10.27  3.52   9.11  1.88   0.48
+(10, 11]  78  10.50     10.99  4.09   9.95  1.92   0.50
+(11, 12]  28  11.50     10.57  3.68  10.96  1.85   0.61
+(12, 20]  30  13.37     11.47  4.13  13.73  1.92   0.77
+                                  t                     a                     h                                  sn    to   ato        qo        qu     ml     mv  gl  gv  e3              viento tmp
+id                                                                                                                                                                                                   
+401704275 2025-03-01 20:05:00+00:00      San Diego Padres       Cincinnati Reds                   Goodyear Ballpark  15.5  14.5  1.869565  1.952381 -175.0  140.0   7   3   3       8 mph, Varies  80
+401704270 2025-03-01 20:10:00+00:00             Athletics    Los Angeles Angels                Tempe Diablo Stadium  14.5  11.5  1.769231  2.050000 -115.0 -105.0   5   0   3      10 mph, R To L  79
+401704271 2025-03-01 20:10:00+00:00     Chicago White Sox      Seattle Mariners                      Peoria Stadium  13.5  10.5  1.869565  1.952381 -180.0  145.0   9  18  10   11 mph, Out To LF  78
+401704274 2025-03-01 20:10:00+00:00      Colorado Rockies  Arizona Diamondbacks  Salt River Fields at Talking Stick  15.5  15.5  1.909091  1.909091 -160.0  130.0   8   4   4      12 mph, Varies  79
+401704277 2025-03-01 20:10:00+00:00         Texas Rangers     Milwaukee Brewers   American Family Fields of Phoenix  14.5  15.5  1.800000  2.000000 -190.0  150.0   9   4   8   5 mph, In From RF  81
+401704305 2025-03-03 20:05:00+00:00         Texas Rangers    Kansas City Royals                    Surprise Stadium  13.5  11.5  1.800000  2.000000 -135.0  110.0   6   3   0    8 mph, Out To RF  61
+401704318 2025-03-05 18:05:00+00:00     Baltimore Orioles       Minnesota Twins           Lee Health Sports Complex  13.5  15.5  1.800000  2.000000 -125.0  100.0   2   5   3   22 mph, Out To CF  81
+401704320 2025-03-05 18:05:00+00:00   St. Louis Cardinals        Houston Astros      CACTI Park of the Palm Beaches  13.5  12.5  1.869565  1.952381 -180.0  145.0   6   5   5   9 mph, In From LF  72
+401704321 2025-03-05 18:05:00+00:00        Tampa Bay Rays        Boston Red Sox                        JetBlue Park  13.5  13.5  1.909091  1.909091 -220.0  170.0   4   2   1      20 mph, R To L  80
+401704323 2025-03-05 18:10:00+00:00  Washington Nationals         Miami Marlins        Roger Dean Chevrolet Stadium  13.5  14.5  1.800000  2.000000 -130.0  105.0   7   8   5      14 mph, R To L  83
+401704331 2025-03-06 18:07:00+00:00        Boston Red Sox     Toronto Blue Jays                         TD Ballpark  13.5  13.5  2.000000  1.800000 -220.0  170.0   7   4   7   14 mph, Out To CF  63
+401704340 2025-03-06 20:05:00+00:00     Chicago White Sox  San Francisco Giants                  Scottsdale Stadium  14.5  12.5  1.952381  1.869565 -250.0  190.0   7   3   4   19 mph, Out To RF  69
+401704417 2025-03-11 20:05:00+00:00    Los Angeles Angels         Texas Rangers                    Surprise Stadium  13.5  15.5  1.952381  1.869565 -200.0  160.0  13   6   8       8 mph, Varies  73
+401704421 2025-03-11 20:05:00+00:00      Colorado Rockies       Cincinnati Reds                   Goodyear Ballpark  13.5  11.5  1.800000  2.000000 -175.0  140.0   8   5   0   15 mph, Out To CF  76
+401704445 2025-03-13 19:05:00+00:00   Cleveland Guardians      Colorado Rockies  Salt River Fields at Talking Stick  13.5  11.5  2.000000  1.800000 -135.0  110.0   6   4   1       8 mph, R To L  65
+401704448 2025-03-13 19:05:00+00:00         Texas Rangers  San Francisco Giants                  Scottsdale Stadium  13.5  16.5  1.869565  1.952381 -180.0  145.0   3   7   1  16 mph, In From RF  67
+401704447 2025-03-13 19:15:00+00:00      San Diego Padres    Kansas City Royals                    Surprise Stadium  13.5  11.5  1.952381  1.869565 -115.0 -105.0   6   5   4   7 mph, In From CF  64
+401704466 2025-03-15 17:05:00+00:00     Baltimore Orioles    Pittsburgh Pirates                          LECOM Park  13.5  11.5  1.952381  1.869565 -165.0  135.0  15   5   5      15 mph, R To L  82
+401704485 2025-03-16 17:10:00+00:00        Houston Astros         New York Mets                         Clover Park  13.5  15.5  1.909091  1.909091 -115.0 -105.0   0   5   2      16 mph, R To L  83
+ganador local cuota |≥300|: 0 corr prob-local y margen 0.1
+Counter({('reg', 'n'): 2543, ('reg', 'igual'): 285, ('prim', 'n'): 230, ('prim', 'igual'): 230})

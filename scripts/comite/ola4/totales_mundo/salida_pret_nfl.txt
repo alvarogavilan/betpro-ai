@@ -1,0 +1,7 @@
+los dos lados n 173 +15.4% z 2.14 ac 61% | medio punto peor n 173 +11.0% z 1.59 ac 58% | punto entero peor n 173 +8.1% z 1.17 ac 57%
+{2014: 'n 30 +7.7% z 0.41 ac 55%', 2015: 'n 13 -26.6% z -1.19 ac 38%', 2016: 'n 15 +36.2% z 2.77 ac 71%', 2017: 'n 15 +40.3% z 1.30 ac 73%', 2018: 'n 20 +10.0% z 0.60 ac 58%', 2019: 'n 21 +23.3% z 1.22 ac 67%', 2021: 'n 11 -13.2% z -0.46 ac 45%', 2022: 'n 7', 2023: 'n 11 +21.5% z 1.02 ac 64%', 2024: 'n 15 +0.6% z 0.03 ac 53%', 2025: 'n 7', 2026: 'n 8 +42.5% z 1.46 ac 75%'}
+2012-17 n 73 +14.2% z 1.09 ac 59% | 2018-26 n 100 +16.3% z 2.00 ac 62%
+sin 5 días ni 3 campos n 138 +2.1% z 0.30 ac 54%
+solo línea n 155 +16.6% z 2.18 ac 61%
+líneas medias: Menos 42.8 resultado 40.8 | Más 33.7 resultado 37.2 | todas 38.2 38.1
+azar mismo año: media 2.1%, lo igualan 2.4%

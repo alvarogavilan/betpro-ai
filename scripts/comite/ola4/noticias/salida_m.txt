@@ -1,0 +1,12 @@
+sin equipo cruzado set() set()
+partidos 27624 con ganador 27501 con total 27502 margen 0.029 Brier 0.2404
+M1 faltan ≥4 habituales contra  284   -1.2% z-0.21 |   197   +5.1% z+0.73 | ciego n 210 tapado
+M1 faltan ≥4 habituales a favor  284   -6.3% z-1.00 |   197   -7.8% z-1.02 | ciego n 210 tapado
+M1 faltan ≥4 habituales Menos  283   +5.6% z+0.97 |   197   -2.1% z-0.32 | ciego n 210 tapado
+M2 faltan ≥2 buenos contra 1891   -2.9% z-1.30 |  1218   -5.0% z-1.90 | ciego n 1424 tapado
+M2 faltan ≥2 buenos a favor 1891   -6.0% z-2.49 |  1218   -2.3% z-0.81 | ciego n 1424 tapado
+M2 faltan ≥2 buenos Menos  1888   -2.0% z-0.91 |  1218   -0.9% z-0.35 | ciego n 1426 tapado
+M3 día tras noche contra    625   -1.2% z-0.30 |   384   -5.9% z-1.27 | ciego n 464 tapado
+M3 día tras noche a favor   625   -9.4% z-2.31 |   384   -1.2% z-0.23 | ciego n 464 tapado
+M3 día tras noche Menos     622   -1.9% z-0.50 |   384   +5.1% z+1.15 | ciego n 465 tapado
+pasan: []

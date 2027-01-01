@@ -1,0 +1,9 @@
+import sys; sys.path.insert(0,'/home/user/ag_datos/ola4/auditor'); from a6_base import *
+S=json.load(open('/home/user/ag_datos/trara/gfs.json')); i=[k for k in F.id if 'p'+k in S and F['T'][k]==F['T'][k]]; a=np.array([S['p'+k] for k in i],float); b=F.loc[i,['T','U','V']].values; d=np.abs(a-b); print('C. GFS suyo frente al mío: n',len(i),'dif media T/U/V',np.nanmean(d,0).round(3),'máx',np.nanmax(d,0).round(2),'| partidos con dif >1:',int((d>1).any(1).sum()))
+D=base(); Q=D[D.P<=-1]; print('\n1 RÉPLICA (su orientación):',len(D),r(Q),anos(Q)); print('  21-23',r(Q[Q.y<=2023]),'| 24-25',r(Q[Q.y>=2024]),'| media peor',r(pagar(Q.copy(),-.5)),'| una peor',r(pagar(Q.copy(),-1)),'| todo Menos',r(D))
+C=base(az=AZC); QC=C[C.P<=-1]; print('2 ORIENTACIÓN CORREGIDA:',r(QC),anos(QC),'| media peor',r(pagar(QC.copy(),-.5)))
+mal=['4309','2532','4629']; print('  apuestas en los 3 campos mal: antes',r(Q[Q.sede.isin(mal)]),'| corregido',r(QC[QC.sede.isin(mal)]),'| sin esos 3 campos',r(Q[~Q.sede.isin(mal)]),'| sin ellos ni Clover/CoolToday',r(Q[~Q.sede.isin(mal+['2856','5380'])]))
+V=base(normal='antes',minn=6); qv=V[V.P<=-1]; print('3 SOLO PASADO (≥6):',len(V),r(qv),anos(qv)); V=base(normal='antes',az=AZC); qv=V[V.P<=-1]; print('  solo pasado, ≥8, orientación corregida:',r(qv),anos(qv),'| media peor',r(pagar(qv.copy(),-.5)))
+for n,k in(('acortados cuentan',dict(acortados=True)),('normales con todos los partidos (también sin línea)',dict(todos=True)),('signo del viento al revés',dict(signo=-1)),('girado 90',dict(giro=90)),('girado -90',dict(giro=-90))): X=base(az=AZC,**k); print('4',n,r(X[X.P<=-1]))
+for n,f in(('sin viento',lambda X:K[0]+X.pl+X.pt),('sin temperatura',lambda X:K[0]+X.pl+X.pw),('sin línea',lambda X:K[0]+X.pt+X.pw),('solo línea',lambda X:K[0]+X.pl)): print('5',n,r(D[f(D)<=-1]),'| corregida',r(C[f(C)<=-1]))
+D.to_pickle(A+'D.pkl'); C.to_pickle(A+'C.pkl')

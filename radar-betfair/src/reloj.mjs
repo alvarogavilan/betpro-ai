@@ -18,6 +18,7 @@ export const TAREAS = [
   { w: 'ncaaf-gran-favorito', cada: 2, utc: [6, 23], meses: [8, 12] },   // más puntos con gran favorito y total corto
   { w: 'ncaab-arbitros-papel', siempre: true, utc: [16, 5], meses: [11, 4], inputs: { modo: 'registro' } },   // árbitros, pista y descanso
   { w: 'tarjeta-forzada', horas: ['11:20', '17:05', '22:50'] },            // tarjeta de jugador en directo (papel, sin Telegram)
+  { w: 'beisbol-invierno-papel', cada: 2, utc: [14, 4], meses: [10, 1] },  // ligas de invierno de béisbol (papel, sin Telegram)
   { w: 'directo-futbol', siempre: true, inputs: { duracion: '350' } },    // también liquida los resultados
 ];
 const ESPERA = 6 * 3600e3;      // una hora perdida se recupera hasta 6 h después; más tarde ya no

@@ -1,0 +1,20 @@
+{'Open': 27}
+sin campo <ArrowStringArray>
+['Arizona Diamondbacks',    'Milwaukee Brewers',       'Houston Astros',
+     'Seattle Mariners',    'Toronto Blue Jays']
+Length: 5, dtype: str
+{'Open': 26907}
+6a MLB atardecer Menos                         ENTRENO n 4028 -4.2% z -2.81 | ELEGIR n 2675 -3.1% z -1.72 | no pasa (ciego sin abrir, n 4153)
+  carreras − línea: atardecer 0.516 resto 0.43
+6b uni atardecer Menos                         ENTRENO n 394 +12.7% z +2.74 | ELEGIR n 313 +1.2% z +0.20 | no pasa (ciego sin abrir, n 176)
+  carreras − línea: atardecer -0.492 resto -0.23
+['sbr_linea', 'sbr_c_mas', 'sbr_c_menos', 'sbr_apertura', 'sbr_rl', 'sbr_rv', 'sbr_descuadre']
+MLB con cuota de ganador por año {2017: 1885, 2018: 1810, 2019: 1925, 2020: 711, 2021: 1925, 2022: 1935, 2023: 1939, 2024: 1916, 2025: 1776, 2026: 1866}
+corte 3.287
+9a MLB débil ≤ corte → Más                     ENTRENO n 562 +1.1% z +0.30 | ELEGIR n 794 -4.4% z -1.36 | no pasa (ciego sin abrir, n 799)
+uni con ganador 4697
+corte 4.332
+9b uni débil ≤ corte → Más                     ENTRENO n 188 -9.5% z -1.26 | ELEGIR n 226 -29.3% z -3.94 | no pasa (ciego sin abrir, n 256)
+{'conmebol.libertadores': 73, 'conmebol.sudamericana': 74, 'uefa.champions': 136, 'uefa.europa': 131, 'uefa.europa.conf': 69}
+7a última jornada de grupo Más                 ENTRENO n 115 -23.1% z -1.92 | ELEGIR n 136 +3.6% z +0.38 | no pasa (ciego sin abrir, n 216)
+7b última jornada de grupo Menos               ENTRENO n 115 +18.7% z +1.26 | ELEGIR n 136 -8.9% z -0.73 | no pasa (ciego sin abrir, n 216)
