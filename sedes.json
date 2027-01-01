@@ -16594,7 +16594,7 @@
   "ciudad": null,
   "pais": "HKG",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20409,6 +20409,30 @@
   "v": 4,
   "lat": 37.9767,
   "lon": -121.3151,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "McAlister Field House|Charleston, SC|USA": {
+  "nombre": "McAlister Field House",
+  "ciudad": "Charleston, SC",
+  "pais": "USA",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.7985,
+  "lon": -79.9626,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Enka Sport Hall|Izmir|TUR": {
+  "nombre": "Enka Sport Hall",
+  "ciudad": "Izmir",
+  "pais": "TUR",
+  "capacidad": 2500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.7948,
+  "lon": 26.9653,
   "fuente": "smarkets",
   "cubierta": true
  }
