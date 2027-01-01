@@ -1,0 +1,4 @@
+# Viento en contra (V4) en 15 sedes más (1/01/2027, escrito antes de mirar resultados)
+Orientación leída a ojo en la foto aérea pública del USGS (NAIP): home y las dos líneas de foul; centro = bisectriz; el ángulo entre líneas debe dar 90° ± 15° (`az_nuevos.json`). Great Park (Irvine) queda fuera: no se identifica el campo.
+Regla V4 congelada, mismo cálculo que `../campos67/examen.py`: viento previsto la víspera menos lo normal del campo ≤ −10 mph → Menos, línea de apertura, 1,87.
+**Decisión, se mira una vez.** La regla ya está aprobada; aquí se decide si se vigilan estos campos. Se añaden si en ellos el ROI es > 0 y el total con los 104 campos de antes sigue con z por día ≥ 2,5. Con ROI ≤ 0 no se añaden y se dice. Se informa de giros de 90° y 180°, línea una carrera peor y días nuevos frente a días ya usados.

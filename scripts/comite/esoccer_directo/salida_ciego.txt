@@ -1,0 +1,10 @@
+1a mas | n<=p10 (13.00) + hora<=p35 (8.57) | n [164 108] ROI [ 9.6 13.7] z 2.07 2.58 CIEGO n 143 ROI -8.6% z -0.84
+partido menos | hoyh>=p65 (0.18) + mod<=p10 (-0.67) | n [142 187] ROI [13.9 10.5] z 2.07 2.05 CIEGO n 297 ROI -9.9% z -2.12
+partido mas | sdf>=p90 (1.06) + ligah>=p80 (0.21) | n [153 126] ROI [ 9.7 12.3] z 1.96 2.18 CIEGO n 205 ROI -16.3% z -3.98
+partido mas | par>=p65 (0.16) + mod>=p95 (0.91) | n [165  80] ROI [10.6 14.7] z 1.97 1.92 CIEGO n 55 ROI -31.3% z -3.80
+partido mas | n>=p65 (54.00) + torneo<=p5 (-0.88) | n [108  92] ROI [10.4 15.5] z 1.90 2.07 CIEGO n 162 ROI -4.1% z -0.83
+partido mas | pen<=p35 (-0.89) + mod>=p95 (0.91) | n [100  69] ROI [ 9.9 25.3] z 1.86 2.42 CIEGO n 57 ROI 9.0% z 0.89
+partido mas | sdf>=p80 (0.97) + cansa>=p90 (7.00) | n [220 293] ROI [7.2 4.6] z 1.84 2.12 CIEGO n 380 ROI 4.5% z 1.44
+partido mas | mod>=p90 (0.69) + linea<=p10 (4.78) | n [126 166] ROI [16.   8.1] z 1.85 1.79 CIEGO n 158 ROI -1.2% z -0.16
+partido mas | jugh>=p65 (0.05) + mod>=p95 (0.91) | n [206  64] ROI [ 6.7 18.1] z 1.71 3.01 CIEGO n 28 ROI -26.8% z -2.11
+partido mas | ligah<=p10 (-0.37) + torneo>=p65 (0.22) | n [181 205] ROI [5.2 4.7] z 2.03 1.70 CIEGO n 259 ROI -6.5% z -1.40
