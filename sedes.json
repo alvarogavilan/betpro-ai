@@ -19699,7 +19699,7 @@
   "ciudad": null,
   "pais": "ISR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -19732,7 +19732,7 @@
   "ciudad": "World",
   "pais": "IRL",
   "capacidad": 3000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -19747,5 +19747,53 @@
   "lon": 139.7,
   "fuente": "wikipedia:Kawasaki, Kanagawa",
   "cubierta": false
+ },
+ "equipo|Briton Ferry|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.6311,
+  "lon": -3.819,
+  "fuente": "ciudad-equipo:Briton Ferry",
+  "cubierta": false
+ },
+ "equipo|Penybont FC|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 51.51,
+  "lon": -3.5817,
+  "fuente": "wiki-equipo:Brewery Field",
+  "cubierta": false
+ },
+ "equipo|Flint Town United|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.2449,
+  "lon": -3.1323,
+  "fuente": "ciudad-equipo:Flint",
+  "cubierta": false
+ },
+ "AIS Arena|Canberra|AUS": {
+  "nombre": "AIS Arena",
+  "ciudad": "Canberra",
+  "pais": "AUS",
+  "capacidad": 5200,
+  "intentos": 1,
+  "v": 4,
+  "lat": -35.2478,
+  "lon": 149.1011,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
