@@ -106,3 +106,17 @@ test('viento en contra en el universitario: 10 mph menos de lo normal en ese cam
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CONTRA'); assert.ok(r.importe > 0); assert.equal(r.resolver.lado, undefined); assert.equal(pausaManual('BEISBOL_CONTRA', {}), null);
   assert.equal(await con(7, -15, ev(S), (() => { const x = L(); fs.mkdirSync(path.join(x, 'dias'), { recursive: true }); return x; })()), 1);
 });
+
+test('viento y frío a medias en el universitario: la suma llega al corte → Menos, y no repite con el frío raro ni con el viento en contra', async () => {
+  const { sumaDe } = await import('../src/beisbol-tiempo.mjs'), ini = '2027-04-10T18:05:00.000Z', N = (x) => Array(144).fill(x), V = { 7: ['Campo', 36.1, -86.8, 45, N(2), N(5), N(20), N(18)] }, g = (w, t) => ({ uni: { '2027-04-10T18': { 7: w } }, uniT: { '2027-04-10T18': { 7: t } } });
+  const s = sumaDe('7', ini, g(-4, 16.1), V); assert.ok(Math.abs(s.valor + 1.1) < 1e-9); assert.equal(s.fuera, -4); assert.equal(sumaDe('7', ini, { uni: g(-4, 16).uni }, V), null); assert.equal(sumaDe('8', ini, g(-4, 16), V), null);
+  const real = JSON.parse(fs.readFileSync(new URL('../src/beisbol-uni-viento.json', import.meta.url), 'utf8')); assert.ok(Object.values(real).every((c) => c.length === 8 && c.slice(4).every((x) => x.length === 144 && x.every(Number.isFinite))));
+  const T6 = new Date('2027-04-10T10:00:00Z'), e = { id: '60', date: '2027-04-10T18:05Z', season: { type: 2 }, status: { type: { state: 'pre' } }, competitions: [{ neutralSite: false, venue: { fullName: 'UFCU Disch-Falk Field' }, competitors: [{ homeAway: 'home', team: { id: '126', displayName: 'Texas Longhorns' } }, { homeAway: 'away', team: { id: '2', displayName: 'Baylor Bears' } }] }] };
+  const red6 = async (u) => ({ ok: true, json: async () => (u.includes('college-baseball/scoreboard') ? { events: [e] } : u.includes('scoreboard') ? { events: [] } : u.includes('/odds') ? { items: [{ provider: { name: 'DraftKings' }, overUnder: 12.5 }] } : {}) });
+  const nv = real[126][4][60], nt = real[126][6][60], M = [], L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-'));
+  const con = async (k, dv, dt, l = L()) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, uni: { '2027-04-10T18': { 126: nv + dv } }, uniT: { '2027-04-10T18': { 126: nt + dt } } })); const n = await (await import(`../src/beisbol-tiempo.mjs?suma${k}`)).avisar(l, { ahora: T6, f: red6, enviar: async (t) => { M.push(t); return true; }, id: () => 13, sinc: () => {}, log: () => {}, pausa: () => false }); delete process.env.GFS_CAMPOS; return n; };
+  const l = L(); assert.equal(await con(1, -5, -3), 0); assert.equal(await con(2, 4, -6), 0); assert.equal(await con(3, -7, -5, l), 1); assert.equal(await con(4, -7, -5, l), 0); assert.equal(await con(5, -12, -5, l), 0);
+  const t = M[0]; assert.ok(/VIENTO Y FRÍO/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,48') && /5 menos de lo normal/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_SUMA'); assert.ok(r.importe > 0); assert.equal(pausaManual('BEISBOL_SUMA', {}), null);
+  M.length = 0; assert.equal(await con(6, -12, -5), 1); assert.ok(/VIENTO EN CONTRA/.test(M[0]));   // las dos a la vez: un solo aviso
+});

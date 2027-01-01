@@ -1474,3 +1474,8 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 ## Viento en contra: 15 sedes más (1/01/2027) → `../campos14/`
 - Orientación leída en fotos aéreas del USGS. A ciegas: **+29,5 % (n 60, 69,5 %, z 2,82)**; girado 90° −4,0 y −3,0 %. Total: 318 apuestas, 119 campos, +29,1 %, z 5,69. Ojo: 53 de las 60 caen en días ya usados; en días nuevos solo hay 7 (−19,9 %).
 - El motor vigila 115 campos. Calendario: +177 €/mes prudente (+2.128 €/año), +598 € si se repitiera el pasado. El viento de la NFL baja su cifra «del pasado» de 14,3 a 12,8 % por la comprobación con GFS.
+
+## APROBADO: viento en contra y frío sumados, béisbol universitario → Menos (1/01/2027) → `../suma_tiempo/`
+- Viento raro / 10 mph + temperatura rara / 7,8 °C ≤ −1 sin que ninguna llegue sola. +26,7 % (n 234, z 4,71), 2026 a ciegas +19,6 % (n 54, z 1,90); con las normales del motor +17,8 % (n 239, z 3,23). Pasa los siete intentos de tumbarla. Décimo método: BEISBOL_SUMA, 50 €.
+- Las dos líneas juntas en baloncesto y fútbol americano: 13 variantes, 0 aprueban.
+- Calendario: +195 €/mes prudente (+2.344 €/año, 94 de 100 años en verde), +671 € si se repitiera el pasado.
