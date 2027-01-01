@@ -1,8 +1,8 @@
 {
  "table_tennis_match": {
-  "eventos": 15024,
+  "eventos": 15028,
   "registrado": true,
-  "ultimo": "2027-01-01T23:25:42Z"
+  "ultimo": "2027-01-01T23:35:42Z"
  },
  "basketball_match": {
   "eventos": 2807,
@@ -50,9 +50,9 @@
   "ultimo": "2026-12-30T17:55:35Z"
  },
  "tennis_match": {
-  "eventos": 1319,
+  "eventos": 1320,
   "registrado": true,
-  "ultimo": "2027-01-01T23:25:42Z"
+  "ultimo": "2027-01-01T23:35:42Z"
  },
  "darts_match": {
   "eventos": 245,
