@@ -20306,5 +20306,38 @@
   "lon": 8.8362,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "PalaDesio|Desio|ITA": {
+  "nombre": "PalaDesio",
+  "ciudad": "Desio",
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.6133,
+  "lon": 9.1931,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Principe Felipe Arena|Zaragoza|ESP": {
+  "nombre": "Principe Felipe Arena",
+  "ciudad": "Zaragoza",
+  "pais": "ESP",
+  "capacidad": 10744,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.6353,
+  "lon": -0.8663,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Cork||": {
+  "nombre": "Cork",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
  }
 }
