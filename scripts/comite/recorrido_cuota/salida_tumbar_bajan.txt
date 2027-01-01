@@ -1,0 +1,12 @@
+cortes 2023-04-01 2025-02-05 | Pinnacle a la vez {'C': 17745, 'E': 84701, 'L': 42528} media {'C': 42555, 'E': 85043, 'L': 42615}
+total n 239 +12.1% z 5.6
+1 n 231 +9.1% z 5.5
+2 mediana +6.2% | cierra en verde el 56%
+3 {2019: 'n 26 +13.6% z 1.7', 2020: 'n 32 +13.5% z 2.8', 2021: 'n 26 +12.4% z 2.2', 2022: 'n 35 +22.6% z 2.7', 2023: 'n 44 +12.8% z 2.5', 2024: 'n 21 +0.7% z 0.2', 2025: 'n 30 +8.9% z 2.1', 2026: 'n 25 +5.8% z 1.5'}
+4 n 239 -0.9% z -0.5
+5 n 239 +6.2% z 3.0
+6 justo de la media n 239 +14.4% z 8.6 | justo Pinnacle n 198 +6.1% z 3.0 | al final n 239 +2.5% z 0.1
+7 media del mercado, cuota ≥15: baja de media n 770 -2.0% z -2.8 | Bet365 todas ≥15 n 903 +2.2% z 2.5
+8 apuestas al año 32, ganancia al año con 50 €: 196 €
+divisiones {'G1': 63, 'SC0': 35, 'N1': 25, 'P1': 25, 'F1': 15, 'SP1': 13, 'D1': 12, 'EC': 11, 'E0': 9, 'T1': 7, 'I1': 7, 'B1': 5}
+dist cierre/entrada {'count': 239.0, 'mean': 1.18, 'std': 0.35, 'min': 0.66, '25%': 1.0, '50%': 1.12, '75%': 1.31, 'max': 3.78}

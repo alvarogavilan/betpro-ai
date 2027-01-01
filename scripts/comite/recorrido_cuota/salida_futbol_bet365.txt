@@ -1,0 +1,12 @@
+apuestas 170213 2019-07-26 2026-12-28
+cuota 1-2: n  27271 | la cuota baja un 20 %+:  0.1%  a la mitad:  0.0% | sube un 20 %+:  0.5% | cerrar antes de empezar:  -5.0% | valor justo al cierre:  -5.6% | esperar al final:  -3.9%
+cuota 2-4: n 106268 | la cuota baja un 20 %+:  0.7%  a la mitad:  0.0% | sube un 20 %+:  1.5% | cerrar antes de empezar:  -5.1% | valor justo al cierre:  -6.0% | esperar al final:  -6.2%
+cuota 4-8: n  31441 | la cuota baja un 20 %+:  3.4%  a la mitad:  0.0% | sube un 20 %+:  4.4% | cerrar antes de empezar:  -4.9% | valor justo al cierre:  -7.1% | esperar al final: -12.1%
+cuota 8-15: n   4330 | la cuota baja un 20 %+: 10.3%  a la mitad:  0.0% | sube un 20 %+: 10.6% | cerrar antes de empezar:  -2.9% | valor justo al cierre:  -9.6% | esperar al final: -25.8%
+cuota 15-20: n    674 | la cuota baja un 20 %+: 21.4%  a la mitad:  0.4% | sube un 20 %+: 11.1% | cerrar antes de empezar:  +0.7% | valor justo al cierre: -10.0% | esperar al final: -14.7%
+cuota 20-31: n    221 | la cuota baja un 20 %+: 17.2%  a la mitad:  1.4% | sube un 20 %+:  6.8% | cerrar antes de empezar:  +5.0% | valor justo al cierre: -11.4% | esperar al final: -39.8%
+cuota 31-200: n      8 | la cuota baja un 20 %+: 25.0%  a la mitad: 25.0% | sube un 20 %+:  0.0% | cerrar antes de empezar: +49.6% | valor justo al cierre: +21.1% | esperar al final: -100.0%
+por lado, cuota ≥8:
+   empate n    678 | la cuota baja un 20 %+:  6.5%  a la mitad:  0.0% | sube un 20 %+:  7.7% | cerrar antes de empezar:  -3.3% | valor justo al cierre:  -9.5% | esperar al final: -13.4%
+   local n    949 | la cuota baja un 20 %+: 13.0%  a la mitad:  0.2% | sube un 20 %+: 10.3% | cerrar antes de empezar:  -2.0% | valor justo al cierre:  -7.9% | esperar al final: -12.2%
+   visitante n   3606 | la cuota baja un 20 %+: 12.8%  a la mitad:  0.2% | sube un 20 %+: 11.1% | cerrar antes de empezar:  -1.8% | valor justo al cierre: -10.1% | esperar al final: -30.6%
