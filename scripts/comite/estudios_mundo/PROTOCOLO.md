@@ -36,3 +36,7 @@ Viene del otro equipo (`estudios_eeuu`, E2, aprobada): I = (total − |hándicap
 - H5 AFL y NRL, hombres y mujeres (líneas de Betfair 2021-26): I en el 5 % más bajo de ENTRENO de cada liga → Más. Fases 2021-23 / 2024 / 2025-26.
 Rugby union y balonmano: no hay línea histórica gratis con total y hándicap a la vez (solo decenas de partidos de Smarkets de diciembre de 2026): sin datos.
 Mismo listón. Total del estudio: 19 + 5 = 24 reglas.
+
+## Resultado final (1/1/2027): 24 reglas, 0 pasan al ciego, 0 aprueban
+Tabla y lecturas en `ESTUDIOS.md`; salidas en `salida_*.txt`. Los ciegos siguen cerrados.
+H5: cortes 59,2 (AFL), 18,4 (AFLW), 12,0 (NRL) y 11,0 (NRLW).

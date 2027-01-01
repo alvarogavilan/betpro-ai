@@ -1,0 +1,28 @@
+228607 partidos; comprobación (todos): AH local/visit -3.8 -3.4 -6.1 -9.7 -6.4 -6.3
+B1 día raro, local débil → visitante AH                   n  2038   -1.2% z -0.69 | n  1991   -3.2% z -1.55 | ciego cerrado | dato -0.095
+B2 ídem → visitante ganador                               n  2249   -2.9% z -1.32 | n  2952   -4.7% z -2.44 | ciego cerrado | dato -0.009
+     4 grandes, muestra del estudio: local real−previsto -1.6 pts (n 650, z -1.03); todas -0.6 (n 3466, z -0.88)
+     4 grandes, después del estudio, sin ciego: local real−previsto +3.4 pts (n 285, z +1.33); todas -1.7 (n 1443, z -1.47)
+     placebo local favorito: visitante AH (11678, np.float64(-4.022820819055081), np.float64(-4.885959311906384))
+C1 liga por encima de sus líneas → Más                    n  4401   -6.0% z -3.98 | n  3036   -9.4% z -5.83 | ciego cerrado | dato -0.006
+C2 liga por debajo → Menos                                n  6036   -3.8% z -3.13 | n  2512   -9.6% z -5.27 | ciego cerrado | dato -0.008
+C3 locales por encima → local AH                          n  5796   -3.7% z -3.46 | n  3668   -4.2% z -2.75 | ciego cerrado | dato +0.034
+C4 locales por debajo → visitante AH                      n  2800   -4.9% z -3.08 | n  2559   -6.0% z -3.37 | ciego cerrado | dato +0.077
+D1 contra el club AH                     2005-12: n 206 -5.1% z -0.83 | 2013-25: n 79 +1.6% z +0.16 | todo: n 285 -3.3% z -0.63 | placebo antes: n 395 +3.6% z +0.80 | placebo año: n 886 -3.6% z -1.27
+D2 contra el club, gana el rival         2005-12: n 214 +8.5% z +0.89 | 2013-25: n 80 +8.5% z +0.55 | todo: n 294 +8.5% z +1.05 | placebo antes: n 395 +4.4% z +0.60 | placebo año: n 889 -1.6% z -0.35
+D3 a favor AH                            2005-12: n 206 -3.6% z -0.54 | 2013-25: n 79 -8.1% z -0.84 | todo: n 285 -4.8% z -0.88 | placebo antes: n 395 -9.7% z -2.08 | placebo año: n 886 -6.4% z -2.21
+D4 a favor, gana                         2005-12: n 214 -8.6% z -0.95 | 2013-25: n 80 -27.7% z -1.59 | todo: n 294 -13.8% z -1.70 | placebo antes: n 395 -13.2% z -1.90 | placebo año: n 889 -9.6% z -2.02
+E1 árbitro 1-5 partidos → local AH                        n  1324   -5.0% z -2.27 | n   935   -3.2% z -1.10 | ciego cerrado | dato +0.040
+E2 ídem → gana el local                                   n  1343   -7.7% z -2.51 | n   935   -6.9% z -1.91 | ciego cerrado | dato -0.001
+     placebo partidos 21-25: local AH (2284, np.float64(-2.6381349208684814), np.float64(-1.4098031658106396))
+F1 sol bajo → Más 2,5                                     n 11782   -6.2% z -6.77 | n  7783   -6.7% z -5.72 | ciego cerrado | dato -0.002
+F2 sol bajo → Menos 2,5                                   n 11782   -6.0% z -6.92 | n  7783   -5.1% z -4.48 | ciego cerrado | dato -0.002
+     placebo sol alto: Más (14456, np.float64(-4.509269507470946), np.float64(-5.421715690580256)) Menos (14456, np.float64(-7.676051466519093), np.float64(-9.38638302469589))
+Ramadán por liga {'ksa.1': 104, 'tur.1': 99, 'afc.champions': 27, 'afc.cup': 10}
+G1 Ramadán → Menos                                        n     0   +nan% z +0.00 | n    62   +8.5% z +0.59 | ciego cerrado | dato -0.242
+G2 Ramadán → Más                                          n     0   +nan% z +0.00 | n    62  -24.3% z -1.60 | ciego cerrado | dato -0.242
+H1 femenino I≤0,25 → Más                                  n    36  -25.3% z -2.00 | n     6  +10.2% z +0.38 | ciego cerrado | dato +0.696
+H2 copas y selecciones I≤0,25 → Más                       n   512   -0.1% z -0.02 | n    76   -8.8% z -0.94 | ciego cerrado | dato +1.072
+H3 ligas I≤0,25 → Más                                     n   540   -0.2% z -0.04 | n    46   +8.0% z +0.69 | ciego cerrado | dato +1.205
+H4 hockey favorito ≤1,40 y total ≤5,5 → Más               n    77   -9.1% z -0.89 | n   110   -5.4% z -0.65 | ciego cerrado | dato +0.511
+Reglas 20 · pasan al ciego []
