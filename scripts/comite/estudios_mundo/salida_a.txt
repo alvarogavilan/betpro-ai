@@ -1,0 +1,23 @@
+A1 fútbol ≥35 y ×2 → Menos
+  ENTRENO n  268 ROI   -5.2 % z -0.92 · pts−línea +0.04
+  ELEGIR  n  118 ROI   +7.1 % z +0.95 · pts−línea -0.41
+  CIEGO   cerrado
+A2 fútbol ≥55 y ×2 → Menos
+  ENTRENO n  114 ROI   -0.2 % z -0.02 · pts−línea -0.16
+  ELEGIR  n   49 ROI   -6.9 % z -0.59 · pts−línea -0.36
+  CIEGO   cerrado
+A3 NFL+NCAAF ≥35 y ×2 → Menos
+  ENTRENO n   80 ROI   +0.2 % z +0.02 · pts−línea -0.53
+  ELEGIR  n   16 ROI   -6.2 % z -0.38 · pts−línea -4.28
+  CIEGO   cerrado
+A4 béisbol uni ≥35 y ×2 → Más
+  ENTRENO n   29 ROI   -4.5 % z -0.29 · pts−línea +0.38
+  ELEGIR  n   24 ROI  -30.7 % z -1.59 · pts−línea +0.54
+  CIEGO   cerrado
+Base sin filtro:
+  fut_eur n 30075 ROI   -6.1 % z -11.10 · pts−línea +0.17
+  fut_otras n 18302 ROI   -5.7 % z -8.55 · pts−línea -0.18
+  ncaaf n 4727 ROI   -5.8 % z -4.13 · pts−línea +0.50
+  nfl n  698 ROI  +10.0 % z +3.01 · pts−línea -0.85
+  beis_uni n 3899 ROI   +5.2 % z +3.59 · pts−línea -0.28
+Placebo 7 días después (fut, fases 1-2): n  317 ROI   -1.8 % z -0.36 · pts−línea -0.12
