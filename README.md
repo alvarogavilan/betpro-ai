@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 16:07 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 17:13 UTC.
 
 ## Balance
 
@@ -20,18 +20,44 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 | directo_lab | Al Nassr – Al Hilal | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Blackpool – Doncaster Rovers | Menos de 3,5 goles del partido (iba 2-1, min 79) | 1,73 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Leyton Orient – Oxford United | Menos de 1,5 goles del partido (iba 1-0, min 88) | 1,30 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Birmingham City – Portsmouth | Menos de 3,5 goles del partido (iba 2-1, min 84) | 1,50 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Wigan Athletic – Bradford City | Menos de 1,5 goles del partido (iba 1-0, min 82) | 1,55 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Bromley – Stevenage | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Wrexham – Bolton Wanderers | Menos de 3,5 goles del partido (iba 1-2, min 82) | 1,59 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Derby County – Blackburn Rovers | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Watford – QPR | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Wycombe Wanderers – Leicester City | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | York City – Salford City | Menos de 3,5 goles del partido (iba 1-2, min 83) | 1,54 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Grimsby Town – Tranmere Rovers | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Watford – Queens Park Rangers | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Port Vale – Fleetwood Town | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Newport County – Barnet | Menos de 2,5 goles del partido (iba 2-0, min 79) | 1,72 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Crewe Alexandra – Oldham Athletic | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Reading – Milton Keynes Dons | Menos de 1,5 goles del partido (iba 0-1, min 80) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Barnsley – Notts County | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | AFC Wimbledon – Peterborough United | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Rochdale – Chesterfield | Menos de 2,5 goles del partido (iba 0-2, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | West Bromwich Albion – Stoke City | Menos de 1,5 goles del partido (iba 1-0, min 79) | 1,69 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Southampton – Cardiff City | Menos de 2,5 goles del partido (iba 2-0, min 80) | 1,67 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Norwich City – Lincoln City | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Sheffield Wednesday – Huddersfield Town | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Bristol City – West Ham United | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Penybont – Cambrian & Clydach | Menos de 3,5 goles del partido (iba 3-0, min 79) | 1,75 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Neom SC – Al Ahli | Menos de 3,5 goles del partido (iba 1-2, min 80) | 1,68 | 0 € | ⏳  |  |
 | 2027-01-01 | directo_lab | Wigan Athletic – Bradford City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Newport County – Barnet | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Reading – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Leyton Orient – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Rochdale – Chesterfield | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Crewe Alexandra – Oldham Athletic | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Accrington Stanley – Shrewsbury Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Sheffield Wednesday – Huddersfield Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | AFC Wimbledon – Peterborough United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | West Bromwich Albion – Stoke City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
-| 2027-01-01 | directo_lab | Southampton – Cardiff City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ⏳  |  |
+| 2027-01-01 | directo_lab | Newport County – Barnet | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ❌ 1-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Reading – Milton Keynes Dons | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Leyton Orient – Oxford United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Rochdale – Chesterfield | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-2 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Crewe Alexandra – Oldham Athletic | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-2 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Accrington Stanley – Shrewsbury Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Sheffield Wednesday – Huddersfield Town | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | AFC Wimbledon – Peterborough United | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 0-1 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | West Bromwich Albion – Stoke City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
+| 2027-01-01 | directo_lab | Southampton – Cardiff City | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ❌ 1-0 al descanso | 0,00 € |
 | 2027-01-01 | directo | Middlesbrough – Preston North End | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,07 | 0 € | ✅ 4-0 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo | Penybont – Cambrian & Clydach | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 1,99 | 0 € | ✅ 3-0 al descanso | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Hapoel Raanana – Hapoel Afula | Menos de 1,5 goles del partido (iba 0-1, min 89) | 1,26 | 0 € | ⏳  |  |
