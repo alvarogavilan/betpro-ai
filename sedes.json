@@ -19693,5 +19693,59 @@
   "lon": -122.2871,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|FC Maccabi Kiryat Gat Dudu|ISR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ISR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Levita Stadium|Israel|ISR": {
+  "nombre": "Levita Stadium",
+  "ciudad": "Israel",
+  "pais": "ISR",
+  "capacidad": 5500,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.1811,
+  "lon": 34.9271,
+  "fuente": "wikipedia:Levita Stadium",
+  "cubierta": false
+ },
+ "Ilut Stadium|World|ISR": {
+  "nombre": "Ilut Stadium",
+  "ciudad": "World",
+  "pais": "ISR",
+  "capacidad": 4932,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.7009,
+  "lon": 35.2972,
+  "fuente": "ciudad-equipo:Nazareth",
+  "cubierta": false
+ },
+ "Tillysburn Park|World|IRL": {
+  "nombre": "Tillysburn Park",
+  "ciudad": "World",
+  "pais": "IRL",
+  "capacidad": 3000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Kawasaki||": {
+  "nombre": "Kawasaki",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.5167,
+  "lon": 139.7,
+  "fuente": "wikipedia:Kawasaki, Kanagawa",
+  "cubierta": false
  }
 }
