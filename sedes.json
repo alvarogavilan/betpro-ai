@@ -18846,7 +18846,7 @@
   "ciudad": null,
   "pais": "ETH",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -19793,6 +19793,51 @@
   "v": 4,
   "lat": -35.2478,
   "lon": 149.1011,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Arambagh|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Winthrop Coliseum|Rock Hill, SC|USA": {
+  "nombre": "Winthrop Coliseum",
+  "ciudad": "Rock Hill, SC",
+  "pais": "USA",
+  "capacidad": 6100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.9479,
+  "lon": -81.015,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "G.B. Hodge Center|Spartanburg, SC|USA": {
+  "nombre": "G.B. Hodge Center",
+  "ciudad": "Spartanburg, SC",
+  "pais": "USA",
+  "capacidad": 878,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.9967,
+  "lon": -81.9688,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Joan Perry Brock Center|Farmville, VA|USA": {
+  "nombre": "Joan Perry Brock Center",
+  "ciudad": "Farmville, VA",
+  "pais": "USA",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.2972,
+  "lon": -78.3962,
   "fuente": "smarkets",
   "cubierta": true
  }
