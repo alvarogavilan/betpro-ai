@@ -1,0 +1,14 @@
+ligas abiertas 51 cerradas 50
+{'CIEGO-ligas': 45289, 'CIEGO-años': 21818, 'ENTRENO': 19976, 'ELEGIR': 11082} con total 98085
+referencia fútbol Menos 29600   -5.7% z-9.81 Más 29600   -7.2% z-11.37 local 28966   -4.8% z-9.19
+  -  F1 viento → Menos          ENTRENO  1000   -3.3% z-1.17 | ELEGIR   521   -4.2% z-0.78 | goles -0.03 (z -0.7)
+  -  F2 calor → Menos           ENTRENO   130  -10.6% z-1.53 | ELEGIR    62   -1.9% z-0.15 | goles +0.03 (z +0.3)
+  -  F3 calor+visit. templado → local ENTRENO    56  +11.7% z+0.97 | ELEGIR    26  -23.6% z-1.44 | goles +0.32 (z +1.9)
+PASA F4a frío → Menos           ENTRENO    27  +23.4% z+1.48 | ELEGIR    39  +19.0% z+1.29 | goles -0.45 (z -2.4)
+  -  F4b frío → Más             ENTRENO    27  -29.7% z-1.41 | ELEGIR    39  -33.1% z-2.32 | goles -0.45 (z -2.4)
+  -  F5a lluvia → Menos         ENTRENO   235  -11.2% z-1.87 | ELEGIR   129   +9.6% z+1.23 | goles +0.04 (z +0.5)
+  -  F5b lluvia → Más           ENTRENO   235   -6.1% z-1.06 | ELEGIR   129  -18.1% z-2.60 | goles +0.04 (z +0.5)
+  -  A1 AFL viento → Menos      ENTRENO    19  +39.3% z+2.16 | ELEGIR    18  +15.1% z+0.79 | goles -4.89 (z -1.2)
+  -  A2 NRL viento → Menos      ENTRENO    15  -14.9% z-0.74 | ELEGIR    12   +9.4% z+0.40 | goles -1.30 (z -0.7)
+  -  A3 AFL lluvia → Menos      ENTRENO     2   +nan% z+nan | ELEGIR     5  +52.8% z+1.54 | goles -2.96 (z -0.4)
+  -  A4 NRL lluvia → Menos      ENTRENO     2   +nan% z+nan | ELEGIR     3   +nan% z+nan | goles -8.97 (z -4.8)

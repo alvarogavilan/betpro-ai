@@ -22,3 +22,6 @@ Se publica también el efecto en goles (goles − esperado por la línea) para s
 
 ## Cortes (vistos solo con el clima: 98.165 partidos, `salida_clima.txt`; escritos antes de mirar resultados)
 Viento ≥ normal **+8 mph** (percentil 95). Calor: ≥ normal **+8 °C** y además ≥ **22 °C** (percentil 99; +8 en invierno no es calor). F3: lo normal esos días en casa del visitante es ≥ 10 °C menos que lo previsto. Frío: ≤ normal **−6 °C** en sitios con media anual ≥ 20 °C (percentil 2,5 de esos sitios). Lluvia: **≥ 2 mm en 6 h** donde eso pasa en ≤ 5 % de las fechas (percentil 4,5 de esos partidos).
+
+## Resultado (1/1/2027): NADA
+De 11 reglas solo pasó al ciego una, frío raro en sitio cálido → Menos (+23,4 % y +19,0 %, 66 apuestas), y allí pierde: **−9,9 % en 302 apuestas** (z −1,92; ligas cerradas −6,8 %, años nuevos −17,9 %); 294 de 500 placebos la superan. Viento raro en fútbol: −3,3 % y −4,2 % en 1.521 apuestas, con solo 0,03 goles menos de lo que dice la línea. Calor, calor con visitante templado y lluvia rara: no pasan. AFL con viento raro: +39,3 % (19) y +15,1 % (18, z 0,79): no pasa por poco y su ciego no se ha abierto; ya está en papel con ≥ 15 mph. Salidas: `salida_1.txt`, `salida_ciego.txt`, `salida_control.txt`.
