@@ -20154,5 +20154,17 @@
   "lon": 18.5803,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Lusail|QAT": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "QAT",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.4175,
+  "lon": 51.5075,
+  "fuente": "ciudad-equipo:Lusail",
+  "cubierta": false
  }
 }
