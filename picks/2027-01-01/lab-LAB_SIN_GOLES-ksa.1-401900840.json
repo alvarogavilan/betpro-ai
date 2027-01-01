@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ksa.1-401900840",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T18:11:31.207Z",
+ "inicio": "2027-01-01T18:11:31.207Z",
+ "partido": "Al Nassr – Al Hilal",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 82)",
+ "cuota": 1.55,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900840",
+  "dia": "2027-01-01",
+  "minuto": 82,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
