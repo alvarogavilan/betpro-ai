@@ -19909,5 +19909,26 @@
   "lon": -4.629,
   "fuente": "wikipedia:Ayr",
   "cubierta": false
+ },
+ "equipo|Fakirerpool Youngmen's Club|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Lakeview Park|World|IRL": {
+  "nombre": "Lakeview Park",
+  "ciudad": "World",
+  "pais": "IRL",
+  "capacidad": 3000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 43.5708,
+  "lon": -79.5681,
+  "fuente": "wikipedia:Lakeview, Mississauga",
+  "cubierta": false
  }
 }
