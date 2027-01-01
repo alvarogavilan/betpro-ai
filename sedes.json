@@ -20166,5 +20166,67 @@
   "lon": 51.5075,
   "fuente": "ciudad-equipo:Lusail",
   "cubierta": false
+ },
+ "Sree Kanteerava Stadium|India|IND": {
+  "nombre": "Sree Kanteerava Stadium",
+  "ciudad": "India",
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 12.9697,
+  "lon": 77.5934,
+  "fuente": "wikipedia:Sree Kanteerava Stadium",
+  "smarkets_mal": true,
+  "discrepancia_km": 8007,
+  "cubierta": false
+ },
+ "Hynes Athletic Center|New Rochelle, NY|USA": {
+  "nombre": "Hynes Athletic Center",
+  "ciudad": "New Rochelle, NY",
+  "pais": "USA",
+  "capacidad": 2611,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9266,
+  "lon": -73.7843,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Zuchang Gymnasium|Jinjiang|CHN": {
+  "nombre": "Zuchang Gymnasium",
+  "ciudad": "Jinjiang",
+  "pais": "CHN",
+  "capacidad": 6000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 24.806,
+  "lon": 118.5676,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Ioannina New Indoor Hall|Ioannina|GRC": {
+  "nombre": "Ioannina New Indoor Hall",
+  "ciudad": "Ioannina",
+  "pais": "GRC",
+  "capacidad": 400,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.6218,
+  "lon": 20.8668,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena Gliwice|Gliwice|POL": {
+  "nombre": "Arena Gliwice",
+  "ciudad": "Gliwice",
+  "pais": "POL",
+  "capacidad": 13384,
+  "intentos": 1,
+  "v": 4,
+  "lat": 50.2857,
+  "lon": 18.686,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
