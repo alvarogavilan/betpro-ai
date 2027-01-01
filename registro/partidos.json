@@ -5288,5 +5288,33 @@
 "fin":false,
 "hitos":[],
 "control":true
+},
+"NFL:401873158":{
+"id":"NFL:401873158",
+"liga":"NFL",
+"ko":1798938000.0,
+"home":"LAC",
+"away":"KC",
+"hn":[
+"Los Angeles",
+"Los Angeles Chargers",
+"Chargers",
+"Chargers"
+],
+"an":[
+"Kansas City",
+"Kansas City Chiefs",
+"Chiefs",
+"Chiefs"
+],
+"indoor":false,
+"neutral":false,
+"ciudad":"Inglewood",
+"estado":"CA",
+"hs":0.0,
+"as_":0.0,
+"fin":false,
+"hitos":[],
+"control":false
 }
 }
