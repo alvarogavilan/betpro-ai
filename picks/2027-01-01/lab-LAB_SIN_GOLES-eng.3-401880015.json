@@ -9,7 +9,7 @@
  "partido": "Wigan Athletic – Bradford City",
  "seleccion": "Menos de 1,5 goles del partido (iba 1-0, min 82)",
  "cuota": 1.55,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "eng.3",
   "evento": "401880015",
@@ -17,5 +17,8 @@
   "minuto": 82,
   "mercado": "ft",
   "linea": 1.5
- }
+ },
+ "marcador": "1-1",
+ "detalle": "2 goles (línea 1,5)",
+ "liquidado": "2027-01-01T18:29:08.701Z"
 }
