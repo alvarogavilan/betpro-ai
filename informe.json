@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T22:31:01Z",
+ "t": "2027-01-01T23:31:19Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,13 +107,13 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 40,
+   "tennis_match": 41,
    "football_match": 118,
    "ice_hockey_match": 54,
    "rugby_union_match": 17,
-   "basketball_match": 80,
+   "basketball_match": 116,
    "horse_racing_race": 114,
-   "greyhound_racing_race": 16
+   "greyhound_racing_race": 19
   },
   "2027-01-03": {
    "american_football_match": 13,
@@ -121,7 +121,7 @@
    "football_match": 34,
    "ice_hockey_match": 59,
    "rugby_union_match": 3,
-   "basketball_match": 43
+   "basketball_match": 44
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -144,7 +144,7 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 283,
+  "2027-01-02": 287,
   "2027-01-03": 79,
   "2027-01-04": 10,
   "2027-01-05": 1
@@ -161,12 +161,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 392,
-  "2027-01-03": 178,
+  "2027-01-02": 437,
+  "2027-01-03": 179,
   "2027-01-04": 13,
   "2027-01-05": 1
  },
- "eventos_con_resultado": 5789,
+ "eventos_con_resultado": 5804,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5395,17 +5395,17 @@
    "mercado": "total_principal",
    "lado": "menos",
    "senales": 268,
-   "pendientes": 1,
+   "pendientes": 0,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 23
    },
    "anticipada": {
-    "n": 239,
-    "roi": 0.7,
-    "z": 0.11,
-    "acierto": 54.0,
-    "ganancia_u": 1.61,
+    "n": 240,
+    "roi": 0.3,
+    "z": 0.04,
+    "acierto": 53.8,
+    "ganancia_u": 0.61,
     "clv": null,
     "n_clv": 0
    },
@@ -5415,28 +5415,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525481",
-     "nombre": "Airbus UK vs Gap Connah's Quay",
-     "min": 23,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.71,
-     "res": "g",
-     "g": 0.696,
-     "tiempo": {
-      "viento_actual_kmh": 29.5,
-      "racha_actual_kmh": 54.7,
-      "lluvia_actual_mm": 0.03,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 6.5,
-      "hora_obs": "2026-12-31T12:45",
-      "min": 23,
-      "viento_pre_kmh": 27.5,
-      "lluvia_pre_mm": 1.2,
-      "d_viento_kmh": 2.0
-     }
-    },
     {
      "ev": "45525482",
      "nombre": "Cardiff Metropolitan vs Barry Town",
@@ -5743,6 +5721,28 @@
       "viento_pre_kmh": 17.2,
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 0.4
+     }
+    },
+    {
+     "ev": "45520121",
+     "nombre": "Leeds vs Everton",
+     "min": 30,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 2.04,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 11.9,
+      "racha_actual_kmh": 24.5,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 1.7,
+      "hora_obs": "2027-01-01T20:30",
+      "min": 30,
+      "viento_pre_kmh": 10.8,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 1.1
      }
     }
    ]
@@ -7236,141 +7236,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 404,
-   "pendientes": 30,
+   "pendientes": 24,
    "sin_apuesta": {
     "sin liquidar": 1,
     "sin mercado": 96,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 271,
-    "roi": -24.9,
-    "z": -3.47,
-    "acierto": 28.4,
-    "ganancia_u": -67.53,
-    "clv": -16.17,
-    "n_clv": 258
+    "n": 277,
+    "roi": -25.0,
+    "z": -3.53,
+    "acierto": 28.5,
+    "ganancia_u": -69.24,
+    "clv": -15.73,
+    "n_clv": 264
    },
    "cierre": {
-    "n": 411,
-    "roi": -15.3,
-    "z": -2.31,
-    "acierto": 32.1,
-    "ganancia_u": -62.93
+    "n": 417,
+    "roi": -16.0,
+    "z": -2.44,
+    "acierto": 31.9,
+    "ganancia_u": -66.75
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525619",
-     "nombre": "02:55",
-     "inicio": "2026-12-31T02:55:00Z",
-     "sel": "Annelle",
-     "mercado": "win None",
-     "cuota": 3.7,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 5.8,
-      "viento_mph": 3.6,
-      "racha_kmh": 11.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": -0.6,
-      "humedad": 87,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45525625",
-     "nombre": "03:25",
-     "inicio": "2026-12-31T03:25:00Z",
-     "sel": "Swirling Eights",
-     "mercado": "win None",
-     "cuota": 3.449,
-     "res": "g",
-     "g": 2.4,
-     "tiempo": {
-      "viento_kmh": 6.0,
-      "viento_mph": 3.7,
-      "racha_kmh": 11.5,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": -0.7,
-      "humedad": 90,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45526309",
-     "nombre": "04:10",
-     "inicio": "2026-12-31T04:10:00Z",
-     "sel": "I Need A Drink",
-     "mercado": "win None",
-     "cuota": 2.88,
-     "res": "g",
-     "g": 1.842,
-     "tiempo": {
-      "viento_kmh": 19.3,
-      "viento_mph": 12.0,
-      "racha_kmh": 43.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 18.8,
-      "humedad": 45,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.7,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
-    {
-     "ev": "45526303",
-     "nombre": "07:40",
-     "inicio": "2026-12-31T07:40:00Z",
-     "sel": "Russian Bobshark",
-     "mercado": "win None",
-     "cuota": 2.88,
-     "res": "g",
-     "g": 1.842,
-     "tiempo": {
-      "viento_kmh": 18.1,
-      "viento_mph": 11.2,
-      "racha_kmh": 39.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 17.6,
-      "humedad": 49,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.7,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
-    {
-     "ev": "45527314",
-     "nombre": "21:15",
-     "inicio": "2026-12-31T21:15:00Z",
-     "sel": "Warriors Flight",
-     "mercado": "win None",
-     "cuota": 3.7,
-     "res": "g",
-     "g": 2.646,
-     "tiempo": {
-      "viento_kmh": 11.5,
-      "viento_mph": 7.1,
-      "racha_kmh": 22.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 13.8,
-      "humedad": 72,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45527307",
      "nombre": "20:15",
@@ -7586,6 +7476,116 @@
       "nieve_cm": 0.0,
       "temp_c": 20.3,
       "humedad": 47,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528772",
+     "nombre": "19:33",
+     "inicio": "2027-01-01T19:33:00Z",
+     "sel": "Empress Ellie",
+     "mercado": "win None",
+     "cuota": 2.62,
+     "res": "g",
+     "g": 1.588,
+     "tiempo": {
+      "viento_kmh": 5.0,
+      "viento_mph": 3.1,
+      "racha_kmh": 7.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.3,
+      "humedad": 47,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528769",
+     "nombre": "20:03",
+     "inicio": "2027-01-01T20:03:00Z",
+     "sel": "Family Crest",
+     "mercado": "win None",
+     "cuota": 2.68,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.6,
+      "viento_mph": 4.7,
+      "racha_kmh": 14.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 19.6,
+      "humedad": 51,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528779",
+     "nombre": "19:35",
+     "inicio": "2027-01-01T19:35:00Z",
+     "sel": "Dijon",
+     "mercado": "win None",
+     "cuota": 1.88,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.4,
+      "viento_mph": 5.2,
+      "racha_kmh": 12.2,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 21.1,
+      "humedad": 65,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528793",
+     "nombre": "20:05",
+     "inicio": "2027-01-01T20:05:00Z",
+     "sel": "Take The Hint",
+     "mercado": "win None",
+     "cuota": 2.98,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.1,
+      "viento_mph": 5.1,
+      "racha_kmh": 11.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 20.9,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528799",
+     "nombre": "20:28",
+     "inicio": "2027-01-01T20:28:00Z",
+     "sel": "Cant Stop Willis",
+     "mercado": "win None",
+     "cuota": 2.58,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.2,
+      "viento_mph": 4.5,
+      "racha_kmh": 27.7,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.8,
+      "humedad": 87,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7967,8 +7967,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 830,
-   "pendientes": 4,
+   "senales": 833,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin mercado": 377,
     "sin precio": 1
