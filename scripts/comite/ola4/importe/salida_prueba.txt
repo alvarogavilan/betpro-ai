@@ -1,0 +1,22 @@
+viento     corte   12.95 | ENTRENO fuerte   196   -0.0 % z -0.01 débil   196   +1.9 % z +0.26 | POSTERIOR fuerte   195   +7.3 % z +1.17 débil   277  +18.7 % z +3.23 | dif  -11.3 ± 9.2 z -1.23 | fuertes 41%
+arbitros   corte    1.60 | ENTRENO fuerte  1415   +3.6 % z +1.46 débil  1415   +6.0 % z +2.37 | POSTERIOR fuerte  1567   +5.2 % z +2.07 débil  1518   +7.4 % z +3.03 | dif   -2.2 ± 3.5 z -0.64 | fuertes 51%
+pista      corte    4.09 | ENTRENO fuerte   295  +10.4 % z +1.95 débil   295  +14.9 % z +3.03 | POSTERIOR fuerte   144   +2.4 % z +0.33 débil   153  +21.1 % z +3.07 | dif  -18.7 ± 9.8 z -1.91 | fuertes 48%
+descanso   corte    3.15 | ENTRENO fuerte   112  +30.5 % z +4.15 débil   111   -0.2 % z -0.03 | POSTERIOR fuerte   647  +12.4 % z +3.39 débil   392   +6.3 % z +1.32 | dif   +6.1 ± 5.8 z +1.05 | fuertes 62%
+calor      corte   16.56 | ENTRENO fuerte   134   +5.0 % z +0.65 débil   133   +7.7 % z +0.91 | POSTERIOR fuerte   207   +3.7 % z +0.56 débil   244   +7.6 % z +1.26 | dif   -3.8 ± 9.0 z -0.43 | fuertes 46%
+raro       corte    8.70 | ENTRENO fuerte    25   -2.9 % z -0.17 débil    24  +47.8 % z +3.13 | POSTERIOR fuerte    81  +34.7 % z +3.65 débil    38   -4.1 % z -0.25 | dif  +38.8 ± 17.0 z +2.29 | fuertes 68%
+contra     corte   13.15 | ENTRENO fuerte    56  +29.9 % z +3.00 débil    56  +24.9 % z +1.96 | POSTERIOR fuerte    84  +22.1 % z +2.05 débil    90  +35.1 % z +3.88 | dif  -13.0 ± 14.3 z -0.91 | fuertes 48%
+suma       corte    1.26 | ENTRENO fuerte    49  +25.5 % z +2.21 débil    49  +32.7 % z +2.64 | POSTERIOR fuerte    47   +3.0 % z +0.21 débil    72  +36.2 % z +3.56 | dif  -33.3 ± 18.1 z -1.84 | fuertes 39%
+primavera  corte    1.43 | ENTRENO fuerte    28  +32.4 % z +1.98 débil    28  +19.6 % z +1.23 | POSTERIOR fuerte    83  +24.7 % z +2.49 débil    89  +13.6 % z +1.24 | dif  +11.1 ± 14.5 z +0.77 | fuertes 48%
+cero       corte   -5.50 | ENTRENO fuerte    99  +21.6 % z +2.41 débil    73  +15.1 % z +1.42 | POSTERIOR fuerte   134  +26.9 % z +3.41 débil   116  +23.7 % z +3.18 | dif   +3.2 ± 10.9 z +0.29 | fuertes 54%
+vuelo      corte   36.71 | ENTRENO fuerte   184   +4.7 % z +0.72 débil   183   +4.7 % z +0.72 | POSTERIOR fuerte   289   +7.4 % z +1.29 débil   341   +5.6 % z +1.09 | dif   +1.8 ± 7.7 z +0.23 | fuertes 46%
+
+PRUEBA PRINCIPAL (posterior, mitades): diferencia -1.6 puntos ± 2.3, z -0.69; en 5 de 11 métodos gana más la fuerte
+heterogeneidad Q 16.5 con 10 grados
+  informativo tercio más fuerte: -2.5 ± 2.4 z -1.03 {'viento': '-8 (z -0.8)', 'arbitros': '-4 (z -1.1)', 'pista': '-24 (z -2.1)', 'descanso': '+2 (z +0.3)', 'calor': '-4 (z -0.4)', 'raro': '+43 (z +2.8)', 'contra': '+2 (z +0.2)', 'suma': '-44 (z -2.2)', 'primavera': '+12 (z +0.8)', 'cero': '+1 (z +0.1)', 'vuelo': '-2 (z -0.3)'}
+  informativo todos los años: -1.4 ± 1.7 z -0.82 {'viento': '-8 (z -1.2)', 'arbitros': '-2 (z -0.9)', 'pista': '-9 (z -1.6)', 'descanso': '+10 (z +2.0)', 'calor': '-3 (z -0.5)', 'raro': '+10 (z +0.7)', 'contra': '-6 (z -0.6)', 'suma': '-20 (z -1.6)', 'primavera': '+12 (z +1.0)', 'cero': '+4 (z +0.5)', 'vuelo': '+1 (z +0.2)'}
+  informativo tercio, todos los años: -0.4 ± 1.8 z -0.21 {'viento': '-4 (z -0.6)', 'arbitros': '-2 (z -0.7)', 'pista': '-11 (z -1.8)', 'descanso': '+7 (z +1.3)', 'calor': '-1 (z -0.2)', 'raro': '+16 (z +1.3)', 'contra': '+6 (z +0.6)', 'suma': '-22 (z -1.5)', 'primavera': '+22 (z +1.7)', 'cero': '+8 (z +0.8)', 'vuelo': '+1 (z +0.1)'}
+  informativo sin árbitros: -1.1 ± 3.0 z -0.36 {'viento': '-11 (z -1.2)', 'pista': '-19 (z -1.9)', 'descanso': '+6 (z +1.0)', 'calor': '-4 (z -0.4)', 'raro': '+39 (z +2.3)', 'contra': '-13 (z -0.9)', 'suma': '-33 (z -1.8)', 'primavera': '+11 (z +0.8)', 'cero': '+3 (z +0.3)', 'vuelo': '+2 (z +0.2)'}
+  informativo sin contra ni suma ni raro: -1.5 ± 2.4 z -0.64 {'viento': '-11 (z -1.2)', 'arbitros': '-2 (z -0.6)', 'pista': '-19 (z -1.9)', 'descanso': '+6 (z +1.0)', 'calor': '-4 (z -0.4)', 'primavera': '+11 (z +0.8)', 'cero': '+3 (z +0.3)', 'vuelo': '+2 (z +0.2)'}
+  pendiente posterior: de la más débil a la más fuerte -3.0 ± 4.0 puntos, z -0.77
+  pendiente todo: de la más débil a la más fuerte -2.9 ± 3.0 puntos, z -0.95
+peso de cada método en la principal {'viento': '6%', 'arbitros': '44%', 'pista': '6%', 'descanso': '16%', 'calor': '7%', 'raro': '2%', 'contra': '3%', 'suma': '2%', 'primavera': '3%', 'cero': '5%', 'vuelo': '9%'}

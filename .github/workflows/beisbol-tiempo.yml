@@ -2,7 +2,7 @@
 # Universitario con viento en contra raro para ese campo → Menos (con dinero, febrero a junio, con el mismo GFS).
 # MLB con viento a favor (y calor) raros para ese campo → Más (con dinero, con el mismo GFS).
 # Pretemporada de la MLB: línea, temperatura y viento en una cuenta → Menos (con dinero, febrero y marzo, con el mismo GFS).
-# Las reglas en pausa solo apuntan en papel. De febrero a octubre, varias pasadas: el calor avisa entre 3 y 22 h antes.
+# Las reglas en pausa solo apuntan en papel. De febrero a octubre, varias pasadas: el calor y el vuelo avisan entre 3 y 32 h antes.
 name: beisbol-tiempo
 on:
   workflow_dispatch:

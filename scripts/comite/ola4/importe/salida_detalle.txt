@@ -1,0 +1,26 @@
+margen de nflverse 1.028 cuota Menos 1.952 Más 1.943 por año {2006: 1.94, 2007: 1.96, 2008: 1.97, 2009: 1.98, 2010: 1.97, 2011: 1.96, 2012: 1.96, 2013: 1.97, 2014: 1.95, 2015: 1.95, 2016: 1.94, 2017: 1.95, 2018: 1.96, 2019: 1.95, 2023: 1.95, 2024: 1.91, 2025: 1.9, 2026: 1.92}
+viento 2006-12 GEFS, cuota real    fuerte   196   -0.0 % z -0.01 | débil   196   +1.9 % z +0.26 | dif -1.9 z -0.21
+viento 2006-12 GEFS, a 1,87        fuerte   196   -4.0 % z -0.67 | débil   196   -2.6 % z -0.37 | dif -1.5 z -0.16
+viento 2013-19 GEFS, cuota real    fuerte   155   +8.0 % z +1.18 | débil   200  +16.9 % z +2.48 | dif -8.9 z -0.86
+viento 2013-19 GEFS, a 1,87        fuerte   155   +3.2 % z +0.49 | débil   200  +11.8 % z +1.81 | dif -8.6 z -0.86
+viento 2023-26 Open-Meteo, cuota real fuerte    40   +4.8 % z +0.31 | débil    77  +23.2 % z +2.15 | dif -18.4 z -0.91
+viento 2023-26 Open-Meteo, a 1,87  fuerte    40   +2.9 % z +0.19 | débil    77  +20.3 % z +1.92 | dif -17.4 z -0.88
+descanso casas 2015-21             fuerte   538  +10.5 % z +2.56 | débil   332   +5.3 % z +1.00 | dif +5.2 z +0.81
+descanso Kalshi                    fuerte   109  +21.7 % z +2.82 | débil    60  +12.2 % z +1.08 | dif +9.5 z +0.75
+raro 2024                          fuerte    25   -2.9 % z -0.17 | débil    24  +47.8 % z +3.13 | dif -50.7 z -2.19
+raro 2025                          fuerte    61  +32.9 % z +3.07 | débil    28   +3.0 % z +0.15 | dif +29.9 z +1.40
+raro 2026                          fuerte    20  +40.0 % z +1.96 | débil    10  -24.0 % z -0.86 | dif +64.0 z +2.78
+contra 2024                        fuerte    56  +29.9 % z +3.00 | débil    56  +24.9 % z +1.96 | dif +5.0 z +0.31
+contra 2025                        fuerte    54  +20.9 % z +1.48 | débil    57  +25.1 % z +2.20 | dif -4.2 z -0.24
+contra 2026                        fuerte    30  +24.4 % z +1.47 | débil    33  +52.4 % z +4.16 | dif -28.0 z -1.28
+suma 2024                          fuerte    49  +25.5 % z +2.21 | débil    49  +32.7 % z +2.64 | dif -7.3 z -0.43
+suma 2025                          fuerte    28  +22.6 % z +1.50 | débil    44  +29.3 % z +2.06 | dif -6.6 z -0.31
+suma 2026                          fuerte    19  -26.0 % z -1.31 | débil    28  +47.1 % z +3.32 | dif -73.2 z -2.56
+primavera 2021                     fuerte    15  +43.6 % z +1.99 | débil    18  +32.1 % z +1.54 | dif +11.5 z +0.37
+primavera 2022                     fuerte    13  +19.5 % z +0.78 | débil    10   -3.0 % z -0.13 | dif +22.5 z +0.77
+primavera 2023                     fuerte    45  +12.4 % z +0.85 | débil    25  +52.7 % z +3.74 | dif -40.3 z -2.55
+primavera 2024                     fuerte    14  +61.5 % z +4.12 | débil    33   +4.6 % z +0.28 | dif +56.9 z +2.82
+primavera 2025                     fuerte    24  +26.5 % z +1.62 | débil    31   -8.2 % z -0.41 | dif +34.7 z +1.17
+árbitros 2018-21                   fuerte   388   +3.4 % z +0.71 | débil   460   +8.4 % z +1.84 | dif -4.9 z -0.76
+árbitros 2021-26                   fuerte  1179   +5.8 % z +1.96 | débil  1058   +7.0 % z +2.42 | dif -1.2 z -0.30
+azar: real -1.6, media +0.9, desviación 2.2, lo igualan 86 %
