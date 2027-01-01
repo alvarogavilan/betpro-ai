@@ -1,0 +1,22 @@
+ESPN 10149 neutrales 0.178 sede 1.0 sets del local al ganar 3
+sin dinero (logit, 10105 partidos): nivel 1.08, casa 0.44 (z 16.5), rival cargado 0.09 (z 0.8, n 389), altura 0.42 (z 2.5, n 228)
+KXNCAAWVMATCH eventos 1265 unidos 1219 con precio válido 709 {'sin partido': 46}
+voleibol univ.         n  709 margen 6.1 pts · error Brier 0.152 frente a 0.241 sin línea · pendiente 1.26±0.09 · local real 0.592 precio 0.569
+      local -8.4% n 709 z -2.27 | visitante -27.0% n 709 z -6.61 | favorito -4.1% n 709 z -1.90 | no favorito -31.3% n 709 z -5.34
+  septiembre           n  254 margen 7.8 pts · error Brier 0.163 frente a 0.242 sin línea · pendiente 1.16±0.15 · local real 0.587 precio 0.572
+      local -6.1% n 254 z -1.00 | visitante -27.2% n 254 z -4.71 | favorito -8.9% n 254 z -2.67 | no favorito -24.4% n 254 z -2.65
+  octubre-diciembre    n  455 margen 5.1 pts · error Brier 0.146 frente a 0.241 sin línea · pendiente 1.33±0.12 · local real 0.596 precio 0.567
+      local -9.7% n 455 z -2.10 | visitante -26.9% n 455 z -4.90 | favorito -1.5% n 455 z -0.56 | no favorito -35.1% n 455 z -4.76
+V1 rival con >=2 partidos en 48 h -> el menos cargado: EN -40.5% n 17 z -1.90 | EL n 0 | CIEGO cerrado
+      EN+EL acierto 41% precio medio 0.59 -40.5% n 17 z -1.90
+      placebo el cargado +3.5% n 17 z 0.13
+V2 altura -> local: EN -35.3% n 2 z -0.77 | EL +9.1% n 5 z 0.33 | CIEGO cerrado
+      EN+EL acierto 71% precio medio 0.62 -3.6% n 7 z -0.14
+      placebo local sin altura -9.3% n 422 z -2.19
+--- V3 y placebo de altura
+V3 EN -7.7% n 153 z -1.34 acierto 0.791 precio 0.843
+V3 EL -1.1% n 159 z -0.37 acierto 0.855 precio 0.854
+V3 CI +3.4% n 145 z 0.96 acierto 0.876 precio 0.84
+V3 todo -1.9% n 457 z -0.72 | un céntimo peor -3.6% n 457 z -1.40 | volumen mediano previo 78.37
+altura z 2.49 grupos al azar que la igualan 0.008 desv. de z al azar 1.0
+por año {2025: (108, 0.75), 2026: (120, 0.642)}

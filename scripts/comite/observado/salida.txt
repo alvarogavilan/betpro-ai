@@ -1,0 +1,67 @@
+cobertura (con sorpresa de viento) {'cfb': 0.73, 'mlb': 0.95, 'nfl': 0.83, 'uni': 0.82} | km mediana {'cfb': 6.6, 'mlb': 7.3, 'nfl': 6.3, 'uni': 6.6} | minutos antes 70.0
+
+######## cfb 10277 · corr previsto-observado viento 0.64, temp 0.93; con el dato oficial del partido: observado nan, previsto nan · desv. sorpresa 4.0 mph, 5.1 °F
+   viento             tanteo − última línea por 10 unidades -0.01 (z -0.03) | la línea se movió por 10 unidades +0.07 (z +0.89, n 7498)
+   temp               tanteo − última línea por 10 unidades -0.23 (z -0.67) | la línea se movió por 10 unidades +0.09 (z +1.42, n 7278)
+   viento 24 h antes  tanteo − última línea por 10 unidades +0.39 (z +1.42) | la línea se movió por 10 unidades +0.34 (z +6.53, n 7413)
+   temp 24 h antes    tanteo − última línea por 10 unidades -0.55 (z -2.49) | la línea se movió por 10 unidades -0.10 (z -2.43, n 7222)
+   viento previsto    tanteo − última línea por 10 unidades -1.14 (z -3.36) | la línea se movió por 10 unidades -0.80 (z -12.04, n 7498)
+ == cfb:viento corte 6.3
+   ENTRENO  n  355 ac 50.9% ROI  -2.8% z -0.55 | Más n  162 ac 47.8% ROI  -8.6% z -1.27 | Menos n  193 ac 53.4% ROI  +2.0% z +0.27
+   ELEGIR   n  659 ac 47.9% ROI  -8.7% z -2.19 | Más n  340 ac 46.3% ROI -11.8% z -2.18 | Menos n  319 ac 49.5% ROI  -5.4% z -0.97
+   placebo 24 h antes n 2504 ac 48.8% ROI  -7.0% z -3.52
+   todos: Más n 10277 ac 49.8% ROI  -5.0% z -5.00 | Menos n 10277 ac 50.2% ROI  -4.3% z -4.26
+ == cfb:temp corte 8.4
+   ENTRENO  n  278 ac 49.3% ROI  -5.9% z -0.98 | Más n  142 ac 50.4% ROI  -3.8% z -0.43 | Menos n  136 ac 48.1% ROI  -8.0% z -0.99
+   ELEGIR   n  484 ac 47.2% ROI -10.0% z -2.33 | Más n  263 ac 48.1% ROI  -8.2% z -1.39 | Menos n  221 ac 46.2% ROI -12.0% z -2.00
+   placebo 24 h antes n 2275 ac 48.4% ROI  -7.7% z -4.04
+   todos: Más n 8898 ac 51.3% ROI  -2.2% z -2.06 | Menos n 8898 ac 48.7% ROI  -7.1% z -6.77
+
+######## mlb 22922 · corr previsto-observado viento 0.67, temp 0.87; con el dato oficial del partido: observado 0.57, previsto 0.56 · desv. sorpresa 5.2 mph, 4.8 °F
+   viento             tanteo − última línea por 10 unidades +0.04 (z +0.69) | la línea se movió por 10 unidades -0.00 (z -0.36, n 19370)
+   temp               tanteo − última línea por 10 unidades +0.12 (z +1.92) | la línea se movió por 10 unidades +0.04 (z +5.73, n 19284)
+   viento 24 h antes  tanteo − última línea por 10 unidades -0.11 (z -2.86) | la línea se movió por 10 unidades -0.04 (z -9.92, n 19264)
+   temp 24 h antes    tanteo − última línea por 10 unidades -0.10 (z -2.53) | la línea se movió por 10 unidades -0.07 (z -15.10, n 19219)
+   viento previsto    tanteo − última línea por 10 unidades +0.16 (z +3.49) | la línea se movió por 10 unidades +0.09 (z +16.33, n 19370)
+ == mlb:viento corte 8.3
+   ENTRENO  n 1282 ac 51.2% ROI  -1.9% z -0.72 | Más n  608 ac 54.1% ROI  +3.5% z +0.91 | Menos n  674 ac 48.6% ROI  -6.8% z -1.89
+   ELEGIR   n  879 ac 51.6% ROI  -1.4% z -0.48 | Más n  395 ac 52.2% ROI  -0.4% z -0.09 | Menos n  484 ac 51.1% ROI  -2.3% z -0.55
+   placebo 24 h antes n 5707 ac 47.8% ROI  -8.2% z -6.69
+   todos: Más n 22922 ac 49.4% ROI  -5.4% z -8.56 | Menos n 22922 ac 50.6% ROI  -3.1% z -4.89
+ == mlb:temp corte 7.6
+   ENTRENO  n 1282 ac 50.0% ROI  -4.4% z -1.66 | Más n  604 ac 50.3% ROI  -4.1% z -1.07 | Menos n  678 ac 49.7% ROI  -4.6% z -1.29
+   ELEGIR   n 1044 ac 50.4% ROI  -3.7% z -1.28 | Más n  499 ac 51.2% ROI  -2.2% z -0.53 | Menos n  545 ac 49.6% ROI  -5.1% z -1.25
+   placebo 24 h antes n 5705 ac 48.2% ROI  -7.4% z -5.87
+   todos: Más n 22889 ac 49.3% ROI  -5.4% z -8.62 | Menos n 22889 ac 50.7% ROI  -3.0% z -4.85
+
+######## nfl 2921 · corr previsto-observado viento 0.66, temp 0.96; con el dato oficial del partido: observado 0.70, previsto 0.66 · desv. sorpresa 4.0 mph, 4.4 °F
+   viento             tanteo − última línea por 10 unidades -0.70 (z -1.15) | la línea se movió por 10 unidades -0.02 (z -0.21, n 2349)
+   temp               tanteo − última línea por 10 unidades -0.48 (z -0.87) | la línea se movió por 10 unidades -0.09 (z -1.03, n 2341)
+   viento 24 h antes  tanteo − última línea por 10 unidades +1.35 (z +3.26) | la línea se movió por 10 unidades +0.29 (z +4.74, n 2316)
+   temp 24 h antes    tanteo − última línea por 10 unidades -0.27 (z -0.86) | la línea se movió por 10 unidades -0.10 (z -2.21, n 2311)
+   viento previsto    tanteo − última línea por 10 unidades -2.43 (z -4.50) | la línea se movió por 10 unidades -0.48 (z -5.99, n 2349)
+ == nfl:viento corte 6.0
+   ENTRENO  n  145 ac 50.4% ROI  -1.8% z -0.21 | Más n   74 ac 52.1% ROI  +1.2% z +0.11 | Menos n   71 ac 48.5% ROI  -4.9% z -0.42
+   ELEGIR   n  165 ac 44.7% ROI -12.6% z -1.73 | Más n   83 ac 41.5% ROI -18.7% z -1.87 | Menos n   82 ac 48.1% ROI  -6.4% z -0.63
+   placebo 24 h antes n  807 ac 46.0% ROI -10.3% z -3.03
+   todos: Más n 2921 ac 49.1% ROI  -4.6% z -2.72 | Menos n 2921 ac 50.9% ROI  -0.7% z -0.41
+ == nfl:temp corte 6.9
+   ENTRENO  n  144 ac 53.1% ROI  +4.0% z +0.50 | Más n   76 ac 51.3% ROI  -0.1% z -0.01 | Menos n   68 ac 55.2% ROI  +8.5% z +0.74
+   ELEGIR   n  160 ac 46.2% ROI  -9.7% z -1.23 | Más n   76 ac 41.3% ROI -19.0% z -1.77 | Menos n   84 ac 50.6% ROI  -1.3% z -0.12
+   placebo 24 h antes n  926 ac 46.9% ROI  -8.6% z -2.73
+   todos: Más n 2912 ac 49.1% ROI  -4.6% z -2.72 | Menos n 2912 ac 50.9% ROI  -0.7% z -0.41
+
+######## uni 576 · corr previsto-observado viento 0.77, temp 0.90; con el dato oficial del partido: observado nan, previsto nan · desv. sorpresa 5.2 mph, 4.6 °F
+   viento             tanteo − última línea por 10 unidades -0.06 (z -0.12) | la línea se movió por 10 unidades -0.03 (z -0.48, n 576)
+   temp               tanteo − última línea por 10 unidades +0.43 (z +0.81) | la línea se movió por 10 unidades -0.08 (z -1.23, n 576)
+   viento 24 h antes  tanteo − última línea por 10 unidades -0.78 (z -2.83) | la línea se movió por 10 unidades -0.10 (z -3.05, n 564)
+   temp 24 h antes    tanteo − última línea por 10 unidades +0.06 (z +0.18) | la línea se movió por 10 unidades -0.06 (z -1.41, n 570)
+   viento previsto    tanteo − última línea por 10 unidades +1.16 (z +3.78) | la línea se movió por 10 unidades +0.20 (z +5.19, n 576)
+ == uni:viento corte 8.5
+   ENTRENO  n   58 ac 47.4% ROI -11.4% z -0.99 | Más n   23 ac 47.8% ROI  -9.9% z -0.62 | Menos n   35 ac 47.1% ROI -12.4% z -0.72
+   placebo 24 h antes n  174 ac 44.5% ROI -16.6% z -2.12
+   todos: Más n  576 ac 43.5% ROI -18.9% z -4.53 | Menos n  576 ac 56.5% ROI  +4.6% z +1.11
+ == uni:temp corte 7.4
+   ENTRENO  n   59 ac 57.6% ROI  +7.7% z +0.62 | Más n   28 ac 57.1% ROI  +6.9% z +0.35 | Menos n   31 ac 58.1% ROI  +8.5% z +0.49
+   placebo 24 h antes n  170 ac 48.8% ROI  -9.1% z -1.32
+   todos: Más n  582 ac 43.7% ROI -18.4% z -4.45 | Menos n  582 ac 56.3% ROI  +4.2% z +1.02

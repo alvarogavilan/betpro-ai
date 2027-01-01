@@ -1,0 +1,26 @@
+# Viento cruzado y viento raro en fútbol americano (31/12/2026, escrito antes de calcular)
+**Qué cambia frente a lo hecho.** En el universitario ya falló el viento a secas (−2 %) y quedó flojo «+10 km/h sobre lo normal» (+4,5 % en FCS), pero con viento MEDIDO, sin orientación y con lo normal sacado de pocos partidos. Aquí: previsión real de la víspera, normal de ese campo y fechas sacado del propio modelo, y eje del campo (OpenStreetMap). En la NFL el eje ya se miró (22/12, viento medido, 21 estadios): aquí solo se pregunta si mejora la regla activa.
+**Causa.** Viento cruzado: estorba a los dos equipos en los dos sentidos (pases y patadas). Viento a lo largo: ayuda a uno lo que quita al otro. Contra: las gradas largas tapan el cruzado. Como raro, porque la línea ya recoge lo que suele soplar allí.
+**Previsión.** 2007-19: GEFSv12, pasada 00 UTC del día anterior (~42 h), paso de 3 h más cercano a saque + 1,5 h. 2021-26: GFS 12 UTC de la víspera, hora entera más cercana a saque + 1 h. 2020 sin previsión: fuera. Día = fecha del Este. Viento a 10 m en mph.
+**Normal** de cada componente: media en ese campo, mismo modelo, ±12 días, hora ±1 (GFS) o igual (GEFS), OTROS años, sobre todas las fechas bajadas (sean o no de partido allí). Mínimo 15 valores.
+**Medidas.** V viento; C = |parte cruzada al eje|; A = |parte a lo largo|; rV, rC, rA = medida − normal. T y lluvia (saque −1 h a +4 h) del mismo modelo.
+**Reglas del universitario (FBS+FCS), siempre Menos al total de cierre, 1 u a cuota real si está entre 1,7 y 2,2 y si no 1,909:**
+1. C ≥ 10. 2. rC ≥ +6. 3. A ≥ 10. 4. rA ≥ +6. 5. rV ≥ +6 (sin eje, todos los campos). 6. rV ≥ +6 y los dos equipos de pase (media de % de jugadas de pase de los dos en sus partidos anteriores de los últimos 365 días, mín. 4, en el tercio alto; solo FBS). 7. rV ≥ +6 y patadores flojos (acierto en tiros de campo de los dos, partidos anteriores de 365 días, encogido hacia 74 % con 10 tiros; tercio bajo). 8. rV ≥ +6 y lluvia ≥ 2 mm. 9. rV ≥ +6 y temperatura ≤ normal −5 °C. 10. rV ≥ +6 → no favorito con su hándicap. **Diez variantes.** Tercios calculados en ENTRENO.
+3 y 4 son a la vez el placebo de 1 y 2 (girar el campo 90° los intercambia).
+**Reserva.** Un tercio de los campos sorteado con semilla 20261231 (`random.Random(20261231).sample(sorted(sid), n//3)`).
+ENTRENO = 2007-15, campos no reservados · ELEGIR = 2016-19 y 2021-23, no reservados · CIEGO-1 = 2024-26, campos no reservados · CIEGO-2 = campos reservados, todos los años.
+**Pasa a ciego** con ROI > 0 y z > 1 en ENTRENO y en ELEGIR. **Aprueba** con CIEGO junto n ≥ 100, ROI ≥ 3 %, z por día ≥ corte de Bonferroni con las que pasan (mínimo 2), los dos ciegos > 0, y además: medio punto peor > 0, cortes vecinos (+5, +7) > 0, sin los 3 mejores días y campos > 0, mejor que barajar orientaciones 500 veces (≤ 5 %; solo 1-4) y mejor que apostar Menos al azar el mismo mes (≤ 1 %).
+Informativo: línea de apertura; física (puntos − línea en ENTRENO y ELEGIR según C y A).
+Sin dato histórico de 1.ª parte ni total por equipos: no se prueba.
+## NFL: ¿mejora la regla activa sin perder apuestas?
+Regla activa: viento previsto ≥ 10 mph a −2 y a −1 días → Menos al cierre, 1,87. Se rehace con GEFS (2007-19) y GFS (2021-26, pasadas de 12 UTC de −2 y −1). Se compara con el MISMO número de apuestas por época: las N con más C, más A, más rV y más rC (cuatro comparaciones). **Mejora** si gana a la regla activa en las dos épocas y por ≥ 4 puntos en el total, y el placebo (A en lugar de C) no lo hace igual. Además, dentro de la activa: ángulo ≥ 45° frente a < 45° y rV ≥ +3 frente al resto, solo informativo salvo diferencia con z ≥ 2 y mismo signo en las dos épocas.
+Aviso: la NFL 2007-26 está muy mirada; una mejora solo serviría para subir o bajar importe, no para una regla nueva.
+Todo se mira una vez.
+
+# Resultado (1/1/2027): NADA APRUEBA, el ciego no se ha abierto
+225 de 278 campos con eje (89 % de los partidos). 17.753 partidos con previsión de la víspera. Salidas: `salida.txt`, `salida_nfl.txt`.
+- **Universitario: 0 de 10 pasan.** La mejor es «viento cruzado ≥ 10 mph» (+3,5 % z 0,64; +7,0 % z 1,43); pedía z > 1 en las dos. Su placebo (girar el campo 90°) da +1,4 % y +4,5 %: el eje apenas aporta 2 puntos. Lo raro frente a lo normal (+0,4 / +2,9 cruzado; −0,7 / +1,1 total) va PEOR que el viento absoluto: al revés que en el béisbol. Equipos de pase, patadores flojos, lluvia, frío y no favorito: cambian de signo o pierden.
+- Física: cada mph cruzado quita 0,15 puntos a la línea (z −3,2) y a lo largo 0,09 (z −1,9). Existe, pero es del tamaño del margen de la casa.
+- A la línea de apertura «cruzado ≥ 10» da +5,4 y +12,5 % (z 0,9 y 1,9), pero esa línea es de días antes de la previsión usada: no se podía jugar así. Informativo.
+- **NFL: la regla activa no mejora.** Con previsión real GEFS/GFS: 2007-12 −4,9 %, 2013-19 +9,4 %, 2021-26 +12,8 % (n 321, z 2,51); total +5,9 % (n 990, z 2,03). A igual número de apuestas: más cruzado +4,4 %, más raro +3,5 %, cruzado raro +2,8 %, a lo largo +1,2 %, frente a +5,6 % de la activa. Dentro de la activa, cruzado +8,3 % y a lo largo +2,5 %: mismo signo en las épocas, pero la diferencia (z 0,92) no llega al z 2 pedido.
+- Corregido antes de mirar ganancias: los ejes se ampliaron con nombres antiguos de 7 estadios, y una columna que pisaba al equipo local.
