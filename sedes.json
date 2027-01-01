@@ -20363,5 +20363,53 @@
   "lon": 23.7847,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "John W. Pope Jr. Convocation Center|Buies Creek, NC|USA": {
+  "nombre": "John W. Pope Jr. Convocation Center",
+  "ciudad": "Buies Creek, NC",
+  "pais": "USA",
+  "capacidad": 3095,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.4079,
+  "lon": -78.7367,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Bryce Jordan Center|University Park|USA": {
+  "nombre": "Bryce Jordan Center",
+  "ciudad": "University Park",
+  "pais": "USA",
+  "capacidad": 15261,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.8087,
+  "lon": -77.8556,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "KFC Yum! Center|Louisville, KY|USA": {
+  "nombre": "KFC Yum! Center",
+  "ciudad": "Louisville, KY",
+  "pais": "USA",
+  "capacidad": 22090,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.2575,
+  "lon": -85.7539,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Alex G. Spanos Center|Stockton, CA|USA": {
+  "nombre": "Alex G. Spanos Center",
+  "ciudad": "Stockton, CA",
+  "pais": "USA",
+  "capacidad": 6150,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.9767,
+  "lon": -121.3151,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }

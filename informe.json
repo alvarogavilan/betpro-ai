@@ -1,5 +1,5 @@
 {
- "t": "2027-01-01T19:06:09Z",
+ "t": "2027-01-01T20:06:17Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -111,7 +111,7 @@
    "football_match": 118,
    "ice_hockey_match": 54,
    "rugby_union_match": 17,
-   "basketball_match": 61,
+   "basketball_match": 79,
    "horse_racing_race": 107,
    "greyhound_racing_race": 1
   },
@@ -119,9 +119,9 @@
    "american_football_match": 13,
    "tennis_match": 35,
    "football_match": 34,
-   "ice_hockey_match": 51,
+   "ice_hockey_match": 54,
    "rugby_union_match": 3,
-   "basketball_match": 39
+   "basketball_match": 42
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -161,12 +161,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 576,
-  "2027-01-02": 324,
-  "2027-01-03": 166,
+  "2027-01-02": 349,
+  "2027-01-03": 173,
   "2027-01-04": 13,
   "2027-01-05": 1
  },
- "eventos_con_resultado": 5702,
+ "eventos_con_resultado": 5735,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2519,52 +2519,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 105,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 92,
-    "roi": -4.1,
-    "z": -0.41,
-    "acierto": 51.1,
-    "ganancia_u": -3.77,
-    "clv": -5.53,
-    "n_clv": 91
+    "n": 93,
+    "roi": -2.5,
+    "z": -0.25,
+    "acierto": 51.6,
+    "ganancia_u": -2.3,
+    "clv": -5.68,
+    "n_clv": 92
    },
    "cierre": {
-    "n": 106,
-    "roi": -5.6,
-    "z": -0.56,
-    "acierto": 49.1,
-    "ganancia_u": -5.98
+    "n": 107,
+    "roi": -3.7,
+    "z": -0.36,
+    "acierto": 49.5,
+    "ganancia_u": -3.92
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45516210",
-     "nombre": "Beitar Jerusalem vs Bnei Sakhnin",
-     "inicio": "2026-12-29T18:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.99,
-     "res": "g",
-     "g": 0.97,
-     "tiempo": {
-      "viento_kmh": 8.6,
-      "viento_mph": 5.3,
-      "racha_kmh": 20.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 9.0,
-      "humedad": 91,
-      "lluvia_previa_24h": 2.1,
-      "lluvia_previa_72h": 2.1,
-      "lluvia_pendiente_mm": 0.8
-     }
-    },
     {
      "ev": "45524016",
      "nombre": "MC Alger vs JS Saoura",
@@ -2582,6 +2560,28 @@
       "nieve_cm": 0.0,
       "temp_c": 12.3,
       "humedad": 88,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45520074",
+     "nombre": "Al-Nassr Riyadh vs Al-Hilal Riyadh",
+     "inicio": "2027-01-01T16:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.5,
+     "res": "g",
+     "g": 1.47,
+     "tiempo": {
+      "viento_kmh": 9.9,
+      "viento_mph": 6.2,
+      "racha_kmh": 16.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 14.3,
+      "humedad": 42,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -4812,51 +4812,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 59,
-   "pendientes": 31,
+   "pendientes": 30,
    "sin_apuesta": {
     "sin mercado": 5
    },
    "anticipada": {
-    "n": 23,
-    "roi": 12.6,
-    "z": 0.64,
-    "acierto": 60.9,
-    "ganancia_u": 2.9,
-    "clv": -10.75,
-    "n_clv": 23
+    "n": 24,
+    "roi": 17.1,
+    "z": 0.88,
+    "acierto": 62.5,
+    "ganancia_u": 4.11,
+    "clv": -11.46,
+    "n_clv": 24
    },
    "cierre": {
-    "n": 130,
-    "roi": -4.7,
-    "z": -0.5,
-    "acierto": 47.7,
-    "ganancia_u": -6.15
+    "n": 131,
+    "roi": -3.1,
+    "z": -0.33,
+    "acierto": 48.1,
+    "ganancia_u": -4.1
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513109",
-     "nombre": "Genk vs Lommel SK",
-     "inicio": "2026-12-27T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.66,
-     "res": "g",
-     "g": 1.627,
-     "tiempo": {
-      "viento_kmh": 7.0,
-      "viento_mph": 4.3,
-      "racha_kmh": 16.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 6.1,
-      "humedad": 81,
-      "lluvia_previa_24h": 0.9,
-      "lluvia_previa_72h": 4.0,
-      "lluvia_pendiente_mm": 4.3
-     }
-    },
     {
      "ev": "45513127",
      "nombre": "Cesena vs Pisa",
@@ -5163,6 +5141,28 @@
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45520074",
+     "nombre": "Al-Nassr Riyadh vs Al-Hilal Riyadh",
+     "inicio": "2027-01-01T16:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.24,
+     "res": "g",
+     "g": 1.215,
+     "tiempo": {
+      "viento_kmh": 6.4,
+      "viento_mph": 4.0,
+      "racha_kmh": 10.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 14.0,
+      "humedad": 44,
+      "lluvia_previa_24h": 1.0,
+      "lluvia_previa_72h": 2.2,
+      "lluvia_pendiente_mm": 2.2
      }
     }
    ]
@@ -7983,11 +7983,11 @@
     "n_clv": 411
    },
    "cierre": {
-    "n": 737,
-    "roi": -16.3,
-    "z": -4.09,
-    "acierto": 34.1,
-    "ganancia_u": -120.07
+    "n": 740,
+    "roi": -16.6,
+    "z": -4.19,
+    "acierto": 33.9,
+    "ganancia_u": -123.07
    },
    "pasa": false,
    "clv_apoya": false,
