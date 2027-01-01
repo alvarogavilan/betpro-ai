@@ -233,10 +233,10 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.costa-rica-primera-division": {
-  "partidos": 190,
+  "partidos": 191,
   "estados": 22,
   "menor": true,
-  "desplazamiento": -0.063
+  "desplazamiento": -0.064
  },
  "ls.honduras-liga-nacional": {
   "partidos": 241,
@@ -284,7 +284,7 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.libya-premier-league": {
-  "partidos": 168,
+  "partidos": 171,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.argentina-trofeo-de-campeones": {
@@ -447,7 +447,7 @@
   "desplazamiento": -0.295
  },
  "ls.jordan-pro-league": {
-  "partidos": 109,
+  "partidos": 110,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.paraguay-division-profesional": {
@@ -457,10 +457,10 @@
   "desplazamiento": -0.21
  },
  "ls.wales-cymru-premier": {
-  "partidos": 227,
+  "partidos": 231,
   "estados": 36,
   "menor": true,
-  "desplazamiento": 0.133
+  "desplazamiento": 0.145
  },
  "ls.international-atlantic-cup-finals": {
   "partidos": 9,
@@ -546,7 +546,7 @@
   "partidos": 37,
   "estados": 5,
   "menor": true,
-  "desplazamiento": -0.089
+  "desplazamiento": -0.088
  },
  "ls.brazil-paranaense-relegation-playoff": {
   "partidos": 3,
@@ -1016,7 +1016,7 @@
   "partidos": 182,
   "estados": 19,
   "menor": true,
-  "desplazamiento": -0.015
+  "desplazamiento": -0.014
  },
  "ls.slovakia-super-liga": {
   "partidos": 168,
@@ -1507,7 +1507,7 @@
   "partidos": 63,
   "estados": 9,
   "menor": true,
-  "desplazamiento": 0.142
+  "desplazamiento": 0.143
  },
  "ls.israel-premier-league-relegation-group": {
   "partidos": 28,
@@ -1564,10 +1564,10 @@
   "desplazamiento": 0.19
  },
  "ls.australia-a-league-women": {
-  "partidos": 49,
+  "partidos": 50,
   "estados": 10,
   "menor": true,
-  "desplazamiento": -0.048
+  "desplazamiento": -0.064
  },
  "ls.denmark-danmarksserien-relegation-play-off": {
   "partidos": 33,
@@ -1682,10 +1682,10 @@
   "desplazamiento": 0.141
  },
  "ls.australia-a-league": {
-  "partidos": 59,
+  "partidos": 60,
   "estados": 10,
   "menor": true,
-  "desplazamiento": -0.103
+  "desplazamiento": -0.093
  },
  "ls.bosnia-and-herzegovina-1st-league-rs-promotion-group": {
   "partidos": 9,
@@ -1852,10 +1852,10 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.jamaica-premier-league": {
-  "partidos": 84,
+  "partidos": 87,
   "estados": 9,
   "menor": true,
-  "desplazamiento": -0.149
+  "desplazamiento": -0.162
  },
  "ls.women-s-euro-u17-semi-finals": {
   "partidos": 2,
@@ -2413,7 +2413,7 @@
   "partidos": 100,
   "estados": 15,
   "menor": true,
-  "desplazamiento": -0.004
+  "desplazamiento": -0.003
  },
  "ls.austria-2-liga": {
   "partidos": 128,
@@ -2602,7 +2602,7 @@
   "desplazamiento": -0.081
  },
  "ls.northern-ireland-championship": {
-  "partidos": 99,
+  "partidos": 101,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.portugal-liga-3": {
@@ -2718,10 +2718,10 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.saudi-arabia-saudi-professional-league": {
-  "partidos": 144,
+  "partidos": 147,
   "estados": 21,
   "menor": true,
-  "desplazamiento": 0.22
+  "desplazamiento": 0.213
  },
  "ls.international-women-s-africa-cup-of-nations-playoff": {
   "partidos": 2,
@@ -2740,10 +2740,10 @@
   "desplazamiento": -0.076
  },
  "ls.iraq-iraq-stars-league": {
-  "partidos": 182,
-  "estados": 18,
+  "partidos": 186,
+  "estados": 19,
   "menor": true,
-  "desplazamiento": -0.269
+  "desplazamiento": -0.263
  },
  "ls.kosovo-superleague": {
   "partidos": 61,
@@ -2756,10 +2756,10 @@
   "desplazamiento": 0.398
  },
  "ls.tanzania-premier-league": {
-  "partidos": 114,
+  "partidos": 115,
   "estados": 16,
   "menor": true,
-  "desplazamiento": -0.112
+  "desplazamiento": -0.113
  },
  "ls.united-arab-emirates-pro-league": {
   "partidos": 84,
@@ -3019,7 +3019,7 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.oman-professional-league": {
-  "partidos": 51,
+  "partidos": 53,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.philippines-pfl": {
@@ -3175,7 +3175,7 @@
   "partidos": 147,
   "estados": 25,
   "menor": true,
-  "desplazamiento": 0.306
+  "desplazamiento": 0.307
  },
  "ls.turkiye-2nd-lig-red-group": {
   "partidos": 123,
@@ -3242,10 +3242,10 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.portugal-portugal-cup": {
-  "partidos": 87,
+  "partidos": 88,
   "estados": 15,
   "menor": true,
-  "desplazamiento": -0.062
+  "desplazamiento": -0.073
  },
  "ls.vietnam-cup": {
   "partidos": 7,
@@ -3314,7 +3314,7 @@
   "fuera": "menos de 30 partidos"
  },
  "ls.egypt-2-division-a": {
-  "partidos": 29,
+  "partidos": 30,
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.peru-liga-2-promotion-group-b": {
@@ -3544,7 +3544,7 @@
   "fuera": "ESPN no da los minutos de gol"
  },
  "ls.egypt-cup": {
-  "partidos": 21,
+  "partidos": 23,
   "fuera": "menos de 30 partidos"
  },
  "ls.asia-saff-championship": {
