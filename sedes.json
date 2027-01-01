@@ -19885,5 +19885,29 @@
   "lon": -2.9767,
   "fuente": "wiki-equipo:Queensway Stadium",
   "cubierta": false
+ },
+ "Meydan||": {
+  "nombre": "Meydan",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 25.1561,
+  "lon": 55.3065,
+  "fuente": "wikipedia:Meydan Racecourse",
+  "cubierta": false
+ },
+ "Ayr||": {
+  "nombre": "Ayr",
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 55.458,
+  "lon": -4.629,
+  "fuente": "wikipedia:Ayr",
+  "cubierta": false
  }
 }
