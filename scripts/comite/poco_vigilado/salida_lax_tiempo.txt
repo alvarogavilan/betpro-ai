@@ -1,0 +1,22 @@
+partidos 1218 goles 22.54 sd 4.98
+viento raro -99..-3 mph            n  286 goles frente a lo esperado -0.34 z -1.3 | gana el mejor 0.697
+viento raro -3..3 mph              n  593 goles frente a lo esperado -0.03 z -0.1 | gana el mejor 0.712
+viento raro 3..6 mph               n  221 goles frente a lo esperado +0.55 z +1.6 | gana el mejor 0.763
+viento raro 6..99 mph              n  118 goles frente a lo esperado -0.07 z -0.2 | gana el mejor 0.758
+temperatura rara -99..-6 °C        n  182 goles frente a lo esperado -0.65 z -1.8 | gana el mejor 0.648
+temperatura rara -6..-3 °C         n  227 goles frente a lo esperado -0.32 z -1.0 | gana el mejor 0.773
+temperatura rara -3..3 °C          n  494 goles frente a lo esperado -0.16 z -0.8 | gana el mejor 0.705
+temperatura rara 3..6 °C           n  131 goles frente a lo esperado +0.97 z +2.1 | gana el mejor 0.740
+temperatura rara 6..99 °C          n  184 goles frente a lo esperado +0.78 z +2.2 | gana el mejor 0.764
+viento 0..8 mph                    n  388 goles frente a lo esperado -0.12 z -0.5 | gana el mejor 0.692
+viento 8..12 mph                   n  385 goles frente a lo esperado -0.25 z -1.0 | gana el mejor 0.712
+viento 12..16 mph                  n  284 goles frente a lo esperado +0.15 z +0.5 | gana el mejor 0.747
+viento 16..99 mph                  n  161 goles frente a lo esperado +0.61 z +1.6 | gana el mejor 0.773
+temperatura -30..2 °C              n  218 goles frente a lo esperado -0.37 z -1.1 | gana el mejor 0.731
+temperatura 2..8 °C                n  286 goles frente a lo esperado -0.42 z -1.6 | gana el mejor 0.707
+temperatura 8..15 °C               n  339 goles frente a lo esperado +0.15 z +0.5 | gana el mejor 0.683
+temperatura 15..22 °C              n  223 goles frente a lo esperado +0.32 z +1.0 | gana el mejor 0.817
+temperatura 22..50 °C              n  152 goles frente a lo esperado +0.52 z +1.3 | gana el mejor 0.686
+L1 mal tiempo raro                 n  268 goles frente a lo esperado -0.49 z -1.7 | gana el mejor 0.694
+resto                              n  950 goles frente a lo esperado +0.14 z +0.9 | gana el mejor 0.730
+goles por mph raro 0.047 (z 1.5), por °C raro 0.084 (z 3.5)

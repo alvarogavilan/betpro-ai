@@ -1,0 +1,3 @@
+LMP eventos 73 con línea útil 69 línea 9.8 real 9.57 error medio 3.949275362318841 margen 0.043188405797101447
+LIDOM eventos 26 con línea útil 26 línea 9.81 real 11.77 error medio 4.3076923076923075 margen 0.11807692307692305
+LVBP eventos 31 con línea útil 31 línea 11.18 real 12.58 error medio 4.661290322580645 margen 0.11419354838709676
