@@ -20228,5 +20228,41 @@
   "lon": 18.686,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "Lefkada Indoor Hall|Lefkada|GRC": {
+  "nombre": "Lefkada Indoor Hall",
+  "ciudad": "Lefkada",
+  "pais": "GRC",
+  "capacidad": 1200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.8277,
+  "lon": 20.7091,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "EWE-Arena Oldenburg|Oldenburg|DEU": {
+  "nombre": "EWE-Arena Oldenburg",
+  "ciudad": "Oldenburg",
+  "pais": "DEU",
+  "capacidad": 6069,
+  "intentos": 1,
+  "v": 4,
+  "lat": 53.1469,
+  "lon": 8.2267,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "BCF-Arena|Freiburg|CHE": {
+  "nombre": "BCF-Arena",
+  "ciudad": "Freiburg",
+  "pais": "CHE",
+  "capacidad": 6800,
+  "intentos": 1,
+  "v": 4,
+  "lat": 46.8173,
+  "lon": 7.1556,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
