@@ -1,0 +1,22 @@
+{
+ "id": "ncaab-401920583-menos",
+ "tipo": "ncaab",
+ "enviado": "2027-01-01T00:11:53.067Z",
+ "inicio": "2027-01-01T00:11:23.000Z",
+ "partido": "UConn Huskies @ Butler Bulldogs",
+ "seleccion": "Menos de 149,5 puntos (árbitros)",
+ "cuota": 1.57,
+ "importe": 50,
+ "estado": "pendiente",
+ "mercado": 1.57,
+ "resolver": {
+  "evento": "401920583",
+  "linea": 149.5,
+  "otras": [
+   147.5,
+   145.5
+  ]
+ },
+ "num": 1,
+ "msg": 485
+}
