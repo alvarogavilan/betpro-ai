@@ -1,0 +1,58 @@
+
+ Triple-A 11900 carreras 10.86 con viento 1.0 viento medio 7.9
+  fuera_r -99..-10: n 302 carreras frente a lo normal -0.88 z -3.0
+  fuera_r -10..-6: n 701 carreras frente a lo normal -0.66 z -3.6
+  fuera_r -6..6: n 9581 carreras frente a lo normal -0.05 z -0.9
+  fuera_r 6..10: n 971 carreras frente a lo normal +0.90 z +5.1
+  fuera_r 10..99: n 345 carreras frente a lo normal +0.95 z +3.5
+  tmp_r -99..-14: n 477 carreras frente a lo normal -0.52 z -2.3
+  tmp_r -14..-7: n 1551 carreras frente a lo normal -0.30 z -2.3
+  tmp_r -7..7: n 7882 carreras frente a lo normal -0.05 z -0.8
+  tmp_r 7..14: n 1660 carreras frente a lo normal +0.44 z +3.4
+  tmp_r 14..99: n 323 carreras frente a lo normal +1.09 z +3.7
+
+ Liga Mexicana 6031 carreras 11.56 con viento 1.0 viento medio 8.5
+  fuera_r -99..-10: n 96 carreras frente a lo normal -0.32 z -0.6
+  fuera_r -10..-6: n 254 carreras frente a lo normal -0.41 z -1.1
+  fuera_r -6..6: n 5302 carreras frente a lo normal +0.02 z +0.2
+  fuera_r 6..10: n 276 carreras frente a lo normal +0.01 z +0.0
+  fuera_r 10..99: n 103 carreras frente a lo normal +0.31 z +0.6
+  tmp_r -99..-14: n 140 carreras frente a lo normal +0.50 z +1.0
+  tmp_r -14..-7: n 564 carreras frente a lo normal -0.65 z -3.0
+  tmp_r -7..7: n 4639 carreras frente a lo normal -0.03 z -0.4
+  tmp_r 7..14: n 614 carreras frente a lo normal +0.56 z +2.6
+  tmp_r 14..99: n 59 carreras frente a lo normal +1.36 z +1.4
+
+ Ligas de invierno 6413 carreras 9.51 con viento 1.0 viento medio 6.5
+  fuera_r -99..-10: n 58 carreras frente a lo normal +0.43 z +0.7
+  fuera_r -10..-6: n 162 carreras frente a lo normal +0.23 z +0.6
+  fuera_r -6..6: n 5946 carreras frente a lo normal -0.02 z -0.3
+  fuera_r 6..10: n 172 carreras frente a lo normal +0.25 z +0.6
+  fuera_r 10..99: n 50 carreras frente a lo normal +0.55 z +0.7
+  tmp_r -99..-14: n 61 carreras frente a lo normal -0.59 z -1.0
+  tmp_r -14..-7: n 506 carreras frente a lo normal -0.38 z -1.7
+  tmp_r -7..7: n 5190 carreras frente a lo normal -0.01 z -0.2
+  tmp_r 7..14: n 548 carreras frente a lo normal +0.39 z +1.7
+  tmp_r 14..99: n 78 carreras frente a lo normal +0.85 z +1.3
+                                          n   tot   mph   tmp
+sp sn                                                        
+23 Estadio Conspiradores                115  15.7   9.7  75.1
+   Estadio Alfredo Harp Helu            268  14.7  10.5  74.5
+   Estadio Francisco Villa              220  14.3  10.5  78.8
+   Parque Domingo Santana               139  14.1  10.2  85.7
+   Estadio Alberto Romo Chavez          215  13.9   9.8  79.9
+   Parque Lic. Eduardo Vasconcelos      193  13.7   8.1  77.9
+   Estadio Hermanos Serdan              239  13.6   8.0  73.8
+   Estadio Chihuahua                    129  13.2   9.2  88.6
+   Estadio Panamericano de los Charros  205  13.1   6.2  83.6
+   Parque Francisco I. Madero           229  12.9   7.1  79.1
+   CaroMont Health Park                 171  12.8   4.7  82.9
+   Wild Health Field                    106  12.7   7.1  79.7
+                                       n  tot  mph   tmp
+sp sn                                                   
+17 Estadio Nido de los Aguilas       228  7.9  6.8  72.6
+   Estadio Roberto Clemente Walker   134  7.8  8.2  80.1
+   Estadio Teodoro Mariscal          235  7.8  6.6  78.7
+   Estadio Sonora                    118  7.6  5.4  76.7
+   Estadio Francisco Carranza Limon  196  7.4  7.4  78.3
+   Hiram Bithorn Stadium             244  7.1  8.9  81.4
