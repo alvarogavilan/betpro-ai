@@ -1,0 +1,20 @@
+campos 278, reservados 92; partidos 17753 (ENTRENO 3553, ELEGIR 4767, CIEGO-1 2845, CIEGO-2 6588); con eje 15777; tercio de pase ≥ 0.506, patada ≤ 0.706
+Menos a todo: n 3553 ac 51.0   -2.6% z -1.47 | n 4767 ac 51.2   -2.3% z -1.65
+1 cruzado ≥10                ENTRENO n  416 ac 54.2   +3.5% z +0.64 | ELEGIR n  461 ac 56.1   +7.0% z +1.43 | apertura n  327 ac 55.3   +5.4% z +0.90 / n  213 ac 59.0  +12.5% z +1.92
+2 cruzado raro ≥+6           ENTRENO n  232 ac 52.6   +0.4% z +0.06 | ELEGIR n  264 ac 54.0   +2.9% z +0.50 | apertura n  188 ac 57.1   +8.7% z +1.20 / n  129 ac 55.0   +5.1% z +0.69
+3 a lo largo ≥10             ENTRENO n  451 ac 53.1   +1.4% z +0.32 | ELEGIR n  502 ac 54.8   +4.5% z +0.98 | apertura n  375 ac 53.3   +1.6% z +0.36 / n  227 ac 55.8   +6.4% z +0.93
+4 a lo largo raro ≥+6        ENTRENO n  240 ac 53.3   +1.8% z +0.27 | ELEGIR n  274 ac 55.0   +4.9% z +0.72 | apertura n  198 ac 55.4   +5.6% z +0.85 / n  119 ac 56.3   +7.5% z +0.72
+5 viento raro ≥+6            ENTRENO n  298 ac 52.0   -0.7% z -0.11 | ELEGIR n  333 ac 53.0   +1.1% z +0.21 | apertura n  240 ac 56.4   +7.5% z +1.21 / n  144 ac 52.1   -0.6% z -0.06
+6 raro + equipos de pase     ENTRENO n   94 ac 48.9   -6.6% z -0.71 | ELEGIR n   56 ac 41.1  -21.6% z -1.68 | apertura n   76 ac 53.3   +1.8% z +0.17 / n   29 ac 44.8  -14.4% z -0.78
+7 raro + patadores flojos    ENTRENO n   97 ac 55.8   +6.4% z +0.60 | ELEGIR n   61 ac 42.6  -18.7% z -1.37 | apertura n   78 ac 62.3  +18.8% z +1.87 / n   42 ac 47.6   -9.1% z -0.56
+8 raro + lluvia ≥2           ENTRENO n   41 ac 46.3  -11.5% z -0.77 | ELEGIR n   75 ac 56.8   +8.2% z +0.77 | apertura n   35 ac 51.4   -1.8% z -0.11 / n   41 ac 63.4  +21.1% z +1.32
+9 raro + frío raro           ENTRENO n   66 ac 51.5   -1.7% z -0.13 | ELEGIR n   71 ac 49.3   -6.0% z -0.58 | apertura n   51 ac 58.0  +10.5% z +0.75 / n   16 ac 37.5  -28.4% z -1.15
+10 raro → no favorito        ENTRENO n  295 ac 50.3   -3.8% z -0.61 | ELEGIR n  331 ac 52.6   +0.7% z +0.15
+
+Física (puntos − línea, ENTRENO+ELEGIR)
+  cruzado [0,3) +1.00 (n 2678) [3,6) -0.11 (n 2254) [6,9) +0.47 (n 1285) [9,12) -0.63 (n 619) [12,15) -2.27 (n 295) [15,40) -0.67 (n 216)
+  a lo largo [0,3) +0.65 (n 2559) [3,6) +0.28 (n 2197) [6,9) -0.14 (n 1338) [9,12) +0.29 (n 691) [12,15) -0.61 (n 348) [15,40) -1.16 (n 214)
+  total [0,3) +0.89 (n 768) [3,6) +1.12 (n 2221) [6,9) +0.22 (n 2231) [9,12) -0.67 (n 1509) [12,15) -0.43 (n 836) [15,40) -0.71 (n 755)
+  puntos por mph: cruzado -0.148 (z -3.2) · a lo largo -0.090 (z -1.9)
+
+Pasan a ciego: NINGUNA

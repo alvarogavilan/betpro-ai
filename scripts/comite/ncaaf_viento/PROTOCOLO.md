@@ -16,3 +16,11 @@ Sin dato histórico de 1.ª parte ni total por equipos: no se prueba.
 Regla activa: viento previsto ≥ 10 mph a −2 y a −1 días → Menos al cierre, 1,87. Se rehace con GEFS (2007-19) y GFS (2021-26, pasadas de 12 UTC de −2 y −1). Se compara con el MISMO número de apuestas por época: las N con más C, más A, más rV y más rC (cuatro comparaciones). **Mejora** si gana a la regla activa en las dos épocas y por ≥ 4 puntos en el total, y el placebo (A en lugar de C) no lo hace igual. Además, dentro de la activa: ángulo ≥ 45° frente a < 45° y rV ≥ +3 frente al resto, solo informativo salvo diferencia con z ≥ 2 y mismo signo en las dos épocas.
 Aviso: la NFL 2007-26 está muy mirada; una mejora solo serviría para subir o bajar importe, no para una regla nueva.
 Todo se mira una vez.
+
+# Resultado (1/1/2027): NADA APRUEBA, el ciego no se ha abierto
+225 de 278 campos con eje (89 % de los partidos). 17.753 partidos con previsión de la víspera. Salidas: `salida.txt`, `salida_nfl.txt`.
+- **Universitario: 0 de 10 pasan.** La mejor es «viento cruzado ≥ 10 mph» (+3,5 % z 0,64; +7,0 % z 1,43); pedía z > 1 en las dos. Su placebo (girar el campo 90°) da +1,4 % y +4,5 %: el eje apenas aporta 2 puntos. Lo raro frente a lo normal (+0,4 / +2,9 cruzado; −0,7 / +1,1 total) va PEOR que el viento absoluto: al revés que en el béisbol. Equipos de pase, patadores flojos, lluvia, frío y no favorito: cambian de signo o pierden.
+- Física: cada mph cruzado quita 0,15 puntos a la línea (z −3,2) y a lo largo 0,09 (z −1,9). Existe, pero es del tamaño del margen de la casa.
+- A la línea de apertura «cruzado ≥ 10» da +5,4 y +12,5 % (z 0,9 y 1,9), pero esa línea es de días antes de la previsión usada: no se podía jugar así. Informativo.
+- **NFL: la regla activa no mejora.** Con previsión real GEFS/GFS: 2007-12 −4,9 %, 2013-19 +9,4 %, 2021-26 +12,8 % (n 321, z 2,51); total +5,9 % (n 990, z 2,03). A igual número de apuestas: más cruzado +4,4 %, más raro +3,5 %, cruzado raro +2,8 %, a lo largo +1,2 %, frente a +5,6 % de la activa. Dentro de la activa, cruzado +8,3 % y a lo largo +2,5 %: mismo signo en las épocas, pero la diferencia (z 0,92) no llega al z 2 pedido.
+- Corregido antes de mirar ganancias: los ejes se ampliaron con nombres antiguos de 7 estadios, y una columna que pisaba al equipo local.

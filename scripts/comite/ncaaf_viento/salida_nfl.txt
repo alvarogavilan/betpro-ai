@@ -1,0 +1,26 @@
+épocas ['2007-12', '2013-19', '2021-26']
+activa (todos los estadios)        n  314 ac 50.8   -4.9% z -0.94 | n  355 ac 58.5   +9.4% z +1.92 | n  321 ac 60.4  +12.8% z +2.51 | TODO n  990 ac 56.7   +5.9% z +2.03
+  línea segura +5 a 1,48           n  314 ac 65.9   -2.4% z -0.61 | n  355 ac 73.6   +8.8% z +2.55 | n  321 ac 74.1   +9.6% z +2.65 | TODO n  990 ac 71.3   +5.5% z +2.60
+sin señal, Menos                   n  883 ac 48.3   -9.5% z -3.06 | n 1020 ac 48.8   -8.6% z -2.96 | n  778 ac 48.8   -8.7% z -2.61 | TODO n 2681 ac 48.6   -9.0% z -4.99
+
+Mismo número de apuestas por época, estadios con eje:
+activa                             n  253 ac 50.8   -4.9% z -0.84 | n  333 ac 58.6   +9.5% z +1.89 | n  302 ac 58.9  +10.0% z +1.89 | TODO n  888 ac 56.5   +5.6% z +1.80
+más cruzado                        n  253 ac 52.4   -2.0% z -0.34 | n  333 ac 57.1   +6.7% z +1.32 | n  302 ac 57.3   +7.2% z +1.35 | TODO n  888 ac 55.8   +4.4% z +1.41
+                                   comunes con la activa 586 · solo activa n  302 ac 56.2   +5.1% z +0.95 · solo nueva n  302 ac 54.3   +1.5% z +0.29
+más a lo largo (placebo 90°)       n  253 ac 46.2  -13.4% z -2.30 | n  333 ac 58.3   +9.0% z +1.78 | n  302 ac 56.1   +5.0% z +0.93 | TODO n  888 ac 54.1   +1.2% z +0.40
+                                   comunes con la activa 569 · solo activa n  319 ac 58.7   +9.7% z +1.89 · solo nueva n  319 ac 52.2   -2.4% z -0.45
+más raro                           n  253 ac 48.2   -9.7% z -1.66 | n  333 ac 57.8   +8.1% z +1.60 | n  302 ac 58.5   +9.4% z +1.77 | TODO n  888 ac 55.3   +3.5% z +1.11
+                                   comunes con la activa 713 · solo activa n  175 ac 59.0  +10.1% z +1.46 · solo nueva n  175 ac 53.1   -0.6% z -0.09
+más cruzado raro                   n  253 ac 54.2   +1.4% z +0.23 | n  333 ac 52.9   -1.2% z -0.23 | n  302 ac 58.0   +8.4% z +1.58 | TODO n  888 ac 55.0   +2.8% z +0.90
+                                   comunes con la activa 550 · solo activa n  338 ac 56.8   +6.0% z +1.21 · solo nueva n  338 ac 52.8   -1.2% z -0.24
+
+Dentro de la activa:
+  ángulo ≥45° (cruzado)            n  134 ac 51.9   -2.9% z -0.36 | n  180 ac 59.4  +11.2% z +1.63 | n  157 ac 61.3  +14.4% z +1.99 | TODO n  471 ac 57.9   +8.3% z +1.95
+  ángulo <45° (a lo largo)         n  119 ac 49.6   -7.2% z -0.84 | n  153 ac 57.6   +7.6% z +1.03 | n  145 ac 56.2   +5.2% z +0.67 | TODO n  417 ac 54.9   +2.5% z +0.56
+  rV ≥ +3                          n  162 ac 47.8  -10.4% z -1.43 | n  168 ac 58.1   +8.6% z +1.20 | n  199 ac 59.7  +11.5% z +1.77 | TODO n  529 ac 55.6   +3.8% z +0.96
+  rV < +3                          n  152 ac 54.0   +1.0% z +0.13 | n  187 ac 58.9  +10.1% z +1.50 | n  122 ac 61.5  +15.0% z +1.81 | TODO n  461 ac 58.0   +8.4% z +1.95
+  diferencia ángulo +5.7 puntos, z +0.92
+  diferencia rareza -4.5 puntos, z -0.77
+
+2026 natural, activa con GFS: n   44 ac 65.9  +23.2% z +1.72 +511 € a 50 €
+GFS de otro agente: dict 731 ('2023_01_DET_KC', {'1': 5.54, '2': 6.16})
