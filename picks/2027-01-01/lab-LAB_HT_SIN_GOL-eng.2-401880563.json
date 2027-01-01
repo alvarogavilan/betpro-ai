@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-eng.2-401880563",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-01T15:29:16.390Z",
+ "inicio": "2027-01-01T15:29:16.390Z",
+ "partido": "West Bromwich Albion – Stoke City",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "eng.2",
+  "evento": "401880563",
+  "dia": "2027-01-01",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
