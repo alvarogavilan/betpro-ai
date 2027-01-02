@@ -1,0 +1,43 @@
+a ciegas logloss sin remates 0.677 con 0.6753
+  modelo con remates, mejor 10%: previsto 0.655 acierta 0.691 n 1338
+  modelo con remates, mejor 3%: previsto 0.686 acierta 0.721 n 401
+  modelo con remates, mejor 1%: previsto 0.702 acierta 0.729 n 133
+{15: [[4.0, 1.0, 3.0], [6.0, 2.0, 4.0]], 20: [[6.0, 2.0, 3.0], [7.0, 2.0, 4.0]], 25: [[7.0, 2.0, 3.0], [9.0, 3.0, 4.0]], 30: [[8.0, 2.0, 3.0], [10.0, 3.0, 4.0]], 35: [[10.0, 3.0, 3.0], [12.0, 4.0, 4.0]]}
+marcador igual en las dos fuentes 0.999814585908529
+cortes 2026-10-03 2026-11-03
+1 modelo +3 todos                  ENT n 378   -3.6% z-0.71 ac39 | ELE n 300  -25.5% z-4.76 ac32 | ciego n255 
+1 modelo +3 0-0                    ENT n 199  -12.7% z-1.57 ac34 | ELE n 164  -16.9% z-2.09 ac35 | ciego n153 
+1 modelo +3 1 gol                  ENT n 140   +5.4% z+0.60 ac45 | ELE n 113  -39.7% z-3.69 ac26 | ciego n79 
+1 modelo +3 2 goles                ENT n  56  -11.2% z-0.70 ac38 | ELE n  39  -36.4% z-1.83 ac28 | ciego n36 
+1 modelo +6 todos                  ENT n 193   -5.7% z-0.62 ac35 | ELE n 173  -23.6% z-2.65 ac30 | ciego n147 
+1 modelo +6 0-0                    ENT n 100   -4.7% z-0.31 ac33 | ELE n  87  -19.2% z-1.42 ac32 | ciego n86 
+1 modelo +6 1 gol                  ENT n  70   -4.7% z-0.33 ac36 | ELE n  71  -32.0% z-2.20 ac25 | ciego n46 
+1 modelo +6 2 goles                ENT n  31  -35.4% z-2.06 ac29 | ELE n  21  -20.0% z-0.70 ac33 | ciego n20 
+2 0-0 min20 remates p75            ENT n  93   +1.9% z+0.20 ac57 | ELE n  82   +0.6% z+0.06 ac59 | ciego n96 
+2 0-0 min20 remates p90            ENT n  55   -8.0% z-0.62 ac53 | ELE n  58   -1.9% z-0.17 ac57 | ciego n63 
+2 0-0 min20 a puerta p75           ENT n  96  -11.3% z-1.46 ac51 | ELE n  75   +3.6% z+0.33 ac60 | ciego n84 
+2 0-0 min20 a puerta p90           ENT n  96  -11.3% z-1.46 ac51 | ELE n  75   +3.6% z+0.33 ac60 | ciego n84 
+3 0-0 min20 últimos10 p90          ENT n  82   +3.8% z+0.33 ac59 | ELE n  58  +13.0% z+1.10 ac66 | ciego n65 
+4 1 gol min20 remates p90          ENT n  32   -1.3% z-0.10 ac59 | ELE n  29  +23.0% z+1.63 ac76 | ciego n22 
+5 0-0 liga goleadora min20 p75     ENT n  31   +0.4% z+0.03 ac61 | ELE n  27  -26.7% z-1.42 ac44 | ciego n35 
+2 0-0 min25 remates p75            ENT n 115  -11.6% z-1.09 ac44 | ELE n  91   -7.5% z-0.72 ac48 | ciego n99 
+2 0-0 min25 remates p90            ENT n  32  -14.6% z-0.81 ac44 | ELE n  34   -9.2% z-0.54 ac47 | ciego n46 
+2 0-0 min25 a puerta p75           ENT n 124   -5.3% z-0.59 ac47 | ELE n  91  -10.0% z-0.84 ac45 | ciego n107 
+2 0-0 min25 a puerta p90           ENT n  49  +15.2% z+0.95 ac59 | ELE n  30  -15.2% z-1.30 ac43 | ciego n51 
+3 0-0 min25 últimos10 p90          ENT n  66   -7.0% z-0.52 ac47 | ELE n  49   +3.0% z+0.26 ac53 | ciego n69 
+4 1 gol min25 remates p90          ENT n  27  -29.9% z-1.74 ac37 | ELE n  24   +6.0% z+0.46 ac58 | ciego n18 
+5 0-0 liga goleadora min25 p75     ENT n  37  -17.5% z-1.11 ac46 | ELE n  28  -15.5% z-0.86 ac46 | ciego n37 
+2 0-0 min30 remates p75            ENT n  91  -17.3% z-1.53 ac34 | ELE n 102  -13.6% z-1.64 ac37 | ciego n94 
+2 0-0 min30 remates p90            ENT n  35  -25.7% z-1.29 ac31 | ELE n  45   -9.6% z-0.62 ac38 | ciego n45 
+2 0-0 min30 a puerta p75           ENT n 137  -13.1% z-1.36 ac36 | ELE n 105   -5.7% z-0.42 ac39 | ciego n108 
+2 0-0 min30 a puerta p90           ENT n  69   -0.4% z-0.03 ac41 | ELE n  50  -15.0% z-1.10 ac36 | ciego n55 
+3 0-0 min30 últimos10 p90          ENT n  55  -17.0% z-1.22 ac35 | ELE n  60  -13.4% z-0.98 ac37 | ciego n58 
+4 1 gol min30 remates p90          ENT n  38  -35.3% z-2.67 ac29 | ELE n  29   +8.0% z+0.49 ac52 | ciego n28 
+5 0-0 liga goleadora min30 p75     ENT n  28   -2.0% z-0.09 ac43 | ELE n  35  -53.0% z-3.87 ac23 | ciego n35 
+pasan []
+referencia, comprar siempre o [(2586, np.float64(-13.006095637235502), np.float64(-3.62475696815048), np.float64(42.92343387470998)), (1425, np.float64(-9.389410902751733), np.float64(-2.198436481129661), np.float64(44.21052631578947)), (466, np.float64(-10.820188862075065), np.float64(-1.4325249749008582), np.float64(43.56223175965665))]
+referencia, comprar siempre u [(3184, np.float64(-0.05815747046588333), np.float64(-0.01942821931929287), np.float64(56.12437185929649)), (1806, np.float64(-4.799254188986455), np.float64(-1.4154882899644625), np.float64(54.097452934662236)), (594, np.float64(-8.577269896939388), np.float64(-1.5429428932645488), np.float64(53.198653198653204))]
+Traceback (most recent call last):
+  File "/home/user/ag_datos/ola6/primera_mitad/examen.py", line 35, in <module>
+    import statsmodels.api as sm
+ModuleNotFoundError: No module named 'statsmodels'

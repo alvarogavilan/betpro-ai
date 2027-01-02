@@ -1,0 +1,21 @@
+TODAS                                  n143914 gol 69% (cuota justa 1.44) 2+ 33% | 0-0 15':55% (≥1.81, n56367) 20':49% (≥2.04, n49717) 25':43% (≥2.35, n44092) 30':35% (≥2.84, n39051)
+Estonia Meistriliiga                   n   699 gol 75% (cuota justa 1.33) 2+ 43% | 0-0 15':58% (≥1.71, n380) 20':53% (≥1.90, n333) 25':45% (≥2.21, n289) 30':36% (≥2.76, n248)
+Finland Veikkausliiga                  n   573 gol 73% (cuota justa 1.37) 2+ 34% | 0-0 15':56% (≥1.77, n317) 20':51% (≥1.97, n280) 25':43% (≥2.34, n241) 30':35% (≥2.89, n211)
+Finland Ykkosliiga                     n   540 gol 71% (cuota justa 1.40) 2+ 35% | 0-0 15':54% (≥1.84, n298) 20':48% (≥2.06, n264) 25':43% (≥2.33, n238) 30':34% (≥2.92, n207)
+Malaysia Super League                  n   462 gol 77% (cuota justa 1.29) 2+ 44% | 0-0 
+Netherlands Eredivisie                 n  1051 gol 77% (cuota justa 1.30) 2+ 41% | 0-0 15':62% (≥1.61, n607) 20':56% (≥1.78, n524) 25':49% (≥2.03, n453) 30':42% (≥2.40, n394)
+Netherlands Eerste Divisie             n  1340 gol 79% (cuota justa 1.27) 2+ 41% | 0-0 15':64% (≥1.55, n760) 20':59% (≥1.69, n660) 25':51% (≥1.95, n554) 30':43% (≥2.33, n473)
+Netherlands Tweede Divisie             n  1083 gol 78% (cuota justa 1.28) 2+ 43% | 0-0 15':64% (≥1.55, n634) 20':59% (≥1.70, n549) 25':51% (≥1.95, n463) 30':43% (≥2.35, n394)
+Netherlands KNVB Beker                 n   412 gol 75% (cuota justa 1.33) 2+ 42% | 0-0 
+Norway Eliteserien                     n   943 gol 75% (cuota justa 1.33) 2+ 41% | 0-0 15':58% (≥1.73, n504) 20':52% (≥1.91, n445) 25':45% (≥2.22, n386) 30':37% (≥2.67, n339)
+
+LiveScore (dic. 2025 a dic. 2026)
+Finland: Cup                                                           n59 gol 85% 2+ 53%
+Finland: League Cup                                                    n29 gol 79% 2+ 52%
+Finland: Women's Kansallinen Liiga                                     n85 gol 78% 2+ 44%
+Finland: Women's Kansallinen Liiga: Qualification Play-offs            n30 gol 97% 2+ 60%
+Finland: Ykkonen                                                       n162 gol 80% 2+ 47%
+Finland: Ykkosliiga                                                    n135 gol 67% 2+ 32%
+Hong Kong: Hong Kong Premier League                                    n85 gol 71% 2+ 21%
+New Zealand: National League                                           n56 gol 73% 2+ 46%
+Singapore: Singapore Premier League                                    n31 gol 74% 2+ 42%

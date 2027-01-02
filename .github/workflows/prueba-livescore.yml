@@ -56,31 +56,3 @@ jobs:
                   if n < 6: print('EV', s.get('CompId'), s.get('Cnm'), s.get('CompN'), s.get('Snm'), '|', {k: e.get(k) for k in ('Eid', 'Eps', 'Esid', 'Tr1', 'Tr2', 'Trh1', 'Trh2', 'Esd', 'Epr', 'ErnInf')}, e.get('T1', [{}])[0].get('Nm'), '-', e.get('T2', [{}])[0].get('Nm'))
                   n += 1
           PY
-      - name: Remates en vivo y guardados, liga a liga
-        run: |
-          python3 - <<'PY'
-          import json,urllib.request,collections,concurrent.futures as cf,datetime as dt
-          B='https://prod-public-api.livescore.com/v1/api/app'
-          def J(u):
-              try: return json.load(urllib.request.urlopen(urllib.request.Request(B+u,headers={'user-agent':'research-client','accept':'application/json'}),timeout=30))
-              except Exception as e: return {'err':str(e)[:80]}
-          v=J('/live/soccer/0?MD=1'); E=[(s.get('Cnm'),s.get('Snm'),e['Eid'],e.get('Eps'),e['T1'][0]['Nm'],e.get('Tr1'),e.get('Tr2')) for s in v.get('Stages',[]) for e in s.get('Events',[])]
-          with cf.ThreadPoolExecutor(6) as x: S=list(x.map(lambda e:J(f'/statistics/soccer/{e[2]}?MD=1'),E))
-          ok=0
-          for e,s in zip(E,S):
-              st=s.get('Stat') or []; ok+=bool(st); print('VIVO',e,[{k:t.get(k) for k in t} for t in st][:2] if ok<6 else [(t.get('Shon'),t.get('Shof'),t.get('Cos'),t.get('Att')) for t in st], list(s.keys())[:12] if ok<3 else s.get('err',''))
-          print('en vivo con estadisticas',ok,'de',len(E))
-          for s in S:
-              if s.get('PStat') or s.get('Stat'): print('EJEMPLO',json.dumps(s)[:3000]); break
-          por=collections.defaultdict(lambda:[0,0,0])
-          hoy=dt.date.today()
-          for d in [1,3,7,14,21,28,60,90,120,150,200,240]:
-              q=J(f"/date/soccer/{(hoy-dt.timedelta(days=d)).strftime('%Y%m%d')}/0?MD=1"); L=[]
-              for s in q.get('Stages',[]):
-                  for e in s.get('Events',[])[:3]:
-                      if str(e.get('Eps')) in('FT','AET','AP'): L.append((f"{s.get('Cnm')}: {s.get('Snm')}",e['Eid']))
-              with cf.ThreadPoolExecutor(6) as x:
-                  for (l,_),r in zip(L,x.map(lambda z:J(f'/statistics/soccer/{z[1]}?MD=1'),L)):
-                      st=r.get('Stat') or []; por[l][0]+=1; por[l][1]+=any((t.get('Shon') or 0)+(t.get('Shof') or 0)>0 for t in st); por[l][2]+=bool(r.get('PStat'))
-          for l,x in sorted(por.items()): print('LIGA',l,x)
-          PY
