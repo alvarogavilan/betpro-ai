@@ -1,0 +1,106 @@
+líneas con modelo 161059 utilizables 155810 {0: 63034, 1: 42535, 2: 50241} días {0: 182, 1: 27, 2: 30}
+
+MEZCLA (ajustada en ENTRENO): peso del precio y peso del modelo
+  pts  n  17817  a -0.050  precio 0.87  modelo +0.15 (z +2.7)
+  reb  n  16234  a -0.004  precio 0.63  modelo +0.38 (z +4.6)
+  ast  n  11594  a -0.019  precio 0.74  modelo +0.25 (z +3.3)
+  tpm  n   9816  a -0.076  precio 0.51  modelo +0.50 (z +4.4)
+  stl  n   3187  a +0.034  precio 0.29  modelo +0.72 (z +3.7)
+  blk  n   1417  a +0.138  precio 0.01  modelo +0.93 (z +4.3)
+  dd   n   2967  a -0.116  precio 0.69  modelo +0.31 (z +1.8)
+
+CALIBRACIÓN ENTRENO: Brier ×1000 (menos es mejor) y pérdida logarítmica
+  pts                    n  17706 real 0.390 precio 0.401 modelo 0.394 | Brier modelo  175.0 precio  171.3 mezcla  171.1 (modelo−precio z +5.6) | log modelo 0.5244 precio 0.5152 mezcla 0.5146
+  reb                    n  16198 real 0.455 precio 0.459 modelo 0.453 | Brier modelo  177.0 precio  176.1 mezcla  176.0 (modelo−precio z +1.5) | log modelo 0.5276 precio 0.5255 mezcla 0.5251
+  ast                    n  11502 real 0.443 precio 0.448 modelo 0.440 | Brier modelo  174.1 precio  171.6 mezcla  171.4 (modelo−precio z +3.1) | log modelo 0.5189 precio 0.5130 mezcla 0.5124
+  tpm                    n   9713 real 0.396 precio 0.414 modelo 0.404 | Brier modelo  169.9 precio  169.8 mezcla  169.1 (modelo−precio z +0.0) | log modelo 0.5119 precio 0.5125 mezcla 0.5104
+  stl                    n   3187 real 0.412 precio 0.416 modelo 0.402 | Brier modelo  191.5 precio  192.3 mezcla  191.4 (modelo−precio z -1.0) | log modelo 0.5650 precio 0.5668 mezcla 0.5646
+  blk                    n   1416 real 0.404 precio 0.395 modelo 0.372 | Brier modelo  194.7 precio  196.7 mezcla  195.7 (modelo−precio z -1.1) | log modelo 0.5735 precio 0.5781 mezcla 0.5755
+  dd                     n   2841 real 0.197 precio 0.214 modelo 0.212 | Brier modelo  132.3 precio  130.4 mezcla  130.1 (modelo−precio z +1.9) | log modelo 0.4186 precio 0.4154 mezcla 0.4138
+  TODO                   n  62563 real 0.410 precio 0.419 modelo 0.411 | Brier modelo  173.9 precio  172.1 mezcla  171.8 (modelo−precio z +5.1) | log modelo 0.5207 precio 0.5166 mezcla 0.5156
+  suplente→titular       n    350 real 0.494 precio 0.443 modelo 0.454 | Brier modelo  182.1 precio  183.5 mezcla  183.5 (modelo−precio z -0.3) | log modelo 0.5369 precio 0.5412 mezcla 0.5412
+  1.º sin estrella       n   2702 real 0.445 precio 0.445 modelo 0.431 | Brier modelo  179.0 precio  176.3 mezcla  176.2 (modelo−precio z +1.3) | log modelo 0.5340 precio 0.5279 mezcla 0.5273
+  2.º sin estrella       n   1096 real 0.449 precio 0.453 modelo 0.446 | Brier modelo  171.6 precio  169.4 mezcla  168.4 (modelo−precio z +1.0) | log modelo 0.5154 precio 0.5099 mezcla 0.5070
+  nuevo en equipo        n   2208 real 0.452 precio 0.449 modelo 0.406 | Brier modelo  180.9 precio  173.2 mezcla  173.2 (modelo−precio z +2.8) | log modelo 0.5390 precio 0.5196 mezcla 0.5195
+  30+ puntos             n   3729 real 0.180 precio 0.197 modelo 0.185 | Brier modelo  133.1 precio  132.2 mezcla  131.6 (modelo−precio z +0.8) | log modelo 0.4281 precio 0.4233 mezcla 0.4221
+  titular, hándicap ≥12  n   8806 real 0.419 precio 0.427 modelo 0.425 | Brier modelo  169.6 precio  169.2 mezcla  168.5 (modelo−precio z +0.6) | log modelo 0.5096 precio 0.5089 mezcla 0.5069
+
+CALIBRACIÓN ELEGIR: Brier ×1000 (menos es mejor) y pérdida logarítmica
+  pts                    n   8900 real 0.389 precio 0.388 modelo 0.399 | Brier modelo  167.9 precio  164.6 mezcla  164.4 (modelo−precio z +3.7) | log modelo 0.5094 precio 0.5006 mezcla 0.5002
+  reb                    n   9799 real 0.448 precio 0.448 modelo 0.455 | Brier modelo  160.9 precio  159.0 mezcla  159.0 (modelo−precio z +3.3) | log modelo 0.4899 precio 0.4859 mezcla 0.4853
+  ast                    n   7057 real 0.412 precio 0.403 modelo 0.412 | Brier modelo  154.5 precio  151.0 mezcla  151.1 (modelo−precio z +3.5) | log modelo 0.4735 precio 0.4636 mezcla 0.4639
+  tpm                    n   9634 real 0.391 precio 0.372 modelo 0.381 | Brier modelo  163.3 precio  161.9 mezcla  162.6 (modelo−precio z +1.9) | log modelo 0.4960 precio 0.4928 mezcla 0.4943
+  stl                    n   3349 real 0.368 precio 0.377 modelo 0.382 | Brier modelo  179.3 precio  180.2 mezcla  179.3 (modelo−precio z -1.1) | log modelo 0.5359 precio 0.5387 mezcla 0.5360
+  blk                    n   1530 real 0.361 precio 0.356 modelo 0.368 | Brier modelo  191.1 precio  191.8 mezcla  192.3 (modelo−precio z -0.3) | log modelo 0.5626 precio 0.5649 mezcla 0.5653
+  dd                     n   1400 real 0.168 precio 0.175 modelo 0.186 | Brier modelo  110.2 precio  109.2 mezcla  108.7 (modelo−precio z +0.8) | log modelo 0.3587 precio 0.3579 mezcla 0.3555
+  TODO                   n  41669 real 0.397 precio 0.392 modelo 0.401 | Brier modelo  162.8 precio  160.7 mezcla  160.8 (modelo−precio z +5.7) | log modelo 0.4947 precio 0.4897 mezcla 0.4896
+  suplente→titular       n   1906 real 0.423 precio 0.380 modelo 0.406 | Brier modelo  180.5 precio  178.3 mezcla  178.8 (modelo−precio z +0.9) | log modelo 0.5441 precio 0.5371 mezcla 0.5379
+  1.º sin estrella       n   2363 real 0.400 precio 0.401 modelo 0.402 | Brier modelo  164.4 precio  164.3 mezcla  163.6 (modelo−precio z +0.1) | log modelo 0.4982 precio 0.4983 mezcla 0.4961
+  2.º sin estrella       n    890 real 0.410 precio 0.404 modelo 0.405 | Brier modelo  161.9 precio  159.1 mezcla  159.2 (modelo−precio z +2.8) | log modelo 0.5005 precio 0.4880 mezcla 0.4905
+  nuevo en equipo        n   2384 real 0.389 precio 0.385 modelo 0.370 | Brier modelo  166.8 precio  161.7 mezcla  162.7 (modelo−precio z +1.9) | log modelo 0.5058 precio 0.4920 mezcla 0.4943
+  30+ puntos             n    847 real 0.183 precio 0.201 modelo 0.194 | Brier modelo  136.3 precio  130.9 mezcla  130.8 (modelo−precio z +2.5) | log modelo 0.4379 precio 0.4219 mezcla 0.4212
+  titular, hándicap ≥12  n   4074 real 0.415 precio 0.420 modelo 0.435 | Brier modelo  166.7 precio  164.1 mezcla  164.2 (modelo−precio z +1.8) | log modelo 0.5056 precio 0.5000 mezcla 0.4997
+
+60 VARIANTES  (ROI % · n · z por día)
+  G1 modelo ≥0.05, todo → Más                                         -3.3% n 1600 z-1.08 |   -0.9% n 1858 z-0.32 | cuota media 2.69 
+  G1 modelo ≥0.10, todo → Más                                         +2.2% n  441 z+0.35 |   +0.6% n  589 z+0.11 | cuota media 2.81 
+  G1 modelo ≥0.05, todo → Menos                                       +3.1% n 2940 z+1.18 |   +1.2% n 1478 z+0.31 | cuota media 2.20 
+  G1 modelo ≥0.10, todo → Menos                                       +1.3% n 1021 z+0.33 |   -4.4% n  506 z-0.73 | cuota media 2.35 
+  G2 mezcla ≥0.01, todo → Más                                         +5.4% n  545 z+0.86 |   -5.1% n  971 z-1.16 | cuota media 2.39 
+  G2 mezcla ≥0.03, todo → Más                                        +12.4% n  185 z+1.29 |   +2.9% n  372 z+0.39 | cuota media 2.59 
+  G2 mezcla ≥0.01, todo → Menos                                       +3.4% n 2265 z+1.17 |   +0.1% n 1418 z+0.04 | cuota media 1.93 
+  G2 mezcla ≥0.03, todo → Menos                                       +6.1% n  686 z+1.39 |   +0.2% n  436 z+0.04 | cuota media 2.01 
+  G3 modelo ≥0.05, pts → Más                                          -9.9% n  727 z-2.11 |   -2.5% n  672 z-0.58 | cuota media 2.84 
+  G3 modelo ≥0.05, reb → Más                                          -3.1% n  346 z-0.47 |   +2.5% n  347 z+0.30 | cuota media 2.43 
+  G3 modelo ≥0.05, ast → Más                                          +0.3% n  367 z+0.05 |   -8.4% n  424 z-1.27 | cuota media 2.61 
+  G3 modelo ≥0.05, tpm → Más                                         +11.7% n  108 z+0.68 |  +11.1% n  284 z+1.36 | cuota media 2.92 
+  G3 modelo ≥0.05, stl → Más                                          +6.4% n   20 z+0.26 |  -16.1% n   60 z-0.93 | cuota media 2.52 
+  G3 modelo ≥0.05, blk → Más                                         +47.5% n   32 z+1.57 |   +7.8% n   71 z+0.43 | cuota media 2.58 
+  G3 modelo ≥0.05, pts → Menos                                        +1.0% n 1107 z+0.23 |   +1.3% n  446 z+0.18 | cuota media 2.36 
+  G3 modelo ≥0.05, reb → Menos                                        +2.3% n  636 z+0.51 |   +0.7% n  363 z+0.14 | cuota media 2.14 
+  G3 modelo ≥0.05, ast → Menos                                        +5.4% n  620 z+0.96 |   -2.9% n  338 z-0.50 | cuota media 2.21 
+  G3 modelo ≥0.05, tpm → Menos                                        +6.1% n  371 z+1.07 |   +1.7% n  247 z+0.24 | cuota media 2.09 
+  G3 modelo ≥0.05, stl → Menos                                        +6.2% n  100 z+0.51 |  +20.6% n   42 z+1.68 | cuota media 1.87 
+  G3 modelo ≥0.05, blk → Menos                                        +3.4% n  106 z+0.33 |  +15.0% n   42 z+1.19 | cuota media 1.99 
+  N1 suplente que sale de titular, modelo ≥0.05 → Más                +52.6% n   29 z+1.76 |   +7.0% n  156 z+0.60 | cuota media 2.81 
+  N1 suplente que sale de titular, sin modelo → Más                   +8.7% n  107 z+0.77 |   +2.7% n  524 z+0.50 | cuota media 1.97 
+  N1 suplente que sale de titular, modelo ≥0.05 → Menos               +nan% n   14 z+0.00 |  -22.8% n   53 z-1.60 | cuota media 1.98 
+  N1 suplente que sale de titular, sin modelo → Menos                -17.3% n  107 z-1.60 |  -15.0% n  524 z-2.74 | cuota media 1.93 
+  N2 1.er partido sin la estrella, modelo ≥0.05 → Más                -22.3% n   75 z-1.50 |   -0.6% n   97 z-0.04 | cuota media 2.69 
+  N2 1.er partido sin la estrella, sin modelo → Más                   -8.3% n  743 z-2.14 |   -7.0% n  616 z-1.08 | cuota media 1.96 
+  N2 1.er partido sin la estrella, modelo ≥0.05 → Menos               -5.0% n  168 z-0.51 |   +8.2% n  116 z+0.69 | cuota media 2.16 
+  N2 1.er partido sin la estrella, sin modelo → Menos                 -5.3% n  743 z-1.35 |   -6.6% n  616 z-1.04 | cuota media 1.92 
+  N3 2.º partido sin la estrella, modelo ≥0.05 → Más                 -37.7% n   43 z-2.48 |   +0.3% n   30 z+0.01 | cuota media 2.72 
+  N3 2.º partido sin la estrella, modelo ≥0.05 → Menos                +2.6% n   69 z+0.22 |   -5.2% n   45 z-0.45 | cuota media 2.18 
+  N4 nuevo en el equipo (≤5), modelo ≥0.05 → Más                      -6.9% n   33 z-0.26 |  -11.8% n   92 z-0.64 | cuota media 2.80 
+  N4 nuevo en el equipo (≤5), sin modelo → Más                        -3.4% n  594 z-0.90 |   -7.0% n  639 z-1.44 | cuota media 1.97 
+  N4 nuevo en el equipo (≤5), modelo ≥0.05 → Menos                    -6.5% n  252 z-1.12 |   -4.8% n  196 z-0.68 | cuota media 2.16 
+  N4 nuevo en el equipo (≤5), sin modelo → Menos                      -9.7% n  594 z-2.44 |   -5.0% n  639 z-1.09 | cuota media 1.93 
+  N5 stl ≥1, modelo ≥0.05 → Más                                       +nan% n    2 z+0.00 |   -4.8% n   24 z-0.40 | cuota media 1.49 
+  N5 stl ≥2, modelo ≥0.05 → Más                                       +nan% n   16 z+0.00 |  -23.7% n   47 z-1.38 | cuota media 2.66 
+  N5 blk ≥1, modelo ≥0.05 → Más                                       +nan% n    2 z+0.00 |   -9.6% n   36 z-0.69 | cuota media 1.61 
+  N5 blk ≥2, modelo ≥0.05 → Más                                       +nan% n   17 z+0.00 |  +14.0% n   44 z+0.55 | cuota media 2.56 
+  N5 tpm ≥1, modelo ≥0.05 → Más                                       +nan% n   17 z+0.00 |  -10.3% n  105 z-1.59 | cuota media 1.60 
+  N5 tpm ≥2, modelo ≥0.05 → Más                                      -17.4% n   49 z-0.96 |   -0.8% n  179 z-0.12 | cuota media 2.28 
+  N5 stl ≥1, modelo ≥0.05 → Menos                                    -11.4% n   47 z-0.52 |   +nan% n    4 z+0.00 | cuota media 2.92 
+  N5 stl ≥2, modelo ≥0.05 → Menos                                    +11.7% n   73 z+1.23 |  +14.6% n   38 z+1.19 | cuota media 1.63 
+  N5 blk ≥1, modelo ≥0.05 → Menos                                     -9.1% n   71 z-0.61 |  +30.9% n   21 z+1.33 | cuota media 2.61 
+  N5 blk ≥2, modelo ≥0.05 → Menos                                    +18.3% n   66 z+2.09 |  +12.7% n   31 z+1.04 | cuota media 1.57 
+  N5 tpm ≥1, modelo ≥0.05 → Menos                                     +5.2% n   84 z+0.21 |   -4.3% n   49 z-0.21 | cuota media 3.86 
+  N5 tpm ≥2, modelo ≥0.05 → Menos                                     +5.8% n  237 z+0.64 |   -1.8% n  148 z-0.21 | cuota media 2.37 
+  N6 30 o más puntos, modelo ≥0.03 → Más                             +11.4% n  277 z+0.90 |  -36.3% n  121 z-2.59 | cuota media 5.29 
+  N6 30 o más, precio del Más ≤0.25, sin modelo → Más                -26.6% n 2223 z-5.67 |  -25.4% n  570 z-3.48 | cuota media 6.82 
+  N6 40 o más puntos, modelo ≥0.03 → Más                              -5.9% n   30 z-0.15 |   +nan% n    2 z+0.00 | cuota media 7.06 
+  N6 30 o más puntos, modelo ≥0.03 → Menos                            +5.2% n  414 z+1.29 |   -1.0% n  128 z-0.30 | cuota media 1.51 
+  N6 30 o más, precio del Más ≤0.25, sin modelo → Menos               -1.6% n 2075 z-2.05 |   -0.2% n  565 z-0.13 | cuota media 1.13 
+  N6 40 o más puntos, modelo ≥0.03 → Menos                            +0.0% n   58 z+0.00 |   +nan% n   13 z+0.00 | cuota media 1.20 
+  N7 doble-doble, modelo ≥0.05 → Más                                  +5.7% n  147 z+0.29 |   +1.1% n  116 z+0.05 | cuota media 4.20 
+  N7 doble-doble, sin modelo → Más                                   -23.9% n 2783 z-5.98 |  -24.8% n 1307 z-4.44 | cuota media 4.40 
+  N7 doble-doble, modelo ≥0.05 → Menos                               +16.7% n  199 z+1.84 |   -0.8% n   59 z-0.06 | cuota media 1.72 
+  N7 doble-doble, sin modelo → Menos                                  -0.6% n 2281 z-0.43 |   -3.5% n  867 z-1.37 | cuota media 1.31 
+  N8 titular, hándicap ≥12, puntos, modelo ≥0.05 → Menos             +12.2% n  173 z+1.14 |   -1.1% n   46 z-0.05 | cuota media 2.47 
+  N8 titular, hándicap ≥12, puntos, sin modelo → Menos                -0.2% n  767 z-0.05 |   -0.4% n  252 z-0.06 | cuota media 1.95 
+  N8 titular, hándicap ≥12, 4 estadísticas, modelo ≥0.05 → Menos      +4.1% n  381 z+0.63 |  +13.7% n  129 z+1.03 | cuota media 2.29 
+  N8 titular, hándicap ≥12, 4 estadísticas, sin modelo → Menos        -3.1% n 2196 z-1.23 |   -1.3% n  969 z-0.40 | cuota media 1.93 
+
+pasan 0 de 60 (por azar ~ 1.5 )

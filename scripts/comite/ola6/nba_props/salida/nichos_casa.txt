@@ -1,0 +1,12 @@
+2023-25
+  suplente→titular       n  6837 real−casa -0.8 pt (z -1.1) · Más -8.2% (z -6.0) · Menos -5.2% (z -3.8)
+  1.º sin estrella       n  8522 real−casa -2.0 pt (z -3.2) · Más -10.6% (z -8.9) · Menos -3.0% (z -2.6)
+  2.º sin estrella       n  3749 real−casa -0.7 pt (z -0.7) · Más -8.0% (z -4.4) · Menos -5.2% (z -2.8)
+  nuevo en equipo        n  3764 real−casa -2.1 pt (z -2.6) · Más -10.9% (z -7.2) · Menos -3.1% (z -2.1)
+  titular, hándicap ≥12  n  7405 real−casa -2.6 pt (z -3.8) · Más -11.5% (z -9.0) · Menos -1.8% (z -1.3)
+2025-27
+  suplente→titular       n  1756 real−casa +1.0 pt (z +0.7) · Más -5.0% (z -1.7) · Menos -8.9% (z -3.2)
+  1.º sin estrella       n  1854 real−casa -1.5 pt (z -1.0) · Más -9.0% (z -3.1) · Menos -3.5% (z -1.3)
+  2.º sin estrella       n   707 real−casa -0.4 pt (z -0.3) · Más -6.7% (z -2.8) · Menos -5.3% (z -1.8)
+  nuevo en equipo        n  1143 real−casa -0.2 pt (z -0.1) · Más -7.7% (z -2.1) · Menos -6.9% (z -1.9)
+  titular, hándicap ≥12  n  2086 real−casa -1.0 pt (z -0.8) · Más -8.3% (z -3.7) · Menos -4.6% (z -2.1)

@@ -1,0 +1,168 @@
+
+TEMPORADA 2023-2024 · filas 413014 jugador-línea 116776
+   Más   todas  ROI  -10.4% n 403169 únicas 113749 z -26.79 acierto 46.8 cuota 1.98
+   Más   ≥0.05  ROI   +1.1% n  50588 únicas 18114 z +1.21 acierto 51.0 cuota 2.04
+   Más   ≥0.10  ROI   +3.1% n  28405 únicas 10727 z +2.46 acierto 51.1 cuota 2.07
+   Menos todas  ROI   -3.0% n 395620 únicas 110937 z -8.10 acierto 52.8 cuota 1.88
+   Menos ≥0.05  ROI   +5.2% n 115788 únicas 38013 z +8.19 acierto 55.9 cuota 1.92
+   Menos ≥0.10  ROI   +7.9% n  71228 únicas 24533 z +10.05 acierto 56.4 cuota 1.95
+
+TEMPORADA 2024-2025 · filas 35966 jugador-línea 35966
+   Más   todas  ROI   -9.6% n  34976 únicas 34976 z -16.19 acierto 47.5 cuota 1.99
+   Más   ≥0.05  ROI   +1.6% n   4406 únicas  4406 z +1.11 acierto 51.1 cuota 2.05
+   Más   ≥0.10  ROI   +4.9% n   2438 únicas  2438 z +2.11 acierto 51.7 cuota 2.10
+   Menos todas  ROI   -5.7% n  33865 únicas 33865 z -10.22 acierto 51.5 cuota 1.88
+   Menos ≥0.05  ROI   +2.0% n   8186 únicas  8186 z +1.90 acierto 54.2 cuota 1.92
+   Menos ≥0.10  ROI   +4.0% n   4924 únicas  4924 z +2.93 acierto 54.5 cuota 1.95
+
+2023-24 casa 40 · filas 91242 jugador-línea 91242
+   Más   todas  ROI   -9.9% n  87870 únicas 87870 z -23.71 acierto 46.3 cuota 2.02
+   Más   ≥0.05  ROI   +0.9% n  10858 únicas 10858 z +0.83 acierto 49.7 cuota 2.10
+   Más   ≥0.10  ROI   +1.8% n   6023 únicas  6023 z +1.14 acierto 49.2 cuota 2.14
+   Menos todas  ROI   -2.3% n  86216 únicas 86216 z -6.07 acierto 53.3 cuota 1.88
+   Menos ≥0.05  ROI   +5.2% n  27101 únicas 27101 z +8.15 acierto 55.8 cuota 1.93
+   Menos ≥0.10  ROI   +7.5% n  16756 únicas 16756 z +9.36 acierto 56.0 cuota 1.96
+
+2023-24 casa 41 · filas 43324 jugador-línea 43324
+   Más   todas  ROI  -10.9% n  43323 únicas 43323 z -18.99 acierto 47.8 cuota 1.91
+   Más   ≥0.05  ROI   +0.2% n   5398 únicas  5398 z +0.14 acierto 51.9 cuota 1.95
+   Más   ≥0.10  ROI   +2.6% n   3053 únicas  3053 z +1.48 acierto 52.5 cuota 1.98
+   Menos todas  ROI   -2.4% n  43321 únicas 43321 z -4.19 acierto 52.2 cuota 1.90
+   Menos ≥0.05  ROI   +6.8% n  13110 únicas 13110 z +6.95 acierto 56.2 cuota 1.94
+   Menos ≥0.10  ROI  +10.2% n   8185 únicas  8185 z +7.99 acierto 57.3 cuota 1.96
+
+2023-24 casa 45 · filas 80430 jugador-línea 80430
+   Más   todas  ROI  -11.1% n  79319 únicas 79319 z -24.81 acierto 46.9 cuota 1.96
+   Más   ≥0.05  ROI   -0.1% n   9046 únicas  9046 z -0.10 acierto 50.9 cuota 2.01
+   Más   ≥0.10  ROI   +2.5% n   4945 únicas  4945 z +1.47 acierto 51.3 cuota 2.04
+   Menos todas  ROI   -3.9% n  77881 únicas 77881 z -9.09 acierto 52.7 cuota 1.87
+   Menos ≥0.05  ROI   +3.7% n  20905 únicas 20905 z +4.72 acierto 55.7 cuota 1.90
+   Menos ≥0.10  ROI   +5.7% n  12614 únicas 12614 z +5.80 acierto 56.0 cuota 1.93
+
+2023-24 casa 47 · filas 99231 jugador-línea 99231
+   Más   todas  ROI  -10.2% n  96027 únicas 96027 z -23.99 acierto 46.6 cuota 2.00
+   Más   ≥0.05  ROI   +2.3% n  12562 únicas 12562 z +2.12 acierto 51.0 cuota 2.07
+   Más   ≥0.10  ROI   +4.7% n   7154 únicas  7154 z +3.27 acierto 51.1 cuota 2.11
+   Menos todas  ROI   -3.0% n  94104 únicas 94104 z -7.66 acierto 52.9 cuota 1.88
+   Menos ≥0.05  ROI   +5.7% n  27035 únicas 27035 z +7.25 acierto 56.0 cuota 1.93
+   Menos ≥0.10  ROI   +9.1% n  16631 únicas 16631 z +8.71 acierto 56.8 cuota 1.96
+
+2023-24 casa 48 · filas 11486 jugador-línea 11486
+   Más   todas  ROI   -7.6% n  11480 únicas 11480 z -7.39 acierto 49.0 cuota 1.90
+   Más   ≥0.05  ROI   +2.7% n   2169 únicas  2169 z +1.21 acierto 54.4 cuota 1.90
+   Más   ≥0.10  ROI   +6.5% n   1315 únicas  1315 z +2.18 acierto 56.0 cuota 1.91
+   Menos todas  ROI   -5.2% n  11478 únicas 11478 z -5.11 acierto 51.0 cuota 1.87
+   Menos ≥0.05  ROI   +2.9% n   3124 únicas  3124 z +1.22 acierto 55.1 cuota 1.88
+   Menos ≥0.10  ROI   +3.8% n   2061 únicas  2061 z +1.46 acierto 55.4 cuota 1.89
+
+2023-24 casa 58 · filas 86329 jugador-línea 86329
+   Más   todas  ROI  -10.7% n  84178 únicas 84178 z -26.85 acierto 46.4 cuota 2.00
+   Más   ≥0.05  ROI   +1.2% n  10427 únicas 10427 z +1.05 acierto 51.0 cuota 2.03
+   Más   ≥0.10  ROI   +2.6% n   5838 únicas  5838 z +1.62 acierto 50.8 cuota 2.07
+   Menos todas  ROI   -2.9% n  81648 únicas 81648 z -7.26 acierto 52.9 cuota 1.88
+   Menos ≥0.05  ROI   +5.3% n  24199 únicas 24199 z +8.14 acierto 56.0 cuota 1.92
+   Menos ≥0.10  ROI   +8.2% n  14777 únicas 14777 z +9.91 acierto 56.6 cuota 1.95
+
+(b) SIN novedades · filas 109868 jugador-línea 36312
+   Más   todas  ROI   -9.1% n 107241 únicas 35380 z -14.25 acierto 47.5 cuota 1.98
+   Más   ≥0.05  ROI   +0.7% n  13172 únicas  5180 z +0.39 acierto 50.7 cuota 2.04
+   Más   ≥0.10  ROI   +3.2% n   7148 únicas  2949 z +1.30 acierto 51.0 cuota 2.08
+   Menos todas  ROI   -4.4% n 105188 únicas 34474 z -6.59 acierto 52.0 cuota 1.88
+   Menos ≥0.05  ROI   +3.8% n  27451 únicas 10175 z +3.06 acierto 55.0 cuota 1.93
+   Menos ≥0.10  ROI   +5.7% n  15818 únicas  6081 z +3.40 acierto 55.0 cuota 1.96
+
+(b) CON novedades · filas 339112 jugador-línea 116430
+   Más   todas  ROI  -10.7% n 330904 únicas 113345 z -26.27 acierto 46.6 cuota 1.99
+   Más   ≥0.05  ROI   +1.3% n  41822 únicas 17340 z +1.29 acierto 51.0 cuota 2.04
+   Más   ≥0.10  ROI   +3.3% n  23695 únicas 10216 z +2.49 acierto 51.1 cuota 2.07
+   Menos todas  ROI   -2.9% n 324297 únicas 110328 z -7.41 acierto 52.9 cuota 1.88
+   Menos ≥0.05  ROI   +5.3% n  96523 únicas 36024 z +8.15 acierto 56.0 cuota 1.92
+   Menos ≥0.10  ROI   +8.1% n  60334 únicas 23376 z +9.93 acierto 56.6 cuota 1.95
+
+estadística pts · filas 81098 jugador-línea 25266
+   Más   todas  ROI   -9.8% n  81091 únicas 25266 z -18.37 acierto 48.3 cuota 1.87
+   Más   ≥0.05  ROI   -2.7% n  13746 únicas  5259 z -1.65 acierto 51.8 cuota 1.89
+   Más   ≥0.10  ROI   -0.7% n   8088 únicas  3219 z -0.36 acierto 52.7 cuota 1.89
+   Menos todas  ROI   -3.4% n  81089 únicas 25265 z -6.44 acierto 51.7 cuota 1.87
+   Menos ≥0.05  ROI   +1.8% n  22992 únicas  8176 z +1.69 acierto 54.2 cuota 1.88
+   Menos ≥0.10  ROI   +2.5% n  15022 únicas  5576 z +1.86 acierto 54.5 cuota 1.89
+
+estadística reb · filas 83004 jugador-línea 26188
+   Más   todas  ROI  -11.1% n  82980 únicas 26174 z -16.05 acierto 47.3 cuota 1.90
+   Más   ≥0.05  ROI   +2.6% n   9416 únicas  3880 z +1.43 acierto 53.6 cuota 1.93
+   Más   ≥0.10  ROI   +3.9% n   4961 únicas  2194 z +1.49 acierto 53.5 cuota 1.96
+   Menos todas  ROI   -2.0% n  82975 únicas 26172 z -2.84 acierto 52.7 cuota 1.88
+   Menos ≥0.05  ROI   +5.6% n  26669 únicas  9436 z +4.57 acierto 56.3 cuota 1.89
+   Menos ≥0.10  ROI   +7.4% n  17272 únicas  6356 z +5.03 acierto 56.8 cuota 1.91
+
+estadística ast · filas 70254 jugador-línea 26539
+   Más   todas  ROI   -7.4% n  70188 únicas 26482 z -10.52 acierto 49.0 cuota 1.93
+   Más   ≥0.05  ROI   +1.0% n  16281 únicas  6679 z +0.78 acierto 52.1 cuota 1.98
+   Más   ≥0.10  ROI   +3.0% n  10093 únicas  4287 z +1.79 acierto 52.3 cuota 2.01
+   Menos todas  ROI   -5.9% n  70152 únicas 26446 z -8.55 acierto 51.0 cuota 1.88
+   Menos ≥0.05  ROI   +5.1% n  16359 únicas  6904 z +3.37 acierto 55.8 cuota 1.91
+   Menos ≥0.10  ROI   +8.7% n  10901 únicas  4680 z +4.58 acierto 57.2 cuota 1.92
+
+estadística tpm · filas 73515 jugador-línea 24436
+   Más   todas  ROI  -10.4% n  73134 únicas 24268 z -14.18 acierto 47.1 cuota 1.98
+   Más   ≥0.05  ROI   +2.0% n   7958 únicas  3275 z +0.91 acierto 49.5 cuota 2.15
+   Más   ≥0.10  ROI   +4.2% n   3917 únicas  1714 z +1.31 acierto 47.8 cuota 2.27
+   Menos todas  ROI   -3.7% n  72292 únicas 23895 z -5.00 acierto 52.6 cuota 1.89
+   Menos ≥0.05  ROI   +6.5% n  18040 únicas  6747 z +4.88 acierto 56.3 cuota 1.93
+   Menos ≥0.10  ROI   +9.6% n  10509 únicas  4098 z +5.74 acierto 56.7 cuota 1.97
+
+estadística stl · filas 72834 jugador-línea 25295
+   Más   todas  ROI  -12.5% n  72760 únicas 25272 z -19.75 acierto 47.8 cuota 1.93
+   Más   ≥0.05  ROI   -0.9% n   2062 únicas  1024 z -0.26 acierto 48.7 cuota 2.11
+   Más   ≥0.10  ROI   +5.5% n    761 únicas   399 z +0.97 acierto 48.8 cuota 2.23
+   Menos todas  ROI   -1.6% n  72424 únicas 25120 z -2.33 acierto 52.1 cuota 1.97
+   Menos ≥0.05  ROI   +5.2% n  26611 únicas  9876 z +4.52 acierto 54.8 cuota 2.01
+   Menos ≥0.10  ROI   +9.3% n  15138 únicas  5893 z +5.84 acierto 55.4 cuota 2.06
+
+estadística blk · filas 68275 jugador-línea 25018
+   Más   todas  ROI  -10.7% n  57992 únicas 21263 z -11.69 acierto 39.9 cuota 2.41
+   Más   ≥0.05  ROI   +8.4% n   5531 únicas  2403 z +2.99 acierto 43.9 cuota 2.60
+   Más   ≥0.10  ROI  +12.1% n   3023 únicas  1352 z +3.09 acierto 43.9 cuota 2.69
+   Menos todas  ROI   -3.1% n  50553 únicas 17904 z -4.03 acierto 57.7 cuota 1.74
+   Menos ≥0.05  ROI   +6.4% n  13303 únicas  5060 z +4.05 acierto 58.8 cuota 1.87
+   Menos ≥0.10  ROI  +10.8% n   7310 únicas  2854 z +5.12 acierto 58.7 cuota 1.96
+
+(c) desviación de una casa respecto a las demás, misma línea: media abs 0.96 puntos
+
+(c) cuota igual que las demás (≤1 punto) · filas 264671 jugador-línea 96484
+   Más   todas  ROI  -10.4% n 259495 únicas 93998 z -25.15 acierto 46.6 cuota 2.00
+   Más   ≥0.05  ROI   +1.5% n  31019 únicas 12623 z +1.32 acierto 50.8 cuota 2.05
+   Más   ≥0.10  ROI   +3.3% n  16985 únicas  7091 z +2.04 acierto 50.6 cuota 2.09
+   Menos todas  ROI   -2.9% n 254704 únicas 91995 z -7.31 acierto 53.0 cuota 1.88
+   Menos ≥0.05  ROI   +4.7% n  71948 únicas 27883 z +7.03 acierto 55.8 cuota 1.92
+   Menos ≥0.10  ROI   +7.4% n  43009 únicas 17001 z +8.51 acierto 56.2 cuota 1.95
+
+(d) misma línea en DraftKings y Kalshi
+  hora <-240      n  3595 dif. media abs 1.8 pt · Brier DK 241.5 Kalshi 241.5 modelo 243.6 (DK−Kalshi z +0.1)
+  hora -240..-35  n  1419 dif. media abs 1.8 pt · Brier DK 242.6 Kalshi 242.9 modelo 244.4 (DK−Kalshi z -0.5)
+  hora -35..+10   n   226 dif. media abs 1.8 pt · Brier DK 244.9 Kalshi 241.1 modelo 236.8 (DK−Kalshi z +3.0)
+  hora después    n  9587 dif. media abs 1.9 pt · Brier DK 242.7 Kalshi 241.8 modelo 244.2 (DK−Kalshi z +3.9)
+
+(a) DraftKings 2025-26 y 2026-27, hora de la cuota -35..+10 min · filas 489 jugador-línea 489
+   Más   todas  ROI  -14.8% n    487 únicas   487 z -3.54 acierto 45.0 cuota 1.95
+   Más   ≥0.05  ROI  +17.1% n     71 únicas    71 z +1.21 acierto 59.2 cuota 1.93
+   Más   ≥0.10  ROI  +20.4% n     43 únicas    43 z +1.18 acierto 60.5 cuota 1.96
+   Menos todas  ROI   +2.2% n    487 únicas   487 z +0.57 acierto 54.8 cuota 1.90
+   Menos ≥0.05  ROI   -2.8% n    110 únicas   110 z -0.30 acierto 51.8 cuota 1.90
+   Menos ≥0.10  ROI   -0.3% n     67 únicas    67 z -0.03 acierto 50.7 cuota 1.96
+
+(a) DraftKings 2025-26 y 2026-27, hora de la cuota -240..-35 min · filas 2836 jugador-línea 2836
+   Más   todas  ROI   -7.8% n   2809 únicas  2809 z -4.10 acierto 48.7 cuota 1.95
+   Más   ≥0.05  ROI   -1.6% n    419 únicas   419 z -0.31 acierto 49.9 cuota 2.00
+   Más   ≥0.10  ROI   -9.8% n    222 únicas   222 z -1.68 acierto 45.0 cuota 2.02
+   Menos todas  ROI   -6.0% n   2791 únicas  2791 z -3.19 acierto 51.1 cuota 1.88
+   Menos ≥0.05  ROI   -1.4% n    594 únicas   594 z -0.38 acierto 52.0 cuota 1.93
+   Menos ≥0.10  ROI   -1.9% n    344 únicas   344 z -0.39 acierto 50.9 cuota 1.95
+
+(a) DraftKings 2025-26 y 2026-27, hora de la cuota <-240 min · filas 7167 jugador-línea 7167
+   Más   todas  ROI  -10.7% n   7116 únicas  7116 z -9.74 acierto 46.7 cuota 1.96
+   Más   ≥0.05  ROI   -4.1% n    871 únicas   871 z -1.17 acierto 49.4 cuota 2.00
+   Más   ≥0.10  ROI   -5.4% n    463 únicas   463 z -0.95 acierto 47.9 cuota 2.04
+   Menos todas  ROI   -2.9% n   7089 únicas  7089 z -2.69 acierto 53.2 cuota 1.86
+   Menos ≥0.05  ROI   +3.8% n   1652 únicas  1652 z +1.67 acierto 55.3 cuota 1.91
+   Menos ≥0.10  ROI   +3.2% n    999 únicas   999 z +1.16 acierto 54.5 cuota 1.93

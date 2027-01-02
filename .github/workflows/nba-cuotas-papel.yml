@@ -1,0 +1,26 @@
+# Solo papel, sin Telegram: cuotas de jugador de la NBA unos 12 min antes de cada partido (API abierta de ESPN), para el examen de abril de 2027
+# (scripts/comite/ola6/nba_props). Lo lanza el reloj cada hora de octubre a junio. Datos en la rama nba-cuotas-papel.
+name: NBA · cuotas de jugador antes del partido (papel)
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: {description: 'partidos que empiezan en los próximos N minutos', default: '75'}
+permissions: {contents: write}
+concurrency: {group: nba-cuotas-papel, cancel-in-progress: false}
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env: {GH_TOKEN: '${{ github.token }}', PYTHONUNBUFFERED: '1', MINUTOS: '${{ inputs.minutos }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: scripts/comite/nba_cuotas_papel, path: code}
+      - name: Rama de datos
+        run: |
+          U=https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          git clone -q --depth 1 --branch nba-cuotas-papel $U datos || (mkdir -p datos && cd datos && git init -q -b nba-cuotas-papel && git remote add origin $U)
+          cd datos && git config user.name github-actions && git config user.email actions@users.noreply.github.com
+      - run: python3 code/scripts/comite/nba_cuotas_papel/cuotas.py datos "$MINUTOS"
+      - name: Guardar
+        if: always()
+        run: cd datos && git add -A && (git diff --cached --quiet || (git commit -qm "cuotas nba $(date -u +%F_%H%M)" && git push -q origin HEAD:nba-cuotas-papel))
