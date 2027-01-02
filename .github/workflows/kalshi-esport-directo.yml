@@ -1,0 +1,45 @@
+name: Esport en directo — datos públicos de Kalshi (marcador por periodos y precio por minuto)
+# Solo lectura y sin clave. Guarda en la rama kalshi-esport-datos. No apuesta ni avisa.
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: 'series de Kalshi'
+        default: 'KXEBASKETBALLGAME'
+      competiciones:
+        description: 'competición de cada serie, separadas por |'
+        default: 'eBasketball'
+permissions:
+  contents: write
+concurrency:
+  group: kalshi-esport-directo
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      GH_TOKEN: ${{ github.token }}
+      SERIES: ${{ inputs.series }}
+      COMPS: ${{ inputs.competiciones }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/comite/ola5_ebasket
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar
+        run: |
+          mkdir -p d; set -o pipefail
+          timeout 340m python3 -I scripts/comite/ola5_ebasket/kalshi_directo.py d "$SERIES" "$COMPS" 2>&1 | tee d/log_${{ github.run_number }}.txt || true
+          ls -la d
+      - name: Guardar en la rama kalshi-esport-datos
+        if: always()
+        run: |
+          mkdir r && cd r && git init -q && git config user.name github-actions && git config user.email actions@github.com
+          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          for i in 1 2 3 4 5; do
+            rm -rf .git/index ./*; if git fetch -q --depth 1 origin kalshi-esport-datos 2>/dev/null; then git checkout -q -f -B kalshi-esport-datos FETCH_HEAD; else git checkout -q --orphan kalshi-esport-datos 2>/dev/null || true; fi
+            cp -r ../d/* . && git add -A && git commit -qm "datos esport ${{ github.run_id }}" && git push -q origin HEAD:kalshi-esport-datos && echo subido && break; sleep $((RANDOM % 20 + 5))
+          done
