@@ -3999,5 +3999,41 @@
   ],
   "fuente": "scoreboard",
   "t": "2027-01-01T22:20:00.389Z"
+ },
+ "E0|2027-01-01|Leeds|Everton": {
+  "estado": "final",
+  "marcador": [
+   3,
+   1
+  ],
+  "goles": [
+   [
+    "9'",
+    "l"
+   ],
+   [
+    "24'",
+    "l"
+   ],
+   [
+    "45'",
+    "l"
+   ],
+   [
+    "80'",
+    "v"
+   ]
+  ],
+  "dos_arriba": {
+   "H": "24'",
+   "A": null
+  },
+  "espn": "401879182",
+  "nombres_espn": [
+   "Leeds United",
+   "Everton"
+  ],
+  "fuente": "scoreboard",
+  "t": "2027-01-02T00:04:18.016Z"
  }
 }
