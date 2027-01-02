@@ -1,0 +1,26 @@
+== KXEBASKETBALLGAME
+pesos [ 0.29 -0.38  1.09 -0.02]
+0 fuerza combinada 0.6466
+1 fuerza combinada 0.6523
+2 fuerza combinada 0.6614
+pareja +2.422 (+3.1) | +4.608 (+5.8) | -0.228 (-0.2)
+cruce anterior -0.175 (-3.1) | -0.200 (-3.5) | -0.051 (-0.6)
+pareja ≥0.04: época 0 n 1101 gana el lado favorecido 0.648 esperado 0.626 ; pareja ≥0.04: época 1 n 910 gana el lado favorecido 0.671 esperado 0.642 ; pareja ≥0.04: época 2 n 550 gana el lado favorecido 0.609 esperado 0.589 ; 
+pareja ≥0.07: época 0 n 697 gana el lado favorecido 0.710 esperado 0.665 ; pareja ≥0.07: época 1 n 563 gana el lado favorecido 0.737 esperado 0.669 ; pareja ≥0.07: época 2 n 400 gana el lado favorecido 0.593 esperado 0.601 ; 
+pareja ≥0.1: época 0 n 398 gana el lado favorecido 0.736 esperado 0.675 ; pareja ≥0.1: época 1 n 326 gana el lado favorecido 0.712 esperado 0.640 ; pareja ≥0.1: época 2 n 219 gana el lado favorecido 0.598 esperado 0.604 ; 
+repite el ganador del día: época 0 n 1789 real 0.537 esperado 0.565
+repite el ganador del día: época 1 n 1740 real 0.513 esperado 0.560
+repite el ganador del día: época 2 n 804 real 0.535 esperado 0.558
+== KXEFOOTBALLGAME
+pesos [-8.45  9.04 -2.84  0.2 ]
+0 fuerza combinada 0.6757
+1 fuerza combinada 0.6223
+2 fuerza combinada 0.6825
+pareja +4.208 (+2.8) | +4.170 (+2.9) | +3.003 (+2.3)
+cruce anterior -0.084 (-0.7) | -0.194 (-1.6) | +0.017 (+0.2)
+pareja ≥0.04: época 0 n 267 gana el lado favorecido 0.599 esperado 0.554 ; pareja ≥0.04: época 1 n 340 gana el lado favorecido 0.691 esperado 0.629 ; pareja ≥0.04: época 2 n 414 gana el lado favorecido 0.623 esperado 0.502 ; 
+pareja ≥0.07: época 0 n 175 gana el lado favorecido 0.646 esperado 0.575 ; pareja ≥0.07: época 1 n 199 gana el lado favorecido 0.744 esperado 0.659 ; pareja ≥0.07: época 2 n 330 gana el lado favorecido 0.621 esperado 0.492 ; 
+pareja ≥0.1: época 0 n 119 gana el lado favorecido 0.655 esperado 0.582 ; pareja ≥0.1: época 1 n 138 gana el lado favorecido 0.790 esperado 0.658 ; pareja ≥0.1: época 2 n 226 gana el lado favorecido 0.642 esperado 0.519 ; 
+repite el ganador del día: época 0 n 388 real 0.515 esperado 0.529
+repite el ganador del día: época 1 n 426 real 0.585 esperado 0.572
+repite el ganador del día: época 2 n 489 real 0.556 esperado 0.533
