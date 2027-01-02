@@ -1,12 +1,28 @@
-# Cuotas por casa del baloncesto universitario guardadas por ESPN (público, solo lectura).
+# Cuotas por casa del baloncesto universitario guardadas por ESPN (público, solo lectura). Las deja en la biblioteca (release biblioteca-datos).
 name: ncaab-casas
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      rescata:
+        description: 'id de una ejecución anterior cuyo archivo hay que guardar (vacío: bajar de nuevo)'
+        default: ''
+permissions:
+  contents: write
+  actions: read
 jobs:
   baja:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/comite/ola5/mejorcuota/descarga_ncaab_casas.py scripts/comite/ola5/mejorcuota/ncaab_ids.txt ncaab_casas.jsonl.gz
-      - uses: actions/upload-artifact@v4
-        with: {name: ncaab_casas, path: ncaab_casas.jsonl.gz}
+      - if: inputs.rescata == ''
+        run: python3 scripts/comite/ola5/mejorcuota/descarga_ncaab_casas.py scripts/comite/ola5/mejorcuota/ncaab_ids.txt ncaab_casas.jsonl.gz
+      - if: inputs.rescata != ''
+        uses: actions/download-artifact@v4
+        with: { name: ncaab_casas, run-id: '${{ inputs.rescata }}', github-token: '${{ github.token }}' }
+      - run: |
+          ls -la ncaab_casas.jsonl.gz
+          mv ncaab_casas.jsonl.gz ncaab__espn_casas_2019_24.jsonl.gz
+          gh release upload biblioteca-datos ncaab__espn_casas_2019_24.jsonl.gz --clobber
