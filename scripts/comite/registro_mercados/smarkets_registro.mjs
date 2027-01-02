@@ -92,12 +92,14 @@ export async function contratosDe(mids, cache = false) {
   if (cache) try { fs.writeFileSync(CACHE_C, JSON.stringify(memo)); } catch {}
   return out;
 }
-export async function cotizaciones(mids) {
+/** Precios de cada mercado. En `horas` queda el segundo en que se leyó cada uno: una foto grande tarda hasta 35 min y `t` es la hora de empezar. */
+export async function cotizaciones(mids, horas = {}) {
   const out = {};
   for (const g of trozos(mids, 40)) {
     const r = await j(`/markets/${g.join(',')}/quotes/`);
+    for (const id of g) horas[id] = Math.round(Date.now() / 1000);
     if (r) Object.assign(out, r);
-    else for (const id of g) { const x = await j(`/markets/${id}/quotes/`); if (x) Object.assign(out, x); }
+    else for (const id of g) { const x = await j(`/markets/${id}/quotes/`); horas[id] = Math.round(Date.now() / 1000); if (x) Object.assign(out, x); }
   }
   return out;
 }
@@ -108,10 +110,10 @@ async function volumenes(mids) {
 }
 
 /** Filas de foto (una por evento) a partir de lo que devuelve la API. Pura: se prueba sin red. */
-export function filasFoto(prox, ms, cs, qs, vols, ahora) {
+export function filasFoto(prox, ms, cs, qs, vols, ahora, horas = {}) {
   const porM = {}; for (const c of cs) (porM[c.market_id] ||= []).push(c);
   return prox.map((e) => {
-    const merc = ms.filter((m) => String(m.event_id) === String(e.id)).map((m) => ({ id: m.id, n: m.name, s: m.slug, ...(vols[m.id] != null ? { vol: Math.round(+vols[m.id]) } : {}),
+    const merc = ms.filter((m) => String(m.event_id) === String(e.id)).map((m) => ({ id: m.id, n: m.name, s: m.slug, ...(vols[m.id] != null ? { vol: Math.round(+vols[m.id]) } : {}), ...(horas[m.id] ? { h: horas[m.id] } : {}),   // h: hora real de lectura (segundos)
       c: (porM[m.id] || []).map((c) => {
         const q = qs[c.id] || {}; const of = (q.offers || []).slice().sort((a, b) => a.price - b.price)[0]; const bi = (q.bids || []).slice().sort((a, b) => b.price - a.price)[0];
         return { id: c.id, n: c.name, s: c.slug, back: of ? cuota(of.price) : null, vb: of ? Math.round(of.quantity / 10000) : 0, lay: bi ? cuota(bi.price) : null };
@@ -130,9 +132,9 @@ async function fotos() {
   const ms = await mercadosDe(prox.map((e) => e.id));
   const mids = ms.map((m) => m.id);
   const cs = await contratosDe(mids, true);
-  const qs = await cotizaciones(mids);
+  const horas = {}, qs = await cotizaciones(mids, horas);
   const vols = await volumenes(mids);
-  const filas = filasFoto(prox, ms, cs, qs, vols, ahora).filter((f) => f.merc.length);
+  const filas = filasFoto(prox, ms, cs, qs, vols, ahora, horas).filter((f) => f.merc.length);
   const dia = new Date(ahora).toISOString().slice(0, 10);
   anexar(path.join(DIR, 'fotos', `${dia}.jsonl.gz`), filas);
   const fd = {}; for (const f of filas) fd[f.dep] = (fd[f.dep] || 0) + 1;
