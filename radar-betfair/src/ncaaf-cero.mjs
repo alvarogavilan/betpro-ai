@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
 import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
 import { cuando } from './nfl-viento.mjs';
-import { dondeOtro } from './donde.mjs';
+import { comparar, dondeOtro } from './donde.mjs';
 import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
@@ -41,7 +41,7 @@ export function texto(a, importe, num = null, ahora = Date.now()) {
   return `🚨🏈🚨 <b>APUESTA CON DINERO · GRAN FAVORITO UNIVERSITARIO</b> 🚨🏈🚨\n━━━━━━━━━━━━━━━━\n📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n⏳ <b>${c.falta}</b> · PREPARTIDO, <u>no es en directo</u>\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n🏈 <b>${esc(p.visitante)} @ ${esc(p.local)}</b>\nFútbol americano universitario (NCAA)\n\n` +
     `🎯 <b>MÁS de ${coma(m.linea)} puntos</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(REGLA.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
-    dondeOtro('Fútbol americano → NCAA → partido → Total de puntos (alternativos)', m.cuotaMin, true) +
+    dondeOtro('Fútbol americano → NCAA → partido → Total de puntos (alternativos)', m.cuotaMin, true, undefined, comparar(true)) +
     `Si te dan una línea más baja con esa cuota, mejor. Más alta, no.\n\n` +
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>Más de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n` +
     `🏈 Por qué: la casa da a ${esc(fav)} ${coma(p.ventaja)} puntos de ventaja y un total de solo ${coma(p.total)}. Con esas dos líneas el rival haría unos ${Math.max(0, Math.round(alDebil(p)))} puntos. Cuando pasa eso, el total suele quedarse corto.`;

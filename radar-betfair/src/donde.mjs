@@ -10,11 +10,13 @@ export const enCasaNcaab = (p) => ([p.local?.id, p.visitante?.id].some((i) => GR
 /** Nombre corto para la lupa: «Marist» y no «Marist Red Foxes». */
 const corto = (e) => esc(e?.loc || e?.nom || '¿?');
 const DUDA = '🟠 <b>PUEDE QUE NO ESTÉ</b>: partido pequeño. Si en un minuto no lo encuentras, pásala.';
+/** Comparar dos casas suma siempre (ola5/mejorcuota: +0,60 € por cada 50 € en la MLB, 5.568 partidos). `mas` = la línea buena es la más baja. */
+export const comparar = (mas, antes = 'Bet365') => `🔁 <b>Mira las dos: Bet365 y la casa de Betfair</b> (la de apuestas deportivas)${antes === 'Betfair' ? ', empezando por Betfair' : ''}. Quédate con la línea más ${mas ? 'baja' : 'alta'}; si es la misma, con la cuota mayor.\n`;
 export function dondeNcaab(p, ruta, cuotaMin) {
   const ok = enCasaNcaab(p) === 'si';
   return `<b>DÓNDE APOSTAR</b>\n${ok ? '🟢 <b>LO NORMAL ES QUE ESTÉ</b>: juega un equipo de liga grande.' : DUDA}\n🏠 <b>Bet365</b> → ${ruta}\n🔎 O escribe en la lupa <b>${corto(p.local)}</b> o <b>${corto(p.visitante)}</b>\n🟡 Betfair Exchange no suele tenerlo; si lo ves, a ${minBetfair(cuotaMin)} o más\n`;
 }
 /** Resto de deportes: `segura` cuando la competición está siempre en la casa. */
-export function dondeOtro(ruta, cuotaMin, segura, duda = 'no siempre tiene todos los partidos') {
-  return `<b>DÓNDE APOSTAR</b>\n${segura ? '🟢 <b>LO NORMAL ES QUE ESTÉ</b> en Bet365.' : `🟠 <b>PUEDE QUE NO ESTÉ</b>: Bet365 ${duda}. Si no lo encuentras, pásala.`}\n🏠 <b>Bet365</b> → ${ruta}\n🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(cuotaMin)} o más\n`;
+export function dondeOtro(ruta, cuotaMin, segura, duda = 'no siempre tiene todos los partidos', dos = '') {
+  return `<b>DÓNDE APOSTAR</b>\n${segura ? '🟢 <b>LO NORMAL ES QUE ESTÉ</b> en Bet365.' : `🟠 <b>PUEDE QUE NO ESTÉ</b>: Bet365 ${duda}. Si no lo encuentras, pásala.`}\n🏠 <b>Bet365</b> → ${ruta}\n${dos}🟡 Betfair Exchange, solo si lo tiene: a ${minBetfair(cuotaMin)} o más\n`;
 }

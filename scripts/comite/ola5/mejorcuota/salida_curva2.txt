@@ -1,0 +1,13 @@
+PRUDENTE: solo si las dos casas tienen la MISMA línea; € de más por 50 € al coger la mejor cuota de 2 (media de parejas)
+mlb O misma línea 73% de las veces · +0.48 €
+mlb U misma línea 73% de las veces · +0.47 €
+nhl O misma línea 57% de las veces · +0.85 €
+nhl U misma línea 57% de las veces · +0.76 €
+uni O misma línea 53% de las veces · +0.61 €
+uni U misma línea 53% de las veces · +0.76 €
+ncaaf O misma línea 45% de las veces · +0.33 €
+ncaaf U misma línea 45% de las veces · +0.39 €
+nfl O misma línea 51% de las veces · +0.13 €
+nfl U misma línea 51% de las veces · +0.17 €
+prim O misma línea 82% de las veces · +0.26 €
+prim U misma línea 82% de las veces · +0.31 €

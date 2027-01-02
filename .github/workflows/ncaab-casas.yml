@@ -1,0 +1,12 @@
+# Cuotas por casa del baloncesto universitario guardadas por ESPN (público, solo lectura).
+name: ncaab-casas
+on: workflow_dispatch
+jobs:
+  baja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/comite/ola5/mejorcuota/descarga_ncaab_casas.py scripts/comite/ola5/mejorcuota/ncaab_ids.txt ncaab_casas.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: ncaab_casas, path: ncaab_casas.jsonl.gz}
