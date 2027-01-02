@@ -18,3 +18,202 @@
 {"k":"v","t":1798893289,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":34,"g":[1,0],"r":[[2,2,0,2,null],[1,0,0,1,null]],"tr":1798893290}
 {"k":"v","t":1798893409,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":21,"g":[0,0],"r":null,"tr":1798893410,"p":[[1.6,45,1.83],[2.3,126,2.66]],"tq":1798893410,"sm":"Melaka FC vs Terengganu FC"}
 {"k":"v","t":1798893409,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":36,"g":[1,0],"r":[[3,2,0,2,null],[1,0,0,1,null]],"tr":1798893410}
+{"k":"v","t":1798893605,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":10,"g":[1,0],"r":[[1,2,0,1,0.12],[0,0,1,0,0.11]],"tr":1798893606,"p":[[1.4,140,1.46],[3.25,103,3.45]],"tq":1798893611,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798893605,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":8,"g":[1,1],"r":[[1,0,0,1,null],[2,0,0,0,null]],"tr":1798893606,"p":[[1.44,111,1.59],[2.68,142,3.15]],"tq":1798893611,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798893605,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":8,"g":[1,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":10,"g":[0,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":8,"g":[0,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":8,"g":[0,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":8,"g":[0,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":8,"g":[0,0],"r":null,"tr":1798893606}
+{"k":"v","t":1798893605,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":24,"g":[0,0],"r":null,"tr":1798893606,"p":[[1.73,120,2.04],[2.04,841,2.36]],"tq":1798893611,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798893605,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":39,"g":[1,0],"r":[[3,2,0,2,null],[1,1,2,2,null]],"tr":1798893606}
+{"k":"v","t":1798893725,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":12,"g":[1,0],"r":[[1,2,0,1,0.53],[1,0,1,0,0.11]],"tr":1798893726,"p":[[1.41,189,1.47],[3.25,103,3.4]],"tq":1798893726,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798893725,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":10,"g":[1,1],"r":[[1,0,0,1,null],[2,0,0,0,null]],"tr":1798893726,"p":[[1.52,263,1.57],[2.68,10,2.86]],"tq":1798893726,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798893725,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":10,"g":[1,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":12,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":10,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":9,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":10,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":10,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":9,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":10,"g":[0,0],"r":null,"tr":1798893726}
+{"k":"v","t":1798893725,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":26,"g":[0,0],"r":null,"tr":1798893726,"p":[[1.85,772,2.1],[1.89,754,2.18]],"tq":1798893726,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798893725,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":41,"g":[1,0],"r":[[3,2,0,2,null],[1,1,3,3,null]],"tr":1798893726}
+{"k":"v","t":1798893845,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":14,"g":[1,0],"r":[[1,2,0,1,0.53],[1,0,1,1,0.15]],"tr":1798893846,"p":[[1.41,364,1.46],[3.15,126,3.4]],"tq":1798893846,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798893845,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":12,"g":[1,1],"r":[[1,0,1,1,null],[2,0,0,0,null]],"tr":1798893846,"p":[[1.57,37,1.64],[2.54,82,2.72]],"tq":1798893846,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798893845,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":12,"g":[1,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":14,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":12,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":11,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":12,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":12,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":11,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":12,"g":[0,0],"r":null,"tr":1798893846}
+{"k":"v","t":1798893845,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":28,"g":[0,0],"r":null,"tr":1798893846,"p":[[2,714,2.32],[1.8,932,2]],"tq":1798893846,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798893845,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":43,"g":[1,0],"r":[[3,2,0,2,null],[1,1,3,3,null]],"tr":1798893846}
+{"k":"v","t":1798893965,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":16,"g":[1,0],"r":[[1,3,0,2,0.53],[1,0,1,1,0.15]],"tr":1798893966,"p":[[1.47,1117,1.51],[2.96,128,3.15]],"tq":1798893966,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798893965,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":14,"g":[1,1],"r":[[1,0,1,1,null],[2,0,0,0,null]],"tr":1798893966,"p":[[1.63,94,1.68],[2.44,89,2.6]],"tq":1798893966,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798893965,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":14,"g":[1,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":16,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":14,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":13,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":14,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":14,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":13,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":14,"g":[0,0],"r":null,"tr":1798893966}
+{"k":"v","t":1798893965,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":30,"g":[0,0],"r":null,"tr":1798893966,"p":[[2.04,140,2.46],[1.68,125,1.97]],"tq":1798893966,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798893965,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":45,"g":[1,0],"r":[[3,2,0,2,null],[1,1,3,3,null]],"tr":1798893966}
+{"k":"v","t":1798894086,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":18,"g":[1,0],"r":[[1,2,1,2,0.55],[1,0,1,1,0.15]],"tr":1798894086,"p":[[1.53,231,1.59],[2.76,16,2.86]],"tq":1798894086,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894086,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":16,"g":[1,1],"r":[[1,0,1,1,null],[2,0,0,0,null]],"tr":1798894086,"p":[[1.69,166,1.74],[2.28,90,2.44]],"tq":1798894086,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894086,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":16,"g":[1,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":18,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":16,"g":[0,0],"r":null,"tr":1798894086}
+{"k":"v","t":1798894086,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":32,"g":[0,0],"r":null,"tr":1798894086,"p":[[2.34,653,2.76],[1.62,116,1.75]],"tq":1798894086,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894086,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":45,"g":[1,0],"r":[[3,2,0,2,null],[1,3,3,3,null]],"tr":1798894086}
+{"k":"v","t":1798894206,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":20,"g":[1,0],"r":[[1,2,1,2,0.55],[1,0,1,1,0.15]],"tr":1798894206,"p":[[1.64,205,1.69],[2.44,256,2.54]],"tq":1798894207,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894206,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":18,"g":[1,1],"r":[[1,0,1,1,null],[2,0,0,0,null]],"tr":1798894206,"p":[[1.79,104,1.84],[2.16,106,2.26]],"tq":1798894207,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894206,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":18,"g":[1,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":20,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":18,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":18,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":18,"g":[1,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":18,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":18,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":18,"g":[0,0],"r":null,"tr":1798894206}
+{"k":"v","t":1798894206,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":34,"g":[0,0],"r":null,"tr":1798894206,"p":[[2.22,650,null],[1.52,109,1.82]],"tq":1798894207,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894206,"id":"1813778","liga":"Spain: Primera Division RFEF","l":"Mirandes","v":"Leonesa","m":45,"g":[1,0],"r":[[4,2,0,2,null],[1,3,3,3,null]],"tr":1798894206}
+{"k":"d","t":1798894326,"id":"1813778","g":[1,0]}
+{"k":"v","t":1798894326,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":22,"g":[1,0],"r":[[1,2,1,2,0.55],[1,0,1,1,0.15]],"tr":1798894326,"p":[[1.72,36,1.78],[2.28,28,2.38]],"tq":1798894326,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894326,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":19,"g":[1,1],"r":[[1,0,1,1,null],[2,0,0,1,null]],"tr":1798894326,"p":[[1.83,20,1.92],[2.08,115,2.22]],"tq":1798894326,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894326,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":20,"g":[1,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":22,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":20,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":20,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":20,"g":[1,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":20,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":20,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":20,"g":[0,0],"r":null,"tr":1798894326}
+{"k":"v","t":1798894326,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":36,"g":[0,0],"r":null,"tr":1798894326,"p":[[2.62,82,3.45],[1.43,103,1.62]],"tq":1798894326,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894446,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":24,"g":[1,0],"r":[[1,2,1,2,0.55],[1,0,1,1,0.15]],"tr":1798894446,"p":[[1.78,55,1.83],[2.18,109,2.28]],"tq":1798894446,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894446,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":22,"g":[1,1],"r":[[1,1,1,1,null],[2,0,0,1,null]],"tr":1798894446,"p":[[1.97,147,2.04],[1.96,17,2.06]],"tq":1798894446,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894446,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":22,"g":[1,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":24,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":22,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":22,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":22,"g":[1,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":22,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":22,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":22,"g":[0,0],"r":null,"tr":1798894446}
+{"k":"v","t":1798894446,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":38,"g":[0,0],"r":null,"tr":1798894446,"p":[null,null],"tq":1798894446,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894566,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":26,"g":[1,0],"r":[[1,2,1,2,0.55],[1,0,1,1,0.15]],"tr":1798894566,"p":[[1.91,251,1.99],[2.02,95,2.12]],"tq":1798894567,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894566,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":24,"g":[1,1],"r":[[1,2,1,1,null],[2,1,0,1,null]],"tr":1798894566,"p":[[2.06,154,2.18],[1.86,37,1.93]],"tq":1798894567,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894566,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":24,"g":[1,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":26,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":24,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":24,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":24,"g":[1,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":24,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":24,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":24,"g":[0,0],"r":null,"tr":1798894566}
+{"k":"v","t":1798894566,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":40,"g":[0,0],"r":null,"tr":1798894566,"p":[null,null],"tq":1798894567,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894686,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":28,"g":[1,0],"r":[[1,3,1,2,0.57],[1,0,1,1,0.15]],"tr":1798894686,"p":[[2,194,2.12],[1.92,224,1.97]],"tq":1798894688,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894686,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":26,"g":[1,1],"r":[[1,2,1,2,null],[2,1,0,1,null]],"tr":1798894686,"p":[[2.22,8,2.34],[1.74,72,1.82]],"tq":1798894688,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894686,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":26,"g":[1,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":28,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":26,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":26,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":26,"g":[2,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":26,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":26,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":26,"g":[0,0],"r":null,"tr":1798894686}
+{"k":"v","t":1798894686,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":42,"g":[0,0],"r":null,"tr":1798894686,"p":[[4.4,22,8.6],[1.12,158,1.3]],"tq":1798894688,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894806,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":30,"g":[1,0],"r":[[1,3,1,2,0.57],[1,1,1,1,0.29]],"tr":1798894806,"p":[[2.14,46,2.24],[1.84,131,1.87]],"tq":1798894807,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894806,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":28,"g":[1,1],"r":[[1,2,1,2,null],[2,1,0,1,null]],"tr":1798894806,"p":[[2.38,67,2.48],[1.65,70,1.73]],"tq":1798894807,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894806,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":28,"g":[1,0],"r":null,"tr":1798894806}
+{"k":"v","t":1798894806,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":30,"g":[0,0],"r":null,"tr":1798894806}
+{"k":"v","t":1798894806,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":28,"g":[0,0],"r":null,"tr":1798894806}
+{"k":"v","t":1798894806,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":28,"g":[0,0],"r":null,"tr":1798894806}
+{"k":"v","t":1798894806,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":28,"g":[2,0],"r":null,"tr":1798894807}
+{"k":"v","t":1798894806,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":28,"g":[0,0],"r":null,"tr":1798894807}
+{"k":"v","t":1798894806,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":28,"g":[0,0],"r":null,"tr":1798894807}
+{"k":"v","t":1798894806,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":28,"g":[0,0],"r":null,"tr":1798894807}
+{"k":"v","t":1798894806,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":44,"g":[0,0],"r":null,"tr":1798894807,"p":[[5.7,61,null],null],"tq":1798894807,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798894926,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":32,"g":[1,0],"r":[[1,4,1,2,0.62],[1,1,1,1,0.29]],"tr":1798894926,"p":[[2.32,37,2.44],[1.72,122,1.76]],"tq":1798894927,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798894926,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":29,"g":[1,1],"r":[[1,2,1,2,null],[2,1,0,1,null]],"tr":1798894926,"p":[[2.58,96,2.7],[1.56,78,1.63]],"tq":1798894927,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798894926,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":30,"g":[1,0],"r":null,"tr":1798894926}
+{"k":"v","t":1798894926,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":32,"g":[0,0],"r":null,"tr":1798894926}
+{"k":"v","t":1798894926,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":30,"g":[0,0],"r":null,"tr":1798894926}
+{"k":"v","t":1798894926,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":30,"g":[0,0],"r":null,"tr":1798894926}
+{"k":"v","t":1798894926,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":30,"g":[2,0],"r":null,"tr":1798894927}
+{"k":"v","t":1798894926,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":30,"g":[0,0],"r":null,"tr":1798894927}
+{"k":"v","t":1798894926,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":30,"g":[0,0],"r":null,"tr":1798894927}
+{"k":"v","t":1798894926,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":30,"g":[0,0],"r":null,"tr":1798894927}
+{"k":"v","t":1798894926,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":45,"g":[0,0],"r":null,"tr":1798894927,"p":[[6.8,84,12],null],"tq":1798894927,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798895046,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":34,"g":[1,0],"r":[[1,4,1,2,0.62],[1,1,1,1,0.29]],"tr":1798895046,"p":[[2.56,133,2.66],[1.6,224,1.65]],"tq":1798895047,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895046,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":31,"g":[1,1],"r":[[1,2,1,2,null],[2,1,0,1,null]],"tr":1798895046,"p":[[2.86,115,3.05],[1.49,126,1.55]],"tq":1798895047,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895046,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":32,"g":[1,0],"r":null,"tr":1798895047}
+{"k":"v","t":1798895046,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":34,"g":[0,0],"r":null,"tr":1798895046}
+{"k":"v","t":1798895046,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":32,"g":[0,0],"r":null,"tr":1798895046}
+{"k":"v","t":1798895046,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":32,"g":[0,0],"r":null,"tr":1798895046}
+{"k":"v","t":1798895046,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":32,"g":[3,0],"r":null,"tr":1798895047}
+{"k":"v","t":1798895046,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":32,"g":[0,0],"r":null,"tr":1798895047}
+{"k":"v","t":1798895046,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":32,"g":[0,0],"r":null,"tr":1798895047}
+{"k":"v","t":1798895046,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":32,"g":[0,0],"r":null,"tr":1798895047}
+{"k":"v","t":1798895046,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":45,"g":[0,0],"r":null,"tr":1798895047,"p":[[6,146,null],null],"tq":1798895047,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798895166,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":36,"g":[1,0],"r":[[1,4,1,2,0.62],[1,1,1,1,0.29]],"tr":1798895166,"p":[[2.94,58,3.15],[1.48,111,1.53]],"tq":1798895167,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895166,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":33,"g":[1,1],"r":[[1,2,1,2,null],[2,1,0,1,null]],"tr":1798895166,"p":[[3.1,128,3.45],[1.41,97,1.47]],"tq":1798895167,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895166,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":34,"g":[1,0],"r":null,"tr":1798895166}
+{"k":"v","t":1798895166,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":36,"g":[0,0],"r":null,"tr":1798895166}
+{"k":"v","t":1798895166,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":34,"g":[0,0],"r":null,"tr":1798895166}
+{"k":"v","t":1798895166,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":34,"g":[0,0],"r":null,"tr":1798895166}
+{"k":"v","t":1798895166,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":34,"g":[3,0],"r":null,"tr":1798895167}
+{"k":"v","t":1798895166,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":34,"g":[0,0],"r":null,"tr":1798895167}
+{"k":"v","t":1798895166,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":34,"g":[0,0],"r":null,"tr":1798895167}
+{"k":"v","t":1798895166,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":34,"g":[0,0],"r":null,"tr":1798895167}
+{"k":"v","t":1798895166,"id":"1914237","liga":"Malaysia: Super League","l":"Melaka FC","v":"Terengganu","m":45,"g":[0,0],"r":null,"tr":1798895167,"p":[[null,0,25],null],"tq":1798895167,"sm":"Melaka FC vs Terengganu FC"}
+{"k":"v","t":1798895166,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":8,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895167}
+{"k":"d","t":1798895286,"id":"1914237","g":[0,0]}
+{"k":"v","t":1798895286,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":38,"g":[1,0],"r":[[1,4,2,3,0.71],[2,1,1,1,0.35]],"tr":1798895287,"p":[[3.15,76,3.4],[1.4,233,1.46]],"tq":1798895294,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895286,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":8,"g":[0,0],"r":[[0,0,0,0,0.06],[0,0,0,0,0.78]],"tr":1798895287,"p":[[1.43,299,1.48],[3.05,25,3.3]],"tq":1798895294,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895286,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":36,"g":[1,1],"r":[[1,3,1,2,null],[2,1,0,1,null]],"tr":1798895287,"p":[[3.65,115,3.95],[1.33,225,1.39]],"tq":1798895294,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895286,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":8,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895287,"p":[[1.4,315,1.62],[2.86,109,3.45]],"tq":1798895294,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895286,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":36,"g":[1,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":38,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":36,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":36,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":36,"g":[3,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":36,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":36,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":36,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":8,"g":[1,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":8,"g":[0,0],"r":null,"tr":1798895287}
+{"k":"v","t":1798895286,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":9,"g":[1,0],"r":[[2,0,0,1,null],[0,0,0,1,null]],"tr":1798895287,"p":[[1.37,5,1.43],[3.35,206,3.7]],"tq":1798895294,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895286,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":10,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895287,"p":[[1.4,122,1.47],[3.15,105,3.45]],"tq":1798895294,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798895406,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":40,"g":[1,0],"r":[[1,5,2,4,0.94],[2,1,1,1,0.35]],"tr":1798895407,"p":[[4,107,4.4],[1.29,211,1.34]],"tq":1798895414,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895406,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":10,"g":[0,0],"r":[[1,0,0,0,0.04],[0,1,0,0,0.45]],"tr":1798895407,"p":[[1.46,55,1.5],[2.98,74,3.2]],"tq":1798895414,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895406,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":8,"g":[0,0],"r":null,"tr":1798895407,"p":[[1.37,1297,1.46],[3.25,103,3.7]],"tq":1798895414,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798895406,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":37,"g":[1,1],"r":[[1,3,2,2,null],[2,1,0,1,null]],"tr":1798895407,"p":[[4.2,37,4.8],[1.26,315,1.31]],"tq":1798895414,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895406,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":10,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895407,"p":[[1.45,290,1.68],[2.62,116,3.2]],"tq":1798895414,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895406,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":8,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":38,"g":[1,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":40,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":38,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":38,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":38,"g":[3,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":38,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":38,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":38,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":10,"g":[1,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":10,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":9,"g":[0,1],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":9,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":9,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":9,"g":[0,0],"r":null,"tr":1798895407}
+{"k":"v","t":1798895406,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":11,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895407,"p":[[1.39,21,1.46],[3.25,516,3.6]],"tq":1798895414,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895406,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":12,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895407,"p":[[1.45,25,1.51],[2.98,89,3.25]],"tq":1798895414,"sm":"United FC vs Al-Ain"}
