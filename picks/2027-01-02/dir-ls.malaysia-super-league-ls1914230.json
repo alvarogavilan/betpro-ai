@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.malaysia-super-league-ls1914230",
+ "tipo": "directo",
+ "enviado": "2027-01-02T13:26:12.472Z",
+ "inicio": "2027-01-02T13:26:12.472Z",
+ "partido": "Selangor – Kelantan Red Warrior",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 26)",
+ "cuota": 2.01,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.malaysia-super-league",
+  "evento": "ls1914230",
+  "dia": "2027-01-02",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Selangor FA vs Kelantan Red Warrior FC",
+  "cuota": 1.23,
+  "cuotaNeta": 1.23,
+  "importe": 271,
+  "cuotaMenos": 3.95,
+  "cuotaMenosNeta": 3.89
+ },
+ "papel": true
+}
