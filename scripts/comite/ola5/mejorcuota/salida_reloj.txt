@@ -1,0 +1,27 @@
+ncaaf total MATCHBOOK | todo n 1876 +10.7% z 4.75 | sola n 1086 +11.6% z 3.83 | acompañada ≥1 n 790 +9.5% z 2.81 | lados {'Mas': 'n 986 +6.3% z 2.14', 'Menos': 'n 890 +15.6% z 4.73'}
+    años {2006: '20:+13', 2007: '200:+4', 2008: '73:+15', 2009: '99:+16', 2010: '126:+2', 2011: '93:+4', 2012: '74:+26', 2013: '88:-11', 2014: '201:+20', 2015: '133:+12', 2016: '137:+11', 2017: '188:+21', 2018: '171:+2', 2019: '272:+13', 2020: '1:-100'} cuota media 2.048
+ncaaf total Sports Interaction | todo n 978 +7.3% z 2.64 | sola n 374 +13.9% z 2.78 | acompañada ≥1 n 604 +3.1% z 0.87 | lados {'Mas': 'n 333 +2.0% z 0.43', 'Menos': 'n 645 +10.0% z 2.82'}
+    años {2009: '87:+14', 2010: '84:+10', 2011: '111:-9', 2012: '71:+14', 2013: '86:+7', 2015: '67:+1', 2016: '66:+19', 2017: '196:+1', 2018: '151:+8', 2019: '56:+28', 2020: '3:+25'} cuota media 1.91
+ncaaf total 5Dimes & sportbet | todo n 322 +11.0% z 1.91 | sola n 93 +17.7% z 1.83 | acompañada ≥1 n 229 +8.3% z 1.23 | lados {'Mas': 'n 161 +6.5% z 0.79', 'Menos': 'n 161 +15.6% z 1.98'}
+    años {2006: '12:-3', 2007: '27:-21', 2008: '9:+30', 2009: '12:-19', 2010: '9:-13', 2011: '18:-13', 2012: '8:+96', 2013: '21:+27', 2014: '33:+18', 2015: '54:+24', 2016: '26:-4', 2017: '44:-5', 2018: '31:+15', 2019: '18:+57'} cuota media 1.958
+ncaaf total bet365 | todo n 272 +6.2% z 0.99 | sola n 70 +17.6% z 1.71 | acompañada ≥1 n 202 +2.2% z 0.31 | lados {'Mas': 'n 150 -0.5% z -0.07', 'Menos': 'n 122 +14.4% z 1.68'}
+    años {2006: '25:+19', 2007: '34:-16', 2008: '25:+11', 2009: '9:+27', 2010: '14:-32', 2011: '13:+17', 2012: '10:+15', 2013: '7:-45', 2014: '21:+11', 2015: '8:-5', 2016: '34:-4', 2017: '12:-36', 2018: '38:+31', 2019: '22:+39'} cuota media 1.911
+ncaaf total PINNACLE | todo n 599 +0.4% z 0.10 | sola n 231 -1.4% z -0.21 | acompañada ≥1 n 368 +1.5% z 0.29 | lados {'Mas': 'n 371 -3.3% z -0.63', 'Menos': 'n 228 +6.4% z 0.94'}
+    años {2006: '31:+23', 2007: '69:+10', 2008: '25:+36', 2009: '33:-25', 2010: '16:+21', 2011: '44:-25', 2012: '30:+24', 2013: '39:+11', 2014: '52:-6', 2015: '45:+18', 2016: '58:-19', 2017: '51:+11', 2018: '62:-9', 2019: '44:-21'} cuota media 1.978
+ncaaf total * | todo n 12223 +3.6% z 3.02 | sola n 4999 +5.1% z 4.19 | acompañada ≥1 n 7224 +2.6% z 1.40 | lados {'Mas': 'n 5661 -0.2% z -0.09', 'Menos': 'n 6562 +6.9% z 3.51'}
+    años {2006: '201:+9', 2007: '589:+4', 2008: '287:+12', 2009: '472:+8', 2010: '492:+0', 2011: '634:-4', 2012: '520:+10', 2013: '796:-4', 2014: '873:+6', 2015: '960:+4', 2016: '1122:-3', 2017: '1992:+6', 2018: '2143:+4', 2019: '1116:+6', 2020: '26:+57'} cuota media 1.942
+nfl handicap Bet365 (otra hora) | todo n 564 +10.5% z 2.61 | sola n 509 +7.7% z 1.87 | acompañada ≥1 n 55 +36.5% z 3.03 | lados {'local': 'n 326 +11.2% z 2.17', 'visita': 'n 238 +9.7% z 1.63'}
+    años {2019: '100:+6', 2020: '91:-7', 2021: '102:+17', 2022: '115:+10', 2023: '144:+23', 2024: '12:-20'} cuota media 1.944
+nfl handicap Caesars Sportsbook | todo n 351 +17.5% z 3.47 | sola n 230 +14.9% z 2.21 | acompañada ≥1 n 121 +22.4% z 3.08 | lados {'local': 'n 144 +18.0% z 2.64', 'visita': 'n 207 +17.1% z 2.59'}
+    años {2020: '50:-1', 2021: '53:+26', 2022: '47:+8', 2023: '189:+22', 2024: '12:+27'} cuota media 1.908
+nfl handicap * | todo n 1788 +7.5% z 2.86 | sola n 1153 +7.9% z 2.74 | acompañada ≥1 n 635 +6.8% z 1.40 | lados {'local': 'n 903 +5.2% z 1.26', 'visita': 'n 885 +9.9% z 2.34'}
+    años {2019: '144:+6', 2020: '221:+3', 2021: '323:+9', 2022: '444:+3', 2023: '618:+13', 2024: '38:-12'} cuota media 1.867
+NFL hándicap: |mediana−cierre| 0.31  |casa−cierre| 2.0
+NFL total: n 1014 |mediana−cierre| 0.48 |casa−cierre| 1.34 |casa−apertura| 1.52 |mediana−apertura| 1.77
+otot 5495 op 11222
+MATCHBOOK se aparta ≥1 en 21.1% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) -0.18
+Sports Interaction se aparta ≥1 en 13.8% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) -0.04
+5Dimes & sportbet se aparta ≥1 en 3.3% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) 0.43
+bet365 se aparta ≥1 en 2.9% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) 0.22
+PINNACLE se aparta ≥1 en 6.4% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) -0.28
+BOVADA & bodog se aparta ≥1 en 20.7% | cuánto acierta su desvío (1=ella tiene razón, 0=los demás) 0.12

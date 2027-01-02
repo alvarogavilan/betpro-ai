@@ -1,0 +1,14 @@
+hándicap: igual 0.22 media |dif| 1.09
+
+Bet365 contra Betfair casa (ESPN), por deporte: totales
+mlb n 5568 línea igual 0.78 Bet365 más baja 0.12 más alta 0.1
+  Más: Bet365 mejor 32% · igual 31% · Betfair mejor 38% · cuota media 1.908/1.910, cogiendo la mejor 1.927
+  Menos: Bet365 mejor 39% · igual 30% · Betfair mejor 32% · cuota media 1.918/1.910, cogiendo la mejor 1.933
+  Ganador n 5568 favorito: Bet365 mejor 34% · igual 17% · Betfair mejor 50% · cuota media 1.693/1.699, cogiendo la mejor 1.710 | no favorito: Bet365 mejor 59% · igual 24% · Betfair mejor 16% · cuota media 2.450/2.416, cogiendo la mejor 2.463
+nhl n 3302 línea igual 0.51 Bet365 más baja 0.41 más alta 0.08
+  Más: Bet365 mejor 39% · igual 20% · Betfair mejor 41% · cuota media 1.888/1.889, cogiendo la mejor 1.913
+  Menos: Bet365 mejor 41% · igual 23% · Betfair mejor 36% · cuota media 1.933/1.933, cogiendo la mejor 1.958
+prim n 184 línea igual 0.86 Bet365 más baja 0.08 más alta 0.06
+  Más: Bet365 mejor 31% · igual 27% · Betfair mejor 42% · cuota media 1.911/1.911, cogiendo la mejor 1.928
+  Menos: Bet365 mejor 44% · igual 26% · Betfair mejor 30% · cuota media 1.917/1.906, cogiendo la mejor 1.929
+  Ganador n 523 favorito: Bet365 mejor 48% · igual 11% · Betfair mejor 40% · cuota media 1.735/1.729, cogiendo la mejor 1.752 | no favorito: Bet365 mejor 62% · igual 23% · Betfair mejor 16% · cuota media 2.308/2.272, cogiendo la mejor 2.320

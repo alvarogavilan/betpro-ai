@@ -1,0 +1,21 @@
+      dep        mk     X                casa  nC  roiC       zC ver
+0   ncaaf     total  1.00   5Dimes & sportbet   0   NaN      NaN    
+1     mlb   ganador  0.02              Bet365   0   NaN      NaN    
+2     mlb   ganador  0.05              Bet365   0   NaN      NaN    
+3     nfl   ganador  0.02  Bet365 (otra hora)   0   NaN      NaN    
+4     nfl  handicap  1.00  Bet365 (otra hora)   0   NaN      NaN    
+5     nfl  handicap  2.00  Bet365 (otra hora)   0   NaN      NaN    
+6     mlb   ganador  0.05  Caesars Sportsbook   0   NaN      NaN    
+7     nfl  handicap  1.00  Caesars Sportsbook   0   NaN      NaN    
+8   ncaaf     total  1.00           MATCHBOOK   0   NaN      NaN    
+9   ncaaf     total  2.00           MATCHBOOK   0   NaN      NaN    
+10    uni     total  1.00                 MGM   5   5.0  7928.22    
+11  ncaaf     total  1.00  Sports Interaction   0   NaN      NaN    
+12    mlb   ganador  0.02    *LICENCIA ESPAÑA   0   NaN      NaN    
+13    mlb   ganador  0.05    *LICENCIA ESPAÑA   0   NaN      NaN    
+14    mlb   ganador  0.05         *CUALQUIERA   0   NaN      NaN    
+15  ncaaf  handicap  2.00         *CUALQUIERA   0   NaN      NaN    
+16  ncaaf     total  1.00         *CUALQUIERA   0   NaN      NaN    
+17  ncaaf     total  2.00         *CUALQUIERA   0   NaN      NaN    
+18    nfl   ganador  0.05         *CUALQUIERA   0   NaN      NaN    
+19    nfl  handicap  1.00         *CUALQUIERA   0   NaN      NaN    

@@ -1,0 +1,17 @@
+NFL totales: Bet365 − mediana / − cierre / − apertura SBR, por año
+          dm    dc    da   cap    rc    n
+y                                        
+2019.0 -0.97 -0.96 -1.39 -0.42  1.45  256
+2020.0 -1.24 -1.25 -1.49 -0.24  2.31  216
+2021.0 -0.79 -0.86 -1.47 -0.61 -0.17  237
+2022.0 -1.25 -1.29 -1.04  0.12  1.54  250
+2023.0 -1.37 -1.40   NaN   NaN  2.17  263
+2024.0 -1.19 -1.11   NaN   NaN  0.00   27
+igual a la mediana 0.18 más baja ≥1 0.51 más alta ≥1 0.0
+meses {'01': -1.17, '02': -0.5, '09': -0.97, '10': -1.05, '11': -1.18, '12': -1.28}
+hándicap: igual 0.22 media |dif| 1.09
+
+Bet365 contra Betfair casa (ESPN), por deporte: totales
+mlb n 5568 línea igual 0.78 Bet365 más baja 0.12 más alta 0.1
+  Más: Bet365 mejor 32% · igual 31% · Betfair mejor 38% · cuota media 1.908/1.910, cogiendo la mejor 1.927
+  Menos: Bet365 mejor 39% · igual 30% · Betfair mejor 32% · cuota media 1.918/1.910, cogiendo la mejor 1.933

@@ -1,0 +1,31 @@
+NCAAF hándicap incoherente 0.003
+signo hándicap igual que la base 0.991
+casa-año fuera por directo:
+                                                  n   cont    nt     ct
+dep   casa                            y                               
+mlb   BetStars                        2019.0   628  0.088     2  0.000
+      BetfairSportsbook               2024.0   368  0.207   332  0.054
+      Caesars (New Jersey)            2019.0  2423  0.177  2296  0.086
+      Caesars Sportsbook              2017.0   593  0.024   567  0.054
+                                      2018.0  2247  0.046  2042  0.072
+                                      2019.0  2030  0.057  1858  0.059
+      Caesars Sportsbook (New Jersey) 2020.0    30  0.033     0  0.000
+      DraftKings (old)                2019.0   288  0.471   162  0.125
+      MGM                             2024.0   378  0.034   360  0.032
+      SugarHouse                      2019.0   288  0.549     0  0.000
+                                      2024.0   369  0.255   335  0.057
+      Unibet                          2024.0   369  0.309   309  0.032
+      Westgate                        2018.0  2249  0.021  2182  0.005
+ncaaf CLOUDBET                        2019.0   655  0.115   686  0.003
+      Sports Interaction              2014.0   744  0.022   791  0.000
+nfl   Caesars Sportsbook              2019.0    98  0.000   121  0.146
+      DraftKings                      2019.0   256  0.262   197  0.090
+      SugarHouse                      2019.0   253  0.213   247  0.040
+           to      ph      sp
+dep                          
+mlb    143266  144941       0
+ncaaf  141768  124766  150000
+nfl     14333   14118   14274
+nhl     69720   41139       0
+prim     7110   14556       0
+uni      8739    8715       0
