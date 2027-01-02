@@ -14,14 +14,21 @@ def medio(r,t):
     if not x or not y: return None
     a,b=sum(x)/2,sum(y)/2
     return a/(a+b) if a+b>0 else None
-def compra(r,s,t,hz=.10):
-    """señal conocida en t → se paga el vendedor al cierre de la vela siguiente"""
-    x=q(r['v'+s],t+60)
-    if not x or x[1]-x[0]>hz+1e-9 or not .05<=x[1]<=.95: return None
-    p=x[1]; co=p+.07*p*(1-p); g=r['ga'] if s=='a' else 1-r['ga']; return g-co,co,p
+def compra(r,s,t,espera=1,hz=.10):
+    """señal conocida en t → primera vela POSTERIOR con volumen y las dos puntas, como mucho «espera» minutos después; se paga el vendedor al cierre"""
+    v=r['v'+s]
+    if v is None: return None
+    for k in range(int(np.searchsorted(v[:,0],t+30)),len(v)):
+        if v[k,0]>t+60*espera+1: return None
+        b,a=v[k,1],v[k,2]
+        if v[k,6]>0 and np.isfinite(a) and np.isfinite(b) and 0<a-b<=hz+1e-9:
+            if not .05<=a<=.95: return None
+            co=a+.07*a*(1-a); g=r['ga'] if s=='a' else 1-r['ga']; return g-co,co,a
+        if espera==1: return None
+    return None
 def resumen(B):
     """B: lista (ganancia, coste, precio, hora)"""
-    if len(B)<2: return len(B),0,0,0
+    if len(B)<2: return len(B),0.,0.,0.
     G=np.array([b[0] for b in B]); K=np.array([b[1] for b in B]); d=np.array([int((b[3]-5*3600)//86400) for b in B]); roi=G.sum()/K.sum(); u=G-roi*K
     e=np.array([(G[d==x]).sum() for x in np.unique(d)]); f=np.array([(K[d==x]).sum() for x in np.unique(d)]); se=np.sqrt(((e-roi*f)**2).sum()*len(f)/max(len(f)-1,1))/K.sum()
     return len(B),100*roi,roi/se if se else 0,np.mean([b[2] for b in B])
@@ -32,7 +39,7 @@ def prueba(nom,L,elige,ver=True,minimo=60):
     for i,r in enumerate(L):
         x=elige(i,r)
         if not x: continue
-        y=compra(r,*x)
+        y=compra(r,*x,espera=5 if x[1]<r['t'] else 1)
         if y: E[epoca(r['t'])].append((*y,x[1]))
     R=[resumen(E[0]),resumen(E[1])]; pasa=all(x[0]>=minimo and x[1]>0 and x[2]>=1 for x in R)
     print(f'{nom:58s}',' | '.join(f'n {x[0]:5d} {x[1]:+6.1f}% z{x[2]:+5.2f} p{x[3]:.2f}' for x in R),'<<< PASA' if pasa else '',flush=True)

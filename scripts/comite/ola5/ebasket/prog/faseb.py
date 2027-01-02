@@ -4,7 +4,7 @@ from scipy.optimize import minimize
 S=sys.argv[1] if len(sys.argv)>1 else 'KXEBASKETBALLGAME'
 L,mal=carga(S); n=len(L); lg=lambda p:math.log(min(max(p,.01),.99)/(1-min(max(p,.01),.99)))
 print(n,mal,'épocas',collections.Counter(epoca(r['t']) for r in L))
-TP=120; MOM=(15,25,35)
+TP=360; MOM=(15,25,35)
 # --- memoria solo con partidos ya terminados
 elo=collections.defaultdict(float); H=collections.defaultdict(list); RJ=collections.defaultdict(list); RP=collections.defaultdict(list); RE=collections.defaultdict(list); R25=collections.defaultdict(list); R35=collections.defaultdict(list); UC={}; pend=[]
 enc=lambda h,m,N0:sum(h)/(len(h)+N0) if len(h)>=m else None
@@ -65,10 +65,9 @@ print('\n== DIRECTO')
 def vivo(r,m): return r['t']+60*m<(r['fin'] or 0)-60
 TQ={1:25,2:35}   # minuto en que el cuarto 1 / el descanso ya ha acabado: se confirma con tiempos.py
 if len(sys.argv)>3: TQ={1:int(sys.argv[2]),2:int(sys.argv[3])}
-def mar(r,k): return sum(r['hq'][:k])-sum(r['aq'][:k]) if len(r['hq'])>=4 and len(r['aq'])>=4 and r['lado_ok'] else None
-for r in L:
-    r['lado_ok']=bool(r['hq'] and r['aq'] and (sum(r['hq'])>sum(r['aq']))==bool(r['ga']))
-inv=sum(1 for r in L if r['hq'] and not r['lado_ok']); print('marcador al revés o incoherente',inv,'de',sum(bool(r['hq']) for r in L))
+def mar(r,k): return OR*(sum(r['hq'][:k])-sum(r['aq'][:k])) if len(r['hq'])>=4 and len(r['aq'])>=4 else None
+c=[(sum(r['hq'])>sum(r['aq']))==bool(r['ga']) for r in L if r['hq'] and r['aq'] and epoca(r['t'])==0]; OR=1 if not c or np.mean(c)>=.5 else -1
+print('marcador coherente con el resultado',np.mean(c).round(3) if c else None,'(una sola orientación para todos, no se quita ninguno)')
 for k,us in((1,(5,9)),(2,(7,12))):
     for u in us:
         fn=lambda r:None if mar(r,k) is None or abs(mar(r,k))<u or not vivo(r,TQ[k]) else 'a' if mar(r,k)>0 else 'b'

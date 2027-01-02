@@ -1,0 +1,17 @@
+esportsbattle jugadores 179 también en Kalshi 1 partidos-jugador Kalshi cubiertos 0.00
+valkyrie jugadores 24 también en Kalshi 24 partidos-jugador Kalshi cubiertos 0.37
+valhalla jugadores 67 también en Kalshi 54 partidos-jugador Kalshi cubiertos 0.52
+12000 2026-11-03 15:53:00+00:00
+15000 2026-11-10 09:07:00+00:00
+20000 2026-11-21 08:37:00+00:00
+horas entre salidas mismos dos 26312 [0.23 0.7  1.17]
+minutos hasta cierre [ 9.5 10.2 11.2 12.4 13.7 15.1 60.7]
+empate base 0.1474 pesos [-1.627 -0.22 ]
+jugadores 57 corr índice 1.ª→2.ª mitad 0.53 dispersión real 0.174 azar 0.123
+bajo 4027 empate 0.1487 esperado 0.1574 z -1.49
+medio 5857 empate 0.1719 esperado 0.1518 z 4.20
+alto 4609 empate 0.1823 esperado 0.1520 z 5.60
+10 % más alto 660 empate 0.2364 esperado 0.1601 z 5.35
+pareja baja 2611 empate 0.1593 esperado 0.1574
+pareja alta 3247 empate 0.1940 esperado 0.1513
+[('Olive', np.float64(1.41), np.float64(1.68)), ('Millie', np.float64(1.37), np.float64(1.05)), ('Annie', np.float64(1.32), np.float64(0.97)), ('Mia', np.float64(1.21), np.float64(1.33)), ('Rose', np.float64(1.19), np.float64(1.29)), ('Mavi', np.float64(1.19), np.float64(0.98)), ('Florie', np.float64(1.19), np.float64(1.31)), ('Bony', np.float64(1.18), np.float64(1.02)), ('Bradley', np.float64(0.79), np.float64(1.13)), ('Gigi', np.float64(0.77), np.float64(0.72)), ('Castle', np.float64(0.76), np.float64(0.89)), ('Lotta', np.float64(0.74), np.float64(0.85)), ('Megan', np.float64(0.73), np.float64(0.72)), ('Maddy', np.float64(0.7), np.float64(1.0)), ('Nicol', np.float64(0.66), np.float64(1.08)), ('Kevin', np.float64(0.53), np.float64(1.04))]
