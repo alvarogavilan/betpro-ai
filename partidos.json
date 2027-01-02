@@ -7408,13 +7408,54 @@
   "inicio": "2027-01-02T12:30:00.000Z",
   "local": "Brighton",
   "visitante": "Man United",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2027-01-02",
+    "hora_uk": "12:30",
+    "inicio": "2027-01-02T12:30:00.000Z",
+    "local": "Brighton",
+    "visitante": "Man United",
+    "sm_evento": "sm-45509273",
+    "sm_local": "Brighton",
+    "sm_visitante": "Man Utd",
+    "lado": "H",
+    "equipo": "Brighton",
+    "b365": 1.83,
+    "max": 1.84,
+    "avg": 1.8,
+    "bfe_fd": 1.87,
+    "lay": 1.82,
+    "vl": 1533,
+    "back_sm": 1.81,
+    "lay_stake": 1.0167,
+    "riesgo_lay": 0.8337,
+    "ql": -0.0037,
+    "si_promo": 1.8263,
+    "candidato": true,
+    "p_promo": 0.0237,
+    "ql5": -0.0178,
+    "ev5": 0.0256,
+    "candidato2": false,
+    "ql2": -0.0037,
+    "ev2": 0.0397,
+    "candidato5": false,
+    "justa": 0.5311,
+    "ev3": 0.0154,
+    "cuota_min3": 1.83,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45509273",
    "local": "Brighton",
    "visitante": "Man Utd"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -7503,26 +7544,108 @@
   "inicio": "2027-01-02T15:00:00.000Z",
   "local": "Arsenal",
   "visitante": "Ipswich",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2027-01-02",
+    "hora_uk": "15:00",
+    "inicio": "2027-01-02T15:00:00.000Z",
+    "local": "Arsenal",
+    "visitante": "Ipswich",
+    "sm_evento": "sm-45521287",
+    "sm_local": "Arsenal",
+    "sm_visitante": "Ipswich",
+    "lado": "H",
+    "equipo": "Arsenal",
+    "b365": 1.17,
+    "max": 1.18,
+    "avg": 1.16,
+    "bfe_fd": 1.18,
+    "lay": 1.18,
+    "vl": 14731,
+    "back_sm": 1.16,
+    "lay_stake": 1.0086,
+    "riesgo_lay": 0.1816,
+    "ql": -0.0116,
+    "si_promo": 1.1584,
+    "candidato": true,
+    "p_promo": 0.0097,
+    "ql5": -0.0164,
+    "ev5": -0.0051,
+    "candidato2": false,
+    "ql2": -0.0116,
+    "ev2": -0.0003,
+    "candidato5": false,
+    "justa": 0.8458,
+    "ev3": 0.001,
+    "cuota_min3": 1.19,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45521287",
    "local": "Arsenal",
    "visitante": "Ipswich"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2027-01-02|Brentford|Crystal Palace": {
   "div": "E0",
   "inicio": "2027-01-02T15:00:00.000Z",
   "local": "Brentford",
   "visitante": "Crystal Palace",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2027-01-02",
+    "hora_uk": "15:00",
+    "inicio": "2027-01-02T15:00:00.000Z",
+    "local": "Brentford",
+    "visitante": "Crystal Palace",
+    "sm_evento": "sm-45521285",
+    "sm_local": "Brentford",
+    "sm_visitante": "Crystal Palace",
+    "lado": "H",
+    "equipo": "Brentford",
+    "b365": 1.57,
+    "max": 1.61,
+    "avg": 1.58,
+    "bfe_fd": 1.66,
+    "lay": 1.59,
+    "vl": 1986,
+    "back_sm": 1.58,
+    "lay_stake": 1,
+    "riesgo_lay": 0.59,
+    "ql": -0.02,
+    "si_promo": 1.55,
+    "candidato": true,
+    "p_promo": 0.0191,
+    "ql5": -0.0315,
+    "ev5": -0.0015,
+    "candidato2": false,
+    "ql2": -0.02,
+    "ev2": 0.01,
+    "candidato5": false,
+    "justa": 0.5997,
+    "ev3": -0.0284,
+    "cuota_min3": 1.64,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45521285",
    "local": "Brentford",
    "visitante": "Crystal Palace"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -7655,13 +7778,54 @@
   "inicio": "2027-01-02T15:00:00.000Z",
   "local": "Liverpool",
   "visitante": "Coventry",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "E0",
+    "liga": "Premier League",
+    "fecha": "2027-01-02",
+    "hora_uk": "15:00",
+    "inicio": "2027-01-02T15:00:00.000Z",
+    "local": "Liverpool",
+    "visitante": "Coventry",
+    "sm_evento": "sm-45508545",
+    "sm_local": "Liverpool",
+    "sm_visitante": "Coventry",
+    "lado": "H",
+    "equipo": "Liverpool",
+    "b365": 1.25,
+    "max": 1.25,
+    "avg": 1.22,
+    "bfe_fd": 1.27,
+    "lay": 1.26,
+    "vl": 6189,
+    "back_sm": 1.25,
+    "lay_stake": 1.0081,
+    "riesgo_lay": 0.2621,
+    "ql": -0.0121,
+    "si_promo": 1.2379,
+    "candidato": true,
+    "p_promo": 0.0156,
+    "ql5": -0.0186,
+    "ev5": 0.0009,
+    "candidato2": false,
+    "ql2": -0.0121,
+    "ev2": 0.0074,
+    "candidato5": false,
+    "justa": 0.7867,
+    "ev3": 0.0028,
+    "cuota_min3": 1.26,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45508545",
    "local": "Liverpool",
    "visitante": "Coventry"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -7800,7 +7964,7 @@
    "local": "Nottm Forest",
    "visitante": "Fulham"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2027-01-02|Sunderland|Hull": {
   "div": "E0",
@@ -7813,7 +7977,7 @@
    "local": "Sunderland",
    "visitante": "Hull City"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2027-01-02|Bournemouth|Aston Villa": {
   "div": "E0",
@@ -7826,7 +7990,7 @@
    "local": "Bournemouth",
    "visitante": "Aston Villa"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E0|2027-01-03|Chelsea|Newcastle": {
   "div": "E0",
@@ -7839,7 +8003,7 @@
    "local": "Chelsea",
    "visitante": "Newcastle"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -7894,7 +8058,7 @@
    "local": "Man City",
    "visitante": "Tottenham"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -8852,7 +9016,7 @@
    "local": "Cambridge Utd",
    "visitante": "Mansfield"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E2|2027-01-02|Plymouth|Luton": {
   "div": "E2",
@@ -8865,7 +9029,7 @@
    "local": "Plymouth Argyle",
    "visitante": "Luton"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -9004,7 +9168,7 @@
    "local": "Stockport",
    "visitante": "Burton Albion"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E3|2027-01-01|Accrington|Shrewsbury": {
   "div": "E3",
@@ -9437,7 +9601,7 @@
    "local": "Gillingham",
    "visitante": "Exeter"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "E3|2027-01-02|Northampton|Bristol Rvs": {
   "div": "E3",
@@ -9450,7 +9614,7 @@
    "local": "Northampton",
    "visitante": "Bristol Rovers"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F1|2027-01-02|Brest|Marseille": {
   "div": "F1",
@@ -9463,7 +9627,7 @@
    "local": "Brest",
    "visitante": "Marseille"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -9518,7 +9682,7 @@
    "local": "Lorient",
    "visitante": "Auxerre"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F1|2027-01-02|Monaco|Nice": {
   "div": "F1",
@@ -9531,7 +9695,7 @@
    "local": "AS Monaco",
    "visitante": "Nice"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -9670,7 +9834,7 @@
    "local": "Toulouse",
    "visitante": "Angers"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -9725,7 +9889,7 @@
    "local": "Troyes AC",
    "visitante": "Rennes"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -9864,7 +10028,7 @@
    "local": "Le Mans",
    "visitante": "Lyon"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -9919,7 +10083,7 @@
    "local": "Lille ",
    "visitante": "Strasbourg"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -9974,7 +10138,7 @@
    "local": "Paris",
    "visitante": "Le Havre"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -10029,7 +10193,7 @@
    "local": "Lens",
    "visitante": "Paris Saint-Germain"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -10202,13 +10366,50 @@
   "inicio": "2027-01-02T18:00:00.000Z",
   "local": "Clermont",
   "visitante": "Pau FC",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "F2",
+    "liga": "Ligue 2",
+    "fecha": "2027-01-02",
+    "hora_uk": "18:00",
+    "inicio": "2027-01-02T18:00:00.000Z",
+    "local": "Clermont",
+    "visitante": "Pau FC",
+    "sm_evento": "sm-45514016",
+    "sm_local": "Clermont",
+    "sm_visitante": "Pau",
+    "lado": "H",
+    "equipo": "Clermont",
+    "b365": 3.1,
+    "max": 3.25,
+    "avg": 3.1,
+    "bfe_fd": 3.3,
+    "lay": 3,
+    "vl": 259,
+    "back_sm": 2.96,
+    "lay_stake": 1.0403,
+    "riesgo_lay": 2.0805,
+    "ql": 0.0195,
+    "si_promo": 3.1195,
+    "candidato": true,
+    "p_promo": 0.0176,
+    "ql5": -0.0017,
+    "ev5": 0.0527,
+    "candidato2": false,
+    "ql2": 0.0195,
+    "ev2": 0.0739,
+    "candidato5": false
+   }
+  },
   "sm": {
    "ev": "sm-45514016",
    "local": "Clermont",
    "visitante": "Pau"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-02|Dijon|Nantes": {
   "div": "F2",
@@ -10221,20 +10422,57 @@
    "local": "Dijon",
    "visitante": "Nantes"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-02|Dunkerque|Boulogne": {
   "div": "F2",
   "inicio": "2027-01-02T18:00:00.000Z",
   "local": "Dunkerque",
   "visitante": "Boulogne",
-  "cand": {},
+  "cand": {
+   "A": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "F2",
+    "liga": "Ligue 2",
+    "fecha": "2027-01-02",
+    "hora_uk": "18:00",
+    "inicio": "2027-01-02T18:00:00.000Z",
+    "local": "Dunkerque",
+    "visitante": "Boulogne",
+    "sm_evento": "sm-45514015",
+    "sm_local": "USL Dunkerque",
+    "sm_visitante": "US Boulogne",
+    "lado": "A",
+    "equipo": "Boulogne",
+    "b365": 2.9,
+    "max": 2.9,
+    "avg": 2.68,
+    "bfe_fd": 2.82,
+    "lay": 2.9,
+    "vl": 87,
+    "back_sm": 2.86,
+    "lay_stake": 1.0069,
+    "riesgo_lay": 1.9132,
+    "ql": -0.0132,
+    "si_promo": 2.8868,
+    "candidato": true,
+    "p_promo": 0.0197,
+    "ql5": -0.0333,
+    "ev5": 0.0237,
+    "candidato2": false,
+    "ql2": -0.0132,
+    "ev2": 0.0438,
+    "candidato5": false
+   }
+  },
   "sm": {
    "ev": "sm-45514015",
    "local": "USL Dunkerque",
    "visitante": "US Boulogne"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-02|Grenoble|Sochaux": {
   "div": "F2",
@@ -10247,7 +10485,7 @@
    "local": "Grenoble Foot 38",
    "visitante": "Sochaux-Montbéliard"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-02|Montpellier|Guingamp": {
   "div": "F2",
@@ -10260,7 +10498,7 @@
    "local": "Montpellier",
    "visitante": "Guingamp"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-02|Rodez|Red Star": {
   "div": "F2",
@@ -10273,7 +10511,7 @@
    "local": "Rodez",
    "visitante": "Red Star"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-04|Annecy|St Etienne": {
   "div": "F2",
@@ -10286,7 +10524,7 @@
    "local": "Annecy FC",
    "visitante": "Saint-Étienne"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-04|Metz|Nancy": {
   "div": "F2",
@@ -10299,7 +10537,7 @@
    "local": "Metz",
    "visitante": "AS Nancy"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "F2|2027-01-04|Reims|Laval": {
   "div": "F2",
@@ -10312,7 +10550,7 @@
    "local": "Reims",
    "visitante": "Stade Lavallois"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I1|2027-01-02|Cagliari|Genoa": {
   "div": "I1",
@@ -10325,7 +10563,7 @@
    "local": "Cagliari",
    "visitante": "Genoa"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I1|2027-01-02|Fiorentina|Lazio": {
   "div": "I1",
@@ -10338,7 +10576,7 @@
    "local": "Fiorentina",
    "visitante": "Lazio"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -10435,20 +10673,61 @@
    "local": "Torino",
    "visitante": "Venezia"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "I1|2027-01-02|Roma|Frosinone": {
   "div": "I1",
   "inicio": "2027-01-02T17:00:00.000Z",
   "local": "Roma",
   "visitante": "Frosinone",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "I1",
+    "liga": "Serie A",
+    "fecha": "2027-01-02",
+    "hora_uk": "17:00",
+    "inicio": "2027-01-02T17:00:00.000Z",
+    "local": "Roma",
+    "visitante": "Frosinone",
+    "sm_evento": "sm-45500036",
+    "sm_local": "Roma",
+    "sm_visitante": "Frosinone",
+    "lado": "H",
+    "equipo": "Roma",
+    "b365": 1.45,
+    "max": 1.48,
+    "avg": 1.43,
+    "bfe_fd": 1.49,
+    "lay": 1.45,
+    "vl": 6044,
+    "back_sm": 1.43,
+    "lay_stake": 1.014,
+    "riesgo_lay": 0.4563,
+    "ql": -0.0063,
+    "si_promo": 1.4437,
+    "candidato": true,
+    "p_promo": 0.0293,
+    "ql5": -0.0161,
+    "ev5": 0.0263,
+    "candidato2": false,
+    "ql2": -0.0063,
+    "ev2": 0.0361,
+    "candidato5": false,
+    "justa": 0.6696,
+    "ev3": 0.0135,
+    "cuota_min3": 1.45,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45500036",
    "local": "Roma",
    "visitante": "Frosinone"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -10621,13 +10900,54 @@
   "inicio": "2027-01-02T19:45:00.000Z",
   "local": "Monza",
   "visitante": "Milan",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "I1",
+    "liga": "Serie A",
+    "fecha": "2027-01-02",
+    "hora_uk": "19:45",
+    "inicio": "2027-01-02T19:45:00.000Z",
+    "local": "Monza",
+    "visitante": "Milan",
+    "sm_evento": "sm-45500022",
+    "sm_local": "Monza",
+    "sm_visitante": "Milan",
+    "lado": "H",
+    "equipo": "Monza",
+    "b365": 4.75,
+    "max": 5,
+    "avg": 4.53,
+    "bfe_fd": 4.7,
+    "lay": 4.5,
+    "vl": 876,
+    "back_sm": 4.4,
+    "lay_stake": 1.0603,
+    "riesgo_lay": 3.7109,
+    "ql": 0.0391,
+    "si_promo": 4.7891,
+    "candidato": true,
+    "p_promo": 0.02,
+    "ql5": 0.014,
+    "ev5": 0.1092,
+    "candidato2": false,
+    "ql2": 0.0391,
+    "ev2": 0.1343,
+    "candidato5": false,
+    "justa": 0.2088,
+    "ev3": 0.0867,
+    "cuota_min3": 4.42,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45500022",
    "local": "Monza",
    "visitante": "Milan"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -10761,7 +11081,7 @@
   "local": "Inter",
   "visitante": "Sassuolo",
   "cand": {},
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -10804,7 +11124,7 @@
    "local": "Como",
    "visitante": "Lecce"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -10895,13 +11215,54 @@
   "inicio": "2027-01-03T14:00:00.000Z",
   "local": "Udinese",
   "visitante": "Atalanta",
-  "cand": {},
+  "cand": {
+   "A": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "I1",
+    "liga": "Serie A",
+    "fecha": "2027-01-03",
+    "hora_uk": "14:00",
+    "inicio": "2027-01-03T14:00:00.000Z",
+    "local": "Udinese",
+    "visitante": "Atalanta",
+    "sm_evento": "sm-45500033",
+    "sm_local": "Udinese",
+    "sm_visitante": "Atalanta",
+    "lado": "A",
+    "equipo": "Atalanta",
+    "b365": 2.1,
+    "max": 2.1,
+    "avg": 2.06,
+    "bfe_fd": 2.1,
+    "lay": 2.12,
+    "vl": 1334,
+    "back_sm": 2.1,
+    "lay_stake": 1,
+    "riesgo_lay": 1.12,
+    "ql": -0.02,
+    "si_promo": 2.08,
+    "candidato": true,
+    "p_promo": 0.0225,
+    "ql5": -0.0362,
+    "ev5": 0.011,
+    "candidato2": false,
+    "ql2": -0.02,
+    "ev2": 0.0272,
+    "candidato5": false,
+    "justa": 0.4705,
+    "ev3": 0.0352,
+    "cuota_min3": 2.05,
+    "candidato3": false
+   }
+  },
   "sm": {
    "ev": "sm-45500033",
    "local": "Udinese",
    "visitante": "Atalanta"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -10998,7 +11359,7 @@
    "local": "Parma",
    "visitante": "Napoli"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -11137,7 +11498,7 @@
    "local": "Bologna",
    "visitante": "Juventus"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -11229,7 +11590,7 @@
   "local": "Sp Lisbon",
   "visitante": "Santa Clara",
   "cand": {},
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -11272,7 +11633,7 @@
    "local": "Moreirense",
    "visitante": "Académico de Viseu"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "P1|2027-01-03|Guimaraes|Rio Ave": {
   "div": "P1",
@@ -11285,7 +11646,7 @@
    "local": "Guimaraes",
    "visitante": "Rio Ave"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "P1|2027-01-04|Estoril|Maritimo": {
   "div": "P1",
@@ -11298,7 +11659,7 @@
    "local": "Estoril",
    "visitante": "Marítimo"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2027-01-02|Dundee|Dundee United": {
   "div": "SC0",
@@ -11311,20 +11672,57 @@
    "local": "Dundee",
    "visitante": "Dundee United"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2027-01-02|Falkirk|Hibernian": {
   "div": "SC0",
   "inicio": "2027-01-02T15:00:00.000Z",
   "local": "Falkirk",
   "visitante": "Hibernian",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "SC0",
+    "liga": "Premiership (Escocia)",
+    "fecha": "2027-01-02",
+    "hora_uk": "15:00",
+    "inicio": "2027-01-02T15:00:00.000Z",
+    "local": "Falkirk",
+    "visitante": "Hibernian",
+    "sm_evento": "sm-45521290",
+    "sm_local": "Falkirk",
+    "sm_visitante": "Hibernian",
+    "lado": "H",
+    "equipo": "Falkirk",
+    "b365": 3.2,
+    "max": 3.2,
+    "avg": 3.02,
+    "bfe_fd": 3.1,
+    "lay": 3.2,
+    "vl": 686,
+    "back_sm": 3.15,
+    "lay_stake": 1.0063,
+    "riesgo_lay": 2.2138,
+    "ql": -0.0138,
+    "si_promo": 3.1862,
+    "candidato": true,
+    "p_promo": 0.0203,
+    "ql5": -0.0349,
+    "ev5": 0.03,
+    "candidato2": false,
+    "ql2": -0.0138,
+    "ev2": 0.0511,
+    "candidato5": false
+   }
+  },
   "sm": {
    "ev": "sm-45521290",
    "local": "Falkirk",
    "visitante": "Hibernian"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2027-01-02|Hearts|Kilmarnock": {
   "div": "SC0",
@@ -11337,7 +11735,7 @@
    "local": "Hearts",
    "visitante": "Kilmarnock"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -11476,7 +11874,7 @@
    "local": "Motherwell",
    "visitante": "St Johnstone"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SC0|2027-01-03|Rangers|Celtic": {
   "div": "SC0",
@@ -11489,7 +11887,7 @@
    "local": "Rangers",
    "visitante": "Celtic"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -11544,7 +11942,7 @@
    "local": "St Mirren",
    "visitante": "Aberdeen"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2027-01-02|Vallecano|Ath Madrid": {
   "div": "SP1",
@@ -11552,7 +11950,7 @@
   "local": "Vallecano",
   "visitante": "Ath Madrid",
   "cand": {},
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -11595,7 +11993,7 @@
    "local": "Levante",
    "visitante": "Valencia"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2027-01-02|Sociedad|Osasuna": {
   "div": "SP1",
@@ -11608,7 +12006,7 @@
    "local": "Real Sociedad",
    "visitante": "Osasuna"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -11658,7 +12056,7 @@
   "local": "Espanol",
   "visitante": "Barcelona",
   "cand": {},
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2027-01-03|Villarreal|Sevilla": {
   "div": "SP1",
@@ -11671,7 +12069,7 @@
    "local": "Villarreal",
    "visitante": "Sevilla"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -11726,7 +12124,7 @@
    "local": "Real Madrid",
    "visitante": "Getafe"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP1|2027-01-03|Malaga|Elche": {
   "div": "SP1",
@@ -11739,7 +12137,7 @@
    "local": "Málaga",
    "visitante": "Elche"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -11834,7 +12232,7 @@
    "local": "Racing Santander",
    "visitante": "Athletic Bilbao"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand2": {
    "H": {
     "t": "2026-12-31T23:52:24Z",
@@ -12053,7 +12451,7 @@
    "local": "Celta Vigo",
    "visitante": "Deportivo La Coruña"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -12108,7 +12506,7 @@
    "local": "Real Betis",
    "visitante": "Alaves"
   },
-  "fotos": 1,
+  "fotos": 2,
   "cand3": {
    "A": {
     "t": "2026-12-31T23:52:24Z",
@@ -12199,13 +12597,50 @@
   "inicio": "2027-01-02T13:00:00.000Z",
   "local": "Eibar",
   "visitante": "Sociedad B",
-  "cand": {},
+  "cand": {
+   "H": {
+    "t": "2027-01-02T06:44:49Z",
+    "fd_modificado": "2026-12-31T20:54:20.000Z",
+    "fd_edad_h": 33.84,
+    "div": "SP2",
+    "liga": "LaLiga 2",
+    "fecha": "2027-01-02",
+    "hora_uk": "13:00",
+    "inicio": "2027-01-02T13:00:00.000Z",
+    "local": "Eibar",
+    "visitante": "Sociedad B",
+    "sm_evento": "sm-45514473",
+    "sm_local": "Eibar",
+    "sm_visitante": "Real Sociedad B",
+    "lado": "H",
+    "equipo": "Eibar",
+    "b365": 1.71,
+    "max": 1.75,
+    "avg": 1.7,
+    "bfe_fd": 1.77,
+    "lay": 1.7,
+    "vl": 248,
+    "back_sm": 1.69,
+    "lay_stake": 1.0179,
+    "riesgo_lay": 0.7125,
+    "ql": -0.0025,
+    "si_promo": 1.7075,
+    "candidato": true,
+    "p_promo": 0.0179,
+    "ql5": -0.0155,
+    "ev5": 0.015,
+    "candidato2": false,
+    "ql2": -0.0025,
+    "ev2": 0.028,
+    "candidato5": false
+   }
+  },
   "sm": {
    "ev": "sm-45514473",
    "local": "Eibar",
    "visitante": "Real Sociedad B"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-02|Girona|Sabadell": {
   "div": "SP2",
@@ -12218,7 +12653,7 @@
    "local": "Girona",
    "visitante": "Sabadell"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-02|Valladolid|Burgos": {
   "div": "SP2",
@@ -12231,7 +12666,7 @@
    "local": "Valladolid",
    "visitante": "Burgos CF"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-02|Granada|Almeria": {
   "div": "SP2",
@@ -12244,7 +12679,7 @@
    "local": "Granada",
    "visitante": "Almería"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-03|Cordoba|Andorra": {
   "div": "SP2",
@@ -12257,7 +12692,7 @@
    "local": "Córdoba CF",
    "visitante": "Andorra FC"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-03|Cadiz|Albacete": {
   "div": "SP2",
@@ -12270,7 +12705,7 @@
    "local": "Cádiz",
    "visitante": "Albacete"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-03|Las Palmas|Tenerife": {
   "div": "SP2",
@@ -12283,7 +12718,7 @@
    "local": "Las Palmas",
    "visitante": "Tenerife"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-03|Oviedo|Castellon": {
   "div": "SP2",
@@ -12296,7 +12731,7 @@
    "local": "Real Oviedo",
    "visitante": "CD Castellon"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-03|Mallorca|Sp Gijon": {
   "div": "SP2",
@@ -12309,7 +12744,7 @@
    "local": "Mallorca",
    "visitante": "Real Sporting de Gijon"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-04|Leganes|Celta B": {
   "div": "SP2",
@@ -12322,7 +12757,7 @@
    "local": "Leganés",
    "visitante": "RC Celta Fortuna"
   },
-  "fotos": 1
+  "fotos": 2
  },
  "SP2|2027-01-04|Eldense|Ceuta": {
   "div": "SP2",
@@ -12335,6 +12770,6 @@
    "local": "CD Eldense",
    "visitante": "AD Ceuta FC"
   },
-  "fotos": 1
+  "fotos": 2
  }
 }
