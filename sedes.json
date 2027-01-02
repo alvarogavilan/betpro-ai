@@ -19018,7 +19018,7 @@
   "ciudad": null,
   "pais": "ETH",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21167,7 +21167,7 @@
   "ciudad": null,
   "pais": "MYS",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21188,7 +21188,7 @@
   "ciudad": null,
   "pais": "IRL",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21197,7 +21197,7 @@
   "ciudad": null,
   "pais": "IRL",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21245,5 +21245,89 @@
   "lon": 39.8053,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "MBPJ Stadium|Malaysia|MYS": {
+  "nombre": "MBPJ Stadium",
+  "ciudad": "Malaysia",
+  "pais": "MYS",
+  "capacidad": 25000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Geroskipou Stadium|Cyprus|CYP": {
+  "nombre": "Geroskipou Stadium",
+  "ciudad": "Cyprus",
+  "pais": "CYP",
+  "capacidad": 2000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.7438,
+  "lon": 32.4407,
+  "fuente": "wikipedia:Geroskipou Municipality Stadium",
+  "cubierta": false
+ },
+ "Prince Moulay Abdellah Stadium|Morocco|MAR": {
+  "nombre": "Prince Moulay Abdellah Stadium",
+  "ciudad": "Morocco",
+  "pais": "MAR",
+  "capacidad": 52000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.9594,
+  "lon": -6.8886,
+  "fuente": "wikipedia:Prince Moulay Abdellah Stadium",
+  "cubierta": false
+ },
+ "Zabeel Stadium|World|ARE": {
+  "nombre": "Zabeel Stadium",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 18000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|ASD Pineto Calcio|ITA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|US Savoia 1908|ITA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Stadio San Vito|Italy|ITA": {
+  "nombre": "Stadio San Vito",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 24000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.31,
+  "lon": 16.2311,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "Stadio Vito Simone Veneziani|World|ITA": {
+  "nombre": "Stadio Vito Simone Veneziani",
+  "ciudad": "World",
+  "pais": "ITA",
+  "capacidad": 6880,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9492,
+  "lon": 17.2972,
+  "fuente": "ciudad-equipo:Monopoli",
+  "cubierta": false
  }
 }
