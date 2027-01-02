@@ -2,7 +2,7 @@
 marcador por periodos, sede, estadísticas de equipo (tiros libres, faltas) y pickcenter (línea de la casa de ESPN).
 Uso: python3 descarga_espn.py nba|ncaab|ncaaw|wnba <año_inicio> <salida.jsonl.gz> [dias_max]
 Se ejecuta en GitHub Actions (red abierta); el contenedor de la sesión no llega a ESPN."""
-import gzip, json, sys, time, datetime as dt, urllib.request
+import gzip, json, os, sys, time, datetime as dt, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 LIGA, Y0, OUT = sys.argv[1], int(sys.argv[2]), sys.argv[3]
@@ -45,6 +45,7 @@ def dias():
     else:
         a, b = dt.date(Y0, 11, 1), dt.date(Y0 + 1, 4, 10)
         if Y0 == 2020: a = dt.date(2020, 11, 20)
+    if os.environ.get('DESDE'): a = max(a, dt.date.fromisoformat(os.environ['DESDE']))   # solo los partidos nuevos
     hoy = dt.date.today()
     d, out = a, []
     while d <= min(b, hoy) and len(out) < DMAX:
