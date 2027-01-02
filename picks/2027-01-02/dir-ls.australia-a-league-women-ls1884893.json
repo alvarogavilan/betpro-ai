@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
  "cuota": 2.15,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "ls.australia-a-league-women",
   "evento": "ls1884893",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.8,
   "cuotaMenosNeta": 1.78
  },
- "papel": true
+ "papel": true,
+ "marcador": "2-0 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 4', 14') · aviso en el min 25",
+ "liquidado": "2027-01-02T07:00:32.881Z"
 }
