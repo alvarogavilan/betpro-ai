@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T10:25:41Z",
+ "t": "2027-01-02T11:25:02Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,22 +107,22 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 61,
+   "tennis_match": 77,
    "football_match": 162,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
    "basketball_match": 162,
-   "horse_racing_race": 180,
-   "greyhound_racing_race": 117
+   "horse_racing_race": 186,
+   "greyhound_racing_race": 133
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 76,
+   "tennis_match": 87,
    "football_match": 36,
-   "ice_hockey_match": 66,
+   "ice_hockey_match": 69,
    "rugby_union_match": 3,
    "basketball_match": 71,
-   "horse_racing_race": 2
+   "horse_racing_race": 28
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -146,8 +146,8 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 423,
-  "2027-01-03": 113,
+  "2027-01-02": 434,
+  "2027-01-03": 145,
   "2027-01-04": 10,
   "2027-01-05": 5
  },
@@ -163,12 +163,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 679,
-  "2027-01-03": 254,
+  "2027-01-02": 713,
+  "2027-01-03": 289,
   "2027-01-04": 14,
   "2027-01-05": 7
  },
- "eventos_con_resultado": 5987,
+ "eventos_con_resultado": 6012,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5440,8 +5440,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 272,
-   "pendientes": 0,
+   "senales": 273,
+   "pendientes": 1,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 25
@@ -5802,10 +5802,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 237,
-   "pendientes": 13,
+   "senales": 247,
+   "pendientes": 22,
    "sin_apuesta": {
-    "sin mercado": 64,
+    "sin mercado": 65,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -5818,11 +5818,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 242,
-    "roi": -3.4,
-    "z": -0.38,
-    "acierto": 36.8,
-    "ganancia_u": -8.23
+    "n": 245,
+    "roi": -4.0,
+    "z": -0.45,
+    "acierto": 36.7,
+    "ganancia_u": -9.72
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6168,10 +6168,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 237,
-   "pendientes": 13,
+   "senales": 247,
+   "pendientes": 22,
    "sin_apuesta": {
-    "sin mercado": 64,
+    "sin mercado": 65,
     "sin precio": 1
    },
    "anticipada": {
@@ -6184,11 +6184,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 242,
-    "roi": -22.0,
-    "z": -1.96,
-    "acierto": 17.8,
-    "ganancia_u": -53.14
+    "n": 245,
+    "roi": -22.9,
+    "z": -2.07,
+    "acierto": 17.6,
+    "ganancia_u": -56.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6534,10 +6534,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 63,
+   "senales": 64,
    "pendientes": 6,
    "sin_apuesta": {
-    "sin mercado": 21
+    "sin mercado": 22
    },
    "anticipada": {
     "n": 36,
@@ -6895,10 +6895,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 63,
+   "senales": 64,
    "pendientes": 6,
    "sin_apuesta": {
-    "sin mercado": 21,
+    "sin mercado": 22,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -7281,11 +7281,11 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 404,
-   "pendientes": 4,
+   "senales": 409,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin liquidar": 2,
-    "sin mercado": 96,
+    "sin mercado": 97,
     "sin precio": 6
    },
    "anticipada": {
@@ -8013,185 +8013,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 868,
-   "pendientes": 28,
+   "senales": 874,
+   "pendientes": 21,
    "sin_apuesta": {
-    "sin mercado": 389,
+    "sin mercado": 395,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 450,
-    "roi": -20.8,
-    "z": -4.84,
+    "n": 457,
+    "roi": -21.3,
+    "z": -5.02,
     "acierto": 30.4,
-    "ganancia_u": -93.52,
+    "ganancia_u": -97.49,
     "clv": -5.32,
-    "n_clv": 414
+    "n_clv": 421
    },
    "cierre": {
-    "n": 744,
-    "roi": -16.3,
-    "z": -4.11,
-    "acierto": 34.0,
-    "ganancia_u": -121.05
+    "n": 751,
+    "roi": -16.9,
+    "z": -4.29,
+    "acierto": 33.8,
+    "ganancia_u": -126.85
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45527965",
-     "nombre": "08:44",
-     "inicio": "2027-01-01T08:44:00Z",
-     "sel": "Storm Shadow",
-     "mercado": "win None",
-     "cuota": 2.52,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 13.0,
-      "viento_mph": 8.1,
-      "racha_kmh": 40.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 19.5,
-      "humedad": 42,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527960",
-     "nombre": "09:22",
-     "inicio": "2027-01-01T09:22:00Z",
-     "sel": "Set Keeping",
-     "mercado": "win None",
-     "cuota": 1.4,
-     "res": "g",
-     "g": 0.392,
-     "tiempo": {
-      "viento_kmh": 10.8,
-      "viento_mph": 6.7,
-      "racha_kmh": 37.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 17.8,
-      "humedad": 48,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45528852",
-     "nombre": "10:51",
-     "inicio": "2027-01-01T10:51:00Z",
-     "sel": "Ross The Boss",
-     "mercado": "win None",
-     "cuota": 1.32,
-     "res": "g",
-     "g": 0.314,
-     "tiempo": {
-      "viento_kmh": 9.8,
-      "viento_mph": 6.1,
-      "racha_kmh": 28.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 16.1,
-      "humedad": 54,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527961",
-     "nombre": "11:48",
-     "inicio": "2027-01-01T11:48:00Z",
-     "sel": "Scott Greyscale",
-     "mercado": "win None",
-     "cuota": 1.91,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 10.0,
-      "viento_mph": 6.2,
-      "racha_kmh": 19.4,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 14.9,
-      "humedad": 60,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527875",
-     "nombre": "02:11",
-     "inicio": "2027-01-01T02:11:00Z",
-     "sel": "Diogo Keeping",
-     "mercado": "win None",
-     "cuota": 1.91,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 13.5,
-      "viento_mph": 8.4,
-      "racha_kmh": 34.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.0,
-      "humedad": 39,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 4.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527886",
-     "nombre": "02:27",
-     "inicio": "2027-01-01T02:27:00Z",
-     "sel": "Lomax Keeping",
-     "mercado": "win None",
-     "cuota": 1.99,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 13.5,
-      "viento_mph": 8.4,
-      "racha_kmh": 34.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 22.0,
-      "humedad": 39,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 4.1,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527985",
-     "nombre": "11:19",
-     "inicio": "2027-01-01T11:19:00Z",
-     "sel": "Catch Darla",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 16.6,
-      "viento_mph": 10.3,
-      "racha_kmh": 30.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.6,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45527982",
      "nombre": "11:39",
@@ -8347,6 +8193,72 @@
      }
     },
     {
+     "ev": "45530316",
+     "nombre": "07:29",
+     "inicio": "2027-01-02T07:29:00Z",
+     "sel": "Minnie Angel",
+     "mercado": "win None",
+     "cuota": 1.81,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 19.2,
+      "viento_mph": 11.9,
+      "racha_kmh": 47.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 17.2,
+      "humedad": 65,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529502",
+     "nombre": "08:06",
+     "inicio": "2027-01-02T08:06:00Z",
+     "sel": "Galba Major",
+     "mercado": "win None",
+     "cuota": 1.72,
+     "res": "g",
+     "g": 0.706,
+     "tiempo": {
+      "viento_kmh": 17.0,
+      "viento_mph": 10.5,
+      "racha_kmh": 42.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.6,
+      "humedad": 69,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529499",
+     "nombre": "07:46",
+     "inicio": "2027-01-02T07:46:00Z",
+     "sel": "Spanish Fawn",
+     "mercado": "win None",
+     "cuota": 2.14,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 20.0,
+      "viento_mph": 12.4,
+      "racha_kmh": 49.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 17.2,
+      "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
      "ev": "45530302",
      "nombre": "07:00",
      "inicio": "2027-01-02T07:00:00Z",
@@ -8363,6 +8275,94 @@
       "nieve_cm": 0.0,
       "temp_c": 29.9,
       "humedad": 20,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530301",
+     "nombre": "07:23",
+     "inicio": "2027-01-02T07:23:00Z",
+     "sel": "Simply Dobie",
+     "mercado": "win None",
+     "cuota": 1.96,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.1,
+      "viento_mph": 5.0,
+      "racha_kmh": 24.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 29.9,
+      "humedad": 20,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529513",
+     "nombre": "07:40",
+     "inicio": "2027-01-02T07:40:00Z",
+     "sel": "Loud Mouth Larry",
+     "mercado": "win None",
+     "cuota": 1.62,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.1,
+      "viento_mph": 5.0,
+      "racha_kmh": 24.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 29.9,
+      "humedad": 20,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530300",
+     "nombre": "07:57",
+     "inicio": "2027-01-02T07:57:00Z",
+     "sel": "Infrared Inferno",
+     "mercado": "win None",
+     "cuota": 1.42,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.1,
+      "viento_mph": 5.0,
+      "racha_kmh": 24.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 29.9,
+      "humedad": 20,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529503",
+     "nombre": "08:16",
+     "inicio": "2027-01-02T08:16:00Z",
+     "sel": "Let'S Go Jude",
+     "mercado": "win None",
+     "cuota": 1.33,
+     "res": "g",
+     "g": 0.323,
+     "tiempo": {
+      "viento_kmh": 6.9,
+      "viento_mph": 4.3,
+      "racha_kmh": 23.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 28.2,
+      "humedad": 23,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 4.2,
       "lluvia_pendiente_mm": 0.0
