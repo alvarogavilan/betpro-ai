@@ -1,4 +1,4 @@
-"""Cuentas de los once métodos con dinero (1/01/2027; con viento y frío sumados; con frío raro, viento en contra universitario sin repetir los del frío raro, viento a favor en la MLB sin repetir los del calor, y gran favorito universitario). Uso: cinco.py → salida_cinco.json
+"""Cuentas de los diez métodos con dinero (1/01/2027; con viento y frío sumados; con frío raro, viento en contra universitario sin repetir los del frío raro; sin el viento a favor de la MLB desde el 2/01; y gran favorito universitario). Uso: cinco.py → salida_cinco.json
 n = apuestas por mes vistas en las dos o tres últimas temporadas. Prudente: ventaja del auditor (viento, árbitros, pista) o un tercio de la vista (descanso, calor, frío raro), en la línea segura.
 Pasado: la ventaja que dio la historia en la línea normal; no es una previsión. sd: duda sobre la ventaja prudente (compartida todo el año)."""
 import json, numpy as np
@@ -7,13 +7,12 @@ M = {  # importe, cuota segura, ventaja prudente, duda, cuota normal, ventaja de
  'arbitros': (50, 1.58, .025, .020, 1.88, .063, {11: 179, 12: 111, 1: 76, 2: 59, 3: 37}),   # 5 de cada 6: en 1 de cada 6 el trío se conoce tarde
  'pista':    (50, 1.62, .030, .025, 1.91, .126, {11: 24, 12: 4, 3: 23}),
  'descanso': (50, 1.55, .050, .050, 1.88, .183, {11: 26, 12: 12, 1: 25, 2: 49, 3: 19}),
- 'calor':    (50, 1.50, .050, .040, 1.92, .143, {4: 30, 5: 21, 6: 23, 7: 11, 8: 14, 9: 15}),
+ 'calor':    (50, 1.50, .035, .040, 1.92, .143, {4: 30, 5: 21, 6: 23, 7: 11, 8: 14, 9: 15}),
  'raro':     (50, 1.50, .050, .050, 1.88, .202, {2: 18, 3: 7, 4: 17, 5: 20, 6: 2}),
  'contra':   (50, 1.50, .065, .050, 1.88, .291, {2: 10, 3: 40, 4: 39, 5: 18}),   # 115 campos desde el 1/01
  'suma':     (50, 1.50, .045, .050, 1.88, .178, {2: 19, 3: 31, 4: 24, 5: 22}),   # viento y frío a medias, 1/01; con las normales del motor
  'primavera': (50, 1.52, .045, .050, 1.91, .207, {2: 9, 3: 38}),   # pretemporada de la MLB, 1/01: línea, temperatura y viento en una cuenta; un tercio de lo visto, menos
- 'cero':     (50, 1.50, .050, .050, 1.90, .178, {8: 4, 9: 31, 10: 4, 11: 6}),
- 'vuelo':    (50, 1.50, .035, .035, 1.92, .076, {4: 15, 5: 15, 6: 14, 7: 8, 8: 15, 9: 11})}
+ 'cero':     (50, 1.50, .050, .050, 1.90, .178, {8: 4, 9: 31, 10: 4, 11: 6})}   # calor: 2/01, baja de .050 a .035 (un tercio de lo visto al añadir 2022-23 y Bet365)
 r = np.random.default_rng(5); N = 20000
 def sim(modo, noche=1.0):
     T = np.zeros((N, 13)); met = {}

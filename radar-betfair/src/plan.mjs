@@ -62,6 +62,9 @@ export const PAUSA_MANUAL = {
   // 26/12/2026: señal muy fuerte con pocos casos en el ciego (38); se decide antes de que empiece
   BEISBOL_VIENTO: 'pausa manual: en examen, se decide antes de que empiece en febrero',
   // 1/01/2027 (scripts/comite/linea_rara): muy buena en tres años ya vistos; falta examinarla con partidos de 2027
+  // 2/01/2027 (scripts/comite/ola5/adelantador): con la cuota de salida de Bet365 pierde un 5,7 % en 2021-25 (337 partidos, repetido desde cero);
+  // ganaba por años anteriores a 2020 y por aperturas de ESPN que no eran de fiar. Sigue en papel.
+  BEISBOL_VUELO: 'pausa manual: pierde con las cuotas de salida de Bet365 de 2021-25; solo en papel',
   BEISBOL_FORMULA: 'pausa manual: en examen con partidos de 2027; solo en papel',
    NBA2_K2: 'pausa manual: esta temporada pierde (−10 % a ciegas en 66 picks y 0/4 reales); se sigue midiendo en papel',
   // 22/12/2026 (scripts/comite/tenis_fondo): el Elo solo pierde en ATP 2025-26 contra la apertura de las casas (−5 a −15 %); repetir el examen antes de apostar
