@@ -20609,7 +20609,7 @@
   "ciudad": null,
   "pais": "BGD",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20618,7 +20618,7 @@
   "ciudad": null,
   "pais": "MMR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20627,7 +20627,7 @@
   "ciudad": null,
   "pais": "MMR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20737,6 +20737,60 @@
   "lat": 41.3133,
   "lon": -105.5716,
   "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Al Dhafra Stadium (Madinat Zaid)|World|ARE": {
+  "nombre": "Al Dhafra Stadium (Madinat Zaid)",
+  "ciudad": "World",
+  "pais": "ARE",
+  "capacidad": 12000,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|MB Rouissat|DZA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "DZA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.9243,
+  "lon": 5.3502,
+  "fuente": "ciudad-equipo:Rouissat",
+  "cubierta": false
+ },
+ "equipo|US Biskra|DZA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "DZA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.8504,
+  "lon": 5.728,
+  "fuente": "ciudad-equipo:Biskra",
+  "cubierta": false
+ },
+ "equipo|ES Métlaoui|TUN": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "TUN",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 34.3208,
+  "lon": 8.4016,
+  "fuente": "ciudad-equipo:Metlaoui",
+  "cubierta": false
+ },
+ "equipo|SPD Radnicki Kragujevac|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
   "cubierta": true
  }
 }
