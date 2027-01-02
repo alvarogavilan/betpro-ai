@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T06:59:29Z",
+ "t": "2027-01-02T07:57:54Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,13 +107,13 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 43,
-   "football_match": 158,
+   "tennis_match": 48,
+   "football_match": 160,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
    "basketball_match": 162,
-   "horse_racing_race": 156,
-   "greyhound_racing_race": 46
+   "horse_racing_race": 168,
+   "greyhound_racing_race": 63
   },
   "2027-01-03": {
    "american_football_match": 13,
@@ -129,7 +129,8 @@
    "ice_hockey_match": 2
   },
   "2027-01-05": {
-   "american_football_match": 1
+   "american_football_match": 1,
+   "football_match": 1
   }
  },
  "con_prevision_por_dia": {
@@ -144,7 +145,7 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 353,
+  "2027-01-02": 379,
   "2027-01-03": 92,
   "2027-01-04": 10,
   "2027-01-05": 1
@@ -161,12 +162,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 606,
+  "2027-01-02": 629,
   "2027-01-03": 217,
   "2027-01-04": 13,
-  "2027-01-05": 1
+  "2027-01-05": 2
  },
- "eventos_con_resultado": 5916,
+ "eventos_con_resultado": 5936,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -337,51 +338,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 36,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 30,
-    "roi": 16.6,
-    "z": 0.79,
-    "acierto": 53.3,
-    "ganancia_u": 4.99,
-    "clv": -5.18,
-    "n_clv": 30
+    "n": 31,
+    "roi": 12.9,
+    "z": 0.62,
+    "acierto": 51.6,
+    "ganancia_u": 3.99,
+    "clv": -5.6,
+    "n_clv": 31
    },
    "cierre": {
-    "n": 25,
-    "roi": -0.5,
-    "z": -0.02,
-    "acierto": 44.0,
-    "ganancia_u": -0.13
+    "n": 26,
+    "roi": -4.4,
+    "z": -0.18,
+    "acierto": 42.3,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512987",
-     "nombre": "Chelmsford City vs Braintree Town",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.18,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 28.7,
-      "viento_mph": 17.8,
-      "racha_kmh": 65.9,
-      "lluvia_mm": 2.5,
-      "nieve_cm": 0.0,
-      "temp_c": 9.5,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
     {
      "ev": "45500061",
      "nombre": "Adelaide United vs Central Coast Mariners",
@@ -689,6 +668,28 @@
       "lluvia_previa_72h": 27.1,
       "lluvia_pendiente_mm": 13.5
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.86,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
     }
    ]
   },
@@ -702,51 +703,29 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 54,
-   "pendientes": 7,
+   "pendientes": 6,
    "sin_apuesta": {
     "sin mercado": 2
    },
    "anticipada": {
-    "n": 45,
-    "roi": -6.0,
-    "z": -0.35,
-    "acierto": 42.2,
-    "ganancia_u": -2.7,
-    "clv": -3.78,
-    "n_clv": 45
+    "n": 46,
+    "roi": -8.0,
+    "z": -0.48,
+    "acierto": 41.3,
+    "ganancia_u": -3.7,
+    "clv": -4.1,
+    "n_clv": 46
    },
    "cierre": {
-    "n": 50,
-    "roi": 2.2,
-    "z": 0.13,
-    "acierto": 42.0,
-    "ganancia_u": 1.09
+    "n": 51,
+    "roi": 0.2,
+    "z": 0.01,
+    "acierto": 41.2,
+    "ganancia_u": 0.09
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512987",
-     "nombre": "Chelmsford City vs Braintree Town",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 2.18,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 28.7,
-      "viento_mph": 17.8,
-      "racha_kmh": 65.9,
-      "lluvia_mm": 2.5,
-      "nieve_cm": 0.0,
-      "temp_c": 9.5,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
     {
      "ev": "45513059",
      "nombre": "Marine vs Southport",
@@ -1054,6 +1033,28 @@
       "lluvia_previa_72h": 27.1,
       "lluvia_pendiente_mm": 13.5
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.86,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
     }
    ]
   },
@@ -1067,23 +1068,23 @@
    "mercado": "ganador:empate",
    "lado": "empate",
    "senales": 17,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 14,
-    "roi": 16.6,
-    "z": 0.23,
-    "acierto": 21.4,
-    "ganancia_u": 2.32,
-    "clv": -6.56,
-    "n_clv": 14
+    "n": 15,
+    "roi": 8.8,
+    "z": 0.13,
+    "acierto": 20.0,
+    "ganancia_u": 1.32,
+    "clv": -6.58,
+    "n_clv": 15
    },
    "cierre": {
-    "n": 16,
-    "roi": 67.7,
-    "z": 0.76,
-    "acierto": 25.0,
-    "ganancia_u": 10.84
+    "n": 17,
+    "roi": 57.9,
+    "z": 0.69,
+    "acierto": 23.5,
+    "ganancia_u": 9.84
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1375,6 +1376,28 @@
      }
     },
     {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "Draw",
+     "mercado": "g3 None",
+     "cuota": 4.1,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
+    },
+    {
      "ev": "45525482",
      "nombre": "Cardiff Metropolitan vs Barry Town",
      "inicio": "2026-12-31T12:30:00Z",
@@ -1408,25 +1431,25 @@
    "mercado": "handicap_principal",
    "lado": "no_favorito",
    "senales": 17,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 11,
-    "roi": -24.2,
-    "z": -0.89,
-    "acierto": 36.4,
-    "ganancia_u": -2.66,
-    "clv": -3.83,
-    "n_clv": 11
+    "n": 12,
+    "roi": -15.2,
+    "z": -0.57,
+    "acierto": 41.7,
+    "ganancia_u": -1.83,
+    "clv": -3.9,
+    "n_clv": 12
    },
    "cierre": {
-    "n": 14,
-    "roi": -20.3,
-    "z": -0.77,
-    "acierto": 35.7,
-    "ganancia_u": -2.85
+    "n": 15,
+    "roi": -12.8,
+    "z": -0.5,
+    "acierto": 40.0,
+    "ganancia_u": -1.92
    },
    "pasa": false,
    "clv_apoya": false,
@@ -1672,6 +1695,28 @@
       "lluvia_previa_72h": 27.1,
       "lluvia_pendiente_mm": 13.5
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "Newcastle United Jets +0.5",
+     "mercado": "hc -0.5",
+     "cuota": 1.85,
+     "res": "g",
+     "g": 0.833,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
     }
    ]
   },
@@ -1788,52 +1833,30 @@
    "mercado": "total1p:1.5",
    "lado": "menos",
    "senales": 36,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 3,
     "sin precio": 2
    },
    "anticipada": {
-    "n": 26,
-    "roi": 8.0,
-    "z": 0.6,
-    "acierto": 73.1,
-    "ganancia_u": 2.08,
-    "clv": -5.72,
-    "n_clv": 26
+    "n": 27,
+    "roi": 4.0,
+    "z": 0.3,
+    "acierto": 70.4,
+    "ganancia_u": 1.08,
+    "clv": -6.04,
+    "n_clv": 27
    },
    "cierre": {
-    "n": 24,
-    "roi": -15.2,
-    "z": -0.92,
-    "acierto": 54.2,
-    "ganancia_u": -3.65
+    "n": 25,
+    "roi": -18.6,
+    "z": -1.15,
+    "acierto": 52.0,
+    "ganancia_u": -4.65
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511596",
-     "nombre": "Southend United vs AFC Hornchurch",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot1p 1.5",
-     "cuota": 1.56,
-     "res": "g",
-     "g": 0.549,
-     "tiempo": {
-      "viento_kmh": 28.5,
-      "viento_mph": 17.7,
-      "racha_kmh": 66.2,
-      "lluvia_mm": 2.7,
-      "nieve_cm": 0.0,
-      "temp_c": 10.6,
-      "humedad": 82,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45511599",
      "nombre": "Leicester vs AFC Wimbledon",
@@ -2141,6 +2164,28 @@
       "lluvia_previa_72h": 7.9,
       "lluvia_pendiente_mm": 6.3
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot1p 1.5",
+     "cuota": 1.65,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
     }
    ]
   },
@@ -2154,51 +2199,29 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 36,
-   "pendientes": 5,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin mercado": 1
    },
    "anticipada": {
-    "n": 30,
-    "roi": -27.6,
-    "z": -1.88,
-    "acierto": 46.7,
-    "ganancia_u": -8.29,
-    "clv": -3.58,
-    "n_clv": 30
+    "n": 31,
+    "roi": -25.3,
+    "z": -1.76,
+    "acierto": 48.4,
+    "ganancia_u": -7.85,
+    "clv": -3.3,
+    "n_clv": 31
    },
    "cierre": {
-    "n": 25,
-    "roi": -9.2,
-    "z": -0.55,
-    "acierto": 56.0,
-    "ganancia_u": -2.31
+    "n": 26,
+    "roi": -7.4,
+    "z": -0.46,
+    "acierto": 57.7,
+    "ganancia_u": -1.94
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45512987",
-     "nombre": "Chelmsford City vs Braintree Town",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "OVER",
-     "mercado": "tot 2.5",
-     "cuota": 1.09,
-     "res": "g",
-     "g": 0.088,
-     "tiempo": {
-      "viento_kmh": 28.7,
-      "viento_mph": 17.8,
-      "racha_kmh": 65.9,
-      "lluvia_mm": 2.5,
-      "nieve_cm": 0.0,
-      "temp_c": 9.5,
-      "humedad": 83,
-      "lluvia_previa_24h": 0.2,
-      "lluvia_previa_72h": 0.2,
-      "lluvia_pendiente_mm": 0.2
-     }
-    },
     {
      "ev": "45500061",
      "nombre": "Adelaide United vs Central Coast Mariners",
@@ -2506,6 +2529,28 @@
       "lluvia_previa_72h": 27.1,
       "lluvia_pendiente_mm": 13.5
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.45,
+     "res": "g",
+     "g": 0.441,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
+     }
     }
    ]
   },
@@ -2518,8 +2563,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 115,
-   "pendientes": 14,
+   "senales": 116,
+   "pendientes": 15,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 3
@@ -3780,49 +3825,27 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 28,
-   "pendientes": 8,
+   "pendientes": 7,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 20,
-    "roi": -44.1,
-    "z": -2.41,
-    "acierto": 25.0,
-    "ganancia_u": -8.83,
-    "clv": -11.5,
-    "n_clv": 19
+    "n": 21,
+    "roi": -46.8,
+    "z": -2.66,
+    "acierto": 23.8,
+    "ganancia_u": -9.83,
+    "clv": -12.3,
+    "n_clv": 20
    },
    "cierre": {
-    "n": 25,
-    "roi": -0.5,
-    "z": -0.02,
-    "acierto": 44.0,
-    "ganancia_u": -0.13
+    "n": 26,
+    "roi": -4.4,
+    "z": -0.18,
+    "acierto": 42.3,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45511572",
-     "nombre": "Blackburn vs Birmingham",
-     "inicio": "2026-12-26T15:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.92,
-     "res": "g",
-     "g": 0.902,
-     "tiempo": {
-      "viento_kmh": 28.1,
-      "viento_mph": 17.4,
-      "racha_kmh": 54.0,
-      "lluvia_mm": 0.6,
-      "nieve_cm": 0.0,
-      "temp_c": 6.3,
-      "humedad": 71,
-      "lluvia_previa_24h": 29.2,
-      "lluvia_previa_72h": 31.4,
-      "lluvia_pendiente_mm": 31.4
-     }
-    },
     {
      "ev": "45511653",
      "nombre": "Tranmere vs Accrington Stanley",
@@ -4130,6 +4153,28 @@
       "lluvia_previa_72h": 34.9,
       "lluvia_pendiente_mm": 37.9
      }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.54,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 19.6,
+      "viento_mph": 12.2,
+      "racha_kmh": 78.5,
+      "lluvia_mm": 11.2,
+      "nieve_cm": 0.0,
+      "temp_c": 16.2,
+      "humedad": 98,
+      "lluvia_previa_24h": 49.2,
+      "lluvia_previa_72h": 49.5,
+      "lluvia_pendiente_mm": 49.5
+     }
     }
    ]
   },
@@ -4143,52 +4188,30 @@
    "mercado": "total:2.5",
    "lado": "menos",
    "senales": 43,
-   "pendientes": 10,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin mercado": 3,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 29,
-    "roi": -25.5,
-    "z": -1.4,
-    "acierto": 37.9,
-    "ganancia_u": -7.39,
-    "clv": -9.73,
-    "n_clv": 29
+    "n": 30,
+    "roi": -28.0,
+    "z": -1.57,
+    "acierto": 36.7,
+    "ganancia_u": -8.39,
+    "clv": -10.34,
+    "n_clv": 30
    },
    "cierre": {
-    "n": 25,
-    "roi": -0.5,
-    "z": -0.02,
-    "acierto": 44.0,
-    "ganancia_u": -0.13
+    "n": 26,
+    "roi": -4.4,
+    "z": -0.18,
+    "acierto": 42.3,
+    "ganancia_u": -1.13
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45513128",
-     "nombre": "Virtus Entella vs Benevento",
-     "inicio": "2026-12-27T14:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.6,
-     "res": "g",
-     "g": 0.588,
-     "tiempo": {
-      "viento_kmh": 9.1,
-      "viento_mph": 5.7,
-      "racha_kmh": 25.2,
-      "lluvia_mm": 11.4,
-      "nieve_cm": 0.0,
-      "temp_c": 12.7,
-      "humedad": 79,
-      "lluvia_previa_24h": 1.3,
-      "lluvia_previa_72h": 1.3,
-      "lluvia_pendiente_mm": 1.3
-     }
-    },
     {
      "ev": "45518006",
      "nombre": "Arema vs Persita Tangerang",
@@ -4495,6 +4518,28 @@
       "lluvia_previa_24h": 6.0,
       "lluvia_previa_72h": 13.0,
       "lluvia_pendiente_mm": 11.1
+     }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.52,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 27.3,
+      "viento_mph": 17.0,
+      "racha_kmh": 62.3,
+      "lluvia_mm": 7.9,
+      "nieve_cm": 0.0,
+      "temp_c": 15.6,
+      "humedad": 96,
+      "lluvia_previa_24h": 28.0,
+      "lluvia_previa_72h": 31.5,
+      "lluvia_pendiente_mm": 31.5
      }
     }
    ]
@@ -5394,11 +5439,11 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 270,
+   "senales": 271,
    "pendientes": 2,
    "sin_apuesta": {
     "sin precio": 5,
-    "sin mercado": 23
+    "sin mercado": 24
    },
    "anticipada": {
     "n": 240,
@@ -5756,10 +5801,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 229,
+   "senales": 231,
    "pendientes": 11,
    "sin_apuesta": {
-    "sin mercado": 58,
+    "sin mercado": 60,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -5772,11 +5817,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 233,
-    "roi": -0.2,
-    "z": -0.03,
-    "acierto": 37.8,
-    "ganancia_u": -0.56
+    "n": 235,
+    "roi": -1.1,
+    "z": -0.12,
+    "acierto": 37.4,
+    "ganancia_u": -2.56
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6122,10 +6167,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 229,
+   "senales": 231,
    "pendientes": 11,
    "sin_apuesta": {
-    "sin mercado": 58,
+    "sin mercado": 60,
     "sin precio": 1
    },
    "anticipada": {
@@ -6138,11 +6183,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 233,
-    "roi": -23.8,
-    "z": -2.09,
-    "acierto": 17.2,
-    "ganancia_u": -55.39
+    "n": 235,
+    "roi": -22.5,
+    "z": -1.97,
+    "acierto": 17.4,
+    "ganancia_u": -52.77
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7252,11 +7297,11 @@
     "n_clv": 282
    },
    "cierre": {
-    "n": 442,
-    "roi": -17.2,
-    "z": -2.71,
-    "acierto": 31.4,
-    "ganancia_u": -75.8
+    "n": 446,
+    "roi": -16.9,
+    "z": -2.69,
+    "acierto": 31.6,
+    "ganancia_u": -75.33
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7967,10 +8012,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 857,
+   "senales": 860,
    "pendientes": 29,
    "sin_apuesta": {
-    "sin mercado": 379,
+    "sin mercado": 382,
     "sin precio": 1
    },
    "anticipada": {
@@ -8334,23 +8379,23 @@
    "mercado": "total:2.5",
    "lado": "mas",
    "senales": 11,
-   "pendientes": 3,
+   "pendientes": 2,
    "sin_apuesta": {},
    "anticipada": {
-    "n": 8,
-    "roi": -13.4,
-    "z": -0.4,
-    "acierto": 50.0,
-    "ganancia_u": -1.07,
-    "clv": -2.25,
-    "n_clv": 8
+    "n": 9,
+    "roi": -7.0,
+    "z": -0.23,
+    "acierto": 55.6,
+    "ganancia_u": -0.63,
+    "clv": -1.44,
+    "n_clv": 9
    },
    "cierre": {
-    "n": 2,
-    "roi": -18.2,
-    "z": -0.22,
-    "acierto": 50.0,
-    "ganancia_u": -0.36
+    "n": 3,
+    "roi": 0.3,
+    "z": 0.01,
+    "acierto": 66.7,
+    "ganancia_u": 0.01
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8529,6 +8574,28 @@
       "lluvia_previa_24h": 5.2,
       "lluvia_previa_72h": 10.5,
       "lluvia_pendiente_mm": 5.2
+     }
+    },
+    {
+     "ev": "45512956",
+     "nombre": "Wellington Phoenix vs Newcastle United Jets",
+     "inicio": "2027-01-02T04:00:00Z",
+     "sel": "OVER",
+     "mercado": "tot 2.5",
+     "cuota": 1.45,
+     "res": "g",
+     "g": 0.441,
+     "tiempo": {
+      "viento_kmh": 34.5,
+      "viento_mph": 21.4,
+      "racha_kmh": 77.4,
+      "lluvia_mm": 36.0,
+      "nieve_cm": 0.0,
+      "temp_c": 15.4,
+      "humedad": 95,
+      "lluvia_previa_24h": 39.3,
+      "lluvia_previa_72h": 44.6,
+      "lluvia_pendiente_mm": 42.7
      }
     }
    ]

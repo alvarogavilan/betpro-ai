@@ -21347,8 +21347,32 @@
   "ciudad": null,
   "pais": "MAR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
+  "cubierta": false
+ },
+ "equipo|SC Tzeirey Haifa|ISR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ISR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 32.813,
+  "lon": 34.9993,
+  "fuente": "ciudad-equipo:Haifa",
+  "cubierta": false
+ },
+ "Estádio Ilha do Retiro|Brazil|BRA": {
+  "nombre": "Estádio Ilha do Retiro",
+  "ciudad": "Brazil",
+  "pais": "BRA",
+  "capacidad": 35000,
+  "intentos": 1,
+  "v": 4,
+  "lat": -8.0628,
+  "lon": -34.9028,
+  "fuente": "wikipedia:Estádio Ilha do Retiro",
   "cubierta": false
  }
 }
