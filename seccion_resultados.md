@@ -1,6 +1,6 @@
 Actualizado automáticamente: 2027-01-02 (workflow laboratorio-futuro.yml; informe completo en la rama laboratorio-futuro-datos, informe.md).
 
-Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 457.
+Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ahora: 462.
 
 | hipótesis | n | ROI | z | CLV |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | FU-VIENTO-HANDICAP | 12 | -15.2 % | -0.6 | -3.9 % |
 | FU-LLUVIA-1P-U15 | 27 | +4.0 % | +0.3 | -6.0 % |
 | FU-CONTROL-INVERSO (control) | 31 | -25.3 % | -1.8 | -3.3 % |
-| FU-CONTROL-CALMA (control) | 93 | -2.5 % | -0.2 | -5.7 % |
+| FU-CONTROL-CALMA (control) | 94 | +0.4 % | +0.0 | -5.7 % |
 | AF-CONTROL-INVERSO (control) | 10 | -25.6 % | -0.8 | -3.1 % |
 | ANT72-FU-VIENTO-LLUVIA-U25 | 21 | -46.8 % | -2.7 | -12.3 % |
 | ANT48-FU-VIENTO-LLUVIA-U25 | 30 | -28.0 % | -1.6 | -10.3 % |
@@ -22,4 +22,4 @@ Ninguna hipótesis pasa todavía (n ≥ 60, ROI > 0, z > 1,65). Mayor n hasta ah
 | CA-LLUVIA-PENDIENTE-SEGUNDO | 35 | -19.9 % | -0.8 | -21.8 % |
 | CA-CONTROL-SECO-FAVORITO (control) | 296 | -23.9 % | -3.5 | -15.1 % |
 | GA-LLUVIA-FAVORITO | 43 | -32.4 % | -2.2 | -5.0 % |
-| GA-CONTROL-SECO-FAVORITO (control) | 457 | -21.3 % | -5.0 | -5.3 % |
+| GA-CONTROL-SECO-FAVORITO (control) | 462 | -22.0 % | -5.2 | -5.2 % |

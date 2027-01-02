@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T11:25:02Z",
+ "t": "2027-01-02T12:27:43Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,18 +107,18 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 77,
-   "football_match": 162,
+   "tennis_match": 80,
+   "football_match": 163,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
-   "basketball_match": 162,
-   "horse_racing_race": 186,
-   "greyhound_racing_race": 133
+   "basketball_match": 228,
+   "horse_racing_race": 192,
+   "greyhound_racing_race": 144
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 87,
-   "football_match": 36,
+   "tennis_match": 98,
+   "football_match": 37,
    "ice_hockey_match": 69,
    "rugby_union_match": 3,
    "basketball_match": 71,
@@ -127,11 +127,12 @@
   "2027-01-04": {
    "american_football_match": 1,
    "football_match": 12,
-   "ice_hockey_match": 2
+   "ice_hockey_match": 2,
+   "tennis_match": 1
   },
   "2027-01-05": {
    "american_football_match": 1,
-   "football_match": 6
+   "football_match": 14
   }
  },
  "con_prevision_por_dia": {
@@ -146,10 +147,10 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 434,
-  "2027-01-03": 145,
-  "2027-01-04": 10,
-  "2027-01-05": 5
+  "2027-01-02": 446,
+  "2027-01-03": 149,
+  "2027-01-04": 11,
+  "2027-01-05": 13
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -163,12 +164,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 713,
-  "2027-01-03": 289,
+  "2027-01-02": 799,
+  "2027-01-03": 300,
   "2027-01-04": 14,
-  "2027-01-05": 7
+  "2027-01-05": 14
  },
- "eventos_con_resultado": 6012,
+ "eventos_con_resultado": 6039,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -338,8 +339,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 36,
-   "pendientes": 4,
+   "senales": 39,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -703,8 +704,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 55,
-   "pendientes": 7,
+   "senales": 56,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin mercado": 2
    },
@@ -1833,10 +1834,10 @@
    ],
    "mercado": "total1p:1.5",
    "lado": "menos",
-   "senales": 36,
-   "pendientes": 4,
+   "senales": 39,
+   "pendientes": 6,
    "sin_apuesta": {
-    "sin mercado": 3,
+    "sin mercado": 4,
     "sin precio": 2
    },
    "anticipada": {
@@ -2199,8 +2200,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 36,
-   "pendientes": 4,
+   "senales": 39,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin mercado": 1
    },
@@ -2564,53 +2565,31 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 119,
+   "senales": 120,
    "pendientes": 18,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 3
    },
    "anticipada": {
-    "n": 93,
-    "roi": -2.5,
-    "z": -0.25,
-    "acierto": 51.6,
-    "ganancia_u": -2.3,
-    "clv": -5.68,
-    "n_clv": 92
+    "n": 94,
+    "roi": 0.4,
+    "z": 0.04,
+    "acierto": 52.1,
+    "ganancia_u": 0.39,
+    "clv": -5.73,
+    "n_clv": 93
    },
    "cierre": {
-    "n": 107,
-    "roi": -3.7,
-    "z": -0.36,
-    "acierto": 49.5,
-    "ganancia_u": -3.92
+    "n": 108,
+    "roi": -0.7,
+    "z": -0.07,
+    "acierto": 50.0,
+    "ganancia_u": -0.79
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45524016",
-     "nombre": "MC Alger vs JS Saoura",
-     "inicio": "2026-12-29T19:00:00Z",
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.54,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 3.7,
-      "viento_mph": 2.3,
-      "racha_kmh": 14.8,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 12.3,
-      "humedad": 88,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45520074",
      "nombre": "Al-Nassr Riyadh vs Al-Hilal Riyadh",
@@ -2914,6 +2893,28 @@
       "nieve_cm": 0.0,
       "temp_c": 16.2,
       "humedad": 53,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530419",
+     "nombre": "Dhaka Wanderers Club vs Rahmatganj MFS",
+     "inicio": "2027-01-02T08:30:00Z",
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 3.75,
+     "res": "g",
+     "g": 2.695,
+     "tiempo": {
+      "viento_kmh": 6.4,
+      "viento_mph": 4.0,
+      "racha_kmh": 19.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 22.9,
+      "humedad": 64,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -3273,8 +3274,8 @@
    ],
    "mercado": "total_principal",
    "lado": "mas",
-   "senales": 12,
-   "pendientes": 2,
+   "senales": 13,
+   "pendientes": 3,
    "sin_apuesta": {},
    "anticipada": {
     "n": 10,
@@ -3825,9 +3826,11 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 28,
+   "senales": 29,
    "pendientes": 7,
-   "sin_apuesta": {},
+   "sin_apuesta": {
+    "sin mercado": 1
+   },
    "anticipada": {
     "n": 21,
     "roi": -46.8,
@@ -4188,8 +4191,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 43,
-   "pendientes": 9,
+   "senales": 44,
+   "pendientes": 10,
    "sin_apuesta": {
     "sin mercado": 3,
     "sin precio": 1
@@ -4857,8 +4860,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 61,
-   "pendientes": 32,
+   "senales": 62,
+   "pendientes": 33,
    "sin_apuesta": {
     "sin mercado": 5
    },
@@ -4872,11 +4875,11 @@
     "n_clv": 24
    },
    "cierre": {
-    "n": 132,
-    "roi": -3.9,
-    "z": -0.4,
-    "acierto": 47.7,
-    "ganancia_u": -5.1
+    "n": 133,
+    "roi": -1.5,
+    "z": -0.15,
+    "acierto": 48.1,
+    "ganancia_u": -1.96
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5440,8 +5443,8 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 273,
-   "pendientes": 1,
+   "senales": 275,
+   "pendientes": 3,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 25
@@ -5818,11 +5821,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 245,
-    "roi": -4.0,
-    "z": -0.45,
-    "acierto": 36.7,
-    "ganancia_u": -9.72
+    "n": 247,
+    "roi": -4.7,
+    "z": -0.54,
+    "acierto": 36.4,
+    "ganancia_u": -11.72
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6184,11 +6187,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 245,
-    "roi": -22.9,
-    "z": -2.07,
-    "acierto": 17.6,
-    "ganancia_u": -56.14
+    "n": 247,
+    "roi": -23.5,
+    "z": -2.14,
+    "acierto": 17.4,
+    "ganancia_u": -58.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8013,141 +8016,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 874,
-   "pendientes": 21,
+   "senales": 880,
+   "pendientes": 16,
    "sin_apuesta": {
-    "sin mercado": 395,
+    "sin mercado": 401,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 457,
-    "roi": -21.3,
-    "z": -5.02,
-    "acierto": 30.4,
-    "ganancia_u": -97.49,
-    "clv": -5.32,
-    "n_clv": 421
+    "n": 462,
+    "roi": -22.0,
+    "z": -5.21,
+    "acierto": 30.1,
+    "ganancia_u": -101.49,
+    "clv": -5.18,
+    "n_clv": 426
    },
    "cierre": {
-    "n": 751,
-    "roi": -16.9,
-    "z": -4.29,
-    "acierto": 33.8,
-    "ganancia_u": -126.85
+    "n": 756,
+    "roi": -17.3,
+    "z": -4.42,
+    "acierto": 33.6,
+    "ganancia_u": -130.85
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45527982",
-     "nombre": "11:39",
-     "inicio": "2027-01-01T11:39:00Z",
-     "sel": "Sunset Silence",
-     "mercado": "win None",
-     "cuota": 1.53,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 16.6,
-      "viento_mph": 10.3,
-      "racha_kmh": 30.6,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.6,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527988",
-     "nombre": "13:13",
-     "inicio": "2027-01-01T13:13:00Z",
-     "sel": "Hurry Up Eric",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 17.0,
-      "viento_mph": 10.6,
-      "racha_kmh": 31.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 27.6,
-      "humedad": 37,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527986",
-     "nombre": "13:28",
-     "inicio": "2027-01-01T13:28:00Z",
-     "sel": "Aussie Brook",
-     "mercado": "win None",
-     "cuota": 2.52,
-     "res": "g",
-     "g": 1.49,
-     "tiempo": {
-      "viento_kmh": 17.0,
-      "viento_mph": 10.6,
-      "racha_kmh": 31.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 27.6,
-      "humedad": 37,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527980",
-     "nombre": "13:48",
-     "inicio": "2027-01-01T13:48:00Z",
-     "sel": "Suntory Lilac",
-     "mercado": "win None",
-     "cuota": 1.91,
-     "res": "g",
-     "g": 0.892,
-     "tiempo": {
-      "viento_kmh": 17.0,
-      "viento_mph": 10.6,
-      "racha_kmh": 31.3,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 27.6,
-      "humedad": 37,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527987",
-     "nombre": "14:03",
-     "inicio": "2027-01-01T14:03:00Z",
-     "sel": "Positano",
-     "mercado": "win None",
-     "cuota": 1.91,
-     "res": "n",
-     "g": 0.0,
-     "tiempo": {
-      "viento_kmh": 19.1,
-      "viento_mph": 11.8,
-      "racha_kmh": 34.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 26.9,
-      "humedad": 40,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45527261",
      "nombre": "17:06",
@@ -8167,6 +8060,28 @@
       "humedad": 85,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 2.1,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530319",
+     "nombre": "08:44",
+     "inicio": "2027-01-02T08:44:00Z",
+     "sel": "Mepunga Envy",
+     "mercado": "win None",
+     "cuota": 1.7,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 17.0,
+      "viento_mph": 10.5,
+      "racha_kmh": 42.5,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.6,
+      "humedad": 69,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
       "lluvia_pendiente_mm": 0.0
      }
     },
@@ -8253,6 +8168,28 @@
       "nieve_cm": 0.0,
       "temp_c": 17.2,
       "humedad": 64,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529493",
+     "nombre": "09:04",
+     "inicio": "2027-01-02T09:04:00Z",
+     "sel": "Ken Kaneki",
+     "mercado": "win None",
+     "cuota": 1.99,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 14.4,
+      "viento_mph": 8.9,
+      "racha_kmh": 39.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 16.0,
+      "humedad": 71,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 1.3,
       "lluvia_pendiente_mm": 0.0
@@ -8367,6 +8304,72 @@
       "lluvia_previa_72h": 4.2,
       "lluvia_pendiente_mm": 0.0
      }
+    },
+    {
+     "ev": "45529506",
+     "nombre": "08:32",
+     "inicio": "2027-01-02T08:32:00Z",
+     "sel": "Red Rock Bloom",
+     "mercado": "win None",
+     "cuota": 1.96,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 6.9,
+      "viento_mph": 4.3,
+      "racha_kmh": 23.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 28.2,
+      "humedad": 23,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529505",
+     "nombre": "08:53",
+     "inicio": "2027-01-02T08:53:00Z",
+     "sel": "Red Rock Cypress",
+     "mercado": "win None",
+     "cuota": 2.24,
+     "res": "n",
+     "g": 0.0,
+     "tiempo": {
+      "viento_kmh": 6.9,
+      "viento_mph": 4.3,
+      "racha_kmh": 23.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 28.2,
+      "humedad": 23,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45529509",
+     "nombre": "09:13",
+     "inicio": "2027-01-02T09:13:00Z",
+     "sel": "Paradise Fusion",
+     "mercado": "win None",
+     "cuota": 2.78,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.2,
+      "viento_mph": 4.5,
+      "racha_kmh": 18.4,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 26.3,
+      "humedad": 26,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
+      "lluvia_pendiente_mm": 0.0
+     }
     }
    ]
   },
@@ -8379,8 +8382,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "mas",
-   "senales": 11,
-   "pendientes": 2,
+   "senales": 14,
+   "pendientes": 5,
    "sin_apuesta": {},
    "anticipada": {
     "n": 9,
