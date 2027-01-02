@@ -14,8 +14,8 @@
 ENTRENO: hasta el 15/11/2026 · ELEGIR: 16/11–11/12 · CIEGO: desde el 12/12 hasta el final.
 Motivo del cambio: la fase A ya enseñó los RESULTADOS hasta el 11/12 (también los de diciembre), así que solo lo posterior al 11/12 sigue sin verse. El CIEGO se abre una vez y solo para lo que gane en ENTRENO y ELEGIR con z ≥ 1 en cada una y n ≥ 60 en cada una.
 Aprueba: CIEGO ROI ≥ 3 %, n ≥ 100, z por día ≥ 2 (Bonferroni por las que pasen).
-Compra: la señal se calcula con velas ya cerradas en el minuto m; se compra en la vela m+1 al precio del VENDEDOR de cierre (si no hay vela nueva, el último conocido), pagando p + 0,07·p·(1−p). Solo se compra «sí» del propio lado (no se usa 1 − comprador del otro, aunque sea más barato, salvo nota). Horquilla ≤ 0,10 y 0,05 ≤ p ≤ 0,95. Una apuesta por partido y variante.
-Precio previo: última vela cerrada 2 min antes de la hora programada; «precio medio» = (comprador+vendedor)/2, normalizado entre los dos lados.
+Compra: la señal se calcula con velas ya cerradas en el minuto m; se compra en la vela m+1 al precio del VENDEDOR de cierre (la vela debe traer comprador, vendedor y volumen > 0; si no, no hay apuesta; en las previas se esperan hasta 5 velas), pagando p + 0,07·p·(1−p). Solo se compra «sí» del propio lado (no se usa 1 − comprador del otro, aunque sea más barato, salvo nota). Horquilla ≤ 0,10 y 0,05 ≤ p ≤ 0,95. Una apuesta por partido y variante.
+Precio previo: última vela cerrada 6 min antes de la hora programada (cambiado el 2/01 antes de ver precios; ver PROTOCOLO_FUTBOL.md, punto 8); «precio medio» = (comprador+vendedor)/2, normalizado entre los dos lados.
 Anulados (resultado «scalar») fuera. ROI = media(ganancia)/media(coste); z agrupada por día de Nueva York.
 Trampas a comprobar: hora de inicio retrasada (comparar hora programada, hito y primer movimiento), velas vacías, precio tras el final colado, partidos repetidos.
 

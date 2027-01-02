@@ -1,0 +1,39 @@
+# Fútbol esport en Kalshi (KXESOCCERGAME: local / empate / visitante) — protocolo congelado el 2/01/2027, ANTES de ver ningún precio
+Programa: `prog/faseb_futbol.py` (88 variantes). Huella en `congelado.sha`. Cualquier cambio posterior se anota aquí con su motivo y se cuenta como variante nueva.
+
+## 1. Lo que ya es un HECHO (sin cuota)
+**De la ola 5 (Battle, 139.976 partidos 2022-26 y diciembre):** empatados al descanso acaban en empate más de lo que dice el cálculo simple (0-0: 33,7 % frente a 26,6 %; 1-1: 31,6 % frente a 25,8 %; 2-2: 29,8 % frente a 24,9 %); ganando por uno también (1-0: 25,1 % frente a 19,8 %; 2-1: 24,6 % frente a 19,6 %); el que pierde por 2-3 remonta más la 2.ª parte. El empate por jugador se repite en Battle; en Valhalla no (z 0,23) y en Valkyrie no estaba claro (0,94), con solo 12 días.
+**Nuevo, con resultados de Kalshi (29.493 partidos, 7/10–11/12; `prog/futbol_hechos.py`):** NO hay jugadores de Battle (1 nombre de 179); están los 24 de Valkyrie y 54 de los 67 de Valhalla (89 % de las participaciones). Empate: 15,9 %. El índice de empate por jugador SÍ se repite aquí: correlación +0,53 entre mitades (57 jugadores). Índice aprendido con los 15.000 primeros y medido en los 14.493 siguientes: tercio bajo 14,9 % de empates, tercio alto 18,2 %, 10 % más alto 23,6 % (esperado por igualdad de fuerzas 15,2–16,0 %). Pareja: alta 19,4 %, baja 15,9 %. El partido se cierra a los 12,4 min de mediana desde la hora programada.
+OJO: esos resultados ya se han visto hasta el 11/12. Lo que no se ha visto es NINGÚN precio, ni resultados desde el 12/12.
+
+## 2. Datos y trampas
+Marcador por partes y velas de 1 minuto. Anulados o sin un único ganador: fuera. El marcador por partes llega sin hora: el del descanso se usa solo desde el minuto TH, el primero (8 a 11) en que, en ENTRENO, el que gana por 2+ al descanso vale más que antes del partido en ≥ 95 % de los casos (no mira ganancias). Además, en cada partido con ventaja se exige que el precio del que gana haya subido; así un partido retrasado no cuela un marcador del futuro. Repetición obligada con TH+1 y TH+2.
+Retraso del inicio, velas viejas y precio posterior al final: se exige la vela exacta y volumen. Los empatados al descanso no tienen ese filtro: se comprueban aparte, repitiendo solo con partidos sin salto ≥ 0,10 pendiente tras TH+1.
+Orientación local/visitante del marcador: una sola para todos, por mayoría en ENTRENO.
+
+## 3. Tramos por número de partidos (fecha de inicio)
+ENTRENO: partidos 1–15.000 (hasta el 10/11). ELEGIR: del 15.001 al último del 11/12 (≈14.500). CIEGO: desde el 12/12 (≈9.000–10.000).
+Índices: en ENTRENO, solo con partidos ya terminados; en ELEGIR, congelado con ENTRENO; en CIEGO, congelado con lo anterior al 12/12. Índice de jugador = (empates + 30·B)/(esperados + 30), media de los dos, dividido entre B; esperado según igualdad de Elo (coeficientes −1,627 y −0,22, ajustados en ENTRENO). Mínimo 10 empates esperados por jugador; pareja, 3 (encogido 15). Cortes: tercios y 90 % de ENTRENO.
+No se usan los resultados de /home/user/ag_datos/esoccer: solo traen el total de goles y empiezan el 8/12.
+
+## 4. Compra
+Siempre en la primera vela POSTERIOR a la señal, al precio del vendedor, comisión 0,07·p·(1−p); la vela debe traer vendedor Y comprador y volumen > 0; horquilla ≤ 0,08; precio entre 0,03 y 0,97. Directo: exactamente la vela siguiente, o no hay apuesta. Previas: señal 6 min antes, hasta 5 velas de espera (siempre antes del inicio). «NO empate» = 1 − comprador del empate. Precio medio que da la señal: velas de ≤ 3 min de edad (1 min en goles y final; 10 antes del partido).
+Se informa además: cuota decimal equivalente (1/precio pagado) y lo que quedaría en una casa que pusiera el mismo precio medio con margen del 6 % y del 8 % (orientativo: no es la cuota de Bet365).
+
+## 5. Variantes (88)
+**Previas (34).** A1 empate con índice en tercio alto · A2 en el 10 % más alto · A3 pareja en tercio alto · A4 NO empate con índice bajo · A5 precio × índice supera el coste en 0 y 0,02 (2) · B favorito, no favorito y empate por tramo del favorito <,50 / ,50-,60 / ,60-,70 / ≥,70 (12) · C los tres por tramos de 6 h de Nueva York (12) · D cruce repetido en 12 h: ganador, perdedor, empate tras empate, empate tras no empate (4).
+**Descanso, minuto TH (26).** E 0-0, 1-1 y 2-2+: empate, favorito previo, no favorito (9); 1-0, 2-1, 3-2+ y por dos: el que gana, empate, el que pierde (12); por tres o más: el que gana y el que pierde (2). F empatados con índice alto → empate; con índice bajo → NO empate; uno arriba con índice alto → empate (3).
+**Tras gol (18).** Primer salto del precio de un lado ≥ 0,10 o ≥ 0,20 en un minuto con caída del otro; compra 1, 2 o 3 velas después; el que marca, empate, el que encaja.
+**Final (10).** Minutos 8 y 10: el que pasa de 0,80 y de 0,90, el que está por debajo de 0,15, y con ninguno por encima de 0,55: empate y el mejor de los dos.
+
+## 6. Listón
+Pasa a CIEGO: en ENTRENO y ELEGIR, n ≥ 100, ROI > 0 y z por día ≥ 1 en las dos. El CIEGO se abre UNA vez con la palabra `ABRE`.
+Aprueba: CIEGO n ≥ 100, ROI ≥ 3 % y z por día ≥ el mayor de 2,5 y el listón del barajado (percentil 95 del máximo entre las que pasan, cambiando el signo de días enteros 5.000 veces). Se informa también de cuántas pasarían por azar.
+Lo que apruebe se intenta tumbar: un céntimo peor, una vela más tarde, sin los 5 mejores días ni los 3 mejores jugadores, barajado dentro del mismo día, cada liga (Valkyrie, Valhalla, resto), TH+1 y TH+2, y cuántos contratos había en la vela.
+Más de +15 %: se busca el fallo antes de contarlo.
+
+## 7. Prueba del motor con mercado inventado (39.493 partidos, precios justos ± 1,5 céntimos)
+Justo: 88 variantes, 0 pasan (el favorito pierde un 2–8 %, que es la horquilla más la comisión). Por azar y sin costes pasarían unas 2. Con una trampa puesta a propósito (empate previo un 30 % barato): pasan 14, todas de empate previo, y el CIEGO inventado aprueba 13. El motor ve lo que hay y no inventa. Las 5 variantes del minuto 10 no se pudieron probar: el inventado acaba ahí.
+
+## 8. Cambios en baloncesto, también antes de ver precios
+`motor.py` y `faseb.py`: mismas exigencias de vela (posterior, dos puntas, volumen > 0); señal previa 6 min antes en vez de 2; el marcador se orienta igual para todos en vez de quitar los partidos incoherentes con el resultado (eso miraba el final). Mercado inventado: 54 variantes, 0 pasan.

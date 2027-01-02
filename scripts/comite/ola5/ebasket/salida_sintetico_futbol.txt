@@ -1,0 +1,103 @@
+partidos 39493 {} tramos [15000 14493 10000] con marcador 39493
+marcador coherente con el resultado 1.000
+cortes índice jugador [0.974 1.024 1.068] pareja [0.962 1.043] con precio previo 39493
+min 8 sube el que gana por 2+: 0.970 4206
+TH 8
+
+== PREVIAS
+A1 empate, índice de jugadores en el tercio alto             n 4071  -10.7% z-3.48 acierta 19.7 cuota  4.78 casa6  -4.3 casa8  -6.0 | n 3565  -13.1% z-4.55 acierta 19.1 cuota  4.80 casa6  -6.8 casa8  -8.5 
+A2 empate, índice en el 10 % más alto                        n 1222   -7.3% z-1.35 acierta 20.5 cuota  4.76 casa6  -0.6 casa8  -2.5 | n 1146  -12.9% z-2.61 acierta 19.1 cuota  4.81 casa6  -6.6 casa8  -8.3 
+A3 empate, índice de la pareja en el tercio alto             n 3590  -11.2% z-3.55 acierta 19.6 cuota  4.79 casa6  -4.7 casa8  -6.5 | n 2512   -8.7% z-2.12 acierta 20.0 cuota  4.81 casa6  -2.1 casa8  -3.9 
+A4 NO empate, índice en el tercio bajo                       n 4074   -3.0% z-3.96 acierta 80.6 cuota  1.22 casa6  -5.6 casa8  -7.4 | n 3203   -2.8% z-4.06 acierta 80.8 cuota  1.22 casa6  -5.4 casa8  -7.2 
+A5 empate, precio × índice supera el coste en 0.0            n   55  +17.7% z+1.10 acierta 27.3 cuota  4.55 casa6 +25.6 casa8 +23.3 | n   12  +33.7% z+0.66 acierta 33.3 cuota  4.23 casa6 +41.9 casa8 +39.2 
+A5 empate, precio × índice supera el coste en 0.02           n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+B favorito 0-0.5                                             n 9378   -7.4% z-5.62 acierta 44.8 cuota  2.14 casa6  -6.4 casa8  -8.2 | n 9070   -7.8% z-8.26 acierta 44.7 cuota  2.14 casa6  -6.8 casa8  -8.6 
+B no favorito (favorito 0-0.5)                               n 9374   -6.9% z-4.92 acierta 35.1 cuota  2.77 casa6  -4.3 casa8  -6.1 | n 9069   -7.1% z-6.39 acierta 35.0 cuota  2.77 casa6  -4.5 casa8  -6.3 
+B empate (favorito 0-0.5)                                    n 9375  -12.7% z-6.94 acierta 20.1 cuota  4.58 casa6  -6.7 casa8  -8.4 | n 9064  -11.5% z-7.15 acierta 20.3 cuota  4.59 casa6  -5.4 casa8  -7.2 
+B favorito 0.5-0.6                                           n 3794   -5.2% z-3.77 acierta 58.0 cuota  1.68 casa6  -5.7 casa8  -7.4 | n 3650   -5.8% z-4.93 acierta 57.7 cuota  1.68 casa6  -6.2 casa8  -7.9 
+B no favorito (favorito 0.5-0.6)                             n 3793   -9.4% z-3.56 acierta 23.4 cuota  4.08 casa6  -4.2 casa8  -5.9 | n 3650   -9.1% z-3.65 acierta 23.5 cuota  4.08 casa6  -3.8 casa8  -5.6 
+B empate (favorito 0.5-0.6)                                  n 3794  -11.7% z-3.75 acierta 18.7 cuota  5.00 casa6  -4.9 casa8  -6.6 | n 3650  -10.6% z-3.73 acierta 18.9 cuota  5.00 casa6  -3.7 casa8  -5.5 
+B favorito 0.6-0.7                                           n 1828   -4.2% z-2.80 acierta 66.6 cuota  1.47 casa6  -5.5 casa8  -7.2 | n 1770   -2.2% z-1.13 acierta 68.0 cuota  1.47 casa6  -3.5 casa8  -5.3 
+B no favorito (favorito 0.6-0.7)                             n 1827  -11.4% z-2.31 acierta 16.9 cuota  5.56 casa6  -3.6 casa8  -5.4 | n 1772  -14.0% z-3.36 acierta 16.4 cuota  5.56 casa6  -6.4 casa8  -8.2 
+B empate (favorito 0.6-0.7)                                  n 1828  -13.2% z-2.35 acierta 16.5 cuota  5.56 casa6  -5.5 casa8  -7.3 | n 1772  -17.9% z-3.56 acierta 15.6 cuota  5.56 casa6 -10.6 casa8 -12.3 
+B favorito 0.7-1                                             n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+B no favorito (favorito 0.7-1)                               n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+B empate (favorito 0.7-1)                                    n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+C 0-6 h NY favorito                                          n 3734   -4.7% z-2.83 acierta 51.5 cuota  1.91 casa6  -4.5 casa8  -6.2 | n 3491   -5.7% z-5.56 acierta 51.0 cuota  1.91 casa6  -5.5 casa8  -7.2 
+C 0-6 h NY no favorito                                       n 3733   -7.7% z-2.99 acierta 30.1 cuota  3.21 casa6  -4.3 casa8  -6.0 | n 3492  -10.1% z-4.50 acierta 29.2 cuota  3.23 casa6  -6.7 casa8  -8.4 
+C 0-6 h NY empate                                            n 3734  -16.5% z-4.86 acierta 18.4 cuota  4.79 casa6 -10.4 casa8 -12.1 | n 3489  -10.5% z-3.29 acierta 19.8 cuota  4.78 casa6  -4.0 casa8  -5.8 
+C 6-12 h NY favorito                                         n 3940   -8.4% z-5.89 acierta 49.6 cuota  1.91 casa6  -8.2 casa8  -9.9 | n 3816   -4.3% z-3.11 acierta 51.8 cuota  1.91 casa6  -4.1 casa8  -5.9 
+C 6-12 h NY no favorito                                      n 3938   -7.0% z-3.43 acierta 30.2 cuota  3.22 casa6  -3.5 casa8  -5.3 | n 3816   -8.3% z-3.63 acierta 29.8 cuota  3.22 casa6  -4.8 casa8  -6.6 
+C 6-12 h NY empate                                           n 3939   -8.4% z-3.20 acierta 20.2 cuota  4.78 casa6  -1.7 casa8  -3.6 | n 3815  -16.5% z-5.19 acierta 18.4 cuota  4.80 casa6 -10.4 casa8 -12.1 
+C 12-18 h NY favorito                                        n 3647   -6.5% z-4.11 acierta 50.6 cuota  1.91 casa6  -6.3 casa8  -8.0 | n 3604   -7.2% z-5.48 acierta 50.6 cuota  1.90 casa6  -7.0 casa8  -8.7 
+C 12-18 h NY no favorito                                     n 3646  -10.3% z-3.57 acierta 29.2 cuota  3.22 casa6  -6.9 casa8  -8.6 | n 3604   -6.3% z-2.79 acierta 30.2 cuota  3.25 casa6  -2.7 casa8  -4.5 
+C 12-18 h NY empate                                          n 3647   -8.3% z-2.34 acierta 20.3 cuota  4.78 casa6  -1.6 casa8  -3.5 | n 3606  -12.4% z-4.71 acierta 19.2 cuota  4.80 casa6  -6.0 casa8  -7.7 
+C 18-24 h NY favorito                                        n 3679   -5.4% z-3.60 acierta 51.5 cuota  1.90 casa6  -5.2 casa8  -7.0 | n 3579   -8.3% z-5.34 acierta 49.7 cuota  1.90 casa6  -8.1 casa8  -9.8 
+C 18-24 h NY no favorito                                     n 3677   -6.1% z-2.72 acierta 30.3 cuota  3.25 casa6  -2.4 casa8  -4.3 | n 3579   -7.3% z-3.11 acierta 30.1 cuota  3.23 casa6  -3.8 casa8  -5.5 
+C 18-24 h NY empate                                          n 3677  -17.0% z-7.36 acierta 18.3 cuota  4.79 casa6 -11.0 casa8 -12.7 | n 3576   -8.2% z-2.47 acierta 20.2 cuota  4.79 casa6  -1.5 casa8  -3.3 
+D cruce repetido: ganador del anterior                       n10605   -6.4% z-7.39 acierta 40.6 cuota  2.39 casa6  -4.9 casa8  -6.7 | n10473   -6.4% z-6.78 acierta 40.7 cuota  2.38 casa6  -5.0 casa8  -6.7 
+D cruce repetido: perdedor del anterior                      n10604   -6.6% z-5.70 acierta 40.4 cuota  2.40 casa6  -5.1 casa8  -6.9 | n10474   -7.8% z-6.68 acierta 39.8 cuota  2.41 casa6  -6.3 casa8  -8.1 
+D cruce repetido: empate tras empate                         n 2536   -3.7% z-0.90 acierta 21.2 cuota  4.79 casa6  +3.3 casa8  +1.4 | n 2499  -13.1% z-3.60 acierta 19.1 cuota  4.80 casa6  -6.8 casa8  -8.5 
+D cruce repetido: empate tras no empate                      n10604  -14.0% z-8.70 acierta 19.0 cuota  4.78 casa6  -7.7 casa8  -9.4 | n10469  -11.4% z-7.84 acierta 19.5 cuota  4.79 casa6  -5.0 casa8  -6.7 
+
+== DESCANSO (marcador de la 1.ª parte)
+E 0-0 → empate                                               n 1451   -9.4% z-3.06 acierta 32.2 cuota  2.92 casa6  -7.3 casa8  -9.0 | n 1443   -7.7% z-2.65 acierta 33.5 cuota  2.85 casa6  -5.6 casa8  -7.4 
+E 0-0 → favorito previo                                      n 1330   -5.0% z-1.59 acierta 39.0 cuota  2.50 casa6  -4.3 casa8  -6.1 | n 1301   -7.3% z-2.83 acierta 36.7 cuota  2.59 casa6  -6.5 casa8  -8.2 
+E 0-0 → no favorito previo                                   n 1335   -6.4% z-2.00 acierta 29.2 cuota  3.30 casa6  -4.2 casa8  -6.0 | n 1304   -5.1% z-2.09 acierta 31.1 cuota  3.14 casa6  -3.3 casa8  -5.0 
+E 1-1 → empate                                               n 1386   -6.6% z-2.13 acierta 32.6 cuota  2.98 casa6  -4.2 casa8  -5.9 | n 1382  -10.8% z-3.25 acierta 30.4 cuota  3.05 casa6  -8.3 casa8 -10.0 
+E 1-1 → favorito previo                                      n 1259   -5.5% z-1.95 acierta 38.6 cuota  2.52 casa6  -4.7 casa8  -6.5 | n 1199   -5.4% z-1.64 acierta 39.3 cuota  2.47 casa6  -4.8 casa8  -6.6 
+E 1-1 → no favorito previo                                   n 1252  -10.0% z-3.28 acierta 29.8 cuota  3.11 casa6  -8.3 casa8 -10.0 | n 1164   -7.0% z-2.05 acierta 30.8 cuota  3.11 casa6  -5.2 casa8  -7.0 
+E 2-2 o más → empate                                         n  445  -15.5% z-2.76 acierta 29.0 cuota  3.03 casa6 -13.2 casa8 -14.8 | n  424  -10.3% z-1.44 acierta 29.5 cuota  3.17 casa6  -7.5 casa8  -9.2 
+E 2-2 o más → favorito previo                                n  395   -3.3% z-0.68 acierta 39.7 cuota  2.50 casa6  -2.5 casa8  -4.3 | n  395   -9.0% z-1.41 acierta 39.5 cuota  2.36 casa6  -8.7 casa8 -10.4 
+E 2-2 o más → no favorito previo                             n  408   -4.3% z-0.95 acierta 32.1 cuota  3.07 casa6  -2.6 casa8  -4.4 | n  342   +1.3% z+0.24 acierta 35.4 cuota  2.95 casa6  +2.9 casa8  +1.0 
+E 1-0 → el que gana                                          n 1742   -3.4% z-2.79 acierta 69.5 cuota  1.41 casa6  -5.5 casa8  -7.2 | n 1587   -3.0% z-2.07 acierta 70.5 cuota  1.40 casa6  -5.1 casa8  -6.9 
+E 1-0 → empate                                               n 2127  -12.9% z-3.86 acierta 18.7 cuota  4.89 casa6  -7.0 casa8  -8.7 | n 1937  -12.5% z-2.79 acierta 18.6 cuota  4.94 casa6  -6.5 casa8  -8.2 
+E 1-0 → el que pierde                                        n 1479  -20.5% z-4.48 acierta  9.5 cuota  8.77 casa6  -9.2 casa8 -10.9 | n 1328  -21.9% z-4.40 acierta  9.3 cuota  8.79 casa6 -10.9 casa8 -12.5 
+E 2-1 → el que gana                                          n  884   -2.8% z-1.56 acierta 70.8 cuota  1.39 casa6  -5.0 casa8  -6.7 | n  828   -3.3% z-1.81 acierta 70.0 cuota  1.40 casa6  -5.4 casa8  -7.1 
+E 2-1 → empate                                               n 1040  -10.1% z-1.72 acierta 19.1 cuota  4.92 casa6  -4.0 casa8  -5.8 | n  981   -7.8% z-1.41 acierta 20.2 cuota  4.79 casa6  -1.8 casa8  -3.6 
+E 2-1 → el que pierde                                        n  707  -17.4% z-2.05 acierta 10.3 cuota  8.40 casa6  -6.3 casa8  -8.1 | n  712   -8.9% z-1.17 acierta 11.2 cuota  8.53 casa6  +3.6 casa8  +1.7 
+E 3-2 o más, por uno → el que gana                           n  166   -4.0% z-1.26 acierta 71.1 cuota  1.37 casa6  -6.2 casa8  -8.0 | n  164   -7.3% z-1.74 acierta 65.9 cuota  1.43 casa6  -9.2 casa8 -10.9 
+E 3-2 o más, por uno → empate                                n  216  -17.4% z-1.99 acierta 16.7 cuota  5.21 casa6 -11.2 casa8 -12.8 | n  190   -8.6% z-0.69 acierta 18.9 cuota  5.06 casa6  -2.2 casa8  -4.0 
+E 3-2 o más, por uno → el que pierde                         n  145  -15.7% z-0.83 acierta 11.0 cuota  8.02 casa6  -5.1 casa8  -6.9 | n  119   -7.6% z-0.45 acierta 14.3 cuota  6.77 casa6  +1.5 casa8  -0.3 
+E por dos → el que gana                                      n  820   -2.3% z-1.25 acierta 77.9 cuota  1.27 casa6  -5.0 casa8  -6.7 | n  807   -2.9% z-1.77 acierta 77.1 cuota  1.27 casa6  -5.5 casa8  -7.3 
+E por dos → empate                                           n 1289  -15.8% z-2.42 acierta 12.0 cuota  7.37 casa6  -6.0 casa8  -7.7 | n 1230  -14.4% z-2.04 acierta 12.4 cuota  7.30 casa6  -4.4 casa8  -6.2 
+E por dos → el que pierde                                    n  496  -19.0% z-1.48 acierta  9.1 cuota  9.40 casa6  -6.3 casa8  -8.0 | n  502  -20.5% z-1.90 acierta  8.8 cuota  9.55 casa6  -7.8 casa8  -9.5 
+E por tres o más → el que gana                               n  123   -6.9% z-1.37 acierta 78.0 cuota  1.20 casa6  -9.8 casa8 -11.5 | n   94   -2.1% z-0.65 acierta 81.9 cuota  1.21 casa6  -5.0 casa8  -6.8 
+E por tres o más → el que pierde                             n   51  -31.5% z-1.04 acierta  9.8 cuota  7.32 casa6 -24.0 casa8 -25.4 | n   41  -28.5% z-0.71 acierta  7.3 cuota 10.30 casa6 -15.9 casa8 -17.5 
+F empatados al descanso, índice alto → empate                n  884   -9.9% z-2.67 acierta 32.8 cuota  2.85 casa6  -7.8 casa8  -9.5 | n  790   -7.3% z-2.06 acierta 31.6 cuota  3.05 casa6  -4.7 casa8  -6.5 
+F empatados al descanso, índice bajo → NO empate             n  782   -4.3% z-1.84 acierta 66.0 cuota  1.48 casa6  -5.9 casa8  -7.6 | n  662   -1.8% z-0.73 acierta 66.3 cuota  1.51 casa6  -3.3 casa8  -5.1 
+F uno arriba, índice alto → empate                           n  940  -13.8% z-2.39 acierta 18.8 cuota  4.79 casa6  -8.3 casa8 -10.0 | n  789  -14.9% z-1.86 acierta 18.3 cuota  4.89 casa6  -9.1 casa8 -10.8 
+
+== TRAS UN GOL (salto del precio en un minuto; primer salto del partido)
+G salto ≥ 0.1, compra 1 vela(s) después → el que marca       n11020   -3.8% z-6.51 acierta 65.8 cuota  1.49 casa6  -5.4 casa8  -7.1 | n10473   -4.5% z-7.80 acierta 65.2 cuota  1.49 casa6  -6.0 casa8  -7.8 
+G salto ≥ 0.1, compra 1 vela(s) después → empate             n11107  -12.9% z-7.12 acierta 17.8 cuota  5.17 casa6  -6.0 casa8  -7.8 | n10697  -13.2% z-8.30 acierta 17.6 cuota  5.20 casa6  -6.3 casa8  -8.1 
+G salto ≥ 0.1, compra 1 vela(s) después → el que encaja      n10252  -12.0% z-7.47 acierta 17.3 cuota  5.33 casa6  -5.3 casa8  -7.0 | n 9886   -9.9% z-4.77 acierta 18.1 cuota  5.23 casa6  -3.2 casa8  -5.0 
+G salto ≥ 0.1, compra 2 vela(s) después → el que marca       n10272   -3.9% z-6.10 acierta 64.0 cuota  1.53 casa6  -5.5 casa8  -7.2 | n 9678   -4.7% z-7.67 acierta 63.2 cuota  1.54 casa6  -6.2 casa8  -7.9 
+G salto ≥ 0.1, compra 2 vela(s) después → empate             n10630  -14.7% z-7.54 acierta 17.8 cuota  5.06 casa6  -8.3 casa8 -10.0 | n10111  -12.4% z-8.77 acierta 18.1 cuota  5.09 casa6  -5.8 casa8  -7.6 
+G salto ≥ 0.1, compra 2 vela(s) después → el que encaja      n 9364  -12.0% z-7.14 acierta 18.8 cuota  4.89 casa6  -6.2 casa8  -8.0 | n 8935   -9.3% z-5.68 acierta 19.6 cuota  4.83 casa6  -3.5 casa8  -5.3 
+G salto ≥ 0.1, compra 3 vela(s) después → el que marca       n 9141   -3.5% z-5.22 acierta 62.3 cuota  1.58 casa6  -5.1 casa8  -6.8 | n 8726   -4.5% z-7.04 acierta 61.2 cuota  1.59 casa6  -6.0 casa8  -7.7 
+G salto ≥ 0.1, compra 3 vela(s) después → empate             n 9777  -11.7% z-5.43 acierta 19.0 cuota  4.89 casa6  -5.5 casa8  -7.2 | n 9304  -13.0% z-11.01 acierta 18.9 cuota  4.84 casa6  -7.0 casa8  -8.7 
+G salto ≥ 0.1, compra 3 vela(s) después → el que encaja      n 8188  -12.4% z-7.22 acierta 20.7 cuota  4.41 casa6  -7.8 casa8  -9.5 | n 7836   -8.8% z-4.58 acierta 21.5 cuota  4.42 casa6  -4.0 casa8  -5.8 
+G salto ≥ 0.2, compra 1 vela(s) después → el que marca       n 9258   -4.0% z-6.19 acierta 66.6 cuota  1.47 casa6  -5.7 casa8  -7.4 | n 8821   -4.4% z-7.36 acierta 66.1 cuota  1.47 casa6  -6.1 casa8  -7.8 
+G salto ≥ 0.2, compra 1 vela(s) después → empate             n 9551  -12.6% z-6.49 acierta 18.3 cuota  5.03 casa6  -6.0 casa8  -7.8 | n 9133  -12.8% z-7.94 acierta 18.2 cuota  5.05 casa6  -6.2 casa8  -8.0 
+G salto ≥ 0.2, compra 1 vela(s) después → el que encaja      n 8437  -11.3% z-6.37 acierta 16.0 cuota  5.83 casa6  -3.5 casa8  -5.3 | n 8129  -10.2% z-4.70 acierta 16.4 cuota  5.75 casa6  -2.5 casa8  -4.3 
+G salto ≥ 0.2, compra 2 vela(s) después → el que marca       n 8285   -4.3% z-5.73 acierta 63.9 cuota  1.52 casa6  -5.9 casa8  -7.7 | n 7818   -4.9% z-7.86 acierta 63.5 cuota  1.53 casa6  -6.4 casa8  -8.2 
+G salto ≥ 0.2, compra 2 vela(s) después → empate             n 8760  -12.7% z-5.85 acierta 18.9 cuota  4.84 casa6  -6.6 casa8  -8.3 | n 8344  -12.2% z-7.16 acierta 18.9 cuota  4.88 casa6  -6.1 casa8  -7.8 
+G salto ≥ 0.2, compra 2 vela(s) después → el que encaja      n 7384  -10.9% z-5.91 acierta 17.9 cuota  5.22 casa6  -4.6 casa8  -6.3 | n 7090   -9.3% z-4.98 acierta 18.3 cuota  5.19 casa6  -2.9 casa8  -4.7 
+G salto ≥ 0.2, compra 3 vela(s) después → el que marca       n 7059   -4.1% z-4.91 acierta 61.8 cuota  1.58 casa6  -5.6 casa8  -7.4 | n 6778   -4.1% z-5.95 acierta 61.6 cuota  1.58 casa6  -5.7 casa8  -7.4 
+G salto ≥ 0.2, compra 3 vela(s) después → empate             n 7715  -10.5% z-4.60 acierta 20.2 cuota  4.65 casa6  -4.8 casa8  -6.6 | n 7368  -13.8% z-9.64 acierta 19.7 cuota  4.58 casa6  -8.4 casa8 -10.1 
+G salto ≥ 0.2, compra 3 vela(s) después → el que encaja      n 6168  -10.9% z-5.20 acierta 20.0 cuota  4.63 casa6  -6.0 casa8  -7.7 | n 5943   -8.0% z-5.41 acierta 20.5 cuota  4.68 casa6  -2.7 casa8  -4.5 
+
+== FINAL
+H min 8: va por encima de 0.8 → él                           n 1650   -1.4% z-1.36 acierta 83.3 cuota  1.20 casa6  -4.4 casa8  -6.2 | n 1562   -1.3% z-1.52 acierta 83.0 cuota  1.20 casa6  -4.3 casa8  -6.1 
+H min 8: va por encima de 0.9 → él                           n  568   -2.2% z-1.33 acierta 84.3 cuota  1.17 casa6  -5.4 casa8  -7.1 | n  523   -1.1% z-0.70 acierta 84.3 cuota  1.18 casa6  -4.1 casa8  -5.9 
+H min 8: lado por debajo de .15 → él                         n 3932  -17.8% z-3.87 acierta  9.1 cuota  9.53 casa6  -4.7 casa8  -6.5 | n 3738  -22.5% z-6.49 acierta  8.6 cuota  9.50 casa6 -10.2 casa8 -11.9 
+H min 8: apretado (ninguno > .55) → empate                   n 2855   -8.3% z-4.40 acierta 41.5 cuota  2.29 casa6  -7.2 casa8  -9.0 | n 2814   -9.0% z-4.91 acierta 41.1 cuota  2.29 casa6  -8.0 casa8  -9.7 
+H min 8: apretado (ninguno > .55) → mejor de los dos         n 2811   -5.3% z-2.78 acierta 33.6 cuota  2.92 casa6  -3.2 casa8  -5.0 | n 2718   -7.4% z-3.34 acierta 33.9 cuota  2.83 casa6  -5.6 casa8  -7.3 
+H min 10: va por encima de 0.8 → él                          n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+H min 10: va por encima de 0.9 → él                          n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+H min 10: lado por debajo de .15 → él                        n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+H min 10: apretado (ninguno > .55) → empate                  n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+H min 10: apretado (ninguno > .55) → mejor de los dos        n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 | n    0   +0.0% z+0.00 acierta  0.0 cuota  0.00 casa6  +0.0 casa8  +0.0 
+
+variantes 88 pasan 0 · por azar sin costes 2.11 (máx. 95 %: 5 ) []
