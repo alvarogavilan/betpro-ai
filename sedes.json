@@ -18855,7 +18855,7 @@
   "ciudad": null,
   "pais": "ETH",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21159,6 +21159,90 @@
   "v": 4,
   "lat": 30.1755,
   "lon": -93.2095,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "equipo|Melaka FC|MYS": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MYS",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Neo GSP Stadium|Cyprus|CYP": {
+  "nombre": "Neo GSP Stadium",
+  "ciudad": "Cyprus",
+  "pais": "CYP",
+  "capacidad": 22859,
+  "intentos": 1,
+  "v": 4,
+  "lat": 35.1143,
+  "lon": 33.3615,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "equipo|Moyola Park|IRL": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IRL",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Annagh United|IRL": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IRL",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Tnt Towers|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Physical Education Complex|Baltimore, MD|USA": {
+  "nombre": "Physical Education Complex",
+  "ciudad": "Baltimore, MD",
+  "pais": "USA",
+  "capacidad": 4100,
+  "intentos": 1,
+  "v": 4,
+  "lat": 39.3157,
+  "lon": -76.6569,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Prather Coliseum|Natchitoches, LA|USA": {
+  "nombre": "Prather Coliseum",
+  "ciudad": "Natchitoches, LA",
+  "pais": "USA",
+  "capacidad": 3900,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.744,
+  "lon": -93.0952,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Hayri Gur Arena|Trabzon|TUR": {
+  "nombre": "Hayri Gur Arena",
+  "ciudad": "Trabzon",
+  "pais": "TUR",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.9866,
+  "lon": 39.8053,
   "fuente": "smarkets",
   "cubierta": true
  }

@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T02:58:14Z",
+ "t": "2027-01-02T03:58:25Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -108,20 +108,20 @@
   "2027-01-02": {
    "american_football_match": 5,
    "tennis_match": 43,
-   "football_match": 137,
+   "football_match": 147,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
-   "basketball_match": 158,
-   "horse_racing_race": 126,
+   "basketball_match": 161,
+   "horse_racing_race": 134,
    "greyhound_racing_race": 31
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 35,
+   "tennis_match": 36,
    "football_match": 34,
-   "ice_hockey_match": 59,
+   "ice_hockey_match": 61,
    "rugby_union_match": 3,
-   "basketball_match": 64
+   "basketball_match": 66
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -144,8 +144,8 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 316,
-  "2027-01-03": 79,
+  "2027-01-02": 324,
+  "2027-01-03": 80,
   "2027-01-04": 10,
   "2027-01-05": 1
  },
@@ -161,12 +161,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 532,
-  "2027-01-03": 197,
+  "2027-01-02": 559,
+  "2027-01-03": 201,
   "2027-01-04": 13,
   "2027-01-05": 1
  },
- "eventos_con_resultado": 5852,
+ "eventos_con_resultado": 5876,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2518,8 +2518,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 107,
-   "pendientes": 6,
+   "senales": 109,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 3
@@ -7236,75 +7236,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 404,
-   "pendientes": 10,
+   "pendientes": 8,
    "sin_apuesta": {
     "sin liquidar": 2,
     "sin mercado": 96,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 290,
-    "roi": -24.3,
-    "z": -3.49,
-    "acierto": 28.6,
-    "ganancia_u": -70.34,
-    "clv": -15.24,
-    "n_clv": 276
+    "n": 292,
+    "roi": -24.0,
+    "z": -3.46,
+    "acierto": 28.8,
+    "ganancia_u": -70.03,
+    "clv": -15.26,
+    "n_clv": 278
    },
    "cierre": {
-    "n": 434,
-    "roi": -17.6,
-    "z": -2.76,
-    "acierto": 31.3,
-    "ganancia_u": -76.58
+    "n": 436,
+    "roi": -17.2,
+    "z": -2.7,
+    "acierto": 31.4,
+    "ganancia_u": -75.03
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45528770",
-     "nombre": "19:04",
-     "inicio": "2027-01-01T19:04:00Z",
-     "sel": "Simo At The Big A",
-     "mercado": "win None",
-     "cuota": 2.72,
-     "res": "g",
-     "g": 1.686,
-     "tiempo": {
-      "viento_kmh": 5.0,
-      "viento_mph": 3.1,
-      "racha_kmh": 7.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 20.3,
-      "humedad": 47,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45528772",
-     "nombre": "19:33",
-     "inicio": "2027-01-01T19:33:00Z",
-     "sel": "Empress Ellie",
-     "mercado": "win None",
-     "cuota": 2.62,
-     "res": "g",
-     "g": 1.588,
-     "tiempo": {
-      "viento_kmh": 5.0,
-      "viento_mph": 3.1,
-      "racha_kmh": 7.9,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 20.3,
-      "humedad": 47,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45528769",
      "nombre": "20:03",
@@ -7586,6 +7542,50 @@
       "nieve_cm": 0.0,
       "temp_c": 16.6,
       "humedad": 78,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528781",
+     "nombre": "00:25",
+     "inicio": "2027-01-02T00:25:00Z",
+     "sel": "You Aint Poppn",
+     "mercado": "win None",
+     "cuota": 2.5,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 7.7,
+      "viento_mph": 4.8,
+      "racha_kmh": 17.3,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 7.1,
+      "humedad": 66,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528812",
+     "nombre": "00:55",
+     "inicio": "2027-01-02T00:55:00Z",
+     "sel": "Our Patricia Ann",
+     "mercado": "win None",
+     "cuota": 2.34,
+     "res": "g",
+     "g": 1.313,
+     "tiempo": {
+      "viento_kmh": 7.3,
+      "viento_mph": 4.5,
+      "racha_kmh": 19.1,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 7.0,
+      "humedad": 62,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
