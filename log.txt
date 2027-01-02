@@ -1,0 +1,79 @@
+2027-01-02T12:30Z eng.1 Manchester United at Brighton & Hove Albion 1601
+2027-01-02T15:00Z eng.1 Ipswich Town at Arsenal 1365
+2027-01-02T15:00Z eng.1 Crystal Palace at Brentford 1277
+2027-01-02T15:00Z eng.1 Coventry City at Liverpool 1444
+2027-01-02T15:00Z eng.1 Fulham at Nottingham Forest 1185
+2027-01-02T15:00Z eng.1 Hull City at Sunderland 1336
+2027-01-02T17:30Z eng.1 Aston Villa at AFC Bournemouth 1261
+2027-01-03T14:00Z eng.1 Newcastle United at Chelsea 1268
+2027-01-03T16:30Z eng.1 Tottenham Hotspur at Manchester City 1322
+2027-01-02T13:00Z esp.1 Atlético Madrid at Rayo Vallecano 1099
+2027-01-02T15:15Z esp.1 Valencia at Levante 232
+2027-01-02T17:30Z esp.1 Osasuna at Real Sociedad 245
+2027-01-02T20:00Z esp.1 Barcelona at Espanyol 1128
+2027-01-03T13:00Z esp.1 Sevilla at Villarreal 244
+2027-01-03T15:15Z esp.1 Getafe at Real Madrid 924
+2027-01-03T17:30Z esp.1 Elche at Málaga 242
+2027-01-03T17:30Z esp.1 Athletic Club at Racing Santander 248
+2027-01-03T20:00Z esp.1 Deportivo at Celta Vigo 234
+2027-01-04T20:00Z esp.1 Alavés at Real Betis 831
+2027-01-02T11:30Z ita.1 Genoa at Cagliari 1119
+2027-01-02T14:00Z ita.1 Lazio at Fiorentina 1243
+2027-01-02T14:00Z ita.1 Venezia at Torino 1333
+2027-01-02T17:00Z ita.1 Frosinone at AS Roma 1231
+2027-01-02T19:45Z ita.1 AC Milan at Monza 1282
+2027-01-03T11:30Z ita.1 Sassuolo at Internazionale 1351
+2027-01-03T14:00Z ita.1 Lecce at Como 1304
+2027-01-03T14:00Z ita.1 Atalanta at Udinese 1363
+2027-01-03T17:00Z ita.1 Napoli at Parma 1185
+2027-01-03T19:45Z ita.1 Juventus at Bologna 1382
+2027-01-02T16:00Z fra.1 Marseille at Brest 923
+2027-01-02T20:00Z fra.1 Nice at AS Monaco 1164
+2027-01-02T20:00Z fra.1 AJ Auxerre at Lorient 888
+2027-01-02T20:00Z fra.1 Angers at Toulouse 942
+2027-01-02T20:00Z fra.1 Stade Rennais at Troyes 968
+2027-01-03T14:00Z fra.1 Lyon at Le Mans 778
+2027-01-03T16:15Z fra.1 Strasbourg at Lille 1066
+2027-01-03T16:15Z fra.1 Le Havre AC at Paris FC 928
+2027-01-03T19:45Z fra.1 Paris Saint-Germain at Lens 1216
+2027-01-02T20:30Z por.1 Santa Clara at Sporting CP 273
+2027-01-03T15:30Z por.1 Académico de Viseu at Moreirense 189
+2027-01-03T20:30Z por.1 Rio Ave at Vitória de Guimaraes 213
+2027-01-04T20:15Z por.1 Maritimo at Estoril 219
+2027-01-02T13:00Z esp.2 Real Sociedad II at Eibar 261
+2027-01-02T15:15Z esp.2 CD Sabadell at Girona 245
+2027-01-02T17:30Z esp.2 Burgos at Real Valladolid 232
+2027-01-02T20:00Z esp.2 Almería at Granada 246
+2027-01-03T13:00Z esp.2 FC Andorra at Córdoba 219
+2027-01-03T15:15Z esp.2 Albacete at Cádiz 208
+2027-01-03T17:30Z esp.2 Tenerife at Las Palmas 235
+2027-01-03T17:30Z esp.2 Castellón at Real Oviedo 239
+2027-01-03T20:00Z esp.2 Sporting Gijón at Mallorca 282
+2027-01-04T18:00Z esp.2 RC Celta Fortuna at Leganés 0
+2027-01-04T20:00Z esp.2 Ceuta at Eldense 164
+2027-01-02T18:00Z fra.2 Pau at Clermont Foot 258
+2027-01-02T18:00Z fra.2 Nantes at Dijon FCO 248
+2027-01-02T18:00Z fra.2 Boulogne at Dunkerque 256
+2027-01-02T18:00Z fra.2 Sochaux at Grenoble 159
+2027-01-02T18:00Z fra.2 Guingamp at Montpellier 259
+2027-01-02T18:00Z fra.2 Red Star FC 93 at Rodez Aveyron 221
+2027-01-04T19:45Z fra.2 Saint-Étienne at Annecy 250
+2027-01-04T19:45Z fra.2 AS Nancy Lorraine at Metz 255
+2027-01-04T19:45Z fra.2 Stade Laval at Stade de Reims 240
+2027-01-02T12:30Z sco.1 Dundee United at Dundee 246
+2027-01-02T15:00Z sco.1 Hibernian at Falkirk 253
+2027-01-02T15:00Z sco.1 Kilmarnock at Heart of Midlothian 238
+2027-01-02T15:00Z sco.1 St Johnstone at Motherwell 218
+2027-01-03T12:00Z sco.1 Celtic at Rangers 435
+2027-01-03T14:30Z sco.1 Aberdeen at St Mirren 220
+2027-01-03T06:00Z aus.1 Perth Glory FC at Melbourne Victory 216
+2027-01-02T13:30Z ksa.1 Al Riyadh at Al Faisaly 183
+2027-01-02T14:55Z ksa.1 Al Shabab at Al Diriyah 164
+2027-01-02T16:30Z ksa.1 Al Khaleej at Al Qadsiah 188
+partidos 72 con cuotas de jugadores 71 0.6 min
+acabados nuevos 0 de 0 total 124
+cuotas miradas 5589 nuevas 0 liquidadas ahora 0 total 145
+fueras de juego pendientes 2 cerradas 5 rinde +100.0% (sin Sustituto+ +100.0%)
+goleador pendientes 0 cerradas 1 rinde -100.0% (sin Sustituto+ -100.0%)
+tarjeta pendientes 41 cerradas 82 rinde -19.2% (sin Sustituto+ -35.3%)
+tiros a puerta pendientes 0 cerradas 3 rinde +152.7% (sin Sustituto+ -39.0%)
