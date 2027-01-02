@@ -1,0 +1,15 @@
+0-0 → empate                 n   406 acierta  25.6 % cuota  3.57 ganancia   -8.4 % z -1.01
+0-0 → un jugador             n  1159 acierta  36.8 % cuota  2.36 ganancia  -13.0 % z -5.61
+1-1 → empate                 n  1211 acierta  25.9 % cuota  3.59 ganancia   -6.9 % z -1.46
+1-1 → un jugador             n  3581 acierta  37.5 % cuota  2.34 ganancia  -12.3 % z -8.50
+2-2 → empate                 n  1165 acierta  22.5 % cuota  3.78 ganancia  -15.1 % z -3.28
+2-2 → un jugador             n  3074 acierta  38.1 % cuota  2.28 ganancia  -13.0 % z -9.22
+por 1 → el que gana          n  6361 acierta  62.5 % cuota  1.50 ganancia   -6.0 % z -7.68
+por 1 → el que pierde        n  5963 acierta  18.3 % cuota  4.31 ganancia  -20.9 % z -10.17
+por 1 → empate               n  4327 acierta  19.3 % cuota  4.28 ganancia  -17.2 % z -7.76
+por 2 → el que gana          n  3791 acierta  81.1 % cuota  1.19 ganancia   -3.1 % z -3.91
+por 2 → el que pierde        n  2854 acierta   8.1 % cuota  5.96 ganancia  -52.0 % z -14.57
+por 2 → empate               n  2314 acierta  11.0 % cuota  5.21 ganancia  -42.6 % z -11.26
+por 3 → el que gana          n  1278 acierta  91.2 % cuota  1.09 ganancia   -0.9 % z -1.23
+por 3 → el que pierde        n  1109 acierta   1.5 % cuota  3.80 ganancia  -94.2 % z -67.46
+por 3 → empate               n   921 acierta   4.6 % cuota  3.54 ganancia  -83.9 % z -35.26
