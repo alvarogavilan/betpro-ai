@@ -59,6 +59,9 @@ export const REGLAS = {
   // Aciertos del calor: normales + un TERCIO de la ventaja vista en 2011-26 (vistos 76, 69 y 60 %; un total cualquiera, 70, 61 y 51 %)
   calor: { est: 'BEISBOL_CALOR', titulo: 'CALOR EN EL BÉISBOL', ico: '☀️', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 32], coef: [-0.04668, 0.00156, 0.01414], corte: 0.1522,
     escalera: [{ puntos: -2, cuotaMin: 1.43, acierto: 72 }, { puntos: -1, cuotaMin: 1.63, acierto: 63 }, { puntos: 0, cuotaMin: 1.90, acierto: 54 }] },
+  // Campo propio (en papel): cada campo con su propio viento; aciertos normales (69, 61 y 52 %) + un TERCIO de la ventaja vista (75, 67 y 59 %)
+  propio: { est: 'BEISBOL_PROPIO', titulo: 'VIENTO DE CADA CAMPO EN EL BÉISBOL', ico: '🧭', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', horas: [3, 32],
+    escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 71 }, { puntos: 1, cuotaMin: 1.63, acierto: 63 }, { puntos: 0, cuotaMin: 1.91, acierto: 54 }] },
   // Aciertos del vuelo: normales (70, 61 y 51 %) + un TERCIO de la ventaja vista (74, 65 y 58 %)
   vuelo: { est: 'BEISBOL_VUELO', titulo: 'VIENTO A FAVOR EN EL BÉISBOL', ico: '💨', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 32], corte: 29.7,
     escalera: [{ puntos: -2, cuotaMin: 1.44, acierto: 72 }, { puntos: -1, cuotaMin: 1.66, acierto: 62 }, { puntos: 0, cuotaMin: 1.91, acierto: 54 }] } };
@@ -122,6 +125,14 @@ const horaGfs = (inicio) => { const x = Date.parse(inicio) / 3600e3, m = Math.fl
 export function vueloDe(local, inicio, G = leerGfs(), V = VUELO) {
   const mes = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date(inicio))), n = V[local]?.[4]?.[mes], w = G.mlb?.[horaGfs(inicio)]?.[local];
   return !n || !w ? null : { valor: 3 * (w[1] - n[1]) + 0.33 * (w[0] - n[0]), temp: w[0], sobra: w[0] - n[0], fuera: w[1], normal: n[1] };
+}
+/** Modelo «campo propio» congelado el 1/01/2027 (scripts/comite/ola5/adelantador): carreras de más o de menos que esperan el viento y la temperatura de ese campo. */
+const PROPIO = JSON.parse(fs.readFileSync(new URL('./beisbol-mlb-propio.json', import.meta.url), 'utf8'));
+export const campoPropio = (sede) => { const a = norm(sede); return a ? Object.keys(PROPIO.campos).find((k) => { const b = norm(PROPIO.campos[k].nombre); return a.includes(b) || b.includes(a); }) || null : null; };
+export function propioDe(k, inicio, G = leerGfs()) {
+  const mes = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date(inicio))), c = PROPIO.campos[k], n = c?.normal_mes_TempF_u_v[mes], w = G.propio?.[horaGfs(inicio)]?.[k]; if (!n || !w) return null;
+  const az = c.orientacion * Math.PI / 180, dt = w[0] - n[0], du = w[1] - n[1], dv = w[2] - n[2], dw = du * Math.sin(az) + dv * Math.cos(az), [a0, a, b, x] = PROPIO.comunes;
+  return { valor: a0 + a * dw / 5 + b * dt / 10 + x * dw * dt / 50 + c.coef_u * du / 5 + c.coef_v * dv / 5 + c.coef_t * dt / 10, temp: w[0], dt, dw, fuera: w[1] * Math.sin(az) + w[2] * Math.cos(az), normal: n[1] * Math.sin(az) + n[2] * Math.cos(az) };
 }
 /** Casilla de las normales: 0 = tarde (19 UTC), 1 = noche (23 UTC), y día desde el 9 de febrero. */
 const casilla = (inicio) => { const t = new Date(inicio), h = t.getUTCHours() + (t.getUTCHours() < 9.5 ? 24 : 0), l = new Date(+t - 8 * 3600e3); return { tarde: h < 21 ? 0 : 1, dia: Math.floor((Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate()) - Date.UTC(l.getUTCFullYear(), 0, 0)) / 86400e3) - 40 }; };
@@ -193,6 +204,10 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
       if (p.tipo !== 2 || p.neutral) continue; const c = VUELO[p.local]; if (!c) continue;
       const a = norm(p.sede?.fullName), b = norm(c[0]); if (!a || !(a.includes(b) || b.includes(a))) { log(`otra sede, se deja: ${p.local} en ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = vueloDe(p.local, p.inicio); if (!w || w.valor < R.corte) continue; dato = w.fuera; p.sobra = Math.round(w.sobra * 5 / 9 * 10) / 10; p.grados = Math.round((w.temp - 32) * 5 / 9); p.normal = w.normal; p.ciudad = c[0];
+    } else if (clave === 'propio') {
+      if (p.tipo !== 2 || p.neutral) continue; const k = campoPropio(p.sede?.fullName); if (!k) continue; C.conSitio++;
+      const w = propioDe(k, p.inicio); if (!w || w.valor > PROPIO.corte_menos) continue; dato = w.fuera; p.normal = w.normal; p.grados = Math.round((w.temp - 32) * 5 / 9); p.sobra = Math.round(w.dt * 5 / 9 * 10) / 10; p.ciudad = PROPIO.campos[k].nombre;
+      const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items; p.extra = { previsto: Math.round(w.valor * 100) / 100, apertura: aperturaDe(it), casas: casasDe(it) };
     } else if (clave === 'primavera') {
       if (p.tipo !== 1) continue; const c = campoPrimavera(p.sede?.fullName); if (!c) { log(`campo sin datos: ${p.sede?.fullName}`); continue; } C.conSitio++;
       const w = primaveraDe(c, p.inicio); if (!w) continue; const to = await linea(f, R.liga, p); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; }
@@ -231,7 +246,7 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
 const casasDe = (it) => (it || []).slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]);
 export function preparar(p) { const base = p.total > 0 ? Math.floor(p.total - 0.5) + 0.5 : null, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base == null ? null : base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
 /** El viento del vuelo en palabras: hacia dónde sopla y cuánto es lo normal allí. */
-const porQueViento = (p) => { const k = (v) => Math.round(Math.abs(v) * 1.609), l = (v) => (k(v) < 2 ? 'casi nada' : `${k(v)} km/h ${v > 0 ? 'hacia fuera' : 'en contra'}`); if (p.clave === 'contra' || p.clave === 'suma') return p.dato < -1 ? `soplará en contra del bateador a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})` : `apenas empujará la bola, cuando lo normal ahí es ${l(p.normal)}`; return `empujará la bola hacia fuera a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})`; };
+const porQueViento = (p) => { const k = (v) => Math.round(Math.abs(v) * 1.609), l = (v) => (k(v) < 2 ? 'casi nada' : `${k(v)} km/h ${v > 0 ? 'hacia fuera' : 'en contra'}`); if (['contra', 'suma', 'propio'].includes(p.clave)) return p.dato < -1 ? `soplará en contra del bateador a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})` : `apenas empujará la bola, cuando lo normal ahí es ${l(p.normal)}`; return `empujará la bola hacia fuera a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})`; };
 const puesta = (R, e) => (e.linea == null ? (e.puntos ? `la línea normal + ${coma(e.puntos)}` : 'la línea normal') : coma(e.linea));
 export function texto(a, importe, num = null, ahora = Date.now()) {
   const { p, pel } = a, R = REGLAS[p.clave], m = pel[0], c = cuando(p.inicio, ahora);
@@ -259,7 +274,7 @@ export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, 
     let xs = []; try { xs = await buscar(clave, +ahora, f, log); } catch (e) { log(`${clave}: ${e.message}`); }
     for (const p of xs) {
       if (!prueba && p.total > 0) { const v = leer(libro, 4).find((r) => r.id === `beis-${p.id}-${clave}` && r.estado === 'pendiente' && r.resolver?.linea == null); if (v) { conLinea(v, p.total); guardar(v); n0++; } }   // avisado sin línea y ya publicada: se apunta para poder liquidar
-      const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; const gemelas = { calor: pausa(REGLAS.vuelo.est) ? [] : ['vuelo'], vuelo: ['calor'], raro: ['contra', 'suma'], contra: ['raro', 'suma'], suma: ['raro', 'contra'], formula: q ? [] : ['raro', 'contra', 'suma'] }[clave] || []; if (['raro', 'contra', 'suma'].includes(clave) && !pausa(REGLAS.formula.est)) gemelas.push('formula'); /* en papel, la fórmula ni estorba ni se calla */ if (gemelas.some((g) => hechos.has(`beis-${p.id}-${g}`))) continue; hechos.add(r.id);
+      const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; if (clave === 'propio' && p.extra?.apertura > p.total) { log(`campo propio: la línea ya ha bajado (${p.extra.apertura} → ${p.total}), se deja`); continue; } const gemelas = { calor: pausa(REGLAS.vuelo.est) ? [] : ['vuelo'], vuelo: ['calor'], raro: ['contra', 'suma'], contra: ['raro', 'suma'], suma: ['raro', 'contra'], formula: q ? [] : ['raro', 'contra', 'suma'] }[clave] || []; if (['raro', 'contra', 'suma'].includes(clave) && !pausa(REGLAS.formula.est)) gemelas.push('formula'); /* en papel, la fórmula ni estorba ni se calla */ if (gemelas.some((g) => hechos.has(`beis-${p.id}-${g}`))) continue; hechos.add(r.id);
       if (prueba) { log(texto(a, importe, 1, +ahora).replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
       if (q) { anotar(libro, [{ ...r, papel: true }]); papel++; continue; }
       const num = siguienteNumero(libro, ahora); if (!(await enviar(texto(a, importe, num, +ahora), { intentos: 2 }))) { log(`Telegram no respondió: ${r.id}`); continue; }
