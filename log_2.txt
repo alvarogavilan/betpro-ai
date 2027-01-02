@@ -1,0 +1,6 @@
+series esport: 258
+KXESOCCERGAME 122520 mercados
+  hitos 40840 faltan 0
+  hitos 40840 con marcador 40096 8 min
+   agotado /historical/markets/KXESOCCERGAME-26OCT081401JULYANNI-JULY/candlesticks
+  velas de 121517 mercados; grupos sin tiempo 0 292 min
