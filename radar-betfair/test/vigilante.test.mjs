@@ -68,13 +68,15 @@ test('pausar: 60 picks perdiendo de forma clara', () => {
 });
 
 test('subir: 40 picks reales con z de 1 o más, y el importe pasa de 50 a 100 €', async () => {
-  const s = saludEspecialistas(picks('ncaab', 32, 12, 1.6)).NCAAB_ARBITROS;
+  const M = { mercado: 1.7 };   // precio de mercado al avisar: llega a la mínima
+  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { mercado: 1.4 })).NCAAB_ARBITROS.decision, 'normal');   // no pagaba la mínima: no cuenta para subir
+  const s = saludEspecialistas(picks('ncaab', 32, 12, 1.6, M)).NCAAB_ARBITROS;
   assert.ok(s.z0 >= 1); assert.equal(s.decision, 'subir'); assert.equal(s.factor, 1);
-  assert.equal(saludEspecialistas(picks('ncaab', 29, 10, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 39 picks: aún no
-  assert.equal(saludEspecialistas(picks('ncaab', 27, 17, 1.6)).NCAAB_ARBITROS.decision, 'normal');      // 44 picks sin ganar claro: no
-  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { clv_sm: -0.01 })).NCAAB_ARBITROS.decision, 'normal');   // pierde contra el cierre: no
-  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { papel: true, importe: 0 })).NCAAB_ARBITROS.decision, 'normal');   // en papel no cuenta para subir
-  assert.equal(saludEspecialistas([...picks('ncaab', 20, 10, 1.6), ...picks('ncaab', 20, 2, 1.6, { papel: true, importe: 0 })]).NCAAB_ARBITROS.decision, 'normal');
+  assert.equal(saludEspecialistas(picks('ncaab', 29, 10, 1.6, M)).NCAAB_ARBITROS.decision, 'normal');      // 39 picks: aún no
+  assert.equal(saludEspecialistas(picks('ncaab', 27, 17, 1.6, M)).NCAAB_ARBITROS.decision, 'normal');      // 44 picks sin ganar claro: no
+  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { ...M, clv_sm: -0.01 })).NCAAB_ARBITROS.decision, 'normal');   // pierde contra el cierre: no
+  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { ...M, papel: true, importe: 0 })).NCAAB_ARBITROS.decision, 'normal');   // en papel no cuenta para subir
+  assert.equal(saludEspecialistas([...picks('ncaab', 20, 10, 1.6, M), ...picks('ncaab', 20, 2, 1.6, { ...M, papel: true, importe: 0 })]).NCAAB_ARBITROS.decision, 'normal');
   const { confianza, stakeValor } = await import('../src/plan.mjs'), ant = [process.env.APUESTA_MIN, process.env.APUESTA_MAX]; process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
   try {
     fijarSalud({}); assert.equal(confianza('NCAAB_ARBITROS'), 'NORMAL'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 50);
@@ -115,7 +117,7 @@ test('texto de la mañana: línea por especialista no normal y línea compacta',
   assert.match(tg, /EN PAUSA/); assert.doesNotMatch(tg, /NBA|Tenis|Salud|Lab/); assert.equal(tg.split('\n').length, 1);
   assert.equal(textoSalud(saludEspecialistas([])), '');
   const t = textoSalud(s, true);
-  assert.match(t, /EN PAUSA/); assert.match(t, /mitad/);
+  assert.match(t, /EN PAUSA/); assert.match(t, /vuelve a 50 €/);
   assert.match(t, /Salud: P1T ⏸️ 60 · NBA ⚠️ 35 · Tenis ✅ 5 · Empates ✅ · Esports ✅ · NFL ✅/);
   assert.equal(t.split('\n').length, 3);
   // todo normal: solo la línea compacta

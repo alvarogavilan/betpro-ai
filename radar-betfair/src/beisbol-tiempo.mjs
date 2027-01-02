@@ -28,7 +28,7 @@
 // Avisa entre 1 y 7 horas antes (el calor y el vuelo, entre 3 y 32: a la apertura +5,3 % y al cierre −0,1 %; el raro, el contra y la suma, entre 2 y 30: la línea baja tras abrir y a la apertura ganan 5-7 puntos más que al cierre), con la previsión de ese momento. En pausa solo apunta en papel. Uso: node src/beisbol-tiempo.mjs <libro> [--prueba]
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { anotar, leer, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
+import { anotar, leer, guardar, marcarMensaje, siguienteNumero, sincronizar } from './registro.mjs';
 import { stakeValor, enPausa, eur, confianza, horquilla } from './plan.mjs';
 import { cuando } from './nfl-viento.mjs';
 import { dondeOtro } from './donde.mjs';
@@ -178,6 +178,8 @@ export async function proximos(liga, ahora, f = globalThis.fetch, min = 1, max =
   return [...V.values()].flatMap((e) => { const c = e.competitions?.[0], h = (Date.parse(e.date) - ahora) / 3600e3, eq = (l) => c?.competitors?.find((x) => x.homeAway === l)?.team;
     return c && h >= min && h <= max && e.status?.type?.state === 'pre' && c.venue?.indoor !== true && eq('home') && eq('away') ? [{ id: String(e.id), inicio: new Date(e.date).toISOString(), tipo: e.season?.type, local: eq('home').displayName, localId: eq('home').id, visitante: eq('away').displayName, sede: c.venue, neutral: !!c.neutralSite, odds: c.odds }] : []; });
 }
+/** Reglas que deciden solo con el tiempo: pueden avisar aunque ESPN no publique la línea. */
+export const SIN_LINEA = new Set(['raro', 'contra', 'suma']);
 const linea = async (f, liga, p) => totalDe((p.odds || []).map((o) => ({ ...o }))) ?? totalDe((await js(f, `${CORE}/${liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items);
 export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, log = console.log) {
   const R = REGLAS[clave], P = await proximos(R.liga, ahora, f, ...(R.horas || [])), out = [], C = { partidos: P.length, conSitio: 0, cumplen: 0, conLinea: 0 };
@@ -216,38 +218,47 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
       if (p.tipo !== 1) continue; const n = norm(p.sede?.fullName), g = Object.values(PARQUES).find((x) => n && (n.startsWith(norm(x[0])) || norm(x[0]).startsWith(n))); if (!g) continue; C.conSitio++;
       const w = vientoEn(await prevision(f, g[1], g[2]), p.inicio, g[3]); if (w == null || w > -R.min) continue; dato = -w; p.ciudad = g[0];
     }
-    C.cumplen++; let to; if (R.mas) { const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items; to = aperturaDe(it) ?? totalDe(it); } else to = await linea(f, R.liga, p); if (!(to > 0)) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; } C.conLinea++;
+    C.cumplen++; let to; if (R.mas) { const it = (await js(f, `${CORE}/${R.liga}/events/${p.id}/competitions/${p.id}/odds`).catch(() => ({}))).items; to = aperturaDe(it) ?? totalDe(it); } else to = await linea(f, R.liga, p);
+    if (!(to > 0)) {   // en febrero y marzo de 2026 ESPN no dio ninguna línea universitaria: el tiempo basta para decidir, así que a 14 h o menos se avisa con «la línea que veas»
+      if (!SIN_LINEA.has(clave) || Date.parse(p.inicio) - ahora > 14 * 3600e3) { log(`sin línea: ${p.visitante} @ ${p.local}`); continue; }
+      to = null; C.sinLinea = (C.sinLinea || 0) + 1;
+    } else C.conLinea++;
     out.push({ clave, id: p.id, inicio: p.inicio, local: p.local, visitante: p.visitante, ciudad: p.ciudad, total: to, sobra: p.sobra, ...(p.normal != null ? { normal: p.normal, grados: p.grados } : {}), dato: Math.round(dato * 10) / 10, ...(p.extra ? { extra: p.extra } : {}) });
   }
   log(`${clave}: ${JSON.stringify(C)}`); return out;
 }
 /** Líneas y cuotas tal como estaban al avisar: quedan en el libro para la revisión. */
 const casasDe = (it) => (it || []).slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]);
-export function preparar(p) { const base = Math.floor(p.total - 0.5) + 0.5, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
+export function preparar(p) { const base = p.total > 0 ? Math.floor(p.total - 0.5) + 0.5 : null, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base == null ? null : base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
 /** El viento del vuelo en palabras: hacia dónde sopla y cuánto es lo normal allí. */
 const porQueViento = (p) => { const k = (v) => Math.round(Math.abs(v) * 1.609), l = (v) => (k(v) < 2 ? 'casi nada' : `${k(v)} km/h ${v > 0 ? 'hacia fuera' : 'en contra'}`); if (p.clave === 'contra' || p.clave === 'suma') return p.dato < -1 ? `soplará en contra del bateador a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})` : `apenas empujará la bola, cuando lo normal ahí es ${l(p.normal)}`; return `empujará la bola hacia fuera a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})`; };
+const puesta = (R, e) => (e.linea == null ? (e.puntos ? `la línea normal + ${coma(e.puntos)}` : 'la línea normal') : coma(e.linea));
 export function texto(a, importe, num = null, ahora = Date.now()) {
   const { p, pel } = a, R = REGLAS[p.clave], m = pel[0], c = cuando(p.inicio, ahora);
   return `🚨${R.ico}🚨 <b>APUESTA CON DINERO · ${R.titulo}</b> 🚨${R.ico}🚨\n━━━━━━━━━━━━━━━━\n📅 <b>${c.fecha} · ${c.hora}</b> (hora España)\n⏳ <b>${c.falta}</b> · PREPARTIDO, <u>no es en directo</u>\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n⚾ <b>${esc(p.visitante)} @ ${esc(p.local)}</b>\n${R.nombre} · ${esc(p.ciudad)}\n\n` +
-    `🎯 <b>${R.mas ? 'MÁS' : 'MENOS'} de ${coma(m.linea)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
+    `🎯 <b>${R.mas ? 'MÁS' : 'MENOS'} de ${puesta(R, m)} carreras</b> · importe <b>${eur(importe)}</b>${horquilla() ? ` (confianza ${confianza(R.est)})` : ''}\n✅ Cuota mínima: <b>${coma(m.cuotaMin, 2)}</b>\n🛡️ Acierta unas <b>${m.acierto} de cada 100</b>\n\n` +
+    (m.linea == null ? `ℹ️ No tengo la línea de este partido. Mira cuál es la normal (la que paga cerca de 1,85-1,90) y súmale ${coma(m.puntos)}. Ejemplo: si es 12,5, apuesta Menos de ${coma(12.5 + m.puntos)}.\n\n` : '') +
     dondeOtro(`${R.ruta} → partido → Total de carreras (alternativos)`, m.cuotaMin, ['calor', 'vuelo'].includes(p.clave), R.liga === 'mlb' ? 'no siempre tiene todos los de pretemporada' : 'no tiene todos los universitarios') +
     `${R.mas ? 'Si te dan una línea más baja con esa cuota, mejor. Más alta, no.' : 'Si te dan una línea más alta con esa cuota, mejor. Más baja, no.'}\n\n` +
-    `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>${R.mas ? 'Más' : 'Menos'} de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n${R.liga === 'college-baseball' && Date.parse(p.inicio) - ahora > 12 * 3600e3 ? '⏰ Cuanto antes, mejor: la línea suele bajar. Si Bet365 aún no tiene el partido, míralo otra vez por la mañana.\n' : ''}\n` +
+    `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>${R.mas ? 'Más' : 'Menos'} de ${puesta(R, e)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n${R.liga === 'college-baseball' && Date.parse(p.inicio) - ahora > 12 * 3600e3 ? '⏰ Cuanto antes, mejor: la línea suele bajar. Si Bet365 aún no tiene el partido, míralo otra vez por la mañana.\n' : ''}\n` +
     (p.clave === 'primavera' ? `🌵 Por qué: sumando la línea (${coma(p.total)}; lo normal en pretemporada es ${coma(PRIMAVERA.centro, 1)}), la temperatura (${p.grados} °C) y el viento de ese campo (${porQueViento({ ...p, clave: 'suma' })}), se esperan menos carreras de las que dice la casa.` : p.clave === 'formula' ? `📐 Por qué: la casa ha puesto la línea en ${coma(p.total)} carreras y, con el tiempo que se espera, ahí se suelen anotar menos. Las líneas tan altas se quedan cortas casi siempre porque unas pocas palizas inflan la media.` : p.clave === 'suma' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra <= -1 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(-p.sobra))} menos de lo normal` : ''}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'contra' ? `🌬️ Por qué: en ese campo el viento ${porQueViento(p)}. La bola se frena, salen menos jonrones y la casa no baja bastante la línea.` : p.clave === 'vuelo' ? `💨 Por qué: en ese campo el viento ${porQueViento(p)}${p.sobra >= 3 ? ` y se esperan ${p.grados} °C, ${coma(Math.round(p.sobra))} más de lo normal` : ''}. La bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'calor' ? `☀️ Por qué: se esperan ${Math.round((p.dato - 32) * 5 / 9)} °C, unos ${Math.round(p.sobra)} más de lo normal en ese campo. Con calor la bola vuela más y la casa sale con la línea corta.\n⏰ Cuanto antes la eches, mejor: la línea suele subir.` : p.clave === 'raro' ? `🧊 Por qué: se esperan ${coma(Math.round(p.dato))} °C, unos ${coma(Math.round(-p.sobra))} menos de lo normal en ese campo y estas fechas. Con frío la bola vuela menos y la casa no baja bastante la línea.` : p.clave === 'frio' ? `🥶 Por qué: se esperan ${coma(Math.round(p.dato))} °C. Con frío la bola vuela menos y la casa no baja bastante la línea.` : `🌬️ Por qué: el viento sopla en contra del bateador (unos ${coma(Math.round(p.dato * 1.609))} km/h) y frena la bola. En primavera la casa no lo cuenta.`);
 }
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a, R = REGLAS[p.clave];
-  return { id: `beis-${p.id}-${p.clave}`, tipo: 'beisbol', especialista: R.est, enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`, seleccion: `${R.mas ? 'Más' : 'Menos'} de ${coma(m.linea)} carreras (${p.clave})`, cuota: m.cuotaMin, importe, estado: 'pendiente',
-    resolver: { evento: p.id, liga: R.liga, ...(R.mas ? { lado: 'OVER' } : {}), linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total, ...(p.extra ? { sobra: p.sobra, ...p.extra } : {}) } };
+  return { id: `beis-${p.id}-${p.clave}`, tipo: 'beisbol', especialista: R.est, enviado: ahora.toISOString(), inicio: p.inicio, partido: `${p.visitante} @ ${p.local}`, seleccion: `${R.mas ? 'Más' : 'Menos'} de ${puesta(R, m)} carreras (${p.clave})`, cuota: m.cuotaMin, importe, estado: 'pendiente',
+    resolver: { ...(m.linea == null ? { puntos: pel.map((e) => e.puntos) } : {}), evento: p.id, liga: R.liga, ...(R.mas ? { lado: 'OVER' } : {}), linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total, ...(p.extra ? { sobra: p.sobra, ...p.extra } : {}) } };
 }
+/** Apunta la línea publicada después en un aviso que salió sin ella. */
+export function conLinea(r, total) { const b = Math.floor(total - 0.5) + 0.5, q = r.resolver, L = (q.puntos || [0]).map((x) => b + x); q.linea = L[0]; q.otras = L.slice(1); q.total = total; r.seleccion = r.seleccion.replace(/la línea normal( \+ [\d,]+)?/, coma(L[0])); return r; }
 /** En primavera un partido cortado antes de 9 entradas se devuelve; en el universitario la paliza (7 entradas) cuenta. */
 export const nulo = (j, R) => R.liga === 'mlb' && Number(j?.header?.competitions?.[0]?.status?.period || 9) < 9;
 export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = (e) => enPausa(e) } = {}) {
-  const hechos = new Set(leer(libro, 4).map((r) => r.id)); let n = 0, papel = 0;
+  const hechos = new Set(leer(libro, 4).map((r) => r.id)); let n = 0, papel = 0, n0 = 0;
   for (const clave of Object.keys(REGLAS)) {
     let xs = []; try { xs = await buscar(clave, +ahora, f, log); } catch (e) { log(`${clave}: ${e.message}`); }
     for (const p of xs) {
+      if (!prueba && p.total > 0) { const v = leer(libro, 4).find((r) => r.id === `beis-${p.id}-${clave}` && r.estado === 'pendiente' && r.resolver?.linea == null); if (v) { conLinea(v, p.total); guardar(v); n0++; } }   // avisado sin línea y ya publicada: se apunta para poder liquidar
       const R = REGLAS[clave], a = preparar(p), q = pausa(R.est), importe = stakeValor(R.est, 0, a.elegida.cuotaMin), r = ficha(a, q ? 0 : importe, ahora); if (hechos.has(r.id)) continue; const gemelas = { calor: ['vuelo'], vuelo: ['calor'], raro: ['contra', 'suma'], contra: ['raro', 'suma'], suma: ['raro', 'contra'], formula: q ? [] : ['raro', 'contra', 'suma'] }[clave] || []; if (['raro', 'contra', 'suma'].includes(clave) && !pausa(REGLAS.formula.est)) gemelas.push('formula'); /* en papel, la fórmula ni estorba ni se calla */ if (gemelas.some((g) => hechos.has(`beis-${p.id}-${g}`))) continue; hechos.add(r.id);
       if (prueba) { log(texto(a, importe, 1, +ahora).replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
       if (q) { anotar(libro, [{ ...r, papel: true }]); papel++; continue; }
@@ -255,7 +266,7 @@ export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, 
       anotar(libro, [{ ...r, num }]); marcarMensaje(libro, r.id, id()); n++;
     }
   }
-  if (!prueba && n + papel) sinc(libro, 'Picks béisbol (tiempo)');
+  if (!prueba && n + papel + n0) sinc(libro, 'Picks béisbol (tiempo)');
   log(`béisbol y tiempo: ${n} avisos, ${papel} en papel`); return n;
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) { const L = process.argv[2] || 'registro'; cargarSalud(L); avisar(L, { prueba: process.argv.includes('--prueba') }).catch((e) => { console.error(e.message); process.exitCode = 1; }); }

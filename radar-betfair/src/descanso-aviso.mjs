@@ -33,10 +33,16 @@ export function texto(a, importe, num = null) {
     `<b>¿No está o no llega?</b> Prueba, en este orden:\n${pel.slice(1).map((e, i) => `${i + 2}ª <b>Más de ${coma(e.linea)}</b> a <b>${coma(e.cuotaMin, 2)}</b> o más · acierta ${e.acierto} de cada 100`).join('\n')}\n` +
     `👉 <b>Solo una, no las sumes.</b> Si ninguna llega, déjala pasar.\n\n💡 Por qué: se está jugando muy rápido y este trío de árbitros pita muchas faltas. El marcador aún no lo refleja.`;
 }
+/** Cuota real de «Más de `linea`» en Kalshi al avisar (con comisión), entre sus dos líneas vecinas; null fuera de la escalera. */
+export function cuotaMas(kalshi, linea) {
+  const x = (kalshi || []).filter(([l, y]) => l && y > 0 && y < 1).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < x.length; i++) { const [a, p] = x[i - 1], [b, q] = x[i]; if (a <= linea && linea <= b && b > a) { const c = p + ((linea - a) / (b - a)) * (q - p); return Math.round(1000 / (c + 0.07 * c * (1 - c))) / 1000; } }
+  return null;
+}
 export function ficha(a, importe, ahora = new Date()) {
   const { p, elegida: m, pel } = a;
   return { id: `ncaab-${p.id}-descanso`, tipo: 'descanso', enviado: ahora.toISOString(), inicio: new Date(p.inicio || p.t * 1000 - 50 * 60e3).toISOString(), partido: `${nombre(p.visitante)} @ ${nombre(p.local)}`,
-    seleccion: `Más de ${coma(m.linea)} puntos (descanso)`, cuota: m.cuotaMin, importe, estado: 'pendiente', casa: enCasaNcaab(p), resolver: { evento: String(p.id), linea: m.linea, lado: 'OVER', dif: Math.abs(p.ph - p.pa), otras: pel.slice(1).map((e) => e.linea) } };
+    seleccion: `Más de ${coma(m.linea)} puntos (descanso)`, cuota: m.cuotaMin, importe, estado: 'pendiente', ...(cuotaMas(p.kalshi, m.linea) ? { mercado: cuotaMas(p.kalshi, m.linea) } : {}), casa: enCasaNcaab(p), resolver: { evento: String(p.id), linea: m.linea, lado: 'OVER', dif: Math.abs(p.ph - p.pa), otras: pel.slice(1).map((e) => e.linea) } };
 }
 export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = enPausa(EST) } = {}) {
   const f = path.join(dir, 'picks_descanso.jsonl'); if (!fs.existsSync(f)) return 0;

@@ -64,6 +64,7 @@ jobs:
       - name: Calcular y avisar
         run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
       - name: NFL — «menos» con viento (estadios al aire libre, previsión Open-Meteo)
+        id: nfl
         continue-on-error: true
         run: node radar-betfair/src/nfl-viento.mjs
       - name: Guardar picks enviados
@@ -75,3 +76,6 @@ jobs:
       - name: Avisar por Telegram si algo ha fallado
         if: failure()
         run: node radar-betfair/src/avisar-fallo.mjs "los picks de empates"
+      - name: Viento de la NFL sin terminar → la ejecución queda en rojo y el reloj la repite
+        if: steps.nfl.outcome == 'failure'
+        run: echo "faltó la previsión o no salió un aviso" && exit 1

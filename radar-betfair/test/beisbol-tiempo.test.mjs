@@ -77,6 +77,11 @@ test('frío raro: compara la previsión GFS de la víspera con lo normal de ese 
   const l = L(); assert.equal(await con(0, null), 0); assert.equal(await con(1, n - 7.5), 0); assert.equal(await con(2, n - 8.5, l), 1); assert.equal(await con(3, n - 8.5, l), 0);
   const t = M[0]; assert.ok(/FRÍO RARO/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,47') && /menos de lo normal/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_RARO'); assert.ok(r.importe > 0);
+  // sin ninguna línea en ESPN: sale el aviso igual y, cuando aparece la línea, se apunta sin repetir mensaje
+  const f0 = o.f, l9 = L(), antes = M.length; o.f = async (u) => { const x = await f0(u); return u.includes('/odds') ? { ok: true, json: async () => ({ items: [] }) } : { ok: true, json: async () => { const j = await x.json(); for (const e of j.events || []) for (const c of e.competitions || []) delete c.odds; return j; } }; };
+  const cerca = +new Date((await (await f0('college-baseball/scoreboard')).json()).events[0].date) - 9 * 3600e3, T0 = o.ahora; o.ahora = new Date(cerca);
+  assert.equal(await con(7, n - 8.5, l9), 1); assert.match(M[antes], /la línea normal \+ 2/); assert.equal(leer(l9, 3000)[0].resolver.linea, null);
+  o.f = f0; assert.equal(await con(8, n - 8.5, l9), 0); assert.equal(M.length, antes + 1); assert.equal(leer(l9, 3000)[0].resolver.linea, 14.5); o.ahora = T0;
 });
 
 test('vuelo en la MLB: viento a favor raro para ese campo → Más, sin repetir si ya avisó el calor', async () => {
@@ -155,4 +160,15 @@ test('pretemporada de la MLB: línea, temperatura y viento en una cuenta → Men
   const r = R.find((x) => especialistaDe(x) === 'BEISBOL_PRIMAVERA'); assert.ok(r.importe > 0 && !r.papel); assert.equal(pausaManual('BEISBOL_PRIMAVERA', {}), null);
   const J = (p) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: '4' }, { homeAway: 'away', score: '3' }] }] } }) });
   assert.equal((await resultado(r, J(9))).estado, 'ganada'); assert.equal((await resultado(r, J(6))).estado, 'nula'); if (process.env.VER) console.log(M[0]);
+});
+test('universitario sin línea en ESPN: avisa a 14 h o menos con «la línea normal + 2», la apunta cuando sale y no liquida a ciegas', async () => {
+  const { preparar, texto, ficha, conLinea, buscar, SIN_LINEA } = await import('../src/beisbol-tiempo.mjs'), { resultado } = await import('../src/liquidador.mjs');
+  const p = { clave: 'raro', id: '5', inicio: '2027-02-27T19:00:00Z', local: 'Vanderbilt Commodores', visitante: 'Texas A&M Aggies', ciudad: 'Nashville, Tennessee', total: null, sobra: -9, dato: 3 }, ah = new Date('2027-02-27T10:00:00Z');
+  const a = preparar(p), t = texto(a, 50, 1, +ah); assert.ok(/MENOS de la línea normal \+ 2 carreras/.test(t) && /Si es|si es 12,5, apuesta Menos de 14,5/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const r = JSON.parse(JSON.stringify(ficha(a, 50, ah))); assert.equal(r.resolver.linea, null); assert.deepEqual(r.resolver.puntos, [2, 1, 0]);
+  const J = (h, v, pc) => async () => ({ ok: true, json: async () => ({ ...(pc ? { pickcenter: pc } : {}), header: { competitions: [{ status: { type: { completed: true, name: 'STATUS_FINAL' }, period: 9 }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(v) }] }] } }) });
+  assert.equal(await resultado(structuredClone(r), J(5, 4)), null);                       // sin línea no inventa un resultado
+  const q = structuredClone(r), x = await resultado(q, J(5, 4, [{ provider: { name: 'DraftKings' }, overUnder: 12.5 }])); assert.equal(x.estado, 'ganada'); assert.equal(q.resolver.linea, 14.5); assert.match(q.seleccion, /Menos de 14,5 carreras/);
+  const c = conLinea(structuredClone(r), 11); assert.equal(c.resolver.linea, 12.5); assert.deepEqual(c.resolver.otras, [11.5, 10.5]);
+  assert.ok(!SIN_LINEA.has('primavera') && !SIN_LINEA.has('formula') && !SIN_LINEA.has('calor')); assert.equal(typeof buscar, 'function');
 });

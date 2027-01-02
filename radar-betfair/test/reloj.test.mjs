@@ -26,3 +26,8 @@ test('todas las tareas existen y se pueden lanzar; un fallo no para a las demás
   await vuelta({ repo: 'a/b', token: 'x', ahora: T('2026-12-29T17:10:00Z'), f, log: () => {} });
   assert.ok(L.some(([w, b]) => w === 'directo-futbol' && b.ref === 'main' && b.inputs.duracion === '350')); assert.ok(L.some(([w]) => w === 'ncaab-arbitros-papel')); assert.ok(!L.some(([w]) => w === 'comite-mensual'));
 });
+test('una ejecución que acabó mal se repite, dos veces como mucho y con 15 minutos de respiro', () => {
+  const R = { w: 'x', horas: ['18:07'] }, m = (h, c = 'failure') => ({ created_at: `2026-12-29T${h}:00Z`, status: 'completed', conclusion: c }), T = (h) => Date.parse(`2026-12-29T${h}:00Z`);
+  assert.equal(toca(R, [m('17:08')], T('17:15')), null); assert.match(toca(R, [m('17:08')], T('17:30')), /repetir/); assert.equal(toca(R, [m('17:08'), m('17:30', 'success')], T('18:00')), null);
+  assert.equal(toca(R, [m('17:08'), m('17:30'), m('17:50')], T('18:30')), null); assert.equal(toca(R, [m('17:08', 'cancelled')], T('18:30')), null);
+});

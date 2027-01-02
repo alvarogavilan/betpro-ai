@@ -1,0 +1,7 @@
+T9 con Bet365 2021-25 Menos n  375 ROI +11.9% z +2.55 {2021: 'n   66 ROI +14.4% z +1.31', 2022: 'n   68 ROI +20.9% z +1.95', 2023: 'n   82 ROI +18.0% z +2.06', 2024: 'n   80 ROI +15.3% z +1.43', 2025: 'n   79 ROI  -7.6% z -0.75'} 
+  media peor n  375 ROI  +2.1% z +0.45 | cierre n  375 ROI  +6.2% z +1.33 | 2021-26 n  475 ROI +12.6% z +3.06 media peor 21-26 n  475 ROI  +2.8% z +0.69 
+  total 2014-26 n  966 ROI  +8.8% z +3.12 media peor n  966 ROI  -1.6% z -0.55 cierre n  966 ROI  +3.1% z +1.08
+  lado Más 2021-26 n  508 ROI  +6.6% z +1.61 {2021: 'n   90 ROI  -0.8% z -0.10', 2022: 'n   95 ROI +12.6% z +1.30', 2023: 'n   74 ROI +21.0% z +1.68', 2024: 'n   78 ROI  -4.3% z -0.47', 2025: 'n   68 ROI  +0.3% z +0.03', 2026: 'n  103 ROI  +9.4% z +1.10'} media peor n  508 ROI  -2.8% z -0.68 cierre (cuota 1,89) n  508 ROI  +0.3% z +0.08 | total 2014-26 n  928 ROI  +8.6% z +2.87
+T6 2021-26 sin 5 días ni 3 campos n  285 ROI  -1.4% z -0.26
+T4 normales de años anteriores: 2022-23 n   92 ROI  +9.3% z +1.02 | 2021-26 n  320 ROI  +7.8% z +1.55 | total n  736 ROI  +7.8% z +2.37
+T5 azar 200 media [-0.022 -0.017] lo iguala % [np.float64(0.0), np.float64(0.0)]

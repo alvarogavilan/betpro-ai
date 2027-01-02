@@ -1,0 +1,23 @@
+con tiempo {2021: 1635, 2022: 1656, 2023: 1712, 2024: 1742, 2025: 1678, 2026: 1665} corr fu/oficial {2021: 0.59, 2022: 0.55, 2023: 0.55, 2024: 0.58, 2025: 0.63, 2026: 0.61}
+2022-23 todos Menos n 3439 ROI  -2.2% z -1.38 | Más n 3439 ROI  -6.3% z -3.91
+
+### A2 frío+contra → Menos | EXAMEN 2022-23 n   91 ROI  +7.1% z +0.78 {2022: 'n   36 ROI +17.4% z +1.09', 2023: 'n   55 ROI  +0.4% z +0.04'} 
+  media peor n   91 ROI  -2.1% z -0.24 | cierre n   91 ROI  +4.6% z +0.51 | mov -0.3
+   2021 Bet365 n   41 ROI  +4.2% z +0.33 cierre n   41 ROI  -9.1% z -0.64 | ESPN mismos partidos n   41 ROI  +2.2% z +0.17
+   2024 Bet365 n   41 ROI  +8.2% z +0.54 cierre n   41 ROI  +4.7% z +0.31 | ESPN mismos partidos n   39 ROI  +5.9% z +0.40
+   2025 Bet365 n   40 ROI  +5.9% z +0.39 cierre n   40 ROI  +4.0% z +0.27 | ESPN mismos partidos n   39 ROI  +0.0% z +0.00
+   5 temporadas Bet365 n  213 ROI  +6.5% z +1.06 media peor n  213 ROI  -4.1% z -0.67 | 2026 ESPN(DK) n   57 ROI +24.1% z +2.32
+
+### VUELO → Más | EXAMEN 2022-23 n  161 ROI  -2.4% z -0.33 {2022: 'n   93 ROI  -9.7% z -1.10', 2023: 'n   68 ROI  +7.6% z +0.62'} 
+  media peor n  161 ROI -13.0% z -1.83 | cierre n  161 ROI  -5.9% z -0.81 | mov 0.19
+   2021 Bet365 n   96 ROI -18.0% z -2.09 cierre n   96 ROI -20.4% z -2.40 | ESPN mismos partidos n   96 ROI -17.8% z -2.13
+   2024 Bet365 n   90 ROI  +1.4% z +0.14 cierre n   90 ROI  -0.5% z -0.05 | ESPN mismos partidos n   90 ROI  +4.0% z +0.40
+   2025 Bet365 n   63 ROI  +0.6% z +0.04 cierre n   63 ROI  +3.0% z +0.22 | ESPN mismos partidos n   63 ROI  +8.2% z +0.55
+   5 temporadas Bet365 n  410 ROI  -4.8% z -1.04 media peor n  410 ROI -12.9% z -2.76 | 2026 ESPN(DK) n  110 ROI  +5.6% z +0.62
+
+### CALOR → Más | EXAMEN 2022-23 n  152 ROI  +8.7% z +0.97 {2022: 'n   82 ROI +24.3% z +2.39', 2023: 'n   70 ROI  -9.6% z -0.72'} 
+  media peor n  152 ROI  -3.1% z -0.35 | cierre n  152 ROI  +0.5% z +0.06 | mov 0.23
+   2021 Bet365 n   47 ROI  -1.9% z -0.16 cierre n   47 ROI  +1.2% z +0.10 | ESPN mismos partidos n   46 ROI  -4.0% z -0.32
+   2024 Bet365 n   51 ROI -14.7% z -1.41 cierre n   51 ROI -18.4% z -1.70 | ESPN mismos partidos n   50 ROI -11.5% z -1.10
+   2025 Bet365 n   40 ROI +13.2% z +0.90 cierre n   40 ROI +15.3% z +1.03 | ESPN mismos partidos n   40 ROI +21.5% z +1.44
+   5 temporadas Bet365 n  290 ROI  +3.5% z +0.59 media peor n  290 ROI  -7.0% z -1.21 | 2026 ESPN(DK) n   99 ROI +21.8% z +2.31
