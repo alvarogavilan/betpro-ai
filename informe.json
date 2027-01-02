@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T08:23:01Z",
+ "t": "2027-01-02T09:25:03Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,26 +107,26 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 48,
-   "football_match": 161,
+   "tennis_match": 56,
+   "football_match": 162,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
    "basketball_match": 162,
-   "horse_racing_race": 170,
-   "greyhound_racing_race": 74
+   "horse_racing_race": 176,
+   "greyhound_racing_race": 96
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 48,
-   "football_match": 34,
+   "tennis_match": 55,
+   "football_match": 36,
    "ice_hockey_match": 66,
    "rugby_union_match": 3,
-   "basketball_match": 69,
-   "horse_racing_race": 1
+   "basketball_match": 70,
+   "horse_racing_race": 2
   },
   "2027-01-04": {
    "american_football_match": 1,
-   "football_match": 11,
+   "football_match": 12,
    "ice_hockey_match": 2
   },
   "2027-01-05": {
@@ -146,8 +146,8 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 388,
-  "2027-01-03": 93,
+  "2027-01-02": 406,
+  "2027-01-03": 102,
   "2027-01-04": 10,
   "2027-01-05": 1
  },
@@ -163,12 +163,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 634,
-  "2027-01-03": 223,
-  "2027-01-04": 13,
+  "2027-01-02": 653,
+  "2027-01-03": 235,
+  "2027-01-04": 14,
   "2027-01-05": 2
  },
- "eventos_con_resultado": 5946,
+ "eventos_con_resultado": 5964,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -5440,18 +5440,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 271,
-   "pendientes": 2,
+   "senales": 272,
+   "pendientes": 0,
    "sin_apuesta": {
     "sin precio": 5,
-    "sin mercado": 24
+    "sin mercado": 25
    },
    "anticipada": {
-    "n": 240,
-    "roi": 0.3,
-    "z": 0.04,
-    "acierto": 53.8,
-    "ganancia_u": 0.61,
+    "n": 242,
+    "roi": 1.2,
+    "z": 0.19,
+    "acierto": 54.1,
+    "ganancia_u": 2.83,
     "clv": null,
     "n_clv": 0
    },
@@ -5461,50 +5461,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45525482",
-     "nombre": "Cardiff Metropolitan vs Barry Town",
-     "min": 23,
-     "sel": "UNDER",
-     "mercado": "tot 3.5",
-     "cuota": 1.72,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 29.2,
-      "racha_actual_kmh": 59.4,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 7.1,
-      "hora_obs": "2026-12-31T12:45",
-      "min": 23,
-      "viento_pre_kmh": 28.9,
-      "lluvia_pre_mm": 0.1,
-      "d_viento_kmh": 0.3
-     }
-    },
-    {
-     "ev": "45525547",
-     "nombre": "The New Saints vs Holywell Town",
-     "min": 23,
-     "sel": "UNDER",
-     "mercado": "tot 5.5",
-     "cuota": 1.91,
-     "res": "g",
-     "g": 0.892,
-     "tiempo": {
-      "viento_actual_kmh": 25.6,
-      "racha_actual_kmh": 56.5,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 5.3,
-      "hora_obs": "2026-12-31T12:45",
-      "min": 23,
-      "viento_pre_kmh": 24.7,
-      "lluvia_pre_mm": 0.5,
-      "d_viento_kmh": 0.9
-     }
-    },
     {
      "ev": "45526550",
      "nombre": "Sohar Club vs Saham Club",
@@ -5790,6 +5746,50 @@
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": 1.1
      }
+    },
+    {
+     "ev": "45525910",
+     "nombre": "Sydney FC Women vs Brisbane Roar FC Women",
+     "min": 20,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 1.68,
+     "res": "g",
+     "g": 0.666,
+     "tiempo": {
+      "viento_actual_kmh": 17.8,
+      "racha_actual_kmh": 42.1,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 23.6,
+      "hora_obs": "2027-01-02T06:00",
+      "min": 20,
+      "viento_pre_kmh": 17.9,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
+     }
+    },
+    {
+     "ev": "45522908",
+     "nombre": "Canberra United Women vs Melbourne Victory Women",
+     "min": 22,
+     "sel": "UNDER",
+     "mercado": "tot 3.5",
+     "cuota": 2.58,
+     "res": "g",
+     "g": 1.548,
+     "tiempo": {
+      "viento_actual_kmh": 12.1,
+      "racha_actual_kmh": 33.8,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 25.8,
+      "hora_obs": "2027-01-02T06:15",
+      "min": 22,
+      "viento_pre_kmh": 12.2,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": -0.1
+     }
     }
    ]
   },
@@ -5802,10 +5802,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 233,
-   "pendientes": 12,
+   "senales": 236,
+   "pendientes": 13,
    "sin_apuesta": {
-    "sin mercado": 61,
+    "sin mercado": 63,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -5818,11 +5818,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 235,
-    "roi": -1.1,
-    "z": -0.12,
-    "acierto": 37.4,
-    "ganancia_u": -2.56
+    "n": 239,
+    "roi": -2.2,
+    "z": -0.24,
+    "acierto": 37.2,
+    "ganancia_u": -5.23
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6168,10 +6168,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 233,
-   "pendientes": 12,
+   "senales": 236,
+   "pendientes": 13,
    "sin_apuesta": {
-    "sin mercado": 61,
+    "sin mercado": 63,
     "sin precio": 1
    },
    "anticipada": {
@@ -6184,11 +6184,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 235,
-    "roi": -22.5,
-    "z": -1.97,
-    "acierto": 17.4,
-    "ganancia_u": -52.77
+    "n": 239,
+    "roi": -22.1,
+    "z": -1.96,
+    "acierto": 17.6,
+    "ganancia_u": -52.83
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7298,11 +7298,11 @@
     "n_clv": 282
    },
    "cierre": {
-    "n": 448,
-    "roi": -16.8,
-    "z": -2.68,
-    "acierto": 31.7,
-    "ganancia_u": -75.22
+    "n": 450,
+    "roi": -16.6,
+    "z": -2.66,
+    "acierto": 31.8,
+    "ganancia_u": -74.75
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8013,10 +8013,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 860,
+   "senales": 864,
    "pendientes": 29,
    "sin_apuesta": {
-    "sin mercado": 382,
+    "sin mercado": 386,
     "sin precio": 1
    },
    "anticipada": {
@@ -8610,10 +8610,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 39,
+   "senales": 40,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 39
+    "sin mercado": 40
    },
    "anticipada": {
     "n": 0,

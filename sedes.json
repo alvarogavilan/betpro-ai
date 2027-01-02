@@ -21380,7 +21380,7 @@
   "ciudad": null,
   "pais": "MAR",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -21395,5 +21395,128 @@
   "lon": -0.0666,
   "fuente": "wikipedia:Plumpton Place",
   "cubierta": false
+ },
+ "equipo|Chanmari FC|IND": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|FC Bengaluru United|IND": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 12.9719,
+  "lon": 77.5937,
+  "fuente": "ciudad-equipo:Bengaluru",
+  "cubierta": false
+ },
+ "equipo|Sreenidhi FC|IND": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Nagaland United SC|IND": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "IND",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Charlie Camus|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Daniil Glinka|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Derek Pham|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Henry Searle|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Thomas Fancutt|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Kilian Feldbausch|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Joshua Charlton|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Inaki Montes-de la Torre|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "Palais des sports Jean Weille|Nancy|FRA": {
+  "nombre": "Palais des sports Jean Weille",
+  "ciudad": "Nancy",
+  "pais": "FRA",
+  "capacidad": 5942,
+  "intentos": 1,
+  "v": 4,
+  "lat": 48.6992,
+  "lon": 6.1394,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
