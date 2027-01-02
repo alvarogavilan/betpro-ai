@@ -1,0 +1,26 @@
+{
+ "id": "dir-ls.australia-a-league-women-ls1884893",
+ "tipo": "directo",
+ "enviado": "2027-01-02T06:26:33.631Z",
+ "inicio": "2027-01-02T06:26:33.631Z",
+ "partido": "Canberra United FC W – Melbourne Victory W",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 2-0, min 25)",
+ "cuota": 2.15,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.australia-a-league-women",
+  "evento": "ls1884893",
+  "dia": "2027-01-02",
+  "minuto": 25
+ },
+ "smarkets": {
+  "evento": "Canberra United Women vs Melbourne Victory Women",
+  "cuota": 2.16,
+  "cuotaNeta": 2.14,
+  "importe": 85,
+  "cuotaMenos": 1.8,
+  "cuotaMenosNeta": 1.78
+ },
+ "papel": true
+}
