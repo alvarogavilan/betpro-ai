@@ -22973,7 +22973,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -22982,7 +22982,7 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
@@ -22991,11 +22991,83 @@
   "ciudad": null,
   "pais": null,
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": true
  },
  "equipo|Delaney J / Ichikawa T|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 3,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Donski A / Rai A|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Damm M / Mejia N|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Sesko Z / Sik M E|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|McFadzean L J / Satara H|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Bertola R / Glinka D|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Lammons N / Stalder R|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|Camus C / Camus T|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": true
+ },
+ "equipo|King E / Verbeek S|": {
   "nombre": null,
   "ciudad": null,
   "pais": null,

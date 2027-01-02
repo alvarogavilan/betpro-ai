@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T13:41:59Z",
+ "t": "2027-01-02T14:43:51Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,28 +107,28 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 80,
+   "tennis_match": 87,
    "football_match": 164,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
-   "basketball_match": 245,
-   "horse_racing_race": 192,
-   "greyhound_racing_race": 157
+   "basketball_match": 252,
+   "horse_racing_race": 193,
+   "greyhound_racing_race": 171
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 117,
+   "tennis_match": 133,
    "football_match": 37,
    "ice_hockey_match": 69,
    "rugby_union_match": 3,
-   "basketball_match": 74,
+   "basketball_match": 81,
    "horse_racing_race": 29
   },
   "2027-01-04": {
    "american_football_match": 1,
    "football_match": 12,
    "ice_hockey_match": 3,
-   "tennis_match": 4
+   "tennis_match": 11
   },
   "2027-01-05": {
    "american_football_match": 1,
@@ -147,9 +147,9 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 456,
-  "2027-01-03": 152,
-  "2027-01-04": 14,
+  "2027-01-02": 480,
+  "2027-01-03": 160,
+  "2027-01-04": 21,
   "2027-01-05": 15
  },
  "con_precio_por_dia": {
@@ -164,12 +164,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 832,
-  "2027-01-03": 317,
-  "2027-01-04": 18,
+  "2027-01-02": 865,
+  "2027-01-03": 335,
+  "2027-01-04": 25,
   "2027-01-05": 16
  },
- "eventos_con_resultado": 6061,
+ "eventos_con_resultado": 6094,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -313,10 +313,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 20,
+   "senales": 21,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 20
+    "sin mercado": 21
    },
    "anticipada": {
     "n": 0,
@@ -704,8 +704,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 56,
-   "pendientes": 8,
+   "senales": 57,
+   "pendientes": 9,
    "sin_apuesta": {
     "sin mercado": 2
    },
@@ -719,11 +719,11 @@
     "n_clv": 46
    },
    "cierre": {
-    "n": 51,
-    "roi": 0.2,
-    "z": 0.01,
-    "acierto": 41.2,
-    "ganancia_u": 0.09
+    "n": 52,
+    "roi": -1.8,
+    "z": -0.1,
+    "acierto": 40.4,
+    "ganancia_u": -0.91
    },
    "pasa": false,
    "clv_apoya": false,
@@ -4875,11 +4875,11 @@
     "n_clv": 24
    },
    "cierre": {
-    "n": 133,
-    "roi": -1.5,
-    "z": -0.15,
-    "acierto": 48.1,
-    "ganancia_u": -1.96
+    "n": 134,
+    "roi": -2.2,
+    "z": -0.23,
+    "acierto": 47.8,
+    "ganancia_u": -2.96
    },
    "pasa": false,
    "clv_apoya": false,
@@ -5443,18 +5443,18 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 283,
-   "pendientes": 10,
+   "senales": 287,
+   "pendientes": 11,
    "sin_apuesta": {
     "sin precio": 5,
-    "sin mercado": 25
+    "sin mercado": 26
    },
    "anticipada": {
-    "n": 243,
-    "roi": 1.4,
-    "z": 0.23,
-    "acierto": 54.3,
-    "ganancia_u": 3.47,
+    "n": 245,
+    "roi": 0.6,
+    "z": 0.1,
+    "acierto": 53.9,
+    "ganancia_u": 1.47,
     "clv": null,
     "n_clv": 0
    },
@@ -5464,50 +5464,6 @@
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45524014",
-     "nombre": "Kashima Antlers vs Gamba Osaka",
-     "min": 28,
-     "sel": "UNDER",
-     "mercado": "tot 1.5",
-     "cuota": 2.36,
-     "res": "g",
-     "g": 1.333,
-     "tiempo": {
-      "viento_actual_kmh": 18.1,
-      "racha_actual_kmh": 59.8,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 2.5,
-      "hora_obs": "2027-01-01T05:00",
-      "min": 28,
-      "viento_pre_kmh": 16.7,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": 1.4
-     }
-    },
-    {
-     "ev": "45521607",
-     "nombre": "Newcastle United Jets Women vs Wellington Phoenix Women",
-     "min": 27,
-     "sel": "UNDER",
-     "mercado": "tot 2.5",
-     "cuota": 1.66,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_actual_kmh": 8.7,
-      "racha_actual_kmh": 18.7,
-      "lluvia_actual_mm": 0.0,
-      "nieve_actual_cm": 0.0,
-      "temp_actual_c": 5.9,
-      "hora_obs": "2027-01-01T06:15",
-      "min": 27,
-      "viento_pre_kmh": 11.5,
-      "lluvia_pre_mm": 0.0,
-      "d_viento_kmh": -2.8
-     }
-    },
     {
      "ev": "45512811",
      "nombre": "Western Sydney Wanderers vs Macarthur FC",
@@ -5793,6 +5749,50 @@
       "lluvia_pre_mm": 0.0,
       "d_viento_kmh": -0.4
      }
+    },
+    {
+     "ev": "45526558",
+     "nombre": "Life FC SihanoukVille vs MOI Kompong Dewa FC",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 1.5",
+     "cuota": 2.42,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 6.5,
+      "racha_actual_kmh": 16.2,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 28.1,
+      "hora_obs": "2027-01-02T11:15",
+      "min": 25,
+      "viento_pre_kmh": 4.6,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 1.9
+     }
+    },
+    {
+     "ev": "45529008",
+     "nombre": "Song Lam Nghe An vs Pho Hien FC",
+     "min": 25,
+     "sel": "UNDER",
+     "mercado": "tot 2.5",
+     "cuota": 2.56,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_actual_kmh": 13.7,
+      "racha_actual_kmh": 24.1,
+      "lluvia_actual_mm": 0.0,
+      "nieve_actual_cm": 0.0,
+      "temp_actual_c": 18.6,
+      "hora_obs": "2027-01-02T11:15",
+      "min": 25,
+      "viento_pre_kmh": 13.2,
+      "lluvia_pre_mm": 0.0,
+      "d_viento_kmh": 0.5
+     }
     }
    ]
   },
@@ -5821,11 +5821,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 248,
-    "roi": -5.1,
-    "z": -0.59,
-    "acierto": 36.3,
-    "ganancia_u": -12.72
+    "n": 251,
+    "roi": -3.2,
+    "z": -0.36,
+    "acierto": 37.1,
+    "ganancia_u": -7.92
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6187,11 +6187,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 248,
-    "roi": -23.8,
-    "z": -2.18,
-    "acierto": 17.3,
-    "ganancia_u": -59.14
+    "n": 251,
+    "roi": -24.8,
+    "z": -2.29,
+    "acierto": 17.1,
+    "ganancia_u": -62.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8016,27 +8016,27 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 890,
-   "pendientes": 17,
+   "senales": 902,
+   "pendientes": 18,
    "sin_apuesta": {
-    "sin mercado": 405,
+    "sin mercado": 415,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 467,
-    "roi": -22.0,
-    "z": -5.27,
-    "acierto": 30.2,
-    "ganancia_u": -102.91,
-    "clv": -5.07,
-    "n_clv": 431
+    "n": 468,
+    "roi": -21.8,
+    "z": -5.21,
+    "acierto": 30.3,
+    "ganancia_u": -101.94,
+    "clv": -5.1,
+    "n_clv": 432
    },
    "cierre": {
-    "n": 762,
-    "roi": -17.4,
-    "z": -4.48,
+    "n": 764,
+    "roi": -17.2,
+    "z": -4.42,
     "acierto": 33.5,
-    "ganancia_u": -132.61
+    "ganancia_u": -131.1
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8613,10 +8613,10 @@
    ],
    "mercado": "total_principal",
    "lado": "menos",
-   "senales": 40,
+   "senales": 41,
    "pendientes": 0,
    "sin_apuesta": {
-    "sin mercado": 40
+    "sin mercado": 41
    },
    "anticipada": {
     "n": 0,
