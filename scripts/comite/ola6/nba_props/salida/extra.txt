@@ -1,0 +1,91 @@
+
+CALIBRACIÓN CIEGO: Brier ×1000 (menos es mejor) y pérdida logarítmica
+  pts                    n  10466 real 0.418 precio 0.412 modelo 0.424 | Brier modelo  170.6 precio  166.6 mezcla  166.8 (modelo−precio z +6.0) | log modelo 0.5151 precio 0.5052 mezcla 0.5056
+  reb                    n  11146 real 0.468 precio 0.462 modelo 0.467 | Brier modelo  157.5 precio  156.7 mezcla  156.3 (modelo−precio z +1.3) | log modelo 0.4829 precio 0.4807 mezcla 0.4797
+  ast                    n   7936 real 0.421 precio 0.408 modelo 0.416 | Brier modelo  154.8 precio  152.1 mezcla  152.2 (modelo−precio z +2.9) | log modelo 0.4757 precio 0.4683 mezcla 0.4686
+  tpm                    n  10825 real 0.388 precio 0.381 modelo 0.389 | Brier modelo  159.0 precio  158.3 mezcla  158.4 (modelo−precio z +1.4) | log modelo 0.4857 precio 0.4842 mezcla 0.4842
+  stl                    n   4652 real 0.358 precio 0.369 modelo 0.373 | Brier modelo  184.2 precio  183.1 mezcla  183.9 (modelo−precio z +1.9) | log modelo 0.5478 precio 0.5448 mezcla 0.5467
+  blk                    n   1835 real 0.353 precio 0.355 modelo 0.355 | Brier modelo  182.8 precio  183.0 mezcla  184.3 (modelo−precio z -0.1) | log modelo 0.5452 precio 0.5458 mezcla 0.5484
+  dd                     n   1579 real 0.191 precio 0.176 modelo 0.187 | Brier modelo  122.4 precio  122.1 mezcla  122.5 (modelo−precio z +0.2) | log modelo 0.3922 precio 0.3901 mezcla 0.3909
+  TODO                   n  48439 real 0.408 precio 0.402 modelo 0.409 | Brier modelo  162.6 precio  160.9 mezcla  161.0 (modelo−precio z +4.6) | log modelo 0.4949 precio 0.4904 mezcla 0.4906
+  suplente→titular       n   2297 real 0.424 precio 0.408 modelo 0.434 | Brier modelo  168.5 precio  167.1 mezcla  167.0 (modelo−precio z +0.7) | log modelo 0.5102 precio 0.5066 mezcla 0.5067
+  1.º sin estrella       n   2610 real 0.442 precio 0.430 modelo 0.426 | Brier modelo  165.3 precio  164.2 mezcla  163.6 (modelo−precio z +0.5) | log modelo 0.5038 precio 0.5005 mezcla 0.4989
+  2.º sin estrella       n    883 real 0.402 precio 0.422 modelo 0.432 | Brier modelo  170.0 precio  168.1 mezcla  167.8 (modelo−precio z +0.5) | log modelo 0.5183 precio 0.5088 mezcla 0.5090
+  nuevo en equipo        n    681 real 0.439 precio 0.413 modelo 0.437 | Brier modelo  158.7 precio  154.6 mezcla  154.8 (modelo−precio z +1.0) | log modelo 0.4873 precio 0.4772 mezcla 0.4772
+  30+ puntos             n    819 real 0.205 precio 0.200 modelo 0.197 | Brier modelo  151.6 precio  146.6 mezcla  147.1 (modelo−precio z +2.7) | log modelo 0.4799 precio 0.4642 mezcla 0.4661
+  titular, hándicap ≥12  n   2380 real 0.436 precio 0.433 modelo 0.448 | Brier modelo  163.3 precio  164.3 mezcla  163.3 (modelo−precio z -0.5) | log modelo 0.4989 precio 0.5000 mezcla 0.4979
+
+COSTE Kalshi: media horquilla 3.63 ¢; comisión media 1.36 ¢ → por apuesta 3.17 ¢
+DISCREPANCIA modelo − precio medio y lo que pasó de verdad (puntos porcentuales)
+  ENTRENO -1.00..-0.10 n   3759 jugadores-día  1260 modelo -14.3 real  -3.2 (z -3.2)
+  ENTRENO -0.10..-0.05 n   8158 jugadores-día  2715 modelo  -7.1 real  -3.3 (z -4.7)
+  ENTRENO -0.05..-0.02 n   9059 jugadores-día  3296 modelo  -3.4 real  -2.1 (z -3.9)
+  ENTRENO -0.02..+0.02 n  13851 jugadores-día  3983 modelo  -0.0 real  -0.2 (z -0.3)
+  ENTRENO +0.02..+0.05 n   7465 jugadores-día  3000 modelo  +3.4 real  +0.7 (z +1.0)
+  ENTRENO +0.05..+0.10 n   5450 jugadores-día  2158 modelo  +7.0 real  +0.2 (z +0.2)
+  ENTRENO +0.10..+1.00 n   1831 jugadores-día   811 modelo +13.8 real  +3.4 (z +2.4)
+  ELEGIR -1.00..-0.10 n   1518 jugadores-día   584 modelo -13.9 real  -0.9 (z -0.5)
+  ELEGIR -0.10..-0.05 n   3535 jugadores-día  1320 modelo  -7.0 real  -2.4 (z -2.5)
+  ELEGIR -0.05..-0.02 n   4788 jugadores-día  1743 modelo  -3.4 real  -0.2 (z -0.2)
+  ELEGIR -0.02..+0.02 n   9036 jugadores-día  2223 modelo  +0.0 real  +1.1 (z +2.1)
+  ELEGIR +0.02..+0.05 n   6260 jugadores-día  1996 modelo  +3.4 real  +1.1 (z +1.5)
+  ELEGIR +0.05..+0.10 n   5377 jugadores-día  1628 modelo  +7.0 real  +1.4 (z +2.2)
+  ELEGIR +0.10..+1.00 n   2008 jugadores-día   734 modelo +13.6 real  +3.0 (z +2.9)
+
+CUOTAS: acierto, cuota media de Kalshi tras comisión y cuota mínima (+3 % de ganancia) con el acierto visto en ENTRENO+ELEGIR
+  G1 modelo ≥0.05, todo → Más                                       n  3458 acierto 38.4 % pagado 2.58 ROI -2.0 z -1.0 cuota necesaria = la de Kalshi neta × 1.051
+  G1 modelo ≥0.10, todo → Más                                       n  1030 acierto 38.0 % pagado 2.70 ROI +1.3 z +0.3 cuota necesaria = la de Kalshi neta × 1.017
+  G1 modelo ≥0.05, todo → Menos                                     n  4418 acierto 48.1 % pagado 2.13 ROI +2.5 z +1.1 cuota necesaria = la de Kalshi neta × 1.005
+  G1 modelo ≥0.10, todo → Menos                                     n  1527 acierto 43.2 % pagado 2.27 ROI -0.6 z -0.2 cuota necesaria = la de Kalshi neta × 1.036
+  G2 mezcla ≥0.01, todo → Más                                       n  1516 acierto 43.0 % pagado 2.30 ROI -1.3 z -0.4 cuota necesaria = la de Kalshi neta × 1.044
+  G2 mezcla ≥0.03, todo → Más                                       n   557 acierto 42.7 % pagado 2.49 ROI +6.1 z +1.0 cuota necesaria = la de Kalshi neta × 0.971
+  G2 mezcla ≥0.01, todo → Menos                                     n  3683 acierto 54.0 % pagado 1.87 ROI +2.1 z +1.0 cuota necesaria = la de Kalshi neta × 1.009
+  G2 mezcla ≥0.03, todo → Menos                                     n  1122 acierto 53.5 % pagado 1.94 ROI +3.8 z +1.2 cuota necesaria = la de Kalshi neta × 0.993
+  G3 modelo ≥0.05, pts → Más                                        n  1399 acierto 35.0 % pagado 2.72 ROI -6.4 z -2.0 cuota necesaria = la de Kalshi neta × 1.100
+  G3 modelo ≥0.05, reb → Más                                        n   693 acierto 43.0 % pagado 2.35 ROI -0.3 z -0.1 cuota necesaria = la de Kalshi neta × 1.033
+  G3 modelo ≥0.05, ast → Más                                        n   791 acierto 39.2 % pagado 2.51 ROI -4.4 z -0.9 cuota necesaria = la de Kalshi neta × 1.077
+  G3 modelo ≥0.05, tpm → Más                                        n   392 acierto 38.5 % pagado 2.80 ROI +11.3 z +1.5 cuota necesaria = la de Kalshi neta × 0.926
+  G3 modelo ≥0.05, stl → Más                                        n    80 acierto 40.0 % pagado 2.42 ROI -10.5 z -0.7 cuota necesaria = la de Kalshi neta × 1.150
+  G3 modelo ≥0.05, blk → Más                                        n   103 acierto 46.6 % pagado 2.48 ROI +20.1 z +1.3 cuota necesaria = la de Kalshi neta × 0.857
+  G3 modelo ≥0.05, pts → Menos                                      n  1553 acierto 44.1 % pagado 2.28 ROI +1.1 z +0.3 cuota necesaria = la de Kalshi neta × 1.019
+  G3 modelo ≥0.05, reb → Menos                                      n   999 acierto 49.2 % pagado 2.07 ROI +1.7 z +0.5 cuota necesaria = la de Kalshi neta × 1.013
+  G3 modelo ≥0.05, ast → Menos                                      n   958 acierto 47.6 % pagado 2.14 ROI +2.5 z +0.6 cuota necesaria = la de Kalshi neta × 1.005
+  G3 modelo ≥0.05, tpm → Menos                                      n   618 acierto 52.1 % pagado 2.02 ROI +4.3 z +1.0 cuota necesaria = la de Kalshi neta × 0.987
+  G3 modelo ≥0.05, stl → Menos                                      n   142 acierto 61.3 % pagado 1.81 ROI +10.4 z +1.1 cuota necesaria = la de Kalshi neta × 0.933
+  G3 modelo ≥0.05, blk → Menos                                      n   148 acierto 55.4 % pagado 1.93 ROI +6.7 z +0.8 cuota necesaria = la de Kalshi neta × 0.965
+  N1 suplente que sale de titular, modelo ≥0.05 → Más               n   185 acierto 42.2 % pagado 2.70 ROI +14.2 z +1.3 cuota necesaria = la de Kalshi neta × 0.902
+  N1 suplente que sale de titular, sin modelo → Más                 n   631 acierto 54.5 % pagado 1.90 ROI +3.7 z +0.8 cuota necesaria = la de Kalshi neta × 0.993
+  N1 suplente que sale de titular, modelo ≥0.05 → Menos             n    67 acierto 41.8 % pagado 1.92 ROI -24.2 z -1.9 cuota necesaria = la de Kalshi neta × 1.359
+  N1 suplente que sale de titular, sin modelo → Menos               n   631 acierto 45.5 % pagado 1.87 ROI -15.4 z -3.2 cuota necesaria = la de Kalshi neta × 1.218
+  N2 1.er partido sin la estrella, modelo ≥0.05 → Más               n   172 acierto 37.8 % pagado 2.59 ROI -10.1 z -1.0 cuota necesaria = la de Kalshi neta × 1.146
+  N2 1.er partido sin la estrella, sin modelo → Más                 n  1359 acierto 49.0 % pagado 1.90 ROI -7.7 z -2.2 cuota necesaria = la de Kalshi neta × 1.116
+  N2 1.er partido sin la estrella, modelo ≥0.05 → Menos             n   284 acierto 48.6 % pagado 2.08 ROI +0.4 z +0.1 cuota necesaria = la de Kalshi neta × 1.026
+  N2 1.er partido sin la estrella, sin modelo → Menos               n  1359 acierto 51.0 % pagado 1.86 ROI -5.9 z -1.7 cuota necesaria = la de Kalshi neta × 1.095
+  N3 2.º partido sin la estrella, modelo ≥0.05 → Más                n    73 acierto 34.2 % pagado 2.61 ROI -22.1 z -1.3 cuota necesaria = la de Kalshi neta × 1.322
+  N3 2.º partido sin la estrella, modelo ≥0.05 → Menos              n   114 acierto 48.2 % pagado 2.11 ROI -0.5 z -0.1 cuota necesaria = la de Kalshi neta × 1.035
+  N4 nuevo en el equipo (≤5), modelo ≥0.05 → Más                    n   125 acierto 33.6 % pagado 2.69 ROI -10.5 z -0.7 cuota necesaria = la de Kalshi neta × 1.151
+  N4 nuevo en el equipo (≤5), sin modelo → Más                      n  1233 acierto 50.0 % pagado 1.90 ROI -5.2 z -1.7 cuota necesaria = la de Kalshi neta × 1.087
+  N4 nuevo en el equipo (≤5), modelo ≥0.05 → Menos                  n   448 acierto 45.8 % pagado 2.09 ROI -5.8 z -1.3 cuota necesaria = la de Kalshi neta × 1.093
+  N4 nuevo en el equipo (≤5), sin modelo → Menos                    n  1233 acierto 50.0 % pagado 1.87 ROI -7.3 z -2.4 cuota necesaria = la de Kalshi neta × 1.111
+  N5 stl ≥2, modelo ≥0.05 → Más                                     n    63 acierto 34.9 % pagado 2.55 ROI -15.2 z -1.0 cuota necesaria = la de Kalshi neta × 1.214
+  N5 blk ≥2, modelo ≥0.05 → Más                                     n    61 acierto 47.5 % pagado 2.46 ROI +21.1 z +1.0 cuota necesaria = la de Kalshi neta × 0.850
+  N5 tpm ≥1, modelo ≥0.05 → Más                                     n   122 acierto 63.1 % pagado 1.56 ROI -7.3 z -1.1 cuota necesaria = la de Kalshi neta × 1.111
+  N5 tpm ≥2, modelo ≥0.05 → Más                                     n   228 acierto 46.5 % pagado 2.20 ROI -4.4 z -0.7 cuota necesaria = la de Kalshi neta × 1.077
+  N5 stl ≥2, modelo ≥0.05 → Menos                                   n   111 acierto 70.3 % pagado 1.59 ROI +12.7 z +1.7 cuota necesaria = la de Kalshi neta × 0.914
+  N5 blk ≥1, modelo ≥0.05 → Menos                                   n    92 acierto 37.0 % pagado 2.51 ROI +0.1 z +0.0 cuota necesaria = la de Kalshi neta × 1.029
+  N5 blk ≥2, modelo ≥0.05 → Menos                                   n    97 acierto 76.3 % pagado 1.53 ROI +16.5 z +2.3 cuota necesaria = la de Kalshi neta × 0.884
+  N5 tpm ≥1, modelo ≥0.05 → Menos                                   n   133 acierto 28.6 % pagado 3.70 ROI +1.7 z +0.1 cuota necesaria = la de Kalshi neta × 1.013
+  N5 tpm ≥2, modelo ≥0.05 → Menos                                   n   385 acierto 46.0 % pagado 2.28 ROI +2.9 z +0.4 cuota necesaria = la de Kalshi neta × 1.001
+  N6 30 o más puntos, modelo ≥0.03 → Más                            n   398 acierto 18.8 % pagado 5.02 ROI -3.1 z -0.3 cuota necesaria = la de Kalshi neta × 1.063
+  N6 30 o más, precio del Más ≤0.25, sin modelo → Más               n  2793 acierto 11.7 % pagado 6.44 ROI -26.4 z -6.6 cuota necesaria = la de Kalshi neta × 1.399
+  N6 30 o más puntos, modelo ≥0.03 → Menos                          n   542 acierto 69.6 % pagado 1.47 ROI +3.7 z +1.2 cuota necesaria = la de Kalshi neta × 0.993
+  N6 30 o más, precio del Más ≤0.25, sin modelo → Menos             n  2640 acierto 88.0 % pagado 1.12 ROI -1.3 z -1.9 cuota necesaria = la de Kalshi neta × 1.044
+  N6 40 o más puntos, modelo ≥0.03 → Menos                          n    71 acierto 81.7 % pagado 1.18 ROI -3.0 z -0.5 cuota necesaria = la de Kalshi neta × 1.062
+  N7 doble-doble, modelo ≥0.05 → Más                                n   263 acierto 24.0 % pagado 4.01 ROI +3.7 z +0.3 cuota necesaria = la de Kalshi neta × 0.993
+  N7 doble-doble, sin modelo → Más                                  n  4090 acierto 19.3 % pagado 4.21 ROI -24.2 z -7.5 cuota necesaria = la de Kalshi neta × 1.359
+  N7 doble-doble, modelo ≥0.05 → Menos                              n   258 acierto 63.2 % pagado 1.68 ROI +12.7 z +1.7 cuota necesaria = la de Kalshi neta × 0.914
+  N7 doble-doble, sin modelo → Menos                                n  3148 acierto 76.4 % pagado 1.29 ROI -1.4 z -1.1 cuota necesaria = la de Kalshi neta × 1.045
+  N8 titular, hándicap ≥12, puntos, modelo ≥0.05 → Menos            n   219 acierto 44.3 % pagado 2.38 ROI +9.4 z +1.0 cuota necesaria = la de Kalshi neta × 0.941
+  N8 titular, hándicap ≥12, puntos, sin modelo → Menos              n  1019 acierto 52.7 % pagado 1.88 ROI -0.2 z -0.1 cuota necesaria = la de Kalshi neta × 1.032
+  N8 titular, hándicap ≥12, 4 estadísticas, modelo ≥0.05 → Menos    n   510 acierto 47.6 % pagado 2.21 ROI +6.5 z +1.1 cuota necesaria = la de Kalshi neta × 0.967
+  N8 titular, hándicap ≥12, 4 estadísticas, sin modelo → Menos      n  3165 acierto 52.2 % pagado 1.86 ROI -2.5 z -1.3 cuota necesaria = la de Kalshi neta × 1.057

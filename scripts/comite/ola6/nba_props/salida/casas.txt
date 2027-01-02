@@ -1,0 +1,19 @@
+líneas 165971 margen medio 0.0721 {2024: 127451, 2025: 38520}
+  pts                    n  31515 real 0.482 casa 0.500 modelo 0.484 (real−casa z -6.8) Brier modelo 251.1 casa 249.1 (z +4.1) peso casa 0.88 modelo +0.33
+  reb                    n  29036 real 0.477 casa 0.498 modelo 0.471 (real−casa z -6.4) Brier modelo 246.0 casa 246.6 (z -1.2) peso casa 0.54 modelo +0.51
+  ast                    n  28901 real 0.488 casa 0.494 modelo 0.488 (real−casa z -1.5) Brier modelo 243.0 casa 243.6 (z -0.5) peso casa 0.51 modelo +0.51
+  tpm                    n  25494 real 0.470 casa 0.486 modelo 0.467 (real−casa z -4.7) Brier modelo 237.3 casa 237.8 (z -1.1) peso casa 0.62 modelo +0.52
+  stl                    n  25777 real 0.476 casa 0.501 modelo 0.461 (real−casa z -8.5) Brier modelo 236.4 casa 238.3 (z -4.7) peso casa 0.33 modelo +0.73
+  blk                    n  25248 real 0.353 casa 0.373 modelo 0.348 (real−casa z -6.4) Brier modelo 210.1 casa 211.4 (z -3.7) peso casa 0.39 modelo +0.65
+  TODO                   n 165971 real 0.460 casa 0.477 modelo 0.455 (real−casa z -10.8) Brier modelo 238.2 casa 238.6 (z -1.3) peso casa 0.56 modelo +0.50
+  suplente→titular       n   7497 real 0.487 casa 0.495 modelo 0.478 (real−casa z -1.1) Brier modelo 242.5 casa 244.4 (z -1.7) peso casa 0.50 modelo +0.59
+  1.º sin estrella       n   9718 real 0.475 casa 0.495 modelo 0.458 (real−casa z -3.3) Brier modelo 245.6 casa 244.3 (z +1.0) peso casa 0.73 modelo +0.40
+  2.º sin estrella       n   4218 real 0.483 casa 0.495 modelo 0.465 (real−casa z -1.3) Brier modelo 247.5 casa 245.8 (z +1.0) peso casa 0.60 modelo +0.40
+  nuevo en equipo        n   4221 real 0.468 casa 0.493 modelo 0.468 (real−casa z -3.3) Brier modelo 246.9 casa 243.8 (z +1.6) peso casa 0.85 modelo +0.33
+  titular, hándicap ≥12  n   8926 real 0.469 casa 0.497 modelo 0.489 (real−casa z -4.1) Brier modelo 243.9 casa 245.8 (z -1.8) peso casa 0.45 modelo +0.58
+DISCREPANCIA modelo − casa y lo real (puntos)
+  -1.00..-0.10 n  22041 modelo -14.4 real  -8.0 (z -18.4)
+  -0.10..-0.05 n  34488 modelo  -7.2 real  -4.2 (z -14.2)
+  -0.05..+0.05 n  83709 modelo  -0.4 real  -0.7 (z -3.5)
+  +0.05..+0.10 n  17579 modelo  +7.1 real  +2.5 (z +6.7)
+  +0.10..+1.00 n   8154 modelo +13.9 real  +5.4 (z +8.7)

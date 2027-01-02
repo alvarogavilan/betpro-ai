@@ -1,0 +1,15 @@
+minutos: error medio ajuste 4.511 proyectadas 4.335 media reciente 5.156 101 s
+pts pérdida Poisson: modelo -16.9947 base -16.9643 media real/modelo 0.988 alfa [0.084 0.144 0.223 0.356 0.737] 116 s
+reb pérdida Poisson: modelo -2.4583 base -2.4532 media real/modelo 0.996 alfa [0.035 0.056 0.087 0.144 0.372] 133 s
+ast pérdida Poisson: modelo -0.4895 base -0.4752 media real/modelo 0.987 alfa [0.031 0.06  0.106 0.176 0.413] 148 s
+tpm pérdida Poisson: modelo 0.6038 base 0.6193 media real/modelo 0.988 alfa [0.06  0.093 0.164 0.254 0.56 ] 163 s
+stl pérdida Poisson: modelo 0.8699 base 0.8732 media real/modelo 1.018 alfa [0.031 0.075 0.128 0.194 0.446] 179 s
+blk pérdida Poisson: modelo 0.684 base 0.6893 media real/modelo 0.993 alfa [0.104 0.11  0.146 0.285 0.575] 194 s
+pts ≥10: 0.598/0.597 ≥15: 0.377/0.376 ≥20: 0.218/0.217 ≥25: 0.117/0.112 ≥30: 0.058/0.054 ≥35: 0.024/0.021 ≥40: 0.011/0.008 (modelo/real)
+reb ≥4: 0.584/0.581 ≥6: 0.346/0.343 ≥8: 0.192/0.191 ≥10: 0.103/0.106 ≥12: 0.054/0.054 (modelo/real)
+ast ≥2: 0.653/0.651 ≥4: 0.342/0.338 ≥6: 0.169/0.166 ≥8: 0.079/0.075 ≥10: 0.034/0.033 (modelo/real)
+tpm ≥1: 0.663/0.660 ≥2: 0.408/0.408 ≥3: 0.226/0.226 ≥4: 0.116/0.115 ≥5: 0.056/0.054 (modelo/real)
+stl ≥1: 0.539/0.547 ≥2: 0.213/0.220 ≥3: 0.070/0.073 (modelo/real)
+blk ≥1: 0.369/0.366 ≥2: 0.119/0.120 ≥3: 0.040/0.040 (modelo/real)
+dobles-dobles 0.1127 0.1124
+hecho 242 s
