@@ -89,7 +89,8 @@ const conSalud = (x, est, h) => { const k = factorSalud(est); return k === 1 ? x
  *  Hoy solo el viento NFL es ALTA. El directo de la 1.ª parte baja de 150 € a 50 €: va en positivo, pero aún sin seguridad
  *  estadística (z ≈ 1 en 124 picks); si la alcanza se sube a mano. El vigilante baja una ALTA a NORMAL, o la pausa (0).
  *  1/01/2027: el vigilante también SUBE solo a ALTA cualquier método con dinero que lleve 40 apuestas reales ganando (vigilante.mjs). */
-export const CONFIANZA_ALTA = new Set(['NFL_VIENTO']);
+/** 2/01/2027: también los árbitros, ya solo con la lista de 10 (examen escrito antes, ncaab_arbitros/PROTOCOLO.md). */
+export const CONFIANZA_ALTA = new Set(['NFL_VIENTO', 'NCAAB_ARBITROS']);
 export const confianza = (e) => ((CONFIANZA_ALTA.has(e) || SALUD[e]?.decision === 'subir') && factorSalud(e) >= 1 ? 'ALTA' : 'NORMAL');
 const importeConfianza = (e, h) => (factorSalud(e) === 0 ? 0 : confianza(e) === 'ALTA' ? h[1] : h[0] < h[1] ? h[0] : Math.round(h[1] / 2)); // horquilla vieja 100-100 → 50
 export function stakeValor(estrategia, valor, cuota, b = banca(), h = horquilla()) {

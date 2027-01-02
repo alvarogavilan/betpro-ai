@@ -48,3 +48,15 @@ Informativo: se miró para decidir si se quitaban los partidos pequeños. Equipo
 Con ≥ 18 el +4 rinde menos de +1 % en 2018-26 → **se cumple el criterio: esos partidos pasan a papel** (`MAX_HANDICAP` en `ncaab-aviso.mjs`). De las 3.085 apuestas, 531 entraban SOLO por el hándicap (−3,7 %). Lo que queda rinde más que el total en las dos mitades.
 **Peldaños** (hándicap < 18, a la cuota mínima del aviso): +2 a 1,70 → +7,1 % (z 3,7), peor racha 16,6 importes, 74 % de meses en verde; +4 a 1,57 → +4,3 %, peor racha 17,8, 62 %. Antes de 2018, +2,2 % y +0,4 %. Gana en todas las épocas salvo casi empate en 2018-21 (+7,3 y +6,6): el aviso propone primero +2, luego la línea normal a 1,87 y por último +4, que ahora pide 1,62.
 **Ojo:** la sospecha nació de los avisos reales, pero el historial es el mismo del examen de la regla; la confirmación de verdad son los avisos desde el 2/01/2027.
+
+## Lista de árbitros: la ganancia viene de unos pocos (2/01/2027)
+**De dónde sale:** un estudio de robustez vio que quitando los 10 árbitros más rentables hasta 2022 la regla no gana después. Repetido aparte, temporada a temporada y usando solo lo anterior (`lista.py`): 2021-26, con alguno de la lista +17,9 % (n 548, z 4,6, seis de seis temporadas en verde); sin ninguno, +1,9 % (n 755). Pero la pregunta nació mirando esos años.
+**Examen con años donde esto NO se ha mirado (escrito antes de calcular):** temporadas hasta el 15/12/2018, predicción en validación cruzada por temporadas, hándicap < 18, línea normal a 1,87. Lista = los 10 árbitros con más ganancia acumulada en los avisos ANTERIORES de la regla, rehecha cada día; empieza cuando hay 300 avisos previos. Una sola pasada, sin probar otros tamaños para decidir.
+**Aprueba si:** con lista ROI ≥ +5 %, z por día ≥ 1,65, y mejor que sin lista por ≥ 5 puntos.
+**Si aprueba:** los avisos con dinero pasan a exigir al menos un árbitro de la lista; el resto, a papel, y el importe sube a 100 €, como el viento. **Si no aprueba:** se sigue avisando como ahora y la lista queda en papel con examen el 5/04/2027.
+
+### Resultado de la lista (`salida/lista.txt`): APRUEBA
+Examen hasta 15/12/2018, línea normal: con lista n 646, 57,6 %, **+7,6 %**, z 2,10; sin lista n 1.072, +1,8 %, z 0,62. Diferencia 5,8 puntos. Las 8 temporadas con lista, en verde. Cumple los tres requisitos por poco margen en dos de ellos.
+Con 2 puntos de margen: +4,4 % en el examen y +16,2 % en 2021-26; con la línea un punto peor, +4,9 % y +14,4 %.
+**Activado el 2/01/2027:** dinero solo con hándicap < 18 y un árbitro de la lista, a 100 €; lo demás, en papel (`NCAAB_ARBITROS_PAPEL`). Lista congelada hasta noviembre de 2027.
+**Límites:** la lista se compone con lo ganado antes, así que parte es suerte pasada; si se retiran, la regla se debilita (por eso se rehace). Los 25 avisos reales anteriores no juzgan esta versión. Examen con dinero real: 5/04/2027.
