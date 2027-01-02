@@ -1,0 +1,2 @@
+variantes 54 pasan ['D1 gana por ≥ 9 tras el 1.er cuarto (min 7) → a favor']
+CIEGO D1 gana por ≥ 9 tras el 1.er cuarto (min 7) → a favor (214, np.float64(2.8330089373348124), np.float64(0.9151181688957883), np.float64(0.8221495327102804))

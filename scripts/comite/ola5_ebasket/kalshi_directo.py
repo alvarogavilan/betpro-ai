@@ -39,7 +39,7 @@ def num(x, *ks):
     for k in ks:
         v = (x or {}).get(k)
         if v is not None:
-            v = float(v); return v if k.endswith('dollars') else v / 100
+            return float(v) if k.endswith('dollars') or (isinstance(v, str) and '.' in v) else float(v) / 100   # el histórico trae «close» ya en dólares, como texto
     return None
 
 

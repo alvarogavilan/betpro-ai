@@ -1,0 +1,67 @@
+mercados con la escala corregida 7579 de 15827
+7876 Counter({'anulado': 47}) épocas Counter({0: 3525, 1: 2424, 2: 1927})
+con precio previo 7746 horquilla media 0.055
+pesos precio, Elo [0.71 0.26]
+época 0 precio 0.6441 Elo 0.6530 mezcla 0.6425
+época 1 precio 0.6405 Elo 0.6476 mezcla 0.6405
+
+== PREVIAS
+P1 Elo+precio ≥ 0.03 sobre el vendedor                     n   149  -10.3% z-1.06 p0.36 | n   142  +17.5% z+4.92 p0.45 
+P1 Elo+precio ≥ 0.05 sobre el vendedor                     n    46   +3.4% z+0.13 p0.34 | n    42  +39.6% z+3.39 p0.44 
+P1 Elo+precio ≥ 0.08 sobre el vendedor                     n     6 +140.9% z+1.39 p0.20 | n    15  +39.2% z+5.69 p0.41 
+P2 descansado (rival 2+ partidos más en 3 h) → a favor     n    11   +3.7% z+0.11 p0.42 | n     4  -44.5% z-0.79 p0.43 
+P2 descansado (rival 2+ partidos más en 3 h) → en contra   n     7  +16.7% z+0.68 p0.60 | n     4  +23.9% z+0.65 p0.59 
+P3 primera partida tras 8 h, el rival no → a favor         n   115   -4.5% z-0.44 p0.50 | n   137   -6.0% z-0.87 p0.53 
+P3 primera partida tras 8 h, el rival no → en contra       n   112  -10.0% z-1.03 p0.53 | n   135   -4.5% z-0.61 p0.50 
+P4 ganó el cruce anterior del día → a favor                n  1525  -10.4% z-4.11 p0.57 | n  1778   -9.4% z-3.91 p0.57 
+P4 ganó el cruce anterior del día → en contra              n  1522   -1.4% z-0.44 p0.45 | n  1755   +1.5% z+0.50 p0.45 
+P5 favorito 0-6 h NY                                       n   495   -7.6% z-2.31 p0.63 | n   549   -3.3% z-1.42 p0.62 
+P5 no favorito 0-6 h NY                                    n   518   -1.4% z-0.29 p0.39 | n   547   -7.4% z-2.10 p0.40 
+P5 favorito 6-12 h NY                                      n   435   -6.1% z-1.99 p0.63 | n   564   -4.4% z-1.21 p0.61 
+P5 no favorito 6-12 h NY                                   n   439   -9.3% z-2.17 p0.39 | n   549   -4.5% z-0.88 p0.41 
+P5 favorito 12-18 h NY                                     n   477   -7.8% z-2.55 p0.64 | n   566   -6.8% z-2.00 p0.61 
+P5 no favorito 12-18 h NY                                  n   487   -2.2% z-0.39 p0.39 | n   546   -2.6% z-0.53 p0.40 
+P5 favorito 18-24 h NY                                     n   440  -11.1% z-2.89 p0.63 | n   554   -1.6% z-0.43 p0.61 
+P5 no favorito 18-24 h NY                                  n   440   -1.9% z-0.36 p0.39 | n   532   -7.5% z-1.25 p0.40 
+P6 índice de jugador ≥ 0.04                                n   595   -9.2% z-3.08 p0.64 | n   706   +0.5% z+0.17 p0.62 
+P6 índice de jugador ≥ 0.07                                n   193   -4.3% z-1.07 p0.73 | n   231   +7.2% z+1.95 p0.71 
+P7 índice de pareja ≥ .08                                  n   289   -8.6% z-2.47 p0.67 | n   382   -3.3% z-0.84 p0.66 
+P8 índice de equipo ≥ .04                                  n   668   -2.3% z-0.69 p0.52 | n   148  -15.8% z-2.37 p0.50 
+P9 subió ≥ 4 cént. en 30 min → a favor                     n   240   -2.3% z-0.43 p0.58 | n   145  -10.9% z-1.26 p0.56 
+P9 subió ≥ 4 cént. en 30 min → en contra                   n   281  -10.3% z-1.47 p0.45 | n   143   +3.3% z+0.30 p0.46 
+P10 primer nombrado                                        n  1822   -7.7% z-4.69 p0.49 | n  2159   -4.8% z-3.14 p0.52 
+
+== DIRECTO
+marcador coherente con el resultado 1.0 (una sola orientación para todos, no se quita ninguno)
+D1 gana por ≥ 5 tras el 1.er cuarto (min 7) → a favor      n   772   +1.5% z+0.69 p0.76 | n   874   +1.0% z+0.68 p0.76 
+D1 gana por ≥ 5 tras el 1.er cuarto (min 7) → en contra    n   749  -21.6% z-4.01 p0.27 | n   912  -21.4% z-4.48 p0.25 
+D1 gana por ≥ 9 tras el 1.er cuarto (min 7) → a favor      n   260   +3.4% z+1.27 p0.82 | n   305   +2.5% z+1.24 p0.82 <<< PASA
+D1 gana por ≥ 9 tras el 1.er cuarto (min 7) → en contra    n   263  -31.0% z-3.04 p0.20 | n   343  -29.2% z-3.08 p0.19 
+D2 gana por ≥ 7 tras el descanso (min 13) → a favor        n   529   +0.8% z+0.46 p0.82 | n   604   +2.0% z+1.15 p0.82 
+D2 gana por ≥ 7 tras el descanso (min 13) → en contra      n   598  -34.7% z-5.60 p0.19 | n   698  -28.7% z-4.53 p0.18 
+D2 gana por ≥ 12 tras el descanso (min 13) → a favor       n   121   +4.2% z+1.56 p0.89 | n   139   +2.5% z+0.90 p0.88 
+D2 gana por ≥ 12 tras el descanso (min 13) → en contra     n   168  -58.9% z-4.22 p0.12 | n   197  -51.9% z-3.96 p0.12 
+D3 favorito ≥.60 cae a ≤.45 al min 7 → favorito            n   122  -17.9% z-1.67 p0.36 | n   122  -11.7% z-0.94 p0.33 
+D4 no favorito ≤.40 sube a ≥.55 al min 7 → él              n   140   +1.0% z+0.17 p0.68 | n   123   -2.4% z-0.40 p0.69 
+D5 va por encima de 0.8 al min 7 → él                      n   390   +1.0% z+0.55 p0.87 | n   438   +2.2% z+1.99 p0.87 
+D5 va por encima de 0.9 al min 7 → él                      n    65   +4.5% z+1.92 p0.92 | n   103   -0.5% z-0.17 p0.92 
+D6 va por debajo de .20 al min 7 → él                      n   442  -32.2% z-3.44 p0.15 | n   517  -32.9% z-4.81 p0.14 
+D3 favorito ≥.60 cae a ≤.45 al min 13 → favorito           n   170  -40.0% z-4.33 p0.28 | n   162  -22.1% z-2.04 p0.27 
+D4 no favorito ≤.40 sube a ≥.55 al min 13 → él             n   183   +7.1% z+1.91 p0.75 | n   156   +2.7% z+0.61 p0.74 
+D5 va por encima de 0.8 al min 13 → él                     n   489   +0.1% z+0.07 p0.88 | n   567   +0.9% z+0.80 p0.87 
+D5 va por encima de 0.9 al min 13 → él                     n   137   +1.4% z+0.74 p0.92 | n   182   +2.2% z+1.43 p0.91 
+D6 va por debajo de .20 al min 13 → él                     n   593  -39.9% z-5.09 p0.14 | n   678  -34.8% z-5.75 p0.13 
+D3 favorito ≥.60 cae a ≤.45 al min 19 → favorito           n   163  -45.7% z-4.70 p0.26 | n   147  -19.3% z-1.94 p0.26 
+D4 no favorito ≤.40 sube a ≥.55 al min 19 → él             n   143   +5.3% z+1.54 p0.75 | n   134   +0.8% z+0.20 p0.74 
+D5 va por encima de 0.8 al min 19 → él                     n   295   +1.7% z+0.82 p0.86 | n   365   -0.0% z-0.03 p0.85 
+D5 va por encima de 0.9 al min 19 → él                     n   102   -4.6% z-1.55 p0.90 | n   150   +1.6% z+0.57 p0.89 
+D6 va por debajo de .20 al min 19 → él                     n   472  -43.9% z-5.07 p0.14 | n   468  -24.6% z-3.62 p0.15 
+D7 índice de remontada min 13 ≥ .04 → a favor              n   512   -5.7% z-2.03 p0.54 | n   599   +4.4% z+1.52 p0.54 
+D7 índice de remontada min 13 ≥ .04 → en contra            n   556   -7.6% z-2.58 p0.46 | n   623  -15.3% z-5.75 p0.45 
+D8 igualado .40-.60 al min 19, índice de finales ≥ .05     n    55   +6.6% z+0.54 p0.48 | n    63   +2.0% z+0.19 p0.50 
+D9 cae ≥ 15 cént. en 3 min, min 3-13 → el que cae          n  1523  -22.8% z-9.65 p0.34 | n  1816  -15.8% z-4.93 p0.34 
+D9 … min 3-13 → el que sube                                n  1582   +1.9% z+1.51 p0.68 | n  1850   +0.3% z+0.16 p0.68 
+D9 cae ≥ 15 cént. en 3 min, min 13-21 → el que cae         n  1249  -14.1% z-5.26 p0.35 | n  1402   -7.3% z-2.21 p0.36 
+D9 … min 13-21 → el que sube                               n  1250   -2.1% z-1.34 p0.67 | n  1337   -3.4% z-1.76 p0.65 
+
+variantes 54 pasan ['D1 gana por ≥ 9 tras el 1.er cuarto (min 7) → a favor']

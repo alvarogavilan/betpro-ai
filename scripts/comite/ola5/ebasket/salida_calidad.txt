@@ -1,0 +1,24 @@
+mercados con la escala corregida 7579 de 15827
+7876 {'anulado': 47}
+01-01 12-31 87 días [('10-07', 30)]
+ini−programada min [0. 0. 0. 0. 0. 0. 0.] sin ini 0
+cierre−programada min [ 22.2  22.6  24.5  25.6  26.8  30.3 103.7]
+sin velas a/b 1 2
+velas 900328 dos puntas 1.000 vendedor 1 o comprador 0: 0.109 volumen>0 0.423 cruzadas 0
+-40 velas 56137 vol>0 0.10 horquilla mediana 0.030 p90 0.170 vol medio 7
+-30 velas 72319 vol>0 0.14 horquilla mediana 0.020 p90 0.130 vol medio 11
+-20 velas 71098 vol>0 0.24 horquilla mediana 0.020 p90 0.080 vol medio 26
+-10 velas 90793 vol>0 0.55 horquilla mediana 0.020 p90 0.050 vol medio 107
+0 velas 150900 vol>0 0.75 horquilla mediana 0.040 p90 0.070 vol medio 302
+10 velas 148357 vol>0 0.79 horquilla mediana 0.030 p90 0.080 vol medio 419
+20 velas 106684 vol>0 0.55 horquilla mediana 0.010 p90 1.000 vol medio 408
+30 velas 3350 vol>0 0.31 horquilla mediana 1.000 p90 1.000 vol medio 124
+40 velas 265 vol>0 0.41 horquilla mediana 0.390 p90 1.000 vol medio 98
+50 velas 135 vol>0 0.26 horquilla mediana 0.710 p90 1.000 vol medio 35
+60 velas 98 vol>0 0.21 horquilla mediana 0.720 p90 1.000 vol medio 14
+70 velas 178 vol>0 0.37 horquilla mediana 0.740 p90 1.000 vol medio 29
+80 velas 78 vol>0 0.23 horquilla mediana 0.660 p90 1.000 vol medio 8
+con 4 cuartos 7870 estado [('complete', 5547), ('closed', 2323)] suma=final 1.0000
+marcador = resultado (local=a) 1.0000 empates 0 prórrogas 0.027
+totales [100.  111.  129.  144.  158.  179.  195.3] por cuarto [35.2 35.7 35.4 37.1]
+[]

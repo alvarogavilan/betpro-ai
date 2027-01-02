@@ -1,0 +1,45 @@
+puntos reglamentarios media/desv por época [(np.float64(144.7), np.float64(20.8)), (np.float64(142.0), np.float64(20.8)), (np.float64(142.8), np.float64(19.0))]
+total: correlación previsto-real por época [np.float64(0.673), np.float64(0.711), np.float64(0.633)] error típico [np.float64(15.6), np.float64(14.6), np.float64(14.7)]
+TOTAL tras Q1: puntos de más en el resto por cada punto ya de más: +0.237 (z +6.4, base +0.9) | +0.166 (z +4.1, base +0.9) | +0.157 (z +3.4, base +0.5)
+DIFERENCIA tras Q1: ventaja extra en el resto por punto de ventaja inesperada: +0.099 (z +2.9) | +0.026 (z +0.7) | +0.107 (z +2.5)
+TOTAL al descanso: puntos de más en el resto por cada punto ya de más: +0.133 (z +6.5, base +1.2) | +0.123 (z +5.7, base +0.7) | +0.096 (z +3.9, base +0.6)
+DIFERENCIA al descanso: ventaja extra en el resto por punto de ventaja inesperada: +0.041 (z +2.2) | +0.018 (z +0.9) | +0.061 (z +2.6)
+TOTAL tras Q3: puntos de más en el resto por cada punto ya de más: +0.075 (z +6.7, base +1.6) | +0.056 (z +4.6, base +1.3) | +0.049 (z +3.5, base +1.1)
+DIFERENCIA tras Q3: ventaja extra en el resto por punto de ventaja inesperada: -0.003 (z -0.3) | -0.008 (z -0.7) | +0.010 (z +0.8)
+
+Más/Menos del resto contra «previsto + ya anotado» según el arranque (línea ajustada a la media de ENTRENO)
+Q1 10 % más lento ['n 292 más 38.0%', 'n 208 más 43.3%', 'n 165 más 39.4%']
+Q1 25 % más lento ['n 730 más 43.4%', 'n 549 más 45.9%', 'n 454 más 42.3%']
+Q1 25 % más rápido ['n 730 más 55.8%', 'n 605 más 54.5%', 'n 473 más 51.4%']
+Q1 10 % más rápido ['n 292 más 59.2%', 'n 236 más 58.1%', 'n 177 más 52.5%']
+descanso 10 % más lento ['n 292 más 41.8%', 'n 191 más 40.3%', 'n 169 más 34.9%']
+descanso 25 % más lento ['n 730 más 44.0%', 'n 562 más 43.4%', 'n 450 más 42.7%']
+descanso 25 % más rápido ['n 730 más 57.0%', 'n 656 más 54.1%', 'n 486 más 50.8%']
+descanso 10 % más rápido ['n 292 más 60.3%', 'n 246 más 51.6%', 'n 186 más 48.9%']
+
+Probabilidad de ganar del que va por delante
+Q1 por 1-4 favorito previo: antes 68.4% (1448) · ciego 68.1% (480) → cuota mín. 1.46 || no favorito: antes 52.9% (1176) · ciego 47.1% (420) → cuota mín. 1.95
+Q1 por 5-8 favorito previo: antes 81.6% (1019) · ciego 82.1% (358) → cuota mín. 1.22 || no favorito: antes 66.7% (687) · ciego 66.4% (226) → cuota mín. 1.50
+Q1 por 9-12 favorito previo: antes 91.8% (501) · ciego 87.7% (155) → cuota mín. 1.10 || no favorito: antes 77.5% (276) · ciego 83.1% (77) → cuota mín. 1.27
+Q1 por 13-99 favorito previo: antes 94.7% (225) · ciego 100.0% (65) → cuota mín. 1.04 || no favorito: antes 88.8% (89) · ciego 95.2% (21) → cuota mín. 1.11
+descanso por 1-4 favorito previo: antes 66.3% (988) · ciego 69.9% (322) → cuota mín. 1.49 || no favorito: antes 55.3% (824) · ciego 52.7% (328) → cuota mín. 1.83
+descanso por 5-8 favorito previo: antes 82.6% (915) · ciego 82.7% (306) → cuota mín. 1.21 || no favorito: antes 71.6% (651) · ciego 75.2% (206) → cuota mín. 1.38
+descanso por 9-12 favorito previo: antes 94.1% (665) · ciego 91.9% (258) → cuota mín. 1.07 || no favorito: antes 85.3% (395) · ciego 86.2% (116) → cuota mín. 1.17
+descanso por 13-99 favorito previo: antes 98.1% (809) · ciego 99.1% (226) → cuota mín. 1.02 || no favorito: antes 96.6% (319) · ciego 94.7% (94) → cuota mín. 1.04
+tras Q3 por 1-4 favorito previo: antes 70.8% (763) · ciego 72.4% (243) → cuota mín. 1.41 || no favorito: antes 60.1% (719) · ciego 63.8% (246) → cuota mín. 1.64
+tras Q3 por 5-8 favorito previo: antes 87.0% (724) · ciego 87.3% (259) → cuota mín. 1.15 || no favorito: antes 82.4% (557) · ciego 82.3% (181) → cuota mín. 1.21
+tras Q3 por 9-12 favorito previo: antes 97.0% (689) · ciego 97.5% (239) → cuota mín. 1.03 || no favorito: antes 94.0% (381) · ciego 93.0% (128) → cuota mín. 1.07
+tras Q3 por 13-99 favorito previo: antes 99.7% (1247) · ciego 100.0% (417) → cuota mín. 1.00 || no favorito: antes 98.9% (539) · ciego 100.0% (159) → cuota mín. 1.01
+
+Propensión por jugador: ¿se repite de la 1.ª a la 2.ª mitad? (corr; dispersión real/azar)
+ritmo (total de puntos)                      n  30 corr +0.74  dispersión/azar 10.12
+ritmo no previsto (real − previsto)          n  30 corr -0.42  dispersión/azar 1.22
+prórroga                                     n  30 corr +0.39  dispersión/azar 1.18
+final a ≤ 5 puntos                           n  30 corr +0.69  dispersión/azar 2.45
+remontada (perdía por 4+ al descanso)        n  30 corr +0.01  dispersión/azar 1.31
+dominio del Q1 frente a su diferencia final  n  30 corr +0.13  dispersión/azar 1.50
+último cuarto frente a su diferencia         n  30 corr +0.48  dispersión/azar 1.87
+puntos en el Q4 frente a la media            n  30 corr +0.70  dispersión/azar 2.56
+pareja: ritmo no previsto                    n  34 corr -0.02  dispersión/azar 1.65
+pareja: final a ≤ 5                          n  34 corr +0.77  dispersión/azar 1.87
+pareja: prórroga                             n  34 corr +0.29  dispersión/azar 1.46

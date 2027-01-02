@@ -1,10 +1,10 @@
 import sys; sys.path.insert(0,'/home/user/ag_datos/ola5/ebasket/prog')
 from carga import carga; from motor import *; import math,collections
 from scipy.optimize import minimize
-S=sys.argv[1] if len(sys.argv)>1 else 'KXEBASKETBALLGAME'
+S='KXEBASKETBALLGAME'
 L,mal=carga(S); n=len(L); lg=lambda p:math.log(min(max(p,.01),.99)/(1-min(max(p,.01),.99)))
 print(n,mal,'épocas',collections.Counter(epoca(r['t']) for r in L))
-TP=360; MOM=(15,25,35)
+TP=360; MOM=(7,13,19)
 # --- memoria solo con partidos ya terminados
 elo=collections.defaultdict(float); H=collections.defaultdict(list); RJ=collections.defaultdict(list); RP=collections.defaultdict(list); RE=collections.defaultdict(list); R25=collections.defaultdict(list); R35=collections.defaultdict(list); UC={}; pend=[]
 enc=lambda h,m,N0:sum(h)/(len(h)+N0) if len(h)>=m else None
@@ -16,8 +16,8 @@ for r in L:
             for s,w in(('a',1),('b',-1)):
                 H[x[s]].append((x['t'],int((x['ga']==1)==(s=='a'))))
                 if x['pm'] is not None: RJ[x[s]].append(w*(x['ga']-x['pm'])); RE[x['e'+s]].append(w*(x['ga']-x['pm']))
-                if x['l'][25] is not None: R25[x[s]].append(w*(x['ga']-x['l'][25]))
-                z=x['l'][35]
+                if x['l'][13] is not None: R25[x[s]].append(w*(x['ga']-x['l'][13]))
+                z=x['l'][19]
                 if z is not None and .3<=z<=.7: R35[x[s]].append(w*(x['ga']-z))
             k=tuple(sorted((x['a'],x['b'])))
             if x['pm'] is not None: RP[k].append((1 if x['a']==k[0] else -1)*(x['ga']-x['pm']))
@@ -62,15 +62,14 @@ P('P8 índice de equipo ≥ .04',L,lambda i,r:(ind(r['rea'],r['reb'],.04),tp(r))
 par('P9 subió ≥ 4 cént. en 30 min',lambda r:None if r['pm'] is None or r['pm30'] is None or abs(r['pm']-r['pm30'])<.04 else 'a' if r['pm']>r['pm30'] else 'b')
 P('P10 primer nombrado',L,lambda i,r:('a',tp(r)))
 print('\n== DIRECTO')
-def vivo(r,m): return r['t']+60*m<(r['fin'] or 0)-60
-TQ={1:25,2:35}   # minuto en que el cuarto 1 / el descanso ya ha acabado: se confirma con tiempos.py
-if len(sys.argv)>3: TQ={1:int(sys.argv[2]),2:int(sys.argv[3])}
+def vivo(r,m): return m<=21
+TQ={1:7,2:13}   # minuto en que el cuarto 1 / el descanso ya ha acabado: se confirma con tiempos.py
 def mar(r,k): return OR*(sum(r['hq'][:k])-sum(r['aq'][:k])) if len(r['hq'])>=4 and len(r['aq'])>=4 else None
 c=[(sum(r['hq'])>sum(r['aq']))==bool(r['ga']) for r in L if r['hq'] and r['aq'] and epoca(r['t'])==0]; OR=1 if not c or np.mean(c)>=.5 else -1
 print('marcador coherente con el resultado',np.mean(c).round(3) if c else None,'(una sola orientación para todos, no se quita ninguno)')
 for k,us in((1,(5,9)),(2,(7,12))):
     for u in us:
-        fn=lambda r:None if mar(r,k) is None or abs(mar(r,k))<u or not vivo(r,TQ[k]) else 'a' if mar(r,k)>0 else 'b'
+        fn=lambda r:None if mar(r,k) is None or abs(mar(r,k))<u or r['pm'] is None or r['l'][TQ[k]] is None or (r['l'][TQ[k]]-r['pm'])*mar(r,k)<=0 else 'a' if mar(r,k)>0 else 'b'
         par(f'D{k} gana por ≥ {u} tras el {"1.er cuarto" if k==1 else "descanso"} (min {TQ[k]})',fn,lambda r:r['t']+60*TQ[k])
 def lv(r,m): return r['l'][m] if vivo(r,m) else None
 for m in MOM:
@@ -78,14 +77,14 @@ for m in MOM:
     P(f'D4 no favorito ≤.40 sube a ≥.55 al min {m} → él',L,lambda i,r:None if r['pm'] is None or lv(r,m) is None else ('b',r['t']+60*m) if r['pm']>=.6 and lv(r,m)<=.45 else ('a',r['t']+60*m) if r['pm']<=.4 and lv(r,m)>=.55 else None)
     for u in(.8,.9): P(f'D5 va por encima de {u} al min {m} → él',L,lambda i,r:None if lv(r,m) is None or max(lv(r,m),1-lv(r,m))<u else ('a' if lv(r,m)>.5 else 'b',r['t']+60*m))
     P(f'D6 va por debajo de .20 al min {m} → él',L,lambda i,r:None if lv(r,m) is None or min(lv(r,m),1-lv(r,m))>.2 else ('b' if lv(r,m)>.5 else 'a',r['t']+60*m))
-par('D7 índice de remontada min 25 ≥ .04',lambda r:ind(r['r25a'],r['r25b'],.04) if vivo(r,25) else None,lambda r:r['t']+1500)
-P('D8 igualado .40-.60 al min 35, índice de finales ≥ .05',L,lambda i,r:None if lv(r,35) is None or not .4<=lv(r,35)<=.6 or not ind(r['r35a'],r['r35b'],.05) else (ind(r['r35a'],r['r35b'],.05),r['t']+2100))
+par('D7 índice de remontada min 13 ≥ .04',lambda r:ind(r['r25a'],r['r25b'],.04) if vivo(r,13) else None,lambda r:r['t']+780)
+P('D8 igualado .40-.60 al min 19, índice de finales ≥ .05',L,lambda i,r:None if lv(r,19) is None or not .4<=lv(r,19)<=.6 or not ind(r['r35a'],r['r35b'],.05) else (ind(r['r35a'],r['r35b'],.05),r['t']+1140))
 def caida(r,a,z):
     p=[medio(r,r['t']+60*m) for m in range(a-3,z)]
     for j in range(3,len(p)):
         m=a+j-3
         if p[j] is not None and p[j-3] is not None and abs(p[j]-p[j-3])>=.15 and vivo(r,m): return ('b' if p[j]>p[j-3] else 'a'),r['t']+60*m
-for nom,a,z in(('min 3-20',3,20),('min 20-60',20,60)):
+for nom,a,z in(('min 3-13',3,13),('min 13-21',13,22)):
     Z=[caida(r,a,z) for r in L]
     P(f'D9 cae ≥ 15 cént. en 3 min, {nom} → el que cae',L,lambda i,r:Z[i]); P(f'D9 … {nom} → el que sube',L,lambda i,r:(op[Z[i][0]],Z[i][1]) if Z[i] else None)
 print('\nvariantes',len(RES),'pasan',[x[0] for x in RES if x[2]])

@@ -39,7 +39,7 @@ def num(x, *ks):
     for k in ks:
         v = (x or {}).get(k)
         if v is not None:
-            v = float(v); return v if k.endswith('dollars') else v / 100
+            return float(v) if k.endswith('dollars') or isinstance(v, str) else float(v) / 100   # el archivo histórico da el texto ya en dólares
     return None
 
 
