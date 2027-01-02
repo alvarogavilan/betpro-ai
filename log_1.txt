@@ -1,0 +1,2 @@
+KXNBATOTAL 2675 mercados 87 partidos
+  velas de 2675 mercados 0.5 min
