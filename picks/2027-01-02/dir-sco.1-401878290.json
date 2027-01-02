@@ -1,0 +1,26 @@
+{
+ "id": "dir-sco.1-401878290",
+ "tipo": "directo",
+ "enviado": "2027-01-02T12:58:31.665Z",
+ "inicio": "2027-01-02T12:58:31.665Z",
+ "partido": "Dundee – Dundee United",
+ "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
+ "cuota": 2.38,
+ "importe": 0,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "sco.1",
+  "evento": "401878290",
+  "dia": "2027-01-02",
+  "minuto": 26
+ },
+ "smarkets": {
+  "evento": "Dundee vs Dundee Utd",
+  "cuota": 2.24,
+  "cuotaNeta": 2.22,
+  "importe": 126,
+  "cuotaMenos": 1.73,
+  "cuotaMenosNeta": 1.72
+ },
+ "papel": true
+}
