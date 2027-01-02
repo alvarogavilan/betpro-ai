@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_HT_SIN_GOL-ls.malaysia-super-league-ls1914237",
+ "tipo": "directo_lab",
+ "especialista": "LAB_HT_SIN_GOL",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-02T12:45:20.632Z",
+ "inicio": "2027-01-02T12:45:20.632Z",
+ "partido": "Melaka FC – Terengganu",
+ "seleccion": "1ª parte: Menos de 0,5 goles (iba 0-0, min 29)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.malaysia-super-league",
+  "evento": "ls1914237",
+  "dia": "2027-01-02",
+  "minuto": 29,
+  "mercado": "ht",
+  "linea": 0.5
+ }
+}
