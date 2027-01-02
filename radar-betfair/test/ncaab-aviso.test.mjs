@@ -10,7 +10,7 @@ import { especialistaDe } from '../src/vigilante.mjs';
 
 const T = Date.parse('2027-01-09T01:05:00Z');
 const esc = [[130.5, 0.3], [134.5, 0.4], [138.5, 0.5], [142.5, 0.6], [146.5, 0.7]].map(([linea, p]) => ({ f: 'kalshi', linea, no_ask: p + 0.01, yes_ask: 1 - p + 0.01 }));
-const P = (x = {}) => ({ id: '1', t: T / 1000, nombre: 'A at B', min: 2, marcador: [3, 4], linea: 138.5, linea_pre: { total: 138.5 }, linea_vivo: null, local: { nom: 'Houston & Co', pts: 3 }, visitante: { nom: 'Texas Tech', pts: 4 }, mercados: esc, ...x });
+const P = (x = {}) => ({ id: '1', t: T / 1000, nombre: 'A at B', refs: ['Roger  Ayers', 'X Y'], min: 2, marcador: [3, 4], linea: 138.5, linea_pre: { total: 138.5 }, linea_vivo: null, local: { nom: 'Houston & Co', pts: 3 }, visitante: { nom: 'Texas Tech', pts: 4 }, mercados: esc, ...x });
 
 test('la referencia es la línea en directo, no la de antes', () => {
   assert.equal(lineaAhora(P()), 138.5);
@@ -28,7 +28,7 @@ test('elige la más segura que paga su mínimo', () => {
 });
 test('texto claro: caduca, una sola apuesta, nombres escapados', () => {
   const t = texto(preparar(P()), 50, 3);
-  for (const x of ['MENOS de 140,5', 'Cuota mínima: <b>1,70', '2ª <b>Menos de 138,5', '3ª <b>Menos de 142,5', '02:10', 'Houston &amp; Co', 'nº 3', 'Solo una', 'van 7 puntos']) assert.ok(t.includes(x), x);
+  for (const x of ['MENOS de 140,5', 'Cuota mínima: <b>1,70', '2ª <b>Menos de 138,5', '3ª <b>Menos de 142,5', '02:10', 'Houston &amp; Co', 'nº 3', 'Roger Ayers', 'Solo una', 'van 7 puntos']) assert.ok(t.includes(x), x);
   assert.ok(!/undefined|NaN|null/.test(t));
 });
 const J = (h, a, fin = true, name = 'STATUS_FINAL') => ({ header: { competitions: [{ status: { type: { completed: fin, name } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } });
@@ -47,9 +47,11 @@ test('avisa una vez, no manda los viejos y no apunta si Telegram falla', async (
   assert.equal(await avisar(d, libro, { ...o, enviar: async (t) => env.push(t) }), 1); assert.equal(await avisar(d, libro, { ...o, enviar: async (t) => env.push(t) }), 0);
   assert.equal(env.length, 1); const [r] = leer(libro); assert.equal(r.msg, 77); assert.equal(r.tipo, 'ncaab'); assert.equal(r.num, 1);
 });
-test('partidos muy desiguales: solo papel, sin Telegram', async () => {
+test('partidos muy desiguales o sin árbitro de la lista: solo papel; con la lista, 100 €', async () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-')), libro = path.join(d, 'libro'); fs.mkdirSync(libro);
-  fs.writeFileSync(path.join(d, 'picks_af.jsonl'), [P({ linea_pre: { total: 138.5, sp: -32.5 } }), P({ id: '3', linea_pre: { total: 138.5, sp: 18 } }), P({ id: '4', linea_pre: { total: 138.5, sp: 17.5 } })].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  fs.writeFileSync(path.join(d, 'picks_af.jsonl'), [P({ linea_pre: { total: 138.5, sp: -32.5 } }), P({ id: '3', linea_pre: { total: 138.5, sp: 18 } }), P({ id: '4', linea_pre: { total: 138.5, sp: 17.5 } }), P({ id: '5', refs: ['X Y', 'Z W'] })].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  const v = [process.env.APUESTA_MIN, process.env.APUESTA_MAX]; process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
   const env = [], n = await avisar(d, libro, { ahora: new Date(T + 30e3), log: () => {}, sinc: () => {}, id: () => 1, enviar: async (t) => env.push(t) });
-  assert.equal(n, 1); assert.equal(env.length, 1); const L = leer(libro); assert.equal(L.length, 3); assert.equal(L.filter((r) => r.papel && r.importe === 0).length, 2);
+  ['APUESTA_MIN', 'APUESTA_MAX'].forEach((k, i) => { if (v[i] == null) delete process.env[k]; else process.env[k] = v[i]; });
+  assert.equal(n, 1); assert.equal(env.length, 1); const L = leer(libro); assert.equal(L.length, 4); assert.equal(L.filter((r) => r.papel && r.importe === 0 && especialistaDe(r) === 'NCAAB_ARBITROS_PAPEL').length, 3); assert.equal(L.find((r) => !r.papel).importe, 100);
 });

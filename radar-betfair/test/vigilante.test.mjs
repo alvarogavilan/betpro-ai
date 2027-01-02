@@ -69,18 +69,18 @@ test('pausar: 60 picks perdiendo de forma clara', () => {
 
 test('subir: 40 picks reales con z de 1 o más, y el importe pasa de 50 a 100 €', async () => {
   const M = { mercado: 1.7 };   // precio de mercado al avisar: llega a la mínima
-  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { mercado: 1.4 })).NCAAB_ARBITROS.decision, 'normal');   // no pagaba la mínima: no cuenta para subir
-  const s = saludEspecialistas(picks('ncaab', 32, 12, 1.6, M)).NCAAB_ARBITROS;
+  assert.equal(saludEspecialistas(picks('descanso', 32, 12, 1.6, { mercado: 1.4 })).NCAAB_DESCANSO.decision, 'normal');   // no pagaba la mínima: no cuenta para subir
+  const s = saludEspecialistas(picks('descanso', 32, 12, 1.6, M)).NCAAB_DESCANSO;
   assert.ok(s.z0 >= 1); assert.equal(s.decision, 'subir'); assert.equal(s.factor, 1);
-  assert.equal(saludEspecialistas(picks('ncaab', 29, 10, 1.6, M)).NCAAB_ARBITROS.decision, 'normal');      // 39 picks: aún no
-  assert.equal(saludEspecialistas(picks('ncaab', 27, 17, 1.6, M)).NCAAB_ARBITROS.decision, 'normal');      // 44 picks sin ganar claro: no
-  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { ...M, clv_sm: -0.01 })).NCAAB_ARBITROS.decision, 'normal');   // pierde contra el cierre: no
-  assert.equal(saludEspecialistas(picks('ncaab', 32, 12, 1.6, { ...M, papel: true, importe: 0 })).NCAAB_ARBITROS.decision, 'normal');   // en papel no cuenta para subir
-  assert.equal(saludEspecialistas([...picks('ncaab', 20, 10, 1.6, M), ...picks('ncaab', 20, 2, 1.6, { ...M, papel: true, importe: 0 })]).NCAAB_ARBITROS.decision, 'normal');
+  assert.equal(saludEspecialistas(picks('descanso', 29, 10, 1.6, M)).NCAAB_DESCANSO.decision, 'normal');      // 39 picks: aún no
+  assert.equal(saludEspecialistas(picks('descanso', 27, 17, 1.6, M)).NCAAB_DESCANSO.decision, 'normal');      // 44 picks sin ganar claro: no
+  assert.equal(saludEspecialistas(picks('descanso', 32, 12, 1.6, { ...M, clv_sm: -0.01 })).NCAAB_DESCANSO.decision, 'normal');   // pierde contra el cierre: no
+  assert.equal(saludEspecialistas(picks('descanso', 32, 12, 1.6, { ...M, papel: true, importe: 0 })).NCAAB_DESCANSO.decision, 'normal');   // en papel no cuenta para subir
+  assert.equal(saludEspecialistas([...picks('descanso', 20, 10, 1.6, M), ...picks('descanso', 20, 2, 1.6, { ...M, papel: true, importe: 0 })]).NCAAB_DESCANSO.decision, 'normal');
   const { confianza, stakeValor } = await import('../src/plan.mjs'), ant = [process.env.APUESTA_MIN, process.env.APUESTA_MAX]; process.env.APUESTA_MIN = '50'; process.env.APUESTA_MAX = '100';
   try {
-    fijarSalud({}); assert.equal(confianza('NCAAB_ARBITROS'), 'NORMAL'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 50);
-    aplicarSalud({ NCAAB_ARBITROS: s }); assert.equal(confianza('NCAAB_ARBITROS'), 'ALTA'); assert.equal(stakeValor('NCAAB_ARBITROS', 0.05, 1.6), 100);
+    fijarSalud({}); assert.equal(confianza('NCAAB_DESCANSO'), 'NORMAL'); assert.equal(stakeValor('NCAAB_DESCANSO', 0.05, 1.6), 50);
+    aplicarSalud({ NCAAB_DESCANSO: s }); assert.equal(confianza('NCAAB_DESCANSO'), 'ALTA'); assert.equal(stakeValor('NCAAB_DESCANSO', 0.05, 1.6), 100);
     assert.equal(textoSalud({ NFL_VIENTO: { ...s, especialista: 'NFL_VIENTO' } }), '');      // no se anuncia en Telegram
   } finally { fijarSalud({}); for (const [k, v] of [['APUESTA_MIN', ant[0]], ['APUESTA_MAX', ant[1]]]) { if (v == null) delete process.env[k]; else process.env[k] = v; } }
 });
