@@ -1546,3 +1546,4 @@ Universitario de EE. UU. con previsión real de la víspera y clima 2000-19: **7
 - **Pista y descanso, auditoría** (`../ola6/baloncesto/`): sin fallos; +8,8 % a 1,60 y +4,7 % a 1,49.
 - **Tenis de mesa con cuota de Bet365** (`../ola6/mesa/`): 39.270 cuotas, 6.536 partidos, 1.473 con resultado; 73 variantes, 0 pasan; ciego sin abrir. Favorito: 63,3 % según el precio y 64,3 % real.
 - **Primer escalón de los métodos del tiempo** (`../ola6/escalones/`): cambian 2 de 7 (viento en contra y pretemporada, a +1). **Fallo en el calor de la MLB:** con total entero redondeaba hacia abajo también para el «Más»; corregido (9 → 9,5) y la ventaja prudente baja de 3,5 a 1,6 %.
+- **NBA, árbitros uno a uno** (`../ola6/nba_arbitros/`): 56 variantes, 24.842 partidos, 0 pasan; ciego sin abrir. El árbitro repite estilo (faltas +0,71) pero no ganancia (−0,02). En el universitario sí se repite algo (+0,10 a +0,32; `../ncaab_arbitros/lista_dura.py`).

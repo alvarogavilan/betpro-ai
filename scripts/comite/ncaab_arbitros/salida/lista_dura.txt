@@ -1,0 +1,24 @@
+
+HASTA dic-2018 n 2018 | todos +3.7%
+  lista de  3: con n  300  +7.0% | sin  +3.4% | diferencia  +3.6
+  lista de  5: con n  473 +10.6% | sin  +1.5% | diferencia  +9.1
+  lista de  7: con n  559  +9.5% | sin  +1.4% | diferencia  +8.1
+  lista de 10: con n  646  +7.9% | sin  +1.7% | diferencia  +6.2
+  lista de 15: con n  777  +6.6% | sin  +1.9% | diferencia  +4.7
+  lista de 20: con n  916  +6.5% | sin  +1.1% | diferencia  +5.4
+  lista de 30: con n 1089  +5.7% | sin  +1.1% | diferencia  +4.5
+  barajando resultados dentro de cada temporada (400): con lista media +3.8%; iguala o supera lo real 10.0% · diferencia media +0.3, iguala o supera 11.5%
+  temporadas pares/impares: 71 árbitros con 10+ avisos en cada lado, parecido de la ganancia +0.10
+  primera/segunda mitad: 64 árbitros con 10+ avisos en cada lado, parecido de la ganancia +0.19
+
+2021-26 (lista desde dic-2018) n 1863 | todos +8.7%
+  lista de  3: con n  269 +24.1% | sin  +4.6% | diferencia +19.5
+  lista de  5: con n  396 +20.2% | sin  +3.6% | diferencia +16.6
+  lista de  7: con n  474 +20.5% | sin  +1.9% | diferencia +18.7
+  lista de 10: con n  548 +17.9% | sin  +1.9% | diferencia +16.0
+  lista de 15: con n  668 +15.8% | sin  +1.2% | diferencia +14.6
+  lista de 20: con n  731 +13.7% | sin  +2.2% | diferencia +11.5
+  lista de 30: con n  832 +13.1% | sin  +0.8% | diferencia +12.2
+  barajando resultados dentro de cada temporada (400): con lista media +8.8%; iguala o supera lo real 0.2% · diferencia media +0.2, iguala o supera 0.0%
+  temporadas pares/impares: 63 árbitros con 10+ avisos en cada lado, parecido de la ganancia +0.12
+  primera/segunda mitad: 37 árbitros con 10+ avisos en cada lado, parecido de la ganancia +0.32
