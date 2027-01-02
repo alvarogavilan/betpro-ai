@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { remates, separar, mercados1T, precio, principal } from '../../scripts/comite/primera_mitad/registro.mjs';
+import { remates, separar, mercados1T, precio, mercadosEvento, principal } from '../../scripts/comite/primera_mitad/registro.mjs';
 
 const ev = (Eid, Eps, a, b, g = ['0', '0']) => ({ Eid, Eps, T1: [{ Nm: a }], T2: [{ Nm: b }], Tr1: g[0], Tr2: g[1] });
 const DIRECTO = { Stages: [{ Cnm: 'Cambodia', Snm: 'Premier League', CompN: 'Premier League', Events: [ev('1', "22'", 'Phnom Penh Crown', 'Visakha'), ev('2', 'HT', 'Svay Rieng', 'Nagaworld', ['1', '0']), ev('3', "60'", 'X', 'Y'), ev('4', "5'", 'A', 'B')] },
@@ -28,4 +28,8 @@ test('una vuelta entera con datos inventados guarda remates y precio del mismo p
   await principal(dir, 0.01, { f, log: () => {}, hueco: 0 });
   const x = fs.readFileSync(path.join(dir, fs.readdirSync(dir)[0]), 'utf8').trim().split('\n').map((l) => JSON.parse(l))[0];
   assert.equal(x.liga, 'Cambodia: Premier League'); assert.deepEqual(x.r, [[2, 3, null, null, null], [0, 1, null, null, null]]); assert.deepEqual(x.p, [[2, 10, null], [null, 0, 2.08]]); assert.equal(x.m, 22);
+});
+test('los mercados de un evento se leen aunque vengan en varias páginas', async () => {
+  const P = { '/events/5/markets/': { markets: [{ id: 1 }], pagination: { next_page: '?pagination_last_id=1' } }, '/events/5/markets/?pagination_last_id=1': { markets: [{ id: 2 }], pagination: {} } };
+  assert.deepEqual((await mercadosEvento(async (u) => P[u], 5)).map((x) => x.id), [1, 2]); assert.equal(await mercadosEvento(async () => null, 5), null);
 });

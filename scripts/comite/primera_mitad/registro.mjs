@@ -32,6 +32,12 @@ export function separar(d) {
 export function mercados1T(ms) {
   const o = {}; for (const m of ms || []) { const r = String(m.name).match(/^first half over\/under ([012]\.5)$/i); if (r) o[r[1]] = m.id; } return o;
 }
+/** Todos los mercados de un evento (la API los da por páginas). */
+export async function mercadosEvento(get, id) {
+  const ruta = `/events/${id}/markets/`, out = []; let url = ruta, algo = false;
+  for (let k = 0; k < 8 && url; k++) { const r = await get(url); if (!r?.markets) break; algo = true; out.push(...r.markets); url = r.pagination?.next_page ? ruta + r.pagination.next_page : null; }
+  return algo ? out : null;
+}
 /** Precio de un contrato: [mejor cuota a favor, euros disponibles, cuota en contra] */
 export function precio(q) {
   const of = (q?.offers || []).slice().sort((a, b) => a.price - b.price)[0], bi = (q?.bids || []).slice().sort((a, b) => b.price - a.price)[0];
@@ -54,7 +60,7 @@ export async function principal(dir, minutos, { f = globalThis.fetch, log = cons
       if (vivos.length && Date.now() - tSm > 8 * 60000) { const r = (await get('/events/?type=football_match&state=live&limit=200'))?.events; if (r) { sm = r; tSm = Date.now(); } }
       for (const x of vivos) if (!ev[x.id] && x.g[0] + x.g[1] <= 2) { const e = buscarSm(sm, x.l, x.v); if (e) ev[x.id] = { id: String(e.id), n: e.name }; }
       const con = vivos.filter((x) => ev[x.id] && x.g[0] + x.g[1] <= 2);
-      for (const x of con) if (!mk[x.id]) { const r = await get(`/events/${ev[x.id].id}/markets/`); if (r) mk[x.id] = mercados1T(r.markets); }
+      for (const x of con) if (!mk[x.id]) { const r = await mercadosEvento(get, ev[x.id].id); if (r) { mk[x.id] = mercados1T(r); if (!Object.keys(mk[x.id]).length) log(`sin mercados de 1.ª parte: ${ev[x.id].n} (${r.length}) ${r.filter((m) => /half/i.test(m.name)).map((m) => `${m.name}/${m.state}`).join(', ').slice(0, 300)}`); } }
       const ids = con.map((x) => mk[x.id]?.[`${x.g[0] + x.g[1]}.5`]).filter(Boolean), nuevos = ids.filter((i) => !ct[i]);
       for (let i = 0; i < nuevos.length; i += 40) for (const c of (await get(`/markets/${nuevos.slice(i, i + 40).join(',')}/contracts/`))?.contracts || []) (ct[c.market_id] ||= {})[/^over/i.test(c.slug || c.name) ? 'o' : 'u'] = c.id;
       const Q = {}; let tq = 0; for (let i = 0; i < ids.length; i += 40) { Object.assign(Q, await get(`/markets/${ids.slice(i, i + 40).join(',')}/quotes/`) || {}); tq = Math.round(Date.now() / 1000); }
