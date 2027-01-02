@@ -2,7 +2,7 @@
 import sys,json,gzip,re,collections,datetime,zoneinfo,os
 import numpy as np
 NY=zoneinfo.ZoneInfo('America/New_York'); ME={m:i+1 for i,m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split())}
-D='/home/user/ag_datos/ola5/ebasket/'; A_=[a for a in sys.argv[1:] if a!='ABRE']; DD=A_[0] if A_ else D+'kal/'; S='KXESOCCERGAME'
+D='/home/user/ag_datos/ola5/ebasket/'; A_=[a for a in sys.argv[1:] if a not in('ABRE','SINENMIENDA','TH6','TH7')]; DD=A_[0] if A_ else D+'kal/'; S='KXESOCCERGAME'
 N1,CIE=15000,datetime.datetime(2026,12,12,tzinfo=NY).timestamp(); PRE=6; HZ=.08
 lee=lambda f:(json.loads(l) for l in gzip.open(f,'rt'))
 def iso(s):
@@ -23,6 +23,7 @@ for h in lee(DD+f'hitos_{S}.jsonl.gz'):
     if not r: continue
     t=re.match(r'(?:[^:]+: )?(.*) \((.*?)\) vs\.? (.*) \((.*?)\)$',h.get('tit') or '')
     if t and r['ms'][0][1]==f'{t[3]} ({t[4]})': r['ms']=r['ms'][::-1]
+    z=iso(h.get('fin') or ''); r['reloj']='SINENMIENDA' in sys.argv or bool(z and 9<=(z-r['t'])/60<=18)
     v=h.get('vivo') or {}; q=lambda k:[x for _,x in sorted((v.get(k) or {}).items())]; a,b=q('home_periods'),q('away_periods')
     if len(a)>=2 and len(b)>=2: r['ht']=(a[0],b[0]); r['ft']=(v.get('home_score'),v.get('away_score'))
 pl=lambda s:(re.search(r'\(([^()]*)\)$',s) or [0,s])[1]
@@ -87,12 +88,8 @@ for r in L:
     r['pm']=medios(r,-PRE,10)
     if r['fin']: pend.append(r)
 cj=np.quantile([r['ij'] for r in L if r['ep']==0 and r['ij']],[1/3,2/3,.9]); cp=np.quantile([r['ip'] for r in L if r['ep']==0 and r['ip']] or [0,0],[1/3,2/3]); print('cortes índice jugador',cj.round(3),'pareja',cp.round(3),'con precio previo',sum(r['pm'] is not None for r in L))
-# minuto TH en que el descanso ya pasó: el primero (8-11) en que el que gana por ≥2 al descanso vale más que antes en ≥95 % de ENTRENO. No mira ganancias.
-TH=11
-for m in(8,9,10,11):
-    z=[medios(r,m)[0 if r['ht'][0]>r['ht'][1] else 2]>r['pm'][0 if r['ht'][0]>r['ht'][1] else 2] for r in L if r['ep']==0 and 'ht' in r and abs(r['ht'][0]-r['ht'][1])>=2 and r['pm'] is not None and medios(r,m) is not None]
-    if z: print('min',m,'sube el que gana por 2+: %.3f'%np.mean(z),len(z))
-    if z and np.mean(z)>=.95: TH=m; break
+# enmienda 2: TH fijo en 5 (TH6 y TH7 solo para comprobar)
+TH=6 if 'TH6' in sys.argv else 7 if 'TH7' in sys.argv else 5
 print('TH',TH)
 # ---------- pruebas
 RES=[]; DIAS=np.array([int((r['t']-5*3600)//86400) for r in L])
@@ -107,7 +104,7 @@ def prueba(nom,f,espera=1):
         if x is None: continue
         y=compra(r,x[0],x[1],espera)
         if y: T[r['ep']].append((i,*y))
-    R=[res(T[0]),res(T[1])]; ps=all(x['n']>=100 and x['roi']>0 and x['z']>=1 for x in R); RES.append((nom,T,ps))
+    R=[res(T[0]),res(T[1])]; ps=all(x['n']>=100 and x['roi']>0 and x['z']>=1 for x in R) and not nom.startswith('H min 10'); RES.append((nom,T,ps))
     print(f'{nom:60s}',' | '.join(f"n{x['n']:5d} {100*x['roi']:+6.1f}% z{x['z']:+5.2f} acierta {100*x['ac']:4.1f} cuota {1/x['p'] if x['p'] else 0:5.2f} casa6 {100*x['c6']:+5.1f} casa8 {100*x['c8']:+5.1f}" for x in R),'<<< PASA' if ps else '',flush=True)
 P5=lambda n,f:prueba(n,lambda r:None if r['pm'] is None or (k:=f(r)) is None else (k,-PRE),5)
 fv=lambda r:0 if r['pm'][0]>=r['pm'][2] else 2
@@ -132,7 +129,7 @@ P5('D cruce repetido: empate tras empate',lambda r:1 if r['uc']==1 else None); P
 print('\n== DESCANSO (marcador de la 1.ª parte)')
 def dsc(r,tipo):
     """devuelve (líder 0/2 o None) si la situación encaja y el precio la confirma (partido no retrasado)"""
-    if 'ht' not in r or r['pm'] is None: return None
+    if 'ht' not in r or r['pm'] is None or not r.get('reloj'): return None
     h,a=r['ht']; 
     if not tipo(max(h,a),min(h,a)): return None
     m=medios(r,TH)
@@ -166,7 +163,7 @@ for u in(.10,.20):
         for nm,k in(('el que marca',lambda g:g[0]),('empate',lambda g:1),('el que encaja',lambda g:2-g[0])): prueba(f'G salto ≥ {u}, compra {lag+1} vela(s) después → {nm}',lambda r:(k(r['g']),r['g'][1]+lag) if r['g'] else None)
 print('\n== FINAL')
 for m in(8,10):
-    for r in L: r['m']=medios(r,m,1)
+    for r in L: r['m']=medios(r,m,1) if r.get('reloj') else None
     for u in(.8,.9): prueba(f'H min {m}: va por encima de {u} → él',lambda r:None if r['m'] is None or max(r['m'][0],r['m'][2])<u else (0 if r['m'][0]>r['m'][2] else 2,m))
     prueba(f'H min {m}: lado por debajo de .15 → él',lambda r:None if r['m'] is None or min(r['m'][0],r['m'][2])>.15 else (0 if r['m'][0]<r['m'][2] else 2,m))
     prueba(f'H min {m}: apretado (ninguno > .55) → empate',lambda r:None if r['m'] is None or max(r['m'])>.55 else (1,m))

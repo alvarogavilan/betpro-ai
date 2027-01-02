@@ -37,3 +37,24 @@ Justo: 88 variantes, 0 pasan (el favorito pierde un 2–8 %, que es la horquilla
 
 ## 8. Cambios en baloncesto, también antes de ver precios
 `motor.py` y `faseb.py`: mismas exigencias de vela (posterior, dos puntas, volumen > 0); señal previa 6 min antes en vez de 2; el marcador se orienta igual para todos en vez de quitar los partidos incoherentes con el resultado (eso miraba el final). Mercado inventado: 54 variantes, 0 pasan.
+
+## 9. ENMIENDA 1 — 2/01/2027, antes de calcular ninguna ganancia
+Calidad (salida_calidad_futbol.txt): 40.840 partidos; marcador final = resultado en los 40.031 con marcador (100 %). Kalshi guarda solo la hora PROGRAMADA en todos, pero aquí sí vale: el 96 % acaba entre 9 y 18 min después de ella, todos los días. Un 1,3 % acaba antes del min 9 y un 2,7 % después del 18 (retrasos de 1-2 h en tandas). Escala ×100 corregida en 58.416 de 121.517 mercados, 0 dudosos; los tres precios suman 0,995 de mediana.
+Cambio único: en las reglas con reloj (E, F y H) se quitan los partidos que acabaron fuera de 9-18 min, porque en ellos el marcador de la 1.ª parte sería del futuro; quien mira el partido ve si va en hora. No se limita ninguna fecha. Las previas (A-D) y los saltos (G) no cambian. Reglas, cortes y listón, iguales. Se informa también del resultado sin la enmienda.
+
+## 10. RESULTADO — 2/01/2027
+88 variantes, 0 pasan ENTRENO y ELEGIR, con la enmienda 1, sin ella y con el programa original (copia en original_futbol/, rehecha deshaciendo los cambios: la huella del protocolo original se ha confirmado; la del programa no). CIEGO sin abrir.
+NO PROBADAS de verdad: las 26 variantes del descanso (E y F) y las 5 del min 10 (H), 31 en total, con 0-9 apuestas por tramo. Fallo del protocolo: suponía el descanso en los min 8-11; el corte del 95 % no se alcanzó y quedó TH=11, con el partido casi acabado. El reloj medido con precios de ENTRENO (salida_futbol_hechos2.txt) pone el fin de la 1.ª parte hacia el min 5 y la 2.ª entra en el precio desde el 6. No se ha corregido ni calculado nada con el minuto bueno: exigiría una enmienda 2 autorizada.
+Probadas: 57 variantes. La enmienda 1 usa la hora de cierre, que es posterior a la apuesta; no cambia el resultado.
+
+## 11. ENMIENDA 2 — 2/01/2027, autorizada por el coordinador; escrita antes de calcular ninguna ganancia con TH=5 ni TH=6
+Motivo: el reloj del punto 2 estaba mal (punto 10). Medido aparte con saltos de precio de ENTRENO en partidos con todos los goles en una sola parte (reloj_f2.py, sin ganancias): 1.ª parte, 219 saltos en el min 5, 22 en el 6, 7 en el 7, de unos 1.160; la 2.ª empieza en el 6 (345).
+- TH = 5 fijo, sin búsqueda. Compra en la vela que cierra en el min 6, con las mismas condiciones del punto 4. Mismas 26 variantes E y F, cortes, tramos y paso a CIEGO (punto 6). Las 5 de H min 10 quedan NO EXAMINABLES: no se sustituyen ni pueden pasar. Siguen contando en las 88.
+- Más dura: para aprobar, ROI > 0 también con TH = 6 (compra en el 7) en los tres tramos.
+- CIEGO: una vez, solo lo que pase con TH = 5 y la enmienda 1. El coordinador pide ROI ≥ 3 %, n ≥ 100, z por día ≥ 2 y Bonferroni (5 % a una cola entre las que pasen). El punto 6 pide z ≥ 2,5 y barajado. Como sería más blando en el caso de una sola, se exigen LOS DOS; se dice cuál falla.
+- Se repite sin la enmienda 1 (usa información posterior): si cambia de signo en algún tramo, no aprueba.
+- Aviso: TH+1 = 6 y TH+2 = 7 caen ya en la 2.ª parte, así que TH+2 solo es informativo.
+- Las previas, los goles y el min 8 no cambian y ya no pasaron.
+
+## 12. RESULTADO DE LA ENMIENDA 2 — 2/01/2027
+0 de 88 pasan con TH = 5 (salida_futbol_e2.txt), con TH = 6 y sin la enmienda 1 (salida_futbol_e2_TH6.txt, salida_futbol_e2_SINENMIENDA.txt). Ninguna de las 26 del descanso gana en los dos tramos. CIEGO sin abrir. 7 de las 26 tienen menos de 100 apuestas en ENTRENO. Las 5 de H min 10, no examinables.

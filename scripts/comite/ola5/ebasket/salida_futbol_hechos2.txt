@@ -1,0 +1,63 @@
+partidos 30100 29377 goles 1.ª y 2.ª parte 3.18 3.22
+RELOJ (ENTRENO): peso de cada parte en el movimiento del precio
+0 2597 1.ª 0.002 2.ª 0.009 R2 0.00
+1 3932 1.ª 0.098 2.ª -0.002 R2 0.10
+2 3923 1.ª 0.259 2.ª -0.015 R2 0.26
+3 3897 1.ª 0.466 2.ª -0.040 R2 0.47
+4 3885 1.ª 0.670 2.ª -0.054 R2 0.61
+5 3882 1.ª 0.865 2.ª -0.054 R2 0.74
+6 3733 1.ª 0.862 2.ª 0.102 R2 0.58
+7 3566 1.ª 0.860 2.ª 0.313 R2 0.50
+8 3358 1.ª 0.877 2.ª 0.496 R2 0.46
+9 3049 1.ª 0.856 2.ª 0.679 R2 0.52
+10 3802 1.ª 0.926 2.ª 0.941 R2 0.59
+11 4134 1.ª 0.919 2.ª 0.963 R2 0.59
+12 3378 1.ª 0.923 2.ª 0.955 R2 0.59
+13 2491 1.ª 0.909 2.ª 0.952 R2 0.59
+
+CUOTA MÍNIMA según el marcador al descanso (ENTRENO / ELEGIR; cuota mínima con todo; prudente = límite inferior 95 %)
+0-0: empate                                 25.4% /  27.7%  n   965  cuota mín. 3.75  prudente 4.12
+1-1: empate                                 22.0% /  25.0%  n  3157  cuota mín. 4.25  prudente 4.48
+2-2: empate                                 24.6% /  24.0%  n  2123  cuota mín. 4.11  prudente 4.39
+3-3: empate                                 19.5% /  20.5%  n   545  cuota mín. 5.00  prudente 5.82
+1-0: gana el que va por delante             64.0% /  63.4%  n  3573  cuota mín. 1.57  prudente 1.60
+1-0: empate                                 18.6% /  20.6%  n  3573  cuota mín. 5.10  prudente 5.40
+1-0: remonta el que pierde                  17.5% /  16.1%  n  3573  cuota mín. 5.97  prudente 6.36
+2-1: gana el que va por delante             63.6% /  63.0%  n  5107  cuota mín. 1.58  prudente 1.61
+2-1: empate                                 17.3% /  20.3%  n  5107  cuota mín. 5.30  prudente 5.57
+2-1: remonta el que pierde                  19.1% /  16.7%  n  5107  cuota mín. 5.61  prudente 5.90
+3-2: gana el que va por delante             63.2% /  62.4%  n  2069  cuota mín. 1.59  prudente 1.64
+3-2: empate                                 18.4% /  19.0%  n  2069  cuota mín. 5.35  prudente 5.78
+3-2: remonta el que pierde                  18.3% /  18.6%  n  2069  cuota mín. 5.42  prudente 5.86
+2-0: gana el que va por delante             84.1% /  81.9%  n  3216  cuota mín. 1.20  prudente 1.22
+2-0: empate                                  9.5% /  11.6%  n  3216  cuota mín. 9.49  prudente 10.36
+2-0: remonta el que pierde                   6.3% /   6.5%  n  3216  cuota mín. 15.61  prudente 17.55
+3-1: gana el que va por delante             82.5% /  82.4%  n  2751  cuota mín. 1.21  prudente 1.23
+3-1: empate                                 10.7% /  11.8%  n  2751  cuota mín. 8.87  prudente 9.73
+3-1: remonta el que pierde                   6.8% /   5.7%  n  2751  cuota mín. 15.99  prudente 18.20
+3-0: gana el que va por delante             94.9% /  93.6%  n  1807  cuota mín. 1.06  prudente 1.07
+3-0: empate                                  3.8% /   5.1%  n  1807  cuota mín. 22.59  prudente 27.52
+3-0: remonta el que pierde                   1.3% /   1.3%  n  1807  cuota mín. 78.57  prudente 119.00
+con índice de empate (cortes congelados):
+empatados al descanso, índice bajo: empate  19.9% /  20.3%  n  1639  cuota mín. 4.98  prudente 5.42
+uno arriba, índice bajo: empate             15.4% /  18.4%  n  2562  cuota mín. 5.93  prudente 6.39
+empatados al descanso, índice medio: empate  21.9% /  26.8%  n  1784  cuota mín. 4.12  prudente 4.42
+uno arriba, índice medio: empate            18.6% /  20.1%  n  2852  cuota mín. 5.18  prudente 5.52
+empatados al descanso, índice alto: empate  25.8% /  27.5%  n  2036  cuota mín. 3.74  prudente 3.98
+uno arriba, índice alto: empate             19.0% /  22.4%  n  3484  cuota mín. 4.80  prudente 5.07
+empatados al descanso, 10 % más alto: empate  29.2% /  30.2%  n   559  cuota mín. 3.37  prudente 3.77
+uno arriba, 10 % más alto: empate           22.7% /  23.1%  n   958  cuota mín. 4.37  prudente 4.85
+
+¿EL PRECIO RECOGE QUE EL EMPATE DEPENDE DEL JUGADOR? (precio medio del empate 6 min antes)
+ENTRENO 4095 corr(precio,índice) 0.31 horquilla mediana del empate 0.030
+   índice bajo       n  1145 precio 14.3% real 12.1% diferencia -2.2 z -2.1
+   índice medio      n  1448 precio 15.8% real 13.7% diferencia -2.1 z -2.6
+   índice alto       n  1502 precio 17.2% real 16.7% diferencia -0.5 z -0.5
+   índice 10 % alto  n   372 precio 18.2% real 20.4% diferencia +2.2 z +1.1
+   peso del precio 0.50 (z 3.5) · peso añadido del índice 1.72 (z 3.3)
+ELEGIR 9633 corr(precio,índice) 0.42 horquilla mediana del empate 0.030
+   índice bajo       n  2862 precio 14.7% real 15.3% diferencia +0.6 z +1.0
+   índice medio      n  3201 precio 16.3% real 17.5% diferencia +1.2 z +2.4
+   índice alto       n  3570 precio 17.2% real 18.9% diferencia +1.6 z +2.2
+   índice 10 % alto  n   925 precio 19.5% real 21.0% diferencia +1.5 z +1.0
+   peso del precio 0.80 (z 6.6) · peso añadido del índice 0.54 (z 1.6)
