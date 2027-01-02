@@ -60,3 +60,8 @@ Examen hasta 15/12/2018, línea normal: con lista n 646, 57,6 %, **+7,6 %**, z 2
 Con 2 puntos de margen: +4,4 % en el examen y +16,2 % en 2021-26; con la línea un punto peor, +4,9 % y +14,4 %.
 **Activado el 2/01/2027:** dinero solo con hándicap < 18 y un árbitro de la lista, a 100 €; lo demás, en papel (`NCAAB_ARBITROS_PAPEL`). Lista congelada hasta noviembre de 2027.
 **Límites:** la lista se compone con lo ganado antes, así que parte es suerte pasada; si se retiran, la regla se debilita (por eso se rehace). Los 25 avisos reales anteriores no juzgan esta versión. Examen con dinero real: 5/04/2027.
+
+### ¿Se repite la ganancia de cada árbitro o es suerte? (`lista_dura.py`, 2/01/2027, después del examen)
+Barajando los resultados dentro de cada temporada y rehaciendo la lista 400 veces: lo real de 2021-26 lo iguala el 0,2 % de las veces (ese tramo es donde se vio la idea); lo del examen 2011-18, el 10 %.
+Con listas de 3 a 30 árbitros la diferencia a favor es positiva en los 14 casos (+3,6 a +19,5 puntos). La ganancia de cada árbitro se parece entre dos mitades entre +0,10 y +0,32 (en la NBA, −0,02: allí no hay nada).
+**Lectura:** la regla sigue, pero el examen antiguo por sí solo deja una posibilidad de suerte de 1 entre 10. Por eso la cuenta prudente es +5 % y no se sube.
