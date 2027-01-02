@@ -1,26 +1,25 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-01 23:22 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-02 00:17 UTC.
 
 ## Balance
 
 | | Picks | Ganadas | Perdidas | Apostado | Beneficio | Rendimiento |
 |---|---|---|---|---|---|---|
-| **Total** | 52 | 25 | 27 | 3950 € | −781,00 € | -19,8 % |
-| descanso | 3 | 2 | 1 | 150 € | −1,00 € | -0,7 % |
+| **Total** | 49 | 23 | 26 | 3800 € | −780,00 € | -20,5 % |
 | directo | 9 | 3 | 6 | 1200 € | −524,50 € | -43,7 % |
 | empate | 2 | 0 | 2 | 150 € | −150,00 € | -100,0 % |
 | nba | 4 | 0 | 4 | 200 € | −200,00 € | -100,0 % |
 | ncaab | 22 | 12 | 10 | 1100 € | −158,00 € | -14,4 % |
 | nfl | 12 | 8 | 4 | 1150 € | +252,50 € | 22,0 % |
 | 2027-01 | 4 | 2 | 2 | 200 € | −43,00 € | -21,5 % |
-| 2026-12 | 48 | 23 | 25 | 3750 € | −738,00 € | -19,7 % |
+| 2026-12 | 45 | 21 | 24 | 3600 € | −737,00 € | -20,5 % |
 
 ## Picks
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
-| 2027-01-01 | descanso | Charleston Southern Buccaneers @ Longwood Lancers | Más de 150,5 puntos (descanso) | 1,49 | 50 € | ⏳  |  |
+| 2027-01-01 | descanso | Charleston Southern Buccaneers @ Longwood Lancers | Más de 150,5 puntos (descanso) | 1,49 | 50 € | ❌ 71-75 | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Leeds United – Everton | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
 | 2027-01-01 | ncaab | Canisius Golden Griffins @ Marist Red Foxes | Menos de 137,5 puntos (árbitros) | 1,57 | 0 € | ✅ 82-54 | no suma (precio sin confirmar) |
 | 2027-01-01 | ncaab | Niagara Purple Eagles @ Sacred Heart Pioneers | Menos de 157,5 puntos (árbitros) | 1,57 | 50 € | ❌ 89-72 | −50,00 € |
@@ -89,8 +88,8 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2027-01-01 | directo_lab | Kashima Antlers – Gamba Osaka | 1ª parte: Menos de 0,5 goles (iba 0-0, min 29) | 1,65 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2027-01-01 | ncaab | Cornell Big Red @ Gonzaga Bulldogs | Menos de 167,5 puntos (árbitros) | 1,57 | 50 € | ❌ 112-66 | −50,00 € |
 | 2027-01-01 | ncaab | UConn Huskies @ Butler Bulldogs | Menos de 149,5 puntos (árbitros) | 1,57 | 50 € | ✅ 60-72 | +28,50 € |
-| 2026-12-31 | descanso | Portland State Vikings @ Montana State Bobcats | Más de 156,5 puntos (descanso) | 1,49 | 50 € | ❌ 79-74 | −50,00 € |
-| 2026-12-31 | descanso | Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers | Más de 134,5 puntos (descanso) | 1,49 | 50 € | ✅ 68-86 | +24,50 € |
+| 2026-12-31 | descanso | Portland State Vikings @ Montana State Bobcats | Más de 156,5 puntos (descanso) | 1,49 | 50 € | ❌ 79-74 | no suma (precio sin confirmar) |
+| 2026-12-31 | descanso | Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers | Más de 134,5 puntos (descanso) | 1,49 | 50 € | ✅ 68-86 | no suma (precio sin confirmar) |
 | 2026-12-31 | ncaab | North Carolina A&T Aggies @ Elon Phoenix | Menos de 147,5 puntos (árbitros) | 1,57 | 50 € | ✅ 65-74 | +28,50 € |
 | 2026-12-31 | ncaab | Austin Peay Governors @ Queens University Royals | Menos de 168,5 puntos (árbitros) | 1,57 | 50 € | ✅ 86-70 | +28,50 € |
 | 2026-12-31 | directo_lab | Al Ittihad – Al Taawoun | Menos de 2,5 goles del partido (iba 1-1, min 79) | 1,71 | 0 € | ❌ 2-2 | 0,00 € |
@@ -255,7 +254,7 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 | 2026-12-29 | directo_lab | Melbourne Victory – Wellington Phoenix | Menos de 3,5 goles del partido (iba 1-2, min 79) | 1,73 | 0 € | ✅ 1-2 | 0,00 € |
 | 2026-12-29 | directo | Melbourne Victory – Wellington Phoenix | Más de 2,5 goles en la 1ª parte (iba 0-2, min 26) | 1,95 | 0 € | ❌ 0-2 al descanso | no suma (precio sin confirmar) |
 | 2026-12-29 | ncaab | Incarnate Word Cardinals @ Arizona Wildcats | Menos de 156,5 puntos (árbitros) | 1,57 | 50 € | ✅ 91-61 | +28,50 € |
-| 2026-12-29 | descanso | West Florida Argonauts @ Tarleton State Texans | Más de 137,5 puntos (descanso) | 1,49 | 50 € | ✅ 77-70 | +24,50 € |
+| 2026-12-29 | descanso | West Florida Argonauts @ Tarleton State Texans | Más de 137,5 puntos (descanso) | 1,49 | 50 € | ✅ 77-70 | no suma (precio sin confirmar) |
 | 2026-12-29 | ncaab | Mississippi Valley State Delta Devils @ Texas Tech Red Raiders | Menos de 135,5 puntos (árbitros) | 1,57 | 50 € | ❌ 93-55 | −50,00 € |
 | 2026-12-28 | directo | FC Porto – C.D. Nacional | Más de 2,5 goles en la 1ª parte (iba 1-1, min 26) | 2,38 | 0 € | ✅ 2-1 al descanso | no suma (precio sin confirmar) |
 | 2026-12-28 | directo_lab | Arema FC – Persita Tangerang | Menos de 1,5 goles del partido (iba 1-0, min 78) | 1,74 | 0 € | ✅ 1-0 | 0,00 € |
