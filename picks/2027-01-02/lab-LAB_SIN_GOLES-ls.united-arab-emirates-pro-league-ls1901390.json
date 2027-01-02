@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.united-arab-emirates-pro-league-ls1901390",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-02T14:34:43.653Z",
+ "inicio": "2027-01-02T14:34:43.653Z",
+ "partido": "United FC – Al-Ain",
+ "seleccion": "Menos de 3,5 goles del partido (iba 2-1, min 81)",
+ "cuota": 1.64,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.united-arab-emirates-pro-league",
+  "evento": "ls1901390",
+  "dia": "2027-01-02",
+  "minuto": 81,
+  "mercado": "ft",
+  "linea": 3.5
+ }
+}
