@@ -13,8 +13,12 @@ import { enviarTelegram, ultimoId } from './envio.mjs';
 import { cargarSalud } from './vigilante.mjs';
 
 export const EST = 'NCAAB_ARBITROS', CADUCA_MIN = 5;
-/** De más segura a menos. Aciertos del examen 2018-26; la cuota mínima deja al menos un 2,5 % de ganancia en las tres. */
-export const ESCALERA = [{ puntos: 4, cuotaMin: 1.57, acierto: 65 }, { puntos: 2, cuotaMin: 1.7, acierto: 60 }, { puntos: 0, cuotaMin: 1.87, acierto: 55 }];   // 26/12: mínimas del auditor (2-3 % de ganancia contando el 80 % de la ventaja del examen)
+/** Tope de hándicap (2/01/2027): con el favorito a 18 puntos o más la fórmula entraba por el favorito y no por los árbitros.
+ *  1.222 apuestas de 2018-26 a −1,4 % (las demás, 1.863 a +8,9 %) y 5-8 en los avisos reales: esos partidos van solo en papel (ncaab_arbitros/desiguales.py). */
+export const MAX_HANDICAP = 18;
+/** Orden de los peldaños (2/01/2027): primero 2 puntos de margen. Con 4 puntos y 1,57 se ganaba la mitad (+4,3 % frente a +7,1 %) y la peor racha no era mejor.
+ *  Aciertos prudentes: el 80 % de la ventaja del examen con hándicap < 18 (63, 58 y 66 de cada 100 en 2018-26). */
+export const ESCALERA = [{ puntos: 2, cuotaMin: 1.7, acierto: 61 }, { puntos: 0, cuotaMin: 1.87, acierto: 56 }, { puntos: 4, cuotaMin: 1.62, acierto: 65 }];
 const coma = (x, d) => (d == null ? String(x) : Number(x).toFixed(d)).replace('.', ','), esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const medio = (x) => Math.round(x - 0.5) + 0.5;   // las líneas se redondean a ,5: sin empates posibles
 /** Escalera de Kalshi en ese momento: [{linea, p}] con p = precio medio del Menos. */
@@ -38,7 +42,7 @@ export function preparar(p) {
 const hora = (t) => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t));
 const nombre = (e) => e?.nom || e?.loc || '¿?';
 export function texto(a, importe, num = null) {
-  const { p, elegida: m, pel } = a, resto = pel.filter((e) => e !== m && e.puntos < m.puntos), L = p.local?.pts ?? p.marcador?.[0], V = p.visitante?.pts ?? p.marcador?.[1];
+  const { p, elegida: m, pel } = a, resto = pel.slice(pel.indexOf(m) + 1), L = p.local?.pts ?? p.marcador?.[0], V = p.visitante?.pts ?? p.marcador?.[1];
   return `🚨🏀🚨 <b>APUESTA CON DINERO · ÁRBITROS</b> 🚨🏀🚨\n━━━━━━━━━━━━━━━━\n` +
     `⏱️ <b>EN DIRECTO: ENTRA YA</b>\n⏳ Vale hasta las <b>${hora(p.t * 1000 + CADUCA_MIN * 60e3)}</b> (hora España). Después, déjala.\n` + (num ? `🔢 Pick nº ${num} de hoy\n` : '') +
     `━━━━━━━━━━━━━━━━\n🏀 <b>${esc(nombre(p.visitante))} @ ${esc(nombre(p.local))}</b>\nBaloncesto universitario de EE. UU. (NCAAB) · minuto ${Math.floor(p.min || 0)}, van ${(Number(L) || 0) + (Number(V) || 0)} puntos\n\n` +
@@ -72,7 +76,8 @@ export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTe
   for (const p of xs) {
     const a = preparar(p); if (!a) { log(`sin línea: ${p.nombre}`); continue; }
     const importe = stakeValor(EST, 0, a.elegida.cuotaMin), r = ficha(a, pausa ? 0 : importe, ahora); if (hechos.has(r.id)) continue; hechos.add(r.id);
-    if (pausa) { if (!prueba) anotar(libro, [{ ...r, papel: true }]); continue; }
+    const desigual = Math.abs(p.linea_pre?.sp ?? 0) >= MAX_HANDICAP; if (desigual) log(`muy desigual (${p.linea_pre.sp}), solo papel: ${p.nombre}`);
+    if (pausa || desigual) { if (!prueba) anotar(libro, [{ ...r, importe: 0, papel: true }]); continue; }
     const num = siguienteNumero(libro, ahora), t = texto(a, importe, num);
     if (prueba) { log(t.replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
     if (!(await enviar(t, { intentos: 2 }))) { log(`Telegram no respondió: ${r.id}`); continue; }

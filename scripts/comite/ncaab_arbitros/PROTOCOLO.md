@@ -33,3 +33,18 @@ Informativo: se miró para decidir si se quitaban los partidos pequeños. Equipo
 | 2 | 709, +10,1 %, z 2,85 | 453, +13,4 %, z 3,05 |
 
 **Decisión:** no se quita ninguno; el aviso dice si el partido puede faltar. **Regla en papel, congelada hoy:** importe alto (100 €) cuando juegan dos grandes. Se ha visto después de mirar, así que solo vale con avisos desde el 2/01/2027: pasa con 60 o más liquidados, ROI ≥ 5 % y z ≥ 1. Se mira el 29/03/2027.
+
+## Revisión por las pérdidas en partidos muy desiguales (2/01/2027, petición del usuario; escrito antes de calcular)
+**Sospecha, nacida SOLO de los 25 avisos reales** (favorito < 18 puntos: 10-2; ≥ 18: 5-8): la fórmula resta predicción por el tamaño del hándicap, en línea recta, y en los partidos de 30-48 puntos se sale de lo que vio al ajustarse. Ahí entraría por el favorito y no por los árbitros.
+**Qué se mide en 2018-26** (el corte no se ha mirado nunca en el historial): beneficio a la línea y acierto con +4 por hándicap (<10, 10-18, 18-25, ≥25) y cuántos avisos entran SOLO por el hándicap (predicción con |hándicap| topado en 18 por encima del umbral).
+**Decisión escrita antes:** se dejan de avisar los partidos con hándicap ≥ 18 si en el historial su beneficio con +4 a precio real es menor de +1 % en 2018-26 o en 2021-26, aunque en conjunto la regla siga siendo buena. Si es mayor en las dos, no se quitan. Además se comprueba que lo que queda (< 18) rinde más que el total en las dos mitades.
+
+### Resultado (2/01/2027, `salida/desiguales.txt`)
+| Hándicap | 2018-26, línea normal | 2018-26, +4 | 2021-26, +4 |
+|---|---|---|---|
+| < 18 | n 1.863, 58,2 %, +8,9 % (z 4,2) | +5,3 % | +4,3 % |
+| ≥ 18 | n 1.222, 52,7 %, −1,4 % | +0,7 % | +2,5 % |
+
+Con ≥ 18 el +4 rinde menos de +1 % en 2018-26 → **se cumple el criterio: esos partidos pasan a papel** (`MAX_HANDICAP` en `ncaab-aviso.mjs`). De las 3.085 apuestas, 531 entraban SOLO por el hándicap (−3,7 %). Lo que queda rinde más que el total en las dos mitades.
+**Peldaños** (hándicap < 18, a la cuota mínima del aviso): +2 a 1,70 → +7,1 % (z 3,7), peor racha 16,6 importes, 74 % de meses en verde; +4 a 1,57 → +4,3 %, peor racha 17,8, 62 %. Antes de 2018, +2,2 % y +0,4 %. Gana en todas las épocas salvo casi empate en 2018-21 (+7,3 y +6,6): el aviso propone primero +2, luego la línea normal a 1,87 y por último +4, que ahora pide 1,62.
+**Ojo:** la sospecha nació de los avisos reales, pero el historial es el mismo del examen de la regla; la confirmación de verdad son los avisos desde el 2/01/2027.
