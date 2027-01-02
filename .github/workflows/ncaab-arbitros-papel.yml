@@ -11,7 +11,7 @@ on:
     - cron: '23 0,2,4 * * *'
   workflow_dispatch:
     inputs:
-      modo: {description: 'registro | evaluar | historico | prueba (una vuelta sin guardar, a cualquier hora) | rehacer (recalcula el estado)', default: 'registro'}
+      modo: {description: 'registro | evaluar | historico | prueba (una vuelta sin guardar, a cualquier hora) | paridad (la regla en directo frente al estudio) | rehacer (recalcula el estado)', default: 'registro'}
 permissions:
   contents: write
   actions: write
@@ -33,10 +33,10 @@ jobs:
         id: hora
         run: |
           H=$(date -u +%H); H=$((10#$H))
-          if [ $H -ge 16 ] || [ $H -lt 6 ] || [ "${{ inputs.modo }}" = "evaluar" ] || [ "${{ inputs.modo }}" = "prueba" ] || [ "${{ inputs.modo }}" = "historico" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "fuera de horario ($H UTC)"; fi
+          if [ $H -ge 16 ] || [ $H -lt 6 ] || [ "${{ inputs.modo }}" = "evaluar" ] || [ "${{ inputs.modo }}" = "prueba" ] || [ "${{ inputs.modo }}" = "historico" ] || [ "${{ inputs.modo }}" = "paridad" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "fuera de horario ($H UTC)"; fi
       - uses: actions/checkout@v4
         if: steps.hora.outputs.ok == '1'
-        with: { sparse-checkout: "scripts/comite/nba_estructural\nscripts/comite/ncaab_arbitros\nscripts/comite/ncaab_memoria\nscripts/comite/ncaab_descanso\nradar-betfair" }
+        with: { sparse-checkout: "scripts/comite/nba_estructural\nscripts/comite/ncaab_arbitros\nscripts/comite/ncaab_memoria\nscripts/comite/ncaab_descanso\nscripts/comite/ncaab_vivo\nradar-betfair" }
       - name: Traer la rama de datos
         if: steps.hora.outputs.ok == '1'
         run: |
@@ -64,11 +64,14 @@ jobs:
         run: |
           python3 -I $S datos vuelta || echo "código $?"
           ls -la datos; for f in datos/*.jsonl; do [ -f "$f" ] && { echo "== $f"; tail -3 "$f" | cut -c1-1500; }; done
+      - name: Paridad de la regla en directo (ESPN frente al estudio)
+        if: inputs.modo == 'paridad'
+        run: python3 scripts/comite/ncaab_vivo/paridad.py
       - name: Libro de picks (para numerar, no repetir y liquidar)
-        if: steps.hora.outputs.ok == '1' && inputs.modo != 'evaluar' && inputs.modo != 'prueba' && inputs.modo != 'historico'
+        if: steps.hora.outputs.ok == '1' && inputs.modo != 'evaluar' && inputs.modo != 'paridad' && inputs.modo != 'prueba' && inputs.modo != 'historico'
         run: git clone -q --depth 5 --branch registro-picks "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" registro
       - name: Bucle de registro
-        if: steps.hora.outputs.ok == '1' && inputs.modo != 'evaluar' && inputs.modo != 'prueba' && inputs.modo != 'historico'
+        if: steps.hora.outputs.ok == '1' && inputs.modo != 'evaluar' && inputs.modo != 'paridad' && inputs.modo != 'prueba' && inputs.modo != 'historico'
         env:
           AVISO: radar-betfair/src/ncaab-aviso.mjs
           LIBRO: registro

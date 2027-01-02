@@ -48,11 +48,12 @@ export async function avisar(dir, libro, { ahora = new Date(), enviar = enviarTe
   const f = path.join(dir, 'picks_descanso.jsonl'); if (!fs.existsSync(f)) return 0;
   const xs = fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((x) => JSON.parse(x)).filter((p) => prueba || ahora - p.t * 1000 < 4 * 60e3);
   if (!xs.length) return 0;
-  const hechos = new Set(leer(libro, 4).map((r) => r.id)); let n = 0;
+  const previos = leer(libro, 4), hechos = new Set(previos.map((r) => r.id)); let n = 0;
   for (const p of xs) {
     const a = preparar(p); if (!a) { log(`sin línea: ${p.nombre}`); continue; }
     const importe = stakeValor(EST, 0, a.elegida.cuotaMin), r = ficha(a, pausa ? 0 : importe, ahora); if (hechos.has(r.id)) continue; hechos.add(r.id);
-    if (pausa) { if (!prueba) anotar(libro, [{ ...r, papel: true }]); continue; }
+    const doble = previos.some((x) => x.tipo === 'vivo' && !x.papel && x.importe > 0 && String(x.resolver?.evento) === String(p.id));   // una apuesta por partido
+    if (pausa || doble) { if (!prueba) anotar(libro, [{ ...r, importe: 0, papel: true, ...(doble ? { fuera: 'ya hay apuesta en directo en el partido' } : {}) }]); continue; }
     const num = siguienteNumero(libro, ahora), t = texto(a, importe, num);
     if (prueba) { log(t.replace(/<[^>]+>/g, '') + '\n'); n++; continue; }
     if (!(await enviar(t, { intentos: 2 }))) { log(`Telegram no respondió: ${r.id}`); continue; }
