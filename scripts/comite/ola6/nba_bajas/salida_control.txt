@@ -1,0 +1,7 @@
+todas ≥12 min                            ENTRENO +0.45 ± 0.09 ELEGIR +0.51 ± 0.11 | casos |efecto|≥3: 2250
+≥20 min                                  ENTRENO +0.45 ± 0.10 ELEGIR +0.49 ± 0.12 | casos |efecto|≥3: 1955
+≥20 min, sin decisión del entrenador     ENTRENO +0.43 ± 0.10 ELEGIR +0.45 ± 0.12 | casos |efecto|≥3: 1865
+≥28 min                                  ENTRENO +0.44 ± 0.11 ELEGIR +0.36 ± 0.14 | casos |efecto|≥3: 1534
+12-20 min                                ENTRENO +0.40 ± 0.20 ELEGIR +0.39 ± 0.25 | casos |efecto|≥3: 205
+≥20, faltó ya el anterior                ENTRENO +0.45 ± 0.11 ELEGIR +0.37 ± 0.14 | casos |efecto|≥3: 1302
+≥20, primera ausencia                    ENTRENO +0.38 ± 0.16 ELEGIR +0.61 ± 0.19 | casos |efecto|≥3: 687
