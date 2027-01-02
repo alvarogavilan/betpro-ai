@@ -217,3 +217,299 @@
 {"k":"v","t":1798895406,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":9,"g":[0,0],"r":null,"tr":1798895407}
 {"k":"v","t":1798895406,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":11,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895407,"p":[[1.39,21,1.46],[3.25,516,3.6]],"tq":1798895414,"sm":"Al Dhafra vs Ajman"}
 {"k":"v","t":1798895406,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":12,"g":[0,0],"r":[[0,0,0,0,null],[0,0,0,0,null]],"tr":1798895407,"p":[[1.45,25,1.51],[2.98,89,3.25]],"tq":1798895414,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798895526,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":42,"g":[1,0],"r":[[1,5,2,5,0.87],[2,1,1,1,0.35]],"tr":1798895527,"p":[[4.8,119,6.8],[1.17,619,1.27]],"tq":1798895529,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895526,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":12,"g":[0,0],"r":[[1,0,0,0,0.04],[0,1,1,0,0.26]],"tr":1798895527,"p":[[1.49,246,1.54],[2.86,105,2.98]],"tq":1798895529,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895526,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":10,"g":[0,0],"r":null,"tr":1798895527,"p":[[1.35,195,1.52],[2.98,108,3.8]],"tq":1798895529,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798895526,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":40,"g":[1,1],"r":[[1,3,2,2,null],[3,1,0,1,null]],"tr":1798895527,"p":[[5.3,38,5.9],[1.19,211,1.25]],"tq":1798895529,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895526,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":12,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,0,null]],"tr":1798895527,"p":[[1.5,270,1.73],[2.62,116,2.96]],"tq":1798895529,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895526,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":9,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":10,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":40,"g":[1,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":42,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":40,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":40,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":40,"g":[3,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":40,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":40,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":40,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":12,"g":[1,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":12,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":11,"g":[0,1],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":11,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":11,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":11,"g":[0,0],"r":null,"tr":1798895527}
+{"k":"v","t":1798895526,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":13,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895527,"p":[[1.42,37,1.48],[3.05,649,3.4]],"tq":1798895529,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895526,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":14,"g":[0,1],"r":[[0,1,0,1,null],[0,0,0,0,null]],"tr":1798895527,"p":[null,null],"tq":1798895529,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798895646,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":44,"g":[1,0],"r":[[2,5,3,6,0.99],[3,1,1,1,0.35]],"tr":1798895647,"p":[[6.8,108,12],[1.08,1215,1.17]],"tq":1798895648,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895646,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":14,"g":[0,0],"r":[[0,0,0,0,null],[0,1,1,0,0.26]],"tr":1798895647,"p":[[1.54,66,1.6],[2.68,46,2.82]],"tq":1798895648,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895646,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":12,"g":[1,0],"r":null,"tr":1798895647,"p":[[1.4,177,1.61],[2.66,81,3.45]],"tq":1798895648,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798895646,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":42,"g":[1,1],"r":[[1,3,2,2,null],[3,1,0,1,null]],"tr":1798895647,"p":[[6,13,9],[1.11,442,1.21]],"tq":1798895648,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895646,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":14,"g":[0,0],"r":[[0,1,1,2,null],[0,0,1,0,null]],"tr":1798895647,"p":[[1.55,254,1.68],[2.22,164,2.8]],"tq":1798895648,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895646,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":12,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":12,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":42,"g":[1,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":44,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":42,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":42,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":42,"g":[3,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":42,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":42,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":42,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":14,"g":[2,0],"r":null,"tr":1798895647,"p":[null,null],"tq":1798895648,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798895646,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":14,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":13,"g":[0,1],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":13,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":13,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":13,"g":[0,0],"r":null,"tr":1798895647}
+{"k":"v","t":1798895646,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":15,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895647,"p":[[1.44,5,1.49],[2.98,650,3.3]],"tq":1798895648,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895646,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":16,"g":[0,1],"r":[[0,1,0,1,null],[1,0,0,0,null]],"tr":1798895647,"p":[[1.53,1031,1.61],[2.62,578,2.94]],"tq":1798895648,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798895766,"id":"1793691","liga":"England: Premier League","l":"Brighton","v":"Manchester United","m":45,"g":[1,0],"r":[[2,5,3,6,0.98],[3,1,1,1,0.45]],"tr":1798895767,"p":[[12,21,null],[1,214748,1.07]],"tq":1798895769,"sm":"Brighton vs Man Utd"}
+{"k":"v","t":1798895766,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":16,"g":[0,0],"r":[[0,0,0,0,null],[0,1,1,0,0.26]],"tr":1798895767,"p":[[1.52,145,1.58],[2.5,592,2.88]],"tq":1798895769,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895766,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":14,"g":[1,0],"r":null,"tr":1798895767,"p":[[1.4,177,1.62],[2.64,114,3.3]],"tq":1798895769,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798895766,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":44,"g":[1,1],"r":[[1,3,2,2,null],[3,1,0,1,null]],"tr":1798895767,"p":[[8.4,102,17.01],[1.05,335,1.15]],"tq":1798895769,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895766,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":16,"g":[0,0],"r":[[0,1,1,2,null],[0,1,1,0,null]],"tr":1798895767,"p":[[1.58,245,1.68],[2.16,168,2.7]],"tq":1798895769,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895766,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":13,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":14,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886224","liga":"Cyprus: 2nd Division","l":"ASIL Lysi","v":"APEA Akrotiri","m":44,"g":[1,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":44,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":44,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886226","liga":"Cyprus: 2nd Division","l":"Enosis Paralimni","v":"Polemidion","m":44,"g":[3,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":44,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":44,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":44,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":16,"g":[2,0],"r":null,"tr":1798895767,"p":[null,null],"tq":1798895769,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798895766,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":16,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":15,"g":[0,1],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":15,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":15,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":15,"g":[0,0],"r":null,"tr":1798895767}
+{"k":"v","t":1798895766,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":17,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895767,"p":[[1.46,27,1.53],[2.92,109,3.2]],"tq":1798895769,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895766,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":18,"g":[0,1],"r":[[0,1,0,1,null],[2,0,0,0,null]],"tr":1798895767,"p":[[1.57,973,1.72],[2.4,612,2.76]],"tq":1798895769,"sm":"United FC vs Al-Ain"}
+{"k":"d","t":1798895886,"id":"1793691","g":[1,0]}
+{"k":"d","t":1798895886,"id":"1886224","g":[1,0]}
+{"k":"d","t":1798895886,"id":"1886226","g":[3,0]}
+{"k":"v","t":1798895886,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":18,"g":[0,0],"r":[[0,0,0,0,null],[0,1,1,0,0.43]],"tr":1798895887,"p":[[1.62,14,1.67],[2.46,149,2.6]],"tq":1798895888,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798895886,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":16,"g":[1,0],"r":null,"tr":1798895887,"p":[[1.48,1086,1.63],[2.64,689,3.1]],"tq":1798895888,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798895886,"id":"1792902","liga":"Scotland: Premiership","l":"Dundee FC","v":"Dundee United","m":45,"g":[1,1],"r":[[1,3,2,2,null],[3,1,0,1,null]],"tr":1798895887,"p":[null,[1,68923,1.09]],"tq":1798895888,"sm":"Dundee vs Dundee Utd"}
+{"k":"v","t":1798895886,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":18,"g":[0,0],"r":[[0,1,1,2,null],[0,1,1,0,null]],"tr":1798895887,"p":[[1.59,91,1.85],[2.16,63,2.72]],"tq":1798895888,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798895886,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":15,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":16,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":45,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":45,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":45,"g":[1,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":45,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1886237","liga":"Cyprus: 2nd Division","l":"Spartakos Kitiou","v":"Ethnikos Achnas","m":45,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":18,"g":[2,0],"r":null,"tr":1798895887,"p":[[1.13,147,1.24],[5.3,21,8.4]],"tq":1798895888,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798895886,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":18,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":17,"g":[0,1],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":17,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":17,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":17,"g":[0,0],"r":null,"tr":1798895887}
+{"k":"v","t":1798895886,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":19,"g":[1,0],"r":[[2,0,0,1,null],[0,0,1,1,null]],"tr":1798895887,"p":[[1.51,25,1.59],[2.74,112,2.9]],"tq":1798895888,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798895886,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":20,"g":[0,1],"r":[[0,1,0,1,null],[2,0,0,0,null]],"tr":1798895887,"p":[[1.6,45,1.78],[2.3,126,2.66]],"tq":1798895888,"sm":"United FC vs Al-Ain"}
+{"k":"d","t":1798896006,"id":"1792902","g":[1,1]}
+{"k":"d","t":1798896006,"id":"1886237","g":[0,0]}
+{"k":"v","t":1798896006,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":20,"g":[0,0],"r":[[0,0,0,0,null],[1,2,2,0,0.47]],"tr":1798896007,"p":[[1.65,228,1.7],[2.4,33,2.5]],"tq":1798896007,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896006,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":18,"g":[1,0],"r":null,"tr":1798896007,"p":[[1.48,52,1.68],[2.64,114,3.1]],"tq":1798896007,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896006,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":20,"g":[0,0],"r":[[1,1,1,2,null],[0,1,1,0,null]],"tr":1798896007,"p":[[1.72,853,1.85],[2.14,670,2.42]],"tq":1798896007,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896006,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":17,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":18,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":45,"g":[0,1],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1886227","liga":"Cyprus: 2nd Division","l":"Doxa Katokopia","v":"PAEEK","m":45,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1886236","liga":"Cyprus: 2nd Division","l":"Halkanoras Idaliou","v":"Akritas Chlorakas","m":45,"g":[1,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":45,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":20,"g":[2,0],"r":null,"tr":1798896007,"p":[[1.16,12,1.27],[5,89,7.4]],"tq":1798896007,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896006,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":20,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":19,"g":[0,1],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":19,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":19,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":19,"g":[0,0],"r":null,"tr":1798896007}
+{"k":"v","t":1798896006,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":21,"g":[1,0],"r":[[2,1,0,2,null],[0,1,1,2,null]],"tr":1798896007,"p":[null,null],"tq":1798896007,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896006,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":22,"g":[0,1],"r":[[0,1,1,1,null],[2,0,0,0,null]],"tr":1798896007,"p":[[1.64,915,1.88],[2.3,126,2.58]],"tq":1798896007,"sm":"United FC vs Al-Ain"}
+{"k":"d","t":1798896127,"id":"1886227","g":[0,0]}
+{"k":"d","t":1798896127,"id":"1886236","g":[1,0]}
+{"k":"v","t":1798896127,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":22,"g":[0,1],"r":[[0,0,0,0,null],[2,2,2,1,0.61]],"tr":1798896127,"p":[null,null],"tq":1798896128,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896127,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":20,"g":[1,0],"r":null,"tr":1798896127,"p":[[1.48,1153,1.68],[2.38,616,2.96]],"tq":1798896128,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896127,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":22,"g":[0,0],"r":[[1,1,1,2,null],[0,1,1,0,null]],"tr":1798896127,"p":[[1.72,215,1.85],[2.04,701,2.42]],"tq":1798896128,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896127,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":19,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":20,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1886235","liga":"Cyprus: 2nd Division","l":"Digenis Morphou","v":"Ermis Aradippou","m":45,"g":[0,1],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":45,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":22,"g":[2,0],"r":null,"tr":1798896127,"p":[[1.15,129,1.29],[4.6,91,6.2]],"tq":1798896128,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896127,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":22,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":21,"g":[0,1],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":21,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":21,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":21,"g":[0,0],"r":null,"tr":1798896127}
+{"k":"v","t":1798896127,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":23,"g":[1,0],"r":[[2,1,1,2,null],[0,1,1,2,null]],"tr":1798896127,"p":[[1.5,152,1.76],[2.32,89,2.96]],"tq":1798896128,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896127,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":24,"g":[0,1],"r":[[0,1,1,1,null],[2,0,0,2,null]],"tr":1798896127,"p":[[1.77,821,1.95],[2.04,694,2.32]],"tq":1798896128,"sm":"United FC vs Al-Ain"}
+{"k":"d","t":1798896247,"id":"1886235","g":[0,1]}
+{"k":"v","t":1798896247,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":24,"g":[0,1],"r":[[0,0,0,0,null],[2,2,2,1,0.75]],"tr":1798896247,"p":[[1.78,205,2.06],[1.94,733,2.28]],"tq":1798896249,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896247,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":22,"g":[1,0],"r":null,"tr":1798896247,"p":[[1.65,898,1.8],[2.3,126,2.54]],"tq":1798896249,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896247,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":24,"g":[0,0],"r":[[2,1,1,4,null],[0,1,1,0,null]],"tr":1798896247,"p":[[1.72,853,1.96],[1.98,68,2.42]],"tq":1798896249,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896247,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":21,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":22,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":45,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":24,"g":[2,0],"r":null,"tr":1798896247,"p":[[1.17,116,1.31],[4.3,93,6.2]],"tq":1798896249,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896247,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":24,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":23,"g":[0,1],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":23,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":23,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":23,"g":[0,0],"r":null,"tr":1798896247}
+{"k":"v","t":1798896247,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":25,"g":[1,0],"r":[[2,1,1,2,null],[0,1,1,2,null]],"tr":1798896247,"p":[[1.57,24,1.73],[2.4,122,2.56]],"tq":1798896249,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896247,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":26,"g":[0,1],"r":[[0,2,0,2,null],[2,1,0,2,null]],"tr":1798896247,"p":[[1.78,39,2.1],[1.91,745,2.28]],"tq":1798896249,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798896367,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":26,"g":[0,1],"r":[[1,0,0,1,0.03],[2,2,2,1,0.75]],"tr":1798896367,"p":[[1.89,191,2.28],[1.78,205,2.14]],"tq":1798896369,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896367,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":24,"g":[1,0],"r":null,"tr":1798896367,"p":[[1.63,131,1.88],[2.08,688,2.58]],"tq":1798896369,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896367,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":26,"g":[0,0],"r":[[2,1,1,4,null],[0,1,1,0,null]],"tr":1798896367,"p":[[1.95,729,2.1],[1.88,192,2.06]],"tq":1798896369,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896367,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":23,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":24,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1886225","liga":"Cyprus: 2nd Division","l":"Ayia Napa","v":"Anagennisi Deryneia","m":45,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1886232","liga":"Cyprus: 2nd Division","l":"Iraklis Gerolakkou","v":"MEAP Nisou","m":45,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":26,"g":[2,0],"r":null,"tr":1798896367,"p":[[1.21,97,1.37],[3.95,96,5.7]],"tq":1798896369,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896367,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":26,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":25,"g":[0,1],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":25,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":25,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":25,"g":[0,0],"r":null,"tr":1798896367}
+{"k":"v","t":1798896367,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":27,"g":[1,0],"r":[[3,1,1,2,null],[0,1,1,3,null]],"tr":1798896367,"p":[[1.63,23,1.86],[2.16,20,2.6]],"tq":1798896369,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896367,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":28,"g":[0,1],"r":[[0,2,0,2,null],[2,1,0,2,null]],"tr":1798896367,"p":[[1.94,737,2.18],[1.82,793,2.06]],"tq":1798896369,"sm":"United FC vs Al-Ain"}
+{"k":"d","t":1798896487,"id":"1886225","g":[0,0]}
+{"k":"d","t":1798896487,"id":"1886232","g":[0,0]}
+{"k":"v","t":1798896487,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":28,"g":[0,1],"r":[[1,0,0,0,0.03],[2,2,2,1,0.75]],"tr":1798896487,"p":[[1.89,191,2.28],[1.78,1020,2.1]],"tq":1798896488,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896487,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":26,"g":[1,0],"r":null,"tr":1798896487,"p":[[1.68,125,2.02],[1.98,797,2.46]],"tq":1798896488,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896487,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":28,"g":[0,0],"r":[[2,2,1,4,null],[0,1,1,0,null]],"tr":1798896487,"p":[[1.89,136,2.1],[1.79,809,2.2]],"tq":1798896488,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896487,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":25,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":26,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":28,"g":[2,0],"r":null,"tr":1798896487,"p":[[1.29,899,1.42],[3.55,99,4.4]],"tq":1798896488,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896487,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":28,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":27,"g":[0,1],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":27,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":27,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":27,"g":[0,0],"r":null,"tr":1798896487}
+{"k":"v","t":1798896487,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":29,"g":[1,0],"r":[[3,1,1,2,null],[0,1,1,3,null]],"tr":1798896487,"p":[[1.84,4,1.94],[2.06,23,2.22]],"tq":1798896488,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896487,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":30,"g":[0,1],"r":[[0,2,0,3,null],[2,1,0,2,null]],"tr":1798896487,"p":[[2.12,676,2.32],[1.73,840,1.92]],"tq":1798896488,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798896607,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":30,"g":[0,1],"r":[[1,0,1,1,0.04],[2,2,2,1,0.75]],"tr":1798896607,"p":[[2.14,670,2.46],[1.68,222,1.88]],"tq":1798896608,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896607,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":28,"g":[1,0],"r":null,"tr":1798896607,"p":[[1.94,733,2.14],[1.94,139,2.06]],"tq":1798896608,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896607,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":30,"g":[0,0],"r":[[3,2,1,5,null],[0,1,1,0,null]],"tr":1798896607,"p":[[2.16,660,2.4],[1.76,126,1.85]],"tq":1798896608,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896607,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":27,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":28,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":30,"g":[2,0],"r":null,"tr":1798896607,"p":[[1.33,204,1.46],[3.2,302,3.95]],"tq":1798896608,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896607,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":30,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":29,"g":[0,1],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":29,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":29,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":29,"g":[0,0],"r":null,"tr":1798896607}
+{"k":"v","t":1798896607,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":31,"g":[1,0],"r":[[3,1,1,2,null],[0,1,1,3,null]],"tr":1798896608,"p":[[1.93,20,2.04],[1.95,22,2.16]],"tq":1798896608,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896607,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":32,"g":[0,1],"r":[[0,2,0,3,null],[2,1,1,2,null]],"tr":1798896608,"p":[[2.16,94,2.7],[1.58,138,1.85]],"tq":1798896608,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798896727,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":32,"g":[0,1],"r":[[1,0,1,1,0.04],[2,2,2,1,0.75]],"tr":1798896727,"p":[[2.52,100,2.64],[1.61,185,1.66]],"tq":1798896729,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896727,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":30,"g":[1,0],"r":null,"tr":1798896727,"p":[[2.04,853,2.2],[1.83,32,1.92]],"tq":1798896729,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896727,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":32,"g":[0,0],"r":[[3,2,1,5,null],[0,1,1,0,null]],"tr":1798896727,"p":[[2.36,31,2.5],[1.68,222,1.76]],"tq":1798896729,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896727,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":29,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":30,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":32,"g":[2,0],"r":null,"tr":1798896727,"p":[[1.43,6,1.51],[2.98,117,3.35]],"tq":1798896729,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896727,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":32,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":31,"g":[0,1],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":31,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":31,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":31,"g":[0,0],"r":null,"tr":1798896727}
+{"k":"v","t":1798896727,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":33,"g":[1,0],"r":[[3,1,1,2,null],[0,2,2,4,null]],"tr":1798896728,"p":[[2.12,102,2.28],[1.79,23,1.87]],"tq":1798896729,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896727,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":34,"g":[1,1],"r":[[1,2,0,3,null],[2,1,1,2,null]],"tr":1798896728,"p":[null,null],"tq":1798896729,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798896847,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":34,"g":[0,1],"r":[[1,0,1,1,0.04],[2,3,2,1,0.78]],"tr":1798896847,"p":[[2.82,14,2.9],[1.51,267,1.56]],"tq":1798896849,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896847,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":32,"g":[1,0],"r":null,"tr":1798896847,"p":[[2.2,23,2.36],[1.74,22,1.82]],"tq":1798896849,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896847,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":34,"g":[0,0],"r":[[3,2,1,5,null],[0,2,1,0,null]],"tr":1798896847,"p":[[2.54,34,2.66],[1.59,41,1.67]],"tq":1798896849,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896847,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":31,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":32,"g":[0,1],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":34,"g":[2,0],"r":null,"tr":1798896847,"p":[null,null],"tq":1798896849,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896847,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":34,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":33,"g":[0,1],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":33,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":33,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":33,"g":[0,0],"r":null,"tr":1798896847}
+{"k":"v","t":1798896847,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":35,"g":[1,1],"r":[[3,1,1,2,null],[0,2,2,5,null]],"tr":1798896848,"p":[[2.26,91,2.86],[1.53,146,1.79]],"tq":1798896849,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896847,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":36,"g":[1,1],"r":[[1,2,0,3,null],[2,1,1,2,null]],"tr":1798896848,"p":[[2.74,112,3.6],[1.38,61,1.59]],"tq":1798896849,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798896967,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":36,"g":[0,1],"r":[[1,0,1,1,0.04],[2,3,2,1,0.79]],"tr":1798896967,"p":[[3.2,62,3.4],[1.4,315,1.45]],"tq":1798896969,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798896967,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":34,"g":[1,0],"r":null,"tr":1798896967,"p":[[null,0,2.56],[1.66,3,1.77]],"tq":1798896969,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798896967,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":36,"g":[0,0],"r":[[3,3,1,5,null],[0,2,1,0,null]],"tr":1798896967,"p":[[2.9,2,3.1],[1.48,45,1.56]],"tq":1798896969,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798896967,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":33,"g":[0,0],"r":null,"tr":1798896967}
+{"k":"v","t":1798896967,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":34,"g":[0,1],"r":null,"tr":1798896967}
+{"k":"v","t":1798896967,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798896967}
+{"k":"v","t":1798896967,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":36,"g":[2,0],"r":null,"tr":1798896968,"p":[[1.59,8,1.71],[2.38,41,2.66]],"tq":1798896969,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798896967,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":36,"g":[0,0],"r":null,"tr":1798896968}
+{"k":"v","t":1798896967,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":35,"g":[0,1],"r":null,"tr":1798896968}
+{"k":"v","t":1798896967,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":35,"g":[0,0],"r":null,"tr":1798896968}
+{"k":"v","t":1798896967,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":35,"g":[0,0],"r":null,"tr":1798896968}
+{"k":"v","t":1798896967,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":35,"g":[0,0],"r":null,"tr":1798896968}
+{"k":"v","t":1798896967,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":37,"g":[1,1],"r":[[3,1,1,2,null],[1,2,2,6,null]],"tr":1798896968,"p":[[2.52,84,3.3],[1.43,168,1.66]],"tq":1798896969,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798896967,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":38,"g":[1,1],"r":[[1,2,0,3,null],[2,1,1,2,null]],"tr":1798896968,"p":[[2.98,107,3.8],[1.33,204,1.53]],"tq":1798896969,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798897087,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":38,"g":[0,1],"r":[[1,0,1,1,0.04],[2,3,2,1,0.79]],"tr":1798897087,"p":[[3.85,122,4.2],[1.3,293,1.36]],"tq":1798897094,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798897087,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":36,"g":[1,0],"r":null,"tr":1798897087,"p":[[2.52,21,2.68],[1.59,3,1.68]],"tq":1798897094,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798897087,"id":"1845724","liga":"Saudi Arabia: Saudi Professional League","l":"Al Faisaly","v":"Al Riyadh","m":8,"g":[0,0],"r":[[0,0,0,1,null],[0,0,1,1,null]],"tr":1798897087,"p":[[null,0,1.64],[2.56,83,3.4]],"tq":1798897094,"sm":"Al-Faisaly Harmah vs Al-Riyadh"}
+{"k":"v","t":1798897087,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":38,"g":[0,0],"r":[[3,4,1,5,null],[0,2,1,0,null]],"tr":1798897087,"p":[[3.3,34,3.6],[1.38,37,1.46]],"tq":1798897094,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798897087,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":35,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":36,"g":[0,1],"r":null,"tr":1798897087}
+{"k":"v","t":1798897087,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1855429","liga":"Italy: Serie C","l":"Novara","v":"Juventus Next Gen","m":8,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,0,null]],"tr":1798897088,"p":[[1.48,52,1.73],[2.36,29,3.1]],"tq":1798897094,"sm":"Novara vs Juventus B"}
+{"k":"v","t":1798897087,"id":"1855812","liga":"Italy: Serie C","l":"Spezia","v":"Grosseto","m":8,"g":[0,0],"r":[[0,0,0,0,null],[1,0,0,0,null]],"tr":1798897088,"p":[[1.26,521,1.38],[3.65,23,5.2]],"tq":1798897094,"sm":"Spezia vs Grosseto"}
+{"k":"v","t":1798897087,"id":"1855813","liga":"Italy: Serie C","l":"Torres","v":"US Livorno 1915","m":8,"g":[0,0],"r":[[1,0,0,1,null],[0,0,0,0,null]],"tr":1798897088,"p":[[1.53,109,1.66],[2.36,88,3.1]],"tq":1798897094,"sm":"S.E.F. Torres 1903 vs Livorno"}
+{"k":"v","t":1798897087,"id":"1856191","liga":"Italy: Serie C","l":"Sorrento","v":"Salernitana","m":8,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,2,null]],"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":38,"g":[2,0],"r":null,"tr":1798897088,"p":[[1.69,8,1.82],[2.22,7,2.42]],"tq":1798897094,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798897087,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":38,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":37,"g":[0,1],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":37,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":37,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":37,"g":[0,0],"r":null,"tr":1798897088}
+{"k":"v","t":1798897087,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":39,"g":[1,1],"r":[[3,1,2,4,null],[1,3,2,6,null]],"tr":1798897088,"p":[[2.86,78,3.8],[1.35,195,1.54]],"tq":1798897094,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798897087,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":40,"g":[1,1],"r":[[1,2,0,3,null],[2,1,1,3,null]],"tr":1798897088,"p":[null,null],"tq":1798897094,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798897207,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":40,"g":[0,1],"r":[[1,0,1,1,0.04],[2,3,2,1,0.79]],"tr":1798897207,"p":[[4.5,116,5.1],[1.24,465,1.29]],"tq":1798897211,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798897207,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":38,"g":[1,0],"r":null,"tr":1798897208,"p":[[2.94,8,3.15],[1.44,22,1.54]],"tq":1798897211,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798897207,"id":"1845724","liga":"Saudi Arabia: Saudi Professional League","l":"Al Faisaly","v":"Al Riyadh","m":10,"g":[1,0],"r":[[0,0,0,1,null],[0,0,1,1,null]],"tr":1798897208,"p":[null,null],"tq":1798897211,"sm":"Al-Faisaly Harmah vs Al-Riyadh"}
+{"k":"v","t":1798897207,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":40,"g":[0,0],"r":[[3,5,1,5,null],[0,2,1,0,null]],"tr":1798897208,"p":[[3.85,95,4.3],[1.29,339,1.38]],"tq":1798897211,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798897207,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":37,"g":[0,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":38,"g":[0,1],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1855429","liga":"Italy: Serie C","l":"Novara","v":"Juventus Next Gen","m":10,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,0,null]],"tr":1798897208,"p":[[1.55,143,1.73],[2.22,92,2.8]],"tq":1798897211,"sm":"Novara vs Juventus B"}
+{"k":"v","t":1798897207,"id":"1855810","liga":"Italy: Serie C","l":"Forli","v":"Sambenedettese","m":8,"g":[0,0],"r":[[0,0,0,0,null],[0,1,0,0,null]],"tr":1798897208,"p":[[1.48,1101,1.6],[2.64,575,3.15]],"tq":1798897211,"sm":"Forlì F.C. vs Sambenedettese"}
+{"k":"v","t":1798897207,"id":"1855811","liga":"Italy: Serie C","l":"Pianese","v":"Campobasso","m":9,"g":[0,0],"r":[[0,0,0,1,null],[0,0,0,0,null]],"tr":1798897208,"p":[[1.47,1117,1.71],[2.42,86,3.1]],"tq":1798897211,"sm":"US Pianese ASD vs Campobasso FC"}
+{"k":"v","t":1798897207,"id":"1855812","liga":"Italy: Serie C","l":"Spezia","v":"Grosseto","m":10,"g":[0,0],"r":[[0,0,0,0,null],[1,0,0,0,null]],"tr":1798897208,"p":[[1.28,231,1.42],[3.45,503,4.5]],"tq":1798897211,"sm":"Spezia vs Grosseto"}
+{"k":"v","t":1798897207,"id":"1855813","liga":"Italy: Serie C","l":"Torres","v":"US Livorno 1915","m":10,"g":[0,0],"r":[[1,1,0,1,null],[0,0,0,0,null]],"tr":1798897208,"p":[[1.55,1006,1.66],[2.4,609,2.8]],"tq":1798897211,"sm":"S.E.F. Torres 1903 vs Livorno"}
+{"k":"v","t":1798897207,"id":"1856191","liga":"Italy: Serie C","l":"Sorrento","v":"Salernitana","m":10,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,2,null]],"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":40,"g":[2,0],"r":null,"tr":1798897208,"p":[[1.88,2,1.98],[2.02,7,2.16]],"tq":1798897211,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798897207,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":40,"g":[0,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":39,"g":[0,1],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":39,"g":[0,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":39,"g":[1,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":39,"g":[0,0],"r":null,"tr":1798897208}
+{"k":"v","t":1798897207,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":41,"g":[1,1],"r":[[3,1,2,4,null],[1,3,2,6,null]],"tr":1798897208,"p":[[3.3,24,4.7],[1.27,79,1.43]],"tq":1798897211,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798897207,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":42,"g":[1,1],"r":[[1,2,0,3,null],[2,1,1,3,null]],"tr":1798897208,"p":[null,null],"tq":1798897211,"sm":"United FC vs Al-Ain"}
+{"k":"v","t":1798897327,"id":"1810814","liga":"Spain: LaLiga","l":"Rayo Vallecano","v":"Atletico Madrid","m":42,"g":[0,1],"r":[[1,0,1,1,0.09],[3,3,2,2,0.87]],"tr":1798897328,"p":[[5.5,169,8],[1.13,783,1.22]],"tq":1798897328,"sm":"Rayo Vallecano vs Atlético Madrid"}
+{"k":"v","t":1798897327,"id":"1823711","liga":"England: National League","l":"Wealdstone","v":"Aldershot Town","m":40,"g":[1,0],"r":null,"tr":1798897328,"p":[[3.45,7,3.9],[1.34,22,1.42]],"tq":1798897328,"sm":"Wealdstone vs Aldershot Town"}
+{"k":"v","t":1798897327,"id":"1845724","liga":"Saudi Arabia: Saudi Professional League","l":"Al Faisaly","v":"Al Riyadh","m":12,"g":[1,0],"r":[[1,0,0,1,null],[0,0,1,1,null]],"tr":1798897328,"p":[[1.48,1207,1.64],[2.56,28,3.15]],"tq":1798897328,"sm":"Al-Faisaly Harmah vs Al-Riyadh"}
+{"k":"v","t":1798897327,"id":"1811227","liga":"Spain: LaLiga 2","l":"Eibar","v":"Real Sociedad B","m":42,"g":[0,0],"r":[[3,5,1,5,null],[0,2,1,0,null]],"tr":1798897328,"p":[[4.7,8,6.8],[1.17,103,1.3]],"tq":1798897328,"sm":"SD Eibar vs Real Sociedad B"}
+{"k":"v","t":1798897327,"id":"1854299","liga":"Algeria: Ligue 1","l":"MB Rouissat","v":"MC Oran","m":39,"g":[0,1],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1854293","liga":"Algeria: Ligue 1","l":"US Biskra","v":"Olympique Akbou","m":40,"g":[0,1],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1913304","liga":"India: Indian Football League","l":"Chanmari FC","v":"Real Kashmir","m":23,"g":[0,0],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1855429","liga":"Italy: Serie C","l":"Novara","v":"Juventus Next Gen","m":12,"g":[0,0],"r":[[0,1,0,0,null],[0,0,1,0,null]],"tr":1798897328,"p":[[1.6,45,1.85],[2.16,163,2.66]],"tq":1798897328,"sm":"Novara vs Juventus B"}
+{"k":"v","t":1798897327,"id":"1855810","liga":"Italy: Serie C","l":"Forli","v":"Sambenedettese","m":10,"g":[0,0],"r":[[0,0,0,0,null],[0,1,0,0,null]],"tr":1798897328,"p":[[1.53,1031,1.65],[2.52,707,2.94]],"tq":1798897328,"sm":"Forlì F.C. vs Sambenedettese"}
+{"k":"v","t":1798897327,"id":"1855811","liga":"Italy: Serie C","l":"Pianese","v":"Campobasso","m":11,"g":[0,0],"r":[[1,0,0,1,null],[0,0,0,0,null]],"tr":1798897328,"p":[[1.53,146,1.75],[2.34,125,2.86]],"tq":1798897328,"sm":"US Pianese ASD vs Campobasso FC"}
+{"k":"v","t":1798897327,"id":"1855812","liga":"Italy: Serie C","l":"Spezia","v":"Grosseto","m":12,"g":[0,0],"r":[[0,0,0,0,null],[1,0,0,0,null]],"tr":1798897328,"p":[[1.36,532,1.46],[3.3,102,3.85]],"tq":1798897328,"sm":"Spezia vs Grosseto"}
+{"k":"v","t":1798897327,"id":"1855813","liga":"Italy: Serie C","l":"Torres","v":"US Livorno 1915","m":12,"g":[0,0],"r":[[1,1,0,1,null],[0,0,0,0,null]],"tr":1798897328,"p":[[1.58,138,1.74],[2.42,121,2.7]],"tq":1798897328,"sm":"S.E.F. Torres 1903 vs Livorno"}
+{"k":"v","t":1798897327,"id":"1856191","liga":"Italy: Serie C","l":"Sorrento","v":"Salernitana","m":12,"g":[0,0],"r":[[0,0,0,0,null],[0,0,1,2,null]],"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1914230","liga":"Malaysia: Super League","l":"Selangor","v":"Kelantan Red Warrior","m":42,"g":[2,0],"r":null,"tr":1798897328,"p":[[2,4,2.38],[1.71,129,1.92]],"tq":1798897328,"sm":"Selangor FA vs Kelantan Red Warrior FC"}
+{"k":"v","t":1798897327,"id":"1861074","liga":"Tanzania: Premier League","l":"Namungo FC","v":"Singida Black Stars","m":42,"g":[0,0],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1873783","liga":"Tunisia: Ligue I","l":"Avenir de La Marsa","v":"Stade Tunisien","m":41,"g":[0,1],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1873781","liga":"Tunisia: Ligue I","l":"Esperance","v":"CA Bizertin","m":41,"g":[0,0],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1873782","liga":"Tunisia: Ligue I","l":"Etoile Metlaoui","v":"PS Sakiet Eddaier","m":41,"g":[1,0],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1873779","liga":"Tunisia: Ligue I","l":"Olympique de Beja","v":"Club Africain","m":41,"g":[0,0],"r":null,"tr":1798897328}
+{"k":"v","t":1798897327,"id":"1901393","liga":"United Arab Emirates: Pro League","l":"Al-Dhafra","v":"Ajman","m":43,"g":[1,1],"r":[[3,1,2,4,null],[1,3,2,6,null]],"tr":1798897328,"p":[[3.9,23,7.2],[1.16,122,1.35]],"tq":1798897328,"sm":"Al Dhafra vs Ajman"}
+{"k":"v","t":1798897327,"id":"1901390","liga":"United Arab Emirates: Pro League","l":"United FC","v":"Al-Ain","m":44,"g":[2,1],"r":[[2,2,0,3,null],[2,1,1,3,null]],"tr":1798897328}
