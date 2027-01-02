@@ -1,0 +1,22 @@
+ESPN pick frente a base: igual 1.0 1450
+recuperados 54
+
+M1 n=16667 | error típico: línea previa sola 15.75 · marcador 15.743 · todo 15.713 || 2025-27 (sin precio): marcador 15.897 todo 15.847 | corr (todo−marcador) con lo que falla el marcador: 0.064 / 0.071 | desv (todo−marcador) 1.23
+  puntos que quedan por cada desviación típica: {'tier': -0.55, 'am': -0.26, 'am3': 0.54, 'am6': -0.01, 'am10': 0.66, 'am15': -0.33, 'am20': 0.28, 'am25': -0.05, 'asp': 0.31, 'fvm': -0.17, 'adm': -0.59, 'tpost': -0.13, 'el': 0.0, 'rit': 1.28, 's3': 0.1, 's2': 0.13, 'sL': -0.16, 'd_tpa': -0.03, 'd_fta': -0.63, 'd_tov': -0.24, 'd_ore': 0.04, 'd_pf': -0.09, 'd_q': 0.76, 'bon': 0.13, 'd_upos': -0.28, 'd_nst': 0.05, 'd_ast': -0.26, 'tf': 0.49, 'tu': 0.07}
+  por unidad: {'rit': 0.384, 's3': 0.018, 's2': 0.023, 'sL': -0.125, 'd_tpa': -0.008, 'd_fta': -0.143, 'd_pf': -0.034, 'd_q': 0.304, 'bon': 0.198, 'd_nst': 0.039, 'tf': 0.267, 'tu': 0.052}
+
+M2 n=16680 | error típico: línea previa sola 14.73 · marcador 14.679 · todo 14.634 || 2025-27 (sin precio): marcador 14.991 todo 14.937 | corr (todo−marcador) con lo que falla el marcador: 0.078 / 0.080 | desv (todo−marcador) 1.30
+  puntos que quedan por cada desviación típica: {'tier': -0.48, 'am': 0.2, 'am3': -0.12, 'am6': 0.41, 'am10': -0.07, 'am15': 0.44, 'am20': 0.01, 'am25': -0.32, 'asp': 0.24, 'fvm': -0.12, 'adm': -0.57, 'tpost': -0.07, 'el': -0.13, 'rit': 1.04, 's3': 0.08, 's2': -0.11, 'sL': -0.19, 'd_tpa': 0.19, 'd_fta': -0.41, 'd_tov': -0.16, 'd_ore': -0.21, 'd_pf': 0.56, 'd_q': 0.13, 'bon': 0.26, 'd_upos': -0.1, 'd_nst': 0.11, 'd_ast': -0.28, 'tf': 0.49, 'tu': 0.0}
+  por unidad: {'rit': 0.245, 's3': 0.011, 's2': -0.017, 'sL': -0.117, 'd_tpa': 0.041, 'd_fta': -0.077, 'd_pf': 0.166, 'd_q': 0.065, 'bon': 0.802, 'd_nst': 0.063, 'tf': 0.264, 'tu': 0.003}
+
+MH n=16681 | error típico: línea previa sola 13.42 · marcador 13.411 · todo 13.384 || 2025-27 (sin precio): marcador 13.629 todo 13.588 | corr (todo−marcador) con lo que falla el marcador: 0.065 / 0.073 | desv (todo−marcador) 1.07
+  puntos que quedan por cada desviación típica: {'tier': -0.54, 'am': -0.39, 'am3': 0.83, 'am6': -0.14, 'am10': -0.42, 'am15': 0.69, 'am20': -0.62, 'am25': 0.37, 'asp': 0.14, 'fvm': -0.08, 'adm': -0.23, 'tpost': -0.06, 'el': 0.0, 'rit': 0.77, 's3': 0.09, 's2': -0.28, 'sL': -0.11, 'd_tpa': 0.19, 'd_fta': -0.35, 'd_tov': -0.12, 'd_ore': -0.31, 'd_pf': 0.33, 'd_q': 0.0, 'bon': -0.15, 'd_upos': -0.11, 'd_nst': 0.22, 'd_ast': -0.34, 'tf': 0.43, 'tu': 0.04}
+  por unidad: {'rit': 0.149, 's3': 0.012, 's2': -0.036, 'sL': -0.056, 'd_tpa': 0.034, 'd_fta': -0.05, 'd_pf': 0.081, 'd_q': 0.001, 'bon': -0.204, 'd_nst': 0.159, 'tf': 0.231, 'tu': 0.032}
+
+M3 n=16681 | error típico: línea previa sola 10.44 · marcador 10.410 · todo 10.388 || 2025-27 (sin precio): marcador 10.217 todo 10.181 | corr (todo−marcador) con lo que falla el marcador: 0.067 / 0.071 | desv (todo−marcador) 0.89
+  puntos que quedan por cada desviación típica: {'tier': -0.57, 'am': -0.13, 'am3': -0.3, 'am6': -0.71, 'am10': 0.08, 'am15': 0.13, 'am20': -0.02, 'am25': 0.19, 'asp': -0.04, 'fvm': 0.03, 'adm': 0.13, 'tpost': -0.12, 'el': 0.0, 'rit': 0.61, 's3': 0.01, 's2': -0.05, 'sL': -0.1, 'd_tpa': -0.0, 'd_fta': -0.1, 'd_tov': -0.29, 'd_ore': -0.13, 'd_pf': 0.01, 'd_q': 0.43, 'bon': 0.07, 'd_upos': 0.19, 'd_nst': 0.0, 'd_ast': -0.17, 'tf': 0.13, 'tu': 0.17}
+  por unidad: {'rit': 0.091, 's3': 0.001, 's2': -0.005, 'sL': -0.038, 'd_tpa': -0.0, 'd_fta': -0.011, 'd_pf': 0.002, 'd_q': 0.152, 'bon': 0.101, 'd_nst': 0.001, 'tf': 0.071, 'tu': 0.132}
+
+M4 n=16678 | error típico: línea previa sola 9.02 · marcador 8.683 · todo 8.653 || 2025-27 (sin precio): marcador 8.409 todo 8.377 | corr (todo−marcador) con lo que falla el marcador: 0.084 / 0.094 | desv (todo−marcador) 0.85
+  puntos que quedan por cada desviación típica: {'tier': -0.3, 'am': -0.57, 'am3': -1.08, 'am6': -0.38, 'am10': -0.74, 'am15': 0.49, 'am20': 0.4, 'am25': 0.33, 'asp': -0.01, 'fvm': 0.01, 'adm': 0.33, 'tpost': -0.03, 'el': 0.14, 'rit': 0.35, 's3': -0.01, 's2': -0.1, 'sL': -0.02, 'd_tpa': 0.01, 'd_fta': 0.04, 'd_tov': -0.19, 'd_ore': -0.12, 'd_pf': 0.22, 'd_q': 0.51, 'bon': 0.16, 'd_upos': 0.04, 'd_nst': -0.13, 'd_ast': -0.06, 'tf': -0.03, 'tu': 0.16}
+  por unidad: {'rit': 0.047, 's3': -0.001, 's2': -0.009, 'sL': -0.007, 'd_tpa': 0.001, 'd_fta': 0.004, 'd_pf': 0.037, 'd_q': 0.244, 'bon': 0.422, 'd_nst': -0.059, 'tf': -0.017, 'tu': 0.121}

@@ -1,0 +1,54 @@
+   1 M1 E alto → Más                                              ENT n   76  -11.5% z-0.94 | ELE n   67   +5.7% z+0.48 | ciego n84
+   1 M1 E bajo → Menos                                            ENT n  312  -11.3% z-2.24 | ELE n  280   +4.6% z+0.76 | ciego n335
+   1 M2 E alto → Más                                              ENT n   52  -16.2% z-1.26 | ELE n   61   +2.1% z+0.16 | ciego n104
+   1 M2 E bajo → Menos                                            ENT n  215   -6.3% z-1.08 | ELE n  258   +3.0% z+0.43 | ciego n328
+   1 M3 E alto → Más                                              ENT n   55   +7.1% z+0.52 | ELE n   38  +11.4% z+0.91 | ciego n88
+   1 M3 E bajo → Menos                                            ENT n  208   -7.8% z-1.28 | ELE n  212   +3.5% z+0.64 | ciego n346
+   1 M4 E alto → Más                                              ENT n   39   -4.6% z-0.35 | ELE n   47   -8.4% z-0.64 | ciego n119
+   1 M4 E bajo → Menos                                            ENT n  114  -18.8% z-2.23 | ELE n  185  -10.5% z-1.66 | ciego n329
+   2 M1 modelo ≥ precio +1.5 → Más                                ENT n  137  -15.1% z-1.92 | ELE n  133   +6.1% z+0.66 | ciego n143
+   2 M1 modelo ≤ precio −1.5 → Menos                              ENT n  351  -15.2% z-3.13 | ELE n  349   +0.5% z+0.08 | ciego n381
+   2 M2 modelo ≥ precio +1.5 → Más                                ENT n  119  -26.3% z-2.84 | ELE n  166   +5.1% z+0.61 | ciego n160
+   2 M2 modelo ≤ precio −1.5 → Menos                              ENT n  216  -18.5% z-3.17 | ELE n  302   -7.4% z-1.06 | ciego n351
+   2 M3 modelo ≥ precio +1 → Más                                  ENT n  122  -17.2% z-2.06 | ELE n  112   -4.0% z-0.49 | ciego n203
+   2 M3 modelo ≤ precio −1 → Menos                                ENT n  232  -15.0% z-2.87 | ELE n  267   -5.1% z-1.05 | ciego n360
+   2 M4 modelo ≥ precio +1 → Más                                  ENT n   58   -6.4% z-0.57 | ELE n   85   -8.7% z-0.87 | ciego n127
+   2 M4 modelo ≤ precio −1 → Menos                                ENT n  134  -21.6% z-2.82 | ELE n  231  -12.8% z-2.12 | ciego n348
+   3 M1 |modelo − precio| ≥ 3                                     ENT n   92   -7.1% z-0.70 | ELE n   72  +13.2% z+1.11 | ciego n51
+   3 M2 |modelo − precio| ≥ 3                                     ENT n  100   +2.3% z+0.20 | ELE n  134   -7.0% z-0.86 | ciego n93
+   3 M3 |modelo − precio| ≥ 2                                     ENT n   66  -10.2% z-0.88 | ELE n   77   +9.9% z+1.03 | ciego n124
+   3 M4 |modelo − precio| ≥ 2                                     ENT n   31  -23.5% z-1.53 | ELE n   44   -8.5% z-0.65 | ciego n60
+   4 M1 triples con suerte → Menos                                ENT n  315  -12.2% z-2.81 | ELE n  303   -0.3% z-0.04 | ciego n341
+   4 M1 triples sin suerte → Más                                  ENT n  100  -19.0% z-2.13 | ELE n  104  +17.2% z+1.67 | ciego n135
+   4 M2 triples con suerte → Menos                                ENT n  212  -11.6% z-1.91 | ELE n  299   +0.3% z+0.05 | ciego n336
+   4 M2 triples sin suerte → Más                                  ENT n   71  -18.1% z-1.79 | ELE n   91  +21.0% z+2.06 | ciego n131
+   4 M3 triples con suerte → Menos                                ENT n  210  -15.4% z-2.72 | ELE n  256   -5.8% z-1.07 | ciego n335
+   4 M3 triples sin suerte → Más                                  ENT n   63   +0.9% z+0.08 | ELE n   68  +12.1% z+1.02 | ciego n122
+   4 M4 triples con suerte → Menos                                ENT n   99  -23.5% z-2.72 | ELE n  201  -11.6% z-1.82 | ciego n311
+   4 M4 triples sin suerte → Más                                  ENT n   28  -42.5% z-2.86 | ELE n   47  -15.6% z-1.07 | ciego n106
+   5 M1 trío pita mucho + ritmo → Más                             ENT n   18  -29.3% z-1.36 | ELE n   17  +61.5% z+3.27 | ciego n27
+   5 M1 trío pita poco + lento → Menos                            ENT n  328   -9.4% z-1.91 | ELE n  290   +4.2% z+0.65 | ciego n357
+   5 M2 trío pita mucho + ritmo → Más                             ENT n   17   -1.0% z-0.05 | ELE n   17   +8.6% z+0.38 | ciego n29
+   5 M2 trío pita poco + lento → Menos                            ENT n  222  -13.2% z-2.37 | ELE n  270   +5.6% z+0.81 | ciego n358
+   5 M3 trío pita mucho + ritmo → Más                             ENT n   12  +11.8% z+0.40 | ELE n    8  -29.3% z-0.85 | ciego n27
+   5 M3 trío pita poco + lento → Menos                            ENT n  215   -4.8% z-0.79 | ELE n  216   +2.4% z+0.39 | ciego n375
+   5 M4 trío pita mucho + ritmo → Más                             ENT n    6   +9.8% z+0.19 | ELE n    8  -31.9% z-0.95 | ciego n24
+   5 M4 trío pita poco + lento → Menos                            ENT n  105  -13.5% z-1.45 | ELE n  155  -12.5% z-1.55 | ciego n324
+   6 M3 paliza ≥18 → Más                                          ENT n   59   +7.4% z+0.61 | ELE n  106   +4.9% z+0.50 | ciego n108
+   6 M3 paliza ≥18 → Menos                                        ENT n  236  -16.6% z-3.25 | ELE n  252  -15.3% z-2.88 | ciego n346
+   6 M4 paliza ≥18 → Más                                          ENT n   32  -22.0% z-1.45 | ELE n   76   +6.6% z+0.55 | ciego n94
+   6 M4 paliza ≥18 → Menos                                        ENT n  113  -17.7% z-1.89 | ELE n  186  -21.2% z-3.15 | ciego n306
+   7 M3 apretado ≤5: cola del Más                                 ENT n   62  -23.2% z-1.21 | ELE n   83   -3.7% z-0.18 | ciego n138
+   7 M3 apretado ≤5: Menos de esa cola                            ENT n   62   -1.9% z-0.42 | ELE n   83   -5.1% z-0.99 | ciego n138
+   7 M4 apretado ≤5: cola del Más                                 ENT n   47  -44.5% z-1.73 | ELE n   68  -18.3% z-0.81 | ciego n137
+   7 M4 apretado ≤5: Menos de esa cola                            ENT n   47   +1.5% z+0.22 | ELE n   68   -1.7% z-0.32 | ciego n137
+   7 M4 apretado ≤5: Más central                                  ENT n   43   -5.4% z-0.33 | ELE n   63  -21.0% z-1.73 | ciego n122
+   7 M4 apretado ≤5: Menos central                                ENT n  102  -24.3% z-2.73 | ELE n  199  -10.6% z-1.49 | ciego n278
+   8 M3 cola del modelo → Más                                     ENT n   56  -10.5% z-0.50 | ELE n   76  +34.3% z+1.25 | ciego n201
+   8 M3 cola del modelo → Menos                                   ENT n   33  +33.8% z+0.55 | ELE n   65   -3.9% z-0.16 | ciego n83
+   8 M4 cola del modelo → Más                                     ENT n   57  +37.1% z+0.73 | ELE n  100  -10.4% z-0.51 | ciego n170
+   8 M4 cola del modelo → Menos                                   ENT n   13  +71.2% z+0.73 | ELE n   24  +72.2% z+1.46 | ciego n66
+   9 M2 muchas faltas en el cuarto → Más                          ENT n   80  -22.2% z-2.32 | ELE n  119   +2.8% z+0.32 | ciego n154
+   9 M4 muchas faltas en el cuarto → Más                          ENT n   52   -8.5% z-0.67 | ELE n   82   -8.4% z-0.77 | ciego n151
+   10 primera señal |modelo − precio| fuerte                      ENT n  210   -7.3% z-1.01 | ELE n  216   -2.7% z-0.45 | ciego n216
+>> 10 primera señal E 10 % extremo                                ENT n  178   +9.1% z+1.26 | ELE n  200   +9.5% z+1.34 | ciego n201
