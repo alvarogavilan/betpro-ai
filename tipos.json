@@ -1,18 +1,18 @@
 {
  "table_tennis_match": {
-  "eventos": 15951,
+  "eventos": 15969,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "basketball_match": {
-  "eventos": 2896,
+  "eventos": 2898,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "ice_hockey_match": {
-  "eventos": 1308,
+  "eventos": 1318,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "current_affairs": {
   "eventos": 118,
@@ -20,14 +20,14 @@
   "ultimo": "2027-01-01T23:55:42Z"
  },
  "greyhound_racing_race": {
-  "eventos": 8517,
+  "eventos": 8531,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "horse_racing_race": {
-  "eventos": 6645,
+  "eventos": 6663,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "american_football_match": {
   "eventos": 194,
@@ -35,9 +35,9 @@
   "ultimo": "2027-01-01T20:55:20Z"
  },
  "football_match": {
-  "eventos": 2548,
+  "eventos": 2615,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "cricket_match": {
   "eventos": 399,
@@ -45,14 +45,14 @@
   "ultimo": "2027-01-02T08:06:04Z"
  },
  "handball_match": {
-  "eventos": 200,
+  "eventos": 201,
   "registrado": true,
-  "ultimo": "2026-12-30T17:55:35Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "tennis_match": {
-  "eventos": 1604,
+  "eventos": 1609,
   "registrado": true,
-  "ultimo": "2027-01-02T13:46:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "darts_match": {
   "eventos": 245,
@@ -75,14 +75,14 @@
   "ultimo": "2026-12-31T23:58:31Z"
  },
  "rugby_union_match": {
-  "eventos": 115,
+  "eventos": 120,
   "registrado": true,
-  "ultimo": "2027-01-02T13:26:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "snooker_match": {
-  "eventos": 66,
+  "eventos": 67,
   "registrado": true,
-  "ultimo": "2027-01-02T13:56:24Z"
+  "ultimo": "2027-01-02T14:06:24Z"
  },
  "tv_entertainment": {
   "eventos": 6,
