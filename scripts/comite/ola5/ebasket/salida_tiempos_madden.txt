@@ -1,0 +1,29 @@
+3113 marcador=resultado 1.0000 gana local 0.448
+571 con previo 567 horquilla previa [0.03 0.21 0.3  0.63]
+0 567 [-0.004 -0.001 -0.002  0.   ] R2 0.01 acabados 0.000 horquilla med 0.180
+1 567 [0.01  0.01  0.014 0.008] R2 0.07 acabados 0.000 horquilla med 0.050
+2 567 [0.028 0.01  0.008 0.   ] R2 0.10 acabados 0.000 horquilla med 0.070
+3 567 [0.058 0.017 0.012 0.006] R2 0.24 acabados 0.000 horquilla med 0.070
+4 567 [0.083 0.018 0.011 0.   ] R2 0.36 acabados 0.000 horquilla med 0.070
+5 567 [0.106 0.03  0.015 0.006] R2 0.40 acabados 0.000 horquilla med 0.060
+6 567 [0.109 0.046 0.023 0.001] R2 0.40 acabados 0.000 horquilla med 0.070
+7 567 [ 0.126  0.072  0.022 -0.001] R2 0.48 acabados 0.000 horquilla med 0.060
+8 567 [0.133 0.091 0.025 0.001] R2 0.52 acabados 0.000 horquilla med 0.080
+9 567 [ 0.132  0.118  0.028 -0.001] R2 0.56 acabados 0.000 horquilla med 0.070
+10 567 [0.136 0.144 0.046 0.004] R2 0.59 acabados 0.000 horquilla med 0.060
+11 567 [ 0.154  0.158  0.069 -0.   ] R2 0.64 acabados 0.000 horquilla med 0.060
+12 567 [0.169 0.174 0.094 0.005] R2 0.66 acabados 0.002 horquilla med 0.080
+13 567 [0.17  0.181 0.111 0.025] R2 0.64 acabados 0.005 horquilla med 0.120
+14 567 [0.196 0.188 0.157 0.062] R2 0.62 acabados 0.014 horquilla med 0.170
+15 567 [0.21  0.218 0.177 0.082] R2 0.61 acabados 0.039 horquilla med 0.170
+16 567 [0.218 0.217 0.205 0.122] R2 0.54 acabados 0.075 horquilla med 0.160
+17 567 [0.206 0.231 0.229 0.148] R2 0.50 acabados 0.131 horquilla med 0.050
+18 567 [0.215 0.221 0.258 0.185] R2 0.47 acabados 0.231 horquilla med 0.020
+19 567 [0.222 0.202 0.233 0.16 ] R2 0.42 acabados 0.329 horquilla med 0.050
+20 567 [0.204 0.172 0.217 0.158] R2 0.37 acabados 0.478 horquilla med 0.190
+21 567 [0.141 0.141 0.144 0.151] R2 0.28 acabados 0.585 horquilla med 0.600
+22 567 [0.12  0.118 0.11  0.092] R2 0.22 acabados 0.676 horquilla med 1.000
+23 567 [0.092 0.093 0.106 0.072] R2 0.18 acabados 0.739 horquilla med 1.000
+24 567 [0.063 0.072 0.079 0.065] R2 0.13 acabados 0.790 horquilla med 1.000
+25 567 [0.05  0.055 0.058 0.047] R2 0.09 acabados 0.860 horquilla med 1.000
+26 567 [0.023 0.033 0.024 0.043] R2 0.06 acabados 0.883 horquilla med 1.000

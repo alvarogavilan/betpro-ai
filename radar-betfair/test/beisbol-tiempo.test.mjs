@@ -189,5 +189,5 @@ test('MLB campo propio: cuenta congelada, solo en papel, no molesta a los demás
 test('dónde apostar: en el béisbol se comparan las dos casas, con la línea buena según sea «Más» o «Menos»', () => {
   const p = { id: '1', inicio: '2027-04-10T23:05:00Z', local: 'A', visitante: 'B', ciudad: 'X', total: 9, sobra: 9, dato: 88, grados: 31, normal: 2 }, ah = Date.parse('2027-04-10T10:00:00Z');
   const c = texto(preparar({ ...p, clave: 'calor' }), 50, 1, ah), r = texto(preparar({ ...p, clave: 'contra', dato: -9 }), 50, 1, ah);
-  assert.match(c, /empezando por Betfair\. Quédate con la línea más baja/); assert.match(r, /Bet365 y la casa de Betfair<\/b> \(la de apuestas deportivas\)\. Quédate con la línea más alta/); assert.ok(c.length < 4096 && r.length < 4096);
+  assert.match(c, /empezando por Betfair\. Quédate con la línea más baja/); assert.match(r, /suele pagar menos en este deporte/); assert.match(texto(preparar({ ...p, clave: 'propio' }), 50, 1, ah), /\(la de apuestas deportivas\)\. Quédate con la línea más alta/); assert.ok(c.length < 4096 && r.length < 4096);
 });

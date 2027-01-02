@@ -1,0 +1,22 @@
+1873 ENTRENO 804 total medio 22.3 prórroga 0.034
+Q1 por 1-3: gana 53.0% (83) / 59.5% (111) · cuota mín. 1.76 (prudente 1.97)
+Q1 por 4-7: gana 76.0% (250) / 76.1% (305) · cuota mín. 1.32 (prudente 1.37)
+Q1 por 8-14: gana 90.5% (21) / 96.3% (27) · cuota mín. 1.07 (prudente 1.14)
+descanso por 1-3: gana 64.8% (176) / 70.1% (231) · cuota mín. 1.47 (prudente 1.56)
+descanso por 4-7: gana 84.6% (285) / 80.9% (383) · cuota mín. 1.21 (prudente 1.25)
+descanso por 8-14: gana 93.3% (178) / 97.7% (219) · cuota mín. 1.04 (prudente 1.06)
+descanso por 15-99: gana 100.0% (52) / 100.0% (57) · cuota mín. 1.00 (prudente 1.00)
+Q3 por 1-3: gana 66.9% (157) / 70.6% (197) · cuota mín. 1.45 (prudente 1.54)
+Q3 por 4-7: gana 83.5% (278) / 82.6% (385) · cuota mín. 1.21 (prudente 1.24)
+Q3 por 8-14: gana 98.2% (218) / 97.7% (259) · cuota mín. 1.02 (prudente 1.03)
+Q3 por 15-99: gana 98.4% (61) / 100.0% (82) · cuota mín. 1.01 (prudente 1.02)
+Q1 0 puntos resto medio 18.5 19.3 media general 19.1 19.1 n 428 600
+Q1 ≥ 7 resto medio 19.7 18.9 media general 19.1 19.1 n 291 359
+descanso ≤ 7 resto medio 8.5 9.3 media general 9.1 9.3 n 226 306
+descanso ≥ 20 resto medio 10.4 10.0 media general 9.1 9.3 n 176 199
+total de puntos                    jugadores 11 corr +0.87 dispersión/azar 4.92
+final a ≤ 3                        jugadores 11 corr +0.43 dispersión/azar 1.27
+final a ≤ 7                        jugadores 11 corr +0.66 dispersión/azar 1.28
+prórroga                           jugadores 11 corr +0.05 dispersión/azar 1.72
+último cuarto: diferencia          jugadores 11 corr +0.80 dispersión/azar 1.47
+remonta al descanso                jugadores 11 corr -0.44 dispersión/azar 1.29

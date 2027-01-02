@@ -1,0 +1,9 @@
+fuera por directo
+                        n     ml      t      s
+casa          y                              
+CG Technology 2019   629  0.074  0.002  0.068
+Westgate      2019  1151  0.050  0.001  0.042
+              2020   813  0.042  0.014  0.037
+hándicap y ganador coherentes 1.0 | signo igual que el cierre 0.996
+partidos 6756 {'Betfair': 2979, 'Caesars': 19036, 'DraftKings': 6125, 'ESPN BET': 2805, 'Kambi': 12474, 'MGM': 4673, 'PointsBet': 3188, 'Titanbets': 4274, 'Westgate': 1093} con ≥4 grupos 5018
+neutral con total ≥4 2414
