@@ -1,0 +1,13 @@
+partidos con foto y previsión por liga {'m': 4422, 'w': 481, 'wn': 344}
+P · masculino                                 n  1341 días 155 ROI   +7.2% z +3.32 · cuota 1.93 acierto 57.6% (esperado 51.9%) · Más 57%
+P · femenino                                  n   135 días  35 ROI  +10.5% z +1.48 · cuota 1.95 acierto 57.8% (esperado 51.2%) · Más 70%
+P · WNBA                                      n   129 días  82 ROI   -6.3% z -0.77 · cuota 1.96 acierto 49.6% (esperado 51.0%) · Más 26%
+P · las tres                                  n  1605 días 239 ROI   +6.4% z +3.19 · cuota 1.93 acierto 57.0% (esperado 51.8%) · Más 55%
+Masc. sin partidos de las reglas activas      n  1013 días 149 ROI   +5.3% z +2.13 · cuota 1.93 acierto 56.5% (esperado 51.9%) · Más 60%
+Masc. solo minuto 10                          n   562 días 121 ROI   +7.2% z +2.04 · cuota 1.93 acierto 57.7% (esperado 51.8%) · Más 59%
+Masc. solo minuto 20                          n   821 días 144 ROI  +10.6% z +3.82 · cuota 1.93 acierto 59.2% (esperado 51.8%) · Más 56%
+Masc. solo minuto 30                          n   352 días 103 ROI   +4.1% z +0.87 · cuota 1.93 acierto 56.0% (esperado 51.9%) · Más 53%
+Tres ligas → Más                              n   889 días 177 ROI   +4.8% z +1.68 · cuota 1.94 acierto 55.8% (esperado 51.5%) · Más 100%
+Tres ligas → Menos                            n   716 días 195 ROI   +8.4% z +2.49 · cuota 1.92 acierto 58.5% (esperado 52.1%) · Más 0%
+Tres ligas, a pelo (ritmo+faltas)             n  1318 días 244 ROI   +7.6% z +3.11 · cuota 1.91 acierto 58.4% (esperado 52.3%) · Más 54%
+Tres ligas, comprando ≥210 s                  n  1554 días 236 ROI   +6.6% z +3.38 · cuota 1.92 acierto 57.3% (esperado 52.2%) · Más 55%

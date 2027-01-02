@@ -1,0 +1,28 @@
+1 otros precios: los de c_kalshi.pkl (programa antiguo, mercado de la 2.ª parte al descanso) con MI señal del minuto 20
+   n  858 ROI  +9.2% z +3.31 | Más n  473 ROI +14.0% z +3.34 | Menos n  385 ROI  +3.2% z +0.66 | corr(E, modelo antiguo) 0.46
+2 por extremo de E (todas las fotos, sin elegir la primera)
+   0%-5% n  754 ROI +13.8% z +4.39
+   5%-10% n  739 ROI  -0.3% z -0.09
+   10%-15% n  684 ROI  +4.2% z +1.21
+   15%-20% n  710 ROI  -1.1% z -0.31
+   20%-30% n 1334 ROI  -0.3% z -0.09
+3 barajar E entre partidos del mismo mes y momento
+   media -6.2 % · iguala o supera 0 de 1000
+4 sin árbitros / sin puntería / solo ritmo (reajustado antes de 2025-26)
+    sin árbitros n 1230 ROI  +5.8% z +2.49
+    sin faltas ni árbitros n 1261 ROI  +2.4% z +0.92
+    solo ritmo n 1029 ROI  +0.5% z +0.19
+5 por temporada {2026: 'n  693 ROI +10.1% z +3.62', 2027: 'n  648 ROI  +4.1% z +1.24'}
+  momentos dentro de la regla {10: 'n  562 ROI  +7.2% z +2.04', 20: 'n  565 ROI  +9.1% z +2.69', 30: 'n  214 ROI  +2.4% z +0.39'}
+  sin las 3 mejores jornadas n 1278 ROI  +5.8% z +2.77
+6 parte no mirada antes: sin descanso (min 10 y 30) n  827 ROI  +6.9% z +2.34 | y sin partidos de reglas activas n  627 ROI  +4.8% z +1.46
+7 por volumen de los 10 min antes {'poco': 'n  447 ROI  +5.1% z +1.23 mediana 145 contratos', 'medio': 'n  447 ROI  +6.1% z +1.59 mediana 1319 contratos', 'mucho': 'n  447 ROI +10.5% z +2.36 mediana 6115 contratos'}
+  horquilla media ¢ 2.63 | con 1 ¢ peor n 1341 ROI  +5.3% z +2.46
+8 comprar más tarde
+    30 s n 1341 ROI  +7.9% z +3.63 | solo descanso n  565 ROI  +9.2% z +2.70 | min 10 n  562 ROI  +8.4% z +2.39
+    90 s n 1341 ROI  +7.2% z +3.32 | solo descanso n  565 ROI  +9.1% z +2.69 | min 10 n  562 ROI  +7.2% z +2.04
+   150 s n 1181 ROI  +7.3% z +3.17 | solo descanso n  537 ROI  +9.4% z +2.63 | min 10 n  485 ROI  +7.7% z +2.01
+   210 s n 1156 ROI  +6.6% z +2.90 | solo descanso n  531 ROI  +9.1% z +2.51 | min 10 n  461 ROI  +6.9% z +1.94
+   300 s n 1141 ROI  +5.8% z +2.55 | solo descanso n  511 ROI  +9.6% z +2.58 | min 10 n  479 ROI  +5.1% z +1.30
+   420 s n 1125 ROI  +6.0% z +2.42 | solo descanso n  503 ROI  +9.4% z +2.40 | min 10 n  464 ROI  +4.2% z +1.04
+   600 s n 1068 ROI  +6.3% z +2.43 | solo descanso n  485 ROI  +8.8% z +2.27 | min 10 n  433 ROI  +6.8% z +1.69

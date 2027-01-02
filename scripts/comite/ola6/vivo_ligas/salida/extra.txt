@@ -1,0 +1,42 @@
+PENDIENTE: puntos que se cumplen contra la línea viva por cada punto de E (0 = el mercado ya lo sabe; 1 = no lo mira)
+  masculino  min 10 n  3286  +0.74 ± 0.10   (sesgo de la línea +0.83 ± 0.25)
+  masculino  min 20 n  3781  +1.00 ± 0.16   (sesgo de la línea +0.87 ± 0.20)
+  masculino  min 30 n  2354  +0.28 ± 0.13   (sesgo de la línea +0.79 ± 0.20)
+  masculino  TODOS  n  9421  +0.72 ± 0.09
+  femenino   min 10 n   367  +0.83 ± 0.26   (sesgo de la línea +0.25 ± 0.69)
+  femenino   min 20 n   368  +0.47 ± 0.28   (sesgo de la línea +0.58 ± 0.56)
+  femenino   min 30 n   280  +0.78 ± 0.51   (sesgo de la línea +1.15 ± 0.51)
+  femenino   TODOS  n  1015  +0.68 ± 0.21
+  WNBA       min 10 n   330  +1.12 ± 0.51   (sesgo de la línea +0.51 ± 0.84)
+  WNBA       min 20 n   304  +0.88 ± 0.72   (sesgo de la línea +2.04 ± 0.76)
+  WNBA       min 30 n   255  -0.27 ± 0.83   (sesgo de la línea +1.80 ± 0.64)
+  WNBA       TODOS  n   889  +0.93 ± 0.49
+  LAS TRES   TODOS  n 11325  +0.71 ± 0.08
+
+BET365: misma apuesta a cuota 1,83 contra la línea viva de Kalshi al 50 % (redondeada a medio punto en la realidad)
+  masculino      n  1333 puntos a favor +2.27 ± 0.34 (esperados por E 2.77) · igual +4.9% z +2.33 | ½ peor +1.4% z +0.66 | 1 peor -1.6% z -0.75
+  femenino       n   135 puntos a favor +1.77 ± 0.99 (esperados por E 3.02) · igual +5.2% z +0.95 | ½ peor -1.3% z -0.23 | 1 peor -10.3% z -1.84
+  WNBA           n   129 puntos a favor +1.36 ± 1.18 (esperados por E 2.13) · igual -5.5% z -0.72 | ½ peor -10.4% z -1.37 | 1 peor -16.0% z -2.09
+  las tres       n  1597 puntos a favor +2.16 ± 0.31 (esperados por E 2.74) · igual +4.1% z +2.16 | ½ peor +0.2% z +0.10 | 1 peor -3.5% z -1.80
+  masc. Más      n   757 puntos a favor +2.42 ± 0.45 (esperados por E 2.84) · igual +2.1% z +0.69 | ½ peor -1.9% z -0.63 | 1 peor -5.0% z -1.68
+  masc. Menos    n   576 puntos a favor +2.08 ± 0.52 (esperados por E 2.67) · igual +8.6% z +2.46 | ½ peor +5.7% z +1.62 | 1 peor +3.0% z +0.83
+  masc. min 10   n   559 puntos a favor +2.84 ± 0.60 (esperados por E 3.71) · igual +5.3% z +1.58 | ½ peor +2.9% z +0.87 | 1 peor +0.4% z +0.12
+  masc. min 20   n   562 puntos a favor +2.17 ± 0.49 (esperados por E 2.04) · igual +4.9% z +1.35 | ½ peor +1.1% z +0.32 | 1 peor -1.9% z -0.56
+  masc. min 30   n   212 puntos a favor +1.04 ± 0.62 (esperados por E 2.23) · igual +3.9% z +0.63 | ½ peor -2.2% z -0.36 | 1 peor -5.8% z -0.95
+
+MASCULINO frente a las reglas activas
+  la regla del trío ya daría Menos (trío ≤ −1,12)    n   209 ROI +5.2% z +0.90
+    de ellas, esta idea dice Menos                   n   177 ROI +7.8% z +1.20
+    de ellas, esta idea dice Más                     n    32 ROI -8.7% z -0.62
+  la regla del descanso ya avisa (A2)                n   118 ROI +26.1% z +3.17
+  ninguna de las dos: apuestas nuevas                n  1006 ROI +5.0% z +2.02
+    nuevas → Más                                     n   607 ROI +0.5% z +0.14
+    nuevas → Menos                                   n   399 ROI +11.9% z +2.59
+
+ROBUSTEZ
+  masculino {'2025-11': (30, np.float64(19.91), np.float64(1.43)), '2025-12': (28, np.float64(-15.81), np.float64(-0.76)), '2026-01': (146, np.float64(1.66), np.float64(0.27)), '2026-02': (301, np.float64(11.75), np.float64(3.22)), '2026-03': (175, np.float64(13.75), np.float64(2.23)), '2026-04': (5, nan, 0.0), '2026-11': (446, np.float64(3.1), np.float64(0.76)), '2026-12': (202, np.float64(6.47), np.float64(1.1))} comprando ≥210 s (1305, np.float64(6.52), np.float64(3.16))
+    sin elegir: Más (3330, np.float64(-7.8), np.float64(-4.51)) Menos (3330, np.float64(-4.91), np.float64(-2.86))
+  femenino {'2026-03': (5, nan, 0.0), '2026-11': (60, np.float64(17.62), np.float64(1.91)), '2026-12': (70, np.float64(4.34), np.float64(0.42))} comprando ≥210 s (116, np.float64(18.15), np.float64(2.31))
+    sin elegir: Más (366, np.float64(-4.7), np.float64(-1.16)) Menos (366, np.float64(-6.47), np.float64(-1.66))
+  WNBA {'2026-05': (15, np.float64(-25.54), np.float64(-1.46)), '2026-06': (31, np.float64(9.77), np.float64(0.56)), '2026-07': (26, np.float64(-34.03), np.float64(-1.83)), '2026-08': (32, np.float64(17.61), np.float64(1.02)), '2026-09': (17, np.float64(-18.55), np.float64(-0.98)), '2026-10': (8, np.float64(-11.75), np.float64(-0.34))} comprando ≥210 s (123, np.float64(-6.05), np.float64(-0.69))
+    sin elegir: Más (339, np.float64(-2.34), np.float64(-0.46)) Menos (339, np.float64(-7.61), np.float64(-1.47))

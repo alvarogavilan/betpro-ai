@@ -46,3 +46,11 @@ Aviso: el ajuste cargó también partidos del 15 al 23/12/2026 (376 masculinos y
 En Kalshi se vio DESPUÉS de abrir que el 5 % más extremo ganaba +13,8 % y del 5 al 10 % −0,3 %. No vale para elegir con esos datos. Prueba aparte: líneas de la 2.ª parte de casas 2007-21 (`um.pkl`), donde nunca se miró ese corte con esta señal.
 **Se avisa solo el 5 % si** en las casas gana ≥ 3 puntos de ROI más que el tramo 5-10 %, y con medio punto peor sigue ≥ +5 %. Si no, se avisa el 10 % aprobado.
 Además, sin decidir nada: peldaños de +2 y +4 puntos (acierto y cuota justa) para la escalera.
+
+## Resultado y puesta en marcha (2/01/2027)
+- **Repetido desde las velas en bruto** (`verif_mia.py`): 1.341 apuestas, +7,2 %, z 3,33. Dos minutos más tarde, +6,8 %.
+- **Corte del 5 %, prueba escrita arriba:** casas 2007-21, 0-5 % **+8,9 %** (n 3.581, z 5,46; medio punto peor +5,7 %) y 5-10 % +5,5 % (+2,4 %). Diferencia 3,4 ≥ 3 y 5,7 ≥ 5: **se avisa solo el 5 %**. En Kalshi, 0-5 %: +14,1 % (n 673, z 4,32).
+- Peldaños a precio real de Kalshi (n 570-621): normal 62,0 % a 1,88; +2 67,1 % a 1,67; +4 72,8 % a 1,51. Todos ganan (+10 a +16 %). En el aviso se dicen 57, 63 y 69.
+- **Paridad:** código en directo = estudio en 749 momentos (jugadas guardadas) y en 180 de 180 casos leídos de ESPN (diferencia media 0,055 puntos; ninguna señal distinta).
+- Sin las apuestas que ya llevan otra regla (26 %): +12,2 % (n 491, z 2,95). Una apuesta por partido.
+- **Examen de seguimiento 5/04/2027** con los avisos reales y `vivo.jsonl`; femenino y NBA en papel.

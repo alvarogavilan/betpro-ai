@@ -1,0 +1,27 @@
+
+==== m: línea previa de casa − Kalshi: n 5433 media +0.03 desv 0.77
+min 10: ajuste 62290 partidos (2009-2025), temporada con precio 7935 · error marcador 14.72 todo 14.57 | después 14.83 / 14.66 · desv E 2.12 corte -2.62/2.64 · pendiente E sin precio: 0.98 / después 1.05
+    por unidad {'rit': 0.52, 'd_fta': -0.07, 'd_pf': 0.27, 'd_q': 0.27, 'bon': 0.13, 's3': 0.08, 's2': 0.11, 'tf': 0.16, 'tu': 0.17}
+min 20: ajuste 61580 partidos (2009-2025), temporada con precio 7963 · error marcador 12.42 todo 12.36 | después 12.42 / 12.34 · desv E 1.20 corte -1.52/1.52 · pendiente E sin precio: 0.96 / después 1.13
+    por unidad {'rit': 0.28, 'd_fta': -0.03, 'd_pf': 0.04, 'd_q': 0.04, 'bon': 0.32, 's3': 0.06, 's2': 0.09, 'tf': 0.11, 'tu': 0.12}
+min 30: ajuste 60700 partidos (2009-2025), temporada con precio 7962 · error marcador 10.06 todo 9.98 | después 9.84 / 9.74 · desv E 1.31 corte -1.68/1.67 · pendiente E sin precio: 0.97 / después 1.10
+    por unidad {'rit': 0.1, 'd_fta': -0.02, 'd_pf': 0.07, 'd_q': 0.36, 'bon': -0.21, 's3': 0.03, 's2': 0.04, 'tf': 0.03, 'tu': 0.09}
+con trío en la temporada con precio 0.86 previa de Kalshi 0.05
+
+==== w: línea previa de casa − Kalshi: n 290 media +0.32 desv 1.73
+min 10: ajuste 10575 partidos (2020-2025), temporada con precio 1916 · error marcador 13.92 todo 13.79 | después 14.01 / 13.85 · desv E 2.06 corte -2.62/2.60 · pendiente E sin precio: 0.93 / después 1.09
+    por unidad {'rit': 0.67, 'd_fta': -0.11, 'd_pf': 0.13, 'd_q': 0.13, 'bon': 0.02, 's3': 0.11, 's2': 0.16, 'tf': 0.25, 'tu': 0.04}
+min 20: ajuste 10508 partidos (2020-2025), temporada con precio 1916 · error marcador 11.48 todo 11.40 | después 11.45 / 11.40 · desv E 1.61 corte -2.05/2.03 · pendiente E sin precio: 0.89 / después 0.79
+    por unidad {'rit': 0.37, 'd_fta': -0.04, 'd_pf': 0.13, 'd_q': 0.11, 'bon': -0.15, 's3': 0.05, 's2': 0.12, 'tf': 0.14, 'tu': 0.06}
+min 30: ajuste 10413 partidos (2020-2025), temporada con precio 1916 · error marcador 8.80 todo 8.76 | después 8.55 / 8.51 · desv E 0.94 corte -1.22/1.18 · pendiente E sin precio: 0.86 / después 0.89
+    por unidad {'rit': 0.14, 'd_fta': -0.04, 'd_pf': 0.09, 'd_q': -0.0, 'bon': 0.29, 's3': 0.02, 's2': 0.05, 'tf': 0.11, 'tu': 0.02}
+con trío en la temporada con precio 0.89 previa de Kalshi 0.35
+
+==== wn: línea previa de casa − Kalshi: n 351 media -0.06 desv 0.66
+min 10: ajuste 1900 partidos (2017-2025), temporada con precio 354 · error marcador 14.36 todo 14.35 | después 15.76 / 15.71 · desv E 1.71 corte -2.12/2.05 · pendiente E sin precio: 0.55 / después 1.19
+    por unidad {'rit': 0.33, 'd_fta': 0.09, 'd_pf': 0.01, 'd_q': 0.01, 'bon': -0.04, 's3': 0.0, 's2': 0.03, 'tf': 0.04, 'tu': 0.64}
+min 20: ajuste 1901 partidos (2017-2025), temporada con precio 354 · error marcador 12.03 todo 12.08 | después 13.55 / 13.63 · desv E 1.20 corte -1.50/1.36 · pendiente E sin precio: 0.10 / después 0.77
+    por unidad {'rit': 0.14, 'd_fta': 0.13, 'd_pf': -0.09, 'd_q': -0.2, 'bon': 0.34, 's3': 0.03, 's2': 0.05, 'tf': 0.14, 'tu': 0.5}
+min 30: ajuste 1901 partidos (2017-2025), temporada con precio 354 · error marcador 9.10 todo 9.14 | después 10.16 / 10.24 · desv E 0.66 corte -0.81/0.79 · pendiente E sin precio: -0.13 / después -0.14
+    por unidad {'rit': 0.11, 'd_fta': 0.05, 'd_pf': -0.06, 'd_q': 0.22, 'bon': -0.37, 's3': 0.02, 's2': 0.05, 'tf': -0.01, 'tu': 0.2}
+con trío en la temporada con precio 0.66 previa de Kalshi 0.0

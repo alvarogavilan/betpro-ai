@@ -1,0 +1,13 @@
+partidos con foto y previsión por liga {'m': 4422, 'w': 481, 'wn': 344}
+P · masculino                                 n  1341 días 155
+P · femenino                                  n   135 días 35
+P · WNBA                                      n   129 días 82
+P · las tres                                  n  1605 días 239
+Masc. sin partidos de las reglas activas      n  1013 días 149
+Masc. solo minuto 10                          n   562 días 121
+Masc. solo minuto 20                          n   821 días 144
+Masc. solo minuto 30                          n   352 días 103
+Tres ligas → Más                              n   889 días 177
+Tres ligas → Menos                            n   716 días 195
+Tres ligas, a pelo (ritmo+faltas)             n  1318 días 244
+Tres ligas, comprando ≥210 s                  n  1554 días 236
