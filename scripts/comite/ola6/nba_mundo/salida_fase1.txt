@@ -1,0 +1,56 @@
+modelo físico a,s [-0.015 10.622]
+53 variantes
+A1 no fav ganador, h>=6, total alto           ENT n 1784  -12.5% z-2.51 | ELE n 1092   -0.6% z-0.09
+A2 fav ganador, h>=6, total bajo              ENT n 1511   -2.8% z-2.10 | ELE n  735   -5.4% z-2.72
+A3 no fav ganador, h>=6, total bajo           ENT n 1511  -10.6% z-2.17 | ELE n  735   +3.3% z+0.42
+A4 fav ganador, h>=6, total alto              ENT n 1784   -1.1% z-0.94 | ELE n 1092   -2.9% z-1.97
+A5 no fav ganador, modelo >0                  ENT n 1413   -9.4% z-1.41 | ELE n  948  +12.8% z+1.46
+A6 fav ganador, modelo >0                     ENT n 3653   -3.8% z-2.90 | ELE n 2137   -5.4% z-3.18
+A7 modelo >=3%                                ENT n 1729   -7.5% z-1.45 | ELE n  973  +10.2% z+1.26
+A8 hcap del lado del ganador                  ENT n 4455   -4.1% z-2.98 | ELE n 2389   -5.4% z-2.79
+A9 al contrario                               ENT n 4455   -4.8% z-3.47 | ELE n 2389   -3.6% z-1.85
+A10 no fav ganador, h>=6, los dos triplistas  ENT n  449  -17.8% z-2.11 | ELE n  349   -3.5% z-0.29
+B1 2M pierde de 1-3                           ENT n 2324   -2.8% z-1.42 | ELE n 1395   -6.3% z-2.55
+B2 2M pierde de 1                             ENT n  786   -2.2% z-0.67 | ELE n  452  -11.2% z-2.53
+B3 2M local no fav gana >=3                   ENT n  973   -3.9% z-1.29 | ELE n  697   +0.3% z+0.09
+B4 2M visit no fav gana >=3                   ENT n 1842   -5.0% z-2.20 | ELE n 1100   +0.4% z+0.13
+B5 2M paliza del fav: no fav                  ENT n  713   +2.8% z+0.81 | ELE n  476   -2.5% z-0.58
+B6 2M paliza del fav: fav                     ENT n  713  -11.7% z-3.40 | ELE n  476   -6.5% z-1.53
+B7 2M contra el que gana 2C>=10               ENT n 2156   -4.2% z-2.02 | ELE n 1504   -3.9% z-1.54
+B8 2M con el que gana 2C>=10                  ENT n 2156   -4.7% z-2.27 | ELE n 1504   -5.0% z-1.94
+B9 2M 2C>>1C Mas                              ENT n 1070   -6.9% z-2.38 | ELE n  870   -3.3% z-1.04
+B10 2M 2C>>1C Menos                           ENT n 1070   -2.1% z-0.71 | ELE n  870   -5.7% z-1.80
+B11 2M 2C<<1C Mas                             ENT n 1136  -11.4% z-4.02 | ELE n  796  -10.9% z-3.34
+B12 2M 2C<<1C Menos                           ENT n 1136   +2.4% z+0.85 | ELE n  796   +2.0% z+0.62
+C1 contra suerte 10%                          ENT n  917   -2.1% z-0.68 | ELE n 1031   -3.5% z-1.22
+C2 contra suerte 20%                          ENT n 1837   +0.1% z+0.03 | ELE n 1762   -2.9% z-1.28
+C3 puntos con suerte 10% Menos                ENT n  950   +2.3% z+0.74 | ELE n  949   -3.9% z-1.29
+C4 puntos con suerte 20% Menos                ENT n 1902   -0.6% z-0.26 | ELE n 1626   -5.3% z-2.26
+C5 sin suerte 10% Mas                         ENT n  947   +0.7% z+0.23 | ELE n  724   -2.6% z-0.70
+C6 sin suerte 20% Mas                         ENT n 1895   -3.8% z-1.78 | ELE n 1259   -0.7% z-0.24
+C7 contra record afortunado 10%               ENT n  779   -2.2% z-0.64 | ELE n  475   -5.4% z-1.30
+C8 contra record afortunado 20%               ENT n 1547   -1.0% z-0.43 | ELE n 1019   -8.1% z-2.65
+D1 contra cargado >=40                        ENT n  438   +1.9% z+0.42 | ELE n  103   +4.7% z+0.52
+D2 contra cargado 3 partidos 10%              ENT n  458   +2.4% z+0.54 | ELE n  217   +0.9% z+0.13
+D3 los dos >=39 Menos                         ENT n   48   -8.5% z-0.63 | ELE n   15   +1.3% z+0.05
+D4 con descansado <=29                        ENT n  557   -0.2% z-0.04 | ELE n  297   +4.2% z+0.78
+D5 cargado y jugo ayer                        ENT n  126   -7.5% z-0.90 | ELE n   24  +47.2% z+3.48
+E1 contra traspasos                           ENT n  687   -8.4% z-2.26 | ELE n  499   +3.8% z+0.86
+E2 traspasos Menos                            ENT n  789   -4.3% z-1.38 | ELE n  679   +0.0% z+0.01
+E3 traspasos Mas                              ENT n  789   -4.8% z-1.54 | ELE n  679   -9.0% z-2.39
+F1 triplistas, h>=6 no fav                    ENT n  452   -6.8% z-1.53 | ELE n  350   -2.6% z-0.50
+F2 no triplistas, h>=6 fav                    ENT n  421   -8.3% z-1.87 | ELE n  218   -5.4% z-0.85
+F3 rebote a favor                             ENT n  896   -4.6% z-1.47 | ELE n  540   -1.1% z-0.25
+F4 rebote en contra                           ENT n  896   -4.3% z-1.40 | ELE n  540   -7.8% z-1.85
+F5 menos perdidas a favor                     ENT n  898   -3.2% z-1.01 | ELE n  572   +0.2% z+0.05
+F6 menos perdidas en contra                   ENT n  898   -5.8% z-1.82 | ELE n  572   -9.1% z-2.26
+G1 serie contra afortunado                    ENT n  186   -2.9% z-0.42 | ELE n  155   -1.7% z-0.21
+G2 serie puntos con suerte Menos              ENT n  186   +3.2% z+0.44 | ELE n  126   +0.7% z+0.08
+G3 serie sin suerte Mas                       ENT n  186   -7.0% z-1.06 | ELE n  112  -13.5% z-1.53
+G4 serie los dos >=41 Menos                   ENT n   17  -43.9% z-2.08 | ELE n    2   +nan% z +nan
+I1 con el nuevo favorito                      ENT n  380   -7.2% z-1.43 | ELE n  308   -1.4% z-0.27
+I2 contra el nuevo favorito                   ENT n  380   -1.7% z-0.34 | ELE n  308   -7.6% z-1.42
+J1 WNBA contra suerte                         ENT n  131   +2.3% z+0.27 | ELE n  100   -5.1% z-0.55
+J2 WNBA con suerte Menos                      ENT n  152   +5.8% z+0.83 | ELE n   86   -3.3% z-0.35
+J3 WNBA sin suerte Mas                        ENT n  144   -0.1% z-0.01 | ELE n  117   -0.5% z-0.06
+pasan []
