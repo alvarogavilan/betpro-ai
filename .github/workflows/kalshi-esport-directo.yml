@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: kalshi-esport-directo
+  group: kalshi-esport-${{ inputs.series }}
 jobs:
   datos:
     runs-on: ubuntu-latest
