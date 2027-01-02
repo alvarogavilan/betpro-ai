@@ -7,7 +7,7 @@
  "seleccion": "Más de 2,5 goles en la 1ª parte (iba 1-1, min 26)",
  "cuota": 2.38,
  "importe": 0,
- "estado": "pendiente",
+ "estado": "perdida",
  "resolver": {
   "liga": "sco.1",
   "evento": "401878290",
@@ -22,5 +22,8 @@
   "cuotaMenos": 1.73,
   "cuotaMenosNeta": 1.72
  },
- "papel": true
+ "papel": true,
+ "marcador": "1-1 al descanso",
+ "detalle": "2 goles en la 1ª parte (min 3', 7') · aviso en el min 26",
+ "liquidado": "2027-01-02T13:34:15.964Z"
 }
