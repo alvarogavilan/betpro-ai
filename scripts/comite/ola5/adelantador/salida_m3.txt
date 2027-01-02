@@ -1,0 +1,7 @@
+56845 2019-07-26 2026-12-28 22 divisiones | margen previo 0.0557 correlación con el cierre 0.932 igual al cierre 0.206
+previsión del movimiento: R 0.22 media prevista -0.01 real -0.002
+base: Más n 30260 -6.0% z -10.12 Menos n 30260 -5.2% z -9.01
+EXAMEN jul-2019 a sep-2023 ≥ 0.02 n 652 +0.5% z +0.14 | contra el cierre n 652 -1.1% z -3.64 | {'Menos': 'n 392 -0.7% z -0.15', 'Más': 'n 260 +2.2% z +0.42'}
+  por año {2019: 'n 12 +34.4% z +1.30', 2020: 'n 107 -5.3% z -0.59', 2021: 'n 190 -17.3% z -2.66', 2022: 'n 171 +11.3% z +1.82', 2023: 'n 172 +10.6% z +1.57'}
+informativo ≥ 0 n 2804 -1.7% z -1.06 | contra el cierre n 2804 -1.1% z -8.20 | {'Menos': 'n 1940 -2.4% z -1.20', 'Más': 'n 864 -0.2% z -0.06'}
+informativo oct-2023 a hoy ≥ 0.02 n 448 +3.1% z +0.69 | contra el cierre n 448 -1.2% z -3.42 | {'Menos': 'n 189 +3.1% z +0.44', 'Más': 'n 259 +3.2% z +0.58'}

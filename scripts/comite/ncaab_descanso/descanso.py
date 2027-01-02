@@ -54,11 +54,28 @@ def justa(k):
     return None
 
 
+def sana(k):
+    """escalera de Kalshi coherente: al menos 3 líneas con compra y venta juntas y probabilidad siempre a la baja"""
+    x = sorted((L, (y + 1 - n) / 2) for L, y, n in k if L and y and n and 0 < y < 1 and 0 < n < 1 and .97 < y + n < 1.13)
+    return len(x) >= 3 and all(b[1] < a[1] for a, b in zip(x, x[1:]))
+
+
+def linea_actual(vivo, kalshi, foto):
+    """(línea del partido, fuente, fiable). Al empezar el descanso ESPN enseña a menudo la línea de antes: en 39 de 60 casos con
+    3 puntos o más de diferencia acabó más cerca Kalshi (1/01/2027) y 3 de los 4 primeros avisos no cumplían con la línea buena.
+    Manda Kalshi si se aparta 2 puntos o más; con ESPN sola solo vale la segunda foto, unos 6 minutos después."""
+    e = (vivo or {}).get('total'); k = justa(kalshi) if sana(kalshi or []) else None
+    if k:
+        return (e, 'espn', True) if e and abs(e - k) < 2 else (k, 'kalshi', True)
+    return (e, 'espn', foto >= 2) if e else (None, None, False)
+
+
 def vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio=None, avisar=None):
     """graba los partidos en el descanso; devuelve cuántos partidos conviene seguir de cerca"""
     ya = {}
     for x in leer('descanso.jsonl'):
         ya.setdefault(x['id'], []).append(x['t'])
+    avisados = {x['id'] for x in leer('picks_descanso.jsonl')}
     cerca, n = 0, 0
     for e in {x['id']: x for x in eventos}.values():
         st = e.get('status') or {}; ty = st.get('type') or {}; per = st.get('period')
@@ -80,12 +97,12 @@ def vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio=None, avisar=N
         L = lineas(e['id'], r['pc']); pre, vivo = L.get('pre') or {}, L.get('vivo') or {}
         ph, pa = [(r['eq'].get(q) or {}).get('pts') for q in ('home', 'away')]
         f = dict(id=e['id'], t=round(time.time()), foto=len(v) + 1, nombre=e.get('name'), neutral=r['neutral'], ph=ph, pa=pa, pre=pre, vivo=vivo, box=r['box'], refs=[o['n'] for o in r['ofic'] if o.get('n')])
-        if len(v) == 0:
+        if len(v) < 2:
             try:
                 f['kalshi'] = [[m.get('linea'), m.get('yes_ask'), m.get('no_ask')] for m in mercados(r) if m.get('f') == 'kalshi' and .25 < (m.get('no_ask') or 0) < .78]
             except Exception as ex:
                 f['kalshi'] = []; f['error'] = str(ex)[:100]
-        f['total'] = vivo.get('total') or justa(f.get('kalshi') or [])
+        f['total'], f['fuente'], fiable = linea_actual(vivo, f.get('kalshi') or [], len(v) + 1)
         if f['total'] and None not in (ph, pa):
             x = rasgos(r['box'], ph, pa, pre.get('total'), pre.get('sp'), f['total'] - ph - pa)
             if x:
@@ -93,7 +110,10 @@ def vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio=None, avisar=N
         f['trio'] = trio(r, pre) if trio else None
         f['cumple'] = (f['trio'] or -9) >= ALTO and f.get('p', -9) >= CORTE
         anexar('descanso.jsonl', [f]); n += 1
-        if f['cumple'] and len(v) == 0:
+        if f['cumple'] and not fiable:
+            print('descanso: cumple con ESPN sola, se espera a la segunda foto:', e.get('name'))
+        if f['cumple'] and fiable and e['id'] not in avisados:
+            avisados.add(e['id'])
             anexar('picks_descanso.jsonl', [dict(id=f['id'], t=f['t'], nombre=f['nombre'], inicio=r['fecha'], ph=int(ph), pa=int(pa), total=round(f['total'], 1), trio=round(f['trio'], 2), p=f['p'], pre=pre, vivo=vivo, kalshi=f.get('kalshi'), local=r['eq'].get('home'), visitante=r['eq'].get('away'))])
             if avisar:
                 avisar()

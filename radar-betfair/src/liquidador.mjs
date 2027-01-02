@@ -130,7 +130,9 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
   }
   if (r.tipo === 'beisbol') {   // frío, viento y calor: total de carreras con el resumen de ESPN
     let j; try { j = await json(fetchFn, `${ESPN}/baseball/${R.liga}/summary?event=${R.evento}`); } catch { return null; }
+    if (R.linea == null) { const B = await import('./beisbol-tiempo.mjs'), to = B.totalDe(j.pickcenter); if (to > 0) B.conLinea(r, to); }   // avisado sin línea: se busca en la ficha del partido
     const v = (await import('./ncaab-aviso.mjs')).veredicto(j, R); if (!v || v.estado === 'nula') return v;
+    if (R.linea == null) return null;
     v.detalle = v.detalle.replace('puntos', 'carreras');
     return (await import('./beisbol-tiempo.mjs')).nulo(j, R) ? { estado: 'nula', marcador: v.marcador, detalle: 'no se jugaron 9 entradas: se devuelve' } : v;
   }
@@ -319,7 +321,7 @@ export async function ciclo(dir, { fetchFn = globalThis.fetch, enviar = enviarTe
     const ini = Date.parse(r.inicio || r.enviado);
     if (Number.isFinite(ini) && ahora - ini < (r.tipo === 'directo' ? 30 * 60000 : 100 * 60000)) continue;   // aún no puede haber acabado
     let res = null; try { res = await resultado(r, fetchFn); } catch (e) { log(`liquidador ${r.id}: ${e.message}`); }
-    if (!res) { if (ahora - ini > 4 * 86400000) { r.estado = 'sin_resultado'; guardar(r); } continue; }
+    if (!res) { if (!(ahora - ini > 4 * 86400000)) continue; if (!esReal(r)) { r.estado = 'sin_resultado'; guardar(r); continue; } res = { estado: 'nula', marcador: '', detalle: r.resolver && 'linea' in r.resolver && r.resolver.linea == null ? 'sin línea publicada: no se puede comprobar y no suma' : 'no consta que se jugara: la casa debería devolver el importe' }; }
     Object.assign(r, res, { liquidado: ahora.toISOString() }); nuevos.push(r);
   }
   // un mensaje por pick; cada uno se guarda en cuanto llega (si Telegram falla a mitad, los que faltan se reintentan sin repetir los ya enviados)

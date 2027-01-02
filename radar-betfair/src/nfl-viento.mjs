@@ -125,12 +125,13 @@ export function textoPick(p, num = null, ahora = Date.now()) {
     `✅ Apuesta YA: la línea suele bajar con el viento antes del partido.\n` +
     `🔎 En 890 partidos con viento desde 2009 la ganancia fue de unos 4 € por cada 100 €, con cualquiera de las tres a su cuota mínima.`;
 }
-export async function picks(fetchFn = globalThis.fetch, ahora = Date.now()) {
+export async function picks(fetchFn = globalThis.fetch, ahora = Date.now(), esperas = [20, 60]) {
   const evs = []; for (const d of [ahora, ahora + 86400e3, ahora + 2 * 86400e3]) { try { evs.push(...((await json(fetchFn, `${ESPN}?dates=${ymd(d)}`)).events || [])); } catch (e) { console.log(`ESPN NFL: ${e.message}`); } }
   const vistos = new Set(), out = [];
   for (const c of candidatos(evs, ahora, REGLA.horas, true)) {
     if (vistos.has(c.id)) continue; vistos.add(c.id);
-    let v = null; try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); }
+    let v = null; for (const s of [0, ...esperas]) { if (s) await new Promise((r) => setTimeout(r, s * 1000)); try { v = await vientoPrevisto(c.lat, c.lon, c.inicio, fetchFn); break; } catch (e) { console.log(`viento ${c.abr}: ${e.message}`); } }
+    if (v?.d1 == null || v?.d2 == null) out.sinDato = (out.sinDato || 0) + 1;   // el 20/12/2026 la previsión rechazó 7 partidos y salió «0 picks» como si nada
     console.log(`· ${c.visitante} @ ${c.local}: total ${c.total ?? 'sin publicar'} · viento previsto hace un día ${v?.d2 ?? '?'} mph, ahora ${v?.d1 ?? '?'} mph${confirmado(v) ? ' → CONFIRMADO' : ''}`);
     if (confirmado(v) && !c.total) {   // con viento y sin línea en el marcador: se busca en la ficha de cuotas antes de darlo por perdido
       try { c.total = totalPrevio((await json(fetchFn, `https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/${c.id}/competitions/${c.id}/odds`)).items); } catch (e) { console.log(`cuotas ${c.abr}: ${e.message}`); }
@@ -145,9 +146,9 @@ export const deNfl = (p, ahora = new Date()) => { const m = elegir(p), linea = p
     seleccion: `Menos de ${coma(linea)} puntos (viento ${Math.round(p.viento)} mph)`, cuota: m.cuotaMin, importe: p.importe, estado: 'pendiente',
     resolver: { evento: p.id, linea, lado: 'UNDER', otras: ESCALERA.filter((e) => e !== m).map((e) => p.total + e.puntos) } }; };
 
-async function main() {
+export async function main({ ps = null, enviar = E.enviarTelegram, id = () => E.ultimoId } = {}) {
   if (process.env.REGISTRO) (await import('./vigilante.mjs')).cargarSalud(process.env.REGISTRO);
-  const ps = await picks();
+  ps ||= await picks();
   console.log(`NFL viento: ${ps.length} picks`);
   const REG = process.env.REGISTRO;
   const R = REG ? await import('./registro.mjs') : null;
@@ -155,12 +156,15 @@ async function main() {
     const pausa = enPausa('NFL_VIENTO');
     p.smarkets = await smarketsMenos(p);
     const num = R && !pausa ? R.siguienteNumero(REG) : null, rec = pausa ? { ...deNfl(p), papel: true, importe: 0 } : { ...deNfl(p), ...(num ? { num } : {}) };
-    if (R && R.anotar(REG, [rec]) === 0) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
+    if (R && R.leer(REG, 10).some((r) => r.id === rec.id)) { console.log(`ya enviado: ${p.visitante} @ ${p.local}`); continue; }
     const t = (pausa ? '⏸️ <b>EN PAUSA: solo en papel, NO apuestes</b> (el vigilante ha visto que este método pierde con los resultados reales).\n' : '') + textoPick(p, num); console.log(t.replace(/<[^>]+>/g, ''));
-    if (process.env.SIN_TELEGRAM !== '1' && await E.enviarTelegram(t) && R) R.marcarMensaje(REG, rec.id, E.ultimoId);
+    const ok = process.env.SIN_TELEGRAM === '1' || await enviar(t);
+    if (!ok) { console.log(`Telegram no respondió: ${rec.id}; se repite en la próxima pasada`); process.exitCode = 1; continue; }   // primero se envía y luego se apunta: así nunca se da por hecho un aviso que no llegó
+    if (R) { R.anotar(REG, [rec]); if (process.env.SIN_TELEGRAM !== '1') R.marcarMensaje(REG, rec.id, id()); }
   }
   // 2 o más picks de la misma jornada: mensaje aparte con las dobles (también reintenta las que no llegaron)
-  let nd = 0; if (R && process.env.SIN_TELEGRAM !== '1') { try { nd = await avisarDobles(REG, E.enviarTelegram, () => E.ultimoId); } catch (e) { console.log(`dobles: ${e.message}`); } }
+  let nd = 0; if (R && process.env.SIN_TELEGRAM !== '1') { try { nd = await avisarDobles(REG, enviar, id); } catch (e) { console.log(`dobles: ${e.message}`); } }
   if (R && (ps.length || nd)) R.sincronizar(REG, 'Picks NFL (viento)');
+  if (ps.sinDato) { console.log(`sin previsión de viento en ${ps.sinDato} partidos: el reloj repite la pasada`); process.exitCode = 1; }
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch((e) => { console.error(e.message); process.exitCode = 1; });

@@ -5,7 +5,7 @@ r = dict(fecha='2027-01-10T20:00Z', neutral=False, box={'home': box(), 'away': b
 g = []; S = dict(n=0)
 ev = lambda nombre, per, reloj: dict(id='1', name='A at B', status=dict(period=per, displayClock=reloj, type=dict(state='in', name=nombre)))
 L = lambda i, pc: dict(pre=dict(total=145.5, sp=-4.5), vivo=dict(total=143.5, q_under=-110, q_over=-120))
-mk = lambda r: [dict(f='kalshi', linea=143.5, yes_ask=.5, no_ask=.53)]
+mk = lambda r: [dict(f='kalshi', linea=l, yes_ask=y, no_ask=n) for l, y, n in ((140.5, .6, .42), (143.5, .5, .52), (146.5, .4, .62))]
 run = lambda e: D.vuelta([e], lambda i: r, L, mk, lambda n, f: g.extend(f), lambda n: g)
 assert run(ev('STATUS_IN_PROGRESS', 1, '5:00')) == 1 and not g
 assert run(ev('STATUS_IN_PROGRESS', 2, '5:00')) == 0 and not g
@@ -20,4 +20,15 @@ assert len(av) == 1 and h['picks_descanso.jsonl'][0]['total'] == 143.5 and h['de
 h2 = {'descanso.jsonl': [], 'picks_descanso.jsonl': []}
 D.vuelta([ev('STATUS_HALFTIME', 1, '0:00')], lambda i: r, L, mk, lambda n, f: h2[n].extend(f), lambda n: h2[n], lambda r, pre: 1.0, lambda: av.append(1)); assert len(av) == 1 and not h2['picks_descanso.jsonl']
 assert abs(D.justa([[140.5, .6, .43], [143.5, .5, .53], [146.5, .4, .63]]) - 143.05) < .1
+# línea: Kalshi manda si se aparta 2 puntos o más; ESPN sola, solo en la segunda foto; una escalera rota no cuenta
+K3 = [[141.5, .65, .36], [145.5, .49, .52], [148.5, .38, .63]]
+assert D.linea_actual(dict(total=141.5), K3, 1)[1:] == ('kalshi', True) and abs(D.linea_actual(dict(total=141.5), K3, 1)[0] - 145.1) < .3
+assert D.linea_actual(dict(total=144.5), K3, 1) == (144.5, 'espn', True)
+assert D.linea_actual(dict(total=141.5), [], 1) == (141.5, 'espn', False) and D.linea_actual(dict(total=141.5), [], 2) == (141.5, 'espn', True) and D.linea_actual({}, [], 2) == (None, None, False)
+assert not D.sana([[141.5, .49, .52], [145.5, .65, .36], [148.5, .38, .63]]) and not D.sana(K3[:2])
+# con ESPN sola: la primera foto no avisa, la segunda sí y solo una vez
+h3 = {'descanso.jsonl': [], 'picks_descanso.jsonl': []}; av3 = []
+go = lambda: D.vuelta([ev('STATUS_HALFTIME', 1, '0:00')], lambda i: r, L, lambda r: [], lambda n, f: h3[n].extend(f), lambda n: h3[n], lambda r, pre: 2.0, lambda: av3.append(1))
+go(); assert not av3 and h3['descanso.jsonl'][0]['cumple']
+h3['descanso.jsonl'][0]['t'] -= 400; go(); assert len(av3) == 1 and len(h3['picks_descanso.jsonl']) == 1
 print('bien', g[0]['p'], g[0]['lado'], D.rasgos(r['box'], 35, 35, 145.5, -4.5, 73.5))

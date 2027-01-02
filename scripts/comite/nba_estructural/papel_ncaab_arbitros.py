@@ -316,13 +316,14 @@ def vuelta():
     if E is None:
         print('falta estado.json.gz: ejecuta el modo inicial'); return 2
     hoy = datetime.now(ET).date()
+    cerrado = (datetime.now(ET) - timedelta(hours=4)).date()   # el día se cierra a las 4:00 de Nueva York: a medianoche aún se juega en el oeste (faltaban 18 de 26 partidos)
     # 1) poner al día el estado con los días terminados
     d = datetime.fromisoformat(E['ultimo']).date() + timedelta(days=1) if E['ultimo'] else hoy - timedelta(days=1)
     hechos = set(E['hechos'])
     A = AF.leer(EST_AF); da = datetime.fromisoformat(A['ultimo']).date() + timedelta(days=1) if A else hoy
-    while da < min(d, hoy):      # la afinada se pone al día por su cuenta hasta alcanzar a la primera regla
+    while da < min(d, cerrado):      # la afinada se pone al día por su cuenta hasta alcanzar a la primera regla
         poner_dia_af(A, da); da += timedelta(days=1)
-    while d < hoy:
+    while d < cerrado:
         P = []
         for e in scoreboard(d):
             if not ((e.get('status') or {}).get('type') or {}).get('completed') or e['id'] in hechos:

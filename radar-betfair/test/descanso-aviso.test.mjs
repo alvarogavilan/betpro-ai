@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { preparar, texto, avisar, ESCALERA, EST } from '../src/descanso-aviso.mjs';
+import { cuotaMas, preparar, texto, avisar, ESCALERA, EST } from '../src/descanso-aviso.mjs';
 import { resultado, textoResultado, textoDia } from '../src/liquidador.mjs';
 import { leer, precioConfirmado } from '../src/registro.mjs';
 import { especialistaDe } from '../src/vigilante.mjs';
@@ -28,8 +28,10 @@ test('descanso: en pausa solo papel; con permiso avisa una vez y se liquida como
   assert.equal(await avisar(d, l1, { ...o, pausa: 'x' }), 0); assert.equal(env, 0); assert.equal(leer(l1, 3000)[0].papel, true);
   assert.equal(await avisar(d, l2, { ...o, pausa: null }), 1); assert.equal(await avisar(d, l2, { ...o, pausa: null }), 0); assert.equal(env, 1);
   assert.equal(await avisar(d, l2, { ...o, ahora: new Date(+T + 600e3), pausa: null }), 0);
-  const r = leer(l2, 3000)[0]; assert.equal(especialistaDe(r), EST); assert.ok(r.importe > 0); assert.equal(precioConfirmado(r), true);
+  const r = leer(l2, 3000)[0]; assert.equal(especialistaDe(r), EST); assert.ok(r.importe > 0); assert.equal(precioConfirmado(r), false);   // sin precio de mercado que llegue a la mínima no suma en el balance
+  assert.equal(precioConfirmado({ ...r, mercado: 1.52 }), true); assert.equal(precioConfirmado({ ...r, mercado: 1.4 }), false); assert.equal(precioConfirmado({ ...r, cuotaTomada: 1.5 }), true);
+  const K = [[150.5, .7, .31], [154.5, .6, .41], [158.5, .5, .51]]; assert.ok(Math.abs(cuotaMas(K, 152.5) - 1 / (.65 + .07 * .65 * .35)) < .002); assert.equal(cuotaMas(K, 149), null); assert.equal(cuotaMas(undefined, 150.5), null);
   const f = (j) => async () => ({ ok: true, json: async () => j }), x = await resultado(r, f(J(72, 70)));
   assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((e) => e.estado), ['ganada', 'perdida']); assert.equal((await resultado(r, f(J(60, 70)))).estado, 'perdida');
-  assert.match(textoResultado({ ...r, ...x }), /GANADA/); assert.match(textoDia('2027-01-10', [{ ...r, ...x }], [{ ...r, ...x }], [{ ...r, ...x }]), /Descanso NCAAB desde el inicio:<\/b> 1 de 1/);
+  assert.match(textoResultado({ ...r, ...x }), /GANADA/); const y = { ...r, ...x, mercado: 1.52 }; assert.match(textoDia('2027-01-10', [y], [y], [y]), /Descanso NCAAB desde el inicio:<\/b> 1 de 1/);
 });

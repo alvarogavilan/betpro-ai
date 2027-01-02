@@ -68,3 +68,18 @@ test('viento NFL: si el marcador no trae la línea, se busca en la ficha de cuot
   const ps = await picks(con([{ provider: { name: 'DraftKings - Live Odds' }, overUnder: 30.5 }, { provider: { name: 'DraftKings' }, overUnder: 41.5 }]), ahora);
   assert.equal(ps.length, 1); assert.equal(ps[0].total, 41.5); assert.equal((await picks(con([]), ahora)).length, 0);
 });
+
+test('viento NFL: primero se envía y luego se apunta; si Telegram falla se repite en la siguiente pasada, y sin previsión queda en rojo', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), { main } = await import('../src/nfl-viento.mjs'), { leer } = await import('../src/registro.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nfl-')), antes = [process.env.REGISTRO, process.exitCode, process.env.SIN_TELEGRAM]; process.env.REGISTRO = dir; delete process.env.SIN_TELEGRAM;
+  const p = () => [{ id: '77', inicio: new Date(Date.now() + 20 * 3600e3).toISOString(), local: 'B local', visitante: 'V', abr: 'BUF', total: 41.5, lat: 1, lon: 1, viento: 15, vientoAntes: 13, cuotaMin: 1.87, importe: 100 }], f0 = globalThis.fetch; globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) });
+  try {
+    let n = 0; await main({ ps: p(), enviar: async () => { n++; return false; }, id: () => 1 }); assert.equal(leer(dir).length, 0); assert.equal(process.exitCode, 1); process.exitCode = 0;
+    await main({ ps: p(), enviar: async () => { n++; return true; }, id: () => 9 }); assert.equal(leer(dir).length, 1); assert.equal(leer(dir)[0].msg, 9); assert.equal(process.exitCode, 0);
+    const m = n; await main({ ps: p(), enviar: async () => { n++; return true; }, id: () => 9 }); assert.equal(n, m);
+    await main({ ps: Object.assign([], { sinDato: 2 }), enviar: async () => true, id: () => 9 }); assert.equal(process.exitCode, 1);
+  } finally { globalThis.fetch = f0; process.exitCode = antes[1] || 0; if (antes[0] == null) delete process.env.REGISTRO; else process.env.REGISTRO = antes[0]; if (antes[2] != null) process.env.SIN_TELEGRAM = antes[2]; }
+  let k = 0; const f = async (u) => { if (u.includes('espn')) return { ok: true, json: async () => ({ events: [ev('1', 'BUF', '2026-12-13T18:00:00Z')] }) }; if (++k < 2) return { ok: false, status: 429 }; return { ok: true, json: async () => ({ hourly: { time: ['2026-12-13T18:00'], wind_speed_10m_previous_day1: [16], wind_speed_10m_previous_day2: [12] } }) }; };
+  const a = await picks(f, ahora, [0.01]); assert.equal(a.length, 1); assert.equal(a.sinDato, undefined);
+  const b = await picks(async (u) => (u.includes('espn') ? f(u) : { ok: false, status: 429 }), ahora, [0.01]); assert.equal(b.length, 0); assert.equal(b.sinDato, 1);
+});

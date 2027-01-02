@@ -1,0 +1,6 @@
+coef [ 0.115  0.146  0.003 -0.013 -0.024  0.114 -0.002  0.07   0.008 -0.055
+  0.386] corte 0.121
+CONTROL 2011-15 n 1198 ROI  +5.3% z +1.93 | 2016-21 n 1217 ROI  +6.9% z +2.58
+EXAMEN A1 2022-23 n  540 ROI  +4.0% z +0.92 {2022: 'n  342 ROI  +2.2% z +0.37', 2023: 'n  198 ROI  +7.1% z +1.19'} 
+ media peor n  540 ROI  -5.9% z -1.37 | cierre n  540 ROI  +2.5% z +0.56 | todos a Menos n 4733 ROI  -2.2% z -1.62 | mov medio -0.16
+ sin 5 mejores días n  513 ROI  +0.9% z +0.20

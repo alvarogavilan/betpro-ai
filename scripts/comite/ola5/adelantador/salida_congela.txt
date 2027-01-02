@@ -1,0 +1,7 @@
+24540 22 21 [0.4   0.146 0.201 0.018] [-0.105  0.933]
+[('Angel Stadium of Anaheim', 6), ('Oriole Park at Camden Yards', 6), ('Fenway Park', 6), ('U.S. Cellular Field', 6), ('Progressive Field', 6), ('Kauffman Stadium', 6), ('Wrigley Field', 6), ('Coors Field', 6), ('Dodger Stadium', 6), ('PNC Park', 6), ('Comerica Park', 6), ('AT&T Park', 6), ('Great American Ball Park', 6), ('PETCO Park', 6), ('Citizens Bank Park', 6), ('Busch Stadium', 6), ('Citi Field', 6), ('Nationals Park', 6), ('Target Field', 6), ('Yankee Stadium', 6), ('SunTrust Park', 6)]
+por temporada y mes (apuestas/año) {4: 20.0, 5: 19.0, 6: 14.0, 7: 7.0, 8: 8.0, 9: 11.0}
+lo que ya avisa algo activo: calor/vuelo son Más, no se pisan
+línea + 0 acierta 59.3 todos 51.5
+línea + 1 acierta 67.2 todos 60.6
+línea + 2 acierta 74.7 todos 68.7

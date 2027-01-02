@@ -13,7 +13,7 @@
 // Es una medida de todo el histórico del especialista; los picks en pausa se siguen liquidando en papel y cuentan, así que el
 // especialista vuelve solo a «normal» cuando deja de cumplir la condición de pausa.
 import { CARTERA, NOMBRES, fijarSalud, pausaManual } from './plan.mjs';
-import { leer } from './registro.mjs';
+import { leer, precioConfirmado } from './registro.mjs';
 
 /** Ventaja esperada de cada especialista (ROI por unidad) según el estudio: «ventaja encogida» (bayesiana, con penalización
  *  por búsqueda múltiple) de scripts/comite/calculo_total/resultados.json, que es la que usó el reparto de la cartera.
@@ -78,7 +78,7 @@ export function saludEspecialistas(recs = [], cartera = CARTERA, esperado = ROI_
   const out = {};
   for (const [e, rs] of Object.entries(por)) {
     const picks = rs.filter((r) => (r.estado === 'ganada' || r.estado === 'perdida') && +(r.cuotaTomada || r.cuota) > 1)
-      .map((r) => { const q = +(r.cuotaTomada || r.cuota); return { q, b: r.estado === 'ganada' ? q - 1 : -1, dinero: !r.papel && r.importe > 0 }; });
+      .map((r) => { const q = +(r.cuotaTomada || r.cuota); return { q, b: r.estado === 'ganada' ? q - 1 : -1, dinero: !r.papel && r.importe > 0 && precioConfirmado(r) }; });
     const conDinero = picks.filter((x) => x.dinero);
     const n = picks.length, u = picks.reduce((s, x) => s + x.b, 0);
     const cl = rs.map(clvDe).filter((x) => x != null);
@@ -112,7 +112,7 @@ const ICONO = { normal: '✅', reducir: '⚠️', pausar: '⏸️', subir: '⬆�
 const fmt = (x) => x.toFixed(1).replace('.', ',');
 const pct = (x) => `${x >= 0 ? '+' : ''}${(100 * x).toFixed(1).replace('.', ',')} %`;
 const r2 = (x) => Math.round(x * 100) / 100, r4 = (x) => Math.round(x * 10000) / 10000;
-const ACCION = { reducir: 'importe a la mitad', pausar: 'EN PAUSA: solo en papel, no se apuesta', subir: 'sube a confianza ALTA (importe máximo)' };
+const ACCION = { reducir: 'vuelve a 50 € y no puede subir', pausar: 'EN PAUSA: solo en papel, no se apuesta', subir: 'sube a confianza ALTA (importe máximo)' };
 /** A Telegram solo van los avisos de los métodos con dinero que no estén normales; con todo=true, también las pruebas y la línea compacta. */
 const CON_DINERO = new Set(['P1T_2GOLES', 'GRATIS_EMPATE', 'NFL_VIENTO']);
 export function textoSalud(salud, todo = false) {

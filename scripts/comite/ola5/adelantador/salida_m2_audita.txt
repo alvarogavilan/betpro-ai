@@ -1,0 +1,7 @@
+2024 BetfairSportsbook 238 peso de la apertura sobre el cierre -0.31 ± 0.56 (0 = la apertura no aporta; 1 = mejor que el cierre) desv 0.67
+2024 ESPN BET 213 peso de la apertura sobre el cierre -0.24 ± 0.61 (0 = la apertura no aporta; 1 = mejor que el cierre) desv 0.67
+2025 ESPN BET 1332 peso de la apertura sobre el cierre 0.03 ± 0.11 (0 = la apertura no aporta; 1 = mejor que el cierre) desv 1.37
+2026 DraftKings 1171 peso de la apertura sobre el cierre -0.04 ± 0.16 (0 = la apertura no aporta; 1 = mejor que el cierre) desv 1.03
+2024 fórmula apertura n 127 +33.5% | elegida y jugada al CIERRE (1,87) n 126 +26.9% | apertura con |cambio|<1 n 95 +31.0% | activos {'raro': ('n 17 +19.2%', 'cierre', 'n 17 +21.0%'), 'contra': ('n 13 +29.6%', 'cierre', 'n 13 +29.5%'), 'suma': ('n 30 +42.9%', 'cierre', 'n 30 +49.6%')}
+2025 fórmula apertura n 304 +23.8% | elegida y jugada al CIERRE (1,87) n 280 +15.5% | apertura con |cambio|<1 n 114 +31.2% | activos {'raro': ('n 69 +19.7%', 'cierre', 'n 69 +22.0%'), 'contra': ('n 62 +33.1%', 'cierre', 'n 62 +35.7%'), 'suma': ('n 79 +33.1%', 'cierre', 'n 79 +30.2%')}
+2026 fórmula apertura n 172 +22.0% | elegida y jugada al CIERRE (1,87) n 190 +16.9% | apertura con |cambio|<1 n 93 +13.7% | activos {'raro': ('n 30 +18.5%', 'cierre', 'n 30 +6.0%'), 'contra': ('n 39 +29.3%', 'cierre', 'n 39 +24.7%'), 'suma': ('n 58 +15.7%', 'cierre', 'n 58 +9.6%')}

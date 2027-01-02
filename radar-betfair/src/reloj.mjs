@@ -21,6 +21,7 @@ export const TAREAS = [
   { w: 'beisbol-invierno-papel', cada: 2, utc: [14, 4], meses: [10, 1] },  // ligas de invierno de béisbol (papel, sin Telegram)
   { w: 'directo-futbol', siempre: true, inputs: { duracion: '350' } },    // también liquida los resultados
 ];
+const MALAS = new Set(['failure', 'timed_out', 'startup_failure']);
 const ESPERA = 6 * 3600e3;      // una hora perdida se recupera hasta 6 h después; más tarde ya no
 const entre = (x, [a, b]) => (a <= b ? x >= a && x < b : x >= a || x < b), entreMeses = (x, [a, b]) => (a <= b ? x >= a && x <= b : x >= a || x <= b);
 /** Hora de España (ese día, 'HH:MM') → instante. */
@@ -36,7 +37,12 @@ export function toca(T, runs, ahora) {
   if (activa) return null;
   if (T.siempre) return ahora - ultima > 5 * 60e3 ? 'no hay ninguna en marcha' : null;     // 5 min de respiro: si falla al arrancar, no entra en bucle
   if (T.cada) return ahora - ultima >= T.cada * 3600e3 ? `más de ${T.cada} h sin correr` : null;
-  for (const h of T.horas) { const x = instante(ahora, h); if ((!T.dia || x.dia === T.dia) && ahora >= x.t && ahora - x.t < ESPERA && ultima < x.t) return `la de las ${h}`; }
+  for (const h of T.horas) {
+    const x = instante(ahora, h); if ((T.dia && x.dia !== T.dia) || ahora < x.t || ahora - x.t >= ESPERA) continue;
+    if (ultima < x.t) return `la de las ${h}`;
+    const hechas = runs.filter((r) => Date.parse(r.created_at) >= x.t), malas = hechas.filter((r) => MALAS.has(r.conclusion));   // una que acabó mal no cuenta: se repite dos veces como mucho
+    if (malas.length && malas.length === hechas.length && malas.length < 3 && ahora - ultima > 15 * 60e3) return `repetir la de las ${h}: acabó mal`;
+  }
   return null;
 }
 export async function vuelta({ repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN, ahora = Date.now(), f = globalThis.fetch, ver = false, log = console.log } = {}) {

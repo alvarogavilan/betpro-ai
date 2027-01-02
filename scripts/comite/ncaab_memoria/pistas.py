@@ -32,7 +32,7 @@ def mirar(e):
 def vuelta(dir_, hoy, ahora, scoreboard, lineas, anexar, leer, base):
     """pone la memoria al día y devuelve los picks nuevos de las próximas horas (los apunta en picks_pista.jsonl)"""
     f = os.path.join(dir_, 'estado_pista.json'); E = json.load(open(f if os.path.exists(f) else base)); d = date.fromisoformat(E['ultimo']) + timedelta(days=1)
-    while d < hoy:
+    while d < min(hoy, (ahora - timedelta(hours=9)).date()):   # el día se cierra a las 4:00 de Nueva York: antes aún se juega en el oeste
         for x in filter(None, map(mirar, scoreboard(d))):
             tot = sum(t['pts'] for t in x['eq'].values())
             if x['fin'] and tot >= 70:
