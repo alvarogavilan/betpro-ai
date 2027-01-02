@@ -96,7 +96,9 @@ test('vuelo en la MLB: viento a favor raro para ese campo → Más, sin repetir 
   const [n, M, l] = await con(2, 14, 50); assert.equal(n, 1); const t = M[0]; assert.ok(/VIENTO A FAVOR/.test(t) && /MÁS de 6,5 carreras/.test(t) && t.includes('1,44') && /empujará la bola hacia fuera a unos 23 km\/h/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_VUELO'); assert.equal(r.resolver.lado, 'OVER'); assert.equal((await con(3, 14, 50, l))[0], 0);
   const [n2, M2] = await con(4, 14, 85); assert.equal(n2, 1); assert.ok(/CALOR/.test(M2[0]));   // los dos a la vez: un solo aviso
-  assert.equal(pausaManual('BEISBOL_VUELO', {}), null);
+  assert.match(pausaManual('BEISBOL_VUELO', {}), /Bet365/);   // desde el 2/01/2027, solo en papel
+  const l5 = L(); process.env.GFS_CAMPOS = path.join(l5, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, ...g(52, 14) })); const B = await import('../src/beisbol-tiempo.mjs?vuelo5'), M5 = [], o5 = { ...o(M5), pausa: (e) => e === 'BEISBOL_VUELO' };
+  assert.equal(await B.avisar(l5, { ...o5, f: red4(50) }), 0); assert.equal(leer(l5, 3000)[0].papel, true); assert.equal(await (await import('../src/beisbol-tiempo.mjs?vuelo6')).avisar(l5, { ...o5, f: red4(85) }), 1); assert.match(M5[0], /CALOR/); delete process.env.GFS_CAMPOS;   // en papel no calla al calor
 });
 
 test('viento en contra en el universitario: 10 mph menos de lo normal en ese campo → Menos, sin repetir con el frío raro', async () => {

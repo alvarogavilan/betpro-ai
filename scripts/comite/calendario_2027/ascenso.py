@@ -4,7 +4,7 @@ lo baja a la mitad (n >= 30 y z frente a lo esperado < -1,5) o lo pausa (n >= 50
 Misma ventaja prudente y misma duda que cinco.py. Uso: ascenso.py -> salida_ascenso.json"""
 import json, numpy as np, re, sys
 V = float(sys.argv[1]) if len(sys.argv) > 1 else None   # prueba dura: la misma ventaja fija para todos (0 = ninguno gana)
-src = open(__file__.replace('ascenso.py', 'cinco.py')).read(); M = eval('{' + re.search(r"M = \{(.*?)\n \'vuelo\'[^\n]*\}", src, re.S).group(0)[5:])
+src = open(__file__.replace('ascenso.py', 'cinco.py')).read(); M = eval('{' + re.search(r"M = \{(.*?)\n \'cero\'[^\n]*\}", src, re.S).group(0)[5:])
 RE = dict(viento=0, arbitros=.025, pista=.05, descanso=.03)   # ventaja esperada que usa el vigilante (vigilante.mjs); resto 0,03
 YA = dict(viento=(12, 2.96), arbitros=(22, -1.59), descanso=(3, -.02))   # apuestas reales ya liquidadas y su beneficio en unidades
 r = np.random.default_rng(7); N = 20000; tot = {k: np.zeros(N) for k in ('fijo', 'ascenso')}; met = {}; alta = {}
