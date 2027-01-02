@@ -20603,5 +20603,140 @@
   "lon": -89.5271,
   "fuente": "smarkets",
   "cubierta": true
+ },
+ "equipo|Abahani Limited|BGD": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "BGD",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Shan United|MMR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MMR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Hantharwady United FC|MMR": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "MMR",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Robert F. Hyland Performance Arena|St. Charles|USA": {
+  "nombre": "Robert F. Hyland Performance Arena",
+  "ciudad": "St. Charles",
+  "pais": "USA",
+  "capacidad": 3270,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.7891,
+  "lon": -90.5035,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Pete Hanna Center|Homewood|USA": {
+  "nombre": "Pete Hanna Center",
+  "ciudad": "Homewood",
+  "pais": "USA",
+  "capacidad": 4974,
+  "intentos": 1,
+  "v": 4,
+  "lat": 33.4638,
+  "lon": -86.7973,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "CEFCU Arena|Normal, IL|USA": {
+  "nombre": "CEFCU Arena",
+  "ciudad": "Normal, IL",
+  "pais": "USA",
+  "capacidad": 10200,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.5106,
+  "lon": -88.999,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Robins Center|Richmond, VA|USA": {
+  "nombre": "Robins Center",
+  "ciudad": "Richmond, VA",
+  "pais": "USA",
+  "capacidad": 7201,
+  "intentos": 1,
+  "v": 4,
+  "lat": 37.5807,
+  "lon": -77.539,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Reed Gym|Pocatello, ID|USA": {
+  "nombre": "Reed Gym",
+  "ciudad": "Pocatello, ID",
+  "pais": "USA",
+  "capacidad": 3214,
+  "intentos": 1,
+  "v": 4,
+  "lat": 42.8648,
+  "lon": -112.429,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "The Pavilion at ARC|Davis, CA|USA": {
+  "nombre": "The Pavilion at ARC",
+  "ciudad": "Davis, CA",
+  "pais": "USA",
+  "capacidad": 7600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 38.5418,
+  "lon": -121.7596,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Chiles Center|Portland, OR|USA": {
+  "nombre": "Chiles Center",
+  "ciudad": "Portland, OR",
+  "pais": "USA",
+  "capacidad": 4852,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.5736,
+  "lon": -122.7306,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Don Haskins Center|El Paso, TX|USA": {
+  "nombre": "Don Haskins Center",
+  "ciudad": "El Paso, TX",
+  "pais": "USA",
+  "capacidad": 12222,
+  "intentos": 1,
+  "v": 4,
+  "lat": 31.7777,
+  "lon": -106.5078,
+  "fuente": "smarkets",
+  "cubierta": true
+ },
+ "Arena-Auditorium|Laramie, WY|USA": {
+  "nombre": "Arena-Auditorium",
+  "ciudad": "Laramie, WY",
+  "pais": "USA",
+  "capacidad": 15028,
+  "intentos": 1,
+  "v": 4,
+  "lat": 41.3133,
+  "lon": -105.5716,
+  "fuente": "smarkets",
+  "cubierta": true
  }
 }
