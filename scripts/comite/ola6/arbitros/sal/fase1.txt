@@ -1,0 +1,61 @@
+control M0 = coef.json: dif máx 0.0 corte -1.1218 -1.1217897481493453
+1.ª mitad esperable =  [-4.439  0.496  0.029]
+variantes 54
+  A M0 10%                                   ENTRENO n  2018  55.5%   +3.7% z+1.77 | ELEGIR n   768  59.3%  +10.6% z+3.23 gana  +81.8 | real  +5.8/+12.9 PASA
+  A M0 15%                                   ENTRENO n  3235  54.5%   +2.0% z+1.18 | ELEGIR n  1302  58.0%   +8.3% z+3.18 gana +107.5 | real  +4.1/+10.5 PASA
+  A M0 20%                                   ENTRENO n  4485  53.8%   +0.6% z+0.44 | ELEGIR n  1889  57.6%   +7.7% z+3.60 gana +144.6 | real  +2.7/ +9.9 
+  A M1 10%                                   ENTRENO n  2639  55.2%   +3.2% z+1.78 | ELEGIR n  1063  58.9%  +10.1% z+3.45 gana +106.9 | real  +5.4/+12.3 PASA
+  A M1 15%                                   ENTRENO n  3958  53.7%   +0.5% z+0.32 | ELEGIR n  1651  57.7%   +7.8% z+3.41 gana +128.2 | real  +2.6/+10.0 
+  A M1 20%                                   ENTRENO n  5277  53.3%   -0.3% z-0.20 | ELEGIR n  2307  56.3%   +5.3% z+2.64 gana +121.6 | real  +1.8/ +7.4 
+  A M2 10%                                   ENTRENO n  2639  55.0%   +2.8% z+1.53 | ELEGIR n  1041  57.9%   +8.2% z+2.72 gana  +85.0 | real  +4.9/+10.4 PASA
+  A M2 15%                                   ENTRENO n  3958  54.1%   +1.2% z+0.79 | ELEGIR n  1635  57.5%   +7.4% z+3.24 gana +121.8 | real  +3.3/ +9.7 
+  A M2 20%                                   ENTRENO n  5277  53.5%   +0.0% z+0.00 | ELEGIR n  2279  56.7%   +5.9% z+2.93 gana +134.8 | real  +2.1/ +8.1 
+  A M3 10%                                   ENTRENO n  2639  54.7%   +2.2% z+1.21 | ELEGIR n  1128  57.1%   +6.7% z+2.51 gana  +75.5 | real  +4.3/ +8.9 PASA
+  A M3 15%                                   ENTRENO n  3958  54.6%   +2.1% z+1.41 | ELEGIR n  1750  56.6%   +5.7% z+2.60 gana +100.3 | real  +4.2/ +7.9 PASA
+  A M3 20%                                   ENTRENO n  5277  54.0%   +1.0% z+0.81 | ELEGIR n  2376  55.5%   +3.7% z+1.98 gana  +88.3 | real  +3.1/ +5.8 
+  A M4 10%                                   ENTRENO n  2639  54.5%   +1.9% z+1.02 | ELEGIR n  1053  58.1%   +8.4% z+2.94 gana  +88.9 | real  +4.0/+10.7 PASA
+  A M4 15%                                   ENTRENO n  3958  54.4%   +1.7% z+1.12 | ELEGIR n  1700  57.2%   +6.9% z+3.09 gana +117.5 | real  +3.8/ +9.1 PASA
+  A M4 20%                                   ENTRENO n  5277  54.3%   +1.6% z+1.19 | ELEGIR n  2380  56.8%   +6.1% z+3.20 gana +145.0 | real  +3.7/ +8.3 PASA
+  A M5 10%                                   ENTRENO n  2639  54.7%   +2.3% z+1.24 | ELEGIR n  1103  58.0%   +8.4% z+2.94 gana  +92.2 | real  +4.4/+10.6 PASA
+  A M5 15%                                   ENTRENO n  3958  54.3%   +1.6% z+1.02 | ELEGIR n  1700  57.0%   +6.4% z+2.79 gana +109.0 | real  +3.7/ +8.6 PASA
+  A M5 20%                                   ENTRENO n  5277  53.6%   +0.3% z+0.22 | ELEGIR n  2376  56.1%   +4.8% z+2.52 gana +114.3 | real  +2.4/ +7.0 
+  A M6 10%                                   ENTRENO n  2639  55.3%   +3.3% z+1.75 | ELEGIR n  1151  58.3%   +8.9% z+3.31 gana +102.3 | real  +5.4/+11.1 PASA
+  A M6 15%                                   ENTRENO n  3958  53.6%   +0.2% z+0.12 | ELEGIR n  1818  57.0%   +6.4% z+2.94 gana +116.4 | real  +2.2/ +8.6 
+  A M6 20%                                   ENTRENO n  5277  53.4%   -0.2% z-0.17 | ELEGIR n  2479  55.8%   +4.3% z+2.25 gana +106.1 | real  +1.8/ +6.4 
+  A M7 10%                                   ENTRENO n  2639  55.1%   +2.9% z+1.61 | ELEGIR n  1015  58.5%   +9.3% z+3.06 gana  +94.1 | real  +5.0/+11.5 PASA
+  A M7 15%                                   ENTRENO n  3958  54.2%   +1.3% z+0.89 | ELEGIR n  1608  58.1%   +8.5% z+3.59 gana +137.4 | real  +3.4/+10.8 
+  A M7 20%                                   ENTRENO n  5277  53.4%   -0.1% z-0.04 | ELEGIR n  2244  56.2%   +5.1% z+2.58 gana +114.5 | real  +2.0/ +7.3 
+  A M8 10%                                   ENTRENO n  2639  55.1%   +2.9% z+1.63 | ELEGIR n   993  58.5%   +9.3% z+3.11 gana  +91.9 | real  +5.1/+11.5 PASA
+  A M8 15%                                   ENTRENO n  3958  54.1%   +1.1% z+0.70 | ELEGIR n  1598  57.0%   +6.5% z+2.70 gana +103.7 | real  +3.2/ +8.7 
+  A M8 20%                                   ENTRENO n  5277  53.5%   +0.0% z+0.02 | ELEGIR n  2173  56.4%   +5.4% z+2.72 gana +118.2 | real  +2.1/ +7.6 
+  A M9 10%                                   ENTRENO n  2639  54.7%   +2.3% z+1.26 | ELEGIR n  1032  58.1%   +8.5% z+2.93 gana  +87.4 | real  +4.4/+10.7 PASA
+  A M9 15%                                   ENTRENO n  3958  53.9%   +0.8% z+0.53 | ELEGIR n  1665  57.8%   +8.0% z+3.39 gana +132.8 | real  +2.9/+10.2 
+  A M9 20%                                   ENTRENO n  5277  53.6%   +0.2% z+0.15 | ELEGIR n  2301  56.4%   +5.4% z+2.76 gana +123.9 | real  +2.3/ +7.6 
+  A M1r 10%                                  ENTRENO n  2735  55.4%   +3.6% z+1.98 | ELEGIR n  1369  58.2%   +8.6% z+3.33 gana +118.2 | real  +5.7/+10.9 PASA
+  A M1r 15%                                  ENTRENO n  4058  53.9%   +0.7% z+0.47 | ELEGIR n  2065  56.3%   +5.3% z+2.55 gana +109.2 | real  +2.8/ +7.5 
+  A M1r 20%                                  ENTRENO n  5393  53.6%   +0.2% z+0.13 | ELEGIR n  2771  56.0%   +4.6% z+2.61 gana +127.6 | real  +2.2/ +6.8 
+  B M1 Más ≥90                               ENTRENO n  2567  55.4%   +3.5% z+1.94 | ELEGIR n  1727  52.1%   -2.5% z-1.12 gana  -43.6 | real  +5.6/ -0.5 
+  B M1 Más ≥85                               ENTRENO n  3800  53.8%   +0.5% z+0.34 | ELEGIR n  2543  52.2%   -2.3% z-1.27 gana  -59.7 | real  +2.6/ -0.3 
+  B M4 Más ≥90                               ENTRENO n  2542  55.4%   +3.6% z+1.95 | ELEGIR n  1723  53.3%   -0.3% z-0.12 gana   -5.0 | real  +5.7/ +1.8 
+  B M4 Más ≥85                               ENTRENO n  3833  54.8%   +2.4% z+1.58 | ELEGIR n  2532  52.3%   -2.2% z-1.13 gana  -55.3 | real  +4.5/ -0.2 
+  B M8 Más ≥90                               ENTRENO n  2639  55.3%   +3.3% z+1.82 | ELEGIR n  1746  53.4%   -0.1% z-0.02 gana   -1.0 | real  +5.4/ +2.0 
+  B M8 Más ≥85                               ENTRENO n  3897  54.0%   +1.0% z+0.66 | ELEGIR n  2551  53.0%   -0.9% z-0.51 gana  -23.8 | real  +3.1/ +1.1 
+  C neutral M1 10%                           ENTRENO n   361  57.5%   +7.5% z+1.47 | ELEGIR n   116  52.3%   -2.2% z-0.30 gana   -2.5 | real  +9.8/ -0.2 
+  C neutral M1 20%                           ENTRENO n   774  56.6%   +5.8% z+1.71 | ELEGIR n   249  52.3%   -2.2% z-0.36 gana   -5.5 | real  +8.0/ -0.2 
+  C neutral M1 30%                           ENTRENO n  1171  56.3%   +5.1% z+1.82 | ELEGIR n   390  52.6%   -1.5% z-0.34 gana   -5.9 | real  +7.3/ +0.5 
+  D no favorito, M1 ≤10%                     ENTRENO n  2624  51.9%   -1.0% z-0.55 | ELEGIR n  1059  52.1%   -0.5% z-0.18 gana   -5.5 | real  -1.0/ -0.5 
+  D no favorito, M1 ≤20%                     ENTRENO n  5250  51.1%   -2.5% z-1.85 | ELEGIR n  2299  51.6%   -1.4% z-0.70 gana  -32.7 | real  -2.5/ -1.4 
+  D favorito, M1 ≥90%                        ENTRENO n  2552  50.5%   -3.6% z-1.87 | ELEGIR n  2263  51.1%   -2.4% z-1.13 gana  -54.7 | real  -3.6/ -2.4 
+  D favorito, M1 ≥80%                        ENTRENO n  5130  49.5%   -5.4% z-4.32 | ELEGIR n  3882  50.1%   -4.2% z-2.41 gana -163.2 | real  -5.4/ -4.2 
+  E equipo favorito Menos 10% (línea deducida) ENTRENO n  2624  54.4%   +1.7% z+0.93 | ELEGIR n  1059  56.6%   +5.7% z+2.01 gana  +60.7 | real  +1.7/ +5.7 
+  E equipo no favorito Menos 10% (línea deducida) ENTRENO n  2624  54.2%   +1.3% z+0.74 | ELEGIR n  1059  56.9%   +6.4% z+2.17 gana  +67.4 | real  +1.3/ +6.4 
+  F 1.ª mitad 10% (línea deducida)           ENTRENO n  2639  52.7%   -1.5% z-0.84 | ELEGIR n  1233  54.7%   +2.4% z+0.89 gana  +29.3 | real  -1.5/ +2.4 
+  F 1.ª mitad 20% (línea deducida)           ENTRENO n  5277  52.8%   -1.3% z-1.04 | ELEGIR n  2705  52.2%   -2.3% z-1.34 gana  -62.7 | real  -1.3/ -2.3 
+  G femenino Menos ≤10%                      ENTRENO n    85  58.8%  +12.5% z+1.15 | ELEGIR n   263  52.9%   -3.3% z-0.59 gana   -8.8 | real +12.5/ -3.3 
+  G femenino Menos ≤20%                      ENTRENO n   189  58.2%  +11.2% z+1.58 | ELEGIR n   532  54.5%   -0.2% z-0.05 gana   -1.0 | real +11.2/ -0.2 
+  G femenino Más ≥90%                        ENTRENO n   114  49.1%   -6.8% z-0.78 | ELEGIR n   421  55.1%   +1.0% z+0.22 gana   +4.3 | real  -6.8/ +1.0 
+  G femenino Más ≥80%                        ENTRENO n   234  53.6%   +1.6% z+0.27 | ELEGIR n   764  53.9%   -1.3% z-0.36 gana   -9.7 | real  +1.6/ -1.3 
+corr predicción↔(puntos−línea), h<18: {'M0': (np.float64(0.0646), np.float64(0.0686)), 'M1': (np.float64(0.0645), np.float64(0.0684)), 'M2': (np.float64(0.0646), np.float64(0.0678)), 'M3': (np.float64(0.0617), np.float64(0.0674)), 'M4': (np.float64(0.0667), np.float64(0.0684)), 'M5': (np.float64(0.0644), np.float64(0.0672)), 'M6': (np.float64(0.0634), np.float64(0.068)), 'M7': (np.float64(0.065), np.float64(0.0687)), 'M8': (np.float64(0.0657), np.float64(0.0704))}
+M0 elegir (768, np.float64(59.25925925925926), np.float64(10.64583333333334), np.float64(3.2329233201647583)) 81.8
+candidatas A [('A M1 10%', np.float64(106.9), np.float64(58.9))]
+VAN A CIEGO ['A M1 10%']

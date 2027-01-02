@@ -1,0 +1,22 @@
+cortes -1.1217897 -1.0482075506671757 corr M0-M1 0.99861 M1−M0: min/med/max -0.461 0.051 0.967
+en las de M0: M1 más alta -1.103 margen al corte nuevo
+duplicados id 0
+               r_fta_rec  r_fou_rec  r_fta_car  r_fou_car  e_r_fta  e_r_fou      to  abs_sp      x1      x2
+M0 por unidad     0.1507     0.0628     0.1043     0.0527  -0.0996   0.0926 -0.0039 -0.0767  0.0062  0.0196
+M1 por unidad     0.1436     0.1110     0.1172     0.0355  -0.0943   0.0856 -0.0050 -0.0895  0.0100  0.0143
+ELEGIR acierto M0 59.259 M1 58.947 dif -0.312 (tope −0,5)
+CIEGO acierto M0 57.443 M1 56.789 dif -0.654 (tope −0,5)
+ENTRENO línea normal menos +2: +0.3 puntos de ROI, z +0.41 | ENTRENO línea normal menos +4: +2.7 puntos de ROI, z +2.37 | 
+ELEGIR línea normal menos +2: +0.7 puntos de ROI, z +0.54 | ELEGIR línea normal menos +4: +3.3 puntos de ROI, z +1.75 | 
+CIEGO línea normal menos +2: +0.2 puntos de ROI, z +0.16 | CIEGO línea normal menos +4: +4.1 puntos de ROI, z +2.65 | 
+2018-26 línea normal menos +2: +0.4 puntos de ROI, z +0.45 | 2018-26 línea normal menos +4: +3.7 puntos de ROI, z +3.15 | 
++0 peor bache 15.3 importes, gana 163
++2 peor bache 14.6 importes, gana 155
++4 peor bache 15.9 importes, gana 93
+M0 CIEGO sin los 10 mejores árbitros de ELEGIR: n 652 ROI +1.5%
+   quitar los 10 mejores con resultados repartidos al azar entre las mismas apuestas: media -0.8 5-95 % [-3.7  2. ]
+M1 CIEGO sin los 10 mejores árbitros de ELEGIR: n 873 ROI +0.1%
+   quitar los 10 mejores con resultados repartidos al azar entre las mismas apuestas: media -0.9 5-95 % [-3.3  1.4]
+10 más rentables de ELEGIR, CIEGO: con alguno n 443 acierta 62.1% ROI +16.1% z+3.62 | sin ninguno n 652 acierta 54.3% ROI +1.5% z+0.41 | apuestas con ellos en 2026-27: 49 de 139
+10 más frecuentes de ELEGIR, CIEGO: con alguno n 378 acierta 61.9% ROI +15.8% z+3.28 | sin ninguno n 717 acierta 55.1% ROI +3.0% z+0.86 | apuestas con ellos en 2026-27: 38 de 139
+árbitros distintos en CIEGO 326 los 10 más frecuentes salen en 45 % de las apuestas

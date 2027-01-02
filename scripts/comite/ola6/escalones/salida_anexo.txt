@@ -1,0 +1,54 @@
+Kalshi {'KXNCAAFTOTAL': 1044, 'KXNFLTOTAL': 162} [['2025-10-11 16:45:00+00:00', '2026-12-06 03:00:00+00:00'], ['2025-09-07 17:00:00+00:00', '2026-12-08 01:15:00+00:00']]
+NFL casados 136 de 145
+NCAAF casados sin duda 674 de 983
+CALOR con la línea corregida (9 → 9,5)
+  2011-2015 -2 n 267 ac 72.7 % | mín 1.43: +3.9 % z +0.96 racha 8.0 | est 1.43: +3.5 % z +0.88 racha 7.8 | días 67 % meses 62 % | llega 51 %
+  2011-2015 -1 n 267 ac 60.7 % | mín 1.63: -1.1 % z -0.24 racha 14.6 | est 1.66: +0.9 % z +0.19 racha 13.8 | días 55 % meses 45 % | llega 62 %
+  2011-2015 -0 n 267 ac 54.7 % | mín 1.9: +3.9 % z +0.69 racha 14.1 | est 2.00: +10.0 % z +1.67 racha 11.2 | días 48 % meses 38 % | llega 84 %
+  2016-2019 -2 n 191 ac 68.6 % | mín 1.43: -1.9 % z -0.41 racha 8.1 | est 1.42: -3.0 % z -0.65 racha 8.3 | días 62 % meses 52 % | llega 45 %
+  2016-2019 -1 n 191 ac 61.3 % | mín 1.63: -0.2 % z -0.03 racha 15.4 | est 1.65: +0.9 % z +0.16 racha 14.3 | días 55 % meses 65 % | llega 59 %
+  2016-2019 -0 n 191 ac 50.8 % | mín 1.9: -3.5 % z -0.48 racha 22.3 | est 1.99: +1.0 % z +0.14 racha 19.9 | días 44 % meses 52 % | llega 82 %
+  2021-2023 -2 n 199 ac 71.4 % | mín 1.43: +2.0 % z +0.41 racha 8.7 | est 1.42: +1.1 % z +0.23 racha 9.1 | días 58 % meses 56 % | llega 48 %
+  2021-2023 -1 n 199 ac 62.3 % | mín 1.63: +1.6 % z +0.24 racha 13.6 | est 1.66: +3.0 % z +0.44 racha 12.9 | días 55 % meses 56 % | llega 58 %
+  2021-2023 -0 n 199 ac 52.8 % | mín 1.9: +0.3 % z +0.03 racha 13.4 | est 2.00: +4.9 % z +0.62 racha 11.8 | días 43 % meses 44 % | llega 80 %
+  2024-2026 -2 n 190 ac 71.1 % | mín 1.43: +1.6 % z +0.35 racha 9.2 | est 1.41: +0.1 % z +0.03 racha 10.5 | días 59 % meses 43 % | llega 42 %
+  2024-2026 -1 n 190 ac 64.2 % | mín 1.63: +4.7 % z +0.79 racha 11.2 | est 1.64: +5.3 % z +0.89 racha 11.5 | días 54 % meses 50 % | llega 53 %
+  2024-2026 -0 n 190 ac 54.7 % | mín 1.9: +4.0 % z +0.57 racha 14.6 | est 1.98: +7.7 % z +1.05 racha 13.4 | días 43 % meses 57 % | llega 73 %
+  0-9999 -2 n 847 ac 71.1 % | mín 1.43: +1.6 % z +0.72 racha 14.3 | est 1.42: +0.7 % z +0.33 racha 16.3 | días 62 % meses 55 % | llega 47 %
+  0-9999 -1 n 847 ac 62.0 % | mín 1.63: +1.0 % z +0.36 racha 21.3 | est 1.65: +2.4 % z +0.83 racha 20.7 | días 55 % meses 54 % | llega 58 %
+  0-9999 -0 n 847 ac 53.4 % | mín 1.9: +1.4 % z +0.41 racha 32.4 | est 1.99: +6.3 % z +1.76 racha 27.9 | días 45 % meses 46 % | llega 80 %
+  1 frente a 2: mín 2/4 est 3/4 racha +49 % / +27 %
+  0 frente a 2: mín 1/4 est 4/4 racha +126 % / +71 %
+  0 frente a 1: mín 1/4 est 4/4 racha +52 % / +35 %
+  Kalshi 2026, 12 h antes: -2 n 85 cuota 1.44 (llega 56 %) ac 78 % +12.4 % z +1.94 racha 2.7 | -1 n 85 cuota 1.67 (llega 60 %) ac 73 % +21.5 % z +2.54 racha 3.0 | -0 n 85 cuota 1.97 (llega 73 %) ac 62 % +22.2 % z +1.92 racha 4.7
+
+ESCALERA TAL COMO SE USA (primer escalón cuya cuota estimada llega a la mínima; se cobra la estimada)
+  viento    motor     segura primero  : se apuestan 840 de 864 · +5.2 % z +1.79 · acierta 60 % · racha 25.3 · suma +44.1 importes
+  viento    motor     en medio primero: se apuestan 840 de 864 · +5.9 % z +1.99 · acierta 60 % · racha 25.2 · suma +49.6 importes
+  viento    motor     normal primero  : se apuestan 840 de 864 · +8.1 % z +2.50 · acierta 55 % · racha 19.6 · suma +67.8 importes
+  calor     motor     segura primero  : se apuestan 279 de 847 · -3.2 % z -0.59 · acierta 53 % · racha 17.6 · suma -9.0 importes
+  calor     corregida segura primero  : se apuestan 680 de 847 · +1.3 % z +0.41 · acierta 64 % · racha 19.3 · suma +8.8 importes
+  calor     motor     en medio primero: se apuestan 279 de 847 · -2.9 % z -0.52 · acierta 53 % · racha 16.6 · suma -8.0 importes
+  calor     corregida en medio primero: se apuestan 680 de 847 · +2.7 % z +0.76 · acierta 58 % · racha 19.4 · suma +18.1 importes
+  calor     motor     normal primero  : se apuestan 279 de 847 · -0.7 % z -0.12 · acierta 51 % · racha 12.6 · suma -2.0 importes
+  calor     corregida normal primero  : se apuestan 680 de 847 · +6.2 % z +1.54 · acierta 52 % · racha 24.9 · suma +42.4 importes
+  raro      motor     segura primero  : se apuestan 147 de 168 · +23.0 % z +3.68 · acierta 78 % · racha 3.0 · suma +33.8 importes
+  raro      motor     en medio primero: se apuestan 147 de 168 · +22.9 % z +3.17 · acierta 71 % · racha 4.0 · suma +33.7 importes
+  raro      motor     normal primero  : se apuestan 147 de 168 · +26.7 % z +3.07 · acierta 65 % · racha 6.0 · suma +39.3 importes
+  contra    motor     segura primero  : se apuestan 268 de 286 · +18.3 % z +4.21 · acierta 77 % · racha 4.0 · suma +49.0 importes
+  contra    motor     en medio primero: se apuestan 268 de 286 · +25.6 % z +5.42 · acierta 74 % · racha 3.7 · suma +68.7 importes
+  contra    motor     normal primero  : se apuestan 268 de 286 · +30.4 % z +5.29 · acierta 68 % · racha 5.1 · suma +81.6 importes
+  suma      motor     segura primero  : se apuestan 203 de 217 · +16.8 % z +4.31 · acierta 76 % · racha 3.9 · suma +34.1 importes
+  suma      motor     en medio primero: se apuestan 203 de 217 · +22.0 % z +4.78 · acierta 72 % · racha 5.7 · suma +44.7 importes
+  suma      motor     normal primero  : se apuestan 203 de 217 · +24.9 % z +4.11 · acierta 66 % · racha 7.3 · suma +50.6 importes
+  primavera motor     segura primero  : se apuestan 189 de 228 · +19.2 % z +3.18 · acierta 74 % · racha 5.2 · suma +36.3 importes
+  primavera motor     en medio primero: se apuestan 189 de 228 · +22.7 % z +3.49 · acierta 71 % · racha 5.3 · suma +42.9 importes
+  primavera motor     normal primero  : se apuestan 189 de 228 · +28.5 % z +3.82 · acierta 65 % · racha 8.0 · suma +53.9 importes
+  cero      motor     segura primero  : se apuestan 422 de 422 · +13.9 % z +4.75 · acierta 79 % · racha 4.3 · suma +58.9 importes
+  cero      motor     en medio primero: se apuestan 422 de 422 · +18.0 % z +5.18 · acierta 71 % · racha 6.3 · suma +76.1 importes
+  cero      motor     normal primero  : se apuestan 422 de 422 · +21.8 % z +5.03 · acierta 64 % · racha 6.6 · suma +92.2 importes
+
+NCAAF gran favorito, Kalshi a mano:
+  -7: n 9 cuota mediana 1.44 llega a 1.4: 9 · ganancia -4 %
+  -3: n 9 cuota mediana 1.70 llega a 1.6: 9 · ganancia +14 %
+  -0: n 9 cuota mediana 1.97 llega a 1.78: 9 · ganancia +10 %

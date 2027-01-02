@@ -1,0 +1,129 @@
+margen de casa 6%. «mín» = cuota mínima del aviso · «est» = cuota estimada (media)
+
+===== viento n 864 · línea entera 47 %
+2006-2012 +5 n  392 ac 65.4 % | mín 1.48:  -3.2 % z -0.88 racha 27.3 | est 1.45:  -5.2 % z -1.47 racha 32.3 | seguidas 6 días 48 % meses 50 % | directa 1.44: -5.6 % | est llega a la mín 14 %
+2006-2012 +3 n  392 ac 59.9 % | mín 1.60:  -4.1 % z -1.04 racha 30.0 | est 1.60:  -4.4 % z -1.12 racha 30.4 | seguidas 6 días 50 % meses 56 % | directa 1.59: -4.9 % | est llega a la mín 50 %
+2006-2012 +0 n  392 ac 51.7 % | mín 1.87:  -3.3 % z -0.71 racha 25.9 | est 1.96:  +0.9 % z +0.19 racha 20.6 | seguidas 6 días 42 % meses 53 % | directa 1.88: -2.9 % | est llega a la mín 98 %
+2013-2019 +5 n  355 ac 73.3 % | mín 1.48:  +8.4 % z +2.59 racha  9.2 | est 1.45:  +6.1 % z +1.92 racha 10.8 | seguidas 5 días 64 % meses 68 % | directa 1.44: +5.7 % | est llega a la mín 12 %
+2013-2019 +3 n  355 ac 67.7 % | mín 1.60:  +8.2 % z +2.15 racha  9.6 | est 1.59:  +7.9 % z +2.08 racha  9.6 | seguidas 5 días 64 % meses 65 % | directa 1.59: +7.4 % | est llega a la mín 51 %
+2013-2019 +0 n  355 ac 57.8 % | mín 1.87:  +8.0 % z +1.89 racha  9.6 | est 1.95: +13.0 % z +2.91 racha  9.1 | seguidas 5 días 53 % meses 56 % | directa 1.88: +8.7 % | est llega a la mín 97 %
+2022-2026 +5 n  117 ac 74.4 % | mín 1.48: +10.1 % z +1.67 racha  4.9 | est 1.45:  +7.5 % z +1.28 racha  5.5 | seguidas 4 días 64 % meses 73 % | directa 1.46: +8.3 % | est llega a la mín 7 %
+2022-2026 +3 n  117 ac 71.6 % | mín 1.60: +14.4 % z +2.26 racha  4.4 | est 1.59: +13.6 % z +2.16 racha  4.4 | seguidas 4 días 72 % meses 80 % | directa 1.60: +14.6 % | est llega a la mín 44 %
+2022-2026 +0 n  117 ac 61.2 % | mín 1.87: +14.3 % z +1.80 racha  6.3 | est 1.91: +16.9 % z +2.08 racha  6.2 | seguidas 4 días 58 % meses 60 % | directa 1.91: +16.9 % | est llega a la mín 94 %
+TODO      +5 n  864 ac 69.9 % | mín 1.48:  +3.4 % z +1.47 racha 27.3 | est 1.45:  +1.2 % z +0.51 racha 32.3 | seguidas 6 días 57 % meses 61 % | directa 1.44: +0.9 % | est llega a la mín 12 %
+TODO      +3 n  864 ac 64.7 % | mín 1.60:  +3.4 % z +1.34 racha 30.0 | est 1.59:  +3.1 % z +1.20 racha 30.4 | seguidas 6 días 60 % meses 64 % | directa 1.59: +2.8 % | est llega a la mín 50 %
+TODO      +0 n  864 ac 55.5 % | mín 1.87:  +3.7 % z +1.27 racha 25.9 | est 1.95:  +8.1 % z +2.61 racha 20.6 | seguidas 6 días 50 % meses 55 % | directa 1.89: +4.6 % | est llega a la mín 97 %
+
+===== calor n 847 · línea entera 47 %
+2011-2015 -2 n  267 ac 77.9 % | mín 1.43: +11.4 % z +3.07 racha  6.1 | est 1.33:  +3.1 % z +0.90 racha  7.5 | seguidas 4 días 73 % meses 69 % | directa 1.34: +3.9 % | est llega a la mín 0 %
+2011-2015 -1 n  267 ac 67.4 % | mín 1.63:  +9.9 % z +2.12 racha  7.7 | est 1.53:  +3.0 % z +0.68 racha  9.2 | seguidas 4 días 64 % meses 59 % | directa 1.55: +3.9 % | est llega a la mín 10 %
+2011-2015 -0 n  267 ac 56.2 % | mín 1.90:  +6.7 % z +1.23 racha 11.9 | est 1.82:  +1.9 % z +0.36 racha 15.1 | seguidas 5 días 50 % meses 38 % | directa 1.83: +2.4 % | est llega a la mín 33 %
+2016-2019 -2 n  191 ac 73.3 % | mín 1.43:  +4.8 % z +1.12 racha  4.1 | est 1.33:  -2.4 % z -0.60 racha  7.4 | seguidas 4 días 69 % meses 61 % | directa 1.34: -1.6 % | est llega a la mín 1 %
+2016-2019 -1 n  191 ac 64.4 % | mín 1.63:  +5.0 % z +0.90 racha  8.8 | est 1.54:  -0.9 % z -0.18 racha 12.4 | seguidas 4 días 58 % meses 65 % | directa 1.56: +0.2 % | est llega a la mín 15 %
+2016-2019 -0 n  191 ac 54.5 % | mín 1.90:  +3.5 % z +0.49 racha 11.6 | est 1.83:  -0.8 % z -0.12 racha 14.5 | seguidas 5 días 48 % meses 57 % | directa 1.84: +0.0 % | est llega a la mín 37 %
+2021-2023 -2 n  199 ac 75.9 % | mín 1.43:  +8.5 % z +1.93 racha  5.4 | est 1.33:  +0.6 % z +0.16 racha  6.2 | seguidas 3 días 65 % meses 67 % | directa 1.34: +1.6 % | est llega a la mín 2 %
+2021-2023 -1 n  199 ac 65.8 % | mín 1.63:  +7.3 % z +1.08 racha 11.2 | est 1.54:  +0.7 % z +0.12 racha 12.6 | seguidas 6 días 59 % meses 67 % | directa 1.55: +1.9 % | est llega a la mín 10 %
+2021-2023 -0 n  199 ac 58.3 % | mín 1.90: +10.8 % z +1.38 racha 13.3 | est 1.83:  +5.5 % z +0.75 racha 14.4 | seguidas 10 días 48 % meses 56 % | directa 1.84: +6.6 % | est llega a la mín 33 %
+2024-2026 -2 n  190 ac 74.2 % | mín 1.43:  +6.1 % z +1.34 racha  8.3 | est 1.33:  -1.9 % z -0.44 racha 10.2 | seguidas 4 días 65 % meses 50 % | directa 1.35: -0.4 % | est llega a la mín 1 %
+2024-2026 -1 n  190 ac 67.4 % | mín 1.63:  +9.8 % z +1.79 racha  6.7 | est 1.53:  +2.8 % z +0.54 racha 10.3 | seguidas 4 días 58 % meses 57 % | directa 1.56: +4.7 % | est llega a la mín 9 %
+2024-2026 -0 n  190 ac 61.1 % | mín 1.90: +16.0 % z +2.30 racha 10.8 | est 1.82: +10.4 % z +1.60 racha 12.9 | seguidas 4 días 51 % meses 71 % | directa 1.85: +12.2 % | est llega a la mín 29 %
+TODO      -2 n  847 ac 75.6 % | mín 1.43:  +8.1 % z +3.82 racha  8.4 | est 1.33:  +0.2 % z +0.08 racha 14.5 | seguidas 4 días 69 % meses 63 % | directa 1.34: +1.2 % | est llega a la mín 1 %
+TODO      -1 n  847 ac 66.4 % | mín 1.63:  +8.2 % z +2.93 racha 12.7 | est 1.54:  +1.5 % z +0.58 racha 20.1 | seguidas 6 días 60 % meses 62 % | directa 1.55: +2.8 % | est llega a la mín 11 %
+TODO      -0 n  847 ac 57.4 % | mín 1.90:  +9.0 % z +2.68 racha 16.7 | est 1.82:  +4.1 % z +1.26 racha 20.8 | seguidas 10 días 49 % meses 52 % | directa 1.84: +5.0 % | est llega a la mín 33 %
+
+===== raro n 168 · línea entera 15 %
+2024      +2 n   49 ac 75.5 % | mín 1.47: +11.0 % z +1.32 racha  3.6 | est 1.51: +13.6 % z +1.58 racha  3.6 | seguidas 3 días 65 % meses 80 % | directa 1.41: +6.7 % | est llega a la mín 88 %
+2024      +1 n   49 ac 69.4 % | mín 1.61: +11.7 % z +1.24 racha  4.6 | est 1.67: +16.2 % z +1.64 racha  4.4 | seguidas 3 días 61 % meses 80 % | directa 1.55: +7.8 % | est llega a la mín 88 %
+2024      +0 n   49 ac 65.3 % | mín 1.80: +17.6 % z +1.44 racha  5.6 | est 1.89: +23.4 % z +1.82 racha  5.4 | seguidas 4 días 61 % meses 80 % | directa 1.74: +14.1 % | est llega a la mín 90 %
+2025      +2 n   89 ac 79.8 % | mín 1.47: +17.3 % z +2.35 racha  2.4 | est 1.55: +24.1 % z +3.00 racha  2.0 | seguidas 2 días 68 % meses 80 % | directa 1.39: +11.0 % | est llega a la mín 78 %
+2025      +1 n   89 ac 73.0 % | mín 1.61: +17.6 % z +2.25 racha  3.3 | est 1.73: +25.5 % z +2.88 racha  2.9 | seguidas 2 días 61 % meses 100 % | directa 1.53: +11.5 % | est llega a la mín 83 %
+2025      +0 n   89 ac 64.0 % | mín 1.80: +15.3 % z +1.52 racha  4.4 | est 1.95: +23.5 % z +2.05 racha  4.3 | seguidas 4 días 58 % meses 60 % | directa 1.71: +9.8 % | est llega a la mín 83 %
+2026      +2 n   30 ac 73.3 % | mín 1.47:  +7.8 % z +0.57 racha  3.6 | est 1.56: +15.0 % z +1.01 racha  3.5 | seguidas 2 días 67 % meses 67 % | directa 1.49: +9.5 % | est llega a la mín 97 %
+2026      +1 n   30 ac 63.3 % | mín 1.61:  +2.0 % z +0.10 racha  5.6 | est 1.73: +10.2 % z +0.49 racha  5.0 | seguidas 5 días 50 % meses 67 % | directa 1.64: +4.1 % | est llega a la mín 97 %
+2026      +0 n   30 ac 63.3 % | mín 1.80: +14.0 % z +0.66 racha  5.0 | est 1.96: +24.5 % z +1.05 racha  5.0 | seguidas 5 días 50 % meses 67 % | directa 1.85: +17.0 % | est llega a la mín 97 %
+TODO      +2 n  168 ac 77.4 % | mín 1.47: +13.7 % z +2.59 racha  3.6 | est 1.54: +19.4 % z +3.36 racha  3.6 | seguidas 3 días 67 % meses 77 % | directa 1.42: +9.5 % | est llega a la mín 84 %
+TODO      +1 n  168 ac 70.2 % | mín 1.61: +13.1 % z +2.16 racha  5.6 | est 1.71: +20.1 % z +3.00 racha  5.0 | seguidas 5 días 59 % meses 85 % | directa 1.56: +9.1 % | est llega a la mín 87 %
+TODO      +0 n  168 ac 64.3 % | mín 1.80: +15.7 % z +2.11 racha  5.6 | est 1.94: +23.7 % z +2.85 racha  5.4 | seguidas 5 días 58 % meses 69 % | directa 1.75: +12.4 % | est llega a la mín 88 %
+
+===== contra n 286 · línea entera 17 %
+2024      +2 n  112 ac 78.6 % | mín 1.45: +13.9 % z +2.47 racha  4.1 | est 1.51: +18.1 % z +3.09 racha  4.0 | seguidas 3 días 71 % meses 75 % | directa 1.41: +11.0 % | est llega a la mín 92 %
+2024      +1 n  112 ac 74.1 % | mín 1.58: +17.1 % z +2.56 racha  3.8 | est 1.67: +23.8 % z +3.38 racha  3.7 | seguidas 3 días 71 % meses 75 % | directa 1.55: +15.1 % | est llega a la mín 94 %
+2024      +0 n  112 ac 67.9 % | mín 1.75: +18.8 % z +2.38 racha  3.5 | est 1.89: +27.9 % z +3.27 racha  3.3 | seguidas 3 días 69 % meses 75 % | directa 1.74: +18.4 % | est llega a la mín 95 %
+2025      +2 n  111 ac 77.5 % | mín 1.45: +12.3 % z +2.27 racha  3.2 | est 1.53: +18.3 % z +2.95 racha  3.0 | seguidas 3 días 71 % meses 100 % | directa 1.39: +7.8 % | est llega a la mín 81 %
+2025      +1 n  111 ac 72.1 % | mín 1.58: +13.9 % z +2.15 racha  4.0 | est 1.70: +22.9 % z +3.12 racha  3.7 | seguidas 3 días 69 % meses 75 % | directa 1.53: +10.0 % | est llega a la mín 89 %
+2025      +0 n  111 ac 64.0 % | mín 1.75: +11.9 % z +1.39 racha  7.2 | est 1.92: +23.0 % z +2.47 racha  5.1 | seguidas 5 días 60 % meses 75 % | directa 1.71: +9.7 % | est llega a la mín 89 %
+2026      +2 n   63 ac 77.8 % | mín 1.45: +12.8 % z +1.62 racha  3.7 | est 1.55: +20.0 % z +2.43 racha  3.3 | seguidas 2 días 72 % meses 100 % | directa 1.48: +14.1 % | est llega a la mín 100 %
+2026      +1 n   63 ac 76.2 % | mín 1.58: +20.4 % z +2.36 racha  3.9 | est 1.72: +30.5 % z +3.32 racha  3.1 | seguidas 2 días 80 % meses 100 % | directa 1.62: +23.1 % | est llega a la mín 100 %
+2026      +0 n   63 ac 74.6 % | mín 1.75: +30.6 % z +3.12 racha  3.2 | est 1.94: +44.4 % z +4.19 racha  2.1 | seguidas 2 días 80 % meses 100 % | directa 1.83: +35.6 % | est llega a la mín 100 %
+TODO      +2 n  286 ac 78.0 % | mín 1.45: +13.1 % z +3.71 racha  4.1 | est 1.52: +18.6 % z +4.92 racha  4.0 | seguidas 3 días 71 % meses 90 % | directa 1.42: +10.5 % | est llega a la mín 90 %
+TODO      +1 n  286 ac 73.8 % | mín 1.58: +16.6 % z +4.07 racha  4.0 | est 1.69: +25.0 % z +5.65 racha  3.7 | seguidas 3 días 72 % meses 80 % | directa 1.56: +14.9 % | est llega a la mín 93 %
+TODO      +0 n  286 ac 67.8 % | mín 1.75: +18.7 % z +3.73 racha  7.2 | est 1.91: +29.6 % z +5.45 racha  5.1 | seguidas 5 días 68 % meses 80 % | directa 1.75: +18.8 % | est llega a la mín 94 %
+
+===== suma n 217 · línea entera 14 %
+2024      +2 n   98 ac 80.6 % | mín 1.48: +19.3 % z +3.92 racha  2.6 | est 1.50: +20.7 % z +4.16 racha  2.5 | seguidas 2 días 76 % meses 80 % | directa 1.41: +13.1 % | est llega a la mín 85 %
+2024      +1 n   98 ac 78.6 % | mín 1.59: +24.9 % z +4.42 racha  2.2 | est 1.67: +30.5 % z +5.17 racha  2.0 | seguidas 2 días 74 % meses 80 % | directa 1.54: +21.1 % | est llega a la mín 92 %
+2024      +0 n   98 ac 69.4 % | mín 1.78: +23.5 % z +2.85 racha  4.2 | est 1.88: +30.0 % z +3.47 racha  4.1 | seguidas 4 días 69 % meses 80 % | directa 1.73: +20.3 % | est llega a la mín 91 %
+2025      +2 n   72 ac 73.6 % | mín 1.48:  +8.9 % z +1.29 racha  2.5 | est 1.52: +10.0 % z +1.42 racha  2.5 | seguidas 2 días 64 % meses 100 % | directa 1.39: +2.4 % | est llega a la mín 82 %
+2025      +1 n   72 ac 72.2 % | mín 1.59: +14.8 % z +1.96 racha  2.4 | est 1.69: +19.8 % z +2.49 racha  2.3 | seguidas 2 días 72 % meses 100 % | directa 1.53: +10.3 % | est llega a la mín 92 %
+2025      +0 n   72 ac 68.1 % | mín 1.78: +21.1 % z +2.18 racha  5.9 | est 1.90: +26.7 % z +2.61 racha  5.6 | seguidas 4 días 67 % meses 75 % | directa 1.71: +16.7 % | est llega a la mín 83 %
+2026      +2 n   47 ac 76.6 % | mín 1.48: +13.4 % z +1.69 racha  4.2 | est 1.54: +17.7 % z +2.19 racha  3.9 | seguidas 3 días 72 % meses 67 % | directa 1.46: +11.4 % | est llega a la mín 98 %
+2026      +1 n   47 ac 66.0 % | mín 1.59:  +4.9 % z +0.55 racha  7.2 | est 1.71: +12.5 % z +1.34 racha  5.7 | seguidas 4 días 68 % meses 67 % | directa 1.61: +5.5 % | est llega a la mín 100 %
+2026      +0 n   47 ac 61.7 % | mín 1.78:  +9.8 % z +0.79 racha  8.8 | est 1.94: +18.8 % z +1.41 racha  7.3 | seguidas 4 días 68 % meses 67 % | directa 1.81: +10.7 % | est llega a la mín 100 %
+TODO      +2 n  217 ac 77.4 % | mín 1.48: +14.6 % z +3.98 racha  4.2 | est 1.52: +16.5 % z +4.45 racha  3.9 | seguidas 3 días 71 % meses 83 % | directa 1.41: +9.2 % | est llega a la mín 87 %
+TODO      +1 n  217 ac 73.7 % | mín 1.59: +17.2 % z +4.06 racha  7.1 | est 1.68: +23.1 % z +5.23 racha  5.7 | seguidas 4 días 72 % meses 83 % | directa 1.55: +14.1 % | est llega a la mín 94 %
+TODO      +0 n  217 ac 67.3 % | mín 1.78: +19.8 % z +3.46 racha  8.8 | est 1.90: +26.5 % z +4.41 racha  7.3 | seguidas 4 días 68 % meses 75 % | directa 1.74: +17.0 % | est llega a la mín 90 %
+
+===== primavera n 228 · línea entera 25 %
+2021-2023 +2 n  126 ac 77.0 % | mín 1.52: +17.0 % z +2.44 racha  5.0 | est 1.52: +17.2 % z +2.45 racha  5.0 | seguidas 3 días 75 % meses 80 % | directa 1.50: +15.3 % | est llega a la mín 52 %
+2021-2023 +1 n  126 ac 73.0 % | mín 1.64: +19.7 % z +2.58 racha  6.4 | est 1.68: +23.3 % z +2.93 racha  6.3 | seguidas 5 días 67 % meses 80 % | directa 1.65: +20.9 % | est llega a la mín 86 %
+2021-2023 +0 n  126 ac 64.3 % | mín 1.84: +18.3 % z +2.21 racha  9.4 | est 1.97: +27.6 % z +3.10 racha  9.0 | seguidas 9 días 65 % meses 80 % | directa 1.92: +24.0 % | est llega a la mín 91 %
+2024-2025 +2 n  102 ac 68.6 % | mín 1.52:  +4.3 % z +0.59 racha  8.3 | est 1.49:  +2.3 % z +0.32 racha  8.5 | seguidas 3 días 59 % meses 50 % | directa 1.44: -1.2 % | est llega a la mín 38 %
+2024-2025 +1 n  102 ac 65.7 % | mín 1.64:  +7.7 % z +0.98 racha  7.2 | est 1.65:  +8.3 % z +1.05 racha  7.0 | seguidas 4 días 54 % meses 75 % | directa 1.58: +4.0 % | est llega a la mín 56 %
+2024-2025 +0 n  102 ac 59.8 % | mín 1.84: +10.0 % z +1.10 racha  7.1 | est 1.91: +14.1 % z +1.48 racha  6.4 | seguidas 4 días 52 % meses 75 % | directa 1.80: +7.7 % | est llega a la mín 73 %
+TODO      +2 n  228 ac 73.2 % | mín 1.52: +11.3 % z +2.23 racha  8.3 | est 1.51: +10.5 % z +2.08 racha  8.5 | seguidas 3 días 67 % meses 67 % | directa 1.47: +7.9 % | est llega a la mín 46 %
+TODO      +1 n  228 ac 69.7 % | mín 1.64: +14.4 % z +2.58 racha  7.2 | est 1.67: +16.6 % z +2.91 racha  7.0 | seguidas 5 días 61 % meses 78 % | directa 1.62: +13.3 % | est llega a la mín 72 %
+TODO      +0 n  228 ac 62.3 % | mín 1.84: +14.6 % z +2.38 racha  9.4 | est 1.95: +21.6 % z +3.31 racha  9.0 | seguidas 9 días 59 % meses 78 % | directa 1.87: +16.7 % | est llega a la mín 83 %
+
+===== cero n 422 · línea entera 28 %
+2006-2014 -7 n   86 ac 70.9 % | mín 1.40:  -0.7 % z -0.09 racha  4.2 | est 1.42:  +0.6 % z +0.08 racha  4.2 | seguidas 3 días 66 % meses 55 % | directa 1.43: +1.5 % | est llega a la mín 100 %
+2006-2014 -3 n   86 ac 62.8 % | mín 1.60:  +0.5 % z +0.06 racha  7.2 | est 1.66:  +4.3 % z +0.52 racha  6.3 | seguidas 4 días 60 % meses 59 % | directa 1.68: +5.6 % | est llega a la mín 100 %
+2006-2014 -0 n   86 ac 58.1 % | mín 1.78:  +3.5 % z +0.36 racha  8.2 | est 1.92: +11.2 % z +1.09 racha  6.1 | seguidas 4 días 58 % meses 50 % | directa 1.93: +12.2 % | est llega a la mín 100 %
+2015-2019 -7 n   86 ac 82.6 % | mín 1.40: +15.6 % z +3.08 racha  3.2 | est 1.42: +17.2 % z +3.35 racha  3.2 | seguidas 2 días 80 % meses 75 % | directa 1.43: +18.3 % | est llega a la mín 100 %
+2015-2019 -3 n   86 ac 72.1 % | mín 1.60: +15.3 % z +2.27 racha  4.0 | est 1.66: +20.0 % z +2.84 racha  3.3 | seguidas 2 días 71 % meses 75 % | directa 1.68: +21.5 % | est llega a la mín 100 %
+2015-2019 -0 n   86 ac 65.1 % | mín 1.78: +15.9 % z +1.83 racha  7.5 | est 1.92: +24.8 % z +2.65 racha  6.6 | seguidas 4 días 63 % meses 69 % | directa 1.93: +25.8 % | est llega a la mín 100 %
+2020-2026 -7 n  250 ac 81.2 % | mín 1.40: +13.7 % z +3.79 racha  5.2 | est 1.41: +14.7 % z +4.03 racha  4.8 | seguidas 4 días 75 % meses 72 % | directa 1.43: +15.8 % | est llega a la mín 83 %
+2020-2026 -3 n  250 ac 73.2 % | mín 1.60: +17.1 % z +4.04 racha  5.2 | est 1.66: +21.2 % z +4.84 racha  5.0 | seguidas 4 días 70 % meses 64 % | directa 1.68: +22.7 % | est llega a la mín 96 %
+2020-2026 -0 n  250 ac 65.2 % | mín 1.78: +16.1 % z +3.14 racha  6.1 | est 1.91: +24.5 % z +4.47 racha  5.5 | seguidas 4 días 62 % meses 60 % | directa 1.92: +25.3 % | est llega a la mín 100 %
+TODO      -7 n  422 ac 79.4 % | mín 1.40: +11.1 % z +3.92 racha  5.2 | est 1.42: +12.4 % z +4.28 racha  4.8 | seguidas 4 días 74 % meses 67 % | directa 1.43: +13.4 % | est llega a la mín 90 %
+TODO      -3 n  422 ac 70.9 % | mín 1.60: +13.4 % z +3.98 racha  7.2 | est 1.66: +17.5 % z +5.04 racha  6.3 | seguidas 4 días 67 % meses 65 % | directa 1.68: +18.9 % | est llega a la mín 98 %
+TODO      -0 n  422 ac 63.7 % | mín 1.78: +13.5 % z +3.32 racha  8.2 | est 1.91: +21.8 % z +5.03 racha  6.6 | seguidas 4 días 61 % meses 59 % | directa 1.93: +22.7 % | est llega a la mín 100 %
+
+##### CRITERIO
+  viento    3 frente a 5: mín gana en 1/3 épocas, est en 3/3 · racha +10 % (mín) -6 % (est) → no cambia · diferencia mín +0.1 z +0.05 · est +1.9 z +1.63
+  viento    0 frente a 5: mín gana en 1/3 épocas, est en 3/3 · racha -5 % (mín) -36 % (est) → no cambia · diferencia mín +0.4 z +0.19 · est +6.9 z +3.22
+  viento    0 frente a 3: mín gana en 1/3 épocas, est en 3/3 · racha -14 % (mín) -32 % (est) → no cambia · diferencia mín +0.3 z +0.20 · est +5.0 z +3.02
+→ viento: primer escalón 5
+  calor     1 frente a 2: mín gana en 2/4 épocas, est en 3/4 · racha +52 % (mín) +39 % (est) → no cambia · diferencia mín +0.1 z +0.06 · est +1.4 z +0.87
+  calor     0 frente a 2: mín gana en 2/4 épocas, est en 3/4 · racha +99 % (mín) +44 % (est) → no cambia · diferencia mín +1.0 z +0.39 · est +3.9 z +1.66
+  calor     0 frente a 1: mín gana en 2/4 épocas, est en 3/4 · racha +31 % (mín) +4 % (est) → no cambia · diferencia mín +0.9 z +0.47 · est +2.5 z +1.45
+→ calor: primer escalón 2
+  raro      1 frente a 2: mín gana en 2/3 épocas, est en 2/3 · racha +55 % (mín) +40 % (est) → no cambia · diferencia mín -0.7 z -0.23 · est +0.7 z +0.21
+  raro      0 frente a 2: mín gana en 2/3 épocas, est en 2/3 · racha +56 % (mín) +52 % (est) → no cambia · diferencia mín +2.0 z +0.46 · est +4.2 z +0.87
+  raro      0 frente a 1: mín gana en 2/3 épocas, est en 2/3 · racha +1 % (mín) +9 % (est) → no cambia · diferencia mín +2.6 z +0.93 · est +3.6 z +1.12
+→ raro: primer escalón 2
+  contra    1 frente a 2: mín gana en 3/3 épocas, est en 3/3 · racha -1 % (mín) -7 % (est) → CAMBIA · diferencia mín +3.5 z +1.96 · est +6.4 z +3.44
+  contra    0 frente a 2: mín gana en 2/3 épocas, est en 3/3 · racha +77 % (mín) +28 % (est) → no cambia · diferencia mín +5.6 z +1.68 · est +11.1 z +3.08
+  contra    0 frente a 1: mín gana en 2/3 épocas, est en 3/3 · racha +79 % (mín) +38 % (est) → no cambia · diferencia mín +2.1 z +0.82 · est +4.7 z +1.67
+→ contra: primer escalón 1
+  suma      1 frente a 2: mín gana en 2/3 épocas, est en 2/3 · racha +72 % (mín) +46 % (est) → no cambia · diferencia mín +2.7 z +1.35 · est +6.6 z +3.11
+  suma      0 frente a 2: mín gana en 2/3 épocas, est en 3/3 · racha +111 % (mín) +88 % (est) → no cambia · diferencia mín +5.2 z +1.25 · est +10.0 z +2.25
+  suma      0 frente a 1: mín gana en 2/3 épocas, est en 2/3 · racha +23 % (mín) +29 % (est) → no cambia · diferencia mín +2.5 z +0.76 · est +3.4 z +0.97
+→ suma: primer escalón 2
+  primavera 1 frente a 2: mín gana en 2/2 épocas, est en 2/2 · racha -13 % (mín) -17 % (est) → CAMBIA · diferencia mín +3.0 z +1.55 · est +6.0 z +2.99
+  primavera 0 frente a 2: mín gana en 2/2 épocas, est en 2/2 · racha +13 % (mín) +6 % (est) → CAMBIA · diferencia mín +3.3 z +0.90 · est +11.0 z +2.92
+  primavera 0 frente a 1: mín gana en 1/2 épocas, est en 2/2 · racha +30 % (mín) +29 % (est) → no cambia · diferencia mín +0.2 z +0.08 · est +5.0 z +1.63
+→ primavera: primer escalón 1
+  cero      3 frente a 7: mín gana en 2/3 épocas, est en 3/3 · racha +38 % (mín) +31 % (est) → no cambia · diferencia mín +2.2 z +1.11 · est +5.2 z +2.48
+  cero      0 frente a 7: mín gana en 3/3 épocas, est en 3/3 · racha +57 % (mín) +36 % (est) → no cambia · diferencia mín +2.3 z +0.75 · est +9.5 z +2.85
+  cero      0 frente a 3: mín gana en 2/3 épocas, est en 3/3 · racha +14 % (mín) +4 % (est) → no cambia · diferencia mín +0.1 z +0.05 · est +4.3 z +1.83
+→ cero: primer escalón 7

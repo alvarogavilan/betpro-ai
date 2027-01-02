@@ -1,0 +1,75 @@
+coeficientes mezcla precio/Elo [0.898 0.123] variantes 73
+S1  n  129 ROI   -8.2 z -1.67 c 1.17 | n   28 ROI  -13.6 z -1.29 c 1.20 (poca muestra)
+S2  n  152 ROI   +0.8 z +0.15 c 1.38 | n   90 ROI   -2.5 z -0.43 c 1.39 (poca muestra)
+S3  n  201 ROI   -5.7 z -2.19 c 1.58 | n  172 ROI   -5.8 z -2.03 c 1.59 
+S4  n  101 ROI   +2.0 z +0.23 c 1.75 | n   83 ROI  -19.3 z -19.32 c 1.76 (poca muestra)
+S5  n  147 ROI  -10.6 z -1.22 c 1.92 | n  106 ROI   +3.8 z +0.65 c 1.93 
+S6  n  201 ROI   -8.8 z -2.51 c 2.27 | n  172 ROI   -7.6 z -1.90 c 2.26 
+S7  n  152 ROI  -23.1 z -2.12 c 2.90 | n   90 ROI  -14.5 z -1.31 c 2.85 (poca muestra)
+S8  n  129 ROI   +0.1 z +0.01 c 5.29 | n   28 ROI  +55.0 z +0.96 c 4.58 (poca muestra)
+H1  n  144 ROI  -11.4 z -0.91 c 1.82 | n   97 ROI   -4.4 z -0.56 c 1.87 (poca muestra)
+H2  n  184 ROI  -11.8 z -1.53 c 2.40 | n  212 ROI   -4.0 z -4.04 c 2.44 
+H3  n  144 ROI   -4.3 z -0.32 c 1.92 | n   97 ROI  -11.5 z -1.58 c 1.85 (poca muestra)
+H4  n  184 ROI   -3.6 z -0.79 c 1.53 | n  212 ROI   -9.0 z -9.17 c 1.51 
+L1  n  629 ROI  -12.5 z -3.62 c 2.28 | n  396 ROI   -1.5 z -0.21 c 2.06 
+L2  n  629 ROI   -3.1 z -0.74 c 2.17 | n  396 ROI   -8.9 z -2.57 c 1.97 
+E1  n  312 ROI   -5.4 z -1.55 c 2.21 | n  280 ROI   -3.8 z -0.46 c 2.39 
+E4  n  199 ROI   -3.3 z -0.75 c 2.26 | n  280 ROI   -3.8 z -0.46 c 2.39 
+E2  n  241 ROI   -5.7 z -1.15 c 2.32 | n  229 ROI   -2.8 z -0.25 c 2.48 
+E5  n  152 ROI   -2.5 z -0.37 c 2.37 | n  229 ROI   -2.8 z -0.25 c 2.48 
+E3  n  186 ROI   -2.7 z -0.46 c 2.45 | n  187 ROI   -0.1 z -0.01 c 2.58 
+E6  n  124 ROI   -0.9 z -0.11 c 2.47 | n  187 ROI   -0.1 z -0.01 c 2.58 
+B1  n   28 ROI  -21.5 z -1.06 c 3.00 | n   24 ROI  -20.4 z -0.81 c 3.37 (poca muestra)
+B2  n   10 ROI  -67.5 z -3.67 c 3.23 | n   10 ROI   +2.5 z +0.14 c 3.61 (poca muestra)
+K1  n   24 ROI  +14.7 z +0.68 c 1.87 | n   25 ROI  -19.1 z -1.20 c 1.93 (poca muestra)
+K2  n    2 ROI -100.0 z  +nan c 2.02 | n    3 ROI  -16.7 z -0.21 c 2.40 (poca muestra)
+F1  n   13 ROI  -30.4 z -2.36 c 1.97 | n    5 ROI  +38.2 z +11.45 c 1.70 (poca muestra)
+F2  n   13 ROI   -9.2 z -0.54 c 2.32 | n    5 ROI  -56.0 z -4.50 c 2.18 (poca muestra)
+F3  n    8 ROI   -2.1 z -1.07 c 1.83 | n    3 ROI   +7.3 z +0.36 c 1.61 (poca muestra)
+F4  n    8 ROI  -39.5 z -4.28 c 2.39 | n    3 ROI  -26.7 z -0.77 c 2.23 (poca muestra)
+F5  n  247 ROI  +17.8 z +2.12 c 2.00 | n  235 ROI   -9.6 z -2.55 c 1.98 
+F6  n  247 ROI  -27.8 z -3.26 c 2.04 | n  235 ROI   -6.9 z -1.32 c 1.99 
+F7  n   11 ROI  +33.0 z +2.34 c 2.29 | n   11 ROI  -49.9 z -9.80 c 1.94 (poca muestra)
+F8  n   11 ROI  -61.1 z -5.05 c 2.08 | n   11 ROI  +41.9 z +4.36 c 2.01 (poca muestra)
+C1  n   14 ROI   +0.9 z +0.03 c 2.05 | n    0 ROI   +nan z  +nan c nan (poca muestra)
+C2  n   14 ROI   +5.7 z +0.16 c 1.97 | n    0 ROI   +nan z  +nan c nan (poca muestra)
+C3  n  191 ROI   -9.8 z -2.52 c 1.82 | n  215 ROI   -7.3 z -1.07 c 1.80 
+C4  n  191 ROI   -2.1 z -0.34 c 2.23 | n  215 ROI   -5.9 z -0.72 c 2.20 
+C5  n   98 ROI   +1.2 z +0.88 c 1.53 | n  120 ROI   +4.2 z +0.67 c 1.54 (poca muestra)
+C6  n   98 ROI  -18.7 z -3.26 c 2.63 | n  120 ROI  -21.6 z -1.43 c 2.68 (poca muestra)
+N1  n  231 ROI   -0.5 z -0.12 c 1.37 | n   17 ROI  -24.7 z -1.40 c 1.61 (poca muestra)
+N2  n  231 ROI  -23.0 z -2.06 c 3.67 | n   17 ROI  +17.2 z +1.06 c 2.28 (poca muestra)
+N3  n   25 ROI  -40.8 z -2.64 c 2.20 | n   23 ROI  +48.1 z +1.49 c 2.29 (poca muestra)
+N4  n   25 ROI   +3.2 z +0.19 c 1.87 | n   23 ROI  -26.5 z -1.81 c 1.72 (poca muestra)
+T1  n  101 ROI   +3.7 z +0.93 c 1.48 | n   23 ROI   +4.7 z +4908923593833840.00 c 1.55 (poca muestra)
+T2  n  101 ROI  -26.3 z -2.91 c 2.89 | n   23 ROI  -35.3 z -12204754990174046.00 c 2.46 (poca muestra)
+T3  n  205 ROI   -0.6 z -0.08 c 1.44 | n    7 ROI  -74.3 z -23418718062326580.00 c 1.60 (poca muestra)
+T4  n  205 ROI  -12.9 z -0.93 c 3.24 | n    7 ROI +122.9 z +12910318931795422.00 c 2.50 (poca muestra)
+T5  n  197 ROI  -11.6 z -2.45 c 1.48 | n  247 ROI   -9.7 z -4.25 c 1.55 
+T6  n  197 ROI   +1.0 z +0.09 c 3.04 | n  247 ROI   -0.3 z -0.05 c 2.51 
+T7  n   80 ROI   +1.9 z +0.40 c 1.52 | n   96 ROI   -4.2 z -2.46 c 1.55 (poca muestra)
+T8  n   80 ROI  -25.7 z -2.02 c 2.79 | n   96 ROI   -5.5 z -0.53 c 2.52 (poca muestra)
+M1  n    0 ROI   +nan z  +nan c nan | n    0 ROI   +nan z  +nan c nan (poca muestra)
+M2  n    0 ROI   +nan z  +nan c nan | n    0 ROI   +nan z  +nan c nan (poca muestra)
+X1  n  106 ROI   -7.7 z -0.99 c 1.62 | n  119 ROI  -12.6 z -3.84 c 1.58 
+X2  n  123 ROI   -9.0 z -2.86 c 2.50 | n  139 ROI   -2.9 z -0.85 c 2.35 
+X3  n   54 ROI   -2.9 z -0.17 c 2.08 | n   83 ROI  -25.7 z -3.44 c 2.22 (poca muestra)
+X4  n   73 ROI   -5.3 z -0.35 c 1.42 | n  100 ROI  -18.4 z -3.27 c 1.51 (poca muestra)
+I1  n   46 ROI   +7.4 z +0.60 c 1.83 | n   23 ROI  +27.3 z +1.80 c 1.83 (poca muestra)
+I2  n   46 ROI  -24.4 z -1.98 c 1.83 | n   23 ROI  -44.3 z -2.93 c 1.83 (poca muestra)
+I3  n   34 ROI   -3.1 z -0.22 c 1.83 | n   22 ROI   -0.2 z -0.01 c 1.83 (poca muestra)
+P1  n  170 ROI   -3.0 z -0.36 c 1.85 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+P2  n  170 ROI  -12.9 z -1.57 c 1.82 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+P3  n   89 ROI  -13.1 z -1.57 c 1.83 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+P4  n   89 ROI   -2.8 z -0.33 c 1.83 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+R1  n  105 ROI   +2.6 z +0.39 c 1.90 | n   91 ROI  -19.6 z -9.77 c 1.90 (poca muestra)
+R2  n  105 ROI  -11.4 z -1.42 c 2.43 | n   91 ROI  +12.1 z +1.64 c 2.05 (poca muestra)
+G1  n  209 ROI   -7.9 z -1.28 c 1.53 | n  302 ROI   -4.6 z -1.05 c 1.53 
+G2  n  209 ROI   -7.5 z -0.69 c 2.52 | n  302 ROI   -6.5 z -0.82 c 2.57 
+G3  n   46 ROI  -16.3 z -1.55 c 1.61 | n   70 ROI  -24.6 z -2.76 c 1.61 (poca muestra)
+G4  n   46 ROI   +7.6 z +0.42 c 2.24 | n   70 ROI  +17.9 z +1.50 c 2.25 (poca muestra)
+G5  n  136 ROI   +1.9 z +0.27 c 1.53 | n    0 ROI   +nan z  +nan c nan (poca muestra)
+G6  n  136 ROI  -15.3 z -1.19 c 2.61 | n    0 ROI   +nan z  +nan c nan (poca muestra)
+G7  n  192 ROI   +1.4 z +0.32 c 1.32 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+G8  n  192 ROI  -20.1 z -1.49 c 4.13 | n    1 ROI   +nan z  +nan c nan (poca muestra)
+PASAN []

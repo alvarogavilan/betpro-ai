@@ -44,7 +44,8 @@ export const REGLAS = {
     escalera: [{ puntos: 2, cuotaMin: 1.47, acierto: 70 }, { puntos: 1, cuotaMin: 1.61, acierto: 64 }, { puntos: 0, cuotaMin: 1.80, acierto: 57 }] },
   // Aciertos del contra: los de un partido cualquiera (67, 61 y 54 %) + un TERCIO de la ventaja vista (81, 75 y 69 %)
   contra: { est: 'BEISBOL_CONTRA', titulo: 'VIENTO EN CONTRA EN EL BÉISBOL', ico: '🌬️', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', horas: [2, 30], corte: -10,
-    escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 71 }, { puntos: 1, cuotaMin: 1.58, acierto: 65 }, { puntos: 0, cuotaMin: 1.75, acierto: 59 }] },
+    // 2/01/2027: primero +1 (a la cuota mínima gana más que +2 en las 3 épocas, +16,6 % frente a +13,1 %, con la misma mala racha)
+    escalera: [{ puntos: 1, cuotaMin: 1.58, acierto: 65 }, { puntos: 2, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.75, acierto: 59 }] },
   // Aciertos de la suma: los de un partido cualquiera (67, 61 y 54 %) + un TERCIO de la ventaja vista (78, 74 y 68 %), un punto menos
   suma: { est: 'BEISBOL_SUMA', titulo: 'VIENTO Y FRÍO EN EL BÉISBOL', ico: '🌬️', liga: 'college-baseball', nombre: 'Béisbol universitario de EE. UU. (NCAA)', ruta: 'Béisbol → NCAA', horas: [2, 30], corte: -1,
     escalera: [{ puntos: 2, cuotaMin: 1.48, acierto: 70 }, { puntos: 1, cuotaMin: 1.59, acierto: 65 }, { puntos: 0, cuotaMin: 1.78, acierto: 58 }] },
@@ -53,12 +54,14 @@ export const REGLAS = {
     escalera: [{ puntos: 2, cuotaMin: 1.48, acierto: 70 }, { puntos: 1, cuotaMin: 1.59, acierto: 65 }, { puntos: 0, cuotaMin: 1.78, acierto: 58 }] },
   // Aciertos: los de un partido cualquiera de pretemporada (65, 59 y 52 %) + un TERCIO de la ventaja vista (74, 70 y 63 %)
   primavera: { est: 'BEISBOL_PRIMAVERA', titulo: 'PRETEMPORADA DE LA MLB', ico: '🌵', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', horas: [1, 14], corte: -1, coef: [-0.1448, -0.4397, 0.5422, 1.3194],
-    escalera: [{ puntos: 2, cuotaMin: 1.52, acierto: 68 }, { puntos: 1, cuotaMin: 1.64, acierto: 63 }, { puntos: 0, cuotaMin: 1.84, acierto: 56 }] },
+    // 2/01/2027: primero +1 (+14,4 % frente a +11,3 %, más en las 2 épocas y menor racha mala)
+    escalera: [{ puntos: 1, cuotaMin: 1.64, acierto: 63 }, { puntos: 2, cuotaMin: 1.52, acierto: 68 }, { puntos: 0, cuotaMin: 1.84, acierto: 56 }] },
   viento: { est: 'BEISBOL_VIENTO', titulo: 'VIENTO EN EL BÉISBOL', ico: '🌬️', liga: 'mlb', nombre: 'MLB, partidos de primavera', ruta: 'Béisbol → MLB pretemporada', min: 6,
     escalera: [{ puntos: 2, cuotaMin: 1.35, acierto: 77 }, { puntos: 1, cuotaMin: 1.45, acierto: 71 }, { puntos: 0, cuotaMin: 1.65, acierto: 64 }] },
   // Aciertos del calor: normales + un TERCIO de la ventaja vista en 2011-26 (vistos 76, 69 y 60 %; un total cualquiera, 70, 61 y 51 %)
   calor: { est: 'BEISBOL_CALOR', titulo: 'CALOR EN EL BÉISBOL', ico: '☀️', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', mas: true, horas: [3, 32], coef: [-0.04668, 0.00156, 0.01414], corte: 0.1522,
-    escalera: [{ puntos: -2, cuotaMin: 1.43, acierto: 72 }, { puntos: -1, cuotaMin: 1.63, acierto: 63 }, { puntos: 0, cuotaMin: 1.90, acierto: 54 }] },
+    // 2/01/2027: mínimas para la línea bien redondeada (ver `normal`); con 9 pedía Más de 6,5 a 1,43 cuando pagan 1,33
+    escalera: [{ puntos: -2, cuotaMin: 1.45, acierto: 71 }, { puntos: -1, cuotaMin: 1.66, acierto: 62 }, { puntos: 0, cuotaMin: 1.93, acierto: 53 }] },
   // Campo propio (en papel): cada campo con su propio viento; aciertos normales (69, 61 y 52 %) + un TERCIO de la ventaja vista (75, 67 y 59 %)
   propio: { est: 'BEISBOL_PROPIO', titulo: 'VIENTO DE CADA CAMPO EN EL BÉISBOL', ico: '🧭', liga: 'mlb', nombre: 'MLB (béisbol de EE. UU.)', ruta: 'Béisbol → MLB', horas: [3, 32],
     escalera: [{ puntos: 2, cuotaMin: 1.45, acierto: 71 }, { puntos: 1, cuotaMin: 1.63, acierto: 63 }, { puntos: 0, cuotaMin: 1.91, acierto: 54 }] },
@@ -244,7 +247,9 @@ export async function buscar(clave, ahora = Date.now(), f = globalThis.fetch, lo
 }
 /** Líneas y cuotas tal como estaban al avisar: quedan en el libro para la revisión. */
 const casasDe = (it) => (it || []).slice(0, 4).map((o) => [o.provider?.name, o.overUnder, o.underOdds, o.open?.total?.american, o.open?.under?.american]);
-export function preparar(p) { const base = p.total > 0 ? Math.floor(p.total - 0.5) + 0.5 : null, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base == null ? null : base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
+/** Línea a ,5: con total entero, hacia abajo si se va al Menos y hacia ARRIBA si se va al Más (9 → 9,5): nunca mejor que la del mercado. */
+export const normal = (total, mas) => (mas ? Math.ceil(total - 0.5) : Math.floor(total - 0.5)) + 0.5;
+export function preparar(p) { const base = p.total > 0 ? normal(p.total, REGLAS[p.clave].mas) : null, pel = REGLAS[p.clave].escalera.map((e) => ({ ...e, linea: base == null ? null : base + e.puntos })); return { p, base, pel, elegida: pel[0] }; }
 /** El viento del vuelo en palabras: hacia dónde sopla y cuánto es lo normal allí. */
 const porQueViento = (p) => { const k = (v) => Math.round(Math.abs(v) * 1.609), l = (v) => (k(v) < 2 ? 'casi nada' : `${k(v)} km/h ${v > 0 ? 'hacia fuera' : 'en contra'}`); if (['contra', 'suma', 'propio'].includes(p.clave)) return p.dato < -1 ? `soplará en contra del bateador a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})` : `apenas empujará la bola, cuando lo normal ahí es ${l(p.normal)}`; return `empujará la bola hacia fuera a unos ${k(p.dato)} km/h (lo normal ahí es ${l(p.normal)})`; };
 const puesta = (R, e) => (e.linea == null ? (e.puntos ? `la línea normal + ${coma(e.puntos)}` : 'la línea normal') : coma(e.linea));
@@ -265,7 +270,7 @@ export function ficha(a, importe, ahora = new Date()) {
     resolver: { ...(m.linea == null ? { puntos: pel.map((e) => e.puntos) } : {}), evento: p.id, liga: R.liga, ...(R.mas ? { lado: 'OVER' } : {}), linea: m.linea, otras: pel.slice(1).map((e) => e.linea), dato: p.dato, total: p.total, ...(p.extra ? { sobra: p.sobra, ...p.extra } : {}) } };
 }
 /** Apunta la línea publicada después en un aviso que salió sin ella. */
-export function conLinea(r, total) { const b = Math.floor(total - 0.5) + 0.5, q = r.resolver, L = (q.puntos || [0]).map((x) => b + x); q.linea = L[0]; q.otras = L.slice(1); q.total = total; r.seleccion = r.seleccion.replace(/la línea normal( \+ [\d,]+)?/, coma(L[0])); return r; }
+export function conLinea(r, total) { const q = r.resolver, b = normal(total, q.lado === 'OVER'), L = (q.puntos || [0]).map((x) => b + x); q.linea = L[0]; q.otras = L.slice(1); q.total = total; r.seleccion = r.seleccion.replace(/la línea normal( \+ [\d,]+)?/, coma(L[0])); return r; }
 /** En primavera un partido cortado antes de 9 entradas se devuelve; en el universitario la paliza (7 entradas) cuenta. */
 export const nulo = (j, R) => R.liga === 'mlb' && Number(j?.header?.competitions?.[0]?.status?.period || 9) < 9;
 export async function avisar(libro, { ahora = new Date(), f = globalThis.fetch, enviar = enviarTelegram, id = () => ultimoId, prueba = false, log = console.log, sinc = sincronizar, pausa = (e) => enPausa(e) } = {}) {

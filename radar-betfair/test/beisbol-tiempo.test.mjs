@@ -23,6 +23,8 @@ test('viento: el signo es el bueno (sopla desde el centro del campo → en contr
 test('línea: mediana previa, sin las casas en directo', () => {
   assert.equal(totalDe([{ provider: { name: 'ESPN BET - Live Odds' }, overUnder: 5.5 }, { provider: { name: 'Bet 365' }, overUnder: 12 }]), 12); assert.equal(totalDe([]), null);
   assert.equal(preparar({ clave: 'frio', total: 12 }).base, 11.5); assert.equal(preparar({ clave: 'viento', total: 9.5 }).pel[0].linea, 11.5);
+  // total entero: el Menos baja a 11,5 y el Más SUBE a 9,5 (2/01/2027)
+  assert.equal(preparar({ clave: 'calor', total: 9 }).base, 9.5); assert.equal(preparar({ clave: 'calor', total: 8.5 }).base, 8.5); assert.equal(preparar({ clave: 'frio', total: 9 }).base, 8.5);
   for (const R of Object.values(REGLAS)) for (const e of R.escalera) assert.ok(e.cuotaMin * e.acierto / 100 > 1.02);
 });
 test('avisa solo si se cumple, una vez, y en pausa va a papel', async () => {
@@ -59,10 +61,10 @@ test('calor en la MLB: usa la previsión de la víspera y la línea de apertura,
   const m1 = await import('../src/beisbol-tiempo.mjs?calor1'); assert.equal(await m1.avisar(L(), { ...o, f: red6(95, 74), pausa: () => false }), 0);   // la de hoy no cuenta: manda la víspera
   const m2 = await import('../src/beisbol-tiempo.mjs?calor2'), l = L(); assert.equal(await m2.avisar(l, { ...o, f: red6(74, 90), pausa: () => false }), 1); assert.equal(await m2.avisar(l, { ...o, f: red6(74, 90), pausa: () => false }), 0);
   assert.ok(pedidos.some((u) => u.includes('previous-runs-api')));
-  const t = M[0]; assert.ok(/MÁS de 6,5 carreras/.test(t) && /Más de 7,5/.test(t) && /Más de 8,5/.test(t) && t.includes('1,43') && !/MENOS|undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const t = M[0]; assert.ok(/MÁS de 7,5 carreras/.test(t) && /Más de 8,5/.test(t) && /Más de 9,5/.test(t) && t.includes('1,45') && !/MENOS|undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CALOR'); assert.equal(r.resolver.lado, 'OVER');
   const J = (h, a, p = 9) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: String(h) }, { homeAway: 'away', score: String(a) }] }] } }) });
-  const x = await resultado(r, J(4, 3)); assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((y) => y.estado), ['perdida', 'perdida']); assert.equal((await resultado(r, J(3, 3))).estado, 'perdida'); assert.equal((await resultado(r, J(9, 8, 6))).estado, 'nula');
+  const x = await resultado(r, J(5, 3)); assert.equal(x.estado, 'ganada'); assert.deepEqual(x.otras.map((y) => y.estado), ['perdida', 'perdida']); assert.equal((await resultado(r, J(3, 3))).estado, 'perdida'); assert.equal((await resultado(r, J(9, 8, 6))).estado, 'nula');
 });
 
 test('frío raro: compara la previsión GFS de la víspera con lo normal de ese campo y esas fechas', async () => {
@@ -109,7 +111,7 @@ test('viento en contra en el universitario: 10 mph menos de lo normal en ese cam
   const L = () => fs.mkdtempSync(path.join(os.tmpdir(), 'beis-')), M = [];
   const con = async (k, w, e, l = L()) => { process.env.GFS_CAMPOS = path.join(l, 'gfs.json'); fs.writeFileSync(process.env.GFS_CAMPOS, JSON.stringify({ horas: {}, uni: { '2027-04-10T18': { 126: w } } })); const n = await (await import(`../src/beisbol-tiempo.mjs?contra${k}`)).avisar(l, { ahora: T5, f: red5(e), enviar: async (t) => { M.push(t); return true; }, id: () => 12, sinc: () => {}, log: () => {}, pausa: () => false }); delete process.env.GFS_CAMPOS; return n; };
   const l = L(), S = 'UFCU Disch-Falk Field'; assert.equal(await con(1, 0, ev(S)), 0); assert.equal(await con(2, -15, ev('Otro sitio')), 0); assert.equal(await con(3, -15, ev(S, true)), 0); assert.equal(await con(4, -15, ev(S), l), 1); assert.equal(await con(5, -15, ev(S), l), 0); assert.equal(await con(6, -15, ev(null)), 1);
-  const t = M[0]; assert.ok(/VIENTO EN CONTRA/.test(t) && /MENOS de 14,5 carreras/.test(t) && t.includes('1,45') && /en contra del bateador a unos 24 km\/h/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
+  const t = M[0]; assert.ok(/VIENTO EN CONTRA/.test(t) && /MENOS de 13,5 carreras/.test(t) && t.includes('1,58') && /en contra del bateador a unos 24 km\/h/.test(t) && !/undefined|NaN|null/.test(t), t); assert.ok(t.length < 4096);
   const r = leer(l, 3000)[0]; assert.equal(especialistaDe(r), 'BEISBOL_CONTRA'); assert.ok(r.importe > 0); assert.equal(r.resolver.lado, undefined); assert.equal(pausaManual('BEISBOL_CONTRA', {}), null);
   assert.equal(await con(7, -15, ev(S), (() => { const x = L(); fs.mkdirSync(path.join(x, 'dias'), { recursive: true }); return x; })()), 1);
 });
@@ -158,7 +160,7 @@ test('pretemporada de la MLB: línea, temperatura y viento en una cuenta → Men
     const e = { id: '80', date: '2027-03-08T20:05Z', season: { type: o.tipo ?? 1 }, status: { type: { state: 'pre' } }, competitions: [{ venue: { fullName: o.sede || 'Surprise Stadium' }, odds: [{ provider: { name: 'DraftKings' }, overUnder: total }], competitors: [{ homeAway: 'home', team: { id: '1', displayName: 'Kansas City Royals' } }, { homeAway: 'away', team: { id: '2', displayName: 'Texas Rangers' } }] }] };
     await (await import(`../src/beisbol-tiempo.mjs?prim${k}`)).avisar(l, { ahora: T3, f: async (u) => ({ ok: true, json: async () => (u.includes('/mlb/scoreboard') ? { events: [e] } : u.includes('scoreboard') ? { events: [] } : {}) }), enviar: async (t) => { M.push(t); return true; }, id: () => 21, sinc: () => {}, log: () => {}, pausa: (x) => pausaManual(x, {}) }); delete process.env.GFS_CAMPOS; return [M, leer(l, 3000)]; };
   assert.equal((await con(1, 0, 0, 10))[0].length, 0); assert.equal((await con(2, -8, -3, 10.5, { tipo: 2 }))[0].length, 0); assert.equal((await con(3, -8, -3, 10.5, { sede: 'Otro Campo' }))[0].length, 0); assert.equal((await con(4, -8, -3, null))[0].length, 0);
-  const [M, R] = await con(5, -8, -3, 10.5); assert.equal(M.length, 1); assert.ok(/PRETEMPORADA DE LA MLB/.test(M[0]) && /MENOS de 12,5 carreras/.test(M[0]) && M[0].includes('1,52') && !/undefined|NaN|null/.test(M[0]), M[0]); assert.ok(M[0].length < 4096);
+  const [M, R] = await con(5, -8, -3, 10.5); assert.equal(M.length, 1); assert.ok(/PRETEMPORADA DE LA MLB/.test(M[0]) && /MENOS de 11,5 carreras/.test(M[0]) && M[0].includes('1,64') && !/undefined|NaN|null/.test(M[0]), M[0]); assert.ok(M[0].length < 4096);
   const r = R.find((x) => especialistaDe(x) === 'BEISBOL_PRIMAVERA'); assert.ok(r.importe > 0 && !r.papel); assert.equal(pausaManual('BEISBOL_PRIMAVERA', {}), null);
   const J = (p) => async () => ({ ok: true, json: async () => ({ header: { competitions: [{ status: { period: p, type: { completed: true, name: 'STATUS_FINAL' } }, competitors: [{ homeAway: 'home', score: '4' }, { homeAway: 'away', score: '3' }] }] } }) });
   assert.equal((await resultado(r, J(9))).estado, 'ganada'); assert.equal((await resultado(r, J(6))).estado, 'nula'); if (process.env.VER) console.log(M[0]);

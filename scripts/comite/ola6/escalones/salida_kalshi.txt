@@ -1,0 +1,40 @@
+Kalshi {'KXNCAAFTOTAL': 1044, 'KXNFLTOTAL': 162} [['2025-10-11 16:45:00+00:00', '2026-12-06 03:00:00+00:00'], ['2025-09-07 17:00:00+00:00', '2026-12-08 01:15:00+00:00']]
+NFL casados 136 de 145
+NCAAF casados sin duda 674 de 983
+{('cero', False): 669, ('cero', True): 5, ('viento', False): 115, ('viento', True): 21}
+
+== viento: precio real de Kalshi, comisión incluida
+  todos los partidos con los tres escalones: 136
+    5: n 136 cuota mediana 1.52 (llega a 1.48 en 82 %) acierta 62 % ganancia -6.0 % z -1.17 racha 8.8
+    3: n 136 cuota mediana 1.65 (llega a 1.60 en 87 %) acierta 53 % ganancia -12.7 % z -3.01 racha 17.9
+    0: n 136 cuota mediana 1.93 (llega a 1.87 en 73 %) acierta 45 % ganancia -12.9 % z -3.04 racha 18.8
+  apuestas del método con los tres escalones: 21
+    5: n 21 cuota mediana 1.50 (llega a 1.48 en 76 %) acierta 90 % ganancia +36.1 % z +4.00 racha 1.0
+    3: n 21 cuota mediana 1.62 (llega a 1.60 en 81 %) acierta 86 % ganancia +40.4 % z +3.63 racha 1.0
+    0: n 21 cuota mediana 1.93 (llega a 1.87 en 71 %) acierta 81 % ganancia +58.4 % z +4.30 racha 2.0
+
+== cero: precio real de Kalshi, comisión incluida
+  todos los partidos con los tres escalones: 532
+    7: n 532 cuota mediana 1.46 (llega a 1.40 en 92 %) acierta 67 % ganancia -2.1 % z -0.99 racha 23.0
+    3: n 532 cuota mediana 1.70 (llega a 1.60 en 98 %) acierta 56 % ganancia -4.6 % z -1.73 racha 41.1
+    0: n 532 cuota mediana 1.93 (llega a 1.78 en 100 %) acierta 49 % ganancia -3.4 % z -0.90 racha 43.2
+  apuestas del método con los tres escalones: 5
+    7: n 5 cuota mediana 1.46 (llega a 1.40 en 100 %) acierta 60 % ganancia -12.9 % z -0.60 racha 2.0
+    3: n 5 cuota mediana 1.70 (llega a 1.60 en 100 %) acierta 60 % ganancia +1.1 % z +0.04 racha 2.0
+    0: n 5 cuota mediana 2.01 (llega a 1.78 en 100 %) acierta 60 % ganancia +22.3 % z +0.73 racha 2.0
+
+MLB 2026: resultado de Kalshi distinto del acta 0.0
+== calor MLB, 12 h antes, línea EXACTA del motor sobre la apertura
+  todos todas: -2 n 526 cuota 1.36 (≥1.43 en 21 %) ac 71 % -3.5 % z -1.28 racha 23.2 | -1 n 526 cuota 1.57 (≥1.63 en 27 %) ac 62 % -2.3 % z -0.65 racha 24.5 | -0 n 526 cuota 1.83 (≥1.90 en 39 %) ac 54 % -0.9 % z -0.21 racha 20.2
+  todos línea media: -2 n 275 cuota 1.42 (≥1.43 en 37 %) ac 67 % -5.1 % z -1.26 racha 20.9 | -1 n 275 cuota 1.62 (≥1.63 en 47 %) ac 61 % -1.1 % z -0.22 racha 18.5 | -0 n 275 cuota 1.93 (≥1.90 en 65 %) ac 52 % -0.4 % z -0.07 racha 14.7
+  todos línea entera: -2 n 251 cuota 1.33 (≥1.43 en 4 %) ac 74 % -1.8 % z -0.52 racha 9.9 | -1 n 251 cuota 1.50 (≥1.63 en 5 %) ac 64 % -3.6 % z -0.82 racha 13.5 | -0 n 251 cuota 1.76 (≥1.90 en 9 %) ac 56 % -1.3 % z -0.24 racha 12.9
+  apuestas todas: -2 n 85 cuota 1.36 (≥1.43 en 21 %) ac 79 % +7.3 % z +1.23 racha 3.1 | -1 n 85 cuota 1.57 (≥1.63 en 24 %) ac 75 % +17.0 % z +2.41 racha 3.0 | -0 n 85 cuota 1.83 (≥1.90 en 36 %) ac 72 % +30.0 % z +3.19 racha 3.0
+  apuestas línea media: -2 n 48 cuota 1.42 (≥1.43 en 38 %) ac 73 % +2.5 % z +0.27 racha 4.0 | -1 n 48 cuota 1.61 (≥1.63 en 42 %) ac 69 % +10.7 % z +1.00 racha 3.4 | -0 n 48 cuota 1.90 (≥1.90 en 62 %) ac 67 % +25.8 % z +2.01 racha 2.4
+  apuestas línea entera: -2 n 37 cuota 1.33 (≥1.43 en 0 %) ac 86 % +13.6 % z +2.07 racha 1.8 | -1 n 37 cuota 1.50 (≥1.63 en 0 %) ac 84 % +25.2 % z +3.04 racha 1.6 | -0 n 37 cuota 1.73 (≥1.90 en 3 %) ac 78 % +35.5 % z +2.72 racha 3.5
+== calor MLB, 3 h antes, línea EXACTA del motor sobre la apertura
+  todos todas: -2 n 536 cuota 1.36 (≥1.43 en 25 %) ac 71 % -3.4 % z -1.27 racha 24.1 | -1 n 536 cuota 1.57 (≥1.63 en 27 %) ac 62 % -2.3 % z -0.68 racha 25.6 | -0 n 536 cuota 1.83 (≥1.90 en 40 %) ac 54 % -1.4 % z -0.35 racha 22.0
+  todos línea media: -2 n 278 cuota 1.42 (≥1.43 en 43 %) ac 68 % -4.4 % z -1.10 racha 19.7 | -1 n 278 cuota 1.62 (≥1.63 en 47 %) ac 61 % -0.6 % z -0.13 racha 17.9 | -0 n 278 cuota 1.93 (≥1.90 en 62 %) ac 52 % -0.6 % z -0.10 racha 14.9
+  todos línea entera: -2 n 258 cuota 1.33 (≥1.43 en 5 %) ac 74 % -2.4 % z -0.68 racha 9.8 | -1 n 258 cuota 1.50 (≥1.63 en 6 %) ac 64 % -4.2 % z -0.96 racha 15.3 | -0 n 258 cuota 1.76 (≥1.90 en 16 %) ac 56 % -2.3 % z -0.43 racha 13.3
+  apuestas todas: -2 n 86 cuota 1.36 (≥1.43 en 22 %) ac 79 % +7.1 % z +1.19 racha 3.0 | -1 n 86 cuota 1.55 (≥1.63 en 22 %) ac 76 % +16.0 % z +2.28 racha 3.0 | -0 n 86 cuota 1.79 (≥1.90 en 31 %) ac 72 % +28.7 % z +3.01 racha 3.0
+  apuestas línea media: -2 n 48 cuota 1.41 (≥1.43 en 38 %) ac 73 % +2.0 % z +0.21 racha 4.1 | -1 n 48 cuota 1.60 (≥1.63 en 38 %) ac 69 % +9.4 % z +0.88 racha 3.5 | -0 n 48 cuota 1.88 (≥1.90 en 50 %) ac 67 % +23.8 % z +1.87 racha 2.3
+  apuestas línea entera: -2 n 38 cuota 1.32 (≥1.43 en 3 %) ac 87 % +13.6 % z +2.08 racha 1.8 | -1 n 38 cuota 1.48 (≥1.63 en 3 %) ac 84 % +24.3 % z +2.98 racha 1.7 | -0 n 38 cuota 1.70 (≥1.90 en 8 %) ac 79 % +34.8 % z +2.66 racha 3.6
