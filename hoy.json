@@ -1,33 +1,7 @@
 {
- "t": "2027-01-02T06:44:49.507Z",
+ "t": "2027-01-02T14:00:16.922Z",
  "fd_modificado": "2026-12-31T20:54:20.000Z",
  "candidatos": [
-  {
-   "div": "E0",
-   "liga": "Premier League",
-   "inicio": "2027-01-02T12:30:00.000Z",
-   "local": "Brighton",
-   "visitante": "Man United",
-   "lado": "H",
-   "equipo": "Brighton",
-   "b365": 1.83,
-   "lay": 1.82,
-   "vl": 1533,
-   "ql": -0.0037
-  },
-  {
-   "div": "E0",
-   "liga": "Premier League",
-   "inicio": "2027-01-02T15:00:00.000Z",
-   "local": "Arsenal",
-   "visitante": "Ipswich",
-   "lado": "H",
-   "equipo": "Arsenal",
-   "b365": 1.17,
-   "lay": 1.18,
-   "vl": 14731,
-   "ql": -0.0116
-  },
   {
    "div": "E0",
    "liga": "Premier League",
@@ -38,7 +12,7 @@
    "equipo": "Brentford",
    "b365": 1.57,
    "lay": 1.59,
-   "vl": 1986,
+   "vl": 2285,
    "ql": -0.02
   },
   {
@@ -50,22 +24,74 @@
    "lado": "H",
    "equipo": "Liverpool",
    "b365": 1.25,
-   "lay": 1.26,
-   "vl": 6189,
-   "ql": -0.0121
+   "lay": 1.25,
+   "vl": 7137,
+   "ql": -0.0041
   },
   {
-   "div": "F2",
-   "liga": "Ligue 2",
-   "inicio": "2027-01-02T18:00:00.000Z",
-   "local": "Clermont",
-   "visitante": "Pau FC",
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2027-01-02T15:00:00.000Z",
+   "local": "Sunderland",
+   "visitante": "Hull",
    "lado": "H",
-   "equipo": "Clermont",
-   "b365": 3.1,
-   "lay": 3,
-   "vl": 259,
-   "ql": 0.0195
+   "equipo": "Sunderland",
+   "b365": 2,
+   "lay": 2.02,
+   "vl": 1442,
+   "ql": -0.02
+  },
+  {
+   "div": "E0",
+   "liga": "Premier League",
+   "inicio": "2027-01-02T17:30:00.000Z",
+   "local": "Bournemouth",
+   "visitante": "Aston Villa",
+   "lado": "H",
+   "equipo": "Bournemouth",
+   "b365": 2.25,
+   "lay": 2.24,
+   "vl": 12639,
+   "ql": -0.0068
+  },
+  {
+   "div": "F1",
+   "liga": "Ligue 1",
+   "inicio": "2027-01-02T20:00:00.000Z",
+   "local": "Lorient",
+   "visitante": "Auxerre",
+   "lado": "H",
+   "equipo": "Lorient",
+   "b365": 1.7,
+   "lay": 1.71,
+   "vl": 682,
+   "ql": -0.0142
+  },
+  {
+   "div": "F1",
+   "liga": "Ligue 1",
+   "inicio": "2027-01-02T20:00:00.000Z",
+   "local": "Monaco",
+   "visitante": "Nice",
+   "lado": "A",
+   "equipo": "Nice",
+   "b365": 3.9,
+   "lay": 3.85,
+   "vl": 486,
+   "ql": -0.0021
+  },
+  {
+   "div": "F1",
+   "liga": "Ligue 1",
+   "inicio": "2027-01-03T19:45:00.000Z",
+   "local": "Lens",
+   "visitante": "Paris SG",
+   "lado": "A",
+   "equipo": "Paris SG",
+   "b365": 1.6,
+   "lay": 1.61,
+   "vl": 122,
+   "ql": -0.0138
   },
   {
    "div": "F2",
@@ -76,9 +102,9 @@
    "lado": "A",
    "equipo": "Boulogne",
    "b365": 2.9,
-   "lay": 2.9,
-   "vl": 87,
-   "ql": -0.0132
+   "lay": 2.76,
+   "vl": 255,
+   "ql": 0.0372
   },
   {
    "div": "I1",
@@ -90,7 +116,7 @@
    "equipo": "Roma",
    "b365": 1.45,
    "lay": 1.45,
-   "vl": 6044,
+   "vl": 1742,
    "ql": -0.0063
   },
   {
@@ -102,22 +128,9 @@
    "lado": "H",
    "equipo": "Monza",
    "b365": 4.75,
-   "lay": 4.5,
-   "vl": 876,
-   "ql": 0.0391
-  },
-  {
-   "div": "I1",
-   "liga": "Serie A",
-   "inicio": "2027-01-03T14:00:00.000Z",
-   "local": "Udinese",
-   "visitante": "Atalanta",
-   "lado": "A",
-   "equipo": "Atalanta",
-   "b365": 2.1,
-   "lay": 2.12,
-   "vl": 1334,
-   "ql": -0.02
+   "lay": 4.4,
+   "vl": 1471,
+   "ql": 0.0628
   },
   {
    "div": "SC0",
@@ -128,21 +141,21 @@
    "lado": "H",
    "equipo": "Falkirk",
    "b365": 3.2,
-   "lay": 3.2,
-   "vl": 686,
-   "ql": -0.0138
+   "lay": 2.86,
+   "vl": 96,
+   "ql": 0.1042
   },
   {
    "div": "SP2",
    "liga": "LaLiga 2",
-   "inicio": "2027-01-02T13:00:00.000Z",
-   "local": "Eibar",
-   "visitante": "Sociedad B",
-   "lado": "H",
-   "equipo": "Eibar",
-   "b365": 1.71,
-   "lay": 1.7,
-   "vl": 248,
+   "inicio": "2027-01-03T13:00:00.000Z",
+   "local": "Cordoba",
+   "visitante": "Andorra",
+   "lado": "A",
+   "equipo": "Andorra",
+   "b365": 4,
+   "lay": 3.95,
+   "vl": 88,
    "ql": -0.0025
   }
  ]
