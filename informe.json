@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T09:25:03Z",
+ "t": "2027-01-02T10:25:41Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -107,21 +107,21 @@
   },
   "2027-01-02": {
    "american_football_match": 5,
-   "tennis_match": 56,
+   "tennis_match": 61,
    "football_match": 162,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
    "basketball_match": 162,
-   "horse_racing_race": 176,
-   "greyhound_racing_race": 96
+   "horse_racing_race": 180,
+   "greyhound_racing_race": 117
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 55,
+   "tennis_match": 76,
    "football_match": 36,
    "ice_hockey_match": 66,
    "rugby_union_match": 3,
-   "basketball_match": 70,
+   "basketball_match": 71,
    "horse_racing_race": 2
   },
   "2027-01-04": {
@@ -131,7 +131,7 @@
   },
   "2027-01-05": {
    "american_football_match": 1,
-   "football_match": 1
+   "football_match": 6
   }
  },
  "con_prevision_por_dia": {
@@ -146,10 +146,10 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 406,
-  "2027-01-03": 102,
+  "2027-01-02": 423,
+  "2027-01-03": 113,
   "2027-01-04": 10,
-  "2027-01-05": 1
+  "2027-01-05": 5
  },
  "con_precio_por_dia": {
   "2026-12-22": 305,
@@ -163,12 +163,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 653,
-  "2027-01-03": 235,
+  "2027-01-02": 679,
+  "2027-01-03": 254,
   "2027-01-04": 14,
-  "2027-01-05": 2
+  "2027-01-05": 7
  },
- "eventos_con_resultado": 5964,
+ "eventos_con_resultado": 5987,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -703,8 +703,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 54,
-   "pendientes": 6,
+   "senales": 55,
+   "pendientes": 7,
    "sin_apuesta": {
     "sin mercado": 2
    },
@@ -4857,8 +4857,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 59,
-   "pendientes": 30,
+   "senales": 61,
+   "pendientes": 32,
    "sin_apuesta": {
     "sin mercado": 5
    },
@@ -5802,10 +5802,10 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 236,
+   "senales": 237,
    "pendientes": 13,
    "sin_apuesta": {
-    "sin mercado": 63,
+    "sin mercado": 64,
     "sin liquidar": 1
    },
    "anticipada": {
@@ -5818,11 +5818,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 239,
-    "roi": -2.2,
-    "z": -0.24,
-    "acierto": 37.2,
-    "ganancia_u": -5.23
+    "n": 242,
+    "roi": -3.4,
+    "z": -0.38,
+    "acierto": 36.8,
+    "ganancia_u": -8.23
    },
    "pasa": false,
    "clv_apoya": false,
@@ -6168,10 +6168,10 @@
    ],
    "mercado": "ganador:segundo",
    "lado": "segundo",
-   "senales": 236,
+   "senales": 237,
    "pendientes": 13,
    "sin_apuesta": {
-    "sin mercado": 63,
+    "sin mercado": 64,
     "sin precio": 1
    },
    "anticipada": {
@@ -6184,11 +6184,11 @@
     "n_clv": 142
    },
    "cierre": {
-    "n": 239,
-    "roi": -22.1,
+    "n": 242,
+    "roi": -22.0,
     "z": -1.96,
-    "acierto": 17.6,
-    "ganancia_u": -52.83
+    "acierto": 17.8,
+    "ganancia_u": -53.14
    },
    "pasa": false,
    "clv_apoya": false,
@@ -7298,11 +7298,11 @@
     "n_clv": 282
    },
    "cierre": {
-    "n": 450,
-    "roi": -16.6,
-    "z": -2.66,
-    "acierto": 31.8,
-    "ganancia_u": -74.75
+    "n": 452,
+    "roi": -17.0,
+    "z": -2.73,
+    "acierto": 31.6,
+    "ganancia_u": -76.75
    },
    "pasa": false,
    "clv_apoya": false,
@@ -8013,75 +8013,31 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 864,
-   "pendientes": 29,
+   "senales": 868,
+   "pendientes": 28,
    "sin_apuesta": {
-    "sin mercado": 386,
+    "sin mercado": 389,
     "sin precio": 1
    },
    "anticipada": {
-    "n": 448,
-    "roi": -20.7,
-    "z": -4.8,
+    "n": 450,
+    "roi": -20.8,
+    "z": -4.84,
     "acierto": 30.4,
-    "ganancia_u": -92.57,
-    "clv": -5.38,
-    "n_clv": 412
+    "ganancia_u": -93.52,
+    "clv": -5.32,
+    "n_clv": 414
    },
    "cierre": {
-    "n": 742,
-    "roi": -16.2,
-    "z": -4.07,
-    "acierto": 34.1,
-    "ganancia_u": -120.05
+    "n": 744,
+    "roi": -16.3,
+    "z": -4.11,
+    "acierto": 34.0,
+    "ganancia_u": -121.05
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45527983",
-     "nombre": "12:35",
-     "inicio": "2027-01-01T12:35:00Z",
-     "sel": "Sunset Caligula",
-     "mercado": "win None",
-     "cuota": 2.24,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 16.9,
-      "viento_mph": 10.5,
-      "racha_kmh": 33.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.0,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45527989",
-     "nombre": "12:53",
-     "inicio": "2027-01-01T12:53:00Z",
-     "sel": "Iconic Guess",
-     "mercado": "win None",
-     "cuota": 2.52,
-     "res": "g",
-     "g": 1.49,
-     "tiempo": {
-      "viento_kmh": 16.9,
-      "viento_mph": 10.5,
-      "racha_kmh": 33.1,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 28.0,
-      "humedad": 36,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45527965",
      "nombre": "08:44",
@@ -8365,6 +8321,50 @@
       "humedad": 85,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 2.1,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530317",
+     "nombre": "07:08",
+     "inicio": "2027-01-02T07:08:00Z",
+     "sel": "Maximum Penalty",
+     "mercado": "win None",
+     "cuota": 1.06,
+     "res": "g",
+     "g": 0.059,
+     "tiempo": {
+      "viento_kmh": 19.2,
+      "viento_mph": 11.9,
+      "racha_kmh": 47.9,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 17.2,
+      "humedad": 65,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 1.3,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45530302",
+     "nombre": "07:00",
+     "inicio": "2027-01-02T07:00:00Z",
+     "sel": "Shadow Boxing",
+     "mercado": "win None",
+     "cuota": 2.14,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 8.1,
+      "viento_mph": 5.0,
+      "racha_kmh": 24.8,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 29.9,
+      "humedad": 20,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 4.2,
       "lluvia_pendiente_mm": 0.0
      }
     }
