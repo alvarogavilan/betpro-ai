@@ -1,6 +1,6 @@
 # Libro de picks
 
-Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-02 07:00 UTC.
+Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar cada evento a la cuota mínima indicada. El directo solo suma cuando consta que el mercado pagaba esa cuota. Actualizado: 2027-01-02 08:05 UTC.
 
 ## Balance
 
@@ -19,8 +19,10 @@ Todos los picks enviados a Telegram y su resultado, liquidados solos al terminar
 
 | Día | Tipo | Partido | Apuesta | Cuota | Importe | Resultado | Beneficio |
 |---|---|---|---|---|---|---|---|
+| 2027-01-02 | directo_lab | Canberra United FC W – Melbourne Victory W | Menos de 2,5 goles del partido (iba 2-0, min 78) | 1,78 | 0 € | ⏳  |  |
+| 2027-01-02 | directo_lab | Sydney FC W – Brisbane Roar FC W | Menos de 2,5 goles del partido (iba 1-1, min 80) | 1,66 | 0 € | ⏳  |  |
 | 2027-01-02 | directo | Canberra United FC W – Melbourne Victory W | Más de 2,5 goles en la 1ª parte (iba 2-0, min 25) | 2,15 | 0 € | ❌ 2-0 al descanso | 0,00 € |
-| 2027-01-02 | directo_lab | Sydney FC W – Brisbane Roar FC W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ⏳  |  |
+| 2027-01-02 | directo_lab | Sydney FC W – Brisbane Roar FC W | 1ª parte: Menos de 0,5 goles (iba 0-0, min 30) | 1,61 | 0 € | ✅ 0-0 al descanso | 0,00 € |
 | 2027-01-02 | directo_lab | Wellington Phoenix – Newcastle Jets | Menos de 3,5 goles del partido (iba 1-2, min 81) | 1,64 | 0 € | ⏳  |  |
 | 2027-01-01 | descanso | Charleston Southern Buccaneers @ Longwood Lancers | Más de 150,5 puntos (descanso) | 1,49 | 50 € | ❌ 71-75 | no suma (precio sin confirmar) |
 | 2027-01-01 | directo_lab | Leeds United – Everton | Menos de 3,5 goles del partido (iba 3-0, min 80) | 1,68 | 0 € | ❌ 3-1 | 0,00 € |
