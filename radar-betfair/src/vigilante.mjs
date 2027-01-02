@@ -18,7 +18,7 @@ import { leer, precioConfirmado } from './registro.mjs';
 /** Ventaja esperada de cada especialista (ROI por unidad) según el estudio: «ventaja encogida» (bayesiana, con penalización
  *  por búsqueda múltiple) de scripts/comite/calculo_total/resultados.json, que es la que usó el reparto de la cartera.
  *  NFL_VIENTO no está en ese estudio: hipótesis nula 0. */
-export const ROI_ESPERADO = { P1T_2GOLES: 0.0211, NBA2_K2: 0.0093, TENIS_ATP: 0.0149, GRATIS_EMPATE: 0.0022, ESPORTS: 0.01, NFL_VIENTO: 0, NCAAB_ARBITROS: 0.025, NCAAB_PISTA: 0.05, NCAAB_DESCANSO: 0.03, BEISBOL_FRIO: 0.03, BEISBOL_VIENTO: 0.03, BEISBOL_CALOR: 0.03, BEISBOL_RARO: 0.03, BEISBOL_VUELO: 0.03, BEISBOL_CONTRA: 0.03, BEISBOL_SUMA: 0.03, BEISBOL_FORMULA: 0.03, BEISBOL_PROPIO: 0.03, BEISBOL_PRIMAVERA: 0.03, NCAAF_CERO: 0.03, LAB_SIN_GOLES: 0.05, LAB_HT_SIN_GOL: 0.05 };
+export const ROI_ESPERADO = { P1T_2GOLES: 0.0211, NBA2_K2: 0.0093, TENIS_ATP: 0.0149, GRATIS_EMPATE: 0.0022, ESPORTS: 0.01, NFL_VIENTO: 0, NCAAB_ARBITROS: 0.035, NCAAB_PISTA: 0.05, NCAAB_DESCANSO: 0.03, BEISBOL_FRIO: 0.03, BEISBOL_VIENTO: 0.03, BEISBOL_CALOR: 0.03, BEISBOL_RARO: 0.03, BEISBOL_VUELO: 0.03, BEISBOL_CONTRA: 0.03, BEISBOL_SUMA: 0.03, BEISBOL_FORMULA: 0.03, BEISBOL_PROPIO: 0.03, BEISBOL_PRIMAVERA: 0.03, NCAAF_CERO: 0.03, LAB_SIN_GOLES: 0.05, LAB_HT_SIN_GOL: 0.05 };
 
 // ------------------------------------------------------------------ umbrales (cambiar aquí)
 /** REDUCIR (importe a la mitad): rinde claramente por debajo de lo que prometía el estudio… */

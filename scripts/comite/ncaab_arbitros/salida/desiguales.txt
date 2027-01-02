@@ -1,0 +1,60 @@
+=== DESIGUALES
+hándicap al ajustar: media 7.9 percentiles 90/95/99/máx [15.5 19.5 27.5 43. ]
+-- 2018-26 total +0: n 3085 acierta 56.0% ROI  +4.8% z +2.89 | +4: n 3085 acierta 65.3% ROI  +3.5% z +2.57
+   <10    línea n 1073 acierta 58.5% ROI  +9.5% z +3.40 | +2 n 1073 acierta 63.6% ROI  +9.3% z +3.70 | +4 n 1073 acierta 66.9% ROI  +5.9% z +2.61
+   10-18  línea n  790 acierta 57.7% ROI  +8.0% z +2.45 | +2 n  790 acierta 62.1% ROI  +6.7% z +2.28 | +4 n  790 acierta 65.9% ROI  +4.5% z +1.69
+   18-25  línea n  521 acierta 54.8% ROI  +2.6% z +0.64 | +2 n  521 acierta 60.2% ROI  +3.5% z +0.94 | +4 n  521 acierta 67.2% ROI  +6.5% z +2.01
+   >=25   línea n  701 acierta 51.1% ROI  -4.3% z -1.23 | +2 n  701 acierta 56.5% ROI  -2.9% z -0.90 | +4 n  701 acierta 60.8% ROI  -3.7% z -1.26
+   <18    línea n 1863 acierta 58.2% ROI  +8.9% z +4.17 | +2 n 1863 acierta 63.0% ROI  +8.2% z +4.29 | +4 n 1863 acierta 66.5% ROI  +5.3% z +3.07
+   >=18   línea n 1222 acierta 52.7% ROI  -1.4% z -0.51 | +2 n 1222 acierta 58.1% ROI  -0.2% z -0.08 | +4 n 1222 acierta 63.5% ROI  +0.7% z +0.32
+   entra SOLO por el hándicap:  n  531 acierta 51.4% ROI  -3.7% z -0.91 | +4 n  531 acierta 62.3% ROI  -1.2% z -0.37
+   con tope 18 sigue entrando:  n 2554 acierta 56.9% ROI  +6.6% z +3.61 | +4 n 2554 acierta 65.9% ROI  +4.5% z +3.01
+-- 2018-21 total +0: n  848 acierta 55.6% ROI  +4.1% z +1.29 | +4: n  848 acierta 65.2% ROI  +3.2% z +1.25
+   <10    línea n  297 acierta 58.0% ROI  +8.5% z +1.60 | +2 n  297 acierta 62.6% ROI  +7.5% z +1.55 | +4 n  297 acierta 67.7% ROI  +7.2% z +1.68
+   10-18  línea n  263 acierta 58.8% ROI  +9.8% z +1.74 | +2 n  263 acierta 63.7% ROI  +9.5% z +1.87 | +4 n  263 acierta 68.2% ROI  +8.0% z +1.77
+   18-25  línea n  148 acierta 49.7% ROI  -7.0% z -0.91 | +2 n  148 acierta 54.8% ROI  -5.8% z -0.83 | +4 n  148 acierta 61.2% ROI  -3.0% z -0.47
+   >=25   línea n  140 acierta 51.1% ROI  -4.3% z -0.55 | +2 n  140 acierta 54.7% ROI  -6.0% z -0.83 | +4 n  140 acierta 58.1% ROI  -7.7% z -1.18
+   <18    línea n  560 acierta 58.4% ROI  +9.1% z +2.36 | +2 n  560 acierta 63.1% ROI  +8.4% z +2.41 | +4 n  560 acierta 67.9% ROI  +7.6% z +2.44
+   >=18   línea n  288 acierta 50.3% ROI  -5.7% z -1.03 | +2 n  288 acierta 54.7% ROI  -5.9% z -1.17 | +4 n  288 acierta 59.7% ROI  -5.3% z -1.16
+   entra SOLO por el hándicap:  n  107 acierta 48.1% ROI  -9.8% z -1.09 | +4 n  107 acierta 56.2% ROI -10.7% z -1.43
+   con tope 18 sigue entrando:  n  741 acierta 56.7% ROI  +6.1% z +1.81 | +4 n  741 acierta 66.4% ROI  +5.2% z +1.91
+-- 2021-26 total +0: n 2237 acierta 56.1% ROI  +5.1% z +2.60 | +4: n 2237 acierta 65.4% ROI  +3.6% z +2.25
+   <10    línea n  776 acierta 58.7% ROI  +9.9% z +3.00 | +2 n  776 acierta 64.0% ROI +10.0% z +3.39 | +4 n  776 acierta 66.5% ROI  +5.4% z +2.03
+   10-18  línea n  527 acierta 57.2% ROI  +7.1% z +1.77 | +2 n  527 acierta 61.3% ROI  +5.4% z +1.47 | +4 n  527 acierta 64.8% ROI  +2.7% z +0.83
+   18-25  línea n  373 acierta 56.8% ROI  +6.4% z +1.34 | +2 n  373 acierta 62.4% ROI  +7.1% z +1.66 | +4 n  373 acierta 69.6% ROI +10.3% z +2.74
+   >=25   línea n  561 acierta 51.1% ROI  -4.4% z -1.10 | +2 n  561 acierta 57.0% ROI  -2.1% z -0.59 | +4 n  561 acierta 61.4% ROI  -2.6% z -0.81
+   <18    línea n 1303 acierta 58.1% ROI  +8.8% z +3.44 | +2 n 1303 acierta 63.0% ROI  +8.2% z +3.55 | +4 n 1303 acierta 65.8% ROI  +4.3% z +2.09
+   >=18   línea n  934 acierta 53.4% ROI  -0.0% z -0.01 | +2 n  934 acierta 59.1% ROI  +1.6% z +0.57 | +4 n  934 acierta 64.7% ROI  +2.5% z +1.02
+   entra SOLO por el hándicap:  n  424 acierta 52.2% ROI  -2.2% z -0.48 | +4 n  424 acierta 63.8% ROI  +1.2% z +0.31
+   con tope 18 sigue entrando:  n 1813 acierta 57.0% ROI  +6.8% z +3.13 | +4 n 1813 acierta 65.7% ROI  +4.2% z +2.35
+todos los partidos del periodo, Menos +4, por hándicap:
+   <10 n 27095 acierta 59.6% ROI  -5.5% z -11.67
+   10-18 n 7558 acierta 59.6% ROI  -5.5% z -6.15
+   18-25 n 2076 acierta 57.9% ROI  -8.1% z -4.75
+   >=25 n 1368 acierta 60.5% ROI  -4.0% z -1.94
+   <18 n 34653 acierta 59.6% ROI  -5.5% z -13.19
+   >=18 n 3444 acierta 59.0% ROI  -6.5% z -4.92
+por temporada, <18 | >=18 (+4):
+   2018 n  203 acierta 67.5% ROI  +6.9% z +1.33 | n   51 acierta 62.0% ROI  -1.7% z -0.16
+   2019 n  252 acierta 69.8% ROI +10.7% z +2.33 | n  168 acierta 62.4% ROI  -1.1% z -0.18
+   2020 n  105 acierta 64.1% ROI  +1.5% z +0.21 | n   69 acierta 51.5% ROI -18.2% z -1.92
+   2021 n  208 acierta 68.1% ROI  +7.9% z +1.55 | n  126 acierta 71.0% ROI +12.3% z +1.93
+   2022 n  182 acierta 59.3% ROI  -6.0% z -1.03 | n  137 acierta 59.1% ROI  -6.3% z -0.95
+   2023 n  191 acierta 65.1% ROI  +3.1% z +0.57 | n  130 acierta 61.5% ROI  -2.5% z -0.37
+   2024 n  271 acierta 67.5% ROI  +7.0% z +1.56 | n  159 acierta 67.3% ROI  +6.6% z +1.13
+   2025 n  312 acierta 67.3% ROI  +6.7% z +1.58 | n  188 acierta 64.4% ROI  +2.0% z +0.36
+   2026 n  139 acierta 65.5% ROI  +3.8% z +0.59 | n  194 acierta 64.9% ROI  +2.9% z +0.54
+
+=== ESCALÓN (<18 puntos de hándicap)   antes de dic-2018 = validación cruzada
+  antes 2018 +0 precio real n 2018 acierta 55.5% ROI  +3.8% z +1.87 | a la cuota MÍNIMA 1.87: ROI +3.7% z +1.80 peor racha 17.3 importes, días verdes 50%, meses 65%
+  antes 2018 +2 precio real n 2018 acierta 60.1% ROI  +3.3% z +1.75 | a la cuota MÍNIMA 1.7: ROI +2.2% z +1.18 peor racha 22.0 importes, días verdes 55%, meses 61%
+  antes 2018 +4 precio real n 2018 acierta 63.9% ROI  +1.3% z +0.77 | a la cuota MÍNIMA 1.57: ROI +0.4% z +0.22 peor racha 28.4 importes, días verdes 57%, meses 57%
+  2018-21    +0 precio real n  560 acierta 58.4% ROI  +9.1% z +2.36 | a la cuota MÍNIMA 1.87: ROI +9.0% z +2.33 peor racha 13.6 importes, días verdes 52%, meses 67%
+  2018-21    +2 precio real n  560 acierta 63.1% ROI  +8.4% z +2.41 | a la cuota MÍNIMA 1.7: ROI +7.3% z +2.10 peor racha 11.7 importes, días verdes 56%, meses 73%
+  2018-21    +4 precio real n  560 acierta 67.9% ROI  +7.6% z +2.44 | a la cuota MÍNIMA 1.57: ROI +6.6% z +2.14 peor racha 8.0 importes, días verdes 57%, meses 73%
+  2021-26    +0 precio real n 1303 acierta 58.1% ROI  +8.8% z +3.44 | a la cuota MÍNIMA 1.87: ROI +8.7% z +3.39 peor racha 14.6 importes, días verdes 49%, meses 74%
+  2021-26    +2 precio real n 1303 acierta 63.0% ROI  +8.2% z +3.55 | a la cuota MÍNIMA 1.7: ROI +7.0% z +3.08 peor racha 16.3 importes, días verdes 57%, meses 74%
+  2021-26    +4 precio real n 1303 acierta 65.8% ROI  +4.3% z +2.09 | a la cuota MÍNIMA 1.57: ROI +3.4% z +1.64 peor racha 17.6 importes, días verdes 59%, meses 56%
+  2018-26    +0 precio real n 1863 acierta 58.2% ROI  +8.9% z +4.17 | a la cuota MÍNIMA 1.87: ROI +8.7% z +4.11 peor racha 14.3 importes, días verdes 50%, meses 71%
+  2018-26    +2 precio real n 1863 acierta 63.0% ROI  +8.2% z +4.29 | a la cuota MÍNIMA 1.7: ROI +7.1% z +3.73 peor racha 16.6 importes, días verdes 56%, meses 74%
+  2018-26    +4 precio real n 1863 acierta 66.5% ROI  +5.3% z +3.07 | a la cuota MÍNIMA 1.57: ROI +4.3% z +2.53 peor racha 17.8 importes, días verdes 58%, meses 62%

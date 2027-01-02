@@ -4,7 +4,7 @@ Pasado: la ventaja que dio la historia en la línea normal; no es una previsión
 import json, numpy as np
 M = {  # importe, cuota segura, ventaja prudente, duda, cuota normal, ventaja del pasado, {mes: n}
  'viento':   (100, 1.50, .030, .035, 1.87, .128, {9: 5, 10: 7, 11: 14, 12: 10, 1: 4}),
- 'arbitros': (50, 1.58, .025, .020, 1.88, .063, {11: 179, 12: 111, 1: 76, 2: 59, 3: 37}),   # 5 de cada 6: en 1 de cada 6 el trío se conoce tarde
+ 'arbitros': (50, 1.70, .035, .025, 1.88, .087, {11: 71, 12: 39, 1: 61, 2: 51, 3: 27}),   # 5 de cada 6 (en 1 el trío se conoce tarde); desde el 2/01 sin los partidos con 18 o más de hándicap y con 2 puntos de margen
  'pista':    (50, 1.62, .030, .025, 1.91, .126, {11: 24, 12: 4, 3: 23}),
  'descanso': (50, 1.55, .050, .050, 1.88, .183, {11: 26, 12: 12, 1: 25, 2: 49, 3: 19}),
  'calor':    (50, 1.50, .035, .040, 1.92, .143, {4: 30, 5: 21, 6: 23, 7: 11, 8: 14, 9: 15}),
