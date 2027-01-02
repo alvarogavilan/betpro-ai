@@ -116,7 +116,7 @@ export async function resultado(r, fetchFn = globalThis.fetch) {
     return { estado: d > 0 ? 'ganada' : d < 0 ? 'perdida' : 'nula', marcador: `${hs}-${as}`, detalle: `${tot} puntos (línea ${R.linea})`,
       ...(R.otras?.length ? { otras: R.otras.map((l) => ({ linea: l, estado: tot < l ? 'ganada' : tot > l ? 'perdida' : 'nula' })) } : {}) };
   }
-  if (r.tipo === 'ncaab' || r.tipo === 'pista' || r.tipo === 'descanso') {   // árbitros, pista y descanso: total de puntos con el resumen de ESPN del propio partido
+  if (r.tipo === 'ncaab' || r.tipo === 'pista' || r.tipo === 'descanso' || r.tipo === 'vivo') {   // árbitros, pista, descanso y en directo: total de puntos con el resumen de ESPN del propio partido
     let j; try { j = await json(fetchFn, `${ESPN}/basketball/mens-college-basketball/summary?event=${R.evento}`); } catch { return null; }
     return (await import('./ncaab-aviso.mjs')).veredicto(j, R);
   }
@@ -277,6 +277,8 @@ export function textoDia(dia, recs, mes = [], total = [], corregido = false, dob
   if (pi.length) l.push(`🏟️ <b>Pista NCAAB desde el inicio:</b> ${pi.filter((r) => r.estado === 'ganada').length} de ${pi.length} acertadas · ${eu(pi.reduce((s, r) => s + beneficio(r), 0))}`);
   const de = ct.filter((r) => r.tipo === 'descanso' && !r.papel);
   if (de.length) l.push(`⏸️ <b>Descanso NCAAB desde el inicio:</b> ${de.filter((r) => r.estado === 'ganada').length} de ${de.length} acertadas · ${eu(de.reduce((s, r) => s + beneficio(r), 0))}`);
+  const vi = ct.filter((r) => r.tipo === 'vivo' && !r.papel);
+  if (vi.length) l.push(`⚡ <b>En directo NCAAB desde el inicio:</b> ${vi.filter((r) => r.estado === 'ganada').length} de ${vi.length} acertadas · ${eu(vi.reduce((s, r) => s + beneficio(r), 0))}`);
   const bb = ct.filter((r) => r.tipo === 'beisbol' && !r.papel);
   if (bb.length) l.push(`⚾ <b>Béisbol (tiempo) desde el inicio:</b> ${bb.filter((r) => r.estado === 'ganada').length} de ${bb.length} acertadas · ${eu(bb.reduce((s, r) => s + beneficio(r), 0))}`);
   const cb = ct.filter((r) => r.tipo === 'cubierto');

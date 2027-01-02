@@ -27,6 +27,7 @@ DIR, MODO = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_arbitros'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_memoria'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_descanso'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ncaab_vivo'))
 import pistas as PI   # pista neutral que resta puntos, aprobada el 26/12/2026 (antes del partido, picks_pista.jsonl)
 import afinada as AF   # regla afinada, aprobada el 25/12/2026 (se apunta en picks_af.jsonl)
 EST_AF = os.path.join(DIR, 'estado_af.json.gz')
@@ -417,6 +418,16 @@ def vuelta():
         descansos = DE.vuelta(eventos, resumen, lineas, mercados, anexar, leer, trio_de, avisa_descanso)
     except Exception as ex:
         print('descanso:', str(ex)[:300])
+    try:                          # regla en directo de los minutos 10, 20 y 30 (scripts/comite/ncaab_vivo), aprobada el 2/01/2027
+        import vivo as VI
+
+        def avisa_vivo():
+            if os.environ.get('AVISO'):
+                subprocess.run(['node', os.path.join(os.path.dirname(os.environ['AVISO']), 'vivo-aviso.mjs'), DIR, os.environ.get('LIBRO', 'registro')], timeout=90)
+        VI.al_dia(DIR, cerrado, scoreboard, get, B)
+        descansos += VI.vuelta(DIR, hoy, eventos, resumen, lineas, mercados, anexar, leer, get, B, avisa_vivo)
+    except Exception as ex:
+        print('directo:', str(ex)[:300])
     # 3) liquidar
     nl = liquidar(picks + nuevos_p, liq); anexar('liquidados.jsonl', nl)
     na = liquidar(picks_af + nuevos_af, liq_af); anexar('liquidados_af.jsonl', na)
