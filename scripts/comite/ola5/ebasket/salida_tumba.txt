@@ -1,0 +1,30 @@
+todo                               n  779 ROI   +2.9% z +2.03 precio 0.819 gana 85.2% cuota mínima 1.173
+ENTRENO                            n  260 ROI   +3.4% z +1.29 precio 0.816 gana 85.4% cuota mínima 1.171
+ELEGIR                             n  305 ROI   +2.5% z +1.27 precio 0.819 gana 84.9% cuota mínima 1.178
+CIEGO                              n  214 ROI   +2.8% z +0.91 precio 0.822 gana 85.5% cuota mínima 1.169
+mes 10                             n  127 ROI   +0.0% z +0.01 precio 0.817 gana 82.7% cuota mínima 1.210
+mes 11                             n  311 ROI   +3.8% z +1.65 precio 0.818 gana 85.9% cuota mínima 1.165
+mes 12                             n  337 ROI   +3.0% z +1.41 precio 0.820 gana 85.5% cuota mínima 1.170
+1 vela(s) más tarde                n  737 ROI   +2.9% z +1.87 precio 0.808 gana 84.1% cuota mínima 1.189
+1 céntimo(s) peor                  n  779 ROI   +1.7% z +1.22 precio 0.829 gana 85.2% cuota mínima 1.173
+2 vela(s) más tarde                n  692 ROI   +2.0% z +1.12 precio 0.800 gana 82.5% cuota mínima 1.212
+2 céntimo(s) peor                  n  779 ROI   +0.6% z +0.42 precio 0.839 gana 85.2% cuota mínima 1.173
+señal en el min 8                  n  731 ROI   +3.0% z +1.91 precio 0.808 gana 84.3% cuota mínima 1.187
+señal en el min 9                  n  674 ROI   +1.5% z +0.83 precio 0.805 gana 82.6% cuota mínima 1.210
+señal en el min 6                  n  835 ROI   +2.2% z +1.48 precio 0.830 gana 85.7% cuota mínima 1.166
+sin los 5 mejores días             n  719 ROI   +1.4% z +1.03 precio 0.819 gana 84.0% cuota mínima 1.190
+sin ['Melo', 'Davis', 'Donovan']   n  666 ROI   +1.6% z +1.06 precio 0.819 gana 84.2% cuota mínima 1.187
+jugadores con beneficio 29 de 40
+azar: si el vendedor fuese el precio justo, p = 0.0059 ; para cubrir también la comisión, p = 0.0341
+precio medio justo 0.806 gana 0.852
+casa con margen 0%: cuota media 1.241 rendimiento +5.8%
+casa con margen 4%: cuota media 1.193 rendimiento +1.7%
+casa con margen 6%: cuota media 1.170 rendimiento -0.2%
+casa con margen 8%: cuota media 1.149 rendimiento -2.1%
+casa con margen 10%: cuota media 1.128 rendimiento -3.9%
+vía más barata (o NO al otro)      n  779 ROI   +3.2% z +2.22 precio 0.817 gana 85.2% cuota mínima 1.173
+contratos en la vela: mediana 148.82 p10 5.966000000000002 apuestas/día 9.0
+era favorito                       n  418 ROI   +3.4% z +1.99 precio 0.859 gana 89.7% cuota mínima 1.115
+no lo era                          n  361 ROI   +2.2% z +1.06 precio 0.772 gana 80.1% cuota mínima 1.249
+tramos del precio medio:  [(0.6, np.float64(0.771), np.float64(0.628), 35), (0.65, np.float64(0.8), np.float64(0.679), 45), (0.7, np.float64(0.781), np.float64(0.723), 64), (0.75, np.float64(0.75), np.float64(0.774), 112), (0.8, np.float64(0.91), np.float64(0.826), 134), (0.85, np.float64(0.927), np.float64(0.877), 151), (0.9, np.float64(0.937), np.float64(0.922), 191)]
+real +2.9% · barajado media -0.1% · iguales o mejores 24 de 1000

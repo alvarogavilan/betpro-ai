@@ -35,6 +35,8 @@ for t,v in lee(DD+f'velas_{S}.jsonl.gz'):
     if not z: continue
     r,k=z; w=[((c[0]-r['t'])/60,np.nan if c[1] is None else c[1],np.nan if c[2] is None else c[2],c[6]) for c in v if -40<=(c[0]-r['t'])/60<=25]
     if w: r['v'][k]=np.array(w,np.float32)
+    # velas del archivo histórico divididas entre 100 de más en la descarga (ver PROTOCOLO.md, punto 10)
+    if w and max((c[2] or 0) for c in v)<=.0101: r['v'][k][:,1:3]*=100
 del de
 E_=np.array([r['ep'] for r in L]); print('partidos',len(L),dict(mal),'tramos',np.bincount(E_,minlength=3),'con marcador',sum('ht' in r for r in L))
 # orientación del marcador: una sola para todos, por mayoría en ENTRENO (no se quita ningún partido por su resultado)

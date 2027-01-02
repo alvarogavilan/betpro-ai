@@ -9,6 +9,11 @@ def iso(s):
 def carga(S='KXEBASKETBALLGAME',dd=D+'kal/'):
     ev=collections.defaultdict(list); [ev[m['event_ticker']].append(m) for m in lee(dd+f'mercados_{S}.jsonl.gz')]
     H={h['ev']:h for h in lee(dd+f'hitos_{S}.jsonl.gz')}; V={t:np.array([[np.nan if x is None else x for x in c] for c in v],float) for t,v in map(tuple,lee(dd+f'velas_{S}.jsonl.gz'))}
+    # fallo de la descarga: las velas del archivo histórico venían ya en dólares y se dividieron entre 100 otra vez
+    nx=0
+    for t,v in V.items():
+        if len(v) and np.nanmax(v[:,2])<=.0101: v[:,1:6]*=100; nx+=1
+    print('mercados con la escala corregida',nx,'de',len(V))
     L=[]; mal=collections.Counter()
     for e,ms in ev.items():
         m=re.match(S+r'-(\d\d)([A-Z]{3})(\d\d)(\d\d)(\d\d)',e)

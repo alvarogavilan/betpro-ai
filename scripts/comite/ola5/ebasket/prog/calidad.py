@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0,'/home/user/ag_datos/ola5/ebasket/prog')
+from carga import *; L,mal=carga(); print(len(L),dict(mal))
+d=collections.Counter(datetime.datetime.fromtimestamp(r['t'],NY).strftime('%m-%d') for r in L); k=sorted(d); print(k[0],k[-1],len(k),'días',[(x,d[x]) for x in k if d[x]<70])
+pc=lambda x,q=(1,5,25,50,75,95,99):np.percentile(x,q).round(1)
+print('ini−programada min',pc([(r['ini']-r['t'])/60 for r in L if r['ini']]),'sin ini',sum(not r['ini'] for r in L)); print('cierre−programada min',pc([(r['fin']-r['t'])/60 for r in L if r['fin']]))
+print('sin velas a/b',sum(r['va'] is None for r in L),sum(r['vb'] is None for r in L))
+V=np.concatenate([np.c_[v,np.full(len(v),(r['t']))] for r in L for v in(r['va'],r['vb']) if v is not None]); m=(V[:,0]-V[:,7])/60; print('velas',len(V),'dos puntas %.3f'%np.isfinite(V[:,1:3]).all(1).mean(),'vendedor 1 o comprador 0: %.3f'%((V[:,2]>=.995)|(V[:,1]<=.005)).mean(),'volumen>0 %.3f'%(V[:,6]>0).mean(),'cruzadas',(V[:,2]<V[:,1]).sum())
+for a in range(-40,90,10):
+    w=(m>=a)&(m<a+10); print(a,'velas',w.sum(),'vol>0 %.2f'%(V[w,6]>0).mean(),'horquilla mediana %.3f p90 %.3f'%tuple(np.nanpercentile(V[w,2]-V[w,1],[50,90])),'vol medio %.0f'%V[w,6].mean())
+C=[r for r in L if len(r['hq'])>=4 and len(r['aq'])>=4]; print('con 4 cuartos',len(C),'estado',collections.Counter(r['est'] for r in C).most_common(4),'suma=final %.4f'%np.mean([sum(r['hq'])==r['hs'] and sum(r['aq'])==r['as_'] for r in C]))
+ok=[(r['hs']>r['as_'])==bool(r['ga']) for r in C]; print('marcador = resultado (local=a) %.4f'%np.mean(ok),'empates',sum(r['hs']==r['as_'] for r in C),'prórrogas %.3f'%np.mean([len(r['hq'])>4 for r in C])); print('totales',pc([r['hs']+r['as_'] for r in C]),'por cuarto',np.mean([[x+y for x,y in zip(r['hq'][:4],r['aq'][:4])] for r in C],0).round(1))
+x=[r for r,o in zip(C,ok) if not o][:3]; print([(r['ev'],r['hq'],r['aq'],r['ga'],r['a'],r['b']) for r in x])

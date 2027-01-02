@@ -43,3 +43,20 @@ Total y margen del resto según 1.er cuarto/descanso frente a «media previa + l
 - palsk1/poly-paper-bot (4.196 partidos, 8/10–27/11, unas 50 variantes previas): todo pierde de 2 a 10 %; Elo peor que el precio.
 - jonkelly1618/kalshi-ebasketball (689 partidos con reloj): en el final el precio sobrevalora al que va perdiendo (marcado al 25 %, gana el 14 %), pero tras horquilla y comisión da +1,1 a +2,2 cént. por contrato, sin distinguirse de cero.
 ## 9. Programa de la fase B probado con un mercado justo inventado: 54 variantes, 0 pasan (no hay fuga evidente). Huellas en congelado.sha. Falta fijar TQ (minuto en que acaban cuarto 1 y descanso) con los datos, sin mirar ganancias.
+
+## 10. Calidad y ajuste de minutos (2/01, hecho con ENTRENO y SIN mirar ganancias) — salida_calidad.txt, salida_tiempos.txt
+- 7.923 partidos, 47 anulados, 7.876 válidos (7/10/2026–1/01/2027), 7.870 con 4 cuartos. Marcador final = resultado en el 100 %. Suma de cuartos = final en el 100 %. Prórroga: 2,7 %.
+- FALLO DE MI DESCARGA corregido al cargar: en 7.579 mercados del archivo histórico el precio quedó dividido entre 100 dos veces. Se detecta porque ningún vendedor pasa de 0,0101; se multiplica por 100.
+- `ini` = hora programada en todos los partidos: no es la hora real. Pero el precio dice el reloj con claridad: el 1.er cuarto acaba hacia el min 6, el descanso hacia el 12, el 3.º hacia el 18 y el final hacia el 23-25. Yo había supuesto partidos de unos 60 minutos: los momentos 15/25/35 caían fuera.
+- Momentos cambiados a los finales de cuarto: 15→7, 25→13, 35→19. Regla: primer minuto en que el cuarto siguiente empieza a pesar en el precio (> 0,015 por punto). D9: 3-13 y 13-21. TQ = 7 y 13.
+- D1/D2 exigen además que el precio del que gana haya subido desde antes del partido (evita colar un marcador futuro si hubo retraso). Ya no se usa la hora de cierre para decidir si el partido «sigue vivo» (era información del final): vale hasta el min 21.
+
+## 11. RESULTADO del examen con precio real (2/01/2027; CIEGO abierto UNA vez)
+54 variantes. Pasa a CIEGO una: **D1, el que gana por 9 o más tras el 1.er cuarto** (min 7, compra min 8). ENTRENO +3,4 % (260, z 1,27), ELEGIR +2,5 % (305, z 1,24), **CIEGO +2,8 % (214, z 0,92): NO APRUEBA** (pedía ≥ 3 % y z ≥ 2).
+Todo junto (descriptivo): 779 apuestas, gana el 85,2 %, +2,9 %, z 2,03. Un céntimo peor +1,7 %, dos +0,6 %; una vela más tarde +2,9 %, dos +2,0 %; sin los 5 mejores días +1,4 %; sin los 3 mejores jugadores +1,6 %. Octubre 0,0 %, noviembre +3,8 %, diciembre +3,0 %. Barajado: ver salida_tumba.txt.
+Patrón general en el directo: el que va perdiendo está caro. Comprarlo pierde del 15 al 59 % en casi todas las situaciones; comprar al que va ganando queda entre 0 y +7 %, sin pasar el listón salvo D1.
+Previas: nada. El índice de jugador o de pareja no gana al precio. El precio predice mejor que el Elo.
+## 12. Hechos sin cuota (salida_hechos3.txt): arranque lento → Menos puntos en el resto; tabla de probabilidad por ventaja; propensiones por jugador.
+## 13. Regla congelada en papel (2/01/2027)
+«D1-9»: sin cambios (prog/faseb.py, variante D1 ≥ 9 a favor). Partidos desde el 2/01/2027. Una sola mirada al llegar a 800 apuestas (unos 9 al día: hacia finales de marzo de 2027). Aprueba con ROI ≥ 3 % y z por día ≥ 2.
+NOTA: en `faseb_futbol.py` se añadió, antes de tener datos de fútbol, la misma corrección de escala ×100; las 88 reglas no cambian. `flujo/kalshi_directo.py` corregido para futuras descargas.
