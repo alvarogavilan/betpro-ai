@@ -114,6 +114,8 @@ def muestras(d):
         a, b = equipos(f.get('nombre'))
         dep = deporte(f)
         for m in f.get('merc') or []:
+            if (m.get('h') or 0) >= ts(f.get('inicio')):
+                continue                                   # leído con el evento ya empezado (las fotos grandes tardan)
             cs = [c for c in m.get('c') or [] if (c.get('back') or 0) > 1]
             if not cs:
                 continue

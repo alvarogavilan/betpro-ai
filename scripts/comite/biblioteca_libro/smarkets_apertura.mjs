@@ -36,8 +36,8 @@ async function main() {
   const ms = await mercadosDe(evs.map((e) => e.id));
   const mids = ms.map((m) => m.id);
   const cs = await contratosDe(mids, true);
-  const qs = await cotizaciones(mids);
-  const filas = filasFoto(evs, ms, cs, qs, {}, ahora).filter((f) => f.merc.length);
+  const hl = {}, qs = await cotizaciones(mids, hl);
+  const filas = filasFoto(evs, ms, cs, qs, {}, ahora, hl).filter((f) => f.merc.length);
   // solo lo que cambia (la primera foto del relevo va completa)
   let previo = {}; if (MODO !== 'prueba') try { previo = JSON.parse(fs.readFileSync(EST, 'utf8')); } catch {}
   let nC = 0, nT = 0; const nuevo = {};   // el estado solo guarda los contratos de la ventana actual
