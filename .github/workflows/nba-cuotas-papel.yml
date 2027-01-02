@@ -1,16 +1,16 @@
-# Solo papel, sin Telegram: cuotas de jugador de la NBA unos 12 min antes de cada partido (API abierta de ESPN), para el examen de abril de 2027
-# (scripts/comite/ola6/nba_props). Lo lanza el reloj cada hora de octubre a junio. Datos en la rama nba-cuotas-papel.
-name: NBA · cuotas de jugador antes del partido (papel)
+# Solo papel, sin Telegram: qué se sabe antes y al empezar cada partido de la NBA y del universitario (cuotas, línea, lesiones, quintetos; API abierta
+# de ESPN). Para los exámenes de abril de 2027 (ola6/nba_props y ola6/ncaab_bajas). El reloj mantiene una en marcha de 16 a 5 UTC. Rama nba-cuotas-papel.
+name: Baloncesto · bajas y cuotas antes del partido (papel)
 on:
   workflow_dispatch:
     inputs:
-      minutos: {description: 'partidos que empiezan en los próximos N minutos', default: '75'}
+      minutos: {description: 'minutos en marcha', default: '330'}
 permissions: {contents: write}
 concurrency: {group: nba-cuotas-papel, cancel-in-progress: false}
 jobs:
   papel:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 350
     env: {GH_TOKEN: '${{ github.token }}', PYTHONUNBUFFERED: '1', MINUTOS: '${{ inputs.minutos }}'}
     steps:
       - uses: actions/checkout@v4
