@@ -17240,7 +17240,7 @@
   "ciudad": null,
   "pais": "KHM",
   "capacidad": null,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20744,7 +20744,7 @@
   "ciudad": "World",
   "pais": "ARE",
   "capacidad": 12000,
-  "intentos": 2,
+  "intentos": 3,
   "v": 4,
   "cubierta": false
  },
@@ -20792,5 +20792,110 @@
   "intentos": 2,
   "v": 4,
   "cubierta": true
+ },
+ "equipo|Bac Ninh FC|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Vinh Stadium|Vietnam|": {
+  "nombre": "Vinh Stadium",
+  "ciudad": "Vietnam",
+  "pais": null,
+  "capacidad": 18000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 18.669,
+  "lon": 105.6695,
+  "fuente": "wikipedia:Vinh Stadium",
+  "cubierta": false
+ },
+ "equipo|Duoc Nam Ha Nam Dinh|": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": null,
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|Fasil Kane FC|ETH": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ETH",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "equipo|US Pianese ASD|ITA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Stadio Alberto Picco|Italy|ITA": {
+  "nombre": "Stadio Alberto Picco",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 10000,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.1022,
+  "lon": 9.8086,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
+ },
+ "equipo|Forlì F.C.|ITA": {
+  "nombre": null,
+  "ciudad": null,
+  "pais": "ITA",
+  "capacidad": null,
+  "intentos": 1,
+  "v": 4,
+  "lat": 44.2218,
+  "lon": 12.0414,
+  "fuente": "ciudad-equipo:Forlì",
+  "cubierta": false
+ },
+ "Stadio Vanni Sanna|World|ITA": {
+  "nombre": "Stadio Vanni Sanna",
+  "ciudad": "World",
+  "pais": "ITA",
+  "capacidad": 9998,
+  "intentos": 2,
+  "v": 4,
+  "cubierta": false
+ },
+ "Stadio Silvio Piola|Italy|ITA": {
+  "nombre": "Stadio Silvio Piola",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 6165,
+  "intentos": 1,
+  "v": 4,
+  "lat": 45.32,
+  "lon": 8.4211,
+  "fuente": "smarkets",
+  "cubierta": false
+ },
+ "Stadio Italia|Italy|ITA": {
+  "nombre": "Stadio Italia",
+  "ciudad": "Italy",
+  "pais": "ITA",
+  "capacidad": 3600,
+  "intentos": 1,
+  "v": 4,
+  "lat": 40.6296,
+  "lon": 14.3838,
+  "fuente": "smarkets+wikipedia",
+  "cubierta": false
  }
 }
