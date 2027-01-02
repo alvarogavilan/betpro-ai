@@ -1,0 +1,21 @@
+{
+ "id": "lab-LAB_SIN_GOLES-ls.tunisia-ligue-i-ls1873783",
+ "tipo": "directo_lab",
+ "especialista": "LAB_SIN_GOLES",
+ "papel": true,
+ "importe": 0,
+ "enviado": "2027-01-02T14:41:09.513Z",
+ "inicio": "2027-01-02T14:41:09.513Z",
+ "partido": "Avenir de La Marsa – Stade Tunisien",
+ "seleccion": "Menos de 1,5 goles del partido (iba 0-1, min 80)",
+ "cuota": 1.65,
+ "estado": "pendiente",
+ "resolver": {
+  "liga": "ls.tunisia-ligue-i",
+  "evento": "ls1873783",
+  "dia": "2027-01-02",
+  "minuto": 80,
+  "mercado": "ft",
+  "linea": 1.5
+ }
+}
