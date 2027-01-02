@@ -1,0 +1,42 @@
+a ciegas logloss sin remates 0.677 con 0.6753
+  modelo con remates, mejor 10%: previsto 0.655 acierta 0.691 n 1338
+  modelo con remates, mejor 3%: previsto 0.686 acierta 0.721 n 401
+  modelo con remates, mejor 1%: previsto 0.702 acierta 0.729 n 133
+{15: [[4.0, 1.0, 3.0], [6.0, 2.0, 4.0]], 20: [[6.0, 2.0, 3.0], [7.0, 2.0, 4.0]], 25: [[7.0, 2.0, 3.0], [9.0, 3.0, 4.0]], 30: [[8.0, 2.0, 3.0], [10.0, 3.0, 4.0]], 35: [[10.0, 3.0, 3.0], [12.0, 4.0, 4.0]]}
+marcador igual en las dos fuentes 0.9998906267089577
+cortes 2026-10-03 2026-11-03
+1 modelo +3 todos                  ENT n 391   -0.4% z-0.06 ac40 | ELE n 312  -21.8% z-3.46 ac33 | ciego n264 
+1 modelo +3 0-0                    ENT n 196  -20.0% z-2.74 ac33 | ELE n 166  -15.3% z-1.77 ac36 | ciego n154 
+1 modelo +3 1 gol                  ENT n 156  +11.4% z+1.10 ac44 | ELE n 121  -31.5% z-2.85 ac28 | ciego n87 
+1 modelo +3 2 goles                ENT n  60   +9.3% z+0.40 ac42 | ELE n  42  -36.9% z-2.00 ac29 | ciego n39 
+1 modelo +6 todos                  ENT n 210   +0.9% z+0.07 ac35 | ELE n 183  -20.6% z-2.41 ac31 | ciego n158 
+1 modelo +6 0-0                    ENT n  96  -16.2% z-1.15 ac30 | ELE n  86  -20.4% z-1.50 ac31 | ciego n87 
+1 modelo +6 1 gol                  ENT n  88  +10.0% z+0.69 ac38 | ELE n  79  -19.9% z-1.65 ac29 | ciego n54 
+1 modelo +6 2 goles                ENT n  35   -1.3% z-0.04 ac34 | ELE n  23  -27.0% z-1.03 ac30 | ciego n23 
+2 0-0 min20 remates p75            ENT n 129   +1.4% z+0.16 ac57 | ELE n 104   -6.7% z-0.70 ac55 | ciego n110 
+2 0-0 min20 remates p90            ENT n  73   -2.9% z-0.24 ac56 | ELE n  74   -8.3% z-0.80 ac54 | ciego n71 
+2 0-0 min20 a puerta p75           ENT n 124   -9.4% z-1.39 ac52 | ELE n  95   +0.0% z+0.00 ac58 | ciego n103 
+2 0-0 min20 a puerta p90           ENT n 124   -9.4% z-1.39 ac52 | ELE n  95   +0.0% z+0.00 ac58 | ciego n103 
+3 0-0 min20 últimos10 p90          ENT n 107   +1.3% z+0.13 ac58 | ELE n  73   +0.7% z+0.06 ac59 | ciego n75 
+4 1 gol min20 remates p90          ENT n  40   -8.9% z-0.74 ac55 | ELE n  36  +13.0% z+1.09 ac69 | ciego n28 
+5 0-0 liga goleadora min20 p75     ENT n  41   -6.4% z-0.50 ac59 | ELE n  35  -21.6% z-1.32 ac49 | ciego n39 
+2 0-0 min25 remates p75            ENT n 149   -7.7% z-0.92 ac48 | ELE n 110   -1.7% z-0.20 ac52 | ciego n123 
+2 0-0 min25 remates p90            ENT n  43  -13.3% z-0.88 ac47 | ELE n  41   -6.0% z-0.44 ac49 | ciego n53 
+2 0-0 min25 a puerta p75           ENT n 162   -7.3% z-0.91 ac47 | ELE n 114   +2.3% z+0.21 ac52 | ciego n127 
+2 0-0 min25 a puerta p90           ENT n  66   +3.3% z+0.21 ac53 | ELE n  36   -3.4% z-0.29 ac50 | ciego n59 
+3 0-0 min25 últimos10 p90          ENT n  87   -7.7% z-0.66 ac47 | ELE n  63  +10.3% z+1.00 ac57 | ciego n82 
+4 1 gol min25 remates p90          ENT n  31  -28.3% z-1.78 ac39 | ELE n  33  +18.0% z+1.20 ac64 | ciego n21 
+5 0-0 liga goleadora min25 p75     ENT n  47  -13.1% z-0.97 ac49 | ELE n  35  -23.2% z-1.81 ac43 | ciego n45 
+2 0-0 min30 remates p75            ENT n 135  -15.0% z-1.58 ac36 | ELE n 123  -11.2% z-1.10 ac39 | ciego n119 
+2 0-0 min30 remates p90            ENT n  51  -26.2% z-1.69 ac33 | ELE n  53   -6.6% z-0.41 ac40 | ciego n56 
+2 0-0 min30 a puerta p75           ENT n 176   -8.9% z-1.07 ac39 | ELE n 137   -6.8% z-0.49 ac40 | ciego n135 
+2 0-0 min30 a puerta p90           ENT n  88   +2.0% z+0.17 ac43 | ELE n  63  -16.0% z-1.42 ac37 | ciego n63 
+3 0-0 min30 últimos10 p90          ENT n  75  -16.7% z-1.44 ac36 | ELE n  71   -6.8% z-0.40 ac41 | ciego n74 
+4 1 gol min30 remates p90          ENT n  47  -35.6% z-3.01 ac30 | ELE n  38   +9.0% z+0.59 ac53 | ciego n36 
+5 0-0 liga goleadora min30 p75     ENT n  36   -8.3% z-0.45 ac42 | ELE n  39  -47.6% z-3.69 ac26 | ciego n45 
+pasan []
+referencia, comprar siempre o [(3401, np.float64(-12.363953253615415), np.float64(-3.7073305650196056), np.float64(44.251690679212)), (1960, np.float64(-6.326617823825329), np.float64(-1.65430294007314), np.float64(46.53061224489796)), (627, np.float64(-7.047329121772162), np.float64(-0.9912539096391989), np.float64(45.614035087719294))]
+referencia, comprar siempre u [(3885, np.float64(-0.934507637920008), np.float64(-0.33778272980761725), np.float64(55.26383526383526)), (2291, np.float64(-4.667762162055995), np.float64(-1.4816686398960188), np.float64(53.20820602357049)), (731, np.float64(-7.712966894123596), np.float64(-1.410936155891835), np.float64(53.76196990424077))]
+resultado ~ precio + remates: coef [-0.11  0.93  0.3 ] z [-2.25 15.88  0.64]
+pagado a 0-0 {15: 1.6, 20: 1.77, 25: 2.0, 30: 2.38, 35: 3.03} acierto {15: 0.567, 20: 0.51, 25: 0.44, 30: 0.362, 35: 0.272}
+6 previa liga goleadora [(246, np.float64(-4.094234792386745), np.float64(-1.3847069988856224), np.float64(76.42276422764228)), (199, np.float64(-3.538671324873683), np.float64(-0.9855536655345396), np.float64(75.87939698492463))]

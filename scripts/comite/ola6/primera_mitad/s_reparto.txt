@@ -1,0 +1,8 @@
+media 0.4455 45385 extremos [(0.421, 'esp.copa_del_rey', 313), (0.421, 'uefa.europa.conf_qual', 714), (0.426, 'uefa.europa.conf', 416), (0.428, 'afc.cup', 332)] [(0.459, 'usa.usl.l1', 508), (0.46, 'rou.1', 641), (0.468, 'col.1', 1166), (0.468, 'ned.w.1', 369)]
+5874 2026-06-10 2026-12-10 2026-10-05 2026-11-02
+Más   0.5 | todas n2225   -4.4% z-3.58 ac72 | ENT n   0   +0.0% z+0.00 ac0 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 1 | modelo-real 0.002 precio-real 0.013
+Menos 0.5 | todas n1345   -8.7% z-2.19 ac29 | ENT n   0   +0.0% z+0.00 ac0 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 0 | modelo-real 0.002 precio-real 0.005
+Más   1.5 | todas n3095   -7.7% z-3.29 ac38 | ENT n   0   +0.0% z+0.00 ac0 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 2 | modelo-real 0.003 precio-real 0.01
+Menos 1.5 | todas n1862   -5.6% z-2.92 ac62 | ENT n   6  -42.7% z-1.57 ac33 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 5 | modelo-real 0.009 precio-real 0.015
+Más   2.5 | todas n1988  -19.0% z-3.83 ac15 | ENT n   0   +0.0% z+0.00 ac0 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 1 | modelo-real 0.005 precio-real 0.013
+Menos 2.5 | todas n 863   -3.2% z-2.13 ac83 | ENT n   0   +0.0% z+0.00 ac0 | ELE n   0   +0.0% z+0.00 ac0 | ciego n 3 | modelo-real 0.003 precio-real 0.009

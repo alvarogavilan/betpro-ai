@@ -1,0 +1,29 @@
+# Solo papel, sin Telegram: goles de la 1.ª parte en directo en todas las ligas, con remates (LiveScore) y precio real (Smarkets).
+# Para el examen de abril de 2027 (scripts/comite/ola6/primera_mitad). El reloj mantiene una en marcha. Rama primera-mitad-vivo.
+name: Fútbol · 1.ª parte en directo con remates y precio (papel)
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: {description: 'minutos en marcha', default: '330'}
+permissions: {contents: write}
+concurrency: {group: primera-mitad-vivo, cancel-in-progress: false}
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {GH_TOKEN: '${{ github.token }}', GUARDAR: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "radar-betfair\nscripts/comite/primera_mitad", path: code}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Rama de datos
+        run: |
+          U=https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+          git clone -q --depth 1 --branch primera-mitad-vivo $U datos || (mkdir -p datos && cd datos && git init -q -b primera-mitad-vivo && git remote add origin $U)
+          cd datos && git config user.name github-actions && git config user.email actions@users.noreply.github.com
+          find . -name '*.jsonl' -not -name "$(date -u +%F).jsonl" -exec gzip -f {} +
+      - run: node code/scripts/comite/primera_mitad/registro.mjs datos "${{ inputs.minutos }}"
+      - name: Guardar
+        if: always()
+        run: cd datos && git add -A && (git diff --cached --quiet || git commit -qm "primera parte $(date -u +%F_%H%M)") && git push -q origin HEAD:primera-mitad-vivo

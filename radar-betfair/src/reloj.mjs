@@ -20,6 +20,7 @@ export const TAREAS = [
   { w: 'tarjeta-forzada', horas: ['11:20', '17:05', '22:50'] },            // tarjeta de jugador en directo (papel, sin Telegram)
   { w: 'beisbol-invierno-papel', cada: 2, utc: [14, 4], meses: [10, 1] },  // ligas de invierno de béisbol (papel, sin Telegram)
   { w: 'nba-cuotas-papel', siempre: true, utc: [16, 5], meses: [10, 6], inputs: { minutos: '330' } },   // bajas y cuotas del baloncesto antes del partido (papel, sin Telegram)
+  { w: 'primera-mitad-vivo', siempre: true, inputs: { minutos: '330' } },   // goles de la 1.ª parte en directo con remates y precio (papel, sin Telegram)
   { w: 'directo-futbol', siempre: true, inputs: { duracion: '350' } },    // también liquida los resultados
 ];
 const MALAS = new Set(['failure', 'timed_out', 'startup_failure']);
