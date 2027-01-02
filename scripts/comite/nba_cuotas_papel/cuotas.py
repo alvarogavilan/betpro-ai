@@ -1,10 +1,13 @@
-"""Papel, sin Telegram: cuotas de jugador de la NBA (las que publica ESPN en su API abierta) unos 12 minutos antes de cada partido, con la hora de la lectura,
-y el parte de lesiones y los quintetos de ese momento. Sirve para examinar PP1 y PP2 (ola6/nba_props) con precio y hora seguros.
-Uso: cuotas.py <carpeta> [minutos]   Cubre los partidos que empiezan en los próximos <minutos> (75). Un fichero por partido: <AAAA-MM>/<id>.json.gz"""
-import sys, os, json, gzip, time, urllib.request, urllib.error
+"""Papel, sin Telegram: lo que se sabe ANTES y justo al empezar cada partido de la NBA y del universitario masculino, con la hora exacta de la lectura (API abierta de ESPN).
+NBA, 12 min antes: cuotas de jugador, línea, parte de lesiones y quintetos (examen de PP1 y PP2, ola6/nba_props).
+Universitario, 12 min antes y 4 min después: línea, parte de lesiones y quinteto (bajas que la línea no cuenta, ola6/ncaab_bajas).
+Uso: cuotas.py <carpeta> [minutos en marcha]   Ficheros: <liga>/<AAAA-MM-DD>/<id>_<momento>.json.gz; cada 30 min sube lo nuevo si la carpeta es un repositorio."""
+import sys, os, json, gzip, time, subprocess, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-D = sys.argv[1]; VENT = float(sys.argv[2]) if len(sys.argv) > 2 else 75; ANTES = 12
-C = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'; S = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+D = sys.argv[1]; DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 330
+LIGAS = {'nba': dict(momentos=(-12,), props=True, q=''), 'mens-college-basketball': dict(momentos=(-12, 4), props=False, q='&groups=50')}
+C = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/'; S = 'https://site.api.espn.com/apis/site/v2/sports/basketball/'
 ahora = lambda: datetime.now(timezone.utc)
 
 
@@ -31,35 +34,61 @@ def fila(i):
     return [(i.get('type') or {}).get('name'), idd(i.get('athlete')), l, v, t, i.get('lastUpdated')]
 
 
-def foto(ev):
+def foto(liga, ev, mom):
     e = ev['id']; c = ev['competitions'][0]
-    r = dict(e=e, t=ev['date'], leido=ahora().isoformat(timespec='seconds'), n=ev.get('shortName'), eq=[[k['homeAway'], k['team']['id'], k['team'].get('abbreviation')] for k in c['competitors']], linea=[], props={})
-    for o in (get(f'{C}/events/{e}/competitions/{e}/odds?limit=50') or {}).get('items') or []:
+    r = dict(e=e, t=ev['date'], mom=mom, leido=ahora().isoformat(timespec='seconds'), n=ev.get('shortName'), eq=[[k['homeAway'], k['team']['id'], k['team'].get('abbreviation')] for k in c['competitors']], linea=[], props={})
+    for o in (get(f'{C}{liga}/events/{e}/competitions/{e}/odds?limit=50') or {}).get('items') or []:
         p = o.get('provider') or {}
-        if 'live' in (p.get('name') or '').lower(): continue
-        r['linea'].append([p.get('id'), p.get('name'), o.get('spread'), o.get('overUnder'), o.get('overOdds'), o.get('underOdds')]); ref = (o.get('propBets') or {}).get('$ref')
+        r['linea'].append([p.get('id'), p.get('name'), o.get('spread'), o.get('overUnder'), o.get('overOdds'), o.get('underOdds')]); ref = (o.get('propBets') or {}).get('$ref') if LIGAS[liga]['props'] and 'live' not in (p.get('name') or '').lower() else None
         F, g = [], 1
         while ref:
             d = get(ref + ('&' if '?' in ref else '?') + f'limit=1000&page={g}') or {}; F += [f for f in map(fila, d.get('items') or []) if f[3] is not None or f[4] is not None]
             if g >= (d.get('pageCount') or 1): break
             g += 1
         if F: r['props'][str(p.get('id'))] = F
-    s = get(f'{S}/summary?event={e}') or {}
+    s = get(f'{S}{liga}/summary?event={e}') or {}
     r['lesiones'] = [[(q.get('team') or {}).get('id'), (j.get('athlete') or {}).get('id'), j.get('status'), j.get('date')] for q in s.get('injuries') or [] for j in q.get('injuries') or []]
     r['quinteto'] = [[(q.get('team') or {}).get('id'), (a.get('athlete') or {}).get('id')] for q in (s.get('boxscore') or {}).get('players') or [] for z in q.get('statistics') or [] for a in z.get('athletes') or [] if a.get('starter')]
+    r['lista'] = [[(q.get('team') or {}).get('id'), (a.get('athlete') or {}).get('id'), int(bool(a.get('stats'))), a.get('active'), a.get('didNotPlay'), a.get('reason')] for q in (s.get('boxscore') or {}).get('players') or [] for z in q.get('statistics') or [] for a in z.get('athletes') or []]   # quién aparece y si ya ha pisado la pista
     return r
 
 
-if __name__ == '__main__':
-    t0 = ahora(); E = {}
-    for d in (t0 - timedelta(hours=8), t0 + timedelta(hours=16)):   # el día de ESPN va con la hora del este
-        for ev in (get(f'{S}/scoreboard?dates={d:%Y%m%d}&limit=100') or {}).get('events') or []: E[ev['id']] = ev
-    P = []
-    for ev in E.values():
-        t = datetime.fromisoformat(ev['date'].replace('Z', '+00:00')); f = f'{D}/{t:%Y-%m}/{ev["id"]}.json.gz'
-        if 2 <= (t - t0).total_seconds() / 60 <= VENT and not os.path.exists(f): P.append((t, f, ev))
-    print(t0.isoformat(timespec='minutes'), len(E), 'partidos en el marcador;', len(P), 'por leer', flush=True)
-    for t, f, ev in sorted(P, key=lambda x: x[0]):
-        time.sleep(max(0, (t - timedelta(minutes=ANTES) - ahora()).total_seconds())); r = foto(ev); os.makedirs(os.path.dirname(f), exist_ok=True)
+def marcador(liga):
+    E = {}
+    for d in {f'{x:%Y%m%d}' for x in (ahora() - timedelta(hours=8), ahora() + timedelta(hours=3))}:   # el día de ESPN va con la hora del este
+        for ev in (get(f'{S}{liga}/scoreboard?dates={d}&limit=400' + LIGAS[liga]['q']) or {}).get('events') or []: E[ev['id']] = ev
+    return E
+
+
+def subir():
+    if os.path.isdir(D + '/.git'):
+        subprocess.run('git add -A && (git diff --cached --quiet || git commit -qm "papel baloncesto") && git push -q origin HEAD:nba-cuotas-papel', shell=True, cwd=D)
+
+
+def una(x):
+    liga, ev, mom, f = x
+    try:
+        r = foto(liga, ev, mom); os.makedirs(os.path.dirname(f), exist_ok=True)
         with gzip.open(f, 'wt') as o: json.dump(r, o, separators=(',', ':'))
-        print(r['leido'], r['n'], {k: len(v) for k, v in r['props'].items()}, len(r['lesiones']), 'lesiones', len(r['quinteto']), 'titulares', flush=True)
+        print(r['leido'][11:19], liga[:3], mom, r['n'], {k: len(v) for k, v in r['props'].items()} or '', len(r['linea']), 'líneas', len(r['lesiones']), 'lesiones', len(r['quinteto']), 'titulares', flush=True)
+    except Exception as e: print('fallo', ev.get('shortName'), mom, repr(e)[:120], flush=True)
+
+
+if __name__ == '__main__':
+    t0 = time.time(); E = {}; visto = sub = 0
+    with ThreadPoolExecutor(6) as ex:
+        while time.time() - t0 < DUR * 60:
+            if time.time() - visto > 1200:   # marcador cada 20 min, por si cambia una hora
+                for l in LIGAS: E[l] = marcador(l) or E.get(l, {})
+                visto = time.time(); print(f'{ahora():%H:%M}', {l: len(x) for l, x in E.items()}, flush=True)
+            P = []
+            for l, x in E.items():
+                for ev in x.values():
+                    t = datetime.fromisoformat(ev['date'].replace('Z', '+00:00'))
+                    for m in LIGAS[l]['momentos']:
+                        q = (ahora() - t).total_seconds() / 60 - m; f = f'{D}/{l}/{t:%Y-%m-%d}/{ev["id"]}_{m}.json.gz'
+                        if 0 <= q <= 8 and not os.path.exists(f): P.append((l, ev, m, f))
+            list(ex.map(una, P))
+            if time.time() - sub > 1800: subir(); sub = time.time()
+            time.sleep(30)
+    subir()

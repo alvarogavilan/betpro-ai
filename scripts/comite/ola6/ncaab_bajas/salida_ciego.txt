@@ -1,0 +1,62 @@
+60 variantes
+UNI TOTAL P≥1.5                     1570   +3.3% z+1.33 |  1242   +0.4% z+0.17 | ciego n 1961 tapado
+UNI TOTAL P≥2.5                      358   +6.9% z+1.32 |   236   -6.9% z-1.11 | ciego n 440 tapado
+UNI TOTAL A1≥2                      1600   +5.0% z+2.08 |  1404   +1.3% z+0.53 | ciego n 2157 tapado
+UNI TOTAL A1≥3                       487  +11.7% z+2.64 |   408   +2.3% z+0.50 | ciego n 671 tapado
+UNI TOTAL A2≥2                      1097   +4.6% z+1.58 |   845   +1.1% z+0.33 | ciego n 1349 tapado
+UNI TOTAL A2≥3                       324   +9.9% z+1.81 |   223   -2.8% z-0.44 | ciego n 393 tapado
+UNI TOTAL A1≥2 niv[3]                519   +5.2% z+1.22 |   392   +7.2% z+1.61 | ciego   583   -1.6% z-0.40  <== PASA
+UNI TOTAL A1≥2 niv[2]                380   +7.5% z+1.55 |   287   +2.8% z+0.51 | ciego n 345 tapado
+UNI TOTAL A1≥2 niv[1]                701   +3.4% z+0.93 |   725   -2.5% z-0.72 | ciego n 1229 tapado
+UNI TOTAL A1≥2 solo Menos           1049   +5.3% z+1.77 |   832   +5.2% z+1.68 | ciego  1309   -3.6% z-1.28  <== PASA
+UNI TOTAL A1≥2 solo Más              551   +4.3% z+1.09 |   572   -4.3% z-1.07 | ciego n 848 tapado
+UNI TOTAL A1≥2 APERTURA             1241   +5.3% z+2.02 |  1395   +3.0% z+1.23 | ciego  1335   +4.1% z+1.62  <== PASA
+UNI TOTAL E≥2                        450   +7.0% z+1.63 |   533   +4.0% z+0.98 | ciego n 777 tapado
+UNI TOTAL E≥3                        104  +12.1% z+1.37 |   152  +12.6% z+1.68 | ciego   201   +8.3% z+1.32  <== PASA
+UNI TOTAL H≥2                       1187   +8.0% z+2.82 |   939   +3.0% z+0.94 | ciego n 1430 tapado
+UNI TOTAL H≥2 niv[1]                 500   +7.7% z+1.88 |   470   -1.6% z-0.37 | ciego n 823 tapado
+UNI TOTAL TODO≥3                     503  +13.7% z+3.12 |   439   +9.7% z+2.09 | ciego   689   +9.0% z+2.57  <== PASA
+UNI TOTAL R61≥3                      403  +10.4% z+2.16 |   324  +17.9% z+3.31 | ciego   567  +11.8% z+3.05  <== PASA
+UNI TOTAL V≥1.5                      190  -10.5% z-1.53 |   172   +7.1% z+1.02 | ciego n 269 tapado
+UNI TOTAL V2≥1.5                     190   -6.5% z-0.92 |   184   -3.5% z-0.52 | ciego n 281 tapado
+UNI CORTO Menos                      415   +0.1% z+0.02 |   433   -2.8% z-0.63 | ciego n 720 tapado
+UNI CORTO Más                        415   -9.1% z-2.08 |   433   -6.3% z-1.44 | ciego n 720 tapado
+UNI HCP P≥1                         1731   +1.6% z+0.70 |  1627   -6.3% z-3.00 | ciego n 2346 tapado
+UNI HCP P≥2                          165   +2.5% z+0.34 |   203   -1.6% z-0.26 | ciego n 241 tapado
+UNI HCP A1≥1.5                      1462   +0.5% z+0.20 |  1312   -4.2% z-1.74 | ciego n 2058 tapado
+UNI HCP A1≥2.5                       211   -2.7% z-0.42 |   259   -8.1% z-1.38 | ciego n 359 tapado
+UNI HCP A2≥1.5                       933   +0.8% z+0.27 |   807   -3.7% z-1.19 | ciego n 1217 tapado
+UNI HCP A1≥1.5 niv[3]                633   +1.6% z+0.42 |   520   -8.5% z-2.15 | ciego n 669 tapado
+UNI HCP A1≥1.5 niv[2]                300   -2.2% z-0.40 |   275   -4.1% z-0.75 | ciego n 322 tapado
+UNI HCP A1≥1.5 niv[1]                529   +0.8% z+0.19 |   517   +0.1% z+0.03 | ciego n 1067 tapado
+UNI HCP A1≥1.5 APERTURA             1156   +1.4% z+0.48 |  1297   -1.5% z-0.62 | ciego n 1341 tapado
+UNI HCP E≥1.5                        470  +10.0% z+2.36 |   401   +4.5% z+1.02 | ciego   752  +11.4% z+3.34  <== PASA
+UNI HCP E≥2                          172  +14.5% z+2.11 |   162   +3.8% z+0.53 | ciego n 304 tapado
+UNI HCP H≥1.5                        995   +5.6% z+1.86 |   919   -0.4% z-0.14 | ciego n 1333 tapado
+UNI HCP H≥1.5 niv[1]                 350   +8.3% z+1.75 |   339   -1.4% z-0.27 | ciego n 697 tapado
+UNI HCP TODO≥2                       602  +12.4% z+3.50 |   646   +5.1% z+1.43 | ciego   971   +5.7% z+1.76  <== PASA
+UNI HCP V≥1                          226   +7.8% z+1.28 |   218  +10.0% z+1.64 | ciego   327   -2.7% z-0.53  <== PASA
+UNI HCP V2≥1                         206   +8.0% z+1.16 |   216  -12.0% z-1.86 | ciego n 335 tapado
+UNI CORTO contra                     412   +1.8% z+0.39 |   425   +8.6% z+2.05 | ciego n 711 tapado
+UNI CORTO a favor                    412  -10.7% z-2.33 |   425  -17.5% z-4.18 | ciego n 711 tapado
+FEM TOTAL P≥1                        405   +1.1% z+0.25 |   337  +13.5% z+2.36 | ciego n 364 tapado
+FEM TOTAL P≥1.5                      143   -0.8% z-0.11 |   145  +24.9% z+4.00 | ciego n 163 tapado
+FEM TOTAL A1≥1.5                     369   -0.7% z-0.13 |   291  +10.1% z+1.80 | ciego n 307 tapado
+FEM TOTAL H≥1.5                      252   +4.7% z+0.77 |   204  +16.7% z+2.56 | ciego n 221 tapado
+FEM TOTAL TODO≥1.5                   384   +2.1% z+0.43 |   295  +18.1% z+3.54 | ciego n 322 tapado
+FEM HCP P≥1.5                        279   +5.2% z+0.98 |   152   -4.3% z-0.67 | ciego n 323 tapado
+FEM HCP A1≥1.5                       542   +4.7% z+1.15 |   332   -1.9% z-0.38 | ciego n 551 tapado
+FEM HCP A1≥2                         297   +9.1% z+1.79 |   171   -1.0% z-0.15 | ciego n 332 tapado
+FEM HCP E≥1.5                        210   +1.7% z+0.27 |   146   +4.6% z+0.47 | ciego n 190 tapado
+FEM HCP H≥1.5                        384   +5.7% z+1.21 |   241   +4.5% z+0.82 | ciego n 393 tapado
+FEM HCP TODO≥2                       313   +9.8% z+1.92 |   176  +17.3% z+2.25 | ciego   346   +0.8% z+0.16  <== PASA
+WNBA TOTAL P≥1                       194  +10.3% z+1.68 |   186   +0.3% z+0.04 | ciego n 195 tapado
+WNBA TOTAL P≥1.5                     132   +5.8% z+0.76 |   110   -1.9% z-0.21 | ciego n 127 tapado
+WNBA TOTAL A1≥2                      130   +3.1% z+0.41 |   106   +0.1% z+0.01 | ciego n 119 tapado
+WNBA TOTAL H≥1.5                     154  +14.3% z+1.97 |   133   -0.3% z-0.04 | ciego n 142 tapado
+WNBA TOTAL TODO≥2                    140   +8.7% z+1.15 |   120   -2.2% z-0.24 | ciego n 128 tapado
+WNBA HCP P≥1                         150  -15.5% z-2.09 |   152   -0.5% z-0.07 | ciego n 137 tapado
+WNBA HCP A1≥1.5                      129  -21.7% z-2.69 |   142   +6.4% z+0.84 | ciego n 117 tapado
+WNBA HCP H≥1.5                       107  -10.8% z-1.17 |   105   -2.6% z-0.29 | ciego n 80 tapado
+WNBA HCP TODO≥1.5                    146   +1.8% z+0.25 |   150   -5.3% z-0.73 | ciego n 117 tapado
+pasan: ['UNI TOTAL A1≥2 niv[3]', 'UNI TOTAL A1≥2 solo Menos', 'UNI TOTAL A1≥2 APERTURA', 'UNI TOTAL E≥3', 'UNI TOTAL TODO≥3', 'UNI TOTAL R61≥3', 'UNI HCP E≥1.5', 'UNI HCP TODO≥2', 'UNI HCP V≥1', 'FEM HCP TODO≥2']
