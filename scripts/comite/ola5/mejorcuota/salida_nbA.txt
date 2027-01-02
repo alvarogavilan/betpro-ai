@@ -1,0 +1,15 @@
+Menos todos                        n  6346 · 2 casas real +0.59±0.04 / esperado +0.58 · 3 casas real +0.88±0.06 / esperado +0.87 · prudente 2 casas +0.35 (misma línea 41%) · -3.8% con 1 casa
+Menos pista neutral                n  2974 · 2 casas real +0.59±0.05 / esperado +0.59 · 3 casas real +0.89±0.09 / esperado +0.89 · prudente 2 casas +0.33 (misma línea 39%) · -1.6% con 1 casa
+Más todos                          n  6346 · 2 casas real +0.52±0.03 / esperado +0.58 · 3 casas real +0.75±0.06 / esperado +0.85 · prudente 2 casas +0.36 (misma línea 41%) · -5.4% con 1 casa
+Más pista neutral                  n  2974 · 2 casas real +0.53±0.05 / esperado +0.59 · 3 casas real +0.77±0.09 / esperado +0.86 · prudente 2 casas +0.34 (misma línea 39%) · -7.6% con 1 casa
+PISTA avisados                     n   224 · 2 casas real +0.69±0.28 / esperado +0.58 · 3 casas real +1.15±0.43 / esperado +0.89 · prudente 2 casas +0.31 (misma línea 39%) · +9.6% con 1 casa
+ÁRBITROS avisados (línea previa)   n   321 · 2 casas real +0.74±0.16 / esperado +0.62 · 3 casas real +1.12±0.26 / esperado +0.92 · prudente 2 casas +0.37 (misma línea 39%) · +3.6% con 1 casa
+
+Betfair contra cada casa, misma línea: % mejor cuota Betfair / la otra; Menos y Más
+  Kambi      n 2949 igual 36% · Menos 7/83 cuota 1.847/1.918 · Más 8/83 cuota 1.836/1.901
+  MGM        n 2702 igual 58% · Menos 2/82 cuota 1.845/1.911 · Más 2/85 cuota 1.840/1.909
+  Caesars    n 2932 igual 29% · Menos 1/80 cuota 1.844/1.909 · Más 0/83 cuota 1.839/1.909
+  DraftKings n 2729 igual 34% · Menos 5/82 cuota 1.846/1.908 · Más 2/88 cuota 1.838/1.908
+  ESPN BET   n 2106 igual 62% · Menos 6/82 cuota 1.846/1.896 · Más 5/86 cuota 1.840/1.898
+  PointsBet  n 1711 igual 50% · Menos 16/82 cuota 1.843/1.905 · Más 12/84 cuota 1.839/1.904
+  Titanbets  n 2233 igual 36% · Menos 1/76 cuota 1.848/1.909 · Más 0/85 cuota 1.836/1.909

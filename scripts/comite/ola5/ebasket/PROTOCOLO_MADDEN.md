@@ -1,0 +1,16 @@
+# Fútbol americano esport (Madden, KXEFOOTBALLGAME, Valhalla League) — congelado el 2/01/2027 antes de ver ninguna ganancia
+Programa: `prog/madden.py` (38 variantes). Huellas en `congelado_madden.sha`.
+**Datos.** 3.131 partidos (19/10/2026–1/01/2027, sin datos del 6 al 19/11), 18 anulados, 3.113 válidos. Marcador final = resultado en el 100 % (orientado por el nombre local). Escala de precio corregida en 1.690 mercados. Ya había visto los resultados (sin precio) hasta el 11/12.
+**El reloj.** Hasta el 30/11 `ini` es solo la hora programada y el partido puede empezar hasta unos 40 min antes o después: no se puede usar el marcador por cuartos. Desde el 1/12 `ini` es la hora real. Duración 15-30 min (mediana 21).
+**Minutos de cuarto** (con 1-11/12, sin mirar ganancias; salida_tiempos_madden.txt): 1.er cuarto sabido en el min 8, descanso en el 12, 3.º en el 16. Los partidos lentos pueden colar algo del futuro: se exige que el precio del que gana haya subido desde antes, y se repite con +1 y +2 min.
+**Liquidez.** Horquilla mediana 2 min antes de empezar: 21 céntimos (baloncesto: 2-5). En juego, 6-8.
+**Tramos.** Grupo A (no necesita reloj: previas y saltos de precio): ENTRENO hasta el 10/11, ELEGIR 11/11–11/12, CIEGO desde el 12/12; n ≥ 60 en los dos primeros. Grupo B (con reloj): ENTRENO 1–6/12, ELEGIR 7–11/12, CIEGO desde el 12/12; n ≥ 30 (son pocos días; es una debilidad).
+**Compra.** Primera vela posterior a la señal (la siguiente exacta en directo; hasta 5 en las previas), al vendedor, con las dos puntas, volumen > 0, horquilla ≤ 0,10, precio 0,05–0,95, comisión 0,07·p·(1−p).
+**Previas (15), señal 6 min antes de la hora programada.** Favorito y no favorito con el favorito en <,55 / ,55-,65 / ≥,65 (6) · local / visitante (2) · índice de jugador frente al precio ≥ ,04 y ≥ ,07 (≥ 40 partidos previos, encogido 40) (2) · índice de pareja ≥ ,08 (≥ 6 cruces, encogido 8) (1) · cruce repetido en 12 h: ganador / perdedor del anterior (2) · Elo + precio ≥ ,03 y ≥ ,05 sobre el vendedor (2).
+**Marcador (12, grupo B).** Ventaja ≥ 6 tras el 1.er cuarto, 1-7 y ≥ 8 al descanso, 1-7 y ≥ 8 tras el 3.º: a favor y en contra (10) · empatados al descanso: favorito previo y no favorito (2).
+**Anotación (8, grupo A).** Primer salto en un minuto ≥ ,12 o ≥ ,20 de un lado con caída igual del otro, entre 20 min antes y 35 después de la hora programada, con volumen y horquillas ≤ ,10; compra 1 o 2 velas después; el que anota / el que encaja.
+**Final (3, grupo B, min 16).** El que pasa de ,80 · de ,90 · con los dos entre ,40 y ,60, el favorito previo.
+**Listón.** Pasa a CIEGO: ROI > 0 y z por día ≥ 1 en los dos primeros tramos. CIEGO una vez: n ≥ 100, ROI ≥ 3 %, z por día ≥ 2 (Bonferroni si pasan varias). Lo que apruebe se intenta tumbar: 1-2 velas más tarde, 1-2 céntimos peor, +1/+2 min, sin 5 mejores días ni 3 mejores jugadores, por mes, barajado.
+
+## RESULTADO (2/01/2027)
+38 variantes, **0 pasan a CIEGO; el CIEGO (desde el 12/12) queda SIN ABRIR** (ni precios ni marcadores). Con los minutos +1 y +2 tampoco pasa ninguna. Motivo principal: horquillas enormes y pocas velas con volumen; muchas variantes ni llegan al mínimo de apuestas. Hechos en salida_madden_hechos.txt, calculados solo hasta el 11/12.

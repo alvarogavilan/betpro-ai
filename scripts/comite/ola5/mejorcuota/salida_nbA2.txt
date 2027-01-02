@@ -1,0 +1,6 @@
+SIN BETFAIR Menos todos                        n  6308 · 2 casas real +0.52±0.04 / esperado +0.52 · 3 casas real +0.81±0.06 / esperado +0.80 · prudente 2 casas +0.23 (misma línea 40%) · -3.7% con 1 casa
+SIN BETFAIR Menos pista neutral                n  2946 · 2 casas real +0.53±0.06 / esperado +0.53 · 3 casas real +0.82±0.09 / esperado +0.82 · prudente 2 casas +0.23 (misma línea 39%) · -1.6% con 1 casa
+SIN BETFAIR Más todos                          n  6308 · 2 casas real +0.45±0.04 / esperado +0.51 · 3 casas real +0.66±0.06 / esperado +0.77 · prudente 2 casas +0.23 (misma línea 40%) · -5.1% con 1 casa
+SIN BETFAIR Más pista neutral                  n  2946 · 2 casas real +0.47±0.06 / esperado +0.51 · 3 casas real +0.69±0.09 / esperado +0.77 · prudente 2 casas +0.22 (misma línea 39%) · -7.2% con 1 casa
+SIN BETFAIR PISTA avisados                     n   212 · 2 casas real +0.52±0.27 / esperado +0.51 · 3 casas real +0.82±0.36 / esperado +0.80 · prudente 2 casas +0.21 (misma línea 39%) · +7.7% con 1 casa
+SIN BETFAIR ÁRBITROS avisados (línea previa)   n   321 · 2 casas real +0.73±0.19 / esperado +0.56 · 3 casas real +1.14±0.29 / esperado +0.85 · prudente 2 casas +0.25 (misma línea 39%) · +3.7% con 1 casa

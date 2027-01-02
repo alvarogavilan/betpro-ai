@@ -5,7 +5,7 @@ U='https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-ba
 ids=open(sys.argv[1]).read().split(); ok=0
 with gzip.open(sys.argv[2],'wt') as f:
     for i in ids:
-        try: j=json.load(urllib.request.urlopen(urllib.request.Request(U.format(i),headers={'User-Agent':'research-client/1.0'}),timeout=20))
+        try: j=json.load(urllib.request.urlopen(urllib.request.Request(U.format(i),headers={'User-Agent':'Mozilla/5.0'}),timeout=20))
         except urllib.error.HTTPError as e:
             if e.code in(403,429): print('parado',e.code,i); break
             continue
