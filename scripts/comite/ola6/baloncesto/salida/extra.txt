@@ -1,0 +1,11 @@
+neutrales con precio de Kalshi un minuto antes de empezar 660 | de la regla 49
+todos +0 cuota media 1.888 n  654 48.0% ROI  -9.2% z -2.50 llega a la mínima 1.87 en 63%
+todos +2 cuota media 1.721 n  644 54.5% ROI  -6.1% z -1.80 llega a la mínima 1.72 en 54%
+todos +4 cuota media 1.587 n  623 58.9% ROI  -6.4% z -2.04 llega a la mínima 1.6 en 38%
+regla +0 cuota media 1.876 n   48 52.1% ROI  -2.4% z -0.17 llega a la mínima 1.87 en 60%
+regla +2 cuota media 1.709 n   48 52.1% ROI -11.0% z -0.89 llega a la mínima 1.72 en 44%
+regla +4 cuota media 1.574 n   47 66.0% ROI  +3.8% z +0.34 llega a la mínima 1.6 en 26%
+control casas, todos los descansos, acierto del Más a ciegas: {('casas 2010-17', 0): np.float64(50.3), ('casas 2010-17', 2): np.float64(56.9), ('casas 2010-17', 4): np.float64(63.8), ('casas 2018-20', 0): np.float64(48.5), ('casas 2018-20', 2): np.float64(55.8), ('casas 2018-20', 4): np.float64(62.9)}
+peor racha frente a +4: conjunto +0 +26% · +2 +32%
+peor racha frente a +4: antigua +0 +26% · +2 +32%
+peor racha frente a +4: reciente +0 +36% · +2 +29%

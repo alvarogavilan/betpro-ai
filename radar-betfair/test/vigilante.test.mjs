@@ -67,6 +67,11 @@ test('pausar: 60 picks perdiendo de forma clara', () => {
   assert.equal(mejor.decision, 'normal');
 });
 
+test('árbitros: los avisos de antes de la lista no juzgan la regla nueva', () => {
+  const xs = (enviado) => picks('ncaab', 5, 40, 1.6, { mercado: 1.7, enviado });
+  assert.equal(saludEspecialistas(xs('2026-12-30T20:00:00Z')).NCAAB_ARBITROS.n, 0); assert.equal(saludEspecialistas(xs('2027-01-03T20:00:00Z')).NCAAB_ARBITROS.n, 45);
+});
+
 test('subir: 40 picks reales con z de 1 o más, y el importe pasa de 50 a 100 €', async () => {
   const M = { mercado: 1.7 };   // precio de mercado al avisar: llega a la mínima
   assert.equal(saludEspecialistas(picks('descanso', 32, 12, 1.6, { mercado: 1.4 })).NCAAB_DESCANSO.decision, 'normal');   // no pagaba la mínima: no cuenta para subir

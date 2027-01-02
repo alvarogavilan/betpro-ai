@@ -1,17 +1,17 @@
 {
  "fijo": {
-  "media": 2220,
-  "malo": 331,
-  "bueno": 4126,
-  "verde": 94,
-  "al_mes": 185
+  "media": 2075,
+  "malo": 177,
+  "bueno": 3968,
+  "verde": 92,
+  "al_mes": 173
  },
  "ascenso": {
-  "media": 2846,
-  "malo": 381,
-  "bueno": 5559,
-  "verde": 94,
-  "al_mes": 237
+  "media": 2477,
+  "malo": 259,
+  "bueno": 4754,
+  "verde": 93,
+  "al_mes": 206
  },
  "metodos": {
   "viento": {
@@ -19,50 +19,50 @@
    "ascenso": 120
   },
   "arbitros": {
-   "fijo": 565,
-   "ascenso": 754
+   "fijo": 515,
+   "ascenso": 514
   },
   "pista": {
    "fijo": 76,
    "ascenso": 81
   },
   "descanso": {
-   "fijo": 331,
-   "ascenso": 466
+   "fijo": 328,
+   "ascenso": 460
   },
   "calor": {
-   "fijo": 195,
-   "ascenso": 256
+   "fijo": 93,
+   "ascenso": 125
   },
   "raro": {
-   "fijo": 157,
-   "ascenso": 186
+   "fijo": 163,
+   "ascenso": 193
   },
   "contra": {
-   "fijo": 345,
-   "ascenso": 473
+   "fijo": 349,
+   "ascenso": 470
   },
   "suma": {
-   "fijo": 214,
-   "ascenso": 281
+   "fijo": 217,
+   "ascenso": 286
   },
   "primavera": {
    "fijo": 106,
-   "ascenso": 114
+   "ascenso": 112
   },
   "cero": {
-   "fijo": 111,
-   "ascenso": 116
+   "fijo": 108,
+   "ascenso": 114
   }
  },
  "pct_apuestas_a_100": {
   "viento": 100,
-  "arbitros": 24,
+  "arbitros": 98,
   "pista": 5,
   "descanso": 26,
-  "calor": 20,
-  "raro": 12,
-  "contra": 27,
+  "calor": 15,
+  "raro": 13,
+  "contra": 26,
   "suma": 20,
   "primavera": 4,
   "cero": 3

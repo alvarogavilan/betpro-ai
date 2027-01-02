@@ -1,0 +1,9 @@
+solo ENTRENO+ELEGIR, partidos 1025 | gana el favorito 0.643 precio decía 0.633
+0.5 0.55 184 precio 0.527 real 0.527
+0.55 0.6 249 precio 0.573 real 0.594
+0.6 0.65 206 precio 0.628 real 0.636
+0.65 0.7 105 precio 0.674 real 0.705
+0.7 0.8 155 precio 0.748 real 0.748
+0.8 1 57 precio 0.859 real 0.86
+F5 por grupo {'ELITE ENTRENO': (91, np.float64(26.8)), 'SETKA_CZ ELEGIR': (51, np.float64(-10.5)), 'SETKA_CZ ENTRENO': (37, np.float64(22.6)), 'SETKA_UA ELEGIR': (184, np.float64(-9.3)), 'SETKA_UA ENTRENO': (119, np.float64(9.5))}
+con foto previa 6335 sin resultado 4840 de ellos nombres checos/polacos 4611

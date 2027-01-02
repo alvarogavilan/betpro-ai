@@ -1,0 +1,105 @@
+sin hándicap: 0 | temporadas 2007 2026
+=== GRUPOS  época | línea normal a cuota de casa | +0 a 1,87 | +2 a 1,72 | +4 a 1,58
+TODO           conjunto | n  887 59.2% ROI +12.5% z +3.99 | n  887 59.2% ROI +10.5% z +3.41 | n  887 63.1% ROI  +8.5% z +3.06 | n  887 68.2% ROI  +7.7% z +3.14
+               antigua  | n  590 59.1% ROI +12.7% z +3.31 | n  590 59.1% ROI +10.4% z +2.77 | n  590 63.0% ROI  +8.3% z +2.44 | n  590 67.8% ROI  +7.1% z +2.34
+               reciente | n  297 59.2% ROI +12.0% z +2.23 | n  297 59.2% ROI +10.6% z +1.99 | n  297 63.3% ROI  +8.9% z +1.84 | n  297 69.0% ROI  +9.1% z +2.13
+hcp <10        conjunto | n  721 59.3% ROI +12.6% z +3.65 | n  721 59.3% ROI +10.7% z +3.14 | n  721 63.2% ROI  +8.7% z +2.81 | n  721 67.9% ROI  +7.2% z +2.63
+               antigua  | n  468 58.1% ROI +10.8% z +2.50 | n  468 58.1% ROI  +8.6% z +2.03 | n  468 62.1% ROI  +6.8% z +1.76 | n  468 66.7% ROI  +5.4% z +1.58
+               reciente | n  253 61.4% ROI +16.0% z +2.77 | n  253 61.4% ROI +14.6% z +2.56 | n  253 65.2% ROI +12.2% z +2.36 | n  253 70.0% ROI +10.5% z +2.31
+hcp 10-18      conjunto | n  146 58.7% ROI +11.9% z +1.54 | n  146 58.7% ROI  +9.6% z +1.27 | n  146 63.0% ROI  +8.4% z +1.22 | n  146 70.3% ROI +11.1% z +1.85
+               antigua  | n  107 62.9% ROI +19.6% z +2.21 | n  107 62.9% ROI +17.2% z +1.98 | n  107 66.4% ROI +14.1% z +1.79 | n  107 72.6% ROI +14.6% z +2.15
+               reciente | n   39 47.4% ROI  -9.4% z -0.62 | n   39 47.4% ROI -11.1% z -0.74 | n   39 53.8% ROI  -7.4% z -0.53 | n   39 64.1% ROI  +1.3% z +0.10
+hcp 18-25      conjunto | n   15 64.3% ROI +21.2% z +0.90 | n   15 64.3% ROI +18.9% z +0.81 | n   15 66.7% ROI +14.7% z +0.68 | n   15 73.3% ROI +15.9% z +0.85
+               antigua  | n   10 77.8% ROI +43.6% z +1.71 | n   10 77.8% ROI +40.9% z +1.64 | n   10 80.0% ROI +37.6% z +1.64 | n   10 80.0% ROI +26.4% z +1.25
+               reciente | n    5 40.0% ROI -23.6% z -0.51 | n    5 40.0% ROI -25.2% z -0.55 | n    5 40.0% ROI -31.2% z -0.74 | n    5 60.0% ROI  -5.2% z -0.13
+hcp >=25       conjunto | n    5 40.0% ROI -23.6% z -0.51 | n    5 40.0% ROI -25.2% z -0.55 | n    5 40.0% ROI -31.2% z -0.74 | n    5 40.0% ROI -36.8% z -0.95
+               antigua  | n    5 40.0% ROI -23.6% z -0.51 | n    5 40.0% ROI -25.2% z -0.55 | n    5 40.0% ROI -31.2% z -0.74 | n    5 40.0% ROI -36.8% z -0.95
+               reciente | n    0                                  | n    0                                  | n    0                                  | n    0                                 
+hcp <18        conjunto | n  867 59.2% ROI +12.5% z +3.96 | n  867 59.2% ROI +10.5% z +3.39 | n  867 63.2% ROI  +8.6% z +3.07 | n  867 68.3% ROI  +7.9% z +3.15
+               antigua  | n  575 59.0% ROI +12.5% z +3.20 | n  575 59.0% ROI +10.2% z +2.67 | n  575 62.9% ROI  +8.1% z +2.36 | n  575 67.8% ROI  +7.1% z +2.32
+               reciente | n  292 59.5% ROI +12.6% z +2.33 | n  292 59.5% ROI +11.2% z +2.09 | n  292 63.7% ROI  +9.6% z +1.97 | n  292 69.2% ROI  +9.3% z +2.17
+hcp >=18       conjunto | n   20 57.9% ROI +10.0% z +0.47 | n   20 57.9% ROI  +7.9% z +0.38 | n   20 60.0% ROI  +3.2% z +0.17 | n   20 65.0% ROI  +2.7% z +0.16
+               antigua  | n   15 64.3% ROI +21.2% z +0.90 | n   15 64.3% ROI +18.9% z +0.81 | n   15 66.7% ROI +14.7% z +0.68 | n   15 66.7% ROI  +5.3% z +0.27
+               reciente | n    5 40.0% ROI -23.6% z -0.51 | n    5 40.0% ROI -25.2% z -0.55 | n    5 40.0% ROI -31.2% z -0.74 | n    5 60.0% ROI  -5.2% z -0.13
+nov-dic        conjunto | n  408 58.8% ROI +11.6% z +2.52 | n  408 58.8% ROI  +9.7% z +2.14 | n  408 63.1% ROI  +8.4% z +2.05 | n  408 68.8% ROI  +8.7% z +2.39
+               antigua  | n  270 59.5% ROI +13.2% z +2.34 | n  270 59.5% ROI +11.0% z +1.98 | n  270 63.8% ROI  +9.7% z +1.93 | n  270 67.3% ROI  +6.3% z +1.39
+               reciente | n  138 57.4% ROI  +8.4% z +1.06 | n  138 57.4% ROI  +7.1% z +0.91 | n  138 61.6% ROI  +5.9% z +0.83 | n  138 71.7% ROI +13.3% z +2.20
+ene-abr        conjunto | n  479 59.5% ROI +13.2% z +3.10 | n  479 59.5% ROI +11.1% z +2.67 | n  479 63.2% ROI  +8.6% z +2.26 | n  479 67.7% ROI  +7.0% z +2.06
+               antigua  | n  320 58.9% ROI +12.2% z +2.34 | n  320 58.9% ROI  +9.9% z +1.94 | n  320 62.3% ROI  +7.1% z +1.54 | n  320 68.2% ROI  +7.8% z +1.89
+               reciente | n  159 60.8% ROI +15.1% z +2.06 | n  159 60.8% ROI +13.5% z +1.87 | n  159 64.8% ROI +11.4% z +1.75 | n  159 66.7% ROI  +5.3% z +0.90
+total <130     conjunto | n  179 62.3% ROI +18.4% z +2.68 | n  179 62.3% ROI +16.1% z +2.40 | n  179 66.9% ROI +14.9% z +2.46 | n  179 69.3% ROI  +9.5% z +1.73
+               antigua  | n  141 62.8% ROI +19.3% z +2.51 | n  141 62.8% ROI +16.9% z +2.24 | n  141 67.1% ROI +15.4% z +2.26 | n  141 68.8% ROI  +8.7% z +1.41
+               reciente | n   38 60.5% ROI +15.0% z +0.98 | n   38 60.5% ROI +13.2% z +0.88 | n   38 65.8% ROI +13.2% z +0.98 | n   38 71.1% ROI +12.3% z +1.04
+total 130-140  conjunto | n  335 58.5% ROI +11.2% z +2.21 | n  335 58.5% ROI  +9.2% z +1.84 | n  335 63.3% ROI  +8.7% z +1.93 | n  335 68.1% ROI  +7.5% z +1.87
+               antigua  | n  228 59.6% ROI +13.5% z +2.19 | n  228 59.6% ROI +11.2% z +1.85 | n  228 63.1% ROI  +8.4% z +1.54 | n  228 68.4% ROI  +8.1% z +1.66
+               reciente | n  107 56.2% ROI  +6.4% z +0.71 | n  107 56.2% ROI  +5.0% z +0.56 | n  107 63.6% ROI  +9.3% z +1.16 | n  107 67.3% ROI  +6.3% z +0.88
+total 140-150  conjunto | n  242 56.0% ROI  +6.5% z +1.06 | n  242 56.0% ROI  +4.7% z +0.79 | n  242 58.3% ROI  +0.2% z +0.04 | n  242 64.9% ROI  +2.4% z +0.50
+               antigua  | n  145 52.1% ROI  -0.6% z -0.07 | n  145 52.1% ROI  -2.6% z -0.33 | n  145 55.2% ROI  -5.1% z -0.72 | n  145 61.3% ROI  -3.1% z -0.49
+               reciente | n   97 61.9% ROI +17.0% z +1.81 | n   97 61.9% ROI +15.7% z +1.69 | n   97 62.9% ROI  +8.2% z +0.96 | n   97 70.1% ROI +10.8% z +1.46
+total >=150    conjunto | n  131 62.5% ROI +18.5% z +2.32 | n  131 62.5% ROI +16.5% z +2.10 | n  131 66.7% ROI +14.4% z +2.05 | n  131 73.3% ROI +15.8% z +2.57
+               antigua  | n   76 64.9% ROI +23.2% z +2.23 | n   76 64.9% ROI +20.7% z +2.04 | n   76 70.3% ROI +20.3% z +2.27 | n   76 76.3% ROI +20.6% z +2.65
+               reciente | n   55 59.3% ROI +12.1% z +0.96 | n   55 59.3% ROI +10.6% z +0.86 | n   55 61.8% ROI  +6.3% z +0.56 | n   55 69.1% ROI  +9.2% z +0.92
+=== TEMPORADAS
+2007 | n   66 56.2% ROI  +7.2% z +0.62 | +4 n   66 66.7% ROI  +5.3% z +0.58
+2008 | n   45 61.4% ROI +16.8% z +1.21 | +4 n   45 66.7% ROI  +5.3% z +0.47
+2009 | n   36 50.0% ROI  -4.6% z -0.28 | +4 n   36 60.0% ROI  -5.1% z -0.39
+2010 | n   24 75.0% ROI +43.2% z +2.50 | +4 n   24 75.0% ROI +18.5% z +1.30
+2011 | n   38 57.9% ROI +10.5% z +0.68 | +4 n   38 63.2% ROI  -0.2% z -0.02
+2012 | n   27 59.3% ROI +13.1% z +0.71 | +4 n   27 66.7% ROI  +5.3% z +0.37
+2013 | n   35 70.6% ROI +33.8% z +2.29 | +4 n   35 80.0% ROI +26.4% z +2.44
+2014 | n   32 53.1% ROI  +1.4% z +0.08 | +4 n   32 65.6% ROI  +3.7% z +0.27
+2015 | n   44 63.6% ROI +21.5% z +1.53 | +4 n   44 68.2% ROI  +7.7% z +0.69
+2016 | n   50 60.0% ROI +14.5% z +1.09 | +4 n   50 70.0% ROI +10.6% z +1.02
+2017 | n   73 52.8% ROI  +0.7% z +0.07 | +4 n   73 65.3% ROI  +3.1% z +0.35
+2018 | n   55 51.9% ROI  -1.0% z -0.08 | +4 n   55 64.8% ROI  +2.4% z +0.23
+2019 | n   65 67.2% ROI +26.6% z +2.44 | +4 n   65 72.3% ROI +14.2% z +1.61
+2020 | n   28 60.7% ROI +15.9% z +0.89 | +4 n   28 64.3% ROI  +1.6% z +0.11
+2021 | n   59 58.9% ROI +11.9% z +0.99 | +4 n   59 62.7% ROI  -0.9% z -0.09
+2022 | n   49 51.0% ROI  -4.6% z -0.34 | +4 n   49 67.3% ROI  +6.4% z +0.60
+2023 | n   43 58.1% ROI  +7.9% z +0.56 | +4 n   43 67.4% ROI  +6.6% z +0.57
+2024 | n   40 67.5% ROI +28.3% z +1.98 | +4 n   40 77.5% ROI +22.5% z +2.12
+2025 | n   52 69.2% ROI +32.1% z +2.60 | +4 n   52 80.8% ROI +27.6% z +3.17
+2026 | n   26 42.3% ROI -19.1% z -1.01 | +4 n   26 57.7% ROI  -8.8% z -0.57
+=== CONTROL: todos los neutrales con memoria normal (> -3,19), Menos +0 a cuota de casa / +4, por hándicap
+hcp <10    conjunto | n 7569 51.0% ROI  -2.9% z -2.64 | n 7569 60.5% ROI  -4.3% z -4.90
+hcp <10    antigua  | n 4264 51.7% ROI  -1.3% z -0.89 | n 4264 61.3% ROI  -3.1% z -2.62
+hcp <10    reciente | n 3305 50.2% ROI  -4.9% z -3.00 | n 3305 59.5% ROI  -6.0% z -4.43
+hcp 10-18  conjunto | n 1395 52.4% ROI  -0.1% z -0.04 | n 1395 61.9% ROI  -2.1% z -1.05
+hcp 10-18  antigua  | n  895 52.8% ROI  +0.8% z +0.26 | n  895 61.8% ROI  -2.4% z -0.93
+hcp 10-18  reciente | n  500 51.7% ROI  -1.7% z -0.41 | n  500 62.2% ROI  -1.7% z -0.50
+hcp 18-25  conjunto | n  212 49.3% ROI  -5.9% z -0.91 | n  212 63.3% ROI  +0.1% z +0.01
+hcp 18-25  antigua  | n  136 48.1% ROI  -8.0% z -0.98 | n  136 61.9% ROI  -2.1% z -0.32
+hcp 18-25  reciente | n   76 51.3% ROI  -2.4% z -0.21 | n   76 65.8% ROI  +3.9% z +0.46
+hcp >=25   conjunto | n   60 49.2% ROI  -6.2% z -0.51 | n   60 62.7% ROI  -0.9% z -0.09
+hcp >=25   antigua  | n   28 55.6% ROI  +5.8% z +0.33 | n   28 70.4% ROI +10.8% z +0.79
+hcp >=25   reciente | n   32 43.8% ROI -16.8% z -0.99 | n   32 56.2% ROI -11.1% z -0.79
+hcp <18    conjunto | n 8964 51.2% ROI  -2.4% z -2.44 | n 8964 60.7% ROI  -4.0% z -4.92
+hcp <18    antigua  | n 5159 51.9% ROI  -0.9% z -0.70 | n 5159 61.4% ROI  -2.9% z -2.77
+hcp <18    reciente | n 3805 50.4% ROI  -4.5% z -2.94 | n 3805 59.9% ROI  -5.4% z -4.32
+hcp >=18   conjunto | n  272 49.3% ROI  -6.0% z -1.05 | n  272 63.2% ROI  -0.1% z -0.03
+hcp >=18   antigua  | n  164 49.4% ROI  -5.6% z -0.76 | n  164 63.4% ROI  +0.1% z +0.02
+hcp >=18   reciente | n  108 49.1% ROI  -6.6% z -0.72 | n  108 63.0% ROI  -0.5% z -0.07
+=== EXTRAPOLACIÓN (rango 1-99 % de los neutrales ≤2019 con memoria)
+memoria                        rango   -5.7 a    5.0 | fuera: antigua 9.7%, reciente 8.1% | fuera +0 n   81 52.6% ROI  +0.2% z +0.02 +4 n   81 66.7% ROI  +5.3% z +0.64 | dentro +0 n  806 59.8% ROI +13.7% z +4.18 +4 n  806 68.4% ROI  +8.0% z +3.09
+partidos previos (con olvido)  rango    0.5 a   78.0 | fuera: antigua 0.0%, reciente 0.0% | fuera +0 n    0                                  +4 n    0                                  | dentro +0 n  887 59.2% ROI +12.5% z +3.99 +4 n  887 68.2% ROI  +7.7% z +3.14
+total                          rango  115.5 a  165.9 | fuera: antigua 0.8%, reciente 1.0% | fuera +0 n    8 75.0% ROI +43.2% z +1.38 +4 n    8 75.0% ROI +18.5% z +0.72 | dentro +0 n  879 59.0% ROI +12.2% z +3.88 +4 n  879 68.2% ROI  +7.7% z +3.09
+hándicap                       rango    0.0 a   22.5 | fuera: antigua 1.0%, reciente 0.7% | fuera +0 n    8 42.9% ROI -15.9% z -0.48 +4 n    8 62.5% ROI  -1.2% z -0.04 | dentro +0 n  879 59.3% ROI +12.7% z +4.05 +4 n  879 68.3% ROI  +7.8% z +3.16
+=== ESCALÓN a precio real (Kalshi) y a la cuota mínima con la línea exacta del aviso
+conjunto +0 real 1.87 acierta 59.2% ROI +10.5% z +3.41 (por día +3.62) peor racha  9.4 importes, 9 fallos seguidos, días verdes 45% de 309, meses 67% de 60
+conjunto +2 real 1.72 acierta 63.1% ROI  +8.5% z +3.06 (por día +3.16) peor racha  9.8 importes, 9 fallos seguidos, días verdes 50% de 309, meses 68% de 60
+conjunto +4 real 1.58 acierta 68.2% ROI  +7.7% z +3.14 (por día +3.18) peor racha  7.5 importes, 4 fallos seguidos, días verdes 57% de 309, meses 65% de 60
+conjunto +0 MÍN  1.87 acierta 58.3% ROI  +9.0% z +2.90 (por día +3.05) peor racha  9.8 importes, 9 fallos seguidos, días verdes 44% de 309, meses 67% de 60
+conjunto +2 MÍN  1.72 acierta 62.7% ROI  +7.8% z +2.80 (por día +2.87) peor racha  9.8 importes, 9 fallos seguidos, días verdes 49% de 309, meses 68% de 60
+conjunto +4 MÍN  1.60 acierta 68.0% ROI  +8.8% z +3.50 (por día +3.56) peor racha  7.6 importes, 4 fallos seguidos, días verdes 57% de 309, meses 70% de 60
+antigua  +0 real 1.87 acierta 59.1% ROI +10.4% z +2.77 (por día +2.91) peor racha  9.4 importes, 9 fallos seguidos, días verdes 43% de 205, meses 67% de 42
+antigua  +2 real 1.72 acierta 63.0% ROI  +8.3% z +2.44 (por día +2.49) peor racha  9.8 importes, 9 fallos seguidos, días verdes 48% de 205, meses 62% de 42
+antigua  +4 real 1.58 acierta 67.8% ROI  +7.1% z +2.34 (por día +2.44) peor racha  7.5 importes, 4 fallos seguidos, días verdes 58% de 205, meses 62% de 42
+antigua  +0 MÍN  1.87 acierta 58.1% ROI  +8.7% z +2.29 (por día +2.38) peor racha  9.8 importes, 9 fallos seguidos, días verdes 42% de 205, meses 67% de 42
+antigua  +2 MÍN  1.72 acierta 62.4% ROI  +7.3% z +2.12 (por día +2.15) peor racha  9.8 importes, 9 fallos seguidos, días verdes 47% de 205, meses 62% de 42
+antigua  +4 MÍN  1.60 acierta 67.5% ROI  +7.9% z +2.57 (por día +2.70) peor racha  7.6 importes, 4 fallos seguidos, días verdes 57% de 205, meses 67% de 42
+reciente +0 real 1.87 acierta 59.2% ROI +10.6% z +1.99 (por día +2.16) peor racha  7.2 importes, 6 fallos seguidos, días verdes 48% de 104, meses 67% de 18
+reciente +2 real 1.72 acierta 63.3% ROI  +8.9% z +1.84 (por día +1.95) peor racha  6.8 importes, 4 fallos seguidos, días verdes 52% de 104, meses 83% de 18
+reciente +4 real 1.58 acierta 69.0% ROI  +9.1% z +2.13 (por día +2.04) peor racha  5.3 importes, 4 fallos seguidos, días verdes 56% de 104, meses 72% de 18
+reciente +0 MÍN  1.87 acierta 58.6% ROI  +9.6% z +1.78 (por día +1.92) peor racha  7.2 importes, 6 fallos seguidos, días verdes 48% de 104, meses 67% de 18
+reciente +2 MÍN  1.72 acierta 63.3% ROI  +8.9% z +1.84 (por día +1.95) peor racha  6.8 importes, 4 fallos seguidos, días verdes 52% de 104, meses 83% de 18
+reciente +4 MÍN  1.60 acierta 69.0% ROI +10.4% z +2.43 (por día +2.33) peor racha  5.2 importes, 4 fallos seguidos, días verdes 56% de 104, meses 78% de 18

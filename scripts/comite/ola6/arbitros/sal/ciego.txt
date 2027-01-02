@@ -1,0 +1,41 @@
+finalistas ['A M1 10%']
+
+===== A M0 10%
+  ENTRENO  +0 n 2018 acierta 55.5% ROI  +3.7% z+1.77 gana +74.7 | +2 n 2018 acierta 60.1% ROI  +3.4% z+1.82 gana +68.0 | +4 n 2018 acierta 63.9% ROI  +1.0% z+0.60 gana +20.2 | cuota de cierre +5.8%
+  ELEGIR   +0 n  768 acierta 59.3% ROI +10.6% z+3.23 gana +81.8 | +2 n  768 acierta 64.0% ROI  +9.9% z+3.36 gana +76.4 | +4 n  768 acierta 68.0% ROI  +7.3% z+2.88 gana +56.4 | cuota de cierre +12.9%
+  CIEGO    +0 n 1095 acierta 57.4% ROI  +7.4% z+2.61 gana +81.2 | +2 n 1095 acierta 62.3% ROI  +7.2% z+2.78 gana +79.0 | +4 n 1095 acierta 65.4% ROI  +3.4% z+1.47 gana +36.7 | cuota de cierre +8.6%
+  2018-26  +0 n 1863 acierta 58.2% ROI  +8.7% z+4.06 gana +163.0 | +2 n 1863 acierta 63.0% ROI  +8.3% z+4.27 gana +155.4 | +4 n 1863 acierta 66.5% ROI  +5.0% z+2.93 gana +93.1 | cuota de cierre +10.4%
+  por temporada 2018:+6%(203) 2019:+15%(252) 2020:-0%(105) 2021:+15%(208) 2022:-3%(182) 2023:+4%(191) 2024:+13%(271) 2025:+13%(312) 2026:+4%(139) | meses con 1 o más: 42
+  ELEGIR línea 1 punto peor: n  768 acierta 56.7% ROI  +6.0% z+1.74 gana +46.0
+  CIEGO línea 1 punto peor: n 1095 acierta 55.3% ROI  +3.4% z+1.23 gana +37.5
+  meses verdes 71 % peor racha 15.3 importes
+  CIEGO sin los 10 mejores árbitros n  611 acierta 49.6% ROI  -7.3% z-1.90 gana -44.4 | sin los 5 mejores días n 1066 acierta 56.4% ROI  +5.4% z+1.97 gana +57.9
+  2018-26 sin los 10 mejores árbitros n 1043 acierta 52.3% ROI  -2.2% z-0.77 gana -23.3 | sin los 5 mejores días n 1833 acierta 57.6% ROI  +7.6% z+3.57 gana +138.8
+
+===== A M1 10%
+  ENTRENO  +0 n 2639 acierta 55.2% ROI  +3.2% z+1.78 gana +85.5 | +2 n 2639 acierta 60.4% ROI  +3.8% z+2.29 gana +99.1 | +4 n 2639 acierta 64.2% ROI  +1.5% z+0.99 gana +38.4 | cuota de cierre +5.4%
+  ELEGIR   +0 n 1063 acierta 58.9% ROI +10.1% z+3.45 gana +106.9 | +2 n 1063 acierta 64.1% ROI +10.1% z+3.97 gana +107.7 | +4 n 1063 acierta 68.3% ROI  +7.8% z+3.56 gana +83.0 | cuota de cierre +12.3%
+  CIEGO    +0 n 1415 acierta 56.8% ROI  +6.2% z+2.53 gana +87.6 | +2 n 1415 acierta 61.8% ROI  +6.3% z+2.72 gana +89.3 | +4 n 1415 acierta 64.9% ROI  +2.5% z+1.22 gana +35.3 | cuota de cierre +7.3%
+  2018-26  +0 n 2478 acierta 57.7% ROI  +7.9% z+4.18 gana +194.5 | +2 n 2478 acierta 62.8% ROI  +7.9% z+4.61 gana +197.0 | +4 n 2478 acierta 66.3% ROI  +4.8% z+3.16 gana +118.3 | cuota de cierre +9.4%
+  ELEGIR: AÑADE n  295 acierta 58.1% ROI  +8.5% z+1.58 gana +25.2 | QUITA n 0 | comunes n  768 acierta 59.3% ROI +10.6% z+3.23 gana +81.8
+  CIEGO: AÑADE n  320 acierta 54.5% ROI  +2.0% z+0.40 gana +6.4 | QUITA n 0 | comunes n 1095 acierta 57.4% ROI  +7.4% z+2.61 gana +81.2
+  2018-26: AÑADE n  615 acierta 56.2% ROI  +5.1% z+1.39 gana +31.5 | QUITA n 0 | comunes n 1863 acierta 58.2% ROI  +8.7% z+4.06 gana +163.0
+  por temporada 2018:+4%(271) 2019:+16%(343) 2020:+3%(156) 2021:+12%(293) 2022:-2%(255) 2023:+6%(273) 2024:+9%(356) 2025:+10%(380) 2026:+5%(151) | meses con 1 o más: 43
+  ELEGIR línea 1 punto peor: n 1063 acierta 56.4% ROI  +5.4% z+1.84 gana +57.9
+  CIEGO línea 1 punto peor: n 1415 acierta 54.7% ROI  +2.2% z+0.94 gana +31.8
+  meses verdes 72 % peor racha 19.1 importes
+  CIEGO sin los 10 mejores árbitros n  813 acierta 50.1% ROI  -6.3% z-1.94 gana -50.9 | sin los 5 mejores días n 1379 acierta 55.9% ROI  +4.5% z+1.89 gana +61.9
+  2018-26 sin los 10 mejores árbitros n 1380 acierta 53.8% ROI  +0.6% z+0.24 gana +8.5 | sin los 5 mejores días n 2441 acierta 57.1% ROI  +6.8% z+3.68 gana +166.1
+
+azar A M1 10%: media -5.2% / ciego -6.8%; iguala 2018-26 0.000, ciego 0.000
+
+Kalshi: partidos con precio al minuto 4 4540 líneas sin emparejar 30212
+  todos <18 +0: n 2191 acierta 52.7% ROI -3.0% z-1.44 cuota media 1.85
+  todos <18 +2: n 2085 acierta 56.6% ROI -4.0% z-2.08 cuota media 1.70
+  todos <18 +4: n 1895 acierta 61.4% ROI -2.8% z-1.52 cuota media 1.59
+  A M0 10% +0: n 182 acierta 56.6% ROI +7.0% z+1.04 cuota media 1.87
+  A M0 10% +2: n 177 acierta 62.1% ROI +7.2% z+1.15 cuota media 1.72
+  A M0 10% +4: n 169 acierta 65.1% ROI +5.2% z+0.88 cuota media 1.60
+  A M1 10% +0: n 207 acierta 57.5% ROI +8.6% z+1.42 cuota media 1.87
+  A M1 10% +2: n 201 acierta 62.7% ROI +8.2% z+1.46 cuota media 1.71
+  A M1 10% +4: n 192 acierta 66.1% ROI +7.2% z+1.34 cuota media 1.60
