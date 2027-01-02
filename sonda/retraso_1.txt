@@ -1,0 +1,1 @@
+consultas 1743 ms media 43 máx 474 bloqueo null

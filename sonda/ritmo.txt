@@ -1,0 +1,5 @@
+0.2/s: 12/12 bien, 59 ms
+0.5/s: 30/30 bien, 18 ms
+1/s: 60/60 bien, 15 ms
+2/s: 120/120 bien, 15 ms
+4/s: 240/240 bien, 14 ms

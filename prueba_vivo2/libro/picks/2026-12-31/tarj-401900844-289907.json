@@ -1,0 +1,31 @@
+{
+ "id": "tarj-401900844-289907",
+ "tipo": "tarjeta",
+ "especialista": "TARJETA_FORZADA",
+ "enviado": "2026-12-31T14:47:11.542Z",
+ "inicio": "2026-12-31T13:10:00.000Z",
+ "partido": "Al Ettifaq – Al Fayha",
+ "seleccion": "Tarjeta a Lázaro (min 78, iba 2-0)",
+ "cuota": 19.49,
+ "importe": 0,
+ "estado": "perdida",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900844",
+  "jugador": "289907",
+  "nombre": "Lázaro",
+  "equipo": "Al Fayha",
+  "minuto": 78,
+  "p": 0.0539,
+  "nivel": "A",
+  "lleva": 4,
+  "umbral": 5,
+  "dif": -2,
+  "faltas": 1,
+  "puesto": "CF-R"
+ },
+ "papel": true,
+ "marcador": "2-1",
+ "detalle": "sin tarjeta",
+ "liquidado": "2026-12-31T15:08:18.938Z"
+}

@@ -1,0 +1,193 @@
+08:58:18 titulares 22 desde el 80 normal 0.06859836294132128
+08:58:18 ida y vuelta a Telegram (sin mandar nada): 281 ms
+08:58:18 vigilo a 22 jugadores en 1 partidos; hoy caben 22
+09:18:14 Andrew Redmayne: min 60 0-3, pronto
+09:18:14 Noah Mccann: min 60 0-3, pronto
+09:18:14 Diesel Herrington: min 60 0-3, pronto
+09:18:14 Lucas Mauragis: min 60 0-3, pronto
+09:18:14 Storm Roux: min 60 0-3, pronto
+09:18:14 Bailey Brandtman: min 60 0-3, pronto
+09:18:14 Haine Eames: min 60 0-3, pronto
+09:18:14 Chris Donnell: min 60 0-3, pronto
+09:18:14 Oliver Lavale: se deja, ya tiene tarjeta (8')
+09:18:14 Ali Auglah: se deja, cambiado 45'
+09:18:14 Arthur De Lima: se deja, cambiado 45'
+09:18:14 James Nieuwenhuizen: min 60 0-3, pronto
+09:18:14 Harrison Delbridge: se deja, ya tiene tarjeta (8')
+09:18:14 Julio Cascante: min 60 0-3, pronto
+09:18:14 Aziz Behich: min 60 0-3, pronto
+09:18:14 Nathaniel Atkinson: min 60 0-3, pronto
+09:18:14 Emiliano Marcondes: se deja, cambiado 11'
+09:18:14 Besian Kutleshi: min 60 0-3, pronto
+09:18:14 Matheus Rossetto: min 60 0-3, pronto
+09:18:14 Kavian Rahmani: min 60 0-3, pronto
+09:18:14 Roland Ballah: min 60 0-3, pronto
+09:18:14 Awer Mabil: min 60 0-3, pronto
+09:22:11 Bailey Brandtman: se deja, cambiado 63'
+09:29:05 Roland Ballah: se deja, cambiado 71'
+09:30:34 Matheus Rossetto: se deja, cambiado 71'
+09:31:33 Haine Eames: se deja, cambiado 73'
+09:35:27 Andrew Redmayne: min 78 1-5, poca probabilidad (1.5 %)
+09:35:27 Noah Mccann: min 78 1-5, poca probabilidad (4.8 %)
+09:35:27 Diesel Herrington: min 78 1-5, poca probabilidad (4.8 %)
+09:35:27 Lucas Mauragis: min 78 1-5, poca probabilidad (4.9 %)
+09:35:27 Storm Roux: min 78 1-5, poca probabilidad (4.9 %)
+09:35:27 Chris Donnell: min 78 1-5, poca probabilidad (4.4 %)
+09:35:27 James Nieuwenhuizen: min 78 1-5, poca probabilidad (3.8 %)
+09:35:27 Julio Cascante: min 78 1-5, poca probabilidad (3.7 %)
+09:35:27 Aziz Behich: min 78 1-5, poca probabilidad (3.8 %)
+09:35:27 Nathaniel Atkinson: min 78 1-5, poca probabilidad (3.8 %)
+09:35:27 Besian Kutleshi: min 78 1-5, poca probabilidad (3.4 %)
+09:35:27 Kavian Rahmani: min 78 1-5, poca probabilidad (3.3 %)
+09:35:27 Awer Mabil: min 78 1-5, poca probabilidad (3.4 %)
+09:36:43 Andrew Redmayne: min 79 1-5, poca probabilidad (1.4 %)
+09:36:43 Noah Mccann: min 79 1-5, poca probabilidad (4.5 %)
+09:36:43 Diesel Herrington: min 79 1-5, poca probabilidad (4.5 %)
+09:36:43 Lucas Mauragis: min 79 1-5, poca probabilidad (4.6 %)
+09:36:43 Storm Roux: min 79 1-5, poca probabilidad (4.6 %)
+09:36:43 Chris Donnell: min 79 1-5, poca probabilidad (4.2 %)
+09:36:43 James Nieuwenhuizen: min 79 1-5, poca probabilidad (3.6 %)
+09:36:43 Julio Cascante: min 79 1-5, poca probabilidad (3.5 %)
+09:36:43 Aziz Behich: min 79 1-5, poca probabilidad (3.6 %)
+09:36:43 Nathaniel Atkinson: min 79 1-5, poca probabilidad (3.6 %)
+09:36:43 Besian Kutleshi: min 79 1-5, poca probabilidad (3.2 %)
+09:36:43 Kavian Rahmani: min 79 1-5, poca probabilidad (3.1 %)
+09:36:43 Awer Mabil: min 79 1-5, poca probabilidad (3.2 %)
+09:37:41 Noah Mccann: min 80 1-5, poca probabilidad (4.2 %)
+09:37:41 Diesel Herrington: min 80 1-5, poca probabilidad (4.2 %)
+09:37:41 Lucas Mauragis: min 80 1-5, poca probabilidad (4.4 %)
+09:37:41 Storm Roux: min 80 1-5, poca probabilidad (4.4 %)
+09:37:41 Chris Donnell: min 80 1-5, poca probabilidad (3.9 %)
+09:37:41 James Nieuwenhuizen: min 80 1-5, poca probabilidad (3.5 %)
+09:37:41 Julio Cascante: min 80 1-5, poca probabilidad (3.3 %)
+09:37:41 Aziz Behich: min 80 1-5, poca probabilidad (3.4 %)
+09:37:41 Nathaniel Atkinson: min 80 1-5, poca probabilidad (3.4 %)
+09:37:41 Besian Kutleshi: min 80 1-5, poca probabilidad (3.1 %)
+09:37:41 Kavian Rahmani: min 80 1-5, poca probabilidad (3.0 %)
+09:37:41 Awer Mabil: min 80 1-5, poca probabilidad (3.1 %)
+09:38:28 Andrew Redmayne: min 81 1-5, poca probabilidad (1.2 %)
+09:38:28 Noah Mccann: min 81 1-5, poca probabilidad (3.8 %)
+09:38:28 Diesel Herrington: min 81 1-5, poca probabilidad (3.8 %)
+09:38:28 Lucas Mauragis: min 81 1-5, poca probabilidad (3.9 %)
+09:38:28 Storm Roux: min 81 1-5, poca probabilidad (3.9 %)
+09:38:28 Chris Donnell: min 81 1-5, poca probabilidad (3.6 %)
+09:38:28 James Nieuwenhuizen: min 81 1-5, poca probabilidad (3.2 %)
+09:38:28 Julio Cascante: min 81 1-5, poca probabilidad (2.9 %)
+09:38:28 Aziz Behich: min 81 1-5, poca probabilidad (3.0 %)
+09:38:28 Nathaniel Atkinson: min 81 1-5, poca probabilidad (3.0 %)
+09:38:28 Besian Kutleshi: min 81 1-5, poca probabilidad (2.7 %)
+09:38:28 Kavian Rahmani: min 81 1-5, poca probabilidad (2.6 %)
+09:38:28 Awer Mabil: min 81 1-5, poca probabilidad (2.7 %)
+09:39:07 Andrew Redmayne: min 82 1-5, poca probabilidad (1.1 %)
+09:39:07 Noah Mccann: min 82 1-5, poca probabilidad (3.4 %)
+09:39:07 Diesel Herrington: min 82 1-5, poca probabilidad (3.4 %)
+09:39:07 Lucas Mauragis: min 82 1-5, poca probabilidad (3.5 %)
+09:39:07 Storm Roux: min 82 1-5, poca probabilidad (3.5 %)
+09:39:07 Chris Donnell: min 82 1-5, poca probabilidad (3.2 %)
+09:39:07 James Nieuwenhuizen: min 82 1-5, poca probabilidad (2.9 %)
+09:39:07 Julio Cascante: min 82 1-5, poca probabilidad (2.5 %)
+09:39:07 Aziz Behich: min 82 1-5, poca probabilidad (2.7 %)
+09:39:07 Nathaniel Atkinson: min 82 1-5, poca probabilidad (2.7 %)
+09:39:07 Besian Kutleshi: min 82 1-5, poca probabilidad (2.4 %)
+09:39:07 Kavian Rahmani: min 82 1-5, poca probabilidad (2.4 %)
+09:39:07 Awer Mabil: min 82 1-5, poca probabilidad (2.4 %)
+09:40:04 Andrew Redmayne: min 83 1-5, poca probabilidad (1.0 %)
+09:40:04 Noah Mccann: min 83 1-5, poca probabilidad (3.0 %)
+09:40:04 Diesel Herrington: min 83 1-5, poca probabilidad (3.0 %)
+09:40:04 Lucas Mauragis: min 83 1-5, poca probabilidad (3.2 %)
+09:40:04 Storm Roux: min 83 1-5, poca probabilidad (3.2 %)
+09:40:04 Chris Donnell: min 83 1-5, poca probabilidad (2.9 %)
+09:40:04 James Nieuwenhuizen: min 83 1-5, poca probabilidad (2.7 %)
+09:40:04 Julio Cascante: min 83 1-5, poca probabilidad (2.2 %)
+09:40:04 Aziz Behich: min 83 1-5, poca probabilidad (2.4 %)
+09:40:04 Nathaniel Atkinson: min 83 1-5, poca probabilidad (2.4 %)
+09:40:04 Besian Kutleshi: min 83 1-5, poca probabilidad (2.2 %)
+09:40:04 Kavian Rahmani: min 83 1-5, poca probabilidad (2.1 %)
+09:40:04 Awer Mabil: min 83 1-5, poca probabilidad (2.2 %)
+09:41:11 Andrew Redmayne: min 84 1-5, poca probabilidad (0.9 %)
+09:41:11 Noah Mccann: min 84 1-5, poca probabilidad (2.7 %)
+09:41:11 Diesel Herrington: min 84 1-5, poca probabilidad (2.7 %)
+09:41:11 Lucas Mauragis: min 84 1-5, poca probabilidad (2.9 %)
+09:41:11 Storm Roux: min 84 1-5, poca probabilidad (2.9 %)
+09:41:11 Chris Donnell: min 84 1-5, poca probabilidad (2.7 %)
+09:41:11 James Nieuwenhuizen: min 84 1-5, poca probabilidad (2.4 %)
+09:41:11 Julio Cascante: min 84 1-5, poca probabilidad (2.0 %)
+09:41:11 Aziz Behich: min 84 1-5, poca probabilidad (2.1 %)
+09:41:11 Nathaniel Atkinson: min 84 1-5, poca probabilidad (2.1 %)
+09:41:11 Besian Kutleshi: min 84 1-5, poca probabilidad (1.9 %)
+09:41:11 Kavian Rahmani: min 84 1-5, poca probabilidad (1.9 %)
+09:41:11 Awer Mabil: min 84 1-5, poca probabilidad (1.9 %)
+09:41:21 Andrew Redmayne: min 84 1-5, poca probabilidad (1.0 %)
+09:41:21 Noah Mccann: min 84 1-5, poca probabilidad (2.9 %)
+09:41:21 Diesel Herrington: se deja, cambiado 82'
+09:41:21 Lucas Mauragis: min 84 1-5, poca probabilidad (3.0 %)
+09:41:21 Storm Roux: min 84 1-5, poca probabilidad (3.0 %)
+09:41:21 Chris Donnell: min 84 1-5, poca probabilidad (2.8 %)
+09:41:21 James Nieuwenhuizen: min 84 1-5, poca probabilidad (2.6 %)
+09:41:21 Julio Cascante: min 84 1-5, poca probabilidad (2.1 %)
+09:41:21 Aziz Behich: min 84 1-5, poca probabilidad (2.2 %)
+09:41:21 Nathaniel Atkinson: min 84 1-5, poca probabilidad (2.2 %)
+09:41:21 Besian Kutleshi: se deja, cambiado 83'
+09:41:21 Kavian Rahmani: min 84 1-5, poca probabilidad (2.0 %)
+09:41:21 Awer Mabil: min 84 1-5, poca probabilidad (2.1 %)
+09:42:38 Andrew Redmayne: min 85 2-5, poca probabilidad (0.9 %)
+09:42:38 Noah Mccann: min 85 2-5, poca probabilidad (2.6 %)
+09:42:38 Lucas Mauragis: min 85 2-5, poca probabilidad (2.7 %)
+09:42:38 Storm Roux: min 85 2-5, poca probabilidad (2.7 %)
+09:42:38 Chris Donnell: min 85 2-5, poca probabilidad (2.6 %)
+09:42:38 James Nieuwenhuizen: min 85 2-5, poca probabilidad (2.4 %)
+09:42:38 Julio Cascante: min 85 2-5, poca probabilidad (1.8 %)
+09:42:38 Aziz Behich: min 85 2-5, poca probabilidad (2.0 %)
+09:42:38 Nathaniel Atkinson: min 85 2-5, poca probabilidad (2.0 %)
+09:42:38 Kavian Rahmani: min 85 2-5, poca probabilidad (1.8 %)
+09:42:38 Awer Mabil: min 85 2-5, poca probabilidad (1.8 %)
+09:42:47 James Nieuwenhuizen: min 85 2-5, poca probabilidad (2.5 %)
+09:42:47 Julio Cascante: min 85 2-5, poca probabilidad (2.0 %)
+09:42:47 Aziz Behich: min 85 2-5, poca probabilidad (2.1 %)
+09:42:47 Nathaniel Atkinson: min 85 2-5, poca probabilidad (2.1 %)
+09:42:47 Kavian Rahmani: min 85 2-5, poca probabilidad (1.9 %)
+09:42:47 Awer Mabil: min 85 2-5, poca probabilidad (2.0 %)
+09:43:45 Andrew Redmayne: min 86 2-5, poca probabilidad (0.8 %)
+09:43:45 Noah Mccann: min 86 2-5, poca probabilidad (2.4 %)
+09:43:45 Lucas Mauragis: min 86 2-5, poca probabilidad (2.6 %)
+09:43:45 Storm Roux: min 86 2-5, poca probabilidad (2.6 %)
+09:43:45 Chris Donnell: min 86 2-5, poca probabilidad (2.4 %)
+09:43:45 James Nieuwenhuizen: min 86 2-5, poca probabilidad (2.4 %)
+09:43:45 Julio Cascante: min 86 2-5, poca probabilidad (1.8 %)
+09:43:45 Aziz Behich: min 86 2-5, poca probabilidad (2.0 %)
+09:43:45 Nathaniel Atkinson: min 86 2-5, poca probabilidad (2.0 %)
+09:43:45 Kavian Rahmani: min 86 2-5, poca probabilidad (1.8 %)
+09:43:45 Awer Mabil: min 86 2-5, poca probabilidad (1.8 %)
+09:44:32 Noah Mccann: min 87 2-5, poca probabilidad (2.2 %)
+09:44:32 Lucas Mauragis: min 87 2-5, poca probabilidad (2.4 %)
+09:44:32 Storm Roux: min 87 2-5, poca probabilidad (2.4 %)
+09:44:32 Chris Donnell: min 87 2-5, poca probabilidad (2.2 %)
+09:44:32 James Nieuwenhuizen: min 87 2-5, poca probabilidad (2.2 %)
+09:44:32 Julio Cascante: min 87 2-5, poca probabilidad (1.7 %)
+09:44:32 Aziz Behich: min 87 2-5, poca probabilidad (1.8 %)
+09:44:32 Nathaniel Atkinson: min 87 2-5, poca probabilidad (1.8 %)
+09:44:32 Kavian Rahmani: min 87 2-5, poca probabilidad (1.7 %)
+09:44:32 Awer Mabil: min 87 2-5, poca probabilidad (1.7 %)
+09:45:39 Andrew Redmayne: min 88 2-5, poca probabilidad (0.7 %)
+09:45:39 Noah Mccann: min 88 2-5, poca probabilidad (2.0 %)
+09:45:39 Lucas Mauragis: min 88 2-5, poca probabilidad (2.2 %)
+09:45:39 Storm Roux: min 88 2-5, poca probabilidad (2.2 %)
+09:45:39 Chris Donnell: min 88 2-5, poca probabilidad (2.0 %)
+09:45:39 James Nieuwenhuizen: min 88 2-5, poca probabilidad (2.0 %)
+09:45:39 Julio Cascante: min 88 2-5, poca probabilidad (1.6 %)
+09:45:39 Aziz Behich: min 88 2-5, poca probabilidad (1.7 %)
+09:45:39 Nathaniel Atkinson: min 88 2-5, poca probabilidad (1.7 %)
+09:45:39 Kavian Rahmani: min 88 2-5, poca probabilidad (1.5 %)
+09:45:39 Awer Mabil: min 88 2-5, poca probabilidad (1.6 %)
+09:46:46 Andrew Redmayne: se deja, tarde
+09:46:46 Noah Mccann: se deja, tarde
+09:46:46 Lucas Mauragis: se deja, tarde
+09:46:46 Storm Roux: se deja, tarde
+09:46:46 Chris Donnell: se deja, tarde
+09:46:46 James Nieuwenhuizen: se deja, tarde
+09:46:46 Julio Cascante: se deja, tarde
+09:46:46 Aziz Behich: se deja, tarde
+09:46:46 Nathaniel Atkinson: se deja, tarde
+09:46:46 Kavian Rahmani: se deja, tarde
+09:46:46 Awer Mabil: se deja, tarde
+09:46:46 retraso de ESPN (mediana, s): tarjetas 104 (n 1), cambios 128 (n 9); hacer el aviso null ms

@@ -1,0 +1,31 @@
+{
+ "id": "tarj-401900844-361582",
+ "tipo": "tarjeta",
+ "especialista": "TARJETA_FORZADA",
+ "enviado": "2026-12-31T14:47:11.540Z",
+ "inicio": "2026-12-31T13:10:00.000Z",
+ "partido": "Al Ettifaq – Al Fayha",
+ "seleccion": "Tarjeta a Yago Souza (min 78, iba 2-0)",
+ "cuota": 16.69,
+ "importe": 0,
+ "estado": "nula",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900844",
+  "jugador": "361582",
+  "nombre": "Yago Souza",
+  "equipo": "Al Fayha",
+  "minuto": 78,
+  "p": 0.0629,
+  "nivel": "A",
+  "lleva": 4,
+  "umbral": 5,
+  "dif": -2,
+  "faltas": 2,
+  "puesto": "RB"
+ },
+ "papel": true,
+ "marcador": "2-1",
+ "detalle": "lo cambiaron (79'), sin tiempo para entrar",
+ "liquidado": "2026-12-31T15:08:18.938Z"
+}

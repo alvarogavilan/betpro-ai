@@ -1,0 +1,31 @@
+{
+ "id": "tarj-401900844-200986",
+ "tipo": "tarjeta",
+ "especialista": "TARJETA_FORZADA",
+ "enviado": "2026-12-31T14:47:11.536Z",
+ "inicio": "2026-12-31T13:10:00.000Z",
+ "partido": "Al Ettifaq – Al Fayha",
+ "seleccion": "Tarjeta a Álvaro Medrán (min 78, iba 2-0)",
+ "cuota": 20.76,
+ "importe": 0,
+ "estado": "perdida",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900844",
+  "jugador": "200986",
+  "nombre": "Álvaro Medrán",
+  "equipo": "Al Ettifaq",
+  "minuto": 78,
+  "p": 0.0506,
+  "nivel": "A",
+  "lleva": 4,
+  "umbral": 5,
+  "dif": 2,
+  "faltas": 0,
+  "puesto": "LM"
+ },
+ "papel": true,
+ "marcador": "2-1",
+ "detalle": "sin tarjeta; cambiado 90'+4'",
+ "liquidado": "2026-12-31T15:08:18.938Z"
+}

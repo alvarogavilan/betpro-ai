@@ -1,0 +1,12 @@
+200 100527 236ms cache-control=max-age=5 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/scoreboard?dates=20261231&limit=500
+200 454429 41ms cache-control=max-age=6 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/scoreboard?dates=20270101&limit=500
+200 788031 33ms cache-control=max-age=3 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/scoreboard?dates=20270102&limit=500
+200 381100 62ms cache-control=max-age=4 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/scoreboard?dates=20270103&limit=500
+200 98551 49ms cache-control=max-age=1 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/scoreboard?dates=20270104&limit=500
+400 55 49ms cache-control=max-age=10 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/esp.1/scoreboard?dates=20260801-20270601&limit=900
+temporada esp.1 undefined undefined con detalles undefined
+400 55 37ms cache-control=max-age=122 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/uefa.champions/scoreboard?dates=20260701-20270601&limit=900
+CL undefined
+200 68483 24ms cache-control=max-age=39 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT /soccer/esp.1/standings
+200 15691 31ms cache-control=max-age=9 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/eng.1/scoreboard
+200 365828 62ms cache-control=max-age=6 age=null x-cache=null via=null date=Thu, 31 Dec 2026 08:39:25 GMT ports/soccer/all/summary?event=401892110

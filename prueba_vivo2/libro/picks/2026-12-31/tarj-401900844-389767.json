@@ -1,0 +1,31 @@
+{
+ "id": "tarj-401900844-389767",
+ "tipo": "tarjeta",
+ "especialista": "TARJETA_FORZADA",
+ "enviado": "2026-12-31T14:47:11.541Z",
+ "inicio": "2026-12-31T13:10:00.000Z",
+ "partido": "Al Ettifaq – Al Fayha",
+ "seleccion": "Tarjeta a Ali Al Hussain (min 78, iba 2-0)",
+ "cuota": 14.23,
+ "importe": 0,
+ "estado": "perdida",
+ "resolver": {
+  "liga": "ksa.1",
+  "evento": "401900844",
+  "jugador": "389767",
+  "nombre": "Ali Al Hussain",
+  "equipo": "Al Fayha",
+  "minuto": 78,
+  "p": 0.0738,
+  "nivel": "A",
+  "lleva": 4,
+  "umbral": 5,
+  "dif": -2,
+  "faltas": 0,
+  "puesto": "CM"
+ },
+ "papel": true,
+ "marcador": "2-1",
+ "detalle": "sin tarjeta; cambiado 89'",
+ "liquidado": "2026-12-31T15:08:18.938Z"
+}
