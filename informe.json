@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T04:59:44Z",
+ "t": "2027-01-02T05:58:14Z",
  "regla": {
   "n_min": 60,
   "roi_min": 0,
@@ -108,20 +108,20 @@
   "2027-01-02": {
    "american_football_match": 5,
    "tennis_match": 43,
-   "football_match": 155,
+   "football_match": 156,
    "ice_hockey_match": 55,
    "rugby_union_match": 17,
-   "basketball_match": 161,
-   "horse_racing_race": 143,
-   "greyhound_racing_race": 31
+   "basketball_match": 162,
+   "horse_racing_race": 151,
+   "greyhound_racing_race": 41
   },
   "2027-01-03": {
    "american_football_match": 13,
-   "tennis_match": 41,
+   "tennis_match": 47,
    "football_match": 34,
-   "ice_hockey_match": 61,
+   "ice_hockey_match": 62,
    "rugby_union_match": 3,
-   "basketball_match": 68
+   "basketball_match": 69
   },
   "2027-01-04": {
    "american_football_match": 1,
@@ -144,8 +144,8 @@
   "2026-12-30": 448,
   "2026-12-31": 383,
   "2027-01-01": 464,
-  "2027-01-02": 333,
-  "2027-01-03": 85,
+  "2027-01-02": 348,
+  "2027-01-03": 91,
   "2027-01-04": 10,
   "2027-01-05": 1
  },
@@ -161,12 +161,12 @@
   "2026-12-30": 710,
   "2026-12-31": 609,
   "2027-01-01": 583,
-  "2027-01-02": 580,
-  "2027-01-03": 208,
+  "2027-01-02": 598,
+  "2027-01-03": 216,
   "2027-01-04": 13,
   "2027-01-05": 1
  },
- "eventos_con_resultado": 5891,
+ "eventos_con_resultado": 5904,
  "hipotesis": [
   {
    "id": "RU-LLUVIA-VIENTO",
@@ -2518,8 +2518,8 @@
    ],
    "mercado": "total:2.5",
    "lado": "menos",
-   "senales": 111,
-   "pendientes": 10,
+   "senales": 114,
+   "pendientes": 13,
    "sin_apuesta": {
     "sin precio": 5,
     "sin mercado": 3
@@ -7236,75 +7236,31 @@
    "mercado": "ganador:favorito",
    "lado": "favorito",
    "senales": 404,
-   "pendientes": 6,
+   "pendientes": 4,
    "sin_apuesta": {
     "sin liquidar": 2,
     "sin mercado": 96,
     "sin precio": 6
    },
    "anticipada": {
-    "n": 294,
-    "roi": -24.5,
-    "z": -3.55,
-    "acierto": 28.6,
-    "ganancia_u": -72.03,
-    "clv": -15.14,
-    "n_clv": 280
+    "n": 296,
+    "roi": -23.9,
+    "z": -3.47,
+    "acierto": 28.7,
+    "ganancia_u": -70.87,
+    "clv": -15.1,
+    "n_clv": 282
    },
    "cierre": {
-    "n": 438,
-    "roi": -17.6,
-    "z": -2.77,
-    "acierto": 31.3,
-    "ganancia_u": -77.03
+    "n": 440,
+    "roi": -17.3,
+    "z": -2.73,
+    "acierto": 31.4,
+    "ganancia_u": -76.02
    },
    "pasa": false,
    "clv_apoya": false,
    "ultimas": [
-    {
-     "ev": "45528786",
-     "nombre": "21:40",
-     "inicio": "2027-01-01T21:40:00Z",
-     "sel": "Chingu",
-     "mercado": "win None",
-     "cuota": 3.2,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 9.0,
-      "viento_mph": 5.6,
-      "racha_kmh": 18.7,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 17.8,
-      "humedad": 59,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
-    {
-     "ev": "45528779",
-     "nombre": "19:35",
-     "inicio": "2027-01-01T19:35:00Z",
-     "sel": "Dijon",
-     "mercado": "win None",
-     "cuota": 1.88,
-     "res": "p",
-     "g": -1.0,
-     "tiempo": {
-      "viento_kmh": 8.4,
-      "viento_mph": 5.2,
-      "racha_kmh": 12.2,
-      "lluvia_mm": 0.0,
-      "nieve_cm": 0.0,
-      "temp_c": 21.1,
-      "humedad": 65,
-      "lluvia_previa_24h": 0.0,
-      "lluvia_previa_72h": 0.0,
-      "lluvia_pendiente_mm": 0.0
-     }
-    },
     {
      "ev": "45528793",
      "nombre": "20:05",
@@ -7526,6 +7482,28 @@
      }
     },
     {
+     "ev": "45528807",
+     "nombre": "02:25",
+     "inicio": "2027-01-02T02:25:00Z",
+     "sel": "Gal Pal",
+     "mercado": "win None",
+     "cuota": 3.2,
+     "res": "g",
+     "g": 2.156,
+     "tiempo": {
+      "viento_kmh": 6.6,
+      "viento_mph": 4.1,
+      "racha_kmh": 14.0,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 6.8,
+      "humedad": 72,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
      "ev": "45528812",
      "nombre": "00:55",
      "inicio": "2027-01-02T00:55:00Z",
@@ -7586,6 +7564,28 @@
       "nieve_cm": 0.0,
       "temp_c": 6.9,
       "humedad": 63,
+      "lluvia_previa_24h": 0.0,
+      "lluvia_previa_72h": 0.0,
+      "lluvia_pendiente_mm": 0.0
+     }
+    },
+    {
+     "ev": "45528806",
+     "nombre": "02:55",
+     "inicio": "2027-01-02T02:55:00Z",
+     "sel": "Marassi",
+     "mercado": "win None",
+     "cuota": 3.2,
+     "res": "p",
+     "g": -1.0,
+     "tiempo": {
+      "viento_kmh": 5.9,
+      "viento_mph": 3.7,
+      "racha_kmh": 12.6,
+      "lluvia_mm": 0.0,
+      "nieve_cm": 0.0,
+      "temp_c": 6.8,
+      "humedad": 65,
       "lluvia_previa_24h": 0.0,
       "lluvia_previa_72h": 0.0,
       "lluvia_pendiente_mm": 0.0
@@ -7967,8 +7967,8 @@
    ],
    "mercado": "ganador:favorito",
    "lado": "favorito",
-   "senales": 845,
-   "pendientes": 19,
+   "senales": 855,
+   "pendientes": 29,
    "sin_apuesta": {
     "sin mercado": 377,
     "sin precio": 1
