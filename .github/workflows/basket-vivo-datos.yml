@@ -9,6 +9,9 @@ on:
       trozos:
         description: 'trabajos en paralelo'
         default: '[0,1,2,3,4,5,6,7]'
+      desde:
+        description: 'solo lo cerrado desde este día (AAAA-MM-DD); vacío = todo'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -27,6 +30,7 @@ jobs:
       TROZO: ${{ matrix.trozo }}
       TROZOS: ${{ inputs.trozos }}
       SERIES: ${{ inputs.series }}
+      DESDE: ${{ inputs.desde }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +44,7 @@ jobs:
         run: |
           mkdir -p d; read -r -a A <<< "$SERIES"
           for s in "${A[@]}"; do [[ "$s" =~ ^KX[A-Z0-9]+$ ]] || exit 1; done
+          [[ -z "$DESDE" || "$DESDE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
           SALIDA="$GITHUB_WORKSPACE/d" python3 scripts/comite/basket_vivo/descarga_kalshi.py "${A[@]}"
       - name: Subir a la release
         if: always()
